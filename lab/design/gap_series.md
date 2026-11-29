@@ -191,6 +191,32 @@ Two of the review's claims fell to checks against the records (`agents/gap_alter
 Terluna's records counts the boundary layer's vapour twice in one row (`followups/report_subcloud.md`, its turbulence
 row) [read; calc].
 
+**After the readings, 18 November 2026.** Three pieces of work followed, and they leave the boundary layer's mixing
+as the GCM's candidate. The trigger on the lower troposphere's buoyancy was studied offline, once a review of
+Terluna's history had found that it repeats none of the efforts that failed there (`agents/trigger_study/`) [read;
+calc]. Set at Earth's onset of rain, B_c = −0.52 K (Ahmed, Adames and Neelin 2020), the trigger shuts all of the
+GCM's deep convection, the afternoon's with the night's, since the largest B_L in any record at the sea site is
+−2.1 K, which is the failure of Terluna's closure (c). A threshold fitted to the GCM fails in the same way: its
+convecting records stand at nearly the same B_L by day and by night, so a gate that stops the night's convection
+stops the afternoon's [calc], and the trigger is set aside (`PLAN.md`, "Decisions"). A check of the layers
+followed: taking the boundary layer by Terluna's sub-cloud rule, in place of the
+readings' σ 1.0–0.85, moves θe_B and B_L by 0.5 K or less (`agents/subcloud_check/`), so the GCM's low buoyancy
+belongs to its state, a lowest level 4–7 K above its boundary layer's mean θe beneath a warm free troposphere
+[calc]. To test PlaSim's mixing under the forcing a CM1 box receives, the lab now holds a column that steps PlaSim's
+own physics under the GCM's dynamics (`python/climate/gcm/plasim_column.py`, with patch 21 of the lab's ExoPlaSim
+series writing the forcing). Given the GCM's state at each step, the column returns the GCM's physics bit for bit
+(`lab/tests/test_plasim_column.py`). Run freely under the one-way forcing, it passed its rules over a lunar day of a
+cold test run on the Moon and left the GCM at Earth's warm pool, its lowest level's vapour 0.5 g/kg off after 6–11
+days with windows of 30 minutes to 6 hours (`lab/validation/column_replay.json`) [code; calc]. The mixing tests of
+B32 therefore read a settled warm forcing run: a few lunar days of the lab's GCM from Terluna's settled state, with
+patch 21's output on (decided 29 November 2026; `PLAN.md`), run at the author's word.
+
+The coupling test itself stands ready as the study `open-moon-couplings` (`lab/studies/`): five sea boxes forced by
+Terluna's present design climate, the imposed ascent, the DGW against the GCM's column, against the imposed box's
+own mean and at the planet's scale, and the weak temperature gradient, at about 4–5 four-thread hours each. By the
+decision of 29 November 2026 the boxes write their three-dimensional fields once a day and keep their newest two
+restarts, under 3 GB a box (`lab/design/plan.md`, stage 3's costs). Their runs wait for the author's word.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
