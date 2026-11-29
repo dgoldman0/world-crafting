@@ -79,7 +79,8 @@ def plan(args) -> int:
         g = s['columns']
         est = jobs.estimate_for(g['nx'], g['ny'], len(v['zw']) - 1, v['scaled']['time_step_s'], v['length_s'],
                                 float(s['unscaled']['output_s']), v['restart_s'],
-                                diagnostics_s=float(s['unscaled']['diagnostics_s']))
+                                diagnostics_s=float(s['unscaled']['diagnostics_s']),
+                                keep_restarts=int(s.get('keep_restarts') or 0))
         total_h += est['four_thread_hours']
         total_disk += est['disk_bytes']
         line.append(f"{s['coupling']['vertical_wind']}, {v['solar_days']:g} solar days, "
@@ -171,7 +172,8 @@ def main(argv=None) -> int:
             p.add_argument('--threads', type=int, default=4)
             p.add_argument('--segments', type=int)
             p.add_argument('--hours', type=float)
-            p.add_argument('--keep-restarts', type=int, default=0, help='the newest restart sets kept; 0 keeps all')
+            p.add_argument('--keep-restarts', type=int, default=None,
+                           help="the newest restart sets kept, the case's keep_restarts where omitted; 0 keeps all")
         if name == 'read':
             p.add_argument('first', type=float)
             p.add_argument('last', type=float)

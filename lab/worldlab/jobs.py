@@ -396,12 +396,13 @@ def _check_budget(plan: dict, threads: int, own_load: float, store: Path, need_b
 
 
 def run_case(case_folder: Path, *, store: Path, threads: int = 4, segments: int | None = None,
-             hours: float | None = None, overrides: dict | None = None, keep_restarts: int = 0,
+             hours: float | None = None, overrides: dict | None = None, keep_restarts: int | None = None,
              build_folder: Path | None = None, library: Library | None = None, lab: Path = LAB,
              nice: int | None = None) -> dict:
     """Run the case in its folder of the store, in segments, from where its record stands; returns the run's record.
     `segments` and `hours` bound this call; `overrides` ({entry: justification}) let the run past registry entries
-    that stop it; `keep_restarts` keeps the newest restart sets (0: all)."""
+    that stop it; `keep_restarts` keeps the newest restart sets (0: all), the case's own count (its record's
+    run.keep_restarts, 0 where it states none) where the call gives none."""
     library = library or Library()
     case_folder = Path(case_folder)
     case = cm1.checked(case_folder)
@@ -410,6 +411,10 @@ def run_case(case_folder: Path, *, store: Path, threads: int = 4, segments: int 
     u = rec['run']
     where = f"{rec['study']}:{rec['case']}"
     cm1.check_intervals(u, where)
+    keep_restarts = u.get('keep_restarts', 0) if keep_restarts is None else keep_restarts
+    if isinstance(keep_restarts, bool) or not isinstance(keep_restarts, int) or keep_restarts < 0:
+        raise JobError(f'{where}: a run keeps a whole number of its newest restart sets, 0 for every one, where it '
+                       f'asks {keep_restarts!r}')
     build = Path(build_folder) if build_folder is not None else cm1_builds.folder(store, rec['build']['key'])
     build_record = cm1_builds.record(cm1_builds.checked(build))
     if build_record['key'] != rec['build']['key']:

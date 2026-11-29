@@ -331,6 +331,22 @@ def test_the_budget_holds_a_run_back_in_place_and_records_why(tmp_path, build, m
     assert jobs._check_budget(plan, 3, 3.0, store, 0.0)[0] is None
 
 
+def test_a_case_states_the_restart_sets_its_run_keeps_and_the_call_may_state_its_own(tmp_path, build):
+    """A case whose record states run.keep_restarts keeps that many of its newest restart sets when the call states
+    none; a call's own count, 0 among them, takes its place; a count below 0 or a boolean is refused before the run."""
+    store = tmp_path / 'store'
+    kept = _run(make_case(store / 'cases' / 'cm1-probe', keep_restarts=2), store, build)
+    assert sorted(jobs.restart_sets(jobs.folder(store, kept['key']))) == [5, 6] and kept['pruned'] == [1, 2, 3, 4]
+    other = tmp_path / 'other'
+    every = _run(make_case(other / 'cases' / 'cm1-probe', keep_restarts=2), other, build, keep_restarts=0)
+    assert sorted(jobs.restart_sets(jobs.folder(other, every['key']))) == [1, 2, 3, 4, 5, 6] and every['pruned'] == []
+    for n, count in enumerate((-1, True)):
+        bad = tmp_path / f'bad{n}'
+        with pytest.raises(jobs.JobError, match='whole number of its newest restart sets'):
+            _run(make_case(bad / 'cases' / 'cm1-probe', keep_restarts=count), bad, build)
+        assert not (bad / 'runs').exists() or not any((bad / 'runs').iterdir())
+
+
 def test_kept_restarts_a_stop_file_and_the_wall_clock_bound_each_end_or_trim_a_run(tmp_path, build, monkeypatch):
     store = tmp_path / 'store'
     case = make_case(store / 'cases' / 'cm1-probe')

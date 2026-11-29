@@ -1,0 +1,774 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the replay of a column of PlaSim's physics (python/climate/gcm/plasim_column.py) on a warm settled forcing: part (b) of lab/validation/column_replay.json's check, unchanged in its quantities, quarters and tolerances, on the column's forcing run of 29 November 2026, the lab's GCM started from Terluna's settled design state",
+ "made": "2026-11-29",
+ "made_by": "scripts kept on the research drive, agents/column_forcing/scripts/prepare.py and check.py, which wrote the run's two segments with worldlab.exoplasim.write_run, ran the store's build on two processes, and called plasim_column.site_point, start, windows, joined, prepare, run, replay_series and replay_verdict",
+ "evidence": "a test of the replay method on a warm, settled forcing; the forcing run is the lab's GCM, which lacks four parts of the physics of the run it starts from (see runs), and makes no claim about the Open Moon's climate",
+ "rules": "# The column's forcing run: rules fixed 2026-11-29, before any part of it ran\n\nDecided 2026-11-29 (PLAN.md on main, \"Decisions\"): the column's mixing tests of B32 read a forcing run of a few\nlunar days of the lab's GCM, started from the settled state of Terluna's design run at year 49 with patch 21's\noutput on. This folder holds that run, its record and a check of the column on it. The mixing tests themselves are\noutside this work and wait for the author's word.\n\n## The run\n\n- The lab's GCM: ExoPlaSim 3.4.2 with the lab's series of 21 patches (lab branch at 0a772e8), written by\n  worldlab.exoplasim.write_run, built by worldlab.builds at T21, 15 levels, 2 processes, run under nice 10.\n- World and scenario: the lab's `moon` and `moon/open-moon`, the surface from worldlab.geography on the run's grid.\n- Settings: the study open-moon's `design` run, with these stated in place of its defaults, each to match Terluna's\n  run A28R_301k_design_l15_snow_s938_turned_refit_precession where the lab's series holds the same physics:\n  Terluna's fifteen levels (levels.TERLUNA_OPEN_MOON_LEVELS); convection betts_miller with depth_share\n  20,000/121,590 (Terluna's 200 hPa at the Open Moon's surface pressure) and its other entries at the defaults,\n  which equal Terluna's; surface_gust beljaars_similarity; rain_evaporation drop_sizes; twilight_clear_share,\n  longwave_correction and ice_optics on; the rest at the defaults (sun clock synodic, twilight full and counted\n  once, gas bands, wind at 10 m).\n- Calibrations: Terluna's for that run: sunlight scale 0.938; RAYSCALE 2.237, SWH2OSCALE 1.292, TH2OC 0.004 (its\n  runner's values); the ledger of climate/results/gcm/twilight.json and the gas bands of shortwave_gases.json at\n  Terluna 0800daaf; the longwave correction of longwave_A28R_301k_design_l15_snow_s934_turned_refit.json; the rain's\n  drops from the Open Moon's air at 2 m (300.4 K, 61%) and Terluna's births (rain_drops.TERLUNA_OPEN_MOON_BIRTHS).\n- Initial state: Terluna's MOST_REST.00049 of that run (sha256 recorded), copied as plasim_restart.\n- Segment A: 2,860 steps (two lunar days) from that restart, the default output (means every 143 steps), patch 21\n  off. Segment B: 1,430 steps (one lunar day) from segment A's plasim_status, NCOLFORCE 1 with means every 5 steps\n  (windows of 2.5 h) and NCOLDUMP 1.\n\n## Checks before the run (stop on the first two)\n\n1. The level set's SIGH equals Terluna's run's SIGH to 1e-12.\n2. The land mask (N032_surf_0172.sra) equals Terluna's run's at every grid point.\n3. Reported without a verdict: the orography's largest difference from Terluna's (N032_surf_0129.sra), the\n   twilight and longwave tables' hashes against Terluna's run's files, and every namelist entry whose value differs\n   from Terluna's run's or that only one of the two holds.\n\n## Reported after the run\n\n- Each segment's completion (no abort) and wall time on 2 processes.\n- By lunar day: the global mean surface temperature (code 139) and, at the Near-side Sea's turned site\n  (gcm_site near_side_sea_turned: lat -9.24, lon -52.01, half widths 5.6 and 8.5, sea, at the grid point\n  plasim_column.site_point picks), the surface temperature, the rain (codes 142 and 143) and the lowest level's\n  theta-e over the boundary layer's mean (the excess XS of lab/validation/column_replay.json).\n- Segment B's output size.\n\n## The column's check on segment B\n\nPart (b) of the column's replay check (lab/validation/column_replay.json), unchanged in its quantities, quarters and\ntolerances (plasim_column.TOLERANCES): the column in mode 1, scheme forward, at the turned sea site's row, started\nfrom segment A's plasim_status and segment B's first state (NCOLDUMP 1), under segment B's windows of 5 steps, for\n1,430 steps, every grid point of the row written; judged at the site's grid point. PASS where every quantity holds\nin every quarter; otherwise FAIL naming each that breaks. Reported without a verdict: the same with windows joined\n10 at a time (25 h). The differences are reported as found; nothing is retuned.\n\n## Amendment, 2026-11-29, before any part ran\n\nThe writer refused the ledger of climate/results/gcm/twilight.json for this run: that ledger holds Terluna's ten\nlayers and states no half levels, and a run on a generated level set takes calibrations laid on its own half levels\n(worldlab.exoplasim.laid_on). The run takes in its place Terluna's ledger for the 301 K climate on its fifteen\nlevels, climate/results/gcm/twilight_301k_l15.json (Terluna 805691b9, 2026-10-26), with its stated half levels and\nthe slant factors of twilight.json, and the refit longwave correction with the half levels its file states. Check 3\nthen also compares the twilight table with Terluna's run's file.\n\n## Second amendment, 2026-11-29, before any part ran\n\nCheck 2 stopped segment A as written: the lab's writer gives the Moon its present orientation, since the lab's\norientation stage (PLAN.md, block 2, \"The orientation check\") is unbuilt. Its land mask matches Terluna's unturned\nrun A28R_301k_design_l15_snow_s934 at all but 8 of 2,048 grid points (orography within 1,545 m) and differs from the\nturned run's at 531 (orography up to 7,704 m), and its obliquity is today's 1.5424 deg against the turned Moon's\n1.613 deg. A run from the turned run's state needs the turned geography, so each segment takes the turn from\nTerluna's run: its two surface files, N032_surf_0129.sra and N032_surf_0172.sra (hashes recorded), in place of the\nlab's, and OBLIQ = 1.613 in planet_namelist. Everything else stays as the lab's writer made it. Checks 1 and 2 then\ncompare the files the run reads with Terluna's run's, and the lab's own surface is reported beside them.\n\nThe lab's series still lacks four parts of Terluna's run's physics, which the run's record lists: the equinox's\nregression (PRECSTEP0, PRECYEARS), the cold cloud's factors (ZICERF, ZICEWF), Terluna's snow edits (SNOW*, NSNOW*),\nand the depth test stated in pascals (DPDEEP_BM 20,000), for which the run takes the share 20,000/121,590 of each\ncolumn's surface pressure. The run therefore starts from Terluna's state and adjusts toward the lab's GCM; the\nreported drift by lunar day shows how far.\n\n## Third amendment, 2026-11-29, before the column ran\n\nThe column runs the 1,429 steps its windows cover in place of 1,430: plasim_column.windows starts the first window\nat the segment's first step and ends it at the step before the first output (4 steps), and each later window spans\n5 steps, so the windows end one step short of the segment (plasim_column.prepare refuses a longer column). The\nquantities, quarters and tolerances are unchanged.\n",
+ "runs": {
+  "forcing": "the lab's GCM, ExoPlaSim 3.4.2 with the lab's series of 21 patches (lab 0a772e8), T21, Terluna's fifteen levels, two processes, with Terluna's calibrations of A28R_301k_design_l15_snow_s938_turned_refit_precession (its twilight.dat and lwcorr.dat reproduced byte for byte), the turn taken from that run (its surface files and OBLIQ 1.613, since the lab's writer gives the Moon today's orientation), started from its MOST_REST.00049; segment A two lunar days, segment B one lunar day with NCOLFORCE 1, means every 5 steps and NCOLDUMP 1",
+  "absent_from_the_labs_series": [
+   "the equinox's regression (PRECSTEP0, PRECYEARS)",
+   "the cold cloud's factors (ZICERF, ZICEWF)",
+   "Terluna's snow edits (SNOW*, NSNOW*)",
+   "the depth test in pascals (DPDEEP_BM 20,000), taken as the share 20,000/121,590 of each column's surface pressure"
+  ],
+  "inputs": {
+   "restart": {
+    "path": "/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession/model/MOST_REST.00049",
+    "sha256": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88"
+   },
+   "surface": {
+    "N032_surf_0129.sra": {
+     "path": "/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession/model/N032_surf_0129.sra",
+     "sha256": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626"
+    },
+    "N032_surf_0172.sra": {
+     "path": "/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession/model/N032_surf_0172.sra",
+     "sha256": "bd6cfcbcad70b4d42be9de599e6b7663a9cf75dcc762cb961dde65d0e8ee7e36"
+    }
+   }
+  },
+  "segments": {
+   "a": {
+    "steps": 2860,
+    "wall": "wall 103.84 s, user 201.97 s, sys 1.58 s, max 56268 KB",
+    "output_bytes": 21370320,
+    "build_key": "befb06c8e59f63ec6dac1ad64f05600edea43e19854ca60129fb8ce25f08d8f2",
+    "executable_sha256": "95d87e9e6c0a58fcc9fa95acf024b739d434591a3c43798d11af6f9602ed1772",
+    "restart_sha256": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88"
+   },
+   "b": {
+    "steps": 1430,
+    "wall": "wall 55.73 s, user 105.80 s, sys 1.93 s, max 58304 KB",
+    "output_bytes": 592996064,
+    "build_key": "befb06c8e59f63ec6dac1ad64f05600edea43e19854ca60129fb8ce25f08d8f2",
+    "executable_sha256": "95d87e9e6c0a58fcc9fa95acf024b739d434591a3c43798d11af6f9602ed1772",
+    "restart_sha256": "bcd550741ea37d3e767af11b41320f6ead322cff1dd3ad88d7d6892b967f6d5e"
+   }
+  },
+  "lab_surface": {
+   "files": {
+    "N032_surf_0129.sra": {
+     "lab": "93dd7f206b12821dd14eb2d75f720880b3a68cb1e0a10ec004bd5bdf6a16a086",
+     "terluna": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626"
+    },
+    "N032_surf_0172.sra": {
+     "lab": "fbf1239140de1611f7d81298c4b153cae989c6d87560c578296ffa0fe08e643f",
+     "terluna": "bd6cfcbcad70b4d42be9de599e6b7663a9cf75dcc762cb961dde65d0e8ee7e36"
+    }
+   },
+   "mask_points_differing_from_turned": 531,
+   "orography_largest_difference_from_turned_m": 7704.299,
+   "obliquity_deg": {
+    "lab": 1.5424,
+    "run": 1.613
+   }
+  },
+  "files": {
+   "folder": "/media/projectspace/world-crafting-research/agents/column_forcing",
+   "segment_b_output_sha256": "0a480e7572b374053047f84ae1591c5e775202fb3820fe4f5a7daf4f45296569",
+   "segment_a_status_sha256": "bcd550741ea37d3e767af11b41320f6ead322cff1dd3ad88d7d6892b967f6d5e"
+  }
+ },
+ "site": {
+  "name": "near_side_sea_turned",
+  "lat_deg": -9.24,
+  "lon_deg": -52.01,
+  "half_lat_deg": 5.6,
+  "half_lon_deg": 8.5,
+  "surface": "sea",
+  "row": 18,
+  "point": 56
+ },
+ "column_build": {
+  "folder": "/media/projectspace/world-crafting-research/store/builds/plasim-column-a7db4ad5b5b6737b",
+  "seconds_to_find_or_build": 0.1
+ },
+ "results": {
+  "windows_5_steps": {
+   "seconds": 8.0,
+   "returncode": 0,
+   "quarters": {
+    "rain_mm_day": {
+     "morning": {
+      "gcm": 0.0,
+      "column": 0.0,
+      "difference": 0.0,
+      "limit": 0.5,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 1.1987087706115795,
+      "column": 1.235689250308824,
+      "difference": 0.036980479697244384,
+      "limit": 0.5,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 0.519380005820315,
+      "column": 0.6517082111427652,
+      "difference": 0.13232820532245027,
+      "limit": 0.5,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 0.18368503684845225,
+      "column": 0.041360399581522614,
+      "difference": -0.14232463726692962,
+      "limit": 0.5,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "t_low_k": {
+     "morning": {
+      "gcm": 302.2143772670201,
+      "column": 301.9797690712394,
+      "difference": -0.23460819578070868,
+      "limit": 1.0,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 303.7466033517498,
+      "column": 303.5836852432758,
+      "difference": -0.16291810847400257,
+      "limit": 1.0,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 302.7849073812995,
+      "column": 302.50370142267735,
+      "difference": -0.28120595862213804,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 302.2795238226232,
+      "column": 301.88571213209116,
+      "difference": -0.3938116905320612,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "q_low_g_kg": {
+     "morning": {
+      "gcm": 14.562783243932895,
+      "column": 14.195524593679853,
+      "difference": -0.36725865025304216,
+      "limit": 1.0,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 14.144024454465468,
+      "column": 14.14537586394325,
+      "difference": 0.0013514094777828944,
+      "limit": 1.0,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 14.784414832755713,
+      "column": 14.3954042585093,
+      "difference": -0.38901057424641294,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 14.765306795671792,
+      "column": 14.30250519474304,
+      "difference": -0.4628016009287528,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "theta_e_low_k": {
+     "morning": {
+      "gcm": 327.1983555541088,
+      "column": 325.90103574493605,
+      "difference": -1.297319809172734,
+      "limit": 2.0,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 327.78673767260983,
+      "column": 327.6086423520353,
+      "difference": -0.1780953205745277,
+      "limit": 2.0,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 328.4419654719355,
+      "column": 327.023593220878,
+      "difference": -1.4183722510574626,
+      "limit": 2.0,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 327.80378364402,
+      "column": 326.0558872643367,
+      "difference": -1.7478963796832545,
+      "limit": 2.0,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "theta_e_b_k": {
+     "morning": {
+      "gcm": 319.56638515778513,
+      "column": 318.4754491096206,
+      "difference": -1.090936048164508,
+      "limit": 1.5,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 323.65965603417783,
+      "column": 323.094072086042,
+      "difference": -0.5655839481358385,
+      "limit": 1.5,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 323.98991467393495,
+      "column": 322.9654801979272,
+      "difference": -1.024434476007741,
+      "limit": 1.5,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 322.28873249240627,
+      "column": 320.8017853274097,
+      "difference": -1.486947164996593,
+      "limit": 1.5,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "excess_k": {
+     "morning": {
+      "gcm": 7.631970396323652,
+      "column": 7.4255866353154945,
+      "difference": -0.20638376100815758,
+      "limit": 1.0,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 4.127081638431957,
+      "column": 4.51457026599331,
+      "difference": 0.3874886275613534,
+      "limit": 1.0,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 4.4520507980004425,
+      "column": 4.058113022950868,
+      "difference": -0.39393777504957406,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 5.515051151613647,
+      "column": 5.254101936927136,
+      "difference": -0.26094921468651044,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "vapour_fall_g_kg": {
+     "morning": {
+      "gcm": 6.190765303160463,
+      "column": 5.892393042078811,
+      "difference": -0.29837226108165193,
+      "limit": 1.0,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 3.7309349170082236,
+      "column": 3.9659105401173096,
+      "difference": 0.23497562310908604,
+      "limit": 1.0,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 5.497545253118159,
+      "column": 5.1548127274414215,
+      "difference": -0.3427325256767375,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 6.276702849378048,
+      "column": 5.907518336182632,
+      "difference": -0.36918451319541656,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "theta_e_sat_l_k": {
+     "morning": {
+      "gcm": 330.39775944313413,
+      "column": 330.543021993682,
+      "difference": 0.14526255054784087,
+      "limit": null,
+      "holds": null,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 329.8309227535795,
+      "column": 329.91910405085764,
+      "difference": 0.08818129727814039,
+      "limit": null,
+      "holds": null,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 329.834123616673,
+      "column": 329.84805458260456,
+      "difference": 0.013930965931535866,
+      "limit": null,
+      "holds": null,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 329.98860082562106,
+      "column": 330.1244639162285,
+      "difference": 0.13586309060741542,
+      "limit": null,
+      "holds": null,
+      "records": 71
+     }
+    },
+    "b_l_k": {
+     "morning": {
+      "gcm": -11.071918496230827,
+      "column": -11.652608663129747,
+      "difference": -0.5806901668989202,
+      "limit": null,
+      "holds": null,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": -8.019182804937286,
+      "column": -8.321748477633978,
+      "difference": -0.30256567269669254,
+      "limit": null,
+      "holds": null,
+      "records": 73
+     },
+     "evening": {
+      "gcm": -7.307660986741698,
+      "column": -7.7970964905325815,
+      "difference": -0.4894355037908831,
+      "limit": null,
+      "holds": null,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": -8.78437929623022,
+      "column": -9.55085103069345,
+      "difference": -0.766471734463229,
+      "limit": null,
+      "holds": null,
+      "records": 71
+     }
+    }
+   },
+   "verdict": "PASS",
+   "breaks": []
+  },
+  "windows_50_steps_without_verdict": {
+   "seconds": 4.8,
+   "returncode": 0,
+   "quarters": {
+    "rain_mm_day": {
+     "morning": {
+      "gcm": 0.0,
+      "column": 0.0,
+      "difference": 0.0,
+      "limit": 0.5,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 1.1987087706115795,
+      "column": 0.9385886044115697,
+      "difference": -0.2601201662000099,
+      "limit": 0.5,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 0.519380005820315,
+      "column": 0.012294526284472602,
+      "difference": -0.5070854795358424,
+      "limit": 0.5,
+      "holds": false,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 0.18368503684845225,
+      "column": 0.0,
+      "difference": -0.18368503684845225,
+      "limit": 0.5,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "t_low_k": {
+     "morning": {
+      "gcm": 302.2143772670201,
+      "column": 302.1811181932872,
+      "difference": -0.03325907373289283,
+      "limit": 1.0,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 303.7466033517498,
+      "column": 303.6704020471692,
+      "difference": -0.07620130458059293,
+      "limit": 1.0,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 302.7849073812995,
+      "column": 302.8176089151874,
+      "difference": 0.03270153388791641,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 302.2795238226232,
+      "column": 302.46403788327706,
+      "difference": 0.18451406065383935,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "q_low_g_kg": {
+     "morning": {
+      "gcm": 14.562783243932895,
+      "column": 13.968767370936959,
+      "difference": -0.5940158729959357,
+      "limit": 1.0,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 14.144024454465468,
+      "column": 13.945759452168568,
+      "difference": -0.1982650022968997,
+      "limit": 1.0,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 14.784414832755713,
+      "column": 14.469001925705633,
+      "difference": -0.31541290705007974,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 14.765306795671792,
+      "column": 14.370660089949878,
+      "difference": -0.3946467057219145,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "theta_e_low_k": {
+     "morning": {
+      "gcm": 327.1983555541088,
+      "column": 325.48787895195863,
+      "difference": -1.7104766021501518,
+      "limit": 2.0,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 327.78673767260983,
+      "column": 327.1347369215063,
+      "difference": -0.6520007511035146,
+      "limit": 2.0,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 328.4419654719355,
+      "column": 327.5869417279152,
+      "difference": -0.8550237440202864,
+      "limit": 2.0,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 327.80378364402,
+      "column": 326.8945517849115,
+      "difference": -0.909231859108445,
+      "limit": 2.0,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "theta_e_b_k": {
+     "morning": {
+      "gcm": 319.56638515778513,
+      "column": 319.2323564324923,
+      "difference": -0.3340287252928533,
+      "limit": 1.5,
+      "holds": true,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 323.65965603417783,
+      "column": 323.2759587861829,
+      "difference": -0.3836972479949168,
+      "limit": 1.5,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 323.98991467393495,
+      "column": 324.1600068831497,
+      "difference": 0.17009220921477208,
+      "limit": 1.5,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 322.28873249240627,
+      "column": 322.1230734559345,
+      "difference": -0.16565903647176583,
+      "limit": 1.5,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "excess_k": {
+     "morning": {
+      "gcm": 7.631970396323652,
+      "column": 6.255522519466303,
+      "difference": -1.3764478768573492,
+      "limit": 1.0,
+      "holds": false,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 4.127081638431957,
+      "column": 3.8587781353234307,
+      "difference": -0.2683035031085259,
+      "limit": 1.0,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 4.4520507980004425,
+      "column": 3.426934844765418,
+      "difference": -1.0251159532350242,
+      "limit": 1.0,
+      "holds": false,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 5.515051151613647,
+      "column": 4.7714783289771,
+      "difference": -0.7435728226365468,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     }
+    },
+    "vapour_fall_g_kg": {
+     "morning": {
+      "gcm": 6.190765303160463,
+      "column": 4.91034562524055,
+      "difference": -1.2804196779199124,
+      "limit": 1.0,
+      "holds": false,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 3.7309349170082236,
+      "column": 2.8026663518788975,
+      "difference": -0.9282685651293261,
+      "limit": 1.0,
+      "holds": true,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 5.497545253118159,
+      "column": 4.600644620716259,
+      "difference": -0.8969006324019002,
+      "limit": 1.0,
+      "holds": true,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 6.276702849378048,
+      "column": 5.061364672280254,
+      "difference": -1.2153381770977942,
+      "limit": 1.0,
+      "holds": false,
+      "records": 71
+     }
+    },
+    "theta_e_sat_l_k": {
+     "morning": {
+      "gcm": 330.39775944313413,
+      "column": 329.6425952241606,
+      "difference": -0.7551642189735617,
+      "limit": null,
+      "holds": null,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": 329.8309227535795,
+      "column": 329.44055665083323,
+      "difference": -0.39036610274627037,
+      "limit": null,
+      "holds": null,
+      "records": 73
+     },
+     "evening": {
+      "gcm": 329.834123616673,
+      "column": 329.1853262741684,
+      "difference": -0.6487973425046221,
+      "limit": null,
+      "holds": null,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": 329.98860082562106,
+      "column": 329.09403776863024,
+      "difference": -0.894563056990819,
+      "limit": null,
+      "holds": null,
+      "records": 71
+     }
+    },
+    "b_l_k": {
+     "morning": {
+      "gcm": -11.071918496230827,
+      "column": -10.341504269809828,
+      "difference": 0.730414226420999,
+      "limit": null,
+      "holds": null,
+      "records": 70
+     },
+     "afternoon": {
+      "gcm": -8.019182804937286,
+      "column": -7.621716438417909,
+      "difference": 0.3974663665193763,
+      "limit": null,
+      "holds": null,
+      "records": 73
+     },
+     "evening": {
+      "gcm": -7.307660986741698,
+      "column": -6.496436608170249,
+      "difference": 0.811224378571449,
+      "limit": null,
+      "holds": null,
+      "records": 71
+     },
+     "after_midnight": {
+      "gcm": -8.78437929623022,
+      "column": -7.828819432378903,
+      "difference": 0.9555598638513176,
+      "limit": null,
+      "holds": null,
+      "records": 71
+     }
+    }
+   },
+   "verdict": "FAIL",
+   "breaks": [
+    "rain_mm_day evening",
+    "excess_k morning",
+    "excess_k evening",
+    "vapour_fall_g_kg morning",
+    "vapour_fall_g_kg after_midnight"
+   ]
+  },
+  "drift_by_lunar_day": {
+   "lunar day 1": {
+    "global_mean_surface_temperature_k": 301.1367361383917,
+    "site_surface_temperature_k": 304.8553131103516,
+    "site_rain_mm_day": 0.3847200184026178,
+    "global_mean_rain_mm_day": 2.37594609089297
+   },
+   "lunar day 2": {
+    "global_mean_surface_temperature_k": 301.21634991736687,
+    "site_surface_temperature_k": 305.15093994140625,
+    "site_rain_mm_day": 0.11210466203337432,
+    "global_mean_rain_mm_day": 2.2447561707880457
+   },
+   "lunar day 3": {
+    "global_mean_surface_temperature_k": 301.2431190674563,
+    "site_surface_temperature_k": 305.3851397320941,
+    "site_rain_mm_day": 0.48050125274170546,
+    "global_mean_rain_mm_day": 2.2804152313300863
+   }
+  },
+  "terluna_for_comparison": {
+   "source": "/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession/model/MOST.00049.nc and MOST.00048.nc, read 2026-11-29",
+   "year_49": {
+    "global_mean_surface_temperature_k": 300.89,
+    "global_mean_rain_mm_day": 1.946,
+    "last_lunar_day_global_mean_surface_temperature_k": 300.99,
+    "site_surface_temperature_k": 304.74,
+    "site_rain_mm_day": 1.268,
+    "site_rain_by_lunar_day_mm_day": [
+     1.52,
+     0.66,
+     0.15,
+     2.54,
+     0.27,
+     0.21,
+     0.02,
+     2.74,
+     3.11,
+     0.57,
+     0.38,
+     3.04
+    ]
+   },
+   "year_48": {
+    "global_mean_surface_temperature_k": 300.9,
+    "global_mean_rain_mm_day": 1.926,
+    "site_rain_mm_day": 0.918
+   }
+  },
+  "reading": "The column passes over the warm lunar day at the turned sea site under windows of 2.5 h, every quantity within its tolerance, the narrowest the boundary layer's theta-e after midnight, 1.49 K below the GCM's against 1.5 K; the column's night boundary layer runs 0.37-0.46 g/kg drier. Joined to 25 h the windows break five of the tolerances. From Terluna's state the lab's GCM warms 0.15-0.25 K above Terluna's last lunar day and rains 15-22% more over the planet; the site's rain, 0.11-0.48 mm/day a lunar day, lies within the range of Terluna's own lunar days, 0.02-3.11"
+ }
+}

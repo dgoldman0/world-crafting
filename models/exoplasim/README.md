@@ -964,10 +964,15 @@ processes, under the simplified Betts–Miller scheme with the gust and the simi
 |---|---|---|---|---|---|
 | The Open Moon, fifteen levels | One model day (1,430 steps) from the cold start, then one with the forcing | The Near-side Sea; row 17, point 57 (2.8° S, 315° E) | 2.5 h | PASS | Rain 0.004 mm/day; lowest level 0.15 K, 0.01 g/kg, 0.16 K of θe; θe_B 0.04 K; excess 0.19 K |
 | Earth's control, ten levels | 30 days from the cold start, then 30 with the forcing | The west Pacific's warm pool; row 16, point 29 (2.8° N, 157.5° E) | 3 h | FAIL | Rain 1.4–1.7 mm/day below the GCM's 3.6–5.4 in every quarter; lowest level +0.45 K, +1.8 g/kg, +6.0 K of θe; θe_B +6.4 K; excess 0.5 K; fall 0.45 g/kg |
+| The Open Moon, fifteen levels, warm (29 November 2026) | Two lunar days from Terluna's settled design state at year 49, then one with the forcing (`lab/validation/column_replay_warm.json`) | The Near-side Sea as turned; row 18, point 56 (8.3° S, 309.4° E) | 2.5 h | PASS | Rain 0.14 mm/day; lowest level −0.39 K, −0.46 g/kg, −1.75 K of θe; θe_B −1.49 K; excess 0.39 K; fall 0.37 g/kg |
 
 The Moon's test runs start from ExoPlaSim's cold state, and after one model day the Near-side Sea's lowest level stood
 at 240–258 K with 0.2–0.4 g/kg of vapour, a column below freezing that rained 2.6 mm/day in the afternoon and almost
-nothing else; its pass says little of the 301 K design climate whose boundary layer the mixing tests address. Earth's
+nothing else; its pass says little of the 301 K design climate whose boundary layer the mixing tests address, which
+the warm check of 29 November 2026 takes up. Its forcing run starts the lab's GCM from Terluna's year-49 state, on
+Terluna's turned surface and tilt, and there the column held a whole warm lunar day at the turned sea site within
+the rules, its night boundary layer drifting 0.4 g/kg drier and its θe_B after midnight 1.49 K below the GCM's
+against the tolerance of 1.5 K; joined to 25 h, the same windows break five tolerances. Earth's
 warm pool convects within days of a cold start, and there the column kept the lowest level's vapour within 0.5 g/kg of
 the GCM's for 6–11 days under windows of 30 min to 6 h, and then left it. Its lower free troposphere cooled until its
 saturation θe stood 7 K below the GCM's, its boundary layer's θe rose 6 K, the simplified Betts–Miller scheme gave way
@@ -995,9 +1000,11 @@ the results above.
 
 **Limits.**
 
-- In a warm, convecting column the replay follows the GCM for days and then settles into a state of its own; a
-  lunar day's replay at a convecting sea point needs either windows refreshed from the GCM's state or the free
-  troposphere held to the GCM's, choices the mixing tests make before they start.
+- In a warm, convecting column the replay follows the GCM for a time and then settles into a state of its own: at
+  Earth's warm pool after 6–11 days, while at the Open Moon's warm sea a lunar day under 2.5 h windows stayed within
+  the rules, its boundary layer drifting drier by night toward the edge of their θe_B tolerance. A replay longer than
+  that, or at a point that drifts sooner, needs windows refreshed from the GCM's state or the free troposphere held
+  to the GCM's, choices the mixing tests make before they start.
 - The forcing records one trajectory of the GCM: a column whose physics changes keeps the GCM's dynamics, so that
   its circulation answers nothing the column does.
 - PlaSim applies each physics tendency over 2π/`ntspd` of its own scaled time, which `ww`, 2π over the sidereal day,

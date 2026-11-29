@@ -63,7 +63,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | A10 | ExoPlaSim, low-I/O output | `hus` in the mean output is the humidity held from the last output step, where every other field is a mean; the held field is absent from the restart, so each year file's first record holds about 2% of the vapour | 10-27, Terluna `domain/climate` 984606a5 | None in the model; a reader's rule (Terluna's `climate/gcm/year_files.py`, the lab's `python/climate/gcm/year_files.py` since 11-16) | Read as means, the records misplace the humidity by half an interval, and two windows in every 120 meet air about half as humid | Open in the model; read by rule in Terluna and in the lab; the true mean as a further output still to port | R, P |
 | A11 | CM1 r22.0 | The MM5 surface layer (`sfcmodel = 2`) sets its roughness lengths for heat and moisture over water alone and copies them to the output at every point, so `z0t` and `z0q` over land hold unset memory | 11-11, `lab` 3174a0e | None; a reader takes both over water alone | Output and domain averages alone: NaN or 9.5 × 10²² m over land in the lab's test builds; the model reads neither back, and no analysis of Terluna's or the lab's reads either | Open | L |
 | A12 | CM1 r22.0 | After a restart the large-scale nudging counts its windows again from the first, one a step, since the restart files keep no count (`lsnudge.F`, `solve1.F`) | 11-17, the lab's port of the damped gravity wave | `nudge_window_by_time` (0): the lab's series, patch 12, moves the count on at each step until the window holds the step's time; `gcm_site` writes it on for every forced case; the lab's job wrapper also writes each segment's windows from its start | Each one-day segment of Terluna's boxes after the first nudged its wind and held air toward earlier windows for as many steps as windows had passed: 35 steps, 47 minutes of model time, at the sea box's thirtieth; under a coupled wind, the damped gravity wave or the weak temperature gradient, the box's own ascent answers those windows too | Fixed in the lab's series; open upstream | L, R |
-| A13 | CM1 r22.0 | The restart files keep none of the radiation's diagnostics, so a restarted run writes the fluxes at the top and the ground, the cloud's forcing and fraction and the Sun's angles unset until its next radiation call | 11-18, the lab's fix of A12 | None | The model's state and every output after the next radiation call agree with the run done whole; the outputs, domain means and statistics a run writes between a restart and that call carry the unset values. Whether Terluna's segmented boxes wrote any such record, and whether the paper counts it, is open | Open | L |
+| A13 | CM1 r22.0 | The restart files keep none of the radiation's diagnostics, so a restarted run writes the fluxes at the top and the ground, the cloud's forcing and fraction and the Sun's angles unset until its next radiation call | 11-18, the lab's fix of A12 | None | The model's state and every output after the next radiation call agree with the run done whole; the field outputs and domain means a run writes between a restart and that call carry the unset values. Checked on 11-29: no record behind Terluna's radiation readings fell inside the interval, so the paper leaves it out of its count | Open; met by no lunar reading | L |
 | A14 | ExoPlaSim 3.4.2 | Two clocks: the dynamics, and the physics' tendencies they carry, step `sidereal_day/ntspd` seconds (`delt` = 2π/`ntspd` in units of the rotation, `ww` = 2π/`sidereal_day`), while the physics' own clock, the surface, the slab sea and the Sun step `deltsec` = `day_24hr`/`mtspd` (plasim.f90) | 11-18, the lab's column driver | None | 0.27% on Earth's control; on the Moon the air advances 1,651 s a step against the ground's, the sea's and the Sun's 1,800 s, so that it lives a 27.3-day day under a 29.5-day Sun. Each part balances its own rates, so the error falls on timing; unmeasured on any climate | Open | L |
 | B1 | CM1 | `g = 9.81` in dynamics, RRTMG, CAPE and Morrison; Morrison fall speeds and caps at Earth's g | 09-27, 16319e1 | `TERLUNA_G` build constant, which the namelist's `world_g` replaces in the lab's series (patch 06, default the build's value); fall speeds × (g/9.81)^((B+1)/3) | Required for any lunar run | Fixed | R |
 | B2 | WRF-ELEC NSSL | `gr = 9.8` twice; fall-speed laws at Earth's g | 10-02 a21a615; 10-04 6027230 | `TERLUNA_G`, still compiled in beside the lab's patch 06; same scaling | Required | Fixed | R |
@@ -398,21 +398,34 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
 
 - **Defect.** CM1's restart files keep the radiation's tendencies, which the model's state needs, and none of the
   diagnostics that the radiation sets for output: the fluxes at the top and at the ground, the cloud's forcing and
-  fraction, and the Sun's angles. A restarted run writes those fields unset in every output, domain mean and
-  statistics record that falls between the restart and its next radiation call.
+  fraction, and the Sun's angles. A restarted run writes those fields unset in every field output and domain mean
+  that falls between the restart and its next radiation call.
 - **Found** on 2026-11-18 in the restart checks of the lab's patch 12, single scratch runs: a lunar box restarted
   after one hour wrote the run done whole byte for byte from its next radiation call on, 1,800 s later, with or
   without patch 12, and alike in a control on the series before it with one nudging window. The checks of patches 10
   and 11 wrote no record inside that interval, so they met none of it.
 - **Effect.** The model's state is untouched. A record written inside the interval misreports the radiation, and a
-  domain mean over an interval that begins at a restart takes the unset values for the interval's first steps. Terluna
-  ran its boxes in one-day segments with 3-hourly outputs; whether any of its outputs, domain means or statistics fell
-  inside the interval after a restart, and so whether its radiation readings (the gap test's R8 among them) meet the
-  defect, is unchecked.
+  domain mean over an interval that begins at a restart takes the unset values for the interval's first steps. CM1's
+  field outputs and domain diagnostics hold those fields (`domaindiag.F` 51-54); its statistics hold none of them.
+  The restart files keep the radiation's tendencies, its surface fields and the `rad2d` array (`restart_write.F`
+  from 1119), and leave out the flux arrays, the cloud fraction and the Sun's angles that those records read.
+- **Checked on 2026-11-29** on Terluna's runs, read only (research drive, `agents/a13_check/`). At a restart CM1
+  counts each record's timer from the restart's time (`restart_reset_frqtim`, which every one of Terluna's 112
+  segmented runs with radiation sets) and takes the next radiation call from the restart file, within `dtrad`,
+  1,800 s, of the restart; within a step it calls the radiation before it writes any record (`cm1.F` 4032 against
+  4211, 4295 and 4409). Of the timers CM1 printed at 3,709 restarts in 113 runs, 33 at 19 restarts put a record before
+  the next call: field outputs and domain means of the three electrified boxes at 0° E
+  (`box_0e_elec_corrected_storms_first` and `_second`, two outputs each; `box_0e_elec_fine`, an output and a domain
+  mean after each of six restarts), whose readers take storms, charge, snow and moisture and no radiation field;
+  statistics of seven grid-spacing sea boxes, which hold no radiation; and two pair runs that carried no radiation.
+  The radiation readings themselves, the gap test's R8 among them, come from the design-years and turned-years boxes
+  and the rings, whose first records after a restart fall 3,600 s or more after it. No lunar reading met the defect.
 - **Status.** Open, upstream and in the lab. A reader of a segmented run can drop the records inside the interval
   after each restart, and a fix would have the restart files keep the diagnostics or call the radiation at a
-  restart's first step. Whether it counts among the released codes' defects in the paper waits for its effect on the
-  lunar runs.
+  restart's first step. The lab's boxes meet none of it while every record kind that holds the radiation's fields
+  comes at `dtrad` or longer, as the coupling test's do (`lab/studies/open-moon-couplings.toml`). Since no lunar
+  reading met it, the paper leaves A13 out of its count of the released codes' defects, by the rule PLAN.md set
+  for it.
 
 ### A14. ExoPlaSim 3.4.2: the dynamics' clock and the physics' (L; open)
 

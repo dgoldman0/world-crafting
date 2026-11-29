@@ -251,6 +251,10 @@ def checked_settings(item) -> dict:
     if read is not None and not (isinstance(read, list) and len(read) == 2 and 0 <= read[0] < read[1] <= days):
         raise SpecError(f'{where}: read_solar_days names the first and last solar day read, within the run\'s '
                         f'{days}, where it is {read!r}')
+    keep = s.get('keep_restarts')
+    if keep is not None and (isinstance(keep, bool) or not isinstance(keep, int) or keep < 0):
+        raise SpecError(f'{where}: keep_restarts counts the newest restart sets a run keeps, 0 for every one, where it '
+                        f'is {keep!r}')
     check_intervals(s['unscaled'], where)
     for name in ('radiation_s', 'nudge_tau_s', 'wind_nudge_tau_s'):
         value = s['unscaled'][name]
@@ -719,7 +723,7 @@ def write_case(library: Library, study_id: str, name: str, *, store: Path, overr
         run=dict(length_s=v['length_s'], solar_days=v['solar_days'], restart_s=v['restart_s'],
                  segment_s=float(u['segment_s']), output_s=float(u['output_s']),
                  diagnostics_s=float(u['diagnostics_s']), stats_s=float(u['stats_s']),
-                 read_solar_days=s.get('read_solar_days'),
+                 read_solar_days=s.get('read_solar_days'), keep_restarts=int(s.get('keep_restarts') or 0),
                  windows=dict(folder=WINDOWS, bins=len([n for n in inputs['files'] if n.startswith('lsnudge_')]),
                               window_s=window_s, start_hour_deg=v['start_hour_deg'],
                               rule="the job wrapper writes each segment's windows, numbered from the one that holds "

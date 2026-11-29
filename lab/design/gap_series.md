@@ -208,14 +208,22 @@ series writing the forcing). Given the GCM's state at each step, the column retu
 (`lab/tests/test_plasim_column.py`). Run freely under the one-way forcing, it passed its rules over a lunar day of a
 cold test run on the Moon and left the GCM at Earth's warm pool, its lowest level's vapour 0.5 g/kg off after 6–11
 days with windows of 30 minutes to 6 hours (`lab/validation/column_replay.json`) [code; calc]. The mixing tests of
-B32 therefore read a settled warm forcing run: a few lunar days of the lab's GCM from Terluna's settled state, with
-patch 21's output on (decided 29 November 2026; `PLAN.md`), run at the author's word.
+B32 therefore read a settled warm forcing run, which ran on 29 November 2026 (research drive,
+`agents/column_forcing/`; `lab/validation/column_replay_warm.json`): three lunar days of the lab's GCM from Terluna's
+year-49 state, two to adjust and one with patch 21's output on, on Terluna's turned surface and tilt, since the
+lab's writer still gives the Moon today's orientation [code]. Under 2.5 h windows the column held that warm lunar
+day at the turned sea site within every tolerance of its check, its night boundary layer 0.4 g/kg drier and its
+boundary layer's θe after midnight 1.49 K below the GCM's against a tolerance of 1.5 K; joined to 25 h, the windows
+broke five tolerances [calc]. From Terluna's state the lab's GCM, which lacks four parts of Terluna's physics,
+warmed 0.15–0.25 K above Terluna's last lunar day and rained 15–22% more over the planet [calc]. The mixing tests
+themselves wait for the author's word.
 
 The coupling test itself stands ready as the study `open-moon-couplings` (`lab/studies/`): five sea boxes forced by
 Terluna's present design climate, the imposed ascent, the DGW against the GCM's column, against the imposed box's
-own mean and at the planet's scale, and the weak temperature gradient, at about 4–5 four-thread hours each. By the
+own mean and at the planet's scale, and the weak temperature gradient, at about 4.0 four-thread hours each. By the
 decision of 29 November 2026 the boxes write their three-dimensional fields once a day and keep their newest two
-restarts, under 3 GB a box (`lab/design/plan.md`, stage 3's costs). Their runs wait for the author's word.
+restarts, 2.6 GB a box by the lab's estimate (`python -m worldlab plan open-moon-couplings`), and the domain means
+the test reads stay every 3 hours. Their runs wait for the author's word.
 
 ## First steps, at the author's word [prop]
 

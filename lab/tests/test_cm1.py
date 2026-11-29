@@ -194,6 +194,8 @@ def test_the_producer_holds_every_module_and_constant_the_writer_computes_with()
     (BOX + '[crm.box.set]\n"unscaled.segment_s" = 2700.0\n', 'no whole number of restart intervals'),
     (BOX + '[crm.box.set]\n"unscaled.output_s" = 7000.0\n', 'divides no segment'),
     (BOX + '[crm.box.set]\n"unscaled.stats_s" = 0.0\n', 'positive'),
+    (BOX.replace('kind = "box"', 'kind = "box"\nkeep_restarts = -1'), 'keep_restarts counts'),
+    (BOX.replace('kind = "box"', 'kind = "box"\nkeep_restarts = true'), 'keep_restarts counts'),
 ])
 def test_what_the_thin_path_cannot_write_is_refused(tmp_path, body, match):
     lib = _probe(tmp_path, body)
@@ -202,6 +204,24 @@ def test_what_the_thin_path_cannot_write_is_refused(tmp_path, body, match):
             cm1.case_key(lib, 'probe', 'box', store=tmp_path / 'store')
         else:
             cm1.values(lib, 'probe', 'box')
+
+
+def test_the_coupling_boxes_write_their_fields_once_a_day_and_keep_their_newest_two_restart_sets():
+    """The decision of 29 November 2026 (PLAN.md): every box of the coupling test writes its fields in three dimensions
+    once a day and keeps its newest two restart sets, about 2.6 GB a box by the estimate, while the domain means the
+    test reads stay every 3 hours; every record that holds the radiation's diagnostics (fields, domain means) falls a
+    radiation interval or more after a restart, so a segmented box meets none of defect A13."""
+    study = LIB.study(STUDY)
+    assert set(study.crm) == {'sea_imposed', 'sea_dgw', 'sea_dgw_self', 'sea_dgw_planet', 'sea_wtg'}
+    for name in study.crm:
+        v = cm1.values(LIB, STUDY, name)
+        s, u = v['settings'], v['settings']['unscaled']
+        assert (u['output_s'], u['diagnostics_s'], s['keep_restarts']) == (86400.0, 10800.0, 2), name
+        assert min(u['output_s'], u['diagnostics_s']) >= u['radiation_s'], name
+        est = jobs.estimate_for(s['columns']['nx'], s['columns']['ny'], len(v['zw']) - 1, v['scaled']['time_step_s'],
+                                v['length_s'], u['output_s'], v['restart_s'], diagnostics_s=u['diagnostics_s'],
+                                keep_restarts=s['keep_restarts'])
+        assert est['restarts_kept'] == 2 and est['disk_bytes'] < 3.0e9, (name, est['disk_bytes'])
 
 
 # The cases written from Terluna's present design climate, read in place.
@@ -363,6 +383,8 @@ def test_the_imposed_box_differs_from_terlunas_turned_sea_box_by_its_causes(writ
         ('param1', 'dy'): 'as dx',
         ('param1', 'dtl'): "the lab's step is 40 s scaled by rule 9, the spin term's 5 parts per million",
         ('param1', 'timax'): 'four solar days cut to whole restarts, where Terluna ran 59.06 days',
+        ('param1', 'tapfrq'): 'the fields in three dimensions once a day, decided for the coupling test on 29 '
+                              'November 2026, where Terluna wrote them every 3 hours',
         ('param1', 'dz'): 'the top scaled by rule 9',
         ('param3', 'rdalpha'): "Terluna's rounded to 8 places; the lab's scaled by rule 9",
         ('param3', 'l_inf'): "Terluna's rounded to 0.1 m; the lab's scaled by rule 9",
