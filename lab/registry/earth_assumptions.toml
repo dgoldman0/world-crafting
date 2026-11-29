@@ -1,4 +1,4 @@
-# The registry of Earth assumptions: a seed of twenty-five entries in draft schema 0 (lab/design/architecture.md,
+# The registry of Earth assumptions: a seed of twenty-six entries in draft schema 0 (lab/design/architecture.md,
 # "The registry of Earth assumptions and the reach report"). Ids are the defect log's (notes/defect_log.md) where
 # it has one; the rest are named by model. Conditions are all-of lists of tests on derived quantities (q),
 # specification fields (field), the run's settings (config: its model's defaults with the study's changes) or a
@@ -52,6 +52,21 @@ repair = { patch = "lab/01-the-simple-boundary-layers-tendencies-per-unit-mass",
 action = "require-switch"
 note = "a coding defect of CM1's own, whose fix PLAN.md's porting table has the registry require in every run with ipbl = 2, so cm1/defaults takes it on (physics.pbl_per_mass = true) and a case that turns it off is refused unless overridden; Terluna's build moon_omp_rain_law_pbl made the same fix, with which its boxes' boundary layer passed on 0.995-1.000 of the evaporation; the lab's runs have yet to measure its effect (plan stage 3)"
 evidence = ["notes/defect_log.md A9", "notes/cm1.md, The simple boundary layer's density", "PLAN.md, Porting: confidence, form and cost"]
+
+[[entry]]
+id = "A14"
+model = "exoplasim"
+where = "plasim/src/plasim.f90, master (delt = 2 pi/ntspd, the dynamics' step in units of the rotation) and readnl (ww = 2 pi/sidereal_day, ntspd the whole physics steps of the solar day)"
+form = "latent defect"
+assumes = "a sidereal day of ntspd physics steps, so that 2 pi/ntspd of the rotation spans the physics' step"
+when = [{ q = "exoplasim_dynamics_step_departure", outside = [-0.01, 0.01] },   # proposed: 1%, about four times the Earth control's 0.27%
+        { config = "exoplasim.switches.dynamics_step", ne = "physics" }]
+effect = "the air's dynamics, and the physics' tendencies they carry, advance sidereal_day/ntspd seconds in each step in which the physics, the ground, the slab sea and the Sun advance the physics' step: 0.27% less on the Earth control, which the entry leaves silent, 8.3% less on the Moon, whose air then lives 27.3 days of its own time in each 29.5-day day of the Sun, and 0.50% more on a 1.026-day Mars, where ntspd rounds 49.4 steps of the solar day down to 49; the effect on a climate is unmeasured"
+state = "repaired"
+repair = { patch = "22-dynamics-step-from-physics", switch = "NDYNSTEP", value = 1, default = 0, setting = "exoplasim.switches.dynamics_step" }
+action = "warn"
+note = "the quantity is sidereal_day/(ntspd deltsec) - 1 by PlaSim's own calendar (worldlab.derive, dynamics_step_departure): the sidereal day's shortfall from the solar day, 1/N of ExoPlaSim's N days a year, makes it negative, and ntspd's integer division of the solar day by the step adds a positive part of up to one step's share, which cancels the shortfall at rotations of 1.5 and 2 days under 30-minute steps; at 30-minute steps the departure exceeds 1% at every rotation slower than about 4.9 days, worlds locked to their star among them, and at faster rotations it follows ntspd's rounding, reaching 1.7% between 1 and 2 days and 6% below a day, so that there the warning comes and goes with the period; the repair sets delt = ww deltsec, so that the dynamics advance the physics' step; the action is a warning, since each fix enters the lab opt-in (PLAN.md) and the two-year run that sizes the fix's effect waits for the author's word; patch 22 at its default runs PlaSim's step byte for byte, and its effect on a climate is unmeasured"
+evidence = ["notes/defect_log.md A14", "models/exoplasim/README.md, The dynamics on the physics' step (patch 22)", "lab/tests/test_dynamics_step.py", "lab/validation/dynamics_step.json"]
 
 [[entry]]
 id = "B1"

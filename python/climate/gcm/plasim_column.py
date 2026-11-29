@@ -22,7 +22,9 @@ single-process form reads latitudes a process of one row lacks; and oroini, whic
 rivers. Everything else is PlaSim's code as the GCM compiles it.
 
 The step. The column's master steps every grid point of the row through the physics in gridpointd's order: miscstep
-(the humidity fixer), fluxstep, radstep, rainstep, surfstep, carbonstep and hurricanestep. The state the physics sees
+(the humidity fixer), fluxstep, radstep, rainstep, surfstep, carbonstep and hurricanestep, on the GCM's own step of the
+dynamics, which column_namelist hands it from the GCM's plasim_namelist: PlaSim's 2 pi/ntspd of the rotation, or the
+physics' step where the GCM states patch 22's NDYNSTEP 1 (defect log A14). The state the physics sees
 comes from the GCM in one of two modes. In mode 1 the column starts from the GCM's state at its first step and steps
 on under the dynamics' tendencies of each window of the GCM's forcing (patch 21, codes 241-245), which the GCM writes
 as the storage of the state its physics sees less its physics' tendencies. With the scheme 'forward', the default,
@@ -419,7 +421,8 @@ def prepare(folder, gcm_folder, restart, *, row: int, steps: int, points=None, s
     `given` (mode 2), a list of states as `start` gives them, one a step, each step's state is the GCM's. `points`
     lists the row's grid points (1 to NLON) written to column_output, all of them by default. `changes` sets entries
     of the GCM's namelists in the column's copies, by file and name, such as a test of the vertical diffusion's
-    mixing length: {'fluxmod_namelist': {'VDIFF_LAMM': 966.4}}."""
+    mixing length: {'fluxmod_namelist': {'VDIFF_LAMM': 966.4}}. column_namelist hands the column the GCM's step of the
+    dynamics, as its plasim_namelist states it (`dynamics_step`)."""
     folder, gcm_folder = Path(folder), Path(gcm_folder)
     if (windows is None) == (given is None):
         raise ValueError('the column takes the GCM\'s windows (mode 1) or its states step by step (mode 2)')
@@ -440,8 +443,9 @@ def prepare(folder, gcm_folder, restart, *, row: int, steps: int, points=None, s
     mode = 1 if windows is not None else 2
     if scheme not in SCHEMES:
         raise ValueError(f'the column steps by one of {tuple(SCHEMES)}, where {scheme!r} is given')
+    clock = dynamics_step(folder / 'plasim_namelist')
     (folder / 'column_namelist').write_text(f' &column_nl\n nrow = {row}\n nsteps = {steps}\n nmode = {mode}\n'
-                                            f' nscheme = {SCHEMES[scheme]}\n /\n')
+                                            f' nscheme = {SCHEMES[scheme]}\n ndynclock = {clock}\n /\n')
     stack = lambda s: np.stack([s['t'], s['q'], s['u'], s['v']], axis=-1)
     out = [record(np.array([len(windows['steps']) if mode == 1 else len(given), len(points)], '<i4')),
            record(np.array(points, '<i4')), record(np.array([start['psurf']], '<f8'))]
@@ -461,6 +465,19 @@ def prepare(folder, gcm_folder, restart, *, row: int, steps: int, points=None, s
             out.append(record(stack(s).astype('<f8'), np.asarray(s['ps'], '<f8'), np.asarray(s['dqt'], '<f8')))
     (folder / 'column_input').write_bytes(b''.join(out))
     return folder
+
+
+def dynamics_step(path) -> int:
+    """The GCM run's step of the dynamics from its plasim_namelist: NDYNSTEP of patch 22, 0, PlaSim's own step, where
+    the namelist states none. The column's master steps by it, since the humidity fixer hands the dynamics its change
+    over the dynamics' two steps, and the column's gqdt is the GCM's only on the GCM's own step."""
+    found = re.findall(r'^\s*NDYNSTEP\s*=\s*([^\s,/]+)', Path(path).read_text(), flags=re.M | re.I)
+    if len(found) > 1:
+        raise ValueError(f'{path} states NDYNSTEP {len(found)} times')
+    value = int(found[0]) if found else 0
+    if value not in (0, 1):
+        raise ValueError(f'{path}: NDYNSTEP is 0 or 1, where it is {value}')
+    return value
 
 
 def namelist_with(text: str, entries: dict) -> str:

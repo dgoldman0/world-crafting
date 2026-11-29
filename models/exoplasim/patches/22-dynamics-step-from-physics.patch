@@ -1,0 +1,69 @@
+--- a/plasim/src/plasimmod.f90
++++ b/plasim/src/plasimmod.f90
+@@ -230,6 +230,8 @@
+       real :: deltsec2 =  0.0 ! timestep [sec] * 2
+       real :: delt            ! deltsec * Omega (ww)
+       real :: delt2           ! 2 * delt
++      integer :: ndynstep = 0 ! Lab (plasim_nl): 0 steps the dynamics by 2 pi/ntspd of the rotation, PlaSim's step;
++                              ! 1 by the physics' step deltsec times ww, as the declaration of delt states it
+       real :: dtep  =     0.0
+       real :: dtns  =     0.0
+       real :: dttl  =     0.0  ! Tidally-locked substellar-antistellar temperature diff. [K]
+--- a/plasim/src/plasim.f90
++++ b/plasim/src/plasim.f90
+@@ -234,6 +234,7 @@
+       call mpbci(l_aero  ) ! 1: aerosols enabled
+       call mpbci(ncolforce) ! Lab: 1 writes the forcing of a column
+       call mpbci(ncoldump ) ! Lab: the steps whose physics go to plasim_column
++      call mpbci(ndynstep ) ! Lab: 1 steps the dynamics by the physics' step
+ 
+       call mpbci(nstep   ) ! current timestep
+       call mpbci(mstep   ) ! current timestep in month
+@@ -565,6 +566,7 @@
+          deltsec  = (day_24hr / mtspd) / (2**nkits) !Timestep
+          deltsec2 = deltsec + deltsec
+          delt     = (TWOPI     / ntspd) / (2**nkits) !Fraction of rotation
++         if (ndynstep == 1) delt = ww * deltsec      ! Lab: the physics' step, scaled
+          delt2    = delt + delt
+          if (mypid == NROOT) then
+             write(nud,*) 'Initial timestep ',jkits,'   deltsec = ',deltsec
+@@ -588,6 +590,7 @@
+       deltsec  = day_24hr / mtspd   ! timestep in seconds
+       deltsec2 = deltsec + deltsec   ! timestep in seconds * 2
+       delt     = TWOPI     / ntspd   ! timestep scaled
++      if (ndynstep == 1) delt = ww * deltsec ! Lab: the physics' step, scaled, so that delt2 / ww = deltsec2
+       delt2    = delt + delt
+       call makebm
+ 
+@@ -1233,7 +1236,7 @@
+                    , psurf   , ptop    , ptop2   , taucool              &
+                    , restim  , t0      , tfrc    , nstratosponge        &
+                    , sigh    , nenergy , nener3d , nsponge , dampsp     &
+-                   , l_aero  , ncolforce, ncoldump
++                   , l_aero  , ncolforce, ncoldump, ndynstep
+ !
+ !     preset namelist parameter according to model set up
+ !
+@@ -1259,6 +1262,9 @@
+ 
+       open(11,file=plasim_namelist,form='formatted')
+       read (11,plasim_nl)
++      if (ndynstep /= 0 .and. ndynstep /= 1) then   ! Lab
++         call mpabort('plasim_nl: NDYNSTEP is 0, PlaSim''s step, or 1, the physics'' step')
++      endif
+       
+       if ((NLEV==20) .and. (nrdrag==1) .and. (neqsig.ne.5)) then
+          tfrc(1)      =  20.0 * day_24hr !day_24hr
+@@ -1406,6 +1412,12 @@
+       write(nud,'("* Timestep          :",f8.3," [min] *")') mpstep
+       write(nud,'("* Timesteps / write :",i8,"       *")') nafter
+       write(nud,'("* Timesteps / day   :",i8,"       *")') ntspd
++      if (ndynstep == 1) then  ! Lab: the seconds a step of the dynamics and of the physics advances
++         write(nud,'("* Dynamics step     :",f10.3," [s] *")') day_24hr / mtspd
++      else
++         write(nud,'("* Dynamics step     :",f10.3," [s] *")') sidereal_day / ntspd
++      endif
++      write(nud,'("* Physics step      :",f10.3," [s] *")') day_24hr / mtspd
+       if (iyea  > 1 .and. imon == 0) then
+          write(nud,'("* Simulation time:  ",i7,"  years *")') iyea
+       else if (iyea == 1 .and. imon == 0) then

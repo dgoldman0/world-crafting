@@ -335,7 +335,12 @@ on them (`notes/geography.md`):
   "similarity" for the table's reference time scaled by rule 9 from the reference state it states, the reference
   humidity, the parcel's mixing, its inhibition limit, the depth test as a share of each column's surface pressure
   (`DSIGDEEP_BM`), the mixing steps within each layer and the shallow cap. The scheme is refused on a series without
-  patch 18, and a setting away from its patch's default on a series without that patch.
+  patch 18, and a setting away from its patch's default on a series without that patch. `dynamics_step` becomes
+  `NDYNSTEP` in plasim's namelist through patch 22, written where the run's series holds it: `plasim`, the default,
+  0, PlaSim's step of the dynamics, 2π/`ntspd` of the rotation, which advances the air `sidereal_day/ntspd` seconds
+  in each step of the physics' `deltsec`, and `physics` 1, the physics' step (defect log A14). `physics` is refused
+  on a series without the patch, and registry entry A14 warns where PlaSim's step departs more than 1% from the
+  physics'.
 - **The levels.** A run's `levels` is the released model's count, 10 by default, or the table of a set generated
   for the world: `scale_height_m`, a number of metres or "scenario" for the scenario's own at its reference
   temperature, `upper`, the count of the released model's highest half levels kept, and `interfaces_m`, the heights

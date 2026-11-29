@@ -131,3 +131,38 @@ def test_a_stopping_entry_the_context_cannot_evaluate_stops_the_run_unless_overr
     # B1's first test fails at Earth's gravity, so the entry holds nothing whatever its second lacks.
     earth = _context(gravity_m_s2=9.81, cm1_build_gravity_departure=float('nan'))
     assert registry.evaluate(ENTRIES, 'cm1', earth)['stops'] == []
+
+
+def _plasim_context(world: str, scenario: str, **switches) -> dict:
+    """An ExoPlaSim run's context: its defaults with `switches`, and the planet record under them."""
+    settings = json.loads(json.dumps({k: v for k, v in LIB.defaults('exoplasim/defaults').items()
+                                      if k not in ('schema', 'id')}))
+    settings['switches'].update(switches)
+    w, s = LIB.world(world), LIB.scenario(scenario)
+    from worldlab import derive
+    return dict(q=derive.planet(w, s, exoplasim=settings), world=w, scenario=s, settings=settings)
+
+
+def test_a14_warns_where_plasims_dynamics_step_departs_from_the_physics_step_and_the_run_keeps_it():
+    """A14 warns where PlaSim's own step of the dynamics, sidereal_day/ntspd, departs more than 1% from the physics'
+    step, a proposed threshold, and the run keeps that step: the Open Moon, 8.3% short, and the seed waterworld locked
+    to its star, alike; the Earth control's 0.27% and Mars's 0.50% stay silent. With patch 22's physics' step the Moon
+    draws no warning. The entry names patch 22's switch with its identity default."""
+    entry = {e['id']: e for e in ENTRIES}['A14']
+    assert (entry['state'], entry['action']) == ('repaired', 'warn')
+    assert entry['when'] == [{'q': 'exoplasim_dynamics_step_departure', 'outside': [-0.01, 0.01]},
+                             {'config': 'exoplasim.switches.dynamics_step', 'ne': 'physics'}]
+    assert (entry['repair']['switch'], entry['repair']['value'], entry['repair']['default']) == ('NDYNSTEP', 1, 0)
+    assert (LAB.parent / 'models' / 'exoplasim' / 'patches' / (entry['repair']['patch'] + '.patch')).exists()
+    line = next(x for x in (LAB / 'registry' / 'earth_assumptions.toml').read_text().splitlines()
+                if 'exoplasim_dynamics_step_departure' in x and 'outside' in x)
+    assert '# proposed' in line
+    warned = lambda *case, **switches: 'A14' in {w['id'] for w in registry.evaluate(
+        ENTRIES, 'exoplasim', _plasim_context(*case, **switches))['warnings']}
+    assert warned('moon', 'moon/open-moon') and warned('waterworld-seed', 'waterworld-seed/gaean-1bar')
+    assert not warned('moon', 'moon/open-moon', dynamics_step='physics')
+    assert not warned('earth', 'earth/control') and not warned('mars', 'mars/breathable-1bar')
+    checks = registry.evaluate(ENTRIES, 'exoplasim', _plasim_context('moon', 'moon/open-moon'))
+    assert 'A14' in checks['checked'] and 'A14' not in {s['id'] for s in checks['stops']}
+    # A CM1 case leaves the entry to ExoPlaSim's runs.
+    assert 'A14' not in registry.evaluate(ENTRIES, 'cm1', _context())['checked']

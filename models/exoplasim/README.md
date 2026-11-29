@@ -1,13 +1,14 @@
 # ExoPlaSim 3.4.2 for a breathable Moon
 
-Twenty-one patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output and time-stepping code
+Twenty-two patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output and time-stepping code
 inside ExoPlaSim 3.4.2, the settings that carry the Moon's orbit and calendar, the level set generated for a world,
 which takes no patch, the design case's namelists and input tables, and a column of PlaSim's own physics that the
 twenty-first patch's forcing drives. The first
 ten patches are Terluna's and the eleventh the world-crafting lab's; the lab wrote the twelfth to the twentieth
-from Terluna's later code, and the twenty-first is its own. Each patch adds a namelist switch, patch 14 a third value
-of PlaSim's own `NEVAPPREC` and patch 18 a second value of its own `NPRC`, whose defaults reproduce ExoPlaSim as
-released, and each of patches 11 to 21 at its default reproduces the build of the patches before it. Correctness, limits and room for improvement are in
+from Terluna's later code, and the twenty-first and twenty-second are its own. Each patch adds a namelist switch,
+patch 14 a third value of PlaSim's own `NEVAPPREC` and patch 18 a second value of its own `NPRC`, whose defaults
+reproduce ExoPlaSim as released, and each of patches 11 to 22 at its default reproduces the build of the patches
+before it. Correctness, limits and room for improvement are in
 [../../notes/exoplasim.md](../../notes/exoplasim.md).
 
 ## Upstream pin
@@ -35,11 +36,12 @@ rm -f plasim/run/most_plasim_*.x      # ExoPlaSim recompiles PlaSim at the next 
 Terluna applied patches 01–06 to its shared installation and 07–10 to a separate copy that every run
 imports first since 2026-10-14, so earlier runs kept their source. Applied in order to a pristine
 3.4.2, patches 01–10 give `radmod.f90` sha256 `a49791572fa8f5b2…` and `rainmod.f90` `44c0668de3e8f7db…`,
-the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 21 follow them, and the
+the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 22 follow them, and the
 whole series gives `radmod.f90` `3a90be4f7e3a4132…`, as patch 16 leaves it, `rainmod.f90` `f8462e2938c40275…`, as
-patch 20 leaves it, `fluxmod.f90` `8534f22f7d10a423…`, as patch 17 leaves it, and `plasimmod.f90`
-`cc3e02181afca5bc…`, `outmod.f90` `fb3881f805444df4…` and `plasim.f90` `3f2dff7f5cca3287…`, as patch 21 leaves
-them (`expected-series.sha256`). The lab compiles each point of the series as
+patch 20 leaves it, `fluxmod.f90` `8534f22f7d10a423…`, as patch 17 leaves it, `outmod.f90` `fb3881f805444df4…`, as
+patch 21 leaves it, and `plasimmod.f90` `bf0398d2321f2fcf…` and `plasim.f90` `000964ae7a9c7cf0…`, as patch 22
+leaves them (`expected-series.sha256`). `models/check_patches.sh` reproduces these digests under the locale the
+lab's builds pin, `LC_ALL=en_US.UTF-8`. The lab compiles each point of the series as
 a build of its own (`lab/worldlab/builds.py`).
 
 ## The patches
@@ -67,6 +69,7 @@ a build of its own (`lab/worldlab/builds.py`).
 | 19 | `betts-miller-depth-test` | `DSIGDEEP_BM`, `NSUB_BM` (rainmod) | 0, 1 | The cloud-depth test: deep convection only where the parcel's cloud, from the condensation level to the top, spans more than the share `DSIGDEEP_BM` of the column's surface pressure; and the parcel's mixing taken in `NSUB_BM` steps within each layer | Capability, its depth a share of the surface pressure where Terluna's is 200 hPa; written by the lab from Terluna's code |
 | 20 | `betts-miller-shallow-cap` | `NSHCAP_BM` (rainmod) | 0 | 1, with the depth test: a column the scheme hands to the shallow scheme takes a top within the depth test's share above its condensation level, which `mkshallow` keeps in place of PlaSim's 700 hPa | General repair of an Earth value (B34) for the Betts–Miller scheme; written by the lab from Terluna's code |
 | 21 | `column-forcing` | `NCOLFORCE`, `NCOLDUMP` (plasim) | 0, 0 | `NCOLFORCE` 1: at each output, the dynamics' tendencies of temperature, vapour, the winds and the surface pressure's log over the window since the last output, the storage of the state the physics sees less the physics' tendencies, with that state (codes 241–250); `NCOLDUMP` n: the physics' inputs and outputs at every grid point over a run's first n steps, to `plasim_column` | Diagnostic: the model's state stays as it was; the lab's own, the forcing of a column of PlaSim's physics (`python/climate/gcm/plasim_column.py`) |
+| 22 | `dynamics-step-from-physics` | `NDYNSTEP` (plasim) | 0 (PlaSim's step) | 1: steps the dynamics, and the physics' tendencies they carry, by the physics' step, `delt` = `ww` × `deltsec`, in place of 2π/`ntspd` of the rotation, with which the air advances `sidereal_day/ntspd` seconds in each step of the physics, the ground, the slab sea and the Sun | Repair of a defect (defect log A14); the lab's own |
 
 ## The surface gust and the similarity over water (patches 12 and 13)
 
@@ -1005,7 +1008,10 @@ the results above.
   clock: 0.27% short on Earth's control and 8.3% short on the Moon, whose 1,430 steps a model day cover a solar day
   of 2,575,191 s and whose sidereal day is 2,360,592 s. The GCM's storage carries the difference, so the forcing
   holds it in the dynamics' tendencies, and the column applies its physics over the full step; a change of physics in
-  the column then acts about 9% more strongly on the Moon than the same change would in the GCM.
+  the column then acts about 9% more strongly on the Moon than the same change would in the GCM. A GCM run with
+  patch 22's `NDYNSTEP` 1 steps its dynamics by the physics' step, so that its forcing holds the dynamics' own
+  tendencies and a change of physics in the column acts as it would in that GCM; the column takes the GCM's step from
+  its `plasim_namelist`.
 - The column takes its restart and first state from the GCM and steps alone after them; the work PlaSim does across
   processes covers the row, as the table states.
 - Untested: the column on a generated level set other than Terluna's fifteen, at T42, in single precision, and on a
@@ -1027,6 +1033,144 @@ quarter beside the GCM's and CM1's:
   (`climate/gcm/pbl_fortran.py` on `domain/climate` at `29af5c16`), joins the series first as a patch with its
   switch off by default and its identity test; the column is then built from that series and the switch set in its
   fluxmod namelist.
+
+## The dynamics on the physics' step (patch 22)
+
+PlaSim counts its spectral model's time in units of the rotation: `ww` = 2π/`sidereal_day` (`readnl`), and `master`
+steps the dynamics by `delt` = 2π/`ntspd`, where `ntspd` is the count of whole physics steps in the solar day. Each
+step therefore advances the dynamics, and the physics' tendencies that `gridpointd` divides by `ww` and hands them, by
+`delt`/`ww` = `sidereal_day/ntspd` seconds, while the physics computes those tendencies over `deltsec` =
+`day_24hr`/`mtspd`, the step the land, sea-ice and slab-sea modules take and by which the Sun's clock turns (defect
+log A14). PlaSim's own declaration of `delt` in `plasimmod.f90` names it `deltsec * Omega (ww)`. The two steps differ
+by 0.27% on Earth's control, whose `readnl` sets the sidereal day to 364/365 of 86,400 s over 48 steps, and by 8.3% on
+the Moon, whose 1,430 steps a model day give the air 1,650.763 s a step against the ground's and the Sun's 1,800 s.
+Rounding `ntspd` down to whole steps lengthens the dynamics' step, so the departure takes either sign: on Mars the
+49.39 steps of the solar day round down to 49, and the air there advances 0.50% more than the ground a step
+(`lab/worldlab/derive.py`, `dynamics_step_departure`).
+
+**What changes.** With `NDYNSTEP` 1 in `plasim_nl`, `master` sets `delt` = `ww` × `deltsec` before the run's loop, and
+in each of the initial short steps from that step's own `deltsec`, so that `delt2`/`ww` equals `deltsec2` and every
+part of the model advances the same seconds a step. `makebm` builds the semi-implicit matrices from `delt` after each
+setting, as before. `readnl` prints both steps in seconds to `plasim_diag` and stops the run on any value other than
+0 and 1. At the default, 0, the model computes as released, the patch adding the two lines of `plasim_diag` and
+the check of the entry. The lab's writer sets the entry
+through `switches.dynamics_step` (`lab/configs/exoplasim/defaults.toml`): `plasim`, the default under the opt-in rule
+for each fix (`PLAN.md`), and `physics`. It writes `NDYNSTEP` where the run's series holds the patch and refuses
+`physics` on a series without it. Registry entry A14 warns where a run keeps PlaSim's step and that step departs more
+than 1% from the physics' step, a proposed threshold about four times the Earth control's 0.27%; ExoPlaSim's runs
+take the registry's checks when plan stage 8 builds them.
+
+**What depends on the step.** The review of 29 November 2026 read every use of `delt`, `delt2`, `ww`, `deltsec`,
+`ntspd`, `mtspd`, `mpstep`, `sidereal_day` and `solar_day` in PlaSim, ExoPlaSim's additions and the lab's series:
+
+| Quantity | Where | With `NDYNSTEP` 1 |
+|---|---|---|
+| The leapfrog and the adiabatic step | `spectrala`, `spectrald`: `delt2` × the tendencies | Follow the new step: they take `delt` as set |
+| The semi-implicit matrices | `makebm`: `delt`², and `delt` in `spectrala`'s right-hand side | Follow it: `makebm` runs after each setting of `delt` |
+| Robert and Asselin's filter | `pnu`, a share per step | Unchanged per step; its damping per second follows the step's length |
+| The physics' tendencies | `gridpointd`: each divided by `ww`, then applied over `delt2` | Follow it: applied over `delt2`/`ww` = `deltsec2`, the time the physics computed them for, where PlaSim's step applies them over `2 sidereal_day/ntspd` |
+| The humidity fixer's hand-off | `fixer` (miscmod): its change of vapour over `delt2` into `gqdt` | Follows it: the leapfrog's `delt2` returns the fixer's whole change under either step |
+| Kuo's dynamics' vapour tendency | `mkdqtgp` and `kuo` (rainmod): the adiabatic tendency times `ww` | Unchanged: a rate per second of the dynamics' time, now the physics' |
+| Horizontal diffusion, Rayleigh friction, Newtonian cooling, the top sponge | `initpm`, `readnl`: `day_24hr`/(2π τ), rates per unit of the scaled time; `spectrald` applies them over `delt2` | Their rates per second of the dynamics' time stay as they were, and each step applies them over the new step; the time scales count in rotations, a stated τ standing for τ × `sidereal_day`/`day_24hr` of the dynamics' seconds under either step (27.3 τ on the Moon) |
+| The dynamics' scale | `ww`, `cv` = `plarad` × `ww`, `ct` | Unchanged |
+| The output of the spectral fields | `writesp` scales vorticity and divergence by `ww` | Unchanged |
+| The output's means and accumulation | counts of steps (`naccuout`, `nafter`) | Unchanged; each mean's steps now span the same seconds for the air as for the ground |
+| The restart | the spectral state at two time levels and `nstep`; no step | Unchanged; a run restarted across a change of the entry joins two levels a step of the old length apart in its first leapfrog step |
+| The calendar and the run's length | `nstep`, `ntspd`, `mtspd`, `n_steps_per_year` | Unchanged: they count physics steps |
+| The Sun's clock, with patch 04's `NSUNCLOCK` | `solang`: `nstep` × `mpstep` × 60, the physics' seconds, in each of its three modes | Unchanged; by the Sun's clock the air's frame now turns once a sidereal day, at `ww`, where under PlaSim's step it turns once a solar day, at the synodic rate |
+| The land, sea ice, slab sea and soil | `deltsec` (landmod), `xdt` and `dtmix` = `day_24hr`/`mtspd` (icemod, oceanmod) | Unchanged: the physics' step |
+| The physics' implicit steps and rates | `deltsec2` throughout fluxmod and rainmod, patches 12 to 20 among them | Unchanged |
+| Semi-Lagrangian vapour and aerosols | `tracer_main` and `dq` += `dqdt` × `deltsec` | Unchanged: they already take the physics' step |
+| Diagnostics | the entropy and energy diagnostics' `ww` × `tfrc`/(1 + `tfrc` × `delt2`), `mkdheat`'s `delt2` and `deltsec2` | Follow `delt` as set; only `nentropy` and `ndheat` read them |
+| Patch 21's forcing of a column | `colwindow`: the storage over `ncfacc` × `deltsec`, less the physics | Unchanged in form; the dynamics' tendencies lose the term (`sidereal_day/ntspd`/`deltsec` − 1) × the physics' tendency that PlaSim's step folds into them |
+| The column of PlaSim's physics | its `master` sets `delt` as PlaSim's does | Takes the GCM's step from the GCM's `plasim_namelist`, which `plasim_column.prepare` writes into `column_namelist` as `ndynclock` |
+
+The review left the proposed form, `delt` = `ww` × `deltsec`, as it stood and found three further places it reaches:
+the initial short steps' own setting of `delt`, the column's copy of `master`, which the fixer's hand-off ties to the
+GCM's step bit for bit, and the lab's guard on the time step, which compares the winds with the advective limit at
+the physics' step and so holds exactly for the dynamics with the fix and within the departure above under PlaSim's
+step.
+
+**Verification.** The rules of each test run were fixed before it ran and stand whole in
+`lab/validation/dynamics_step.json` with the runs, their times and the results; every run took T21, ten levels and two
+processes. None of these validates a climate.
+
+- **The patch applies.** `models/check_patches.sh` applies the series of twenty-two to the pinned archive and finds
+  the sources of `expected-series.sha256` under `LC_ALL=en_US.UTF-8`.
+- **The source.** The patch declares, reads and broadcasts `NDYNSTEP` once at a default of 0; each of `master`'s two
+  settings of `delt` keeps PlaSim's line and takes `ww` × `deltsec` on the next with the switch; and the column's
+  `master` sets its step by the same statement from its own entry (`python/climate/tests/test_dynamics_step.py`).
+- **Identity at the default.** On Earth's control over 96 steps, the folder written for the series of 21 gives the
+  same output and restart under the builds of 21 and 22 patches, and so does the folder that states `NDYNSTEP` 0;
+  with 1 the run ends in another state (`lab/tests/test_dynamics_step.py`). In test runs of 29 November 2026 the same
+  three runs agreed byte for byte over three days of Earth's control from a cold start, and over one model day of the
+  Open Moon over its own surface at first-run calibrations (1,430 steps).
+- **The air's and the ground's steps, read from the model.** The humidity fixer changes the vapour by an increment
+  and hands the dynamics that increment over `delt2`, so the dump of patch 21 returns twice the dynamics' step in
+  seconds at every level the fixer changed; over open water PlaSim's skin scheme sets a step's surface temperature to
+  the slab sea's after the step before, so the sea's warming over the heat it took returns the ground's step. On
+  Earth's control three steps from a day's restart gave the air 1,795.068 s a step under PlaSim's step and 1,800.000 s
+  under the physics', each within 3 × 10⁻¹⁰ at 36,000 level-points, and the slab sea 1,800.000 s under both at 2,329
+  sea points; on the Open Moon, three steps from a restart 96 steps in, the air took 1,650.763 s and 1,800.000 s at
+  26,000 and 30,000 level-points. `plasim_diag` printed the same steps. The Moon's sea, frozen 96 steps from a cold
+  start, offered no open water, so its ground's step went unread and that part of the check failed for lack of points.
+  The check's first reading of the ground took the sea's temperature after the step as its own, missed the skin
+  scheme and failed on Earth too; the reading above follows a rule written after that failure and before it was
+  computed. The suite repeats the Earth readings (`lab/tests/test_dynamics_step.py`).
+- **Stability.** With the physics' step, Earth's control ran 30 days from a cold start, its largest wind 73.9 m/s
+  against the advective limit's 168.5 m/s, and the Open Moon two model days, 27.7 m/s against 45.96 m/s, each with
+  every field of its last output finite; under PlaSim's step the twins reached 75.8 and 27.4 m/s. At day 30 Earth's
+  global mean surface temperature stood at 285.13 K with the fix and 284.94 K under PlaSim's step, and the Moon's after two days
+  at 249.03 and 248.55 K, differences of test runs from cold starts that size nothing. In both Moon runs one record of
+  the Sun's declination (code 52) at step 1,286 held a NaN in one of its two values, under either step.
+- **The column, step for step.** With `NDYNSTEP` 1, the column built from the series of 22 and given each step's state
+  gives every field of the GCM's physics bit for bit at rows 1, 9, 16, 17 and 32 on Earth's control
+  (`lab/tests/test_plasim_column.py`), and in a test run at rows 1, 17, 24 and 32 on the Open Moon; told PlaSim's
+  step in its place, it leaves the GCM in `gqdt` alone, at every one of those rows.
+
+**Limits.**
+
+- The fix's effect on a climate is unmeasured; the two-year run below sizes it at the author's word.
+- The diffusion's, the friction's, the cooling's and the sponge's time scales keep PlaSim's conversion, which counts a
+  time τ in seconds as τ/`day_24hr` rotations: on the Moon the horizontal diffusion of temperature, which e-folds the
+  smallest scale in 5.6 days by PlaSim's default, takes 5.6 sidereal days of 27.3 Earth days under either step. Under PlaSim's step that
+  scale spans 5.6 solar model days of the Sun's clock, and under the physics' step 5.6 sidereal days, 8.3% fewer
+  steps on the Moon.
+- The model day stays `ntspd` whole steps, which falls short of the solar day by the rounding of `ntspd`; the Sun's
+  synodic clock of patch 04 turns continuously across it.
+- A run restarted with the entry changed takes one leapfrog step between levels a step of the old length apart.
+- The guard on the time step computes the advective limit at the physics' step, so its shares hold for the dynamics
+  exactly with the fix. Under PlaSim's step the Moon's dynamics stepped 1,651 s, and their own shares stood 8.3% below
+  the guard's: the 83.5% that the hottest of Terluna's stable runs reached (`lab/validation/timestep_guard.json`) was
+  76.6% of the limit for its dynamics, and the same winds with the fix stand at the guard's 83.5%.
+- Untested: a run past the test runs' 30 days of Earth and two model days of the Moon; a restart with the switch on;
+  T42; generated level sets; the simplified Betts–Miller scheme and the series' other switches with the fix on, outside
+  the column's tests; and single precision.
+
+**The run that sizes the fix, proposed and unrun.** Two runs of two model years each, 34,320 steps, of the Open Moon's
+design settings from one restart of a settled design climate, identical but for `NDYNSTEP` 0 and 1, on four
+processes. Proposed readings and rules, to be fixed before the runs: the second year's global means of surface and
+2 m temperature, rain, evaporation, cloud cover and the balance at the top of the air; at the Near-side Sea, the
+quarter means of rain and of the lowest level's temperature, vapour and θe by the replay's definitions, the phase of
+the daily rain's peak and the night's lowest air temperature; and the zonal wind's largest zonal mean. The fix's effect
+on a reading is counted where the twins' difference exceeds both the fix-off twin's change from its first year to its
+second and a floor of 0.2 K, 5% of the rain or 1 W/m², and the paper counts A14 by those readings (`PLAN.md`, 29
+November 2026). Cost: `PLAN.md` gives 0.3–0.7 four-thread hours for one two-year run, so 0.6–1.4 for the pair, or
+0.3–0.7 where a fix-off run of the same build from the same restart already exists. The test runs here ran a lunar
+day on ten levels under Kuo's scheme in 33–47 s on two processes, and by the 2.7 MB of each 3-day mean of Earth's
+control on ten levels the pair writes about 2 GB on fifteen.
+
+**Choices made in the fix,** where the defect log's proposal left them open:
+
+- the patch after patch 21, so that each point of the series adds one capability with its own identity test;
+- the entry in `plasim_nl`, beside `MPSTEP` and `NTSPD`, where PlaSim reads its clock;
+- the physics' step written into `delt` alone: `ww`, the units of the dynamics, the calendar and the physics' steps
+  stay PlaSim's, so the conversions of the output and of the diffusion keep their meaning;
+- the time scales of the diffusion, friction, cooling and sponge left in PlaSim's units of rotation;
+- both steps printed in `plasim_diag` under either setting, and a stop on a value outside 0 and 1;
+- the column's own entry, `ndynclock`, under another name than `NDYNSTEP`, so that the column compiles from a series
+  before patch 22, with `prepare` reading the GCM's value from its namelist;
+- the writer's setting a name of two values, `plasim` and `physics`, after the Sun's clock (`sun_clock`).
 
 ## Level sets (no source change)
 

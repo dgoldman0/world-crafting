@@ -6,11 +6,12 @@
 schema = "worldlab.defaults.exoplasim/0"
 id = "exoplasim/defaults"
 upstream = "exoplasim-3.4.2"                   # models/pins.sha256
-patches = "models/exoplasim/patches/series"    # all twenty-one applied: Terluna's ten, the lab's patch 11,
+patches = "models/exoplasim/patches/series"    # all twenty-two applied: Terluna's ten, the lab's patch 11,
                                                # patches 12 to 20, written here from Terluna's gust, similarity, rain
                                                # from its drops, two corrections of the twilight, its wind at 10 m and
                                                # its simplified Betts-Miller convection, and the lab's forcing of a
-                                               # column, patch 21; each switch below, at its default when omitted
+                                               # column, patch 21, and dynamics on the physics' step, patch 22; each
+                                               # switch below, at its default when omitted
 
 resolution = "T21"
 levels = 10                                    # the released model's own ten sigma levels, which PlaSim computes from
@@ -111,6 +112,16 @@ column_dump_steps = 0                          # 21: NCOLDUMP. The count of a ru
                                                # and outputs at every grid point go to plasim_column, in double
                                                # precision: the state a column starts from, and the steps on which the
                                                # column's physics is set beside the GCM's. 0 writes none
+dynamics_step = "plasim"                       # 22: NDYNSTEP. "plasim" keeps PlaSim's step for the dynamics, 2 pi/ntspd
+                                               # of the rotation, with which the air advances sidereal_day/ntspd seconds
+                                               # a step while the physics, the ground, the slab sea and the Sun advance
+                                               # the physics' step: 0.27% less on Earth's control, 8.3% less on the
+                                               # Moon (defect log A14). "physics" steps the dynamics by the physics'
+                                               # step, so that every part of the model advances the same seconds.
+                                               # PlaSim's step stays the default under the opt-in rule for each fix
+                                               # (PLAN.md), until a two-year run sizes the fix's effect; the registry's
+                                               # A14 warns where PlaSim's step departs more than 1% from the physics',
+                                               # and the switch is refused on a series before patch 22
 convection = "kuo"                             # 18-20: NPRC. "kuo" keeps PlaSim's own deep convection, Kuo's scheme
                                                # (NPRC 1); "betts_miller" takes Frierson's (2007) simplified
                                                # Betts-Miller scheme in its place (NPRC 2), by the settings of
