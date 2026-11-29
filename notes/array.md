@@ -55,10 +55,10 @@ stated as a lab case (`lab/worldlab/array_benchmark.py`, its full run in `lab/va
 
 - **Terluna's tests.** The five core test files collect 95 tests here, the count of their share of Terluna's focused
   suite, and all pass in the lab's environment (NumPy 2.5.3, SciPy 1.18.1). With `test_array_tile.py`,
-  `test_array_support.py` and `test_dynamics.py` the ported tests number 178: 173 pass and five skip, the ephemeris
-  tests, which take jplephem, absent from the lab's environment. In Terluna's research-drive environment `optics`
-  (NumPy 2.3.3, SciPy 1.16.2, jplephem 2.24), with the DE440s kernel restored by hash to `protection/sources/`, all
-  178 pass (2026-11-29).
+  `test_array_support.py` and `test_dynamics.py` the ported tests number 178, and all pass in the lab's environment
+  since jplephem 2.24 joined it later on 2026-11-29, the five of the ephemeris among them, which skipped before. In
+  Terluna's research-drive environment `optics` (NumPy 2.3.3, SciPy 1.16.2, jplephem 2.24), with the DE440s kernel
+  restored by hash to `protection/sources/`, all 178 pass (2026-11-29).
 - **The films' coefficients** (`python/protection/tests/test_film_optics.py`, 12 tests). The window stack's row
   gives 4.69% reflected, 4.49% absorbed and 90.83% passed; its dimmer takes 4.54% of the sunlight; a reflecting
   dimmer gives the constraints review's drive of 0.274 and steering coefficient of 0.185, and the glow basis gives its
@@ -124,8 +124,8 @@ stated as a lab case (`lab/worldlab/array_benchmark.py`, its full run in `lab/va
   the Sun as point masses and the Earth and the Moon as opaque spheres; `model.py` projects on the ecliptic with
   Earth's obliquity and imports the Moon's constants. The benchmark itself uses lunar point gravity and a fixed Sun.
   Another world takes step 2's generalisation.
-- **The ephemeris** needs jplephem, which the lab's environment lacks, and its kernel, which `fetch_inputs.py`
-  restores by hash.
+- **The ephemeris** needs jplephem, in the lab's environment since 2026-11-29 (2.24), and its kernel, which
+  `fetch_inputs.py` restores by hash.
 - **The film tools' spectral computations** need Terluna's `protection/model.py` and the escape model, outside this
   port; `stack_short_wave.json` records a producer hash of `short_wave.py`, `48006f1c…`, that matches no committed
   version of the file (defect log, section d).
@@ -144,7 +144,7 @@ stated as a lab case (`lab/worldlab/array_benchmark.py`, its full run in `lab/va
    from each film's coefficients on one spectral basis (step 2).
 4. Test retained counts between 81 and 169 and finer meshes for the slopes, and budget the complete bases by their
    measured cost: 2.1 s and 7.9 s of integration for 60 s of flight on the 12- and 16-division complete bases.
-5. Give the lab's environment jplephem, or a reader of the kernel, so that the ephemeris tests run in the suite.
+5. Done on 2026-11-29: jplephem 2.24 joined the lab's environment, and the ephemeris tests run in the suite.
 6. Port the thin-film recursion and the stored stack's layers of Terluna's `protection/model.py` with the films'
    spectral tools, so that the film products can be regenerated and `stack_short_wave.json`'s producer settled.
 7. Take angle-dependent coefficients (glow's oblique tables) and diffuse reflection into the optics.

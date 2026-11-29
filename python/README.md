@@ -95,10 +95,10 @@ the measures, the replay's verdict and a site's grid point; its builds and runs 
 `lab/tests/test_plasim_column.py`. The lab's environment then collected 437.
 The orbital shield array's core brought 190 on 2026-11-29: Terluna's 178 of the tile, the support, the fleet, the
 optics, the environment and the ephemeris, which need no inputs but for the five of the ephemeris, which read the
-DE440s kernel restored by `python -m protection.fetch_inputs` and need jplephem, absent from the lab's environment,
-where they skip; and the lab's twelve of the films' coefficients, one of which reads Terluna's `glow.json` in place and
-skips where Terluna's checkout is absent. The lab's environment then collected 649 here, and `make check` passed 1,072
-of the 1,079 here and in `lab/tests/` and skipped seven.
+DE440s kernel restored by `python -m protection.fetch_inputs` and need jplephem, which joined the lab's environment
+later that day (2.24), so that they pass there; and the lab's twelve of the films' coefficients, one of which reads
+Terluna's `glow.json` in place and skips where Terluna's checkout is absent. The lab's environment then collected 649
+here, and `make check` passed 1,072 of the 1,079 here and in `lab/tests/` and skipped seven.
 
 ## What still needs Terluna
 
