@@ -47,7 +47,7 @@ passages a revision of the paper would change.
 | `models/exoplasim/` | Patches to ExoPlaSim 3.4.2's PlaSim source |
 | `models/cm1/` | Patches to CM1 r22, the Fortran written for its electrified build, and the build variants |
 | `models/swan/`, `models/swash/` | Patches to SWAN 41.51; SWASH 12.01's lunar settings |
-| `python/` | In-house reference and calibration tools, under their Terluna package paths |
+| `python/` | In-house reference and calibration tools, under their Terluna package paths, the orbital shield array's core among them |
 | `notes/` | Each component's correctness, limits and room for improvement |
 | `paper/` | The paper: notes, sections, figures, data extracts, source records, review records |
 | `lab/` | The integrated lab: its design, specifications, registry of Earth assumptions, builds and runner (`lab/README.md`) |
