@@ -524,8 +524,7 @@ the root README's "Where current understanding differs from the paper" then list
   are open with the author.
 - A record of code 52, the Sun's declination, held a NaN at step 1,286 in both of patch 22's two-day test runs on
   the Moon from a cold start, with the fix on and off: an output fault still to be traced and classed.
-- The array's line (`lab/design/array.md`): jplephem, which the ephemeris reads, is absent from the lab's
-  environment, so the ephemeris's tests skip there; the films' spectral functions wait on Terluna's thin-film model
+- The array's line (`lab/design/array.md`): the films' spectral functions wait on Terluna's thin-film model
   (`protection/model.py`) and escape model; the dimmer's form, reflecting or absorbing, is the author's choice, open
   in Terluna's records too; the record of the new machine's processor, NPU, system and disk at its set-up; and the
   measurement of the NPU on the device, which settles the open question of its usefulness.
