@@ -424,7 +424,12 @@ stated next step, so the search of step 4 is where the line arrives.
 | 3 | The climate's coupling: an array design yields the scenario's filter, sunlight scale and glow, and a changed array marks the climate's runs stale | Small: one stage's adapter and its tests |
 | 4 | The search: the tile's engineering and the algebraic screen first, then the handoff's loop and record contract on the CPU, and the NPU as a backend measured on the device | About a week of agent work before the device; compute bounded by measured costs |
 
-**State on 29 November 2026.** Reviewed and decided; each step starts at the author's word.
+**State on 29 November 2026.** Reviewed and decided, and step 1 done the same day (`lab` 1b5184f, merged in f5372c5):
+the core is in `python/` under Terluna's package paths, a case takes each film's own coefficients
+(`protection/spectra/film_optics.py`), and Terluna's 24 benchmark cases, stated as a lab case, reproduce Terluna's
+record bit for bit in Terluna's library versions and pass rules fixed beforehand in the lab's
+(`lab/validation/flexible_benchmark.json`). Of the seven outside inputs, the two CC0 files are committed and five
+are restored by hash. The port logged two faults, C27 and C28, unfixed. Each later step starts at the author's word.
 
 ### Beside every block
 
@@ -506,12 +511,24 @@ the root README's "Where current understanding differs from the paper" then list
   column's forcing run did (29 November 2026).
 - ExoPlaSim's two clocks (defect log A14, found on 18 November 2026 by the column driver): the dynamics, and the
   physics' tendencies they carry, step `sidereal_day/ntspd` seconds while the physics' own clock, the surface and the
-  Sun step the solar day's share, 8.3% apart on the Moon. Its fix enters as a patch of the lab's series with the
-  released behaviour as its default (decided 29 November 2026); the patch is still to be written, and the two-year run
-  that sizes its effect waits for the author's word.
-- The array's line (`lab/design/array.md`): the rights review of the outside inputs that the annulus film and the
-  ephemeris read, before step 1 brings them in; the record of the new machine's processor, NPU, system and disk at
-  its set-up; and the measurement of the NPU on the device, which settles the open question of its usefulness.
+  Sun step the solar day's share, 8.3% apart on the Moon. Its fix is patch 22 of the lab's series (`lab` 3cd1f81,
+  merged in f2b918c): `NDYNSTEP` 1, `switches.dynamics_step = "physics"`, steps the dynamics by the physics' step, and
+  the default keeps PlaSim's; registry entry A14 warns where a run keeps a step that departs more than 1%, a proposed
+  threshold. The two-year twin runs that size its effect, 0.6–1.4 four-thread hours and about 2 GB for the pair,
+  wait for the author's word, and the paper counts A14 once that effect is known.
+- ExoPlaSim's damping times count in rotations (defect log A15, found on 29 November 2026 by patch 22's review):
+  PlaSim converts the horizontal diffusion's times, the Rayleigh friction, the Newtonian cooling and the top sponge
+  with the 24-hour day into rates of its scaled time, which runs on the sidereal day, so on the Moon each acts over
+  27.3 times its stated length, the 5.6 days of temperature diffusion at T21 over about 153. A fix, its run beside
+  block 4's step 4, which then takes the factor 0.0366 with the radius ratio's 0.27, and whether the paper counts it
+  are open with the author.
+- A record of code 52, the Sun's declination, held a NaN at step 1,286 in both of patch 22's two-day test runs on
+  the Moon from a cold start, with the fix on and off: an output fault still to be traced and classed.
+- The array's line (`lab/design/array.md`): jplephem, which the ephemeris reads, is absent from the lab's
+  environment, so the ephemeris's tests skip there; the films' spectral functions wait on Terluna's thin-film model
+  (`protection/model.py`) and escape model; the dimmer's form, reflecting or absorbing, is the author's choice, open
+  in Terluna's records too; the record of the new machine's processor, NPU, system and disk at its set-up; and the
+  measurement of the NPU on the device, which settles the open question of its usefulness.
 - `models/check_patches.sh` orders the files it hashes by the caller's locale, so its CM1 digests change under the C
   locale; the lab's builds pin en_US.UTF-8 meanwhile. The script and its digest files move to the C locale in a change
   of their own.
