@@ -318,6 +318,20 @@ gives the GCM's physics bit for bit, and run freely under one-way forcing it hol
 so the mixing tests of B32 wait for a settled warm forcing run, at the author's word. The GCM's half of the thin path,
 a year of the Earth control under the lab's bookkeeping, is still to come.
 
+**State on 29 November 2026.** The column's forcing run ran (research drive, `agents/column_forcing/`): three lunar
+days of the lab's GCM from the year-49 state of Terluna's present design run, two to adjust and one with patch 21's
+forcing every 2.5 h, in 2.7 minutes on two processes. The lab's writer still gives the Moon today's orientation, so the
+run took the turn from Terluna's run, its surface files and its tilt of 1.613°, until the orientation check below
+brings the lab's own. Under that forcing the column held the warm lunar day at the turned sea site within every
+tolerance of its replay check (`lab/validation/column_replay_warm.json`, `lab` 24d2ceb), its night boundary layer
+0.4 g/kg drier than the GCM's. From Terluna's state the lab's GCM, which lacks four parts of Terluna's physics (the
+equinox's regression, the cold cloud's factors, Terluna's snow and the depth test in pascals), warmed 0.15–0.25 K and
+rained 15–22% more over the planet. The mixing tests of B32 wait for the author's word. The coupling test's boxes now
+write their fields once a day and keep their newest two restart sets, 2.6 GB a box by the lab's estimate and 20
+four-thread hours for the five. A13 was checked on Terluna's segmented runs, read only (`agents/a13_check/`): none of
+the records behind their radiation readings fell between a restart and the next radiation call, so by the rule set
+for it the paper leaves A13 out of its count of the released codes' defects.
+
 **The orientation check.** Stage 2 derives a world's orientation, and stage 4 tracks it.
 
 - `geology/orientation.py`, `climate/gcm/turned.py` and `climate/gcm/carry.py` enter `python/` and extend to any
@@ -486,11 +500,10 @@ the root README's "Where current understanding differs from the paper" then list
 - The wind's nudging time for a forced box on another world. Terluna's 2 hours is a tenth of the Moon's window of
   local time (0.82 days); Earth's windows last 40 minutes, so its boxes in block 4 need a time of their own, as a
   registry rule or a setting scaled with the window.
-- CM1's restart files keep none of the radiation's diagnostics (defect log A13, found on 18 November 2026): a
-  restarted run writes the fluxes at the top and the ground, the cloud's forcing and the Sun's angles unset until its
-  next radiation call, its state untouched. Whether Terluna's segmented boxes wrote any record inside that interval,
-  so that their radiation readings meet it, is checked offline at the author's word (decided 29 November 2026), and
-  on that rests whether the paper counts it.
+- The lab's writer gives the Open Moon today's orientation without a warning: its surface matches Terluna's unturned
+  run at all but 8 of 2,048 grid points and differs from the turned run's at 531. Until the orientation check of
+  block 2 is built, a lab run on the turned Moon takes the turn's surface and tilt from Terluna's run, as the
+  column's forcing run did (29 November 2026).
 - ExoPlaSim's two clocks (defect log A14, found on 18 November 2026 by the column driver): the dynamics, and the
   physics' tendencies they carry, step `sidereal_day/ntspd` seconds while the physics' own clock, the surface and the
   Sun step the solar day's share, 8.3% apart on the Moon. Its fix enters as a patch of the lab's series with the
