@@ -1,9 +1,9 @@
 # ExoPlaSim on a breathable Moon: correctness, limits and room for improvement
 
-Notes on the twenty-one patches in [../models/exoplasim/](../models/exoplasim/), Terluna's ten, the lab's patch 11,
+Notes on the twenty-two patches in [../models/exoplasim/](../models/exoplasim/), Terluna's ten, the lab's patch 11,
 patches 12 to 20, which the lab wrote from Terluna's surface transfer, its rain from drop sizes, its two corrections
-of the twilight, its wind at 10 m and its simplified Betts–Miller convection, and the lab's patch 21, the forcing of a
-column of PlaSim's physics, with that column; the settings that
+of the twilight, its wind at 10 m and its simplified Betts–Miller convection, the lab's patch 21, the forcing of a
+column of PlaSim's physics, with that column, and the lab's patch 22, the dynamics on the physics' step; the settings that
 carry the Moon, the level set generated for a world, the offline copies of PlaSim's radiation, surface transfer and
 falling rain in `python/climate/gcm/`, and what in PlaSim stays Earth's. References to Terluna are at commit 186b294
 unless another commit is named; to ExoPlaSim, at the 3.4.2 source distribution.
@@ -19,7 +19,7 @@ physical validation of a lunar climate, which no observation can supply.
 
 - Applied with GNU patch to pristine ExoPlaSim 3.4.2, patches 01–10 reproduce the copy every Terluna run
   imported on 2026-10-17 byte for byte (`models/check_patches.sh`; `models/exoplasim/expected.sha256`), and the
-  series of twenty-one gives the sources of `models/exoplasim/expected-series.sha256`.
+  series of twenty-two gives the sources of `models/exoplasim/expected-series.sha256`.
 - Prefixes of the series reproduce the source hashes 32 Terluna runs recorded, so each reported result
   can be rebuilt from the series (`models/exoplasim/runs.json`). The two exceptions are explained there.
 - The deployed copy compiled and ran in Terluna's runs. The lab compiles each point of the series in its store
@@ -562,18 +562,46 @@ does, so at a convecting point it follows the GCM for days and then settles into
 choose between short replays and a free troposphere held to the GCM's before they start. Work PlaSim does across
 processes covers the row. The column's physics acts over the full step where the GCM's acts over
 `sidereal_day/ntspd` of it (below), so a change of physics weighs about 9% more in the column on the Moon than in the
-GCM. The checks so far are test runs from cold starts.
+GCM, unless the GCM steps its dynamics by the physics' step (patch 22), as the column then does too. The checks so far
+are test runs from cold starts.
 
-**PlaSim's two clocks.** The spectral model scales its time by `ww`, 2π over the sidereal day (`initpm`), and steps
+**PlaSim's two clocks.** The spectral model scales its time by `ww`, 2π over the sidereal day (`readnl`), and steps
 it by `delt` = 2π/`ntspd`, `ntspd` the steps in a solar day, so that each step advances the dynamics and applies the
 physics' tendencies, divided by `ww` in `gridpointd`, over `sidereal_day/ntspd` seconds. The physics computes those
 tendencies, the surface modules integrate their fluxes and the Sun's clock of patch 04 turns over `deltsec`, the
 1,800 s of `MPSTEP`. The two agree within 0.27% on Earth's control, whose `readnl` sets the sidereal day to 364/365 of
 86,400 s, and differ by 8.3% on the Moon, whose 1,430 steps a model day span a solar day of 2,575,191 s against a
 sidereal day of 2,360,592 s: every step, the atmosphere's dynamics and its share of the physics advance 1,651 s while
-the ground, the slab sea and the Sun advance 1,800 s. Read from the code and from `ww` as Earth's dumps give it
-(`lab/tests/test_plasim_column.py`); its effect on a lunar climate is unmeasured, and the defect log holds no entry
-for it yet.
+the ground, the slab sea and the Sun advance 1,800 s. Defect log A14 records it, and patch 22 (below) steps the
+dynamics by the physics' step where a run asks.
+
+### The dynamics on the physics' step (patch 22, `NDYNSTEP`)
+
+**What it repairs.** PlaSim's dynamics, and the physics' tendencies they carry, advance `sidereal_day/ntspd`
+seconds in each step in which the physics, the land, the sea ice, the slab sea and the Sun's clock advance `deltsec`
+(defect log A14). With `NDYNSTEP` 1 in `plasim_nl` the dynamics step by `ww` × `deltsec`, the step that PlaSim's own
+declaration of `delt` names, so that the physics' tendencies act over the time the physics computed them for and
+the air's frame turns once a sidereal day by the Sun's clock, where under PlaSim's step it turns once a solar day. The
+lab's writer sets it through `switches.dynamics_step`, PlaSim's step by default, and registry entry A14 warns where a
+run keeps a step that departs more than 1% from the physics' (proposed). The departure is 0.27% short on Earth's
+control, 8.3% short on the Moon and 0.50% long on Mars, where `ntspd` rounds the solar day's steps down.
+
+**Correctness.** By evidence state:
+
+| Evidence | What it shows | Where |
+|---|---|---|
+| Identity | At the default, Earth's control over 96 steps and, in test runs of 29 November 2026, over three days and the Open Moon over one model day give the output and restart of the series of 21 byte for byte | `lab/tests/test_dynamics_step.py`; `lab/validation/dynamics_step.json` |
+| Reproduction | Read from the humidity fixer's hand-off in the model's dump, the air advances 1,800.000 s a step with the fix and 1,795.068 s (Earth) or 1,650.763 s (the Moon) under PlaSim's step, within 3 × 10⁻¹⁰ at tens of thousands of level-points; read from the slab sea, Earth's ground advances 1,800.000 s under both; the column, given the GCM's step, gives the GCM's physics bit for bit | `lab/tests/test_dynamics_step.py`, `lab/tests/test_plasim_column.py`; `lab/validation/dynamics_step.json` |
+| Stability, test runs | With the fix, 30 days of Earth's control and two model days of the Moon from cold starts ran with finite last outputs and winds at 44% and 60% of the advective limit | `lab/validation/dynamics_step.json` |
+
+**Limits.** The fix's effect on a climate is unmeasured. The diffusion's, friction's, cooling's and sponge's time
+scales keep PlaSim's units of rotation, a time τ standing for τ × `sidereal_day`/`day_24hr` of the dynamics'
+seconds, 27.3 τ on the Moon, under either step. A run restarted with the entry changed joins two time levels a step
+of the old length apart in its first leapfrog step.
+
+**Room for improvement.** Size the fix by a pair of two-year runs from one settled restart, identical but for the
+entry (the README's proposed rules; 0.6–1.4 four-thread hours by `PLAN.md`'s rate), at the author's word; then decide
+its default; and review the diffusion's time scales, which PlaSim counts in rotations, for slow rotators.
 
 ## Settings and inputs
 
@@ -683,5 +711,5 @@ gives the copy's tendencies and precipitation to 10⁻¹⁰ ("Rain from its drop
    fit its reference humidity and depth on cloud-resolving boxes of the world, and take it through the Earth
    control's test.
 15. Take the column of PlaSim's physics through a replay of a settled warm climate, with short replays or a free
-   troposphere held to the GCM's, before it tests the boundary layer's mixing; and measure PlaSim's two clocks on the
-   Moon, the step its dynamics take against the one its surface and Sun take.
+   troposphere held to the GCM's, before it tests the boundary layer's mixing; and size patch 22's dynamics on the
+   physics' step by its pair of two-year runs, at the author's word.

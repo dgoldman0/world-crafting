@@ -148,6 +148,10 @@ def test_a_column_folder_holds_the_gcms_inputs_its_restart_and_its_own_files(tmp
                                                        'lab_rain_law.txt', 'plasim_namelist', 'plasim_restart',
                                                        'sun.dat']
     assert 'nrow = 5' in (folder / 'column_namelist').read_text() and 'nmode = 1' in (folder / 'column_namelist').read_text()
+    assert 'ndynclock = 0' in (folder / 'column_namelist').read_text()      # the GCM's namelist states no NDYNSTEP
+    (gcm / 'plasim_namelist').write_text(' &plasim_nl\n NDYNSTEP = 1\n /END\n')
+    stepped = pc.prepare(tmp_path / 'stepped', gcm, gcm / 'plasim_status', row=5, steps=5, start=state, windows=windows)
+    assert 'ndynclock = 1' in (stepped / 'column_namelist').read_text()
     raw = pc.records(folder / 'column_input')
     assert [len(r) for r in raw] == [8, 4, 8, 8 * (4 * nlon * levels + nlon)] + [4, 8 * (4 * nlon * levels + nlon)] * 2
     with pytest.raises(ValueError, match='cover 5 steps'):

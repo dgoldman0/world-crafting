@@ -112,6 +112,11 @@ BETTS_MILLER = {'relaxation_s': (PATCH_18, 'TAU_BM', 7200.0), 'reference_humidit
 # since the last output, with the state the physics sees at the output's step (NCOLFORCE), and the physics' inputs and
 # outputs at every grid point over a run's first steps, written to plasim_column (NCOLDUMP, their count).
 PATCH_21 = '21-column-forcing.patch'
+# The dynamics' step (patch 22, NDYNSTEP; defect log A14): PlaSim's own, 2 pi/ntspd of the rotation, which advances the
+# air sidereal_day/ntspd seconds a step while the physics, the ground, the slab sea and the Sun advance the physics'
+# step; or the physics' step itself, ww times deltsec, so that every part of the model advances the same seconds.
+DYNAMICS_STEP = {'plasim': 0, 'physics': 1}
+PATCH_22 = '22-dynamics-step-from-physics.patch'
 # PlaSim presets parts of rainmod for pairs of truncation and level count (rainmod.f90, rainini): at T42 its ten levels
 # evaporate falling rain with a gamma of 0.007, where every other count keeps 0.01, and at T21 five levels switch its
 # shallow convection off. A generated set that would run on another such preset than the released ten at its
@@ -160,7 +165,7 @@ GENERATED_LEVELS = (('plasim_namelist', 'NEQSIG'), 'for a generated level set th
 # diagnostics, a generated set's half levels and top friction, PlaSim's water continuum, and the patch series' switches
 # and calibrations.
 ADDITIONS = {
-    'plasim_namelist': ('SEED', 'NDIAGCF', 'NDIAGGP', 'SIGH', 'TFRC', 'NCOLFORCE', 'NCOLDUMP'),
+    'plasim_namelist': ('SEED', 'NDIAGCF', 'NDIAGGP', 'SIGH', 'TFRC', 'NCOLFORCE', 'NCOLDUMP', 'NDYNSTEP'),
     'radmod_namelist': ('TH2OC', 'RAYSCALE', 'NSUNCLOCK', 'SWH2OSCALE', 'IRTOPDAY', 'IRTOPNIGHT', 'NTWILIGHT',
                         'NTWILW', 'ZMLUNAR', 'NGASBANDS', 'ZGASQ', 'ZGASW', 'ZMAIRLUNAR', 'NLWCORR', 'NICEOPT',
                         'TICEOPT', 'ZICEW', 'NTWLCLEAR', 'NTWLZERO'),
@@ -452,7 +457,8 @@ def resolve(run: dict, calibrations: Calibrations, world: dict | None = None) ->
     wind at 10 m, a diagnostic on by default, holds in a first run as in any other, and a series that stops before
     patch 17 writes none. The simplified Betts-Miller scheme is refused on a series without patch 18, and its own
     settings on a series without the patch that reads them (`betts_miller`). The forcing of a column and the steps whose
-    physics a run writes out, both off by default, are refused on a series without patch 21."""
+    physics a run writes out, both off by default, are refused on a series without patch 21, and the dynamics on the
+    physics' step, off by default, on a series without patch 22."""
     switches = dict(run['switches'])
     if world is not None and locked(world):
         switches['sun_clock'] = 'plasim'
@@ -498,6 +504,11 @@ def resolve(run: dict, calibrations: Calibrations, world: dict | None = None) ->
     for name, on in (('column_forcing', switches['column_forcing']), ('column_dump_steps', steps > 0)):
         if on and PATCH_21 not in series(run):
             raise SpecError(f"switches.{name} takes {PATCH_21}, which the run's series lacks")
+    if switches.get('dynamics_step') not in DYNAMICS_STEP:
+        raise SpecError(f'switches.dynamics_step is one of {tuple(DYNAMICS_STEP)}, where the run states '
+                        f'{switches.get("dynamics_step")!r}')
+    if switches['dynamics_step'] == 'physics' and PATCH_22 not in series(run):
+        raise SpecError(f"switches.dynamics_step 'physics' takes {PATCH_22}, which the run's series lacks")
     return switches
 
 
@@ -602,6 +613,9 @@ def namelists(world: dict, scenario: dict, run: dict, *, top: TopOfAir,
     # The forcing of a column and the steps whose physics the run writes out, where the run's series holds patch 21.
     if PATCH_21 in series(run):
         plasim.update(NCOLFORCE=int(switches['column_forcing']), NCOLDUMP=switches['column_dump_steps'])
+    # The dynamics' step, where the run's series holds patch 22.
+    if PATCH_22 in series(run):
+        plasim['NDYNSTEP'] = DYNAMICS_STEP[switches['dynamics_step']]
     level_set = derive.levels(run, world, scenario)
     plasim.update(level_entries(level_set, run, where))     # nothing for the released model's own levels
 

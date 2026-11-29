@@ -52,7 +52,8 @@ def planet(world: dict, scenario: dict, *, exoplasim: dict | None = None) -> dic
                       column_mass_kg_m2=column_mass_kg_m2(scenario['air']['surface_pressure_pa'], g))
     if exoplasim is not None:
         cal = calendar(world, exoplasim)
-        record.update(calendar=cal, model_day_days=cal['model_day_s'] / DAY_S)
+        record.update(calendar=cal, model_day_days=cal['model_day_s'] / DAY_S,
+                      exoplasim_dynamics_step_departure=cal['dynamics_step_departure'])
         if 'scale_height_m' in record:
             half = levels(exoplasim, world, scenario)['half_levels']
             record['exoplasim_lowest_level_m'] = lowest_level_m(half, record['scale_height_m'])
@@ -270,6 +271,23 @@ def model_day_days(rotationperiod: float, n_days: int) -> float:
     return rotationperiod * n_days / (n_days - 1) if n_days != 1 else rotationperiod
 
 
+def plasim_sidereal_day_s(rotationperiod: float, n_days: int) -> float:
+    """PlaSim's sidereal day, s, the day whose share `ww` scales the dynamics' time: the rotation period in days of
+    86,400 s, or at a rotation period of 1 the 24-hour day times (N − 1)/N (plasim.f90, readnl)."""
+    if rotationperiod == 1.0:
+        return DAY_S * (n_days - 1) / n_days
+    return DAY_S / (1.0 / rotationperiod)
+
+
+def dynamics_step_departure(sidereal_day_s: float, steps_per_model_day: int, step_s: float) -> float:
+    """The share by which PlaSim's own step of the dynamics departs from the physics' step (defect log A14): the
+    dynamics advance 2π/ntspd of the rotation, sidereal_day/ntspd seconds, in each step of the physics' `step_s`, so
+    the share is sidereal_day/(ntspd·step_s) − 1. The sidereal day's shortfall from the solar day makes it negative,
+    and ntspd's rounding down of the solar day's steps adds a positive part, which can cancel it or outweigh it.
+    Patch 22's NDYNSTEP 1 steps the dynamics by the physics' step, a share of 0."""
+    return sidereal_day_s / (steps_per_model_day * step_s) - 1.0
+
+
 def plasim_step_s(timestep_min: float) -> float:
     """The time step PlaSim runs: it rounds the steps of a 24-hour day to an even count and divides the day by
     them (plasim.f90:1343-1347)."""
@@ -319,10 +337,13 @@ def calendar(world: dict, defaults: dict) -> dict:
         raise SpecError(f'{world["id"]}: the lab runs a one-day rotation in whole model days')
     # In whole model days the output rule makes the means fill the year; configure's 360-day year slips
     # against them, as the paper's calendar records, and its means then fall short of a whole count.
+    sidereal_s = plasim_sidereal_day_s(rotationperiod, n_days)
     return dict(rotationperiod=rotationperiod, n_days_per_year=n_days, model_day_s=day_s, step_s=step_s,
                 steps_per_model_day=steps, stepped_model_day_s=steps * step_s, steps_per_mean=per_mean,
                 run_steps_per_year=run_steps, means_per_year=run_steps / per_mean,
-                whole_means=run_steps % per_mean == 0)
+                whole_means=run_steps % per_mean == 0, sidereal_day_s=sidereal_s,
+                dynamics_step_s=sidereal_s / steps,
+                dynamics_step_departure=dynamics_step_departure(sidereal_s, steps, step_s))
 
 
 # ExoPlaSim's levels (python/climate/gcm/levels.py; plasim.f90, initpm).

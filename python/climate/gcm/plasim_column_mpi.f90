@@ -17,9 +17,12 @@
       integer :: nsteps  = 0       ! the steps the column runs
       integer :: nmode   = 1       ! 1: forced by windows of the dynamics' tendencies; 2: each step's state given
       integer :: nscheme = 1       ! with nmode 1, 1: the state the physics sees steps forward; 2: PlaSim's leapfrog
+      integer :: ndynclock = 0     ! the GCM's step of the dynamics, its NDYNSTEP (patch 22): 0 PlaSim's 2 pi/ntspd of
+                                   ! the rotation, 1 the physics' step; under its own name, so that the column compiles
+                                   ! from series before patch 22
       integer :: ngp     = 0       ! the first grid point of the row in a global field, less 1
       integer :: nspo    = 0       ! the first spectral mode of the process's share, less 1
-      namelist /column_nl/ nrow, nsteps, nmode, nscheme
+      namelist /column_nl/ nrow, nsteps, nmode, nscheme, ndynclock
       end module colmod
 
       subroutine mpstart(kworld) ! the column's settings, read from column_namelist
@@ -49,6 +52,10 @@
       endif
       if (nscheme /= 1 .and. nscheme /= 2) then
          write(*,*) 'column: nscheme is 1 or 2, where it is',nscheme
+         stop 1
+      endif
+      if (ndynclock /= 0 .and. ndynclock /= 1) then
+         write(*,*) 'column: ndynclock is 0 or 1, where it is',ndynclock
          stop 1
       endif
       ngp  = (nrow - 1) * NHOR

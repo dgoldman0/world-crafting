@@ -64,11 +64,14 @@
       if (nstorain > 0) call mpabort('column: the column takes no stochastic rain, whose numbers PlaSim draws by &
      &process, NSTORAIN 0')
 
-!     PlaSim's step, as master sets it
+!     PlaSim's step, as master sets it: the dynamics' step 2 pi/ntspd of the rotation, or with the GCM's NDYNSTEP 1
+!     (patch 22), which column_namelist hands on as ndynclock, the physics' step; the humidity fixer hands the dynamics
+!     its change over delt2, so the column's gqdt is the GCM's only on the GCM's step
 
       deltsec  = day_24hr / mtspd
       deltsec2 = deltsec + deltsec
       delt     = TWOPI / ntspd
+      if (ndynclock == 1) delt = ww * deltsec
       delt2    = delt + delt
       call updatim(nstep)
       nstep1 = nstep

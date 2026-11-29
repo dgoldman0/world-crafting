@@ -80,22 +80,23 @@ def _column(levels: int):
 @needs_build
 def test_patch_21_at_its_default_runs_byte_for_byte_and_on_adds_its_records_alone(tmp_path):
     """Earth's control over two days on two processes. The folder the adapter writes for the build of patches 01-20,
-    whose plasim_namelist names neither entry, gives the same output and restart under the build of the whole series,
+    whose plasim_namelist names neither entry, gives the same output and restart under the build of patches 01-21,
     and so does the folder that states NCOLFORCE and NCOLDUMP 0. With NCOLFORCE 1 the restart stays byte for byte and
     the output holds every record of the run without it, in order, with codes 241-250 after the last record of each
     output, at its time; with NCOLDUMP 3 the restart stays byte for byte and plasim_column holds the run's first three
     steps."""
     patches = list(ex.series(DEFAULTS))
-    assert patches[-1] == ex.PATCH_21 and len(patches) == 21
+    assert patches[20] == ex.PATCH_21 and len(patches) >= 21
     twenty = {**_run(), 'patches': patches[:20]}
-    whole = _run()
+    upto = lambda **switches: {**_run(**switches), 'patches': patches[:21]}   # the series through patch 21
+    whole = upto()
     executables = {20: _executable(twenty), 21: _executable(whole)}
     # The whole series' build compiled the sources that models/check_patches.sh pins.
     pinned = {name: digest for digest, name in (line.split() for line in SERIES_SOURCES.read_text().splitlines())}
-    record = json.loads((builds.build(whole, store=STORE, env=ENV) / 'build.json').read_text())
+    record = json.loads((builds.build(_run(), store=STORE, env=ENV) / 'build.json').read_text())
     assert record['sources'] == pinned and 'plasim/src/plasim.f90' in pinned
-    written = {'twenty': twenty, 'quiet': whole, 'forcing': _run(column_forcing=True),
-               'dump': _run(column_dump_steps=3)}
+    written = {'twenty': twenty, 'quiet': whole, 'forcing': upto(column_forcing=True),
+               'dump': upto(column_dump_steps=3)}
     for name, run in written.items():
         record = ex.write_run(tmp_path / name, EARTH, CONTROL, run, calibrations=ex.Calibrations.identity(),
                               store=STORE)
@@ -188,15 +189,18 @@ def test_the_forcing_is_the_storage_of_the_state_the_physics_sees_less_the_physi
 
 # The column against the GCM, step for step.
 
-def _step_by_step(gcm, restart, executable, rows, steps, tmp_path) -> dict:
+def _step_by_step(gcm, restart, executable, rows, steps, tmp_path, clock=None) -> dict:
     """The column at each row, each step's state the GCM's, set beside the GCM's dump: for each row, the fields that
-    differ in any bit."""
+    differ in any bit. `clock` sets the column's step of the dynamics (ndynclock) in place of the GCM's own."""
     dump = pc.read_dump(gcm / 'plasim_column')
     nlon = int(round(np.sqrt(2 * dump[0]['points'])))
     found = {}
     for row in rows:
         given = [pc.start(gcm, row, k) for k in range(steps)]
         work = pc.prepare(tmp_path / f'column-{row}', gcm, restart, row=row, steps=steps, start=given[0], given=given)
+        if clock is not None:
+            text = (work / 'column_namelist').read_text()
+            (work / 'column_namelist').write_text(re.sub(r'ndynclock = \d', f'ndynclock = {clock}', text))
         pc.run(work, executable)
         col = pc.read_dump(work / 'column_output')
         assert [s['nstep'] for s in col] == [s['nstep'] for s in dump[:steps]] and col[0]['row'] == row
@@ -229,6 +233,28 @@ def test_the_column_gives_the_gcms_physics_bit_for_bit_on_earths_control(tmp_pat
     found = _step_by_step(tmp_path / 'steps', tmp_path / 'spin' / 'plasim_status', _column(10), (1, 9, 16, 17, 32), 3,
                           tmp_path)
     assert found == {row: [] for row in (1, 9, 16, 17, 32)}
+
+
+@needs_build
+def test_with_the_dynamics_on_the_physics_step_the_column_gives_the_gcms_physics_bit_for_bit(tmp_path):
+    """Earth's control with the dynamics on the physics' step (patch 22, NDYNSTEP 1): a day from a cold start, then
+    three steps from its restart with each step's physics written out. The column reads the GCM's step from its
+    plasim_namelist and gives every field of the GCM's physics bit for bit at rows from pole to pole. Told PlaSim's own
+    step in its place, the column leaves the GCM in the vapour tendency it hands the dynamics, gqdt, through the
+    humidity fixer's hand-off over the dynamics' two steps, and in no other field."""
+    run = _run(column_dump_steps=3, dynamics_step='physics')
+    executable = _executable(run)
+    for name, steps, restart in (('spin', 48, None), ('steps', 3, tmp_path / 'spin' / 'plasim_status')):
+        ex.write_run(tmp_path / name, EARTH, CONTROL, run, calibrations=ex.Calibrations.identity(), store=STORE)
+        _plasim(tmp_path / name, executable, steps, restart)
+    assert ' NDYNSTEP = 1' in (tmp_path / 'steps' / 'plasim_namelist').read_text()
+    assert pc.dynamics_step(tmp_path / 'steps' / 'plasim_namelist') == 1
+    rows = (1, 9, 16, 17, 32)
+    found = _step_by_step(tmp_path / 'steps', tmp_path / 'spin' / 'plasim_status', _column(10), rows, 3, tmp_path)
+    assert found == {row: [] for row in rows}
+    wrong = _step_by_step(tmp_path / 'steps', tmp_path / 'spin' / 'plasim_status', _column(10), rows, 3,
+                          tmp_path / 'wrong', clock=0)
+    assert any(wrong.values()) and {name for bad in wrong.values() for _, _, name in bad} == {'gqdt'}
 
 
 @needs_build

@@ -49,10 +49,37 @@ def test_the_moons_planet_record():
 
 def test_exoplasims_calendar_on_the_moon():
     cal = derive.calendar(MOON, EXOPLASIM)
-    assert {k: v for k, v in cal.items() if k not in ('model_day_s', 'stepped_model_day_s')} == dict(
+    clocks = ('sidereal_day_s', 'dynamics_step_s', 'dynamics_step_departure')
+    assert {k: v for k, v in cal.items() if k not in ('model_day_s', 'stepped_model_day_s') + clocks} == dict(
         rotationperiod=27.321661, n_days_per_year=12, step_s=1800.0, steps_per_model_day=1430, steps_per_mean=143,
         run_steps_per_year=17160, means_per_year=120, whole_means=True)
     assert cal['stepped_model_day_s'] == 1430 * 1800.0
+    # PlaSim's own step of the dynamics, 2 pi/1430 of a rotation of 27.32 days (defect log A14)
+    assert cal['sidereal_day_s'] == 86400.0 / (1.0 / 27.321661) and cal['sidereal_day_s'] == pytest.approx(2360591.51)
+    assert cal['dynamics_step_s'] == pytest.approx(1650.763, abs=5e-4)
+    assert cal['dynamics_step_departure'] == pytest.approx(1650.763 / 1800.0 - 1.0, abs=1e-6)
+
+
+def test_plasims_own_step_of_the_dynamics_departs_from_the_physics_step_by_the_world():
+    """PlaSim's dynamics advance sidereal_day/ntspd seconds a step (defect log A14): on Earth's 24-hour path the
+    sidereal day is 364/365 of 86,400 s over 48 steps, 0.274% short of the physics' 1,800 s; on the Moon 8.29% short,
+    nearly the sidereal day's 1/12 shortfall from the solar day; and on Mars 0.50% long, where ntspd rounds the 49.39
+    steps of the 1.0289-day solar day down to 49. At rotations of 1.5 and 2 days the rounding cancels the shortfall.
+    The planet record carries the share for the registry's A14."""
+    earth, moon, mars = (derive.calendar(w, EXOPLASIM) for w in (EARTH, MOON, MARS))
+    assert earth['sidereal_day_s'] == 86400.0 * 364 / 365 and earth['steps_per_model_day'] == 48
+    assert earth['dynamics_step_departure'] == pytest.approx(-1.0 / 365, rel=1e-12)
+    assert moon['dynamics_step_departure'] == pytest.approx(-0.082909, abs=1e-6)
+    assert (mars['steps_per_model_day'], round(mars['model_day_s'] / 1800.0, 2)) == (49, 49.39)
+    assert mars['dynamics_step_departure'] == pytest.approx(0.005016, abs=1e-6)
+    for period in (1.5, 2.0):
+        n = derive.days_per_year(period, 365.25)
+        steps = derive.steps_per_model_day(derive.model_day_days(period, n) * derive.DAY_S, 30.0)
+        assert derive.dynamics_step_departure(derive.plasim_sidereal_day_s(period, n), steps, 1800.0) == \
+            pytest.approx(0.0, abs=1e-12)
+    record = derive.planet(MOON, OPEN_MOON, exoplasim=EXOPLASIM)
+    assert record['exoplasim_dynamics_step_departure'] == moon['dynamics_step_departure']
+    assert 'exoplasim_dynamics_step_departure' not in derive.planet(MOON, OPEN_MOON)
 
 
 def test_the_lowest_levels_height_follows_the_scale_height_and_the_runs_level_set():
