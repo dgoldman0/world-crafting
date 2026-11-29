@@ -162,6 +162,33 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
 - CM1's simple boundary layer divides its tendencies by the air's density by default in the lab's CM1 cases
   (`physics.pbl_per_mass`, patch 01 of the lab's series), since the registry's A9 requires the fix wherever that
   scheme runs; it departs from the rule that fixes enter opt-in for that reason (18 November 2026).
+- The boxes that test the couplings write their three-dimensional fields once a day and keep their newest two
+  restarts, which brings a box's output under 3 GB from about 24 GB with fields every three hours and every restart
+  kept (29 November 2026). Their runs still wait for the author's word.
+- Whether Terluna's segmented boxes wrote a record between a restart and the next radiation call (defect log A13) is
+  checked offline on their existing output, a matter of minutes, and on its result rests whether the paper counts A13
+  (29 November 2026).
+- ExoPlaSim's two clocks (defect log A14) are fixed in a patch of the lab's ExoPlaSim series that leaves the released
+  model's behaviour at its default. A two-year run, 0.3–0.7 four-thread hours, sizes the fix's effect at the author's
+  word, and the paper counts A14 once that effect is known (29 November 2026).
+- The column's mixing tests of B32 read a forcing run of a few lunar days of the lab's GCM, started from the settled
+  state of Terluna's design run at year 49 with patch 21's output on, in place of a two-year rerun from a cold start;
+  by the two-year run's rate it takes under a quarter of a four-thread hour, at the author's word (29 November 2026).
+- The orbital shield array's search system lives in world-crafting, as a line of the lab's work, with Terluna's array
+  as its first case; Terluna's study records stay in Terluna (29 November 2026). `lab/design/array.md` holds the
+  review behind the decision: a handoff proposing an NPU-assisted search of the array's designs, checked against
+  Terluna at `0800daaf` and the vendor's pages, and Terluna's array as it stands.
+- The array's line starts with the port of its core, the flexible structure, the coupled fleet, the optics, the
+  ephemeris and gravity and the annulus film, on a branch of `lab` in a worktree of its own (29 November 2026).
+- The array's cases carry each film's own reflectance and absorptance from the start, in place of the single specular
+  reflectance of 13.795% in Terluna's ring, keeping and attitude studies, whose correction waits in Terluna's
+  constraints review of 14 October (29 November 2026). The core's flexible optics already take each face's
+  coefficients, so the lab's cases supply them, and the gates computed under the convention, the annulus allowance
+  and the steering reach, are recomputed from them.
+- The NPU of the machine expected about 1 December 2026 enters the array's search as an optional backend, measured on
+  the device at the end of the line (29 November 2026). The estimate that a small ranking model's inference takes a
+  vanishing share of a campaign rests on Terluna's archived timings from another machine, and the NPU's usefulness
+  stays an open question until the device is measured (the author's reservation of the same day).
 
 ## Each fix: general or the Moon's
 
@@ -213,7 +240,8 @@ offsets most of that over a day and night. Columns of 3 or 2 km in place of 6 wo
 
 The lab's work runs in five blocks, each resting on the one before: the ports, the machinery that runs the models,
 the first simulations, the gap between the GCM and CM1, and the flagship waterworlds. The paper's version 2 moves
-beside them and takes its CM1 results from the third. Each change is small and tested and gets one review
+beside them and takes its CM1 results from the third, and the orbital shield array is a line of its own beside them
+(after block 5, below). Each change is small and tested and gets one review
 (AGENTS.md, "Software work"), each patch keeps an identity default, and compute runs at the author's word, once a
 task's cost and checks are reported.
 
@@ -366,6 +394,24 @@ for any world (stage 10) and the survey (stage 11). The anchors in three dimensi
 the survey, and they take the settings that the Moon's comparison supports. Protection (stage 13) follows where the
 survey and the anchors call for it.
 
+### The orbital shield array, beside the blocks
+
+The array is the Open Moon's shield and the starting point of the waterworlds' protection (stage 13). It reaches the
+climate through the scenario's filter, the sunlight's scale and the infrared glow, of which the lab holds only the
+filter's tables today. Its line moves beside the five blocks on a branch of `lab` in a worktree of its own, in the
+four steps of `lab/design/array.md` (`lab` 0a772e8), whose contents, acceptance and costs are proposals. In Terluna
+no tile design closes within the annulus allowance of 13.765 g/m², and the coupled design search is Terluna's own
+stated next step, so the search of step 4 is where the line arrives.
+
+| Step | What | Rough cost |
+|---|---|---|
+| 1 | The core's port: the flexible structure, the coupled fleet, the optics, the ephemeris and gravity and the annulus film, about 1,850 lines of code with their tests, after a rights review of the outside inputs that the film and the ephemeris read | Two or three subagent ports of the size of ExoPlaSim's; tests of minutes on the laptop |
+| 2 | Generalisation: the environment as a versioned input (bodies, star, array, protected target), the gates recomputed from each film's coefficients, the supports' inertia distributed or given a stated sensitivity | Of step 1's order, estimated once step 1 has shown the interfaces |
+| 3 | The climate's coupling: an array design yields the scenario's filter, sunlight scale and glow, and a changed array marks the climate's runs stale | Small: one stage's adapter and its tests |
+| 4 | The search: the tile's engineering and the algebraic screen first, then the handoff's loop and record contract on the CPU, and the NPU as a backend measured on the device | About a week of agent work before the device; compute bounded by measured costs |
+
+**State on 29 November 2026.** Reviewed and decided; each step starts at the author's word.
+
 ### Beside every block
 
 - **The records.** A defect that stays unfixed acts through the registry, which warns or refuses a run outside its
@@ -378,7 +424,10 @@ survey and the anchors call for it.
   one follows this version's draft of the paper and the first ports (11 November 2026), and it joins the defect
   log's entries that the two branches added: A10, B35–B39, C21 and C22.
 - **The machine.** Half the machine's cores are the lab's budget (`lab/design/architecture.md`), and Terluna's runs
-  share the laptop, so the long runs go overnight.
+  share the laptop, so the long runs go overnight. A machine for heavy runs is expected about 1 December 2026, by the
+  handoff's description a Ryzen AI Max+ 395 with an NPU and 128 GB of memory. Its processor, NPU, system and disk are
+  recorded at set-up before any run is planned on it, and the heavy runs then go there: the coupling test's five
+  boxes, 20–25 four-thread hours by the laptop's timings, the GCM's reruns and the array's coupled evaluations.
 - **The paper's version 2**, on the paper's branch, below.
 
 ## The paper's version 2
@@ -440,11 +489,16 @@ the root README's "Where current understanding differs from the paper" then list
 - CM1's restart files keep none of the radiation's diagnostics (defect log A13, found on 18 November 2026): a
   restarted run writes the fluxes at the top and the ground, the cloud's forcing and the Sun's angles unset until its
   next radiation call, its state untouched. Whether Terluna's segmented boxes wrote any record inside that interval,
-  so that their radiation readings meet it, is to be checked, and on that rests whether the paper counts it.
+  so that their radiation readings meet it, is checked offline at the author's word (decided 29 November 2026), and
+  on that rests whether the paper counts it.
 - ExoPlaSim's two clocks (defect log A14, found on 18 November 2026 by the column driver): the dynamics, and the
   physics' tendencies they carry, step `sidereal_day/ntspd` seconds while the physics' own clock, the surface and the
-  Sun step the solar day's share, 8.3% apart on the Moon. Whether to fix it in a patch of the lab's series, the run that
-  would size its effect, and whether the paper counts it are open with the author.
+  Sun step the solar day's share, 8.3% apart on the Moon. Its fix enters as a patch of the lab's series with the
+  released behaviour as its default (decided 29 November 2026); the patch is still to be written, and the two-year run
+  that sizes its effect waits for the author's word.
+- The array's line (`lab/design/array.md`): the rights review of the outside inputs that the annulus film and the
+  ephemeris read, before step 1 brings them in; the record of the new machine's processor, NPU, system and disk at
+  its set-up; and the measurement of the NPU on the device, which settles the open question of its usefulness.
 - `models/check_patches.sh` orders the files it hashes by the caller's locale, so its CM1 digests change under the C
   locale; the lab's builds pin en_US.UTF-8 meanwhile. The script and its digest files move to the C locale in a change
   of their own.
