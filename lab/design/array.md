@@ -8,7 +8,7 @@ agent, is kept on the lab's research drive (`agents/array_review/npu_assisted_ar
 follows the day's decisions.
 
 Tags: [read] a named source; [calc] arithmetic here; [lit] a vendor's page, fetched on 29 November 2026; [int]
-interpretation; [prop] proposal.
+interpretation; [prop] proposal; [run] the lab's tests and benchmark runs of step 1, made later that day.
 
 **Answers.**
 
@@ -35,7 +35,7 @@ interpretation; [prop] proposal.
 | Convergence over the 60 s case leaves slopes and normals unresolved | `flexible_coupling.md` | Holds: the largest sampled slope grows 25.35% between the complete 12- and 16-division meshes |
 | Supports lumped at their ends carry about 24% more inertia than the distributed reference | `flexible_coupling.md` | Holds: 24.83%, 24.19% and 23.97% on the three meshes |
 | The 361-tile example at 36.186 TJ, its return unresolved | `README.md`; `natural_return.md` by its figures | Holds: the slower-turn baseline of the service-led natural-return search, whose coupled replay reaches the 100 m limit at hour 13.799825 |
-| Timings of about 310 s and 125 s | `flexible_coupling.md` | Holds: 310.34 s on one thread for 18,900 records; 125.25 s for ten structural products and 24 fixed cases, with a climate model on four other cores |
+| Timings of about 310 s and 125 s | `flexible_coupling.md` | Holds: 310.34 s on one thread for 18,900 records; 125.25 s for ten structural products and 24 fixed cases, with a climate model on four other cores. The 125.25 s and the note's table of integration costs belong to the record of 14 October; the record in the tree, regenerated on 17 October with every case's numbers unchanged, took 80.73 s (`notes/defect_log.md`, section d) |
 | `scenario.json` keeps a sunlight multiplier of 0.95 | `scenario.json` | Holds (`climate_sunlight_scale`), beside `protected_radii` 4 |
 | The entry points of `geometry_screen.py`, `flexible_benchmark.py`, `protection/dynamics/flexible_fleet.py`, `flexible_optics.py`, `ephemeris.py` and `model.py` | The files | Each function and class exists as named |
 | The seven test files of the focused suite; `make check` and `make check-plan` | The tree and the `Makefile` | Each exists |
@@ -177,9 +177,22 @@ The lab takes the shield as two fields of a scenario, `sunlight.filter` and `sun
 (`lab/design/world_spec.md`), with the shield's transmission tables in `python/protection/`
 (`spectra/shield_transmission.json`, `transmission/results/uv_transmission.json`), and its stage 13 plans a shield
 for the waterworlds that need one, the Open Moon's as its starting point (`lab/design/waterworlds.md`).
-`lab/design/regeneration.md` lists Terluna's glow among the tools a study copies. The protection package's code and
-the array's orbits, structure, optics and control are absent from world-crafting, which holds in `python/shared/`
-the constants that the core imports [read].
+`lab/design/regeneration.md` lists Terluna's glow among the tools a study copies.
+
+Since step 1, `python/` holds the array's core from Terluna at `0800daaf` under its package paths [read;
+`PROVENANCE.md`]: the flexible tile with the support it models (`engineering/array_flexible.py`, `array_support.py`,
+`array_tile.py`); the coupled fleet, its optics, the environment, the ephemeris and the Moon-centred gravity
+(`protection/dynamics/`); the films' tools with their products and the stored stack (`protection/spectra/`,
+`protection/results/results.json`), whose spectral functions wait on Terluna's `protection/model.py`; and the shield
+tools' seven outside inputs, two of them committed under CC0 and five restored by hash (`protection/inputs.json`,
+`protection/fetch_inputs.py`). A case takes each film's own reflectance, absorptance and transmittance through
+`protection/spectra/film_optics.py`, the dimmer's form stated by the case, since Terluna's records leave it open.
+`lab/worldlab/array_benchmark.py` states Terluna's 24 fixed cases from their record's declared inputs, and in
+Terluna's library versions its rebuilt structural products and its runs return the record's numbers to the bit; in
+the lab's environment they agree within the rules fixed before the runs, each difference with its cause
+(`lab/validation/flexible_benchmark.json`) [run]. The array's orbits, ring layout, keeping and attitude studies, the
+tile's momentum, spin and service, and the algebraic screen stay in Terluna for steps 2 and 4, and `notes/array.md`
+gives the core's checks, limits and room for improvement.
 
 ## 5. The line of work
 
@@ -192,7 +205,7 @@ below are proposals [prop].
 
 | Step | What | Acceptance, proposed | Cost |
 |---|---|---|---|
-| 1. The core's port | The flexible structure, the coupled fleet, the optics, the ephemeris and gravity and the annulus film enter `python/` at Terluna's package paths with their provenance, as the climate tools did, with the modules they import, their tests and the records of their outside inputs. The lab's cases supply each film's own reflectance and absorptance to the optics | Terluna's tests of the ported modules pass here, and Terluna's benchmark, stated as a lab case on its own coefficients, returns the recorded structural product and 24 fixed cases within stated tolerances, each difference with its cause | About 1,850 lines of code with their tests, two or three subagent ports of the size of the lab's ExoPlaSim ports; tests of minutes on the laptop |
+| 1. The core's port | The flexible structure, the coupled fleet, the optics, the ephemeris and gravity and the annulus film enter `python/` at Terluna's package paths with their provenance, as the climate tools did, with the modules they import, their tests and the records of their outside inputs. The lab's cases supply each film's own reflectance and absorptance to the optics. **Done on 29 November 2026, for review** [run]: 2,957 lines of Terluna's code and 1,692 of its tests, `film_optics.py` and the benchmark's 832 lines of the lab's own | Terluna's tests of the ported modules pass here, and Terluna's benchmark, stated as a lab case on its own coefficients, returns the recorded structural product and 24 fixed cases within stated tolerances, each difference with its cause. **Met** [run]: the 95 tests of the five core files pass, and 178 with the support's, the tile's and the dynamics' own, five of which take jplephem, absent from the lab's environment, and pass in Terluna's; the support and the ten products rebuild Terluna's to the bit in Terluna's library versions, and all 24 cases pass the rules, to the bit in those versions; two faults are logged (C27, C28) | One agent's session; on one thread the port's 178 tests take about 7 s, the film reader's and the benchmark's tests about 3 s, and the benchmark's 24 cases 82–87 s |
 | 2. Generalisation | The environment as a versioned input: massive bodies with their GM, radius and state provider, the star with its extent, flux and spectrum, the array, and the protected target. The gates computed under Terluna's convention, the annulus allowance and the steering reach, are recomputed from each film's coefficients; the supports' inertia is distributed or carries a stated sensitivity; each fault found is logged in the defect log | The Moon's case returns step 1's results where the generalisation changes nothing, and a second environment runs | Of step 1's order, to be estimated once step 1 has shown the interfaces |
 | 3. The climate's coupling | An array design yields the scenario's filter, sunlight scale and infrared glow, so that a changed array marks the climate's runs stale through the lab's keys | A changed array design changes exactly the keys of the runs that read it | Small: one stage's adapter and its tests |
 | 4. The search | The tile's engineering and the algebraic screen, which the cheap checks call, enter first. The handoff's loop and record contract follow, on the CPU (its packages A to D), and the NPU joins as a backend measured on the device (its package F), by the three gains and the four cases of section 2 | Same-seed reproducibility; a search-quality comparison on equal budgets; exported-model parity within declared budgets | About a week of agent work before the device; compute bounded by measured costs |

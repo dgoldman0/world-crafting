@@ -3,8 +3,8 @@
 The tools the ExoPlaSim and CM1 adaptations rest on, copied byte for byte from Terluna at 186b294 under
 their Terluna package paths (`provenance.json` lists every file with its sha256 and, where another commit is its
 source, that commit; the geography package, the surface transfer's two modules, the rain package's two, PlaSim's rain
-from its drops, PlaSim's levels, the reader of PlaSim's year files, CM1's forcing from a GCM site and fourteen tests
-are modified, below).
+from its drops, PlaSim's levels, the reader of PlaSim's year files, CM1's forcing from a GCM site, the array's ephemeris
+with its manifest and fourteen tests are modified, below).
 Import from this folder (`pytest` sets the path; elsewhere `PYTHONPATH=python`).
 
 | Package | Holds | Notes |
@@ -27,7 +27,10 @@ Import from this folder (`pytest` sets the path; elsewhere `PYTHONPATH=python`).
 | `climate/gcm/twilight.py` | The curved-air ledger: what the Moon's tall, curved air does to sunlight and infrared against flat columns, and the terms the GCM and CM1 patches read | [../notes/reference_radiation.md](../notes/reference_radiation.md) |
 | `climate/gcm/sun_check.py` | PlaSim's solar-position arithmetic, upstream and corrected, against a run's sunlight | [../notes/exoplasim.md](../notes/exoplasim.md) |
 | `geography/` (`topography.py`, `basins.py`, `atlas.py`, `drainage.py`, `nomenclature.py`) | A body's heights above its geoid, from a PDS3 height image and a SHADR gravity field read through their labels, with the body's spin and the permanent tide of a host fixed in its sky; the common water level that floods a given share of the surface, and the connected seas below it; the atlas of seas, islands and flooded maria at that level; the steady routing of a GCM run's runoff into rivers and fill-and-spill lakes; and the IAU gazetteer's names. The lab's general versions of Terluna's lunar tools; Terluna's other geography tools (tides, groundwater, shores and coasts, the water inventory, the calendar) stay there | [../notes/geography.md](../notes/geography.md) |
-| `climate/results/gcm/`, `atmosphere/*/results/`, `illumination/*/results/`, `protection/` | The committed products these tools wrote or read: the ledger (`twilight.json`), the gas-band fits, the longwave correction, the ice optics, the calibration and Sun checks, the middle-atmosphere cases the light models use, the shield's transmission | Data, with their producers' hashes inside |
+| `engineering/` (`array_flexible.py`, `array_support.py`, `array_tile.py`) | The orbital shield array's tile, from Terluna at `0800daaf`: a square tile's support of radial and hub trusses with circular edge cables, sized for its loads, and the small-slope model of the scalloped membrane's normal displacement on that support, meshed in linear triangles, with its mass-normalised elastic modes; `flexible_sources.json` is Terluna's record of the method's sources | [../notes/array.md](../notes/array.md) |
+| `protection/dynamics/` (`flexible_fleet.py`, `flexible_optics.py`, `flexible_environment.py`, `ephemeris.py`, `model.py`, `optical.py`) | The array's coupled fleet, from Terluna at `0800daaf`: each tile's centre, attitude, modes and wheels propagated from the kinetic energy of its lumped points, under point gravity and third bodies; the photon forces on the deformed mesh with mutual shadowing, finite-Sun sampling and sampled coverage; a bounded reflectance trim; the eclipses and differential gravity of supplied bodies; DE440s states through jplephem, and the Moon-centred gravity and occultation of a target path | the same |
+| `protection/spectra/` (`annulus_film.py`, `short_wave.py`, `film_optics.py`) | The shield's films: Terluna's thin-film tools and their products, the annulus films' table and the stored stack's short-wave transmission, whose spectral functions call Terluna's `protection/model.py`, outside this port; and the lab's reader of each film's broadband reflectance, absorptance and transmittance for a case, with the window's dimmer reflected or absorbed as the case states. `protection/fetch_inputs.py` restores the films' and the ephemeris's outside inputs by hash into `protection/sources/` | the same |
+| `climate/results/gcm/`, `atmosphere/*/results/`, `illumination/*/results/`, `protection/` | The committed products these tools wrote or read: the ledger (`twilight.json`), the gas-band fits, the longwave correction, the ice optics, the calibration and Sun checks, the middle-atmosphere cases the light models use, the shield's transmission, the films' tables and the stored stack's design | Data, with their producers' hashes inside |
 
 ## Running
 
@@ -90,6 +93,12 @@ own on 2026-11-18, in Python alone or on the pinned archive and the patched sour
 the column takes over and its message-passing layer against PlaSim's own, patch 21's entries, the files' layouts,
 the measures, the replay's verdict and a site's grid point; its builds and runs against the GCM's are in
 `lab/tests/test_plasim_column.py`. The lab's environment then collected 437.
+The orbital shield array's core brought 190 on 2026-11-29: Terluna's 178 of the tile, the support, the fleet, the
+optics, the environment and the ephemeris, which need no inputs but for the five of the ephemeris, which read the
+DE440s kernel restored by `python -m protection.fetch_inputs` and need jplephem, absent from the lab's environment,
+where they skip; and the lab's twelve of the films' coefficients, one of which reads Terluna's `glow.json` in place and
+skips where Terluna's checkout is absent. The lab's environment then collected 649 here, and `make check` passed 1,072
+of the 1,079 here and in `lab/tests/` and skipped seven.
 
 ## What still needs Terluna
 
@@ -105,6 +114,11 @@ provenance stays exact:
 - `twilight.py`: `ledger` and `plasim_column` (Terluna's `exoplasim_run` for the design run's configuration,
   and optics and scattering caches on the research drive; a full regeneration takes about 40 minutes of
   scattering on six threads).
+
+The films' spectral functions, `indices`, `film`, `spectrum`, `heat`, `design_transmission`, `compute` and `main` of
+`protection/spectra/annulus_film.py` and `short_wave.py`, import Terluna's `protection/model.py`, the September
+design's thin-film recursion and titania table, and the middle atmosphere's escape model with its thermal column,
+which stay in Terluna, so here they raise an ImportError and their products are read as Terluna wrote them.
 
 A port to another world replaces those imports with a small configuration module.
 
@@ -236,6 +250,12 @@ window CM1 holds at each output (Terluna's `box_budget`, `4f63c439`) waits for t
 its treatment of the humidity's filter among them, the lab's extraction gives Terluna's recorded forcing of its three
 boxes on the design years bit for bit at the GCM's levels; on the run's own constants it departs by causes the test
 states (`climate/tests/test_gcm_site.py`).
+
+`protection/dynamics/ephemeris.py` and `ephemeris.json` came from Terluna at `0800daaf` on 2026-11-29 with the rest of
+the array's core, which is Terluna's byte for byte. The kernel's default path is `protection/sources/de440s.bsp`,
+where Terluna's pointed into its `research/runs/`, since the module's root, two folders above it, is `python/` here,
+and the manifest's storage field names that folder and `protection/fetch_inputs.py`, the lab's restorer, which takes
+the place of Terluna's restorer from its archive.
 
 The geography package is the lab's general version of Terluna's, and `provenance.json` notes each file's changes.
 Its tools take a body's grid, gravity field, rotation, tide and share as arguments, read PDS3 images and SHADR

@@ -12,6 +12,10 @@ __pycache__/
 /python/atmosphere/middle_atmosphere/inputs
 /python/atmosphere/middle_atmosphere/cache
 /python/atmosphere/waterworlds/inputs
+# The shield tools' outside inputs, restored by python -m protection.fetch_inputs; the two CC0 files are kept.
+/python/protection/sources/*
+!/python/protection/sources/SiO2_Franta.yml
+!/python/protection/sources/TiO2_Siefke.yml
 /python/illumination/sky/data
 /python/illumination/sky/work
 

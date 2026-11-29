@@ -135,6 +135,8 @@ corrected there. The companion note `verification_record.md` describes the check
 | C24 | CM1 forcing from the GCM (`gcm_site`, `cm1_run`) | The GCM's specific humidity written as CM1's mixing ratio in the box's air, its nudging and its moistening | 11-16, the lab's port of `gcm_site` | The lab converts, r = q/(1 − q), and the moistening by (1 + r) | Near-side Sea, design years: 14.12 g/kg at the ground where the mixing ratio is 14.32; the moistening 1.4% weak | Fixed in the lab's forcing; open in Terluna | L |
 | C25 | CM1 build (`WIND_TAU_PATCH`) | The wind's own nudging time reaches the domain-mean wind's tendency alone; the base-state and geostrophic wind, from which the large-scale pressure gradient follows, keep relaxing on `lsnudge_tau` | 11-16, the lab's port of the patch | `wind_nudge_tau` (0) relaxes both on the wind's time: the lab's series, patch 09 | By estimate on the sea box's windows: the base-state wind lags its target 1.5 m/s on average, which at the site's f of 4.6 × 10⁻⁷ s⁻¹ turns the mean wind 0.005 m/s; at Earth's 45°, 0.9 m/s | Fixed in the lab's series; open in Terluna, where it is negligible | L |
 | C26 | CM1 build (`DGW_PATCHES`) | The damped gravity wave's record loses the interval that ends each run segment and closes the others a step late; the first step of each restarted segment takes the wave's base at its floor; the wave stands silent without the inflow; and its base averages one process's columns | 11-17, the lab's port of the wave; the lost interval in Terluna's record (3d42c797) | `lsw_coupling` (0) and its entries: the lab's series, patch 10, writes every interval at the step that ends it and the run's last, reads the base from the depths a restart keeps, over every rank, and stops on settings it cannot take | 1 interval in 8 of Terluna's wave boxes' record, which its budget estimated from the neighbours (at most 0.05 mm/day of the boxes' own import); one step in each segment with the base at 316 m in place of 1.3–4.5 km at sea | Fixed in the lab's series; open in Terluna | L, R |
+| C27 | Array core (`array_flexible`, `_elastic_modes`) | The retained modes are cut by count, so a count that ends inside a degenerate pair of squared frequencies keeps one vector of the pair, the one the eigensolver returns | 11-29, the lab's port of the array's core | None; proposed: whole clusters, or a refusal | Benchmark, 12-division mesh, 20 and 40 modes: probes 12.4 and 17.4 µm apart across two library builds, the 40-mode error 3.461 against 3.444 mm, no verdict changed | Open in the lab and in Terluna | L |
+| C28 | Annulus films (`annulus_film`, `weighted`, `power`) | Half-open bands drop the grid's last sample, so the 0.1–2,500 nm shares end at 2,499.5 nm | 11-29, the lab's port of the array's core | None | The annulus film's absorptance 5.5 × 10⁻⁷ above glow's integral of the same film to 2,500 nm (by estimate 5.9 × 10⁻⁷), 2 × 10⁻⁵ of itself | Open in the lab and in Terluna | L |
 
 ## (a) Upstream defects exposed by the adaptation
 
@@ -1610,6 +1612,38 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   (`models/cm1/README.md`, "The box's own large-scale vertical wind"). A restarted wave box in the lab's scratch runs
   returned the outputs, restart files and record of the box run whole, byte for byte. Open in Terluna.
 
+### C27. Array core: the retained modes cut inside a degenerate pair (L; open)
+
+- **Defect.** `model_from_support` (Terluna's `engineering/array_flexible.py` at `0800daaf`, `_elastic_modes`) keeps
+  the lowest `retained_modes` elastic modes by count. The scalloped square tile is unchanged by a quarter turn, so many
+  of its squared frequencies come in equal pairs, and where the count ends inside a pair the product keeps one vector
+  of a two-dimensional eigenspace, the one the eigensolver returns. On the 12-division mesh of Terluna's benchmark the
+  cuts at 20 and 40 modes fall inside pairs, at relative gaps of 2.0 × 10⁻¹⁴ and 1.7 × 10⁻¹⁵, and the cuts at 6, 12
+  and 80 modes in gaps of 8.5%, 12% and 0.34%.
+- **Effect.** The truncated product, and every result on it, depends on the linear-algebra build. With NumPy 2.5.3
+  and SciPy 1.18.1 the lab's rebuild kept other vectors than Terluna's build (NumPy 2.3.3, SciPy 1.16.2), the sine of
+  the largest principal angle between the two retained spaces 0.26 and 0.95. The benchmark's terminal probes moved by
+  12.4 and 17.4 µm and its largest sampled slopes by 0.028% and 0.11%, and the 40-mode error against the complete
+  basis came out 3.444 mm against the record's 3.461 mm; every verdict of the record's probe criterion held
+  (`lab/validation/flexible_benchmark.json`). Run on Terluna's own products, both cases reproduce the record to the
+  bit.
+- **Fix and status.** Proposed: keep whole clusters, extending or trimming the count to a gap above a stated relative
+  size, or refuse a count inside a cluster. Unfixed in the port (step 1 of `lab/design/array.md` logs faults and fixes
+  none), and open in Terluna.
+
+### C28. Annulus films: the 0.1–2,500 nm shares stop short of their last sample (L; open)
+
+- **Defect.** `weighted` and `power` in Terluna's `protection/spectra/annulus_film.py` (at `0800daaf`) select the
+  samples with lo ≤ w < hi, half-open bands that keep adjacent bands apart. `evaluate` calls them for the film's
+  broadband shares (`bolometric`, 0.1–2,500 nm) up to the grid's last sample at 2,500 nm, which the selection drops,
+  so each broadband integral ends at 2,499.5 nm.
+- **Effect.** The annulus film's absorptance in `annulus_film.json`, 0.0302460, stands 5.5 × 10⁻⁷ above glow's
+  integral of the same film over the same spectrum through 2,500 nm (`glow.json`, `within_0p1_2500_nm`, 0.0302455),
+  2 × 10⁻⁵ of itself; the dropped half-nanometre carries 1.9 × 10⁻⁵ of the sunlight to 2,500 nm, which for a film that
+  absorbs nothing there raises the absorptance by 5.9 × 10⁻⁷ (an estimate from the TSIS-1 spectrum). The film
+  coefficients read by `protection/spectra/film_optics.py` carry it.
+- **Fix and status.** Proposed: close the last band at its upper end. Unfixed in the port, and open in Terluna.
+
 ## (d) Record inconsistencies found in this pass, not yet corrected in Terluna (V)
 
 - **Upstream report claim.** `climate/gcm/exoplasim_run.py:251` says the `solang` bug was "Reported upstream". The
@@ -1620,6 +1654,23 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   corrected rings use 1,198 W/m² from `A28_corrected_970`.
 - **Build flags.** `climate/crm/README.md:76-78` (every OpenMP build at `-O3`) does not match the `moon_omp`
   executable (C8).
+- **The flexible benchmark's timings** (found in the lab's port of the array's core, 2026-11-29).
+  `research/studies/solar_shield_array/flexible_coupling.md` (last changed in 46a04542, 14 October 2026) gives
+  125.25 s for the ten structural products and 24 cases and a table of integration costs (0.578 s for the one-tile
+  case, 58.412 s for the complete 16-division basis at a 0.5 s step), which belong to the record of 764b2a36. The
+  record was regenerated on 17 October in 8e60aea9 and holds 80.73 s, 0.476 s and 34.634 s; every case's observables,
+  diagnostics, samples and counts of right-hand sides are those of 764b2a36, and the hashes of three of its input
+  records (`tile_design.json`, `support_comparison.json`, `flexible_models.json`) changed with their own
+  regeneration. The lab's `lab/design/array.md` quotes the 125.25 s from the note.
+- **The short-wave product's producer** (found the same day). `protection/spectra/stack_short_wave.json` (written in
+  b02dc775, 25 September 2026) records `short_wave.py` as `48006f1c963c473f`, and the file's only committed version,
+  from the same commit, hashes `c0b72e9b92e20c85`: the product came from a version of its code that no commit holds.
+  `annulus_film.json` records the committed hash.
+- **The constraints review's film figures** (found the same day). `research/studies/solar_shield_array/constraints_review.md`,
+  finding 1, takes the window stack's 4.69% reflected and 4.49% absorbed from `annulus_film.json`, over 0.1–2,500 nm,
+  and the annulus film's 5.79% and 3.03% from `glow.json`, over the whole solar spectrum. On one basis the annulus film
+  reflects 5.42% and absorbs 3.02% (`annulus_film.json`) or the window 5.04% and 4.50% (`glow.json`), so its ratios of
+  steering authority mix the two: the annulus film's 2R is 0.108 on the window's basis, against the review's 0.116.
 
 ## Items listed by the main session and checked afterwards
 

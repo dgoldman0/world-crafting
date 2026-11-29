@@ -793,7 +793,173 @@
    "terluna_sha256": "62c045394e8c21082d05b85c6eb3261289abeaccf5ec90d7ffa2f3ddbd01740e",
    "terluna_commit": "39c5ee04",
    "modified": "Terluna's three tests kept, the stand-in variable given a shape; tests added of the refusal of a short file and of netCDF files written to carry the held humidity's fault, with and without the true mean"
+  },
+  {
+   "path": "engineering/array_flexible.py",
+   "sha256": "2314d050b4b2a302d97a445c696e5ed0b8b1e54348ab0c229e7f8a6a6abadcc9",
+   "bytes": 18547,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/array_support.py",
+   "sha256": "f597fce290a1934cc9f8c07598c44a68d8db04e3172afbe8d2d653917357d2f6",
+   "bytes": 29720,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/array_tile.py",
+   "sha256": "2cbc0a36ffe0c84f01d2d51224017b3b82477c337e5d9fb2b23d9a0738f882f7",
+   "bytes": 26336,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/flexible_sources.json",
+   "sha256": "55bef95aae8a3c2e1b63dbbf284c4000d051d177afde54df1075b1d388a0e411",
+   "bytes": 4294,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/test_array_flexible.py",
+   "sha256": "53d20d127ba725c00799064142e06a5e1da5c72d9b926e5ecd9efcc84dbfe25f",
+   "bytes": 8866,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/test_array_support.py",
+   "sha256": "fbe84d754eec629ea943cc95993d68360c29df2daa0525726fcaca865ae14b5e",
+   "bytes": 15207,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/test_array_tile.py",
+   "sha256": "802d6d757a319b4cfeb30446898ecc2afb549b2eef48b923ddac4e304f44ee75",
+   "bytes": 8851,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/__init__.py",
+   "sha256": "ac1be5c23c2c7558c6e8d9e0fd5f1065cb2a5c72cbea664ac2407015349e1ecb",
+   "bytes": 74,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/flexible_environment.py",
+   "sha256": "ce79f33171ab39d1aecb461d2594ad1c3eb29425f3efdc55c96d1a6e2c33db7b",
+   "bytes": 9452,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/ephemeris.json",
+   "sha256": "905f5871e894f47eb5d292cf09de6c0ab90897bed36ce95911222077e9f4af9e",
+   "bytes": 844,
+   "terluna_commit": "0800daaf",
+   "terluna_sha256": "90fde7cb6142e5d4d8082270a978ba2f8f47baaefab0e8d1cf82ec6f07a27222",
+   "modified": "the storage field names protection/sources and the restorer protection/fetch_inputs.py, where Terluna's named research/runs/solar_shield_array/inputs; the kernel's name, URL, size, sha256, MD5, reference, credit and coverage unchanged"
+  },
+  {
+   "path": "protection/dynamics/ephemeris.py",
+   "sha256": "f02178bff24fb942b307b6f2d69ad758ea8ccff18d465297cb6847e0173608ad",
+   "bytes": 5753,
+   "terluna_commit": "0800daaf",
+   "terluna_sha256": "9a162c3acf63a844284eb61b444a7d34f1447b5182d254d3e87616516f8748d9",
+   "modified": "DEFAULT_KERNEL is ROOT / 'protection/sources/de440s.bsp', where Terluna's was ROOT / 'research/runs/solar_shield_array/inputs/de440s.bsp': ROOT, parents[2] of the file, is python/ here and Terluna's root there; nothing else changed"
+  },
+  {
+   "path": "protection/dynamics/flexible_fleet.py",
+   "sha256": "516bb895e63c89aecf2b72e9a3c4f648aeef22a11022f44665cd05e6d2594fe8",
+   "bytes": 26349,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/flexible_optics.py",
+   "sha256": "3eeec9a3ed09300322142f019b92130274a0be09d04788405fa0487a656438f3",
+   "bytes": 22643,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/model.py",
+   "sha256": "01c9191588037ab4f42bac38dc4d5bd99e57427d37fa75cd672120e32b53733a",
+   "bytes": 4879,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/optical.py",
+   "sha256": "06a13ae9f24834876edbc12b513deaa5e3735f02f8249eb57c8996d74ce00b56",
+   "bytes": 5085,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/test_dynamics.py",
+   "sha256": "9521ee63948d18a3ac6f71ca8c6f229128cfb631d53c72cec2e9945945e1bc34",
+   "bytes": 8277,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/test_flexible_environment.py",
+   "sha256": "92c175a2c681b514fbdb82d7a6ef2151c391b05b16bc1fe6b68415fc3a3113e9",
+   "bytes": 7515,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/test_flexible_fleet.py",
+   "sha256": "5f9ed9ac7f72f9608263de864c78f5e1b8e9f202b03e167e9cf82b8936a6b882",
+   "bytes": 12512,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/test_flexible_fleet_energy.py",
+   "sha256": "3aae8ef9e4385d51b081c8c68946fecfe2c948ec4d69ef581b99d885430c0434",
+   "bytes": 8297,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/test_flexible_optics.py",
+   "sha256": "e2d55c5234b7884b50e35d8bda430a22f2740512951d51f39ea40c9497f3fb40",
+   "bytes": 13572,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/results/results.json",
+   "sha256": "121b68a0c309c5a0df926f770bc3112b61f9ec185cf6a24070525ce7e1713631",
+   "bytes": 4894,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/spectra/annulus_film.json",
+   "sha256": "328f6698a2f021cf81e55e1c4b7b2a3e64280f3b6d9ec8fac67f4d8008eba630",
+   "bytes": 131690,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/spectra/annulus_film.py",
+   "sha256": "b1875c48b858b227673e864e2f5172a195a23c9507b1b85c3c118f8a86781aa1",
+   "bytes": 11664,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/spectra/short_wave.py",
+   "sha256": "c0b72e9b92e20c85f1c7c97d29cd1b8aaa75e8af08030c1ccf48a9295449414c",
+   "bytes": 8328,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/spectra/stack_short_wave.json",
+   "sha256": "82b094f9724caf9fd68e9cde60fcae4f4eec2d5645b38d452eaa10fc7033e96f",
+   "bytes": 61967,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/sources/SiO2_Franta.yml",
+   "sha256": "89e3065c48040e9347fb8707371d5528ab45ff4e05be5fd6644658b588ce458e",
+   "bytes": 170309,
+   "source": "Terluna's protection/sources, which Terluna's Git ignores; the bytes its protection/inputs.json records from the refractiveindex.info database (CC0), recorded with their URL, terms and credit in protection/inputs.json"
+  },
+  {
+   "path": "protection/sources/TiO2_Siefke.yml",
+   "sha256": "9b03947949e54cd98f58a989bd031a5fddb1a36a9d9f7fd64d5ff2bd68c2885c",
+   "bytes": 52162,
+   "source": "Terluna's protection/sources, which Terluna's Git ignores; the bytes its protection/inputs.json records from the refractiveindex.info database (CC0), recorded with their URL, terms and credit in protection/inputs.json"
   }
  ],
- "checked": "2026-10-17: every other file byte-identical to Terluna 186b294; 2026-10-18: the geography package brought from 186b294 byte for byte (82b4b59), then generalised, its modified files holding both hashes; 2026-11-08: climate/crm/cm1_output.py brought from Terluna bdda5a07 byte for byte, and its test with one check adapted; 2026-11-11: climate/gcm/surface_gust.py and surface_similarity.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-11: atmosphere/rain/drops.py, sources.json and the licence and Gunn-Kinzer fall speeds of its vendored rainprops brought from Terluna 39c5ee04 byte for byte, and breakup.py, fall_law.py and three tests brought from it and changed as their entries record; 2026-11-11: climate/gcm/rain_drops.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-11: climate/gcm/levels.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-16: climate/gcm/year_files.py and climate/crm/gcm_site.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record"
+ "checked": "2026-10-17: every other file byte-identical to Terluna 186b294; 2026-10-18: the geography package brought from 186b294 byte for byte (82b4b59), then generalised, its modified files holding both hashes; 2026-11-08: climate/crm/cm1_output.py brought from Terluna bdda5a07 byte for byte, and its test with one check adapted; 2026-11-11: climate/gcm/surface_gust.py and surface_similarity.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-11: atmosphere/rain/drops.py, sources.json and the licence and Gunn-Kinzer fall speeds of its vendored rainprops brought from Terluna 39c5ee04 byte for byte, and breakup.py, fall_law.py and three tests brought from it and changed as their entries record; 2026-11-11: climate/gcm/rain_drops.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-11: climate/gcm/levels.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-16: climate/gcm/year_files.py and climate/crm/gcm_site.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-29: the orbital shield array's core brought from Terluna 0800daaf, 23 files byte for byte (engineering/array_flexible.py, array_support.py, array_tile.py, flexible_sources.json and their three tests; protection/dynamics/__init__.py, flexible_fleet.py, flexible_optics.py, flexible_environment.py, model.py, optical.py and five tests; protection/spectra/annulus_film.py, short_wave.py, annulus_film.json and stack_short_wave.json; protection/results/results.json), protection/dynamics/ephemeris.py and ephemeris.json changed as their entries record, and the two CC0 optical-constant files of protection/sources from Terluna's input copy, byte for byte"
 }

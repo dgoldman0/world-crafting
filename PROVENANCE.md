@@ -158,7 +158,7 @@ CM1's normal end. The estimates of a box's wall time and disk take the records o
 ## Python tools
 
 The in-house reference and calibration tools under `python/` were copied byte for byte from Terluna, at
-186b294 unless their entry names another commit, under their Terluna package paths; `python/provenance.json` lists the 143 files they hold with their
+186b294 unless their entry names another commit, under their Terluna package paths; `python/provenance.json` lists the 170 files they hold with their
 sha256 (98 brought first; the electricity package's conductivity column, muon ionization and charging laws, with
 their three tests and committed products, added on 2026-10-17; and on 2026-10-18 the geography package's
 heights above the geoid, storage levels, atlas, drainage and gazetteer reader, with their three tests and the
@@ -167,7 +167,8 @@ the Python copies of PlaSim's gust and similarity over water with their two test
 the rain package's solver, breakup scale and fall law with their three tests, its record of sources and two files of
 its vendored rainprops, from the same commit; and that day the Python copy of PlaSim's rain from its drops with its
 test, from the same commit; and that day PlaSim's levels with their test, from the same commit; and on 2026-11-16
-the reader of PlaSim's year files and CM1's forcing from a GCM site with their two tests, from the same commit).
+the reader of PlaSim's year files and CM1's forcing from a GCM site with their two tests, from the same commit; and on
+2026-11-29 the orbital shield array's core with its tests and products and two input files, from `0800daaf`).
 `python/climate/tests/test_plasim_ice_optics.py` takes the ice routines it compiles from
 `models/exoplasim/patches/10-ice-optics.patch` in place of the runner's Python string (both hashes recorded).
 The geography package came over byte for byte (82b4b59), with its input restorer and manifest, the level table
@@ -259,3 +260,35 @@ nudging windows matched to their printed digits, their vapour within 1 part in 1
 was carried into a mixing ratio, and its table, with Terluna's addition of the mean wind's advection of its starting
 air taken back out, within 1 part in 10⁴ of its largest value. The sea box is compared in the suite, and the three
 boxes were in a single scratch run that day.
+On 2026-11-29 the core of Terluna's orbital shield array came over from Terluna at `0800daaf`, its main head that day,
+with its tests and products: 27 files (`lab/design/array.md`, step 1 of section 5). Twenty-three are Terluna's byte for
+byte: `engineering/array_flexible.py`, with `array_support.py` and `array_tile.py`, which build the support the model
+takes and which its test imports, and `flexible_sources.json`, Terluna's notes on the method's sources and how far
+each was read; `protection/dynamics/__init__.py`, `flexible_fleet.py`, `flexible_optics.py`, `flexible_environment.py`,
+`model.py` and `optical.py`; the films' `protection/spectra/annulus_film.py` and `short_wave.py`, with their products
+`annulus_film.json` and `stack_short_wave.json` and the stored design they read, `protection/results/results.json`;
+and eight tests, the five on the core with `engineering/test_array_tile.py`, `test_array_support.py` and
+`protection/dynamics/test_dynamics.py`, which tests the ephemeris, the gravity and the occultation. Two are changed.
+`protection/dynamics/ephemeris.py` changes one line: its `ROOT`, two folders above the file, is `python/` here, so the
+kernel's default points at `protection/sources/de440s.bsp`, where Terluna's pointed into `research/runs/`, and
+`ephemeris.json` names that folder and its restorer in its storage field (sha256 `9a162c3acf63a844…` and
+`90fde7cb6142e5d4…` in Terluna, `f02178bff24fb942…` and `905f5871e894f47e…` here). The last two are the
+refractiveindex.info files of Franta's silica and Siefke's titania that `short_wave.py` reads, which the database
+dedicates to the public domain under CC0; they come byte for byte from Terluna's copy of its inputs, which Terluna's
+Git ignores, and are committed in `protection/sources/`. CXRO's three files of scattering factors, the TSIS-1 spectrum
+and the DE440s kernel stay outside Git in that folder. The lab's `protection/inputs.json` records all seven with their
+sources, their terms as read on 2026-11-29, their credits and hashes, and `protection/fetch_inputs.py` restores them
+through `shared/external_inputs.py`, where Terluna's restorer read its archive; the WHI 2008 spectrum that the films
+read below 202 nm is the file `atmosphere/middle_atmosphere/inputs.json` already records. `shared/constants.py` gives
+every name the core reads the value of Terluna's at `0800daaf`. Left out, and kept in Terluna: `protection/model.py`,
+the September design's calculations, and the middle atmosphere's `escape.py` with the thermal column it imports,
+which the films' spectral functions call and the five core tests leave untouched, so those functions raise an
+ImportError here; Terluna's tests of the films, `protection/tests/test_annulus_film.py` and `test_short_wave.py`,
+which call them; its `protection/fetch_inputs.py` and `inputs.json`, which the lab's replace; the READMEs of
+`engineering/` and `protection/dynamics/`, which describe Terluna's wider packages; and the rest of both packages, the
+tile's momentum, spin and service and 41 further dynamics modules with their two C++ kernels and 36 tests, for the
+line's later steps. `protection/spectra/film_optics.py` with its test, and `lab/worldlab/array_benchmark.py` with its
+test and `lab/validation/flexible_benchmark.json`, are the lab's own. In Terluna's library versions, those of its
+research-drive environment `optics`, the lab rebuilt the support and Terluna's ten structural products to the bit and
+its statement of the 24 fixed cases returned every number of Terluna's record to the bit; in the lab's environment
+they agree within the benchmark's rules, the differences given causes in that record.
