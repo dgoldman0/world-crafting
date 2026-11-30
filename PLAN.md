@@ -449,13 +449,17 @@ are restored by hash. The port logged two faults, C27 and C28, unfixed. Each lat
   26.04.1 on kernel 7.0, and 1.3 TB of disk free. It compiles with gfortran 15.2.0, Open MPI 5.0.10 and
   netCDF-Fortran 4.6.2, where the laptop compiles with gfortran 13.3.0. Its working budget, a starting point to
   refine after profiling, gives one run 16 threads at nice 10 and keeps all jobs together under a load of 28, with
-  memory use below about 100 GB and at least 100 GB of disk free; Terluna's work shares it. On that day it held no
-  checkout, store, environment or build of the lab, and no backup, so a file made there may be the only copy. How
-  the repository reaches it and stays in step with the laptop, and where its results are kept, are open with the
-  author. The lab's builds are keyed by their toolchain, so the machine takes builds of its own, and the runs of
-  one comparison share one machine. Once the lab stands on it, the heavy runs go there: the coupling test's five
-  boxes, 20 four-thread hours by the laptop's timings, the GCM's twin runs for A14 and A15 and its other reruns,
-  and the array's coupled evaluations.
+  memory use below about 100 GB and at least 100 GB of disk free; Terluna's work shares it. Version control stays
+  on the laptop, and the machine is for compute (30 November 2026): it holds a copy of the lab's code at one
+  commit, which `lab/tools/send_checkout.sh` sends, with an environment, archives, inputs, store and builds of its
+  own and read-only copies of the Terluna files the tests and runs read (`lab/README.md`, "A compute machine").
+  The lab stands on it since that day (`lab` c514b4c): `make check` passes there under gfortran 15.2.0, 19 patch
+  checks and 1,090 tests, and CM1 is built for the coupling boxes. A finished run's record and reduced readings are
+  copied back to the laptop's drive, its raw output stays on the machine, and a regular backup is left until the
+  first runs show what is needed. The lab's builds are keyed by their toolchain, so the machine has builds of its
+  own, and the runs of one comparison share one machine. The heavy runs go there at the author's word: the
+  coupling test's five boxes, 20 four-thread hours by the laptop's timings, the GCM's twin runs for A14 and A15
+  and its other reruns, and the array's coupled evaluations. Its own timings are still to be measured.
 - **The paper's version 2**, on the paper's branch, below.
 
 ## The paper's version 2
@@ -503,6 +507,11 @@ the root README's "Where current understanding differs from the paper" then list
 
 ## Open items
 
+- Identity at the default is a property of the code under a compiler (30 November 2026). The models' builds call
+  glibc's vector math functions under gfortran 13.3.0 and 15.2.0 alike, and their byte-for-byte comparisons pass
+  under both. Under 15.2.0 two stand-alone harness tests differed for reasons outside their patches, the
+  vectoriser's choice of `exp` and the sign of a zero from `MIN`, and both now state what they hold. CM1's
+  whole-model identity checks, run once on the laptop outside the suite, have yet to be repeated under 15.2.0.
 - The rights review of RCEMIP's output, before block 4's step 5 brings the data in.
 - The numbers for the orientation check's warning and refusal, and the reproduction's tolerance, proposed above and
   set at their stages.
