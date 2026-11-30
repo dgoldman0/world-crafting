@@ -34,6 +34,21 @@ convection setting ([design/plan.md](design/plan.md), stage 3 and "The GCM's con
 levels"). The repository's root README lists the findings beside the paper's passages they change ("Where current
 understanding differs from the paper").
 
+## A compute machine
+
+The heavy runs can go to a second machine that holds no version control. It keeps a copy of the lab's code at one
+commit, which `lab/tools/send_checkout.sh <destination> [commit]` sends from the repository: the commit's tracked
+files, made equal to the commit at each sending, with `checkout.json` beside them naming it. The rest is the
+machine's own, and a sending leaves it as it is: the pinned archives in `upstream/` (`models/pins.sha256`), the
+tools' inputs, the Python environment built from [requirements.txt](requirements.txt), in which ExoPlaSim's first
+`Model` call writes the compile files for that machine's compilers, its store, and its `lab/local.toml`, whose roots
+name those folders and whose budget states its threads, disk and load. Its `terluna` and `terluna-drive` roots name
+read-only copies of the Terluna files that the tests and runs read.
+
+A build's key holds its toolchain, so each machine compiles its own builds, a case's key follows its build's, and
+the runs of one comparison share one machine. A finished run's record and reduced readings come back to the
+repository's machine, and its raw output stays where it ran.
+
 ## Reading order
 
 | Document | Holds |

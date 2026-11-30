@@ -273,7 +273,12 @@ six settings.
   build, whose namelist names none of the patch's entries, and from folders that state `NEVAPPREC` 1
   (`lab/tests/test_builds.py`). In a harness of `mkrain` alone, with `NEVAPPREC` 1 and with 0, the patched
   routine prints every digit that the routine before it prints, on lunar and Earth-like columns, under
-  ExoPlaSim's flags and under `-O3 -march=native`.
+  ExoPlaSim's flags and under `-O3 -march=native`, each with the loop vectoriser off since 30 November 2026.
+  With it on, gfortran 15.2.0 calls glibc's vector `exp` in the patched harness's saturation loop and the scalar
+  `exp` in the other's, two functions whose last bits differ, and the two outputs then stand 7 × 10⁻¹⁵ apart at
+  most; gfortran 13.3.0 calls one function in both. The model's builds, where `mkrain` compiles inside
+  `rainmod`, call the vector function once in `mkrain` at every point of the series from 10 patches to 22, under
+  both compilers, and their byte-for-byte comparison above holds under 15.2.0 too.
 - **The switch's effect.** In that control the rain evaporated from its drops' sizes, by the fall law of
   Earth's own air and births made up for the test, changes the output and the restart, and without its table the
   run stops with the abort message. On Earth's control under the Moon's gravity, the made-up world of the gust's

@@ -391,20 +391,34 @@ def test_the_factors_patch_keeps_cm1s_statements(cm1_series):
 
 # One column of the patched scheme.
 
+def unsigned_zeros(words):
+    """A field's words with the sign of its zeros set aside: -0 read as +0."""
+    return ['00000000' if word == '80000000' else word for word in words]
+
+
 def test_a_column_keeps_its_bits_at_the_defaults(columns):
     """The storm column over 100 steps of 6 s and twelve random columns over 20 steps of 10 s, at the Moon's gravity
     and CM1's own: with the switches at their defaults the scheme after each patch returns every field bit for bit as
     the scheme before the two, under CM1's flags and under -O3 -march=native. So does the scheme after patch 08,
-    where the gravity reaches it through the namelist's world_g (the lab's patch 06)."""
+    where the gravity reaches it through the namelist's world_g (the lab's patch 06).
+
+    The evaporation's diagnostic is held to the sign of its zeros. It is -PRE - EVPMS - EVPMG, and PRE passes through
+    MIN(PRE, 0.), whose result's sign Fortran leaves to the processor where its arguments are zeros of both signs.
+    gfortran 13.3.0 returns the same zero before and after the patches; gfortran 15.2.0 at -O2 returns the other one
+    after patch 04, a -0 at each level where the storm column evaporates nothing, every value and every other field's
+    bits unchanged (found on 2026-11-30)."""
     rng = random.Random(20261111)
     cases = [(storm(), 100, 6.0)] + [(random_column(rng), 20, 10.0) for _ in range(12)]
+    rest = lambda fields: {name: words for name, words in fields.items() if name != 'evap'}
     for flags in FLAGS:
         for gravity in (MOON_G, EARTH_G):
             for rows, steps, step_s in cases:
                 before = run(columns[PATCH_02, flags], rows, steps, step_s, gravity)[1]
                 assert len(before) == 18 and all(len(words) in (1, len(rows)) for words in before.values())
                 for patch in (PATCH_03, PATCH_04, PATCH_05, PATCH_08):
-                    assert run(columns[patch, flags], rows, steps, step_s, gravity)[1] == before, (flags, gravity, patch)
+                    after = run(columns[patch, flags], rows, steps, step_s, gravity)[1]
+                    assert rest(after) == rest(before), (flags, gravity, patch)
+                    assert unsigned_zeros(after['evap']) == unsigned_zeros(before['evap']), (flags, gravity, patch)
     # The storm rains, and the switches move it: the identity above is of a column in which the patched lines act.
     off, on = (run(columns[PATCH_04, 'cm1'], storm(), 100, 6.0, MOON_G, settings)[1] for settings in (OFF, LUNAR))
     assert values(off['rain'])[0] > 0.1 and values(on['rain'])[0] > 1.2 * values(off['rain'])[0]

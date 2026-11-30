@@ -603,7 +603,14 @@ def test_with_nevapprec_1_or_0_the_patched_mkrain_prints_every_digit_the_old_one
                                                                                        earth, flags):
     """PlaSim's own two settings, gamma's evaporation and none, on the mkrain before the patch and with it: the same
     digits in every tendency and at the ground, with the patch's settings at their defaults and no table in the
-    folder, which the default path leaves unread."""
+    folder, which the default path leaves unread.
+
+    Both harnesses compile with the loop vectoriser off. Where it runs, gfortran may call glibc's vector exp in one
+    harness's saturation loop and the scalar exp in the other's, two functions whose last bits differ: gfortran 15.2.0
+    at -O3 does so, the two outputs then 7e-15 apart at most, where 13.3.0 calls the same function in both (found on
+    2026-11-30). The patch leaves that loop's arithmetic as it was, which this comparison holds to the digit; the
+    model's own builds, where mkrain compiles inside rainmod, are compared byte for byte in lab/tests/test_builds.py."""
+    flags = (*flags, '-fno-tree-vectorize')
     assert mkrain_code(sources.before) != mkrain_code(sources.patched)
     defaults = dict(nrdrop_join=2, rdrop_warm=0.0, rdrop_melt=0.0, rdrop_ksc=5.78, rdrop_rhoexp=0.0, rdrop_step=1000.0)
     for world, name in ((moon, 'moon'), (earth, 'earth')):

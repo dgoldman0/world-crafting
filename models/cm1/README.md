@@ -303,7 +303,12 @@ second lunar day, from 33 to 63 mm a lunar day (`notes/cm1.md`, "Fall speeds").
   returns status 0, so a runner finds the patch's stops by their text.
 - The identity at the defaults was run with gfortran 13.3.0 on one processor that has fused multiply-adds. The
   suite's column test repeats it under CM1's flags and under `-O3 -march=native` wherever the suite runs, and for
-  each later patch to the scheme.
+  each later patch to the scheme. Under gfortran 15.2.0 on a Ryzen AI Max+ 395 (30 November 2026) the column keeps
+  every field's bits but the sign of the evaporation diagnostic's zeros: after patch 04, under CM1's `-O2`, the
+  diagnostic reads −0 at the levels where the storm column evaporates nothing and read +0 before. It is
+  −`PRE` − `EVPMS` − `EVPMG`, and `PRE` passes through `MIN(PRE, 0.)`, whose result's sign Fortran leaves to the
+  processor where its arguments are zeros of both signs. Every value, the state's 17 fields among them, is
+  unchanged, and the suite's test holds that diagnostic to the sign of its zeros.
 
 ### Factors on autoconversion and accretion (patch 05)
 
