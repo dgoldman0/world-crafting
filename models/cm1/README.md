@@ -109,7 +109,10 @@ vertical wind, behind entries of `&param3` (the same file at `29af5c16`); at the
 before. The eleventh, the lab's own, adds the weak temperature gradient as a second way for the box to make that wind,
 with one entry of its own; at its defaults too CM1 imposes the wind. The twelfth, the lab's own, holds the nudging's
 window by the step's time, so that a restarted run nudges toward the window of the run it continues (defect log A12);
-at its default CM1 counts its windows as released.
+at its default CM1 counts its windows as released. The thirteenth, the lab's own, repairs CM1's threading: it
+names, in the `private` lists of three threaded loops, the variables that each iteration sets for itself and CM1
+r22.0 left shared, the cause of the parting of runs on several threads (defect log A6). It has no switch; a build
+with it writes, on one thread and wherever the threads kept clear of one another, the bytes of the build without it.
 
 | # | Files | Switch | Change | Kind |
 |---|---|---|---|---|
@@ -125,15 +128,17 @@ at its default CM1 counts its windows as released.
 | 10 | solve1.F, cm1.F; input.F, param.F | `lsw_coupling` = 1, with `lsw_tau`, `lsw_mode_speed`, `lsw_top`, `lsw_base`; `lsw_table_heat` = 1 | The box's large-scale vertical wind its own, by the damped gravity wave: each step `solve1.F` solves d²ω/dp² = R_d T_v′/(τ c² p) for the domain-mean ω, nil at the ground and from the lid `lsw_top` up, T_v′ the domain-mean virtual temperature less the nudging window's between the coupled layer's base, the domain-mean boundary layer's depth no lower than `lsw_base`, and the lid, and sets `wprof` = −ω/(ρ₀g); with `lsw_table_heat` = 1 the table heats below the base alone; the means over each interval of the domain diagnostics go to `lab_lsw_means.txt`, the run's last interval included (Terluna's `DGW_PATCHES`; the record's timing, the base's mean, its own entries and the stops the lab's) | Coupling: a site box's own ascent ("The box's own large-scale vertical wind", below) |
 | 11 | solve1.F, cm1.F, input.F, param.F | `lsw_coupling` = 2, with `lsw_tau`, `lsw_top`, `lsw_base`, `lsw_stab_min`; `lsw_table_heat` = 1 | The box's large-scale vertical wind its own, by the weak temperature gradient: in patch 10's block `solve1.F` sets w = θ_v′/(τ max(γ, ∂θ_v,r/∂z)) at the w levels from the first above the base to the last below the lid, θ_v′ the domain-mean virtual potential temperature less the nudging window's and ∂θ_v,r/∂z the window's own stability, γ = `lsw_stab_min`, with ω linear in pressure below the base, and sets `wprof` = −ω/(ρ₀g); the record, the table's cut and the base are patch 10's (Edman and Romps 2015, after Raymond and Zeng 2005; the lab's own patch) | Coupling: a site box's own ascent ("The box's own large-scale vertical wind by the weak temperature gradient", below) |
 | 12 | solve1.F, lsnudge.F; input.F, cm1.F, param.F | `nudge_window_by_time` = 1 | CM1's count of its nudging windows moves on at each step until the window holds the step's time, bounded by the windows read, where CM1 moves it one window a step and starts it at the first after each restart; the restart files keep their layout (the lab's own patch) | General repair of a defect (A12) |
+| 13 | module_ra_rrtmg_lw.F, module_ra_rrtmg_sw.F, misclibs.F | None: the loops' `!$omp private` lists | Each thread's own copy of the variables that three threaded loops set for their own iteration: in `RRTMG_LWRAD`'s loop over rows the module's `minpres`, `ptop` and `deltapnew`, the spacing of a column's layers above the model's top, with `dzsum`, `hgt`, `plwp`, `uflxcln` and `dflxcln`; in `RRTMG_SWRAD`'s `dzsum`, `hgt`, `qndrop1d`, `swuflxcln`, `swdflxcln` and `swdkdirc`; and `tem4` in the two loops of `calcksquick` that left it out (the lab's own patch) | General repair of a defect (A6), for every run on several threads |
 
-Applied to pristine CM1 r22.0 on the OpenMP makefile after the core series, the twelve patches give the sources
+Applied to pristine CM1 r22.0 on the OpenMP makefile after the core series, the thirteen patches give the sources
 `expected-series.sha256` records (`models/check_patches.sh`). The sources of the first two compiled with gfortran and
 OpenMP on 8 November 2026, those of the first four on 11 November under CM1's flags and under `-O3 -march=native`,
 those of the first five the same day under CM1's flags (gfortran 13.3.0, at CM1's own gravity and air), those
 of the first eight the same day under both flag sets, at CM1's own gravity and air and with the Moon's compiled in,
 those of the first nine on 16 November under both flag sets, at CM1's own gravity and air, those of the first ten on
-17 November, those of the first eleven on 18 November and those of all twelve the same day, each under both flag sets,
-at CM1's own gravity and air. Where
+17 November, those of the first eleven on 18 November and those of the first twelve the same day, each under both
+flag sets, at CM1's own gravity and air, and those of all thirteen on 30 November under gfortran 15.2.0, under both
+flag sets. Where
 the rows of patches 02 to 04, their names and their comments say the build's gravity, they mean CM1's `g`, which
 since patch 06 is the run's. Stage 3's CM1
 builds will test the identity at the defaults of a compiled case on the lab's own builds and measure each fix's
@@ -985,6 +990,67 @@ single run from scratch scripts and builds on the project drive, removed after t
   run done whole. The finding is CM1's own and waits for the defect log's classification.
 - Each rank of an MPI build takes the entry by broadcast and the count of windows read from `read_lsnudge`, lines the
   OpenMP builds leave uncompiled.
+
+### Each thread's own copies in three threaded loops (patch 13)
+
+CM1 threads its loops with `!$omp parallel do default(shared)`, and each loop's `private` list names the variables
+that an iteration sets for itself. In three loops of CM1 r22.0 an iteration sets variables that the list leaves out,
+so that every thread writes the one copy (defect log A6). Patch 13 adds the names to four lists and adds no
+statement:
+
+| Loop | Variables the patch makes each thread's own | What reads them |
+|---|---|---|
+| `RRTMG_LWRAD`, over rows (`module_ra_rrtmg_lw.F`) | `minpres`, `ptop`, `deltapnew`, variables of the module | The loop itself: the spacing in pressure of the layers it adds between the model's top and the top of the atmosphere, new in r22.0. The compiled loop stores `deltapnew` and loads it again as it builds the layers, so a column took another column's spacing whenever a second thread stored its own in between |
+| the same | `dzsum`, `hgt`; `plwp`; `uflxcln`, `dflxcln` | The exponential cloud overlaps, where `radiation_driver.F` sets overlap 2; the cloud optics of `inflglw` 0, where the driver sets 2; the clean-sky diagnostics, which `rrtmg_lw` fills at every call |
+| `RRTMG_SWRAD`, over rows (`module_ra_rrtmg_sw.F`) | `dzsum`, `hgt`; `qndrop1d`; `swuflxcln`, `swdflxcln`; `swdkdirc` | The overlaps as above; the droplet numbers, nil in every column of CM1's; the clean-sky diagnostics; the clear-sky direct flux at the ground (`swddirc`), which `radiation_driver.F` receives and leaves unread |
+| `calcksquick`, two of its three loops (`misclibs.F`) | `tem4` | `ksmax`, the vertical diffusion's stability number, from which the adaptive step takes its diffusive limit; the routine's first loop already names it |
+
+The longwave driver's three are the cause of the parting of runs on several threads. In a box the columns' tops stand
+at nearly one pressure, so the borrowed spacing differs in its last bits and the longwave heating near the top with
+it, a difference that the convection then grows; where the tops stand at unlike pressures the heating itself goes
+wrong. The patch has no switch, since a `private` list is fixed when the model compiles: on one thread, and on
+several wherever no thread met another in these variables, a build with the patch writes the bytes of the build
+without it.
+
+**Verification.** The suite's file is `python/climate/tests/test_cm1_threads.py`.
+
+| Check | Result | Evidence state |
+|---|---|---|
+| The patch's texts | Patch 13 ends the lab's series and changes three files; each of the four lines it removes is the last line of a `private` list, given back with names added, and every other line it adds is a comment. The longwave module declares the three variables once and reads them in the driver's loop alone | The patch's own lines |
+| A screen of the threaded loops | A reading of each `!$omp parallel do` of a source, as the makefile preprocesses it, for scalars that the loop's nest assigns outside its lists and its indices, and for arrays that it assigns with subscripts that leave the threaded index out. Before the patch it lists `deltapnew`, `dzsum`, `minpres`, `ptop`, `hgt` and `plwp` in the longwave driver's loop, `dzsum`, `hgt` and `qndrop1d` in the shortwave driver's and `tem4` in two of `calcksquick`'s three; after it, none. The lists also name the five flux arrays that the drivers hand to `rrtmg_lw` and `rrtmg_sw` to fill, which the screen cannot see | The lists name what each loop sets; the test fails on the series before the patch |
+| A row of unlike columns | 96 columns in one row, the Open Moon's column of the world tests with its pressures scaled from 1 to 0.6, through `RRTMG_LWRAD` and `RRTMG_SWRAD` as `radiation_driver.F` calls them, under `-O3 -march=native`: each column's heating rates, all-sky and clear-sky, and its 19 fluxes are the same bits on eight threads as on one, in three runs | Identity of several threads with one, of the two drivers |
+
+**Checks run once,** on 30 November 2026. Each is a single set of runs from scratch scripts and builds, outside the
+repository and the suite; the scripts and records are on the project drive
+(`world-crafting-research/agents/cm1_openmp/`), with a reduced record in `lab/validation/cm1_threads.json`. Those on
+the compute machine ran under gfortran 15.2.0 on a Ryzen AI Max+ 395, those on the laptop under gfortran 13.3.0 on an
+Intel i9-11980HK.
+
+| Check | Result | Evidence state |
+|---|---|---|
+| The parting, in a box of the whole model | The coupling study's sea box (`sea_imposed`: 32 × 32 columns, 111 levels, RRTMG every 1,800 s, Morrison's rain), six model hours from its cold start with the statistics written at every step, on the compute machine, built as the lab builds it. On the unchanged series, 12 of 12 runs on 16 unbound threads parted from the run on 4 threads, between 3,778 and 20,080 s, 10 of them first in the artificial source of cloud ice among the statistics (`asqi`) and within a few steps in the winds and the pressure | The fault as it shows in the lab's runs |
+| The cause | With the longwave driver's three module variables alone in its list, 6 of 6 such runs wrote the 4-thread run's 15 files to the byte. With the two drivers' other shared variables of the screen alone in the lists, 6 of 6 did too: the unchanged build's loop stores `deltapnew` and loads it three times from the shared variable, and that build's loop keeps it in a register, since no store to a shared `dzsum` or `hgt` now stands between the store and its use (the two object files, disassembled). gfortran's thread sanitizer, in two runs of the box that their 30-minute limit ended during the start-up's first output, one after the start-up's radiation call and one with the radiation off, reports both accesses inside the one threaded loop for each of the patch's variables but `plwp`, whose statement the box leaves unrun, and for no other variable | The fault located, and why its effect follows the compiled code |
+| The released sources | The row of columns on CM1 r22.0's own sources, with no patch of Terluna's or the lab's and the lab's arguments for gravity and air left out of the driver. On the laptop, of 20 runs on 8 threads under CM1's flags 15 returned other longwave heating rates and fluxes than the run on one thread and 5 stopped on a segmentation fault, and under `-O3 -march=native` 16 and 4; the rates differed by tens of percent at the largest. On the compute machine all 40 runs differed from the run on one thread, in their fluxes alone; in 80 further runs there, on 8 and on 16 threads and read flux by flux, the clear-sky direct flux at the ground (`swddirc`) differed in 4,614 of the 7,680 columns run and the longwave rates and fluxes of one column in each of three runs | The fault is CM1's as released, under both compilers |
+| The row before the patch and after it | On the lab's series before patch 13, all 40 runs on the laptop differed from the run on one thread or stopped (17 and 3 under CM1's flags, 20 and 0 under `-O3 -march=native`), and all 40 on the compute machine differed, in their fluxes; with the patch, none of 40 on either machine, and none of 40 on 16 threads on the compute machine | The patch removes the fault from the two drivers |
+| The box with the patch | Six model hours: the run on 4 threads wrote the 15 files of the unchanged build's run on 4 threads to the byte, and 6 of 6 runs on 16 unbound threads wrote them too. The first model day as the profiling round ran it: 4 threads, 8 and two runs on 16 unbound threads wrote the same 34 files, and the 33 that the round's 4-thread day on the unchanged build wrote, to the byte | No thread count parts the box; the patch keeps the unchanged build's bytes where the fault stayed silent |
+| The whole-model identity checks, under gfortran 15.2.0 | The compiled-case checks of patches 03 to 12 above, repeated on the compute machine on a chain of 22 builds without macros, the core series with the first 2, 4, 5, 6, 7, 8, 9, 10, 11, 12 and 13 patches of the lab's, each under CM1's OpenMP flags and under `-O3 -march=native`, and 6 builds of the series with 5, 8 and 13 patches with the Moon compiled in as Terluna's builds have it; 72 runs, one thread to a run, each ended normally. CM1's released supercell (125 steps of 12 s): its 10 files agree byte for byte along the chain from 2 patches to 13, under both flag sets. The world case of patches 06 to 08, from 5 patches to 13: 8 of its 10 files agree byte for byte, and its two files of scalar fields agree bit for bit in every field but `z0t` and `z0q`, which CM1's surface layer leaves unset over land, under both flag sets. Patch 09's lunar box, three hours of 8 × 8 columns forced through `gcm_site`, the later entries silent: its 28 output and restart files agree byte for byte from 8 patches to 13; with patch 09's three entries as `gcm_site` writes them, from 9 to 13. The 45° N ring of patches 06 to 08, three hours from its restart 38: the build of 5 patches with the Moon compiled in, the builds of 8 and of 13 patches told the Moon by their namelist, and the builds of 8 and of 13 with the Moon compiled in and the namelist silent wrote the same 29 files, byte for byte. Each of the box's and the ring's rows holds under both flag sets | Identity at each patch's default, patch 13's among them, of compiled cases under a second compiler; one build for every world, on the ring |
+
+**Limits.**
+
+- The patch covers the three loops on the lab's path. A reading of the other threaded loops names four more places
+  where an iteration sets a variable outside the lists, which no run of the lab reaches and the patch leaves:
+  `tem` in `turbsmag`'s loop over rows under `tconfig = 2` and in the surface loop of `sfcmodel = 7`, `tmp1d` in the
+  YSU loop (`turb.F`), and `r1` and `r2` in a loop of `misclibs.F` that runs with terrain or with potential vorticity
+  in the output. The screen reads assignments in a loop's own nest; a variable that a called routine sets through a
+  module is outside its view, and the sanitizer's runs ended before the model's first time step, so the solver's and
+  the microphysics' loops rest on the screen and on the box's agreement across thread counts.
+- The box's agreement on 4, 8 and 16 threads is one model day of one case. `tem4`'s fault was read in the source
+  and reported by the sanitizer; no run was seen to meet it, with the patch or without.
+- The identity checks repeat the compiled cases at the defaults. The checks of each patch's entries, stops and
+  restarts, and the comparisons with Terluna's code, ran once under gfortran 13.3.0 as recorded above, and the
+  suite's compiled tests repeat their parts on both machines. The lunar box forms no cloud in its three hours.
+- Terluna's builds and CM1 as released keep the fault. A draft report to CM1's developer stands in
+  [upstream-threaded-loops.md](upstream-threaded-loops.md); it goes at the author's word.
 
 ## Settings of the lunar cases
 

@@ -24,10 +24,13 @@ deployed builds matter for reading results:
   identity, so the Earth benchmarks stand.
 - The MPI builds `moon` and `earth_g` (2026-09-26) predate core patches 10–17; no recorded case ran them.
 
-Runs on more than one thread are realizations: on the cases' paths, runs on several threads part, most likely
-through CM1's own threaded loops, though the cause remains unlocated (a
+Terluna's runs on more than one thread are realizations: on the cases' paths, runs on several threads part (a
 restarted box parted from itself 50–85 steps in on four threads), while one-thread runs repeat bit for
-bit (Terluna `climate/crm/README.md` 80–110).
+bit (Terluna `climate/crm/README.md` 80–110). The lab located the cause on 30 November 2026 in CM1 r22.0's own
+code: the longwave driver's threaded loop shares, among its threads, the three module variables that space a
+column's layers above the model's top, and a column takes another's spacing whenever two threads meet there (defect
+log A6). Patch 13 of the lab's series gives each thread its own copies, there and in two further loops, and with it
+the lab's sea box wrote the same bytes on 4, 8 and 16 threads; Terluna's builds keep the fault.
 
 ## Gravity (core patches 01–03; the lab's patch 06)
 
@@ -550,7 +553,9 @@ which uses g(z), finds the column holding about 5% more air per unit area than p
 6. Give RRTMG the shield's spectrum.
 7. Let a sea box follow the GCM's sea temperature by local time, as it follows the wind (defect log B37).
 8. Two-way coupling, or nesting in the GCM, so that the slice's own state feeds back on its forcing.
-9. Find and fix the source of CM1's threaded parting, first by a threaded run of stock CM1 with these boxes' options.
+9. Read the four further threaded loops that set a variable outside their lists, off the lab's path (defect log
+   A6, "Remains"), and report the threading fault upstream (`models/cm1/upstream-threaded-loops.md`), at the
+   author's word.
 10. Gravity falling with height in the base state and hydrostatics for a 150 km domain.
 11. Upstream: report the boundary layer's density fault and the surface layer's unset `z0t` and `z0q` over land, and
    offer gravity as one namelist entry, as the lab's patch 06 reads it, honoured by every scheme.

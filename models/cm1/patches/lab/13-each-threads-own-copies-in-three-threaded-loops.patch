@@ -1,0 +1,49 @@
+--- a/src/misclibs.F
++++ b/src/misclibs.F
+@@ -2620,7 +2620,7 @@
+         enddo
+       else
+         !$omp parallel do default(shared)  &
+-        !$omp private(i,j,k,tem1,tem2,tem3)
++        !$omp private(i,j,k,tem1,tem2,tem3,tem4)   ! Lab: tem4, as in the loop above (defect log A6)
+         do k=2,nk
+         do j=1,nj
+         do i=1,ni
+@@ -2640,7 +2640,7 @@
+       elseif(nx.gt.1)then
+         ! 2d (including axisymm):
+         !$omp parallel do default(shared)  &
+-        !$omp private(i,j,k,tem1,tem2,tem3)
++        !$omp private(i,j,k,tem1,tem2,tem3,tem4)   ! Lab: tem4, as in the loop above (defect log A6)
+         do k=2,nk
+         do j=1,nj
+         do i=1,ni
+--- a/src/module_ra_rrtmg_lw.F
++++ b/src/module_ra_rrtmg_lw.F
+@@ -11939,7 +11939,11 @@
+ !$omp snow_mass_factor,pdel,cicewp,cliqwp,csnowp,reliq,reice,recloud1d,reice1d,resnow1d,   &
+ !$omp gliqwp, gicewp, gsnowp, gravmks,landfrac, landm, snowh,icefrac,pcols, pver,idx_rei,  &
+ !$omp corr,predicate,L, LL, klev,varint,wght,vark,vark1,tem1,tem2,tem3,iplon, irng,        &
+-!$omp permuteseed,nb)
++!$omp permuteseed,nb,                                                                    &
++!$omp minpres,ptop,deltapnew,dzsum,hgt,plwp,uflxcln,dflxcln)
++! Lab: the directive's last line gives each thread its own copy of eight variables that the loop sets for
++!      its column and CM1 r22.0 left shared; a column read another's deltapnew for its layers above the
++!      model's top, and runs on several threads parted (defect log A6)
+   j_loop: do j = jts,jte
+ 
+ ! longitude loop
+--- a/src/module_ra_rrtmg_sw.F
++++ b/src/module_ra_rrtmg_sw.F
+@@ -10389,7 +10389,10 @@
+ !$omp ps,coszen,ro,dz,adjes,scon,snow_mass_factor,dyofyr,idx_rei,corr,iplon, irng,        &
+ !$omp permuteseed,nb,pdel,cicewp,cliqwp,csnowp,reliq,reice,recloud1d,reice1d,resnow1d,    &
+ !$omp gliqwp, gicewp, gsnowp, gravmks, tem1,tem2,tem3,fp,coszrs,dorrsw,landfrac, landm,   &
+-!$omp snowh,icefrac,pcols, pver,na,predicate,da, eot)
++!$omp snowh,icefrac,pcols, pver,na,predicate,da, eot,                                   &
++!$omp dzsum,hgt,qndrop1d,swuflxcln,swdflxcln,swdkdirc)
++! Lab: the directive's last line gives each thread its own copy of six variables that the loop sets for
++!      its column and CM1 r22.0 left shared (defect log A6)
+   j_loop: do j = jts,jte
+ 
+ ! longitude loop

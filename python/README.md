@@ -173,6 +173,10 @@ departure at 1/tau under the advection of its own wind, its floor, the record an
 at the top of `solve1.F` that decides the nudging's window, from the series before patch 12 and after it, steps it
 through a run's times, fresh and restarted, and checks CM1's count at the default, the climb without the fix and the
 restarted run's count, factor and printout against the run done whole with it, with the stops of `param.F`.
+`climate/tests/test_cm1_threads.py`, the lab's own, holds patch 13: a screen of CM1's threaded loops that lists the
+variables an iteration sets outside the loop's `private` lists, which names the longwave driver's three in the series
+before the patch and none after it, and a row of 96 columns of unlike depth run through RRTMG's two drivers on one
+thread and on eight, whose bits agree with the patch.
 `climate/tests/test_twilight_patches.py` is the lab's own as well: it compiles patch 07's
 `twilight_term` and `twilight_lw` and the end of `swr` from the series before patch 15 and after patches 15 and 16,
 under a stand-in for `radstep`'s two passes, and checks them against arithmetic written out in the test, where
