@@ -116,69 +116,102 @@ compilers:
 - The driver scripts ask for ksh, which the compute machine lacks. With their first lines changed to bash,
   SOCRATES's worked example `examples/netcdf/CIRC_case6/run_me` reproduces its reference heating rates.
 - The column tool makes each layer's mass from its pressure thickness and Earth's gravity, compiled in
-  (`src/modules_core/rad_ccf.F90`, `grav_acc`). A second build with the Moon's gravity serves the lunar columns.
-  ROCKE-3D itself passes the planet's gravity to SOCRATES (`planet_rad.F90`).
+  (`src/modules_core/rad_ccf.F90`, `grav_acc`). A second build with the Moon's gravity serves the lunar columns,
+  and a scratch change to both builds lets each layer's mass take a factor from a file, which gives the tool a
+  reference's gravity by height. ROCKE-3D itself passes the planet's one gravity to SOCRATES (`planet_rad.F90`).
+  The tool's other constants of the air (the gas constant of dry air, its molar mass, the nitrogen mass fraction)
+  are Earth's, 0.5 to 1.4% from this air's, and stayed as released.
 
 ## The radiation check
 
-Under rules fixed beforehand (`agents/rocke3d_trial/radiation_rules.md`, with five dated amendments), SOCRATES ran
+Under rules fixed beforehand (`agents/rocke3d_trial/radiation_rules.md`, with dated amendments), SOCRATES ran
 offline on the four clear-sky columns of the project's radiation benchmark (Terluna's
 `radiation_benchmarks.json`: Earth's control and three lunar columns at 288 K), with ROCKE-3D's own options, and
 was set beside the benchmark's line-by-line fluxes. The tolerance is the standing the project holds its other
 models' radiation to against the same reference (`notes/verification_record.md`, section 3). The reduced record is
-[../../lab/validation/rocke3d_radiation.json](../../lab/validation/rocke3d_radiation.json).
+[../../lab/validation/rocke3d_radiation.json](../../lab/validation/rocke3d_radiation.json), and the account of the
+difference is `agents/rocke3d_trial/continuum.md` on the research drive.
+
+**The column each code integrates.** The reference takes each layer's mass as its pressure thickness over gravity
+at the layer's own height, g₀ (R/(R+z))² (`thermodynamics.column_from_levels`); SOCRATES's tool, like ROCKE-3D,
+takes one gravity. On the 1.2 atm lunar column the reference therefore integrates 79,641 kg/m² of air where one
+gravity gives 75,661, and 116.2 kg/m² of water vapour where it gives 114.8, the ratio running from 1.004 in the
+lowest layer to 1.75 at the top; on Earth's control the totals agree to 0.09%. The check's first run compared
+those unlike columns. The readings below give SOCRATES the reference's layer masses, through a factor on each
+layer's mass in a scratch build of its tool; the first run's stand in the record. One gravity leaves out 5% of
+this column's air, worth 1.3 W/m² of outgoing longwave, in ROCKE-3D as in the tool.
 
 **Thermal, SOCRATES minus line-by-line, W/m².**
 
 | Column | Spectral files | Outgoing at the top (tolerance 2) | Downward at the surface (tolerance 3.3) | Largest of the 40 layers (tolerance 2.5) |
 |---|---|---|---|---|
-| Moon, 1.2 atm, titania stack | default, 9 bands (`sp_lw_ga7_dsa`) | +1.89 | **+6.79** | 1.47 |
-| | 12 bands (`sp_lw_12_dsa`) | +1.48 | **+4.81** | 1.01 |
-| | SOCRATES's 350-band reference (`sp_lw_350_dsa`) | +3.12 | +3.87 | 1.02 |
-| Moon, 1.0 atm, titania stack | default | +1.05 | **+7.90** | 1.57 |
-| | 12 bands | +0.77 | **+5.76** | 1.06 |
-| | 350-band reference | +2.27 | +4.96 | 0.86 |
-| Moon, 1.2 atm, 200 nm edge | default | +1.57 | **+6.60** | 1.48 |
-| | 12 bands | +1.14 | **+4.66** | 1.03 |
-| | 350-band reference | +2.61 | +3.76 | 1.07 |
-| Earth's control | default | −0.38 | +1.72 | 0.91 |
-| | 12 bands | −0.35 | +2.43 | 0.44 |
-| | 350-band reference | +0.57 | +1.25 | 0.47 |
+| Moon, 1.2 atm, titania stack | default, 9 bands (`sp_lw_ga7_dsa`) | +0.73 | **+7.02** | 1.43 |
+| | 12 bands (`sp_lw_12_dsa`) | +0.30 | **+5.02** | 0.97 |
+| | SOCRATES's 350-band reference (`sp_lw_350_dsa`) | +1.98 | +4.10 | 1.04 |
+| Moon, 1.0 atm, titania stack | default | −0.15 | **+8.13** | 1.52 |
+| | 12 bands | −0.45 | **+5.98** | 1.01 |
+| | 350-band reference | +1.07 | +5.19 | 0.82 |
+| Moon, 1.2 atm, 200 nm edge | default | +0.55 | **+6.84** | 1.44 |
+| | 12 bands | +0.09 | **+4.89** | 0.98 |
+| | 350-band reference | +1.59 | +4.01 | 1.07 |
+| Earth's control | default | −0.41 | +1.69 | 0.91 |
+| | 12 bands | −0.37 | +2.40 | 0.43 |
+| | 350-band reference | +0.55 | +1.22 | 0.47 |
 
 **Solar.** On the lunar column whose sunlight is unfiltered above 200 nm, the reflected, air and ground shares of
-the incident sunlight stand within 2.2 points of line-by-line with the default pair and within 1.8 with the
+the incident sunlight stand within 1.8 points of line-by-line with the default pair and within 1.4 with the
 12- and 21-band pair, at zenith cosines 1.0 and 0.5 and at the global mean (tolerance 2.5), and the 40 layers'
-absorbed sunlight within 0.21 and 0.16 W/m² rms at the global mean (tolerance 0.97). On Earth's control every share
+absorbed sunlight within 0.22 and 0.17 W/m² rms at the global mean (tolerance 0.97). On Earth's control every share
 stands within 0.6 points. On the two columns behind the titania stack, whose filtered sunlight lies outside
-SOCRATES's files, SOCRATES reflects 3.2 to 4.1 points more and its air absorbs 1.9 to 3.3 points less; those
+SOCRATES's files, SOCRATES reflects 3.7 to 4.6 points more and its air absorbs 1.8 to 3.3 points less; those
 columns' sunlight stays out of the verdict by the rules.
 
 **Verdict: the check fails on one reading.** Both ready-made pairs hold every tolerance but the surface's downward
-longwave on the lunar columns, where SOCRATES gives 6.6 to 7.9 W/m² more than line-by-line with the default pair
-and 4.7 to 5.8 W/m² more with the 12-band pair, against 3.3. On the 1.2 atm column behind the titania stack the
-surface's net longwave loss at 288 K is then 23.6 W/m² with the default pair and 25.6 with the 12-band pair, where
-line-by-line has 30.3. By the rules the work stopped there, and a spectral file made for this air waits on the
-author's decision.
+longwave on the lunar columns, where SOCRATES gives 6.8 to 8.1 W/m² more than line-by-line with the default pair
+and 4.9 to 6.0 W/m² more with the 12-band pair, against 3.3. On the 1.2 atm column behind the titania stack the
+surface's net longwave loss at 288 K is then 23.3 W/m² with the default pair and 25.3 with the 12-band pair, where
+line-by-line has 30.3.
 
-What the readings say about the cause, each from runs already made:
+**Where the difference comes from.** It sits wholly in the infrared window, 780 to 1250 cm⁻¹, and belongs to the
+water vapour continuum.
 
-- **The edge of the tables at 1 bar plays no visible part.** The tables hold 51 pressures from 1 Pa to 10⁵ Pa,
-  and a higher pressure takes the table's edge (`inter_pt_lookup.F90`), which on ROCKE-3D's grid covers the lowest
-  six layers of this air. Those layers' differences at 1.2 atm equal the 1.0 atm column's within 0.12 W/m², the
-  surface's excess is larger at 1.0 atm than at 1.2, and between the two columns SOCRATES's boundary fluxes change
-  within about 1 W/m² of line-by-line's change.
-- **Most of the excess lies between the two codes' spectroscopy** [inference]. SOCRATES's own 350-band reference
-  files give 3.8 to 5.7 W/m² more than the project's line-by-line at the lunar surface and 2.3 to 3.2 more at the
-  top, where on Earth's control they give 1.3 to 1.9 and 0.6. The files rest on HITRAN 2012 with the MT_CKD 3.0 or
-  CAVIAR water continuum and hold no nitrogen or oxygen absorption in the long wave; the project's reference rests
-  on HITRAN2020 with MT_CKD 4.3 and collision-induced absorption, and a water path six times Earth's widens
-  whatever parts them. The default pair's nine bands add 2 to 3 W/m² of their own; the 12-band pair adds about 1.
-- **The method of comparison adds little.** A linear source in each layer, as the reference has it, moves the
-  readings by 0.2 W/m² or less. A vertical grid four times finer leaves the default pair's excess at 6.7 to 8.1
-  W/m² and brings the 12-band pair's to 3.7 to 4.9.
-- **The reference is itself unchecked on the lunar column.** Its own correlated-k gives 1.9 to 3.3 W/m² less at
-  the lunar surface than its line-by-line, and no independent code had been set beside it there
-  (`notes/reference_radiation.md`). This comparison is the first, and it leaves open which of the two is nearer.
+- **The two codes hold different data.** The reference holds HITRAN's 2020 edition, the MT_CKD 4.3 continuum and
+  HITRAN's collision-induced absorption for N₂–N₂, O₂–N₂, O₂–O₂ and N₂–H₂O. SOCRATES's files, by their headers and
+  by the scripts GISS published for them (github.com/DavidSAmundsen/socrates_tools), hold HITRAN 2012, MT_CKD 3.0,
+  its foreign part folded into water's k-terms and its self part apart, and no collision-induced absorption of
+  nitrogen or oxygen in the long wave.
+- **By band.** SOCRATES's 350-band file stands 4.1 W/m² above the line-by-line at the lunar surface, 2.06 of it at
+  780 to 980 cm⁻¹ and 2.16 at 980 to 1250; every other interval agrees within 0.1 W/m², −0.33 beyond 2000 cm⁻¹
+  aside, since those bands are opaque at the surface in both codes.
+- **By suspect,** with the line-by-line's parts exchanged or removed. The continuum of MT_CKD 4.1.1, before the
+  window's revision of version 4.2, gives the line-by-line 2.4 W/m² more at the lunar surface and 1.7 on Earth,
+  with the top unchanged: its self part alone +4.9, its foreign part alone −3.2. Collision-induced absorption is
+  worth +0.3 W/m² at the lunar surface and −2.6 at the top, six times its effect on Earth. Against the
+  line-by-line carrying what SOCRATES's file carries, the older continuum and no collision-induced absorption,
+  the 350-band file stands 2.0 W/m² above at the lunar surface and 0.6 below at the top, and within 0.4 on
+  Earth. The band files add their own, 0.9 W/m² for the 12 bands and 2.9 for the default nine.
+- **Which is nearer.** AER's revision of the window in MT_CKD 4.2 rests on measurements of downwelling radiance
+  at the surface, found the earlier self continuum too strong and the foreign too weak, and states a lower
+  downward longwave at the surface in moist air as its result (Mlawer et al. 2024, J. Geophys. Res. Atmos. 129,
+  doi:10.1029/2024JD041366; AER's list of revisions). The reference therefore holds the newer continuum, the newer
+  lines and the collision-induced absorption, and is the nearer of the two: established for the codes' contents,
+  supported by the literature for the continuum in Earth's air, and inference for this column, whose 116 kg/m² of
+  vapour is about twice a wet tropical column's.
+- **What stays open.** The 2.0 W/m² between SOCRATES with MT_CKD 3.0 and the line-by-line with 4.1.1, which lies
+  in the self continuum (its temperature dependence changed in between), and the window at 301 K, where it weighs
+  more than at 288.
+- **The edge of the tables at 1 bar plays no visible part,** and the method of comparison adds little: the lowest
+  six layers' differences at 1.2 atm equal the 1.0 atm column's within 0.12 W/m², a linear source in each layer
+  moves the readings by 0.2 W/m² or less, and a vertical grid four times finer leaves the default pair's excess
+  as it was.
+
+**What follows.** Neither ready-made pair holds the current continuum or the collision-induced absorption; the
+12- and 21-band pair is the nearer. A spectral file made for this air would hold MT_CKD 4.3, HITRAN's current
+lines, the collision-induced absorption of nitrogen and oxygen as generalised continua, tables to at least 1.3 bar
+and the shield's filtered sunlight; it waits on the author's decision. ExoPlaSim's and CM1's calibrations, fitted
+to or checked against the reference, take no correction from this comparison. Had the reference proved the weaker,
+the correction at 288 K would have been +2.4 to +4.1 W/m² of downward longwave at the lunar surface and up to
++2.0 W/m² at the top, on PlaSim's longwave by height and its continuum setting and on the standing of CM1's RRTMG.
 
 ## Toward a lunar configuration
 

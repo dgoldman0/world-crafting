@@ -21,6 +21,19 @@ Main points:
   reference CM1's radiation was checked against. Its only cross-code check (PyRADS) covers water-only longwave at
   constant gravity; nothing independent checks its CO2, O2, collision-induced or solar calculation on the lunar
   column.
+- **Added 30 November 2026: a second code beside it on the lunar column.** SOCRATES 17.10, the radiation code of
+  ROCKE-3D, ran offline on the four columns of the radiation benchmark (`models/rocke3d/README.md`, "The radiation
+  check"; `lab/validation/rocke3d_radiation.json`). Given the reference's own layer masses, SOCRATES's 350-band
+  file stands 4.1 W/m² above the line-by-line in the surface's downward longwave on the 1.2 atm lunar column and
+  1.2 on Earth's control, and 2.0 and 0.5 W/m² above at the top; every layer's cooling agrees within 1.1 W/m², and
+  the solar shares within 1 point where the sunlight is unfiltered. The surface's difference lies wholly in the
+  window, 780 to 1250 cm⁻¹, and follows from the data: this model holds MT_CKD 4.3, whose window AER refitted to
+  surface measurements in version 4.2, where SOCRATES's files hold MT_CKD 3.0, and exchanging this model's
+  continuum for 4.1.1 raises its lunar surface flux by 2.4 W/m². Its collision-induced absorption, which those files
+  lack, lowers the lunar outgoing longwave by 2.6 W/m², six times its effect on Earth. The comparison also states
+  what the model includes that a constant-gravity code leaves out: its layers take gravity at their own height,
+  which gives the 1.2 atm column 5.3% more air than its surface pressure over surface gravity, 1.3 W/m² of outgoing
+  longwave. The PyRADS check ran with MT_CKD 3.2 on both sides and so could not see the window's revision.
 - Two of its recorded checks, PyRADS and the Monte Carlo Rayleigh reference, are numbers in `validation.json` with
   no harness in the repository. The Monte Carlo stops at Rayleigh depth 1.5; the lunar column reaches about 4 at
   360 nm.

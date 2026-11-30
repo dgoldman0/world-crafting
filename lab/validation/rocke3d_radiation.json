@@ -1,11 +1,10 @@
 {
- "schema": "worldlab.validation.rocke3d-radiation/0",
- "what": "SOCRATES 17.10, the radiation code of ROCKE-3D 2.0, run offline on the four clear-sky columns of the project's radiation benchmark with the ready-made spectral files for nitrogen-oxygen-water air, against the benchmark's line-by-line fluxes; 2026-11-30, on the compute machine under gfortran 15.2.0",
+ "schema": "worldlab.validation.rocke3d-radiation/1",
+ "what": "SOCRATES 17.10, the radiation code of ROCKE-3D 2.0, run offline on the four clear-sky columns of the project's radiation benchmark with the ready-made spectral files for nitrogen-oxygen-water air, against the benchmark's line-by-line fluxes; then the difference at the lunar surface traced to its part of the spectrum and its cause; 2026-11-30, on the compute machine under gfortran 15.2.0",
  "evidence": "a comparison of two radiation codes on prescribed clear-sky columns, under rules fixed beforehand; no claim about clouds, about either code's spectroscopy against measurement, or about a climate",
  "rules": {
   "file": "research drive, agents/rocke3d_trial/radiation_rules.md",
-  "sha256": "3619d15204434c95f1ed6bcc0210c746e2df6b98e1cbf9443540d3f74af5a1d6",
-  "amendments": 5
+  "sha256": "ebc452deffc06a929e47f74526debe5563ae14a66737ec6c2570d908ac5ebc3d"
  },
  "reference": {
   "file": "Terluna atmosphere/middle_atmosphere/results/radiation_benchmarks.json at 0800daaf",
@@ -29,12 +28,211 @@
    "solar_share_points": 2.5,
    "solar_layer_rms_w_m2_global_mean": 0.97
   },
-  "source": "notes/verification_record.md, section 3: PlaSim's corrected longwave and fitted shortwave, CM1's RRTMG against line-by-line, and the spread of the reference's own two methods"
+  "source": "notes/verification_record.md, section 3"
+ },
+ "the_column_each_code_integrates": {
+  "finding": "the reference takes each layer's mass as its pressure thickness over gravity at the layer's height (thermodynamics.column_from_levels); SOCRATES's tool, like ROCKE-3D, takes one gravity. The first run compared unlike columns; the readings below give SOCRATES the reference's layer masses, by a factor on each layer's mass in a scratch build of the tool",
+  "amounts": {
+   "moon_1.2atm_titania_stack": {
+    "totals_kg_m2": {
+     "air_reference": 79640.694,
+     "air_socrates_one_gravity": 75661.376,
+     "water_reference": 116.173,
+     "water_socrates_one_gravity": 114.786
+    },
+    "gravity_built_into_the_tool_m_s2": 1.6242188765608128,
+    "reference_over_one_gravity_by_layer": {
+     "lowest": 1.0041,
+     "tenth": 1.0728,
+     "fortieth": 1.2489,
+     "top": 1.7484
+    },
+    "lowest_eight_layers": [
+     {
+      "bottom_pa": 122890.7,
+      "top_pa": 106813.0,
+      "t_k": 284.86,
+      "thickness_m": 7144.5,
+      "air_reference": 9939.52,
+      "air_one_gravity": 9898.77,
+      "water_reference": 54.6823,
+      "water_one_gravity": 54.4581
+     },
+     {
+      "bottom_pa": 106813.0,
+      "top_pa": 92838.6,
+      "t_k": 278.39,
+      "thickness_m": 7031.0,
+      "air_reference": 8709.62,
+      "air_one_gravity": 8603.72,
+      "water_reference": 30.9045,
+      "water_one_gravity": 30.5287
+     },
+     {
+      "bottom_pa": 92838.6,
+      "top_pa": 80692.6,
+      "t_k": 271.73,
+      "thickness_m": 6911.9,
+      "air_reference": 7630.64,
+      "air_one_gravity": 7478.1,
+      "water_reference": 16.4965,
+      "water_one_gravity": 16.1667
+     },
+     {
+      "bottom_pa": 80692.6,
+      "top_pa": 70135.6,
+      "t_k": 264.82,
+      "thickness_m": 6785.0,
+      "air_reference": 6684.19,
+      "air_one_gravity": 6499.74,
+      "water_reference": 8.1432,
+      "water_one_gravity": 7.9185
+     },
+     {
+      "bottom_pa": 70135.6,
+      "top_pa": 60959.8,
+      "t_k": 257.32,
+      "thickness_m": 6640.7,
+      "air_reference": 5854.05,
+      "air_one_gravity": 5649.38,
+      "water_reference": 3.6605,
+      "water_one_gravity": 3.5326
+     },
+     {
+      "bottom_pa": 60959.8,
+      "top_pa": 52984.4,
+      "t_k": 249.16,
+      "thickness_m": 6476.6,
+      "air_reference": 5125.98,
+      "air_one_gravity": 4910.27,
+      "water_reference": 1.4845,
+      "water_one_gravity": 1.422
+     },
+     {
+      "bottom_pa": 52984.4,
+      "top_pa": 46052.5,
+      "t_k": 240.53,
+      "thickness_m": 6296.7,
+      "air_reference": 4487.46,
+      "air_one_gravity": 4267.86,
+      "water_reference": 0.5426,
+      "water_one_gravity": 0.5161
+     },
+     {
+      "bottom_pa": 46052.5,
+      "top_pa": 40027.4,
+      "t_k": 231.69,
+      "thickness_m": 6107.2,
+      "air_reference": 3927.57,
+      "air_one_gravity": 3709.5,
+      "water_reference": 0.1807,
+      "water_one_gravity": 0.1706
+     }
+    ]
+   },
+   "earth_control": {
+    "totals_kg_m2": {
+     "air_reference": 10474.515,
+     "air_socrates_one_gravity": 10464.902,
+     "water_reference": 19.953,
+     "water_socrates_one_gravity": 19.969
+    },
+    "gravity_built_into_the_tool_m_s2": 9.80665,
+    "reference_over_one_gravity_by_layer": {
+     "lowest": 0.9988,
+     "tenth": 1.0017,
+     "fortieth": 1.01,
+     "top": 1.0275
+    },
+    "lowest_eight_layers": [
+     {
+      "bottom_pa": 102625.7,
+      "top_pa": 89360.1,
+      "t_k": 285.12,
+      "thickness_m": 1158.4,
+      "air_reference": 1351.09,
+      "air_one_gravity": 1352.72,
+      "water_reference": 8.9912,
+      "water_one_gravity": 9.0021
+     },
+     {
+      "bottom_pa": 89360.1,
+      "top_pa": 77809.2,
+      "t_k": 279.19,
+      "thickness_m": 1133.3,
+      "air_reference": 1176.87,
+      "air_one_gravity": 1177.86,
+      "water_reference": 5.2444,
+      "water_one_gravity": 5.2489
+     },
+     {
+      "bottom_pa": 77809.2,
+      "top_pa": 67751.5,
+      "t_k": 273.09,
+      "thickness_m": 1107.8,
+      "air_reference": 1025.1,
+      "air_one_gravity": 1025.61,
+      "water_reference": 2.9216,
+      "water_one_gravity": 2.9231
+     },
+     {
+      "bottom_pa": 67751.5,
+      "top_pa": 58993.8,
+      "t_k": 266.83,
+      "thickness_m": 1082.0,
+      "air_reference": 892.9,
+      "air_one_gravity": 893.04,
+      "water_reference": 1.5291,
+      "water_one_gravity": 1.5293
+     },
+     {
+      "bottom_pa": 58993.8,
+      "top_pa": 51368.1,
+      "t_k": 260.1,
+      "thickness_m": 1054.6,
+      "air_reference": 777.75,
+      "air_one_gravity": 777.6,
+      "water_reference": 0.7386,
+      "water_one_gravity": 0.7385
+     },
+     {
+      "bottom_pa": 51368.1,
+      "top_pa": 44728.1,
+      "t_k": 252.68,
+      "thickness_m": 1024.5,
+      "air_reference": 677.43,
+      "air_one_gravity": 677.09,
+      "water_reference": 0.3247,
+      "water_one_gravity": 0.3246
+     },
+     {
+      "bottom_pa": 44728.1,
+      "top_pa": 38946.5,
+      "t_k": 244.64,
+      "thickness_m": 992.1,
+      "air_reference": 590.05,
+      "air_one_gravity": 589.56,
+      "water_reference": 0.1287,
+      "water_one_gravity": 0.1286
+     },
+     {
+      "bottom_pa": 38946.5,
+      "top_pa": 33912.2,
+      "t_k": 236.17,
+      "thickness_m": 958.0,
+      "air_reference": 513.94,
+      "air_one_gravity": 513.36,
+      "water_reference": 0.046,
+      "water_one_gravity": 0.046
+     }
+    ]
+   }
+  },
+  "other_constants_in_the_tool": "the dry air's gas constant 287.026 J/kg/K in the density the continuum reads (this air: 288.4), mol_weight_air 28.966 g/mol and n2_mass_frac 0.781 in the gas fractions, the continuum's rescaling and Rayleigh scattering; left as released"
  },
  "socrates": {
-  "options": "ROCKE-3D's own (lw_control.F90, sw_control.F90): equivalent extinction with corrected scaling, Elsasser two-stream with a quadratic source, PIFM80 with rescaling; random overlap for the high-resolution reference files",
-  "lookup_tables": "51 pressures from 1 Pa to 1.0e5 Pa and 13 temperatures from 100 to 400 K; a pressure or temperature beyond the table takes the table's edge (inter_pt_lookup.F90)",
-  "lunar_build": "the column tool compiled with grav_acc = 1.6242188765608128 m/s2"
+  "options": "ROCKE-3D's own (lw_control.F90, sw_control.F90); random overlap for the 350- and 280-band files",
+  "lookup_tables": "51 pressures from 1 Pa to 1.0e5 Pa and 13 temperatures from 100 to 400 K; beyond the table a pressure or temperature takes its edge (inter_pt_lookup.F90)"
  },
  "readings": "differences are SOCRATES minus line-by-line; layers are ROCKE-3D's 40 (AtmL40p) placed on each column; solar shares are of each calculation's own incident flux",
  "cases": {
@@ -48,26 +246,26 @@
       "file": "sp_lw_ga7/sp_lw_ga7_dsa",
       "bands": 9,
       "outgoing_w_m2": {
-       "socrates": 265.992,
+       "socrates": 265.971,
        "line_by_line": 266.376,
        "correlated_k": 267.031,
-       "difference": -0.384
+       "difference": -0.405
       },
       "surface_down_w_m2": {
-       "socrates": 301.741,
+       "socrates": 301.708,
        "line_by_line": 300.02,
        "correlated_k": 299.275,
-       "difference": 1.721
+       "difference": 1.689
       },
-      "largest_layer_difference_w_m2": 0.914,
+      "largest_layer_difference_w_m2": 0.909,
       "layer_of_largest": 11,
       "lowest_six_layers_difference_w_m2": [
-       0.233,
-       0.262,
-       0.306,
-       0.34,
-       0.39,
-       -0.305
+       0.231,
+       0.26,
+       0.302,
+       0.336,
+       0.386,
+       -0.308
       ],
       "within": {
        "layers": true,
@@ -95,7 +293,7 @@
         "ground": 0.13
        },
        "layer_rms_w_m2": 0.307,
-       "largest_layer_difference_w_m2": 0.941
+       "largest_layer_difference_w_m2": 0.947
       },
       "mu0=0.5": {
        "reference": {
@@ -110,11 +308,11 @@
        },
        "difference_points": {
         "reflected": 0.39,
-        "air": -0.53,
-        "ground": 0.14
+        "air": -0.52,
+        "ground": 0.13
        },
-       "layer_rms_w_m2": 0.201,
-       "largest_layer_difference_w_m2": 0.697
+       "layer_rms_w_m2": 0.2,
+       "largest_layer_difference_w_m2": 0.7
       },
       "global_mean": {
        "reference": {
@@ -128,13 +326,14 @@
         "air": 0.196
        },
        "difference_points": {
-        "reflected": 0.35,
-        "air": -0.49,
-        "ground": 0.14
+        "reflected": 0.36,
+        "air": -0.48,
+        "ground": 0.13
        },
        "layer_rms_w_m2": 0.08,
-       "largest_layer_difference_w_m2": 0.249
+       "largest_layer_difference_w_m2": 0.251
       },
+      "worst_share_difference_points": 0.52,
       "within": {
        "shares": true,
        "layers": true
@@ -146,26 +345,26 @@
       "file": "sp_lw_dsa/sp_lw_12_dsa",
       "bands": 12,
       "outgoing_w_m2": {
-       "socrates": 266.029,
+       "socrates": 266.008,
        "line_by_line": 266.376,
        "correlated_k": 267.031,
-       "difference": -0.347
+       "difference": -0.368
       },
       "surface_down_w_m2": {
-       "socrates": 302.448,
+       "socrates": 302.416,
        "line_by_line": 300.02,
        "correlated_k": 299.275,
-       "difference": 2.429
+       "difference": 2.397
       },
-      "largest_layer_difference_w_m2": 0.436,
+      "largest_layer_difference_w_m2": 0.432,
       "layer_of_largest": 9,
       "lowest_six_layers_difference_w_m2": [
-       0.176,
-       0.198,
-       0.23,
-       0.256,
-       0.294,
-       0.166
+       0.174,
+       0.195,
+       0.228,
+       0.253,
+       0.29,
+       0.163
       ],
       "within": {
        "layers": true,
@@ -189,11 +388,11 @@
        },
        "difference_points": {
         "reflected": 0.11,
-        "air": -0.15,
-        "ground": 0.04
+        "air": -0.14,
+        "ground": 0.03
        },
-       "layer_rms_w_m2": 0.186,
-       "largest_layer_difference_w_m2": 0.406
+       "layer_rms_w_m2": 0.185,
+       "largest_layer_difference_w_m2": 0.407
       },
       "mu0=0.5": {
        "reference": {
@@ -208,11 +407,11 @@
        },
        "difference_points": {
         "reflected": 0.38,
-        "air": -0.48,
+        "air": -0.47,
         "ground": 0.09
        },
-       "layer_rms_w_m2": 0.145,
-       "largest_layer_difference_w_m2": 0.353
+       "layer_rms_w_m2": 0.144,
+       "largest_layer_difference_w_m2": 0.342
       },
       "global_mean": {
        "reference": {
@@ -227,12 +426,13 @@
        },
        "difference_points": {
         "reflected": 0.34,
-        "air": -0.39,
-        "ground": 0.05
+        "air": -0.38,
+        "ground": 0.04
        },
        "layer_rms_w_m2": 0.062,
-       "largest_layer_difference_w_m2": 0.152
+       "largest_layer_difference_w_m2": 0.147
       },
+      "worst_share_difference_points": 0.47,
       "within": {
        "shares": true,
        "layers": true
@@ -244,26 +444,26 @@
       "file": "sp_lw_ga7/sp_lw_350_jm2dsa",
       "bands": 350,
       "outgoing_w_m2": {
-       "socrates": 266.935,
+       "socrates": 266.914,
        "line_by_line": 266.376,
        "correlated_k": 267.031,
-       "difference": 0.559
+       "difference": 0.538
       },
       "surface_down_w_m2": {
-       "socrates": 301.894,
+       "socrates": 301.863,
        "line_by_line": 300.02,
        "correlated_k": 299.275,
-       "difference": 1.874
+       "difference": 1.843
       },
-      "largest_layer_difference_w_m2": 0.462,
+      "largest_layer_difference_w_m2": 0.457,
       "layer_of_largest": 11,
       "lowest_six_layers_difference_w_m2": [
-       0.146,
-       0.164,
-       0.191,
-       0.213,
-       0.244,
-       -0.071
+       0.144,
+       0.162,
+       0.189,
+       0.209,
+       0.24,
+       -0.073
       ],
       "within": {
        "layers": true,
@@ -287,11 +487,11 @@
        },
        "difference_points": {
         "reflected": 0.06,
-        "air": -0.12,
-        "ground": 0.06
+        "air": -0.11,
+        "ground": 0.05
        },
-       "layer_rms_w_m2": 0.135,
-       "largest_layer_difference_w_m2": 0.302
+       "layer_rms_w_m2": 0.133,
+       "largest_layer_difference_w_m2": 0.289
       },
       "mu0=0.5": {
        "reference": {
@@ -309,8 +509,8 @@
         "air": -0.35,
         "ground": 0.23
        },
-       "layer_rms_w_m2": 0.105,
-       "largest_layer_difference_w_m2": 0.286
+       "layer_rms_w_m2": 0.104,
+       "largest_layer_difference_w_m2": 0.274
       },
       "global_mean": {
        "reference": {
@@ -326,11 +526,12 @@
        "difference_points": {
         "reflected": 0.14,
         "air": -0.29,
-        "ground": 0.16
+        "ground": 0.15
        },
-       "layer_rms_w_m2": 0.046,
-       "largest_layer_difference_w_m2": 0.122
+       "layer_rms_w_m2": 0.045,
+       "largest_layer_difference_w_m2": 0.117
       },
+      "worst_share_difference_points": 0.35,
       "within": {
        "shares": true,
        "layers": true
@@ -342,26 +543,26 @@
       "file": "sp_lw_dsa/sp_lw_350_dsa",
       "bands": 350,
       "outgoing_w_m2": {
-       "socrates": 266.946,
+       "socrates": 266.924,
        "line_by_line": 266.376,
        "correlated_k": 267.031,
-       "difference": 0.57
+       "difference": 0.548
       },
       "surface_down_w_m2": {
-       "socrates": 301.266,
+       "socrates": 301.236,
        "line_by_line": 300.02,
        "correlated_k": 299.275,
-       "difference": 1.246
+       "difference": 1.216
       },
-      "largest_layer_difference_w_m2": 0.473,
+      "largest_layer_difference_w_m2": 0.468,
       "layer_of_largest": 11,
       "lowest_six_layers_difference_w_m2": [
-       0.073,
-       0.082,
-       0.096,
-       0.107,
-       0.122,
-       -0.126
+       0.071,
+       0.08,
+       0.093,
+       0.104,
+       0.119,
+       -0.129
       ],
       "within": {
        "layers": true,
@@ -388,8 +589,8 @@
         "air": -0.11,
         "ground": 0.05
        },
-       "layer_rms_w_m2": 0.134,
-       "largest_layer_difference_w_m2": 0.302
+       "layer_rms_w_m2": 0.133,
+       "largest_layer_difference_w_m2": 0.289
       },
       "mu0=0.5": {
        "reference": {
@@ -404,11 +605,11 @@
        },
        "difference_points": {
         "reflected": 0.12,
-        "air": -0.35,
-        "ground": 0.23
+        "air": -0.34,
+        "ground": 0.22
        },
-       "layer_rms_w_m2": 0.105,
-       "largest_layer_difference_w_m2": 0.285
+       "layer_rms_w_m2": 0.103,
+       "largest_layer_difference_w_m2": 0.274
       },
       "global_mean": {
        "reference": {
@@ -422,13 +623,14 @@
         "air": 0.198
        },
        "difference_points": {
-        "reflected": 0.13,
-        "air": -0.29,
+        "reflected": 0.14,
+        "air": -0.28,
         "ground": 0.15
        },
-       "layer_rms_w_m2": 0.046,
-       "largest_layer_difference_w_m2": 0.122
+       "layer_rms_w_m2": 0.045,
+       "largest_layer_difference_w_m2": 0.117
       },
+      "worst_share_difference_points": 0.34,
       "within": {
        "shares": true,
        "layers": true
@@ -447,26 +649,26 @@
       "file": "sp_lw_ga7/sp_lw_ga7_dsa",
       "bands": 9,
       "outgoing_w_m2": {
-       "socrates": 217.751,
+       "socrates": 216.598,
        "line_by_line": 215.865,
        "correlated_k": 215.259,
-       "difference": 1.886
+       "difference": 0.732
       },
       "surface_down_w_m2": {
-       "socrates": 366.51,
+       "socrates": 366.737,
        "line_by_line": 359.718,
        "correlated_k": 356.475,
-       "difference": 6.793
+       "difference": 7.02
       },
-      "largest_layer_difference_w_m2": 1.474,
+      "largest_layer_difference_w_m2": 1.434,
       "layer_of_largest": 8,
       "lowest_six_layers_difference_w_m2": [
-       0.57,
-       0.641,
-       0.747,
-       0.83,
-       0.952,
-       1.129
+       0.522,
+       0.587,
+       0.684,
+       0.76,
+       0.872,
+       1.09
       ],
       "within": {
        "layers": true,
@@ -484,17 +686,17 @@
         "air": 0.258
        },
        "socrates": {
-        "reflected": 0.251,
-        "ground": 0.518,
-        "air": 0.231
+        "reflected": 0.256,
+        "ground": 0.512,
+        "air": 0.232
        },
        "difference_points": {
-        "reflected": 3.47,
-        "air": -2.64,
-        "ground": -0.83
+        "reflected": 3.96,
+        "air": -2.58,
+        "ground": -1.38
        },
-       "layer_rms_w_m2": 1.223,
-       "largest_layer_difference_w_m2": 2.925
+       "layer_rms_w_m2": 1.249,
+       "largest_layer_difference_w_m2": 3.035
       },
       "mu0=0.5": {
        "reference": {
@@ -503,17 +705,17 @@
         "air": 0.292
        },
        "socrates": {
-        "reflected": 0.317,
-        "ground": 0.425,
+        "reflected": 0.322,
+        "ground": 0.419,
         "air": 0.259
        },
        "difference_points": {
-        "reflected": 4.05,
-        "air": -3.34,
-        "ground": -0.71
+        "reflected": 4.6,
+        "air": -3.32,
+        "ground": -1.29
        },
-       "layer_rms_w_m2": 0.749,
-       "largest_layer_difference_w_m2": 1.867
+       "layer_rms_w_m2": 0.775,
+       "largest_layer_difference_w_m2": 1.902
       },
       "global_mean": {
        "reference": {
@@ -522,18 +724,19 @@
         "air": 0.281
        },
        "socrates": {
-        "reflected": 0.297,
-        "ground": 0.453,
+        "reflected": 0.303,
+        "ground": 0.447,
         "air": 0.25
        },
        "difference_points": {
-        "reflected": 4.01,
-        "air": -3.1,
-        "ground": -0.91
+        "reflected": 4.54,
+        "air": -3.08,
+        "ground": -1.47
        },
-       "layer_rms_w_m2": 0.345,
-       "largest_layer_difference_w_m2": 0.731
+       "layer_rms_w_m2": 0.356,
+       "largest_layer_difference_w_m2": 0.761
       },
+      "worst_share_difference_points": 4.6,
       "within": {
        "shares": false,
        "layers": true
@@ -545,26 +748,26 @@
       "file": "sp_lw_dsa/sp_lw_12_dsa",
       "bands": 12,
       "outgoing_w_m2": {
-       "socrates": 217.347,
+       "socrates": 216.171,
        "line_by_line": 215.865,
        "correlated_k": 215.259,
-       "difference": 1.482
+       "difference": 0.305
       },
       "surface_down_w_m2": {
-       "socrates": 364.527,
+       "socrates": 364.739,
        "line_by_line": 359.718,
        "correlated_k": 356.475,
-       "difference": 4.809
+       "difference": 5.021
       },
-      "largest_layer_difference_w_m2": 1.014,
+      "largest_layer_difference_w_m2": 0.975,
       "layer_of_largest": 8,
       "lowest_six_layers_difference_w_m2": [
-       0.437,
-       0.492,
-       0.573,
-       0.637,
-       0.73,
-       0.791
+       0.393,
+       0.442,
+       0.514,
+       0.572,
+       0.656,
+       0.755
       ],
       "within": {
        "layers": true,
@@ -582,17 +785,17 @@
         "air": 0.258
        },
        "socrates": {
-        "reflected": 0.25,
-        "ground": 0.514,
+        "reflected": 0.255,
+        "ground": 0.509,
         "air": 0.236
        },
        "difference_points": {
-        "reflected": 3.35,
-        "air": -2.18,
-        "ground": -1.16
+        "reflected": 3.83,
+        "air": -2.12,
+        "ground": -1.72
        },
-       "layer_rms_w_m2": 0.953,
-       "largest_layer_difference_w_m2": 2.029
+       "layer_rms_w_m2": 0.976,
+       "largest_layer_difference_w_m2": 2.138
       },
       "mu0=0.5": {
        "reference": {
@@ -601,17 +804,17 @@
         "air": 0.292
        },
        "socrates": {
-        "reflected": 0.316,
-        "ground": 0.421,
+        "reflected": 0.321,
+        "ground": 0.416,
         "air": 0.263
        },
        "difference_points": {
-        "reflected": 3.96,
-        "air": -2.91,
-        "ground": -1.05
+        "reflected": 4.51,
+        "air": -2.89,
+        "ground": -1.62
        },
-       "layer_rms_w_m2": 0.625,
-       "largest_layer_difference_w_m2": 1.256
+       "layer_rms_w_m2": 0.651,
+       "largest_layer_difference_w_m2": 1.362
       },
       "global_mean": {
        "reference": {
@@ -620,18 +823,19 @@
         "air": 0.281
        },
        "socrates": {
-        "reflected": 0.296,
-        "ground": 0.45,
+        "reflected": 0.302,
+        "ground": 0.444,
         "air": 0.254
        },
        "difference_points": {
-        "reflected": 3.89,
-        "air": -2.69,
-        "ground": -1.21
+        "reflected": 4.42,
+        "air": -2.66,
+        "ground": -1.76
        },
-       "layer_rms_w_m2": 0.292,
-       "largest_layer_difference_w_m2": 0.569
+       "layer_rms_w_m2": 0.304,
+       "largest_layer_difference_w_m2": 0.603
       },
+      "worst_share_difference_points": 4.51,
       "within": {
        "shares": false,
        "layers": true
@@ -643,26 +847,26 @@
       "file": "sp_lw_ga7/sp_lw_350_jm2dsa",
       "bands": 350,
       "outgoing_w_m2": {
-       "socrates": 219.026,
+       "socrates": 217.885,
        "line_by_line": 215.865,
        "correlated_k": 215.259,
-       "difference": 3.161
+       "difference": 2.02
       },
       "surface_down_w_m2": {
-       "socrates": 364.268,
+       "socrates": 364.493,
        "line_by_line": 359.718,
        "correlated_k": 356.475,
-       "difference": 4.55
+       "difference": 4.775
       },
-      "largest_layer_difference_w_m2": 1.024,
+      "largest_layer_difference_w_m2": 1.043,
       "layer_of_largest": 18,
       "lowest_six_layers_difference_w_m2": [
-       0.499,
-       0.56,
-       0.653,
-       0.726,
-       0.832,
-       0.739
+       0.454,
+       0.511,
+       0.595,
+       0.661,
+       0.759,
+       0.707
       ],
       "within": {
        "layers": true,
@@ -680,17 +884,17 @@
         "air": 0.258
        },
        "socrates": {
-        "reflected": 0.242,
-        "ground": 0.521,
-        "air": 0.237
+        "reflected": 0.247,
+        "ground": 0.515,
+        "air": 0.238
        },
        "difference_points": {
-        "reflected": 2.57,
-        "air": -2.03,
-        "ground": -0.55
+        "reflected": 3.04,
+        "air": -1.97,
+        "ground": -1.08
        },
-       "layer_rms_w_m2": 0.913,
-       "largest_layer_difference_w_m2": 1.865
+       "layer_rms_w_m2": 0.935,
+       "largest_layer_difference_w_m2": 1.978
       },
       "mu0=0.5": {
        "reference": {
@@ -699,17 +903,17 @@
         "air": 0.292
        },
        "socrates": {
-        "reflected": 0.306,
-        "ground": 0.427,
-        "air": 0.267
+        "reflected": 0.311,
+        "ground": 0.421,
+        "air": 0.268
        },
        "difference_points": {
-        "reflected": 2.99,
-        "air": -2.47,
-        "ground": -0.53
+        "reflected": 3.54,
+        "air": -2.45,
+        "ground": -1.09
        },
-       "layer_rms_w_m2": 0.534,
-       "largest_layer_difference_w_m2": 1.007
+       "layer_rms_w_m2": 0.556,
+       "largest_layer_difference_w_m2": 1.085
       },
       "global_mean": {
        "reference": {
@@ -718,18 +922,19 @@
         "air": 0.281
        },
        "socrates": {
-        "reflected": 0.287,
-        "ground": 0.455,
-        "air": 0.257
+        "reflected": 0.293,
+        "ground": 0.45,
+        "air": 0.258
        },
        "difference_points": {
-        "reflected": 3.0,
-        "air": -2.34,
-        "ground": -0.66
+        "reflected": 3.51,
+        "air": -2.31,
+        "ground": -1.2
        },
-       "layer_rms_w_m2": 0.258,
-       "largest_layer_difference_w_m2": 0.496
+       "layer_rms_w_m2": 0.268,
+       "largest_layer_difference_w_m2": 0.53
       },
+      "worst_share_difference_points": 3.54,
       "within": {
        "shares": false,
        "layers": true
@@ -741,30 +946,30 @@
       "file": "sp_lw_dsa/sp_lw_350_dsa",
       "bands": 350,
       "outgoing_w_m2": {
-       "socrates": 218.986,
+       "socrates": 217.842,
        "line_by_line": 215.865,
        "correlated_k": 215.259,
-       "difference": 3.121
+       "difference": 1.977
       },
       "surface_down_w_m2": {
-       "socrates": 363.583,
+       "socrates": 363.814,
        "line_by_line": 359.718,
        "correlated_k": 356.475,
-       "difference": 3.865
+       "difference": 4.096
       },
-      "largest_layer_difference_w_m2": 1.025,
+      "largest_layer_difference_w_m2": 1.043,
       "layer_of_largest": 18,
       "lowest_six_layers_difference_w_m2": [
-       0.426,
-       0.479,
-       0.559,
-       0.621,
-       0.712,
-       0.625
+       0.383,
+       0.43,
+       0.501,
+       0.557,
+       0.639,
+       0.593
       ],
       "within": {
        "layers": true,
-       "outgoing": false,
+       "outgoing": true,
        "surface_down": false
       }
      },
@@ -778,17 +983,17 @@
         "air": 0.258
        },
        "socrates": {
-        "reflected": 0.242,
-        "ground": 0.521,
-        "air": 0.237
+        "reflected": 0.247,
+        "ground": 0.515,
+        "air": 0.238
        },
        "difference_points": {
-        "reflected": 2.57,
-        "air": -2.02,
-        "ground": -0.55
+        "reflected": 3.04,
+        "air": -1.96,
+        "ground": -1.08
        },
-       "layer_rms_w_m2": 0.912,
-       "largest_layer_difference_w_m2": 1.872
+       "layer_rms_w_m2": 0.934,
+       "largest_layer_difference_w_m2": 1.986
       },
       "mu0=0.5": {
        "reference": {
@@ -797,17 +1002,17 @@
         "air": 0.292
        },
        "socrates": {
-        "reflected": 0.306,
-        "ground": 0.427,
-        "air": 0.267
+        "reflected": 0.311,
+        "ground": 0.421,
+        "air": 0.268
        },
        "difference_points": {
-        "reflected": 2.99,
-        "air": -2.47,
-        "ground": -0.53
+        "reflected": 3.54,
+        "air": -2.45,
+        "ground": -1.09
        },
-       "layer_rms_w_m2": 0.534,
-       "largest_layer_difference_w_m2": 1.002
+       "layer_rms_w_m2": 0.556,
+       "largest_layer_difference_w_m2": 1.08
       },
       "global_mean": {
        "reference": {
@@ -816,18 +1021,19 @@
         "air": 0.281
        },
        "socrates": {
-        "reflected": 0.287,
-        "ground": 0.455,
-        "air": 0.257
+        "reflected": 0.293,
+        "ground": 0.45,
+        "air": 0.258
        },
        "difference_points": {
-        "reflected": 3.0,
-        "air": -2.34,
-        "ground": -0.66
+        "reflected": 3.51,
+        "air": -2.31,
+        "ground": -1.2
        },
-       "layer_rms_w_m2": 0.258,
-       "largest_layer_difference_w_m2": 0.494
+       "layer_rms_w_m2": 0.268,
+       "largest_layer_difference_w_m2": 0.527
       },
+      "worst_share_difference_points": 3.54,
       "within": {
        "shares": false,
        "layers": true
@@ -846,26 +1052,26 @@
       "file": "sp_lw_ga7/sp_lw_ga7_dsa",
       "bands": 9,
       "outgoing_w_m2": {
-       "socrates": 222.95,
+       "socrates": 221.749,
        "line_by_line": 221.901,
        "correlated_k": 221.624,
-       "difference": 1.049
+       "difference": -0.152
       },
       "surface_down_w_m2": {
-       "socrates": 367.21,
+       "socrates": 367.439,
        "line_by_line": 359.308,
        "correlated_k": 357.451,
-       "difference": 7.901
+       "difference": 8.13
       },
-      "largest_layer_difference_w_m2": 1.567,
+      "largest_layer_difference_w_m2": 1.524,
       "layer_of_largest": 8,
       "lowest_six_layers_difference_w_m2": [
-       0.584,
-       0.656,
-       0.765,
-       0.85,
-       0.975,
-       1.251
+       0.533,
+       0.6,
+       0.699,
+       0.776,
+       0.891,
+       1.21
       ],
       "within": {
        "layers": true,
@@ -883,17 +1089,17 @@
         "air": 0.253
        },
        "socrates": {
-        "reflected": 0.234,
-        "ground": 0.536,
+        "reflected": 0.239,
+        "ground": 0.53,
         "air": 0.23
        },
        "difference_points": {
-        "reflected": 3.35,
-        "air": -2.34,
-        "ground": -1.01
+        "reflected": 3.81,
+        "air": -2.28,
+        "ground": -1.53
        },
-       "layer_rms_w_m2": 1.078,
-       "largest_layer_difference_w_m2": 2.644
+       "layer_rms_w_m2": 1.101,
+       "largest_layer_difference_w_m2": 2.587
       },
       "mu0=0.5": {
        "reference": {
@@ -902,17 +1108,17 @@
         "air": 0.289
        },
        "socrates": {
-        "reflected": 0.298,
-        "ground": 0.444,
+        "reflected": 0.303,
+        "ground": 0.438,
         "air": 0.259
        },
        "difference_points": {
-        "reflected": 4.03,
-        "air": -3.04,
-        "ground": -0.98
+        "reflected": 4.56,
+        "air": -3.01,
+        "ground": -1.55
        },
-       "layer_rms_w_m2": 0.686,
-       "largest_layer_difference_w_m2": 1.742
+       "layer_rms_w_m2": 0.709,
+       "largest_layer_difference_w_m2": 1.789
       },
       "global_mean": {
        "reference": {
@@ -921,18 +1127,19 @@
         "air": 0.277
        },
        "socrates": {
-        "reflected": 0.279,
-        "ground": 0.471,
-        "air": 0.249
+        "reflected": 0.285,
+        "ground": 0.466,
+        "air": 0.25
        },
        "difference_points": {
-        "reflected": 3.95,
-        "air": -2.8,
-        "ground": -1.15
+        "reflected": 4.46,
+        "air": -2.77,
+        "ground": -1.69
        },
-       "layer_rms_w_m2": 0.311,
-       "largest_layer_difference_w_m2": 0.723
+       "layer_rms_w_m2": 0.322,
+       "largest_layer_difference_w_m2": 0.731
       },
+      "worst_share_difference_points": 4.56,
       "within": {
        "shares": false,
        "layers": true
@@ -944,26 +1151,26 @@
       "file": "sp_lw_dsa/sp_lw_12_dsa",
       "bands": 12,
       "outgoing_w_m2": {
-       "socrates": 222.667,
+       "socrates": 221.448,
        "line_by_line": 221.901,
        "correlated_k": 221.624,
-       "difference": 0.766
+       "difference": -0.453
       },
       "surface_down_w_m2": {
-       "socrates": 365.072,
+       "socrates": 365.288,
        "line_by_line": 359.308,
        "correlated_k": 357.451,
-       "difference": 5.764
+       "difference": 5.979
       },
-      "largest_layer_difference_w_m2": 1.056,
+      "largest_layer_difference_w_m2": 1.014,
       "layer_of_largest": 8,
       "lowest_six_layers_difference_w_m2": [
-       0.464,
-       0.522,
+       0.418,
+       0.47,
+       0.547,
        0.608,
-       0.676,
-       0.775,
-       0.862
+       0.698,
+       0.824
       ],
       "within": {
        "layers": true,
@@ -981,17 +1188,17 @@
         "air": 0.253
        },
        "socrates": {
-        "reflected": 0.233,
-        "ground": 0.533,
-        "air": 0.234
+        "reflected": 0.238,
+        "ground": 0.527,
+        "air": 0.235
        },
        "difference_points": {
-        "reflected": 3.23,
-        "air": -1.91,
-        "ground": -1.31
+        "reflected": 3.69,
+        "air": -1.84,
+        "ground": -1.84
        },
-       "layer_rms_w_m2": 0.836,
-       "largest_layer_difference_w_m2": 1.771
+       "layer_rms_w_m2": 0.855,
+       "largest_layer_difference_w_m2": 1.825
       },
       "mu0=0.5": {
        "reference": {
@@ -1000,17 +1207,17 @@
         "air": 0.289
        },
        "socrates": {
-        "reflected": 0.297,
-        "ground": 0.44,
+        "reflected": 0.302,
+        "ground": 0.435,
         "air": 0.263
        },
        "difference_points": {
-        "reflected": 3.96,
-        "air": -2.65,
-        "ground": -1.31
+        "reflected": 4.49,
+        "air": -2.62,
+        "ground": -1.87
        },
-       "layer_rms_w_m2": 0.571,
-       "largest_layer_difference_w_m2": 1.192
+       "layer_rms_w_m2": 0.594,
+       "largest_layer_difference_w_m2": 1.291
       },
       "global_mean": {
        "reference": {
@@ -1019,18 +1226,19 @@
         "air": 0.277
        },
        "socrates": {
-        "reflected": 0.278,
-        "ground": 0.468,
-        "air": 0.253
+        "reflected": 0.283,
+        "ground": 0.463,
+        "air": 0.254
        },
        "difference_points": {
-        "reflected": 3.85,
-        "air": -2.41,
-        "ground": -1.44
+        "reflected": 4.36,
+        "air": -2.38,
+        "ground": -1.98
        },
-       "layer_rms_w_m2": 0.264,
-       "largest_layer_difference_w_m2": 0.541
+       "layer_rms_w_m2": 0.274,
+       "largest_layer_difference_w_m2": 0.573
       },
+      "worst_share_difference_points": 4.49,
       "within": {
        "shares": false,
        "layers": true
@@ -1042,30 +1250,30 @@
       "file": "sp_lw_ga7/sp_lw_350_jm2dsa",
       "bands": 350,
       "outgoing_w_m2": {
-       "socrates": 224.196,
+       "socrates": 223.006,
        "line_by_line": 221.901,
        "correlated_k": 221.624,
-       "difference": 2.295
+       "difference": 1.104
       },
       "surface_down_w_m2": {
-       "socrates": 365.013,
+       "socrates": 365.24,
        "line_by_line": 359.308,
        "correlated_k": 357.451,
-       "difference": 5.704
+       "difference": 5.932
       },
-      "largest_layer_difference_w_m2": 1.026,
+      "largest_layer_difference_w_m2": 0.989,
       "layer_of_largest": 8,
       "lowest_six_layers_difference_w_m2": [
-       0.506,
-       0.569,
-       0.663,
-       0.736,
-       0.845,
-       0.86
+       0.459,
+       0.516,
+       0.602,
+       0.668,
+       0.767,
+       0.827
       ],
       "within": {
        "layers": true,
-       "outgoing": false,
+       "outgoing": true,
        "surface_down": false
       }
      },
@@ -1079,17 +1287,17 @@
         "air": 0.253
        },
        "socrates": {
-        "reflected": 0.226,
-        "ground": 0.538,
+        "reflected": 0.231,
+        "ground": 0.533,
         "air": 0.236
        },
        "difference_points": {
-        "reflected": 2.54,
-        "air": -1.76,
-        "ground": -0.78
+        "reflected": 2.98,
+        "air": -1.7,
+        "ground": -1.28
        },
-       "layer_rms_w_m2": 0.805,
-       "largest_layer_difference_w_m2": 1.725
+       "layer_rms_w_m2": 0.822,
+       "largest_layer_difference_w_m2": 1.791
       },
       "mu0=0.5": {
        "reference": {
@@ -1098,17 +1306,17 @@
         "air": 0.289
        },
        "socrates": {
-        "reflected": 0.288,
-        "ground": 0.446,
+        "reflected": 0.293,
+        "ground": 0.44,
         "air": 0.267
        },
        "difference_points": {
-        "reflected": 3.03,
-        "air": -2.22,
-        "ground": -0.8
+        "reflected": 3.55,
+        "air": -2.2,
+        "ground": -1.36
        },
-       "layer_rms_w_m2": 0.491,
-       "largest_layer_difference_w_m2": 1.007
+       "layer_rms_w_m2": 0.51,
+       "largest_layer_difference_w_m2": 1.077
       },
       "global_mean": {
        "reference": {
@@ -1117,18 +1325,19 @@
         "air": 0.277
        },
        "socrates": {
-        "reflected": 0.27,
-        "ground": 0.473,
+        "reflected": 0.275,
+        "ground": 0.468,
         "air": 0.257
        },
        "difference_points": {
-        "reflected": 3.01,
-        "air": -2.08,
-        "ground": -0.93
+        "reflected": 3.51,
+        "air": -2.05,
+        "ground": -1.45
        },
-       "layer_rms_w_m2": 0.234,
-       "largest_layer_difference_w_m2": 0.49
+       "layer_rms_w_m2": 0.243,
+       "largest_layer_difference_w_m2": 0.522
       },
+      "worst_share_difference_points": 3.55,
       "within": {
        "shares": false,
        "layers": true
@@ -1140,30 +1349,30 @@
       "file": "sp_lw_dsa/sp_lw_350_dsa",
       "bands": 350,
       "outgoing_w_m2": {
-       "socrates": 224.169,
+       "socrates": 222.975,
        "line_by_line": 221.901,
        "correlated_k": 221.624,
-       "difference": 2.267
+       "difference": 1.074
       },
       "surface_down_w_m2": {
-       "socrates": 364.269,
+       "socrates": 364.503,
        "line_by_line": 359.308,
        "correlated_k": 357.451,
-       "difference": 4.96
+       "difference": 5.194
       },
-      "largest_layer_difference_w_m2": 0.858,
-      "layer_of_largest": 8,
+      "largest_layer_difference_w_m2": 0.822,
+      "layer_of_largest": 19,
       "lowest_six_layers_difference_w_m2": [
-       0.443,
-       0.498,
-       0.58,
-       0.645,
-       0.74,
-       0.725
+       0.397,
+       0.446,
+       0.52,
+       0.578,
+       0.663,
+       0.691
       ],
       "within": {
        "layers": true,
-       "outgoing": false,
+       "outgoing": true,
        "surface_down": false
       }
      },
@@ -1177,17 +1386,17 @@
         "air": 0.253
        },
        "socrates": {
-        "reflected": 0.226,
-        "ground": 0.538,
+        "reflected": 0.231,
+        "ground": 0.533,
         "air": 0.236
        },
        "difference_points": {
-        "reflected": 2.54,
-        "air": -1.76,
-        "ground": -0.78
+        "reflected": 2.98,
+        "air": -1.7,
+        "ground": -1.28
        },
-       "layer_rms_w_m2": 0.803,
-       "largest_layer_difference_w_m2": 1.715
+       "layer_rms_w_m2": 0.821,
+       "largest_layer_difference_w_m2": 1.781
       },
       "mu0=0.5": {
        "reference": {
@@ -1196,17 +1405,17 @@
         "air": 0.289
        },
        "socrates": {
-        "reflected": 0.288,
-        "ground": 0.446,
+        "reflected": 0.293,
+        "ground": 0.44,
         "air": 0.267
        },
        "difference_points": {
-        "reflected": 3.03,
-        "air": -2.23,
-        "ground": -0.8
+        "reflected": 3.55,
+        "air": -2.2,
+        "ground": -1.35
        },
-       "layer_rms_w_m2": 0.491,
-       "largest_layer_difference_w_m2": 1.002
+       "layer_rms_w_m2": 0.51,
+       "largest_layer_difference_w_m2": 1.072
       },
       "global_mean": {
        "reference": {
@@ -1215,18 +1424,19 @@
         "air": 0.277
        },
        "socrates": {
-        "reflected": 0.27,
-        "ground": 0.473,
+        "reflected": 0.275,
+        "ground": 0.468,
         "air": 0.257
        },
        "difference_points": {
-        "reflected": 3.01,
-        "air": -2.08,
-        "ground": -0.93
+        "reflected": 3.51,
+        "air": -2.05,
+        "ground": -1.45
        },
-       "layer_rms_w_m2": 0.234,
-       "largest_layer_difference_w_m2": 0.488
+       "layer_rms_w_m2": 0.243,
+       "largest_layer_difference_w_m2": 0.519
       },
+      "worst_share_difference_points": 3.55,
       "within": {
        "shares": false,
        "layers": true
@@ -1245,26 +1455,26 @@
       "file": "sp_lw_ga7/sp_lw_ga7_dsa",
       "bands": 9,
       "outgoing_w_m2": {
-       "socrates": 220.526,
+       "socrates": 219.507,
        "line_by_line": 218.96,
        "correlated_k": 219.912,
-       "difference": 1.566
+       "difference": 0.547
       },
       "surface_down_w_m2": {
-       "socrates": 366.974,
+       "socrates": 367.212,
        "line_by_line": 360.375,
        "correlated_k": 357.108,
-       "difference": 6.599
+       "difference": 6.836
       },
-      "largest_layer_difference_w_m2": 1.485,
+      "largest_layer_difference_w_m2": 1.436,
       "layer_of_largest": 8,
       "lowest_six_layers_difference_w_m2": [
-       0.566,
-       0.636,
-       0.741,
-       0.823,
-       0.945,
-       1.134
+       0.515,
+       0.578,
+       0.674,
+       0.749,
+       0.859,
+       1.089
       ],
       "within": {
        "layers": true,
@@ -1282,17 +1492,17 @@
         "air": 0.273
        },
        "socrates": {
-        "reflected": 0.231,
-        "ground": 0.512,
-        "air": 0.258
+        "reflected": 0.234,
+        "ground": 0.505,
+        "air": 0.261
        },
        "difference_points": {
-        "reflected": 0.42,
-        "air": -1.58,
-        "ground": 1.15
+        "reflected": 0.76,
+        "air": -1.28,
+        "ground": 0.52
        },
-       "layer_rms_w_m2": 0.81,
-       "largest_layer_difference_w_m2": 2.247
+       "layer_rms_w_m2": 0.817,
+       "largest_layer_difference_w_m2": 2.371
       },
       "mu0=0.5": {
        "reference": {
@@ -1301,17 +1511,17 @@
         "air": 0.313
        },
        "socrates": {
-        "reflected": 0.291,
-        "ground": 0.417,
-        "air": 0.291
+        "reflected": 0.295,
+        "ground": 0.41,
+        "air": 0.295
        },
        "difference_points": {
-        "reflected": 1.11,
-        "air": -2.17,
-        "ground": 1.06
+        "reflected": 1.44,
+        "air": -1.8,
+        "ground": 0.36
        },
-       "layer_rms_w_m2": 0.494,
-       "largest_layer_difference_w_m2": 1.22
+       "layer_rms_w_m2": 0.503,
+       "largest_layer_difference_w_m2": 1.343
       },
       "global_mean": {
        "reference": {
@@ -1320,18 +1530,19 @@
         "air": 0.301
        },
        "socrates": {
-        "reflected": 0.273,
-        "ground": 0.445,
-        "air": 0.282
+        "reflected": 0.276,
+        "ground": 0.439,
+        "air": 0.285
        },
        "difference_points": {
-        "reflected": 1.0,
-        "air": -1.91,
-        "ground": 0.9
+        "reflected": 1.32,
+        "air": -1.55,
+        "ground": 0.23
        },
-       "layer_rms_w_m2": 0.214,
-       "largest_layer_difference_w_m2": 0.521
+       "layer_rms_w_m2": 0.221,
+       "largest_layer_difference_w_m2": 0.556
       },
+      "worst_share_difference_points": 1.8,
       "within": {
        "shares": true,
        "layers": true
@@ -1343,26 +1554,26 @@
       "file": "sp_lw_dsa/sp_lw_12_dsa",
       "bands": 12,
       "outgoing_w_m2": {
-       "socrates": 220.096,
+       "socrates": 219.047,
        "line_by_line": 218.96,
        "correlated_k": 219.912,
-       "difference": 1.135
+       "difference": 0.087
       },
       "surface_down_w_m2": {
-       "socrates": 365.04,
+       "socrates": 365.264,
        "line_by_line": 360.375,
        "correlated_k": 357.108,
-       "difference": 4.665
+       "difference": 4.889
       },
-      "largest_layer_difference_w_m2": 1.029,
+      "largest_layer_difference_w_m2": 0.982,
       "layer_of_largest": 8,
       "lowest_six_layers_difference_w_m2": [
-       0.438,
-       0.492,
-       0.573,
-       0.637,
-       0.731,
-       0.8
+       0.39,
+       0.439,
+       0.511,
+       0.568,
+       0.651,
+       0.758
       ],
       "within": {
        "layers": true,
@@ -1380,17 +1591,17 @@
         "air": 0.273
        },
        "socrates": {
-        "reflected": 0.23,
-        "ground": 0.508,
-        "air": 0.262
+        "reflected": 0.233,
+        "ground": 0.502,
+        "air": 0.265
        },
        "difference_points": {
-        "reflected": 0.35,
-        "air": -1.18,
-        "ground": 0.82
+        "reflected": 0.68,
+        "air": -0.87,
+        "ground": 0.18
        },
-       "layer_rms_w_m2": 0.526,
-       "largest_layer_difference_w_m2": 1.294
+       "layer_rms_w_m2": 0.511,
+       "largest_layer_difference_w_m2": 1.417
       },
       "mu0=0.5": {
        "reference": {
@@ -1399,17 +1610,17 @@
         "air": 0.313
        },
        "socrates": {
-        "reflected": 0.291,
-        "ground": 0.414,
-        "air": 0.295
+        "reflected": 0.294,
+        "ground": 0.407,
+        "air": 0.299
        },
        "difference_points": {
-        "reflected": 1.08,
-        "air": -1.8,
-        "ground": 0.72
+        "reflected": 1.38,
+        "air": -1.41,
+        "ground": 0.02
        },
        "layer_rms_w_m2": 0.368,
-       "largest_layer_difference_w_m2": 0.829
+       "largest_layer_difference_w_m2": 0.911
       },
       "global_mean": {
        "reference": {
@@ -1418,18 +1629,19 @@
         "air": 0.301
        },
        "socrates": {
-        "reflected": 0.272,
-        "ground": 0.442,
-        "air": 0.285
+        "reflected": 0.275,
+        "ground": 0.436,
+        "air": 0.289
        },
        "difference_points": {
-        "reflected": 0.94,
-        "air": -1.54,
-        "ground": 0.6
+        "reflected": 1.24,
+        "air": -1.17,
+        "ground": -0.07
        },
-       "layer_rms_w_m2": 0.163,
-       "largest_layer_difference_w_m2": 0.389
+       "layer_rms_w_m2": 0.167,
+       "largest_layer_difference_w_m2": 0.427
       },
+      "worst_share_difference_points": 1.41,
       "within": {
        "shares": true,
        "layers": true
@@ -1441,30 +1653,30 @@
       "file": "sp_lw_ga7/sp_lw_350_jm2dsa",
       "bands": 350,
       "outgoing_w_m2": {
-       "socrates": 221.612,
+       "socrates": 220.591,
        "line_by_line": 218.96,
        "correlated_k": 219.912,
-       "difference": 2.652
+       "difference": 1.63
       },
       "surface_down_w_m2": {
-       "socrates": 364.807,
+       "socrates": 365.047,
        "line_by_line": 360.375,
        "correlated_k": 357.108,
-       "difference": 4.432
+       "difference": 4.672
       },
       "largest_layer_difference_w_m2": 1.069,
       "layer_of_largest": 18,
       "lowest_six_layers_difference_w_m2": [
-       0.495,
-       0.556,
-       0.648,
-       0.72,
-       0.826,
-       0.748
+       0.447,
+       0.502,
+       0.585,
+       0.65,
+       0.746,
+       0.711
       ],
       "within": {
        "layers": true,
-       "outgoing": false,
+       "outgoing": true,
        "surface_down": false
       }
      },
@@ -1478,17 +1690,17 @@
         "air": 0.273
        },
        "socrates": {
-        "reflected": 0.223,
-        "ground": 0.514,
-        "air": 0.263
+        "reflected": 0.226,
+        "ground": 0.508,
+        "air": 0.266
        },
        "difference_points": {
-        "reflected": -0.34,
-        "air": -1.08,
-        "ground": 1.42
+        "reflected": -0.03,
+        "air": -0.76,
+        "ground": 0.8
        },
-       "layer_rms_w_m2": 0.455,
-       "largest_layer_difference_w_m2": 1.12
+       "layer_rms_w_m2": 0.436,
+       "largest_layer_difference_w_m2": 1.249
       },
       "mu0=0.5": {
        "reference": {
@@ -1497,17 +1709,17 @@
         "air": 0.313
        },
        "socrates": {
-        "reflected": 0.282,
-        "ground": 0.419,
-        "air": 0.299
+        "reflected": 0.285,
+        "ground": 0.412,
+        "air": 0.303
        },
        "difference_points": {
-        "reflected": 0.19,
-        "air": -1.4,
-        "ground": 1.21
+        "reflected": 0.49,
+        "air": -1.01,
+        "ground": 0.52
        },
-       "layer_rms_w_m2": 0.269,
-       "largest_layer_difference_w_m2": 0.608
+       "layer_rms_w_m2": 0.257,
+       "largest_layer_difference_w_m2": 0.695
       },
       "global_mean": {
        "reference": {
@@ -1516,18 +1728,19 @@
         "air": 0.301
        },
        "socrates": {
-        "reflected": 0.264,
-        "ground": 0.448,
-        "air": 0.288
+        "reflected": 0.267,
+        "ground": 0.441,
+        "air": 0.292
        },
        "difference_points": {
-        "reflected": 0.12,
-        "air": -1.24,
-        "ground": 1.12
+        "reflected": 0.41,
+        "air": -0.87,
+        "ground": 0.46
        },
-       "layer_rms_w_m2": 0.124,
-       "largest_layer_difference_w_m2": 0.305
+       "layer_rms_w_m2": 0.125,
+       "largest_layer_difference_w_m2": 0.344
       },
+      "worst_share_difference_points": 1.01,
       "within": {
        "shares": true,
        "layers": true
@@ -1539,30 +1752,30 @@
       "file": "sp_lw_dsa/sp_lw_350_dsa",
       "bands": 350,
       "outgoing_w_m2": {
-       "socrates": 221.572,
+       "socrates": 220.548,
        "line_by_line": 218.96,
        "correlated_k": 219.912,
-       "difference": 2.612
+       "difference": 1.587
       },
       "surface_down_w_m2": {
-       "socrates": 364.137,
+       "socrates": 364.382,
        "line_by_line": 360.375,
        "correlated_k": 357.108,
-       "difference": 3.761
+       "difference": 4.007
       },
       "largest_layer_difference_w_m2": 1.07,
       "layer_of_largest": 18,
       "lowest_six_layers_difference_w_m2": [
+       0.377,
        0.424,
-       0.477,
-       0.556,
-       0.618,
-       0.709,
-       0.636
+       0.494,
+       0.549,
+       0.63,
+       0.598
       ],
       "within": {
        "layers": true,
-       "outgoing": false,
+       "outgoing": true,
        "surface_down": false
       }
      },
@@ -1576,17 +1789,17 @@
         "air": 0.273
        },
        "socrates": {
-        "reflected": 0.223,
-        "ground": 0.514,
-        "air": 0.263
+        "reflected": 0.226,
+        "ground": 0.508,
+        "air": 0.266
        },
        "difference_points": {
-        "reflected": -0.34,
-        "air": -1.08,
-        "ground": 1.41
+        "reflected": -0.03,
+        "air": -0.76,
+        "ground": 0.8
        },
-       "layer_rms_w_m2": 0.456,
-       "largest_layer_difference_w_m2": 1.128
+       "layer_rms_w_m2": 0.437,
+       "largest_layer_difference_w_m2": 1.257
       },
       "mu0=0.5": {
        "reference": {
@@ -1595,17 +1808,17 @@
         "air": 0.313
        },
        "socrates": {
-        "reflected": 0.282,
-        "ground": 0.419,
-        "air": 0.299
+        "reflected": 0.285,
+        "ground": 0.412,
+        "air": 0.303
        },
        "difference_points": {
-        "reflected": 0.19,
-        "air": -1.4,
-        "ground": 1.21
+        "reflected": 0.49,
+        "air": -1.01,
+        "ground": 0.52
        },
-       "layer_rms_w_m2": 0.27,
-       "largest_layer_difference_w_m2": 0.616
+       "layer_rms_w_m2": 0.258,
+       "largest_layer_difference_w_m2": 0.703
       },
       "global_mean": {
        "reference": {
@@ -1614,18 +1827,19 @@
         "air": 0.301
        },
        "socrates": {
-        "reflected": 0.264,
-        "ground": 0.448,
-        "air": 0.288
+        "reflected": 0.267,
+        "ground": 0.441,
+        "air": 0.292
        },
        "difference_points": {
-        "reflected": 0.12,
-        "air": -1.24,
-        "ground": 1.12
+        "reflected": 0.41,
+        "air": -0.87,
+        "ground": 0.46
        },
        "layer_rms_w_m2": 0.125,
-       "largest_layer_difference_w_m2": 0.308
+       "largest_layer_difference_w_m2": 0.348
       },
+      "worst_share_difference_points": 1.01,
       "within": {
        "shares": true,
        "layers": true
@@ -1654,8 +1868,135 @@
   }
  },
  "verdict_rule": "thermal on the three lunar columns and solar on moon_1.2atm_edge_200nm; the titania columns' sunlight is filtered by the shield and stays out of the verdict",
+ "first_run_with_one_gravity": {
+  "note": "SOCRATES minus line-by-line as first run, superseded by the readings above",
+  "verdict": {
+   "default, 9 and 6 bands (ga7_dsa)": {
+    "thermal_layers": true,
+    "thermal_outgoing": true,
+    "thermal_surface_down": false,
+    "solar_shares": true,
+    "solar_layers": true,
+    "passes": false
+   },
+   "12 and 21 bands (dsa)": {
+    "thermal_layers": true,
+    "thermal_outgoing": true,
+    "thermal_surface_down": false,
+    "solar_shares": true,
+    "solar_layers": true,
+    "passes": false
+   }
+  },
+  "differences": {
+   "earth_control": {
+    "default, 9 and 6 bands (ga7_dsa)": {
+     "d_outgoing": -0.384,
+     "d_surface_down": 1.721,
+     "largest_layer": 0.914,
+     "worst_solar_share_points": 0.53
+    },
+    "12 and 21 bands (dsa)": {
+     "d_outgoing": -0.347,
+     "d_surface_down": 2.429,
+     "largest_layer": 0.436,
+     "worst_solar_share_points": 0.48
+    },
+    "reference, 350 and 280 bands (jm2dsa)": {
+     "d_outgoing": 0.559,
+     "d_surface_down": 1.874,
+     "largest_layer": 0.462,
+     "worst_solar_share_points": 0.35
+    },
+    "reference, 350 and 280 bands (dsa)": {
+     "d_outgoing": 0.57,
+     "d_surface_down": 1.246,
+     "largest_layer": 0.473,
+     "worst_solar_share_points": 0.35
+    }
+   },
+   "moon_1.2atm_titania_stack": {
+    "default, 9 and 6 bands (ga7_dsa)": {
+     "d_outgoing": 1.886,
+     "d_surface_down": 6.793,
+     "largest_layer": 1.474,
+     "worst_solar_share_points": 4.05
+    },
+    "12 and 21 bands (dsa)": {
+     "d_outgoing": 1.482,
+     "d_surface_down": 4.809,
+     "largest_layer": 1.014,
+     "worst_solar_share_points": 3.96
+    },
+    "reference, 350 and 280 bands (jm2dsa)": {
+     "d_outgoing": 3.161,
+     "d_surface_down": 4.55,
+     "largest_layer": 1.024,
+     "worst_solar_share_points": 3.0
+    },
+    "reference, 350 and 280 bands (dsa)": {
+     "d_outgoing": 3.121,
+     "d_surface_down": 3.865,
+     "largest_layer": 1.025,
+     "worst_solar_share_points": 3.0
+    }
+   },
+   "moon_1.0atm_titania_stack": {
+    "default, 9 and 6 bands (ga7_dsa)": {
+     "d_outgoing": 1.049,
+     "d_surface_down": 7.901,
+     "largest_layer": 1.567,
+     "worst_solar_share_points": 4.03
+    },
+    "12 and 21 bands (dsa)": {
+     "d_outgoing": 0.766,
+     "d_surface_down": 5.764,
+     "largest_layer": 1.056,
+     "worst_solar_share_points": 3.96
+    },
+    "reference, 350 and 280 bands (jm2dsa)": {
+     "d_outgoing": 2.295,
+     "d_surface_down": 5.704,
+     "largest_layer": 1.026,
+     "worst_solar_share_points": 3.03
+    },
+    "reference, 350 and 280 bands (dsa)": {
+     "d_outgoing": 2.267,
+     "d_surface_down": 4.96,
+     "largest_layer": 0.858,
+     "worst_solar_share_points": 3.03
+    }
+   },
+   "moon_1.2atm_edge_200nm": {
+    "default, 9 and 6 bands (ga7_dsa)": {
+     "d_outgoing": 1.566,
+     "d_surface_down": 6.599,
+     "largest_layer": 1.485,
+     "worst_solar_share_points": 2.17
+    },
+    "12 and 21 bands (dsa)": {
+     "d_outgoing": 1.135,
+     "d_surface_down": 4.665,
+     "largest_layer": 1.029,
+     "worst_solar_share_points": 1.8
+    },
+    "reference, 350 and 280 bands (jm2dsa)": {
+     "d_outgoing": 2.652,
+     "d_surface_down": 4.432,
+     "largest_layer": 1.069,
+     "worst_solar_share_points": 1.42
+    },
+    "reference, 350 and 280 bands (dsa)": {
+     "d_outgoing": 2.612,
+     "d_surface_down": 3.761,
+     "largest_layer": 1.07,
+     "worst_solar_share_points": 1.41
+    }
+   }
+  }
+ },
  "diagnostics_outside_the_verdict": {
-  "note": "thermal differences with a linear source in each layer (diag_linear) and on a vertical grid four times finer (diag_refine4)",
+  "note": "thermal differences under one gravity with a linear source in each layer (diag_linear) and on a vertical grid four times finer (diag_refine4)",
   "diag_linear": {
    "earth_control": {
     "default": {
@@ -1773,14 +2114,626 @@
    }
   }
  },
- "full_record": {
-  "file": "research drive, agents/rocke3d_trial/radiation/columns.json",
-  "sha256": "dacad59bf30d1214fd6c626c7443e9d8f8d9ae6e883880a9eb967994301b5459"
+ "the_difference_traced": {
+  "note": "surface downward and outgoing longwave, W/m2. lbl: the project's line-by-line with its parts taken apart, the older continuum being MT_CKD 4.1.1 in place of 4.3; intervals: by part of the spectrum, SOCRATES's 350-band file beside it; socrates: each file as it stands, without its water continuum (the self continuum, in the dsa family) and without carbon dioxide",
+  "older_continuum": {
+   "file": "absco-ref_wv-mt-ckd.nc of MT_CKD_H2O 4.1.1",
+   "url": "https://raw.githubusercontent.com/AER-RC/MT_CKD_H2O/4.1.1/data/absco-ref_wv-mt-ckd.nc",
+   "sha256": "eff48f7dc442a30e1d4a6ef5b7aee0b46e0553692090523b70dc532f9974ea50",
+   "bytes": 66920,
+   "use": "a scratch input of this comparison, outside the tool's own inputs"
+  },
+  "moon_1.2atm_titania_stack": {
+   "lbl": {
+    "reference": {
+     "surface_down": 359.718,
+     "outgoing": 215.865
+    },
+    "reference__one_gravity": {
+     "surface_down": 359.485,
+     "outgoing": 217.135
+    },
+    "no_continuum": {
+     "surface_down": 313.365,
+     "outgoing": 227.42
+    },
+    "no_self_continuum": {
+     "surface_down": 329.74,
+     "outgoing": 221.313
+    },
+    "no_foreign_continuum": {
+     "surface_down": 354.653,
+     "outgoing": 220.505
+    },
+    "no_collision_induced": {
+     "surface_down": 359.392,
+     "outgoing": 218.455
+    },
+    "no_collision_induced__one_gravity": {
+     "surface_down": 359.16,
+     "outgoing": 219.594
+    },
+    "lines_alone": {
+     "surface_down": 312.996,
+     "outgoing": 230.261
+    },
+    "without_cia_N2-N2": {
+     "surface_down": 359.538,
+     "outgoing": 217.847
+    },
+    "without_cia_O2-N2": {
+     "surface_down": 359.696,
+     "outgoing": 216.251
+    },
+    "without_cia_O2-O2": {
+     "surface_down": 359.717,
+     "outgoing": 215.942
+    },
+    "without_cia_N2-H2O": {
+     "surface_down": 359.689,
+     "outgoing": 215.875
+    },
+    "older_continuum": {
+     "surface_down": 362.106,
+     "outgoing": 215.876
+    },
+    "older_self_alone": {
+     "surface_down": 364.584,
+     "outgoing": 214.649
+    },
+    "older_foreign_alone": {
+     "surface_down": 356.539,
+     "outgoing": 217.208
+    },
+    "older_continuum_no_collision_induced": {
+     "surface_down": 361.78,
+     "outgoing": 218.466
+    },
+    "lines_and_foreign_no_collision_induced": {
+     "surface_down": 329.385,
+     "outgoing": 223.916
+    },
+    "lines_and_older_foreign_no_collision_induced": {
+     "surface_down": 319.881,
+     "outgoing": 225.978
+    }
+   },
+   "intervals": [
+    {
+     "interval_cm1": [
+      0,
+      350
+     ],
+     "name": "far infrared, rotation band",
+     "lbl_reference": 52.652,
+     "lbl_older_continuum": 52.652,
+     "socrates_350": 52.655,
+     "socrates_minus_reference": 0.002,
+     "socrates_minus_older": 0.002,
+     "without_self": {
+      "lbl_reference": 52.652,
+      "lbl_older_foreign_no_cia": 52.652,
+      "socrates_350": 52.655
+     },
+     "top": {
+      "socrates_minus_reference": 1.3,
+      "lbl_without_cia_minus_reference": 1.406
+     }
+    },
+    {
+     "interval_cm1": [
+      350,
+      590
+     ],
+     "name": "rotation band wing",
+     "lbl_reference": 96.093,
+     "lbl_older_continuum": 96.093,
+     "socrates_350": 96.104,
+     "socrates_minus_reference": 0.011,
+     "socrates_minus_older": 0.011,
+     "without_self": {
+      "lbl_reference": 96.048,
+      "lbl_older_foreign_no_cia": 96.048,
+      "socrates_350": 96.052
+     },
+     "top": {
+      "socrates_minus_reference": 0.229,
+      "lbl_without_cia_minus_reference": 0.298
+     }
+    },
+    {
+     "interval_cm1": [
+      590,
+      780
+     ],
+     "name": "CO2 15 um",
+     "lbl_reference": 76.019,
+     "lbl_older_continuum": 76.031,
+     "socrates_350": 76.123,
+     "socrates_minus_reference": 0.104,
+     "socrates_minus_older": 0.092,
+     "without_self": {
+      "lbl_reference": 75.143,
+      "lbl_older_foreign_no_cia": 74.827,
+      "socrates_350": 74.913
+     },
+     "top": {
+      "socrates_minus_reference": -0.45,
+      "lbl_without_cia_minus_reference": 0.0
+     }
+    },
+    {
+     "interval_cm1": [
+      780,
+      980
+     ],
+     "name": "window, long side",
+     "lbl_reference": 52.214,
+     "lbl_older_continuum": 52.986,
+     "socrates_350": 54.277,
+     "socrates_minus_reference": 2.063,
+     "socrates_minus_older": 1.291,
+     "without_self": {
+      "lbl_reference": 33.678,
+      "lbl_older_foreign_no_cia": 27.25,
+      "socrates_350": 26.003
+     },
+     "top": {
+      "socrates_minus_reference": 0.055,
+      "lbl_without_cia_minus_reference": 0.0
+     }
+    },
+    {
+     "interval_cm1": [
+      980,
+      1250
+     ],
+     "name": "window, short side",
+     "lbl_reference": 36.654,
+     "lbl_older_continuum": 38.276,
+     "socrates_350": 38.812,
+     "socrates_minus_reference": 2.158,
+     "socrates_minus_older": 0.536,
+     "without_self": {
+      "lbl_reference": 26.244,
+      "lbl_older_foreign_no_cia": 23.54,
+      "socrates_350": 22.774
+     },
+     "top": {
+      "socrates_minus_reference": -0.038,
+      "lbl_without_cia_minus_reference": 0.003
+     }
+    },
+    {
+     "interval_cm1": [
+      1250,
+      1400
+     ],
+     "name": "window edge",
+     "lbl_reference": 17.316,
+     "lbl_older_continuum": 17.298,
+     "socrates_350": 17.319,
+     "socrates_minus_reference": 0.003,
+     "socrates_minus_older": 0.022,
+     "without_self": {
+      "lbl_reference": 17.262,
+      "lbl_older_foreign_no_cia": 17.206,
+      "socrates_350": 17.239
+     },
+     "top": {
+      "socrates_minus_reference": 0.085,
+      "lbl_without_cia_minus_reference": 0.02
+     }
+    },
+    {
+     "interval_cm1": [
+      1400,
+      2000
+     ],
+     "name": "water 6.3 um",
+     "lbl_reference": 25.811,
+     "lbl_older_continuum": 25.811,
+     "socrates_350": 25.829,
+     "socrates_minus_reference": 0.018,
+     "socrates_minus_older": 0.018,
+     "without_self": {
+      "lbl_reference": 25.807,
+      "lbl_older_foreign_no_cia": 25.807,
+      "socrates_350": 25.826
+     },
+     "top": {
+      "socrates_minus_reference": 0.362,
+      "lbl_without_cia_minus_reference": 0.434
+     }
+    },
+    {
+     "interval_cm1": [
+      2000,
+      3000
+     ],
+     "name": "beyond",
+     "lbl_reference": 2.96,
+     "lbl_older_continuum": 2.96,
+     "socrates_350": 2.632,
+     "socrates_minus_reference": -0.328,
+     "socrates_minus_older": -0.328,
+     "without_self": {
+      "lbl_reference": 2.905,
+      "lbl_older_foreign_no_cia": 2.551,
+      "socrates_350": 2.536
+     },
+     "top": {
+      "socrates_minus_reference": 0.42,
+      "lbl_without_cia_minus_reference": 0.428
+     }
+    }
+   ],
+   "socrates": {
+    "350 bands (sp_lw_350_dsa)": {
+     "as the file stands": {
+      "surface_down": 363.814,
+      "outgoing": 217.842
+     },
+     "without the water continuum": {
+      "surface_down": 318.061,
+      "outgoing": 225.736
+     },
+     "without carbon dioxide": {
+      "surface_down": 360.179,
+      "outgoing": 262.645
+     }
+    },
+    "12 bands (sp_lw_12_dsa)": {
+     "as the file stands": {
+      "surface_down": 364.739,
+      "outgoing": 216.171
+     },
+     "without the water continuum": {
+      "surface_down": 323.249,
+      "outgoing": 223.448
+     },
+     "without carbon dioxide": {
+      "surface_down": 361.512,
+      "outgoing": 259.114
+     }
+    },
+    "350 bands (sp_lw_350_jm2dsa)": {
+     "as the file stands": {
+      "surface_down": 364.493,
+      "outgoing": 217.885
+     },
+     "without the water continuum": {
+      "surface_down": 318.059,
+      "outgoing": 225.74
+     },
+     "without carbon dioxide": {
+      "surface_down": 360.963,
+      "outgoing": 262.726
+     }
+    },
+    "9 bands (sp_lw_ga7_dsa)": {
+     "as the file stands": {
+      "surface_down": 366.737,
+      "outgoing": 216.598
+     },
+     "without the water continuum": {
+      "surface_down": 324.325,
+      "outgoing": 223.885
+     },
+     "without carbon dioxide": {
+      "surface_down": 364.445,
+      "outgoing": 258.956
+     }
+    }
+   }
+  },
+  "earth_control": {
+   "lbl": {
+    "reference": {
+     "surface_down": 300.02,
+     "outgoing": 266.376
+    },
+    "reference__one_gravity": {
+     "surface_down": 300.004,
+     "outgoing": 266.43
+    },
+    "no_continuum": {
+     "surface_down": 274.577,
+     "outgoing": 272.389
+    },
+    "no_self_continuum": {
+     "surface_down": 282.196,
+     "outgoing": 268.779
+    },
+    "no_foreign_continuum": {
+     "surface_down": 295.583,
+     "outgoing": 269.531
+    },
+    "no_collision_induced": {
+     "surface_down": 299.905,
+     "outgoing": 266.789
+    },
+    "no_collision_induced__one_gravity": {
+     "surface_down": 299.889,
+     "outgoing": 266.842
+    },
+    "lines_alone": {
+     "surface_down": 274.451,
+     "outgoing": 272.864
+    },
+    "without_cia_N2-N2": {
+     "surface_down": 299.945,
+     "outgoing": 266.629
+    },
+    "without_cia_O2-N2": {
+     "surface_down": 300.004,
+     "outgoing": 266.492
+    },
+    "without_cia_O2-O2": {
+     "surface_down": 300.019,
+     "outgoing": 266.404
+    },
+    "without_cia_N2-H2O": {
+     "surface_down": 300.005,
+     "outgoing": 266.381
+    },
+    "older_continuum": {
+     "surface_down": 301.748,
+     "outgoing": 266.304
+    },
+    "older_self_alone": {
+     "surface_down": 303.786,
+     "outgoing": 265.889
+    },
+    "older_foreign_alone": {
+     "surface_down": 297.844,
+     "outgoing": 266.804
+    },
+    "older_continuum_no_collision_induced": {
+     "surface_down": 301.633,
+     "outgoing": 266.717
+    }
+   },
+   "intervals": [
+    {
+     "interval_cm1": [
+      0,
+      350
+     ],
+     "name": "far infrared, rotation band",
+     "lbl_reference": 52.645,
+     "lbl_older_continuum": 52.645,
+     "socrates_350": 52.649,
+     "socrates_minus_reference": 0.004,
+     "socrates_minus_older": 0.004,
+     "without_self": {
+      "lbl_reference": 52.645,
+      "lbl_older_foreign_no_cia": null,
+      "socrates_350": 52.649
+     },
+     "top": {
+      "socrates_minus_reference": -0.024,
+      "lbl_without_cia_minus_reference": 0.115
+     }
+    },
+    {
+     "interval_cm1": [
+      350,
+      590
+     ],
+     "name": "rotation band wing",
+     "lbl_reference": 95.329,
+     "lbl_older_continuum": 95.329,
+     "socrates_350": 95.614,
+     "socrates_minus_reference": 0.286,
+     "socrates_minus_older": 0.286,
+     "without_self": {
+      "lbl_reference": 94.368,
+      "lbl_older_foreign_no_cia": null,
+      "socrates_350": 94.99
+     },
+     "top": {
+      "socrates_minus_reference": -0.014,
+      "lbl_without_cia_minus_reference": 0.053
+     }
+    },
+    {
+     "interval_cm1": [
+      590,
+      780
+     ],
+     "name": "CO2 15 um",
+     "lbl_reference": 71.12,
+     "lbl_older_continuum": 71.203,
+     "socrates_350": 71.659,
+     "socrates_minus_reference": 0.538,
+     "socrates_minus_older": 0.456,
+     "without_self": {
+      "lbl_reference": 69.028,
+      "lbl_older_foreign_no_cia": null,
+      "socrates_350": 69.083
+     },
+     "top": {
+      "socrates_minus_reference": -0.318,
+      "lbl_without_cia_minus_reference": 0.0
+     }
+    },
+    {
+     "interval_cm1": [
+      780,
+      980
+     ],
+     "name": "window, long side",
+     "lbl_reference": 22.369,
+     "lbl_older_continuum": 23.248,
+     "socrates_350": 22.649,
+     "socrates_minus_reference": 0.28,
+     "socrates_minus_older": -0.599,
+     "without_self": {
+      "lbl_reference": 11.786,
+      "lbl_older_foreign_no_cia": null,
+      "socrates_350": 9.372
+     },
+     "top": {
+      "socrates_minus_reference": 0.168,
+      "lbl_without_cia_minus_reference": 0.0
+     }
+    },
+    {
+     "interval_cm1": [
+      980,
+      1250
+     ],
+     "name": "window, short side",
+     "lbl_reference": 15.618,
+     "lbl_older_continuum": 16.459,
+     "socrates_350": 15.761,
+     "socrates_minus_reference": 0.143,
+     "socrates_minus_older": -0.699,
+     "without_self": {
+      "lbl_reference": 11.749,
+      "lbl_older_foreign_no_cia": null,
+      "socrates_350": 10.478
+     },
+     "top": {
+      "socrates_minus_reference": 0.438,
+      "lbl_without_cia_minus_reference": 0.001
+     }
+    },
+    {
+     "interval_cm1": [
+      1250,
+      1400
+     ],
+     "name": "window edge",
+     "lbl_reference": 15.5,
+     "lbl_older_continuum": 15.425,
+     "socrates_350": 15.491,
+     "socrates_minus_reference": -0.009,
+     "socrates_minus_older": 0.066,
+     "without_self": {
+      "lbl_reference": 15.258,
+      "lbl_older_foreign_no_cia": null,
+      "socrates_350": 15.149
+     },
+     "top": {
+      "socrates_minus_reference": 0.087,
+      "lbl_without_cia_minus_reference": 0.006
+     }
+    },
+    {
+     "interval_cm1": [
+      1400,
+      2000
+     ],
+     "name": "water 6.3 um",
+     "lbl_reference": 25.579,
+     "lbl_older_continuum": 25.579,
+     "socrates_350": 25.625,
+     "socrates_minus_reference": 0.045,
+     "socrates_minus_older": 0.045,
+     "without_self": {
+      "lbl_reference": 25.553,
+      "lbl_older_foreign_no_cia": null,
+      "socrates_350": 25.601
+     },
+     "top": {
+      "socrates_minus_reference": 0.041,
+      "lbl_without_cia_minus_reference": 0.122
+     }
+    },
+    {
+     "interval_cm1": [
+      2000,
+      3000
+     ],
+     "name": "beyond",
+     "lbl_reference": 1.859,
+     "lbl_older_continuum": 1.859,
+     "socrates_350": 1.738,
+     "socrates_minus_reference": -0.12,
+     "socrates_minus_older": -0.12,
+     "without_self": {
+      "lbl_reference": 1.809,
+      "lbl_older_foreign_no_cia": null,
+      "socrates_350": 1.684
+     },
+     "top": {
+      "socrates_minus_reference": 0.137,
+      "lbl_without_cia_minus_reference": 0.116
+     }
+    }
+   ],
+   "socrates": {
+    "350 bands (sp_lw_350_dsa)": {
+     "as the file stands": {
+      "surface_down": 301.236,
+      "outgoing": 266.924
+     },
+     "without the water continuum": {
+      "surface_down": 279.055,
+      "outgoing": 269.961
+     },
+     "without carbon dioxide": {
+      "surface_down": 287.097,
+      "outgoing": 297.43
+     }
+    },
+    "12 bands (sp_lw_12_dsa)": {
+     "as the file stands": {
+      "surface_down": 302.416,
+      "outgoing": 266.008
+     },
+     "without the water continuum": {
+      "surface_down": 281.267,
+      "outgoing": 268.898
+     },
+     "without carbon dioxide": {
+      "surface_down": 290.815,
+      "outgoing": 295.298
+     }
+    },
+    "350 bands (sp_lw_350_jm2dsa)": {
+     "as the file stands": {
+      "surface_down": 301.863,
+      "outgoing": 266.914
+     },
+     "without the water continuum": {
+      "surface_down": 279.051,
+      "outgoing": 269.962
+     },
+     "without carbon dioxide": {
+      "surface_down": 288.017,
+      "outgoing": 297.41
+     }
+    },
+    "9 bands (sp_lw_ga7_dsa)": {
+     "as the file stands": {
+      "surface_down": 301.708,
+      "outgoing": 265.971
+     },
+     "without the water continuum": {
+      "surface_down": 278.892,
+      "outgoing": 268.75
+     },
+     "without carbon dioxide": {
+      "surface_down": 289.66,
+      "outgoing": 295.178
+     }
+    }
+   }
+  }
+ },
+ "full_records": {
+  "folder": "research drive, agents/rocke3d_trial/radiation/",
+  "corrected": "445de28d76667d8fdfca0363147ce802ce2ef523253179a462ed9c1df208087d",
+  "first_run": "dacad59bf30d1214fd6c626c7443e9d8f8d9ae6e883880a9eb967994301b5459",
+  "continuum": "95e505e1347e458cb08ab35609e7cc30a9a5272130b5a13998a57acc17c6bdeb"
  },
  "limits": [
   "four columns at one surface temperature, 288 K, where the scenario's target stands near 301 K",
-  "the reference has no independent check of its own on the lunar column (notes/reference_radiation.md)",
-  "SOCRATES's files rest on HITRAN 2012 with the MT_CKD 3.0 or CAVIAR continuum and hold no N2 or O2 absorption in the long wave; the reference rests on HITRAN2020 with MT_CKD 4.3 and collision-induced absorption",
+  "the older continuum stands in for the MT_CKD 3.0 of SOCRATES's files; 3.0 itself was left unrun",
+  "the lunar column holds 116 kg/m2 of water vapour, about twice the wettest air the continuum's window revision was derived in",
   "clear sky only"
  ]
 }
