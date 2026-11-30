@@ -54,8 +54,24 @@ the lab at `c514b4c`. `make check` passes there, 19 patch checks and 1,090 tests
 skipped, two for want of mpmath and PyRADS as on the laptop and two that then passed once CM1 was built there
 (111 s). The same suite passes on the laptop under gfortran 13.3.0. The second compiler found two identity tests
 that held to the vectoriser's choice of `exp` and to the sign of a zero, and both now state what they hold
-(`models/exoplasim/README.md`, patch 14; `models/cm1/README.md`, patch 04's limits). No model run has been made
-there yet, and its timings are still to be measured.
+(`models/exoplasim/README.md`, patch 14; `models/cm1/README.md`, patch 04's limits).
+
+A profiling round of the same day timed single runs there, each alone on the machine
+([validation/compute_machine_profile.json](validation/compute_machine_profile.json)). One lunar day of the GCM,
+1,430 steps from Terluna's restart of the turned design run, took 26.7 s on 2 processes, 14.8 s on 4, 8.6 s on 8 and
+6.2 s on 16, where the laptop took 51.9 s on 2, so that a model year of 12 lunar days passes in 3.0 minutes on 4
+processes and in 1.2 on 16. The first model day of the coupling study's sea box took 45.8 s on 4 threads, 29.9 s on
+8 and 40.6 s on 16, against the 122 s of the laptop's estimate on 4, and a box of 118 model days then takes about
+1.5 hours on 4 threads and 1.0 on 8. From these timings a box alone runs on 8 threads, boxes side by side on 4 each,
+and a single GCM run on 16 processes; runs side by side are still to be timed.
+
+Two findings on repetition came with the timings. The GCM repeats bit for bit at one process count and parts between
+counts: its surface temperature agrees for about nine Earth days and then differs by 4–6 K at single points, while
+the lunar day's global means stay within 0.02 K and 1.6% of rain, so the runs of one comparison share one process
+count as they share one machine. CM1 wrote the same bytes on 4 threads, on 8 and on 16 with each thread bound to a
+core, whereas two runs on 16 unbound threads parted from those and from each other within the first six model hours,
+and a second run on 8 threads kept the state and differed in one clear-sky diagnostic of the radiation
+(`notes/defect_log.md`, A6).
 
 ## Reading order
 

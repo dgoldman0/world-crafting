@@ -1,0 +1,429 @@
+{
+ "what": "A profiling round on the compute machine, 2026-11-30: one lunar day (1,430 steps) of the lab's GCM from Terluna's restart at year 49, by the recipe of the column's forcing run's segment A, at 2, 4, 8 and 16 MPI processes; and the first model day of the coupling study's sea box sea_imposed under the lab's runner in a scratch store, at 4, 8 and 16 OpenMP threads. Runs one at a time, at nice 10. After the seven: a repeat of the 4-process GCM run (p04_r2) and of the 8- and 16-thread CM1 runs (t08_r2, t16_r2), which test whether a count repeats bit for bit, and a 16-thread CM1 run with each thread bound to a core (t16_cores), a diagnostic of the 16-thread timing.",
+ "evidence": "wall times of single runs on a machine otherwise idle; a timing, with no claim about the physics",
+ "date": "2026-11-30",
+ "full_record": {
+  "where": "the research drive, the profiling round's folder under agents/ (record.json), with its scripts and logs",
+  "sha256": "16023b7df6817b5de47451ebff1dedd1903c56e71f2a89d19ac914d7e3139ddb"
+ },
+ "machine": {
+  "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "threads": 32,
+  "memory_visible_gib": 122,
+  "kernel": "7.0.0-44-generic",
+  "gfortran": "15.2.0",
+  "open_mpi": "5.0.10",
+  "glibc": "2.43",
+  "python": "3.13.18",
+  "checkout": "c514b4c68fb6dbf3715a405db81d9008f5dfaddb",
+  "budget": {
+   "threads": 16,
+   "nice": 10,
+   "min_free_gb": 100.0,
+   "load_ceiling": 28.0
+  }
+ },
+ "gcm": {
+  "case": "one lunar day, 1,430 steps at T21 on 15 levels, from Terluna's restart of year 49 of the turned design run, with the turned surface files and the tilt of 1.613 degrees, by the recipe of the column's forcing run's segment A; the lab's series of 22 patches with patch 22's switch off",
+  "restart_sha256": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88",
+  "launch": "nice -n 10 mpirun -np N <executable>",
+  "runs": {
+   "p02": {
+    "processes": 2,
+    "build": "2bad46c12438097f",
+    "wall_s": 26.67,
+    "user_s": 51.85,
+    "sys_s": 0.27,
+    "largest_process_mb": 54.1,
+    "written_mb": 31.6,
+    "load_before": 0.75,
+    "global_mean_surface_temperature_k": 301.13,
+    "global_mean_rain_mm_day": 2.366
+   },
+   "p04": {
+    "processes": 4,
+    "build": "ebe89e752dd62537",
+    "wall_s": 14.76,
+    "user_s": 56.35,
+    "sys_s": 0.46,
+    "largest_process_mb": 38.1,
+    "written_mb": 31.6,
+    "load_before": 1.3,
+    "global_mean_surface_temperature_k": 301.135,
+    "global_mean_rain_mm_day": 2.328
+   },
+   "p08": {
+    "processes": 8,
+    "build": "4825f99569fee71a",
+    "wall_s": 8.64,
+    "user_s": 63.51,
+    "sys_s": 0.9,
+    "largest_process_mb": 35.2,
+    "written_mb": 31.6,
+    "load_before": 1.36,
+    "global_mean_surface_temperature_k": 301.139,
+    "global_mean_rain_mm_day": 2.356
+   },
+   "p16": {
+    "processes": 16,
+    "build": "8687440cdadc34d9",
+    "wall_s": 6.21,
+    "user_s": 87.0,
+    "sys_s": 2.28,
+    "largest_process_mb": 34.4,
+    "written_mb": 31.6,
+    "load_before": 1.44,
+    "global_mean_surface_temperature_k": 301.12,
+    "global_mean_rain_mm_day": 2.357
+   },
+   "p04_r2": {
+    "processes": 4,
+    "build": "ebe89e752dd62537",
+    "wall_s": 14.75,
+    "user_s": 56.41,
+    "sys_s": 0.42,
+    "largest_process_mb": 38.7,
+    "written_mb": 31.6,
+    "load_before": 1.0,
+    "global_mean_surface_temperature_k": 301.135,
+    "global_mean_rain_mm_day": 2.328
+   }
+  },
+  "compared": {
+   "p02 against p04": {
+    "restart_same": false,
+    "output_same": false,
+    "surface_temperature_largest_difference_k_by_record": [
+     0.0,
+     0.0,
+     0.0,
+     0.131,
+     1.09,
+     2.266,
+     3.805,
+     3.011,
+     5.4,
+     3.575
+    ],
+    "surface_temperature_rms_difference_k_by_record": [
+     0.0,
+     0.0,
+     0.0,
+     0.007,
+     0.113,
+     0.234,
+     0.356,
+     0.362,
+     0.433,
+     0.469
+    ]
+   },
+   "p02 against p08": {
+    "restart_same": false,
+    "output_same": false,
+    "surface_temperature_largest_difference_k_by_record": [
+     0.0,
+     0.0,
+     0.0,
+     0.29,
+     2.681,
+     2.829,
+     4.037,
+     3.557,
+     4.081,
+     4.064
+    ],
+    "surface_temperature_rms_difference_k_by_record": [
+     0.0,
+     0.0,
+     0.0,
+     0.019,
+     0.135,
+     0.273,
+     0.388,
+     0.359,
+     0.39,
+     0.501
+    ]
+   },
+   "p02 against p16": {
+    "restart_same": false,
+    "output_same": false,
+    "surface_temperature_largest_difference_k_by_record": [
+     0.0,
+     0.0,
+     0.0,
+     0.132,
+     1.778,
+     2.229,
+     4.373,
+     3.106,
+     5.732,
+     5.158
+    ],
+    "surface_temperature_rms_difference_k_by_record": [
+     0.0,
+     0.0,
+     0.0,
+     0.009,
+     0.106,
+     0.201,
+     0.36,
+     0.331,
+     0.459,
+     0.616
+    ]
+   },
+   "p04 against p04_r2": {
+    "restart_same": true,
+    "output_same": true,
+    "surface_temperature_largest_difference_k_by_record": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "surface_temperature_rms_difference_k_by_record": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds_a_model_year": {
+   "p02": 320.0,
+   "p04": 177.1,
+   "p08": 103.7,
+   "p16": 74.5,
+   "p04_r2": 177.0
+  },
+  "output_mb_a_model_year": 276.2
+ },
+ "cm1": {
+  "case": "the first model day, 2,160 steps, of the coupling study's box sea_imposed, 32 x 32 columns on 111 levels from its cold start, under jobs.run_case with segments=1 in a scratch store",
+  "case_key": "c7fd57f1ce0d73e6",
+  "build": "04a56d86e86d5c70",
+  "environment": "OMP_NUM_THREADS, OMP_STACKSIZE=512M, no thread binding; the run t16_cores adds OMP_PLACES=cores and OMP_PROC_BIND=close",
+  "runs": {
+   "t04": {
+    "threads": 4,
+    "bound_to_cores": false,
+    "wall_s": 45.8,
+    "cpu_user_s": 182.25,
+    "cpu_sys_s": 0.55,
+    "peak_memory_gb": 0.37,
+    "written_mb": {
+     "restart": 32.7,
+     "fields": 41.5,
+     "domain_means": 1.2,
+     "statistics": 0.0
+    },
+    "load_before": 1.29,
+    "cm1_largest_parts_s": {
+     "radiatio": 10.89,
+     "advs": 8.22,
+     "sound": 7.18,
+     "microphy": 4.11,
+     "misc": 2.58,
+     "pdef": 2.54
+    }
+   },
+   "t08": {
+    "threads": 8,
+    "bound_to_cores": false,
+    "wall_s": 29.9,
+    "cpu_user_s": 236.95,
+    "cpu_sys_s": 0.62,
+    "peak_memory_gb": 0.37,
+    "written_mb": {
+     "restart": 32.7,
+     "fields": 41.5,
+     "domain_means": 1.2,
+     "statistics": 0.0
+    },
+    "load_before": 1.47,
+    "cm1_largest_parts_s": {
+     "sound": 5.8,
+     "radiatio": 5.6,
+     "advs": 4.62,
+     "microphy": 2.15,
+     "pdef": 1.97,
+     "misc": 1.93
+    }
+   },
+   "t16": {
+    "threads": 16,
+    "bound_to_cores": false,
+    "wall_s": 40.6,
+    "cpu_user_s": 643.58,
+    "cpu_sys_s": 2.9,
+    "peak_memory_gb": 0.37,
+    "written_mb": {
+     "restart": 32.7,
+     "fields": 41.5,
+     "domain_means": 1.2,
+     "statistics": 0.0
+    },
+    "load_before": 1.3,
+    "cm1_largest_parts_s": {
+     "sound": 14.57,
+     "advs": 4.76,
+     "pdef": 4.34,
+     "pbl": 4.29,
+     "radiatio": 3.15,
+     "misc": 1.53
+    }
+   },
+   "t08_r2": {
+    "threads": 8,
+    "bound_to_cores": false,
+    "wall_s": 29.6,
+    "cpu_user_s": 235.3,
+    "cpu_sys_s": 0.5,
+    "peak_memory_gb": 0.37,
+    "written_mb": {
+     "restart": 32.7,
+     "fields": 41.5,
+     "domain_means": 1.2,
+     "statistics": 0.0
+    },
+    "load_before": 1.41,
+    "cm1_largest_parts_s": {
+     "radiatio": 5.63,
+     "sound": 5.55,
+     "advs": 4.62,
+     "microphy": 2.16,
+     "misc": 1.96,
+     "pdef": 1.92
+    }
+   },
+   "t16_r2": {
+    "threads": 16,
+    "bound_to_cores": false,
+    "wall_s": 39.7,
+    "cpu_user_s": 627.97,
+    "cpu_sys_s": 3.1,
+    "peak_memory_gb": 0.37,
+    "written_mb": {
+     "restart": 32.7,
+     "fields": 41.5,
+     "domain_means": 1.2,
+     "statistics": 0.0
+    },
+    "load_before": 1.33,
+    "cm1_largest_parts_s": {
+     "sound": 14.32,
+     "advs": 4.64,
+     "pbl": 4.17,
+     "pdef": 3.91,
+     "radiatio": 3.21,
+     "misc": 1.5
+    }
+   },
+   "t16_cores": {
+    "threads": 16,
+    "bound_to_cores": true,
+    "wall_s": 37.8,
+    "cpu_user_s": 599.08,
+    "cpu_sys_s": 3.09,
+    "peak_memory_gb": 0.37,
+    "written_mb": {
+     "restart": 32.7,
+     "fields": 41.5,
+     "domain_means": 1.2,
+     "statistics": 0.0
+    },
+    "load_before": 1.4,
+    "cm1_largest_parts_s": {
+     "sound": 13.79,
+     "advs": 4.27,
+     "pbl": 4.01,
+     "pdef": 3.93,
+     "radiatio": 3.06,
+     "misc": 1.34
+    }
+   }
+  },
+  "compared": {
+   "t04 against t08": {
+    "files_identical": 33,
+    "files_differing": 0,
+    "first_differing": null
+   },
+   "t04 against t16": {
+    "files_identical": 7,
+    "files_differing": 26,
+    "first_differing": "cm1out_diag_000003_s.dat"
+   },
+   "t08 against t08_r2": {
+    "files_identical": 32,
+    "files_differing": 1,
+    "first_differing": "cm1out_diag_000009_s.dat"
+   },
+   "t16 against t16_r2": {
+    "files_identical": 5,
+    "files_differing": 28,
+    "first_differing": "cm1out_diag_000002_s.dat"
+   },
+   "t04 against t16_r2": {
+    "files_identical": 5,
+    "files_differing": 28,
+    "first_differing": "cm1out_diag_000002_s.dat"
+   },
+   "t16 against t16_cores": {
+    "files_identical": 7,
+    "files_differing": 26,
+    "first_differing": "cm1out_diag_000003_s.dat"
+   },
+   "t16_r2 against t16_cores": {
+    "files_identical": 5,
+    "files_differing": 28,
+    "first_differing": "cm1out_diag_000002_s.dat"
+   },
+   "t04 against t16_cores": {
+    "files_identical": 33,
+    "files_differing": 0,
+    "first_differing": null
+   }
+  },
+  "the_8_thread_repeat": "t08 and t08_r2 agree in every restart, field and statistics file and in 17 of the 18 files of domain means; the last record's scalar-level means differ in 2 of 23,079 words, the domain-mean clear-sky longwave tendency (lwtenc) at the top two levels, by 3 and 6 units in the last place",
+  "hours_a_box_of_118_model_days": {
+   "t04": 1.5,
+   "t08": 0.98,
+   "t16": 1.33,
+   "t08_r2": 0.97,
+   "t16_r2": 1.3,
+   "t16_cores": 1.24
+  }
+ },
+ "references": {
+  "gcm_laptop": "the column's forcing run, segment A, on the laptop (gfortran 13.3.0, Open MPI 4.1.6): 2,860 steps in 103.84 s of wall time on 2 processes, 51.92 s a lunar day of 1,430 steps",
+  "gcm_model_year": "N_DAYS_PER_YEAR = 12: a model year is 12 lunar days, 17,160 steps",
+  "cm1_laptop": "jobs.estimate_for: Terluna's sea box, 59 model days of 32 x 32 x 111 columns in 2.0 h on 4 threads, 122.0 s a model day; a coupling box of 4 solar days is 118.0 model days and 4.0 four-thread hours by that estimate"
+ },
+ "recommended": {
+  "cm1": "8 threads for a box alone and 4 threads a box for boxes side by side; 16 threads take longer than 8 and, unbound, part from run to run (defect log, A6)",
+  "gcm": "16 processes for a single run; one process count for all the runs of a comparison, 4 each for runs side by side",
+  "basis": "single runs alone on the machine; runs side by side were left unmeasured"
+ },
+ "limits": [
+  "Each timing is one run, alone on the machine; two repeats came within 1% (p04_r2, t08_r2) and one within 3% (t16_r2). Runs side by side were left unmeasured.",
+  "The CM1 timing is the box's first model day from its cold start; later days, with convection developed, may cost more in the microphysics and the radiation.",
+  "The GCM timing has the default output (means every 143 steps) and no post-processing or yearly restart cycle; the lab has no GCM runner yet, so the launch is the tests' and the forcing run's.",
+  "The GCM build holds the lab's series of 22 patches at the checkout's commit, with patch 22's switch off.",
+  "t16_cores set OMP_PLACES=cores and OMP_PROC_BIND=close, which the lab's runner leaves unset."
+ ]
+}

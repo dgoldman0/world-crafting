@@ -222,9 +222,12 @@ NPU. So the section 1 question of whether Strix Halo's NPU is supported under Li
 driver binds, while Ryzen AI Software on this newer system is still to be tried before step 4's measurement.
 
 The machine compiles with gfortran 15.2.0, Open MPI 5.0.10 and netCDF-Fortran 4.6.2. On the set-up day it held no
-checkout, store, environment or build of the lab (`PLAN.md`, "The machines", with its working budget). Once the
-lab stands on it, the heavy runs go there: the coupling test's five CM1 boxes, 20 four-thread hours by the laptop's
-timings, the GCM's twin runs and reruns, and the array's coupled evaluations.
+checkout, store, environment or build of the lab (`PLAN.md`, "The machines", with its working budget). Once the lab
+stands on it, the heavy runs go there: the coupling test's five CM1 boxes, 20 four-thread hours by the laptop's
+timings, the GCM's twin runs and reruns, and the array's coupled evaluations. The lab stands there since 30 November
+2026, and that day's profiling round timed the GCM and a CM1 box on it (`lab/README.md`, "A compute machine";
+[validation/compute_machine_profile.json](../validation/compute_machine_profile.json)): a box takes about an hour on
+8 threads and a model year of the GCM 1.2 minutes on 16 processes.
 
 ## Sources
 

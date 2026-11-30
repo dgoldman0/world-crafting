@@ -187,11 +187,15 @@ revises this section with the ports.
     day took about 5 more four-thread minutes: two days of the sea box forced by the turned design climate on three
     threads, 2.7 and 2.3 minutes, the second after a stop by SIGTERM at 100 s, and the suite's tiny boxes.
   - The coupling test's five boxes, four lunar days each, take about 4.0 four-thread hours each by Terluna's sea box
-    (59 days in 2.0 hours), 20 together. Since 29 November 2026 each writes its fields in three dimensions once a day
-    and keeps its newest two restart sets (`keep_restarts`, which the job wrapper takes from the case where the
+    (59 days in 2.0 hours), 20 together. Since 29 November 2026 each writes its fields in three dimensions once a
+    day and keeps its newest two restart sets (`keep_restarts`, which the job wrapper takes from the case where the
     command line states none), 2.6 GB a box and 13 GB together by `python -m worldlab plan open-moon-couplings`,
     where fields every three hours and every restart kept came to about 24 GB a box; the domain means the test reads
-    stay every 3 hours.
+    stay every 3 hours. On the compute machine the box's first model day took 45.8 s on 4 threads and 29.9 s on 8
+    (30 November 2026, `lab/validation/compute_machine_profile.json`), which scales to about 1.5 hours a box on 4
+    threads and 1.0 on 8: 4.9 hours for the five one after another on 8 threads, or about 2.5 hours with four side
+    by side on 4 threads each and the fifth after them, if runs side by side keep the speed of a run alone, which is
+    still to be timed. The day timed is the first from a cold start, ahead of developed convection.
 - **Stage 5** runs the reference tools and so waits for a quiet machine.
   - The ledger takes about 40 minutes of solving on 6 threads, and the ledger step itself about 9 minutes.
     Its optics caches take 0.1–0.4 GB each (`notes/reference_radiation.md`, section 3).

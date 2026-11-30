@@ -220,10 +220,12 @@ themselves wait for the author's word.
 
 The coupling test itself stands ready as the study `open-moon-couplings` (`lab/studies/`): five sea boxes forced by
 Terluna's present design climate, the imposed ascent, the DGW against the GCM's column, against the imposed box's
-own mean and at the planet's scale, and the weak temperature gradient, at about 4.0 four-thread hours each. By the
-decision of 29 November 2026 the boxes write their three-dimensional fields once a day and keep their newest two
-restarts, 2.6 GB a box by the lab's estimate (`python -m worldlab plan open-moon-couplings`), and the domain means
-the test reads stay every 3 hours. Their runs wait for the author's word.
+own mean and at the planet's scale, and the weak temperature gradient, at about 4.0 four-thread hours each on the
+laptop and about 1.5 hours on 4 threads, or 1.0 on 8, on the compute machine by its first model day's timing
+(`lab/validation/compute_machine_profile.json`). By the decision of 29 November 2026 the boxes write their
+three-dimensional fields once a day and keep their newest two restarts, 2.6 GB a box by the lab's estimate
+(`python -m worldlab plan open-moon-couplings`), and the domain means the test reads stay every 3 hours. Their runs
+wait for the author's word.
 
 ## First steps, at the author's word [prop]
 

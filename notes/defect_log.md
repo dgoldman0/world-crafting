@@ -56,7 +56,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | A3 | ExoPlaSim | 360-day year of 17,280 steps is not a whole number of 1,430-step model days | 09-29, be50d8b | `whole_lunar_days` (1), 74fed6c | Output means slipped 120 steps a year against the Sun | Fixed | R |
 | A4 | PlaSim | Lowest model level reads up to ~20 K too cold in 0.8% of 3-day windows | 09-25, 86bfb63 | None; screen in analyses | Lowest-level analyses only; surface fields unaffected | Open | R |
 | A5 | SWAN 41.51 | `KTETA` read uninitialised when depth breaking is off | 10-02, 8785f7e | Always `BREAKING CONSTANT 1.0 0.73` | Repeated Earth runs differed by ~2.5% in Hs; outputs excluded | Avoided, not patched | R |
-| A6 | CM1 r22.0 | Threaded runs part from one another; cause uncertain, most likely CM1's own threaded loops | 10-04, b85eb5c | None; one thread repeats | Paired multithread runs are separate realizations | Open | R |
+| A6 | CM1 r22.0 | Threaded runs part from one another; cause uncertain, most likely CM1's own threaded loops. The lab's build parts too: on the compute machine, runs on 16 unbound threads, and one clear-sky diagnostic on 8 | 10-04, b85eb5c; the lab's build 11-30 | None; one thread repeats, and in the lab's sea box 4 threads, 8 and 16 bound to cores gave one state | Paired multithread runs are separate realizations | Open | R |
 | A7 | WRF-ELEC | No conduction by default; ion charge persists for weeks in month-long runs | 10-05, e09aa30 | `leakage` (lunar 1), 4499e35 | ~20 kV/m at the ground over the whole box; lightning unchanged | Fixed for lunar runs | R |
 | A8 | WRF-ELEC `lightmsz` | Channel reach marked only above threshold `scth` | 10-05, a5205d2 | Flash log takes reach from charge handed to ions | 13 flashes logged no reach | Fixed (logging) | R |
 | A9 | CM1 r22.0 | Simple boundary layer (`ipbl = 2`) hands the solver its tendencies multiplied by the air's density | 10-21, Terluna `domain/climate` 13e7123 | `ipbl2_per_mass` (0): the lab's series, patch 01, from Terluna's build `moon_omp_rain_law_pbl` | Boundary layer took 1.32–1.35× the surface's evaporation and 1.46–1.51× its sensible heat; 51 of Terluna's 59 CM1 runs, every reported ring and box among them | Fixed in the lab's series, before any lab run; fixed in Terluna's new builds | R |
@@ -263,8 +263,20 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   parting, three runs agree by chance about one time in eight (`README:96-110`).
 - **Effect.** Paired runs that differ in one setting compare as realizations. For example, the uncapped rerun
   flashed first at day 10.842 against 10.919 (`README:1960-1963`).
+- **In the lab's build.** The profiling round of 30 November 2026 on the compute machine
+  (`lab/validation/compute_machine_profile.json`; gfortran 15.2.0, `-O3 -march=native` with OpenMP) ran the first
+  model day of the coupling study's box `sea_imposed`, 32 × 32 columns on 111 levels under Morrison's scheme and
+  RRTMG, six times from one case. The runs on 4 threads, on 8 and on 16 with each thread bound to a core
+  (`OMP_PLACES=cores`, `OMP_PROC_BIND=close`) wrote the same bytes in all 33 files. Two runs on 16 unbound threads
+  parted from those and from each other, one within the first 3 model hours and one between 3 and 6, and by the
+  day's end the vertical wind of their restarts differed by about 2% in the median. A second run on 8 threads kept
+  every byte of the state and differed in one record of the domain means, the clear-sky longwave tendency (`lwtenc`)
+  at the top two of the 111 levels, by 3 and 6 units in the last place. Terluna's parting, seen on the laptop under
+  gfortran 13.3.0, so recurs in the lab's build under another compiler, processor and thread count, and the 8-thread
+  case places one source in or beside the radiation's clear-sky output.
 - **Remains.** Not located. Single-thread checks and the supercell restart check (on 4 and 2 threads, which did
-  repeat) stand.
+  repeat) stand. The candidates are a variable that the threads share where each needs its own and a sum whose
+  order follows the threads' timing; stock CM1 has yet to run with these options.
 
 ### A7. WRF-ELEC: no conduction by default (R)
 
