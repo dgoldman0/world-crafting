@@ -212,11 +212,19 @@ below are proposals [prop].
 
 ## 6. The machine for heavy runs
 
-A machine for heavy runs is expected about 1 December 2026, and the handoff describes it [read]: a Ryzen AI Max+ 395
-(Strix Halo) with an XDNA 2 NPU, a Radeon 8060S and 128 GB of shared memory, to run Ubuntu Server with the laptop
-coordinating. Its processor, NPU, firmware, system and disk are recorded at set-up before any run is planned on it.
-The lab's heavy runs go there: the coupling test's five CM1 boxes, 20–25 four-thread hours by the laptop's timings,
-the GCM's reruns, and the array's coupled evaluations.
+The machine was set up on 30 November 2026, and it is the one the handoff describes [read: the machine, that day]:
+a Ryzen AI Max+ 395 (Strix Halo) of 16 cores and 32 threads with AVX-512, 122 GiB of memory visible of the 128 GB
+it shares with its Radeon 8060S, 1.3 TB of disk free, and an XDNA 2 NPU bound to the kernel's `amdxdna` driver. It
+runs Ubuntu Server 26.04.1 on kernel 7.0, where AMD's Linux page and the handoff name Ubuntu 24.04, and its Python
+is 3.13, where Ryzen AI Software asks for 3.12. By the set-up's record the NPU has 8 columns on firmware 1.1.2.65,
+a vendor-independent runtime's validation passes on it, Ryzen AI Software is absent, and no model has run on the
+NPU. So the section 1 question of whether Strix Halo's NPU is supported under Linux has its first answer, the
+driver binds, while Ryzen AI Software on this newer system is still to be tried before step 4's measurement.
+
+The machine compiles with gfortran 15.2.0, Open MPI 5.0.10 and netCDF-Fortran 4.6.2. On the set-up day it held no
+checkout, store, environment or build of the lab (`PLAN.md`, "The machines", with its working budget). Once the
+lab stands on it, the heavy runs go there: the coupling test's five CM1 boxes, 20 four-thread hours by the laptop's
+timings, the GCM's twin runs and reruns, and the array's coupled evaluations.
 
 ## Sources
 
