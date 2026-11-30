@@ -195,6 +195,17 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   and was left unread. The mark being met, the GCM run with the scheme beside a baseline follows on the compute
   machine. Open with the author: how the day's overshoot weighs against the night's mark, and the registry's
   proposed threshold of 10% in gravity.
+- How the nonlocal scheme's overshoot by day weighs against its mark by night is decided once its GCM run beside a
+  baseline has reported (30 November 2026).
+- ROCKE-3D gets a first trial within the lab, as a third model beside ExoPlaSim and CM1, at version 2.0: its build
+  on the compute machine with the toolchain installed there and, where it builds, a short Earth run for a measured
+  speed. Any install on that machine is decided after the build's outcome, and whether the project takes the model
+  up stays open (30 November 2026). The assessment behind the trial, written from the documentation alone, stands on
+  the research drive (`agents/rocke3d_assessment/assessment.md`): about 1 to 1.5 hours of wall time for a model year
+  on 16 cores by inference from published Earth timings, 11 to 24 working days to a one-year lunar benchmark, and
+  three stop-points, the build with an Earth control, an offline check of the radiation at 1.2 bar and the lunar
+  benchmark. By its reading the model suits the night's boundary layer over the sea and the rain's timing, gives
+  weak evidence on the global mean temperature, and shares PlaSim's shallow-atmosphere limit.
 - The orbital shield array's search system lives in world-crafting, as a line of the lab's work, with Terluna's array
   as its first case; Terluna's study records stay in Terluna (29 November 2026). `lab/design/array.md` holds the
   review behind the decision: a handoff proposing an NPU-assisted search of the array's designs, checked against
