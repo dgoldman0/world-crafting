@@ -219,7 +219,9 @@ revises this section with the ports.
     Python postprocessor with its transform compiled beside the runs; a reader of the GCM's raw output belongs to the
     runner's work. Their follow-up of the same day, two runs that separate the fix's parts, four that sweep the
     damping times and two extensions of twenty model years (`lab/validation/twin_runs_a15_followup.json`), ran four to
-    six side by side at 37 to 51 minutes for ten model years, and left 28.8 GB more of raw output.
+    six side by side at 37 to 51 minutes for ten model years, and left 28.8 GB more of raw output. A candidate setting
+    and an Earth control for the spectra followed (`lab/validation/twin_runs_a15_candidate.json`): ten model years
+    in 48 and 30 minutes beside four CM1 boxes, and 7.8 GB more.
 - **Stage 5** runs the reference tools and so waits for a quiet machine.
   - The ledger takes about 40 minutes of solving on 6 threads, and the ledger step itself about 9 minutes.
     Its optics caches take 0.1–0.4 GB each (`notes/reference_radiation.md`, section 3).

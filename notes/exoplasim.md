@@ -635,13 +635,15 @@ Terluna's turned design run none. The tests ran under gfortran 13.3.0 alone.
 **The column of PlaSim's physics** takes no counterpart: it computes the physics alone, and the damping reaches it
 inside the dynamics' tendencies of patch 21's forcing, whichever conversion the GCM ran with.
 
-**Room for improvement.** The twin runs of 30 November 2026 and their follow-up sized the fix, separated its parts,
-carried it to year 30 and swept the times (`lab/validation/twin_runs_a14_a15.json`, `twin_runs_a15_followup.json`):
-three quarters of the fix's cooling comes through the top levels' friction, the climate follows the damping through the
-whole range between PlaSim's conversion and the stated times, and the spectra bound the diffusion alone, at about 7 to
-14 times the stated times. What remains: choose the friction's levels and times for a level set whose second level lies
-in the jet, where PlaSim's preset meant the top of a ten-level model; run the diffusion at the spectra's middle with the
-friction held weak, beside an Earth control's spectra; and then decide the default with its stated times (B36).
+**Room for improvement.** The twin runs of 30 November 2026, their follow-up and a candidate run beside an Earth control
+sized the fix, separated its parts, carried it to year 30, swept the times and read the spectra
+(`lab/validation/twin_runs_a14_a15.json`, `twin_runs_a15_followup.json`, `twin_runs_a15_candidate.json`): three quarters
+of the fix's cooling comes through the top levels' friction, the climate follows the damping through the whole range
+between PlaSim's conversion and the stated times, and the Earth control's spectra place the diffusion at its stated
+times, acting as stated. What remains: choose the friction's levels and times for a level set whose second level lies in
+the jet, where PlaSim's preset meant the top of a ten-level model, or leave it out; firm the Earth control's reading
+with a settled control and a second resolution; decide the default (B36); and lock the design climate again under the
+damping chosen.
 
 ### The nonlocal boundary layer (patch 24, `NPBL`)
 
@@ -798,8 +800,9 @@ gives the copy's tendencies and precipitation to 10⁻¹⁰ ("Rain from its drop
    control's test.
 15. Take the column of PlaSim's physics through a replay of a settled warm climate, with short replays or a free
    troposphere held to the GCM's, before it tests the boundary layer's mixing; and, the twin runs of 30 November 2026
-   and their follow-up having sized and separated patch 22's step and patch 23's damping, choose the top friction's
-   levels and times and test the diffusion's times at 7 to 14 times the stated beside an Earth control's spectra.
+   and their follow-up having sized and separated patch 22's step and patch 23's damping, and an Earth control having
+   placed the diffusion at its stated times, choose the top friction's levels and times, firm that reading with a
+   settled Earth control, and lock the design climate again under the damping chosen.
 16. Decide the place of patch 24's nonlocal boundary layer in the Open Moon's runs: in its GCM run of 30 November
    2026 it met the night's mark and left the global climate as it was, with a boundary layer deeper than CM1's by
    day and by night and half of a land site's afternoon rain; a rule for the day's depth, more levels below 3 km
