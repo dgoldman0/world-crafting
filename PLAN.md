@@ -442,11 +442,20 @@ are restored by hash. The port logged two faults, C27 and C28, unfixed. Each lat
 - **Integration.** A joint integration brings the lab's and the paper's work to main at the author's word. The next
   one follows this version's draft of the paper and the first ports (11 November 2026), and it joins the defect
   log's entries that the two branches added: A10, B35–B39, C21 and C22.
-- **The machine.** Half the machine's cores are the lab's budget (`lab/design/architecture.md`), and Terluna's runs
-  share the laptop, so the long runs go overnight. A machine for heavy runs is expected about 1 December 2026, by the
-  handoff's description a Ryzen AI Max+ 395 with an NPU and 128 GB of memory. Its processor, NPU, system and disk are
-  recorded at set-up before any run is planned on it, and the heavy runs then go there: the coupling test's five
-  boxes, 20–25 four-thread hours by the laptop's timings, the GCM's reruns and the array's coupled evaluations.
+- **The machines.** Half the laptop's cores are the lab's budget (`lab/design/architecture.md`), and Terluna's runs
+  share the laptop, so its long runs go overnight. The machine for heavy runs was set up on 30 November 2026 and
+  read that day: a Ryzen AI Max+ 395 of 16 cores and 32 threads with AVX-512, 122 GiB of memory visible of the
+  128 GB it shares with its Radeon 8060S, an XDNA 2 NPU bound to the kernel's `amdxdna` driver, Ubuntu Server
+  26.04.1 on kernel 7.0, and 1.3 TB of disk free. It compiles with gfortran 15.2.0, Open MPI 5.0.10 and
+  netCDF-Fortran 4.6.2, where the laptop compiles with gfortran 13.3.0. Its working budget, a starting point to
+  refine after profiling, gives one run 16 threads at nice 10 and keeps all jobs together under a load of 28, with
+  memory use below about 100 GB and at least 100 GB of disk free; Terluna's work shares it. On that day it held no
+  checkout, store, environment or build of the lab, and no backup, so a file made there may be the only copy. How
+  the repository reaches it and stays in step with the laptop, and where its results are kept, are open with the
+  author. The lab's builds are keyed by their toolchain, so the machine takes builds of its own, and the runs of
+  one comparison share one machine. Once the lab stands on it, the heavy runs go there: the coupling test's five
+  boxes, 20 four-thread hours by the laptop's timings, the GCM's twin runs for A14 and A15 and its other reruns,
+  and the array's coupled evaluations.
 - **The paper's version 2**, on the paper's branch, below.
 
 ## The paper's version 2
