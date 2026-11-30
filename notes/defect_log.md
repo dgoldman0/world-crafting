@@ -65,7 +65,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | A12 | CM1 r22.0 | After a restart the large-scale nudging counts its windows again from the first, one a step, since the restart files keep no count (`lsnudge.F`, `solve1.F`) | 11-17, the lab's port of the damped gravity wave | `nudge_window_by_time` (0): the lab's series, patch 12, moves the count on at each step until the window holds the step's time; `gcm_site` writes it on for every forced case; the lab's job wrapper also writes each segment's windows from its start | Each one-day segment of Terluna's boxes after the first nudged its wind and held air toward earlier windows for as many steps as windows had passed: 35 steps, 47 minutes of model time, at the sea box's thirtieth; under a coupled wind, the damped gravity wave or the weak temperature gradient, the box's own ascent answers those windows too | Fixed in the lab's series; open upstream | L, R |
 | A13 | CM1 r22.0 | The restart files keep none of the radiation's diagnostics, so a restarted run writes the fluxes at the top and the ground, the cloud's forcing and fraction and the Sun's angles unset until its next radiation call | 11-18, the lab's fix of A12 | None | The model's state and every output after the next radiation call agree with the run done whole; the field outputs and domain means a run writes between a restart and that call carry the unset values. Checked on 11-29: no record behind Terluna's radiation readings fell inside the interval, so the paper leaves it out of its count | Open; met by no lunar reading | L |
 | A14 | ExoPlaSim 3.4.2 | Two clocks: the dynamics, and the physics' tendencies they carry, step `sidereal_day/ntspd` seconds (`delt` = 2π/`ntspd` in units of the rotation, `ww` = 2π/`sidereal_day`), while the physics' own clock, the surface, the slab sea and the Sun step `deltsec` = `day_24hr`/`mtspd` (plasim.f90) | 11-18, the lab's column driver | `NDYNSTEP` via `dynamics_step` (`plasim`): the lab's series, patch 22, steps the dynamics by the physics' step, `delt` = `ww` × `deltsec` | 0.27% on Earth's control; on the Moon the air advances 1,651 s a step against the ground's, the sea's and the Sun's 1,800 s, so that it lives a 27.3-day day under a 29.5-day Sun; on a 1.026-day Mars 0.50% more than the ground, where `ntspd` rounds the solar day's steps down. Each part balances its own rates, so the error falls on timing. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 0.53 K cooler over years 6–10 of ten, with 5.7% less column vapour and its rain within the noise | Fixed in the lab's series, opt-in; sized on the Open Moon; its default and the paper's count are the author's; open upstream | L |
-| A15 | ExoPlaSim 3.4.2 | PlaSim turns each damping time τ into a rate of its scaled time with the 24-hour day, `day_24hr/(TWOPI*τ)`, while its scaled time runs on the sidereal day (`ww` = 2π/`sidereal_day`), so a stated τ acts over τ × `sidereal_day`/`day_24hr` of real time: the horizontal diffusion's four times, the Rayleigh friction `tfrc`, the Newtonian cooling `restim` and the top sponge `dampsp` (plasim.f90) | 11-29, the review of every use of the step for patch 22 | `NDAMPTIME` via `damping_times` (`plasim`): the lab's series, patch 23, converts each of the seven times with the sidereal day, `sidereal_day`/(2π τ) | 0.27% short on Earth's control and 2.6% long on Mars; 27.3 times long on the Moon, where the diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21 act over about 5.5, 30, 153 and 2.7 days and Terluna's friction of 20 and 100 days over 546 and 2,732. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 7.5 K cooler over years 6–10 and 10.5 K cooler once near level by year 30, with no frozen surface, the flow aloft nearly stopped and the sea site's rain moved into the night; three quarters of the cooling comes through the top levels' friction | Fixed in the lab's series, opt-in; sized on the Open Moon, with its parts, its settling and a sweep of the times; its default, the friction's and the diffusion's stated times and the paper's count are the author's; open upstream | L |
+| A15 | ExoPlaSim 3.4.2 | PlaSim turns each damping time τ into a rate of its scaled time with the 24-hour day, `day_24hr/(TWOPI*τ)`, while its scaled time runs on the sidereal day (`ww` = 2π/`sidereal_day`), so a stated τ acts over τ × `sidereal_day`/`day_24hr` of real time: the horizontal diffusion's four times, the Rayleigh friction `tfrc`, the Newtonian cooling `restim` and the top sponge `dampsp` (plasim.f90) | 11-29, the review of every use of the step for patch 22 | `NDAMPTIME` via `damping_times` (`plasim`): the lab's series, patch 23, converts each of the seven times with the sidereal day, `sidereal_day`/(2π τ) | 0.27% short on Earth's control and 2.6% long on Mars; 27.3 times long on the Moon, where the diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21 act over about 5.5, 30, 153 and 2.7 days and Terluna's friction of 20 and 100 days over 546 and 2,732. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 7.5 K cooler over years 6–10 and 10.5 K cooler once near level by year 30, with no frozen surface, the flow aloft nearly stopped and the sea site's rain moved into the night; three quarters of the cooling comes through the top levels' friction | Fixed in the lab's series, opt-in; sized on the Open Moon, with its parts, its settling and a sweep of the times; the Open Moon's study takes it with the diffusion at its stated times and the friction stated at the lengths it acted over, and the paper's version 2 counts it (30 November 2026); the model's default stays PlaSim's conversion; open upstream | L |
 | B1 | CM1 | `g = 9.81` in dynamics, RRTMG, CAPE and Morrison; Morrison fall speeds and caps at Earth's g | 09-27, 16319e1 | `TERLUNA_G` build constant, which the namelist's `world_g` replaces in the lab's series (patch 06, default the build's value); fall speeds × (g/9.81)^((B+1)/3) | Required for any lunar run | Fixed | R |
 | B2 | WRF-ELEC NSSL | `gr = 9.8` twice; fall-speed laws at Earth's g | 10-02 a21a615; 10-04 6027230 | `TERLUNA_G`, still compiled in beside the lab's patch 06; same scaling | Required | Fixed | R |
 | B3 | WRF-ELEC NSSL | Rain and cloud-ice ventilation tied to Earth fall-speed coefficients | 10-06, 1fa7f41 | Scaled at 11 places; no switch | Lunar rain evaporated 1.3–1.5× too fast | Fixed | R |
@@ -627,7 +627,20 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   rain, an afternoon rain at the sea site and a largest wind at 76% of the advective limit. The friction stays without
   an anchor, and every run that keeps the design climate near the baseline's holds it 27.3 times weaker than its
   statement. Under either setting the lab's GCM levels near 305 K under Terluna's calibrations, so the design climate is
-  to be locked again once the damping and the physics the series still lacks are settled; the choices are the author's.
+  to be locked again once the damping and the physics the series still lacks are settled.
+- **Decided** on 2026-11-30 (`PLAN.md`). The Open Moon's runs take the fix with the diffusion at its stated times and
+  the top friction stated at 546.4 and 2,732 days, so that the friction acts as it did under PlaSim's conversion, on
+  the condition, met in direction by the sources read, that Titan's observations concur. The lab's writer states the
+  friction through `top_friction_days`, and the Open Moon's study holds the setting as `design_corrected`. The
+  model's default stays PlaSim's conversion, the paper's version 2 counts A15, and the friction's want of an anchor
+  on the Moon is stated wherever the rain's timing over the sea is read.
+- **The configuration checked** on 2026-11-30 by one run of thirty model years with this damping and the nonlocal
+  boundary layer of B32, written from the study's `design_corrected` (`lab/validation/open_moon_corrected.json`). It
+  ended with no abort, short of level: 304.4 K over years 26 to 30, still rising 0.31 K across them under a net
+  gain of 0.68 W/m², 0.71 K below the baseline's 305.1 K, with 7.7% less rain. By the twin runs' feedback it heads
+  for about 304.8 K, which puts the sunlight scale for 301 K near 0.91, an estimate. Its largest wind rises to 82%
+  of the advective limit by year 28, and its kinetic spectrum keeps the stated diffusion's cut, beside the Earth
+  control's.
 
 ## (b) Earth constants, units, geometry and fitted forms in upstream code
 
@@ -1261,8 +1274,13 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   day in which the column returned the GCM's physics bit for bit at eight rows, has medians of 2.9 to 3.9 km over
   the tropics' sea, whose surface is unstable throughout, and of 1.6 and 2.6 km by day and 0.4 to 0.5 km by night
   over their land. Neither run reached balance, the damping times are an open question (A15), and one restart
-  with ten years gives the noise four degrees of freedom. Whether the scheme becomes a setting of the Open Moon's
-  runs, with what rule for the day's depth and under which damping, is the author's decision.
+  with ten years gives the noise four degrees of freedom. By the decision of 30 November 2026 (`PLAN.md`) the
+  scheme becomes a setting of the Open Moon's runs beside the corrected damping of A15, which the Open Moon's study
+  states as `design_corrected`; a rule for the day's depth and levels below 3 km stay on its list of tests. In the
+  run of thirty model years that checked that configuration (`lab/validation/open_moon_corrected.json`) the scheme
+  with the corrected damping closes 104% and 73% of the night's gap in the vapour's fall and the excess over years
+  6 to 10 and 44% and 47% over years 26 to 30, where the run is warmer and moister, short of one half in the later
+  period; its mixed layer stands 0.4 to 1.4 km deeper than the baseline's in every quarter.
 - **The wind floor.** `zumin`, 1 m/s, floors the wind of `surflx`'s bulk formulas as well as the wind shear in
   `vdiff`. In the surface transfer, patch 12 of the lab's `models/exoplasim/patches/series` puts Beljaars's gust in
   its place with CM1's least wind of 0.1 m/s when a run sets `NGUST = 1` (default 0, PlaSim's floor), as Terluna's
@@ -1386,8 +1404,8 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
 - **Status.** Open, with the evidence now for the stated times as they stand, acting as stated under patch 23's
   `NDAMPTIME` 1, and against both PlaSim's conversion on the Moon and the factor 0.27. The Earth control read here is a
   cold start whose climate still warms, on ten levels, and the turnover number was defined after its first year had been
-  seen; a settled control and a second resolution would firm the reading. Which run stands as `PLAN.md`'s block 4, step
-  4, and the default are the author's decisions.
+  seen; a settled control and a second resolution would firm the reading. By the decision of 30 November 2026 the Open
+  Moon's runs take the stated times under the fix (A15), which answers `PLAN.md`'s block 4, step 4, for the Open Moon.
 
 ### B37. PlaSim and the CM1 set-up: a slab sea 50 m deep (P; Terluna's column R; open)
 

@@ -196,6 +196,28 @@ def test_a15_warns_where_a_damping_time_acts_far_from_its_stated_length_and_the_
     assert 'A15' not in registry.evaluate(ENTRIES, 'cm1', _context())['checked']
 
 
+def test_the_open_moons_corrected_design_leaves_a15_silent_and_draws_the_nonlocal_layers_warning():
+    """The Open Moon's `design_corrected` (PLAN.md, 30 November 2026) against the registry, beside `design`: with the
+    damping times converted as stated A15 falls silent, the nonlocal layer's constants warn at lunar gravity, which
+    the study's file states with the decision that carries them there, and A14 warns of both runs, patch 22's step
+    being off. Every other warning and every stop is the design's."""
+    from worldlab import derive
+    study, moon, open_moon = LIB.study('open-moon'), LIB.world('moon'), LIB.scenario('moon/open-moon')
+    found = {}
+    for name in ('design', 'design_corrected'):
+        settings = study.gcm[name].settings
+        found[name] = registry.evaluate(ENTRIES, 'exoplasim', dict(
+            q=derive.planet(moon, open_moon, exoplasim=settings), world=moon, scenario=open_moon, settings=settings))
+    warnings = {name: {w['id'] for w in checks['warnings']} for name, checks in found.items()}
+    ours = {'A14', 'A15', 'exoplasim-nonlocal-layer-constants'}
+    assert warnings['design'] & ours == {'A14', 'A15'}
+    assert warnings['design_corrected'] & ours == {'A14', 'exoplasim-nonlocal-layer-constants'}
+    assert warnings['design'] - ours == warnings['design_corrected'] - ours
+    assert [s['id'] for s in found['design']['stops']] == [s['id'] for s in found['design_corrected']['stops']]
+    text = (LAB / 'studies' / 'open-moon.toml').read_text()
+    assert 'exoplasim-nonlocal-layer-constants' in text and 'A14' in text
+
+
 def test_the_nonlocal_layers_constants_warn_off_earths_gravity_where_a_run_takes_the_scheme():
     """The entry of the nonlocal boundary layer's eleven constants warns where a run takes the scheme at a gravity more
     than 10% from Earth's, a proposed threshold: the Open Moon and Mars; the Earth control with the scheme stays

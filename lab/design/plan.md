@@ -171,9 +171,15 @@ each with an identity default equal to the released model:
   beside the twin runs' `base` it left the global climate within the baseline's noise and met the night's mark at
   the sea site, 71% and 63% of the two gaps, without the column's morning drying; its boundary layer stands 1.0 to
   2.1 km deeper than CM1's in every quarter, B_L stays, and the land site's afternoon rain halves
-  (`lab/validation/gcm_nonlocal.json`). Whether it becomes a setting of the Open Moon's runs waits for the
-  author's decision (`models/exoplasim/README.md`, "The forcing of a column and the column of PlaSim's physics"
-  and "The nonlocal boundary layer (patch 24)"; `lab/validation/column_replay.json`).
+  (`lab/validation/gcm_nonlocal.json`). By the decision of 30 November 2026 it becomes a setting of the Open
+  Moon's runs with the corrected damping, patch 23's conversion with the diffusion at its stated times and the top
+  friction stated at 546.4 and 2,732 days, and the Open Moon's study states both on its run `design_corrected`.
+  One run of thirty model years checked the configuration: no abort, 304.4 K over years 26 to 30 and still
+  warming, 0.71 K below the baseline, the night's two gaps at the sea site closed by 104% and 73% over years 6
+  to 10 and by 44% and 47% over years 26 to 30, and a largest wind at 82% of the advective limit
+  (`lab/validation/open_moon_corrected.json`; `models/exoplasim/README.md`, "The forcing of a column and the
+  column of PlaSim's physics", "The nonlocal boundary layer (patch 24)" and patch 23's section;
+  `lab/validation/column_replay.json`).
 
 The disagreement Terluna finds is largest over its open sea, which covers the whole of each stage 12 anchor, so the
 anchors take the settings that the Open Moon's comparison with CM1 supports.
