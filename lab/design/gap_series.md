@@ -360,6 +360,68 @@ levels, and the GCM's side of the gap stays unsettled until that friction and th
 Moon [int; prop]. Beside these stand the readings of Terluna's turned run at the same grid point over years 45 to 49, by
 the same definitions: B_L −8.9 K by night, an excess of 4.6 K, and a night share of the rain of 0.09 [calc].
 
+## 4. The night's gap read indirectly, 30 November 2026
+
+Three studies read the gap over the Near-side Sea at night without a model run, under rules fixed before their
+numbers were read and two dated amendments (research drive, `agents/gap_indirect/`; reduced record
+`lab/validation/gap_indirect.json`): its measures in pressure and in dimensionless form, the column's budgets of
+energy and water, and the outside literature, each claim marked there as read, summarised or inferred. Their
+sources are the forcing run's lunar day, the twin runs' years 6 to 10, the column's variants and Terluna's four
+sea boxes, read in place.
+
+**In pressure the depth dissolves and two measures survive.** Gravity makes a layer of one pressure ratio 6.04
+times as deep as on Earth. After midnight the GCM's mixed depth of 4.3 km is 93 hPa, 7.6% of the surface
+pressure and 0.70 km on Earth, inside the 0.54 to 1.07 km of CM1's four boxes, and the night's share of the rain,
+16 to 36% in the GCM, lies inside the boxes' 8 to 58% [calc]. The vapour's fall between σ 0.994 and 0.889, which
+stand at 0.05 and 1.0 km on Earth, and the lowest level's excess survive: 38% of the low value and 5.5 K in the
+GCM against 1.5 to 26% and −0.7 to 3.0 K in the boxes [calc]. On the BOMEX trade-cumulus profile [lit: Siebesma
+et al. 2003, its table read] the same two measures give 21% and 5.3 K, and a stratocumulus layer mixed to its
+inversion gives a fall near nil, so Earth's marine layers span both models' nights [calc; int].
+
+**The surface drives the models alike, and the mixing's efficiency parts them.** The convective velocity w* is
+0.5 to 0.7 m/s and the turnover h/w* 1.8 to 2.5 h in every source, 18 to 25 minutes on Earth [calc]. Near a third
+of the layer's depth K/(w* h) is 0.017 in PlaSim's diffusion, 0.019 with the lengths stretched, 0.075 in the
+nonlocal scheme and 0.090 in CM1's reference box, where Holtslag and Boville's profile gives about 0.06, so
+PlaSim's diffusion mixes at a quarter of similarity's strength and takes 6.6 turnover times to mix the lowest
+third of its layer where CM1 takes 1.25 [calc; int]. CM1's boxes lose 11 to 22% of their rain flux below cloud in
+the design climates' boxes, over a fall of 20 to 24 minutes that would take under 2 on Earth [calc].
+
+**The night's rain is what radiation, the surface and the circulation leave.** Each column loses 140 to 190 W/m²
+by radiation through the night and gains 4 to 16 W/m² from the surface, and the large-scale term, the residual
+that closes the budget, carries every difference examined [calc]. The forcing run's circulation brings its night
+column 175 W/m²; the reference box receives 109 W/m², cools at 42 W/m² and radiates 24 W/m² less [calc]. The three
+boxes under imposed ascent stand 4 to 7 K below their own nudging target above the boundary layer and cool a
+further 1.4 to 2.4 K each night at σ 0.5 to 0.2, where the DGW box holds its target within 0.2 K, rains
+1.31 mm/day by night against their 0.2 and keeps its vapour uniform [calc]. A box's night therefore follows its
+coupling by more than the GCM differs from the imposed boxes, as the intercomparison of coupled boxes and columns
+found for rain under one forcing [lit: Daleu et al. 2015, abstract read], and the imposed boxes test the GCM's
+night under air that has left the GCM's [int]. In the GCM the top levels' friction at its stated strength cuts
+the night's import of heat by 53 W/m² and condensation rises by 42 W/m², rain from 0.41 to 1.86 mm/day: the rain's
+move into the night under the friction is the column's answer to a weaker transport of heat from the day side
+[calc; int].
+
+**The literature bounds the question.** Huygens measured methane at one mole fraction from Titan's surface to
+6.7 km [lit: Niemann et al. 2010, abstract read], while the mixed layers in its temperature profile are 0.3 to
+2 km, the deepest a tenth of the scale height as on the Open Moon, under a thousandth of Earth's sunlight [lit:
+Charnay and Lebonnois 2012, read; int]. Titan's and Venus's models reach the observed upper winds only with weak
+dissipation, and one group names the damping layers near its model's top as a sink of angular momentum [lit: Lian
+et al. 2025, read; Lebonnois et al. 2012, abstract read], which stands with the weak friction of the runs before
+patch 23 and leaves the friction's value open [int]. Models with parameterised convection put the tropics' rain
+ahead of its observed peak over land and sea, and large-eddy simulation reproduces the sea's night and
+early-morning peak [lit: Mbengue et al. 2014, abstract read]; with the night's share of rain inside the boxes' own
+range, that gives no verdict here [int]. Coarse grids and diffusive numerics over-mix across cloud-topped
+inversions [lit: Stevens et al. 2005, by summary; an LES rerun of its case, read]; CM1's boxes run at 6 km with a
+Louis-type boundary layer and a length stretched to 453 m, so their night layer is partly parameterised and its
+eddies fall at the grid's limit [read: Terluna's case files; int].
+
+**What follows.** On the mixing inside the boundary layer the evidence leans to CM1 and to patch 24, by
+similarity; on the night's depth, rain and uniformity no verdict follows until the coupling is settled, which the
+coupling study's five boxes test with one build and one forcing [int]. Three tests are the cheapest: the budget
+and the box-less-target reading added to those five boxes, at no further machine time; CM1's own Earth cases,
+`testcase = 4` (DYCOMS-II RF01) as shipped and with the boxes' set-up carried to Earth, and `testcase = 3`
+(BOMEX), about 2 to 3 hours on 8 threads; and the reference box's quarter after midnight at a 2 km grid, about
+2 hours [prop].
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
