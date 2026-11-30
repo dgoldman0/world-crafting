@@ -260,6 +260,21 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   the trial stopped at the failed reading. Open with the author: the 12-band files with their excess stated, a
   spectral file made for this air, or first a third reference to settle which of the two is nearer; and the
   judgment calls.
+- The failure was traced the same day, at the author's word to settle first which code is nearer (`lab` d65d8d8,
+  from 4130447; `models/rocke3d/README.md`, `notes/reference_radiation.md`, `lab/validation/rocke3d_radiation.json`).
+  Its first run had compared unlike columns, the reference taking gravity at each layer's height and SOCRATES one
+  gravity, 5.3% apart in air on the lunar column; with the reference's layer masses the outgoing longwave agrees
+  within 0.8 W/m² and the verdict stands, the surface's downward longwave 4.9 to 8.1 W/m² above line-by-line. That
+  difference lies wholly in the window, 780 to 1250 cm⁻¹, and belongs to the water vapour continuum: the reference
+  holds MT_CKD 4.3 and HITRAN's 2020 edition, SOCRATES's files MT_CKD 3.0 and HITRAN 2012, and the continuum before
+  the window's revision gives the line-by-line 2.4 W/m² more at the lunar surface. Collision-induced absorption,
+  absent from SOCRATES's long-wave files, is worth 2.6 W/m² at the lunar top, and one gravity for the column, which
+  ROCKE-3D shares with ExoPlaSim, leaves out 5% of its air, 1.3 W/m² at the top. The reference is the nearer of the
+  two, by its contents and by the literature on the window's revision, so ExoPlaSim's and CM1's calibrations take no
+  correction. Open with the author: a spectral file for ROCKE-3D with the newer continuum, the collision-induced
+  absorption, tables past 1.2 bar and the shield's filtered sunlight, 5 to 10 working days by the assessment, or the
+  12-band files with their surface excess of 5 to 6 W/m² stated; a repeat of the comparison at 301 K; and the
+  2.0 W/m² that remains in the self continuum.
 - The orbital shield array's search system lives in world-crafting, as a line of the lab's work, with Terluna's array
   as its first case; Terluna's study records stay in Terluna (29 November 2026). `lab/design/array.md` holds the
   review behind the decision: a handoff proposing an NPU-assisted search of the array's designs, checked against
