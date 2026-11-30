@@ -238,6 +238,20 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   the earlier ports did, one at a time by a subagent, off by default with identity at the default, and reviewed
   before it joins the lab; a run from Terluna's state with all four on then shows whether the lab's GCM holds
   Terluna's climate, and the relock's passes follow at the author's word.
+- The Open Moon's study states the two decisions on a run of its own, `design_corrected`, whose whole change from
+  `design` is the conversion of the damping times, the top friction's 546.4 and 2,732 days and the nonlocal
+  boundary layer; the lab's writer gained `top_friction_days` for the friction, and the model's defaults, `design`
+  and the cases forced from it keep what they had (`lab` 0d7b3ec, from d4689a2 and 83766a2). One run of thirty model
+  years checked the configuration (`lab/validation/open_moon_corrected.json`): no abort; 304.4 K over years 26 to
+  30, still rising 0.31 K across them under a net gain of 0.68 W/m², 0.71 K below the baseline's 305.1 K with 7.7%
+  less rain. The line the rules had fixed for the feedback gave none, and by the twin runs' feedback of 1.4 to 1.7
+  W/m² per kelvin, taken in an amendment after the readings were seen, the run heads for about 304.8 K, which puts
+  the sunlight scale for 301 K at 0.908 to 0.913 where the design run has 0.938, an estimate. At the turned sea
+  site after midnight the run closes 104% and 73% of the gap to CM1's turned box in the vapour's fall and the lowest
+  level's excess over years 6 to 10, and 44% and 47% over years 26 to 30, short of one half in the later, warmer and
+  moister period. Its largest wind rises to 82% of the advective limit by year 28, and its kinetic spectrum keeps
+  the stated diffusion's cut. Open with the author: a run on to its level before the design climate is locked
+  again; how the night's shares of years 26 to 30 weigh on the scheme's place; and the wind's rise.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
