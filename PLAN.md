@@ -192,11 +192,21 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   sea box in the vapour's fall from 0.3 to 6.3 km and 90% in the lowest level's excess. By day it carries both
   measures past that box's, the morning's lowest level 2.8 g/kg drier than CM1's, and leaves seven of the replay
   check's fourteen day quantities outside their tolerances; the land site's unchanged column broke the replay check
-  and was left unread. The mark being met, the GCM run with the scheme beside a baseline follows on the compute
-  machine. Open with the author: how the day's overshoot weighs against the night's mark, and the registry's
-  proposed threshold of 10% in gravity.
+  and was left unread. The mark being met, the GCM run with the scheme beside a baseline followed on the compute
+  machine the same day (`lab` ee09958, from 076b1bc; `lab/validation/gcm_nonlocal.json`): ten model years with the
+  scheme whole beside the twin runs' `base`, from one restart on one build and four processes, under PlaSim's
+  conversion of the damping times. A first year on the build of 24 patches with the scheme off gave `base`'s year 1
+  byte for byte. Over years 6 to 10 the scheme leaves the global surface temperature, the net radiation at the top
+  and the column vapour within the baseline's noise and raises the cloud cover by 0.016. At the turned sea site it
+  meets the column's mark, closing 71% of the night's gap to Terluna's turned CM1 box in the vapour's fall and 63%
+  in the lowest level's excess, and the column's morning drying stays away. Its boundary layer stands 1.0 to 2.1 km
+  deeper than that box's in every quarter, B_L moves by 0.9 K of 12 K, and the land site's afternoon rain halves.
+  Open with the author: whether the scheme becomes a setting of the Open Moon's runs, with what rule for the day's
+  depth or what levels below 3 km, and under which damping once A15 is settled; and the registry's proposed
+  threshold of 10% in gravity.
 - How the nonlocal scheme's overshoot by day weighs against its mark by night is decided once its GCM run beside a
-  baseline has reported (30 November 2026).
+  baseline has reported (30 November 2026). The run has reported, above: the column's overshoot by day stays away
+  in the coupled run, and the day's cost is the layer's depth and a land site's afternoon rain.
 - ROCKE-3D gets a first trial within the lab, as a third model beside ExoPlaSim and CM1, at version 2.0: its build
   on the compute machine with the toolchain installed there and, where it builds, a short Earth run for a measured
   speed. Any install on that machine is decided after the build's outcome, and whether the project takes the model
@@ -215,7 +225,13 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   takes a planet preset as a patch, and SOCRATES is to be had without an account. Open with the author: whether the
   project takes the model up; SOCRATES, its 1.6 GB of spectral files and the radiation check as the next step; the
   lunar preset as a patch on 2.0 or the 1.0 line with GISS's published lunar set-up; and a timing on 16 processes
-  with the machine idle.
+  with the machine idle. That timing followed: the Earth month took 85 s on 16 processes with each on a core of its
+  own, 16.7 minutes and 4.5 core-hours a model year, and with the dynamics' measured share of 15% the lunar estimate
+  stands at 0.7 to 1.2 hours a model year on 16 processes, SOCRATES's own cost still unmeasured. The model's next
+  steps, at the author's word of the same day, stay on version 2.0: the radiation check with SOCRATES against the
+  project's reference columns, and an inventory of every point a lunar run must adapt, each marked as a fact about
+  the world, a numerical choice or a tuning choice, with GISS's own practice beside it, so that the judgment calls
+  come to the author before any lunar run.
 - The orbital shield array's search system lives in world-crafting, as a line of the lab's work, with Terluna's array
   as its first case; Terluna's study records stay in Terluna (29 November 2026). `lab/design/array.md` holds the
   review behind the decision: a handoff proposing an NPU-assisted search of the array's designs, checked against
