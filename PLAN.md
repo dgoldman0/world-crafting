@@ -243,6 +243,23 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   project's reference columns, and an inventory of every point a lunar run must adapt, each marked as a fact about
   the world, a numerical choice or a tuning choice, with GISS's own practice beside it, so that the judgment calls
   come to the author before any lunar run.
+- Both reported the same day (`lab` db8c9b7, from a7bb93b; `models/rocke3d/README.md`,
+  `lab/validation/rocke3d_radiation.json`; the inventory on the research drive, `agents/rocke3d_trial/adaptations.md`).
+  SOCRATES builds with the installed compilers, and ROCKE-3D with it. The radiation check against the project's
+  line-by-line columns, under the tolerances the project holds its other models to, fails on one reading: on the
+  lunar columns the surface's downward longwave stands 6.6 to 7.9 W/m² above line-by-line with the default spectral
+  files and 4.7 to 5.8 with the 12-band files, against 3.3, while the outgoing longwave, the layers' cooling and the
+  solar shares agree and Earth's control passes. The tables' edge at 1 bar plays no visible part; SOCRATES's own
+  high-resolution files differ from the reference by 3.8 to 5.7 W/m² there, and the reference has no other
+  independent check on the lunar column, so which is nearer is open and bears on ExoPlaSim's and CM1's calibration
+  too. The inventory names eight judgment calls in a lunar run, the first three to be settled before any: the cloud
+  parameters GISS retunes to balance each configuration, the sunlight's scale, and the top friction and filter, the
+  kind of setting that moved ExoPlaSim 7.5 K; then the layers, whose lowest holds about 1.1 km under lunar gravity,
+  small seas as ocean or lakes, the land's albedo and soil, the cloud droplet number and the Earth constants of the
+  convection and boundary layer. The shield's filtered sunlight needs a stellar spectrum of its own. By its rules
+  the trial stopped at the failed reading. Open with the author: the 12-band files with their excess stated, a
+  spectral file made for this air, or first a third reference to settle which of the two is nearer; and the
+  judgment calls.
 - The orbital shield array's search system lives in world-crafting, as a line of the lab's work, with Terluna's array
   as its first case; Terluna's study records stay in Terluna (29 November 2026). `lab/design/array.md` holds the
   review behind the decision: a handoff proposing an NPU-assisted search of the array's designs, checked against
