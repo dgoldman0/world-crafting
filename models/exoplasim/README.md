@@ -1,15 +1,16 @@
 # ExoPlaSim 3.4.2 for a breathable Moon
 
-Twenty-four patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output, time-stepping,
-damping and boundary-layer code inside ExoPlaSim 3.4.2, the settings that carry the Moon's orbit and calendar, the
-level set generated for a world,
+Twenty-five patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output, time-stepping,
+damping, boundary-layer and orbit code inside ExoPlaSim 3.4.2, the settings that carry the Moon's orbit and
+calendar, the level set generated for a world,
 which takes no patch, the design case's namelists and input tables, and a column of PlaSim's own physics that the
 twenty-first patch's forcing drives. The first
 ten patches are Terluna's and the eleventh the world-crafting lab's; the lab wrote the twelfth to the twentieth
-from Terluna's later code, the twenty-first to the twenty-third are its own, and the twenty-fourth is Terluna's
-nonlocal boundary layer with the lab's switches of its parts. Each patch adds a namelist switch,
+from Terluna's later code, the twenty-first to the twenty-third are its own, the twenty-fourth is Terluna's
+nonlocal boundary layer with the lab's switches of its parts, and the twenty-fifth Terluna's regressing equinox with
+the lab's carrying of its count. Each patch adds a namelist switch,
 patch 14 a third value of PlaSim's own `NEVAPPREC` and patch 18 a second value of its own `NPRC`, whose defaults
-reproduce ExoPlaSim as released, and each of patches 11 to 24 at its default reproduces the build of the patches
+reproduce ExoPlaSim as released, and each of patches 11 to 25 at its default reproduces the build of the patches
 before it. Correctness, limits and room for improvement are in
 [../../notes/exoplasim.md](../../notes/exoplasim.md).
 
@@ -38,8 +39,8 @@ rm -f plasim/run/most_plasim_*.x      # ExoPlaSim recompiles PlaSim at the next 
 Terluna applied patches 01–06 to its shared installation and 07–10 to a separate copy that every run
 imports first since 2026-10-14, so earlier runs kept their source. Applied in order to a pristine
 3.4.2, patches 01–10 give `radmod.f90` sha256 `a49791572fa8f5b2…` and `rainmod.f90` `44c0668de3e8f7db…`,
-the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 24 follow them, and the
-whole series gives `radmod.f90` `3a90be4f7e3a4132…`, as patch 16 leaves it, `rainmod.f90` `f8462e2938c40275…`, as
+the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 25 follow them, and the
+whole series gives `radmod.f90` `93da3224c6e4c85f…`, as patch 25 leaves it, `rainmod.f90` `f8462e2938c40275…`, as
 patch 20 leaves it, `fluxmod.f90` `7d0ec24094372bc6…`, as patch 24 leaves it, `outmod.f90` `fb3881f805444df4…`, as
 patch 21 leaves it, and `plasimmod.f90` `6980a0b00037b2f8…` and `plasim.f90` `33d12dc91567acdb…`, as patch 23
 leaves them (`expected-series.sha256`). `models/check_patches.sh` reproduces these digests under the locale the
@@ -74,6 +75,7 @@ a build of its own (`lab/worldlab/builds.py`).
 | 22 | `dynamics-step-from-physics` | `NDYNSTEP` (plasim) | 0 (PlaSim's step) | 1: steps the dynamics, and the physics' tendencies they carry, by the physics' step, `delt` = `ww` × `deltsec`, in place of 2π/`ntspd` of the rotation, with which the air advances `sidereal_day/ntspd` seconds in each step of the physics, the ground, the slab sea and the Sun | Repair of a defect (defect log A14); the lab's own |
 | 23 | `damping-times-by-sidereal-day` | `NDAMPTIME` (plasim) | 0 (PlaSim's conversion) | 1: turns each time of the horizontal diffusion, the Rayleigh friction, the Newtonian cooling and the top sponge into its rate of the scaled time with the sidereal day, `sidereal_day`/(2π τ), in place of `day_24hr`/(2π τ), under which a stated time acts over that time times `sidereal_day`/`day_24hr`; prints the days over which each rate acts | Repair of a defect (defect log A15); the lab's own |
 | 24 | `nonlocal-boundary-layer` | `NPBL`; `NPBLCG`, `NPBLENT`; `PBL_A`, `PBL_BETAH`, `PBL_BETAS`, `PBL_RICRS`, `PBL_ENT`, `PBL_ENTU` (fluxmod) | 0; 1, 1; 7.2, 15, 5, 0.3, 0.15, 5 | 1: runs beneath `vdiff`'s local diffusion Holtslag and Boville's nonlocal boundary layer, as CAM3 describes it, with Hong, Noh and Dudhia's explicit entrainment: a depth from the bulk Richardson number, the profile's diffusivity inside it where it exceeds the local one, a countergradient flux (`NPBLCG`) and an entrainment flux at the depth (`NPBLENT`), the two fluxes explicit ahead of the implicit solve; leaves each column's depth and scales in a common block for the column's driver | Capability: a second boundary layer, whose eleven constants are Earth's (defect log B32; registry `exoplasim-nonlocal-layer-constants`); written by the lab from Terluna's code |
+| 25 | `equinox-regression` | `PRECYEARS`, `PRECSTEP0` (radmod) | 0 (the held equinox), −1 (the count from the state) | A period other than 0: the equinox regresses once around the orbit in `PRECYEARS` orbital years, the Sun's mean longitude at the equinox and the perihelion's longitude from it both gaining the angle regressed since step `PRECSTEP0`, so that the Sun's distance keeps the orbit's year and its declination gains a turn each period; a period below 0 advances the equinox. The count's step enters each restart of a run whose equinox regresses, and a restarted run left at −1 reads it there | Capability: the orbit of a world whose spin axis precesses within a run's span, the Moon's with its orbit's node in 18.6 years (registry `exoplasim-equinox-held`); written by the lab from Terluna's patch |
 
 ## The surface gust and the similarity over water (patches 12 and 13)
 
@@ -1750,6 +1752,133 @@ global climate within the baseline's noise. Its cost is a boundary layer deeper 
 afternoon excess past the turned box's, and half of the land site's afternoon rain. Whether it becomes a setting
 of the Open Moon's runs, with what rule for the day's depth or what levels below 3 km, and under which damping,
 is the author's decision; so is the registry's 10% threshold.
+
+## The equinox's regression (patch 25)
+
+PlaSim places the Sun from two constants of a run, the mean longitude at the vernal equinox, `lambm0`, and the
+longitude of perihelion from the equinox plus π, `mvelpp` (`radmod.f90`, `solang`, with `orb_decl` from CCSM, and
+`gen_orb_decl` for the general Keplerian orbit). The equinox therefore keeps one place in the orbit, and the tilt's
+seasons meet the same distance from the star in every year. That suits Earth through a run of decades, its
+equinoxes regressing once in about 26,000 years. The Moon keeps Cassini's state 2: its spin axis precesses with its
+orbit's node, once in 18.6 years, so its equinox regresses a turn in that time, the Sun's tilt seasons follow the
+eclipse year, 346.6 days, and each pole has the summers nearer the Sun for half of every 18.6 years. With a held
+equinox one pole has them throughout, as the south did in Terluna's turned design run until Terluna's patch of
+8 November 2026 (`domain/climate` 39ac7f0c), which this port brings into the series.
+
+**What changes.** With `PRECYEARS` other than 0 in `radmod_nl`, `solang` adds to both constants the angle the
+equinox has regressed by since step `PRECSTEP0`, `precang` = 2π (`nstep` − `PRECSTEP0`)/(`PRECYEARS` ×
+`n_steps_per_year`), a whole turn in `PRECYEARS` of the orbit's years, which PlaSim counts in `n_steps_per_year`
+steps whatever the length of a run's output years. The mean anomaly, `lambm` − `mvelpp`, and with it the Sun's
+distance, keeps the orbit's year, while the Sun's longitude from the equinox, and so its declination, gains a turn
+each period. The general Keplerian orbit takes the angle on its perihelion's longitude. A period below 0 advances
+the equinox. At the default, 0, `solang` hands `orb_decl` and `gen_orb_decl` copies of the orbit's own two
+constants, so the model computes what it did before. The synthetic ozone's seasonal term (`mko3`, `NO3` 1), which
+follows the orbit's year in PlaSim, follows the regressing equinox with the patch, by the same angle. As it reads
+its namelist the root prints the period and the step it counts from to `plasim_diag`.
+
+**The count through restarts and branches.** The angle is counted from a step, so a run that began the count again
+at each start would set its equinox back: by 189° in Terluna's first branch from a regressing run, before Terluna
+handed a branch its parent's first step through the namelist (43b14b38). In the lab's patch the model carries the
+count. `radstop` writes the step as the record `precstep0` into each restart of a run whose equinox regresses, and a
+run with a held equinox writes the restart it wrote before. `radini` resolves the count on the root. A stated
+`PRECSTEP0`, from 0 up, stands. Left at its default, −1, a run from rest counts from its first step, and a restarted
+run reads its restart's record, so that a restart and a branch keep the equinox regressing where the state left it.
+A restarted run whose restart holds no record, the state of a run that held its equinox or of an earlier build,
+stops in PlaSim's own `get_restart_real`, after a line of the patch's that names the remedy: such a run states the
+step it counts from. The restart's own step gives a regression that begins unbroken at the branch, and another
+model's count continues that model's Sun, as 2,934,936 continues Terluna's design run from its year-49 state.
+`python/climate/gcm/precession.py` reads a restart's step and its count.
+
+**The lab's settings.** `switches.equinox` is `held`, the default under the opt-in rule for each port (`PLAN.md`),
+or `regressing`, with which the writer states `PRECYEARS` as the world's `rotation.equinox_regression_days` over
+the orbit's sidereal year: 18.6126 for the Moon's 6,798.38 days. `[equinox_regression]` states `count_from`:
+`state`, which leaves `PRECSTEP0` to the model, or a step. The writer writes `PRECYEARS` where the run's series
+holds the patch, 0.0 for the held equinox, and refuses `regressing` on a series without it and for a world that
+states no period. Registry entry `exoplasim-equinox-held` warns where a world states a regression of under
+100,000 days, a proposed threshold, and the run holds its equinox.
+
+**Where the port departs from Terluna's patch.** The statement of the angle and the two sums it enters are
+Terluna's, and so are the two namelist names, so a run that states Terluna's two values has Terluna's Sun. Four
+things differ:
+
+| | Terluna's patch | The lab's patch 25 |
+|---|---|---|
+| The count | `PRECSTEP0`, 0.0 by default, stated by Terluna's runner for every run; a branch's from its parent's record | −1 by default: the model's own count, written into each restart and read from it; a stated step stands |
+| The period's sign | Acts where `PRECYEARS` is above 0 | Acts where it is other than 0, so that a negative period advances the equinox |
+| The default's arithmetic | The two calls take `mvelpp + precang` and `lambm0 + precang`, the angle 0.0 | The two calls take copies of the two constants, which the angle joins only where the period is other than 0 |
+| The synthetic ozone | Keeps the orbit's year | Its season follows the equinox |
+
+**The Moon's period, and its frame.** The world file states 6,798.38 days, Terluna's value (its
+`geology/interior_sources.json`, `nodal_period`, a standard value), which Terluna's design run took. With the
+sidereal year it gives a tilt's year of 346.633 days, where the eclipse year is 346.620 days. The eclipse year
+comes from the sidereal year with 6,793.48 days and from the tropical year with 6,798.38 days
+(`python/climate/tests/test_equinox_regression.py`), so the stated value is the node's period against the moving
+equinox, and against the stars, the frame of PlaSim's sidereal year and fixed perihelion, the node turns in
+6,793.48 days. The difference is 0.013 days in each tilt's year, 0.26 days across a whole regression, and the port
+keeps Terluna's value so that the lab's Sun is the design run's; which value the Moon's file states is open
+(`notes/exoplasim.md`, "The equinox's regression").
+
+**What the patch leaves.** Fields prescribed by calendar month, a sea's or an ice cover's climatology among them,
+keep the orbit's year; the lab's runs carry a slab sea and prescribe none. With `NFIXORB` 0 PlaSim computes Earth's
+orbit from Berger's series, and the angle joins those constants as it joins a fixed orbit's; the lab's runs fix
+their orbit (defect log A2). The Moon's monthly swing toward and away from the Sun is the Sun's distance, a
+separate option of the scenario (defect log C22).
+
+**Verification.** The tests are code checks; the runs below test the code's path and size one sensitivity, and
+none is a statement about the Moon's climate.
+
+- **The patch applies.** `models/check_patches.sh` applies the series of twenty-five to the pinned archive and finds
+  the recorded digests.
+- **From the sources** (`python/climate/tests/test_equinox_regression.py`). The patch touches `radmod.f90` alone and
+  removes two lines of it, the two calls of the orbit, which it restates with its two locals. The period is 0 and the
+  count −1 by default; a second statement of `radmod_nl` names the two entries and PlaSim's own statement stands; the
+  locals take the orbit's constants and the angle joins them only where the period is other than 0; the count is
+  read from a restart and written into one only inside the test of the period; and the module names no other
+  module, so its build keeps its two prerequisites.
+- **The copy of the orbit** (the same file, after Terluna's tests). It holds the fixed orbit's seasons, keeps the
+  Sun's distance under the regression to 10⁻¹⁴, turns the tilt's seasons once in the tilt's year, hands the summers
+  at perihelion from the south to the north in half a period, and turns the other way for a negative period.
+- **Identity at the default, and the Sun under the regression** (`lab/tests/test_equinox_regression.py`, two
+  processes, Earth's control with a regression of five days, the tests' own). Over 96 steps the folder written for
+  the build of 24 patches gives the same output and restart under the builds of 24 and 25 patches, and so does the
+  folder that states `PRECYEARS` 0; neither restart holds a count. With the equinox regressing the model prints the
+  count from its first step and its restart carries it; its declination, written at every step, follows the copy
+  of the orbit to 2 × 10⁻⁵ degrees while the held equinox's lies more than 10° away by the run's end, and its
+  distance is the held run's to rounding.
+- **The count through a restart** (the same file). A second day run from the first day's restart prints the first
+  run's count, hands it on in its own restart, and continues the copy of the orbit counted from the first run's
+  first step, where a count begun again at the restart would lie more than 10° away. A regressing run from a held
+  run's restart, left to the state, stops with the patch's line and PlaSim's message in its output; stating the
+  restart's own step, it runs, counted from that step.
+- **The writer and the registry** (`lab/tests/test_exoplasim_files.py`, `test_registry.py`). `PRECYEARS` is 0.0 by
+  default and 18.6126 for the Moon with the switch, `PRECSTEP0` appears where a step is stated, a series that stops
+  before the patch writes neither, and the refusals hold; the registry's entry warns for the Moon with a held
+  equinox and falls silent with a regressing one and for a world that states no period.
+- **Under both compilers.** The whole suite ran on the compute machine under gfortran 15.2.0; the run tests of
+  this patch also ran on the repository's machine under gfortran 13.3.0.
+- **A model year at the default on the Moon** (`lab/validation/equinox_regression.json`; research drive,
+  `agents/port7/`, rules fixed before any run). From Terluna's year-49 state on the turned surface, by the twin
+  runs' recipe on 4 processes, a year of 17,160 steps on the build of 25 patches with every later switch at its
+  default gave the raw output, the restart, the ice output and the sea output of the twin runs' `base` year 1, on
+  the build of 23 patches, byte for byte: 128,180,720, 8,445,340, 105,999,360 and 44,166,400 bytes.
+- **The Sun of a regressing run on the Moon** (the same record). With the Moon's 18.6126 years counted from step
+  2,934,936, the first step of Terluna's regressing design run, the model printed that period and count and its
+  fifth year's restart carries the count. Its declination by output, a mean over the 143 steps that end at the step
+  each record's header states, equals the copy of the orbit to 2 × 10⁻¹² degrees in its first and its fifth year,
+  where the held equinox would lie up to 2.95° and 1.54° away.
+- **Sized on one climate** (the same record). Over five model years beside `base`, whose equinox the lab's writer
+  held and so set back at its first step, the run with the regressing equinox stood within the noise: its global
+  surface temperature differed by +0.003, +0.016, +0.053, −0.034 and −0.059 K in years 1 to 5, −0.006 K over years
+  2 to 5 against a year-to-year spread of 0.25 K in `base`, and its rain by −0.018 mm/day, 0.7%, against a spread of
+  0.024 mm/day. Both runs were still adjusting from Terluna's state. The regression therefore carries none of the
+  4 K by which the lab's GCM runs warm under Terluna's calibrations; its effect is on the two poles' seasons, which
+  these global means leave unread.
+
+**Limits.** One restart and five model years, a quarter of a regression; the poles' seasons, the reason for the
+port, are unread here and wait for the run with all four parts of Terluna's physics. The run tests take Earth's
+control with a five-day regression, a setting chosen to move the Sun within two days. A run from a state without a
+count states its step, and a wrong step sets the equinox at another place with no warning from the model. The
+Moon's stated period is the node's against the moving equinox, 0.07% longer than its period against the stars.
 
 ## Level sets (no source change)
 

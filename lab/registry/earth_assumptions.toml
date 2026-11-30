@@ -1,4 +1,4 @@
-# The registry of Earth assumptions: a seed of twenty-eight entries in draft schema 0 (lab/design/architecture.md,
+# The registry of Earth assumptions: a seed of twenty-nine entries in draft schema 0 (lab/design/architecture.md,
 # "The registry of Earth assumptions and the reach report"). Ids are the defect log's (notes/defect_log.md) where
 # it has one; the rest are named by model. Conditions are all-of lists of tests on derived quantities (q),
 # specification fields (field), the run's settings (config: its model's defaults with the study's changes) or a
@@ -96,6 +96,21 @@ state = "open"
 action = "warn"
 note = "the threshold is a proposal: the scheme's forms are similarity laws in which gravity has its place, so the warning marks constants beyond their tested ground and stops no run; the scheme is off by default (exoplasim.switches.boundary_layer = \"plasim\"), under which the entry is silent, and PlaSim's own mixing lengths and wind floor, Earth's too, stay in the local diffusion above the layer (defect log B32); the five constants of the depth also set the gust's depth where a run takes Beljaars's gust (patch 12)"
 evidence = ["notes/defect_log.md B32", "models/exoplasim/README.md, The nonlocal boundary layer (patch 24)", "python/climate/tests/test_pbl_scheme.py", "lab/validation/column_nonlocal.json"]
+
+[[entry]]
+id = "exoplasim-equinox-held"
+model = "exoplasim"
+where = "plasim/src/radmod.f90, solang: orb_decl and gen_orb_decl place the Sun from the mean longitude at the equinox, lambm0, and the perihelion's longitude from the equinox, mvelpp, two constants of a run"
+form = "geometry"
+assumes = "an equinox held at one place in the orbit, as Earth's is through a run of decades, its precession taking about 26,000 years"
+when = [{ field = "rotation.equinox_regression_days", lt = 100000.0 },   # proposed: a regression within 274 years, of which a run of decades sees a tenth of a turn or more; an advancing equinox, stated below 0, among them
+        { config = "exoplasim.switches.equinox", ne = "regressing" }]
+effect = "the tilt's seasons meet the same distance from the star in every year of a run: on the Moon, whose spin axis precesses with its orbit's node once in 18.6 years, a run with a held equinox gives one pole the summers at perihelion throughout, where each pole has them for half of every 18.6 years; with the orbit's eccentricity of 0.0167 the sunlight at the top of the air differs by 6.9% between perihelion and aphelion, a difference the held equinox leaves on one pole's summers; on the Open Moon five model years with the equinox regressing left the global surface temperature and the rain within the noise beside a run that held it (lab/validation/equinox_regression.json), and the poles' seasons are unread"
+state = "repaired"
+repair = { patch = "25-equinox-regression", namelist = ["PRECYEARS", "PRECSTEP0"], default = 0.0, scaling = "the world's rotation.equinox_regression_days over the orbit's sidereal year, positive for a regression", setting = "exoplasim.switches.equinox" }
+action = "warn"
+note = "patch 25 of the lab's series, after Terluna's patch of 8 November 2026, adds to both constants the angle the equinox has regressed by since a step, a whole turn in PRECYEARS orbital years, so that the Sun's distance keeps the orbit's year while its declination gains a turn each period; the count's step enters each restart of a run whose equinox regresses, and a restarted run reads it there. The Moon's stated period, 6,798.38 days, is the node's against the moving equinox, under which the sidereal year gives a tilt's year of 346.633 days where the eclipse year is 346.620 days; against the stars the node turns in 6,793.48 days. A world that states no period is left silent, its equinox held as PlaSim holds it. The synthetic ozone's season follows the regressing equinox; fields prescribed by calendar month keep the orbit's year."
+evidence = ["models/exoplasim/README.md, The equinox's regression (patch 25)", "notes/exoplasim.md, The equinox's regression", "python/climate/tests/test_equinox_regression.py", "lab/tests/test_equinox_regression.py", "lab/validation/equinox_regression.json"]
 
 [[entry]]
 id = "B1"

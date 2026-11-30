@@ -25,8 +25,9 @@ Terluna's runners to pristine upstream sources and recording each group's unifie
 | `models/exoplasim/patches/18-betts-miller-convection.patch`, `19-betts-miller-depth-test.patch`, `20-betts-miller-shallow-cap.patch` (written 2026-11-17, from Terluna `39c5ee04`, branch `domain/climate`) | `climate/gcm/exoplasim_run.py`: `SBM_EDITS` with `SBM_CODE`, `SBM_DEPTH_EDITS`, `SBM_CAP_EDITS`; one line of `climate/gcm/pbl_fortran.py`'s `DIAGNOSTIC_PATCHES` | 8c326baeb689ee06, 66a8edb841195d7e |
 | `models/cm1/patches/lab/10-the-boxs-own-large-scale-vertical-wind-by-the-damped-gravity-wave.patch` (written 2026-11-17, from Terluna `39c5ee04`, unchanged at `29af5c16`, branch `domain/climate`) | `climate/crm/cm1_run.py`: `DGW_PATCHES` (`DGW_DECLARATIONS`, `DGW_BLOCK`, `DGW_INFLOW_SUMS`, `DGW_FLUSH`, `DGW_TABLE`, `DGW_HPBL`) | ba507fc66d1ea4fd |
 | `models/exoplasim/patches/24-nonlocal-boundary-layer.patch` (written 2026-11-30, from Terluna `0800daaf`, the file as `6d0c7077` of `domain/climate` left it) | `climate/gcm/pbl_fortran.py`: `PBL_PATCHES` (`module_edits`, `VDIFF_EDITS`, `PBL_CODE`), without its `DIAGNOSTIC_PATCHES` | 66a8edb841195d7e |
+| `models/exoplasim/patches/25-equinox-regression.patch` (written 2026-11-30, from Terluna `33652197`, branch `domain/climate`, the file as `73501abc` left it) | `climate/gcm/precession.py`: `PATCHES` (`EDITS`) | 59818919ec1adc1a |
 
-The last ten rows differ. Patches 01 and 02 of `models/cm1/patches/lab/` were written by hand on 2026-11-08 from
+The last eleven rows differ. Patches 01 and 02 of `models/cm1/patches/lab/` were written by hand on 2026-11-08 from
 Terluna's edits at `bdda5a07`, with namelist switches added. ExoPlaSim's patches 12 and 13 were written on
 2026-11-11 from Terluna's edit lists at `39c5ee04`, applied to the pinned `fluxmod.f90` without Terluna's
 free-convection and nonlocal boundary-layer patches, which they follow there, and with the air's viscosity derived
@@ -123,6 +124,21 @@ local diffusion and with the scheme, and the patch's Fortran agrees with the cop
 deployed `fluxmod.f90` (research drive, `exoplasim-twilight/exoplasim/plasim/src/`, sha256 `0eadda0bb213cf83…`,
 read on 2026-11-30) but for those departures: the record's length and its two further numbers, the common block
 with its mark, the first depth kept in stable air for the record, and the two switches' tests.
+
+ExoPlaSim's patch 25 was written on 2026-11-30 from Terluna's edit list of its regressing equinox (`precession.py`,
+`EDITS`, of 8 November 2026 at `39ac7f0c`, unchanged since), applied to the pinned `radmod.f90` after patch 16. The
+statement of the angle and the two sums it enters are Terluna's, with its two namelist names; the comments are the
+lab's. The code differs from the list in five ways: `PRECSTEP0` is −1 by default, under which a run from rest counts
+from its first step and a restarted run reads the count from its restart, where Terluna's is 0.0 and its runner
+states the step for every run; `radstop` writes that count into each restart of a run whose equinox regresses;
+the regression acts where `PRECYEARS` is other than 0, so that a negative period advances the equinox, where
+Terluna's acts above 0; `solang` hands the orbit copies of its two constants, which the angle joins only where the
+period is other than 0; and the synthetic ozone's season follows the equinox. `python/climate/gcm/precession.py`
+is the lab's file of the same name: the functions of the orbit and of the angle are Terluna's (`orbit_constants`,
+`orb_decl`, `angle`, `sun`, `restart_step`), `angle` taking a negative period; the period, the tilt's year and the
+reading of a restart's count are the lab's; Terluna's edit list, its runner's hand-over of a branch's first step
+and its check of a run's `czen` stay in Terluna. Its tests of the orbit follow Terluna's
+`climate/tests/test_precession.py` (sha256 `950fac26d7fa8da9…`).
 
 ExoPlaSim's patch 21 and the column of PlaSim's physics (`python/climate/gcm/plasim_column.py`, `plasim_column.f90`,
 `plasim_column_mpi.f90`), written on 2026-11-18, are the lab's own; no code came from Terluna. Terluna's process

@@ -180,8 +180,8 @@ def test_the_templates_come_from_the_pinned_archive_alone(tmp_path):
 def test_the_switches_resolve_to_what_the_build_does():
     assert ex.series(DESIGN)[10:] == ('11-ice-weights.patch', ex.PATCH_12, ex.PATCH_13, ex.PATCH_14, ex.PATCH_15,
                                       ex.PATCH_16, ex.PATCH_17, ex.PATCH_18, ex.PATCH_19, ex.PATCH_20, ex.PATCH_21,
-                                      ex.PATCH_22, ex.PATCH_23, ex.PATCH_24)
-    assert len(ex.series(DESIGN)) == 24
+                                      ex.PATCH_22, ex.PATCH_23, ex.PATCH_24, ex.PATCH_25)
+    assert len(ex.series(DESIGN)) == 25
     first, later = ex.resolve(DESIGN, ex.Calibrations.identity()), ex.resolve(LW_ICE, _given())
     assert (first['twilight'], first['gas_bands'], first['ice_weights']) == ('none', False, 'from-spectrum')
     assert (later['twilight'], later['gas_bands'], later['ice_weights'], later['ice_optics']) == \
@@ -526,7 +526,7 @@ def test_the_boundary_layer_sets_its_entries_where_the_series_holds_patch_24():
         written = ex.namelists(world, scenario, run, top=top, calibrations=calibrations or _given())['fluxmod_namelist']
         return {k: written[k] for k in names if k in written}
 
-    assert ex.series(DEFAULTS)[-1] == ex.PATCH_24 and len(ex.series(DEFAULTS)) == 24
+    assert ex.series(DEFAULTS)[23] == ex.PATCH_24
     assert DEFAULTS['nonlocal_boundary_layer'] == {'countergradient': True, 'entrainment': True}
     assert entries(DESIGN) == {'NPBL': 0}
     on = _with(DESIGN, switches={'boundary_layer': 'nonlocal'})
@@ -545,6 +545,61 @@ def test_the_boundary_layer_sets_its_entries_where_the_series_holds_patch_24():
                            (None, r'\[nonlocal_boundary_layer\] states')):
         with pytest.raises(SpecError, match=message):
             entries({**on, 'nonlocal_boundary_layer': given})
+
+
+def test_the_equinox_sets_its_entries_where_the_series_holds_patch_25():
+    """Patch 25: PRECYEARS in radmod_namelist where the run's series holds the patch, 0, PlaSim's held equinox, by
+    default, in a first run as in any other; with a regressing equinox the world's period in the orbit's years, 18.61
+    for the Moon, and PRECSTEP0 where [equinox_regression] states the step the regression is counted from, which
+    "state" leaves to the model. A series that stops before the patch writes neither, so that its build reads a
+    namelist of the names it knows. A regressing equinox is refused on such a series, for a world that states no
+    period, and with a count that is neither "state" nor a step. The run's record holds the regression."""
+    names = ('PRECYEARS', 'PRECSTEP0')
+
+    def entries(run, calibrations=None, top=LATER, world=MOON, scenario=OPEN_MOON):
+        written = ex.namelists(world, scenario, run, top=top, calibrations=calibrations or _given())['radmod_namelist']
+        return {k: written[k] for k in names if k in written}
+
+    assert ex.series(DEFAULTS)[-1] == ex.PATCH_25 and len(ex.series(DEFAULTS)) == 25
+    assert DEFAULTS['switches']['equinox'] == 'held' and DEFAULTS['equinox_regression'] == {'count_from': 'state'}
+    assert MOON['rotation']['equinox_regression_days'] == 6798.38 and 'equinox_regression_days' not in EARTH['rotation']
+    assert entries(DESIGN) == {'PRECYEARS': 0.0} == entries(DESIGN, ex.Calibrations.identity(), FIRST)
+    on = _with(DESIGN, switches={'equinox': 'regressing'})
+    years = 6798.38 / 365.25636
+    assert entries(on) == {'PRECYEARS': years} == entries(on, ex.Calibrations.identity(), FIRST)
+    assert 18.61 < years < 18.62
+    counted = {**on, 'equinox_regression': {'count_from': 2934936}}
+    assert entries(counted) == {'PRECYEARS': years, 'PRECSTEP0': 2934936.0}
+    assert entries({**on, 'equinox_regression': {'count_from': 0}}) == {'PRECYEARS': years, 'PRECSTEP0': 0.0}
+    assert entries({**DESIGN, 'patches': list(ex.series(DESIGN))[:24]}) == {}
+    assert set(names) <= set(ex.ADDITIONS['radmod_namelist'])
+    regression = ex.equinox_regression(counted, MOON)
+    assert regression == dict(regression_days=6798.38, year_days=365.25636, period_years=years,
+                              tilt_year_days=pytest.approx(346.633, abs=0.0005), count_from_step=2934936)
+    assert ex.equinox_regression(on, MOON)['count_from_step'] is None
+    # An equinox that advances states a negative period, and its tilt's seasons outlast the orbit's year.
+    advancing = {**MOON, 'rotation': {**MOON['rotation'], 'equinox_regression_days': -6798.38}}
+    assert entries(on, world=advancing) == {'PRECYEARS': -years}
+    assert ex.equinox_regression(on, advancing)['tilt_year_days'] > 365.25636
+    with pytest.raises(SpecError, match=f"switches.equinox 'regressing' takes {re.escape(ex.PATCH_25)}, which the "
+                                        "run's series lacks"):
+        entries({**on, 'patches': list(ex.series(DESIGN))[:24]})
+    with pytest.raises(SpecError, match='rotation.equinox_regression_days'):
+        entries(_with(DEFAULTS, switches={'equinox': 'regressing'}), ex.Calibrations.identity(),
+                ex.TopOfAir(1361.0, 1.0, 'scenario'), EARTH, CONTROL)
+    for days in (0.0, True, 'nodal', float('nan')):
+        with pytest.raises(SpecError, match='rotation.equinox_regression_days'):
+            entries(on, world={**MOON, 'rotation': {**MOON['rotation'], 'equinox_regression_days': days}})
+    for given, message in (({'count_from': -1}, 'equinox_regression.count_from'),
+                           ({'count_from': 2934936.0}, 'equinox_regression.count_from'),
+                           ({'count_from': True}, 'equinox_regression.count_from'),
+                           ({'count_from': 'restart'}, 'equinox_regression.count_from'),
+                           ({}, r'\[equinox_regression\] states count_from'),
+                           (None, r'\[equinox_regression\] states count_from')):
+        with pytest.raises(SpecError, match=message):
+            entries({**on, 'equinox_regression': given})
+    with pytest.raises(SpecError, match='switches.equinox is one of'):
+        entries(_with(DESIGN, switches={'equinox': 'precessing'}))
 
 
 def test_the_convection_sets_its_entries_where_the_series_holds_patches_18_to_20():
@@ -1005,7 +1060,7 @@ def test_the_design_runs_namelists_are_terlunas_but_for_five_entries_each_with_i
                         ('radmod_namelist', 'NTWLCLEAR'): '0', ('radmod_namelist', 'NTWLZERO'): '1',
                         ('rainmod_namelist', 'NPRC'): '1', ('plasim_namelist', 'NCOLFORCE'): '0',
                         ('plasim_namelist', 'NCOLDUMP'): '0', ('plasim_namelist', 'NDYNSTEP'): '0',
-                        ('plasim_namelist', 'NDAMPTIME'): '0'}
+                        ('plasim_namelist', 'NDAMPTIME'): '0', ('radmod_namelist', 'PRECYEARS'): '0.0'}
     assert set(found) == {('planet_namelist', k) for k in ('GA', 'PLARAD', 'ECCEN', 'GSOL0')} | \
         {('rainmod_namelist', 'CWSCALE')}
     lab, terluna = ({key: float(pair[i]) for key, pair in found.items()} for i in (0, 1))

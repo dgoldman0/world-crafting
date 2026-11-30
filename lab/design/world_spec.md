@@ -105,6 +105,7 @@ scenario, and the waterworlds' anchors are illustrative worlds under illustrativ
 | `rotation.locked_to`, `rotation.substellar_longitude_deg` | –, ° | `star` for a world that keeps one face to its star, and the east longitude of the point beneath it |
 | `rotation.obliquity_deg` | ° | The equator's tilt to the orbit |
 | `rotation.solar_day_days` | d | Optional, stated with its basis; otherwise 1/(1/P_rot − 1/P_year); none for a world locked to its star |
+| `rotation.equinox_regression_days` | d | Optional: the period in which a precessing spin axis carries the equinox once backward around the orbit, negative for an equinox that advances; for a moon in a Cassini state, its orbit's nodal period. The tilt's seasons then take 1/(1/P_year + 1/P_regression) |
 | `orbit.star`, `semi_major_axis_au`, `sidereal_year_days`, `eccentricity` | –, AU, d, – | The orbit about the star; the year follows Kepler's third law where the star states its GM, which a stated year must match to 10⁻⁴ |
 | `orbit.perihelion_longitude_deg` | ° | The longitude of perihelion from the vernal equinox, which an eccentric orbit states (PlaSim's MVELP) |
 | `orbit.from_host` | – | For a moon, the host planet whose orbit it follows, in place of the four fields above |
@@ -351,6 +352,15 @@ on them (`notes/geography.md`):
   fluxes `[nonlocal_boundary_layer]` states (`countergradient`, `entrainment`; `NPBLCG`, `NPBLENT`) (defect log
   B32). `nonlocal` is refused on a series without the patch, and the registry's
   `exoplasim-nonlocal-layer-constants` warns where a run takes the scheme more than 10% from Earth's gravity.
+  `equinox` becomes `PRECYEARS` in radmod's namelist through patch 25, written where the run's series holds it:
+  `held`, the default, 0, PlaSim's equinox at one place in the orbit, and `regressing`, the world's
+  `rotation.equinox_regression_days` in the orbit's years, 18.61 for the Moon, under which the equinox turns once
+  around the orbit in that period while the star's distance keeps the orbit's year (`notes/exoplasim.md`, "The
+  equinox's regression"). `[equinox_regression]` states `count_from`: `state`, under which a run from rest counts
+  from its first step and a restarted run from the count its restart carries, or a step, written as `PRECSTEP0`.
+  `regressing` is refused on a series without the patch and for a world that states no period, and the registry's
+  `exoplasim-equinox-held` warns where a world states a regression of under 100,000 days and the run holds its
+  equinox.
 - **The levels.** A run's `levels` is the released model's count, 10 by default, or the table of a set generated
   for the world: `scale_height_m`, a number of metres or "scenario" for the scenario's own at its reference
   temperature, `upper`, the count of the released model's highest half levels kept, and `interfaces_m`, the heights

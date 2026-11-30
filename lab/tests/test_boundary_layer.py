@@ -76,16 +76,18 @@ def _entries(folder) -> list:
 @needs_build
 def test_patch_24_at_its_default_runs_byte_for_byte_and_on_changes_the_run(tmp_path):
     """Earth's control over two days on two processes. The folder the adapter writes for the build of patches 01-23,
-    whose fluxmod_namelist names no NPBL, gives the same output and restart under the build of the whole series, and
-    so does the folder that states NPBL 0. With the nonlocal scheme the run ends in another state, and with its
-    entrainment off in a third."""
-    patches = list(ex.series(DEFAULTS))
-    assert patches[-1] == ex.PATCH_24 and len(patches) == 24
-    twenty_three = {**_run(), 'patches': patches[:23]}
-    executables = {23: _executable(twenty_three), 24: _executable(_run())}
-    bare = {**_run(boundary_layer='nonlocal'),
+    whose fluxmod_namelist names no NPBL, gives the same output and restart under the build of the series through
+    patch 24, and so does the folder that states NPBL 0. With the nonlocal scheme the run ends in another state, and
+    with its entrainment off in a third."""
+    patches = list(ex.series(DEFAULTS))[:24]
+    assert patches[-1] == ex.PATCH_24
+    upto = lambda count, **switches: {**_run(**switches), 'patches': patches[:count]}
+    twenty_three = upto(23)
+    executables = {23: _executable(twenty_three), 24: _executable(upto(24))}
+    bare = {**upto(24, boundary_layer='nonlocal'),
             'nonlocal_boundary_layer': {'countergradient': True, 'entrainment': False}}
-    written = {'twenty_three': twenty_three, 'quiet': _run(), 'nonlocal': _run(boundary_layer='nonlocal'), 'bare': bare}
+    written = {'twenty_three': twenty_three, 'quiet': upto(24), 'nonlocal': upto(24, boundary_layer='nonlocal'),
+               'bare': bare}
     for name, run in written.items():
         record = ex.write_run(tmp_path / name, EARTH, CONTROL, run, calibrations=ex.Calibrations.identity(),
                               store=STORE)
