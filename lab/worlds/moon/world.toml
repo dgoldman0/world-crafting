@@ -16,6 +16,14 @@ sidereal_period_days = 27.321661     # moon.sidereal_month_days: one turn agains
 obliquity_deg = 1.5424               # moon.equator_to_ecliptic_deg: the equator's tilt to the ecliptic
 solar_day_days = 29.53059            # moon.synodic_month_days, stated with its basis; the lab checks it against
                                      # 1/(1/P_rot - 1/P_year) = 29.5305882 d and records both
+equinox_regression_days = 6798.38    # the regression period of the lunar orbit's node, 18.61 years, with which the
+                                     # Moon's spin axis precesses in Cassini's state 2: Terluna's
+                                     # geology/interior_sources.json, nodal_period, a standard value, which its
+                                     # design run took. The tilt's seasons then follow a year of 346.633 d, where
+                                     # the eclipse year is 346.620 d: the value is the node's period against the
+                                     # moving equinox, and against the stars, the frame of the sidereal year above,
+                                     # the node turns in 6,793.48 d (notes/exoplasim.md, "The equinox's
+                                     # regression", with the choice between the two)
 
 [orbit]                              # a moon follows its host planet's orbit about the star
 from_host = "earth"                  # lab/worlds/earth/world.toml: 1 AU, 365.25636 d, eccentricity 0.0167, perihelion

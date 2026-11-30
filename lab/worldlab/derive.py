@@ -305,6 +305,16 @@ def damping_time_departure(sidereal_day_s: float) -> float:
     return sidereal_day_s / DAY_S - 1.0
 
 
+def tilt_year_days(equinox_regression_days: float, year_days: float) -> float:
+    """The year of the tilt's seasons, from one passage of the star north through the equator to the next, on a world
+    whose equinox regresses once around the orbit in equinox_regression_days: 1/(1/year + 1/period), shorter than the
+    orbit's year for a regressing equinox and longer for one that advances (a negative period). For the Moon, whose
+    spin axis precesses with its orbit's node, it is the eclipse year: 346.633 days by the stated 6,798.38 days and
+    the sidereal year, where the eclipse year is 346.620 days, which the node's period against the stars, 6,793.48
+    days, returns (notes/exoplasim.md, "The equinox's regression")."""
+    return 1.0 / (1.0 / year_days + 1.0 / equinox_regression_days)
+
+
 def plasim_step_s(timestep_min: float) -> float:
     """The time step PlaSim runs: it rounds the steps of a 24-hour day to an even count and divides the day by
     them (plasim.f90:1343-1347)."""

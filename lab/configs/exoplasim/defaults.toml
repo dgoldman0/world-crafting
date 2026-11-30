@@ -6,14 +6,14 @@
 schema = "worldlab.defaults.exoplasim/0"
 id = "exoplasim/defaults"
 upstream = "exoplasim-3.4.2"                   # models/pins.sha256
-patches = "models/exoplasim/patches/series"    # all twenty-four applied: Terluna's ten, the lab's patch 11,
+patches = "models/exoplasim/patches/series"    # all twenty-five applied: Terluna's ten, the lab's patch 11,
                                                # patches 12 to 20, written here from Terluna's gust, similarity, rain
                                                # from its drops, two corrections of the twilight, its wind at 10 m and
-                                               # its simplified Betts-Miller convection, and the lab's forcing of a
+                                               # its simplified Betts-Miller convection, the lab's forcing of a
                                                # column, patch 21, dynamics on the physics' step, patch 22, damping
-                                               # times at their stated lengths, patch 23, and Terluna's nonlocal
-                                               # boundary layer, patch 24; each switch below, at its default when
-                                               # omitted
+                                               # times at their stated lengths, patch 23, Terluna's nonlocal boundary
+                                               # layer, patch 24, and its regressing equinox, patch 25; each switch
+                                               # below, at its default when omitted
 
 resolution = "T21"
 levels = 10                                    # the released model's own ten sigma levels, which PlaSim computes from
@@ -149,12 +149,37 @@ boundary_layer = "plasim"                      # 24: NPBL. "plasim" keeps PlaSim
                                                # its place in the Open Moon's runs is undecided; the registry's
                                                # exoplasim-nonlocal-layer-constants warns of its constants off Earth's
                                                # gravity, and the switch is refused on a series before patch 24
+equinox = "held"                               # 25: PRECYEARS, PRECSTEP0. "held" keeps PlaSim's equinox at one place
+                                               # in the orbit, so that the tilt's seasons meet the same distance from
+                                               # the star every year. "regressing" turns the equinox once around the
+                                               # orbit in the period the world states, rotation.equinox_regression_days,
+                                               # as a precessing spin axis carries it: the Moon's with its orbit's node,
+                                               # once in 6,798.38 days, so that its tilt's seasons follow the eclipse
+                                               # year, near 346.6 days, and each pole has the summers nearer the Sun
+                                               # for half of every 18.6 years (notes/exoplasim.md), by the settings of
+                                               # [equinox_regression]. PlaSim's stays the default under the opt-in rule
+                                               # for each port (PLAN.md); the registry's exoplasim-equinox-held warns
+                                               # where a world states a regression of under 100,000 days and the run
+                                               # holds its equinox, and the switch is refused on a series before
+                                               # patch 25 and for a world that states no period
 convection = "kuo"                             # 18-20: NPRC. "kuo" keeps PlaSim's own deep convection, Kuo's scheme
                                                # (NPRC 1); "betts_miller" takes Frierson's (2007) simplified
                                                # Betts-Miller scheme in its place (NPRC 2), by the settings of
                                                # [betts_miller]. Kuo's stays the default under the opt-in rule for each
                                                # port (PLAN.md); which scheme the Open Moon's runs take is block 3's
                                                # decision
+
+[equinox_regression]                           # 25: read with switches.equinox = "regressing"
+count_from = "state"                           # PRECSTEP0, the step the regression is counted from. "state" leaves it
+                                               # to the model: a run from rest counts from its first step, and a
+                                               # restarted run takes the count its restart carries, which the patched
+                                               # model writes into each restart of a run whose equinox regresses, so a
+                                               # restart and a branch keep the equinox where the state left it. A step,
+                                               # from 0 up, states the count: a first branch from a state that carries
+                                               # none gives the state's own step, from which the equinox regresses
+                                               # unbroken, and a run that follows another model's count gives that
+                                               # count. A restarted run left at "state" stops where its restart carries
+                                               # no count
 
 [nonlocal_boundary_layer]                      # 24: read with switches.boundary_layer = "nonlocal". The scheme whole
                                                # is the default; each part can be taken off for a test of what it does

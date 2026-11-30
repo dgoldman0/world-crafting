@@ -102,7 +102,7 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 | [studies/](studies/) | The Open Moon study: the design case's two GCM runs and three CM1 cases forced from the first, each extending its model's defaults; the subjects of plan stages 2 and 3. The coupling test's study: five sea boxes over the Near-side Sea that test the couplings of a CM1 box to the GCM, one of which, the wave against the imposed box's own mean, waits on that box's run |
 | [requirements.txt](requirements.txt) | The lab's Python environment, which holds ExoPlaSim and netCDF4, and how to build it; [local.example.toml](local.example.toml) names its folder and the other roots on a machine |
 | [data/manifest.toml](data/manifest.toml) | The data the lab's stages read, each file with its source, size, hash, licence and credit; the lab's copies sit in the store |
-| [registry/](registry/) | A seed of the registry of Earth assumptions: twenty-eight entries, nineteen under the defect log's ids and nine named by model, with the thresholds awaiting the author's decision marked "proposed"; `worldlab.registry` evaluates a CM1 case's entries before it is written and before each run |
+| [registry/](registry/) | A seed of the registry of Earth assumptions: twenty-nine entries, nineteen under the defect log's ids and ten named by model, with the thresholds awaiting the author's decision marked "proposed"; `worldlab.registry` evaluates a CM1 case's entries before it is written and before each run |
 
 ## What the lab is built from
 

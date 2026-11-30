@@ -225,3 +225,33 @@ def test_the_nonlocal_layers_constants_warn_off_earths_gravity_where_a_run_takes
     assert name in checks['checked'] and name not in {s['id'] for s in checks['stops']}
     # A CM1 case leaves the entry to ExoPlaSim's runs.
     assert name not in registry.evaluate(ENTRIES, 'cm1', _context())['checked']
+
+
+def test_the_held_equinox_warns_where_a_world_states_a_short_regression_and_the_run_holds_it():
+    """The entry of PlaSim's held equinox warns where a world states that its equinox regresses within 100,000 days,
+    a proposed threshold, and the run keeps PlaSim's equinox, the default: the Moon, whose spin axis precesses with
+    its orbit's node in 6,798.38 days. A run that lets the equinox regress falls silent, and so does every world that
+    states no period, Earth and Mars among them. The entry stands repaired by patch 25, names the switch in its test
+    and stops no run."""
+    name = 'exoplasim-equinox-held'
+    entry = {e['id']: e for e in ENTRIES}[name]
+    assert (entry['state'], entry['action'], entry['form']) == ('repaired', 'warn', 'geometry')
+    assert entry['when'] == [{'field': 'rotation.equinox_regression_days', 'lt': 100000.0},
+                             {'config': 'exoplasim.switches.equinox', 'ne': 'regressing'}]
+    line = next(x for x in (LAB / 'registry' / 'earth_assumptions.toml').read_text().splitlines()
+                if 'rotation.equinox_regression_days' in x and 'lt' in x)
+    assert '# proposed' in line
+    assert entry['repair']['patch'] == '25-equinox-regression' and entry['repair']['namelist'] == ['PRECYEARS', 'PRECSTEP0']
+    assert entry['repair']['setting'] == 'exoplasim.switches.equinox'
+    assert LIB.defaults('exoplasim/defaults')['switches']['equinox'] == 'held'
+    assert LIB.world('moon')['rotation']['equinox_regression_days'] == 6798.38
+    assert all('equinox_regression_days' not in LIB.world(w)['rotation'] for w in ('earth', 'mars'))
+    warned = lambda *case, **switches: name in {w['id'] for w in registry.evaluate(
+        ENTRIES, 'exoplasim', _plasim_context(*case, **switches))['warnings']}
+    assert warned('moon', 'moon/open-moon') and warned('moon', 'moon/open-moon', equinox='held')
+    assert not warned('moon', 'moon/open-moon', equinox='regressing')
+    assert not warned('earth', 'earth/control') and not warned('mars', 'mars/breathable-1bar')
+    checks = registry.evaluate(ENTRIES, 'exoplasim', _plasim_context('moon', 'moon/open-moon'))
+    assert name in checks['checked'] and name not in {s['id'] for s in checks['stops']}
+    # A CM1 case leaves the entry to ExoPlaSim's runs.
+    assert name not in registry.evaluate(ENTRIES, 'cm1', _context())['checked']

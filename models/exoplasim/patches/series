@@ -22,3 +22,4 @@
 22-dynamics-step-from-physics.patch
 23-damping-times-by-sidereal-day.patch
 24-nonlocal-boundary-layer.patch
+25-equinox-regression.patch

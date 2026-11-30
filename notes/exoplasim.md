@@ -716,10 +716,24 @@ field of its own, which the GCM run read through a dump of one lunar day.
   keeps every record of a run that writes it. Upstream's open pull requests #53 and #54 state the
   fault and fix it, unmerged as of 2026-11-11; the lab's issue #71 of that day was closed as redundant with them
   (`models/exoplasim/upstream-held-humidity.md`).
-- **The equinox's regression**: Terluna's precession patch (`domain/climate` 39ac7f0c, awaiting its port) counts
-  the regression from a starting step. A branch from a precessing run inherits its parent's count; started again at
-  zero, the equinox would have jumped back 189° in Terluna's first such branch (43b14b38). The port carries the count
-  through restarts and branches.
+- **The equinox's regression**: PlaSim holds the equinox at one place in the orbit, where the Moon's spin axis
+  precesses with its orbit's node and carries the equinox once around the orbit in 18.6 years. Terluna's precession
+  patch (`domain/climate` 39ac7f0c) counts the regression from a starting step; a branch from a precessing run
+  inherits its parent's count, and started again at zero the equinox would have jumped back 189° in Terluna's first
+  such branch (43b14b38). The port is patch 25 of the lab's series (`PRECYEARS`, `PRECSTEP0`; `switches.equinox`,
+  `held` by default), in which the model carries the count through restarts and branches: it writes the step into
+  each restart of a run whose equinox regresses and reads it from there, and a run that starts from a state without
+  a count states its step (`models/exoplasim/README.md`, "The equinox's regression (patch 25)"; registry
+  `exoplasim-equinox-held`). Over five model years on the Open Moon, beside a run that held the equinox, the
+  regression left the global surface temperature and the rain within the noise, −0.006 K and −0.7%
+  (`lab/validation/equinox_regression.json`); the poles' seasons, which it changes, are unread so far. Two things
+  stay open. The Moon's stated period, 6,798.38 days, is Terluna's and is the
+  node's period against the moving equinox; with PlaSim's sidereal year it gives a tilt's year of 346.633 days where
+  the eclipse year is 346.620 days, which the node's period against the stars, 6,793.48 days, returns: 0.26 days of
+  the seasons' phase across a regression, small beside any climate signal, and a choice between Terluna's Sun and
+  the frame's own value. And the held equinox has no entry in the defect log: like the Sun's distance (C22) it is an
+  idealisation of the set-up that a study switches off, and whether the log takes it, and in which class, is the
+  author's decision.
 - **The Sun's distance**: the set-up takes the Earth–Moon barycentre's orbit, so the Moon's monthly swing toward
   and away from the Sun is left out. That swing moves the sunlight ±0.51% in step with the lunar day, and the far
   side's noon receives 1.0% more than the near side's. The set-up states the choice, an idealisation of the scenario,

@@ -131,6 +131,15 @@ PATCH_23 = '23-damping-times-by-sidereal-day.patch'
 BOUNDARY_LAYER = {'plasim': 0, 'nonlocal': 1}
 PATCH_24 = '24-nonlocal-boundary-layer.patch'
 NONLOCAL_LAYER = {'countergradient': 'NPBLCG', 'entrainment': 'NPBLENT'}
+# The equinox (patch 25, PRECYEARS and PRECSTEP0; registry, exoplasim-equinox-held): held at one place in the orbit,
+# PlaSim's own; or regressing once around the orbit in the period the world states
+# (rotation.equinox_regression_days), as a spin axis does that precesses, the Moon's with its orbit's node.
+# [equinox_regression] states where the regression is counted from: "state", the run's first step for a run from
+# rest and the count its restart carries for a restarted run, or a step, which a first branch from a state without
+# a count gives.
+EQUINOX = ('held', 'regressing')
+PATCH_25 = '25-equinox-regression.patch'
+COUNT_FROM_STATE = 'state'
 # PlaSim presets parts of rainmod for pairs of truncation and level count (rainmod.f90, rainini): at T42 its ten levels
 # evaporate falling rain with a gamma of 0.007, where every other count keeps 0.01, and at T21 five levels switch its
 # shallow convection off. A generated set that would run on another such preset than the released ten at its
@@ -183,7 +192,7 @@ ADDITIONS = {
                         'NDAMPTIME'),
     'radmod_namelist': ('TH2OC', 'RAYSCALE', 'NSUNCLOCK', 'SWH2OSCALE', 'IRTOPDAY', 'IRTOPNIGHT', 'NTWILIGHT',
                         'NTWILW', 'ZMLUNAR', 'NGASBANDS', 'ZGASQ', 'ZGASW', 'ZMAIRLUNAR', 'NLWCORR', 'NICEOPT',
-                        'TICEOPT', 'ZICEW', 'NTWLCLEAR', 'NTWLZERO'),
+                        'TICEOPT', 'ZICEW', 'NTWLCLEAR', 'NTWLZERO', 'PRECYEARS', 'PRECSTEP0'),
     'rainmod_namelist': ('CWGREF', 'CWSCALE', 'CONVDAY', 'RCRIT', 'NEVAPPREC', 'NRDROP_JOIN', 'RDROP_WARM',
                          'RDROP_MELT', 'RDROP_KSC', 'RDROP_RHOEXP', 'RDROP_STEP', 'NPRC', 'TAU_BM', 'RH_BM', 'EPS_BM',
                          'CIN_BM', 'DSIGDEEP_BM', 'NSUB_BM', 'NSHCAP_BM'),
@@ -536,7 +545,41 @@ def resolve(run: dict, calibrations: Calibrations, world: dict | None = None) ->
                         f'{switches.get("boundary_layer")!r}')
     if switches['boundary_layer'] == 'nonlocal' and PATCH_24 not in series(run):
         raise SpecError(f"switches.boundary_layer 'nonlocal' takes {PATCH_24}, which the run's series lacks")
+    if switches.get('equinox') not in EQUINOX:
+        raise SpecError(f'switches.equinox is one of {EQUINOX}, where the run states {switches.get("equinox")!r}')
+    if switches['equinox'] == 'regressing':
+        if PATCH_25 not in series(run):
+            raise SpecError(f"switches.equinox 'regressing' takes {PATCH_25}, which the run's series lacks")
+        if world is not None:
+            equinox_regression(run, world)            # refused where the world states no period, or the count is unsound
     return switches
+
+
+def equinox_regression(run: dict, world: dict) -> dict:
+    """The regression of a run's equinox as patch 25 reads it: its period in the orbit's years (PRECYEARS), from the
+    period the world states, positive for an equinox that regresses and negative for one that advances, and the step
+    it is counted from (PRECSTEP0), None where [equinox_regression] leaves the count to the state: the run's first
+    step for a run from rest, and the count its restart carries for a restarted run."""
+    where = world.get('id', 'the world')
+    days = world.get('rotation', {}).get('equinox_regression_days')
+    if isinstance(days, bool) or not isinstance(days, (int, float)) or days == 0.0 or not np.isfinite(days):
+        raise SpecError(f"{where}: switches.equinox 'regressing' takes the period of the equinox's regression, "
+                        f'rotation.equinox_regression_days, a number of days other than 0, where the world states '
+                        f'{days!r}')
+    given = run.get('equinox_regression')
+    if not isinstance(given, dict) or set(given) != {'count_from'}:
+        raise SpecError(f"[equinox_regression] states count_from, where the run gives {given!r}")
+    count = given['count_from']
+    if count == COUNT_FROM_STATE:
+        step = None
+    elif isinstance(count, bool) or not isinstance(count, int) or count < 0:
+        raise SpecError(f'equinox_regression.count_from is {COUNT_FROM_STATE!r} or a step from 0 up, where the run '
+                        f'states {count!r}')
+    else:
+        step = count
+    year = derive.year_days(world)
+    return dict(regression_days=float(days), year_days=year, period_years=float(days) / year,
+                tilt_year_days=derive.tilt_year_days(float(days), year), count_from_step=step)
 
 
 def nonlocal_layer(run: dict) -> dict:
@@ -679,6 +722,15 @@ def namelists(world: dict, scenario: dict, run: dict, *, top: TopOfAir,
     patches = series(run)
     radmod.update({entry: int(switches[name]) for name, (patch, entry) in TWILIGHT_QUALIFIERS.items()
                    if patch in patches})
+    # The equinox, where the run's series holds patch 25: its regression's period in the orbit's years, 0 for the
+    # held equinox, and the step it is counted from where the run states one.
+    if PATCH_25 in patches:
+        radmod['PRECYEARS'] = 0.0
+        if switches['equinox'] == 'regressing':
+            regression = equinox_regression(run, world)
+            radmod['PRECYEARS'] = regression['period_years']
+            if regression['count_from_step'] is not None:
+                radmod['PRECSTEP0'] = float(regression['count_from_step'])
     if locked(world):                                 # configure's synchronous mode (exoplasim/__init__.py:2628-2630)
         if rotation['obliquity_deg'] != 0.0 or orbit['eccentricity'] != 0.0:
             raise SpecError(f'{world["id"]}: ExoPlaSim\'s synchronous mode holds the star at the latitude of the '
@@ -1088,8 +1140,8 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
     they reach `folder` together.
     Returns the run's record: each file's sha256, the switches as resolved, the sunlight at the top with its scale
     and basis, the level set with its half levels (`derive.levels`), the surface's kind and land shares, and with the
-    simplified Betts-Miller scheme its settings (`betts_miller`), and with the nonlocal boundary layer its two parts
-    (`nonlocal_layer`)."""
+    simplified Betts-Miller scheme its settings (`betts_miller`), with the nonlocal boundary layer its two parts
+    (`nonlocal_layer`), and with a regressing equinox its period and count (`equinox_regression`)."""
     folder = Path(folder)
     if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
         raise SpecError(f'{folder}: a run is written into a new or empty folder')
@@ -1132,6 +1184,8 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
         record['betts_miller'] = betts_miller(run, world, scenario)
     if record['switches']['boundary_layer'] == 'nonlocal':
         record['nonlocal_boundary_layer'] = nonlocal_layer(run)
+    if record['switches']['equinox'] == 'regressing':
+        record['equinox_regression'] = equinox_regression(run, world)
     data = {}
     if geometry == 'model-default':
         data = model_surfaces(run['resolution'], albedo_map=scenario['land']['albedo'] == 'model-default',
