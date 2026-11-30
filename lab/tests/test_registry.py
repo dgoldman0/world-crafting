@@ -166,3 +166,31 @@ def test_a14_warns_where_plasims_dynamics_step_departs_from_the_physics_step_and
     assert 'A14' in checks['checked'] and 'A14' not in {s['id'] for s in checks['stops']}
     # A CM1 case leaves the entry to ExoPlaSim's runs.
     assert 'A14' not in registry.evaluate(ENTRIES, 'cm1', _context())['checked']
+
+
+def test_a15_warns_where_a_damping_time_acts_far_from_its_stated_length_and_the_run_keeps_plasims_conversion():
+    """A15 warns where PlaSim's conversion by the 24-hour day makes a damping time act over a length more than 10% from
+    its statement, a proposed threshold, and the run keeps that conversion: the Open Moon, where each time acts over
+    27.3 times its length, and the seed waterworld locked to its star, alike; the Earth control's 0.27% and Mars's 2.6%
+    stay silent. With patch 23's stated lengths the Moon draws no warning, whichever step its dynamics take, and A14's
+    warning stands or falls by its own switch. The entry names patch 23's switch with its identity default."""
+    entry = {e['id']: e for e in ENTRIES}['A15']
+    assert (entry['state'], entry['action']) == ('repaired', 'warn')
+    assert entry['when'] == [{'q': 'exoplasim_damping_time_departure', 'outside': [-0.1, 0.1]},
+                             {'config': 'exoplasim.switches.damping_times', 'ne': 'stated'}]
+    assert (entry['repair']['switch'], entry['repair']['value'], entry['repair']['default']) == ('NDAMPTIME', 1, 0)
+    assert (LAB.parent / 'models' / 'exoplasim' / 'patches' / (entry['repair']['patch'] + '.patch')).exists()
+    line = next(x for x in (LAB / 'registry' / 'earth_assumptions.toml').read_text().splitlines()
+                if 'exoplasim_damping_time_departure' in x and 'outside' in x)
+    assert '# proposed' in line
+    warnings = lambda *case, **switches: {w['id'] for w in registry.evaluate(
+        ENTRIES, 'exoplasim', _plasim_context(*case, **switches))['warnings']} & {'A14', 'A15'}
+    assert warnings('moon', 'moon/open-moon') == {'A14', 'A15'} == warnings('waterworld-seed', 'waterworld-seed/gaean-1bar')
+    assert warnings('moon', 'moon/open-moon', damping_times='stated') == {'A14'}
+    assert warnings('moon', 'moon/open-moon', dynamics_step='physics') == {'A15'}
+    assert warnings('moon', 'moon/open-moon', damping_times='stated', dynamics_step='physics') == set()
+    assert warnings('earth', 'earth/control') == set() == warnings('mars', 'mars/breathable-1bar')
+    checks = registry.evaluate(ENTRIES, 'exoplasim', _plasim_context('moon', 'moon/open-moon'))
+    assert 'A15' in checks['checked'] and 'A15' not in {s['id'] for s in checks['stops']}
+    # A CM1 case leaves the entry to ExoPlaSim's runs.
+    assert 'A15' not in registry.evaluate(ENTRIES, 'cm1', _context())['checked']

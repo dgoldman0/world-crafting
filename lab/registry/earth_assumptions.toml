@@ -1,4 +1,4 @@
-# The registry of Earth assumptions: a seed of twenty-six entries in draft schema 0 (lab/design/architecture.md,
+# The registry of Earth assumptions: a seed of twenty-seven entries in draft schema 0 (lab/design/architecture.md,
 # "The registry of Earth assumptions and the reach report"). Ids are the defect log's (notes/defect_log.md) where
 # it has one; the rest are named by model. Conditions are all-of lists of tests on derived quantities (q),
 # specification fields (field), the run's settings (config: its model's defaults with the study's changes) or a
@@ -67,6 +67,21 @@ repair = { patch = "22-dynamics-step-from-physics", switch = "NDYNSTEP", value =
 action = "warn"
 note = "the quantity is sidereal_day/(ntspd deltsec) - 1 by PlaSim's own calendar (worldlab.derive, dynamics_step_departure): the sidereal day's shortfall from the solar day, 1/N of ExoPlaSim's N days a year, makes it negative, and ntspd's integer division of the solar day by the step adds a positive part of up to one step's share, which cancels the shortfall at rotations of 1.5 and 2 days under 30-minute steps; at 30-minute steps the departure exceeds 1% at every rotation slower than about 4.9 days, worlds locked to their star among them, and at faster rotations it follows ntspd's rounding, reaching 1.7% between 1 and 2 days and 6% below a day, so that there the warning comes and goes with the period; the repair sets delt = ww deltsec, so that the dynamics advance the physics' step; the action is a warning, since each fix enters the lab opt-in (PLAN.md) and the two-year run that sizes the fix's effect waits for the author's word; patch 22 at its default runs PlaSim's step byte for byte, and its effect on a climate is unmeasured"
 evidence = ["notes/defect_log.md A14", "models/exoplasim/README.md, The dynamics on the physics' step (patch 22)", "lab/tests/test_dynamics_step.py", "lab/validation/dynamics_step.json"]
+
+[[entry]]
+id = "A15"
+model = "exoplasim"
+where = "plasim/src/plasim.f90, initpm (the horizontal diffusion's tdissd, tdissz, tdisst and tdissq, the Rayleigh friction tfrc and the Newtonian cooling restim, each day_24hr/(2 pi tau)) and readnl (the top sponge dampsp, and ww = 2 pi/sidereal_day)"
+form = "latent defect"
+assumes = "a sidereal day of 24 hours, so that day_24hr/(2 pi tau) is the rate, per unit of a scaled time that runs on the sidereal day, of a damping over tau"
+when = [{ q = "exoplasim_damping_time_departure", outside = [-0.1, 0.1] },   # proposed: 10%, about four times Mars's 2.6%
+        { config = "exoplasim.switches.damping_times", ne = "stated" }]
+effect = "each damping time acts over its stated length times sidereal_day/86,400 s: 0.27% short on the Earth control and 2.6% long on a 1.026-day Mars, both of which the entry leaves silent, and 27.3 times its stated length on the Moon, where the horizontal diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21's smallest scale act over 5.5, 30, 153 and 2.7 days and the friction PlaSim presets on its top two levels, 20 and 100 days, over 546 and 2,732; the effect on a climate is unmeasured"
+state = "repaired"
+repair = { patch = "23-damping-times-by-sidereal-day", switch = "NDAMPTIME", value = 1, default = 0, setting = "exoplasim.switches.damping_times" }
+action = "warn"
+note = "the quantity is sidereal_day/86,400 s - 1 by PlaSim's own calendar (worldlab.derive, damping_time_departure), the share by which a time's length as it acts departs from its statement; it equals the rotation period in days less 1 wherever that period differs from one day, so it passes 10% at every rotation slower than 1.1 days or faster than 0.9, the seed waterworld's among them, locked to its star; the repair converts with the sidereal day, so that a time acts over its stated length by the air's own clock, which under PlaSim's step of the dynamics runs the departure of A14 from the ground's and the Sun's, and under patch 22's physics' step runs with them; the times themselves keep the values PlaSim's developers chose for Earth (B36), which the repair leaves to a study; the action is a warning, since each fix enters the lab opt-in (PLAN.md) and the runs that size the fix's effect wait for the author's word; patch 23 at its default converts as PlaSim does, byte for byte, and its effect on a climate is unmeasured"
+evidence = ["notes/defect_log.md A15", "models/exoplasim/README.md, The damping times at their stated lengths (patch 23)", "lab/tests/test_damping_times.py", "lab/validation/damping_times.json"]
 
 [[entry]]
 id = "B1"

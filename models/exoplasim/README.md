@@ -1,13 +1,13 @@
 # ExoPlaSim 3.4.2 for a breathable Moon
 
-Twenty-two patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output and time-stepping code
-inside ExoPlaSim 3.4.2, the settings that carry the Moon's orbit and calendar, the level set generated for a world,
+Twenty-three patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output, time-stepping and
+damping code inside ExoPlaSim 3.4.2, the settings that carry the Moon's orbit and calendar, the level set generated for a world,
 which takes no patch, the design case's namelists and input tables, and a column of PlaSim's own physics that the
 twenty-first patch's forcing drives. The first
 ten patches are Terluna's and the eleventh the world-crafting lab's; the lab wrote the twelfth to the twentieth
-from Terluna's later code, and the twenty-first and twenty-second are its own. Each patch adds a namelist switch,
+from Terluna's later code, and the twenty-first to the twenty-third are its own. Each patch adds a namelist switch,
 patch 14 a third value of PlaSim's own `NEVAPPREC` and patch 18 a second value of its own `NPRC`, whose defaults
-reproduce ExoPlaSim as released, and each of patches 11 to 22 at its default reproduces the build of the patches
+reproduce ExoPlaSim as released, and each of patches 11 to 23 at its default reproduces the build of the patches
 before it. Correctness, limits and room for improvement are in
 [../../notes/exoplasim.md](../../notes/exoplasim.md).
 
@@ -36,10 +36,10 @@ rm -f plasim/run/most_plasim_*.x      # ExoPlaSim recompiles PlaSim at the next 
 Terluna applied patches 01–06 to its shared installation and 07–10 to a separate copy that every run
 imports first since 2026-10-14, so earlier runs kept their source. Applied in order to a pristine
 3.4.2, patches 01–10 give `radmod.f90` sha256 `a49791572fa8f5b2…` and `rainmod.f90` `44c0668de3e8f7db…`,
-the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 22 follow them, and the
+the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 23 follow them, and the
 whole series gives `radmod.f90` `3a90be4f7e3a4132…`, as patch 16 leaves it, `rainmod.f90` `f8462e2938c40275…`, as
 patch 20 leaves it, `fluxmod.f90` `8534f22f7d10a423…`, as patch 17 leaves it, `outmod.f90` `fb3881f805444df4…`, as
-patch 21 leaves it, and `plasimmod.f90` `bf0398d2321f2fcf…` and `plasim.f90` `000964ae7a9c7cf0…`, as patch 22
+patch 21 leaves it, and `plasimmod.f90` `6980a0b00037b2f8…` and `plasim.f90` `33d12dc91567acdb…`, as patch 23
 leaves them (`expected-series.sha256`). `models/check_patches.sh` reproduces these digests under the locale the
 lab's builds pin, `LC_ALL=en_US.UTF-8`. The lab compiles each point of the series as
 a build of its own (`lab/worldlab/builds.py`).
@@ -70,6 +70,7 @@ a build of its own (`lab/worldlab/builds.py`).
 | 20 | `betts-miller-shallow-cap` | `NSHCAP_BM` (rainmod) | 0 | 1, with the depth test: a column the scheme hands to the shallow scheme takes a top within the depth test's share above its condensation level, which `mkshallow` keeps in place of PlaSim's 700 hPa | General repair of an Earth value (B34) for the Betts–Miller scheme; written by the lab from Terluna's code |
 | 21 | `column-forcing` | `NCOLFORCE`, `NCOLDUMP` (plasim) | 0, 0 | `NCOLFORCE` 1: at each output, the dynamics' tendencies of temperature, vapour, the winds and the surface pressure's log over the window since the last output, the storage of the state the physics sees less the physics' tendencies, with that state (codes 241–250); `NCOLDUMP` n: the physics' inputs and outputs at every grid point over a run's first n steps, to `plasim_column` | Diagnostic: the model's state stays as it was; the lab's own, the forcing of a column of PlaSim's physics (`python/climate/gcm/plasim_column.py`) |
 | 22 | `dynamics-step-from-physics` | `NDYNSTEP` (plasim) | 0 (PlaSim's step) | 1: steps the dynamics, and the physics' tendencies they carry, by the physics' step, `delt` = `ww` × `deltsec`, in place of 2π/`ntspd` of the rotation, with which the air advances `sidereal_day/ntspd` seconds in each step of the physics, the ground, the slab sea and the Sun | Repair of a defect (defect log A14); the lab's own |
+| 23 | `damping-times-by-sidereal-day` | `NDAMPTIME` (plasim) | 0 (PlaSim's conversion) | 1: turns each time of the horizontal diffusion, the Rayleigh friction, the Newtonian cooling and the top sponge into its rate of the scaled time with the sidereal day, `sidereal_day`/(2π τ), in place of `day_24hr`/(2π τ), under which a stated time acts over that time times `sidereal_day`/`day_24hr`; prints the days over which each rate acts | Repair of a defect (defect log A15); the lab's own |
 
 ## The surface gust and the similarity over water (patches 12 and 13)
 
@@ -1083,7 +1084,7 @@ take the registry's checks when plan stage 8 builds them.
 | The physics' tendencies | `gridpointd`: each divided by `ww`, then applied over `delt2` | Follow it: applied over `delt2`/`ww` = `deltsec2`, the time the physics computed them for, where PlaSim's step applies them over `2 sidereal_day/ntspd` |
 | The humidity fixer's hand-off | `fixer` (miscmod): its change of vapour over `delt2` into `gqdt` | Follows it: the leapfrog's `delt2` returns the fixer's whole change under either step |
 | Kuo's dynamics' vapour tendency | `mkdqtgp` and `kuo` (rainmod): the adiabatic tendency times `ww` | Unchanged: a rate per second of the dynamics' time, now the physics' |
-| Horizontal diffusion, Rayleigh friction, Newtonian cooling, the top sponge | `initpm`, `readnl`: `day_24hr`/(2π τ), rates per unit of the scaled time; `spectrald` applies them over `delt2` | Their rates per second of the dynamics' time stay as they were, and each step applies them over the new step; the time scales count in rotations, a stated τ standing for τ × `sidereal_day`/`day_24hr` of the dynamics' seconds under either step (27.3 τ on the Moon) |
+| Horizontal diffusion, Rayleigh friction, Newtonian cooling, the top sponge | `initpm`, `readnl`: `day_24hr`/(2π τ), rates per unit of the scaled time; `spectrald` applies them over `delt2` | Their rates per second of the dynamics' time stay as they were, and each step applies them over the new step; the time scales count in rotations, a stated τ standing for τ × `sidereal_day`/`day_24hr` of the dynamics' seconds under either step (27.3 τ on the Moon), which patch 23 repairs behind a switch of its own |
 | The dynamics' scale | `ww`, `cv` = `plarad` × `ww`, `ct` | Unchanged |
 | The output of the spectral fields | `writesp` scales vorticity and divergence by `ww` | Unchanged |
 | The output's means and accumulation | counts of steps (`naccuout`, `nafter`) | Unchanged; each mean's steps now span the same seconds for the air as for the ground |
@@ -1143,8 +1144,9 @@ processes. None of these validates a climate.
 **Limits.**
 
 - The fix's effect on a climate is unmeasured; the two-year run below sizes it at the author's word.
-- The diffusion's, the friction's, the cooling's and the sponge's time scales keep PlaSim's conversion, which counts a
-  time τ in seconds as τ/`day_24hr` rotations: on the Moon the horizontal diffusion of temperature, which e-folds the
+- The diffusion's, the friction's, the cooling's and the sponge's time scales keep PlaSim's conversion under this
+  patch, which counts a time τ in seconds as τ/`day_24hr` rotations (defect log A15; patch 23 converts them with the
+  sidereal day where a run asks): on the Moon the horizontal diffusion of temperature, which e-folds the
   smallest scale in 5.6 days by PlaSim's default, takes 5.6 sidereal days of 27.3 Earth days under either step. Under PlaSim's step that
   scale spans 5.6 solar model days of the Sun's clock, and under the physics' step 5.6 sidereal days, 8.3% fewer
   steps on the Moon.
@@ -1178,11 +1180,153 @@ control on ten levels the pair writes about 2 GB on fifteen.
 - the entry in `plasim_nl`, beside `MPSTEP` and `NTSPD`, where PlaSim reads its clock;
 - the physics' step written into `delt` alone: `ww`, the units of the dynamics, the calendar and the physics' steps
   stay PlaSim's, so the conversions of the output and of the diffusion keep their meaning;
-- the time scales of the diffusion, friction, cooling and sponge left in PlaSim's units of rotation;
+- the time scales of the diffusion, friction, cooling and sponge left in PlaSim's units of rotation, which patch 23
+  took up on 30 November 2026;
 - both steps printed in `plasim_diag` under either setting, and a stop on a value outside 0 and 1;
 - the column's own entry, `ndynclock`, under another name than `NDYNSTEP`, so that the column compiles from a series
   before patch 22, with `prepare` reading the GCM's value from its namelist;
 - the writer's setting a name of two values, `plasim` and `physics`, after the Sun's clock (`sun_clock`).
+
+## The damping times at their stated lengths (patch 23)
+
+PlaSim counts its spectral model's time in units of the rotation, `sidereal_day`/2π seconds each (`ww` =
+2π/`sidereal_day`, `readnl`), and damps its spectral fields at rates per unit of that time, which `spectrald` applies
+implicitly over `delt2`: the horizontal diffusion of divergence, vorticity, temperature and humidity (`tdissd`,
+`tdissz`, `tdisst`, `tdissq`), the Rayleigh friction (`tfrc`), the Newtonian cooling (`restim`, as `damp`) and the top
+sponge (`dampsp`). Each rate comes from a time τ in seconds, which `dayseccheck` and `readnl` make of a namelist's
+days with `day_24hr`, as `day_24hr`/(2π τ) (`initpm`, and `readnl` for the sponge). Since the day of the scaled time
+is the sidereal day, such a rate e-folds over τ × `sidereal_day`/`day_24hr` (defect log A15): 0.27% short of τ on
+Earth's control, whose `readnl` sets the sidereal day to 364/365 of 86,400 s, 2.6% long on a Mars of 1.026 days, and
+27.32 times τ on the Moon. There the diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21's smallest scale act over 5.46,
+30.05, 153.0 and 2.73 days, and the friction that PlaSim presets on the top two of ten levels, 20 and 100 days, over
+546 and 2,732.
+
+**What changes.** With `NDAMPTIME` 1 in `plasim_nl`, `readnl` sets the day of the conversion, `dampday`, to
+`sidereal_day`, and each of the seven conversions divides `dampday` where PlaSim's divides `day_24hr`, so that each
+rate is `sidereal_day`/(2π τ) and each time acts over τ. At the default, 0, `dampday` holds `day_24hr` and the model
+converts by PlaSim's arithmetic. Under either setting `initpm` prints to `plasim_diag` the conversion's day and the
+24-hour days over which each rate acts, `sidereal_day`/(2π × rate × `day_24hr`): the diffusion's at the smallest
+scale, from its shortest time among the levels to its longest, the friction's and the cooling's at each level that
+has them, and the sponge's. PlaSim's own line, "e-folding time for smallest scale", keeps the stated days under both
+settings, and its line of the diffusion coefficient in m²/s, the rate times `ww` and the radius squared, follows the
+rate. `readnl` stops the run on any value other than 0 and 1. The lab's writer sets the entry through
+`switches.damping_times` (`lab/configs/exoplasim/defaults.toml`): `plasim`, the default under the opt-in rule for
+each fix (`PLAN.md`), and `stated`. It writes `NDAMPTIME` where the run's series holds the patch and refuses `stated`
+on a series without it. `derive.calendar` gives the factor `day_24hr`/`sidereal_day` by which the fix shortens the
+time each damping acts over, 1.00275 on Earth's control, 0.97470 on Mars and 0.036601 on the Moon, with the departure
+`sidereal_day`/`day_24hr` − 1, and registry entry A15 warns where a run keeps PlaSim's conversion and that departure
+passes 10%, a proposed threshold about four times Mars's 2.6%; ExoPlaSim's runs take the registry's checks when plan
+stage 8 builds them.
+
+**The conversions the patch covers and those it leaves.** The search of 30 November 2026 read every use of
+`day_24hr`, `sidereal_day`, `solar_day`, `TWOPI` and `ww` beside a time in PlaSim's sources and ExoPlaSim's additions:
+
+| Time | Where | PlaSim's conversion | Patch 23 |
+|---|---|---|---|
+| Horizontal diffusion, `tdissd`, `tdissz`, `tdisst`, `tdissq` | `initpm` | `day_24hr`/(2π τ), a rate of the scaled time | Covered |
+| Rayleigh friction, `tfrc`, as a namelist states it or as `readnl` presets it for ten and for twenty levels | `initpm` | The same | Covered |
+| Newtonian cooling, `restim`, as `damp` | `initpm` | The same | Covered |
+| Top sponge, `dampsp` | `readnl` | The same | Covered |
+| A namelist's days made seconds | `dayseccheck`, and `readnl` for the sponge: × `day_24hr` where a value lies below the step's seconds | Days of 86,400 s | Left: the stated days are 24-hour days under both settings |
+| The stratosphere's cooling, `taucool` | `gridpointd`: the physics' tendency per second, divided by `taucool` × `day_24hr` | Seconds, as stated | Left: its time acts over its stated days on every world |
+| The nudging of the top level's temperature toward a climatology, `tnudget` | `miscini` (miscmod.f90): 2π × `tnudget`/`ww` seconds | The stated days counted as sidereal days, the same stretch by another form | Left: miscmod.f90 lies outside the series' six sources, `nudge` is 0 in every run the lab's writer writes, which states no entry of miscmod's, and a study that nudges can state `tnudget` times `day_24hr`/`sidereal_day` |
+| The coupling time of PlaSim's paired runs, `synctime` | `readnl`: 1/(2π × `synctime`), added to the state at each step | A strength per step | Left: read only by the synchronisation of two instances (`mrnum` 2), which a single run never enters |
+| The sea ice's and the slab sea's relaxation toward a climatology, `taunc` | `iceini`, `oceanini`: days × the 24-hour day that `seamod` hands them | Seconds, as stated | Left |
+| The soil's and the vegetation's times, `tau_soil`, `tau_veg` | landmod: years of `m_days_per_year` 24-hour days | Seconds, as stated | Left |
+
+**With patch 22's step.** Neither switch reads the other. A rate of the scaled time acts over `delt2` of that time at
+each leapfrog step, so with `NDAMPTIME` 1 a time τ acts over τ seconds of the air's own clock. Under PlaSim's step
+that clock advances `sidereal_day/ntspd` seconds in each step of the physics' `deltsec` (defect log A14), so by the
+ground's and the Sun's clock τ then spans τ × `ntspd` × `deltsec`/`sidereal_day`, 9.0% more than τ on the Moon and
+0.27% more on Earth's control. With `NDYNSTEP` 1 as well, the air's clock is the physics', and τ spans τ by every
+clock in the model. The released pair, PlaSim's conversion under PlaSim's step, makes τ span τ × `ntspd` ×
+`deltsec`/`day_24hr` by the Sun's clock, the stepped model day in 24-hour days, 29.79 τ on the Moon. On Earth's
+control the suite reads the same seven rates under the stated lengths with either step.
+
+**Verification.** The rules of each test run were fixed before it ran and stand whole in
+`lab/validation/damping_times.json` with the runs, their times and the results; every run took T21, ten levels and two
+processes, on the laptop under gfortran 13.3.0. None of these validates a climate.
+
+- **The patch applies.** `models/check_patches.sh` applies the series of twenty-three to the pinned archive and finds
+  the sources of `expected-series.sha256` under `LC_ALL=en_US.UTF-8`.
+- **The source.** The patch declares, reads and broadcasts `NDAMPTIME` once at a default of 0; `readnl` sets `dampday`
+  on the two lines after `ww`, to `day_24hr` and, with the switch, to `sidereal_day`; each of the seven conversions
+  stands once with `dampday` where the source before it holds the same line with `day_24hr`; the patch removes those
+  seven lines, the last line of `plasim_nl`'s list and the argument of PlaSim's print of the stated time, and nothing
+  else; and `taucool`'s, `synctime`'s and `dayseccheck`'s lines stay (`python/climate/tests/test_damping_times.py`).
+- **Identity at the default.** On Earth's control over 96 steps, the folder written for the series of 22 gives the
+  same output and restart under the builds of 22 and 23 patches, and so does the folder that states `NDAMPTIME` 0;
+  with 1 the run ends in another state (`lab/tests/test_damping_times.py`). In test runs of 30 November 2026 the same
+  three runs agreed byte for byte over three days of Earth's control from a cold start and over one model day of the
+  Open Moon over its own surface at first-run calibrations (1,430 steps), with the hashes that patch 22's identity
+  runs recorded for those cases, and on both a fourth run with `NDAMPTIME` 1 ended in another state.
+- **The days each damping acts over, read from the model.** `initpm` prints them from the rates as converted, the
+  arrays that `spectrald` then applies, and PlaSim's own line of the diffusion coefficient states the temperature's
+  rate a second time. With the cooling's time set to 15 days on every level and the sponge's to 2 days, so that all
+  seven conversions ran, four-step runs printed, to the six digits of each line: on Earth's control under PlaSim's
+  conversion 0.199452, 1.09699, 5.58466 and 0.099726 days for the diffusion, 19.9452 and 99.726 for the friction,
+  14.9589 for the cooling and 1.99452 for the sponge, each 364/365 of its statement; on the Open Moon 5.46433,
+  30.0538, 153.001, 2.73217, 546.433, 2,732.17, 409.825 and 54.6433, each 27.3217 times its statement; and with
+  `NDAMPTIME` 1 the stated 0.2, 1.1, 5.6, 0.1, 20, 100, 15 and 2 days on both. PlaSim's line printed 5.6 days in
+  all four runs, and its diffusion coefficient went from 2.337 × 10⁶ to 2.330 × 10⁶ m²/s on Earth and from 6,343 to
+  173,300 m²/s on the Moon, the rates' ratios to the four digits of the line. The suite repeats the readings on
+  Earth's control, with patch 22's step as well, and on the Open Moon (`lab/tests/test_damping_times.py`).
+- **Stability.** With the stated lengths, Earth's control ran 30 days from a cold start, its largest wind 72.0 m/s
+  against the advective limit's 168.5 m/s, and the Open Moon two model days, 27.1 m/s against 45.96 m/s, and with
+  patch 22's step as well 33.7 m/s, each with every field of its last output finite; under PlaSim's conversion the
+  twins reached 75.8 and 27.4 m/s. The Moon's 33.7 m/s stood in one output of twenty, the fourteenth, where the same
+  output held 27.1 m/s with this fix alone and 24.7 m/s with neither. At day 30 Earth's global mean surface
+  temperature stood at 285.15 K with the fix and 284.94 K without, and the Moon's after two days at 248.62 K with the
+  fix, 248.88 K with both fixes and 248.55 K with neither, differences of test runs from cold starts that size
+  nothing. In all three Moon runs one record of the Sun's declination (code 52) at step 1,286 held a non-finite
+  value, as in patch 22's test runs.
+
+**Limits.**
+
+- The fix's effect on a climate is unmeasured. On the Moon it strengthens the horizontal diffusion and the top
+  levels' friction 27.3 times at once, so a run with it on meets damping of another order than any lunar run so far,
+  and the runs below size the change at the author's word.
+- The times themselves keep the values PlaSim's developers chose for Earth's T21 (defect log B36). With the switch
+  on, the Moon's diffusion acts at those stated times on a sphere whose smallest wave spans 520 km against Earth's
+  1,906 km, and B36's test, the four times multiplied by the radius ratio of 0.27, then runs with the switch on in
+  place of a second factor on the times.
+- By the ground's and the Sun's clock a stated time still runs 9.0% long on the Moon under PlaSim's step of the
+  dynamics, which patch 22's switch removes.
+- `tnudget` and `synctime` keep their conversions (the table above).
+- Untested: a run past the test runs' 30 days of Earth and two model days of the Moon; a restart with the entry
+  changed, whose files hold the state and none of the rates; T42, whose shorter presets `readnl` sets before it reads
+  the namelist and the same conversions then take; twenty levels, whose friction `readnl` presets after the namelist;
+  a generated level set with the lab's `TFRC`; the sponge and the cooling in a run that applies them (`NSPONGE`,
+  `RESTIM`), beyond their printed rates; single precision; and gfortran 15.2.0, under which the suite's tests of the
+  patch are still to run.
+
+**The runs that size the fix, proposed and unrun.** Three runs of the Open Moon's design settings from one restart of
+a settled design climate, on one build and one count of processes: a baseline with both switches off, a run with
+`NDYNSTEP` 1 and a run with `NDAMPTIME` 1, so that patch 22's pair and this patch's share the baseline; a fourth with
+both on gives the model that takes both fixes. The readings and rules proposed for patch 22 above serve all of them,
+with two more for the damping, to be fixed before the runs: the zonal spectra of B36's reading, the wind, the
+temperature and the vertical motion between 25° S and 25° N, and the zonal wind's zonal mean on the top two levels,
+where the friction acts. The paper's count of A15 among the released codes' defects waits on those readings and on
+the author's decision.
+
+**The column of PlaSim's physics** takes no counterpart of the switch. Its replay computes the physics' tendencies
+alone, the damping acts in `spectrald`, and what the damping does reaches the column inside the dynamics' tendencies
+that patch 21 hands it, whichever conversion the GCM ran with. The column's driver reads none of the seven times and
+stops on `NSTRATOSPONGE` above 0 (`python/climate/gcm/plasim_column.f90`).
+
+**Choices made in the fix,** where the defect log's proposal left them open:
+
+- one day of the conversion, `dampday`, set once in `readnl` beside `ww`, with each conversion's `day_24hr` replaced
+  by it, so that the seven conversions read alike; at the default the variable holds `day_24hr`'s value and each
+  division returns PlaSim's bits, which the identity runs found;
+- the stated days still made seconds with the 24-hour day, so that a namelist's days are days of 86,400 s under both
+  settings and a study's times keep their meaning when it takes the switch;
+- the days each rate acts over printed under both settings, and PlaSim's line of the stated time kept at the stated
+  days, so that a run's log states the stretch under PlaSim's conversion and its absence under the fix;
+- `tnudget` left where it is, miscmod.f90 lying outside the series' sources;
+- the writer's setting a name of two values, `plasim` and `stated`, after `dynamics_step`'s `plasim` and `physics`;
+- a proposed threshold of 10% for the registry's warning, where A14's is 1%: a damping time is a tuning value, PlaSim's
+  own presets at T21 and T42 standing up to 7.4 times apart, while a step's length enters every tendency.
 
 ## Level sets (no source change)
 

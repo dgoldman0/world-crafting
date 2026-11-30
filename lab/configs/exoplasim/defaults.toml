@@ -6,12 +6,13 @@
 schema = "worldlab.defaults.exoplasim/0"
 id = "exoplasim/defaults"
 upstream = "exoplasim-3.4.2"                   # models/pins.sha256
-patches = "models/exoplasim/patches/series"    # all twenty-two applied: Terluna's ten, the lab's patch 11,
+patches = "models/exoplasim/patches/series"    # all twenty-three applied: Terluna's ten, the lab's patch 11,
                                                # patches 12 to 20, written here from Terluna's gust, similarity, rain
                                                # from its drops, two corrections of the twilight, its wind at 10 m and
                                                # its simplified Betts-Miller convection, and the lab's forcing of a
-                                               # column, patch 21, and dynamics on the physics' step, patch 22; each
-                                               # switch below, at its default when omitted
+                                               # column, patch 21, dynamics on the physics' step, patch 22, and
+                                               # damping times at their stated lengths, patch 23; each switch below, at
+                                               # its default when omitted
 
 resolution = "T21"
 levels = 10                                    # the released model's own ten sigma levels, which PlaSim computes from
@@ -122,6 +123,18 @@ dynamics_step = "plasim"                       # 22: NDYNSTEP. "plasim" keeps Pl
                                                # (PLAN.md), until a two-year run sizes the fix's effect; the registry's
                                                # A14 warns where PlaSim's step departs more than 1% from the physics',
                                                # and the switch is refused on a series before patch 22
+damping_times = "plasim"                       # 23: NDAMPTIME. "plasim" keeps PlaSim's conversion of the times of the
+                                               # horizontal diffusion, the Rayleigh friction, the Newtonian cooling and
+                                               # the top sponge, by the 24-hour day into rates of a scaled time that
+                                               # runs on the sidereal day, under which a stated time acts over that
+                                               # time times sidereal_day/86,400 s: 0.27% short on Earth's control, 2.6%
+                                               # long on Mars, 27.3 times its length on the Moon (defect log A15).
+                                               # "stated" converts with the sidereal day, so that each time acts over
+                                               # its stated length. PlaSim's conversion stays the default under the
+                                               # opt-in rule for each fix (PLAN.md), until a run sizes the fix's effect;
+                                               # the registry's A15 warns where a time acts over a length more than 10%
+                                               # from its statement, and the switch is refused on a series before
+                                               # patch 23
 convection = "kuo"                             # 18-20: NPRC. "kuo" keeps PlaSim's own deep convection, Kuo's scheme
                                                # (NPRC 1); "betts_miller" takes Frierson's (2007) simplified
                                                # Betts-Miller scheme in its place (NPRC 2), by the settings of

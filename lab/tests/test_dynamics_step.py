@@ -68,13 +68,14 @@ def _write(folder, run) -> dict:
 @needs_build
 def test_patch_22_at_its_default_runs_byte_for_byte_and_on_changes_the_run(tmp_path):
     """Earth's control over two days on two processes. The folder the adapter writes for the build of patches 01-21,
-    whose plasim_namelist names no NDYNSTEP, gives the same output and restart under the build of the whole series,
-    and so does the folder that states NDYNSTEP 0. With NDYNSTEP 1 the run ends in another state."""
-    patches = list(ex.series(DEFAULTS))
-    assert patches[-1] == ex.PATCH_22 and len(patches) == 22
-    twenty_one = {**_run(), 'patches': patches[:21]}
-    executables = {21: _executable(twenty_one), 22: _executable(_run())}
-    written = {'twenty_one': twenty_one, 'quiet': _run(), 'physics': _run(dynamics_step='physics')}
+    whose plasim_namelist names no NDYNSTEP, gives the same output and restart under the build of the series through
+    patch 22, and so does the folder that states NDYNSTEP 0. With NDYNSTEP 1 the run ends in another state."""
+    patches = list(ex.series(DEFAULTS))[:22]
+    assert patches[-1] == ex.PATCH_22
+    upto = lambda count, **switches: {**_run(**switches), 'patches': patches[:count]}
+    twenty_one = upto(21)
+    executables = {21: _executable(twenty_one), 22: _executable(upto(22))}
+    written = {'twenty_one': twenty_one, 'quiet': upto(22), 'physics': upto(22, dynamics_step='physics')}
     for name, run in written.items():
         record = _write(tmp_path / name, run)
         assert record['switches']['dynamics_step'] == ('physics' if name == 'physics' else 'plasim')

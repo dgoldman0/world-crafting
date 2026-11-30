@@ -53,7 +53,8 @@ def planet(world: dict, scenario: dict, *, exoplasim: dict | None = None) -> dic
     if exoplasim is not None:
         cal = calendar(world, exoplasim)
         record.update(calendar=cal, model_day_days=cal['model_day_s'] / DAY_S,
-                      exoplasim_dynamics_step_departure=cal['dynamics_step_departure'])
+                      exoplasim_dynamics_step_departure=cal['dynamics_step_departure'],
+                      exoplasim_damping_time_departure=cal['damping_time_departure'])
         if 'scale_height_m' in record:
             half = levels(exoplasim, world, scenario)['half_levels']
             record['exoplasim_lowest_level_m'] = lowest_level_m(half, record['scale_height_m'])
@@ -288,6 +289,22 @@ def dynamics_step_departure(sidereal_day_s: float, steps_per_model_day: int, ste
     return sidereal_day_s / (steps_per_model_day * step_s) - 1.0
 
 
+def damping_time_factor(sidereal_day_s: float) -> float:
+    """The factor that turns PlaSim's rate of a damping time into the rate of the time as stated (defect log A15):
+    PlaSim converts a time τ with the 24-hour day, day_24hr/(2π τ), into a rate of its scaled time, whose unit is
+    sidereal_day/2π seconds, so the time acts over τ·sidereal_day/day_24hr; the stated time takes the sidereal day,
+    sidereal_day/(2π τ). The factor is day_24hr/sidereal_day, by which a study that keeps PlaSim's conversion
+    multiplies a time for it to act as stated, and whose inverse multiplies each rate under patch 23's NDAMPTIME 1."""
+    return DAY_S / sidereal_day_s
+
+
+def damping_time_departure(sidereal_day_s: float) -> float:
+    """The share by which a damping time's length as it acts departs from its stated length under PlaSim's conversion
+    (defect log A15): sidereal_day/day_24hr − 1, −0.27% on Earth's control, +2.6% on Mars and +26.3, 27.3 times the
+    stated length, on the Moon. Patch 23's NDAMPTIME 1 converts with the sidereal day, a share of 0."""
+    return sidereal_day_s / DAY_S - 1.0
+
+
 def plasim_step_s(timestep_min: float) -> float:
     """The time step PlaSim runs: it rounds the steps of a 24-hour day to an even count and divides the day by
     them (plasim.f90:1343-1347)."""
@@ -343,7 +360,9 @@ def calendar(world: dict, defaults: dict) -> dict:
                 run_steps_per_year=run_steps, means_per_year=run_steps / per_mean,
                 whole_means=run_steps % per_mean == 0, sidereal_day_s=sidereal_s,
                 dynamics_step_s=sidereal_s / steps,
-                dynamics_step_departure=dynamics_step_departure(sidereal_s, steps, step_s))
+                dynamics_step_departure=dynamics_step_departure(sidereal_s, steps, step_s),
+                damping_time_factor=damping_time_factor(sidereal_s),
+                damping_time_departure=damping_time_departure(sidereal_s))
 
 
 # ExoPlaSim's levels (python/climate/gcm/levels.py; plasim.f90, initpm).

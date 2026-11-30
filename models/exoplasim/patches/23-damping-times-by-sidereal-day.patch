@@ -1,0 +1,151 @@
+--- a/plasim/src/plasimmod.f90
++++ b/plasim/src/plasimmod.f90
+@@ -232,6 +232,10 @@
+       real :: delt2           ! 2 * delt
+       integer :: ndynstep = 0 ! Lab (plasim_nl): 0 steps the dynamics by 2 pi/ntspd of the rotation, PlaSim's step;
+                               ! 1 by the physics' step deltsec times ww, as the declaration of delt states it
++      integer :: ndamptime = 0  ! Lab (plasim_nl): 0 turns each damping time into a rate of the scaled time with the
++                                ! 24-hour day, PlaSim's conversion; 1 with the sidereal day, the scaled time's own day,
++                                ! so that a time acts over its stated length
++      real :: dampday = 86400.0 ! Lab: the day of that conversion [sec], which readnl sets
+       real :: dtep  =     0.0
+       real :: dtns  =     0.0
+       real :: dttl  =     0.0  ! Tidally-locked substellar-antistellar temperature diff. [K]
+--- a/plasim/src/plasim.f90
++++ b/plasim/src/plasim.f90
+@@ -235,6 +235,7 @@
+       call mpbci(ncolforce) ! Lab: 1 writes the forcing of a column
+       call mpbci(ncoldump ) ! Lab: the steps whose physics go to plasim_column
+       call mpbci(ndynstep ) ! Lab: 1 steps the dynamics by the physics' step
++      call mpbci(ndamptime) ! Lab: 1 converts the damping times with the sidereal day
+ 
+       call mpbci(nstep   ) ! current timestep
+       call mpbci(mstep   ) ! current timestep in month
+@@ -308,6 +309,7 @@
+       call mpbcr(ww      )
+       call mpbcr(solar_day)
+       call mpbcr(sidereal_day)
++      call mpbcr(dampday) ! Lab: the day the root converted the damping times with
+       call mpbcr(tropical_year)
+       call mpbcr(sidereal_year)
+       call mpbcr(rotspd)
+@@ -1236,7 +1238,7 @@
+                    , psurf   , ptop    , ptop2   , taucool              &
+                    , restim  , t0      , tfrc    , nstratosponge        &
+                    , sigh    , nenergy , nener3d , nsponge , dampsp     &
+-                   , l_aero  , ncolforce, ncoldump, ndynstep
++                   , l_aero  , ncolforce, ncoldump, ndynstep, ndamptime
+ !
+ !     preset namelist parameter according to model set up
+ !
+@@ -1265,6 +1267,9 @@
+       if (ndynstep /= 0 .and. ndynstep /= 1) then   ! Lab
+          call mpabort('plasim_nl: NDYNSTEP is 0, PlaSim''s step, or 1, the physics'' step')
+       endif
++      if (ndamptime /= 0 .and. ndamptime /= 1) then ! Lab
++         call mpabort('plasim_nl: NDAMPTIME is 0, the 24-hour day in the damping rates, or 1, the sidereal day')
++      endif
+       
+       if ((NLEV==20) .and. (nrdrag==1) .and. (neqsig.ne.5)) then
+          tfrc(1)      =  20.0 * day_24hr !day_24hr
+@@ -1322,6 +1327,8 @@
+ !       as I can tell, it's purely used for time unit conversions.
+ 
+       ww    = TWOPI / sidereal_day ! Omega (scaling)
++      dampday = day_24hr           ! Lab: the day that turns a damping time into a rate of the scaled time, PlaSim's
++      if (ndamptime == 1) dampday = sidereal_day ! 24-hour day, or the sidereal day, of which the scaled time counts 2 pi
+       acpd  = gascon / akap        ! Specific heat for dry air
+       adv   = ACPV / acpd -1.0     ! Often used
+       cv    = plarad * ww          ! cv
+@@ -1441,7 +1448,7 @@
+ 
+       if(dampsp > 0.) then
+        if(dampsp < (day_24hr/mtspd)) dampsp=dampsp*day_24hr
+-       dampsp=day_24hr/(TWOPI*dampsp)
++       dampsp=dampday/(TWOPI*dampsp) ! Lab: dampday, PlaSim's day_24hr
+       endif
+ 
+ !     set franks diagnostics
+@@ -1595,13 +1602,13 @@
+       call dayseccheck(tdissq,"tdissq")
+ 
+       where (restim > 0.0)
+-         damp = day_24hr / (TWOPI * restim)
++         damp = dampday / (TWOPI * restim) ! Lab: dampday, PlaSim's day_24hr
+       elsewhere
+          damp = 0.0
+       endwhere
+          
+       where (tfrc > 0.0)
+-          tfrc = day_24hr / (TWOPI * tfrc)
++          tfrc = dampday / (TWOPI * tfrc) ! Lab: dampday, PlaSim's day_24hr
+       elsewhere
+           tfrc = 0.0
+       endwhere
+@@ -1611,22 +1618,22 @@
+       do jlev=1,NLEV
+        jdel = ndel(jlev)
+        if (tdissd(jlev) > 0.0) then
+-        tdissd(jlev) = day_24hr/(TWOPI*tdissd(jlev))
++        tdissd(jlev) = dampday/(TWOPI*tdissd(jlev)) ! Lab: dampday, PlaSim's day_24hr
+        else
+         tdissd(jlev)=0.
+        endif
+        if (tdissz(jlev) > 0.0) then
+-        tdissz(jlev) = day_24hr/(TWOPI*tdissz(jlev))
++        tdissz(jlev) = dampday/(TWOPI*tdissz(jlev)) ! Lab: dampday, PlaSim's day_24hr
+        else
+         tdissz(jlev)=0.
+        endif
+        if (tdisst(jlev) > 0.0) then
+-        tdisst(jlev) = day_24hr/(TWOPI*tdisst(jlev))
++        tdisst(jlev) = dampday/(TWOPI*tdisst(jlev)) ! Lab: dampday, PlaSim's day_24hr
+        else
+         tdisst(jlev) = 0.
+        endif
+        if (tdissq(jlev) > 0.0) then
+-        tdissq(jlev) = day_24hr/(TWOPI*tdissq(jlev))
++        tdissq(jlev) = dampday/(TWOPI*tdissq(jlev)) ! Lab: dampday, PlaSim's day_24hr
+        else
+         tdissq(jlev)=0.
+        endif
+@@ -1683,9 +1690,38 @@
+       write(nud,'(" * Diffusion coefficient = ",g14.4," [m**",i1,"] *")')&
+          zakk*ww*radea**ndel(NLEV),ndel(NLEV)
+       write(nud,'(" * e-folding time for smallest scale =",f5.1," days *")')&
+-         1.0/(TWOPI*tdisst(NLEV))
++         dampday/(day_24hr*TWOPI*tdisst(NLEV)) ! Lab: the stated time under either conversion
+       endif
+       write(nud,'(" *************************************************")')
++
++!     Lab: the 24-hour days over which each damping acts, from the rates as converted. A rate r of the scaled time
++!     e-folds over 1/(r ww) seconds, sidereal_day/(TWOPI r): the diffusion at the smallest scale, where sak is 1, from
++!     its shortest time among the levels to its longest, and the friction and the cooling at each level that has them.
++
++      zday = sidereal_day / (TWOPI * day_24hr)
++      write(nud,'(/," *************************************************")')
++      if (ndamptime == 1) then
++      write(nud,'(" * Damping times converted by the sidereal day   *")')
++      else
++      write(nud,'(" * Damping times converted by the 24-hour day    *")')
++      endif
++      write(nud,'(" * Each acts over, in days of 24 hours:          *")')
++      if (maxval(tdissd) > 0.0) write(nud,'(" * tdissd",g14.6," to",g14.6,"         *")')                   &
++         zday/maxval(tdissd), zday/minval(tdissd,mask=tdissd > 0.0)
++      if (maxval(tdissz) > 0.0) write(nud,'(" * tdissz",g14.6," to",g14.6,"         *")')                   &
++         zday/maxval(tdissz), zday/minval(tdissz,mask=tdissz > 0.0)
++      if (maxval(tdisst) > 0.0) write(nud,'(" * tdisst",g14.6," to",g14.6,"         *")')                   &
++         zday/maxval(tdisst), zday/minval(tdisst,mask=tdisst > 0.0)
++      if (maxval(tdissq) > 0.0) write(nud,'(" * tdissq",g14.6," to",g14.6,"         *")')                   &
++         zday/maxval(tdissq), zday/minval(tdissq,mask=tdissq > 0.0)
++      do jlev = 1 , NLEV
++         if (tfrc(jlev) > 0.0) write(nud,'(" * tfrc   at level",i4,g14.6,13x,"*")') jlev, zday/tfrc(jlev)
++      enddo
++      do jlev = 1 , NLEV
++         if (damp(jlev) > 0.0) write(nud,'(" * restim at level",i4,g14.6,13x,"*")') jlev, zday/damp(jlev)
++      enddo
++      if (dampsp > 0.0) write(nud,'(" * dampsp",g14.6,26x,"*")') zday/dampsp
++      write(nud,'(" *************************************************")')
+       return
+       end
+ 
