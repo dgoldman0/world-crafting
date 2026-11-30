@@ -206,6 +206,16 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   three stop-points, the build with an Earth control, an offline check of the radiation at 1.2 bar and the lunar
   benchmark. By its reading the model suits the night's boundary layer over the sea and the rain's timing, gives
   weak evidence on the global mean temperature, and shares PlaSim's shallow-atmosphere limit.
+- The trial ran the same day (`lab` 39eb0ba, from 3a6dbdb; `models/rocke3d/README.md`). The release builds on the
+  compute machine's installed gfortran 15.2.0 and Open MPI 5.0.10 with two patches to its build settings and no
+  install, so the question of an install lapses for now. Its Earth configuration under GISS radiation ran one model
+  month on 8 processes in 185 s beside other runs, 36 minutes and 4.8 core-hours a model year, about twice the speed
+  of the cores behind GISS's published rate, which moves the lunar estimate to about 1.2 to 1.8 hours a model year
+  on 16 cores if 16 processes scale as 8 do. The 2.0 archive holds no lunar template or preset, so a lunar run
+  takes a planet preset as a patch, and SOCRATES is to be had without an account. Open with the author: whether the
+  project takes the model up; SOCRATES, its 1.6 GB of spectral files and the radiation check as the next step; the
+  lunar preset as a patch on 2.0 or the 1.0 line with GISS's published lunar set-up; and a timing on 16 processes
+  with the machine idle.
 - The orbital shield array's search system lives in world-crafting, as a line of the lab's work, with Terluna's array
   as its first case; Terluna's study records stay in Terluna (29 November 2026). `lab/design/array.md` holds the
   review behind the decision: a handoff proposing an NPU-assisted search of the array's designs, checked against
