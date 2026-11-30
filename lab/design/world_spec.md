@@ -345,7 +345,12 @@ on them (`notes/geography.md`):
   sponge's times by the 24-hour day, under which a stated time acts over that time times `sidereal_day`/86,400 s, and
   `stated` 1, the conversion by the sidereal day, under which each acts over its stated length (defect log A15).
   `stated` is refused on a series without the patch, and registry entry A15 warns where PlaSim's conversion makes a
-  time act more than 10% from its statement.
+  time act more than 10% from its statement. `boundary_layer` becomes `NPBL` in fluxmod's namelist through patch 24,
+  written where the run's series holds it: `plasim`, the default, 0, PlaSim's local vertical diffusion alone, and
+  `nonlocal` 1, Holtslag and Boville's boundary layer with explicit entrainment beneath it, whose two explicit
+  fluxes `[nonlocal_boundary_layer]` states (`countergradient`, `entrainment`; `NPBLCG`, `NPBLENT`) (defect log
+  B32). `nonlocal` is refused on a series without the patch, and the registry's
+  `exoplasim-nonlocal-layer-constants` warns where a run takes the scheme more than 10% from Earth's gravity.
 - **The levels.** A run's `levels` is the released model's count, 10 by default, or the table of a set generated
   for the world: `scale_height_m`, a number of metres or "scenario" for the scenario's own at its reference
   temperature, `upper`, the count of the released model's highest half levels kept, and `interfaces_m`, the heights

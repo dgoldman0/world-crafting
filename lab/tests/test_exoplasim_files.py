@@ -180,8 +180,8 @@ def test_the_templates_come_from_the_pinned_archive_alone(tmp_path):
 def test_the_switches_resolve_to_what_the_build_does():
     assert ex.series(DESIGN)[10:] == ('11-ice-weights.patch', ex.PATCH_12, ex.PATCH_13, ex.PATCH_14, ex.PATCH_15,
                                       ex.PATCH_16, ex.PATCH_17, ex.PATCH_18, ex.PATCH_19, ex.PATCH_20, ex.PATCH_21,
-                                      ex.PATCH_22, ex.PATCH_23)
-    assert len(ex.series(DESIGN)) == 23
+                                      ex.PATCH_22, ex.PATCH_23, ex.PATCH_24)
+    assert len(ex.series(DESIGN)) == 24
     first, later = ex.resolve(DESIGN, ex.Calibrations.identity()), ex.resolve(LW_ICE, _given())
     assert (first['twilight'], first['gas_bands'], first['ice_weights']) == ('none', False, 'from-spectrum')
     assert (later['twilight'], later['gas_bands'], later['ice_weights'], later['ice_optics']) == \
@@ -303,6 +303,20 @@ def test_the_switches_resolve_to_what_the_build_does():
     for value in ('sidereal', None, 1, True):
         with pytest.raises(SpecError, match='switches.damping_times is one of'):
             ex.resolve(_with(DESIGN, switches={'damping_times': value}), _given())
+    # The boundary layer: PlaSim's local diffusion alone by default, in a first run as in any other; the nonlocal
+    # scheme as the run states it, refused on a series that lacks patch 24, where PlaSim's resolves as before.
+    assert first['boundary_layer'] == later['boundary_layer'] == 'plasim' == DEFAULTS['switches']['boundary_layer']
+    nonlocal_run = _with(DESIGN, switches={'boundary_layer': 'nonlocal'})
+    assert ex.resolve(nonlocal_run, ex.Calibrations.identity())['boundary_layer'] == 'nonlocal'
+    twenty_three = list(ex.series(DESIGN))[:23]
+    assert twenty_three[-1] == ex.PATCH_23
+    assert ex.resolve({**DESIGN, 'patches': twenty_three}, _given())['boundary_layer'] == 'plasim'
+    with pytest.raises(SpecError, match=f"switches.boundary_layer 'nonlocal' takes {re.escape(ex.PATCH_24)}, which the "
+                                        "run's series lacks"):
+        ex.resolve({**nonlocal_run, 'patches': twenty_three}, _given())
+    for value in ('ysu', None, 1, True):
+        with pytest.raises(SpecError, match='switches.boundary_layer is one of'):
+            ex.resolve(_with(DESIGN, switches={'boundary_layer': value}), _given())
 
 
 # The rules each entry follows.
@@ -384,9 +398,9 @@ def test_the_surface_gust_sets_the_switches_of_the_patches_the_series_holds():
     setting = lambda choice, patches=None: _with({**DESIGN, 'patches': patches or DESIGN['patches']},
                                                  switches={'surface_gust': choice})
     assert DEFAULTS['switches']['surface_gust'] == 'none'
-    assert fluxmod(DESIGN) == {'NGUST': 0, 'NSIMW': 0, 'NWIND10': 1}
-    assert fluxmod(setting('beljaars')) == {'NGUST': 1, 'NSIMW': 0, 'NWIND10': 1}
-    assert fluxmod(setting('beljaars_similarity')) == {'NGUST': 1, 'NSIMW': 1, 'NWIND10': 1}
+    assert fluxmod(DESIGN) == {'NGUST': 0, 'NSIMW': 0, 'NWIND10': 1, 'NPBL': 0}
+    assert fluxmod(setting('beljaars')) == {'NGUST': 1, 'NSIMW': 0, 'NWIND10': 1, 'NPBL': 0}
+    assert fluxmod(setting('beljaars_similarity')) == {'NGUST': 1, 'NSIMW': 1, 'NWIND10': 1, 'NPBL': 0}
     twelve, eleven = (list(ex.series(DESIGN))[:n] for n in (12, 11))
     assert fluxmod(setting('none', twelve)) == {'NGUST': 0} and fluxmod(setting('beljaars', twelve)) == {'NGUST': 1}
     assert fluxmod(setting('none', eleven)) is None
@@ -400,7 +414,7 @@ def test_the_surface_gusts_switches_are_written_into_fluxmods_namelist():
     run = _with(DESIGN, switches={'surface_gust': 'beljaars_similarity'})
     entries = ex.namelists(MOON, OPEN_MOON, run, top=LATER, calibrations=_given())
     assert ex.namelist_texts(entries)['fluxmod_namelist'] == \
-        ' &fluxmod_nl\n NGUST = 1\n NSIMW = 1\n NWIND10 = 1\n /END\n'
+        ' &fluxmod_nl\n NGUST = 1\n NSIMW = 1\n NWIND10 = 1\n NPBL = 0\n /END\n'
 
 
 def test_the_twilights_qualifiers_set_their_entries_where_the_series_holds_patches_15_and_16():
@@ -439,10 +453,10 @@ def test_the_wind_at_10_m_sets_its_entry_where_the_series_holds_patch_17():
     assert DEFAULTS['switches']['wind_10m'] is True and entries(DESIGN)['NWIND10'] == 1
     assert entries(_with(DESIGN, switches={'wind_10m': False}))['NWIND10'] == 0
     windy = _with(DESIGN, switches={'wind_10m': True})
-    assert entries(windy) == {'NGUST': 0, 'NSIMW': 0, 'NWIND10': 1}
+    assert entries(windy) == {'NGUST': 0, 'NSIMW': 0, 'NWIND10': 1, 'NPBL': 0}
     assert entries(windy, ex.Calibrations.identity(), FIRST)['NWIND10'] == 1
     assert entries(_with(windy, switches={'surface_gust': 'beljaars_similarity'})) == \
-        {'NGUST': 1, 'NSIMW': 1, 'NWIND10': 1}
+        {'NGUST': 1, 'NSIMW': 1, 'NWIND10': 1, 'NPBL': 0}
     assert entries({**DESIGN, 'patches': list(ex.series(DESIGN))[:16]}) == {'NGUST': 0, 'NSIMW': 0}
     assert 'NWIND10' in ex.ADDITIONS['fluxmod_namelist']
 
@@ -489,7 +503,7 @@ def test_the_damping_times_set_their_entry_where_the_series_holds_patch_23():
         written = ex.namelists(world, scenario, run, top=top, calibrations=calibrations or _given())['plasim_namelist']
         return {k: written[k] for k in ('NDYNSTEP', 'NDAMPTIME') if k in written}
 
-    assert ex.series(DEFAULTS)[-1] == ex.PATCH_23 and len(ex.series(DEFAULTS)) == 23
+    assert ex.series(DEFAULTS)[22] == ex.PATCH_23
     assert entries(DESIGN) == {'NDYNSTEP': 0, 'NDAMPTIME': 0}
     stated = _with(DESIGN, switches={'damping_times': 'stated'})
     assert entries(stated) == {'NDYNSTEP': 0, 'NDAMPTIME': 1} == entries(stated, ex.Calibrations.identity(), FIRST)
@@ -499,6 +513,38 @@ def test_the_damping_times_set_their_entry_where_the_series_holds_patch_23():
                    ex.TopOfAir(1361.0, 1.0, 'scenario'), EARTH, CONTROL) == {'NDYNSTEP': 0, 'NDAMPTIME': 1}
     assert entries({**DESIGN, 'patches': list(ex.series(DESIGN))[:22]}) == {'NDYNSTEP': 0}
     assert 'NDAMPTIME' in ex.ADDITIONS['plasim_namelist']
+
+
+def test_the_boundary_layer_sets_its_entries_where_the_series_holds_patch_24():
+    """Patch 24: NPBL in fluxmod_namelist where the run's series holds the patch, 0, PlaSim's local diffusion alone, by
+    default, in a first run as in any other; with the nonlocal scheme 1 and the scheme's two parts, each on unless
+    [nonlocal_boundary_layer] takes it off; a series that stops before the patch writes none of the three, so that
+    its build reads a namelist of the names it knows. The run's record holds the parts with the scheme."""
+    names = ('NPBL', 'NPBLCG', 'NPBLENT')
+
+    def entries(run, calibrations=None, top=LATER, world=MOON, scenario=OPEN_MOON):
+        written = ex.namelists(world, scenario, run, top=top, calibrations=calibrations or _given())['fluxmod_namelist']
+        return {k: written[k] for k in names if k in written}
+
+    assert ex.series(DEFAULTS)[-1] == ex.PATCH_24 and len(ex.series(DEFAULTS)) == 24
+    assert DEFAULTS['nonlocal_boundary_layer'] == {'countergradient': True, 'entrainment': True}
+    assert entries(DESIGN) == {'NPBL': 0}
+    on = _with(DESIGN, switches={'boundary_layer': 'nonlocal'})
+    assert entries(on) == {'NPBL': 1, 'NPBLCG': 1, 'NPBLENT': 1} == entries(on, ex.Calibrations.identity(), FIRST)
+    bare = {**on, 'nonlocal_boundary_layer': {'countergradient': False, 'entrainment': True}}
+    assert entries(bare) == {'NPBL': 1, 'NPBLCG': 0, 'NPBLENT': 1}
+    assert entries({**on, 'nonlocal_boundary_layer': {'countergradient': True, 'entrainment': False}}) == \
+        {'NPBL': 1, 'NPBLCG': 1, 'NPBLENT': 0}
+    assert entries(_with(DEFAULTS, switches={'boundary_layer': 'nonlocal'}), ex.Calibrations.identity(),
+                   ex.TopOfAir(1361.0, 1.0, 'scenario'), EARTH, CONTROL) == {'NPBL': 1, 'NPBLCG': 1, 'NPBLENT': 1}
+    assert entries({**DESIGN, 'patches': list(ex.series(DESIGN))[:23]}) == {}
+    assert set(names) <= set(ex.ADDITIONS['fluxmod_namelist'])
+    assert ex.nonlocal_layer(bare) == {'countergradient': False, 'entrainment': True}
+    for given, message in (({'countergradient': True}, r'\[nonlocal_boundary_layer\] states'),
+                           ({'countergradient': 1, 'entrainment': True}, 'nonlocal_boundary_layer.countergradient'),
+                           (None, r'\[nonlocal_boundary_layer\] states')):
+        with pytest.raises(SpecError, match=message):
+            entries({**on, 'nonlocal_boundary_layer': given})
 
 
 def test_the_convection_sets_its_entries_where_the_series_holds_patches_18_to_20():

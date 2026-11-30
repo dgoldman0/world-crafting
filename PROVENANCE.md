@@ -24,8 +24,9 @@ Terluna's runners to pristine upstream sources and recording each group's unifie
 | `models/exoplasim/patches/17-wind-at-10-m.patch` (written 2026-11-16, from Terluna `39c5ee04`, branch `domain/climate`) | `climate/gcm/exoplasim_run.py`: `WIND10_PATCHES` (`WIND10_MOD_EDITS`, `WIND10_FLUX_EDITS`, `WIND10_OUT_EDITS`) | 8c326baeb689ee06 |
 | `models/exoplasim/patches/18-betts-miller-convection.patch`, `19-betts-miller-depth-test.patch`, `20-betts-miller-shallow-cap.patch` (written 2026-11-17, from Terluna `39c5ee04`, branch `domain/climate`) | `climate/gcm/exoplasim_run.py`: `SBM_EDITS` with `SBM_CODE`, `SBM_DEPTH_EDITS`, `SBM_CAP_EDITS`; one line of `climate/gcm/pbl_fortran.py`'s `DIAGNOSTIC_PATCHES` | 8c326baeb689ee06, 66a8edb841195d7e |
 | `models/cm1/patches/lab/10-the-boxs-own-large-scale-vertical-wind-by-the-damped-gravity-wave.patch` (written 2026-11-17, from Terluna `39c5ee04`, unchanged at `29af5c16`, branch `domain/climate`) | `climate/crm/cm1_run.py`: `DGW_PATCHES` (`DGW_DECLARATIONS`, `DGW_BLOCK`, `DGW_INFLOW_SUMS`, `DGW_FLUSH`, `DGW_TABLE`, `DGW_HPBL`) | ba507fc66d1ea4fd |
+| `models/exoplasim/patches/24-nonlocal-boundary-layer.patch` (written 2026-11-30, from Terluna `0800daaf`, the file as `6d0c7077` of `domain/climate` left it) | `climate/gcm/pbl_fortran.py`: `PBL_PATCHES` (`module_edits`, `VDIFF_EDITS`, `PBL_CODE`), without its `DIAGNOSTIC_PATCHES` | 66a8edb841195d7e |
 
-The last nine rows differ. Patches 01 and 02 of `models/cm1/patches/lab/` were written by hand on 2026-11-08 from
+The last ten rows differ. Patches 01 and 02 of `models/cm1/patches/lab/` were written by hand on 2026-11-08 from
 Terluna's edits at `bdda5a07`, with namelist switches added. ExoPlaSim's patches 12 and 13 were written on
 2026-11-11 from Terluna's edit lists at `39c5ee04`, applied to the pinned `fluxmod.f90` without Terluna's
 free-convection and nonlocal boundary-layer patches, which they follow there, and with the air's viscosity derived
@@ -106,7 +107,22 @@ the floor from the wind's `var8`; and `param.F` and the block stop the model on 
 scratch run on 2026-11-17 the part of the lab's `solve1.F` from the large-scale nudging through the table returned the
 bits of that of Terluna's deployed build `moon_omp_rain_law_pbl_wind_gust_aloft_inflow_dgw` (research drive,
 `cm1/build/`, `solve1.F` sha256 `c723f391d1107582…`) in 72 runs on test domains, 36 under each of CM1's flags and
-`-O3 -march=native`, its slots given the lab's values and its record left unwritten.
+`-O3 -march=native`, its slots given the lab's values and its record left unwritten. ExoPlaSim's patch 24 was written
+on 2026-11-30 from Terluna's edit list of its nonlocal boundary layer at `0800daaf`, applied to the pinned
+`fluxmod.f90` after patch 17, where Terluna's list goes over its free-convection patch and before its gust. The
+statements of `pblnl` and `pblcol` are Terluna's and the comments the lab's. The code differs from the list in five
+ways: the switch is `NPBL` where Terluna's is `nlpbl`; the five constants that patch 12 declared for the gust's
+depth are read from there, and the patch declares the other six; two switches of the lab's, `NPBLCG` and
+`NPBLENT`, stand before the countergradient and the entrainment fluxes; `fluxini` stops the run on any value of
+the three switches other than 0 and 1; and `pblnl` leaves each column's record, with two numbers more than
+Terluna's ten, u* and the first depth, in a common block that the column's driver writes out. The Python copy,
+`python/climate/gcm/pbl_scheme.py`, came the same day with its two tests (`python/provenance.json`); on Terluna's
+own 24 test columns at both mixing lengths it returned every number of Terluna's module to the bit, with the
+local diffusion and with the scheme, and the patch's Fortran agrees with the copy to 10⁻¹⁰
+(`python/climate/tests/test_pbl_fortran.py`). The statements of `pblnl` and `pblcol` equal those of Terluna's
+deployed `fluxmod.f90` (research drive, `exoplasim-twilight/exoplasim/plasim/src/`, sha256 `0eadda0bb213cf83…`,
+read on 2026-11-30) but for those departures: the record's length and its two further numbers, the common block
+with its mark, the first depth kept in stable air for the record, and the two switches' tests.
 
 ExoPlaSim's patch 21 and the column of PlaSim's physics (`python/climate/gcm/plasim_column.py`, `plasim_column.f90`,
 `plasim_column_mpi.f90`), written on 2026-11-18, are the lab's own; no code came from Terluna. Terluna's process

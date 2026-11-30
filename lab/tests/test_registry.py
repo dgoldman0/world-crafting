@@ -194,3 +194,34 @@ def test_a15_warns_where_a_damping_time_acts_far_from_its_stated_length_and_the_
     assert 'A15' in checks['checked'] and 'A15' not in {s['id'] for s in checks['stops']}
     # A CM1 case leaves the entry to ExoPlaSim's runs.
     assert 'A15' not in registry.evaluate(ENTRIES, 'cm1', _context())['checked']
+
+
+def test_the_nonlocal_layers_constants_warn_off_earths_gravity_where_a_run_takes_the_scheme():
+    """The entry of the nonlocal boundary layer's eleven constants warns where a run takes the scheme at a gravity more
+    than 10% from Earth's, a proposed threshold: the Open Moon and Mars; the Earth control with the scheme stays
+    silent, and so does every run that keeps PlaSim's diffusion, the default. The entry is open, names the scheme's
+    switch in its test and stops no run."""
+    name = 'exoplasim-nonlocal-layer-constants'
+    entry = {e['id']: e for e in ENTRIES}[name]
+    assert (entry['state'], entry['action'], entry['form']) == ('open', 'warn', 'fit beyond its range')
+    assert entry['when'] == [{'q': 'gravity_m_s2', 'outside': [8.83, 10.79]},
+                             {'config': 'exoplasim.switches.boundary_layer', 'eq': 'nonlocal'}]
+    low, high = entry['when'][0]['outside']
+    assert low == pytest.approx(0.9 * 9.81, abs=0.005) and high == pytest.approx(1.1 * 9.81, abs=0.005)
+    line = next(x for x in (LAB / 'registry' / 'earth_assumptions.toml').read_text().splitlines()
+                if "gravity_m_s2" in x and 'outside' in x)
+    assert '# proposed' in line
+    for constant in ('pbl_b', 'pbl_a', 'pbl_eps', 'pbl_betam', 'pbl_betah', 'pbl_betas', 'pbl_ricrs', 'pbl_ricru',
+                     'pbl_bu', 'pbl_ent', 'pbl_entu'):
+        assert constant in entry['where']
+    warned = lambda *case, **switches: name in {w['id'] for w in registry.evaluate(
+        ENTRIES, 'exoplasim', _plasim_context(*case, **switches))['warnings']}
+    assert warned('moon', 'moon/open-moon', boundary_layer='nonlocal')
+    assert warned('mars', 'mars/breathable-1bar', boundary_layer='nonlocal')
+    assert not warned('earth', 'earth/control', boundary_layer='nonlocal')
+    assert not warned('moon', 'moon/open-moon') and not warned('earth', 'earth/control')
+    checks = registry.evaluate(ENTRIES, 'exoplasim',
+                               _plasim_context('moon', 'moon/open-moon', boundary_layer='nonlocal'))
+    assert name in checks['checked'] and name not in {s['id'] for s in checks['stops']}
+    # A CM1 case leaves the entry to ExoPlaSim's runs.
+    assert name not in registry.evaluate(ENTRIES, 'cm1', _context())['checked']

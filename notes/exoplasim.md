@@ -1,10 +1,11 @@
 # ExoPlaSim on a breathable Moon: correctness, limits and room for improvement
 
-Notes on the twenty-three patches in [../models/exoplasim/](../models/exoplasim/), Terluna's ten, the lab's patch 11,
+Notes on the twenty-four patches in [../models/exoplasim/](../models/exoplasim/), Terluna's ten, the lab's patch 11,
 patches 12 to 20, which the lab wrote from Terluna's surface transfer, its rain from drop sizes, its two corrections
 of the twilight, its wind at 10 m and its simplified Betts–Miller convection, the lab's patch 21, the forcing of a
-column of PlaSim's physics, with that column, the lab's patch 22, the dynamics on the physics' step, and its patch 23,
-the damping times at their stated lengths; the settings that carry the Moon, the level set generated for a world, the offline copies of PlaSim's radiation, surface transfer and
+column of PlaSim's physics, with that column, the lab's patch 22, the dynamics on the physics' step, its patch 23,
+the damping times at their stated lengths, and patch 24, Terluna's nonlocal boundary layer with the lab's switches of
+its parts; the settings that carry the Moon, the level set generated for a world, the offline copies of PlaSim's radiation, surface transfer and
 falling rain in `python/climate/gcm/`, and what in PlaSim stays Earth's. References to Terluna are at commit 186b294
 unless another commit is named; to ExoPlaSim, at the 3.4.2 source distribution.
 
@@ -19,7 +20,7 @@ physical validation of a lunar climate, which no observation can supply.
 
 - Applied with GNU patch to pristine ExoPlaSim 3.4.2, patches 01–10 reproduce the copy every Terluna run
   imported on 2026-10-17 byte for byte (`models/check_patches.sh`; `models/exoplasim/expected.sha256`), and the
-  series of twenty-three gives the sources of `models/exoplasim/expected-series.sha256`.
+  series of twenty-four gives the sources of `models/exoplasim/expected-series.sha256`.
 - Prefixes of the series reproduce the source hashes 32 Terluna runs recorded, so each reported result
   can be rebuilt from the series (`models/exoplasim/runs.json`). The two exceptions are explained there.
 - The deployed copy compiled and ran in Terluna's runs. The lab compiles each point of the series in its store
@@ -641,6 +642,46 @@ share from the top friction's with a run that takes the fix and states the frict
 Terluna's runs had them; run the baseline and the fix to balance; then decide the default together with the stated
 times, weighed for a world's size and rotation (B36), which the switch makes a question of stated days alone.
 
+### The nonlocal boundary layer (patch 24, `NPBL`)
+
+**What it adds.** PlaSim's vertical diffusion is local, so where the air is stable its diffusivity stays small under
+any mixing length, and the Open Moon's sea column keeps a lowest level far moister than the air above it (defect log
+B32). With `NPBL` 1 in `fluxmod_nl`, `vdiff` runs Terluna's nonlocal boundary layer beneath its own diffusion:
+Holtslag and Boville's (1993) profile as CAM3 describes it, with the explicit entrainment flux of Hong, Noh and
+Dudhia (2006). The layer's depth comes from the bulk Richardson number, the diffusivity inside it is the larger of
+the profile's and the local one, and a countergradient flux and an entrainment flux at the depth enter as an explicit
+step ahead of the implicit solve; `NPBLCG` and `NPBLENT`, the lab's, take those two fluxes off one at a time. The
+lab's writer sets it through `switches.boundary_layer`, PlaSim's diffusion alone by default, and the registry's
+`exoplasim-nonlocal-layer-constants` warns where a run takes the scheme more than 10% from Earth's gravity
+(proposed).
+
+**Correctness.** By evidence state:
+
+| Evidence | What it shows | Where |
+|---|---|---|
+| Identity | At the default, Earth's control over 96 steps gives the output and restart of the series of 23 byte for byte, and `vdiff` alone prints every digit of the series before on 24 columns; the unchanged column on the series of 24 returns the stored replay's output of 29 November to the byte | `lab/tests/test_boundary_layer.py`; `python/climate/tests/test_pbl_fortran.py`; `lab/validation/column_nonlocal.json` |
+| Reproduction | The patch's `vdiff`, compiled alone, gives the Python copy's tendencies and the scheme's record to 10⁻¹⁰ on 24 lunar and Earth-like columns at two mixing lengths and five settings of the switches; the copy returns every number of Terluna's module at 0800daaf to the bit on Terluna's own test columns; the column of PlaSim's physics gives the GCM's physics with the scheme bit for bit | `python/climate/tests/test_pbl_fortran.py`, `test_pbl_scheme.py`; `PROVENANCE.md`; `lab/tests/test_boundary_layer.py` |
+| Conservation and limits | The column's sums of σ-thickness times temperature, vapour and wind stay to 10⁻¹² of their content with the scheme whole and without each part; the scales and the profile reach their forms in free convection, with shear, in neutral and in stable air; above the depth the diffusivities are PlaSim's own; on one column in σ the depth goes as 1/g and the velocity scales keep their values | the same two test files |
+| Sensitivity, in a column under one-way forcing | Over the warm lunar day at the turned sea site, every variant of the scheme closes more than half of the night's gap to Terluna's turned CM1 box in the vapour's fall from 0.3 to 6.3 km and in the lowest level's excess, the scheme whole 85% and 90%; by day the scheme carries both measures past that box's, the morning's lowest level 2.8 g/kg drier than CM1's, and leaves seven of the replay check's fourteen day quantities outside their tolerances; the convection scheme fires in none of the variants' evenings | `lab/validation/column_nonlocal.json` |
+
+**Limits.** No GCM run has taken the scheme past 96 steps, so its effect on a climate is unmeasured: the column
+keeps the GCM's dynamics, at one site over one lunar day, and the land site's unchanged column left the GCM beyond
+the replay's tolerances. The day's overshoot follows the grid as well as the scheme: the depth, a median 2.6–2.8 km
+by day against CM1's 1.7–1.9 km, takes in the fifteen levels' interface at 1.8 km, above which one layer reaches
+3.3 km. The eleven constants are Earth's, each a pure number with no test at another gravity. The scheme is driven
+from the surface; a night layer mixed from its cloud's top, as Terluna reads CM1's deeper boxes, lies outside it.
+The explicit step stayed resolved in the column, within 1.7% of a layer in a step at the 90th percentile and below a
+whole layer at every step, and the code holds no bound of its own for vapour beyond the rule of the kept profile. The tests ran under gfortran 13.3.0 alone when the patch
+was written.
+
+**The column of PlaSim's physics** runs the scheme as the GCM does, through the same `fluxstep`, and its driver
+writes the scheme's record of each step to `column_pbl` from the common block the patch fills.
+
+**Room for improvement.** Run the GCM with the scheme beside a baseline from the forcing run's restart, at the
+author's word, and read the day beside the night; test a level set with more layers below 3 km, on which the day's
+depth falls between interfaces; weigh a rule that tops the day's layer lower, and a term driven from the cloud's top
+for the night layers that stand uniform past 6 km; and carry the scheme's depth to the output as a field of its own.
+
 ## Settings and inputs
 
 - **Whole model days** (`runsteps` 17,160): before 2026-09-29 each year ran 17,280 steps and the output
@@ -689,7 +730,7 @@ times, weighed for a world's size and rotation (B36), which the switch makes a q
 | Rain evaporation by one constant (`gamma` 0.01 in `mkrain`), at the series' defaults | Falling rain evaporates a share of each layer's saturation deficit per step, with no drop size or fall speed: 29% of PlaSim's rain on the Moon, an ordinary share on Earth, against 61% in CM1's corrected boxes; matching them takes 0.027 over the sea and about 0.046 over land (05b1384, 30e7f83) | Rain evaporated from its drops' sizes and fall speeds, patch 14 (`NEVAPPREC` 2), with the fall law computed for the world; it stays off until the Earth control's test, and the snow's sublimation keeps `gamma` (defect log B30) |
 | With `NEVAPPREC` 2: the rule and the two sizes of the rain's births, a calibration; Morrison's ventilation coefficients, his fits for the vapour's diffusivity and the air's viscosity, the breakup law's form and the density factor's exponent 0.54 | The lab has one calibration of the births, Terluna's for the Open Moon on fifteen levels, from CM1 boxes that ran Earth's warm-rain rates and Earth-sized ice. Gravity enters the layers' depths, the fall law's table, the bounds, the cap and the breakup's lengths explicitly, and the fits are for air of Earth-like composition | A calibration of the births for each world and level set, from boxes with the warm rain and the ice at the world's gravity; the snow's sublimation by its flakes, once assessed |
 | Earth's σ levels near the ground | At the Moon's 51 km scale height the lowest layer spans 0–1.73 km and one layer 6.4–13.7 km: the bottom layer averages away the 1.4–2.3 kJ/kg of moist static energy that CM1's afternoon and evening updraughts draw from the surface layer, and CM1's 6 km night boundary layer and its clouds' 7–8 km tops fall inside one layer (697ac36, 03e7c41) | A level set generated for the world from its scale height and the heights its study states, through the run's `levels` ("Levels for a world", above); Terluna's values for the Moon give its fifteen levels, the lowest near 0.3 km, at about 1.6 times a ten-level run's cost, each set with a longwave refit on its own columns. The released ten stay the default (defect log B31) |
-| Vertical diffusion's mixing lengths (160 m for momentum, 438 m for heat and vapour) and its least wind shear of 1 m/s (`zumin`) | Over the Near-side Sea after midnight CM1's October box mixes to 6.5 km and the GCM to 4.3 km, while Terluna's later sea boxes stand at 3.2–5.0 km and every box keeps its vapour more nearly uniform than the GCM; through the day CM1 carries 28–112 W/m² of vapour up through 5.2 km, mostly by resolved motion, where PlaSim's median diffusivity is 0.1–0.3 m²/s (21d98fc; defect log B32) | Lengths scaled with gravity, which in the lab's column leave the sea's night layer within 0.3 km of its depth and widen the vapour's fall to 6.3 km, short of the mark for a GCM run (`lab/validation/column_mixing.json`); a nonlocal scheme with explicit entrainment, tested in single columns, brings the land's afternoon mixed layer down toward CM1's and misses the sea's night, where Terluna reads CM1's 10–12 W/m² of heat carried down through 6–7 km as entrainment driven from the cloud's top (6d0c707; defect log B32). In the surface transfer, where the same `zumin` floors the wind, patch 12's gust takes its place with `NGUST` 1 |
+| Vertical diffusion's mixing lengths (160 m for momentum, 438 m for heat and vapour) and its least wind shear of 1 m/s (`zumin`) | Over the Near-side Sea after midnight CM1's October box mixes to 6.5 km and the GCM to 4.3 km, while Terluna's later sea boxes stand at 3.2–5.0 km and every box keeps its vapour more nearly uniform than the GCM; through the day CM1 carries 28–112 W/m² of vapour up through 5.2 km, mostly by resolved motion, where PlaSim's median diffusivity is 0.1–0.3 m²/s (21d98fc; defect log B32) | Lengths scaled with gravity, which in the lab's column leave the sea's night layer within 0.3 km of its depth and widen the vapour's fall to 6.3 km, short of the mark for a GCM run (`lab/validation/column_mixing.json`); a nonlocal scheme with explicit entrainment, which in Terluna's single columns brings the land's afternoon mixed layer down toward CM1's and misses the sea's night against the October box, where Terluna reads CM1's 10–12 W/m² of heat carried down through 6–7 km as entrainment driven from the cloud's top (6d0c707; defect log B32). The scheme is patch 24 of the lab's series, `NPBL`, off by default: in the lab's column at the turned sea site it closes 85% of the night's gap to Terluna's turned box in the vapour's fall and 90% in the lowest level's excess, and by day it mixes the lowest levels past that box's (`lab/validation/column_nonlocal.json`); a GCM run awaits the author's decision. In the surface transfer, where the same `zumin` floors the wind, patch 12's gust takes its place with `NGUST` 1 |
 | Free-convection constant over water, 0.0016 m s⁻¹ K⁻¹ᐟ³ (Miller, Beljaars and Palmer 1992), at the series' defaults | Its tank law goes as (g/p_s)^⅓, 0.00083 on the Moon; at that value the Near-side Sea's evaporation falls from 3.82 to 3.62 mm/day, against CM1's 2.98 (b182515) | Beljaars's gust with the similarity over ice-free water, patches 12 and 13 (`NGUST`, `NSIMW`), which drop the term; they stay off until the Earth control's test, and Terluna's lunar value of the constant has no patch here (defect log B33) |
 | With `NSIMW` 1: Charnock's 0.0185, the 2.85 mm cap on the sea's roughness, Fairall's roughness for heat and vapour, Paulson's functions, and Sutherland's two constants for the dynamic viscosity of Earth's dry air (`SIMW_MUB`, `SIMW_MUS`), which the lab's writer leaves at the patch's defaults in every run; with `NGUST` 1: β = 1 and the depth rule's constants | Unmeasured. Gravity enters w*, the Richardson numbers, z/L and Charnock's relation explicitly, and the kinematic viscosity takes each column's own density under Earth's dry air's dynamic viscosity, while the cap and Fairall's lengths are fits to Earth's seas | The sea's roughness from the ensemble's wave model at the world's gravity; large-eddy runs at that gravity for β and the depth; the dynamic viscosity of the scenario's own air, written by the adapter |
 | PlaSim's roughness: Charnock's 0.018 u*²/g over the sea with a floor of 1.5 × 10⁻⁵ m, 10⁻³ m over sea ice and 2 m over land | Gravity enters Charnock's relation and the constant and floor stay Earth's; at 2 m/s in neutral air PlaSim's sea roughness stands at 0.51 of the similarity's on the Moon, and a wind at 10 m on it runs 5.4% stronger (defect log B41) | The sea's roughness from the ensemble's wave model at the world's gravity; over land, a roughness and displacement height from the world's surface |
@@ -715,6 +756,10 @@ drivers read GCM output (netCDF) and Terluna's column choices; their column arit
 released and with patches 12 and 13, so that the patches' Fortran can be tested against them without the GCM.
 Reproduction: `surflx` from the patched source, compiled alone, gives their transfer coefficients to 10⁻¹⁰ ("The gust
 and the similarity over water", above).
+
+`python/climate/gcm/pbl_scheme.py` repeats `vdiff` on one column, as released and with patch 24's nonlocal boundary
+layer beneath it, so that the patch's Fortran can be tested against it without the GCM. Reproduction: `vdiff` from
+the patched source, compiled alone, gives its tendencies to 10⁻¹⁰ ("The nonlocal boundary layer", above).
 
 `python/climate/gcm/rain_drops.py` repeats `mkrain` with patch 14's rain on columns of any world, and computes what
 a run of the patch takes for a world from its air at 2 m: the namelist's entries and, through
@@ -752,3 +797,5 @@ gives the copy's tendencies and precipitation to 10⁻¹⁰ ("Rain from its drop
    troposphere held to the GCM's, before it tests the boundary layer's mixing; and, the twin runs of 30 November 2026
    having sized patch 22's step and patch 23's damping times from one baseline, separate the diffusion's share of
    patch 23's effect from the friction's and run the baseline and the fixes to balance.
+16. Run the GCM with patch 24's nonlocal boundary layer beside a baseline, at the author's word, and read its day,
+   where the column's lowest levels mixed past CM1's, beside its night, where the column met its mark.
