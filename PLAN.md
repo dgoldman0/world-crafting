@@ -227,6 +227,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   Open Moon is therefore the fix on, the diffusion at its stated times and the friction at those two times, the
   run already made, 0.58 K cooler than the baseline. It is the damping under which the design climate is locked
   again, and the friction's want of an anchor on the Moon is stated wherever the rain's timing over the sea is read.
+- The nonlocal boundary layer, patch 24, becomes a setting of the Open Moon's runs, with the corrected damping
+  above (30 November 2026). The Open Moon's study states both; the model's defaults stay as released, each patch
+  off. The configuration is checked by one run to its level before the design climate is locked again, and the
+  scheme's deeper layer by day, a land site's halved afternoon rain and levels below 3 km stay on its list of tests.
+- The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
+  defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
+  with A14, whose effect is now sized at 0.53 K (30 November 2026).
+- The draft report on CM1's threaded loops stays in the repository, unsent (30 November 2026): after the report on
+  ExoPlaSim that a pending fix had already covered, a report upstream waits until the author asks for one.
 - ROCKE-3D gets a first trial within the lab, as a third model beside ExoPlaSim and CM1, at version 2.0: its build
   on the compute machine with the toolchain installed there and, where it builds, a short Earth run for a measured
   speed. Any install on that machine is decided after the build's outcome, and whether the project takes the model
