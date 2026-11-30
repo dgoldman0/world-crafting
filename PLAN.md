@@ -218,6 +218,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
 - How the nonlocal scheme's overshoot by day weighs against its mark by night is decided once its GCM run beside a
   baseline has reported (30 November 2026). The run has reported, above: the column's overshoot by day stays away
   in the coupled run, and the day's cost is the layer's depth and a land site's afternoon rain.
+- The top friction of the Open Moon's GCM stays as weak as it has acted, stated openly: with patch 23's fix on, its
+  times on the top two levels are stated at 546 and 2,732 days in place of 20 and 100, on the condition that
+  Titan's observations concur (30 November 2026). By the sources read they do in direction: models of Titan reach
+  its observed winds only under weak dissipation aloft, and one group names its top damping layers as a sink of
+  angular momentum (`lab/design/gap_series.md`, section 4); a second source on the same point refused the reader
+  and stands as a search summary. With the Earth control's reading of the diffusion, the corrected damping for the
+  Open Moon is therefore the fix on, the diffusion at its stated times and the friction at those two times, the
+  run already made, 0.58 K cooler than the baseline. It is the damping under which the design climate is locked
+  again, and the friction's want of an anchor on the Moon is stated wherever the rain's timing over the sea is read.
 - ROCKE-3D gets a first trial within the lab, as a third model beside ExoPlaSim and CM1, at version 2.0: its build
   on the compute machine with the toolchain installed there and, where it builds, a short Earth run for a measured
   speed. Any install on that machine is decided after the build's outcome, and whether the project takes the model
