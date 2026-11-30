@@ -1308,8 +1308,8 @@ processes, on the laptop under gfortran 13.3.0. None of these validates a climat
 **Limits.**
 
 - The fix's effect is sized on one climate, and it is large (below): on the Moon the fix strengthens the horizontal
-  diffusion and the top levels' friction 27.3 times at once, the runs leave the two shares unseparated, and none of them
-  reached balance in its ten model years.
+  diffusion and the top levels' friction 27.3 times at once, three quarters of its cooling comes through the friction,
+  and the climate follows the damping through the whole range between PlaSim's conversion and the stated times.
 - The times themselves keep the values PlaSim's developers chose for Earth's T21 (defect log B36). With the switch
   on, the Moon's diffusion acts at those stated times on a sphere whose smallest wave spans 520 km against Earth's
   1,906 km, and B36's test, the four times multiplied by the radius ratio of 0.27, then runs with the switch on in
@@ -1342,12 +1342,65 @@ radiation at the top and in the largest zonal-mean wind the single effects' sum 
 peak of the two-day test stayed away: the largest wind of any output reached 58% of the advective limit with this fix
 and 55% with both, in the first year, and 14–20 m/s afterwards, against 66% in the baseline.
 
-What the runs leave open bounds their use. No run reached balance, so where the model settles with the fix is unread.
-The diffusion's and the friction's shares are unseparated: a run with the fix and the friction's stated times multiplied
-by 27.3 would hold the friction where Terluna's runs had it and show the diffusion's share. And the stated times are
-PlaSim's for Earth (defect log B36) with a friction of 20 and 100 days on the top two levels, so the run with the fix
-shows what those statements do on the Moon and makes no claim that they suit it. Whether the fix becomes a default, with
-which stated times, and the paper's count of A15 are the author's decisions.
+**The follow-up: the fix's parts, where the runs settle, the spectra, the heat and a sweep (30 November 2026).** Eight
+more runs from the same restart, build and process count took up what the four left open
+(`lab/validation/twin_runs_a15_followup.json`; the rules' fourth to sixth amendments, research drive,
+`agents/twin_runs/rules.md`). Each run that states other times was checked, before it started, against the model's own
+print of the days each rate acts over.
+
+*The two parts.* Two runs gave the fix to one part at a time, the other part's times stated 27.32 times longer so that
+it acted as in the baseline. Over years 6 to 10 the friction alone, 20 and 100 days on the levels at σ 0.04 and 0.12,
+cooled the global surface by 5.66 K, 0.76 of the fix's 7.46 K, and carried about four fifths of the change in the net
+radiation at the top, the column vapour and the sea site's B_L, and all of the fall of the winds aloft, the
+root-mean-square wind on the second level standing at 3.8 m/s against the fix's 4.1. The diffusion alone cooled the
+surface by 0.58 K, carried 0.73 of the fall in cloud cover and about half of the fall in rain, left the large-scale
+winds near the baseline's, and raised the largest wind of any output to 34.7 m/s, 76% of the advective limit. The two
+parts add within the noise in the rain, the vapour, the cloud and the net radiation, and their sum falls 1.2 K short of
+the pair's cooling.
+
+*Where the runs settle.* Carried to year 30, the baseline levelled at 305.11 K over years 26 to 30 (standard deviation
+0.05 K, net radiation at the top +0.14 W/m²), 4.2 K above Terluna's years 45 to 49. The run with the fix reached its
+lowest yearly mean, 294.16 K, in year 23 and rose to 294.70 K in year 30, with +0.59 W/m² at the top over years 26 to
+30, so it stands 10.5 K below the baseline and still adjusts by tenths of a kelvin. No output of either run held a
+surface below freezing, snow or sea ice; with the fix the coldest surface of any output was 278.3 K, and the surface at
+86° N stood 6 K below the tropics'.
+
+*The spectra.* PlaSim's diffusion at T21 acts on wavenumbers 16 to 21 alone (`NHDIFF` 15, `NDEL` 2). Under PlaSim's
+conversion, where it acts 27.3 times more slowly than stated, the kinetic energy of the output's fields at wavenumbers
+18 to 21 stands at 0.51, 0.63 and 0.82 of that at 8 to 12 at σ 0.21, 0.44 and 0.86, and the humidity's variance at 1.52,
+1.08 and 0.89, rising toward the truncation aloft, the mark of too little diffusion. At the stated times the kinetic
+spectrum falls with a slope of −5.4 to −6.1 over wavenumbers 17 to 21 against −0.8 to −1.4 over 8 to 16, and the
+humidity's variance at the tail stands at 0.05 to 0.19 of the middle's. The temperature's spectrum keeps a slope between
+−1.3 and −1.6 in every run.
+
+*The heat.* `mkdheat` returns the kinetic energy that the friction and the diffusion of vorticity and divergence remove,
+the friction's as heat at each grid point and the diffusion's as heat spread over each level, under `NDHEAT` 1, the
+model's default and these runs' setting; the diffusion of temperature and humidity removes no kinetic energy, and the
+Newtonian cooling and the sponge are off. Sized from the output's interval means, a lower bound, the three remove 0.03
+W/m² in the baseline and 0.12 to 0.17 W/m² with the fix, and the diffusion of temperature and humidity on sigma
+surfaces, weighted by the surface pressure over the relief, changes the column's heat by −0.08 and by +0.27 to +0.37
+W/m² with the fix. Against a change of 6.0 W/m² in the net radiation at the top and a feedback of 1.4 to 1.7 W/m² per
+kelvin read from the extensions, energy dropped by the damping accounts for no real share of the cooling, which follows
+the circulation that the friction stops.
+
+*A sweep.* Four runs with every stated time multiplied by 13.66, 6.83, 3.415 and 1.708 join the baseline (27.32) and the
+fix (1) in a series that halves. Over years 6 to 10 the global surface temperature read 303.96, 303.54, 302.51, 300.15,
+297.90 and 296.50 K: every halving moved it, the first by less than twice s, and no range of the factor left the
+temperature, the rain, the vapour or the winds level. The cloud cover, the net radiation and the sea site's B_L levelled
+off from 3.4 times down, and the sea site's rain changed between 6.8 and 3.4 times from an afternoon rain (night share
+0.12 to 0.22) to a night rain (0.74 to 0.84). By the rule fixed before the sweep, the kinetic spectrum keeps one slope
+to the truncation at 13.7 times the stated times at all three levels and at 6.8 times at two of them, piles up at the
+top level at 27.3 and falls off from 3.4 times down; the humidity's variance falls toward the truncation at every level
+from 6.8 times down.
+
+*What this leaves.* The climate of the lab's Moon follows a numerical setting through the whole range, most of it
+through a friction whose 20 and 100 days are PlaSim's preset for the top two of ten levels and which acts here on the
+level where the baseline's jet peaks. The spectra bound the diffusion alone: PlaSim's conversion leaves it too weak on
+the Moon, the stated times cut the last five wavenumbers hard, and times 7 to 14 times the stated keep the spectrum's
+slope, while the 0.27 times the stated that defect B36 proposed lies beyond the strong end of that range. A run that
+takes the fix with the friction held as the baseline has it and the diffusion's times 7 to 14 times the stated, read
+beside an Earth control's spectra, would test the middle the spectra point to. The fix's default, the friction's levels
+and times, the diffusion's times and the paper's count of A15 are the author's decisions.
 
 **The column of PlaSim's physics** takes no counterpart of the switch. Its replay computes the physics' tendencies
 alone, the damping acts in `spectrald`, and what the damping does reaches the column inside the dynamics' tendencies

@@ -209,12 +209,14 @@ revises this section with the ports.
     still to be timed. The day timed is the first from a cold start, ahead of developed convection.
   - **The GCM's first runs on the compute machine** were the twin runs for A14 and A15 (30 November 2026,
     `lab/validation/twin_runs_a14_a15.json`): four runs of ten model years, each on 4 processes, side by side in about
-    35 minutes, 199–222 s a model year against 177 s for a run alone, with 2.9 GB of raw output a run. A plain `mpirun`
-    of Open MPI 5 binds a run's processes to the first cores, so runs side by side start with `--bind-to none`; the
-    lab's GCM runner, once built, is to place them. The raw output's postprocessor `burn7.x` lacks its netCDF C++
-    library in the lab's environment on both machines, and the runs' grid fields came from ExoPlaSim's Python
-    postprocessor with its transform compiled beside the runs; a reader of the GCM's raw output belongs to the runner's
-    work.
+    35 minutes, 199–222 s a model year against 177 s for a run alone, with 2.9 GB of raw output a run. A plain
+    `mpirun` of Open MPI 5 binds a run's processes to the first cores, so runs side by side start with
+    `--bind-to none`; the lab's GCM runner, once built, is to place them. The raw output's postprocessor `burn7.x` lacks its
+    netCDF C++ library in the lab's environment on both machines, and the runs' grid fields came from ExoPlaSim's
+    Python postprocessor with its transform compiled beside the runs; a reader of the GCM's raw output belongs to the
+    runner's work. Their follow-up of the same day, two runs that separate the fix's parts, four that sweep the
+    damping times and two extensions of twenty model years (`lab/validation/twin_runs_a15_followup.json`), ran four to
+    six side by side at 37 to 51 minutes for ten model years, and left 28.8 GB more of raw output.
 - **Stage 5** runs the reference tools and so waits for a quiet machine.
   - The ledger takes about 40 minutes of solving on 6 threads, and the ledger step itself about 9 minutes.
     Its optics caches take 0.1–0.4 GB each (`notes/reference_radiation.md`, section 3).
