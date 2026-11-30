@@ -260,7 +260,7 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   the trial stopped at the failed reading. Open with the author: the 12-band files with their excess stated, a
   spectral file made for this air, or first a third reference to settle which of the two is nearer; and the
   judgment calls.
-- The failure was traced the same day, at the author's word to settle first which code is nearer (`lab` d65d8d8,
+- The failure was traced the same day, at the author's word to settle first which code is nearer (`lab` 9907389,
   from 4130447; `models/rocke3d/README.md`, `notes/reference_radiation.md`, `lab/validation/rocke3d_radiation.json`).
   Its first run had compared unlike columns, the reference taking gravity at each layer's height and SOCRATES one
   gravity, 5.3% apart in air on the lunar column; with the reference's layer masses the outgoing longwave agrees
