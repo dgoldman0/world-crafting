@@ -17,7 +17,9 @@ registry tests.
 A run's levels are the released model's own, an integer count, or a set generated from the heights the run states
 (`derive.levels`; python/climate/gcm/levels.py). A generated set is written into plasim_namelist as NEQSIG -1, its
 half levels in SIGH and PlaSim's friction on its top two levels in TFRC, and a calibration whose rows hold one value
-for each layer states the half levels it is laid on, which a run on a generated set requires to be its own.
+for each layer states the half levels it is laid on, which a run on a generated set requires to be its own. A run
+that states the friction's times on its highest levels (`top_friction_days`) has them in TFRC in place of PlaSim's
+preset, on the released levels as on a generated set (`top_friction`).
 """
 from __future__ import annotations
 
@@ -123,6 +125,10 @@ PATCH_22 = '22-dynamics-step-from-physics.patch'
 # over its stated length.
 DAMPING_TIMES = {'plasim': 0, 'stated': 1}
 PATCH_23 = '23-damping-times-by-sidereal-day.patch'
+# The Rayleigh friction on the highest levels (TFRC; plasim.f90, readnl): PlaSim's own preset, 20 and 100 days on the
+# top two levels where it is compiled for ten, which the lab carries to a generated set (`level_entries`); or the times
+# a run states, in days of 24 hours from the top level down.
+TOP_FRICTION_PRESET = 'plasim'
 # The boundary layer (patch 24, NPBL; defect log B32): PlaSim's local vertical diffusion alone; or the nonlocal
 # boundary layer beneath it, Holtslag and Boville's (1993) profile with the explicit entrainment of Hong, Noh and
 # Dudhia (2006), whose two explicit fluxes [nonlocal_boundary_layer] can take off one at a time (NPBLCG, NPBLENT).
@@ -176,8 +182,8 @@ GENERATED_LEVELS = (('plasim_namelist', 'NEQSIG'), 'for a generated level set th
                                                    'reads its half levels from SIGH, where configure writes its '
                                                    'vtype, 0 (exoplasim/__init__.py:2602)')
 # The entries the lab adds to configure's, by name before any index: the random seed, the clear-sky and heating
-# diagnostics, a generated set's half levels and top friction, PlaSim's water continuum, and the patch series' switches
-# and calibrations.
+# diagnostics, a generated set's half levels and top friction, a run's stated top friction, PlaSim's water continuum,
+# and the patch series' switches and calibrations.
 ADDITIONS = {
     'plasim_namelist': ('SEED', 'NDIAGCF', 'NDIAGGP', 'SIGH', 'TFRC', 'NCOLFORCE', 'NCOLDUMP', 'NDYNSTEP',
                         'NDAMPTIME'),
@@ -657,6 +663,9 @@ def namelists(world: dict, scenario: dict, run: dict, *, top: TopOfAir,
         plasim['NDAMPTIME'] = DAMPING_TIMES[switches['damping_times']]
     level_set = derive.levels(run, world, scenario)
     plasim.update(level_entries(level_set, run, where))     # nothing for the released model's own levels
+    friction = top_friction(run, level_set['count'], where)
+    if friction is not None:                                # the run's own times, in place of PlaSim's preset
+        plasim['TFRC'] = friction
 
     planet = entries['planet_namelist']
     planet.update(GSOL0=_check_top(top, scenario, calibrations), GASCON=gas_constant(scenario), GA=g,
@@ -762,6 +771,25 @@ def level_entries(level_set: dict, run: dict, where: str) -> dict:
         return levels.namelist_entries(level_set['half_levels'])
     except ValueError as error:
         raise SpecError(f'{where}: {error}') from None
+
+
+def top_friction(run: dict, count: int, where: str) -> tuple | None:
+    """TFRC, in seconds, where a run states the Rayleigh friction's times on its highest levels
+    (`top_friction_days`): a time in days of 24 hours for each level from the top down, 0 for a level without friction,
+    and no friction on the levels below those stated. None where the run keeps 'plasim', PlaSim's preset of 20 and 100
+    days on the top two of its ten levels, which `level_entries` carries to a generated set. PlaSim reads TFRC after
+    its preset (plasim.f90, readnl), so a stated list replaces the preset on the released levels too. The times act
+    over their stated lengths where the run converts its damping times with the sidereal day (patch 23,
+    `switches.damping_times` 'stated'); under PlaSim's conversion each acts over sidereal_day/86,400 s times its
+    length (defect log A15)."""
+    stated = run.get('top_friction_days', TOP_FRICTION_PRESET)
+    if stated == TOP_FRICTION_PRESET:
+        return None
+    if not isinstance(stated, (list, tuple)) or not 1 <= len(stated) <= count:
+        raise SpecError(f"{where}: top_friction_days is {TOP_FRICTION_PRESET!r}, PlaSim's preset, or a list of 1 to "
+                        f"{count} times in days from the run's top level down, where the run states {stated!r}")
+    days = [_nonnegative(value, f'{where}: a time of top_friction_days') for value in stated]
+    return tuple(day * derive.DAY_S for day in days) + (0.0,) * (count - len(days))
 
 
 def _rain_entries(switches: dict, cal: Calibrations, where: str) -> dict:

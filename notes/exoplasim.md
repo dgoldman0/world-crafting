@@ -800,10 +800,11 @@ gives the copy's tendencies and precipitation to 10⁻¹⁰ ("Rain from its drop
    control's test.
 15. Take the column of PlaSim's physics through a replay of a settled warm climate, with short replays or a free
    troposphere held to the GCM's, before it tests the boundary layer's mixing; and, the twin runs of 30 November 2026
-   and their follow-up having sized and separated patch 22's step and patch 23's damping, and an Earth control having
-   placed the diffusion at its stated times, choose the top friction's levels and times, firm that reading with a
-   settled Earth control, and lock the design climate again under the damping chosen.
-16. Decide the place of patch 24's nonlocal boundary layer in the Open Moon's runs: in its GCM run of 30 November
-   2026 it met the night's mark and left the global climate as it was, with a boundary layer deeper than CM1's by
-   day and by night and half of a land site's afternoon rain; a rule for the day's depth, more levels below 3 km
-   and the run under the settled damping are the tests that remain.
+   and their follow-up having sized and separated patch 22's step and patch 23's damping, an Earth control having
+   placed the diffusion at its stated times, and the top friction being held at the lengths it acted over (the
+   Open Moon's `design_corrected`, 30 November 2026), firm the spectra's reading with a settled Earth control and
+   lock the design climate again under that damping.
+16. Test patch 24's nonlocal boundary layer, a setting of the Open Moon's runs since 30 November 2026, for a rule
+   of the day's depth and on more levels below 3 km: in its GCM run of that day it met the night's mark and left the
+   global climate as it was, with a boundary layer deeper than CM1's by day and by night and half of a land site's
+   afternoon rain.

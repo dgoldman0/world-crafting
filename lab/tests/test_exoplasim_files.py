@@ -781,6 +781,74 @@ def test_a_generated_set_states_its_half_levels_and_the_top_friction_and_changes
     assert derive.level_count(FIFTEEN) == 15 and derive.levels(FIFTEEN) == found      # a stated height needs no world
 
 
+CORRECTED = STUDY.gcm['design_corrected'].settings
+STATED_FRICTION_S = (47208960.0, 236044800.0)         # 546.4 and 2,732 days
+
+
+def test_a_stated_top_friction_replaces_plasims_preset_and_the_default_states_none():
+    """`top_friction_days`: 'plasim', the default, writes no TFRC on the released levels, where PlaSim presets 20 and
+    100 days on its top two, and the preset's on a generated set. A list of days from the top level down is written in
+    seconds with no friction below it, on the released ten as on Terluna's fifteen, and changes no other entry of any
+    namelist. Earth's control and the Open Moon's design keep the preset."""
+    assert DEFAULTS['top_friction_days'] == 'plasim' == DESIGN['top_friction_days'] == ex.TOP_FRICTION_PRESET
+    assert ex.top_friction(DESIGN, 10, 'a run') is None and ex.top_friction({}, 10, 'a run') is None
+    stated = {**DESIGN, 'top_friction_days': [546.4, 2732.0]}
+    ten, mine = (ex.namelists(MOON, OPEN_MOON, run, top=LATER, calibrations=_given()) for run in (DESIGN, stated))
+    assert {name for name in ten if ten[name] != mine[name]} == {'plasim_namelist'}
+    assert {key: value for key, value in mine['plasim_namelist'].items() if ten['plasim_namelist'].get(key) != value} \
+        == {'TFRC': STATED_FRICTION_S + (0.0,) * 8}
+    assert ex.text(mine['plasim_namelist']['TFRC']) == '47208960.0,236044800.0,' + ','.join(['0.0'] * 8)
+    preset, fifteen = (ex.namelists(MOON, OPEN_MOON, run, top=LATER, calibrations=_given())['plasim_namelist']
+                       for run in (FIFTEEN, {**FIFTEEN, 'top_friction_days': [546.4, 2732.0]}))
+    assert set(fifteen) == set(preset) and {key for key in fifteen if fifteen[key] != preset[key]} == {'TFRC'}
+    assert fifteen['TFRC'] == STATED_FRICTION_S + (0.0,) * 13 and ex.text(preset['TFRC']) == TERLUNA_TFRC
+    # One level's time, a level without friction, and the friction off.
+    assert ex.top_friction({'top_friction_days': [30.0]}, 10, 'a run') == (2592000.0,) + (0.0,) * 9
+    assert ex.top_friction({'top_friction_days': [0.0, 100.0, 50]}, 10, 'a run')[:4] == (0.0, 8640000.0, 4320000.0, 0.0)
+    assert ex.top_friction({'top_friction_days': [0.0]}, 5, 'a run') == (0.0,) * 5
+    earth = ex.namelists(EARTH, CONTROL, DEFAULTS, top=ex.TopOfAir(1361.0, 1.0, 'scenario'),
+                         calibrations=ex.Calibrations.identity())
+    assert 'TFRC' not in earth['plasim_namelist'] and 'TFRC' in ex.ADDITIONS['plasim_namelist']
+
+
+@pytest.mark.parametrize('stated', ['none', [], [20.0] * 11, [-1.0, 100.0], [20.0, 'x'], [True, 100.0], [math.nan],
+                                    20.0, {'days': [20.0, 100.0]}])
+def test_a_top_friction_the_adapter_cannot_write_is_refused(stated):
+    """A setting other than 'plasim' or a list of 1 to the level count of finite times from 0 up is refused."""
+    with pytest.raises(SpecError, match='top_friction_days'):
+        ex.namelists(MOON, OPEN_MOON, {**DESIGN, 'top_friction_days': stated}, top=LATER, calibrations=_given())
+
+
+def test_the_open_moons_corrected_design_states_its_damping_its_friction_and_its_boundary_layer():
+    """`design_corrected` beside `design` (PLAN.md, 30 November 2026), on the released ten levels and on Terluna's
+    fifteen: plasim_namelist gains NDAMPTIME 1 and the friction's 546.4 and 2,732 days on the top two levels,
+    fluxmod_namelist NPBL 1 with both of the scheme's fluxes, and no other entry of any namelist differs. `design`
+    keeps PlaSim's conversion, its preset friction and its diffusion alone, and patch 22's step stays off in both."""
+    for base, corrected in ((DESIGN, CORRECTED), (FIFTEEN, {**CORRECTED, 'levels': OPEN_MOON_LEVELS})):
+        a, b = (ex.namelists(MOON, OPEN_MOON, run, top=LATER, calibrations=_given()) for run in (base, corrected))
+        count = derive.level_count(base)
+        differing = {(name, key): b[name].get(key) for name in b for key in set(a[name]) | set(b[name])
+                     if a[name].get(key) != b[name].get(key)}
+        assert differing == {('plasim_namelist', 'NDAMPTIME'): 1,
+                             ('plasim_namelist', 'TFRC'): STATED_FRICTION_S + (0.0,) * (count - 2),
+                             ('fluxmod_namelist', 'NPBL'): 1, ('fluxmod_namelist', 'NPBLCG'): 1,
+                             ('fluxmod_namelist', 'NPBLENT'): 1}
+        assert (a['plasim_namelist']['NDAMPTIME'], a['fluxmod_namelist']['NPBL']) == (0, 0)
+        assert a['plasim_namelist']['NDYNSTEP'] == 0 == b['plasim_namelist']['NDYNSTEP']
+    assert ex.resolve(CORRECTED, _given(), MOON)['damping_times'] == 'stated'
+    assert ex.resolve(CORRECTED, _given(), MOON)['boundary_layer'] == 'nonlocal'
+
+
+@needs_archive
+def test_the_corrected_designs_entries_are_written_into_the_namelists():
+    texts = ex.namelist_texts(ex.namelists(MOON, OPEN_MOON, CORRECTED, top=LATER, calibrations=_given()))
+    plasim, fluxmod = texts['plasim_namelist'].splitlines(), texts['fluxmod_namelist'].splitlines()
+    assert ' NDAMPTIME = 1' in plasim and ' NDYNSTEP = 0' in plasim
+    assert ' TFRC = 47208960.0,236044800.0,' + ','.join(['0.0'] * 8) in plasim
+    assert [line for line in fluxmod if line.split()[0].startswith('NPBL')] == [' NPBL = 1', ' NPBLCG = 1',
+                                                                             ' NPBLENT = 1']
+
+
 @needs_archive
 def test_a_generated_sets_entries_are_written_into_plasims_namelist():
     entries = ex.namelists(MOON, OPEN_MOON, FIFTEEN, top=LATER, calibrations=_given())

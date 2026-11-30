@@ -30,6 +30,18 @@ levels = 10                                    # the released model's own ten si
                                                # 600 m (TERLUNA_OPEN_MOON_LEVELS). The released levels are the
                                                # default, and the Earth control's test of a generated set is ahead
                                                # (PLAN.md)
+top_friction_days = "plasim"                   # TFRC, the Rayleigh friction on the highest levels. "plasim" keeps
+                                               # PlaSim's preset, 20 and 100 days on the top two of its ten levels,
+                                               # which a generated set carries in TFRC. A study states its own times
+                                               # in its place, in days of 24 hours from the top level down, 0 for a
+                                               # level without friction, and none below those stated:
+                                               #   "top_friction_days" = [546.4, 2732.0]
+                                               # The times act over their stated lengths under switches.damping_times
+                                               # "stated"; under PlaSim's conversion each acts over the sidereal day's
+                                               # share of 86,400 s times its length (defect log A15). The Open Moon's
+                                               # study states the two times above with the stated conversion, so that
+                                               # the friction acts as it did under PlaSim's (PLAN.md, 30 November
+                                               # 2026); the preset is the default
 timestep_min = 30.0                            # checked against the advective limit at the world's radius and the
                                                # truncation (architecture.md, ExoPlaSim's guards)
 ranks = 4                                      # Terluna's design case ran on 4 MPI ranks
@@ -132,10 +144,12 @@ damping_times = "plasim"                       # 23: NDAMPTIME. "plasim" keeps P
                                                # long on Mars, 27.3 times its length on the Moon (defect log A15).
                                                # "stated" converts with the sidereal day, so that each time acts over
                                                # its stated length. PlaSim's conversion stays the default under the
-                                               # opt-in rule for each fix (PLAN.md), until a run sizes the fix's effect;
-                                               # the registry's A15 warns where a time acts over a length more than 10%
-                                               # from its statement, and the switch is refused on a series before
-                                               # patch 23
+                                               # opt-in rule for each fix (PLAN.md). The Open Moon's study takes the
+                                               # stated conversion, with the diffusion at its stated times and the top
+                                               # friction stated at the lengths it acted over (top_friction_days;
+                                               # PLAN.md, 30 November 2026). The registry's A15 warns where a time
+                                               # acts over a length more than 10% from its statement, and the switch
+                                               # is refused on a series before patch 23
 boundary_layer = "plasim"                      # 24: NPBL. "plasim" keeps PlaSim's local vertical diffusion alone, whose
                                                # mixing lengths and wind floor are Earth's (defect log B32). "nonlocal"
                                                # runs beneath it Holtslag and Boville's (1993) boundary layer with the
@@ -145,10 +159,11 @@ boundary_layer = "plasim"                      # 24: NPBL. "plasim" keeps PlaSim
                                                # and in a GCM run of ten model years the scheme met its mark at the
                                                # Open Moon's sea site by night, and in the GCM it left the global
                                                # climate within the baseline's noise with a boundary layer deeper
-                                               # than CM1's (lab/validation/column_nonlocal.json, gcm_nonlocal.json);
-                                               # its place in the Open Moon's runs is undecided; the registry's
-                                               # exoplasim-nonlocal-layer-constants warns of its constants off Earth's
-                                               # gravity, and the switch is refused on a series before patch 24
+                                               # than CM1's (lab/validation/column_nonlocal.json, gcm_nonlocal.json).
+                                               # The Open Moon's study takes the scheme (PLAN.md, 30 November 2026);
+                                               # the registry's exoplasim-nonlocal-layer-constants warns of its
+                                               # constants off Earth's gravity, and the switch is refused on a series
+                                               # before patch 24
 convection = "kuo"                             # 18-20: NPRC. "kuo" keeps PlaSim's own deep convection, Kuo's scheme
                                                # (NPRC 1); "betts_miller" takes Frierson's (2007) simplified
                                                # Betts-Miller scheme in its place (NPRC 2), by the settings of

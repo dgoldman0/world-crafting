@@ -1,4 +1,4 @@
-# The Open Moon design study: the lab's chain on the Open Moon's design case, two GCM runs and three CM1 cases
+# The Open Moon design study: the lab's chain on the Open Moon's design case, three GCM runs and three CM1 cases
 # forced from the first, each extending its model's shared defaults (lab/configs/). Draft schema 0
 # (lab/design/world_spec.md); the subject of plan.md stages 2 and 3, and the lab files each run under its
 # product key. The chain follows the one Terluna ran on its corrected design case (climate/gcm/exoplasim_run.py,
@@ -26,6 +26,26 @@ purpose = "the design case with the longwave correction by height and ice optics
 "switches.longwave_correction" = true
 "switches.ice_optics" = true
 "heating_diagnostics" = true                    # diagnostics only: nine more outputs, the same prognostic fields
+
+[gcm.design_corrected]
+extends = "design"
+purpose = "the design case under the Open Moon's damping and boundary layer as decided on 30 November 2026"
+# The Open Moon's runs take two settings beyond the released model's (PLAN.md, 30 November 2026), which this run
+# states as its whole change from `design`, so that `design` and the cases forced from it stay the chain Terluna
+# ran. The model's defaults keep each patch off.
+# - The corrected damping: patch 23's conversion, under which each damping time acts over its stated length, with the
+#   horizontal diffusion at PlaSim's stated times and the Rayleigh friction on the top two levels stated at 27.32
+#   times PlaSim's 20 and 100 days, the lengths over which it acted on the Moon under PlaSim's conversion. The
+#   friction has no anchor on the Moon, and the runs that sized it are in lab/validation/twin_runs_a15_*.json.
+# - The nonlocal boundary layer, patch 24, whole (lab/validation/column_nonlocal.json, gcm_nonlocal.json).
+# The registry then leaves A15 silent and warns twice of this run: of the nonlocal layer's constants, fitted on Earth
+# and carried to lunar gravity by the decision above (exoplasim-nonlocal-layer-constants), and of PlaSim's step of
+# the dynamics (A14), whose fix, patch 22, stays off until its default is decided.
+
+[gcm.design_corrected.set]                      # the declared delta
+"switches.damping_times" = "stated"
+"top_friction_days" = [546.4, 2732.0]
+"switches.boundary_layer" = "nonlocal"
 
 [crm.ring_45n]
 model = "cm1"

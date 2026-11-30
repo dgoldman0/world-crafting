@@ -1426,12 +1426,19 @@ follow-up's run with the fix given to the diffusion alone already holds: 0.58 K 
 10, cloud cover 0.435 against 0.473, 9% less rain, the sea site's rain still in the afternoon, and the largest wind of
 any output at 76% of the advective limit against the baseline's 66%. The factor 0.27 of defect B36 supposed equal winds
 on the two worlds. The friction stays without an anchor: every run that keeps the design climate near the baseline's
-holds it 27.3 times weaker than its statement, which comes near leaving it out, and a top friction for the lab's level
-sets is a choice still to be made. Under either setting the design climate is to be locked again: the lab's GCM levels
+holds it 27.3 times weaker than its statement, which comes near leaving it out. Under either setting the design climate is to be locked again: the lab's GCM levels
 at 305.1 K under Terluna's calibrations, and the stated diffusion moves it by about half a kelvin and the cloud cover by
 0.04. The Earth control read here is a cold start whose climate still warms, on ten levels; a settled control would firm
-the reading. The fix's default, the friction's levels and times, the diffusion's times and the paper's count of A15 are
-the author's decisions.
+the reading.
+
+**Decided on 30 November 2026** (`PLAN.md`). The Open Moon's runs take the fix with the diffusion at its stated times
+and the top friction stated at 546.4 and 2,732 days, 27.32 times PlaSim's preset, so that the friction acts as it did
+under PlaSim's conversion; Titan's observed winds, which models reach only under weak dissipation aloft, concur in
+direction by the sources read (`lab/design/gap_series.md`, section 4). The lab's writer states the friction through
+a run's `top_friction_days`, and the Open Moon's study holds the setting as its run `design_corrected`
+(`lab/studies/open-moon.toml`). The model's default stays PlaSim's conversion, and the paper's version 2 counts A15
+among the released codes' defects. The friction keeps its want of an anchor on the Moon, which is stated wherever the
+rain's timing over the sea is read.
 
 **The column of PlaSim's physics** takes no counterpart of the switch. Its replay computes the physics' tendencies
 alone, the damping acts in `spectrald`, and what the damping does reaches the column inside the dynamics' tendencies
@@ -1745,11 +1752,12 @@ read over years 6 to 10 against the baseline's year-to-year spread s, an effect 
   interval means ten times a lunar day; the scheme's depth comes from one lunar day of year 11; one restart and ten
   years give s four degrees of freedom.
 
-**Open with the author.** The scheme meets its night mark in the column and in the coupled run and leaves the
-global climate within the baseline's noise. Its cost is a boundary layer deeper than CM1's in every quarter, an
-afternoon excess past the turned box's, and half of the land site's afternoon rain. Whether it becomes a setting
-of the Open Moon's runs, with what rule for the day's depth or what levels below 3 km, and under which damping,
-is the author's decision; so is the registry's 10% threshold.
+**Decided on 30 November 2026** (`PLAN.md`). The scheme meets its night mark in the column and in the coupled run
+and leaves the global climate within the baseline's noise, and it becomes a setting of the Open Moon's runs, beside
+the corrected damping of patch 23's section: the Open Moon's study states both on its run `design_corrected`, and
+the model's default stays PlaSim's diffusion alone. Its cost is a boundary layer deeper than CM1's in every
+quarter, an afternoon excess past the turned box's, and half of the land site's afternoon rain, so a rule for the
+day's depth and levels below 3 km stay on its list of tests. The registry's 10% threshold stays a proposal.
 
 ## Level sets (no source change)
 
@@ -1766,6 +1774,12 @@ place of the named sets (defect log B31).
 |---|---|---|
 | A count, 10 by default | The released model's own, from PlaSim's formula | `NEQSIG` 0, as configure writes it |
 | A table of `scale_height_m`, `upper` and `interfaces_m` | A set generated for the world | `NEQSIG` −1; the half levels in `SIGH`; in `TFRC`, in seconds, the Rayleigh friction of 20 and 100 days that PlaSim presets on its top two levels where it is compiled for ten |
+
+A run's `top_friction_days` states the friction itself: `"plasim"`, the default, keeps the preset as the table
+gives it, and a list of days of 24 hours from the top level down, 0 for a level without friction, goes into `TFRC`
+in seconds on the released levels as on a generated set, with no friction below the levels stated
+(`lab/worldlab/exoplasim.py`, `top_friction`; `lab/tests/test_exoplasim_files.py`). PlaSim reads `TFRC` after its
+preset, so the stated list replaces it. The times act over their stated lengths under patch 23's `NDAMPTIME` 1.
 
 A study supplies the table's three values for its world: the scale height at which the heights are counted, a
 number of metres or `"scenario"` for the scenario's own at its reference temperature; `upper`, from 2 to 9, the
