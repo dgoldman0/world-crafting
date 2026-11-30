@@ -478,8 +478,10 @@ are restored by hash. The port logged two faults, C27 and C28, unfixed. Each lat
   and 1.0 on 8, the five 4.9 hours one after another on 8 threads, and the three twin runs for A14 and A15 about 6
   minutes each over 2 model years and 30 minutes over 10 on 4 processes, with 276 MB of output a model year. The
   counts taken from these timings are 8 threads for a box alone, 4 threads each for boxes side by side and 16
-  processes for a single GCM run; runs side by side are still to be timed, and the box's day timed is its first,
-  ahead of developed convection.
+  processes for a single GCM run; the box's day timed is its first, ahead of developed convection. The GCM's first
+  runs there, the four twin runs for A14 and A15 (30 November 2026), ran side by side on 4 processes each, ten
+  model years in about 35 minutes a run, 199–222 s a model year against 177 s for a run alone, and left 11.6 GB
+  of raw output there as its only copy; CM1 boxes side by side are still to be timed.
 - **The paper's version 2**, on the paper's branch, below.
 
 ## The paper's version 2
@@ -557,14 +559,41 @@ the root README's "Where current understanding differs from the paper" then list
   Sun step the solar day's share, 8.3% apart on the Moon. Its fix is patch 22 of the lab's series (`lab` 3cd1f81,
   merged in f2b918c): `NDYNSTEP` 1, `switches.dynamics_step = "physics"`, steps the dynamics by the physics' step, and
   the default keeps PlaSim's; registry entry A14 warns where a run keeps a step that departs more than 1%, a proposed
-  threshold. The two-year twin runs that size its effect, 0.6–1.4 four-thread hours and about 2 GB for the pair,
-  wait for the author's word, and the paper counts A14 once that effect is known.
+  threshold. The twin runs of 30 November 2026 sized the fix on the Open Moon (`lab/validation/twin_runs_a14_a15.json`
+  on the branch `lab-twins`, 178e8c2): over years 6 to 10 of ten the run with the fix stood 0.53 K below the baseline,
+  with 5.7% less column vapour and its rain within the noise, the baseline itself still warming. The effect the
+  paper's count of A14 waited on is therefore known for one unsettled pair, and the count, the fix's default and the
+  registry's threshold are open with the author.
 - ExoPlaSim's damping times count in rotations (defect log A15, found on 29 November 2026 by patch 22's review):
   PlaSim converts the horizontal diffusion's times, the Rayleigh friction, the Newtonian cooling and the top sponge
   with the 24-hour day into rates of its scaled time, which runs on the sidereal day, so on the Moon each acts over
-  27.3 times its stated length, the 5.6 days of temperature diffusion at T21 over about 153. A fix, its run beside
-  block 4's step 4, which then takes the factor 0.0366 with the radius ratio's 0.27, and whether the paper counts it
-  are open with the author.
+  27.3 times its stated length, the 5.6 days of temperature diffusion at T21 over about 153. Its fix is patch 23 of
+  the lab's series (`lab` 326fd81, merged in a0117bd), off by default. The twin runs of 30 November 2026 sized it from
+  the baseline they share with A14's: with the times at their stated lengths the lab's GCM stood 7.5 K below the
+  baseline over years 6 to 10 and 8.8 K below in year 10, still cooling, with half the column vapour, the flow aloft
+  nearly stopped and the sea site's rain moved from the afternoon into the night. The effect is of the first order,
+  and three things bound it: no run reached balance; the fix strengthens the diffusion and the top levels' friction
+  together, their shares unseparated; and the stated times are PlaSim's for Earth with a friction of 20 and 100 days
+  on the top two levels, values chosen for Earth and for PlaSim's twenty levels. Open with the author: the fix's
+  default and the stated times that go with it; a run with the fix and the friction's times stated 27.3 times longer,
+  which shows the diffusion's share, and runs of the baseline and the fix to balance, about 35 minutes for each ten
+  model years on the compute machine; block 4's step 4, whose factor of 0.27 now stands beside a choice of the times
+  themselves; and whether the paper counts A15.
+- The lab's GCM leaves Terluna's climate from Terluna's own state (the twin runs' baseline, 30 November 2026): under
+  Terluna's calibrations and on its turned surface the series of 23 patches warmed from 301.5 K in its first year to
+  304.2 K in its tenth, still gaining 1.2 W/m² at the top, and over years 6 to 10 stood 3.1 K above Terluna's years 45
+  to 49 with 30% more rain, 23% more column vapour and a cloud cover of 0.47 against 0.38. The series lacks four parts
+  of that run's physics (the equinox's regression, the cold cloud's factors, Terluna's snow edits and the depth test
+  in pascals), and the calibrations, the sunlight's scale among them, were fitted under Terluna's physics. Before the
+  lab's GCM stands beside CM1 boxes forced from Terluna's climate, either those parts are ported or the lab's own
+  calibration is run; which, and when, is open.
+- Tools the twin runs lacked (30 November 2026): `burn7.x` in the lab's environment misses its netCDF C++ library on
+  both machines, so the runs' grid fields came from ExoPlaSim's Python postprocessor with its transform compiled
+  beside the runs, and a reader of the GCM's raw output belongs to the GCM runner's work; a plain `mpirun` of Open MPI
+  5 binds each run to the first cores, so runs side by side start with `--bind-to none` until the runner places them;
+  and `make check` on the compute machine needs its temporary folder on the drive (`TMPDIR`), since the job wrapper's
+  test holds its tiny run back where the temporary folder's disk has less free than the budget keeps, 62 GB of
+  memory-backed space against 100 GB.
 - The GCM repeats bit for bit at one process count and parts between counts (the profiling round of 30 November
   2026, `lab/validation/compute_machine_profile.json`): from one restart its surface temperature agrees for about
   nine Earth days and then differs by 4–6 K at single points, while the lunar day's global means stay within 0.02 K
