@@ -477,7 +477,7 @@ model enters only on evidence apart from the comparison, as the agreement test r
 | 1 | The slab sea at 15 m | One GCM run of 10–20 years, 1.5–3 hours | The size of the sea's swing through the lunar day, and its share of the rain's timing |
 | 2 | The warm-rain factors at 0.166 and 0.34 | One sea box of two lunar days, about two hours | What Earth's rates cost the boxes' cloud and rain |
 | 3 | The design scheme's relaxation time at 10 h, inside the grid's bound of about 11 h at T21 and near the 12 h of gravity's similarity, a time Terluna ran only beside closures with reference profiles of their own (`lab/design/gap_series.md`, section 3) | One GCM run | Its share of the rain's timing and of the upper air's temperature |
-| 4 | The diffusion's times multiplied by 0.27, read beside the Earth control's spectra. By the follow-up's spectra of 30 November 2026 the factor 0.27 lies beyond the strong end of the range that keeps the spectrum's slope, about 7 to 14 times the stated times; a run with patch 23's fix, the friction held as the baseline has it and the diffusion in that range, beside an Earth control's spectra, is the test the spectra point to, and which run stands is the author's decision | One GCM run | Whether Earth's times leave noise at the Moon's truncation |
+| 4 | The diffusion's times multiplied by 0.27, read beside the Earth control's spectra. By the follow-up's spectra of 30 November 2026 the factor 0.27 lies beyond the strong end of the range that keeps the spectrum's slope, about 7 to 14 times the stated times; a run with patch 23's fix, the friction held as the baseline has it and the diffusion in that range, beside an Earth control's spectra, is the test the spectra point to, and which run stands is the author's decision. That test's Earth control then spoke against both PlaSim's conversion on the Moon and the factor 0.27, which supposed equal winds on the two worlds: the step's run is the diffusion at its stated times with the friction held weak, already made, and a settled Earth control would firm it | One GCM run | Whether Earth's times leave noise at the Moon's truncation |
 | 5 | CM1's RCEMIP output read through the zero-buoyancy inversion | No runs; a rights review first | Whether the Earth twin of the lunar grid dilutes as ERA5 does |
 | 6 | The Earth control with the Moon's refinements beside Kuo's scheme; CM1 under observed forcing; Earth boxes, forced and making their own ascent | About 16 four-thread hours | Whether the two models pass the agreement test on Earth |
 | 7 | The gravity pair, each member then making its own ascent | About 24 four-thread hours | The microphysics against similarity |
@@ -559,7 +559,8 @@ are restored by hash. The port logged two faults, C27 and C28, unfixed. Each lat
   model years in about 35 minutes a run, 199–222 s a model year against 177 s for a run alone, and left 11.6 GB
   of raw output there as its only copy; CM1 boxes side by side are still to be timed. The follow-up ran eight more
   GCM runs, four to six side by side, at 37 to 51 minutes for ten model years, and left 28.8 GB more raw output,
-  40.4 GB in all.
+  40.4 GB in all. The candidate and the Earth control ran ten model years in 48 and 30 minutes beside four CM1
+  boxes, and 48.2 GB of raw GCM output now sits there.
 - **The paper's version 2**, on the paper's branch, below.
 
 ## The paper's version 2
@@ -667,6 +668,19 @@ the root README's "Where current understanding differs from the paper" then list
   friction's levels and times, which the runs leave without a physical anchor; the diffusion's times within the
   spectra's range; a run with the fix, the friction held as the baseline has it and the diffusion in that range,
   beside an Earth control's spectra, as the candidate for a corrected setting; and whether the paper counts A15.
+  That candidate ran the same day with the diffusion at 10 times its stated times
+  (`lab/validation/twin_runs_a15_candidate.json`, `lab` 1ac08e1, from cab1f07): it stood 0.06 K from the baseline
+  and failed one of its four fixed statements, its humidity's variance still rising toward the truncation aloft. The
+  lab's Earth control, ten model years from a cold start and steady in its spectra from the second, then showed the
+  model at home cutting its last five wavenumbers as the Moon's runs do at the stated times, and the two worlds'
+  smallest waves turning over in about the same time, the Moon's 3.7 times shorter under winds three to four times
+  weaker. The rule of one slope, which gave the range of 7 to 14 times, therefore asked for a shape the model lacks
+  where its times were chosen, and the evidence for the diffusion stands with the stated times under patch 23's fix,
+  the run already made with the diffusion as stated and the friction held weak: 0.58 K cooler than the baseline,
+  cloud cover 0.04 lower, 9% less rain and a largest wind at 76% of the advective limit. The top friction has no
+  anchor: every run that stays near the design climate holds it 27.3 times weaker than stated, close to leaving it
+  out. Open with the author: the default, the friction's levels and times, a settled Earth control at a second
+  resolution to firm the spectra's reading, and the paper's count.
 - The lab's GCM leaves Terluna's climate from Terluna's own state (the twin runs' baseline, 30 November 2026): under
   Terluna's calibrations and on its turned surface the series of 23 patches warmed from 301.5 K in its first year to
   304.2 K in its tenth, still gaining 1.2 W/m² at the top, and over years 6 to 10 stood 3.1 K above Terluna's years 45
@@ -675,7 +689,12 @@ the root README's "Where current understanding differs from the paper" then list
   in pascals), and the calibrations, the sunlight's scale among them, were fitted under Terluna's physics. Before the
   lab's GCM stands beside CM1 boxes forced from Terluna's climate, either those parts are ported or the lab's own
   calibration is run; which, and when, is open. Carried to year 30 by the follow-up, the baseline levelled at
-  305.1 K, 4.2 K above Terluna's years 45 to 49, with 32% more rain and 38% more column vapour.
+  305.1 K, 4.2 K above Terluna's years 45 to 49, with 32% more rain and 38% more column vapour. Under any damping
+  that keeps the friction weak the lab's GCM levels near 305 K, about 4 K above the design, so the design climate is
+  to be locked again once the friction and the physics the series lacks are settled; the diffusion's choice moves
+  the lock by about half a kelvin and the friction's by up to 10 K. By a feedback of 1.6 to 1.7 W/m² per kelvin the
+  4 K come to about 3% of the absorbed sunlight, a sunlight scale near 0.91 where the design run has 0.938, an
+  estimate that runs to balance replace; a thirty-year run takes about 45 minutes on four processes.
 - Tools the twin runs lacked (30 November 2026): `burn7.x` in the lab's environment misses its netCDF C++ library on
   both machines, so the runs' grid fields came from ExoPlaSim's Python postprocessor with its transform compiled
   beside the runs, and a reader of the GCM's raw output belongs to the GCM runner's work; a plain `mpirun` of Open MPI
