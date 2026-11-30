@@ -634,12 +634,13 @@ Terluna's turned design run none. The tests ran under gfortran 13.3.0 alone.
 **The column of PlaSim's physics** takes no counterpart: it computes the physics alone, and the damping reaches it
 inside the dynamics' tendencies of patch 21's forcing, whichever conversion the GCM ran with.
 
-**Room for improvement.** The twin runs of 30 November 2026 sized the fix beside patch 22's from one baseline
-(`lab/validation/twin_runs_a14_a15.json`): on the Open Moon the times at their stated lengths cooled the lab's GCM by
-7.5 K over years 6 to 10 of ten, the run still cooling, and nearly stopped the flow aloft. Separate the diffusion's
-share from the top friction's with a run that takes the fix and states the friction's times 27.3 times longer, where
-Terluna's runs had them; run the baseline and the fix to balance; then decide the default together with the stated
-times, weighed for a world's size and rotation (B36), which the switch makes a question of stated days alone.
+**Room for improvement.** The twin runs of 30 November 2026 and their follow-up sized the fix, separated its parts,
+carried it to year 30 and swept the times (`lab/validation/twin_runs_a14_a15.json`, `twin_runs_a15_followup.json`):
+three quarters of the fix's cooling comes through the top levels' friction, the climate follows the damping through the
+whole range between PlaSim's conversion and the stated times, and the spectra bound the diffusion alone, at about 7 to
+14 times the stated times. What remains: choose the friction's levels and times for a level set whose second level lies
+in the jet, where PlaSim's preset meant the top of a ten-level model; run the diffusion at the spectra's middle with the
+friction held weak, beside an Earth control's spectra; and then decide the default with its stated times (B36).
 
 ## Settings and inputs
 
@@ -750,5 +751,5 @@ gives the copy's tendencies and precipitation to 10⁻¹⁰ ("Rain from its drop
    control's test.
 15. Take the column of PlaSim's physics through a replay of a settled warm climate, with short replays or a free
    troposphere held to the GCM's, before it tests the boundary layer's mixing; and, the twin runs of 30 November 2026
-   having sized patch 22's step and patch 23's damping times from one baseline, separate the diffusion's share of
-   patch 23's effect from the friction's and run the baseline and the fixes to balance.
+   and their follow-up having sized and separated patch 22's step and patch 23's damping, choose the top friction's
+   levels and times and test the diffusion's times at 7 to 14 times the stated beside an Earth control's spectra.

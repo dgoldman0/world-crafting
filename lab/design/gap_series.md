@@ -86,8 +86,10 @@ scales and its top levels 27.3 times more slowly than its namelist states. Patch
 runs with that switch on and the times multiplied by 0.27 (`models/exoplasim/README.md`, "The damping times at their
 stated lengths (patch 23)"). The twin runs of 30 November 2026 sized the switch alone beside A14's fix, and its effect
 is of the first order: 7.5 K of cooling within ten model years, the flow aloft nearly stopped and the sea site's rain
-moved into the night (section 3, "The twin runs for A14 and A15"), so the diffusion's check waits on the choice of
-the stated times and on the diffusion's share being separated from the top friction's. The
+moved into the night (section 3, "The twin runs for A14 and A15"). Their follow-up separated the diffusion from the
+top friction, which carries three quarters of that cooling, and read the spectra: the diffusion's check now turns on
+times 7 to 14 times the stated ones, which keep the spectrum's slope, where the factor 0.27 would cut a tail that the
+stated times already cut (`notes/defect_log.md`, B36). The
 sea's rain by time of day depends most directly on the mixed layer and the warm rain, so those two come first.
 Terluna's records of 10 November add two facts about the sea's exchange [read: Terluna `research/decisions.md` at `59dcda1c`, lines
 860–871]: its lake model puts a calm sea's surface at 37.1 °C in the hottest hours where the slab shows 30.9 °C, and
@@ -292,10 +294,14 @@ toward CM1's onset at −2.5 to +1.4 K, the lowest level's θe excess over its b
 K, and the rain moved from the afternoon into the night, whose share rose to 0.79, in a climate 7.5 K colder than the
 baseline's, still cooling, with half its column vapour and the flow aloft nearly stopped [calc]. The damping that every
 lunar run so far stretched 27.3 times therefore ranks with the convection and the boundary layer among the GCM's
-candidates, and the GCM's side of the gap stays unsettled until the stated times are chosen for the Moon, the
-diffusion's share is separated from the friction's and a run reaches balance [int; prop]. Beside these stand the
-readings of Terluna's turned run at the same grid point over years 45 to 49, by the same definitions: B_L −8.9 K by
-night, an excess of 4.6 K, and a night share of the rain of 0.09 [calc].
+candidates [int]. The follow-up of the same day separated the fix's parts, carried the runs to year 30 and swept the
+times (`lab/validation/twin_runs_a15_followup.json`): the top levels' friction carries about four fifths of the change
+in B_L and all of the rain's move into the night, which sets in between 6.8 and 3.4 times the stated times, and by years
+26 to 30 the run with the fix stands 10.5 K below the baseline with B_L at −5.7 K by night against −11.6 K [calc]. The
+sea site's measures of the gap therefore hang on a top friction whose levels and times are still PlaSim's preset for ten
+levels, and the GCM's side of the gap stays unsettled until that friction and the diffusion's times are chosen for the
+Moon [int; prop]. Beside these stand the readings of Terluna's turned run at the same grid point over years 45 to 49, by
+the same definitions: B_L −8.9 K by night, an excess of 4.6 K, and a night share of the rain of 0.09 [calc].
 
 ## First steps, at the author's word [prop]
 
