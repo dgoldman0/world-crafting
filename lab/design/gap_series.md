@@ -221,8 +221,51 @@ lab's writer still gives the Moon today's orientation [code]. Under 2.5 h window
 day at the turned sea site within every tolerance of its check, its night boundary layer 0.4 g/kg drier and its
 boundary layer's θe after midnight 1.49 K below the GCM's against a tolerance of 1.5 K; joined to 25 h, the windows
 broke five tolerances [calc]. From Terluna's state the lab's GCM, which lacks four parts of Terluna's physics,
-warmed 0.15–0.25 K above Terluna's last lunar day and rained 15–22% more over the planet [calc]. The mixing tests
-themselves wait for the author's word.
+warmed 0.15–0.25 K above Terluna's last lunar day and rained 15–22% more over the planet [calc].
+
+**The mixing tests, 30 November 2026.** Under rules fixed beforehand, the column ran that lunar day six times at the
+turned sea site: as the GCM ran, with PlaSim's mixing lengths halved, stretched by the square root of the gravity
+ratio and by the ratio, with the diffusion's least wind-speed difference at 0.1 m/s, and with the full stretch and
+that floor together (`lab/validation/column_mixing.json`; research drive, `agents/b32_mixing/`) [calc]. CM1's side
+was read first, with one code for Terluna's four sea boxes [calc]:
+
+| After midnight at the sea site | Mixed depth, km | Vapour's fall, 0.3 to 6.3 km, g/kg | Lowest level's excess over θe_B, K | Night's rain, mm/day |
+|---|---|---|---|---|
+| The lab's GCM, the forcing run | 4.26 | 5.73 | 5.52 | 0.35 |
+| The column as the GCM ran | 4.64 | 5.25 | 5.25 | 0.35 |
+| The column, lengths halved | 4.70 | 5.50 | 5.60 | 0.37 |
+| The column, lengths × 2.46 | 4.42 | 5.66 | 4.84 | 0.07 |
+| The column, lengths × 6.04 | 4.39 | 5.54 | 4.55 | 0.07 |
+| The column, floor 0.1 m/s | 4.42 | 5.85 | 5.81 | 0.33 |
+| The column, lengths × 6.04 and floor 0.1 m/s | 4.45 | 5.77 | 5.52 | 0.21 |
+| CM1, the turned box (the tests' reference) | 3.24 | 3.64 | 2.77 | 0.17 |
+| CM1, the design years' box, imposed ascent | 5.02 | 3.21 | 2.96 | 0.22 |
+| CM1, the DGW box | 3.53 | 0.23 | −0.73 | 1.31 |
+| CM1, the October box | 6.48 | 0.37 | 0.58 | 1.56 |
+
+The night's mixed depth has no one sign across CM1's boxes, 3.2 to 6.5 km around the GCM's 4.3 km, so the depth that
+defect B32 quotes belongs to the October box, and the measures on which every box parts from the GCM in one
+direction are the vapour's fall and the lowest level's excess [calc]. Against the turned box, which stands at the
+column's site under the turned climate one refit earlier, no variant closes half of the gap in the depth or in the
+vapour's fall, the mark for proposing a GCM run: the full stretch closes 18% of the depth's gap and widens the
+vapour's fall by 17% of its gap, and the lower floor widens it by 37% [calc]. The reason lies in where the lengths
+act. After midnight the column's lowest 2.5 km convect, where the diffusivity changes by a factor of 2.2 over a
+factor of 12 in length, and in the stable air above the full stretch raises the median diffusivity at 5–9 km from
+0.03 to 0.1–1.6 m²/s, beside 2–3 m²/s of effective diffusivity for vapour in CM1's box, at either of which a layer
+of 2 km takes longer to mix than the quarter lasts [calc]. The stretch does lower the lowest level's excess, by
+0.4–0.7 K after midnight and 1.3–1.8 K in the morning, where it breaks two or three of the replay's tolerances
+against the unchanged column while the afternoon keeps them all; and under the middle and the full stretch the
+convection scheme, which fires in two events of the unchanged column's evening, never fires, the lowest levels
+standing 0.1 g/kg drier before the first, so that the night's rain falls from 0.35 to 0.07 mm/day, past the turned
+box's 0.17 mm/day [calc]. A column under one-way forcing keeps the GCM's dynamics, and the hours after midnight
+fall 8 to 15 days after its start, so these are the mixing's effects over one lunar day at one site while the
+circulation stays as it was [int]. PlaSim's own diffusion with gravity's lengths is therefore set aside, in the
+column, as the way to CM1's night layer; the boundary layer's candidates that remain are a scheme that mixes
+through the cloud-topped night layer, Terluna's nonlocal profile with entrainment among them, which the column
+takes as a patch first, and the convection's firing on the lowest level's air, which stopped in the stretched
+columns with 0.1 g/kg less vapour there [int; prop]. A GCM run with the lengths changed, about 30 minutes for ten
+model years on the compute machine once the lab's writer can state `VDIFF_LAMM`, waits on the author's decision
+[prop].
 
 The coupling test itself stands ready as the study `open-moon-couplings` (`lab/studies/`): five sea boxes forced by
 Terluna's present design climate, the imposed ascent, the DGW against the GCM's column, against the imposed box's

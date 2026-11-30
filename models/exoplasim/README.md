@@ -1013,7 +1013,7 @@ the results above.
   Earth's warm pool after 6–11 days, while at the Open Moon's warm sea a lunar day under 2.5 h windows stayed within
   the rules, its boundary layer drifting drier by night toward the edge of their θe_B tolerance. A replay longer than
   that, or at a point that drifts sooner, needs windows refreshed from the GCM's state or the free troposphere held
-  to the GCM's, choices the mixing tests make before they start.
+  to the GCM's; the mixing tests of 30 November 2026 kept within the lunar day that the warm check holds.
 - The forcing records one trajectory of the GCM: a column whose physics changes keeps the GCM's dynamics, so that
   its circulation answers nothing the column does.
 - PlaSim applies each physics tendency over 2π/`ntspd` of its own scaled time, which `ww`, 2π over the sidereal day,
@@ -1032,20 +1032,38 @@ the results above.
   written by a run with the forcing on, which carries none of its sums, so that a segment starts a new window.
 - Physical validation: none. The column replays PlaSim and is set beside no observation or box.
 
-**The mixing tests, at the author's word.** Each runs the column twice from the same restart, state and windows, once
-as the GCM ran and once with the change, and reads θe_B, the lowest level's excess, the vapour's fall and the rain by
-quarter beside the GCM's and CM1's:
+**The mixing tests** (30 November 2026; `lab/validation/column_mixing.json`, with the rules fixed beforehand; defect
+log B32). Each variant runs the column from the restart, state and windows of the warm check's replay, with entries
+of the GCM's `fluxmod_namelist` changed through `prepare`'s `changes`, and is read by quarter beside the unchanged
+column and Terluna's CM1 boxes: the mixed layer's depth by Terluna's rise rule (θ_v 0.5 K above the lowest level's),
+the vapour's fall from the lowest level to 6.3 km, θe_B, the lowest level's excess, the rain, and vdiff's diffusivity
+recomputed from the column's states. The unchanged column gave the replay's `column_output` to the byte.
 
-- **The stretched lengths:** `changes={'fluxmod_namelist': {'VDIFF_LAMM': 966.0}}`, Blackadar's 160 m for momentum
-  times the gravity ratio, 6.04 on the Moon, with which `vdiff` takes the heat's length from 438 m to 2.65 km (defect
-  log B32).
-- **The wind floor:** `changes={'fluxmod_namelist': {'ZUMIN': 0.1}}`, the least wind shear of `vdiff` at the gust's
-  least wind, CM1's; under `NGUST` 1 the surface transfer takes the gust's own least wind, so the change reaches the
-  diffusion alone.
-- **The nonlocal scheme:** Terluna's Holtslag–Boville profile with YSU's entrainment, `nlpbl` in its fluxmod
-  (`climate/gcm/pbl_fortran.py` on `domain/climate` at `29af5c16`), joins the series first as a patch with its
-  switch off by default and its identity test; the column is then built from that series and the switch set in its
-  fluxmod namelist.
+| Variant | `VDIFF_LAMM`, m (heat's length) | `ZUMIN`, m/s | Mixed depth after midnight, km | Vapour's fall, 0.3–6.3 km, g/kg | Excess, K | Night's rain, mm/day | Replay tolerances broken against the unchanged column |
+|---|---|---|---|---|---|---|---|
+| As the GCM ran | 160 (438) | 1 | 4.64 | 5.25 | 5.25 | 0.35 | |
+| Lengths halved | 80 (219) | 1 | 4.70 | 5.50 | 5.60 | 0.37 | Morning: the lowest level's θe, the excess |
+| Lengths × √(g_E/g), 2.46 | 393 (1,077) | 1 | 4.42 | 5.66 | 4.84 | 0.07 | Morning: the excess, the fall to σ 0.85; evening: the rain |
+| Lengths × g_E/g, 6.04 | 966 (2,646) | 1 | 4.39 | 5.54 | 4.55 | 0.07 | Morning: the lowest level's θe, the excess, the fall to σ 0.85; evening: the rain |
+| The floor at CM1's least wind | 160 (438) | 0.1 | 4.42 | 5.85 | 5.81 | 0.33 | After midnight: the lowest level's θe |
+| The full stretch and the floor | 966 (2,646) | 0.1 | 4.45 | 5.77 | 5.52 | 0.21 | None |
+| CM1, Terluna's turned sea box | | | 3.24 | 3.64 | 2.77 | 0.17 | |
+
+- **What the entries scale.** `VDIFF_LAMM` is Blackadar's asymptotic length for momentum, and `vdiff` takes the
+  length for heat and vapour as √(3 d/2) times it, 2.739 with `VDIFF_D` at 5, so the one entry scales both. `ZUMIN`
+  is the least difference of wind speed between neighbouring levels in `vdiff`'s shear; under `NGUST` 1 the surface
+  transfer takes the gust's own least wind, so the change reaches the diffusion alone.
+- **The result.** No variant closes half of the gap to CM1's box in the night's mixed depth or in the vapour's
+  fall, the mark for proposing a GCM run. Where the night's layer convects, the diffusivity changes by a factor of
+  2.2 over a factor of 12 in length; in the stable air above, the full stretch raises its median at 5–9 km from 0.03
+  to 0.1–1.6 m²/s, which moves vapour from 6.3 km into the layers at 8–11 km over the run. The stretch lowers the
+  lowest level's excess, and under the middle and the full stretch at PlaSim's floor the convection scheme, which
+  fires in two events of the unchanged column's evening, never fires. The defect log's B32 holds the account, with
+  CM1's four sea boxes read by the same rule.
+- **The nonlocal scheme,** still to run: Terluna's Holtslag–Boville profile with YSU's entrainment, `nlpbl` in its
+  fluxmod (`climate/gcm/pbl_fortran.py` on `domain/climate` at `29af5c16`), joins the series first as a patch with
+  its switch off by default and its identity test; the column is then built from that series and the switch set in
+  its fluxmod namelist.
 
 ## The dynamics on the physics' step (patch 22)
 

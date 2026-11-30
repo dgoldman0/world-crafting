@@ -156,10 +156,15 @@ each with an identity default equal to the released model:
   `python/climate/gcm/plasim_column.py` compiles the physics from the series for a row of the GCM's grid and steps it
   under them. Given the GCM's state each step it gives the GCM's physics bit for bit; forced by the GCM's windows it
   held the Open Moon's frozen first lunar day within the check's rules and left Earth's warm pool after 6–11 days of a
-  test month, so the
-  mixing lengths, the wind floor and the nonlocal scheme wait for a replay of a settled warm climate, short or with
-  its free troposphere held to the GCM's, at the author's word (`models/exoplasim/README.md`, "The forcing of a
-  column and the column of PlaSim's physics"; `lab/validation/column_replay.json`).
+  test month, so the tests took a settled warm climate: on the forcing run of 29 November 2026 the column held the
+  turned sea site's warm lunar day under 2.5 h windows (`lab/validation/column_replay_warm.json`), and the tests of
+  the mixing lengths and the wind floor ran there on 30 November. With the lengths halved, stretched by gravity's
+  ratio or its square root, or the floor at 0.1 m/s, no variant closes half of the gap to Terluna's turned sea box
+  in the night's mixed depth or in the vapour's fall, the mark set beforehand for proposing a GCM run, and CM1's
+  own four sea boxes stand on both sides of the GCM in that depth (`lab/validation/column_mixing.json`; defect log
+  B32). The nonlocal scheme waits for its patch, and a GCM run with the lengths changed waits for the author's
+  decision (`models/exoplasim/README.md`, "The forcing of a column and the column of PlaSim's physics";
+  `lab/validation/column_replay.json`).
 
 The disagreement Terluna finds is largest over its open sea, which covers the whole of each stage 12 anchor, so the
 anchors take the settings that the Open Moon's comparison with CM1 supports.
