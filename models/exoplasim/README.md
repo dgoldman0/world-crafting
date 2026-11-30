@@ -1565,6 +1565,9 @@ these validates a climate.
   (the same file).
 - **The column's default.** Built from the series of 24 with the driver's new record, the unchanged column returned
   the stored replay's `column_output` of 29 November to the byte (sha256 `821fc699…`).
+- **Under the second compiler.** The whole suite passed on the compute machine under gfortran 15.2.0 at the patch's
+  tree, 1,146 tests, and a model year of the Open Moon at the default reproduced the build of 23 patches there
+  ("The GCM run", below).
 
 **The column's tests, 30 November 2026.** Under rules fixed beforehand (`lab/validation/column_nonlocal.json`, which
 holds them whole; research drive, `agents/nonlocal_scheme/`), the column ran the warm lunar day of its forcing run at
@@ -1639,14 +1642,83 @@ the vapour's fall from 0.3 to 6.3 km and in the excess of the lowest level's θe
 - The explicit step is bounded by the entrainment flux for heat and by YSU's cap on the velocity for vapour; where
   the jump of θv is small and the vapour's is large, the velocity at its cap could carry more vapour in a step than
   a layer holds, which the rule of the kept profile then stops. The column's steps stayed far from it.
-- Untested: any GCM run past 96 steps; T42 and other level sets in the model; the scheme with the simplified
-  Betts–Miller convection, with the similarity over water or with patch 22's step; a restart across a change of the
-  switch; and gfortran 15.2.0, under which the suite's tests of the patch are still to run.
+- Untested: T42 and other level sets in the model; the scheme with Kuo's convection in a climate, with patch 22's
+  step or with the stated damping times of patch 23; a restart across a change of the switch; and a run to
+  balance.
 
-**Open with the author.** The night's mark is met and the day's lowest levels overshoot CM1's, so the proposal the
-rules allow, a GCM run with the scheme, stands beside a cost that the rules report and leave unweighed. Such a run
-takes the series of 24 with `switches.boundary_layer = "nonlocal"` from the forcing run's restart, about 30 minutes
-for ten model years on four processes of the compute machine, beside a baseline on the same build and count.
+**The GCM run, 30 November 2026.** The met mark sent the scheme to the GCM (`PLAN.md`). Under rules fixed
+beforehand (`lab/validation/gcm_nonlocal.json`, which holds them whole; research drive, `agents/nonlocal_gcm/`), two
+runs of the twin runs' recipe started from Terluna's year-49 restart on one build of the series of 24, fifteen levels
+and four processes of the compute machine: `pbl_base` with `NPBL` 0 and `pbl_nonlocal` with the scheme whole, under
+PlaSim's step and PlaSim's conversion of the damping times. They are sensitivity runs of one model from one restart,
+read over years 6 to 10 against the baseline's year-to-year spread s, an effect standing above 2 s.
+
+- **The default over a model year.** `pbl_base`'s first year gave the twin runs' `base` year 1, built from the series
+  of 23, byte for byte: the raw output, the restart and the ice's and the sea's outputs, over 17,160 steps of the
+  Open Moon's design settings under gfortran 15.2.0. `pbl_base` stopped there and `base` is the baseline.
+- **The column beside this run.** For the scheme's own depth, one further lunar day ran from the year-10 restart
+  with every step's physics written out, and the column of PlaSim's physics, given each step's state, returned the
+  GCM's physics bit for bit over its 1,430 steps at each of eight rows from 19° N to 19° S, with the scheme on.
+- **The run.** Ten model years with no abort and every output finite; the largest wind of any output 29.1 m/s, 63%
+  of the advective limit, against the baseline's 30.3 m/s. Beside the same load the scheme's first year took 248 s
+  where the baseline's took 244 s.
+- **The global climate stays the baseline's.** The global surface temperature stands at 303.80 K against 303.96 K
+  (s 0.25 K), within the noise, with the net radiation at the top and the column vapour. The cloud cover rises from
+  0.473 to 0.489, an effect, with 2.3 W/m² less sunlight absorbed and 2.1 W/m² less longwave lost; the rain and the
+  evaporation rise 1.2%, marginal. The largest zonal-mean eastward wind falls from 22.9 to 21.7 m/s and the kinetic
+  energy near σ 0.85 to 0.73 of the baseline's, each an effect.
+
+| The turned sea site, years 6 to 10 | Baseline | Scheme | CM1, the turned box | Share of the gap closed |
+|---|---|---|---|---|
+| After midnight: the vapour's fall, 0.3 to 6.3 km, g/kg | 6.70 | 4.58 | 3.72 | 0.71 |
+| After midnight: the lowest level's excess, K | 6.96 | 4.30 | 2.77 | 0.63 |
+| After midnight: B_L, K | −10.8 | −9.9 | +1.2 | 0.07 |
+| After midnight: the mixed depth, km | 4.30 | 4.83 | 3.24 | −0.49 |
+| Evening: the fall; the excess | 4.67; 4.85 | 2.26; 2.49 | 2.62; 1.99 | 1.17; 0.82 |
+| Morning: the fall; the excess | 6.04; 7.85 | 5.58; 5.85 | 4.33; 5.38 | 0.27; 0.81 |
+| Morning: the lowest level's vapour, g/kg | 16.77 | 16.25 | 14.15 | 0.20 |
+| Afternoon: the fall; the excess | 3.59; 4.74 | 2.65; 3.31 | 2.93; 4.05 | 1.43; 2.06 |
+| Morning and afternoon: the mixed depth, km | 2.04; 2.43 | 2.86; 3.62 | 1.86; 1.58 | −4.4; −1.4 |
+| Evening: the convective rain, mm/day | 0.54 | 0.09 | 0.22 (all rain) | |
+| The lunar day's rain, mm/day; the night's share | 1.29; 0.17 | 0.68; 0.12 | 1.08; 0.08 | |
+
+- **The mark is met in the coupled run.** After midnight the scheme closes 71% of the gap in the vapour's fall and
+  63% in the excess, differences of 8 and 20 s. Its vapour stands at 16.55, 16.62, 16.58 and 16.03 g/kg from 0.3 to
+  4.3 km, uniform within 0.6 g/kg as the turned box's 14.00, 13.82, 13.95 and 13.24 is, where the baseline's falls
+  from 17.56 to 15.07; the whole profile stands 2.6 g/kg above the box's, the lab's GCM being 3.3 K warmer at its
+  lowest level there than the box. Against the design years' box the night's shares are 0.63 and 0.67,
+  and against the DGW and October boxes 0.33 to 0.42.
+- **The column's two day effects stay away.** The morning's lowest level dries by 0.51 g/kg, marginal, and stays
+  above the turned box's, where the column's dried by 2.8 g/kg to below it; the column held the dynamics'
+  tendencies as the unchanged GCM computed them, and the coupled circulation is free to answer the mixing, which is
+  the reading taken here of the difference (an interpretation). The evening's convective rain falls from 0.54 to
+  0.09 mm/day, lower in each of the five years, within the noise of a baseline whose years run from 0.17 to
+  1.34 mm/day.
+- **The day's cost in the coupled run is the layer's depth.** The mixed layer deepens by 0.5 to 1.2 km in every
+  quarter and stands 1.0 to 2.1 km above the turned box's; the morning's vapour falls 0.9 g/kg from 0.3 to 2.6 km
+  where the baseline's and the box's both fall 2.6; and the afternoon's excess goes past the box's, 3.31 K against
+  4.05, on a marginal difference. The scheme's own depth over the tropics' sea has medians of 3.1, 3.9, 3.5 and
+  2.9 km through the four quarters, with the surface unstable at all but two of 341,770 values.
+- **B_L stays.** The deep-inflow buoyancy moves by 0.9 K of a gap of 12 K: the scheme redistributes vapour within
+  the boundary layer and leaves its mean θe, so the GCM's low buoyancy against CM1's, which the gap's readings found
+  in the state, is beyond this scheme.
+- **Over land the afternoon's rain halves.** At the ground of Terluna's turned land box the afternoon's rain falls
+  from 30.8 to 15.8 mm/day, an effect of 5.4 s, and the lunar day's from 9.6 to 5.5 mm/day, while the afternoon's
+  mixed depth rises from 1.7 to 3.0 km and the excess falls from 8.6 to 4.8 K. The same ground's CM1 box before the
+  turn holds 19.3 mm/day, 1.5 km and 2.9 K, context from another latitude and climate. Over the tropics' land the
+  surface is unstable at 64% and 54% of the day's values and 1 to 2% of the night's, where the depth's median is
+  0.4 to 0.5 km.
+- **Limits of the pair.** Neither run reached balance: the net radiation at the top stood at +1.2 and +1.4 W/m² in
+  year 10 and the surface temperature's line rose 0.6 K across years 6 to 10 in both. The damping times are an
+  open question since the twin runs (defect log A15), and this pair runs under PlaSim's conversion. The outputs are
+  interval means ten times a lunar day; the scheme's depth comes from one lunar day of year 11; one restart and ten
+  years give s four degrees of freedom.
+
+**Open with the author.** The scheme meets its night mark in the column and in the coupled run and leaves the
+global climate within the baseline's noise. Its cost is a boundary layer deeper than CM1's in every quarter, an
+afternoon excess past the turned box's, and half of the land site's afternoon rain. Whether it becomes a setting
+of the Open Moon's runs, with what rule for the day's depth or what levels below 3 km, and under which damping,
+is the author's decision; so is the registry's 10% threshold.
 
 ## Level sets (no source change)
 

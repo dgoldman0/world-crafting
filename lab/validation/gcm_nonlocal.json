@@ -1,0 +1,3637 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the GCM with the nonlocal boundary layer of patch 24 (NPBL 1, the scheme whole) beside a baseline on the Open Moon: ten model years each from Terluna's year-49 restart of the turned design run, on one build of the series of 24 patches and four processes, read over years 6 to 10 against the baseline's year-to-year spread, at the turned sea site by the column tests' definitions beside Terluna's CM1 boxes, and for the scheme's own depth from one further lunar day",
+ "made": "2026-11-30",
+ "made_by": "scripts kept on the research drive (agents/nonlocal_gcm/scripts: prepare.py, run_pbl.sh, start_when_free.sh, reduce.py, dump_day.py and run_dump.sh on the compute machine, from the twin runs' scripts; readings.py and make_record.py on the laptop, with the column tests' mx_common.py), which called worldlab.exoplasim.write_run, worldlab.builds.build, plasim_column.build, prepare, run, read_dump, read_pbl, read_output and measures, year_files.interval_means and exoplasim.pyburn.dataset, and read Terluna's CM1 boxes in place",
+ "evidence": "sensitivity runs of the lab's GCM from one restart; differences of five-year means against the baseline's year-to-year spread; no statement about the Moon's real climate. CM1's values are domain means of Terluna's boxes, each forced by an earlier climate than these runs' (forced_by)",
+ "rules": "# The GCM with the nonlocal boundary layer beside a baseline: rules fixed 2026-11-30, 14:08 EST, before any run\n\nPatch 24 of the lab's ExoPlaSim series puts Terluna's nonlocal boundary layer beneath PlaSim's vertical diffusion,\noff by default. In the column of PlaSim's physics at the turned sea site the scheme met its mark by night, closing\n85% and 90% of the gap to Terluna's turned CM1 box in the vapour's fall and in the lowest level's excess, and by day\nit mixed the lowest levels past that box's (`lab/validation/column_nonlocal.json`). By the decision recorded in\n`PLAN.md`, the met mark sends the scheme to the GCM. These rules fix the two runs, their readings, the mark and the\nstop conditions. They are sensitivity runs of one model from one restart: each result is stated with its period and\nits noise, and none is a statement about the Moon's real climate. Whether the scheme becomes a default, and the\nregistry's threshold, stay the author's decisions.\n\nA later change to these rules is a dated amendment that says what had been seen when it was made.\n\nWhat had been seen when these rules were fixed: the column tests' record; the twin runs' rules with their six\namendments and their reports to the lead (the fix of A15 cooling the planet by degrees, the baseline unsettled); the\ntwin runs' scripts. No GCM run with the scheme past the suite's 96 steps had been made, and no output of these runs\nexisted.\n\n## The runs\n\n| Run | `NPBL` | What it is |\n|---|---|---|\n| `pbl_base` | 0 | The twin runs' `base` on the build of 24 patches, the scheme off |\n| `pbl_nonlocal` | 1, with `NPBLCG` 1 and `NPBLENT` 1 | The scheme whole |\n\n- **Model.** ExoPlaSim 3.4.2 with the lab's series of 24 patches at the tree of `lab-nonlocal` 0a35218 (the tree\n  the compute machine's suite passed, 1,146 tests under gfortran 15.2.0), from the branch's own code folder on the\n  compute machine, `branches/lab-nonlocal/checkout`; written by `worldlab.exoplasim.write_run`, built by\n  `worldlab.builds` at T21 on fifteen levels for 4 processes. One build serves both runs.\n- **Set-up.** The twin runs' `base` (`agents/twin_runs/rules.md`): the forcing run's recipe, Terluna's calibrations\n  of `A28R_301k_design_l15_snow_s938_turned_refit_precession`, Terluna's two turned surface files and\n  `OBLIQ = 1.613`, the default output every 143 steps, ten a lunar day, the column's forcing and dump off.\n  `NDYNSTEP` 0 and `NDAMPTIME` 0, PlaSim's step and PlaSim's conversion of the damping times, as in `base`.\n- **Start.** Terluna's `MOST_REST.00049` of that run (sha256 `2754bb66\u2026`), the twin runs' start.\n- **Launch.** Each segment as `mpirun --bind-to none -np 4` at nice 10 in tmux, on the compute machine, the twin\n  runs' launch; the GCM parts between process counts, so the count is the baseline's.\n- **Length and segments.** Ten model years in ten segments of 17,160 steps, each from the status file of the one\n  before, with year y kept as `MOST.000yy`, `MOST_REST.000yy` and `MOST_DIAG.000yy`, the twin runs' segmenting.\n- **Check of the set-up, before the first segment.** `pbl_base`'s folder holds the bytes of the twin runs' `base`\n  folder, as its preparation recorded them, in every input file but `fluxmod_namelist`, which gains the line\n  `NPBL = 0`; `pbl_nonlocal`'s differs from `pbl_base`'s in `fluxmod_namelist` alone, by `NPBL = 1` and the two\n  parts' lines. The level set equals Terluna's run's to 1e-12 and the land mask equals it at every grid point. A\n  failure stops the work before any run.\n\n## The baseline\n\n`pbl_base` runs its first year. Its `MOST.00001` and `MOST_REST.00001` are compared byte for byte with the twin\nruns' `base` year 1: the two runs differ in the build, 24 patches against 23 with the scheme off, and in the one\nnamelist line. Where both files are identical, `pbl_base` stops there and the twin runs' `base`, years 1 to 10, is\nthe baseline of every reading, which the record states. Where either differs, `pbl_base` runs its ten years, the\ndifference is reported as a finding about the default, and `pbl_base` is the baseline.\n\n## Stop conditions\n\n- A run that aborts, or writes a non-finite field, is a finding: its year and message are recorded, and no setting\n  changes. A time step, a filter, a damping time or a constant of the scheme is changed by no one in this work.\n- A segment that passes 20 minutes of wall time is stopped by `timeout` and reported.\n- A run starts only when the machine's one-minute load with the run's 4 processes stays at or below 28, by one\n  waiter on that condition, and the free disk stays above 100 GB.\n\n## Readings\n\nAll are fixed here. The output's temperature, winds and surface pressure are means over each interval's 143 steps,\n36\u00b0 of hour angle; the humidity follows the lab's rule for defect A10 (`year_files.interval_means`), each interval's\nthe mean of its record and the next, with each yearly file's first and last records left out of every measure that\nreads it; the rain, the evaporation and the fluxes are interval means.\n\n1. **Global means**, as the twin runs' reading 1: surface temperature, rain, evaporation, net radiation at the top,\n   cloud cover, column vapour, snow depth and sea ice cover, by model year.\n2. **The comparison period and the noise**, as the twin runs' reading 2: years 6 to 10; s the standard deviation\n   (n \u2212 1) of the baseline's five yearly values; \u0394 the difference of the two five-year means; an effect above 2 s,\n   marginal between 1.26 s and 2 s, within the noise below. Each run's yearly series and the change of its\n   least-squares line across years 6 to 10 are given, as reading 3 of the twin runs.\n3. **The circulation**, as the twin runs' reading 5: the zonal-mean zonal wind's largest eastward and westward\n   values, the root-mean-square wind on the top two levels, and the kinetic energy by total wavenumber at the top\n   two levels and near \u03c3 0.5 and \u03c3 0.85, as the scheme's ratio to the baseline over wavenumbers 15 to 21 and 1 to 21.\n4. **The turned sea site** (row 18, point 56), in the column tests' own definitions\n   (`agents/nonlocal_scheme/rules.md`), composited over the lunar days of years 6 to 10 by quarter of the lunar\n   day: each output goes to the quarter of its own hour angle, morning \u221290\u00b0 to 0\u00b0, afternoon 0\u00b0 to 90\u00b0, evening 90\u00b0\n   to 180\u00b0, after midnight \u2212180\u00b0 to \u221290\u00b0.\n   - **The vapour's fall** from the lowest full level, near 0.3 km, to the full level nearest 6.2 km, in mixing\n     ratio, on the quarter's mean profile. *A measure of the mark.*\n   - **The lowest level's excess** of \u03b8e over the boundary layer's \u03b8e_B (\u03c3 1.0\u20130.85), the quarter's mean of each\n     output's value (`plasim_column.measures`). *A measure of the mark.*\n   - **B_L**, \u03b8e_B, the lowest level's vapour and temperature and the fall to \u03c3 0.85, by the same function.\n   - **The mixed layer's depth** by Terluna's rise rule (\u03b8_v 0.5 K above the lowest level's) on the quarter's mean\n     profile.\n   - **The rain** by quarter, convective and large-scale apart, the lunar day's mean, and the night's share of the\n     rain, the night being the outputs whose hour angle lies at or beyond 90\u00b0 from noon.\n   Each measure's yearly value, from that year's outputs, gives its s in the baseline and the verdict of the\n   scheme's difference by reading 2. CM1's values are read from Terluna's boxes in place, read only, by the column\n   tests' code, at the heights of the baseline's quarter-mean profile: the turned box as the reference, and the\n   design years' box, the DGW box and the October box as context.\n   - **The mark, the column's:** after midnight, (baseline \u2212 scheme)/(baseline \u2212 CM1's turned box) lies from 0.5\n     to 1.5 on both the vapour's fall and the excess. The evening's shares are reported beside it.\n   - **The day, the test of the column's overshoot.** The same two shares in the morning and the afternoon, with\n     the lowest level's vapour beside CM1's. The coupled run *shows the morning's drying* where the scheme's\n     morning vapour at the lowest level stands below the baseline's by more than 2 s and below the turned box's. It\n     *shows the loss of the evening's convective rain* where the scheme's evening convective rain stands below\n     half of the baseline's with a difference above 2 s.\n5. **The scheme's own depth by local time, over sea and over land.** The GCM writes no field of the depth, so one\n   further lunar day of `pbl_nonlocal` runs from its year-10 restart with `NCOLDUMP` 1430, which writes the\n   physics' inputs and outputs at every grid point and step and leaves the state as it is. The column of PlaSim's\n   physics, built from the same series and given each step's state, then runs rows 13 to 20 of the grid (19\u00b0 N to\n   19\u00b0 S); where its physics equals the dump's bit for bit at a row, its record of the scheme (`column_pbl`) is\n   the GCM's own. The depth h, the share of steps with an unstable surface, w* and the entrainment velocity are\n   given by quarter of the lunar day over the rows' sea points and land points apart (land share above one half),\n   and at the sea site and the land site. One lunar day of year 11 stands for the run here, which the record\n   states.\n6. **A land site's afternoon.** The grid point at the ground of Terluna's turned land box (7.85 S, 6.28 W; row 18,\n   point 64), by reading 4's definitions: the afternoon's mixed depth, vapour's fall and excess for the baseline\n   and the scheme. No CM1 box of the turned climate reaches an afternoon over land (`box_0e_turned` holds three\n   days), so the same ground's box before the turn, `box_0e_design_years_day3` and `_day4`, stands beside them as\n   context and gives no share a weight.\n7. **The wind watch**, as the twin runs' reading 8: each run's largest wind over each year's outputs, with its\n   share of the advective limit, 45.96 m/s.\n8. **Cost.** Each segment's wall time, the load before it, and the output's size.\n\n## Limits, stated with every result\n\n- The baseline is unsettled: the lab's GCM adjusts from Terluna's state, which its series lacks four parts of, and\n  it drifts over the ten years; the comparison is of two runs that share that drift's start.\n- The damping times are an open question since the twin runs (A15). This pair runs under PlaSim's conversion, the\n  baseline's, and under PlaSim's step of the dynamics.\n- Ten model years from one restart, one realization each; s has four degrees of freedom.\n- The GCM's outputs are interval means ten times a lunar day, where the column tests read the state every 2.5\n  hours and CM1's boxes every 3: a quarter's value in the GCM blends about a tenth of a lunar day on either side.\n- The reference is one CM1 box, forced by Terluna's turned climate one refit before the start's, and CM1's boxes\n  differ among themselves in every measure but the direction of the mark's two.\n\n## Records\n\nRaw output stays on the compute machine under `/media/projectspace/world-crafting-research/agents/nonlocal_gcm/`,\nthe only copy. The record, the scripts, the logs and the reduced readings are copied to this folder on the laptop's\ndrive.\n",
+ "rules_sha256": "64eff955460d6a8818ec62055331773d7f8da36452c3f2d4748b124c84275172",
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "gfortran": "15.2.0",
+  "open_mpi": "5.0.10",
+  "code": {
+   "commit": "6f624be1393daac492bbdb944046f7b44dcedca2",
+   "sent": "2026-11-30T18:48:14Z"
+  },
+  "tree": "the tree of lab-nonlocal 0a35218, f0678bedb31f928899e5c60b81fc5bc226ac9c4b"
+ },
+ "checks": {
+  "make_check": {
+   "tree": "f0678bed",
+   "compiler": "gfortran 15.2.0",
+   "patch_checks_ok": 19,
+   "passed": 1146,
+   "skipped": 3,
+   "seconds": 881.28
+  },
+  "set_up": {
+   "pbl_base_against_the_twin_base": {
+    "files_differing": [
+     "fluxmod_namelist"
+    ],
+    "fluxmod_lines_added": [
+     " NPBL = 0"
+    ],
+    "fluxmod_lines_removed": [],
+    "twin_fluxmod_sha256_as_prepared": "e909b0c9c3d78fd327b65f01e5d7011bf841c7ec11a39273526d451ff602408a",
+    "twin_fluxmod_sha256_now": "e909b0c9c3d78fd327b65f01e5d7011bf841c7ec11a39273526d451ff602408a",
+    "holds": true
+   },
+   "the_two_but_fluxmod": {
+    "files_differing": [
+     "fluxmod_namelist"
+    ],
+    "lines_of_pbl_base_alone": [
+     " NPBL = 0"
+    ],
+    "lines_of_pbl_nonlocal_alone": [
+     " NPBL = 1",
+     " NPBLCG = 1",
+     " NPBLENT = 1"
+    ],
+    "holds": true
+   },
+   "by_run": {
+    "pbl_base": {
+     "sigh": {
+      "holds": true
+     },
+     "land_mask": {
+      "points_differing": 0,
+      "holds": true
+     },
+     "switches": {
+      "NDYNSTEP": 0,
+      "NDAMPTIME": 0,
+      "fluxmod": {
+       "NPBL": "0"
+      },
+      "holds": true
+     }
+    },
+    "pbl_nonlocal": {
+     "sigh": {
+      "holds": true
+     },
+     "land_mask": {
+      "points_differing": 0,
+      "holds": true
+     },
+     "switches": {
+      "NDYNSTEP": 0,
+      "NDAMPTIME": 0,
+      "fluxmod": {
+       "NPBL": "1",
+       "NPBLCG": "1",
+       "NPBLENT": "1"
+      },
+      "holds": true
+     }
+    }
+   }
+  },
+  "build": {
+   "folder": "/media/projectspace/world-crafting-research/store/builds/exoplasim-b1431e08c51460f7",
+   "key": "b1431e08c51460f7523926fac33b582cc89f7a31633c5ff6fe83981b71d44618",
+   "executable": "/media/projectspace/world-crafting-research/store/builds/exoplasim-b1431e08c51460f7/exoplasim/plasim/run/most_plasim_t21_l15_p4.x",
+   "executable_sha256": "fad6ccc9dc4cb0a4d4bf84ad3a562d93920e3702ac7e1a0378bbe31ca4a8806f",
+   "seconds_to_find_or_build": 0.1,
+   "compile_seconds": 21.3,
+   "toolchain": null
+  }
+ },
+ "start": {
+  "file": "Terluna's MOST_REST.00049 of A28R_301k_design_l15_snow_s938_turned_refit_precession",
+  "sha256": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88"
+ },
+ "baseline": {
+  "compared": "pbl_base year 1 (the series of 24 patches, NPBL 0) with the twin runs base year 1 (the series of 23), byte for byte",
+  "MOST.00001": {
+   "pbl_base": "0412e81f4fb962187c1771bff4849fd1719028e9e94a13d48af18068e805f47a",
+   "twin_base": "0412e81f4fb962187c1771bff4849fd1719028e9e94a13d48af18068e805f47a",
+   "identical": true,
+   "bytes": 128180720
+  },
+  "MOST_REST.00001": {
+   "pbl_base": "32f07b869f7e90239b26bb56b2db1384fcc8f47dd04bf9e4f34b1e90e0342054",
+   "twin_base": "32f07b869f7e90239b26bb56b2db1384fcc8f47dd04bf9e4f34b1e90e0342054",
+   "identical": true,
+   "bytes": 8445340
+  },
+  "MOST_ICE.00001": {
+   "pbl_base": "4e9e6e12db2773d5de8ee3fb11679bb7d9493c6f00f71a5e631d7da6979b0f5c",
+   "twin_base": "4e9e6e12db2773d5de8ee3fb11679bb7d9493c6f00f71a5e631d7da6979b0f5c",
+   "identical": true,
+   "bytes": 105999360
+  },
+  "MOST_OCEAN.00001": {
+   "pbl_base": "5f51ced34aa570f2030e675db8ab4e26fe391f03ae62e59c39504884a180a30b",
+   "twin_base": "5f51ced34aa570f2030e675db8ab4e26fe391f03ae62e59c39504884a180a30b",
+   "identical": true,
+   "bytes": 44166400
+  },
+  "steps": 17160,
+  "baseline": "the twin runs base, years 1 to 10 (agents/twin_runs/runs/base), by the rules"
+ },
+ "raw_output": {
+  "where": "the compute machine, /media/projectspace/world-crafting-research/agents/nonlocal_gcm/runs/<run>/: MOST.000yy (raw output), MOST_REST.000yy, MOST_DIAG.000yy, MOST_ICE.000yy and MOST_OCEAN.000yy for year yy; the only copy",
+  "runs": {
+   "pbl_base": {
+    "folder": "/media/projectspace/world-crafting-research/agents/nonlocal_gcm/runs/pbl_base",
+    "bytes": 304377750,
+    "files": 41,
+    "years": [
+     "MOST.00001"
+    ]
+   },
+   "pbl_nonlocal": {
+    "folder": "/media/projectspace/world-crafting-research/agents/nonlocal_gcm/runs/pbl_nonlocal",
+    "bytes": 2889236834,
+    "files": 113,
+    "years": [
+     "MOST.00001",
+     "MOST.00002",
+     "MOST.00003",
+     "MOST.00004",
+     "MOST.00005",
+     "MOST.00006",
+     "MOST.00007",
+     "MOST.00008",
+     "MOST.00009",
+     "MOST.00010"
+    ]
+   },
+   "pbl_nonlocal_dump": {
+    "folder": "/media/projectspace/world-crafting-research/agents/nonlocal_gcm/runs/pbl_nonlocal_dump",
+    "bytes": 40557980,
+    "files": 39,
+    "years": []
+   }
+  },
+  "columns": {
+   "column_row13": 9540457,
+   "column_row14": 9540457,
+   "column_row15": 9540457,
+   "column_row16": 9540457,
+   "column_row17": 9540457,
+   "column_row18": 9540457,
+   "column_row19": 9540457,
+   "column_row20": 9540457
+  },
+  "removed_after_reading": {
+   "file": "runs/pbl_nonlocal_dump/plasim_column, the physics' inputs and outputs of every grid point and step of the further lunar day",
+   "steps": 1430,
+   "first_step": 3964536,
+   "bytes": 4873382800,
+   "sha256": "eace7127cd4a5aadd008a8949ae41e3e5e7e66166bdb4473ec04cab3cb0268f8"
+  },
+  "baseline_read_in_place": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/base, years 1 to 10",
+  "total_bytes": 3365761089
+ },
+ "readings": {
+  "baseline": "base",
+  "scheme": "pbl_nonlocal",
+  "comparison_period": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "rule": "s: standard deviation (n - 1) of the baseline's five yearly values, four degrees of freedom; an effect above 2 s, marginal between 1.26 s and 2 s",
+  "global_means": {
+   "ts": {
+    "units": "K",
+    "noise_s": 0.2477589,
+    "baseline_mean": 303.957002,
+    "scheme_mean": 303.803668,
+    "difference": -0.1533336,
+    "over_s": 0.618883,
+    "verdict": "within the noise",
+    "baseline_years": [
+     303.609947,
+     303.822164,
+     304.007115,
+     304.098121,
+     304.247662
+    ],
+    "scheme_years": [
+     303.510303,
+     303.690895,
+     303.803253,
+     303.949148,
+     304.064743
+    ],
+    "yearly": {
+     "base": [
+      301.518037,
+      302.145822,
+      302.615472,
+      303.008821,
+      303.32476,
+      303.609947,
+      303.822164,
+      304.007115,
+      304.098121,
+      304.247662
+     ],
+     "pbl_nonlocal": [
+      301.554332,
+      302.175113,
+      302.662239,
+      303.011819,
+      303.302183,
+      303.510303,
+      303.690895,
+      303.803253,
+      303.949148,
+      304.064743
+     ]
+    },
+    "change_of_line_years_6_to_10": {
+     "base": 0.6205552,
+     "pbl_nonlocal": 0.5468531
+    }
+   },
+   "rain": {
+    "units": "mm/day",
+    "noise_s": 0.02423028,
+    "baseline_mean": 2.53081664,
+    "scheme_mean": 2.56158693,
+    "difference": 0.03077029,
+    "over_s": 1.26991,
+    "verdict": "marginal",
+    "baseline_years": [
+     2.49969311,
+     2.52094244,
+     2.52315538,
+     2.55069044,
+     2.55960185
+    ],
+    "scheme_years": [
+     2.52083946,
+     2.54852497,
+     2.5498469,
+     2.5879411,
+     2.60078223
+    ],
+    "yearly": {
+     "base": [
+      2.31742532,
+      2.37566352,
+      2.40750733,
+      2.44961836,
+      2.47725924,
+      2.49969311,
+      2.52094244,
+      2.52315538,
+      2.55069044,
+      2.55960185
+     ],
+     "pbl_nonlocal": [
+      2.30899949,
+      2.38839544,
+      2.44124914,
+      2.47978682,
+      2.49475046,
+      2.52083946,
+      2.54852497,
+      2.5498469,
+      2.5879411,
+      2.60078223
+     ]
+    },
+    "change_of_line_years_6_to_10": {
+     "base": 0.05982619,
+     "pbl_nonlocal": 0.07972067
+    }
+   },
+   "evap": {
+    "units": "mm/day",
+    "noise_s": 0.02049116,
+    "baseline_mean": 2.54957104,
+    "scheme_mean": 2.57925811,
+    "difference": 0.02968706,
+    "over_s": 1.44877,
+    "verdict": "marginal",
+    "baseline_years": [
+     2.51945287,
+     2.54510887,
+     2.54590182,
+     2.57063968,
+     2.56675198
+    ],
+    "scheme_years": [
+     2.54496965,
+     2.56020981,
+     2.57590255,
+     2.60160917,
+     2.61359937
+    ],
+    "yearly": {
+     "base": [
+      2.32848703,
+      2.41582951,
+      2.44857592,
+      2.4779021,
+      2.5065985,
+      2.51945287,
+      2.54510887,
+      2.54590182,
+      2.57063968,
+      2.56675198
+     ],
+     "pbl_nonlocal": [
+      2.33059847,
+      2.43400788,
+      2.47624072,
+      2.50387359,
+      2.51946123,
+      2.54496965,
+      2.56020981,
+      2.57590255,
+      2.60160917,
+      2.61359937
+     ]
+    },
+    "change_of_line_years_6_to_10": {
+     "base": 0.04805161,
+     "pbl_nonlocal": 0.07146351
+    }
+   },
+   "ntr": {
+    "units": "W/m2",
+    "noise_s": 0.5739195,
+    "baseline_mean": 1.89250342,
+    "scheme_mean": 1.75772859,
+    "difference": -0.1347748,
+    "over_s": 0.234832,
+    "verdict": "within the noise",
+    "baseline_years": [
+     2.52943154,
+     2.36882647,
+     1.91363993,
+     1.46867783,
+     1.18194136
+    ],
+    "scheme_years": [
+     2.39388253,
+     1.83539188,
+     1.65296058,
+     1.5031457,
+     1.40326226
+    ],
+    "yearly": {
+     "base": [
+      4.86433263,
+      5.02651133,
+      4.30335172,
+      3.53235223,
+      3.45384513,
+      2.52943154,
+      2.36882647,
+      1.91363993,
+      1.46867783,
+      1.18194136
+     ],
+     "pbl_nonlocal": [
+      4.95789417,
+      5.17909324,
+      4.23060605,
+      3.19183759,
+      2.69293581,
+      2.39388253,
+      1.83539188,
+      1.65296058,
+      1.5031457,
+      1.40326226
+     ]
+    },
+    "change_of_line_years_6_to_10": {
+     "base": -1.438052,
+     "pbl_nonlocal": -0.9253947
+    }
+   },
+   "clt": {
+    "units": "1",
+    "noise_s": 0.004720489,
+    "baseline_mean": 0.473070137,
+    "scheme_mean": 0.489416596,
+    "difference": 0.01634646,
+    "over_s": 3.46287,
+    "verdict": "an effect",
+    "baseline_years": [
+     0.480076195,
+     0.474953625,
+     0.471957776,
+     0.470765849,
+     0.467597239
+    ],
+    "scheme_years": [
+     0.493014357,
+     0.489705977,
+     0.490822461,
+     0.487514815,
+     0.486025372
+    ],
+    "yearly": {
+     "base": [
+      0.487994183,
+      0.496675648,
+      0.492172655,
+      0.487622819,
+      0.482999839,
+      0.480076195,
+      0.474953625,
+      0.471957776,
+      0.470765849,
+      0.467597239
+     ],
+     "pbl_nonlocal": [
+      0.501780688,
+      0.511130812,
+      0.50392596,
+      0.500090669,
+      0.496383499,
+      0.493014357,
+      0.489705977,
+      0.490822461,
+      0.487514815,
+      0.486025372
+     ]
+    },
+    "change_of_line_years_6_to_10": {
+     "base": -0.01165828,
+     "pbl_nonlocal": -0.006467653
+    }
+   },
+   "prw": {
+    "units": "kg/m2",
+    "noise_s": 9.842446,
+    "baseline_mean": 360.49898,
+    "scheme_mean": 358.094727,
+    "difference": -2.404253,
+    "over_s": 0.244274,
+    "verdict": "within the noise",
+    "baseline_years": [
+     347.055552,
+     354.650043,
+     361.748018,
+     367.493547,
+     371.547739
+    ],
+    "scheme_years": [
+     347.150244,
+     353.02994,
+     358.915223,
+     363.299547,
+     368.078678
+    ],
+    "yearly": {
+     "base": [
+      289.868064,
+      302.66379,
+      315.903721,
+      327.691584,
+      338.443038,
+      347.055552,
+      354.650043,
+      361.748018,
+      367.493547,
+      371.547739
+     ],
+     "pbl_nonlocal": [
+      293.184111,
+      307.112618,
+      320.764153,
+      330.848359,
+      338.975514,
+      347.150244,
+      353.02994,
+      358.915223,
+      363.299547,
+      368.078678
+     ]
+    },
+    "change_of_line_years_6_to_10": {
+     "base": 24.73115,
+     "pbl_nonlocal": 20.85059
+    }
+   },
+   "snd": {
+    "units": "m",
+    "noise_s": 0.0,
+    "baseline_mean": 0.0,
+    "scheme_mean": 0.0,
+    "difference": 0.0,
+    "over_s": null,
+    "verdict": "within the noise",
+    "baseline_years": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scheme_years": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "yearly": {
+     "base": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pbl_nonlocal": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "change_of_line_years_6_to_10": {
+     "base": 0.0,
+     "pbl_nonlocal": 0.0
+    }
+   },
+   "sic": {
+    "units": "1",
+    "noise_s": 0.0,
+    "baseline_mean": 0.0,
+    "scheme_mean": 0.0,
+    "difference": 0.0,
+    "over_s": null,
+    "verdict": "within the noise",
+    "baseline_years": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scheme_years": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "yearly": {
+     "base": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pbl_nonlocal": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "change_of_line_years_6_to_10": {
+     "base": 0.0,
+     "pbl_nonlocal": 0.0
+    }
+   },
+   "top_net_shortwave": {
+    "units": "W/m2",
+    "noise_s": 0.3767377,
+    "baseline_mean": 203.624151,
+    "scheme_mean": 201.359675,
+    "difference": -2.264476,
+    "over_s": 6.01075,
+    "verdict": "an effect",
+    "baseline_years": [
+     202.99187,
+     203.669609,
+     203.723527,
+     203.731489,
+     204.004259
+    ],
+    "scheme_years": [
+     201.043731,
+     201.251287,
+     201.169959,
+     201.588632,
+     201.744767
+    ],
+    "yearly": {
+     "base": [
+      201.808305,
+      201.539504,
+      201.935362,
+      202.282299,
+      202.888995,
+      202.99187,
+      203.669609,
+      203.723527,
+      203.731489,
+      204.004259
+     ],
+     "pbl_nonlocal": [
+      199.966999,
+      199.54193,
+      200.055475,
+      200.196404,
+      200.667055,
+      201.043731,
+      201.251287,
+      201.169959,
+      201.588632,
+      201.744767
+     ]
+    },
+    "change_of_line_years_6_to_10": {
+     "base": 0.8346636,
+     "pbl_nonlocal": 0.695767
+    }
+   },
+   "top_net_longwave": {
+    "units": "W/m2",
+    "noise_s": 0.9047589,
+    "baseline_mean": -201.731647,
+    "scheme_mean": -199.601947,
+    "difference": 2.129701,
+    "over_s": 2.35389,
+    "verdict": "an effect",
+    "baseline_years": [
+     -200.462438,
+     -201.300782,
+     -201.809887,
+     -202.262811,
+     -202.822318
+    ],
+    "scheme_years": [
+     -198.649848,
+     -199.415895,
+     -199.516999,
+     -200.085486,
+     -200.341505
+    ],
+    "yearly": {
+     "base": [
+      -196.943973,
+      -196.512993,
+      -197.632011,
+      -198.749947,
+      -199.43515,
+      -200.462438,
+      -201.300782,
+      -201.809887,
+      -202.262811,
+      -202.822318
+     ],
+     "pbl_nonlocal": [
+      -195.009105,
+      -194.362837,
+      -195.824869,
+      -197.004566,
+      -197.974119,
+      -198.649848,
+      -199.415895,
+      -199.516999,
+      -200.085486,
+      -200.341505
+     ]
+    },
+    "change_of_line_years_6_to_10": {
+     "base": -2.272715,
+     "pbl_nonlocal": -1.621162
+    }
+   }
+  },
+  "circulation": {
+   "zonal_mean_wind_largest_eastward_m_s": {
+    "noise_s": 0.1603076,
+    "baseline_mean": 22.8607845,
+    "scheme_mean": 21.7122565,
+    "difference": -1.148528,
+    "over_s": 7.16452,
+    "verdict": "an effect",
+    "baseline_years": [
+     22.6623796,
+     22.9225033,
+     22.7761429,
+     23.0896923,
+     22.8532045
+    ],
+    "scheme_years": [
+     21.9361725,
+     21.5448957,
+     21.8128546,
+     21.7238114,
+     21.5435485
+    ]
+   },
+   "zonal_mean_wind_largest_westward_m_s": {
+    "noise_s": 0.1010291,
+    "baseline_mean": -2.21903846,
+    "scheme_mean": -1.61406735,
+    "difference": 0.6049711,
+    "over_s": 5.98809,
+    "verdict": "an effect",
+    "baseline_years": [
+     -2.35397118,
+     -2.16510412,
+     -2.26185653,
+     -2.22859052,
+     -2.08566995
+    ],
+    "scheme_years": [
+     -1.56173561,
+     -1.51968729,
+     -1.65791336,
+     -1.70210162,
+     -1.6288989
+    ]
+   },
+   "rms_wind_speed_top_level_m_s": {
+    "noise_s": 0.2814087,
+    "baseline_mean": 5.77596861,
+    "scheme_mean": 5.74352443,
+    "difference": -0.03244418,
+    "over_s": 0.115292,
+    "verdict": "within the noise",
+    "baseline_years": [
+     5.64166816,
+     5.53699991,
+     5.65296243,
+     5.79678972,
+     6.2514228
+    ],
+    "scheme_years": [
+     5.53892355,
+     5.4594104,
+     5.91739852,
+     5.93607816,
+     5.86581152
+    ]
+   },
+   "rms_wind_speed_second_level_m_s": {
+    "noise_s": 0.3139825,
+    "baseline_mean": 18.8991261,
+    "scheme_mean": 17.9152122,
+    "difference": -0.9839138,
+    "over_s": 3.13366,
+    "verdict": "an effect",
+    "baseline_years": [
+     18.4543414,
+     18.6817443,
+     19.0836579,
+     19.1617389,
+     19.1141478
+    ],
+    "scheme_years": [
+     17.4340695,
+     17.5144842,
+     17.9436554,
+     18.1814302,
+     18.5024217
+    ]
+   },
+   "sigma_of_levels": [
+    0.0383,
+    0.1191,
+    0.21085,
+    0.31685,
+    0.4368,
+    0.5668,
+    0.68575,
+    0.768,
+    0.81815,
+    0.85495,
+    0.88915,
+    0.9238,
+    0.9538,
+    0.97745,
+    0.99415
+   ],
+   "energy_ratio_to_baseline": {
+    "top": {
+     "wavenumbers_15_to_21": 0.9511012,
+     "all_wavenumbers": 0.9881489
+    },
+    "second": {
+     "wavenumbers_15_to_21": 1.06438,
+     "all_wavenumbers": 0.898842
+    },
+    "sigma_050": {
+     "wavenumbers_15_to_21": 1.027784,
+     "all_wavenumbers": 0.8377068
+    },
+    "sigma_085": {
+     "wavenumbers_15_to_21": 1.0316,
+     "all_wavenumbers": 0.7346048
+    }
+   },
+   "energy_wavenumbers_15_to_21_top": {
+    "noise_s": 3.735563e-15,
+    "baseline_mean": 6.3151813e-14,
+    "scheme_mean": 6.0063764e-14,
+    "difference": -3.088049e-15,
+    "over_s": 0.826662,
+    "verdict": "within the noise",
+    "baseline_years": [
+     6.40906418e-14,
+     6.50491758e-14,
+     6.61020834e-14,
+     6.38565439e-14,
+     5.66606198e-14
+    ],
+    "scheme_years": [
+     5.93290928e-14,
+     6.26891984e-14,
+     6.07831187e-14,
+     5.79553506e-14,
+     5.95620597e-14
+    ]
+   },
+   "energy_all_wavenumbers_top": {
+    "noise_s": 1.103419e-12,
+    "baseline_mean": 1.10732205e-11,
+    "scheme_mean": 1.09419909e-11,
+    "difference": -1.312295e-13,
+    "over_s": 0.11893,
+    "verdict": "within the noise",
+    "baseline_years": [
+     1.05442441e-11,
+     1.01566247e-11,
+     1.05865041e-11,
+     1.11320582e-11,
+     1.29466712e-11
+    ],
+    "scheme_years": [
+     1.01636831e-11,
+     9.87397126e-12,
+     1.16001074e-11,
+     1.16734599e-11,
+     1.1398733e-11
+    ]
+   },
+   "energy_wavenumbers_15_to_21_second": {
+    "noise_s": 7.481741e-15,
+    "baseline_mean": 1.35140282e-13,
+    "scheme_mean": 1.43840624e-13,
+    "difference": 8.700342e-15,
+    "over_s": 1.16288,
+    "verdict": "within the noise",
+    "baseline_years": [
+     1.46686287e-13,
+     1.37938151e-13,
+     1.33091036e-13,
+     1.30215496e-13,
+     1.2777044e-13
+    ],
+    "scheme_years": [
+     1.50874231e-13,
+     1.49398588e-13,
+     1.40440325e-13,
+     1.40258406e-13,
+     1.38231569e-13
+    ]
+   },
+   "energy_all_wavenumbers_second": {
+    "noise_s": 3.91484e-12,
+    "baseline_mean": 1.1835312e-10,
+    "scheme_mean": 1.06380753e-10,
+    "difference": -1.197237e-11,
+    "over_s": 3.0582,
+    "verdict": "an effect",
+    "baseline_years": [
+     1.12822957e-10,
+     1.15620602e-10,
+     1.20648972e-10,
+     1.21638265e-10,
+     1.21034801e-10
+    ],
+    "scheme_years": [
+     1.00692686e-10,
+     1.01623719e-10,
+     1.06665069e-10,
+     1.09510678e-10,
+     1.13411614e-10
+    ]
+   },
+   "energy_wavenumbers_15_to_21_sigma_050": {
+    "noise_s": 9.727551e-15,
+    "baseline_mean": 1.98994858e-13,
+    "scheme_mean": 2.04523634e-13,
+    "difference": 5.528776e-15,
+    "over_s": 0.568363,
+    "verdict": "within the noise",
+    "baseline_years": [
+     2.08463102e-13,
+     2.09564881e-13,
+     1.96567866e-13,
+     1.87346755e-13,
+     1.93031688e-13
+    ],
+    "scheme_years": [
+     2.06066591e-13,
+     2.04820557e-13,
+     2.04868222e-13,
+     2.05802102e-13,
+     2.01060701e-13
+    ]
+   },
+   "energy_all_wavenumbers_sigma_050": {
+    "noise_s": 5.040406e-13,
+    "baseline_mean": 1.1078251e-11,
+    "scheme_mean": 9.28032583e-12,
+    "difference": -1.797925e-12,
+    "over_s": 3.56702,
+    "verdict": "an effect",
+    "baseline_years": [
+     1.03112798e-11,
+     1.08357893e-11,
+     1.13286875e-11,
+     1.15537675e-11,
+     1.13617309e-11
+    ],
+    "scheme_years": [
+     9.87109061e-12,
+     9.63233995e-12,
+     8.92130454e-12,
+     9.19875457e-12,
+     8.77813945e-12
+    ]
+   },
+   "energy_wavenumbers_15_to_21_sigma_085": {
+    "noise_s": 2.208511e-15,
+    "baseline_mean": 2.61436065e-13,
+    "scheme_mean": 2.69697348e-13,
+    "difference": 8.261283e-15,
+    "over_s": 3.74066,
+    "verdict": "an effect",
+    "baseline_years": [
+     2.60458858e-13,
+     2.63047735e-13,
+     2.59632072e-13,
+     2.59569362e-13,
+     2.64472296e-13
+    ],
+    "scheme_years": [
+     2.79597069e-13,
+     2.70659289e-13,
+     2.68681878e-13,
+     2.65092805e-13,
+     2.64455699e-13
+    ]
+   },
+   "energy_all_wavenumbers_sigma_085": {
+    "noise_s": 4.485711e-14,
+    "baseline_mean": 2.20760101e-12,
+    "scheme_mean": 1.62171429e-12,
+    "difference": -5.858867e-13,
+    "over_s": 13.0612,
+    "verdict": "an effect",
+    "baseline_years": [
+     2.26705295e-12,
+     2.19718904e-12,
+     2.23915558e-12,
+     2.17631126e-12,
+     2.15829624e-12
+    ],
+    "scheme_years": [
+     1.57383774e-12,
+     1.57930566e-12,
+     1.61951435e-12,
+     1.63734807e-12,
+     1.69856564e-12
+    ]
+   },
+   "area_mean_temperature_by_level_k": {
+    "sigma_0.038": {
+     "baseline_mean": 166.277836,
+     "difference": -0.7030278,
+     "noise_s": 0.5016541,
+     "verdict": "marginal"
+    },
+    "sigma_0.119": {
+     "baseline_mean": 197.167494,
+     "difference": -0.8587121,
+     "noise_s": 0.6526774,
+     "verdict": "marginal"
+    },
+    "sigma_0.211": {
+     "baseline_mean": 228.45818,
+     "difference": -0.8488352,
+     "noise_s": 0.7094617,
+     "verdict": "within the noise"
+    },
+    "sigma_0.317": {
+     "baseline_mean": 251.75255,
+     "difference": -0.6889981,
+     "noise_s": 0.6418665,
+     "verdict": "within the noise"
+    },
+    "sigma_0.437": {
+     "baseline_mean": 268.52822,
+     "difference": -0.5955568,
+     "noise_s": 0.5132476,
+     "verdict": "within the noise"
+    },
+    "sigma_0.567": {
+     "baseline_mean": 279.325547,
+     "difference": -0.4630171,
+     "noise_s": 0.3898438,
+     "verdict": "within the noise"
+    },
+    "sigma_0.686": {
+     "baseline_mean": 286.072957,
+     "difference": -0.3645709,
+     "noise_s": 0.3381566,
+     "verdict": "within the noise"
+    },
+    "sigma_0.768": {
+     "baseline_mean": 290.057533,
+     "difference": -0.3813777,
+     "noise_s": 0.2965288,
+     "verdict": "marginal"
+    },
+    "sigma_0.818": {
+     "baseline_mean": 292.67694,
+     "difference": -0.4807934,
+     "noise_s": 0.2684576,
+     "verdict": "marginal"
+    },
+    "sigma_0.855": {
+     "baseline_mean": 294.921563,
+     "difference": -0.5822126,
+     "noise_s": 0.306441,
+     "verdict": "marginal"
+    },
+    "sigma_0.889": {
+     "baseline_mean": 297.172736,
+     "difference": -0.6128206,
+     "noise_s": 0.3157104,
+     "verdict": "marginal"
+    },
+    "sigma_0.924": {
+     "baseline_mean": 299.130684,
+     "difference": -0.5068912,
+     "noise_s": 0.276319,
+     "verdict": "marginal"
+    },
+    "sigma_0.954": {
+     "baseline_mean": 300.756529,
+     "difference": -0.384691,
+     "noise_s": 0.2598586,
+     "verdict": "marginal"
+    },
+    "sigma_0.977": {
+     "baseline_mean": 302.179425,
+     "difference": -0.2707161,
+     "noise_s": 0.2580271,
+     "verdict": "within the noise"
+    },
+    "sigma_0.994": {
+     "baseline_mean": 302.95324,
+     "difference": -0.1524627,
+     "noise_s": 0.2565476,
+     "verdict": "within the noise"
+    }
+   }
+  },
+  "mark": {
+   "shares_after_midnight": {
+    "vapour_fall_03_63_g_kg": 0.710107,
+    "excess_k": 0.634904
+   },
+   "met": true,
+   "shares_in_the_evening": {
+    "vapour_fall_03_63_g_kg": 1.1743,
+    "excess_k": 0.82414
+   }
+  },
+  "the_day": {
+   "shares_in_the_morning": {
+    "vapour_fall_03_63_g_kg": 0.266096,
+    "excess_k": 0.812302
+   },
+   "shares_in_the_afternoon": {
+    "vapour_fall_03_63_g_kg": 1.43467,
+    "excess_k": 2.06133
+   },
+   "morning_lowest_level_vapour_g_kg": {
+    "baseline": 16.7682858,
+    "scheme": 16.2543768,
+    "cm1": 14.15391,
+    "difference": -0.513909,
+    "noise_s": 0.3105053,
+    "verdict": "marginal"
+   },
+   "shows_the_mornings_drying": false,
+   "evening_convective_rain_mm_day": {
+    "baseline": 0.536863893,
+    "scheme": 0.0935079714,
+    "difference": -0.4433559,
+    "noise_s": 0.5006085,
+    "verdict": "within the noise"
+   },
+   "shows_the_loss_of_the_evenings_convective_rain": false
+  },
+  "sea_site": {
+   "row": 18,
+   "point": 56,
+   "quarters": {
+    "morning": {
+     "vapour_fall_03_63_g_kg": {
+      "noise_s": 0.1433881,
+      "baseline_mean": 6.03928509,
+      "scheme_mean": 5.58485872,
+      "difference": -0.4544264,
+      "over_s": 3.16921,
+      "verdict": "an effect"
+     },
+     "excess_k": {
+      "noise_s": 0.3264384,
+      "baseline_mean": 7.84907405,
+      "scheme_mean": 5.84545798,
+      "difference": -2.003616,
+      "over_s": 6.13781,
+      "verdict": "an effect"
+     },
+     "b_l_k": {
+      "noise_s": 0.2487563,
+      "baseline_mean": -12.5751438,
+      "scheme_mean": -11.1483407,
+      "difference": 1.426803,
+      "over_s": 5.73575,
+      "verdict": "an effect"
+     },
+     "mixed_depth_m": {
+      "noise_s": 135.6325,
+      "baseline_mean": 2042.2278,
+      "scheme_mean": 2863.96107,
+      "difference": 821.7333,
+      "over_s": 6.05853,
+      "verdict": "an effect"
+     },
+     "theta_e_b_k": {
+      "noise_s": 1.034355,
+      "baseline_mean": 329.492933,
+      "scheme_mean": 329.693514,
+      "difference": 0.2005817,
+      "over_s": 0.19392,
+      "verdict": "within the noise"
+     },
+     "q_low_g_kg": {
+      "noise_s": 0.3105053,
+      "baseline_mean": 16.7682858,
+      "scheme_mean": 16.2543768,
+      "difference": -0.513909,
+      "over_s": 1.65507,
+      "verdict": "marginal"
+     },
+     "t_low_k": {
+      "noise_s": 0.2037419,
+      "baseline_mean": 305.526022,
+      "scheme_mean": 305.269495,
+      "difference": -0.2565268,
+      "over_s": 1.25908,
+      "verdict": "within the noise"
+     },
+     "fall_to_sigma_085_g_kg": {
+      "noise_s": 0.1488446,
+      "baseline_mean": 6.66236742,
+      "scheme_mean": 6.18664178,
+      "difference": -0.4757256,
+      "over_s": 3.19612,
+      "verdict": "an effect"
+     },
+     "rain_mm_day": {
+      "noise_s": 0.002636298,
+      "baseline_mean": 0.0045466317,
+      "scheme_mean": 0.10228764,
+      "difference": 0.09774101,
+      "over_s": 37.0751,
+      "verdict": "an effect"
+     },
+     "convective_rain_mm_day": {
+      "noise_s": 5.062888e-05,
+      "baseline_mean": 2.26419249e-05,
+      "scheme_mean": 0.0962676182,
+      "difference": 0.09624498,
+      "over_s": 1900.99,
+      "verdict": "an effect"
+     },
+     "large_scale_rain_mm_day": {
+      "noise_s": 0.002662196,
+      "baseline_mean": 0.00452398977,
+      "scheme_mean": 0.00602002215,
+      "difference": 0.001496032,
+      "over_s": 0.561954,
+      "verdict": "within the noise"
+     },
+     "evaporation_mm_day": {
+      "noise_s": 0.05099077,
+      "baseline_mean": 5.25289253,
+      "scheme_mean": 5.25485328,
+      "difference": 0.001960757,
+      "over_s": 0.0384532,
+      "verdict": "within the noise"
+     },
+     "surface_temperature_k": {
+      "noise_s": 0.1912194,
+      "baseline_mean": 307.956904,
+      "scheme_mean": 308.185336,
+      "difference": 0.2284324,
+      "over_s": 1.19461,
+      "verdict": "within the noise"
+     }
+    },
+    "afternoon": {
+     "vapour_fall_03_63_g_kg": {
+      "noise_s": 0.4605107,
+      "baseline_mean": 3.59377079,
+      "scheme_mean": 2.64818889,
+      "difference": -0.9455819,
+      "over_s": 2.05333,
+      "verdict": "an effect"
+     },
+     "excess_k": {
+      "noise_s": 0.8994228,
+      "baseline_mean": 4.74241143,
+      "scheme_mean": 3.30884737,
+      "difference": -1.433564,
+      "over_s": 1.59387,
+      "verdict": "marginal"
+     },
+     "b_l_k": {
+      "noise_s": 0.4392933,
+      "baseline_mean": -8.13851398,
+      "scheme_mean": -8.10377843,
+      "difference": 0.03473555,
+      "over_s": 0.0790714,
+      "verdict": "within the noise"
+     },
+     "mixed_depth_m": {
+      "noise_s": 218.6336,
+      "baseline_mean": 2434.5006,
+      "scheme_mean": 3620.32217,
+      "difference": 1185.822,
+      "over_s": 5.42378,
+      "verdict": "an effect"
+     },
+     "theta_e_b_k": {
+      "noise_s": 0.8126251,
+      "baseline_mean": 334.326546,
+      "scheme_mean": 332.334241,
+      "difference": -1.992305,
+      "over_s": 2.45169,
+      "verdict": "an effect"
+     },
+     "q_low_g_kg": {
+      "noise_s": 0.4596241,
+      "baseline_mean": 17.2498617,
+      "scheme_mean": 16.046734,
+      "difference": -1.203128,
+      "over_s": 2.61763,
+      "verdict": "an effect"
+     },
+     "t_low_k": {
+      "noise_s": 0.1732278,
+      "baseline_mean": 305.79623,
+      "scheme_mean": 305.872816,
+      "difference": 0.07658605,
+      "over_s": 0.442112,
+      "verdict": "within the noise"
+     },
+     "fall_to_sigma_085_g_kg": {
+      "noise_s": 0.5242015,
+      "baseline_mean": 4.85602249,
+      "scheme_mean": 3.81440966,
+      "difference": -1.041613,
+      "over_s": 1.98705,
+      "verdict": "marginal"
+     },
+     "rain_mm_day": {
+      "noise_s": 1.77796,
+      "baseline_mean": 4.24245884,
+      "scheme_mean": 2.26918119,
+      "difference": -1.973278,
+      "over_s": 1.10986,
+      "verdict": "within the noise"
+     },
+     "convective_rain_mm_day": {
+      "noise_s": 1.741992,
+      "baseline_mean": 2.57145873,
+      "scheme_mean": 1.23068397,
+      "difference": -1.340775,
+      "over_s": 0.769679,
+      "verdict": "within the noise"
+     },
+     "large_scale_rain_mm_day": {
+      "noise_s": 0.2697899,
+      "baseline_mean": 1.67100011,
+      "scheme_mean": 1.03849722,
+      "difference": -0.6325029,
+      "over_s": 2.34443,
+      "verdict": "an effect"
+     },
+     "evaporation_mm_day": {
+      "noise_s": 0.1852909,
+      "baseline_mean": 5.85425994,
+      "scheme_mean": 5.99209234,
+      "difference": 0.1378324,
+      "over_s": 0.74387,
+      "verdict": "within the noise"
+     },
+     "surface_temperature_k": {
+      "noise_s": 0.2116735,
+      "baseline_mean": 308.568626,
+      "scheme_mean": 308.759829,
+      "difference": 0.1912029,
+      "over_s": 0.903292,
+      "verdict": "within the noise"
+     }
+    },
+    "evening": {
+     "vapour_fall_03_63_g_kg": {
+      "noise_s": 0.2330224,
+      "baseline_mean": 4.66826951,
+      "scheme_mean": 2.25941728,
+      "difference": -2.408852,
+      "over_s": 10.3374,
+      "verdict": "an effect"
+     },
+     "excess_k": {
+      "noise_s": 0.2058208,
+      "baseline_mean": 4.85141483,
+      "scheme_mean": 2.49311505,
+      "difference": -2.3583,
+      "over_s": 11.458,
+      "verdict": "an effect"
+     },
+     "b_l_k": {
+      "noise_s": 0.3305466,
+      "baseline_mean": -9.67048084,
+      "scheme_mean": -8.66042724,
+      "difference": 1.010054,
+      "over_s": 3.05571,
+      "verdict": "an effect"
+     },
+     "mixed_depth_m": {
+      "noise_s": 66.85419,
+      "baseline_mean": 4922.01279,
+      "scheme_mean": 5553.44221,
+      "difference": 631.4294,
+      "over_s": 9.44487,
+      "verdict": "an effect"
+     },
+     "theta_e_b_k": {
+      "noise_s": 0.9780542,
+      "baseline_mean": 331.97687,
+      "scheme_mean": 332.389823,
+      "difference": 0.412953,
+      "over_s": 0.422219,
+      "verdict": "within the noise"
+     },
+     "q_low_g_kg": {
+      "noise_s": 0.2263453,
+      "baseline_mean": 16.6359232,
+      "scheme_mean": 15.8876468,
+      "difference": -0.7482764,
+      "over_s": 3.30591,
+      "verdict": "an effect"
+     },
+     "t_low_k": {
+      "noise_s": 0.2381158,
+      "baseline_mean": 305.457122,
+      "scheme_mean": 305.641168,
+      "difference": 0.1840465,
+      "over_s": 0.772929,
+      "verdict": "within the noise"
+     },
+     "fall_to_sigma_085_g_kg": {
+      "noise_s": 0.1686279,
+      "baseline_mean": 5.58888667,
+      "scheme_mean": 4.48038234,
+      "difference": -1.108504,
+      "over_s": 6.57367,
+      "verdict": "an effect"
+     },
+     "rain_mm_day": {
+      "noise_s": 0.5329456,
+      "baseline_mean": 0.769753445,
+      "scheme_mean": 0.305483664,
+      "difference": -0.4642698,
+      "over_s": 0.871139,
+      "verdict": "within the noise"
+     },
+     "convective_rain_mm_day": {
+      "noise_s": 0.5006085,
+      "baseline_mean": 0.536863893,
+      "scheme_mean": 0.0935079714,
+      "difference": -0.4433559,
+      "over_s": 0.885634,
+      "verdict": "within the noise"
+     },
+     "large_scale_rain_mm_day": {
+      "noise_s": 0.06105153,
+      "baseline_mean": 0.232889552,
+      "scheme_mean": 0.211975693,
+      "difference": -0.02091386,
+      "over_s": 0.342561,
+      "verdict": "within the noise"
+     },
+     "evaporation_mm_day": {
+      "noise_s": 0.2401556,
+      "baseline_mean": 3.46689702,
+      "scheme_mean": 3.085136,
+      "difference": -0.381761,
+      "over_s": 1.58964,
+      "verdict": "marginal"
+     },
+     "surface_temperature_k": {
+      "noise_s": 0.1896034,
+      "baseline_mean": 308.343585,
+      "scheme_mean": 308.581654,
+      "difference": 0.2380696,
+      "over_s": 1.25562,
+      "verdict": "within the noise"
+     }
+    },
+    "after_midnight": {
+     "vapour_fall_03_63_g_kg": {
+      "noise_s": 0.2627091,
+      "baseline_mean": 6.70077136,
+      "scheme_mean": 4.58402776,
+      "difference": -2.116744,
+      "over_s": 8.05737,
+      "verdict": "an effect"
+     },
+     "excess_k": {
+      "noise_s": 0.1298561,
+      "baseline_mean": 6.9552396,
+      "scheme_mean": 4.30001717,
+      "difference": -2.655222,
+      "over_s": 20.4474,
+      "verdict": "an effect"
+     },
+     "b_l_k": {
+      "noise_s": 0.16195,
+      "baseline_mean": -10.7829104,
+      "scheme_mean": -9.93030157,
+      "difference": 0.8526088,
+      "over_s": 5.26464,
+      "verdict": "an effect"
+     },
+     "mixed_depth_m": {
+      "noise_s": 104.6812,
+      "baseline_mean": 4300.99263,
+      "scheme_mean": 4826.59021,
+      "difference": 525.5976,
+      "over_s": 5.02094,
+      "verdict": "an effect"
+     },
+     "theta_e_b_k": {
+      "noise_s": 1.249808,
+      "baseline_mean": 331.327129,
+      "scheme_mean": 331.262744,
+      "difference": -0.0643853,
+      "over_s": 0.0515162,
+      "verdict": "within the noise"
+     },
+     "q_low_g_kg": {
+      "noise_s": 0.3435176,
+      "baseline_mean": 17.254798,
+      "scheme_mean": 16.2817513,
+      "difference": -0.9730466,
+      "over_s": 2.8326,
+      "verdict": "an effect"
+     },
+     "t_low_k": {
+      "noise_s": 0.2357518,
+      "baseline_mean": 305.16485,
+      "scheme_mean": 305.254521,
+      "difference": 0.08967082,
+      "over_s": 0.380361,
+      "verdict": "within the noise"
+     },
+     "fall_to_sigma_085_g_kg": {
+      "noise_s": 0.1952681,
+      "baseline_mean": 6.9946767,
+      "scheme_mean": 5.79945168,
+      "difference": -1.195225,
+      "over_s": 6.12094,
+      "verdict": "an effect"
+     },
+     "rain_mm_day": {
+      "noise_s": 0.05823335,
+      "baseline_mean": 0.0630601285,
+      "scheme_mean": 0.0240900065,
+      "difference": -0.03897012,
+      "over_s": 0.669206,
+      "verdict": "within the noise"
+     },
+     "convective_rain_mm_day": {
+      "noise_s": 0.04287327,
+      "baseline_mean": 0.0191735114,
+      "scheme_mean": 0.00527909545,
+      "difference": -0.01389442,
+      "over_s": 0.324081,
+      "verdict": "within the noise"
+     },
+     "large_scale_rain_mm_day": {
+      "noise_s": 0.0463616,
+      "baseline_mean": 0.043886617,
+      "scheme_mean": 0.0188109111,
+      "difference": -0.02507571,
+      "over_s": 0.540872,
+      "verdict": "within the noise"
+     },
+     "evaporation_mm_day": {
+      "noise_s": 0.1342529,
+      "baseline_mean": 2.74565034,
+      "scheme_mean": 2.9315406,
+      "difference": 0.1858903,
+      "over_s": 1.38463,
+      "verdict": "marginal"
+     },
+     "surface_temperature_k": {
+      "noise_s": 0.2013323,
+      "baseline_mean": 308.053091,
+      "scheme_mean": 308.294788,
+      "difference": 0.241697,
+      "over_s": 1.20049,
+      "verdict": "within the noise"
+     }
+    }
+   },
+   "whole_day": {
+    "rain_mm_day": {
+     "noise_s": 0.4743611,
+     "baseline_mean": 1.2874442,
+     "scheme_mean": 0.679120577,
+     "difference": -0.6083236,
+     "over_s": 1.28241,
+     "verdict": "marginal"
+    },
+    "convective_rain_mm_day": {
+     "noise_s": 0.4384053,
+     "baseline_mean": 0.794620387,
+     "scheme_mean": 0.35837011,
+     "difference": -0.4362503,
+     "over_s": 0.995084,
+     "verdict": "within the noise"
+    },
+    "rain_night_mm_day": {
+     "noise_s": 0.2718995,
+     "baseline_mean": 0.414087682,
+     "scheme_mean": 0.163362018,
+     "difference": -0.2507257,
+     "over_s": 0.922126,
+     "verdict": "within the noise"
+    },
+    "rain_day_mm_day": {
+     "noise_s": 0.9446882,
+     "baseline_mean": 2.14995963,
+     "scheme_mean": 1.18614791,
+     "difference": -0.9638117,
+     "over_s": 1.02024,
+     "verdict": "within the noise"
+    },
+    "night_share_of_rain": {
+     "noise_s": 0.1065962,
+     "baseline_mean": 0.16543126,
+     "scheme_mean": 0.122426079,
+     "difference": -0.04300518,
+     "over_s": 0.40344,
+     "verdict": "within the noise"
+    }
+   },
+   "cm1": {
+    "turned (the reference)": {
+     "cases": [
+      "box_near_side_sea_turned_day3",
+      "box_near_side_sea_turned_day4",
+      "box_near_side_sea_turned_day5"
+     ],
+     "forced_by": [
+      "A28R_301k_design_l15_snow_s924_turned_refit",
+      [
+       10,
+       49
+      ]
+     ],
+     "night_share_of_rain": 0.07785896,
+     "quarters": {
+      "morning": {
+       "outputs": 178,
+       "vapour_fall_03_63_g_kg": 4.331531,
+       "mixed_depth_m": 1855.087,
+       "excess_k": 5.382485,
+       "b_l_k": -0.7329656,
+       "theta_e_b_k": 321.2065,
+       "q_low_g_kg": 14.15391,
+       "t_low_k": 302.3713,
+       "fall_to_sigma_085_g_kg": 4.925652,
+       "rain_mm_day": 0.001613471,
+       "hpbl_m": 1921.859
+      },
+      "afternoon": {
+       "outputs": 177,
+       "vapour_fall_03_63_g_kg": 2.934678,
+       "mixed_depth_m": 1575.343,
+       "excess_k": 4.046956,
+       "b_l_k": 0.5494524,
+       "theta_e_b_k": 322.9246,
+       "q_low_g_kg": 14.35602,
+       "t_low_k": 302.2261,
+       "fall_to_sigma_085_g_kg": 3.190855,
+       "rain_mm_day": 3.99173,
+       "hpbl_m": 1739.495
+      },
+      "evening": {
+       "outputs": 177,
+       "vapour_fall_03_63_g_kg": 2.616956,
+       "mixed_depth_m": 3481.698,
+       "excess_k": 1.989886,
+       "b_l_k": 1.341968,
+       "theta_e_b_k": 322.5016,
+       "q_low_g_kg": 13.46026,
+       "t_low_k": 302.2796,
+       "fall_to_sigma_085_g_kg": 3.605951,
+       "rain_mm_day": 0.2219121,
+       "hpbl_m": 2991.141
+      },
+      "after_midnight": {
+       "outputs": 176,
+       "vapour_fall_03_63_g_kg": 3.71989,
+       "mixed_depth_m": 3238.438,
+       "excess_k": 2.773155,
+       "b_l_k": 1.240946,
+       "theta_e_b_k": 322.277,
+       "q_low_g_kg": 13.81205,
+       "t_low_k": 301.8742,
+       "fall_to_sigma_085_g_kg": 4.721546,
+       "rain_mm_day": 0.1152571,
+       "hpbl_m": 2881.353
+      }
+     }
+    },
+    "design years, imposed": {
+     "cases": [
+      "box_near_side_sea_design_years_day3",
+      "box_near_side_sea_design_years_day4",
+      "box_near_side_sea_design_years_day5"
+     ],
+     "forced_by": [
+      "A28R_301k_design_l15_snow_s934",
+      [
+       10,
+       19
+      ]
+     ],
+     "night_share_of_rain": 0.09234251,
+     "quarters": {
+      "morning": {
+       "outputs": 178,
+       "vapour_fall_03_63_g_kg": 4.156454,
+       "mixed_depth_m": 1912.341,
+       "excess_k": 5.135823,
+       "b_l_k": 0.7795216,
+       "theta_e_b_k": 320.8756,
+       "q_low_g_kg": 13.97347,
+       "t_low_k": 302.3536,
+       "fall_to_sigma_085_g_kg": 4.745175,
+       "rain_mm_day": 0.2858718,
+       "hpbl_m": 2362.194
+      },
+      "afternoon": {
+       "outputs": 177,
+       "vapour_fall_03_63_g_kg": 1.873563,
+       "mixed_depth_m": 2161.442,
+       "excess_k": 2.639426,
+       "b_l_k": 1.183238,
+       "theta_e_b_k": 321.6509,
+       "q_low_g_kg": 13.21835,
+       "t_low_k": 302.7355,
+       "fall_to_sigma_085_g_kg": 2.244348,
+       "rain_mm_day": 4.077781,
+       "hpbl_m": 2206.192
+      },
+      "evening": {
+       "outputs": 177,
+       "vapour_fall_03_63_g_kg": 1.814172,
+       "mixed_depth_m": 4515.873,
+       "excess_k": 1.81149,
+       "b_l_k": 1.755744,
+       "theta_e_b_k": 320.8082,
+       "q_low_g_kg": 12.81009,
+       "t_low_k": 302.2681,
+       "fall_to_sigma_085_g_kg": 3.09267,
+       "rain_mm_day": 0.2190551,
+       "hpbl_m": 4251.126
+      },
+      "after_midnight": {
+       "outputs": 176,
+       "vapour_fall_03_63_g_kg": 3.314753,
+       "mixed_depth_m": 5016.925,
+       "excess_k": 2.963969,
+       "b_l_k": 2.627219,
+       "theta_e_b_k": 322.2503,
+       "q_low_g_kg": 14.05684,
+       "t_low_k": 301.4518,
+       "fall_to_sigma_085_g_kg": 4.773522,
+       "rain_mm_day": 0.2248906,
+       "hpbl_m": 4537.82
+      }
+     }
+    },
+    "dgw": {
+     "cases": [
+      "box_near_side_sea_dgw_day3",
+      "box_near_side_sea_dgw_day4"
+     ],
+     "forced_by": [
+      "A28R_301k_design_l15_snow_s934",
+      [
+       10,
+       19
+      ]
+     ],
+     "night_share_of_rain": 0.2304184,
+     "quarters": {
+      "morning": {
+       "outputs": 118,
+       "vapour_fall_03_63_g_kg": 0.2605633,
+       "mixed_depth_m": 2909.157,
+       "excess_k": -1.181842,
+       "b_l_k": -4.844973,
+       "theta_e_b_k": 329.2035,
+       "q_low_g_kg": 14.81655,
+       "t_low_k": 302.194,
+       "fall_to_sigma_085_g_kg": 1.96313,
+       "rain_mm_day": 0.754174,
+       "hpbl_m": 2690.298
+      },
+      "afternoon": {
+       "outputs": 118,
+       "vapour_fall_03_63_g_kg": 1.209269,
+       "mixed_depth_m": 2930.234,
+       "excess_k": 0.3892199,
+       "b_l_k": -1.426551,
+       "theta_e_b_k": 329.1448,
+       "q_low_g_kg": 15.7673,
+       "t_low_k": 301.2297,
+       "fall_to_sigma_085_g_kg": 1.981299,
+       "rain_mm_day": 8.01181,
+       "hpbl_m": 2892.935
+      },
+      "evening": {
+       "outputs": 118,
+       "vapour_fall_03_63_g_kg": 0.9328555,
+       "mixed_depth_m": 4075.395,
+       "excess_k": 0.3577051,
+       "b_l_k": -1.863119,
+       "theta_e_b_k": 328.0235,
+       "q_low_g_kg": 15.19262,
+       "t_low_k": 301.6284,
+       "fall_to_sigma_085_g_kg": 2.241157,
+       "rain_mm_day": 0.9574517,
+       "hpbl_m": 3502.76
+      },
+      "after_midnight": {
+       "outputs": 118,
+       "vapour_fall_03_63_g_kg": 0.2769582,
+       "mixed_depth_m": 3524.165,
+       "excess_k": -0.7317592,
+       "b_l_k": -3.848274,
+       "theta_e_b_k": 327.9561,
+       "q_low_g_kg": 14.85562,
+       "t_low_k": 301.4109,
+       "fall_to_sigma_085_g_kg": 1.406963,
+       "rain_mm_day": 1.667148,
+       "hpbl_m": 2681.267
+      }
+     }
+    },
+    "october": {
+     "cases": [
+      "box_near_side_sea_day3"
+     ],
+     "forced_by": [
+      "A28R_301k_cold_moist",
+      [
+       0,
+       5
+      ]
+     ],
+     "night_share_of_rain": 0.5825144,
+     "quarters": {
+      "morning": {
+       "outputs": 59,
+       "vapour_fall_03_63_g_kg": 0.6348042,
+       "mixed_depth_m": 3233.808,
+       "excess_k": 0.4813834,
+       "b_l_k": 0.2160044,
+       "theta_e_b_k": 314.1917,
+       "q_low_g_kg": 11.05786,
+       "t_low_k": 299.4477,
+       "fall_to_sigma_085_g_kg": 1.339661,
+       "rain_mm_day": 0.0007191488,
+       "hpbl_m": 3686.396
+      },
+      "afternoon": {
+       "outputs": 59,
+       "vapour_fall_03_63_g_kg": 1.087928,
+       "mixed_depth_m": 2638.507,
+       "excess_k": 1.114736,
+       "b_l_k": 1.748676,
+       "theta_e_b_k": 315.4629,
+       "q_low_g_kg": 11.13333,
+       "t_low_k": 301.0139,
+       "fall_to_sigma_085_g_kg": 1.337168,
+       "rain_mm_day": 2.23309,
+       "hpbl_m": 2311.339
+      },
+      "evening": {
+       "outputs": 59,
+       "vapour_fall_03_63_g_kg": 2.229031,
+       "mixed_depth_m": 5560.899,
+       "excess_k": 2.879252,
+       "b_l_k": 1.144457,
+       "theta_e_b_k": 315.4219,
+       "q_low_g_kg": 12.48234,
+       "t_low_k": 299.2187,
+       "fall_to_sigma_085_g_kg": 3.605251,
+       "rain_mm_day": 2.971863,
+       "hpbl_m": 4912.893
+      },
+      "after_midnight": {
+       "outputs": 59,
+       "vapour_fall_03_63_g_kg": 0.3943874,
+       "mixed_depth_m": 6478.402,
+       "excess_k": 0.5765918,
+       "b_l_k": 0.8641508,
+       "theta_e_b_k": 314.4641,
+       "q_low_g_kg": 11.31299,
+       "t_low_k": 299.1576,
+       "fall_to_sigma_085_g_kg": 1.408495,
+       "rain_mm_day": 0.1449531,
+       "hpbl_m": 6074.171
+      }
+     }
+    }
+   },
+   "shares_of_the_gap": {
+    "morning": {
+     "turned (the reference)": {
+      "vapour_fall_03_63_g_kg": 0.266096,
+      "excess_k": 0.812302,
+      "b_l_k": 0.120485,
+      "mixed_depth_m": -4.39099,
+      "q_low_g_kg": 0.19657
+     },
+     "design years, imposed": {
+      "vapour_fall_03_63_g_kg": 0.241353,
+      "excess_k": 0.738456,
+      "b_l_k": 0.106839,
+      "mixed_depth_m": -6.32653,
+      "q_low_g_kg": 0.183879
+     },
+     "dgw": {
+      "vapour_fall_03_63_g_kg": 0.0786379,
+      "excess_k": 0.221862,
+      "b_l_k": 0.184576,
+      "mixed_depth_m": 0.947867,
+      "q_low_g_kg": 0.263309
+     },
+     "october": {
+      "vapour_fall_03_63_g_kg": 0.0840833,
+      "excess_k": 0.271946,
+      "b_l_k": 0.111546,
+      "mixed_depth_m": 0.689616,
+      "q_low_g_kg": 0.0899949
+     }
+    },
+    "afternoon": {
+     "turned (the reference)": {
+      "vapour_fall_03_63_g_kg": 1.43467,
+      "excess_k": 2.06133,
+      "b_l_k": 0.00399812,
+      "mixed_depth_m": -1.38021,
+      "q_low_g_kg": 0.415754
+     },
+     "design years, imposed": {
+      "vapour_fall_03_63_g_kg": 0.549691,
+      "excess_k": 0.68168,
+      "b_l_k": 0.00372629,
+      "mixed_depth_m": -4.34274,
+      "q_low_g_kg": 0.298431
+     },
+     "dgw": {
+      "vapour_fall_03_63_g_kg": 0.396553,
+      "excess_k": 0.329313,
+      "b_l_k": 0.00517517,
+      "mixed_depth_m": 2.39206,
+      "q_low_g_kg": 0.811519
+     },
+     "october": {
+      "vapour_fall_03_63_g_kg": 0.377351,
+      "excess_k": 0.395174,
+      "b_l_k": 0.00351319,
+      "mixed_depth_m": 5.81267,
+      "q_low_g_kg": 0.196701
+     }
+    },
+    "evening": {
+     "turned (the reference)": {
+      "vapour_fall_03_63_g_kg": 1.1743,
+      "excess_k": 0.82414,
+      "b_l_k": 0.0917193,
+      "mixed_depth_m": -0.438397,
+      "q_low_g_kg": 0.235628
+     },
+     "design years, imposed": {
+      "vapour_fall_03_63_g_kg": 0.843998,
+      "excess_k": 0.775776,
+      "b_l_k": 0.0883978,
+      "mixed_depth_m": -1.55471,
+      "q_low_g_kg": 0.195585
+     },
+     "dgw": {
+      "vapour_fall_03_63_g_kg": 0.644869,
+      "excess_k": 0.5248,
+      "b_l_k": 0.129372,
+      "mixed_depth_m": -0.745826,
+      "q_low_g_kg": 0.518447
+     },
+     "october": {
+      "vapour_fall_03_63_g_kg": 0.987543,
+      "excess_k": 1.19579,
+      "b_l_k": 0.0933943,
+      "mixed_depth_m": 0.988328,
+      "q_low_g_kg": 0.180152
+     }
+    },
+    "after_midnight": {
+     "turned (the reference)": {
+      "vapour_fall_03_63_g_kg": 0.710107,
+      "excess_k": 0.634904,
+      "b_l_k": 0.0709098,
+      "mixed_depth_m": -0.494655,
+      "q_low_g_kg": 0.282637
+     },
+     "design years, imposed": {
+      "vapour_fall_03_63_g_kg": 0.625142,
+      "excess_k": 0.665257,
+      "b_l_k": 0.0635795,
+      "mixed_depth_m": 0.734144,
+      "q_low_g_kg": 0.304271
+     },
+     "dgw": {
+      "vapour_fall_03_63_g_kg": 0.329515,
+      "excess_k": 0.345417,
+      "b_l_k": 0.122949,
+      "mixed_depth_m": -0.676595,
+      "q_low_g_kg": 0.405575
+     },
+     "october": {
+      "vapour_fall_03_63_g_kg": 0.335651,
+      "excess_k": 0.416267,
+      "b_l_k": 0.0732038,
+      "mixed_depth_m": 0.241387,
+      "q_low_g_kg": 0.163763
+     }
+    }
+   },
+   "vapour_profiles_g_kg": {
+    "morning": {
+     "z_m": [
+      321.4738,
+      1246.8648,
+      2579.4495,
+      4308.8551,
+      6366.6084,
+      8462.3204,
+      10788.478,
+      14093.216
+     ],
+     "baseline": [
+      17.055786,
+      16.035263,
+      14.497205,
+      13.231112,
+      11.017823,
+      10.211667,
+      9.9350268,
+      9.307227
+     ],
+     "scheme": [
+      16.523658,
+      16.483949,
+      15.594679,
+      14.100147,
+      10.941036,
+      10.172532,
+      9.8088432,
+      9.1212794
+     ],
+     "turned (the reference)": [
+      14.35204,
+      12.896663,
+      11.791803,
+      11.340132,
+      10.02051,
+      9.2818013,
+      8.7847916,
+      8.0815251
+     ],
+     "design years, imposed": [
+      14.167091,
+      12.905504,
+      12.60253,
+      12.020328,
+      10.010637,
+      9.2767799,
+      8.5753879,
+      7.4392239
+     ],
+     "dgw": [
+      15.036077,
+      14.690839,
+      15.006783,
+      15.873528,
+      14.775514,
+      12.891074,
+      11.04257,
+      8.9830163
+     ],
+     "october": [
+      11.176682,
+      11.043464,
+      10.900826,
+      10.518669,
+      10.541878,
+      9.573155,
+      7.5189929,
+      6.077336
+     ]
+    },
+    "afternoon": {
+     "z_m": [
+      321.84754,
+      1248.2711,
+      2581.7181,
+      4310.5701,
+      6364.4066,
+      8455.6293,
+      10780.336,
+      14083.57
+     ],
+     "baseline": [
+      17.548526,
+      16.889935,
+      16.046441,
+      15.398953,
+      13.958434,
+      12.549229,
+      11.817786,
+      10.333415
+     ],
+     "scheme": [
+      16.30794,
+      16.197372,
+      15.575104,
+      14.751379,
+      13.656935,
+      12.383399,
+      11.258886,
+      9.9162688
+     ],
+     "turned (the reference)": [
+      14.560401,
+      13.027714,
+      11.587598,
+      11.673326,
+      11.625723,
+      11.260919,
+      10.52172,
+      8.3604062
+     ],
+     "design years, imposed": [
+      13.388155,
+      12.476703,
+      11.737643,
+      11.605062,
+      11.514592,
+      11.054885,
+      9.9292324,
+      7.8418664
+     ],
+     "dgw": [
+      16.013725,
+      15.526333,
+      15.414865,
+      15.434934,
+      14.804456,
+      13.90896,
+      12.808053,
+      11.138967
+     ],
+     "october": [
+      11.250971,
+      10.80584,
+      10.719143,
+      10.402566,
+      10.163043,
+      9.8483216,
+      8.625721,
+      6.667064
+     ]
+    },
+    "evening": {
+     "z_m": [
+      321.37581,
+      1246.2399,
+      2575.8584,
+      4296.6393,
+      6341.2849,
+      8427.2488,
+      10749.19,
+      14054.384
+     ],
+     "baseline": [
+      16.918919,
+      17.041163,
+      16.818266,
+      15.62801,
+      12.247674,
+      11.170815,
+      10.630942,
+      9.7479645
+     ],
+     "scheme": [
+      16.143726,
+      16.197221,
+      16.247591,
+      16.026165,
+      13.88381,
+      11.539263,
+      10.465715,
+      9.5676305
+     ],
+     "turned (the reference)": [
+      13.641284,
+      13.503873,
+      13.459199,
+      12.845807,
+      11.024328,
+      9.9037946,
+      9.2130893,
+      8.2450142
+     ],
+     "design years, imposed": [
+      12.972808,
+      12.798508,
+      12.798207,
+      12.560113,
+      11.158636,
+      9.7136186,
+      8.4936584,
+      7.6091988
+     ],
+     "dgw": [
+      15.423387,
+      15.186624,
+      15.219606,
+      15.385507,
+      14.490531,
+      13.018935,
+      11.823358,
+      11.002045
+     ],
+     "october": [
+      12.634792,
+      12.377834,
+      12.12217,
+      11.568945,
+      10.405761,
+      8.7626653,
+      7.2902439,
+      6.1835408
+     ]
+    },
+    "after_midnight": {
+     "z_m": [
+      321.18729,
+      1245.3373,
+      2573.9538,
+      4295.0272,
+      6343.7134,
+      8433.8973,
+      10757.332,
+      14064.083
+     ],
+     "baseline": [
+      17.557973,
+      17.663719,
+      17.295725,
+      15.074675,
+      10.859262,
+      10.368072,
+      9.9623014,
+      9.308826
+     ],
+     "scheme": [
+      16.551812,
+      16.620048,
+      16.583327,
+      16.032686,
+      11.968161,
+      10.596341,
+      9.9134219,
+      9.2306014
+     ],
+     "turned (the reference)": [
+      14.00229,
+      13.821089,
+      13.953169,
+      13.242961,
+      10.2824,
+      9.1281278,
+      8.6138819,
+      8.0354986
+     ],
+     "design years, imposed": [
+      14.254825,
+      14.158766,
+      14.240541,
+      14.100561,
+      10.940072,
+      9.2744857,
+      8.3290183,
+      7.4778909
+     ],
+     "dgw": [
+      15.075789,
+      14.710903,
+      14.756988,
+      15.257148,
+      14.798831,
+      13.538161,
+      11.882305,
+      10.173157
+     ],
+     "october": [
+      11.438068,
+      11.324006,
+      11.322237,
+      11.301649,
+      11.043681,
+      9.7298664,
+      7.3121381,
+      6.084592
+     ]
+    }
+   }
+  },
+  "land_site": {
+   "row": 18,
+   "point": 64,
+   "quarters": {
+    "morning": {
+     "vapour_fall_03_63_g_kg": {
+      "noise_s": 0.04990577,
+      "baseline_mean": 7.64067865,
+      "scheme_mean": 4.3205547,
+      "difference": -3.320124,
+      "over_s": 66.5279,
+      "verdict": "an effect"
+     },
+     "excess_k": {
+      "noise_s": 0.1985201,
+      "baseline_mean": 11.9067156,
+      "scheme_mean": 5.48901094,
+      "difference": -6.417705,
+      "over_s": 32.3277,
+      "verdict": "an effect"
+     },
+     "b_l_k": {
+      "noise_s": 0.2054287,
+      "baseline_mean": -11.7854663,
+      "scheme_mean": -10.7251484,
+      "difference": 1.060318,
+      "over_s": 5.16149,
+      "verdict": "an effect"
+     },
+     "mixed_depth_m": {
+      "noise_s": 21.17867,
+      "baseline_mean": 1350.48497,
+      "scheme_mean": 2020.85706,
+      "difference": 670.3721,
+      "over_s": 31.6532,
+      "verdict": "an effect"
+     },
+     "theta_e_b_k": {
+      "noise_s": 0.719743,
+      "baseline_mean": 329.213076,
+      "scheme_mean": 329.174534,
+      "difference": -0.03854167,
+      "over_s": 0.0535492,
+      "verdict": "within the noise"
+     },
+     "q_low_g_kg": {
+      "noise_s": 0.201326,
+      "baseline_mean": 18.3435875,
+      "scheme_mean": 15.6929471,
+      "difference": -2.65064,
+      "over_s": 13.1659,
+      "verdict": "an effect"
+     },
+     "t_low_k": {
+      "noise_s": 0.2689668,
+      "baseline_mean": 302.673674,
+      "scheme_mean": 303.763087,
+      "difference": 1.089414,
+      "over_s": 4.05036,
+      "verdict": "an effect"
+     },
+     "fall_to_sigma_085_g_kg": {
+      "noise_s": 0.1009876,
+      "baseline_mean": 7.99024432,
+      "scheme_mean": 5.02657759,
+      "difference": -2.963667,
+      "over_s": 29.3468,
+      "verdict": "an effect"
+     },
+     "rain_mm_day": {
+      "noise_s": 0.9014884,
+      "baseline_mean": 6.48271779,
+      "scheme_mean": 5.1142784,
+      "difference": -1.368439,
+      "over_s": 1.51798,
+      "verdict": "marginal"
+     },
+     "convective_rain_mm_day": {
+      "noise_s": 0.952074,
+      "baseline_mean": 5.42681107,
+      "scheme_mean": 4.68271537,
+      "difference": -0.7440957,
+      "over_s": 0.781552,
+      "verdict": "within the noise"
+     },
+     "large_scale_rain_mm_day": {
+      "noise_s": 0.3192487,
+      "baseline_mean": 1.05590672,
+      "scheme_mean": 0.43156303,
+      "difference": -0.6243437,
+      "over_s": 1.95567,
+      "verdict": "marginal"
+     },
+     "evaporation_mm_day": {
+      "noise_s": 0.1397989,
+      "baseline_mean": 8.32763132,
+      "scheme_mean": 9.1515324,
+      "difference": 0.8239011,
+      "over_s": 5.89347,
+      "verdict": "an effect"
+     },
+     "surface_temperature_k": {
+      "noise_s": 0.2456855,
+      "baseline_mean": 302.987582,
+      "scheme_mean": 302.921297,
+      "difference": -0.06628515,
+      "over_s": 0.269797,
+      "verdict": "within the noise"
+     }
+    },
+    "afternoon": {
+     "vapour_fall_03_63_g_kg": {
+      "noise_s": 0.2033063,
+      "baseline_mean": 5.33335252,
+      "scheme_mean": 3.45019017,
+      "difference": -1.883162,
+      "over_s": 9.26269,
+      "verdict": "an effect"
+     },
+     "excess_k": {
+      "noise_s": 0.5183337,
+      "baseline_mean": 8.61654861,
+      "scheme_mean": 4.77911981,
+      "difference": -3.837429,
+      "over_s": 7.40339,
+      "verdict": "an effect"
+     },
+     "b_l_k": {
+      "noise_s": 0.455794,
+      "baseline_mean": -10.5217532,
+      "scheme_mean": -9.15643795,
+      "difference": 1.365315,
+      "over_s": 2.99547,
+      "verdict": "an effect"
+     },
+     "mixed_depth_m": {
+      "noise_s": 215.343,
+      "baseline_mean": 1695.28933,
+      "scheme_mean": 2988.94894,
+      "difference": 1293.66,
+      "over_s": 6.00744,
+      "verdict": "an effect"
+     },
+     "theta_e_b_k": {
+      "noise_s": 0.7078025,
+      "baseline_mean": 328.908359,
+      "scheme_mean": 329.134675,
+      "difference": 0.2263157,
+      "over_s": 0.319744,
+      "verdict": "within the noise"
+     },
+     "q_low_g_kg": {
+      "noise_s": 0.2334655,
+      "baseline_mean": 17.1480326,
+      "scheme_mean": 15.5695821,
+      "difference": -1.578451,
+      "over_s": 6.76096,
+      "verdict": "an effect"
+     },
+     "t_low_k": {
+      "noise_s": 0.4145568,
+      "baseline_mean": 302.62492,
+      "scheme_mean": 303.444328,
+      "difference": 0.8194079,
+      "over_s": 1.97659,
+      "verdict": "marginal"
+     },
+     "fall_to_sigma_085_g_kg": {
+      "noise_s": 0.2140997,
+      "baseline_mean": 5.63174113,
+      "scheme_mean": 3.91500174,
+      "difference": -1.716739,
+      "over_s": 8.01841,
+      "verdict": "an effect"
+     },
+     "rain_mm_day": {
+      "noise_s": 2.763734,
+      "baseline_mean": 30.7922805,
+      "scheme_mean": 15.8164969,
+      "difference": -14.97578,
+      "over_s": 5.41868,
+      "verdict": "an effect"
+     },
+     "convective_rain_mm_day": {
+      "noise_s": 2.674901,
+      "baseline_mean": 28.819376,
+      "scheme_mean": 14.3509235,
+      "difference": -14.46845,
+      "over_s": 5.40897,
+      "verdict": "an effect"
+     },
+     "large_scale_rain_mm_day": {
+      "noise_s": 0.4792294,
+      "baseline_mean": 1.97290457,
+      "scheme_mean": 1.4655734,
+      "difference": -0.5073312,
+      "over_s": 1.05864,
+      "verdict": "within the noise"
+     },
+     "evaporation_mm_day": {
+      "noise_s": 0.1981733,
+      "baseline_mean": 7.83931385,
+      "scheme_mean": 8.39429138,
+      "difference": 0.5549775,
+      "over_s": 2.80047,
+      "verdict": "an effect"
+     },
+     "surface_temperature_k": {
+      "noise_s": 0.3715815,
+      "baseline_mean": 302.252608,
+      "scheme_mean": 302.484294,
+      "difference": 0.2316867,
+      "over_s": 0.623515,
+      "verdict": "within the noise"
+     }
+    },
+    "evening": {
+     "vapour_fall_03_63_g_kg": {
+      "noise_s": 0.1152773,
+      "baseline_mean": 4.89382088,
+      "scheme_mean": 4.13503406,
+      "difference": -0.7587868,
+      "over_s": 6.58228,
+      "verdict": "an effect"
+     },
+     "excess_k": {
+      "noise_s": 0.2892618,
+      "baseline_mean": 5.52326518,
+      "scheme_mean": 4.11543139,
+      "difference": -1.407834,
+      "over_s": 4.86699,
+      "verdict": "an effect"
+     },
+     "b_l_k": {
+      "noise_s": 0.3868082,
+      "baseline_mean": -12.2046724,
+      "scheme_mean": -11.0358439,
+      "difference": 1.168828,
+      "over_s": 3.02173,
+      "verdict": "an effect"
+     },
+     "mixed_depth_m": {
+      "noise_s": 20.58471,
+      "baseline_mean": 764.232946,
+      "scheme_mean": 847.205533,
+      "difference": 82.97259,
+      "over_s": 4.03079,
+      "verdict": "an effect"
+     },
+     "theta_e_b_k": {
+      "noise_s": 0.9055722,
+      "baseline_mean": 327.166623,
+      "scheme_mean": 327.195186,
+      "difference": 0.0285627,
+      "over_s": 0.0315411,
+      "verdict": "within the noise"
+     },
+     "q_low_g_kg": {
+      "noise_s": 0.2395054,
+      "baseline_mean": 15.6182403,
+      "scheme_mean": 15.1252172,
+      "difference": -0.4930231,
+      "over_s": 2.05851,
+      "verdict": "an effect"
+     },
+     "t_low_k": {
+      "noise_s": 0.2789442,
+      "baseline_mean": 302.250662,
+      "scheme_mean": 302.278466,
+      "difference": 0.02780432,
+      "over_s": 0.099677,
+      "verdict": "within the noise"
+     },
+     "fall_to_sigma_085_g_kg": {
+      "noise_s": 0.1351249,
+      "baseline_mean": 5.21841992,
+      "scheme_mean": 4.60621731,
+      "difference": -0.6122026,
+      "over_s": 4.53064,
+      "verdict": "an effect"
+     },
+     "rain_mm_day": {
+      "noise_s": 0.2167831,
+      "baseline_mean": 0.471362433,
+      "scheme_mean": 0.532553664,
+      "difference": 0.06119123,
+      "over_s": 0.282269,
+      "verdict": "within the noise"
+     },
+     "convective_rain_mm_day": {
+      "noise_s": 0.1909122,
+      "baseline_mean": 0.284510089,
+      "scheme_mean": 0.390646358,
+      "difference": 0.1061363,
+      "over_s": 0.555943,
+      "verdict": "within the noise"
+     },
+     "large_scale_rain_mm_day": {
+      "noise_s": 0.0411663,
+      "baseline_mean": 0.186852345,
+      "scheme_mean": 0.141907306,
+      "difference": -0.04494504,
+      "over_s": 1.09179,
+      "verdict": "within the noise"
+     },
+     "evaporation_mm_day": {
+      "noise_s": 0.04851275,
+      "baseline_mean": 0.499844475,
+      "scheme_mean": 0.392055559,
+      "difference": -0.1077889,
+      "over_s": 2.22187,
+      "verdict": "an effect"
+     },
+     "surface_temperature_k": {
+      "noise_s": 0.3227963,
+      "baseline_mean": 300.585752,
+      "scheme_mean": 300.729338,
+      "difference": 0.1435854,
+      "over_s": 0.444817,
+      "verdict": "within the noise"
+     }
+    },
+    "after_midnight": {
+     "vapour_fall_03_63_g_kg": {
+      "noise_s": 0.2978238,
+      "baseline_mean": 5.23474838,
+      "scheme_mean": 4.62976379,
+      "difference": -0.6049846,
+      "over_s": 2.03135,
+      "verdict": "an effect"
+     },
+     "excess_k": {
+      "noise_s": 0.5297068,
+      "baseline_mean": 5.56914098,
+      "scheme_mean": 4.34868142,
+      "difference": -1.22046,
+      "over_s": 2.30403,
+      "verdict": "an effect"
+     },
+     "b_l_k": {
+      "noise_s": 0.1234513,
+      "baseline_mean": -13.4516164,
+      "scheme_mean": -12.3675025,
+      "difference": 1.084114,
+      "over_s": 8.78171,
+      "verdict": "an effect"
+     },
+     "mixed_depth_m": {
+      "noise_s": 33.47847,
+      "baseline_mean": 732.24965,
+      "scheme_mean": 814.076979,
+      "difference": 81.82733,
+      "over_s": 2.44418,
+      "verdict": "an effect"
+     },
+     "theta_e_b_k": {
+      "noise_s": 1.032979,
+      "baseline_mean": 326.496395,
+      "scheme_mean": 327.160684,
+      "difference": 0.6642895,
+      "over_s": 0.643081,
+      "verdict": "within the noise"
+     },
+     "q_low_g_kg": {
+      "noise_s": 0.1893061,
+      "baseline_mean": 15.7037351,
+      "scheme_mean": 15.492437,
+      "difference": -0.2112981,
+      "over_s": 1.11617,
+      "verdict": "within the noise"
+     },
+     "t_low_k": {
+      "noise_s": 0.3523335,
+      "baseline_mean": 301.513405,
+      "scheme_mean": 301.552938,
+      "difference": 0.03953249,
+      "over_s": 0.112202,
+      "verdict": "within the noise"
+     },
+     "fall_to_sigma_085_g_kg": {
+      "noise_s": 0.2417634,
+      "baseline_mean": 5.88769855,
+      "scheme_mean": 5.54471003,
+      "difference": -0.3429885,
+      "over_s": 1.4187,
+      "verdict": "marginal"
+     },
+     "rain_mm_day": {
+      "noise_s": 0.05781223,
+      "baseline_mean": 0.0694880926,
+      "scheme_mean": 0.0495871503,
+      "difference": -0.01990094,
+      "over_s": 0.344234,
+      "verdict": "within the noise"
+     },
+     "convective_rain_mm_day": {
+      "noise_s": 0.05366515,
+      "baseline_mean": 0.0407571039,
+      "scheme_mean": 0.0322827312,
+      "difference": -0.008474373,
+      "over_s": 0.157912,
+      "verdict": "within the noise"
+     },
+     "large_scale_rain_mm_day": {
+      "noise_s": 0.004909215,
+      "baseline_mean": 0.0287309887,
+      "scheme_mean": 0.017304419,
+      "difference": -0.01142657,
+      "over_s": 2.32758,
+      "verdict": "an effect"
+     },
+     "evaporation_mm_day": {
+      "noise_s": 0.02546943,
+      "baseline_mean": 0.231334109,
+      "scheme_mean": 0.182635712,
+      "difference": -0.0486984,
+      "over_s": 1.91203,
+      "verdict": "marginal"
+     },
+     "surface_temperature_k": {
+      "noise_s": 0.2940335,
+      "baseline_mean": 300.507837,
+      "scheme_mean": 300.550447,
+      "difference": 0.04260946,
+      "over_s": 0.144914,
+      "verdict": "within the noise"
+     }
+    }
+   },
+   "whole_day": {
+    "rain_mm_day": {
+     "noise_s": 0.9106805,
+     "baseline_mean": 9.63420952,
+     "scheme_mean": 5.46151543,
+     "difference": -4.172694,
+     "over_s": 4.58195,
+     "verdict": "an effect"
+    },
+    "convective_rain_mm_day": {
+     "noise_s": 0.9027488,
+     "baseline_mean": 8.814436,
+     "scheme_mean": 4.9399436,
+     "difference": -3.874492,
+     "over_s": 4.29188,
+     "verdict": "an effect"
+    },
+    "rain_night_mm_day": {
+     "noise_s": 0.1223068,
+     "baseline_mean": 0.268777306,
+     "scheme_mean": 0.288897534,
+     "difference": 0.02012023,
+     "over_s": 0.164506,
+     "verdict": "within the noise"
+    },
+    "rain_day_mm_day": {
+     "noise_s": 1.638778,
+     "baseline_mean": 18.8653223,
+     "scheme_mean": 10.5633973,
+     "difference": -8.301925,
+     "over_s": 5.06592,
+     "verdict": "an effect"
+    },
+    "night_share_of_rain": {
+     "noise_s": 0.006262134,
+     "baseline_mean": 0.0138468429,
+     "scheme_mean": 0.0267825045,
+     "difference": 0.01293566,
+     "over_s": 2.0657,
+     "verdict": "an effect"
+    }
+   },
+   "cm1": {
+    "design years, before the turn (context)": {
+     "cases": [
+      "box_0e_design_years_day3",
+      "box_0e_design_years_day4"
+     ],
+     "forced_by": [
+      "A28R_301k_design_l15_snow_s934",
+      [
+       10,
+       19
+      ]
+     ],
+     "night_share_of_rain": 0.002956102,
+     "quarters": {
+      "morning": {
+       "outputs": 118,
+       "vapour_fall_03_63_g_kg": 2.950164,
+       "mixed_depth_m": 2399.77,
+       "excess_k": 3.485704,
+       "b_l_k": -2.944909,
+       "theta_e_b_k": 322.4247,
+       "q_low_g_kg": 13.25109,
+       "t_low_k": 302.5701,
+       "fall_to_sigma_085_g_kg": 3.412918,
+       "rain_mm_day": 0.5003294,
+       "hpbl_m": 4771.167
+      },
+      "afternoon": {
+       "outputs": 118,
+       "vapour_fall_03_63_g_kg": 2.794586,
+       "mixed_depth_m": 1465.45,
+       "excess_k": 2.945927,
+       "b_l_k": 1.628339,
+       "theta_e_b_k": 328.4746,
+       "q_low_g_kg": 15.76191,
+       "t_low_k": 301.2179,
+       "fall_to_sigma_085_g_kg": 3.645578,
+       "rain_mm_day": 19.33823,
+       "hpbl_m": 2202.061
+      },
+      "evening": {
+       "outputs": 118,
+       "vapour_fall_03_63_g_kg": 4.030942,
+       "mixed_depth_m": 464.0321,
+       "excess_k": 3.413974,
+       "b_l_k": 0.08460238,
+       "theta_e_b_k": 322.6173,
+       "q_low_g_kg": 14.68561,
+       "t_low_k": 299.1058,
+       "fall_to_sigma_085_g_kg": 4.267934,
+       "rain_mm_day": 0.05872425,
+       "hpbl_m": 185.9567
+      },
+      "after_midnight": {
+       "outputs": 118,
+       "vapour_fall_03_63_g_kg": 3.741193,
+       "mixed_depth_m": 449.1706,
+       "excess_k": 2.660043,
+       "b_l_k": -2.89864,
+       "theta_e_b_k": 320.1682,
+       "q_low_g_kg": 13.3503,
+       "t_low_k": 299.5467,
+       "fall_to_sigma_085_g_kg": 4.205857,
+       "rain_mm_day": 9.442519e-05,
+       "hpbl_m": 76.17081
+      }
+     }
+    }
+   },
+   "shares_of_the_gap": {
+    "morning": {
+     "design years, before the turn (context)": {
+      "vapour_fall_03_63_g_kg": 0.707838,
+      "excess_k": 0.762106,
+      "b_l_k": 0.119938,
+      "mixed_depth_m": 0.638885,
+      "q_low_g_kg": 0.520499
+     }
+    },
+    "afternoon": {
+     "design years, before the turn (context)": {
+      "vapour_fall_03_63_g_kg": 0.741763,
+      "excess_k": 0.676721,
+      "b_l_k": 0.112371,
+      "mixed_depth_m": -5.62854,
+      "q_low_g_kg": 1.13875
+     }
+    },
+    "evening": {
+     "design years, before the turn (context)": {
+      "vapour_fall_03_63_g_kg": 0.879367,
+      "excess_k": 0.667444,
+      "b_l_k": 0.0951096,
+      "mixed_depth_m": -0.27639,
+      "q_low_g_kg": 0.528637
+     }
+    },
+    "after_midnight": {
+     "design years, before the turn (context)": {
+      "vapour_fall_03_63_g_kg": 0.405063,
+      "excess_k": 0.419532,
+      "b_l_k": 0.102731,
+      "mixed_depth_m": -0.289062,
+      "q_low_g_kg": 0.0897828
+     }
+    }
+   },
+   "vapour_profiles_g_kg": {
+    "morning": {
+     "z_m": [
+      318.77116,
+      1237.1066,
+      2561.1656,
+      4282.1096,
+      6329.0313,
+      8411.8832,
+      10726.003,
+      14018.299
+     ],
+     "baseline": [
+      18.688698,
+      15.608419,
+      13.523518,
+      12.40249,
+      11.04814,
+      10.463217,
+      10.073366,
+      9.0741614
+     ],
+     "scheme": [
+      15.943229,
+      15.169695,
+      14.170898,
+      13.09391,
+      11.625179,
+      10.78244,
+      10.049162,
+      8.9978375
+     ],
+     "design years, before the turn (context)": [
+      13.426773,
+      12.947837,
+      12.483983,
+      11.421167,
+      10.476609,
+      9.9107043,
+      9.0251129,
+      8.0961135
+     ]
+    },
+    "afternoon": {
+     "z_m": [
+      318.49137,
+      1235.8218,
+      2556.7574,
+      4270.7581,
+      6309.5131,
+      8387.2849,
+      10699.523,
+      13993.007
+     ],
+     "baseline": [
+      17.450115,
+      15.145399,
+      13.547154,
+      12.440891,
+      12.116037,
+      11.653319,
+      11.166841,
+      10.044513
+     ],
+     "scheme": [
+      15.815347,
+      15.02952,
+      14.134611,
+      13.207744,
+      12.368947,
+      11.793815,
+      11.20853,
+      10.053546
+     ],
+     "design years, before the turn (context)": [
+      16.012037,
+      15.412536,
+      14.594428,
+      13.903708,
+      13.217451,
+      12.2237,
+      10.772323,
+      9.0754969
+     ]
+    },
+    "evening": {
+     "z_m": [
+      317.80745,
+      1234.6637,
+      2556.2283,
+      4271.946,
+      6313.4819,
+      8392.5014,
+      10702.543,
+      13991.97
+     ],
+     "baseline": [
+      15.866396,
+      14.990848,
+      13.573568,
+      11.655958,
+      10.973188,
+      10.507958,
+      10.184327,
+      9.2709097
+     ],
+     "scheme": [
+      15.360656,
+      14.774121,
+      14.148045,
+      12.069973,
+      11.21791,
+      10.628742,
+      10.071131,
+      9.0919478
+     ],
+     "design years, before the turn (context)": [
+      14.891895,
+      12.731358,
+      12.210514,
+      11.364356,
+      10.860953,
+      10.510491,
+      9.9606028,
+      9.0656994
+     ]
+    },
+    "after_midnight": {
+     "z_m": [
+      317.05028,
+      1231.8875,
+      2551.1861,
+      4265.1634,
+      6305.3627,
+      8383.3602,
+      10695.018,
+      13989.764
+     ],
+     "baseline": [
+      15.954885,
+      14.27149,
+      13.77163,
+      12.111577,
+      10.720136,
+      9.9136661,
+      9.3124525,
+      8.7461631
+     ],
+     "scheme": [
+      15.736478,
+      15.033518,
+      14.426464,
+      12.527147,
+      11.106715,
+      10.048004,
+      9.1783848,
+      8.5016716
+     ],
+     "design years, before the turn (context)": [
+      13.528825,
+      13.189649,
+      12.154134,
+      10.926769,
+      9.7876319,
+      9.2081805,
+      8.8559797,
+      8.3252905
+     ]
+    }
+   }
+  },
+  "scheme_depth": {
+   "what": "one lunar day of pbl_nonlocal from its year-10 restart, the column of PlaSim's physics given each step's state from the GCM's dump",
+   "rows": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "latitudes_deg": [
+    19.38223,
+    13.84448,
+    8.306703,
+    2.768903,
+    -2.768903,
+    -8.306703,
+    -13.84448,
+    -19.38223
+   ],
+   "steps": 1430,
+   "physics_equal_bit_for_bit": {
+    "13": true,
+    "14": true,
+    "15": true,
+    "16": true,
+    "17": true,
+    "18": true,
+    "19": true,
+    "20": true
+   },
+   "fields_differing": {
+    "13": {},
+    "14": {},
+    "15": {},
+    "16": {},
+    "17": {},
+    "18": {},
+    "19": {},
+    "20": {}
+   },
+   "sea_points": 239,
+   "land_points": 273,
+   "over_sea": {
+    "morning": {
+     "values": 85414,
+     "share_unstable": 0.999977,
+     "depth_m": {
+      "median": 3132.677,
+      "lower_quartile": 2350.684,
+      "upper_quartile": 3961.648,
+      "median_unstable": 3132.69,
+      "median_stable": 1452.439
+     },
+     "wstar_m_s_median_unstable": 0.5480862,
+     "entrainment_velocity_mm_s_median_unstable": 2.414219,
+     "ustar_m_s_median": 0.07492338
+    },
+    "afternoon": {
+     "values": 85542,
+     "share_unstable": 1.0,
+     "depth_m": {
+      "median": 3916.597,
+      "lower_quartile": 3030.817,
+      "upper_quartile": 5044.535,
+      "median_unstable": 3916.597,
+      "median_stable": null
+     },
+     "wstar_m_s_median_unstable": 0.6717686,
+     "entrainment_velocity_mm_s_median_unstable": 3.013473,
+     "ustar_m_s_median": 0.08857097
+    },
+    "evening": {
+     "values": 85497,
+     "share_unstable": 1.0,
+     "depth_m": {
+      "median": 3460.214,
+      "lower_quartile": 2575.926,
+      "upper_quartile": 4351.207,
+      "median_unstable": 3460.214,
+      "median_stable": null
+     },
+     "wstar_m_s_median_unstable": 0.5837943,
+     "entrainment_velocity_mm_s_median_unstable": 2.450981,
+     "ustar_m_s_median": 0.06167256
+    },
+    "after_midnight": {
+     "values": 85317,
+     "share_unstable": 1.0,
+     "depth_m": {
+      "median": 2858.869,
+      "lower_quartile": 2054.181,
+      "upper_quartile": 4010.829,
+      "median_unstable": 2858.869,
+      "median_stable": null
+     },
+     "wstar_m_s_median_unstable": 0.54336,
+     "entrainment_velocity_mm_s_median_unstable": 2.236157,
+     "ustar_m_s_median": 0.0602211
+    }
+   },
+   "over_land": {
+    "morning": {
+     "values": 97626,
+     "share_unstable": 0.642595,
+     "depth_m": {
+      "median": 1648.663,
+      "lower_quartile": 512.1481,
+      "upper_quartile": 3136.395,
+      "median_unstable": 2425.909,
+      "median_stable": 779.1715
+     },
+     "wstar_m_s_median_unstable": 0.5191814,
+     "entrainment_velocity_mm_s_median_unstable": 4.555537,
+     "ustar_m_s_median": 0.1651483
+    },
+    "afternoon": {
+     "values": 97498,
+     "share_unstable": 0.544175,
+     "depth_m": {
+      "median": 2595.079,
+      "lower_quartile": 1301.474,
+      "upper_quartile": 4438.436,
+      "median_unstable": 3053.319,
+      "median_stable": 1701.908
+     },
+     "wstar_m_s_median_unstable": 0.6018741,
+     "entrainment_velocity_mm_s_median_unstable": 5.569914,
+     "ustar_m_s_median": 0.1906795
+    },
+    "evening": {
+     "values": 97543,
+     "share_unstable": 0.0197144,
+     "depth_m": {
+      "median": 475.8739,
+      "lower_quartile": 395.1437,
+      "upper_quartile": 630.5653,
+      "median_unstable": 319.0358,
+      "median_stable": 478.2571
+     },
+     "wstar_m_s_median_unstable": 0.1229208,
+     "entrainment_velocity_mm_s_median_unstable": 4.083924,
+     "ustar_m_s_median": 0.0774003
+    },
+    "after_midnight": {
+     "values": 97723,
+     "share_unstable": 0.0103353,
+     "depth_m": {
+      "median": 440.7613,
+      "lower_quartile": 377.2945,
+      "upper_quartile": 546.3812,
+      "median_unstable": 317.3497,
+      "median_stable": 442.3098
+     },
+     "wstar_m_s_median_unstable": 0.1214631,
+     "entrainment_velocity_mm_s_median_unstable": 0.845612,
+     "ustar_m_s_median": 0.07111455
+    }
+   },
+   "sea_site": {
+    "morning": {
+     "values": 354,
+     "share_unstable": 1.0,
+     "depth_m": {
+      "median": 3351.893,
+      "lower_quartile": 2817.894,
+      "upper_quartile": 3909.408,
+      "median_unstable": 3351.893,
+      "median_stable": null
+     },
+     "wstar_m_s_median_unstable": 0.6589405,
+     "entrainment_velocity_mm_s_median_unstable": 2.418441,
+     "ustar_m_s_median": 0.09885991
+    },
+    "afternoon": {
+     "values": 355,
+     "share_unstable": 1.0,
+     "depth_m": {
+      "median": 4305.26,
+      "lower_quartile": 2779.306,
+      "upper_quartile": 5385.667,
+      "median_unstable": 4305.26,
+      "median_stable": null
+     },
+     "wstar_m_s_median_unstable": 0.740855,
+     "entrainment_velocity_mm_s_median_unstable": 3.375948,
+     "ustar_m_s_median": 0.1066269
+    },
+    "evening": {
+     "values": 367,
+     "share_unstable": 1.0,
+     "depth_m": {
+      "median": 4840.316,
+      "lower_quartile": 4461.464,
+      "upper_quartile": 5517.046,
+      "median_unstable": 4840.316,
+      "median_stable": null
+     },
+     "wstar_m_s_median_unstable": 0.6146905,
+     "entrainment_velocity_mm_s_median_unstable": 1.42863,
+     "ustar_m_s_median": 0.04279635
+    },
+    "after_midnight": {
+     "values": 354,
+     "share_unstable": 1.0,
+     "depth_m": {
+      "median": 4532.436,
+      "lower_quartile": 4194.724,
+      "upper_quartile": 5178.194,
+      "median_unstable": 4532.436,
+      "median_stable": null
+     },
+     "wstar_m_s_median_unstable": 0.583242,
+     "entrainment_velocity_mm_s_median_unstable": 0.8164794,
+     "ustar_m_s_median": 0.04162178
+    }
+   },
+   "land_site": {
+    "morning": {
+     "values": 354,
+     "share_unstable": 0.437853,
+     "depth_m": {
+      "median": 1269.659,
+      "lower_quartile": 522.7492,
+      "upper_quartile": 2409.326,
+      "median_unstable": 1878.848,
+      "median_stable": 853.5379
+     },
+     "wstar_m_s_median_unstable": 0.4467931,
+     "entrainment_velocity_mm_s_median_unstable": 5.069046,
+     "ustar_m_s_median": 0.1625465
+    },
+    "afternoon": {
+     "values": 354,
+     "share_unstable": 0.353107,
+     "depth_m": {
+      "median": 3440.729,
+      "lower_quartile": 2111.887,
+      "upper_quartile": 4470.621,
+      "median_unstable": 4312.435,
+      "median_stable": 2909.818
+     },
+     "wstar_m_s_median_unstable": 0.563491,
+     "entrainment_velocity_mm_s_median_unstable": 2.091943,
+     "ustar_m_s_median": 0.117609
+    },
+    "evening": {
+     "values": 367,
+     "share_unstable": 0.0027248,
+     "depth_m": {
+      "median": 494.7059,
+      "lower_quartile": 383.7019,
+      "upper_quartile": 594.9339,
+      "median_unstable": 318.119,
+      "median_stable": 498.544
+     },
+     "wstar_m_s_median_unstable": 0.09652456,
+     "entrainment_velocity_mm_s_median_unstable": 0.4481914,
+     "ustar_m_s_median": 0.04160595
+    },
+    "after_midnight": {
+     "values": 355,
+     "share_unstable": 0.0056338,
+     "depth_m": {
+      "median": 367.8678,
+      "lower_quartile": 349.3087,
+      "upper_quartile": 380.911,
+      "median_unstable": 317.8272,
+      "median_stable": 367.9557
+     },
+     "wstar_m_s_median_unstable": 0.04087434,
+     "entrainment_velocity_mm_s_median_unstable": 0.03040019,
+     "ustar_m_s_median": 0.02266969
+    }
+   },
+   "dump": {
+    "steps": 1430,
+    "first_step": 3964536,
+    "bytes": 4873382800,
+    "sha256": "eace7127cd4a5aadd008a8949ae41e3e5e7e66166bdb4473ec04cab3cb0268f8"
+   },
+   "column_build": {
+    "folder": "/media/projectspace/world-crafting-research/store/builds/plasim-column-399ea45cb35a685e",
+    "key": "399ea45cb35a685ec35dc3b23c61a5411de32e3719233cc4c3ab9be2bd901115"
+   },
+   "subsolar_fit": {
+    "degrees_a_step": -0.2540223305696263,
+    "largest_residual_deg": 0.08315280938739295
+   }
+  },
+  "wind_watch": {
+   "advective_limit_m_s": 45.96296,
+   "guard_warns_above_share": 0.9,
+   "note": "the largest of the interval means of the wind over each year's outputs, every level and grid point",
+   "base": {
+    "1": {
+     "m_s": 25.09488,
+     "share_of_limit": 0.54598,
+     "sigma": 0.21085,
+     "lat_deg": 63.6786,
+     "lon_deg": 315.0,
+     "finite": true
+    },
+    "2": {
+     "m_s": 26.22778,
+     "share_of_limit": 0.570629,
+     "sigma": 0.1191,
+     "lat_deg": 74.7445,
+     "lon_deg": 146.25,
+     "finite": true
+    },
+    "3": {
+     "m_s": 27.67335,
+     "share_of_limit": 0.602079,
+     "sigma": 0.1191,
+     "lat_deg": 63.6786,
+     "lon_deg": 22.5,
+     "finite": true
+    },
+    "4": {
+     "m_s": 27.26759,
+     "share_of_limit": 0.593251,
+     "sigma": 0.1191,
+     "lat_deg": 63.6786,
+     "lon_deg": 185.625,
+     "finite": true
+    },
+    "5": {
+     "m_s": 29.10828,
+     "share_of_limit": 0.633299,
+     "sigma": 0.1191,
+     "lat_deg": 69.213,
+     "lon_deg": 90.0,
+     "finite": true
+    },
+    "6": {
+     "m_s": 30.25674,
+     "share_of_limit": 0.658285,
+     "sigma": 0.1191,
+     "lat_deg": -69.213,
+     "lon_deg": 0.0,
+     "finite": true
+    },
+    "7": {
+     "m_s": 29.75034,
+     "share_of_limit": 0.647268,
+     "sigma": 0.1191,
+     "lat_deg": -69.213,
+     "lon_deg": 140.625,
+     "finite": true
+    },
+    "8": {
+     "m_s": 30.23384,
+     "share_of_limit": 0.657787,
+     "sigma": 0.1191,
+     "lat_deg": -63.6786,
+     "lon_deg": 146.25,
+     "finite": true
+    },
+    "9": {
+     "m_s": 29.56447,
+     "share_of_limit": 0.643224,
+     "sigma": 0.1191,
+     "lat_deg": -74.7445,
+     "lon_deg": 67.5,
+     "finite": true
+    },
+    "10": {
+     "m_s": 29.92261,
+     "share_of_limit": 0.651016,
+     "sigma": 0.1191,
+     "lat_deg": -74.7445,
+     "lon_deg": 22.5,
+     "finite": true
+    }
+   },
+   "base_largest": {
+    "year": 6,
+    "m_s": 30.25674,
+    "share_of_limit": 0.658285,
+    "sigma": 0.1191,
+    "lat_deg": -69.213,
+    "lon_deg": 0.0,
+    "finite": true
+   },
+   "pbl_nonlocal": {
+    "1": {
+     "m_s": 24.23415,
+     "share_of_limit": 0.527254,
+     "sigma": 0.1191,
+     "lat_deg": 69.213,
+     "lon_deg": 67.5,
+     "finite": true
+    },
+    "2": {
+     "m_s": 26.91401,
+     "share_of_limit": 0.585559,
+     "sigma": 0.1191,
+     "lat_deg": 69.213,
+     "lon_deg": 343.125,
+     "finite": true
+    },
+    "3": {
+     "m_s": 26.12458,
+     "share_of_limit": 0.568383,
+     "sigma": 0.1191,
+     "lat_deg": -69.213,
+     "lon_deg": 28.125,
+     "finite": true
+    },
+    "4": {
+     "m_s": 26.91014,
+     "share_of_limit": 0.585474,
+     "sigma": 0.1191,
+     "lat_deg": -52.6065,
+     "lon_deg": 39.375,
+     "finite": true
+    },
+    "5": {
+     "m_s": 27.91504,
+     "share_of_limit": 0.607338,
+     "sigma": 0.1191,
+     "lat_deg": -74.7445,
+     "lon_deg": 315.0,
+     "finite": true
+    },
+    "6": {
+     "m_s": 27.84974,
+     "share_of_limit": 0.605917,
+     "sigma": 0.1191,
+     "lat_deg": -69.213,
+     "lon_deg": 286.875,
+     "finite": true
+    },
+    "7": {
+     "m_s": 28.21263,
+     "share_of_limit": 0.613812,
+     "sigma": 0.1191,
+     "lat_deg": -74.7445,
+     "lon_deg": 151.875,
+     "finite": true
+    },
+    "8": {
+     "m_s": 28.75962,
+     "share_of_limit": 0.625713,
+     "sigma": 0.1191,
+     "lat_deg": -69.213,
+     "lon_deg": 286.875,
+     "finite": true
+    },
+    "9": {
+     "m_s": 29.14701,
+     "share_of_limit": 0.634141,
+     "sigma": 0.1191,
+     "lat_deg": 69.213,
+     "lon_deg": 163.125,
+     "finite": true
+    },
+    "10": {
+     "m_s": 28.75945,
+     "share_of_limit": 0.625709,
+     "sigma": 0.1191,
+     "lat_deg": -80.2688,
+     "lon_deg": 90.0,
+     "finite": true
+    }
+   },
+   "pbl_nonlocal_largest": {
+    "year": 9,
+    "m_s": 29.14701,
+    "share_of_limit": 0.634141,
+    "sigma": 0.1191,
+    "lat_deg": 69.213,
+    "lon_deg": 163.125,
+    "finite": true
+   }
+  },
+  "cost": {
+   "pbl_base": {
+    "years_run": 1,
+    "wall_s_by_year": [
+     243.75
+    ],
+    "wall_s_total": 243.75,
+    "load_before_each_year": {
+     "1": "23.04 24.85 24.85"
+    },
+    "aborted": false
+   },
+   "pbl_nonlocal": {
+    "years_run": 10,
+    "wall_s_by_year": [
+     248.27,
+     240.77,
+     238.51,
+     182.52,
+     186.38,
+     205.68,
+     199.82,
+     181.64,
+     181.96,
+     183.07
+    ],
+    "wall_s_total": 2048.62,
+    "load_before_each_year": {
+     "1": "18.12 23.12 24.25",
+     "2": "17.06 19.97 22.68",
+     "3": "15.50 17.21 20.89",
+     "4": "8.64 14.72 19.23",
+     "5": "4.26 9.79 16.48",
+     "6": "5.51 7.73 14.46",
+     "7": "6.75 7.24 12.92",
+     "8": "5.22 6.37 11.48",
+     "9": "4.52 5.70 10.31",
+     "10": "5.32 5.47 9.39"
+    },
+    "aborted": false
+   },
+   "pbl_nonlocal_dump": {
+    "years_run": 1,
+    "wall_s_by_year": [
+     17.82
+    ],
+    "wall_s_total": 17.82,
+    "load_before_each_year": {
+     "11": "6.05 5.35 8.60"
+    },
+    "aborted": false
+   }
+  }
+ },
+ "summary": {
+  "completion": "pbl_nonlocal ran ten model years, 171,600 steps, with no abort and every field of the output finite; pbl_base ran its first year and stopped there by the rules",
+  "baseline": "pbl_base's first year, on the build of 24 patches with NPBL 0, gave the twin runs' base year 1 byte for byte in the raw output, the restart and the ice's and the sea's outputs, 17,160 steps of the Open Moon's design settings on fifteen levels and four processes; the twin runs' base, years 1 to 10, is therefore the baseline of every reading",
+  "wall": "pbl_nonlocal 2,049 s, about 34 minutes: its first three years about 240 s each beside 16 to 24 processes of the twin runs' follow-up, its last seven 182 to 206 s each on a machine nearly its own; pbl_base's year 244 s; the further lunar day 18 s. The scheme's own cost stayed within the load's: beside the same load its first year took 248 s where the baseline's took 244 s",
+  "global_climate": "over years 6 to 10 the scheme leaves the global mean surface temperature within the noise, 303.80 K against 303.96 K (s 0.25 K), with the net radiation at the top (+1.76 against +1.89 W/m2) and the column vapour; it raises the cloud cover from 0.473 to 0.489, an effect, with 2.3 W/m2 less sunlight absorbed and 2.1 W/m2 less longwave lost, and the rain and the evaporation by 1.2%, marginal; neither run holds snow or sea ice",
+  "circulation": "the largest zonal-mean eastward wind falls from 22.9 to 21.7 m/s and the root-mean-square wind on the second level from 18.9 to 17.9 m/s, each an effect; the kinetic energy over all wavenumbers falls to 0.99, 0.90, 0.84 and 0.73 of the baseline's at the top level, the second, sigma 0.5 and sigma 0.85, while that over wavenumbers 15 to 21 stays within 6%",
+  "the_mark": "met: after midnight at the turned sea site the scheme closes 71% of the gap to Terluna's turned CM1 box in the vapour's fall from 0.3 to 6.3 km (6.70 to 4.58 g/kg against 3.72) and 63% in the lowest level's excess (6.96 to 4.30 K against 2.77), each difference an effect of 8 and 20 s; in the evening the shares are 1.17 and 0.82. Against the design years' box the night's shares are 0.63 and 0.67, against the DGW box 0.33 and 0.35 and against the October box 0.34 and 0.42",
+  "the_night_profile": "after midnight the scheme's vapour stands at 16.55, 16.62, 16.58 and 16.03 g/kg at 0.3, 1.2, 2.6 and 4.3 km, uniform within 0.6 g/kg as the turned box's 14.00, 13.82, 13.95 and 13.24 is, where the baseline falls from 17.56 to 15.07; the whole profile stands 2.6 g/kg above the box's, the climate's offset",
+  "b_l": "the deep-inflow buoyancy B_L moves little: after midnight -10.8 to -9.9 K against the turned box's +1.2 K, 7% of that gap, since the boundary layer's mean theta-e stays as it was and the scheme redistributes within it",
+  "the_mixed_depth": "the scheme deepens the mixed layer in every quarter, by 0.5 to 1.2 km, to 2.9, 3.6, 5.6 and 4.8 km in the morning, the afternoon, the evening and after midnight, where the turned box stands at 1.9, 1.6, 3.5 and 3.2 km; CM1's four sea boxes stand on both sides of the GCM in that depth by night",
+  "the_day": "the coupled run shows neither of the column's two day effects by the rules' tests. The morning's lowest level dries by 0.51 g/kg, marginal, to 16.25 g/kg, above the turned box's 14.15, where the column's dried by 2.8 g/kg to below the box's. The evening's convective rain falls from 0.54 to 0.09 mm/day, lower in each of the five years, and stays within the noise of a baseline whose yearly values run from 0.17 to 1.34 mm/day. The day's cost shows in other readings: the morning's vapour falls 0.9 g/kg from 0.3 to 2.6 km where the baseline's and the turned box's both fall 2.6; the afternoon's excess goes past the box's, 4.74 to 3.31 K against 4.05, a share of 2.1 on a marginal difference; and convective rain appears in the sea site's morning, 0.10 mm/day where the baseline has none",
+  "the_land_site": "at the ground of Terluna's turned land box the afternoon's rain falls from 30.8 to 15.8 mm/day, an effect of 5.4 s, and the site's rain over the lunar day from 9.6 to 5.5 mm/day; the afternoon's mixed depth rises from 1.7 to 3.0 km, the vapour's fall narrows from 5.33 to 3.45 g/kg and the excess from 8.6 to 4.8 K. The same ground's CM1 box before the turn holds 19.3 mm/day, 1.5 km, 2.79 g/kg and 2.9 K, as context from another latitude and climate",
+  "the_scheme_depth": "over one further lunar day, rows 13 to 20, where the column gave the GCM's physics bit for bit at every row and step: over the sea the surface is unstable at all but two of 341,770 values and the depth's median is 3.1, 3.9, 3.5 and 2.9 km in the morning, the afternoon, the evening and after midnight; over land the surface is unstable at 64% and 54% of the day's values and 2% and 1% of the night's, with medians of 1.6, 2.6, 0.48 and 0.44 km. At the sea site the medians are 3.4, 4.3, 4.8 and 4.5 km, and at the land site 1.3, 3.4, 0.49 and 0.37 km",
+  "the_wind": "the largest wind of any output is 29.1 m/s with the scheme, 63% of the advective limit, against the baseline's 30.3 m/s"
+ },
+ "limits": [
+  "Neither run reached balance in ten years: in year 10 the net radiation at the top stood at +1.2 W/m2 in the baseline and +1.4 W/m2 with the scheme, and the line of the global surface temperature rose 0.6 K across years 6 to 10 in both. The comparison is of two runs that share a drift's start.",
+  "The baseline's climate stands apart from CM1's forcing: after midnight at the sea site its lowest level is 3.3 K warmer and 3.4 g/kg moister than the turned box's, so each gap holds a climate's offset beside the boundary layer's shape. The mark's two measures are differences within a column, which the offset moves less than it moves B_L.",
+  "The damping times are an open question since the twin runs (defect log A15). This pair runs under PlaSim's conversion and PlaSim's step of the dynamics, as the baseline does, and the scheme's effect under the stated damping times is untested.",
+  "One restart, ten model years, one realization each; s has four degrees of freedom, and at the sea site the evening's convective rain varies between years by as much as its mean.",
+  "The GCM's outputs are interval means ten times a lunar day, each over 36 degrees of hour angle, where the column tests read the state every 2.5 hours and CM1's boxes every 3: a quarter's value blends about a tenth of a lunar day on either side.",
+  "The scheme's own depth comes from one lunar day of year 11 on eight rows of the tropics, since the GCM writes no field of it.",
+  "The reference is one CM1 box of one realization, forced by Terluna's turned climate one refit before the start's; the land's context is a box of the unturned climate at the ground's earlier latitude. CM1's boxes differ among themselves in every measure but the direction of the mark's two."
+ ],
+ "reduced": "the yearly values behind each verdict of the sites, the fields by latitude and the profiles of every level stay in the full record",
+ "full_record": {
+  "where": "the research drive, agents/nonlocal_gcm/record.json, with the rules, scripts, logs and readings.json beside it",
+  "sha256": "70ac3f69839b04b5a6c23672c991eec7930a3a21bef4106e756b4d57e39ecb0b"
+ }
+}

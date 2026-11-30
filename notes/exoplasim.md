@@ -664,24 +664,26 @@ lab's writer sets it through `switches.boundary_layer`, PlaSim's diffusion alone
 | Reproduction | The patch's `vdiff`, compiled alone, gives the Python copy's tendencies and the scheme's record to 10⁻¹⁰ on 24 lunar and Earth-like columns at two mixing lengths and five settings of the switches; the copy returns every number of Terluna's module at 0800daaf to the bit on Terluna's own test columns; the column of PlaSim's physics gives the GCM's physics with the scheme bit for bit | `python/climate/tests/test_pbl_fortran.py`, `test_pbl_scheme.py`; `PROVENANCE.md`; `lab/tests/test_boundary_layer.py` |
 | Conservation and limits | The column's sums of σ-thickness times temperature, vapour and wind stay to 10⁻¹² of their content with the scheme whole and without each part; the scales and the profile reach their forms in free convection, with shear, in neutral and in stable air; above the depth the diffusivities are PlaSim's own; on one column in σ the depth goes as 1/g and the velocity scales keep their values | the same two test files |
 | Sensitivity, in a column under one-way forcing | Over the warm lunar day at the turned sea site, every variant of the scheme closes more than half of the night's gap to Terluna's turned CM1 box in the vapour's fall from 0.3 to 6.3 km and in the lowest level's excess, the scheme whole 85% and 90%; by day the scheme carries both measures past that box's, the morning's lowest level 2.8 g/kg drier than CM1's, and leaves seven of the replay check's fourteen day quantities outside their tolerances; the convection scheme fires in none of the variants' evenings | `lab/validation/column_nonlocal.json` |
+| Sensitivity, in the GCM | Over years 6 to 10 of ten model years beside a baseline from one restart, the scheme leaves the global surface temperature, the net radiation at the top and the column vapour within the baseline's noise and raises the cloud cover by 0.016; at the turned sea site it closes 71% and 63% of the night's gap to Terluna's turned CM1 box in the vapour's fall and the lowest level's excess, without the column's morning drying; the mixed layer stands 1.0 to 2.1 km deeper than that box's in every quarter, B_L moves by 0.9 K of 12 K, and a land site's afternoon rain halves; a model year at the default reproduces the build of 23 patches byte for byte, and the column returns the GCM's physics with the scheme bit for bit over a lunar day at eight rows | `lab/validation/gcm_nonlocal.json` |
 
-**Limits.** No GCM run has taken the scheme past 96 steps, so its effect on a climate is unmeasured: the column
-keeps the GCM's dynamics, at one site over one lunar day, and the land site's unchanged column left the GCM beyond
-the replay's tolerances. The day's overshoot follows the grid as well as the scheme: the depth, a median 2.6–2.8 km
+**Limits.** The column keeps the GCM's dynamics, at one site over one lunar day, and the land site's unchanged
+column left the GCM beyond the replay's tolerances. The GCM pair is one restart and ten years, with neither run at
+balance, under PlaSim's conversion of the damping times, which the twin runs left an open question (A15). In the
+column the day's overshoot follows the grid as well as the scheme: the depth, a median 2.6–2.8 km
 by day against CM1's 1.7–1.9 km, takes in the fifteen levels' interface at 1.8 km, above which one layer reaches
 3.3 km. The eleven constants are Earth's, each a pure number with no test at another gravity. The scheme is driven
 from the surface; a night layer mixed from its cloud's top, as Terluna reads CM1's deeper boxes, lies outside it.
 The explicit step stayed resolved in the column, within 1.7% of a layer in a step at the 90th percentile and below a
-whole layer at every step, and the code holds no bound of its own for vapour beyond the rule of the kept profile. The tests ran under gfortran 13.3.0 alone when the patch
-was written.
+whole layer at every step, and the code holds no bound of its own for vapour beyond the rule of the kept profile.
 
 **The column of PlaSim's physics** runs the scheme as the GCM does, through the same `fluxstep`, and its driver
 writes the scheme's record of each step to `column_pbl` from the common block the patch fills.
 
-**Room for improvement.** Run the GCM with the scheme beside a baseline from the forcing run's restart, at the
-author's word, and read the day beside the night; test a level set with more layers below 3 km, on which the day's
-depth falls between interfaces; weigh a rule that tops the day's layer lower, and a term driven from the cloud's top
-for the night layers that stand uniform past 6 km; and carry the scheme's depth to the output as a field of its own.
+**Room for improvement.** Test a level set with more layers below 3 km, on which the day's depth falls between
+interfaces; weigh a rule that tops the day's layer lower, since the coupled run's layer stands 1.0 to 2.1 km above
+CM1's, and a term driven from the cloud's top for the night layers that stand uniform past 6 km; run the pair under
+the damping the Moon is given once A15 is settled, and to balance; and carry the scheme's depth to the output as a
+field of its own, which the GCM run read through a dump of one lunar day.
 
 ## Settings and inputs
 
@@ -798,5 +800,7 @@ gives the copy's tendencies and precipitation to 10⁻¹⁰ ("Rain from its drop
    troposphere held to the GCM's, before it tests the boundary layer's mixing; and, the twin runs of 30 November 2026
    and their follow-up having sized and separated patch 22's step and patch 23's damping, choose the top friction's
    levels and times and test the diffusion's times at 7 to 14 times the stated beside an Earth control's spectra.
-16. Run the GCM with patch 24's nonlocal boundary layer beside a baseline, at the author's word, and read its day,
-   where the column's lowest levels mixed past CM1's, beside its night, where the column met its mark.
+16. Decide the place of patch 24's nonlocal boundary layer in the Open Moon's runs: in its GCM run of 30 November
+   2026 it met the night's mark and left the global climate as it was, with a boundary layer deeper than CM1's by
+   day and by night and half of a land site's afternoon rain; a rule for the day's depth, more levels below 3 km
+   and the run under the settled damping are the tests that remain.

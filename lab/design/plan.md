@@ -167,10 +167,13 @@ each with an identity default equal to the released model:
   column it met a mark set on the two measures every CM1 box shares, closing 85% of the night's gap in the
   vapour's fall and 90% in the lowest level's excess against the turned box, while by day it mixed the lowest
   levels past that box's and left seven of the replay's fourteen day quantities outside their tolerances
-  (`lab/validation/column_nonlocal.json`). A GCM run with the scheme, about 30 minutes for ten model years on the
-  compute machine beside a baseline, waits for the author's decision (`models/exoplasim/README.md`, "The forcing
-  of a column and the column of PlaSim's physics" and "The nonlocal boundary layer (patch 24)";
-  `lab/validation/column_replay.json`).
+  (`lab/validation/column_nonlocal.json`). The met mark sent it to the GCM the same day: over ten model years
+  beside the twin runs' `base` it left the global climate within the baseline's noise and met the night's mark at
+  the sea site, 71% and 63% of the two gaps, without the column's morning drying; its boundary layer stands 1.0 to
+  2.1 km deeper than CM1's in every quarter, B_L stays, and the land site's afternoon rain halves
+  (`lab/validation/gcm_nonlocal.json`). Whether it becomes a setting of the Open Moon's runs waits for the
+  author's decision (`models/exoplasim/README.md`, "The forcing of a column and the column of PlaSim's physics"
+  and "The nonlocal boundary layer (patch 24)"; `lab/validation/column_replay.json`).
 
 The disagreement Terluna finds is largest over its open sea, which covers the whole of each stage 12 anchor, so the
 anchors take the settings that the Open Moon's comparison with CM1 supports.

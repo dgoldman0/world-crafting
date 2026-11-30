@@ -298,9 +298,36 @@ against 5.38, the scheme's depth of 2.8 km standing above CM1's 1.9 km and the f
 joining the layer to 3.3 km to the mixed layer [calc]. The convection scheme fires in none of the variants'
 evenings, the night's rain falling from 0.35 to 0.07 mm/day [calc]. The land site's unchanged column leaves the
 GCM beyond the replay's tolerances in the afternoon, so the land was left unread [calc]. These are one lunar day's
-effects at one site while the circulation stays the GCM's [int]. A GCM run with the scheme, about 30 minutes for
-ten model years on the compute machine beside a baseline, is what the met mark proposes; the day's overshoot is
-its cost in the column, and the decision is the author's [prop].
+effects at one site while the circulation stays the GCM's [int].
+
+**The scheme in the GCM, 30 November 2026.** The met mark sent the scheme to the GCM: ten model years with the
+scheme whole beside the twin runs' `base`, from one restart on one build and four processes, read over years 6 to
+10 against the baseline's year-to-year spread (`lab/validation/gcm_nonlocal.json`; research drive,
+`agents/nonlocal_gcm/`) [calc]. A first year on the build of 24 patches with the scheme off gave `base`'s year 1
+byte for byte [code]. The global climate stays within the baseline's noise, 303.80 K against 303.96 K, with the
+cloud cover up 0.016 and the rain up 1.2% [calc]. At the turned sea site the mark is met in the coupled run:
+
+| The turned sea site, years 6 to 10 | Baseline | Scheme | CM1, the turned box | Share of the gap closed |
+|---|---|---|---|---|
+| After midnight: the vapour's fall, 0.3 to 6.3 km, g/kg | 6.70 | 4.58 | 3.72 | 0.71 |
+| After midnight: the lowest level's excess, K | 6.96 | 4.30 | 2.77 | 0.63 |
+| After midnight: B_L, K | −10.8 | −9.9 | +1.2 | 0.07 |
+| After midnight: the mixed depth, km | 4.30 | 4.83 | 3.24 | −0.49 |
+| Morning: the lowest level's vapour, g/kg | 16.77 | 16.25 | 14.15 | 0.20 |
+| Afternoon: the lowest level's excess, K | 4.74 | 3.31 | 4.05 | 2.06 |
+| Evening: the convective rain, mm/day | 0.54 | 0.09 | | |
+
+The column's two day effects stay away by the rules' tests: the morning's lowest level dries by 0.51 g/kg,
+marginal, where the column's dried by 2.8, and the evening's convective rain falls within the noise of a baseline
+whose years run from 0.17 to 1.34 mm/day, though it is lower in each of the five years [calc]. The coupled run's
+cost is the layer's depth: the mixed layer stands 1.0 to 2.1 km above the turned box's in every quarter, and at
+the turned land box's ground the afternoon's rain halves, 30.8 to 15.8 mm/day [calc]. B_L, the measure in which the
+gap's readings found the GCM's low buoyancy, moves by 0.9 K of 12 K: the scheme brings the lowest level's air to
+its boundary layer's mean and leaves that mean as it was, with the free troposphere above it within a degree of
+the baseline's, so the gap in buoyancy lies beyond the boundary layer's mixing [int]. Neither run reached balance, and the pair ran
+under PlaSim's conversion of the damping times, an open question since the twin runs [calc]. Whether the scheme
+becomes a setting of the Open Moon's runs, with what rule for the day's depth and under which damping, is the
+author's decision [prop].
 
 The coupling test itself stands ready as the study `open-moon-couplings` (`lab/studies/`): five sea boxes forced by
 Terluna's present design climate, the imposed ascent, the DGW against the GCM's column, against the imposed box's
