@@ -204,6 +204,17 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   Open with the author: whether the scheme becomes a setting of the Open Moon's runs, with what rule for the day's
   depth or what levels below 3 km, and under which damping once A15 is settled; and the registry's proposed
   threshold of 10% in gravity.
+- Three indirect studies of 30 November 2026 read the night's gap over the sea without a model run (`lab` 17f29f4,
+  from c24a288; `lab/validation/gap_indirect.json`, `lab/design/gap_series.md` section 4). In pressure the mixed
+  depth and the night's share of rain lie inside the range of CM1's own four boxes, and the vapour's fall and the
+  lowest level's excess survive. PlaSim's diffusion mixes at K/(w* h) of 0.017 against 0.090 in CM1's box and 0.075
+  in the nonlocal scheme. The budgets close on the large-scale term: the boxes under imposed ascent stand 4 to 7 K
+  below their nudging target aloft, the DGW box holds it, and the top friction cuts the night's import of heat by
+  53 W/m² while condensation rises by 42 W/m². Titan's observed winds side with weak dissipation aloft, by the
+  sources read. So the mixing inside the boundary layer leans to CM1 and patch 24, and the night's depth and rain
+  wait on the coupling. The coupling boxes take the budget and the box-less-target readings at no machine cost.
+  Open with the author: CM1's own Earth cases as a benchmark, about 2 to 3 hours on 8 threads after half a day of
+  set-up, and the reference box's night at a 2 km grid, about 2 hours.
 - How the nonlocal scheme's overshoot by day weighs against its mark by night is decided once its GCM run beside a
   baseline has reported (30 November 2026). The run has reported, above: the column's overshoot by day stays away
   in the coupled run, and the day's cost is the layer's depth and a land site's afternoon rain.
