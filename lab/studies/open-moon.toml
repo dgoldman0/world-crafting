@@ -38,6 +38,7 @@ purpose = "the design case under the Open Moon's damping and boundary layer as d
 #   times PlaSim's 20 and 100 days, the lengths over which it acted on the Moon under PlaSim's conversion. The
 #   friction has no anchor on the Moon, and the runs that sized it are in lab/validation/twin_runs_a15_*.json.
 # - The nonlocal boundary layer, patch 24, whole (lab/validation/column_nonlocal.json, gcm_nonlocal.json).
+# One run of thirty model years checked the two together (lab/validation/open_moon_corrected.json).
 # The registry then leaves A15 silent and warns twice of this run: of the nonlocal layer's constants, fitted on Earth
 # and carried to lunar gravity by the decision above (exoplasim-nonlocal-layer-constants), and of PlaSim's step of
 # the dynamics (A14), whose fix, patch 22, stays off until its default is decided.

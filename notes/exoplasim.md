@@ -803,8 +803,10 @@ gives the copy's tendencies and precipitation to 10⁻¹⁰ ("Rain from its drop
    and their follow-up having sized and separated patch 22's step and patch 23's damping, an Earth control having
    placed the diffusion at its stated times, and the top friction being held at the lengths it acted over (the
    Open Moon's `design_corrected`, 30 November 2026), firm the spectra's reading with a settled Earth control and
-   lock the design climate again under that damping.
+   lock the design climate again under that damping: the run that checked the configuration was still warming at
+   year 30, at 304.4 K, and its largest wind had risen to 82% of the advective limit, which a longer run watches.
 16. Test patch 24's nonlocal boundary layer, a setting of the Open Moon's runs since 30 November 2026, for a rule
    of the day's depth and on more levels below 3 km: in its GCM run of that day it met the night's mark and left the
    global climate as it was, with a boundary layer deeper than CM1's by day and by night and half of a land site's
-   afternoon rain.
+   afternoon rain; and with the corrected damping, over years 26 to 30 of the configuration's check run, it closed
+   44% and 47% of the night's two gaps, short of one half.

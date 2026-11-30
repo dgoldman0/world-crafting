@@ -634,6 +634,13 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   friction through `top_friction_days`, and the Open Moon's study holds the setting as `design_corrected`. The
   model's default stays PlaSim's conversion, the paper's version 2 counts A15, and the friction's want of an anchor
   on the Moon is stated wherever the rain's timing over the sea is read.
+- **The configuration checked** on 2026-11-30 by one run of thirty model years with this damping and the nonlocal
+  boundary layer of B32, written from the study's `design_corrected` (`lab/validation/open_moon_corrected.json`). It
+  ended with no abort, short of level: 304.4 K over years 26 to 30, still rising 0.31 K across them under a net
+  gain of 0.68 W/m², 0.71 K below the baseline's 305.1 K, with 7.7% less rain. By the twin runs' feedback it heads
+  for about 304.8 K, which puts the sunlight scale for 301 K near 0.91, an estimate. Its largest wind rises to 82%
+  of the advective limit by year 28, and its kinetic spectrum keeps the stated diffusion's cut, beside the Earth
+  control's.
 
 ## (b) Earth constants, units, geometry and fitted forms in upstream code
 
@@ -1269,7 +1276,11 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   over their land. Neither run reached balance, the damping times are an open question (A15), and one restart
   with ten years gives the noise four degrees of freedom. By the decision of 30 November 2026 (`PLAN.md`) the
   scheme becomes a setting of the Open Moon's runs beside the corrected damping of A15, which the Open Moon's study
-  states as `design_corrected`; a rule for the day's depth and levels below 3 km stay on its list of tests.
+  states as `design_corrected`; a rule for the day's depth and levels below 3 km stay on its list of tests. In the
+  run of thirty model years that checked that configuration (`lab/validation/open_moon_corrected.json`) the scheme
+  with the corrected damping closes 104% and 73% of the night's gap in the vapour's fall and the excess over years
+  6 to 10 and 44% and 47% over years 26 to 30, where the run is warmer and moister, short of one half in the later
+  period; its mixed layer stands 0.4 to 1.4 km deeper than the baseline's in every quarter.
 - **The wind floor.** `zumin`, 1 m/s, floors the wind of `surflx`'s bulk formulas as well as the wind shear in
   `vdiff`. In the surface transfer, patch 12 of the lab's `models/exoplasim/patches/series` puts Beljaars's gust in
   its place with CM1's least wind of 0.1 m/s when a run sets `NGUST = 1` (default 0, PlaSim's floor), as Terluna's

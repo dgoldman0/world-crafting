@@ -359,7 +359,12 @@ sea site's measures of the gap therefore hang on a top friction whose levels and
 levels. By the decision of 30 November 2026 the Open Moon's runs hold that friction at the lengths it acted over,
 546.4 and 2,732 days under patch 23's conversion, with the diffusion at its stated times and the nonlocal boundary
 layer on (`lab/studies/open-moon.toml`, `design_corrected`); the friction keeps its want of an anchor on the Moon,
-and the rain's timing over the sea is read with that stated [int; prop]. Beside these stand the readings of Terluna's turned run at the same grid point over years 45 to 49, by
+and the rain's timing over the sea is read with that stated [int; prop]. One run of thirty model years checked
+that configuration the same day (`lab/validation/open_moon_corrected.json`): at the sea site after midnight it
+closes 104% and 73% of the gap to CM1's turned box in the vapour's fall and the lowest level's excess over years 6
+to 10 and 44% and 47% over years 26 to 30, with a night share of the rain of 0.08 to 0.10 beside the baseline's
+0.17 to 0.19 and the box's 0.08, a mixed layer 0.4 to 1.4 km deeper than the baseline's in every quarter, and a
+global climate 0.71 K below the baseline's and still warming at year 30 [calc]. Beside these stand the readings of Terluna's turned run at the same grid point over years 45 to 49, by
 the same definitions: B_L −8.9 K by night, an excess of 4.6 K, and a night share of the rain of 0.09 [calc].
 
 ## 4. The night's gap read indirectly, 30 November 2026

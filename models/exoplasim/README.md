@@ -1440,6 +1440,45 @@ a run's `top_friction_days`, and the Open Moon's study holds the setting as its 
 among the released codes' defects. The friction keeps its want of an anchor on the Moon, which is stated wherever the
 rain's timing over the sea is read.
 
+**The configuration checked by one run** (`lab/validation/open_moon_corrected.json`; research drive,
+`agents/open_moon_config/`, rules fixed beforehand with one amendment). The two decisions had each run alone beside
+the twin runs' baseline, and one run then took them together: thirty model years written by the lab's writer from
+the study's `design_corrected`, with the twin runs' recipe, from Terluna's state at year 49 on 4 processes of the
+compute machine. Beforehand the whole suite passed there for the commit (1,164 passed, 2 skipped), the run's folder
+differed from the scheme's own run's in `NDAMPTIME` and `TFRC` alone, and the model's print gave the conversion by the
+sidereal day, the diffusion's four times as stated, the friction over 546.4 and 2,732 days and the scheme's three
+switches. The run ended with no abort and every output finite. Its readings, each against the baseline's
+year-to-year spread:
+
+- **Its level.** The run is short of level at year 30. Its global surface temperature climbs from 302.9 K in year
+  10 to 304.4 K over years 26 to 30, by 0.31 K across those five years, under a net gain of 0.68 W/m² at the top,
+  where the baseline stands near level at 305.1 K. The line of its yearly net radiation on its yearly temperature,
+  which the rules had fixed for the feedback, has a correlation of 0.06 and gives none. With the twin runs' feedback
+  of 1.4 to 1.7 W/m² per kelvin, taken by an amendment made after the readings were seen, the run heads for about
+  304.8 to 304.9 K, 3.8 to 3.9 K above the design's 301 K, which asks about 3% less absorbed sunlight, a sunlight
+  scale of 0.908 to 0.913 where the design run has 0.938. That scale is an estimate on a borrowed feedback, in a
+  series that lacks four parts of Terluna's physics, and runs to balance replace it.
+- **Beside the baseline.** Over years 26 to 30 the run stands 0.71 K below the baseline, with 7.7% less rain, 10%
+  less column vapour and a cloud cover 0.003 lower. Over years 6 to 10 the differences were 1.20 K, 10.6%, 14% and
+  0.020, the run warming more slowly than the baseline.
+- **Whether the two changes add.** Over years 6 to 10 the run's difference from the baseline stays within twice the
+  noise of the sum of the two changes' own in the surface temperature (−1.20 K against −0.58 and −0.15), the cloud
+  cover and the column vapour, and parts from it in the rain and the winds; 39 of 75 quantities add.
+- **The turned sea site.** After midnight the run closes 104% and 73% of the gap to CM1's turned box in the
+  vapour's fall and the lowest level's excess over years 6 to 10, and 44% and 47% over years 26 to 30, short of the
+  column's mark of one half in the later period, where the run is warmer and moister. Its mixed layer stands 0.4 to
+  1.4 km deeper than the baseline's in every quarter of both periods, the morning's lowest level 1.1 to 2.1 g/kg
+  drier and above the box's, and the night's share of the rain is 0.08 to 0.10 against the baseline's 0.17 to 0.19
+  and the box's 0.08.
+- **The wind.** The largest wind of any output rises through the run from 66% of the advective limit in year 1
+  to 82% in year 28, at σ 0.12 near 75° S, below the guard's 90% and above the baseline's 70% and the 76% of the
+  stated diffusion alone.
+- **The spectrum.** The kinetic energy keeps the cut of the stated diffusion, tail ratios of 0.09, 0.17 and 0.33 at
+  σ 0.21, 0.44 and 0.86 beside the Earth control's 0.06, 0.10 and 0.19 and the baseline's 0.51, 0.63 and 0.82.
+
+The run changes no sunlight scale and starts no relock. It is one realization from one restart, read on means over
+143 steps, against one CM1 box forced by a climate one refit earlier.
+
 **The column of PlaSim's physics** takes no counterpart of the switch. Its replay computes the physics' tendencies
 alone, the damping acts in `spectrald`, and what the damping does reaches the column inside the dynamics' tendencies
 that patch 21 hands it, whichever conversion the GCM ran with. The column's driver reads none of the seven times and
@@ -1757,7 +1796,10 @@ and leaves the global climate within the baseline's noise, and it becomes a sett
 the corrected damping of patch 23's section: the Open Moon's study states both on its run `design_corrected`, and
 the model's default stays PlaSim's diffusion alone. Its cost is a boundary layer deeper than CM1's in every
 quarter, an afternoon excess past the turned box's, and half of the land site's afternoon rain, so a rule for the
-day's depth and levels below 3 km stay on its list of tests. The registry's 10% threshold stays a proposal.
+day's depth and levels below 3 km stay on its list of tests. The registry's 10% threshold stays a proposal. The
+run that checked the configuration is read in patch 23's section: with the corrected damping the scheme closes 104%
+and 73% of the night's two gaps over years 6 to 10 and 44% and 47% over years 26 to 30
+(`lab/validation/open_moon_corrected.json`).
 
 ## Level sets (no source change)
 
