@@ -284,6 +284,13 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   absorption, tables past 1.2 bar and the shield's filtered sunlight, 5 to 10 working days by the assessment, or the
   12-band files with their surface excess of 5 to 6 W/m² stated; a repeat of the comparison at 301 K; and the
   2.0 W/m² that remains in the self continuum.
+- ROCKE-3D is paused at the end of its trial (30 November 2026). The trial leaves the model building on the
+  compute machine with two patches and no install, its speed measured, its radiation's difference from the
+  reference traced, and the eight judgment calls of a lunar run listed (`models/rocke3d/README.md`; the research
+  drive, `agents/rocke3d_assessment/` and `agents/rocke3d_trial/`). Its ready-made radiation overstates the downward
+  longwave at the sea's surface by 5 to 6 W/m², the quantity that drives the night boundary layer it was to judge,
+  and the remedy is a spectral file made for this air. Whether the work resumes is decided after the coupling
+  boxes and CM1's own benchmarks have reported; the spectral file comes first if it does.
 - The orbital shield array's search system lives in world-crafting, as a line of the lab's work, with Terluna's array
   as its first case; Terluna's study records stay in Terluna (29 November 2026). `lab/design/array.md` holds the
   review behind the decision: a handoff proposing an NPU-assisted search of the array's designs, checked against
