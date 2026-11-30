@@ -231,6 +231,13 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   above (30 November 2026). The Open Moon's study states both; the model's defaults stay as released, each patch
   off. The configuration is checked by one run to its level before the design climate is locked again, and the
   scheme's deeper layer by day, a land site's halved afternoon rain and levels below 3 km stay on its list of tests.
+- The design climate is locked again near 300 K, the author's present choice of target, under the corrected damping
+  and with the nonlocal boundary layer, and the lab's series first takes the four parts of the design run's physics
+  it lacks: the equinox's regression (port 7), the cold cloud's factors (port 8), Terluna's snow edits and the
+  depth test in pascals as an option beside the share of the surface pressure (30 November 2026). Each part comes as
+  the earlier ports did, one at a time by a subagent, off by default with identity at the default, and reviewed
+  before it joins the lab; a run from Terluna's state with all four on then shows whether the lab's GCM holds
+  Terluna's climate, and the relock's passes follow at the author's word.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
