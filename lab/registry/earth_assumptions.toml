@@ -1,4 +1,4 @@
-# The registry of Earth assumptions: a seed of twenty-seven entries in draft schema 0 (lab/design/architecture.md,
+# The registry of Earth assumptions: a seed of twenty-eight entries in draft schema 0 (lab/design/architecture.md,
 # "The registry of Earth assumptions and the reach report"). Ids are the defect log's (notes/defect_log.md) where
 # it has one; the rest are named by model. Conditions are all-of lists of tests on derived quantities (q),
 # specification fields (field), the run's settings (config: its model's defaults with the study's changes) or a
@@ -82,6 +82,20 @@ repair = { patch = "23-damping-times-by-sidereal-day", switch = "NDAMPTIME", val
 action = "warn"
 note = "the quantity is sidereal_day/86,400 s - 1 by PlaSim's own calendar (worldlab.derive, damping_time_departure), the share by which a time's length as it acts departs from its statement; it equals the rotation period in days less 1 wherever that period differs from one day, so it passes 10% at every rotation slower than 1.1 days or faster than 0.9, the seed waterworld's among them, locked to its star; the repair converts with the sidereal day, so that a time acts over its stated length by the air's own clock, which under PlaSim's step of the dynamics runs the departure of A14 from the ground's and the Sun's, and under patch 22's physics' step runs with them; the times themselves keep the values PlaSim's developers chose for Earth (B36), which the repair leaves to a study; the action is a warning, since each fix enters the lab opt-in (PLAN.md) and the runs that size the fix's effect wait for the author's word; patch 23 at its default converts as PlaSim does, byte for byte, and its effect on a climate is unmeasured"
 evidence = ["notes/defect_log.md A15", "models/exoplasim/README.md, The damping times at their stated lengths (patch 23)", "lab/tests/test_damping_times.py", "lab/validation/damping_times.json"]
+
+[[entry]]
+id = "exoplasim-nonlocal-layer-constants"
+model = "exoplasim"
+where = "plasim/src/fluxmod.f90, pblcol (the lab's patch 24), with the five constants of gustcol's depth (patch 12): pbl_b, pbl_a, pbl_eps, pbl_betam, pbl_betah, pbl_betas, pbl_ricrs, pbl_ricru, pbl_bu, pbl_ent and pbl_entu"
+form = "fit beyond its range"
+assumes = "the constants of Earth's boundary layers at the world's gravity: eleven pure numbers fitted to Earth's observations and large-eddy simulations, the thermals' excess 8.5 and the countergradient's 7.2 (Holtslag and Boville 1993, after Troen and Mahrt 1986), the surface layer's share 0.1, Dyer's 15 and the stable 5, the critical bulk Richardson numbers 0.3 and 0, Vogelezang and Holtslag's 100 u*^2, and the entrainment ratio 0.15 with its 5 u*^3 (Hong, Noh and Dudhia 2006, after Noh and others 2003)"
+when = [{ q = "gravity_m_s2", outside = [8.83, 10.79] },   # proposed: more than 10% from Earth's 9.81 m/s2
+        { config = "exoplasim.switches.boundary_layer", eq = "nonlocal" }]
+effect = "unmeasured off Earth. Gravity enters the scheme by its physics, in the heights, the surface buoyancy flux, the bulk Richardson number and the entrainment flux, so that on one column in sigma the depth goes as 1/g and the velocity scales keep their values, while each constant keeps a value that no boundary layer at another gravity has tested. In the column of PlaSim's physics under the Open Moon's forcing the scheme brought the sea night's vapour fall and lowest-level excess 85% and 90% of the way to Terluna's CM1 box, and by day it mixed the lowest levels past that box's"
+state = "open"
+action = "warn"
+note = "the threshold is a proposal: the scheme's forms are similarity laws in which gravity has its place, so the warning marks constants beyond their tested ground and stops no run; the scheme is off by default (exoplasim.switches.boundary_layer = \"plasim\"), under which the entry is silent, and PlaSim's own mixing lengths and wind floor, Earth's too, stay in the local diffusion above the layer (defect log B32); the five constants of the depth also set the gust's depth where a run takes Beljaars's gust (patch 12)"
+evidence = ["notes/defect_log.md B32", "models/exoplasim/README.md, The nonlocal boundary layer (patch 24)", "python/climate/tests/test_pbl_scheme.py", "lab/validation/column_nonlocal.json"]
 
 [[entry]]
 id = "B1"

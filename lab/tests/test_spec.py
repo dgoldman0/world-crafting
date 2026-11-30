@@ -46,7 +46,8 @@ def test_every_seed_loads():
     assert {'A1', 'B1', 'B28', 'B30', 'B31', 'B34', 'B39', 'cm1-rain-limits-range', 'cm1-soil-day', 'cm1-equinox-sun',
             'exoplasim-ice-weights', 'exoplasim-rain-births', 'exoplasim-longwave-fit', 'cm1-damping-below-convection'} <= \
         {e['id'] for e in LIB.registry()}
-    assert {'A9', 'A14', 'A15', 'B35'} <= {e['id'] for e in LIB.registry()} and len(LIB.registry()) == 27
+    assert {'A9', 'A14', 'A15', 'B35', 'exoplasim-nonlocal-layer-constants'} <= {e['id'] for e in LIB.registry()}
+    assert len(LIB.registry()) == 28
 
 
 def test_a_moon_takes_its_hosts_orbit():

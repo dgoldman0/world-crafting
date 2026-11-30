@@ -260,12 +260,42 @@ standing 0.1 g/kg drier before the first, so that the night's rain falls from 0.
 box's 0.17 mm/day [calc]. A column under one-way forcing keeps the GCM's dynamics, and the hours after midnight
 fall 8 to 15 days after its start, so these are the mixing's effects over one lunar day at one site while the
 circulation stays as it was [int]. PlaSim's own diffusion with gravity's lengths is therefore set aside, in the
-column, as the way to CM1's night layer; the boundary layer's candidates that remain are a scheme that mixes
-through the cloud-topped night layer, Terluna's nonlocal profile with entrainment among them, which the column
-takes as a patch first, and the convection's firing on the lowest level's air, which stopped in the stretched
-columns with 0.1 g/kg less vapour there [int; prop]. A GCM run with the lengths changed, about 30 minutes for ten
-model years on the compute machine once the lab's writer can state `VDIFF_LAMM`, waits on the author's decision
-[prop].
+column, as the way to CM1's night layer; the boundary layer's candidates that remained were a scheme that mixes
+through the cloud-topped night layer, Terluna's nonlocal profile with entrainment among them, and the convection's
+firing on the lowest level's air, which stopped in the stretched columns with 0.1 g/kg less vapour there
+[int; prop]. The GCM run with the lengths changed was set aside on 30 November 2026, the tests giving no ground
+for it.
+
+**The nonlocal boundary layer, 30 November 2026.** Terluna's scheme joined the lab's ExoPlaSim series as patch 24,
+off by default (`NPBL`; `models/exoplasim/README.md`, "The nonlocal boundary layer (patch 24)") [code], and the
+column ran it over the same lunar day at the same site under rules fixed beforehand
+(`lab/validation/column_nonlocal.json`; research drive, `agents/nonlocal_scheme/`). The mark took the two measures
+on which every CM1 box parts from the GCM in one direction: a variant closes from one half to one and a half of the
+gap to the turned box after midnight in the vapour's fall and in the lowest level's excess [calc]:
+
+| After midnight at the sea site | Vapour's fall, 0.3 to 6.3 km, g/kg | Excess, K | Share of the gap closed: fall, excess |
+|---|---|---|---|
+| The column as the GCM ran | 5.25 | 5.25 | |
+| The scheme whole | 3.88 | 3.02 | 0.85, 0.90 |
+| Without the entrainment | 4.11 | 2.83 | 0.71, 0.98 |
+| Without the countergradient flux | 3.80 | 3.11 | 0.90, 0.86 |
+| The profile alone | 4.30 | 3.17 | 0.59, 0.84 |
+| Whole, with gravity's lengths above the layer | 4.25 | 2.92 | 0.62, 0.94 |
+| CM1, the turned box | 3.64 | 2.77 | |
+
+Every variant meets the mark, and with the scheme whole the vapour of the lowest four levels stands within
+0.3 g/kg of the turned box's [calc]. The scheme's depth after midnight, a median 4.4 km, reaches the top of the
+layer whose vapour that box keeps uniform, so against it these measures call for no mixing driven from the cloud's
+top; the DGW and October boxes, uniform past 6 km, stay 72–73% of the fall's gap away, the part that lies above a
+surface-driven layer [int]. By day the same scheme carries both measures past the turned box's: the morning's
+lowest level dries from 14.20 to 11.39 g/kg where CM1 holds 14.15, and the excess falls from 7.43 K to −0.06 K
+against 5.38, the scheme's depth of 2.8 km standing above CM1's 1.9 km and the fifteen levels' interface at 1.8 km
+joining the layer to 3.3 km to the mixed layer [calc]. The convection scheme fires in none of the variants'
+evenings, the night's rain falling from 0.35 to 0.07 mm/day [calc]. The land site's unchanged column leaves the
+GCM beyond the replay's tolerances in the afternoon, so the land was left unread [calc]. These are one lunar day's
+effects at one site while the circulation stays the GCM's [int]. A GCM run with the scheme, about 30 minutes for
+ten model years on the compute machine beside a baseline, is what the met mark proposes; the day's overshoot is
+its cost in the column, and the decision is the author's [prop].
 
 The coupling test itself stands ready as the study `open-moon-couplings` (`lab/studies/`): five sea boxes forced by
 Terluna's present design climate, the imposed ascent, the DGW against the GCM's column, against the imposed box's

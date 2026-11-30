@@ -6,13 +6,14 @@
 schema = "worldlab.defaults.exoplasim/0"
 id = "exoplasim/defaults"
 upstream = "exoplasim-3.4.2"                   # models/pins.sha256
-patches = "models/exoplasim/patches/series"    # all twenty-three applied: Terluna's ten, the lab's patch 11,
+patches = "models/exoplasim/patches/series"    # all twenty-four applied: Terluna's ten, the lab's patch 11,
                                                # patches 12 to 20, written here from Terluna's gust, similarity, rain
                                                # from its drops, two corrections of the twilight, its wind at 10 m and
                                                # its simplified Betts-Miller convection, and the lab's forcing of a
-                                               # column, patch 21, dynamics on the physics' step, patch 22, and
-                                               # damping times at their stated lengths, patch 23; each switch below, at
-                                               # its default when omitted
+                                               # column, patch 21, dynamics on the physics' step, patch 22, damping
+                                               # times at their stated lengths, patch 23, and Terluna's nonlocal
+                                               # boundary layer, patch 24; each switch below, at its default when
+                                               # omitted
 
 resolution = "T21"
 levels = 10                                    # the released model's own ten sigma levels, which PlaSim computes from
@@ -135,12 +136,31 @@ damping_times = "plasim"                       # 23: NDAMPTIME. "plasim" keeps P
                                                # the registry's A15 warns where a time acts over a length more than 10%
                                                # from its statement, and the switch is refused on a series before
                                                # patch 23
+boundary_layer = "plasim"                      # 24: NPBL. "plasim" keeps PlaSim's local vertical diffusion alone, whose
+                                               # mixing lengths and wind floor are Earth's (defect log B32). "nonlocal"
+                                               # runs beneath it Holtslag and Boville's (1993) boundary layer with the
+                                               # explicit entrainment of Hong, Noh and Dudhia (2006), by the settings
+                                               # of [nonlocal_boundary_layer]. PlaSim's stays the default under the
+                                               # opt-in rule for each port (PLAN.md): in the column of PlaSim's physics
+                                               # the scheme met its mark at the Open Moon's sea site by night and
+                                               # mixed the day's lowest levels past CM1's (lab/validation/
+                                               # column_nonlocal.json), and no GCM run has taken it; the registry's
+                                               # exoplasim-nonlocal-layer-constants warns of its constants off Earth's
+                                               # gravity, and the switch is refused on a series before patch 24
 convection = "kuo"                             # 18-20: NPRC. "kuo" keeps PlaSim's own deep convection, Kuo's scheme
                                                # (NPRC 1); "betts_miller" takes Frierson's (2007) simplified
                                                # Betts-Miller scheme in its place (NPRC 2), by the settings of
                                                # [betts_miller]. Kuo's stays the default under the opt-in rule for each
                                                # port (PLAN.md); which scheme the Open Moon's runs take is block 3's
                                                # decision
+
+[nonlocal_boundary_layer]                      # 24: read with switches.boundary_layer = "nonlocal". The scheme whole
+                                               # is the default; each part can be taken off for a test of what it does
+countergradient = true                         # NPBLCG. true carries heat and vapour by the countergradient flux K
+                                               # gamma inside the layer; false leaves the profile's diffusivity alone
+entrainment = true                             # NPBLENT. true carries heat and vapour across the layer's top by the
+                                               # entrainment flux, -0.15 of the surface buoyancy flux in free
+                                               # convection; false leaves the top to the diffusivities
 
 [betts_miller]                                 # 18-20: read with switches.convection = "betts_miller". The defaults
                                                # are the design scheme of Terluna's design runs, the depth test carried

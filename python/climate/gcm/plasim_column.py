@@ -36,7 +36,10 @@ that short. Kuo's scheme reads the forcing's vapour tendency in the form mkdqtgp
 is the GCM's own at that step, from the physics' inputs patch 21 writes to plasim_column, with the dynamics' vapour
 tendency Kuo's scheme read there, so that the column's physics can be set beside the GCM's step for step. Each step
 writes, at the grid points of the row a caller names, the state the physics saw and what the physics made of it, in
-the layout of plasim_column.
+the layout of plasim_column. Where the series holds the nonlocal boundary layer (patch 24) and the column's copy of
+fluxmod_namelist sets NPBL 1 (`prepare`'s `changes`), each step also writes the scheme's record of those grid points,
+its depth and scales, to column_pbl (`read_pbl`); the driver takes the record from a common block the patch fills, so
+that it builds on a series with the patch or without it.
 
 What the column leaves out. Every physics routine runs on the row alone, so the work PlaSim does across processes
 covers the row: the humidity fixer's last, global step, which acts only where a whole latitude lacks the vapour to
@@ -95,6 +98,12 @@ PART_2 = (('dtdt', 0), ('dqdt', 0), ('dudt', 0), ('dvdt', 0), ('dqt', 0), ('gqdt
           ('convective_rain', None), ('large_scale_rain', None), ('snow', None), ('evaporation', None),
           ('sensible_heat', None), ('latent_heat', None), ('surface_solar', None), ('surface_thermal', None),
           ('cloud', 0))
+# The nonlocal boundary layer's record of a grid point at a step (patch 24, pblcol's pinfo): the depth h (m), w*
+# and w_m (m/s), the Prandtl number, the thermals' excess (K), the entrainment velocity (m/s), 1 in unstable air, 1
+# where the vapour kept its profile, the interface of the inversion counted from 1 at the top (0 for none), the
+# surface buoyancy flux (m2/s3), u* (m/s) and the first depth (m)
+PBL_RECORD = ('h', 'wstar', 'wm', 'pr', 'excess', 'entrainment_velocity', 'unstable', 'vapour_kept',
+              'inversion_interface', 'buoyancy', 'ustar', 'h_first')
 
 
 # The build.
@@ -331,6 +340,24 @@ def read_dump(path) -> list[dict]:
     return steps
 
 
+def read_pbl(path) -> list[dict]:
+    """The steps column_pbl holds, each with its step number, its grid points' count, its row and the nonlocal
+    boundary layer's record at each grid point, by name (PBL_RECORD), each (points,)."""
+    raw = records(path)
+    if len(raw) % 2:
+        raise ValueError(f'{path}: the record pairs a header with each step, where it holds {len(raw)} records')
+    steps = []
+    for k in range(0, len(raw), 2):
+        nstep, points, count, row = struct.unpack('<4i', raw[k])
+        values = np.frombuffer(raw[k + 1], '<f8')
+        if count != len(PBL_RECORD) or values.size != points * count:
+            raise ValueError(f'{path}: step {nstep} holds {values.size} values for {points} grid points, where the '
+                             f'record has {len(PBL_RECORD)} numbers')
+        values = values.reshape(count, points)
+        steps.append(dict(nstep=nstep, points=points, row=row, **{name: values[i] for i, name in enumerate(PBL_RECORD)}))
+    return steps
+
+
 def _unpack(values, layout, points, levels) -> dict:
     out, o = {}, 0
     for name, extra in layout:
@@ -421,7 +448,8 @@ def prepare(folder, gcm_folder, restart, *, row: int, steps: int, points=None, s
     `given` (mode 2), a list of states as `start` gives them, one a step, each step's state is the GCM's. `points`
     lists the row's grid points (1 to NLON) written to column_output, all of them by default. `changes` sets entries
     of the GCM's namelists in the column's copies, by file and name, such as a test of the vertical diffusion's
-    mixing length: {'fluxmod_namelist': {'VDIFF_LAMM': 966.4}}. column_namelist hands the column the GCM's step of the
+    mixing length, {'fluxmod_namelist': {'VDIFF_LAMM': 966.4}}, or of the nonlocal boundary layer on a series with
+    patch 24, {'fluxmod_namelist': {'NPBL': 1}}. column_namelist hands the column the GCM's step of the
     dynamics, as its plasim_namelist states it (`dynamics_step`)."""
     folder, gcm_folder = Path(folder), Path(gcm_folder)
     if (windows is None) == (given is None):

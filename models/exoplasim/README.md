@@ -1,13 +1,15 @@
 # ExoPlaSim 3.4.2 for a breathable Moon
 
-Twenty-three patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output, time-stepping and
-damping code inside ExoPlaSim 3.4.2, the settings that carry the Moon's orbit and calendar, the level set generated for a world,
+Twenty-four patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output, time-stepping,
+damping and boundary-layer code inside ExoPlaSim 3.4.2, the settings that carry the Moon's orbit and calendar, the
+level set generated for a world,
 which takes no patch, the design case's namelists and input tables, and a column of PlaSim's own physics that the
 twenty-first patch's forcing drives. The first
 ten patches are Terluna's and the eleventh the world-crafting lab's; the lab wrote the twelfth to the twentieth
-from Terluna's later code, and the twenty-first to the twenty-third are its own. Each patch adds a namelist switch,
+from Terluna's later code, the twenty-first to the twenty-third are its own, and the twenty-fourth is Terluna's
+nonlocal boundary layer with the lab's switches of its parts. Each patch adds a namelist switch,
 patch 14 a third value of PlaSim's own `NEVAPPREC` and patch 18 a second value of its own `NPRC`, whose defaults
-reproduce ExoPlaSim as released, and each of patches 11 to 23 at its default reproduces the build of the patches
+reproduce ExoPlaSim as released, and each of patches 11 to 24 at its default reproduces the build of the patches
 before it. Correctness, limits and room for improvement are in
 [../../notes/exoplasim.md](../../notes/exoplasim.md).
 
@@ -36,9 +38,9 @@ rm -f plasim/run/most_plasim_*.x      # ExoPlaSim recompiles PlaSim at the next 
 Terluna applied patches 01–06 to its shared installation and 07–10 to a separate copy that every run
 imports first since 2026-10-14, so earlier runs kept their source. Applied in order to a pristine
 3.4.2, patches 01–10 give `radmod.f90` sha256 `a49791572fa8f5b2…` and `rainmod.f90` `44c0668de3e8f7db…`,
-the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 23 follow them, and the
+the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 24 follow them, and the
 whole series gives `radmod.f90` `3a90be4f7e3a4132…`, as patch 16 leaves it, `rainmod.f90` `f8462e2938c40275…`, as
-patch 20 leaves it, `fluxmod.f90` `8534f22f7d10a423…`, as patch 17 leaves it, `outmod.f90` `fb3881f805444df4…`, as
+patch 20 leaves it, `fluxmod.f90` `7d0ec24094372bc6…`, as patch 24 leaves it, `outmod.f90` `fb3881f805444df4…`, as
 patch 21 leaves it, and `plasimmod.f90` `6980a0b00037b2f8…` and `plasim.f90` `33d12dc91567acdb…`, as patch 23
 leaves them (`expected-series.sha256`). `models/check_patches.sh` reproduces these digests under the locale the
 lab's builds pin, `LC_ALL=en_US.UTF-8`. The lab compiles each point of the series as
@@ -71,6 +73,7 @@ a build of its own (`lab/worldlab/builds.py`).
 | 21 | `column-forcing` | `NCOLFORCE`, `NCOLDUMP` (plasim) | 0, 0 | `NCOLFORCE` 1: at each output, the dynamics' tendencies of temperature, vapour, the winds and the surface pressure's log over the window since the last output, the storage of the state the physics sees less the physics' tendencies, with that state (codes 241–250); `NCOLDUMP` n: the physics' inputs and outputs at every grid point over a run's first n steps, to `plasim_column` | Diagnostic: the model's state stays as it was; the lab's own, the forcing of a column of PlaSim's physics (`python/climate/gcm/plasim_column.py`) |
 | 22 | `dynamics-step-from-physics` | `NDYNSTEP` (plasim) | 0 (PlaSim's step) | 1: steps the dynamics, and the physics' tendencies they carry, by the physics' step, `delt` = `ww` × `deltsec`, in place of 2π/`ntspd` of the rotation, with which the air advances `sidereal_day/ntspd` seconds in each step of the physics, the ground, the slab sea and the Sun | Repair of a defect (defect log A14); the lab's own |
 | 23 | `damping-times-by-sidereal-day` | `NDAMPTIME` (plasim) | 0 (PlaSim's conversion) | 1: turns each time of the horizontal diffusion, the Rayleigh friction, the Newtonian cooling and the top sponge into its rate of the scaled time with the sidereal day, `sidereal_day`/(2π τ), in place of `day_24hr`/(2π τ), under which a stated time acts over that time times `sidereal_day`/`day_24hr`; prints the days over which each rate acts | Repair of a defect (defect log A15); the lab's own |
+| 24 | `nonlocal-boundary-layer` | `NPBL`; `NPBLCG`, `NPBLENT`; `PBL_A`, `PBL_BETAH`, `PBL_BETAS`, `PBL_RICRS`, `PBL_ENT`, `PBL_ENTU` (fluxmod) | 0; 1, 1; 7.2, 15, 5, 0.3, 0.15, 5 | 1: runs beneath `vdiff`'s local diffusion Holtslag and Boville's nonlocal boundary layer, as CAM3 describes it, with Hong, Noh and Dudhia's explicit entrainment: a depth from the bulk Richardson number, the profile's diffusivity inside it where it exceeds the local one, a countergradient flux (`NPBLCG`) and an entrainment flux at the depth (`NPBLENT`), the two fluxes explicit ahead of the implicit solve; leaves each column's depth and scales in a common block for the column's driver | Capability: a second boundary layer, whose eleven constants are Earth's (defect log B32; registry `exoplasim-nonlocal-layer-constants`); written by the lab from Terluna's code |
 
 ## The surface gust and the similarity over water (patches 12 and 13)
 
@@ -1060,10 +1063,9 @@ recomputed from the column's states. The unchanged column gave the replay's `col
   lowest level's excess, and under the middle and the full stretch at PlaSim's floor the convection scheme, which
   fires in two events of the unchanged column's evening, never fires. The defect log's B32 holds the account, with
   CM1's four sea boxes read by the same rule.
-- **The nonlocal scheme,** still to run: Terluna's Holtslag–Boville profile with YSU's entrainment, `nlpbl` in its
-  fluxmod (`climate/gcm/pbl_fortran.py` on `domain/climate` at `29af5c16`), joins the series first as a patch with
-  its switch off by default and its identity test; the column is then built from that series and the switch set in
-  its fluxmod namelist.
+- **The nonlocal scheme** joined the series the same day as patch 24, its switch off by default, and the column
+  built from that series ran it at the same site under the same forcing: "The nonlocal boundary layer (patch 24)",
+  below, holds the scheme, its tests and the column's result.
 
 ## The dynamics on the physics' step (patch 22)
 
@@ -1345,6 +1347,233 @@ stops on `NSTRATOSPONGE` above 0 (`python/climate/gcm/plasim_column.f90`).
 - the writer's setting a name of two values, `plasim` and `stated`, after `dynamics_step`'s `plasim` and `physics`;
 - a proposed threshold of 10% for the registry's warning, where A14's is 1%: a damping time is a tuning value, PlaSim's
   own presets at T21 and T42 standing up to 7.4 times apart, while a step's length enters every tendency.
+
+## The nonlocal boundary layer (patch 24)
+
+PlaSim mixes its air in the vertical by a local diffusion (`vdiff`): at each interface the diffusivity is
+l² |ΔV/Δz| F(Ri), with Blackadar's mixing length, the Louis–ECHAM stability functions and a least wind-speed
+difference between levels, all three with Earth's values (defect log B32). The column's tests of 30 November 2026
+found that longer lengths and a lower floor leave the Open Moon's sea column short of CM1's night boundary layer:
+where the air is stable the local diffusivity stays small under any length (`lab/validation/column_mixing.json`).
+Patch 24 puts beneath that diffusion a boundary layer whose diffusivity follows from the layer's depth and the
+surface's fluxes: Holtslag and Boville's (1993) nonlocal profile as CAM3's technical description gives it (Collins
+and others 2004, section 4.11), with the explicit entrainment flux of Hong, Noh and Dudhia's (2006) YSU scheme. It is
+the scheme Terluna wrote for PlaSim and tested in single columns on 27 October 2026 (Terluna `domain/climate`
+6d0c7077); the lab's patch carries Terluna's Fortran with two switches of its parts and a record of each column.
+
+**The scheme.**
+
+- **The depth h** comes from the bulk Richardson number between the lowest level and the levels above, in
+  Vogelezang and Holtslag's (1996) form with `PBL_BU` u*² added to the shear. In unstable air the lowest level's
+  virtual potential temperature gains the thermals' excess `PBL_B` (w′θv′)₀/w_m, and h is the height where the number
+  reaches `PBL_RICRU`, 0, the inversion's base, as YSU sets it where the entrainment flux is explicit; in stable and
+  neutral air the critical number is CAM3's 0.3 (`PBL_RICRS`). The depth is linear in the number between levels.
+- **The velocity scales** come from u* and w* = ((g/θv)(w′θv′)₀ h)^⅓: w_m = (u*³ + `PBL_BETAM` ε κ (g/θv)(w′θv′)₀ h)^⅓,
+  0.6 w*³ at the defaults, for momentum, and w_m/Pr for heat and vapour, the Prandtl number matched to surface-layer
+  similarity at ε h (`PBL_EPS`, 0.1); in stable air u*/φ_h(z/L) with Pr 1.
+- **The profile** K = κ w z (1 − z/h)² holds at the interfaces inside h, where the diffusivity is the larger of the
+  profile's and PlaSim's local one. Above h PlaSim's local diffusion runs alone, with the run's own mixing length.
+- **The countergradient flux** K γ, γ = `PBL_A` w* (w′c′)₀/(w_m² h), carries heat and vapour inside h in unstable
+  air (`NPBLCG` 1).
+- **The entrainment flux** at h is −`PBL_ENT` (θv/g)(w*³ + `PBL_ENTU` u*³)/h for θv, −0.15 of the surface's buoyancy
+  flux in free convection (`NPBLENT` 1). Heat and vapour cross the interface between the two levels that bracket h
+  at the velocity that flux sets over the jump of θv, at most (w*³ + 5 u*³)^⅓, each in proportion to its own jump,
+  and the flux falls as (z/h)³ below.
+- **The numerics** follow Holtslag and Boville's appendix B: the countergradient and entrainment fluxes enter as an
+  explicit step on the state before `vdiff`'s implicit solve, each interface's flux leaving the layer above for the
+  layer below, so the column keeps its sums of σ-thickness times temperature and vapour exactly as `vdiff` keeps
+  them, and the solve then diffuses with the raised diffusivities. A vapour profile that the explicit step would
+  leave negative anywhere keeps its own.
+
+**What changes.** With `NPBL` 1 in `fluxmod_nl`, `vdiff` keeps the state it is about to diffuse, calls `pblnl` after
+its local diffusivities and takes its tendencies of temperature and vapour against the kept state. `pblnl` forms each
+column's kinematic surface fluxes from the fluxes `surflx` has just computed, `dshfl` and `devap` over the surface
+air's density p_s/(R T_s) and, for the heat, the moist heat capacity `mkshfl` uses, takes u* from `dust3`, and hands
+the column to `pblcol`, which is the Python copy `python/climate/gcm/pbl_scheme.py` step for step. Every statement
+the patch adds to `vdiff` stands behind the switch; at the default, 0, the model computes PlaSim's numbers.
+`fluxini` stops the run on any value of `NPBL`, `NPBLCG` or `NPBLENT` other than 0 and 1. `pblnl` leaves each
+column's record of the step, twelve numbers (h, w*, w_m, Pr, the excess, the entrainment velocity, whether the air
+was unstable, whether the vapour kept its profile, the inversion's interface, the surface buoyancy flux, u* and the
+first depth), in a common block, `labpbl`, with a mark that the scheme ran. PlaSim reads none of it; the column's
+driver writes it to `column_pbl` at each step (`plasim_column.read_pbl`), and takes it through the common block so
+that the driver compiles and links on a series with the patch or without it.
+
+The lab's writer sets the entries through `switches.boundary_layer` (`lab/configs/exoplasim/defaults.toml`):
+`plasim`, the default under the opt-in rule for each port (`PLAN.md`), and `nonlocal`, with the two parts in
+`[nonlocal_boundary_layer]` (`countergradient`, `entrainment`, both true). It writes `NPBL` where the run's series
+holds the patch, the two parts with the scheme, and refuses `nonlocal` on a series without the patch. The eleven
+constants keep `fluxmod`'s defaults; a study that changes one states it in `fluxmod_nl` itself.
+
+**Gravity and the constants.** Gravity enters the scheme in four places, each by its physics: the heights of the
+levels, R T_v/g in each layer; the surface buoyancy flux (g/θv)(w′θv′)₀; the bulk Richardson number; and the
+entrainment flux's θv/g, which the g of w*³ cancels, so that the flux is a share of the surface's own. On one column
+given in σ, h and every height go as 1/g, w*, w_m, Pr, the excess and the entrainment's flux of θv keep their
+values, and the profile's diffusivity goes as 1/g (`python/climate/tests/test_pbl_scheme.py`). Every constant is a
+pure number:
+
+| Constant | `fluxmod_nl` | Value | Source |
+|---|---|---|---|
+| Thermals' excess b | `PBL_B` (patch 12) | 8.5 | Holtslag and Boville (1993), eq. 3.12 and A14, after Troen and Mahrt (1986) |
+| Countergradient a | `PBL_A` | 7.2 | Holtslag and Boville (1993), eq. 3.10 and A14 |
+| Surface layer's share of h, ε | `PBL_EPS` (patch 12) | 0.1 | Holtslag and Boville (1993), A13 |
+| Unstable gradient constants | `PBL_BETAM` (patch 12), `PBL_BETAH` | 15, 15 | Dyer (1974), through Holtslag and Boville (1993), A6 and A8 |
+| Stable gradient constant | `PBL_BETAS` | 5 | Holtslag and Boville (1993), A3 and A5 |
+| Critical bulk number, stable; unstable | `PBL_RICRS`; `PBL_RICRU` (patch 12) | 0.3; 0 | CAM3 (Collins and others 2004, eq. 4.471); Hong, Noh and Dudhia (2006), A12 |
+| u*² factor in the bulk number | `PBL_BU` (patch 12) | 100 | Vogelezang and Holtslag (1996), through CAM3 |
+| Entrainment ratio; its u*³ factor | `PBL_ENT`; `PBL_ENTU` | 0.15; 5 | Hong, Noh and Dudhia (2006), A8 and A9, after Noh and others (2003) |
+
+The equation numbers are those Terluna's module cites for each value; the lab checked the values against
+Terluna's code, bit for bit, and has yet to read each against its paper.
+
+Each was fitted to Earth's boundary layers, by observation or by large-eddy simulation, and none has a test at
+another gravity; the registry's entry `exoplasim-nonlocal-layer-constants` warns where a run takes the scheme more
+than 10% from Earth's gravity, a proposed threshold. The five constants of patch 12 also set the gust's depth where a
+run takes Beljaars's gust, so a study that changes one changes both. One number in the code has a dimension and is
+a guard, the least squared wind difference in the bulk number, 10⁻³⁶ m²/s², and von Kármán's constant is PlaSim's
+0.4. The dimensional floors and caps that CAM's and WRF's implementations add to these schemes, on the
+depth, the diffusivity, u* and the countergradient terms, are left out; Terluna's record lists them
+(Terluna `climate/gcm/README.md`, "A nonlocal boundary layer for the Moon"), and the one cap kept is YSU's on the
+entrainment velocity.
+
+**Choices in the scheme's place in PlaSim.**
+
+- The diffusivity inside h is the larger of the profile's and the local one, so the scheme can only add mixing to
+  PlaSim's, and above h the local diffusion stands unchanged, with Earth's lengths and floor (B32) or a study's.
+- The scheme takes the outer layer's velocity scales at every interface inside h, an interpretation of Terluna's:
+  PlaSim's lowest interface stands 0.6 km up on the Open Moon's fifteen levels, at or above the surface layer's top
+  (0.1 h) for any h below 6 km, where CAM3's surface-layer forms would be read far outside the range of their fit.
+- Momentum takes the profile's diffusivity and no countergradient or entrainment flux, as in Holtslag and Boville.
+- The surface fluxes are the step's own, which `surflx` computes just before `vdiff`; the gust of patch 12, which
+  runs inside `surflx`, takes the fluxes of the step before.
+- PlaSim's dry adjustment (`mkdca`) stays as it is.
+- The two switches of the parts are the lab's. `NPBLCG` 0 takes the flux K γ off and leaves the Prandtl number,
+  which holds the same constant, as the profile's own; `NPBLENT` 0 takes the flux at h off and leaves the depth's
+  rule, with its critical number of 0 in unstable air.
+
+**Verification.** Every whole-model run took T21 and two processes, on the laptop under gfortran 13.3.0. None of
+these validates a climate.
+
+- **The patch applies.** `models/check_patches.sh` applies the series of twenty-four to the pinned archive and finds
+  the sources of `expected-series.sha256` under `LC_ALL=en_US.UTF-8`; `fluxmod.f90` becomes `7d0ec24094372bc6…`.
+- **The source.** The patch changes `fluxmod.f90` alone and removes one line, the last of `fluxmod_nl`'s list, which
+  it continues; it declares, reads and broadcasts each of its nine names once, with the defaults of the Python copy;
+  and the statements it adds to `vdiff` are the kept state's declaration, the call behind `npbl == 1` and the two
+  tendencies behind it (`python/climate/tests/test_pbl_fortran.py`).
+- **The Fortran against the Python copy.** PlaSim's `vdiff` with the patch, compiled with ExoPlaSim's flags against
+  a stub of PlaSim's module, gives the copy's tendencies of temperature, vapour and both winds to 10⁻¹⁰ of each
+  tendency's scale on 24 columns, lunar on fifteen levels and on forty equal ones and Earth-like on PlaSim's ten,
+  unstable, calm, windy, stable, neutral and nearly dry, at PlaSim's mixing length and at gravity's, with the scheme
+  off, whole, without each part and without both; and the record it leaves in `labpbl` is the copy's to 10⁻¹⁰. The
+  columns reach unstable air with and without u*, stable air, an entrainment flux and a kept vapour profile.
+- **Conservation.** With the scheme whole and without each part, the Fortran keeps each column's sums of σ-thickness
+  times vapour, temperature and each wind to 10⁻¹² of their content, and the copy keeps them on the scheme's four
+  settings under upward, downward and no surface flux, its dissipation heating equal to the kinetic energy lost.
+- **Limits of the forms.** In free convection w_m = 0.6^⅓ w* and Pr = a κ ε/0.6^⅓; with u* the scales follow
+  (u*³ + 0.6 w*³)^⅓; in neutral air the profile is κ u* z (1 − z/h)² with heat's diffusivity equal to momentum's and
+  h at the stable critical number; in stable air the scheme has no excess and no explicit flux; above h the
+  diffusivities are `vdiff`'s own, bit for bit, and inside it at least those; and the entrainment's flux of θv at h
+  is −0.15 of the surface's with the u*³ term (`python/climate/tests/test_pbl_scheme.py`).
+- **The copy against Terluna's.** On Terluna's own 24 test columns at both mixing lengths, the copy returned every
+  number of Terluna's module at 0800daaf bit for bit on 30 November 2026, 25,994 numbers with the local diffusion
+  and the scheme; nine numbers of a written-out column are pinned in the suite at the Moon's gravity and Earth's.
+- **Identity at the default, in single columns.** With `NPBL` 0 the patched `vdiff` prints every digit the `vdiff`
+  of the series before it prints, on the 24 columns at both lengths and with the parts' switches either way.
+- **Identity at the default, in the model.** On Earth's control over 96 steps, the folder written for the series of
+  23 gives the same output and restart under the builds of 23 and 24 patches, and so does the folder that states
+  `NPBL` 0; with the scheme the run ends in another state, and without its entrainment in a third
+  (`lab/tests/test_boundary_layer.py`).
+- **The column beside the GCM.** With the scheme on in Earth's control, the column of PlaSim's physics, compiled
+  from the same series and given each step's state, gives every field of the GCM's physics bit for bit over three
+  steps at rows from pole to pole, and writes the scheme's record of each step and grid point, with an unstable and
+  a stable surface among them; with the scheme off in the column's namelist alone its physics leaves the GCM's and
+  it writes no record (the same file).
+- **The Open Moon.** Over its own surface at the Moon's gravity, the design settings ran 96 steps from a cold start
+  with the scheme to their end, the floating-point traps armed, and ended in another state than the run without it
+  (the same file).
+- **The column's default.** Built from the series of 24 with the driver's new record, the unchanged column returned
+  the stored replay's `column_output` of 29 November to the byte (sha256 `821fc699…`).
+
+**The column's tests, 30 November 2026.** Under rules fixed beforehand (`lab/validation/column_nonlocal.json`, which
+holds them whole; research drive, `agents/nonlocal_scheme/`), the column ran the warm lunar day of its forcing run at
+the turned sea site with the scheme whole, without its entrainment, without its countergradient flux, as its profile
+alone, and whole with gravity's lengths in the local diffusion, beside the unchanged column. The mark for proposing
+a GCM run was set on the two measures on which every one of Terluna's CM1 sea boxes parts from the GCM in one
+direction: a variant closes from one half to one and a half of the gap to Terluna's turned sea box after midnight in
+the vapour's fall from 0.3 to 6.3 km and in the excess of the lowest level's θe over the boundary layer's.
+
+| After midnight at the sea site | Vapour's fall, g/kg | Excess, K | Share of the gap closed: fall, excess | Mixed depth, km | Night's rain, mm/day |
+|---|---|---|---|---|---|
+| The column, unchanged | 5.25 | 5.25 | | 4.64 | 0.35 |
+| The scheme whole | 3.88 | 3.02 | 0.85, 0.90 | 4.58 | 0.07 |
+| Without the entrainment | 4.11 | 2.83 | 0.71, 0.98 | 4.56 | 0.07 |
+| Without the countergradient flux | 3.80 | 3.11 | 0.90, 0.86 | 4.66 | 0.07 |
+| The profile alone | 4.30 | 3.17 | 0.59, 0.84 | 4.64 | 0.07 |
+| Whole, with gravity's lengths | 4.25 | 2.92 | 0.62, 0.94 | 4.54 | 0.07 |
+| CM1, the turned box (the reference) | 3.64 | 2.77 | | 3.24 | 0.17 |
+| CM1, the design years' box | 3.21 | 2.96 | | 5.02 | 0.22 |
+| CM1, the DGW box | 0.23 | −0.73 | | 3.53 | 1.31 |
+| CM1, the October box | 0.37 | 0.58 | | 6.48 | 1.56 |
+
+- **The mark is met by night.** Every variant closes more than half of both gaps after midnight, the scheme whole
+  85% of the fall's and 90% of the excess's. With the scheme the vapour of the lowest four levels, 0.3 to 4.2 km,
+  stands at 13.80, 14.07, 13.88 and 13.48 g/kg, beside the turned box's 14.00, 13.82, 13.95 and 13.31 and the
+  unchanged column's 14.51, 14.78, 14.38 and 12.82. The profile alone carries most of it; the entrainment adds 0.14
+  of the fall's gap and the countergradient flux takes 0.05 from it. Against the design years' box the whole scheme
+  closes 67% and 98%, and against the DGW and October boxes, whose vapour stays nearly uniform past 6 km, 27–28% of
+  the fall and 37–48% of the excess. In the evening the shares against the turned box are 33% and 37%.
+- **By day the scheme mixes the lowest levels past CM1's.** In the morning the vapour at 0.3 km falls from the
+  unchanged column's 14.20 g/kg to 11.39, where the turned box holds 14.15, the excess from 7.43 K to −0.06 K
+  against the box's 5.38, and the fall to 6.3 km from 5.73 to 2.11 g/kg against 4.30, shares of 3.7 and 2.5 of
+  gaps the mark would have closed at 1; in the afternoon the excess goes from 4.51 to 0.75 K against 4.05 and the
+  fall from 3.22 to 1.75 g/kg against 2.93. The scheme's own depth stands at a median 2.8 km in the morning and
+  2.6 km in the afternoon, above CM1's 1.9 and 1.7 km, and on fifteen levels the interface at 1.8 km lies inside it
+  at 89% and 64% of the outputs, so the levels at 1.2 and 2.5 km, the second of whose layers reaches 3.3 km, mix
+  with the lowest: the column holds 11.5 g/kg at all three in the morning, where CM1's vapour falls from 14.4 to
+  12.9 and 11.8. Against the unchanged column the scheme whole leaves seven of the fourteen day quantities of the
+  replay's check outside their tolerances, and each variant six to eight.
+- **The rain.** The convection scheme, which fires in two events of the unchanged column's evening (0.48 mm/day
+  over the quarter), fires in none under any variant, as under the stretched lengths of the B32 tests, and the
+  night's rain falls from 0.35 to 0.07 mm/day, past the turned box's 0.17; the day's stays at 0.63–0.71 mm/day.
+- **The scheme's record.** The sea's surface is unstable at every step of the lunar day. The depth's median is
+  4.9 km in the evening and 4.4 km after midnight, with w* 0.5–0.6 m/s and an entrainment velocity of 0.6–3 mm/s.
+  After midnight the profile's diffusivity for heat and vapour stands at a median 133, 180 and 62 m²/s at 0.6, 1.8
+  and 3.3 km, where the column's local diffusion gives 175, 13 and 0.9 and CM1's effective diffusivity for vapour
+  is 61 m²/s at 0.6 km and 4.2 at 3.3 km; at 5.2 km and above the interfaces lie outside h and the local 0.02 m²/s
+  stands beside CM1's 2.0. The explicit step stays resolved: the entrainment velocity times the implicit step
+  reaches at most 1.7% of the thinner bracketing layer at the 90th percentile of any quarter, and no step left the
+  vapour its own profile.
+- **A cloud-top term.** After midnight the scheme's depth reaches the top of the layer whose vapour the turned box
+  keeps uniform, and the fall closes, so against that box these two measures call for no term driven from the
+  cloud's top. The boxes whose night layers stand uniform past 6 km lie above the scheme's depth, the place where
+  such a term would act, which agrees with Terluna's October test of the scheme against the October box.
+- **The land site.** The unchanged column at the ground of Terluna's turned land box (7.85 S, 6.28 W; row 18,
+  point 64) leaves the GCM in the afternoon beyond the replay's tolerances, its lowest level 2.3 g/kg moister and
+  its boundary layer's θe 7.3 K higher, so by the rules the land case is unusable and no variant was read there.
+
+**Limits.**
+
+- A column under one-way forcing keeps the GCM's dynamics whatever its mixing does, and the forcing was computed
+  with PlaSim's local diffusion; these are one lunar day's effects at one sea site, and a change of physics acts
+  about 9% more strongly in this column than in the GCM (the column's limits, above). A coupled run alone can say
+  what the climate does with the scheme, by night and by day.
+- The day's result carries the grid: one interface, at 1.8 km, decides whether the layer to 3.3 km joins the mixed
+  layer. A level set with more layers below 3 km, or a depth rule that tops the layer lower by day, would change it;
+  neither is tested.
+- The reference is one CM1 box of one realization, forced by Terluna's turned climate one refit before the forcing
+  run's, and CM1's boxes differ among themselves in every measure but the direction of these two.
+- The scheme is driven from the surface. Over land, in stable air and over ice its record is tested on synthetic
+  columns and on Earth's control alone; the column's site was unstable throughout.
+- The explicit step is bounded by the entrainment flux for heat and by YSU's cap on the velocity for vapour; where
+  the jump of θv is small and the vapour's is large, the velocity at its cap could carry more vapour in a step than
+  a layer holds, which the rule of the kept profile then stops. The column's steps stayed far from it.
+- Untested: any GCM run past 96 steps; T42 and other level sets in the model; the scheme with the simplified
+  Betts–Miller convection, with the similarity over water or with patch 22's step; a restart across a change of the
+  switch; and gfortran 15.2.0, under which the suite's tests of the patch are still to run.
+
+**Open with the author.** The night's mark is met and the day's lowest levels overshoot CM1's, so the proposal the
+rules allow, a GCM run with the scheme, stands beside a cost that the rules report and leave unweighed. Such a run
+takes the series of 24 with `switches.boundary_layer = "nonlocal"` from the forcing run's restart, about 30 minutes
+for ten model years on four processes of the compute machine, beside a baseline on the same build and count.
 
 ## Level sets (no source change)
 

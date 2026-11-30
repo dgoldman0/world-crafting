@@ -1,7 +1,8 @@
 """The column of PlaSim's physics (climate/gcm/plasim_column.py) and patch 21 of models/exoplasim/patches, without a
 GCM run: the routines the column takes over are PlaSim's, each defined once where the column weakens it; its
 message-passing layer defines every routine of PlaSim's single-process stub; patch 21 declares, reads and broadcasts
-its two names once, at defaults that write nothing; the files the column reads and writes keep their layout; the
+its two names once, at defaults that write nothing; the files the column reads and writes keep their layout, the
+nonlocal boundary layer's record among them; the
 low air's and boundary layer's measures, the joined windows and the replay's verdict follow their definitions; and a
 site takes the GCM's nearest grid point of its kind. The checks against a GCM's runs are in
 lab/tests/test_plasim_column.py.
@@ -174,11 +175,39 @@ def test_a_column_folder_holds_the_gcms_inputs_its_restart_and_its_own_files(tmp
                    changes={'sun.dat': {'X': 1}})
 
 
+def test_the_nonlocal_layers_record_unpacks_by_step_and_name_and_the_driver_takes_it_from_the_common_block(tmp_path):
+    """column_pbl as the driver writes it: a header of the step, the grid points, the record's length and the row, then
+    the twelve numbers of each grid point, grid point by grid point within each number. The driver declares the common
+    block that patch 24's pblnl fills, clears its mark before fluxstep and writes the record where the mark is set, so
+    it reads no name of the patch's module and builds on a series without it."""
+    points = 3
+    rng = np.random.default_rng(2)
+    steps = [rng.normal(size=(len(pc.PBL_RECORD), points)) for _ in range(2)]
+    data = b''.join(pc.record(np.array([40 + k, points, len(pc.PBL_RECORD), 9], '<i4')) + pc.record(values.T)
+                    for k, values in enumerate(steps))
+    (tmp_path / 'column_pbl').write_bytes(data)
+    found = pc.read_pbl(tmp_path / 'column_pbl')
+    assert [(f['nstep'], f['points'], f['row']) for f in found] == [(40, 3, 9), (41, 3, 9)]
+    for f, values in zip(found, steps):
+        for i, name in enumerate(pc.PBL_RECORD):
+            assert np.array_equal(f[name], values[i]), name
+    assert len(pc.PBL_RECORD) == 12 and pc.PBL_RECORD[0] == 'h' and pc.PBL_RECORD[8] == 'inversion_interface'
+    (tmp_path / 'short').write_bytes(pc.record(np.array([40, points, 11, 9], '<i4')) + pc.record(steps[0][:11].T))
+    with pytest.raises(ValueError, match='12 numbers'):
+        pc.read_pbl(tmp_path / 'short')
+    driver = (pc.HERE / pc.DRIVER).read_text()
+    assert driver.count('common /labpbl/ zpblran,zpblinfo') == 1 and 'NPBLREC = 12' in driver
+    assert driver.index('zpblran = 0.') < driver.index('       call fluxstep') < driver.index('if (zpblran > 0.) call colpbl')
+    assert not re.search(r'\b(npbl|npblcg|npblent|pbl_[a-z]+)\b', re.sub(r'!.*', '', driver))
+
+
 def test_a_namelists_entries_are_set_in_their_line_or_join_before_its_close():
     text = ' &fluxmod_nl\n NGUST = 1\n NSIMW = 1\n /END\n'
     assert pc.namelist_with(text, {'NGUST': 0, 'VDIFF_LAMM': 966.4}) == \
         ' &fluxmod_nl\n NGUST = 0\n NSIMW = 1\n VDIFF_LAMM = 966.4\n /END\n'
     assert pc.namelist_with(' &x_nl\n zumin = 1.\n /\n', {'ZUMIN': 0.1}) == ' &x_nl\n ZUMIN = 0.1\n /\n'
+    assert pc.namelist_with(text, {'NPBL': 1, 'NPBLENT': 0}) == \
+        ' &fluxmod_nl\n NGUST = 1\n NSIMW = 1\n NPBL = 1\n NPBLENT = 0\n /END\n'
     with pytest.raises(ValueError):
         pc.namelist_with('NGUST = 1\n', {'NGUST': 0})
 

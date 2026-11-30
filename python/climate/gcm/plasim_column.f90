@@ -21,6 +21,11 @@
 !     and what the physics made of it to column_output in the layout of the GCM's plasim_column (patch 21 of the
 !     lab's series), at the grid points of the row the column was asked for.
 !
+!     Where the series holds the nonlocal boundary layer (patch 24) and the run sets NPBL 1, each step also writes
+!     the scheme's record of every output grid point, its depth and scales (pblcol's pinfo), to column_pbl. The
+!     record reaches the driver through the common block labpbl, which pblnl fills and marks, so that the driver
+!     compiles and links on a series with the patch or without it.
+!
 !     The lab's own file, distributed, as ExoPlaSim is, under the GNU GPL version 3.
 
       module colforce
@@ -29,7 +34,8 @@
       integer :: ncols = 0                   ! the grid points of the row written to column_output
       integer, allocatable :: icol(:)        ! their places in the row
       real :: cdqt(NHOR,NLEV) = 0.           ! the dynamics' vapour tendency mkdqtgp hands Kuo's scheme (kg/kg/s)
-      integer, parameter :: NIN = 46, NOUT = 47
+      integer, parameter :: NIN = 46, NOUT = 47, NPBLOUT = 48
+      integer, parameter :: NPBLREC = 12     ! the numbers of the nonlocal boundary layer's record (patch 24)
       end module colforce
 
 !     ================
@@ -54,6 +60,10 @@
       real :: zpin(NHOR)           ! the surface pressure as given (Pa)
       real :: zps                  ! the GCM's psurf
       real, allocatable :: zall(:) ! a part's values at the output's grid points
+      real :: zpblran              ! 1 where the nonlocal boundary layer ran in the step's vdiff (patch 24, pblnl)
+      real :: zpblinfo(NHOR,NPBLREC) ! and its record of each grid point
+      common /labpbl/ zpblran,zpblinfo
+      logical :: lpblopen = .false.
       integer :: iwin, ileft, jstep, ioff
 
       if (nrestart /= 1) call mpabort('column: the column starts from a GCM restart, plasim_restart')
@@ -152,7 +162,9 @@
 !      The physics, in gridpointd's order
 
        call miscstep
+       zpblran = 0.
        call fluxstep
+       if (zpblran > 0.) call colpbl
        if (nrad > 0) call radstep
        call rainstep
        call surfstep
@@ -200,6 +212,7 @@
 
       close(NIN)
       close(NOUT)
+      if (lpblopen) close(NPBLOUT)
       if (mypid == NROOT) write(nud,*) 'column: ',nsteps,' steps of row ',nrow
       stop
 
@@ -251,6 +264,20 @@
       write(NOUT) zall
       deallocate(zall)
       end subroutine colwrite
+
+!     The nonlocal boundary layer's record of the step at the output's grid points: a header of the step, the grid
+!     points, the record's length and the row, then the record, grid point by grid point within each number
+
+      subroutine colpbl
+      integer :: ihead(4)
+      if (.not. lpblopen) then
+       open(NPBLOUT,file='column_pbl',form='unformatted')
+       lpblopen = .true.
+      endif
+      ihead(:) = (/ nstep, ncols, NPBLREC, nrow /)
+      write(NPBLOUT) ihead
+      write(NPBLOUT) zpblinfo(icol(:),:)
+      end subroutine colpbl
 
       subroutine colput(pf,klev)
       integer :: klev

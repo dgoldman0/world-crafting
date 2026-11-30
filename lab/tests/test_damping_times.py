@@ -72,13 +72,14 @@ def _sha256(path) -> str:
 @needs_build
 def test_patch_23_at_its_default_runs_byte_for_byte_and_on_changes_the_run(tmp_path):
     """Earth's control over two days on two processes. The folder the adapter writes for the build of patches 01-22,
-    whose plasim_namelist names no NDAMPTIME, gives the same output and restart under the build of the whole series,
-    and so does the folder that states NDAMPTIME 0. With NDAMPTIME 1 the run ends in another state."""
-    patches = list(ex.series(DEFAULTS))
-    assert patches[-1] == ex.PATCH_23 and len(patches) == 23
-    twenty_two = {**_run(), 'patches': patches[:22]}
-    executables = {22: _executable(twenty_two), 23: _executable(_run())}
-    written = {'twenty_two': twenty_two, 'quiet': _run(), 'stated': _run(damping_times='stated')}
+    whose plasim_namelist names no NDAMPTIME, gives the same output and restart under the build of the series through
+    patch 23, and so does the folder that states NDAMPTIME 0. With NDAMPTIME 1 the run ends in another state."""
+    patches = list(ex.series(DEFAULTS))[:23]
+    assert patches[-1] == ex.PATCH_23
+    upto = lambda count, **switches: {**_run(**switches), 'patches': patches[:count]}
+    twenty_two = upto(22)
+    executables = {22: _executable(twenty_two), 23: _executable(upto(23))}
+    written = {'twenty_two': twenty_two, 'quiet': upto(23), 'stated': upto(23, damping_times='stated')}
     for name, run in written.items():
         record = ex.write_run(tmp_path / name, EARTH, CONTROL, run, calibrations=ex.Calibrations.identity(), store=STORE)
         assert record['switches']['damping_times'] == ('stated' if name == 'stated' else 'plasim')

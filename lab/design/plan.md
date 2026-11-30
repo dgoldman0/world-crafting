@@ -162,8 +162,14 @@ each with an identity default equal to the released model:
   ratio or its square root, or the floor at 0.1 m/s, no variant closes half of the gap to Terluna's turned sea box
   in the night's mixed depth or in the vapour's fall, the mark set beforehand for proposing a GCM run, and CM1's
   own four sea boxes stand on both sides of the GCM in that depth (`lab/validation/column_mixing.json`; defect log
-  B32). The nonlocal scheme waits for its patch, and a GCM run with the lengths changed waits for the author's
-  decision (`models/exoplasim/README.md`, "The forcing of a column and the column of PlaSim's physics";
+  B32); the GCM run with the lengths changed was set aside. The nonlocal boundary layer joined the series the same
+  day as patch 24, off by default (`boundary_layer`, registry `exoplasim-nonlocal-layer-constants`), and in the
+  column it met a mark set on the two measures every CM1 box shares, closing 85% of the night's gap in the
+  vapour's fall and 90% in the lowest level's excess against the turned box, while by day it mixed the lowest
+  levels past that box's and left seven of the replay's fourteen day quantities outside their tolerances
+  (`lab/validation/column_nonlocal.json`). A GCM run with the scheme, about 30 minutes for ten model years on the
+  compute machine beside a baseline, waits for the author's decision (`models/exoplasim/README.md`, "The forcing
+  of a column and the column of PlaSim's physics" and "The nonlocal boundary layer (patch 24)";
   `lab/validation/column_replay.json`).
 
 The disagreement Terluna finds is largest over its open sea, which covers the whole of each stage 12 anchor, so the

@@ -123,6 +123,14 @@ PATCH_22 = '22-dynamics-step-from-physics.patch'
 # over its stated length.
 DAMPING_TIMES = {'plasim': 0, 'stated': 1}
 PATCH_23 = '23-damping-times-by-sidereal-day.patch'
+# The boundary layer (patch 24, NPBL; defect log B32): PlaSim's local vertical diffusion alone; or the nonlocal
+# boundary layer beneath it, Holtslag and Boville's (1993) profile with the explicit entrainment of Hong, Noh and
+# Dudhia (2006), whose two explicit fluxes [nonlocal_boundary_layer] can take off one at a time (NPBLCG, NPBLENT).
+# Its eleven constants, pure numbers fitted on Earth, keep fluxmod's defaults (registry,
+# exoplasim-nonlocal-layer-constants).
+BOUNDARY_LAYER = {'plasim': 0, 'nonlocal': 1}
+PATCH_24 = '24-nonlocal-boundary-layer.patch'
+NONLOCAL_LAYER = {'countergradient': 'NPBLCG', 'entrainment': 'NPBLENT'}
 # PlaSim presets parts of rainmod for pairs of truncation and level count (rainmod.f90, rainini): at T42 its ten levels
 # evaporate falling rain with a gamma of 0.007, where every other count keeps 0.01, and at T21 five levels switch its
 # shallow convection off. A generated set that would run on another such preset than the released ten at its
@@ -179,7 +187,7 @@ ADDITIONS = {
     'rainmod_namelist': ('CWGREF', 'CWSCALE', 'CONVDAY', 'RCRIT', 'NEVAPPREC', 'NRDROP_JOIN', 'RDROP_WARM',
                          'RDROP_MELT', 'RDROP_KSC', 'RDROP_RHOEXP', 'RDROP_STEP', 'NPRC', 'TAU_BM', 'RH_BM', 'EPS_BM',
                          'CIN_BM', 'DSIGDEEP_BM', 'NSUB_BM', 'NSHCAP_BM'),
-    'fluxmod_namelist': ('NGUST', 'NSIMW', 'NWIND10'),
+    'fluxmod_namelist': ('NGUST', 'NSIMW', 'NWIND10', 'NPBL', 'NPBLCG', 'NPBLENT'),
 }
 
 
@@ -465,8 +473,9 @@ def resolve(run: dict, calibrations: Calibrations, world: dict | None = None) ->
     patch 17 writes none. The simplified Betts-Miller scheme is refused on a series without patch 18, and its own
     settings on a series without the patch that reads them (`betts_miller`). The forcing of a column and the steps whose
     physics a run writes out, both off by default, are refused on a series without patch 21, the dynamics on the
-    physics' step, off by default, on a series without patch 22, and the damping times at their stated lengths, off by
-    default, on a series without patch 23."""
+    physics' step, off by default, on a series without patch 22, the damping times at their stated lengths, off by
+    default, on a series without patch 23, and the nonlocal boundary layer, off by default, on a series without
+    patch 24."""
     switches = dict(run['switches'])
     if world is not None and locked(world):
         switches['sun_clock'] = 'plasim'
@@ -522,7 +531,21 @@ def resolve(run: dict, calibrations: Calibrations, world: dict | None = None) ->
                         f'{switches.get("damping_times")!r}')
     if switches['damping_times'] == 'stated' and PATCH_23 not in series(run):
         raise SpecError(f"switches.damping_times 'stated' takes {PATCH_23}, which the run's series lacks")
+    if switches.get('boundary_layer') not in BOUNDARY_LAYER:
+        raise SpecError(f'switches.boundary_layer is one of {tuple(BOUNDARY_LAYER)}, where the run states '
+                        f'{switches.get("boundary_layer")!r}')
+    if switches['boundary_layer'] == 'nonlocal' and PATCH_24 not in series(run):
+        raise SpecError(f"switches.boundary_layer 'nonlocal' takes {PATCH_24}, which the run's series lacks")
     return switches
+
+
+def nonlocal_layer(run: dict) -> dict:
+    """The nonlocal boundary layer's settings as the run states them in [nonlocal_boundary_layer], checked: whether
+    its countergradient transport and its entrainment flux act (NONLOCAL_LAYER)."""
+    given = run.get('nonlocal_boundary_layer')
+    if not isinstance(given, dict) or set(given) != set(NONLOCAL_LAYER):
+        raise SpecError(f'[nonlocal_boundary_layer] states {sorted(NONLOCAL_LAYER)}, where the run gives {given!r}')
+    return {name: bool(_switch(given[name], f'nonlocal_boundary_layer.{name}')) for name in NONLOCAL_LAYER}
 
 
 def betts_miller(run: dict, world: dict, scenario: dict) -> dict:
@@ -703,6 +726,13 @@ def namelists(world: dict, scenario: dict, run: dict, *, top: TopOfAir,
         fluxmod['NSIMW'] = int(switches['surface_gust'] == 'beljaars_similarity')
     if PATCH_17 in patches:
         fluxmod['NWIND10'] = int(switches['wind_10m'])
+    # The boundary layer, where the run's series holds patch 24: the switch, and with the nonlocal scheme its two
+    # parts.
+    if PATCH_24 in patches:
+        fluxmod['NPBL'] = BOUNDARY_LAYER[switches['boundary_layer']]
+        if switches['boundary_layer'] == 'nonlocal':
+            parts = nonlocal_layer(run)
+            fluxmod.update({entry: int(parts[name]) for name, entry in NONLOCAL_LAYER.items()})
 
     albedo = scenario['land']['albedo']
     if albedo != 'model-default':
@@ -1058,7 +1088,8 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
     they reach `folder` together.
     Returns the run's record: each file's sha256, the switches as resolved, the sunlight at the top with its scale
     and basis, the level set with its half levels (`derive.levels`), the surface's kind and land shares, and with the
-    simplified Betts-Miller scheme its settings (`betts_miller`)."""
+    simplified Betts-Miller scheme its settings (`betts_miller`), and with the nonlocal boundary layer its two parts
+    (`nonlocal_layer`)."""
     folder = Path(folder)
     if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
         raise SpecError(f'{folder}: a run is written into a new or empty folder')
@@ -1099,6 +1130,8 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
                   sunlight=dict(top_w_m2=top.w_m2, scale=top.scale, basis=top.basis), levels=level_set)
     if record['switches']['convection'] == 'betts_miller':
         record['betts_miller'] = betts_miller(run, world, scenario)
+    if record['switches']['boundary_layer'] == 'nonlocal':
+        record['nonlocal_boundary_layer'] = nonlocal_layer(run)
     data = {}
     if geometry == 'model-default':
         data = model_surfaces(run['resolution'], albedo_map=scenario['land']['albedo'] == 'model-default',
