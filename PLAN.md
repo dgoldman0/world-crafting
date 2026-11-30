@@ -521,7 +521,12 @@ the root README's "Where current understanding differs from the paper" then list
   glibc's vector math functions under gfortran 13.3.0 and 15.2.0 alike, and their byte-for-byte comparisons pass
   under both. Under 15.2.0 two stand-alone harness tests differed for reasons outside their patches, the
   vectoriser's choice of `exp` and the sign of a zero from `MIN`, and both now state what they hold. CM1's
-  whole-model identity checks, run once on the laptop outside the suite, have yet to be repeated under 15.2.0.
+  whole-model identity checks, first run on the laptop outside the suite, were repeated under 15.2.0 on the compute
+  machine the same day, on a chain of 28 scratch builds from 2 lab patches to 13 under both flag sets (`lab`
+  4bb4541, `lab/validation/cm1_threads.json`): the released supercell agrees byte for byte, the world case in every
+  field but the two that CM1 leaves unset over land, the lunar box from 8 patches to 13, and the 45° N ring between
+  the Moon compiled in and the Moon in the namelist. The entry, stop and restart checks of each patch stand as the
+  laptop ran them.
 - The rights review of RCEMIP's output, before block 4's step 5 brings the data in.
 - The numbers for the orientation check's warning and refusal, and the reproduction's tolerance, proposed above and
   set at their stages.
@@ -555,11 +560,19 @@ the root README's "Where current understanding differs from the paper" then list
   nine Earth days and then differs by 4–6 K at single points, while the lunar day's global means stay within 0.02 K
   and 1.6% of rain. The runs of one comparison therefore share one process count, as they share one machine, and
   the lab's rules for a comparison and its GCM runner, once built, are to state the count.
-- CM1's threaded runs part from one another in the lab's build too (defect log A6, which Terluna met on the
-  laptop): on the compute machine the sea box's first model day gave the same bytes on 4 threads, on 8 and on 16
-  bound to cores, while two runs on 16 unbound threads parted within six model hours and one of two 8-thread runs
-  differed in the top two levels of a clear-sky longwave diagnostic. Its cause is open and is being traced ahead
-  of the coupling boxes, whose paired runs compare as realizations until it is found.
+- CM1's threaded runs parted from one another through a fault in the released code, found and fixed on 30 November
+  2026 (defect log A6, which Terluna met on the laptop and the profiling round met again in the lab's build; `lab`
+  4bb4541). RRTMG's longwave driver threads its loop over rows and leaves three variables that space the layers
+  above the model's top out of the loop's private list, so that a column can take another column's spacing; in a
+  box, whose tops stand at nearly one pressure, the borrowed spacing differs in its last bits, and the convection
+  grows the difference. Patch 13 of the lab's CM1 series names those variables and the other per-column variables
+  of the two radiation drivers and of `calcksquick` in four private lists, with no switch and with one thread's
+  results unchanged byte for byte, and with it the sea box's first model day is the same 34 files on 4, 8 and 16
+  threads. The coupling boxes take the build of the new series, which each machine compiles first. Open with the
+  author: whether the paper counts A6 among the released codes' defects, whether the draft report
+  (`models/cm1/upstream-threaded-loops.md`) goes to CM1's developer after a reading of the forum and of any later
+  release, and whether Terluna, whose builds keep the fault, is told. Four further loops off the lab's path share a
+  variable by a reading of the source alone, recorded with the defect.
 - A record of code 52, the Sun's declination, held a NaN at step 1,286 in both of patch 22's two-day test runs on
   the Moon from a cold start, with the fix on and off: an output fault still to be traced and classed.
 - The array's line (`lab/design/array.md`): the films' spectral functions wait on Terluna's thin-film model
