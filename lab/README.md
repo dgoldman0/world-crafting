@@ -49,6 +49,13 @@ A build's key holds its toolchain, so each machine compiles its own builds, a ca
 the runs of one comparison share one machine. A finished run's record and reduced readings come back to the
 repository's machine, and its raw output stays where it ran.
 
+The builds and checks of a branch under work run there too, which leaves the repository's machine Git, the editing
+and the records. `lab/tools/check_there.sh <destination> [commit] [name]` sends a commit to a code folder of its
+own, `branches/<name>/` beside the main copy, hard-links the machine's own files into it from the main copy, runs
+`make check` there with the machine's Python environment and a temporary folder on its drive, and returns the
+checks' status with the end of their log. One code folder serves a branch across its commits, and several branches
+keep several folders, each at the commit last sent; their checks run one at a time, since they share the store.
+
 **State (2026-11-30):** the first such machine, a Ryzen AI Max+ 395 with gfortran 15.2.0 and Open MPI 5.0.10, holds
 the lab at `c514b4c`. `make check` passes there, 19 patch checks and 1,090 tests in under seven minutes, with four
 skipped, two for want of mpmath and PyRADS as on the laptop and two that then passed once CM1 was built there
