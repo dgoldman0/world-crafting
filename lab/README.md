@@ -49,6 +49,14 @@ A build's key holds its toolchain, so each machine compiles its own builds, a ca
 the runs of one comparison share one machine. A finished run's record and reduced readings come back to the
 repository's machine, and its raw output stays where it ran.
 
+**State (2026-11-30):** the first such machine, a Ryzen AI Max+ 395 with gfortran 15.2.0 and Open MPI 5.0.10, holds
+the lab at `c514b4c`. `make check` passes there, 19 patch checks and 1,090 tests in under seven minutes, with four
+skipped, two for want of mpmath and PyRADS as on the laptop and two that then passed once CM1 was built there
+(111 s). The same suite passes on the laptop under gfortran 13.3.0. The second compiler found two identity tests
+that held to the vectoriser's choice of `exp` and to the sign of a zero, and both now state what they hold
+(`models/exoplasim/README.md`, patch 14; `models/cm1/README.md`, patch 04's limits). No model run has been made
+there yet, and its timings are still to be measured.
+
 ## Reading order
 
 | Document | Holds |
