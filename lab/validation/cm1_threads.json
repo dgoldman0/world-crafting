@@ -1,0 +1,412 @@
+{
+ "what": "The trace of defect log A6, the parting of CM1's runs on several threads, in the lab's build on the compute machine; the checks of patch 13 of the lab's CM1 series, which removes its cause; and CM1's whole-model identity checks repeated under gfortran 15.2.0. 30 November 2026.",
+ "evidence": "single sets of runs from scratch scripts and builds outside the repository and the suite; tests of the code, with no claim about the physics",
+ "records": {
+  "where": "the research drive, agents/cm1_openmp/: scripts/, the compute machine's logs and records under compute_machine/, the row's trials under row/",
+  "identity_record_sha256": "7727ba51d7862360c599d3e8f38ee6bc04a99817a0cc7757112e74e8867aabcc",
+  "checksums_of_the_scratch_runs_sha256": "eb0d2b69fe81369c55d19a69751319c01d6742a6f28c10f9897fd5644ea6c90c"
+ },
+ "machines": {
+  "compute machine": "Ryzen AI Max+ 395, gfortran 15.2.0, glibc 2.43; the lab at c514b4c with patch 13 applied in scratch builds",
+  "laptop": "Intel i9-11980HK, gfortran 13.3.0, glibc 2.39"
+ },
+ "box": {
+  "case": "the coupling study's sea box sea_imposed (32 x 32 columns, 111 levels, RRTMG every 1,800 s, Morrison's rain), six model hours from its cold start, statistics at every step; the store's build cm1-04a56d86e86d5c70 and scratch builds of the same sources and flags (-O3 -march=native, OpenMP)",
+  "reference": "the unchanged build on 4 threads",
+  "unchanged build, 16 unbound threads": {
+   "runs": 12,
+   "parted_from_the_reference": 12,
+   "first_differing_statistics_record_and_time_s": [
+    [
+     73,
+     5617.5
+    ],
+    [
+     95,
+     7377.5
+    ],
+    [
+     95,
+     7377.5
+    ],
+    [
+     73,
+     5617.5
+    ],
+    [
+     254,
+     20080.0
+    ],
+    [
+     73,
+     5617.5
+    ],
+    [
+     50,
+     3777.5
+    ],
+    [
+     73,
+     5617.5
+    ],
+    [
+     139,
+     10880.0
+    ],
+    [
+     118,
+     9217.5
+    ],
+    [
+     141,
+     11040.0
+    ],
+    [
+     95,
+     7377.5
+    ]
+   ],
+   "first_differing_statistics": [
+    "asqi",
+    "asqi",
+    "asqi",
+    "asqi",
+    "ppimax asqi",
+    "asqi",
+    "ppimax asqi",
+    "asqi",
+    "tmw",
+    "ppimax",
+    "asqi",
+    "ppimax asqi"
+   ],
+   "note": "six runs of the store executable and six of a scratch build with the same sha256"
+  },
+  "minpres, ptop and deltapnew private, 16 unbound threads": {
+   "runs": 6,
+   "identical_to_the_reference": 6
+  },
+  "the drivers' other screened variables private, 16 unbound threads": {
+   "runs": 6,
+   "identical_to_the_reference": 6,
+   "object_code": "the unchanged loop stores deltapnew and loads it three times from the shared variable; this build keeps it in a register"
+  },
+  "patch 13": {
+   "4 threads, six hours": "the 15 files of the reference, to the byte",
+   "16 unbound threads, six hours": {
+    "runs": 6,
+    "identical_to_the_reference": 6
+   },
+   "the first model day on 4, 8, 16 and 16 unbound threads": "the same 34 files",
+   "against the profiling round's day on 4 threads, unchanged build": "33 of 33 files identical"
+  },
+  "thread_sanitizer": "gfortran -fsanitize=thread, two runs ended at 30 minutes during the start-up's first output, one after the start-up's radiation call and one with the radiation off: pairs of accesses inside one threaded loop for minpres, ptop, deltapnew, dzsum, hgt, uflxcln, dflxcln (longwave), dzsum, hgt, qndrop1d, swuflxcln, swdflxcln, swdkdirc (shortwave) and tem4 (calcksquick), and for no other variable"
+ },
+ "row": {
+  "case": "python/climate/tests/test_cm1_threads.py: 96 columns of unlike depth through RRTMG_LWRAD and RRTMG_SWRAD; 20 runs on 8 threads against the run on one thread, by sources and flag set",
+  "laptop": {
+   "released, cm1": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 15,
+    "runs_that_stopped": 5,
+    "largest_relative_difference": 0.5810810973496028,
+    "rows_that_differ": [
+     "fluxes",
+     "lwten",
+     "lwtenc",
+     "stopped: segmentation fault"
+    ]
+   },
+   "released, native": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 16,
+    "runs_that_stopped": 4,
+    "largest_relative_difference": 2.0303029272420043,
+    "rows_that_differ": [
+     "fluxes",
+     "lwten",
+     "lwtenc",
+     "stopped: segmentation fault"
+    ]
+   },
+   "before patch 13, cm1": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 17,
+    "runs_that_stopped": 3,
+    "largest_relative_difference": 0.3354121267244246,
+    "rows_that_differ": [
+     "fluxes",
+     "lwten",
+     "lwtenc",
+     "stopped: segmentation fault"
+    ]
+   },
+   "before patch 13, native": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 20,
+    "runs_that_stopped": 0,
+    "largest_relative_difference": 0.34844110257392974,
+    "rows_that_differ": [
+     "fluxes",
+     "lwten",
+     "lwtenc"
+    ]
+   },
+   "after patch 13, cm1": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 0,
+    "runs_that_stopped": 0,
+    "largest_relative_difference": 0.0,
+    "rows_that_differ": []
+   },
+   "after patch 13, native": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 0,
+    "runs_that_stopped": 0,
+    "largest_relative_difference": 0.0,
+    "rows_that_differ": []
+   }
+  },
+  "compute machine": {
+   "released, cm1": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 20,
+    "runs_that_stopped": 0,
+    "largest_relative_difference": 0.12224265957253211,
+    "rows_that_differ": [
+     "fluxes"
+    ]
+   },
+   "released, native": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 20,
+    "runs_that_stopped": 0,
+    "largest_relative_difference": 0.11680841105468905,
+    "rows_that_differ": [
+     "fluxes"
+    ]
+   },
+   "before patch 13, cm1": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 20,
+    "runs_that_stopped": 0,
+    "largest_relative_difference": 0.30332189253972663,
+    "rows_that_differ": [
+     "fluxes"
+    ]
+   },
+   "before patch 13, native": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 20,
+    "runs_that_stopped": 0,
+    "largest_relative_difference": 0.3295890780459385,
+    "rows_that_differ": [
+     "fluxes"
+    ]
+   },
+   "after patch 13, cm1": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 0,
+    "runs_that_stopped": 0,
+    "largest_relative_difference": 0.0,
+    "rows_that_differ": []
+   },
+   "after patch 13, native": {
+    "trials": 20,
+    "threads": 8,
+    "one_thread_repeats": true,
+    "runs_that_differ": 0,
+    "runs_that_stopped": 0,
+    "largest_relative_difference": 0.0,
+    "rows_that_differ": []
+   }
+  },
+  "compute machine, read flux by flux": {
+   "released, -O3 -march=native, 8 and 16 threads": "swddirc in 865 and 1,513 columns of 1,920; lwten, lwtenc, olr, lwupt, lwuptc, lwdnbc in one column of one run at each count",
+   "released, CM1's flags, 8 and 16 threads": "swddirc in 740 and 1,496 columns of 1,920; the longwave in one column of one run on 16",
+   "before patch 13, -O3 -march=native, 8 and 16 threads": "swddirc in 735 and 1,498 columns of 1,920",
+   "after patch 13, both flag sets, 16 threads": "no column differs in 20 runs of each"
+  }
+ },
+ "identity": {
+  "builds": "22 without macros, cNN-<flags>: the core series and the first NN patches of the lab's, NN in 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, under CM1's OpenMP flags (o2) and -O3 -march=native (native); 6 with the Moon compiled in as Terluna's builds have it, cNNM, NN in 5, 8, 13",
+  "runs": {
+   "count": 72,
+   "one_thread_each": true,
+   "ended_normally": 72
+  },
+  "rows": {
+   "supercell, o2": {
+    "reference": "c02-o2",
+    "builds": [
+     "c04-o2",
+     "c05-o2",
+     "c06-o2",
+     "c07-o2",
+     "c08-o2",
+     "c09-o2",
+     "c10-o2",
+     "c11-o2",
+     "c12-o2",
+     "c13-o2"
+    ],
+    "files": 10,
+    "identical_in_every_build": 10,
+    "files_that_differ": []
+   },
+   "supercell, native": {
+    "reference": "c02-native",
+    "builds": [
+     "c04-native",
+     "c05-native",
+     "c06-native",
+     "c07-native",
+     "c08-native",
+     "c09-native",
+     "c10-native",
+     "c11-native",
+     "c12-native",
+     "c13-native"
+    ],
+    "files": 10,
+    "identical_in_every_build": 10,
+    "files_that_differ": []
+   },
+   "world, o2": {
+    "reference": "c05-o2",
+    "builds": [
+     "c06-o2",
+     "c07-o2",
+     "c08-o2",
+     "c09-o2",
+     "c10-o2",
+     "c11-o2",
+     "c12-o2",
+     "c13-o2"
+    ],
+    "files": 10,
+    "identical_in_every_build": 8,
+    "files_that_differ": [
+     "cm1out_t000001_s.dat",
+     "cm1out_t000002_s.dat"
+    ]
+   },
+   "world, native": {
+    "reference": "c05-native",
+    "builds": [
+     "c06-native",
+     "c07-native",
+     "c08-native",
+     "c09-native",
+     "c10-native",
+     "c11-native",
+     "c12-native",
+     "c13-native"
+    ],
+    "files": 10,
+    "identical_in_every_build": 8,
+    "files_that_differ": [
+     "cm1out_t000001_s.dat",
+     "cm1out_t000002_s.dat"
+    ]
+   },
+   "box, o2": {
+    "reference": "c08-o2",
+    "builds": [
+     "c09-o2",
+     "c10-o2",
+     "c11-o2",
+     "c12-o2",
+     "c13-o2"
+    ],
+    "files": 28,
+    "identical_in_every_build": 28,
+    "files_that_differ": []
+   },
+   "box, native": {
+    "reference": "c08-native",
+    "builds": [
+     "c09-native",
+     "c10-native",
+     "c11-native",
+     "c12-native",
+     "c13-native"
+    ],
+    "files": 28,
+    "identical_in_every_build": 28,
+    "files_that_differ": []
+   },
+   "box09, o2": {
+    "reference": "c09-o2",
+    "builds": [
+     "c10-o2",
+     "c11-o2",
+     "c12-o2",
+     "c13-o2"
+    ],
+    "files": 28,
+    "identical_in_every_build": 28,
+    "files_that_differ": []
+   },
+   "box09, native": {
+    "reference": "c09-native",
+    "builds": [
+     "c10-native",
+     "c11-native",
+     "c12-native",
+     "c13-native"
+    ],
+    "files": 28,
+    "identical_in_every_build": 28,
+    "files_that_differ": []
+   },
+   "ring, o2": {
+    "reference": "c05M-o2",
+    "builds": [
+     "c08-o2",
+     "c08M-o2",
+     "c13-o2",
+     "c13M-o2"
+    ],
+    "files": 29,
+    "identical_in_every_build": 29,
+    "files_that_differ": []
+   },
+   "ring, native": {
+    "reference": "c05M-native",
+    "builds": [
+     "c08-native",
+     "c08M-native",
+     "c13-native",
+     "c13M-native"
+    ],
+    "files": 29,
+    "identical_in_every_build": 29,
+    "files_that_differ": []
+   }
+  },
+  "world case": "its two files of scalar fields differ between builds in z0t and z0q alone, the two diagnostics that CM1's surface layer leaves unset over land (defect log A11)"
+ }
+}

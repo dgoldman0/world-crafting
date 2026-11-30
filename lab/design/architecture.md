@@ -398,8 +398,9 @@ radiation or a deep-atmosphere core, also has its own patches and identity tests
   patch 05's equinox Sun for the lab's patch 08, and CM1's nudging, the wind relaxed on `lsnudge_tau` at every
   level and the box's own air drawn in where the mean wind converges, for the lab's patch 09, and the large-scale
   vertical wind that CM1 imposes, for the lab's patches 10 and 11, and CM1's count of its nudging windows, one a step
-  from the first after each restart, for the lab's patch 12. The electrified series' companion patch follows its
-  patch 9.
+  from the first after each restart, for the lab's patch 12. Patch 13, a repair of CM1's threading with no switch,
+  gives the output of the build without it on one thread, and on several wherever CM1's fault stayed silent (defect
+  log A6). The electrified series' companion patch follows its patch 9.
 - **Case kinds,** as Terluna has them:
   - a ring on a circle of latitude, or on a tilted great circle;
   - a box: flat, over terrain, or over terrain with sea;

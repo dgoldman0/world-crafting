@@ -56,7 +56,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | A3 | ExoPlaSim | 360-day year of 17,280 steps is not a whole number of 1,430-step model days | 09-29, be50d8b | `whole_lunar_days` (1), 74fed6c | Output means slipped 120 steps a year against the Sun | Fixed | R |
 | A4 | PlaSim | Lowest model level reads up to ~20 K too cold in 0.8% of 3-day windows | 09-25, 86bfb63 | None; screen in analyses | Lowest-level analyses only; surface fields unaffected | Open | R |
 | A5 | SWAN 41.51 | `KTETA` read uninitialised when depth breaking is off | 10-02, 8785f7e | Always `BREAKING CONSTANT 1.0 0.73` | Repeated Earth runs differed by ~2.5% in Hs; outputs excluded | Avoided, not patched | R |
-| A6 | CM1 r22.0 | Threaded runs part from one another; cause uncertain, most likely CM1's own threaded loops. The lab's build parts too: on the compute machine, runs on 16 unbound threads, and one clear-sky diagnostic on 8 | 10-04, b85eb5c; the lab's build 11-30 | None; one thread repeats, and in the lab's sea box 4 threads, 8 and 16 bound to cores gave one state | Paired multithread runs are separate realizations | Open | R |
+| A6 | CM1 r22.0 | Threaded runs part from one another: RRTMG's longwave driver sets the spacing of a column's layers above the model's top in three module variables that its threaded loop shares, and a column takes another's spacing; the shortwave driver and `calcksquick` share further variables | 10-04, b85eb5c; located 11-30 in the lab's build | The lab's series, patch 13: the loops' `private` lists name the variables; one thread repeats without it | Paired multithread runs were separate realizations; longwave heating wrong by up to tens of percent where columns' tops differ in pressure | Fixed in the lab's series; unpatched in Terluna's builds and upstream | R |
 | A7 | WRF-ELEC | No conduction by default; ion charge persists for weeks in month-long runs | 10-05, e09aa30 | `leakage` (lunar 1), 4499e35 | ~20 kV/m at the ground over the whole box; lightning unchanged | Fixed for lunar runs | R |
 | A8 | WRF-ELEC `lightmsz` | Channel reach marked only above threshold `scth` | 10-05, a5205d2 | Flash log takes reach from charge handed to ions | 13 flashes logged no reach | Fixed (logging) | R |
 | A9 | CM1 r22.0 | Simple boundary layer (`ipbl = 2`) hands the solver its tendencies multiplied by the air's density | 10-21, Terluna `domain/climate` 13e7123 | `ipbl2_per_mass` (0): the lab's series, patch 01, from Terluna's build `moon_omp_rain_law_pbl` | Boundary layer took 1.32–1.35× the surface's evaporation and 1.46–1.51× its sensible heat; 51 of Terluna's 59 CM1 runs, every reported ring and box among them | Fixed in the lab's series, before any lab run; fixed in Terluna's new builds | R |
@@ -147,9 +147,10 @@ that holds for runs of hours; A8 (the flash log's reach threshold) a constant on
 the released codes are A1, A2 and B11 (ExoPlaSim's convective-cover unit, classed here under (b)), which produce
 little or no error at Earth's values, and A5, hidden by SWAN's usual configuration. A9, CM1's simple boundary layer,
 makes a fifth on the lunar runs' path; the draft predates it, and its error, which grows with the air's density,
-reaches Earth's runs as well. A6, the parting of CM1's threaded runs, most likely in CM1's own threaded loops, and
-A4, PlaSim's cold lowest level, are faults of uncertain cause, since stock CM1 has yet to run with these cases'
-options, which would place A6 in or out of the released code. The paper's second version counts A10, ExoPlaSim's held
+reaches Earth's runs as well. A6, the parting of CM1's threaded runs, was located on 30 November 2026 in the
+longwave driver of CM1 r22.0 as released, whose sources alone reproduce it in a row of columns; whether the paper's
+count of the released codes' defects takes it is open with the author. A4, PlaSim's cold lowest level, remains a
+fault of uncertain cause. The paper's second version counts A10, ExoPlaSim's held
 humidity, as a sixth (2026-11-11). A11, CM1's roughness lengths over land, found in the lab's port of 2026-11-11 and
 logged on 2026-11-16, counts as the seventh, its lines on the lunar runs' path (2026-11-16), and A12, CM1's count of
 its nudging windows after a restart, found in the lab's port of 2026-11-17, as the eighth, since Terluna's boxes ran
@@ -271,12 +272,53 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   parted from those and from each other, one within the first 3 model hours and one between 3 and 6, and by the
   day's end the vertical wind of their restarts differed by about 2% in the median. A second run on 8 threads kept
   every byte of the state and differed in one record of the domain means, the clear-sky longwave tendency (`lwtenc`)
-  at the top two of the 111 levels, by 3 and 6 units in the last place. Terluna's parting, seen on the laptop under
-  gfortran 13.3.0, so recurs in the lab's build under another compiler, processor and thread count, and the 8-thread
-  case places one source in or beside the radiation's clear-sky output.
-- **Remains.** Not located. Single-thread checks and the supercell restart check (on 4 and 2 threads, which did
-  repeat) stand. The candidates are a variable that the threads share where each needs its own and a sum whose
-  order follows the threads' timing; stock CM1 has yet to run with these options.
+  at the top two of the 111 levels, by 3 and 6 units in the last place.
+- **Cause** (located 2026-11-30 in the lab's build, and present in CM1 r22.0 as released). `RRTMG_LWRAD`
+  (`module_ra_rrtmg_lw.F`) threads its loop over rows with `default(shared)`. For each column the loop sets
+  `minpres`, `ptop` and `deltapnew`, the spacing in pressure of the layers it adds between the model's top and the
+  top of the atmosphere, and the three are variables of the module that the loop's `private` list leaves out
+  (lines 11482, 11930–11940 and 12326–12330 of the pinned source; the lines came with r22.0, under the comment "Bug
+  fix from Julian Schima, Penn State, Sept 2025"). The loop compiled by gfortran stores `deltapnew` in the shared
+  variable and loads it again three times while it builds the column's layers, so a thread subtracts another
+  column's spacing whenever a second thread has stored its own in between. In a box the columns' tops stand at
+  nearly one pressure, the borrowed spacing differs in its last bits, and the column's longwave heating near the
+  top changes by as much; the difference then grows as any difference grows in convecting air. Terluna's search of
+  2026-10-06 is consistent with it: its three runs with radiation off agreed, which three runs also do by chance
+  about one time in eight where the fault strikes half of them.
+- **Evidence.**
+  - Six model hours of the box on 16 unbound threads parted from the run on 4 threads in 12 of 12 runs of the
+    unchanged build, between 3,778 and 20,080 s, in 10 of them first in the artificial source of cloud ice among
+    the statistics (`asqi`) and within a few steps in the winds and the pressure. With the three variables in the
+    `private` list, 6 of 6 such runs wrote the 15 files of the 4-thread run to the byte.
+  - A build that instead made private the loop's other shared variables (`dzsum`, `hgt`, `plwp`) also repeated in
+    6 of 6: its object code keeps `deltapnew` in a register, where the unchanged build's loads it from the shared
+    variable, because the stores to the shared `dzsum` and `hgt` no longer stand between its store and its use. The
+    fault's effect therefore turns on the code the compiler makes, and its chance on how often two threads meet in
+    the few instructions between the store and the last load: within hours on 16 unbound threads, and once, in a
+    diagnostic, in the round's three model days on 4 and 8.
+  - gfortran's thread sanitizer reports both accesses of each of these variables inside the one threaded loop, in
+    the longwave driver, the shortwave driver and `calcksquick`.
+  - A row of 96 columns whose tops stand at pressures from 1 to 0.6 of the first's, through both drivers
+    (`python/climate/tests/test_cm1_threads.py`): on CM1's released sources under gfortran 13.3.0 on the laptop, of
+    20 runs on 8 threads 15 returned other longwave heating rates and fluxes than the run on one thread and 5
+    stopped on a segmentation fault under CM1's flags, and 16 and 4 under `-O3 -march=native`, the rates differing
+    by tens of percent at the largest; on the lab's series before patch 13 all 40 differed or stopped; after it
+    none of 40 did.
+- **Fix.** Patch 13 of the lab's `models/cm1/series-lab` (2026-11-30) names the variables in the three `private`
+  lists: the longwave driver's three with `dzsum`, `hgt`, `plwp`, `uflxcln` and `dflxcln`; the shortwave driver's
+  `dzsum`, `hgt`, `qndrop1d`, `swuflxcln`, `swdflxcln` and `swdkdirc`; and `tem4` in the two loops of `calcksquick`
+  that left it out, from which the adaptive step takes its diffusive limit. The patch has no switch. With it the
+  box's first model day wrote the same 34 files on 4, 8 and twice on 16 unbound threads, and its 33 files of the
+  profiling round's 4-thread day on the unchanged build to the byte (`models/cm1/README.md`, patch 13).
+- **Effect on earlier runs.** Terluna's boxes and rings ran on r22.0 with RRTMG on several threads, so each is one
+  realization among those the fault allows, as recorded. By the mechanism its size in them is a rounding in the
+  longwave heating of the columns it struck, since a box's columns top out at nearly one pressure; this is an
+  inference, and no run of Terluna's was tested for it.
+- **Remains.** The fix is in the lab's series alone: Terluna's builds and CM1 as released keep the fault, and a
+  draft report stands in `models/cm1/upstream-threaded-loops.md` for the author's decision. Four further places
+  where a threaded loop sets a variable outside its lists were read in the source and lie off the lab's path
+  (`turbsmag` under `tconfig = 2`, the surface loop of `sfcmodel = 7`, the YSU loop and a loop of `misclibs.F`
+  that runs with terrain); the patch leaves them. The single-thread checks and the supercell restart check stand.
 
 ### A7. WRF-ELEC: no conduction by default (R)
 

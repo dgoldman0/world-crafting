@@ -71,7 +71,9 @@ the lunar day's global means stay within 0.02 K and 1.6% of rain, so the runs of
 count as they share one machine. CM1 wrote the same bytes on 4 threads, on 8 and on 16 with each thread bound to a
 core, whereas two runs on 16 unbound threads parted from those and from each other within the first six model hours,
 and a second run on 8 threads kept the state and differed in one clear-sky diagnostic of the radiation
-(`notes/defect_log.md`, A6).
+(`notes/defect_log.md`, A6). The cause was found the same day in CM1's longwave driver, whose threaded loop shares
+three variables that each column sets for itself, and patch 13 of the lab's CM1 series removes it: with the patch
+the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models/cm1/README.md`, patch 13).
 
 ## Reading order
 

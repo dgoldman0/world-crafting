@@ -29,10 +29,10 @@ FILES = ['cm1.F', 'input.F', 'lsnudge.F', 'param.F', 'solve1.F']
 
 # The patch's texts.
 
-def test_the_window_patch_ends_the_labs_series(cm1_series):
+def test_the_window_patch_follows_patch_11(cm1_series):
     """The patch follows patch 11, removes no line of CM1's or the lab's, and its added lines fit CM1's sources, hold
     nothing cpp would read and no number of a world; CM1's own advance of the count stands whole in its ELSE branch."""
-    assert cm1_series.names[-1] == PATCH_12 and cm1_series.before(PATCH_12) == PATCH_11
+    assert cm1_series.before(PATCH_12) == PATCH_11
     text = (cm1_series.folder / PATCH_12).read_text(encoding='latin-1')
     assert re.findall(r'^\+\+\+ b/src/(\S+)', text, flags=re.M) == FILES
     assert not [line for line in text.splitlines() if line.startswith('-') and not line.startswith('---')]
@@ -55,7 +55,7 @@ def test_the_window_patch_ends_the_labs_series(cm1_series):
 def test_the_entry_is_declared_defaulted_read_broadcast_checked_and_printed(cm1_series):
     cm1, inputs, param, solve1 = (cm1_series.source(name, PATCH_12)
                                   for name in ('cm1.F', 'input.F', 'param.F', 'solve1.F'))
-    lsnudge = cm1_series.tree['lsnudge.F']                               # the series' end, patch 12 its last
+    lsnudge = cm1_series.tree['lsnudge.F']                   # the series' end; patch 12 is the last to change it
     assert cm1.count('      nudge_window_by_time = 0 ') == 1
     assert cm1.index('      nudge_window_by_time = 0 ') < cm1.index("file='namelist.input'")
     assert inputs.count('      integer :: nudge_window_by_time ') == 1
