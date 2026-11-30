@@ -1143,7 +1143,8 @@ processes. None of these validates a climate.
 
 **Limits.**
 
-- The fix's effect on a climate is unmeasured; the two-year run below sizes it at the author's word.
+- The fix's effect is sized on one climate, the Open Moon's as the lab's GCM runs it from Terluna's state, over ten
+  model years in which no run reached balance (below).
 - The diffusion's, the friction's, the cooling's and the sponge's time scales keep PlaSim's conversion under this
   patch, which counts a time τ in seconds as τ/`day_24hr` rotations (defect log A15; patch 23 converts them with the
   sidereal day where a run asks): on the Moon the horizontal diffusion of temperature, which e-folds the
@@ -1157,22 +1158,25 @@ processes. None of these validates a climate.
   exactly with the fix. Under PlaSim's step the Moon's dynamics stepped 1,651 s, and their own shares stood 8.3% below
   the guard's: the 83.5% that the hottest of Terluna's stable runs reached (`lab/validation/timestep_guard.json`) was
   76.6% of the limit for its dynamics, and the same winds with the fix stand at the guard's 83.5%.
-- Untested: a run past the test runs' 30 days of Earth and two model days of the Moon; a restart with the switch on;
-  T42; generated level sets; the simplified Betts–Miller scheme and the series' other switches with the fix on, outside
-  the column's tests; and single precision.
+- The twin runs below took the fix through ten model years of the Open Moon, restarted each year, on Terluna's fifteen
+  levels under the simplified Betts–Miller scheme and the design run's other switches. Untested: a run of Earth past the
+  test runs' 30 days; T42; and single precision.
 
-**The run that sizes the fix, proposed and unrun.** Two runs of two model years each, 34,320 steps, of the Open Moon's
-design settings from one restart of a settled design climate, identical but for `NDYNSTEP` 0 and 1, on four
-processes. Proposed readings and rules, to be fixed before the runs: the second year's global means of surface and
-2 m temperature, rain, evaporation, cloud cover and the balance at the top of the air; at the Near-side Sea, the
-quarter means of rain and of the lowest level's temperature, vapour and θe by the replay's definitions, the phase of
-the daily rain's peak and the night's lowest air temperature; and the zonal wind's largest zonal mean. The fix's effect
-on a reading is counted where the twins' difference exceeds both the fix-off twin's change from its first year to its
-second and a floor of 0.2 K, 5% of the rain or 1 W/m², and the paper counts A14 by those readings (`PLAN.md`, 29
-November 2026). Cost: `PLAN.md` gives 0.3–0.7 four-thread hours for one two-year run, so 0.6–1.4 for the pair, or
-0.3–0.7 where a fix-off run of the same build from the same restart already exists. The test runs here ran a lunar
-day on ten levels under Kuo's scheme in 33–47 s on two processes, and by the 2.7 MB of each 3-day mean of Earth's
-control on ten levels the pair writes about 2 GB on fifteen.
+**The runs that sized the fix (30 November 2026).** Four runs of the Open Moon's design settings on Terluna's fifteen
+levels, ten model years each from Terluna's state at year 49 of its turned design run, on one build of the series of 23
+patches and 4 processes on the compute machine: a baseline, a run with `NDYNSTEP` 1, a run with patch 23's `NDAMPTIME` 1
+and a run with both, read under rules fixed before the first step (`lab/validation/twin_runs_a14_a15.json`; the research
+drive, `agents/twin_runs/`). A difference of the means of years 6 to 10 counts as an effect above twice s, the standard
+deviation of the baseline's five yearly values. With the physics' step the global surface temperature stood 0.53 K below
+the baseline's 303.96 K (s 0.25 K), the column vapour 5.7% lower, the sunlight absorbed 1.3 W/m² less, the evaporation
+1.8% less and the largest zonal-mean wind at 20.2 m/s against 22.9, each an effect by the rule; the rain (−1.6%), the
+net radiation at the top (−0.4 W/m²) and the cloud cover stayed within twice s. At the turned sea site the surface stood
+0.48 K cooler, the rain's totals and its night share stayed within the noise of a single grid point, and the lower
+troposphere's buoyancy B_L rose 0.46 K by night against an s of 0.24 K. Beside the floors proposed on 29 November (0.2
+K, 5% of the rain, 1 W/m²) the fix passes the first alone. The baseline itself was still warming, by 0.15 K in its tenth
+year under a net gain of 1.2 W/m², since the lab's series lacks four parts of the physics of the run whose state it
+starts from, so the differences stand between runs still adjusting. Each run took about 35 minutes with the four side by
+side.
 
 **Choices made in the fix,** where the defect log's proposal left them open:
 
@@ -1283,9 +1287,9 @@ processes, on the laptop under gfortran 13.3.0. None of these validates a climat
 
 **Limits.**
 
-- The fix's effect on a climate is unmeasured. On the Moon it strengthens the horizontal diffusion and the top
-  levels' friction 27.3 times at once, so a run with it on meets damping of another order than any lunar run so far,
-  and the runs below size the change at the author's word.
+- The fix's effect is sized on one climate, and it is large (below): on the Moon the fix strengthens the horizontal
+  diffusion and the top levels' friction 27.3 times at once, the runs leave the two shares unseparated, and none of them
+  reached balance in its ten model years.
 - The times themselves keep the values PlaSim's developers chose for Earth's T21 (defect log B36). With the switch
   on, the Moon's diffusion acts at those stated times on a sphere whose smallest wave spans 520 km against Earth's
   1,906 km, and B36's test, the four times multiplied by the radius ratio of 0.27, then runs with the switch on in
@@ -1293,21 +1297,37 @@ processes, on the laptop under gfortran 13.3.0. None of these validates a climat
 - By the ground's and the Sun's clock a stated time still runs 9.0% long on the Moon under PlaSim's step of the
   dynamics, which patch 22's switch removes.
 - `tnudget` and `synctime` keep their conversions (the table above).
-- Untested: a run past the test runs' 30 days of Earth and two model days of the Moon; a restart with the entry
-  changed, whose files hold the state and none of the rates; T42, whose shorter presets `readnl` sets before it reads
-  the namelist and the same conversions then take; twenty levels, whose friction `readnl` presets after the namelist;
-  a generated level set with the lab's `TFRC`; the sponge and the cooling in a run that applies them (`NSPONGE`,
-  `RESTIM`), beyond their printed rates; single precision; and gfortran 15.2.0, under which the suite's tests of the
-  patch are still to run.
+- The twin runs below took the fix through ten model years of the Open Moon from a restart written under PlaSim's
+  conversion, on Terluna's fifteen levels with the lab's `TFRC`, and the suite's tests of the patch pass under gfortran
+  15.2.0 on the compute machine (1,102 passed at `a0117bd`). Untested: a run of Earth past the test runs' 30 days; T42,
+  whose shorter presets `readnl` sets before it reads the namelist and the same conversions then take; twenty levels,
+  whose friction `readnl` presets after the namelist; the sponge and the cooling in a run that applies them (`NSPONGE`,
+  `RESTIM`), beyond their printed rates; and single precision.
 
-**The runs that size the fix, proposed and unrun.** Three runs of the Open Moon's design settings from one restart of
-a settled design climate, on one build and one count of processes: a baseline with both switches off, a run with
-`NDYNSTEP` 1 and a run with `NDAMPTIME` 1, so that patch 22's pair and this patch's share the baseline; a fourth with
-both on gives the model that takes both fixes. The readings and rules proposed for patch 22 above serve all of them,
-with two more for the damping, to be fixed before the runs: the zonal spectra of B36's reading, the wind, the
-temperature and the vertical motion between 25° S and 25° N, and the zonal wind's zonal mean on the top two levels,
-where the friction acts. The paper's count of A15 among the released codes' defects waits on those readings and on
-the author's decision.
+**The runs that sized the fix (30 November 2026).** The four runs described under patch 22, a baseline, each fix alone
+and both, share one restart, one build and one process count (`lab/validation/twin_runs_a14_a15.json`). With the damping
+times at their stated lengths the climate parted from the baseline's in the first year and kept parting: over years 6 to
+10 the global surface temperature stood 7.5 K below the baseline's 303.96 K, and 8.8 K below in year 10, where the run
+still cooled 0.44 K a year under a net loss of 2.9 W/m² at the top. Its column vapour was half the baseline's, 179
+against 360 kg/m², its rain 19% less, its cloud cover 0.42 against 0.47, and the sunlight it absorbed 4.4 W/m² less. The
+flow aloft nearly stopped: the largest zonal-mean wind fell from 22.9 m/s at σ 0.12 to 7.0 m/s at σ 0.21, the
+root-mean-square wind on the top two levels from 5.8 and 18.9 m/s to 0.8 and 4.1, and the kinetic energy at σ 0.5 to 16%
+of the baseline's, with 48% left in wavenumbers 15 to 21. The air cooled 13–16 K above σ 0.4 against 7.9 K at the lowest
+level, and the surface at 86° N stood 4.8 K below the tropics', where the baseline held it within 0.7 K. At the turned
+sea site the rain moved from the afternoon into the night, whose share of the lunar day's rain rose from 0.17 to 0.79;
+by night B_L rose 3.7 K to −6.5 K and the lowest level's θe stood 2.7 K above its boundary layer's mean against the
+baseline's 5.9 K. The run with both fixes followed the damping's, 7.8 K below the baseline, and the two fixes added
+within the noise in the surface temperature, the rain, the evaporation, the cloud cover and the vapour; in the net
+radiation at the top and in the largest zonal-mean wind the single effects' sum exceeded the pair's effect. The wind
+peak of the two-day test stayed away: the largest wind of any output reached 58% of the advective limit with this fix
+and 55% with both, in the first year, and 14–20 m/s afterwards, against 66% in the baseline.
+
+What the runs leave open bounds their use. No run reached balance, so where the model settles with the fix is unread.
+The diffusion's and the friction's shares are unseparated: a run with the fix and the friction's stated times multiplied
+by 27.3 would hold the friction where Terluna's runs had it and show the diffusion's share. And the stated times are
+PlaSim's for Earth (defect log B36) with a friction of 20 and 100 days on the top two levels, so the run with the fix
+shows what those statements do on the Moon and makes no claim that they suit it. Whether the fix becomes a default, with
+which stated times, and the paper's count of A15 are the author's decisions.
 
 **The column of PlaSim's physics** takes no counterpart of the switch. Its replay computes the physics' tendencies
 alone, the damping acts in `spectrald`, and what the damping does reaches the column inside the dynamics' tendencies

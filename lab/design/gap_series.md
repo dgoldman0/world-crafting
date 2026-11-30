@@ -83,8 +83,11 @@ defect log also holds A15: PlaSim's conversion makes each damping time act over 
 Moon, the diffusion's 5.6 days for temperature over 153, so every lunar run on that conversion damped its smallest
 scales and its top levels 27.3 times more slowly than its namelist states. Patch 23 of the lab's ExoPlaSim series (30 November
 2026) converts the times with the sidereal day behind `damping_times`, off by default, and the diffusion's check then
-runs with that switch on and the times multiplied by 0.27, after a run with the switch alone has sized A15 beside
-A14's pair (`models/exoplasim/README.md`, "The damping times at their stated lengths (patch 23)"). The
+runs with that switch on and the times multiplied by 0.27 (`models/exoplasim/README.md`, "The damping times at their
+stated lengths (patch 23)"). The twin runs of 30 November 2026 sized the switch alone beside A14's fix, and its effect
+is of the first order: 7.5 K of cooling within ten model years, the flow aloft nearly stopped and the sea site's rain
+moved into the night (section 3, "The twin runs for A14 and A15"), so the diffusion's check waits on the choice of
+the stated times and on the diffusion's share being separated from the top friction's. The
 sea's rain by time of day depends most directly on the mixed layer and the warm rain, so those two come first.
 Terluna's records of 10 November add two facts about the sea's exchange [read: Terluna `research/decisions.md` at `59dcda1c`, lines
 860–871]: its lake model puts a calm sea's surface at 37.1 °C in the hottest hours where the slab shows 30.9 °C, and
@@ -232,6 +235,24 @@ laptop and about 1.5 hours on 4 threads, or 1.0 on 8, on the compute machine by 
 three-dimensional fields once a day and keep their newest two restarts, 2.6 GB a box by the lab's estimate
 (`python -m worldlab plan open-moon-couplings`), and the domain means the test reads stay every 3 hours. Their runs
 wait for the author's word.
+
+**The twin runs for A14 and A15, 30 November 2026.** Four runs of the lab's GCM on the turned Open Moon, ten model years
+each from Terluna's state at year 49, sized patch 22's step and patch 23's damping times from one baseline under rules
+fixed beforehand (`lab/validation/twin_runs_a14_a15.json`; research drive, `agents/twin_runs/`) [code; calc]. They bear
+on the gap in three ways. First, the baseline is the lab's GCM, which lacks four parts of Terluna's physics, and it left
+Terluna's climate: by years 6 to 10 it stood 3.1 K above Terluna's years 45 to 49 with 30% more rain, still warming 0.15
+K a year, so the GCM that the lab would set beside CM1 boxes forced from Terluna's climate is a warmer model than the
+one that forced them [calc]. Second, A14's fix moved the gap's measures at the turned sea site within or near the noise
+of a single grid point (B_L +0.46 K by night against an s of 0.24 K; the night's share of the rain 0.13 against the
+baseline's 0.17, s 0.11) [calc]. Third, A15's fix moved every one of them: by night B_L rose from −10.2 to −6.5 K,
+toward CM1's onset at −2.5 to +1.4 K, the lowest level's θe excess over its boundary layer's mean fell from 5.9 to 2.7
+K, and the rain moved from the afternoon into the night, whose share rose to 0.79, in a climate 7.5 K colder than the
+baseline's, still cooling, with half its column vapour and the flow aloft nearly stopped [calc]. The damping that every
+lunar run so far stretched 27.3 times therefore ranks with the convection and the boundary layer among the GCM's
+candidates, and the GCM's side of the gap stays unsettled until the stated times are chosen for the Moon, the
+diffusion's share is separated from the friction's and a run reaches balance [int; prop]. Beside these stand the
+readings of Terluna's turned run at the same grid point over years 45 to 49, by the same definitions: B_L −8.9 K by
+night, an excess of 4.6 K, and a night share of the rain of 0.09 [calc].
 
 ## First steps, at the author's word [prop]
 

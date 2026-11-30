@@ -63,7 +63,9 @@ A profiling round of the same day timed single runs there, each alone on the mac
 processes and in 1.2 on 16. The first model day of the coupling study's sea box took 45.8 s on 4 threads, 29.9 s on
 8 and 40.6 s on 16, against the 122 s of the laptop's estimate on 4, and a box of 118 model days then takes about
 1.5 hours on 4 threads and 1.0 on 8. From these timings a box alone runs on 8 threads, boxes side by side on 4 each,
-and a single GCM run on 16 processes; runs side by side are still to be timed.
+and a single GCM run on 16 processes. Four GCM runs of 4 processes each, side by side, then took 199–222 s a model
+year against 177 s for one alone (the twin runs for A14 and A15,
+[validation/twin_runs_a14_a15.json](validation/twin_runs_a14_a15.json)); CM1 boxes side by side are still to be timed.
 
 Two findings on repetition came with the timings. The GCM repeats bit for bit at one process count and parts between
 counts: its surface temperature agrees for about nine Earth days and then differs by 4–6 K at single points, while

@@ -196,6 +196,14 @@ revises this section with the ports.
     threads and 1.0 on 8: 4.9 hours for the five one after another on 8 threads, or about 2.5 hours with four side
     by side on 4 threads each and the fifth after them, if runs side by side keep the speed of a run alone, which is
     still to be timed. The day timed is the first from a cold start, ahead of developed convection.
+  - **The GCM's first runs on the compute machine** were the twin runs for A14 and A15 (30 November 2026,
+    `lab/validation/twin_runs_a14_a15.json`): four runs of ten model years, each on 4 processes, side by side in about
+    35 minutes, 199–222 s a model year against 177 s for a run alone, with 2.9 GB of raw output a run. A plain `mpirun`
+    of Open MPI 5 binds a run's processes to the first cores, so runs side by side start with `--bind-to none`; the
+    lab's GCM runner, once built, is to place them. The raw output's postprocessor `burn7.x` lacks its netCDF C++
+    library in the lab's environment on both machines, and the runs' grid fields came from ExoPlaSim's Python
+    postprocessor with its transform compiled beside the runs; a reader of the GCM's raw output belongs to the runner's
+    work.
 - **Stage 5** runs the reference tools and so waits for a quiet machine.
   - The ledger takes about 40 minutes of solving on 6 threads, and the ledger step itself about 9 minutes.
     Its optics caches take 0.1–0.4 GB each (`notes/reference_radiation.md`, section 3).

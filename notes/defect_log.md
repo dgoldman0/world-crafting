@@ -64,8 +64,8 @@ corrected there. The companion note `verification_record.md` describes the check
 | A11 | CM1 r22.0 | The MM5 surface layer (`sfcmodel = 2`) sets its roughness lengths for heat and moisture over water alone and copies them to the output at every point, so `z0t` and `z0q` over land hold unset memory | 11-11, `lab` 3174a0e | None; a reader takes both over water alone | Output and domain averages alone: NaN or 9.5 × 10²² m over land in the lab's test builds; the model reads neither back, and no analysis of Terluna's or the lab's reads either | Open | L |
 | A12 | CM1 r22.0 | After a restart the large-scale nudging counts its windows again from the first, one a step, since the restart files keep no count (`lsnudge.F`, `solve1.F`) | 11-17, the lab's port of the damped gravity wave | `nudge_window_by_time` (0): the lab's series, patch 12, moves the count on at each step until the window holds the step's time; `gcm_site` writes it on for every forced case; the lab's job wrapper also writes each segment's windows from its start | Each one-day segment of Terluna's boxes after the first nudged its wind and held air toward earlier windows for as many steps as windows had passed: 35 steps, 47 minutes of model time, at the sea box's thirtieth; under a coupled wind, the damped gravity wave or the weak temperature gradient, the box's own ascent answers those windows too | Fixed in the lab's series; open upstream | L, R |
 | A13 | CM1 r22.0 | The restart files keep none of the radiation's diagnostics, so a restarted run writes the fluxes at the top and the ground, the cloud's forcing and fraction and the Sun's angles unset until its next radiation call | 11-18, the lab's fix of A12 | None | The model's state and every output after the next radiation call agree with the run done whole; the field outputs and domain means a run writes between a restart and that call carry the unset values. Checked on 11-29: no record behind Terluna's radiation readings fell inside the interval, so the paper leaves it out of its count | Open; met by no lunar reading | L |
-| A14 | ExoPlaSim 3.4.2 | Two clocks: the dynamics, and the physics' tendencies they carry, step `sidereal_day/ntspd` seconds (`delt` = 2π/`ntspd` in units of the rotation, `ww` = 2π/`sidereal_day`), while the physics' own clock, the surface, the slab sea and the Sun step `deltsec` = `day_24hr`/`mtspd` (plasim.f90) | 11-18, the lab's column driver | `NDYNSTEP` via `dynamics_step` (`plasim`): the lab's series, patch 22, steps the dynamics by the physics' step, `delt` = `ww` × `deltsec` | 0.27% on Earth's control; on the Moon the air advances 1,651 s a step against the ground's, the sea's and the Sun's 1,800 s, so that it lives a 27.3-day day under a 29.5-day Sun; on a 1.026-day Mars 0.50% more than the ground, where `ntspd` rounds the solar day's steps down. Each part balances its own rates, so the error falls on timing; unmeasured on any climate | Fixed in the lab's series, opt-in; the run that sizes the fix waits for the author; open upstream | L |
-| A15 | ExoPlaSim 3.4.2 | PlaSim turns each damping time τ into a rate of its scaled time with the 24-hour day, `day_24hr/(TWOPI*τ)`, while its scaled time runs on the sidereal day (`ww` = 2π/`sidereal_day`), so a stated τ acts over τ × `sidereal_day`/`day_24hr` of real time: the horizontal diffusion's four times, the Rayleigh friction `tfrc`, the Newtonian cooling `restim` and the top sponge `dampsp` (plasim.f90) | 11-29, the review of every use of the step for patch 22 | `NDAMPTIME` via `damping_times` (`plasim`): the lab's series, patch 23, converts each of the seven times with the sidereal day, `sidereal_day`/(2π τ) | 0.27% short on Earth's control and 2.6% long on Mars; 27.3 times long on the Moon, where the diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21 act over about 5.5, 30, 153 and 2.7 days and Terluna's friction of 20 and 100 days over 546 and 2,732. Unmeasured on any climate | Fixed in the lab's series, opt-in; the runs that size the fix wait for the author; open upstream | L |
+| A14 | ExoPlaSim 3.4.2 | Two clocks: the dynamics, and the physics' tendencies they carry, step `sidereal_day/ntspd` seconds (`delt` = 2π/`ntspd` in units of the rotation, `ww` = 2π/`sidereal_day`), while the physics' own clock, the surface, the slab sea and the Sun step `deltsec` = `day_24hr`/`mtspd` (plasim.f90) | 11-18, the lab's column driver | `NDYNSTEP` via `dynamics_step` (`plasim`): the lab's series, patch 22, steps the dynamics by the physics' step, `delt` = `ww` × `deltsec` | 0.27% on Earth's control; on the Moon the air advances 1,651 s a step against the ground's, the sea's and the Sun's 1,800 s, so that it lives a 27.3-day day under a 29.5-day Sun; on a 1.026-day Mars 0.50% more than the ground, where `ntspd` rounds the solar day's steps down. Each part balances its own rates, so the error falls on timing. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 0.53 K cooler over years 6–10 of ten, with 5.7% less column vapour and its rain within the noise | Fixed in the lab's series, opt-in; sized on the Open Moon; its default and the paper's count are the author's; open upstream | L |
+| A15 | ExoPlaSim 3.4.2 | PlaSim turns each damping time τ into a rate of its scaled time with the 24-hour day, `day_24hr/(TWOPI*τ)`, while its scaled time runs on the sidereal day (`ww` = 2π/`sidereal_day`), so a stated τ acts over τ × `sidereal_day`/`day_24hr` of real time: the horizontal diffusion's four times, the Rayleigh friction `tfrc`, the Newtonian cooling `restim` and the top sponge `dampsp` (plasim.f90) | 11-29, the review of every use of the step for patch 22 | `NDAMPTIME` via `damping_times` (`plasim`): the lab's series, patch 23, converts each of the seven times with the sidereal day, `sidereal_day`/(2π τ) | 0.27% short on Earth's control and 2.6% long on Mars; 27.3 times long on the Moon, where the diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21 act over about 5.5, 30, 153 and 2.7 days and Terluna's friction of 20 and 100 days over 546 and 2,732. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 7.5 K cooler over years 6–10 of ten and was still cooling, with half the column vapour, the flow aloft nearly stopped and the sea site's rain moved into the night | Fixed in the lab's series, opt-in; sized on the Open Moon, the diffusion's and the friction's shares unseparated; its default, the stated times and the paper's count are the author's; open upstream | L |
 | B1 | CM1 | `g = 9.81` in dynamics, RRTMG, CAPE and Morrison; Morrison fall speeds and caps at Earth's g | 09-27, 16319e1 | `TERLUNA_G` build constant, which the namelist's `world_g` replaces in the lab's series (patch 06, default the build's value); fall speeds × (g/9.81)^((B+1)/3) | Required for any lunar run | Fixed | R |
 | B2 | WRF-ELEC NSSL | `gr = 9.8` twice; fall-speed laws at Earth's g | 10-02 a21a615; 10-04 6027230 | `TERLUNA_G`, still compiled in beside the lab's patch 06; same scaling | Required | Fixed | R |
 | B3 | WRF-ELEC NSSL | Rain and cloud-ice ventilation tied to Earth fall-speed coefficients | 10-06, 1fa7f41 | Scaled at 11 places; no switch | Lunar rain evaporated 1.3–1.5× too fast | Fixed | R |
@@ -500,7 +500,7 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   sea and the Sun advance 1,800 s, so that the air's dynamics and physics run through 27.3 days of their own time in
   each 29.5-day day of the Sun. Each part balances its own rates, so a settled climate's means keep their balance; the
   error falls on timing, the night as the air lives it running about 8% short, and on the exchange between the air and
-  the ground at each step. Unmeasured on any climate.
+  the ground at each step. Sized on one climate (below).
 - **The departure's sign.** The dynamics' step is `sidereal_day/ntspd`, and `ntspd` counts the solar day's whole
   physics steps by integer division, so its rounding lengthens the dynamics' step by up to one step's share of the day.
   The sidereal day's shortfall, 1/N of ExoPlaSim's N days a year, outweighs it on Earth and the Moon; on a 1.026-day
@@ -517,11 +517,19 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   control and the Open Moon byte for byte; with the fix the model's own dump returned 1,800 s a step for the air on
   both and for the slab sea on Earth, where PlaSim's step returned 1,795.068 s and 1,650.763 s for the air; and the
   column of PlaSim's physics, reading the GCM's step from its namelist, still gives the GCM's physics bit for bit.
-  The fix's effect on a climate is unmeasured: a pair of two-year runs from one restart of a settled design climate,
-  identical but for the entry, sizes it at the author's word, and the paper counts A14 once that effect is known
-  (`PLAN.md`, 29 November 2026). Open upstream; any report is the author's decision. Patch 21's forcing of a column
-  folds PlaSim's two steps into its dynamics' tendencies, so a column whose physics equals the GCM's retraces the GCM
-  step by step under either step, and with the fix the forcing holds the dynamics' own tendencies.
+  Open upstream; any report is the author's decision. Patch 21's forcing of a column folds PlaSim's two steps into its
+  dynamics' tendencies, so a column whose physics equals the GCM's retraces the GCM step by step under either step,
+  and with the fix the forcing holds the dynamics' own tendencies.
+- **Sized** on 2026-11-30 by four runs of the lab's GCM on the Open Moon, ten model years each from Terluna's state at
+  year 49 of its turned design run: a baseline, each of the fixes of A14 and A15 alone, and both, on one build and 4
+  processes, read under rules fixed beforehand (`lab/validation/twin_runs_a14_a15.json`). Over years 6 to 10 the run
+  with patch 22's step stood 0.53 K below the baseline in the global surface temperature, where s, the standard
+  deviation of the baseline's five yearly values, was 0.25 K; its column vapour was 5.7% lower, the sunlight it absorbed
+  1.3 W/m² less and its largest zonal-mean wind 20.2 m/s against 22.9, while its rain, its net radiation at the top and
+  its cloud cover stayed within twice s. At the turned sea site the surface stood 0.48 K cooler and the gap's measures
+  moved within or near the noise, B_L by +0.46 K at night against an s of 0.24 K. No run had reached balance by year 10,
+  the baseline still warming 0.15 K a year, so these are differences between runs still adjusting. The paper's count of
+  A14, which waited on this effect (`PLAN.md`, 29 November 2026), and the fix's default are the author's decisions.
 
 ### A15. ExoPlaSim 3.4.2: the damping times count in rotations (L; fixed in the lab's series, opt-in)
 
@@ -540,7 +548,7 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   1.1, 5.6 and 0.1 days for divergence, vorticity, temperature and humidity (B36), damps over about 5.5, 30, 153 and
   2.7 days, and the Rayleigh friction that Terluna's runs state at the top two levels, 20 and 100 days, over 546 and
   2,732. B36's waves crossing the truncation 3.7 times faster than on Earth meet a damping 27 times slower besides.
-  Unmeasured on any climate.
+  Sized on one climate (below).
 - **Status.** Fixed in the lab's series by patch 23 (2026-11-30), behind `NDAMPTIME` of `plasim_nl`, whose default 0
   keeps PlaSim's conversion: with 1, `readnl` sets the conversion's day to the sidereal day and each of the seven
   conversions gives `sidereal_day`/(2π τ), so that each time acts over its stated length by the air's own clock. The
@@ -557,11 +565,28 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   study on a series before the patch can state its times multiplied by `day_24hr`/`sidereal_day`, 0.0366 on the Moon.
   The nudging time of the top level's temperature (`tnudget`, miscmod.f90) counts its days as sidereal days by another
   form, 2π × `tnudget`/`ww` seconds, and stays as PlaSim has it: the lab's writer states no entry of miscmod's, and
-  the `miscmod_namelist` of Terluna's turned design run is empty, so both run without the nudging. The fix's effect on
-  a climate is unmeasured: on the Moon it strengthens the diffusion and the top levels' friction 27.3 times at once,
-  and runs that share one baseline with patch 22's pair size it at the author's word. B36's run with the times
-  multiplied by 0.27 then takes the switch in place of a second factor. Whether the paper counts A15 among the
+  the `miscmod_namelist` of Terluna's turned design run is empty, so both run without the nudging. B36's run with the
+  times multiplied by 0.27 takes the switch in place of a second factor. Whether the paper counts A15 among the
   released codes' defects is open with the author. Open upstream; any report is the author's decision.
+- **Sized** on 2026-11-30 by the four runs of A14's entry, which share one baseline
+  (`lab/validation/twin_runs_a14_a15.json`). On the Moon the fix strengthens the diffusion and the top levels' friction
+  27.3 times at once, and the climate parted from the baseline's in the first year: over years 6 to 10 the run with
+  patch 23's conversion stood 7.5 K below the baseline in the global surface temperature (s 0.25 K) and 8.8 K below in
+  year 10, where it still cooled 0.44 K a year under a net loss of 2.9 W/m² at the top. Its column vapour was half the
+  baseline's, 179 against 360 kg/m², its rain 19% less and its cloud cover 0.42 against 0.47. The flow aloft nearly
+  stopped: the largest zonal-mean wind fell from 22.9 m/s at σ 0.12 to 7.0 m/s at σ 0.21, the root-mean-square wind on
+  the top two levels from 5.8 and 18.9 m/s to 0.8 and 4.1, and the kinetic energy at σ 0.5 to 16% of the baseline's; the
+  air cooled 13–16 K above σ 0.4 against 7.9 K at the lowest level, and the surface at 86° N stood 4.8 K below the
+  tropics', where the baseline held it within 0.7 K. At the turned sea site the rain moved from the afternoon into the
+  night, whose share rose from 0.17 to 0.79, B_L rose 3.7 K by night to −6.5 K, and the lowest level's θe excess over
+  its boundary layer's mean fell from 5.9 to 2.7 K. With both fixes the run followed the damping's, 7.8 K below the
+  baseline, the two adding within the noise in the surface temperature, the rain and the vapour. The largest wind of any
+  output stayed at 58% of the advective limit with the fix, in the first year, and at 14–20 m/s afterwards, against the
+  baseline's 66%. The runs leave three things open: where the model settles, since none reached balance; the diffusion's
+  share against the friction's, which a run with the fix and the friction's stated times multiplied by 27.3 would show;
+  and the stated times themselves, PlaSim's for Earth with a friction of 20 and 100 days on the top two levels, which
+  the fix makes act as stated and which were chosen for Earth and for PlaSim's twenty levels. The fix's default, those
+  times and the paper's count are the author's decisions.
 
 ## (b) Earth constants, units, geometry and fitted forms in upstream code
 
