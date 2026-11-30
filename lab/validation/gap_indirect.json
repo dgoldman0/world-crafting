@@ -1,0 +1,1706 @@
+{
+ "what": "Indirect studies of the night's gap over the Near-side Sea, 2026-11-30: its measures in pressure and in dimensionless form (A), the column's budgets (B), with the Earth profile the two measures were read on",
+ "evidence": "calculations on existing output of the lab's GCM (the forcing run's lunar day; the twin runs, years 6 to 10) and of Terluna's CM1 sea boxes, read only; no model run; boxes and GCM rows belong to different forcing climates",
+ "rules": {
+  "file": "agents/gap_indirect/rules.md on the research drive",
+  "fixed": "2026-11-30 14:48 EST",
+  "amendments": 2,
+  "sha256": "68b1b0b8ddffaf5493653ecbf487a7c47ad2d04137e64aec3a63c2049ad96881"
+ },
+ "full_records": {
+  "rescaling.json": "bb7e7bb2dddc130102997668fea066ae58dd7b9fb1c12523934f0dc9eaedabf1",
+  "budget.json": "674fa4c0c3840adf5d6392894996d38deee7f8f17ac9aa693ba75bcbe10a1c7f",
+  "night_trend.json": "47e5b7c94e2abbc3e4ff8e14f887c2b6614c67201058edc1fb24bb043fd528e6",
+  "box_less_target.json": "e53bc1d37a4ad6f1e9cceead4bd9cdadd888e971d1d4242922593ec9e7bb19dc",
+  "earth_bomex.json": "5f9764d8cd2a4248233ef313787abb4575a3f38dbc61cbbba7b465ef5b78065e"
+ },
+ "gravity_m_s2": 1.62421067065339,
+ "stretch": 6.037794343547173,
+ "study_a": {
+  "after_midnight": [
+   {
+    "source": "column, unchanged",
+    "mixed_depth_km": 4.6439,
+    "depth_pressure_hpa": 101.239,
+    "depth_share_of_ps": 0.0832,
+    "depth_over_scale_height": 0.0869,
+    "earth_equivalent_depth_km": 0.7691,
+    "vapour_low_g_kg": 14.5102,
+    "vapour_fall_g_kg": 5.2545,
+    "vapour_fall_share": 0.3621,
+    "excess_k": 5.2541,
+    "sensible_w_m2": 9.7011,
+    "evaporation_mm_day": 3.1053,
+    "wstar_m_s": 0.6705,
+    "turnover_h": 1.9239,
+    "earth_equivalent_turnover_h": 0.3186,
+    "k_at_m": 1830.0575,
+    "k_m2_s": 52.2518,
+    "k_over_wstar_h": 0.0168,
+    "third_mixing_time_h": 12.7388,
+    "surface_pressure_hpa": 1216.4768
+   },
+   {
+    "source": "column, lengths x 6.04",
+    "mixed_depth_km": 4.3853,
+    "depth_pressure_hpa": 95.6094,
+    "depth_share_of_ps": 0.0786,
+    "depth_over_scale_height": 0.0819,
+    "earth_equivalent_depth_km": 0.7263,
+    "vapour_low_g_kg": 14.3332,
+    "vapour_fall_g_kg": 5.5363,
+    "vapour_fall_share": 0.3863,
+    "excess_k": 4.5494,
+    "sensible_w_m2": 6.9473,
+    "evaporation_mm_day": 2.6684,
+    "wstar_m_s": 0.6035,
+    "turnover_h": 2.0184,
+    "earth_equivalent_turnover_h": 0.3343,
+    "k_at_m": 1832.7071,
+    "k_m2_s": 49.1933,
+    "k_over_wstar_h": 0.0186,
+    "third_mixing_time_h": 12.0654,
+    "surface_pressure_hpa": 1216.4768
+   },
+   {
+    "source": "column, nonlocal scheme",
+    "mixed_depth_km": 4.5786,
+    "depth_pressure_hpa": 99.7078,
+    "depth_share_of_ps": 0.082,
+    "depth_over_scale_height": 0.0855,
+    "earth_equivalent_depth_km": 0.7583,
+    "vapour_low_g_kg": 13.8034,
+    "vapour_fall_g_kg": 3.8823,
+    "vapour_fall_share": 0.2813,
+    "excess_k": 3.0182,
+    "sensible_w_m2": 6.088,
+    "evaporation_mm_day": 2.5844,
+    "wstar_m_s": 0.5947,
+    "turnover_h": 2.1387,
+    "earth_equivalent_turnover_h": 0.3542,
+    "k_at_m": 1832.8811,
+    "k_m2_s": 205.3706,
+    "k_over_wstar_h": 0.0754,
+    "third_mixing_time_h": 3.1505,
+    "surface_pressure_hpa": 1216.4768
+   },
+   {
+    "source": "GCM, forcing run",
+    "mixed_depth_km": 4.2557,
+    "depth_pressure_hpa": 92.8421,
+    "depth_share_of_ps": 0.0763,
+    "depth_over_scale_height": 0.0794,
+    "earth_equivalent_depth_km": 0.7048,
+    "vapour_low_g_kg": 14.9868,
+    "vapour_fall_g_kg": 5.7343,
+    "vapour_fall_share": 0.3826,
+    "excess_k": 5.5151,
+    "sensible_w_m2": 9.7011,
+    "evaporation_mm_day": 3.1053,
+    "wstar_m_s": 0.6514,
+    "turnover_h": 1.8147,
+    "earth_equivalent_turnover_h": 0.3006,
+    "surface_pressure_hpa": 1216.4768
+   },
+   {
+    "source": "GCM, twin base years 6-10",
+    "mixed_depth_km": 4.3236,
+    "depth_pressure_hpa": 93.2556,
+    "depth_share_of_ps": 0.0767,
+    "depth_over_scale_height": 0.0798,
+    "earth_equivalent_depth_km": 0.7161,
+    "vapour_low_g_kg": 17.558,
+    "vapour_fall_g_kg": 6.6987,
+    "vapour_fall_share": 0.3815,
+    "excess_k": 6.9532,
+    "sensible_w_m2": 6.487,
+    "evaporation_mm_day": 2.7474,
+    "wstar_m_s": 0.5968,
+    "turnover_h": 2.0124,
+    "earth_equivalent_turnover_h": 0.3333,
+    "surface_pressure_hpa": 1215.9625
+   },
+   {
+    "source": "turned (the reference)",
+    "mixed_depth_km": 3.2398,
+    "depth_pressure_hpa": 71.2734,
+    "depth_share_of_ps": 0.0588,
+    "depth_over_scale_height": 0.0606,
+    "earth_equivalent_depth_km": 0.5366,
+    "vapour_low_g_kg": 14.0055,
+    "vapour_fall_g_kg": 3.629,
+    "vapour_fall_share": 0.2591,
+    "excess_k": 2.7732,
+    "sensible_w_m2": 4.7439,
+    "evaporation_mm_day": 2.0358,
+    "wstar_m_s": 0.4883,
+    "turnover_h": 1.8429,
+    "earth_equivalent_turnover_h": 0.3052,
+    "k_at_m": 1108.0,
+    "k_m2_s": 141.8202,
+    "k_over_wstar_h": 0.0896,
+    "third_mixing_time_h": 2.2843,
+    "surface_pressure_hpa": 1211.608,
+    "rain_below_cloud": {
+     "lcl_m": 5461.8152,
+     "rain_flux_at_lcl": 0.0,
+     "rain_flux_lowest_level": 0.0,
+     "share_lost_below_cloud": 0.1877,
+     "fall_speed_key": "cavg_vtr",
+     "fall_speed_m_s": 4.423,
+     "fall_time_h": 0.343,
+     "earth_equivalent_fall_time_h": 0.0231
+    }
+   },
+   {
+    "source": "design years, imposed",
+    "mixed_depth_km": 5.0182,
+    "depth_pressure_hpa": 109.2934,
+    "depth_share_of_ps": 0.0902,
+    "depth_over_scale_height": 0.0945,
+    "earth_equivalent_depth_km": 0.8311,
+    "vapour_low_g_kg": 14.2573,
+    "vapour_fall_g_kg": 3.1658,
+    "vapour_fall_share": 0.222,
+    "excess_k": 2.964,
+    "sensible_w_m2": 5.3518,
+    "evaporation_mm_day": 1.9606,
+    "wstar_m_s": 0.5745,
+    "turnover_h": 2.4265,
+    "earth_equivalent_turnover_h": 0.4019,
+    "surface_pressure_hpa": 1212.2366,
+    "rain_below_cloud": {
+     "lcl_m": 4916.4454,
+     "rain_flux_at_lcl": 0.0,
+     "rain_flux_lowest_level": 0.0,
+     "share_lost_below_cloud": 0.1715,
+     "fall_speed_key": "cavg_vtr",
+     "fall_speed_m_s": 4.1294,
+     "fall_time_h": 0.3307,
+     "earth_equivalent_fall_time_h": 0.0223
+    }
+   },
+   {
+    "source": "dgw",
+    "mixed_depth_km": 3.5257,
+    "depth_pressure_hpa": 77.6479,
+    "depth_share_of_ps": 0.0639,
+    "depth_over_scale_height": 0.0661,
+    "earth_equivalent_depth_km": 0.5839,
+    "vapour_low_g_kg": 15.0796,
+    "vapour_fall_g_kg": 0.222,
+    "vapour_fall_share": 0.0147,
+    "excess_k": -0.7318,
+    "sensible_w_m2": 6.0566,
+    "evaporation_mm_day": 1.9367,
+    "wstar_m_s": 0.5223,
+    "turnover_h": 1.8751,
+    "earth_equivalent_turnover_h": 0.3106,
+    "surface_pressure_hpa": 1214.5991,
+    "rain_below_cloud": {
+     "lcl_m": 4152.6487,
+     "rain_flux_at_lcl": 0.0,
+     "rain_flux_lowest_level": 0.0,
+     "share_lost_below_cloud": 0.1663,
+     "fall_speed_key": "cavg_vtr",
+     "fall_speed_m_s": 2.9288,
+     "fall_time_h": 0.3938,
+     "earth_equivalent_fall_time_h": 0.0265
+    }
+   },
+   {
+    "source": "october",
+    "mixed_depth_km": 6.4798,
+    "depth_pressure_hpa": 141.0884,
+    "depth_share_of_ps": 0.1163,
+    "depth_over_scale_height": 0.1237,
+    "earth_equivalent_depth_km": 1.0732,
+    "vapour_low_g_kg": 11.4425,
+    "vapour_fall_g_kg": 0.3442,
+    "vapour_fall_share": 0.0301,
+    "excess_k": 0.5766,
+    "sensible_w_m2": 8.3417,
+    "evaporation_mm_day": 3.077,
+    "wstar_m_s": 0.7249,
+    "turnover_h": 2.4829,
+    "earth_equivalent_turnover_h": 0.4112,
+    "surface_pressure_hpa": 1212.7602,
+    "rain_below_cloud": {
+     "lcl_m": 5765.0704,
+     "rain_flux_at_lcl": 0.0,
+     "rain_flux_lowest_level": 0.0,
+     "share_lost_below_cloud": 0.5026,
+     "fall_speed_key": "cavg_vtr",
+     "fall_speed_m_s": 3.1119,
+     "fall_time_h": 0.5146,
+     "earth_equivalent_fall_time_h": 0.0347
+    }
+   }
+  ],
+  "afternoon": [
+   {
+    "source": "column, unchanged",
+    "mixed_depth_km": 2.5788,
+    "depth_pressure_hpa": 56.5939,
+    "depth_share_of_ps": 0.0466,
+    "depth_over_scale_height": 0.0477,
+    "earth_equivalent_depth_km": 0.4271,
+    "vapour_low_g_kg": 14.3491,
+    "vapour_fall_g_kg": 3.2197,
+    "vapour_fall_share": 0.2244,
+    "excess_k": 4.5146,
+    "sensible_w_m2": 9.5145,
+    "evaporation_mm_day": 5.0335,
+    "wstar_m_s": 0.5911,
+    "turnover_h": 1.2118,
+    "earth_equivalent_turnover_h": 0.2007,
+    "k_at_m": 639.7452,
+    "k_m2_s": 19.9481,
+    "k_over_wstar_h": 0.0131,
+    "third_mixing_time_h": 10.2891,
+    "surface_pressure_hpa": 1215.4241
+   },
+   {
+    "source": "column, lengths x 6.04",
+    "mixed_depth_km": 2.5583,
+    "depth_pressure_hpa": 56.1515,
+    "depth_share_of_ps": 0.0462,
+    "depth_over_scale_height": 0.0473,
+    "earth_equivalent_depth_km": 0.4237,
+    "vapour_low_g_kg": 13.9271,
+    "vapour_fall_g_kg": 2.8005,
+    "vapour_fall_share": 0.2011,
+    "excess_k": 3.7968,
+    "sensible_w_m2": 8.6814,
+    "evaporation_mm_day": 4.8906,
+    "wstar_m_s": 0.5781,
+    "turnover_h": 1.2292,
+    "earth_equivalent_turnover_h": 0.2036,
+    "k_at_m": 639.7147,
+    "k_m2_s": 36.5498,
+    "k_over_wstar_h": 0.0247,
+    "third_mixing_time_h": 5.5266,
+    "surface_pressure_hpa": 1215.4241
+   },
+   {
+    "source": "column, nonlocal scheme",
+    "mixed_depth_km": 2.8431,
+    "depth_pressure_hpa": 62.3124,
+    "depth_share_of_ps": 0.0513,
+    "depth_over_scale_height": 0.0526,
+    "earth_equivalent_depth_km": 0.4709,
+    "vapour_low_g_kg": 13.3317,
+    "vapour_fall_g_kg": 1.7515,
+    "vapour_fall_share": 0.1314,
+    "excess_k": 0.7543,
+    "sensible_w_m2": 8.231,
+    "evaporation_mm_day": 5.0222,
+    "wstar_m_s": 0.5968,
+    "turnover_h": 1.3234,
+    "earth_equivalent_turnover_h": 0.2192,
+    "k_at_m": 639.6303,
+    "k_m2_s": 85.9391,
+    "k_over_wstar_h": 0.0507,
+    "third_mixing_time_h": 2.9031,
+    "surface_pressure_hpa": 1215.4241
+   },
+   {
+    "source": "GCM, forcing run",
+    "mixed_depth_km": 2.1478,
+    "depth_pressure_hpa": 47.2593,
+    "depth_share_of_ps": 0.0389,
+    "depth_over_scale_height": 0.0397,
+    "earth_equivalent_depth_km": 0.3557,
+    "vapour_low_g_kg": 14.3476,
+    "vapour_fall_g_kg": 3.0887,
+    "vapour_fall_share": 0.2153,
+    "excess_k": 4.1271,
+    "sensible_w_m2": 9.5145,
+    "evaporation_mm_day": 5.0335,
+    "wstar_m_s": 0.5562,
+    "turnover_h": 1.0726,
+    "earth_equivalent_turnover_h": 0.1776,
+    "surface_pressure_hpa": 1215.4241
+   },
+   {
+    "source": "GCM, twin base years 6-10",
+    "mixed_depth_km": 2.4275,
+    "depth_pressure_hpa": 52.8577,
+    "depth_share_of_ps": 0.0435,
+    "depth_over_scale_height": 0.0445,
+    "earth_equivalent_depth_km": 0.4021,
+    "vapour_low_g_kg": 17.5485,
+    "vapour_fall_g_kg": 3.5901,
+    "vapour_fall_share": 0.2046,
+    "excess_k": 4.7342,
+    "sensible_w_m2": 12.9355,
+    "evaporation_mm_day": 5.9083,
+    "wstar_m_s": 0.6274,
+    "turnover_h": 1.0748,
+    "earth_equivalent_turnover_h": 0.178,
+    "surface_pressure_hpa": 1215.2552
+   },
+   {
+    "source": "turned (the reference)",
+    "mixed_depth_km": 1.5759,
+    "depth_pressure_hpa": 35.0043,
+    "depth_share_of_ps": 0.0289,
+    "depth_over_scale_height": 0.0293,
+    "earth_equivalent_depth_km": 0.261,
+    "vapour_low_g_kg": 14.566,
+    "vapour_fall_g_kg": 2.9273,
+    "vapour_fall_share": 0.201,
+    "excess_k": 4.047,
+    "sensible_w_m2": 6.2466,
+    "evaporation_mm_day": 2.925,
+    "wstar_m_s": 0.4268,
+    "turnover_h": 1.0256,
+    "earth_equivalent_turnover_h": 0.1699,
+    "k_at_m": 500.0,
+    "k_m2_s": 29.8088,
+    "k_over_wstar_h": 0.0443,
+    "third_mixing_time_h": 2.5713,
+    "surface_pressure_hpa": 1211.8205,
+    "rain_below_cloud": {
+     "lcl_m": 5250.654,
+     "rain_flux_at_lcl": 0.0001,
+     "rain_flux_lowest_level": 0.0,
+     "share_lost_below_cloud": 0.1895,
+     "fall_speed_key": "cavg_vtr",
+     "fall_speed_m_s": 4.4073,
+     "fall_time_h": 0.3309,
+     "earth_equivalent_fall_time_h": 0.0223
+    }
+   },
+   {
+    "source": "design years, imposed",
+    "mixed_depth_km": 2.1625,
+    "depth_pressure_hpa": 47.8177,
+    "depth_share_of_ps": 0.0394,
+    "depth_over_scale_height": 0.0402,
+    "earth_equivalent_depth_km": 0.3582,
+    "vapour_low_g_kg": 13.3957,
+    "vapour_fall_g_kg": 1.8666,
+    "vapour_fall_share": 0.1393,
+    "excess_k": 2.6394,
+    "sensible_w_m2": 6.0245,
+    "evaporation_mm_day": 4.3043,
+    "wstar_m_s": 0.5054,
+    "turnover_h": 1.1887,
+    "earth_equivalent_turnover_h": 0.1969,
+    "surface_pressure_hpa": 1212.3385,
+    "rain_below_cloud": {
+     "lcl_m": 6565.8459,
+     "rain_flux_at_lcl": 0.0001,
+     "rain_flux_lowest_level": 0.0,
+     "share_lost_below_cloud": 0.2184,
+     "fall_speed_key": "cavg_vtr",
+     "fall_speed_m_s": 4.307,
+     "fall_time_h": 0.4235,
+     "earth_equivalent_fall_time_h": 0.0285
+    }
+   },
+   {
+    "source": "dgw",
+    "mixed_depth_km": 2.9323,
+    "depth_pressure_hpa": 64.8796,
+    "depth_share_of_ps": 0.0534,
+    "depth_over_scale_height": 0.0549,
+    "earth_equivalent_depth_km": 0.4857,
+    "vapour_low_g_kg": 16.0201,
+    "vapour_fall_g_kg": 1.1642,
+    "vapour_fall_share": 0.0727,
+    "excess_k": 0.3892,
+    "sensible_w_m2": 13.1538,
+    "evaporation_mm_day": 3.4938,
+    "wstar_m_s": 0.6218,
+    "turnover_h": 1.31,
+    "earth_equivalent_turnover_h": 0.217,
+    "surface_pressure_hpa": 1215.3544,
+    "rain_below_cloud": {
+     "lcl_m": 3229.8914,
+     "rain_flux_at_lcl": 0.0001,
+     "rain_flux_lowest_level": 0.0001,
+     "share_lost_below_cloud": 0.1063,
+     "fall_speed_key": "cavg_vtr",
+     "fall_speed_m_s": 3.047,
+     "fall_time_h": 0.2945,
+     "earth_equivalent_fall_time_h": 0.0198
+    }
+   },
+   {
+    "source": "october",
+    "mixed_depth_km": 2.6391,
+    "depth_pressure_hpa": 58.5821,
+    "depth_share_of_ps": 0.0483,
+    "depth_over_scale_height": 0.0495,
+    "earth_equivalent_depth_km": 0.4371,
+    "vapour_low_g_kg": 11.2591,
+    "vapour_fall_g_kg": 1.0783,
+    "vapour_fall_share": 0.0958,
+    "excess_k": 1.1147,
+    "sensible_w_m2": 2.0343,
+    "evaporation_mm_day": 2.7915,
+    "wstar_m_s": 0.4337,
+    "turnover_h": 1.6904,
+    "earth_equivalent_turnover_h": 0.28,
+    "surface_pressure_hpa": 1212.5194,
+    "rain_below_cloud": {
+     "lcl_m": 7317.7384,
+     "rain_flux_at_lcl": 0.0,
+     "rain_flux_lowest_level": 0.0,
+     "share_lost_below_cloud": 0.2807,
+     "fall_speed_key": "cavg_vtr",
+     "fall_speed_m_s": 4.0937,
+     "fall_time_h": 0.4965,
+     "earth_equivalent_fall_time_h": 0.0335
+    }
+   }
+  ]
+ },
+ "study_a_what_counts": {
+  "after_midnight": {
+   "mixed_depth_km": {
+    "boxes_range": [
+     3.2397757419701927,
+     6.479845021370605
+    ],
+    "reference": 3.2398,
+    "column, unchanged": {
+     "value": 4.6439,
+     "survives": false,
+     "difference_from_reference": 1.4042
+    },
+    "column, nonlocal scheme": {
+     "value": 4.5786,
+     "survives": false,
+     "difference_from_reference": 1.3388
+    },
+    "GCM, forcing run": {
+     "value": 4.2557,
+     "survives": false,
+     "difference_from_reference": 1.0159
+    },
+    "GCM, twin base years 6-10": {
+     "value": 4.3236,
+     "survives": false,
+     "difference_from_reference": 1.0838
+    }
+   },
+   "depth_share_of_ps": {
+    "boxes_range": [
+     0.058825458495096794,
+     0.11633661701744669
+    ],
+    "reference": 0.0588,
+    "column, unchanged": {
+     "value": 0.0832,
+     "survives": false,
+     "difference_from_reference": 0.0244
+    },
+    "column, nonlocal scheme": {
+     "value": 0.082,
+     "survives": false,
+     "difference_from_reference": 0.0231
+    },
+    "GCM, forcing run": {
+     "value": 0.0763,
+     "survives": false,
+     "difference_from_reference": 0.0175
+    },
+    "GCM, twin base years 6-10": {
+     "value": 0.0767,
+     "survives": false,
+     "difference_from_reference": 0.0179
+    }
+   },
+   "earth_equivalent_depth_km": {
+    "boxes_range": [
+     0.5365826587705272,
+     1.0732139342069293
+    ],
+    "reference": 0.5366,
+    "column, unchanged": {
+     "value": 0.7691,
+     "survives": false,
+     "difference_from_reference": 0.2326
+    },
+    "column, nonlocal scheme": {
+     "value": 0.7583,
+     "survives": false,
+     "difference_from_reference": 0.2217
+    },
+    "GCM, forcing run": {
+     "value": 0.7048,
+     "survives": false,
+     "difference_from_reference": 0.1683
+    },
+    "GCM, twin base years 6-10": {
+     "value": 0.7161,
+     "survives": false,
+     "difference_from_reference": 0.1795
+    }
+   },
+   "vapour_fall_g_kg": {
+    "boxes_range": [
+     0.22204443235600735,
+     3.6289886119006862
+    ],
+    "reference": 3.629,
+    "column, unchanged": {
+     "value": 5.2545,
+     "survives": true,
+     "difference_from_reference": 1.6255
+    },
+    "column, nonlocal scheme": {
+     "value": 3.8823,
+     "survives": true,
+     "difference_from_reference": 0.2534
+    },
+    "GCM, forcing run": {
+     "value": 5.7343,
+     "survives": true,
+     "difference_from_reference": 2.1053
+    },
+    "GCM, twin base years 6-10": {
+     "value": 6.6987,
+     "survives": true,
+     "difference_from_reference": 3.0697
+    }
+   },
+   "vapour_fall_share": {
+    "boxes_range": [
+     0.014724776887085216,
+     0.25911121415055677
+    ],
+    "reference": 0.2591,
+    "column, unchanged": {
+     "value": 0.3621,
+     "survives": true,
+     "difference_from_reference": 0.103
+    },
+    "column, nonlocal scheme": {
+     "value": 0.2813,
+     "survives": true,
+     "difference_from_reference": 0.0221
+    },
+    "GCM, forcing run": {
+     "value": 0.3826,
+     "survives": true,
+     "difference_from_reference": 0.1235
+    },
+    "GCM, twin base years 6-10": {
+     "value": 0.3815,
+     "survives": true,
+     "difference_from_reference": 0.1224
+    }
+   },
+   "excess_k": {
+    "boxes_range": [
+     -0.7317592452495051,
+     2.963969071826782
+    ],
+    "reference": 2.7732,
+    "column, unchanged": {
+     "value": 5.2541,
+     "survives": true,
+     "difference_from_reference": 2.4809
+    },
+    "column, nonlocal scheme": {
+     "value": 3.0182,
+     "survives": true,
+     "difference_from_reference": 0.245
+    },
+    "GCM, forcing run": {
+     "value": 5.5151,
+     "survives": true,
+     "difference_from_reference": 2.7419
+    },
+    "GCM, twin base years 6-10": {
+     "value": 6.9532,
+     "survives": true,
+     "difference_from_reference": 4.1801
+    }
+   },
+   "turnover_h": {
+    "boxes_range": [
+     1.8429146932060652,
+     2.4829259661879313
+    ],
+    "reference": 1.8429,
+    "column, unchanged": {
+     "value": 1.9239,
+     "survives": false,
+     "difference_from_reference": 0.081
+    },
+    "column, nonlocal scheme": {
+     "value": 2.1387,
+     "survives": false,
+     "difference_from_reference": 0.2958
+    },
+    "GCM, forcing run": {
+     "value": 1.8147,
+     "survives": true,
+     "difference_from_reference": -0.0282
+    },
+    "GCM, twin base years 6-10": {
+     "value": 2.0124,
+     "survives": false,
+     "difference_from_reference": 0.1695
+    }
+   },
+   "wstar_m_s": {
+    "boxes_range": [
+     0.4883230403558375,
+     0.7249337978225026
+    ],
+    "reference": 0.4883,
+    "column, unchanged": {
+     "value": 0.6705,
+     "survives": false,
+     "difference_from_reference": 0.1822
+    },
+    "column, nonlocal scheme": {
+     "value": 0.5947,
+     "survives": false,
+     "difference_from_reference": 0.1064
+    },
+    "GCM, forcing run": {
+     "value": 0.6514,
+     "survives": false,
+     "difference_from_reference": 0.1631
+    },
+    "GCM, twin base years 6-10": {
+     "value": 0.5968,
+     "survives": false,
+     "difference_from_reference": 0.1085
+    }
+   }
+  },
+  "afternoon": {
+   "mixed_depth_km": {
+    "boxes_range": [
+     1.575866325290393,
+     2.9322870208245133
+    ],
+    "reference": 1.5759,
+    "column, unchanged": {
+     "value": 2.5788,
+     "survives": false,
+     "difference_from_reference": 1.0029
+    },
+    "column, nonlocal scheme": {
+     "value": 2.8431,
+     "survives": false,
+     "difference_from_reference": 1.2673
+    },
+    "GCM, forcing run": {
+     "value": 2.1478,
+     "survives": false,
+     "difference_from_reference": 0.5719
+    },
+    "GCM, twin base years 6-10": {
+     "value": 2.4275,
+     "survives": false,
+     "difference_from_reference": 0.8517
+    }
+   },
+   "depth_share_of_ps": {
+    "boxes_range": [
+     0.028885751006673677,
+     0.05338330954253767
+    ],
+    "reference": 0.0289,
+    "column, unchanged": {
+     "value": 0.0466,
+     "survives": false,
+     "difference_from_reference": 0.0177
+    },
+    "column, nonlocal scheme": {
+     "value": 0.0513,
+     "survives": false,
+     "difference_from_reference": 0.0224
+    },
+    "GCM, forcing run": {
+     "value": 0.0389,
+     "survives": false,
+     "difference_from_reference": 0.01
+    },
+    "GCM, twin base years 6-10": {
+     "value": 0.0435,
+     "survives": false,
+     "difference_from_reference": 0.0146
+    }
+   },
+   "earth_equivalent_depth_km": {
+    "boxes_range": [
+     0.2610003315158594,
+     0.485655332722348
+    ],
+    "reference": 0.261,
+    "column, unchanged": {
+     "value": 0.4271,
+     "survives": false,
+     "difference_from_reference": 0.1661
+    },
+    "column, nonlocal scheme": {
+     "value": 0.4709,
+     "survives": false,
+     "difference_from_reference": 0.2099
+    },
+    "GCM, forcing run": {
+     "value": 0.3557,
+     "survives": false,
+     "difference_from_reference": 0.0947
+    },
+    "GCM, twin base years 6-10": {
+     "value": 0.4021,
+     "survives": false,
+     "difference_from_reference": 0.1411
+    }
+   },
+   "vapour_fall_g_kg": {
+    "boxes_range": [
+     1.078288790654648,
+     2.9272534190537147
+    ],
+    "reference": 2.9273,
+    "column, unchanged": {
+     "value": 3.2197,
+     "survives": true,
+     "difference_from_reference": 0.2924
+    },
+    "column, nonlocal scheme": {
+     "value": 1.7515,
+     "survives": false,
+     "difference_from_reference": -1.1757
+    },
+    "GCM, forcing run": {
+     "value": 3.0887,
+     "survives": true,
+     "difference_from_reference": 0.1614
+    },
+    "GCM, twin base years 6-10": {
+     "value": 3.5901,
+     "survives": true,
+     "difference_from_reference": 0.6628
+    }
+   },
+   "vapour_fall_share": {
+    "boxes_range": [
+     0.07266877044535164,
+     0.20096513128744883
+    ],
+    "reference": 0.201,
+    "column, unchanged": {
+     "value": 0.2244,
+     "survives": true,
+     "difference_from_reference": 0.0234
+    },
+    "column, nonlocal scheme": {
+     "value": 0.1314,
+     "survives": false,
+     "difference_from_reference": -0.0696
+    },
+    "GCM, forcing run": {
+     "value": 0.2153,
+     "survives": true,
+     "difference_from_reference": 0.0143
+    },
+    "GCM, twin base years 6-10": {
+     "value": 0.2046,
+     "survives": true,
+     "difference_from_reference": 0.0036
+    }
+   },
+   "excess_k": {
+    "boxes_range": [
+     0.38921992743457,
+     4.046956309320816
+    ],
+    "reference": 4.047,
+    "column, unchanged": {
+     "value": 4.5146,
+     "survives": true,
+     "difference_from_reference": 0.4676
+    },
+    "column, nonlocal scheme": {
+     "value": 0.7543,
+     "survives": false,
+     "difference_from_reference": -3.2926
+    },
+    "GCM, forcing run": {
+     "value": 4.1271,
+     "survives": true,
+     "difference_from_reference": 0.0801
+    },
+    "GCM, twin base years 6-10": {
+     "value": 4.7342,
+     "survives": true,
+     "difference_from_reference": 0.6873
+    }
+   },
+   "turnover_h": {
+    "boxes_range": [
+     1.0255732732981044,
+     1.6903767022883247
+    ],
+    "reference": 1.0256,
+    "column, unchanged": {
+     "value": 1.2118,
+     "survives": false,
+     "difference_from_reference": 0.1862
+    },
+    "column, nonlocal scheme": {
+     "value": 1.3234,
+     "survives": false,
+     "difference_from_reference": 0.2978
+    },
+    "GCM, forcing run": {
+     "value": 1.0726,
+     "survives": false,
+     "difference_from_reference": 0.047
+    },
+    "GCM, twin base years 6-10": {
+     "value": 1.0748,
+     "survives": false,
+     "difference_from_reference": 0.0493
+    }
+   },
+   "wstar_m_s": {
+    "boxes_range": [
+     0.42682532522155486,
+     0.621779475583008
+    ],
+    "reference": 0.4268,
+    "column, unchanged": {
+     "value": 0.5911,
+     "survives": false,
+     "difference_from_reference": 0.1643
+    },
+    "column, nonlocal scheme": {
+     "value": 0.5968,
+     "survives": false,
+     "difference_from_reference": 0.1699
+    },
+    "GCM, forcing run": {
+     "value": 0.5562,
+     "survives": false,
+     "difference_from_reference": 0.1294
+    },
+    "GCM, twin base years 6-10": {
+     "value": 0.6274,
+     "survives": true,
+     "difference_from_reference": 0.2005
+    }
+   }
+  }
+ },
+ "earth_bomex": {
+  "source": "BOMEX initial profile, Siebesma et al. 2003 (trade cumulus over the ocean)",
+  "sigma_levels": [
+   0.99415,
+   0.8891499936580658
+  ],
+  "heights_m": [
+   52.003514878233446,
+   1025.8095890153181
+  ],
+  "height_of_sigma_085_m": 1411.9422,
+  "vapour_low_g_kg": 17.2216,
+  "vapour_fall_g_kg": 3.6915,
+  "vapour_fall_share": 0.2144,
+  "excess_k": 5.2549
+ },
+ "study_b": {
+  "gcm": {
+   "forcing run (one lunar day)": {
+    "night": {
+     "radiation_w_m2": -183.9054,
+     "solar_absorbed_by_air_w_m2": 1.2301,
+     "thermal_cooling_of_air_w_m2": -185.1355,
+     "sensible_w_m2": 7.8256,
+     "condensation_w_m2": 10.1757,
+     "storage_energy_w_m2": 9.2097,
+     "large_scale_energy_residual_w_m2": 175.1137,
+     "evaporation_mm_day": 2.9887,
+     "rain_mm_day": 0.3515,
+     "storage_vapour_mm_day": -3.2937,
+     "large_scale_vapour_residual_mm_day": -5.9309,
+     "records": 142
+    },
+    "day": {
+     "radiation_w_m2": 44.2766,
+     "solar_absorbed_by_air_w_m2": 230.9753,
+     "thermal_cooling_of_air_w_m2": -186.6987,
+     "sensible_w_m2": 10.5892,
+     "condensation_w_m2": 17.7133,
+     "storage_energy_w_m2": -19.2749,
+     "large_scale_energy_residual_w_m2": -91.854,
+     "evaporation_mm_day": 4.7508,
+     "rain_mm_day": 0.6119,
+     "storage_vapour_mm_day": 5.2634,
+     "large_scale_vapour_residual_mm_day": 1.1245,
+     "records": 143
+    }
+   },
+   "base": {
+    "night": {
+     "radiation_w_m2": -185.6983,
+     "solar_absorbed_by_air_w_m2": 3.5524,
+     "thermal_cooling_of_air_w_m2": -189.2508,
+     "sensible_w_m2": 7.0254,
+     "condensation_w_m2": 11.9951,
+     "storage_energy_w_m2": 15.2195,
+     "large_scale_energy_residual_w_m2": 181.8974,
+     "evaporation_mm_day": 3.1033,
+     "rain_mm_day": 0.4144,
+     "storage_vapour_mm_day": -3.9323,
+     "large_scale_vapour_residual_mm_day": -6.6213,
+     "records": 298
+    },
+    "day": {
+     "radiation_w_m2": 58.2162,
+     "solar_absorbed_by_air_w_m2": 247.3375,
+     "thermal_cooling_of_air_w_m2": -189.1213,
+     "sensible_w_m2": 11.4026,
+     "condensation_w_m2": 62.9096,
+     "storage_energy_w_m2": -13.6216,
+     "large_scale_energy_residual_w_m2": -146.15,
+     "evaporation_mm_day": 5.5836,
+     "rain_mm_day": 2.1733,
+     "storage_vapour_mm_day": 3.8914,
+     "large_scale_vapour_residual_mm_day": 0.4811,
+     "records": 292
+    }
+   },
+   "damp_friction": {
+    "night": {
+     "radiation_w_m2": -178.7712,
+     "solar_absorbed_by_air_w_m2": 3.5895,
+     "thermal_cooling_of_air_w_m2": -182.3607,
+     "sensible_w_m2": 13.103,
+     "condensation_w_m2": 53.8813,
+     "storage_energy_w_m2": 16.7897,
+     "large_scale_energy_residual_w_m2": 128.5767,
+     "evaporation_mm_day": 3.3636,
+     "rain_mm_day": 1.8614,
+     "storage_vapour_mm_day": -4.1833,
+     "large_scale_vapour_residual_mm_day": -5.6856,
+     "records": 298
+    },
+    "day": {
+     "radiation_w_m2": 60.4295,
+     "solar_absorbed_by_air_w_m2": 233.577,
+     "thermal_cooling_of_air_w_m2": -173.1475,
+     "sensible_w_m2": 17.0814,
+     "condensation_w_m2": 17.5354,
+     "storage_energy_w_m2": -18.8218,
+     "large_scale_energy_residual_w_m2": -113.8682,
+     "evaporation_mm_day": 4.9515,
+     "rain_mm_day": 0.6058,
+     "storage_vapour_mm_day": 4.0825,
+     "large_scale_vapour_residual_mm_day": -0.2633,
+     "records": 292
+    }
+   },
+   "damp": {
+    "night": {
+     "radiation_w_m2": -180.8487,
+     "solar_absorbed_by_air_w_m2": 3.8034,
+     "thermal_cooling_of_air_w_m2": -184.652,
+     "sensible_w_m2": 16.0701,
+     "condensation_w_m2": 33.1036,
+     "storage_energy_w_m2": 15.9189,
+     "large_scale_energy_residual_w_m2": 147.5939,
+     "evaporation_mm_day": 3.3494,
+     "rain_mm_day": 1.1436,
+     "storage_vapour_mm_day": -3.8256,
+     "large_scale_vapour_residual_mm_day": -6.0314,
+     "records": 298
+    },
+    "day": {
+     "radiation_w_m2": 55.4187,
+     "solar_absorbed_by_air_w_m2": 230.1396,
+     "thermal_cooling_of_air_w_m2": -174.7209,
+     "sensible_w_m2": 18.855,
+     "condensation_w_m2": 8.8689,
+     "storage_energy_w_m2": -18.7903,
+     "large_scale_energy_residual_w_m2": -101.933,
+     "evaporation_mm_day": 4.7602,
+     "rain_mm_day": 0.3064,
+     "storage_vapour_mm_day": 3.7434,
+     "large_scale_vapour_residual_mm_day": -0.7105,
+     "records": 292
+    }
+   },
+   "damp_diffusion": {
+    "night": {
+     "radiation_w_m2": -187.3605,
+     "solar_absorbed_by_air_w_m2": 3.6201,
+     "thermal_cooling_of_air_w_m2": -190.9806,
+     "sensible_w_m2": 7.5886,
+     "condensation_w_m2": 3.0366,
+     "storage_energy_w_m2": 16.0546,
+     "large_scale_energy_residual_w_m2": 192.7899,
+     "evaporation_mm_day": 3.3985,
+     "rain_mm_day": 0.1049,
+     "storage_vapour_mm_day": -4.1441,
+     "large_scale_vapour_residual_mm_day": -7.4377,
+     "records": 298
+    },
+    "day": {
+     "radiation_w_m2": 54.1632,
+     "solar_absorbed_by_air_w_m2": 247.0524,
+     "thermal_cooling_of_air_w_m2": -192.8891,
+     "sensible_w_m2": 11.096,
+     "condensation_w_m2": 24.7603,
+     "storage_energy_w_m2": -15.088,
+     "large_scale_energy_residual_w_m2": -105.1076,
+     "evaporation_mm_day": 5.602,
+     "rain_mm_day": 0.8554,
+     "storage_vapour_mm_day": 4.0778,
+     "large_scale_vapour_residual_mm_day": -0.6688,
+     "records": 292
+    }
+   }
+  },
+  "cm1": {
+   "turned (the reference)": {
+    "night": {
+     "radiation_w_m2": -160.3516,
+     "solar_absorbed_by_air_w_m2": 0.0,
+     "thermal_cooling_of_air_w_m2": -160.3516,
+     "sensible_w_m2": 4.0589,
+     "condensation_w_m2": 4.8844,
+     "storage_energy_w_m2": -42.3449,
+     "large_scale_energy_residual_w_m2": 109.0634,
+     "evaporation_mm_day": 1.9542,
+     "rain_mm_day": 0.1687,
+     "storage_vapour_mm_day": -1.8925,
+     "large_scale_vapour_residual_mm_day": -3.6779,
+     "written_ascent_w_m2": -26.4539,
+     "written_nudge_w_m2": -6.6268,
+     "written_own_transport_w_m2": 5.0926,
+     "outside_cm1s_budget_energy_w_m2": 137.0516,
+     "records": 353
+    },
+    "day": {
+     "radiation_w_m2": 51.9406,
+     "solar_absorbed_by_air_w_m2": 176.651,
+     "thermal_cooling_of_air_w_m2": -124.7104,
+     "sensible_w_m2": 6.1894,
+     "condensation_w_m2": 57.6345,
+     "storage_energy_w_m2": 13.648,
+     "large_scale_energy_residual_w_m2": -102.1165,
+     "evaporation_mm_day": 3.114,
+     "rain_mm_day": 1.9911,
+     "storage_vapour_mm_day": 1.105,
+     "large_scale_vapour_residual_mm_day": -0.0179,
+     "written_ascent_w_m2": -31.9779,
+     "written_nudge_w_m2": -1.1276,
+     "written_own_transport_w_m2": 2.7745,
+     "outside_cm1s_budget_energy_w_m2": -71.7854,
+     "records": 355
+    }
+   },
+   "design years, imposed": {
+    "night": {
+     "radiation_w_m2": -170.1901,
+     "solar_absorbed_by_air_w_m2": 0.0,
+     "thermal_cooling_of_air_w_m2": -170.1901,
+     "sensible_w_m2": 4.8153,
+     "condensation_w_m2": 6.4252,
+     "storage_energy_w_m2": -52.8811,
+     "large_scale_energy_residual_w_m2": 106.0686,
+     "evaporation_mm_day": 2.3549,
+     "rain_mm_day": 0.222,
+     "storage_vapour_mm_day": -0.4037,
+     "large_scale_vapour_residual_mm_day": -2.5367,
+     "written_ascent_w_m2": -2.853,
+     "written_nudge_w_m2": -9.8986,
+     "written_own_transport_w_m2": 6.322,
+     "outside_cm1s_budget_energy_w_m2": 112.4982,
+     "records": 353
+    },
+    "day": {
+     "radiation_w_m2": 56.9139,
+     "solar_absorbed_by_air_w_m2": 183.5752,
+     "thermal_cooling_of_air_w_m2": -126.6613,
+     "sensible_w_m2": 5.6767,
+     "condensation_w_m2": 63.0022,
+     "storage_energy_w_m2": 30.1568,
+     "large_scale_energy_residual_w_m2": -95.436,
+     "evaporation_mm_day": 3.7215,
+     "rain_mm_day": 2.1765,
+     "storage_vapour_mm_day": -0.0911,
+     "large_scale_vapour_residual_mm_day": -1.6362,
+     "written_ascent_w_m2": -6.8688,
+     "written_nudge_w_m2": -5.1023,
+     "written_own_transport_w_m2": 4.5521,
+     "outside_cm1s_budget_energy_w_m2": -88.017,
+     "records": 355
+    }
+   },
+   "dgw": {
+    "night": {
+     "radiation_w_m2": -180.7658,
+     "solar_absorbed_by_air_w_m2": 0.0,
+     "thermal_cooling_of_air_w_m2": -180.7658,
+     "sensible_w_m2": 6.3896,
+     "condensation_w_m2": 37.9868,
+     "storage_energy_w_m2": 1.5247,
+     "large_scale_energy_residual_w_m2": 137.914,
+     "evaporation_mm_day": 2.0882,
+     "rain_mm_day": 1.3123,
+     "storage_vapour_mm_day": -3.3969,
+     "large_scale_vapour_residual_mm_day": -4.1728,
+     "written_ascent_w_m2": 145.4271,
+     "written_nudge_w_m2": -0.307,
+     "written_own_transport_w_m2": 2.5707,
+     "outside_cm1s_budget_energy_w_m2": -9.7768,
+     "records": 236
+    },
+    "day": {
+     "radiation_w_m2": 33.6433,
+     "solar_absorbed_by_air_w_m2": 227.5589,
+     "thermal_cooling_of_air_w_m2": -193.9156,
+     "sensible_w_m2": 9.5292,
+     "condensation_w_m2": 126.8734,
+     "storage_energy_w_m2": -2.2218,
+     "large_scale_energy_residual_w_m2": -172.2678,
+     "evaporation_mm_day": 3.1855,
+     "rain_mm_day": 4.383,
+     "storage_vapour_mm_day": 3.1791,
+     "large_scale_vapour_residual_mm_day": 4.3765,
+     "written_ascent_w_m2": -162.8058,
+     "written_nudge_w_m2": -2.4893,
+     "written_own_transport_w_m2": -8.9216,
+     "outside_cm1s_budget_energy_w_m2": 1.9488,
+     "records": 236
+    }
+   },
+   "october": {
+    "night": {
+     "radiation_w_m2": -138.5419,
+     "solar_absorbed_by_air_w_m2": 0.0,
+     "thermal_cooling_of_air_w_m2": -138.5419,
+     "sensible_w_m2": 8.7739,
+     "condensation_w_m2": 45.1109,
+     "storage_energy_w_m2": -30.2271,
+     "large_scale_energy_residual_w_m2": 54.4301,
+     "evaporation_mm_day": 3.0123,
+     "rain_mm_day": 1.5584,
+     "storage_vapour_mm_day": -1.5989,
+     "large_scale_vapour_residual_mm_day": -3.0528,
+     "written_ascent_w_m2": -31.5453,
+     "written_nudge_w_m2": -3.3258,
+     "written_own_transport_w_m2": 7.7327,
+     "outside_cm1s_budget_energy_w_m2": 81.5685,
+     "records": 118
+    },
+    "day": {
+     "radiation_w_m2": 63.6933,
+     "solar_absorbed_by_air_w_m2": 180.1638,
+     "thermal_cooling_of_air_w_m2": -116.4706,
+     "sensible_w_m2": 4.5794,
+     "condensation_w_m2": 32.3308,
+     "storage_energy_w_m2": 1.7526,
+     "large_scale_energy_residual_w_m2": -98.8508,
+     "evaporation_mm_day": 2.9435,
+     "rain_mm_day": 1.1169,
+     "storage_vapour_mm_day": 0.8406,
+     "large_scale_vapour_residual_mm_day": -0.986,
+     "written_ascent_w_m2": -28.5429,
+     "written_nudge_w_m2": -1.1286,
+     "written_own_transport_w_m2": 3.5373,
+     "outside_cm1s_budget_energy_w_m2": -72.7165,
+     "records": 118
+    }
+   }
+  }
+ },
+ "study_b_pairs_night": {
+  "GCM base to CM1 reference": {
+   "energy_term": "large_scale_energy_residual_w_m2",
+   "vapour_term": "large_scale_vapour_residual_mm_day",
+   "differences": {
+    "radiation_w_m2": 25.3468,
+    "sensible_w_m2": -2.9665,
+    "condensation_w_m2": -7.1107,
+    "storage_energy_w_m2": -57.5644,
+    "large_scale_energy_residual_w_m2": -72.834,
+    "evaporation_mm_day": -1.1491,
+    "rain_mm_day": -0.2456,
+    "storage_vapour_mm_day": 2.0399,
+    "large_scale_vapour_residual_mm_day": 2.9433,
+    "large_scale_moist_energy_residual_w_m2": 12.3656
+   }
+  },
+  "GCM forcing run to CM1 reference": {
+   "energy_term": "large_scale_energy_residual_w_m2",
+   "vapour_term": "large_scale_vapour_residual_mm_day",
+   "differences": {
+    "radiation_w_m2": 23.5538,
+    "sensible_w_m2": -3.7667,
+    "condensation_w_m2": -5.2914,
+    "storage_energy_w_m2": -51.5546,
+    "large_scale_energy_residual_w_m2": -66.0503,
+    "evaporation_mm_day": -1.0345,
+    "rain_mm_day": -0.1828,
+    "storage_vapour_mm_day": 1.4013,
+    "large_scale_vapour_residual_mm_day": 2.253,
+    "large_scale_moist_energy_residual_w_m2": -0.834
+   }
+  },
+  "CM1 imposed boxes (mean of two) to CM1 DGW": {
+   "energy_term": "condensation_w_m2",
+   "vapour_term": "rain_mm_day",
+   "differences": {
+    "radiation_w_m2": -15.4949,
+    "sensible_w_m2": 1.9525,
+    "condensation_w_m2": 32.3321,
+    "storage_energy_w_m2": 49.1377,
+    "large_scale_energy_residual_w_m2": 30.348,
+    "evaporation_mm_day": -0.0664,
+    "rain_mm_day": 1.1169,
+    "storage_vapour_mm_day": -2.2488,
+    "large_scale_vapour_residual_mm_day": -1.0655,
+    "large_scale_moist_energy_residual_w_m2": -0.4933
+   }
+  },
+  "GCM base to damp_friction": {
+   "energy_term": "large_scale_energy_residual_w_m2",
+   "vapour_term": "rain_mm_day",
+   "differences": {
+    "radiation_w_m2": 6.9271,
+    "sensible_w_m2": 6.0776,
+    "condensation_w_m2": 41.8862,
+    "storage_energy_w_m2": 1.5702,
+    "large_scale_energy_residual_w_m2": -53.3207,
+    "evaporation_mm_day": 0.2603,
+    "rain_mm_day": 1.447,
+    "storage_vapour_mm_day": -0.251,
+    "large_scale_vapour_residual_mm_day": 0.9357,
+    "large_scale_moist_energy_residual_w_m2": -26.2353
+   }
+  },
+  "GCM base to damp": {
+   "energy_term": "large_scale_energy_residual_w_m2",
+   "vapour_term": "rain_mm_day",
+   "differences": {
+    "radiation_w_m2": 4.8497,
+    "sensible_w_m2": 9.0447,
+    "condensation_w_m2": 21.1085,
+    "storage_energy_w_m2": 0.6993,
+    "large_scale_energy_residual_w_m2": -34.3035,
+    "evaporation_mm_day": 0.2461,
+    "rain_mm_day": 0.7292,
+    "storage_vapour_mm_day": 0.1068,
+    "large_scale_vapour_residual_mm_day": 0.5899,
+    "large_scale_moist_energy_residual_w_m2": -17.2279
+   }
+  },
+  "GCM base to damp_diffusion": {
+   "energy_term": "large_scale_energy_residual_w_m2",
+   "vapour_term": "large_scale_vapour_residual_mm_day",
+   "differences": {
+    "radiation_w_m2": -1.6622,
+    "sensible_w_m2": 0.5632,
+    "condensation_w_m2": -8.9585,
+    "storage_energy_w_m2": 0.835,
+    "large_scale_energy_residual_w_m2": 10.8925,
+    "evaporation_mm_day": 0.2952,
+    "rain_mm_day": -0.3095,
+    "storage_vapour_mm_day": -0.2118,
+    "large_scale_vapour_residual_mm_day": -0.8164,
+    "large_scale_moist_energy_residual_w_m2": -12.7399
+   }
+  }
+ },
+ "study_b_trend_by_layer_per_half_lunar_day": {
+  "forcing run (one lunar day)": {
+   "boundary_layer": {
+    "night": {
+     "temperature_k": 0.4878,
+     "vapour_g_kg": -2.2103,
+     "mean_temperature_k": 297.3772,
+     "mean_vapour_g_kg": 12.5404
+    },
+    "day": {
+     "temperature_k": -0.6326,
+     "vapour_g_kg": 3.156,
+     "mean_temperature_k": 298.6171,
+     "mean_vapour_g_kg": 11.5014
+    }
+   },
+   "lower_troposphere": {
+    "night": {
+     "temperature_k": 0.0925,
+     "vapour_g_kg": -0.5805,
+     "mean_temperature_k": 283.4185,
+     "mean_vapour_g_kg": 6.5809
+    },
+    "day": {
+     "temperature_k": -0.3948,
+     "vapour_g_kg": 0.9864,
+     "mean_temperature_k": 283.4552,
+     "mean_vapour_g_kg": 6.1977
+    }
+   },
+   "upper_troposphere": {
+    "night": {
+     "temperature_k": -0.0747,
+     "vapour_g_kg": -0.4609,
+     "mean_temperature_k": 250.9325,
+     "mean_vapour_g_kg": 1.4093
+    },
+    "day": {
+     "temperature_k": -0.1463,
+     "vapour_g_kg": 0.8241,
+     "mean_temperature_k": 250.9615,
+     "mean_vapour_g_kg": 1.223
+    }
+   }
+  },
+  "base": {
+   "boundary_layer": {
+    "night": {
+     "temperature_k": 0.8922,
+     "vapour_g_kg": -1.45,
+     "mean_temperature_k": 300.3963,
+     "mean_vapour_g_kg": 14.3156
+    },
+    "day": {
+     "temperature_k": -0.8638,
+     "vapour_g_kg": 1.4494,
+     "mean_temperature_k": 301.4496,
+     "mean_vapour_g_kg": 13.9689
+    }
+   },
+   "lower_troposphere": {
+    "night": {
+     "temperature_k": 0.1789,
+     "vapour_g_kg": -0.9426,
+     "mean_temperature_k": 286.5579,
+     "mean_vapour_g_kg": 8.0348
+    },
+    "day": {
+     "temperature_k": -0.1585,
+     "vapour_g_kg": 0.9288,
+     "mean_temperature_k": 286.5589,
+     "mean_vapour_g_kg": 7.883
+    }
+   },
+   "upper_troposphere": {
+    "night": {
+     "temperature_k": 0.2407,
+     "vapour_g_kg": -0.6921,
+     "mean_temperature_k": 256.3493,
+     "mean_vapour_g_kg": 2.0574
+    },
+    "day": {
+     "temperature_k": -0.2056,
+     "vapour_g_kg": 0.6992,
+     "mean_temperature_k": 256.4225,
+     "mean_vapour_g_kg": 1.9425
+    }
+   }
+  },
+  "damp_friction": {
+   "boundary_layer": {
+    "night": {
+     "temperature_k": -0.737,
+     "vapour_g_kg": -0.6258,
+     "mean_temperature_k": 294.6049,
+     "mean_vapour_g_kg": 11.5321
+    },
+    "day": {
+     "temperature_k": 0.6916,
+     "vapour_g_kg": 0.5924,
+     "mean_temperature_k": 295.5867,
+     "mean_vapour_g_kg": 10.2092
+    }
+   },
+   "lower_troposphere": {
+    "night": {
+     "temperature_k": 0.3514,
+     "vapour_g_kg": -1.4931,
+     "mean_temperature_k": 280.5865,
+     "mean_vapour_g_kg": 4.6527
+    },
+    "day": {
+     "temperature_k": -0.3783,
+     "vapour_g_kg": 1.4644,
+     "mean_temperature_k": 280.6197,
+     "mean_vapour_g_kg": 4.7365
+    }
+   },
+   "upper_troposphere": {
+    "night": {
+     "temperature_k": 0.3772,
+     "vapour_g_kg": -0.5751,
+     "mean_temperature_k": 246.1198,
+     "mean_vapour_g_kg": 0.567
+    },
+    "day": {
+     "temperature_k": -0.4214,
+     "vapour_g_kg": 0.5443,
+     "mean_temperature_k": 246.0653,
+     "mean_vapour_g_kg": 0.5855
+    }
+   }
+  },
+  "turned (the reference)": {
+   "boundary_layer": {
+    "night": {
+     "temperature_k": 0.089,
+     "vapour_g_kg": -0.3585,
+     "mean_temperature_k": 297.3425,
+     "mean_vapour_g_kg": 12.057
+    },
+    "day": {
+     "temperature_k": -0.5179,
+     "vapour_g_kg": 0.1158,
+     "mean_temperature_k": 298.5532,
+     "mean_vapour_g_kg": 11.512
+    }
+   },
+   "lower_troposphere": {
+    "night": {
+     "temperature_k": -0.5623,
+     "vapour_g_kg": -0.566,
+     "mean_temperature_k": 278.098,
+     "mean_vapour_g_kg": 6.2369
+    },
+    "day": {
+     "temperature_k": -0.1559,
+     "vapour_g_kg": 0.2708,
+     "mean_temperature_k": 278.7956,
+     "mean_vapour_g_kg": 6.3368
+    }
+   },
+   "upper_troposphere": {
+    "night": {
+     "temperature_k": -1.6712,
+     "vapour_g_kg": -0.3888,
+     "mean_temperature_k": 244.7114,
+     "mean_vapour_g_kg": 0.968
+    },
+    "day": {
+     "temperature_k": 1.3705,
+     "vapour_g_kg": 0.3268,
+     "mean_temperature_k": 243.9553,
+     "mean_vapour_g_kg": 0.9056
+    }
+   }
+  },
+  "design years, imposed": {
+   "boundary_layer": {
+    "night": {
+     "temperature_k": -1.008,
+     "vapour_g_kg": 1.1479,
+     "mean_temperature_k": 296.3752,
+     "mean_vapour_g_kg": 12.1409
+    },
+    "day": {
+     "temperature_k": 0.5308,
+     "vapour_g_kg": -1.3012,
+     "mean_temperature_k": 297.7655,
+     "mean_vapour_g_kg": 11.5342
+    }
+   },
+   "lower_troposphere": {
+    "night": {
+     "temperature_k": -0.4263,
+     "vapour_g_kg": -0.4793,
+     "mean_temperature_k": 277.1234,
+     "mean_vapour_g_kg": 5.8214
+    },
+    "day": {
+     "temperature_k": -0.0566,
+     "vapour_g_kg": 0.2925,
+     "mean_temperature_k": 277.7479,
+     "mean_vapour_g_kg": 5.8738
+    }
+   },
+   "upper_troposphere": {
+    "night": {
+     "temperature_k": -2.3509,
+     "vapour_g_kg": -0.32,
+     "mean_temperature_k": 243.7723,
+     "mean_vapour_g_kg": 0.9073
+    },
+    "day": {
+     "temperature_k": 1.8643,
+     "vapour_g_kg": 0.2742,
+     "mean_temperature_k": 242.9706,
+     "mean_vapour_g_kg": 0.8126
+    }
+   }
+  },
+  "dgw": {
+   "boundary_layer": {
+    "night": {
+     "temperature_k": 0.5193,
+     "vapour_g_kg": -0.1878,
+     "mean_temperature_k": 296.4461,
+     "mean_vapour_g_kg": 14.5381
+    },
+    "day": {
+     "temperature_k": -0.513,
+     "vapour_g_kg": 0.2311,
+     "mean_temperature_k": 296.9675,
+     "mean_vapour_g_kg": 14.7466
+    }
+   },
+   "lower_troposphere": {
+    "night": {
+     "temperature_k": 0.4441,
+     "vapour_g_kg": -2.1673,
+     "mean_temperature_k": 282.4812,
+     "mean_vapour_g_kg": 7.1586
+    },
+    "day": {
+     "temperature_k": -0.4358,
+     "vapour_g_kg": 2.0277,
+     "mean_temperature_k": 282.8307,
+     "mean_vapour_g_kg": 7.0736
+    }
+   },
+   "upper_troposphere": {
+    "night": {
+     "temperature_k": -0.065,
+     "vapour_g_kg": 0.3538,
+     "mean_temperature_k": 251.0937,
+     "mean_vapour_g_kg": 0.5367
+    },
+    "day": {
+     "temperature_k": 0.0524,
+     "vapour_g_kg": -0.3597,
+     "mean_temperature_k": 251.2646,
+     "mean_vapour_g_kg": 0.3999
+    }
+   }
+  },
+  "october": {
+   "boundary_layer": {
+    "night": {
+     "temperature_k": -1.2831,
+     "vapour_g_kg": -0.8356,
+     "mean_temperature_k": 293.7167,
+     "mean_vapour_g_kg": 11.1447
+    },
+    "day": {
+     "temperature_k": 0.9491,
+     "vapour_g_kg": 0.4505,
+     "mean_temperature_k": 295.0684,
+     "mean_vapour_g_kg": 10.4851
+    }
+   },
+   "lower_troposphere": {
+    "night": {
+     "temperature_k": 0.1766,
+     "vapour_g_kg": -0.4734,
+     "mean_temperature_k": 275.5266,
+     "mean_vapour_g_kg": 4.9538
+    },
+    "day": {
+     "temperature_k": -0.7504,
+     "vapour_g_kg": 0.2254,
+     "mean_temperature_k": 275.4317,
+     "mean_vapour_g_kg": 5.0278
+    }
+   },
+   "upper_troposphere": {
+    "night": {
+     "temperature_k": -1.4024,
+     "vapour_g_kg": -0.0924,
+     "mean_temperature_k": 239.4019,
+     "mean_vapour_g_kg": 0.6254
+    },
+    "day": {
+     "temperature_k": 0.9921,
+     "vapour_g_kg": 0.0667,
+     "mean_temperature_k": 237.7015,
+     "mean_vapour_g_kg": 0.5205
+    }
+   }
+  }
+ },
+ "study_b_box_less_nudging_target_k": {
+  "turned (the reference)": {
+   "boundary_layer": {
+    "box_less_target_night_k": -0.1385,
+    "box_less_target_day_k": 1.0553,
+    "mean_height_km": 4.3514
+   },
+   "lower_troposphere": {
+    "box_less_target_night_k": -4.6264,
+    "box_less_target_day_k": -4.0156,
+    "mean_height_km": 20.9593
+   },
+   "upper_troposphere": {
+    "box_less_target_night_k": -6.2061,
+    "box_less_target_day_k": -7.1139,
+    "mean_height_km": 51.9232
+   }
+  },
+  "design years, imposed": {
+   "boundary_layer": {
+    "box_less_target_night_k": -0.8734,
+    "box_less_target_day_k": 0.4964,
+    "mean_height_km": 4.3547
+   },
+   "lower_troposphere": {
+    "box_less_target_night_k": -5.0724,
+    "box_less_target_day_k": -4.5375,
+    "mean_height_km": 20.9521
+   },
+   "upper_troposphere": {
+    "box_less_target_night_k": -6.5731,
+    "box_less_target_day_k": -7.423,
+    "mean_height_km": 51.6523
+   }
+  },
+  "dgw": {
+   "boundary_layer": {
+    "box_less_target_night_k": -0.5407,
+    "box_less_target_day_k": -0.9382,
+    "mean_height_km": 4.3489
+   },
+   "lower_troposphere": {
+    "box_less_target_night_k": -0.2135,
+    "box_less_target_day_k": 0.0397,
+    "mean_height_km": 20.9297
+   },
+   "upper_troposphere": {
+    "box_less_target_night_k": 0.0178,
+    "box_less_target_day_k": 0.0224,
+    "mean_height_km": 52.4836
+   }
+  },
+  "october": {
+   "boundary_layer": {
+    "box_less_target_night_k": -1.9295,
+    "box_less_target_day_k": -0.5153,
+    "mean_height_km": 4.0579
+   },
+   "lower_troposphere": {
+    "box_less_target_night_k": -3.8556,
+    "box_less_target_day_k": -3.9137,
+    "mean_height_km": 20.5989
+   },
+   "upper_troposphere": {
+    "box_less_target_night_k": -6.6614,
+    "box_less_target_day_k": -8.2171,
+    "mean_height_km": 51.5857
+   }
+  }
+ },
+ "limits": [
+  "one lunar day for the column and the forcing run; an unsettled climate and 2.95-day means for the twin runs",
+  "CM1's records are instantaneous every 3 hours; its effective diffusivity is the reference box's alone",
+  "the large-scale term is a residual and holds the other terms' errors; ice's latent heat and the condensate's storage are left out"
+ ]
+}
