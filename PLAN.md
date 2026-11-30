@@ -433,7 +433,7 @@ model enters only on evidence apart from the comparison, as the agreement test r
 | 1 | The slab sea at 15 m | One GCM run of 10–20 years, 1.5–3 hours | The size of the sea's swing through the lunar day, and its share of the rain's timing |
 | 2 | The warm-rain factors at 0.166 and 0.34 | One sea box of two lunar days, about two hours | What Earth's rates cost the boxes' cloud and rain |
 | 3 | The design scheme's relaxation time at 10 h, inside the grid's bound of about 11 h at T21 and near the 12 h of gravity's similarity, a time Terluna ran only beside closures with reference profiles of their own (`lab/design/gap_series.md`, section 3) | One GCM run | Its share of the rain's timing and of the upper air's temperature |
-| 4 | The diffusion's times multiplied by 0.27, read beside the Earth control's spectra | One GCM run | Whether Earth's times leave noise at the Moon's truncation |
+| 4 | The diffusion's times multiplied by 0.27, read beside the Earth control's spectra. By the follow-up's spectra of 30 November 2026 the factor 0.27 lies beyond the strong end of the range that keeps the spectrum's slope, about 7 to 14 times the stated times; a run with patch 23's fix, the friction held as the baseline has it and the diffusion in that range, beside an Earth control's spectra, is the test the spectra point to, and which run stands is the author's decision | One GCM run | Whether Earth's times leave noise at the Moon's truncation |
 | 5 | CM1's RCEMIP output read through the zero-buoyancy inversion | No runs; a rights review first | Whether the Earth twin of the lunar grid dilutes as ERA5 does |
 | 6 | The Earth control with the Moon's refinements beside Kuo's scheme; CM1 under observed forcing; Earth boxes, forced and making their own ascent | About 16 four-thread hours | Whether the two models pass the agreement test on Earth |
 | 7 | The gravity pair, each member then making its own ascent | About 24 four-thread hours | The microphysics against similarity |
@@ -513,7 +513,9 @@ are restored by hash. The port logged two faults, C27 and C28, unfixed. Each lat
   processes for a single GCM run; the box's day timed is its first, ahead of developed convection. The GCM's first
   runs there, the four twin runs for A14 and A15 (30 November 2026), ran side by side on 4 processes each, ten
   model years in about 35 minutes a run, 199–222 s a model year against 177 s for a run alone, and left 11.6 GB
-  of raw output there as its only copy; CM1 boxes side by side are still to be timed.
+  of raw output there as its only copy; CM1 boxes side by side are still to be timed. The follow-up ran eight more
+  GCM runs, four to six side by side, at 37 to 51 minutes for ten model years, and left 28.8 GB more raw output,
+  40.4 GB in all.
 - **The paper's version 2**, on the paper's branch, below.
 
 ## The paper's version 2
@@ -606,11 +608,21 @@ the root README's "Where current understanding differs from the paper" then list
   nearly stopped and the sea site's rain moved from the afternoon into the night. The effect is of the first order,
   and three things bound it: no run reached balance; the fix strengthens the diffusion and the top levels' friction
   together, their shares unseparated; and the stated times are PlaSim's for Earth with a friction of 20 and 100 days
-  on the top two levels, values chosen for Earth and for PlaSim's twenty levels. Open with the author: the fix's
-  default and the stated times that go with it; a run with the fix and the friction's times stated 27.3 times longer,
-  which shows the diffusion's share, and runs of the baseline and the fix to balance, about 35 minutes for each ten
-  model years on the compute machine; block 4's step 4, whose factor of 0.27 now stands beside a choice of the times
-  themselves; and whether the paper counts A15.
+  on the top two levels, PlaSim's preset for the top two of its ten levels. The follow-up of the same day
+  (`lab/validation/twin_runs_a15_followup.json`, `lab` 5bf0b99, from 17a71f8) separated the fix's parts: the friction
+  on the top two levels carries 5.66 of the 7.46 K of cooling over years 6 to 10 and the diffusion alone 0.58 K. On
+  the lab's fifteen levels the second of those levels, σ 0.12, sits where the jet peaks, so the friction at its
+  stated 100 days brakes the jet itself. Near level by year 30, the run with the fix stands at 294.6 K, 10.5 K below
+  the baseline's 305.1 K, with no frozen surface. PlaSim returns the damped kinetic energy as heat, and sinks of
+  0.03 to 0.17 W/m² account for no real share of the cooling. The spectra bound the diffusion alone: under PlaSim's
+  conversion kinetic energy and the humidity's variance pile toward the truncation, under the stated times the tail
+  is cut hard, and the slope keeps one value at about 7 to 14 times the stated times. A sweep of all the times
+  together, at 13.7, 6.8, 3.4 and 1.7 times the stated, moved the surface temperature at every halving, the friction
+  driving most of it, so the climate follows this setting through the whole range, and the sea site's rain switches
+  from the afternoon to the night between 6.8 and 3.4 times. Open with the author: the fix's default; the
+  friction's levels and times, which the runs leave without a physical anchor; the diffusion's times within the
+  spectra's range; a run with the fix, the friction held as the baseline has it and the diffusion in that range,
+  beside an Earth control's spectra, as the candidate for a corrected setting; and whether the paper counts A15.
 - The lab's GCM leaves Terluna's climate from Terluna's own state (the twin runs' baseline, 30 November 2026): under
   Terluna's calibrations and on its turned surface the series of 23 patches warmed from 301.5 K in its first year to
   304.2 K in its tenth, still gaining 1.2 W/m² at the top, and over years 6 to 10 stood 3.1 K above Terluna's years 45
@@ -618,14 +630,16 @@ the root README's "Where current understanding differs from the paper" then list
   of that run's physics (the equinox's regression, the cold cloud's factors, Terluna's snow edits and the depth test
   in pascals), and the calibrations, the sunlight's scale among them, were fitted under Terluna's physics. Before the
   lab's GCM stands beside CM1 boxes forced from Terluna's climate, either those parts are ported or the lab's own
-  calibration is run; which, and when, is open.
+  calibration is run; which, and when, is open. Carried to year 30 by the follow-up, the baseline levelled at
+  305.1 K, 4.2 K above Terluna's years 45 to 49, with 32% more rain and 38% more column vapour.
 - Tools the twin runs lacked (30 November 2026): `burn7.x` in the lab's environment misses its netCDF C++ library on
   both machines, so the runs' grid fields came from ExoPlaSim's Python postprocessor with its transform compiled
   beside the runs, and a reader of the GCM's raw output belongs to the GCM runner's work; a plain `mpirun` of Open MPI
   5 binds each run to the first cores, so runs side by side start with `--bind-to none` until the runner places them;
   and `make check` on the compute machine needs its temporary folder on the drive (`TMPDIR`), since the job wrapper's
   test holds its tiny run back where the temporary folder's disk has less free than the budget keeps, 62 GB of
-  memory-backed space against 100 GB.
+  memory-backed space against 100 GB. Reduction scripts on the compute machine cap numpy's threads
+  (`OPENBLAS_NUM_THREADS=1`), after one ran on many threads and carried the load past the ceiling for about a minute.
 - The GCM repeats bit for bit at one process count and parts between counts (the profiling round of 30 November
   2026, `lab/validation/compute_machine_profile.json`): from one restart its surface temperature agrees for about
   nine Earth days and then differs by 4–6 K at single points, while the lunar day's global means stay within 0.02 K
