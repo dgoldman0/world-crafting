@@ -33,7 +33,7 @@ Main points:
   lack, lowers the lunar outgoing longwave by 2.6 W/m², six times its effect on Earth. The comparison also states
   what the model includes that a constant-gravity code leaves out: its layers take gravity at their own height,
   which gives the 1.2 atm column 5.3% more air than its surface pressure over surface gravity, 1.3 W/m² of outgoing
-  longwave. The PyRADS check ran with MT_CKD 3.2 on both sides and so could not see the window's revision.
+  longwave. The PyRADS check ran with MT_CKD 3.2 on both sides, which left the window's revision untested.
 - Two of its recorded checks, PyRADS and the Monte Carlo Rayleigh reference, are numbers in `validation.json` with
   no harness in the repository. The Monte Carlo stops at Rayleigh depth 1.5; the lunar column reaches about 4 at
   360 nm.
