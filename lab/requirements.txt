@@ -1,6 +1,6 @@
 # The lab's Python environment, beside the system Python that runs make check: ExoPlaSim's dependencies, netCDF4
-# to read its output, and pytest with its own for the checks that run there, at the versions installed on
-# 2026-10-18, with Python 3.13. ExoPlaSim's first model compile needs gfortran and MPI (mpif90, mpirun).
+# to read its output, jplephem for the shield's ephemeris (added 2026-11-29), and pytest with its own for the checks
+# that run there, at the versions installed on 2026-10-18, with Python 3.13. ExoPlaSim's first model compile needs gfortran and MPI (mpif90, mpirun).
 #
 #   python3.13 -m venv <env>
 #   <env>/bin/pip install -r lab/requirements.txt
@@ -11,6 +11,7 @@
 numpy==2.5.3
 scipy==1.18.1
 netCDF4==1.7.4
+jplephem==2.24
 cftime==1.6.5
 certifi==2026.7.22
 meson==1.12.1
