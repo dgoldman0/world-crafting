@@ -459,7 +459,17 @@ are restored by hash. The port logged two faults, C27 and C28, unfixed. Each lat
   first runs show what is needed. The lab's builds are keyed by their toolchain, so the machine has builds of its
   own, and the runs of one comparison share one machine. The heavy runs go there at the author's word: the
   coupling test's five boxes, 20 four-thread hours by the laptop's timings, the GCM's twin runs for A14 and A15
-  and its other reruns, and the array's coupled evaluations. Its own timings are still to be measured.
+  and its other reruns, and the array's coupled evaluations. Its first timings are of the same day, single runs
+  each alone on the machine (`lab` 6b0cc88, `lab/validation/compute_machine_profile.json`): a lunar day of the GCM
+  from Terluna's restart of the turned design run takes 26.7 s on 2 processes, 14.8 s on 4, 8.6 s on 8 and 6.2 s on
+  16, where the laptop took 51.9 s on 2, so a model year passes in 3.0 minutes on 4 processes and 1.2 on 16; the
+  first model day of the coupling study's sea box takes 45.8 s on 4 threads, 29.9 s on 8 and 40.6 s on 16, against
+  the 122 s of the laptop's estimate on 4. A coupling box of 118 model days then takes about 1.5 hours on 4 threads
+  and 1.0 on 8, the five 4.9 hours one after another on 8 threads, and the three twin runs for A14 and A15 about 6
+  minutes each over 2 model years and 30 minutes over 10 on 4 processes, with 276 MB of output a model year. The
+  counts taken from these timings are 8 threads for a box alone, 4 threads each for boxes side by side and 16
+  processes for a single GCM run; runs side by side are still to be timed, and the box's day timed is its first,
+  ahead of developed convection.
 - **The paper's version 2**, on the paper's branch, below.
 
 ## The paper's version 2
@@ -540,6 +550,16 @@ the root README's "Where current understanding differs from the paper" then list
   27.3 times its stated length, the 5.6 days of temperature diffusion at T21 over about 153. A fix, its run beside
   block 4's step 4, which then takes the factor 0.0366 with the radius ratio's 0.27, and whether the paper counts it
   are open with the author.
+- The GCM repeats bit for bit at one process count and parts between counts (the profiling round of 30 November
+  2026, `lab/validation/compute_machine_profile.json`): from one restart its surface temperature agrees for about
+  nine Earth days and then differs by 4–6 K at single points, while the lunar day's global means stay within 0.02 K
+  and 1.6% of rain. The runs of one comparison therefore share one process count, as they share one machine, and
+  the lab's rules for a comparison and its GCM runner, once built, are to state the count.
+- CM1's threaded runs part from one another in the lab's build too (defect log A6, which Terluna met on the
+  laptop): on the compute machine the sea box's first model day gave the same bytes on 4 threads, on 8 and on 16
+  bound to cores, while two runs on 16 unbound threads parted within six model hours and one of two 8-thread runs
+  differed in the top two levels of a clear-sky longwave diagnostic. Its cause is open and is being traced ahead
+  of the coupling boxes, whose paired runs compare as realizations until it is found.
 - A record of code 52, the Sun's declination, held a NaN at step 1,286 in both of patch 22's two-day test runs on
   the Moon from a cold start, with the fix on and off: an output fault still to be traced and classed.
 - The array's line (`lab/design/array.md`): the films' spectral functions wait on Terluna's thin-film model
