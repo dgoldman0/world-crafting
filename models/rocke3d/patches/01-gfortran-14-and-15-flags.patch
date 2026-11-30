@@ -1,0 +1,24 @@
+--- a/config/compiler.gfortran.mk
++++ b/config/compiler.gfortran.mk
+@@ -67,17 +67,18 @@
+ # flags needed for particular releases
+ 
+ FFLAGS_RELEASE =
+-ifneq (,$(filter 10 11 12 13,$(GFORTRAN_RELEASE)))
++# Lab: releases 14 and 15 take the flags of releases 10 to 13, here and below
++ifneq (,$(filter 10 11 12 13 14 15,$(GFORTRAN_RELEASE)))
+ FFLAGS_RELEASE += -fallow-argument-mismatch
+ endif
+-ifneq (,$(filter 8 9 10 11 12 13,$(GFORTRAN_RELEASE)))
++ifneq (,$(filter 8 9 10 11 12 13 14 15,$(GFORTRAN_RELEASE)))
+ FFLAGS_RELEASE += -fwrapv
+ endif
+ 
+ # the following flag is not strictly required, but ot makes the code 
+ # more reproducible, in a sense that the results are the same for -O2 and -O0
+ # (for all files but CLOUDS2.F90)
+-ifneq (,$(filter 10 11 12 13,$(GFORTRAN_RELEASE)))
++ifneq (,$(filter 10 11 12 13 14 15,$(GFORTRAN_RELEASE)))
+ FFLAGS_RELEASE += -fno-expensive-optimizations
+ endif
+ 

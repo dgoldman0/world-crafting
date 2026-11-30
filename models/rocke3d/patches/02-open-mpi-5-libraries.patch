@@ -1,0 +1,18 @@
+--- a/config/mpi.openmpi.mk
++++ b/config/mpi.openmpi.mk
+@@ -43,7 +43,14 @@
+ VER := $(subst ., ,$(word 4,$(shell $(MPIRUN) --version 2>&1)))
+ VER_MAJOR := $(word 1,$(VER))
+ VER_MINOR := $(word 2,$(VER))
+-ifneq (,$(filter 7 8 9 10,$(VER_MINOR))$(filter 2 3 4,$(VER_MAJOR)))
++# Lab: where mpirun prints no version, as the Open MPI 5 of Ubuntu 26.04 does for want of its help file, read
++# the version that ompi_info prints; and Open MPI 5 keeps the library names of releases 2 to 4
++ifeq (,$(filter 1 2 3 4 5,$(VER_MAJOR)))
++VER := $(subst ., ,$(patsubst v%,%,$(word 3,$(shell ompi_info --version 2>&1))))
++VER_MAJOR := $(word 1,$(VER))
++VER_MINOR := $(word 2,$(VER))
++endif
++ifneq (,$(filter 7 8 9 10,$(VER_MINOR))$(filter 2 3 4 5,$(VER_MAJOR)))
+ LIBS += -lmpi_mpifh -lmpi
+ else
+ LIBS += -lmpi_f77 -lmpi

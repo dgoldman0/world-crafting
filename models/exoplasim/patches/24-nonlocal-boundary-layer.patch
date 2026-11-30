@@ -1,0 +1,364 @@
+--- a/plasim/src/fluxmod.f90
++++ b/plasim/src/fluxmod.f90
+@@ -46,6 +46,18 @@
+       real :: dsimz0(NHOR) = 0.0001 ! its roughness (m), CM1's ZNT
+       real :: simw_psim(0:1000), simw_psih(0:1000) ! Paulson's functions at z/L = -0.01 n (CM1's sfclayinit)
+       integer :: nsimwinit = 0
++!     Lab: the nonlocal boundary layer beneath vdiff's local diffusion (pblnl, pblcol): Holtslag and Boville's (1993)
++!     profile as CAM3 describes it (Collins and others 2004), with the explicit entrainment flux of Hong, Noh and
++!     Dudhia (2006), as Terluna wrote it for PlaSim. It reads the five constants of the gust's depth above, with:
++      integer :: npbl = 0 ! 0 leaves vdiff PlaSim's local diffusion alone; 1 runs the nonlocal boundary layer in it
++      integer :: npblcg = 1 ! its countergradient transport of heat and vapour: 1 on, 0 off
++      integer :: npblent = 1 ! its entrainment flux at the layer's top: 1 on, 0 off
++      real :: pbl_a = 7.2 ! countergradient constant a (Holtslag and Boville 1993)
++      real :: pbl_betah = 15.0 ! unstable temperature-gradient constant (Dyer 1974)
++      real :: pbl_betas = 5.0 ! stable gradient constant (Holtslag and Boville 1993)
++      real :: pbl_ricrs = 0.3 ! critical bulk Richardson number, stable or neutral (CAM3)
++      real :: pbl_ent = 0.15 ! entrainment flux at h against the surface buoyancy flux (Hong et al. 2006)
++      real :: pbl_entu = 5.0 ! u*^3 factor in the entrainment's velocity scale (Hong et al. 2006)
+ 
+ !
+ !     arrays
+@@ -78,7 +90,8 @@
+       namelist/fluxmod_nl/nvdiff,nshfl,nevap,nstress,ntsa                  &
+      &                ,zumin,vdiff_lamm,vdiff_b,vdiff_c,vdiff_d            &
+      &                ,ngust,gust_beta,gust_umin,pbl_b,pbl_eps,pbl_betam,pbl_ricru,pbl_bu          &
+-     &                ,nsimw,simw_mub,simw_mus,nwind10
++     &                ,nsimw,simw_mub,simw_mus,nwind10                                       &
++     &                ,npbl,npblcg,npblent,pbl_a,pbl_betah,pbl_betas,pbl_ricrs,pbl_ent,pbl_entu
+ !
+       if(mypid==NROOT) then
+          open(11,file=fluxmod_namelist)
+@@ -90,6 +103,12 @@
+          write(nud,'(" * Namelist FLUXMOD_NL from <fluxmod_namelist> *")')
+          write(nud,'(" ***********************************************")')
+          write(nud,fluxmod_nl)
++         if(npbl /= 0 .and. npbl /= 1) then   ! Lab
++            call mpabort('fluxmod_nl: NPBL is 0, PlaSim''s diffusion alone, or 1, the nonlocal boundary layer')
++         endif
++         if((npblcg /= 0 .and. npblcg /= 1) .or. (npblent /= 0 .and. npblent /= 1)) then   ! Lab
++            call mpabort('fluxmod_nl: NPBLCG and NPBLENT are each 0, the part off, or 1, the part on')
++         endif
+       endif
+ 
+       call mpbci(nvdiff)
+@@ -114,6 +133,15 @@
+       call mpbcr(simw_mub)
+       call mpbcr(simw_mus)
+       call mpbci(nwind10)
++      call mpbci(npbl)
++      call mpbci(npblcg)
++      call mpbci(npblent)
++      call mpbcr(pbl_a)
++      call mpbcr(pbl_betah)
++      call mpbcr(pbl_betas)
++      call mpbcr(pbl_ricrs)
++      call mpbcr(pbl_ent)
++      call mpbcr(pbl_entu)
+ 
+       return
+       end subroutine fluxini
+@@ -1032,6 +1060,7 @@
+       real zebs(NHOR,NLEM)
+       real zskap(NLEV),zskaph(NLEV)
+       real zke(NHOR,NLEV),zken(NHOR,NLEV)
++      real zt0(NHOR,NLEV),zq0(NHOR,NLEV) ! Lab: the state before the nonlocal boundary layer's fluxes
+ !
+       zlamh=vdiff_lamm*SQRT(3.*vdiff_d*0.5)
+       zkonst1=ga*deltsec2/gascon
+@@ -1089,6 +1118,14 @@
+         zkdiffm(jhor,jlev)=zfac*zmixm2*zrifm*zdvds*zrthl*zrthl*zrthl
+        enddo
+       enddo
++!
++!     Lab: the nonlocal boundary layer (pblnl), with npbl = 1: its diffusivities inside h and its explicit fluxes
++!
++      if(npbl == 1) then
++       zt0(:,:)=zt(:,:)
++       zq0(:,:)=zq(:,:)
++       call pblnl(zt,zq,zu,zv,zkdiffm,zkdiffh)
++      endif
+ 
+ !
+ !     2. semi implicit scheme
+@@ -1211,6 +1248,7 @@
+ !     tendencies
+ !
+       zdqdt(:,1:NLEV)=(zqn(:,1:NLEV)-zq(:,1:NLEV))/deltsec2
++      if(npbl == 1) zdqdt(:,1:NLEV)=(zqn(:,1:NLEV)-zq0(:,1:NLEV))/deltsec2   ! Lab
+       do jlev=1,NLEV
+        dqdt(:,jlev)=dqdt(:,jlev)+zdqdt(:,jlev)
+       enddo
+@@ -1260,6 +1298,7 @@
+ !     tendencies
+ !
+       zdtdt(:,1:NLEV)=(ztn(:,1:NLEV)-zt(:,1:NLEV))/deltsec2
++      if(npbl == 1) zdtdt(:,1:NLEV)=(ztn(:,1:NLEV)-zt0(:,1:NLEV))/deltsec2   ! Lab
+       dtdt(:,1:NLEV)=dtdt(:,1:NLEV)+zdtdt(:,1:NLEV)
+ 
+ !
+@@ -1322,3 +1361,264 @@
+ !
+       return
+       end subroutine vdiff
++
++!     ================
++!     SUBROUTINE PBLNL
++!     ================
++
++      subroutine pblnl(pt,pq,pu,pv,pkm,pkh)
++      use fluxmod
++!
++!     Lab: the nonlocal boundary layer (Holtslag and Boville 1993, as CAM3 describes it, with the explicit entrainment
++!     flux of Hong, Noh and Dudhia 2006), in Terluna's form for PlaSim, called by vdiff with npbl = 1 after its local
++!     diffusivities: each column's kinematic surface fluxes, from surflx's dshfl and devap over the surface air's
++!     density ps/(R Ts) and the moist heat capacity mkshfl uses, and its friction velocity (dust3 = u*^3), go to
++!     pblcol, which raises the diffusivities pkm and pkh (sigma form) inside the boundary layer and adds its explicit
++!     fluxes to pt and pq. Each column's depth and scales stay in the common block labpbl (pblcol's pinfo), with a
++!     mark that the scheme ran, for a driver that writes them; nothing in PlaSim reads them.
++!
++      real pt(NHOR,NLEV),pq(NHOR,NLEV),pu(NHOR,NLEV),pv(NHOR,NLEV)
++      real pkm(NHOR,NLEV),pkh(NHOR,NLEV)
++      real zt(NLEV),zq(NLEV),zu(NLEV),zv(NLEV),zkm(NLEM),zkh(NLEM),zinfo(12)
++      real zrho,zwth0,zwq0,zust
++      real zpblran,zpblinfo(NHOR,12)
++      common /labpbl/ zpblran,zpblinfo
++      integer jhor
++!
++      do jhor=1,NHOR
++       zrho=dp(jhor)/(gascon*dt(jhor,NLEP))
++       zwth0=-dshfl(jhor)/(zrho*acpd*AMAX1(1.,1.+ADV*dq(jhor,NLEV)))
++       zwq0=-1000.*devap(jhor)/zrho
++       zust=dust3(jhor)**(1./3.)
++       zt(:)=pt(jhor,:)
++       zq(:)=pq(jhor,:)
++       zu(:)=pu(jhor,:)
++       zv(:)=pv(jhor,:)
++       zkm(:)=pkm(jhor,1:NLEM)
++       zkh(:)=pkh(jhor,1:NLEM)
++       call pblcol(NLEV,zt,zq,zu,zv,sigma,sigmah,dsigma,ga,gascon,akap,rdbrv,deltsec2,zwth0,zwq0,zust,zkm,zkh,zinfo)
++       pt(jhor,:)=zt(:)
++       pq(jhor,:)=zq(:)
++       pkm(jhor,1:NLEM)=zkm(:)
++       pkh(jhor,1:NLEM)=zkh(:)
++       zpblinfo(jhor,:)=zinfo(:)
++      enddo
++      zpblran=1.
++      return
++      end subroutine pblnl
++
++!     =================
++!     SUBROUTINE PBLCOL
++!     =================
++
++      subroutine pblcol(kn,pt,pq,pu,pv,psig,psigh,pdsig,pg,pgas,pkap,prdbrv,pdt,pwth0,pwq0,pust,pkm,pkh,pinfo)
++      use fluxmod
++!
++!     Lab: the nonlocal boundary layer on one column (top first), python/climate/gcm/pbl_scheme.py's nonlocal_column
++!     step for step. The depth h comes from the bulk Richardson number between the lowest level and the levels above
++!     (Vogelezang and Holtslag's form, critical pbl_ricru in unstable air with the thermals' excess pbl_b (w'thv')0/wm,
++!     pbl_ricrs in stable air); inside h the diffusivity is k w z (1-z/h)**2 with w = wm = (u*^3 + betam eps k B h)^(1/3)
++!     for momentum and wm/Pr for heat and vapour, Pr from similarity at eps h, or u*/phi_h(z/L) in stable air (Holtslag
++!     and Boville 1993). With npblcg = 1 heat and vapour gain the countergradient flux K gamma,
++!     gamma = a w* (w'c')0/(wm^2 h); with npblent = 1 they gain an entrainment flux at h, -pbl_ent (thv/g)
++!     (w*^3 + pbl_entu u*^3)/h for thv (Hong, Noh and Dudhia 2006), carried by each across the jump between the levels
++!     bracketing h and falling as (z/h)^3 below. pkm and pkh (sigma form) become the larger of their own and the
++!     profile's inside h; the explicit fluxes' increments join pt and pq, the vapour's only where none leaves it
++!     negative (Holtslag and Boville's appendix B). Gravity pg enters the heights, the buoyancy flux, the bulk number
++!     and the entrainment flux; every constant is a pure number.
++!     pinfo: h, w*, wm, Pr, excess, entrainment velocity, unstable (1), vapour kept (1), inversion interface, B, u*,
++!     the first depth.
++!
++      integer kn
++      real pt(kn),pq(kn),pu(kn),pv(kn),psig(kn),psigh(kn),pdsig(kn)
++      real pg,pgas,pkap,prdbrv,pdt,pwth0,pwq0,pust
++      real pkm(kn-1),pkh(kn-1),pinfo(12)
++!
++      real zth(kn),zthv(kn),ztv(kn),zzf(kn),zzh(kn)
++      real ztoz(kn-1),zfac(kn-1),zkmp(kn-1),zkhp(kn-1)
++      real zfcgt(kn-1),zfcgq(kn-1),zfent(kn-1),zfenq(kn-1),zgt(kn-1),zgq(kn-1)
++      real zdtinc(kn),zdqinc(kn)
++      real zepsv,zthvn,zwthv0,zbuoy,zust3,zeps,zh0,zwm0,zexc,zh,zwst3,zwst,zphim,zphih,zwm,zpr
++      real zgamt,zgamq,zz,zshape,zbneg,zwt,zrthl,zkused,zwent3,zwent,zfthv,zdthv,zwe,zft,zfq,zr3
++      integer jk,jb,ja
++      logical lunst,lin(kn-1),lkept
++!
++      zepsv=1./prdbrv-1.
++      zth(:)=pt(:)/psig(:)**pkap
++      zthv(:)=zth(:)*(1.+zepsv*pq(:))
++      ztv(:)=pt(:)*(1.+zepsv*pq(:))
++      zzh(kn)=0.
++      do jk=kn,2,-1
++       zzh(jk-1)=zzh(jk)+pgas*ztv(jk)/pg*LOG(psigh(jk)/psigh(jk-1))
++      enddo
++      zzf(:)=zzh(:)+pgas*ztv(:)/pg*LOG(psigh(:)/psig(:))
++      do jk=1,kn-1
++       zrthl=(pdsig(jk+1)+pdsig(jk))/(pt(jk)*pdsig(jk+1)+pt(jk+1)*pdsig(jk))
++       ztoz(jk)=pg*psigh(jk)*zrthl/pgas
++      enddo
++      zthvn=zthv(kn)
++      zwthv0=pwth0*(1.+zepsv*pq(kn))+zepsv*zth(kn)*pwq0
++      zbuoy=pg/zthvn*zwthv0
++      lunst=(zwthv0 > 0.)
++      zust3=pust**3
++      zeps=pbl_eps
++!
++!     the depth, the velocity scales and the countergradient terms
++!
++      if(lunst) then
++       zh0=pbldepth(zthvn,pbl_ricru)
++       zwm0=(zust3+pbl_betam*zeps*vonkarman*zbuoy*zh0)**(1./3.)
++       zexc=pbl_b*zwthv0/zwm0
++       zh=pbldepth(zthvn+zexc,pbl_ricru)
++       zwst3=zbuoy*zh
++       zwst=zwst3**(1./3.)
++       zphim=(zust3+pbl_betam*zeps*vonkarman*zbuoy*zh)**(1./3.)
++       zphih=SQRT(zust3+pbl_betah*zeps*vonkarman*zbuoy*zh)
++       zwm=zphim
++       zpr=SQRT(pust)*zphim/zphih+zeps*vonkarman*pbl_a*zwst/zwm
++       zgamt=pbl_a*zwst*pwth0/(zwm*zwm*zh)
++       zgamq=pbl_a*zwst*pwq0/(zwm*zwm*zh)
++      else
++       zh=pbldepth(zthvn,pbl_ricrs)
++       zh0=zh
++       zexc=0.
++       zwst3=0.
++       zwst=0.
++       zwm=0.
++       zpr=1.
++       zgamt=0.
++       zgamq=0.
++      endif
++!
++!     the profile's diffusivities inside h and the larger of those and the local ones (sigma form)
++!
++      zkmp(:)=0.
++      zkhp(:)=0.
++      do jk=1,kn-1
++       lin(jk)=(zzh(jk) < zh)
++       zfac(jk)=pdt*ztoz(jk)*ztoz(jk)/(psig(jk+1)-psig(jk))
++       if(lin(jk)) then
++        zz=zzh(jk)
++        zshape=zz*(1.-zz/zh)**2
++        if(lunst) then
++         zkmp(jk)=vonkarman*zwm*zshape
++         zkhp(jk)=zkmp(jk)/zpr
++        else
++         zbneg=-zbuoy
++         if(pust <= 0.) then
++          zwt=0.
++         elseif(zz*vonkarman*zbneg <= zust3) then
++          zwt=pust*zust3/(zust3+pbl_betas*zz*vonkarman*zbneg)
++         else
++          zwt=pust*zust3/(pbl_betas*zust3+zz*vonkarman*zbneg)
++         endif
++         zkmp(jk)=vonkarman*zwt*zshape
++         zkhp(jk)=zkmp(jk)
++        endif
++        pkm(jk)=MAX(pkm(jk),zkmp(jk)*zfac(jk))
++        pkh(jk)=MAX(pkh(jk),zkhp(jk)*zfac(jk))
++       endif
++      enddo
++!
++!     the countergradient fluxes with the diffusivity used, and the entrainment flux (kinematic, upward)
++!
++      zfcgt(:)=0.
++      zfcgq(:)=0.
++      zfent(:)=0.
++      zfenq(:)=0.
++      if(lunst .and. npblcg == 1) then
++       do jk=1,kn-1
++        if(lin(jk)) then
++         zkused=pkh(jk)/zfac(jk)
++         zfcgt(jk)=zkused*zgamt
++         zfcgq(jk)=zkused*zgamq
++        endif
++       enddo
++      endif
++      jb=kn
++      do jk=1,kn
++       if(zzf(jk) <= zh) then
++        jb=jk
++        exit
++       endif
++      enddo
++      zwe=0.
++      ja=0
++      if(lunst .and. npblent == 1 .and. jb > 1) then
++       ja=jb-1
++       zwent3=zwst3+pbl_entu*zust3
++       zwent=zwent3**(1./3.)
++       zfthv=-pbl_ent*zthvn/pg*zwent3/zh
++       zdthv=zthv(ja)-zthv(jb)
++       if(zdthv <= 0.) then
++        zwe=zwent
++       else
++        zwe=MIN(-zfthv/zdthv,zwent)
++       endif
++       zft=-zwe*(zth(ja)-zth(jb))
++       zfq=-zwe*(pq(ja)-pq(jb))
++       zfent(ja)=zft
++       zfenq(ja)=zfq
++       do jk=ja+1,kn-1
++        zr3=(zzh(jk)/zh)**3
++        zfent(jk)=zft*zr3
++        zfenq(jk)=zfq*zr3
++       enddo
++      endif
++!
++!     the explicit increments: each interface's flux out of the layer above into the layer below it
++!
++      zgt(:)=psigh(1:kn-1)**pkap*pdt*ztoz(:)*(zfcgt(:)+zfent(:))
++      zgq(:)=pdt*ztoz(:)*(zfcgq(:)+zfenq(:))
++      zdtinc(1)=zgt(1)/pdsig(1)
++      zdqinc(1)=zgq(1)/pdsig(1)
++      do jk=2,kn-1
++       zdtinc(jk)=(zgt(jk)-zgt(jk-1))/pdsig(jk)
++       zdqinc(jk)=(zgq(jk)-zgq(jk-1))/pdsig(jk)
++      enddo
++      zdtinc(kn)=(0.-zgt(kn-1))/pdsig(kn)
++      zdqinc(kn)=(0.-zgq(kn-1))/pdsig(kn)
++      lkept=ANY(pq(:)+zdqinc(:) < 0.)
++      if(lkept) zdqinc(:)=0.
++      pt(:)=pt(:)+zdtinc(:)
++      pq(:)=pq(:)+zdqinc(:)
++      pinfo(:)=0.
++      pinfo(1)=zh
++      pinfo(2)=zwst
++      pinfo(3)=zwm
++      pinfo(4)=zpr
++      pinfo(5)=zexc
++      pinfo(6)=zwe
++      if(lunst) pinfo(7)=1.
++      if(lkept) pinfo(8)=1.
++      pinfo(9)=real(ja)
++      pinfo(10)=zbuoy
++      pinfo(11)=pust
++      pinfo(12)=zh0
++      return
++!
++      contains
++!
++      real function pbldepth(pthref,pricr)
++!     the bulk Richardson number from the lowest level up; h linear in the number between levels (CAM3's rule)
++      real pthref,pricr
++      real zrib,zri,zvvk
++      integer jl
++      zrib=0.
++      do jl=kn-1,1,-1
++       zvvk=MAX((pu(jl)-pu(kn))**2+(pv(jl)-pv(kn))**2+pbl_bu*pust*pust,1.e-36)
++       zri=pg*(zthv(jl)-pthref)*(zzf(jl)-zzf(kn))/(zthvn*zvvk)
++       if(zri >= pricr) then
++        if(zri-zrib <= 0.) then
++         pbldepth=zzf(jl+1)
++        else
++         pbldepth=zzf(jl+1)+(pricr-zrib)/(zri-zrib)*(zzf(jl)-zzf(jl+1))
++        endif
++        return
++       endif
++       zrib=zri
++      enddo
++      pbldepth=zzf(1)
++      end function pbldepth
++!
++      end subroutine pblcol
