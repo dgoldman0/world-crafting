@@ -600,9 +600,10 @@ dynamics' seconds, 27.3 τ on the Moon, under either step; patch 23 (below) conv
 a run asks. A run restarted with the entry changed joins two time levels a step of the old length apart in its first
 leapfrog step.
 
-**Room for improvement.** Size the fix by a pair of two-year runs from one settled restart, identical but for the
-entry (the README's proposed rules; 0.6–1.4 four-thread hours by `PLAN.md`'s rate), at the author's word; then decide
-its default.
+**Room for improvement.** The twin runs of 30 November 2026 sized the fix on the Open Moon
+(`lab/validation/twin_runs_a14_a15.json`): 0.53 K cooler than the baseline over years 6 to 10 of ten, with the rain
+within the noise. Its default is the author's decision, and a pair run to balance would give the settled difference,
+which ten years left unread.
 
 ### The damping times at their stated lengths (patch 23, `NDAMPTIME`)
 
@@ -633,9 +634,12 @@ Terluna's turned design run none. The tests ran under gfortran 13.3.0 alone.
 **The column of PlaSim's physics** takes no counterpart: it computes the physics alone, and the damping reaches it
 inside the dynamics' tendencies of patch 21's forcing, whichever conversion the GCM ran with.
 
-**Room for improvement.** Size the fix beside patch 22's on runs that share one baseline from a settled restart (the
-README's proposal), at the author's word; then decide its default; then weigh the stated times themselves for a
-world's size and rotation (B36), which the switch makes a question of stated days alone.
+**Room for improvement.** The twin runs of 30 November 2026 sized the fix beside patch 22's from one baseline
+(`lab/validation/twin_runs_a14_a15.json`): on the Open Moon the times at their stated lengths cooled the lab's GCM by
+7.5 K over years 6 to 10 of ten, the run still cooling, and nearly stopped the flow aloft. Separate the diffusion's
+share from the top friction's with a run that takes the fix and states the friction's times 27.3 times longer, where
+Terluna's runs had them; run the baseline and the fix to balance; then decide the default together with the stated
+times, weighed for a world's size and rotation (B36), which the switch makes a question of stated days alone.
 
 ## Settings and inputs
 
@@ -745,6 +749,6 @@ gives the copy's tendencies and precipitation to 10⁻¹⁰ ("Rain from its drop
    fit its reference humidity and depth on cloud-resolving boxes of the world, and take it through the Earth
    control's test.
 15. Take the column of PlaSim's physics through a replay of a settled warm climate, with short replays or a free
-   troposphere held to the GCM's, before it tests the boundary layer's mixing; and size patch 22's dynamics on the
-   physics' step and patch 23's damping times at their stated lengths by runs that share one baseline, at the
-   author's word.
+   troposphere held to the GCM's, before it tests the boundary layer's mixing; and, the twin runs of 30 November 2026
+   having sized patch 22's step and patch 23's damping times from one baseline, separate the diffusion's share of
+   patch 23's effect from the friction's and run the baseline and the fixes to balance.
