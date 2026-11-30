@@ -184,6 +184,17 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   columns, Holtslag and Boville's profile with YSU's entrainment, is written as patch 24 of the lab's ExoPlaSim
   series, off by default, and tested in the column first against the two measures every box shares; a GCM run, about
   30 minutes for ten model years on the compute machine, follows if the column meets the mark (30 November 2026).
+- That scheme is patch 24 of the lab's ExoPlaSim series since 30 November 2026, off by default (`lab` 8a877ab, from
+  0a35218; `NPBL`, registry `exoplasim-nonlocal-layer-constants`): Terluna's scheme of October, Holtslag and
+  Boville's profile with the explicit entrainment of Hong, Noh and Dudhia, with the lab's switches of its two
+  fluxes. In the column of PlaSim's physics at the turned sea site (`lab/validation/column_nonlocal.json`, rules
+  fixed beforehand) every variant met the mark: the scheme whole closes 85% of the night's gap to Terluna's turned
+  sea box in the vapour's fall from 0.3 to 6.3 km and 90% in the lowest level's excess. By day it carries both
+  measures past that box's, the morning's lowest level 2.8 g/kg drier than CM1's, and leaves seven of the replay
+  check's fourteen day quantities outside their tolerances; the land site's unchanged column broke the replay check
+  and was left unread. The mark being met, the GCM run with the scheme beside a baseline follows on the compute
+  machine. Open with the author: how the day's overshoot weighs against the night's mark, and the registry's
+  proposed threshold of 10% in gravity.
 - The orbital shield array's search system lives in world-crafting, as a line of the lab's work, with Terluna's array
   as its first case; Terluna's study records stay in Terluna (29 November 2026). `lab/design/array.md` holds the
   review behind the decision: a handoff proposing an NPU-assisted search of the array's designs, checked against
