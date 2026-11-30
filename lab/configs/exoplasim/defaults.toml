@@ -142,9 +142,11 @@ boundary_layer = "plasim"                      # 24: NPBL. "plasim" keeps PlaSim
                                                # explicit entrainment of Hong, Noh and Dudhia (2006), by the settings
                                                # of [nonlocal_boundary_layer]. PlaSim's stays the default under the
                                                # opt-in rule for each port (PLAN.md): in the column of PlaSim's physics
-                                               # the scheme met its mark at the Open Moon's sea site by night and
-                                               # mixed the day's lowest levels past CM1's (lab/validation/
-                                               # column_nonlocal.json), and no GCM run has taken it; the registry's
+                                               # and in a GCM run of ten model years the scheme met its mark at the
+                                               # Open Moon's sea site by night, and in the GCM it left the global
+                                               # climate within the baseline's noise with a boundary layer deeper
+                                               # than CM1's (lab/validation/column_nonlocal.json, gcm_nonlocal.json);
+                                               # its place in the Open Moon's runs is undecided; the registry's
                                                # exoplasim-nonlocal-layer-constants warns of its constants off Earth's
                                                # gravity, and the switch is refused on a series before patch 24
 convection = "kuo"                             # 18-20: NPRC. "kuo" keeps PlaSim's own deep convection, Kuo's scheme
