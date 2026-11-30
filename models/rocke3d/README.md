@@ -1,31 +1,35 @@
-# ROCKE-3D 2.0: a first trial build
+# ROCKE-3D 2.0: a trial of the build, its cost and its radiation
 
 ROCKE-3D is NASA GISS's general circulation model for rocky planets, built on ModelE2 (Way et al. 2017, ApJS 231,
 12; version 2.0: Tsigaridis et al. 2025, Geosci. Model Dev. 18, 5825–5871). It would serve the lab as a third model
 beside ExoPlaSim and CM1, an independent GCM with its own dynamical core, convection, boundary layer and radiation.
-This folder records a first trial of 30 November 2026: the release's pin, the two patches its build needs under
-the compute machine's compilers, the build's recipe and one timed month of an Earth run. Whether the project takes
-the model up is open, and the trial decides nothing about it.
+This folder records a trial of 30 November 2026: the pins, the two patches the build needs under the compute
+machine's compilers, the build's recipe, two timings of an Earth run, the build of its SOCRATES radiation, a check
+of that radiation against the project's line-by-line columns, and a reading of what a lunar run must adapt.
+Whether the project takes the model up is open, and the trial decides nothing about it.
 
-**Evidence state.** A build and a timing. The run's climate was compared with nothing, and no lunar configuration
-exists yet.
+**Evidence state.** Builds, timings and one comparison of radiation codes on prescribed clear-sky columns. No
+run's climate was compared with anything, and no lunar configuration exists yet.
 
-## Upstream pin
+## Upstream pins
 
 | Source | Pin | Licence and credit |
 |---|---|---|
 | `modelE2_planet_2.0.tar.gz`, 5,445,753 bytes, from the Zenodo record "ROCKE-3D v2", doi:10.5281/zenodo.14721185 (all versions: 10.5281/zenodo.14721184), `https://zenodo.org/records/14721185/files/modelE2_planet_2.0.tar.gz`. The record states that the file is identical to "version 2.0 of ROCKE-3D model" on GISS's snapshots page, `https://simplex.giss.nasa.gov/snapshots/`, whose file has the same size. | sha256 `4e150466a4b4c12ebaa134cf8e11ca2e090098db09cad3badb9d672ab2ea616a`; md5 `3fdbaaded4c7e128111ccebd99a5fb68`, which equals the record's | The Zenodo record carries Creative Commons Attribution 4.0. GISS's snapshots page offers the code "for public download" and shows no licence text. The archive holds no licence file of its own; `model/apex/tiegcmlicense.txt` covers one component. Credit: Tsigaridis and others (2025), with the record's authors. |
+| `socrates_1710.tar.xz`, 20,465,952 bytes, `https://simplex.giss.nasa.gov/snapshots/socrates_1710.tar.xz`: SOCRATES 17.10, the Met Office's radiation code as GISS serves it for ROCKE-3D (its `_version.txt`: trunk revision 409 of 5 October 2017) | sha256 `f5348d82e4a421df5f2695f72a0fcc34f91448986aed58934c1dd97004c08ab1` | BSD 3-clause, © British Crown Copyright 1990–2017, Met Office (`COPYRIGHT.txt` in the archive). Credit: the Met Office; Edwards and Slingo (1996). |
+| `spectral_files.tgz`, 1,615,767,266 bytes, `https://www.giss.nasa.gov/staff/mway/spectral_files.tgz`, the address GISS's installation document names; 4.3 GB unpacked, twenty families | sha256 `f45886717a0d3c432bf411f4a2dd08dec72f4f77d81d00b2cf8cde24c2e81ac0` | No terms stated. GISS's page on the files credits HITRAN 2012, the MT_CKD 3.0 and CAVIAR water continua and the Met Office's files. Kept outside Git. |
+| `stellar_spectra.tgz`, 23,366,103 bytes, `https://www.giss.nasa.gov/staff/mway/stellar_spectra.tgz` | sha256 `9471d297af1cd5595d5c3d4c5100a3a2746311cb6aea24516de75b71fcf71099` | No terms stated. Kept outside Git. |
 
-The archive is pinned in `models/pins.sha256` and stays outside Git, as every upstream source does. The model's
+The archives are pinned in `models/pins.sha256` and stay outside Git, as every upstream source does. The model's
 input files stay outside Git too: its own script, `exec/get_input_data -w`, fetches them from NASA's NCCS data
 portal (`portal.nccs.nasa.gov/GISS_modelE/modelE_input_data`), which states no terms. The trial fetched 58 entries,
 779 MB, each listed with its size and sha256 in `agents/rocke3d_trial/logs/inputs.tsv` on the lab's research drive.
-No download asked for an account.
+No download asked for an account or an agreement.
 
 ## Patches
 
-`patches/series` lists them in order, each applied with `patch -p1` in the archive's top folder. Both change the
-build's settings and leave the model's source as released.
+`patches/series` lists them in order, each applied with `patch -p1` in the model archive's top folder. Both change
+the build's settings and leave the model's source as released.
 
 | Patch | Changes | Why |
 |---|---|---|
@@ -33,7 +37,7 @@ build's settings and leave the model's source as released.
 | `02-open-mpi-5-libraries.patch` | `config/mpi.openmpi.mk`: where `mpirun --version` prints no version, the file reads the version `ompi_info --version` prints; and Open MPI 5 links `-lmpi_mpifh -lmpi`, as releases 2 to 4 do | The file takes the fourth word of `mpirun --version` as the version and gives any release it fails to recognise the old `-lmpi_f77`, a library that Open MPI 5 lacks. Ubuntu 26.04's Open MPI 5.0.10 prints a notice of a missing help file there in place of its version. |
 
 `expected.sha256` holds the two files' hashes after the series, which the pinned archive gave on both machines. The
-repository's patch checks leave this model out for now.
+repository's patch checks leave this model's series out for now.
 
 GISS states that it has run no regression tests under gcc 15 and documents one fix for it, an include of
 `string.h` in `model/shared/system_tools.c`. The 2.0 archive already holds that include.
@@ -42,71 +46,163 @@ GISS states that it has run no regression tests under gcc 15 and documents one f
 
 The trial used the compute machine's installed packages alone. Everything sits in one folder there, `rocke3d/` in
 the machine's research folder: the unpacked and patched tree, a pristine copy, the settings file, the input files
-in `in/` and the run folders under `support/`.
+in `in/`, SOCRATES with its spectral files and the run folders under `support/`.
 
 1. **Settings file.** ModelE reads `~/.modelErc`; the environment variable `MODELERC` names another file, which
    keeps the home folder as it was. From `decks/`: `make config ModelE_Support=<folder>/support`, then in the file:
    `MPI=YES`, `MPIDISTR=openmpi`, `MPIDIR=/usr`, `MPIINCLUDEDIR=/usr/lib/x86_64-linux-gnu/openmpi/include`,
    `MPILIBDIR=/usr/lib/x86_64-linux-gnu/openmpi/lib`, `NETCDFHOME=/usr`, `NETCDFLIBDIR=/usr/lib/x86_64-linux-gnu`
-   and `COMPILER=gfortran`, GISS's settings for Ubuntu.
+   and `COMPILER=gfortran`, GISS's settings for Ubuntu; and `SOCRATESPATH` for a rundeck with SOCRATES.
 2. **A short path for the inputs.** The model holds a text parameter in 128 characters, the path of each input
    file among them, and stops with "PARAM: Char string too long" beyond that. `GCMSEARCHPATH` therefore names a
    folder whose path with the longest file name, 53 characters, stays within the limit.
 3. **Rundeck, inputs, compile, set-up**, from `decks/` with `MODELERC` exported:
    `make rundeck RUNSRC=P2GApM40 RUN=<name>`, `../exec/get_input_data -w <name> <input folder>`,
-   `make -j2 setup RUN=<name>`.
+   `make -j2 setup RUN=<name>`. A rundeck with SOCRATES also names the folders of the spectral files and the
+   stellar spectra (`spectral_dir`, `solar_spec_dir`).
 4. **Run.** `../exec/runE <name> -cold-restart -np 2` makes the cold start and the first model hour, and
-   `../exec/runE <name> -np 8` continues to the end date in the rundeck's `INPUTZ`. The run script passes
-   `$MPI_FLAGS` to `mpirun`; `MPI_FLAGS="--bind-to none"` keeps Open MPI 5 from binding the processes to the first
-   cores, which matters where other runs share the machine.
+   `../exec/runE <name> -np 16` continues to the end date in the rundeck's `INPUTZ`. The run script passes
+   `$MPI_FLAGS` to `mpirun`: `--bind-to core` gives each process a core on a free machine, and `--bind-to none`
+   keeps Open MPI 5 from binding runs that share the machine to the same first cores. A run that has reached its
+   end date starts again only after its `I` file is touched.
 
-## What the trial found
+## What the builds and runs found
 
 | Step | Outcome |
 |---|---|
 | The release's oldest Earth template, `E1oM20` (GISS's first test for version 1.0), unpatched | The compile stops in `model/shared` on the argument mismatches above. |
 | `E1oM20` with the two patches | 161 sources compile and link in 74 s on two threads. The run starts under MPI and stops while it reads its inputs: "variable brightsoil not found in input file". By inference the template, of 2009, names a vegetation file without a variable that the 2.0 code reads; the template was left there. |
 | `P2GApM40` with the two patches: version 2.0's Earth configuration with GISS radiation, Earth's air of 1850, a prescribed ocean, 4° × 5° and 40 layers | 172 sources compile and link in 48 s on two threads. The cold start and first model hour end normally on 2 processes in 6.3 s. |
-| One model month of `P2GApM40`, December 1949, on 8 processes | Ends normally in 185.4 s of wall time, 1,470 s of processor time. |
+| One model month of `P2GApM40`, December 1949, on 8 processes beside other runs | Ends normally in 185.4 s of wall time. |
+| The same month on 16 processes, the machine otherwise idle | Ends normally in 85.0 s of wall time. |
+| `P2SxpM40`, the same model with SOCRATES radiation, without ozone or aerosols | 315 sources compile and link in 60 s on two threads with no further patch, SOCRATES's radiation core among them. The cold start and first model hour end normally on 2 processes in 5.3 s. |
 
-**The month's timing, scaled.**
+**The timings, scaled** (`agents/rocke3d_trial/timing16.json` on the research drive).
 
-| Quantity | Value |
-|---|---|
-| Wall time for 31 model days on 8 processes | 185.4 s, 0.10 minutes a model day by the model's own count |
-| A model year at that rate | 36.4 minutes on 8 processes; 4.8 core-hours |
-| The machine's load meanwhile | 13 to 19 on 32 threads, this run's 8 processes included; other runs shared the 16 cores |
-| The model's own shares of the time | atmospheric dynamics 14.8%, condensation 14.2%, radiation 23.5%, surface 38.3%, diagnostics 5.3%, other 3.8% |
-| Largest resident memory of one process | 0.39 GB in the month, 0.73 GB in the cold start |
-| Output of the month | 33.6 MB of monthly diagnostics and a restart file of 76.7 MB, beside two checkpoint files of 142 MB each that the run rewrites |
+| Quantity | 16 processes, idle machine | 8 processes, beside other runs |
+|---|---|---|
+| Wall time for 31 model days | 85.0 s | 185.4 s |
+| A model year at that rate | 16.7 minutes; 4.45 core-hours | 36.4 minutes; 4.8 core-hours |
+| The model's own shares of the time | dynamics 15.2%, condensation 11.4%, radiation 11.4%, surface 46.6%, diagnostics 9.0%, other 6.3% | dynamics 14.8%, condensation 14.2%, radiation 23.5%, surface 38.3%, diagnostics 5.3%, other 3.8% |
+| Largest resident memory of one process | 0.35 GB | 0.39 GB |
+
+The month writes 33.6 MB of monthly diagnostics and a restart file of 76.7 MB, beside two checkpoint files of
+142 MB each that the run rewrites.
 
 GISS's published rate for this grid with GISS radiation is 10.6 core-hours a model year on its 2.6 GHz Haswell
 cores, the dynamic ocean costing a tenth of it or less (Way et al. 2017). One core here therefore did the work of
-about two of those at 8 processes, the low end of the 2 to 3 that the lab's assessment of the same day assumed
-(research drive, `agents/rocke3d_assessment/assessment.md`). Its central estimate for a lunar year under SOCRATES
-on 16 cores, 1 to 1.5 hours, then moves to about 1.2 to 1.8 hours, if 16 processes scale as 8 do. The dynamics'
-share, 14.8%, lies below the 25 to 45% the assessment assumed, which lowers the cost of the shorter dynamics step a
-small body needs.
+2.1 to 2.4 of those on 16 processes. The lab's assessment of the same day (research drive,
+`agents/rocke3d_assessment/assessment.md`) took 21 to 29 of GISS's core-hours for an Earth year under SOCRATES with
+a slab ocean. With the machine factor measured here, and the cost of a shorter dynamics step redone from the
+dynamics' measured share (15%, where the assessment assumed 25 to 45%), a lunar year comes to about 0.7 to 1.2
+hours on 16 processes for dynamics steps of 112.5 or 56.25 s, and a settling run of 20 to 40 model years to about
+14 to 48 hours. The assessment's wider cases, a halved physics step and wider spectral files, keep its upper range
+of about 4 hours a year.
 
-**Limits of the timing.** One month from a cold start, on a machine other runs shared, at one process count, with
-GISS radiation and Earth's constants. SOCRATES, which a lunar run needs, was left unbuilt. The surface's share of
-38% belongs to this first month and was left unexamined.
+**Limits of the timings.** Each is one month from a cold start, under GISS radiation with Earth's constants.
+SOCRATES's own cost on this machine was left unmeasured, and the surface's share of 38 to 47% belongs to this
+first month and was left unexamined.
+
+## SOCRATES's own tools
+
+The offline comparison below runs SOCRATES's column tool, built from the pinned archive with the installed
+compilers:
+
+- `make/Mk_cmd` takes the archive's own `Mk_cmd_gfortran` with `INCCDF_PATH=/usr/include` and
+  `LIBCDF_PATH=/usr/lib/x86_64-linux-gnu`; `./build_code` then compiles the Fortran tools in 19 s under gfortran
+  15.2.0 and ends "All compiled OK".
+- One C utility of `sbin/`, `Cgen_null.c`, fails under gcc 15, whose default C standard reads an empty
+  parameter list as no parameters. The comparison has no use for it.
+- The driver scripts ask for ksh, which the compute machine lacks. With their first lines changed to bash,
+  SOCRATES's worked example `examples/netcdf/CIRC_case6/run_me` reproduces its reference heating rates.
+- The column tool makes each layer's mass from its pressure thickness and Earth's gravity, compiled in
+  (`src/modules_core/rad_ccf.F90`, `grav_acc`). A second build with the Moon's gravity serves the lunar columns.
+  ROCKE-3D itself passes the planet's gravity to SOCRATES (`planet_rad.F90`).
+
+## The radiation check
+
+Under rules fixed beforehand (`agents/rocke3d_trial/radiation_rules.md`, with five dated amendments), SOCRATES ran
+offline on the four clear-sky columns of the project's radiation benchmark (Terluna's
+`radiation_benchmarks.json`: Earth's control and three lunar columns at 288 K), with ROCKE-3D's own options, and
+was set beside the benchmark's line-by-line fluxes. The tolerance is the standing the project holds its other
+models' radiation to against the same reference (`notes/verification_record.md`, section 3). The reduced record is
+[../../lab/validation/rocke3d_radiation.json](../../lab/validation/rocke3d_radiation.json).
+
+**Thermal, SOCRATES minus line-by-line, W/m².**
+
+| Column | Spectral files | Outgoing at the top (tolerance 2) | Downward at the surface (tolerance 3.3) | Largest of the 40 layers (tolerance 2.5) |
+|---|---|---|---|---|
+| Moon, 1.2 atm, titania stack | default, 9 bands (`sp_lw_ga7_dsa`) | +1.89 | **+6.79** | 1.47 |
+| | 12 bands (`sp_lw_12_dsa`) | +1.48 | **+4.81** | 1.01 |
+| | SOCRATES's 350-band reference (`sp_lw_350_dsa`) | +3.12 | +3.87 | 1.02 |
+| Moon, 1.0 atm, titania stack | default | +1.05 | **+7.90** | 1.57 |
+| | 12 bands | +0.77 | **+5.76** | 1.06 |
+| | 350-band reference | +2.27 | +4.96 | 0.86 |
+| Moon, 1.2 atm, 200 nm edge | default | +1.57 | **+6.60** | 1.48 |
+| | 12 bands | +1.14 | **+4.66** | 1.03 |
+| | 350-band reference | +2.61 | +3.76 | 1.07 |
+| Earth's control | default | −0.38 | +1.72 | 0.91 |
+| | 12 bands | −0.35 | +2.43 | 0.44 |
+| | 350-band reference | +0.57 | +1.25 | 0.47 |
+
+**Solar.** On the lunar column whose sunlight is unfiltered above 200 nm, the reflected, air and ground shares of
+the incident sunlight stand within 2.2 points of line-by-line with the default pair and within 1.8 with the
+12- and 21-band pair, at zenith cosines 1.0 and 0.5 and at the global mean (tolerance 2.5), and the 40 layers'
+absorbed sunlight within 0.21 and 0.16 W/m² rms at the global mean (tolerance 0.97). On Earth's control every share
+stands within 0.6 points. On the two columns behind the titania stack, whose filtered sunlight lies outside
+SOCRATES's files, SOCRATES reflects 3.2 to 4.1 points more and its air absorbs 1.9 to 3.3 points less; those
+columns' sunlight stays out of the verdict by the rules.
+
+**Verdict: the check fails on one reading.** Both ready-made pairs hold every tolerance but the surface's downward
+longwave on the lunar columns, where SOCRATES gives 6.6 to 7.9 W/m² more than line-by-line with the default pair
+and 4.7 to 5.8 W/m² more with the 12-band pair, against 3.3. On the 1.2 atm column behind the titania stack the
+surface's net longwave loss at 288 K is then 23.6 W/m² with the default pair and 25.6 with the 12-band pair, where
+line-by-line has 30.3. By the rules the work stopped there, and a spectral file made for this air waits on the
+author's decision.
+
+What the readings say about the cause, each from runs already made:
+
+- **The edge of the tables at 1 bar plays no visible part.** The tables hold 51 pressures from 1 Pa to 10⁵ Pa,
+  and a higher pressure takes the table's edge (`inter_pt_lookup.F90`), which on ROCKE-3D's grid covers the lowest
+  six layers of this air. Those layers' differences at 1.2 atm equal the 1.0 atm column's within 0.12 W/m², the
+  surface's excess is larger at 1.0 atm than at 1.2, and between the two columns SOCRATES's boundary fluxes change
+  within about 1 W/m² of line-by-line's change.
+- **Most of the excess lies between the two codes' spectroscopy** [inference]. SOCRATES's own 350-band reference
+  files give 3.8 to 5.7 W/m² more than the project's line-by-line at the lunar surface and 2.3 to 3.2 more at the
+  top, where on Earth's control they give 1.3 to 1.9 and 0.6. The files rest on HITRAN 2012 with the MT_CKD 3.0 or
+  CAVIAR water continuum and hold no nitrogen or oxygen absorption in the long wave; the project's reference rests
+  on HITRAN2020 with MT_CKD 4.3 and collision-induced absorption, and a water path six times Earth's widens
+  whatever parts them. The default pair's nine bands add 2 to 3 W/m² of their own; the 12-band pair adds about 1.
+- **The method of comparison adds little.** A linear source in each layer, as the reference has it, moves the
+  readings by 0.2 W/m² or less. A vertical grid four times finer leaves the default pair's excess at 6.7 to 8.1
+  W/m² and brings the 12-band pair's to 3.7 to 4.9.
+- **The reference is itself unchecked on the lunar column.** Its own correlated-k gives 1.9 to 3.3 W/m² less at
+  the lunar surface than its line-by-line, and no independent code had been set beside it there
+  (`notes/reference_radiation.md`). This comparison is the first, and it leaves open which of the two is nearer.
 
 ## Toward a lunar configuration
 
-Read from the archive, with nothing run:
+Read from the archive and from the rundecks GISS published, with nothing run. The full inventory, with each point's
+kind, its default and what GISS did in its lunar and Mars set-ups, is `agents/rocke3d_trial/adaptations.md` on the
+research drive.
 
 - **The 2.0 archive holds no lunar template and no lunar preset.** A planet's gravity, radius, air and pressures
   are compiled in from `model/shared/PlanetParams_mod.F90`, whose presets are `notEarth`, `anoxicEarth`, `likeMars`
-  and the land planets of `LandPlanets.inc`; the templates hold Mars rundecks (`E_Mars.R`, `PS_Mars.R`,
-  `PSTdustM40_Mars.R`) and the planetary families `P1…` and `P2…`. The Moon is named only in the orbit and tide
-  code. A lunar run therefore takes a preset of its own, a patch to that file, and a rundeck. GISS's published
-  lunar set-up belongs to the 1.0 line (Aleinov et al. 2019).
-- **SOCRATES comes without an account.** GISS serves version 17.10 as `socrates_1710.tar.xz`, 20.5 MB, and the Met
-  Office keeps the code public on GitHub under the BSD 3-clause licence. The spectral files GISS names are one
-  archive of 1.6 GB. None of these was fetched.
+  and the land planets of `LandPlanets.inc`; the templates hold Mars rundecks and the planetary families `P1…` and
+  `P2…`. A lunar run takes a preset of its own, a patch to that file, and a rundeck. GISS's published lunar set-up
+  belongs to the 1.0 line (Aleinov et al. 2019).
+- **Facts settle most points:** the preset, rotation, orbit and tilt, the gases, ozone off, the map and the chain
+  of files that follows from it, the slab's 50 m. Stability settles the time steps and bounds.
+- **Eight points are judgments,** each a place where an independent check could be bent: the cloud parameters
+  GISS tunes for radiative balance; the sunlight's scale, which the scenario sets so that ExoPlaSim reaches its
+  reference temperature; the friction on the top layers (`rtau`) and the filter; the vertical layers, whose lowest
+  holds about 1.1 km under lunar gravity; small seas as ocean or as lakes; the land's albedo and soil; the cloud
+  droplet numbers; and the Earth constants of the convection and boundary layer.
+- **The shield's filtered sunlight** needs a stellar spectrum of its own, and GISS's default files hold their star
+  fixed.
 
 ## Records
 
-Logs, the two rundecks as run, the settings file, the list of inputs and the scripts are on the lab's research
-drive under `agents/rocke3d_trial/`. On the compute machine the trial's folder holds 1.3 GB.
+Logs, the rundecks as run, the settings files, the list of inputs, the scripts, the rules and the full record of
+the radiation check are on the lab's research drive under `agents/rocke3d_trial/`. On the compute machine the
+trial's folder holds 6.3 GB, 4.3 GB of it the unpacked spectral files.
