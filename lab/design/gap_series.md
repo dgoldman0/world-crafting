@@ -87,9 +87,9 @@ runs with that switch on and the times multiplied by 0.27 (`models/exoplasim/REA
 stated lengths (patch 23)"). The twin runs of 30 November 2026 sized the switch alone beside A14's fix, and its effect
 is of the first order: 7.5 K of cooling within ten model years, the flow aloft nearly stopped and the sea site's rain
 moved into the night (section 3, "The twin runs for A14 and A15"). Their follow-up separated the diffusion from the
-top friction, which carries three quarters of that cooling, and read the spectra: the diffusion's check now turns on
-times 7 to 14 times the stated ones, which keep the spectrum's slope, where the factor 0.27 would cut a tail that the
-stated times already cut (`notes/defect_log.md`, B36). The
+top friction, which carries three quarters of that cooling, and an Earth control's spectra then placed the diffusion
+at its stated times, acting as stated: the Moon's smallest waves turn over in about the time Earth's do, where the
+factor 0.27 supposed equal winds on the two worlds (`notes/defect_log.md`, B36). The
 sea's rain by time of day depends most directly on the mixed layer and the warm rain, so those two come first.
 Terluna's records of 10 November add two facts about the sea's exchange [read: Terluna `research/decisions.md` at `59dcda1c`, lines
 860–871]: its lake model puts a calm sea's surface at 37.1 °C in the hottest hours where the slab shows 30.9 °C, and

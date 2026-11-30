@@ -1393,14 +1393,45 @@ to the truncation at 13.7 times the stated times at all three levels and at 6.8 
 top level at 27.3 and falls off from 3.4 times down; the humidity's variance falls toward the truncation at every level
 from 6.8 times down.
 
-*What this leaves.* The climate of the lab's Moon follows a numerical setting through the whole range, most of it
-through a friction whose 20 and 100 days are PlaSim's preset for the top two of ten levels and which acts here on the
-level where the baseline's jet peaks. The spectra bound the diffusion alone: PlaSim's conversion leaves it too weak on
-the Moon, the stated times cut the last five wavenumbers hard, and times 7 to 14 times the stated keep the spectrum's
-slope, while the 0.27 times the stated that defect B36 proposed lies beyond the strong end of that range. A run that
-takes the fix with the friction held as the baseline has it and the diffusion's times 7 to 14 times the stated, read
-beside an Earth control's spectra, would test the middle the spectra point to. The fix's default, the friction's levels
-and times, the diffusion's times and the paper's count of A15 are the author's decisions.
+*What this left.* The climate of the lab's Moon follows a numerical setting through the whole range, most of it through
+a friction whose 20 and 100 days are PlaSim's preset for the top two of ten levels and which acts here on the level
+where the baseline's jet peaks. For the diffusion alone the spectra showed PlaSim's conversion leaving it too weak on
+the Moon and, by the rule of one slope, times 7 to 14 times the stated keeping the spectrum's slope. That rule had no
+Earth control beside it, and the next runs supplied one.
+
+**A candidate setting and an Earth control (30 November 2026).** Two more runs tested the middle that the rule pointed
+to (`lab/validation/twin_runs_a15_candidate.json`; the rules' seventh and eighth amendments). The candidate takes patch
+23's conversion with the diffusion's times stated at 10 times their preset and the friction's at 27.32 times, so that
+the friction acts as in the baseline. Over years 6 to 10 its global surface temperature stood 0.06 K from the
+baseline's, inside the noise, with 2.5% less rain and a cloud cover 0.010 lower; the sea site's measures stayed inside
+the noise and its rain stayed an afternoon rain. Its kinetic spectrum keeps one slope at the three levels, while its
+humidity's variance still rises toward the truncation at σ 0.21 (tail ratio 1.14), so of the four statements fixed for
+it beforehand the second fails.
+
+The Earth control then changed what the spectra say. The lab's Earth control, PlaSim's own ten levels and settings from
+a cold start, ten model years, gives over years 6 to 10 a kinetic spectrum that falls with a slope of −5.4 to −6.5 over
+wavenumbers 17 to 21 against −1.7 to −3.7 over 8 to 16, with tail ratios of 0.06, 0.10 and 0.19 at σ 0.21, 0.44 and 0.82
+and a humidity tail of 0.02 to 0.07; the numbers hold steady from the second year, while the control's surface still
+warms. Where its diffusion times were chosen, then, this model cuts its last five wavenumbers as steeply as the Moon's
+runs do at the stated times (−4.9 to −6.1), the single slope that the rule looked for is absent from the model at home,
+and the candidate's −0.6 to −1.8 lies far from it. A second number agrees: the turnover time of the smallest wave, a/(21
+u) with u the wind held in wavenumbers 16 to 21, over the time the diffusion of vorticity acts over reads 1.0 to 1.7 in
+the Earth control, 1.1 to 1.9 on the Moon at the stated times, 0.11 to 0.14 in the candidate and 0.04 to 0.05 in the
+baseline. The Moon's smallest waves are 3.7 times shorter than Earth's and their winds three to four times weaker, so
+they turn over in about the same time, and the stated times meet them as they meet Earth's. That number was defined
+after the Earth control's first year had been seen, and it stands as a supplement to the fixed readings.
+
+The setting these runs support for the diffusion is therefore the stated times under patch 23's conversion, which the
+follow-up's run with the fix given to the diffusion alone already holds: 0.58 K cooler than the baseline over years 6 to
+10, cloud cover 0.435 against 0.473, 9% less rain, the sea site's rain still in the afternoon, and the largest wind of
+any output at 76% of the advective limit against the baseline's 66%. The factor 0.27 of defect B36 supposed equal winds
+on the two worlds. The friction stays without an anchor: every run that keeps the design climate near the baseline's
+holds it 27.3 times weaker than its statement, which comes near leaving it out, and a top friction for the lab's level
+sets is a choice still to be made. Under either setting the design climate is to be locked again: the lab's GCM levels
+at 305.1 K under Terluna's calibrations, and the stated diffusion moves it by about half a kelvin and the cloud cover by
+0.04. The Earth control read here is a cold start whose climate still warms, on ten levels; a settled control would firm
+the reading. The fix's default, the friction's levels and times, the diffusion's times and the paper's count of A15 are
+the author's decisions.
 
 **The column of PlaSim's physics** takes no counterpart of the switch. Its replay computes the physics' tendencies
 alone, the damping acts in `spectrald`, and what the damping does reaches the column inside the dynamics' tendencies

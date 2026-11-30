@@ -101,7 +101,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B33 | PlaSim | Free-convection constant over water, 0.0016 m s⁻¹ K⁻¹ᐟ³, from a tank law that scales as (g/p_s)^⅓ | 10-26, b182515 | `NGUST`, `NSIMW` (0, 0): the lab's series, patches 12 and 13, Beljaars's gust with similarity over ice-free water, which drop the term (Terluna's `surface_gust.py`, `surface_similarity.py`). In Terluna also `cfree`, `--free-convection lunar` (0.00083), which has no patch here | Near-side Sea's evaporation 3.82 → 3.62 mm/day at the lunar constant (CM1 2.98), global evaporation and rain 3% lower; with the gust the site's transfer coefficient for vapour falls to 0.67 of the baseline's | Replaced in the lab's series, off by default until the Earth control's test; replaced in Terluna's design runs | R |
 | B34 | PlaSim | Shallow convection's tops capped at 700 hPa | 10-25, 1d05c3d | `NSHCAP_BM` (0): the lab's series, patch 20, the top within the simplified Betts–Miller scheme's depth test, a share of the surface pressure, above the cloud's base (Terluna's `--sbm-shallow-cap`, ea1b62f) | Near 28 km in the Moon's air, to which a column too dry to rain mixes; below 700 hPa of surface pressure every shallow top at the second-lowest level; in Terluna's two fourteen-level years the cap moved the global ground under 0.05 K | Repaired for the Betts–Miller scheme in the lab's series, on with it by default; Kuo's scheme keeps 700 hPa | R, L |
 | B35 | CM1 r22.0 | The MM5 surface layer's gust over water, √Δθv m/s, has no gravity in it; over land the same scheme takes Beljaars's gust from the build's gravity | 10-28, Terluna `domain/climate` 238638f | `gust_over_water` (0): the lab's series, patch 02, from Terluna's `GUST_PATCH` | Raised the sea box's surface wind 1.6–1.8 times, where Beljaars's gust, computed from the box's own fluxes, raises it 1.1–1.2 times; every CM1 run over the seas behind the paper's first released draft | Fixed in the lab's series, before any lab run; fixed in Terluna's new builds | R |
-| B36 | PlaSim | Horizontal diffusion's damping times at the truncation scale, 0.2–5.6 Earth days, Earth's for T21 | 11-09 | None | The Moon's smallest wave is 3.7 times shorter than Earth's and, under A15, damped 27.3 times more slowly than stated. By the lab's runs of 11-30 that leaves the kinetic energy and the humidity's variance high to the truncation, the stated times cut the last five wavenumbers hard, and times 7–14 times the stated keep the spectrum's slope | Open | P |
+| B36 | PlaSim | Horizontal diffusion's damping times at the truncation scale, 0.2–5.6 Earth days, Earth's for T21 | 11-09 | None | The Moon's smallest wave is 3.7 times shorter than Earth's and, under A15, damped 27.3 times more slowly than stated. By the lab's runs of 11-30 that leaves the kinetic energy and the humidity's variance high to the truncation; at the stated times the Moon's spectrum falls over the last five wavenumbers as the Earth control's does, and its smallest waves turn over in about the time Earth's do, so the evidence stands with the stated times, acting as stated | Open | P |
 | B37 | PlaSim; CM1 set-up | A slab sea 50 m deep, Earth's seasonal mixed layer; CM1's sea boxes hold its mean temperature | 11-09 | `MLDEPTH` (50 m) | The sea site's surface swings 0.63 K through the lunar day; 2.5 to 5 times that in a layer of 10–20 m, by estimate; Terluna's calm column reaches 37.1 °C where the slab shows 30.9 °C | Open | P, R |
 | B38 | CM1 Morrison | Cloud turns into rain at Earth's rates: Khairoutdinov and Kogan's autoconversion and accretion carry no gravity | Limit noted 10-17; sized 11-09 | `rain_autoconv_fac`, `rain_accr_fac` (1 each): the lab's series, patch 05, the lab's own | Unmeasured; by scaling, rain forms about 6 and 3 times too readily in each passage through a lunar cloud | A switch in the lab's series, off by default; its effect unmeasured | V, P |
 | B39 | PlaSim, `NPRC` 2 | The simplified Betts–Miller scheme relaxes over 2 h, Frierson's value for Earth | 11-09, `lab/design/gap_series.md` | `TAU_BM` (7,200 s): the lab's series, patch 18; the writer's `relaxation_s` takes "similarity", the time scaled by rule 9 | Unmeasured; 12.25 h for the Open Moon at 295 K by similarity | Open: the similarity an option, 7,200 s by default; registry B39 warns | P, L |
@@ -616,6 +616,18 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   acts here on the level at σ 0.12, where the baseline's jet peaks. The spectra bound the diffusion alone (B36). The
   fix's default, the friction's levels and times, the diffusion's times and the paper's count are the author's
   decisions.
+- **A candidate and an Earth control** (2026-11-30, `lab/validation/twin_runs_a15_candidate.json`). A run with the
+  diffusion's times stated at 10 times their preset and the friction held as the baseline has it stood 0.06 K from the
+  baseline over years 6 to 10, with 2.5% less rain, the sea site's rain still in the afternoon and a kinetic spectrum of
+  one slope, and failed one of the four statements fixed for it beforehand, its humidity's variance still rising toward
+  the truncation at σ 0.21. The Earth control's spectra then showed the model at home cutting its last five wavenumbers
+  as the Moon's runs do at the stated times, and the smallest waves of the two worlds turning over in about the same
+  time (B36). For the diffusion the evidence therefore stands with the stated times under the fix, which the run with
+  the fix given to the diffusion alone holds: 0.58 K cooler than the baseline, cloud cover 0.435 against 0.473, 9% less
+  rain, an afternoon rain at the sea site and a largest wind at 76% of the advective limit. The friction stays without
+  an anchor, and every run that keeps the design climate near the baseline's holds it 27.3 times weaker than its
+  statement. Under either setting the lab's GCM levels near 305 K under Terluna's calibrations, so the design climate is
+  to be locked again once the damping and the physics the series still lacks are settled; the choices are the author's.
 
 ## (b) Earth constants, units, geometry and fitted forms in upstream code
 
@@ -1359,10 +1371,23 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   so these spectra speak for diffusion times about 7 to 14 times the stated ones, 2 to 4 times shorter than the lunar
   runs have had, and against the factor 0.27. The reading still lacks the Earth control's spectra, and the sweep moved
   the top friction together with the diffusion.
-- **Status.** Open. By these spectra a run with the four times multiplied by 0.27 would cut a tail that the stated times
-  already cut; a run with patch 23's `NDAMPTIME` 1, the friction held as the baseline has it and the diffusion's times
-  stated 7 to 14 times longer, read beside the Earth control's spectra, tests the range they point to. Which run stands
-  as `PLAN.md`'s block 4, step 4, is the author's decision.
+- **The Earth control (2026-11-30;** `lab/validation/twin_runs_a15_candidate.json`**).** The comparison the readings
+  above lacked: the lab's Earth control, ten model years from a cold start on PlaSim's own ten levels, read over years 6
+  to 10 by the same numbers. Its kinetic spectrum falls with a slope of −5.4 to −6.5 over wavenumbers 17 to 21 against
+  −1.7 to −3.7 over 8 to 16, with tail ratios of 0.06, 0.10 and 0.19 at σ 0.21, 0.44 and 0.82 and a humidity tail of
+  0.02 to 0.07, steady from its second year. The model at home thus has the steep fall over the diffusion's wavenumbers
+  that the Moon's runs show at the stated times (−4.9 to −6.1), so the rule of one slope, by which the sweep spoke for
+  times 7 to 14 times the stated, asked for a shape this model lacks where its times were chosen; a run at 10 times the
+  stated, the friction held as the baseline has it, kept a slope of −0.6 to −1.8 there and a humidity tail above 1 at σ
+  0.21. The turnover time of the smallest wave over the time the diffusion of vorticity acts over reads 1.0 to 1.7 in
+  the Earth control, 1.1 to 1.9 on the Moon at the stated times and 0.04 to 0.05 under PlaSim's conversion: the Moon's
+  smallest wave is 3.7 times shorter than Earth's and its wind three to four times weaker, so the two turn over in about
+  the same time. This entry's factor of 0.27 supposed equal winds.
+- **Status.** Open, with the evidence now for the stated times as they stand, acting as stated under patch 23's
+  `NDAMPTIME` 1, and against both PlaSim's conversion on the Moon and the factor 0.27. The Earth control read here is a
+  cold start whose climate still warms, on ten levels, and the turnover number was defined after its first year had been
+  seen; a settled control and a second resolution would firm the reading. Which run stands as `PLAN.md`'s block 4, step
+  4, and the default are the author's decisions.
 
 ### B37. PlaSim and the CM1 set-up: a slab sea 50 m deep (P; Terluna's column R; open)
 
