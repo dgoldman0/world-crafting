@@ -49,7 +49,8 @@ def test_the_moons_planet_record():
 
 def test_exoplasims_calendar_on_the_moon():
     cal = derive.calendar(MOON, EXOPLASIM)
-    clocks = ('sidereal_day_s', 'dynamics_step_s', 'dynamics_step_departure')
+    clocks = ('sidereal_day_s', 'dynamics_step_s', 'dynamics_step_departure', 'damping_time_factor',
+              'damping_time_departure')
     assert {k: v for k, v in cal.items() if k not in ('model_day_s', 'stepped_model_day_s') + clocks} == dict(
         rotationperiod=27.321661, n_days_per_year=12, step_s=1800.0, steps_per_model_day=1430, steps_per_mean=143,
         run_steps_per_year=17160, means_per_year=120, whole_means=True)
@@ -80,6 +81,30 @@ def test_plasims_own_step_of_the_dynamics_departs_from_the_physics_step_by_the_w
     record = derive.planet(MOON, OPEN_MOON, exoplasim=EXOPLASIM)
     assert record['exoplasim_dynamics_step_departure'] == moon['dynamics_step_departure']
     assert 'exoplasim_dynamics_step_departure' not in derive.planet(MOON, OPEN_MOON)
+
+
+def test_a_damping_time_acts_over_its_stated_length_times_the_sidereal_day_in_24_hour_days():
+    """PlaSim turns a damping time into a rate of its scaled time with the 24-hour day, while that time runs on the
+    sidereal day (defect log A15), so a stated time acts over sidereal_day/86,400 s of its length: 364/365 on Earth's
+    24-hour path, 0.27% short; the rotation period in days elsewhere, 1.0260 on Mars, 2.6% long, and 27.32 on the
+    Moon. The factor day_24hr/sidereal_day, 0.0366 on the Moon, turns PlaSim's rate into the stated time's, and the
+    planet record carries the departure for the registry's A15."""
+    earth, moon, mars = (derive.calendar(w, EXOPLASIM) for w in (EARTH, MOON, MARS))
+    assert earth['damping_time_factor'] == pytest.approx(365 / 364, rel=1e-15)
+    assert earth['damping_time_departure'] == pytest.approx(-1 / 365, rel=1e-12)
+    assert moon['damping_time_factor'] == pytest.approx(0.0366010, abs=5e-8)
+    assert moon['damping_time_departure'] == pytest.approx(27.321661 - 1.0, rel=1e-12)
+    assert mars['damping_time_factor'] == pytest.approx(0.974702, abs=5e-7)
+    assert mars['damping_time_departure'] == pytest.approx(0.025954, abs=5e-7)
+    for cal in (earth, moon, mars):
+        assert cal['damping_time_factor'] == 86400.0 / cal['sidereal_day_s']
+        assert (1.0 + cal['damping_time_departure']) * cal['damping_time_factor'] == pytest.approx(1.0, rel=1e-15)
+    # The diffusion's and the friction's stated days on the Moon, as PlaSim's conversion makes them act
+    acting = [round(days * (1.0 + moon['damping_time_departure']), 1) for days in (0.2, 1.1, 5.6, 0.1, 20.0, 100.0)]
+    assert acting == [5.5, 30.1, 153.0, 2.7, 546.4, 2732.2]
+    record = derive.planet(MOON, OPEN_MOON, exoplasim=EXOPLASIM)
+    assert record['exoplasim_damping_time_departure'] == moon['damping_time_departure']
+    assert 'exoplasim_damping_time_departure' not in derive.planet(MOON, OPEN_MOON)
 
 
 def test_the_lowest_levels_height_follows_the_scale_height_and_the_runs_level_set():

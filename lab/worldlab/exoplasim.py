@@ -117,6 +117,12 @@ PATCH_21 = '21-column-forcing.patch'
 # step; or the physics' step itself, ww times deltsec, so that every part of the model advances the same seconds.
 DYNAMICS_STEP = {'plasim': 0, 'physics': 1}
 PATCH_22 = '22-dynamics-step-from-physics.patch'
+# The damping times' conversion (patch 23, NDAMPTIME; defect log A15): PlaSim's own, by the 24-hour day, under which a
+# time of the horizontal diffusion, the Rayleigh friction, the Newtonian cooling or the top sponge acts over its stated
+# length times sidereal_day/86,400 s; or by the sidereal day, the day of PlaSim's scaled time, so that each time acts
+# over its stated length.
+DAMPING_TIMES = {'plasim': 0, 'stated': 1}
+PATCH_23 = '23-damping-times-by-sidereal-day.patch'
 # PlaSim presets parts of rainmod for pairs of truncation and level count (rainmod.f90, rainini): at T42 its ten levels
 # evaporate falling rain with a gamma of 0.007, where every other count keeps 0.01, and at T21 five levels switch its
 # shallow convection off. A generated set that would run on another such preset than the released ten at its
@@ -165,7 +171,8 @@ GENERATED_LEVELS = (('plasim_namelist', 'NEQSIG'), 'for a generated level set th
 # diagnostics, a generated set's half levels and top friction, PlaSim's water continuum, and the patch series' switches
 # and calibrations.
 ADDITIONS = {
-    'plasim_namelist': ('SEED', 'NDIAGCF', 'NDIAGGP', 'SIGH', 'TFRC', 'NCOLFORCE', 'NCOLDUMP', 'NDYNSTEP'),
+    'plasim_namelist': ('SEED', 'NDIAGCF', 'NDIAGGP', 'SIGH', 'TFRC', 'NCOLFORCE', 'NCOLDUMP', 'NDYNSTEP',
+                        'NDAMPTIME'),
     'radmod_namelist': ('TH2OC', 'RAYSCALE', 'NSUNCLOCK', 'SWH2OSCALE', 'IRTOPDAY', 'IRTOPNIGHT', 'NTWILIGHT',
                         'NTWILW', 'ZMLUNAR', 'NGASBANDS', 'ZGASQ', 'ZGASW', 'ZMAIRLUNAR', 'NLWCORR', 'NICEOPT',
                         'TICEOPT', 'ZICEW', 'NTWLCLEAR', 'NTWLZERO'),
@@ -457,8 +464,9 @@ def resolve(run: dict, calibrations: Calibrations, world: dict | None = None) ->
     wind at 10 m, a diagnostic on by default, holds in a first run as in any other, and a series that stops before
     patch 17 writes none. The simplified Betts-Miller scheme is refused on a series without patch 18, and its own
     settings on a series without the patch that reads them (`betts_miller`). The forcing of a column and the steps whose
-    physics a run writes out, both off by default, are refused on a series without patch 21, and the dynamics on the
-    physics' step, off by default, on a series without patch 22."""
+    physics a run writes out, both off by default, are refused on a series without patch 21, the dynamics on the
+    physics' step, off by default, on a series without patch 22, and the damping times at their stated lengths, off by
+    default, on a series without patch 23."""
     switches = dict(run['switches'])
     if world is not None and locked(world):
         switches['sun_clock'] = 'plasim'
@@ -509,6 +517,11 @@ def resolve(run: dict, calibrations: Calibrations, world: dict | None = None) ->
                         f'{switches.get("dynamics_step")!r}')
     if switches['dynamics_step'] == 'physics' and PATCH_22 not in series(run):
         raise SpecError(f"switches.dynamics_step 'physics' takes {PATCH_22}, which the run's series lacks")
+    if switches.get('damping_times') not in DAMPING_TIMES:
+        raise SpecError(f'switches.damping_times is one of {tuple(DAMPING_TIMES)}, where the run states '
+                        f'{switches.get("damping_times")!r}')
+    if switches['damping_times'] == 'stated' and PATCH_23 not in series(run):
+        raise SpecError(f"switches.damping_times 'stated' takes {PATCH_23}, which the run's series lacks")
     return switches
 
 
@@ -616,6 +629,9 @@ def namelists(world: dict, scenario: dict, run: dict, *, top: TopOfAir,
     # The dynamics' step, where the run's series holds patch 22.
     if PATCH_22 in series(run):
         plasim['NDYNSTEP'] = DYNAMICS_STEP[switches['dynamics_step']]
+    # The damping times' conversion, where the run's series holds patch 23.
+    if PATCH_23 in series(run):
+        plasim['NDAMPTIME'] = DAMPING_TIMES[switches['damping_times']]
     level_set = derive.levels(run, world, scenario)
     plasim.update(level_entries(level_set, run, where))     # nothing for the released model's own levels
 

@@ -180,8 +180,8 @@ def test_the_templates_come_from_the_pinned_archive_alone(tmp_path):
 def test_the_switches_resolve_to_what_the_build_does():
     assert ex.series(DESIGN)[10:] == ('11-ice-weights.patch', ex.PATCH_12, ex.PATCH_13, ex.PATCH_14, ex.PATCH_15,
                                       ex.PATCH_16, ex.PATCH_17, ex.PATCH_18, ex.PATCH_19, ex.PATCH_20, ex.PATCH_21,
-                                      ex.PATCH_22)
-    assert len(ex.series(DESIGN)) == 22
+                                      ex.PATCH_22, ex.PATCH_23)
+    assert len(ex.series(DESIGN)) == 23
     first, later = ex.resolve(DESIGN, ex.Calibrations.identity()), ex.resolve(LW_ICE, _given())
     assert (first['twilight'], first['gas_bands'], first['ice_weights']) == ('none', False, 'from-spectrum')
     assert (later['twilight'], later['gas_bands'], later['ice_weights'], later['ice_optics']) == \
@@ -290,6 +290,19 @@ def test_the_switches_resolve_to_what_the_build_does():
     for value in ('sidereal', None, 1, True):
         with pytest.raises(SpecError, match='switches.dynamics_step is one of'):
             ex.resolve(_with(DESIGN, switches={'dynamics_step': value}), _given())
+    # The damping times' conversion: PlaSim's by default, in a first run as in any other; the stated lengths as the
+    # run states them, refused on a series that lacks patch 23, where PlaSim's resolves as before.
+    assert first['damping_times'] == later['damping_times'] == 'plasim' == DEFAULTS['switches']['damping_times']
+    stated = _with(DESIGN, switches={'damping_times': 'stated'})
+    assert ex.resolve(stated, ex.Calibrations.identity())['damping_times'] == 'stated'
+    twenty_two = list(ex.series(DESIGN))[:22]
+    assert twenty_two[-1] == ex.PATCH_22 and ex.resolve({**DESIGN, 'patches': twenty_two}, _given())['damping_times'] == 'plasim'
+    with pytest.raises(SpecError, match=f"switches.damping_times 'stated' takes {re.escape(ex.PATCH_23)}, which the "
+                                        "run's series lacks"):
+        ex.resolve({**stated, 'patches': twenty_two}, _given())
+    for value in ('sidereal', None, 1, True):
+        with pytest.raises(SpecError, match='switches.damping_times is one of'):
+            ex.resolve(_with(DESIGN, switches={'damping_times': value}), _given())
 
 
 # The rules each entry follows.
@@ -457,7 +470,7 @@ def test_the_dynamics_step_sets_its_entry_where_the_series_holds_patch_22():
         written = ex.namelists(world, scenario, run, top=top, calibrations=calibrations or _given())['plasim_namelist']
         return {k: written[k] for k in ('NDYNSTEP',) if k in written}
 
-    assert ex.series(DEFAULTS)[-1] == ex.PATCH_22 and len(ex.series(DEFAULTS)) == 22
+    assert ex.series(DEFAULTS)[21] == ex.PATCH_22
     assert entries(DESIGN) == {'NDYNSTEP': 0}
     stepped = _with(DESIGN, switches={'dynamics_step': 'physics'})
     assert entries(stepped) == {'NDYNSTEP': 1} == entries(stepped, ex.Calibrations.identity(), FIRST)
@@ -465,6 +478,27 @@ def test_the_dynamics_step_sets_its_entry_where_the_series_holds_patch_22():
                    ex.TopOfAir(1361.0, 1.0, 'scenario'), EARTH, CONTROL) == {'NDYNSTEP': 1}
     assert entries({**DESIGN, 'patches': list(ex.series(DESIGN))[:21]}) == {}
     assert 'NDYNSTEP' in ex.ADDITIONS['plasim_namelist']
+
+
+def test_the_damping_times_set_their_entry_where_the_series_holds_patch_23():
+    """Patch 23: NDAMPTIME in plasim_namelist where the run's series holds the patch, 0, PlaSim's conversion by the
+    24-hour day, by default, in a first run as in any other, and 1 with the times at their stated lengths; a series
+    that stops before the patch writes none, so that its build reads a namelist of the names it knows. The entry
+    stands beside the dynamics' step, each set on its own."""
+    def entries(run, calibrations=None, top=LATER, world=MOON, scenario=OPEN_MOON):
+        written = ex.namelists(world, scenario, run, top=top, calibrations=calibrations or _given())['plasim_namelist']
+        return {k: written[k] for k in ('NDYNSTEP', 'NDAMPTIME') if k in written}
+
+    assert ex.series(DEFAULTS)[-1] == ex.PATCH_23 and len(ex.series(DEFAULTS)) == 23
+    assert entries(DESIGN) == {'NDYNSTEP': 0, 'NDAMPTIME': 0}
+    stated = _with(DESIGN, switches={'damping_times': 'stated'})
+    assert entries(stated) == {'NDYNSTEP': 0, 'NDAMPTIME': 1} == entries(stated, ex.Calibrations.identity(), FIRST)
+    assert entries(_with(DESIGN, switches={'damping_times': 'stated', 'dynamics_step': 'physics'})) == \
+        {'NDYNSTEP': 1, 'NDAMPTIME': 1}
+    assert entries(_with(DEFAULTS, switches={'damping_times': 'stated'}), ex.Calibrations.identity(),
+                   ex.TopOfAir(1361.0, 1.0, 'scenario'), EARTH, CONTROL) == {'NDYNSTEP': 0, 'NDAMPTIME': 1}
+    assert entries({**DESIGN, 'patches': list(ex.series(DESIGN))[:22]}) == {'NDYNSTEP': 0}
+    assert 'NDAMPTIME' in ex.ADDITIONS['plasim_namelist']
 
 
 def test_the_convection_sets_its_entries_where_the_series_holds_patches_18_to_20():
@@ -924,7 +958,8 @@ def test_the_design_runs_namelists_are_terlunas_but_for_five_entries_each_with_i
                         ('radmod_namelist', 'NLWCORR'): '0', ('rainmod_namelist', 'NEVAPPREC'): '1',
                         ('radmod_namelist', 'NTWLCLEAR'): '0', ('radmod_namelist', 'NTWLZERO'): '1',
                         ('rainmod_namelist', 'NPRC'): '1', ('plasim_namelist', 'NCOLFORCE'): '0',
-                        ('plasim_namelist', 'NCOLDUMP'): '0', ('plasim_namelist', 'NDYNSTEP'): '0'}
+                        ('plasim_namelist', 'NCOLDUMP'): '0', ('plasim_namelist', 'NDYNSTEP'): '0',
+                        ('plasim_namelist', 'NDAMPTIME'): '0'}
     assert set(found) == {('planet_namelist', k) for k in ('GA', 'PLARAD', 'ECCEN', 'GSOL0')} | \
         {('rainmod_namelist', 'CWSCALE')}
     lab, terluna = ({key: float(pair[i]) for key, pair in found.items()} for i in (0, 1))

@@ -78,7 +78,13 @@ slab sea's 50 m, Morrison's warm rain at Earth's rates, the relaxation time of 2
 sunlight. One GCM run or one sea box of two lunar days sizes each of the first four: the mixed layer at 15 m, the
 warm-rain factors at 0.166 and 0.34, the design scheme's relaxation time at 10 h, inside the grid's bound of about
 11 h at T21 (section 3) and near the 12 h that gravity's similarity gives, a time Terluna ran only beside closures
-with reference profiles of their own, and the diffusion times multiplied by 0.27. The
+with reference profiles of their own, and the diffusion times multiplied by 0.27. Since 29 November 2026 the
+defect log also holds A15: PlaSim's conversion makes each damping time act over 27.3 times its stated length on the
+Moon, the diffusion's 5.6 days for temperature over 153, so every lunar run on that conversion damped its smallest
+scales and its top levels 27.3 times more slowly than its namelist states. Patch 23 of the lab's ExoPlaSim series (30 November
+2026) converts the times with the sidereal day behind `damping_times`, off by default, and the diffusion's check then
+runs with that switch on and the times multiplied by 0.27, after a run with the switch alone has sized A15 beside
+A14's pair (`models/exoplasim/README.md`, "The damping times at their stated lengths (patch 23)"). The
 sea's rain by time of day depends most directly on the mixed layer and the warm rain, so those two come first.
 Terluna's records of 10 November add two facts about the sea's exchange [read: Terluna `research/decisions.md` at `59dcda1c`, lines
 860–871]: its lake model puts a calm sea's surface at 37.1 °C in the hottest hours where the slab shows 30.9 °C, and

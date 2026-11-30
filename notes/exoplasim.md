@@ -1,10 +1,10 @@
 # ExoPlaSim on a breathable Moon: correctness, limits and room for improvement
 
-Notes on the twenty-two patches in [../models/exoplasim/](../models/exoplasim/), Terluna's ten, the lab's patch 11,
+Notes on the twenty-three patches in [../models/exoplasim/](../models/exoplasim/), Terluna's ten, the lab's patch 11,
 patches 12 to 20, which the lab wrote from Terluna's surface transfer, its rain from drop sizes, its two corrections
 of the twilight, its wind at 10 m and its simplified Betts–Miller convection, the lab's patch 21, the forcing of a
-column of PlaSim's physics, with that column, and the lab's patch 22, the dynamics on the physics' step; the settings that
-carry the Moon, the level set generated for a world, the offline copies of PlaSim's radiation, surface transfer and
+column of PlaSim's physics, with that column, the lab's patch 22, the dynamics on the physics' step, and its patch 23,
+the damping times at their stated lengths; the settings that carry the Moon, the level set generated for a world, the offline copies of PlaSim's radiation, surface transfer and
 falling rain in `python/climate/gcm/`, and what in PlaSim stays Earth's. References to Terluna are at commit 186b294
 unless another commit is named; to ExoPlaSim, at the 3.4.2 source distribution.
 
@@ -19,7 +19,7 @@ physical validation of a lunar climate, which no observation can supply.
 
 - Applied with GNU patch to pristine ExoPlaSim 3.4.2, patches 01–10 reproduce the copy every Terluna run
   imported on 2026-10-17 byte for byte (`models/check_patches.sh`; `models/exoplasim/expected.sha256`), and the
-  series of twenty-two gives the sources of `models/exoplasim/expected-series.sha256`.
+  series of twenty-three gives the sources of `models/exoplasim/expected-series.sha256`.
 - Prefixes of the series reproduce the source hashes 32 Terluna runs recorded, so each reported result
   can be rebuilt from the series (`models/exoplasim/runs.json`). The two exceptions are explained there.
 - The deployed copy compiled and ran in Terluna's runs. The lab compiles each point of the series in its store
@@ -595,13 +595,47 @@ control, 8.3% short on the Moon and 0.50% long on Mars, where `ntspd` rounds the
 | Stability, test runs | With the fix, 30 days of Earth's control and two model days of the Moon from cold starts ran with finite last outputs and winds at 44% and 60% of the advective limit | `lab/validation/dynamics_step.json` |
 
 **Limits.** The fix's effect on a climate is unmeasured. The diffusion's, friction's, cooling's and sponge's time
-scales keep PlaSim's units of rotation, a time τ standing for τ × `sidereal_day`/`day_24hr` of the dynamics'
-seconds, 27.3 τ on the Moon, under either step. A run restarted with the entry changed joins two time levels a step
-of the old length apart in its first leapfrog step.
+scales keep PlaSim's units of rotation under this patch, a time τ standing for τ × `sidereal_day`/`day_24hr` of the
+dynamics' seconds, 27.3 τ on the Moon, under either step; patch 23 (below) converts them with the sidereal day where
+a run asks. A run restarted with the entry changed joins two time levels a step of the old length apart in its first
+leapfrog step.
 
 **Room for improvement.** Size the fix by a pair of two-year runs from one settled restart, identical but for the
 entry (the README's proposed rules; 0.6–1.4 four-thread hours by `PLAN.md`'s rate), at the author's word; then decide
-its default; and review the diffusion's time scales, which PlaSim counts in rotations, for slow rotators.
+its default.
+
+### The damping times at their stated lengths (patch 23, `NDAMPTIME`)
+
+**What it repairs.** PlaSim turns each time of its horizontal diffusion, Rayleigh friction, Newtonian cooling and
+top sponge into a rate of its scaled time with the 24-hour day, `day_24hr`/(2π τ), while the scaled time's day is the
+sidereal day, so a stated τ acts over τ × `sidereal_day`/`day_24hr` (defect log A15): 0.27% short on Earth's control,
+2.6% long on Mars and 27.3 times τ on the Moon, where the diffusion's 5.6 days for temperature at T21's smallest
+scale act over 153 and the friction's 20 and 100 days on the top two levels over 546 and 2,732. With `NDAMPTIME` 1 in
+`plasim_nl` each of the seven conversions takes the sidereal day and each time acts over its stated length. The
+lab's writer sets it through `switches.damping_times`, PlaSim's conversion by default, and registry entry A15 warns
+where a run keeps a conversion under which a time acts more than 10% from its statement (proposed).
+
+**Correctness.** By evidence state:
+
+| Evidence | What it shows | Where |
+|---|---|---|
+| Identity | At the default, Earth's control over 96 steps and, in test runs of 30 November 2026, over three days and the Open Moon over one model day give the output and restart of the series of 22 byte for byte | `lab/tests/test_damping_times.py`; `lab/validation/damping_times.json` |
+| Reproduction | The days over which each of the seven rates acts, printed by the model from the rates as converted, equal the stated days with the switch and the stated days times `sidereal_day`/`day_24hr` without, to the six digits of each line, on Earth's control and the Open Moon; PlaSim's own line of the diffusion coefficient changes by the same ratio, to its four digits | `lab/tests/test_damping_times.py`; `lab/validation/damping_times.json` |
+| Stability, test runs | With the switch, 30 days of Earth's control and two model days of the Moon from cold starts ran with finite last outputs and winds at 43% and 59% of the advective limit, and the Moon with patch 22's step as well at 73% | `lab/validation/damping_times.json` |
+
+**Limits.** The fix's effect on a climate is unmeasured, and on the Moon it strengthens the diffusion and the top
+levels' friction 27.3 times at once. The times themselves stay PlaSim's values for Earth's T21 (defect log B36). By
+the ground's and the Sun's clock a stated time still runs 9.0% long on the Moon under PlaSim's step of the dynamics,
+which patch 22's switch removes. The nudging time of the top level's temperature, `tnudget` in miscmod.f90, counts
+its days as sidereal days by another form and stays as it is: the lab's writer states no entry of miscmod's, and
+Terluna's turned design run none. The tests ran under gfortran 13.3.0 alone.
+
+**The column of PlaSim's physics** takes no counterpart: it computes the physics alone, and the damping reaches it
+inside the dynamics' tendencies of patch 21's forcing, whichever conversion the GCM ran with.
+
+**Room for improvement.** Size the fix beside patch 22's on runs that share one baseline from a settled restart (the
+README's proposal), at the author's word; then decide its default; then weigh the stated times themselves for a
+world's size and rotation (B36), which the switch makes a question of stated days alone.
 
 ## Settings and inputs
 
@@ -712,4 +746,5 @@ gives the copy's tendencies and precipitation to 10⁻¹⁰ ("Rain from its drop
    control's test.
 15. Take the column of PlaSim's physics through a replay of a settled warm climate, with short replays or a free
    troposphere held to the GCM's, before it tests the boundary layer's mixing; and size patch 22's dynamics on the
-   physics' step by its pair of two-year runs, at the author's word.
+   physics' step and patch 23's damping times at their stated lengths by runs that share one baseline, at the
+   author's word.
