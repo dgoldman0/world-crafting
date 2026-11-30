@@ -174,6 +174,16 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
 - The column's mixing tests of B32 read a forcing run of a few lunar days of the lab's GCM, started from the settled
   state of Terluna's design run at year 49 with patch 21's output on, in place of a two-year rerun from a cold start;
   by the two-year run's rate it takes under a quarter of a four-thread hour, at the author's word (29 November 2026).
+- Those mixing tests ran on 30 November 2026 on the warm forcing run (`lab` c11d524,
+  `lab/validation/column_mixing.json`): with PlaSim's mixing lengths halved, stretched by the gravity ratio or its
+  square root, or the diffusion's wind floor at 0.1 m/s, no variant closes half of the gap to Terluna's turned sea
+  box in the night's mixed depth or in the vapour's fall, the mark set beforehand for proposing a GCM run. Read by
+  one rule, CM1's four sea boxes stand on both sides of the GCM in that depth, 3.2 to 6.5 km around 4.3 km, while
+  every box keeps a smaller vapour fall and a smaller excess of the lowest level's θe over its boundary layer's. A
+  GCM run with the lengths changed is therefore set aside. The nonlocal boundary layer that Terluna tested in single
+  columns, Holtslag and Boville's profile with YSU's entrainment, is written as patch 24 of the lab's ExoPlaSim
+  series, off by default, and tested in the column first against the two measures every box shares; a GCM run, about
+  30 minutes for ten model years on the compute machine, follows if the column meets the mark (30 November 2026).
 - The orbital shield array's search system lives in world-crafting, as a line of the lab's work, with Terluna's array
   as its first case; Terluna's study records stay in Terluna (29 November 2026). `lab/design/array.md` holds the
   review behind the decision: a handoff proposing an NPU-assisted search of the array's designs, checked against
