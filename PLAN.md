@@ -263,7 +263,16 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   its designed ceiling, which the author accepts as it is. Open with the author: longer runs of the boxes that make
   their own ascent, about 1.4 hours for four more solar days on 8 threads; whether the weak-temperature-gradient
   box's absence of rain is a fault of patch 11 or a dry state; and the coupling against which the gap is read,
-  since none of the five holds both the GCM's air and its water.
+  since none of the five holds both the GCM's air and its water. A reading of patch 11 on 1 December 2026 found no
+  fault (research drive, `agents/coupling_boxes/wtg_check/`): rebuilt from the box's domain means, the formula gives
+  the recorded wind, its sign at 37,978 of 37,988 level-intervals and its size at a median ratio of 0.999. The
+  coupling holds the box within 0.05 K of the GCM's column, a profile under which CM1 raises no deep convection,
+  where the imposed box, when it rains, stands 5 to 9 K below that column at 20 to 70 km; descent then balances
+  the radiative cooling and dries the box. So the dry state belongs to the set-up, and it places the gap aloft: the
+  two models differ by 5 to 9 K in the upper air that convection keeps. Left open by the reading: why the box
+  stayed dry on days 12 and 13, when its air saturated at 8 to 12 km as the wave box's did before that box rained;
+  the stratification's floor, a hundredth of the 1 K/km recalled from the literature; and a test of moist CM1
+  under the coupling.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
