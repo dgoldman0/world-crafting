@@ -355,12 +355,20 @@ on them (`notes/geography.md`):
   `equinox` becomes `PRECYEARS` in radmod's namelist through patch 25, written where the run's series holds it:
   `held`, the default, 0, PlaSim's equinox at one place in the orbit, and `regressing`, the world's
   `rotation.equinox_regression_days` in the orbit's years, 18.61 for the Moon, under which the equinox turns once
-  around the orbit in that period while the star's distance keeps the orbit's year (`notes/exoplasim.md`, "The
-  equinox's regression"). `[equinox_regression]` states `count_from`: `state`, under which a run from rest counts
-  from its first step and a restarted run from the count its restart carries, or a step, written as `PRECSTEP0`.
-  `regressing` is refused on a series without the patch and for a world that states no period, and the registry's
-  `exoplasim-equinox-held` warns where a world states a regression of under 100,000 days and the run holds its
-  equinox.
+  around the orbit in that period while the star's distance keeps the orbit's year (defect log B45).
+  `[equinox_regression]` states `count_from`: `state`, under which a run from rest counts from its first step and a
+  restarted run from the count its restart carries, or a step, written as `PRECSTEP0`. `regressing` is refused on a
+  series without the patch and for a world that states no period, and registry entry B45 warns where a world states
+  a regression of under 100,000 days and the run holds its equinox. `cold_cloud` becomes `ZICEWF` and `ZICERF` in
+  radmod's namelist through patch 26: false, the default, writes neither, and the ice optics take PlaSim's cloud
+  water and Kristjánsson and Mitchell's radii for cloud colder than `TICEOPT`; true writes, for each layer the run's
+  calibration holds (`ColdCloud`), a factor on that water path and one on that radius, the world's cold cloud over
+  Earth's on the layer, and leaves the levels below at 1. The calibration states the half levels that bound its
+  layers, and the writer lays the factors on a run whose first half levels equal them within 10⁻⁵ in sigma. True is
+  read with `ice_optics` on and is refused on a series without the patch, in a first run, without the calibration
+  and on other top layers. The registry's `exoplasim-cold-cloud-earth` warns where a run takes the ice optics more
+  than 10% from Earth's gravity without the factors, and `exoplasim-cold-cloud-factors` asks for a refit where a
+  run takes the factors outside the envelope they were made in.
 - **The levels.** A run's `levels` is the released model's count, 10 by default, or the table of a set generated
   for the world: `scale_height_m`, a number of metres or "scenario" for the scenario's own at its reference
   temperature, `upper`, the count of the released model's highest half levels kept, and `interfaces_m`, the heights

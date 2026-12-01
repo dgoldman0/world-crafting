@@ -311,7 +311,7 @@ def tilt_year_days(equinox_regression_days: float, year_days: float) -> float:
     orbit's year for a regressing equinox and longer for one that advances (a negative period). For the Moon, whose
     spin axis precesses with its orbit's node, it is the eclipse year: 346.633 days by the stated 6,798.38 days and
     the sidereal year, where the eclipse year is 346.620 days, which the node's period against the stars, 6,793.48
-    days, returns (notes/exoplasim.md, "The equinox's regression")."""
+    days, returns (defect log B45)."""
     return 1.0 / (1.0 / year_days + 1.0 / equinox_regression_days)
 
 

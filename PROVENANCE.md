@@ -26,8 +26,9 @@ Terluna's runners to pristine upstream sources and recording each group's unifie
 | `models/cm1/patches/lab/10-the-boxs-own-large-scale-vertical-wind-by-the-damped-gravity-wave.patch` (written 2026-11-17, from Terluna `39c5ee04`, unchanged at `29af5c16`, branch `domain/climate`) | `climate/crm/cm1_run.py`: `DGW_PATCHES` (`DGW_DECLARATIONS`, `DGW_BLOCK`, `DGW_INFLOW_SUMS`, `DGW_FLUSH`, `DGW_TABLE`, `DGW_HPBL`) | ba507fc66d1ea4fd |
 | `models/exoplasim/patches/24-nonlocal-boundary-layer.patch` (written 2026-11-30, from Terluna `0800daaf`, the file as `6d0c7077` of `domain/climate` left it) | `climate/gcm/pbl_fortran.py`: `PBL_PATCHES` (`module_edits`, `VDIFF_EDITS`, `PBL_CODE`), without its `DIAGNOSTIC_PATCHES` | 66a8edb841195d7e |
 | `models/exoplasim/patches/25-equinox-regression.patch` (written 2026-11-30, from Terluna `33652197`, branch `domain/climate`, the file as `73501abc` left it) | `climate/gcm/precession.py`: `PATCHES` (`EDITS`) | 59818919ec1adc1a |
+| `models/exoplasim/patches/26-cold-cloud-factors.patch` (written 2026-11-30, from Terluna `33652197`, branch `domain/climate`, the file as `30842dd1` left it) | `climate/gcm/exoplasim_run.py`: `ICE_FACTOR_EDITS` | b7b0010f71016a30 |
 
-The last eleven rows differ. Patches 01 and 02 of `models/cm1/patches/lab/` were written by hand on 2026-11-08 from
+The last twelve rows differ. Patches 01 and 02 of `models/cm1/patches/lab/` were written by hand on 2026-11-08 from
 Terluna's edits at `bdda5a07`, with namelist switches added. ExoPlaSim's patches 12 and 13 were written on
 2026-11-11 from Terluna's edit lists at `39c5ee04`, applied to the pinned `fluxmod.f90` without Terluna's
 free-convection and nonlocal boundary-layer patches, which they follow there, and with the air's viscosity derived
@@ -139,6 +140,19 @@ is the lab's file of the same name: the functions of the orbit and of the angle 
 reading of a restart's count are the lab's; Terluna's edit list, its runner's hand-over of a branch's first step
 and its check of a run's `czen` stay in Terluna. Its tests of the orbit follow Terluna's
 `climate/tests/test_precession.py` (sha256 `950fac26d7fa8da9…`).
+
+ExoPlaSim's patch 26 was written on 2026-11-30 from Terluna's edit list of the cold cloud's factors
+(`exoplasim_run.py`, `ICE_FACTOR_EDITS`, of 20 October 2026 at `f9994921`, unchanged since), applied to the pinned
+`radmod.f90` after patch 25. The two declarations, the two broadcasts and the four statements of the ice optics are
+Terluna's, with its two namelist names; the comments are the lab's. The code differs from the list in two ways: the
+two arrays are read through a statement of `radmod_nl` of their own, where the list adds them to PlaSim's
+statement, and `radini` stops a run whose namelist holds a water factor below 0 or a radius factor at or below 0,
+a check Terluna leaves to its runner's reading of the product. The factors stay
+Terluna's product (`climate/results/gcm/cold_cloud_A28R_301k_s0897.json`, sha256 `db8132c9a5448fae…`, made by
+`climate/gcm/cold_cloud.py`, sha256 `0f2d1b6b61681c1e…`, from the slabs of `atmosphere/snow/cirrus.py`): neither
+tool nor the product was brought, and the lab's writer reads the product's central factors and layer bounds
+(`worldlab.exoplasim.ColdCloud.from_product`, the lab's own), rounding the factors to six places as Terluna's
+runner writes them.
 
 ExoPlaSim's patch 21 and the column of PlaSim's physics (`python/climate/gcm/plasim_column.py`, `plasim_column.f90`,
 `plasim_column_mpi.f90`), written on 2026-11-18, are the lab's own; no code came from Terluna. Terluna's process

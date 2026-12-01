@@ -1,16 +1,17 @@
 # ExoPlaSim 3.4.2 for a breathable Moon
 
-Twenty-five patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output, time-stepping,
+Twenty-six patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output, time-stepping,
 damping, boundary-layer and orbit code inside ExoPlaSim 3.4.2, the settings that carry the Moon's orbit and
 calendar, the level set generated for a world,
 which takes no patch, the design case's namelists and input tables, and a column of PlaSim's own physics that the
 twenty-first patch's forcing drives. The first
 ten patches are Terluna's and the eleventh the world-crafting lab's; the lab wrote the twelfth to the twentieth
 from Terluna's later code, the twenty-first to the twenty-third are its own, the twenty-fourth is Terluna's
-nonlocal boundary layer with the lab's switches of its parts, and the twenty-fifth Terluna's regressing equinox with
-the lab's carrying of its count. Each patch adds a namelist switch,
+nonlocal boundary layer with the lab's switches of its parts, the twenty-fifth Terluna's regressing equinox with
+the lab's carrying of its count, and the twenty-sixth Terluna's factors for the cold cloud. Each patch adds a
+namelist switch or values,
 patch 14 a third value of PlaSim's own `NEVAPPREC` and patch 18 a second value of its own `NPRC`, whose defaults
-reproduce ExoPlaSim as released, and each of patches 11 to 25 at its default reproduces the build of the patches
+reproduce ExoPlaSim as released, and each of patches 11 to 26 at its default reproduces the build of the patches
 before it. Correctness, limits and room for improvement are in
 [../../notes/exoplasim.md](../../notes/exoplasim.md).
 
@@ -39,8 +40,8 @@ rm -f plasim/run/most_plasim_*.x      # ExoPlaSim recompiles PlaSim at the next 
 Terluna applied patches 01–06 to its shared installation and 07–10 to a separate copy that every run
 imports first since 2026-10-14, so earlier runs kept their source. Applied in order to a pristine
 3.4.2, patches 01–10 give `radmod.f90` sha256 `a49791572fa8f5b2…` and `rainmod.f90` `44c0668de3e8f7db…`,
-the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 25 follow them, and the
-whole series gives `radmod.f90` `93da3224c6e4c85f…`, as patch 25 leaves it, `rainmod.f90` `f8462e2938c40275…`, as
+the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 26 follow them, and the
+whole series gives `radmod.f90` `78501064830e234c…`, as patch 26 leaves it, `rainmod.f90` `f8462e2938c40275…`, as
 patch 20 leaves it, `fluxmod.f90` `7d0ec24094372bc6…`, as patch 24 leaves it, `outmod.f90` `fb3881f805444df4…`, as
 patch 21 leaves it, and `plasimmod.f90` `6980a0b00037b2f8…` and `plasim.f90` `33d12dc91567acdb…`, as patch 23
 leaves them (`expected-series.sha256`). `models/check_patches.sh` reproduces these digests under the locale the
@@ -75,7 +76,8 @@ a build of its own (`lab/worldlab/builds.py`).
 | 22 | `dynamics-step-from-physics` | `NDYNSTEP` (plasim) | 0 (PlaSim's step) | 1: steps the dynamics, and the physics' tendencies they carry, by the physics' step, `delt` = `ww` × `deltsec`, in place of 2π/`ntspd` of the rotation, with which the air advances `sidereal_day/ntspd` seconds in each step of the physics, the ground, the slab sea and the Sun | Repair of a defect (defect log A14); the lab's own |
 | 23 | `damping-times-by-sidereal-day` | `NDAMPTIME` (plasim) | 0 (PlaSim's conversion) | 1: turns each time of the horizontal diffusion, the Rayleigh friction, the Newtonian cooling and the top sponge into its rate of the scaled time with the sidereal day, `sidereal_day`/(2π τ), in place of `day_24hr`/(2π τ), under which a stated time acts over that time times `sidereal_day`/`day_24hr`; prints the days over which each rate acts | Repair of a defect (defect log A15); the lab's own |
 | 24 | `nonlocal-boundary-layer` | `NPBL`; `NPBLCG`, `NPBLENT`; `PBL_A`, `PBL_BETAH`, `PBL_BETAS`, `PBL_RICRS`, `PBL_ENT`, `PBL_ENTU` (fluxmod) | 0; 1, 1; 7.2, 15, 5, 0.3, 0.15, 5 | 1: runs beneath `vdiff`'s local diffusion Holtslag and Boville's nonlocal boundary layer, as CAM3 describes it, with Hong, Noh and Dudhia's explicit entrainment: a depth from the bulk Richardson number, the profile's diffusivity inside it where it exceeds the local one, a countergradient flux (`NPBLCG`) and an entrainment flux at the depth (`NPBLENT`), the two fluxes explicit ahead of the implicit solve; leaves each column's depth and scales in a common block for the column's driver | Capability: a second boundary layer, whose eleven constants are Earth's (defect log B32; registry `exoplasim-nonlocal-layer-constants`); written by the lab from Terluna's code |
-| 25 | `equinox-regression` | `PRECYEARS`, `PRECSTEP0` (radmod) | 0 (the held equinox), −1 (the count from the state) | A period other than 0: the equinox regresses once around the orbit in `PRECYEARS` orbital years, the Sun's mean longitude at the equinox and the perihelion's longitude from it both gaining the angle regressed since step `PRECSTEP0`, so that the Sun's distance keeps the orbit's year and its declination gains a turn each period; a period below 0 advances the equinox. The count's step enters each restart of a run whose equinox regresses, and a restarted run left at −1 reads it there | Capability: the orbit of a world whose spin axis precesses within a run's span, the Moon's with its orbit's node in 18.6 years (registry `exoplasim-equinox-held`); written by the lab from Terluna's patch |
+| 25 | `equinox-regression` | `PRECYEARS`, `PRECSTEP0` (radmod) | 0 (the held equinox), −1 (the count from the state) | A period other than 0: the equinox regresses once around the orbit in `PRECYEARS` orbital years, the Sun's mean longitude at the equinox and the perihelion's longitude from it both gaining the angle regressed since step `PRECSTEP0`, so that the Sun's distance keeps the orbit's year and its declination gains a turn each period; a period below 0 advances the equinox. The count's step enters each restart of a run whose equinox regresses, and a restarted run left at −1 reads it there | Capability: the orbit of a world whose spin axis precesses within a run's span, the Moon's with its orbit's node in 18.6 years (defect log B45); written by the lab from Terluna's patch |
+| 26 | `cold-cloud-factors` | `ZICEWF`, `ZICERF` (radmod), each by level | 1 on every level | For cloud colder than `TICEOPT` under the ice optics (`NICEOPT` 1), the level's `ZICEWF` multiplies the water path and its `ZICERF` the crystals' radius that the ice optics take, in sunlight and in the infrared alike; the shortwave's path takes its factor before its cap of 1,000 g/m². PlaSim's cloud water, cover and rain stay as they are | Calibration: the cold cloud's water and crystals carried from Earth's gravity to the world's on the layers the factors were made for (registry `exoplasim-cold-cloud-earth`, `exoplasim-cold-cloud-factors`); written by the lab from Terluna's edit list |
 
 ## The surface gust and the similarity over water (patches 12 and 13)
 
@@ -1794,7 +1796,7 @@ or `regressing`, with which the writer states `PRECYEARS` as the world's `rotati
 the orbit's sidereal year: 18.6126 for the Moon's 6,798.38 days. `[equinox_regression]` states `count_from`:
 `state`, which leaves `PRECSTEP0` to the model, or a step. The writer writes `PRECYEARS` where the run's series
 holds the patch, 0.0 for the held equinox, and refuses `regressing` on a series without it and for a world that
-states no period. Registry entry `exoplasim-equinox-held` warns where a world states a regression of under
+states no period. Registry entry B45 warns where a world states a regression of under
 100,000 days, a proposed threshold, and the run holds its equinox.
 
 **Where the port departs from Terluna's patch.** The statement of the angle and the two sums it enters are
@@ -1814,9 +1816,9 @@ sidereal year it gives a tilt's year of 346.633 days, where the eclipse year is 
 comes from the sidereal year with 6,793.48 days and from the tropical year with 6,798.38 days
 (`python/climate/tests/test_equinox_regression.py`), so the stated value is the node's period against the moving
 equinox, and against the stars, the frame of PlaSim's sidereal year and fixed perihelion, the node turns in
-6,793.48 days. The difference is 0.013 days in each tilt's year, 0.26 days across a whole regression, and the port
-keeps Terluna's value so that the lab's Sun is the design run's; which value the Moon's file states is open
-(`notes/exoplasim.md`, "The equinox's regression").
+6,793.48 days, the value PlaSim's sidereal year would call for. The difference is 0.013 days in each tilt's year,
+0.26 days of the seasons' phase across a whole regression. It was accepted on 30 November 2026: the Moon's file
+keeps Terluna's value, so that the lab's Sun is the design run's (defect log B45).
 
 **What the patch leaves.** Fields prescribed by calendar month, a sea's or an ice cover's climatology among them,
 keep the orbit's year; the lab's runs carry a slab sea and prescribe none. With `NFIXORB` 0 PlaSim computes Earth's
@@ -1879,6 +1881,188 @@ port, are unread here and wait for the run with all four parts of Terluna's phys
 control with a five-day regression, a setting chosen to move the Sun within two days. A run from a state without a
 count states its step, and a wrong step sets the equinox at another place with no warning from the model. The
 Moon's stated period is the node's against the moving equinox, 0.07% longer than its period against the stars.
+
+## The cold cloud's factors (patch 26)
+
+For cloud colder than `TICEOPT`, 235.15 K, the ice optics of patches 10 and 11 take two things from the model: the
+layer's cloud water path, `dql` times the layer's mass, and the crystals' effective radius, `ice_radius` of the
+layer's temperature. Both hold Earth's gravity. The water is PlaSim's diagnosed cloud water, CCM3's profile, which
+under `cloud_water` `earth_path` (patch 02, defect log B12) gives each pressure Earth's in-cloud water path. The
+radius is Kristjánsson and Mitchell's table, measured in Earth's cirrus (defect log B19). At a sixth of Earth's
+gravity a layer of the same pressure thickness is six times as deep and its crystals fall more slowly, so the same
+ascent leaves more ice aloft, in larger crystals.
+
+**What changes.** `ZICEWF` and `ZICERF`, one value for each level and 1 by default, multiply what the two routines
+of the ice optics take on that level: in `ice_cloud_sw` the radius, `ice_radius(T)` × `ZICERF`, and the water path,
+inside its cap of 1,000 g/m², × `ZICEWF`; in `ice_cloud_lw` the water path × `ZICEWF` and the radius of Ebert and
+Curry's grey absorption, 0.005 + 1/(`ice_radius(T)` × `ZICERF`) m²/g. The four statements are Terluna's (its edit
+list of 20 October 2026). With every factor at 1 the model computes what the build before it did. The factors reach
+the radiation alone: PlaSim's cloud water, its cover, which it diagnoses from the humidity, and its rain are as they
+were. On the root `radini` stops a run whose namelist holds a water factor below 0 or a radius factor at or below 0.
+
+**How the factors were made, in Terluna.** Terluna's `climate/gcm/cold_cloud.py` makes them from slabs of rising
+air (its `atmosphere/snow/cirrus.py`), for the top three layers of a run:
+
+1. Each layer's bounds come from the run's sigma levels and its mean surface pressure, and the temperature at its
+   bottom from the run's mean temperatures, interpolated in ln σ: for `A28R_301k_s0897`, years 5 to 14, a surface
+   of 117,476 Pa and 180.5, 208.2 and 233.8 K at the bottoms of the three.
+2. A slab of air rises through the layer from ice saturation at its bottom, once at the Moon's gravity in the
+   Open Moon's air and once at Earth's in Earth's, at the same pressure velocity and the same depth in pressure, so
+   that it cools and condenses alike per kilogram on both worlds. The top layer's slab stops at its full level.
+   Crystals freeze homogeneously on a haze of fixed number, grow by deposition under a coefficient of 0.5 and fall
+   out; the slab has no aggregation, no heterogeneous nuclei, no waves and no ice falling in from above.
+3. The central case of a layer takes the pressure velocity at which Earth's slab of 4 kPa holds the GCM's own water
+   path there, 0.053 to 0.058 Pa/s, so that the factors start from the ascent PlaSim's Earth values stand for. The
+   top layer's formula water exceeds what its air holds at ice saturation, so it takes the layer below's velocity.
+4. The factors are the Moon's in-cloud ice path, the slab's mean ice mixing ratio times the layer's pressure
+   thickness over g, and its effective radius, each over Earth's.
+
+| Layer of ten levels, and of Terluna's fifteen | σ | Water factor (range) | Radius factor (range) | Ice lost to fall-out, Earth / Moon |
+|---|---|---|---|---|
+| 1 | 0 to 0.0766 | 6.089 (6.07 to 6.50) | 1.001 (1.00 to 1.00) | 0.8% / 0.02% |
+| 2 | 0.0766 to 0.1616 | 36.61 (12.8 to 52.8) | 1.680 (0.98 to 3.05) | 97% / 30% |
+| 3 | 0.1616 to 0.2601 | 42.07 (36.2 to 55.3) | 1.605 (1.44 to 1.79) | 98% / 92% |
+
+The range is Terluna's: every slab of 2 to 8 kPa at pressure velocities within a factor of three of the central
+one, the deposition coefficient at 0.1 and 1, and the haze's number at a fifth and five times
+(`climate/results/gcm/cold_cloud_A28R_301k_s0897.json`, sha256 `db8132c9…`). In the top layer neither world's slab
+loses its ice, and the factor is the gravity ratio, 6.04, to within 1%: the same mixing ratio over the same pressure
+thickness weighs six times as much above each square metre. In the two layers below, Earth's slab loses nearly all
+of its ice to fall-out and the Moon's keeps a part, in crystals 1.6 to 1.7 times as large, so the path grows 37 and
+42 times.
+
+**What is fitted, and on what.** The factors hold no constant of the model's; each is a ratio of two runs of
+Terluna's slab model, and what they carry from Earth is that model's own: the haze's number, the deposition
+coefficient and the crystals' fall law, with the slab's depth and the ascent taken at their central values. They
+belong to one world's gravity and air, to the layers they were made for, and to the mean column of one run, a
+climate near 301 K on ten levels. The lab takes them as a calibration, `Calibrations.cold_cloud`
+(`worldlab.exoplasim.ColdCloud`), which states the factors with the sigma bounds of their layers;
+`ColdCloud.from_product` reads Terluna's product and rounds its central factors to six places, as Terluna's runner
+writes them into a run.
+
+**The lab's settings.** `switches.cold_cloud` is false by default under the opt-in rule for each port (`PLAN.md`).
+True writes `ZICEWF` and `ZICERF` on each layer the calibration holds and leaves the levels below at PlaSim's 1. It
+is read with `ice_optics` on and is refused in a first run, without the calibration, on a series before the patch,
+and on a run whose top half levels are other than the factors', each within 10⁻⁵ in sigma, the distance Terluna's
+runner allows its products' single-precision bounds. Terluna's three layers bound the released model's ten levels
+and Terluna's fifteen alike, the fifteen keeping the released model's six upper half levels. Two registry entries
+come with the patch. `exoplasim-cold-cloud-earth` warns where a run takes the ice optics more than 10% from
+Earth's gravity, a proposed threshold, without the factors. `exoplasim-cold-cloud-factors` asks for a refit where a
+run takes the factors outside their calibration's envelope; the lab holds no envelope for that calibration yet, so
+a run that switches the factors on states an override with its reason until stage 5 fits the lab's own.
+
+**A world with other levels, another top or another gravity.** The factors are tied to their layers: a level set
+with other top half levels needs factors made on those layers, since a layer's bottom temperature and pressure
+thickness enter each slab. A higher or lower model top moves the first layer's bounds. Another gravity or another
+air changes the fall speeds and the path's weight, and another climate the temperatures at the layers' bottoms. In
+each case the factors are made again, by Terluna's tool until the lab holds one of its own, which needs Terluna's
+slab model of cirrus, a tool the lab has yet to bring.
+
+**Where the port departs from Terluna's patch.** The four statements are Terluna's, with its two namelist names.
+The lab's patch reads the two arrays through a statement of `radmod_nl` of its own, so that PlaSim's and the
+earlier patches' statements stand, and stops a run on a factor that is no positive radius or a negative water,
+where Terluna's runner checks the product. In the writer the factors are a calibration that states its layers,
+checked against the run's level set, where Terluna's runner takes the product's path.
+
+**Verification.** The tests are code checks; the runs below test the code's path and size one sensitivity, and
+none is a statement about the Moon's climate.
+
+- **The patch applies.** `models/check_patches.sh` applies the series of twenty-six to the pinned archive and finds
+  the recorded digests.
+- **From the sources** (`python/climate/tests/test_cold_cloud_factors.py`). The patch touches `radmod.f90` alone and
+  removes four lines of it, the four statements it restates with their factors. Both arrays are 1 on every level by
+  default, named in one further statement of `radmod_nl` and broadcast once; each of the four statements stands
+  once, in the routine it belongs to; the factors appear in no statement of the series besides these, their
+  declaration, their check and their broadcast, so PlaSim's cloud water, cover and rain are untouched; and both
+  routines run with the ice optics on alone, for cloud colder than `TICEOPT`. The check's message fits the 60
+  characters that PlaSim's abort prints of one.
+- **The longwave statement beside Terluna's product** (the same file). For each of the three layers the product
+  states its run's water path and radius, the grey emissivity those give, and the emissivity under its factors. The
+  patched statement, written in Python, returns the first with factors of 1 and the second with the product's
+  factors, to nine places: 0.584 to 0.995, 0.266 to 0.999 and 0.296 to 1.000 from the top down. The factors
+  therefore scale the path and the radius where the product's first-order estimate took them to act.
+- **Identity at the default, and a thicker cloud** (`lab/tests/test_cold_cloud_factors.py`, two processes, Earth's
+  control with the ice optics on and the tests' own `TICEOPT` of 400 K, under which the ice optics act on every
+  cloud; two days from a state the test spins up for thirty). The folder written for the build of 25 patches gives
+  the same output and restart under the builds of 25 and 26 patches, and so do the folder of the series of 26 with
+  the factors off, which states none, and the folder that states a factor of 1 on each of the ten levels. With five
+  times the water path and crystals half again as large on every level the run ends in another state, the air
+  takes in less sunlight and sends less infrared to space, each by more than 1 W/m² in the global mean. A radius
+  factor of 0 stops the run as it reads its namelist, with the patch's message.
+- **The writer and the registry** (`lab/tests/test_exoplasim_files.py`, `test_registry.py`). With the switch on and
+  Terluna's factors as the calibration, the released ten levels and the Open Moon's fifteen take the six entries
+  Terluna's runner writes; with it off the namelist states neither name. The refusals hold: a series before the
+  patch, the ice optics off, a first run, a missing calibration, and a level set with other top layers or fewer
+  levels than the factors' layers. `ColdCloud.from_product` returns Terluna's product's factors and bounds and
+  refuses another schema, a missing layer and a gap between layers. `exoplasim-cold-cloud-earth` warns for the Moon
+  with the ice optics on and the factors off, and `exoplasim-cold-cloud-factors` holds a run that takes the factors
+  until an override states its reason.
+- **Under both compilers.** The whole suite ran on the compute machine under gfortran 15.2.0; the run test of
+  this patch also ran on the repository's machine under gfortran 13.3.0.
+- **A model year at the default on the Moon** (`lab/validation/cold_cloud_factors.json`; research drive,
+  `agents/port8/`, rules fixed before any run). From Terluna's year-49 state on the turned surface, by the twin
+  runs' recipe on 4 processes, a year of 17,160 steps on the build of 26 patches with the ice optics on and the
+  factors off gave the raw output, the restart, the ice output and the sea output of the twin runs' `base` year 1,
+  on the build of 23 patches, byte for byte: 128,180,720, 8,445,340, 105,999,360 and 44,166,400 bytes.
+- **Twenty model years with Terluna's factors on the Moon** (the same record). Terluna's year-49 state was made
+  with the factors on, so `base`, which the lab's writer ran without them, left Terluna's cloud at its first step,
+  and the run that states them continues it: `ZICEWF` 6.088986, 36.612346 and 42.066985 and `ZICERF` 1.000651,
+  1.680425 and 1.604935 on levels 1 to 3, the six entries of Terluna's design run's namelist, and no other
+  difference from the folder of the year above. Global means, the run with the factors before `base`:
+
+  | Years | Surface temperature, K | Net radiation at the top, W/m² | Rain, mm/day | Cloud cover | Column vapour, kg/m² |
+  |---|---|---|---|---|---|
+  | 1 | 300.91 / 301.52 | +0.08 / +4.86 | 2.006 / 2.317 | 0.366 / 0.488 | 288.7 / 289.9 |
+  | 5 | 301.09 / 303.33 | +0.03 / +3.45 | 1.981 / 2.477 | 0.365 / 0.483 | 291.4 / 338.4 |
+  | 10 | 301.28 / 304.25 | +0.30 / +1.18 | 2.007 / 2.560 | 0.363 / 0.468 | 296.1 / 371.5 |
+  | 15 | 301.28 / 304.74 | −0.43 / +0.67 | 2.030 / 2.570 | 0.363 / 0.461 | 297.0 / 389.2 |
+  | 20 | 301.29 / 305.00 | −0.23 / +0.08 | 2.028 / 2.576 | 0.362 / 0.454 | 296.5 / 399.8 |
+  | 16 to 20 | 301.26 / 304.88 | −0.20 / +0.46 | 2.017 / 2.578 | 0.363 / 0.457 | 295.9 / 395.7 |
+  | Difference over 16 to 20 (noise) | −3.62 (0.10) | −0.66 (0.28) | −0.561 (0.005) | −0.094 (0.002) | −99.8 (3.9) |
+  | Terluna's years 45 to 49 | 300.90 | −0.09 | 1.944 | 0.378 | 292.2 |
+
+  The noise is the standard deviation of `base`'s five yearly values over years 16 to 20; over its years 6 to 10,
+  while it warmed faster, the same measure gives 0.25 K, 0.57 W/m², 0.024 mm/day, 0.005 and 9.8 kg/m². Every
+  difference exceeds twice the noise of years 16 to 20, and all but the net radiation's exceed twice the earlier
+  noise. The record holds every year.
+- **Where the run heads** (the same record). With the factors the surface warmed 0.46 K in twelve years, to
+  301.36 K, and then stood between 301.21 and 301.30 K through years 16 to 20, +0.03 K across them, with the net
+  radiation at the top between −0.49 and +0.13 W/m², −0.20 in the mean: the run has levelled 0.36 K above Terluna's
+  years 45 to 49. `base` was still warming, +0.22 K across the same years under +0.46 W/m².
+- **How the thicker ice acts** (the same record). In the first year from the common state the air of `base`
+  absorbed 22.2 W/m² more sunlight than the run with the factors and sent 17.4 W/m² more infrared to space, which
+  left it +4.86 W/m² at the top where the run with the factors held +0.08, and that imbalance warmed it. Over years
+  16 to 20 the run with the factors absorbs 25.2 W/m² less sunlight and sends 24.6 W/m² less infrared to space than
+  `base`. The cover of the second level, where the water factor is 37, stands at 14% of the sky against `base`'s
+  30%, the fall Terluna's own run showed there, from a third to a seventh; the top level holds 7% against 9% and
+  the third 11% against 9%.
+- **Beside Terluna** (the same record). Over years 16 to 20 `base` stands 3.98 K above Terluna's years 45 to 49
+  and the run with the factors 0.36 K, so the factors remove 3.62 K of that distance, 91%; they remove 89% of the
+  rain's, 0.634 to 0.073 mm/day, and 96% of the column vapour's, 103.6 to 3.7 kg/m², and carry the cover from 0.079
+  above Terluna's to 0.016 below. A supplementary reading, made after those of the rules, sets the run beside the
+  level `base` reached by its years 26 to 30, 305.11 K, the 4.21 K above Terluna that the twin runs' follow-up
+  reports: the run with the factors stands 3.85 K below it, again 91%. Terluna's own test of the factors, twenty
+  years from its 301 K design years, settled 2.8 K cooler with 19% less rain; the lab's pair differs by 3.6 K and
+  22% in the rain. The 0.36 K that remains was left unseparated among the two parts of the design run's physics
+  the series still lacks, Terluna's snow edits and its depth test in pascals, and the known differences of the
+  lab's inputs, among them a sunlight at the top 0.070% above Terluna's, 0.13 W/m² of the 180 W/m² absorbed.
+- **The committed code and the runs' build** (the same record, by an amendment to the rules made while the run
+  was in its fifth year). The two runs took the build of the series at an earlier commit of the port, whose patch
+  differs from this one in the text of its abort message alone, shortened since to the 60 characters PlaSim
+  prints. The folder that this code's writer gives for the run with the factors equals that run's inputs byte for
+  byte, and one model year on this code's build gave the run's first year byte for byte in its raw output,
+  restart, ice output and sea output.
+
+**Limits.** One restart, one model and one set of factors: Terluna's central values, taken as given, since the lab
+has brought neither the slab model that makes them nor a test of it. They were made on the mean column of an
+earlier run on ten levels (`A28R_301k_s0897`, years 5 to 14), and the design run lays them on fifteen levels, on
+the same three layers at that later run's temperatures. In the two lower layers their ranges are wide, 12.8 to 52.8
+and 36.2 to 55.3 on the water path, and the runs take the central values alone. PlaSim diagnoses its cover from the
+humidity, and the cover's response to the thicker ice, which decides the sign of the factors' effect on the
+climate, is the part of its own run that Terluna judges least certain; the lab's run inherits it. The factors act
+below `TICEOPT` alone, a step at 235.15 K in each layer's own temperature. The run test takes Earth's control with
+a threshold of 400 K, a setting chosen so that every cloud takes the ice optics within two days. The lab holds no
+envelope for the calibration, so the registry holds each run with the factors until an override states its reason.
 
 ## Level sets (no source change)
 

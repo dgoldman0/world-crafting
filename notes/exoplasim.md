@@ -103,7 +103,8 @@ absorbs 14 W/m² less sunlight, and the climate settles near 298.5 K, 2.8 K cool
 the cover's response, a diagnosis from humidity that a lasting lunar ice cloud would outlast, the run's least
 certain part (79dd316).
 Halving or doubling the top three layers' cloud water or crystal size moves the top of the air by 8–11 W/m² and the
-ground by 5–7 K, to first order (8641746).
+ground by 5–7 K, to first order (8641746). The lab's port of the factors is patch 26 ("The cold cloud's factors",
+under Calibrations below).
 
 **Improvement.** Calibrate cloud water by pressure against a cloud-resolving model at the same forcing,
 or carry prognostic condensate.
@@ -451,6 +452,65 @@ holds 301 K at a sunlight scale of 0.897, where the design case here took 0.970 
 (2) carry humidity in the correction; (3) replace Sasamori's scheme with a reduced correlated-k scheme
 built from the same spectroscopy.
 
+### The cold cloud's factors (patch 26, `ZICEWF`, `ZICERF`)
+
+**What it calibrates.** For cloud colder than `TICEOPT` the ice optics take two things that hold Earth's gravity:
+PlaSim's cloud water, which under `earth_path` gives each pressure Earth's in-cloud path (patch 02), and
+Kristjánsson and Mitchell's radius, measured in Earth's cirrus (patch 10). At a sixth of Earth's gravity a layer of
+the same pressure thickness holds six times the mass above each square metre and is six times as deep, and its
+crystals fall more slowly, so the same ascent leaves more ice aloft, in larger crystals. Patch 26 multiplies that
+water path and that radius by a factor on each level, 1 by default, in the shortwave and the longwave routine of
+the ice optics alike. The factors reach the radiation alone: the cloud's water, its cover, which PlaSim diagnoses
+from the humidity, and the rain stay as they were.
+
+**The factors.** They are Terluna's (`domain/climate` f9994921, its `climate/gcm/cold_cloud.py`): for each of the
+top three layers, the in-cloud ice path and the effective radius of a slab of air that rises through the layer at
+the Moon's gravity, over those of the same slab at Earth's, at one pressure velocity and one depth in pressure, with
+homogeneous freezing on a haze of fixed number, growth by deposition and fall-out. Made on the mean column of
+`A28R_301k_s0897`, a ten-level run near 301 K, they are 6.09, 36.6 and 42.1 on the water path and 1.00, 1.68 and
+1.60 on the radius, from the top down. The top layer's is the gravity ratio, since neither world's slab loses its
+ice there; in the two layers below Earth's slab loses 97–98% of its ice to fall-out and the Moon's 30% and 92%.
+Across slabs of 2 to 8 kPa, pressure velocities within a factor of three of the central one, deposition
+coefficients of 0.1 to 1 and a fifth to five times the haze, the two lower layers' water factors range over 12.8
+to 52.8 and 36.2 to 55.3 and their radius factors over 0.98 to 3.05 and 1.44 to 1.79. The lab takes the factors as
+a calibration that states its layers (`worldlab.exoplasim.ColdCloud`), reads Terluna's product for them, and lays
+them on a run whose top half levels are the product's within 10⁻⁵ in sigma; Terluna's fifteen levels keep the
+released model's six upper half levels, so the three layers are the same in both sets
+(`models/exoplasim/README.md`, "The cold cloud's factors (patch 26)").
+
+**Correctness.** Identity: with the factors unstated or stated as 1 on every level, the build of 26 patches runs
+Earth's control with the ice optics on byte for byte as the build of 25 (`lab/tests/test_cold_cloud_factors.py`),
+and on the Open Moon, from Terluna's year-49 state, a model year with the factors off gives the output and the
+restart of the twin runs' baseline year on the build of 23 (`lab/validation/cold_cloud_factors.json`). Arithmetic:
+the patched longwave statement returns the emissivities that Terluna's product states for its three layers with
+and without its factors, 0.584 to 0.995, 0.266 to 0.999 and 0.296 to 1.000
+(`python/climate/tests/test_cold_cloud_factors.py`).
+Path: a thicker cloud of larger crystals on every level lowers both the sunlight the air takes in and the infrared
+it sends to space in a two-day run.
+
+**Sensitivity and limits.** On the Open Moon, from Terluna's year-49 state by the twin runs' recipe, twenty model
+years with Terluna's six values held Terluna's climate where the same run without them, the twin runs' `base`,
+warmed away from it (`lab/validation/cold_cloud_factors.json`, rules fixed before any run). Over years 16 to 20
+the surface stood at 301.26 K against `base`'s 304.88 K, 3.62 K cooler against a year-to-year spread of 0.10 K, with
+22% less rain (2.017 against 2.578 mm/day), a cover of 0.363 against 0.457 and 295.9 against 395.7 kg/m² of
+vapour; the net radiation at the top was −0.20 W/m² and the surface changed +0.03 K across those years, so the run
+has levelled, 0.36 K above Terluna's years 45 to 49 (300.90 K, 1.944 mm/day, 0.378, 292.2 kg/m²). The factors
+therefore carry 91% of the distance between `base` and Terluna's design run in the surface temperature, 3.85 K of
+the 4.21 K that `base` reached by its years 26 to 30, and 89% of the rain's. The thicker ice reflects and traps:
+the air absorbs 25 W/m² less sunlight and sends 25 W/m² less infrared to space, and the cover of the second level
+stands at 14% of the sky against 30%, the fall Terluna's own run showed there. That response of the cover, which
+PlaSim diagnoses from the humidity and which a lasting ice cloud would outlast, is the part of its run that Terluna
+judges least certain, and the lab's run inherits it. The factors are Terluna's central values for the Moon's
+gravity and air, three layers and the mean column of one ten-level run near 301 K, with wide ranges in the two
+lower layers; another world, level set, top or state takes factors made again. The remaining 0.36 K was left
+unseparated among Terluna's snow edits and its depth test in pascals, which the series still lacks, and the known
+differences of the lab's inputs, a sunlight at the top 0.070% above Terluna's among them.
+
+**Improvement, in order.** (1) Make the factors for each level set, state and world on the lab's own columns, which
+needs Terluna's slab model of cirrus in the lab (stage 5); (2) give the cover of a layer of lasting ice a rule of
+its own, since the cover's response is the part of its run that Terluna judges least certain; (3) carry cloud ice
+as a prognostic quantity with its own fall speed, which would replace the diagnosed water and both factors.
+
 ## Capability
 
 ### Infrared from space (patch 06)
@@ -717,23 +777,19 @@ field of its own, which the GCM run read through a dump of one lunar day.
   fault and fix it, unmerged as of 2026-11-11; the lab's issue #71 of that day was closed as redundant with them
   (`models/exoplasim/upstream-held-humidity.md`).
 - **The equinox's regression**: PlaSim holds the equinox at one place in the orbit, where the Moon's spin axis
-  precesses with its orbit's node and carries the equinox once around the orbit in 18.6 years. Terluna's precession
-  patch (`domain/climate` 39ac7f0c) counts the regression from a starting step; a branch from a precessing run
-  inherits its parent's count, and started again at zero the equinox would have jumped back 189° in Terluna's first
-  such branch (43b14b38). The port is patch 25 of the lab's series (`PRECYEARS`, `PRECSTEP0`; `switches.equinox`,
-  `held` by default), in which the model carries the count through restarts and branches: it writes the step into
-  each restart of a run whose equinox regresses and reads it from there, and a run that starts from a state without
-  a count states its step (`models/exoplasim/README.md`, "The equinox's regression (patch 25)"; registry
-  `exoplasim-equinox-held`). Over five model years on the Open Moon, beside a run that held the equinox, the
-  regression left the global surface temperature and the rain within the noise, −0.006 K and −0.7%
-  (`lab/validation/equinox_regression.json`); the poles' seasons, which it changes, are unread so far. Two things
-  stay open. The Moon's stated period, 6,798.38 days, is Terluna's and is the
-  node's period against the moving equinox; with PlaSim's sidereal year it gives a tilt's year of 346.633 days where
-  the eclipse year is 346.620 days, which the node's period against the stars, 6,793.48 days, returns: 0.26 days of
-  the seasons' phase across a regression, small beside any climate signal, and a choice between Terluna's Sun and
-  the frame's own value. And the held equinox has no entry in the defect log: like the Sun's distance (C22) it is an
-  idealisation of the set-up that a study switches off, and whether the log takes it, and in which class, is the
-  author's decision.
+  precesses with its orbit's node and carries the equinox once around the orbit in 18.6 years (defect log B45).
+  Terluna's precession patch (`domain/climate` 39ac7f0c) counts the regression from a starting step; a branch from a
+  precessing run inherits its parent's count, and started again at zero the equinox would have jumped back 189° in
+  Terluna's first such branch (43b14b38). The port is patch 25 of the lab's series (`PRECYEARS`, `PRECSTEP0`;
+  `switches.equinox`, `held` by default), in which the model carries the count through restarts and branches: it
+  writes the step into each restart of a run whose equinox regresses and reads it from there, and a run that starts
+  from a state without a count states its step (`models/exoplasim/README.md`, "The equinox's regression
+  (patch 25)"). Over five model years on the Open Moon, beside a run that held the equinox, the regression left the
+  global surface temperature and the rain within the noise, −0.006 K and −0.7%
+  (`lab/validation/equinox_regression.json`); the poles' seasons, which it changes, are unread so far. The Moon's
+  stated period, 6,798.38 days, is Terluna's and is the node's period against the moving equinox; PlaSim's sidereal
+  year would call for the node's period against the stars, 6,793.48 days, and the difference, 0.26 days of the
+  seasons' phase across a regression, was accepted on 30 November 2026.
 - **The Sun's distance**: the set-up takes the Earth–Moon barycentre's orbit, so the Moon's monthly swing toward
   and away from the Sun is left out. That swing moves the sunlight ±0.51% in step with the lunar day, and the far
   side's noon receives 1.0% more than the near side's. The set-up states the choice, an idealisation of the scenario,
