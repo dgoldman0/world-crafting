@@ -273,6 +273,22 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   stayed dry on days 12 and 13, when its air saturated at 8 to 12 km as the wave box's did before that box rained;
   the stratification's floor, a hundredth of the 1 K/km recalled from the literature; and a test of moist CM1
   under the coupling.
+- The GCM's closure was read on Earth on 1 December 2026, where ERA5 gives the entrainment of raining tropical air
+  (`lab/validation/earth_convection.json`; `lab/design/gap_series.md`, section 6; `lab` 7f1e0f4). The Earth
+  control of 30 November had run with Kuo's scheme, so it ran once more with the simplified Betts–Miller scheme of
+  the Open Moon's runs at the lab's defaults, the pair differing in `rainmod_namelist` alone (17.4 minutes on 4
+  processes). Over sea points within 20° of the equator raining at least 5 mm/day in years 6 to 10, Palmer and
+  Singh's zero-buoyancy diagnostic reads −0.051 per km under Betts–Miller and −0.007 under Kuo at 850 to 500 hPa,
+  against the 0.15 to 0.4 per km of their ERA5 analysis, literature values read in the dilution report. By the rule
+  written before any output was read the closure is implicated: PlaSim's raining tropics keep a nearly undiluted
+  adiabat on Earth under either scheme, as the lunar runs do. The Betts–Miller run's air stands 3.1, 5.8 and 8.4 K
+  above the zero-buoyancy state at ERA5's fit at 571, 440 and 319 hPa, the size of the 5 to 9 K that separate the
+  two models aloft on the Moon, and the scheme's one-step parcel on ten levels is 2 to 4 K warmer than a finely
+  integrated one. Limits: ten levels, a cold-start climate still warming, one realization of each run, a
+  zero-buoyancy state taken at the model's humidity of 0.70 where ERA5's columns hold about 0.83, and no
+  reanalysis data handled. Proposed next, each awaiting the author's word: the Earth control with `parcel_mixing`
+  at ERA5's 1.27 per e-folding and at the two ends of its range, with `mixing_steps` above 1, and on fifteen
+  levels, about 17 minutes a run; and CM1's side of the test, the two benchmarks on hold.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
