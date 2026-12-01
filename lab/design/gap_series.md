@@ -583,7 +583,113 @@ zero-buoyancy profile. Nothing here is a statement about the Moon's real climate
 **What follows** [prop]. The Earth control is the place to set the scheme's mixing before the lunar runs take it:
 the same run with `parcel_mixing` at ERA5's 1.27 per e-folding and at the two ends of its range, with `mixing_steps`
 above 1, and on fifteen levels, each of the order of this run's 17 minutes on 4 processes and each read by these
-rules.
+rules. Section 7 reads four of these runs: the fit on one and on four mixing steps, the histogram's mode and the
+range's upper end.
+
+## 7. A mixing parcel read on Earth, 1 December 2026
+
+Section 6's Betts–Miller Earth run ran four more times on the compute machine with the scheme's parcel mixing, a
+setting no earlier run had used: `EPS_BM` (the lab's `betts_miller.parcel_mixing`) at ERA5's fit of 1.27 per e-folding
+of pressure, at the 2.1 of its histogram's mode and at the 3.29 of its range's upper end, each with the parcel crossing
+a layer in four steps (`NSUB_BM`, the lab's `betts_miller.mixing_steps`), and at 1.27 once more in one step. Each run
+holds the undiluted run's executable and input bytes, two entries of `rainmod_namelist` apart, and the four computed
+side by side through all ten years in 22 minutes of wall time [code; calc]. They were read by section 6's columns,
+layers, years and diagnostic under an addendum to its rules, fixed before any of their output was read
+(`lab/validation/earth_convection_mixing.json`; research drive, `agents/earth_mixing/`). The addendum places a run
+inside the measured range where its median and its mean column at 850 to 500 hPa both lie between 0.15 and 0.4 per km,
+and it names as the cost each run's difference from the undiluted run over years 6 to 10.
+
+| Years 6 to 10 | Columns (share of sea-point days) | 850–500 hPa, per km: median (quartiles); mean column | Per e-folding: median; mean column | Layer's relative humidity | By the rules |
+|---|---|---|---|---|---|
+| Kuo | 226,425 (0.32) | −0.007 (−0.034, 0.027); −0.005 | −0.06; −0.04 | 0.73 | near the undiluted reading |
+| Betts–Miller, undiluted parcel | 160,673 (0.23) | −0.051 (−0.088, −0.014); −0.051 | −0.44; −0.44 | 0.70 | near the undiluted reading |
+| 1.27 per e-folding, one step | 139,711 (0.20) | 0.107 (0.061, 0.146); 0.087 | 0.93; 0.76 | 0.69 | diluted below the range |
+| 1.27 per e-folding, four steps | 108,103 (0.15) | 0.170 (0.080, 0.237); 0.135 | 1.46; 1.16 | 0.69 | split |
+| 2.1 per e-folding, four steps | 95,058 (0.13) | 0.212 (0.091, 0.313); 0.173 | 1.81; 1.48 | 0.69 | inside the range |
+| 3.29 per e-folding, four steps | 88,414 (0.12) | 0.273 (0.128, 0.408); 0.233 | 2.31; 1.98 | 0.70 | inside the range |
+| ERA5 [lit] | | 0.154; 0.15 to 0.4 | 1.27; 1.23 to 3.29 | about 0.83 [read: section 6] | |
+
+**By the rules the fit on four steps is split, and the runs at 2.1 and 3.29 per e-folding lie inside the range.** With
+1.27 per e-folding on four steps the median reads 0.170 per km, inside ERA5's 0.15 to 0.4, while the mean column
+reads 0.135 per km, under the lower end, so the rules draw no verdict for the fit; at 2.1 and at 3.29 per e-folding
+both values lie inside the range [calc]. The reading rises with the setting, though by less than the setting does:
+settings in the ratio 1 : 1.65 : 2.59 return medians of 1.46, 1.81 and 2.31 per e-folding and mean-column values of
+1.16, 1.48 and 1.98, and a straight line between the first two runs puts the mean column at 0.15 per km near 1.6 per
+e-folding [calc]. Across columns the principal axis, the form of ERA5's fit, stays negative, at −0.29 to −0.30 per km
+on four steps beside the undiluted run's −0.26 and ERA5's +0.154, so the mixing raises the columns' rates together
+and leaves the slope among them where it was [calc; int].
+
+| Level, hPa | 830 | 705 | 571 | 440 | 319 | 212 |
+|---|---|---|---|---|---|---|
+| Mean column's air less the zero-buoyancy state at ERA5's fit, K: Kuo | −0.5 | 0.0 | +1.1 | +2.9 | +5.8 | +10.4 |
+| Betts–Miller, undiluted parcel | 0.0 | +1.2 | +3.1 | +5.8 | +8.4 | +11.7 |
+| 1.27 per e-folding, one step | 0.0 | +0.8 | +1.7 | +2.8 | +4.1 | +6.1 |
+| 1.27 per e-folding, four steps | −0.2 | +0.2 | +0.9 | +1.2 | +2.0 | +3.6 |
+| 2.1 per e-folding, four steps | −0.3 | −0.2 | +0.2 | +0.2 | +0.6 | +1.9 |
+| 3.29 per e-folding, four steps | −0.3 | −0.4 | −0.7 | −1.0 | −0.8 | +0.6 |
+| Columns' mean air less the fine undiluted parcel, K: Kuo | −0.8 | −0.9 | −0.8 | −0.5 | +0.5 | +1.9 |
+| Betts–Miller, undiluted parcel | −0.2 | +0.4 | +1.1 | +1.9 | +2.3 | +1.9 |
+| 1.27 per e-folding, one step | −0.2 | −0.2 | −0.6 | −1.2 | −2.0 | −3.9 |
+| 1.27 per e-folding, four steps | −0.4 | −0.8 | −1.2 | −2.7 | −4.0 | −6.1 |
+| 2.1 per e-folding, four steps | −0.5 | −1.0 | −1.9 | −3.5 | −5.2 | −7.3 |
+| 3.29 per e-folding, four steps | −0.5 | −1.2 | −2.7 | −4.5 | −6.3 | −7.9 |
+
+**In kelvin the warm excess falls from 3 to 8 K to 1 to 2 K at the fit on four steps, and below 1 K at 2.1 per
+e-folding.** Between 571 and 319 hPa the undiluted run's mean column stands 3.1 to 8.4 K above the zero-buoyancy state
+at ERA5's fit of 0.154 per km; with 1.27 per e-folding on four steps the excess is 0.9 to 2.0 K, with 2.1 it is 0.2
+to 0.6 K, and with 3.29 the air lies 0.7 to 1.0 K below that state while it stays 2.4 to 7.1 K above the state at
+0.4 per km [calc]. Each state is computed at its run's own humidity, and the layer's relative humidity holds at 0.69
+to 0.70 in every Betts–Miller run, beside the scheme's reference humidity of 0.7, where the dilution report derives
+about 0.83 for ERA5's columns [calc; read: section 6]. The mixing therefore brings the temperature profile to the
+measured rate in air that stays drier than ERA5's [int].
+
+**Four steps a layer change the reading by as much as a higher rate does.** At 1.27 per e-folding one step a layer
+returns 0.107 per km in the median and 0.087 per km on the mean column, diluted below the range, and four steps add
+0.063 and 0.047 per km. Since the wider interquartile range is 0.157 per km, the rules place the step's effect within
+the spread across columns [calc]; the same four steps nonetheless move the run from one row of the rules to another,
+cool the raining air by a further 0.7 to 2.1 K against the fine parcel between 571 and 212 hPa, and add more to the
+median than the 0.042 per km gained from 1.27 to 2.1 per e-folding [calc]. Because the runs took one and four steps
+alone, the count at which the reading settles is open, and a value of `parcel_mixing` has its meaning only together
+with its `mixing_steps` [int].
+
+| Years 6 to 10; in brackets, the difference from the undiluted run | Surface temperature, K | Rain, mm/day | Column vapour, kg/m² | Cloud cover | Net flux at the top, W/m² | Rain within 20°, mm/day (convective share) | Surface temperature in years 6 and 10, K |
+|---|---|---|---|---|---|---|---|
+| Kuo | 295.9 (−4.1) | 3.75 (−0.68) | 49.9 (−16.6) | 0.500 (+0.045) | +1.87 (0.00) | 5.49 (0.95) | 295.0, 296.6 |
+| Betts–Miller, undiluted parcel | 299.9 | 4.43 | 66.5 | 0.455 | +1.86 | 6.17 (0.92) | 299.1, 300.6 |
+| 1.27 per e-folding, one step | 299.5 (−0.5) | 4.41 (−0.01) | 61.1 (−5.5) | 0.438 (−0.017) | +3.52 (+1.65) | 6.19 (0.98) | 297.9, 300.9 |
+| 1.27 per e-folding, four steps | 297.4 (−2.5) | 4.15 (−0.28) | 52.2 (−14.3) | 0.473 (+0.018) | +2.31 (+0.44) | 5.84 (0.97) | 296.4, 298.3 |
+| 2.1 per e-folding, four steps | 295.5 (−4.4) | 4.04 (−0.39) | 46.1 (−20.5) | 0.493 (+0.038) | +1.77 (−0.09) | 5.66 (0.95) | 294.7, 296.3 |
+| 3.29 per e-folding, four steps | 293.7 (−6.2) | 3.87 (−0.55) | 40.5 (−26.0) | 0.506 (+0.051) | +1.23 (−0.64) | 5.39 (0.93) | 293.1, 294.3 |
+
+**The cost is a colder and drier model Earth, with less tropical rain that falls on fewer, heavier days.** The first
+five columns are global means weighted by area, read from all six runs' raw output by one routine [calc]. Over years 6
+to 10 the fit on four steps is 2.5 K colder at the surface than the undiluted run, holding 14.3 kg/m² less vapour of
+66.5, raining 0.28 mm/day less of 4.43 and carrying 0.018 more cloud cover, and the differences grow with the rate to
+6.2 K, 26.0 kg/m², 0.55 mm/day and 0.051 at 3.29 per e-folding [calc]. Within 20° of the equator the rain at the three
+rates on four steps falls from the undiluted run's 6.17 mm/day to 5.84, 5.66 and 5.39 mm/day while its convective
+share rises from 0.92 to 0.97, 0.95 and 0.93; the sea-point days that pass 5 mm/day fall to 0.67, 0.59 and 0.55 of the
+undiluted run's count, and those days rain 37 to 38 mm/day against 26.6 [calc]. With the mixing the Betts–Miller run's
+global means approach the Kuo control's: at 2.1 per e-folding the surface is 0.3 K colder than the Kuo control's 295.9
+K and the vapour 3.8 kg/m² below its 49.9 [calc]. Whether the colder state is a loss depends on calibrations still to
+be made, since every run here uses first-run calibrations and is still warming from its cold start. The fit on one
+step warms fastest, by 3.0 K across years 6 to 10 under a net gain of 3.5 W/m² at the top, and ends year 10 warmer
+than the undiluted run, so each difference in the table is one between two unsettled climates [calc; int].
+
+**Limits.** Ten levels put three inside 850 to 500 hPa. Each run is one realization from a cold start under first-run
+calibrations, still warming by 1.2 to 3.0 K across years 6 to 10, and a difference between two runs holds the scheme's
+effect together with the runs' own variability [calc]. As the runs differ in climate, the columns read differ in place
+and in count. ERA5's values are literature values read from a report, carried to `EPS_BM` at the 8.22 km per e-folding
+of ERA5's layer; the scheme mixes from the lowest level upward and the diagnostic's parcel above the condensation
+level; and each zero-buoyancy state is taken at the model's own humidity, with ERA5's rate applied above the layer it
+was fitted on. The first study's check of the array code against the report's Python stands as it was made, the same
+code having read these runs. Nothing here is a statement about the Moon's real climate.
+
+**What follows** [prop]. Before the lunar runs take a mixing rate, the Earth control can settle three things, each
+run of the order of 22 minutes on 4 processes: the step count at which the reading stops moving, by 8 and 16 steps at
+1.27 and at 2.1 per e-folding; the reference humidity, since `RH_BM` of 0.7 holds the layer drier than the 0.83
+derived for ERA5 and the zero-buoyancy state follows the humidity; and a settled climate, by runs long enough to end
+the warming, against which the calibrations are then set with the mixing on. The fifteen-level run of section 6 stays
+open.
 
 ## First steps, at the author's word [prop]
 
