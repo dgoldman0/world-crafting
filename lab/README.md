@@ -72,7 +72,11 @@ processes and in 1.2 on 16. The first model day of the coupling study's sea box 
 1.5 hours on 4 threads and 1.0 on 8. From these timings a box alone runs on 8 threads, boxes side by side on 4 each,
 and a single GCM run on 16 processes. Four GCM runs of 4 processes each, side by side, then took 199–222 s a model
 year against 177 s for one alone (the twin runs for A14 and A15,
-[validation/twin_runs_a14_a15.json](validation/twin_runs_a14_a15.json)); CM1 boxes side by side are still to be timed.
+[validation/twin_runs_a14_a15.json](validation/twin_runs_a14_a15.json)). Four CM1 boxes side by side on 4 threads
+each took 65 to 71 s for their first model day, against the 45.8 s of a box alone, and 2.6 to 2.8 hours for their
+118 days beside other sessions' GCM runs, and a fifth on 8 threads took 1.4 hours (the coupling test,
+[validation/coupling_boxes.json](validation/coupling_boxes.json)). Through those runs the processor stood at 95 to
+96 °C, from the second minute to the last, with the SSD below 40 °C.
 
 Two findings on repetition came with the timings. The GCM repeats bit for bit at one process count and parts between
 counts: its surface temperature agrees for about nine Earth days and then differs by 4–6 K at single points, while
@@ -99,7 +103,7 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 | [design/array.md](design/array.md) | The orbital shield array: a handoff proposing an NPU-assisted search of its designs, checked against Terluna's records and the vendor's pages; Terluna's array as it stands; and the lab's line of work in four steps, the core's port, its generalisation to any world, its coupling to the climate and the search, with the state the first leaves (its benchmark in [validation/flexible_benchmark.json](validation/flexible_benchmark.json)) |
 | [worlds/](worlds/) | Seed worlds and scenarios: the Moon with the Open Moon at 1.2 and 1.0 atm, Earth as the control, and Mars with an illustrative 1 bar of Earth-like air; the 1.0 atm scenario and Mars wait as later additions |
 | [configs/](configs/) | Each model's shared defaults, stated for any world: ExoPlaSim's, and CM1's with its variants and its lengths, times and rates given at a reference state |
-| [studies/](studies/) | The Open Moon study: the design case's two GCM runs and three CM1 cases forced from the first, each extending its model's defaults, the subjects of plan stages 2 and 3; and a third GCM run, `design_corrected`, which states the Open Moon's damping and boundary layer as decided on 30 November 2026. The coupling test's study: five sea boxes over the Near-side Sea that test the couplings of a CM1 box to the GCM, one of which, the wave against the imposed box's own mean, waits on that box's run |
+| [studies/](studies/) | The Open Moon study: the design case's two GCM runs and three CM1 cases forced from the first, each extending its model's defaults, the subjects of plan stages 2 and 3; and a third GCM run, `design_corrected`, which states the Open Moon's damping and boundary layer as decided on 30 November 2026. The coupling test's study: five sea boxes over the Near-side Sea that test the couplings of a CM1 box to the GCM, run on 30 November 2026 ([validation/coupling_boxes.json](validation/coupling_boxes.json); [design/gap_series.md](design/gap_series.md), section 5) |
 | [requirements.txt](requirements.txt) | The lab's Python environment, which holds ExoPlaSim and netCDF4, and how to build it; [local.example.toml](local.example.toml) names its folder and the other roots on a machine |
 | [data/manifest.toml](data/manifest.toml) | The data the lab's stages read, each file with its source, size, hash, licence and credit; the lab's copies sit in the store |
 | [registry/](registry/) | A seed of the registry of Earth assumptions: thirty-one entries, twenty under the defect log's ids and eleven named by model, with the thresholds awaiting the author's decision marked "proposed"; `worldlab.registry` evaluates a CM1 case's entries before it is written and before each run |
