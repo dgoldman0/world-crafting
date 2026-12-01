@@ -252,6 +252,18 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   moister period. Its largest wind rises to 82% of the advective limit by year 28, and its kinetic spectrum keeps
   the stated diffusion's cut. Open with the author: a run on to its level before the design climate is locked
   again; how the night's shares of years 26 to 30 weigh on the scheme's place; and the wind's rise.
+- The coupling test's five boxes ran on the compute machine on 30 November 2026 (`lab` from 0cf529d;
+  `lab/validation/coupling_boxes.json`; `lab/design/gap_series.md`, section 5), with no abort, in 4.2 hours. The
+  imposed box repeats Terluna's turned box. The couplings part: the wave against the imposed box's own mean returns
+  neither its ascent nor its rain, the two forms of a box's own ascent differ, and every box that makes its own
+  ascent dries through its four solar days, its rain falling toward nil, unsettled. The imposed box stands 4.8 and
+  6.3 K below its nudging target aloft by night while the others hold theirs within 0.4 K, so that split belongs to
+  the coupling. After midnight every box keeps a smaller vapour's fall and excess than the GCM under every
+  coupling; the depth, B_L and the rain follow the coupling. Through the runs the processor stood at 95 to 96 °C,
+  its designed ceiling, which the author accepts as it is. Open with the author: longer runs of the boxes that make
+  their own ascent, about 1.4 hours for four more solar days on 8 threads; whether the weak-temperature-gradient
+  box's absence of rain is a fault of patch 11 or a dry state; and the coupling against which the gap is read,
+  since none of the five holds both the GCM's air and its water.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
