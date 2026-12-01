@@ -180,8 +180,8 @@ def test_the_templates_come_from_the_pinned_archive_alone(tmp_path):
 def test_the_switches_resolve_to_what_the_build_does():
     assert ex.series(DESIGN)[10:] == ('11-ice-weights.patch', ex.PATCH_12, ex.PATCH_13, ex.PATCH_14, ex.PATCH_15,
                                       ex.PATCH_16, ex.PATCH_17, ex.PATCH_18, ex.PATCH_19, ex.PATCH_20, ex.PATCH_21,
-                                      ex.PATCH_22, ex.PATCH_23, ex.PATCH_24, ex.PATCH_25)
-    assert len(ex.series(DESIGN)) == 25
+                                      ex.PATCH_22, ex.PATCH_23, ex.PATCH_24, ex.PATCH_25, ex.PATCH_26)
+    assert len(ex.series(DESIGN)) == 26
     first, later = ex.resolve(DESIGN, ex.Calibrations.identity()), ex.resolve(LW_ICE, _given())
     assert (first['twilight'], first['gas_bands'], first['ice_weights']) == ('none', False, 'from-spectrum')
     assert (later['twilight'], later['gas_bands'], later['ice_weights'], later['ice_optics']) == \
@@ -560,7 +560,7 @@ def test_the_equinox_sets_its_entries_where_the_series_holds_patch_25():
         written = ex.namelists(world, scenario, run, top=top, calibrations=calibrations or _given())['radmod_namelist']
         return {k: written[k] for k in names if k in written}
 
-    assert ex.series(DEFAULTS)[-1] == ex.PATCH_25 and len(ex.series(DEFAULTS)) == 25
+    assert ex.series(DEFAULTS)[24] == ex.PATCH_25
     assert DEFAULTS['switches']['equinox'] == 'held' and DEFAULTS['equinox_regression'] == {'count_from': 'state'}
     assert MOON['rotation']['equinox_regression_days'] == 6798.38 and 'equinox_regression_days' not in EARTH['rotation']
     assert entries(DESIGN) == {'PRECYEARS': 0.0} == entries(DESIGN, ex.Calibrations.identity(), FIRST)
@@ -600,6 +600,95 @@ def test_the_equinox_sets_its_entries_where_the_series_holds_patch_25():
             entries({**on, 'equinox_regression': given})
     with pytest.raises(SpecError, match='switches.equinox is one of'):
         entries(_with(DESIGN, switches={'equinox': 'precessing'}))
+
+
+COLD = ex.ColdCloud(water=(6.088986, 36.612346, 42.066985), radius=(1.000651, 1.680425, 1.604935),
+                    half_levels=(0.0, 0.07659912109375, 0.16160011291503906, 0.2600994110107422), source="Terluna's")
+
+
+def test_the_cold_clouds_factors_set_their_entries_where_a_run_takes_them():
+    """Patch 26: ZICEWF and ZICERF in radmod_namelist on the top layers the calibration holds, where a run switches
+    the cold cloud's factors on; off, the default, the namelist states neither, on any point of the series, and
+    PlaSim keeps its 1 on every level. The factors are read with the ice optics, from a calibration, on a series with
+    the patch, and on the layers they were made for: Terluna's top three bound the released model's ten levels and
+    Terluna's fifteen alike, within the 1e-5 its products hold their bounds to, and a set with other top half levels
+    refuses them. The run's record holds the factors and their layers."""
+    names = ('ZICEWF', 'ZICERF')
+
+    def entries(run, calibrations=None, top=LATER, world=MOON, scenario=OPEN_MOON):
+        written = ex.namelists(world, scenario, run, top=top, calibrations=calibrations or _given(cold_cloud=COLD))
+        return {k: v for k, v in written['radmod_namelist'].items() if k.split('(')[0] in names}
+
+    assert ex.series(DEFAULTS)[-1] == ex.PATCH_26 and len(ex.series(DEFAULTS)) == 26
+    assert DEFAULTS['switches']['cold_cloud'] is False and DEFAULTS['calibration']['cold_cloud'] == \
+        'calibration:plasim-cold-cloud'
+    icy = _with(DESIGN, switches={'ice_optics': True, 'ice_weights': 'patch-10'})     # patch 10's own weights
+    assert entries(DESIGN) == {} == entries(icy) == entries(DESIGN, ex.Calibrations.identity(), FIRST)
+    on = _with(icy, switches={'cold_cloud': True})
+    want = {'ZICEWF(1)': 6.088986, 'ZICERF(1)': 1.000651, 'ZICEWF(2)': 36.612346, 'ZICERF(2)': 1.680425,
+            'ZICEWF(3)': 42.066985, 'ZICERF(3)': 1.604935}
+    assert entries(on) == want
+    assert set(names) <= set(ex.ADDITIONS['radmod_namelist'])
+    # Terluna's fifteen levels keep the released model's top layers, so the factors lie on them too; the levels
+    # below the third keep PlaSim's 1, unstated.
+    ledger15 = ex.Ledger(elevation_deg=(0.0,), ground=(0.0,), layers=((0.0,),) * 15, escape_w_m2=(0.0,) * 16,
+                         escape_temperature_k=(250.0,) * 16, slant=(0.1, 0.2, 0.3), slant_air=(0.4, 0.5, 0.6),
+                         half_levels=tuple(derive.levels({**on, 'levels': OPEN_MOON_LEVELS}, MOON, OPEN_MOON)['half_levels']))
+    assert entries({**on, 'levels': OPEN_MOON_LEVELS}, _given(cold_cloud=COLD, ledger=ledger15)) == want
+    # Other top layers, or fewer levels than the factors' layers, refuse them.
+    for half in ((0.0, 0.05, 0.1616, 0.2601), (0.0, 0.0766, 0.1616, 0.26012)):
+        with pytest.raises(SpecError, match='laid on other top layers'):
+            entries(on, _given(cold_cloud=ex.ColdCloud(COLD.water, COLD.radius, half)))
+    assert ex.cold_cloud_entries(COLD, {'half_levels': (0.0766, 0.1616, 0.2601, 1.0)}) == want
+    with pytest.raises(SpecError, match='laid on other top layers'):
+        ex.cold_cloud_entries(COLD, {'half_levels': (0.0766, 1.0)})
+    # The refusals: an earlier series, the ice optics off, a first run, a missing calibration, a value that is no
+    # switch.
+    with pytest.raises(SpecError, match=f"switches.cold_cloud takes {re.escape(ex.PATCH_26)}, which the run's series "
+                                        'lacks'):
+        entries({**on, 'patches': list(ex.series(DESIGN))[:25]})
+    with pytest.raises(SpecError, match='read with switches.ice_optics on'):
+        entries(_with(DESIGN, switches={'cold_cloud': True}))
+    with pytest.raises(SpecError, match="a first run takes the cold cloud's factors off"):
+        entries(on, ex.Calibrations.identity(), FIRST)
+    with pytest.raises(SpecError, match='reads the calibration cold_cloud, which is missing'):
+        entries(on, _given())
+    for value in (1, 'on', None):
+        with pytest.raises(SpecError, match='switches.cold_cloud is true or false'):
+            entries(_with(icy, switches={'cold_cloud': value}))
+    # The calibration checks what it holds.
+    for water, radius, half, message in (
+            ((1.0, 2.0), (1.0,), (0.0, 0.1, 0.2), 'hold a water and a radius factor for each layer'),
+            ((1.0,), (1.0,), (0.0, 0.1, 0.2), 'one half level more than the layers'),
+            ((0.0,), (1.0,), (0.0, 0.1), "water factors lie above 0"),
+            ((1.0,), (100.0,), (0.0, 0.1), "radius factors lie above 0 and below 100"),
+            ((1000.0,), (1.0,), (0.0, 0.1), "water factors lie above 0 and below 1000"),
+            ((1.0,), (1.0,), (0.05, 0.1), 'rise from 0 at the top'),
+            ((1.0, 1.0), (1.0, 1.0), (0.0, 0.2, 0.1), 'rise from 0 at the top')):
+        with pytest.raises(SpecError, match=message):
+            ex.ColdCloud(water, radius, half)
+
+
+def test_the_cold_clouds_factors_come_from_terlunas_product_as_its_runner_writes_them():
+    """A product of Terluna's cold_cloud.py gives its layers' central factors, rounded to six places as Terluna's
+    runner writes them into a run, on the bounds it states; a product of another schema, with a layer missing or
+    with a gap between its layers is refused."""
+    layer = lambda k, top, bottom, water, radius: dict(layer=k, sigma_top=top, sigma_bottom=bottom,
+                                                       factors=dict(water=water, radius=radius))
+    product = dict(schema='terluna.climate.gcm-cold-cloud-factors/1', layers=[
+        layer(2, 0.07659912109375, 0.16160011291503906, 36.61234643165035, 1.6804250446638718),
+        layer(1, 0.0, 0.07659912109375, 6.088986024446121, 1.0006514454406072),
+        layer(3, 0.16160011291503906, 0.2600994110107422, 42.06698458286943, 1.6049347521108477)])
+    cold = ex.ColdCloud.from_product(product, source='a product')
+    assert (cold.water, cold.radius, cold.half_levels) == (COLD.water, COLD.radius, COLD.half_levels)
+    assert cold.source == 'a product'
+    with pytest.raises(SpecError, match='states its schema'):
+        ex.ColdCloud.from_product({**product, 'schema': 'another/1'})
+    with pytest.raises(SpecError, match='holds the top layers from the first'):
+        ex.ColdCloud.from_product({**product, 'layers': product['layers'][:1] + product['layers'][2:]})
+    gap = [dict(row, sigma_top=0.08) if row['layer'] == 2 else row for row in product['layers']]
+    with pytest.raises(SpecError, match='leave gaps between them'):
+        ex.ColdCloud.from_product({**product, 'layers': gap})
 
 
 def test_the_convection_sets_its_entries_where_the_series_holds_patches_18_to_20():

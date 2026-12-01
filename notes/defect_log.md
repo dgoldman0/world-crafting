@@ -84,7 +84,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody; water continuum fitted on Earth | 09-25, 0a33f3c | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration | Uncalibrated run passed 310 K | Calibrated | R |
 | B17 | PlaSim | Lacis–Hansen water absorptivity fitted to Earth's water paths | 09-29, be50d8b | `SWH2OSCALE` (1.292): calibration | Air absorbed 8 points too little; fix cut rain 18% | Calibrated | R |
 | B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open | R |
-| B19 | PlaSim | Liquid-water optics for all cloud | 10-17, 9e30a1f | `NICEOPT` (`--ice-optics`, off) | High cloud's net warming 12.4 → 5.7 W/m² | Opt-in | R |
+| B19 | PlaSim | Liquid-water optics for all cloud | 10-17, 9e30a1f | `NICEOPT` (`--ice-optics`, off); for the cold cloud's water and crystals at the world's gravity, `ZICEWF` and `ZICERF` (1 on every level): the lab's series, patch 26, after Terluna's factors of 20 October 2026 (f9994921); `switches.cold_cloud`, off by default | High cloud's net warming 12.4 → 5.7 W/m² | Opt-in | R |
 | B20 | PlaSim | Saturation over liquid at all temperatures; Earth's spacing of the top levels | 10-17, 9e30a1f | None | High cloud starts at 136–149% of ice saturation | Open | R |
 | B21 | PlaSim, CM1 | Constant gravity and a thin shell in the dynamics | S | None | Not quantified; g is 5.4% lower at 48.6 km; the air over a square metre of ground exceeds p_s/g by about 12% | Open | S, V, P |
 | B22 | CM1 RRTMG | Reference pressures stop at 1053.63 hPa; deeper layers extrapolated | S | None | Lowest ~7 km over the sea extrapolated; measured offline, 0.002–0.003 K a day in the lowest layers | Harmless for this air | S, V; R (6f7d7b0) |
@@ -110,6 +110,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B42 | PlaSim, `NPRC` 2 | The simplified Betts–Miller scheme's reference humidity 0.7 and the depth test's 200 hPa, Frierson's and the IFS's values for Earth's convection | 11-17, the lab's port of the scheme | `RH_BM` (0.7); `DSIGDEEP_BM` (0), which the writer sets to 200/1013.25 of each column's surface pressure | Unmeasured as such; on CM1's sea column the scheme rained only at a reference humidity of 0.6 or less (Terluna) | Open | L |
 | B43 | CM1 r22.0, `ipbl = 2` | The boundary layer's depth by the bulk Richardson number against a critical 0.125 (`sfcphys.F`, `gethpbl2`), a value fitted to Earth's layers | 11-17, the lab's port of the damped gravity wave; Terluna's audit of its wave's boxes | None | Unmeasured; the coupled wind's base (the lab's patches 10 and 11) and the table's cut take this depth, which on Terluna's land box swung from 0.06 to 8.4 km over the lunar day | Open | L, R |
 | B44 | CM1 forcing (`gcm_site`), the weak temperature gradient | Its least stability, Edman and Romps's 0.01 K/km, a guard set in Earth's tropics, where the free troposphere holds about 3 K/km; Daleu et al. take 1 K/km, and both apply the coupling above a fixed height of Earth's boundary layer, 1 km or 850 hPa | 11-18, the lab's port of the weak temperature gradient | `lsw_stab_min` (0, read with `lsw_coupling` = 2; the lab's patch 11), which `gcm_site` writes at 0.01 K/km times the world's gravity over 9.81 m/s², 1.66 × 10⁻⁶ K/m on the Moon; the base the boundary layer's depth (B43) | Unmeasured in a run; on the sea box's first window the floor binds at none of 69 levels, and the GCM's near-neutral air at 0.4–2.35 km, 0.013–0.072 K/km, turns a departure of 0.1 K into 0.14–0.72 m/s where the base falls below it | Open: a setting, scaled by gravity by default | L |
+| B45 | PlaSim | The equinox held at one place in the orbit: `solang` places the Sun from two constants of a run, the mean longitude at the equinox and the perihelion's longitude from it, as suits Earth, whose equinoxes regress once in about 26,000 years | 11-08, Terluna 39ac7f0c | `PRECYEARS` (0), `PRECSTEP0` via `equinox` (`held`): the lab's series, patch 25, turns the equinox once around the orbit in the world's stated period and carries the count's step in each restart | On the Moon, whose spin axis precesses with its orbit's node once in 18.6 years, one pole has the summers at perihelion throughout, where each pole has them for half of every 18.6 years. Five model years with the equinox regressing left the global surface temperature and the rain within the noise, −0.006 K and −0.7%; the poles' seasons are unread | Fixed in the lab's series, opt-in | R; L |
 | C1 | GCM runner | Solar spectrum beyond 2.73 µm held at its last value | 09-25, d73482c | Blackbody tail; band-split guard | 86% of sunlight in the near IR; >320 K | Fixed | R, V |
 | C2 | CM1–GCM check | GCM's missing sunlight booked as reflection | 09-29, be50d8b retracts 36e29c4 | Each model's own arriving sunlight | A false "reflects too much" finding | Fixed | R |
 | C3 | Twilight ledger | Sky model's channels overstate absorbed energy by 58%; ledger's first channels put near-IR sunlight too high | 10-14, 2ac4359 and 55e5020 | 10,697 channels keeping heights | First two 20-year GCM tests used the old terms | Fixed | R |
@@ -849,6 +850,8 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
 - **Verified.** `A_patch_check` (verification record).
 - **Effect.** The Moon settled about 2.5 K warmer, 295.5 → ~298 K. The cloud effect went from −10.7 to −7.8 W/m². The
   full-column bound settled near 292 K (`climate/gcm/README.md:414-452`).
+- **For cold cloud.** `'earth_path'` gives each pressure Earth's in-cloud water. Under the ice optics, patch 26 of the
+  lab's series scales that path to the world's gravity on the levels a calibration holds (B19).
 
 ### B13. PlaSim: Earth's horizon slant factor (R)
 
@@ -953,6 +956,26 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   (`climate/gcm/README.md:856-875`).
 - **Remains.** Below 180 K the radius follows the table's trend, and below 190 K the optics run past the 10 µm that
   Ebert and Curry fitted. The high cloud's range, from its water and crystal size, has not been worked out.
+- **The cold cloud at the world's gravity.** The ice optics take PlaSim's cloud water, Earth's in-cloud path at each
+  pressure (B12), and Kristjánsson and Mitchell's radii, measured in Earth's cirrus. Terluna's slabs of rising air
+  give the Moon's cold cloud 6, 37 and 42 times that path on the model's top three layers, with crystals 1.0, 1.7
+  and 1.6 times as large (`climate/gcm/cold_cloud.py`, f9994921, 2026-10-20), and its design runs take them as
+  factors by level. Patch 26 of the lab's series reads such factors (`ZICEWF`, `ZICERF`, 1 on every level by
+  default; `switches.cold_cloud`, off by default), which reach the radiation alone, and the lab's writer lays a
+  calibration's factors on the layers they were made for (`models/exoplasim/README.md`, "The cold cloud's factors
+  (patch 26)"; registry `exoplasim-cold-cloud-earth`, `exoplasim-cold-cloud-factors`).
+- **Evidence for the port.** On Earth's control with the ice optics on, the patch with its factors at 1 gives the
+  output and the restart of the build before it byte for byte, and on the Open Moon a model year with the factors
+  off gives those of the twin runs' baseline year; the patched longwave statement returns the emissivities of
+  Terluna's product with and without its factors. Sized on one climate
+  (`lab/validation/cold_cloud_factors.json`): from Terluna's year-49 state on the Open Moon, twenty model years with
+  Terluna's factors levelled at 301.26 K over years 16 to 20, where the same run without them stood at 304.88 K and
+  was still warming, with 22% less rain and the second level's cover at 14% of the sky against 30%; the run stands
+  0.36 K above Terluna's years 45 to 49, so the factors carry 91% of the 4 K by which the lab's GCM ran warm under
+  Terluna's calibrations.
+- **Status of the factors.** In the lab's series and off by default until the Earth control's test (`PLAN.md`). The
+  factors are Terluna's, for the Moon's gravity and air, three layers and the mean column of one run near 301 K;
+  another world, level set, top or state takes its own, and the lab has yet to bring the slab model that makes them.
 
 ### B20. PlaSim: saturation over liquid, and Earth's top levels (R; open)
 
@@ -1564,6 +1587,39 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   the lunar day.
 - **Status.** Open. A case states a floor or a lowest base above the weak layer; a box run under the gradient will
   show whether its base enters that layer.
+
+### B45. PlaSim: the equinox held at one place in the orbit (R; L; fixed in the lab's series, opt-in)
+
+- **Limitation.** `solang` places the Sun from two constants of a run, the mean longitude at the vernal equinox,
+  `lambm0`, and the perihelion's longitude from the equinox plus π, `mvelpp` (`radmod.f90`, with `orb_decl` and
+  `gen_orb_decl`). The equinox therefore keeps one place in the orbit, and the tilt's seasons meet the same distance
+  from the star in every year of a run. Earth's equinoxes regress once in about 26,000 years, so a run of decades
+  holds them well. The Moon keeps Cassini's state 2: its spin axis precesses with its orbit's node once in 18.6
+  years and carries the equinox around the orbit in that time, so the Sun's tilt seasons follow the eclipse year,
+  346.6 days, and each pole has the summers nearer the Sun for half of every 18.6 years.
+- **Found** on 2026-11-08 in Terluna (`domain/climate` 39ac7f0c), whose turned design run had its southern summers
+  at perihelion every year; Terluna's first branch from a regressing run then showed the count's part, the equinox
+  set back 189° where the count began again (43b14b38).
+- **Repair.** Patch 25 of the lab's series, `PRECYEARS` and `PRECSTEP0` in `radmod_nl`, off by default
+  (`models/exoplasim/README.md`, "The equinox's regression (patch 25)"; 2026-11-30). With a period other than 0 the
+  two constants gain the angle the equinox has regressed by since a step, a whole turn in `PRECYEARS` orbital years,
+  so the Sun's distance keeps the orbit's year while its declination gains a turn each period. The model writes the
+  count's step into each restart of a run whose equinox regresses and reads it there, and a run from a state
+  without a count states its step. The lab's writer sets the period from the world's
+  `rotation.equinox_regression_days` through `switches.equinox`, and registry entry B45 warns where a world states
+  a regression of under 100,000 days, a proposed threshold, and the run holds its equinox.
+- **Effect.** With the orbit's eccentricity of 0.0167 the sunlight at the top of the air differs by 6.9% between
+  perihelion and aphelion, a difference a held equinox leaves on one pole's summers. On the Open Moon, five model
+  years with the equinox regressing from Terluna's count stood within the noise beside a run that held it: −0.006 K
+  in the global surface temperature over years 2 to 5 against a year-to-year spread of 0.25 K, and −0.7% in the
+  rain against 1% (`lab/validation/equinox_regression.json`). The poles' seasons, which the regression changes, are
+  unread so far, and the five years span a quarter of one regression.
+- **The Moon's period.** The Moon's file states 6,798.38 days, Terluna's value, which its design run took. It is
+  the node's period against the moving equinox; PlaSim's sidereal year would call for the node's period against the
+  stars, 6,793.48 days, with which the tilt's year comes to the eclipse year, 346.620 days, where the stated value
+  gives 346.633 days. The difference, 0.26 days of the seasons' phase across a regression, was accepted on
+  2026-11-30, so that the lab's Sun is the design run's.
+- **Status.** Fixed in the lab's series, opt-in; the registry's threshold is a proposal.
 
 ## (c) Defects in Terluna's own work
 

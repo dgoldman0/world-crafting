@@ -23,3 +23,4 @@
 23-damping-times-by-sidereal-day.patch
 24-nonlocal-boundary-layer.patch
 25-equinox-regression.patch
+26-cold-cloud-factors.patch

@@ -6,14 +6,15 @@
 schema = "worldlab.defaults.exoplasim/0"
 id = "exoplasim/defaults"
 upstream = "exoplasim-3.4.2"                   # models/pins.sha256
-patches = "models/exoplasim/patches/series"    # all twenty-five applied: Terluna's ten, the lab's patch 11,
+patches = "models/exoplasim/patches/series"    # all twenty-six applied: Terluna's ten, the lab's patch 11,
                                                # patches 12 to 20, written here from Terluna's gust, similarity, rain
                                                # from its drops, two corrections of the twilight, its wind at 10 m and
                                                # its simplified Betts-Miller convection, the lab's forcing of a
                                                # column, patch 21, dynamics on the physics' step, patch 22, damping
                                                # times at their stated lengths, patch 23, Terluna's nonlocal boundary
-                                               # layer, patch 24, and its regressing equinox, patch 25; each switch
-                                               # below, at its default when omitted
+                                               # layer, patch 24, its regressing equinox, patch 25, and its cold
+                                               # cloud's factors, patch 26; each switch below, at its default when
+                                               # omitted
 
 resolution = "T21"
 levels = 10                                    # the released model's own ten sigma levels, which PlaSim computes from
@@ -88,6 +89,17 @@ twilight_counted_once = true                   # 16: NTWLZERO. true starts each 
 gas_bands = true                               # 08: NGASBANDS, ZGASQ, ZGASW, ZMAIRLUNAR
 longwave_correction = false                    # 09: NLWCORR
 ice_optics = false                             # 10: NICEOPT, TICEOPT
+cold_cloud = false                             # 26: ZICEWF, ZICERF. false leaves what the ice optics take for cloud
+                                               # colder than TICEOPT as it is: PlaSim's cloud water, Earth's in-cloud
+                                               # path at each pressure, and Kristjansson and Mitchell's radii, measured
+                                               # in Earth's cirrus. true scales that water path and that radius on the
+                                               # model's top layers by the factors of the calibration cold_cloud, the
+                                               # world's cloud over Earth's on those layers; it is read with ice_optics
+                                               # on, refused in a first run, on a series before patch 26 and on a run
+                                               # whose top half levels are other than the factors'. Off stays the
+                                               # default under the opt-in rule for each port (PLAN.md); the registry's
+                                               # exoplasim-cold-cloud-earth warns where a run off Earth's gravity
+                                               # takes the ice optics without the factors
 ice_weights = "from-spectrum"                  # 11: ZICEW, the near-infrared weights from the spectrum at the top of the
                                                # air; a build without patch 11 keeps patch 10's, from the unfiltered Sun
 top_infrared = "from-scenario"                 # 06: IRTOPDAY, IRTOPNIGHT
@@ -171,12 +183,12 @@ equinox = "held"                               # 25: PRECYEARS, PRECSTEP0. "held
                                                # as a precessing spin axis carries it: the Moon's with its orbit's node,
                                                # once in 6,798.38 days, so that its tilt's seasons follow the eclipse
                                                # year, near 346.6 days, and each pole has the summers nearer the Sun
-                                               # for half of every 18.6 years (notes/exoplasim.md), by the settings of
+                                               # for half of every 18.6 years (defect log B45), by the settings of
                                                # [equinox_regression]. PlaSim's stays the default under the opt-in rule
-                                               # for each port (PLAN.md); the registry's exoplasim-equinox-held warns
-                                               # where a world states a regression of under 100,000 days and the run
-                                               # holds its equinox, and the switch is refused on a series before
-                                               # patch 25 and for a world that states no period
+                                               # for each port (PLAN.md); the registry's B45 warns where a world states
+                                               # a regression of under 100,000 days and the run holds its equinox, and
+                                               # the switch is refused on a series before patch 25 and for a world that
+                                               # states no period
 convection = "kuo"                             # 18-20: NPRC. "kuo" keeps PlaSim's own deep convection, Kuo's scheme
                                                # (NPRC 1); "betts_miller" takes Frierson's (2007) simplified
                                                # Betts-Miller scheme in its place (NPRC 2), by the settings of
@@ -243,6 +255,14 @@ ledger = "ledger:curved-air"                   # Open Moon: climate/results/gcm/
 gas_bands = "calibration:plasim-gas-bands"     # Open Moon: climate/results/gcm/shortwave_gases.json
 longwave = "calibration:plasim-longwave"       # read with longwave_correction on. Open Moon:
                                                # climate/results/gcm/longwave_A28_corrected_970_heating.json
+cold_cloud = "calibration:plasim-cold-cloud"   # read with cold_cloud on: for each of the model's top layers a factor
+                                               # on the cold cloud's water path and one on its crystals' radius, with
+                                               # the half levels that bound those layers. Open Moon, Terluna's for the
+                                               # top three layers of its ten and of its fifteen levels, sigma 0 to
+                                               # 0.0766, 0.1616 and 0.2601: 6.088986, 36.612346 and 42.066985 on the
+                                               # water and 1.000651, 1.680425 and 1.604935 on the radius
+                                               # (climate/results/gcm/cold_cloud_A28R_301k_s0897.json, from slabs of
+                                               # rising air on the Moon and on Earth by climate/gcm/cold_cloud.py)
 rain_law = "rain-law:scenario-air"             # read with rain_evaporation = "drop_sizes": the fall law's table, the
                                                # rate of rain's self-collection and the breakup's density exponent,
                                                # computed from the scenario's air at 2 m (python/climate/gcm/

@@ -19,11 +19,11 @@ solar_day_days = 29.53059            # moon.synodic_month_days, stated with its 
 equinox_regression_days = 6798.38    # the regression period of the lunar orbit's node, 18.61 years, with which the
                                      # Moon's spin axis precesses in Cassini's state 2: Terluna's
                                      # geology/interior_sources.json, nodal_period, a standard value, which its
-                                     # design run took. The tilt's seasons then follow a year of 346.633 d, where
-                                     # the eclipse year is 346.620 d: the value is the node's period against the
-                                     # moving equinox, and against the stars, the frame of the sidereal year above,
-                                     # the node turns in 6,793.48 d (notes/exoplasim.md, "The equinox's
-                                     # regression", with the choice between the two)
+                                     # design run took. It is the node's period against the moving equinox.
+                                     # PlaSim's sidereal year would call for the node's period against the stars,
+                                     # 6,793.48 d, with which the tilt's year is the eclipse year, 346.620 d, where
+                                     # this value gives 346.633 d. The difference, 0.26 d of the seasons' phase
+                                     # across a regression, was accepted on 2026-11-30 (defect log B45)
 
 [orbit]                              # a moon follows its host planet's orbit about the star
 from_host = "earth"                  # lab/worlds/earth/world.toml: 1 AU, 365.25636 d, eccentricity 0.0167, perihelion

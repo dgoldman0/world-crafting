@@ -255,7 +255,7 @@ def test_the_held_equinox_warns_where_a_world_states_a_short_regression_and_the_
     its orbit's node in 6,798.38 days. A run that lets the equinox regress falls silent, and so does every world that
     states no period, Earth and Mars among them. The entry stands repaired by patch 25, names the switch in its test
     and stops no run."""
-    name = 'exoplasim-equinox-held'
+    name = 'B45'
     entry = {e['id']: e for e in ENTRIES}[name]
     assert (entry['state'], entry['action'], entry['form']) == ('repaired', 'warn', 'geometry')
     assert entry['when'] == [{'field': 'rotation.equinox_regression_days', 'lt': 100000.0},
@@ -277,3 +277,53 @@ def test_the_held_equinox_warns_where_a_world_states_a_short_regression_and_the_
     assert name in checks['checked'] and name not in {s['id'] for s in checks['stops']}
     # A CM1 case leaves the entry to ExoPlaSim's runs.
     assert name not in registry.evaluate(ENTRIES, 'cm1', _context())['checked']
+
+
+def test_the_cold_clouds_earth_values_warn_off_earths_gravity_where_the_ice_optics_run_without_the_factors():
+    """The entry of the cold cloud's Earth water and crystals warns where a run takes the ice optics at a gravity
+    more than 10% from Earth's, a proposed threshold, and leaves the cold cloud's factors off, the default: the Open
+    Moon and Mars. A run that takes the factors falls silent, and so does Earth's control and every run that leaves
+    the ice optics off. The entry stands calibrated by patch 26 and stops no run."""
+    name = 'exoplasim-cold-cloud-earth'
+    entry = {e['id']: e for e in ENTRIES}[name]
+    assert (entry['state'], entry['action'], entry['form']) == ('calibrated', 'warn', 'fit beyond its range')
+    assert entry['when'] == [{'q': 'gravity_m_s2', 'outside': [8.83, 10.79]},
+                             {'config': 'exoplasim.switches.ice_optics', 'eq': True},
+                             {'config': 'exoplasim.switches.cold_cloud', 'ne': True}]
+    lines = (LAB / 'registry' / 'earth_assumptions.toml').read_text().splitlines()
+    at = lines.index(f'id = "{name}"')
+    assert '# proposed' in next(x for x in lines[at:] if 'gravity_m_s2' in x and 'outside' in x)
+    assert entry['repair']['patch'] == '26-cold-cloud-factors' and entry['repair']['namelist'] == ['ZICEWF', 'ZICERF']
+    assert entry['repair']['setting'] == 'exoplasim.switches.cold_cloud'
+    assert LIB.defaults('exoplasim/defaults')['switches']['cold_cloud'] is False
+    warned = lambda *case, **switches: name in {w['id'] for w in registry.evaluate(
+        ENTRIES, 'exoplasim', _plasim_context(*case, **switches))['warnings']}
+    assert warned('moon', 'moon/open-moon', ice_optics=True)
+    assert warned('mars', 'mars/breathable-1bar', ice_optics=True)
+    assert not warned('moon', 'moon/open-moon', ice_optics=True, cold_cloud=True)
+    assert not warned('earth', 'earth/control', ice_optics=True)
+    assert not warned('moon', 'moon/open-moon') and not warned('earth', 'earth/control')
+    checks = registry.evaluate(ENTRIES, 'exoplasim', _plasim_context('moon', 'moon/open-moon', ice_optics=True))
+    assert name in checks['checked'] and name not in {s['id'] for s in checks['stops']}
+    assert name not in registry.evaluate(ENTRIES, 'cm1', _context())['checked']
+
+
+def test_the_cold_clouds_factors_ask_for_a_refit_outside_the_envelope_they_were_made_in():
+    """The entry of the factors themselves asks for a refit where a run takes them outside their calibration's
+    envelope. The lab holds no envelope for that calibration yet, so a run that switches the factors on meets the
+    entry unevaluated, which stops it as an entry that holds would, and an override with its justification lets it
+    past; a run that leaves the factors off, the default, fails the entry's first test and passes."""
+    name = 'exoplasim-cold-cloud-factors'
+    entry = {e['id']: e for e in ENTRIES}[name]
+    assert (entry['state'], entry['action'], entry['form']) == ('calibrated', 'require-refit', 'fit beyond its range')
+    assert entry['when'] == [{'config': 'exoplasim.switches.cold_cloud', 'eq': True},
+                             {'calibration': 'calibration:plasim-cold-cloud', 'outside_envelope': True}]
+    assert LIB.defaults('exoplasim/defaults')['calibration']['cold_cloud'] == 'calibration:plasim-cold-cloud'
+    on = _plasim_context('moon', 'moon/open-moon', ice_optics=True, cold_cloud=True)
+    stops = registry.evaluate(ENTRIES, 'exoplasim', on)['stops']
+    assert (name, 'calibration calibration:plasim-cold-cloud') in [(s['id'], s.get('lacks')) for s in stops]
+    past = registry.evaluate(ENTRIES, 'exoplasim', on, {name: "Terluna's factors on the layers and the world they "
+                                                                'were made for'})
+    assert name not in {s['id'] for s in past['stops']}
+    off = registry.evaluate(ENTRIES, 'exoplasim', _plasim_context('moon', 'moon/open-moon', ice_optics=True))
+    assert name not in {s['id'] for s in off['stops']} and name not in {w['id'] for w in off['warnings']}

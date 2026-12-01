@@ -1,4 +1,4 @@
-# The registry of Earth assumptions: a seed of twenty-nine entries in draft schema 0 (lab/design/architecture.md,
+# The registry of Earth assumptions: a seed of thirty-one entries in draft schema 0 (lab/design/architecture.md,
 # "The registry of Earth assumptions and the reach report"). Ids are the defect log's (notes/defect_log.md) where
 # it has one; the rest are named by model. Conditions are all-of lists of tests on derived quantities (q),
 # specification fields (field), the run's settings (config: its model's defaults with the study's changes) or a
@@ -98,7 +98,7 @@ note = "the threshold is a proposal: the scheme's forms are similarity laws in w
 evidence = ["notes/defect_log.md B32", "models/exoplasim/README.md, The nonlocal boundary layer (patch 24)", "python/climate/tests/test_pbl_scheme.py", "lab/validation/column_nonlocal.json"]
 
 [[entry]]
-id = "exoplasim-equinox-held"
+id = "B45"
 model = "exoplasim"
 where = "plasim/src/radmod.f90, solang: orb_decl and gen_orb_decl place the Sun from the mean longitude at the equinox, lambm0, and the perihelion's longitude from the equinox, mvelpp, two constants of a run"
 form = "geometry"
@@ -109,8 +109,39 @@ effect = "the tilt's seasons meet the same distance from the star in every year 
 state = "repaired"
 repair = { patch = "25-equinox-regression", namelist = ["PRECYEARS", "PRECSTEP0"], default = 0.0, scaling = "the world's rotation.equinox_regression_days over the orbit's sidereal year, positive for a regression", setting = "exoplasim.switches.equinox" }
 action = "warn"
-note = "patch 25 of the lab's series, after Terluna's patch of 8 November 2026, adds to both constants the angle the equinox has regressed by since a step, a whole turn in PRECYEARS orbital years, so that the Sun's distance keeps the orbit's year while its declination gains a turn each period; the count's step enters each restart of a run whose equinox regresses, and a restarted run reads it there. The Moon's stated period, 6,798.38 days, is the node's against the moving equinox, under which the sidereal year gives a tilt's year of 346.633 days where the eclipse year is 346.620 days; against the stars the node turns in 6,793.48 days. A world that states no period is left silent, its equinox held as PlaSim holds it. The synthetic ozone's season follows the regressing equinox; fields prescribed by calendar month keep the orbit's year."
-evidence = ["models/exoplasim/README.md, The equinox's regression (patch 25)", "notes/exoplasim.md, The equinox's regression", "python/climate/tests/test_equinox_regression.py", "lab/tests/test_equinox_regression.py", "lab/validation/equinox_regression.json"]
+note = "patch 25 of the lab's series, after Terluna's patch of 8 November 2026, adds to both constants the angle the equinox has regressed by since a step, a whole turn in PRECYEARS orbital years, so that the Sun's distance keeps the orbit's year while its declination gains a turn each period; the count's step enters each restart of a run whose equinox regresses, and a restarted run reads it there. The Moon's stated period, 6,798.38 days, is Terluna's and is the node's against the moving equinox, under which the sidereal year gives a tilt's year of 346.633 days where the eclipse year is 346.620 days; PlaSim's sidereal year would call for the node's period against the stars, 6,793.48 days, and the difference of 0.26 days of the seasons' phase across a regression was accepted on 2026-11-30. A world that states no period is left silent, its equinox held as PlaSim holds it. The synthetic ozone's season follows the regressing equinox; fields prescribed by calendar month keep the orbit's year."
+evidence = ["notes/defect_log.md B45", "models/exoplasim/README.md, The equinox's regression (patch 25)", "notes/exoplasim.md, The equinox's regression", "python/climate/tests/test_equinox_regression.py", "lab/tests/test_equinox_regression.py", "lab/validation/equinox_regression.json"]
+
+[[entry]]
+id = "exoplasim-cold-cloud-earth"
+model = "exoplasim"
+where = "patches 10 and 11, ice_cloud_sw and ice_cloud_lw: for cloud colder than TICEOPT the ice optics take the water path of PlaSim's cloud water, Earth's in-cloud path at each pressure under cloud_water earth_path, and the radius of ice_radius, Kristjansson and Mitchell's table for Earth's cirrus"
+form = "fit beyond its range"
+assumes = "Earth's gravity in the cold cloud's water and in its crystals' size: at equal ascent in pressure a layer of air holds its ice path and grows its crystals as it does on Earth"
+when = [{ q = "gravity_m_s2", outside = [8.83, 10.79] },   # proposed: 10% either side of Earth's 9.81 m/s2
+        { config = "exoplasim.switches.ice_optics", eq = true },
+        { config = "exoplasim.switches.cold_cloud", ne = true }]
+effect = "the cold cloud's sunlight and infrared are those of Earth's ice path and crystals: Terluna's slabs of rising air give the Moon's top three layers 6, 37 and 42 times Earth's in-cloud ice path with crystals 1.0, 1.7 and 1.6 times as large, and its run with those factors settled 2.8 K cooler with 19% less rain; in the lab, from Terluna's year-49 state, twenty model years with them levelled 3.6 K below the same run without them, with 22% less rain; halving or doubling the top three layers' water or crystal size moves the top of the air by 8-11 W/m2 to first order"
+state = "calibrated"
+repair = { patch = "26-cold-cloud-factors", namelist = ["ZICEWF", "ZICERF"], default = 1.0, scaling = "the calibration cold_cloud's factors on the layers they were made for", setting = "exoplasim.switches.cold_cloud" }
+action = "warn"
+note = "patch 26 of the lab's series, after Terluna's edit of 20 October 2026, scales the water path and the radius that the two routines take, level by level, and leaves PlaSim's cloud water, its cover and its rain as they are: the factors touch how the radiation sees the cloud. A world near Earth's gravity is left silent, and so is a run that takes the factors or leaves the ice optics off, where PlaSim gives every cloud liquid water's optics (defect log B19)"
+evidence = ["notes/defect_log.md B12", "notes/defect_log.md B19", "notes/exoplasim.md, The cold cloud's factors", "models/exoplasim/README.md, The cold cloud's factors (patch 26)", "lab/validation/cold_cloud_factors.json"]
+
+[[entry]]
+id = "exoplasim-cold-cloud-factors"
+model = "exoplasim"
+where = "patch 26, ZICEWF and ZICERF: the factors on the cold cloud's water path and on its crystals' radius, by level"
+form = "fit beyond its range"
+assumes = "the world, the top layers and the state the factors were made for: a slab model of cirrus run at one gravity and one air, through layers whose pressures and bottom temperatures come from one run's mean column, set against Earth's slab at the same ascent in pressure"
+when = [{ config = "exoplasim.switches.cold_cloud", eq = true },
+        { calibration = "calibration:plasim-cold-cloud", outside_envelope = true }]
+effect = "factors made for another gravity, another air, other top layers or a climate whose cold layers stand at other temperatures scale the cloud by what another world's slabs gave: Terluna's range over slab depths of 2-8 kPa, ascents within a factor of three, the deposition coefficient and the haze's number is 6.1-6.5, 13-53 and 36-55 on the water and 1.0, 1.0-3.1 and 1.4-1.8 on the radius for the Open Moon's top three layers at a surface of 117.5 kPa and bottom temperatures of 180, 208 and 234 K"
+state = "calibrated"
+repair = { patch = "26-cold-cloud-factors", namelist = ["ZICEWF", "ZICERF"], setting = "exoplasim.switches.cold_cloud" }
+action = "require-refit"
+note = "the envelope of this calibration holds the world's gravity and air, the top layers' bounds and the run's mean column there; the adapter refuses factors whose layers' bounds are other than the run's top half levels, within 1e-5 in sigma, and the levels below those layers keep PlaSim's 1. The slab model's own choices, homogeneous freezing on a haze of fixed number, growth limited by a deposition coefficient of 0.5, fall-out, and no aggregation, heterogeneous nuclei, waves or ice from above, are Terluna's (its atmosphere/snow/cirrus.py), and stage 5 fits the lab's own. Terluna's factors were made on its ten levels' top three layers, which its fifteen levels keep"
+evidence = ["notes/exoplasim.md, The cold cloud's factors", "models/exoplasim/README.md, The cold cloud's factors (patch 26)", "lab/tests/test_cold_cloud_factors.py", "lab/validation/cold_cloud_factors.json"]
 
 [[entry]]
 id = "B1"

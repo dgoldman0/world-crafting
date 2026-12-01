@@ -137,7 +137,7 @@ TOP_FRICTION_PRESET = 'plasim'
 BOUNDARY_LAYER = {'plasim': 0, 'nonlocal': 1}
 PATCH_24 = '24-nonlocal-boundary-layer.patch'
 NONLOCAL_LAYER = {'countergradient': 'NPBLCG', 'entrainment': 'NPBLENT'}
-# The equinox (patch 25, PRECYEARS and PRECSTEP0; registry, exoplasim-equinox-held): held at one place in the orbit,
+# The equinox (patch 25, PRECYEARS and PRECSTEP0; defect log B45): held at one place in the orbit,
 # PlaSim's own; or regressing once around the orbit in the period the world states
 # (rotation.equinox_regression_days), as a spin axis does that precesses, the Moon's with its orbit's node.
 # [equinox_regression] states where the regression is counted from: "state", the run's first step for a run from
@@ -146,6 +146,15 @@ NONLOCAL_LAYER = {'countergradient': 'NPBLCG', 'entrainment': 'NPBLENT'}
 EQUINOX = ('held', 'regressing')
 PATCH_25 = '25-equinox-regression.patch'
 COUNT_FROM_STATE = 'state'
+# The cold cloud's factors (patch 26, ZICEWF and ZICERF; registry, exoplasim-cold-cloud-earth and
+# exoplasim-cold-cloud-factors): factors by level on the water path and on the crystals' radius that the ice optics of
+# patches 10 and 11 take for cloud colder than TICEOPT. PlaSim's cloud water holds Earth's in-cloud path at each
+# pressure and the ice optics Earth's cirrus crystals; the factors carry both to the world's gravity on the layers
+# they were made for, and a calibration (`ColdCloud`) states them with the half levels that bound those layers.
+PATCH_26 = '26-cold-cloud-factors.patch'
+COLD_CLOUD_WATER_BELOW, COLD_CLOUD_RADIUS_BELOW = 1e3, 1e2      # the bounds Terluna's runner holds the factors to
+COLD_CLOUD_SAME_LEVEL = 1e-5         # and the distance within which it counts a layer's bound as the run's: its
+                                     # products state their bounds as a run's output holds them, in single precision
 # PlaSim presets parts of rainmod for pairs of truncation and level count (rainmod.f90, rainini): at T42 its ten levels
 # evaporate falling rain with a gamma of 0.007, where every other count keeps 0.01, and at T21 five levels switch its
 # shallow convection off. A generated set that would run on another such preset than the released ten at its
@@ -198,7 +207,8 @@ ADDITIONS = {
                         'NDAMPTIME'),
     'radmod_namelist': ('TH2OC', 'RAYSCALE', 'NSUNCLOCK', 'SWH2OSCALE', 'IRTOPDAY', 'IRTOPNIGHT', 'NTWILIGHT',
                         'NTWILW', 'ZMLUNAR', 'NGASBANDS', 'ZGASQ', 'ZGASW', 'ZMAIRLUNAR', 'NLWCORR', 'NICEOPT',
-                        'TICEOPT', 'ZICEW', 'NTWLCLEAR', 'NTWLZERO', 'PRECYEARS', 'PRECSTEP0'),
+                        'TICEOPT', 'ZICEW', 'NTWLCLEAR', 'NTWLZERO', 'PRECYEARS', 'PRECSTEP0', 'ZICEWF',
+                        'ZICERF'),
     'rainmod_namelist': ('CWGREF', 'CWSCALE', 'CONVDAY', 'RCRIT', 'NEVAPPREC', 'NRDROP_JOIN', 'RDROP_WARM',
                          'RDROP_MELT', 'RDROP_KSC', 'RDROP_RHOEXP', 'RDROP_STEP', 'NPRC', 'TAU_BM', 'RH_BM', 'EPS_BM',
                          'CIN_BM', 'DSIGDEEP_BM', 'NSUB_BM', 'NSHCAP_BM'),
@@ -274,10 +284,58 @@ class RainDrops:
 
 
 @dataclass(frozen=True)
+class ColdCloud:
+    """The cold cloud's factors for PlaSim (patch 26): for each of the model's top layers, top first, the factor on
+    the in-cloud ice water path and the factor on the crystals' effective radius, the world's over Earth's, which
+    scale what the ice optics take for cloud colder than TICEOPT. `half_levels` holds the sigma bounds of those
+    layers, the top's 0 first, one more than the layers: a run reads the factors where its own top half levels are
+    these, and its levels below keep 1. `source` names the product they come from."""
+    water: tuple
+    radius: tuple
+    half_levels: tuple
+    source: str | None = None
+
+    @classmethod
+    def from_product(cls, product: dict, source: str | None = None) -> 'ColdCloud':
+        """From a product of Terluna's climate/gcm/cold_cloud.py: its layers' central factors, rounded to six places
+        as Terluna's runner writes them into a run, on the bounds the product states for each layer."""
+        if product.get('schema') != 'terluna.climate.gcm-cold-cloud-factors/1':
+            raise SpecError(f"a product of Terluna's cold_cloud.py states its schema, where this one states "
+                            f"{product.get('schema')!r}")
+        layers = sorted(product['layers'], key=lambda row: row['layer'])
+        if [row['layer'] for row in layers] != list(range(1, len(layers) + 1)):
+            raise SpecError("the cold cloud's product holds the top layers from the first")
+        bounds = [float(layers[0]['sigma_top'])] + [float(row['sigma_bottom']) for row in layers]
+        if any(float(row['sigma_top']) != bounds[k] for k, row in enumerate(layers)):
+            raise SpecError("the cold cloud's product holds layers that leave gaps between them")
+        return cls(water=tuple(round(float(row['factors']['water']), 6) for row in layers),
+                   radius=tuple(round(float(row['factors']['radius']), 6) for row in layers),
+                   half_levels=tuple(bounds), source=source)
+
+    def __post_init__(self):
+        count = len(self.water)
+        if count < 1 or len(self.radius) != count or len(self.half_levels) != count + 1:
+            raise SpecError("the cold cloud's factors hold a water and a radius factor for each layer and one half "
+                            f'level more than the layers, where they hold {len(self.water)}, {len(self.radius)} and '
+                            f'{len(self.half_levels)}')
+        for name, values, below in (('water', self.water, COLD_CLOUD_WATER_BELOW),
+                                    ('radius', self.radius, COLD_CLOUD_RADIUS_BELOW)):
+            for value in values:
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0.0 < value < below:
+                    raise SpecError(f"the cold cloud's {name} factors lie above 0 and below {below:g}, where one is "
+                                    f'{value!r}')
+        levels = tuple(float(x) for x in self.half_levels)
+        if levels[0] != 0.0 or any(b <= a for a, b in zip(levels, levels[1:])) or levels[-1] > 1.0:
+            raise SpecError("the cold cloud's half levels rise from 0 at the top to 1 at the most, where they are "
+                            f'{levels}')
+
+
+@dataclass(frozen=True)
 class Calibrations:
     """The fitted values a run reads (architecture.md, "Calibrations, envelopes and loops"). `sunlight_scale` is the
     target stage's, for a scenario whose scale follows its reference temperature; `gas_bands` holds patch 08's five
-    coefficients for each of `GAS_BANDS`; `rain_drops` holds what patch 14 reads."""
+    coefficients for each of `GAS_BANDS`; `rain_drops` holds what patch 14 reads, and `cold_cloud` what patch 26
+    reads."""
     sunlight_scale: float | None = None
     rayleigh_scale: float | None = None        # RAYSCALE, patch 01
     water_absorption_scale: float | None = None   # SWH2OSCALE, patch 05
@@ -286,6 +344,7 @@ class Calibrations:
     gas_bands: tuple | None = None
     longwave: Longwave | None = None
     rain_drops: RainDrops | None = None
+    cold_cloud: ColdCloud | None = None
     first_run: bool = False
 
     @classmethod
@@ -551,6 +610,19 @@ def resolve(run: dict, calibrations: Calibrations, world: dict | None = None) ->
                         f'{switches.get("boundary_layer")!r}')
     if switches['boundary_layer'] == 'nonlocal' and PATCH_24 not in series(run):
         raise SpecError(f"switches.boundary_layer 'nonlocal' takes {PATCH_24}, which the run's series lacks")
+    cold = switches.get('cold_cloud')
+    if not isinstance(cold, bool):
+        raise SpecError(f'switches.cold_cloud is true or false, where the run states {cold!r}')
+    if cold:
+        if PATCH_26 not in series(run):
+            raise SpecError(f"switches.cold_cloud takes {PATCH_26}, which the run's series lacks")
+        if _switch(switches.get('ice_optics'), 'switches.ice_optics') != 1:
+            raise SpecError("switches.cold_cloud scales what the ice optics take, so it is read with "
+                            'switches.ice_optics on, where the run leaves the ice optics off')
+        if calibrations.first_run:
+            raise SpecError("a first run takes the cold cloud's factors off, where the run switches them on")
+        if calibrations.cold_cloud is None:
+            raise SpecError("the run reads the calibration cold_cloud, which is missing")
     if switches.get('equinox') not in EQUINOX:
         raise SpecError(f'switches.equinox is one of {EQUINOX}, where the run states {switches.get("equinox")!r}')
     if switches['equinox'] == 'regressing':
@@ -586,6 +658,21 @@ def equinox_regression(run: dict, world: dict) -> dict:
     year = derive.year_days(world)
     return dict(regression_days=float(days), year_days=year, period_years=float(days) / year,
                 tilt_year_days=derive.tilt_year_days(float(days), year), count_from_step=step)
+
+
+def cold_cloud_entries(cold: ColdCloud, level_set: dict) -> dict:
+    """radmod_namelist's entries for the cold cloud's factors on a run's level set: ZICEWF and ZICERF on each of the
+    top layers the calibration holds. The factors belong to the layers they were made for, so the run's top half
+    levels are the calibration's, each within `COLD_CLOUD_SAME_LEVEL`; a run on other top levels refuses them."""
+    stated, own = tuple(float(x) for x in cold.half_levels[1:]), tuple(level_set['half_levels'])
+    if len(own) < len(stated) or any(not abs(a - b) <= COLD_CLOUD_SAME_LEVEL for a, b in zip(stated, own)):
+        raise SpecError("the cold cloud's factors are laid on other top layers than the run's: below the top their "
+                        f"half levels are {stated}, where the run's first are {own[:len(stated)]}")
+    out = {}
+    for level, (water, radius) in enumerate(zip(cold.water, cold.radius), 1):
+        out[f'ZICEWF({level})'] = float(water)
+        out[f'ZICERF({level})'] = float(radius)
+    return out
 
 
 def nonlocal_layer(run: dict) -> dict:
@@ -740,6 +827,10 @@ def namelists(world: dict, scenario: dict, run: dict, *, top: TopOfAir,
             radmod['PRECYEARS'] = regression['period_years']
             if regression['count_from_step'] is not None:
                 radmod['PRECSTEP0'] = float(regression['count_from_step'])
+    # The cold cloud's factors, where the run takes them: each on the level its layer is, the levels below at
+    # PlaSim's 1, which the namelist leaves unstated.
+    if switches['cold_cloud']:
+        radmod.update(cold_cloud_entries(calibrations.cold_cloud, level_set))
     if locked(world):                                 # configure's synchronous mode (exoplasim/__init__.py:2628-2630)
         if rotation['obliquity_deg'] != 0.0 or orbit['eccentricity'] != 0.0:
             raise SpecError(f'{world["id"]}: ExoPlaSim\'s synchronous mode holds the star at the latitude of the '
@@ -1169,7 +1260,8 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
     Returns the run's record: each file's sha256, the switches as resolved, the sunlight at the top with its scale
     and basis, the level set with its half levels (`derive.levels`), the surface's kind and land shares, and with the
     simplified Betts-Miller scheme its settings (`betts_miller`), with the nonlocal boundary layer its two parts
-    (`nonlocal_layer`), and with a regressing equinox its period and count (`equinox_regression`)."""
+    (`nonlocal_layer`), with a regressing equinox its period and count (`equinox_regression`), and with the cold
+    cloud's factors the factors and the layers they are laid on."""
     folder = Path(folder)
     if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
         raise SpecError(f'{folder}: a run is written into a new or empty folder')
@@ -1214,6 +1306,10 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
         record['nonlocal_boundary_layer'] = nonlocal_layer(run)
     if record['switches']['equinox'] == 'regressing':
         record['equinox_regression'] = equinox_regression(run, world)
+    if record['switches']['cold_cloud']:
+        cold = calibrations.cold_cloud
+        record['cold_cloud'] = dict(water=list(cold.water), radius=list(cold.radius),
+                                    half_levels=list(cold.half_levels), source=cold.source)
     data = {}
     if geometry == 'model-default':
         data = model_surfaces(run['resolution'], albedo_map=scenario['land']['albedo'] == 'model-default',
