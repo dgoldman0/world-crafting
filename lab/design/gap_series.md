@@ -513,6 +513,78 @@ twin runs of the same day found that the lab's GCM, its climate and the timing o
 the friction on its top levels (defect A15), so the forcing itself carries that open setting, and nothing here is
 a statement about the Moon's real climate [int].
 
+## 6. The closure read on Earth, 1 December 2026
+
+The first table's test of the GCM's closure ran on the compute machine in a first form. The twin runs' Earth control
+(T21, ten levels, 4 processes, first-run calibrations, ten model years from a cold start, daily means) ran once more
+with `switches.convection = "betts_miller"` at the lab's defaults: 2 h, a reference humidity of 0.7, an undiluted
+parcel, the default depth share and the shallow cap. The pair shares its executable and, `rainmod_namelist` apart,
+every input file's bytes, and the new run took 17.4 minutes of wall time [code; calc]. Both Earth runs and the twin
+runs' lunar `base` were read over years 6 to 10 by the dilution report's form of Palmer and Singh's diagnostic, under
+rules fixed before any output was read (`lab/validation/earth_convection.json`; research drive,
+`agents/earth_convection/`). A column is a sea point within 20° of the equator whose interval mean, one day on Earth
+and 2.98 days on the Moon, rains at least 5 mm/day, and the study's array code returns the report's own Python within
+10⁻¹¹ on 200 columns of each run [calc]. ERA5's values are the ones the report read from Palmer and Singh (2025): at
+850 to 500 hPa, 0.154 per km by their fit across columns and 0.15 to 0.4 per km around their histogram, 1.27 and 1.23
+to 3.29 per e-folding of pressure [lit: read in the dilution report; no reanalysis data were handled].
+
+| Years 6 to 10 | Columns (share of sea-point intervals) | Rain within 20°, mm/day (convective share) | 850–500 hPa, per km: median (quartiles); mean column | σ 0.85–0.5, per e-folding: median (quartiles); mean column |
+|---|---|---|---|---|
+| Earth, simplified Betts–Miller | 160,673 (0.23) | 6.17 (0.92) | −0.051 (−0.088, −0.014); −0.051 | −0.31 (−0.63, −0.04); −0.33 |
+| Earth, Kuo | 226,425 (0.32) | 5.49 (0.95) | −0.007 (−0.034, 0.027); −0.005 | −0.02 (−0.24, 0.29); −0.00 |
+| Open Moon, the twin runs' `base` | 21,090 (0.15) | 4.48 (0.86) | | −0.60 (−1.17, 0.16); −0.47 |
+| Open Moon, Terluna's design years [read: the dilution report] | | | | −0.24 to 0.08 |
+| ERA5 [lit] | | | 0.154; 0.15 to 0.4 | 1.27; 1.23 to 3.29 |
+
+**By the rule the closure is implicated, and Kuo's scheme with it.** At 850 to 500 hPa the Betts–Miller run's median
+and its mean column both read −0.051 per km, below the rules' mark of 0.075 per km, half of ERA5's lower end, and at σ
+0.85 to 0.5 its −0.31 per e-folding lies between the −0.60 of the lab's `base` and the report's lunar −0.24 to 0.08
+[calc; read]. The Kuo control reads −0.007 per km, and since the two medians differ by 0.044 per km, less than the
+wider interquartile range of 0.074, the rules assign the reading to PlaSim's raining tropics at this resolution under
+either scheme [calc]. Across columns the principal axis, the form of ERA5's fit, is −0.26 per km under Betts–Miller
+and −0.03 under Kuo against ERA5's +0.154 [calc]. The near-zero rate of the lunar runs is therefore one the model
+shows on Earth as well, where ERA5 gives the rate, and the error lies inside similarity [int].
+
+| Mean column of the columns read; level, hPa | 830 | 705 | 571 | 440 | 319 | 212 |
+|---|---|---|---|---|---|---|
+| Betts–Miller: air less the undiluted parcel, K | −0.3 | +0.3 | +1.0 | +1.8 | +2.1 | +1.6 |
+| Kuo: air less the undiluted parcel, K | −0.8 | −1.0 | −0.9 | −0.6 | +0.4 | +1.8 |
+| Zero-buoyancy state at ERA5's fit less that parcel, at the Betts–Miller column's humidity, K | −0.2 | −0.9 | −2.1 | −4.0 | −6.3 | −10.1 |
+| The same at 0.15 and at 0.4 per km, K | −0.2, −0.7 | −0.9, −2.4 | −2.1, −5.4 | −3.9, −9.5 | −6.1, −14.8 | −9.9, −22.1 |
+| The scheme's one-step parcel less the finely integrated one, K | +0.5 | +1.6 | +2.0 | +3.4 | +4.0 | +4.0 |
+
+**In kelvin the missing dilution has the size of the lunar gap.** The parcel of the table is the report's fine one,
+lifted from the lowest level by PlaSim's thermodynamics in 16 steps a layer. Between 571 and 319 hPa the Betts–Miller
+run's raining air stands 1.0 to 2.1 K above it, where the zero-buoyancy state at the column's own humidity (0.70 in
+the layer, where the report derives about 0.83 for ERA5's columns) lies 2.1 to 6.3 K below it at ERA5's fit, so the
+air is 3.1, 5.8 and 8.4 K warmer at 571, 440 and 319 hPa than the zero-buoyancy state at the fit, and 6.4 to 16.9 K
+warmer than the state at the range's upper end [calc]. Read the same way, with the fit carried to the Moon per e-folding, the lunar `base`
+stands 3.8, 5.3 and 6.3 K above its own zero-buoyancy state at σ 0.567, 0.437 and 0.317 [calc]. Those excesses are of
+the size of the 5 to 9 K that separate the two models in the Open Moon's upper air where convection is active, the GCM
+the warmer (section 5), so an undiluted closure alone can produce a warm excess as large as the gap; CM1's own
+dilution at 6 km is still to be judged against ERA5 by the first table's second row [int].
+
+**The one-step lift and the heat of sublimation add to the absent mixing.** The scheme lifts its parcel one
+layer a step, and on ten levels that parcel is 2.0 to 4.0 K warmer than the finely integrated one between 571 and
+212 hPa, 2.3 K over the three levels from 705 to 440 hPa against 1.3 K over the same band of σ on the Moon's fifteen
+levels; the Betts–Miller air lies between the two parcels, and the Kuo control's lies 0.6 to 1.0 K below the fine one
+up to 440 hPa [calc]. PlaSim's parcel also takes the latent heat of sublimation below 273.16 K, which the
+diagnostic, written without fusion, reads as a negative rate [read: the dilution report; int]. A negative median
+thus means air more stable than an undiluted adiabat of liquid water alone, and the test leaves unseparated which
+element of the reference errs: the absent mixing, the one-step lift, the reference humidity or the 2 h [int].
+
+**Limits.** Ten levels put three inside 850 to 500 hPa. Both Earth runs were still warming under first-run
+calibrations, the global mean surface from 295.0 to 296.6 K under Kuo and from 299.1 to 300.6 K under Betts–Miller
+across years 6 to 10, so the columns belong to an unsettled climate, read in one realization of each run [calc]. A
+day's humidity is the mean of two instants (defect A10), a column is a T21 cell's mean, 5.6° wide, and ERA5's values
+are literature values read from a report, applied above 500 hPa, beyond the layer they were fitted on, in the
+zero-buoyancy profile. Nothing here is a statement about the Moon's real climate.
+
+**What follows** [prop]. The Earth control is the place to set the scheme's mixing before the lunar runs take it:
+the same run with `parcel_mixing` at ERA5's 1.27 per e-folding and at the two ends of its range, with `mixing_steps`
+above 1, and on fifteen levels, each of the order of this run's 17 minutes on 4 processes and each read by these
+rules.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
