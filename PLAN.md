@@ -289,6 +289,22 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   reanalysis data handled. Proposed next, each awaiting the author's word: the Earth control with `parcel_mixing`
   at ERA5's 1.27 per e-folding and at the two ends of its range, with `mixing_steps` above 1, and on fifteen
   levels, about 17 minutes a run; and CM1's side of the test, the two benchmarks on hold.
+- The scheme's parcel mixing was then read on Earth the same day, in four runs of the Betts–Miller Earth control
+  that differ from it in `EPS_BM` and `NSUB_BM` alone (`lab/validation/earth_convection_mixing.json`;
+  `lab/design/gap_series.md`, section 7; `lab` 550b0fe). With four mixing steps a layer, the runs at 2.1 and at 3.29
+  per e-folding of pressure, the mode and the upper end of the ERA5 analysis, read 0.212 and 0.273 per km at 850 to
+  500 hPa, inside ERA5's 0.15 to 0.4; the run at ERA5's fit of 1.27 is split, its median at 0.170 and its mean
+  column at 0.135 per km; and the fit on one step reads 0.107, below the range. The raining air's excess over the
+  zero-buoyancy state at ERA5's fit falls from the undiluted run's 3.1 to 8.4 K between 571 and 319 hPa to 0.9 to
+  2.0 K at the fit and 0.2 to 0.6 K at 2.1. Against the undiluted run over years 6 to 10, the three rates on four
+  steps cost 2.5, 4.4 and 6.2 K at the surface, 14 to 26 kg/m² of the 66.5 kg/m² of column vapour and 0.28 to 0.55
+  mm/day of rain, under first-run calibrations and in climates still warming from a cold start, and at 2.1 the
+  run's global means lie near the Kuo control's. The step count moves the reading as much as the rate does, four
+  steps adding 0.063 per km at the fit, so a rate has its meaning only with its steps, and the layer's humidity
+  holds at the scheme's 0.7 where ERA5's columns hold about 0.83. Proposed next, each awaiting the author's word:
+  on Earth, 8 and 16 steps at 1.27 and 2.1, the reference humidity, and runs long enough to settle the climate,
+  about 22 minutes for four ten-year runs side by side; and a lunar run with the mixing on, which tests whether
+  the GCM's upper air then moves toward CM1's.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
