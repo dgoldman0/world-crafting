@@ -214,8 +214,19 @@ revises this section with the ports.
     stay every 3 hours. On the compute machine the box's first model day took 45.8 s on 4 threads and 29.9 s on 8
     (30 November 2026, `lab/validation/compute_machine_profile.json`), which scales to about 1.5 hours a box on 4
     threads and 1.0 on 8: 4.9 hours for the five one after another on 8 threads, or about 2.5 hours with four side
-    by side on 4 threads each and the fifth after them, if runs side by side keep the speed of a run alone, which is
-    still to be timed. The day timed is the first from a cold start, ahead of developed convection.
+    by side on 4 threads each and the fifth after them, if runs side by side keep the speed of a run alone. The day
+    timed is the first from a cold start, ahead of developed convection.
+  - **The five boxes ran** on the compute machine on 30 November 2026 (`lab/validation/coupling_boxes.json`), on
+    the build of the series with patch 13, compiled there in 115 s: `sea_imposed`, `sea_dgw`, `sea_dgw_planet` and
+    `sea_wtg` side by side on 4 threads each in 2.63 to 2.76 hours, then `sea_dgw_self` on 8 threads in 1.44 hours,
+    4.2 hours from the first start to the last end, with no abort and no box held back, and 2.6 GB a box. Side by
+    side a box's first model day took 65 to 71 s where the box alone took 45.8 s, and over the run the median was
+    80 to 90 s a model day, beside other sessions' GCM runs; the fifth box's median was 43 s a model day against
+    29.9 s for the box alone. So four boxes side by side cost about half again a box's own time before other work
+    joins. The processor's temperature, logged once a minute beside the runs, rose from 35 °C to 95 °C in two
+    minutes and stood at 95.2 to 96.2 °C through all 157 minutes of the four boxes, and at 94.7 °C in the mean
+    through the fifth; the SSD's highest reading was 39.9 °C. The log holds no clock speed, so the share of the
+    slowing that belongs to the processor's own limit is unmeasured.
   - **The GCM's first runs on the compute machine** were the twin runs for A14 and A15 (30 November 2026,
     `lab/validation/twin_runs_a14_a15.json`): four runs of ten model years, each on 4 processes, side by side in about
     35 minutes, 199–222 s a model year against 177 s for a run alone, with 2.9 GB of raw output a run. A plain

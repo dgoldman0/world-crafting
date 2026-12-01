@@ -335,8 +335,8 @@ own mean and at the planet's scale, and the weak temperature gradient, at about 
 laptop and about 1.5 hours on 4 threads, or 1.0 on 8, on the compute machine by its first model day's timing
 (`lab/validation/compute_machine_profile.json`). By the decision of 29 November 2026 the boxes write their
 three-dimensional fields once a day and keep their newest two restarts, 2.6 GB a box by the lab's estimate
-(`python -m worldlab plan open-moon-couplings`), and the domain means the test reads stay every 3 hours. Their runs
-wait for the author's word.
+(`python -m worldlab plan open-moon-couplings`), and the domain means the test reads stay every 3 hours. The boxes
+ran on 30 November 2026 (section 5).
 
 **The twin runs for A14 and A15, 30 November 2026.** Four runs of the lab's GCM on the turned Open Moon, ten model years
 each from Terluna's state at year 49, sized patch 22's step and patch 23's damping times from one baseline under rules
@@ -428,6 +428,90 @@ and the box-less-target reading added to those five boxes, at no further machine
 `testcase = 4` (DYCOMS-II RF01) as shipped and with the boxes' set-up carried to Earth, and `testcase = 3`
 (BOMEX), about 2 to 3 hours on 8 threads; and the reference box's quarter after midnight at a 2 km grid, about
 2 hours [prop].
+
+## 5. The coupling test's boxes, 30 November 2026
+
+The five boxes of `open-moon-couplings` ran on the compute machine under the lab's runner, on the CM1 build with
+patch 13, each for four solar days under Terluna's present design climate, and were read over solar days 2 to 4
+under rules fixed before any box's output was read (`lab/validation/coupling_boxes.json`; research drive,
+`agents/coupling_boxes/`) [code; calc]. The measures are the B32 tests' own, whose code returns that record's
+numbers for Terluna's turned box with no difference, and two readings of section 4 joined by an amendment made
+while the boxes ran: each box's budgets, and each box against its nudging target [calc].
+
+| Solar days 2 to 4 | Rain, mm/day | Afternoon's rain | Night's rain | After midnight: mixed depth, km | Vapour's fall, 0.3 to 6.3 km, g/kg | Lowest level's excess, K | B_L, K |
+|---|---|---|---|---|---|---|---|
+| `sea_imposed`, the GCM's ascent imposed | 1.16 | 4.17 | 0.23 | 3.34 | 3.93 | 3.16 | +2.3 |
+| `sea_dgw_self`, the wave against the imposed box's own mean | 0.12 | 0.49 | 0.00 | 2.68 | 3.32 | 3.64 | −2.4 |
+| `sea_dgw`, the wave against the GCM's column | 0.15 | 0.23 | 0.17 | 4.34 | 2.10 | 2.71 | −13.3 |
+| `sea_dgw_planet`, the wave at the planet's scale | 0.14 | 0.00 | 0.28 | 4.28 | 1.59 | 2.43 | −12.5 |
+| `sea_wtg`, the weak temperature gradient | 0.00 | 0.00 | 0.00 | 4.15 | 3.99 | 3.95 | −14.2 |
+| Terluna's turned box (section 3's reference) | 1.08 | 3.99 | 0.17 | 3.24 | 3.64 | 2.77 | +1.2 |
+| The lab's GCM, the forcing run | | | 0.35 | 4.26 | 5.73 | 5.52 | |
+| The lab's GCM, the twin runs' `base`, years 6 to 10 | 1.29 | | 0.41 | 4.30 | 6.70 | 6.96 | −10.8 |
+| The forcing climate itself, Terluna's years 45 to 49 | 0.88 | | 0.12 | | | | −8.9 by night |
+
+**The imposed box repeats Terluna's.** With the lab's writer, extraction and build, `sea_imposed` stands within
+0.1 km, 0.3 g/kg and 0.4 K of Terluna's turned box in the three measures after midnight and within 0.2 mm/day in the
+afternoon's rain, and it holds the forcing climate's own split of the rain, a tenth of it by night [calc].
+
+**The couplings part.** By the rules' three questions [calc]:
+
+1. *Self-consistency fails.* The wave measured against the imposed box's own mean makes a descent of 3.1 mm/s
+   between 0.5 and 10 km in the lunar day's mean, where the case imposes 1.1 mm/s, with a root-mean-square
+   difference 2.35 times the imposed profile's own, and it rains 0.12 mm/day where the imposed box rains 1.16. The
+   vapour's fall, the excess and the mixed depth after midnight agree within their tolerances or the boxes' own
+   day-to-day spread; θe_B stands 4.7 K lower and B_L 4.8 K lower.
+2. *The two forms of a box's own ascent part* in the ascent, 1.9 times the wave's own root mean square apart and
+   of the other sign in the mean, with 10.5 mm/s of ascent in the afternoon under the weak temperature gradient
+   against the wave's 4.1, and in the vapour's fall, 3.99 against 2.10 g/kg. Their rain agrees in being nearly
+   nil.
+3. *The length moves little.* At the planet's scale every reading stays within its tolerance of the footprint's,
+   and the ascent's difference is 0.52 of the reference's root mean square against a mark of 0.5: the afternoon's
+   ascent falls from 4.1 to 1.1 mm/s and the afternoon's rain goes.
+
+**A box that makes its own ascent dries.** All four lose column vapour through the run, from 314 to 331 kg/m² at their
+first output to 195 to 228 at their last, still falling in the last solar day, and their rain falls toward nil: by
+solar day 0.38, 0.62, 0.29 and 0.00 mm/day under the wave, 0.11, 0.47, 0.24 and 0.04 at the planet's scale, 5.43,
+0.18, 0.15 and 0.10 against the imposed box's mean, and under the weak temperature gradient no output of the 944 holds
+more than 0.05 mm/day [calc]. Terluna's wave box of the design years rained 1.3 to 1.7 mm/day by night under an
+earlier forcing climate and an earlier form of the wave, so the two results differ in forcing and in the coupling's
+form together [read; int]. None of the four had settled in four solar days, and the last solar day of the two wave
+boxes against the GCM's column holds a mixed layer 6.1 and 7.5 km deep, so the window's depth for those boxes averages
+a drift [calc]. Coupled boxes are known to hold a dry state beside a raining one under one forcing (section 4's
+reading of the intercomparisons), and these runs leave open whether the lab's boxes approach that state or a slower
+balance [lit; int].
+
+**The split of section 4 belongs to the coupling.** The imposed box stands 4.8 K below its nudging target at σ 0.85 to
+0.5 and 6.3 K below at σ 0.5 to 0.2 by night, and cools a further 0.8 and 1.9 K through each night, as Terluna's three
+boxes under imposed ascent do; each of the four boxes that make their own ascent holds its target in those two bands
+within 0.4 K by night and by day [calc]. The reference of question 1 is therefore a state 5 to 6 K colder aloft than
+the GCM's: `sea_dgw_self` holds that colder air, as a wave box holds any target, and still returns neither the imposed
+box's ascent nor its rain, so the imposed box's state is one that its prescribed table maintains and that a wave
+against the same air leaves [int].
+
+**The budgets name the terms.** By night the imposed box loses 168 W/m² by radiation and cools at 51 W/m², and
+the large-scale term brings 106 W/m², of which CM1 books −28 for the imposed ascent and −10 for the nudging, the
+remaining 139 W/m² being the table's prescribed heating with the closure's errors. The boxes against the GCM's
+column radiate 185 to 195 W/m², and their own descent returns 156 to 185 W/m², which CM1 books within 3 W/m² of the
+residual; `sea_dgw_self` radiates 167 W/m², gains 88 W/m² from its descent and cools at 75 W/m², as its reference
+does through the night. The large-scale term carries the night's difference between `sea_dgw` and `sea_imposed`,
++66 W/m², and the night's export of vapour is 6 to 7 mm/day in every box that makes its own ascent against 3.8 in
+the imposed box. By day the imposed box condenses 60 W/m², 2.08 mm/day, against a large-scale cooling of
+106 W/m², where the others condense 0 to 7 W/m²: the afternoon's rain of the imposed box is the answer to the
+table's prescribed cooling and moistening, which no box that makes its own ascent reproduces [calc; int].
+
+**What the test leaves standing.** After midnight every box, under every coupling, keeps a smaller vapour's fall,
+1.6 to 4.0 g/kg, and a smaller excess of the lowest level, 2.4 to 4.0 K, than the lab's GCM, 5.7 to 6.7 g/kg and
+5.5 to 7.0 K, so the two measures on which every one of Terluna's boxes parted from the GCM hold across the
+couplings under one build and one forcing [calc]. The mixed depth, B_L and the rain follow the coupling: B_L runs
+from +2.3 K under imposed ascent to −14.2 K under the weak temperature gradient, the GCM's −8.9 to −10.8 K between
+them, and the night's rain from nil to 0.28 mm/day [calc]. A verdict on the night's rain, its timing or the depth
+therefore waits on a coupling that holds both the GCM's air and its water, which none of the five does: the
+imposed box keeps the GCM's rain under air 5 to 6 K too cold aloft, and the boxes that keep the GCM's air dry out
+[int]. The boxes were forced by Terluna's present design climate, whose damping acts by PlaSim's conversion; the
+twin runs of the same day found that the lab's GCM, its climate and the timing of its rain at this site follow
+the friction on its top levels (defect A15), so the forcing itself carries that open setting, and nothing here is
+a statement about the Moon's real climate [int].
 
 ## First steps, at the author's word [prop]
 
