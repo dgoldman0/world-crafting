@@ -224,6 +224,50 @@ def test_the_coupling_boxes_write_their_fields_once_a_day_and_keep_their_newest_
         assert est['restarts_kept'] == 2 and est['disk_bytes'] < 3.0e9, (name, est['disk_bytes'])
 
 
+FINE_STUDY, FINE_BOX = 'open-moon-fine-grid', 'sea_imposed_2km'
+
+
+def _flat(tree: dict, prefix: str = '') -> dict:
+    out = {}
+    for key, value in tree.items():
+        out.update(_flat(value, f'{prefix}{key}.') if isinstance(value, dict) else {prefix + key: value})
+    return out
+
+
+def test_the_fine_grid_study_adds_one_box_that_changes_the_imposed_box_in_its_grid_alone():
+    """The fine-grid test (lab/design/gap_series.md, section 13) extends the coupling study, whose five boxes it keeps
+    with their settings' hashes, and adds the imposed box on a 2 km grid: 96 x 96 columns over the same 192 km square
+    and a third of the time step, with the vertical grid, the length, the intervals and every other setting the imposed
+    box's, on the same build."""
+    study, parent = LIB.study(FINE_STUDY), LIB.study(STUDY)
+    assert study.parent == STUDY and set(study.crm) == set(parent.crm) | {FINE_BOX}
+    for name in parent.crm:
+        assert study.crm[name].settings_hash == parent.crm[name].settings_hash, name
+    coarse, fine = cm1.values(LIB, FINE_STUDY, 'sea_imposed'), cm1.values(LIB, FINE_STUDY, FINE_BOX)
+    assert fine['item'].parent == 'sea_imposed'
+    assert set(fine['item'].delta['set']) == {'columns', 'scaled_length.column_target_m', 'scaled_time.time_step_s'}
+    a, b = _flat(coarse['settings']), _flat(fine['settings'])
+    assert {k for k in set(a) | set(b) if a.get(k) != b.get(k)} == {
+        'purpose', 'columns.nx', 'columns.ny', 'scaled_length.column_target_m', 'scaled_time.time_step_s'}
+    assert fine['settings']['columns'] == dict(nx=96, ny=96)
+    assert (fine['scaled']['column_target_m'], fine['scaled']['time_step_s']) == (2000.0, 40.0 / 3.0)
+    assert set(coarse['scaled']) == set(fine['scaled'])
+    assert {k for k in coarse['scaled'] if coarse['scaled'][k] != fine['scaled'][k]} == {'column_target_m',
+                                                                                        'time_step_s'}
+    # The fine box states its width and step, which rule 9 leaves unscaled; the imposed box's are the defaults'
+    # scaled, so its square and step are the fine box's times three by rule 9's factors, 5 parts in a million.
+    factors = coarse['factors']
+    side = lambda v: v['settings']['columns']['nx'] * v['scaled']['column_target_m']
+    assert side(fine) == 192000.0 and side(coarse) == pytest.approx(192000.0 * factors['length'], rel=1e-12)
+    assert coarse['scaled']['time_step_s'] == pytest.approx(3.0 * fine['scaled']['time_step_s'] * factors['time'],
+                                                            rel=1e-12)
+    assert abs(factors['length'] - 1.0) < 1e-5 and abs(factors['time'] - 1.0) < 1e-5
+    assert fine['zw'] == coarse['zw'] and fine['length_s'] == coarse['length_s'] == 236 * 43200.0
+    assert fine['macros'] == coarse['macros']
+    builds = [cm1_builds.key(cm1_builds.gather(v['settings'], macros=v['macros'])[0]) for v in (coarse, fine)]
+    assert builds[0] == builds[1]
+
+
 # The cases written from Terluna's present design climate, read in place.
 
 def _drive():
@@ -332,6 +376,29 @@ def test_the_cases_values_are_derives(written):
     assert _number(e['param12']['tsk0']) == round(w['forcing']['surface']['ground_k'], 3)
     record = w['case']['record']
     assert record['build']['macros'] == v['macros'] and record['values']['sunlight_w_m2'] == 1158.6652768232743
+
+
+def test_the_fine_box_takes_the_imposed_boxs_files_and_five_entries_of_its_own(written):
+    """Written from the same forcing, the 2 km box holds the imposed box's sounding, vertical grid, surface, forcing,
+    windows and rain table byte for byte, on the same build, and its namelist differs in the five entries the writer
+    takes from the grid: the columns each way, their width each way and the time step."""
+    coarse = written['sea_imposed']
+    folder = cm1.write_case(LIB, FINE_STUDY, FINE_BOX, store=written['store'])
+    case = cm1.checked(folder)
+    files, theirs = case['header']['files'], coarse['case']['header']['files']
+    assert set(files) == set(theirs) and folder != coarse['folder']
+    assert {name for name in files if files[name] != theirs[name]} == {'namelist.template'}
+    assert case['record']['build']['key'] == coarse['case']['record']['build']['key']
+    mine, base = cm1.entries_of((folder / 'namelist.template').read_text()), coarse['namelist']
+    differing = {(section, name) for section in base for name in base[section]
+                 if mine[section][name] != base[section][name]}
+    assert differing == {('param0', 'nx'), ('param0', 'ny'), ('param1', 'dx'), ('param1', 'dy'), ('param1', 'dtl')}
+    assert {section: set(entries) for section, entries in mine.items()} == \
+        {section: set(entries) for section, entries in base.items()}
+    assert (int(mine['param0']['nx']), int(mine['param0']['ny'])) == (96, 96)
+    assert _number(mine['param1']['dx']) == _number(mine['param1']['dy']) == 2000.0
+    assert _number(mine['param1']['dtl']) == 40.0 / 3.0
+    assert stages.named(written['store'], FINE_STUDY, FINE_BOX) == folder
 
 
 def test_the_rain_follows_the_sites_air_at_2_m(written):
