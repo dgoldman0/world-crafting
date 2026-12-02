@@ -1115,6 +1115,128 @@ most of that cooling back in absolute temperature. A comparison aloft in absolut
 models on one surface climate: a lunar run with the mixing on whose calibrations are refitted toward the design
 temperature, a pass of the plan's fixpoint at about three hours for 20 years on fifteen levels, and boxes forced from
 that run. Both wait on section 9's question, since the lunar runs take the rate that the Earth control accepts.
+Section 11 reads the cloud's answer to the mixing on both worlds.
+
+## 11. The cloud's answer to the parcel's mixing on the two worlds, 2 December 2026
+
+Section 10 left open why cloud cover falls with the mixing on the Moon where it rises on Earth. Both pairs were read
+again from their raw output, with no new run: the twin runs' `base` beside section 10's twin, and section 8's
+undiluted Betts–Miller run beside its run at 2.1 per e-folding on four steps, over year 1 and years 6 to 10. Rules
+fixed before any reading by level, latitude, hour or record state the windows and the marks, and three amendments made
+after the first readings are marked as such (`lab/validation/moon_mixing_cloud.json`; research drive,
+`agents/mixing_cloud/`). The fast response is a pair's difference while its surfaces agree within 0.5 K, and a level
+group, a band, a side of the day or a class carries a change where it holds more than half of it. Since the lunar
+surfaces part by 0.5 K at the fifth record, the lunar fast response is read over the first lunar day, across which the
+surface warms by 0.75 K in the mean, and over the four leading records, 286 hours, within 0.49 K [calc]. The groups
+follow the code's thresholds: high above σ 0.4 (57 km and above on the Moon), middle, and low below σ 0.8 (11 km and
+below). A cell and record counts as convecting where its convective rain reaches 0.1 mm/day and as quiet below.
+
+| The Moon; σ | 0.038 | 0.119 | 0.211 | 0.317 | 0.437 | 0.567 | 0.686 | 0.768 | 0.818 | 0.855 | 0.889 | 0.924 | 0.954 | 0.977 | 0.994 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Height in the base, km [read: section 10's record] | 132.5 | 96.5 | 74.8 | 57.3 | 42.3 | 29.5 | 19.9 | 14.1 | 10.8 | 8.4 | 6.4 | 4.3 | 2.6 | 1.2 | 0.3 |
+| Critical humidity of the stratiform rule [code] | 0.962 | 0.881 | 0.85 | 0.85 | 0.85 | 0.85 | 0.85 | 0.85 | 0.85 | 0.855 | 0.889 | 0.924 | 0.954 | 0.977 | 0.994 |
+| Cloud fraction in the base, years 6 to 10 | 0.084 | 0.310 | 0.098 | 0.033 | 0.003 | 0.002 | 0.002 | 0.013 | 0.032 | 0.027 | 0.017 | 0.013 | 0.004 | 0.002 | 0.002 |
+| Twin less base, years 6 to 10 | −0.002 | −0.013 | −0.019 | −0.018 | −0.002 | 0.000 | +0.001 | −0.003 | −0.017 | −0.016 | −0.009 | −0.004 | −0.001 | 0.000 | 0.000 |
+| Twin less base, the first lunar day | +0.003 | −0.016 | −0.004 | −0.012 | −0.003 | +0.001 | +0.004 | −0.002 | −0.017 | −0.019 | −0.010 | −0.006 | −0.001 | +0.001 | 0.000 |
+| Relative humidity in the base, years 6 to 10 | 0.37 | 0.67 | 0.51 | 0.54 | 0.56 | 0.61 | 0.64 | 0.66 | 0.68 | 0.66 | 0.64 | 0.65 | 0.66 | 0.65 | 0.67 |
+| Twin less base, years 6 to 10 | −0.013 | −0.021 | −0.025 | −0.111 | −0.137 | −0.116 | −0.092 | −0.100 | −0.105 | −0.101 | −0.090 | −0.073 | −0.057 | −0.039 | −0.015 |
+| Twin less base, the first lunar day | +0.011 | −0.032 | −0.009 | +0.006 | +0.021 | −0.009 | −0.044 | −0.084 | −0.100 | −0.107 | −0.101 | −0.075 | −0.046 | −0.021 | −0.004 |
+
+| The Moon, twin less base | Surface, K | Cloud cover | High, middle and low cover | Absorbed sunlight, W/m² | Cloud's effect in sunlight, W/m² | Outgoing infrared, W/m² | Cloud's effect in infrared, W/m² | Net at the top, W/m² | Cloud's net effect, W/m² | Convecting share, base to twin |
+|---|---|---|---|---|---|---|---|---|---|---|
+| The four leading records | +0.28 | −0.006 | −0.009, +0.013, −0.020 | +1.80 | +1.83 | +0.56 | −0.34 | +1.24 | +1.50 | 0.199 to 0.085 |
+| The first lunar day | +0.75 | −0.029 | −0.017, −0.001, −0.041 | +5.29 | +5.38 | +1.30 | −1.11 | +3.99 | +4.27 | 0.189 to 0.086 |
+| Years 6 to 10 (in the base's yearly spread) | +3.26 (13) | −0.043 (9) | −0.029, −0.003, −0.036 | +6.72 (18) | +6.71 (19) | +5.34 (5.9) | −0.71 (2.8) | +1.37 (2.4) | +6.00 (40) | 0.208 to 0.165 |
+
+| Parts of the Moon's global change | Within 30° | 30° to 60° | 60° to 90° | Day side | Night side | Morning | Afternoon | Evening | After midnight |
+|---|---|---|---|---|---|---|---|---|---|
+| Cloud cover, years 6 to 10 | −0.021 | −0.017 | −0.005 | −0.031 | −0.012 | −0.006 | −0.024 | −0.008 | −0.004 |
+| Cloud cover, the first lunar day | −0.017 | −0.013 | +0.001 | −0.023 | −0.006 | +0.001 | −0.024 | −0.005 | −0.001 |
+| Absorbed sunlight, W/m², years 6 to 10 | +4.06 | +2.39 | +0.26 | +6.60 | +0.12 | +2.24 | +4.36 | +0.11 | +0.01 |
+| Absorbed sunlight, W/m², the first lunar day | +2.99 | +2.15 | +0.15 | +5.27 | +0.02 | +0.82 | +4.43 | +0.05 | −0.02 |
+
+**The lunar cover falls in two layers by day, and the cloud's effect in sunlight supplies the whole gain.** Over years
+6 to 10 the cover falls by 0.043: at σ 0.12 to 0.32, 57 to 97 km up, by 0.013 to 0.019 a level, and at σ 0.82 to
+0.89, 6 to 11 km up, by 0.009 to 0.017 [calc]. Substituting one group's cover from the other run gives the high group
+−0.025 and the low group −0.020, with a remainder of +0.004, so the high group carries the fall by the mark and the
+low group stands just under half. The day side holds −0.031, the afternoon quarter alone −0.024, and the bands within
+30° and from 30° to 60° hold −0.021 and −0.017. Of the 6.72 W/m² that the twin absorbs beyond the base, the cloud's
+effect in sunlight supplies 6.71 and the clear sky 0.01; the afternoon holds 4.36 W/m² and the band within 30° 4.06.
+A fit of the albedo's change on the groups' covers across the sunlit cells gives the low group 3.05 W/m², the high
+group 1.90, the middle 0.43 and its constant 1.19 (r² 0.94), so the low group holds the largest part of the gain and
+no group more than half [calc; int].
+
+**Two thirds of the fall in cover and four fifths of the gain in sunlight stand in the first lunar day,** which holds
+−0.029 of cover and +5.29 W/m², with the low group's whole fall; the warming surface then adds −0.012 in the high
+group and +1.43 W/m² [calc]. The four leading records already gain 1.80 W/m² under a cover 0.006 smaller, while the
+scheme's adjustment rains 0.89 mm/day more. The cloud's net effect gains 4.27 W/m² in the first lunar day against
+3.99 W/m² of net flux at the top, 1.50 against 1.24 in the leading records, and 6.00 against 1.37 over years 6 to 10,
+when the clear sky sheds 4.63 W/m² more from a surface 3.26 K warmer: by each measure the gain that warms the twin
+comes through cloud [calc].
+
+**The stratiform rule turns a fall in relative humidity into the fall in cover.** `mkclouds` gives each layer the cover
+((rh − rcrit)/(1 − rcrit))² above rcrit = max(0.85, σ, 1 − σ), PlaSim's profile, which the lab leaves in place.
+Convective cover enters the layers where the scheme removes vapour, as 0.245 + 0.125 ln of the convective rain per
+`CONVDAY`, with a cirrus term at a top above σ 0.4, and the cloud's water follows the vapour path and the column's
+temperature and pressure, with no term from the convection scheme [code]. A mixing parcel is colder aloft, so the scheme
+relaxes the vapour toward `RH_BM` of a lower saturation, ends at a lower top and passes the depth test in fewer columns.
+The relative humidity computed from the means falls by 0.09 to 0.14 from σ 0.32 to 0.89, under thresholds of 0.85 to
+0.89, and the convecting share falls from 0.208 to 0.165 [code; calc]. Changes inside the two classes make −0.036 of the
+fall in cover, −0.028 of it in the quiet class, to which the code gives stratiform cloud alone. With the vapour path at
+360 kg/m² in both runs, the water inside a cloud stays as it was by that rule, and each layer's mean cloud water falls
+in step with its cover, to 0.45 to 0.55 of the base's at σ 0.82 to 0.89, where the cover falls to 0.41 to 0.50 of the
+base's: the cover carries the change [code; calc].
+
+| Earth, mixing less undiluted; σ | 0.119 | 0.211 | 0.317 | 0.437 | 0.567 | 0.699 | 0.823 | 0.924 | 0.983 | Cloud cover | High, middle and low cover | Absorbed sunlight, W/m² | Cloud's effect in sunlight, W/m² | Net at the top, W/m² |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cloud fraction, the first thirty days | +0.003 | −0.007 | −0.005 | −0.006 | −0.004 | −0.005 | −0.011 | +0.030 | +0.005 | +0.009 | −0.007, −0.010, +0.021 | −1.75 | −1.78 | −3.48 |
+| Cloud fraction, years 6 to 10 | −0.038 | −0.016 | +0.003 | −0.005 | −0.003 | −0.007 | +0.003 | +0.071 | +0.002 | +0.032 | −0.040, −0.012, +0.073 | −9.30 | −5.32 | −1.47 |
+| Relative humidity, the first thirty days | +0.003 | −0.018 | −0.031 | −0.019 | −0.018 | −0.037 | −0.018 | +0.016 | +0.017 | | | | | |
+| Relative humidity, years 6 to 10 | −0.066 | −0.080 | −0.040 | −0.036 | −0.053 | −0.063 | −0.020 | +0.025 | +0.031 | | | | | |
+
+**Earth's rise is low cloud in the quiet tropics, present in the first thirty days and absent over the ice.** Over
+years 6 to 10 Earth's cover rises by 0.032 as the low group gains 0.073 and the high and middle groups lose 0.040 and
+0.012. One level holds the gain, σ 0.924 with +0.071 and +0.120 within 30° of the equator; the band within 30° holds
++0.034 and the quiet class +0.054 [calc]. The cells whose sea ice grows by 0.1 or more, 8.2% of the globe, lose 0.074
+of cover and hold −0.006 of the global change, −0.009 with the cells that touch them. Across the first thirty days,
+with the surfaces within 0.17 K, the cover is already 0.009 larger, the absorbed sunlight 1.75 W/m² smaller and the
+net flux at the top 3.48 W/m² smaller, the cloud's net effect making 2.28 of it [calc].
+
+**The worlds part in the low cloud, before their surfaces move.** On both the mixing dries the air above the lowest
+layers and lowers the high cover, by 0.029 on the Moon and 0.040 on Earth. Earth's low cloud rises at σ 0.924, one of
+the two lowest of its ten levels, where the relative humidity rises by 0.025 under a threshold of 0.924. The Moon's low
+cloud stands at σ 0.82 to 0.89, in air that the mixing dries by 0.09 to 0.105, and the lunar levels whose humidity
+rises within 30° in the leading records, by 0.02 at σ 0.977 and 0.994, within 1.2 km of the surface, lie under
+thresholds of 0.977 and 0.994 and hold a cover of 0.002 [calc; code]. By the rules neither verdict is reached: the
+fast responses differ in sign, so the sign belongs to each world's column, and the two cover rules hold PlaSim's
+constants and `CONVDAY`, a value chosen by rule, with no value fitted on a run with an undiluted parcel. The base
+carries Earth's cloud-water path (`CWGREF`, `CWSCALE`) and the ice optics with the lab's band shares, and its build
+ends at patch 23, ahead of the cold cloud's factors. Terluna's fitted calibrations, the shortwave multipliers, the
+water continuum, the gas bands, the longwave correction and the sunlight scale, act on the clear sky, whose absorbed
+sunlight changes by 0.01 W/m², and on the base climate [read: `defaults.toml`; the runs' namelists; section 10]. The
+lunar sign therefore reads as the scheme's drying of the free air, which Earth shares, acting on a column whose low
+cloud lies above its moist layer. Two Earth-shaped values in that path stay untested: the critical humidity laid on
+σ, 0.954 to 0.994 through the lowest 2.6 km of the lunar air, and the level sets, Earth's ten with one level between
+σ 0.87 and 0.95 and the Moon's fifteen [int].
+
+**Limits.** Each run is one realization of ten years, both lunar runs still warming and the Earth pair unsettled. The
+Moon's records are means over 71.5 hours, ten positions of the Sun in a lunar day, and Earth's daily means leave the
+hour of day out. The clear-sky fields are snapshots of each interval's last step, on Earth all at one hour of the
+day, so the Earth pair's clear-sky values serve as differences alone. Relative humidity is computed from interval
+means, and the group covers are random overlaps of those means: the substitution leaves 0.09 of the change on the
+Moon, 0.21 on Earth and 0.27 in the first lunar day, whose groups the rules leave unranked. That day's surface is up
+to 1.49 K warmer already, and Earth's thirty days are the first month of a cold start. The mechanism is read from the
+code and from what varies together in the output; no run here varies a threshold, a level set or a calibration.
+Nothing here is a statement about the Moon's real climate.
+
+**What follows** [prop]. Two pairs of runs, each side by side on 4 processes a run, would separate the threshold and
+the level set from the worlds. The lunar pair once more, with `RCRIT` of the seven lowest layers taken at each
+layer's height on Earth's scale height of 8 km in place of its σ (0.96, 0.86 and 0.85 above), a namelist entry: two
+runs of ten lunar years, about 35 minutes. A low cover that rises with the mixing, or a fall in cover under half of
+0.043, gives the lunar sign to the threshold's profile; a fall that persists gives it to the dry free air. And the
+Earth pair on the Moon's fifteen levels: two runs of ten years, about 35 minutes by the ten-level runs' 22 minutes
+scaled with the level count. A rise in low cloud that persists clears the level set, and one that vanishes gives
+Earth's sign to its ten levels. Both wait on the author's word.
 
 ## First steps, at the author's word [prop]
 
