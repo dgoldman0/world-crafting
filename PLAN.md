@@ -414,6 +414,24 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     mixing, which a reading of the two runs' cloud by level and latitude would take up with no new run; and a
     lunar comparison on one surface climate, which needs the calibrations refitted with the mixing on, a pass of
     the fixpoint of about three hours, and boxes forced from that run.
+- The cloud's answer to the mixing was read on both worlds the same day, from the existing runs (`lab` 635ea50;
+  `lab/validation/moon_mixing_cloud.json`; `lab/design/gap_series.md`, section 11). On the Moon the cover falls
+  by 0.043 over years 6 to 10, at 57 to 97 km and at 6 to 11 km, on the day side, and the cloud's effect supplies
+  6.71 of the 6.72 W/m² of added absorbed sunlight; four fifths of that gain stands within the first lunar day,
+  while the surface is under a kelvin warmer, so the warming comes through cloud and starts ahead of the surface.
+  On Earth the cover rises by 0.032 as low cloud at one level near the surface (σ 0.924) in the quiet tropics,
+  present within the first thirty days, with none of the rise over the growing ice. On both worlds the mixing
+  dries the free air, by 0.09 to 0.14 of relative humidity from σ 0.32 to 0.89 on the Moon, and `mkclouds` turns
+  that into less stratiform cover by its rule ((rh − rcrit)/(1 − rcrit))² with rcrit = max(0.85, σ, 1 − σ). The
+  worlds part in the low cloud: Earth's lies beneath the dried air and grows, the Moon's lies inside it and
+  shrinks. The cover rules hold PlaSim's constants, and Terluna's fitted calibrations act on the clear sky, whose
+  absorbed sunlight changes by 0.01 W/m², so no fitted calibration sets the lunar sign. Two Earth-shaped values
+  in the path stay untested: the critical humidity laid on σ, which reads 0.954 to 0.994 through the lowest 2.6 km
+  of the lunar air, and the level sets, ten on Earth and fifteen on the Moon. Limits: one realization of each
+  run, the lunar pair still warming, lunar records that are means over 71.5 hours, and a mechanism read from the
+  code and the output with no run that varies a threshold. Proposed, awaiting the author's word: the lunar pair
+  with the critical humidity of the seven lowest layers laid by height, and the Earth pair on fifteen levels,
+  about 35 minutes each pair.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
