@@ -432,6 +432,30 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   code and the output with no run that varies a threshold. Proposed, awaiting the author's word: the lunar pair
   with the critical humidity of the seven lowest layers laid by height, and the Earth pair on fifteen levels,
   about 35 minutes each pair.
+- Both pairs ran on 2 December 2026, four runs of ten model years, with a cross-check from CM1's five coupling
+  boxes (`lab` 673aabc; `lab/validation/cloud_threshold_and_levels.json`; `lab/design/gap_series.md`, section 12).
+  - **The Moon, critical humidity by height.** The low group took PlaSim's rule at each layer's height in Earth's
+    air: 0.85 from σ 0.855 to 0.954, then 0.857 and 0.961, where the rule on σ gives 0.855 to 0.994. The mixing
+    still lowers the cover by 0.043, and the run with mixing absorbs 7.4 W/m² more sunlight and is 3.5 K warmer,
+    beside 6.7 W/m² and 3.3 K on PlaSim's thresholds, so the lunar sign belongs to the dry free air. The lower
+    thresholds add shallow cloud between 1.2 and 6.3 km, most over the sea (a cover below σ 0.92 of 0.036 against
+    0.020), which shrinks with the mixing as the layer above it does, and they cool the undiluted run by 0.38 K
+    under 1.40 W/m² less absorbed sunlight.
+  - **Earth on the Moon's fifteen levels.** The low cloud still rises with the mixing, by 0.046 against 0.073 on
+    ten levels, which clears the level set of the sign. The size of the answer follows the level set: the surface
+    cools by 1.9 K where ten levels gave 6.0 K, and the absorbed sunlight falls by 0.9 W/m² where it fell by 9.3,
+    over years 6 to 10 of runs that still warm by 0.4 K a year. The entrainment diagnostic reads −0.069 and 0.226
+    per km, as on ten levels.
+  - **CM1.** The five boxes hold no cloud below 3 km at any of their 472 outputs, and their lowest cloud stands at
+    5.3 km, at 10.0 km in the box that rained, so they lie nearest the runs on PlaSim's own thresholds. At 6 km a
+    box counts cloud only where a whole grid point holds it, so a shallow layer narrower than that escapes the
+    count.
+  - **What follows.** PlaSim's thresholds on σ stay in the lunar runs, and the lunar fixpoint with the mixing on
+    keeps its place among the proposals. The gate's reading of section 9 weighed the mixing's cooling on ten
+    levels, where its size belongs in part to the level set.
+  - **Open with the author:** the fifteen-level Earth pair continued to year 30, about 90 minutes for the two runs
+    side by side, which would give the gate a second level set; and two proposed defect-log entries whose text is
+    in the record, the critical humidity laid on σ and the ten levels' single layer for the low cloud.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
