@@ -338,9 +338,13 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   a repair with no patch written: an Earth-like control states `RAYSCALE` as the reciprocal of the coefficient
   `solarini` prints for its star file, and a later patch behind a switch evaluates the blackbody on the
   wavelengths it is integrated over, which gives 0.930 for the Sun and calls for a new fit of the Open Moon's
-  `RAYSCALE`. Awaiting the author's word: the reciprocal as the rule for Earth-like controls, and the convection
-  runs of the two entries above made again on the corrected control, with and without the parcel's mixing, read
-  against the observed Earth at the surface and aloft.
+  `RAYSCALE`.
+- Earth-like controls state `RAYSCALE` as the reciprocal of the coefficient `solarini` computes for their star
+  file, 3.6522 for the lab's Sun (the author's decision, 2 December 2026): a control at `RAYSCALE` 1 under a star
+  file stands 5 K from the model's own Earth, too far to test a fix against the observed one. The Open Moon's
+  fitted scale stays as it is until a patch repairs `solarini`. The convection runs of the entries above are made
+  again on the corrected control, with and without the parcel's mixing, and read against the observed Earth at
+  the surface and aloft (the author's word, the same day).
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
