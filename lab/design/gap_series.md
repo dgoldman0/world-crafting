@@ -831,15 +831,15 @@ Earth control's. Section 9 reads the thirty-year runs, under the clause the plan
 Section 8 read ten years from a cold start, across which the corrected Kuo run still warmed by 0.18 K a year and the
 run at 3.29 per e-folding still cooled. Three of its runs were therefore carried on the compute machine from the end
 of year 10 to the end of year 30, each from its own restart with its settings unchanged: the corrected Kuo run, and
-the simplified Betts–Miller runs with `EPS_BM` at 2.1 and at 3.29 per e-folding of pressure on four mixing steps.
-They computed side by side on 4 processes each, beside a lunar run that the same rules hold in their second part,
-and finished their twenty years 43.8 minutes after the common start [code; calc]. The rules were fixed before any
-output of the continued years was read (`lab/validation/earth_convection_settled.json`; research drive,
-`agents/mixing_settled/`). They take the mean of years 21 to 30 as a run's settled state, take σ for each quantity
-from the Kuo run's ten yearly means of those years about their line, and apply the plan's gate in both of its
-clauses, quantity by quantity: a quantity stays inside where the run's mean lies within 2σ of the Kuo run's, and a
-quantity that leaves that range has moved toward the observed Earth where the run's distance from the observed value
-is the smaller of the two, and away where it is the larger (`PLAN.md`, "Decisions", as amended on 2 December 2026).
+the simplified Betts–Miller runs with `EPS_BM` at 2.1 and at 3.29 per e-folding of pressure on four mixing steps. They
+computed side by side on 4 processes each, beside the lunar twin of section 10, and finished their twenty years 43.8
+minutes after the common start [code; calc]. The rules were fixed before any output of the continued years was read
+(`lab/validation/earth_convection_settled.json`; research drive, `agents/mixing_settled/`). They take the mean of
+years 21 to 30 as a run's settled state, take σ for each quantity from the Kuo run's ten yearly means of those years
+about their line, and apply the plan's gate in both of its clauses, quantity by quantity: a quantity stays inside
+where the run's mean lies within 2σ of the Kuo run's, and a quantity that leaves that range has moved toward the
+observed Earth where the run's distance from the observed value is the smaller of the two, and away where it is the
+larger (`PLAN.md`, "Decisions", as amended on 2 December 2026).
 
 **Each continuation repeats the operation that made the first ten years.** Those years are a chain of yearly
 segments, each started from the restart of the year before, so the continuation's exactness was tested on one
@@ -965,7 +965,156 @@ outgoing infrared away at 3.29. Two questions of section 8 stay open and bear on
 of thirty years about 66 minutes side by side on 4 processes: the step count at which the reading settles, by 8 and
 16 steps at 2.1 per e-folding, and a reference humidity nearer the 0.83 derived for ERA5, which bears on the rain and
 the vapour. A second realization of the Kuo run would test the σ of ten years, and a rate between 2.1 and 3.29 would
-place the surface temperature and the sea ice between the two runs' values.
+place the surface temperature and the sea ice between the two runs' values. Section 10 reads the lunar run with the
+mixing on.
+
+## 10. The lunar twin with the parcel's mixing, 2 December 2026
+
+The coupling boxes of section 5 took their forcing and their reference column from Terluna's turned design run
+(`A28R_301k_design_l15_snow_s938_turned_refit_precession`, years 10 to 49), which Terluna's executable made on another
+machine and kept as burned netCDF, and of which the compute machine holds read-only copies with its restarts. A twin
+of that run would be a new run of Terluna's GCM, and its difference from the baseline would hold the machine and the
+read path together with the setting, so the twin was made of the twin runs' `base` instead: the lab's own executable
+continuing that run from its state of year 49, on fifteen levels and 4 processes with an undiluted parcel, with its
+raw output at hand [code]. The twin, `moon_bm_210_n4`, holds the base's executable, its start file and 22 of its 23
+input files byte for byte, its `rainmod_namelist` differing in `EPS_BM` (0 to 2.1 per e-folding of pressure) and
+`NSUB_BM` (1 to 4) alone, and it ran its ten model years in 34.9 minutes beside section 9's three runs, with no abort
+[code; calc]. Since the base's preparation had rewritten four input files after the lab's writer recorded their
+hashes, a check tied the copied bytes to the base's run: the base's year 1, computed once more from the same start
+file, returned the base's own output, restart, ice and ocean files byte for byte [calc]. Both runs were read over
+years 6 to 10 under rules fixed before any output of the twin was read (`lab/validation/moon_parcel_mixing.json`;
+research drive, `agents/mixing_settled/`). The rules state two marks beforehand. Summed over the levels between 20 and
+70 km, the gap to CM1's raining box counts as closed where the mixing removes 0.75 to 1.25 of it, as closed in part
+from 0.25, and as left open below, in absolute temperature and with each profile taken relative to its own lowest
+level. And the lunar run tests the mechanism and sets no design climate: the base already stands apart from the
+climate that forced the boxes, under calibrations that Terluna fitted with an undiluted parcel.
+
+| The sea site's raining outputs; σ | Height in the base, km | Base, K | Twin, K | Twin less base, K | Raining box, K | The box's target, K | Base less box, K | Twin less box, K | Relative to the lowest level: base less box, K | Base less twin, K | Twin less box, K |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.119 | 96 | 198.6 | 198.3 | −0.3 | 194.1 | 195.6 | +4.5 | +4.3 | +0.9 | +3.9 | −3.0 |
+| 0.211 | 75 | 231.1 | 229.4 | −1.7 | 221.3 | 224.2 | +9.7 | +8.1 | +6.1 | +5.3 | +0.8 |
+| 0.317 | 57 | 254.2 | 252.5 | −1.7 | 240.7 | 247.7 | +13.5 | +11.8 | +9.9 | +5.4 | +4.5 |
+| 0.437 | 42 | 270.3 | 269.4 | −0.9 | 257.9 | 264.6 | +12.4 | +11.5 | +8.8 | +4.6 | +4.2 |
+| 0.567 | 30 | 280.5 | 281.4 | +0.9 | 270.3 | 276.3 | +10.1 | +11.1 | +6.5 | +2.7 | +3.8 |
+| 0.686 | 20 | 287.3 | 289.5 | +2.2 | 279.6 | 283.8 | +7.7 | +9.9 | +4.1 | +1.5 | +2.6 |
+| 0.768 | 14 | 291.1 | 294.1 | +3.0 | 286.2 | 288.3 | +4.8 | +7.9 | +1.2 | +0.6 | +0.6 |
+| 0.818 | 11 | 294.2 | 297.7 | +3.5 | 290.2 | 291.2 | +4.0 | +7.4 | +0.4 | +0.2 | +0.1 |
+| 0.994 | 0.3 | 305.7 | 309.4 | +3.7 | 302.1 | 302.1 | +3.6 | +7.3 | 0.0 | 0.0 | 0.0 |
+
+| Raining sea points within 20° of the equator; σ | Height in the base, km | Base, K | Twin, K | Twin less base, K | Raining box, K | The box's target, K | Base less box, K | Twin less box, K | Relative to the lowest level: base less box, K | Base less twin, K | Twin less box, K |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.119 | 95 | 195.6 | 195.4 | −0.1 | 194.1 | 195.6 | +1.5 | +1.4 | +1.8 | +3.7 | −1.9 |
+| 0.211 | 74 | 227.4 | 225.9 | −1.5 | 221.3 | 224.2 | +6.0 | +4.5 | +6.4 | +5.1 | +1.3 |
+| 0.317 | 57 | 250.9 | 249.2 | −1.7 | 240.7 | 247.7 | +10.2 | +8.5 | +10.5 | +5.3 | +5.2 |
+| 0.437 | 42 | 267.4 | 266.4 | −0.9 | 257.9 | 264.6 | +9.5 | +8.6 | +9.8 | +4.5 | +5.3 |
+| 0.567 | 29 | 278.3 | 278.7 | +0.4 | 270.3 | 276.3 | +8.0 | +8.3 | +8.3 | +3.2 | +5.1 |
+| 0.686 | 20 | 285.1 | 286.9 | +1.9 | 279.6 | 283.8 | +5.5 | +7.3 | +5.8 | +1.7 | +4.1 |
+| 0.768 | 14 | 289.1 | 291.6 | +2.5 | 286.2 | 288.3 | +2.8 | +5.3 | +3.1 | +1.1 | +2.1 |
+| 0.818 | 11 | 291.5 | 294.4 | +2.9 | 290.2 | 291.2 | +1.2 | +4.2 | +1.6 | +0.7 | +0.9 |
+| 0.994 | 0.3 | 301.8 | 305.3 | +3.6 | 302.1 | 302.1 | −0.3 | +3.2 | 0.0 | 0.0 | 0.0 |
+
+The first table takes the outputs at the turned Near-side Sea site whose interval rains at least 1 mm/day, 99 of the
+base's 590 and 93 of the twin's; the second takes the diagnostic's columns, 21,090 and 18,621. The box is
+`sea_imposed` over its read window, at the 75 of its 472 outputs that rain at least 1 mm/day, 69 of them in the
+afternoon, and its target is the forcing run's column at the same outputs; both are carried to the GCM's levels in
+the logarithm of σ [calc].
+
+**In absolute temperature the mixing leaves the gap aloft open; relative to each profile's lowest level it closes
+about half.** Three of the fifteen levels lie between 20 and 70 km, at σ 0.567, 0.437 and 0.317, near 30, 42 and 57
+km. There the base stands 10.1 to 13.5 K above the raining box at the site's raining outputs and 8.0 to 10.2 K above
+it over the raining tropical sea, of which 6.0 to 7.0 K is the box below its own nudging target, inside the 5 to 9 K
+of the earlier readings, and the rest the base above that target [calc]. The twin is 1.7 and 0.9 K colder than the
+base at 57 and 42 km and, at 30 km, 0.9 K warmer at the site and 0.4 K warmer over the tropical sea. Summed over the
+three levels the mixing therefore removes 1.7 K of 36.0 K at the site and 2.2 K of 27.6 K over the tropical sea,
+shares of 0.05 and 0.08, which the rules mark as left open [calc]. Taken relative to each profile's own lowest
+level, the base's excess over the box is 6.5 to 9.9 K at the site and 8.3 to 10.5 K over the tropical sea, and the
+twin's air is 2.7 to 5.4 K and 3.2 to 5.3 K colder against its lowest level than the base's, shares of 0.51 and
+0.45, which the rules mark as closed in part [calc]. Because the two forms fall in different rows, the rules draw
+no single verdict. Against the 6.0 to 7.0 K by which the box lies below its own target, the same cooling is 0.08 and
+0.11 of the sum in absolute temperature and 0.65 and 0.66 of it relative to the lowest level, and every output at
+the site beside the box's whole window gives 0.03 and 0.40 of the gap [calc]. With the neighbouring levels at 19.9
+and 74.8 km counted as well, the site's shares are 0.02 and 0.55, in the same rows [calc].
+
+**The two forms part because the twin's lower air warms.** The twin's lowest level stands 3.7 K above the base's at
+the site's raining outputs and 3.6 K above it over the raining tropical sea, and the difference falls with height
+through zero between 30 and 42 km. The mixing thus steepens the fall of temperature from the lowest level to 57 km
+by 5.4 and 5.3 K, as it steepens the Earth control's raining tropics, and the twin's warmer surface takes back all
+but 1.7 K of that cooling at 57 km and the whole of it at 30 km [calc; int].
+
+| Years 6 to 10 | Columns (share of sea-point intervals) | Rain within 20°, mm/day (convective share) | σ 0.85–0.5, per e-folding: median (quartiles); mean column | Layer's relative humidity | By the Earth marks, carried per e-folding |
+|---|---|---|---|---|---|
+| The twin runs' `base`, undiluted parcel | 21,090 (0.15) | 4.48 (0.86) | −0.60 (−1.17, 0.16); −0.47 | 0.72 | near the undiluted reading |
+| The twin, 2.1 per e-folding on four steps | 18,621 (0.13) | 4.93 (0.91) | 1.76 (1.38, 2.15); 1.80 | 0.64 | inside the range |
+| ERA5, carried from Earth per e-folding [lit] | | | 1.27; 1.23 to 3.29 | about 0.83 [read: section 6] | |
+
+| σ | 0.818 | 0.768 | 0.686 | 0.567 | 0.437 | 0.317 | 0.211 |
+|---|---|---|---|---|---|---|---|
+| Mean column's air less the zero-buoyancy state at ERA5's fit, K: `base` | +1.0 | +1.2 | +2.0 | +3.8 | +5.3 | +6.3 | +7.5 |
+| The twin | +0.9 | +0.7 | +0.7 | +0.8 | +0.8 | +0.5 | +1.5 |
+| Columns' mean air less the fine undiluted parcel, K: `base` | +0.6 | +0.6 | +0.9 | +1.9 | +2.3 | +1.9 | +2.3 |
+| The twin | +0.4 | −0.1 | −0.7 | −1.7 | −3.4 | −6.1 | −7.0 |
+
+**The diagnostic moves from the undiluted reading into the range carried from ERA5.** At σ 0.85 to 0.5 the base
+reads −0.60 per e-folding in the median and −0.47 on the mean column, the reduction made again here returning
+section 6's reading with no difference, and the twin reads 1.76 and 1.80, inside the 1.23 to 3.29 that ERA5's range
+gives when it is carried from Earth per e-folding [calc; lit]. In kelvin the base's mean column stands 3.8, 5.3 and
+6.3 K above its zero-buoyancy state at ERA5's fit at σ 0.567, 0.437 and 0.317, and the twin's stands 0.8, 0.8 and
+0.5 K above its own [calc]. The twin's upper air is also the drier: the layer's relative humidity falls from 0.72 to
+0.64, and the mean column's at σ 0.437 and 0.317 from 0.68 to 0.49 and 0.48, while the columns read, 0.88 as many
+as the base's, rain 20.8 mm/day against 15.6 [calc].
+
+| The sea site, years 6 to 10 | Vapour's fall by night, g/kg | Lowest level's excess by night, K | θe_B by night, K | B_L by night, K | Rain, mm/day | Night's rain, mm/day | Night's share of the rain |
+|---|---|---|---|---|---|---|---|
+| The twin runs' `base` | 6.30 | 5.91 | 331.6 | −10.2 | 1.29 | 0.41 | 0.17 |
+| The twin | 8.50 | 8.35 | 344.5 | −11.4 | 1.56 | 0.65 | 0.20 |
+| Twin less base; the base's yearly spread | +2.20; 0.11 | +2.44; 0.13 | +12.9; 1.1 | −1.2; 0.24 | +0.27; 0.47 | +0.24; 0.27 | +0.04; 0.11 |
+| By the twin runs' noise rule | an effect | an effect | an effect | an effect | within the noise | within the noise | within the noise |
+| The forcing climate, Terluna's years 45 to 49 [read: section 5's record] | 5.09 | 4.56 | 321.7 | −8.9 | 0.88 | 0.12 | 0.09 |
+| `sea_imposed`: evening; after midnight [read: section 5's record] | 3.92; 5.23 | 2.21; 3.16 | 322.7; 323.0 | +2.0; +2.3 | 1.16 | 0.23 | 0.10 |
+
+**By night the two measures of the low air move away from the boxes.** The vapour's fall from the lowest level to
+σ 0.85 grows from 6.30 to 8.50 g/kg and the lowest level's excess from 5.91 to 8.35 K, each eighteen to twenty times
+the base's yearly spread, where the imposed box holds 3.9 to 5.2 g/kg and 2.2 to 3.2 K through the night and the forcing
+climate 5.09 g/kg and 4.56 K; θe_B rises by 12.9 K with the warmer and moister surface air [calc; read]. The night's
+rain, 0.65 against 0.41 mm/day, and its share of the lunar day's rain, 0.20 against 0.17, differ by less than the
+base's own yearly spread, 0.27 mm/day and 0.11, so these years separate no effect of the mixing on the night's rain
+[calc].
+
+| Years 6 to 10 | Surface temperature, K | Its trend, K a year | Column vapour, kg/m² | Rain, mm/day (convective share) | Cloud cover | Absorbed sunlight, W/m² | Outgoing infrared, W/m² | Net at the top, W/m² | Sea ice and snow | Largest wind, share of the advective limit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| The twin runs' `base` | 303.96 | +0.16 | 360.5 | 2.53 (0.84) | 0.473 | 203.6 | 201.7 | +1.89 | none | 0.66 |
+| The twin | 307.22 | +0.32 | 360.1 | 2.88 (0.90) | 0.430 | 210.3 | 207.1 | +3.26 | none | 0.72 |
+| Twin less base (in the base's yearly spread) | +3.26 (13) | | −0.4 (0.04) | +0.35 (14) | −0.043 (9) | +6.7 (18) | +5.3 (5.9) | +1.37 (2.4) | | |
+
+**The mixing that cools the Earth control warms the lunar run.** Over years 6 to 10 the twin is 3.26 K warmer at the
+surface than the base and warms twice as fast, by 0.32 against 0.16 K a year, under a net gain of 3.26 against 1.89
+W/m² at the top; from year 1 to year 10 it rises from 303.10 to 307.83 K where the base rises from 301.52 to 304.25
+K [calc]. It absorbs 6.7 W/m² more sunlight under 0.043 less cloud cover, rains 0.35 mm/day more with a convective
+share of 0.90 against 0.84, and holds 360.1 kg/m² of column vapour against the base's 360.5 although its surface is
+the warmer, its upper air being the drier [calc]. On Earth the same setting, set against the undiluted Betts–Miller run
+of section 8, cooled the surface by 6.0 K with 0.033 more cloud cover and 9.3 W/m² less absorbed sunlight, so the
+cloud cover answers the mixing with opposite signs on the two worlds; these runs leave open whether the lunar sign
+belongs to the Moon's deep troposphere and long day or to Terluna's calibrations, which were fitted with an
+undiluted parcel [calc; int]. Neither lunar run holds sea ice or snow, every value is finite, and the largest wind
+of any record reaches 0.72 of the advective limit in the twin against 0.66 in the base [calc].
+
+**Limits.** Fifteen levels put three between 20 and 70 km. Each run is one realization of ten years from Terluna's
+year 49, read over five, and both still warm, the twin at twice the base's rate, so the twin's absolute temperatures
+belong to an unsettled state farther from the 301 K of the design than the base's [calc]. The base itself stands 4.2
+to 6.5 K above the box's nudging target between 20 and 70 km and 3.6 K above it at the lowest level, the lab's lunar
+GCM having left the climate that forced the boxes. CM1's box is a comparison and no measurement: one realization of
+32 × 32 columns at 6 km under imposed ascent, read over two solar days, raining in the afternoon, and standing below
+its own target aloft. The GCM's raining outputs are means over 71.5 hours selected by rain alone, the box and the
+GCM meet on σ with heights that differ by 0.7 to 2.1 km at the three levels counted, and the share relative to the
+lowest level holds the difference of the two runs' lowest-level temperatures. ERA5's range is carried from Earth
+per e-folding of pressure. Nothing here is a statement about the Moon's real climate.
+
+**What follows** [prop]. The twin gives the mechanism's reading: a parcel that mixes at a rate inside ERA5's range
+steepens the lunar profile by about half of what separates the base from the raining box, and a warmer surface takes
+most of that cooling back in absolute temperature. A comparison aloft in absolute temperature therefore needs the two
+models on one surface climate: a lunar run with the mixing on whose calibrations are refitted toward the design
+temperature, a pass of the plan's fixpoint at about three hours for 20 years on fifteen levels, and boxes forced from
+that run. Both wait on section 9's question, since the lunar runs take the rate that the Earth control accepts.
 
 ## First steps, at the author's word [prop]
 
