@@ -1236,7 +1236,110 @@ runs of ten lunar years, about 35 minutes. A low cover that rises with the mixin
 0.043, gives the lunar sign to the threshold's profile; a fall that persists gives it to the dry free air. And the
 Earth pair on the Moon's fifteen levels: two runs of ten years, about 35 minutes by the ten-level runs' 22 minutes
 scaled with the level count. A rise in low cloud that persists clears the level set, and one that vanishes gives
-Earth's sign to its ten levels. Both wait on the author's word.
+Earth's sign to its ten levels. Both wait on the author's word. Section 12 reports both pairs.
+
+## 12. The critical humidity by height and the Earth pair on fifteen levels, 2 December 2026
+
+Section 11's two pairs ran side by side on the compute machine, ten model years each on 4 processes in 45 to 49
+minutes without an abort, under rules fixed before any of the four existed
+(`lab/validation/cloud_threshold_and_levels.json`; research drive, `agents/cloud_threshold/`) [code; calc]. The lunar
+pair repeats the twin runs' `base` and section 10's twin from the same start with six entries of `RCRIT` added: each
+level of the low group takes PlaSim's rule at exp(−z / 8 km) in place of σ, z being the layer's height in the base's
+global-mean column, and each run's printed namelist holds the fifteen values [code]. The Earth pair repeats section
+8's undiluted run and its run at 2.1 per e-folding on four steps on the Moon's fifteen σ levels, written through
+`NEQSIG`, `SIGH` and `TFRC` with the lunar runs' executable (build `61b9513fa4fc3c43`, whose manifest holds the
+ten-level build's archive, 23 patches, flags and precision) and with every other entry kept [code]. CM1's five
+coupling boxes were read beside them for cloud by height. The marks are section 11's, with three more fixed
+beforehand: a second layer stands where the cover below σ 0.92 reaches 0.02 and exceeds its partner's by 0.01; the
+base climate is changed where the undiluted run by height departs from `base` by more than twice the base's yearly
+spread s in surface temperature or absorbed sunlight; and CM1 forms low cloud where its raining box holds a cloud
+fraction of 0.01 below 3 km in a tenth of its outputs.
+
+| The Moon's low group; σ | 0.818 | 0.855 | 0.889 | 0.924 | 0.954 | 0.977 | 0.994 |
+|---|---|---|---|---|---|---|---|
+| Height in the base's global mean, km [calc] | 10.7 | 8.4 | 6.3 | 4.3 | 2.6 | 1.2 | 0.3 |
+| Critical humidity on σ; by height [code; calc] | 0.85; 0.85 | 0.855; 0.85 | 0.889; 0.85 | 0.924; 0.85 | 0.954; 0.85 | 0.977; 0.857 | 0.994; 0.961 |
+| Cloud fraction, undiluted, years 6 to 10: on σ; by height | 0.032; 0.032 | 0.027; 0.030 | 0.017; 0.023 | 0.013; 0.022 | 0.004; 0.011 | 0.002; 0.005 | 0.002; 0.002 |
+| Twin less base: on σ; by height | −0.017; −0.017 | −0.016; −0.019 | −0.009; −0.012 | −0.004; −0.008 | −0.001; −0.003 | 0.000; −0.001 | 0.000; 0.000 |
+| Relative humidity by height: undiluted; twin less base | 0.68; −0.108 | 0.66; −0.106 | 0.65; −0.095 | 0.65; −0.076 | 0.66; −0.058 | 0.65; −0.041 | 0.67; −0.016 |
+
+| Years 6 to 10 | Surface, K | Cloud cover | High, middle and low cover | Low group: σ 0.8 to 0.92; σ ≥ 0.92 | Absorbed sunlight, W/m² | Cloud's effect in sunlight, W/m² | Net at the top, W/m² |
+|---|---|---|---|---|---|---|---|
+| Moon, twin less base, on σ (section 11) | +3.26 | −0.043 | −0.029, −0.003, −0.036 | −0.034; −0.005 | +6.72 | +6.71 | +1.37 |
+| Moon, twin less base, by height (in s) | +3.52 (13) | −0.043 (9) | −0.027, −0.003, −0.042 | −0.038; −0.010 | +7.42 (24) | +7.36 | +1.64 |
+| Moon, undiluted by height less `base` (in the base's s) | −0.38 (1.5) | +0.012 (2.6) | +0.005, 0.000, +0.017 | +0.006; +0.016 | −1.40 (3.7) | −1.35 | −0.01 |
+| Earth, mixing less undiluted, ten levels (section 11) | −6.03 | +0.032 | −0.040, −0.012, +0.073 | +0.003; +0.074 | −9.30 | −5.32 | −1.47 |
+| Earth, mixing less undiluted, fifteen levels (in s) | −1.86 (2.9) | +0.013 (3.8) | −0.020, −0.033, +0.046 | +0.038; +0.009 | −0.92 (1.7) | −0.04 | +0.29 |
+
+**The lunar sign is the dry free air's.** Under the thresholds by height the mixing lowers the lunar cover by 0.043,
+as on PlaSim's thresholds, and the low group by 0.042 against 0.036, 33 times the undiluted run's yearly spread.
+Neither alternative of section 11's mark is met, since the low cover falls and the total falls by twice the 0.0215
+of the mark [calc]. The twin absorbs 7.42 W/m² more sunlight, 7.36 of it through the cloud's effect, and is 3.52 K
+warmer, each a little above the earlier pair's 6.72 W/m² and 3.26 K. As in section 11, the day side holds −0.032 of
+the cover and the afternoon −0.027, the first lunar day holds −0.024, and the relative humidity falls by 0.08 to 0.11
+from σ 0.818 to 0.924, under thresholds of 0.85 at each of those levels [calc].
+
+**The lower thresholds add cloud between 1.2 and 6.3 km and cool the base, and the lowest level stays below its
+threshold.** In the undiluted run the cover gains 0.006, 0.009, 0.007 and 0.003 at σ 0.889 to 0.977, so the cover
+below σ 0.92 is 0.036 against 0.020: 0.058 against 0.029 over the sea and 0.022 against 0.015 over the land, larger in
+every quarter of the lunar day and largest in the afternoon, at 0.058 [calc]. By the mark a second layer stands; in
+the global mean the cover still falls at every step from σ 0.818 to the ground, so the gain deepens the present
+layer downward, and the lowest level keeps 0.002 at a relative humidity of 0.67 under its threshold of 0.961 [calc;
+int]. This cloud answers the mixing as the layer above it does, with a fall of 0.010 (12 s), where Earth's low cloud
+rises; in the three leading records, with the surfaces within 0.5 K, it is 0.004 larger with the mixing [calc]. The
+undiluted run by height absorbs 1.40 W/m² less sunlight than `base` (3.7 s) under 0.012 more cover and is 0.38 K
+colder (1.5 s), so the mark counts the base climate as changed, through the sunlight; over years 6 to 10 it warms by
+0.17 K a year where `base` warms by 0.16 [calc].
+
+**On fifteen levels Earth's low cloud still rises, and the cooling is a third of the ten-level pair's.** The low
+group gains 0.046 with the mixing, 8.3 s and 0.63 of the ten-level pair's 0.073, so the mark clears the level set of
+the sign of Earth's low cloud [calc]. The rise lies at σ 0.82 to 0.89 (+0.013, +0.020, +0.013), with the relative
+humidity rising from σ 0.855 down, and the cover below σ 0.92 gains 0.009, where the ten levels gained 0.071 on their
+one level at σ 0.924. The quantities set beside the mark follow the level set: the total cover rises by 0.013 against
+0.032, the cloud's effect in sunlight changes by −0.04 against −5.32 W/m², the absorbed sunlight by −0.92 against
+−9.30 W/m² and the surface by −1.86 against −6.03 K, and across the first thirty days the cover falls by 0.015 where
+it rose by 0.009 [calc]. A fit of the albedo's change on the groups' covers gives the low group's rise 3.7 W/m² of
+reflected sunlight on fifteen levels and 6.9 on ten, and gives the falls of the middle and high cover 3.5 W/m²
+returned against 1.6 (r² 0.89 and 0.73) [calc; int]. The pair convects as the ten-level one does: the zero-buoyancy
+diagnostic at 850 to 500 hPa reads −0.069 per km in the median and on the mean column with an undiluted parcel
+(172,123 columns) and 0.226 and 0.180 with the mixing (86,769), beside −0.058 and −0.070 (173,202) and 0.227 and
+0.176 (98,016) on ten levels, in the same rows of the marks [calc]. Over years 6 to 10 the undiluted run on fifteen
+levels is 1.94 K warmer than its ten-level partner, and the two fifteen-level runs still warm by 0.41 and 0.46 K a
+year [calc].
+
+| CM1 box (rain over solar days 2 to 4, mm/day) | `sea_imposed` (1.16) | `sea_dgw_self` (0.12) | `sea_dgw` (0.15) | `sea_dgw_planet` (0.14) | `sea_wtg` (0.00) |
+|---|---|---|---|---|---|
+| Outputs of 472 with cloud below 3 km | 0 | 0 | 0 | 0 | 0 |
+| Lowest level with a cloud fraction of 0.01, km (outputs; their median, km) | 10.0 (70; 11.8) | 12.7 (20; 13.8) | 5.3 (139; 7.3) | 5.7 (168; 7.3) | 9.3 (29; 9.3) |
+| Relative humidity of the mean state below 3 km | 0.68 | 0.62 | 0.71 | 0.71 | 0.66 |
+
+**CM1's boxes hold their lowest cloud at 5.3 km.** In each box, at each of the 472 three-hourly outputs of solar
+days 2 to 4 and each of the 22 levels below 3 km, CM1 counts no grid point with 10⁻⁶ kg/kg of cloud water or cloud
+ice [calc; code]. The box that rained holds cloud from 10.0 km upward, in the afternoon, and two of the four that
+dried hold it from 5.3 and 5.7 km upward, by evening and night. Over the sea site the GCM's cover at σ 0.954, 0.977
+and 0.994 is 0.006, 0.004 and 0.002 in `base`, 0.009, 0.002 and 0.001 in the twin, 0.018, 0.005 and 0.002 in the
+undiluted run by height, and 0.035, 0.004 and 0.002 in its twin, which holds 0.101 at σ 0.954 after midnight; the
+relative humidity there is 0.66 to 0.74 in the four runs. CM1 therefore lies nearest the runs on PlaSim's thresholds:
+the mark's distance over the three lowest layers and the four quarters is 0.004 for each of them, 0.009 for the
+undiluted run by height, a margin inside the 0.005 that the rules leave undecided, and 0.014 for its twin [calc].
+
+**Limits.** Each run is one realization of ten years, read over five. The lunar runs still warm, and the fifteen-level
+Earth runs are unsettled after a cold start, on a level set made for another world whose lowest layer is about 100 m
+deep on Earth, under the ten-level pair's depth test and friction, and on a base climate 1.9 K warmer than the
+ten-level pair's. The thresholds by height take one height for each layer and an Earth scale height of 8 km, and the
+eight levels above the low group keep PlaSim's values. The lunar records are means over 71.5 hours, relative humidity
+is computed from interval means, and group covers are random overlaps of those means. CM1's boxes are comparisons
+under imposed couplings and no measurement: one realization each of 32 × 32 columns at 6 km, read over two solar days
+and forced by Terluna's design climate, with cloud counted where the mean of a 6 km grid point holds it, so narrower
+cloud escapes the count. Nothing here is a statement about the Moon's real climate.
+
+**What follows** [prop]. The lunar sign of section 10 stands under either profile, so the lunar fixpoint with the
+mixing on keeps its place, and PlaSim's thresholds on σ stay in the lunar runs until a resolved reference holds low
+cloud. Two entries are proposed for the defect log, their text in the record: the critical humidity laid on σ, which
+moves the lunar base by 1.4 W/m² of absorbed sunlight, and the ten levels' single layer for the low cloud, on which
+the Earth control cools by 6.0 K with the mixing where fifteen levels give 1.9 K. Since the plan's gate read that
+cooling on ten levels (section 9), the fifteen-level Earth pair continued to year 30, about 90 minutes side by side,
+would give the gate a second level set. Each waits on the author's word.
 
 ## First steps, at the author's word [prop]
 
