@@ -339,7 +339,8 @@ def test_patch_14_at_its_default_runs_byte_for_byte_as_the_build_without_it(thir
     """Earth's control over two days. The folder the adapter writes for the build of patches 01-13, whose rainmod
     namelist names none of patch 14's entries, gives the same output and restart under the build of patches 01-14,
     where NEVAPPREC keeps PlaSim's own 1, and so do the folders written for that build with PlaSim's constant, as a
-    first run and with the released model's values stated as calibrations. With the rain evaporated from its drops'
+    first run and with the released model's values stated as calibrations beside the control's own Rayleigh scale,
+    which its first run writes from its scenario (defect log B16). With the rain evaporated from its drops'
     sizes, by the fall law of Earth's own air and births made up for the test, the folder differs in rainmod's
     namelist and the table alone, and the output changes. Without its table that run stops with PlaSim's abort
     message. Each run's files are removed once their hashes are taken."""
@@ -351,10 +352,14 @@ def test_patch_14_at_its_default_runs_byte_for_byte_as_the_build_without_it(thir
     rain = ex.RainDrops.from_settings(rain_drops.settings(air, MADE_UP_BIRTHS))
     assert (rain.self_collection_m3_kg_s, rain.density_exponent) == (5.78, 0.0)        # Morrison's own, in Earth's air
     executables = {'thirteen': _executable(thirteen_build, thirteen), 'fourteen': _executable(fourteen_build, fourteen)}
-    first, later = ex.Calibrations.identity(), ex.Calibrations(**RELEASED)
+    # A later run takes its calibrations' Rayleigh scale, so the calibrations state the scale the control's first run
+    # writes, and the four folders keep one radmod namelist.
+    released = {**RELEASED, 'rayleigh_scale': CONTROL['sunlight']['rayleigh_scale']}
+    first, later = ex.Calibrations.identity(), ex.Calibrations(**released)
+    assert ex.rayleigh_scale(CONTROL, first)[0] == ex.rayleigh_scale(CONTROL, later)[0] == 3.6522
     written = {'thirteen': (thirteen, first), 'default': (fourteen, first),
                'gamma': (_plain(fourteen, 'gamma'), later),
-               'sized': (_plain(fourteen, 'drop_sizes'), ex.Calibrations(**RELEASED, rain_drops=rain))}
+               'sized': (_plain(fourteen, 'drop_sizes'), ex.Calibrations(**released, rain_drops=rain))}
     for name, (run, calibrations) in written.items():
         ex.write_run(tmp_path / name, EARTH, CONTROL, run, calibrations=calibrations, store=STORE)
     # The folders differ in rainmod's namelist alone, and the drops' folder holds the table besides, so that a change
