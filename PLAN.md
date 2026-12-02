@@ -323,9 +323,24 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   model's own balance on ten levels, with a slab sea that carries no heat and sea ice that falls from 18.6 to
   8.8 million km² in ten years, and CO2 at 400 ppm adds 0.6 to 1.5 W/m². The lab has made no Earth run of the
   released configuration (stage 8), and its planned comparison passes the star file to both runs, which would
-  share the coefficient. Proposed, awaiting the author's word: the control with `RAYSCALE` 3.6522, which restores
-  a coefficient of 1.0, and the control with no star file, 360 ppm of CO2 and 1,367 W/m², about 20 minutes side
-  by side; the defect log's B16 takes the cause with that record.
+  share the coefficient.
+- Two runs of 2 December 2026 sized that cause (`lab/validation/earth_control_warmth.json`; defect log B16;
+  `lab` 2ed9ba8). The control with `RAYSCALE` 3.6522, which restores a coefficient of 1.000, holds 290.81 K over
+  years 6 to 10 where the control held 295.85 K, so the coefficient made 5.04 K, 64% of the control's excess over
+  288 K, and the corrected run absorbs 239.5 W/m² of sunlight against the observed 240.9. The control without a
+  star file, at 360 ppm of CO2 and 1,367 W/m², holds 291.23 K, a first reading of the released model's Earth in
+  the lab. Both still warm by 0.18 to 0.19 K a year, toward an estimated 291.2 to 292.0 K. The 2.8 to 3.2 K that
+  remain lie in the infrared budget of the model as released on ten levels, which at 288.0 K emits 233.1 W/m²
+  against the observed 240.1; the corrected runs also hold 37 to 38 kg/m² of vapour against the observed 25,
+  3.3 mm/day of rain against 2.7, a tropical sea 4.2 K above PlaSim's own file and more sea ice than its
+  climatology, the marks of a slab sea that carries no heat. Limits: ten levels, ten years from a cold start, one
+  realization of each run, observed values as literature values. B16 now gives the cause in the code and proposes
+  a repair with no patch written: an Earth-like control states `RAYSCALE` as the reciprocal of the coefficient
+  `solarini` prints for its star file, and a later patch behind a switch evaluates the blackbody on the
+  wavelengths it is integrated over, which gives 0.930 for the Sun and calls for a new fit of the Open Moon's
+  `RAYSCALE`. Awaiting the author's word: the reciprocal as the rule for Earth-like controls, and the convection
+  runs of the two entries above made again on the corrected control, with and without the parcel's mixing, read
+  against the observed Earth at the surface and aloft.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
