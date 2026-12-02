@@ -462,6 +462,28 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     section 12. Cloud's absence below 3 km follows from that lifting and reads little about the GCM's
     thresholds. The box that rained holds its lowest cloud at 9.3 km, about 4 km above its saturation level, and
     whether a 6 km grid lifts surface air that far is untested, which is the question a finer grid takes up.
+- The raining sea box ran on a 2 km grid the same day, through its first lunar daytime (`lab` bcdc801;
+  `lab/validation/fine_grid_box.json`; `lab/design/gap_series.md`, section 13). The study `open-moon-fine-grid`
+  adds one case to the coupling study, `sea_imposed_2km`, changed in the grid alone: 96 × 96 columns of 2 km over
+  the same 192 km square, at a third of the time step. Its 15 model days took 2.52 hours on 16 threads, about
+  10 minutes a model day, and were read against the 6 km box over the same hours.
+  - **Cloud.** On either grid no output holds cloud within 1.5 km of the level at which the surface air
+    saturates, 4.8 km at 6 km and 5.3 km at 2 km, or any cloud below 12 km. The rain is equal, 0.138 mm/day, and
+    falls from layer cloud above 20 km.
+  - **Lifting.** The 2 km grid resolves the boundary layer's overturning and carries 44 W/m² of vapour on its
+    resolved motion at 1 km, where the 6 km grid carries 20. Above the mixed layer, 1.1 to 2.2 km deep, the boxes
+    agree: a layer whose relative humidity falls to 0.43 near 2.5 km keeps the surface air some 3 km short of its
+    saturation level. Between the grids the air from 4 to 12 km stays within 0.2 g/kg and 0.1 K, and the
+    temperature profile's shape between 20 and 70 km agrees within 0.2 K.
+  - **What the stretch covers.** Neither box convects from its lower air before sunset. The first deep
+    convection opens after sunset with its cloud at 12.7 km on both grids, about 7 km above the surface air's
+    saturation level, in air at a relative humidity of 0.88. Across this stretch the 6 km grid's width is cleared
+    as the cause of the missing low cloud; the settled afternoons, in which the 6 km box rains from cloud at
+    9.3 km upward, lie outside it. Each box is one realization in its first lunar daytime.
+  - **Open with the author:** the 2 km box, paused at day 15, continued to day 45, about 5.0 hours on 16 threads,
+    which reaches the second afternoon, where the 6 km box convects; and a reading of the 6 km box's solar days
+    2 to 4, with no machine time, for the air its cloud condenses from, the surface parcel or the moist air above
+    8 km.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
