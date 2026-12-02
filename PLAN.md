@@ -387,6 +387,33 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   is Terluna's two-dimensional ring of the equator made three-dimensional and left free; and the GCM at T42,
   about 4 hours for ten model years, which needs the Moon's surface files at that resolution. No work on any of
   them starts before the author's word.
+- The Earth runs were settled and the mixing was read on the Moon on 2 December 2026 (`lab` e611a2b;
+  `lab/validation/earth_convection_settled.json` and `moon_parcel_mixing.json`; `lab/design/gap_series.md`,
+  sections 9 and 10).
+  - **Earth, years 21 to 30 of thirty.** The corrected control holds 291.88 K under Kuo's scheme, 290.25 K with
+    the parcel's mixing at 2.1 per e-folding and 288.17 K at 3.29, against an observed 288 K, each with a trend
+    under 0.02 K a year; column vapour 38.6, 33.6 and 29.4 kg/m² against 25; rain 3.31, 3.47 and 3.32 mm/day
+    against 2.7; tropical sea 304.5, 302.5 and 301.0 K against 299.6; sea ice 20.5, 26.3 and 32.6 million km²
+    against 20.9. The mixing runs keep 0.226 and 0.295 per km of entrainment, inside ERA5's range. By the gate's
+    second clause each rate moves the surface temperature, the vapour and the tropical sea toward the observed
+    Earth and the sea ice away, with the rain and the cloud cover away at 2.1 and the absorbed sunlight and the
+    outgoing infrared away at 3.29. The case is mixed, so its acceptance is the author's and stays open. Settled,
+    Kuo's run stands 3.9 K above the observed Earth, 1.1 K more than its ten years showed.
+  - **The Moon.** A twin of the twin runs' `base`, changed in the mixing alone (2.1 on four steps), reads 1.76
+    per e-folding at σ 0.85 to 0.5 where the base reads −0.60, and its raining air stands 0.5 to 0.8 K above the
+    zero-buoyancy state where the base stands 3.8 to 6.3 K above it. Relative to each profile's lowest level the
+    mixing closes 0.45 to 0.51 of the gap to CM1's raining box between 20 and 70 km; in absolute temperature it
+    closes 0.05 to 0.08, because the twin's surface warms by 3.26 K and warms twice as fast as the base, under
+    0.043 less cloud cover and 6.7 W/m² more absorbed sunlight. The cloud cover answers the mixing with opposite
+    signs on the two worlds: on Earth the same setting cooled the surface by 6.0 K under 0.033 more cloud. By
+    night the vapour's fall and the lowest level's excess move away from the boxes (6.30 to 8.50 g/kg and 5.91 to
+    8.35 K), and the night's share of rain stays within the noise. Limits: one realization of ten years from
+    Terluna's year 49, both runs still warming, a base that already stands 4 to 6 K above the climate that forced
+    the boxes, and Terluna's calibrations, fitted with an undiluted parcel.
+  - **Open with the author:** the acceptance of a mixing rate on Earth; why the lunar cloud cover falls with the
+    mixing, which a reading of the two runs' cloud by level and latitude would take up with no new run; and a
+    lunar comparison on one surface climate, which needs the calibrations refitted with the mixing on, a pass of
+    the fixpoint of about three hours, and boxes forced from that run.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
