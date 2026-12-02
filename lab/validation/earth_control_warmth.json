@@ -1,0 +1,1179 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the Earth control's warmth: the reading of its budget (2 December 2026), the cause found in solarini's Rayleigh coefficient under a star file, and two ten-year runs that size it, each the control again (T21, ten levels, 4 processes, Kuo, identity calibrations, a cold start) with the stated namelist entries changed",
+ "made": "2026-12-02",
+ "made_by": "scripts kept on the research drive (agents/earth_warmth/scripts: budget.py and calc.py, the reading; agents/earth_rayleigh/scripts: prepare_runs.py, run_earth.sh, reduce_runs.py and read_runs.py on the compute machine, the yearly means through the reading's own budget.py loaded as it stands; make_record.py on the laptop)",
+ "evidence": "two new model runs and one read in place, one realization each, with calculations on their yearly means under rules fixed before any new output was read; the coefficient is read from the model's print and recomputed from the run's star file; observed values are literature values, the CERES fluxes as the reading recalled them, and the sea ice and the tropical sea are compared with PlaSim's own climatology files. A passing run checks the code's arithmetic; the comparison with the observed Earth is a reading of one model at T21 on ten levels, ten years from a cold start",
+ "rules": "# The Earth control's warmth and the Rayleigh coefficient: rules fixed before any new output is read\n\nThe lab's Earth control of the GCM (`agents/twin_runs/runs/earth_control`: ExoPlaSim 3.4.2 with the lab's series, T21,\nten levels, 4 processes, Kuo, identity calibrations, ten model years from a cold start) holds 295.85 K over years\n6–10, 7.85 K above 288 K, and is still warming `[read: agents/earth_warmth/readings.json]`. The reading of 2 December\n2026 found that `solarini` computes a Rayleigh coefficient of 0.27380592547901383 from the run's star file, where\nPlaSim's Earth value is 1.0, and inferred that this fault makes most of the excess `[read: agents/earth_warmth/report.md]`.\nTwo runs test the inference. These rules fix the runs, the years, the quantities, the observed values and the marks.\nThe control's numbers are known from the reading; no output of either new run exists as these rules are written.\n\n## The runs\n\nEach new run is the control again: the control's executable (sha256 `424e6163…`), the control's 34 input files by\ntheir recorded hashes, a cold start, 4 processes at nice 10, ten model years in yearly segments of 17,520 steps,\ndaily means. The entries below are the whole difference; `scripts/prepare_runs.py` writes each folder from the\ncontrol's files, changes these entries alone and records the files that differ.\n\n| Run | Changed entries | Meaning |\n|---|---|---|\n| `earth_control` | none | read in place |\n| `earth_rayleigh` | `radmod_namelist`: `RAYSCALE` 1.0 to 3.6522 | the star file kept; the coefficient multiplied back to 1.000 |\n| `earth_released` | `radmod_namelist`: `NSTARFILE` 1 to 0, `CO2` 400.0 to 360.0; `planet_namelist`: `GSOL0` 1361.0 to 1367.0 | the model's own treatment of sunlight: with `NSTARFILE` 0 and `NSTARTEMP` 0 the code skips `solarini`, so the coefficient stays at the declared 1.0, the bands at 0.517 and 0.483, and the surface albedo on the single-band path (`radmod.f90`, the branch after `nstarfile > 0`) |\n\nBefore the long runs, a two-step copy of each folder runs once, and the coefficient the model prints in it is read\nas a check of the settings. A run that aborts is a result: its year, its message and its settings are recorded, and\nits settings stay as stated.\n\n## Years\n\nYear 1; the mean of years 6–10; and each of the ten years.\n\n## Quantities\n\nYearly means of the daily means in the raw output, weighted by the Gaussian grid's areas, by the reading's routines\n(`agents/earth_warmth/scripts/budget.py`: `year_means`, `means`), over the globe and over 30° S–30° N:\n\n| Quantity | From (PlaSim's codes) | Unit |\n|---|---|---|\n| Surface temperature | 139 | K |\n| Column vapour | 230 | kg/m² |\n| Rain | 142 + 143, large-scale and convective | mm/day |\n| Cloud cover | 164 | share |\n| Absorbed sunlight | 178 | W/m² |\n| Reflected sunlight | −203 | W/m² |\n| Planetary albedo | reflected over absorbed plus reflected | share |\n| Outgoing infrared | −179 | W/m² |\n| Net at the top | 178 + 179 | W/m² |\n| Sea ice | mean cover (210) times 510.1 million km², by hemisphere and in all | million km² |\n\nThe Rayleigh coefficient is the value each run prints in `MOST_DIAG.00001`. A run with `NSTARFILE` 0 prints no such\nline, since `solarini` is skipped; its coefficient is the declared 1.0 (`radmod.f90:118`), and the absence of the line\nis recorded.\n\n## Observed values, as literature values\n\n| Quantity | Value | Source |\n|---|---|---|\n| Surface temperature | 288 K | `[lit: standard value]` |\n| Absorbed, reflected sunlight; planetary albedo | 240.9, 99.1 W/m²; 0.291 | `[lit: CERES EBAF Ed4.0, July 2005–June 2015, Loeb et al. 2018, J. Climate 31, 895; the fluxes as the reading recalled them]` |\n| Outgoing infrared; net at the top | 240.1; +0.71 W/m² | `[lit: the same]` |\n| Column vapour | 25 kg/m² | `[lit: standard value]` |\n| Rain | 2.7 mm/day | `[lit: GPCP's global mean, as recalled]` |\n| Cloud cover | 0.68 | `[lit: Rossow and Schiffer 1999, as the reading recalled it]` |\n| Sea ice | 20.9 million km² | `[read: PlaSim's climatology file N032_surf_0210.sra, the reading's value]` |\n| 30° S–30° N | the sea temperature of PlaSim's file `N032_surf_0169.sra` over sea points | `[read]`; observed budgets by latitude band are outside this study, so the tropics are read run against run |\n\nNo outside data are downloaded.\n\n## Marks\n\n1. **The fault's share.** The control's excess is its surface temperature over years 6–10 less 288 K, 7.85 K. The\n   fault accounts for most of the excess where `earth_rayleigh` removes more than half of it: where its mean over\n   years 6–10 lies below 291.93 K. At or above 291.93 K the fault accounts for half or less, and the released model's\n   own balance holds the larger share.\n2. **The budget's split.** Against the observed Earth, in year 1 and over years 6–10: the sunlight share is absorbed\n   sunlight less 240.9 W/m², the infrared share is 240.1 W/m² less the outgoing infrared, and their sum is the net at\n   the top less 0.8 W/m² (the observed net of the two rounded fluxes). The same shares are read at 288.0 K from the\n   fits of absorbed sunlight and outgoing infrared on the surface temperature over years 2–10; where 288.0 K lies\n   more than 1 K outside the fitted years' temperatures, the value is marked as an extrapolation.\n3. **The settled temperature.** The reading's fit: a least-squares line of the yearly net at the top on the yearly\n   surface temperature, over years 2–10 and over years 5–10, each crossing zero net at its settled temperature; the\n   two crossings are given as a range. Where a fit's slope is zero or positive, or the fitted years span less than\n   0.3 K, that fit gives no estimate, and year 10's temperature stands beside the mean net of years 6–10.\n4. **The trend.** The least-squares slope of the yearly surface temperature over years 6–10, K a year.\n5. **What remains.** Each new run's surface temperature over years 6–10 less 288 K, with the channel named by mark 2's\n   shares at 288.0 K.\n6. **`earth_released` beside `earth_rayleigh`.** The two differ in the spectrum's band shares, the albedo path, CO2\n   (360 against 400 ppm) and the Sun's constant (1367 against 1361 W/m²). A difference between them under 1 K over\n   years 6–10 means that restoring the coefficient by `RAYSCALE` reproduces the released model's Earth within 1 K at\n   this length of run; a larger difference is recorded with the budget terms that differ.\n\n## Limits stated with every result\n\nT21 on ten levels; ten model years from a cold start, on a 50 m slab sea still gaining heat; one realization of each\nrun; observed values as literature values, the fluxes as recalled.\n",
+ "rules_sha256": "8398d50813bc6c9a0652f46aa4c535762c8f65f8bc3118de37b583747365a936",
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "code": {
+   "commit": "a0117bddd4b1d511716197822c35cb880d64564e",
+   "what": "the twin runs' copy of the lab's code, which wrote the control"
+  },
+  "build": {
+   "key": "3f9c2fe89d01ee5c",
+   "executable_sha256": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e",
+   "shared_with_the_control": true
+  },
+  "side_by_side": "the two runs computed together, 8 processes on the machine's 32 threads at a load near 8, each at nice 10 with --bind-to none: 17.9 minutes of wall time each (1,076 s), where the control alone took 17.4 minutes"
+ },
+ "cause_in_the_code": {
+  "what": "under a star file (NSTARFILE 1) solarini lays its 5772 K reference blackbody on PlaSim's own wavelengths, from 316 nm, replaces the wavelengths with the file's, from 200 nm in the control's file, and integrates the blackbody's values over the file's wavelengths; each blackbody value is then weighted by the inverse fourth power of a shorter wavelength than its own, so the reference cross-section comes out 3.40 times too large and the coefficient 3.40 times too small. For the lab's unfiltered Sun (TSIS-1) the code returns 0.27380592547901, where PlaSim's Earth value is the declared 1.0 and the same formula with the blackbody on the file's wavelengths returns 0.930. PlaSim's direct-beam formula then reflects 7.3 W/m2 from the clear sky in the global mean, against 25.3 W/m2 at a coefficient of 1.0",
+  "source": {
+   "file": "exoplasim/plasim/src/radmod.f90 of the pinned ExoPlaSim 3.4.2",
+   "sha256": "eb8e9e1c0127940e607828899ff5dea6653c9835cf9d90b79215f7fc2d0f5261",
+   "lines": {
+    "118": "rcoeff declared 1.0",
+    "197-217": "the reference blackbody at 5772 K on PlaSim's own grid from 316 nm",
+    "219-227": "with a star file, the wavelengths replaced by the file's",
+    "278-298": "the blackbody's integrals taken over the file's wavelengths",
+    "301-302": "the coefficient",
+    "372": "the print",
+    "801-855": "solarini called under a star file or NSTARTEMP alone",
+    "1916": "the coefficient in the scattering optical depth"
+   }
+  },
+  "printed_by_the_control": 0.27380592547901383,
+  "recomputed_as_coded": 0.2738059254790136,
+  "with_the_blackbody_on_the_files_wavelengths": 0.9303,
+  "file_first_wavelength_um": 0.2,
+  "plasim_first_wavelength_um": 0.316,
+  "rayscale_restoring_1": 3.6522,
+  "clear_sky_rayleigh_reflection_w_m2": {
+   "plasim_1.0": 25.34,
+   "run": 7.35,
+   "blackbody_on_the_files_grid": 23.7
+  },
+  "open_moon": "for the Open Moon's titania-filtered Sun the code returns 0.214 (defect log B16; python/climate/gcm/plasim_shortwave.py, RCOEFF_PER_RAYSCALE), and the fitted RAYSCALE of 2.237 raises it to 0.479; that fit, made against the line-by-line model on the GCM's columns, makes up the coded shortfall together with the filter's own change of the spectrum, and the two parts stay unseparated (interpretation)",
+  "evidence": "read: MOST_DIAG.00001 of the control and the pinned source; calc: agents/earth_warmth/scripts/calc.py on the run's sun_hr.dat"
+ },
+ "reading_of_the_control": {
+  "what": "the control's budget by agents/earth_warmth (no model run): in year 1, at 288.87 K, the run gains 13.0 W/m2 more than the observed Earth, 7.0 W/m2 through sunlight and 5.9 W/m2 through infrared; over years 6 to 10 it holds 295.85 K with a net of +1.87 W/m2, and its net flux, fitted on its surface temperature, crosses zero at 297.1 to 297.7 K, the estimate of its settled temperature",
+  "against_observed_w_m2": {
+   "year_1": {
+    "sunlight_absorbed_excess": 6.96,
+    "infrared_emitted_excess": -5.95,
+    "clear_sunlight_absorbed_excess": 20.28,
+    "clear_infrared_emitted_excess": -12.49,
+    "cloud_effect_sunlight_excess": -13.32,
+    "cloud_effect_infrared_excess": -6.54,
+    "net_excess": 13.0
+   },
+   "years_6_to_10": {
+    "sunlight_absorbed_excess": 9.25,
+    "infrared_emitted_excess": 8.19,
+    "clear_sunlight_absorbed_excess": 21.41,
+    "clear_infrared_emitted_excess": 0.53,
+    "cloud_effect_sunlight_excess": -12.16,
+    "cloud_effect_infrared_excess": -7.66,
+    "net_excess": 1.16
+   }
+  },
+  "fits_on_surface_temperature": {
+   "net_top": {
+    "years_2_to_10": {
+     "slope_w_m2_k": -1.453,
+     "at_288_k": 13.162,
+     "settled_k": 297.061
+    },
+    "years_5_to_10": {
+     "slope_w_m2_k": -1.027,
+     "at_288_k": 9.954,
+     "settled_k": 297.691
+    }
+   },
+   "absorbed_sunlight": {
+    "years_2_to_10": {
+     "slope_w_m2_k": 0.57,
+     "at_288_k": 245.699
+    },
+    "years_5_to_10": {
+     "slope_w_m2_k": 0.593,
+     "at_288_k": 245.547
+    }
+   },
+   "outgoing_infrared": {
+    "years_2_to_10": {
+     "slope_w_m2_k": 2.023,
+     "at_288_k": 232.537
+    },
+    "years_5_to_10": {
+     "slope_w_m2_k": 1.62,
+     "at_288_k": 235.593
+    }
+   },
+   "clear_absorbed": {
+    "years_2_to_10": {
+     "slope_w_m2_k": 0.5,
+     "at_288_k": 304.16
+    },
+    "years_5_to_10": {
+     "slope_w_m2_k": 0.416,
+     "at_288_k": 304.819
+    }
+   },
+   "clear_outgoing": {
+    "years_2_to_10": {
+     "slope_w_m2_k": 1.745,
+     "at_288_k": 255.031
+    },
+    "years_5_to_10": {
+     "slope_w_m2_k": 1.411,
+     "at_288_k": 257.565
+    }
+   }
+  },
+  "trend_k_per_year": {
+   "years_6_to_10": 0.408,
+   "years_1_to_5": 1.346
+  },
+  "sizes": {
+   "feedback_w_m2_k": [
+    1.45,
+    1.03
+   ],
+   "co2_400_against_w_m2": {
+    "300.0": 1.54,
+    "360.0": 0.56
+   },
+   "sun_1361_against_1367_w_m2": -1.1,
+   "rayleigh_all_sky_bounds_w_m2": [
+    7.77,
+    15.54
+   ],
+   "kelvin": {
+    "co2_against_300": [
+     1.06,
+     1.5
+    ],
+    "co2_against_360": [
+     0.39,
+     0.55
+    ],
+    "sun": [
+     -0.76,
+     -1.07
+    ],
+    "rayleigh": [
+     5.35,
+     15.13
+    ]
+   }
+  },
+  "full_record": {
+   "where": "research drive, agents/earth_warmth/readings.json and report.md",
+   "sha256": "1f80a1e5314cff1441347ac78b2f809cb5d6f3d9ae7deea2440fb32df445290c"
+  }
+ },
+ "runs": {
+  "earth_control": "the twin runs' Earth control of 30 November 2026, read in place (agents/twin_runs/runs/earth_control on the compute machine)",
+  "earth_rayleigh": {
+   "what": "new: the control with RAYSCALE 3.6522, which multiplies the coded coefficient back to 1.000; the star file, CO2 at 400 ppm and the Sun's constant of 1361 W/m2 as in the control",
+   "changed": {
+    "radmod_namelist:RAYSCALE": [
+     "1.0",
+     "3.6522"
+    ]
+   },
+   "files_differing": [
+    "radmod_namelist"
+   ],
+   "two_step_check_printed": {
+    "rayleigh_coefficient": [
+     0.9999940010344543
+    ],
+    "share_below_750nm": [
+     0.515062934696456
+    ],
+    "share_above_750nm": [
+     0.48493706530354397
+    ],
+    "NSTARFILE": "1",
+    "NSTARTEMP": "0",
+    "RAYSCALE": "3.6522000000000001",
+    "CO2": "400.00000000000000",
+    "GSOL0": "1361.0000000000000",
+    "STARBBTEMP": "5772.0000000000000"
+   }
+  },
+  "earth_released": {
+   "what": "new: the control without a star file, at 360 ppm of CO2 and a Sun's constant of 1367 W/m2. With NSTARFILE 0 and NSTARTEMP 0 the code skips solarini, so the coefficient is the declared 1.0, the bands are PlaSim's 0.517 and 0.483 (0.515 and 0.485 under the file) and the surface albedo takes the single-band path; the STARFILE and STARFILEHR entries stay in the namelist, unread",
+   "changed": {
+    "radmod_namelist:NSTARFILE": [
+     "1",
+     "0"
+    ],
+    "radmod_namelist:CO2": [
+     "400.0",
+     "360.0"
+    ],
+    "planet_namelist:GSOL0": [
+     "1361.0",
+     "1367.0"
+    ]
+   },
+   "files_differing": [
+    "planet_namelist",
+    "radmod_namelist"
+   ],
+   "two_step_check_printed": {
+    "rayleigh_coefficient": null,
+    "share_below_750nm": null,
+    "share_above_750nm": null,
+    "NSTARFILE": "0",
+    "NSTARTEMP": "0",
+    "RAYSCALE": "1.0000000000000000",
+    "CO2": "360.00000000000000",
+    "GSOL0": "1367.0000000000000",
+    "STARBBTEMP": "5772.0000000000000"
+   }
+  }
+ },
+ "observed": {
+  "values": {
+   "surface_k": 288.0,
+   "absorbed_sunlight": 240.9,
+   "reflected": 99.1,
+   "planetary_albedo": 0.291,
+   "outgoing_infrared": 240.1,
+   "net_top": 0.71,
+   "vapour_kg_m2": 25.0,
+   "rain_mm_day": 2.7,
+   "cloud_cover": 0.68,
+   "sea_ice_mkm2": 20.9
+  },
+  "evidence": "literature values: 288 K and 25 kg/m2 as standard values; the fluxes of CERES EBAF Ed4.0, July 2005 to June 2015 (Loeb et al. 2018, J. Climate 31, 895), as the reading recalled them; rain as GPCP's global mean and cloud cover after Rossow and Schiffer (1999), both as recalled; the sea ice is the annual mean of PlaSim's own climatology file (N032_surf_0210.sra), and the tropical sea is compared with PlaSim's sea-temperature file (N032_surf_0169.sra); no outside data were handled"
+ },
+ "readings": {
+  "earth_control": {
+   "rayleigh_coefficient_printed": 0.27380592547901383,
+   "printed_note": null,
+   "years": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "aborted": null,
+   "globe": {
+    "year_1": {
+     "surface_k": 288.87,
+     "vapour_kg_m2": 27.78,
+     "rain_mm_day": 2.89,
+     "cloud_cover": 0.496,
+     "absorbed_sunlight": 247.86,
+     "reflected": 92.43,
+     "planetary_albedo": 0.272,
+     "outgoing_infrared": 234.15,
+     "net_top": 13.71,
+     "sea_ice_mkm2": 18.6
+    },
+    "years_6_to_10": {
+     "surface_k": 295.85,
+     "vapour_kg_m2": 49.9,
+     "rain_mm_day": 3.75,
+     "cloud_cover": 0.5,
+     "absorbed_sunlight": 250.15,
+     "reflected": 90.14,
+     "planetary_albedo": 0.265,
+     "outgoing_infrared": 248.29,
+     "net_top": 1.87,
+     "sea_ice_mkm2": 10.68
+    },
+    "year_10": {
+     "surface_k": 296.64,
+     "vapour_kg_m2": 52.07,
+     "rain_mm_day": 3.83,
+     "cloud_cover": 0.499,
+     "absorbed_sunlight": 250.52,
+     "reflected": 89.78,
+     "planetary_albedo": 0.264,
+     "outgoing_infrared": 249.47,
+     "net_top": 1.05,
+     "sea_ice_mkm2": 8.82
+    },
+    "by_year": {
+     "surface_k": [
+      288.87,
+      291.05,
+      292.67,
+      293.53,
+      294.36,
+      295.01,
+      295.48,
+      295.83,
+      296.3,
+      296.64
+     ],
+     "absorbed_sunlight": [
+      247.86,
+      247.65,
+      248.18,
+      248.69,
+      249.58,
+      249.37,
+      249.73,
+      250.38,
+      250.77,
+      250.52
+     ],
+     "outgoing_infrared": [
+      234.15,
+      238.13,
+      241.95,
+      244.37,
+      246.05,
+      246.61,
+      247.74,
+      248.48,
+      249.14,
+      249.47
+     ],
+     "net_top": [
+      13.71,
+      9.52,
+      6.23,
+      4.33,
+      3.54,
+      2.76,
+      1.99,
+      1.9,
+      1.64,
+      1.05
+     ],
+     "sea_ice_mkm2": [
+      18.6,
+      21.45,
+      19.39,
+      16.98,
+      14.26,
+      12.65,
+      11.32,
+      10.69,
+      9.9,
+      8.82
+     ],
+     "sea_ice_north_mkm2": [
+      10.3,
+      12.36,
+      11.04,
+      10.45,
+      8.66,
+      7.49,
+      6.53,
+      6.24,
+      6.01,
+      5.17
+     ],
+     "sea_ice_south_mkm2": [
+      8.3,
+      9.09,
+      8.34,
+      6.53,
+      5.6,
+      5.16,
+      4.79,
+      4.45,
+      3.89,
+      3.65
+     ],
+     "vapour_kg_m2": [
+      27.78,
+      35.78,
+      40.63,
+      43.46,
+      45.53,
+      47.4,
+      48.81,
+      49.98,
+      51.23,
+      52.07
+     ],
+     "rain_mm_day": [
+      2.89,
+      3.21,
+      3.4,
+      3.54,
+      3.61,
+      3.67,
+      3.72,
+      3.75,
+      3.8,
+      3.83
+     ],
+     "cloud_cover": [
+      0.496,
+      0.509,
+      0.507,
+      0.505,
+      0.501,
+      0.504,
+      0.503,
+      0.497,
+      0.497,
+      0.499
+     ]
+    }
+   },
+   "between_30S_and_30N": {
+    "year_1": {
+     "surface_k": 300.37,
+     "vapour_kg_m2": 42.27,
+     "rain_mm_day": 3.71,
+     "cloud_cover": 0.454,
+     "absorbed_sunlight": 309.5,
+     "reflected": 92.15,
+     "planetary_albedo": 0.229,
+     "outgoing_infrared": 252.52,
+     "net_top": 56.99,
+     "surface_k_sea": 300.67
+    },
+    "years_6_to_10": {
+     "surface_k": 308.03,
+     "vapour_kg_m2": 77.56,
+     "rain_mm_day": 4.91,
+     "cloud_cover": 0.429,
+     "absorbed_sunlight": 312.23,
+     "reflected": 89.42,
+     "planetary_albedo": 0.223,
+     "outgoing_infrared": 269.08,
+     "net_top": 43.15,
+     "surface_k_sea": 307.51
+    },
+    "year_10": {
+     "surface_k": 308.57,
+     "vapour_kg_m2": 80.37,
+     "rain_mm_day": 4.96,
+     "cloud_cover": 0.425,
+     "absorbed_sunlight": 312.45,
+     "reflected": 89.2,
+     "planetary_albedo": 0.222,
+     "outgoing_infrared": 270.11,
+     "net_top": 42.34,
+     "surface_k_sea": 308.03
+    },
+    "plasim_sea_temperature_file_over_sea_k": 299.63
+   },
+   "against_observed_w_m2": {
+    "year_1": {
+     "sunlight_share": 6.96,
+     "infrared_share": 5.95,
+     "net_less_observed_fluxes": 12.91
+    },
+    "years_6_to_10": {
+     "sunlight_share": 9.25,
+     "infrared_share": -8.19,
+     "net_less_observed_fluxes": 1.07
+    }
+   },
+   "fits_on_surface_temperature": {
+    "years_2_to_10": {
+     "surface_k_min": 291.052,
+     "surface_k_max": 296.64,
+     "net_top": {
+      "slope_w_m2_k": -1.453,
+      "at_288_k": 13.162
+     },
+     "absorbed_sunlight": {
+      "slope_w_m2_k": 0.57,
+      "at_288_k": 245.699
+     },
+     "outgoing_infrared": {
+      "slope_w_m2_k": 2.023,
+      "at_288_k": 232.537
+     },
+     "settled_k": 297.061,
+     "extrapolated_to_288_k": true,
+     "at_288_k": {
+      "sunlight_share": 4.799,
+      "infrared_share": 7.563
+     }
+    },
+    "years_5_to_10": {
+     "surface_k_min": 294.362,
+     "surface_k_max": 296.64,
+     "net_top": {
+      "slope_w_m2_k": -1.027,
+      "at_288_k": 9.954
+     },
+     "absorbed_sunlight": {
+      "slope_w_m2_k": 0.593,
+      "at_288_k": 245.547
+     },
+     "outgoing_infrared": {
+      "slope_w_m2_k": 1.62,
+      "at_288_k": 235.593
+     },
+     "settled_k": 297.691,
+     "extrapolated_to_288_k": true,
+     "at_288_k": {
+      "sunlight_share": 4.647,
+      "infrared_share": 4.507
+     }
+    },
+    "trend_k_per_year_years_6_to_10": 0.408
+   },
+   "surface_k_by_band_years_6_to_10": {
+    "90S-60S": 262.74,
+    "60S-30S": 293.29,
+    "30S-0": 308.04,
+    "0-30N": 308.03,
+    "30N-60N": 289.33,
+    "60N-90N": 268.5
+   },
+   "wall_seconds": null
+  },
+  "earth_rayleigh": {
+   "rayleigh_coefficient_printed": 0.9999940010344543,
+   "printed_note": null,
+   "years": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "aborted": null,
+   "globe": {
+    "year_1": {
+     "surface_k": 287.96,
+     "vapour_kg_m2": 25.83,
+     "rain_mm_day": 2.8,
+     "cloud_cover": 0.497,
+     "absorbed_sunlight": 239.38,
+     "reflected": 100.91,
+     "planetary_albedo": 0.297,
+     "outgoing_infrared": 232.54,
+     "net_top": 6.84,
+     "sea_ice_mkm2": 20.12
+    },
+    "years_6_to_10": {
+     "surface_k": 290.81,
+     "vapour_kg_m2": 36.27,
+     "rain_mm_day": 3.23,
+     "cloud_cover": 0.506,
+     "absorbed_sunlight": 239.45,
+     "reflected": 100.84,
+     "planetary_albedo": 0.296,
+     "outgoing_infrared": 238.87,
+     "net_top": 0.58,
+     "sea_ice_mkm2": 24.83
+    },
+    "year_10": {
+     "surface_k": 291.17,
+     "vapour_kg_m2": 37.05,
+     "rain_mm_day": 3.25,
+     "cloud_cover": 0.507,
+     "absorbed_sunlight": 239.72,
+     "reflected": 100.57,
+     "planetary_albedo": 0.296,
+     "outgoing_infrared": 239.3,
+     "net_top": 0.42,
+     "sea_ice_mkm2": 23.52
+    },
+    "by_year": {
+     "surface_k": [
+      287.96,
+      288.79,
+      289.23,
+      289.8,
+      290.23,
+      290.43,
+      290.62,
+      290.86,
+      290.98,
+      291.17
+     ],
+     "absorbed_sunlight": [
+      239.38,
+      238.32,
+      238.42,
+      239.05,
+      238.99,
+      238.98,
+      239.46,
+      239.53,
+      239.56,
+      239.72
+     ],
+     "outgoing_infrared": [
+      232.54,
+      234.47,
+      235.9,
+      236.86,
+      237.39,
+      238.28,
+      238.67,
+      238.78,
+      239.33,
+      239.3
+     ],
+     "net_top": [
+      6.84,
+      3.85,
+      2.52,
+      2.2,
+      1.6,
+      0.7,
+      0.79,
+      0.75,
+      0.23,
+      0.42
+     ],
+     "sea_ice_mkm2": [
+      20.12,
+      26.47,
+      27.69,
+      26.4,
+      25.98,
+      25.83,
+      25.37,
+      24.63,
+      24.79,
+      23.52
+     ],
+     "sea_ice_north_mkm2": [
+      11.07,
+      14.9,
+      15.7,
+      15.52,
+      15.12,
+      15.2,
+      14.84,
+      14.46,
+      14.67,
+      13.89
+     ],
+     "sea_ice_south_mkm2": [
+      9.06,
+      11.57,
+      11.99,
+      10.88,
+      10.85,
+      10.63,
+      10.53,
+      10.17,
+      10.12,
+      9.64
+     ],
+     "vapour_kg_m2": [
+      25.83,
+      30.17,
+      32.26,
+      33.51,
+      34.63,
+      35.34,
+      35.77,
+      36.4,
+      36.76,
+      37.05
+     ],
+     "rain_mm_day": [
+      2.8,
+      2.99,
+      3.07,
+      3.11,
+      3.14,
+      3.2,
+      3.22,
+      3.23,
+      3.25,
+      3.25
+     ],
+     "cloud_cover": [
+      0.497,
+      0.505,
+      0.506,
+      0.506,
+      0.508,
+      0.507,
+      0.507,
+      0.506,
+      0.505,
+      0.507
+     ]
+    }
+   },
+   "between_30S_and_30N": {
+    "year_1": {
+     "surface_k": 299.46,
+     "vapour_kg_m2": 39.21,
+     "rain_mm_day": 3.6,
+     "cloud_cover": 0.454,
+     "absorbed_sunlight": 298.95,
+     "reflected": 102.7,
+     "planetary_albedo": 0.256,
+     "outgoing_infrared": 251.35,
+     "net_top": 47.59,
+     "surface_k_sea": 299.89
+    },
+    "years_6_to_10": {
+     "surface_k": 304.05,
+     "vapour_kg_m2": 57.37,
+     "rain_mm_day": 4.27,
+     "cloud_cover": 0.452,
+     "absorbed_sunlight": 300.96,
+     "reflected": 100.69,
+     "planetary_albedo": 0.251,
+     "outgoing_infrared": 259.82,
+     "net_top": 41.13,
+     "surface_k_sea": 303.78
+    },
+    "year_10": {
+     "surface_k": 304.38,
+     "vapour_kg_m2": 58.66,
+     "rain_mm_day": 4.29,
+     "cloud_cover": 0.449,
+     "absorbed_sunlight": 301.33,
+     "reflected": 100.31,
+     "planetary_albedo": 0.25,
+     "outgoing_infrared": 260.5,
+     "net_top": 40.84,
+     "surface_k_sea": 304.07
+    },
+    "plasim_sea_temperature_file_over_sea_k": 299.63
+   },
+   "against_observed_w_m2": {
+    "year_1": {
+     "sunlight_share": -1.52,
+     "infrared_share": 7.56,
+     "net_less_observed_fluxes": 6.04
+    },
+    "years_6_to_10": {
+     "sunlight_share": -1.45,
+     "infrared_share": 1.23,
+     "net_less_observed_fluxes": -0.22
+    }
+   },
+   "fits_on_surface_temperature": {
+    "years_2_to_10": {
+     "surface_k_min": 288.793,
+     "surface_k_max": 291.172,
+     "net_top": {
+      "slope_w_m2_k": -1.436,
+      "at_288_k": 4.66
+     },
+     "absorbed_sunlight": {
+      "slope_w_m2_k": 0.591,
+      "at_288_k": 237.793
+     },
+     "outgoing_infrared": {
+      "slope_w_m2_k": 2.027,
+      "at_288_k": 233.132
+     },
+     "settled_k": 291.246,
+     "extrapolated_to_288_k": false,
+     "at_288_k": {
+      "sunlight_share": -3.107,
+      "infrared_share": 6.968
+     }
+    },
+    "years_5_to_10": {
+     "surface_k_min": 290.231,
+     "surface_k_max": 291.172,
+     "net_top": {
+      "slope_w_m2_k": -1.1,
+      "at_288_k": 3.733
+     },
+     "absorbed_sunlight": {
+      "slope_w_m2_k": 0.831,
+      "at_288_k": 237.114
+     },
+     "outgoing_infrared": {
+      "slope_w_m2_k": 1.931,
+      "at_288_k": 233.381
+     },
+     "settled_k": 291.394,
+     "extrapolated_to_288_k": true,
+     "at_288_k": {
+      "sunlight_share": -3.786,
+      "infrared_share": 6.719
+     }
+    },
+    "trend_k_per_year_years_6_to_10": 0.184
+   },
+   "surface_k_by_band_years_6_to_10": {
+    "90S-60S": 255.01,
+    "60S-30S": 288.8,
+    "30S-0": 304.1,
+    "0-30N": 303.99,
+    "30N-60N": 283.22,
+    "60N-90N": 260.05
+   },
+   "wall_seconds": 1076.0
+  },
+  "earth_released": {
+   "rayleigh_coefficient_printed": null,
+   "printed_note": "no line printed: with NSTARFILE 0 and NSTARTEMP 0 solarini is skipped; the declared 1.0 holds (radmod.f90:118)",
+   "years": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "aborted": null,
+   "globe": {
+    "year_1": {
+     "surface_k": 288.0,
+     "vapour_kg_m2": 26.03,
+     "rain_mm_day": 2.83,
+     "cloud_cover": 0.496,
+     "absorbed_sunlight": 241.03,
+     "reflected": 100.76,
+     "planetary_albedo": 0.295,
+     "outgoing_infrared": 233.25,
+     "net_top": 7.78,
+     "sea_ice_mkm2": 19.69
+    },
+    "years_6_to_10": {
+     "surface_k": 291.23,
+     "vapour_kg_m2": 37.49,
+     "rain_mm_day": 3.28,
+     "cloud_cover": 0.505,
+     "absorbed_sunlight": 241.05,
+     "reflected": 100.74,
+     "planetary_albedo": 0.295,
+     "outgoing_infrared": 240.37,
+     "net_top": 0.68,
+     "sea_ice_mkm2": 23.99
+    },
+    "year_10": {
+     "surface_k": 291.54,
+     "vapour_kg_m2": 38.15,
+     "rain_mm_day": 3.31,
+     "cloud_cover": 0.504,
+     "absorbed_sunlight": 241.48,
+     "reflected": 100.32,
+     "planetary_albedo": 0.293,
+     "outgoing_infrared": 240.88,
+     "net_top": 0.6,
+     "sea_ice_mkm2": 22.55
+    },
+    "by_year": {
+     "surface_k": [
+      288.0,
+      288.97,
+      289.7,
+      290.21,
+      290.54,
+      290.79,
+      291.08,
+      291.31,
+      291.45,
+      291.54
+     ],
+     "absorbed_sunlight": [
+      241.03,
+      240.1,
+      240.28,
+      240.33,
+      240.37,
+      240.56,
+      241.01,
+      241.05,
+      241.15,
+      241.48
+     ],
+     "outgoing_infrared": [
+      233.25,
+      235.51,
+      237.2,
+      238.31,
+      238.84,
+      239.59,
+      240.05,
+      240.68,
+      240.64,
+      240.88
+     ],
+     "net_top": [
+      7.78,
+      4.6,
+      3.08,
+      2.02,
+      1.53,
+      0.96,
+      0.96,
+      0.38,
+      0.5,
+      0.6
+     ],
+     "sea_ice_mkm2": [
+      19.69,
+      25.33,
+      26.42,
+      26.0,
+      26.48,
+      25.88,
+      24.98,
+      23.78,
+      22.75,
+      22.55
+     ],
+     "sea_ice_north_mkm2": [
+      10.75,
+      13.84,
+      14.67,
+      14.39,
+      15.04,
+      15.37,
+      14.93,
+      14.64,
+      13.95,
+      13.68
+     ],
+     "sea_ice_south_mkm2": [
+      8.94,
+      11.49,
+      11.75,
+      11.61,
+      11.44,
+      10.51,
+      10.06,
+      9.13,
+      8.8,
+      8.87
+     ],
+     "vapour_kg_m2": [
+      26.03,
+      30.46,
+      32.98,
+      34.62,
+      35.9,
+      36.69,
+      37.25,
+      37.53,
+      37.82,
+      38.15
+     ],
+     "rain_mm_day": [
+      2.83,
+      3.02,
+      3.11,
+      3.17,
+      3.2,
+      3.25,
+      3.27,
+      3.27,
+      3.29,
+      3.31
+     ],
+     "cloud_cover": [
+      0.496,
+      0.504,
+      0.505,
+      0.507,
+      0.506,
+      0.507,
+      0.505,
+      0.504,
+      0.506,
+      0.504
+     ]
+    }
+   },
+   "between_30S_and_30N": {
+    "year_1": {
+     "surface_k": 299.39,
+     "vapour_kg_m2": 39.35,
+     "rain_mm_day": 3.63,
+     "cloud_cover": 0.454,
+     "absorbed_sunlight": 300.34,
+     "reflected": 103.08,
+     "planetary_albedo": 0.256,
+     "outgoing_infrared": 251.86,
+     "net_top": 48.48,
+     "surface_k_sea": 299.94
+    },
+    "years_6_to_10": {
+     "surface_k": 304.4,
+     "vapour_kg_m2": 59.21,
+     "rain_mm_day": 4.33,
+     "cloud_cover": 0.45,
+     "absorbed_sunlight": 302.54,
+     "reflected": 100.88,
+     "planetary_albedo": 0.25,
+     "outgoing_infrared": 261.22,
+     "net_top": 41.33,
+     "surface_k_sea": 304.21
+    },
+    "year_10": {
+     "surface_k": 304.48,
+     "vapour_kg_m2": 60.01,
+     "rain_mm_day": 4.37,
+     "cloud_cover": 0.449,
+     "absorbed_sunlight": 302.45,
+     "reflected": 100.97,
+     "planetary_albedo": 0.25,
+     "outgoing_infrared": 261.33,
+     "net_top": 41.12,
+     "surface_k_sea": 304.34
+    },
+    "plasim_sea_temperature_file_over_sea_k": 299.63
+   },
+   "against_observed_w_m2": {
+    "year_1": {
+     "sunlight_share": 0.13,
+     "infrared_share": 6.85,
+     "net_less_observed_fluxes": 6.98
+    },
+    "years_6_to_10": {
+     "sunlight_share": 0.15,
+     "infrared_share": -0.27,
+     "net_less_observed_fluxes": -0.12
+    }
+   },
+   "fits_on_surface_temperature": {
+    "years_2_to_10": {
+     "surface_k_min": 288.967,
+     "surface_k_max": 291.544,
+     "net_top": {
+      "slope_w_m2_k": -1.59,
+      "at_288_k": 5.792
+     },
+     "absorbed_sunlight": {
+      "slope_w_m2_k": 0.5,
+      "at_288_k": 239.393
+     },
+     "outgoing_infrared": {
+      "slope_w_m2_k": 2.09,
+      "at_288_k": 233.601
+     },
+     "settled_k": 291.642,
+     "extrapolated_to_288_k": false,
+     "at_288_k": {
+      "sunlight_share": -1.507,
+      "infrared_share": 6.499
+     }
+    },
+    "years_5_to_10": {
+     "surface_k_min": 290.541,
+     "surface_k_max": 291.544,
+     "net_top": {
+      "slope_w_m2_k": -0.97,
+      "at_288_k": 3.846
+     },
+     "absorbed_sunlight": {
+      "slope_w_m2_k": 1.0,
+      "at_288_k": 237.818
+     },
+     "outgoing_infrared": {
+      "slope_w_m2_k": 1.969,
+      "at_288_k": 233.972
+     },
+     "settled_k": 291.966,
+     "extrapolated_to_288_k": true,
+     "at_288_k": {
+      "sunlight_share": -3.082,
+      "infrared_share": 6.128
+     }
+    },
+    "trend_k_per_year_years_6_to_10": 0.188
+   },
+   "surface_k_by_band_years_6_to_10": {
+    "90S-60S": 255.71,
+    "60S-30S": 289.25,
+    "30S-0": 304.58,
+    "0-30N": 304.22,
+    "30N-60N": 283.8,
+    "60N-90N": 260.09
+   },
+   "wall_seconds": 1076.0
+  }
+ },
+ "marks": {
+  "control_excess_k": 7.852,
+  "threshold_k": 291.926,
+  "mark_1": {
+   "earth_rayleigh_years_6_to_10_k": 290.812,
+   "removed_k": 5.04,
+   "share_of_excess": 0.642,
+   "accounts_for_most": true,
+   "remaining_k": 2.812
+  },
+  "earth_released": {
+   "years_6_to_10_k": 291.234,
+   "removed_k": 4.617,
+   "share_of_excess": 0.588,
+   "remaining_k": 3.234
+  },
+  "mark_6": {
+   "released_less_rayleigh": {
+    "surface_k": 0.423,
+    "vapour_kg_m2": 1.224,
+    "rain_mm_day": 0.048,
+    "cloud_cover": -0.001,
+    "absorbed_sunlight": 1.601,
+    "reflected": -0.101,
+    "planetary_albedo": -0.002,
+    "outgoing_infrared": 1.499,
+    "net_top": 0.103,
+    "surface_albedo": -0.002,
+    "sea_ice_south_mkm2": -0.741,
+    "sea_ice_north_mkm2": -0.099,
+    "sea_ice_mkm2": -0.84,
+    "snow_depth_60n_90n_m": 0.002
+   },
+   "within_1_k": true
+  }
+ },
+ "control_against_the_reading_max_abs": {
+  "surface_k": 0.0,
+  "absorbed_sunlight": 0.0,
+  "outgoing_infrared": 0.0,
+  "net_top": 0.0
+ },
+ "summary": {
+  "outcome": "by the rules, the fault accounts for most of the control's excess: with the coefficient at 1.000 the run holds 290.81 K over years 6 to 10 against the control's 295.85 K, removing 5.04 K of the 7.85 K above 288 K (64%, where the mark asked for more than half)",
+  "released": "the model's own treatment of sunlight (no star file, 360 ppm, 1367 W/m2) holds 291.23 K over years 6 to 10, 0.42 K above earth_rayleigh and within the rules' 1 K; it absorbs 1.6 W/m2 more, of which the Sun's constant makes 1.06 W/m2 while CO2 at 360 ppm offsets 0.56 W/m2, so the band shares and the albedo path change little at this length of run (interpretation; the four differences were left unseparated)",
+  "sunlight": "restoring the coefficient cut the absorbed sunlight by 8.5 W/m2 in year 1, at surface temperatures 0.9 K apart, and by 10.7 W/m2 over years 6 to 10; the corrected run reflects 100.8 W/m2 and holds a planetary albedo of 0.296 against the observed 99.1 W/m2 and 0.291, where the control reflects 90.1 W/m2 at 0.265",
+  "remaining": "2.8 K above 288 K remain over years 6 to 10 in earth_rayleigh and 3.2 K in earth_released, both still warming by 0.18 to 0.19 K a year; their net fluxes, fitted on their surface temperatures, cross zero at 291.2 to 291.4 K and 291.6 to 292.0 K, the estimates of their settled temperatures",
+  "channel": "the remainder belongs to the infrared budget: read at 288.0 K from the fits over years 2 to 10, earth_rayleigh emits 233.1 W/m2, 7.0 W/m2 below the observed 240.1 W/m2, while it absorbs 237.8 W/m2, 3.1 W/m2 below the observed 240.9 W/m2; in year 1, at 287.96 K, its gain over the observed fluxes is 6.0 W/m2, +7.6 W/m2 through infrared and -1.5 W/m2 through sunlight. Every longwave setting but CO2 is the released model's own, so this share belongs to PlaSim's longwave scheme and cloud on ten levels (interpretation); 400 against 360 ppm makes 0.56 W/m2 of it",
+  "sea_ice": "the control's sea ice falls from 18.6 to 8.8 million km2 in ten years; the corrected runs grow theirs to 26 to 28 million km2 by year 3 and hold 23.5 and 22.5 million km2 in year 10, above the 20.9 million km2 of PlaSim's climatology file",
+  "water": "in year 10 the corrected run holds 37.1 kg/m2 of vapour and rains 3.25 mm/day (the control 52.1 kg/m2 and 3.83 mm/day), against the observed 25 kg/m2 and 2.7 mm/day; cloud cover stays near 0.50 in the three runs against the observed 0.68",
+  "tropics": "between 30 S and 30 N over years 6 to 10 the surface holds 304.05 K in earth_rayleigh against the control's 308.04 K, with 57.4 against 77.6 kg/m2 of vapour and 4.27 against 4.91 mm/day of rain; the tropical sea stands 4.2 K above PlaSim's sea-temperature file (the control 7.9 K), after starting 0.3 K above it in year 1. The corrected run cools the polar bands by 7.7 and 8.5 K and the tropics by 3.9 to 4.0 K, so the remaining warmth lies in the tropics, on a slab sea without heat transport (NFLUKO 0), beside sea ice above the climatology (interpretation)"
+ },
+ "proposal": {
+  "status": "a proposal; no patch is written and no default is changed",
+  "rule_for_earth_like_controls": "for the next runs, a control states RAYSCALE as the reciprocal of the coefficient solarini prints for its star file (3.6522 for the lab's Sun), recorded as a calibration of the control; the executable stays as built, and each star file needs its own number",
+  "patch_behind_a_switch": "a patch to solarini behind a namelist switch, off by default: under the switch the reference blackbody is evaluated at the wavelengths it is integrated over and cut below 316 nm as the file's light is. The same arithmetic then returns 0.930 for the lab's Sun, the Sun's own value against a 5772 K blackbody, where the rule above forces the blackbody's 1.0; its test would read 1.000 for a 5772 K blackbody's file. Under the switch the Open Moon's RAYSCALE needs a new fit, since its 2.237 multiplies the coded 0.214",
+  "before_any_upstream_report": "ExoPlaSim's open issues and pull requests on the coefficient are to be read first; none was examined here"
+ },
+ "limits": [
+  "T21 on ten levels; ten model years from a cold start on a 50 m slab sea; each run still warms, the corrected runs by 0.18 to 0.19 K a year over years 6 to 10",
+  "one realization of each run: a difference between two runs holds the setting's effect together with the runs' own variability",
+  "observed values are literature values, the CERES fluxes as the reading recalled them; the sea ice and the tropical sea are compared with PlaSim's own climatology files, and observed budgets by latitude band were left outside the study",
+  "the settled temperatures extend linear fits over nine and six yearly points and leave out any later step in ice or snow; the split at 288.0 K lies 0.8 to 1.0 K below the corrected runs' fitted years, inside the rules' margin of 1 K, and 3 K below the control's",
+  "earth_released changes the band shares, the albedo path, CO2 and the Sun's constant together; their separate sizes are calculated, with no run for each",
+  "RAYSCALE 3.6522 restores PlaSim's 1.0, the value for a 5772 K blackbody; the lab's Sun gives 0.930 on one wavelength grid, 1.6 W/m2 less clear-sky Rayleigh reflection by the reading's direct-beam formula",
+  "the Open Moon's coded coefficient of 0.214 is Terluna's record; its recomputation from the filtered spectrum's file was left undone"
+ ],
+ "raw_output": {
+  "where": "the compute machine, agents/earth_rayleigh/runs",
+  "gb": 9.2,
+  "only_copy": "the two runs' yearly output and restarts; the yearly means (agents/earth_rayleigh/reduced), the rules, the scripts, the logs and readings.json are on the research drive as well"
+ },
+ "full_record": {
+  "where": "research drive, agents/earth_rayleigh/readings.json",
+  "sha256": "6023ca76f0a06afb9c29469331c4edeb1b0fc0a7057800afba3d706294cd41ea"
+ }
+}

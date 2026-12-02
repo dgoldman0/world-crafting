@@ -386,7 +386,11 @@ on them (`notes/geography.md`):
 - **A first run.** A first run
   (`Calibrations.identity()`) takes each calibration at its identity default: RAYSCALE and SWH2OSCALE 1, TH2OC
   PlaSim's 0.024, the curved air's terms and the gas bands off, and a sunlight scale of 1 where the scenario's
-  follows its reference temperature; a first run that switches the longwave correction on is refused. A later run is
+  follows its reference temperature; a first run that switches the longwave correction on is refused. Since the
+  writer gives every run a star file (`NSTARFILE` 1), RAYSCALE 1 leaves the Rayleigh coefficient at the value
+  `solarini` computes from the file, 0.2738 for the unfiltered Sun where PlaSim's Earth value is 1.0. The Earth
+  control therefore held 5.0 K more over years 6–10 of a ten-year run at RAYSCALE 1 than at 3.6522, which restores
+  1.000 (defect log B16; `lab/validation/earth_control_warmth.json`). A later run is
   refused where a calibration its switches use is missing, and GSOL0's scale must agree with the scenario and the
   calibrations.
 - **Against Terluna.** At Terluna's calibrations and sunlight scale, the design run's namelists are the seven of
