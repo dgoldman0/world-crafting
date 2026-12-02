@@ -251,11 +251,17 @@ def test_the_fine_grid_study_adds_one_box_that_changes_the_imposed_box_in_its_gr
         'purpose', 'columns.nx', 'columns.ny', 'scaled_length.column_target_m', 'scaled_time.time_step_s'}
     assert fine['settings']['columns'] == dict(nx=96, ny=96)
     assert (fine['scaled']['column_target_m'], fine['scaled']['time_step_s']) == (2000.0, 40.0 / 3.0)
+    assert set(coarse['scaled']) == set(fine['scaled'])
     assert {k for k in coarse['scaled'] if coarse['scaled'][k] != fine['scaled'][k]} == {'column_target_m',
                                                                                         'time_step_s'}
+    # The fine box states its width and step, which rule 9 leaves unscaled; the imposed box's are the defaults'
+    # scaled, so its square and step are the fine box's times three by rule 9's factors, 5 parts in a million.
+    factors = coarse['factors']
     side = lambda v: v['settings']['columns']['nx'] * v['scaled']['column_target_m']
-    assert side(fine) == 192000.0 and side(fine) == pytest.approx(side(coarse), rel=6e-6)
-    assert coarse['scaled']['time_step_s'] / fine['scaled']['time_step_s'] == pytest.approx(3.0, rel=6e-6)
+    assert side(fine) == 192000.0 and side(coarse) == pytest.approx(192000.0 * factors['length'], rel=1e-12)
+    assert coarse['scaled']['time_step_s'] == pytest.approx(3.0 * fine['scaled']['time_step_s'] * factors['time'],
+                                                            rel=1e-12)
+    assert abs(factors['length'] - 1.0) < 1e-5 and abs(factors['time'] - 1.0) < 1e-5
     assert fine['zw'] == coarse['zw'] and fine['length_s'] == coarse['length_s'] == 236 * 43200.0
     assert fine['macros'] == coarse['macros']
     builds = [cm1_builds.key(cm1_builds.gather(v['settings'], macros=v['macros'])[0]) for v in (coarse, fine)]

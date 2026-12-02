@@ -1352,7 +1352,131 @@ cloud at 9.3 km, about 4 km above the level at which its surface air would satur
 water stands at 22.7 to 25.8 km in the middle half of the 316 outputs that hold any (the record's `cm1`,
 `sea_imposed`): whether cloud is absent between 5 and 9 km in such a column, or a 6 km grid fails to lift surface
 air into it, is untested. The next machine time is meant for a CM1 box
-on a finer grid, provided the results in hand favour one (the author's direction); its sizing is ahead.
+on a finer grid, provided the results in hand favour one (the author's direction); its sizing is ahead. Section 13
+reports that box, on a 2 km grid over its first lunar daytime.
+
+## 13. The raining sea box on a 2 km grid, 2 December 2026
+
+Section 12 left one reading untested: that a 6 km grid fails to lift the raining box's surface air to the level at
+which it saturates. The study `open-moon-fine-grid` extends the coupling study by one case, `sea_imposed_2km`, the
+imposed box on 96 × 96 columns of 2,000 m over the same 192 km square, with a step entry of 40/3 s and every other
+setting kept. The lab's writer gives it 42 of the imposed box's 43 input files byte for byte and a namelist that
+differs in `nx`, `ny`, `dx`, `dy` and `dtl`, and it runs the 6 km run's executable [code]. The box ran on the
+compute machine under the lab's runner from its start at sunrise through 15 model days, 5.6 hours past the first
+sunset. Its first day took 545 s on 16 threads, which projected 2.3 hours against a gate of 5, and the 15 days took
+2.52 hours with no abort, CM1 stepping at 26.5 s where the 6 km box steps at 80 s [calc]. The partner is the 6 km
+run of 30 November as it stands, since the present writer returns that run's case byte for byte [code]. Rules fixed
+while the first day was being computed, before any output of the 2 km box was read, state the windows, the
+quantities and five marks (`lab/validation/fine_grid_box.json`; research drive, `agents/fine_grid/`).
+
+The saturation level z_s of an output is the height at which a parcel lifted dry-adiabatically from the lowest
+level's domain-mean air saturates, by Bolton's saturation pressure and the box's own pressure profile, and an output
+holds cloud at the saturation level where a cloud fraction of 0.01 lies within 1.5 km of z_s. Each mark is drawn in
+the whole daytime, 118 three-hourly outputs and 14 daily fields, and from noon to sunset, 59 and 7. A mark that
+compares window means takes as its yardstick σ, the 6 km box's standard deviation across the window's outputs; the
+6 km box's cloud counts are zero at every output, so the cloud marks take the counts' own least steps.
+
+| | Daytime, 6 km | Daytime, 2 km | Noon to sunset, 6 km | Noon to sunset, 2 km |
+|---|---|---|---|---|
+| Saturation level of the lowest level's air, km (its range) | 4.83 (4.15 to 5.43) | 5.33 (4.60 to 6.01) | 4.75 (4.15 to 5.32) | 5.10 (4.60 to 5.47) |
+| Outputs with cloud within 1.5 km of it | 0 of 118 | 0 of 118 | 0 of 59 | 0 of 59 |
+| Outputs with any cloud below 12 km | 0 | 0 | 0 | 0 |
+| Lowest cloud, km: the median of the outputs that hold cloud; the least | 65.8; 12.7 | 65.8; 12.7 | 65.8; 12.7 | 65.8; 12.7 |
+| Largest time-mean cloud fraction: below 12 km; 12 to 40 km; above 40 km | 0; 0.091; 0.53 | 0; 0.080; 0.53 | 0; 0.182; 1.00 | 0; 0.159; 1.00 |
+| Largest ascent below 12 km, m/s | 0.35 | 0.86 | 0.35 | 0.86 |
+| Weakest link of the ascent from 1 km to z_s, m/s, at its largest | 0.086 | 0.20 | 0.074 | 0.20 |
+| Vapour flux at 1 km, W/m²: resolved; parameterised | 20.3; 29.8 | 44.3; 12.2 | 29.6; 18.7 | 41.5; 7.6 |
+| Vapour flux at 3 km, W/m²: resolved; parameterised | −0.32; −7.6 | −0.33; −5.7 | −0.31; −12.1 | −0.30; −10.3 |
+| Vapour flux at 5 km, W/m²: resolved; parameterised | −0.19; +1.4 | +0.14; +1.9 | −0.29; −1.6 | +0.05; −1.4 |
+| Evaporation, W/m² | 84.7 | 91.4 | 76.3 | 81.0 |
+| Boundary layer, km: CM1's depth; the mixed layer's top | 1.76; 1.62 | 1.71; 1.49 | 1.54; 1.46 | 1.48; 1.33 |
+| CAPE of CM1's parcel, J/kg | 264 | 173 | 440 | 313 |
+| Rain, mm/day (the first output at 0.1 mm/day: 267 h in both boxes) | 0.138 | 0.138 | 0.276 | 0.276 |
+
+| Height, km | 0.05 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 5 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| The 6 km box from noon to sunset: vapour, g/kg; relative humidity | 15.75; 0.69 | 15.01; 0.69 | 14.33; 0.68 | 12.20; 0.57 | 10.15; 0.46 | 9.69; 0.43 | 10.32; 0.46 | 12.58; 0.62 | 11.58; 0.82 |
+| 2 km less 6 km from noon to sunset: vapour, g/kg; relative humidity; temperature, K | −0.37; −0.019; +0.06 | −0.20; −0.013; +0.09 | +0.14; +0.004; +0.06 | +0.46; +0.021; 0.00 | +0.49; +0.022; +0.01 | +0.41; +0.017; +0.03 | +0.24; +0.010; +0.04 | −0.03; −0.003; +0.06 | +0.17; +0.015; −0.06 |
+| 2 km less 6 km in the daytime: vapour, g/kg; relative humidity; temperature, K | −0.52; −0.027; +0.08 | −0.34; −0.021; +0.12 | +0.01; −0.003; +0.09 | +0.40; +0.018; +0.01 | +0.51; +0.025; −0.03 | +0.45; +0.022; −0.03 | +0.28; +0.014; −0.02 | −0.01; −0.001; +0.02 | +0.09; +0.008; −0.03 |
+
+**Neither grid forms cloud at the saturation level.** In both windows the 2 km box holds cloud within 1.5 km of z_s
+at none of its outputs and no cloud of any count below 12 km, as the 6 km box does, and the daily fields of the 2 km
+box hold no cloudy point below 12 km whether counted on its own columns or on their means over blocks of 6 km
+[calc]. The two boxes form their first cloud at the same output, 168 h, near 82 km; through the afternoon their
+lowest cloud descends from 72 km to 22 km at 6 km and to 20 km at 2 km, and it stands at 12.7 km in the last
+output before sunset. By the rules the first mark reads no change beyond the margin: a grid of 2 km leaves the air
+at the saturation level as clear as a grid of 6 km does, which clears the 6 km grid's width as the cause across
+this stretch and leaves the column and its forcing. The second mark reads no change in cloud amount below 12 km
+[calc]. Between 22 and 30 km the time-mean fraction reaches 0.18 at 6 km and 0.16 at 2 km from noon to sunset.
+
+**The fine grid resolves the boundary layer's overturning and lifts no air through the dry layer above it.** At 1 km
+the 2 km box carries 44 W/m² of vapour upward on its resolved motion in the daytime where the 6 km box carries 20, and
+its boundary-layer scheme carries 12 where the coarse box's carries 30, so the sum rises from 50 to 57 W/m² [calc]. In
+the daily fields 8.7% of its points at 0.95 km rise faster than 0.1 m/s against 0.13%, and the means of its fields
+over blocks of 6 km hold 15.5 of the 50.5 W/m² of its resolved flux there, the remainder being carried by eddies
+narrower than a 6 km column [calc]. Above the mixed layer the two boxes agree: the resolved flux at 3 km is −0.33 and
+−0.32 W/m², the largest ascent in the daily fields between 2.2 and 2.9 km is 0.15 m/s at 2 km and 0.04 m/s at 6 km,
+and no daytime output of either box holds an ascent of 0.5 m/s at every level from 1 km to z_s, the weakest link
+reaching 0.20 and 0.086 m/s [calc]. Below 7 km the largest relative humidity that a daily field holds is 0.80, at the
+mixed layer's top near 1.2 km, in both boxes, and between 2.2 and 2.9 km it is 0.48 to 0.53 from noon to sunset, over
+window means of 0.43 to 0.48. The third mark therefore reads no change: the weakest link stays under 0.36 m/s, the
+6 km box's largest ascent at any level below 12 km, and the resolved fluxes at 3 and 5 km lie within σ of the 6 km
+box's [calc].
+
+**The rain is the same and falls from layer cloud aloft.** Both boxes rain 0.138 mm/day in the daytime and
+0.276 mm/day from noon to sunset, from the same first output at 0.1 mm/day, 267 h, while neither holds cloud below
+20 km before the last output of the daytime, so the fourth mark reads unchanged [calc]. The two outputs after
+sunset are readings alone: both boxes then hold their lowest cloud at 12.7 km, 7.3 to 7.6 km above z_s, with a
+share of 0.07 of the points cloudy at that level in the field of day 15, and they rain 0.36 and 10.0 mm/day at 6 km
+and 0.35 and 3.8 mm/day at 2 km, under ascents that reach 2.2 and 3.1 m/s below 12 km. At 360 h the weakest link
+from 1 km to z_s is 0.56 m/s at 6 km and 1.65 m/s at 2 km while the band about z_s stays clear, the case the rules
+name: ascent that reaches the saturation level of the surface air and forms no cloud there [calc].
+
+**The mean state stays within its yardsticks from noon to sunset, and the saturation level stands higher on the fine
+grid.** The 2 km box's lowest half kilometre is 0.2 to 0.5 g/kg drier than the 6 km box's and its air from 1.5 to
+2.5 km is 0.4 to 0.5 g/kg moister, under an evaporation 4.7 to 6.7 W/m² larger, and its temperature stays within
+0.12 K of the 6 km box's at every height to 12 km [calc]. The resolved overturning, which carries the added flux at
+1 km, accounts for the exchange [int]. With the lowest level at a relative humidity of 0.67 against 0.70, z_s stands
+0.49 km higher in the daytime and 0.35 km higher from noon to sunset, and CAPE is lower by about a third [calc]. The
+fifth mark reads changed in the daytime, through z_s alone at 1.3 yardsticks, and undecided from noon to sunset, where
+the largest difference, the vapour at 2 km, reaches 0.97 of its yardstick; since the windows differ, the rules let the
+afternoon decide and the mark stands undecided [calc]. By section 10's measure the two boxes agree: relative to the
+lowest level the mean temperature between 20 and 70 km is −44.9 K at 6 km and −45.0 K at 2 km from noon to sunset, and
+the five heights from 20 to 70 km agree within 0.2 K [calc].
+
+**What the stretch tests.** Through the first daytime the mixed layer is 1.1 to 2.2 km deep in both boxes and z_s
+lies 4.1 to 6.0 km up, across a layer whose relative humidity falls to 0.43 near 2.5 km, and CM1's own level of free
+convection stands at 7.3 to 14.0 km from noon to sunset [calc]. A grid three times finer raises the vertical
+wind's standard deviation at 1 km from 0.015 to 0.058 m/s in the daytime and leaves the air from 4 to 12 km within
+0.2 g/kg and 0.1 K of the coarse box's, so in these hours the surface air stays some 3 km short of its saturation
+level on either grid, held there by the column's dry layer and its stability [int]. Neither box convects from its
+lower air before sunset, and the deep convection that opens after sunset starts with its cloud at 12.7 km on both
+grids. The reading of section 12 that a coarse grid under-lifts is thus unsupported where it could be tested here,
+and the afternoons of the settled days, in which the 6 km box rains from cloud at 9.3 km upward, lie outside the
+stretch [int].
+
+**Limits.** Each box is one realization, and CM1 seeds the start's perturbations by grid point. Both boxes are in
+their first lunar daytime from the same start, so the comparison shows what the grid changes in the same early stretch
+and makes no statement about settled states or about the Moon's real climate. The comparison holds two widths, 6 km
+and 2 km, and grids finer than 2 km are untested. The forcing, the nudging and the boundary-layer scheme with its
+length are the 6 km box's on both grids, and at 2 km the grid resolves part of the overturning beside the scheme that
+stands for it. A cloud fraction counts grid points of each box's own width, bridged by the share of one 6 km column
+and by the daily fields' block means. The fields in three dimensions exist once a day, and the domain diagnostics are
+instants 3 hours apart. The saturation level is that of the lowest level's mean air: in the 14 daytime fields the
+moistest point of the lowest level saturates 0.1 to 1.0 km lower at 6 km and 0.5 to 0.9 km lower at 2 km, inside the
+band. The 6 km box ran on 4 threads and the 2 km box on 16, and patch 13's identity across thread counts was tested on
+the 6 km box alone. The reading scripts were hashed after the readings, so their file times alone place them before
+the first reading of the 2 km box.
+
+**What follows** [prop]. The 2 km box stands paused at day 15 and can resume. Continued to day 45, 30 model days
+and about 5.0 hours on 16 threads at this run's 605 s a model day, it would reach the sunset of its second daytime,
+an afternoon in which the 6 km box rains 2.6 mm/day and holds cloud below 12 km in 14 of its 59 outputs, from
+11.8 km upward, with none within 1.5 km of its z_s of 4.6 km [calc]; the same rules would then read a stretch in
+which the coarse box convects. The first afternoon of the coupling test's own read window ends at day 74, about
+9.9 hours from the pause. Without machine time, the 6 km box's solar days 2 to 4 can be read for the level its
+convection starts from: the saturation levels of the surface parcel and of a parcel taken from the moist air above
+8 km, each set against the base of the afternoon's cloud at 9.3 km, would identify the air that cloud condenses
+from. Each waits on the author's word.
 
 ## First steps, at the author's word [prop]
 
