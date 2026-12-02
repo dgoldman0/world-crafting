@@ -375,6 +375,18 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   it: thirty-year runs under Kuo and at 2.1 and 3.29, about 66 minutes side by side, for settled climates and a
   σ from a settled run; 8 and 16 steps at 2.1 and a reference humidity nearer ERA5's 0.83, about 22 minutes; and
   then the lunar run with the mixing on.
+- Noted as a candidate on 2 December 2026, to be sized once the lunar run with the parcel's mixing has shown how
+  much of the gap remains: a regional CM1 run, one domain of 1,000 to 1,500 km over the Near-side Sea and its
+  coasts that takes the GCM at its edges alone and makes its own winds within, as a middle ground between the
+  boxes, whose night rain and depth follow the coupling chosen, and a run of the whole Moon. By the boxes'
+  timings a domain 1,150 km square, 36 boxes at 6 km, would take about a day and a half of the compute machine
+  for four lunar days, and CM1 would need a patch that feeds it changing conditions at its edges, whose size is
+  unassessed. Weighed beside it and set aside for now: CM1 over the whole Moon, about 1,000 boxes at 6 km and
+  beyond the machine's memory, or a belt at 12 km in several days, on a flat grid since CM1 has no spherical one
+  (to be confirmed in its documentation), with the settled climate still the GCM's; a wide equatorial ring, which
+  is Terluna's two-dimensional ring of the equator made three-dimensional and left free; and the GCM at T42,
+  about 4 hours for ten model years, which needs the Moon's surface files at that resolution. No work on any of
+  them starts before the author's word.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
