@@ -345,6 +345,30 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   fitted scale stays as it is until a patch repairs `solarini`. The convection runs of the entries above are made
   again on the corrected control, with and without the parcel's mixing, and read against the observed Earth at
   the surface and aloft (the author's word, the same day).
+- Both were done on 2 December 2026 (`lab` 2c37b10, with a test repaired in 6455b6e, at which `make check` passes
+  on the compute machine; the merge's own statement of a pass was wrong by that one test, which runs only where an
+  ExoPlaSim build exists). The Earth control's scenario states `sunlight.rayleigh_scale = 3.6522`, which a first
+  run writes in `RAYSCALE`; a later run takes its calibrations' scale. On the corrected control the simplified
+  Betts–Miller scheme ran without its parcel mixing and at 1.27, 2.1 and 3.29 per e-folding on four steps
+  (`lab/validation/earth_convection_corrected.json`; `lab/design/gap_series.md`, section 8). Over years 6 to 10,
+  against an observed 288 K, 25 kg/m² of vapour and 2.7 mm/day of rain: the corrected run under Kuo's scheme
+  holds 290.8 K, 36.3 kg/m² and 3.23 mm/day; the undiluted Betts–Miller run 295.8 K, 52.6 kg/m² and 3.99 mm/day,
+  farther from the observed Earth than Kuo's on every quantity read; and the three mixing rates 291.5, 289.8 and
+  288.1 K with 37.0, 32.6 and 29.4 kg/m² and 3.52, 3.42 and 3.31 mm/day. The runs at 2.1 and 3.29 lie inside
+  ERA5's 0.15 to 0.4 per km of entrainment (0.227 and 0.295 in the median), the fit of 1.27 stays split, and
+  Kuo's reads −0.046. Between 571 and 319 hPa the raining air's excess over the zero-buoyancy state at ERA5's fit
+  falls from the undiluted run's 3.8 to 8.5 K to 0.0 to 0.8 K at 2.1. The run at 2.1 is nearly settled at 289.8 K
+  and stands nearer the observed Earth than Kuo's in surface temperature, vapour, outgoing infrared and tropical
+  sea temperature, while every Betts–Miller run rains more than Kuo's and the two stronger rates hold more sea
+  ice (27.9 and 32.9 million km² against an observed 20.9); the run at 3.29 is still cooling with growing ice.
+  By the gate of this plan, which measures a fix against the released model, each setting leaves Kuo's 2σ range
+  on eight or nine of nine quantities, so the scheme stays a switch that is off for Earth as far as ten years
+  show. Limits: ten levels, ten years from a cold start, one realization of each run, a slab sea that carries no
+  heat, observed and ERA5 values as literature values. Awaiting the author's decision: the gate has no clause for
+  a setting that leaves the released model's range toward the observed Earth, as 2.1 and 3.29 do. Proposed with
+  it: thirty-year runs under Kuo and at 2.1 and 3.29, about 66 minutes side by side, for settled climates and a
+  σ from a settled run; 8 and 16 steps at 2.1 and a reference humidity nearer ERA5's 0.83, about 22 minutes; and
+  then the lunar run with the mixing on.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
