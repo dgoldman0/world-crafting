@@ -52,7 +52,7 @@ a build of its own (`lab/worldlab/builds.py`).
 
 | # | Patch | Switch (namelist) | Default | Change | Kind |
 |---|---|---|---|---|---|
-| 01 | `rayleigh-scale` | `RAYSCALE` (radmod) | 1.0 | Multiplies the Rayleigh coefficient ExoPlaSim derives from the stellar spectrum. Under a star file `solarini` returns 0.2738 for the unfiltered Sun, where PlaSim's Earth value is 1.0, so `RAYSCALE` 1 leaves an Earth-like run's coefficient at 0.27, and 3.6522 restores 1.000 for the lab's Sun (defect log B16; `lab/validation/earth_control_warmth.json`) | Calibration |
+| 01 | `rayleigh-scale` | `RAYSCALE` (radmod) | 1.0 | Multiplies the Rayleigh coefficient ExoPlaSim derives from the stellar spectrum. Under a star file `solarini` returns 0.2738 for the unfiltered Sun, where PlaSim's Earth value is 1.0, so `RAYSCALE` 1 leaves an Earth-like run's coefficient at 0.27, and 3.6522 restores 1.000 for the lab's Sun (defect log B16; `lab/validation/earth_control_warmth.json`). The lab's Earth control states 3.6522 in its scenario (`sunlight.rayleigh_scale`), which a first run writes | Calibration |
 | 02 | `cloud-water-gravity` | `CWGREF`, `CWSCALE` (rainmod) | 0 (the planet's g), 1.0 | Counts the CCM3 cloud-water profile's heights and precipitable water at a reference gravity, and scales the diagnosed water | General repair |
 | 03 | `convective-day` | `CONVDAY` (rainmod) | 0 (the model's solar day) | Counts convective rain per `CONVDAY` seconds in Slingo's cover formula | General repair |
 | 04 | `sun-clock` | `NSUNCLOCK` (radmod) | 0 (PlaSim's clock) | 1: one turn per model day; 2: the synodic rate, continuous from step 0 | General repair (removes a defect) |

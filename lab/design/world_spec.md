@@ -131,6 +131,7 @@ scenario, and the waterworlds' anchors are illustrative worlds under illustrativ
 | `water.ocean` | – | `kind` (`slab`), `mixed_layer_m`, `sea_ice` |
 | `land.albedo` | – | One value marked as a placeholder until a surface map exists |
 | `sunlight.filter`, `sunlight.scale` | pinned name, – | A transmission spectrum or `none`; a multiplier the same at every wavelength, stated or `to-reference-temperature`, which the target stage finds from the GCM's global-mean surface temperature |
+| `sunlight.rayleigh_scale` | – | Where stated, the multiplier a first GCM run writes in `RAYSCALE` (patch 01). An Earth-like control states the reciprocal of the Rayleigh coefficient that `solarini` computes for its star file, which restores PlaSim's Earth value of 1.0: 3.6522 in `earth/control`, for the lab's Sun (defect log B16). A scenario that leaves it out keeps 1 |
 | `forcing.top_infrared_w_m2` | W m⁻² | Infrared from space at the top of the air, by day and by night (patch 06), stated or `from-glow`, computed from a pinned design of lit structures in space |
 
 ## The first derived quantities
@@ -388,9 +389,14 @@ on them (`notes/geography.md`):
   PlaSim's 0.024, the curved air's terms and the gas bands off, and a sunlight scale of 1 where the scenario's
   follows its reference temperature; a first run that switches the longwave correction on is refused. Since the
   writer gives every run a star file (`NSTARFILE` 1), RAYSCALE 1 leaves the Rayleigh coefficient at the value
-  `solarini` computes from the file, 0.2738 for the unfiltered Sun where PlaSim's Earth value is 1.0. The Earth
-  control therefore held 5.0 K more over years 6–10 of a ten-year run at RAYSCALE 1 than at 3.6522, which restores
-  1.000 (defect log B16; `lab/validation/earth_control_warmth.json`). A later run is
+  `solarini` computes from the file, 0.2738 for the unfiltered Sun where PlaSim's Earth value is 1.0, and the Earth
+  control held 5.0 K more over years 6–10 of a ten-year run at RAYSCALE 1 than at 3.6522, which restores 1.000
+  (defect log B16; `lab/validation/earth_control_warmth.json`). An Earth-like control therefore states RAYSCALE as
+  the reciprocal of the coefficient `solarini` computes for its star file (the rule of 2 December 2026): the Earth
+  control's scenario states `sunlight.rayleigh_scale = 3.6522`, the reciprocal of 0.27380592547901383, and a first
+  run writes the scale its scenario states, 1 where it states none, with the scale and its basis (`scenario`,
+  `identity` or `calibration`) in the run's record (`exoplasim.rayleigh_scale`). A later run takes its
+  calibration's scale, as the Open Moon's fitted 2.237. A later run is
   refused where a calibration its switches use is missing, and GSOL0's scale must agree with the scenario and the
   calibrations.
 - **Against Terluna.** At Terluna's calibrations and sunlight scale, the design run's namelists are the seven of
@@ -428,7 +434,8 @@ on them (`notes/geography.md`):
 - **The folder.** `write_run` makes every file before it writes any, into a new or empty folder, and moves them there
   together, so that a refused run leaves no files and an earlier run's files never mix with a later run's.
 - **The record.** `write_run` returns each file's sha256, the switches as resolved, the sunlight at the top with its
-  scale and basis, and the surface's kind and land shares, for stage 4's product headers to record.
+  scale and basis, the Rayleigh scale with its basis, and the surface's kind and land shares, for stage 4's product
+  headers to record.
 
 `lab/worldlab/cm1.py` writes a CM1 site box's case (plan.md, stage 3, its thin path of 18 November 2026):
 

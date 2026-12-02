@@ -81,7 +81,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B13 | PlaSim | Earth's horizon slant factor of 35 (Moon: 13.5 for water, 7.1 for air) | 10-14, 2ac4359 | `ZMLUNAR`, `ZMAIRLUNAR`, with `--twilight` (`full`) | Part of B14; not separated | Fixed | R |
 | B14 | PlaSim | Flat, sunlit-only radiation columns | 10-14, 2ac4359 | `NTWILIGHT`, `NTWILW` (`--twilight full`), 55e5020; each layer's terms in the clear sky above it, `NTWLCLEAR` (b73fa08; the lab's patch 15, opt-in) | −0.65 K over 20 years (first ledger); the clear share about −1 K more on the 301 K ledger | Fixed | R |
 | B15 | PlaSim | No CO₂ or O₂ in the shortwave bands | 10-14, 6a16d63 | `NGASBANDS` (`--gas-bands`, on), 55e5020 | With B14, 292.0 K (−2.9 K), 7.6% less rain | Fixed | R |
-| B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody that `solarini` lays on PlaSim's own wavelengths and integrates over the star file's: 0.274 for the unfiltered Sun, where PlaSim's Earth value is 1.0, and 0.214 for the Open Moon's filtered Sun; water continuum fitted on Earth | 09-25, 0a33f3c; the cause in the code 12-02, on the lab's Earth control | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration; for Earth-like controls a repair is proposed | Uncalibrated run passed 310 K; the Earth control at `RAYSCALE` 1 held 5.0 K more over years 6–10 than at 3.6522 | Calibrated on the Open Moon; open for Earth-like controls | R, L |
+| B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody that `solarini` lays on PlaSim's own wavelengths and integrates over the star file's: 0.274 for the unfiltered Sun, where PlaSim's Earth value is 1.0, and 0.214 for the Open Moon's filtered Sun; water continuum fitted on Earth | 09-25, 0a33f3c; the cause in the code 12-02, on the lab's Earth control | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration; an Earth-like control states `RAYSCALE` as the reciprocal of the coded coefficient, 3.6522 for the lab's Sun | Uncalibrated run passed 310 K; the Earth control at `RAYSCALE` 1 held 5.0 K more over years 6–10 than at 3.6522 | Calibrated on the Open Moon; restored by the stated scale on the Earth control; a patch to `solarini` is proposed | R, L |
 | B17 | PlaSim | Lacis–Hansen water absorptivity fitted to Earth's water paths | 09-29, be50d8b | `SWH2OSCALE` (1.292): calibration | Air absorbed 8 points too little; fix cut rain 18% | Calibrated | R |
 | B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open | R |
 | B19 | PlaSim | Liquid-water optics for all cloud | 10-17, 9e30a1f | `NICEOPT` (`--ice-optics`, off); for the cold cloud's water and crystals at the world's gravity, `ZICEWF` and `ZICERF` (1 on every level): the lab's series, patch 26, after Terluna's factors of 20 October 2026 (f9994921); `switches.cold_cloud`, off by default | High cloud's net warming 12.4 → 5.7 W/m² | Opt-in | R |
@@ -925,10 +925,19 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
 - **Fix.** Calibration, not a general repair:
   - `RAYSCALE` (`RADMOD_EDITS`, `exoplasim_run.py:206-217`): 1.8, then 2.215 (74fed6c), then 2.237 (55e5020);
   - `TH2OC` 0.004.
-  - For Earth-like controls a repair is proposed, with no patch written and no default changed. In the next runs a
-    control would state `RAYSCALE` as the reciprocal of the coefficient `solarini` prints for its star file, 3.6522
-    for the lab's Sun. A patch to `solarini` behind a switch would then evaluate the blackbody on the wavelengths it
-    is integrated over, which gives 0.930 for the lab's Sun and requires a new fit of the Open Moon's `RAYSCALE`.
+  - For Earth-like controls the rule was decided on 2 December 2026: a control states `RAYSCALE` as the reciprocal
+    of the coefficient `solarini` computes for its star file, 3.6522 for the lab's Sun, whose coefficient is
+    0.27380592547901383. The lab's Earth control states that scale in its scenario (`sunlight.rayleigh_scale` in
+    `lab/worlds/earth/scenarios/control.toml`), and the lab's writer puts a scenario's stated scale in a first
+    run's `RAYSCALE` and in the run's record (`exoplasim.rayleigh_scale`; `lab/tests/test_exoplasim_files.py`). A
+    scenario that states none keeps 1, a later run takes its calibration's scale, and the Open Moon's 2.237 and
+    the patch's default of 1.0 stay as they were.
+  - Two further steps are proposals. A registry entry for B16 would warn where an Earth-like world runs under a
+    star file at `RAYSCALE` 1: it needs the written scale among the quantities the registry reads for a GCM run,
+    which the ExoPlaSim writer has yet to supply, and a threshold for an Earth-like world, proposed as the Sun's
+    unfiltered light on a scenario whose first run states no scale. A patch to `solarini` behind a switch would
+    evaluate the blackbody on the wavelengths it is integrated over, which gives 0.930 for the lab's Sun and
+    requires a new fit of the Open Moon's `RAYSCALE`.
 - **Effect.** The uncalibrated design case passed 310 K and was still warming (315.5 K at year 12 in
   `gcm-runs/A_uncalibrated/progress.json`, V). The calibrated run A settled at 295.5 K.
 - **Size on Earth** (2026-12-02: three runs of the lab's Earth control at T21 on ten levels, ten model years from a
