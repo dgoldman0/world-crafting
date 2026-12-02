@@ -453,9 +453,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **What follows.** PlaSim's thresholds on σ stay in the lunar runs, and the lunar fixpoint with the mixing on
     keeps its place among the proposals. The gate's reading of section 9 weighed the mixing's cooling on ten
     levels, where its size belongs in part to the level set.
-  - **Open with the author:** the fifteen-level Earth pair continued to year 30, about 90 minutes for the two runs
-    side by side, which would give the gate a second level set; and two proposed defect-log entries whose text is
-    in the record, the critical humidity laid on σ and the ten levels' single layer for the low cloud.
+  - **Decided the same day.** The two proposed entries stand in the defect log as B46, the critical humidity laid
+    on σ, and B47, the ten levels' single layer for the low cloud (`lab` 7b083d4). The fifteen-level Earth pair's
+    continuation to year 30, about 90 minutes for the two runs side by side, is held. The next machine time is
+    meant for a CM1 box on a finer grid, provided the results in hand favour one.
+  - **The cross-check, qualified.** Surface air at the boxes' 62% to 71% humidity saturates on lifting at 4.4 to
+    6.2 km under the Moon's gravity, where Earth's gives 0.7 to 1.0 km, by a parcel calculation recorded in
+    section 12. Cloud's absence below 3 km follows from that lifting and reads little about the GCM's
+    thresholds. The box that rained holds its lowest cloud at 9.3 km, about 4 km above its saturation level, and
+    whether a 6 km grid lifts surface air that far is untested, which is the question a finer grid takes up.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
