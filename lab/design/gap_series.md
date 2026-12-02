@@ -1341,6 +1341,19 @@ the Earth control cools by 6.0 K with the mixing where fifteen levels give 1.9 K
 cooling on ten levels (section 9), the fifteen-level Earth pair continued to year 30, about 90 minutes side by side,
 would give the gate a second level set. Each waits on the author's word.
 
+**Afterwards, the same day.** The two entries entered the defect log as B46 and B47 (`notes/defect_log.md`), and the
+continuation of the fifteen-level Earth pair is held (the author's decisions). The cross-check's mark at 3 km lies
+below the level at which the boxes' surface air saturates on lifting: a parcel raised dry-adiabatically from 300 to
+304 K at 1,216 hPa under the Moon's gravity saturates at 4.4 to 4.5 km from a relative humidity of 0.71, at 4.9 to
+5.1 km from 0.68 and at 6.0 to 6.2 km from 0.62, where Earth's gravity gives 0.7 to 1.0 km [calc]. The absence of
+cloud below 3 km is therefore the lifting's own and reads little about the thresholds, and the lowest cloud of the
+two boxes at 0.71, 5.3 and 5.7 km, stands within 1.3 km of that level [int]. The box that rained holds its lowest
+cloud at 9.3 km, about 4 km above the level at which its surface air would saturate, and the base of its mean cloud
+water stands at 22.7 to 25.8 km in the middle half of the 316 outputs that hold any (the record's `cm1`,
+`sea_imposed`): whether cloud is absent between 5 and 9 km in such a column, or a 6 km grid fails to lift surface
+air into it, is untested. The next machine time is meant for a CM1 box
+on a finer grid, provided the results in hand favour one (the author's direction); its sizing is ahead.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

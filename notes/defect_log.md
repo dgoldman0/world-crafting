@@ -111,6 +111,8 @@ corrected there. The companion note `verification_record.md` describes the check
 | B43 | CM1 r22.0, `ipbl = 2` | The boundary layer's depth by the bulk Richardson number against a critical 0.125 (`sfcphys.F`, `gethpbl2`), a value fitted to Earth's layers | 11-17, the lab's port of the damped gravity wave; Terluna's audit of its wave's boxes | None | Unmeasured; the coupled wind's base (the lab's patches 10 and 11) and the table's cut take this depth, which on Terluna's land box swung from 0.06 to 8.4 km over the lunar day | Open | L, R |
 | B44 | CM1 forcing (`gcm_site`), the weak temperature gradient | Its least stability, Edman and Romps's 0.01 K/km, a guard set in Earth's tropics, where the free troposphere holds about 3 K/km; Daleu et al. take 1 K/km, and both apply the coupling above a fixed height of Earth's boundary layer, 1 km or 850 hPa | 11-18, the lab's port of the weak temperature gradient | `lsw_stab_min` (0, read with `lsw_coupling` = 2; the lab's patch 11), which `gcm_site` writes at 0.01 K/km times the world's gravity over 9.81 m/s², 1.66 × 10⁻⁶ K/m on the Moon; the base the boundary layer's depth (B43) | Unmeasured in a run; on the sea box's first window the floor binds at none of 69 levels, and the GCM's near-neutral air at 0.4–2.35 km, 0.013–0.072 K/km, turns a departure of 0.1 K into 0.14–0.72 m/s where the base falls below it | Open: a setting, scaled by gravity by default | L |
 | B45 | PlaSim | The equinox held at one place in the orbit: `solang` places the Sun from two constants of a run, the mean longitude at the equinox and the perihelion's longitude from it, as suits Earth, whose equinoxes regress once in about 26,000 years | 11-08, Terluna 39ac7f0c | `PRECYEARS` (0), `PRECSTEP0` via `equinox` (`held`): the lab's series, patch 25, turns the equinox once around the orbit in the world's stated period and carries the count's step in each restart | On the Moon, whose spin axis precesses with its orbit's node once in 18.6 years, one pole has the summers at perihelion throughout, where each pole has them for half of every 18.6 years. Five model years with the equinox regressing left the global surface temperature and the rain within the noise, −0.006 K and −0.7%; the poles' seasons are unread | Fixed in the lab's series, opt-in | R; L |
+| B46 | PlaSim | The stratiform cloud's critical humidity laid on σ: `rainini` sets max(0.85, σ, 1 − σ), which near the ground reads 0.92–0.99 across 50 to 650 m of Earth's air and across 0.3 to 4.3 km of the Open Moon's | 12-02, `lab` 673aabc | None adopted; `RCRIT` is a namelist array, whose lowest entry the writer states (`surface_cloud_rcrit`) | With the rule laid by height the lunar run with an undiluted parcel held 0.036 of cover below 4.3 km against 0.020, absorbed 1.40 W/m² less sunlight and was 0.38 K colder over years 6–10; the cloud's answer to the parcel's mixing kept its sign and size | Open; PlaSim's values stay in the lunar runs | L |
+| B47 | PlaSim, the Earth control | One layer for the low cloud on the released ten levels: one full level, σ 0.924, between those at σ 0.823 and 0.983 | 12-02, `lab` 673aabc | None adopted; the writer generates level sets (`levels`) | With the Betts–Miller parcel's mixing at 2.1 per e-folding the corrected control cooled by 6.0 K on ten levels and by 1.9 K on the Moon's fifteen, over years 6–10 of runs that still warmed by 0.4 K a year | Open; the fifteen-level runs' continuation is held | L |
 | C1 | GCM runner | Solar spectrum beyond 2.73 µm held at its last value | 09-25, d73482c | Blackbody tail; band-split guard | 86% of sunlight in the near IR; >320 K | Fixed | R, V |
 | C2 | CM1–GCM check | GCM's missing sunlight booked as reflection | 09-29, be50d8b retracts 36e29c4 | Each model's own arriving sunlight | A false "reflects too much" finding | Fixed | R |
 | C3 | Twilight ledger | Sky model's channels overstate absorbed energy by 58%; ledger's first channels put near-IR sunlight too high | 10-14, 2ac4359 and 55e5020 | 10,697 channels keeping heights | First two 20-year GCM tests used the old terms | Fixed | R |
@@ -1660,6 +1662,44 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   gives 346.633 days. The difference, 0.26 days of the seasons' phase across a regression, was accepted on
   2026-11-30, so that the lab's Sun is the design run's.
 - **Status.** Fixed in the lab's series, opt-in; the registry's threshold is a proposal.
+
+### B46. PlaSim: the stratiform cloud's critical humidity laid on σ (L; open)
+
+- **Earth form.** `rainini` sets the critical humidity of the stratiform cloud to max(0.85, σ, 1 − σ)
+  (`rainmod.f90`, line 84 of the pinned source), above which `mkclouds` forms a cover of
+  ((rh − rcrit)/(1 − rcrit))². The profile follows pressure as a share of the surface pressure. Near the ground it
+  reads 0.92 to 0.99 across 50 to 650 m of Earth's air and across 0.3 to 4.3 km of the Open Moon's, where the four
+  lowest layers of the fifteen-level set (σ 0.924 to 0.994) form stratiform cloud above 92% to 99% humidity alone.
+- **Found** on 2026-12-02 in the lab's reading of the cloud's answer to the Betts–Miller parcel's mixing (`lab`
+  635ea50 and 673aabc; `lab/design/gap_series.md`, sections 11 and 12).
+- **Fix.** None adopted. `RCRIT` is a namelist array, whose lowest entry the lab's writer states through
+  `switches.surface_cloud_rcrit`. The same rule at exp(−z / 8 km), z being the layer's height, gives the lunar low
+  group 0.85 from σ 0.855 to 0.954, 0.857 at σ 0.977 and 0.961 at σ 0.994.
+- **Effect.** With the profile by height the lunar run with an undiluted parcel held a cover of 0.036 below 4.3 km
+  against 0.020, most of the gain over the sea, absorbed 1.40 W/m² less sunlight (3.7 yearly spreads) and was 0.38 K
+  colder over years 6 to 10 of ten (`lab/validation/cloud_threshold_and_levels.json`). The cloud's answer to the
+  parcel's mixing kept its sign and size, a cover lower by 0.043 under either profile.
+- **Status.** Open; PlaSim's values stay in the lunar runs (2026-12-02). Which profile a lunar column takes is
+  undecided: CM1's five coupling boxes hold their lowest cloud at 5.3 km, on a 6 km grid that counts cloud only
+  where a whole grid point holds it, and the rule's floor of 0.85 and its quadratic form stay PlaSim's.
+
+### B47. PlaSim, the Earth control: one layer for the low cloud on the released ten levels (L; open)
+
+- **Earth form.** The released ten levels hold one full level, σ 0.924, between those at σ 0.823 and 0.983, so the
+  low cloud of the Earth control forms in a single layer.
+- **Found** on 2026-12-02 (`lab` 673aabc; `lab/design/gap_series.md`, section 12).
+- **Fix.** None adopted. The lab's writer generates level sets (`levels`, `python/climate/gcm/levels.py`), and the
+  Earth control keeps the released ten.
+- **Effect.** On the ten levels the simplified Betts–Miller scheme's mixing at 2.1 per e-folding on four steps
+  raised the low cover by 0.073, at σ 0.924, and cooled the corrected control by 6.0 K over years 6 to 10, under
+  9.3 W/m² less absorbed sunlight. On the Moon's fifteen σ levels the same setting raised the low cover by 0.046,
+  across σ 0.82 to 0.89, and cooled the control by 1.9 K, under 0.9 W/m² less absorbed sunlight
+  (`lab/validation/cloud_threshold_and_levels.json`). The sign of the low cloud's answer holds on both level sets,
+  and the size of the cooling follows the level set. The plan's gate read the mixing on the ten-level control
+  (`lab/design/gap_series.md`, sections 8 and 9), so the cooling it weighed belongs in part to the level set.
+- **Status.** Open. Both fifteen-level runs still warmed by 0.4 K a year at year 10, so the 1.9 K is a value of
+  years 6 to 10; their continuation to year 30 is held (2026-12-02), and a level set made for Earth's own scale
+  height is untried.
 
 ## (c) Defects in Terluna's own work
 
