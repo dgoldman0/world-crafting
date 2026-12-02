@@ -824,7 +824,148 @@ count and the reference humidity of section 7 stay open and are now best taken o
 order of 22 minutes: 8 and 16 steps at 2.1 per e-folding, and `RH_BM` nearer the 0.83 derived for ERA5, which bears
 on the rain and the vapour as well as on the zero-buoyancy state. The gate's missing clause, a setting that departs
 from the released model toward the observed Earth, waits for the author's decision before any setting becomes the
-Earth control's.
+Earth control's. Section 9 reads the thirty-year runs, under the clause the plan has since added to its gate.
+
+## 9. The settled Earth runs and the gate's two clauses, 2 December 2026
+
+Section 8 read ten years from a cold start, across which the corrected Kuo run still warmed by 0.18 K a year and the
+run at 3.29 per e-folding still cooled. Three of its runs were therefore carried on the compute machine from the end
+of year 10 to the end of year 30, each from its own restart with its settings unchanged: the corrected Kuo run, and
+the simplified Betts–Miller runs with `EPS_BM` at 2.1 and at 3.29 per e-folding of pressure on four mixing steps.
+They computed side by side on 4 processes each, beside a lunar run that the same rules hold in their second part,
+and finished their twenty years 43.8 minutes after the common start [code; calc]. The rules were fixed before any
+output of the continued years was read (`lab/validation/earth_convection_settled.json`; research drive,
+`agents/mixing_settled/`). They take the mean of years 21 to 30 as a run's settled state, take σ for each quantity
+from the Kuo run's ten yearly means of those years about their line, and apply the plan's gate in both of its
+clauses, quantity by quantity: a quantity stays inside where the run's mean lies within 2σ of the Kuo run's, and a
+quantity that leaves that range has moved toward the observed Earth where the run's distance from the observed value
+is the smaller of the two, and away where it is the larger (`PLAN.md`, "Decisions", as amended on 2 December 2026).
+
+**Each continuation repeats the operation that made the first ten years.** Those years are a chain of yearly
+segments, each started from the restart of the year before, so the continuation's exactness was tested on one
+segment: year 10 of each run, computed once more from `MOST_REST.00009` in a folder holding the 33 input files alone,
+returned the kept year's output, restart, ice and ocean files byte for byte [calc]. A segment therefore follows from
+the input files and the restart alone. In year 11 each run printed its settings unchanged with a Rayleigh coefficient
+of 0.999994, and years 1 to 10, reduced again through the continuation's folder, return section 8's reductions with
+no difference [calc]. From the last day of year 10 to the first of year 11 the global-mean surface temperature
+changes by −0.03, −0.01 and +0.03 K in the three runs, inside the largest day-to-day change of the neighbouring
+thirty days, 0.10 to 0.21 K; the join is read from the temperatures because the raw output numbers its records anew
+in each segment (the rules' amendment) [calc].
+
+| Five-year means | Years 1–5 | 6–10 | 11–15 | 16–20 | 21–25 | 26–30 |
+|---|---|---|---|---|---|---|
+| Surface temperature, K: Kuo, the corrected control | 289.20 | 290.81 | 291.44 | 291.72 | 291.88 | 291.89 |
+| 2.1 per e-folding, four steps | 288.99 | 289.75 | 290.10 | 290.26 | 290.23 | 290.27 |
+| 3.29 per e-folding, four steps | 288.18 | 288.14 | 288.07 | 288.20 | 288.21 | 288.13 |
+| Net at the top, W/m²: Kuo | +3.40 | +0.58 | −0.04 | −0.16 | −0.18 | −0.46 |
+| 2.1 per e-folding | +2.48 | +0.07 | −0.04 | −0.56 | −0.51 | −0.28 |
+| 3.29 per e-folding | +1.38 | −0.33 | −0.35 | −0.39 | −0.45 | −0.59 |
+| Sea ice, million km²: Kuo | 25.3 | 24.8 | 22.3 | 20.5 | 20.0 | 20.9 |
+| 2.1 per e-folding | 26.3 | 27.9 | 26.7 | 27.0 | 26.6 | 26.1 |
+| 3.29 per e-folding | 28.1 | 32.9 | 33.6 | 32.5 | 32.3 | 32.8 |
+
+**From year 21 each run holds its surface temperature, while its sea ice still moves by half a million km² or more
+between the two halves of the decade.** Over years 21 to 30 the surface temperature's trend is +0.002 K a year under
+Kuo, +0.010 at 2.1 per e-folding and −0.017 at 3.29, with standard errors of 0.008 to 0.009 K a year, and the means
+of years 21 to 25 and 26 to 30 differ by 0.00, +0.04 and −0.09 K, inside the rules' marks of 0.02 K a year and 0.1 K
+[calc]. Between the same two means the sea ice moves by +0.84, −0.52 and +0.52 million km² against a mark of 0.5, so
+by the rules each run counts as drifting, in sea ice alone; since the Kuo run's yearly spread of 0.57 million km²
+gives the difference of two five-year means a standard error of 0.36 million km², the three movements are 2.3, 1.4
+and 1.4 of that error [calc; int]. The ten-year reading had caught the runs at different distances from these states:
+the means of years 6 to 10 lay 1.07 K below the settled mean under Kuo, 0.49 K below it at 2.1 per e-folding and
+0.03 K below it at 3.29, and section 8's estimates of the settled temperature, 291.2 to 291.4 K and 289.8 K, fell 0.5
+to 0.6 K and 0.5 K short [calc]. The run at 3.29, which cooled across years 6 to 10, kept its yearly surface
+temperature between 288.0 and 288.4 K from year 2 to year 30. Each run holds its temperature under a net loss of 0.3
+to 0.5 W/m² at the top, which points to a residual of that size in the model's energy budget or to a slower store
+that is still adjusting [calc; int].
+
+| Years 21 to 30 | Observed Earth [lit; the last two read from PlaSim's climatology files] | Kuo, the corrected control | σ of the Kuo run's yearly means | 2.1 per e-folding | Less Kuo, in σ | By the gate | 3.29 per e-folding | Less Kuo, in σ | By the gate |
+|---|---|---|---|---|---|---|---|---|---|
+| Surface temperature, K | 288 | 291.88 | 0.069 | 290.25 | −23.7 | toward | 288.17 | −53.9 | toward |
+| Column vapour, kg/m² | 25 | 38.6 | 0.16 | 33.6 | −31.5 | toward | 29.4 | −57.5 | toward |
+| Rain, mm/day | 2.7 | 3.31 | 0.0055 | 3.47 | +28.8 | away | 3.32 | +1.7 | inside |
+| Cloud cover | 0.68 | 0.506 | 0.0015 | 0.490 | −10.7 | away | 0.506 | −0.5 | inside |
+| Absorbed sunlight, W/m² | 240.9 | 240.2 | 0.15 | 240.0 | −1.6 | inside | 236.2 | −27.8 | away |
+| Outgoing infrared, W/m² | 240.1 | 240.5 | 0.11 | 240.4 | −1.4 | inside | 236.7 | −34.2 | away |
+| Net at the top, W/m² | +0.71 | −0.32 | 0.15 | −0.40 | −0.5 | inside | −0.52 | −1.3 | inside |
+| Sea ice, million km² | 20.9 | 20.5 | 0.57 | 26.3 | +10.2 | away | 32.6 | +21.1 | away |
+| Surface of the sea points, 30° S–30° N, K | 299.63 | 304.49 | 0.049 | 302.50 | −40.8 | toward | 300.95 | −72.7 | toward |
+| Tropical rate at 850–500 hPa, years 26 to 30, per km: median; mean column | 0.154; 0.15 to 0.4 [lit: ERA5] | −0.033; −0.031 | | 0.226; 0.176 | | | 0.295; 0.239 | | |
+
+**Settled, the Kuo run stands farther from the observed Earth than its ten years showed.** It lies 3.88 K, 13.6 kg/m²
+and 0.61 mm/day above the observed surface temperature, vapour and rain and 4.86 K above the tropical sea temperature
+of PlaSim's climatology, where years 6 to 10 gave 2.81 K, 11.3 kg/m², 0.53 mm/day and 4.15 K, and its sea ice, 20.5
+million km², lies 0.45 below the climatology's 20.9 after standing 3.9 above it [calc; lit]. The distance of each
+Betts–Miller run from the Kuo run grew with that warming, to 1.64 K at 2.1 per e-folding and 3.71 K at 3.29.
+
+**By the gate's first clause neither setting stays inside, and by its second each moves three quantities toward the
+observed Earth and three away.** With σ from the settled Kuo run, the run at 2.1 per e-folding keeps three of the nine
+quantities within 2σ, the absorbed sunlight, the outgoing infrared and the net at the top, and the run at 3.29 keeps
+the rain, the cloud cover and the net at the top [calc]. Both leave the range toward the observed Earth in the
+surface temperature, the vapour and the tropical sea temperature: the run at 2.1 stands 2.25 K, 8.6 kg/m² and 2.87 K
+above the observed values and the run at 3.29 stands 0.17 K, 4.4 kg/m² and 1.32 K above them, against the Kuo run's
+3.88 K, 13.6 kg/m² and 4.86 K [calc; lit]. Each also leaves it away from the observed Earth in three quantities. At
+2.1 per e-folding these are the rain, 0.77 mm/day above the observed 2.7 against the Kuo run's 0.61, the cloud cover,
+0.190 below the observed 0.68 against 0.174, and the sea ice, 5.4 million km² above the climatology; at 3.29 they are
+the absorbed sunlight, 4.75 W/m² below the observed 240.9 against the Kuo run's 0.70, the outgoing infrared, 3.43 W/m²
+below the observed 240.1 where the Kuo run lies 0.42 above it, and the sea ice, 11.7 million km² above the climatology
+[calc; lit]. A setting that moves quantities both ways is the case whose acceptance the plan leaves to the author, so
+the record lists the quantities and draws no verdict [prop].
+
+**The ice that the mixing adds lies in the north.** Under Kuo the sea ice falls from 27.7 million km² in year 3 to
+19.4 in year 24 and holds 20.0 and 20.9 million km² over the two halves of the last decade. At 2.1 per e-folding it
+holds 26.6 and 26.1 million km², with a trend of −0.14 million km² a year over years 21 to 30, and at 3.29 it peaks
+at 34.2 million km² in year 12 and holds 32.3 and 32.8, so the growth that section 8 saw across years 6 to 10 ended
+two years later [calc]. Over years 21 to 30 the northern ice covers 19.0 and 22.1 million km² in the two
+Betts–Miller runs against the Kuo run's 13.1, while the southern ice covers 7.3 and 10.5 million km² against 7.4
+[calc]. At 3.29 the cloud cover equals the Kuo run's, so the 4.0 W/m² by which the run absorbs less sunlight is of
+the kind a larger cover of ice and snow produces, and the sea ice is the one quantity that both settings move away
+from the observed Earth [int].
+
+| Years 26 to 30 | Columns (share of sea-point days) | 850–500 hPa, per km: median (quartiles); mean column | Per e-folding: median (quartiles); mean column | Layer's relative humidity | By the rules | Less its reading of years 6 to 10, per km: median; mean column |
+|---|---|---|---|---|---|---|
+| Kuo, the corrected control | 215,263 (0.30) | −0.033 (−0.076, 0.003); −0.031 | −0.28 (−0.64, 0.02); −0.26 | 0.75 | near the undiluted reading | +0.012; +0.011 |
+| 2.1 per e-folding, four steps | 97,880 (0.14) | 0.226 (0.105, 0.312); 0.176 | 1.90 (0.88, 2.62); 1.48 | 0.69 | inside the range | −0.002; 0.000 |
+| 3.29 per e-folding, four steps | 93,830 (0.13) | 0.295 (0.138, 0.419); 0.239 | 2.45 (1.14, 3.49); 1.99 | 0.70 | inside the range | 0.000; −0.001 |
+| ERA5 [lit] | | 0.154; 0.15 to 0.4 | 1.27; 1.23 to 3.29 | about 0.83 [read: section 6] | | |
+
+| Level, hPa | 830 | 705 | 571 | 440 | 319 | 212 |
+|---|---|---|---|---|---|---|
+| Mean column's air less the zero-buoyancy state at ERA5's fit, K: Kuo, the corrected control | −0.4 | +0.1 | +1.0 | +3.1 | +5.6 | +9.7 |
+| 2.1 per e-folding, four steps | −0.2 | −0.1 | 0.0 | +0.1 | +0.9 | +2.3 |
+| 3.29 per e-folding, four steps | −0.4 | −0.6 | −0.9 | −1.2 | −0.4 | +1.4 |
+| Columns' mean air less the fine undiluted parcel, K: Kuo, the corrected control | −0.6 | −0.7 | −0.7 | +0.3 | +1.0 | +2.9 |
+| 2.1 per e-folding, four steps | −0.4 | −1.0 | −1.9 | −3.1 | −4.3 | −5.2 |
+| 3.29 per e-folding, four steps | −0.5 | −1.4 | −2.6 | −4.1 | −5.1 | −5.2 |
+
+**The diagnostic holds its reading on the settled climates.** Over years 26 to 30 the runs at 2.1 and 3.29 per
+e-folding lie inside ERA5's 0.15 to 0.4 per km with both values, as over years 6 to 10, their medians having moved by
+−0.002 and 0.000 per km and their mean columns by 0.000 and −0.001 per km, and the Kuo run stays near the undiluted
+reading, at −0.033 and −0.031 per km after −0.046 and −0.041 [calc]. Between 571 and 319 hPa the Kuo run's mean
+column stands 1.0 to 5.6 K above the zero-buoyancy state at ERA5's fit; with 2.1 per e-folding the excess is 0.0 to
+0.9 K, and with 3.29 the air lies 0.4 to 1.2 K below that state while it stays 2.0 to 6.2 K above the state at 0.4
+per km [calc]. The layer's relative humidity holds at 0.69 and 0.70 in the Betts–Miller runs and 0.75 under Kuo,
+beside the 0.83 derived for ERA5, and across columns the principal axis stays negative, at −0.03, −0.34 and −0.37
+per km [calc; read: section 6].
+
+**Limits.** Ten levels put three inside 850 to 500 hPa. Each run is one realization of thirty model years from a cold
+start on a 50 m slab sea without heat transport, whose sea ice still moves by the rules' mark; σ comes from ten
+years of one realization of the Kuo run, and a difference between two runs holds the scheme's effect together with
+the runs' own variability [calc]. The observed values are literature values, the fluxes as an earlier reading
+recalled them, and the sea ice and the tropical sea temperature come from PlaSim's own climatology files, the second
+a sea temperature set beside the model's surface temperature over sea points. ERA5's values are literature values
+read from a report, each zero-buoyancy state is taken at the model's own humidity, and as the runs differ in climate,
+the columns read differ in place and in count. The runs took four mixing steps alone. Nothing here is a statement
+about the Moon's real climate.
+
+**What follows** [prop]. The acceptance of either setting under the gate's second clause is the author's, with the
+quantities above as its record: the surface temperature, the vapour and the tropical sea toward the observed Earth
+at both rates, the sea ice away at both, the rain and the cloud cover away at 2.1, the absorbed sunlight and the
+outgoing infrared away at 3.29. Two questions of section 8 stay open and bear on the quantities moved away, each run
+of thirty years about 66 minutes side by side on 4 processes: the step count at which the reading settles, by 8 and
+16 steps at 2.1 per e-folding, and a reference humidity nearer the 0.83 derived for ERA5, which bears on the rain and
+the vapour. A second realization of the Kuo run would test the σ of ten years, and a rate between 2.1 and 3.29 would
+place the surface temperature and the sea ice between the two runs' values.
 
 ## First steps, at the author's word [prop]
 
