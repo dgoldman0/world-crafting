@@ -304,7 +304,28 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   holds at the scheme's 0.7 where ERA5's columns hold about 0.83. Proposed next, each awaiting the author's word:
   on Earth, 8 and 16 steps at 1.27 and 2.1, the reference humidity, and runs long enough to settle the climate,
   about 22 minutes for four ten-year runs side by side; and a lunar run with the mixing on, which tests whether
-  the GCM's upper air then moves toward CM1's.
+  the GCM's upper air then moves toward CM1's. The Earth control comes before the lunar run, by this plan's own
+  order, and the control itself stands far from the observed Earth (next entry).
+- The Earth control's warmth was read on 2 December 2026 from its existing output, with no new run (research
+  drive, `agents/earth_warmth/report.md`). Over years 6 to 10 the Kuo control stands at 295.9 K, about 8 K above
+  the observed Earth, and still gains 1.87 W/m² at the top. One cause is established by the files. Given the Sun
+  as a spectrum file (`NSTARFILE` 1), ExoPlaSim's `solarini` lays its reference blackbody on PlaSim's own grid
+  from 316 nm and integrates it over the file's wavelengths from 200 nm, so the Rayleigh coefficient comes to
+  0.2738 for the unfiltered Sun, where PlaSim's Earth value is 1.0 and consistent grids give 0.930; the run
+  prints the value, and the same arithmetic on its star file returns it to 15 digits. This is the cause in the
+  code of defect B16, which the defect log had laid to the filtered Sun's missing ultraviolet (0.214 on the Open
+  Moon). The Open Moon's runs state `RAYSCALE` 2.237, fitted against the line-by-line reference with the low
+  coefficient inside the fit (`plasim_shortwave.py`, `RCOEFF_PER_RAYSCALE`), so the calibration makes up the
+  coefficient there. The Earth control runs at the identity calibration, `RAYSCALE` 1, and its clear sky reflects
+  about 18 W/m² too little by Rayleigh scattering, 8 to 16 W/m² in all sky. In year 1, at 288.9 K, the run gains
+  13.0 W/m² more than the observed Earth, 7.0 W/m² through sunlight and 5.9 W/m² through infrared; that the
+  coefficient makes most of the 8 K is an inference a run would test. The infrared share belongs to the released
+  model's own balance on ten levels, with a slab sea that carries no heat and sea ice that falls from 18.6 to
+  8.8 million km² in ten years, and CO2 at 400 ppm adds 0.6 to 1.5 W/m². The lab has made no Earth run of the
+  released configuration (stage 8), and its planned comparison passes the star file to both runs, which would
+  share the coefficient. Proposed, awaiting the author's word: the control with `RAYSCALE` 3.6522, which restores
+  a coefficient of 1.0, and the control with no star file, 360 ppm of CO2 and 1,367 W/m², about 20 minutes side
+  by side; the defect log's B16 takes the cause with that record.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
