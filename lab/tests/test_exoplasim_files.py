@@ -1461,6 +1461,35 @@ def test_the_curved_air_and_longwave_tables_are_terlunas_byte_for_byte():
         ex.longwave_table(calibrations.longwave, 9)
 
 
+def test_earths_control_states_the_rayleigh_scale_that_restores_plasims_coefficient():
+    """An Earth-like control states RAYSCALE as the reciprocal of the coefficient `solarini` computes for its star
+    file (defect log B16): 3.6522 for the lab's Sun, whose coefficient the control printed
+    (lab/validation/earth_control_warmth.json). A first run writes the stated scale, a scenario that states none
+    keeps the identity, and a later run takes its calibration's."""
+    top = ex.TopOfAir(1361.0, 1.0, 'scenario')
+    printed = json.loads((LAB / 'validation' / 'earth_control_warmth.json').read_text())['cause_in_the_code']
+    stated = CONTROL['sunlight']['rayleigh_scale']
+    assert stated == 3.6522 == printed['rayscale_restoring_1'] == round(1.0 / printed['printed_by_the_control'], 4)
+    assert stated * printed['printed_by_the_control'] == pytest.approx(1.0, abs=1e-5)
+    first = ex.Calibrations.identity()
+    radmod = ex.namelists(EARTH, CONTROL, DEFAULTS, top=top, calibrations=first)['radmod_namelist']
+    assert (radmod['RAYSCALE'], radmod['SWH2OSCALE'], radmod['TH2OC'], radmod['NSTARFILE']) == (3.6522, 1.0, 0.024, 1)
+    assert ex.rayleigh_scale(CONTROL, first) == (3.6522, 'scenario')
+    # A scenario that states no scale keeps the identity in its first run, as the Open Moon's does.
+    plain = {**CONTROL, 'sunlight': {k: v for k, v in CONTROL['sunlight'].items() if k != 'rayleigh_scale'}}
+    assert ex.namelists(EARTH, plain, DEFAULTS, top=top, calibrations=first)['radmod_namelist']['RAYSCALE'] == 1.0
+    assert ex.rayleigh_scale(plain, first) == (1.0, 'identity')
+    assert 'rayleigh_scale' not in OPEN_MOON['sunlight'] and ex.rayleigh_scale(OPEN_MOON, first) == (1.0, 'identity')
+    # A later run takes the scale its calibrations give.
+    fitted = ex.Calibrations(rayleigh_scale=2.237, water_absorption_scale=1.0, water_continuum=ex.PLASIM_TH2OC)
+    assert ex.rayleigh_scale(CONTROL, fitted) == (2.237, 'calibration')
+    assert ex.namelists(EARTH, CONTROL, _with(DEFAULTS, switches={'twilight': 'none', 'gas_bands': False}), top=top,
+                        calibrations=fitted)['radmod_namelist']['RAYSCALE'] == 2.237
+    for wrong in (0.0, -1.0, True, 'reciprocal', math.inf):
+        with pytest.raises(SpecError, match='sunlight.rayleigh_scale'):
+            ex.namelists(EARTH, _with(CONTROL, sunlight={'rayleigh_scale': wrong}), DEFAULTS, top=top, calibrations=first)
+
+
 @needs_archive
 @needs_sunlight
 def test_earths_control_keeps_exoplasims_own_surface_files(tmp_path):
@@ -1470,6 +1499,8 @@ def test_earths_control_keeps_exoplasims_own_surface_files(tmp_path):
     assert set(record['files']) == set(ex.NAMELISTS) | {'sun.dat', 'sun_hr.dat'} | set(surfaces)
     assert record['sunlight'] == dict(top_w_m2=pytest.approx(1361.0, rel=1e-9), scale=1.0, basis='scenario')
     assert not (tmp_path / 'twilight.dat').exists() and record['switches']['twilight'] == 'none'
+    assert record['rayleigh_scale'] == dict(value=3.6522, basis='scenario')
+    assert re.search(r'^ RAYSCALE = 3\.6522$', (tmp_path / 'radmod_namelist').read_text(), flags=re.M)
     whitened = _with(CONTROL, land={'albedo': 0.3})
     ex.write_run(tmp_path / 'albedo', EARTH, whitened, DEFAULTS, calibrations=ex.Calibrations.identity(), store=STORE)
     assert 'N032_surf_0174.sra' not in {p.name for p in (tmp_path / 'albedo').glob('*.sra')}   # as configure removes it

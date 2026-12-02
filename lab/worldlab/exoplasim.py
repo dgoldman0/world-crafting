@@ -10,7 +10,9 @@ namelists, which the tests run in the lab's environment; the entries the lab wri
 
 A run's calibrations come from the stages that fit them. `Calibrations.identity()` takes each at its identity
 default, the released model's own value, with the curved air's terms and the gas bands off, as a world's first run
-does (plan.md); otherwise every calibration the run's switches use must be given. `resolve` gives the switches as
+does (plan.md); otherwise every calibration the run's switches use must be given. A first run whose scenario
+states a Rayleigh scale writes that scale in RAYSCALE (`rayleigh_scale`), as the Earth control's does: the
+reciprocal of the coefficient `solarini` computes for its star file (defect log B16). `resolve` gives the switches as
 the build, the calibrations and the world make them (world_spec.md, rule 7), which the run's record carries and the
 registry tests.
 
@@ -409,6 +411,20 @@ def _check_top(top: TopOfAir, scenario: dict, calibrations: Calibrations) -> flo
         raise SpecError(f'{scenario.get("id")}: the sunlight at the top takes scale {top.scale!r} ({top.basis}), '
                         f'where the scenario and the calibrations give {expected[1]!r} ({expected[0]})')
     return _positive(top.w_m2, 'the sunlight at the top')
+
+
+def rayleigh_scale(scenario: dict, calibrations: Calibrations) -> tuple[float, str]:
+    """RAYSCALE (patch 01) and its basis. A first run takes the scale its scenario states in
+    `sunlight.rayleigh_scale`, basis `scenario`: an Earth-like control states the reciprocal of the coefficient
+    `solarini` computes for its star file, which restores PlaSim's Earth value of 1.0 (defect log B16; 3.6522 for the
+    lab's Sun). A first run whose scenario states none takes 1, basis `identity`, and a later run takes its
+    calibrations', basis `calibration`."""
+    if not calibrations.first_run:
+        return _positive(calibrations.rayleigh_scale, 'calibration rayleigh_scale'), 'calibration'
+    stated = scenario.get('sunlight', {}).get('rayleigh_scale')
+    if stated is None:
+        return 1.0, 'identity'
+    return _positive(stated, f'{scenario.get("id")}: sunlight.rayleigh_scale'), 'scenario'
 
 
 # Templates and the namelist format.
@@ -974,14 +990,15 @@ def _radiation_switches(scenario: dict, switches: dict, cal: Calibrations, where
     if cal.first_run:
         if longwave:
             raise SpecError(f'{where}: a first run takes the longwave correction off, where the run switches it on')
-        out.update(RAYSCALE=1.0, SWH2OSCALE=1.0, TH2OC=PLASIM_TH2OC, NTWILIGHT=0, NTWILW=0, NGASBANDS=0, NLWCORR=0)
+        out.update(RAYSCALE=rayleigh_scale(scenario, cal)[0], SWH2OSCALE=1.0, TH2OC=PLASIM_TH2OC, NTWILIGHT=0,
+                   NTWILW=0, NGASBANDS=0, NLWCORR=0)
     else:
         needed = {'rayleigh_scale': True, 'water_absorption_scale': True, 'water_continuum': True,
                   'ledger': twilight or gas_bands, 'gas_bands': gas_bands, 'longwave': longwave}
         missing = [name for name, wanted in needed.items() if wanted and getattr(cal, name) is None]
         if missing:
             raise SpecError(f'{where}: the run reads calibrations {missing}, which are missing')
-        out.update(RAYSCALE=float(cal.rayleigh_scale), SWH2OSCALE=float(cal.water_absorption_scale),
+        out.update(RAYSCALE=rayleigh_scale(scenario, cal)[0], SWH2OSCALE=float(cal.water_absorption_scale),
                    TH2OC=float(cal.water_continuum), NTWILIGHT=int(twilight), NTWILW=int(twilight),
                    NGASBANDS=int(gas_bands), NLWCORR=int(longwave))
         if twilight:
@@ -1258,10 +1275,11 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
     start; a world of the model's own surface keeps ExoPlaSim's files. Every file is made before any is written, and
     they reach `folder` together.
     Returns the run's record: each file's sha256, the switches as resolved, the sunlight at the top with its scale
-    and basis, the level set with its half levels (`derive.levels`), the surface's kind and land shares, and with the
-    simplified Betts-Miller scheme its settings (`betts_miller`), with the nonlocal boundary layer its two parts
-    (`nonlocal_layer`), with a regressing equinox its period and count (`equinox_regression`), and with the cold
-    cloud's factors the factors and the layers they are laid on."""
+    and basis, the Rayleigh scale with its basis (`rayleigh_scale`), the level set with its half levels
+    (`derive.levels`), the surface's kind and land shares, and with the simplified Betts-Miller scheme its settings
+    (`betts_miller`), with the nonlocal boundary layer its two parts (`nonlocal_layer`), with a regressing equinox
+    its period and count (`equinox_regression`), and with the cold cloud's factors the factors and the layers they
+    are laid on."""
     folder = Path(folder)
     if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
         raise SpecError(f'{folder}: a run is written into a new or empty folder')
@@ -1300,6 +1318,7 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
         texts[RAIN_TABLE] = rain_table(calibrations.rain_drops, derive.gravity(world))
     record = dict(files={}, switches=resolve(run, calibrations, world), first_run=calibrations.first_run,
                   sunlight=dict(top_w_m2=top.w_m2, scale=top.scale, basis=top.basis), levels=level_set)
+    record['rayleigh_scale'] = dict(zip(('value', 'basis'), rayleigh_scale(scenario, calibrations)))
     if record['switches']['convection'] == 'betts_miller':
         record['betts_miller'] = betts_miller(run, world, scenario)
     if record['switches']['boundary_layer'] == 'nonlocal':
