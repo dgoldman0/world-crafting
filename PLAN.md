@@ -67,6 +67,12 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   once the user starts it and the checks clear.
 - A fix serves every world as one component when the Earth control stays within 2σ of the released model's yearly
   means with it on; otherwise it becomes a switch that stays off for Earth.
+- A fix that takes the Earth control outside that range also serves every world as one component when it moves
+  the control toward the observed Earth (the author's decision, 2 December 2026). The observed Earth is nearly
+  the whole of the climate record these models can be tested against, so a model that fails to match it has a
+  fault whichever version of itself it agrees with. The record of such a fix states each quantity it moves toward
+  the observed Earth and each it moves away, and where it does both, its acceptance is the author's. The parcel's
+  mixing in the simplified Betts–Miller scheme is the first case; its acceptance waits for settled Earth runs.
 - The Earth control takes the fixes together. If it leaves the 2σ range, they are added back singly, in the order
   its evaluation indicates (11 November 2026).
 - Level sets are generated for each world from its scale height, and a world whose scale height is near Earth's
