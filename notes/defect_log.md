@@ -81,7 +81,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B13 | PlaSim | Earth's horizon slant factor of 35 (Moon: 13.5 for water, 7.1 for air) | 10-14, 2ac4359 | `ZMLUNAR`, `ZMAIRLUNAR`, with `--twilight` (`full`) | Part of B14; not separated | Fixed | R |
 | B14 | PlaSim | Flat, sunlit-only radiation columns | 10-14, 2ac4359 | `NTWILIGHT`, `NTWILW` (`--twilight full`), 55e5020; each layer's terms in the clear sky above it, `NTWLCLEAR` (b73fa08; the lab's patch 15, opt-in) | −0.65 K over 20 years (first ledger); the clear share about −1 K more on the 301 K ledger | Fixed | R |
 | B15 | PlaSim | No CO₂ or O₂ in the shortwave bands | 10-14, 6a16d63 | `NGASBANDS` (`--gas-bands`, on), 55e5020 | With B14, 292.0 K (−2.9 K), 7.6% less rain | Fixed | R |
-| B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody; water continuum fitted on Earth | 09-25, 0a33f3c | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration | Uncalibrated run passed 310 K | Calibrated | R |
+| B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody that `solarini` lays on PlaSim's own wavelengths and integrates over the star file's: 0.274 for the unfiltered Sun, where PlaSim's Earth value is 1.0, and 0.214 for the Open Moon's filtered Sun; water continuum fitted on Earth | 09-25, 0a33f3c; the cause in the code 12-02, on the lab's Earth control | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration; for Earth-like controls a repair is proposed | Uncalibrated run passed 310 K; the Earth control at `RAYSCALE` 1 held 5.0 K more over years 6–10 than at 3.6522 | Calibrated on the Open Moon; open for Earth-like controls | R, L |
 | B17 | PlaSim | Lacis–Hansen water absorptivity fitted to Earth's water paths | 09-29, be50d8b | `SWH2OSCALE` (1.292): calibration | Air absorbed 8 points too little; fix cut rain 18% | Calibrated | R |
 | B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open | R |
 | B19 | PlaSim | Liquid-water optics for all cloud | 10-17, 9e30a1f | `NICEOPT` (`--ice-optics`, off); for the cold cloud's water and crystals at the world's gravity, `ZICEWF` and `ZICERF` (1 on every level): the lab's series, patch 26, after Terluna's factors of 20 October 2026 (f9994921); `switches.cold_cloud`, off by default | High cloud's net warming 12.4 → 5.7 W/m² | Opt-in | R |
@@ -898,18 +898,49 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
     (`research/decisions.md:370-372`).
   - The layers' misplacement fell from 1.71 to 0.97 W/m² rms (`climate/gcm/README.md:1102`).
 
-### B16. PlaSim: Rayleigh coefficient and water continuum (R; calibration)
+### B16. PlaSim: Rayleigh coefficient and water continuum (R, L; calibration)
 
 - **Defect.** ExoPlaSim derives a Rayleigh coefficient from the spectrum, normalised to a 5772 K blackbody's
   ultraviolet. For the titania-filtered Sun this gives 0.214, too low (V: `MOST_DIAG.00000` of `A_uncalibrated`).
   PlaSim's water continuum `TH2OC` = 0.024 over-absorbs at lunar water paths.
 - **Found** on 2026-09-25 (0a33f3c) against the line-by-line model on the GCM's own columns. When warm and moist, the
   clear-sky albedo was 0.203 against 0.248 and the longwave 12 W/m² too low (`climate/gcm/README.md:222-252`).
+- **Cause in the code** (L, 2026-12-02, read on the lab's Earth control; `lab/validation/earth_control_warmth.json`).
+  `solarini` (`exoplasim/plasim/src/radmod.f90` of the pinned ExoPlaSim 3.4.2, sha256 `eb8e9e1c…5261`, lines
+  166–579) computes its 5772 K reference blackbody on PlaSim's own 2,048 wavelengths, which begin at 316 nm (lines
+  197–217). Under a star file it replaces those wavelengths with the file's (lines 219–227), which begin at 200 nm in
+  the Earth control's `sun_hr.dat`, and then integrates the blackbody's values over the file's wavelengths (lines
+  278–298). Each blackbody value is thus weighted by λ⁻⁴ at a shorter wavelength than its own, so the reference
+  cross-section `zchi` (line 301) comes out 3.40 times too large and the coefficient of line 302 as much too small.
+  - For the unfiltered Sun (TSIS-1) the code returns 0.27380592547901, the value the Earth control prints (line 372),
+    where PlaSim's Earth value is the 1.0 declared at line 118. With the blackbody evaluated on the file's
+    wavelengths, the same formula returns 0.930.
+  - A run without a star file and with `NSTARTEMP` 0 skips `solarini` (lines 801–855) and keeps 1.0.
+  - The coefficient multiplies the scattering optical depth in `swr` (line 1916). At 0.274 PlaSim's direct-beam
+    formula reflects 7.3 W/m² from the clear sky in the global mean, against 25.3 W/m² at 1.0.
+- **What the Open Moon's calibration makes up.** The fitted `RAYSCALE` of 2.237 raises the coded 0.214 to 0.479.
+  That fit, made against the line-by-line model on the GCM's columns, makes up the coded shortfall together with the
+  titania filter's own change of the spectrum; the two parts are unseparated, since the coded value was left
+  unrecomputed from the filtered spectrum's file (the lab's interpretation).
 - **Fix.** Calibration, not a general repair:
   - `RAYSCALE` (`RADMOD_EDITS`, `exoplasim_run.py:206-217`): 1.8, then 2.215 (74fed6c), then 2.237 (55e5020);
   - `TH2OC` 0.004.
+  - For Earth-like controls a repair is proposed, with no patch written and no default changed. In the next runs a
+    control would state `RAYSCALE` as the reciprocal of the coefficient `solarini` prints for its star file, 3.6522
+    for the lab's Sun. A patch to `solarini` behind a switch would then evaluate the blackbody on the wavelengths it
+    is integrated over, which gives 0.930 for the lab's Sun and requires a new fit of the Open Moon's `RAYSCALE`.
 - **Effect.** The uncalibrated design case passed 310 K and was still warming (315.5 K at year 12 in
   `gcm-runs/A_uncalibrated/progress.json`, V). The calibrated run A settled at 295.5 K.
+- **Size on Earth** (2026-12-02: three runs of the lab's Earth control at T21 on ten levels, ten model years from a
+  cold start, one realization each; observed values are literature values).
+  - Under identity calibrations, with `RAYSCALE` 1, the control held 295.85 K over years 6–10, 7.85 K above 288 K,
+    while still warming by 0.41 K a year.
+  - The same run at `RAYSCALE` 3.6522, which restores a coefficient of 1.000, held 290.81 K. It absorbed 8.5 W/m²
+    less sunlight in year 1 and 10.7 W/m² less over years 6–10, and so removed 5.04 K, 64% of the control's excess.
+  - A run without a star file, at 360 ppm of CO₂ and 1367 W/m², held 291.23 K, 0.42 K above the run at 3.6522.
+  - The remaining 2.8 K belong to the infrared budget: read at 288.0 K, the run at 3.6522 emits 233.1 W/m² against
+    the observed 240.1 W/m² while it absorbs 237.8 W/m² of sunlight against the observed 240.9 W/m². Its net flux,
+    fitted on its surface temperature, crosses zero at 291.2–291.4 K, the estimate of its settled temperature.
 
 ### B17. PlaSim: Lacis–Hansen water absorptivity (R; calibration)
 
