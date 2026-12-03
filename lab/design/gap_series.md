@@ -1953,6 +1953,94 @@ design run takes a fitted value, the nine runs are read under rules fixed before
 correction shows whether the free sea holds 288.0 K and the files' ice, and the fit's pair is repeated on a level set
 with more low layers; the Moon's slab takes no correction, so the value enters as a calibration from Earth.
 
+## 19. The nine runs under an observed sea, 3 December 2026
+
+Section 18's nine runs were made and read under rules committed before their output was opened
+(`lab/validation/earth_fixed_sea_rules.json`, commit `8d32144`; the readings in `lab/validation/earth_fixed_sea.json`).
+The observed values were first verified from their sources: five stand as recalled and four changed inside their bands,
+the cloud's longwave effect to 27.9 W/m², the vapour to 24.9 kg/m², the rain to 2.69 mm/day and the land's surface to
+281.74 K, while Ganachaud and Wunsch (2000) stays unread and is known through Trenberth and Caron (2001) [lit]. Each
+run's folder differs from its slab partner's in `NOCEAN = 0` and `NICE = 0` alone, the mixing run at 0.83 taking the
+mixing run's files at 0.78 with `RH_BM` rewritten, and the nine ran fifteen years from a cold start in two batches of
+48.6 and 46.2 minutes, 28.0 process-hours and 66.3 GB, without an abort [code]. In each run every record of years 1 to
+15 holds the sea's temperature within 1.5 × 10⁻⁵ K of the file's field and the ice mask in every cell, on the model's
+own calendar, which keeps leap years where section 18 stated 365 days [code].
+
+| Years 6 to 15, ten levels, sea and ice at the files | Net flux at the top; the sea's uptake, W/m² | Absorbed sunlight; outgoing infrared, W/m² | Cloud's shortwave; longwave effect, W/m² | Vapour, kg/m² | Rain, mm/day | Cloud cover | Land's surface; globe's, K | Diagnostic, years 11 to 15, per km: median; mean column (raining layer's humidity) | Of eleven quantities, moved away |
+|---|---|---|---|---|---|---|---|---|---|
+| Kuo | 6.92; 7.01 | 239.12; 232.19 | −53.51; 21.27 | 27.0 | 2.85 | 0.500 | 282.63; 287.86 | −0.064; −0.066 (0.74) | 9 outside their bands |
+| Undiluted, `RH_BM` 0.70 | 14.68; 14.87 | 248.11; 233.43 | −44.59; 21.19 | 28.6 | 3.02 | 0.447 | 284.75; 288.52 | −0.063; −0.083 (0.69) | 8 |
+| Undiluted, 0.74 | 11.91; 12.10 | 244.10; 232.19 | −48.62; 21.96 | 28.9 | 2.98 | 0.470 | 284.75; 288.52 | −0.082; −0.103 (0.73) | 9 |
+| Undiluted, 0.78 | 4.34; 4.50 | 234.99; 230.65 | −57.69; 23.11 | 28.8 | 2.94 | 0.517 | 284.44; 288.42 | −0.104; −0.112 (0.77) | 7 |
+| Undiluted, 0.83 | −6.96; −6.81 | 221.83; 228.79 | −70.90; 24.34 | 28.9 | 2.95 | 0.579 | 283.56; 288.16 | −0.105; 0.100 (0.87) | 7 |
+| Mixing 2.1, 0.70 | 6.46; 6.68 | 241.00; 234.54 | −51.60; 20.49 | 27.1 | 3.13 | 0.485 | 283.59; 288.16 | 0.202; 0.147 (0.68) | 5 |
+| Mixing 2.1, 0.74 | 5.58; 5.79 | 239.09; 233.51 | −53.51; 21.09 | 27.4 | 3.08 | 0.497 | 283.66; 288.18 | 0.204; 0.147 (0.72) | 5 |
+| Mixing 2.1, 0.78 | 4.07; 4.27 | 236.77; 232.70 | −55.89; 21.74 | 27.9 | 3.03 | 0.511 | 283.99; 288.29 | 0.203; 0.139 (0.75) | 5 |
+| Mixing 2.1, 0.83 | 0.41; 0.62 | 231.50; 231.09 | −61.17; 22.80 | 28.4 | 2.98 | 0.543 | 283.91; 288.26 | 0.195; 0.127 (0.81) | 6 |
+| Observed (band) | 0.71; 0.71 (1.0) | 240.9; 240.1 (2.5) | −45.8; 27.9 (3.0) | 24.9 (1.5) | 2.69 (0.15) | 0.68 (0.03) | 281.74 (2.0) | 0.15 to 0.4 (0.83, within 0.05), ERA5 | |
+
+**By the rules no setting passes** [calc]. The mixing run at 0.83 alone holds the sea's uptake inside its band, at 0.62
+W/m², with the net flux, the diagnostic's entrainment and the raining layer's humidity inside theirs and the cloud's
+longwave effect and the cloud cover nearer than Kuo's. It moves six quantities away, the absorbed sunlight, the outgoing
+infrared, the cloud's shortwave effect, the vapour, the rain and the land's surface, so its acceptance is the author's.
+Each Betts–Miller run moves the vapour and the rain away, and under Kuo's scheme the sea takes 7.01 W/m² while nine of
+the other eleven quantities lie outside their bands. Of each run's net flux the land takes 0.30 to 0.36 W/m², all but
+0.02 to 0.03 of it spent melting snow, and a residual of −0.38 to −0.56 W/m² remains, the net flux at which the slab
+runs of section 17 settle.
+
+| Fit to the sea's uptake | Uptake at `RH_BM` 0.70; 0.74; 0.78; 0.83, W/m² | For each 0.01 of `RH_BM`, W/m² | `RH_BM` at 0.71 W/m² | Less the slab fit | At that value: cloud's shortwave effect; absorbed sunlight; outgoing infrared, W/m² |
+|---|---|---|---|---|---|
+| Undiluted | 14.87; 12.10; 4.50; −6.81 | −0.69; −1.90; −2.26 | 0.797, between 0.78 and 0.83; parabola 0.798 | +0.012 | −62.1; 230.6; 230.0 |
+| Mixing 2.1 | 6.68; 5.79; 4.27; 0.62 | −0.22; −0.38; −0.73 | 0.829, between 0.78 and 0.83; parabola 0.829 | +0.023 | −61.0; 231.6; 231.1 |
+
+**Both fitted values are bracketed, and the cloud's value lies apart from each** [calc]. Twice the yearly spread moves
+the crossings by 0.004 and 0.008. The first two undiluted slopes differ by a factor of 2.75, beyond the rule's 2, and
+the two about the crossing by 1.19; with the mixing adjacent slopes differ by 1.72 and 1.91. The cloud's shortwave
+effect equals the observed −45.8 W/m² at 0.712 with the undiluted parcel, 0.085 below the balance's value, and with the
+mixing each run reads beyond it; it equals Kuo's at 0.762 and 0.740. The rule's firm fit, the two values within 0.02,
+therefore holds in neither state.
+
+**The fitted cloud offsets the clear sky's infrared deficit** [calc; int]. At the fitted values both states absorb 230.6
+to 231.6 W/m² and emit 230.0 to 231.1, close to the 232.6 W/m² that section 17 placed at 288.0 K, now under the files'
+21.3 million km² of ice: the deficit of both fluxes belongs to the air, whereas the cause of the slab's excess ice stays
+untested. In each of the nine runs the clear sky sends 253.1 to 255.0 W/m² to space where CERES holds 268.1 [lit], and
+the outgoing infrared stands 5.6 to 11.3 W/m² below the observed 240.1; under Kuo's scheme that deficit is 7.9 W/m² and
+the sea takes 7.0. The fitted cloud closes the balance by reflecting 15 to 16 W/m² more sunlight than observed. The
+slab's excess ice had lowered each slab fit, by 0.012 and, against an extrapolated value, 0.023, since with the files'
+ice the cloud reflects what that ice reflected.
+
+**The clear-sky records behind the cloud's shortwave mark hold one instant a day** [code; calc]. The model writes its
+clear-sky fluxes as the values at each record's step and its all-sky fluxes as interval means (`radmod.f90`, lines 1030
+to 1065). With one record a day the clear-sky record's lit half is centred between 180°E and 169°E, where land holds
+0.144 of the sunlight against 0.277 of the day's mean, and it moves west by 1.24° a year. An estimate of the day's mean
+clear-sky reflection, added after the output was read, weakens each run's shortwave effect by 4.2 to 4.3 W/m², more than
+the mark's band: Kuo's becomes −49.3 W/m² and the fitted values' −57.9 and −56.8 W/m². Sections 11, 16 and 17 share the
+definition, so their distances from CERES carry the bias while their differences between runs of the same years hold.
+
+**The sea's heat** [calc]. Summed from the south pole with its mean removed, the correction implies under Kuo's scheme a
+northward transport of 1.80 PW at 17°N and 1.54 PW at 24°N, with −0.66 PW at 30°S, once a uniform 9.86 W/m² of sea is
+removed; published estimates hold 1.5 to 2.0 PW at 24°N and −0.6 to −0.9 PW at 30°S, with a largest value near 2.1 PW
+between 15° and 20°N read by eye from a figure (Trenberth and Caron 2001) [lit]. The mixing run at 0.83, 0.001 below the
+fitted value, implies 1.54 PW at 11°N and 1.36 PW at 24°N with a mean of −0.88 W/m² of sea, and 0.02 PW at 30°S; the
+undiluted runs at 0.78 and 0.83 give 1.58 and 0.95 PW at 24°N and −0.25 and +1.17 PW at 30°S. A flux correction written
+from the mixing run at 0.83 would therefore stand for a sea in the north and, south of the equator, for the air's error
+as much as for a sea [int]. The correction changes with the scheme's setting, and its files and the slab run under
+`NFLUKO = 1` wait on a decision.
+
+**Limits.** Each run is one realization at T21 on the ten levels (B47), with the surface of 0.71 of the globe and the
+ice's feedback held out. The clear-sky records hold one instant a day, and the estimate of the day's mean takes each
+kind of surface as alike along a latitude row. The land mark stays the weakest, the model's land air at 2 m standing 1.4
+to 1.6 K above its land surface. The rules mark a trend in the cloud's shortwave effect of each run, through the moving
+lit half, and in the land's surface of three runs at 0.03 to 0.04 K a year of either sign.
+
+**What follows for the Open Moon's design run** [int; prop]. With the mixing at 2.1 per e-folding the sea's balance on
+Earth calls for `RH_BM` 0.829, bracketed, where the slab runs' extrapolation gave 0.806, and the run at 0.83 stands on
+it. No setting passes the gate, and the fitted cloud offsets the clear sky's infrared deficit, so a design run at that
+value would take the pairing to the Moon; the acceptance is the author's. Three steps would firm the fit before it is
+taken: a reading of the clear sky's outgoing infrared by latitude and against defect B18, with no run; the clear-sky
+codes as interval means, by a patch of a few lines or one year written every hour; and section 18's flux-corrected slab
+run, from the mixing run at 0.83 (70 to 85 minutes, 14 GB). Each waits on the author's word.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
