@@ -1,12 +1,16 @@
 # Air meeting a barrier under low gravity: the terrain study
 
 A proposal of 3 December 2026, with a first reading from existing output, an hourly reading from one repeated year
-of the lab's lunar run, the software of its first stage and that stage's sizing. The study asks how air that meets
-a ridge, a scarp or a rise from low to high land moves under the Moon's gravity and under lunar-like gravity on
-other worlds: whether it crosses the barrier or goes round it, which waves and downslope winds it makes, where it
-forms cloud and where its rain lands. Neither the lab nor Terluna has studied the question. The GCM carries the
-Moon's relief at T21, in cells 171 km wide, and each CM1 case of the lab so far stands over a flat sea [read:
-`lab/worldlab/cm1.py`]. Each run of the study starts at the author's word.
+of the lab's lunar run, the software of its first stage and that stage's sizing, revised the same day once Terluna's
+record of its runs over relief was read. The study asks how air that meets a ridge, a scarp or a rise from low to
+high land moves under the Moon's gravity and under lunar-like gravity on other worlds: whether it crosses the
+barrier or goes round it, which waves and downslope winds it makes, where it forms cloud and where its rain lands.
+Terluna ran a ring and a box over real highlands in September and October 2026, which section 2 reports under
+"What Terluna's runs over relief found"; the first wording of this note, that neither the lab nor Terluna had
+studied the question, was wrong, the search behind it having looked for the terms of mountain meteorology in a
+record filed under rings and terrain. The GCM carries the Moon's relief at T21, in cells 171 km wide, and each CM1
+case of the lab so far stands over a flat sea [read: `lab/worldlab/cm1.py`]. Each run of the study starts at the
+author's word.
 
 Tags: [read] a named source; [calc] arithmetic and readings of model output here; [code] the lab's code; [lit]
 published work, cited from memory and marked "to verify" until its source is read; [int] interpretation; [prop]
@@ -150,7 +154,54 @@ calls `snapshotsp` ahead of `spectrald`], which raises U of the first kilometre 
 means; and the lowest level's wind, at about 0.3 km, stands for the 10 m wind that the snapshots lack, which lowers
 the 1 km medians of N h / U by 9%. Nothing here is a statement about the Moon's real climate.
 
+### What Terluna's runs over relief found
+
+Terluna's record of its CM1 work (`climate/crm/README.md` at commit 0800daaf) holds three results that bear on
+the study, each a run of Terluna's own build of that date [read].
+
+**A ring over highlands** ("Tilted rings"). On 29 September 2026 a great circle tilted 70° ran with its ground at
+real heights, smoothed to slopes of at most 0.19 and reaching 8.3 km, beside a flat twin. For eleven model days the
+low-lying places stayed within 0.4 °C of the flat ring's air, and the high ground ran about 1 °C cooler for each
+kilometre. As night reached much of the high ground, gales broke out along the whole ring: a median wind at 10 m
+of 7 to 10 m/s against 1 to 2 m/s in the flat twin, jets of 30 to 35 m/s through the lowest 2 km and 55 m/s aloft,
+as strong over the seas and level land as on slopes. The record gives air forced over 8 km mountains in two
+dimensions as the likely cause, and the ring was stopped at day 13. Terluna's decision of that day keeps its rings
+flat and leaves the highlands' own weather to a box in three dimensions (`research/decisions.md`).
+
+**A box over highlands** ("A box over the highlands"). On 1 and 2 October 2026 a box of 64 × 64 columns of 6.0 km,
+385 km square and wrapping round on all four sides, ran over real ground from sea level to 6.9 km at 44.7° S,
+246.1° E, the second time with each column held and forced at its own height; each run of two lunar days took 6.4
+and 7.7 hours on 8 threads. Over the second lunar day cloud covers 1% of the box and 0.2 and 0.09 mm of rain fall
+in a lunar day. The wind at 10 m blows up the slopes through the sunlit hours at 0.8 to 1.7 m/s and down them at
+night at 0.2 to 0.9 m/s; at night the valleys run 0.28 and 0.17 °C colder than the ridges beyond what their heights
+give; and the first run's rain falls three times as heavily on slopes the wind blows up as on those it blows down.
+
+**The equatorial ring's winds** ("What the ring shows"). At 1 km the ring's wind has a median of 2.4 m/s, a 99th
+percentile of 8.4 m/s and a largest value of 14.1 m/s, and at 10 m medians of 1.0 m/s over land and 1.7 m/s over
+the sea. A model that resolves its storms thus gives winds of the scale the GCM's hourly winds have above, medians
+of 2.2 to 2.6 m/s and largest values of 13.9 to 16.7 m/s [int].
+
+Two matters stay open after these runs [int]. The box wraps round on every side, so its air returns to it: the box
+shows the winds its slopes make, and it holds no air mass that arrives at a barrier and crosses it or turns aside.
+And each run predates the correction of CM1's simple boundary layer, found on 21 October 2026, before which, by the
+same record, every ring and box put 30 to 50% more of its surface's heat and water into its air than its surface
+fluxes say and dragged its low wind harder, so the slope winds and the air near the ground carry that bias. The
+ring's gales also set a limit on this study's own first stage: where the readings above find the air going round a
+barrier, before relief of 3 km and more at night and 5 km and more by day, a case in two dimensions forces that
+air over the crest.
+
 ## 3. The study in stages
+
+**Revised on 3 December 2026** [prop]. The table below was drawn before Terluna's record was read, and it stands
+with three changes. The runs of stage (a) are held (the author's decision of that day): the stage serves as the test
+of the code and for relief the air crosses, N h / U up to about 1, and its ridge in two dimensions is unfit for
+relief the air goes round. Stage (b) keeps to the same relief. Stage (c) loses its section in two dimensions and
+becomes two candidates in three, each waiting on the author's word: Terluna's highland box repeated in the lab's
+corrected series, which needs the terrain patches of plan stage 3 and whose run would take a few hours by
+Terluna's 6.4 to 7.7 hours on 8 threads; and a box with open sides, an incoming wind and one barrier, the case that
+holds an arriving air mass, which is unsized. For dry air the question of crossing or going round needs no lunar run
+of its own: by the similarity of section 1 it is Earth's problem at the same N h / U and the same shape, so the
+published thresholds of section 2 apply at the values the readings give [int; lit, to verify].
 
 | Stage | What runs | What it decides for the lab | Marks, stated before any run [prop] | Cost |
 |---|---|---|---|---|
