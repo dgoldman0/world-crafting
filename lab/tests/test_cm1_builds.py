@@ -8,7 +8,7 @@ import tarfile
 
 import pytest
 
-from worldlab import cm1_builds, derive
+from worldlab import cm1, cm1_builds, derive
 from worldlab.data import DataError
 from worldlab.roots import root
 from worldlab.spec import LAB, Library
@@ -80,12 +80,29 @@ def _builds():
     return sorted(p for p in (STORE / 'builds').glob('cm1-*') if (p / 'build.json').is_file())
 
 
+def _twin_macros() -> list:
+    """The world macros of the idealized cases' builds: a ridge case compiles its own gravity, the Moon's or its
+    twin's, with its scenario's air (worldlab.cm1_ridge)."""
+    study = LIB.study('ridge-similarity')
+    return [cm1.values(LIB, 'ridge-similarity', name)['macros'] for name in study.crm]
+
+
+def test_a_ridge_twin_compiles_its_own_gravity_with_the_scenarios_air():
+    moon, air = LIB.world('moon'), derive.mole_fractions(LIB.scenario('moon/open-moon'))
+    gravities = {m['TERLUNA_G'] for m in _twin_macros()}
+    assert gravities == {cm1_builds.world_macros(derive.gravity(moon), air['CO2'], air['O2'])['TERLUNA_G'], '9.81'}
+    assert all(m['TERLUNA_CO2'] == '0.0004' and float(m['TERLUNA_O2']) == pytest.approx(air['O2'])
+               for m in _twin_macros())
+
+
 @pytest.mark.skipif(not _builds(), reason="the lab's store holds no CM1 build")
 def test_the_stores_builds_match_their_records_and_compile_the_recorded_sources():
     """Each CM1 build in the store holds the executable and run files its record names, compiled from the sources
-    expected-series.sha256 records; a build of the Open Moon compiles the lab's derived gravity, CO2 and O2."""
+    expected-series.sha256 records; a build compiles no world macros, the Open Moon's derived gravity, CO2 and O2, or
+    those of an idealized case of the lab's studies, whose twin compiles its own gravity."""
     moon, air = LIB.world('moon'), derive.mole_fractions(LIB.scenario('moon/open-moon'))
     expected = cm1_builds.world_macros(derive.gravity(moon), air['CO2'], air['O2'])
+    allowed = ({}, expected, *_twin_macros())
     current = cm1_builds.gather(SETTINGS, macros={})[0]['patches']    # the series as it stands
     for folder in _builds():
         record = cm1_builds.record(cm1_builds.checked(folder))
@@ -93,5 +110,5 @@ def test_the_stores_builds_match_their_records_and_compile_the_recorded_sources(
         assert record['sources']['digest'] == record['sources']['expected']            # as its record holds them
         if record['inputs']['patches'] == current:     # a build of an earlier series keeps that series' digest
             assert record['sources']['expected'] == cm1_builds.expected_sources()['lab_omp']
-        assert record['inputs']['macros'] in ({}, expected)
+        assert record['inputs']['macros'] in allowed
         assert not any(p.stat().st_mode & 0o222 for p in folder.iterdir())                 # read-only
