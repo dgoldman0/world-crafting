@@ -181,7 +181,8 @@ def test_the_namelist_is_cm1s_mountain_wave_case_with_the_cases_entries(written)
                                 hrdamp='0', psolver='3', icor='0', lspgrad='0', wbc='2', ebc='2', sbc='1', nbc='1',
                                 bbc='1', tbc='1', irbc='4', isnd='7', itern='4', iinit='0', irandp='0', iorigin='2'),
                     param6=dict(stretch_z='0'), param11=dict(radopt='0'),
-                    param12=dict(isfcflx='0', sfcmodel='0', oceanmodel='0'), param14=dict(dodomaindiag='.false.'),
+                    param12=dict(isfcflx='0', sfcmodel='0', oceanmodel='0', ramp_sgs='0'),
+                    param14=dict(dodomaindiag='.false.'),
                     param16=dict(restart_filetype='2', restart_reset_frqtim='.true.'),
                     param9=dict(output_zs='1', output_zh='1', output_thpert='1', output_prspert='1',
                                 output_uinterp='1', output_winterp='1', output_interp='0'))

@@ -13,7 +13,8 @@ stated temperature at the ground and the scenario's surface pressure, dry, in CM
 capacity. The case runs no moisture, radiation, surface flux, boundary layer or rotation. Waves leave through open
 lateral boundaries (CM1's Durran-Klemp radiation condition) and into a Rayleigh layer under the rigid top, which
 relaxes the air toward its base state. The time step is fixed, so that a case and its twin take the same count of
-steps.
+steps, and the subgrid closure acts from the first step: CM1's mountain-wave sample ramps it up over 1,800 s
+(`ramp_sgs`, `ramp_time`), a time in seconds that a twin's shorter run would feel for a larger share of its length.
 
 What CM1 reads. CM1 r22.0 needs no patch for the case: with `terrain_flag` and `itern = 4` it reads the ground's
 height at each column from `perts.dat`, a direct-access file of nx x ny four-byte reals (init_terrain.F), and with
@@ -62,11 +63,11 @@ KEPT = (('base', 'wind_m_s'), ('base', 'surface_temperature_k'))
 TABLES = dict(ridge=('shape', 'height_m', 'half_width_m'), base=('wind_m_s', 'stability_per_s', 'surface_temperature_k'),
               grid=('column_m', 'level_m', 'top_m', 'damping_base_m', 'damping_rate_per_s', 'time_step_s'),
               run=('length_s', 'segment_s', 'restart_s', 'output_s', 'stats_s'))
-# The wall time of one cell over one step, for the planner's estimate: 20 steps of the study's first lunar case, 500
-# x 240 cells at a step of 10 s, took 5.0 s on one thread of the repository's machine on 3 December 2026, CM1's
-# start included. The sizing of lab/design/terrain.md replaces it with the compute machine's rate.
-RATE = dict(seconds_per_cell_step=5.0 / (20 * 500 * 240),
-            basis='one thread, from 20 steps of the first lunar case on the repository\'s machine')
+# The wall time of one cell over one step, for the planner's estimate: three segments of 1,250 steps of the pair at
+# N h / U = 2, 500 x 240 cells, took 175, 188 and 165 s on one thread each of the compute machine beside other work,
+# on 3 December 2026 (lab/design/terrain.md, section 5); a segment on three threads took 90 s.
+RATE = dict(seconds_per_cell_step=176.0 / (1250 * 500 * 240),
+            basis='one thread of the compute machine, from three segments of the pair at N h / U = 2')
 EDGE_HALF_WIDTHS = 10.0                      # the ridge's centre stands this many half-widths from each open boundary
 OUTPUT = dict(output_format=1, output_filetype=2, output_interp=0, output_rain=0, output_hail=0, output_sws=0,
               output_svs=0, output_sps=0, output_srs=0, output_sgs=0, output_sus=0, output_shs=0, output_zs=1,
@@ -264,7 +265,8 @@ def namelist_entries(v: dict) -> dict:
         param6=dict(stretch_z=0, ztop=scaled['top_m']),
         param9=dict(OUTPUT),
         param11=dict(radopt=0),
-        param12=dict(isfcflx=0, sfcmodel=0, oceanmodel=0, initsfc=1),
+        param12=dict(isfcflx=0, sfcmodel=0, oceanmodel=0, initsfc=1, ramp_sgs=0),   # the closure acts from the first
+                                                        # step: CM1's sample ramps it up over 1,800 s on every world
         param14=dict(dodomaindiag=False),
         param16=dict(restart_format=1, restart_filetype=2, restart_reset_frqtim=True))
 
