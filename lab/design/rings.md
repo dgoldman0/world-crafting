@@ -163,7 +163,12 @@ equal air, on 111 levels in each world [read: `lab/design/terluna_fixes.md`, "Cr
 
 The wall times are scaled from one measured run, `ring`, and are estimates [calc]; Terluna's other great circles took
 10–12 h on fewer threads, and no ring has been timed on the compute machine, where a 32 × 32 box's model day took 45.8
-s on 4 threads against the laptop's 2.1–2.9 minutes [read: `lab/design/plan.md`, "Order and cost"]. The last column
+s on 4 threads against the laptop's 2.1–2.9 minutes [read: `lab/design/plan.md`, "Order and cost"]. By that ratio,
+2.75 to 3.8 at four threads, the table's laptop times come to the following on eight threads of the compute machine,
+the machine the lab's runs use: 2.3 to 3.1 hours for the Moon's equatorial ring, 8 to 12 hours for the Mars-sized
+world's run scaled by column mass and 43 to 60 hours, about two days, for the Earth-sized world's; these are
+estimates from one box's timing, and how a ring of many more columns takes sixteen threads is unmeasured, the
+box's own day falling to 29.9 s on eight threads and rising again on sixteen [calc; int]. The last column
 scales the Moon's 59 days by the column's mass, p/g, which sets the heat and water a column holds [int]: the lunar
 ring took about 30 days to balance and keeps its water about 90 days against Earth's 9 [read: T "What the ring
 shows"]. Two solar days of a fast rotator fall far short of such a time, so the last column is the fairer estimate.
@@ -222,7 +227,7 @@ table as a box's default forcing; Terluna's comfort and wave readers, wired to t
 
 | Decision | Options | Recommended, with its reason [prop] | Cost |
 |---|---|---|---|
-| 1. The equatorial ring as a standard case. `PLAN.md`'s block 3 and the Open Moon's study list the 45° N ring and no equatorial one | (a) Required of every world at rule 9's columns; (b) required, in a stated reduced form above a cost bound; (c) on request | (b), bounded at a day of the compute machine: Moon-like worlds cost hours, and an Earth-sized world about a week of eight laptop threads | For the Open Moon, 9–12 laptop hours by Terluna's timings; unmeasured on the compute machine |
+| 1. The equatorial ring as a standard case. `PLAN.md`'s block 3 and the Open Moon's study list the 45° N ring and no equatorial one | (a) Required of every world at rule 9's columns; (b) required, in a stated reduced form above a cost bound; (c) on request | (b), bounded at a day of the compute machine: Moon-like worlds cost hours there, and an Earth-sized world about two days by section 4's estimate, a week of eight laptop threads | For the Open Moon, about 2.3 to 3.1 hours on eight threads of the compute machine by that estimate, 9–12 laptop hours by Terluna's timings; unmeasured on the compute machine |
 | 2. The set beyond the equator | (a) E alone; (b) E with one tilted great circle on slow rotators; (c) E with two rings tilted 70°, Terluna's set of 29 September | (b) by default, as the standing measure of the slice's error, and (c) for a world with land in both hemispheres, the Open Moon among them; each ring starts after E is read | One more equatorial ring's time for each |
 | 3. The ring's forcing | (a) Terluna's hold from 8 km with the mean vertical wind; (b) the hold above the GCM's convection top, the mean vertical wind and the GCM's transport across the ring; (c) a mean ascent of the ring's own, by the lab's couplings, on circles of latitude | (b): the low hold stood in for deep convection, and the transport removed a third of the 45° N ring's offset; (c) follows as a test | The transport's extraction, to write and test |
 | 4. Relief | (a) Flat rings chosen by the low-ground score, highlands to boxes; (b) relief admitted where N h/U stays under 0.5 through the solar day, a threshold [lit] to verify in [terrain.md](terrain.md) | (a) now, as Terluna decided after its terrain ring; (b) once the terrain study's dry ridge is read | Minutes of arithmetic on each world's geography products |
