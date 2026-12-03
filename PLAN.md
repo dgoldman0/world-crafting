@@ -588,6 +588,27 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     model run; and an Earth run with the scheme's reference humidity raised from 0.7 toward the observed 0.83,
     thirty years on ten levels in about 45 minutes, on the untested reading that a column relaxed toward 0.7
     stays under the cloud rule's threshold of 0.85. The fallback is Kuo's scheme with its night rain repaired.
+- The Betts–Miller scheme's lost cloud was read on 3 December 2026, with one new Earth run (`lab` ca6c3ed;
+  `lab/validation/earth_bm_cloud_loss.json`; `lab/design/gap_series.md`, section 16).
+  - **Where and why.** On ten levels the loss lies between 30° S and 30° N, and ice and snow account for at most
+    0.35 of the extra absorbed sunlight. The code leaves no cloud term out. The schemes differ in the humidity
+    they hand the cloud rule: the Betts–Miller scheme relaxes a convecting column toward 0.7 of saturation, under
+    the rule's critical humidity of 0.85, so its raining columns reach that threshold on 1 to 13% of their days
+    where Kuo's reach it on 22 to 78%.
+  - **The run.** With the reference humidity at 0.83, the humidity section 6 reads for ERA5's raining layer, the
+    ten-level undiluted run settles at 282.32 K, 5.7 K below the observed surface, with a cloud effect of
+    −63.61 W/m² against Kuo's −49.52 and sea ice of 55.1 million km² against an observed 20.9. At 0.7 the same
+    run holds 297.58 K, 9.6 K above the observed surface. By rules fixed beforehand the humidity target is the
+    cause, provisionally while the run at 0.7 still warms.
+  - **What it means** (interpretation). Across the two runs 0.13 of reference humidity moves the settled surface
+    by 15.3 K, and a straight line places the observed surface near 0.78. The gap between two Earth values, the
+    scheme's reference humidity (B42) and the cloud rule's critical humidity (B46), sets the scheme's cloud, on
+    the Moon as on Earth. The scheme can be brought to Earth through that entry; with the humidity at its
+    observed value the cloud rule forms too much cloud, so the same result reads as a fault of the threshold.
+  - **Open with the author:** how to finish the scheme for Earth: a reference humidity fitted near 0.76 to 0.78,
+    tested with the mixing at 2.1, or the reference humidity at its observed value with the cloud rule's
+    threshold corrected; a defect-log entry for the pairing, whose text the record proposes; and which Earth
+    level set carries the check, since the ten levels' single low layer answers the mixing too strongly (B47).
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
