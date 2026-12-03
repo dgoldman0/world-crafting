@@ -605,10 +605,31 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     scheme's reference humidity (B42) and the cloud rule's critical humidity (B46), sets the scheme's cloud, on
     the Moon as on Earth. The scheme can be brought to Earth through that entry; with the humidity at its
     observed value the cloud rule forms too much cloud, so the same result reads as a fault of the threshold.
-  - **Open with the author:** how to finish the scheme for Earth: a reference humidity fitted near 0.76 to 0.78,
-    tested with the mixing at 2.1, or the reference humidity at its observed value with the cloud rule's
-    threshold corrected; a defect-log entry for the pairing, whose text the record proposes; and which Earth
-    level set carries the check, since the ten levels' single low layer answers the mixing too strongly (B47).
+  - **Decided on 3 December 2026.** The reference humidity is fitted on Earth, a calibration, and the pairing
+    stands in the defect log as B48 (`lab` 7c22409). The caution on the ten levels is accepted: their single low
+    layer answers the mixing too strongly (B47), so a pass there needs confirming on a level set with more low
+    layers.
+- The reference humidity was fitted on Earth the same day (`lab` cc57a1c;
+  `lab/validation/earth_bm_humidity_fit.json`; `lab/design/gap_series.md`, section 17): four runs of thirty years
+  on the ten levels, at 0.74 and 0.78 with the undiluted parcel and with the mixing at 2.1, in 80 to 85 minutes
+  side by side.
+  - **The surface.** At 0.78 the control settles at 288.69 K undiluted and at 288.67 K with the mixing, 0.7 K
+    above the observed 288.0 K, where Kuo's run stands 3.9 K above it. The reference humidity that holds 288.0 K
+    reads 0.785 with the undiluted parcel and 0.806 with the mixing, the second an extrapolation; each is a
+    calibration on Earth's ten levels.
+  - **The two settings together.** The mixing's cooling shrinks from 7.3 K at 0.70 to 4.5 K at 0.74 and to
+    0.02 K at 0.78, and the cover it adds lies in the single low layer (B47). The mixing runs' dilution stays
+    inside ERA5's range, 0.23 per km.
+  - **The gate.** By the rules no run passes. Near the observed surface each run holds about 32 million km² of
+    sea ice against an observed 20.9 and absorbs 232 to 236 W/m² of sunlight against 240.9. Across the nine
+    ten-level runs the sea ice follows the settled surface at −3.1 million km² per K, which places 34.6 million
+    km² at 288.0 K, so a setting that holds the observed surface keeps those failures whatever the convection.
+    Kuo's run holds the observed ice at a surface 3.9 K too warm. The likely cause lies in the control's slab
+    sea, which carries no heat toward the poles (interpretation, unread).
+  - **Open with the author:** the acceptance of 0.78 with the mixing at 2.1 as the Open Moon's working
+    configuration, on terms that set the sea ice and the sunlight it reflects aside as the Earth control's own;
+    the fifteen-level Earth pair at 0.78, mixing off and on, about 100 minutes side by side, which reads the fit
+    on the level set the design run uses; and an entry for the control's sea ice.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
