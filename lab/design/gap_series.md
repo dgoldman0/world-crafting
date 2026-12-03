@@ -1355,6 +1355,52 @@ air into it, is untested. The next machine time is meant for a CM1 box
 on a finer grid, provided the results in hand favour one (the author's direction); its sizing is ahead. Section 13
 reports that box, on a 2 km grid over its first lunar daytime.
 
+**The Earth pair continued to year 30, 2 December 2026.** The held continuation ran that evening: each fifteen-level
+run went on from its restart of year 10 to year 30, its input files and executable matching their recorded sha256,
+side by side on the compute machine in 77 and 81 minutes without an abort, under rules fixed beforehand
+(`lab/validation/earth_fifteen_levels_settled.json`) [code; calc]. To section 9's settled marks the rules add the
+share R of the ten-level pair's cooling of 6.03 K that the settled fifteen-level difference keeps: below 0.25 the
+cooling belongs mostly to the level set, up to 0.75 partly, above it little.
+
+| Years 21 to 30 | Surface, K (trend, K a year) | Vapour, kg/m² | Rain, mm/day | Tropical sea, K | Sea ice, million km² | Cloud cover; low group | Absorbed sunlight; outgoing infrared, W/m² | Diagnostic at 850 to 500 hPa, years 26 to 30, per km: median; mean column |
+|---|---|---|---|---|---|---|---|---|
+| Fifteen levels, undiluted | 299.69 (+0.004) | 58.8 | 4.27 | 308.88 | 0.6 | 0.464; 0.230 | 251.47; 251.72 | −0.063; −0.059 |
+| Fifteen levels, mixing 2.1 | 299.15 (+0.044) | 52.1 | 4.30 | 307.70 | 0.7 | 0.459; 0.265 | 254.21; 254.14 | 0.215; 0.174 |
+| Ten levels, Kuo (section 9) | 291.88 (+0.002) | 38.6 | 3.31 | 304.49 | 20.4 | 0.506; 0.296 | 240.20; 240.52 | −0.033; −0.031 |
+| Ten levels, mixing 2.1 | 290.25 (+0.010) | 33.6 | 3.47 | 302.50 | 26.3 | 0.490; 0.343 | 239.97; 240.36 | 0.226; 0.176 |
+| Ten levels, mixing 3.29 | 288.17 (−0.017) | 29.4 | 3.32 | 300.95 | 32.6 | 0.506; 0.365 | 236.15; 236.67 | 0.295; 0.239 |
+| Observed | 288.0 | 25 | 2.7 | 299.6 | 20.9 | 0.68 | 240.9; 240.1 | 0.15 to 0.4 (ERA5) |
+
+**By the rules the ten-level cooling belongs mostly to the level set, provisionally.** The undiluted run passes the
+three settled marks, whereas the run with the mixing still warms by 0.044 ± 0.005 K a year (298.68 K in year 20,
+299.18 K in year 25, 299.32 K in year 30) and counts as drifting [calc]. As it closes on its partner, the mixing run
+less the undiluted run shrinks from −1.86 K over years 6 to 10 to −0.63 and −0.45 K over years 21 to 25 and 26 to
+30; over years 21 to 30 it is −0.54 K, so R is 0.09, in the row "mostly", and the verdict stays provisional while
+the difference shrinks by 0.040 ± 0.009 K a year, away from the row's bound at 1.51 K [calc]. The low cover still
+rises with the mixing, by 0.035 at σ 0.82 to 0.92 (0.48 of the ten-level pair's 0.073), while the middle and high
+covers fall by 0.055 and 0.021, so the mixing run absorbs 2.74 W/m² more sunlight where the ten-level pair absorbed
+9.30 W/m² less [calc]; its remaining coolness goes with 6.7 kg/m² less vapour and 1.74 W/m² more clear-sky outgoing
+infrared [int]. The diagnostic holds its ten-level rows on fifteen levels.
+
+**Both fifteen-level runs stand 11 K above the observed surface.** They hold 0.6 and 0.7 million km² of sea ice
+against the climatology's 20.9, with a cover of 0.13 and 0.14 at σ ≥ 0.92 where the settled ten-level runs hold 0.23
+to 0.27, under critical humidities of 0.954 to 0.994 on the Moon's three lowest levels (B46) [calc; code]. Within
+the pair the gate's second clause marks the surface temperature, the vapour and the tropical sea temperature as moved
+toward the observed Earth and rain, cloud cover, absorbed sunlight and outgoing infrared as moved away, so the record
+draws no verdict; beside the settled ten-level Kuo run each fifteen-level run lies farther from the observed value in
+eight of the nine quantities, the net flux at the top excepted [calc].
+
+**Limits.** Each run is one realization of thirty years from a cold start on a 50 m slab sea, and the mixing run
+still drifts. The reference of 6.03 K is a value of years 6 to 10, the ten-level undiluted run having ended at year
+10 while it warmed by 0.37 K a year. The Moon's fifteen levels carry the control into a climate nearly free of sea
+ice, so R joins the layers under the cloud with a base climate 8 to 9 K warmer; clause 1 of the gate is unread there.
+
+**What follows** [prop]. The size of the ten-level cooling is the ten levels' own, and the Moon's fifteen levels
+serve poorly as an Earth control, so the choice of the parcel's mixing still rests on section 9's ten-level gate. Two
+steps would firm the reading: the ten-level undiluted run continued to year 30 (about 45 minutes, 10 GB), and Kuo's
+scheme, the undiluted parcel and the mixing on a level set made for Earth with several layers below σ 0.8 (three
+thirty-year runs, about 90 minutes and 35 GB). Each waits on the author's word, and B47 holds the settled result.
+
 ## 13. The raining sea box on a 2 km grid, 2 December 2026
 
 Section 12 left one reading untested: that a 6 km grid fails to lift the raining box's surface air to the level at
