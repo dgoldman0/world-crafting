@@ -588,10 +588,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     model run; and an Earth run with the scheme's reference humidity raised from 0.7 toward the observed 0.83,
     thirty years on ten levels in about 45 minutes, on the untested reading that a column relaxed toward 0.7
     stays under the cloud rule's threshold of 0.85. The fallback is Kuo's scheme with its night rain repaired.
-- A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). Neither
-  this project nor Terluna had studied how air that meets a ridge, a scarp or a rise from low to high land moves
-  under lunar gravity: the GCM carries the Moon's terrain in cells about 171 km wide, and the lab's CM1 writer
-  runs flat cases alone. By a back-of-envelope figure, lunar air is about six times less stable than Earth's for
+- A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
+  earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
+  Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
+  highlands, up to 8.3 km, beside a flat twin (Terluna `climate/crm/README.md`, "Tilted rings"). After eleven
+  model days gales broke out along that whole ring, a median wind at 10 m of 7 to 10 m/s against 1 to 2 m/s in
+  the flat twin, which Terluna assigned to two dimensions forcing the air over mountains that three would let
+  it go round. The author's plan of that day keeps the rings flat and leaves the highlands' own weather to a box
+  in three dimensions, 385 km square, over high ground. For the rest, the GCM carries the Moon's terrain in
+  cells about 171 km wide, and the lab's CM1 writer ran flat cases alone. By a back-of-envelope figure, lunar air is about six times less stable than Earth's for
   the same temperature structure, so a lunar barrier should act like an Earth barrier one sixth as high, and
   surface air that must rise 4.4 to 6.2 km to saturate should make little cloud over low terrain. The first
   step, on the lab's sub-branch `lab-terrain`, holds a design note with the study's stages, a reading of
@@ -615,8 +620,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     subgrid closure over a fixed 1,800 s, which the writer now switches off, after which the pair agrees within
     a thousandth until the waves break. It names one untested candidate Earth value: a stability threshold of
     10⁻⁶ per second squared in CM1's TKE scheme, a quarter of the lunar base state's stability squared.
+  - **What Terluna's highland ring means for this study.** A two-dimensional ridge serves where the air crosses
+    the relief, which the reading finds for relief of 1 km by day, and as a test of the code. Where the reading
+    finds the air going round, before relief of 3 km and more, a two-dimensional run forces it over the crest
+    and misleads, as Terluna's ring did, so that regime needs three dimensions. The lab's design note
+    `lab/design/terrain.md` still carries the wrong statement and stages built on two dimensions, and takes
+    this correction with its next change.
   - **Open with the author:** stage (a), the lunar ridge beside its Earth twin at N h / U of 0.5, 1 and 2 with a
-    control: seven runs of 29 minutes each on one thread, 3.4 thread-hours and 3.4 GB in all.
+    control: seven runs of 29 minutes each on one thread, 3.4 thread-hours and 3.4 GB in all; and, in place of
+    further two-dimensional steps for high relief, a first case in three dimensions.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
