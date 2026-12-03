@@ -505,11 +505,32 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     readings of the forcing were chosen after the marks were read. Cloud below 15 km is common in the settled
     afternoons, in 118 of 177 outputs, at 11.8 km in the median and 9.3 km at the least, and those afternoons
     rain 3.65 mm/day where the whole solar days average 1.16.
-  - **Open with the author:** a reading of the coupling study's other sea boxes by the same rules, minutes on the
-    compute machine with no model run; a repeat of the 6 km box to its second sunset with a tracer released in the
-    mixed layer, about 0.6 hours on 4 threads, which measures the mixed-layer share directly; a repeat with the
-    imposed moistening removed above 3 km, about 1.5 hours on 4 threads, which tests whether that moistening sets
-    the level the convection starts from; and the 2 km box's continuation, as above.
+  - **Followed the same day** by the reading of the study's other four sea boxes, the next entry, which also
+    states what becomes of the repeats proposed here.
+- The coupling study's other four sea boxes were read by the same rules the same day, and the line of readings on
+  the boxes' cloud stops there (`lab` d9c2633; `lab/validation/cloud_origin_other_boxes.json`;
+  `lab/design/gap_series.md`, section 14). No model ran.
+  - **Verdicts.** The box coupled to its own mean (`sea_dgw_self`) and the box coupled to the GCM's air
+    (`sea_dgw`) read moist air aloft, the second on a narrow margin that turns on the thresholds. The box at the
+    Moon's radius (`sea_dgw_planet`) is undecided on 39 columns of one afternoon, and the weak-temperature-gradient
+    box (`sea_wtg`) holds layer cloud alone. Of the 267 low-class columns in the three coupled boxes that convect,
+    none roots in the mixed layer.
+  - **Across the five boxes.** The lowest afternoon cloud stands at, or up to 2.2 km above, the level where the
+    least lift saturates the air, between 5.7 and 11.8 km, while the surface air saturates between 4.2 and 5.6 km.
+    The imposed table moistens the layer from 8 to 12 km alike in each box, by 0.27 to 0.30 g/kg per day, and each
+    coupling's own ascent sets the height of the humid layer that the cloud follows.
+  - **What the lab takes from the line.** Under lunar gravity the absence of cloud below about 4 to 6 km reads
+    the gravity and the air's humidity. Above that, a box's cloud base follows its forcing, and each box takes its
+    table from the GCM's run, so the boxes test the GCM's low cloud only as far as their forcing is independent of
+    the GCM (interpretation). A 2 km grid leaves the first daytime's cloud and rain as the 6 km grid has them.
+  - **Where the line stops.** An investigation earns its machine time by moving the lab along (the author's
+    direction of 2 December 2026). The repeats with a tracer or with the moistening removed, the 2 km box's
+    continuation and a further budget reading explain the boxes further and settle no step of this plan, so each
+    stays a noted candidate in section 14, and the work returns to block 3, the first simulations. One observation
+    is kept for whoever next relies on a coupled box's vapour budget: two of CM1's budget labels track the
+    ascent's term with opposite signs, and the code that fills them needs a reading first.
+  - **Open with the author:** the acceptance of a mixing rate on Earth, which decides the convection setting of
+    the Open Moon's design run and its refits.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
