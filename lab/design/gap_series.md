@@ -1476,7 +1476,78 @@ which the coarse box convects. The first afternoon of the coupling test's own re
 9.9 hours from the pause. Without machine time, the 6 km box's solar days 2 to 4 can be read for the level its
 convection starts from: the saturation levels of the surface parcel and of a parcel taken from the moist air above
 8 km, each set against the base of the afternoon's cloud at 9.3 km, would identify the air that cloud condenses
-from. Each waits on the author's word.
+from. Each waits on the author's word. Section 14 takes that reading of solar days 2 to 4 and finds the cloud
+condensing from the moist air aloft.
+
+## 14. The air the raining box's cloud condenses from, 2 December 2026
+
+Section 13 left the settled afternoons unread, in which the 6 km box convects under a lowest cloud near 9 km while its
+surface air saturates near 5 km. This section reads the existing run of `sea_imposed` over solar days 2 to 4, 89 daily
+fields and 708 three-hourly diagnostics, for the air that cloud condenses from; each [calc] is a calculation on that
+run's output, and no model ran. Rules fixed before those outputs were read (`lab/validation/cloud_origin_box.json`;
+research drive, `agents/cloud_origin/`) call a column convective where a point holds 1e-5 kg/kg of cloud water plus ice
+and rises at 0.5 m/s, take the lowest such point as its updraught base and the foot of the unbroken cloud around it as
+its cloud base, and separate the low base, under 15 km, from the main mass, from 15 to 40 km. Three marks are read in
+each class, and the verdict rests on the afternoons: of 23 fields 19 hold a convective column, 12 the low class (4, 3
+and 5 in the three afternoons) and 13 the main class, while no morning field holds one and 27 of the 45 night fields
+hold the main class and none the low [calc].
+
+| Afternoons of solar days 2 to 4 | Low base: 12 fields, 238 columns | Main mass: 13 fields, 371 columns |
+|---|---|---|
+| Mark 1: lowest cloud base of a field, km (its range); its height above the saturation level of the lowest level's air (4.7 km), km | 10.9 (10.0 to 12.7); 6.5 (5.1 to 7.8) | 16.1 (16.1 to 39.8), the median base 22.1; 12.0 (11.2 to 35.7) |
+| Mark 1: levels whose box-mean air, lifted dry-adiabatically, saturates within 1.5 km of the base, km; fields that read aloft | 2.9 to 10.9; 12 of 12 | 13.8 to 15.5, and 18.9 to 22.1 for the median base; 12 of 13 |
+| Mark 2: θ_e, K, and total water, g/kg: updraught bases; mixed layer (below 1 km); the 3 km under the bases | 323.8, 11.67; 326.4, 14.4; 322.1, 11.1 | 315.5, 5.48; 326.3, 14.4; 314.3, 5.7 |
+| Mark 2: share of mixed-layer air between those two, in yardsticks of 1 K and 0.5 g/kg (its quartiles); from total water alone; from θ_e alone | 0.20 (0.10 to 0.36); 0.15; 0.50 | 0.03 (0.00 to 0.08); 0.00; 0.11 |
+| Mark 2: nearest level of the mean column, km; its distance, yardsticks | 9.3; 0.36 | 23.9; 1.46 |
+| Mark 3: root of the ascent (0.05 m/s) with a moist anomaly under the base, km (its quartiles); its depth under the base, km; columns rooted in the mixed layer | 7.9 (6.2 to 10.9); 3.9; 7 of 238 | 22.1 (17.4 to 27.8); 1.8; 0 of 371 |
+| Mark 3: the columns' mean vertical wind at 1, 2.5, 5 and 8 km; under the base, m/s | −0.03, −0.05, −0.04, +0.07; +0.62 | −0.09, −0.21, −0.42, −0.50; +0.37 |
+
+**The cloud of both classes condenses from moist air aloft.** Each mark reads aloft in each class, at ascents of 0.1,
+0.5 and 1.0 m/s and at cloud counts of 1e-5 and 1e-6 kg/kg, so by the rules the verdict is moist air aloft [calc]. The
+low base stands 6.5 km above the saturation level of the lowest level's air and 3.0 to 5.6 km above that of every level
+of the mixed layer, and its updraught bases hold 11.67 g/kg of total water where the mixed layer holds 14.4. By marks 1
+and 2 the origin may lie anywhere from 1.9 to 10.9 km, a layer whose box-mean air stays within 2 yardsticks of the
+updraught bases' and saturates within 1.5 km of the base from 2.9 km upward; the roots of mark 3 and the inhibition
+below narrow it to the upper part, from about 6 km to the base. The main mass condenses from the air within about 3 km
+under its own bases, between about 14 and 24 km, at a θ_e 11 K below the mixed layer's [calc]. In the three-hourly
+diagnostics 118 of the 177 afternoon outputs hold their lowest cloud below 15 km, at 11.8 km in the median and 9.3 km
+at the least, and in them the box rains 5.2 mm/day, against 0.75 mm/day in the 36 whose lowest cloud lies from 15 to
+40 km [calc].
+
+**The surface air lies under 63 to 79 J/kg of inhibition and the air aloft under 2 to 7 J/kg.** In the afternoon
+fields' mean column under lunar gravity, a pseudo-adiabatic parcel from the lowest level holds a CAPE of 1,882 J/kg
+under an inhibition of 63 J/kg, with free convection from 9.3 km, 4.7 km above its saturation level, and the mixed
+layer's parcel 1,523 J/kg under 79 J/kg (CM1's own parcel: 1,579 and 73 J/kg), while parcels from 7.9 and 10.0 km hold
+1,066 and 980 J/kg under 6.6 and 2.0 J/kg [calc]. An inhibition of 2 J/kg equals the kinetic energy of the largest
+ascent the fields hold at those heights, 2.0 m/s, whereas 63 to 79 J/kg equals that of 11 to 13 m/s where the largest
+ascent below 5 km is 1.85 m/s, so the box's ascents can lift the air aloft to free convection and fall far short of it
+for the mixed layer's air [int]. In the mornings, when no field convects, the parcels from 7.9 and 10.0 km stand under
+24 and 15 J/kg [calc].
+
+**The imposed advection moistens the layer the low cloud condenses from.** From the mornings to the afternoons the
+vapour of the layer from 8 to 12 km rises from 9.0 to 11.1 g/kg and its relative humidity at 10 km from 0.64 to 0.85.
+Through the mornings the layer gains 0.24 g/kg per Earth day, of which the advection by local time that patch 17
+imposes (`terluna_lsadv.txt`) supplies 0.18, the box's resolved motion 0.06 and the boundary-layer scheme 0.05; in the
+afternoons the imposed advection adds 0.27 while the resolved motion removes 0.30 and the microphysics returns 0.13,
+the terms summing to within 0.03 g/kg per day of the observed change [calc; read: the run's input file]. Through the
+daytime the same file dries the air at 1 km by 1.5 to 2.1 g/kg per day [read], so the low cloud's base follows the
+humidity that the GCM's circulation, as imposed, gives the air between 5 and 12 km [int].
+
+**Limits.** The run is one realization of one box on a 6 km grid, and its fields are instants one Earth day apart, 12
+and 13 of them under the two verdicts, so each cloud is caught at one stage and a root cut off behind a risen parcel
+reads as shallow. Mark 2's share is a projection on two end members: 96 of the 238 low-class bases exceed 0.25, none
+reaches 0.75 and θ_e alone gives 0.50, so a minor share of mixed-layer air in the low cloud stays open. The main mass's
+updraught bases hold 0.53 g/kg of precipitating water, so their reading rests on θ_e. The parcel is pseudo-adiabatic
+and liquid and rises through box means, the budget's terms are instants 3 hours apart with patch 17's term taken from
+the input file, and the readings beside the marks were chosen after the marks were read. Each reading is an
+observation of this run under its imposed forcing and makes no statement about the Moon's real climate.
+
+**What follows** [prop]. The same rules can read the coupling study's other sea boxes in minutes, without a run, to see
+whether each box's cloud base follows the moistening it receives aloft. A repeat of the 6 km box to the second sunset,
+45 model days and about 0.6 hours alone on 4 threads, with a passive tracer released in the mixed layer and fields
+every 3 hours through the afternoon, would measure the mixed-layer share of the cloud directly. A repeat with patch
+17's vapour tendency removed above 3 km, 118 model days and about 1.5 hours alone on 4 threads, would test whether the
+imposed moistening sets the level the convection starts from. Each run waits on the author's word.
 
 ## First steps, at the author's word [prop]
 

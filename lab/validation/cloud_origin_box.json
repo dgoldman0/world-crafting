@@ -1,0 +1,3726 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the cloud-origin reading: which air the convective cloud of the coupling study's raining sea box, sea_imposed (32 x 32 columns of 6 km), condenses from over solar days 2 to 4, read from the run's existing output by three marks fixed beforehand; no model ran",
+ "made": "2026-12-02",
+ "made_by": "scripts kept on the research drive (agents/cloud_origin/scripts: origin.py, diag_side.py and read_marks.py for the marks, extra.py for the readings beside them, make_record.py for this record), run on the compute machine at nice 10 with the fine-grid study's reader (agents/fine_grid/scripts/fg_common.py)",
+ "evidence": "calculations on one existing model run of one realization: its 89 daily fields and 708 three-hourly domain diagnostics of solar days 2 to 4, and its input file of imposed tendencies. Each reading is an observation of that run; the account of why its convection starts aloft is interpretation; no second model and no observation of a real atmosphere enters, and the readings make no statement about the Moon's real climate",
+ "rules": "# The air the raining sea box's convective cloud condenses from: rules fixed 2026-12-02, before any field of solar days 2 to 4 was read for this question\n\n**The question.** Over solar days 2 to 4 CM1's raining sea box on the Open Moon (study `open-moon-couplings`, case\n`sea_imposed`, 32 × 32 columns of 6 km, run `cm1-67cc0c6294e8822e` in the compute machine's store) holds no cloud\nbelow about 9 km, while its surface air would saturate near 5 km. These rules decide which air its convective cloud\ncondenses from: parcels from the surface mixed layer, or the moist air aloft (above about 8 km). They treat the\noccasional low base (9 to 13 km) and the main cloud mass (base above 20 km) as two classes.\n\n**State of knowledge as these rules are written.** Read: `lab/design/gap_series.md`, lines 1 to 40 and section 13\n(lines 1358 to 1480); the fine-grid study's `state.txt`, `fg_common.py`, `reduce.py` and the heads of its rules and\n`readings.py`; the run folder's listing (945 three-hourly diagnostics, 119 daily fields), its three control files'\nvariable lists, its clock (`var18` −90°, `var19` 2,551,443 s) and the head of `run.json`. Known from section 13: in\nthe first daytime the lowest level's air saturates at 4.1 to 6.0 km and no cloud forms there; a dry layer (relative\nhumidity 0.43 near 2.5 km) lies over a mixed layer 1.1 to 2.2 km deep; the vapour from noon to sunset is 15.75 g/kg\nat 50 m, 9.69 at 2.5 km, 12.58 at 5 km and 11.58 at 10 km (relative humidity 0.82); the first deep convection after\nthe first sunset holds its cloud at 12.7 km; in the settled afternoons the box rains 1.16 mm/day, its lowest cloud\nstands at 9.3 km and the base of the box-mean cloud water lies at 22.7 to 25.8 km in the middle half of the outputs;\nin the second afternoon 14 of 59 outputs hold cloud below 12 km, from 11.8 km upward. No field or domain mean of\nsolar days 2 to 4 has been read by this study, and no value of total water, equivalent potential temperature or\nvertical wind in cloud is known.\n\n## Windows\n\nField k (1 to 119) stands at (k − 1) × 86,400 s and diagnostic k (1 to 945) at (k − 1) × 10,800 s. The solar day S is\n2,551,443 s and the run starts at sunrise. Solar days 2 to 4 are S ≤ t < 4S: fields 31 to 119 (89 fields) and the\ndiagnostics in the same span. With φ = (t mod S)/S, morning is φ < 0.25, afternoon 0.25 ≤ φ < 0.5 and night φ ≥ 0.5.\nEvery reading is given for the three parts, and each verdict rests on the afternoons. By the clock the afternoons\nshould hold 23 daily fields; the count read is reported.\n\n## Definitions\n\n- Constants are CM1's (`fg_common.py`): Rd 287.04, cp 1005.7, Rv 461.5 J/kg/K, p00 1e5 Pa, g 1.6242 m/s². Saturation\n  is over liquid water by Bolton's (1980) equation 10. Temperature is th × (prs/p00)^(Rd/cp).\n- **Cloudy point**: qc + qi ≥ 1e-5 kg/kg. **Rising**: w (`winterp`) ≥ 0.5 m/s. Sensitivities, reported beside:\n  cloud at 1e-6 kg/kg (CM1's count); rising at 0.1 m/s and at 1.0 m/s.\n- **Convective column**: a column that holds a cloudy rising point. Its **updraught base** is its lowest cloudy\n  rising point; its **cloud base** z_b is the lowest level of the unbroken run of cloudy points that holds the\n  updraught base.\n- **Classes by z_b**: low, z_b < 15 km; main, 15 km ≤ z_b < 40 km; upper, z_b ≥ 40 km (counted only: the layer cloud\n  above 40 km lies outside the question).\n- **Layer base** (a second base for the main mass, for mark 1 alone): the lowest level below 40 km at which 0.01 of\n  the points are cloudy.\n- **Mixed layer**: its top is the box mean of CM1's `hpbl` in the same field; its end member M is the mass-weighted\n  mean of the box-mean air below 1 km.\n- **Box-mean air** at a level: the horizontal mean of th, qv and prs of the same field (for conserved quantities,\n  the horizontal mean of the points' values).\n- **Sample floor**: a class is read in a part of the day where at least 3 fields hold it and its fields pool at\n  least 10 convective columns. Where the 0.5 m/s rule leaves a class under the floor, the 0.1 m/s rule decides it\n  and the record says so; under the floor on both, the class is undecided.\n\n## Mark 1: origin by saturation level\n\nFor the box-mean air at each scalar level z_o from the lowest to 30 km, a parcel lifted on a dry adiabat with CM1's\nkappa saturates at the pressure given by `fg_common.saturation_pressure_level`, and z_sat(z_o) is the height at which\nthe box's own mean pressure equals it. For each field and class the base is the lowest z_b of the class and, beside\nit, the median z_b; for the main class the layer base is read as well. An origin level at or below the base\n**saturates at the base** where |z_sat(z_o) − base| ≤ B, with B the larger of 1.5 km and the level spacing at the\nbase. Reading of a field and class:\n\n- **surface**: some origin level within the mixed layer saturates at the base;\n- **aloft**: every origin level of the mixed layer saturates more than B below the base, and some origin level above\n  the mixed layer saturates at the base; the lowest and highest such levels name the layer;\n- **undecided**: neither.\n\nThe class takes the reading of more than half of its afternoon fields, else undecided. Reported: z_sat of the lowest\nlevel and of M's levels, the base, the gap between them, and the matching layer.\n\n## Mark 2: origin by conserved quantities\n\nAt each updraught base: equivalent potential temperature θ_e by Bolton's equation 43 (vapour mixing ratio qv,\ntemperature at the saturation level by his equation 22), total water q_t = qv + qc + qi, and, as a check, moist\nstatic energy h = cp T + g z + Lv qv − Lf qi with the Moon's g (Lv 2.501e6, Lf 3.34e5 J/kg). Precipitating water\n(qr + qs + qg) is reported beside and left out of q_t. Yardsticks: 1 K for θ_e, 0.5 g/kg for q_t.\n\n- **Single level**: for each class, with the median θ_e and q_t of its updraught bases, the level z* of the box-mean\n  profile (same fields, mean over them), from the lowest level to the class's median base, that minimises\n  D = sqrt((Δθ_e/1 K)² + (Δq_t/0.5 g/kg)²); a match holds where D ≤ 2.\n- **Two end members**: M, and E, the mass-weighted box-mean air of the 3 km under each column's cloud base. The\n  mixed-layer share f of an updraught base is the projection of (θ_e, q_t), in yardsticks, on the line from E (f = 0)\n  to M (f = 1); its distance from the line is the residual. Where M and E lie closer than 2 yardsticks the share is\n  undetermined.\n\nReading of a class from the median f of its afternoon updraught bases: **aloft** f ≤ 0.25; **surface** f ≥ 0.75;\n**mixed** between; undecided where the share is undetermined in more than half the bases. Reported: the median and\nquartiles of θ_e, q_t, h, f and the residual, the values of M and E, z* and its D, and f from q_t alone.\n\n## Mark 3: root of the updraughts\n\nIn each convective column, descending from the level under the cloud base, the **root** z_r is the lowest level of\nthe unbroken run at which w ≥ 0.05 m/s and qv exceeds the box mean of its level (sensitivity: w > 0); a column whose\nfirst level under the base fails has z_r = z_b. Reading of a class from its afternoon columns:\n\n- **surface**: at least half of the columns have z_r at or below the mixed layer's top;\n- **aloft**: at most a quarter have z_r at or below the mixed layer's top, and the median z_r lies above 3 km, over\n  the dry layer's driest level;\n- **undecided**: neither.\n\nReported: the median and quartiles of z_r and of z_b − z_r, the share rooted in the mixed layer, and the composite\nmean w and vapour anomaly of the columns at 1, 2.5, 5 and 8 km and at the level under the base. Beside the mark, from\nthe three-hourly diagnostics (no verdict of their own): the lowest level at which CM1 counts cloud below 40 km, and\nthe weakest link, the least over the w levels from 1 km to that level of the domain's largest ascent `wmax`, an upper\nbound on the ascent that any one column holds along the whole path; the count of outputs with a weakest link of\n0.5 m/s and of 0.1 m/s.\n\n## Verdict\n\nFor each class, in the afternoons: where marks 1 and 2 give opposite readings (surface against aloft) the class is\n**undecided**; otherwise the class takes the reading that at least two of the three marks give (mark 2's \"mixed\"\ncounting as its own reading); with no such reading, **undecided**. The answer names both classes: **surface parcel**\nwhere both read surface; **moist air aloft**, with the layer named from mark 1's matching layer and mark 2's z*,\nwhere both read aloft; **mixed** where a class reads mixed or the classes differ, each class then stated; and\n**undecided** where either class is undecided, the decided class stated beside it. The morning and night readings are\nreported and decide nothing.\n\n## Beside the marks\n\n- The count of fields that hold a convective column, by part and class, at each threshold.\n- CAPE and inhibition under the Moon's g for the box-mean column of each afternoon field (medians reported): a\n  pseudo-adiabatic liquid parcel that conserves Bolton's θ_e above its saturation level, buoyancy by virtual\n  temperature with no condensate load; CAPE the positive area above the level of free convection, inhibition the\n  negative area from the origin to that level; for the lowest level's parcel, for M, for each origin level to 30 km,\n  and for the level that marks 1 and 2 name. CM1's own `cape`, `cin`, `lcl` and `lfc` stand beside them.\n- The vapour budget of the layer from 8 to 12 km from the diagnostics' `qvb_*` profiles, by part: the imposed\n  large-scale ascent (`qvb_lsw`), the nudging, the box's resolved motion (`qvb_hadv` + `qvb_vadv`), the microphysics,\n  and the boundary-layer and turbulence terms, in g/kg per Earth day; a reading beside the marks, with the terms'\n  sum set against the layer's observed change.\n\n## Limits fixed with the rules\n\nOne realization; the fields are instants one Earth day apart, so each cloud is caught at one stage and a root cut\noff behind a risen parcel reads as shallow in mark 3; a 6 km grid; origins are box means, with the columns' own air\nentering through marks 2 and 3. Readings of this run's output are observations of the run and make no statement\nabout the Moon's real climate.\n",
+ "rules_sha256": "ceded79c2be99a9bc6d6196475d644da6f9fd41bc97a18e03ea440e39d17a380",
+ "rules_fixed_at": "2026-12-02T23:47:20Z",
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "before_the_readings": {
+   "load_average": [
+    5.72,
+    4.63,
+    3.62
+   ],
+   "memory_available_gb": 111,
+   "memory_total_gb": 122
+  },
+  "use": "four readers in turn at nice 10, single-threaded with 4 threads allowed, under a minute in all; they read the run folder and wrote to agents/cloud_origin alone"
+ },
+ "run": {
+  "study": "open-moon-couplings (lab/studies/open-moon-couplings.toml)",
+  "case": "sea_imposed",
+  "key": "67cc0c6294e8822ea3a0c5948b19346e3061f61a1dd927ef722c0e3ed6252594",
+  "run": "the run of 30 November 2026 as it stands (lab/validation/coupling_boxes.json), 118 model days from sunrise",
+  "folder": "store/runs/cm1-67cc0c6294e8822e",
+  "output_read": "daily fields 31 to 119 (89, at 30 to 118 model days) and three-hourly diagnostics 238 to 945 (708), with the input file terluna_lsadv.txt of patch 17",
+  "clock": {
+   "solar_day_s": 2551443.0,
+   "start": "sunrise (var18 = -90 degrees)"
+  }
+ },
+ "windows": {
+  "solar_days": "2 to 4: 2,551,443 s <= t < 10,205,772 s; the run ends at 10,195,200 s, 2.9 hours before the end of solar day 4",
+  "parts": "morning, sunrise to noon; afternoon, noon to sunset; night, sunset to sunrise",
+  "fields": {
+   "morning": 21,
+   "afternoon": 23,
+   "night": 45
+  },
+  "diagnostics": {
+   "morning": 177,
+   "afternoon": 177,
+   "night": 354
+  },
+  "afternoon_fields_at_model_days": [
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103
+  ]
+ },
+ "counts": {
+  "afternoon": {
+   "fields": 23,
+   "with_a_convective_column": 19,
+   "low": {
+    "fields": 12,
+    "columns": 238,
+    "fields_at_model_days": [
+     40,
+     41,
+     42,
+     43,
+     69,
+     70,
+     71,
+     97,
+     98,
+     99,
+     100,
+     101
+    ]
+   },
+   "main": {
+    "fields": 13,
+    "columns": 371,
+    "fields_at_model_days": [
+     40,
+     41,
+     42,
+     43,
+     68,
+     69,
+     70,
+     71,
+     72,
+     98,
+     99,
+     100,
+     101
+    ]
+   },
+   "upper": {
+    "fields": 19,
+    "columns": 3064,
+    "fields_at_model_days": [
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103
+    ]
+   },
+   "low_class_fields_by_afternoon": [
+    4,
+    3,
+    5
+   ],
+   "main_class_fields_by_afternoon": [
+    4,
+    5,
+    4
+   ]
+  },
+  "morning": {
+   "fields": 21,
+   "with_a_convective_column": 0
+  },
+  "night": {
+   "fields": 45,
+   "with_a_convective_column": 28,
+   "low": {
+    "fields": 0,
+    "columns": 0
+   },
+   "main": {
+    "fields": 27,
+    "columns": 125
+   },
+   "upper": {
+    "fields": 3,
+    "columns": 307
+   }
+  }
+ },
+ "marks": {
+  "M1": {
+   "name": "origin by saturation level",
+   "reading": {
+    "low": "aloft",
+    "main": "aloft"
+   },
+   "statement": "low class (12 fields): the lowest cloud base of a field stands at 10.9 km (10.0 to 12.7), 6.5 km (5.1 to 7.8) above the saturation level of the lowest level's air, 4.7 km (4.2 to 5.0), and 3.0 to 5.6 km above that of every origin within the mixed layer; the origin levels from 2.9 km (1.7 to 8.6 across the fields) to the base saturate within 1.5 km of it; aloft in 12 of 12 fields. Main class (13 fields): the lowest base 16.1 km (16.1 to 39.8), 12.0 km above the lowest level's saturation level, the matching origins 13.8 to 15.5 km, aloft in 12 of 13; with each field's median base, 22.1 km, the matching origins 18.9 to 22.1 km, aloft in 11 of 13; with the layer base (19 fields, 11.8 km in the median), aloft in 18 of 19"
+  },
+  "M2": {
+   "name": "origin by conserved quantities",
+   "reading": {
+    "low": "aloft",
+    "main": "aloft"
+   },
+   "statement": "low class (238 updraught bases): theta-e 323.8 K (quartiles 322.6 to 326.2) and total water 11.67 g/kg (11.02 to 12.21), against 326.4 K and 14.4 g/kg in the mixed layer and 322.1 K and 11.1 g/kg in the 3 km under the bases; mixed-layer share 0.20 (0.10 to 0.36), 0.15 from total water alone and 0.50 from theta-e alone; 96 bases exceed 0.25, 21 exceed 0.5 and none reaches 0.75; the box-mean air at 9.3 km lies nearest, at 0.36 yardsticks, with every level from 1.9 to 10.9 km within 2 and the lowest level at 9.4. Main class (371): 315.5 K and 5.48 g/kg, against 314.3 K and 5.7 g/kg under the bases; share 0.03 (0.00 to 0.08), 0.00 from total water alone and 0.11 from theta-e alone; nearest level 23.9 km at 1.5 yardsticks"
+  },
+  "M3": {
+   "name": "root of the updraughts",
+   "reading": {
+    "low": "aloft",
+    "main": "aloft"
+   },
+   "statement": "low class: the ascent with a moist anomaly under a cloud base ends at 7.9 km (quartiles 6.2 to 10.9), 3.9 km (1.5 to 5.4) under the base; 7 of 238 columns root in the mixed layer, 6 of them in the field of model day 98, where the air at their bases holds 11.5 to 11.7 g/kg, a share of 0.08 to 0.16; the columns' mean vertical wind is -0.03, -0.05 and -0.04 m/s at 1, 2.5 and 5 km, +0.07 m/s at 8 km and +0.62 m/s under the base. Main class: root at 22.1 km (17.4 to 27.8), 1.8 km (0 to 3.2) under the base; 0 of 371 columns root in the mixed layer, and the air under them descends at 0.09 to 0.50 m/s in the mean at 1 to 8 km"
+  }
+ },
+ "class_verdicts": {
+  "low": "aloft",
+  "main": "aloft"
+ },
+ "deciding_pair": {
+  "low": "cloud 1e-5 kg/kg, ascent 0.5 m/s (the rule)",
+  "main": "cloud 1e-5 kg/kg, ascent 0.5 m/s (the rule)"
+ },
+ "verdict_of_the_study": "moist air aloft",
+ "beside_the_marks": {
+  "three_hourly_diagnostics": {
+   "what": "CM1's own count of cloud (qcfrac or qifrac above zero) below 40 km; the weakest link is the least, over the w levels from 1 km to the lowest cloud, of the domain's largest ascent, an upper bound on the ascent of any one column",
+   "afternoon": {
+    "outputs": 177,
+    "outputs_with_cloud_below_40_km": 154,
+    "outputs_with_lowest_cloud_below_15_km": 118,
+    "outputs_with_lowest_cloud_15_to_40_km": 36,
+    "lowest_cloud_low_class_km": {
+     "n": 118,
+     "median": 11.7625,
+     "q25": 10.8653,
+     "q75": 11.7625,
+     "least": 9.2653,
+     "largest": 14.9083,
+     "mean": 11.6862
+    },
+    "lowest_cloud_main_class_km": {
+     "n": 36,
+     "median": 22.0694,
+     "q25": 17.1177,
+     "q75": 23.863,
+     "least": 16.1289,
+     "largest": 25.7943,
+     "mean": 21.095
+    },
+    "saturation_level_of_lowest_level_km": {
+     "n": 177,
+     "median": 4.6033,
+     "q25": 4.3209,
+     "q75": 4.8796,
+     "least": 4.033,
+     "largest": 5.6188,
+     "mean": 4.6382
+    },
+    "gap_low_class_km": {
+     "n": 118,
+     "median": 6.9148,
+     "q25": 6.0862,
+     "q75": 7.4469,
+     "least": 4.7131,
+     "largest": 10.4344,
+     "mean": 7.0379
+    },
+    "gap_main_class_km": {
+     "n": 36,
+     "median": 16.5283,
+     "q25": 12.1563,
+     "q75": 19.3817,
+     "least": 10.9093,
+     "largest": 21.5038,
+     "mean": 16.2224
+    },
+    "weakest_link_m_s": {
+     "low": {
+      "n": 118,
+      "median": 0.3561,
+      "q25": 0.1696,
+      "q75": 0.5105,
+      "least": 0.0509,
+      "largest": 0.9635,
+      "mean": 0.368
+     },
+     "main": {
+      "n": 36,
+      "median": 0.072,
+      "q25": 0.0513,
+      "q75": 0.1006,
+      "least": 0.0302,
+      "largest": 0.2238,
+      "mean": 0.0841
+     },
+     "low_at_0p5": 32,
+     "low_at_0p1": 105,
+     "main_at_0p5": 0,
+     "main_at_0p1": 9
+    },
+    "rain_mm_day": {
+     "mean": 3.6535,
+     "low": 5.2496,
+     "main": 0.7535,
+     "no_cloud_below_40_km": 0.0038
+    },
+    "cm1": {
+     "cape_j_kg": {
+      "n": 177,
+      "median": 1578.8,
+      "q25": 1106.8,
+      "q75": 2591.8,
+      "least": 871.2,
+      "largest": 3504.4,
+      "mean": 1928.0
+     },
+     "cin_j_kg": {
+      "n": 177,
+      "median": 72.9,
+      "q25": 56.1,
+      "q75": 98.3,
+      "least": 38.3,
+      "largest": 145.8,
+      "mean": 80.2
+     },
+     "lcl_km": {
+      "n": 177,
+      "median": 5.09,
+      "q25": 4.75,
+      "q75": 5.33,
+      "least": 4.49,
+      "largest": 6.04,
+      "mean": 5.07
+     },
+     "lfc_km": {
+      "n": 177,
+      "median": 9.88,
+      "q25": 8.95,
+      "q75": 10.52,
+      "least": 7.1,
+      "largest": 12.61,
+      "mean": 9.86
+     },
+     "hpbl_km": {
+      "n": 177,
+      "median": 1.45,
+      "q25": 1.337,
+      "q75": 2.068,
+      "least": 1.155,
+      "largest": 3.533,
+      "mean": 1.748
+     }
+    }
+   },
+   "by_afternoon": [
+    {
+     "solar_day": 2,
+     "outputs": 59,
+     "with_cloud_below_15_km": 33,
+     "with_cloud_15_to_40_km": 14,
+     "least_lowest_cloud_km": 10.87,
+     "rain_mm_day": 2.6275
+    },
+    {
+     "solar_day": 3,
+     "outputs": 59,
+     "with_cloud_below_15_km": 38,
+     "with_cloud_15_to_40_km": 10,
+     "least_lowest_cloud_km": 9.27,
+     "rain_mm_day": 4.0123
+    },
+    {
+     "solar_day": 4,
+     "outputs": 59,
+     "with_cloud_below_15_km": 47,
+     "with_cloud_15_to_40_km": 12,
+     "least_lowest_cloud_km": 9.27,
+     "rain_mm_day": 4.3206
+    }
+   ],
+   "morning": {
+    "outputs": 177,
+    "outputs_with_cloud_below_40_km": 1,
+    "rain_mm_day": {
+     "mean": 0.0,
+     "low": null,
+     "main": 0.0,
+     "no_cloud_below_40_km": 0.0
+    },
+    "cm1": {
+     "cape_j_kg": {
+      "n": 177,
+      "median": 2026.2,
+      "q25": 1760.5,
+      "q75": 2247.7,
+      "least": 1119.9,
+      "largest": 3395.5,
+      "mean": 2044.7
+     },
+     "cin_j_kg": {
+      "n": 177,
+      "median": 92.8,
+      "q25": 67.5,
+      "q75": 115.6,
+      "least": 45.5,
+      "largest": 142.3,
+      "mean": 93.0
+     },
+     "lcl_km": {
+      "n": 177,
+      "median": 5.14,
+      "q25": 4.95,
+      "q75": 5.37,
+      "least": 4.49,
+      "largest": 5.85,
+      "mean": 5.15
+     },
+     "lfc_km": {
+      "n": 177,
+      "median": 10.27,
+      "q25": 9.63,
+      "q75": 11.13,
+      "least": 7.22,
+      "largest": 12.67,
+      "mean": 10.42
+     },
+     "hpbl_km": {
+      "n": 177,
+      "median": 1.883,
+      "q25": 1.564,
+      "q75": 2.005,
+      "least": 1.314,
+      "largest": 2.501,
+      "mean": 1.843
+     }
+    }
+   },
+   "night": {
+    "outputs": 354,
+    "outputs_with_cloud_below_40_km": 318,
+    "outputs_with_lowest_cloud_below_15_km": 6,
+    "outputs_with_lowest_cloud_15_to_40_km": 312,
+    "lowest_cloud_main_class_km": {
+     "n": 312,
+     "median": 20.4087,
+     "q25": 20.4087,
+     "q75": 22.0694,
+     "least": 16.1289,
+     "largest": 25.7943,
+     "mean": 21.2786
+    },
+    "weakest_link_m_s": {
+     "low": {
+      "n": 6,
+      "median": 0.1142,
+      "q25": 0.0805,
+      "q75": 0.1184,
+      "least": 0.0504,
+      "largest": 0.1232,
+      "mean": 0.0985
+     },
+     "main": {
+      "n": 312,
+      "median": 0.0498,
+      "q25": 0.0394,
+      "q75": 0.0604,
+      "least": 0.026,
+      "largest": 0.1072,
+      "mean": 0.0515
+     },
+     "low_at_0p5": 0,
+     "low_at_0p1": 4,
+     "main_at_0p5": 0,
+     "main_at_0p1": 4
+    },
+    "rain_mm_day": {
+     "mean": 0.242,
+     "low": 0.4494,
+     "main": 0.2659,
+     "no_cloud_below_40_km": 0.0001
+    },
+    "cm1": {
+     "cape_j_kg": {
+      "n": 354,
+      "median": 1562.1,
+      "q25": 1358.4,
+      "q75": 1971.1,
+      "least": 1079.4,
+      "largest": 2306.0,
+      "mean": 1644.1
+     },
+     "cin_j_kg": {
+      "n": 354,
+      "median": 45.7,
+      "q25": 32.1,
+      "q75": 83.0,
+      "least": 20.3,
+      "largest": 108.9,
+      "mean": 55.2
+     },
+     "lcl_km": {
+      "n": 354,
+      "median": 5.6,
+      "q25": 4.91,
+      "q75": 5.73,
+      "least": 4.77,
+      "largest": 6.22,
+      "mean": 5.42
+     },
+     "lfc_km": {
+      "n": 354,
+      "median": 9.73,
+      "q25": 9.03,
+      "q75": 10.92,
+      "least": 8.14,
+      "largest": 11.74,
+      "mean": 9.94
+     },
+     "hpbl_km": {
+      "n": 354,
+      "median": 2.71,
+      "q25": 2.185,
+      "q75": 3.14,
+      "least": 1.71,
+      "largest": 4.087,
+      "mean": 2.707
+     }
+    }
+   }
+  },
+  "cape_and_inhibition": {
+   "what": "the box-mean column of each field under the Moon's gravity: a pseudo-adiabatic liquid parcel that conserves Bolton's theta-e above its saturation level, buoyancy by virtual temperature with no condensate load; medians over the fields of a part; inhibition is the negative area under the level of free convection",
+   "afternoon": {
+    "fields": 23,
+    "lowest_level_parcel": {
+     "saturation_level_km": {
+      "n": 23,
+      "median": 4.582,
+      "q25": 4.369,
+      "q75": 4.9,
+      "least": 4.122,
+      "largest": 5.539
+     },
+     "cape_j_kg": {
+      "n": 23,
+      "median": 1882.1,
+      "q25": 1351.9,
+      "q75": 2846.9,
+      "least": 1272.7,
+      "largest": 3791.6
+     },
+     "inhibition_j_kg": {
+      "n": 23,
+      "median": -62.8,
+      "q25": -86.5,
+      "q75": -40.9,
+      "least": -123.1,
+      "largest": -22.0
+     },
+     "level_of_free_convection_km": {
+      "n": 23,
+      "median": 9.27,
+      "q25": 8.55,
+      "q75": 10.03,
+      "least": 6.72,
+      "largest": 11.76
+     }
+    },
+    "mixed_layer_parcel": {
+     "saturation_level_km": {
+      "n": 23,
+      "median": 5.291,
+      "q25": 5.036,
+      "q75": 5.541,
+      "least": 4.741,
+      "largest": 6.022
+     },
+     "cape_j_kg": {
+      "n": 23,
+      "median": 1522.7,
+      "q25": 973.5,
+      "q75": 2301.4,
+      "least": 876.7,
+      "largest": 3210.2
+     },
+     "inhibition_j_kg": {
+      "n": 23,
+      "median": -79.3,
+      "q25": -108.7,
+      "q75": -62.0,
+      "least": -143.8,
+      "largest": -45.5
+     },
+     "level_of_free_convection_km": {
+      "n": 23,
+      "median": 10.87,
+      "q25": 10.03,
+      "q75": 11.76,
+      "least": 7.89,
+      "largest": 12.73
+     },
+     "theta_e_k": {
+      "n": 23,
+      "median": 327.4,
+      "q25": 325.54,
+      "q75": 330.43,
+      "least": 323.09,
+      "largest": 331.78
+     },
+     "total_water_g_kg": {
+      "n": 23,
+      "median": 14.594,
+      "q25": 14.232,
+      "q75": 15.5,
+      "least": 13.321,
+      "largest": 15.996
+     }
+    },
+    "parcel_by_origin": [
+     {
+      "origin_km": 0.05,
+      "saturation_level_km": 4.582,
+      "cape_j_kg": 1882.1,
+      "inhibition_j_kg": -62.8,
+      "level_of_free_convection_km": 9.27,
+      "neutral_level_km": 73.8,
+      "fields_with_cape": 23
+     },
+     {
+      "origin_km": 0.95,
+      "saturation_level_km": 5.897,
+      "cape_j_kg": 1251.5,
+      "inhibition_j_kg": -93.2,
+      "level_of_free_convection_km": 11.76,
+      "neutral_level_km": 67.8,
+      "fields_with_cape": 23
+     },
+     {
+      "origin_km": 2.457,
+      "saturation_level_km": 9.14,
+      "cape_j_kg": 561.7,
+      "inhibition_j_kg": -83.4,
+      "level_of_free_convection_km": 14.91,
+      "neutral_level_km": 61.8,
+      "fields_with_cape": 23
+     },
+     {
+      "origin_km": 4.845,
+      "saturation_level_km": 10.096,
+      "cape_j_kg": 1033.2,
+      "inhibition_j_kg": -28.2,
+      "level_of_free_convection_km": 12.73,
+      "neutral_level_km": 65.8,
+      "fields_with_cape": 23
+     },
+     {
+      "origin_km": 7.894,
+      "saturation_level_km": 11.183,
+      "cape_j_kg": 1065.8,
+      "inhibition_j_kg": -6.6,
+      "level_of_free_convection_km": 12.73,
+      "neutral_level_km": 65.8,
+      "fields_with_cape": 23
+     },
+     {
+      "origin_km": 10.035,
+      "saturation_level_km": 11.999,
+      "cape_j_kg": 979.8,
+      "inhibition_j_kg": -2.0,
+      "level_of_free_convection_km": 13.78,
+      "neutral_level_km": 65.8,
+      "fields_with_cape": 23
+     },
+     {
+      "origin_km": 11.763,
+      "saturation_level_km": 13.496,
+      "cape_j_kg": 511.7,
+      "inhibition_j_kg": -4.7,
+      "level_of_free_convection_km": 16.13,
+      "neutral_level_km": 61.8,
+      "fields_with_cape": 23
+     },
+     {
+      "origin_km": 14.908,
+      "saturation_level_km": 17.06,
+      "cape_j_kg": 54.1,
+      "inhibition_j_kg": -16.0,
+      "level_of_free_convection_km": 22.07,
+      "neutral_level_km": 35.8,
+      "fields_with_cape": 21
+     },
+     {
+      "origin_km": 20.409,
+      "saturation_level_km": 21.67,
+      "cape_j_kg": 0.0,
+      "inhibition_j_kg": -2.7,
+      "level_of_free_convection_km": 23.86,
+      "neutral_level_km": 33.8,
+      "fields_with_cape": 11
+     },
+     {
+      "origin_km": 25.794,
+      "saturation_level_km": 26.301,
+      "cape_j_kg": 0.0,
+      "inhibition_j_kg": -129.3,
+      "level_of_free_convection_km": 47.79,
+      "neutral_level_km": 53.8,
+      "fields_with_cape": 5
+     },
+     {
+      "origin_km": 29.794,
+      "saturation_level_km": 30.513,
+      "cape_j_kg": 0.0,
+      "inhibition_j_kg": -106.1,
+      "level_of_free_convection_km": 47.79,
+      "neutral_level_km": 55.8,
+      "fields_with_cape": 4
+     }
+    ],
+    "cape_by_origin_all_levels": {
+     "origin_km": [
+      0.05,
+      0.15,
+      0.25,
+      0.35,
+      0.45,
+      0.55,
+      0.65,
+      0.75,
+      0.85,
+      0.95,
+      1.054,
+      1.166,
+      1.288,
+      1.419,
+      1.56,
+      1.713,
+      1.878,
+      2.056,
+      2.249,
+      2.457,
+      2.681,
+      2.924,
+      3.186,
+      3.468,
+      3.774,
+      4.104,
+      4.46,
+      4.845,
+      5.26,
+      5.709,
+      6.194,
+      6.718,
+      7.283,
+      7.894,
+      8.553,
+      9.265,
+      10.035,
+      10.865,
+      11.763,
+      12.732,
+      13.778,
+      14.908,
+      16.129,
+      17.447,
+      18.871,
+      20.409,
+      22.069,
+      23.863,
+      25.794,
+      27.794,
+      29.794
+     ],
+     "cape_j_kg": [
+      1882.1,
+      1694.0,
+      1624.2,
+      1583.4,
+      1547.5,
+      1503.0,
+      1448.9,
+      1391.9,
+      1323.1,
+      1251.5,
+      1139.3,
+      1003.2,
+      833.3,
+      744.3,
+      698.2,
+      664.3,
+      641.7,
+      618.7,
+      592.4,
+      561.7,
+      516.3,
+      595.8,
+      772.7,
+      813.4,
+      865.3,
+      925.2,
+      984.2,
+      1033.2,
+      1045.1,
+      1075.5,
+      1092.2,
+      1081.8,
+      1077.2,
+      1065.8,
+      1019.1,
+      996.2,
+      979.8,
+      743.3,
+      511.7,
+      294.6,
+      113.0,
+      54.1,
+      22.0,
+      10.9,
+      4.4,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "inhibition_j_kg": [
+      -62.8,
+      -72.0,
+      -75.7,
+      -77.6,
+      -79.0,
+      -80.3,
+      -82.9,
+      -85.0,
+      -88.4,
+      -93.2,
+      -99.4,
+      -106.2,
+      -112.8,
+      -118.4,
+      -119.6,
+      -117.4,
+      -113.2,
+      -95.6,
+      -85.5,
+      -83.4,
+      -81.2,
+      -60.2,
+      -56.1,
+      -55.2,
+      -51.4,
+      -43.5,
+      -35.6,
+      -28.2,
+      -21.7,
+      -16.6,
+      -14.7,
+      -11.3,
+      -8.5,
+      -6.6,
+      -4.2,
+      -2.6,
+      -2.0,
+      -2.5,
+      -4.7,
+      -7.9,
+      -12.4,
+      -16.0,
+      -12.2,
+      -8.0,
+      -4.2,
+      -2.7,
+      -1.5,
+      -103.8,
+      -129.3,
+      -135.1,
+      -106.1
+     ],
+     "saturation_level_km": [
+      4.582,
+      4.886,
+      5.038,
+      5.101,
+      5.271,
+      5.355,
+      5.45,
+      5.562,
+      5.719,
+      5.897,
+      6.234,
+      6.594,
+      7.05,
+      7.297,
+      7.565,
+      7.929,
+      8.237,
+      8.54,
+      8.834,
+      9.14,
+      9.389,
+      9.695,
+      9.936,
+      10.001,
+      10.054,
+      10.085,
+      10.087,
+      10.096,
+      10.129,
+      10.303,
+      10.568,
+      10.805,
+      10.994,
+      11.183,
+      11.456,
+      11.77,
+      11.999,
+      12.653,
+      13.496,
+      14.735,
+      15.883,
+      17.06,
+      18.216,
+      19.43,
+      20.525,
+      21.67,
+      23.046,
+      24.506,
+      26.301,
+      28.409,
+      30.513
+     ]
+    }
+   },
+   "morning": {
+    "fields": 21,
+    "lowest_level_parcel": {
+     "saturation_level_km": {
+      "n": 21,
+      "median": 4.727,
+      "q25": 4.547,
+      "q75": 4.855,
+      "least": 4.145,
+      "largest": 5.167
+     },
+     "cape_j_kg": {
+      "n": 21,
+      "median": 2293.6,
+      "q25": 1988.6,
+      "q75": 2514.8,
+      "least": 1348.3,
+      "largest": 3608.7
+     },
+     "inhibition_j_kg": {
+      "n": 21,
+      "median": -76.6,
+      "q25": -100.7,
+      "q75": -51.3,
+      "least": -116.9,
+      "largest": -37.7
+     },
+     "level_of_free_convection_km": {
+      "n": 21,
+      "median": 10.03,
+      "q25": 9.27,
+      "q75": 10.87,
+      "least": 7.28,
+      "largest": 12.73
+     }
+    },
+    "parcel_by_origin": [
+     {
+      "origin_km": 0.05,
+      "saturation_level_km": 4.727,
+      "cape_j_kg": 2293.6,
+      "inhibition_j_kg": -76.6,
+      "level_of_free_convection_km": 10.03,
+      "neutral_level_km": 71.8,
+      "fields_with_cape": 21
+     },
+     {
+      "origin_km": 0.95,
+      "saturation_level_km": 6.122,
+      "cape_j_kg": 1668.9,
+      "inhibition_j_kg": -122.2,
+      "level_of_free_convection_km": 11.76,
+      "neutral_level_km": 63.8,
+      "fields_with_cape": 21
+     },
+     {
+      "origin_km": 2.457,
+      "saturation_level_km": 9.776,
+      "cape_j_kg": 899.7,
+      "inhibition_j_kg": -118.0,
+      "level_of_free_convection_km": 14.91,
+      "neutral_level_km": 61.8,
+      "fields_with_cape": 21
+     },
+     {
+      "origin_km": 4.845,
+      "saturation_level_km": 11.302,
+      "cape_j_kg": 1148.0,
+      "inhibition_j_kg": -32.7,
+      "level_of_free_convection_km": 13.78,
+      "neutral_level_km": 63.8,
+      "fields_with_cape": 21
+     },
+     {
+      "origin_km": 7.894,
+      "saturation_level_km": 14.552,
+      "cape_j_kg": 477.7,
+      "inhibition_j_kg": -24.2,
+      "level_of_free_convection_km": 17.45,
+      "neutral_level_km": 59.8,
+      "fields_with_cape": 21
+     },
+     {
+      "origin_km": 10.035,
+      "saturation_level_km": 15.205,
+      "cape_j_kg": 334.6,
+      "inhibition_j_kg": -14.8,
+      "level_of_free_convection_km": 18.87,
+      "neutral_level_km": 59.8,
+      "fields_with_cape": 21
+     },
+     {
+      "origin_km": 11.763,
+      "saturation_level_km": 15.428,
+      "cape_j_kg": 323.5,
+      "inhibition_j_kg": -17.5,
+      "level_of_free_convection_km": 18.87,
+      "neutral_level_km": 57.8,
+      "fields_with_cape": 21
+     },
+     {
+      "origin_km": 14.908,
+      "saturation_level_km": 16.971,
+      "cape_j_kg": 220.5,
+      "inhibition_j_kg": -14.5,
+      "level_of_free_convection_km": 20.41,
+      "neutral_level_km": 55.8,
+      "fields_with_cape": 21
+     },
+     {
+      "origin_km": 20.409,
+      "saturation_level_km": 21.16,
+      "cape_j_kg": 25.0,
+      "inhibition_j_kg": -0.9,
+      "level_of_free_convection_km": 23.86,
+      "neutral_level_km": 53.8,
+      "fields_with_cape": 21
+     },
+     {
+      "origin_km": 25.794,
+      "saturation_level_km": 26.486,
+      "cape_j_kg": 0.0,
+      "inhibition_j_kg": -128.1,
+      "level_of_free_convection_km": 47.79,
+      "neutral_level_km": 53.8,
+      "fields_with_cape": 9
+     },
+     {
+      "origin_km": 29.794,
+      "saturation_level_km": 30.847,
+      "cape_j_kg": 5.0,
+      "inhibition_j_kg": -98.9,
+      "level_of_free_convection_km": 48.79,
+      "neutral_level_km": 55.8,
+      "fields_with_cape": 12
+     }
+    ]
+   },
+   "night": {
+    "fields": 45,
+    "lowest_level_parcel": {
+     "saturation_level_km": {
+      "n": 45,
+      "median": 5.29,
+      "q25": 4.597,
+      "q75": 5.479,
+      "least": 4.439,
+      "largest": 5.773
+     },
+     "cape_j_kg": {
+      "n": 45,
+      "median": 1708.6,
+      "q25": 1497.1,
+      "q75": 2201.7,
+      "least": 1345.7,
+      "largest": 2531.1
+     },
+     "inhibition_j_kg": {
+      "n": 45,
+      "median": -38.4,
+      "q25": -68.7,
+      "q75": -25.0,
+      "least": -93.9,
+      "largest": -13.2
+     },
+     "level_of_free_convection_km": {
+      "n": 45,
+      "median": 10.03,
+      "q25": 8.55,
+      "q75": 10.87,
+      "least": 7.89,
+      "largest": 11.76
+     }
+    },
+    "parcel_by_origin": [
+     {
+      "origin_km": 0.05,
+      "saturation_level_km": 5.29,
+      "cape_j_kg": 1708.6,
+      "inhibition_j_kg": -38.4,
+      "level_of_free_convection_km": 10.03,
+      "neutral_level_km": 71.8,
+      "fields_with_cape": 45
+     },
+     {
+      "origin_km": 0.95,
+      "saturation_level_km": 5.691,
+      "cape_j_kg": 1437.8,
+      "inhibition_j_kg": -52.3,
+      "level_of_free_convection_km": 10.87,
+      "neutral_level_km": 67.8,
+      "fields_with_cape": 45
+     },
+     {
+      "origin_km": 2.457,
+      "saturation_level_km": 5.662,
+      "cape_j_kg": 1618.1,
+      "inhibition_j_kg": -43.9,
+      "level_of_free_convection_km": 10.03,
+      "neutral_level_km": 67.8,
+      "fields_with_cape": 45
+     },
+     {
+      "origin_km": 4.845,
+      "saturation_level_km": 8.07,
+      "cape_j_kg": 1550.0,
+      "inhibition_j_kg": -23.6,
+      "level_of_free_convection_km": 10.87,
+      "neutral_level_km": 65.8,
+      "fields_with_cape": 45
+     },
+     {
+      "origin_km": 7.894,
+      "saturation_level_km": 12.71,
+      "cape_j_kg": 372.7,
+      "inhibition_j_kg": -16.7,
+      "level_of_free_convection_km": 14.91,
+      "neutral_level_km": 55.8,
+      "fields_with_cape": 45
+     },
+     {
+      "origin_km": 10.035,
+      "saturation_level_km": 13.881,
+      "cape_j_kg": 257.6,
+      "inhibition_j_kg": -10.0,
+      "level_of_free_convection_km": 16.13,
+      "neutral_level_km": 55.8,
+      "fields_with_cape": 45
+     },
+     {
+      "origin_km": 11.763,
+      "saturation_level_km": 14.607,
+      "cape_j_kg": 207.5,
+      "inhibition_j_kg": -7.3,
+      "level_of_free_convection_km": 17.45,
+      "neutral_level_km": 53.8,
+      "fields_with_cape": 45
+     },
+     {
+      "origin_km": 14.908,
+      "saturation_level_km": 16.396,
+      "cape_j_kg": 94.1,
+      "inhibition_j_kg": -5.8,
+      "level_of_free_convection_km": 18.87,
+      "neutral_level_km": 37.8,
+      "fields_with_cape": 45
+     },
+     {
+      "origin_km": 20.409,
+      "saturation_level_km": 20.816,
+      "cape_j_kg": 14.9,
+      "inhibition_j_kg": 0.0,
+      "level_of_free_convection_km": 22.07,
+      "neutral_level_km": 27.8,
+      "fields_with_cape": 45
+     },
+     {
+      "origin_km": 25.794,
+      "saturation_level_km": 25.96,
+      "cape_j_kg": 0.0,
+      "inhibition_j_kg": null,
+      "level_of_free_convection_km": null,
+      "neutral_level_km": null,
+      "fields_with_cape": 0
+     },
+     {
+      "origin_km": 29.794,
+      "saturation_level_km": 30.124,
+      "cape_j_kg": 0.0,
+      "inhibition_j_kg": null,
+      "level_of_free_convection_km": null,
+      "neutral_level_km": null,
+      "fields_with_cape": 0
+     }
+    ]
+   }
+  },
+  "box_mean_column": {
+   "afternoon": [
+    {
+     "height_km": 0.05,
+     "temperature_k": 302.86,
+     "vapour_g_kg": 15.548,
+     "relative_humidity": 0.707,
+     "theta_e_k": 329.86,
+     "total_water_g_kg": 15.548,
+     "pressure_hpa": 1211.3,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.06
+    },
+    {
+     "height_km": 0.95,
+     "temperature_k": 301.57,
+     "vapour_g_kg": 14.066,
+     "relative_humidity": 0.68,
+     "theta_e_k": 325.95,
+     "total_water_g_kg": 14.066,
+     "pressure_hpa": 1191.2,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.87
+    },
+    {
+     "height_km": 2.457,
+     "temperature_k": 300.95,
+     "vapour_g_kg": 11.765,
+     "relative_humidity": 0.581,
+     "theta_e_k": 321.61,
+     "total_water_g_kg": 11.765,
+     "pressure_hpa": 1158.2,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 1.21
+    },
+    {
+     "height_km": 4.845,
+     "temperature_k": 298.55,
+     "vapour_g_kg": 12.018,
+     "relative_humidity": 0.648,
+     "theta_e_k": 323.91,
+     "total_water_g_kg": 12.018,
+     "pressure_hpa": 1107.5,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 1.85
+    },
+    {
+     "height_km": 7.894,
+     "temperature_k": 294.47,
+     "vapour_g_kg": 11.707,
+     "relative_humidity": 0.761,
+     "theta_e_k": 323.94,
+     "total_water_g_kg": 11.707,
+     "pressure_hpa": 1045.4,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 1.97
+    },
+    {
+     "height_km": 10.035,
+     "temperature_k": 291.4,
+     "vapour_g_kg": 11.191,
+     "relative_humidity": 0.845,
+     "theta_e_k": 322.92,
+     "total_water_g_kg": 11.191,
+     "pressure_hpa": 1003.3,
+     "cloudy_share": 0.0011,
+     "largest_ascent_m_s": 1.96
+    },
+    {
+     "height_km": 11.763,
+     "temperature_k": 289.14,
+     "vapour_g_kg": 10.177,
+     "relative_humidity": 0.859,
+     "theta_e_k": 320.69,
+     "total_water_g_kg": 10.179,
+     "pressure_hpa": 970.3,
+     "cloudy_share": 0.0217,
+     "largest_ascent_m_s": 2.99
+    },
+    {
+     "height_km": 14.908,
+     "temperature_k": 285.52,
+     "vapour_g_kg": 8.206,
+     "relative_humidity": 0.827,
+     "theta_e_k": 316.82,
+     "total_water_g_kg": 8.208,
+     "pressure_hpa": 912.3,
+     "cloudy_share": 0.0105,
+     "largest_ascent_m_s": 5.8
+    },
+    {
+     "height_km": 20.409,
+     "temperature_k": 279.3,
+     "vapour_g_kg": 6.432,
+     "relative_humidity": 0.884,
+     "theta_e_k": 314.83,
+     "total_water_g_kg": 6.433,
+     "pressure_hpa": 817.5,
+     "cloudy_share": 0.0101,
+     "largest_ascent_m_s": 12.32
+    },
+    {
+     "height_km": 25.794,
+     "temperature_k": 273.63,
+     "vapour_g_kg": 5.083,
+     "relative_humidity": 0.936,
+     "theta_e_k": 314.43,
+     "total_water_g_kg": 5.087,
+     "pressure_hpa": 732.4,
+     "cloudy_share": 0.0765,
+     "largest_ascent_m_s": 17.38
+    },
+    {
+     "height_km": 29.794,
+     "temperature_k": 270.08,
+     "vapour_g_kg": 4.184,
+     "relative_humidity": 0.919,
+     "theta_e_k": 315.21,
+     "total_water_g_kg": 4.188,
+     "pressure_hpa": 674.1,
+     "cloudy_share": 0.0311,
+     "largest_ascent_m_s": 18.89
+    }
+   ],
+   "morning": [
+    {
+     "height_km": 0.05,
+     "temperature_k": 302.77,
+     "vapour_g_kg": 15.351,
+     "relative_humidity": 0.702,
+     "theta_e_k": 329.23,
+     "total_water_g_kg": 15.351,
+     "pressure_hpa": 1210.9,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.02
+    },
+    {
+     "height_km": 0.95,
+     "temperature_k": 301.35,
+     "vapour_g_kg": 13.785,
+     "relative_humidity": 0.676,
+     "theta_e_k": 324.95,
+     "total_water_g_kg": 13.785,
+     "pressure_hpa": 1190.9,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.2
+    },
+    {
+     "height_km": 2.457,
+     "temperature_k": 300.57,
+     "vapour_g_kg": 11.797,
+     "relative_humidity": 0.596,
+     "theta_e_k": 321.31,
+     "total_water_g_kg": 11.797,
+     "pressure_hpa": 1157.8,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.12
+    },
+    {
+     "height_km": 4.845,
+     "temperature_k": 298.94,
+     "vapour_g_kg": 11.358,
+     "relative_humidity": 0.599,
+     "theta_e_k": 322.55,
+     "total_water_g_kg": 11.358,
+     "pressure_hpa": 1107.2,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.51
+    },
+    {
+     "height_km": 7.894,
+     "temperature_k": 295.02,
+     "vapour_g_kg": 9.534,
+     "relative_humidity": 0.602,
+     "theta_e_k": 318.57,
+     "total_water_g_kg": 9.534,
+     "pressure_hpa": 1045.1,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.79
+    },
+    {
+     "height_km": 10.035,
+     "temperature_k": 292.05,
+     "vapour_g_kg": 9.104,
+     "relative_humidity": 0.664,
+     "theta_e_k": 317.89,
+     "total_water_g_kg": 9.104,
+     "pressure_hpa": 1003.1,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.44
+    },
+    {
+     "height_km": 11.763,
+     "temperature_k": 289.52,
+     "vapour_g_kg": 8.822,
+     "relative_humidity": 0.729,
+     "theta_e_k": 317.38,
+     "total_water_g_kg": 8.822,
+     "pressure_hpa": 970.1,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.13
+    },
+    {
+     "height_km": 14.908,
+     "temperature_k": 285.35,
+     "vapour_g_kg": 8.104,
+     "relative_humidity": 0.826,
+     "theta_e_k": 316.37,
+     "total_water_g_kg": 8.104,
+     "pressure_hpa": 912.1,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.15
+    },
+    {
+     "height_km": 20.409,
+     "temperature_k": 278.89,
+     "vapour_g_kg": 6.563,
+     "relative_humidity": 0.928,
+     "theta_e_k": 314.76,
+     "total_water_g_kg": 6.563,
+     "pressure_hpa": 817.2,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.18
+    },
+    {
+     "height_km": 25.794,
+     "temperature_k": 273.27,
+     "vapour_g_kg": 4.95,
+     "relative_humidity": 0.933,
+     "theta_e_k": 313.69,
+     "total_water_g_kg": 4.95,
+     "pressure_hpa": 732.1,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.15
+    },
+    {
+     "height_km": 29.794,
+     "temperature_k": 269.63,
+     "vapour_g_kg": 3.957,
+     "relative_humidity": 0.899,
+     "theta_e_k": 314.07,
+     "total_water_g_kg": 3.957,
+     "pressure_hpa": 673.7,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.13
+    }
+   ],
+   "night": [
+    {
+     "height_km": 0.05,
+     "temperature_k": 302.62,
+     "vapour_g_kg": 14.718,
+     "relative_humidity": 0.68,
+     "theta_e_k": 327.31,
+     "total_water_g_kg": 14.718,
+     "pressure_hpa": 1211.1,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.03
+    },
+    {
+     "height_km": 0.95,
+     "temperature_k": 301.07,
+     "vapour_g_kg": 14.086,
+     "relative_humidity": 0.701,
+     "theta_e_k": 325.46,
+     "total_water_g_kg": 14.086,
+     "pressure_hpa": 1191.0,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.39
+    },
+    {
+     "height_km": 2.457,
+     "temperature_k": 298.98,
+     "vapour_g_kg": 14.067,
+     "relative_humidity": 0.77,
+     "theta_e_k": 325.76,
+     "total_water_g_kg": 14.067,
+     "pressure_hpa": 1157.9,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.55
+    },
+    {
+     "height_km": 4.845,
+     "temperature_k": 297.04,
+     "vapour_g_kg": 13.177,
+     "relative_humidity": 0.775,
+     "theta_e_k": 325.44,
+     "total_water_g_kg": 13.177,
+     "pressure_hpa": 1107.0,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.21
+    },
+    {
+     "height_km": 7.894,
+     "temperature_k": 294.13,
+     "vapour_g_kg": 10.059,
+     "relative_humidity": 0.668,
+     "theta_e_k": 319.07,
+     "total_water_g_kg": 10.059,
+     "pressure_hpa": 1044.7,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.27
+    },
+    {
+     "height_km": 10.035,
+     "temperature_k": 291.21,
+     "vapour_g_kg": 9.407,
+     "relative_humidity": 0.72,
+     "theta_e_k": 317.85,
+     "total_water_g_kg": 9.407,
+     "pressure_hpa": 1002.5,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.19
+    },
+    {
+     "height_km": 11.763,
+     "temperature_k": 288.69,
+     "vapour_g_kg": 9.074,
+     "relative_humidity": 0.788,
+     "theta_e_k": 317.21,
+     "total_water_g_kg": 9.074,
+     "pressure_hpa": 969.5,
+     "cloudy_share": 0.0,
+     "largest_ascent_m_s": 0.16
+    },
+    {
+     "height_km": 14.908,
+     "temperature_k": 284.54,
+     "vapour_g_kg": 8.126,
+     "relative_humidity": 0.871,
+     "theta_e_k": 315.59,
+     "total_water_g_kg": 8.126,
+     "pressure_hpa": 911.4,
+     "cloudy_share": 0.0001,
+     "largest_ascent_m_s": 0.18
+    },
+    {
+     "height_km": 20.409,
+     "temperature_k": 278.14,
+     "vapour_g_kg": 6.472,
+     "relative_humidity": 0.963,
+     "theta_e_k": 313.74,
+     "total_water_g_kg": 6.472,
+     "pressure_hpa": 816.3,
+     "cloudy_share": 0.0033,
+     "largest_ascent_m_s": 1.01
+    },
+    {
+     "height_km": 25.794,
+     "temperature_k": 272.43,
+     "vapour_g_kg": 4.869,
+     "relative_humidity": 0.977,
+     "theta_e_k": 312.6,
+     "total_water_g_kg": 4.873,
+     "pressure_hpa": 731.0,
+     "cloudy_share": 0.0749,
+     "largest_ascent_m_s": 2.85
+    },
+    {
+     "height_km": 29.794,
+     "temperature_k": 268.89,
+     "vapour_g_kg": 4.001,
+     "relative_humidity": 0.96,
+     "theta_e_k": 313.47,
+     "total_water_g_kg": 4.004,
+     "pressure_hpa": 672.5,
+     "cloudy_share": 0.05,
+     "largest_ascent_m_s": 3.11
+    }
+   ],
+   "low_class_fields_afternoon": [
+    {
+     "height_km": 0.05,
+     "theta_e_k": 329.4,
+     "total_water_g_kg": 15.419,
+     "distance": 9.37
+    },
+    {
+     "height_km": 0.15,
+     "theta_e_k": 328.23,
+     "total_water_g_kg": 15.013,
+     "distance": 8.03
+    },
+    {
+     "height_km": 0.25,
+     "theta_e_k": 327.74,
+     "total_water_g_kg": 14.839,
+     "distance": 7.48
+    },
+    {
+     "height_km": 0.35,
+     "theta_e_k": 327.45,
+     "total_water_g_kg": 14.729,
+     "distance": 7.13
+    },
+    {
+     "height_km": 0.45,
+     "theta_e_k": 327.2,
+     "total_water_g_kg": 14.629,
+     "distance": 6.84
+    },
+    {
+     "height_km": 0.55,
+     "theta_e_k": 326.96,
+     "total_water_g_kg": 14.529,
+     "distance": 6.54
+    },
+    {
+     "height_km": 0.65,
+     "theta_e_k": 326.69,
+     "total_water_g_kg": 14.418,
+     "distance": 6.22
+    },
+    {
+     "height_km": 0.75,
+     "theta_e_k": 326.41,
+     "total_water_g_kg": 14.296,
+     "distance": 5.87
+    },
+    {
+     "height_km": 0.85,
+     "theta_e_k": 326.09,
+     "total_water_g_kg": 14.157,
+     "distance": 5.48
+    },
+    {
+     "height_km": 0.95,
+     "theta_e_k": 325.74,
+     "total_water_g_kg": 14.0,
+     "distance": 5.05
+    },
+    {
+     "height_km": 1.054,
+     "theta_e_k": 325.34,
+     "total_water_g_kg": 13.823,
+     "distance": 4.58
+    },
+    {
+     "height_km": 1.166,
+     "theta_e_k": 324.9,
+     "total_water_g_kg": 13.62,
+     "distance": 4.05
+    },
+    {
+     "height_km": 1.288,
+     "theta_e_k": 324.4,
+     "total_water_g_kg": 13.392,
+     "distance": 3.49
+    },
+    {
+     "height_km": 1.419,
+     "theta_e_k": 323.88,
+     "total_water_g_kg": 13.145,
+     "distance": 2.94
+    },
+    {
+     "height_km": 1.56,
+     "theta_e_k": 323.36,
+     "total_water_g_kg": 12.887,
+     "distance": 2.46
+    },
+    {
+     "height_km": 1.713,
+     "theta_e_k": 322.86,
+     "total_water_g_kg": 12.632,
+     "distance": 2.12
+    },
+    {
+     "height_km": 1.878,
+     "theta_e_k": 322.44,
+     "total_water_g_kg": 12.394,
+     "distance": 1.95
+    },
+    {
+     "height_km": 2.056,
+     "theta_e_k": 322.12,
+     "total_water_g_kg": 12.184,
+     "distance": 1.94
+    },
+    {
+     "height_km": 2.249,
+     "theta_e_k": 321.91,
+     "total_water_g_kg": 12.014,
+     "distance": 1.97
+    },
+    {
+     "height_km": 2.457,
+     "theta_e_k": 321.87,
+     "total_water_g_kg": 11.901,
+     "distance": 1.95
+    },
+    {
+     "height_km": 2.681,
+     "theta_e_k": 322.0,
+     "total_water_g_kg": 11.854,
+     "distance": 1.81
+    },
+    {
+     "height_km": 2.924,
+     "theta_e_k": 322.26,
+     "total_water_g_kg": 11.861,
+     "distance": 1.55
+    },
+    {
+     "height_km": 3.186,
+     "theta_e_k": 322.6,
+     "total_water_g_kg": 11.897,
+     "distance": 1.25
+    },
+    {
+     "height_km": 3.468,
+     "theta_e_k": 322.96,
+     "total_water_g_kg": 11.946,
+     "distance": 0.97
+    },
+    {
+     "height_km": 3.774,
+     "theta_e_k": 323.31,
+     "total_water_g_kg": 11.995,
+     "distance": 0.79
+    },
+    {
+     "height_km": 4.104,
+     "theta_e_k": 323.66,
+     "total_water_g_kg": 12.046,
+     "distance": 0.75
+    },
+    {
+     "height_km": 4.46,
+     "theta_e_k": 323.99,
+     "total_water_g_kg": 12.099,
+     "distance": 0.88
+    },
+    {
+     "height_km": 4.845,
+     "theta_e_k": 324.31,
+     "total_water_g_kg": 12.149,
+     "distance": 1.1
+    },
+    {
+     "height_km": 5.26,
+     "theta_e_k": 324.58,
+     "total_water_g_kg": 12.182,
+     "distance": 1.3
+    },
+    {
+     "height_km": 5.709,
+     "theta_e_k": 324.76,
+     "total_water_g_kg": 12.186,
+     "distance": 1.43
+    },
+    {
+     "height_km": 6.194,
+     "theta_e_k": 324.84,
+     "total_water_g_kg": 12.158,
+     "distance": 1.45
+    },
+    {
+     "height_km": 6.718,
+     "theta_e_k": 324.84,
+     "total_water_g_kg": 12.106,
+     "distance": 1.38
+    },
+    {
+     "height_km": 7.283,
+     "theta_e_k": 324.81,
+     "total_water_g_kg": 12.039,
+     "distance": 1.27
+    },
+    {
+     "height_km": 7.894,
+     "theta_e_k": 324.69,
+     "total_water_g_kg": 11.944,
+     "distance": 1.07
+    },
+    {
+     "height_km": 8.553,
+     "theta_e_k": 324.46,
+     "total_water_g_kg": 11.806,
+     "distance": 0.75
+    },
+    {
+     "height_km": 9.265,
+     "theta_e_k": 324.11,
+     "total_water_g_kg": 11.625,
+     "distance": 0.36
+    },
+    {
+     "height_km": 10.035,
+     "theta_e_k": 323.61,
+     "total_water_g_kg": 11.387,
+     "distance": 0.6
+    },
+    {
+     "height_km": 10.865,
+     "theta_e_k": 322.83,
+     "total_water_g_kg": 11.033,
+     "distance": 1.59
+    },
+    {
+     "height_km": 11.763,
+     "theta_e_k": 321.43,
+     "total_water_g_kg": 10.414,
+     "distance": 3.44
+    }
+   ]
+  },
+  "vapour_budget_8_to_12_km_g_kg_per_earth_day": {
+   "what": "means over the outputs of each part of CM1's budget profiles, mass-weighted over the five levels from 8.6 to 11.8 km; patch 17's imposed advection, which CM1's budget output leaves out, is the mean of the input file's bins of each part; the observed change is the mean difference between successive outputs",
+   "morning": {
+    "terms": {
+     "imposed_advection_by_local_time_patch_17": 0.1811,
+     "imposed_large_scale_ascent": -0.0185,
+     "nudging": 0.0,
+     "resolved_motion_of_the_box": 0.0581,
+     "microphysics": -0.0003,
+     "boundary_layer_scheme": 0.0457,
+     "implicit_diffusion": -0.0169
+    },
+    "sum": 0.2492,
+    "observed_change": 0.2399,
+    "vapour_of_the_layer_g_kg": 9.019,
+    "relative_humidity_at_10_km": 0.641
+   },
+   "afternoon": {
+    "terms": {
+     "imposed_advection_by_local_time_patch_17": 0.2723,
+     "imposed_large_scale_ascent": -0.0394,
+     "nudging": 0.0,
+     "resolved_motion_of_the_box": -0.2957,
+     "microphysics": 0.1327,
+     "boundary_layer_scheme": -0.0323,
+     "implicit_diffusion": -0.0696
+    },
+    "sum": -0.032,
+    "observed_change": -0.0606,
+    "vapour_of_the_layer_g_kg": 11.148,
+    "relative_humidity_at_10_km": 0.846
+   },
+   "night": {
+    "terms": {
+     "imposed_advection_by_local_time_patch_17": -0.1132,
+     "imposed_large_scale_ascent": -0.0265,
+     "nudging": 0.0,
+     "resolved_motion_of_the_box": 0.0307,
+     "microphysics": 0.0291,
+     "boundary_layer_scheme": 0.0056,
+     "implicit_diffusion": -0.0286
+    },
+    "sum": -0.1029,
+    "observed_change": -0.1216,
+    "vapour_of_the_layer_g_kg": 9.311,
+    "relative_humidity_at_10_km": 0.721
+   },
+   "whole_day_imposed_advection": 0.0567
+  },
+  "imposed_advection_by_height": {
+   "morning": {
+    "vapour_g_kg_per_day": {
+     "0.95": -2.0577,
+     "2.46": -0.7048,
+     "4.84": 0.2506,
+     "7.89": 0.2028,
+     "10.03": 0.2066,
+     "11.76": 0.1303,
+     "14.91": -0.0014,
+     "20.41": -0.0393,
+     "25.79": -0.048
+    },
+    "theta_k_per_day": {
+     "0.95": -0.0327,
+     "2.46": 0.5008,
+     "4.84": 0.1478,
+     "7.89": -0.1171,
+     "10.03": -0.1792,
+     "11.76": -0.1733,
+     "14.91": -0.056,
+     "20.41": 0.1411,
+     "25.79": 0.1055
+    }
+   },
+   "afternoon": {
+    "vapour_g_kg_per_day": {
+     "0.95": -1.4625,
+     "2.46": -0.8087,
+     "4.84": 0.3296,
+     "7.89": 0.3565,
+     "10.03": 0.2655,
+     "11.76": 0.2153,
+     "14.91": 0.1083,
+     "20.41": 0.061,
+     "25.79": 0.0535
+    },
+    "theta_k_per_day": {
+     "0.95": -0.2944,
+     "2.46": 0.3196,
+     "4.84": 0.2016,
+     "7.89": 0.3652,
+     "10.03": 0.1862,
+     "11.76": 0.0886,
+     "14.91": -0.034,
+     "20.41": -0.1865,
+     "25.79": -0.2533
+    }
+   },
+   "night": {
+    "vapour_g_kg_per_day": {
+     "0.95": -0.9147,
+     "2.46": -0.0084,
+     "4.84": 0.4236,
+     "7.89": -0.077,
+     "10.03": -0.122,
+     "11.76": -0.1038,
+     "14.91": -0.0684,
+     "20.41": -0.0631,
+     "25.79": -0.0333
+    },
+    "theta_k_per_day": {
+     "0.95": -0.253,
+     "2.46": 0.0096,
+     "4.84": -0.1036,
+     "7.89": 0.1958,
+     "10.03": 0.1916,
+     "11.76": 0.16,
+     "14.91": 0.134,
+     "20.41": 0.1977,
+     "25.79": 0.1185
+    }
+   }
+  },
+  "check_against_section_13": {
+   "what": "the second afternoon as section 13 gives it: 14 of 59 outputs with a cloud fraction of 0.01 below 12 km, from 11.8 km upward, 2.6 mm/day of rain and a saturation level of 4.6 km",
+   "read_here": {
+    "outputs": 59,
+    "with_fraction_0p01_below_12_km": 14,
+    "lowest_such_level_km": 11.76,
+    "rain_mm_day": 2.627,
+    "saturation_level_km": 4.64
+   }
+  },
+  "rain_mm_day": {
+   "solar_days_2_to_4": 1.034,
+   "solar_days_3_to_4": 1.155,
+   "afternoons": 3.653,
+   "note": "a mean of 1.16 mm/day holds over the whole of solar days 3 and 4 (1.155 here); the afternoons of solar days 2 to 4 rain 3.65 mm/day"
+  }
+ },
+ "sensitivity": {
+  "cloud 1e-5 kg/kg, ascent 0.5 m/s (the rule)": {
+   "afternoon": {
+    "low": {
+     "fields": 12,
+     "columns": 238,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 12,
+      "base_km": 10.865,
+      "base_above_lowest_levels_saturation_km": 6.493,
+      "matching_layer_km": [
+       2.933,
+       10.865
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       0.099,
+       0.198,
+       0.362
+      ],
+      "theta_e_k": 323.76,
+      "total_water_g_kg": 11.674,
+      "nearest_level_km": 9.265,
+      "its_distance_yardsticks": 0.36
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       6.194,
+       7.894,
+       10.865
+      ],
+      "root_depth_under_base_km": 3.869,
+      "columns_rooted_in_mixed_layer": 7
+     }
+    },
+    "main": {
+     "fields": 13,
+     "columns": 371,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 12,
+      "base_km": 16.129,
+      "base_above_lowest_levels_saturation_km": 11.967,
+      "matching_layer_km": [
+       13.778,
+       15.519
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       0.001,
+       0.026,
+       0.079
+      ],
+      "theta_e_k": 315.54,
+      "total_water_g_kg": 5.476,
+      "nearest_level_km": 23.863,
+      "its_distance_yardsticks": 1.46
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       17.447,
+       22.069,
+       27.794
+      ],
+      "root_depth_under_base_km": 1.794,
+      "columns_rooted_in_mixed_layer": 0
+     }
+    }
+   },
+   "night": {
+    "low": {
+     "fields": 0,
+     "columns": 0
+    },
+    "main": {
+     "fields": 27,
+     "columns": 125,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 27,
+      "base_km": 22.069,
+      "base_above_lowest_levels_saturation_km": 16.423,
+      "matching_layer_km": [
+       20.409,
+       22.069
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       -0.101,
+       -0.082,
+       -0.064
+      ],
+      "theta_e_k": 313.74,
+      "total_water_g_kg": 5.922,
+      "nearest_level_km": 22.069,
+      "its_distance_yardsticks": 0.21
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       20.409,
+       20.409,
+       22.069
+      ],
+      "root_depth_under_base_km": 0.0,
+      "columns_rooted_in_mixed_layer": 0
+     }
+    }
+   }
+  },
+  "cloud 1e-5 kg/kg, ascent 0.1 m/s": {
+   "afternoon": {
+    "low": {
+     "fields": 12,
+     "columns": 565,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 12,
+      "base_km": 10.865,
+      "base_above_lowest_levels_saturation_km": 6.493,
+      "matching_layer_km": [
+       2.933,
+       10.865
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       0.012,
+       0.116,
+       0.241
+      ],
+      "theta_e_k": 324.54,
+      "total_water_g_kg": 11.773,
+      "nearest_level_km": 8.553,
+      "its_distance_yardsticks": 0.1
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       5.709,
+       6.718,
+       9.265
+      ],
+      "root_depth_under_base_km": 5.045,
+      "columns_rooted_in_mixed_layer": 10
+     }
+    },
+    "main": {
+     "fields": 17,
+     "columns": 930,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 17,
+      "base_km": 17.447,
+      "base_above_lowest_levels_saturation_km": 12.719,
+      "matching_layer_km": [
+       14.908,
+       16.129
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       -0.001,
+       0.014,
+       0.033
+      ],
+      "theta_e_k": 314.61,
+      "total_water_g_kg": 5.263,
+      "nearest_level_km": 25.794,
+      "its_distance_yardsticks": 0.32
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       20.409,
+       23.863,
+       27.794
+      ],
+      "root_depth_under_base_km": 1.931,
+      "columns_rooted_in_mixed_layer": 0
+     }
+    }
+   },
+   "night": {
+    "low": {
+     "fields": 0,
+     "columns": 0
+    },
+    "main": {
+     "fields": 37,
+     "columns": 579,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 37,
+      "base_km": 22.069,
+      "base_above_lowest_levels_saturation_km": 16.423,
+      "matching_layer_km": [
+       20.409,
+       22.069
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       -0.041,
+       -0.029,
+       -0.017
+      ],
+      "theta_e_k": 313.05,
+      "total_water_g_kg": 5.748,
+      "nearest_level_km": 22.069,
+      "its_distance_yardsticks": 0.48
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       22.069,
+       22.069,
+       23.863
+      ],
+      "root_depth_under_base_km": 0.0,
+      "columns_rooted_in_mixed_layer": 0
+     }
+    }
+   }
+  },
+  "cloud 1e-5 kg/kg, ascent 1.0 m/s": {
+   "afternoon": {
+    "low": {
+     "fields": 12,
+     "columns": 137,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 12,
+      "base_km": 10.865,
+      "base_above_lowest_levels_saturation_km": 6.493,
+      "matching_layer_km": [
+       3.48,
+       10.865
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       0.07,
+       0.219,
+       0.365
+      ],
+      "theta_e_k": 323.35,
+      "total_water_g_kg": 11.434,
+      "nearest_level_km": 10.035,
+      "its_distance_yardsticks": 0.27
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       6.718,
+       9.265,
+       11.763
+      ],
+      "root_depth_under_base_km": 2.177,
+      "columns_rooted_in_mixed_layer": 0
+     }
+    },
+    "main": {
+     "fields": 12,
+     "columns": 220,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 11,
+      "base_km": 16.129,
+      "base_above_lowest_levels_saturation_km": 11.777,
+      "matching_layer_km": [
+       13.778,
+       14.908
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       0.002,
+       0.039,
+       0.106
+      ],
+      "theta_e_k": 315.96,
+      "total_water_g_kg": 6.158,
+      "nearest_level_km": 20.409,
+      "its_distance_yardsticks": 1.3
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       17.447,
+       20.409,
+       25.794
+      ],
+      "root_depth_under_base_km": 1.661,
+      "columns_rooted_in_mixed_layer": 0
+     }
+    }
+   },
+   "night": {
+    "low": {
+     "fields": 0,
+     "columns": 0
+    },
+    "main": {
+     "fields": 20,
+     "columns": 53,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 20,
+      "base_km": 20.409,
+      "base_above_lowest_levels_saturation_km": 15.919,
+      "matching_layer_km": [
+       18.871,
+       20.409
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       -0.151,
+       -0.105,
+       -0.084
+      ],
+      "theta_e_k": 313.45,
+      "total_water_g_kg": 5.744,
+      "nearest_level_km": 22.069,
+      "its_distance_yardsticks": 0.42
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       20.409,
+       20.409,
+       22.069
+      ],
+      "root_depth_under_base_km": 0.0,
+      "columns_rooted_in_mixed_layer": 0
+     }
+    }
+   }
+  },
+  "cloud 1e-6 kg/kg, ascent 0.5 m/s": {
+   "afternoon": {
+    "low": {
+     "fields": 12,
+     "columns": 244,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 12,
+      "base_km": 10.865,
+      "base_above_lowest_levels_saturation_km": 6.493,
+      "matching_layer_km": [
+       2.933,
+       10.865
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       0.094,
+       0.191,
+       0.356
+      ],
+      "theta_e_k": 323.74,
+      "total_water_g_kg": 11.667,
+      "nearest_level_km": 9.265,
+      "its_distance_yardsticks": 0.38
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       6.194,
+       7.894,
+       10.865
+      ],
+      "root_depth_under_base_km": 3.582,
+      "columns_rooted_in_mixed_layer": 7
+     }
+    },
+    "main": {
+     "fields": 14,
+     "columns": 605,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 12,
+      "base_km": 16.129,
+      "base_above_lowest_levels_saturation_km": 11.777,
+      "matching_layer_km": [
+       13.778,
+       14.908
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       -0.028,
+       0.008,
+       0.047
+      ],
+      "theta_e_k": 315.95,
+      "total_water_g_kg": 3.885,
+      "nearest_level_km": 29.794,
+      "its_distance_yardsticks": 1.1
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       22.069,
+       27.794,
+       33.794
+      ],
+      "root_depth_under_base_km": 1.221,
+      "columns_rooted_in_mixed_layer": 0
+     }
+    }
+   },
+   "night": {
+    "low": {
+     "fields": 0,
+     "columns": 0
+    },
+    "main": {
+     "fields": 27,
+     "columns": 125,
+     "meets_floor": true,
+     "verdict": "aloft",
+     "mark1": {
+      "reading": "aloft",
+      "fields_aloft": 27,
+      "base_km": 20.409,
+      "base_above_lowest_levels_saturation_km": 15.959,
+      "matching_layer_km": [
+       18.871,
+       20.409
+      ]
+     },
+     "mark2": {
+      "reading": "aloft",
+      "mixed_layer_share": [
+       -0.106,
+       -0.085,
+       -0.067
+      ],
+      "theta_e_k": 313.74,
+      "total_water_g_kg": 5.922,
+      "nearest_level_km": 22.069,
+      "its_distance_yardsticks": 0.21
+     },
+     "mark3": {
+      "reading": "aloft",
+      "root_km": [
+       20.409,
+       20.409,
+       22.069
+      ],
+      "root_depth_under_base_km": 0.0,
+      "columns_rooted_in_mixed_layer": 0
+     }
+    }
+   }
+  }
+ },
+ "summary": {
+  "verdict": "moist air aloft, in both classes: in the afternoons of solar days 2 to 4 the cloud with a base below 15 km condenses from the layer between about 6 and 10 km, and the cloud with a base between 15 and 40 km from the air within about 3 km under its own base, between about 14 and 24 km; the three marks agree in each class at each of the four pairs of thresholds",
+  "fields": "23 afternoon fields, of which 19 hold a convective column, 12 the low class (238 columns; 4, 3 and 5 fields in the three afternoons) and 13 the main class (371 columns; 4, 5 and 4); no morning field holds a convective column; of 45 night fields 27 hold the main class (125 columns) and none the low class",
+  "layer": "marks 1 and 2 exclude the air below 1.7 km and leave the low class's origin open between 1.9 and 10.9 km, a layer whose box-mean theta-e (321.9 to 324.8 K) and total water (11.0 to 12.4 g/kg) lie within 2 yardsticks of the updraught bases' at every level; mark 3 and the inhibition place the origin in its upper part, from about 6 km to the base",
+  "cape": "in the afternoons the lowest level's parcel holds a CAPE of 1,882 J/kg under an inhibition of 63 J/kg and a level of free convection of 9.3 km, 4.7 km above its saturation level, and the mixed layer's parcel 1,523 J/kg under 79 J/kg; parcels from 7.9 and 10.0 km hold 1,066 and 980 J/kg under 6.6 and 2.0 J/kg; CM1's own parcel reads 1,579 J/kg and 73 J/kg. In the mornings, without convection, the parcels from 7.9 and 10.0 km stand under 24 and 15 J/kg and the lowest level's under 77 J/kg",
+  "moistening": "the layer from 8 to 12 km gains 0.24 g/kg per Earth day through the mornings, of which the imposed advection by local time supplies 0.18, the box's resolved motion 0.06 and the boundary-layer scheme 0.05; in the afternoons the imposed advection adds 0.27 while the box's resolved motion removes 0.30 and the microphysics returns 0.13; the terms sum to within 0.03 g/kg per day of the observed change in each part",
+  "mechanism": "interpretation: the imposed advection dries the lowest 2.5 km and moistens the air from 5 to 12 km through the daytime, so that by the afternoon the air from 8 to 10 km stands at a relative humidity of 0.76 to 0.85 under an inhibition of 2 to 7 J/kg, comparable with the kinetic energy of the box's largest ascent at those heights (2.0 m/s, 1.9 J/kg), while the mixed layer's air stays under 63 to 79 J/kg, the kinetic energy of an ascent of 11 to 13 m/s, where the largest ascent below 5 km in the 23 afternoon fields is 1.85 m/s"
+ },
+ "readings": {
+  "afternoon_at_the_rule": {
+   "low": {
+    "fields": 12,
+    "field_numbers": [
+     41,
+     42,
+     43,
+     44,
+     70,
+     71,
+     72,
+     98,
+     99,
+     100,
+     101,
+     102
+    ],
+    "columns": 238,
+    "meets_floor": true,
+    "columns_in_a_field": {
+     "n": 12,
+     "median": 11.0,
+     "q25": 10.0,
+     "q75": 30.0,
+     "least": 2.0,
+     "largest": 48.0
+    },
+    "mark1": {
+     "base": "the lowest cloud base of the class in each field",
+     "reading": "aloft",
+     "fields": 12,
+     "counts": {
+      "surface": 0,
+      "aloft": 12,
+      "undecided": 0
+     },
+     "base_km": {
+      "n": 12,
+      "median": 10.865,
+      "q25": 10.865,
+      "q75": 11.763,
+      "least": 10.035,
+      "largest": 12.732
+     },
+     "band_km": {
+      "n": 12,
+      "median": 1.5,
+      "q25": 1.5,
+      "q75": 1.5,
+      "least": 1.5,
+      "largest": 1.5
+     },
+     "saturation_level_of_lowest_level_km": {
+      "n": 12,
+      "median": 4.691,
+      "q25": 4.507,
+      "q75": 4.883,
+      "least": 4.162,
+      "largest": 4.952
+     },
+     "highest_saturation_level_of_mixed_layer_km": {
+      "n": 12,
+      "median": 6.955,
+      "q25": 6.856,
+      "q75": 7.155,
+      "least": 6.587,
+      "largest": 8.423
+     },
+     "gap_base_less_lowest_levels_saturation_km": {
+      "n": 12,
+      "median": 6.493,
+      "q25": 6.0,
+      "q75": 7.171,
+      "least": 5.092,
+      "largest": 7.779
+     },
+     "matching_layer_bottom_km": {
+      "n": 12,
+      "median": 2.933,
+      "q25": 2.625,
+      "q75": 4.46,
+      "least": 1.713,
+      "largest": 8.553
+     },
+     "matching_layer_top_km": {
+      "n": 12,
+      "median": 10.865,
+      "q25": 9.664,
+      "q75": 11.763,
+      "least": 7.894,
+      "largest": 11.763
+     }
+    },
+    "mark1_median_base": {
+     "base": "the median cloud base of the class in each field",
+     "reading": "aloft",
+     "fields": 12,
+     "counts": {
+      "surface": 0,
+      "aloft": 12,
+      "undecided": 0
+     },
+     "base_km": {
+      "n": 12,
+      "median": 11.763,
+      "q25": 11.763,
+      "q75": 12.732,
+      "least": 10.865,
+      "largest": 14.908
+     },
+     "band_km": {
+      "n": 12,
+      "median": 1.5,
+      "q25": 1.5,
+      "q75": 1.5,
+      "least": 1.5,
+      "largest": 1.5
+     },
+     "saturation_level_of_lowest_level_km": {
+      "n": 12,
+      "median": 4.691,
+      "q25": 4.507,
+      "q75": 4.883,
+      "least": 4.162,
+      "largest": 4.952
+     },
+     "highest_saturation_level_of_mixed_layer_km": {
+      "n": 12,
+      "median": 6.955,
+      "q25": 6.856,
+      "q75": 7.155,
+      "least": 6.587,
+      "largest": 8.423
+     },
+     "gap_base_less_lowest_levels_saturation_km": {
+      "n": 12,
+      "median": 7.271,
+      "q25": 6.897,
+      "q75": 8.044,
+      "least": 5.923,
+      "largest": 9.956
+     },
+     "matching_layer_bottom_km": {
+      "n": 12,
+      "median": 5.519,
+      "q25": 3.272,
+      "q75": 8.058,
+      "least": 1.878,
+      "largest": 11.763
+     },
+     "matching_layer_top_km": {
+      "n": 12,
+      "median": 11.763,
+      "q25": 10.865,
+      "q75": 11.763,
+      "least": 9.265,
+      "largest": 14.908
+     }
+    },
+    "mark2": {
+     "reading": "aloft",
+     "updraught_bases": 238,
+     "share_undetermined": 0.0,
+     "mixed_layer_share_f": {
+      "n": 238,
+      "median": 0.198,
+      "q25": 0.099,
+      "q75": 0.362,
+      "least": -0.766,
+      "largest": 0.718
+     },
+     "share_from_total_water_alone": {
+      "n": 238,
+      "median": 0.148,
+      "q25": 0.081,
+      "q75": 0.269,
+      "least": -0.721,
+      "largest": 0.559
+     },
+     "residual_yardsticks": {
+      "n": 238,
+      "median": 0.901,
+      "q25": 0.412,
+      "q75": 1.265,
+      "least": 0.0,
+      "largest": 2.478
+     },
+     "end_members_apart_yardsticks": {
+      "n": 238,
+      "median": 8.1,
+      "q25": 6.2,
+      "q75": 9.6,
+      "least": 4.4,
+      "largest": 15.1
+     },
+     "theta_e_k": {
+      "n": 238,
+      "median": 323.76,
+      "q25": 322.64,
+      "q75": 326.19,
+      "least": 317.73,
+      "largest": 328.84
+     },
+     "total_water_g_kg": {
+      "n": 238,
+      "median": 11.674,
+      "q25": 11.023,
+      "q75": 12.212,
+      "least": 9.028,
+      "largest": 13.047
+     },
+     "moist_static_energy_kj_kg": {
+      "n": 238,
+      "median": 338.09,
+      "q25": 337.02,
+      "q75": 340.36,
+      "least": 332.56,
+      "largest": 342.8
+     },
+     "theta_e_less_box_mean_at_its_level_k": {
+      "n": 238,
+      "median": 4.04,
+      "q25": 3.28,
+      "q75": 4.73,
+      "least": 1.45,
+      "largest": 6.99
+     },
+     "total_water_less_box_mean_at_its_level_g_kg": {
+      "n": 238,
+      "median": 1.665,
+      "q25": 1.381,
+      "q75": 1.957,
+      "least": 0.654,
+      "largest": 2.454
+     },
+     "moist_static_energy_less_box_mean_at_its_level_kj_kg": {
+      "n": 238,
+      "median": 3.62,
+      "q25": 2.972,
+      "q75": 4.28,
+      "least": 1.313,
+      "largest": 6.23
+     },
+     "end_member_m": {
+      "theta_e_k": {
+       "n": 238,
+       "median": 326.4,
+       "q25": 325.26,
+       "q75": 328.45,
+       "least": 323.84,
+       "largest": 330.91
+      },
+      "total_water_g_kg": {
+       "n": 238,
+       "median": 14.405,
+       "q25": 14.021,
+       "q75": 14.916,
+       "least": 13.773,
+       "largest": 15.656
+      }
+     },
+     "end_member_e": {
+      "theta_e_k": {
+       "n": 238,
+       "median": 322.14,
+       "q25": 319.52,
+       "q75": 325.66,
+       "least": 314.98,
+       "largest": 328.07
+      },
+      "total_water_g_kg": {
+       "n": 238,
+       "median": 11.128,
+       "q25": 10.213,
+       "q75": 11.796,
+       "least": 8.252,
+       "largest": 12.711
+      }
+     },
+     "condensate_g_kg": {
+      "n": 238,
+      "median": 0.0799,
+      "q25": 0.0359,
+      "q75": 0.1453,
+      "least": 0.0102,
+      "largest": 0.2936
+     },
+     "precipitating_water_g_kg": {
+      "n": 238,
+      "median": 0.0479,
+      "q25": 0.0046,
+      "q75": 0.3849,
+      "least": 0.0,
+      "largest": 2.5024
+     },
+     "ascent_m_s": {
+      "n": 238,
+      "median": 0.82,
+      "q25": 0.614,
+      "q75": 1.16,
+      "least": 0.5,
+      "largest": 2.469
+     },
+     "updraught_base_km": {
+      "n": 238,
+      "median": 11.763,
+      "q25": 11.763,
+      "q75": 12.732,
+      "least": 10.035,
+      "largest": 17.447
+     },
+     "updraught_base_above_cloud_base_km": {
+      "n": 238,
+      "median": 0.0,
+      "q25": 0.0,
+      "q75": 0.0,
+      "least": 0.0,
+      "largest": 3.397
+     },
+     "single_level": {
+      "z_star_km": 9.265,
+      "distance_yardsticks": 0.36,
+      "match": true,
+      "levels_within_2_km": [
+       1.878,
+       10.865
+      ],
+      "profile_at_z_star": {
+       "theta_e_k": 324.11,
+       "total_water_g_kg": 11.625
+      },
+      "distance_of_lowest_level": 9.37,
+      "class_median": {
+       "theta_e_k": 323.76,
+       "total_water_g_kg": 11.674
+      }
+     }
+    },
+    "mark3": {
+     "reading": "aloft",
+     "columns": 238,
+     "root_km": {
+      "n": 238,
+      "median": 7.894,
+      "q25": 6.194,
+      "q75": 10.865,
+      "least": 0.15,
+      "largest": 14.908
+     },
+     "root_depth_under_base_km": {
+      "n": 238,
+      "median": 3.869,
+      "q25": 1.481,
+      "q75": 5.393,
+      "least": 0.0,
+      "largest": 12.612
+     },
+     "share_rooted_in_mixed_layer": 0.029,
+     "columns_rooted_in_mixed_layer": 7,
+     "with_any_ascent": {
+      "root_km": {
+       "n": 238,
+       "median": 7.283,
+       "q25": 6.194,
+       "q75": 10.035,
+       "least": 0.05,
+       "largest": 14.908
+      },
+      "share_rooted_in_mixed_layer": 0.029
+     },
+     "mixed_layer_top_km": {
+      "n": 238,
+      "median": 1.519,
+      "q25": 1.238,
+      "q75": 1.741,
+      "least": 1.211,
+      "largest": 2.119
+     },
+     "composite": {
+      "at_1_km": {
+       "columns": 238,
+       "mean_w_m_s": -0.0267,
+       "mean_vapour_anomaly_g_kg": 0.136,
+       "share_rising_and_moist": 0.172
+      },
+      "at_2p5_km": {
+       "columns": 238,
+       "mean_w_m_s": -0.0538,
+       "mean_vapour_anomaly_g_kg": 0.053,
+       "share_rising_and_moist": 0.206
+      },
+      "at_5_km": {
+       "columns": 238,
+       "mean_w_m_s": -0.0431,
+       "mean_vapour_anomaly_g_kg": -0.087,
+       "share_rising_and_moist": 0.21
+      },
+      "at_8_km": {
+       "columns": 238,
+       "mean_w_m_s": 0.0655,
+       "mean_vapour_anomaly_g_kg": 0.394,
+       "share_rising_and_moist": 0.588
+      },
+      "under_the_base": {
+       "mean_w_m_s": 0.6195,
+       "mean_vapour_anomaly_g_kg": 1.205,
+       "relative_humidity": {
+        "n": 238,
+        "median": 0.985,
+        "q25": 0.973,
+        "q75": 0.995,
+        "least": 0.88,
+        "largest": 1.0
+       }
+      }
+     },
+     "cloud_base_km": {
+      "n": 238,
+      "median": 11.763,
+      "q25": 10.865,
+      "q75": 12.732,
+      "least": 10.035,
+      "largest": 14.908
+     },
+     "cloud_top_km": {
+      "n": 238,
+      "median": 16.129,
+      "q25": 13.778,
+      "q75": 22.069,
+      "least": 10.035,
+      "largest": 93.795
+     },
+     "largest_ascent_in_cloud_m_s": {
+      "n": 238,
+      "median": 1.288,
+      "q25": 0.701,
+      "q75": 4.694,
+      "least": 0.5,
+      "largest": 26.787
+     }
+    },
+    "verdict": "aloft"
+   },
+   "main": {
+    "fields": 13,
+    "field_numbers": [
+     41,
+     42,
+     43,
+     44,
+     69,
+     70,
+     71,
+     72,
+     73,
+     99,
+     100,
+     101,
+     102
+    ],
+    "columns": 371,
+    "meets_floor": true,
+    "columns_in_a_field": {
+     "n": 13,
+     "median": 23.0,
+     "q25": 19.0,
+     "q75": 33.0,
+     "least": 2.0,
+     "largest": 91.0
+    },
+    "mark1": {
+     "base": "the lowest cloud base of the class in each field",
+     "reading": "aloft",
+     "fields": 13,
+     "counts": {
+      "surface": 0,
+      "aloft": 12,
+      "undecided": 1
+     },
+     "base_km": {
+      "n": 13,
+      "median": 16.129,
+      "q25": 16.129,
+      "q75": 18.871,
+      "least": 16.129,
+      "largest": 39.794
+     },
+     "band_km": {
+      "n": 13,
+      "median": 1.5,
+      "q25": 1.5,
+      "q75": 1.5,
+      "least": 1.5,
+      "largest": 2.0
+     },
+     "saturation_level_of_lowest_level_km": {
+      "n": 13,
+      "median": 4.654,
+      "q25": 4.482,
+      "q75": 4.866,
+      "least": 4.131,
+      "largest": 4.952
+     },
+     "highest_saturation_level_of_mixed_layer_km": {
+      "n": 13,
+      "median": 6.917,
+      "q25": 6.792,
+      "q75": 7.153,
+      "least": 6.587,
+      "largest": 7.533
+     },
+     "gap_base_less_lowest_levels_saturation_km": {
+      "n": 13,
+      "median": 11.967,
+      "q25": 11.475,
+      "q75": 13.938,
+      "least": 11.177,
+      "largest": 35.664
+     },
+     "matching_layer_bottom_km": {
+      "n": 12,
+      "median": 13.778,
+      "q25": 13.516,
+      "q75": 15.213,
+      "least": 12.732,
+      "largest": 20.409
+     },
+     "matching_layer_top_km": {
+      "n": 12,
+      "median": 15.519,
+      "q25": 14.908,
+      "q75": 16.459,
+      "least": 14.908,
+      "largest": 22.069
+     }
+    },
+    "mark1_median_base": {
+     "base": "the median cloud base of the class in each field",
+     "reading": "aloft",
+     "fields": 13,
+     "counts": {
+      "surface": 0,
+      "aloft": 11,
+      "undecided": 2
+     },
+     "base_km": {
+      "n": 13,
+      "median": 22.069,
+      "q25": 20.409,
+      "q75": 23.863,
+      "least": 19.64,
+      "largest": 39.794
+     },
+     "band_km": {
+      "n": 13,
+      "median": 1.727,
+      "q25": 1.599,
+      "q75": 1.862,
+      "least": 1.599,
+      "largest": 2.0
+     },
+     "saturation_level_of_lowest_level_km": {
+      "n": 13,
+      "median": 4.654,
+      "q25": 4.482,
+      "q75": 4.866,
+      "least": 4.131,
+      "largest": 4.952
+     },
+     "highest_saturation_level_of_mixed_layer_km": {
+      "n": 13,
+      "median": 6.917,
+      "q25": 6.792,
+      "q75": 7.153,
+      "least": 6.587,
+      "largest": 7.533
+     },
+     "gap_base_less_lowest_levels_saturation_km": {
+      "n": 13,
+      "median": 17.487,
+      "q25": 15.866,
+      "q75": 19.461,
+      "least": 14.688,
+      "largest": 35.664
+     },
+     "matching_layer_bottom_km": {
+      "n": 11,
+      "median": 18.871,
+      "q25": 17.447,
+      "q75": 20.409,
+      "least": 16.129,
+      "largest": 25.794
+     },
+     "matching_layer_top_km": {
+      "n": 11,
+      "median": 22.069,
+      "q25": 19.64,
+      "q75": 22.966,
+      "least": 18.871,
+      "largest": 27.794
+     }
+    },
+    "mark2": {
+     "reading": "aloft",
+     "updraught_bases": 371,
+     "share_undetermined": 0.0,
+     "mixed_layer_share_f": {
+      "n": 371,
+      "median": 0.026,
+      "q25": 0.001,
+      "q75": 0.079,
+      "least": -0.154,
+      "largest": 0.35
+     },
+     "share_from_total_water_alone": {
+      "n": 371,
+      "median": 0.003,
+      "q25": -0.03,
+      "q75": 0.04,
+      "least": -0.229,
+      "largest": 0.233
+     },
+     "residual_yardsticks": {
+      "n": 371,
+      "median": 1.078,
+      "q25": 0.687,
+      "q75": 1.602,
+      "least": 0.112,
+      "largest": 4.971
+     },
+     "end_members_apart_yardsticks": {
+      "n": 371,
+      "median": 21.5,
+      "q25": 19.3,
+      "q75": 23.1,
+      "least": 11.2,
+      "largest": 32.5
+     },
+     "theta_e_k": {
+      "n": 371,
+      "median": 315.54,
+      "q25": 314.45,
+      "q75": 318.02,
+      "least": 312.11,
+      "largest": 323.92
+     },
+     "total_water_g_kg": {
+      "n": 371,
+      "median": 5.476,
+      "q25": 4.407,
+      "q75": 6.935,
+      "least": 1.166,
+      "largest": 9.889
+     },
+     "moist_static_energy_kj_kg": {
+      "n": 371,
+      "median": 330.77,
+      "q25": 329.76,
+      "q75": 332.98,
+      "least": 327.64,
+      "largest": 338.29
+     },
+     "theta_e_less_box_mean_at_its_level_k": {
+      "n": 371,
+      "median": 1.33,
+      "q25": 0.69,
+      "q75": 2.21,
+      "least": -0.98,
+      "largest": 6.9
+     },
+     "total_water_less_box_mean_at_its_level_g_kg": {
+      "n": 371,
+      "median": 0.51,
+      "q25": 0.344,
+      "q75": 0.879,
+      "least": -0.016,
+      "largest": 2.32
+     },
+     "moist_static_energy_less_box_mean_at_its_level_kj_kg": {
+      "n": 371,
+      "median": 1.101,
+      "q25": 0.588,
+      "q75": 1.96,
+      "least": -0.826,
+      "largest": 6.153
+     },
+     "end_member_m": {
+      "theta_e_k": {
+       "n": 371,
+       "median": 326.28,
+       "q25": 325.82,
+       "q75": 328.3,
+       "least": 323.84,
+       "largest": 331.78
+      },
+      "total_water_g_kg": {
+       "n": 371,
+       "median": 14.405,
+       "q25": 14.363,
+       "q75": 14.698,
+       "least": 13.773,
+       "largest": 15.996
+      }
+     },
+     "end_member_e": {
+      "theta_e_k": {
+       "n": 371,
+       "median": 314.33,
+       "q25": 313.35,
+       "q75": 316.3,
+       "least": 311.28,
+       "largest": 320.51
+      },
+      "total_water_g_kg": {
+       "n": 371,
+       "median": 5.729,
+       "q25": 4.759,
+       "q75": 6.652,
+       "least": 1.985,
+       "largest": 9.424
+      }
+     },
+     "condensate_g_kg": {
+      "n": 371,
+      "median": 0.0525,
+      "q25": 0.0298,
+      "q75": 0.0971,
+      "least": 0.0102,
+      "largest": 0.4427
+     },
+     "precipitating_water_g_kg": {
+      "n": 371,
+      "median": 0.5283,
+      "q25": 0.2093,
+      "q75": 1.0363,
+      "least": 0.0014,
+      "largest": 4.8502
+     },
+     "ascent_m_s": {
+      "n": 371,
+      "median": 0.791,
+      "q25": 0.608,
+      "q75": 1.078,
+      "least": 0.501,
+      "largest": 4.034
+     },
+     "updraught_base_km": {
+      "n": 371,
+      "median": 25.794,
+      "q25": 20.409,
+      "q75": 29.794,
+      "least": 16.129,
+      "largest": 47.794
+     },
+     "updraught_base_above_cloud_base_km": {
+      "n": 371,
+      "median": 0.0,
+      "q25": 0.0,
+      "q75": 1.794,
+      "least": 0.0,
+      "largest": 14.0
+     },
+     "single_level": {
+      "z_star_km": 23.863,
+      "distance_yardsticks": 1.46,
+      "match": true,
+      "levels_within_2_km": [
+       22.069,
+       23.863
+      ],
+      "profile_at_z_star": {
+       "theta_e_k": 314.09,
+       "total_water_g_kg": 5.453
+      },
+      "distance_of_lowest_level": 24.16,
+      "class_median": {
+       "theta_e_k": 315.54,
+       "total_water_g_kg": 5.476
+      }
+     }
+    },
+    "mark3": {
+     "reading": "aloft",
+     "columns": 371,
+     "root_km": {
+      "n": 371,
+      "median": 22.069,
+      "q25": 17.447,
+      "q75": 27.794,
+      "least": 4.104,
+      "largest": 39.794
+     },
+     "root_depth_under_base_km": {
+      "n": 371,
+      "median": 1.794,
+      "q25": 0.0,
+      "q75": 3.198,
+      "least": 0.0,
+      "largest": 19.063
+     },
+     "share_rooted_in_mixed_layer": 0.0,
+     "columns_rooted_in_mixed_layer": 0,
+     "with_any_ascent": {
+      "root_km": {
+       "n": 371,
+       "median": 22.069,
+       "q25": 17.447,
+       "q75": 27.794,
+       "least": 4.104,
+       "largest": 39.794
+      },
+      "share_rooted_in_mixed_layer": 0.0
+     },
+     "mixed_layer_top_km": {
+      "n": 371,
+      "median": 1.59,
+      "q25": 1.299,
+      "q75": 1.741,
+      "least": 1.211,
+      "largest": 2.321
+     },
+     "composite": {
+      "at_1_km": {
+       "columns": 371,
+       "mean_w_m_s": -0.0886,
+       "mean_vapour_anomaly_g_kg": -0.193,
+       "share_rising_and_moist": 0.1
+      },
+      "at_2p5_km": {
+       "columns": 371,
+       "mean_w_m_s": -0.2106,
+       "mean_vapour_anomaly_g_kg": 0.135,
+       "share_rising_and_moist": 0.113
+      },
+      "at_5_km": {
+       "columns": 371,
+       "mean_w_m_s": -0.4209,
+       "mean_vapour_anomaly_g_kg": 0.025,
+       "share_rising_and_moist": 0.146
+      },
+      "at_8_km": {
+       "columns": 371,
+       "mean_w_m_s": -0.5043,
+       "mean_vapour_anomaly_g_kg": -0.152,
+       "share_rising_and_moist": 0.17
+      },
+      "under_the_base": {
+       "mean_w_m_s": 0.3669,
+       "mean_vapour_anomaly_g_kg": 0.568,
+       "relative_humidity": {
+        "n": 371,
+        "median": 0.981,
+        "q25": 0.956,
+        "q75": 0.993,
+        "least": 0.817,
+        "largest": 1.0
+       }
+      }
+     },
+     "cloud_base_km": {
+      "n": 371,
+      "median": 23.863,
+      "q25": 20.409,
+      "q75": 29.794,
+      "least": 16.129,
+      "largest": 39.794
+     },
+     "cloud_top_km": {
+      "n": 371,
+      "median": 33.794,
+      "q25": 29.794,
+      "q75": 39.794,
+      "least": 16.129,
+      "largest": 93.795
+     },
+     "largest_ascent_in_cloud_m_s": {
+      "n": 371,
+      "median": 1.238,
+      "q25": 0.703,
+      "q75": 4.1,
+      "least": 0.501,
+      "largest": 25.211
+     }
+    },
+    "verdict": "aloft"
+   },
+   "layer_base": {
+    "fields": 19,
+    "mark1": {
+     "base": "the layer base",
+     "reading": "aloft",
+     "fields": 19,
+     "counts": {
+      "surface": 0,
+      "aloft": 18,
+      "undecided": 1
+     },
+     "base_km": {
+      "n": 19,
+      "median": 11.763,
+      "q25": 11.763,
+      "q75": 23.863,
+      "least": 10.035,
+      "largest": 39.794
+     },
+     "band_km": {
+      "n": 19,
+      "median": 1.5,
+      "q25": 1.5,
+      "q75": 1.862,
+      "least": 1.5,
+      "largest": 2.0
+     },
+     "saturation_level_of_lowest_level_km": {
+      "n": 19,
+      "median": 4.728,
+      "q25": 4.442,
+      "q75": 4.938,
+      "least": 4.131,
+      "largest": 5.539
+     },
+     "highest_saturation_level_of_mixed_layer_km": {
+      "n": 19,
+      "median": 7.05,
+      "q25": 6.835,
+      "q75": 7.267,
+      "least": 6.587,
+      "largest": 8.423
+     },
+     "gap_base_less_lowest_levels_saturation_km": {
+      "n": 19,
+      "median": 7.601,
+      "q25": 6.965,
+      "q75": 18.689,
+      "least": 5.492,
+      "largest": 35.664
+     },
+     "matching_layer_bottom_km": {
+      "n": 18,
+      "median": 6.456,
+      "q25": 3.545,
+      "q75": 20.279,
+      "least": 1.878,
+      "largest": 23.863
+     },
+     "matching_layer_top_km": {
+      "n": 18,
+      "median": 11.763,
+      "q25": 11.09,
+      "q75": 22.259,
+      "least": 7.894,
+      "largest": 25.794
+     }
+    }
+   }
+  },
+  "night_at_the_rule": {
+   "main": {
+    "fields": 27,
+    "columns": 125,
+    "meets_floor": true,
+    "verdict": "aloft",
+    "mark1": {
+     "reading": "aloft",
+     "fields_aloft": 27,
+     "base_km": 22.069,
+     "base_above_lowest_levels_saturation_km": 16.423,
+     "matching_layer_km": [
+      20.409,
+      22.069
+     ]
+    },
+    "mark2": {
+     "reading": "aloft",
+     "mixed_layer_share": [
+      -0.101,
+      -0.082,
+      -0.064
+     ],
+     "theta_e_k": 313.74,
+     "total_water_g_kg": 5.922,
+     "nearest_level_km": 22.069,
+     "its_distance_yardsticks": 0.21
+    },
+    "mark3": {
+     "reading": "aloft",
+     "root_km": [
+      20.409,
+      20.409,
+      22.069
+     ],
+     "root_depth_under_base_km": 0.0,
+     "columns_rooted_in_mixed_layer": 0
+    }
+   }
+  },
+  "low_class_columns": {
+   "columns": 238,
+   "share_from_theta_e_alone": {
+    "n": 238,
+    "median": 0.5,
+    "q25": 0.188,
+    "q75": 0.741
+   },
+   "columns_with_share_over_0p25": 96,
+   "columns_with_share_over_0p5": 21,
+   "columns_with_share_over_0p75": 0,
+   "levels_within_2_yardsticks_km": [
+    1.878,
+    2.056,
+    2.249,
+    2.457,
+    2.681,
+    2.924,
+    3.186,
+    3.468,
+    3.774,
+    4.104,
+    4.46,
+    4.845,
+    5.26,
+    5.709,
+    6.194,
+    6.718,
+    7.283,
+    7.894,
+    8.553,
+    9.265,
+    10.035,
+    10.865
+   ],
+   "their_distances": [
+    1.95,
+    1.94,
+    1.97,
+    1.95,
+    1.81,
+    1.55,
+    1.25,
+    0.97,
+    0.79,
+    0.75,
+    0.88,
+    1.1,
+    1.3,
+    1.43,
+    1.45,
+    1.38,
+    1.27,
+    1.07,
+    0.75,
+    0.36,
+    0.6,
+    1.59
+   ],
+   "mean_column_of_the_class_fields": "see beside_the_marks.box_mean_column",
+   "fields_by_afternoon": {
+    "2": [
+     41,
+     42,
+     43,
+     44
+    ],
+    "3": [
+     70,
+     71,
+     72
+    ],
+    "4": [
+     98,
+     99,
+     100,
+     101,
+     102
+    ]
+   },
+   "columns_by_field": {
+    "41": 48,
+    "42": 10,
+    "43": 5,
+    "44": 10,
+    "70": 10,
+    "71": 12,
+    "72": 21,
+    "98": 2,
+    "99": 27,
+    "100": 10,
+    "101": 46,
+    "102": 37
+   },
+   "rooted_in_mixed_layer": [
+    {
+     "field": 72,
+     "cloud_base_km": 13.78,
+     "root_km": 1.17,
+     "share_f": 0.261,
+     "total_water_g_kg": 10.42,
+     "theta_e_k": 321.66,
+     "w_at_1_km": 0.14,
+     "w_at_2p5_km": 0.393,
+     "w_at_5_km": 0.373,
+     "w_at_base": 0.51
+    },
+    {
+     "field": 99,
+     "cloud_base_km": 10.87,
+     "root_km": 0.25,
+     "share_f": 0.108,
+     "total_water_g_kg": 11.74,
+     "theta_e_k": 323.44,
+     "w_at_1_km": 0.202,
+     "w_at_2p5_km": 0.453,
+     "w_at_5_km": 0.545,
+     "w_at_base": 0.65
+    },
+    {
+     "field": 99,
+     "cloud_base_km": 10.87,
+     "root_km": 0.25,
+     "share_f": 0.101,
+     "total_water_g_kg": 11.72,
+     "theta_e_k": 323.39,
+     "w_at_1_km": 0.205,
+     "w_at_2p5_km": 0.426,
+     "w_at_5_km": 0.535,
+     "w_at_base": 0.58
+    },
+    {
+     "field": 99,
+     "cloud_base_km": 10.87,
+     "root_km": 0.85,
+     "share_f": 0.083,
+     "total_water_g_kg": 11.7,
+     "theta_e_k": 323.21,
+     "w_at_1_km": 0.284,
+     "w_at_2p5_km": 0.623,
+     "w_at_5_km": 0.76,
+     "w_at_base": 0.67
+    },
+    {
+     "field": 99,
+     "cloud_base_km": 11.76,
+     "root_km": 0.15,
+     "share_f": 0.15,
+     "total_water_g_kg": 11.59,
+     "theta_e_k": 323.15,
+     "w_at_1_km": 0.392,
+     "w_at_2p5_km": 0.901,
+     "w_at_5_km": 1.206,
+     "w_at_base": 0.79
+    },
+    {
+     "field": 99,
+     "cloud_base_km": 11.76,
+     "root_km": 0.15,
+     "share_f": 0.161,
+     "total_water_g_kg": 11.62,
+     "theta_e_k": 323.23,
+     "w_at_1_km": 0.422,
+     "w_at_2p5_km": 0.918,
+     "w_at_5_km": 1.295,
+     "w_at_base": 0.91
+    },
+    {
+     "field": 99,
+     "cloud_base_km": 11.76,
+     "root_km": 0.15,
+     "share_f": 0.131,
+     "total_water_g_kg": 11.53,
+     "theta_e_k": 323.01,
+     "w_at_1_km": 0.394,
+     "w_at_2p5_km": 0.852,
+     "w_at_5_km": 1.306,
+     "w_at_base": 0.73
+    }
+   ]
+  },
+  "main_class_columns": {
+   "columns": 371,
+   "share_from_theta_e_alone": {
+    "n": 371,
+    "median": 0.106,
+    "q25": 0.057,
+    "q75": 0.207
+   },
+   "columns_with_share_over_0p25": 9,
+   "columns_with_share_over_0p5": 0,
+   "columns_with_share_over_0p75": 0,
+   "levels_within_2_yardsticks_km": [
+    22.069,
+    23.863
+   ],
+   "their_distances": [
+    1.59,
+    1.46
+   ],
+   "mean_column_of_the_class_fields": "left out",
+   "fields_by_afternoon": {
+    "2": [
+     41,
+     42,
+     43,
+     44
+    ],
+    "3": [
+     69,
+     70,
+     71,
+     72,
+     73
+    ],
+    "4": [
+     99,
+     100,
+     101,
+     102
+    ]
+   },
+   "columns_by_field": {
+    "41": 23,
+    "42": 27,
+    "43": 22,
+    "44": 10,
+    "69": 19,
+    "70": 33,
+    "71": 44,
+    "72": 91,
+    "73": 2,
+    "99": 25,
+    "100": 9,
+    "101": 21,
+    "102": 45
+   },
+   "rooted_in_mixed_layer": []
+  }
+ },
+ "limits": [
+  "One realization of one box; CM1 seeds the start's perturbations by grid point.",
+  "The fields are instants one Earth day apart: the verdict rests on 12 fields for the low class and 13 for the main class, spread over three afternoons. Each cloud is caught at one stage, and a root cut off behind a risen parcel reads as shallow in mark 3.",
+  "The three-hourly diagnostics hold box means and extremes: the weakest link bounds the ascent of a column from above and links no levels within one column.",
+  "A 6 km grid: updraughts narrower than a column are unresolved, and the 2 km box of section 13 covers the first daytime alone.",
+  "Mark 1 lifts box-mean air; the columns' own air enters through marks 2 and 3.",
+  "Marks 1 and 2 leave the low class's origin open between 1.9 and 10.9 km, since that layer is nearly uniform in theta-e and total water; mark 3, with its bias toward shallow roots, and the inhibition narrow it to the upper part.",
+  "The mixed-layer share is a projection on two end members: 96 of the 238 low-class bases exceed 0.25 and theta-e alone gives 0.50, so a minor share of mixed-layer air in that cloud stays open; none of the bases reaches 0.75.",
+  "Total water is conserved where no precipitation enters or leaves: the updraught bases hold 0.05 g/kg of precipitating water in the low class and 0.53 g/kg in the main class, where theta-e bears the reading. Theta-e is Bolton's liquid form.",
+  "CAPE and inhibition belong to a pseudo-adiabatic liquid parcel in the box-mean column, with no condensate load and no ice.",
+  "The budget's terms are instants 3 hours apart; patch 17's term comes from the input file's bins, since CM1's budget output leaves it out.",
+  "The scripts were hashed after the readings; extra.py and its readings beside the marks were written after the marks were read.",
+  "Each reading is an observation of this run under the forcing imposed on it, and makes no statement about the Moon's real climate."
+ ],
+ "proposed_next": [
+  "Read the coupling study's other sea boxes by the same rules, to see whether their cloud base follows the moistening each receives aloft: minutes of reading on the compute machine, no model run.",
+  "Repeat the 6 km box to the second sunset (45 model days, about 0.6 hours alone on 4 threads) with a passive tracer released in the mixed layer and fields every 3 hours through the afternoon, which would measure the mixed-layer share of the cloud directly and follow each cloud through its stages.",
+  "Repeat the 6 km box with patch 17's vapour tendency removed above 3 km (118 model days, about 1.5 hours alone on 4 threads), which would test whether the imposed moistening builds the layer the convection starts from.",
+  "Each run waits on the author's word."
+ ],
+ "raw_output": {
+  "where": "the compute machine's store, store/runs/cm1-67cc0c6294e8822e",
+  "gb": 2.6,
+  "only_copy": "the fields in three dimensions and the domain diagnostics; the reductions and readings are also on the laptop's research drive"
+ },
+ "full_record": {
+  "where": "research drive, agents/cloud_origin: rules.md, scripts/, reduced/ (origin.npz, diag_side.npz), readings/ (marks.json, diag_side.json, extra.json), logs/, state.txt; the same on the compute machine",
+  "sha256": {
+   "readings/diag_side.json": "face8857071bc7e9165dde4a410de7bd1dfc4ea4382d8c99e0918bb1da957287",
+   "readings/extra.json": "4a54d8566381abc5514121d92ca5daa0440522cc89f37ef66c4ff28a62982f77",
+   "readings/marks.json": "a014bcbd60c771975f691aaf31d2faa824983fa12eaabf64daad6905f38a24f8",
+   "reduced/diag_side.npz": "e0417a6e8073c18fff75c197c96152ff526d74c7b7165b9b0fd65fe97f2f087f",
+   "reduced/origin.npz": "4142aadfd1d949d12ddecd71dc5ef92b9dc54ee6252348a0b572e97a4fc7d263",
+   "scripts/diag_side.py": "7bbc4d95ecc1c2b1aaa29135467e91d383bdfdb2f98b6b6592919867b76a1e4d",
+   "scripts/extra.py": "25561767abdc022bf2dc80f5a29af92a297cfdab2997babc6e79385382c907a1",
+   "scripts/make_record.py": "7cfe5e48c90d905e3aebf4a308ba7c6cd9d6e1bc82f5d8f4d10d4954e3fd21c8",
+   "scripts/origin.py": "5defaf2144c1ad5b3f1dc621cbc81efe60db7a87e29c9d7dddbf5ce786f045ab",
+   "scripts/read_marks.py": "306e08f43bac8e62b0e5c264abaeb5064e4c667395560617ebf42cd282de6756"
+  },
+  "scripts_hashed": "after the readings; each script's hash is that of the file as the record was assembled"
+ }
+}
