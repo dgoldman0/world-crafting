@@ -114,6 +114,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B46 | PlaSim | The stratiform cloud's critical humidity laid on σ: `rainini` sets max(0.85, σ, 1 − σ), which near the ground reads 0.92–0.99 across 50 to 650 m of Earth's air and across 0.3 to 4.3 km of the Open Moon's | 12-02, `lab` 673aabc | None adopted; `RCRIT` is a namelist array, whose lowest entry the writer states (`surface_cloud_rcrit`) | With the rule laid by height the lunar run with an undiluted parcel held 0.036 of cover below 4.3 km against 0.020, absorbed 1.40 W/m² less sunlight and was 0.38 K colder over years 6–10; the cloud's answer to the parcel's mixing kept its sign and size | Open; PlaSim's values stay in the lunar runs | L |
 | B47 | PlaSim, the Earth control | One layer for the low cloud on the released ten levels: one full level, σ 0.924, between those at σ 0.823 and 0.983 | 12-02, `lab` 673aabc | None adopted; the writer generates level sets (`levels`) | With the Betts–Miller parcel's mixing at 2.1 per e-folding the corrected control cooled by 6.0 K on ten levels and by 1.9 K on the Moon's fifteen, over years 6–10 of runs that still warmed by 0.4 K a year | Open; the fifteen-level runs' continuation is held | L |
 | B48 | PlaSim, the simplified Betts–Miller scheme with the cloud rule | The cloud of a convecting column follows the gap between two Earth values: `mksbm` relaxes the column toward `RH_BM` of saturation, and `mkclouds` forms stratiform cover above `rcrit`, 0.85 or more | 12-03, `lab` ca6c3ed | None adopted; `RH_BM` is being fitted on Earth at 0.74 and 0.78, with and without the mixing | On ten levels the corrected control settles at 297.58 K at `RH_BM` 0.7 and at 282.32 K at 0.83, against Kuo's 291.88 K and an observed 288.0 K; 0.13 of reference humidity moves the surface by 15.3 K | Open; the fit is under way | L |
+| B49 | PlaSim, sea ice | The ice's thickness built from its cover with constants keyed to Earth's hemispheres and calendar months: `make_ice_thickness` gives the north 0.25 to 3.0 m times a monthly factor of 0.876 to 1.175 and the south 0.25 to 0.5 m | 12-03, `lab` 2d83d1c | None; the registry holds no entry, and the writer has no setting for a prescribed sea | The nine fixed-sea Earth runs of 3 December took their ice's thickness from it; its part in their readings is unread | Open | L |
 | C1 | GCM runner | Solar spectrum beyond 2.73 µm held at its last value | 09-25, d73482c | Blackbody tail; band-split guard | 86% of sunlight in the near IR; >320 K | Fixed | R, V |
 | C2 | CM1–GCM check | GCM's missing sunlight booked as reflection | 09-29, be50d8b retracts 36e29c4 | Each model's own arriving sunlight | A false "reflects too much" finding | Fixed | R |
 | C3 | Twilight ledger | Sky model's channels overstate absorbed energy by 58%; ledger's first channels put near-IR sunlight too high | 10-14, 2ac4359 and 55e5020 | 10,697 channels keeping heights | First two 20-year GCM tests used the old terms | Fixed | R |
@@ -142,6 +143,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | C26 | CM1 build (`DGW_PATCHES`) | The damped gravity wave's record loses the interval that ends each run segment and closes the others a step late; the first step of each restarted segment takes the wave's base at its floor; the wave stands silent without the inflow; and its base averages one process's columns | 11-17, the lab's port of the wave; the lost interval in Terluna's record (3d42c797) | `lsw_coupling` (0) and its entries: the lab's series, patch 10, writes every interval at the step that ends it and the run's last, reads the base from the depths a restart keeps, over every rank, and stops on settings it cannot take | 1 interval in 8 of Terluna's wave boxes' record, which its budget estimated from the neighbours (at most 0.05 mm/day of the boxes' own import); one step in each segment with the base at 316 m in place of 1.3–4.5 km at sea | Fixed in the lab's series; open in Terluna | L, R |
 | C27 | Array core (`array_flexible`, `_elastic_modes`) | The retained modes are cut by count, so a count that ends inside a degenerate pair of squared frequencies keeps one vector of the pair, the one the eigensolver returns | 11-29, the lab's port of the array's core | None; proposed: whole clusters, or a refusal | Benchmark, 12-division mesh, 20 and 40 modes: probes 12.4 and 17.4 µm apart across two library builds, the 40-mode error 3.461 against 3.444 mm, no verdict changed | Open in the lab and in Terluna | L |
 | C28 | Annulus films (`annulus_film`, `weighted`, `power`) | Half-open bands drop the grid's last sample, so the 0.1–2,500 nm shares end at 2,499.5 nm | 11-29, the lab's port of the array's core | None | The annulus film's absorptance 5.5 × 10⁻⁷ above glow's integral of the same film to 2,500 nm (by estimate 5.9 × 10⁻⁷), 2 × 10⁻⁵ of itself | Open in the lab and in Terluna | L |
+| C29 | GCM cloud readings (the lab's) | The cloud's shortwave effect is formed as an interval mean less a record of one instant a day: PlaSim writes its clear-sky fluxes (codes 101 to 107) at the output step and its all-sky fluxes as means over the output interval | 12-03, `lab` 42565d6 | None; proposed: accumulate the clear-sky fluxes over the output interval, or read hourly records | Nine fixed-sea Earth runs: the records' clear sky reflects 47.6 W/m² where an estimate of the day's mean holds 51.9, so the shortwave effect reads 4.2 to 4.3 W/m² too strong; sections 11, 16 and 17 of the gap series share the definition | Open | L |
 
 ## (a) Upstream defects exposed by the adaptation
 
@@ -1751,6 +1753,26 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   Open Moon's design run waits on the fit and on its check with the mixing on; the ten levels' single low layer
   (B47) answers the mixing too strongly, and a pass there needs confirming on a level set with more low layers.
 
+### B49. PlaSim: the ice's thickness built from its cover with Earth's hemispheres and months (L; open)
+
+- **Earth form.** Where a run's folder holds no thickness file, `make_ice_thickness` (`icemod.f90`, lines 1891 to
+  1942 of the pinned source) builds the monthly thickness from the monthly cover, after the CCM3 report its comment
+  cites. In the rows north of the equator a cover between 0.1 and 0.9 maps linearly onto 0.25 to 3.0 m, which a
+  factor for each calendar month then scales, from 0.876 in November to 1.175 in June. In the southern rows the
+  thickness is 0.5 m from a cover of 0.25 and, below that cover, 0.25 m plus the cover's own fraction, a sum of
+  metres and a fraction. The routine tells the hemispheres apart by the row's index and the months by the cover
+  file's fourteen fields.
+- **Found** on 2026-12-03 while the runs under a prescribed sea were sized (`lab` 2d83d1c;
+  `lab/design/gap_series.md`, section 18; `lab/validation/fixed_sea_sizing.json`), and read again in the pinned
+  source for this entry.
+- **Fix.** None. The registry of Earth assumptions holds no entry, and the lab's writer has no setting for a
+  prescribed sea (`NOCEAN = 0`, `NICE = 0`); the entry belongs with that setting, once the writer gains it.
+- **Effect.** Under `NICE = 0` the model sets the ice's thickness to these fields at each step (section 18), so
+  the nine fixed-sea Earth runs of section 19 took their ice's thickness from the routine; what that thickness put
+  into their readings is unread. A world whose hemispheres, months or ice differ from Earth's would receive
+  Earth's thickness for its cover.
+- **Status.** Open.
+
 ## (c) Defects in Terluna's own work
 
 ### C1. GCM runner: the solar spectrum's tail (R; evidence V)
@@ -2151,6 +2173,26 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   absorbs nothing there raises the absorptance by 5.9 × 10⁻⁷ (an estimate from the TSIS-1 spectrum). The film
   coefficients read by `protection/spectra/film_optics.py` carry it.
 - **Fix and status.** Proposed: close the last band at its upper end. Unfixed in the port, and open in Terluna.
+
+### C29. GCM cloud readings: the cloud's shortwave effect from clear-sky records of one instant a day (L; open)
+
+- **Defect.** PlaSim sets its clear-sky fluxes (codes 101 to 107, `dclforc`) in `radmod.f90`, lines 1030 to 1065 of
+  the pinned source, and `outmod.f90` writes them with no accumulation, as the values at the output step, whereas
+  the all-sky fluxes (codes 176 to 179 and 203 to 205) are means over the output interval. The lab's cloud readings
+  since section 11 of the gap series form the cloud's shortwave effect as code 178 less code 103. With one record a
+  day on Earth the clear-sky record holds one instant, whose lit half is centred near 180° E, over the Pacific,
+  where land holds 0.144 of the sunlight against 0.277 of the day's mean; that half moves west by 1.24° of
+  longitude a year.
+- **Found** on 2026-12-03 in the reading of the nine fixed-sea Earth runs (`lab` 42565d6;
+  `lab/design/gap_series.md`, section 19; `lab/validation/earth_fixed_sea.json`, `clear_sky_years_6_to_15`); the
+  two source passages were read again for this entry.
+- **Effect.** In those runs the records' clear sky reflects 47.6 W/m² where an estimate of the day's mean holds
+  51.9 W/m², so the shortwave effect reads 4.2 to 4.3 W/m² too strong, more than the gate's band of 3.0 W/m², and
+  trends by +0.07 to +0.15 W/m² a year as the lit half moves. Sections 11, 16 and 17 share the definition: their
+  differences between runs of the same years hold, and their distances from CERES's −45.8 W/m² carry the bias. The
+  estimate takes each kind of surface as alike along a latitude row, and the lunar readings' case is unread.
+- **Fix and status.** Proposed: accumulate the clear-sky fluxes over the output interval, by a patch of a few
+  lines, or read a year written every hour. Unfixed; open.
 
 ## (d) Record inconsistencies found in this pass, not yet corrected in Terluna (V)
 
