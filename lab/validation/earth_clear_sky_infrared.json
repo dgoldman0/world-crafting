@@ -1,0 +1,89 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the clear sky's outgoing infrared of the fixed-sea Earth runs (ten levels, T21) read by latitude and set against the in-house correlated-k reference model on the model's own columns, so that the shortfall against CERES divides into the longwave scheme's share and the state's share; one Kuo run in full and one Betts-Miller run as a check; existing output alone, with no GCM run",
+ "made": "2026-12-03",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [lit] published work, with the state of the reading beside it; [int] interpretation; [prop] proposal",
+ "evidence": "rules alone: the definitions, the sample and the verdict's thresholds, fixed before the output was read. The readings follow in a later commit",
+ "rules": {
+  "fixed": "written and committed before any output of the two runs was opened for this record. Read beforehand: the build's source (radmod.f90, outmod.f90, plasim.f90 of build 3f9c2fe89d01ee5c), the layout of the raw output, the earlier record lab/validation/earth_fixed_sea.json with its global means, the reference tool's methods and validation records, and the time of one synthetic column in the reference model",
+  "runs": {
+   "main": "earth_fixed_kuo: Kuo's scheme, sea surface temperature and sea ice at the control's files, years 6 to 15",
+   "check": "earth_fixed_bm_210_n4_rh083: the simplified Betts-Miller scheme with mixing 2.1 per e-folding on four steps at RH_BM 0.83, years 6 to 15, on a smaller sample",
+   "where": "agents/fixed_sea_runs/runs/<name> on the compute machine, one MOST file a year of 365 daily records",
+   "settings_read": "radmod_namelist: CO2 400 ppm, NO3 1, TH2OC 0.024, NPBROADEN 1, NLWCORR 0, NTWILW 0; MPSTEP 30 minutes, NSTPW 48"
+  },
+  "what_the_output_holds": {
+   "tag": "[code]",
+   "clear_sky": "codes 101 to 107 are the values at the record's step (dclforc, radmod.f90 lines 1103 to 1150, written by outmod.f90 line 1174 on): code 104 the net infrared at the top, code 102 the net infrared at the surface, code 107 the surface's upward infrared, which lwr sets to the emissivity times sigma T^4 of the surface (lines 2491 and 2659), so that code 107 returns the surface temperature of the record's step",
+   "means": "codes 179 (outgoing infrared), 230 (vapour column) and 139 (surface temperature), the temperature (130) and the surface pressure (152) are means over the 48 steps that end at the record's step (low-I/O mode, outmod.f90 lines 339 to 400 and 463 to 518)",
+   "humidity": "code 133 holds in record k+1 the humidity the physics met at the first step after record k's (defect A10; plasim.f90 line 3268: recomputed where the step count divides by 48, one step after each write in these runs)",
+   "consequence": "the temperature of the air at a record's step is absent from the output: the reading takes the mean of records k and k+1, the 48 hours centred on the step, and measures the mismatch"
+  },
+  "state_at_a_records_step": {
+   "surface_temperature": "from code 107 of record k with lwr's emissivity, 1 on land and 0.98 on sea and sea ice (the mask of N032_surf_0172.sra)",
+   "humidity": "code 133 of record k+1, floored at zero; one step, 30 minutes, after the clear-sky flux",
+   "air_temperature_and_surface_pressure": "the mean of records k and k+1",
+   "ozone": "mko3's synthetic profile (radmod.f90 lines 1584 to 1604) from the column's own temperatures, its latitude and the record's share of the year",
+   "carbon_dioxide": "400 ppm"
+  },
+  "sample": {
+   "main": "every column of every tenth record: in year y the records y-5, y+5, ..., 36 a year, so that the ten years hold each of the year's first 360 days once; 360 records of 2,048 columns, 737,280 columns, area-weighted by the Gaussian weights. Sized from one synthetic column of 32 layers, 0.01 s on one thread: the reference's pass is to stay within 20 minutes on 16 threads, and takes every twentieth record otherwise",
+   "variants": "the checks below run on every sixth sampled record, 60 records, 122,880 columns",
+   "check_run": "every thirtieth record of years 6 to 15 with the same yearly offsets, 120 records, 245,760 columns",
+   "beside_it": "the lunar comparison behind B18 read about 2,100 cloud-free 3-day means"
+  },
+  "plasim_offline": {
+   "what": "a copy of lwr (radmod.f90 lines 2338 to 2681) with mko3, vectorised over columns, clear sky, with the run's settings; written for this reading from the build's source, after the lab's python/climate/gcm/plasim_longwave.py, which lacks ozone",
+   "test": "on the sample's states the copy's outgoing infrared is set against code 104 and its net surface infrared against code 102, column by column: mean and root mean square, by band and by longitude over land. The difference measures the copy and the state's mismatch together",
+   "use": "the copy gives PlaSim's scheme on the same state the reference receives, its heating by layer, and the day's sampling"
+  },
+  "reference": {
+   "model": "atmosphere/radiative_convective/ck.py, the correlated-k scheme (16 bands of 16 points; water lines with MT_CKD 4.3, CO2, O3, collision-induced absorption of N2 and O2), with the table of key 4d7f190b96de7e0a",
+   "column": "each model layer in two sublayers that meet at the full level; the temperature at full levels the model's, at half levels a straight line in the logarithm of pressure between the adjoining full levels, at the ground the same line continued; each layer's sublayers hold the layer's specific humidity and its ozone by mass, so that each layer's absorbers equal the model's; dry air of N2, O2, Ar and 400 ppm of CO2; gravity 9.80665 m/s2 at every height; four Gauss angles",
+   "above_the_top": "the model's top layer reaches from sigma 0.076 to zero pressure with one temperature. The reference holds that temperature from the top full level up to 1 Pa in six sublayers spaced evenly in the logarithm of pressure, with the layer's humidity and ozone mixed evenly by mass; the 1 Pa above is left out",
+   "surface": "the model's surface temperature and emissivity, the reflected downward flux returned at each angle",
+   "missing_gases": "the reference and PlaSim both hold water, CO2 and ozone and lack methane, nitrous oxide and the halocarbons that the observed air holds; the tool's line-by-line record gives their size on its Earth column at 290 K (results/reduced_gases.json)",
+   "tested_range": "stated in the record from validation.json, results/ck_validation.json and notes/reference_radiation.md"
+  },
+  "definitions": {
+   "observed": "CERES EBAF Ed4.0, July 2005 to June 2015: 268.1 W/m2 of clear-sky outgoing infrared in the global mean (Loeb et al. 2018, Table 5), a value for cloud-free scenes; in every column a model reads 1.25 W/m2 less (the same paper, after Kato et al. 2013), so the every-column value is 266.85 W/m2",
+   "shortfall": "P_all - 266.85, P_all the global mean of code 104 over every record of years 6 to 15 with its sign reversed",
+   "scheme_share": "P_S - R_S: PlaSim's clear-sky outgoing infrared (code 104) less the reference's on the same columns at the same steps, area-weighted over the sample. It divides into P_S - C_S, the records less the copy on the estimated state (the mismatch), and C_S - R_S, the scheme on the state the reference receives",
+   "state_share": "R_S - 266.85: the reference on the model's columns against the every-column observed value. Inside it the record sizes: the day's sampling (below); the vapour's excess; the top; the gases the reference lacks, which enter with a positive sign; the remainder belongs to the model's temperature and to the vapour's distribution",
+   "closure": "P_all - 268.1 = -1.25 + (P_all - P_S) + (P_S - R_S) + (R_S - 266.85)",
+   "the_days_sampling": "the surface's part: the copy and the reference with the record step's surface temperature less the same with the mean of codes 139 of records k and k+1, by column and in the global mean; the air's part: the mismatch P - C over land by longitude, since the record's clock time sets the local hour by longitude"
+  },
+  "verdict": {
+   "band": 2.5,
+   "band_from": "the outgoing infrared's band in lab/validation/earth_fixed_sea_rules.json",
+   "scheme": "the shortfall is the scheme's where the scheme's share has the shortfall's sign and exceeds 2.5 W/m2 while the state's share lies within 2.5 W/m2",
+   "state": "the shortfall is the state's where the state's share has the shortfall's sign and exceeds 2.5 W/m2 while the scheme's share lies within 2.5 W/m2",
+   "both": "it belongs to both where each share has the shortfall's sign and exceeds 2.5 W/m2",
+   "offset": "a share beyond 2.5 W/m2 with the opposite sign is stated as an offset of the other",
+   "provisional": "the split is provisional where the mismatch P_S - C_S exceeds 1.0 W/m2 in the global mean, or 2.5 W/m2 in a band"
+  },
+  "by_latitude": {
+   "bands": "90S-60S, 60S-30S, 30S-0, 0-30N, 30N-60N, 60N-90N by the Gaussian rows' centres, with land and sea apart for the globe",
+   "zonal_means": "years 6 to 15, each of the 32 rows and each band: codes 104 (records) and 179, the vapour column (230) and the surface temperature (139)",
+   "observation": "a zonal mean of CERES's clear-sky infrared enters only from a table or text that can be cited exactly. Loeb et al. (2018) gives none; without one the state's share is formed for the globe, and each band shows the scheme's share with the reference's own value"
+  },
+  "checks": {
+   "vapour": "the reference and the copy with each layer's humidity scaled by 24.9 over the run's mean vapour column of years 6 to 15",
+   "top": "the reference with a standard stratosphere above the model's top half level: the U.S. Standard Atmosphere 1976's temperature rise above that pressure added to the model's temperature there, and the top layer's ozone laid out by mko3's own profile in height, in sublayers up to 1 Pa",
+   "layers": "the reference with eight sublayers a layer in place of two",
+   "line_by_line": "the tool's line-by-line model (water, CO2, continuum, collision-induced absorption; its whole-spectrum form lacks ozone) against the correlated-k scheme without ozone on six of the run's columns: tropical sea, subtropical land, mid-latitude sea, mid-latitude land, polar winter land and the Antarctic plateau",
+   "second_run": "the global numbers on the Betts-Miller run: the shares hold where each stays within 2.5 W/m2 of the Kuo run's"
+  },
+  "b18": {
+   "on_the_moon": "against the same reference PlaSim's lowest two layers cooled 9.7 and 11.9 W/m2 too much, its upper layers up to 12 W/m2 too little, and its outgoing infrared stood 3.7 W/m2 high, with TH2OC 0.004 fitted there (notes/defect_log.md, B18)",
+   "on_earth": "from the output: the clear sky's outgoing infrared (104) and net surface infrared (102) against the reference's, which give the whole column's cooling; by layer: the copy's flux divergence in each model layer less the reference's, in W/m2, negative where PlaSim cools more",
+   "signature": "B18's sign holds on Earth where the lowest two layers read negative and the layers above sigma 0.4 read positive in the global mean"
+  },
+  "limits_known_beforehand": [
+   "one realization of each run at T21 on ten levels; the sea's surface is the files'",
+   "the air temperature at a record's step is a 48-hour mean, so the scheme's share by code 104 carries the mismatch term",
+   "the reference stands on HITRAN lines and MT_CKD 4.3 and was compared with one other code; it is a calculation",
+   "the observed value is a global mean of cloud-free scenes for 2005 to 2015 beside a model at 400 ppm of CO2"
+  ]
+ }
+}
