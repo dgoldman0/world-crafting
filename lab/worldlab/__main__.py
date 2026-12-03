@@ -1,4 +1,5 @@
-"""The lab's commands for CM1's site boxes, the thin path of plan stages 3, 4, 6 and 7:
+"""The lab's commands for CM1's cases, the site boxes of the thin path of plan stages 3, 4, 6 and 7 and the idealized
+ridge cases beside them (lab/design/terrain.md):
 
     PYTHONPATH=lab:python <env>/bin/python -m worldlab build <study> <case>       # the case's CM1 build, in the store
     PYTHONPATH=lab:python <env>/bin/python -m worldlab case <study> <case>        # its case's folder, from its forcing
@@ -77,15 +78,27 @@ def plan(args) -> int:
             continue
         s = v['settings']
         g = s['columns']
+        ideal = s['kind'] in cm1.IDEAL_KINDS
+        times = v['run'] if ideal else s['unscaled']      # an idealized case states its own intervals
         est = jobs.estimate_for(g['nx'], g['ny'], len(v['zw']) - 1, v['scaled']['time_step_s'], v['length_s'],
-                                float(s['unscaled']['output_s']), v['restart_s'],
-                                diagnostics_s=float(s['unscaled']['diagnostics_s']),
+                                float(times['output_s']), v['restart_s'],
+                                diagnostics_s=float(times['diagnostics_s']),
                                 keep_restarts=int(s.get('keep_restarts') or 0))
+        if ideal:                                         # a dry slab, at its own measured rate
+            from . import cm1_ridge
+            own = cm1_ridge.estimate(v)
+            est['four_thread_hours'] = own['hours']
         total_h += est['four_thread_hours']
         total_disk += est['disk_bytes']
-        line.append(f"{s['coupling']['vertical_wind']}, {v['solar_days']:g} solar days, "
-                    f"{g['nx']} x {g['ny']} x {len(v['zw']) - 1}; about {est['four_thread_hours']:.1f} four-thread "
-                    f"hours and {_gb(est['disk_bytes'])}")
+        if ideal:
+            n = v['numbers']
+            line.append(f"{s['kind']} at {v['gravity_m_s2']:.4g} m/s2, N h / U = {n['n_h_over_u']:.3g}, "
+                        f"{v['length_s']:g} s in {own['steps']} steps, {g['nx']} x {g['ny']} x {len(v['zw']) - 1}; "
+                        f"about {own['hours']:.2f} hours ({own['basis']}) and about {_gb(est['disk_bytes'])}")
+        else:
+            line.append(f"{s['coupling']['vertical_wind']}, {v['solar_days']:g} solar days, "
+                        f"{g['nx']} x {g['ny']} x {len(v['zw']) - 1}; about {est['four_thread_hours']:.1f} "
+                        f"four-thread hours and {_gb(est['disk_bytes'])}")
         try:
             a = cm1.assess(library, args.study, name, store=store, overrides=_overrides(args.override))
         except (SpecError, DataError, ValueError) as error:
@@ -94,7 +107,7 @@ def plan(args) -> int:
             continue
         k = a['keyed']['key']
         from climate.crm import gcm_site as gs
-        if s['coupling']['vertical_wind'] not in gs.COUPLINGS:
+        if not ideal and s['coupling']['vertical_wind'] not in gs.COUPLINGS:
             line.append(f"waits: gcm_site takes the couplings {gs.COUPLINGS}; '{s['coupling']['vertical_wind']}' joins "
                         'with its patch')
         written = (store / 'cases' / f'cm1-{k[:16]}' / 'case.json').is_file()
@@ -109,7 +122,7 @@ def plan(args) -> int:
                     + (f"; overridden {[o['id'] for o in c['overridden']]}" if c['overridden'] else '')
                     + (f"; unevaluated {[u['id'] for u in c['unevaluated']]}" if c['unevaluated'] else ''))
         print('\n  '.join(line))
-    print(f'{args.study}: about {total_h:.1f} four-thread hours and {_gb(total_disk)} for every box run whole')
+    print(f'{args.study}: about {total_h:.1f} hours of runs and {_gb(total_disk)} for every case run whole')
     return 0
 
 

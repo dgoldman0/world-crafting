@@ -409,6 +409,9 @@ radiation or a deep-atmosphere core, also has its own patches and identity tests
   - another case's inputs with a new build;
   - a finer box;
   - CM1's own samples.
+
+  The lab adds a kind of its own, an idealized case with its own base state: dry air of constant stability and wind
+  over a two-dimensional ridge, at any gravity (`lab/worldlab/cm1_ridge.py`; [terrain.md](terrain.md)).
 - **Variants.** Twilight, terrain, sea and the electrified build are variants in CM1's defaults, each adding
   its patch series and the settings it needs (`lab/configs/cm1/defaults.toml`). A case names its variants,
   and those names form its declared delta.
@@ -471,6 +474,11 @@ radiation or a deep-atmosphere core, also has its own patches and identity tests
   registry is evaluated on the case's context before it is written. The case lands
   whole and read-only at `cases/cm1-<key>/`, with `case.json` holding its header and its record, every value with its
   source, and `index/<study>/<case>` names it. Rings and boxes over land or terrain wait for stage 3's widening.
+  A case of kind `ridge` goes to the idealized writer beside it (3 December 2026): from the case's own table of the
+  ridge, the base state, the grid and the run it writes the ground's heights, the sounding and CM1's mountain-wave
+  namelist, with no forcing run, scales them to the case's gravity where that differs from its world's, and keys the
+  case by its producer, its build, its settings and its read set; the header, the record's run, grid and build and
+  the folder take the forced box's forms, and the job wrapper runs a case that holds no nudging windows.
 - **Refused schemes.** At a gravity more than 0.5% from 9.81 m/s², the registry refuses the schemes that
   hard-code Earth's gravity (`notes/cm1.md`): MYNN, the GFS EDMF and GFDL layers, P3, WSM6, Jensen–Ishmael,
   LFO and Goddard radiation. The tolerance is proposed; it passes the Earth control's 9.80665 m/s².

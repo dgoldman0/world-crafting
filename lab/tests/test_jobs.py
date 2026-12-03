@@ -7,6 +7,7 @@ restarts, a STOP file and the wall-clock budget; a CM1 that stops abnormally; th
 reader of a box's run (worldlab.cm1_read)."""
 import json
 import os
+import struct
 import subprocess
 import sys
 import time
@@ -62,10 +63,15 @@ def context(**physics) -> dict:
 
 
 def make_case(folder: Path, *, lsw: int = 0, ctx: dict | None = None, overrides: dict | None = None,
-              build_key: str = 'b' * 64, **run) -> Path:
-    """A case's folder as cm1.write_case leaves it, for a small run of three segments."""
+              build_key: str = 'b' * 64, windows: bool = True, **run) -> Path:
+    """A case's folder as cm1.write_case leaves it, for a small run of three segments; without `windows`, as the
+    idealized writer leaves a case that nudges toward nothing, its ground's heights a binary file."""
     texts = {'namelist.template': TEMPLATE.format(lsw=lsw), 'input_sounding': 'sounding\n'}
-    texts.update({f'{cm1.WINDOWS}/lsnudge_{i + 1:04d}.dat': _window(i) for i in range(BINS)})
+    if windows:
+        texts.update({f'{cm1.WINDOWS}/lsnudge_{i + 1:04d}.dat': _window(i) for i in range(BINS)})
+    else:
+        texts['perts.dat'] = struct.pack('<4f', 0.0, 1.0, 1.0, 0.0)
+        run = dict(dict(windows=None), **run)
     ctx = ctx or context()
     header = dict(schema=cm1.SCHEMA, key=stages.key(dict(case=str(folder), lsw=lsw, ctx=ctx['settings']['physics'])),
                   registry_context=ctx, overrides=dict(overrides or {}))
@@ -165,6 +171,22 @@ def test_each_segments_windows_start_from_the_window_that_holds_its_start(tmp_pa
     lines = [p.read_text().splitlines() for p in sorted(run.glob('lsnudge_*.dat'))]
     assert [float(x[1].split()[0]) for x in lines] == [7000.0, 8000.0, 9000.0, 10000.0]
     assert float(lines[-1][1].split()[1]) == 1e30 and lines[0][4] == _window(3).splitlines()[4]
+
+
+def test_a_case_without_windows_runs_its_segments_and_keeps_its_binary_file(tmp_path, build):
+    """An idealized case holds no nudging windows and a binary file of its ground's heights: the wrapper writes no
+    window, records none, copies the file's bytes and resumes from the restarts as for a forced box."""
+    store = tmp_path / 'store'
+    case = make_case(store / 'cases' / 'cm1-probe', windows=False)
+    assert stages.read_json(case / 'case.json')['record']['run']['windows'] is None
+    record = _run(case, store, build, segments=1)
+    run = jobs.folder(store, record['key'])
+    assert record['state'] == 'paused' and record['segments'][0]['windows'] is None
+    assert not list(run.glob('lsnudge_*.dat'))
+    assert (run / 'perts.dat').read_bytes() == struct.pack('<4f', 0.0, 1.0, 1.0, 0.0)
+    record = _run(case, store, build)
+    assert record['state'] == 'complete' and [s['windows'] for s in record['segments']] == [None, None, None]
+    assert 'with no window' in (run / record['segments'][-1]['log']).read_text()
 
 
 @pytest.mark.parametrize('name', ['SIGKILL', 'SIGTERM', 'SIGINT'])
