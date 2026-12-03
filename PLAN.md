@@ -645,6 +645,29 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     series, which needs Terluna's terrain patches ported with the widening of stage 3 and a run of a few hours;
     and a box with open sides, an incoming wind and one barrier, the case that holds an arriving air mass,
     unsized.
+- Notes on ring cases are in the lab (3 December 2026; `lab` 713c244; `lab/design/rings.md`), written from
+  Terluna's record of its rings read in place and from arithmetic, toward two decisions: how the lab sets rings
+  up, and which rings are standard for a world. The equatorial ring serves as the base study of a new world (the
+  author's direction of that day).
+  - **What Terluna's rings established.** The equatorial ring followed its storms through three-hourly fields
+    and made the circulation that follows the Sun. Where two rings cross, their air agrees within about a degree
+    whichever way the slice faces, and their rain differs by a factor of several. The ring over highlands turned
+    to gales, and each ring predates the corrections to CM1's boundary layer, hold and gust. Of the four rings
+    tilted 45° that were designed, the first pair ran; the circles at 70° were set up and never run.
+  - **What a ring gives.** Its daily cycle and storms are its own; its mean state is the GCM's, through the hold
+    aloft, the mean vertical wind and the surface (interpretation).
+  - **The proposed default set.** The equatorial ring for every world; one great circle tilted up to 70° on slow
+    rotators, as the standing measure of the slice's error; a second where the hemispheres' land differs; circles
+    of latitude for a question tied to a latitude; and no ring with relief or through a pole of a turning world.
+    By the note's reading of the ring patches, local time bunches toward the top of a steep ring and falls to two
+    values at a tilt of 90°.
+  - **Cost.** Scaled from Terluna's 8.6 hours on eight laptop threads for the Moon's equatorial ring, a
+    Mars-sized world's takes a day or two and an Earth-sized world's about a week, since the count of columns
+    follows the radius over the scale height. The note proposes the standard under a cost bound.
+  - **Open with the author,** each with options, a recommendation and a cost in the note's section 6: the
+    equatorial ring as a standard case and its cost bound; the set beyond the equator; the ring's forcing;
+    relief; the cap on tilt; the output's cadence for following storms; and a reference pair with the fixes on
+    and off. The Open Moon's study lists the 45° N ring and no equatorial one today.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
