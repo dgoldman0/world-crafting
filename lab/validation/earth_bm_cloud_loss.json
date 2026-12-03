@@ -1,0 +1,487 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "where the lab's simplified Betts-Miller scheme loses the cloud that Kuo's scheme holds on the corrected Earth control, read from four existing runs and the build's source, and one new ten-level run that raises the scheme's reference humidity from 0.7 to 0.83",
+ "made": "2026-12-03",
+ "made_by": "scripts kept on the research drive (agents/bm_cloud/scripts: prepare_bm_cloud.py, start_run.sh, read_bands.py, split_records.py, read_split.py, budget_new.py, cloud_new.py, read_new.py, verdict.py, record_text.py, make_record.py), with the earlier studies' reductions loaded as they stand (cloud_threshold/scripts/reduce_cloud.py, earth15_settled/scripts/reduce_earth15.py, mixing_settled/scripts/read_settled.py)",
+ "evidence": "one model run, one realization (thirty model years from a cold start), and readings of that run and of four existing runs, one realization each; a reading of the build's Fortran source. Each run is a calculation at T21 and states nothing measured; its agreement with the observed Earth is a comparison stated with its measures",
+ "rules": "# Where the Betts–Miller scheme loses cloud on Earth: rules fixed 2026-12-03 before any output of the new run was read\n\nAn addendum to `agents/mixing_settled/rules.md`, part 1, `agents/earth15_settled/rules.md` and\n`agents/earth_two_by_two/rules.md`, whose terms hold here wherever these rules are silent: the nine quantities and\ntheir observed values, the settled marks, the cloud groups and the reduction of the cloud by level.\n\n**The question.** On ten levels the corrected Earth control settles at 291.88 K under Kuo's scheme and at 297.58 K\nunder the undiluted simplified Betts–Miller scheme (years 21 to 30; the second still warming by 0.038 K a year),\nagainst an observed 288.0 K, and the cloud of the second run reflects less sunlight. Where is that cloud lost, by\nwhich term of PlaSim's cloud rule, and how much of the loss returns when the scheme's reference humidity `RH_BM`\nrises from 0.7 to 0.83?\n\n**State of knowledge as these rules are written.** The four existing runs' cloud reductions of years 21 to 30 were\nread by `scripts/read_bands.py` (`bands.json`), and `rainmod.f90` of the runs' build (sha256 `f8462e29…`) was read.\nOn ten levels the cloud's shortwave effect at the top (absorbed sunlight less clear-sky absorbed sunlight) is\n−49.52 W/m² under Kuo's scheme and −43.54 W/m² under the Betts–Miller scheme, a loss L = 5.98 W/m². The band 15°S to\n15°N contributes 5.86 W/m² of L (band means −65.70 and −45.22 W/m², a band loss of 20.49 W/m²), the bands from 30°S\nto 30°N together 7.35 W/m², and the bands poleward of 30° together −1.37 W/m². Between 15°S and 15°N the\nBetts–Miller run holds less cover than Kuo's at the six levels σ 0.21, 0.32, 0.44, 0.57, 0.70 and 0.92 (summed\ncover 0.309 against 0.580, a loss C = 0.271) and its relative humidity at σ 0.92 is 0.74 against 0.87, under a\ncritical humidity of 0.924. Of the new run the two-step copy's printed settings and the driver's first log line\nalone were read.\n\n## The run\n\n`earth_corr_bm_000_n1_rh083`, in `agents/earth_corrected/runs/` on the compute machine, written by\n`scripts/prepare_bm_cloud.py` (sha256 `b1b4ac15…`): the 33 input files of `earth_corr_bm_000_n1`, each matching the\nsha256 of that run's preparation record, with `RH_BM` rewritten from 0.7 to 0.83 in `rainmod_namelist` (sha256\n`aa14090b…` to `5296258c…`); the other 32 files agree byte for byte, and the executable is the same file (sha256\n`424e6163…`, build `3f9c2fe89d01ee5c`). The two-step copy ended with status 0 and printed `RH_BM = 0.83`, `NPRC = 2`,\n`EPS_BM = 0`, `NSUB_BM = 1`, `TAU_BM = 7200`, `RAYSCALE = 3.6522`. Thirty years from a cold start under the\ncorrected-control study's driver (`earth_corrected/scripts/run_corrected.sh`, sha256 `09a268f5…`, `YEARS=30`): yearly\nsegments of 17,520 steps on 4 processes at nice 10. Started 2026-12-03T13:38:25Z. A run that aborts is a result: the\nyear, the message and the log's last lines are recorded, and no other run starts. 0.83 is the relative humidity of\nERA5's raining layer in the lab's section 6.\n\n## Readings\n\nA. **Existing runs, by level and band** (`read_bands.py`): for Kuo's and the undiluted Betts–Miller run on ten and on\n   fifteen levels, years 21 to 30: cover by level and band; cover in the records that convect (convective rain of\n   0.1 mm/day or more) and in the others; relative humidity by level beside `rcrit`; the cloud's shortwave and\n   longwave effects, the clear-sky absorbed sunlight and the sea ice by band.\nB. **The two terms of the cloud rule** (`split_records.py`, ten levels, years 26 to 30): for each daily record, the\n   stratiform term of `mkclouds` computed from the record's humidity, ((rh − rcrit)/(1 − rcrit))², beside the cover\n   the model wrote, in the raining tropics (20°S to 20°N, 5 mm/day or more), the other tropics and the extratropics;\n   the share of records above `rcrit` at each level. The remainder of the written cover over the stratiform term\n   estimates the convective term together with the humidity's changes within a day.\nC. **The code**: how `kuo` and `mksbm` set what `mkclouds` takes, by routine and line of the build's `rainmod.f90`.\nD. **The new run**: the nine quantities by the earlier studies' routines for each of its thirty years, the settled\n   state as the mean of years 21 to 30, and readings A and B beside the two existing ten-level runs.\n\n## The settled marks\n\nUnchanged: a run counts as settled where the surface temperature moves by at most 0.1 K and the sea ice by at most\n0.5 million km² between the means of years 21 to 25 and 26 to 30 and the surface temperature's trend over years 21\nto 30 is at most 0.02 K a year in size; otherwise it is drifting, the failing measure is named, and a verdict that\nrests on it is provisional.\n\n## The verdict on the humidity target\n\nWith S the new run's shortwave cloud effect over years 21 to 30, the returned share is r = (−43.54 − S)/5.98. The\nsame share is formed for the band 15°S to 15°N from the band means, r_T = (−45.22 − S_T)/20.49, for the six levels'\nsummed cover there, r_C = (cover − 0.309)/0.271, and for the surface temperature, r_K = (297.58 − T)/5.70.\n\n| Row | r (global shortwave cloud effect) | In W/m² |\n|---|---|---|\n| The cause | 0.75 or more | S at or below −48.03 |\n| A part of it | from 0.25 to 0.75 | S between −45.04 and −48.03 |\n| Little of it | below 0.25 | S above −45.04 |\n\nThe row is named by r. It is confirmed where r_T falls in the same row, and stated as split where r_T falls in\nanother, the tropical band being free of sea ice. r_C and r_K are stated beside it as the second measures: r_K at or\nabove 0.75 means a surface at or below 293.31 K, and r_K below 0.25 a surface above 296.16 K. A moister reference\nalso raises the column's vapour and the high cloud's longwave effect, so a run whose cloud returns while its surface\nstays warm is recorded as such, with the longwave effect and the clear-sky outgoing infrared beside it. A value of r\nabove 1.25 is recorded as the target passing Kuo's cloud. A difference smaller than twice the yearly spread about\nthe trend line of the two runs compared counts as none. Each run is one realization, and each run's state is stated\nbeside the observed Earth (288.0 K; 240.9 W/m² absorbed; cloud cover 0.68) as well as beside the other runs.\n",
+ "rules_sha256": "6694c9a59cd65df7b1f8bab14ed982062f3108678f4afcf6d2d4c9635b62d0ec",
+ "rules_fixed": "rules.md was hashed at 08:42:44 EST on 3 December 2026 (13:42:44Z; sha256 6694c9a5...d0ec), four minutes after the run started and before any of its output was read. Before the hash the four existing runs' reductions and the build's source were read; of the new run, the two-step copy's printed settings and the driver's first log line. While the run computed, the driver's log was read twice for the count of years ended and their wall times, lines that hold no model output. The rules stand unamended",
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "build": {"key": "3f9c2fe89d01ee5c6859d08bfa4468be3de64e7f5d6240501524d0a8a1b8aa13", "executable_sha256": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e", "rainmod_f90_sha256": "f8462e2938c40275ccbb9f2fc84fe542c747587dd8727f53242abddfbcc48f6e"}
+ },
+ "new_run": {
+  "name": "earth_corr_bm_000_n1_rh083",
+  "what": "the ten-level undiluted Betts-Miller run on the corrected Earth control again (NPRC 2, EPS_BM 0, NSUB_BM 1, TAU_BM 7200 s), with the scheme's reference humidity RH_BM at 0.83 in place of 0.7; thirty years from a cold start",
+  "preparation": {
+   "script": "agents/bm_cloud/scripts/prepare_bm_cloud.py",
+   "script_sha256": "b1b4ac1538ececdbf4ebd23577e1b3322c50533c95ada2392b9a1b949de6e4b6",
+   "record_sha256": "3c101d1584fcd0be8d22ff63d6f0e2b7d7d367fd1e37dc71303eb6035db8b6ed",
+   "source_run": "earth_corr_bm_000_n1 (agents/earth_corrected/runs)",
+   "source_record_sha256": "cc46fe3fffc381960f2ea4d3ef84ff7d54f5cd707959f30bf6d0ba220ebee5ae",
+   "files": 33,
+   "files_same_bytes": 32,
+   "files_differing": ["rainmod_namelist"],
+   "rainmod_entries_differing": {
+    "RH_BM": ["0.7", "0.83"]
+   },
+   "rainmod_namelist_sha256": {"source": "aa14090b77f0bdc7d3d2812d443fdd70b20598341def88017407d55ba343022d", "new": "5296258c761cdd166e0a84fa52d2505e6e7161cd2c77ff7680d33f66f1fe3663"},
+   "rainmod_namelist": {"NCLOUDS": "1", "NSTORAIN": "0", "CWGREF": "9.80665", "CWSCALE": "1.0", "CONVDAY": "86400.0", "NEVAPPREC": "1", "NPRC": "2", "TAU_BM": "7200.0", "RH_BM": "0.83", "EPS_BM": "0.0", "CIN_BM": "0.0", "DSIGDEEP_BM": "0.19738465334320257", "NSUB_BM": "1", "NSHCAP_BM": "1"},
+   "two_step_check": {
+    "returncode": 0,
+    "printed": {
+     "rayleigh_coefficient": [0.9999940010344543],
+     "NSTARFILE": "1",
+     "RAYSCALE": "3.6522000000000001",
+     "CO2": "400.00000000000000",
+     "GSOL0": "1361.0000000000000",
+     "NPRC": "2",
+     "EPS_BM": "0.0000000000000000",
+     "NSUB_BM": "1",
+     "RH_BM": "0.82999999999999996",
+     "TAU_BM": "7200.0000000000000",
+     "CIN_BM": "0.0000000000000000",
+     "DSIGDEEP_BM": "0.19738465334320257",
+     "NSHCAP_BM": "1"
+    }
+   }
+  },
+  "input_sha256": {
+   "N032_surf_0129.sra": "2e9754c3e3db851ec6e98ba141e8524e67459154e9074c500b93fb9c394555b3",
+   "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90",
+   "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d",
+   "N032_surf_0173.sra": "605993ff3ce2ae1c3c6cadd072d00bad5bd429ae327acebacb96aebad002fc74",
+   "N032_surf_0174.sra": "5dcf214f9dc88494f797daaec3cbea80697367b80e1a9fbbde4920329c73afa4",
+   "N032_surf_0199.sra": "d912b1b306057ad91edb9169513d059532286fb2aed78a521f36f0d8cd990948",
+   "N032_surf_0200.sra": "dc6839cb2e0dc0ebc9fe5afd8d6849a662694e5d0d853cd8befcd8b06db5a8e4",
+   "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e",
+   "N032_surf_0212.sra": "e664a7b3aef2f54c2191a6ded562874a1ead5936dcb9db45f7d792ee61ee35ec",
+   "N032_surf_0229.sra": "15c5c2f4889efa2fa0c3e092e04f4b88baa14c8ae4ab26090da89a77affa93ac",
+   "N032_surf_0232.sra": "869b39c9afcd9573147cdf708023e67897380411e14b2fe0407441125761c01d",
+   "N032_surf_1730.sra": "c40f4cfcc9bfe6c6fbadadeaf29cb27f883bbf5fd2a125855d5583fc279a3bfd",
+   "N032_surf_1731.sra": "b714a754bafe9021d42f373b6c6975c870723f60ce215c850fd06a42feba84d1",
+   "N032_surf_1740.sra": "35d518f75dd58870f8b495bb611bc894659c497ef8ef866af24d77b47bfb7c7a",
+   "N032_surf_1741.sra": "df95a8090fc93d7a169c1452cac72596c004ab0ba3097bb1ca13fbe3bf7c9ac5",
+   "aero_namelist": "c9ff6f472cd2e70ba097f3f02f1ea93f8ed39d8bd3cd9a7813b5cc2e38743bb7",
+   "carbonmod_namelist": "4323fc5cc35f318ba2d1a39433433257e37553a18aafe9ec352f2770c3a03554",
+   "fluxmod_namelist": "8e0b0309a52cc2063c1be7d1c1f3c212592913d516f25c7e2447f1f2dfa68726",
+   "glacier_namelist": "1616a8e27680fd7a30f1a411fb3befd71d58e0a2eb1d67a5677422a7e5abae6d",
+   "hurricane_namelist": "c8dec326b0906c7fc0f53049cab2625387f0e48dc4547ae502ec7376c4e5b839",
+   "icemod_namelist": "994727e267824b161cae161dd858db43ce6bfa26bc849fb1ce074a45d6f69f7b",
+   "landmod_namelist": "ef179ed66d414a92d85b609e39aba441d326f8494961a029fc084b2954990e2d",
+   "miscmod_namelist": "0799eff28b38789263426dddf0eebbc71909ea3932f878dffd4a2b4271c26ecf",
+   "oceanmod_namelist": "1ec5afdeb201b549f3e30b4643d74e65b6b3dd580c28d58bc4849402455d6f30",
+   "planet_namelist": "40a0035ef4b86646310b082fe5403cb16cf37063add60ef6f1df90859417b4bd",
+   "plasim_namelist": "cc561749bd12d85dde13572b75123f6b64212d8aebfc825a448b6269ccdb5495",
+   "radmod_namelist": "cd705a2c6fafcc2a112edd554df15ee6748497d387b0387b12145e8dc0e302b0",
+   "rainmod_namelist": "5296258c761cdd166e0a84fa52d2505e6e7161cd2c77ff7680d33f66f1fe3663",
+   "seamod_namelist": "28d0de42dfc453d1275ddf96b70ac892e708d9d789ab3534e3f19da740cf8f3a",
+   "sun.dat": "dfc78074868dc057bfe4ab81bca214bbb329c7f4800f11a66bc13984ff6a8407",
+   "sun_hr.dat": "d3f9456d22cc76eeb7a2d70d9102563a489c7c215d66404632c51df43db834fa",
+   "surfmod_namelist": "798910a1d8016651331d452cb2a02027320e2bcba3d1f2bd4292a1df487e2b4f",
+   "vegmod_namelist": "728b5e3075a76d0c160146eda29dc9d06ea37868a9b6ddd877d65bced6f41da5"
+  },
+  "run": {
+   "driver": "agents/earth_corrected/scripts/run_corrected.sh, YEARS=30, unchanged",
+   "driver_sha256": "09a268f523fa363ca764b239f42b571ad91f9553ccaf0af1fae8a78666904c07",
+   "processes": 4,
+   "nice": 10,
+   "started": "2026-12-03T13:38:25Z",
+   "ended": "2026-12-03T14:46:39Z",
+   "wall_minutes": 68.2,
+   "ended_as": "finished 30 years",
+   "exit_status": 0,
+   "abort": null,
+   "restart_sha256_year_30": "44085bcc04973f494e6b9ba5c26ec52f200679dd074d92e1413b5c67d46d212a",
+   "gb_written": 14,
+   "disk_free_gb_afterwards": 975,
+   "load": "the machine carried other sessions' jobs throughout (load 7 to 16), so a year took 121 to about 170 s where the earlier studies' ten-level years took about 80 to 120 s"
+  }
+ },
+ "runs_read": {
+  "ten levels, Kuo": "earth_rayleigh (agents/mixing_settled/runs): the corrected control under the released scheme, years 21 to 30",
+  "ten levels, Betts-Miller at 0.7": "earth_corr_bm_000_n1 (agents/mixing_settled/runs): the undiluted scheme, EPS_BM 0, NSUB_BM 1, RH_BM 0.7",
+  "ten levels, Betts-Miller at 0.83": "earth_corr_bm_000_n1_rh083 (agents/earth_corrected/runs): the new run",
+  "fifteen levels, Kuo": "earth15_kuo (agents/cloud_threshold/runs)",
+  "fifteen levels, Betts-Miller at 0.7": "earth15_000 (agents/cloud_threshold/runs)",
+  "reductions": "years 21 to 30 by the cloud-threshold study's reduce_cloud.py: the existing runs' files of the earlier studies (agents/earth15_settled/reduced, agents/earth_two_by_two/reduced), the new run's made here"
+ },
+ "observed": {"surface_k": 288.0, "absorbed_sunlight_w_m2": 240.9, "outgoing_infrared_w_m2": 240.1, "cloud_cover": 0.68, "vapour_kg_m2": 25.0, "rain_mm_day": 2.7, "sea_ice_mkm2": 20.9, "tropical_sea_k": 299.6, "source": "the values of the earlier records (lab/validation/earth_level_set_and_scheme.json, `observed`)"},
+ "course_of_the_new_run": {
+  "surface_k": [286.9, 285.55, 284.73, 284.12, 283.58, 283.27, 283.08, 283.02, 282.81, 282.47, 282.57, 282.58, 282.42, 282.34, 282.31, 282.32, 282.23, 282.28, 282.25, 282.21, 282.34, 282.34, 282.25, 282.33, 282.34, 282.41, 282.4, 282.19, 282.34, 282.3],
+  "sea_ice_mkm2": [20.77, 31.94, 38.08, 42.47, 45.14, 46.78, 48.52, 49.46, 50.41, 51.19, 52.1, 52.45, 53.39, 54.36, 54.12, 54.93, 56.15, 54.91, 54.94, 54.81, 54.42, 55.14, 56.02, 55.34, 55.85, 54.38, 53.98, 55.36, 55.57, 55.31],
+  "cloud_cover": [0.593, 0.592, 0.583, 0.581, 0.581, 0.579, 0.579, 0.58, 0.58, 0.573, 0.577, 0.575, 0.578, 0.575, 0.576, 0.576, 0.575, 0.573, 0.57, 0.573, 0.577, 0.573, 0.572, 0.573, 0.573, 0.574, 0.574, 0.575, 0.576, 0.575]
+ },
+ "settled_state_of_the_new_run": {
+  "means": {
+   "years_21_to_30": {"surface_k": 282.324, "vapour_kg_m2": 22.357, "rain_mm_day": 2.619, "cloud_cover": 0.574, "absorbed_sunlight": 218.576, "outgoing_infrared": 218.972, "net_top": -0.396, "sea_ice_mkm2": 55.136, "surface_k_sea": 297.159},
+   "years_21_to_25": {"surface_k": 282.321, "vapour_kg_m2": 22.298, "rain_mm_day": 2.614, "cloud_cover": 0.574, "absorbed_sunlight": 218.685, "outgoing_infrared": 218.978, "net_top": -0.293, "sea_ice_mkm2": 55.352, "surface_k_sea": 297.126},
+   "years_26_to_30": {"surface_k": 282.326, "vapour_kg_m2": 22.416, "rain_mm_day": 2.625, "cloud_cover": 0.575, "absorbed_sunlight": 218.468, "outgoing_infrared": 218.966, "net_top": -0.498, "sea_ice_mkm2": 54.92, "surface_k_sea": 297.192},
+   "years_6_to_10": {"surface_k": 282.93, "vapour_kg_m2": 22.807, "rain_mm_day": 2.651, "cloud_cover": 0.578, "absorbed_sunlight": 218.521, "outgoing_infrared": 219.574, "net_top": -1.054, "sea_ice_mkm2": 49.271, "surface_k_sea": 297.386}
+  },
+  "trend_years_21_to_30": {
+   "surface_k": {"slope_per_year": -0.0026, "standard_error": 0.0076, "about_line": 0.0691},
+   "vapour_kg_m2": {"slope_per_year": 0.0143, "standard_error": 0.0108, "about_line": 0.0984},
+   "rain_mm_day": {"slope_per_year": 0.0012, "standard_error": 0.001, "about_line": 0.0089},
+   "cloud_cover": {"slope_per_year": 0.0001, "standard_error": 0.0002, "about_line": 0.0015},
+   "absorbed_sunlight": {"slope_per_year": -0.0265, "standard_error": 0.024, "about_line": 0.2179},
+   "outgoing_infrared": {"slope_per_year": -0.0023, "standard_error": 0.0148, "about_line": 0.1345},
+   "net_top": {"slope_per_year": -0.0242, "standard_error": 0.016, "about_line": 0.1451},
+   "sea_ice_mkm2": {"slope_per_year": 0.0133, "standard_error": 0.0779, "about_line": 0.7076},
+   "surface_k_sea": {"slope_per_year": 0.0082, "standard_error": 0.005, "about_line": 0.0455}
+  },
+  "moved_between_five_year_means": {"surface_k": 0.006, "sea_ice_mkm2": -0.432},
+  "settled_marks": {"surface_k_between_five_year_means": 0.1, "sea_ice_mkm2_between_five_year_means": 0.5, "surface_k_trend_per_year": 0.02},
+  "settled": true,
+  "failing": []
+ },
+ "table_years_21_to_30": {
+  "what": "means over years 21 to 30; the two existing rows are those of lab/validation/earth_level_set_and_scheme.json, with the cloud's shortwave effect from this record's band reading; trend in K a year over years 21 to 30",
+  "columns": ["surface K", "trend", "cloud shortwave effect W/m2", "the same, 15S-15N", "cloud cover", "absorbed sunlight W/m2", "outgoing infrared W/m2", "sea ice million km2", "vapour kg/m2", "rain mm/day", "tropical sea K"],
+  "rows": {
+   "ten levels, Kuo": [291.88, 0.002, -49.52, -65.7, 0.506, 240.2, 240.52, 20.4, 38.6, 3.31, 304.49],
+   "ten levels, Betts-Miller at 0.7": [297.58, 0.038, -43.54, -45.22, 0.453, 249.75, 250.09, 7.0, 57.2, 4.15, 308.19],
+   "ten levels, Betts-Miller at 0.83 (new)": [282.32, -0.003, -63.61, -89.6, 0.574, 218.58, 218.97, 55.1, 22.4, 2.62, 297.16],
+   "observed": [288.0, null, null, null, 0.68, 240.9, 240.1, 20.9, 25.0, 2.7, 299.6]
+  },
+  "against_observed_k": {"ten levels, Kuo": 3.88, "ten levels, Betts-Miller at 0.7": 9.58, "ten levels, Betts-Miller at 0.83 (new)": -5.68}
+ },
+ "reading_by_band": {
+  "what": "years 21 to 30, each run's ten yearly fields averaged. ts surface temperature (K); clt total cover; c_high (sigma below 0.4), c_mid (0.4 to 0.8) and c_low (0.8 and above) by random overlap of the layers; asr absorbed sunlight and casr clear-sky absorbed sunlight at the top (W/m2); cre_sw = asr - casr and cre_lw the cloud's shortwave and longwave effects (W/m2); sic sea-ice cover; rain in mm/day. band_mean lists the seven bands from south to north",
+  "bands": ["90S-60S", "60S-30S", "30S-15S", "15S-15N", "15N-30N", "30N-60N", "60N-90N"],
+  "band_area_share": [0.0629, 0.2047, 0.0894, 0.286, 0.0894, 0.2047, 0.0629],
+  "global_mean": {
+   "ten levels, Kuo": {"ts": 291.883, "clt": 0.506, "c_high": 0.25, "c_mid": 0.206, "c_low": 0.296, "asr": 240.202, "casr": 289.726, "cre_sw": -49.523, "cre_lw": 21.302, "olr": 240.522, "colr": 261.824, "sic": 0.04, "prw": 38.597},
+   "ten levels, Betts-Miller at 0.7": {"ts": 297.58, "clt": 0.453, "c_high": 0.247, "c_mid": 0.18, "c_low": 0.267, "asr": 249.753, "casr": 293.292, "cre_sw": -43.54, "cre_lw": 21.01, "olr": 250.091, "colr": 271.1, "sic": 0.014, "prw": 57.232},
+   "ten levels, Betts-Miller at 0.83": {"ts": 282.324, "clt": 0.574, "c_high": 0.218, "c_mid": 0.257, "c_low": 0.417, "asr": 218.576, "casr": 282.182, "cre_sw": -63.606, "cre_lw": 23.518, "olr": 218.972, "colr": 242.49, "sic": 0.108, "prw": 22.357},
+   "fifteen levels, Kuo": {"ts": 294.326, "clt": 0.54, "c_high": 0.241, "c_mid": 0.249, "c_low": 0.357, "asr": 241.819, "casr": 292.182, "cre_sw": -50.363, "cre_lw": 22.5, "olr": 242.044, "colr": 264.543, "sic": 0.019, "prw": 40.565},
+   "fifteen levels, Betts-Miller at 0.7": {"ts": 299.694, "clt": 0.464, "c_high": 0.243, "c_mid": 0.261, "c_low": 0.23, "asr": 251.471, "casr": 295.135, "cre_sw": -43.664, "cre_lw": 21.867, "olr": 251.724, "colr": 273.591, "sic": 0.001, "prw": 58.794}
+  },
+  "band_mean": {
+   "ten levels, Kuo": {
+    "ts": [257.598, 290.024, 303.063, 306.044, 302.583, 284.329, 261.293],
+    "clt": [0.555, 0.577, 0.347, 0.539, 0.269, 0.517, 0.608],
+    "c_high": [0.206, 0.274, 0.137, 0.347, 0.109, 0.225, 0.218],
+    "c_mid": [0.348, 0.265, 0.07, 0.155, 0.04, 0.255, 0.374],
+    "c_low": [0.402, 0.371, 0.21, 0.234, 0.165, 0.33, 0.424],
+    "asr": [99.169, 216.223, 301.166, 299.698, 305.86, 211.181, 103.15],
+    "casr": [118.077, 274.327, 335.413, 365.401, 340.822, 257.829, 133.563],
+    "cre_sw": [-18.908, -58.104, -34.246, -65.703, -34.962, -46.648, -30.413],
+    "cre_lw": [14.883, 25.837, 12.344, 29.584, 7.451, 18.817, 15.81],
+    "sic": [0.23, 0.0, 0.0, 0.0, 0.0, 0.031, 0.308],
+    "rain_conv": [0.281, 1.79, 2.452, 5.423, 1.509, 1.216, 0.387],
+    "rain_large": [1.231, 1.123, 0.161, 0.323, 0.146, 1.276, 1.001]
+   },
+   "ten levels, Betts-Miller at 0.7": {
+    "ts": [268.181, 295.037, 308.028, 310.81, 308.597, 289.653, 270.37],
+    "clt": [0.682, 0.49, 0.271, 0.394, 0.231, 0.516, 0.743],
+    "c_high": [0.295, 0.274, 0.141, 0.265, 0.124, 0.265, 0.296],
+    "c_mid": [0.405, 0.22, 0.054, 0.083, 0.034, 0.246, 0.439],
+    "c_low": [0.541, 0.297, 0.132, 0.166, 0.109, 0.323, 0.583],
+    "asr": [98.09, 223.835, 311.726, 320.536, 313.315, 214.058, 101.571],
+    "casr": [133.566, 274.848, 336.161, 365.753, 341.406, 266.096, 142.692],
+    "cre_sw": [-35.476, -51.013, -24.435, -45.217, -28.091, -52.038, -41.121],
+    "cre_lw": [23.374, 25.017, 12.136, 23.048, 9.596, 21.567, 23.364],
+    "sic": [0.067, 0.0, 0.0, 0.0, 0.0, 0.006, 0.133],
+    "rain_conv": [0.065, 2.561, 2.849, 6.772, 1.791, 1.519, 0.213],
+    "rain_large": [2.299, 1.19, 0.191, 0.236, 0.119, 1.675, 1.823]
+   },
+   "ten levels, Betts-Miller at 0.83": {
+    "ts": [244.155, 281.515, 294.661, 298.298, 295.724, 273.896, 241.314],
+    "clt": [0.532, 0.633, 0.496, 0.628, 0.396, 0.571, 0.553],
+    "c_high": [0.117, 0.244, 0.141, 0.308, 0.129, 0.208, 0.089],
+    "c_mid": [0.301, 0.342, 0.152, 0.211, 0.122, 0.33, 0.24],
+    "c_low": [0.445, 0.5, 0.362, 0.399, 0.271, 0.42, 0.47],
+    "asr": [82.664, 197.349, 274.499, 275.171, 283.071, 189.448, 89.81],
+    "casr": [94.2, 270.058, 334.692, 364.769, 340.349, 238.911, 117.536],
+    "cre_sw": [-11.536, -72.709, -60.193, -89.598, -57.278, -49.464, -27.726],
+    "cre_lw": [9.479, 27.002, 18.19, 34.41, 14.403, 19.948, 8.845],
+    "sic": [0.544, 0.079, 0.0, 0.0, 0.0, 0.134, 0.483],
+    "rain_conv": [0.013, 1.032, 1.243, 3.101, 1.153, 0.51, 0.078],
+    "rain_large": [0.979, 1.499, 0.831, 1.21, 0.572, 1.549, 0.634]
+   },
+   "fifteen levels, Kuo": {
+    "ts": [263.998, 292.053, 304.525, 307.378, 304.483, 286.513, 269.179],
+    "clt": [0.628, 0.634, 0.358, 0.512, 0.281, 0.594, 0.723],
+    "c_high": [0.215, 0.279, 0.139, 0.304, 0.108, 0.23, 0.232],
+    "c_mid": [0.392, 0.311, 0.094, 0.181, 0.06, 0.322, 0.462],
+    "c_low": [0.52, 0.442, 0.222, 0.265, 0.171, 0.423, 0.579],
+    "asr": [102.12, 214.591, 304.862, 305.023, 309.128, 208.518, 105.765],
+    "casr": [127.974, 274.449, 335.478, 365.411, 340.895, 263.776, 142.721],
+    "cre_sw": [-25.854, -59.858, -30.616, -60.388, -31.767, -55.258, -36.956],
+    "cre_lw": [18.589, 28.91, 12.777, 26.508, 7.912, 22.549, 21.72],
+    "sic": [0.12, 0.0, 0.0, 0.0, 0.0, 0.009, 0.162],
+    "rain_conv": [0.454, 1.828, 2.614, 5.593, 1.432, 1.302, 0.488],
+    "rain_large": [1.307, 1.179, 0.134, 0.262, 0.119, 1.325, 1.123]
+   },
+   "fifteen levels, Betts-Miller at 0.7": {
+    "ts": [273.327, 297.295, 309.143, 311.257, 310.0, 292.11, 277.879],
+    "clt": [0.721, 0.449, 0.292, 0.433, 0.222, 0.523, 0.783],
+    "c_high": [0.301, 0.264, 0.133, 0.259, 0.124, 0.264, 0.297],
+    "c_mid": [0.48, 0.269, 0.154, 0.215, 0.085, 0.293, 0.532],
+    "c_low": [0.571, 0.169, 0.087, 0.146, 0.063, 0.317, 0.618],
+    "asr": [99.234, 233.357, 310.593, 315.356, 315.763, 217.259, 108.024],
+    "casr": [138.407, 274.922, 336.126, 365.734, 341.425, 268.707, 158.518],
+    "cre_sw": [-39.173, -41.566, -25.533, -50.378, -25.662, -51.448, -50.494],
+    "cre_lw": [26.827, 24.456, 12.171, 23.154, 9.944, 23.116, 29.305],
+    "sic": [0.017, 0.0, 0.0, 0.0, 0.0, 0.0, 0.002],
+    "rain_conv": [0.215, 3.286, 3.005, 6.48, 1.96, 1.905, 0.57],
+    "rain_large": [2.334, 0.774, 0.242, 0.442, 0.115, 1.415, 1.768]
+   }
+  },
+  "yearly_spread_about_line": {
+   "ten levels, Kuo": {"cre_sw": 0.158, "cre_sw_15S_15N": 0.217, "ts": 0.069},
+   "ten levels, Betts-Miller at 0.7": {"cre_sw": 0.238, "cre_sw_15S_15N": 0.589, "ts": 0.057},
+   "ten levels, Betts-Miller at 0.83": {"cre_sw": 0.213, "cre_sw_15S_15N": 0.38, "ts": 0.069},
+   "fifteen levels, Kuo": {"cre_sw": 0.291, "cre_sw_15S_15N": 0.343, "ts": 0.042},
+   "fifteen levels, Betts-Miller at 0.7": {"cre_sw": 0.359, "cre_sw_15S_15N": 0.967, "ts": 0.065}
+  }
+ },
+ "loss_located": {
+  "what": "each band's contribution to the global mean (its mean times its share of the area), one run less the other, in W/m2: cre_sw the cloud's shortwave effect, casr the clear-sky absorbed sunlight, asr the absorbed sunlight, cre_lw the cloud's longwave effect. The clear-sky term poleward of 30 degrees holds the sea ice's and the snow's retreat; between 30S and 30N it holds the vapour's absorption",
+  "columns": ["90S-60S", "60S-30S", "30S-15S", "15S-15N", "15N-30N", "30N-60N", "60N-90N", "30S-30N", "poleward of 30", "poleward of 60", "globe"],
+  "betts_miller_less_kuo": {
+   "ten levels": {
+    "cre_sw": [-1.04, 1.45, 0.88, 5.86, 0.61, -1.1, -0.67, 7.35, -1.37, -1.72, 5.98],
+    "casr": [0.97, 0.11, 0.07, 0.1, 0.05, 1.69, 0.57, 0.22, 3.35, 1.55, 3.57],
+    "asr": [-0.07, 1.56, 0.94, 5.96, 0.67, 0.59, -0.1, 7.57, 1.98, -0.17, 9.55],
+    "cre_lw": [0.53, -0.17, -0.02, -1.87, 0.19, 0.56, 0.48, -1.7, 1.4, 1.01, -0.29]
+   },
+   "fifteen levels": {
+    "cre_sw": [-0.84, 3.74, 0.45, 2.86, 0.55, 0.78, -0.85, 3.86, 2.83, -1.69, 6.7],
+    "casr": [0.66, 0.1, 0.06, 0.09, 0.05, 1.01, 0.99, 0.2, 2.76, 1.65, 2.95],
+    "asr": [-0.18, 3.84, 0.51, 2.96, 0.59, 1.79, 0.14, 4.06, 5.59, -0.04, 9.65],
+    "cre_lw": [0.52, -0.91, -0.05, -0.96, 0.18, 0.12, 0.48, -0.83, 0.2, 1.0, -0.63]
+   }
+  },
+  "at_083_less_at_07": {
+   "ten levels": {
+    "cre_sw": [1.51, -4.44, -3.2, -12.69, -2.61, 0.53, 0.84, -18.5, -1.57, 2.35, -20.07],
+    "casr": [-2.48, -0.98, -0.13, -0.28, -0.09, -5.56, -1.58, -0.51, -10.6, -4.06, -11.11],
+    "asr": [-0.97, -5.42, -3.33, -12.98, -2.7, -5.04, -0.74, -19.01, -12.17, -1.71, -31.18],
+    "cre_lw": [-0.87, 0.41, 0.54, 3.25, 0.43, -0.33, -0.91, 4.22, -1.71, -1.79, 2.51]
+   }
+  }
+ },
+ "reading_by_level": {
+  "what": "years 21 to 30: each layer's cover as the model wrote it and the relative humidity formed as `mkclouds` forms it, by band, beside the critical humidity `rcrit` the runs printed",
+  "ten_levels": {
+   "sigma": [0.0383, 0.1191, 0.2109, 0.3169, 0.4368, 0.5668, 0.6993, 0.8234, 0.9241, 0.9833],
+   "rcrit": [0.962, 0.881, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.924, 0.983],
+   "ten levels, Kuo": {
+    "cover_15S_15N": [0.0, 0.171, 0.167, 0.085, 0.05, 0.057, 0.067, 0.088, 0.155, 0.011],
+    "humidity_15S_15N": [0.051, 0.516, 0.615, 0.593, 0.54, 0.592, 0.624, 0.67, 0.871, 0.796],
+    "cover_60S_30S": [0.0, 0.048, 0.153, 0.173, 0.143, 0.125, 0.098, 0.125, 0.23, 0.109],
+    "humidity_60S_30S": [0.017, 0.444, 0.553, 0.586, 0.587, 0.578, 0.548, 0.604, 0.893, 0.841],
+    "cover_globe": [0.0, 0.078, 0.125, 0.115, 0.094, 0.096, 0.093, 0.111, 0.183, 0.074]
+   },
+   "ten levels, Betts-Miller at 0.7": {
+    "cover_15S_15N": [0.0, 0.173, 0.114, 0.042, 0.019, 0.022, 0.049, 0.108, 0.063, 0.006],
+    "humidity_15S_15N": [0.136, 0.506, 0.618, 0.529, 0.51, 0.552, 0.66, 0.73, 0.741, 0.648],
+    "cover_60S_30S": [0.0, 0.066, 0.162, 0.161, 0.139, 0.104, 0.079, 0.185, 0.124, 0.063],
+    "humidity_60S_30S": [0.051, 0.479, 0.556, 0.59, 0.601, 0.572, 0.63, 0.774, 0.833, 0.766],
+    "cover_globe": [0.0, 0.093, 0.127, 0.107, 0.094, 0.087, 0.086, 0.148, 0.124, 0.075]
+   },
+   "ten levels, Betts-Miller at 0.83": {
+    "cover_15S_15N": [0.0, 0.069, 0.195, 0.133, 0.086, 0.053, 0.117, 0.345, 0.101, 0.005],
+    "humidity_15S_15N": [0.007, 0.462, 0.563, 0.556, 0.577, 0.521, 0.711, 0.854, 0.829, 0.72],
+    "cover_60S_30S": [0.0, 0.013, 0.112, 0.193, 0.185, 0.183, 0.181, 0.331, 0.258, 0.097],
+    "humidity_60S_30S": [0.004, 0.314, 0.501, 0.587, 0.616, 0.636, 0.714, 0.846, 0.885, 0.799],
+    "cover_globe": [0.0, 0.035, 0.113, 0.133, 0.122, 0.115, 0.142, 0.285, 0.168, 0.08]
+   }
+  },
+  "fifteen_levels": {
+   "sigma": [0.0383, 0.1191, 0.2109, 0.3169, 0.4368, 0.5668, 0.6858, 0.768, 0.8181, 0.8549, 0.8891, 0.9238, 0.9538, 0.9775, 0.9942],
+   "rcrit": [0.9617, 0.8809, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.855, 0.889, 0.924, 0.954, 0.977, 0.994],
+   "fifteen levels, Kuo": {
+    "cover_15S_15N": [0.0, 0.161, 0.139, 0.065, 0.038, 0.04, 0.064, 0.07, 0.077, 0.081, 0.071, 0.077, 0.034, 0.007, 0.004],
+    "humidity_15S_15N": [0.083, 0.494, 0.602, 0.539, 0.525, 0.548, 0.638, 0.67, 0.691, 0.716, 0.757, 0.84, 0.857, 0.82, 0.785],
+    "cover_60S_30S": [0.0, 0.052, 0.158, 0.172, 0.138, 0.112, 0.101, 0.115, 0.141, 0.166, 0.158, 0.126, 0.085, 0.088, 0.045],
+    "humidity_60S_30S": [0.026, 0.462, 0.559, 0.588, 0.59, 0.579, 0.572, 0.614, 0.679, 0.748, 0.815, 0.865, 0.87, 0.854, 0.826]
+   },
+   "fifteen levels, Betts-Miller at 0.7": {
+    "cover_15S_15N": [0.0, 0.167, 0.118, 0.04, 0.013, 0.013, 0.058, 0.165, 0.076, 0.051, 0.03, 0.021, 0.011, 0.006, 0.004],
+    "humidity_15S_15N": [0.11, 0.5, 0.631, 0.524, 0.519, 0.52, 0.673, 0.762, 0.732, 0.724, 0.723, 0.711, 0.688, 0.662, 0.635],
+    "cover_60S_30S": [0.0, 0.069, 0.157, 0.151, 0.124, 0.07, 0.045, 0.139, 0.062, 0.047, 0.037, 0.028, 0.025, 0.029, 0.017],
+    "humidity_60S_30S": [0.058, 0.485, 0.553, 0.581, 0.6, 0.549, 0.625, 0.751, 0.748, 0.752, 0.759, 0.764, 0.753, 0.737, 0.711]
+   }
+  }
+ },
+ "two_terms": {
+  "what": "years 26 to 30, daily records between 20S and 20N in four classes (raining: 5 mm/day or more; other; convecting: convective rain of 0.1 mm/day or more; all) and between 20 and 60 degrees. rh the relative humidity; cover_written the model's cover; stratiform_term the rule ((rh - rcrit)/(1 - rcrit))^2 applied to the record's humidity, an upper estimate because the model first lowers the humidity by the convective cover; share_at_or_above_rcrit the share of records whose humidity reaches rcrit; convective_cover_of_the_days_convective_rain the column cover 0.245 + 0.125 ln(rain), held between 0.05 and 0.8, of each convecting record's mean convective rain, averaged over the class with the other records at zero",
+  "years": [26, 30],
+  "sigma": [0.0383, 0.1191, 0.2109, 0.3169, 0.4368, 0.5668, 0.6993, 0.8234, 0.9241, 0.9833],
+  "rcrit": [0.9617, 0.8809, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.9241, 0.9833],
+  "ten levels, Kuo": {
+   "tropics_raining": {
+    "scalars": {"share_of_area_and_time": 0.109, "share_of_the_tropics": 0.29, "rain_mm_day": 13.909, "convective_rain_mm_day": 13.229, "share_convecting": 1.0, "convective_cover_of_the_days_convective_rain": 0.547},
+    "rh": [0.054, 0.579, 0.729, 0.708, 0.678, 0.729, 0.758, 0.825, 0.952, 0.848],
+    "cover_written": [0.0, 0.258, 0.355, 0.177, 0.105, 0.114, 0.124, 0.142, 0.16, 0.021],
+    "stratiform_term": [0.0, 0.155, 0.148, 0.105, 0.083, 0.111, 0.129, 0.223, 0.431, 0.02],
+    "share_at_or_above_rcrit": [0.0, 0.216, 0.33, 0.27, 0.225, 0.292, 0.347, 0.519, 0.781, 0.03]
+   },
+   "tropics_other": {
+    "scalars": {"share_of_area_and_time": 0.268, "share_of_the_tropics": 0.71, "rain_mm_day": 1.228, "convective_rain_mm_day": 1.112, "share_convecting": 0.665, "convective_cover_of_the_days_convective_rain": 0.177},
+    "rh": [0.051, 0.451, 0.519, 0.475, 0.404, 0.451, 0.486, 0.533, 0.796, 0.753],
+    "cover_written": [0.0, 0.102, 0.05, 0.028, 0.015, 0.02, 0.03, 0.053, 0.143, 0.007],
+    "stratiform_term": [0.0, 0.061, 0.024, 0.011, 0.005, 0.008, 0.016, 0.033, 0.099, 0.003],
+    "share_at_or_above_rcrit": [0.0, 0.098, 0.076, 0.045, 0.024, 0.035, 0.062, 0.114, 0.322, 0.005]
+   },
+   "tropics_convecting": {
+    "scalars": {"share_of_area_and_time": 0.287, "share_of_the_tropics": 0.762, "rain_mm_day": 6.406, "convective_rain_mm_day": 6.061, "share_convecting": 1.0, "convective_cover_of_the_days_convective_rain": 0.373},
+    "rh": [0.053, 0.514, 0.614, 0.579, 0.531, 0.58, 0.603, 0.671, 0.906, 0.835],
+    "cover_written": [0.0, 0.169, 0.172, 0.089, 0.053, 0.06, 0.071, 0.097, 0.174, 0.014],
+    "stratiform_term": [0.0, 0.102, 0.073, 0.048, 0.036, 0.048, 0.06, 0.11, 0.244, 0.01],
+    "share_at_or_above_rcrit": [0.0, 0.15, 0.18, 0.136, 0.104, 0.139, 0.176, 0.285, 0.551, 0.015]
+   },
+   "tropics_all": {
+    "scalars": {"share_of_area_and_time": 0.377, "share_of_the_tropics": 1.0, "rain_mm_day": 4.901, "convective_rain_mm_day": 4.621, "share_convecting": 0.762, "convective_cover_of_the_days_convective_rain": 0.284},
+    "rh": [0.052, 0.488, 0.58, 0.542, 0.483, 0.531, 0.565, 0.618, 0.841, 0.78],
+    "cover_written": [0.0, 0.147, 0.138, 0.071, 0.041, 0.048, 0.057, 0.079, 0.148, 0.011],
+    "stratiform_term": [0.0, 0.088, 0.06, 0.038, 0.028, 0.037, 0.049, 0.088, 0.195, 0.008],
+    "share_at_or_above_rcrit": [0.0, 0.132, 0.15, 0.11, 0.082, 0.11, 0.144, 0.231, 0.455, 0.012]
+   },
+   "lat_20_to_60": {
+    "scalars": {"share_of_area_and_time": 0.497, "share_of_the_tropics": 1.318, "rain_mm_day": 2.589, "convective_rain_mm_day": 1.571, "share_convecting": 0.602, "convective_cover_of_the_days_convective_rain": 0.17},
+    "rh": [0.018, 0.377, 0.51, 0.532, 0.517, 0.523, 0.524, 0.57, 0.809, 0.777],
+    "cover_written": [0.0, 0.042, 0.121, 0.138, 0.113, 0.104, 0.093, 0.113, 0.203, 0.095],
+    "stratiform_term": [0.0, 0.023, 0.063, 0.07, 0.062, 0.062, 0.058, 0.069, 0.177, 0.061],
+    "share_at_or_above_rcrit": [0.0, 0.04, 0.117, 0.136, 0.133, 0.141, 0.138, 0.168, 0.369, 0.079]
+   }
+  },
+  "ten levels, Betts-Miller at 0.7": {
+   "tropics_raining": {
+    "scalars": {"share_of_area_and_time": 0.084, "share_of_the_tropics": 0.222, "rain_mm_day": 25.163, "convective_rain_mm_day": 24.655, "share_convecting": 0.96, "convective_cover_of_the_days_convective_rain": 0.588},
+    "rh": [0.137, 0.603, 0.706, 0.641, 0.628, 0.644, 0.718, 0.763, 0.769, 0.671],
+    "cover_written": [0.0, 0.26, 0.259, 0.124, 0.063, 0.071, 0.112, 0.168, 0.126, 0.022],
+    "stratiform_term": [0.0, 0.189, 0.071, 0.007, 0.002, 0.003, 0.022, 0.046, 0.008, 0.0],
+    "share_at_or_above_rcrit": [0.0, 0.24, 0.237, 0.049, 0.012, 0.007, 0.041, 0.131, 0.024, 0.0]
+   },
+   "tropics_other": {
+    "scalars": {"share_of_area_and_time": 0.293, "share_of_the_tropics": 0.778, "rain_mm_day": 0.445, "convective_rain_mm_day": 0.309, "share_convecting": 0.142, "convective_cover_of_the_days_convective_rain": 0.044},
+    "rh": [0.133, 0.441, 0.556, 0.462, 0.436, 0.493, 0.609, 0.696, 0.719, 0.635],
+    "cover_written": [0.0, 0.119, 0.055, 0.012, 0.003, 0.005, 0.024, 0.08, 0.044, 0.003],
+    "stratiform_term": [0.0, 0.07, 0.029, 0.005, 0.001, 0.003, 0.018, 0.058, 0.022, 0.001],
+    "share_at_or_above_rcrit": [0.0, 0.103, 0.096, 0.024, 0.008, 0.013, 0.068, 0.208, 0.094, 0.001]
+   },
+   "tropics_convecting": {
+    "scalars": {"share_of_area_and_time": 0.122, "share_of_the_tropics": 0.324, "rain_mm_day": 17.739, "convective_rain_mm_day": 17.644, "share_convecting": 1.0, "convective_cover_of_the_days_convective_rain": 0.508},
+    "rh": [0.137, 0.563, 0.676, 0.61, 0.599, 0.616, 0.696, 0.76, 0.772, 0.673],
+    "cover_written": [0.0, 0.223, 0.197, 0.089, 0.045, 0.048, 0.065, 0.113, 0.092, 0.018],
+    "stratiform_term": [0.0, 0.156, 0.058, 0.005, 0.001, 0.001, 0.002, 0.016, 0.002, 0.0],
+    "share_at_or_above_rcrit": [0.0, 0.203, 0.199, 0.041, 0.01, 0.004, 0.014, 0.13, 0.012, 0.0]
+   },
+   "tropics_all": {
+    "scalars": {"share_of_area_and_time": 0.377, "share_of_the_tropics": 1.0, "rain_mm_day": 5.934, "convective_rain_mm_day": 5.715, "share_convecting": 0.324, "convective_cover_of_the_days_convective_rain": 0.165},
+    "rh": [0.134, 0.477, 0.59, 0.502, 0.479, 0.526, 0.633, 0.711, 0.73, 0.643],
+    "cover_written": [0.0, 0.151, 0.1, 0.037, 0.017, 0.019, 0.044, 0.1, 0.062, 0.007],
+    "stratiform_term": [0.0, 0.097, 0.038, 0.005, 0.001, 0.003, 0.019, 0.055, 0.019, 0.001],
+    "share_at_or_above_rcrit": [0.0, 0.133, 0.127, 0.03, 0.009, 0.012, 0.062, 0.191, 0.078, 0.001]
+   },
+   "lat_20_to_60": {
+    "scalars": {"share_of_area_and_time": 0.497, "share_of_the_tropics": 1.318, "rain_mm_day": 3.287, "convective_rain_mm_day": 2.085, "share_convecting": 0.215, "convective_cover_of_the_days_convective_rain": 0.096},
+    "rh": [0.048, 0.44, 0.537, 0.555, 0.562, 0.554, 0.594, 0.704, 0.772, 0.721],
+    "cover_written": [0.0, 0.063, 0.141, 0.138, 0.119, 0.097, 0.079, 0.15, 0.133, 0.071],
+    "stratiform_term": [0.0, 0.035, 0.079, 0.073, 0.061, 0.05, 0.045, 0.103, 0.088, 0.041],
+    "share_at_or_above_rcrit": [0.0, 0.059, 0.142, 0.147, 0.141, 0.126, 0.119, 0.267, 0.194, 0.051]
+   }
+  },
+  "ten levels, Betts-Miller at 0.83": {
+   "tropics_raining": {
+    "scalars": {"share_of_area_and_time": 0.059, "share_of_the_tropics": 0.156, "rain_mm_day": 20.565, "convective_rain_mm_day": 16.45, "share_convecting": 0.736, "convective_cover_of_the_days_convective_rain": 0.441},
+    "rh": [0.008, 0.444, 0.701, 0.776, 0.794, 0.794, 0.916, 0.922, 0.899, 0.795],
+    "cover_written": [0.0, 0.081, 0.349, 0.361, 0.216, 0.188, 0.341, 0.416, 0.246, 0.029],
+    "stratiform_term": [0.0, 0.044, 0.296, 0.371, 0.32, 0.228, 0.349, 0.363, 0.107, 0.003],
+    "share_at_or_above_rcrit": [0.0, 0.08, 0.378, 0.512, 0.573, 0.573, 0.812, 0.883, 0.294, 0.004]
+   },
+   "tropics_other": {
+    "scalars": {"share_of_area_and_time": 0.319, "share_of_the_tropics": 0.844, "rain_mm_day": 0.633, "convective_rain_mm_day": 0.081, "share_convecting": 0.042, "convective_cover_of_the_days_convective_rain": 0.012},
+    "rh": [0.008, 0.475, 0.499, 0.474, 0.489, 0.433, 0.644, 0.815, 0.797, 0.69],
+    "cover_written": [0.0, 0.066, 0.132, 0.068, 0.05, 0.022, 0.066, 0.314, 0.069, 0.001],
+    "stratiform_term": [0.0, 0.038, 0.088, 0.043, 0.032, 0.013, 0.045, 0.253, 0.04, 0.0],
+    "share_at_or_above_rcrit": [0.0, 0.078, 0.148, 0.099, 0.097, 0.05, 0.145, 0.567, 0.163, 0.0]
+   },
+   "tropics_convecting": {
+    "scalars": {"share_of_area_and_time": 0.057, "share_of_the_tropics": 0.15, "rain_mm_day": 18.968, "convective_rain_mm_day": 17.488, "share_convecting": 1.0, "convective_cover_of_the_days_convective_rain": 0.523},
+    "rh": [0.008, 0.446, 0.692, 0.79, 0.823, 0.805, 0.879, 0.896, 0.887, 0.788],
+    "cover_written": [0.0, 0.08, 0.337, 0.358, 0.207, 0.154, 0.175, 0.257, 0.185, 0.032],
+    "stratiform_term": [0.0, 0.045, 0.284, 0.368, 0.316, 0.203, 0.194, 0.189, 0.037, 0.002],
+    "share_at_or_above_rcrit": [0.0, 0.081, 0.367, 0.52, 0.599, 0.562, 0.668, 0.841, 0.174, 0.002]
+   },
+   "tropics_all": {
+    "scalars": {"share_of_area_and_time": 0.377, "share_of_the_tropics": 1.0, "rain_mm_day": 3.734, "convective_rain_mm_day": 2.628, "share_convecting": 0.15, "convective_cover_of_the_days_convective_rain": 0.079},
+    "rh": [0.008, 0.47, 0.531, 0.521, 0.537, 0.489, 0.686, 0.832, 0.813, 0.706],
+    "cover_written": [0.0, 0.068, 0.166, 0.114, 0.075, 0.048, 0.109, 0.33, 0.097, 0.005],
+    "stratiform_term": [0.0, 0.039, 0.12, 0.094, 0.077, 0.047, 0.092, 0.27, 0.05, 0.001],
+    "share_at_or_above_rcrit": [0.0, 0.078, 0.184, 0.163, 0.171, 0.132, 0.249, 0.616, 0.184, 0.001]
+   },
+   "lat_20_to_60": {
+    "scalars": {"share_of_area_and_time": 0.497, "share_of_the_tropics": 1.318, "rain_mm_day": 2.233, "convective_rain_mm_day": 0.854, "share_convecting": 0.157, "convective_cover_of_the_days_convective_rain": 0.06},
+    "rh": [0.004, 0.288, 0.447, 0.534, 0.566, 0.588, 0.663, 0.768, 0.807, 0.751],
+    "cover_written": [0.0, 0.02, 0.093, 0.159, 0.158, 0.157, 0.162, 0.273, 0.216, 0.095],
+    "stratiform_term": [0.0, 0.013, 0.058, 0.097, 0.096, 0.097, 0.114, 0.22, 0.168, 0.085],
+    "share_at_or_above_rcrit": [0.0, 0.023, 0.099, 0.168, 0.188, 0.209, 0.273, 0.481, 0.309, 0.097]
+   }
+  }
+ },
+ "code_reading": {
+  "source": "rainmod.f90 of the runs' build (key 3f9c2fe89d01ee5c, file sha256 f8462e29...48f6e): PlaSim's rain module as ExoPlaSim 3.4.2 distributes it, with the lab's patch series applied; line numbers are that file's",
+  "order_of_calls": "`rainstep` (lines 226-304) calls `mkdqtgp` (246), then `kuo` where NPRC is 1 (254) or `mksbm` where it is 2 (255), then `mkdca` (267), `mklsp` (278), `mkrain` (288) and `mkclouds` (295), so `mkclouds` reads either scheme's flags and a humidity that already holds the convection's and the large-scale condensation's tendencies (2247-2248: dq + dqdt*deltsec2)",
+  "what_mkclouds_takes": "`mkclouds` (2203-2326) takes three quantities from the convection scheme: the convective rain `dprc`, which `mkrain` sums from the scheme's rain by level `dprcl` (2484, 2606); the count of convecting layers `icctot`; and the flag by layer `icclev`. From the rain it forms a column cover of 0.245 + 0.125 ln(rain in mm/day), held between 0.05 and 0.8 (2236-2238), and spreads it over the flagged layers by random overlap (2239, 2264-2266); a layer flagged 2 under a column cover of 0.3 or more gains twice the excess over 0.3 (2270-2272). It then multiplies the layer's relative humidity by one minus that cover (2276) and adds the stratiform term ((rh - rcrit)/(1 - rcrit))^2 (2280-2287); in these runs `clwcrit1` lies below `clwcrit2`, so the factor on vertical velocity stays at 1 (211-217, 2282-2285)",
+  "kuo": "`kuo` clears `icctot`, `icclev` and `dprcl` (703, 713, 714) and, at each layer where its heating yields rain (`dprcl` > 0, 1291), sets `icclev` to 1 and counts the layer (1306-1309); the top layer of a cloud above sigma 0.4 takes the flag 2 (1310-1314)",
+  "mksbm": "`mksbm` clears the same three arrays (1574-1576) and, in a column of deep convection, sets `dprcl`, `icclev` = 1 and the count at each layer whose relaxation removes vapour (`zdqr` < 0, 1707-1710), with the flag 2 at the parcel's top where that layer lies above sigma 0.4 and loses vapour (1711)",
+  "answer": "The Betts-Miller path sets every quantity that Kuo's path sets, and `mkclouds` runs the same statements after either: no cloud term is left out. Two things differ. The flag follows the vapour's tendency, so a layer that the relaxation moistens carries no convective cover and a top layer that it moistens carries no cirrus term, where Kuo's flag follows the rain its heating yields. And the humidity that the stratiform term reads is the scheme's own product: `mksbm` relaxes each layer from the lowest level to the parcel's top, the lowest level included, toward `rh_bm` of saturation at the parcel's temperature over `tau_bm` (1672-1678), a target that `kuo` lacks, and `mkclouds` lowers that humidity further by the convective cover before it meets `rcrit`",
+  "shallow_scheme": "both paths hand their other unstable columns to PlaSim's shallow scheme `mkshallow` (1264-1268 and 1321 in `kuo`; 1661, 1681 and 1717 in `mksbm`), a vertical diffusion of heat and vapour; under NSHCAP_BM 1 the lab's cap sets its top (1865-1867)"
+ },
+ "verdict": {
+  "rules_constants": {"loss_w_m2": 5.98, "band_loss_w_m2": 20.49, "cover_loss": 0.271, "warming_k": 5.7},
+  "recomputed": {"loss_w_m2": 5.984, "band_loss_w_m2": 20.486, "cover_loss": 0.2707, "warming_k": 5.697},
+  "shortwave_cloud_effect_w_m2": {"kuo": -49.5235, "betts_miller_07": -43.5398, "betts_miller_083": -63.606},
+  "band_15S_15N_w_m2": {"kuo": -65.703, "betts_miller_07": -45.2171, "betts_miller_083": -89.5984},
+  "six_levels_cover_15S_15N": {"kuo": 0.5801, "betts_miller_07": 0.3094, "betts_miller_083": 0.6846},
+  "surface_k": {"kuo": 291.8828, "betts_miller_07": 297.5797, "betts_miller_083": 282.324},
+  "r": 3.353,
+  "r_T": 2.166,
+  "r_C": 1.386,
+  "r_K": 2.678,
+  "row": "the cause",
+  "row_of_the_tropical_band": "the cause",
+  "confirmed": true,
+  "passes_kuo": true,
+  "twice_the_yearly_spread_w_m2": 0.476,
+  "difference_counts": true,
+  "new_run_settled": true,
+  "new_run_failing": [],
+  "provisional": true,
+  "provisional_because": ["the ten-level run at 0.7 still warms by 0.038 K a year"],
+  "text": "By the rules the humidity target falls in the row 'the cause', with the target passing Kuo's cloud: at RH_BM 0.83 the cloud's shortwave effect is -63.61 W/m2, so the returned share r is 3.35 of the 5.98 W/m2 lost; the ice-free band 15S to 15N confirms the row with r_T 2.17, the six levels' cover there returns 1.39 of its loss and the surface, at 282.32 K, falls 2.68 times the 5.70 K that the scheme at 0.7 stands above Kuo's run. The difference of 20.07 W/m2 between the two Betts-Miller runs exceeds twice their yearly spread (0.48 W/m2). The new run passes the three settled marks; the run at 0.7 still warms by 0.038 K a year, so the verdict is provisional by the rules, at 2.6 units of r from the row's lower edge. Interpretation: the reference humidity governs the stratiform term in the convecting column and suffices to return the lost reflection and to pass it; the convective term's loss stays and deepens, and the cover returns at sigma 0.82 and the middle levels, with the layer at sigma 0.92 still under Kuo's"
+ },
+ "summary": {
+  "where": "On ten levels the cloud's shortwave effect is -49.52 W/m2 under Kuo's scheme and -43.54 W/m2 under the Betts-Miller scheme at 0.7. The band 15S to 15N contributes 5.86 W/m2 of the 5.98 W/m2 between them and the bands from 30S to 30N together 7.35 W/m2; poleward of 30 degrees the cloud's effect strengthens by 1.37 W/m2. Between 15S and 15N the cover falls at sigma 0.21 to 0.70 (0.167, 0.085, 0.050, 0.057, 0.067 to 0.114, 0.042, 0.019, 0.022, 0.049) and at sigma 0.92 (0.155 to 0.063) and rises at sigma 0.82 (0.089 to 0.108). On fifteen levels the 6.70 W/m2 divides into 3.86 W/m2 between 30S and 30N and 3.74 W/m2 between 60S and 30S, where the low group falls from 0.442 to 0.169",
+  "ice": "The Betts-Miller run at 0.7 absorbs 9.55 W/m2 more sunlight than Kuo's: 5.98 W/m2 through the cloud's effect and 3.57 W/m2 through the clear sky, 3.35 W/m2 of it poleward of 30 degrees, where the sea ice falls from 20.4 to 7.0 million km2. Ice and snow therefore supply at most 0.35 of the change, and the stronger cloud effect over the opened sea returns 1.37 W/m2",
+  "terms": "Both terms of the cloud rule lose cover. Stratiform: between 20S and 20N the Betts-Miller columns that rain 5 mm/day or more hold 0.63 to 0.77 of saturation from sigma 0.32 to 0.92 and reach rcrit on 0.01 to 0.13 of their days there, where Kuo's hold 0.68 to 0.95 and reach it on 0.22 to 0.78; over the whole tropics the layer at sigma 0.92 holds 0.73 against 0.84 and reaches rcrit on 0.08 of days against 0.46. Convective: the Betts-Miller scheme rains on 0.32 of the tropics' cell-days at 17.6 mm/day where Kuo's rains on 0.76 at 6.1 mm/day, and the column cover that the logarithmic formula gives each day's convective rain averages 0.16 against 0.28",
+  "code": "`kuo` and `mksbm` set the same three inputs of `mkclouds` (the rain by level, the flag by layer, the layer count), and the same statements run after either; the Betts-Miller path leaves out no cloud term. It differs in the flag's condition (vapour removed, where Kuo's is rain formed) and in the humidity it hands the stratiform term, which it relaxes toward RH_BM of saturation at the parcel's temperature from the lowest level to the parcel's top",
+  "new_run": "At RH_BM 0.83 the run settles at 282.32 K (trend -0.003 +/- 0.008 K a year), 5.68 K below the observed 288.0 K, 9.56 K below Kuo's run and 15.26 K below the run at 0.7, with 55.1 million km2 of sea ice against an observed 20.9, 218.58 W/m2 of absorbed sunlight against 240.9 and a cloud cover of 0.574 against 0.68. Its cloud's shortwave effect is -63.61 W/m2, 14.08 W/m2 stronger than under Kuo's scheme, 11.15 W/m2 of that between 30S and 30N; its clear sky absorbs 7.54 W/m2 less than Kuo's, 7.26 W/m2 of that poleward of 30 degrees under the wider ice. Between 15S and 15N the layer at sigma 0.82 holds a cover of 0.345 (Kuo 0.089) at a humidity of 0.854 beside an rcrit of 0.85, the layer at sigma 0.92 holds 0.101 (Kuo 0.155), and the raining columns reach rcrit on 0.51 to 0.88 of their days from sigma 0.32 to 0.82. The scheme then rains on 0.15 of the tropics' cell-days, its convective rain between 15S and 15N falling from 6.77 to 3.10 mm/day while the large-scale rain rises from 0.24 to 1.21 mm/day",
+  "threshold": "The scheme's target is RH_BM of saturation at the parcel's temperature. With saturation rising by about 6 percent a kelvin, a target of 0.83 exceeds an rcrit of 0.85 of the surrounding air's saturation wherever the parcel is 0.4 K or more warmer than its surroundings, and a target of 0.7 does so from about 3 K [calc, from the two ratios; int]"
+ },
+ "limits": ["each run is one realization at T21 on a 50 m slab sea without heat transport; the new run is a single value of RH_BM beside 0.7, so the response between and beyond the two is unread, and the stratiform rule's threshold makes a straight line between them a first guide only", "the ten-level run at 0.7 still warms by 0.038 K a year, so the 5.98 W/m2 and the shares formed from it move with it; the verdict is provisional by the rules", "the new run's sea ice, 55.1 million km2, feeds back on its temperature and masks cloud over ice in the global shortwave effect; the band 15S to 15N is free of ice in the three ten-level runs", "the model writes one cover for each layer, so the stratiform term is an estimate from each day's mean humidity, an upper one because `mkclouds` first lowers the humidity by the convective cover, and the convective term is read through the days' convective rain; changes of humidity within a day lie outside both", "the share of the shortwave effect that each layer's cover supplies is unread: no radiation calculation was made, and the levels are named by their change of cover", "the fifteen-level set was read at RH_BM 0.7 alone; its loss in the southern mid-latitudes' low group, under B46's thresholds near the ground, is untested by the new run", "the lowest three layers of the Betts-Miller run's other tropical columns hold 0.64, 0.72 and 0.70 of saturation where Kuo's hold 0.75, 0.80 and 0.53; how far the shallow scheme's cap and the relaxation of the lowest level produce that profile is unread", "a model run is a calculation; its distance from the observed Earth is a comparison and validates no physics"],
+ "what_follows": ["the scheme's warm Earth comes from its cloud, and its cloud from the gap between two Earth values, the reference humidity (B42) and the stratiform rule's critical humidity (B46): 0.13 of reference humidity moves the cloud's shortwave effect by 20.07 W/m2 and the settled surface by 15.26 K on ten levels", "a straight line through the two runs places Kuo's cloud effect near RH_BM 0.74 and the observed surface near 0.78 [int]; one run at a value between settles whether the ten-level control then holds the observed Earth as nearly as Kuo's does", "a design run that takes the scheme takes this coupling with it: on the Moon the column convects under 0.165 of Earth's gravity with rcrit laid on sigma across kilometres (B46), so a reference humidity fitted to Earth's cloud carries no assurance there; the acceptance and the decision are the author's"],
+ "proposed_next": [
+  {"run": "the ten-level undiluted run at RH_BM 0.76, thirty years from a cold start", "cost": "about 40 minutes alone or 70 minutes beside other jobs, 14 GB", "settles": "where between 0.7 and 0.83 the cloud's shortwave effect meets Kuo's and whether the surface then settles near the observed 288.0 K"},
+  {"run": "the fifteen-level undiluted run at the value the ten-level run supports", "cost": "about 100 minutes, 16 GB", "settles": "whether the fifteen levels' loss between 60S and 30S answers to the same entry"},
+  {"run": "no model run: the flags `icclev` and the two terms of `mkclouds` written by a diagnostic patch, read on a year of each scheme", "cost": "a patch of some twenty lines with its test, and two one-year runs of 2 minutes each", "settles": "the split of the written cover between the convective and the stratiform term, which this record estimates"}
+ ],
+ "proposed_defect_entry": {
+  "waits_on": "a decision; notes/defect_log.md is unchanged by this record",
+  "number": "B48 (the next free number)",
+  "title": "PlaSim's cloud rule under the simplified Betts-Miller scheme: the reference humidity against the stratiform threshold (L; open)",
+  "earth_form": "`mksbm` relaxes each layer of a convecting column, the lowest level included, toward `RH_BM` of saturation at the parcel's temperature, and `mkclouds` forms stratiform cover from a humidity above `rcrit`, 0.85 or more. The cloud of a convecting column therefore follows the gap between two Earth values: at `RH_BM` 0.7 the column sits under the threshold, at 0.83 at or above it. The scheme was written for an idealized model [lit, to verify: Frierson 2007], and its pairing with PlaSim's cloud rule is the lab's",
+  "found": "2026-12-03 (lab/design/gap_series.md, section 16; lab/validation/earth_bm_cloud_loss.json)",
+  "fix": "none adopted; `RH_BM` is a namelist entry",
+  "effect": "On the released ten levels the corrected Earth control settles at 291.88 K under Kuo's scheme, at 297.58 K (still warming by 0.038 K a year) under the undiluted Betts-Miller scheme at `RH_BM` 0.7 and at 282.32 K at 0.83, against an observed 288.0 K; the cloud's shortwave effect reads -49.52, -43.54 and -63.61 W/m2, and the loss at 0.7 lies between 30S and 30N. One realization each",
+  "status": "open"
+ },
+ "raw_output": {"where": "agents/earth_corrected/runs/earth_corr_bm_000_n1_rh083 on the compute machine", "only_copy": true},
+ "full_record": {"where": "agents/bm_cloud/ on the research drive (rules.md, bands.json, split.json, summary.json, verdict.json, reduced/, logs/, prepared/, scripts/, source/rainmod.f90, state.txt)"}
+}

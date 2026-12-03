@@ -1766,6 +1766,68 @@ RCEMIP's authors and states nothing about the Moon's real climate.
 raining points, as ERA5's are selected, takes the 1 km run's six-hourly 3D fields (4.9 GB, or about 1 GB for every
 fifth) and waits on the author's word.
 
+## 16. Where the Betts–Miller scheme loses cloud on Earth, 3 December 2026
+
+This section takes the second of the three steps that close section 12: where the undiluted Betts–Miller runs lose the
+cloud that Kuo's runs hold, read without a model run from years 21 to 30 of section 12's four Earth runs by level and
+latitude band, from the daily records of years 26 to 30 on ten levels, and from the build's `rainmod.f90`. One new run,
+under rules fixed before its output was read (`lab/validation/earth_bm_cloud_loss.json`), repeats the ten-level
+undiluted run with the reference humidity `RH_BM` at 0.83, section 6's figure for ERA5's raining layer, in place of 0.7
+(B42); its 33 input files differ in that entry alone, and its thirty years took 68 minutes [code].
+
+**On ten levels the loss lies between 30°S and 30°N.** The cloud's shortwave effect at the top, absorbed sunlight less
+clear-sky absorbed sunlight, reads −49.52 W/m² under Kuo's scheme and −43.54 W/m² under the Betts–Miller scheme at 0.7;
+of the 5.98 W/m² between them the bands from 30°S to 30°N contribute 7.35 W/m², 5.86 W/m² of it from 15°S to 15°N, while
+poleward of 30° the cloud over the retreating ice reflects 1.37 W/m² more [calc]. Of the 9.55 W/m² more sunlight that
+the Betts–Miller run absorbs, the clear sky poleward of 30°, where sea ice falls from 20.4 to 7.0 million km², takes in
+3.35 W/m², so ice and snow account for at most 0.35 of the change [calc]. On fifteen levels the 6.70 W/m² divides into
+3.86 W/m² between 30°S and 30°N and 3.74 W/m² between 60°S and 30°S, in the low group [calc].
+
+| 15°S to 15°N, years 21 to 30: cover; humidity | σ 0.12 (`rcrit` 0.88) | 0.21 (0.85) | 0.32 (0.85) | 0.44 (0.85) | 0.57 (0.85) | 0.70 (0.85) | 0.82 (0.85) | 0.92 (0.92) | 0.98 (0.98) |
+|---|---|---|---|---|---|---|---|---|---|
+| Kuo | 0.171; 0.52 | 0.167; 0.61 | 0.085; 0.59 | 0.050; 0.54 | 0.057; 0.59 | 0.067; 0.62 | 0.089; 0.67 | 0.155; 0.87 | 0.011; 0.80 |
+| Betts–Miller, `RH_BM` 0.7 | 0.173; 0.51 | 0.114; 0.62 | 0.042; 0.53 | 0.019; 0.51 | 0.022; 0.55 | 0.049; 0.66 | 0.108; 0.73 | 0.063; 0.74 | 0.006; 0.65 |
+| Betts–Miller, `RH_BM` 0.83 (new) | 0.069; 0.46 | 0.195; 0.56 | 0.133; 0.56 | 0.087; 0.58 | 0.053; 0.52 | 0.117; 0.71 | 0.345; 0.85 | 0.101; 0.83 | 0.005; 0.72 |
+
+**Both terms of the cloud rule lose cover, and the code leaves neither out.** `mkclouds` spreads a convective cover that
+grows with the logarithm of the scheme's rain over the layers the scheme flags and adds the stratiform term above
+`rcrit`; `kuo` and `mksbm` both set the rain, the flags and the layer count it takes (lines 1291 to 1314 and 1707 to
+1711 of the build's file) [code]. The humidity they hand over differs: `mksbm` relaxes each layer of a convecting
+column, the lowest included, toward `RH_BM` of saturation at the parcel's temperature (line 1674), so between 20°S and
+20°N its columns raining 5 mm/day or more hold 0.63 to 0.77 of saturation from σ 0.32 to 0.92 and reach `rcrit` on 0.01
+to 0.13 of their days, where Kuo's hold 0.68 to 0.95 and reach it on 0.22 to 0.78 [calc]. The Betts–Miller scheme also
+rains on 0.32 of the tropics' cell-days, at 17.6 mm/day, where Kuo's rains on 0.76 at 6.1 mm/day, so the convective
+cover of the days' rain averages 0.16 against 0.28 [calc].
+
+| Years 21 to 30, ten levels | Surface, K (trend, K a year) | Cloud's shortwave effect, W/m²: globe; 15°S to 15°N | Cloud cover | Absorbed sunlight; outgoing infrared, W/m² | Sea ice, million km² | Vapour, kg/m² | Rain, mm/day | Tropical sea, K |
+|---|---|---|---|---|---|---|---|---|
+| Kuo | 291.88 (+0.002) | −49.52; −65.70 | 0.506 | 240.20; 240.52 | 20.4 | 38.6 | 3.31 | 304.49 |
+| Betts–Miller, `RH_BM` 0.7 | 297.58 (+0.038) | −43.54; −45.22 | 0.453 | 249.75; 250.09 | 7.0 | 57.2 | 4.15 | 308.19 |
+| Betts–Miller, `RH_BM` 0.83 (new) | 282.32 (−0.003) | −63.61; −89.60 | 0.574 | 218.58; 218.97 | 55.1 | 22.4 | 2.62 | 297.16 |
+| Observed | 288.0 | | 0.68 | 240.9; 240.1 | 20.9 | 25 | 2.7 | 299.6 |
+
+**By the rules the humidity target is the cause, and at 0.83 it passes Kuo's cloud; the verdict is provisional.** The
+new run settles at 282.32 K, 5.68 K below the observed surface, where Kuo's run stands 3.88 K and the run at 0.7 9.58 K
+above it. Its cloud returns 3.35 times the 5.98 W/m² lost and 2.17 times the loss of the ice-free band from 15°S to
+15°N, and its surface falls 2.68 times the 5.70 K between the existing runs; the run at 0.7 still warms by 0.038 K a
+year, which leaves the verdict provisional [calc]. The cover returns through the stratiform term, the raining columns
+reaching `rcrit` on 0.51 to 0.88 of their days from σ 0.32 to 0.82 and the layer at σ 0.82 holding a cover of 0.345,
+while the scheme rains on 0.15 of the tropics' cell-days and the layer at σ 0.92 stays under Kuo's [calc].
+
+**Limits.** Each run is one realization at T21, and with a single new value of `RH_BM` the response between 0.7 and
+0.83 is unread. The model writes one cover for each layer, so the stratiform term is an upper estimate from each day's
+mean humidity and each layer's share of the shortwave effect is unread; the new run's ice feeds back on its temperature,
+and the fifteen levels were read at 0.7 alone. Frierson wrote the scheme for an idealized model [lit, to verify]; its
+pairing with PlaSim's cloud rule is the lab's.
+
+**What follows for the Open Moon's design run** [int; prop]. The scheme warms Earth through its cloud, and the gap
+between two Earth values, the reference humidity (B42) and the critical humidity (B46), sets that cloud: 0.13 of
+reference humidity moves the cloud's shortwave effect by 20.07 W/m² and the settled surface by 15.26 K. A straight line
+through the two runs places Kuo's cloud effect near 0.74 and the observed surface near 0.78, across a threshold; a
+ten-level run at 0.76 (about 40 minutes alone, 14 GB) would show whether the scheme then holds the observed Earth as
+nearly as Kuo's does. On the Moon the same two Earth values would set the cloud of a column that convects under lunar
+gravity. The record proposes a defect-log entry, which waits with each run on the author's word.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
