@@ -1539,8 +1539,12 @@ reads as shallow. Mark 2's share is a projection on two end members: 96 of the 2
 reaches 0.75 and θ_e alone gives 0.50, so a minor share of mixed-layer air in the low cloud stays open. The main mass's
 updraught bases hold 0.53 g/kg of precipitating water, so their reading rests on θ_e. The parcel is pseudo-adiabatic
 and liquid and rises through box means, the budget's terms are instants 3 hours apart with patch 17's term taken from
-the input file, and the readings beside the marks were chosen after the marks were read. Each reading is an
-observation of this run under its imposed forcing and makes no statement about the Moon's real climate.
+the input file, and the readings beside the marks were chosen after the marks were read. The budget's sum leaves out
+the three terms CM1 writes as turbulent transport (`qvb_vturbr`, `qvb_vturbs`, `qvb_vturbd`), which the later record
+lists beside it: in each part of the day, at 1 km and from 8 to 12 km, they equal the sum of the resolved motion, the
+implicit diffusion and the boundary-layer scheme within 0.13 g/kg per day, as a second count of the same transport
+would [calc; int]. Each reading is an observation of this run under its imposed forcing and makes no statement about
+the Moon's real climate.
 
 **The other four sea boxes.** The same rules and readers, unchanged, read the study's other boxes
 (`lab/validation/cloud_origin_other_boxes.json`) and return this section's readings for `sea_imposed` byte for byte.
@@ -1591,6 +1595,20 @@ near the surface air's saturation level, and the same tracer in the imposed box 
 about 0.6 hours) would measure it for the high base. A repeat of the imposed box with patch 17's vapour tendency
 removed above 3 km (118 model days, about 1.5 hours alone on 4 threads) would test whether the imposed moistening sets
 the level the convection starts from. Each run waits on the author's word.
+
+**Where this line of readings stops, 2 December 2026.** Sections 12 to 14 give the lab three facts about its coupling
+boxes. Under lunar gravity the boxes' surface air saturates on lifting between about 4 and 6 km, so the absence of
+cloud below that level reads the gravity and the air's humidity [calc]. Above it, each box's lowest cloud follows the
+humid layer aloft, which the table of patch 17 and the coupling's ascent build, and each of the five boxes takes that
+table from the GCM's run, so a box's cloud base tests the GCM's low cloud only as far as its forcing is independent of
+the GCM [read; int]. A 2 km grid leaves the first daytime's cloud and rain as the 6 km grid has them [calc]. An
+investigation earns its machine time by moving the lab along (the author's direction of 2 December 2026), and the
+readings and repeats proposed above explain the boxes further while settling no step of `PLAN.md` as it stands [int];
+each therefore stays a noted candidate, and the work returns to the plan's first simulations. One observation goes
+with them for whoever next relies on a box's vapour budget: in the coupled boxes the term CM1 writes as implicit
+vertical diffusion (`qvb_vidiff`) tracks the ascent's term (`qvb_lsw`), and the vertical advection (`qvb_vadv`) tracks
+its negative, to within 0.03 g/kg per day in the night sums, so the budget code that fills those two labels needs a
+reading before either is interpreted [calc; prop].
 
 ## First steps, at the author's word [prop]
 
