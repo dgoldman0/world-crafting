@@ -1542,12 +1542,55 @@ and liquid and rises through box means, the budget's terms are instants 3 hours 
 the input file, and the readings beside the marks were chosen after the marks were read. Each reading is an
 observation of this run under its imposed forcing and makes no statement about the Moon's real climate.
 
-**What follows** [prop]. The same rules can read the coupling study's other sea boxes in minutes, without a run, to see
-whether each box's cloud base follows the moistening it receives aloft. A repeat of the 6 km box to the second sunset,
-45 model days and about 0.6 hours alone on 4 threads, with a passive tracer released in the mixed layer and fields
-every 3 hours through the afternoon, would measure the mixed-layer share of the cloud directly. A repeat with patch
-17's vapour tendency removed above 3 km, 118 model days and about 1.5 hours alone on 4 threads, would test whether the
-imposed moistening sets the level the convection starts from. Each run waits on the author's word.
+**The other four sea boxes.** The same rules and readers, unchanged, read the study's other boxes
+(`lab/validation/cloud_origin_other_boxes.json`) and return this section's readings for `sea_imposed` byte for byte.
+Each coupled box makes its own large-scale ascent under a table of patch 17 that moistens every level [read: the runs'
+namelists].
+
+| Afternoons of solar days 2 to 4 | `sea_imposed` | `sea_dgw_self` | `sea_dgw` | `sea_dgw_planet` | `sea_wtg` |
+|---|---|---|---|---|---|
+| Large-scale ascent [read] | the GCM's mean wind, imposed | damped gravity wave against the imposed box's own mean | damped gravity wave against the GCM's air, at the site's footprint | the same wave at the Moon's radius | weak temperature gradient against the GCM's air |
+| Rain over solar days 2 to 4, mm/day | 1.03 | 0.14 | 0.30 | 0.25 | 0.0001 |
+| Fields and columns: low class; main class | 12, 238; 13, 371 | 5, 84; 4, 55 | 6, 144; 3, 11 | 3, 39; 1, 3 | none; none |
+| Mark 1, low class: base, km; its height above the lowest level's saturation level, km; reading | 10.9; 6.5; aloft | 12.7; 7.2; aloft | 7.9; 3.4; undecided (3 fields surface, 3 aloft) | 7.3; 3.3; surface (2 of 3 fields) | |
+| Mark 2, low class: total water at the updraught bases, in the mixed layer and in the 3 km under the bases, g/kg; share; reading | 11.7, 14.4, 11.1; 0.20; aloft | 10.2, 13.4, 10.5; −0.08; aloft | 13.9, 15.0, 14.7; −0.06; aloft | 15.4, 15.6, 15.9; −0.03; aloft | |
+| Mark 3, low class: root, km; columns rooted in the mixed layer; reading | 7.9; 7 of 238; aloft | 10.9; 0 of 84; aloft | 7.9; 0 of 144; aloft | 6.7; 0 of 39; aloft | |
+| Verdict by the rules | moist air aloft | moist air aloft | moist air aloft | undecided | undecided |
+| Lowest cloud of the three-hourly outputs: outputs of 177 that hold it below 15 km; its height, km | 118; 11.8 | 36; 12.7 | 47; 7.3 | 21; 7.9 | 58; 9.3 |
+| Level of least lift to saturation between 2 and 15 km, km; that lift, km | 11.8; 1.7 | 11.8; 3.1 | 6.2; 1.8 | 5.7; 1.4 | 8.6; 0.5 |
+| CAPE and inhibition of the lowest level's parcel; CAPE of parcels from 7.9 and 10.0 km, J/kg | 1,882, 63; 1,066, 980 | 1,882, 62; 535, 579 | 433, 21; 15, 0 | 546, 24; 0, 0 | 75, 15; 17, 0 |
+| Vapour from 8 to 12 km, g/kg; the table's and the ascent's terms there; the same terms at 0.95 km, g/kg per day | 11.1; +0.27, −0.04; −1.46, +0.36 | 10.0; +0.30, +0.15; −1.26, +0.05 | 10.9; +0.30, +0.34; −1.26, +0.07 | 10.2; +0.30, +0.14; −1.26, +0.03 | 11.5; +0.30, +0.07; −1.26, +0.14 |
+
+**`sea_dgw_self` and `sea_dgw` read moist air aloft; `sea_dgw_planet` and `sea_wtg` are undecided.** `sea_dgw_self`
+repeats the imposed box's reading at each pair of thresholds. In `sea_dgw` the low base stands 1.7 km above the mixed
+layer's highest saturation level, against mark 1's band of 1.5 km, and at an ascent of 0.1 m/s mark 1 reads surface,
+which leaves the low class undecided, as it is in `sea_dgw_planet`, whose 39 columns fall in one afternoon. At night,
+which decides nothing, these two boxes hold cloud 1.1 and 1.4 km above the surface air's saturation level in 246 and
+318 of 354 outputs, convective in 19 and 34 of 45 fields, where mark 1 reads surface, mark 2 mixed and mark 3 aloft:
+none of 83 columns and 17 of 171 are rooted in the mixed layer. `sea_wtg` holds layer cloud at 9.3 km, in up to 599 of
+1,024 columns, none of whose 1,603 cloudy points rises at 0.5 m/s [calc].
+
+**Each box's lowest cloud follows the humid layer aloft, whose height the coupling sets.** In the afternoons the lowest
+cloud stands at, or up to 2.2 km above, the level of least lift, while the lowest level's air saturates between 4.2 and
+5.6 km in all five boxes [calc]. The table moistens the layer from 8 to 12 km alike, and each coupling's ascent
+moistens a different layer: the wave run against the GCM's air adds 0.33 to 0.40 g/kg per day at 6.7 to 7.9 km in the
+afternoons of `sea_dgw`, whereas `sea_dgw_self` holds the imposed box's dry layer (relative humidity 0.53 to 0.64 from
+2.5 to 8 km) and its high base [calc]. Where the humid layer lies 1 to 3 km above the surface air's saturation level,
+the two origins differ by 2.3 to 4.3 yardsticks and mark 3 alone separates them [int].
+
+**Limits of the four readings.** The verdicts rest on 5 and 4 afternoon fields in `sea_dgw_self`, 6 and 3 in `sea_dgw`
+and 3 and 1 in `sea_dgw_planet`, under classes fixed for `sea_imposed`; the level of least lift was chosen after the
+marks were read, and the term that keeps the air from 4.8 to 6.7 km humid through the nights is unread. Each reading is
+an observation of its run under its coupling and makes no statement about the Moon's real climate.
+
+**What follows** [prop]. Reading the coupled boxes' table by height and the vapour budget from 4 to 8 km, minutes
+without a run, would split the humid layer's moistening between the table and the wave. A repeat of `sea_dgw_planet` to
+its second sunrise (59 model days, about 0.8 hours alone on 4 threads at the imposed box's rate) with a passive tracer
+released in the mixed layer and fields every 3 hours through one night would measure the mixed-layer share of the cloud
+near the surface air's saturation level, and the same tracer in the imposed box to its second sunset (45 model days,
+about 0.6 hours) would measure it for the high base. A repeat of the imposed box with patch 17's vapour tendency
+removed above 3 km (118 model days, about 1.5 hours alone on 4 threads) would test whether the imposed moistening sets
+the level the convection starts from. Each run waits on the author's word.
 
 ## First steps, at the author's word [prop]
 
