@@ -1,0 +1,96 @@
+# The ridge study, stage (a) of the terrain study (lab/design/terrain.md): dry air of constant stability and wind
+# meeting a two-dimensional ridge under the Moon's gravity, beside the same case under CM1's Earth gravity with every
+# length and time scaled by the ratio of the two gravities, at three values of N h / U. Under exact similarity the
+# dry flow of each pair is one flow in scaled coordinates, so a pair's difference measures what the code holds at
+# Earth's scale. The lunar values follow the first reading of the GCM's output
+# (lab/validation/terrain_regimes.json): winds of 1 to 3 m/s and a stability near 0.002 per second below 8 km.
+# Draft schema 0; written and checked by the lab's commands, run at the author's word.
+#
+# A ridge case states its lengths, times and rates as they apply under the study's world, the Moon. Its table
+# `ideal` names its gravity: "world", or a number of m/s2, under which the writer scales every length and time by
+# g_world / g and every rate by g / g_world and keeps the wind, the temperature and the surface pressure
+# (lab/worldlab/cm1_ridge.py). The case runs dry, with no radiation, surface flux, boundary layer or rotation, so
+# its physics are stated as 'none'; the forced boxes' tables of cm1/defaults stay in its settings unread.
+
+schema = "worldlab.study/0"
+id = "ridge-similarity"
+scenario = "moon/open-moon"
+
+[crm.moon_nh05]
+model = "cm1"
+extends = "cm1/defaults"
+kind = "ridge"
+columns = { nx = 500, ny = 1 }                   # 500 km along x, the crest 20 half-widths from each open boundary
+keep_restarts = 2
+purpose = "N h / U = 0.5 under the Moon's gravity: the air crosses, and its waves are read against linear theory"
+
+[crm.moon_nh05.ideal]
+gravity_m_s2 = "world"                           # the Moon's, 1.6242 m/s2
+turbulence = "tke"                               # CM1's TKE scheme, for the mixing where waves break
+
+[crm.moon_nh05.ideal.ridge]
+shape = "witch-of-agnesi"                        # h / (1 + (x/a)^2)
+height_m = 625.0                                 # h: N h / U = 0.5
+half_width_m = 12500.0                           # a: N a / U = 10, a hydrostatic ridge
+
+[crm.moon_nh05.ideal.base]
+wind_m_s = 2.5                                   # U, near the rms wind of the GCM's lowest six levels
+stability_per_s = 0.002                          # N, the GCM's night median over land below 3 to 8 km; isothermal air
+                                                 # at 300 K holds 0.00296 under the Moon's gravity
+surface_temperature_k = 300.0                    # at the scenario's surface pressure, 1,215.9 hPa
+
+[crm.moon_nh05.ideal.grid]
+column_m = 1000.0                                # 12.5 columns to a half-width
+level_m = 125.0                                  # 63 levels to a vertical wavelength, 2 pi U / N = 7.85 km
+top_m = 30000.0                                  # 240 levels
+damping_base_m = 18000.0                         # the Rayleigh layer: 1.5 wavelengths deep, from 2.0 or more above the crest
+damping_rate_per_s = 0.00055                     # CM1's 1/300 per second times g/9.81, as cm1/defaults has it
+time_step_s = 20.0                               # fixed, so that a pair takes the same count of steps
+
+[crm.moon_nh05.ideal.run]
+length_s = 250000.0                              # 50 a / U, 2.9 days
+segment_s = 25000.0
+restart_s = 25000.0
+output_s = 5000.0                                # the fields each a / U
+stats_s = 500.0
+
+[crm.moon_nh05.set]
+"physics.microphysics" = "none"                  # dry air (imoist = 0)
+"physics.radiation" = "none"
+"physics.surface_layer" = "none"                 # free slip over the ridge, no surface flux
+"physics.pbl" = "none"
+
+[crm.moon_nh10]
+extends = "moon_nh05"
+purpose = "N h / U = 1.0 under the Moon's gravity: past the onset of breaking over a hydrostatic ridge, read for the drag and the downslope wind"
+
+[crm.moon_nh10.set]
+"ideal.ridge.height_m" = 1250.0
+
+[crm.moon_nh20]
+extends = "moon_nh05"
+purpose = "N h / U = 2.0 under the Moon's gravity: the low air blocked upstream, read for the depth and the reach of the blocked layer"
+
+[crm.moon_nh20.set]
+"ideal.ridge.height_m" = 2500.0
+
+[crm.earth_nh05]
+extends = "moon_nh05"
+purpose = "the twin of moon_nh05 under CM1's Earth gravity: every length and time times 0.1656, a ridge 103 m high and 2.07 km in half-width under N = 0.0121 per second"
+
+[crm.earth_nh05.set]
+"ideal.gravity_m_s2" = 9.81
+
+[crm.earth_nh10]
+extends = "moon_nh10"
+purpose = "the twin of moon_nh10 under CM1's Earth gravity, a ridge 207 m high"
+
+[crm.earth_nh10.set]
+"ideal.gravity_m_s2" = 9.81
+
+[crm.earth_nh20]
+extends = "moon_nh20"
+purpose = "the twin of moon_nh20 under CM1's Earth gravity, a ridge 414 m high"
+
+[crm.earth_nh20.set]
+"ideal.gravity_m_s2" = 9.81

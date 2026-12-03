@@ -30,6 +30,11 @@ a run's folder (model/ and inputs/*topography*.sra); a case forced by its study'
 lab's runs of block 3. A coupled reference may be another case's own domain mean by local time (`from_case`), which
 waits on that case's run (worldlab.cm1_read).
 
+Beside the thin path. A case of kind 'ridge', dry air of constant stability and wind over a two-dimensional ridge with
+its own base state and no forcing run, is written by `worldlab.cm1_ridge`, to which `values`, `case_key`, `assess` and
+`write_case` hand it; its folder, its header and its record's run, grid and build take the forms above, so that the
+commands and the job wrapper serve both (lab/design/terrain.md).
+
 The registry. Every CM1 entry is evaluated on the case's world, scenario, resolved settings and quantities, among
 them the build's compiled gravity against the world's (B1), the soil's layer against the day's depth, the box's
 ground pressure against RRTMG's tables (B22) and the damping layer's clearance above the GCM's convection; an entry
@@ -58,6 +63,7 @@ SCHEMA = 'worldlab.case.cm1/0'
 DAY_S = derive.DAY_S
 TEMPLATE = cm1_builds.TREE + 'run/config_files/cpm_RadConvEquil/namelist.input'   # CM1's radiative-convective case
 KINDS = ('box',)
+IDEAL_KINDS = ('ridge',)                     # the idealized cases, which worldlab.cm1_ridge writes
 SURFACES = ('sea',)
 # The physics of the thin path's cases: Morrison's rain (ptype 5), RRTMG (radopt 2), the MM5 surface layer over a
 # sea held at the GCM's temperature (sfcmodel 2, oceanmodel 1) and CM1's simple boundary layer (ipbl 2).
@@ -94,11 +100,12 @@ EVIDENCE = ('the inputs of a CM1 case, written from the lab\'s specifications an
 
 # The namelist.
 
-def template(archive: Path = cm1_builds.ARCHIVE) -> str:
-    """CM1's radiative-convective namelist from the pinned archive, from which every case's starts."""
+def template(archive: Path = cm1_builds.ARCHIVE, member: str = TEMPLATE) -> str:
+    """A namelist of CM1's own from the pinned archive, from which a case's starts: the radiative-convective case's
+    for a forced box, or the `member` an idealized case names."""
     data = _verified(str(archive), str(PINS))
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tar:
-        return tar.extractfile(TEMPLATE).read().decode()
+        return tar.extractfile(member).read().decode()
 
 
 def fortran(value) -> str:
@@ -323,9 +330,21 @@ def sunlight_w_m2(model: Path) -> float:
 
 # The case's values.
 
+def _ideal(library: Library, study_id: str, name: str):
+    """The module that writes the case where its kind is an idealized one (IDEAL_KINDS), or None for a forced box."""
+    item = library.study(study_id).crm.get(name)
+    if item is not None and item.settings.get('kind') in IDEAL_KINDS:
+        from . import cm1_ridge
+        return cm1_ridge
+    return None
+
+
 def values(library: Library, study_id: str, name: str) -> dict:
     """Everything a case's key and files follow from but the forcing's output: the resolved item, its world and
     scenario, its derived and scaled values, its grid, the build's settings and macros, and its read set."""
+    ideal = _ideal(library, study_id, name)
+    if ideal is not None:
+        return ideal.values(library, study_id, name)
     study = library.study(study_id)
     if name not in study.crm:
         raise SpecError(f'{study_id}: holds no CM1 case {name!r}')
@@ -450,6 +469,9 @@ def case_key(library: Library, study_id: str, name: str, *, store: Path) -> dict
     """The case's key and the inputs it hashes, before anything is written: its producer, its build's key, the forcing
     run's files by digest with the years and site it reads, an upstream case's run where its reference is that run's,
     its settings' hash, its read set and the environment's class."""
+    ideal = _ideal(library, study_id, name)
+    if ideal is not None:
+        return ideal.case_key(library, study_id, name, store=store)
     v = values(library, study_id, name)
     build_inputs, _ = cm1_builds.gather(v['settings'], macros=v['macros'])
     found = forcing_folder(v['settings'], v['where'])
@@ -637,6 +659,10 @@ def assess(library: Library, study_id: str, name: str, *, store: Path, overrides
            registry_entries: list | None = None) -> dict:
     """A case's key, its forcing at the site (computed once and cached in the store) and the registry's checks on its
     context, before anything is written; the checks stop nothing here."""
+    ideal = _ideal(library, study_id, name)
+    if ideal is not None:
+        return ideal.assess(library, study_id, name, store=store, overrides=overrides,
+                            registry_entries=registry_entries)
     from climate.crm import gcm_site as gs
     keyed = case_key(library, study_id, name, store=Path(store))
     v, found = keyed['values'], keyed['forcing']
@@ -661,6 +687,10 @@ def write_case(library: Library, study_id: str, name: str, *, store: Path, overr
                registry_entries: list | None = None) -> Path:
     """The case's folder in the store, written where the store lacks it, and named in the index. Refused where the
     registry stops it without an override (registry.Refused), and wherever gcm_site refuses its forcing."""
+    ideal = _ideal(library, study_id, name)
+    if ideal is not None:
+        return ideal.write_case(library, study_id, name, store=store, overrides=overrides,
+                                registry_entries=registry_entries)
     from climate.crm import gcm_site as gs
     store = Path(store)
     keyed = case_key(library, study_id, name, store=store)
@@ -751,8 +781,8 @@ def write_case(library: Library, study_id: str, name: str, *, store: Path, overr
 
 
 def _write(target: Path, texts: dict, header: dict, record: dict) -> None:
-    """The case's files and case.json written into a temporary folder beside `target`, made read-only and moved into
-    place whole; a case of the same key that lands first stands."""
+    """The case's files, each a text or the bytes of a binary file, and case.json written into a temporary folder
+    beside `target`, made read-only and moved into place whole; a case of the same key that lands first stands."""
     target.parent.mkdir(parents=True, exist_ok=True)
     partial = Path(tempfile.mkdtemp(prefix=f'.{target.name}.part-', dir=target.parent))
     try:
@@ -760,7 +790,10 @@ def _write(target: Path, texts: dict, header: dict, record: dict) -> None:
         for name, text in texts.items():
             path = partial / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
+            if isinstance(text, bytes):
+                path.write_bytes(text)
+            else:
+                path.write_text(text)
             files[name] = stages.sha256_file(path)
         header['files'] = files
         stages.write_json(partial / 'case.json', dict(header=header, record=record))

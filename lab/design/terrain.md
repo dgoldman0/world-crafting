@@ -113,3 +113,49 @@ for a case's ground.
 revisits; a change to the GCM's terrain or to its drag; global or regional runs beyond one barrier; ocean waves at a
 coast; dust; the electrified build; and a comparison with observed mountain waves on Earth, which would validate
 CM1's terrain dynamics and belongs to the Earth control.
+
+## 4. Stage (a) as written
+
+The study file `lab/studies/ridge-similarity.toml` holds three lunar cases and their twins [code]. The lunar wind
+stands near the rms of the GCM's low levels and the stability at the night median of section 2; the ridge is
+hydrostatic (N a / U = 10), and its waves are short against the scale height (0.15 H).
+
+| | Moon | Twin |
+|---|---|---|
+| Gravity | 1.6242 m/s² | 9.81 m/s² |
+| Wind U; stability N | 2.5 m/s; 0.002 per second | 2.5 m/s; 0.01208 per second |
+| Half-width a; heights h for N h / U = 0.5, 1, 2 | 12.5 km; 625, 1,250, 2,500 m | 2.070 km; 103.5, 207.0, 413.9 m |
+| Grid | 500 columns of 1,000 m; 240 levels of 125 m to 30 km | 500 columns of 165.6 m; 240 levels of 20.70 m to 4.967 km |
+| Vertical wavelength 2πU/N | 7.85 km, 63 levels | 1.300 km, 63 levels |
+| Rayleigh layer | from 18 km at 0.00055 per second | from 2.980 km at 0.003322 per second |
+| Step; length | 20 s; 250,000 s, 50 a/U, in 12,500 steps | 3.311 s; 41,392 s in 12,500 steps |
+
+`lab/worldlab/cm1_ridge.py` writes a case of kind `ridge` beside the thin path, and `worldlab.cm1` hands it such a
+case, so that the lab's commands, keys, store and job wrapper serve it as they serve a forced box. A case states its
+lengths, times and rates as they apply under its study's world, and a case that names another gravity is written as
+the twin: each length and time times g_world/g, each rate times its inverse, the wind, the temperature and the
+surface pressure kept. The writer gives CM1 the ridge h/(1 + (x/a)²) as a file of heights, a sounding of constant N
+and U from a stated ground temperature at the scenario's surface pressure, and CM1's own mountain-wave namelist with
+the case's entries: dry air, no radiation, surface flux, boundary layer or rotation, open lateral boundaries under
+the Durran–Klemp condition, a Rayleigh layer under the top that relaxes toward the base state, the TKE closure and a
+fixed step. CM1 r22.0 takes these through its own options, `itern = 4` for the heights and `isnd = 7` for the
+sounding, so the case adds no patch to the lab's series (`models/cm1/README.md`, "Terrain from CM1's own options").
+
+The gravity reaches CM1 compiled into its build, since registry entry B1 stops a case that hands another gravity
+through the namelist until plan stage 3 has checked that build. A pair therefore takes two builds, the lunar build of
+the lab's boxes and one at 9.81 m/s². The registry is evaluated on what a ridge case runs: its gravity, its build's
+gravity and its stated physics, all 'none'; `cm1_damping_clearance_m` holds the height of the Rayleigh layer's base
+above the crest; and the three warnings that read the soil, RRTMG's pressures and the planet's curvature are
+reported unevaluated.
+
+The writer refuses a case with physics other than 'none', a domain with more than one row, a crest nearer than ten
+half-widths to an open boundary, a Rayleigh layer that begins less than one vertical wavelength above the crest or
+is thinner than one, a top that holds no whole number of levels, intervals that hold no whole number of steps, a
+forcing run and a variant. Moisture, another ridge shape, real relief, three dimensions, rotation and a land surface
+stay refused until their stages.
+
+Evidence state: the tests of `lab/tests/test_cm1_ridge.py` pin the values, the twin's scaling, the files and
+entries, the refusals and the registry's checks, and they run a ridge of 32 columns for twenty steps on the lab's
+lunar build where the store holds it; `lab/tests/test_jobs.py` runs a case without nudging windows through the
+wrapper. These check the set-up. The marks of section 3 are unread until the runs, and a reader of the fields for
+the drag, the blocked layer and the wavelength comes with them [prop].

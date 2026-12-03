@@ -9,8 +9,8 @@ starts at, numbering them on from the counts its restart holds, and it writes ea
 number, also taken from the restart, so that a record past the restart's is written over. A run interrupted and
 resumed thus writes the same bytes as a run without the interruption.
 
-It checks that nudging window 1 holds its start, as the wrapper writes the windows, and stops without the normal end
-where window 1 misses it. Environment: STANDIN_SLEEP (s a step), STANDIN_SIGNAL_PARENT (`<model time>:<signal>`, at
+Where the run's folder holds nudging windows, it checks that window 1 holds its start, as the wrapper writes the
+windows, and stops without the normal end where window 1 misses it. Environment: STANDIN_SLEEP (s a step), STANDIN_SIGNAL_PARENT (`<model time>:<signal>`, at
 which it signals the process that started it, as a machine going down or a user stops the wrapper), STANDIN_STOP_FILE_AT
 (a model time at which it writes a STOP file beside itself) and STANDIN_STOP (a stop message, printed with status 0,
 as the lab's patches stop CM1).
@@ -60,11 +60,14 @@ def main():
         t, x, nwrite, ndiag, nrec = struct.unpack('<dd3q', Path(f'cm1rst_t{rstnum:06d}_s.dat').read_bytes())
     else:
         t, x, nwrite, ndiag, nrec = 0.0, 1.0, 0, 0, 0
-    window = Path('lsnudge_0001.dat').read_text().splitlines()[1].split()
-    if not float(window[0]) <= t < float(window[1]):
-        print(f'stand-in: window 1 spans {window}, which misses the start at {t}')
-        return 0
-    print(f'stand-in: starting at {t} s from window 1 of {len(list(Path(".").glob("lsnudge_*.dat")))}')
+    if Path('lsnudge_0001.dat').exists():
+        window = Path('lsnudge_0001.dat').read_text().splitlines()[1].split()
+        if not float(window[0]) <= t < float(window[1]):
+            print(f'stand-in: window 1 spans {window}, which misses the start at {t}')
+            return 0
+        print(f'stand-in: starting at {t} s from window 1 of {len(list(Path(".").glob("lsnudge_*.dat")))}')
+    else:                                       # a case that nudges toward nothing, as an idealized one
+        print(f'stand-in: starting at {t} s with no window')
     write_ctl()
     t0 = t
     if not irst:

@@ -13,7 +13,9 @@ each run that uses it.
 
 **State (2026-10-19): plan stages 1 and 2 passed; the waterworld study planned as stages 9 to 13, with stage 9
 under way. Since 2026-11-18 the thin path of stages 3, 4, 6 and 7 builds CM1, writes a forced site box's case, checks
-it against the registry and runs it in segments under the lab's own bookkeeping ([design/plan.md](design/plan.md)).**
+it against the registry and runs it in segments under the lab's own bookkeeping ([design/plan.md](design/plan.md)).
+Since 3 December 2026 the same commands write and run an idealized case beside the thin path, dry air over a
+two-dimensional ridge at any gravity ([design/terrain.md](design/terrain.md)).**
 
 The commands, from the repository's root, with the lab's Python environment (`lab/local.toml`, `[roots] env`):
 
@@ -25,7 +27,8 @@ PYTHONPATH=lab:python <env>/bin/python -m worldlab run open-moon-couplings sea_i
 PYTHONPATH=lab:python <env>/bin/python -m worldlab status open-moon-couplings sea_imposed
 ```
 
-`run` resumes from the run's last recorded segment and takes `--override ID=justification` for a registry entry that
+`plan ridge-similarity` lists the ridge study's six cases in the same way, and its `build`, `case` and `run` take a
+case's name as above. `run` resumes from the run's last recorded segment and takes `--override ID=justification` for a registry entry that
 stops it; `stop` ends a run after the segment under way, and `read` gives a box's rain and ascent over solar days.
 
 Following Terluna's comparison of CM1 boxes with the GCM, stage 3 forces CM1 through the whole column, holding the
@@ -106,7 +109,7 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 | [design/terrain.md](design/terrain.md) | The terrain study, proposed on 3 December 2026: how air that meets a ridge, a scarp or a rise in the land moves under low gravity; the similarity argument and what breaks it; a first reading of N h / U for lunar relief of 1 to 8 km from the forcing GCM run's winds and stability ([validation/terrain_regimes.json](validation/terrain_regimes.json)); and the study in three stages, a dry ridge beside its scaled Earth twin, the same ridge with moisture, and real lunar relief, each with its marks |
 | [worlds/](worlds/) | Seed worlds and scenarios: the Moon with the Open Moon at 1.2 and 1.0 atm, Earth as the control, and Mars with an illustrative 1 bar of Earth-like air; the 1.0 atm scenario and Mars wait as later additions |
 | [configs/](configs/) | Each model's shared defaults, stated for any world: ExoPlaSim's, and CM1's with its variants and its lengths, times and rates given at a reference state |
-| [studies/](studies/) | The Open Moon study: the design case's two GCM runs and three CM1 cases forced from the first, each extending its model's defaults, the subjects of plan stages 2 and 3; and a third GCM run, `design_corrected`, which states the Open Moon's damping and boundary layer as decided on 30 November 2026. The coupling test's study: five sea boxes over the Near-side Sea that test the couplings of a CM1 box to the GCM, run on 30 November 2026 ([validation/coupling_boxes.json](validation/coupling_boxes.json); [design/gap_series.md](design/gap_series.md), section 5). The fine-grid test's study: the coupling study extended by its raining box on a 2 km grid over the same 192 km square, with a third of the time step, run through its first lunar daytime on 2 December 2026 ([validation/fine_grid_box.json](validation/fine_grid_box.json); [design/gap_series.md](design/gap_series.md), section 13) |
+| [studies/](studies/) | The Open Moon study: the design case's two GCM runs and three CM1 cases forced from the first, each extending its model's defaults, the subjects of plan stages 2 and 3; and a third GCM run, `design_corrected`, which states the Open Moon's damping and boundary layer as decided on 30 November 2026. The coupling test's study: five sea boxes over the Near-side Sea that test the couplings of a CM1 box to the GCM, run on 30 November 2026 ([validation/coupling_boxes.json](validation/coupling_boxes.json); [design/gap_series.md](design/gap_series.md), section 5). The fine-grid test's study: the coupling study extended by its raining box on a 2 km grid over the same 192 km square, with a third of the time step, run through its first lunar daytime on 2 December 2026 ([validation/fine_grid_box.json](validation/fine_grid_box.json); [design/gap_series.md](design/gap_series.md), section 13) The ridge study, `ridge-similarity`: three dry two-dimensional ridges under the Moon's gravity at N h / U = 0.5, 1 and 2, each beside its twin under 9.81 m/s² with every length and time scaled by the ratio of the gravities, written on 3 December 2026 and run at the author's word ([design/terrain.md](design/terrain.md), section 4) |
 | [requirements.txt](requirements.txt) | The lab's Python environment, which holds ExoPlaSim and netCDF4, and how to build it; [local.example.toml](local.example.toml) names its folder and the other roots on a machine |
 | [data/manifest.toml](data/manifest.toml) | The data the lab's stages read, each file with its source, size, hash, licence and credit; the lab's copies sit in the store |
 | [registry/](registry/) | A seed of the registry of Earth assumptions: thirty-one entries, twenty under the defect log's ids and eleven named by model, with the thresholds awaiting the author's decision marked "proposed"; `worldlab.registry` evaluates a CM1 case's entries before it is written and before each run |
