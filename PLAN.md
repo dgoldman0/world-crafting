@@ -565,6 +565,29 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     Betts–Miller scheme passes Earth apart from the ten levels' low-cloud layer, and so on the scheme of the
     Open Moon's design run.
   - **Open with the author:** the notice of use that RCEMIP's README asks each user to send through its form.
+- The two Earth runs separated the level set from the scheme on 3 December 2026 (`lab` 1b1d97a;
+  `lab/validation/earth_level_set_and_scheme.json`; `lab/design/gap_series.md`, section 12). Kuo's scheme on
+  fifteen levels ran its thirty years in 96 minutes, and the ten-level undiluted run reached year 30 in 40.
+  - **Surface temperature, years 21 to 30, against an observed 288.0 K.** Kuo's scheme holds 291.88 K on ten
+    levels and 294.33 K on fifteen. The undiluted Betts–Miller scheme holds 297.58 K on ten levels, still warming
+    by 0.04 K a year, and 299.69 K on fifteen. With the mixing at 2.1 it holds 290.25 K on ten levels and
+    299.15 K on fifteen.
+  - **Shares.** The scheme warms Earth by 5.7 K on ten levels and by 5.4 K on fifteen; the level set warms it by
+    2.4 K under Kuo's scheme and by 2.1 K under the undiluted scheme. By rules fixed beforehand, 0.71 of the
+    fifteen-level Earth's 7.81 K over the released configuration belongs to the scheme and 0.29 to the level
+    set, provisionally while the ten-level undiluted run drifts.
+  - **The scheme against Earth.** The undiluted scheme moves eight of the gate's nine quantities away from the
+    observed Earth on each level set, and its cloud reflects 6.0 to 6.7 W/m² less sunlight than the cloud under
+    Kuo's scheme, a loss whose cause is unread. With the mixing at 2.1 the scheme stands 1.6 K below Kuo's run on
+    ten levels and 4.8 K above it on fifteen, so its agreement with the Earth control on ten levels rests on the
+    single low layer's answer to the mixing (B47). As it stands the scheme fails the Earth gate apart from that
+    layer (interpretation). In the lab the scheme is an option under test and the GCM's writer keeps Kuo's
+    scheme by default, so no lab run rests on it yet; Terluna's design climate uses it under its calibrations.
+  - **Open with the author:** whether the scheme can be finished before the Open Moon's design run takes it. Two
+    steps would tell: a reading of where the Betts–Miller runs lose the cloud that Kuo's runs hold, with no
+    model run; and an Earth run with the scheme's reference humidity raised from 0.7 toward the observed 0.83,
+    thirty years on ten levels in about 45 minutes, on the untested reading that a column relaxed toward 0.7
+    stays under the cloud rule's threshold of 0.85. The fallback is Kuo's scheme with its night rain repaired.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). Neither
   this project nor Terluna had studied how air that meets a ridge, a scarp or a rise from low to high land moves
   under lunar gravity: the GCM carries the Moon's terrain in cells about 171 km wide, and the lab's CM1 writer
@@ -576,6 +599,24 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   idealized case with terrain, a dry two-dimensional ridge beside its scaled Earth twin, which belongs to the
   widening of stage 3, and sizing runs of at most 20 minutes of machine time. The full ridge runs wait on the
   author's word.
+  - **The first step is in the lab** (`lab` 85cec49; `lab/design/terrain.md`; `lab/validation/terrain_regimes.json`
+    and `terrain_ridge_sizing.json`).
+  - **The reading corrects the back-of-envelope figure,** which assumed a wind of 10 m/s. Over five settled years
+    of the GCM run that forces the lunar boxes, the low-level winds are 1 to 3 m/s, so the weak stability and the
+    weak wind offset each other and a lunar barrier acts about as an Earth barrier of its own height. The air
+    crosses relief of 1 km by day (median N h / U of 0.39) and goes round it at night (2.2); before relief of
+    3 km and more it goes round or stands blocked through most of the day and all of the night, the afternoon
+    excepted. Relief over 3 km lies within a GCM cell's width over 66% of the surface. The limits: winds
+    averaged over 71 hours at T21, an unknown angle to the barrier, and thresholds cited from memory and marked
+    for verification.
+  - **The code.** The case writer writes a dry two-dimensional ridge at any gravity, with its twin under another
+    gravity by exact similarity and with no patch to CM1; moisture, real relief, three dimensions, rotation and
+    land stay refused. The sizing, about 15 minutes of machine time, found that CM1's sample namelist ramps its
+    subgrid closure over a fixed 1,800 s, which the writer now switches off, after which the pair agrees within
+    a thousandth until the waves break. It names one untested candidate Earth value: a stability threshold of
+    10⁻⁶ per second squared in CM1's TKE scheme, a quarter of the lunar base state's stability squared.
+  - **Open with the author:** stage (a), the lunar ridge beside its Earth twin at N h / U of 0.5, 1 and 2 with a
+    control: seven runs of 29 minutes each on one thread, 3.4 thread-hours and 3.4 GB in all.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
