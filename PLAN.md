@@ -565,6 +565,17 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     Betts–Miller scheme passes Earth apart from the ten levels' low-cloud layer, and so on the scheme of the
     Open Moon's design run.
   - **Open with the author:** the notice of use that RCEMIP's README asks each user to send through its form.
+- A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). Neither
+  this project nor Terluna had studied how air that meets a ridge, a scarp or a rise from low to high land moves
+  under lunar gravity: the GCM carries the Moon's terrain in cells about 171 km wide, and the lab's CM1 writer
+  runs flat cases alone. By a back-of-envelope figure, lunar air is about six times less stable than Earth's for
+  the same temperature structure, so a lunar barrier should act like an Earth barrier one sixth as high, and
+  surface air that must rise 4.4 to 6.2 km to saturate should make little cloud over low terrain. The first
+  step, on the lab's sub-branch `lab-terrain`, holds a design note with the study's stages, a reading of
+  existing output for which lunar relief the air crosses and which it goes round, the case writer's first
+  idealized case with terrain, a dry two-dimensional ridge beside its scaled Earth twin, which belongs to the
+  widening of stage 3, and sizing runs of at most 20 minutes of machine time. The full ridge runs wait on the
+  author's word.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
