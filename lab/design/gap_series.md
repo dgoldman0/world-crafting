@@ -1408,6 +1408,58 @@ and left its state unsaid: in year 10 the undiluted run and the mixing run alrea
 scheme, the undiluted parcel and the mixing on a level set made for Earth with several layers below σ 0.8 (three
 thirty-year runs, about 90 minutes and 35 GB). Each waits on the author's word, and B47 holds the settled result.
 
+**The level set and the scheme separated on Earth, 3 December 2026.** Two runs filled the open corners of the table of
+Kuo's scheme and the undiluted Betts–Miller scheme on ten and on fifteen levels, under rules fixed beforehand
+(`lab/validation/earth_level_set_and_scheme.json`): Kuo's scheme for thirty years from a cold start on the fifteen
+levels, in a folder that differs from the fifteen-level undiluted run's in `NPRC` and the seven Betts–Miller entries
+alone and from the ten-level Kuo control's in `NEQSIG`, `SIGH` and `TFRC` alone, and the ten-level undiluted run
+continued from its restart of year 10, in 96 and 40 minutes side by side without an abort [code]. With W the 7.81 K of
+the fifteen-level undiluted run over the ten-level Kuo run, the rules give the level set the share λ = 0.5 + (K₁₅ −
+B₁₀)/2W of the two new runs' settled temperatures: the warmth belongs to the level set from 0.75, to the scheme up to
+0.25 and to both between.
+
+| Years 21 to 30 | Surface, K (trend, K a year) | Vapour, kg/m² | Rain, mm/day | Tropical sea, K | Sea ice, million km² | Cloud cover; at σ ≥ 0.92; low group | Absorbed sunlight; outgoing infrared, W/m² | Diagnostic at 850 to 500 hPa, years 26 to 30, per km: median; mean column |
+|---|---|---|---|---|---|---|---|---|
+| Fifteen levels, Kuo (new) | 294.33 (+0.012) | 40.6 | 3.42 | 305.87 | 9.9 | 0.540; 0.208; 0.357 | 241.82; 242.04 | −0.006; −0.007 |
+| Ten levels, undiluted (new) | 297.58 (+0.038) | 57.2 | 4.15 | 308.19 | 7.0 | 0.453; 0.175; 0.267 | 249.75; 250.09 | −0.058; −0.066 |
+| Fifteen levels, undiluted | 299.69 (+0.004) | 58.8 | 4.27 | 308.88 | 0.6 | 0.464; 0.130; 0.230 | 251.47; 251.72 | −0.063; −0.059 |
+| Fifteen levels, mixing 2.1 | 299.15 (+0.044) | 52.1 | 4.30 | 307.70 | 0.7 | 0.459; 0.136; 0.265 | 254.21; 254.14 | 0.215; 0.174 |
+| Ten levels, Kuo | 291.88 (+0.002) | 38.6 | 3.31 | 304.49 | 20.4 | 0.506; 0.233; 0.296 | 240.20; 240.52 | −0.033; −0.031 |
+| Ten levels, mixing 2.1 | 290.25 (+0.010) | 33.6 | 3.47 | 302.50 | 26.3 | 0.490; 0.260; 0.343 | 239.97; 240.36 | 0.226; 0.176 |
+| Observed | 288.0 | 25 | 2.7 | 299.6 | 20.9 | 0.68 | 240.9; 240.1 | 0.15 to 0.4 (ERA5) |
+
+**By the rules the warmth belongs to both, 0.29 of it to the level set and 0.71 to the scheme, provisionally.** The
+level set warms Earth by 2.44 K under Kuo's scheme and by 2.11 K under the undiluted Betts–Miller scheme, while the
+scheme warms Earth by 5.70 K on ten levels and by 5.37 K on fifteen, the two adding to within −0.33 K [calc]. K₁₅ −
+B₁₀ is −3.25 K, 0.65 K from the scheme's row at −3.91 K. The fifteen-level Kuo run passes the three settled marks
+(288.37 K in year 1, 293.46 K in year 10, 294.22 K in year 20, 294.32 K in year 30), whereas the ten-level undiluted
+run still warms by 0.038 ± 0.006 K a year (296.45 K in year 10, 297.42 K in year 20, 297.74 K in year 30) and counts
+as drifting, so the verdict stays provisional: at the present −0.026 ± 0.008 K a year the difference reaches the
+scheme's row in about 26 years [calc].
+
+**Both new runs stand above the observed surface**, Kuo's scheme on the fifteen levels by 6.33 K and the ten-level
+undiluted run by 9.58 K. Taken as the gate's fix, the undiluted Betts–Miller scheme keeps the net flux at the top
+within 2σ of Kuo's run on each level set and moves the other eight quantities away from the observed Earth, its cloud
+reflecting 6.0 and 6.7 W/m² less sunlight than the cloud under Kuo's scheme on ten and on fifteen levels [calc]. Under
+Kuo's scheme the fifteen levels hold a low group of 0.357 where the ten hold 0.296, under the critical humidities of
+B46, and their 2.44 K goes with 10.5 million km² less sea ice. Against the ten-level undiluted run's 297.58 K the
+mixing at 2.1 per e-folding cools the ten-level control by 7.33 K, of which the fifteen-level pair's 0.54 K is 0.07,
+in the row "mostly" as before [calc].
+
+**Limits.** Each run is one realization; the ten-level undiluted run still drifts, and by the rules' formula the
+scheme's share grows as it warms. The fifteen levels are the Moon's, so the level set's 2.1 to 2.4 K joins the layers'
+depths with B46's thresholds. Why the Betts–Miller scheme's cloud reflects less sunlight is unread.
+
+**What follows for the Open Moon's design run** [int; prop]. On the fifteen levels, whose low group holds seven layers
+where the ten levels hold three, the Betts–Miller scheme warms the Earth control over Kuo's scheme by 5.4 K with the
+undiluted parcel and by 4.8 K with the mixing at 2.1 per e-folding, so its ten-level agreement with Kuo's run rests on
+the single low layer's answer to the mixing (B47). By this record the scheme as it stands fails the Earth gate apart
+from that layer, and a design run that uses it would carry a scheme that warms Earth by about 5 K; the acceptance and
+the decision are the author's. Three steps would firm the reading: the ten-level undiluted run continued for thirty
+further years (about 60 minutes, 14 GB), a reading of where the Betts–Miller runs lose the cloud that Kuo's runs hold
+(no model run), and Kuo's scheme on the fifteen levels with B46's profile by height (about 96 minutes, 16 GB). Each
+waits on the author's word.
+
 ## 13. The raining sea box on a 2 km grid, 2 December 2026
 
 Section 12 left one reading untested: that a 6 km grid fails to lift the raining box's surface air to the level at

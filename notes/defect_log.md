@@ -1678,10 +1678,17 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
 - **Effect.** With the profile by height the lunar run with an undiluted parcel held a cover of 0.036 below 4.3 km
   against 0.020, most of the gain over the sea, absorbed 1.40 W/m² less sunlight (3.7 yearly spreads) and was 0.38 K
   colder over years 6 to 10 of ten (`lab/validation/cloud_threshold_and_levels.json`). The cloud's answer to the
-  parcel's mixing kept its sign and size, a cover lower by 0.043 under either profile.
+  parcel's mixing kept its sign and size, a cover lower by 0.043 under either profile. On Earth, Kuo's scheme on the
+  Moon's fifteen levels under PlaSim's thresholds holds 294.33 K over years 21 to 30 of its thirty, 2.44 K above its
+  ten-level state and 6.33 K above the observed surface, with a cover of 0.208 at σ ≥ 0.92 where the ten levels hold
+  0.233 and a low group of 0.357 where they hold 0.296 (`lab/validation/earth_level_set_and_scheme.json`; one
+  realization). The level set, these thresholds included, takes 0.29 of the 7.81 K by which the fifteen-level Earth
+  under the undiluted Betts–Miller scheme exceeds the released configuration, and the scheme takes 0.71.
 - **Status.** Open; PlaSim's values stay in the lunar runs (2026-12-02). Which profile a lunar column takes is
   undecided: CM1's five coupling boxes hold their lowest cloud at 5.3 km, on a 6 km grid that counts cloud only
-  where a whole grid point holds it, and the rule's floor of 0.85 and its quadratic form stay PlaSim's.
+  where a whole grid point holds it, and the rule's floor of 0.85 and its quadratic form stay PlaSim's. The
+  thresholds' own part of the level set's 2.1 to 2.4 K on Earth is unmeasured (2026-12-03): Kuo's scheme on the
+  fifteen levels with the profile by height is untried.
 
 ### B47. PlaSim, the Earth control: one layer for the low cloud on the released ten levels (L; open)
 
@@ -1702,11 +1709,21 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   mixing run absorbs 2.7 W/m² more sunlight. The sign of the low cloud's answer therefore holds on both level sets,
   and the size of the cooling follows the level set. The plan's gate read the mixing on the ten-level control
   (`lab/design/gap_series.md`, sections 8 and 9), so the size of the cooling it weighed is the ten levels' own.
+  The ten-level undiluted run, continued to year 30, holds 297.58 K over years 21 to 30 while it still warms by
+  0.04 K a year, so the mixing's cooling on ten levels is 7.3 K and the fifteen-level pair keeps 0.07 of it, in the
+  row "mostly" as before (`lab/validation/earth_level_set_and_scheme.json`). Kuo's scheme on the fifteen levels
+  settles at 294.33 K, and the two-by-two table of Kuo's scheme and the undiluted Betts–Miller scheme on both level
+  sets gives the scheme 0.71 and the level set 0.29 of the fifteen-level Earth's 7.81 K, the two adding to within
+  0.33 K, a provisional verdict while the ten-level undiluted run drifts. The undiluted scheme warms Earth by 5.7 K
+  on ten levels and by 5.4 K on fifteen; with the mixing the run stands 1.6 K below Kuo's on ten levels and 4.8 K
+  above it on fifteen, so the Betts–Miller scheme's agreement with the Earth control on ten levels rests on this
+  single layer's answer to the mixing.
 - **Status.** Open. The settled reading of the fifteen-level pair is in (2026-12-02; `lab/design/gap_series.md`,
   section 12). Both of its runs hold a climate nearly free of sea ice, 11 K above the observed surface and 8 to 9 K
   above the settled ten-level runs, so the Moon's fifteen levels serve poorly as an Earth control and the reading
-  joins the layers under the cloud with that warmer base climate. The ten-level undiluted run has no settled state,
-  and a level set made for Earth's own scale height is untried.
+  joins the layers under the cloud with that warmer base climate. The ten-level undiluted run now holds thirty
+  years and still drifts, and Kuo's scheme on the fifteen levels stands 6.3 K above the observed surface
+  (2026-12-03; `lab/design/gap_series.md`, section 12); a level set made for Earth's own scale height is untried.
 
 ## (c) Defects in Terluna's own work
 
