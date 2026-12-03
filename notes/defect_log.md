@@ -1694,12 +1694,19 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   raised the low cover by 0.073, at σ 0.924, and cooled the corrected control by 6.0 K over years 6 to 10, under
   9.3 W/m² less absorbed sunlight. On the Moon's fifteen σ levels the same setting raised the low cover by 0.046,
   across σ 0.82 to 0.89, and cooled the control by 1.9 K, under 0.9 W/m² less absorbed sunlight
-  (`lab/validation/cloud_threshold_and_levels.json`). The sign of the low cloud's answer holds on both level sets,
+  (`lab/validation/cloud_threshold_and_levels.json`). Continued to year 30, the fifteen-level pair differs by 0.54 K
+  over years 21 to 30 (299.69 K undiluted, settled; 299.15 K with the mixing, still warming by 0.04 K a year), which
+  is 0.09 of the ten-level cooling, so by rules fixed beforehand that cooling belongs mostly to the level set, a
+  provisional verdict while the mixing run drifts (`lab/validation/earth_fifteen_levels_settled.json`). The low
+  cover still rises with the mixing, by 0.035, while the middle and high covers fall by 0.055 and 0.021 and the
+  mixing run absorbs 2.7 W/m² more sunlight. The sign of the low cloud's answer therefore holds on both level sets,
   and the size of the cooling follows the level set. The plan's gate read the mixing on the ten-level control
-  (`lab/design/gap_series.md`, sections 8 and 9), so the cooling it weighed belongs in part to the level set.
-- **Status.** Open. Both fifteen-level runs still warmed by 0.4 K a year at year 10, so the 1.9 K is a value of
-  years 6 to 10; their continuation to year 30 is held (2026-12-02), and a level set made for Earth's own scale
-  height is untried.
+  (`lab/design/gap_series.md`, sections 8 and 9), so the size of the cooling it weighed is the ten levels' own.
+- **Status.** Open. The settled reading of the fifteen-level pair is in (2026-12-02; `lab/design/gap_series.md`,
+  section 12). Both of its runs hold a climate nearly free of sea ice, 11 K above the observed surface and 8 to 9 K
+  above the settled ten-level runs, so the Moon's fifteen levels serve poorly as an Earth control and the reading
+  joins the layers under the cloud with that warmer base climate. The ten-level undiluted run has no settled state,
+  and a level set made for Earth's own scale height is untried.
 
 ## (c) Defects in Terluna's own work
 
