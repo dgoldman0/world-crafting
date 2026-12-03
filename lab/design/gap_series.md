@@ -1610,11 +1610,63 @@ vertical diffusion (`qvb_vidiff`) tracks the ascent's term (`qvb_lsw`), and the 
 its negative, to within 0.03 g/kg per day in the night sums, so the budget code that fills those two labels needs a
 reading before either is interpreted [calc; prop].
 
+## 15. CM1's published Earth runs of equilibrium read for dilution, 2 December 2026
+
+This section takes step 1 of the first steps by a rights review and a reading, with no model run. The runs are CM1
+release 19.6's entries in the Radiative–Convective Equilibrium Model Intercomparison Project (RCEMIP; Wing et al. 2018,
+2020 [lit]), made by G. H. Bryan (NCAR) over a sea surface at 300 K and hosted by the German Climate Computing Centre
+(DKRZ): the small domain, 108 km square, at 1 km on 74 and on 146 levels and at 200 m on 146 levels, and the large
+domain at 3 km [read: the files' attributes]. The project's README of 2 September 2020 names no licence; it declares
+the output publicly available, encourages its use in research, and asks for citation of the two papers, an
+acknowledgement of DKRZ and a notice of the use through a form, which is left to the author [read, 2 December 2026].
+Access took no account, and because the README leaves redistribution unaddressed, the 55 files taken (96 MB) stay
+outside Git, with their URLs and hashes in `lab/validation/cm1_rcemip_dilution.json`. Under rules fixed before any
+profile was read, section 6's inversion code, unchanged, reads between 850 and 500 hPa each run's hourly domain-mean
+temperature, specific humidity and pressure, averaged over the project's window (days 75 to 100; days 25 to 50 of the
+200 m run's 50), and a difference between two runs counts where it exceeds the yardstick, the larger of their ranges
+across five blocks of five days.
+
+| At 850 to 500 hPa | Per km (range of five blocks) | Per e-folding | Layer's relative humidity | Rain, mm/day |
+|---|---|---|---|---|
+| CM1, 1 km, 74 levels [calc] | 0.497 (0.004) | 3.99 | 0.81 | 2.75 |
+| CM1, 1 km, 146 levels [calc] | 0.450 (0.004) | 3.61 | 0.78 | 2.73 |
+| CM1, 200 m, 146 levels [calc] | 0.519 (0.010) | 4.17 | 0.82 | 2.78 |
+| CM1, 3 km, 74 levels: the large domain, outside the verdict [calc] | 0.215 (0.097) | 1.73 | 0.54 | 3.35 |
+| ERA5 [lit: section 6] | 0.15 to 0.4 | 1.23 to 3.29 | | |
+| The lab's GCM on Earth at a mixing of 2.1 and of 3.29 per e-folding, years 26 to 30: median; mean column [read: section 9] | 0.226, 0.295; 0.176, 0.239 | | | |
+| CM1's lunar boxes, scaled to Earth [calc: the first table] | 0.6 to 1.0 | | | |
+
+**By the rules CM1 at 1 km dilutes beyond ERA5's range, and the finer grid moves it farther from the range.** The 1 km
+run reads 0.497 per km against the range's upper end of 0.4, and on the same 146 levels the 200 m run reads 0.069 per
+km above the 1 km run, seven times the yardstick, whereas doubling the levels at 1 km lowers the reading by 0.047
+[calc]. The first table's row for CM1's grid is therefore unmet: a grid five times finer raises CM1's rate. Through the
+same inversion the project's time-mean profiles of the 17 other cloud-resolving entries of the 1 km experiment read
+0.08 to 0.43 per km, median 0.22, each below CM1's and spread across a factor of 5.6 [calc]. Since the lunar 0.6 to 1.0
+per km stands 0.1 to 0.5 above its Earth twin, CM1 shows on Earth 0.05 to 0.12 per km of the lunar figure's excess over
+ERA5's upper end, and the rest belongs to what separates the lunar boxes from an equilibrium box: forced ascent, the
+lunar day, the heavier column's radiation and the slower rain [int]. In choosing the GCM's mixing, the lab can
+accordingly take the lunar figure as an upper bound [int].
+
+**Limits.** With the layer's base at 900 or 800 hPa, or its top at 600 or 450 hPa, the 1 km run reads 0.39 to 0.65 per
+km, the 0.39 with the base at 800 hPa lying inside ERA5's range, while in each of the five layers the 200 m run reads
+0.07 to 0.10 per km above the 1 km run on 146 levels. Taking CM1's relative humidity in place of its specific humidity
+raises the small-domain readings by 0.03 to 0.04 per km, and the window's choices, the protocol's constants and CM1's
+own heights change them by 0.006 or less [calc]. One time-mean, domain-mean column of a box raining 2.7 to 2.8 mm/day
+stands beside ERA5's daily columns that rain at least 5 mm/day, under PlaSim's thermodynamics, and ERA5's range and the
+lunar figure come from records of other work. The reading is a calculation on output published by CM1's developer and
+RCEMIP's authors and states nothing about the Moon's real climate.
+
+**What follows** [prop]. Reading the lunar boxes' own time-mean columns through the same script at the layer of equal
+σ, minutes without a run, would put the lunar figure and its Earth twin on one method. Forming the column from CM1's
+raining points, as ERA5's are selected, takes the 1 km run's six-hourly 3D fields (4.9 GB, or about 1 GB for every
+fifth) and waits on the author's word.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
    dilution report's zero-buoyancy inversion: no runs, and it settles whether CM1 at the lunar grid's scaled spacing
-   dilutes as ERA5 does.
+   dilutes as ERA5 does. Section 15 takes this step: CM1 reads 0.45 to 0.52 per km across those grids, beyond ERA5's
+   range, and the finer grid raises the rate.
 2. With the GCM ports of `PLAN.md` step 2 in place (simplified Betts–Miller, the fifteen-level set, the gust and the
    evaporation from drop sizes), run the Earth control beside Kuo (about 3 hours) and read Palmer and Singh's
    diagnostic on its raining tropics.
