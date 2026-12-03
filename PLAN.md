@@ -481,9 +481,35 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     as the cause of the missing low cloud; the settled afternoons, in which the 6 km box rains from cloud at
     9.3 km upward, lie outside it. Each box is one realization in its first lunar daytime.
   - **Open with the author:** the 2 km box, paused at day 15, continued to day 45, about 5.0 hours on 16 threads,
-    which reaches the second afternoon, where the 6 km box convects; and a reading of the 6 km box's solar days
-    2 to 4, with no machine time, for the air its cloud condenses from, the surface parcel or the moist air above
-    8 km.
+    which reaches the second afternoon, where the 6 km box convects. The reading of the 6 km box's solar days
+    2 to 4 followed the same day and is the next entry.
+- The 6 km box's solar days 2 to 4 were read the same day for the air its cloud condenses from (`lab` 0e679be;
+  `lab/validation/cloud_origin_box.json`; `lab/design/gap_series.md`, section 14). The reading used the existing
+  run under rules fixed before its fields were read, and no model ran.
+  - **Verdict.** The cloud condenses from moist air aloft, by three marks that agree: the level at which air
+    lifted from each height saturates, the equivalent potential temperature and total water of the cloudy
+    updraughts' bases, and the depth to which ascent reaches under them. The afternoon cloud with a base below
+    15 km, at 10.9 km in the median, condenses from air between about 6 and 10 km, and 7 of its 238 columns root
+    in the mixed layer. The cloud above 15 km condenses from air within about 3 km under its own base.
+  - **Why the surface air stays below.** A parcel from the lowest level saturates at 4.7 km and stays colder
+    than its surroundings up to 9.3 km, under an inhibition of 63 J/kg, the kinetic energy of an ascent of
+    11 m/s, where the box's largest ascent below 5 km is 1.85 m/s. Parcels from 8 to 10 km stand under 2 to
+    7 J/kg, within reach of the 2.0 m/s the box holds at those heights.
+  - **The forcing's part.** The advection imposed on the box from the GCM's circulation (patch 17) supplies 0.18
+    of the 0.24 g/kg per day by which the layer from 8 to 12 km moistens through the mornings, and it dries the
+    air at 1 km by 1.5 to 2.1 g/kg per day. The height of this box's cloud therefore follows the forcing imposed
+    on it, and as a check on the GCM's low cloud the box depends to that extent on the GCM (interpretation).
+  - **Limits and figures made exact.** The run is one realization on a 6 km grid with fields one Earth day
+    apart, 12 and 13 of them under the two classes' verdicts. A minor share of mixed-layer air in the low cloud
+    stays open: the share reads 0.20 in the median, and 0.50 from equivalent potential temperature alone. The
+    readings of the forcing were chosen after the marks were read. Cloud below 15 km is common in the settled
+    afternoons, in 118 of 177 outputs, at 11.8 km in the median and 9.3 km at the least, and those afternoons
+    rain 3.65 mm/day where the whole solar days average 1.16.
+  - **Open with the author:** a reading of the coupling study's other sea boxes by the same rules, minutes on the
+    compute machine with no model run; a repeat of the 6 km box to its second sunset with a tracer released in the
+    mixed layer, about 0.6 hours on 4 threads, which measures the mixed-layer share directly; a repeat with the
+    imposed moistening removed above 3 km, about 1.5 hours on 4 threads, which tests whether that moistening sets
+    the level the convection starts from; and the 2 km box's continuation, as above.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
