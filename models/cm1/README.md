@@ -1062,6 +1062,41 @@ droplets per cm³, RRTMG every 30 minutes, the MM5 surface layer with fixed sea 
 the ground, 2 km above 27 km), damping above 115 km, and nudging toward the GCM over 3 days from 8 km,
 fully from 16 km. Case set-up stays in Terluna (`climate/crm/cm1_run.py`).
 
+## Terrain from CM1's own options
+
+The lab's idealized ridge case (`lab/worldlab/cm1_ridge.py`; `lab/design/terrain.md`) adds no patch to the series.
+CM1 r22.0 takes the case through options of its own, read in the pinned archive's `README.namelist`,
+`README.terrain`, `init_terrain.F`, `base.F` and `param.F`:
+
+| What the case needs | CM1's option | What the lab writes |
+|---|---|---|
+| The ground's height at each column | `terrain_flag = .true.` with `itern = 4`: `init_terrain.F` reads `perts.dat`, one direct-access record of nx × ny four-byte reals | `perts.dat`, the heights from west to east in the byte order of the machine that runs the case |
+| A base state of constant stability and wind | `isnd = 7`: `base.F` reads `input_sounding` and interpolates it in height to each column's levels over the terrain | A sounding every half level to above the top, with θ = θ₀ exp(N²z/g) and the wind U |
+| Waves leaving the domain | `wbc = ebc = 2` with `irbc = 4`, the Durran–Klemp condition, and `irdamp = 1`, a Rayleigh layer above `zd` that relaxes toward the base state | `zd` and `rdalpha` from the case |
+| A slab in x and z, dry | `ny = 1` with periodic `sbc` and `nbc`; `imoist = 0` | These entries on CM1's `nh_mountain_waves` namelist |
+
+Four of CM1's settings shape the case. The analytic ridges of `itern` 1 to 3 hold their height and half-width as
+numbers in `init_terrain.F` (400 m and 1,000 m for the bell-shaped hill), so the lab hands CM1 the heights as a file.
+`param.F` stops a run with terrain under `irdamp = 2`, the damping toward the horizontal mean that the forced boxes
+use, so a ridge case damps toward its base state. And with terrain CM1 follows the ground by the Gal-Chen and
+Somerville coordinate, whose levels the output's `zhval` gives at each column. Last, the sample namelist ramps the
+subgrid closure up over 1,800 s (`ramp_sgs = 1`, `ramp_time`), a time in seconds on every world, which parted a
+lunar case from its scaled twin in the sizing of 3 December 2026; the lab writes `ramp_sgs = 0`, CM1's default.
+
+One number of the TKE scheme is read here as a candidate for the registry, untested: `turb.F` and `turbnba.F` hold
+`nm_min = 1.0e-6` per second squared, the stability above which the scheme shortens its mixing length. Under the
+Moon's gravity a base state of N = 0.002 per second holds N² = 4 × 10⁻⁶, four times that threshold, where its scaled
+Earth twin holds 146 times it (`lab/design/terrain.md`, section 5).
+
+**Verification.** On 3 December 2026 the lunar ridge of the study's first case ran 20 steps of 10 s on one thread
+of the lab's lunar build, from the writer's files: CM1 printed the terrain it read, 624.0 m at the two central
+columns of a 625 m ridge on 1,000 m columns and 1.565 m at the edges, started from a wind of 2.5 m/s and ended
+normally with its restart set. `lab/tests/test_cm1_ridge.py` repeats such a run on a ridge of 32 columns wherever
+the store holds the build. Evidence state: the options are read by CM1 as the case writes them; the flow they give
+is unvalidated until the study's runs are read against linear theory. The sizing of the same day ran 2,500 steps of
+the lunar ridge at N h / U = 2 and of its twin on the compute machine, each restarting once
+(`lab/validation/terrain_ridge_sizing.json`).
+
 ## Builds and their check
 
 [builds.json](builds.json) lists the 14 build variants, the patches each applies, its gravity and

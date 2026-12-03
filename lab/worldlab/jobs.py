@@ -22,7 +22,8 @@ below the budget's minimum; a STOP file or the wall-clock budget ends the wait.
 
 It then runs CM1 in segments of the case's segment_s, each from the restart the last finished segment wrote, at nice
 10 with the thread variables set and an unlimited stack, until the case's length, a STOP file in the run's folder, the
-wall-clock budget or the segments asked for ends it. Before each segment it writes the segment's nudging windows from
+wall-clock budget or the segments asked for ends it. Before each segment it writes the segment's nudging windows,
+where the case holds any (an idealized case, which nudges toward nothing, holds none), from
 the case's solar day of windows, numbered from the window that holds the segment's start, so that CM1's count of its
 windows, which a restart sets back to the first (defect log A12), holds the segment's own window from its first step;
 and it writes namelist.input from the case's template with the restart, its number and the segment's length. A
@@ -526,7 +527,8 @@ def run_case(case_folder: Path, *, store: Path, threads: int = 4, segments: int 
             end = done + run_s
             if done > 0 and not complete_restart(run, int(round(done / u['restart_s']))):
                 raise DataError(f'{run}: the restart at {done} s, from which the run resumes, is incomplete')
-            windows = segment_windows(case_folder, run, done, end, u['windows']['window_s'])
+            windows = segment_windows(case_folder, run, done, end, u['windows']['window_s']) \
+                if u.get('windows') else None              # a case without nudging, an idealized one, holds none
             (run / 'namelist.input').write_text(namelist_for(template, start_s=done, run_s=run_s,
                                                              restart_s=u['restart_s']))
             log = run / f'cm1_segment_{len(record["segments"]) + 1:03d}.log'

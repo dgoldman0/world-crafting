@@ -1,0 +1,198 @@
+# Air meeting a barrier under low gravity: the terrain study
+
+A proposal of 3 December 2026, with a first reading from existing output, the software of its first stage and
+that stage's sizing. The study asks how air that meets a ridge,
+a scarp or a rise from low to high land moves under the Moon's gravity and under lunar-like gravity on other worlds:
+whether it crosses the barrier or goes round it, which waves and downslope winds it makes, where it forms cloud and
+where its rain lands. Neither the lab nor Terluna has studied the question. The GCM carries the Moon's relief at
+T21, in cells 171 km wide, and each CM1 case of the lab so far stands over a flat sea [read: `lab/worldlab/cm1.py`].
+Each run of the study starts at the author's word.
+
+Tags: [read] a named source; [calc] arithmetic and readings of model output here; [code] the lab's code; [lit]
+published work, cited from memory and marked "to verify" until its source is read; [int] interpretation; [prop]
+proposal. A back-of-envelope figure is named as one, and nothing here is a statement about the Moon's real climate.
+
+## 1. The similarity argument
+
+Air of wind speed U and Brunt–Väisälä frequency N has the kinetic energy to rise U/N against its own stratification,
+so a barrier of height h is crossed where N h / U is small and blocks or diverts the low air where it is large. At
+equal temperature structure N follows gravity: isothermal air at 300 K holds N = g (c_p T)^-½ = 0.00296 per second
+under the Moon's 1.6242 m/s² and 0.0179 per second under 9.81 m/s² [calc]. At equal wind a lunar barrier therefore
+acts as an Earth barrier a sixth as high, and the vertical wavelength of its hydrostatic waves, 2πU/N, is six times
+Earth's: 21 km at 10 m/s, a back-of-envelope figure [calc].
+
+The comparison becomes exact for dry air. With the temperature and the gas kept, multiplying every length and every
+time by g_Earth/g_Moon = 6.04, the ratio of the scale heights (53.0 km against 8.78 km for CM1's dry air at 300 K),
+leaves the compressible equations of adiabatic motion unchanged: speeds, the speed of sound, pressures and
+temperatures keep their values, and N, a rate, takes the inverse factor [calc]. Dry flow over a lunar ridge of height
+h and half-width a is then, in scaled coordinates, the flow over an Earth ridge of h/6.04 and a/6.04 at the same
+wind, and a subgrid closure whose lengths follow the grid keeps the property [int]. A pair of runs built this way
+tests the code: whatever separates the two holds a length or a time fixed at Earth's scale.
+
+The processes that keep a scale of their own break the similarity, and they are the subject of the later stages:
+
+| Process | What keeps its own scale | Expected consequence under the Moon's gravity |
+|---|---|---|
+| Rain | The drops' fall speed, which the lab's fall law lowers with gravity [read: `models/cm1/README.md`, core patch 04 and the lab's patch 04] | A drop falling from a cloud six times higher at a lower speed drifts farther downwind in scaled coordinates [int] |
+| Saturation | Real relief, fixed in kilometres | Surface air of the lab's lunar boxes saturates after 4.4 to 6.2 km of lifting, against 0.7 to 1.0 km under Earth's gravity [read: `gap_series.md`, section 12], so relief below about 4 km lifts it short of cloud [int] |
+| Boundary layer | Roughness lengths and the surface layer's depth, in metres | The mixed layer's depth against the barrier's height follows the heating over a day of 29.53 days [int] |
+| Radiation and the day | Radiative times in seconds; 14.8 days of sunlight and of night | Slopes heat and cool through many crossing times, and a drainage wind feels a sixth of Earth's pull along the slope [int] |
+| Rotation | The Moon's 27.3 days | At 30° the Coriolis parameter is 2.7 × 10⁻⁶ per second; the Rossby number of a ridge 100 km in half-width is 4.4 and the deformation radius of air blocked by 3 km, N h / f, is 2,440 km, beyond the Moon's radius of 1,737 km, so blocked air spreads over a whole basin [calc, from the night medians of section 2] |
+| The winds | The GCM's own circulation | Section 2 |
+
+## 2. A first reading from existing output
+
+No model ran for this reading. It takes the GCM run that forces the lab's lunar boxes, Terluna's turned design run
+read in place, over five settled years: 600 records, each a mean over a tenth of a solar day (70.9 hours), on fifteen
+levels at T21. For each column and record a script lays the levels' heights by the hypsometric relation and forms,
+for a barrier of height h, the bulk dry stability of the layer the barrier fills, N² = (g/θ)(θ(h) − θ(2 m))/h, the
+speed U of the vector-mean wind over that layer, and N h / U; a neutral or unstable layer counts as N h / U = 0. The
+record `lab/validation/terrain_regimes.json` holds the method, the shares by band of latitude and by quarter of the
+solar day, and the scripts' location.
+
+Medians over land columns and records, weighted by area, with the shares of columns and records in the classes that
+cross (N h / U below 0.5) and that go round or stand blocked (above 2) [calc]:
+
+| Barrier | Day: N (10⁻³/s), U (m/s) | Day: N h / U | Day: below 0.5, above 2 | Night: N, U | Night: N h / U | Night: below 0.5, above 2 |
+|---|---|---|---|---|---|---|
+| 1 km | 0.76, 1.9 | 0.39 | 55%, 14% | 2.39, 1.0 | 2.2 | 3%, 57% |
+| 3 km | 1.31, 2.2 | 1.7 | 26%, 44% | 2.16, 1.2 | 5.5 | 0%, 97% |
+| 5 km | 1.52, 1.9 | 3.7 | 12%, 72% | 2.10, 1.1 | 9.4 | 0%, 100% |
+| 8 km | 1.66, 1.4 | 8.9 | 2%, 94% | 2.05, 1.0 | 15.7 | 0%, 100% |
+
+By day 41% of the columns and records hold a neutral or unstable first kilometre, and the afternoon is the quarter
+that lets the most air across: its median N h / U is 0 at 1 km and 0.98 at 3 km, where late night gives 2.5 and 6.5.
+The depth of air under a crest with the energy to reach it, U/N, has a median of 2.6 km by day for a 1 km barrier,
+falling to 0.9 km for 8 km, and 0.4 to 0.5 km at night. Over the sea, whose air meets a coast's scarp, a 1 km
+barrier gives medians of 0.14 to 0.52 by day and 0.23 to 1.2 at night across the three bands. The lab's own lunar
+run, the twin runs' `base`, agrees in scale: its records' winds on the six lowest levels have an rms of 2.3 to
+2.8 m/s and a largest value of 7.8 to 9.7 m/s in year 10, and at the sea site its median N h / U is 0, 1.6, 5.9 and
+12.9 for the four heights [calc].
+
+The relief these classes stand for is common. In LOLA's heights, windows of a T21 cell's width (5.6°) hold a relief,
+the 98th less the 2nd percentile of the radii, with a median of 3.7 km; it exceeds 1 km over 90% of the surface,
+3 km over 66%, 5 km over 18% and 8 km over 0.7%, sea floors included [calc]. The GCM's own heights span 8.5 km, and
+its neighbouring cells step by a median of 0.31 km, by more than 1 km in 16% of the pairs and by more than 3 km in
+0.5% [calc].
+
+Three results follow [int]. First, the lunar air of this GCM crosses relief of 1 km by day and goes round it, or
+stands blocked before it, at night; before relief of 3 km and more it goes round or stands blocked through most of
+the day and all of the night, the afternoon being the exception, when N h / U stays below 0.5 before 3 km in 36% of
+the columns and records. Second, the weak stability and the weak wind
+offset each other: the back-of-envelope figure of section 1 assumed 10 m/s, and the GCM's low-level winds of 1 to
+3 m/s return U/N to 0.4 to 2.6 km, the scale of Earth's 1 km at 10 m/s and 0.01 per second, so a lunar barrier acts
+here about as an Earth barrier of its own height. Third, this air meets most real lunar relief blocked: flow around
+barriers, with drainage and slope winds over the long day, then matters more than mountain waves, which belong to
+the lower relief by day.
+
+The reading has three limits. Each record averages 70.9 hours, so a wind that turns within a record enters below
+its speed, although the lab's own run gives the same rms from its records' fields. The wind's angle to a barrier is
+unknown, so the whole speed stands for the component across it and N h / U is a lower bound for a ridge met
+obliquely. And the winds are those of a T21 model over cell-mean heights, which holds no slope wind, no channel and
+no barrier narrower than 171 km.
+
+The classes take their thresholds from published work, each to verify against its source [lit]: waves over a two-dimensional
+hydrostatic bell-shaped ridge overturn from N h / U near 0.85 (Miles and Huppert 1969); air meeting an isolated hill
+stagnates and splits from N h / U near 1.1 to 1.3 (Smith and Grønås 1993), with lee vortices below a Froude number
+of 0.5 (Smolarkiewicz and Rotunno 1989); the layer below h(1 − U/(N h)) goes round a hill and the air above it
+crosses (Sheppard 1956; Snyder and colleagues 1985); and linear theory gives a hydrostatic ridge of this shape the
+drag (π/4) ρ N U h² per unit length (Smith 1979).
+
+## 3. The study in stages
+
+| Stage | What runs | What it decides for the lab | Marks, stated before any run [prop] | Cost |
+|---|---|---|---|---|
+| (a) Dry ridge | A two-dimensional ridge in dry air of constant N and U under the Moon's gravity and its scaled twin under 9.81 m/s², at N h / U = 0.5, 1 and 2: six runs of 50 a/U, and the control of mark 2 | Whether CM1 with terrain under 1.62 m/s² gives the twin's flow in scaled coordinates, and so whether its terrain dynamics hold a length or time at Earth's scale; whether the grid and the Rayleigh layer return linear theory | 1. At 0.5, where the flow stays laminar, the pair's u, w and θ′ at equal x/a and zN/U, and its pressure drag over ρNUh², agree within 1% of their largest values over 30 to 50 a/U. 2. At 1 and 2, where the waves break, the pair's means over 30 to 50 a/U of the drag, of the largest surface wind and of the blocked layer's depth agree within 10% and within twice the spread of a control, a second lunar run at 2 whose ground temperature differs in its last digit. 3. At 0.5 the drag is 1.0 to 1.3 times (π/4)ρNUh², steady within 5%, and the vertical wavelength lies within 5% of 2πU/N. 4. At 1 the lee slope's surface wind passes 2U and the TKE scheme mixes air aloft. 5. At 2 the upstream surface wind falls below 0.2U through a layer within 30% of h/2 | Six runs and the control: 29 minutes each on one thread, 3.4 thread-hours and 3.4 GB in all, about half an hour of wall time side by side (section 5) |
+| (b) Moist ridge | The pairs of (a) with vapour and the lab's rain, a ridge below the saturation level (2.5 km) and one above it (6 to 8 km), radiation and surface fluxes still off | Whether lunar relief of a stated height forms cloud, and where its rain lands against the crest; how far the fall law moves the rain from the twin's landing place | Cloud forms where the ridge lifts surface air past its saturation level and stays absent below it; the twin's rain lands within one half-width of the crest in scaled x, and the lunar rain's displacement is reported against the ratio of fall time to crossing time | To size: (a)'s cost times the share Morrison's scheme adds, and a taller ridge needs N h / U near 6 or a stronger wind |
+| (c) Real relief | One real barrier chosen from LOLA, a basin's rim of 3 to 5 km, first as a section and then in three dimensions, under the GCM's wind and stability by local time, with the boundary layer, radiation and the long day | Whether the GCM's cells of 171 km miss rain, cloud or wind that the barrier makes; which barrier flows the lab's waterworlds and constructed worlds need resolved | Set once (a) and (b) are read | A box of 96 × 96 columns at 2 km took 510 to 894 s a model day on 16 threads [read: `lab/README.md`], so a solar day in three dimensions costs about 6 hours on 16 threads [calc] |
+
+Stage (c) waits on work that plan stage 3 already names: CM1 cases over land, the forcing of a case whose columns
+stand at different heights (Terluna's terrain series, unchecked after the lab's), and a reader of LOLA's heights
+for a case's ground.
+
+**What stays out.** Rotation in stages (a) and (b), which the Rossby number of section 1 supports and stage (c)
+revisits; a change to the GCM's terrain or to its drag; global or regional runs beyond one barrier; ocean waves at a
+coast; dust; the electrified build; and a comparison with observed mountain waves on Earth, which would validate
+CM1's terrain dynamics and belongs to the Earth control.
+
+## 4. Stage (a) as written
+
+The study file `lab/studies/ridge-similarity.toml` holds three lunar cases, their twins and the control [code]. The lunar wind
+stands near the rms of the GCM's low levels and the stability at the night median of section 2; the ridge is
+hydrostatic (N a / U = 10), and its waves are short against the scale height (0.15 H).
+
+| | Moon | Twin |
+|---|---|---|
+| Gravity | 1.6242 m/s² | 9.81 m/s² |
+| Wind U; stability N | 2.5 m/s; 0.002 per second | 2.5 m/s; 0.01208 per second |
+| Half-width a; heights h for N h / U = 0.5, 1, 2 | 12.5 km; 625, 1,250, 2,500 m | 2.070 km; 103.5, 207.0, 413.9 m |
+| Grid | 500 columns of 1,000 m; 240 levels of 125 m to 30 km | 500 columns of 165.6 m; 240 levels of 20.70 m to 4.967 km |
+| Vertical wavelength 2πU/N | 7.85 km, 63 levels | 1.300 km, 63 levels |
+| Rayleigh layer | from 18 km at 0.00055 per second | from 2.980 km at 0.003322 per second |
+| Step; length | 20 s; 250,000 s, 50 a/U, in 12,500 steps | 3.311 s; 41,392 s in 12,500 steps |
+
+`lab/worldlab/cm1_ridge.py` writes a case of kind `ridge` beside the thin path, and `worldlab.cm1` hands it such a
+case, so that the lab's commands, keys, store and job wrapper serve it as they serve a forced box. A case states its
+lengths, times and rates as they apply under its study's world, and a case that names another gravity is written as
+the twin: each length and time times g_world/g, each rate times its inverse, the wind, the temperature and the
+surface pressure kept. The writer gives CM1 the ridge h/(1 + (x/a)²) as a file of heights, a sounding of constant N
+and U from a stated ground temperature at the scenario's surface pressure, and CM1's own mountain-wave namelist with
+the case's entries: dry air, no radiation, surface flux, boundary layer or rotation, open lateral boundaries under
+the Durran–Klemp condition, a Rayleigh layer under the top that relaxes toward the base state, the TKE closure from
+the first step and a fixed step. CM1 r22.0 takes these through its own options, `itern = 4` for the heights and `isnd = 7` for the
+sounding, so the case adds no patch to the lab's series (`models/cm1/README.md`, "Terrain from CM1's own options").
+
+The gravity reaches CM1 compiled into its build, since registry entry B1 stops a case that hands another gravity
+through the namelist until plan stage 3 has checked that build. A pair therefore takes two builds, the lunar build of
+the lab's boxes and one at 9.81 m/s². The registry is evaluated on what a ridge case runs: its gravity, its build's
+gravity and its stated physics, all 'none'; `cm1_damping_clearance_m` holds the height of the Rayleigh layer's base
+above the crest; and the three warnings that read the soil, RRTMG's pressures and the planet's curvature are
+reported unevaluated.
+
+The writer refuses a case with physics other than 'none', a domain with more than one row, a crest nearer than ten
+half-widths to an open boundary, a Rayleigh layer that begins less than one vertical wavelength above the crest or
+is thinner than one, a top that holds no whole number of levels, intervals that hold no whole number of steps, a
+forcing run and a variant. Moisture, another ridge shape, real relief, three dimensions, rotation and a land surface
+stay refused until their stages.
+
+Evidence state: the tests of `lab/tests/test_cm1_ridge.py` pin the values, the twin's scaling, the files and
+entries, the refusals and the registry's checks, and they run a ridge of 32 columns for twenty steps on the lab's
+lunar build where the store holds it; `lab/tests/test_jobs.py` runs a case without nudging windows through the
+wrapper. These check the set-up. The marks of section 3 are unread until the runs, and a reader of the fields for
+the drag, the blocked layer and the wavelength comes with them [prop].
+
+## 5. Sizing
+
+On 3 December 2026 the lunar ridge at N h / U = 2 and its twin each ran two segments of 1,250 steps, 10 of their 50
+crossing times, under the lab's wrapper in a scratch store on the compute machine, and ran them a second time after
+one change to the writer; `lab/validation/terrain_ridge_sizing.json` holds the timings and CM1's statistics. The
+whole cases wait on the author's word.
+
+**Cost.** A segment took 163 to 188 s on one thread beside other work, a mean of 172 s, and 90 s on three threads;
+the sound steps take 48% of it [calc]. A case of ten segments therefore takes 29 minutes on one thread, the three
+pairs 2.9 thread-hours and 2.9 GB, and the control of mark 2 another 29 minutes and 0.5 GB. The twin's build, at
+9.81 m/s², compiled in 170 s on four jobs and stays in the store; the lunar cases take the build of the lab's
+boxes.
+
+**Stability.** Each of the four runs ended both segments normally and restarted from its first, the twin from a
+restart at 4,139.17 s. Every statistic stays finite, and the largest Courant number is 0.39 in the lunar runs and
+0.46 in the twin's. Within 10 crossing times the largest wind, found at the lowest level, reaches 9.9 to 10.1 m/s,
+four times U, and the least wind at that level falls to −0.13 m/s [calc].
+
+**The pair, and one change.** In the first round the pair's largest subgrid TKE stood apart from the fifth record,
+0.030 against 0.0088 m²/s² after one crossing time. CM1's mountain-wave sample ramps the closure up over 1,800 s
+(`ramp_sgs`, `ramp_time`), a time in seconds that spans 7% of the lunar case's first segment and 43% of the twin's
+[code]. The writer now sets the ramp off, and in the second round the pair's statistics agree within a thousandth
+of their largest values through 5.1 crossing times, the pressure perturbation of the impulsive start aside [calc].
+From there the waves break and the pair parts: the least eastward wind at record 52, the largest vertical wind at
+59, the TKE at 63, and over 10 crossing times the lunar case's largest TKE is 0.30 m²/s² against the twin's 0.18,
+in both rounds.
+
+Two causes are candidates [int]. A breaking flow amplifies differences at the last digit, and the twin's scaled
+numbers round differently from the lunar case's; the control of mark 2 measures that spread, which is why the marks
+of section 3 for the breaking cases were restated after this sizing, before any whole case ran. The second is a
+number in CM1's TKE scheme: `turb.F` shortens the mixing length by the stability only where N² exceeds `nm_min`,
+1.0 × 10⁻⁶ per second squared [code]. That threshold is a quarter of the lunar base state's N² of 4 × 10⁻⁶ and
+1/146 of the twin's, so lunar air that is weakly stable mixes at the full grid length where the twin's is limited.
+Should the pair part by more than the control's spread, the test is a patch that scales `nm_min` by (g/9.81)², with
+CM1's value as its default, and a registry entry for the scheme at low gravity [prop].
