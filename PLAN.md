@@ -656,6 +656,35 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **Decided on 3 December 2026** (the author's decision): the nine runs start, with the observed values
     verified first. A fixed sea leaves the surface's own response and the ice's feedback unread, on one
     realization at T21 and ten levels (B47).
+- The nine runs were made and read the same day (`lab` 42565d6; `lab/validation/earth_fixed_sea_rules.json`,
+  committed before any output was opened; `lab/validation/earth_fixed_sea.json`; `lab/design/gap_series.md`,
+  section 19). They ran in 48.6 and 46.2 minutes and take 66.3 GB on the compute machine.
+  - **The gate.** By the rules no setting passes. The mixing run at 0.83 alone holds the sea's heat uptake in
+    its band, and it moves the absorbed sunlight, the outgoing infrared, the cloud's shortwave effect, the
+    vapour, the rain and the land's surface away from the observed values.
+  - **The fit.** The sea's uptake crosses the observed 0.71 W/m² at a reference humidity of 0.797 with the
+    undiluted parcel and 0.829 with the mixing at 2.1, each bracketed between the runs at 0.78 and 0.83, and
+    0.012 and 0.023 above the slab fit. The slab's excess ice therefore put little into that fit.
+  - **The air's infrared.** With the sea at the files the model's clear sky sends 253 to 255 W/m² of infrared to
+    space against CERES's 268.1, and the sea under Kuo's scheme takes 7.0 W/m² against the observed 0.71, the
+    likely reason the slab control settles 3.9 K too warm (interpretation). A scheme fitted to the sea's balance
+    closes it by reflecting 15 to 16 W/m² more sunlight than observed, with both fluxes near 231 W/m² against 240.
+    The deficit's cause is unread; B18 names the longwave scheme's too small cooling aloft, found on the Moon, and
+    the vapour's excess of 2 to 4 kg/m² and the ten levels' top are the other candidates.
+  - **A bias in the earlier cloud readings.** PlaSim writes its clear-sky fluxes as the value at each record's
+    step, one instant a day with the lit half over the Pacific, so the cloud's shortwave effect of sections 11,
+    16 and 17 reads 4.2 to 4.3 W/m² too strong against CERES. Differences between runs of the same years hold.
+  - **The sea's heat.** Under Kuo's scheme the heat that holds the sea at the files implies a northward
+    transport of 1.80 PW at 17°N, 1.54 PW at 24°N and −0.66 PW at 30°S, inside the published ranges of 1.5 to
+    2.0 and −0.6 to −0.9 PW. Near the fitted Betts–Miller values the southern transport nearly vanishes, so a
+    flux correction written there would carry the air's error as much as a sea's transport.
+  - **The observed values.** Verification changed four, each far inside its band: the cloud's longwave effect
+    27.9 W/m², the vapour 24.9 kg/m², the rain 2.69 mm/day and the land's surface 281.74 K. Ganachaud and Wunsch
+    (2000) and Johnson et al. (2016) stay known through the papers that cite them.
+  - **Open with the author:** a reading of the clear sky's infrared by latitude and against B18 on the existing
+    output, with no run; the clear-sky fluxes as interval means, by a patch of a few lines or one year written
+    hourly; three proposed defect-log texts held in the record; the flux-corrected slab run; and the acceptance
+    of any setting for the Open Moon, to be taken once the infrared deficit's cause is read.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
