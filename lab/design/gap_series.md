@@ -1828,6 +1828,70 @@ ten-level run at 0.76 (about 40 minutes alone, 14 GB) would show whether the sch
 nearly as Kuo's does. On the Moon the same two Earth values would set the cloud of a column that convects under lunar
 gravity. The record proposes a defect-log entry, which waits with each run on the author's word.
 
+## 17. The reference humidity fitted on Earth with the mixing off and on, 3 December 2026
+
+This section follows section 16 and the decision of 3 December 2026 to fit the reference humidity `RH_BM`. Four
+ten-level runs of the corrected Earth control, under rules fixed before their output was read
+(`lab/validation/earth_bm_humidity_fit.json`), set `RH_BM` to 0.74 and 0.78 with the undiluted parcel and with the
+mixing at 2.1 per e-folding on four steps, the Open Moon's design configuration. Each run's 33 input files differ from
+its partner's at 0.7 in `RH_BM` alone, and the four ran thirty years from a cold start side by side in 80 to 85 minutes
+without an abort [code].
+
+| Years 21 to 30, ten levels | Surface, K (trend, K a year); less observed | Cloud's shortwave effect, W/m²: globe; 15°S to 15°N | Cloud cover | Absorbed sunlight; outgoing infrared, W/m² | Sea ice, million km² | Vapour, kg/m² | Rain, mm/day | Tropical sea, K | Cover at σ 0.82; 0.92, 15°S to 15°N | Diagnostic, years 26 to 30, per km: median; mean column (raining layer's humidity) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Kuo | 291.88 (+0.002); +3.88 | −49.52; −65.70 | 0.506 | 240.20; 240.52 | 20.4 | 38.6 | 3.31 | 304.49 | 0.088; 0.155 | −0.033; −0.031 (0.75) |
+| Undiluted, `RH_BM` 0.70 | 297.58 (+0.038); +9.58 | −43.54; −45.22 | 0.453 | 249.75; 250.09 | 7.0 | 57.2 | 4.15 | 308.19 | 0.108; 0.063 | −0.058; −0.066 (0.69) |
+| Undiluted, 0.74 (new) | 294.24 (+0.015); +6.24 | −49.03; −59.54 | 0.493 | 242.01; 242.39 | 16.7 | 47.0 | 3.71 | 305.85 | 0.180; 0.070 | −0.064; −0.070 (0.73) |
+| Undiluted, 0.78 (new) | 288.69 (+0.007); +0.69 | −55.51; −74.96 | 0.523 | 231.87; 232.32 | 32.5 | 33.1 | 3.15 | 301.88 | 0.264; 0.082 | −0.096; −0.079 (0.78) |
+| Undiluted, 0.83 | 282.32 (−0.003); −5.68 | −63.61; −89.60 | 0.574 | 218.58; 218.97 | 55.1 | 22.4 | 2.62 | 297.16 | 0.345; 0.101 | −0.223; −0.124 (0.87) |
+| Mixing 2.1, 0.70 | 290.25 (+0.010); +2.25 | −48.54; −57.54 | 0.490 | 239.97; 240.36 | 26.3 | 33.6 | 3.47 | 302.50 | 0.068; 0.214 | 0.226; 0.176 (0.69) |
+| Mixing 2.1, 0.74 (new) | 289.71 (+0.002); +1.71 | −50.44; −60.06 | 0.501 | 237.81; 238.30 | 28.3 | 33.0 | 3.37 | 302.14 | 0.081; 0.212 | 0.232; 0.173 (0.73) |
+| Mixing 2.1, 0.78 (new) | 288.67 (+0.000); +0.67 | −52.48; −63.48 | 0.515 | 234.80; 235.31 | 31.7 | 31.6 | 3.23 | 301.52 | 0.100; 0.202 | 0.235; 0.167 (0.77) |
+| Mixing 3.29, 0.70 | 288.17 (−0.017); +0.17 | −50.81; −63.72 | 0.506 | 236.15; 236.67 | 32.6 | 29.4 | 3.32 | 300.95 | 0.081; 0.246 | 0.295; 0.239 (0.70) |
+| Observed | 288.0 | | 0.68 | 240.9; 240.1 | 20.9 | 25 | 2.7 | 299.6 | | 0.15 to 0.4 (0.83), ERA5 |
+
+**By the rules no run passes Earth.** Each of the eight Betts–Miller runs moves at least three of the nine quantities
+away from the observed Earth, so the gate leaves each acceptance to the author [calc]. The two runs at 0.78 stand 0.69
+and 0.67 K above the observed surface, where Kuo's run stands 3.88 K above it, and move the surface, the vapour, the
+rain, the cloud cover and the tropical sea toward the observed values while their sea ice and both fluxes move away.
+Across the nine runs the sea ice follows the settled surface at −3.1 million km² per K and the absorbed sunlight at 1.9
+W/m² per K, lines that place 34.6 million km² and 232.6 W/m² at 288.0 K, so on these ten levels a setting that holds the
+observed surface keeps those failures [calc; int]. The runs at 0.74 pass the settled marks; those at 0.78 fail the
+sea-ice mark alone.
+
+| For each 0.01 of `RH_BM` | 0.70 to 0.74 | 0.74 to 0.78 | 0.78 to 0.83 | `RH_BM` that holds 288.0 K, a calibration on Earth |
+|---|---|---|---|---|
+| Undiluted: surface, K; cloud's shortwave effect, W/m² | −0.84; −1.37 | −1.39; −1.62 | −1.27; −1.62 | 0.785, between the runs at 0.78 and 0.83 |
+| Mixing 2.1: surface, K; cloud's shortwave effect, W/m² | −0.13; −0.48 | −0.26; −0.51 | unread | 0.806, the line through 0.74 and 0.78 extended by 0.026 |
+
+**The fitted values are calibrations on Earth's ten levels.** With the undiluted parcel the three slopes agree within
+the rules' factor of 2 and the parabola through 0.74, 0.78 and 0.83 crosses within 0.001 of 0.785, a value left
+provisional by the sea-ice mark of the run at 0.78 [calc]. With the mixing the surface answers `RH_BM` a fifth to a
+sixth as strongly and each run stands above 288.0 K, so 0.806 is an extrapolation along a slope that nearly doubles
+between the two intervals [calc]. The cloud's shortwave effect equals Kuo's at 0.743 and 0.721, near section 16's 0.74.
+
+**The two settings interact, and the mixing's added cloud lies in the single low layer.** The mixing cools the control
+by 7.33 K at 0.70, by 4.52 K at 0.74 and by 0.02 K at 0.78, the last within twice the yearly spread of 0.18 K; there the
+mixing run's cloud reflects 3.03 W/m² less sunlight and its outgoing infrared stands 2.99 W/m² higher [calc]. Between
+15°S and 15°N the mixing raises the cover at σ 0.92 by 0.152, 0.142 and 0.120 and lowers the cover at σ 0.82, where the
+undiluted runs gain theirs with `RH_BM`, by 0.040, 0.099 and 0.164. Of the summed rise in cover that the mixing brings,
+the layer at σ 0.92 holds 0.59, 0.72 and 0.98 in that band and 0.88, 0.93 and 0.94 over the globe (B47) [calc]. The
+diagnostic keeps the mixing runs at 0.23 per km, inside ERA5's range.
+
+**Limits.** Each run is one realization at T21 on the ten levels, and six of the nine fail the sea-ice mark. The share
+at σ 0.92 is a share of cover, the model writing one cover for each layer, so that layer's share of the cooling stays an
+inference; the fit calibrates one Earth value (B42) against another (B46), and the fifteen levels were read at 0.7
+alone.
+
+**What follows for the Open Moon's design run** [int; prop]. With the mixing at 2.1 per e-folding a reference humidity
+of 0.78 holds the ten-level Earth control 0.67 K above the observed surface, 3.21 K nearer it than Kuo's run, and the
+two states of the mixing meet there. No setting passes the gate: near the observed surface each run holds about 32
+million km² of sea ice against 20.9 and absorbs 232 to 236 W/m² against 240.9, and the acceptance on those terms is the
+author's. The mixing run's fit rests on the single low layer, and the fifteen levels, where the mixing cooled Earth by
+0.54 K at 0.7, are unread at these values. Two steps would firm it: mixing runs at 0.80 and 0.82 on ten levels, to
+bracket 288.0 K (about 85 minutes side by side, 14 GB each), and the fifteen-level Earth pair at 0.78, mixing off and on
+(about 100 minutes, 16 GB each). Each waits on the author's word.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
