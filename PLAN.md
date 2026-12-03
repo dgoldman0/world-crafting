@@ -623,12 +623,28 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **What Terluna's highland ring means for this study.** A two-dimensional ridge serves where the air crosses
     the relief, which the reading finds for relief of 1 km by day, and as a test of the code. Where the reading
     finds the air going round, before relief of 3 km and more, a two-dimensional run forces it over the crest
-    and misleads, as Terluna's ring did, so that regime needs three dimensions. The lab's design note
-    `lab/design/terrain.md` still carries the wrong statement and stages built on two dimensions, and takes
-    this correction with its next change.
-  - **Open with the author:** stage (a), the lunar ridge beside its Earth twin at N h / U of 0.5, 1 and 2 with a
-    control: seven runs of 29 minutes each on one thread, 3.4 thread-hours and 3.4 GB in all; and, in place of
-    further two-dimensional steps for high relief, a first case in three dimensions.
+    and misleads, as Terluna's ring did, so that regime needs three dimensions.
+  - **Terluna also ran the box in three dimensions** ("A box over the highlands", 1 and 2 October 2026): 64 × 64
+    columns of 6 km over real ground from sea level to 6.9 km, two lunar days in 6.4 and 7.7 hours on 8 threads.
+    It found dry, sunny highlands, a wind up the slopes by day at 0.8 to 1.7 m/s and down them at night at 0.2
+    to 0.9 m/s, mild cold pooling and heavier rain on windward slopes. Two matters stay open after it: the box
+    wraps round, so it holds no air mass arriving at a barrier, and it predates the correction of CM1's simple
+    boundary layer, under which earlier runs put 30 to 50% too much surface heat and water into their air.
+  - **The hourly reading** (`lab` b21729f; `lab/validation/terrain_regimes_hourly.json`). One year of the lab's
+    own lunar run, repeated with hourly output in 310 s, gives winds a little above the 71-hour means: medians of
+    2.2 to 2.6 m/s against 1.9 to 2.2 and largest values of 13.9 to 16.7 m/s against 8.2 to 10.3 on the six
+    lowest levels, the means hiding an eighth of the day's median wind and up to a fifth of the night's. The
+    reading's main lines stand: relief of 3 km and more stays blocked at night and relief of 5 km and more by
+    day, while relief of 1 km at night falls mostly between the classes. Terluna's equatorial ring, which
+    resolves its storms, gives winds of the same scale, a median of 2.4 m/s at 1 km.
+  - **The design note is corrected** in the same merge. Its stages now hold the ridge in two dimensions as the
+    code's test and for relief the air crosses, with its runs held (the author's decision of 3 December 2026).
+    For dry air the question of crossing or going round is Earth's problem at the same N h / U by the similarity
+    argument, so it needs no lunar run of its own (interpretation).
+  - **Noted candidates, each waiting on the author's word:** the highland box repeated in the lab's corrected
+    series, which needs Terluna's terrain patches ported with the widening of stage 3 and a run of a few hours;
+    and a box with open sides, an incoming wind and one barrier, the case that holds an arriving air mass,
+    unsized.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
