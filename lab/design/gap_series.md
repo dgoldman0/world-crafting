@@ -2002,12 +2002,12 @@ therefore holds in neither state.
 
 **The fitted cloud offsets the clear sky's infrared deficit** [calc; int]. At the fitted values both states absorb 230.6
 to 231.6 W/m² and emit 230.0 to 231.1, close to the 232.6 W/m² that section 17 placed at 288.0 K, now under the files'
-21.3 million km² of ice: the deficit of both fluxes belongs to the air, and the slab's ice followed from it. In each of
-the nine runs the clear sky sends 253.1 to 255.0 W/m² to space where CERES holds 268.1 [lit], and the outgoing infrared
-stands 5.6 to 11.3 W/m² below the observed 240.1; under Kuo's scheme that deficit is 7.9 W/m² and the sea takes 7.0. The
-fitted cloud closes the balance by reflecting 15 to 16 W/m² more sunlight than observed. The slab's excess ice had
-lowered each slab fit, by 0.012 and, against an extrapolated value, 0.023, since with the files' ice the cloud reflects
-what that ice reflected.
+21.3 million km² of ice: the deficit of both fluxes belongs to the air, whereas the cause of the slab's excess ice stays
+untested. In each of the nine runs the clear sky sends 253.1 to 255.0 W/m² to space where CERES holds 268.1 [lit], and
+the outgoing infrared stands 5.6 to 11.3 W/m² below the observed 240.1; under Kuo's scheme that deficit is 7.9 W/m² and
+the sea takes 7.0. The fitted cloud closes the balance by reflecting 15 to 16 W/m² more sunlight than observed. The
+slab's excess ice had lowered each slab fit, by 0.012 and, against an extrapolated value, 0.023, since with the files'
+ice the cloud reflects what that ice reflected.
 
 **The clear-sky records behind the cloud's shortwave mark hold one instant a day** [code; calc]. The model writes its
 clear-sky fluxes as the values at each record's step and its all-sky fluxes as interval means (`radmod.f90`, lines 1030
