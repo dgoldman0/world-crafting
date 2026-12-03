@@ -1395,9 +1395,16 @@ still drifts. The reference of 6.03 K is a value of years 6 to 10, the ten-level
 10 while it warmed by 0.37 K a year. The Moon's fifteen levels carry the control into a climate nearly free of sea
 ice, so R joins the layers under the cloud with a base climate 8 to 9 K warmer; clause 1 of the gate is unread there.
 
-**What follows** [prop]. The size of the ten-level cooling is the ten levels' own, and the Moon's fifteen levels
-serve poorly as an Earth control, so the choice of the parcel's mixing still rests on section 9's ten-level gate. Two
-steps would firm the reading: the ten-level undiluted run continued to year 30 (about 45 minutes, 10 GB), and Kuo's
+**What the pair says of the mixing's rate.** The size of the ten-level cooling is the ten levels' own, and the Moon's
+fifteen levels serve poorly as an Earth control, so on neither level set does Earth's surface temperature choose a
+rate: the ten levels' gate stays mixed (section 9), and the fifteen levels answer the mixing with 0.5 K. The
+diagnostic's reading holds on both level sets, 0.215 and 0.226 per km at 2.1 per e-folding and inside ERA5's range, so
+the choice rests on the dilution observed on Earth [int]. The report of years 6 to 10 above gave the pair's difference
+and left its state unsaid: in year 10 the undiluted run and the mixing run already stood at 298.56 and 296.72 K, 9 to
+11 K above the observed surface [calc].
+
+**What follows** [prop]. Two steps would firm the reading: the ten-level undiluted run continued to year 30 (about
+45 minutes, 10 GB), and Kuo's
 scheme, the undiluted parcel and the mixing on a level set made for Earth with several layers below σ 0.8 (three
 thirty-year runs, about 90 minutes and 35 GB). Each waits on the author's word, and B47 holds the settled result.
 
