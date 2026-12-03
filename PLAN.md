@@ -530,7 +530,38 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     is kept for whoever next relies on a coupled box's vapour budget: two of CM1's budget labels track the
     ascent's term with opposite signs, and the code that fills them needs a reading first.
   - **Open with the author:** the acceptance of a mixing rate on Earth, which decides the convection setting of
-    the Open Moon's design run and its refits.
+    the Open Moon's design run and its refits. Two tests of that rate followed the same day, the next entry.
+- Two tests of the parcel's mixing rate ran the same day, one from the side of what the rate changes and one from
+  the side of what sets it (`lab` 24a2e95; `lab/design/gap_series.md`, sections 12 and 15;
+  `lab/validation/earth_fifteen_levels_settled.json` and `cm1_rcemip_dilution.json`).
+  - **The fifteen-level Earth pair, continued to year 30.** The two runs took 77 and 81 minutes side by side.
+    Over years 21 to 30 the mixing at 2.1 per e-folding cools the fifteen-level Earth by 0.54 K, 0.09 of the
+    6.03 K by which it cooled the ten-level control, so by rules fixed beforehand the ten-level cooling belongs
+    mostly to the level set (B47); the verdict is provisional while the mixing run warms by 0.04 K a year. The
+    diagnostic reads the same dilution on both level sets, 0.215 and 0.226 per km, inside ERA5's range.
+  - **The fifteen-level Earth itself.** Both runs settle 11 K above the observed surface, at 299.69 K undiluted
+    and 299.15 K with the mixing, with 0.6 to 0.7 million km² of sea ice against 20.9 and half the ten-level
+    runs' cloud cover at the lowest levels, where the critical humidity laid on σ reaches 0.954 to 0.994 (B46).
+    In year 10 they already stood 9 to 11 K above the observed surface, which the entry on their first ten years
+    left unsaid. Kuo's scheme has no run on fifteen levels and the ten-level undiluted run stopped at year 10
+    while it warmed by 0.37 K a year, so the warmth's shares between the level set and the undiluted
+    Betts–Miller scheme are unseparated.
+  - **CM1's published Earth runs.** After a rights review, CM1's entries in RCEMIP (Wing et al. 2018, 2020; runs
+    by G. H. Bryan; hosted by DKRZ) were read through the lab's inversion code with no model run. CM1 reads 0.497
+    per km at 1 km on 74 levels, 0.450 on 146 levels and 0.519 at 200 m, against ERA5's 0.15 to 0.4, so it
+    dilutes beyond the range on Earth and the finer grid raises the rate; seventeen other cloud-resolving entries
+    of the same experiment read 0.08 to 0.43, each below CM1. The lunar boxes' 0.6 to 1.0 per km therefore serves
+    as an upper bound on the GCM's mixing (interpretation). One domain-mean column for each run stands beside
+    ERA5's raining columns, and the layer's bounds move the 1 km reading from 0.39 to 0.65 per km. The 55 files
+    taken, 96 MB, stay outside Git, since the dataset's README leaves redistribution unaddressed.
+  - **What the tests say of the rate.** Earth's surface temperature chooses no rate on either level set, and CM1
+    bounds the rate from above. The evidence that remains is the dilution observed on Earth, 1.23 to 3.29 per
+    e-folding with its mode at 2.1, which the GCM's own storms reproduce at a setting of 2.1 on both level sets.
+  - **Open with the author:** the acceptance of 2.1 per e-folding as the central value with the range 1.23 to
+    3.29 stated beside it; the notice of use that RCEMIP's README asks each user to send through its form; and
+    two Earth runs that would separate the level set from the scheme in the fifteen-level Earth's warmth, Kuo's
+    scheme on fifteen levels and the ten-level undiluted run continued to year 30, about 80 minutes side by
+    side, which bear on whether the Betts–Miller scheme passes Earth apart from the ten levels' low-cloud layer.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
@@ -818,7 +849,7 @@ model enters only on evidence apart from the comparison, as the agreement test r
 | 2 | The warm-rain factors at 0.166 and 0.34 | One sea box of two lunar days, about two hours | What Earth's rates cost the boxes' cloud and rain |
 | 3 | The design scheme's relaxation time at 10 h, inside the grid's bound of about 11 h at T21 and near the 12 h of gravity's similarity, a time Terluna ran only beside closures with reference profiles of their own (`lab/design/gap_series.md`, section 3) | One GCM run | Its share of the rain's timing and of the upper air's temperature |
 | 4 | The diffusion's times multiplied by 0.27, read beside the Earth control's spectra. By the follow-up's spectra of 30 November 2026 the factor 0.27 lies beyond the strong end of the range that keeps the spectrum's slope, about 7 to 14 times the stated times; a run with patch 23's fix, the friction held as the baseline has it and the diffusion in that range, beside an Earth control's spectra, is the test the spectra point to, and which run stands is the author's decision. That test's Earth control then spoke against both PlaSim's conversion on the Moon and the factor 0.27, which supposed equal winds on the two worlds: the step's run is the diffusion at its stated times with the friction held weak, already made, and a settled Earth control would firm it | One GCM run | Whether Earth's times leave noise at the Moon's truncation |
-| 5 | CM1's RCEMIP output read through the zero-buoyancy inversion | No runs; a rights review first | Whether the Earth twin of the lunar grid dilutes as ERA5 does |
+| 5 | CM1's RCEMIP output read through the zero-buoyancy inversion | No runs; a rights review first | Whether the Earth twin of the lunar grid dilutes as ERA5 does. Read on 2 December 2026 (`lab` 89f1886; `lab/design/gap_series.md`, section 15): CM1 reads 0.45 to 0.52 per km at 1 km and at 200 m, beyond ERA5's 0.15 to 0.4, and the finer grid raises the rate, so the lunar figure serves as an upper bound |
 | 6 | The Earth control with the Moon's refinements beside Kuo's scheme; CM1 under observed forcing; Earth boxes, forced and making their own ascent | About 16 four-thread hours | Whether the two models pass the agreement test on Earth |
 | 7 | The gravity pair, each member then making its own ascent | About 24 four-thread hours | The microphysics against similarity |
 | 8 | The waterworld twin: the GCM, then sea boxes | 11–12 four-thread hours | Whether the sea's night-rain gap needs land |
@@ -958,7 +989,10 @@ the root README's "Where current understanding differs from the paper" then list
   field but the two that CM1 leaves unset over land, the lunar box from 8 patches to 13, and the 45° N ring between
   the Moon compiled in and the Moon in the namelist. The entry, stop and restart checks of each patch stand as the
   laptop ran them.
-- The rights review of RCEMIP's output, before block 4's step 5 brings the data in.
+- The notice of use that RCEMIP's README asks each user of its output to send through a form. The rights review is
+  done (2 December 2026; `lab/validation/cm1_rcemip_dilution.json`): the README names no licence, declares the
+  output publicly available and asks for citation of Wing et al. (2018, 2020) and an acknowledgement of DKRZ,
+  both recorded; the files stay outside Git.
 - The numbers for the orientation check's warning and refusal, and the reproduction's tolerance, proposed above and
   set at their stages.
 - Snow sublimation's assessment, and CM1's clipped water, before either is classed.
