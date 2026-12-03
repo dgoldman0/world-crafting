@@ -1892,6 +1892,67 @@ author's. The mixing run's fit rests on the single low layer, and the fifteen le
 bracket 288.0 K (about 85 minutes side by side, 14 GB each), and the fifteen-level Earth pair at 0.78, mixing off and on
 (about 100 minutes, 16 GB each). Each waits on the author's word.
 
+## 18. The scheme fitted under an observed sea: a proposal and its sizing, 3 December 2026
+
+Section 17's fit was made on runs whose slab sea holds about 32 million km² of ice near 288.0 K against the files' 21,
+so its `RH_BM` offsets part of the sea's fault with the scheme's cloud [int]. Runs with the sea surface temperature and
+the ice held at the control's climatology files leave the air and the land free; this section sizes them
+(`lab/validation/fixed_sea_sizing.json`), and the runs wait on the author's word.
+
+**Neither project holds such a run** [read; code]. Terluna and the lab run a 50 m slab sea with ice and no ocean heat
+transport, the lab's writer accepts a slab alone (`lab/worldlab/exoplasim.py`, line 787), and a flux correction appears
+in neither. In the pinned source `NOCEAN = 0` stores the heat that returns the slab to the file's temperature and then
+sets that temperature (`oceanmod.f90`, lines 467 to 487), and `NICE = 0` sets the ice's thickness and cover to the
+file's, a cell counting as ice from a cover of 0.5 (`icemod.f90`, lines 607 to 620 and 731 to 735), both along straight
+lines in time between mid-month values. With no thickness file in the control's folder, `make_ice_thickness` builds one
+from the cover with constants keyed to Earth's hemispheres and months (lines 1891 to 1942), which the registry has yet
+to hold; the ice's albedo still answers its computed skin temperature (`seamod.f90`, lines 146 to 151).
+
+**The test follows the files** [code; calc]. The ten-level Kuo control with `NOCEAN = 0` and `NICE = 0`, its other 31
+input files identical by hash, ran one model year from a cold start in 104 s on 4 processes, with no change to lab code
+or to the model. Across 548 records the sea's temperature lies within 1.5 × 10⁻⁵ K of the file's field at that step and
+the ice mask agrees in every cell; the ice covers 21.28 million km² in the year's mean against the file's 21.22 weighted
+by cover, the earlier records' 20.9 matching the mean of the file's fourteen fields, 20.89, which counts December and
+January twice. The air fills with vapour within sixty days, whereas the land starts with every soil layer at 273.16 K:
+in the slab control's first ten years the deepest layer closes on the top layer from 9.1 K to 1.0 K, with an e-folding
+time near 3.8 years, and the soil water settles by year 5. Each proposed run therefore takes 15 years from a cold start,
+with years 6 to 15 read, and the nine make 135 model years: about 1.5 hours in two batches of five and four runs side by
+side, 16 to 20 process-hours and 64 GB, the batch of five being an unmeasured estimate.
+
+| Proposed runs [prop], 15 years each | Entries beside `NOCEAN = 0` and `NICE = 0` |
+|---|---|
+| Kuo | `NPRC = 1` |
+| Undiluted Betts–Miller at `RH_BM` 0.70, 0.74, 0.78 and 0.83 | `NPRC = 2` |
+| Mixing 2.1 per e-folding on four steps at `RH_BM` 0.70, 0.74, 0.78 and 0.83 | `NPRC = 2`, `EPS_BM = 2.1`, `NSUB_BM = 4` |
+
+| Mark over years 6 to 15 [prop] | Observed | Source and state, each [lit, to verify] but the last | Band |
+|---|---|---|---|
+| Net flux at the top; the sea's heat uptake, W/m² | 0.71 | CERES EBAF Ed4.0 (Loeb et al. 2018); a web search's summary, the paper unread | 1.0 |
+| Absorbed sunlight; outgoing infrared, W/m² | 240.9; 240.1 | the same; recalled | 2.5 |
+| Cloud's shortwave; longwave effect, W/m² | −45.8; 28.0 | the same; recalled, their sum near the abstract's −18 | 3.0 |
+| Column vapour, kg/m²; rain, mm/day; cloud cover | 25; 2.7; 0.68 | the earlier records' values; recalled | 1.5; 0.15; 0.03 |
+| Land's surface temperature, K | 281.8 | Berkeley Earth's land average, 1951 to 1980; recalled, the weakest value | 2.0 |
+| Diagnostic's entrainment, per km; raining layer's humidity | 0.15 to 0.4; 0.83 | ERA5, as section 6 holds it [read] | the range; 0.05 |
+
+**Passing and the fit** [prop]. A setting passes where the sea's heat uptake lies inside its band and each other
+quantity lies inside its band or nearer the observed value than the fixed-sea Kuo run's; a quantity that moves away is
+named, and the acceptance is then the author's. For each state of the mixing the fitted `RH_BM` is the value at which
+the sea's heat uptake crosses 0.71 W/m², interpolated between the two runs that bracket it; its distance from section
+17's 0.785 and 0.806 measures what the slab's ice put into that fit.
+
+**The sea's heat** [calc; prop]. The output holds, at each cell, the heat that returns the slab to the file (code 903)
+and the ice's share (code 709); in the test code 903 mirrors the heat the sea receives (code 901) with a correlation of
+−0.99998. Summed from the south pole over settled years it gives the transport a real sea would carry, to set beside
+published estimates near 2 PW in the northern tropics [lit, to verify]; written by month into two surface files and read
+with `NFLUKO = 1`, it becomes the slab's flux correction, a path untested here that takes a script of about 80 lines and
+one slab run of thirty years (70 to 85 minutes, 14 GB).
+
+**Limits and what follows** [int; prop]. A fixed sea leaves the surface's own response and the ice's feedback unread, on
+one realization at T21 and ten levels whose single low layer (B47) still answers the mixing. Before the Open Moon's
+design run takes a fitted value, the nine runs are read under rules fixed beforehand, a slab run under the flux
+correction shows whether the free sea holds 288.0 K and the files' ice, and the fit's pair is repeated on a level set
+with more low layers; the Moon's slab takes no correction, so the value enters as a calibration from Earth.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
