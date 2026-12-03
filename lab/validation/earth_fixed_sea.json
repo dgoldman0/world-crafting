@@ -1,0 +1,1242 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "nine Earth runs of the ten-level GCM with the sea surface temperature and the sea ice held at the control's climatology files, read under rules committed beforehand: Kuo's scheme, the simplified Betts-Miller scheme at RH_BM 0.70, 0.74, 0.78 and 0.83 with the undiluted parcel, and the same four values with the parcel's mixing at 2.1 per e-folding on four steps; the marks over years 6 to 15, the gate, the fitted RH_BM for each state of the mixing and the heat transport that the sea's correction implies",
+ "made": "2026-12-03",
+ "made_by": "scripts kept on the research drive (agents/fixed_sea_runs/scripts: prepare_run.py, run_fixed.sh, start_batch.sh, reduce_batch.sh, budget_run.py, check_run.py, cloud_run.py, columns_run.py, entrainment_run.py, clear_sky_sampling.py, read_fixed.py, record_prose.py, make_record.py), with the earlier studies' reductions and readers loaded as they stand (earth15_settled/scripts/reduce_earth15.py, cloud_threshold/scripts/reduce_cloud.py, earth_convection/scripts/columns.py and reading.py, earth_corrected/scripts/read_corrected.py, bm_cloud/scripts/read_bands.py, bm_fit/scripts/read_fit.py for its `crossing`, fixed_sea/scripts/check_test.py for its routines)",
+ "evidence": "nine model runs, one realization each (fifteen model years from a cold start), and readings of them. Each run is a calculation at T21 on ten levels and states nothing measured; a fitted value is a calibration on Earth, and agreement with the observed Earth is a comparison stated with its measures. The observed values are literature values in the states the rules give. The clear-sky readings and the estimate of the day's mean clear-sky reflection were added after the output was read and carry no verdict",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [lit] published work, with the state of the reading in the rules; [int] interpretation; [prop] proposal",
+ "rules": {"file": "lab/validation/earth_fixed_sea_rules.json", "sha256": "1b7227f1c6e9752734b8547e43e5d3fdfac69ff8b4a6ac66f26fb6e3bf3877ba", "commit": "8d32144c7ee1086af965bd5d35cebbafffa8340b", "committed": "2026-12-03T20:03:16Z (15:03:16 EST), while the first batch was in its fourth model year and before any output of the nine runs was read for a physical quantity; until then the two-step copies' printed settings, the drivers' log lines and the PIDs alone had been read", "stand": "the marks, the bands, the passing rule and the fit's rule stand as committed. One routine departs from the rules' wording: the check of the sea and the ice against the files follows the model's real calendar, where the rules name the sizing test's routine, which counts 365 days in every year (see `noticed`); the three thresholds are the rules'"},
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "build": {"key": "3f9c2fe89d01ee5c6859d08bfa4468be3de64e7f5d6240501524d0a8a1b8aa13", "executable_sha256": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e"},
+  "scripts_sha256": {"budget_run.py": "cbeb2e4827dd9c6216a64011fda2d6867007083ce30c654896f269a9e4bcf2b3", "check_run.py": "ae2c0a07a22771e3e381c648d735f254b4709eaaf7614272a39784e0061d6489", "clear_sky_sampling.py": "92d2ac873bcda3386aa68a2146268365a53b11e5105e6c7c2acdc7c5beb3da90", "cloud_run.py": "fb0ba214a592a2730fdfbb2e35cd431c4b4228a5c9bcd1cba2874be411e2383d", "columns_run.py": "18c3be95a97b588c6b838baf2457d5a236ff3c81f53237397f5576c2aa7a383a", "entrainment_run.py": "06f02e330a0beb1b440a45b55f3182c738ea94ae1161898b804f6205d25d932d", "prepare_run.py": "52f852ee5fe6199ac8889fba7fd14085879ed2c65d7747ba86e66435215e098c", "read_fixed.py": "da7fe318a0c6541eafa04910ddf55304a869d724a642bec0b082fc3d98c36ddc", "reduce_batch.sh": "f842895db0fa5c1380fbd9fa86ae26ac4ee2b2d8d16c052d986b8c4404b32527", "run_fixed.sh": "86ac7de593008aedc59e429c0adde5a16d1f73c72eacd232e732dad0571a1cf5", "start_batch.sh": "0617e5e590a85d96906d9cbf075ccea356c01f7ae503b228125946646a4c74f3", "record_prose.py": "b52c29a63b9274fa6dd4e51baf36c0fd6ff1960bc8aedf1eae32758fb2f36ae9", "make_record.py": "849da880554208916e83007e1fbf48a9fa52a3651bc3bfec396e21332affaab4"},
+  "preparation": "agents/fixed_sea_runs/scripts/prepare_run.py, the sizing test's preparation with the partner and the name as arguments; lab code and model code unchanged",
+  "driver": "agents/fixed_sea_runs/scripts/run_fixed.sh, the corrected-control study's driver with this work's folder: yearly segments of 17,520 steps on 4 processes at nice 10; it removes no file and writes each run's exit status",
+  "disk_free_gb_afterwards": 849
+ },
+ "costs": {
+  "batches": {
+   "one": {
+    "runs": ["Kuo", "undiluted, RH_BM 0.70", "undiluted, RH_BM 0.74", "undiluted, RH_BM 0.78", "undiluted, RH_BM 0.83"],
+    "started": "2026-12-03T19:50:14Z",
+    "ended": "2026-12-03T20:38:47Z",
+    "wall_minutes": 48.6,
+    "process_hours": 15.9,
+    "disk_gb": 36.9,
+    "processes": 20,
+    "nice": 10,
+    "load_before": "4.05 3.60 2.91",
+    "disk_free_before_gb": 912,
+    "seconds_a_year": [160.58, 224.43]
+   },
+   "two": {
+    "runs": ["mixing 2.1, RH_BM 0.70", "mixing 2.1, RH_BM 0.74", "mixing 2.1, RH_BM 0.78", "mixing 2.1, RH_BM 0.83"],
+    "started": "2026-12-03T20:42:05Z",
+    "ended": "2026-12-03T21:28:14Z",
+    "wall_minutes": 46.2,
+    "process_hours": 12.1,
+    "disk_gb": 29.5,
+    "processes": 16,
+    "nice": 10,
+    "load_before": "2.46 11.03 16.94",
+    "disk_free_before_gb": 877,
+    "seconds_a_year": [131.36, 274.02]
+   }
+  },
+  "all_nine": "the two batches took 48.6 and 46.2 minutes, 94.7 minutes of running within 98 minutes from the first start to the last end; 28.0 process-hours; 66.3 GB of raw output (61.8 GiB, 7.37 GB a run)",
+  "against_the_sizing": "the sizing held about 1.5 hours, 16 to 20 process-hours and 64 GB, and up to 50 minutes for the batch of five as an unmeasured estimate. The wall time and the disk agree; the process time is 28.0 hours, since each of a run's four processes holds a core through the segment",
+  "reductions": "the first batch's reductions ran beside the second batch on 8 processes for 15 minutes (20:42Z to 20:57Z, load at most 26.5 of 32), the second batch's on 20 processes for 11 minutes (21:31Z to 21:42Z); 260 MB",
+  "other_work": "other sessions' jobs held about four cores when the first batch started (load 4.05); the load stood at or below 26.5 of 32 in each reading taken, and the memory in use at or below 31 GB"
+ },
+ "runs": {
+  "Kuo": {
+   "run": "earth_fixed_kuo",
+   "slab_partner": "earth_rayleigh/runs/earth_rayleigh",
+   "input_files": 33,
+   "files_identical_to_partner": 31,
+   "entries_differing": {"icemod_namelist": {"NICE": ["1", "0"]}, "oceanmod_namelist": {"NOCEAN": ["1", "0"]}},
+   "rainmod_namelist": {"NCLOUDS": "1", "NSTORAIN": "0", "CWGREF": "9.80665", "CWSCALE": "1.0", "CONVDAY": "86400.0", "NEVAPPREC": "1", "NPRC": "1"},
+   "sha256": {"rainmod_namelist": "51c8518ad530a750b56e23428cd1802b34710997cff621b9d15ddcf95d4dc802", "oceanmod_namelist": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee", "icemod_namelist": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174", "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90", "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e", "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d", "executable": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e", "partner_record": "c6f6f3683bcd30fe9607ae50fc6262eed7f40778ee14c67539fdabd2e059141c", "preparation_record": "788d0edbee1b5c8f2ac49cc54498d5bf19cf5398cf2dec8f0b6c6a0fed391f78", "restart_year_15": "7df3c88b94cfd982cccff892851ba58fe4ceb031b57504a0bd02d4145c11f816"},
+   "two_step_check": {"returncode": 0, "printed": {"NOCEAN": "0", "NICE": "0", "NFLUKO": "0", "NPRC": "1", "RH_BM": "0.69999999999999996", "EPS_BM": "0.0000000000000000", "NSUB_BM": "1"}},
+   "run_cost": {
+    "started": "2026-12-03T19:50:14Z",
+    "ended": "2026-12-03T20:37:11Z",
+    "exit_status": 0,
+    "years": 15,
+    "model_wall_minutes": 46.9,
+    "process_hours": 3.12,
+    "slowest_year_s": 212.59,
+    "fastest_year_s": 172.73,
+    "max_resident_mb": 36.0,
+    "folder_gb": 7.37,
+    "load_at_year_starts": [4.05, 24.19],
+    "ended_as": "finished 15 years"
+   },
+   "against_the_files": {
+    "follows": true,
+    "records_compared_a_year": [547, 548],
+    "years": [1, 15],
+    "step_offset": 1,
+    "largest_sea_temperature_difference_k": 1.53e-05,
+    "ice_mask_cells_differing": 0,
+    "largest_ice_thickness_difference_m": 1.19e-07,
+    "ice_area_mask_mkm2": 21.3,
+    "sea_temperature_annual_sea_mean_k": [291.382, 291.383]
+   }
+  },
+  "undiluted, RH_BM 0.70": {
+   "run": "earth_fixed_bm_000_n1_rh070",
+   "slab_partner": "earth_corrected/runs/earth_corr_bm_000_n1",
+   "input_files": 33,
+   "files_identical_to_partner": 31,
+   "entries_differing": {"icemod_namelist": {"NICE": ["1", "0"]}, "oceanmod_namelist": {"NOCEAN": ["1", "0"]}},
+   "rainmod_namelist": {"NCLOUDS": "1", "NSTORAIN": "0", "CWGREF": "9.80665", "CWSCALE": "1.0", "CONVDAY": "86400.0", "NEVAPPREC": "1", "NPRC": "2", "TAU_BM": "7200.0", "RH_BM": "0.7", "EPS_BM": "0.0", "CIN_BM": "0.0", "DSIGDEEP_BM": "0.19738465334320257", "NSUB_BM": "1", "NSHCAP_BM": "1"},
+   "sha256": {"rainmod_namelist": "aa14090b77f0bdc7d3d2812d443fdd70b20598341def88017407d55ba343022d", "oceanmod_namelist": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee", "icemod_namelist": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174", "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90", "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e", "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d", "executable": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e", "partner_record": "cc46fe3fffc381960f2ea4d3ef84ff7d54f5cd707959f30bf6d0ba220ebee5ae", "preparation_record": "9886c9a790da197f6b8325c7572369b290ff52eeb92aa3cc705c9ebf479e7e22", "restart_year_15": "f7674443f83b9c482c9669421b30a4795ad7a16e61671eb56fe556347f8de5a9"},
+   "two_step_check": {"returncode": 0, "printed": {"NOCEAN": "0", "NICE": "0", "NFLUKO": "0", "NPRC": "2", "RH_BM": "0.69999999999999996", "EPS_BM": "0.0000000000000000", "NSUB_BM": "1"}},
+   "run_cost": {
+    "started": "2026-12-03T19:50:14Z",
+    "ended": "2026-12-03T20:38:04Z",
+    "exit_status": 0,
+    "years": 15,
+    "model_wall_minutes": 47.8,
+    "process_hours": 3.18,
+    "slowest_year_s": 221.59,
+    "fastest_year_s": 165.08,
+    "max_resident_mb": 36.0,
+    "folder_gb": 7.37,
+    "load_at_year_starts": [4.05, 23.82],
+    "ended_as": "finished 15 years"
+   },
+   "against_the_files": {
+    "follows": true,
+    "records_compared_a_year": [547, 548],
+    "years": [1, 15],
+    "step_offset": 1,
+    "largest_sea_temperature_difference_k": 1.53e-05,
+    "ice_mask_cells_differing": 0,
+    "largest_ice_thickness_difference_m": 1.19e-07,
+    "ice_area_mask_mkm2": 21.3,
+    "sea_temperature_annual_sea_mean_k": [291.382, 291.383]
+   }
+  },
+  "undiluted, RH_BM 0.74": {
+   "run": "earth_fixed_bm_000_n1_rh074",
+   "slab_partner": "earth_corrected/runs/earth_corr_bm_000_n1_rh074",
+   "input_files": 33,
+   "files_identical_to_partner": 31,
+   "entries_differing": {"icemod_namelist": {"NICE": ["1", "0"]}, "oceanmod_namelist": {"NOCEAN": ["1", "0"]}},
+   "rainmod_namelist": {"NCLOUDS": "1", "NSTORAIN": "0", "CWGREF": "9.80665", "CWSCALE": "1.0", "CONVDAY": "86400.0", "NEVAPPREC": "1", "NPRC": "2", "TAU_BM": "7200.0", "RH_BM": "0.74", "EPS_BM": "0.0", "CIN_BM": "0.0", "DSIGDEEP_BM": "0.19738465334320257", "NSUB_BM": "1", "NSHCAP_BM": "1"},
+   "sha256": {"rainmod_namelist": "eefe4e2863328fbf43a9561b48511bcad711a72a0f7c4e8fd936c681b6989a30", "oceanmod_namelist": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee", "icemod_namelist": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174", "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90", "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e", "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d", "executable": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e", "partner_record": "691dcf56f34a3ad39379bd48cdaf4f9171bc81efbee66ad10ce74f60c6759d1b", "preparation_record": "5efa29074c20e4df9d4cb6d216bceaad426e2ac5184876da3777dd31ae9d310f", "restart_year_15": "ebf0144da8d98b68fe071f2da5da241319028a1822f6c4ee732b603af1dff970"},
+   "two_step_check": {"returncode": 0, "printed": {"NOCEAN": "0", "NICE": "0", "NFLUKO": "0", "NPRC": "2", "RH_BM": "0.73999999999999999", "EPS_BM": "0.0000000000000000", "NSUB_BM": "1"}},
+   "run_cost": {
+    "started": "2026-12-03T19:50:14Z",
+    "ended": "2026-12-03T20:37:49Z",
+    "exit_status": 0,
+    "years": 15,
+    "model_wall_minutes": 47.6,
+    "process_hours": 3.16,
+    "slowest_year_s": 223.78,
+    "fastest_year_s": 165.42,
+    "max_resident_mb": 36.0,
+    "folder_gb": 7.37,
+    "load_at_year_starts": [4.05, 24.18],
+    "ended_as": "finished 15 years"
+   },
+   "against_the_files": {
+    "follows": true,
+    "records_compared_a_year": [547, 548],
+    "years": [1, 15],
+    "step_offset": 1,
+    "largest_sea_temperature_difference_k": 1.53e-05,
+    "ice_mask_cells_differing": 0,
+    "largest_ice_thickness_difference_m": 1.19e-07,
+    "ice_area_mask_mkm2": 21.3,
+    "sea_temperature_annual_sea_mean_k": [291.382, 291.383]
+   }
+  },
+  "undiluted, RH_BM 0.78": {
+   "run": "earth_fixed_bm_000_n1_rh078",
+   "slab_partner": "earth_corrected/runs/earth_corr_bm_000_n1_rh078",
+   "input_files": 33,
+   "files_identical_to_partner": 31,
+   "entries_differing": {"icemod_namelist": {"NICE": ["1", "0"]}, "oceanmod_namelist": {"NOCEAN": ["1", "0"]}},
+   "rainmod_namelist": {"NCLOUDS": "1", "NSTORAIN": "0", "CWGREF": "9.80665", "CWSCALE": "1.0", "CONVDAY": "86400.0", "NEVAPPREC": "1", "NPRC": "2", "TAU_BM": "7200.0", "RH_BM": "0.78", "EPS_BM": "0.0", "CIN_BM": "0.0", "DSIGDEEP_BM": "0.19738465334320257", "NSUB_BM": "1", "NSHCAP_BM": "1"},
+   "sha256": {"rainmod_namelist": "a620d822dbc6afcd9a56ec2e783a85ce760dfc4046ddc6bd06e9157bcf3b89dc", "oceanmod_namelist": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee", "icemod_namelist": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174", "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90", "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e", "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d", "executable": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e", "partner_record": "e2214fd52ab9eaa19a89198ffd04289e443c3653fd9199f2f4113f0b19c077a5", "preparation_record": "451ba0bc7ded7438cc6351ccf34f96a1bb5e4d4445f569985d4e3017437a8411", "restart_year_15": "34c81e0d362411716de0bb4a32c44ce5bb2056f52d6a8a3e1d3cf07b16c19f75"},
+   "two_step_check": {"returncode": 0, "printed": {"NOCEAN": "0", "NICE": "0", "NFLUKO": "0", "NPRC": "2", "RH_BM": "0.78000000000000003", "EPS_BM": "0.0000000000000000", "NSUB_BM": "1"}},
+   "run_cost": {
+    "started": "2026-12-03T19:50:14Z",
+    "ended": "2026-12-03T20:38:18Z",
+    "exit_status": 0,
+    "years": 15,
+    "model_wall_minutes": 48.1,
+    "process_hours": 3.19,
+    "slowest_year_s": 224.43,
+    "fastest_year_s": 163.49,
+    "max_resident_mb": 36.0,
+    "folder_gb": 7.37,
+    "load_at_year_starts": [4.05, 23.82],
+    "ended_as": "finished 15 years"
+   },
+   "against_the_files": {
+    "follows": true,
+    "records_compared_a_year": [547, 548],
+    "years": [1, 15],
+    "step_offset": 1,
+    "largest_sea_temperature_difference_k": 1.53e-05,
+    "ice_mask_cells_differing": 0,
+    "largest_ice_thickness_difference_m": 1.19e-07,
+    "ice_area_mask_mkm2": 21.3,
+    "sea_temperature_annual_sea_mean_k": [291.382, 291.383]
+   }
+  },
+  "undiluted, RH_BM 0.83": {
+   "run": "earth_fixed_bm_000_n1_rh083",
+   "slab_partner": "earth_corrected/runs/earth_corr_bm_000_n1_rh083",
+   "input_files": 33,
+   "files_identical_to_partner": 31,
+   "entries_differing": {"icemod_namelist": {"NICE": ["1", "0"]}, "oceanmod_namelist": {"NOCEAN": ["1", "0"]}},
+   "rainmod_namelist": {"NCLOUDS": "1", "NSTORAIN": "0", "CWGREF": "9.80665", "CWSCALE": "1.0", "CONVDAY": "86400.0", "NEVAPPREC": "1", "NPRC": "2", "TAU_BM": "7200.0", "RH_BM": "0.83", "EPS_BM": "0.0", "CIN_BM": "0.0", "DSIGDEEP_BM": "0.19738465334320257", "NSUB_BM": "1", "NSHCAP_BM": "1"},
+   "sha256": {"rainmod_namelist": "5296258c761cdd166e0a84fa52d2505e6e7161cd2c77ff7680d33f66f1fe3663", "oceanmod_namelist": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee", "icemod_namelist": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174", "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90", "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e", "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d", "executable": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e", "partner_record": "3c101d1584fcd0be8d22ff63d6f0e2b7d7d367fd1e37dc71303eb6035db8b6ed", "preparation_record": "3a83d99788073108cb493b10f629addeb6b452ea9ea70efb7b7105015cc8fd89", "restart_year_15": "fc431b3c0599a68be334a82541db1939aeb1acc6bc140094b032b2f6919b9c09"},
+   "two_step_check": {"returncode": 0, "printed": {"NOCEAN": "0", "NICE": "0", "NFLUKO": "0", "NPRC": "2", "RH_BM": "0.82999999999999996", "EPS_BM": "0.0000000000000000", "NSUB_BM": "1"}},
+   "run_cost": {
+    "started": "2026-12-03T19:50:14Z",
+    "ended": "2026-12-03T20:38:47Z",
+    "exit_status": 0,
+    "years": 15,
+    "model_wall_minutes": 48.5,
+    "process_hours": 3.22,
+    "slowest_year_s": 216.15,
+    "fastest_year_s": 160.58,
+    "max_resident_mb": 35.0,
+    "folder_gb": 7.37,
+    "load_at_year_starts": [4.05, 24.15],
+    "ended_as": "finished 15 years"
+   },
+   "against_the_files": {
+    "follows": true,
+    "records_compared_a_year": [547, 548],
+    "years": [1, 15],
+    "step_offset": 1,
+    "largest_sea_temperature_difference_k": 1.53e-05,
+    "ice_mask_cells_differing": 0,
+    "largest_ice_thickness_difference_m": 1.19e-07,
+    "ice_area_mask_mkm2": 21.3,
+    "sea_temperature_annual_sea_mean_k": [291.382, 291.383]
+   }
+  },
+  "mixing 2.1, RH_BM 0.70": {
+   "run": "earth_fixed_bm_210_n4_rh070",
+   "slab_partner": "earth_corrected/runs/earth_corr_bm_210_n4",
+   "input_files": 33,
+   "files_identical_to_partner": 31,
+   "entries_differing": {"icemod_namelist": {"NICE": ["1", "0"]}, "oceanmod_namelist": {"NOCEAN": ["1", "0"]}},
+   "rainmod_namelist": {"NCLOUDS": "1", "NSTORAIN": "0", "CWGREF": "9.80665", "CWSCALE": "1.0", "CONVDAY": "86400.0", "NEVAPPREC": "1", "NPRC": "2", "TAU_BM": "7200.0", "RH_BM": "0.7", "EPS_BM": "2.1", "CIN_BM": "0.0", "DSIGDEEP_BM": "0.19738465334320257", "NSUB_BM": "4", "NSHCAP_BM": "1"},
+   "sha256": {"rainmod_namelist": "5997d04d763485addbebe7e36703d62ab389cd1b02c7a7731a5b71ee57589b37", "oceanmod_namelist": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee", "icemod_namelist": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174", "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90", "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e", "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d", "executable": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e", "partner_record": "1c06f5eda966c5de8712a9c7e3098bc9edec0b45a9535bade2a5cb52de6b5f2d", "preparation_record": "ae60eee5e1780ea553464a1d18628e525f0636600630c949b9e497d2ba6094f2", "restart_year_15": "892f167d40b47f5f9bdffcf7bafef5509ce91229248aa2690d00a0fd81428cb0"},
+   "two_step_check": {"returncode": 0, "printed": {"NOCEAN": "0", "NICE": "0", "NFLUKO": "0", "NPRC": "2", "RH_BM": "0.69999999999999996", "EPS_BM": "2.1000000000000001", "NSUB_BM": "4"}},
+   "run_cost": {
+    "started": "2026-12-03T20:42:05Z",
+    "ended": "2026-12-03T21:27:34Z",
+    "exit_status": 0,
+    "years": 15,
+    "model_wall_minutes": 45.5,
+    "process_hours": 3.02,
+    "slowest_year_s": 274.02,
+    "fastest_year_s": 134.15,
+    "max_resident_mb": 36.0,
+    "folder_gb": 7.37,
+    "load_at_year_starts": [2.46, 26.28],
+    "ended_as": "finished 15 years"
+   },
+   "against_the_files": {
+    "follows": true,
+    "records_compared_a_year": [547, 548],
+    "years": [1, 15],
+    "step_offset": 1,
+    "largest_sea_temperature_difference_k": 1.53e-05,
+    "ice_mask_cells_differing": 0,
+    "largest_ice_thickness_difference_m": 1.19e-07,
+    "ice_area_mask_mkm2": 21.3,
+    "sea_temperature_annual_sea_mean_k": [291.382, 291.383]
+   }
+  },
+  "mixing 2.1, RH_BM 0.74": {
+   "run": "earth_fixed_bm_210_n4_rh074",
+   "slab_partner": "earth_corrected/runs/earth_corr_bm_210_n4_rh074",
+   "input_files": 33,
+   "files_identical_to_partner": 31,
+   "entries_differing": {"icemod_namelist": {"NICE": ["1", "0"]}, "oceanmod_namelist": {"NOCEAN": ["1", "0"]}},
+   "rainmod_namelist": {"NCLOUDS": "1", "NSTORAIN": "0", "CWGREF": "9.80665", "CWSCALE": "1.0", "CONVDAY": "86400.0", "NEVAPPREC": "1", "NPRC": "2", "TAU_BM": "7200.0", "RH_BM": "0.74", "EPS_BM": "2.1", "CIN_BM": "0.0", "DSIGDEEP_BM": "0.19738465334320257", "NSUB_BM": "4", "NSHCAP_BM": "1"},
+   "sha256": {"rainmod_namelist": "f14fb77ea738864a4c063e57889fe9a7a9dce8122f0699cbbd73022c97e13f26", "oceanmod_namelist": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee", "icemod_namelist": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174", "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90", "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e", "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d", "executable": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e", "partner_record": "97efdbb9168bf3c56d47ef30a9697a57a54594696146f25a66a00c485d75f603", "preparation_record": "e1678889cee7fd31748788029ae6a9901e3c52f572061404e61a8e938e8ce6f0", "restart_year_15": "2ff407550a0024a46c52c0d5ebcfe7f20cf752c40b4a98d4dc0dee466f91aec9"},
+   "two_step_check": {"returncode": 0, "printed": {"NOCEAN": "0", "NICE": "0", "NFLUKO": "0", "NPRC": "2", "RH_BM": "0.73999999999999999", "EPS_BM": "2.1000000000000001", "NSUB_BM": "4"}},
+   "run_cost": {
+    "started": "2026-12-03T20:42:05Z",
+    "ended": "2026-12-03T21:27:32Z",
+    "exit_status": 0,
+    "years": 15,
+    "model_wall_minutes": 45.4,
+    "process_hours": 3.02,
+    "slowest_year_s": 260.43,
+    "fastest_year_s": 136.1,
+    "max_resident_mb": 36.0,
+    "folder_gb": 7.37,
+    "load_at_year_starts": [2.46, 26.34],
+    "ended_as": "finished 15 years"
+   },
+   "against_the_files": {
+    "follows": true,
+    "records_compared_a_year": [547, 548],
+    "years": [1, 15],
+    "step_offset": 1,
+    "largest_sea_temperature_difference_k": 1.53e-05,
+    "ice_mask_cells_differing": 0,
+    "largest_ice_thickness_difference_m": 1.19e-07,
+    "ice_area_mask_mkm2": 21.3,
+    "sea_temperature_annual_sea_mean_k": [291.382, 291.383]
+   }
+  },
+  "mixing 2.1, RH_BM 0.78": {
+   "run": "earth_fixed_bm_210_n4_rh078",
+   "slab_partner": "earth_corrected/runs/earth_corr_bm_210_n4_rh078",
+   "input_files": 33,
+   "files_identical_to_partner": 31,
+   "entries_differing": {"icemod_namelist": {"NICE": ["1", "0"]}, "oceanmod_namelist": {"NOCEAN": ["1", "0"]}},
+   "rainmod_namelist": {"NCLOUDS": "1", "NSTORAIN": "0", "CWGREF": "9.80665", "CWSCALE": "1.0", "CONVDAY": "86400.0", "NEVAPPREC": "1", "NPRC": "2", "TAU_BM": "7200.0", "RH_BM": "0.78", "EPS_BM": "2.1", "CIN_BM": "0.0", "DSIGDEEP_BM": "0.19738465334320257", "NSUB_BM": "4", "NSHCAP_BM": "1"},
+   "sha256": {"rainmod_namelist": "b37cfa1b247d4a4133532ce3589255811e9446006ca4b9d0133b63499126b56b", "oceanmod_namelist": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee", "icemod_namelist": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174", "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90", "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e", "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d", "executable": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e", "partner_record": "3617d49f6a9eccfe33e6b71ef05db70647be15ce5a95e9da7636ee266bb04803", "preparation_record": "cdcc1bad709a4015eaedb24499c119c5056d9028899506e4281478cb5c8e11c3", "restart_year_15": "4a542e04df649e41e3b2c4529040b7c038ac7753dd642c88ce90a04f9dc699fa"},
+   "two_step_check": {"returncode": 0, "printed": {"NOCEAN": "0", "NICE": "0", "NFLUKO": "0", "NPRC": "2", "RH_BM": "0.78000000000000003", "EPS_BM": "2.1000000000000001", "NSUB_BM": "4"}},
+   "run_cost": {
+    "started": "2026-12-03T20:42:05Z",
+    "ended": "2026-12-03T21:28:14Z",
+    "exit_status": 0,
+    "years": 15,
+    "model_wall_minutes": 46.1,
+    "process_hours": 3.07,
+    "slowest_year_s": 269.92,
+    "fastest_year_s": 131.36,
+    "max_resident_mb": 36.0,
+    "folder_gb": 7.37,
+    "load_at_year_starts": [2.46, 26.42],
+    "ended_as": "finished 15 years"
+   },
+   "against_the_files": {
+    "follows": true,
+    "records_compared_a_year": [547, 548],
+    "years": [1, 15],
+    "step_offset": 1,
+    "largest_sea_temperature_difference_k": 1.53e-05,
+    "ice_mask_cells_differing": 0,
+    "largest_ice_thickness_difference_m": 1.19e-07,
+    "ice_area_mask_mkm2": 21.3,
+    "sea_temperature_annual_sea_mean_k": [291.382, 291.383]
+   }
+  },
+  "mixing 2.1, RH_BM 0.83": {
+   "run": "earth_fixed_bm_210_n4_rh083",
+   "slab_partner": "earth_corrected/runs/earth_corr_bm_210_n4_rh078, with RH_BM rewritten",
+   "input_files": 33,
+   "files_identical_to_partner": 30,
+   "entries_differing": {"icemod_namelist": {"NICE": ["1", "0"]}, "oceanmod_namelist": {"NOCEAN": ["1", "0"]}, "rainmod_namelist": {"RH_BM": ["0.78", "0.83"]}},
+   "rainmod_namelist": {"NCLOUDS": "1", "NSTORAIN": "0", "CWGREF": "9.80665", "CWSCALE": "1.0", "CONVDAY": "86400.0", "NEVAPPREC": "1", "NPRC": "2", "TAU_BM": "7200.0", "RH_BM": "0.83", "EPS_BM": "2.1", "CIN_BM": "0.0", "DSIGDEEP_BM": "0.19738465334320257", "NSUB_BM": "4", "NSHCAP_BM": "1"},
+   "sha256": {"rainmod_namelist": "9bf45219b2cf47313fee8e3c71ced76bedbe57652e6f6161fe33c528a627d0d6", "oceanmod_namelist": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee", "icemod_namelist": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174", "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90", "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e", "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d", "executable": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e", "partner_record": "3617d49f6a9eccfe33e6b71ef05db70647be15ce5a95e9da7636ee266bb04803", "preparation_record": "c49b1643c4d686f7259f75a05c58aba6c783fe8de1dc03dc401d2aaa2fd3e98f", "restart_year_15": "e1833babb7976025c05cb74138f3f0114dfec8ef7ed5fc30add09b82702e29a3"},
+   "two_step_check": {"returncode": 0, "printed": {"NOCEAN": "0", "NICE": "0", "NFLUKO": "0", "NPRC": "2", "RH_BM": "0.82999999999999996", "EPS_BM": "2.1000000000000001", "NSUB_BM": "4"}},
+   "run_cost": {
+    "started": "2026-12-03T20:42:05Z",
+    "ended": "2026-12-03T21:27:49Z",
+    "exit_status": 0,
+    "years": 15,
+    "model_wall_minutes": 45.7,
+    "process_hours": 3.04,
+    "slowest_year_s": 265.67,
+    "fastest_year_s": 136.5,
+    "max_resident_mb": 36.0,
+    "folder_gb": 7.37,
+    "load_at_year_starts": [2.46, 26.42],
+    "ended_as": "finished 15 years"
+   },
+   "against_the_files": {
+    "follows": true,
+    "records_compared_a_year": [547, 548],
+    "years": [1, 15],
+    "step_offset": 1,
+    "largest_sea_temperature_difference_k": 1.53e-05,
+    "ice_mask_cells_differing": 0,
+    "largest_ice_thickness_difference_m": 1.19e-07,
+    "ice_area_mask_mkm2": 21.3,
+    "sea_temperature_annual_sea_mean_k": [291.382, 291.383]
+   }
+  }
+ },
+ "observed": {
+  "values": {
+   "net flux at the top": 0.71,
+   "the sea's heat uptake": 0.71,
+   "absorbed sunlight": 240.9,
+   "outgoing infrared": 240.1,
+   "the cloud's shortwave effect": -45.8,
+   "the cloud's longwave effect": 27.9,
+   "column vapour": 24.9,
+   "rain": 2.69,
+   "cloud cover": 0.68,
+   "the land's surface temperature": 281.74,
+   "the diagnostic's entrainment": [0.15, 0.4],
+   "the raining layer's humidity": 0.83
+  },
+  "bands": {"net flux at the top": 1.0, "the sea's heat uptake": 1.0, "absorbed sunlight": 2.5, "outgoing infrared": 2.5, "the cloud's shortwave effect": 3.0, "the cloud's longwave effect": 3.0, "column vapour": 1.5, "rain": 0.15, "cloud cover": 0.03, "the land's surface temperature": 2.0, "the diagnostic's entrainment": "inside the range", "the raining layer's humidity": 0.05},
+  "source": "lab/validation/earth_fixed_sea_rules.json, `marks` and `verification`",
+  "changed_by_verification": "the cloud's longwave effect 27.9 (recalled 28.0), the column vapour 24.9 (25.0), the rain 2.69 (2.7) and the land's surface 281.74 K (281.8); each change lies far inside its band",
+  "unverified": "Ganachaud and Wunsch (2000) is unread and known through Trenberth and Caron (2001); Johnson et al. (2016) is read through Loeb et al. (2018); Trenberth and Smith (2005) by its abstract; the transport's largest values come from a figure read by eye; ERA5's entrainment and humidity stand as the earlier records hold them"
+ },
+ "table_years_6_to_15": {
+  "what": "means over years 6 to 15; the diagnostic over years 11 to 15. Fluxes in W/m2 of the globe. The cloud's shortwave effect is the absorbed sunlight less the clear-sky absorbed sunlight at the top, and the longwave effect the clear-sky outgoing infrared less the outgoing infrared, as the rules define them; cover and humidity by level are means of the band 15 S to 15 N; the diagnostic is the zero-buoyancy entrainment at 850 to 500 hPa in the raining tropics with that layer's relative humidity",
+  "columns": ["net_top_w_m2", "sea_uptake_w_m2", "land_uptake_w_m2", "residual_w_m2", "absorbed_sunlight_w_m2", "outgoing_infrared_w_m2", "cloud_shortwave_effect_w_m2", "cloud_longwave_effect_w_m2", "vapour_kg_m2", "rain_mm_day", "cloud_cover", "land_surface_k", "surface_k", "cloud_shortwave_effect_15S_15N_w_m2", "cover_sigma_082_15S_15N", "cover_sigma_092_15S_15N", "humidity_sigma_082_15S_15N", "humidity_sigma_092_15S_15N", "entrainment_median_per_km", "entrainment_mean_column_per_km", "raining_layer_humidity"],
+  "rows": {
+   "Kuo": [6.92, 7.01, 0.3, -0.38, 239.12, 232.19, -53.51, 21.27, 27.0, 2.85, 0.5, 282.63, 287.86, -67.35, 0.094, 0.161, 0.7, 0.89, -0.064, -0.066, 0.737],
+   "undiluted, RH_BM 0.70": [14.68, 14.87, 0.35, -0.53, 248.11, 233.43, -44.59, 21.19, 28.6, 3.02, 0.447, 284.75, 288.52, -44.01, 0.075, 0.066, 0.72, 0.76, -0.063, -0.083, 0.692],
+   "undiluted, RH_BM 0.74": [11.91, 12.1, 0.35, -0.54, 244.1, 232.19, -48.62, 21.96, 28.9, 2.98, 0.47, 284.75, 288.52, -52.24, 0.123, 0.071, 0.76, 0.77, -0.082, -0.103, 0.728],
+   "undiluted, RH_BM 0.78": [4.34, 4.5, 0.36, -0.53, 234.99, 230.65, -57.69, 23.11, 28.8, 2.94, 0.517, 284.44, 288.42, -70.28, 0.226, 0.081, 0.79, 0.79, -0.104, -0.112, 0.771],
+   "undiluted, RH_BM 0.83": [-6.96, -6.81, 0.36, -0.51, 221.83, 228.79, -70.9, 24.34, 28.9, 2.95, 0.579, 283.56, 288.16, -91.93, 0.344, 0.112, 0.83, 0.82, -0.105, 0.1, 0.866],
+   "mixing 2.1, RH_BM 0.70": [6.46, 6.68, 0.34, -0.56, 241.0, 234.54, -51.6, 20.49, 27.1, 3.13, 0.485, 283.59, 288.16, -57.02, 0.083, 0.179, 0.7, 0.81, 0.202, 0.147, 0.679],
+   "mixing 2.1, RH_BM 0.74": [5.58, 5.79, 0.35, -0.56, 239.09, 233.51, -53.51, 21.09, 27.4, 3.08, 0.497, 283.66, 288.18, -59.5, 0.101, 0.171, 0.72, 0.82, 0.204, 0.147, 0.717],
+   "mixing 2.1, RH_BM 0.78": [4.07, 4.27, 0.36, -0.55, 236.77, 232.7, -55.89, 21.74, 27.9, 3.03, 0.511, 283.99, 288.29, -63.16, 0.123, 0.164, 0.74, 0.82, 0.203, 0.139, 0.754],
+   "mixing 2.1, RH_BM 0.83": [0.41, 0.62, 0.36, -0.56, 231.5, 231.09, -61.17, 22.8, 28.4, 2.98, 0.543, 283.91, 288.26, -71.05, 0.169, 0.155, 0.77, 0.82, 0.195, 0.127, 0.808]
+  },
+  "observed": [0.71, 0.71, null, null, 240.9, 240.1, -45.8, 27.9, 24.9, 2.69, 0.68, 281.74, null, null, null, null, null, null, "0.15 to 0.4 (ERA5)", "0.15 to 0.4 (ERA5)", 0.83]
+ },
+ "yearly_spread_and_trend_years_6_to_15": {
+  "what": "for each run and quantity: the standard deviation of the ten yearly means about their least-squares line, the slope a year with its standard error, and the means of years 6 to 10 and 11 to 15; `trend` where the slope exceeds twice its standard error in size",
+  "sigma_of_the_fixed_sea_kuo_run": {"net flux at the top": 0.1984, "the sea's heat uptake": 0.2031, "absorbed sunlight": 0.286, "outgoing infrared": 0.2609, "the cloud's shortwave effect": 0.2822, "the cloud's longwave effect": 0.1283, "column vapour": 0.0475, "rain": 0.0101, "cloud cover": 0.0021, "the land's surface temperature": 0.1819},
+  "by_run": {
+   "Kuo": {
+    "net flux at the top": {"spread": 0.1984, "slope_a_year": -0.0163, "standard_error": 0.0218, "trend": false, "years_6_to_10": 6.981, "years_11_to_15": 6.865},
+    "the sea's heat uptake": {"spread": 0.2031, "slope_a_year": -0.0105, "standard_error": 0.0224, "trend": false, "years_6_to_10": 7.062, "years_11_to_15": 6.953},
+    "absorbed sunlight": {"spread": 0.286, "slope_a_year": -0.0069, "standard_error": 0.0315, "trend": false, "years_6_to_10": 239.205, "years_11_to_15": 239.026},
+    "outgoing infrared": {"spread": 0.2609, "slope_a_year": 0.0093, "standard_error": 0.0287, "trend": false, "years_6_to_10": 232.224, "years_11_to_15": 232.161},
+    "the cloud's shortwave effect": {"spread": 0.2822, "slope_a_year": 0.1031, "standard_error": 0.0311, "trend": true, "years_6_to_10": -53.685, "years_11_to_15": -53.329},
+    "the cloud's longwave effect": {"spread": 0.1283, "slope_a_year": -0.0176, "standard_error": 0.0141, "trend": false, "years_6_to_10": 21.28, "years_11_to_15": 21.258},
+    "column vapour": {"spread": 0.0475, "slope_a_year": 0.005, "standard_error": 0.0052, "trend": false, "years_6_to_10": 26.95, "years_11_to_15": 26.987},
+    "rain": {"spread": 0.0101, "slope_a_year": 0.0021, "standard_error": 0.0011, "trend": false, "years_6_to_10": 2.846, "years_11_to_15": 2.856},
+    "cloud cover": {"spread": 0.0021, "slope_a_year": -0.0, "standard_error": 0.0002, "trend": false, "years_6_to_10": 0.5, "years_11_to_15": 0.501},
+    "the land's surface temperature": {"spread": 0.1819, "slope_a_year": -0.0115, "standard_error": 0.02, "trend": false, "years_6_to_10": 282.689, "years_11_to_15": 282.571},
+    "the global surface temperature": {"spread": 0.0527, "slope_a_year": -0.0073, "standard_error": 0.0058, "trend": false, "years_6_to_10": 287.888, "years_11_to_15": 287.835},
+    "the land's heat uptake": {"spread": 0.0297, "slope_a_year": -0.013, "standard_error": 0.0033, "trend": true, "years_6_to_10": 0.331, "years_11_to_15": 0.27},
+    "the residual": {"spread": 0.0791, "slope_a_year": 0.0072, "standard_error": 0.0087, "trend": false, "years_6_to_10": -0.412, "years_11_to_15": -0.357}
+   },
+   "undiluted, RH_BM 0.70": {
+    "net flux at the top": {"spread": 0.1447, "slope_a_year": -0.0161, "standard_error": 0.0159, "trend": false, "years_6_to_10": 14.728, "years_11_to_15": 14.637},
+    "the sea's heat uptake": {"spread": 0.1419, "slope_a_year": -0.0102, "standard_error": 0.0156, "trend": false, "years_6_to_10": 14.905, "years_11_to_15": 14.837},
+    "absorbed sunlight": {"spread": 0.142, "slope_a_year": -0.0071, "standard_error": 0.0156, "trend": false, "years_6_to_10": 248.169, "years_11_to_15": 248.047},
+    "outgoing infrared": {"spread": 0.1511, "slope_a_year": 0.0089, "standard_error": 0.0166, "trend": false, "years_6_to_10": 233.441, "years_11_to_15": 233.41},
+    "the cloud's shortwave effect": {"spread": 0.1628, "slope_a_year": 0.1034, "standard_error": 0.0179, "trend": true, "years_6_to_10": -44.792, "years_11_to_15": -44.385},
+    "the cloud's longwave effect": {"spread": 0.131, "slope_a_year": -0.026, "standard_error": 0.0144, "trend": false, "years_6_to_10": 21.234, "years_11_to_15": 21.139},
+    "column vapour": {"spread": 0.0779, "slope_a_year": -0.0024, "standard_error": 0.0086, "trend": false, "years_6_to_10": 28.609, "years_11_to_15": 28.624},
+    "rain": {"spread": 0.0131, "slope_a_year": 0.0017, "standard_error": 0.0014, "trend": false, "years_6_to_10": 3.016, "years_11_to_15": 3.026},
+    "cloud cover": {"spread": 0.0012, "slope_a_year": -0.0002, "standard_error": 0.0001, "trend": false, "years_6_to_10": 0.447, "years_11_to_15": 0.446},
+    "the land's surface temperature": {"spread": 0.1171, "slope_a_year": -0.0314, "standard_error": 0.0129, "trend": true, "years_6_to_10": 284.861, "years_11_to_15": 284.648},
+    "the global surface temperature": {"spread": 0.0461, "slope_a_year": -0.0124, "standard_error": 0.0051, "trend": true, "years_6_to_10": 288.558, "years_11_to_15": 288.473},
+    "the land's heat uptake": {"spread": 0.0318, "slope_a_year": -0.0134, "standard_error": 0.0035, "trend": true, "years_6_to_10": 0.377, "years_11_to_15": 0.314},
+    "the residual": {"spread": 0.0456, "slope_a_year": 0.0076, "standard_error": 0.005, "trend": false, "years_6_to_10": -0.554, "years_11_to_15": -0.514}
+   },
+   "undiluted, RH_BM 0.74": {
+    "net flux at the top": {"spread": 0.2645, "slope_a_year": -0.0245, "standard_error": 0.0291, "trend": false, "years_6_to_10": 11.895, "years_11_to_15": 11.925},
+    "the sea's heat uptake": {"spread": 0.2508, "slope_a_year": -0.0183, "standard_error": 0.0276, "trend": false, "years_6_to_10": 12.069, "years_11_to_15": 12.14},
+    "absorbed sunlight": {"spread": 0.2395, "slope_a_year": -0.0324, "standard_error": 0.0264, "trend": false, "years_6_to_10": 244.119, "years_11_to_15": 244.075},
+    "outgoing infrared": {"spread": 0.1964, "slope_a_year": -0.0079, "standard_error": 0.0216, "trend": false, "years_6_to_10": 232.224, "years_11_to_15": 232.151},
+    "the cloud's shortwave effect": {"spread": 0.2649, "slope_a_year": 0.0684, "standard_error": 0.0292, "trend": true, "years_6_to_10": -48.846, "years_11_to_15": -48.391},
+    "the cloud's longwave effect": {"spread": 0.1153, "slope_a_year": 0.014, "standard_error": 0.0127, "trend": false, "years_6_to_10": 21.92, "years_11_to_15": 22.006},
+    "column vapour": {"spread": 0.0646, "slope_a_year": 0.0096, "standard_error": 0.0071, "trend": false, "years_6_to_10": 28.835, "years_11_to_15": 28.907},
+    "rain": {"spread": 0.0072, "slope_a_year": -0.0005, "standard_error": 0.0008, "trend": false, "years_6_to_10": 2.981, "years_11_to_15": 2.975},
+    "cloud cover": {"spread": 0.0018, "slope_a_year": 0.0, "standard_error": 0.0002, "trend": false, "years_6_to_10": 0.47, "years_11_to_15": 0.47},
+    "the land's surface temperature": {"spread": 0.0878, "slope_a_year": 0.0298, "standard_error": 0.0097, "trend": true, "years_6_to_10": 284.656, "years_11_to_15": 284.839},
+    "the global surface temperature": {"spread": 0.0293, "slope_a_year": 0.0058, "standard_error": 0.0032, "trend": false, "years_6_to_10": 288.494, "years_11_to_15": 288.538},
+    "the land's heat uptake": {"spread": 0.0335, "slope_a_year": -0.0121, "standard_error": 0.0037, "trend": true, "years_6_to_10": 0.382, "years_11_to_15": 0.317},
+    "the residual": {"spread": 0.0794, "slope_a_year": 0.006, "standard_error": 0.0087, "trend": false, "years_6_to_10": -0.556, "years_11_to_15": -0.533}
+   },
+   "undiluted, RH_BM 0.78": {
+    "net flux at the top": {"spread": 0.4396, "slope_a_year": 0.037, "standard_error": 0.0484, "trend": false, "years_6_to_10": 4.28, "years_11_to_15": 4.39},
+    "the sea's heat uptake": {"spread": 0.4239, "slope_a_year": 0.0554, "standard_error": 0.0467, "trend": false, "years_6_to_10": 4.416, "years_11_to_15": 4.592},
+    "absorbed sunlight": {"spread": 0.5652, "slope_a_year": 0.0472, "standard_error": 0.0622, "trend": false, "years_6_to_10": 234.837, "years_11_to_15": 235.14},
+    "outgoing infrared": {"spread": 0.2247, "slope_a_year": 0.0102, "standard_error": 0.0247, "trend": false, "years_6_to_10": 230.557, "years_11_to_15": 230.75},
+    "the cloud's shortwave effect": {"spread": 0.559, "slope_a_year": 0.1524, "standard_error": 0.0615, "trend": true, "years_6_to_10": -58.111, "years_11_to_15": -57.274},
+    "the cloud's longwave effect": {"spread": 0.155, "slope_a_year": 0.0052, "standard_error": 0.0171, "trend": false, "years_6_to_10": 23.149, "years_11_to_15": 23.072},
+    "column vapour": {"spread": 0.075, "slope_a_year": 0.0101, "standard_error": 0.0083, "trend": false, "years_6_to_10": 28.73, "years_11_to_15": 28.796},
+    "rain": {"spread": 0.0113, "slope_a_year": 0.0008, "standard_error": 0.0012, "trend": false, "years_6_to_10": 2.931, "years_11_to_15": 2.94},
+    "cloud cover": {"spread": 0.0033, "slope_a_year": -0.0001, "standard_error": 0.0004, "trend": false, "years_6_to_10": 0.518, "years_11_to_15": 0.517},
+    "the land's surface temperature": {"spread": 0.1799, "slope_a_year": 0.0129, "standard_error": 0.0198, "trend": false, "years_6_to_10": 284.427, "years_11_to_15": 284.456},
+    "the global surface temperature": {"spread": 0.0598, "slope_a_year": 0.0057, "standard_error": 0.0066, "trend": false, "years_6_to_10": 288.411, "years_11_to_15": 288.43},
+    "the land's heat uptake": {"spread": 0.0394, "slope_a_year": -0.0097, "standard_error": 0.0043, "trend": true, "years_6_to_10": 0.39, "years_11_to_15": 0.33},
+    "the residual": {"spread": 0.101, "slope_a_year": -0.0087, "standard_error": 0.0111, "trend": false, "years_6_to_10": -0.526, "years_11_to_15": -0.532}
+   },
+   "undiluted, RH_BM 0.83": {
+    "net flux at the top": {"spread": 0.2039, "slope_a_year": -0.0186, "standard_error": 0.0225, "trend": false, "years_6_to_10": -6.896, "years_11_to_15": -7.02},
+    "the sea's heat uptake": {"spread": 0.2091, "slope_a_year": -0.006, "standard_error": 0.023, "trend": false, "years_6_to_10": -6.787, "years_11_to_15": -6.836},
+    "absorbed sunlight": {"spread": 0.3135, "slope_a_year": -0.0144, "standard_error": 0.0345, "trend": false, "years_6_to_10": 221.896, "years_11_to_15": 221.761},
+    "outgoing infrared": {"spread": 0.161, "slope_a_year": 0.0042, "standard_error": 0.0177, "trend": false, "years_6_to_10": 228.792, "years_11_to_15": 228.781},
+    "the cloud's shortwave effect": {"spread": 0.3018, "slope_a_year": 0.1035, "standard_error": 0.0332, "trend": true, "years_6_to_10": -71.131, "years_11_to_15": -70.665},
+    "the cloud's longwave effect": {"spread": 0.1061, "slope_a_year": -0.0006, "standard_error": 0.0117, "trend": false, "years_6_to_10": 24.316, "years_11_to_15": 24.363},
+    "column vapour": {"spread": 0.0742, "slope_a_year": -0.0021, "standard_error": 0.0082, "trend": false, "years_6_to_10": 28.869, "years_11_to_15": 28.898},
+    "rain": {"spread": 0.0124, "slope_a_year": -0.001, "standard_error": 0.0014, "trend": false, "years_6_to_10": 2.955, "years_11_to_15": 2.951},
+    "cloud cover": {"spread": 0.0023, "slope_a_year": -0.0, "standard_error": 0.0003, "trend": false, "years_6_to_10": 0.579, "years_11_to_15": 0.58},
+    "the land's surface temperature": {"spread": 0.1543, "slope_a_year": 0.0028, "standard_error": 0.017, "trend": false, "years_6_to_10": 283.516, "years_11_to_15": 283.599},
+    "the global surface temperature": {"spread": 0.051, "slope_a_year": 0.0028, "standard_error": 0.0056, "trend": false, "years_6_to_10": 288.139, "years_11_to_15": 288.174},
+    "the land's heat uptake": {"spread": 0.037, "slope_a_year": -0.0111, "standard_error": 0.0041, "trend": true, "years_6_to_10": 0.388, "years_11_to_15": 0.339},
+    "the residual": {"spread": 0.0597, "slope_a_year": -0.0016, "standard_error": 0.0066, "trend": false, "years_6_to_10": -0.497, "years_11_to_15": -0.523}
+   },
+   "mixing 2.1, RH_BM 0.70": {
+    "net flux at the top": {"spread": 0.1582, "slope_a_year": -0.0055, "standard_error": 0.0174, "trend": false, "years_6_to_10": 6.438, "years_11_to_15": 6.481},
+    "the sea's heat uptake": {"spread": 0.2109, "slope_a_year": 0.0065, "standard_error": 0.0232, "trend": false, "years_6_to_10": 6.626, "years_11_to_15": 6.733},
+    "absorbed sunlight": {"spread": 0.1543, "slope_a_year": -0.0249, "standard_error": 0.017, "trend": false, "years_6_to_10": 241.049, "years_11_to_15": 240.944},
+    "outgoing infrared": {"spread": 0.1236, "slope_a_year": -0.0194, "standard_error": 0.0136, "trend": false, "years_6_to_10": 234.611, "years_11_to_15": 234.463},
+    "the cloud's shortwave effect": {"spread": 0.167, "slope_a_year": 0.0954, "standard_error": 0.0184, "trend": true, "years_6_to_10": -51.843, "years_11_to_15": -51.355},
+    "the cloud's longwave effect": {"spread": 0.1198, "slope_a_year": 0.0185, "standard_error": 0.0132, "trend": false, "years_6_to_10": 20.449, "years_11_to_15": 20.54},
+    "column vapour": {"spread": 0.0347, "slope_a_year": 0.0088, "standard_error": 0.0038, "trend": true, "years_6_to_10": 27.053, "years_11_to_15": 27.107},
+    "rain": {"spread": 0.0078, "slope_a_year": 0.0009, "standard_error": 0.0009, "trend": false, "years_6_to_10": 3.123, "years_11_to_15": 3.13},
+    "cloud cover": {"spread": 0.0008, "slope_a_year": 0.0003, "standard_error": 0.0001, "trend": true, "years_6_to_10": 0.484, "years_11_to_15": 0.485},
+    "the land's surface temperature": {"spread": 0.1998, "slope_a_year": -0.0156, "standard_error": 0.022, "trend": false, "years_6_to_10": 283.654, "years_11_to_15": 283.52},
+    "the global surface temperature": {"spread": 0.0665, "slope_a_year": -0.0069, "standard_error": 0.0073, "trend": false, "years_6_to_10": 288.187, "years_11_to_15": 288.136},
+    "the land's heat uptake": {"spread": 0.0308, "slope_a_year": -0.0116, "standard_error": 0.0034, "trend": true, "years_6_to_10": 0.375, "years_11_to_15": 0.311},
+    "the residual": {"spread": 0.1086, "slope_a_year": -0.0004, "standard_error": 0.012, "trend": false, "years_6_to_10": -0.563, "years_11_to_15": -0.563}
+   },
+   "mixing 2.1, RH_BM 0.74": {
+    "net flux at the top": {"spread": 0.3042, "slope_a_year": -0.0402, "standard_error": 0.0335, "trend": false, "years_6_to_10": 5.761, "years_11_to_15": 5.4},
+    "the sea's heat uptake": {"spread": 0.3229, "slope_a_year": -0.0274, "standard_error": 0.0356, "trend": false, "years_6_to_10": 5.936, "years_11_to_15": 5.646},
+    "absorbed sunlight": {"spread": 0.258, "slope_a_year": -0.0554, "standard_error": 0.0284, "trend": false, "years_6_to_10": 239.31, "years_11_to_15": 238.867},
+    "outgoing infrared": {"spread": 0.1647, "slope_a_year": -0.0152, "standard_error": 0.0181, "trend": false, "years_6_to_10": 233.549, "years_11_to_15": 233.468},
+    "the cloud's shortwave effect": {"spread": 0.2908, "slope_a_year": 0.066, "standard_error": 0.032, "trend": true, "years_6_to_10": -53.58, "years_11_to_15": -53.431},
+    "the cloud's longwave effect": {"spread": 0.1068, "slope_a_year": -0.0085, "standard_error": 0.0118, "trend": false, "years_6_to_10": 21.108, "years_11_to_15": 21.068},
+    "column vapour": {"spread": 0.0637, "slope_a_year": 0.0063, "standard_error": 0.007, "trend": false, "years_6_to_10": 27.405, "years_11_to_15": 27.472},
+    "rain": {"spread": 0.0161, "slope_a_year": 0.0028, "standard_error": 0.0018, "trend": false, "years_6_to_10": 3.072, "years_11_to_15": 3.096},
+    "cloud cover": {"spread": 0.0015, "slope_a_year": 0.0003, "standard_error": 0.0002, "trend": false, "years_6_to_10": 0.496, "years_11_to_15": 0.498},
+    "the land's surface temperature": {"spread": 0.129, "slope_a_year": -0.0377, "standard_error": 0.0142, "trend": true, "years_6_to_10": 283.794, "years_11_to_15": 283.522},
+    "the global surface temperature": {"spread": 0.0362, "slope_a_year": -0.0129, "standard_error": 0.004, "trend": true, "years_6_to_10": 288.223, "years_11_to_15": 288.138},
+    "the land's heat uptake": {"spread": 0.027, "slope_a_year": -0.0119, "standard_error": 0.003, "trend": true, "years_6_to_10": 0.379, "years_11_to_15": 0.314},
+    "the residual": {"spread": 0.0959, "slope_a_year": -0.001, "standard_error": 0.0106, "trend": false, "years_6_to_10": -0.554, "years_11_to_15": -0.56}
+   },
+   "mixing 2.1, RH_BM 0.78": {
+    "net flux at the top": {"spread": 0.2225, "slope_a_year": 0.0124, "standard_error": 0.0245, "trend": false, "years_6_to_10": 4.011, "years_11_to_15": 4.129},
+    "the sea's heat uptake": {"spread": 0.2096, "slope_a_year": 0.0271, "standard_error": 0.0231, "trend": false, "years_6_to_10": 4.163, "years_11_to_15": 4.368},
+    "absorbed sunlight": {"spread": 0.2352, "slope_a_year": -0.0131, "standard_error": 0.0259, "trend": false, "years_6_to_10": 236.739, "years_11_to_15": 236.797},
+    "outgoing infrared": {"spread": 0.1695, "slope_a_year": -0.0255, "standard_error": 0.0187, "trend": false, "years_6_to_10": 232.728, "years_11_to_15": 232.668},
+    "the cloud's shortwave effect": {"spread": 0.2336, "slope_a_year": 0.097, "standard_error": 0.0257, "trend": true, "years_6_to_10": -56.193, "years_11_to_15": -55.578},
+    "the cloud's longwave effect": {"spread": 0.1266, "slope_a_year": 0.0014, "standard_error": 0.0139, "trend": false, "years_6_to_10": 21.776, "years_11_to_15": 21.702},
+    "column vapour": {"spread": 0.0801, "slope_a_year": 0.0161, "standard_error": 0.0088, "trend": false, "years_6_to_10": 27.857, "years_11_to_15": 27.919},
+    "rain": {"spread": 0.0075, "slope_a_year": -0.0001, "standard_error": 0.0008, "trend": false, "years_6_to_10": 3.034, "years_11_to_15": 3.033},
+    "cloud cover": {"spread": 0.0017, "slope_a_year": 0.0002, "standard_error": 0.0002, "trend": false, "years_6_to_10": 0.511, "years_11_to_15": 0.511},
+    "the land's surface temperature": {"spread": 0.1507, "slope_a_year": 0.0043, "standard_error": 0.0166, "trend": false, "years_6_to_10": 284.0, "years_11_to_15": 283.989},
+    "the global surface temperature": {"spread": 0.0423, "slope_a_year": -0.0013, "standard_error": 0.0047, "trend": false, "years_6_to_10": 288.301, "years_11_to_15": 288.276},
+    "the land's heat uptake": {"spread": 0.0286, "slope_a_year": -0.0132, "standard_error": 0.0031, "trend": true, "years_6_to_10": 0.388, "years_11_to_15": 0.328},
+    "the residual": {"spread": 0.0777, "slope_a_year": -0.0015, "standard_error": 0.0086, "trend": false, "years_6_to_10": -0.54, "years_11_to_15": -0.567}
+   },
+   "mixing 2.1, RH_BM 0.83": {
+    "net flux at the top": {"spread": 0.2674, "slope_a_year": -0.0135, "standard_error": 0.0294, "trend": false, "years_6_to_10": 0.435, "years_11_to_15": 0.388},
+    "the sea's heat uptake": {"spread": 0.2765, "slope_a_year": -0.0072, "standard_error": 0.0304, "trend": false, "years_6_to_10": 0.607, "years_11_to_15": 0.626},
+    "absorbed sunlight": {"spread": 0.2328, "slope_a_year": 0.0062, "standard_error": 0.0256, "trend": false, "years_6_to_10": 231.487, "years_11_to_15": 231.51},
+    "outgoing infrared": {"spread": 0.2242, "slope_a_year": 0.0197, "standard_error": 0.0247, "trend": false, "years_6_to_10": 231.052, "years_11_to_15": 231.122},
+    "the cloud's shortwave effect": {"spread": 0.2011, "slope_a_year": 0.1319, "standard_error": 0.0221, "trend": true, "years_6_to_10": -61.495, "years_11_to_15": -60.848},
+    "the cloud's longwave effect": {"spread": 0.1134, "slope_a_year": -0.0137, "standard_error": 0.0125, "trend": false, "years_6_to_10": 22.823, "years_11_to_15": 22.774},
+    "column vapour": {"spread": 0.0726, "slope_a_year": -0.0049, "standard_error": 0.008, "trend": false, "years_6_to_10": 28.371, "years_11_to_15": 28.405},
+    "rain": {"spread": 0.0088, "slope_a_year": -0.0002, "standard_error": 0.001, "trend": false, "years_6_to_10": 2.982, "years_11_to_15": 2.986},
+    "cloud cover": {"spread": 0.0019, "slope_a_year": -0.0001, "standard_error": 0.0002, "trend": false, "years_6_to_10": 0.543, "years_11_to_15": 0.543},
+    "the land's surface temperature": {"spread": 0.1457, "slope_a_year": -0.0002, "standard_error": 0.016, "trend": false, "years_6_to_10": 283.9, "years_11_to_15": 283.912},
+    "the global surface temperature": {"spread": 0.0392, "slope_a_year": -0.0, "standard_error": 0.0043, "trend": false, "years_6_to_10": 288.258, "years_11_to_15": 288.263},
+    "the land's heat uptake": {"spread": 0.0262, "slope_a_year": -0.0125, "standard_error": 0.0029, "trend": true, "years_6_to_10": 0.387, "years_11_to_15": 0.326},
+    "the residual": {"spread": 0.0881, "slope_a_year": 0.0062, "standard_error": 0.0097, "trend": false, "years_6_to_10": -0.559, "years_11_to_15": -0.565}
+   }
+  }
+ },
+ "heat_years_6_to_15": {
+  "what": "W/m2 of the globe: the net flux at the top; the sea's uptake, the sea mean of code 901 less code 709 times the sea's share (and, as a check, the sea mean of codes 903 and 709 with the sign reversed); the land's uptake, the land mean of codes 176, 177, 146 and 147 times the land's share, with the heat of the snow melted on land (code 218) beside it; the residual, the net flux less the two uptakes; and the net flux at the top less the net flux into the whole surface",
+  "land_share": 0.2884,
+  "sea_share": 0.7116,
+  "by_run": {
+   "Kuo": {
+    "net_top": 6.923,
+    "sea_uptake": 7.007,
+    "sea_uptake_by_903_and_709": 7.014,
+    "land_uptake": 0.3,
+    "land_snow_melt_heat": 0.277,
+    "residual": -0.385,
+    "top_less_surface": -0.94,
+    "years_1_to_5": {"net_top": 6.884, "sea_uptake": 5.879, "land_uptake": 0.736}
+   },
+   "undiluted, RH_BM 0.70": {
+    "net_top": 14.682,
+    "sea_uptake": 14.871,
+    "sea_uptake_by_903_and_709": 14.877,
+    "land_uptake": 0.346,
+    "land_snow_melt_heat": 0.321,
+    "residual": -0.534,
+    "top_less_surface": -1.153,
+    "years_1_to_5": {"net_top": 14.857, "sea_uptake": 13.776, "land_uptake": 0.882}
+   },
+   "undiluted, RH_BM 0.74": {
+    "net_top": 11.91,
+    "sea_uptake": 12.105,
+    "sea_uptake_by_903_and_709": 12.111,
+    "land_uptake": 0.349,
+    "land_snow_melt_heat": 0.32,
+    "residual": -0.544,
+    "top_less_surface": -1.17,
+    "years_1_to_5": {"net_top": 11.879, "sea_uptake": 10.823, "land_uptake": 0.89}
+   },
+   "undiluted, RH_BM 0.78": {
+    "net_top": 4.335,
+    "sea_uptake": 4.504,
+    "sea_uptake_by_903_and_709": 4.511,
+    "land_uptake": 0.36,
+    "land_snow_melt_heat": 0.329,
+    "residual": -0.529,
+    "top_less_surface": -1.156,
+    "years_1_to_5": {"net_top": 4.371, "sea_uptake": 3.346, "land_uptake": 0.882}
+   },
+   "undiluted, RH_BM 0.83": {
+    "net_top": -6.958,
+    "sea_uptake": -6.812,
+    "sea_uptake_by_903_and_709": -6.805,
+    "land_uptake": 0.363,
+    "land_snow_melt_heat": 0.336,
+    "residual": -0.51,
+    "top_less_surface": -1.139,
+    "years_1_to_5": {"net_top": -6.85, "sea_uptake": -7.816, "land_uptake": 0.842}
+   },
+   "mixing 2.1, RH_BM 0.70": {
+    "net_top": 6.46,
+    "sea_uptake": 6.68,
+    "sea_uptake_by_903_and_709": 6.686,
+    "land_uptake": 0.343,
+    "land_snow_melt_heat": 0.321,
+    "residual": -0.563,
+    "top_less_surface": -1.17,
+    "years_1_to_5": {"net_top": 6.843, "sea_uptake": 5.901, "land_uptake": 0.83}
+   },
+   "mixing 2.1, RH_BM 0.74": {
+    "net_top": 5.58,
+    "sea_uptake": 5.791,
+    "sea_uptake_by_903_and_709": 5.797,
+    "land_uptake": 0.346,
+    "land_snow_melt_heat": 0.326,
+    "residual": -0.557,
+    "top_less_surface": -1.184,
+    "years_1_to_5": {"net_top": 5.755, "sea_uptake": 4.813, "land_uptake": 0.844}
+   },
+   "mixing 2.1, RH_BM 0.78": {
+    "net_top": 4.07,
+    "sea_uptake": 4.265,
+    "sea_uptake_by_903_and_709": 4.272,
+    "land_uptake": 0.358,
+    "land_snow_melt_heat": 0.33,
+    "residual": -0.553,
+    "top_less_surface": -1.178,
+    "years_1_to_5": {"net_top": 4.259, "sea_uptake": 3.327, "land_uptake": 0.847}
+   },
+   "mixing 2.1, RH_BM 0.83": {
+    "net_top": 0.411,
+    "sea_uptake": 0.617,
+    "sea_uptake_by_903_and_709": 0.623,
+    "land_uptake": 0.356,
+    "land_snow_melt_heat": 0.332,
+    "residual": -0.562,
+    "top_less_surface": -1.183,
+    "years_1_to_5": {"net_top": 0.714, "sea_uptake": -0.263, "land_uptake": 0.861}
+   }
+  }
+ },
+ "course_by_year": {
+  "what": "yearly means of years 1 to 15",
+  "by_run": {
+   "Kuo": {
+    "net flux at the top": [7.09, 6.76, 6.66, 7.05, 6.86, 6.82, 7.16, 7.03, 7.0, 6.9, 6.94, 6.51, 7.18, 6.9, 6.8],
+    "the sea's heat uptake": [2.85, 6.32, 6.51, 6.88, 6.84, 6.81, 7.24, 7.15, 7.03, 7.08, 6.93, 6.69, 7.32, 6.91, 6.92],
+    "the land's heat uptake": [1.39, 0.76, 0.63, 0.51, 0.4, 0.36, 0.41, 0.32, 0.3, 0.27, 0.28, 0.28, 0.25, 0.28, 0.26],
+    "the land's surface temperature": [282.55, 282.58, 282.57, 282.69, 282.63, 282.35, 282.9, 282.69, 282.88, 282.62, 282.6, 282.64, 282.42, 282.53, 282.66],
+    "the global surface temperature": [287.83, 287.85, 287.86, 287.89, 287.83, 287.8, 287.96, 287.91, 287.92, 287.85, 287.85, 287.86, 287.78, 287.82, 287.86]
+   },
+   "undiluted, RH_BM 0.70": {
+    "net flux at the top": [15.48, 14.96, 14.61, 14.35, 14.9, 14.83, 14.55, 14.99, 14.57, 14.7, 14.6, 14.74, 14.5, 14.66, 14.68],
+    "the sea's heat uptake": [10.65, 14.65, 14.32, 14.31, 14.95, 14.96, 14.77, 15.13, 14.7, 14.97, 14.84, 14.91, 14.73, 14.75, 14.95],
+    "the land's heat uptake": [1.69, 0.89, 0.74, 0.6, 0.51, 0.43, 0.41, 0.37, 0.35, 0.31, 0.31, 0.32, 0.3, 0.37, 0.27],
+    "the land's surface temperature": [284.75, 285.18, 284.76, 284.88, 284.94, 284.84, 284.83, 285.02, 284.88, 284.73, 284.57, 284.7, 284.55, 284.77, 284.66],
+    "the global surface temperature": [288.51, 288.68, 288.52, 288.61, 288.58, 288.56, 288.55, 288.61, 288.56, 288.52, 288.44, 288.51, 288.42, 288.51, 288.49]
+   },
+   "undiluted, RH_BM 0.74": {
+    "net flux at the top": [12.34, 11.65, 11.97, 11.71, 11.73, 12.13, 11.81, 11.9, 11.64, 12.0, 12.19, 12.28, 12.03, 11.55, 11.58],
+    "the sea's heat uptake": [7.75, 11.18, 11.91, 11.58, 11.7, 12.27, 12.06, 12.14, 11.77, 12.1, 12.4, 12.51, 12.09, 11.84, 11.86],
+    "the land's heat uptake": [1.68, 0.92, 0.68, 0.65, 0.52, 0.42, 0.41, 0.37, 0.31, 0.41, 0.34, 0.3, 0.34, 0.29, 0.32],
+    "the land's surface temperature": [284.53, 284.67, 284.65, 284.75, 285.01, 284.59, 284.61, 284.66, 284.71, 284.72, 284.96, 284.73, 284.89, 284.76, 284.85],
+    "the global surface temperature": [288.44, 288.46, 288.48, 288.53, 288.63, 288.48, 288.49, 288.49, 288.51, 288.49, 288.59, 288.51, 288.55, 288.51, 288.54]
+   },
+   "undiluted, RH_BM 0.78": {
+    "net flux at the top": [4.45, 4.41, 4.6, 4.42, 3.98, 3.75, 3.76, 4.92, 5.01, 3.97, 4.37, 4.48, 4.25, 4.49, 4.36],
+    "the sea's heat uptake": [-0.03, 3.99, 4.45, 4.25, 4.07, 3.8, 3.91, 5.0, 5.16, 4.21, 4.44, 4.65, 4.68, 4.57, 4.63],
+    "the land's heat uptake": [1.68, 0.9, 0.71, 0.63, 0.5, 0.41, 0.4, 0.38, 0.4, 0.36, 0.3, 0.39, 0.26, 0.34, 0.36],
+    "the land's surface temperature": [284.17, 284.9, 284.26, 284.66, 284.53, 284.48, 284.37, 284.29, 284.61, 284.39, 284.28, 284.66, 284.2, 284.42, 284.72],
+    "the global surface temperature": [288.35, 288.56, 288.38, 288.53, 288.45, 288.42, 288.39, 288.37, 288.47, 288.41, 288.37, 288.51, 288.36, 288.39, 288.52]
+   },
+   "undiluted, RH_BM 0.83": {
+    "net flux at the top": [-6.23, -6.97, -6.59, -7.5, -6.96, -6.85, -6.81, -6.81, -6.97, -7.04, -7.33, -7.04, -6.79, -6.72, -7.21],
+    "the sea's heat uptake": [-10.6, -7.21, -6.87, -7.47, -6.92, -6.83, -6.72, -6.69, -6.76, -6.94, -7.13, -6.86, -6.52, -6.59, -7.08],
+    "the land's heat uptake": [1.58, 0.85, 0.72, 0.58, 0.48, 0.46, 0.44, 0.34, 0.39, 0.32, 0.33, 0.34, 0.34, 0.37, 0.32],
+    "the land's surface temperature": [283.67, 283.44, 283.73, 283.5, 283.62, 283.59, 283.76, 283.53, 283.31, 283.39, 283.61, 283.47, 283.71, 283.7, 283.51],
+    "the global surface temperature": [288.19, 288.13, 288.23, 288.13, 288.18, 288.14, 288.22, 288.17, 288.07, 288.1, 288.19, 288.12, 288.19, 288.21, 288.15]
+   },
+   "mixing 2.1, RH_BM 0.70": {
+    "net flux at the top": [7.59, 6.57, 6.84, 6.84, 6.37, 6.73, 6.46, 6.31, 6.27, 6.42, 6.64, 6.4, 6.33, 6.59, 6.45],
+    "the sea's heat uptake": [3.35, 6.33, 6.55, 6.91, 6.37, 7.05, 6.5, 6.44, 6.55, 6.6, 6.92, 6.51, 6.65, 6.78, 6.81],
+    "the land's heat uptake": [1.54, 0.87, 0.67, 0.57, 0.49, 0.38, 0.41, 0.38, 0.32, 0.37, 0.33, 0.27, 0.35, 0.31, 0.29],
+    "the land's surface temperature": [283.69, 283.73, 283.57, 283.52, 283.69, 283.32, 283.64, 283.78, 283.58, 283.94, 283.71, 283.54, 283.5, 283.53, 283.32],
+    "the global surface temperature": [288.23, 288.23, 288.15, 288.13, 288.21, 288.07, 288.21, 288.22, 288.18, 288.26, 288.22, 288.14, 288.11, 288.14, 288.07]
+   },
+   "mixing 2.1, RH_BM 0.74": {
+    "net flux at the top": [6.55, 5.34, 5.54, 5.57, 5.78, 5.81, 5.96, 5.77, 5.63, 5.64, 5.21, 4.93, 5.4, 5.71, 5.75],
+    "the sea's heat uptake": [2.26, 5.09, 5.47, 5.53, 5.71, 5.92, 6.11, 6.15, 5.73, 5.77, 5.43, 5.17, 5.64, 5.9, 6.09],
+    "the land's heat uptake": [1.56, 0.84, 0.69, 0.6, 0.53, 0.41, 0.41, 0.37, 0.38, 0.32, 0.31, 0.3, 0.35, 0.29, 0.32],
+    "the land's surface temperature": [283.66, 283.32, 283.68, 283.93, 283.93, 283.74, 283.84, 283.73, 283.91, 283.75, 283.43, 283.46, 283.68, 283.56, 283.48],
+    "the global surface temperature": [288.2, 288.1, 288.19, 288.26, 288.27, 288.21, 288.23, 288.22, 288.26, 288.19, 288.13, 288.11, 288.19, 288.14, 288.12]
+   },
+   "mixing 2.1, RH_BM 0.78": {
+    "net flux at the top": [5.04, 3.97, 4.06, 3.99, 4.24, 4.21, 4.25, 4.02, 3.91, 3.67, 3.94, 4.15, 3.95, 4.19, 4.41],
+    "the sea's heat uptake": [0.83, 3.54, 3.97, 3.99, 4.3, 4.36, 4.33, 4.19, 3.97, 3.97, 4.22, 4.43, 4.1, 4.48, 4.6],
+    "the land's heat uptake": [1.61, 0.87, 0.71, 0.57, 0.48, 0.45, 0.4, 0.42, 0.35, 0.32, 0.34, 0.31, 0.36, 0.33, 0.31],
+    "the land's surface temperature": [284.02, 283.77, 284.13, 283.89, 283.74, 283.86, 283.99, 284.27, 283.93, 283.94, 284.04, 283.74, 284.02, 284.12, 284.04],
+    "the global surface temperature": [288.29, 288.26, 288.34, 288.26, 288.19, 288.25, 288.29, 288.36, 288.31, 288.3, 288.29, 288.21, 288.3, 288.3, 288.28]
+   },
+   "mixing 2.1, RH_BM 0.83": {
+    "net flux at the top": [1.18, 0.73, 0.52, 0.66, 0.48, 0.48, 0.44, 0.04, 0.36, 0.85, 0.52, 0.51, 0.49, 0.47, -0.05],
+    "the sea's heat uptake": [-3.13, 0.43, 0.24, 0.6, 0.55, 0.73, 0.52, 0.25, 0.57, 0.96, 0.82, 0.64, 0.83, 0.71, 0.13],
+    "the land's heat uptake": [1.63, 0.87, 0.73, 0.54, 0.52, 0.41, 0.42, 0.43, 0.35, 0.33, 0.35, 0.33, 0.31, 0.31, 0.33],
+    "the land's surface temperature": [284.08, 284.07, 284.32, 283.81, 284.13, 283.71, 283.92, 284.21, 283.83, 283.82, 283.9, 284.04, 283.91, 283.86, 283.85],
+    "the global surface temperature": [288.33, 288.31, 288.4, 288.26, 288.31, 288.22, 288.27, 288.33, 288.24, 288.23, 288.24, 288.32, 288.25, 288.26, 288.24]
+   }
+  }
+ },
+ "surface": {
+  "what": "K, years 6 to 15: the global surface (code 139), the land's, the sea's as the model writes it, the land's air at 2 m (code 167), and the sea between 30 S and 30 N beside the file's",
+  "by_run": {
+   "Kuo": {"globe": 287.86, "land": 282.63, "sea": 289.98, "land_air_2m": 284.11, "tropical_sea": 299.64, "file_tropical_sea": 299.63},
+   "undiluted, RH_BM 0.70": {"globe": 288.52, "land": 284.75, "sea": 290.04, "land_air_2m": 286.25, "tropical_sea": 299.64, "file_tropical_sea": 299.63},
+   "undiluted, RH_BM 0.74": {"globe": 288.52, "land": 284.75, "sea": 290.04, "land_air_2m": 286.19, "tropical_sea": 299.64, "file_tropical_sea": 299.63},
+   "undiluted, RH_BM 0.78": {"globe": 288.42, "land": 284.44, "sea": 290.03, "land_air_2m": 285.86, "tropical_sea": 299.64, "file_tropical_sea": 299.63},
+   "undiluted, RH_BM 0.83": {"globe": 288.16, "land": 283.56, "sea": 290.02, "land_air_2m": 285.01, "tropical_sea": 299.64, "file_tropical_sea": 299.63},
+   "mixing 2.1, RH_BM 0.70": {"globe": 288.16, "land": 283.59, "sea": 290.02, "land_air_2m": 285.21, "tropical_sea": 299.64, "file_tropical_sea": 299.63},
+   "mixing 2.1, RH_BM 0.74": {"globe": 288.18, "land": 283.66, "sea": 290.01, "land_air_2m": 285.22, "tropical_sea": 299.64, "file_tropical_sea": 299.63},
+   "mixing 2.1, RH_BM 0.78": {"globe": 288.29, "land": 283.99, "sea": 290.03, "land_air_2m": 285.47, "tropical_sea": 299.64, "file_tropical_sea": 299.63},
+   "mixing 2.1, RH_BM 0.83": {"globe": 288.26, "land": 283.91, "sea": 290.03, "land_air_2m": 285.32, "tropical_sea": 299.64, "file_tropical_sea": 299.63}
+  }
+ },
+ "cover_by_level_15S_15N": {
+  "sigma": [0.0383, 0.1191, 0.2109, 0.3169, 0.4368, 0.5668, 0.6993, 0.8234, 0.9241, 0.9833],
+  "cover": {
+   "Kuo": [0.0, 0.0922, 0.1639, 0.117, 0.055, 0.0624, 0.074, 0.0941, 0.1614, 0.0142],
+   "undiluted, RH_BM 0.70": [0.0, 0.0925, 0.1854, 0.1039, 0.0305, 0.0219, 0.0272, 0.0751, 0.0659, 0.0182],
+   "undiluted, RH_BM 0.74": [0.0, 0.0921, 0.1832, 0.1101, 0.0385, 0.0267, 0.0371, 0.1228, 0.071, 0.0122],
+   "undiluted, RH_BM 0.78": [0.0, 0.1013, 0.1787, 0.1107, 0.0552, 0.0346, 0.0658, 0.2262, 0.0814, 0.0072],
+   "undiluted, RH_BM 0.83": [0.0, 0.1148, 0.1666, 0.1059, 0.0811, 0.0683, 0.1342, 0.3441, 0.112, 0.0051],
+   "mixing 2.1, RH_BM 0.70": [0.0, 0.0836, 0.1709, 0.1039, 0.0341, 0.021, 0.0256, 0.0829, 0.1788, 0.0145],
+   "mixing 2.1, RH_BM 0.74": [0.0, 0.0863, 0.1702, 0.1069, 0.041, 0.0258, 0.0303, 0.1011, 0.171, 0.0118],
+   "mixing 2.1, RH_BM 0.78": [0.0, 0.0914, 0.1708, 0.108, 0.0505, 0.0321, 0.038, 0.1226, 0.1637, 0.0096],
+   "mixing 2.1, RH_BM 0.83": [0.0, 0.0996, 0.1683, 0.1111, 0.0641, 0.0433, 0.0512, 0.1694, 0.1546, 0.0096]
+  },
+  "humidity": {
+   "Kuo": [0.02, 0.51, 0.57, 0.58, 0.54, 0.58, 0.63, 0.7, 0.89, 0.81],
+   "undiluted, RH_BM 0.70": [0.02, 0.5, 0.56, 0.57, 0.55, 0.53, 0.62, 0.72, 0.76, 0.68],
+   "undiluted, RH_BM 0.74": [0.02, 0.49, 0.55, 0.57, 0.55, 0.53, 0.66, 0.76, 0.77, 0.69],
+   "undiluted, RH_BM 0.78": [0.01, 0.49, 0.54, 0.54, 0.56, 0.51, 0.68, 0.79, 0.79, 0.7],
+   "undiluted, RH_BM 0.83": [0.01, 0.49, 0.53, 0.51, 0.54, 0.53, 0.71, 0.83, 0.82, 0.72],
+   "mixing 2.1, RH_BM 0.70": [0.01, 0.48, 0.54, 0.52, 0.49, 0.45, 0.54, 0.7, 0.81, 0.72],
+   "mixing 2.1, RH_BM 0.74": [0.01, 0.48, 0.54, 0.52, 0.51, 0.47, 0.57, 0.72, 0.82, 0.72],
+   "mixing 2.1, RH_BM 0.78": [0.01, 0.48, 0.54, 0.51, 0.53, 0.49, 0.6, 0.74, 0.82, 0.72],
+   "mixing 2.1, RH_BM 0.83": [0.01, 0.49, 0.53, 0.51, 0.55, 0.52, 0.64, 0.77, 0.82, 0.73]
+  }
+ },
+ "tropics_years_6_to_15": {
+  "Kuo": {"cloud_shortwave_effect_15S_15N_w_m2": -67.35, "cloud_longwave_effect_15S_15N_w_m2": 29.19, "cloud_cover_15S_15N": 0.532, "convective_rain_15S_15N_mm_day": 4.07, "large_scale_rain_15S_15N_mm_day": 0.3, "diagnostic_zone_rain_mm_day": 3.98, "diagnostic_zone_convective_share": 0.931},
+  "undiluted, RH_BM 0.70": {"cloud_shortwave_effect_15S_15N_w_m2": -44.01, "cloud_longwave_effect_15S_15N_w_m2": 27.02, "cloud_cover_15S_15N": 0.404, "convective_rain_15S_15N_mm_day": 4.77, "large_scale_rain_15S_15N_mm_day": 0.11, "diagnostic_zone_rain_mm_day": 4.34, "diagnostic_zone_convective_share": 0.975},
+  "undiluted, RH_BM 0.74": {"cloud_shortwave_effect_15S_15N_w_m2": -52.24, "cloud_longwave_effect_15S_15N_w_m2": 28.29, "cloud_cover_15S_15N": 0.448, "convective_rain_15S_15N_mm_day": 4.56, "large_scale_rain_15S_15N_mm_day": 0.18, "diagnostic_zone_rain_mm_day": 4.18, "diagnostic_zone_convective_share": 0.959},
+  "undiluted, RH_BM 0.78": {"cloud_shortwave_effect_15S_15N_w_m2": -70.28, "cloud_longwave_effect_15S_15N_w_m2": 30.43, "cloud_cover_15S_15N": 0.533, "convective_rain_15S_15N_mm_day": 4.02, "large_scale_rain_15S_15N_mm_day": 0.51, "diagnostic_zone_rain_mm_day": 4.01, "diagnostic_zone_convective_share": 0.882},
+  "undiluted, RH_BM 0.83": {"cloud_shortwave_effect_15S_15N_w_m2": -91.93, "cloud_longwave_effect_15S_15N_w_m2": 32.34, "cloud_cover_15S_15N": 0.613, "convective_rain_15S_15N_mm_day": 2.8, "large_scale_rain_15S_15N_mm_day": 1.71, "diagnostic_zone_rain_mm_day": 3.97, "diagnostic_zone_convective_share": 0.608},
+  "mixing 2.1, RH_BM 0.70": {"cloud_shortwave_effect_15S_15N_w_m2": -57.02, "cloud_longwave_effect_15S_15N_w_m2": 26.65, "cloud_cover_15S_15N": 0.474, "convective_rain_15S_15N_mm_day": 4.69, "large_scale_rain_15S_15N_mm_day": 0.28, "diagnostic_zone_rain_mm_day": 4.45, "diagnostic_zone_convective_share": 0.942},
+  "mixing 2.1, RH_BM 0.74": {"cloud_shortwave_effect_15S_15N_w_m2": -59.5, "cloud_longwave_effect_15S_15N_w_m2": 27.39, "cloud_cover_15S_15N": 0.488, "convective_rain_15S_15N_mm_day": 4.62, "large_scale_rain_15S_15N_mm_day": 0.27, "diagnostic_zone_rain_mm_day": 4.35, "diagnostic_zone_convective_share": 0.941},
+  "mixing 2.1, RH_BM 0.78": {"cloud_shortwave_effect_15S_15N_w_m2": -63.16, "cloud_longwave_effect_15S_15N_w_m2": 28.32, "cloud_cover_15S_15N": 0.507, "convective_rain_15S_15N_mm_day": 4.5, "large_scale_rain_15S_15N_mm_day": 0.3, "diagnostic_zone_rain_mm_day": 4.24, "diagnostic_zone_convective_share": 0.935},
+  "mixing 2.1, RH_BM 0.83": {"cloud_shortwave_effect_15S_15N_w_m2": -71.05, "cloud_longwave_effect_15S_15N_w_m2": 29.76, "cloud_cover_15S_15N": 0.547, "convective_rain_15S_15N_mm_day": 4.26, "large_scale_rain_15S_15N_mm_day": 0.38, "diagnostic_zone_rain_mm_day": 4.12, "diagnostic_zone_convective_share": 0.911}
+ },
+ "diagnostic_years_11_to_15": {
+  "Kuo": {"columns": 185748, "per_km": {"median": -0.064, "p25": -0.117, "p75": -0.026, "mean_column": -0.066}, "raining_layer_humidity": 0.737, "mark": "Near the undiluted reading"},
+  "undiluted, RH_BM 0.70": {"columns": 166742, "per_km": {"median": -0.063, "p25": -0.12, "p75": -0.022, "mean_column": -0.083}, "raining_layer_humidity": 0.692, "mark": "Near the undiluted reading"},
+  "undiluted, RH_BM 0.74": {"columns": 156084, "per_km": {"median": -0.082, "p25": -0.137, "p75": -0.042, "mean_column": -0.103}, "raining_layer_humidity": 0.728, "mark": "Near the undiluted reading"},
+  "undiluted, RH_BM 0.78": {"columns": 128520, "per_km": {"median": -0.104, "p25": -0.162, "p75": -0.053, "mean_column": -0.112}, "raining_layer_humidity": 0.771, "mark": "Near the undiluted reading"},
+  "undiluted, RH_BM 0.83": {"columns": 109431, "per_km": {"median": -0.105, "p25": -0.267, "p75": 0.287, "mean_column": 0.1}, "raining_layer_humidity": 0.866, "mark": "Split"},
+  "mixing 2.1, RH_BM 0.70": {"columns": 114036, "per_km": {"median": 0.202, "p25": 0.063, "p75": 0.293, "mean_column": 0.147}, "raining_layer_humidity": 0.679, "mark": "Split"},
+  "mixing 2.1, RH_BM 0.74": {"columns": 116596, "per_km": {"median": 0.204, "p25": 0.069, "p75": 0.296, "mean_column": 0.147}, "raining_layer_humidity": 0.717, "mark": "Split"},
+  "mixing 2.1, RH_BM 0.78": {"columns": 122324, "per_km": {"median": 0.203, "p25": 0.063, "p75": 0.301, "mean_column": 0.139}, "raining_layer_humidity": 0.754, "mark": "Split"},
+  "mixing 2.1, RH_BM 0.83": {"columns": 125531, "per_km": {"median": 0.195, "p25": 0.053, "p75": 0.317, "mean_column": 0.127}, "raining_layer_humidity": 0.808, "mark": "Split"}
+ },
+ "clear_sky_years_6_to_15": {
+  "what": "added after the output was read, with no verdict. The clear-sky fluxes at the top (codes 103 and 104), W/m2, beside CERES's clear sky, and the cloud's shortwave effect formed with an estimate of the day's mean clear-sky reflection (clear_sky_sampling.py): the model writes the clear-sky codes as the values at each record's step (radmod.f90, lines 1030 to 1065, written by outmod.f90 without accumulation), one a day at one clock time, while codes 178 and 179 are means over the record's interval. `sampling` gives the longitude on which the lit half of those records is centred and the land's share of the globe weighted by the sunlight of the records and by the day's mean sunlight",
+  "observed": {"incoming_sunlight": 340.0, "clear_absorbed_sunlight": 286.7, "clear_outgoing_infrared": 268.1, "source": "Loeb et al. (2018), Table 5, as the rules hold it: the incoming 340.0 less the clear-sky shortwave 53.3 [calc], and the clear-sky longwave"},
+  "incoming_sunlight_w_m2": 340.29,
+  "by_run": {
+   "Kuo": {"clear_absorbed_sunlight_by_the_records": 292.62, "clear_absorbed_sunlight_estimate_of_the_day_mean": 288.41, "clear_outgoing_infrared_by_the_records": 253.46, "cloud_shortwave_effect_by_the_records": -53.51, "cloud_shortwave_effect_with_the_estimate": -49.29},
+   "undiluted, RH_BM 0.70": {"clear_absorbed_sunlight_by_the_records": 292.7, "clear_absorbed_sunlight_estimate_of_the_day_mean": 288.49, "clear_outgoing_infrared_by_the_records": 254.61, "cloud_shortwave_effect_by_the_records": -44.59, "cloud_shortwave_effect_with_the_estimate": -40.38},
+   "undiluted, RH_BM 0.74": {"clear_absorbed_sunlight_by_the_records": 292.72, "clear_absorbed_sunlight_estimate_of_the_day_mean": 288.49, "clear_outgoing_infrared_by_the_records": 254.15, "cloud_shortwave_effect_by_the_records": -48.62, "cloud_shortwave_effect_with_the_estimate": -44.4},
+   "undiluted, RH_BM 0.78": {"clear_absorbed_sunlight_by_the_records": 292.68, "clear_absorbed_sunlight_estimate_of_the_day_mean": 288.44, "clear_outgoing_infrared_by_the_records": 253.76, "cloud_shortwave_effect_by_the_records": -57.69, "cloud_shortwave_effect_with_the_estimate": -53.45},
+   "undiluted, RH_BM 0.83": {"clear_absorbed_sunlight_by_the_records": 292.73, "clear_absorbed_sunlight_estimate_of_the_day_mean": 288.47, "clear_outgoing_infrared_by_the_records": 253.13, "cloud_shortwave_effect_by_the_records": -70.9, "cloud_shortwave_effect_with_the_estimate": -66.64},
+   "mixing 2.1, RH_BM 0.70": {"clear_absorbed_sunlight_by_the_records": 292.6, "clear_absorbed_sunlight_estimate_of_the_day_mean": 288.36, "clear_outgoing_infrared_by_the_records": 255.03, "cloud_shortwave_effect_by_the_records": -51.6, "cloud_shortwave_effect_with_the_estimate": -47.36},
+   "mixing 2.1, RH_BM 0.74": {"clear_absorbed_sunlight_by_the_records": 292.59, "clear_absorbed_sunlight_estimate_of_the_day_mean": 288.35, "clear_outgoing_infrared_by_the_records": 254.6, "cloud_shortwave_effect_by_the_records": -53.51, "cloud_shortwave_effect_with_the_estimate": -49.27},
+   "mixing 2.1, RH_BM 0.78": {"clear_absorbed_sunlight_by_the_records": 292.65, "clear_absorbed_sunlight_estimate_of_the_day_mean": 288.41, "clear_outgoing_infrared_by_the_records": 254.44, "cloud_shortwave_effect_by_the_records": -55.89, "cloud_shortwave_effect_with_the_estimate": -51.64},
+   "mixing 2.1, RH_BM 0.83": {"clear_absorbed_sunlight_by_the_records": 292.67, "clear_absorbed_sunlight_estimate_of_the_day_mean": 288.42, "clear_outgoing_infrared_by_the_records": 253.89, "cloud_shortwave_effect_by_the_records": -61.17, "cloud_shortwave_effect_with_the_estimate": -56.92}
+  },
+  "sampling": {
+   "lit_centre_longitude_by_year_kuo": {"6": 179.7, "7": 178.5, "8": 177.2, "9": 176.0, "10": 174.8, "11": 173.5, "12": 172.3, "13": 171.0, "14": 169.8, "15": 168.6},
+   "drift_degrees_of_longitude_a_year": -1.24,
+   "land_share": {"globe": 0.288, "weighted_by_the_sunlight_of_the_clear_sky_records": 0.144, "weighted_by_the_day_mean_sunlight": 0.277},
+   "clear_absorbed_by_the_records_by_year_kuo": [293.89, 293.49, 293.14, 293.31, 293.1, 293.1, 293.03, 292.79, 292.77, 292.76, 292.62, 292.49, 292.39, 292.23, 292.04]
+  },
+  "at_the_fitted_values": {"undiluted": -57.87, "mixing_2_1": -56.79, "what": "the cloud's shortwave effect with the estimate, on the straight line between the fit's two runs, W/m2"}
+ },
+ "cloud_effects_two_ways": {
+  "what": "the cloud's shortwave and longwave effect of years 6 to 15 from the yearly budget and from the cloud reduction, W/m2",
+  "by_run": {
+   "Kuo": {"budget": [-53.507, 21.269], "cloud_reduction": [-53.507, 21.269]},
+   "undiluted, RH_BM 0.70": {"budget": [-44.589, 21.186], "cloud_reduction": [-44.589, 21.186]},
+   "undiluted, RH_BM 0.74": {"budget": [-48.619, 21.963], "cloud_reduction": [-48.619, 21.963]},
+   "undiluted, RH_BM 0.78": {"budget": [-57.692, 23.11], "cloud_reduction": [-57.692, 23.11]},
+   "undiluted, RH_BM 0.83": {"budget": [-70.898, 24.339], "cloud_reduction": [-70.898, 24.339]},
+   "mixing 2.1, RH_BM 0.70": {"budget": [-51.599, 20.494], "cloud_reduction": [-51.599, 20.494]},
+   "mixing 2.1, RH_BM 0.74": {"budget": [-53.506, 21.088], "cloud_reduction": [-53.506, 21.088]},
+   "mixing 2.1, RH_BM 0.78": {"budget": [-55.886, 21.739], "cloud_reduction": [-55.886, 21.739]},
+   "mixing 2.1, RH_BM 0.83": {"budget": [-61.172, 22.798], "cloud_reduction": [-61.172, 22.798]}
+  }
+ },
+ "gate": {
+  "what": "the rules' gate on means of years 6 to 15 (the diagnostic over years 11 to 15): a quantity lies inside where its distance from the observed value is at most its band; outside its band it stands nearer than Kuo's or has moved away; a setting passes where the sea's heat uptake lies inside its band and no other quantity has moved away. The Kuo run is read by its bands alone",
+  "runs": {
+   "Kuo": {
+    "passes": false,
+    "line": "fails: the sea's heat uptake lies outside its band; outside their bands: net flux at the top, outgoing infrared, the cloud's shortwave effect, the cloud's longwave effect, column vapour, rain, cloud cover, the diagnostic's entrainment, the raining layer's humidity",
+    "sea_uptake_inside_its_band": false,
+    "inside": ["absorbed sunlight", "the land's surface temperature"],
+    "nearer_than_kuo": [],
+    "moved_away": ["net flux at the top", "outgoing infrared", "the cloud's shortwave effect", "the cloud's longwave effect", "column vapour", "rain", "cloud cover", "the diagnostic's entrainment", "the raining layer's humidity"],
+    "quantities": {
+     "net flux at the top": {"value": 6.923, "observed": 0.71, "band": 1.0, "distance": 6.213, "kuo_distance": 6.213, "state": "outside"},
+     "the sea's heat uptake": {"value": 7.007, "observed": 0.71, "band": 1.0, "distance": 6.297, "kuo_distance": 6.297, "state": "outside"},
+     "absorbed sunlight": {"value": 239.115, "observed": 240.9, "band": 2.5, "distance": 1.785, "kuo_distance": 1.785, "state": "inside"},
+     "outgoing infrared": {"value": 232.192, "observed": 240.1, "band": 2.5, "distance": 7.908, "kuo_distance": 7.908, "state": "outside"},
+     "the cloud's shortwave effect": {"value": -53.507, "observed": -45.8, "band": 3.0, "distance": 7.707, "kuo_distance": 7.707, "state": "outside", "trend_over_the_read_years": true},
+     "the cloud's longwave effect": {"value": 21.269, "observed": 27.9, "band": 3.0, "distance": 6.631, "kuo_distance": 6.631, "state": "outside"},
+     "column vapour": {"value": 26.969, "observed": 24.9, "band": 1.5, "distance": 2.069, "kuo_distance": 2.069, "state": "outside"},
+     "rain": {"value": 2.851, "observed": 2.69, "band": 0.15, "distance": 0.161, "kuo_distance": 0.161, "state": "outside"},
+     "cloud cover": {"value": 0.5, "observed": 0.68, "band": 0.03, "distance": 0.18, "kuo_distance": 0.18, "state": "outside"},
+     "the land's surface temperature": {"value": 282.63, "observed": 281.74, "band": 2.0, "distance": 0.89, "kuo_distance": 0.89, "state": "inside"},
+     "the diagnostic's entrainment": {"value": -0.064, "observed": [0.15, 0.4], "band": "inside the range", "distance": 0.214, "kuo_distance": 0.214, "state": "outside"},
+     "the raining layer's humidity": {"value": 0.737, "observed": 0.83, "band": 0.05, "distance": 0.093, "kuo_distance": 0.093, "state": "outside"}
+    }
+   },
+   "undiluted, RH_BM 0.70": {
+    "passes": false,
+    "line": "fails: the sea's heat uptake lies outside its band; moved away: net flux at the top, absorbed sunlight, the cloud's longwave effect, column vapour, rain, cloud cover, the land's surface temperature, the raining layer's humidity",
+    "sea_uptake_inside_its_band": false,
+    "inside": ["the cloud's shortwave effect"],
+    "nearer_than_kuo": ["outgoing infrared", "the diagnostic's entrainment"],
+    "moved_away": ["net flux at the top", "absorbed sunlight", "the cloud's longwave effect", "column vapour", "rain", "cloud cover", "the land's surface temperature", "the raining layer's humidity"],
+    "quantities": {
+     "net flux at the top": {"value": 14.682, "observed": 0.71, "band": 1.0, "distance": 13.972, "kuo_distance": 6.213, "state": "away"},
+     "the sea's heat uptake": {"value": 14.871, "observed": 0.71, "band": 1.0, "distance": 14.161, "kuo_distance": 6.297, "state": "outside"},
+     "absorbed sunlight": {"value": 248.108, "observed": 240.9, "band": 2.5, "distance": 7.208, "kuo_distance": 1.785, "state": "away"},
+     "outgoing infrared": {"value": 233.425, "observed": 240.1, "band": 2.5, "distance": 6.675, "kuo_distance": 7.908, "state": "nearer"},
+     "the cloud's shortwave effect": {"value": -44.589, "observed": -45.8, "band": 3.0, "distance": 1.211, "kuo_distance": 7.707, "state": "inside", "trend_over_the_read_years": true},
+     "the cloud's longwave effect": {"value": 21.186, "observed": 27.9, "band": 3.0, "distance": 6.714, "kuo_distance": 6.631, "state": "away", "difference_within_the_yearly_spread": true},
+     "column vapour": {"value": 28.616, "observed": 24.9, "band": 1.5, "distance": 3.716, "kuo_distance": 2.069, "state": "away"},
+     "rain": {"value": 3.021, "observed": 2.69, "band": 0.15, "distance": 0.331, "kuo_distance": 0.161, "state": "away"},
+     "cloud cover": {"value": 0.447, "observed": 0.68, "band": 0.03, "distance": 0.233, "kuo_distance": 0.18, "state": "away"},
+     "the land's surface temperature": {"value": 284.754, "observed": 281.74, "band": 2.0, "distance": 3.014, "kuo_distance": 0.89, "state": "away", "trend_over_the_read_years": true},
+     "the diagnostic's entrainment": {"value": -0.063, "observed": [0.15, 0.4], "band": "inside the range", "distance": 0.213, "kuo_distance": 0.214, "state": "nearer"},
+     "the raining layer's humidity": {"value": 0.692, "observed": 0.83, "band": 0.05, "distance": 0.138, "kuo_distance": 0.093, "state": "away"}
+    }
+   },
+   "undiluted, RH_BM 0.74": {
+    "passes": false,
+    "line": "fails: the sea's heat uptake lies outside its band; moved away: net flux at the top, absorbed sunlight, outgoing infrared, column vapour, rain, cloud cover, the land's surface temperature, the diagnostic's entrainment, the raining layer's humidity",
+    "sea_uptake_inside_its_band": false,
+    "inside": ["the cloud's shortwave effect"],
+    "nearer_than_kuo": ["the cloud's longwave effect"],
+    "moved_away": ["net flux at the top", "absorbed sunlight", "outgoing infrared", "column vapour", "rain", "cloud cover", "the land's surface temperature", "the diagnostic's entrainment", "the raining layer's humidity"],
+    "quantities": {
+     "net flux at the top": {"value": 11.91, "observed": 0.71, "band": 1.0, "distance": 11.2, "kuo_distance": 6.213, "state": "away"},
+     "the sea's heat uptake": {"value": 12.105, "observed": 0.71, "band": 1.0, "distance": 11.395, "kuo_distance": 6.297, "state": "outside"},
+     "absorbed sunlight": {"value": 244.097, "observed": 240.9, "band": 2.5, "distance": 3.197, "kuo_distance": 1.785, "state": "away"},
+     "outgoing infrared": {"value": 232.187, "observed": 240.1, "band": 2.5, "distance": 7.913, "kuo_distance": 7.908, "state": "away", "difference_within_the_yearly_spread": true},
+     "the cloud's shortwave effect": {"value": -48.619, "observed": -45.8, "band": 3.0, "distance": 2.819, "kuo_distance": 7.707, "state": "inside", "trend_over_the_read_years": true},
+     "the cloud's longwave effect": {"value": 21.963, "observed": 27.9, "band": 3.0, "distance": 5.937, "kuo_distance": 6.631, "state": "nearer"},
+     "column vapour": {"value": 28.871, "observed": 24.9, "band": 1.5, "distance": 3.971, "kuo_distance": 2.069, "state": "away"},
+     "rain": {"value": 2.978, "observed": 2.69, "band": 0.15, "distance": 0.288, "kuo_distance": 0.161, "state": "away"},
+     "cloud cover": {"value": 0.47, "observed": 0.68, "band": 0.03, "distance": 0.21, "kuo_distance": 0.18, "state": "away"},
+     "the land's surface temperature": {"value": 284.748, "observed": 281.74, "band": 2.0, "distance": 3.008, "kuo_distance": 0.89, "state": "away", "trend_over_the_read_years": true},
+     "the diagnostic's entrainment": {"value": -0.082, "observed": [0.15, 0.4], "band": "inside the range", "distance": 0.232, "kuo_distance": 0.214, "state": "away"},
+     "the raining layer's humidity": {"value": 0.728, "observed": 0.83, "band": 0.05, "distance": 0.102, "kuo_distance": 0.093, "state": "away"}
+    }
+   },
+   "undiluted, RH_BM 0.78": {
+    "passes": false,
+    "line": "fails: the sea's heat uptake lies outside its band; moved away: absorbed sunlight, outgoing infrared, the cloud's shortwave effect, column vapour, rain, the land's surface temperature, the diagnostic's entrainment",
+    "sea_uptake_inside_its_band": false,
+    "inside": [],
+    "nearer_than_kuo": ["net flux at the top", "the cloud's longwave effect", "cloud cover", "the raining layer's humidity"],
+    "moved_away": ["absorbed sunlight", "outgoing infrared", "the cloud's shortwave effect", "column vapour", "rain", "the land's surface temperature", "the diagnostic's entrainment"],
+    "quantities": {
+     "net flux at the top": {"value": 4.335, "observed": 0.71, "band": 1.0, "distance": 3.625, "kuo_distance": 6.213, "state": "nearer"},
+     "the sea's heat uptake": {"value": 4.504, "observed": 0.71, "band": 1.0, "distance": 3.794, "kuo_distance": 6.297, "state": "outside"},
+     "absorbed sunlight": {"value": 234.989, "observed": 240.9, "band": 2.5, "distance": 5.911, "kuo_distance": 1.785, "state": "away"},
+     "outgoing infrared": {"value": 230.654, "observed": 240.1, "band": 2.5, "distance": 9.446, "kuo_distance": 7.908, "state": "away"},
+     "the cloud's shortwave effect": {"value": -57.692, "observed": -45.8, "band": 3.0, "distance": 11.892, "kuo_distance": 7.707, "state": "away", "trend_over_the_read_years": true},
+     "the cloud's longwave effect": {"value": 23.11, "observed": 27.9, "band": 3.0, "distance": 4.79, "kuo_distance": 6.631, "state": "nearer"},
+     "column vapour": {"value": 28.763, "observed": 24.9, "band": 1.5, "distance": 3.863, "kuo_distance": 2.069, "state": "away"},
+     "rain": {"value": 2.936, "observed": 2.69, "band": 0.15, "distance": 0.246, "kuo_distance": 0.161, "state": "away"},
+     "cloud cover": {"value": 0.517, "observed": 0.68, "band": 0.03, "distance": 0.163, "kuo_distance": 0.18, "state": "nearer"},
+     "the land's surface temperature": {"value": 284.441, "observed": 281.74, "band": 2.0, "distance": 2.701, "kuo_distance": 0.89, "state": "away"},
+     "the diagnostic's entrainment": {"value": -0.104, "observed": [0.15, 0.4], "band": "inside the range", "distance": 0.254, "kuo_distance": 0.214, "state": "away"},
+     "the raining layer's humidity": {"value": 0.771, "observed": 0.83, "band": 0.05, "distance": 0.059, "kuo_distance": 0.093, "state": "nearer"}
+    }
+   },
+   "undiluted, RH_BM 0.83": {
+    "passes": false,
+    "line": "fails: the sea's heat uptake lies outside its band; moved away: net flux at the top, absorbed sunlight, outgoing infrared, the cloud's shortwave effect, column vapour, rain, the diagnostic's entrainment",
+    "sea_uptake_inside_its_band": false,
+    "inside": ["the land's surface temperature", "the raining layer's humidity"],
+    "nearer_than_kuo": ["the cloud's longwave effect", "cloud cover"],
+    "moved_away": ["net flux at the top", "absorbed sunlight", "outgoing infrared", "the cloud's shortwave effect", "column vapour", "rain", "the diagnostic's entrainment"],
+    "quantities": {
+     "net flux at the top": {"value": -6.958, "observed": 0.71, "band": 1.0, "distance": 7.668, "kuo_distance": 6.213, "state": "away"},
+     "the sea's heat uptake": {"value": -6.812, "observed": 0.71, "band": 1.0, "distance": 7.522, "kuo_distance": 6.297, "state": "outside"},
+     "absorbed sunlight": {"value": 221.829, "observed": 240.9, "band": 2.5, "distance": 19.071, "kuo_distance": 1.785, "state": "away"},
+     "outgoing infrared": {"value": 228.787, "observed": 240.1, "band": 2.5, "distance": 11.313, "kuo_distance": 7.908, "state": "away"},
+     "the cloud's shortwave effect": {"value": -70.898, "observed": -45.8, "band": 3.0, "distance": 25.098, "kuo_distance": 7.707, "state": "away", "trend_over_the_read_years": true},
+     "the cloud's longwave effect": {"value": 24.339, "observed": 27.9, "band": 3.0, "distance": 3.561, "kuo_distance": 6.631, "state": "nearer"},
+     "column vapour": {"value": 28.884, "observed": 24.9, "band": 1.5, "distance": 3.984, "kuo_distance": 2.069, "state": "away"},
+     "rain": {"value": 2.953, "observed": 2.69, "band": 0.15, "distance": 0.263, "kuo_distance": 0.161, "state": "away"},
+     "cloud cover": {"value": 0.579, "observed": 0.68, "band": 0.03, "distance": 0.101, "kuo_distance": 0.18, "state": "nearer"},
+     "the land's surface temperature": {"value": 283.557, "observed": 281.74, "band": 2.0, "distance": 1.817, "kuo_distance": 0.89, "state": "inside"},
+     "the diagnostic's entrainment": {"value": -0.105, "observed": [0.15, 0.4], "band": "inside the range", "distance": 0.255, "kuo_distance": 0.214, "state": "away"},
+     "the raining layer's humidity": {"value": 0.866, "observed": 0.83, "band": 0.05, "distance": 0.036, "kuo_distance": 0.093, "state": "inside"}
+    }
+   },
+   "mixing 2.1, RH_BM 0.70": {
+    "passes": false,
+    "line": "fails: the sea's heat uptake lies outside its band; moved away: the cloud's longwave effect, column vapour, rain, cloud cover, the raining layer's humidity",
+    "sea_uptake_inside_its_band": false,
+    "inside": ["absorbed sunlight", "the land's surface temperature", "the diagnostic's entrainment"],
+    "nearer_than_kuo": ["net flux at the top", "outgoing infrared", "the cloud's shortwave effect"],
+    "moved_away": ["the cloud's longwave effect", "column vapour", "rain", "cloud cover", "the raining layer's humidity"],
+    "quantities": {
+     "net flux at the top": {"value": 6.46, "observed": 0.71, "band": 1.0, "distance": 5.75, "kuo_distance": 6.213, "state": "nearer"},
+     "the sea's heat uptake": {"value": 6.68, "observed": 0.71, "band": 1.0, "distance": 5.97, "kuo_distance": 6.297, "state": "outside"},
+     "absorbed sunlight": {"value": 240.997, "observed": 240.9, "band": 2.5, "distance": 0.097, "kuo_distance": 1.785, "state": "inside"},
+     "outgoing infrared": {"value": 234.537, "observed": 240.1, "band": 2.5, "distance": 5.563, "kuo_distance": 7.908, "state": "nearer"},
+     "the cloud's shortwave effect": {"value": -51.599, "observed": -45.8, "band": 3.0, "distance": 5.799, "kuo_distance": 7.707, "state": "nearer", "trend_over_the_read_years": true},
+     "the cloud's longwave effect": {"value": 20.494, "observed": 27.9, "band": 3.0, "distance": 7.406, "kuo_distance": 6.631, "state": "away"},
+     "column vapour": {"value": 27.08, "observed": 24.9, "band": 1.5, "distance": 2.18, "kuo_distance": 2.069, "state": "away", "trend_over_the_read_years": true},
+     "rain": {"value": 3.126, "observed": 2.69, "band": 0.15, "distance": 0.436, "kuo_distance": 0.161, "state": "away"},
+     "cloud cover": {"value": 0.485, "observed": 0.68, "band": 0.03, "distance": 0.195, "kuo_distance": 0.18, "state": "away", "trend_over_the_read_years": true},
+     "the land's surface temperature": {"value": 283.587, "observed": 281.74, "band": 2.0, "distance": 1.847, "kuo_distance": 0.89, "state": "inside"},
+     "the diagnostic's entrainment": {"value": 0.202, "observed": [0.15, 0.4], "band": "inside the range", "distance": 0.0, "kuo_distance": 0.214, "state": "inside"},
+     "the raining layer's humidity": {"value": 0.679, "observed": 0.83, "band": 0.05, "distance": 0.151, "kuo_distance": 0.093, "state": "away"}
+    }
+   },
+   "mixing 2.1, RH_BM 0.74": {
+    "passes": false,
+    "line": "fails: the sea's heat uptake lies outside its band; moved away: the cloud's longwave effect, column vapour, rain, cloud cover, the raining layer's humidity",
+    "sea_uptake_inside_its_band": false,
+    "inside": ["absorbed sunlight", "the land's surface temperature", "the diagnostic's entrainment"],
+    "nearer_than_kuo": ["net flux at the top", "outgoing infrared", "the cloud's shortwave effect"],
+    "moved_away": ["the cloud's longwave effect", "column vapour", "rain", "cloud cover", "the raining layer's humidity"],
+    "quantities": {
+     "net flux at the top": {"value": 5.58, "observed": 0.71, "band": 1.0, "distance": 4.87, "kuo_distance": 6.213, "state": "nearer"},
+     "the sea's heat uptake": {"value": 5.791, "observed": 0.71, "band": 1.0, "distance": 5.081, "kuo_distance": 6.297, "state": "outside"},
+     "absorbed sunlight": {"value": 239.089, "observed": 240.9, "band": 2.5, "distance": 1.811, "kuo_distance": 1.785, "state": "inside"},
+     "outgoing infrared": {"value": 233.508, "observed": 240.1, "band": 2.5, "distance": 6.592, "kuo_distance": 7.908, "state": "nearer"},
+     "the cloud's shortwave effect": {"value": -53.506, "observed": -45.8, "band": 3.0, "distance": 7.706, "kuo_distance": 7.707, "state": "nearer", "difference_within_the_yearly_spread": true, "trend_over_the_read_years": true},
+     "the cloud's longwave effect": {"value": 21.088, "observed": 27.9, "band": 3.0, "distance": 6.812, "kuo_distance": 6.631, "state": "away", "difference_within_the_yearly_spread": true},
+     "column vapour": {"value": 27.439, "observed": 24.9, "band": 1.5, "distance": 2.539, "kuo_distance": 2.069, "state": "away"},
+     "rain": {"value": 3.084, "observed": 2.69, "band": 0.15, "distance": 0.394, "kuo_distance": 0.161, "state": "away"},
+     "cloud cover": {"value": 0.497, "observed": 0.68, "band": 0.03, "distance": 0.183, "kuo_distance": 0.18, "state": "away", "difference_within_the_yearly_spread": true},
+     "the land's surface temperature": {"value": 283.658, "observed": 281.74, "band": 2.0, "distance": 1.918, "kuo_distance": 0.89, "state": "inside", "trend_over_the_read_years": true},
+     "the diagnostic's entrainment": {"value": 0.204, "observed": [0.15, 0.4], "band": "inside the range", "distance": 0.0, "kuo_distance": 0.214, "state": "inside"},
+     "the raining layer's humidity": {"value": 0.717, "observed": 0.83, "band": 0.05, "distance": 0.113, "kuo_distance": 0.093, "state": "away"}
+    }
+   },
+   "mixing 2.1, RH_BM 0.78": {
+    "passes": false,
+    "line": "fails: the sea's heat uptake lies outside its band; moved away: absorbed sunlight, the cloud's shortwave effect, column vapour, rain, the land's surface temperature",
+    "sea_uptake_inside_its_band": false,
+    "inside": ["the diagnostic's entrainment"],
+    "nearer_than_kuo": ["net flux at the top", "outgoing infrared", "the cloud's longwave effect", "cloud cover", "the raining layer's humidity"],
+    "moved_away": ["absorbed sunlight", "the cloud's shortwave effect", "column vapour", "rain", "the land's surface temperature"],
+    "quantities": {
+     "net flux at the top": {"value": 4.07, "observed": 0.71, "band": 1.0, "distance": 3.36, "kuo_distance": 6.213, "state": "nearer"},
+     "the sea's heat uptake": {"value": 4.265, "observed": 0.71, "band": 1.0, "distance": 3.555, "kuo_distance": 6.297, "state": "outside"},
+     "absorbed sunlight": {"value": 236.768, "observed": 240.9, "band": 2.5, "distance": 4.132, "kuo_distance": 1.785, "state": "away"},
+     "outgoing infrared": {"value": 232.698, "observed": 240.1, "band": 2.5, "distance": 7.402, "kuo_distance": 7.908, "state": "nearer", "difference_within_the_yearly_spread": true},
+     "the cloud's shortwave effect": {"value": -55.886, "observed": -45.8, "band": 3.0, "distance": 10.086, "kuo_distance": 7.707, "state": "away", "trend_over_the_read_years": true},
+     "the cloud's longwave effect": {"value": 21.739, "observed": 27.9, "band": 3.0, "distance": 6.161, "kuo_distance": 6.631, "state": "nearer"},
+     "column vapour": {"value": 27.888, "observed": 24.9, "band": 1.5, "distance": 2.988, "kuo_distance": 2.069, "state": "away"},
+     "rain": {"value": 3.033, "observed": 2.69, "band": 0.15, "distance": 0.343, "kuo_distance": 0.161, "state": "away"},
+     "cloud cover": {"value": 0.511, "observed": 0.68, "band": 0.03, "distance": 0.169, "kuo_distance": 0.18, "state": "nearer"},
+     "the land's surface temperature": {"value": 283.995, "observed": 281.74, "band": 2.0, "distance": 2.255, "kuo_distance": 0.89, "state": "away"},
+     "the diagnostic's entrainment": {"value": 0.203, "observed": [0.15, 0.4], "band": "inside the range", "distance": 0.0, "kuo_distance": 0.214, "state": "inside"},
+     "the raining layer's humidity": {"value": 0.754, "observed": 0.83, "band": 0.05, "distance": 0.076, "kuo_distance": 0.093, "state": "nearer"}
+    }
+   },
+   "mixing 2.1, RH_BM 0.83": {
+    "passes": false,
+    "line": "fails: moved away: absorbed sunlight, outgoing infrared, the cloud's shortwave effect, column vapour, rain, the land's surface temperature",
+    "sea_uptake_inside_its_band": true,
+    "inside": ["net flux at the top", "the diagnostic's entrainment", "the raining layer's humidity"],
+    "nearer_than_kuo": ["the cloud's longwave effect", "cloud cover"],
+    "moved_away": ["absorbed sunlight", "outgoing infrared", "the cloud's shortwave effect", "column vapour", "rain", "the land's surface temperature"],
+    "quantities": {
+     "net flux at the top": {"value": 0.411, "observed": 0.71, "band": 1.0, "distance": 0.299, "kuo_distance": 6.213, "state": "inside"},
+     "the sea's heat uptake": {"value": 0.617, "observed": 0.71, "band": 1.0, "distance": 0.093, "kuo_distance": 6.297, "state": "inside"},
+     "absorbed sunlight": {"value": 231.499, "observed": 240.9, "band": 2.5, "distance": 9.401, "kuo_distance": 1.785, "state": "away"},
+     "outgoing infrared": {"value": 231.087, "observed": 240.1, "band": 2.5, "distance": 9.013, "kuo_distance": 7.908, "state": "away"},
+     "the cloud's shortwave effect": {"value": -61.172, "observed": -45.8, "band": 3.0, "distance": 15.372, "kuo_distance": 7.707, "state": "away", "trend_over_the_read_years": true},
+     "the cloud's longwave effect": {"value": 22.798, "observed": 27.9, "band": 3.0, "distance": 5.102, "kuo_distance": 6.631, "state": "nearer"},
+     "column vapour": {"value": 28.388, "observed": 24.9, "band": 1.5, "distance": 3.488, "kuo_distance": 2.069, "state": "away"},
+     "rain": {"value": 2.984, "observed": 2.69, "band": 0.15, "distance": 0.294, "kuo_distance": 0.161, "state": "away"},
+     "cloud cover": {"value": 0.543, "observed": 0.68, "band": 0.03, "distance": 0.137, "kuo_distance": 0.18, "state": "nearer"},
+     "the land's surface temperature": {"value": 283.906, "observed": 281.74, "band": 2.0, "distance": 2.166, "kuo_distance": 0.89, "state": "away"},
+     "the diagnostic's entrainment": {"value": 0.195, "observed": [0.15, 0.4], "band": "inside the range", "distance": 0.0, "kuo_distance": 0.214, "state": "inside"},
+     "the raining layer's humidity": {"value": 0.808, "observed": 0.83, "band": 0.05, "distance": 0.022, "kuo_distance": 0.093, "state": "inside"}
+    }
+   }
+  },
+  "runs_passing": []
+ },
+ "fit": {
+  "what": "for each state of the mixing: the sea's heat uptake against RH_BM, its differences across adjacent values for 0.01 of RH_BM, and the RH_BM at which it crosses 0.71 W/m2 on the straight line between the bracketing runs, with the parabola through the three nearest runs, half the distance between the two crossings, and twice the larger yearly spread of the two runs divided by the bracketing slope. Beside it, with no verdict: the crossing at 0.68 W/m2, the net flux at the top crossing 0.71, and the RH_BM at which the cloud's shortwave effect equals the observed -45.8 W/m2 and Kuo's. `quantities_at_the_fitted_value` are read on the same straight line",
+  "undiluted": {
+   "rh_bm": [0.7, 0.74, 0.78, 0.83],
+   "sea_uptake_w_m2": [14.871, 12.105, 4.504, -6.812],
+   "net_top_w_m2": [14.682, 11.91, 4.335, -6.958],
+   "cloud_shortwave_effect_w_m2": [-44.59, -48.62, -57.69, -70.9],
+   "response_for_0_01_of_rh_bm": [
+    {"interval": [0.7, 0.74], "sea_uptake_w_m2": -0.692, "net_top_w_m2": -0.693, "cloud_shortwave_effect_w_m2": -1.007},
+    {"interval": [0.74, 0.78], "sea_uptake_w_m2": -1.9, "net_top_w_m2": -1.894, "cloud_shortwave_effect_w_m2": -2.268},
+    {"interval": [0.78, 0.83], "sea_uptake_w_m2": -2.263, "net_top_w_m2": -2.259, "cloud_shortwave_effect_w_m2": -2.641}
+   ],
+   "ratios_of_adjacent_slopes": [2.75, 1.19],
+   "slopes_agree": false,
+   "sea_uptake_at_0_71": {
+    "target": 0.71,
+    "state": "bracketed",
+    "value": 0.7968,
+    "bracket": [0.78, 0.83],
+    "bracket_values": [4.504, -6.812],
+    "parabola": 0.7978,
+    "parabola_runs": [0.74, 0.78, 0.83],
+    "half_distance_between_crossings": 0.0005,
+    "twice_spread_over_slope": 0.0037,
+    "less_the_slab_fit": 0.0118
+   },
+   "slab_fit": 0.785,
+   "sea_uptake_at_0_68_no_verdict": {
+    "target": 0.68,
+    "state": "bracketed",
+    "value": 0.7969,
+    "bracket": [0.78, 0.83],
+    "bracket_values": [4.504, -6.812],
+    "parabola": 0.7979,
+    "parabola_runs": [0.74, 0.78, 0.83],
+    "half_distance_between_crossings": 0.0005
+   },
+   "net_top_at_0_71_no_verdict": {
+    "target": 0.71,
+    "state": "bracketed",
+    "value": 0.796,
+    "bracket": [0.78, 0.83],
+    "bracket_values": [4.335, -6.958],
+    "parabola": 0.7971,
+    "parabola_runs": [0.74, 0.78, 0.83],
+    "half_distance_between_crossings": 0.0005
+   },
+   "cloud_effect_at_the_observed": {
+    "target": -45.8,
+    "state": "bracketed",
+    "value": 0.712,
+    "bracket": [0.7, 0.74],
+    "bracket_values": [-44.589, -48.619],
+    "parabola": 0.7182,
+    "parabola_runs": [0.7, 0.74, 0.78],
+    "half_distance_between_crossings": 0.0031,
+    "distance_from_the_balance": -0.0847,
+    "within_0_02_of_the_balance": false
+   },
+   "cloud_effect_at_kuo_s": {
+    "target": -53.51,
+    "state": "bracketed",
+    "value": 0.7615,
+    "bracket": [0.74, 0.78],
+    "bracket_values": [-48.619, -57.692],
+    "parabola": 0.7642,
+    "parabola_runs": [0.7, 0.74, 0.78],
+    "half_distance_between_crossings": 0.0013,
+    "distance_from_the_balance": -0.0352,
+    "within_0_02_of_the_balance": false
+   },
+   "quantities_at_the_fitted_value": {"net flux at the top": 0.549, "the sea's heat uptake": 0.71, "absorbed sunlight": 230.576, "outgoing infrared": 230.028, "the cloud's shortwave effect": -62.12, "the cloud's longwave effect": 23.522, "column vapour": 28.803, "rain": 2.942, "cloud cover": 0.538, "the land's surface temperature": 284.145, "the diagnostic's entrainment": -0.104, "the raining layer's humidity": 0.803, "the global surface temperature": 288.332, "the residual": -0.523, "the land's heat uptake": 0.361}
+  },
+  "mixing_2_1": {
+   "rh_bm": [0.7, 0.74, 0.78, 0.83],
+   "sea_uptake_w_m2": [6.68, 5.791, 4.265, 0.617],
+   "net_top_w_m2": [6.46, 5.58, 4.07, 0.411],
+   "cloud_shortwave_effect_w_m2": [-51.6, -53.51, -55.89, -61.17],
+   "response_for_0_01_of_rh_bm": [
+    {"interval": [0.7, 0.74], "sea_uptake_w_m2": -0.222, "net_top_w_m2": -0.22, "cloud_shortwave_effect_w_m2": -0.477},
+    {"interval": [0.74, 0.78], "sea_uptake_w_m2": -0.381, "net_top_w_m2": -0.378, "cloud_shortwave_effect_w_m2": -0.595},
+    {"interval": [0.78, 0.83], "sea_uptake_w_m2": -0.73, "net_top_w_m2": -0.732, "cloud_shortwave_effect_w_m2": -1.057}
+   ],
+   "ratios_of_adjacent_slopes": [1.72, 1.91],
+   "slopes_agree": true,
+   "sea_uptake_at_0_71": {
+    "target": 0.71,
+    "state": "bracketed",
+    "value": 0.8287,
+    "bracket": [0.78, 0.83],
+    "bracket_values": [4.265, 0.617],
+    "parabola": 0.829,
+    "parabola_runs": [0.74, 0.78, 0.83],
+    "half_distance_between_crossings": 0.0001,
+    "twice_spread_over_slope": 0.0076,
+    "less_the_slab_fit": 0.0227
+   },
+   "slab_fit": 0.806,
+   "sea_uptake_at_0_68_no_verdict": {
+    "target": 0.68,
+    "state": "bracketed",
+    "value": 0.8291,
+    "bracket": [0.78, 0.83],
+    "bracket_values": [4.265, 0.617],
+    "parabola": 0.8293,
+    "parabola_runs": [0.74, 0.78, 0.83],
+    "half_distance_between_crossings": 0.0001
+   },
+   "net_top_at_0_71_no_verdict": {
+    "target": 0.71,
+    "state": "bracketed",
+    "value": 0.8259,
+    "bracket": [0.78, 0.83],
+    "bracket_values": [4.07, 0.411],
+    "parabola": 0.8267,
+    "parabola_runs": [0.74, 0.78, 0.83],
+    "half_distance_between_crossings": 0.0004
+   },
+   "cloud_effect_at_the_observed": {
+    "target": -45.8,
+    "state": "outside the range read",
+    "value": null,
+    "line_extended_from": [0.7, 0.74],
+    "crossing_of_the_extended_line": 0.5783,
+    "beyond_the_range_read": 0.1217,
+    "parabola": null,
+    "parabola_runs": [0.7, 0.74, 0.78],
+    "half_distance_between_crossings": null
+   },
+   "cloud_effect_at_kuo_s": {
+    "target": -53.51,
+    "state": "bracketed",
+    "value": 0.74,
+    "bracket": [0.74, 0.78],
+    "bracket_values": [-53.506, -55.886],
+    "parabola": 0.74,
+    "parabola_runs": [0.7, 0.74, 0.78],
+    "half_distance_between_crossings": 0.0,
+    "distance_from_the_balance": -0.0887,
+    "within_0_02_of_the_balance": false
+   },
+   "quantities_at_the_fitted_value": {"net flux at the top": 0.505, "the sea's heat uptake": 0.71, "absorbed sunlight": 231.633, "outgoing infrared": 231.129, "the cloud's shortwave effect": -61.037, "the cloud's longwave effect": 22.771, "column vapour": 28.375, "rain": 2.985, "cloud cover": 0.542, "the land's surface temperature": 283.909, "the diagnostic's entrainment": 0.196, "the raining layer's humidity": 0.807, "the global surface temperature": 288.261, "the residual": -0.562, "the land's heat uptake": 0.357}
+  }
+ },
+ "sea_heat": {
+  "what": "the annual mean of codes 903 and 709 over years 6 to 15, with its mean over the sea removed and its sign reversed, summed over the sea's area from the south pole: the northward heat transport a real sea would carry across each latitude row's edge, in PW, with each hemisphere's largest poleward value, the values at 24 N and 30 S, the mean removed and the rms of the correction about that mean",
+  "by_run": {
+   "Kuo": {"largest_northward_pw": 1.8, "at_latitude_north": 16.6, "largest_southward_pw": -0.73, "at_latitude_south": -33.2, "at_24N_pw": 1.54, "at_30S_pw": -0.66, "mean_removed_w_m2_of_sea": -9.86, "of_which_code_709_w_m2_of_sea": -0.44, "rms_about_the_mean_w_m2": 39.4, "correlation_of_901_and_903_over_open_sea": -1.0, "left_at_the_north_pole_pw": -1.7e-16},
+   "undiluted, RH_BM 0.70": {"largest_northward_pw": 2.1, "at_latitude_north": 22.2, "largest_southward_pw": -1.6, "at_latitude_south": -33.2, "at_24N_pw": 2.07, "at_30S_pw": -1.53, "mean_removed_w_m2_of_sea": -20.91, "of_which_code_709_w_m2_of_sea": -0.08, "rms_about_the_mean_w_m2": 42.3, "correlation_of_901_and_903_over_open_sea": -1.0, "left_at_the_north_pole_pw": -6.6e-16},
+   "undiluted, RH_BM 0.74": {"largest_northward_pw": 1.98, "at_latitude_north": 22.2, "largest_southward_pw": -1.3, "at_latitude_south": -33.2, "at_24N_pw": 1.96, "at_30S_pw": -1.23, "mean_removed_w_m2_of_sea": -17.02, "of_which_code_709_w_m2_of_sea": -0.05, "rms_about_the_mean_w_m2": 41.7, "correlation_of_901_and_903_over_open_sea": -1.0, "left_at_the_north_pole_pw": 7.7e-16},
+   "undiluted, RH_BM 0.78": {"largest_northward_pw": 1.81, "at_latitude_north": 5.5, "largest_southward_pw": -0.36, "at_latitude_south": -33.2, "at_24N_pw": 1.58, "at_30S_pw": -0.25, "mean_removed_w_m2_of_sea": -6.34, "of_which_code_709_w_m2_of_sea": -0.03, "rms_about_the_mean_w_m2": 41.9, "correlation_of_901_and_903_over_open_sea": -1.0, "left_at_the_north_pole_pw": -5.2e-16},
+   "undiluted, RH_BM 0.83": {"largest_northward_pw": 1.87, "at_latitude_north": 5.5, "largest_southward_pw": -0.08, "at_latitude_south": -72.0, "at_24N_pw": 0.95, "at_30S_pw": 1.17, "mean_removed_w_m2_of_sea": 9.56, "of_which_code_709_w_m2_of_sea": -0.02, "rms_about_the_mean_w_m2": 44.0, "correlation_of_901_and_903_over_open_sea": -1.0, "left_at_the_north_pole_pw": -5.9e-17},
+   "mixing 2.1, RH_BM 0.70": {"largest_northward_pw": 1.61, "at_latitude_north": 16.6, "largest_southward_pw": -0.62, "at_latitude_south": -33.2, "at_24N_pw": 1.47, "at_30S_pw": -0.52, "mean_removed_w_m2_of_sea": -9.4, "of_which_code_709_w_m2_of_sea": -0.08, "rms_about_the_mean_w_m2": 37.1, "correlation_of_901_and_903_over_open_sea": -1.0, "left_at_the_north_pole_pw": -4.4e-16},
+   "mixing 2.1, RH_BM 0.74": {"largest_northward_pw": 1.63, "at_latitude_north": 16.6, "largest_southward_pw": -0.6, "at_latitude_south": -33.2, "at_24N_pw": 1.49, "at_30S_pw": -0.51, "mean_removed_w_m2_of_sea": -8.15, "of_which_code_709_w_m2_of_sea": -0.0, "rms_about_the_mean_w_m2": 37.6, "correlation_of_901_and_903_over_open_sea": -1.0, "left_at_the_north_pole_pw": 1.6e-16},
+   "mixing 2.1, RH_BM 0.78": {"largest_northward_pw": 1.56, "at_latitude_north": 16.6, "largest_southward_pw": -0.45, "at_latitude_south": -33.2, "at_24N_pw": 1.45, "at_30S_pw": -0.36, "mean_removed_w_m2_of_sea": -6.0, "of_which_code_709_w_m2_of_sea": -0.03, "rms_about_the_mean_w_m2": 38.2, "correlation_of_901_and_903_over_open_sea": -1.0, "left_at_the_north_pole_pw": -2.1e-16},
+   "mixing 2.1, RH_BM 0.83": {"largest_northward_pw": 1.54, "at_latitude_north": 11.1, "largest_southward_pw": -0.17, "at_latitude_south": -66.5, "at_24N_pw": 1.36, "at_30S_pw": 0.02, "mean_removed_w_m2_of_sea": -0.88, "of_which_code_709_w_m2_of_sea": -0.04, "rms_about_the_mean_w_m2": 39.7, "correlation_of_901_and_903_over_open_sea": -1.0, "left_at_the_north_pole_pw": -6.9e-17}
+  },
+  "northward_pw_by_latitude_edge": {
+   "latitude_edges": [-90.0, -83.21, -77.61, -72.05, -66.5, -60.95, -55.41, -49.86, -44.32, -38.78, -33.24, -27.7, -22.16, -16.62, -11.08, -5.54, 0.0, 5.54, 11.08, 16.62, 22.16, 27.7, 33.24, 38.78, 44.32, 49.86, 55.41, 60.95, 66.5, 72.05, 77.61, 83.21, 90.0],
+   "runs": {
+    "Kuo": [0.0, -0.0, -0.072, -0.149, -0.228, -0.113, -0.129, -0.227, -0.256, -0.565, -0.731, -0.617, -0.68, -0.618, -0.34, 0.014, 0.833, 1.563, 1.749, 1.801, 1.622, 1.385, 1.266, 0.987, 0.772, 0.586, 0.333, 0.121, 0.057, 0.02, 0.008, 0.005, -0.0],
+    "undiluted, RH_BM 0.78": [0.0, -0.0, -0.064, -0.136, -0.219, -0.122, -0.154, -0.228, -0.154, -0.29, -0.361, -0.179, -0.038, 0.202, 0.564, 0.797, 1.321, 1.809, 1.742, 1.619, 1.611, 1.502, 1.333, 0.999, 0.772, 0.615, 0.36, 0.139, 0.071, 0.029, 0.007, 0.003, -0.0],
+    "undiluted, RH_BM 0.83": [0.0, -0.0, -0.045, -0.078, -0.064, 0.215, 0.378, 0.528, 0.834, 0.903, 1.005, 1.28, 1.392, 1.521, 1.698, 1.613, 1.769, 1.871, 1.482, 1.171, 1.005, 0.829, 0.667, 0.399, 0.261, 0.204, 0.048, -0.088, -0.12, -0.127, -0.069, -0.024, -0.0],
+    "mixing 2.1, RH_BM 0.78": [0.0, -0.0, -0.064, -0.131, -0.209, -0.101, -0.143, -0.229, -0.171, -0.346, -0.454, -0.288, -0.227, -0.116, 0.133, 0.219, 0.758, 1.346, 1.503, 1.559, 1.474, 1.39, 1.274, 0.949, 0.733, 0.593, 0.351, 0.136, 0.067, 0.024, 0.005, 0.002, -0.0],
+    "mixing 2.1, RH_BM 0.83": [0.0, -0.0, -0.058, -0.12, -0.171, -0.002, 0.037, 0.038, 0.172, 0.03, -0.077, 0.094, 0.145, 0.225, 0.437, 0.501, 1.015, 1.532, 1.541, 1.509, 1.406, 1.259, 1.09, 0.754, 0.546, 0.424, 0.22, 0.044, -0.005, -0.031, -0.02, -0.006, -0.0]
+   }
+  },
+  "published": {"source": "Trenberth and Caron (2001), read in the paper; Ganachaud and Wunsch (2000) through its citation there (lab/validation/earth_fixed_sea_rules.json, `verification`)", "at_24N_pw": "1.5 +/- 0.3 to 2.0 +/- 0.3 from sections, 1.83 +/- 0.28 (Ganachaud and Wunsch), 1.8 (NCEP-derived) and 1.3 (ECMWF-derived)", "at_30S_pw": "-0.9 +/- 0.3 and -0.6 +/- 0.3 from sections, -0.8 (NCEP-derived) and -1.1 (ECMWF-derived)", "largest_by_eye_pw": "about 2.1 between 15 and 20 N and about -1.2 between 10 and 15 S on the NCEP-derived curve of Fig. 6; about 1.5 and -1.6 on the ECMWF-derived curve"},
+  "flux_correction": {
+   "state": "unbuilt: the files of codes 903 and 709, the script that writes them and the slab run under NFLUKO = 1 wait on a decision",
+   "what_the_transport_implies": ["the mixing run at RH_BM 0.83 stands 0.001 below the fitted 0.829 and hands its sea 0.62 W/m2 of the globe, so its correction would move heat with a mean of -0.88 W/m2 of sea and could serve as the fitted setting's correction as it stands [int]", "that correction stands for a sea that carries 1.54 PW north at 11 N and 1.36 PW at 24 N, at the low end of the published 1.5 to 2.0 PW, and 0.02 PW north at 30 S, where the published estimates hold 0.6 to 0.9 PW southward: south of the equator it would compensate the model's air as much as it would stand for the sea [int]", "under Kuo's scheme the correction carries a uniform sink of 9.86 W/m2 of sea beside a transport inside the published ranges (1.80 PW at 17 N, 1.54 PW at 24 N, -0.66 PW at 30 S), so a slab under it would hold the files' sea by hiding the 7.0 W/m2 that the scheme's air hands the sea [int]", "the correction follows the scheme's setting: between RH_BM 0.78 and 0.83 the transport at 30 S moves by 0.38 PW with the mixing and by 1.42 PW with the undiluted parcel, so a correction serves the setting whose fixed-sea run wrote it [calc; int]", "about its mean the correction holds an rms of 37 to 44 W/m2 over the sea in each run, the size of the regional heat a slab under it would receive"]
+  }
+ },
+ "beside_the_slab_partners": {
+  "what": "each fixed-sea run's means of years 6 to 15 beside its slab partner's settled means of years 21 to 30 (lab/validation/earth_bm_humidity_fit.json)",
+  "by_run": {
+   "Kuo": {
+    "slab": {"surface_k": 291.88, "sea_ice_mkm2": 20.4, "net_top": -0.32, "cloud_shortwave_effect": -49.52, "cloud_longwave_effect": 21.3, "absorbed_sunlight": 240.2, "outgoing_infrared": 240.52, "vapour_kg_m2": 38.6, "rain_mm_day": 3.31, "cloud_cover": 0.506},
+    "fixed_sea": {"surface_k": 287.86, "sea_ice_mkm2": 21.3, "net_top": 6.92, "cloud_shortwave_effect": -53.51, "cloud_longwave_effect": 21.27, "absorbed_sunlight": 239.12, "outgoing_infrared": 232.19, "vapour_kg_m2": 27.0, "rain_mm_day": 2.85, "cloud_cover": 0.5}
+   },
+   "undiluted, RH_BM 0.70": {
+    "slab": {"surface_k": 297.58, "sea_ice_mkm2": 7.0, "net_top": -0.34, "cloud_shortwave_effect": -43.54, "cloud_longwave_effect": 21.01, "absorbed_sunlight": 249.75, "outgoing_infrared": 250.09, "vapour_kg_m2": 57.2, "rain_mm_day": 4.15, "cloud_cover": 0.453},
+    "fixed_sea": {"surface_k": 288.52, "sea_ice_mkm2": 21.3, "net_top": 14.68, "cloud_shortwave_effect": -44.59, "cloud_longwave_effect": 21.19, "absorbed_sunlight": 248.11, "outgoing_infrared": 233.43, "vapour_kg_m2": 28.6, "rain_mm_day": 3.02, "cloud_cover": 0.447}
+   },
+   "undiluted, RH_BM 0.74": {
+    "slab": {"surface_k": 294.24, "sea_ice_mkm2": 16.7, "net_top": -0.37, "cloud_shortwave_effect": -49.03, "cloud_longwave_effect": 22.47, "absorbed_sunlight": 242.01, "outgoing_infrared": 242.39, "vapour_kg_m2": 47.0, "rain_mm_day": 3.71, "cloud_cover": 0.493},
+    "fixed_sea": {"surface_k": 288.52, "sea_ice_mkm2": 21.3, "net_top": 11.91, "cloud_shortwave_effect": -48.62, "cloud_longwave_effect": 21.96, "absorbed_sunlight": 244.1, "outgoing_infrared": 232.19, "vapour_kg_m2": 28.9, "rain_mm_day": 2.98, "cloud_cover": 0.47}
+   },
+   "undiluted, RH_BM 0.78": {
+    "slab": {"surface_k": 288.69, "sea_ice_mkm2": 32.5, "net_top": -0.45, "cloud_shortwave_effect": -55.51, "cloud_longwave_effect": 22.38, "absorbed_sunlight": 231.87, "outgoing_infrared": 232.32, "vapour_kg_m2": 33.1, "rain_mm_day": 3.15, "cloud_cover": 0.523},
+    "fixed_sea": {"surface_k": 288.42, "sea_ice_mkm2": 21.3, "net_top": 4.34, "cloud_shortwave_effect": -57.69, "cloud_longwave_effect": 23.11, "absorbed_sunlight": 234.99, "outgoing_infrared": 230.65, "vapour_kg_m2": 28.8, "rain_mm_day": 2.94, "cloud_cover": 0.517}
+   },
+   "undiluted, RH_BM 0.83": {
+    "slab": {"surface_k": 282.32, "sea_ice_mkm2": 55.1, "net_top": -0.4, "cloud_shortwave_effect": -63.61, "cloud_longwave_effect": 23.52, "absorbed_sunlight": 218.58, "outgoing_infrared": 218.97, "vapour_kg_m2": 22.4, "rain_mm_day": 2.62, "cloud_cover": 0.574},
+    "fixed_sea": {"surface_k": 288.16, "sea_ice_mkm2": 21.3, "net_top": -6.96, "cloud_shortwave_effect": -70.9, "cloud_longwave_effect": 24.34, "absorbed_sunlight": 221.83, "outgoing_infrared": 228.79, "vapour_kg_m2": 28.9, "rain_mm_day": 2.95, "cloud_cover": 0.579}
+   },
+   "mixing 2.1, RH_BM 0.70": {
+    "slab": {"surface_k": 290.25, "sea_ice_mkm2": 26.3, "net_top": -0.39, "cloud_shortwave_effect": -48.54, "cloud_longwave_effect": 20.01, "absorbed_sunlight": 239.97, "outgoing_infrared": 240.36, "vapour_kg_m2": 33.6, "rain_mm_day": 3.47, "cloud_cover": 0.49},
+    "fixed_sea": {"surface_k": 288.16, "sea_ice_mkm2": 21.3, "net_top": 6.46, "cloud_shortwave_effect": -51.6, "cloud_longwave_effect": 20.49, "absorbed_sunlight": 241.0, "outgoing_infrared": 234.54, "vapour_kg_m2": 27.1, "rain_mm_day": 3.13, "cloud_cover": 0.485}
+   },
+   "mixing 2.1, RH_BM 0.74": {
+    "slab": {"surface_k": 289.71, "sea_ice_mkm2": 28.3, "net_top": -0.5, "cloud_shortwave_effect": -50.44, "cloud_longwave_effect": 20.52, "absorbed_sunlight": 237.81, "outgoing_infrared": 238.3, "vapour_kg_m2": 33.0, "rain_mm_day": 3.37, "cloud_cover": 0.501},
+    "fixed_sea": {"surface_k": 288.18, "sea_ice_mkm2": 21.3, "net_top": 5.58, "cloud_shortwave_effect": -53.51, "cloud_longwave_effect": 21.09, "absorbed_sunlight": 239.09, "outgoing_infrared": 233.51, "vapour_kg_m2": 27.4, "rain_mm_day": 3.08, "cloud_cover": 0.497}
+   },
+   "mixing 2.1, RH_BM 0.78": {
+    "slab": {"surface_k": 288.67, "sea_ice_mkm2": 31.7, "net_top": -0.51, "cloud_shortwave_effect": -52.48, "cloud_longwave_effect": 21.02, "absorbed_sunlight": 234.8, "outgoing_infrared": 235.31, "vapour_kg_m2": 31.6, "rain_mm_day": 3.23, "cloud_cover": 0.515},
+    "fixed_sea": {"surface_k": 288.29, "sea_ice_mkm2": 21.3, "net_top": 4.07, "cloud_shortwave_effect": -55.89, "cloud_longwave_effect": 21.74, "absorbed_sunlight": 236.77, "outgoing_infrared": 232.7, "vapour_kg_m2": 27.9, "rain_mm_day": 3.03, "cloud_cover": 0.511}
+   }
+  }
+ },
+ "summary": {"runs": "The nine runs finished fifteen years each with exit status 0 and no abort: Kuo with the four undiluted runs side by side on 20 processes in 48.6 minutes, then the four mixing runs on 16 processes in 46.2 minutes with the first batch's reductions beside them; 28.0 process-hours and 66.3 GB in all. Each folder holds 31 of its slab partner's 33 input files by hash, with NOCEAN and NICE rewritten (the mixing run at 0.83 holds 30 of the mixing run's files at 0.78, RH_BM rewritten as well, and differs from the undiluted run at 0.83 in EPS_BM and NSUB_BM alone), and each two-step copy printed NOCEAN 0, NICE 0, NFLUKO 0 and its scheme's settings.", "files": "On each run every record of years 1 to 15, 547 or 548 a year, holds the sea's temperature within 1.5e-5 K of the file's field at that record's step plus one, the ice mask in every cell and the ice thickness within 1.2e-7 m; the ice covers 21.30 million km2 in each run. The comparison follows the model's real calendar: with N_DAYS_PER_YEAR = 365 calmod.f90 keeps leap years, so years 4, 8 and 12 hold a 29 February and each segment of 17,520 steps ends a day earlier in the calendar after each of them. The sizing test's routine counts 365 days in every year and read departures of 0.05 K, 9 cells and 0.02 m in those three years, the same in all five runs then finished; they belong to the routine.", "heat": "With the sea at the files, Kuo's scheme hands the sea 7.01 W/m2 of the globe: the net flux at the top is 6.92 W/m2, the land takes 0.30 W/m2, of which 0.28 melts snow, and a residual of -0.38 W/m2 remains. Across the Betts-Miller runs the residual is -0.51 to -0.56 W/m2 and the land's uptake 0.34 to 0.36 W/m2 with 0.32 to 0.34 in snow melt; the slab runs of section 17 settle at a net flux of -0.32 to -0.52 W/m2, the same residual [int]. The sea's uptake falls with RH_BM from 14.87 to -6.81 W/m2 with the undiluted parcel and from 6.68 to 0.62 W/m2 with the mixing. The two readings of the sea's uptake, by codes 901 and 709 and by codes 903 and 709, agree within 0.01 W/m2.", "gate": "By the rules no setting passes. The mixing run at 0.83 alone holds the sea's uptake inside its band (0.62 W/m2), with the net flux at the top (0.41 W/m2), the diagnostic's entrainment (0.195 per km) and the raining layer's humidity (0.81) inside theirs and the cloud's longwave effect and the cloud cover nearer than Kuo's; it moves six quantities away: the absorbed sunlight (231.5 W/m2 against 240.9), the outgoing infrared (231.1 against 240.1), the cloud's shortwave effect (-61.2 against -45.8), the vapour (28.4 kg/m2 against 24.9), the rain (2.98 mm/day against 2.69) and the land's surface (283.91 K against 281.74). Each of the eight Betts-Miller runs moves the vapour and the rain away. The Kuo run holds the absorbed sunlight and the land's surface inside their bands and ten quantities outside, the sea's uptake among them; its rain, 2.85 mm/day, lies 0.01 beyond its band.", "fit_undiluted": "With the undiluted parcel the sea's uptake crosses 0.71 W/m2 at RH_BM 0.797, between the runs at 0.78 (4.50 W/m2) and 0.83 (-6.81): the parabola through 0.74, 0.78 and 0.83 crosses at 0.798, half the distance is 0.0005, and twice the yearly spread over the slope is 0.004. The uptake falls by 0.69, 1.90 and 2.26 W/m2 for each 0.01 of RH_BM; the first two slopes differ by a factor of 2.75, beyond the rule's 2, and the two about the crossing by 1.19. The value lies 0.012 above the slab fit's 0.785.", "fit_mixing": "With the mixing the uptake crosses 0.71 W/m2 at RH_BM 0.829, between the runs at 0.78 (4.27 W/m2) and 0.83 (0.62): the parabola crosses at 0.829, half the distance is 0.0001, and twice the yearly spread over the slope is 0.008. The uptake falls by 0.22, 0.38 and 0.73 W/m2 for each 0.01, adjacent slopes differing by factors of 1.72 and 1.91. The value lies 0.023 above the slab fit's 0.806, which was an extrapolation; here it is bracketed, and the run at 0.83 stands 0.001 from it.", "cloud_value": "The cloud's value parts from the balance's in both states. With the undiluted parcel the cloud's shortwave effect equals the observed -45.8 W/m2 at RH_BM 0.712, 0.085 below the balance's value; with the mixing each run reads beyond -45.8 and the extended line would cross at 0.58, outside the range read. The effect equals Kuo's -53.5 W/m2 at 0.762 and 0.740. At the balance's values the two states hold nearly the same column: a shortwave effect of -62.1 and -61.0 W/m2, absorbed sunlight of 230.6 and 231.6, outgoing infrared of 230.0 and 231.1, vapour of 28.8 and 28.4 kg/m2, rain of 2.94 and 2.99 mm/day, cloud cover of 0.538 and 0.542 and a land surface of 284.1 and 283.9 K; the diagnostic reads -0.104 per km undiluted and 0.196 per km with the mixing, the raining layer's humidity 0.80 and 0.81.", "what_the_balance_rests_on": "The fluxes near 230 W/m2 at balance repeat section 17's (232.6 W/m2 at 288.0 K) under the files' 21.3 million km2 of ice, so the deficit of both fluxes belongs to the air and the slab's ice followed from it [int]. In each of the nine runs the clear sky sends 253.1 to 255.0 W/m2 of infrared to space where CERES holds 268.1 (the product's cloud-free scenes read 1.25 W/m2 above a model's every-column value at the global scale, by the paper's citation of Kato et al. 2013), and the outgoing infrared stands at 228.8 to 234.5 W/m2 against 240.1. The scheme's cloud closes the sea's balance by reflecting 15 to 16 W/m2 more sunlight than CERES's cloud: the fitted RH_BM calibrates the cloud against the clear sky's infrared [int]. The slab's excess ice had lowered each slab fit, by 0.012 and, against an extrapolated value, 0.023 of RH_BM, since with the files' ice the cloud reflects what that ice reflected [int].", "clear_sky_records": "The cloud's shortwave effect of the rules, and of sections 11, 16 and 17, differences an interval mean against a record of one instant a day. In these runs the lit half of the clear-sky records is centred between 180 E and 169 E, over the Pacific, and moves west by 1.24 degrees of longitude a year; land holds 0.144 of the records' sunlight against 0.277 of the day's mean sunlight. The records' clear sky reflects 47.6 to 47.7 W/m2, and an estimate of the day's mean, each row's lit sea and lit land giving that kind's reflected share, holds 51.8 to 51.9 W/m2 (CERES 53.3). With the estimate each run's shortwave effect is 4.2 to 4.3 W/m2 weaker, a shift larger than the band of 3.0: Kuo's reads -49.3 W/m2, 3.5 from the observed value, and the fitted values hold -57.9 and -56.8 W/m2, 11 to 12 beyond it [calc; int]. The moving lit half lowers the records' clear-sky absorbed sunlight by 0.12 W/m2 a year, the trend of 0.07 to 0.15 W/m2 a year that each run's shortwave effect carries.", "trends": "Over years 6 to 15 the sea's uptake and the net flux at the top hold no trend in any run. The cloud's shortwave effect trends in each, for the reason above, and the land's uptake falls by 0.010 to 0.013 W/m2 a year as the deep soil settles (0.26 to 0.36 W/m2 in year 15). The land's surface trends in three runs, by -0.031, +0.030 and -0.038 K a year, and the global surface in two, by -0.012 and -0.013 K a year, each slope 2.4 to 3.2 times its standard error and of either sign; the mixing run at 0.70 gains 0.009 kg/m2 of vapour and 0.0003 of cloud cover a year.", "diagnostic": "Years 11 to 15, 850 to 500 hPa in the raining tropics: the mixing runs read 0.195 to 0.204 per km in the median, inside ERA5's range, with the mean column at 0.127 to 0.147 per km, just below it; Kuo's run reads -0.064 and the undiluted runs -0.063 to -0.105 per km. The raining layer's humidity follows RH_BM, 0.68 to 0.81 with the mixing and 0.69 to 0.87 undiluted, against ERA5's 0.83.", "sea_heat": "The correction implies a northward transport of 1.80 PW at 17 N and 1.54 PW at 24 N under Kuo's scheme, with -0.73 PW at 33 S and -0.66 PW at 30 S, once a uniform 9.86 W/m2 of sea is removed; the published estimates hold 1.5 to 2.0 PW at 24 N and -0.6 to -0.9 PW at 30 S. Near the fitted values the northern transport holds and the southern vanishes: the mixing runs at 0.78 and 0.83 give 1.56 PW at 17 N and 1.54 PW at 11 N, 1.45 and 1.36 PW at 24 N, and -0.36 and +0.02 PW at 30 S; the undiluted runs at 0.78 and 0.83 give 1.81 and 1.87 PW at 6 N, 1.58 and 0.95 PW at 24 N, and -0.25 and +1.17 PW at 30 S."},
+ "limits": ["a fixed sea holds the surface temperature of 0.71 of the globe, so these runs leave the settled surface temperature and its response to the scheme unread", "the ice's cover and thickness are the file's, so the ice's feedback is absent; its albedo still answers the skin temperature and the snow, and its thickness comes from Earth constants in make_ice_thickness", "each run is one realization at T21 on the released ten levels, whose single low layer (B47) still answers the mixing; the fit calibrates one Earth value (B42) against another (B46), and here against the clear sky's infrared as well", "the cloud's two effects compare a model's clear-sky flux in every column with a satellite's cloud-free scenes, and the model's clear-sky flux is one instant a day with the Sun over the Pacific; the estimate of the day's mean takes each kind of surface as alike along a latitude row, so the dark half's land (the Sahara, for one) enters with the lit land's share", "the land mark stays the weakest: the observed value averages air temperature at 2 m over the source's own land, and the model's land air at 2 m stands 1.4 to 1.6 K above its land surface", "the transport removes a uniform mean, 9.9 to 20.9 W/m2 of sea in the runs far from balance, and the published largest values were read by eye from a figure", "the observed fluxes are those of July 2005 to June 2015 and the sea's observed uptake belongs to a warming ocean, while the files' epoch is unread and the control holds 400 ppm of CO2", "the slab partners were read over years 21 to 30 and these runs over years 6 to 15, so the lit half of their clear-sky records lies about 19 degrees of longitude apart and their shortwave cloud effects differ by that sampling as well"],
+ "noticed": ["with N_DAYS_PER_YEAR = 365 the model keeps the real calendar with leap years (calmod.f90, step2cal, and momint's 29-day February), while each yearly segment runs 17,520 steps: the segments slide a day earlier in the calendar after each leap year, three days by year 15 and seven by year 30 of the slab runs. Section 18 and the sizing record state the calendar as one of 365 days, which holds for the test's single year [code]", "the clear-sky codes 101 to 107 are written as the values at the record's step while the all-sky codes are interval means; with one record a day the cloud's shortwave effect on Earth carries a bias of -4.2 to -4.3 W/m2 and a trend near +0.1 W/m2 a year in these runs. The values of sections 11, 16 and 17 share the definition [code; calc]", "the lit half's westward move of 1.24 degrees a year agrees with a Sun that turns in 86,399.2 s under patch 04's synodic clock: the control's sidereal day of 364/365 of 86,400 s (notes/exoplasim.md, the two clocks) with its sidereal year gives a solar turn 0.82 s short of the clock's day, 1.25 degrees a year [calc]; whether the notes hold this drift is unread", "the clear sky's outgoing infrared stands 13.1 to 15.0 W/m2 below CERES's with the sea at its observed temperature and the vapour column 2.1 to 4.0 kg/m2 above the observed 24.9. The control runs with NLWCORR = 0; defect entry B18 holds that PlaSim's Sasamori longwave cools the low air too much and the high air too little, found on the Moon. Whether B18 accounts for Earth's clear-sky deficit is unread [read; int]", "the residual of the heat budget, the net flux at the top less the sea's and the land's uptake, is -0.38 W/m2 under Kuo and -0.51 to -0.56 W/m2 under the Betts-Miller scheme, and the net flux at the top less the net flux into the whole surface is -0.94 and -1.14 to -1.18 W/m2: the model's column hands the surface more heat than enters at the top [calc]", "the land's uptake over years 6 to 15 equals the heat of the snow melted on land within 0.03 W/m2, so the land stores next to nothing by then; in years 1 to 5 it takes 0.74 to 0.89 W/m2", "the model's incoming sunlight is 340.29 W/m2 where CERES holds 340.0", "the mixing runs' mean column reads 0.127 to 0.147 per km, below ERA5's 0.15, where the slab partners read 0.167 to 0.176; the median stays inside the range", "the earlier records' observed sea ice of 20.9 million km2 stands beside 21.30 in these runs' masks and 21.28 in the file's mask over twelve months, as the sizing record noticed"],
+ "what_follows": ["With the mixing at 2.1 per e-folding, the Open Moon's design configuration, the sea's balance on Earth's ten levels calls for RH_BM 0.829, bracketed, where the slab runs' extrapolation gave 0.806; the run at 0.83 stands on it. With the undiluted parcel the value is 0.797 against 0.785 [calc]", "No setting passes the gate. The fitted settings hold the sea's balance with a cloud that reflects 15 to 16 W/m2 more sunlight than observed (11 to 12 with the day's mean estimate), because the model's clear sky sends 13 to 15 W/m2 less infrared to space than CERES's; a value fitted so calibrates the cloud against the longwave scheme, and the Moon would inherit that pairing [int]. The acceptance on those terms is the author's", "The cloud's shortwave mark needs a clear-sky flux that is a mean over the day: the day's mean estimate shifts the mark by 4.2 to 4.3 W/m2, more than its band, in these runs and in the slab runs of sections 16 and 17 [prop]", "The flux correction can be written from the mixing run at 0.83 as it stands; in the south it would stand for the air's error as much as for a sea, since its implied transport at 30 S is 0.02 PW against a published -0.6 to -0.9 PW [int]"],
+ "proposed_next": [
+  {"step": "the clear sky's outgoing infrared on Earth read by latitude and against the vapour column in the fixed-sea Kuo run, beside CERES's clear sky, and against defect B18", "cost": "no run; one reading of existing output", "why": "it settles whether the 13 to 15 W/m2 belong to the longwave scheme, before a reference humidity is fitted against them"},
+  {"step": "the clear-sky codes as interval means: either a patch of a few lines that accumulates dclforc as the all-sky codes are accumulated, with its switch and test, or one fixed-sea year written every hour", "cost": "the hourly year, by estimate: about 2 minutes alone on 4 processes and near 8 GB, the daily year's main file holding 0.33 GB", "why": "the cloud's shortwave mark and the cloud readings of sections 11, 16 and 17 rest on it"},
+  {"step": "the flux-correction files from the mixing run at 0.83 and a slab run under NFLUKO = 1, as section 18 sized them", "cost": "a script of about 80 lines and one slab run of thirty years, 70 to 85 minutes and 14 GB", "why": "it shows whether the free sea then holds 288.0 K and the files' ice; it waits on a decision"},
+  {"step": "the fit's pair on a level set with more low layers (B47)", "cost": "as section 17 sized the fifteen-level pair: about 100 minutes, 16 GB each", "why": "the single low layer still answers the mixing"}
+ ],
+ "proposed_defect_text": {
+  "note": "notes/defect_log.md is unchanged; these are proposed texts for the lead session, numbers left open",
+  "entries": [
+   {"where": "part (c), the lab's own analyses, beside C20", "title": "GCM cloud readings: the cloud's shortwave effect differenced an interval mean against a record of one instant a day", "text": "PlaSim writes its clear-sky fluxes (codes 101 to 107, `dclforc`, radmod.f90 lines 1030 to 1065) as the values at the output step, while the all-sky fluxes (codes 176 to 179 and 203 to 205) are means over the output interval. The cloud readings since section 11 form the cloud's shortwave effect as code 178 less code 103. With one record a day on Earth the clear-sky record holds one instant: its lit half is centred near 180 E, over the Pacific, where land holds 0.144 of the sunlight against 0.277 of the day's mean, and it moves west by 1.24 degrees of longitude a year under the Sun's synodic clock. In the nine fixed-sea runs of 3 December 2026 the records' clear sky reflects 47.6 W/m2 where an estimate of the day's mean holds 51.9 W/m2, so the shortwave effect reads 4.2 to 4.3 W/m2 too strong, and it trends by +0.07 to +0.15 W/m2 a year. Sections 11, 16 and 17 share the definition; their differences between runs of the same years hold, and their distances from CERES's -45.8 W/m2 carry the bias. On the Moon the records are turned to their own Sun before averaging, a case to be read separately. Repair proposed: accumulate the clear-sky fluxes over the output interval, or read hourly records. Evidence: lab/validation/earth_fixed_sea.json, `clear_sky_years_6_to_15`."},
+   {"where": "part (b), beside B18, as evidence on Earth", "title": "PlaSim on Earth: the clear sky's outgoing infrared under an observed sea", "text": "With the sea surface temperature and the sea ice held at the control's climatology files (ten levels, T21, 400 ppm of CO2, NLWCORR = 0), the model's clear sky sends 253.1 to 255.0 W/m2 of infrared to space across nine runs, against 268.1 W/m2 in CERES EBAF Ed4.0 for July 2005 to June 2015 (Loeb et al. 2018, Table 5; the product's cloud-free scenes read 1.25 W/m2 above an every-column value). The all-sky outgoing infrared stands at 228.8 to 234.5 W/m2 against 240.1, and the vapour column at 27.0 to 28.9 kg/m2 against 24.9. Under Kuo's scheme the sea therefore takes 7.0 W/m2 of the globe, and a reference humidity fitted to the sea's balance makes the cloud reflect 15 to 16 W/m2 more sunlight than CERES's. The clear-sky values are records of one instant a day. Cause unread: the Sasamori scheme of B18, the vapour's excess and the ten levels' top are candidates. Evidence: lab/validation/earth_fixed_sea.json."},
+   {"where": "the registry of Earth values, as the sizing record noticed", "title": "PlaSim: the ice thickness built from the cover with Earth's hemispheres and months", "text": "With NICE = 0 and no thickness file, `make_ice_thickness` (icemod.f90, lines 1891 to 1942) builds the thickness from the cover with constants keyed to Earth's hemispheres and months: 0.25 to 3.0 m times a monthly factor of 0.876 to 1.175 in the north, 0.25 to 0.5 m in the south. The nine fixed-sea runs used it; the registry holds no entry."}
+  ]
+ },
+ "raw_output": {"where": "agents/fixed_sea_runs/runs/<name> on the compute machine, 7.37 GB each, with the two-step copies in agents/fixed_sea_runs/checks and the reductions in agents/fixed_sea_runs/reduced (260 MB)", "only_copy": true},
+ "full_record": {"where": "agents/fixed_sea_runs/ on the research drive (rules.json, summary.json, entrainment.json, clear_sky_sampling.json, reduced/ with each run's budget, check and heat fields, logs/, prepared/, scripts/, state.txt) and sources/ with the papers read, outside Git"}
+}
