@@ -1,0 +1,161 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules for reading nine Earth runs of the ten-level GCM with the sea surface temperature and the sea ice held at the control's climatology files: the nine configurations, the read window, each mark with its observed value as verified from its source, the bands, the passing rule and the fit's rule that section 18 of lab/design/gap_series.md and lab/validation/fixed_sea_sizing.json proposed, fixed before any output of the nine runs was read for a physical quantity",
+ "made": "2026-12-03",
+ "evidence": "rules and literature values, with no reading of the runs. Each observed value carries the state of its source: the paper or the product's own document read at the place named, an abstract alone, a figure read by eye, or a value met only through another paper's citation. The bands and the two rules are section 18's proposals, unchanged; the definitions added here where section 18 is silent are marked as additions",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [lit] published work, with the state of the reading beside it; [int] interpretation; [prop] proposal",
+ "state_of_knowledge": "as these rules are written the first batch of five runs is under way on the compute machine and the second batch of four is unstarted. Of the runs' files, the two-step copies' printed settings, the drivers' log lines (each year's start with the machine's load) and the PIDs alone were read. The commit that adds this file fixes the rules; the readings' record states its hash and time",
+ "runs": {
+  "set_up": "each run takes the 33 input files of its slab partner, each held to the sha256 of the partner's preparation record, with NOCEAN = 0 in oceanmod_namelist and NICE = 0 in icemod_namelist; the other 31 files agree with the partner's by hash, and the two rewritten files differ from it in those two entries alone (agents/fixed_sea_runs/scripts/prepare_run.py, the sizing test's preparation with the partner and the name as arguments). The mixing run at RH_BM 0.83 takes the mixing run's files at 0.78 with RH_BM rewritten as well. A two-step copy of each folder runs once and its printed settings are recorded. Fifteen model years from a cold start in yearly segments of 17,520 steps on 4 processes at nice 10, the corrected-control study's driver with this work's folder",
+  "executable_sha256": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e",
+  "build": "exoplasim-3f9c2fe89d01ee5c, most_plasim_t21_l10_p4.x, the slab runs' build",
+  "oceanmod_namelist_sha256": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee",
+  "icemod_namelist_sha256": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174",
+  "configurations": [
+   {"run": "earth_fixed_kuo", "label": "Kuo", "partner": "agents/earth_rayleigh/runs/earth_rayleigh", "entries": "NPRC = 1", "batch": 1, "rainmod_namelist_sha256": "51c8518ad530a750b56e23428cd1802b34710997cff621b9d15ddcf95d4dc802"},
+   {"run": "earth_fixed_bm_000_n1_rh070", "label": "undiluted, RH_BM 0.70", "partner": "agents/earth_corrected/runs/earth_corr_bm_000_n1", "entries": "NPRC = 2, RH_BM = 0.7, EPS_BM = 0.0, NSUB_BM = 1", "batch": 1, "rainmod_namelist_sha256": "aa14090b77f0bdc7d3d2812d443fdd70b20598341def88017407d55ba343022d"},
+   {"run": "earth_fixed_bm_000_n1_rh074", "label": "undiluted, RH_BM 0.74", "partner": "agents/earth_corrected/runs/earth_corr_bm_000_n1_rh074", "entries": "NPRC = 2, RH_BM = 0.74, EPS_BM = 0.0, NSUB_BM = 1", "batch": 1, "rainmod_namelist_sha256": "eefe4e2863328fbf43a9561b48511bcad711a72a0f7c4e8fd936c681b6989a30"},
+   {"run": "earth_fixed_bm_000_n1_rh078", "label": "undiluted, RH_BM 0.78", "partner": "agents/earth_corrected/runs/earth_corr_bm_000_n1_rh078", "entries": "NPRC = 2, RH_BM = 0.78, EPS_BM = 0.0, NSUB_BM = 1", "batch": 1, "rainmod_namelist_sha256": "a620d822dbc6afcd9a56ec2e783a85ce760dfc4046ddc6bd06e9157bcf3b89dc"},
+   {"run": "earth_fixed_bm_000_n1_rh083", "label": "undiluted, RH_BM 0.83", "partner": "agents/earth_corrected/runs/earth_corr_bm_000_n1_rh083", "entries": "NPRC = 2, RH_BM = 0.83, EPS_BM = 0.0, NSUB_BM = 1", "batch": 1, "rainmod_namelist_sha256": "5296258c761cdd166e0a84fa52d2505e6e7161cd2c77ff7680d33f66f1fe3663"},
+   {"run": "earth_fixed_bm_210_n4_rh070", "label": "mixing 2.1, RH_BM 0.70", "partner": "agents/earth_corrected/runs/earth_corr_bm_210_n4", "entries": "NPRC = 2, RH_BM = 0.7, EPS_BM = 2.1, NSUB_BM = 4", "batch": 2, "rainmod_namelist_sha256": "5997d04d763485addbebe7e36703d62ab389cd1b02c7a7731a5b71ee57589b37"},
+   {"run": "earth_fixed_bm_210_n4_rh074", "label": "mixing 2.1, RH_BM 0.74", "partner": "agents/earth_corrected/runs/earth_corr_bm_210_n4_rh074", "entries": "NPRC = 2, RH_BM = 0.74, EPS_BM = 2.1, NSUB_BM = 4", "batch": 2, "rainmod_namelist_sha256": "f14fb77ea738864a4c063e57889fe9a7a9dce8122f0699cbbd73022c97e13f26"},
+   {"run": "earth_fixed_bm_210_n4_rh078", "label": "mixing 2.1, RH_BM 0.78", "partner": "agents/earth_corrected/runs/earth_corr_bm_210_n4_rh078", "entries": "NPRC = 2, RH_BM = 0.78, EPS_BM = 2.1, NSUB_BM = 4", "batch": 2, "rainmod_namelist_sha256": "b37cfa1b247d4a4133532ce3589255811e9446006ca4b9d0133b63499126b56b"},
+   {"run": "earth_fixed_bm_210_n4_rh083", "label": "mixing 2.1, RH_BM 0.83", "partner": "agents/earth_corrected/runs/earth_corr_bm_210_n4_rh078, with RH_BM rewritten from 0.78 to 0.83", "entries": "NPRC = 2, RH_BM = 0.83, EPS_BM = 2.1, NSUB_BM = 4", "batch": 2, "rainmod_namelist_sha256": "written with the second batch and stated in the readings' record"}
+  ],
+  "a_failed_run": "a run that aborts, or whose sea or ice departs from the files, is a result: the year, the message and the log's last lines are recorded, the reading stops and the work is handed back"
+ },
+ "window": {
+  "read": "means over model years 6 to 15, with the ten yearly means beside them",
+  "sigma": "the yearly spread of the fixed-sea Kuo run: the standard deviation of its ten yearly means about their least-squares line, as in the earlier rules",
+  "diagnostic": "the zero-buoyancy diagnostic and the raining layer's humidity over years 11 to 15",
+  "trend": "an addition: for each quantity that should be settled (the marks, the global and the land's surface temperature, the land's heat uptake and the sea's) the least-squares slope over years 6 to 15 with its standard error, and the means of years 6 to 10 and 11 to 15; a slope larger in size than twice its standard error is named a trend, and the readings that rest on that quantity then carry the mark"
+ },
+ "marks": {
+  "tag": "[prop] the bands, as section 18 proposed them; the observed values as verified on 2026-12-03 (see `verification`)",
+  "quantities": [
+   {"quantity": "net flux at the top, W/m2 (codes 178 + 179, global mean)", "observed": 0.71, "recalled": 0.71, "band": 1.0, "source": "loeb_2018", "verified": "confirmed"},
+   {"quantity": "the sea's heat uptake, W/m2 of the globe: the mean over the sea of code 901 less code 709, times the sea's share of the globe, the sizing record's reading; the mean of codes 903 and 709 with the sign reversed stands beside it as a check", "observed": 0.71, "recalled": 0.71, "band": 1.0, "source": "loeb_2018", "verified": "confirmed as Earth's whole uptake, which section 18 takes as the sea's [int]. By the source's own split the ocean holds 0.68 of it (0.61 above 1800 m and 0.07 below 2000 m) and ice, air and rock 0.03. The mark and the fit keep 0.71 as proposed, and the readings give the crossing at 0.68 beside it"},
+   {"quantity": "absorbed sunlight, W/m2 (code 178)", "observed": 240.9, "recalled": 240.9, "band": 2.5, "source": "loeb_2018", "verified": "confirmed: the incoming 340.0 less the reflected 99.1 [calc]"},
+   {"quantity": "outgoing infrared, W/m2 (code 179 with the sign reversed)", "observed": 240.1, "recalled": 240.1, "band": 2.5, "source": "loeb_2018", "verified": "confirmed"},
+   {"quantity": "the cloud's shortwave effect, W/m2 (code 178 less code 103)", "observed": -45.8, "recalled": -45.8, "band": 3.0, "source": "loeb_2018", "verified": "confirmed"},
+   {"quantity": "the cloud's longwave effect, W/m2 (code 179 less code 104)", "observed": 27.9, "recalled": 28.0, "band": 3.0, "source": "loeb_2018", "verified": "changed by 0.1: the paper's Table 5 prints 27.9, while the product's quality summary prints 28.0, the difference of the rounded clear-sky 268.1 and all-sky 240.1. The mark takes the paper's 27.9"},
+   {"quantity": "column vapour, kg/m2 (code 230)", "observed": 24.9, "recalled": 25.0, "band": 1.5, "source": "trenberth_smith_2005", "verified": "changed by 0.1: 1.27e16 kg of vapour over Earth's 5.10e14 m2 [calc], from the abstract alone"},
+   {"quantity": "rain, mm/day (codes 142 + 143)", "observed": 2.69, "recalled": 2.7, "band": 0.15, "source": "adler_2018", "verified": "changed by 0.01: GPCP version 2.3 gives 2.69"},
+   {"quantity": "cloud cover (code 164)", "observed": 0.68, "recalled": 0.68, "band": 0.03, "source": "stubenrauch_2013", "verified": "confirmed, with the source changed to the later assessment; Rossow and Schiffer (1999) give 0.675"},
+   {"quantity": "the land's surface temperature, K (code 139 over land)", "observed": 281.74, "recalled": 281.8, "band": 2.0, "source": "berkeley_earth", "verified": "changed by 0.06 K: the provider's file gives 8.59 C. The mark stays the weakest: the source averages air temperature at 2 m over its own land, the model's land covers 0.288 of the globe at T21, and no gridded field was read onto the model's mask"},
+   {"quantity": "the diagnostic's entrainment, per km, at 850 to 500 hPa in the raining tropics", "observed": [0.15, 0.4], "band": "inside the range", "source": "ERA5 through the zero-buoyancy diagnostic, as section 6 and the earlier records hold it [read]; unread again here", "verified": "left as held"},
+   {"quantity": "the raining layer's relative humidity", "observed": 0.83, "band": 0.05, "source": "the same", "verified": "left as held"}
+  ],
+  "definitions_added": [
+   "each quantity is read from the yearly budget of the earlier studies' reduction (agents/earth_warmth/scripts/budget.py through reduce_earth15.py), so that these runs and the slab runs are read alike; the cloud's two effects are the differences of the yearly global means of the all-sky and clear-sky codes, and the cloud reduction's values (reduce_cloud.py through read_bands.py) stand beside them as a check",
+   "the entrainment mark is read on the columns' median, with the mean column's value and the earlier rules' row beside it; its distance from the observed range is the distance to the nearer end and zero inside. The raining layer's humidity is the columns' mean",
+   "a quantity lies inside its band where its distance from the observed value is at most the band"
+  ]
+ },
+ "passing": {
+  "tag": "[prop] section 18's rule, unchanged",
+  "rule": "a setting passes the air's test where the sea's heat uptake lies inside its band and every other quantity lies inside its band or stands nearer the observed value than the fixed-sea Kuo run's; each quantity that moves away is named, and the acceptance is then the author's, as under the plan's gate. The bands are proposals whose widths are the author's to set",
+  "reading_added": [
+   "nearer means a smaller distance from the observed value than the fixed-sea Kuo run's; a quantity outside its band at a larger distance has moved away. Where the two distances differ by less than twice the larger of the two runs' yearly spreads, the line carries the note that the difference lies within the spread, and the verdict stays as the rule gives it",
+   "the Kuo run is read by its bands alone",
+   "the gate reads runs; a fitted value that lies between runs is a calibration on Earth, and its gate reading belongs to a run made at that value"
+  ]
+ },
+ "fitted_value": {
+  "tag": "[prop] the sizing record's rule, unchanged",
+  "undiluted": "the RH_BM at which the sea's heat uptake crosses 0.71 W/m2, on a straight line between the two of the four runs that bracket it, with the parabola through the three nearest runs as a check; the record states whether the value is bracketed or extrapolated and the slopes of adjacent intervals, which agree where they differ by a factor of 2 at most",
+  "mixing_2.1": "the same reading on the four mixing runs",
+  "beside_it": "the RH_BM at which the cloud's shortwave effect equals the observed -45.8 W/m2 and the one at which it equals Kuo's; a fit holds firmly where the balance's value and the cloud's value lie within 0.02 of each other, and where they part the record gives each quantity at the balance's value",
+  "against_the_slab_fit": "the slab runs gave 0.785 undiluted and 0.806 with the mixing (section 17); the distance from those to the fixed-sea values measures what the slab's excess ice put into that fit [int]",
+  "reading_added": [
+   "where all four runs of a state lie on one side of 0.71, the line through the two runs nearest it is extended, as the slab fit's rules have it: a crossing within 0.04 of the sampled range is stated as an extrapolation, and a crossing farther out is stated as outside the range read, with no fitted value",
+   "the fit's uncertainty from the response's shape is half the distance between the straight line's crossing and the parabola's; beside it stands twice the larger yearly spread of the two bracketing runs' sea uptake divided by the bracketing slope",
+   "each quantity at the balance's value is read on the straight line between the same two runs",
+   "the same crossing is read against 0.68 W/m2, the ocean's share of the observed uptake, and against the net flux at the top in place of the sea's uptake, both with no verdict"
+  ]
+ },
+ "readings_beside_the_rules": {
+  "heat": "each run's net flux at the top is split into the sea's uptake (as defined above), the land's uptake (the land's mean of codes 176, 177, 146 and 147 times the land's share, with the snow melt of code 218 beside it, as the sizing test read it) and the residual, each in W/m2 of the globe",
+  "surface": "the global surface temperature and the land's (code 139), with the sea's as the files hold it",
+  "tropics": "the means the earlier records give: the cloud's shortwave effect between 15 S and 15 N, the cloud cover and the relative humidity at sigma 0.82 and 0.92 in that band, and the tropical rain of the diagnostic's table",
+  "sea_and_ice_against_the_files": "on each run, every record of the sea's temperature (MOST_OCEAN, code 939), the ice mask (MOST_ICE, code 710) and the ice thickness (code 711) of years 1 to 15 is compared with the file's field at that record's step plus one, by the sizing test's routine. The sea follows the file where the largest difference stays below 1e-4 K, the mask where no cell differs, and the thickness where the largest difference stays below 1e-6 m (the test gave 1.5e-5 K, no cell and 1.2e-7 m). A run that departs ends the reading"
+ },
+ "sea_heat": {
+  "tag": "[calc] the method, fixed here; the flux-correction files and the slab run under NFLUKO = 1 wait on a decision",
+  "method": "the annual mean of codes 903 and 709 over years 6 to 15 is the heat that a real sea's currents would bring to each cell. With its mean over the sea removed and its sign reversed, it is summed over the sea's area from the south pole northward, and the sum is the northward heat transport that sea would carry across each latitude row's edge. The reading gives each hemisphere's largest poleward value and its latitude, and the transport at 24 N and 30 S, for the Kuo run and for the Betts-Miller runs nearest each fitted value",
+  "published": "see `verification`, `trenberth_caron_2001`"
+ },
+ "verification": {
+  "read_on": "2026-12-03",
+  "how": "each source was read as a file kept outside Git on the research drive (agents/fixed_sea_runs/sources), its sha256 beside it. The site of the American Meteorological Society's journals refused automated retrieval, so its five papers were read from the copies named, four in their published pages and one by its abstract. No gridded dataset was handled",
+  "outcome": "the net flux, the absorbed sunlight, the outgoing infrared, the cloud's shortwave effect and the cloud cover are confirmed; the cloud's longwave effect, the column vapour, the rain and the land's temperature change by 0.1 W/m2, 0.1 kg/m2, 0.01 mm/day and 0.06 K, each far inside its band. One paper stays unread (Ganachaud and Wunsch 2000), one is read through another's account (Johnson et al. 2016), one by its abstract (Trenberth and Smith 2005), and the transport's largest values come from a figure read by eye",
+  "sources": {
+   "loeb_2018": {
+    "citation": "Loeb, N. G., and Coauthors, 2018: Clouds and the Earth's Radiant Energy System (CERES) Energy Balanced and Filled (EBAF) Top-of-Atmosphere (TOA) Edition-4.0 data product. J. Climate, 31, 895-918, doi:10.1175/JCLI-D-17-0208.1",
+    "read": "the published paper's pages in the copy held by the University of Hamburg's Integrated Climate Data Center (sha256 cf098f1b...6a105): the abstract (p. 895), Table 5 (p. 904) and section 2b(3) (p. 904)",
+    "values": "Table 5, global mean fluxes for July 2005 to June 2015, EBAF Ed4.0 with the constraint: incoming solar 340.0, all-sky longwave 240.1, all-sky shortwave 99.1, all-sky net 0.71, clear-sky longwave 268.1, clear-sky shortwave 53.3, longwave cloud effect 27.9, shortwave cloud effect -45.8, net cloud effect -17.9 W/m2. The text: the global means are adjusted so that the net flux is 0.71 +/- 0.10 W/m2 after Johnson et al. (2016), the sum of 0.61 +/- 0.09 from Argo to 1800 m, 0.07 +/- 0.04 below 2000 m (1981 to 2010) and 0.03 +/- 0.01 from ice, air and rock. The paper states that the product's clear-sky fluxes stand for cloud-free areas while most models compute them in every column, a difference of -1.25 W/m2 in the longwave and 0.24 W/m2 in the shortwave at the global scale (its citation of Kato et al. 2013)",
+    "second_document": "CERES_EBAF_Ed4.0 Data Quality Summary (12 January 2018), from the product's own site (ceres.larc.nasa.gov/documents/DQ_summaries/CERES_EBAF_Ed4.0_DQS.pdf, sha256 4ee6affd...a3a14), Table 6-1 (p. 24): the same values, with the longwave cloud effect printed as 28.0",
+    "state": "[lit, read in the paper and in the product's document]"
+   },
+   "johnson_2016": {
+    "citation": "Johnson, G. C., J. M. Lyman, and N. G. Loeb, 2016: Improving estimates of Earth's energy imbalance. Nature Climate Change, 6, 639-640, doi:10.1038/nclimate3043",
+    "state": "[lit, unread] its repository refused automated retrieval; the value and its parts are read in Loeb et al. (2018), whose first author is the third author of this correspondence"
+   },
+   "von_schuckmann_2023": {
+    "citation": "von Schuckmann, K., and Coauthors, 2023: Heat stored in the Earth system 1960-2020: where does the energy go? Earth Syst. Sci. Data, 15, 1675-1709, doi:10.5194/essd-15-1675-2023",
+    "read": "the publisher's file (sha256 37fffa6b...33eba): the abstract (p. 1675) and section 2 (p. 1683)",
+    "values": "Earth's energy imbalance 0.48 +/- 0.1 W/m2 over 1971 to 2020 and 0.76 +/- 0.2 W/m2 over 2006 to 2020, about 89 % of the heat stored in the ocean; the ocean above 2000 m warmed at 0.62 +/- 0.2 W/m2 of the globe over 2006 to 2020, with 0.06 +/- 0.03 below 2000 m",
+    "state": "[lit, read in the paper] a later value of the ocean's uptake, set beside the 0.68 of 2005 to 2015"
+   },
+   "trenberth_smith_2005": {
+    "citation": "Trenberth, K. E., and L. Smith, 2005: The mass of the atmosphere: a constraint on global analyses. J. Climate, 18, 864-875, doi:10.1175/JCLI-3299.1",
+    "read": "the abstract as the publisher deposited it with the DOI's registry (the registry's record, sha256 b00815bb...7acb); the paper's body is unread",
+    "values": "the mean mass of water vapour is 1.27e16 kg, from ERA-40 for 1979 to 2001; over Earth's 5.10e14 m2 that is 24.9 kg/m2 [calc]",
+    "state": "[lit, abstract alone]"
+   },
+   "adler_2018": {
+    "citation": "Adler, R. F., and Coauthors, 2018: The Global Precipitation Climatology Project (GPCP) monthly analysis (new version 2.3) and a review of 2017 global precipitation. Atmosphere, 9, 138, doi:10.3390/atmos9040138",
+    "read": "the paper's text at PubMed Central (PMC6043897, sha256 ecc4b0af...c7509): Table 1 and Table 7",
+    "values": "global mean precipitation of version 2.3: 2.69 mm/day over land and ocean for 1979 to 2013 (Table 1; land 2.25, ocean 2.89) and for 1979 to 2016 (Table 7)",
+    "state": "[lit, read in the paper]"
+   },
+   "stubenrauch_2013": {
+    "citation": "Stubenrauch, C. J., and Coauthors, 2013: Assessment of global cloud datasets from satellites: project and database initiated by the GEWEX Radiation Panel. Bull. Amer. Meteor. Soc., 94, 1031-1049, doi:10.1175/BAMS-D-12-00117.1",
+    "read": "the published paper's pages in a copy held by the ICARE data centre of the University of Lille (sha256 6430e560...e0c2): the findings on total cloud amount (p. 1036) and the summary (p. 1046)",
+    "values": "global total cloud amount is about 0.68 (+/- 0.03) for clouds of optical depth above 0.1, about 0.73 with subvisible cirrus and about 0.56 for optical depth above 2",
+    "state": "[lit, read in the paper] chosen over Rossow and Schiffer (1999) because it compares twelve satellite records, names the optical depth to which the value belongs, and states a spread equal to the band"
+   },
+   "rossow_schiffer_1999": {
+    "citation": "Rossow, W. B., and R. A. Schiffer, 1999: Advances in understanding clouds from ISCCP. Bull. Amer. Meteor. Soc., 80, 2261-2287, doi:10.1175/1520-0477(1999)080<2261:AIUCFI>2.0.CO;2",
+    "read": "the paper as its first author's institute holds it (the publications pages of NASA's Goddard Institute for Space Studies, sha256 eb45af34...1234): the abstract (p. 2261), Table 4 (p. 2270) and section 6a (p. 2274)",
+    "values": "global mean cloud amount 0.675 +/- 0.012 over July 1983 to June 1994 (abstract); 68.6 % for 1986 in the D2 data (Table 4)",
+    "state": "[lit, read in the paper]"
+   },
+   "berkeley_earth": {
+    "citation": "Berkeley Earth, land-surface average of the complete dataset (Complete_TAVG_complete.txt), the analysis run on 4 January 2025",
+    "read": "the header of the provider's own text file, its first 6001 bytes (sha256 69a1ab44...b9c2); the methods papers are unread",
+    "values": "estimated absolute temperature for January 1951 to December 1980: 8.59 +/- 0.04 C, which is 281.74 K",
+    "state": "[lit, read in the provider's file] the weakest mark, for the reasons given with it"
+   },
+   "trenberth_caron_2001": {
+    "citation": "Trenberth, K. E., and J. M. Caron, 2001: Estimates of meridional atmosphere and ocean heat transports. J. Climate, 14, 3433-3443, doi:10.1175/1520-0442(2001)014<3433:EOMAAO>2.0.CO;2",
+    "read": "the published paper's pages in a copy held by Zenodo (record 1234671, sha256 e2d3a0e0...9087): section 3 (pp. 3439 and 3440) and Fig. 6 (p. 3441)",
+    "values": "the world ocean's northward heat transport at 24 N: 1.5 +/- 0.3 PW (Macdonald and Wunsch 1996) to 2.0 +/- 0.3 PW (Lavin et al. with Bryden et al.) from sections, 1.83 +/- 0.28 PW in Ganachaud and Wunsch (2000) as this paper cites it, and 1.8 PW (NCEP-derived) and 1.3 PW (ECMWF-derived) from the atmosphere's budget for February 1985 to April 1989. At 30 S: -0.9 +/- 0.3 PW (Macdonald and Wunsch 1996), -0.6 +/- 0.3 PW (Ganachaud and Wunsch 2000), -0.8 PW (NCEP-derived) and -1.1 PW (ECMWF-derived). Fig. 6, bottom panel, read by eye: the NCEP-derived curve reaches about 2.1 PW between 15 and 20 N and about -1.2 PW between 10 and 15 S; the ECMWF-derived curve reaches about 1.5 PW and -1.6 PW",
+    "state": "[lit, read in the paper; the largest values and their latitudes read by eye from the figure]"
+   },
+   "ganachaud_wunsch_2000": {
+    "citation": "Ganachaud, A., and C. Wunsch, 2000: Improved estimates of global ocean circulation, heat transport and mixing from hydrographic data. Nature, 408, 453-457, doi:10.1038/35044048",
+    "state": "[lit, unread] the publisher's page asked for a sign-in; its values at 24 N and 30 S are known here through Trenberth and Caron's citation alone, an open item"
+   }
+  },
+  "recalled_and_confirmed": "section 18 recalled the largest northward transport as near 2 PW in the northern tropics; the figure read by eye and the values at 24 N agree with it"
+ },
+ "limits": [
+  "a fixed sea holds the surface temperature of 0.71 of the globe, so these runs leave the settled surface temperature and its response to the scheme unread",
+  "the ice's cover and thickness are the file's, so the ice's feedback is absent; its albedo still answers the skin temperature and the snow",
+  "each run is one realization at T21 on the released ten levels, whose single low layer (B47) still answers the mixing; the fit still calibrates one Earth value (B42) against another (B46)",
+  "the cloud's effects compare a model's clear-sky flux in every column with a satellite's cloud-free scenes",
+  "the observed fluxes are those of July 2005 to June 2015, the rain's of 1979 to 2016, the vapour's of 1979 to 2001, the cloud cover's of several satellite records and the land's temperature of 1951 to 1980, while the files' epoch is unread",
+  "the sea's observed uptake belongs to a warming ocean; a sea held at its files takes whatever the air hands it"
+ ]
+}
