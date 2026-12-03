@@ -557,11 +557,14 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **What the tests say of the rate.** Earth's surface temperature chooses no rate on either level set, and CM1
     bounds the rate from above. The evidence that remains is the dilution observed on Earth, 1.23 to 3.29 per
     e-folding with its mode at 2.1, which the GCM's own storms reproduce at a setting of 2.1 on both level sets.
-  - **Open with the author:** the acceptance of 2.1 per e-folding as the central value with the range 1.23 to
-    3.29 stated beside it; the notice of use that RCEMIP's README asks each user to send through its form; and
-    two Earth runs that would separate the level set from the scheme in the fifteen-level Earth's warmth, Kuo's
-    scheme on fifteen levels and the ten-level undiluted run continued to year 30, about 80 minutes side by
-    side, which bear on whether the Betts–Miller scheme passes Earth apart from the ten levels' low-cloud layer.
+  - **Decided on 3 December 2026.** The parcel's mixing takes 2.1 per e-folding as its central value, with the
+    range 1.23 to 3.29 stated beside it, on the evidence of the dilution observed on Earth. Two Earth runs go
+    ahead to separate the level set from the scheme in the fifteen-level Earth's warmth: Kuo's scheme on fifteen
+    levels for thirty years, and the ten-level undiluted run continued to year 30. Side by side they take about
+    two hours at the fifteen-level pair's own pace of four minutes a model year. They bear on whether the
+    Betts–Miller scheme passes Earth apart from the ten levels' low-cloud layer, and so on the scheme of the
+    Open Moon's design run.
+  - **Open with the author:** the notice of use that RCEMIP's README asks each user to send through its form.
 - The paper's version 2 counts the damping times (A15) and CM1's threaded loops (A6) among the released codes'
   defects, A15 as a mis-scaled numerical setting whose largest effect on the Moon comes through the top friction,
   with A14, whose effect is now sized at 0.53 K (30 November 2026).
