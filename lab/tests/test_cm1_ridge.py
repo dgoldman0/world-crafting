@@ -130,6 +130,17 @@ def test_the_twin_scales_lengths_and_times_by_the_gravities_and_keeps_every_numb
     assert {k for k in flat_a if flat_a[k] != first[k]} <= {'ideal.ridge.height_m', 'purpose'}
 
 
+def test_the_control_differs_from_its_lunar_case_by_one_unit_in_the_last_place_of_the_ground_temperature():
+    a, b = cm1.values(LIB, STUDY, 'moon_nh20'), cm1.values(LIB, STUDY, 'moon_nh20_control')
+    flat_a, flat_b = _flat(a['settings']), _flat(b['settings'])
+    assert {k for k in flat_a if flat_a[k] != flat_b[k]} == {'ideal.base.surface_temperature_k', 'purpose'}
+    low, high = np.float32(a['scaled']['surface_temperature_k']), np.float32(b['scaled']['surface_temperature_k'])
+    assert high - low == np.spacing(low) and b['gravity_m_s2'] == a['gravity_m_s2']
+    assert cm1_ridge.sounding(a).splitlines()[0] != cm1_ridge.sounding(b).splitlines()[0]
+    assert cm1.case_key(LIB, STUDY, 'moon_nh20', store=None)['key'] != cm1.case_key(LIB, STUDY, 'moon_nh20_control',
+                                                                                    store=None)['key']
+
+
 # The files and the entries.
 
 @pytest.fixture(scope='module')

@@ -2,7 +2,7 @@
 # meeting a two-dimensional ridge under the Moon's gravity, beside the same case under CM1's Earth gravity with every
 # length and time scaled by the ratio of the two gravities, at three values of N h / U. Under exact similarity the
 # dry flow of each pair is one flow in scaled coordinates, so a pair's difference measures what the code holds at
-# Earth's scale. The lunar values follow the first reading of the GCM's output
+# Earth's scale, once it passes the spread of the control, a lunar case repeated with a change at the last digit. The lunar values follow the first reading of the GCM's output
 # (lab/validation/terrain_regimes.json): winds of 1 to 3 m/s and a stability near 0.002 per second below 8 km.
 # Draft schema 0; written and checked by the lab's commands, run at the author's word.
 #
@@ -73,6 +73,13 @@ purpose = "N h / U = 2.0 under the Moon's gravity: the low air blocked upstream,
 
 [crm.moon_nh20.set]
 "ideal.ridge.height_m" = 2500.0
+
+[crm.moon_nh20_control]
+extends = "moon_nh20"
+purpose = "the control of the pairs whose waves break: moon_nh20 with its ground temperature one unit higher in the last place of a four-byte real, which measures how far a breaking flow carries a difference at the last digit"
+
+[crm.moon_nh20_control.set]
+"ideal.base.surface_temperature_k" = 300.00003   # 300 K plus 3.05e-5 K, the spacing of CM1's reals there
 
 [crm.earth_nh05]
 extends = "moon_nh05"
