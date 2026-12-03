@@ -113,6 +113,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B45 | PlaSim | The equinox held at one place in the orbit: `solang` places the Sun from two constants of a run, the mean longitude at the equinox and the perihelion's longitude from it, as suits Earth, whose equinoxes regress once in about 26,000 years | 11-08, Terluna 39ac7f0c | `PRECYEARS` (0), `PRECSTEP0` via `equinox` (`held`): the lab's series, patch 25, turns the equinox once around the orbit in the world's stated period and carries the count's step in each restart | On the Moon, whose spin axis precesses with its orbit's node once in 18.6 years, one pole has the summers at perihelion throughout, where each pole has them for half of every 18.6 years. Five model years with the equinox regressing left the global surface temperature and the rain within the noise, −0.006 K and −0.7%; the poles' seasons are unread | Fixed in the lab's series, opt-in | R; L |
 | B46 | PlaSim | The stratiform cloud's critical humidity laid on σ: `rainini` sets max(0.85, σ, 1 − σ), which near the ground reads 0.92–0.99 across 50 to 650 m of Earth's air and across 0.3 to 4.3 km of the Open Moon's | 12-02, `lab` 673aabc | None adopted; `RCRIT` is a namelist array, whose lowest entry the writer states (`surface_cloud_rcrit`) | With the rule laid by height the lunar run with an undiluted parcel held 0.036 of cover below 4.3 km against 0.020, absorbed 1.40 W/m² less sunlight and was 0.38 K colder over years 6–10; the cloud's answer to the parcel's mixing kept its sign and size | Open; PlaSim's values stay in the lunar runs | L |
 | B47 | PlaSim, the Earth control | One layer for the low cloud on the released ten levels: one full level, σ 0.924, between those at σ 0.823 and 0.983 | 12-02, `lab` 673aabc | None adopted; the writer generates level sets (`levels`) | With the Betts–Miller parcel's mixing at 2.1 per e-folding the corrected control cooled by 6.0 K on ten levels and by 1.9 K on the Moon's fifteen, over years 6–10 of runs that still warmed by 0.4 K a year | Open; the fifteen-level runs' continuation is held | L |
+| B48 | PlaSim, the simplified Betts–Miller scheme with the cloud rule | The cloud of a convecting column follows the gap between two Earth values: `mksbm` relaxes the column toward `RH_BM` of saturation, and `mkclouds` forms stratiform cover above `rcrit`, 0.85 or more | 12-03, `lab` ca6c3ed | None adopted; `RH_BM` is being fitted on Earth at 0.74 and 0.78, with and without the mixing | On ten levels the corrected control settles at 297.58 K at `RH_BM` 0.7 and at 282.32 K at 0.83, against Kuo's 291.88 K and an observed 288.0 K; 0.13 of reference humidity moves the surface by 15.3 K | Open; the fit is under way | L |
 | C1 | GCM runner | Solar spectrum beyond 2.73 µm held at its last value | 09-25, d73482c | Blackbody tail; band-split guard | 86% of sunlight in the near IR; >320 K | Fixed | R, V |
 | C2 | CM1–GCM check | GCM's missing sunlight booked as reflection | 09-29, be50d8b retracts 36e29c4 | Each model's own arriving sunlight | A false "reflects too much" finding | Fixed | R |
 | C3 | Twilight ledger | Sky model's channels overstate absorbed energy by 58%; ledger's first channels put near-IR sunlight too high | 10-14, 2ac4359 and 55e5020 | 10,697 channels keeping heights | First two 20-year GCM tests used the old terms | Fixed | R |
@@ -1724,6 +1725,31 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   joins the layers under the cloud with that warmer base climate. The ten-level undiluted run now holds thirty
   years and still drifts, and Kuo's scheme on the fifteen levels stands 6.3 K above the observed surface
   (2026-12-03; `lab/design/gap_series.md`, section 12); a level set made for Earth's own scale height is untried.
+
+### B48. PlaSim's cloud rule under the simplified Betts–Miller scheme: the reference humidity against the stratiform threshold (L; open)
+
+- **Earth form.** `mksbm` relaxes each layer of a convecting column, the lowest level included, toward `RH_BM` of
+  saturation at the parcel's temperature, and `mkclouds` forms stratiform cover from a humidity above `rcrit`, 0.85
+  or more. The cloud of a convecting column therefore follows the gap between two Earth values, the reference
+  humidity (B42) and the critical humidity (B46): at `RH_BM` 0.7 the column stays under the threshold, and at 0.83
+  it stands at or above it. Frierson wrote the scheme for an idealized model [lit, to verify: Frierson 2007], and
+  its pairing with PlaSim's cloud rule is the lab's. The code leaves no cloud term out: `mksbm` sets every input of
+  `mkclouds` that `kuo` sets.
+- **Found** on 2026-12-03 (`lab` ca6c3ed; `lab/design/gap_series.md`, section 16;
+  `lab/validation/earth_bm_cloud_loss.json`).
+- **Fix.** None adopted. `RH_BM` is a namelist entry, and it is being fitted on Earth (the author's decision of
+  2026-12-03): four runs on the ten levels at 0.74 and 0.78, each with the undiluted parcel and with the mixing at
+  2.1 per e-folding. A fitted value is a calibration on Earth; the other reading of the same result, the reference
+  humidity at the 0.83 that ERA5's raining layer holds with the cloud rule's threshold corrected, is untried.
+- **Effect.** On the released ten levels the corrected Earth control settles at 291.88 K under Kuo's scheme, at
+  297.58 K, still warming by 0.038 K a year, under the undiluted Betts–Miller scheme at `RH_BM` 0.7, and at 282.32 K
+  at 0.83, against an observed 288.0 K; the cloud's shortwave effect reads −49.52, −43.54 and −63.61 W/m², and the
+  loss at 0.7 lies between 30° S and 30° N, where the scheme's raining columns reach `rcrit` on 1 to 13% of their
+  days and Kuo's on 22 to 78%. Across the two runs 0.13 of reference humidity moves the settled surface by 15.3 K.
+  Each run is one realization.
+- **Status.** Open. The same two values would set the cloud of a column that convects under lunar gravity, so the
+  Open Moon's design run waits on the fit and on its check with the mixing on; the ten levels' single low layer
+  (B47) answers the mixing too strongly, and a pass there needs confirming on a level set with more low layers.
 
 ## (c) Defects in Terluna's own work
 
