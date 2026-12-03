@@ -630,6 +630,32 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     configuration, on terms that set the sea ice and the sunlight it reflects aside as the Earth control's own;
     the fifteen-level Earth pair at 0.78, mixing off and on, about 100 minutes side by side, which reads the fit
     on the level set the design run uses; and an entry for the control's sea ice.
+- Runs of the Earth control under an observed sea were sized the same day (`lab` 2d83d1c;
+  `lab/validation/fixed_sea_sizing.json`; `lab/design/gap_series.md`, section 18). The acceptance of 0.78 was
+  declined because the fit of section 17 was made over a slab sea whose excess ice the fitted value partly
+  offsets. With `NOCEAN = 0` and `NICE = 0` the model holds the sea surface temperature and the ice at the
+  control's climatology files and leaves the air and the land free, which separates the air's faults from the
+  sea's.
+  - **The test.** One model year of the ten-level Kuo control, changed in those two entries alone, ran in 104 s
+    on 4 processes: the sea's temperature lies within 1.5 × 10⁻⁵ K of the file's field at every record and the
+    ice mask agrees in every cell. Neither Terluna nor the lab held such a run or a flux correction. The test
+    also places the earlier records' observed ice of 20.9 million km² as a mean over the file's fourteen fields,
+    which counts December and January twice; the twelve months give 21.2.
+  - **The runs.** Nine runs of fifteen years from a cold start, read over years 6 to 15 since the land's soil
+    takes about five years to settle: Kuo's scheme, and the Betts–Miller scheme at reference humidities of 0.70,
+    0.74, 0.78 and 0.83 with the undiluted parcel and with the mixing at 2.1. They take about 1.5 hours of
+    machine time and 64 GB on the compute machine's disk, where the raw output stays.
+  - **The reading.** The fitted reference humidity is the value at which the sea's heat uptake crosses the
+    observed net flux, and its distance from section 17's 0.785 and 0.806 measures what the slab's ice put into
+    that fit. The marks' observed values were recalled or taken from a search summary, the ERA5 values excepted,
+    so each is verified from its source and the rules are committed before any output is read.
+  - **The sea's heat.** The heat that the model adds to hold the sea at the files, summed from the south pole,
+    gives the transport a real sea would carry at each latitude. Written by month into two surface files and
+    read with `NFLUKO = 1`, it becomes the slab's flux correction, a path untested that takes one more slab run
+    of thirty years (70 to 85 minutes) and stays undecided.
+  - **Decided on 3 December 2026** (the author's decision): the nine runs start, with the observed values
+    verified first. A fixed sea leaves the surface's own response and the ice's feedback unread, on one
+    realization at T21 and ten levels (B47).
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
