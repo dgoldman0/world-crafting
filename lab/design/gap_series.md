@@ -2069,10 +2069,11 @@ lie inside its table, and on six of them it stands within 1.24 W/m² of its line
 **The state holds three quarters or more of the shortfall** [calc; int]. Of the 14.64 W/m² against CERES, 1.25 belong to
 the cloud-free scenes, 0.06 to the sample, 2.16 to the scheme and 11.16 to the state, so by the rules the shortfall is
 the state's. With the humidity inside each layer as a power of pressure, a lay-out that returns a finely layered column
-within 0.64 W/m² where the even one reads 0.7 to 4.0 W/m² low, the shares are 3.33 and 9.99 W/m², both beyond the
-rules' 2.5; the Betts–Miller run gives 2.01 and 10.95 W/m². Inside the state's share the one step a day holds −0.55
-W/m², the vapour column's excess −1.54, the single top layer −2.15 and the methane and nitrous oxide that both codes
-lack +4.88, which leaves 10.6 W/m² for the model's temperature, its vapour's distribution and both sides' own errors.
+within 0.64 W/m² where the even one reads 0.7 to 4.0 W/m² low, the shares are 3.33 and 9.99 W/m², both beyond the rules'
+2.5; the Betts–Miller run gives 2.01 and 10.95 W/m². Inside the state's share the one step a day holds −0.55 W/m², the
+vapour column's excess −1.54, the single top layer −2.15 and the methane and nitrous oxide that both codes lack +4.88,
+which under the power lay-out leaves 10.6 W/m², and 11.8 under the even one, for the model's temperature, its vapour's
+distribution and both sides' own errors.
 
 **By height the scheme errs as B18 found on the Moon** [calc]. From the ground upward PlaSim cools its layers 11.1,
 7.6, 4.4, 3.2 and 0.8 W/m² more than the reference and then 2.9, 6.5, 8.3, 4.9 and 1.8 W/m² less: 27 W/m² of cooling
