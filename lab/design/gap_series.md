@@ -2041,6 +2041,57 @@ taken: a reading of the clear sky's outgoing infrared by latitude and against de
 codes as interval means, by a patch of a few lines or one year written every hour; and section 18's flux-corrected slab
 run, from the mixing run at 0.83 (70 to 85 minutes, 14 GB). Each waits on the author's word.
 
+## 20. The clear sky's infrared on Earth against the reference model, 3 December 2026
+
+Section 19's clear-sky shortfall is read here from existing output, with no GCM run, under rules committed before the
+output was opened (`0dada7f`; the readings in `lab/validation/earth_clear_sky_infrared.json`). The scheme's share is
+PlaSim's clear-sky outgoing infrared less the in-house correlated-k model's on the same columns at the same steps; the
+state's share is that reference less CERES's 268.1 W/m² reduced by the 1.25 W/m² of its cloud-free sampling [lit]. The
+sample holds every column of 360 records of the fixed-sea Kuo run's years 6 to 15, with the Betts–Miller run at mixing
+2.1 and `RH_BM` 0.83 as a check, in 46 minutes of machine time; Terluna's such comparisons stand on the Moon [read].
+
+**The column at a record's step** [code; calc]. The clear-sky codes hold one step, the temperature is a day's mean and
+each record holds the humidity of the step after the previous record's (A10), so the surface temperature comes from
+code 107, the humidity from the next record and the air temperature from the 48 hours about the step. On that state a
+copy of `lwr` with ozone returns code 104 within 0.01 W/m² in the global mean and 1.26 W/m² root mean square by column.
+Run again with the day's mean surface, the copy shows what the one step a day puts into code 104: −0.45 W/m² in the
+global mean, −1.55 W/m² over land, whose larger part is read at night, and −13.0 to +7.5 W/m² by column. The reference
+holds each layer's vapour and ozone, the model's surface emissivity and its single layer above σ 0.076; Earth's columns
+lie inside its table, and on six of them it stands within 1.24 W/m² of its line-by-line model at the top.
+
+| Kuo, years 6 to 15, W/m² | Globe | 90°S–60°S | 60°S–30°S | 30°S–0° | 0°–30°N | 30°N–60°N | 60°N–90°N |
+|---|---|---|---|---|---|---|---|
+| Clear sky by the records (code 104); all sky (179) | 253.46; 232.19 | 189.63; 178.11 | 247.60; 223.47 | 273.32; 252.67 | 272.51; 246.92 | 250.28; 231.27 | 202.97; 187.56 |
+| Vapour, kg/m²; surface, K | 26.97; 287.86 | 4.68; 251.64 | 16.82; 285.03 | 38.40; 298.50 | 42.99; 300.01 | 18.48; 284.80 | 8.48; 259.08 |
+| Reference: humidity even inside each layer; as a power of pressure | 255.69; 256.86 | 188.50; 188.86 | 250.07; 250.83 | 275.95; 277.57 | 275.67; 277.44 | 252.38; 253.25 | 203.20; 203.69 |
+| Scheme's share under the two lay-outs; the one step a day in code 104 | −2.16; −3.33; −0.45 | +0.66; +0.30; −0.31 | −2.50; −3.26; −0.11 | −2.60; −4.22; −0.24 | −3.16; −4.93; −0.62 | −1.80; −2.67; −1.01 | +0.25; −0.24; −0.01 |
+
+**The state holds three quarters or more of the shortfall** [calc; int]. Of the 14.64 W/m² against CERES, 1.25 belong to
+the cloud-free scenes, 0.06 to the sample, 2.16 to the scheme and 11.16 to the state, so by the rules the shortfall is
+the state's. With the humidity inside each layer as a power of pressure, a lay-out that returns a finely layered column
+within 0.64 W/m² where the even one reads 0.7 to 4.0 W/m² low, the shares are 3.33 and 9.99 W/m², both beyond the
+rules' 2.5; the Betts–Miller run gives 2.01 and 10.95 W/m². Inside the state's share the one step a day holds −0.55
+W/m², the vapour column's excess −1.54, the single top layer −2.15 and the methane and nitrous oxide that both codes
+lack +4.88, which leaves 10.6 W/m² for the model's temperature, its vapour's distribution and both sides' own errors.
+
+**By height the scheme errs as B18 found on the Moon** [calc]. From the ground upward PlaSim cools its layers 11.1,
+7.6, 4.4, 3.2 and 0.8 W/m² more than the reference and then 2.9, 6.5, 8.3, 4.9 and 1.8 W/m² less: 27 W/m² of cooling
+too much below σ 0.5 and 24 W/m² too little above, the lowest layer 13.8 W/m² too much over sea and 4.4 W/m² over land,
+where the Moon gave 16 and 6. Under the Betts–Miller scheme the lowest two layers cool 11.8 and 8.3 W/m² too much.
+
+**Limits.** One realization of each run at T21 on ten levels. The reference is a calculation whose lay-out of a layer
+moves the shares by 1.2 W/m²; the observed value spans 2.7 W/m² between the product's editions, no zonal mean of it
+entered, and the state's share stays undivided between temperature and vapour. The by-layer terms rest on the copy.
+The lunar comparison behind B18 laid its reference out by a routine that reads 3.2 to 12.5 W/m² low on a known column.
+
+**What follows for the Open Moon's design run** [int; prop]. The deficit that the fitted cloud offsets lies mostly in
+the model's state, so a repair of the scheme's outgoing flux alone would leave 10 to 11 W/m². B18's signature holds on
+Earth at the Moon's size, however, and the upper air's temperature and vapour form under that misplaced cooling, as
+each convection setting was fitted under it. One run would test the order of the two repairs: a correction by height
+fitted on this sample and the fixed-sea Kuo run with `NLWCORR = 1` (the fit about 42 minutes on 16 processes, the run
+26 minutes alone, 7.4 GB), read for the upper air, the clear sky and the sea's 7.0 W/m² of uptake. Each waits on the
+author's word, and the record proposes defect-log texts and three further steps.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
