@@ -685,6 +685,30 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     output, with no run; the clear-sky fluxes as interval means, by a patch of a few lines or one year written
     hourly; three proposed defect-log texts held in the record; the flux-corrected slab run; and the acceptance
     of any setting for the Open Moon, to be taken once the infrared deficit's cause is read.
+- The clear sky's infrared deficit was read the same day against the in-house correlated-k model, on existing
+  output with no model run and under rules committed beforehand (`lab` ee4dd52;
+  `lab/validation/earth_clear_sky_infrared.json`; `lab/design/gap_series.md`, section 20; 46 minutes of machine
+  time). Terluna's comparisons of this kind stand on the Moon, and neither project held one on Earth.
+  - **The split.** On 737,280 columns of the fixed-sea Kuo run, the longwave scheme holds 2.2 to 3.3 W/m² of the
+    13.4 W/m² at the top and the model's state 10.0 to 11.2 W/m²; a Betts–Miller run repeats the split. Inside
+    the state's share the vapour column's excess holds 1.5 W/m² and the single top layer 2.2 W/m², and 10.6 to
+    11.8 W/m² stay undivided between the model's temperature, the distribution of its vapour and both sides'
+    errors, since no observed profile has stood beside the model's.
+  - **By height.** The scheme errs on Earth as B18 found on the Moon and at the same size: 27 W/m² of cooling too
+    much below σ 0.5 and 24 W/m² too little above. The upper air's temperature and vapour form under that
+    misplaced cooling, as each convection setting was fitted under it (interpretation).
+  - **A caution on B18's lunar numbers.** The lunar comparison laid out its reference column by a routine that
+    reads 3.2 to 12.5 W/m² low on a known Earth column. What that moves in the lunar numbers by layer and in the
+    tables fitted from them is unread, and the lab's copy of the fit depends on a Terluna package the lab lacks.
+  - **The defect log** gained B49 (the ice's thickness built with Earth's hemispheres and months), B50 (the
+    clear sky's infrared deficit) and C29 (the cloud's shortwave effect from clear-sky records of one instant a
+    day), with B18's evidence on Earth and the caution (the author's decision of 3 December 2026).
+  - **Open with the author:** a correction by height fitted on Earth's columns with one fixed-sea Kuo run under
+    it, about 70 minutes of machine time and 7.4 GB, which tests whether the repaired cooling moves the state's
+    share and so which repair comes first; the lunar comparison behind B18 read again under the better lay-out,
+    under a minute of computing once lunar columns with their heating are at hand; and a reanalysis's zonal
+    means of temperature and humidity passed through the same reference, which needs a download and a rights
+    review.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
