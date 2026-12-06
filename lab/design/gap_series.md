@@ -2383,6 +2383,145 @@ clear sky's response between 305 and 300 K, where the reference changes by 0.20.
 beyond the bound, which quantity of the design then moves, the design temperature, the air, the shield or the
 configuration, is the author's decision.
 
+## 25. Rows held fixed beside rows scaled with temperature in the lunar longwave table, 6 December 2026
+
+Sections 23 and 24 left the correction's form as a decision before a design run, with nothing computed by layer. The
+form is read here by arithmetic on the three lunar states that hold a reference pass, with no model run and no new
+pass, against a criterion fixed in the work's brief before any number was formed (the readings in
+`lab/validation/longwave_correction_form.json`): a form passes where a table fitted on one state leaves at most 2.5
+W/m² in the mean at the top, over land and over sea, on each of the other two. The states are `base`'s year 30 (305.2
+K), on which the table in force was fitted, the confirming run's year 6 (300.2 K) and the refit run's year 30 (289.5
+K), each on the 122,880 columns of its sixty own-step snapshots. A form scales each row with its layer's temperature
+as (T/T_ref)ⁿ, n = 0 holding the rows fixed and n = 4 being the form patch 09 applies. Columns, weights and
+conventions are those of the two records, with the ground's error joined to the lowest layer's. Lab code and model
+code are unchanged.
+
+**Integrity** [calc]. At n = 4 the routine returns the fit tool's rows, applied terms and residuals on every column of
+the three states with a difference of zero, and the three tables it fits carry the hashes of the stored ones
+(b91b1c39…0fa5, 09562a5e…1c68, ffd1eb06…5b40). The table in force leaves 5.9616 and 6.2803 W/m² at the top of the
+300.2 K state over land and over sea and 10.2564 and 10.7229 W/m² on the 289.5 K state, where the records state 5.962,
+6.280, 10.256 and 10.723; by layer and by band the largest difference from the records is 0.0005 W/m², half a unit of
+their last decimal.
+
+**Six pairs under five forms** [calc]. Each cell of the five forms holds the mean residual at the top over land and
+over sea, W/m², positive where the scheme with its table sends too little to space.
+
+| Fitted on; applied to | n = 0 | n = 1 | n = 2 | n = 3 | n = 4 | Largest in a layer, n = 0: land; sea (σ) | The same, n = 4 | Largest at the top of a band, n = 0; n = 4 |
+|---|---|---|---|---|---|---|---|---|
+| 305.2 K; 300.2 K | 1.51; 1.75 | 2.7; 3.0 | 3.9; 4.2 | 5.0; 5.3 | 6.0; 6.3 | 5.8 (0.768); 7.1 (0.768) | −5.7 (0.889); 6.3 (0.768) | 2.6; 7.1 |
+| 305.2 K; 289.5 K | 1.53; 1.91 | 4.4; 4.8 | 6.7; 7.2 | 8.7; 9.1 | 10.3; 10.7 | −8.4 (0.119); −8.7 (0.119) | 6.8 (0.317); 7.1 (0.317) | 1.8; 10.6 |
+| 300.2 K; 305.2 K | −1.51; −1.75 | −2.7; −2.9 | −3.9; −4.2 | −5.2; −5.5 | −6.6; −7.0 | −5.8 (0.768); −7.1 (0.768) | 6.2 (0.889); −6.7 (0.768) | −2.0; −7.2 |
+| 300.2 K; 289.5 K | 0.02; 0.16 | 1.7; 1.8 | 3.2; 3.4 | 4.5; 4.7 | 5.7; 5.9 | −6.9 (0.994); −6.3 (0.994) | −6.4 (0.994); −6.3 (0.994) | −0.2; 5.9 |
+| 289.5 K; 305.2 K | −1.53; −1.91 | −4.1; −4.5 | −7.0; −7.6 | −10.5; −11.2 | −14.6; −15.4 | 8.4 (0.119); 8.7 (0.119) | −10.8 (0.317); −11.3 (0.317) | −2.1; −15.5 |
+| 289.5 K; 300.2 K | −0.02; −0.16 | −1.5; −1.7 | −3.2; −3.4 | −5.0; −5.3 | −7.1; −7.4 | 6.9 (0.994); 6.3 (0.994) | 7.4 (0.994); 7.2 (0.994) | 1.0; −7.8 |
+| Pairs within 2.5 W/m² over land and over sea | passes, 6 of 6 | fails, 2 of 6 | fails, 0 of 6 | fails, 0 of 6 | fails, 0 of 6 | | | |
+
+Rows held fixed pass on all six pairs, with at most 1.91 W/m² at the top. At n = 1 the two pairs of the cooler states
+pass and the four with the 305.2 K state fail; from n = 2 every pair fails, and the form in the model leaves 5.7 to
+15.4 W/m². At n = 0 a pair's residual is the difference between the scheme's own shortfall on its two states, 1.68,
+3.28 and 3.35 W/m² from the warmest, so a pair and its reverse differ in sign alone and nearly the whole residual of
+fixed rows forms between 305.2 and 300.2 K. By band of 30° fixed rows leave at most 2.56 W/m² at the top (60° to 90°
+N, the 305.2 K table on the 300.2 K state), the one reading of 36 beyond 2.5 W/m².
+
+**The exponent** [calc]. Each of the twelve residuals at the top grows in size with n from zero, by 1.1 to 3.4 W/m²
+per unit of exponent, and none crosses zero between 0 and 4. The largest is therefore smallest at the range's edge,
+1.91 W/m² at n = 0, and stays within the bound up to n = 0.19, reaching 2.68 W/m² at 0.25, 4.78 at 1 and 15.4 at 4:
+one exponent serves all pairs, and it is zero. Below the range asked the largest would fall to 1.08 W/m² near n =
+−0.6, with rows that grow as the air cools, because the scheme's shortfall grows from the warmest state to the cooler
+two; the figure describes the range's edge.
+
+**What each form adds per kelvin** [calc]. The change of the clear sky's outgoing infrared between two states over the
+change of their mean surface temperature, positive where the outgoing infrared falls as the state cools:
+
+| W/m² per kelvin of surface temperature | 305.2 to 300.2 K | 300.2 to 289.5 K | 305.2 to 289.5 K |
+|---|---|---|---|
+| The reference's outgoing infrared | 0.20 | 0.85 | 0.64 |
+| The scheme's own, without a table | 0.53 | 0.85 | 0.75 |
+| What a table that held on both states would add | −0.33 | −0.01 | −0.11 |
+| The 305.2 K table's sum, rows held fixed (n = 0) | 0 | 0 | 0 |
+| n = 1 | 0.25 | 0.15 | 0.18 |
+| n = 2 | 0.49 | 0.26 | 0.33 |
+| n = 3 | 0.71 | 0.34 | 0.46 |
+| n = 4, the table in force | 0.91 | 0.40 | 0.56 |
+| The scheme with the table in force | 1.44 | 1.25 | 1.31 |
+
+Tables fitted on the two cooler states add 0.14 to 1.24 W/m² per kelvin at n = 1 to 4. With rows held fixed the
+model's clear sky keeps the scheme's own response, which stands 0.33 W/m² per kelvin above the reference's between the
+two warm states and within 0.01 of it below 300 K. A table that held from 305 to 300 K would thus need a sum that
+grows as the state cools, and every positive exponent shrinks it: under the table in force the scheme with its table
+changes by 1.44 W/m² per kelvin where the reference changes by 0.20.
+
+**By layer** [calc; int]. By layer neither form holds within 2.5 W/m² on another state: fixed rows leave 5.8 to 8.7
+W/m² in the worst layer of a pair and rows scaled with T⁴ 5.7 to 11.3 W/m², with root mean squares over the fifteen
+layers of 3.4 to 4.5 and 3.0 to 4.5 W/m². Fixed rows do worse in the three layers above σ 0.26 in every pair, because
+the scheme's error there falls as the air cools, from 19.0 to 17.0 and 11.5 W/m² at σ 0.211 and from 12.7 to 8.2 and
+4.2 W/m² at σ 0.119 across the three states, a fall that T⁴ follows in part. On the 300.2 K state the 305.2 K rows
+held fixed leave −4.4 and −4.6 W/m² at σ 0.119 over land and over sea where scaled rows leave −2.1 and −2.2; on the
+289.5 K state they leave −8.4 and −8.7 W/m² there against −3.3 and −3.4, and −7.6 W/m² at σ 0.211 against +0.3 and
++0.4, worse by 7.3 and 7.2 W/m², the largest of any layer and pair. In the pairs with the 305.2 K state they also do
+worse at σ 0.686 to 0.818, by 0.2 to 2.9 W/m². Scaled rows do worse at σ 0.317, where the scheme's error grows as the
+state cools (7.2, 10.4 and 11.4 W/m²): 6.8 and 7.1 W/m² on the 289.5 K state against 4.0 and 4.5 under fixed rows, and
+−10.8 and −11.3 W/m² in the reverse pair against −4.0 and −4.5. Below σ 0.5 the errors change between the states
+without a common trend (−12.8, −6.5 and −6.7 W/m² at σ 0.768; +1.3, −4.4 and +0.3 W/m² at σ 0.889), which no single
+exponent on the layer's temperature follows. Fixed rows therefore pass at the top through layers that offset one
+another: on the 289.5 K state the 305.2 K rows take 18.7 W/m² too much from the three upper layers over land and 20.2
+W/m² too little from the twelve below.
+
+**The table of the held state and the sunlight scale** [calc]. Under every form the table fitted on the 300.2 K state
+adds 3.28 W/m² to the outgoing infrared there (3.16 over land, 3.47 over sea), since each fit removes the mean error
+over land and over sea; its rows as written sum to 3.16 and 3.47 W/m² at n = 0 and to 3.25 and 3.33 W/m² at n = 4. It
+sends 6.08 W/m² more to space than the table in force, so section 24's estimate, a scale of 1.026 from the held 0.9925
+at 181 W/m² per unit of scale, is the same under every form. The forms differ on the other states, where that table
+adds 3.28 W/m² at n = 0 and, at n = 4, 8.4 W/m² on the 305.2 K state and −2.4 W/m² on the 289.5 K state. The rows of
+the table in force held fixed would add 1.68 W/m² on the held state, 4.48 W/m² more than the table in force adds, a
+scale of 1.017 by the same estimate. Both scales lie beyond the shield's full light, with the state and the cloud
+held, and no run has tested either.
+
+**A selectable exponent, sized** [read; prop]. No code changes here. In the model the exponent would enter as a patch
+27 at the series' end, as patches 11 and 26 add an entry to `radmod_nl`, so that patch 09 stays as it is and each
+build of the first 26 patches keeps its sources: a declaration (`integer :: nlwcexp = 4`), a namelist statement, a
+broadcast, a check in `radini` that stops a run outside 0 to 4, and the two statements of `lw_correction` restated
+with `**nlwcexp`, about ten lines added and two restated, `twilight_lw` keeping its fourth power. The entry, `NLWCEXP`
+as a proposed name, is an integer of `radmod_namelist`, 4 by default and read with `NLWCORR = 1`. An integer keeps the
+default a power by squaring, and whether the build returns the present bits is what the patch's first test tells. Its
+verification follows patch 26's: the series' digest in `expected-series.sha256`, the build of 27 at the default
+against the build of 26 byte for byte on runs with the correction on, and the model at `NLWCEXP = 0` against the
+off-line copy within 0.01 W/m² on a year's own-step snapshots. Of the tests that pin the table's application, those of
+the copy and the fit (`python/climate/tests/test_plasim_longwave.py`, `test_longwave_fit.py`) gain the exponent, 4
+where unstated; `lab/tests/test_longwave_calibration.py` takes it as a field of the product's calibration,
+`lwcorr.dat` keeping its three rows; the writer's tests against Terluna's namelists hold where the writer leaves the
+entry out at 4; and the column's test beside the GCM stays as it is. The fit tool takes the exponent in `escape`,
+`Settings`, `clear_sky`, `fit`, `applied`, `residual` and `product`, about 30 lines, and the writer in `Longwave` and
+`namelists`, about 15, refusing it on a series before patch 27. On the compute machine the patch's verification takes
+two builds (15 to 29 s each), year 1 of the refit run and year 1 of the Earth control under its table again (172 s and
+104 s on 4 processes), and one lunar year with snapshots at `NLWCEXP = 0` with its copy test (181 s, 15 GB): about 9
+minutes besides the check suite.
+
+**Limits.** The three states belong to one configuration at T21 on fifteen levels, one year's sixty snapshots each
+under a clear sky, and each formed in a run under a table of the T⁴ form; the states the model reaches under rows held
+fixed are unread, and such rows keep the upper air's extra cooling at its fitted size while that air cools. The
+criterion reads the mean at the top over land and over sea, beside which both forms leave 5.7 W/m² or more in a layer.
+The reference is a calculation: beside its line-by-line model on six columns of the 305.2 K state it reads the
+outgoing infrared 0.8 to 1.5 W/m² high, the size of what fixed rows leave at the top, and on the two cooler states it
+is unread against that model. The scales hold the state and the cloud fixed. The sizing was read from the source with
+nothing compiled, so its line counts and the default's bits are estimates.
+
+**What follows for the Open Moon's design run** [int; prop]. At the top rows held fixed pass the criterion on three
+states that span 15.7 K, where the form in the model fails on every pair, and they remove from the model's clear-sky
+response the 0.4 to 1.2 W/m² per kelvin that rows scaled with T⁴ add. By layer neither form holds, and what fixed rows
+do to the upper air and its cloud in a run is unread. The estimate that a table which holds on the design state places
+300.3 K beyond the shield's light stands under every form. Proposed, at the author's word, in three steps. First, the
+same arithmetic on the Earth control's two states that hold a reference pass (under five minutes on the compute
+machine, no run), which settles whether the verdict at the top holds on the control that a change of patch 09 runs
+with. Second, the selectable exponent as sized (about 9 minutes of machine time for its verification), which lets one
+build run either form and leaves every earlier run's files as they are. Third, section 24's second round as a pair
+from the same start at a scale of 1.00 under the year-end rule, one run under the held state's table as the model
+applies it and one under the same state's rows held fixed: ten model years at most each, about 32 minutes side by side
+on 8 processes and 3 GB each, then each last year's table test, 11 minutes and 16 GB each, with the Earth control's
+fifteen years under its table's rows held fixed beside them (26 minutes on 4 processes and a pass of 6 minutes). The
+lab decision the pair settles is the form of the correction for the design run, by what each form does to the upper
+air, the cloud and the temperature reached at the shield's full light.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

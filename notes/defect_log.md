@@ -84,7 +84,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B15 | PlaSim | No CO₂ or O₂ in the shortwave bands | 10-14, 6a16d63 | `NGASBANDS` (`--gas-bands`, on), 55e5020 | With B14, 292.0 K (−2.9 K), 7.6% less rain | Fixed | R |
 | B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody that `solarini` lays on PlaSim's own wavelengths and integrates over the star file's: 0.274 for the unfiltered Sun, where PlaSim's Earth value is 1.0, and 0.214 for the Open Moon's filtered Sun; water continuum fitted on Earth | 09-25, 0a33f3c; the cause in the code 12-02, on the lab's Earth control | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration; an Earth-like control states `RAYSCALE` as the reciprocal of the coded coefficient, 3.6522 for the lab's Sun | Uncalibrated run passed 310 K; the Earth control at `RAYSCALE` 1 held 5.0 K more over years 6–10 than at 3.6522 | Calibrated on the Open Moon; restored by the stated scale on the Earth control; a patch to `solarini` is proposed | R, L |
 | B17 | PlaSim | Lacis–Hansen water absorptivity fitted to Earth's water paths | 09-29, be50d8b | `SWH2OSCALE` (1.292): calibration | Air absorbed 8 points too little; fix cut rain 18% | Calibrated | R |
-| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22); the lab's tool fitted two tables (12-05); under the one without the ground's term `base` settles 15.6 K colder, and the table leaves 10 W/m² at the top of that state (12-06, `lab` section 23); under it 300.3 K holds at a sunlight scale of 0.9925, where the table leaves 6 W/m² at the top, and a table fitted there asks for a scale near 1.03, beyond the shield's light (12-06, `lab` section 24) | R, L |
+| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22); the lab's tool fitted two tables (12-05); under the one without the ground's term `base` settles 15.6 K colder, and the table leaves 10 W/m² at the top of that state (12-06, `lab` section 23); under it 300.3 K holds at a sunlight scale of 0.9925, where the table leaves 6 W/m² at the top, and a table fitted there asks for a scale near 1.03, beyond the shield's light (12-06, `lab` section 24); by arithmetic on the three states rows held fixed leave at most 1.9 W/m² at the top, where rows scaled with T⁴ leave 5.7 to 15.4 W/m², and neither form holds by layer (12-06, `lab` section 25) | R, L |
 | B19 | PlaSim | Liquid-water optics for all cloud | 10-17, 9e30a1f | `NICEOPT` (`--ice-optics`, off); for the cold cloud's water and crystals at the world's gravity, `ZICEWF` and `ZICERF` (1 on every level): the lab's series, patch 26, after Terluna's factors of 20 October 2026 (f9994921); `switches.cold_cloud`, off by default | High cloud's net warming 12.4 → 5.7 W/m² | Opt-in | R |
 | B20 | PlaSim | Saturation over liquid at all temperatures; Earth's spacing of the top levels | 10-17, 9e30a1f | None | High cloud starts at 136–149% of ice saturation | Open | R |
 | B21 | PlaSim, CM1 | Constant gravity and a thin shell in the dynamics | S | None | Not quantified; g is 5.4% lower at 48.6 km; the air over a square metre of ground exceeds p_s/g by about 12% | Open | S, V, P |
@@ -1126,6 +1126,26 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   run has tested. One realization at T21 on fifteen levels in the twin runs' baseline configuration, two held
   years after four corrections, against a reference calculation; a second round under the fitted table and the
   correction's form stay open with the author.
+- **The correction's form on three states** (L; `lab/design/gap_series.md`, section 25;
+  `lab/validation/longwave_correction_form.json`). By arithmetic on the three lunar states that hold a reference
+  pass (305.2, 300.2 and 289.5 K), with no run, a table was fitted on each state and applied to the other two with
+  its rows scaled as (T/T_ref)ⁿ, n = 0 holding them fixed and n = 4 being patch 09's form (2026-12-06). The
+  routine returns the fit tool's three tables by hash and the records' residuals of the table in force within
+  0.0005 W/m². Against a criterion fixed beforehand, 2.5 W/m² in the mean at the top over land and over sea on
+  each of the six pairs, rows held fixed pass with 0.02 to 1.91 W/m², n = 1 fails with 1.5 to 4.8 W/m² and the
+  form in the model fails with 5.7 to 15.4 W/m²; each residual grows with the exponent from zero, and the bound
+  holds up to n = 0.19. By layer neither form holds: fixed rows leave 5.8 to 8.7 W/m² in the worst layer of a pair
+  and scaled rows 5.7 to 11.3 W/m². Fixed rows do worse in the three layers above σ 0.26 in every pair, by up to
+  7.3 W/m² at σ 0.211, since the scheme's error there falls as the air cools (19.0, 17.0 and 11.5 W/m² at σ 0.211
+  and 12.7, 8.2 and 4.2 W/m² at σ 0.119 on the three states), and they pass at the top through layers that offset
+  one another. With fixed rows the table adds nothing to the clear sky's response, where the table in force adds
+  0.91 W/m² per kelvin between 305.2 and 300.2 K; the scheme's own response then stays 0.33 W/m² per kelvin above
+  the reference's there. A table fitted on the 300.2 K state adds 3.28 W/m² there under every form, so the
+  estimate of a scale near 1.03 holds whatever the form, and the 305.2 K rows held fixed give 1.017. A selectable
+  exponent, 4 by default, is sized as a patch 27 of about ten lines with the namelist entry `NLWCEXP`, about 45
+  lines in the fit tool and the writer besides their tests, and about 9 minutes of machine time for its
+  verification. A calculation on states that formed under the T⁴ form, against a reference calculation; no run has
+  read rows held fixed, and the form stays open with the author.
 
 ### B19. PlaSim: liquid-water optics for all cloud (R; opt-in)
 
