@@ -1178,6 +1178,25 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   correction's ground term in code 107 as a fourth power under any exponent, and now inverts it under the run's
   own. The patch changes how a table is applied: the year under rows held fixed was read for the copy's test
   alone, and the form for the design run stays open with the author.
+- **A correction that follows the state** (L; `lab/design/gap_series.md`, section 28;
+  `lab/validation/longwave_correction_by_state.json`). On the five states that hold a pass under the power
+  lay-out, three lunar and two of Earth's control, the scheme's error by layer was set against each column's own
+  layer temperature and vapour path, and five forms were fitted on two lunar states and tested on the third, under
+  rules committed before a number was formed (2026-12-06; `5c954b0`). No form serves the criterion of 2.5 W/m² at
+  the top and in every layer. Rows held fixed hold the top within 1.8 W/m² and leave 5.3 to 7.1 W/m² in their
+  worst layer; rows scaled with T⁴ leave 8.1 to 10.7 W/m² at the top of the two outer states; and rows that follow
+  the layer's temperature, a vapour path or both leave more at the top than rows held fixed, 1.4 to 14.0 W/m² for
+  the temperature and up to 1,531 W/m² where a power of the vapour path is carried to the dry state. By layer a
+  row with an exponent of its own holds the two top layers within 0.7 W/m² (exponent 8.15 to 8.52 at σ 0.119), the
+  layer's own vapour path holds σ 0.211 and the path above holds σ 0.317, and from σ 0.437 down no form holds a
+  layer that rows held fixed fail to hold. Followed in the three upper layers alone, the state leaves the top 13
+  to 18 W/m² off at the outer states, since rows held fixed hold the top through layers that offset one another.
+  Inside a lunar state the layer's own vapour path explains 0.65 to 0.71 of the error's variance at σ 0.119 and
+  0.211 and the temperature next to none, yet between states the temperature's relation is the one that carries
+  there. On Earth rows held fixed alone serve the pair, and no form fitted on one world holds on the other. A
+  calculation on sixty snapshots or records a state under a clear sky, each state formed under a T⁴ table or under
+  none; the reading supports a design run under a table fitted on its own state with rows held fixed and leaves a
+  correction that follows the state to later work, from other information than a layer's own.
 
 ### B19. PlaSim: liquid-water optics for all cloud (R; opt-in)
 
