@@ -373,18 +373,31 @@ def write(made: dict, folder, name: str) -> dict:
     return out
 
 
+def file_sha256(path) -> str:
+    """A file's sha256, read in blocks."""
+    digest = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 24), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def run_inputs(folder, files=()) -> dict:
     """The sha256 of a run folder's namelists and tables, and of the named files beside them."""
     folder = Path(folder)
     names = sorted(p.name for p in folder.iterdir() if p.name.endswith('_namelist') or p.name in ('lwcorr.dat', 'twilight.dat'))
-    out = {}
-    for name in [*names, *files]:
-        digest = hashlib.sha256()
-        with open(folder / name, 'rb') as f:
-            for block in iter(lambda: f.read(1 << 24), b''):
-                digest.update(block)
-        out[name] = digest.hexdigest()
-    return out
+    return {name: file_sha256(folder / name) for name in [*names, *files]}
+
+
+def source_record(run, files, restarts, starts, columns: str, every: int) -> dict:
+    """What a product states of the run it was fitted on: the folder's name, the output files and the restarts
+    by name, the step each segment started at, how the columns were chosen, and the sha256 of the folder's
+    namelists and tables, of each output file and of each restart."""
+    run = Path(run)
+    hashes = run_inputs(run, files)
+    hashes.update({Path(r).name: file_sha256(r) for r in restarts})
+    return dict(run=run.name, files=list(files), restarts=[Path(r).name for r in restarts], start_steps=list(starts),
+                columns_chosen=columns, every=every, inputs_sha256=hashes)
 
 
 def main(argv=None) -> int:
@@ -421,8 +434,7 @@ def main(argv=None) -> int:
     states = subset(states, select(states, args.columns, args.every))
     world = lr.World(gravity=settings.gravity, air=lr.td.earthlike_air(args.dry_pressure, settings.co2_ppmv, args.oxygen))
     passed = reference_pass(states, half, world, settings, processes=args.processes)
-    source = dict(run=str(run.name), files=files, start_steps=starts, columns_chosen=args.columns, every=args.every,
-                  inputs_sha256=run_inputs(run))
+    source = source_record(run, files, args.restart, starts, args.columns, args.every)
     for ground in (GROUND if args.ground == 'both' else (args.ground,)):
         made = product(states, half, settings, world, passed, ground=ground, source=source)
         print(ground, write(made, args.out, f'lwcorr_{ground}'))

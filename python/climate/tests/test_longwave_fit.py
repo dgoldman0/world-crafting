@@ -223,6 +223,21 @@ def test_a_run_folders_inputs_are_hashed(tmp_path):
     assert found['radmod_namelist'] == 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb'
 
 
+def test_a_products_source_states_each_output_file_and_restart_with_its_hash(tmp_path):
+    run, elsewhere = tmp_path / 'run', tmp_path / 'elsewhere'
+    run.mkdir()
+    elsewhere.mkdir()
+    for path, text in ((run / 'radmod_namelist', 'a'), (run / 'plasim_snapshot', 'd'), (elsewhere / 'plasim_restart', 'b')):
+        path.write_text(text)
+    source = lf.source_record(run, ['plasim_snapshot'], [str(elsewhere / 'plasim_restart')], [4290576], 'all', 1)
+    assert source['run'] == 'run' and source['files'] == ['plasim_snapshot'] and source['restarts'] == ['plasim_restart']
+    assert source['start_steps'] == [4290576] and source['columns_chosen'] == 'all' and source['every'] == 1
+    assert source['inputs_sha256'] == {
+        'radmod_namelist': 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb',
+        'plasim_snapshot': '18ac3e7343f016890c510e93f935261169d9e3f565436429830faf0934f4f8e4',
+        'plasim_restart': '3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d'}
+
+
 def test_the_command_line_takes_a_restart_for_each_file(tmp_path, capsys):
     with pytest.raises(SystemExit):
         lf.main([str(tmp_path), '--records', 'MOST.00006', 'MOST.00007', '--restart', 'MOST_REST.00005',
