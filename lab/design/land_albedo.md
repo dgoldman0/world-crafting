@@ -199,6 +199,20 @@ reset fields already hold their namelist values, is read from the code and await
 smallest map's classes come from a run made at 0.2, and the map then shifts the ground's net radiation on which
 the demand rests, so the cover is a chain like the lakes', stated with its first link.
 
+**The loop between the climate and the cover** [prop]. A cover that follows the climate makes a loop: the run's rain
+and drying power set each cell's class, the class sets the two band albedos, and the albedos move the run. The lab
+closes it as it closes the lakes' and the calibrations' loops, by passes to a fixed point: a run under a starting map,
+the classes read from that run, the map rewritten, and the same run continued under it, until the land's mean albedo
+and the cells' classes hold from one pass to the next (proposed marks: under 0.002 in the mean and under 1% of the
+land cells). Each pass is about ten model years, 29 minutes on 4 processes, and with 0.16 to 0.24 K for each 0.01 of
+land albedo two to four passes are expected [exp]. The rule from class to cover is an input of the design, since on a
+built world much of the cover is chosen, and it is recorded with the map. Bright dry ground can hold its own dryness,
+so the loop may have more than one settled state: one search from a dark map and one from a bright map show whether it
+has, and where they end apart the lab reports both, as the target stage reports a lock that depends on its start. The
+bracket's dark and bright runs are those two starts. Evaporation and roughness, which the cover also changes, stay at
+the model's defaults in this first form, and the loop finds a settled state, with the decades of a world's greening
+outside it.
+
 ## 6. The case against the recommendation
 
 **Against a bracket first.** A uniform change misses the pattern, dark ground where the light is strongest, and the
@@ -251,25 +265,26 @@ puts 63% of the land in the four dry classes where Terluna's map puts 56%. The r
 measured on runs cooling under a longwave table. The Earth control's finding rests on the source and on one run's
 diagnostic output.
 
-## 8. Decisions open for the author
+## 8. Decisions
 
-1. **Whether to bracket the land's albedo now.** Options: the three runs of section 5 (an hour of work, about 35
-   minutes of machine time side by side or 86 in turn, 8 GB); the two uniform runs alone; or none, the estimate
-   standing. Recommended: the three runs, since the third reads the near infrared's weight, on which the sign
-   depends. They settle whether the land's cover can move the design by as much as the shortfall, and with what
-   sign for a given cover.
-2. **Which map, and when.** Options: the smallest map before the design run (2 to 3 days, then 29 minutes); the
-   smallest map after it; the fuller map once Terluna's biome design exists (2 to 3 weeks); or the placeholder
-   kept and stated. Recommended: the smallest map before the design run if the bracket spans more than 0.5 K, the
-   size of the difference between the two longwave forms, as the estimate expects; the fuller map after the biome
-   design.
-3. **Whose cover the map holds.** Options: Terluna's cover rule and soil colours at a named commit as stated
-   inputs, with BATS's band values; a table of the lab's own; or two maps, a dark and a bright cover, as a range.
-   Recommended: Terluna's rule as the stated input, with the dry soils' brightness given as a range of two maps,
-   since that brightness is a design choice still to be made. Cost: 29 minutes of machine time for each map.
-4. **The Earth control's land.** Under its star file the control reflects 0.203 over all snow-free land and leaves
-   Earth's map unused. Options: record it in the registry and the defect log and leave the gate as it stands (an
-   hour); or supply the control with Earth's albedo in two bands from MODIS's white-sky values (1 to 2 days with a
-   reader; a control of fifteen years takes 26 minutes), which changes the state on which the control's
-   calibrations were fitted. Recommended: record it now and weigh the second with the smallest map, whose writer
-   it shares; the choice touches the lab's one gate against measurement and is the author's.
+Taken on 6 December 2026 (the author's decisions):
+
+1. **The bracket runs first.** The three runs of section 5 are made once the design configuration's run at the
+   shield's full light is read, and in that configuration, so that they bracket the state the design run starts from:
+   about 35 minutes of machine time side by side and 8 GB. They settle whether the land's cover can move the design by
+   as much as the shortfall, and with what sign for a given cover.
+2. **The smallest map follows.** One pair of band albedos for each moisture class, before the design run where the
+   bracket spans more than 0.5 K, as the estimate expects: 2 to 3 days of work, then 29 minutes of machine time. The
+   loop between the climate and the cover is closed by passes to a fixed point (section 5).
+3. **The Earth control's land is recorded** in the defect log (B51) and the gate stays as it stands.
+
+Two decisions stay open:
+
+1. **Whose cover the map holds.** Options: Terluna's cover rule and soil colours at a named commit as stated inputs,
+   with BATS's band values; a table of the lab's own; or two maps, a dark and a bright cover, as a range. Recommended:
+   Terluna's rule as the stated input, with the dry soils' brightness given as a range of two maps, since that
+   brightness is a design choice still to be made. Cost: 29 minutes of machine time for each map.
+2. **Whether the Earth control takes Earth's albedo in two bands** from MODIS's white-sky values (1 to 2 days with a
+   reader; a control of fifteen years takes 26 minutes), which changes the state on which the control's calibrations
+   were fitted. Recommended: weigh it with the smallest map, whose writer it shares; the choice touches the lab's one
+   gate against measurement and is the author's.
