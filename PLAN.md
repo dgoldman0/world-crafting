@@ -794,13 +794,47 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     therefore reaches the design temperature with about 2% of dimming at most, or falls short of it with the array
     removing nothing, where Terluna's design climate holds 300.3 K at scales of 0.930 to 0.936 under a table
     fitted with Terluna's lay-out, as the table that `base` read was.
-  - **Open with the author:** two runs side by side under the table in force at scales of 0.97 and 1.00 (1 to 1.9
-    hours of machine time, 11 to 16 GB), which tell whether the configuration reaches 300.3 K within the bound and
-    at what scale, then the table's test on the run nearer 300.3 K (11 minutes, 16 GB) and, past the bound of 2.5
-    W/m², one more fit and run (1 to 1.5 hours); the correction's form, since rows scaled with T⁴ add a feedback
-    of their own, where another form is a change of patch 09 with its Earth control, days of work; and a second
-    round at the present sunlight (1.6 hours), which would cool the run toward freezing surfaces and is left out
-    of the proposal.
+  - **What followed.** The search for the scale was made the same day on a leaner course (next entry), where the
+    correction's form stays open; a second round at the present sunlight (1.6 hours), which would cool the run
+    toward freezing surfaces, stays left out.
+- The sunlight scale that holds 300.3 K under that table was found on 6 December 2026 (`lab` 3eca1d3;
+  `lab/design/gap_series.md`, section 24; `lab/validation/lunar_sunlight_sweep.json`), under rules committed
+  before its output was opened.
+  - **A leaner course.** Two runs at scales of 0.97 and 1.00 were started as thirty-year runs, paused after two
+    model years and ended there: the three runs share a start near 300 K, so their first years state the energy
+    balance at the design temperature, and one run corrected at each year's end then confirmed the scale. The
+    search took 34 minutes of machine time with the table's test and 19 GB, 15 GB of it one year of hourly
+    snapshots, where the two whole runs would have taken about 95 minutes.
+  - **The scale.** The first two years place zero net flux at 300.31 K at 0.9910 (0.9891 to 0.9923), the net flux
+    rising by 181 W/m² per unit of scale where absorbed sunlight proportional to the scale gives 215. The
+    confirming run holds 300.25 and 300.24 K in its years 5 and 6 at 0.9925, 0.75% below the shield's full light,
+    with no snow or sea ice. The scale that each year implies rose from 0.990 to 0.995, so the scale is read as
+    0.9925 to 0.995, on two held years where a settled run takes five.
+  - **The table fails on the held state.** It leaves 6.0 to 6.3 W/m² at the top against a bound of 2.5: between
+    305.2 and 300.2 K its rows scaled with T⁴ change their sum by 0.91 W/m² per kelvin where the reference's
+    outgoing infrared changes by 0.20, so near the design state a table of this form holds over about 2 K. A table
+    fitted on the held state would send 6.1 W/m² more to space, which asks for a scale near 1.03, beyond the bound
+    of 1.00. That figure is an estimate with the cloud held, untested by a run, against a reference unread beside
+    its line-by-line model on that state; by it the baseline configuration under a table that holds at the design
+    state stands below 300.3 K with the array removing nothing.
+  - **The rows' scaling.** At the top the scheme's own shortfall against the reference reads 1.7, 3.3 and 3.4 W/m²
+    on the three states at 305.2, 300.2 and 289.5 K. Rows held fixed from the first state would therefore leave
+    1.6 and 1.7 W/m² at the top of the other two, where the scaled rows leave 6.1 and 10.4, a calculation from the
+    three records' sums at the top; by layer it is uncomputed.
+  - **A proposed lock-finder.** `lab/design/target_stage.md` (`lab` 904150e) proposes that the lab's target stage
+    find a lock within one steered run, in place of secant steps over three or four whole runs: the knob corrected
+    after each model year from that year's temperature and net flux, the store's yearly rows and restart states as
+    first guess and start, bounds declared with each knob and a verdict of out of reach, a calibration fitted with
+    the world held at the target, and the cost stated before the start with one row kept from each search year. It
+    estimates a lock at 43 to 49 minutes where the accepted design takes 3.8 to 5 hours, and it finds the thin sea
+    of little use on the Open Moon, whose air and vapour hold as much heat as its 50 m sea. The accepted design
+    stands until the proposal is accepted.
+  - **Open with the author:** the correction's form, first by a calculation of what rows held fixed leave by layer
+    on the three states (no machine time), then as a change of patch 09 with its tests and its Earth control; a
+    second round under the table fitted on the held state at a scale of 1.00 (29 minutes and 3 GB, then 11 minutes
+    and 16 GB), whose answer under rows scaled with T⁴ would again mix the table's form with the climate; which
+    quantity of the design moves should 300.3 K lie beyond the bound; and the proposal's five decisions (the
+    design, required bounds, the thin sea's test, the order of fit and lock, and the validation runs' order).
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
