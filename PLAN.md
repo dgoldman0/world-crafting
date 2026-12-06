@@ -112,6 +112,11 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   gate and 17 to 29 hours of machine time for each of two runs, each at the author's word). Mars stays the
   illustration its seed was written for, the reference radiation keeps its floor at 100 K, and the registry gains
   an entry on the air's majority gas and condensable.
+- The Open Moon's longwave correction table takes its rows held fixed for now (`NLWCEXP = 0`, patch 27; the
+  author's decision of 6 December 2026): fitted on the state of the run that reads it, such a table held within
+  0.3 W/m² at the top of that state and across 15.7 K in the reading of three states. The Earth control keeps its
+  table scaled with T⁴, since fixed rows leave 7.5 W/m² in its lowest layer near the south pole where the scaled
+  rows leave 4.3.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -931,11 +936,12 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     scale of 1.00 under rows held fixed, started on 6 December 2026 at the author's word: ten model years at most,
     about 30 minutes, then its table's test. The form was taken as rows held fixed for this run, ahead of the
     author's ruling on it.
-  - **Open with the author:** the form of the Open Moon's table, with rows held fixed recommended and the Earth
-    control keeping its T⁴ table for the pole's sake; which quantity of the design moves if the design
-    configuration also falls short, the land's albedo among the candidates, since every run of the lab and of
-    Terluna carries a uniform 0.2 as a stated placeholder; and a note for Terluna on what the corrected reference
-    does to its dimming.
+  - **What followed and what stays open.** The form was ruled the same day: rows held fixed for the Open Moon for
+    now, the Earth control keeping its T⁴ table (the decisions list above). A scoping study of a land albedo map
+    drawn from Terluna's true-colour ground was started at the author's word, with no machine time, and a draft
+    note for Terluna on what the corrected reference does to its dimming was written for the author to send (on
+    the lab's research drive, `agents/terluna_note/`). Open with the author: which quantity of the design moves if
+    the design configuration also falls short at the shield's full light.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
