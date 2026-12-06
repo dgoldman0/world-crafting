@@ -992,9 +992,16 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **A defect found on the way (B51).** The Earth control's land is uniform as well: the model reads Earth's
     albedo map and the shortwave leaves it unused under a star file, taking 0.203 over all snow-free land. Its
     effect on the control is uncomputed.
-  - **Open with the author:** a first probe of the Earth control's land, the model's own albedo map in both band
-    fields on the fixed-sea control beside the uniform run (fifteen model years, 26 minutes of machine time, no
-    dataset to fetch), the map being dropped where little moves.
+  - **The Earth probe** ran the same day at the author's word (`lab` 3b69cb5; `lab/design/gap_series.md`, section
+    30; `lab/validation/earth_land_probe.json`): the fixed-sea control for fifteen model years with the model's
+    own map in both band fields, beside its twin. By the criterion fixed beforehand little moves: 0.62 W/m² more
+    absorbed sunlight over the globe, 0.32 W/m² more net flux at the top, −0.02 K on the land and 1.7% more land
+    rain, with no mark against measurement changing its band. Under those means the land's bands move with
+    opposite signs: south of the equator the land absorbs 6.0 to 7.4 W/m² more and takes 11% more rain, and
+    between the equator and 30° N it absorbs 4.6 W/m² less and stands 0.67 K colder. The run took 34.7 minutes
+    where 26 were stated, the machine being shared.
+  - **Open with the author:** whether the Earth control keeps its uniform land, as the probe's rule has it, the
+    regional reading staying on record under B51.
 - The Open Moon's design configuration was run at the shield's full light on 6 December 2026 (`lab` ae80a21;
   `lab/design/gap_series.md`, section 29; `lab/validation/design_at_bound.json`), under rules committed before the
   run started.
