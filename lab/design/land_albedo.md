@@ -277,14 +277,15 @@ Taken on 6 December 2026 (the author's decisions):
    bracket spans more than 0.5 K, as the estimate expects: 2 to 3 days of work, then 29 minutes of machine time. The
    loop between the climate and the cover is closed by passes to a fixed point (section 5).
 3. **The Earth control's land is recorded** in the defect log (B51) and the gate stays as it stands.
+4. **The map holds Terluna's cover rule as a stated input,** at a named commit, with BATS's band values, and the dry
+   soils' brightness is given as a range of two maps, a dark and a bright, since that brightness is a design choice
+   still to be made: 29 minutes of machine time for each map.
 
-Two decisions stay open:
-
-1. **Whose cover the map holds.** Options: Terluna's cover rule and soil colours at a named commit as stated inputs,
-   with BATS's band values; a table of the lab's own; or two maps, a dark and a bright cover, as a range. Recommended:
-   Terluna's rule as the stated input, with the dry soils' brightness given as a range of two maps, since that
-   brightness is a design choice still to be made. Cost: 29 minutes of machine time for each map.
-2. **Whether the Earth control takes Earth's albedo in two bands** from MODIS's white-sky values (1 to 2 days with a
-   reader; a control of fifteen years takes 26 minutes), which changes the state on which the control's calibrations
-   were fitted. Recommended: weigh it with the smallest map, whose writer it shares; the choice touches the lab's one
-   gate against measurement and is the author's.
+One decision stays open: whether the Earth control takes Earth's albedo. A first probe is proposed [prop]: the
+fixed-sea control for fifteen model years with the model's own map of Earth's albedo (code 174), which the shortwave
+leaves unused today, written into both band fields, beside the same run under the uniform 0.203 (26 minutes on 4
+processes, no dataset to fetch). Where the land's absorbed sunlight, its temperature, the cloud and the rain move
+little, the control keeps its uniform land and the matter is closed; where they move, Earth's albedo in two bands from
+MODIS's white-sky values follows (1 to 2 days with a reader, and a download whose terms are reviewed first), which
+changes the state on which the control's calibrations were fitted. The choice touches the lab's one gate against
+measurement and is the author's.
