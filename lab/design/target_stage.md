@@ -262,7 +262,7 @@ The validation runs, on the compute machine:
 
 The rule's numbers (the third of the error closed a period, the cap of 10 W/m², the 3 K window on the store's rows,
 the 360-day floor, the limits of three records and 30 periods) are proposed values kept as data, as architecture.md
-keeps its thresholds. Four decisions were taken on 6 December 2026 (the author's):
+keeps its thresholds. Five decisions were taken on 6 December 2026 (the author's):
 
 1. **The design is accepted.** The steered search with the store, the bounds, the order for calibrations and the cost
    statement is the lab's target stage, built within plan stage 5. Its tests add seconds to the check suite, and runs
@@ -276,7 +276,7 @@ keeps its thresholds. Four decisions were taken on 6 December 2026 (the author's
 4. **Hold, fit, lock.** A calibration that holds only near the state it was fitted on is fitted with the world held at
    the target, and the lock follows, at 22 to 28 minutes a pass on the Open Moon; run 5 tests the order in 1.2 to 1.4
    hours.
-
-One decision stays open: the validation runs' order. Run 1 first is recommended (31 to 72 minutes), its answer being
-known; then run 2 (31 to 43 minutes), which adds seasons and ice; then run 3 (52 to 72 minutes), beside the lock that
-gap_series.md, section 24, found.
+5. **The validation runs' order.** Run 1 goes first (31 to 72 minutes), its answer being known; then run 2 (31 to 43
+   minutes), which adds seasons and ice; then run 3 (52 to 72 minutes), beside the lock that gap_series.md, section
+   24, found; then run 5. Runs 3 and 5 read the Open Moon's table, so where the decision on the correction's form
+   (gap_series.md, section 25) changes that table, they follow it. Each run starts at the author's word.
