@@ -1,26 +1,26 @@
-# The target stage: a proposal to find a lock within one steered run
+# The target stage: a lock found within one steered run
 
-A proposal of 6 December 2026, by reading and arithmetic; no model ran and nothing is built. The target stage finds
-a lock, the value of a scenario's knob at which a target holds: first the sunlight scale that holds the global-mean
-surface temperature at the scenario's reference temperature. In the accepted design it takes secant steps over
-whole GCM runs ([architecture.md](architecture.md), "Calibrations, envelopes and loops"; [plan.md](plan.md), stage
-5). Under this proposal it corrects the knob within one run, after each model year, from the energy that year
-gained or lost. The accepted design stands until the author accepts this one, and each run named here waits on the
-author's word.
+The lab's design for the target stage, proposed and accepted on 6 December 2026 (the author's decisions, section 10).
+It rests on reading, arithmetic and one run steered by hand; the stage is unbuilt. The target stage finds a lock, the
+value of a scenario's knob at which a target holds: first the sunlight scale that holds the global-mean surface
+temperature at the scenario's reference temperature. In the earlier design it took secant steps over whole GCM runs.
+In this one it corrects the knob within one run, after each model year, from the energy that year gained or lost
+([architecture.md](architecture.md), "Calibrations, envelopes and loops"; [plan.md](plan.md), stage 5). Each run named
+here waits on the author's word.
 
 Tags: [run] a reading of the lab's own runs, one realization at T21; [read] a named source; [calc] arithmetic
 here, by uncommitted scripts on the records' yearly series and on the rule; [exp] an expectation that no run of
-the lab has tested, beside its test; [prop] proposal.
+the lab has tested, beside its test; [prop] a part still proposed.
 
 ## What changes and what stays
 
-| | Accepted design | Proposal |
+| | Earlier design | This design |
 |---|---|---|
 | The search | Secant steps over three or four whole runs of 20 to 30 model years, six at most | One run: the knob corrected after each period, then held constant |
 | What a run contributes | The mean of its last ten years | Every period's balance and temperature |
 | First guess and start | A scale of 1 in a first run; the study's start | The store's series and restart states; for an empty store, a cold start at the target |
-| The sea during the search | The scenario's depth | A thin slab where the world's cycles admit it |
-| The knob's range | Unbounded | Bounds declared with the scenario |
+| The sea during the search | The scenario's depth | The scenario's depth; a thin slab waits for the waterworld work (section 4) |
+| The knob's range | Unbounded | Bounds declared with each scenario, with their basis; none by default |
 | The answer | A scale, within 0.1 K or stopped after six runs | A scale with its uncertainty and one of five verdicts, "out of reach" among them |
 | Order with a calibration | The lock first in each pass of the fixpoint, then the refit | The world held at the target, the fit made there, then the lock |
 | Output | Full output from every run | A row a period from the search; full output from the record |
@@ -106,7 +106,7 @@ below twice one period's noise, 0.002 of the Open Moon's scale. The mean of thei
 output. The record passes where its mean lies within 0.1 K of the target and the line through its yearly
 temperatures changes by less than 0.1 K across it; a failed record takes one correction on its own means and runs
 again, three records at most. From a start within 1 K the halving and the stop's three periods take five to
-seven periods [calc], so a lock takes 15 to 17 model years where the accepted design's runs take 60 to 120.
+seven periods [calc], so a lock takes 15 to 17 model years where the earlier design's runs take 60 to 120.
 
 The lab's settled Earth control keeps a net flux of −0.32 W/m² at the top, which read as an imbalance would move
 Earth's lock by 0.2 to 0.3 K [run; calc]. The rule therefore subtracts N₀, read from the store and updated from
@@ -129,7 +129,7 @@ Runs belong to one configuration where their resolved inputs (the input files by
 calibrations) agree apart from the knob's own entry, `GSOL0` in `planet_namelist` for the sunlight scale: `base` and
 `refit`, whose longwave tables differ, are two [run]. The first guess is a least-squares fit of N − N₀ = g (s − s*) −
 λ (T − T*) to the configuration's rows within 3 K of the target, which returns the lock s*, λ̂ and, from rows at two
-knob values, g; settled runs at two scales reduce it to the accepted design's secant step, and one drifting year to
+knob values, g; settled runs at two scales reduce it to the earlier design's secant step, and one drifting year to
 the 0.984 of section 1. The start is the restart nearest the target in temperature among runs on the same grid, level
 set and surface, on the side from which the wanted imbalance lies within the knob's bounds. By section 24's 0.9925 the
 Open Moon's lock stands within 0.008 of its upper bound, where the remaining scale adds 1.4 W/m² at most and warms the
@@ -144,26 +144,31 @@ began with the soil at 273.16 K, and its deepest layer took an e-folding time ne
 one [run: gap_series.md, section 18]; that a start at the target shortens the settling is an expectation, tested
 by run 3 of section 9 [exp].
 
-A thin sea, a slab of a few metres in place of the scenario's, shortens the approach where the sea holds most of
-the heat: a 5 m slab divides the capacity by 3.7 on Earth and by 1.5 on the Open Moon, whose air and vapour hold
-as much as its sea, and a 2.5 m slab divides it by about 7 on an all-ocean world under Earth-like air [calc]. A
-thin slab also swings with the sunlight's cycles: at 5 m by ±1.9 K over the lunar day and ±23 K over Earth's year
-for each 100 W/m² of amplitude in its heating, ten times its swing at 50 m [calc]. Whether a sea that swings so
-holds the same mean climate is untested, and worlds with long days or strong seasons are the weak case [exp]. The
-stage therefore takes the thinnest slab, 2.5 m at least, whose swing under each cycle of the sunlight at the top
-of the air exceeds the scenario's by 1 K at most, and skips the thin phase where that depth passes half of the
-scenario's [prop]. Under that bound the stage skips it on both worlds read so far and admits it on a world without
-seasons whose day is short or whose star stands still in its sky, the waterworld study's anchors among them
-[calc]. After a thin phase the stage restarts at the scenario's depth from the thin run's state, PlaSim reading
-`MLDEPTH` at every start [read: `oceanmod.f90`, line 208], steers again and records there, so that every lock
-rests on the scenario's sea. A thin phase that leaves its swing bound or forms ice the start lacked ends early,
-and the search continues at depth. Run 4 of section 9 tests the expectation and sets the bound.
+The thin phase waits for the waterworld work (the author's decision of 6 December 2026): until then the stage searches
+at the scenario's depth, and the phase stays unbuilt with its expectation untested. A thin sea, a slab of a few metres
+in place of the scenario's, shortens the approach where the sea holds most of the heat: a 5 m slab divides the
+capacity by 3.7 on Earth and by 1.5 on the Open Moon, whose air and vapour hold as much as its sea, and a 2.5 m slab
+divides it by about 7 on an all-ocean world under Earth-like air [calc]. A thin slab also swings with the sunlight's
+cycles: at 5 m by ±1.9 K over the lunar day and ±23 K over Earth's year for each 100 W/m² of amplitude in its heating,
+ten times its swing at 50 m [calc]. Whether a sea that swings so holds the same mean climate is untested, and worlds
+with long days or strong seasons are the weak case [exp]. The stage therefore takes the thinnest slab, 2.5 m at least,
+whose swing under each cycle of the sunlight at the top of the air exceeds the scenario's by 1 K at most, and skips
+the thin phase where that depth passes half of the scenario's [prop]. Under that bound the stage skips it on both
+worlds read so far and admits it on a world without seasons whose day is short or whose star stands still in its sky,
+the waterworld study's anchors among them [calc]. After a thin phase the stage restarts at the scenario's depth from
+the thin run's state, PlaSim reading `MLDEPTH` at every start [read: `oceanmod.f90`, line 208], steers again and
+records there, so that every lock rests on the scenario's sea. A thin phase that leaves its swing bound or forms ice
+the start lacked ends early, and the search continues at depth. Run 4 of section 9 tests the expectation and sets the
+bound.
 
 ## 5. Bounds, verdicts and locks that depend on the start
 
-Each knob has bounds, declared in the scenario with their basis. The Open Moon's upper bound is 1.00, the Sun's
-1,361 W/m² through the shield, 1,236 W/m², since the array only removes light [read: `PLAN.md` on main, "The
-sunlight's bound"]; its lower bound, the array's deepest dimming, is yet to be stated.
+Each knob that follows a target has bounds, declared in its scenario with their basis; the stage holds no bound of its
+own and supplies none by default (the author's decision of 6 December 2026). The Open Moon's sunlight scale runs from
+0.80, the array's deepest dimming, to 1.00, the Sun's 1,361 W/m² through the shield, 1,236 W/m², since the array only
+removes light [read: `PLAN.md` on main, "The sunlight's bound"]. The upper bound of 1 belongs to that scenario. A
+study that seeks a star or an orbit for a world states the range of light it considers, which may pass 1 times the
+light of the star the scenario names.
 
 | Verdict | When | What the stage states |
 |---|---|---|
@@ -200,7 +205,7 @@ On Earth under a fixed sea, the lab's one test with the surface held, a table fi
 2.7 W/m² at the top of the state it produced, where the unheld lunar run left 10.3 to 10.7 [run: gap_series.md,
 sections 21 and 23]. Two passes are therefore expected on the Open Moon [exp], at 22 to 28 minutes each (four to
 six steered years, a snapshot year of 3 minutes and 15.7 GB, a reference pass of 7.5 minutes on 16 processes
-[run]), where the accepted design holds a whole search in each pass. Where the fitted table asks more of the knob
+[run]), where the earlier design holds a whole search in each pass. Where the fitted table asks more of the knob
 than its bound allows, the stage returns "out of reach" under that table, an outcome that the lab's estimates of
 0.98 to 1.02 for 300.3 K leave open.
 
@@ -218,7 +223,7 @@ periods, and checks them against the machine's budget. For the Open Moon on 4 pr
 
 A lock from a start within 1 K of the target is thus estimated at 43 to 49 minutes and 2.8 GB, or 18 to 21
 minutes on 16 processes at the machine profile's 74 s a model year, and a lock from a cold start at 52 to 72
-minutes if the settling takes three to eight periods [calc; exp]. The accepted design's three or four runs take
+minutes if the settling takes three to eight periods [calc; exp]. The earlier design's three or four runs take
 3.8 to 5 hours by plan.md's 75 minutes a run, and 17 to 35 GB at the twin runs' 2.9 GB for ten model years [run].
 In a search period the model writes its output, and the stage reduces it to its row in 0.2 to 0.3 s [run] and
 removes the fields once the row and the restart verify, so that a search holds one period's output at a time,
@@ -250,32 +255,28 @@ The validation runs, on the compute machine:
 | 1. A known answer on the Open Moon: under `refit`'s table and from its start, the stage is asked for 289.5 K, where thirty years at a constant 0.938 settled | Whether steering returns the scale that a long constant run holds, within 0.001 of 0.938 [prop] | About 25 model years: 72 minutes on 4 processes or 31 on 16; 2.8 GB |
 | 2. The Earth control from a cold start, asked for 291.9 K, where the corrected control settled at a scale of 1.00 | The rule under seasons and sea ice with N₀ at −0.32 W/m², within 0.001 of 1.00 [prop] | 18 to 25 model years: 31 to 43 minutes on 4 processes; 4.9 GB |
 | 3. The Open Moon from a cold start at 300.3 K under the table in force, beside the lock of gap_series.md, section 24, 0.9925 to 0.995 under that table | Agreement of the two locks within their uncertainties, or one verdict of out of reach at 1.00; the settling from a cold start | 18 to 25 model years: 52 to 72 minutes on 4 processes; 2.8 GB |
-| 4. Thin-sea pairs: `refit`'s and the Earth control's settled states continued for ten years at 50 m and at 5 m | The shift of the settled mean, the balance and the ice under a thin slab's swing; the continuation at another depth | About an hour, side by side; 15 GB |
+| 4. Held with the thin phase. Thin-sea pairs: `refit`'s and the Earth control's settled states continued for ten years at 50 m and at 5 m | The shift of the settled mean, the balance and the ice under a thin slab's swing; the continuation at another depth | About an hour, side by side; 15 GB |
 | 5. One round of hold, fit and lock on the Open Moon at 300.3 K | Whether the loop closes within 2.5 W/m² in two passes, with the target inside the bound of 1.00 | 1.2 to 1.4 hours; 16 GB while a pass is open |
 
-## 10. Decisions open for the author
+## 10. Decisions
 
-The rule's numbers (the third of the error closed a period, the cap of 10 W/m², the 3 K window on the store's
-rows, the 360-day floor, the limits of three records and 30 periods) are proposed values kept as data, as
-architecture.md keeps its thresholds. Five decisions are the author's:
+The rule's numbers (the third of the error closed a period, the cap of 10 W/m², the 3 K window on the store's rows,
+the 360-day floor, the limits of three records and 30 periods) are proposed values kept as data, as architecture.md
+keeps its thresholds. Four decisions were taken on 6 December 2026 (the author's):
 
-1. **The design.** The options are the steered search with the store, the bounds, the order for calibrations and
-   the cost statement; those four around the accepted secant search; or the accepted design as it stands. The
-   first is recommended, since the lab's run placed the lock in its first year and failed on the one feedback
-   that a secant step relies on. The stage is built within plan stage 5; its tests add seconds to the check
-   suite, runs 1 to 5 take 4 to 5.5 hours of the compute machine in all, and architecture.md, plan.md and
-   world_spec.md change with the code.
-2. **The knob's bounds.** Bounds can be required of every scale that follows a target, or default to 0 and 1.
-   Requiring them is recommended, since a default would leave the upper bound's basis, what the shield does,
-   unstated. The cost is two values in each such scenario and one loader test; the Open Moon's lower bound is
-   the author's to state.
-3. **The thin sea.** It divides the capacity by 1.5 on the Open Moon and by 3.7 on Earth, and under the proposed
-   bound the stage skips it on both. The options are to run the pairs first and build the phase where they
-   measure a gain, to build it now under the 1 K bound, or to leave it for the waterworld anchors. The pairs
-   first are recommended: they need no new code and cost about an hour and 15 GB (run 4).
-4. **The order for calibrations.** The fixpoint can hold, fit and lock, or keep the lock first in each pass. Hold,
-   fit, lock is recommended, at 22 to 28 minutes a pass on the Open Moon against a whole search a pass; run 5
-   tests it in 1.2 to 1.4 hours.
-5. **The validation runs' order.** Run 1 first is recommended (31 to 72 minutes), its answer being known; then run 2
-   (31 to 43 minutes), which adds seasons and ice; then run 3 (52 to 72 minutes), beside the lock that gap_series.md,
-   section 24, found.
+1. **The design is accepted.** The steered search with the store, the bounds, the order for calibrations and the cost
+   statement is the lab's target stage, built within plan stage 5. Its tests add seconds to the check suite, and runs
+   1, 2, 3 and 5 of section 9 take 3 to 4.5 hours of the compute machine in all, each at the author's word.
+2. **Every knob states its bounds.** A scale that follows a target declares its bounds in its scenario, with their
+   basis; the lab supplies no default and no general cap. The Open Moon's are 0.80 and 1.00 (section 5). Their keys
+   enter the scenario's schema with the stage's code, at the cost of two values in each such scenario and one loader
+   test.
+3. **The thin sea waits.** It divides the capacity by 1.5 on the Open Moon and by 3.7 on Earth, and under the bound of
+   section 4 the stage would skip it on both. The phase and its test, run 4, wait for the waterworld work.
+4. **Hold, fit, lock.** A calibration that holds only near the state it was fitted on is fitted with the world held at
+   the target, and the lock follows, at 22 to 28 minutes a pass on the Open Moon; run 5 tests the order in 1.2 to 1.4
+   hours.
+
+One decision stays open: the validation runs' order. Run 1 first is recommended (31 to 72 minutes), its answer being
+known; then run 2 (31 to 43 minutes), which adds seasons and ice; then run 3 (52 to 72 minutes), beside the lock that
+gap_series.md, section 24, found.
