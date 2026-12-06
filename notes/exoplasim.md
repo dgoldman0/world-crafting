@@ -821,11 +821,18 @@ field of its own, which the GCM run read through a dump of one lunar day.
 ## Offline copies of PlaSim's radiation, surface transfer and falling rain
 
 `python/climate/gcm/plasim_shortwave.py` and `plasim_longwave.py` repeat PlaSim's clear-sky shortwave and
-longwave arithmetic for one column so their corrections can be fitted against the line-by-line and
-correlated-k models without running the GCM. Reproduction: the shortwave copy matches the GCM's own
-clear-sky split within 0.4 points on all 11 columns of the corrected Sun's test; the longwave copy
-matches PlaSim's own heating within 0.01 K a day on the run's cloud-free 3-day means. Their fitting
-drivers read GCM output (netCDF) and Terluna's column choices; their column arithmetic runs alone.
+longwave arithmetic so their corrections can be fitted against the line-by-line and correlated-k models without
+running the GCM. Reproduction: the shortwave copy matches the GCM's own clear-sky split within 0.4 points on all
+11 columns of the corrected Sun's test, and its fitting driver reads GCM output (netCDF) and Terluna's column
+choices, while its column arithmetic runs alone.
+
+The longwave copy is the lab's since 2026-12-05 (`python/README.md`, "Changed from Terluna"): `lwr` for many columns
+at once, with mko3's ozone, `TH2OC`, `NPBROADEN`, the flux at the top of patch 06, `TPOFMT`, and the curved air's
+escape and the correction by height as `twilight_lw` and `lw_correction` add them, each layer's term joining the sum
+from the ground upward. The gas bands of patch 08 enter the shortwave routine alone, and under a clear sky the
+clear share of patch 15 is 1, so the copy takes nothing from either. The land share `dls` sets the emissivity and
+the correction's row, so sea ice takes the sea's. Terluna measured its copy against PlaSim's own heating, within
+0.01 K a day on cloud-free 3-day means.
 
 `python/climate/gcm/surface_gust.py` and `surface_similarity.py` repeat `surflx`'s transfer on one column, as
 released and with patches 12 and 13, so that the patches' Fortran can be tested against them without the GCM.

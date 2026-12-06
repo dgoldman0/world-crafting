@@ -3,8 +3,8 @@
 The tools the ExoPlaSim and CM1 adaptations rest on, copied byte for byte from Terluna at 186b294 under
 their Terluna package paths (`provenance.json` lists every file with its sha256 and, where another commit is its
 source, that commit; the geography package, the surface transfer's two modules, the rain package's two, PlaSim's rain
-from its drops, PlaSim's levels, the reader of PlaSim's year files, CM1's forcing from a GCM site, the array's ephemeris
-with its manifest and fourteen tests are modified, below).
+from its drops, PlaSim's levels, the reader of PlaSim's year files, CM1's forcing from a GCM site, the copy of PlaSim's
+longwave, the array's ephemeris with its manifest and fifteen tests are modified, below).
 Import from this folder (`pytest` sets the path; elsewhere `PYTHONPATH=python`).
 
 | Package | Holds | Notes |
@@ -16,7 +16,8 @@ Import from this folder (`pytest` sets the path; elsewhere `PYTHONPATH=python`).
 | `atmosphere/rain/` (`drops.py`, `breakup.py`, `fall_law.py`, `morrison.py`, `warm_rain.py`) | Rain for CM1's Morrison scheme on any world, and the fall law for PlaSim's patch 14. Terluna's single-drop solver, after Loftus and Wordsworth (2021), gives terminal speeds in a world's air at 2 m; from them come the size scale of raindrop breakup against Earth's with its exponent on the air's density, the scheme's limits as patch 03 of the lab's CM1 series sets them, the table of the fall law's three moments that patch 04 reads, and the rate of rain's self-collection. `warm_rain.py` gives the two factors that patch 05 puts on the scheme's autoconversion and accretion at a world's gravity. `morrison.py` states the scheme's constants as the pinned CM1 source has them. `sources.json` is Terluna's record of each source and of how far it was read, and `vendor/rainprops/` keeps the MIT licence of Loftus's rainprops, whose equations the solver adapts, with its transcription of Gunn and Kinzer's fall speeds. Terluna's products for its three target climates, its survival and arrival tools and its recovered solver stay there | [../notes/cm1.md](../notes/cm1.md), "Fall speeds"; [../models/cm1/README.md](../models/cm1/README.md) |
 | `illumination/surface_light/`, `illumination/cloud_light/model.py` | Columns and sunlight for the sky solver and the curved-air ledger | |
 | `illumination/sky/` | The spherical successive-orders sky solver and the solved-column sky | [../notes/sky_solver.md](../notes/sky_solver.md) |
-| `climate/gcm/plasim_shortwave.py`, `plasim_longwave.py` | PlaSim's clear-sky shortwave and longwave arithmetic for one column, and the fitters for its corrections | [../notes/exoplasim.md](../notes/exoplasim.md) |
+| `climate/gcm/plasim_shortwave.py` | PlaSim's clear-sky shortwave arithmetic for one column, and the fitters for its corrections | [../notes/exoplasim.md](../notes/exoplasim.md) |
+| `climate/gcm/plasim_longwave.py` | PlaSim's clear-sky longwave off line, for many columns at once: the arithmetic of `lwr` with mko3's ozone, the continuum's setting, the pressure switch and the top's flux, the curved air's escape and the correction by height as patches 07 and 09 add them, sea ice on the sea's row, and a run folder's settings read from its namelists and tables | the same, "Offline copies of PlaSim's radiation, surface transfer and falling rain" |
 | `climate/gcm/plasim_ice_optics.py` | The ice optics of the `ice-optics` patch, in Python, with its PIFM two-stream | the same |
 | `climate/gcm/surface_gust.py`, `surface_similarity.py` | PlaSim's surface transfer on one column, in Python: as released, with Beljaars's gust in the bulk formulas' wind, and with CM1's surface-layer similarity over ice-free water at the world's viscosity; the copies that the Fortran of patches 12 and 13 is tested against | the same |
 | `climate/gcm/pbl_scheme.py` | PlaSim's vertical diffusion on one column, in Python, and Terluna's nonlocal boundary layer beneath it, Holtslag and Boville's profile with the explicit entrainment of Hong, Noh and Dudhia, with the lab's two switches of its countergradient and entrainment fluxes: the copy that the Fortran of patch 24 is tested against, with the scheme's eleven constants and their sources | the same; [../models/exoplasim/README.md](../models/exoplasim/README.md), "The nonlocal boundary layer (patch 24)" |
@@ -104,14 +105,12 @@ here, and `make check` passed 1,072 of the 1,079 here and in `lab/tests/` and sk
 
 ## What still needs Terluna
 
-The column arithmetic, the reference models and their tests run here. Five entry points read Terluna's GCM
-output or case modules and run only inside a Terluna checkout; they are kept unmodified so that their
-provenance stays exact:
+The column arithmetic, the reference models and their tests run here. The entry points of three tools read
+Terluna's GCM output or case modules and run only inside a Terluna checkout; they are kept unmodified so that
+their provenance stays exact:
 
 - `plasim_shortwave.py`: `validate`, `fit`, `water` (they read GCM output through Terluna's
   `climate/gcm/radiation_check.py` and the planet through `climate/crm/cm1_run.py`);
-- `plasim_longwave.py`: `validate`, `fit` (Terluna's `cm1_run.planet`, `crm/gcm_heating.py`,
-  `crm/ring_radiation.py`, and the run's netCDF output);
 - `sun_check.py`: `check` (a run folder, and `crm/ring_crossings.rounded` for output rounding);
 - `twilight.py`: `ledger` and `plasim_column` (Terluna's `exoplasim_run` for the design run's configuration,
   and optics and scattering caches on the research drive; a full regeneration takes about 40 minutes of
@@ -125,6 +124,13 @@ which stay in Terluna, so here they raise an ImportError and their products are 
 A port to another world replaces those imports with a small configuration module.
 
 ## Changed from Terluna
+
+`climate/gcm/plasim_longwave.py` was rewritten for the lab on 2026-12-05, since Terluna's module stopped at three
+imports from its `climate/crm` package and read its runner's year files. The copy of `lwr` now takes many columns
+at once and holds mko3's ozone, the top's flux, the pressure switch and the two escapes as the patches add them,
+after the copy that the lab's readings of 3 and 5 December set against two runs. Terluna's trial exponents and
+second continuum, its fit of `TH2OC` and its `validate` against the model's heating diagnostic stay in Terluna. Its
+three tests are kept in the new terms.
 
 `climate/tests/test_plasim_ice_optics.py::test_the_fortran_patch_matches_its_python_copy` compiles the ice
 routines taken from the committed patch `models/exoplasim/patches/10-ice-optics.patch` where Terluna's test
