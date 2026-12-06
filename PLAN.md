@@ -80,8 +80,11 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
 - CM1 boxes that carry the GCM's weather are an option for the studies that need them.
 - The unified interface, in which a user describes a world, chooses its components, sees their cost and checks and
   starts the compute, gets its own design step before any user-facing work.
-- The lab's design temperature for the Open Moon is 301 K, Terluna's, so that results found here, a closure of the
-  gap among them, can be carried back to Terluna's studies (11 November 2026).
+- The lab's design temperature for the Open Moon is Terluna's, so that results found here, a closure of the gap
+  among them, can be carried back to Terluna's studies (11 November 2026). It follows Terluna's relock near 300 K:
+  300.3 K, where Terluna's design climate has stood since 17 November 2026 (Terluna `research/decisions.md`), in
+  place of 301 K (the author's direction of 6 December 2026). Records made for 301 K before that day keep their
+  figure.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -783,12 +786,21 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     the low-reading reference, which holds the baseline configuration 15.6 K warmer at one sunlight. A statement
     of the Open Moon's climate from those runs waits on a sunlight search, while paired differences keep the
     standing section 22 gave them.
-  - **Open with the author:** the sunlight search under the table in force, three runs side by side at scales of
-    0.97, 1.00 and 1.03 (1.2 to 1.9 hours of machine time, 16 to 24 GB), then the table's test on the run nearest
-    301 K (11 minutes, 16 GB) and, past the bound, one more fit and run (1 to 1.5 hours); the correction's form,
-    since rows scaled with T⁴ add a feedback of their own, where another form is a change of patch 09 with its
-    Earth control, days of work; and a second round at the present sunlight (1.6 hours), which would cool the run
-    toward freezing surfaces and is left out of the proposal.
+  - **The sunlight's bound.** A scale of 1.00 is the Sun's 1,361 W/m² through the Open Moon's shield, 1,236 W/m²,
+    and the array removes light, so 1.00 bounds every state of the design. An earlier wording of this entry
+    proposed a search up to a scale of 1.03, beyond that bound, and is withdrawn. By the method of the run's rules
+    the scale for 300.3 K is 1.01 to 1.02 with the twin runs' feedback, 0.98 with this run's 0.80 W/m² per kelvin
+    and 0.98 by the first year's loss, each an estimate. Under the table in force the baseline configuration
+    therefore reaches the design temperature with about 2% of dimming at most, or falls short of it with the array
+    removing nothing, where Terluna's design climate holds 300.3 K at scales of 0.930 to 0.936 under a table
+    fitted with Terluna's lay-out, as the table that `base` read was.
+  - **Open with the author:** two runs side by side under the table in force at scales of 0.97 and 1.00 (1 to 1.9
+    hours of machine time, 11 to 16 GB), which tell whether the configuration reaches 300.3 K within the bound and
+    at what scale, then the table's test on the run nearer 300.3 K (11 minutes, 16 GB) and, past the bound of 2.5
+    W/m², one more fit and run (1 to 1.5 hours); the correction's form, since rows scaled with T⁴ add a feedback
+    of their own, where another form is a change of patch 09 with its Earth control, days of work; and a second
+    round at the present sunlight (1.6 hours), which would cool the run toward freezing surfaces and is left out
+    of the proposal.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
@@ -1125,8 +1137,8 @@ moments shows no turn, and Mars with an illustrative sea has its turn computed a
 "The GCM's convection, boundary layer and levels", which names simplified Betts–Miller as the scheme of Terluna's
 design runs. `lab/configs/` gains each new setting at its released model's default; `lab/studies/open-moon.toml`
 takes the turned Moon and the whole-column forcing; `lab/registry/` takes the states of B29–B34, CM1's gust and the
-orientation check. The Open Moon's scenario and CM1's reference state take the design temperature of 301 K in place
-of 295 K (`lab/worlds/moon/scenarios/open-moon.toml`, `lab/configs/cm1/defaults.toml`).
+orientation check. The Open Moon's scenario and CM1's reference state take the design temperature of 300.3 K in
+place of 295 K (`lab/worlds/moon/scenarios/open-moon.toml`, `lab/configs/cm1/defaults.toml`).
 
 ### 3. The first simulations
 
