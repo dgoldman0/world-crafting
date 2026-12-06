@@ -1,6 +1,6 @@
 {
  "schema": "worldlab.validation/0",
- "check": "the gas tables of the reference radiation as a product of the store (lab/worldlab/gas_tables.py; python/atmosphere/radiative_convective/gas_tables.py): one timing probe on the compute machine of what a build of every node costs, of which nodes the lab's two worlds take, and of whether the table built on 5 December 2026 can stand as the product's first instance, with a trial product in a scratch store of the probe's own. No model ran, and nothing was filed in the lab's store",
+ "check": "the gas tables of the reference radiation as a product of the store (lab/worldlab/gas_tables.py; python/atmosphere/radiative_convective/gas_tables.py): one timing probe on the compute machine of what a build of every node costs, of which nodes the lab's two worlds take, and of whether the table built on 5 December 2026 can stand as the product's first instance, with a trial product in a scratch store of the probe's own; and, later the same day, that table's registration as the first product of the lab's store and the build of the whole grid, with their verification (in_the_store). No model ran",
  "made": "2026-12-06",
  "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
  "evidence": "timings of the kernel's nodes, and software checks on the real table: equal bytes of nodes computed anew, equal arrays through a product and through the cache, and equal fluxes are checks of the code and of the table's identity. What the tables' physics rests on is recorded in notes/reference_radiation.md, section 1.4; no measurement of an atmosphere validates the tables",
@@ -561,7 +561,277 @@
   "can_the_built_table_be_registered_as_it_stands": true,
   "because": "its folder bears the key the lab's inputs give; the kernel that built it bears this branch's hashes; the environment stands as it stood; sixteen of its nodes, the first and the last written among them, computed anew, equal its files byte for byte; and the lab's two worlds lie within its range and on its nodes",
   "takes": "the author's word, and then one command on the compute machine, about 15 seconds: python -m worldlab tables build --adopt <the built table's folder>, which files products/gas-tables/22cc13ace4f9ea27 in the lab's store with the adoption stated in its record, and leaves the folder as it is",
-  "what_it_leaves_out": "the 585 nodes of water fractions above 0.05 below 1e4 Pa and of 150 K or less above 3e4 Pa: a column that takes one is refused on this product, where the cache computed the node on first use"
+  "what_it_leaves_out": "the 585 nodes of water fractions above 0.05 below 1e4 Pa and of 150 K or less above 3e4 Pa: a column that takes one is refused on this product, where the cache computed the node on first use",
+  "done": "registered on 6 December 2026 as products/gas-tables/22cc13ace4f9ea27, and the whole grid built beside it as products/gas-tables/76f4369a5ae903dd (in_the_store)"
+ },
+ "in_the_store": {
+  "tag": "[code]",
+  "what": "the registration and the whole grid's build, approved by the author on 6 December 2026 at about 15 s and under 5 minutes on 16 processes, and run that day on the compute machine with the lab's head sent by commit",
+  "code": {
+   "commit": "ddf84c6f3a7538497714832b4c6e909d4cf4f9d9",
+   "sent": "2026-12-06T18:41:50Z",
+   "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+   },
+   "against_the_probes_commit": "the gas tables' modules stand at this commit as at the probe's branch head e097953 [read: git diff]"
+  },
+  "machine": {
+   "load_before_the_registration": [
+    11.95,
+    15.17,
+    15.8
+   ],
+   "load_before_the_build": [
+    11.96,
+    14.67,
+    15.59
+   ],
+   "load_after_the_build": [
+    23.66,
+    21.52,
+    18.41
+   ],
+   "rule": "each step waited for a one-minute load of 12 or less, so that its 16 processes kept the load within the machine's ceiling of 28; a watch on the load every 5 s stood ready to stop the build above the ceiling and stopped nothing",
+   "beside": "other sessions' work, from which the one-minute load stood at 12.0 before each step; 102 GB of memory available and 703 GB of disk free before"
+  },
+  "first_product": {
+   "what": "python -m worldlab tables build --adopt <the folder of the table built on 5 December>: the routine set, every node adopted",
+   "key": "22cc13ace4f9ea27116b18b650b7df091a94f7d40df18891392e0da5610b354a",
+   "folder": "products/gas-tables/22cc13ace4f9ea27",
+   "made": "2026-12-06T19:09:30+00:00",
+   "seconds": 15.4,
+   "nodes": 1683,
+   "by_gas": {
+    "CO2": 309,
+    "H2O": 1065,
+    "O3": 309
+   },
+   "left_out": 585,
+   "files": 1687,
+   "bytes_of_arrays": 3761024,
+   "bytes_on_disk": 3845710,
+   "content_sha256": "62c2f4fc3c4a670894e14e4edcc59a79305f5a04b48ca45edb9754d488696bd6",
+   "pairs_check": "equal to ck.load's own on these nodes, to the bit",
+   "read_only": true,
+   "adopted": {
+    "folder": "agents/longwave_fit_tool/cache_built/ck/4d7f190b96de7e0a",
+    "nodes": 1683,
+    "unsound": 0,
+    "written_from": "2026-12-06T03:14:12+00:00",
+    "written_to": "2026-12-06T03:29:40+00:00",
+    "computed_anew": [
+     "H2O_p24_t06_x0",
+     "H2O_p01_t10_x1",
+     "H2O_p03_t08_x0",
+     "H2O_p05_t05_x1",
+     "H2O_p07_t04_x1",
+     "O3_p08_t09_x0",
+     "H2O_p11_t01_x2",
+     "CO2_p12_t11_x0",
+     "CO2_p14_t07_x0",
+     "CO2_p16_t01_x0",
+     "H2O_p18_t10_x1",
+     "H2O_p20_t05_x1",
+     "H2O_p21_t10_x3",
+     "H2O_p23_t07_x1",
+     "H2O_p25_t04_x4",
+     "CO2_p26_t11_x0"
+    ],
+    "equal_byte_for_byte": true
+   },
+   "the_adopted_folder": "unchanged: one digest over its 1,683 files' bytes and one over its listing with the files' times read the same before the registration, after it and after the whole grid's build",
+   "equals_the_trial_product": true
+  },
+  "whole_grid_product": {
+   "what": "python -m worldlab tables build --nodes every --adopt <the first product's folder of nodes>: the first product's 1,683 nodes adopted and the 585 nodes outside the routine set computed, in one attempt",
+   "key": "76f4369a5ae903dda43ace1c8d226ed9f3288549807c92091dffc33c283076d7",
+   "folder": "products/gas-tables/76f4369a5ae903dd",
+   "made": "2026-12-06T19:15:24+00:00",
+   "seconds": 305.5,
+   "nodes": 2268,
+   "by_gas": {
+    "CO2": 324,
+    "H2O": 1620,
+    "O3": 324
+   },
+   "left_out": 0,
+   "files": 2272,
+   "bytes_of_arrays": 5033984,
+   "bytes_on_disk": 5143605,
+   "content_sha256": "19d0b1652d074af828aa71770bd0c374d8b1bd5445f762a51ff1126de82728fe",
+   "pairs_check": "equal to ck.load's own on these nodes, to the bit",
+   "read_only": true,
+   "adopted": {
+    "folder": "store/products/gas-tables/22cc13ace4f9ea27/nodes/4d7f190b96de7e0a",
+    "nodes": 1683,
+    "unsound": 0,
+    "computed_anew": [
+     "H2O_p00_t00_x0",
+     "H2O_p03_t01_x1",
+     "H2O_p06_t02_x2",
+     "H2O_p09_t04_x0",
+     "H2O_p12_t05_x2",
+     "H2O_p15_t07_x0",
+     "H2O_p18_t08_x1",
+     "H2O_p21_t01_x0",
+     "H2O_p23_t05_x2",
+     "H2O_p25_t09_x4",
+     "CO2_p04_t08_x0",
+     "CO2_p14_t00_x0",
+     "CO2_p23_t11_x0",
+     "O3_p07_t00_x0",
+     "O3_p16_t04_x0",
+     "O3_p26_t11_x0"
+    ],
+    "equal_byte_for_byte": true,
+    "note": "the adopted files bear the time of the registration, which copied them; the first product's record holds the times the kernel wrote them"
+   },
+   "computed": {
+    "nodes": 585,
+    "processes": 16,
+    "nice": 10,
+    "wall_s": 288.5,
+    "process_seconds": 4560.5,
+    "seconds_a_node": 7.8,
+    "slowest": {
+     "node": "CO2_p23_t02_x0",
+     "seconds": 14.47
+    }
+   },
+   "against_the_approved_cost": "the command took 305.5 s, 5.5 s over the five minutes stated: 288.5 s computing the 585 nodes and about 17 s for the start, the sixteen adopted nodes computed anew and the filing; 5.1 MB on disk against about 5 MB"
+  },
+  "keys": {
+   "routine": "22cc13ace4f9ea27116b18b650b7df091a94f7d40df18891392e0da5610b354a",
+   "every": "76f4369a5ae903dda43ace1c8d226ed9f3288549807c92091dffc33c283076d7",
+   "this_code_and_these_inputs_give_them": true,
+   "inputs_alike": [
+    "environment",
+    "producer",
+    "schema",
+    "sources",
+    "table_key",
+    "read_set.settings"
+   ],
+   "inputs_that_differ": "read_set.nodes: the declared nodes by name",
+   "routine_nodes_within_every": true,
+   "nodes_every_adds": 585,
+   "reading": "[code] the two keys hash the same schema, kernel modules, spectroscopic files, kernel's table key, settings and environment class, and differ in the declared nodes alone: the first product declares the routine set's 1,683 and the second those and 585 more, 2,268. Each stays in the store under its own key"
+  },
+  "verification": {
+   "what": "verify.py, reading only, 37 s on 4 processes; no node computed",
+   "against_the_cache": {
+    "first_product": {
+     "gases_equal": true,
+     "pairs_equal": true
+    },
+    "whole_grid_product": {
+     "on_the_caches_nodes_equal": true,
+     "pairs_equal": true,
+     "nodes_beyond_the_cache": 585,
+     "every_value_finite": true
+    },
+    "first_products_files_equal_the_caches": true,
+    "whole_grid_files_equal_the_first_products": true,
+    "what": "each product's arrays against ck.load's of the cache of the table built on 5 December, and the products' files against that cache's and each other's"
+   },
+   "against_the_probes_timed_nodes": {
+    "nodes": 20,
+    "equal_byte_for_byte": true,
+    "what": "the twenty nodes outside the routine set that the probe computed some hours earlier, against the whole-grid product's files"
+   },
+   "fluxes_on_every_2000th_column": {
+    "open_moon": {
+     "columns": 62,
+     "whole_grid_product_equals_cache": true,
+     "whole_grid_product_equals_first_product": true,
+     "whole_grid_product_equals_the_kernels_class": true,
+     "largest_difference_from_the_pass_recorded_on_the_copied_table_w_m2": 1.1368683772161603e-13
+    },
+    "earth_control": {
+     "columns": 62,
+     "whole_grid_product_equals_cache": true,
+     "whole_grid_product_equals_first_product": true,
+     "whole_grid_product_equals_the_kernels_class": true,
+     "largest_difference_from_the_pass_recorded_on_the_copied_table_w_m2": 1.1368683772161603e-13
+    },
+    "what": "the net flux at every half level on 62 columns of each world through the whole-grid product, against the cache, the first product and the kernel's own class on the cache; and its largest difference from the pass recorded on 5 December, which read the copied table"
+   },
+   "every_column_against_the_whole_grid": {
+    "open_moon": {
+     "columns": 122880,
+     "columns_outside": 0,
+     "layers_outside": 0,
+     "beyond": [],
+     "lacking": null,
+     "seconds": 12.5
+    },
+    "earth_control": {
+     "columns": 122880,
+     "columns_outside": 0,
+     "layers_outside": 0,
+     "beyond": [],
+     "lacking": null,
+     "seconds": 9.9
+    }
+   },
+   "columns_outside_the_routine_set": {
+    "damp_and_thin": {
+     "what": "one layer of water fraction 0.1 at 102 Pa and 250 K",
+     "first_product": {
+      "passes": false,
+      "refused_for": [
+       "H2O_p12_t06_x3",
+       "H2O_p12_t07_x3",
+       "H2O_p13_t06_x3",
+       "H2O_p13_t07_x3"
+      ],
+      "beyond": []
+     },
+     "whole_grid_product": {
+      "passes": true,
+      "outgoing_w_m2": 221.49236659020326,
+      "finite": true
+     }
+    },
+    "cold_and_dense": {
+     "what": "one layer at 155 K and 7.1e4 Pa, dry",
+     "first_product": {
+      "passes": false,
+      "refused_for": [
+       "CO2_p23_t02_x0",
+       "CO2_p24_t02_x0",
+       "H2O_p23_t02_x0",
+       "H2O_p23_t02_x1",
+       "H2O_p24_t02_x0",
+       "H2O_p24_t02_x1",
+       "O3_p23_t02_x0",
+       "O3_p24_t02_x0"
+      ],
+      "beyond": []
+     },
+     "whole_grid_product": {
+      "passes": true,
+      "outgoing_w_m2": 35.26216245321323,
+      "finite": true
+     }
+    }
+   },
+   "reading": "[code] through the whole-grid product the two worlds' fluxes on the sample columns equal those through the cache to the bit, and those through the first product and the kernel's own class; the two columns built to take nodes outside the routine set are refused on the first product, which names the nodes, and computed on the whole grid; the twenty nodes that the probe timed hours earlier equal the whole grid's files byte for byte"
+  },
+  "limits": [
+   "the 585 new nodes are held against an independent computation on twenty of them, the probe's; the rest stand on the kernel's repeatability, which the adoptions' samples and those twenty bear out",
+   "the fluxes were compared on 62 columns of each world, and the two columns outside the routine set are single layers built for the purpose, since no column of the two worlds' samples takes those nodes",
+   "the readers' default set stays `routine` in worldlab.gas_tables (find, model, show); a caller names the whole grid by its folder or with nodes='every'"
+  ],
+  "scripts_sha256": {
+   "register_and_build.sh": "7b3937e7c2f5fa4ad6b07e9569c39b6a8152afac9ec79a8345933f398e106367",
+   "verify.py": "dbb3d277a2a024f0d3655f4d41a0cf493630fa66c745f53906ea12e8813e9b40"
+  },
+  "output_sha256": {
+   "built.json": "8e3dfdab29577868528f6b539415a69a4668c1da4a5f6c34cfa27a93a8578bda"
+  }
  },
  "limits": [
   "the nodes outside the routine set were timed once each, twenty of 585, beside other work; the routine set's cost is one build's",
@@ -571,7 +841,7 @@
   "the keys hold on the compute machine's environment class; the laptop's lab environment holds the same class today (Python 3.13, numpy 2.5, scipy 1.18), and its store and the tool's cache there hold no table"
  ],
  "raw_output": {
-  "where": "agents/gas_tables on the compute machine: checkout/ (the branch's code as sent), scripts/, out/probe.json, logs/, cache/ (the line lists parsed there, 32 MB), timing/ (the twenty timed nodes) and store/ (the trial product, 3.8 MB)",
+  "where": "agents/gas_tables on the compute machine: checkout/ (the branch's code as sent), scripts/, out/probe.json, logs/, cache/ (the line lists parsed there, 32 MB), timing/ (the twenty timed nodes) and store/ (the trial product, 3.8 MB); and of the registration and the build: scripts/register_and_build.sh and verify.py, out/built.json and logs/",
   "only_copy": "the trial product and the timed nodes lie on the compute machine alone; the probe rebuilds them in a minute"
  }
 }

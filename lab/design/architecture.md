@@ -580,8 +580,11 @@ its condensable.
   and 3.7 MB; and the 514 nodes that the Open Moon's and the Earth control's columns take, all of them in the
   routine set, would take 4.6 minutes and 1.1 MB. The table built there on 5 December can stand as the product's
   first instance as it is: adopted into a scratch store in 14 s, its sixteen nodes computed anew equal its files
-  byte for byte, and the product reads back equal to the cache. The lab's store holds no product yet; that
-  registration and the build of the whole grid each wait for the author's word.
+  byte for byte, and the product reads back equal to the cache. Both products stand in the compute machine's
+  store since 6 December 2026: that table registered as `products/gas-tables/22cc13ace4f9ea27`, and the whole
+  grid as `products/gas-tables/76f4369a5ae903dd`, its 585 further nodes computed in 4.8 minutes on 16 processes,
+  5.1 MB. Their keys differ in the declared nodes alone, and through the whole grid the two worlds' fluxes on
+  sample columns equal the cache's to the bit (`in_the_store` of the same record).
 
 Each refit changes the climate that supplies the next columns, so a **fixpoint stage** runs the loop that
 `notes/exoplasim.md` puts first among its improvements: run, take the columns, refit, run again. A world's
