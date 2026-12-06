@@ -448,6 +448,28 @@ scheme: on Terluna's settled 301 K design years the refit holds within 1.9–2.6
 00da68d, 3fd43d5). With the 301 K refit, rebuilt lakes and the curved air rebuilt on a 301 K column, Terluna's design case
 holds 301 K at a sunlight scale of 0.897, where the design case here took 0.970 for 295 K (8641746, b73fa08).
 
+**The lab's fit tool (December 2026).** `python/climate/gcm/longwave_fit.py` fits the table in the lab, with the
+copy of `lwr`, the reader of a run's state and the reference column beside it (`plasim_longwave.py`,
+`longwave_state.py`, `longwave_reference.py`). A layer's error is the copy's flux converging in the layer less the
+correlated-k model's on the reference column, and each term is the area-weighted mean error over land or over sea
+divided by the mean of (T/T_ref)⁴, which removes each mean error as `lw_correction` applies the table. The ground
+takes its own term, or its error joins the lowest layer's: the two sum to the net flux at the lowest layer's top,
+which the reference's flux at the ground leaves untouched, so that second table takes nothing from the reference
+at the ground and still brings the outgoing infrared to the reference's. On six lunar columns the scheme stands
+about as far below its line-by-line model at the lowest layer's top as at the ground, 1.4 to 2.0 and 1.3 to 1.8
+W/m², so the second table holds that offset in its lowest layer where the first holds it at the ground
+(`notes/reference_radiation.md`, "The reference on a column of the GCM"). The method departs from Terluna's routine
+in seven places, which the module states with their reasons: the reference column's lay-out; the mean-removing
+form of each term; the ground's share, which Terluna's routine passed to the top layer; flux convergence where
+Terluna differenced heating rates through two heat capacities; `lwr`'s emissivity in the reference; columns at
+single steps whose humidity is the step's own, weighted by area, where Terluna's were cloud-free 3-day means of the
+held humidity (defect A10); and residuals on a held-out half and by band of latitude. The product states the level
+set, the state fitted on, the lay-out, the reference's identity and the inputs' hashes, and its `calibration` is
+what the lab's writer takes. Reproduction (`lab/validation/longwave_fit_tool.json`): on the 60 records of the
+lab's Earth fit the tool returns each of that table's 22 terms within 0.0004 W/m², and on the 2,083 lunar
+columns of the lab's lay-out reading its errors by layer under the power lay-out within 0.005 W/m². A table of
+either kind is a calculation until a run reads it.
+
 **Improvement, in order.** (1) Refit for each state, level set and convection scheme, as Terluna now does;
 (2) carry humidity in the correction; (3) replace Sasamori's scheme with a reduced correlated-k scheme
 built from the same spectroscopy.
