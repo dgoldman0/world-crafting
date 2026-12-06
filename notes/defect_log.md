@@ -84,7 +84,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B15 | PlaSim | No CO₂ or O₂ in the shortwave bands | 10-14, 6a16d63 | `NGASBANDS` (`--gas-bands`, on), 55e5020 | With B14, 292.0 K (−2.9 K), 7.6% less rain | Fixed | R |
 | B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody that `solarini` lays on PlaSim's own wavelengths and integrates over the star file's: 0.274 for the unfiltered Sun, where PlaSim's Earth value is 1.0, and 0.214 for the Open Moon's filtered Sun; water continuum fitted on Earth | 09-25, 0a33f3c; the cause in the code 12-02, on the lab's Earth control | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration; an Earth-like control states `RAYSCALE` as the reciprocal of the coded coefficient, 3.6522 for the lab's Sun | Uncalibrated run passed 310 K; the Earth control at `RAYSCALE` 1 held 5.0 K more over years 6–10 than at 3.6522 | Calibrated on the Open Moon; restored by the stated scale on the Earth control; a patch to `solarini` is proposed | R, L |
 | B17 | PlaSim | Lacis–Hansen water absorptivity fitted to Earth's water paths | 09-29, be50d8b | `SWH2OSCALE` (1.292): calibration | Air absorbed 8 points too little; fix cut rain 18% | Calibrated | R |
-| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22); the lab's tool fitted two tables (12-05); under the one without the ground's term `base` settles 15.6 K colder, and the table leaves 10 W/m² at the top of that state (12-06, `lab` section 23); under it 300.3 K holds at a sunlight scale of 0.9925, where the table leaves 6 W/m² at the top, and a table fitted there asks for a scale near 1.03, beyond the shield's light (12-06, `lab` section 24); by arithmetic on the three states rows held fixed leave at most 1.9 W/m² at the top, where rows scaled with T⁴ leave 5.7 to 15.4 W/m², and neither form holds by layer (12-06, `lab` section 25); on the Earth control fixed rows leave at most 0.6 W/m² at the top where rows scaled with T⁴ leave 3.2 W/m², exponents up to 3 pass, and fixed rows leave 7 W/m² in the lowest layer of the southern polar band where scaled rows leave 4 W/m² (12-06, `lab` section 26); run at the shield's full light under a table fitted on the held state, the baseline configuration heads for 298.7 K with rows scaled with T⁴ and 298.2 K with rows held fixed, 1.6 and 2.1 K short of 300.3 K, each table holding on its run's state, and on Earth rows held fixed hold at the top and leave 7.5 W/m² in the lowest layer of the southern polar band (12-06, `lab` section 27) | R, L |
+| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22); the lab's tool fitted two tables (12-05); under the one without the ground's term `base` settles 15.6 K colder, and the table leaves 10 W/m² at the top of that state (12-06, `lab` section 23); under it 300.3 K holds at a sunlight scale of 0.9925, where the table leaves 6 W/m² at the top, and a table fitted there asks for a scale near 1.03, beyond the shield's light (12-06, `lab` section 24); by arithmetic on the three states rows held fixed leave at most 1.9 W/m² at the top, where rows scaled with T⁴ leave 5.7 to 15.4 W/m², and neither form holds by layer (12-06, `lab` section 25); on the Earth control fixed rows leave at most 0.6 W/m² at the top where rows scaled with T⁴ leave 3.2 W/m², exponents up to 3 pass, and fixed rows leave 7 W/m² in the lowest layer of the southern polar band where scaled rows leave 4 W/m² (12-06, `lab` section 26); run at the shield's full light under a table fitted on the held state, the baseline configuration heads for 298.7 K with rows scaled with T⁴ and 298.2 K with rows held fixed, 1.6 and 2.1 K short of 300.3 K, each table holding on its run's state, and on Earth rows held fixed hold at the top and leave 7.5 W/m² in the lowest layer of the southern polar band (12-06, `lab` section 27); the design configuration with Terluna's cold-cloud factors, run at full light under the same fixed rows, stands at 291.1 K in its tenth year, 9.2 K short and still cooling, with 1.6 mm/day of rain, the table holding at the top of that state and leaving up to 6.9 W/m² in a layer (12-06, `lab` section 29) | R, L |
 | B19 | PlaSim | Liquid-water optics for all cloud | 10-17, 9e30a1f | `NICEOPT` (`--ice-optics`, off); for the cold cloud's water and crystals at the world's gravity, `ZICEWF` and `ZICERF` (1 on every level): the lab's series, patch 26, after Terluna's factors of 20 October 2026 (f9994921); `switches.cold_cloud`, off by default | High cloud's net warming 12.4 → 5.7 W/m² | Opt-in | R |
 | B20 | PlaSim | Saturation over liquid at all temperatures; Earth's spacing of the top levels | 10-17, 9e30a1f | None | High cloud starts at 136–149% of ice saturation | Open | R |
 | B21 | PlaSim, CM1 | Constant gravity and a thin shell in the dynamics | S | None | Not quantified; g is 5.4% lower at 48.6 km; the air over a square metre of ground exceeds p_s/g by about 12% | Open | S, V, P |
@@ -117,6 +117,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B48 | PlaSim, the simplified Betts–Miller scheme with the cloud rule | The cloud of a convecting column follows the gap between two Earth values: `mksbm` relaxes the column toward `RH_BM` of saturation, and `mkclouds` forms stratiform cover above `rcrit`, 0.85 or more | 12-03, `lab` ca6c3ed | None adopted; `RH_BM` is being fitted on Earth at 0.74 and 0.78, with and without the mixing | On ten levels the corrected control settles at 297.58 K at `RH_BM` 0.7 and at 282.32 K at 0.83, against Kuo's 291.88 K and an observed 288.0 K; 0.13 of reference humidity moves the surface by 15.3 K | Open; the fit is under way | L |
 | B49 | PlaSim, sea ice | The ice's thickness built from its cover with constants keyed to Earth's hemispheres and calendar months: `make_ice_thickness` gives the north 0.25 to 3.0 m times a monthly factor of 0.876 to 1.175 and the south 0.25 to 0.5 m | 12-03, `lab` 2d83d1c | None; the registry holds no entry, and the writer has no setting for a prescribed sea | The nine fixed-sea Earth runs of 3 December took their ice's thickness from it; its part in their readings is unread | Open | L |
 | B50 | PlaSim, the Earth control | The clear sky sends 13 to 15 W/m² too little infrared to space with the sea at its observed temperature: 253.1 to 255.0 W/m² across nine runs against CERES's 268.1 | 12-03, `lab` 42565d6 | None; the cause is divided in part: 2.2 to 3.3 W/m² the longwave scheme's at the top (B18), 10.0 to 11.2 W/m² the model's state, which a run under the corrected cooling leaves at 8.6 to 10.1 W/m² (12-05) | Under Kuo's scheme the sea takes 7.0 W/m² against an observed 0.71, and a reference humidity fitted to the sea's balance makes the cloud reflect 15 to 16 W/m² more sunlight than observed | Open | L |
+| B51 | PlaSim under a star file, the Earth control and the Open Moon | Snow-free land reflects one value in each solar band everywhere: with a star file the shortwave reads the fields of codes 175 and 176, which a run the lab writes fills from `DGROUNDALB`, and Earth's albedo map (code 174) is read and left unused, so the Earth control's land stands at 0.203 and the Open Moon's at the scenario's 0.2 | 12-06, the scoping study of a land albedo map (`lab/design/land_albedo.md`) | None; a map as surface fields of codes 175 and 176 is sized there | Uncomputed on Earth; on the Open Moon each 0.01 of land albedo is worth 0.16 to 0.24 K by arithmetic on a held run, and class albedos put the land's mean between 0.13 and 0.24 | Open | L |
 | C1 | GCM runner | Solar spectrum beyond 2.73 µm held at its last value | 09-25, d73482c | Blackbody tail; band-split guard | 86% of sunlight in the near IR; >320 K | Fixed | R, V |
 | C2 | CM1–GCM check | GCM's missing sunlight booked as reflection | 09-29, be50d8b retracts 36e29c4 | Each model's own arriving sunlight | A false "reflects too much" finding | Fixed | R |
 | C3 | Twilight ledger | Sky model's channels overstate absorbed energy by 58%; ledger's first channels put near-IR sunlight too high | 10-14, 2ac4359 and 55e5020 | 10,697 channels keeping heights | First two 20-year GCM tests used the old terms | Fixed | R |
@@ -1217,6 +1218,23 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   calculation on sixty snapshots or records a state under a clear sky, each state formed under a T⁴ table or under
   none; the reading supports a design run under a table fitted on its own state with rows held fixed and leaves a
   correction that follows the state to later work, from other information than a layer's own.
+- **The design configuration at the shield's full light** (L; `lab/design/gap_series.md`, section 29;
+  `lab/validation/design_at_bound.json`). One run from the start of section 27's `fixed`, under the same table of
+  rows held fixed (2552a2e0…95e5, `NLWCEXP = 0`) at a sunlight scale of 1.00, took the settings of the study's
+  `design_corrected` (patch 23's conversion of the damping times, the top friction at 546.4 and 2,732 days, the
+  nonlocal boundary layer) and the cold cloud's factors of patch 26 as Terluna fitted them on its climate under
+  the earlier table (2026-12-06; rules `90bc47e`). The year-end rule asked for more sunlight in every year and the
+  run stayed at 1.00 for ten model years, cooling in each: the tenth year stands at 291.06 K, 9.25 K below 300.31
+  K and 7.49 K below `fixed`, with a net flux of −5.94 W/m² that follows no line on the temperature, so the level
+  is a range from borrowed feedbacks, 283.6 to 287.9 K. Over years 9 and 10 the rain is 1.62 mm/day (1.70 over
+  land, 1.50 over sea) against 2.37 mm/day in `fixed`; the cover is 0.347 against 0.474, with 0.064 against 0.251
+  at σ 0.119; and the cloud's longwave and shortwave effects are 33.7 and −49.8 W/m² against 22.6 and −28.0 W/m²,
+  16.0 W/m² taken from the planet where `fixed` loses 5.4 W/m². On the run's own tenth year the table holds at the
+  top, leaving −0.34 and −0.08 W/m² over land and over sea, and leaves up to 6.9 W/m² in a layer, 9.2 K below its
+  fitted state. The first year came as the sum of the two earlier readings of the settings and of the factors;
+  years 9 and 10 stand 2.2 to 3.4 K below what that sum predicted. One realization, ended still cooling by 1.0 K a
+  year, the five settings changed together. The factors as they stand are a calibration of the earlier table's
+  climate; their fit for the lab's own climate, and which design quantity moves, stay open with the author.
 
 ### B19. PlaSim: liquid-water optics for all cloud (R; opt-in)
 
@@ -2039,6 +2057,26 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   reference against the observed sky.
 - **Status.** Open. Each run is one realization at T21 on the ten levels, and the reference is a calculation: on
   six columns it stands within 1.24 W/m² of its line-by-line model at the top.
+
+### B51. PlaSim under a star file: snow-free land at one albedo in each band, Earth's map unused (L; open)
+
+- **Defect.** Under a star file ExoPlaSim's shortwave reads two band albedos, below and above 0.75 µm, which over
+  snow-free land are the fields of codes 175 and 176 (`radmod.f90`, 848–851 and 2046–2071; `landmod.f90`,
+  306–325). A run the lab writes fills both from `DGROUNDALB`, so the Open Moon's land reflects the scenario's 0.2
+  in both bands, a stated placeholder, and the Earth control's land the built-in ground's 0.203 everywhere: its
+  diagnostic output reads Earth's albedo map (code 174), fills the two band fields internally, and the shortwave
+  leaves the map unused.
+- **Found** on 2026-12-06 by reading the pinned source and two runs' diagnostic output in the scoping study of a
+  land albedo map (`lab/design/land_albedo.md`, section 2).
+- **Effect.** Uncomputed on the Earth control, whose calibrations were fitted on the state this land produced. On
+  the Open Moon, by arithmetic on the confirming run's years 5 and 6 with no run made, each 0.01 of land albedo is
+  worth 0.30 to 0.46 W/m² of absorbed sunlight and 0.16 to 0.24 K, and class albedos from one published table put
+  the land's mean between 0.13 and 0.24, so the settled surface stands between 1.6 K warmer and 0.9 K cooler than
+  under 0.2.
+- **State.** Open. A map enters as surface fields of codes 175 and 176 with a tool for restart files; a bracket of
+  three runs at the shield's full light comes first, in the design configuration (`PLAN.md` on main). Whether the
+  Earth control takes Earth's albedo in two bands stays the author's decision, since it changes the state on which
+  the control's calibrations were fitted.
 
 ## (c) Defects in Terluna's own work
 
