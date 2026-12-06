@@ -257,15 +257,24 @@ def test_the_air_takes_each_gas_in_either_form():
 def test_the_airs_majority_gas_and_condensable_enter_the_planet_record():
     """The majority gas is the dry gas of the largest mole fraction, and the condensable the scenario's own or
     water where it states none: the Open Moon's air is nitrogen's with water, an air of 60% oxygen is oxygen's,
-    one of 95% CO2 is CO2's, and a scenario that states methane keeps it."""
+    one of 95% CO2 is CO2's, and a scenario that states methane keeps it. The share of nitrogen and oxygen is
+    the sum of their mole fractions in the dry air: 0.9898 on the Open Moon, 0.9903 in Earth's control, and 0.60
+    in an air of 40% nitrogen, 20% oxygen and 39% CO2."""
     record = derive.planet(MOON, OPEN_MOON)
     assert (record['air_majority_gas'], record['air_condensable']) == ('N2', 'H2O') == \
         (derive.majority_gas(OPEN_MOON), derive.condensable(OPEN_MOON))
+    fractions = derive.mole_fractions(OPEN_MOON)
+    assert record['air_n2_o2_share'] == derive.n2_o2_share(OPEN_MOON) == fractions['N2'] + fractions['O2']
+    assert record['air_n2_o2_share'] == pytest.approx(0.98985, abs=1e-5)
+    assert derive.n2_o2_share(CONTROL) == pytest.approx(0.99026, abs=1e-6)
     forms = {k: v for k, v in OPEN_MOON['air'].items() if k not in ('o2_partial_pressure_pa', 'ar_per_n2')}
     air = lambda **stated: {**OPEN_MOON, 'air': {**forms, 'o2_mole_fraction': 0.2, 'ar_mole_fraction': 0.01, **stated}}   # noqa: E731
     assert derive.majority_gas(air(o2_mole_fraction=0.6)) == 'O2'
     assert derive.majority_gas(air(co2_ppm=950000.0, o2_mole_fraction=0.001)) == 'CO2'
     assert derive.majority_gas(air(ar_mole_fraction=0.7)) == 'Ar'
+    mixed = air(co2_ppm=390000.0)                               # 40% N2, 20% O2, 39% CO2 and 1% Ar
+    assert derive.majority_gas(mixed) == 'N2' and derive.n2_o2_share(mixed) == pytest.approx(0.60)
+    assert derive.n2_o2_share(air(ar_mole_fraction=0.06)) == pytest.approx(0.9396)
     assert derive.condensable(air(condensable='CH4')) == 'CH4'
     for stated in ('unchosen', '', 2):
         with pytest.raises(SpecError, match='a substance by name'):

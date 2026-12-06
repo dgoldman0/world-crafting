@@ -649,7 +649,8 @@ def context(v: dict, quantities: dict) -> dict:
     the case's resolved settings."""
     planet = derive.planet(v['world'], v['scenario'])
     q = {k: planet[k] for k in ('gravity_m_s2', 'scale_height_over_radius', 'chapman_horizon', 'column_mass_kg_m2',
-                                'capillary_factor', 'soil_factor', 'air_majority_gas', 'air_condensable')
+                                'capillary_factor', 'soil_factor', 'air_majority_gas', 'air_n2_o2_share',
+                                'air_condensable')
          if planet.get(k) is not None}
     q.update(quantities)
     return dict(q=q, world=copy.deepcopy(v['world']), scenario=copy.deepcopy(v['scenario']),

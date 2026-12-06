@@ -225,7 +225,10 @@ def test_the_case_records_its_key_its_run_and_the_registrys_checks(written, tmp_
         assert header['registry_context']['q'] == dict(gravity_m_s2=gravity, cm1_build_gravity_departure=0.0,
                                                         cm1_damping_clearance_m=record['values']['scaled'][
                                                             'damping_base_m'] - record['values']['scaled']['height_m'],
-                                                        air_majority_gas='N2', air_condensable='H2O')
+                                                        air_majority_gas='N2', air_condensable='H2O',
+                                                        air_n2_o2_share=derive.n2_o2_share(
+                                                            header['registry_context']['scenario']))
+        assert 0.98 < header['registry_context']['q']['air_n2_o2_share'] < 1.0
         checks = header['registry']
         assert checks['stops'] == [] and checks['warnings'] == [] and checks['holding'] == []
         assert sorted(u['id'] for u in checks['unevaluated']) == ['B21', 'B22', 'cm1-soil-day']

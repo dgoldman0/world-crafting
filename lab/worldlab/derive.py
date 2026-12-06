@@ -43,7 +43,8 @@ def planet(world: dict, scenario: dict, *, exoplasim: dict | None = None) -> dic
     record = dict(gravity_m_s2=g, rotation_rate_rad_s=rotation_rate(world), solar_day_days=day,
                   exoplasim_rotationperiod_days=exoplasim_rotationperiod_days(world),
                   partial_pressures_bar=pressures, mole_fractions=fractions, molar_mass_g_mol=molar_mass,
-                  air_majority_gas=majority_gas(scenario), air_condensable=condensable(scenario),
+                  air_majority_gas=majority_gas(scenario), air_n2_o2_share=n2_o2_share(scenario),
+                  air_condensable=condensable(scenario),
                   zgasw=zgasw(fractions), specific_gas_constant=specific_gas_constant(molar_mass),
                   capillary_factor=capillary_factor(g), soil_factor=None if day is None else soil_factor(day),
                   stated=stated)
@@ -201,6 +202,13 @@ def majority_gas(scenario: dict) -> str:
     air-majority-gas)."""
     fractions = mole_fractions(scenario)
     return max(fractions, key=fractions.get)
+
+
+def n2_o2_share(scenario: dict) -> float:
+    """The share of nitrogen and oxygen together in the dry air's mole fractions, the rest being its minor gases,
+    argon and CO2 (registry entry air-minor-gases)."""
+    fractions = mole_fractions(scenario)
+    return fractions['N2'] + fractions['O2']
 
 
 def condensable(scenario: dict) -> str:
