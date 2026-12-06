@@ -1,0 +1,65 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the scheme's longwave error by layer set against each column's own layer temperature and vapour path, within and across the five states that hold a reference pass under the power lay-out, three lunar and two of the Earth control, and a few forms of a correction that follows the state, each fitted on some states and tested on the others. Arithmetic on stored states and stored reference fluxes: no model run, no reference pass, and lab code and model code unchanged",
+ "made": "2026-12-06",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "standing": "the rules alone: this file was committed with its rules before any number of the reading was formed, and the results join them at the next commit",
+ "rules": {
+  "fixed": "written and committed before any number of this record was formed. Known when they were written: the mean errors by layer on the five states and what rows under one exponent from 0 to 4 leave between them (lab/validation/longwave_correction_form.json and longwave_correction_form_earth.json), with the exponent of 8.4 to 8.6 that the states' mean errors follow at sigma 0.119. No relation by column and no form beyond one exponent for every row had been computed",
+  "decision": "whether a correction that follows the state is needed, what it would depend on in each layer, and whether it is designed before the Open Moon's design run or after it",
+  "criterion": {
+   "text": "a candidate form serves where, fitted on two of the Moon's states, it leaves at most 2.5 W/m2 in the mean at the top over land and over sea, and at most 2.5 W/m2 in the mean of every layer, on the third; the same is read on Earth's pair and across the worlds, beside it",
+   "bound_w_m2": 2.5,
+   "as_applied": "a layer's mean is taken over land and over sea apart, as the top's is, and the top is the sum of the layers' mean residuals. A form serves where the bound holds under each of the three choices of the state left out; each choice is stated. On Earth the same reading is made on the pair in both directions, with the ground's own term among the rows. Across the worlds it is made on the layers whose bounds the two level sets share and on their sum, since the layers below differ"
+  },
+  "states": {
+   "moon": "the three lunar states of lab/validation/longwave_correction_form.json: `base` (305.2 K), the held state (300.2 K) and the refit run (289.5 K); 122,880 columns each, the 60 own-step snapshots of a year, fifteen levels; the error by layer with the ground's error joined to the lowest layer's, as the lunar tables hold no term for the ground",
+   "earth": "the two states of lab/validation/longwave_correction_form_earth.json that hold a pass under the power lay-out: A, the fixed-sea Kuo run without a table, and B, the same run under the Earth table; 122,880 columns each, 60 records, ten levels; the error by layer and the ground's own",
+   "weights": "the area of each column; land and sea by the land share, as lw_correction tells them apart; where states are pooled each state carries equal weight"
+  },
+  "quantities": {
+   "error": "the off-line copy of lwr without a table, less the reference under the power lay-out, as flux converging in the layer, W/m2: the columns of the two earlier records",
+   "temperature": "the layer's own temperature, K; for Earth's ground row the surface temperature",
+   "vapour_path": "the layer's own, u = q dsigma p_s / g, kg/m2, with the humidity floored at zero, and the path above the layer, the sum of u over the layers above it, which the top layer lacks. Logarithms and powers take the path plus 1e-6 kg/m2"
+  },
+  "step_1": {
+   "within_a_state": "for each state, layer and surface, weighted least squares of the error, with an intercept, on the layer's temperature; on the logarithm of its own vapour path; on the logarithm of the path above it; on the temperature with each of the two logarithms. Stated: the slopes, the share of the error's weighted variance that each explains, the standard deviations, and the correlation of the temperature with each logarithm",
+   "between_states": "the slope of the states' means, the change of the mean error over the change of the mean temperature and over the change of the mean logarithm of each path, for each step (305.2 to 300.2 K and 300.2 to 289.5 K on the Moon, A to B on Earth), beside the slopes within the states",
+   "whether_the_relation_holds": "each regression fitted within one state is applied to the columns of each other state of its world, and its mean residual there is set beside the change of the mean error between the two states, which rows held fixed leave whole. In a layer where that change exceeds 1 W/m2, the relation found within a state is read as the one that holds between states where it removes half of the change or more",
+   "earths_ground": "the ground row is regressed on the surface temperature alone"
+  },
+  "step_2": {
+   "forms": {
+    "fixed": "baseline: each row a number, r",
+    "T4": "baseline: r (T / T_ref)^4, T_ref the fit sample's mean temperature of the layer, as patch 09 applies its table",
+    "T": "r (T / T_ref)^n with an exponent n of its own for each row, between -20 and 40",
+    "V": "r (v / v_ref)^m with an exponent m of its own for each row, between -3 and 3; v is the layer's own vapour path or the path above it, whichever explains the larger share of the error's variance in step 1 on the fit states, their shares averaged; the top layer takes its own path. v_ref is the fit sample's geometric mean of v",
+    "TV": "r (T / T_ref)^n (v / v_ref)^m, with the two exponents of its own for each row and v as in V"
+   },
+   "rows": "a row is a layer over land or over sea, as the tables hold them. On Earth the ground row follows the surface temperature under T4, T and TV and stays a number under V",
+   "fit": "by column: on the columns of the fit states, the exponents that make the weighted sum of squared residuals smallest, with r set so that the mean residual of the fit sample over the surface is zero, as the fit tool sets each term. An exponent that ends on a bound is stated",
+   "fit_to_the_means": "beside it, for T and V on the Moon, where two states are fitted: the exponent and r under which the mean residual over the surface is zero on each of the two fit states. Where their mean errors differ in sign, or no exponent inside the bounds does so, the row stays a number, the mean of the two",
+   "tests": {
+    "moon": "fit on two states and test on the third, under each of the three choices",
+    "earth": "fit on A and test on B, and the reverse, by column alone, one state being fitted",
+    "across_the_worlds": "in the layers whose bounds the level sets share: fit on the Moon's three states pooled and test on A and on B; fit on A and B pooled and test on each lunar state"
+   },
+   "stated": "for each form and test: the mean residual at the top over land and over sea, the largest mean residual in a layer over land and over sea with its level, and the residual by layer; beside them the mean residual that the form leaves on each of its own fit states, the exponents, and the count of fitted numbers"
+  },
+  "integrity": [
+   "the errors and temperatures of the new extract equal those of the two earlier calculations, column by column",
+   "the two baselines fitted on one state return the residuals of lab/validation/longwave_correction_form.json and longwave_correction_form_earth.json at exponents 0 and 4 within 0.0005 W/m2",
+   "each lunar state's mean vapour column, the sum of the layers' paths, returns the two lunar records' within 1%; Earth's is stated beside the records' code 230",
+   "a regression of step 1 is returned by an independent solver on one row of each world"
+  ],
+  "limits_known_beforehand": [
+   "each state formed in a run under a table of the T^4 form, or under none",
+   "Earth's two states differ mostly in the upper air, with the sea at its files and under 1 K between them at the surface",
+   "the fits use each state's sixty snapshots or records under a clear sky",
+   "within a state the temperature and the vapour of a layer vary together, so the shares of variance they explain overlap",
+   "a row times a power keeps its sign, so a form of this family follows no row whose error changes sign",
+   "with two states fitted, a row of two numbers fitted to the means passes through both by construction, and its test is the third state alone",
+   "the reference is a calculation, read beside its line-by-line model on the first lunar state and on A alone"
+  ]
+ }
+}
