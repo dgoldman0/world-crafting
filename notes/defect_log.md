@@ -66,6 +66,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | A13 | CM1 r22.0 | The restart files keep none of the radiation's diagnostics, so a restarted run writes the fluxes at the top and the ground, the cloud's forcing and fraction and the Sun's angles unset until its next radiation call | 11-18, the lab's fix of A12 | None | The model's state and every output after the next radiation call agree with the run done whole; the field outputs and domain means a run writes between a restart and that call carry the unset values. Checked on 11-29: no record behind Terluna's radiation readings fell inside the interval, so the paper leaves it out of its count | Open; met by no lunar reading | L |
 | A14 | ExoPlaSim 3.4.2 | Two clocks: the dynamics, and the physics' tendencies they carry, step `sidereal_day/ntspd` seconds (`delt` = 2π/`ntspd` in units of the rotation, `ww` = 2π/`sidereal_day`), while the physics' own clock, the surface, the slab sea and the Sun step `deltsec` = `day_24hr`/`mtspd` (plasim.f90) | 11-18, the lab's column driver | `NDYNSTEP` via `dynamics_step` (`plasim`): the lab's series, patch 22, steps the dynamics by the physics' step, `delt` = `ww` × `deltsec` | 0.27% on Earth's control; on the Moon the air advances 1,651 s a step against the ground's, the sea's and the Sun's 1,800 s, so that it lives a 27.3-day day under a 29.5-day Sun; on a 1.026-day Mars 0.50% more than the ground, where `ntspd` rounds the solar day's steps down. Each part balances its own rates, so the error falls on timing. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 0.53 K cooler over years 6–10 of ten, with 5.7% less column vapour and its rain within the noise | Fixed in the lab's series, opt-in; sized on the Open Moon; its default and the paper's count are the author's; open upstream | L |
 | A15 | ExoPlaSim 3.4.2 | PlaSim turns each damping time τ into a rate of its scaled time with the 24-hour day, `day_24hr/(TWOPI*τ)`, while its scaled time runs on the sidereal day (`ww` = 2π/`sidereal_day`), so a stated τ acts over τ × `sidereal_day`/`day_24hr` of real time: the horizontal diffusion's four times, the Rayleigh friction `tfrc`, the Newtonian cooling `restim` and the top sponge `dampsp` (plasim.f90) | 11-29, the review of every use of the step for patch 22 | `NDAMPTIME` via `damping_times` (`plasim`): the lab's series, patch 23, converts each of the seven times with the sidereal day, `sidereal_day`/(2π τ) | 0.27% short on Earth's control and 2.6% long on Mars; 27.3 times long on the Moon, where the diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21 act over about 5.5, 30, 153 and 2.7 days and Terluna's friction of 20 and 100 days over 546 and 2,732. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 7.5 K cooler over years 6–10 and 10.5 K cooler once near level by year 30, with no frozen surface, the flow aloft nearly stopped and the sea site's rain moved into the night; three quarters of the cooling comes through the top levels' friction | Fixed in the lab's series, opt-in; sized on the Open Moon, with its parts, its settling and a sweep of the times; the Open Moon's study takes it with the diffusion at its stated times and the friction stated at the lengths it acted over, and the paper's version 2 counts it (30 November 2026); the model's default stays PlaSim's conversion; open upstream | L |
+| A16 | PlaSim (`lwr`) | The surface's reflected infrared, (1 − ε) of the downward flux at the ground, enters the upward flux at each layer's top and stays out of the ground's own net flux, so the ground keeps what the lowest layer loses | 12-05, the lab's reading of the lunar longwave correction (section 22) | None; a refitted `lwcorr.dat` could give the ground a row | Over the Open Moon's sea (ε 0.98) 9.7 W/m², most of the sea's excess over land in B18's lowest row; on Earth about 6 W/m² over sea, its part in B50's 7.0 W/m² of uptake unread | Open; found by reading, with no run | L |
 | B1 | CM1 | `g = 9.81` in dynamics, RRTMG, CAPE and Morrison; Morrison fall speeds and caps at Earth's g | 09-27, 16319e1 | `TERLUNA_G` build constant, which the namelist's `world_g` replaces in the lab's series (patch 06, default the build's value); fall speeds × (g/9.81)^((B+1)/3) | Required for any lunar run | Fixed | R |
 | B2 | WRF-ELEC NSSL | `gr = 9.8` twice; fall-speed laws at Earth's g | 10-02 a21a615; 10-04 6027230 | `TERLUNA_G`, still compiled in beside the lab's patch 06; same scaling | Required | Fixed | R |
 | B3 | WRF-ELEC NSSL | Rain and cloud-ice ventilation tied to Earth fall-speed coefficients | 10-06, 1fa7f41 | Scaled at 11 places; no switch | Lunar rain evaporated 1.3–1.5× too fast | Fixed | R |
@@ -83,7 +84,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B15 | PlaSim | No CO₂ or O₂ in the shortwave bands | 10-14, 6a16d63 | `NGASBANDS` (`--gas-bands`, on), 55e5020 | With B14, 292.0 K (−2.9 K), 7.6% less rain | Fixed | R |
 | B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody that `solarini` lays on PlaSim's own wavelengths and integrates over the star file's: 0.274 for the unfiltered Sun, where PlaSim's Earth value is 1.0, and 0.214 for the Open Moon's filtered Sun; water continuum fitted on Earth | 09-25, 0a33f3c; the cause in the code 12-02, on the lab's Earth control | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration; an Earth-like control states `RAYSCALE` as the reciprocal of the coded coefficient, 3.6522 for the lab's Sun | Uncalibrated run passed 310 K; the Earth control at `RAYSCALE` 1 held 5.0 K more over years 6–10 than at 3.6522 | Calibrated on the Open Moon; restored by the stated scale on the Earth control; a patch to `solarini` is proposed | R, L |
 | B17 | PlaSim | Lacis–Hansen water absorptivity fitted to Earth's water paths | 09-29, be50d8b | `SWH2OSCALE` (1.292): calibration | Air absorbed 8 points too little; fix cut rain 18% | Calibrated | R |
-| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open | R |
+| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22) | R, L |
 | B19 | PlaSim | Liquid-water optics for all cloud | 10-17, 9e30a1f | `NICEOPT` (`--ice-optics`, off); for the cold cloud's water and crystals at the world's gravity, `ZICEWF` and `ZICERF` (1 on every level): the lab's series, patch 26, after Terluna's factors of 20 October 2026 (f9994921); `switches.cold_cloud`, off by default | High cloud's net warming 12.4 → 5.7 W/m² | Opt-in | R |
 | B20 | PlaSim | Saturation over liquid at all temperatures; Earth's spacing of the top levels | 10-17, 9e30a1f | None | High cloud starts at 136–149% of ice saturation | Open | R |
 | B21 | PlaSim, CM1 | Constant gravity and a thin shell in the dynamics | S | None | Not quantified; g is 5.4% lower at 48.6 km; the air over a square metre of ground exceeds p_s/g by about 12% | Open | S, V, P |
@@ -408,6 +409,11 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   2026-08-19, state the fault and fix it, and the fix is unmerged, so the released model and `master` keep the
   fault. The lab's issue #71, posted on 2026-11-11, was closed by the maintainer the same day as redundant with
   them; `models/exoplasim/upstream-held-humidity.md` keeps its text.
+- **In snapshot output** (L; `lab/validation/lunar_longwave_layout.json`, `copy_against_the_records`). With
+  `NSNAPSHOT` on, code 133 is the same held field: it changes every `NSTPW` steps of the model's own step count and
+  holds zeros until the first change, so in an hourly rerun on steps of 30 minutes one snapshot in 143 holds its own
+  step's humidity. Two steps after a change an off-line copy of `lwr` already stands 1.8 W/m² root mean square from
+  the run's clear-sky outgoing infrared, against 0.10 W/m² at the change itself.
 
 ### A11. CM1 r22.0: the MM5 surface layer writes its roughness lengths over land from unset memory (L)
 
@@ -648,6 +654,26 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   for about 304.8 K, which puts the sunlight scale for 301 K near 0.91, an estimate. Its largest wind rises to 82%
   of the advective limit by year 28, and its kinetic spectrum keeps the stated diffusion's cut, beside the Earth
   control's.
+
+### A16. PlaSim: the surface's reflected infrared stays with the ground (L; open)
+
+- **Defect.** At the end of `lwr` the block that corrects for a surface short of black takes (1 − ε) of the
+  downward infrared at the ground and adds it, through the transmissivity to the surface, to the upward flux at the
+  top of each layer, in a loop that stops above the ground (`radmod.f90` of the pinned source, lines 2441 to 2449).
+  The ground's own net flux therefore counts the whole downward flux as absorbed, and the lowest layer loses the
+  reflected share that the ground keeps.
+- **Found** on 2026-12-05 in the reading of the lunar longwave correction (`lab/design/gap_series.md`, section 22;
+  `lab/validation/lunar_longwave_layout.json`, `noticed`); the block was read again in the pinned source for this
+  entry.
+- **Effect.** Over the Open Moon's sea, at an emissivity of 0.98, the ground keeps 9.7 W/m² on the lab run's
+  columns. Against the reference under the power lay-out the copy of `lwr` cools the lowest layer 12.1 W/m² too much
+  over sea and 1.1 W/m² over land, and its ground takes 9.3 and 1.1 W/m² too much, so this term holds most of both
+  contrasts and likewise of the 16 against 6 W/m² in B18's first numbers. The lunar fit leaves the ground's row at
+  zero, sets the lowest sea row to −11.4 W/m² and the top sea row 8.2 W/m² above the land's, and so passes the
+  sea's share to the top layer. On Earth 2% of the 310 W/m² of clear-sky infrared that reaches the ground is about
+  6 W/m², beside the 7.0 W/m² that the fixed-sea Kuo run's sea takes (B50); that relation is unread.
+- **Fix and status.** None. A refit of `lwcorr.dat` could give the ground its row; a change to `lwr` itself would
+  be a patch with its Earth control. Open, found by reading, with no run.
 
 ## (b) Earth constants, units, geometry and fitted forms in upstream code
 
@@ -1001,14 +1027,25 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   the scheme's outgoing infrared stands 2.2 to 3.3 W/m² below the reference's, by the lay-out of the humidity inside
   each reference layer (B50). The lunar tables of `NLWCORR` belong to lunar columns, so Earth takes a fit of its
   own.
-- **A caution on the lunar numbers** (L; the same record, `checks`). The lunar comparison laid its reference column
-  out with Terluna's `gcm_column_levels`, which carries the humidity to the half levels along straight lines in
-  ln p. On the reference tool's Earth column that lay-out holds 3 to 10% more vapour than the ten-level state and
-  reads the outgoing infrared 3.2 to 12.5 W/m² low between 260 and 300 K, whereas a lay-out that keeps each layer's
-  mean with the humidity as a power of pressure inside it returns a finely layered column within 0.64 W/m². What
-  the lay-out moves in the lunar numbers by layer and in the tables fitted from them is unread. The lab's
-  `python/climate/gcm/plasim_longwave.py` imports the routine from a Terluna package that the lab lacks, so the
-  refit runs in Terluna alone for now.
+- **The lunar tables' reference reads low** (L; `lab/design/gap_series.md`, sections 20 and 22;
+  `lab/validation/lunar_longwave_layout.json`). Every table of `NLWCORR` was fitted against the correlated-k model
+  on a column laid out by Terluna's `gcm_column_levels`, which carries the humidity to the half levels along
+  straight lines in ln p and gives each reference layer the mean of its two levels. On fifteen levels that column
+  holds 1.3 to 3 times the state's vapour at σ 0.32 and 0.21 and 7 to 30 times in the two layers above, and on a
+  finely layered lunar column it reads the outgoing infrared 6 to 26 W/m² low between 270 and 316 K, whereas a
+  lay-out that keeps each layer's mean with the humidity as a power of pressure inside it stays within 1.2 W/m². The
+  table in each of the lab's lunar runs comes from Terluna's refit on year 19 of its turned design run. On that
+  fit's 1,447 columns, rebuilt within 0.0003 W/m² of the table's rows, the two lay-outs differ by 14.8 W/m² over
+  land and 15.4 W/m² over sea at the top and by 4.0 to 10.2 W/m² in the four layers from σ 0.44 to 0.12; 2,083
+  columns of the lab's own run give 16.4 and 16.9 W/m² and 4.9 to 11.1 W/m². Against the power lay-out PlaSim sends
+  1.9 to 4.0 W/m² too little infrared to space, where the fit read 10.8 to 11.4 W/m² too much, so the table takes
+  about 11 W/m² from the outgoing infrared where a few W/m² more are asked for. By the reading's rules, set
+  beforehand at Terluna's bound of 2.5 W/m² for a table, the lunar table takes a refit; the verdict is provisional
+  by those rules, since the power lay-out strays 1.4 W/m² on the known column at 308 K where they allowed 1.0. What
+  a refitted table does to the upper air, the cloud and the ground takes a GCM run. The lab's
+  `python/climate/gcm/plasim_longwave.py` imports the lay-out and two further routines from a Terluna package that
+  the lab lacks, so the lab's fit tool stops at its imports. On Earth's ten levels the same lay-out holds 3 to 10%
+  more vapour than the state and reads the outgoing infrared 3.2 to 12.5 W/m² low between 260 and 300 K.
 
 ### B19. PlaSim: liquid-water optics for all cloud (R; opt-in)
 
