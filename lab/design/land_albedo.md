@@ -280,12 +280,10 @@ Taken on 6 December 2026 (the author's decisions):
 4. **The map holds Terluna's cover rule as a stated input,** at a named commit, with BATS's band values, and the dry
    soils' brightness is given as a range of two maps, a dark and a bright, since that brightness is a design choice
    still to be made: 29 minutes of machine time for each map.
-
-One decision stays open: whether the Earth control takes Earth's albedo. A first probe is proposed [prop]: the
-fixed-sea control for fifteen model years with the model's own map of Earth's albedo (code 174), which the shortwave
-leaves unused today, written into both band fields, beside the same run under the uniform 0.203 (26 minutes on 4
-processes, no dataset to fetch). Where the land's absorbed sunlight, its temperature, the cloud and the rain move
-little, the control keeps its uniform land and the matter is closed; where they move, Earth's albedo in two bands from
-MODIS's white-sky values follows (1 to 2 days with a reader, and a download whose terms are reviewed first), which
-changes the state on which the control's calibrations were fitted. The choice touches the lab's one gate against
-measurement and is the author's.
+5. **The Earth control keeps its uniform land.** A probe ran the fixed-sea control for fifteen model years with the
+   model's own map of Earth's albedo in both band fields, beside its twin under the uniform 0.203 (gap_series.md,
+   section 30). By the criterion fixed beforehand little moved in the global means, and no mark against measurement
+   changed its band, so the control's land stays as it is and its calibrations keep the state they were fitted on.
+   Under those means the land's bands of latitude moved by several W/m² with opposite signs, the northern tropics'
+   land cooling by 0.67 K and the southern land taking 11% more rain; that reading stays on record under B51, and it
+   shows for the Open Moon that a map moves where the rain falls even where the global means hold.
