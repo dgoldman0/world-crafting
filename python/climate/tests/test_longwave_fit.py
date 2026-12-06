@@ -223,6 +223,15 @@ def test_a_run_folders_inputs_are_hashed(tmp_path):
     assert found['radmod_namelist'] == 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb'
 
 
+def test_the_command_line_takes_a_restart_for_each_file(tmp_path, capsys):
+    with pytest.raises(SystemExit):
+        lf.main([str(tmp_path), '--records', 'MOST.00006', 'MOST.00007', '--restart', 'MOST_REST.00005',
+                 '--dry-pressure', '101325', '--out', str(tmp_path / 'out')])
+    assert 'each file takes the restart it started from' in capsys.readouterr().err
+    with pytest.raises(SystemExit):                              # a snapshot file or records, one of the two
+        lf.main([str(tmp_path), '--restart', 'r', '--dry-pressure', '101325', '--out', str(tmp_path / 'out')])
+
+
 @needs_table
 def test_the_reference_pass_gives_each_columns_fluxes_alone_and_on_several_processes():
     keep = np.isin(np.arange(COLUMNS), [0, 1, 60, 61, 120, 121, 180, 181])      # land and sea at each of four steps

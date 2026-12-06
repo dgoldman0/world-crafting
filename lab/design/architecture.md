@@ -641,11 +641,12 @@ Four kernels were picked out, each called from Python:
 | The ledger's beam step (`python/climate/gcm/twilight.py`, `illumination/sky/solved_transport.py`): 412 of the step's 523 s | numba | 3–4 times faster with its loops reordered |
 | PlaSim's radiation, as the shortwave and longwave fits call it (`python/climate/gcm/plasim_shortwave.py`, `plasim_longwave.py`) | Python copies of `radmod.f90` | PlaSim's own patched routines, compiled from `models/exoplasim/`'s series, so that the fits run the model's own code |
 
-The longwave copy has been the lab's own since 2026-12-05, for many columns at once in NumPy: 12 s on 10 processes
-for the 7.5 million columns of ten Earth years, beside 6 min of reference for 122,880 columns. It returns the
-clear-sky fluxes of two runs within 0.003 and 0.007 W/m² in the mean (`notes/exoplasim.md`, "Offline copies of
-PlaSim's radiation, surface transfer and falling rain"), so the reference's pass holds the fit's time, and the
-compiled routine remains the way to run the model's own code where a switch outside the copy enters.
+The longwave copy has been the lab's own since 2026-12-05, for many columns at once in NumPy: the 7.5 million
+columns of ten Earth years are read and passed through it in 12 s on 10 processes, where the reference takes 6 min
+on 16 for 122,880 columns, nearly all of a fit's time. The copy returns the clear-sky fluxes of two runs within
+0.003 and 0.007 W/m² in the mean (`notes/exoplasim.md`, "Offline copies of PlaSim's radiation, surface transfer and
+falling rain"), and the compiled routine remains the way to run the model's own code where a switch outside the
+copy enters.
 
 The row loop of the correlated-k overlap (`python/atmosphere/radiative_convective/ck.py`) becomes NumPy
 array operations. The line absorption, already batched with FFTs, and the longwave, whose exponentials ran
