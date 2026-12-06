@@ -85,6 +85,14 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   300.3 K, where Terluna's design climate has stood since 17 November 2026 (Terluna `research/decisions.md`), in
   place of 301 K (the author's direction of 6 December 2026). Records made for 301 K before that day keep their
   figure.
+- The lab's target stage finds a lock, the knob value that holds a target, within one steered run, as
+  `lab/design/target_stage.md` sets out (the author's decisions of 6 December 2026). Every knob that follows a
+  target declares its bounds in its scenario with their basis, and the lab supplies no default and no general cap:
+  the Open Moon's sunlight scale runs from 0.80, the array's deepest dimming, to 1.00, the Sun's light through the
+  shield, while a study that seeks a star or an orbit for a world states its own range. A calibration that holds
+  only near the state it was fitted on is fitted with the world held at the target, and the lock follows. The thin
+  sea and its test wait for the waterworld work. The stage is built within stage 5 of the lab's plan, and each of
+  its validation runs starts at the author's word.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -827,14 +835,14 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     first guess and start, bounds declared with each knob and a verdict of out of reach, a calibration fitted with
     the world held at the target, and the cost stated before the start with one row kept from each search year. It
     estimates a lock at 43 to 49 minutes where the accepted design takes 3.8 to 5 hours, and it finds the thin sea
-    of little use on the Open Moon, whose air and vapour hold as much heat as its 50 m sea. The accepted design
-    stands until the proposal is accepted.
-  - **Open with the author:** the correction's form, first by a calculation of what rows held fixed leave by layer
-    on the three states (no machine time), then as a change of patch 09 with its tests and its Earth control; a
-    second round under the table fitted on the held state at a scale of 1.00 (29 minutes and 3 GB, then 11 minutes
-    and 16 GB), whose answer under rows scaled with T⁴ would again mix the table's form with the climate; which
-    quantity of the design moves should 300.3 K lie beyond the bound; and the proposal's five decisions (the
-    design, required bounds, the thin sea's test, the order of fit and lock, and the validation runs' order).
+    of little use on the Open Moon, whose air and vapour hold as much heat as its 50 m sea. The proposal was
+    accepted the same day, with its decisions (the decisions list above; `lab` 2005051).
+  - **Open with the author:** the correction's form, on which a calculation of what rows held fixed leave by layer
+    on the three states was started on 6 December 2026 (no machine time), a change of patch 09 with its tests and
+    its Earth control to follow its result at the author's word; a second round under the table fitted on the held
+    state at a scale of 1.00 (29 minutes and 3 GB, then 11 minutes and 16 GB), set aside for now, since under rows
+    scaled with T⁴ its answer would again mix the table's form with the climate; which quantity of the design
+    moves should 300.3 K lie beyond the bound; and the order of the target stage's validation runs.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
