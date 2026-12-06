@@ -175,6 +175,9 @@ def test_the_product_records_the_table_its_state_and_its_residuals(tmp_path, gro
                   seconds_a_column_a_process=0.05, processes=1)
     made = lf.product(s, HALF, SETTINGS, WORLD, passed, ground=ground, source=dict(run='synthetic'))
     assert made['schema'] == lf.SCHEMA and made['form']['ground'] == ground
+    assert sorted(made['producer']['code_sha256']) == ['longwave_fit.py', 'longwave_reference.py', 'longwave_state.py',
+                                                       'plasim_longwave.py']
+    assert all(len(v) == 64 for v in made['producer']['code_sha256'].values())
     cal = made['calibration']
     assert cal['half_levels'] == HALF.tolist() and len(cal['land']) == len(cal['sea']) == len(cal['temperature_k']) == N + 1
     if ground == 'own':

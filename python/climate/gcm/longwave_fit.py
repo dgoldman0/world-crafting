@@ -45,7 +45,8 @@ and why:
 
 The product is a JSON file whose `calibration` holds what `worldlab.exoplasim.Longwave` takes (the two rows, the
 temperatures and the half levels they are laid on), with `lwcorr.dat` as the writer's `longwave_table` writes it,
-the state the table was fitted on, the lay-out, the reference's identity, the residuals and the inputs' hashes.
+the state the table was fitted on, the lay-out, the reference's identity, the residuals, the inputs' hashes and
+the hashes of the four modules that made it.
 
 The lab's own module, written on 2026-12-05 from the script of the lab's Earth fit
 (lab/validation/earth_longwave_fit.json).
@@ -70,6 +71,14 @@ BAND_DEG = 30.0                # the width of the latitude bands the residuals a
 CLOUD_FREE = 0.01              # a column counts as free of cloud where no level's cover reaches this
 GROUND = ('own', 'lowest')
 _PASS: dict = {}               # the model and the columns of a reference pass, shared with forked workers
+
+
+def producer() -> dict:
+    """The product's producer as a code identity: the sha256 of the four modules a fit runs."""
+    here = Path(__file__).resolve().parent
+    names = ('plasim_longwave.py', 'longwave_state.py', 'longwave_reference.py', 'longwave_fit.py')
+    return dict(module='climate.gcm.longwave_fit',
+                code_sha256={name: hashlib.sha256((here / name).read_bytes()).hexdigest() for name in names})
 
 
 def errors(copy_net, reference_net) -> np.ndarray:
@@ -308,7 +317,7 @@ def product(states: dict, half, settings: pl.Settings, world: lr.World, passed: 
     groups = dict(all=np.ones(land.size, bool), land=land > 0.5, sea=land <= 0.5)
     sigma = pl.layers(half)[0]
     return dict(
-        schema=SCHEMA,
+        schema=SCHEMA, producer=producer(),
         what="the longwave correction by height for patch 09 of the lab's ExoPlaSim series (NLWCORR, lwcorr.dat), "
              'fitted on the columns of one run against the correlated-k model; W/m2 and K',
         calibration=dict(land=table['land'], sea=table['sea'], temperature_k=table['temperature_k'],
