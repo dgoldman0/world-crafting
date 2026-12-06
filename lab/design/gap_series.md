@@ -2646,6 +2646,299 @@ states that hold a pass under the power lay-out (arithmetic on stored states, un
 machine, no run), which settles which quantity such a form would take in each layer, and with it whether the form is
 designed before the design run or after it.
 
+## 27. The longwave table's two forms run in the model, 6 December 2026
+
+Sections 24 to 26 left three questions to runs: whether a table that holds on its own state leaves 300.31 K within the
+shield's light, what each form of the table does to the upper air and the cloud, and whether the Earth control can run
+rows held fixed. Three runs read them under rules committed before their output was opened (`32da58d`; the readings in
+`lab/validation/correction_form_runs.json`). A lunar pair started from the confirming run's start at a sunlight scale
+of 1.00 on the build of 27 patches: `t4` under the table fitted on the held state with its rows scaled with T⁴
+(09562a5e…1c68), and `fixed` under the table that the fit tool gives on the same columns with rows held fixed
+(2552a2e0…95e5), read with `NLWCEXP = 0`. Both took section 24's year-end rule, with the scale held between 0.80 and
+1.00, for ten model years at most. Beside them the fixed-sea Kuo run of the Earth control ran fifteen years under a
+table of state A with rows held fixed and the ground's own term (0397a57f…18d2). Lab code and model code are
+unchanged.
+
+**Integrity** [code; calc]. At the exponent 4 the fit tool returns the two earlier tables byte for byte from the
+stored columns on which the three new tables were fitted. Each folder differs from its earlier run's inputs in the
+stated lines alone, each year's diagnostic output echoes the sunlight and the exponent written, and the thirty-five
+yearly segments ended with exit status 0 and finite fields. Each lunar run's year 10, run again with hourly snapshots,
+returned its mean output and end restart byte for byte. Under each run's own exponent the copy returns the clear-sky
+records within 0.0042 W/m² on the Moon's snapshots and within 0.001 W/m² in the global mean at the top of Earth's 60
+records, whose states are estimates at a record's step, while under the other exponent it stands 0.8 to 3.5 W/m² away.
+
+**The lunar pair at the shield's full light** [code; calc]. In every year of both runs the rule asked for a higher
+scale, by 0.014 to 0.052, and the bound held both at 1.00 for the ten years:
+
+| Year | `t4`: surface, K; net flux at the top, W/m² | `fixed`: surface, K; net flux at the top, W/m² | `fixed` less `t4`, K |
+|---|---|---|---|
+| 1 | 300.68; −4.87 | 300.72; −4.61 | +0.05 |
+| 2 | 300.23; −3.06 | 300.22; −3.81 | −0.01 |
+| 3 | 299.92; −2.21 | 299.80; −3.09 | −0.11 |
+| 4 | 299.69; −1.72 | 299.46; −2.07 | −0.23 |
+| 5 | 299.51; −1.50 | 299.23; −2.00 | −0.28 |
+| 6 | 299.34; −1.07 | 299.03; −1.30 | −0.31 |
+| 7 | 299.22; −0.93 | 298.87; −1.04 | −0.34 |
+| 8 | 299.08; −0.71 | 298.76; −0.91 | −0.32 |
+| 9 | 299.03; −0.52 | 298.66; −0.85 | −0.37 |
+| 10 | 299.00; −0.46 | 298.55; −0.73 | −0.45 |
+
+Neither form reaches the design temperature. The tenth year of `t4` stands 1.31 K below 300.31 K, still losing 0.46
+W/m², and the tenth year of `fixed` 1.76 K below, losing 0.73 W/m². Over years 3 to 10 each run's net flux follows its
+surface temperature along a line of 1.86 and 1.88 W/m² per kelvin (correlations −0.997 and −0.982), which reads zero
+net flux at 298.7 K for `t4` and 298.2 K for `fixed`: 1.6 and 2.1 K short, as estimates from eight years of runs that
+are still cooling. At each run's own feedback the tenth year implies a scale of 1.016 and 1.022 for 300.31 K, beyond
+the bound, where section 24's estimate with the cloud held was 1.026. The rules had predicted lower levels, 294.1 to
+297.3 K and 282.0 to 296.0 K, from feedbacks of 0.80 to 1.7 W/m² per kelvin and, for rows held fixed, 0.53 less; the
+first year's net flux came as predicted (−4.87 and −4.61 against −4.94 W/m²), and the prediction fails on the
+feedback, which stands at 1.9 W/m² per kelvin under both forms. The forms therefore differ by a level and share the
+feedback of these years: on its own tenth year the T⁴ table's sum has fallen from 3.28 to 2.44 W/m², 0.84 W/m² less to
+space than the fixed rows send [calc; int]. No cell holds snow or sea ice, and the coldest surface of any output reads
+287.8 K.
+
+| Years | Surface, K: globe; land; sea | Net flux at the top; absorbed sunlight; outgoing infrared, W/m² | Clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | Cloud cover; above σ 0.4 | Vapour, kg/m² | Rain, mm/day | Temperature at σ 0.04; 0.12; 0.21; 0.32; 0.44, K | Humidity at σ 0.12; 0.21; 0.32; 0.44, mg/kg |
+|---|---|---|---|---|---|---|---|---|
+| The held state: the confirming run's 5 and 6, at 0.9925 under the table in force | 300.24; 298.67; 302.75 | −0.21; 212.25; 212.46 | 236.56; 24.10; −30.61 | 0.488; 0.420 | 264.0 | 2.37 | 164.2; 190.2; 220.0; 244.1; 262.1 | 1.6; 55; 420; 1,594 |
+| `t4`, 9 and 10, at 1.00 | 299.02; 297.21; 301.92 | −0.49; 216.76; 217.25 | 239.36; 22.11; −27.61 | 0.463; 0.412 | 235.1 | 2.39 | 164.4; 188.9; 217.2; 241.2; 259.6 | 1.2; 40; 331; 1,336 |
+| `fixed`, 9 and 10, at 1.00 | 298.61; 296.73; 301.61 | −0.79; 216.29; 217.07 | 239.68; 22.61; −28.02 | 0.473; 0.423 | 227.5 | 2.37 | 163.9; 188.2; 216.4; 240.4; 259.0 | 1.0; 37; 306; 1,263 |
+| `fixed` less `t4` | −0.41; −0.47; −0.31 | −0.30; −0.48; −0.18 | +0.32; +0.50; −0.41 | +0.011; +0.011 | −7.6 | −0.02 | −0.49; −0.74; −0.81; −0.75; −0.64 | −0.13; −3.3; −24; −73 |
+| Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03 | 0.20; 0.11; 0.10; 0.08; 0.06 | 0.13; 1.7; 26; 45 |
+
+**What each form does to the upper air and the cloud** [calc; int]. Beside the held state both runs cool the levels
+from σ 0.21 to 0.44 about twice as much as the surface, by 2.4 to 2.9 K in `t4` and 3.1 to 3.6 K in `fixed` where the
+surface cools by 1.22 and 1.64 K. Both hold less vapour, less cloud and a weaker shortwave effect of the cloud, so
+they absorb 4.5 and 4.0 W/m² more sunlight where the scale alone adds 1.6 W/m², while the cloud's longwave effect
+falls by 2.0 and 1.5 W/m²: the cloud's two effects together return about 1 W/m² of the 6.1 W/m² that each table sends
+to space beyond the table in force. Between the forms, rows held fixed leave the five upper levels 0.49 to 0.81 K
+colder where the surface is 0.41 K colder, as the rules predicted from the upper rows' cooling staying at its fitted
+size, with 7.6 kg/m² less vapour, 0.011 more cover above σ 0.4, where the cover at σ 0.12 and 0.21 rises by 0.006 and
+0.009, and 0.50 W/m² more of the cloud's longwave effect. Each of these differences passes twice `base`'s year-to-year
+spread; the temperature's and the vapour's grew from year 3 on and the cloud's from year 4, while the net flux, the
+outgoing infrared and the rain differ by less than that spread.
+
+**Each table on the state its run produced** [calc]. On the 122,880 columns of each run's own-step snapshots of year
+10 both tables hold. The T⁴ table leaves 0.92 W/m² at the top over land and 1.04 W/m² over sea on its state at 299.00
+K, the run sending that much too little to space, and at most 1.56 and 1.90 W/m² in a layer (σ 0.954 over land, σ
+0.924 over sea); the fixed rows leave 0.09 and 0.29 W/m² at 298.55 K, and at most 1.73 and 1.94 W/m² in the same
+layers. Even growth below the fitted state had predicted 0.66 and 0.01 W/m², and both predictions hold. By band the
+largest residual in a layer is 3.1 and 3.0 W/m², between 90° S and 60° S at σ 0.954. Each state lies 1.2 and 1.7 K
+below the fitted one and formed under the table it is tested with, inside the 2 K that section 24 found for a T⁴ table
+near 305 K. Tables fitted on the two end states (8341f8d0…e906 and 69a4720c…a05f) would send 0.96 and 0.17 W/m² more
+to space there, a calculation that no run has read.
+
+**The Earth control under rows held fixed** [calc; int]. The fifteen years ran to their end. Read on the 60 records of
+state B's sample, through one reference pass, beside the same run without a table and under the Earth table:
+
+| Years 6 to 15 | Net flux at the top; absorbed sunlight; outgoing infrared; clear-sky outgoing, W/m² | Cloud's longwave; shortwave effect, W/m² | Vapour, kg/m² | Rain, mm/day | Cloud cover; above σ 0.4 | Land's surface, K | Temperature at σ 0.04; 0.12; 0.21; 0.32, K | 90° S to 60° S: surface; over land; lowest level, K | The table on the run's own sample: at the top over land; over sea, W/m² | In the lowest layer, 90° S to 60° S; 60° N to 90° N, W/m² |
+|---|---|---|---|---|---|---|---|---|---|---|
+| No table | 6.92; 239.12; 232.19; 253.46 | 21.27; −53.51 | 26.97 | 2.85 | 0.500; 0.222 | 282.63 | 215.3; 209.4; 223.3; 238.7 | 251.64; 232.40; 254.38 | | |
+| The Earth table, rows scaled with T⁴ (state B) | 16.46; 244.01; 227.55; 255.58 | 28.02; −49.12 | 25.91 | 2.84 | 0.536; 0.358 | 285.18 | 207.3; 199.2; 216.0; 235.9 | 253.91; 236.37; 257.77 | 3.22; 2.52 | 4.28; 3.75 |
+| The table of state A, rows held fixed | 14.33; 244.44; 230.11; 258.83 | 28.72; −48.75 | 25.64 | 2.91 | 0.553; 0.390 | 285.37 | 205.9; 197.4; 215.1; 235.5 | 254.62; 237.68; 258.97 | −0.02; −0.60 | 7.50; 6.08 |
+
+At the top the control runs rows held fixed: on its own state the table leaves −0.02 W/m² over land and −0.60 W/m²
+over sea, inside the bound of 2.5 W/m² and within 0.06 W/m² of what section 26 found for the same rows on state B,
+where the Earth table's scaled rows fail with 3.22 and 2.52 W/m²; by layer it leaves at most 1.81 and 2.25 W/m² over
+land and over sea. The fixed rows keep sending the table's 3.3 W/m² to space where the scaled rows' sum falls to 0.2
+W/m², so the clear sky sends 3.3 W/m² more than under the Earth table, the net flux at the top stands 2.1 W/m² lower,
+the three top levels 1.4, 1.8 and 0.9 K colder, and the cover above σ 0.4 0.032 higher, the direction the lunar pair
+shows. At the pole the run returns what section 26 computed: in the lowest layer between 90° S and 60° S the fixed
+rows leave 7.50 W/m², three times the bound and 3.2 W/m² beyond state B's 4.28 W/m², as predicted (6.2 to 8.5 W/m²),
+with 6.08 against 3.75 W/m² between 60° N and 90° N. The low air warms with it: the two lowest levels of the southern
+band stand 1.0 and 1.2 K above the run under the Earth table and the band's surface 0.7 K above, each beyond twice the
+yearly spread, and the northern band's surface 1.0 K above. Over the southern band's land the surface reads 1.30 K
+above, 0.008 K inside twice its spread of 1.31 K, so the prediction that land and low air would both pass it fails by
+that margin.
+
+**Limits.** One realization of each run. The lunar pair ran the twin runs' baseline configuration and ended its ten
+years still cooling, so each level is an estimate from the run's own eight years, where the refit run's line read its
+level 0.9 K low; its yardstick is `base`'s spread under another table. Each table passed its test 1.2 to 1.7 K from
+the state it was fitted on, against a reference calculation that is unread beside its line-by-line model on these
+states. The Earth run holds the sea and its ice at their files, its states are estimates at a record's step, and its
+cloud effects are read over the globe alone, since its clear-sky codes hold each day's last step. During the last
+reference pass another session's job started on the compute machine, and the load read 29.1 against a ceiling of 28
+for some minutes.
+
+**What follows for the Open Moon's design run** [int; prop]. With a table that holds on the state its run produces,
+the baseline configuration stands 1.6 to 2.1 K below the design temperature at the shield's full light, and which
+quantity of the design then moves, the design temperature, the air, the shield or the configuration, is the author's
+decision. The form is a decision with both forms now run: at the top both hold on the states their runs produced, rows
+held fixed passed section 25's criterion across 15.7 K where T⁴ failed, and on Earth they pass at the top where T⁴
+fails, with 3.2 W/m² more left in the polar lowest layer and the polar low air about 1 K warmer; a form with rows by
+latitude or by the layer's state would be a change of patch 09 with its tests and its Earth control. Proposed, at the
+author's word, once the form is chosen: the design configuration from the same start at a scale of 1.00 under the
+chosen form's table and the year-end rule (ten model years at most, about 30 minutes on 4 processes and 2.7 GB, then
+its table's test, 11 minutes and 16 GB; the set-up of that configuration on the build of 27 patches is unsized here).
+It settles whether the cold cloud's factors and the nonlocal boundary layer close the 1.6 to 2.1 K, the lab decision
+being whether the design run can hold 300.3 K within the bound or takes a changed design quantity.
+
+## 28. The longwave error by layer against the layer's own temperature and vapour path, 6 December 2026
+
+Section 26 proposed to set the scheme's error by layer against each column's own layer temperature and vapour path,
+the reading on which a correction that follows the state would rest. It is made here on the five states that hold a
+pass under the power lay-out, the Moon's 305.2, 300.2 and 289.5 K states and Earth's A and B, with no model run and no
+new pass. The record was committed with its rules alone before a number was formed (`5c954b0`; the readings in
+`lab/validation/longwave_correction_by_state.json`). The rules fix the criterion: a candidate form serves where,
+fitted on two of the Moon's states, it leaves at most 2.5 W/m² in the mean at the top over land and over sea, and at
+most 2.5 W/m² in the mean of every layer, on the third, under each of the three choices, with Earth's pair and the two
+worlds read beside it. They fix the forms as well: rows held fixed and rows scaled with T⁴ as the two baselines; T,
+each row times (T/T_ref)ⁿ with an exponent of its own; V, each row times a power of a vapour path, the layer's own or
+the one above it by the larger share of variance on the fitted states; and TV, both. Each is fitted by column with the
+fitted sample's mean error removed, and T and V are fitted to the two states' means beside it. Lab code and model code
+are unchanged.
+
+**Integrity** [calc]. The new extract's errors and temperatures equal those of sections 25 and 26 column by column,
+and the two baselines fitted on one state return those sections' residuals at exponents 0 and 4 within 0.0005 W/m².
+The lunar vapour columns return the records' 402.829, 263.775 and 113.492 kg/m², and an independent solver returns a
+regression of each world within 10⁻¹⁵.
+
+**Within a state** [calc]. For each layer and surface the error was regressed on the layer's temperature, on the
+logarithm of its own vapour path, on that of the path above it, and on the temperature with each path. The shares are
+means over the world's states:
+
+| The Moon: layer, σ | Share of the variance within a state, land; sea: the temperature | Its own vapour path | The path above | The temperature with the better path | Cases where the relation of one state removes half of the change to another: temperature; own path; path above |
+|---|---|---|---|---|---|
+| 0.038 | 0.04; 0.29 | 0.13; 0.13 | none; none | 0.17; 0.41 | 5; 0; 0 of 12 |
+| 0.119 | 0.05; 0.15 | 0.71; 0.67 | 0.01; 0.00 | 0.77; 0.81 | 10; 0; 0 of 12 |
+| 0.211 | 0.00; 0.02 | 0.68; 0.65 | 0.22; 0.22 | 0.68; 0.66 | 10; 9; 0 of 12 |
+| 0.317 | 0.06; 0.12 | 0.18; 0.17 | 0.51; 0.52 | 0.53; 0.55 | 4; 0; 6 of 10 |
+| 0.437 | 0.07; 0.17 | 0.16; 0.15 | 0.18; 0.20 | 0.25; 0.35 | 6; 0; 2 of 8 |
+| 0.567 | 0.04; 0.13 | 0.24; 0.20 | 0.15; 0.19 | 0.29; 0.32 | none counted |
+| 0.686 | 0.07; 0.12 | 0.20; 0.19 | 0.28; 0.32 | 0.29; 0.32 | 2; 2; 1 of 12 |
+| 0.768 | 0.12; 0.26 | 0.16; 0.23 | 0.40; 0.44 | 0.41; 0.46 | 4; 2; 2 of 8 |
+| 0.818 | 0.07; 0.10 | 0.12; 0.16 | 0.19; 0.27 | 0.24; 0.34 | 5; 2; 1 of 12 |
+| 0.855 | 0.12; 0.25 | 0.29; 0.30 | 0.46; 0.43 | 0.48; 0.48 | 2; 3; 0 of 8 |
+| 0.889 | 0.06; 0.14 | 0.30; 0.23 | 0.22; 0.12 | 0.38; 0.35 | 4; 4; 3 of 10 |
+| 0.924 | 0.08; 0.08 | 0.05; 0.11 | 0.07; 0.16 | 0.16; 0.24 | 3; 2; 2 of 10 |
+| 0.954 | 0.16; 0.28 | 0.10; 0.08 | 0.20; 0.24 | 0.27; 0.36 | 0; 1; 0 of 2 |
+| 0.977 | 0.07; 0.21 | 0.07; 0.08 | 0.09; 0.22 | 0.14; 0.28 | none counted |
+| 0.994 | 0.38; 0.08 | 0.07; 0.09 | 0.19; 0.18 | 0.40; 0.24 | 2; 4; 4 of 12 |
+
+| Earth: layer, σ | Share of the variance within a state, land; sea: the temperature | Its own vapour path | The path above | The temperature with the better path |
+|---|---|---|---|---|
+| 0.038 | 0.04; 0.07 | 0.24; 0.55 | none; none | 0.28; 0.58 |
+| 0.119 | 0.03; 0.03 | 0.53; 0.51 | 0.21; 0.08 | 0.54; 0.53 |
+| 0.211 | 0.53; 0.55 | 0.54; 0.52 | 0.06; 0.00 | 0.72; 0.73 |
+| 0.317 | 0.18; 0.11 | 0.41; 0.27 | 0.03; 0.03 | 0.43; 0.34 |
+| 0.437 | 0.10; 0.40 | 0.00; 0.02 | 0.20; 0.50 | 0.21; 0.52 |
+| 0.567 | 0.11; 0.39 | 0.03; 0.11 | 0.24; 0.48 | 0.25; 0.50 |
+| 0.699 | 0.03; 0.21 | 0.05; 0.10 | 0.16; 0.20 | 0.23; 0.23 |
+| 0.823 | 0.09; 0.00 | 0.08; 0.03 | 0.14; 0.04 | 0.14; 0.07 |
+| 0.924 | 0.55; 0.17 | 0.26; 0.10 | 0.41; 0.32 | 0.56; 0.33 |
+| 0.983 | 0.55; 0.75 | 0.28; 0.45 | 0.47; 0.62 | 0.57; 0.76 |
+| ground | 0.42; 0.56 | none; none | none; none | none; none |
+
+Inside a lunar state a layer's temperature varies by 0.3 to 3.0 K from column to column and explains little. The
+layer's own vapour path explains 0.65 to 0.71 of the variance at σ 0.119 and 0.211, the path above about half at σ
+0.317, and from σ 0.437 down no single quantity explains half. The top two lunar layers hold humidities at zero in
+17.5 to 36.1% of their columns, so the own path's share at σ 0.119 is in part the difference between columns with
+vapour and without. On Earth, where a layer's temperature varies by 3.65 to 20.5 K inside a state, it explains 0.53
+and 0.55 of the variance at σ 0.211 over land and over sea, and 0.55 and 0.75 in the lowest layer.
+
+**Between states** [calc; int]. The relation that carries between lunar states is another than the one that explains
+the variance inside them. At σ 0.119 the temperature's relation of one state removes half or more of the change to
+another in 10 of 12 cases and the own path's in none; at σ 0.211 both carry, in 10 and 9 of 12; at σ 0.317 the path
+above carries in 6 of 10. From σ 0.567 down the temperature's relation carries in 22 of 74 cases and each path's in
+fewer, the slopes within the states changing sign from one state to the next. Applied whole, no regression of one
+state stays within the bound on another in any of the 12 lunar cases. On the 300.2 K state, moreover, the mean errors
+at σ 0.855 over sea, at σ 0.889 and 0.924 and in the lowest layer lie 2.6 to 5.0 W/m² outside the span of their values
+on the two other states, so that a row which takes a value between its two fitted states leaves that much there,
+whatever it follows.
+
+**The forms on the Moon** [calc]. Each cell gives the mean residual at the top over land and over sea and the largest
+in a layer over land and over sea, W/m²:
+
+| Form; fitted numbers | Tested on 305.2 K: top, land; sea; largest layer, land; sea (σ) | Tested on 300.2 K | Tested on 289.5 K | Layers within 2.5 W/m² under the three, of 15 | Serves |
+|---|---|---|---|---|---|
+| Rows held fixed; 30 | −1.5; −1.8; 6.4 (0.119); −7.1 (0.768) | 0.7; 0.8; −5.1 (0.889); −5.3 (0.889) | 0.8; 1.0; −6.5 (0.211); −6.6 (0.211) | 4 | no |
+| Rows scaled with T⁴; 30 | −10.2; −10.7; −7.4 (0.317); −7.8 (0.317) | 0.6; 0.7; −5.2 (0.889); −5.3 (0.889) | 8.1; 8.4; 5.7 (0.437); 5.7 (0.437) | 5 | no |
+| T: (T/T_ref)ⁿ; 60 | 3.9; −1.4; 9.5 (0.924); 7.7 (0.889) | 3.5; 3.8; −5.0 (0.889); −5.1 (0.889) | −8.9; −14.0; −8.0 (0.317); −9.2 (0.317) | 5 | no |
+| V: (v/v_ref)ᵐ; 60 | 12.6; 10.5; 8.7 (0.889); 15.5 (0.855) | 1.5; 1.8; −5.1 (0.889); −5.2 (0.889) | 88.2; 40.2; 52.8 (0.924); 32.1 (0.924) | 4 | no |
+| TV: both; 90 | 17.6; 15.2; 15.3 (0.889); 20.2 (0.855) | 2.9; 3.7; −4.7 (0.924); −4.8 (0.889) | 1,530.7; 51.2; 1,442.7 (0.567); 36.6 (0.924) | 4 | no |
+| T, fitted to the means; 60 | −14.8; −15.0; −6.0 (0.768); −7.1 (0.768) | 2.2; 2.3; −5.1 (0.889); −5.3 (0.889) | −0.5; −12.2; −8.0 (0.317); −10.1 (0.317) | 4 | no |
+| V, fitted to the means; 60 | 5.4; 4.6; 14.7 (0.924); 13.9 (0.855) | 2.3; 1.6; −5.1 (0.889); −5.4 (0.889) | −2.8; −21.2; 10.7 (0.954); −11.8 (0.317) | 4 | no |
+
+No form serves under any choice. Rows held fixed hold the top under each and fail by layer, with 5.3 to 7.1 W/m² in
+the worst; rows scaled with T⁴ fail at the top where the state tested lies outside the two fitted. The forms that
+follow the state do worse at the top than rows held fixed: T leaves 1.4 to 14.0 W/m², and V and TV leave 88 and 1,531
+W/m² over land on the 289.5 K state, where a power of the vapour path fitted on the spread of two moist states is
+carried to a dry one. Of the 30 rows, 5 to 12 end on a bound of the temperature's exponent under T, each below σ 0.4.
+
+**By layer** [calc; int]. The largest mean residual of each layer over the three tests, over land and over sea, W/m²,
+with the exponents on the three states pooled:
+
+| Layer, σ | Rows held fixed | T⁴ | T | V | TV | T to the means | V to the means | T's exponent on the three states pooled, land; sea | V's path and exponent, land; sea |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.038 | 2.2 | 1.5 | 0.7 | 1.5 | 0.7 | 0.8 | 0.4 | 9.37; 9.90 | own 0.12; own 0.13 |
+| 0.119 | 6.6 | 4.0 | 0.2 | 3.9 | 0.4 | 0.1 | 0.5 | 8.38; 8.49 | own 0.17; own 0.17 |
+| 0.211 | 6.6 | 1.3 | 2.7 | 1.3 | 2.4 | 2.7 | 2.4 | 3.68; 3.59 | own 0.10; own 0.10 |
+| 0.317 | 3.9 | 7.8 | 9.2 | 2.2 | 9.0 | 10.1 | 11.8 | −3.09; −3.48 | above −0.07; above −0.08 |
+| 0.437 | 5.8 | 5.7 | 5.5 | 5.7 | 5.5 | 5.8 | 5.7 | −20.00; −20.00 | above −0.25; above −0.27 |
+| 0.567 | 0.8 | 1.2 | 2.2 | 11.6 | 1,442.7 | 3.1 | 3.1 | 1.50; 3.38 | own 0.04; own 0.09 |
+| 0.686 | 5.6 | 4.2 | 6.6 | 6.7 | 6.7 | 6.7 | 6.8 | 5.69; 8.55 | above 0.17; above 0.26 |
+| 0.768 | 7.1 | 6.2 | 6.7 | 6.5 | 6.5 | 7.1 | 7.1 | 13.40; 18.07 | above 0.41; above 0.54 |
+| 0.818 | 5.0 | 4.6 | 3.5 | 3.0 | 3.0 | 3.8 | 3.7 | 27.00; 17.46 | above 0.79; above 0.52 |
+| 0.855 | 3.8 | 3.8 | 7.4 | 15.5 | 20.2 | 4.1 | 13.9 | 11.76; −5.50 | above 0.39; above −0.05 |
+| 0.889 | 5.3 | 5.3 | 8.8 | 28.1 | 28.5 | 5.3 | 5.4 | −3.86; 0.92 | own −0.13; own 0.14 |
+| 0.924 | 4.6 | 4.6 | 9.5 | 52.8 | 57.5 | 4.6 | 14.7 | 0.33; −5.32 | above 0.04; above −0.24 |
+| 0.954 | 1.0 | 1.3 | 2.1 | 52.5 | 66.0 | 1.8 | 10.7 | −4.74; −19.14 | above −0.21; above −0.65 |
+| 0.977 | 0.4 | 0.8 | 1.1 | 0.4 | 0.4 | 0.9 | 1.0 | −2.37; 0.93 | above −0.10; above 0.12 |
+| 0.994 | 5.2 | 5.1 | 7.7 | 46.6 | 51.3 | 5.2 | 5.2 | −20.00; −20.00 | above −3.00; above −1.11 |
+
+The forms divide near σ 0.3. In the top two layers T holds within 0.7 and 0.2 W/m² where rows held fixed leave 2.2 and
+6.6, and at σ 0.119 its exponent stays between 8.15 and 8.52 under the three choices, the exponent that the states'
+means gave in section 26. At σ 0.211 V on the layer's own path and the fourth power hold within 1.32 and 1.35 W/m²,
+and at σ 0.317 V on the path above holds within 2.2 W/m², alone among the forms. From σ 0.437 down no form holds a
+layer that rows held fixed fail to hold, and every form leaves 3.0 W/m² or more in each of those. Two combinations
+were formed after the results were read, each a sum of the tests' own rows. With every layer given the form that
+suited it best, a choice made with the tests in hand, the column still leaves 5.3 to 6.2 W/m² in a layer. And where
+the three layers above σ 0.26 take TV and the layers below stay numbers, the top stands −16.7 and −17.6 W/m² off on
+the 305.2 K state and 14.1 and 14.7 W/m² off on the 289.5 K state: rows held fixed hold the top because what they
+leave in the upper layers, 2.1, 6.4 and 4.8 W/m² over land on the 305.2 K state, offsets what they leave below, and a
+form that removes the first alone leaves the second whole.
+
+**Earth's pair and the two worlds** [calc].
+
+| Form | Earth, fitted on A, tested on B: top, land; sea; largest layer, land; sea (σ) | Fitted on B, tested on A | Serves on Earth | The Moon's fit on A and on B, six shared layers: their largest sum; the largest layer | Earth's fit on the Moon's three states: the same |
+|---|---|---|---|---|---|
+| Rows held fixed | 0.02; −0.55; −1.6 (0.038); −1.9 (0.119) | −0.02; 0.55; 1.6 (0.038); 1.9 (0.119) | yes | 9.5; 7.6 | 13.2; 10.6 |
+| Rows scaled with T⁴ | 3.22; 2.52; 1.9 (0.317); 2.1 (0.211) | −3.23; −2.45; −2.0 (0.317); −2.3 (0.211) | no | 22.2; 8.6 | 12.8; 9.3 |
+| T: (T/T_ref)ⁿ | 3.49; 1.39; 2.9 (0.211); 3.5 (0.211) | −5.94; −4.22; −4.3 (0.211); −4.75 (0.211) | no | 75.2; 53.0 | 13.5; 9.3 |
+| V: (v/v_ref)ᵐ | 3.58; 3.48; 2.0 (0.211); 2.9 (0.211) | −5.43; −5.79; −2.45 (0.211); −3.4 (0.211) | no | 16.3; 6.4 | 13.3; 11.6 |
+| TV: both | 4.17; 3.86; 2.5 (0.211); 3.5 (0.211) | −4.73; −4.75; −3.2 (0.211); −4.2 (0.211) | no | 62.6; 43.1 | 13.3; 7.3 |
+
+On Earth rows held fixed are the one form that serves the pair. T, V and TV, fitted on one state by column, take their
+exponents from the spread by latitude and leave 3.4 to 4.75 W/m² at σ 0.211, where the error grows from A to B while
+the layer cools. Across the worlds no form fitted on one world stays within the bound on the other in the six shared
+layers, whose sum stands 9.5 to 75 W/m² off: at σ 0.119 the error follows the temperature with one exponent on both
+worlds, yet the row itself differs, 12.7 W/m² at 200 K on the Moon and 5.2 W/m² at 209 K on Earth.
+
+**What a form would ask of the model** [read; int]. `lw_correction` reads the land share `dls` and each layer's
+temperature `dt`, with the three rows of `lwcorr.dat` and the one exponent `NLWCEXP`. A row with an exponent of its
+own would read the same fields and take a real exponent for each row from the table in place of the one integer, 60
+numbers for the lunar column where the table holds 30. A row that follows a vapour path would read `dq`, `dp` and
+`dsigma` with `ga` as well, each a field `lwr` already holds, sum the path downward in its loop over the levels, and
+take an exponent and a reference path for each row, with a floor for the humidities at zero. Of the 30 to 90 numbers
+tried, no count serves the column.
+
+**Limits.** Each state formed under a T⁴ table or under none, and the fits use each state's sixty snapshots or records
+under a clear sky. The fit by column weighs the spread inside the fitted states, 0.3 to 3.0 K of temperature in a
+lunar layer, and carries its exponents beyond that spread. The forms are local, a row seeing its own layer and the
+vapour above it, and a row times a power keeps its sign. The 300.2 K state is two held years of a steered run beside
+two settled states. Earth's two states differ by the table's own effect, mostly in the upper air. The reference is a
+calculation, and the two combinations by row were formed after the results were read.
+
+**What follows for the Open Moon's design run** [int]. A correction that follows the state as a row times a power of
+its layer's own temperature and vapour path lies beyond what these five states support: one or another of the forms
+holds each of the four upper layers, every form fails from σ 0.437 down, and followed in the upper layers alone the
+state leaves the top worse than rows held fixed. At the state a table is fitted on, every form is the same table. The
+design run can therefore take a table fitted on its own state with its rows held fixed (`NLWCEXP = 0`), the one form
+that has held the top in every test of sections 25 and 26 and of this one, and a form that follows the state comes
+after it, from other information than a layer's own. Away from the fitted state such a run carries 5.8 to 7.1 W/m² in
+its worst layer at 5 K and up to 8.7 W/m² at 16 K (section 25), which bounds by layer the sensitivities read from the
+lunar GCM. No further reading is proposed here: what the low layers' error follows is unknown, and a repair inside
+`lwr`'s own absorptivities or another longwave scheme is a line of its own, outside the design run's path. The form
+remains the author's decision.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
