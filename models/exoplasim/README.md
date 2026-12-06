@@ -2184,13 +2184,42 @@ a climate.
   temperature from code 107 under each exponent; the fit returns, under each exponent from 0 to 4, the table whose
   terms made the errors, and at 0 its rows are the mean errors; the product states its exponent; the writer
   states `NLWCEXP` at 0 to 3, leaves it out at 4 on every point of the series, and refuses it before patch 27.
+- **A model year at the default on the Moon and on Earth** (`lab/validation/longwave_exponent_patch.json`; research
+  drive, `agents/longwave_exponent/`). On the compute machine, under gfortran 15.2.0 on 4 processes, the build of
+  27 patches ran two stored first years again, each from the stored run's own input files, held to the hashes of
+  its preparation, with no `NLWCEXP` stated: year 1 of the refit run, the lunar baseline configuration on fifteen
+  levels from Terluna's year-49 state under the table of the power lay-out, and year 1 of the fixed-sea Kuo run of
+  Earth's control under its fitted table, from a cold start. Each gave the stored year's mean output, end restart,
+  ice output and sea output byte for byte: 128,180,720, 8,445,340, 105,999,360 and 44,166,400 bytes on the Moon,
+  and 329,626,600, 7,116,300, 108,372,480 and 45,155,200 bytes on Earth. Both stored years ran on builds of the
+  first 23 patches, so the identity holds across patches 24 to 27 at their defaults.
+- **A lunar year under rows held fixed, beside the copy** (the same record). The same lunar year with
+  `NLWCEXP = 0` and hourly snapshots ran to its end in 182 s. On its 60 snapshots that hold their own step's
+  humidity, 122,880 columns, the off-line copy under the run's exponent stands 0.0024 W/m² from the run's
+  clear-sky net infrared at the top and 0.0010 W/m² at the ground in the area-weighted mean, and 0.0038 W/m² at
+  the most among the means over every column, land and sea, within the 0.01 W/m² that bounded the earlier copy
+  tests. On those states the table's rows sum to +1.67 W/m² where the same rows scaled with the fourth power sum
+  to −2.93 W/m², and the copy under the exponent 4 stands 4.61 W/m² from the records at the top, so the test
+  tells the two forms apart. The year's climate was left unread.
+- **The fit tool beside the form reading** (the same record). On the stored columns of the three lunar states,
+  `longwave_fit.fit` and `residual` at the exponents 0 to 4 return the mean residuals of
+  `lab/validation/longwave_correction_form.json` on its 30 pairs, at the top and by layer over land and over sea,
+  to that record's third decimal: 1.509 and 1.752 W/m² at the top for the rows fitted on the 305.2 K state and
+  held fixed on the 300.2 K state, and 5.962 and 6.280 W/m² for the rows fitted there under the fourth power.
+- **Where the tests ran.** The tests named above passed on the repository's machine under gfortran 13.3.0 and
+  Open MPI 4.1.6, at the commit the record names; the whole suite had yet to run on the compute machine when the
+  record was made.
 
 **Limits.** The exponent is one integer for every layer, the ground, land and sea. The patch changes how a table
 is applied and fits nothing: by layer neither rows held fixed nor rows scaled with the fourth power held within
 2.5 W/m² on another of the three lunar states read in section 25, and rows held fixed keep the upper air's extra
 cooling at its fitted size while that air cools. A table fitted under one exponent and run under another removes
 no mean error; the writer takes both from one calibration, and a namelist edited by hand has no such guard. With
-`NLWCORR` 0 a stated exponent is checked and unused.
+`NLWCORR` 0 a stated exponent is checked and unused. The model ran at 0 and at 4; the exponents 1 to 3 ran in the
+routine compiled alone and in the tools. The lunar year under rows held fixed read a table whose ground term is
+zero, so the ground's term at 0 is tested in the model by the run test on Earth's control alone. Each identity at
+the default is one model year beside a year stored from a build of 23 patches, and the builds of 26 and of 27
+patches stand side by side in the run test's two days.
 
 ## Level sets (no source change)
 

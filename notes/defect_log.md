@@ -1146,6 +1146,22 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   lines in the fit tool and the writer besides their tests, and about 9 minutes of machine time for its
   verification. A calculation on states that formed under the T⁴ form, against a reference calculation; no run has
   read rows held fixed, and the form stays open with the author.
+- **The exponent as a namelist entry** (L; `models/exoplasim/README.md`, "The longwave correction's exponent
+  (patch 27)"; `lab/validation/longwave_exponent_patch.json`). Patch 27 of the series reads the power of each
+  row's temperature ratio from `radmod_nl` as the integer `NLWCEXP`, 4 by default and 0 for rows held fixed, with
+  patch 09 and `twilight_lw` as they were (2026-12-06). The off-line copy, the reader of a run's state and the fit
+  tool take the exponent, 4 where unstated; a product's calibration states it, and the writer turns it into
+  `NLWCEXP` where it differs from 4 and refuses it on a series before the patch, so that the files of every
+  earlier run stay byte for byte. The routine compiled alone returns the earlier routine's fluxes digit for digit
+  at the default and the copy's at each exponent from 0 to 4. On the compute machine the build of 27 patches gave
+  the first year of the refit run and of Earth's control under its table byte for byte in output and restart,
+  each stored from a build of 23 patches; a lunar year at `NLWCEXP = 0` from the refit run's start stands 0.0024
+  W/m² from the copy at the top and 0.0010 W/m² at the ground in the mean on its 60 own-step snapshots, where the
+  copy under the fourth power stands 4.61 W/m² away; and the fit tool at the exponents 0 to 4 returns the
+  residuals of section 25's record on its 30 pairs to the third decimal. The reader of a run's state had read the
+  correction's ground term in code 107 as a fourth power under any exponent, and now inverts it under the run's
+  own. The patch changes how a table is applied: the year under rows held fixed was read for the copy's test
+  alone, and the form for the design run stays open with the author.
 
 ### B19. PlaSim: liquid-water optics for all cloud (R; opt-in)
 

@@ -47,8 +47,8 @@ def test_rows_held_fixed_leave_the_form_readings_residuals_of_the_warmest_states
     is the mean error of its state and adds the same at every temperature, so the fit and the residual follow from
     the two states' mean errors alone, which the record states to three places; here the tool forms both on
     columns that hold those means with temperatures and errors scattered about them. Under the exponent 4 the
-    record's 5.962 and 6.280 W/m2 depend on each column's temperatures, which the record leaves on the compute
-    machine (lab/validation/longwave_exponent_patch.json holds the tool's return of them there)."""
+    record's 5.962 and 6.280 W/m2 depend on each column's temperatures, which lie on the research drive
+    (lab/validation/longwave_exponent_patch.json holds the tool's return of them from those columns)."""
     form = json.loads((LAB / 'validation' / 'longwave_correction_form.json').read_text())
     pair = form['forms']['by_exponent']['0']['by_pair']['base on held']
     assert (pair['at_the_top']['land'], pair['at_the_top']['sea']) == (1.509, 1.752)

@@ -484,9 +484,13 @@ default returns the routine before it digit for digit in double and in single pr
 off-line copy forms (`python/climate/tests/test_longwave_exponent.py`); in the model, Earth's control with the
 correction on runs byte for byte under the builds of 26 and 27 patches, unstated and at a stated 4, and under rows
 held fixed a step's net infrared at the top stands below the uncorrected step's by each column's rows' sum within
-0.001 W/m² (`lab/tests/test_longwave_exponent.py`). Limits: one exponent for every layer and the ground; by layer
-neither form held within 2.5 W/m² across those three states; and what rows held fixed do to the upper air and the
-cloud in a run is unread (`models/exoplasim/README.md`, "The longwave correction's exponent (patch 27)").
+0.001 W/m² (`lab/tests/test_longwave_exponent.py`). On the compute machine the build of 27 patches returns the first
+year of the refit run and of Earth's control under its table byte for byte, each stored from a build of 23 patches,
+and a lunar year at `NLWCEXP = 0` stands within 0.004 W/m² of the off-line copy in the mean on its 60 own-step
+snapshots, where the copy under the fourth power stands 4.6 W/m² away (`lab/validation/longwave_exponent_patch.json`).
+Limits: one exponent for every layer and the ground; by layer neither form held within 2.5 W/m² across those three
+states; and what rows held fixed do to the upper air and the cloud in a run is unread (`models/exoplasim/README.md`,
+"The longwave correction's exponent (patch 27)").
 
 **Improvement, in order.** (1) Refit for each state, level set and convection scheme, as Terluna now does;
 (2) carry humidity in the correction; (3) replace Sasamori's scheme with a reduced correlated-k scheme
