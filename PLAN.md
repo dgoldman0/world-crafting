@@ -762,6 +762,33 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **Open with the author:** the product's envelope, which is recorded and tested nowhere yet (its evaluation in
     the registry and a reader in the adapter are new lab code); whether a fit takes every column or the cloud-free
     ones, which moves a term by up to 2.2 W/m²; and whether the lab's cache takes the rebuilt reference table.
+- The lunar run under the refitted table was read on 6 December 2026 (`lab` 937d81a; `lab/design/gap_series.md`,
+  section 23; `lab/validation/lunar_refit_run.json`), under rules committed before its output was opened.
+  - **The run.** The twin runs' `base` was repeated from its own start with `lwcorr.dat` alone replaced by the fit
+    tool's table without the ground's term. The inputs and the executable agree by hash, and the tool's copy
+    returns the run's clear-sky records within 0.006 W/m², so the model applied the table as the copy does. Thirty
+    years took 86 minutes on 4 processes and 24.9 GB with the hourly snapshots of year 30.
+  - **It settles 15.6 K colder.** Over years 26 to 30 the run stands at 289.5 K where `base` stands at 305.1 K,
+    about twice the 7.3 to 8.9 K predicted from 12.5 W/m² over the twin runs' feedback. The vapour column falls
+    from 402 to 114 kg/m², the cloud's longwave effect by 8.0 W/m², 5.9 W/m² of it within the first year, and the
+    absorbed sunlight by 7.2 W/m². No output holds snow or sea ice.
+  - **The table holds over about 4 K.** On the new state the table leaves 10.3 to 10.7 W/m² at the top against a
+    bound of 2.5 W/m²: each row scales with its layer's T⁴, the upper levels cooled by 24 to 29 K, and the rows'
+    sum moved from +1.7 to −7.1 W/m². That scaling supplied 0.56 W/m² per kelvin of the run's clear-sky response
+    of 1.76, where the reference's outgoing infrared changes by 0.64 W/m² per kelvin between the two states, so
+    the table's form supplies about half to seven tenths of the lunar GCM's restoring response there, an
+    interpretation. A table fitted on the new state would send 10.4 W/m² more to space, so at this sunlight the
+    loop of fit and run moves toward colder states.
+  - **What it means for earlier runs.** Each lunar run of the lab before this one read the table fitted against
+    the low-reading reference, which holds the baseline configuration 15.6 K warmer at one sunlight. A statement
+    of the Open Moon's climate from those runs waits on a sunlight search, while paired differences keep the
+    standing section 22 gave them.
+  - **Open with the author:** the sunlight search under the table in force, three runs side by side at scales of
+    0.97, 1.00 and 1.03 (1.2 to 1.9 hours of machine time, 16 to 24 GB), then the table's test on the run nearest
+    301 K (11 minutes, 16 GB) and, past the bound, one more fit and run (1 to 1.5 hours); the correction's form,
+    since rows scaled with T⁴ add a feedback of their own, where another form is a change of patch 09 with its
+    Earth control, days of work; and a second round at the present sunlight (1.6 hours), which would cool the run
+    toward freezing surfaces and is left out of the proposal.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
