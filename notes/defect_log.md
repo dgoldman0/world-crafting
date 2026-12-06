@@ -117,6 +117,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B48 | PlaSim, the simplified Betts–Miller scheme with the cloud rule | The cloud of a convecting column follows the gap between two Earth values: `mksbm` relaxes the column toward `RH_BM` of saturation, and `mkclouds` forms stratiform cover above `rcrit`, 0.85 or more | 12-03, `lab` ca6c3ed | None adopted; `RH_BM` is being fitted on Earth at 0.74 and 0.78, with and without the mixing | On ten levels the corrected control settles at 297.58 K at `RH_BM` 0.7 and at 282.32 K at 0.83, against Kuo's 291.88 K and an observed 288.0 K; 0.13 of reference humidity moves the surface by 15.3 K | Open; the fit is under way | L |
 | B49 | PlaSim, sea ice | The ice's thickness built from its cover with constants keyed to Earth's hemispheres and calendar months: `make_ice_thickness` gives the north 0.25 to 3.0 m times a monthly factor of 0.876 to 1.175 and the south 0.25 to 0.5 m | 12-03, `lab` 2d83d1c | None; the registry holds no entry, and the writer has no setting for a prescribed sea | The nine fixed-sea Earth runs of 3 December took their ice's thickness from it; its part in their readings is unread | Open | L |
 | B50 | PlaSim, the Earth control | The clear sky sends 13 to 15 W/m² too little infrared to space with the sea at its observed temperature: 253.1 to 255.0 W/m² across nine runs against CERES's 268.1 | 12-03, `lab` 42565d6 | None; the cause is divided in part: 2.2 to 3.3 W/m² the longwave scheme's at the top (B18), 10.0 to 11.2 W/m² the model's state, which a run under the corrected cooling leaves at 8.6 to 10.1 W/m² (12-05) | Under Kuo's scheme the sea takes 7.0 W/m² against an observed 0.71, and a reference humidity fitted to the sea's balance makes the cloud reflect 15 to 16 W/m² more sunlight than observed | Open | L |
+| B51 | PlaSim under a star file, the Earth control and the Open Moon | Snow-free land reflects one value in each solar band everywhere: with a star file the shortwave reads the fields of codes 175 and 176, which a run the lab writes fills from `DGROUNDALB`, and Earth's albedo map (code 174) is read and left unused, so the Earth control's land stands at 0.203 and the Open Moon's at the scenario's 0.2 | 12-06, the scoping study of a land albedo map (`lab/design/land_albedo.md`) | None; a map as surface fields of codes 175 and 176 is sized there | Uncomputed on Earth; on the Open Moon each 0.01 of land albedo is worth 0.16 to 0.24 K by arithmetic on a held run, and class albedos put the land's mean between 0.13 and 0.24 | Open | L |
 | C1 | GCM runner | Solar spectrum beyond 2.73 µm held at its last value | 09-25, d73482c | Blackbody tail; band-split guard | 86% of sunlight in the near IR; >320 K | Fixed | R, V |
 | C2 | CM1–GCM check | GCM's missing sunlight booked as reflection | 09-29, be50d8b retracts 36e29c4 | Each model's own arriving sunlight | A false "reflects too much" finding | Fixed | R |
 | C3 | Twilight ledger | Sky model's channels overstate absorbed energy by 58%; ledger's first channels put near-IR sunlight too high | 10-14, 2ac4359 and 55e5020 | 10,697 channels keeping heights | First two 20-year GCM tests used the old terms | Fixed | R |
@@ -2039,6 +2040,26 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   reference against the observed sky.
 - **Status.** Open. Each run is one realization at T21 on the ten levels, and the reference is a calculation: on
   six columns it stands within 1.24 W/m² of its line-by-line model at the top.
+
+### B51. PlaSim under a star file: snow-free land at one albedo in each band, Earth's map unused (L; open)
+
+- **Defect.** Under a star file ExoPlaSim's shortwave reads two band albedos, below and above 0.75 µm, which over
+  snow-free land are the fields of codes 175 and 176 (`radmod.f90`, 848–851 and 2046–2071; `landmod.f90`,
+  306–325). A run the lab writes fills both from `DGROUNDALB`, so the Open Moon's land reflects the scenario's 0.2
+  in both bands, a stated placeholder, and the Earth control's land the built-in ground's 0.203 everywhere: its
+  diagnostic output reads Earth's albedo map (code 174), fills the two band fields internally, and the shortwave
+  leaves the map unused.
+- **Found** on 2026-12-06 by reading the pinned source and two runs' diagnostic output in the scoping study of a
+  land albedo map (`lab/design/land_albedo.md`, section 2).
+- **Effect.** Uncomputed on the Earth control, whose calibrations were fitted on the state this land produced. On
+  the Open Moon, by arithmetic on the confirming run's years 5 and 6 with no run made, each 0.01 of land albedo is
+  worth 0.30 to 0.46 W/m² of absorbed sunlight and 0.16 to 0.24 K, and class albedos from one published table put
+  the land's mean between 0.13 and 0.24, so the settled surface stands between 1.6 K warmer and 0.9 K cooler than
+  under 0.2.
+- **State.** Open. A map enters as surface fields of codes 175 and 176 with a tool for restart files; a bracket of
+  three runs at the shield's full light comes first, in the design configuration (`PLAN.md` on main). Whether the
+  Earth control takes Earth's albedo in two bands stays the author's decision, since it changes the state on which
+  the control's calibrations were fitted.
 
 ## (c) Defects in Terluna's own work
 
