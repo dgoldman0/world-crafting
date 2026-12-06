@@ -1,0 +1,652 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules for one run that probes what a map of the land's albedo does to the lab's Earth control: the fixed-sea Kuo run under the Earth table (state B of gap_series.md, section 26) for fifteen model years from its own cold start, with the model's own map of Earth's albedo, the surface file of code 174, written into the two band fields the shortwave reads under a star file (codes 175 and 176), beside the same run with its uniform land (defect B51; lab/design/land_albedo.md, sections 2 and 8). They are fixed here before any output of the probe is opened for a physical quantity",
+ "made": "2026-12-06",
+ "evidence": "rules, with no reading of the probe's output for a physical quantity. The two band files, the run folder's comparison with its twin and the prediction were made beforehand and are stated here with their results; the twin's stored years 6 to 15 were reduced by this work's routine for the yardstick and the prediction. Whatever the run gives is a sensitivity of one run of one model at T21 on ten levels with the sea held, beside one twin, to one map: the model's own broadband field in both bands, which leaves the bands' difference unread. It states nothing measured about Earth's land",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "state_of_knowledge": "as these rules are written the run is under way on the compute machine (started 2026-12-06T18:54:29Z). Of its files were read: the driver's log lines and its PID, the names of the files in its folder, and from the first year's diagnostic output the three lines that name the albedo files read and the echoed line of DGROUNDALB. Read beforehand for a physical quantity: the file of code 174 and the masks, and years 6 to 15 of the twin's stored output",
+ "read_beforehand": [
+  "AGENTS.md of the lab's checkout: File and evidence practice, Writing, Software work",
+  "lab/design/land_albedo.md; lab/design/gap_series.md, sections 19 to 21, 26 and 27; notes/defect_log.md, B51",
+  "lab/validation/correction_form_runs_rules.json and correction_form_runs.json, earth_fixed_sea_rules.json (the marks), earth_longwave_fit.json and longwave_exponent_patch.json by their structure",
+  "in the twin's build (store/builds/exoplasim-3f9c2fe89d01ee5c, the pinned ExoPlaSim 3.4.2 under the first 23 patches, none of which touches landmod.f90 or surfmod.f90): landmod.f90, lines 280 to 610 and 1490 to 1545; surfmod.f90, lines 1 to 260; mpimod.f90, `mpsurfgp`; calmod.f90, `momint`; radmod.f90, lines 536 to 552, 1100 to 1120 and 2180 to 2232; outmod.f90, the list of codes written",
+  "on the compute machine: agents/form_runs (scripts, logs, the reductions of the twin), agents/earth_longwave_fit (the twin's preparation record, its state file, its folder's listing, its namelists and the first year's diagnostic output)"
+ ],
+ "the_decision_it_serves": {
+  "tag": "[read] lab/design/land_albedo.md, section 8",
+  "text": "whether the Earth control takes Earth's albedo stays open there. Where the probe moves little, the control keeps its uniform land and the matter is closed; where it moves, measured albedo in two bands would be the next step, at the author's word. The criterion below states `little` beforehand"
+ },
+ "what_the_source_reads": {
+  "tag": "[read] the twin's build of the pinned source, at the lines named: landmod.f90 and surfmod.f90 are the archive's own, and radmod.f90's lines are those of the file under the first 23 patches",
+  "the_fields": "with a star file the shortwave takes the land's albedo below and above 0.75 um from dsalb(1,:) and dsalb(2,:) (radmod.f90, 2200-2201), which landstep sets from the background fields dalbcl1 and dalbcl2, interpolated between the months' middles by getalb and blended toward a snow albedo by the factor z / (z + 0.01 m) of the snow depth z; glacier cells take the glacier's albedo (landmod.f90, 540-606, 1498-1540)",
+  "the_read": "at a cold start landini presets both fields from DGROUNDALB and then calls mpsurfgp('dalbcl1', ..., 14) and mpsurfgp('dalbcl2', ..., 14) (landmod.f90, 306-325). surface_ini ties the names to codes 175 and 176 (surfmod.f90, 244-246), and get_surf_array opens N032_surf_0175.sra and N032_surf_0176.sra where they exist: for each record a header of eight integers in free format, whose values it leaves unused, then the 2,048 values of the grid from the north. Fourteen records are the months 0 to 13 (December, the year, January); twelve are expanded cyclically; a single record is copied to all fourteen, and the diagnostic output then prints `Expanded` (surfmod.f90, 91-186)",
+  "at_a_restart": "the fields come from the restart file (landmod.f90, 462-464), so the map read in year 1 serves years 2 to 15",
+  "the_twin": "NSIMPLEALBEDO = 1 sets both band values of DGROUNDALB to the built-in ground's broadband albedo under the Sun's spectrum, 0.20337, where the bands alone would be 0.176 and 0.233 (radmod.f90, 536-547; the twin's diagnostic output, lines 456 to 458 and 600). The twin's diagnostic output prints `Read dalbcl <N032_surf_0174.sra>`, `Init dalbcl1 [code = 175] internally` and `Init dalbcl2 [code = 176] internally`"
+ },
+ "the_two_files": {
+  "tag": "[code; calc] make_maps.py; out/maps.json",
+  "source": {
+   "file": "N032_surf_0174.sra of the twin's folder",
+   "sha256": "5dcf214f9dc88494f797daaec3cbea80697367b80e1a9fbbde4920329c73afa4",
+   "bytes": 467054,
+   "records": 14,
+   "headers_first_two_and_last": [
+    [
+     174,
+     0,
+     20090001,
+     0,
+     64,
+     32,
+     0,
+     0
+    ],
+    [
+     174,
+     0,
+     20090101,
+     0,
+     64,
+     32,
+     0,
+     0
+    ],
+    [
+     174,
+     0,
+     20091301,
+     0,
+     64,
+     32,
+     0,
+     0
+    ]
+   ],
+   "dates": [
+    20090001,
+    20090101,
+    20090201,
+    20090301,
+    20090401,
+    20090501,
+    20090601,
+    20090701,
+    20090801,
+    20090901,
+    20091001,
+    20091101,
+    20091201,
+    20091301
+   ],
+   "first_and_last_records": "record 1 equals record 13 (December) and record 14 equals record 2 (January)"
+  },
+  "how": "each band file is the file of code 174 with the first integer of each of its fourteen headers changed from 174 to 175 or 176 and every other byte kept: fourteen lines differ from the source and the fields are equal value for value. Each band therefore holds the model's map with its yearly cycle, as dalbcl holds it. The reader takes fourteen records for these codes as it does for code 174, so no reduction to one record was made; a single record would have held the year's mean and dropped a cycle of up to 0.0675 in a land cell and 0.0051 in the mean of the land outside the glaciers",
+  "files": {
+   "N032_surf_0175.sra": {
+    "sha256": "844a47d7170472fa93b3b105ee0cb63618ed1899692ceb55d59fdbcd2c43bd19",
+    "bytes": 467054,
+    "records": 14
+   },
+   "N032_surf_0176.sra": {
+    "sha256": "96c078d373276cbe1ed7345cad84bef15acaa6649f054f46f91c14f289ecccad",
+    "bytes": 467054,
+    "records": 14
+   }
+  },
+  "the_map_over_the_models_land": {
+   "masks": "the output's own: land where code 172 exceeds 0.5 and glacier where code 232 exceeds 0.5, from the twin's year 6",
+   "grid": {
+    "nlat": 32,
+    "nlon": 64,
+    "cells": 2048,
+    "land_cells": 673,
+    "land_share_of_the_globe": 0.2884,
+    "glacier_cells": 201,
+    "glacier_share_of_the_land": 0.0983,
+    "land_outside_the_glaciers_cells": 472,
+    "its_share_of_the_globe": 0.2601
+   },
+   "year_mean": "the twelve months weighted by their days",
+   "uniform_value_of_the_twin": 0.20337,
+   "land_outside_the_glaciers": {
+    "mean": 0.1696,
+    "less_the_uniform_value": -0.0338,
+    "by_month": [
+     0.1672,
+     0.1676,
+     0.1683,
+     0.169,
+     0.1711,
+     0.1723,
+     0.172,
+     0.1714,
+     0.1705,
+     0.169,
+     0.1683,
+     0.168
+    ],
+    "lowest_cell": 0.0885,
+    "highest_cell": 0.4272,
+    "share_of_area_darker_than_the_uniform_value": 0.8368,
+    "share_of_area_within_0_02_of_it": 0.1061,
+    "share_of_area_brighter_by_more_than_0_05": 0.0934,
+    "share_of_area_darker_by_more_than_0_05": 0.5545,
+    "largest_range_of_the_months_in_a_cell": 0.0675,
+    "cells_whose_months_range_beyond_0_01": 219,
+    "weighted_by_the_cosine_of_latitude_squared": 0.1748
+   },
+   "all_land_as_the_file_holds_it": {
+    "mean": 0.2201,
+    "by_month": [
+     0.218,
+     0.2183,
+     0.219,
+     0.2196,
+     0.2215,
+     0.2226,
+     0.2223,
+     0.2217,
+     0.2209,
+     0.2196,
+     0.219,
+     0.2187
+    ]
+   },
+   "glacier_land": {
+    "mean": 0.6837,
+    "note": "the model gives glacier cells its glacier albedo in both runs (landmod.f90, 594-606), so the map acts on the land outside them"
+   },
+   "by_band_of_latitude": {
+    "90S-60S": {
+     "cells": 0
+    },
+    "60S-30S": {
+     "cells": 21,
+     "share_of_the_land_outside_the_glaciers": 0.0495,
+     "mean": 0.1557,
+     "less_the_uniform_value": -0.0477,
+     "lowest_cell": 0.098,
+     "highest_cell": 0.1859,
+     "share_of_its_area_darker_than_the_uniform_value": 1.0
+    },
+    "30S-0": {
+     "cells": 73,
+     "share_of_the_land_outside_the_glaciers": 0.2038,
+     "mean": 0.1493,
+     "less_the_uniform_value": -0.0541,
+     "lowest_cell": 0.1257,
+     "highest_cell": 0.2171,
+     "share_of_its_area_darker_than_the_uniform_value": 0.9871
+    },
+    "0-30N": {
+     "cells": 89,
+     "share_of_the_land_outside_the_glaciers": 0.2465,
+     "mean": 0.2132,
+     "less_the_uniform_value": 0.0099,
+     "lowest_cell": 0.131,
+     "highest_cell": 0.4272,
+     "share_of_its_area_darker_than_the_uniform_value": 0.636
+    },
+    "30N-60N": {
+     "cells": 195,
+     "share_of_the_land_outside_the_glaciers": 0.3943,
+     "mean": 0.1669,
+     "less_the_uniform_value": -0.0365,
+     "lowest_cell": 0.0885,
+     "highest_cell": 0.4058,
+     "share_of_its_area_darker_than_the_uniform_value": 0.8253
+    },
+    "60N-90N": {
+     "cells": 94,
+     "share_of_the_land_outside_the_glaciers": 0.106,
+     "mean": 0.1236,
+     "less_the_uniform_value": -0.0798,
+     "lowest_cell": 0.0907,
+     "highest_cell": 0.3893,
+     "share_of_its_area_darker_than_the_uniform_value": 0.981
+    }
+   },
+   "darkest_cells_value_lat_lon_east": [
+    [
+     0.0885,
+     52.6,
+     298.1
+    ],
+    [
+     0.0885,
+     58.1,
+     253.1
+    ],
+    [
+     0.09,
+     52.6,
+     292.5
+    ],
+    [
+     0.0907,
+     63.7,
+     241.9
+    ],
+    [
+     0.0909,
+     58.1,
+     258.8
+    ],
+    [
+     0.0922,
+     52.6,
+     270.0
+    ],
+    [
+     0.0948,
+     63.7,
+     118.1
+    ],
+    [
+     0.0955,
+     52.6,
+     286.9
+    ]
+   ],
+   "brightest_cells_value_lat_lon_east": [
+    [
+     0.3736,
+     19.4,
+     50.6
+    ],
+    [
+     0.3893,
+     80.3,
+     275.6
+    ],
+    [
+     0.3934,
+     19.4,
+     348.8
+    ],
+    [
+     0.3942,
+     24.9,
+     50.6
+    ],
+    [
+     0.3974,
+     30.5,
+     22.5
+    ],
+    [
+     0.4024,
+     19.4,
+     28.1
+    ],
+    [
+     0.4027,
+     19.4,
+     22.5
+    ],
+    [
+     0.4058,
+     30.5,
+     5.6
+    ],
+    [
+     0.412,
+     24.9,
+     22.5
+    ],
+    [
+     0.416,
+     24.9,
+     28.1
+    ],
+    [
+     0.4193,
+     19.4,
+     354.4
+    ],
+    [
+     0.4272,
+     19.4,
+     11.2
+    ]
+   ],
+   "reading": "over the land outside the glaciers the map's year mean is 0.1696, 0.0338 below the twin's uniform 0.2034, and 83.7% of that land's area is darker than the uniform value. It is brighter between the equator and 30 N alone (0.2132), where the cells of the Sahara and Arabia hold 0.37 to 0.43, and darkest between 60 N and 90 N (0.1236) and between 30 S and the equator (0.1493)"
+  }
+ },
+ "the_run": {
+  "tag": "[code]",
+  "twin": "the fixed-sea Kuo run under the Earth table with its rows scaled with T^4, state B of section 26 (agents/earth_longwave_fit/runs/earth_fixed_kuo_lwcorr on the compute machine): Earth's control at T21 on ten levels, the sea and its ice at their files, 400 ppm of CO2, yearly segments of 17,520 steps from a cold start on 4 processes, fifteen model years",
+  "probe": "the twin's 33 input files and lwcorr.dat (82f54a27...1887), each copied and held to the sha256 of the twin's preparation record, with N032_surf_0175.sra and N032_surf_0176.sra added and no restart file",
+  "folder": "agents/earth_land_probe/runs/earth_map",
+  "executable": "the twin's own, the build of the first 23 patches on ten levels (store/builds/exoplasim-3f9c2fe89d01ee5c), sha256 424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e",
+  "course": "run_earth.sh, the form runs' loop with this work's folder: each segment under `timeout -s TERM 1200 nice -n 10 mpirun --bind-to none -np 4`, started detached, with one waiter on the driver's PID. No year writes snapshots, and the driver deletes no file",
+  "a_failed_run": "a run that fails to start, aborts, or writes a field that is no number is a result: the year, the message and the log's last lines are recorded, its reading stops and the folder stays as it is. No setting is changed and no further run is started"
+ },
+ "integrity": {
+  "tag": "[code; calc]",
+  "inputs": {
+   "rule": "before the run starts every input of the twin is copied and held to the hash of the twin's preparation record; the two band files carry the hashes above; the executable carries the twin's hash. A failure stops the work before the run",
+   "result": "made before the run started (prepare.py; out/prepare.json): 34 files equal the twin's by sha256, none differs, two are added, 36 in all; the executable's sha256 equals the twin's",
+   "passed": true,
+   "input_hashes": {
+    "N032_surf_0129.sra": "2e9754c3e3db851ec6e98ba141e8524e67459154e9074c500b93fb9c394555b3",
+    "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90",
+    "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d",
+    "N032_surf_0173.sra": "605993ff3ce2ae1c3c6cadd072d00bad5bd429ae327acebacb96aebad002fc74",
+    "N032_surf_0174.sra": "5dcf214f9dc88494f797daaec3cbea80697367b80e1a9fbbde4920329c73afa4",
+    "N032_surf_0175.sra": "844a47d7170472fa93b3b105ee0cb63618ed1899692ceb55d59fdbcd2c43bd19",
+    "N032_surf_0176.sra": "96c078d373276cbe1ed7345cad84bef15acaa6649f054f46f91c14f289ecccad",
+    "N032_surf_0199.sra": "d912b1b306057ad91edb9169513d059532286fb2aed78a521f36f0d8cd990948",
+    "N032_surf_0200.sra": "dc6839cb2e0dc0ebc9fe5afd8d6849a662694e5d0d853cd8befcd8b06db5a8e4",
+    "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e",
+    "N032_surf_0212.sra": "e664a7b3aef2f54c2191a6ded562874a1ead5936dcb9db45f7d792ee61ee35ec",
+    "N032_surf_0229.sra": "15c5c2f4889efa2fa0c3e092e04f4b88baa14c8ae4ab26090da89a77affa93ac",
+    "N032_surf_0232.sra": "869b39c9afcd9573147cdf708023e67897380411e14b2fe0407441125761c01d",
+    "N032_surf_1730.sra": "c40f4cfcc9bfe6c6fbadadeaf29cb27f883bbf5fd2a125855d5583fc279a3bfd",
+    "N032_surf_1731.sra": "b714a754bafe9021d42f373b6c6975c870723f60ce215c850fd06a42feba84d1",
+    "N032_surf_1740.sra": "35d518f75dd58870f8b495bb611bc894659c497ef8ef866af24d77b47bfb7c7a",
+    "N032_surf_1741.sra": "df95a8090fc93d7a169c1452cac72596c004ab0ba3097bb1ca13fbe3bf7c9ac5",
+    "aero_namelist": "c9ff6f472cd2e70ba097f3f02f1ea93f8ed39d8bd3cd9a7813b5cc2e38743bb7",
+    "carbonmod_namelist": "4323fc5cc35f318ba2d1a39433433257e37553a18aafe9ec352f2770c3a03554",
+    "fluxmod_namelist": "8e0b0309a52cc2063c1be7d1c1f3c212592913d516f25c7e2447f1f2dfa68726",
+    "glacier_namelist": "1616a8e27680fd7a30f1a411fb3befd71d58e0a2eb1d67a5677422a7e5abae6d",
+    "hurricane_namelist": "c8dec326b0906c7fc0f53049cab2625387f0e48dc4547ae502ec7376c4e5b839",
+    "icemod_namelist": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174",
+    "landmod_namelist": "ef179ed66d414a92d85b609e39aba441d326f8494961a029fc084b2954990e2d",
+    "lwcorr.dat": "82f54a274bce18f32de7b7ebcd564d8f1dc3a28ea5b7930031ba489da2fc1887",
+    "miscmod_namelist": "0799eff28b38789263426dddf0eebbc71909ea3932f878dffd4a2b4271c26ecf",
+    "oceanmod_namelist": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee",
+    "planet_namelist": "40a0035ef4b86646310b082fe5403cb16cf37063add60ef6f1df90859417b4bd",
+    "plasim_namelist": "cc561749bd12d85dde13572b75123f6b64212d8aebfc825a448b6269ccdb5495",
+    "radmod_namelist": "e56a916f507e3c21eae2587365bd6ee337dfc46300c3526bc90a91fe29d426c2",
+    "rainmod_namelist": "51c8518ad530a750b56e23428cd1802b34710997cff621b9d15ddcf95d4dc802",
+    "seamod_namelist": "28d0de42dfc453d1275ddf96b70ac892e708d9d789ab3534e3f19da740cf8f3a",
+    "sun.dat": "dfc78074868dc057bfe4ab81bca214bbb329c7f4800f11a66bc13984ff6a8407",
+    "sun_hr.dat": "d3f9456d22cc76eeb7a2d70d9102563a489c7c215d66404632c51df43db834fa",
+    "surfmod_namelist": "798910a1d8016651331d452cb2a02027320e2bcba3d1f2bd4292a1df487e2b4f",
+    "vegmod_namelist": "728b5e3075a76d0c160146eda29dc9d06ea37868a9b6ddd877d65bced6f41da5"
+   },
+   "prepare_json_sha256": "32a5c18c3b8202d51de3c0544bbec82b4764cb4e406e566496372a9e461ee48a"
+  },
+  "what_the_model_read": {
+   "rule": "the first year's diagnostic output names both band files as read (`Read dalbcl1 <N032_surf_0175.sra>`, `Read dalbcl2 <N032_surf_0176.sra>`), with no `Init dalbcl1` or `Init dalbcl2` line and no `Expanded` line for either. Where the model leaves a file unread, the work stops and is handed back with what was found",
+   "result_so_far": "read in the run's first minute: lines 612 to 614 of the diagnostic output print `Read dalbcl <N032_surf_0174.sra>`, `Read dalbcl1 <N032_surf_0175.sra>` and `Read dalbcl2 <N032_surf_0176.sra>`, with no `Init dalbcl` and no `Expanded` line; line 600 echoes DGROUNDALB = 2*0.20336512105343843, the preset that the files replace over land"
+  },
+  "what_the_shortwave_read": {
+   "rule": "the output holds the albedo the shortwave read in each band as each record's mean (codes 174 and 184). Over the land cells outside the glaciers that hold no snow in any month of years 6 to 15 of either run, the probe's ten-year mean in each band lies within 0.005 of the map's year mean in every cell, and the twin's within 0.00001 of 0.20337",
+   "why_0_005": "getalb interpolates between the months' middles, so a year's mean of its values differs from the months' mean weighted by their days by a fraction of the cell's yearly range, 0.067 at most",
+   "the_twin_so_far": "over its 197 cells without snow the twin's ten-year mean is 0.20336 in both bands"
+  },
+  "the_sea_held": "the yearly mean ice cover (code 210) is equal in every cell and year of the two runs, and over the cells of open sea the yearly mean surface temperature differs by 0.001 K at most",
+  "completion": "each of the fifteen segments ends with exit status 0 and without an Abort_Message, and every field read is finite",
+  "the_reduction": {
+   "rule": "both runs pass through one routine (reduce_year.py), the form runs' with the albedo, the upward sunlight, the clear sky's further codes and the months' means added",
+   "result": "on the twin's years 6 to 15 it returns the form runs' reduction of the same run in each of the 34 fields both hold, with a largest difference of 0.0",
+   "equal": true
+  }
+ },
+ "window": "model years 6 to 15, the twin's own sample of years in sections 21, 26 and 27",
+ "readings": {
+  "tag": "[prop] the list is fixed here",
+  "regions": "area-weighted means on the Gaussian grid over the globe, over land and over sea by the output's mask; over the land outside the glaciers and the glacier land; over the land that holds no snow; by band of 30 degrees of latitude and over each band's land",
+  "the_list": [
+   "the land's albedo in each band, as the shortwave read it: codes 174 (below 0.75 um) and 184 (above), over land, over the land outside the glaciers, over the land that holds no snow and by band of latitude, beside the twin's and beside the map file's own means",
+   "the ground's albedo under the light that fell: the sunlight the ground sends up over the sunlight arriving (code 204 over codes 176 less 204), over the same regions",
+   "absorbed sunlight, W/m2: code 178, over the globe, over land, over sea and over each band's land",
+   "the ground's absorbed sunlight (code 176) and the sunlight arriving at the ground, over land",
+   "net flux at the top, W/m2: codes 178 + 179, over the globe, over land and over sea",
+   "outgoing infrared (code 179 reversed) and the clear sky's (code 104 reversed, single steps)",
+   "the land's surface temperature, K: code 139 over land, over the land outside the glaciers and over each band's land; the sea's beside it, held",
+   "the clear sky's reflected sunlight, W/m2: code 105 reversed, each day's last step (C29), over the globe; over land and over sea as those steps sample them",
+   "the cloud's shortwave effect (code 178 less 103) and longwave effect (179 less 104), over the globe; cloud cover (code 164) and cover above sigma 0.4, over the globe, over land and over each band's land",
+   "rain (codes 142 + 143) and evaporation (code 182 reversed), mm/day, over the globe, over land, over sea and over each band's land; the convective part of the rain, the run-off and the soil's water over land",
+   "the vapour column (code 230); the snow depth over land (code 141) and the share of the land with snow",
+   "the sea's net heat at the surface times its share of the globe; temperature and humidity by level over the globe and over land"
+  ],
+  "the_clear_sky_codes": "codes 101 to 106 hold each day's last step, whose lit half lies over the Pacific: section 19 found land holding 0.144 of that step's sunlight against 0.277 of the day's. The cloud's two effects are therefore read over the globe alone, and the clear sky's reflected sunlight over land is the value of those steps, which both runs sample alike in the same years",
+  "yardstick": "s is the standard deviation (n - 1) of the twin's ten yearly values. Each difference, probe less twin, of two ten-year means is stated beside 2 s, with the ten yearly differences listed",
+  "script": "readings.py, on the reductions of reduce_year.py"
+ },
+ "criterion": {
+  "tag": "[prop] fixed here, before the output is opened",
+  "little_moves": "the probe's ten-year means differ from the twin's by less than 1 W/m2 in the globe's absorbed sunlight, by less than 1 W/m2 in the net flux at the top, by less than 0.3 K in the land's mean surface temperature and by less than 3% in the land's rain. Where one of the four reaches its bound the verdict is `moves`",
+  "beside_each": "twice the twin's year-to-year spread, which states how far the difference stands from the twin's own years",
+  "the_twin": {
+   "absorbed_sunlight_globe_w_m2": {
+    "mean": 244.01,
+    "twice_the_spread": 0.3069
+   },
+   "net_flux_top_w_m2": {
+    "mean": 16.4568,
+    "twice_the_spread": 0.2857
+   },
+   "land_surface_k": {
+    "mean": 285.1845,
+    "twice_the_spread": 0.23
+   },
+   "land_rain_mm_day": {
+    "mean": 2.7186,
+    "twice_the_spread": 0.0654,
+    "twice_the_spread_percent": 2.4
+   }
+  },
+  "beside_the_verdict": "the four quantities are means over the globe and over all land. The map is darker than the uniform value over most land and brighter over the deserts between the equator and 30 N, so the readings by band of latitude are reported beside the verdict, and a band that moves under a verdict of `little moves` is named"
+ },
+ "beside_measurement": {
+  "tag": "[read] lab/validation/earth_fixed_sea_rules.json, `marks`, whose sources and bands these are; gap_series.md, sections 19, 21 and 27",
+  "rule": "for the twin and for the probe: each mark's value, its distance from the observed value, whether it lies inside the band, and whether the probe stands nearer or farther than the twin",
+  "marks": [
+   {
+    "quantity": "net flux at the top, W/m2",
+    "observed": 0.71,
+    "band": 1.0
+   },
+   {
+    "quantity": "the sea's uptake, W/m2 of the globe",
+    "observed": 0.71,
+    "band": 1.0,
+    "note": "read here as the sea's net surface heat times its share of the globe, the form runs' reading; section 19 formed it from the sea's own output"
+   },
+   {
+    "quantity": "absorbed sunlight, W/m2",
+    "observed": 240.9,
+    "band": 2.5
+   },
+   {
+    "quantity": "outgoing infrared, W/m2",
+    "observed": 240.1,
+    "band": 2.5
+   },
+   {
+    "quantity": "the clear sky's outgoing infrared, W/m2",
+    "observed": 268.1,
+    "band": null,
+    "note": "stated beside, without a band"
+   },
+   {
+    "quantity": "the cloud's shortwave effect, W/m2",
+    "observed": -45.8,
+    "band": 3.0
+   },
+   {
+    "quantity": "the cloud's longwave effect, W/m2",
+    "observed": 27.9,
+    "band": 3.0
+   },
+   {
+    "quantity": "column vapour, kg/m2",
+    "observed": 24.9,
+    "band": 1.5
+   },
+   {
+    "quantity": "rain, mm/day",
+    "observed": 2.69,
+    "band": 0.15
+   },
+   {
+    "quantity": "cloud cover",
+    "observed": 0.68,
+    "band": 0.03
+   },
+   {
+    "quantity": "the land's surface temperature, K",
+    "observed": 281.74,
+    "band": 2.0
+   }
+  ],
+  "left_out": "the diagnostic's entrainment and the raining layer's humidity of section 19, which sections 21 and 27 left out as well"
+ },
+ "prediction": {
+  "tag": "[calc] written before the output is opened; [int] the brackets for the surface, the infrared and the rain",
+  "script": "make_prediction.py; out/prediction.json (sha256 d240e27f8cb731cfdea858ad41af285975a59021ea9ecdb1b211d61f7604589b)",
+  "from_the_maps_land_mean": {
+   "by_area": "the map's mean over the land outside the glaciers is 0.1696, 0.0338 below the uniform value",
+   "by_the_light": "weighted by the twin's sunlight at the snow-free ground it is 0.1841, since the bright deserts lie under clear sky and the dark forests under cloud: the albedo the shortwave reads falls by 0.026 by area with the twin's snow in place, and by 0.0185 under the light at the ground"
+  },
+  "method": "for each land cell outside the glaciers and each month, from the twin's ten-year mean fluxes: the sunlight at the top and at the ground, the planetary albedo and the ground's albedo as ratios of fluxes. The map changes the ground's albedo by (M - U)(1 - f), f the snow factor from the month's mean snow depth. Two single-layer models of the air over each cell, fitted to those fluxes, give the change at the top: Donohoe and Battisti's (2011), and the variant of Taylor et al. (2007) as lab/design/land_albedo.md, section 4, derives it. The cloud, the snow and the air are the twin's",
+  "the_twin": {
+   "albedo_the_shortwave_read_over_land_outside_the_glaciers": {
+    "below_075": 0.2388,
+    "above_075": 0.2388
+   },
+   "the_same_over_cells_with_no_snow_in_any_month": {
+    "cells": 197,
+    "below_075": 0.2034
+   },
+   "sunlight_at_the_top_over_land_w_m2": 326.58,
+   "arriving_at_the_ground_over_land_w_m2": 210.05,
+   "the_same_over_land_outside_the_glaciers_w_m2": 218.52,
+   "absorbed_sunlight_globe_w_m2": 244.01,
+   "land_surface_k": 285.184,
+   "rain_over_land_mm_day": 2.7186,
+   "evaporation_over_land_mm_day": 2.0109,
+   "share_of_the_year_and_land_under_snow": 0.0961
+  },
+  "change_of_absorbed_sunlight_w_m2": {
+   "donohoe_battisti": {
+    "globe": 0.4074,
+    "land": 1.4126,
+    "by_band_over_land": {
+     "90S-60S": 0.0,
+     "60S-30S": 7.5521,
+     "30S-0": 8.1646,
+     "0-30N": -6.1869,
+     "30N-60N": 1.8498,
+     "60N-90N": 2.5986
+    }
+   },
+   "taylor": {
+    "globe": 0.5549,
+    "land": 1.9241,
+    "by_band_over_land": {
+     "90S-60S": -0.0,
+     "60S-30S": 9.0453,
+     "30S-0": 10.1197,
+     "0-30N": -6.9893,
+     "30N-60N": 2.3822,
+     "60N-90N": 3.261
+    }
+   },
+   "every_watt_escapes": {
+    "globe": 1.0517,
+    "land": 3.6466,
+    "by_band_over_land": {
+     "90S-60S": 0.0,
+     "60S-30S": 10.7896,
+     "30S-0": 13.2015,
+     "0-30N": -5.6469,
+     "30N-60N": 3.9837,
+     "60N-90N": 5.1314
+    }
+   }
+  },
+  "change_of_the_grounds_absorbed_sunlight_over_land_w_m2": 2.25,
+  "brackets": {
+   "tag": "[int] chosen here, with no run behind them",
+   "the_surface": "the land's surface gives up 8 to 30 W/m2 for each kelvin it warms, by infrared and by the heat and vapour it passes to air that the held sea ties",
+   "the_infrared": "the outgoing infrared over land answers with 1 to 2.5 W/m2 for each kelvin of land surface",
+   "the_rain": "0.3 to 0.6 of the ground's added sunlight leaves as evaporation and falls again over land; a change of the winds that carry vapour inland is left out"
+  },
+  "predicted_probe_less_twin": {
+   "absorbed_sunlight_globe_w_m2": [
+    0.41,
+    0.55
+   ],
+   "absorbed_sunlight_land_w_m2": [
+    1.41,
+    1.92
+   ],
+   "net_flux_top_w_m2": [
+    0.2,
+    0.53
+   ],
+   "land_surface_k": [
+    0.07,
+    0.28
+   ],
+   "land_rain_percent": [
+    0.9,
+    1.7
+   ],
+   "absorbed_sunlight_over_land_by_band_w_m2": {
+    "90S-60S": [
+     0.0,
+     0.0
+    ],
+    "60S-30S": [
+     7.6,
+     9.0
+    ],
+    "30S-0": [
+     8.2,
+     10.1
+    ],
+    "0-30N": [
+     -7.0,
+     -6.2
+    ],
+    "30N-60N": [
+     1.8,
+     2.4
+    ],
+    "60N-90N": [
+     2.6,
+     3.3
+    ]
+   },
+   "the_bound_where_every_reflected_watt_escapes_globe_w_m2": 1.05,
+   "verdict": "little moves"
+  },
+  "what_is_predicted": "the globe absorbs 0.41 to 0.55 W/m2 more sunlight, the net flux at the top rises by 0.2 to 0.53 W/m2, the land's surface warms by 0.07 to 0.28 K and the land's rain rises by 0.9 to 1.7%: each below its bound, so the verdict predicted is `little moves`. Under it the bands differ in sign: the land between 60 S and the equator absorbs 7.6 to 10.1 W/m2 more, the land between the equator and 30 N 6.2 to 7.0 W/m2 less, and the land north of 30 N 1.8 to 3.3 W/m2 more",
+  "test": "each of the five ranges holds where the difference found lies inside it; a band's prediction holds in sign where the difference found has the predicted sign, and in size where it lies inside the band's range; the verdict's holds where the criterion returns `little moves`",
+  "premises": "the cloud, the snow, the vapour and the winds stay the twin's. A land that warms where it darkens and cools where it brightens changes its cloud and its rain, and the snow's cover answers the warming north of 30 N; the run reads what these add"
+ },
+ "limits_known_beforehand": [
+  "one realization beside one twin; a difference of two ten-year means is read beside the twin's own year-to-year spread, with nine degrees of freedom",
+  "the map is the model's own broadband field, the same in both bands, so the difference between the visible and the near infrared stays unread, and it is the field that ExoPlaSim ships for code 174, whose origin this work left unread",
+  "the sea and its ice are held at their files, so the surface answers over land alone and the sea's response is held out",
+  "T21 on ten levels (B47), under Kuo's scheme and the Earth table of patch 09 with rows scaled with T^4",
+  "the clear-sky codes hold each day's last step (C29), so the clear sky's reflected sunlight samples land at 0.144 of that step's sunlight, and the cloud's effects are read over the globe alone",
+  "glacier cells and snow take the model's own albedos in both runs, so the map acts on 0.26 of the globe; the land's evaporation and roughness are unchanged",
+  "a year's file starts up to four days from 1 January, so a month's mean in the reduction is a mean of days counted from the file's first record"
+ ],
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "checkout": "the lab at fae5c751ec03dfe1c5d3e65bdd2402621dcb8df2, sent by lab/tools/send_checkout.sh to agents/earth_land_probe/checkout; its python folder equals that of the form runs' checkout at 32b4d9b",
+  "load_before_the_run": "23.13 of 32 over one minute with other sessions' work on 23 processes, 38 GB of 122 in use, 706 GB of disk free",
+  "bounds": "the load at or below 28 over all jobs, read before the start; one run on 4 processes at nice 10; nothing on the machine is deleted",
+  "cost_expected": "about 26 minutes on 4 processes alone and 7.4 GB; beside other work on 23 processes the first year took 199 s where a year of the twin took 98 to 112 s"
+ },
+ "scripts": {
+  "where": "agents/earth_land_probe/scripts on the compute machine and on the research drive",
+  "sha256_as_these_rules_are_written": {
+   "check_reduction.py": "2f38205e49764b6eed197c3e5646bbbced2ff3cb4e2f0ee4433ed7118c7c36d8",
+   "make_maps.py": "9ce8ce724df111a6ce9edbe08ee8204715337a9b652386f097de440987f1cb5e",
+   "make_prediction.py": "acbd01d002b5a7462a657e2257220122f0ecaad00249b920d7588b02f5f9e9cc",
+   "prepare.py": "3b7841b73b248b4a3622092657d410c53d9ed6639d6f71c42a12cca4236fda96",
+   "readings.py": "c07c5ecb2c1861c0d15d8798f492c71ed820ce61fc44a6b4bbfd1a7ab3c25001",
+   "reduce_year.py": "1a955333d11bf5c8d36d4faea640ba5d09df4e766ba1e00887e20c96a8fef519",
+   "run_earth.sh": "4b092d4202f9f284fa38a5328c3976ee42dafa62948e6b8f4810c4976c7a9f17"
+  }
+ }
+}

@@ -1,0 +1,2163 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "one run that probes what a map of the land's albedo does to the lab's Earth control, under rules committed before its output was opened (lab/validation/earth_land_probe_rules.json): the fixed-sea Kuo run under the Earth table (state B of gap_series.md, section 26) for fifteen model years from its own cold start, with the model's own map of Earth's albedo, the surface file of code 174, written into the two band fields the shortwave reads under a star file (codes 175 and 176), read over model years 6 to 15 beside its twin with uniform land (defect B51; lab/design/land_albedo.md, section 8)",
+ "made": "2026-12-06",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "one run of one model at T21 on ten levels with the sea and its ice held at their files, beside one twin: a sensitivity of that model's fixed-sea control to one map, with no statement about Earth's real land. The map is the model's own broadband field in both bands, which leaves the difference between the bands unread. Each difference of two ten-year means is stated beside twice the twin's year-to-year spread. Lab code and model code are unchanged",
+ "summary": "By the criterion the rules fixed, little moves. Over years 6 to 15 the probe absorbs 0.62 W/m2 more sunlight over the globe than its twin and holds 0.32 W/m2 more net flux at the top, both below the bound of 1 W/m2 and both beyond twice the twin's year-to-year spread (0.31 and 0.29 W/m2); the land's mean surface stands 0.02 K lower (bound 0.3 K, twice the spread 0.23 K) and the land's rain 1.7% higher (bound 3%, twice the spread 2.4%). The means are small because bands of opposite sign cancel in them. The map darkens the land outside the glaciers from 0.203 to 0.170 by area and brightens the deserts between the equator and 30 N to 0.37 to 0.43. The land between 60 S and the equator absorbs 6.0 to 7.4 W/m2 more sunlight and takes 11% more rain, with more cloud over it; the land between the equator and 30 N absorbs 4.6 W/m2 less, loses 0.038 of cloud cover and 2.9 kg/m2 of vapour, sends 5.2 W/m2 more infrared to space and stands 0.67 K colder, about three times twice its spread. No mark against measurement changes its band; the absorbed sunlight moves 0.6 W/m2 farther from its mark, a fifth of its distance. The prediction held in the verdict, in the net flux, in the land's rain and in the sign of each band, and failed in the globe's absorbed sunlight (0.62 against 0.41 to 0.55 W/m2) and in the land's surface, which it had warming by 0.07 to 0.28 K",
+ "verdict": {
+  "tag": "[calc] by the criterion the rules fixed",
+  "quantities": {
+   "absorbed_sunlight_w_m2": {
+    "region": "globe",
+    "twin": 244.010019,
+    "probe": 244.632792,
+    "difference": 0.622773,
+    "size": 0.6228,
+    "unit": "W/m2",
+    "bound": 1.0,
+    "below_the_bound": true,
+    "twice_the_twins_spread": 0.3069,
+    "beyond_twice_the_spread": true
+   },
+   "net_flux_top_w_m2": {
+    "region": "globe",
+    "twin": 16.456786,
+    "probe": 16.776239,
+    "difference": 0.319453,
+    "size": 0.3195,
+    "unit": "W/m2",
+    "bound": 1.0,
+    "below_the_bound": true,
+    "twice_the_twins_spread": 0.2857,
+    "beyond_twice_the_spread": true
+   },
+   "surface_temperature_k": {
+    "region": "land",
+    "twin": 285.184489,
+    "probe": 285.165743,
+    "difference": -0.018746,
+    "size": 0.0187,
+    "unit": "K",
+    "bound": 0.3,
+    "below_the_bound": true,
+    "twice_the_twins_spread": 0.23,
+    "beyond_twice_the_spread": false
+   },
+   "rain_mm_day": {
+    "region": "land",
+    "twin": 2.718646,
+    "probe": 2.764712,
+    "difference": 0.046066,
+    "size": 1.6944,
+    "unit": "percent of the twin's",
+    "bound": 3.0,
+    "below_the_bound": true,
+    "twice_the_twins_spread": 2.4038,
+    "beyond_twice_the_spread": false
+   }
+  },
+  "verdict": "little moves"
+ },
+ "rules": {
+  "file": "lab/validation/earth_land_probe_rules.json",
+  "sha256": "c811251ba83f784af016dcb6a7a0a49521954af53d23ceaad5027b0a6e483ed1",
+  "commit": "076f643",
+  "committed": "2026-12-06T19:02:21Z, with the run in its fourth model year; of the run's files the driver's log lines, its PID, the names of the files in its folder and the diagnostic output's lines on the albedo files had been read",
+  "scripts_changed_since": "none of the seven scripts the rules name",
+  "scripts_written_since": "make_rules.py, integrity.py, after_run.sh, check_sea.py, added_readings.py, write_text.py and make_record.py; of them integrity.py, after_run.sh and check_sea.py ran on the compute machine"
+ },
+ "the_two_files": {
+  "tag": "[code; calc]",
+  "how": "each band file is the file of code 174 with the first integer of each of its fourteen headers changed from 174 to 175 or 176 and every other byte kept (make_maps.py): fourteen lines differ from the source and the fields are equal value for value. The pinned source reads these codes as it reads code 174: get_surf_array takes a header of eight integers in free format, whose values it leaves unused, then 2,048 values from the north, for up to fourteen records, the months 0 to 13; it expands twelve records cyclically and copies a single record to all fourteen (surfmod.f90, 91-186; landmod.f90, 306-325). The file of code 174 holds fourteen records, so each band keeps the map's months and no reduction to one record was made. A single record would have held the year's mean and dropped a cycle of up to 0.067 in a land cell and 0.005 in the mean of the land outside the glaciers",
+  "source": {
+   "file": "N032_surf_0174.sra of the twin's folder",
+   "sha256": "5dcf214f9dc88494f797daaec3cbea80697367b80e1a9fbbde4920329c73afa4",
+   "records": 14
+  },
+  "files": {
+   "N032_surf_0175.sra": {
+    "sha256": "844a47d7170472fa93b3b105ee0cb63618ed1899692ceb55d59fdbcd2c43bd19",
+    "bytes": 467054,
+    "records": 14
+   },
+   "N032_surf_0176.sra": {
+    "sha256": "96c078d373276cbe1ed7345cad84bef15acaa6649f054f46f91c14f289ecccad",
+    "bytes": 467054,
+    "records": 14
+   }
+  },
+  "what_the_model_read": "at its cold start the model read both files: lines 613 and 614 of the first year's diagnostic output print `Read dalbcl1 <N032_surf_0175.sra>` and `Read dalbcl2 <N032_surf_0176.sra>`, where the twin's print `Init dalbcl1 [code = 175] internally` and `Init dalbcl2 [code = 176] internally`, and no `Expanded` line follows, so the fourteen records serve as the fourteen months. Years 2 to 15 take the fields from the restart file. Over the 193 land cells that hold no snow, the output's albedo in each band (codes 174 and 184) equals the map's year mean within 0.00005 in every cell",
+  "diagnostic_lines_year_1": [
+   "600: DGROUNDALB= 2*0.20336512105343843      ,",
+   "612: * Read dalbcl        <N032_surf_0174.sra> *",
+   "613: * Read dalbcl1       <N032_surf_0175.sra> *",
+   "614: * Read dalbcl2       <N032_surf_0176.sra> *"
+  ],
+  "the_twins_lines_year_1": [
+   "600: DGROUNDALB= 2*0.20336512105343843      ,",
+   "612: * Read dalbcl        <N032_surf_0174.sra> *",
+   "613: * Init dalbcl1    [code = 175] internally *",
+   "614: * Init dalbcl2    [code = 176] internally *"
+  ]
+ },
+ "the_run": {
+  "tag": "[code]",
+  "where": "agents/earth_land_probe/runs/earth_map on the compute machine, 6.9 GB",
+  "course": "fifteen yearly segments of 17,520 steps on 4 processes at nice 10 from a cold start, from 2026-12-06T18:54:29Z to 19:29:10Z, beside other sessions' work on 23 processes at the start: every segment ended with exit status 0, with no Abort_Message. A year took 108 to 136 s, the first 199 s and the eighth 329 s, where a year of the twin took 98 to 112 s",
+  "wall_s_by_year": [
+   198.79,
+   135.65,
+   120.93,
+   119.61,
+   112.52,
+   120.12,
+   121.54,
+   328.54,
+   114.06,
+   121.63,
+   127.56,
+   123.27,
+   119.05,
+   108.34,
+   108.96
+  ],
+  "wall_minutes": 34.68,
+  "executable": "the twin's own, the build of the first 23 patches on ten levels (store/builds/exoplasim-3f9c2fe89d01ee5c), sha256 424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e"
+ },
+ "integrity": {
+  "tag": "[code; calc]",
+  "inputs": {
+   "passed": true,
+   "result": "before the run the 34 inputs of the twin equalled its preparation record by sha256, the two band files were added and the executable's sha256 equalled the twin's (424e6163...2e6e, the build of the first 23 patches); after the run the 36 input files carry the same hashes"
+  },
+  "what_the_model_read": {
+   "passed": true,
+   "result": "the first year's diagnostic output names both band files as read, with no `Init` line for either band and no `Expanded` line; each year echoes the same NLWCORR = 1, GSOL0 = 1361, NSIMPLEALBEDO = 1, NEWSURF = 0 and NWETSOIL = 0"
+  },
+  "what_the_shortwave_read": {
+   "bound": {
+    "probe": 0.005,
+    "twin": 1e-05
+   },
+   "found": {
+    "twin": {
+     "cells": 193,
+     "largest_distance_below_075": 3.741960769021446e-09,
+     "largest_distance_above_075": 3.741960769021446e-09,
+     "against": "the uniform value"
+    },
+    "probe": {
+     "cells": 193,
+     "largest_distance_below_075": 5.0439420751086095e-05,
+     "largest_distance_above_075": 5.0439420751086095e-05,
+     "against": "the map's year mean"
+    }
+   },
+   "passed": true,
+   "result": "over the 193 land cells outside the glaciers that hold no snow in any month of either run, the probe's ten-year mean of codes 174 and 184 lies within 0.00005 of the map's year mean in every cell, and the twin's within 0.000000004 of 0.20337: the shortwave read the map in both bands through all ten years"
+  },
+  "the_sea_held": {
+   "as_the_rules_formed_it": {
+    "found": {
+     "largest_difference_of_a_cells_yearly_ice_cover": 0.0,
+     "open_sea_cells": 1060,
+     "largest_difference_of_an_open_sea_cells_yearly_surface_temperature_k": 2.3794648888992924
+    },
+    "passed": false
+   },
+   "formed_afterwards": {
+    "script": "check_sea.py; out/check_sea.json",
+    "found": {
+     "years": [
+      6,
+      15
+     ],
+     "sea_output": {
+      "939": {
+       "records": 5475,
+       "headers_differing": 0,
+       "largest_difference": 0.0
+      }
+     },
+     "ice_output": {
+      "710": {
+       "records": 5475,
+       "headers_differing": 0,
+       "largest_difference": 0.0
+      },
+      "711": {
+       "records": 5475,
+       "headers_differing": 0,
+       "largest_difference": 0.0
+      }
+     },
+     "main_output": {
+      "largest_difference_of_the_ice_cover_code_210": 0.0,
+      "largest_difference_of_the_ice_thickness_code_211": 0.0,
+      "surface_temperature_code_139": {
+       "sea cells that hold no ice thickness in any record": {
+        "cells": 924,
+        "largest_difference_of_a_record_k": 0.0,
+        "largest_difference_of_a_yearly_mean_k": 0.0
+       },
+       "sea cells that hold ice thickness in some record": {
+        "cells": 451,
+        "largest_difference_of_a_record_k": 65.28616333007812,
+        "largest_difference_of_a_yearly_mean_k": 5.728074959532819
+       },
+       "of those, cells whose ice cover the main output never marks": {
+        "cells": 136,
+        "largest_difference_of_a_record_k": 44.47938537597656,
+        "largest_difference_of_a_yearly_mean_k": 2.3794648888992924
+       },
+       "all sea cells": {
+        "cells": 1375,
+        "largest_difference_of_a_record_k": 65.28616333007812,
+        "largest_difference_of_a_yearly_mean_k": 5.728074959532819
+       }
+      }
+     }
+    },
+    "passed": true
+   },
+   "result": "the rules' check failed as they formed it, through its own definition. It took the cells of open sea from the main output's ice cover (code 210), which is equal in every cell and year of the two runs, and over those 1,060 cells a yearly mean surface temperature differs by up to 2.38 K. PlaSim builds an ice thickness wherever the ice file's cover exceeds zero (B49) while code 210 marks a cell from a cover of 0.5 on, so 136 of those cells hold ice by thickness, and their surface is the ice's, which the model computes. A check formed afterwards (check_sea.py) reads what the model was given and what its surface held, record for record over years 6 to 15: the sea's temperature (MOST_OCEAN, code 939), the ice mask and the ice thickness (MOST_ICE, codes 710 and 711) are equal in all 5,475 records of each, as are codes 210 and 211 of the main output, and the surface temperature is equal in every record over the 924 sea cells that hold no ice thickness. Over the 451 sea cells that hold ice at some time the ice's surface follows the air, by up to 5.7 K in a cell's yearly mean. The sea and its ice are therefore held alike in both runs"
+  },
+  "completion": {
+   "segments": 15,
+   "with_exit_0": 15,
+   "abort_message": false,
+   "every_field_finite": true,
+   "passed": true,
+   "result": "fifteen segments ended with exit status 0 and without an Abort_Message, and every field read in years 6 to 15 is finite"
+  },
+  "the_reduction": {
+   "rule": "both runs pass through one routine (reduce_year.py), the form runs' with the albedo, the upward sunlight, the clear sky's further codes and the months' means added",
+   "result": "on the twin's years 6 to 15 it returns the form runs' reduction of the same run in each of the 34 fields both hold, with a largest difference of 0.0",
+   "equal": true
+  }
+ },
+ "the_lands_albedo": {
+  "tag": "[calc]",
+  "reading": "the two bands hold the same field, so each reading stands for both. Over the land outside the glaciers, 0.260 of the globe, the map's year mean is 0.170 where the twin holds 0.203, and 84% of that land's area is darker than the uniform value. By band of latitude the map holds 0.156 between 60 S and 30 S, 0.149 between 30 S and the equator, 0.213 between the equator and 30 N, 0.167 between 30 N and 60 N and 0.124 north of 60 N: it is brighter between the equator and 30 N alone, where 36 cells of the Sahara, Arabia and their margins stand more than 0.05 above the uniform value and the brightest hold 0.37 to 0.43, and darkest over the boreal forest, whose darkest cells hold 0.09. As the shortwave read it, with snow and glaciers at the model's own albedos, the land's mean falls from 0.291 to 0.265 and that of the land outside the glaciers from 0.239 to 0.210; over the land that holds no snow it falls from 0.203 to 0.191. Under the light that fell the change is smaller, since the bright deserts lie under clear sky: the ground's albedo as a ratio of fluxes falls from 0.247 to 0.231 over land, from 0.214 to 0.197 outside the glaciers, and from 0.2034 to 0.2008 over the land that holds no snow, while between the equator and 30 N it rises from 0.203 to 0.228",
+  "uniform_value_of_the_twin": 0.20337,
+  "the_map_file": {
+   "land_outside_the_glaciers": 0.1696,
+   "by_band": {
+    "90S-60S": null,
+    "60S-30S": 0.1557,
+    "30S-0": 0.1493,
+    "0-30N": 0.2132,
+    "30N-60N": 0.1669,
+    "60N-90N": 0.1236
+   },
+   "share_of_area_darker_than_the_uniform_value": 0.8368,
+   "lowest_cell": 0.0885,
+   "highest_cell": 0.4272,
+   "brightest_cells_value_lat_lon_east": [
+    [
+     0.412,
+     24.9,
+     22.5
+    ],
+    [
+     0.416,
+     24.9,
+     28.1
+    ],
+    [
+     0.4193,
+     19.4,
+     354.4
+    ],
+    [
+     0.4272,
+     19.4,
+     11.2
+    ]
+   ],
+   "darkest_cells_value_lat_lon_east": [
+    [
+     0.0885,
+     52.6,
+     298.1
+    ],
+    [
+     0.0885,
+     58.1,
+     253.1
+    ],
+    [
+     0.09,
+     52.6,
+     292.5
+    ],
+    [
+     0.0907,
+     63.7,
+     241.9
+    ]
+   ]
+  },
+  "as_the_shortwave_read_it": {
+   "albedo below 0.75 um, as the shortwave read it": {
+    "land": {
+     "twin": 0.2907,
+     "probe": 0.265,
+     "probe_less_twin": -0.0258,
+     "twice_the_twins_spread": 0.0013,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0016,
+     "years_with_the_differences_sign": 10
+    },
+    "land outside the glaciers": {
+     "twin": 0.2388,
+     "probe": 0.2102,
+     "probe_less_twin": -0.0286,
+     "twice_the_twins_spread": 0.0014,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0018,
+     "years_with_the_differences_sign": 10
+    },
+    "land that holds no snow": {
+     "twin": 0.2034,
+     "probe": 0.1914,
+     "probe_less_twin": -0.012,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "albedo above 0.75 um, as the shortwave read it": {
+    "land": {
+     "twin": 0.2907,
+     "probe": 0.265,
+     "probe_less_twin": -0.0258,
+     "twice_the_twins_spread": 0.0013,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0016,
+     "years_with_the_differences_sign": 10
+    },
+    "land outside the glaciers": {
+     "twin": 0.2388,
+     "probe": 0.2102,
+     "probe_less_twin": -0.0286,
+     "twice_the_twins_spread": 0.0014,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0018,
+     "years_with_the_differences_sign": 10
+    },
+    "land that holds no snow": {
+     "twin": 0.2034,
+     "probe": 0.1914,
+     "probe_less_twin": -0.012,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "the ground's albedo under the light that fell": {
+    "land": {
+     "twin": 0.2473,
+     "probe": 0.2307,
+     "probe_less_twin": -0.0165,
+     "twice_the_twins_spread": 0.001,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0012,
+     "years_with_the_differences_sign": 10
+    },
+    "land outside the glaciers": {
+     "twin": 0.2145,
+     "probe": 0.1966,
+     "probe_less_twin": -0.0178,
+     "twice_the_twins_spread": 0.001,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0011,
+     "years_with_the_differences_sign": 10
+    },
+    "land that holds no snow": {
+     "twin": 0.2034,
+     "probe": 0.2008,
+     "probe_less_twin": -0.0026,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0002,
+     "years_with_the_differences_sign": 10
+    }
+   }
+  },
+  "by_band_over_land": {
+   "albedo below 0.75 um": {
+    "90S-60S": {
+     "twin": 0.7769,
+     "probe": 0.7771,
+     "probe_less_twin": 0.0003,
+     "twice_the_twins_spread": 0.0021,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0013,
+     "years_with_the_differences_sign": 6
+    },
+    "60S-30S": {
+     "twin": 0.2034,
+     "probe": 0.1558,
+     "probe_less_twin": -0.0476,
+     "twice_the_twins_spread": 0.0001,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0001,
+     "years_with_the_differences_sign": 10
+    },
+    "30S-0": {
+     "twin": 0.2034,
+     "probe": 0.1493,
+     "probe_less_twin": -0.0541,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0,
+     "years_with_the_differences_sign": 10
+    },
+    "0-30N": {
+     "twin": 0.2034,
+     "probe": 0.2132,
+     "probe_less_twin": 0.0099,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0,
+     "years_with_the_differences_sign": 10
+    },
+    "30N-60N": {
+     "twin": 0.2426,
+     "probe": 0.2123,
+     "probe_less_twin": -0.0303,
+     "twice_the_twins_spread": 0.0031,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0045,
+     "years_with_the_differences_sign": 10
+    },
+    "60N-90N": {
+     "twin": 0.4417,
+     "probe": 0.3959,
+     "probe_less_twin": -0.0458,
+     "twice_the_twins_spread": 0.0067,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0056,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "the ground's albedo under the light that fell": {
+    "90S-60S": {
+     "twin": 0.7565,
+     "probe": 0.7574,
+     "probe_less_twin": 0.0009,
+     "twice_the_twins_spread": 0.0049,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0029,
+     "years_with_the_differences_sign": 8
+    },
+    "60S-30S": {
+     "twin": 0.2034,
+     "probe": 0.1596,
+     "probe_less_twin": -0.0438,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0001,
+     "years_with_the_differences_sign": 10
+    },
+    "30S-0": {
+     "twin": 0.2034,
+     "probe": 0.1506,
+     "probe_less_twin": -0.0528,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0001,
+     "years_with_the_differences_sign": 10
+    },
+    "0-30N": {
+     "twin": 0.2034,
+     "probe": 0.2282,
+     "probe_less_twin": 0.0248,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0002,
+     "years_with_the_differences_sign": 10
+    },
+    "30N-60N": {
+     "twin": 0.221,
+     "probe": 0.2015,
+     "probe_less_twin": -0.0196,
+     "twice_the_twins_spread": 0.0023,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0028,
+     "years_with_the_differences_sign": 10
+    },
+    "60N-90N": {
+     "twin": 0.3453,
+     "probe": 0.2899,
+     "probe_less_twin": -0.0555,
+     "twice_the_twins_spread": 0.0111,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0074,
+     "years_with_the_differences_sign": 10
+    }
+   }
+  },
+  "by_band_over_land_outside_the_glaciers_below_075": {
+   "60S-30S": {
+    "twin": 0.2034,
+    "probe": 0.1558,
+    "map_file": 0.1557
+   },
+   "30S-0": {
+    "twin": 0.2034,
+    "probe": 0.1493,
+    "map_file": 0.1493
+   },
+   "0-30N": {
+    "twin": 0.2034,
+    "probe": 0.2132,
+    "map_file": 0.2132
+   },
+   "30N-60N": {
+    "twin": 0.2426,
+    "probe": 0.2123,
+    "map_file": 0.1669
+   },
+   "60N-90N": {
+    "twin": 0.3921,
+    "probe": 0.3383,
+    "map_file": 0.1236
+   }
+  }
+ },
+ "readings_years_6_to_15": {
+  "tag": "[calc]",
+  "what": "means over model years 6 to 15, probe beside twin, each difference beside twice the twin's year-to-year spread; `spread_of_the_ten_yearly_differences` is the standard deviation (n - 1) of the ten yearly differences, and `years_with_the_differences_sign` counts the years whose difference has the sign of the mean. The clear sky's quantities and the cloud's two effects rest on each day's last step (C29)",
+  "shares_of_the_globe": {
+   "globe": 1.0,
+   "land": 0.2884,
+   "sea": 0.7116,
+   "land outside the glaciers": 0.2601,
+   "glacier land": 0.0283,
+   "land that holds no snow": 0.1368,
+   "90S-60S": 0.0629,
+   "90S-60S, land": 0.0234,
+   "60S-30S": 0.2047,
+   "60S-30S, land": 0.0129,
+   "60S-30S, land outside the glaciers": 0.0129,
+   "30S-0": 0.2324,
+   "30S-0, land": 0.053,
+   "30S-0, land outside the glaciers": 0.053,
+   "0-30N": 0.2324,
+   "0-30N, land": 0.0641,
+   "0-30N, land outside the glaciers": 0.0641,
+   "30N-60N": 0.2047,
+   "30N-60N, land": 0.1025,
+   "30N-60N, land outside the glaciers": 0.1025,
+   "60N-90N": 0.0629,
+   "60N-90N, land": 0.0325,
+   "60N-90N, land outside the glaciers": 0.0276
+  },
+  "cells": {
+   "globe": 2048,
+   "land": 673,
+   "sea": 1375,
+   "land outside the glaciers": 472,
+   "glacier land": 201,
+   "land that holds no snow": 193,
+   "90S-60S": 320,
+   "90S-60S, land": 175,
+   "60S-30S": 384,
+   "60S-30S, land": 21,
+   "60S-30S, land outside the glaciers": 21,
+   "30S-0": 320,
+   "30S-0, land": 73,
+   "30S-0, land outside the glaciers": 73,
+   "0-30N": 320,
+   "0-30N, land": 89,
+   "0-30N, land outside the glaciers": 89,
+   "30N-60N": 384,
+   "30N-60N, land": 195,
+   "30N-60N, land outside the glaciers": 195,
+   "60N-90N": 320,
+   "60N-90N, land": 120,
+   "60N-90N, land outside the glaciers": 94
+  },
+  "table": {
+   "planetary albedo": {
+    "globe": {
+     "twin": 0.2829,
+     "probe": 0.2811,
+     "probe_less_twin": -0.0018,
+     "twice_the_twins_spread": 0.0009,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0008,
+     "years_with_the_differences_sign": 10
+    },
+    "land": {
+     "twin": 0.33,
+     "probe": 0.3235,
+     "probe_less_twin": -0.0065,
+     "twice_the_twins_spread": 0.0019,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0019,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "absorbed sunlight, W/m2": {
+    "globe": {
+     "twin": 244.01,
+     "probe": 244.633,
+     "probe_less_twin": 0.623,
+     "twice_the_twins_spread": 0.307,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.273,
+     "years_with_the_differences_sign": 10
+    },
+    "land": {
+     "twin": 218.808,
+     "probe": 220.944,
+     "probe_less_twin": 2.136,
+     "twice_the_twins_spread": 0.618,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.623,
+     "years_with_the_differences_sign": 10
+    },
+    "sea": {
+     "twin": 254.224,
+     "probe": 254.234,
+     "probe_less_twin": 0.01,
+     "twice_the_twins_spread": 0.259,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.203,
+     "years_with_the_differences_sign": 4
+    }
+   },
+   "the ground's absorbed sunlight, W/m2": {
+    "globe": {
+     "twin": 178.603,
+     "probe": 179.479,
+     "probe_less_twin": 0.876,
+     "twice_the_twins_spread": 0.452,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.392,
+     "years_with_the_differences_sign": 10
+    },
+    "land": {
+     "twin": 158.116,
+     "probe": 161.081,
+     "probe_less_twin": 2.965,
+     "twice_the_twins_spread": 0.897,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.82,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "sunlight arriving at the ground, W/m2": {
+    "land": {
+     "twin": 210.052,
+     "probe": 209.392,
+     "probe_less_twin": -0.66,
+     "twice_the_twins_spread": 1.166,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.866,
+     "years_with_the_differences_sign": 9
+    }
+   },
+   "net flux at the top, W/m2": {
+    "globe": {
+     "twin": 16.457,
+     "probe": 16.776,
+     "probe_less_twin": 0.319,
+     "twice_the_twins_spread": 0.286,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.177,
+     "years_with_the_differences_sign": 10
+    },
+    "land": {
+     "twin": -6.293,
+     "probe": -5.109,
+     "probe_less_twin": 1.184,
+     "twice_the_twins_spread": 0.411,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.384,
+     "years_with_the_differences_sign": 10
+    },
+    "sea": {
+     "twin": 25.677,
+     "probe": 25.646,
+     "probe_less_twin": -0.031,
+     "twice_the_twins_spread": 0.374,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.244,
+     "years_with_the_differences_sign": 7
+    }
+   },
+   "outgoing infrared, W/m2": {
+    "globe": {
+     "twin": 227.553,
+     "probe": 227.857,
+     "probe_less_twin": 0.303,
+     "twice_the_twins_spread": 0.254,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.226,
+     "years_with_the_differences_sign": 9
+    },
+    "land": {
+     "twin": 225.101,
+     "probe": 226.053,
+     "probe_less_twin": 0.952,
+     "twice_the_twins_spread": 0.767,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.806,
+     "years_with_the_differences_sign": 9
+    },
+    "sea": {
+     "twin": 228.547,
+     "probe": 228.588,
+     "probe_less_twin": 0.04,
+     "twice_the_twins_spread": 0.212,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.155,
+     "years_with_the_differences_sign": 4
+    }
+   },
+   "the clear sky's outgoing infrared, W/m2 (single steps)": {
+    "globe": {
+     "twin": 255.575,
+     "probe": 255.708,
+     "probe_less_twin": 0.133,
+     "twice_the_twins_spread": 0.184,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.159,
+     "years_with_the_differences_sign": 8
+    }
+   },
+   "the clear sky's reflected sunlight, W/m2 (single steps)": {
+    "globe": {
+     "twin": 47.166,
+     "probe": 45.505,
+     "probe_less_twin": -1.661,
+     "twice_the_twins_spread": 0.598,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.084,
+     "years_with_the_differences_sign": 10
+    },
+    "land": {
+     "twin": 44.395,
+     "probe": 38.668,
+     "probe_less_twin": -5.727,
+     "twice_the_twins_spread": 3.6,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.302,
+     "years_with_the_differences_sign": 10
+    },
+    "sea": {
+     "twin": 48.289,
+     "probe": 48.277,
+     "probe_less_twin": -0.013,
+     "twice_the_twins_spread": 0.622,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.036,
+     "years_with_the_differences_sign": 5
+    }
+   },
+   "the cloud's shortwave effect, W/m2": {
+    "globe": {
+     "twin": -49.115,
+     "probe": -50.153,
+     "probe_less_twin": -1.038,
+     "twice_the_twins_spread": 0.549,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.232,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "the cloud's longwave effect, W/m2": {
+    "globe": {
+     "twin": 28.022,
+     "probe": 27.852,
+     "probe_less_twin": -0.17,
+     "twice_the_twins_spread": 0.12,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.139,
+     "years_with_the_differences_sign": 8
+    }
+   },
+   "cloud cover": {
+    "globe": {
+     "twin": 0.5363,
+     "probe": 0.5324,
+     "probe_less_twin": -0.0039,
+     "twice_the_twins_spread": 0.0017,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.002,
+     "years_with_the_differences_sign": 10
+    },
+    "land": {
+     "twin": 0.5131,
+     "probe": 0.5028,
+     "probe_less_twin": -0.0103,
+     "twice_the_twins_spread": 0.0061,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0061,
+     "years_with_the_differences_sign": 9
+    },
+    "sea": {
+     "twin": 0.5456,
+     "probe": 0.5444,
+     "probe_less_twin": -0.0013,
+     "twice_the_twins_spread": 0.0017,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0014,
+     "years_with_the_differences_sign": 8
+    }
+   },
+   "cloud cover above sigma 0.4": {
+    "globe": {
+     "twin": 0.3582,
+     "probe": 0.354,
+     "probe_less_twin": -0.0041,
+     "twice_the_twins_spread": 0.0019,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0021,
+     "years_with_the_differences_sign": 9
+    },
+    "land": {
+     "twin": 0.3608,
+     "probe": 0.3513,
+     "probe_less_twin": -0.0095,
+     "twice_the_twins_spread": 0.0053,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0054,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "surface temperature, K": {
+    "globe": {
+     "twin": 288.778,
+     "probe": 288.79,
+     "probe_less_twin": 0.012,
+     "twice_the_twins_spread": 0.103,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.108,
+     "years_with_the_differences_sign": 7
+    },
+    "land": {
+     "twin": 285.184,
+     "probe": 285.166,
+     "probe_less_twin": -0.019,
+     "twice_the_twins_spread": 0.23,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.285,
+     "years_with_the_differences_sign": 4
+    },
+    "sea": {
+     "twin": 290.235,
+     "probe": 290.258,
+     "probe_less_twin": 0.024,
+     "twice_the_twins_spread": 0.065,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.049,
+     "years_with_the_differences_sign": 7
+    },
+    "land outside the glaciers": {
+     "twin": 290.104,
+     "probe": 290.055,
+     "probe_less_twin": -0.049,
+     "twice_the_twins_spread": 0.258,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.295,
+     "years_with_the_differences_sign": 5
+    },
+    "glacier land": {
+     "twin": 240.056,
+     "probe": 240.311,
+     "probe_less_twin": 0.255,
+     "twice_the_twins_spread": 1.026,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.648,
+     "years_with_the_differences_sign": 7
+    },
+    "land that holds no snow": {
+     "twin": 299.237,
+     "probe": 298.708,
+     "probe_less_twin": -0.528,
+     "twice_the_twins_spread": 0.392,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.216,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "rain, mm/day": {
+    "globe": {
+     "twin": 2.8404,
+     "probe": 2.8425,
+     "probe_less_twin": 0.002,
+     "twice_the_twins_spread": 0.0179,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0124,
+     "years_with_the_differences_sign": 4
+    },
+    "land": {
+     "twin": 2.7186,
+     "probe": 2.7647,
+     "probe_less_twin": 0.0461,
+     "twice_the_twins_spread": 0.0654,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0633,
+     "years_with_the_differences_sign": 8
+    },
+    "sea": {
+     "twin": 2.8898,
+     "probe": 2.874,
+     "probe_less_twin": -0.0158,
+     "twice_the_twins_spread": 0.0186,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0125,
+     "years_with_the_differences_sign": 9
+    }
+   },
+   "convective rain, mm/day": {
+    "land": {
+     "twin": 2.0465,
+     "probe": 2.1102,
+     "probe_less_twin": 0.0637,
+     "twice_the_twins_spread": 0.0617,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0562,
+     "years_with_the_differences_sign": 9
+    }
+   },
+   "evaporation, mm/day": {
+    "globe": {
+     "twin": 2.8406,
+     "probe": 2.8425,
+     "probe_less_twin": 0.0019,
+     "twice_the_twins_spread": 0.018,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0129,
+     "years_with_the_differences_sign": 5
+    },
+    "land": {
+     "twin": 2.0109,
+     "probe": 2.0563,
+     "probe_less_twin": 0.0454,
+     "twice_the_twins_spread": 0.0525,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0409,
+     "years_with_the_differences_sign": 9
+    },
+    "sea": {
+     "twin": 3.1769,
+     "probe": 3.1611,
+     "probe_less_twin": -0.0158,
+     "twice_the_twins_spread": 0.0095,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0078,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "run-off, mm/day": {
+    "land": {
+     "twin": 0.0108,
+     "probe": 0.0135,
+     "probe_less_twin": 0.0026,
+     "twice_the_twins_spread": 0.0018,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.002,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "the soil's water, m": {
+    "land outside the glaciers": {
+     "twin": 0.1844,
+     "probe": 0.1802,
+     "probe_less_twin": -0.0042,
+     "twice_the_twins_spread": 0.0041,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0047,
+     "years_with_the_differences_sign": 8
+    }
+   },
+   "vapour column, kg/m2": {
+    "globe": {
+     "twin": 25.909,
+     "probe": 25.773,
+     "probe_less_twin": -0.136,
+     "twice_the_twins_spread": 0.209,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.143,
+     "years_with_the_differences_sign": 9
+    },
+    "land": {
+     "twin": 21.417,
+     "probe": 21.016,
+     "probe_less_twin": -0.401,
+     "twice_the_twins_spread": 0.327,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.201,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "snow depth, m": {
+    "land outside the glaciers": {
+     "twin": 0.00795,
+     "probe": 0.00724,
+     "probe_less_twin": -0.00071,
+     "twice_the_twins_spread": 0.00058,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.00042,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "sensible heat at the ground, W/m2 (positive downward)": {
+    "land": {
+     "twin": -24.338,
+     "probe": -24.517,
+     "probe_less_twin": -0.179,
+     "twice_the_twins_spread": 1.316,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 1.044,
+     "years_with_the_differences_sign": 5
+    }
+   },
+   "latent heat at the ground, W/m2 (positive downward)": {
+    "land": {
+     "twin": -58.588,
+     "probe": -59.892,
+     "probe_less_twin": -1.304,
+     "twice_the_twins_spread": 1.516,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 1.192,
+     "years_with_the_differences_sign": 9
+    }
+   },
+   "the ground's net infrared, W/m2 (positive downward)": {
+    "land": {
+     "twin": -74.078,
+     "probe": -75.598,
+     "probe_less_twin": -1.52,
+     "twice_the_twins_spread": 1.096,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.932,
+     "years_with_the_differences_sign": 9
+    }
+   },
+   "the surface's net heat, W/m2": {
+    "land": {
+     "twin": 1.111,
+     "probe": 1.073,
+     "probe_less_twin": -0.038,
+     "twice_the_twins_spread": 0.327,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.127,
+     "years_with_the_differences_sign": 7
+    },
+    "sea": {
+     "twin": 23.975,
+     "probe": 24.442,
+     "probe_less_twin": 0.467,
+     "twice_the_twins_spread": 0.444,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.262,
+     "years_with_the_differences_sign": 10
+    }
+   }
+  },
+  "the_seas_net_heat_times_its_share_w_m2": {
+   "twin": 17.061,
+   "probe": 17.393,
+   "probe_less_twin": 0.333,
+   "twice_the_twins_spread": 0.316,
+   "beyond_it": true,
+   "spread_of_the_ten_yearly_differences": 0.187,
+   "years_with_the_differences_sign": 10
+  },
+  "share_of_the_land_with_snow": {
+   "twin": 0.4943,
+   "probe": 0.4924,
+   "probe_less_twin": -0.0018,
+   "twice_the_twins_spread": 0.0093,
+   "beyond_it": false,
+   "spread_of_the_ten_yearly_differences": 0.0079,
+   "years_with_the_differences_sign": 5
+  },
+  "by_band_over_land": {
+   "absorbed sunlight, W/m2": {
+    "90S-60S": {
+     "twin": 62.99,
+     "probe": 62.84,
+     "probe_less_twin": -0.15,
+     "twice_the_twins_spread": 0.84,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.49,
+     "years_with_the_differences_sign": 8
+    },
+    "60S-30S": {
+     "twin": 254.29,
+     "probe": 261.74,
+     "probe_less_twin": 7.44,
+     "twice_the_twins_spread": 1.59,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 1.14,
+     "years_with_the_differences_sign": 10
+    },
+    "30S-0": {
+     "twin": 278.62,
+     "probe": 284.64,
+     "probe_less_twin": 6.02,
+     "twice_the_twins_spread": 2.91,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 1.87,
+     "years_with_the_differences_sign": 10
+    },
+    "0-30N": {
+     "twin": 278.36,
+     "probe": 273.73,
+     "probe_less_twin": -4.62,
+     "twice_the_twins_spread": 1.21,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.61,
+     "years_with_the_differences_sign": 10
+    },
+    "30N-60N": {
+     "twin": 215.12,
+     "probe": 218.81,
+     "probe_less_twin": 3.68,
+     "twice_the_twins_spread": 1.03,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 1.21,
+     "years_with_the_differences_sign": 10
+    },
+    "60N-90N": {
+     "twin": 113.65,
+     "probe": 117.45,
+     "probe_less_twin": 3.8,
+     "twice_the_twins_spread": 1.8,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.95,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "surface temperature, K": {
+    "90S-60S": {
+     "twin": 236.374,
+     "probe": 236.578,
+     "probe_less_twin": 0.204,
+     "twice_the_twins_spread": 1.35,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.741,
+     "years_with_the_differences_sign": 7
+    },
+    "60S-30S": {
+     "twin": 292.911,
+     "probe": 293.166,
+     "probe_less_twin": 0.255,
+     "twice_the_twins_spread": 0.529,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.252,
+     "years_with_the_differences_sign": 9
+    },
+    "30S-0": {
+     "twin": 297.575,
+     "probe": 297.485,
+     "probe_less_twin": -0.09,
+     "twice_the_twins_spread": 0.866,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.533,
+     "years_with_the_differences_sign": 6
+    },
+    "0-30N": {
+     "twin": 300.103,
+     "probe": 299.436,
+     "probe_less_twin": -0.668,
+     "twice_the_twins_spread": 0.233,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.157,
+     "years_with_the_differences_sign": 10
+    },
+    "30N-60N": {
+     "twin": 285.716,
+     "probe": 285.857,
+     "probe_less_twin": 0.14,
+     "twice_the_twins_spread": 0.404,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.473,
+     "years_with_the_differences_sign": 5
+    },
+    "60N-90N": {
+     "twin": 265.991,
+     "probe": 266.596,
+     "probe_less_twin": 0.606,
+     "twice_the_twins_spread": 1.083,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.827,
+     "years_with_the_differences_sign": 8
+    }
+   },
+   "rain, mm/day": {
+    "90S-60S": {
+     "twin": 1.083,
+     "probe": 1.053,
+     "probe_less_twin": -0.03,
+     "twice_the_twins_spread": 0.05,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.038,
+     "years_with_the_differences_sign": 8
+    },
+    "60S-30S": {
+     "twin": 1.487,
+     "probe": 1.649,
+     "probe_less_twin": 0.162,
+     "twice_the_twins_spread": 0.125,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.07,
+     "years_with_the_differences_sign": 10
+    },
+    "30S-0": {
+     "twin": 4.057,
+     "probe": 4.487,
+     "probe_less_twin": 0.43,
+     "twice_the_twins_spread": 0.335,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.227,
+     "years_with_the_differences_sign": 10
+    },
+    "0-30N": {
+     "twin": 3.907,
+     "probe": 3.737,
+     "probe_less_twin": -0.17,
+     "twice_the_twins_spread": 0.217,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.168,
+     "years_with_the_differences_sign": 9
+    },
+    "30N-60N": {
+     "twin": 2.029,
+     "probe": 2.003,
+     "probe_less_twin": -0.027,
+     "twice_the_twins_spread": 0.049,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.051,
+     "years_with_the_differences_sign": 7
+    },
+    "60N-90N": {
+     "twin": 2.034,
+     "probe": 2.118,
+     "probe_less_twin": 0.083,
+     "twice_the_twins_spread": 0.112,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.069,
+     "years_with_the_differences_sign": 8
+    }
+   },
+   "evaporation, mm/day": {
+    "90S-60S": {
+     "twin": 0.176,
+     "probe": 0.175,
+     "probe_less_twin": -0.001,
+     "twice_the_twins_spread": 0.01,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.005,
+     "years_with_the_differences_sign": 5
+    },
+    "60S-30S": {
+     "twin": 1.305,
+     "probe": 1.48,
+     "probe_less_twin": 0.175,
+     "twice_the_twins_spread": 0.137,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.069,
+     "years_with_the_differences_sign": 10
+    },
+    "30S-0": {
+     "twin": 3.214,
+     "probe": 3.567,
+     "probe_less_twin": 0.353,
+     "twice_the_twins_spread": 0.243,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.15,
+     "years_with_the_differences_sign": 10
+    },
+    "0-30N": {
+     "twin": 2.954,
+     "probe": 2.739,
+     "probe_less_twin": -0.215,
+     "twice_the_twins_spread": 0.121,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.087,
+     "years_with_the_differences_sign": 10
+    },
+    "30N-60N": {
+     "twin": 1.579,
+     "probe": 1.605,
+     "probe_less_twin": 0.026,
+     "twice_the_twins_spread": 0.048,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.032,
+     "years_with_the_differences_sign": 8
+    },
+    "60N-90N": {
+     "twin": 1.153,
+     "probe": 1.254,
+     "probe_less_twin": 0.102,
+     "twice_the_twins_spread": 0.032,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.027,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "cloud cover": {
+    "90S-60S": {
+     "twin": 0.611,
+     "probe": 0.605,
+     "probe_less_twin": -0.006,
+     "twice_the_twins_spread": 0.0129,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0123,
+     "years_with_the_differences_sign": 6
+    },
+    "60S-30S": {
+     "twin": 0.407,
+     "probe": 0.4157,
+     "probe_less_twin": 0.0087,
+     "twice_the_twins_spread": 0.0196,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0127,
+     "years_with_the_differences_sign": 8
+    },
+    "30S-0": {
+     "twin": 0.4905,
+     "probe": 0.5158,
+     "probe_less_twin": 0.0253,
+     "twice_the_twins_spread": 0.0232,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0143,
+     "years_with_the_differences_sign": 10
+    },
+    "0-30N": {
+     "twin": 0.4637,
+     "probe": 0.4261,
+     "probe_less_twin": -0.0377,
+     "twice_the_twins_spread": 0.0158,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0125,
+     "years_with_the_differences_sign": 10
+    },
+    "30N-60N": {
+     "twin": 0.4944,
+     "probe": 0.4762,
+     "probe_less_twin": -0.0182,
+     "twice_the_twins_spread": 0.0086,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.0063,
+     "years_with_the_differences_sign": 10
+    },
+    "60N-90N": {
+     "twin": 0.6778,
+     "probe": 0.6778,
+     "probe_less_twin": -0.0001,
+     "twice_the_twins_spread": 0.012,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0103,
+     "years_with_the_differences_sign": 4
+    }
+   },
+   "net flux at the top, W/m2": {
+    "90S-60S": {
+     "twin": -95.14,
+     "probe": -95.91,
+     "probe_less_twin": -0.77,
+     "twice_the_twins_spread": 1.22,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.85,
+     "years_with_the_differences_sign": 9
+    },
+    "60S-30S": {
+     "twin": 13.05,
+     "probe": 21.63,
+     "probe_less_twin": 8.59,
+     "twice_the_twins_spread": 1.17,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.6,
+     "years_with_the_differences_sign": 10
+    },
+    "30S-0": {
+     "twin": 35.82,
+     "probe": 46.11,
+     "probe_less_twin": 10.29,
+     "twice_the_twins_spread": 1.21,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.74,
+     "years_with_the_differences_sign": 10
+    },
+    "0-30N": {
+     "twin": 32.12,
+     "probe": 22.3,
+     "probe_less_twin": -9.83,
+     "twice_the_twins_spread": 1.31,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 1.13,
+     "years_with_the_differences_sign": 10
+    },
+    "30N-60N": {
+     "twin": -13.09,
+     "probe": -10.92,
+     "probe_less_twin": 2.17,
+     "twice_the_twins_spread": 0.56,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.48,
+     "years_with_the_differences_sign": 10
+    },
+    "60N-90N": {
+     "twin": -72.94,
+     "probe": -69.53,
+     "probe_less_twin": 3.41,
+     "twice_the_twins_spread": 0.7,
+     "beyond_it": true,
+     "spread_of_the_ten_yearly_differences": 0.72,
+     "years_with_the_differences_sign": 10
+    }
+   },
+   "snow depth, m": {
+    "90S-60S": {
+     "twin": 4.178,
+     "probe": 4.0726,
+     "probe_less_twin": -0.1054,
+     "twice_the_twins_spread": 0.2788,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0264,
+     "years_with_the_differences_sign": 10
+    },
+    "60S-30S": {
+     "twin": 0.0,
+     "probe": 0.0,
+     "probe_less_twin": 0.0,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0,
+     "years_with_the_differences_sign": 5
+    },
+    "30S-0": {
+     "twin": 0.0,
+     "probe": 0.0,
+     "probe_less_twin": 0.0,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0,
+     "years_with_the_differences_sign": 10
+    },
+    "0-30N": {
+     "twin": 0.0,
+     "probe": 0.0,
+     "probe_less_twin": 0.0,
+     "twice_the_twins_spread": 0.0,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0,
+     "years_with_the_differences_sign": 10
+    },
+    "30N-60N": {
+     "twin": 0.0088,
+     "probe": 0.0078,
+     "probe_less_twin": -0.001,
+     "twice_the_twins_spread": 0.0012,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.001,
+     "years_with_the_differences_sign": 8
+    },
+    "60N-90N": {
+     "twin": 0.1662,
+     "probe": 0.1706,
+     "probe_less_twin": 0.0044,
+     "twice_the_twins_spread": 0.0681,
+     "beyond_it": false,
+     "spread_of_the_ten_yearly_differences": 0.0079,
+     "years_with_the_differences_sign": 7
+    }
+   }
+  },
+  "by_level": {
+   "sigma": [
+    0.038,
+    0.119,
+    0.211,
+    0.317,
+    0.437,
+    0.567,
+    0.699,
+    0.823,
+    0.924,
+    0.983
+   ],
+   "temperature_k": {
+    "globe": {
+     "twin": [
+      207.33,
+      199.22,
+      215.97,
+      235.95,
+      251.73,
+      263.66,
+      272.51,
+      279.36,
+      284.39,
+      287.52
+     ],
+     "probe_less_twin": [
+      -0.026,
+      -0.009,
+      0.023,
+      -0.01,
+      -0.026,
+      -0.013,
+      -0.035,
+      -0.008,
+      0.02,
+      0.014
+     ],
+     "twice_the_twins_spread": [
+      0.056,
+      0.114,
+      0.13,
+      0.143,
+      0.132,
+      0.096,
+      0.099,
+      0.095,
+      0.097,
+      0.095
+     ]
+    },
+    "land": {
+     "twin": [
+      207.0,
+      197.97,
+      212.94,
+      231.95,
+      247.75,
+      259.97,
+      269.4,
+      277.15,
+      282.86,
+      285.11
+     ],
+     "probe_less_twin": [
+      -0.076,
+      -0.009,
+      0.095,
+      0.012,
+      -0.033,
+      -0.034,
+      -0.106,
+      -0.095,
+      -0.018,
+      -0.026
+     ],
+     "twice_the_twins_spread": [
+      0.113,
+      0.125,
+      0.179,
+      0.188,
+      0.165,
+      0.114,
+      0.12,
+      0.125,
+      0.18,
+      0.194
+     ]
+    }
+   },
+   "specific_humidity_g_kg": {
+    "globe": {
+     "twin": [
+      0.001,
+      0.0063,
+      0.0749,
+      0.3828,
+      0.9921,
+      1.9884,
+      3.3604,
+      5.187,
+      8.6999,
+      9.6615
+     ],
+     "probe_less_twin": [
+      -0.0,
+      -0.0001,
+      -0.0015,
+      -0.0046,
+      -0.0017,
+      -0.0164,
+      -0.0136,
+      -0.0173,
+      -0.057,
+      -0.063
+     ],
+     "twice_the_twins_spread": [
+      0.0001,
+      0.0001,
+      0.0017,
+      0.0071,
+      0.0194,
+      0.0238,
+      0.0335,
+      0.0596,
+      0.0537,
+      0.0435
+     ]
+    },
+    "land": {
+     "twin": [
+      0.0009,
+      0.0054,
+      0.0579,
+      0.3128,
+      0.8457,
+      1.7861,
+      3.1697,
+      4.8754,
+      6.8344,
+      7.6104
+     ],
+     "probe_less_twin": [
+      -0.0,
+      -0.0002,
+      -0.0019,
+      -0.0082,
+      -0.009,
+      -0.0583,
+      -0.0616,
+      -0.0495,
+      -0.142,
+      -0.1681
+     ],
+     "twice_the_twins_spread": [
+      0.0001,
+      0.0001,
+      0.0016,
+      0.0103,
+      0.0226,
+      0.0294,
+      0.0403,
+      0.0858,
+      0.1034,
+      0.1153
+     ]
+    }
+   },
+   "cloud_cover": {
+    "globe": {
+     "twin": [
+      0.0,
+      0.1392,
+      0.2216,
+      0.1414,
+      0.1008,
+      0.0891,
+      0.0842,
+      0.0998,
+      0.1598,
+      0.0554
+     ],
+     "probe_less_twin": [
+      0.0,
+      -0.0013,
+      -0.0031,
+      -0.001,
+      0.0,
+      0.0003,
+      0.0005,
+      0.0001,
+      -0.0021,
+      -0.0005
+     ],
+     "twice_the_twins_spread": [
+      0.0,
+      0.0015,
+      0.0025,
+      0.0013,
+      0.001,
+      0.0011,
+      0.0011,
+      0.0013,
+      0.0028,
+      0.001
+     ]
+    },
+    "land": {
+     "twin": [
+      0.0,
+      0.1321,
+      0.2158,
+      0.1525,
+      0.1088,
+      0.0991,
+      0.1013,
+      0.0988,
+      0.1156,
+      0.0669
+     ],
+     "probe_less_twin": [
+      0.0,
+      -0.0032,
+      -0.0065,
+      -0.0034,
+      -0.0014,
+      -0.0007,
+      -0.0003,
+      -0.0007,
+      -0.0055,
+      -0.002
+     ],
+     "twice_the_twins_spread": [
+      0.0,
+      0.0037,
+      0.0046,
+      0.0027,
+      0.003,
+      0.0009,
+      0.0014,
+      0.0023,
+      0.0044,
+      0.0011
+     ]
+    }
+   }
+  },
+  "reading": "over the globe the probe absorbs 0.62 W/m2 more sunlight (244.63 against 244.01 W/m2), in each of the ten years, and sends 0.30 W/m2 more infrared to space, so the net flux at the top rises by 0.32 W/m2 to 16.78 W/m2. All of it arises over land, which absorbs 2.14 W/m2 more at the top and 2.97 W/m2 more at the ground; the sea's absorbed sunlight differs by 0.01 W/m2. The land's mean surface temperature is unmoved, -0.02 K beside a spread of 0.23 K, because its parts move apart: the land that holds no snow cools by 0.53 K, in each of the ten years, the glacier land warms by 0.25 K and the land north of 60 N by 0.61 K, both inside their spreads. The land's rain rises by 0.046 mm/day, 1.7%, inside twice its spread, its convective part by 0.064 mm/day, just beyond; the sea's rain falls by 0.016 mm/day and the sea's evaporation by the same, so the globe's rain is unmoved. Cloud cover falls by 0.004 over the globe and 0.010 over land, the cover above sigma 0.4 by 0.004 and 0.010, and the land's vapour column by 0.40 kg/m2. By band the land answers the map's sign. Between 60 S and 30 S and between 30 S and the equator it absorbs 7.4 and 6.0 W/m2 more sunlight, holds 8.6 and 10.3 W/m2 more net flux at the top, evaporates 13% and 11% more and takes 11% more rain in each band, in each of the ten years; between 30 S and the equator the cloud cover rises by 0.025 and the vapour by 1.2 kg/m2, and the surface temperature stays inside its spread in both bands. Between the equator and 30 N the land absorbs 4.6 W/m2 less, loses 0.038 of cover, 2.9 kg/m2 of vapour and 7% of its evaporation, sends 5.2 W/m2 more infrared to space, so that its net flux at the top falls by 9.8 W/m2, and stands 0.67 K colder, against twice a spread of 0.23 K; its rain falls by 4.4%, inside twice its spread, in nine of the ten years. Between 30 N and 60 N the land absorbs 3.7 W/m2 more under 0.018 less cloud cover, and north of 60 N 3.8 W/m2 more. The clear sky's reflected sunlight falls by 1.66 W/m2 over the globe and the cloud's shortwave effect strengthens by 1.04 W/m2 to -50.15 W/m2, both read from a sample that leaves the brightened deserts dark (`added_afterwards`); the cloud's longwave effect falls by 0.17 W/m2 to 27.85 W/m2. Bands that move under the verdict: the land's absorbed sunlight and net flux at the top pass 1 W/m2 in each band from 60 S to 90 N, the land's surface passes 0.3 K between the equator and 30 N, beyond twice its spread, and north of 60 N, inside it; the land's rain passes 3% between 60 S and the equator, beyond twice its spread, and by 4% of either sign between the equator and 30 N and north of 60 N, inside theirs"
+ },
+ "beside_measurement": {
+  "tag": "[read] the marks of lab/validation/earth_fixed_sea_rules.json; [calc]",
+  "marks": [
+   {
+    "quantity": "net flux at the top, W/m2",
+    "observed": 0.71,
+    "band": 1.0,
+    "twin": 16.456786,
+    "probe": 16.776239,
+    "twin_less_observed": 15.7468,
+    "probe_less_observed": 16.0662,
+    "twin_inside_its_band": false,
+    "probe_inside_its_band": false,
+    "the_probe_stands": "farther"
+   },
+   {
+    "quantity": "the sea's uptake, W/m2 of the globe",
+    "observed": 0.71,
+    "band": 1.0,
+    "twin": 17.060511,
+    "probe": 17.393078,
+    "twin_less_observed": 16.3505,
+    "probe_less_observed": 16.6831,
+    "twin_inside_its_band": false,
+    "probe_inside_its_band": false,
+    "the_probe_stands": "farther"
+   },
+   {
+    "quantity": "absorbed sunlight, W/m2",
+    "observed": 240.9,
+    "band": 2.5,
+    "twin": 244.010019,
+    "probe": 244.632792,
+    "twin_less_observed": 3.11,
+    "probe_less_observed": 3.7328,
+    "twin_inside_its_band": false,
+    "probe_inside_its_band": false,
+    "the_probe_stands": "farther"
+   },
+   {
+    "quantity": "outgoing infrared, W/m2",
+    "observed": 240.1,
+    "band": 2.5,
+    "twin": 227.553233,
+    "probe": 227.856553,
+    "twin_less_observed": -12.5468,
+    "probe_less_observed": -12.2434,
+    "twin_inside_its_band": false,
+    "probe_inside_its_band": false,
+    "the_probe_stands": "nearer"
+   },
+   {
+    "quantity": "the clear sky's outgoing infrared, W/m2",
+    "observed": 268.1,
+    "band": null,
+    "twin": 255.575433,
+    "probe": 255.708436,
+    "twin_less_observed": -12.5246,
+    "probe_less_observed": -12.3916,
+    "twin_inside_its_band": null,
+    "probe_inside_its_band": null,
+    "the_probe_stands": "nearer"
+   },
+   {
+    "quantity": "the cloud's shortwave effect, W/m2",
+    "observed": -45.8,
+    "band": 3.0,
+    "twin": -49.115293,
+    "probe": -50.153322,
+    "twin_less_observed": -3.3153,
+    "probe_less_observed": -4.3533,
+    "twin_inside_its_band": false,
+    "probe_inside_its_band": false,
+    "the_probe_stands": "farther"
+   },
+   {
+    "quantity": "the cloud's longwave effect, W/m2",
+    "observed": 27.9,
+    "band": 3.0,
+    "twin": 28.0222,
+    "probe": 27.851883,
+    "twin_less_observed": 0.1222,
+    "probe_less_observed": -0.0481,
+    "twin_inside_its_band": true,
+    "probe_inside_its_band": true,
+    "the_probe_stands": "nearer"
+   },
+   {
+    "quantity": "column vapour, kg/m2",
+    "observed": 24.9,
+    "band": 1.5,
+    "twin": 25.90908,
+    "probe": 25.772953,
+    "twin_less_observed": 1.0091,
+    "probe_less_observed": 0.873,
+    "twin_inside_its_band": true,
+    "probe_inside_its_band": true,
+    "the_probe_stands": "nearer"
+   },
+   {
+    "quantity": "rain, mm/day",
+    "observed": 2.69,
+    "band": 0.15,
+    "twin": 2.840448,
+    "probe": 2.842479,
+    "twin_less_observed": 0.1504,
+    "probe_less_observed": 0.1525,
+    "twin_inside_its_band": false,
+    "probe_inside_its_band": false,
+    "the_probe_stands": "farther"
+   },
+   {
+    "quantity": "cloud cover",
+    "observed": 0.68,
+    "band": 0.03,
+    "twin": 0.536256,
+    "probe": 0.532372,
+    "twin_less_observed": -0.1437,
+    "probe_less_observed": -0.1476,
+    "twin_inside_its_band": false,
+    "probe_inside_its_band": false,
+    "the_probe_stands": "farther"
+   },
+   {
+    "quantity": "the land's surface temperature, K",
+    "observed": 281.74,
+    "band": 2.0,
+    "twin": 285.184489,
+    "probe": 285.165743,
+    "twin_less_observed": 3.4445,
+    "probe_less_observed": 3.4257,
+    "twin_inside_its_band": false,
+    "probe_inside_its_band": false,
+    "the_probe_stands": "nearer"
+   }
+  ],
+  "reading": "no mark changes its band: the cloud's longwave effect and the column vapour lie inside theirs in both runs and the other eight outside. The probe stands farther from measurement in the net flux at the top (16.78 against 16.46 W/m2, observed 0.71), the sea's uptake (17.39 against 17.06 W/m2), the absorbed sunlight (244.63 against 244.01 W/m2, observed 240.9), the cloud's shortwave effect as the records sample it (-50.15 against -49.12 W/m2, observed -45.8), the rain (2.842 against 2.840 mm/day, observed 2.69) and the cloud cover (0.532 against 0.536, observed 0.68), and nearer in the outgoing infrared (227.86 against 227.55 W/m2, observed 240.1), the clear sky's (255.71 against 255.58 W/m2, observed 268.1), the cloud's longwave effect (27.85 against 28.02 W/m2, observed 27.9), the vapour (25.77 against 25.91 kg/m2, observed 24.9) and the land's surface (285.17 against 285.18 K, observed 281.74). The absorbed sunlight shifts by 0.6 W/m2, a fifth of that mark's distance from measurement, and the cloud's shortwave effect by 1.0 W/m2 in a sample that leaves the brightened deserts dark; each other mark shifts by 0.33 or less in its unit. The sea's uptake is read here as the sea's net surface heat times its share, where section 19 formed it from the sea's own output"
+ },
+ "prediction": {
+  "tag": "[calc] written in the rules before the output was opened",
+  "tests": {
+   "absorbed_sunlight_globe_w_m2": {
+    "predicted": [
+     0.41,
+     0.55
+    ],
+    "found": 0.6228,
+    "holds": false
+   },
+   "absorbed_sunlight_land_w_m2": {
+    "predicted": [
+     1.4126,
+     1.9241
+    ],
+    "found": 2.1355,
+    "holds": false
+   },
+   "land_surface_k": {
+    "predicted": [
+     0.07,
+     0.28
+    ],
+    "found": -0.0187,
+    "holds": false
+   },
+   "net_flux_top_w_m2": {
+    "predicted": [
+     0.2,
+     0.53
+    ],
+    "found": 0.3195,
+    "holds": true
+   },
+   "land_rain_percent": {
+    "predicted": [
+     0.9,
+     1.7
+    ],
+    "found": 1.6944,
+    "holds": true
+   },
+   "absorbed_sunlight_over_land_by_band_w_m2": {
+    "90S-60S": {
+     "predicted": [
+      0.0,
+      -0.0
+     ],
+     "found": -0.152819,
+     "sign_holds": null,
+     "inside": false
+    },
+    "60S-30S": {
+     "predicted": [
+      7.5521,
+      9.0453
+     ],
+     "found": 7.444262,
+     "sign_holds": true,
+     "inside": false
+    },
+    "30S-0": {
+     "predicted": [
+      8.1646,
+      10.1197
+     ],
+     "found": 6.016323,
+     "sign_holds": true,
+     "inside": false
+    },
+    "0-30N": {
+     "predicted": [
+      -6.9893,
+      -6.1869
+     ],
+     "found": -4.622371,
+     "sign_holds": true,
+     "inside": false
+    },
+    "30N-60N": {
+     "predicted": [
+      1.8498,
+      2.3822
+     ],
+     "found": 3.683448,
+     "sign_holds": true,
+     "inside": false
+    },
+    "60N-90N": {
+     "predicted": [
+      2.5986,
+      3.261
+     ],
+     "found": 3.799416,
+     "sign_holds": true,
+     "inside": false
+    }
+   },
+   "verdict": {
+    "predicted": "little moves",
+    "found": "little moves",
+    "holds": true
+   }
+  },
+  "reading": "the verdict predicted, `little moves`, holds. Of the five ranges two hold: the net flux at the top (0.32 inside 0.20 to 0.53 W/m2) and the land's rain (1.69% inside 0.9 to 1.7%). The globe's absorbed sunlight fails by 0.07 W/m2 (0.62 against 0.41 to 0.55 W/m2) and the land's by 0.21 W/m2 (2.14 against 1.41 to 1.92 W/m2), and the land's surface fails in sign: predicted to warm by 0.07 to 0.28 K, it stands 0.02 K lower. Each band's sign holds and no band's size does: the land south of the equator absorbs 7.4 and 6.0 W/m2 more where 7.6 to 9.0 and 8.2 to 10.1 W/m2 were predicted, the land between the equator and 30 N 4.6 W/m2 less against 6.2 to 7.0 W/m2, and the land north of 30 N 3.7 and 3.8 W/m2 more against 1.8 to 2.4 and 2.6 to 3.3 W/m2. The prediction held the cloud; the run's cloud grew over the darkened tropical land and thinned over the brightened land and over the land between 30 N and 60 N, which the split added afterwards sizes. The surface bracket took one coefficient for all land, where the snow-free land cooled and the cold land warmed"
+ },
+ "added_afterwards": {
+  "tag": "[calc; int] two readings formed after the output was read, outside the rules' list (added_readings.py; out/added_readings.json)",
+  "the_clear_sky_records_sample": "the clear-sky codes hold each day's last step, whose sunlight is centred at 179 E in year 6 and 168 E in year 15 and exceeds half its largest value between 118 E and 231 E. Land holds 0.144 of that sunlight against 0.277 of the day's, as section 19 found, and of the 36 land cells that the map brightens by more than 0.05, which lie between 349 E and 56 E with one at 276 E, none lies inside that span. The fall of the clear sky's reflected sunlight, 1.66 W/m2 over the globe and 5.73 W/m2 over land, is therefore the value of a sample that holds the darkened land of eastern Asia, Australia and the Pacific's rim of North America and leaves the brightened deserts in the dark, and the cloud's shortwave effect formed with it, stronger by 1.04 W/m2, carries the same sample",
+  "the_reflected_sunlights_change_split": "Donohoe and Battisti's single-layer model, fitted in each run to each cell's ten-year mean fluxes under the run's own sky, splits the reflected sunlight into the light the air returns before it reaches the ground and the light returned from the ground through the air. Of the 0.62 W/m2 less that the probe reflects over the globe, 0.27 W/m2 is the ground's part and 0.35 W/m2 the air's; over land they are 0.91 and 1.22 of 2.14 W/m2. By band the air offsets the ground where the land darkens most and where it brightens: between 30 S and the equator the ground returns 9.0 W/m2 less and the air 3.0 W/m2 more, between the equator and 30 N the ground returns 8.7 W/m2 more and the air 4.0 W/m2 less. Between 30 N and 60 N the air's part, 2.3 W/m2 less, exceeds the ground's 1.4 W/m2. The air's part holds the cloud's change and the change of the air's own scattering and absorption together",
+  "the_sample": {
+   "centre_of_the_sampled_sunlight_deg_east": {
+    "year_6": 179.4,
+    "year_15": 168.3
+   },
+   "longitudes_with_more_than_half_the_largest_sampled_sunlight_deg_east": [
+    118.1,
+    230.6
+   ],
+   "lands_share_of_the_sampled_sunlight": 0.1441,
+   "lands_share_of_the_days_sunlight": 0.2768,
+   "land_cells_brighter_than_the_uniform_value_by_more_than_0_05": 36,
+   "of_them_at_longitudes_inside_that_span": 0,
+   "their_longitudes_deg_east": [
+    0.0,
+    5.6,
+    11.2,
+    16.9,
+    22.5,
+    28.1,
+    33.8,
+    39.4,
+    45.0,
+    50.6,
+    56.2,
+    275.6,
+    348.8,
+    354.4
+   ]
+  },
+  "change_of_reflected_sunlight_w_m2_probe_less_twin": {
+   "globe": {
+    "reflected_sunlight": -0.623,
+    "returned_by_the_air_before_the_ground": -0.348,
+    "returned_from_the_ground_through_the_air": -0.274
+   },
+   "land": {
+    "reflected_sunlight": -2.136,
+    "returned_by_the_air_before_the_ground": -1.225,
+    "returned_from_the_ground_through_the_air": -0.911
+   },
+   "sea": {
+    "reflected_sunlight": -0.01,
+    "returned_by_the_air_before_the_ground": 0.007,
+    "returned_from_the_ground_through_the_air": -0.017
+   },
+   "60S-30S, land": {
+    "reflected_sunlight": -7.444,
+    "returned_by_the_air_before_the_ground": 0.611,
+    "returned_from_the_ground_through_the_air": -8.055
+   },
+   "30S-0, land": {
+    "reflected_sunlight": -6.016,
+    "returned_by_the_air_before_the_ground": 3.027,
+    "returned_from_the_ground_through_the_air": -9.044
+   },
+   "0-30N, land": {
+    "reflected_sunlight": 4.622,
+    "returned_by_the_air_before_the_ground": -4.032,
+    "returned_from_the_ground_through_the_air": 8.655
+   },
+   "30N-60N, land": {
+    "reflected_sunlight": -3.683,
+    "returned_by_the_air_before_the_ground": -2.293,
+    "returned_from_the_ground_through_the_air": -1.39
+   },
+   "60N-90N, land": {
+    "reflected_sunlight": -3.799,
+    "returned_by_the_air_before_the_ground": -0.612,
+    "returned_from_the_ground_through_the_air": -3.188
+   }
+  }
+ },
+ "costs": {
+  "tag": "[code]",
+  "the_run": "34.7 minutes of wall time on 4 processes at nice 10 for fifteen model years, 2.3 process-hours, against about 26 minutes approved: the run shared the machine with other sessions' work, on 23 processes at its start and with the load at 22.5 as its eighth year ended, and those two segments took 199 and 329 s",
+  "beside_it": "the reductions, the readings and the checks ran on one process at nice 10, within a few minutes in all",
+  "load": "23.13 of 32 before the start; 27.13 at the second year's start, the highest reading taken, under the ceiling of 28; 22.48 at the ninth year's start and 6 to 8 at the end",
+  "disk": "706 GB free before the work and 697 GB after it: 6.9 GB in the run folder and 54 MB beside it",
+  "memory": "38 GB of 122 in use before the run, by other sessions; a segment holds 36 MB a process"
+ },
+ "limits": [
+  "one realization beside one twin: a difference of two ten-year means is read beside the twin's own year-to-year spread, and the two runs' weather differs from the first days on",
+  "the map is the model's own broadband field in both bands, so the difference between the visible and the near infrared is unread; it is the field ExoPlaSim ships for code 174, whose origin this work left unread, and it stands for measured albedo nowhere",
+  "the sea and its ice are held at their files, so the sea's response to 0.3 W/m2 more net flux is held out, and the rain that moved from sea to land moved under a fixed sea",
+  "T21 on ten levels (B47) under Kuo's scheme and the Earth table of patch 09 with rows scaled with T^4; the control's calibrations were fitted on states with uniform land",
+  "the clear-sky codes hold each day's last step (C29), whose lit half leaves the brightened deserts dark, so the clear sky's reflected sunlight and the cloud's shortwave effect are sample values; the single-layer split added afterwards is a model's reading of two all-sky fluxes",
+  "glacier cells and snow take the model's own albedos in both runs, so the map acts on 0.26 of the globe, and the land's evaporation and roughness are unchanged",
+  "the criterion's four quantities are means over the globe and over all land, in which bands of opposite sign cancel"
+ ],
+ "noticed": [
+  "the output's broadband albedo (code 175) is equal in the two runs over the land without snow, 0.191, the map's mean there: landstep sets it from the map of code 174 at every step (landmod.f90, 553-562), so in the twin the output's code 175 shows the map while the shortwave read 0.203, which codes 174 and 184 hold [read; calc]",
+  "PlaSim's surface over a sea cell is the ice's wherever the ice file's cover exceeds zero, through the thickness built from the cover (B49), while the cover the atmosphere's output marks starts at 0.5: 136 sea cells hold ice by thickness under an unmarked cover, and between two runs with equal ice a cell's daily surface temperature differs by up to 65 K [code; calc]",
+  "the land between the equator and 30 N dried as it brightened: 0.038 less cloud cover, 2.9 kg/m2 less vapour, 7% less evaporation, 5.2 W/m2 more outgoing infrared and a net flux at the top 9.8 W/m2 lower, twice the fall of its absorbed sunlight; the land between 30 S and the equator did the reverse [calc; int]",
+  "the globe's rain is unmoved (2.842 against 2.840 mm/day) while 0.046 mm/day more falls over land and 0.016 mm/day less over sea [calc]"
+ ],
+ "what_follows": {
+  "tag": "[int] the reading; [prop] each step waits on the author's word; costs for the compute machine",
+  "the_reading": "by the criterion fixed beforehand the Earth control moves little under the model's own map: 0.62 W/m2 of absorbed sunlight, 0.32 W/m2 of net flux at the top, -0.02 K on land and 1.7% of the land's rain, with no mark against measurement changing its band. By the rule set for the probe the control keeps its uniform land and the question of land_albedo.md, section 8, closes. Beside that verdict the record names what the means hide: the land's bands move by 3.7 to 7.4 W/m2 of absorbed sunlight and by 2 to 10 W/m2 of net flux at the top, with opposite signs, the land between the equator and 30 N cools by 0.67 K and dries, and the land south of the equator takes 11% more rain",
+  "the_decision": "whether a control whose means hold while its land's bands move by this much counts as closed is the author's decision. For closing: the gate's marks are global means and a land mean, none of which changes its band, and the calibrations fitted on the uniform land keep their state. For measured albedo in two bands: a reading of the control by latitude, by land region or of its rain over land would take the regional changes, and the bands' difference, which the model's map leaves unread, enters there",
+  "if_measured_albedo_is_taken": "Earth's albedo in two bands from MODIS's white-sky values (land_albedo.md, section 8): 1 to 2 days with a reader, a download whose terms are reviewed first, then this run again with the two fields (about 26 minutes on 4 processes alone, 6.9 GB), read by these rules",
+  "for_the_open_moon": "the Open Moon's map acts on 0.62 of the globe with no snow, under a free sea, so this probe sizes one thing for it: under a map with bright dry land and dark wet land the cloud answered the pattern, offsetting a third to a half of the ground's change in the tropical bands, which the bracket's uniform runs leave unread and the smallest map's run would read [int]"
+ },
+ "what_stays_open": [
+  "whether the Earth control keeps its uniform land, given the verdict and the bands beside it: the author's decision",
+  "the difference between the two bands, which a broadband map leaves unread",
+  "the clear sky's reflected sunlight as a day's mean; the clear-sky codes as interval means remain a patch of a few lines (section 19)",
+  "the response with a free sea, where 0.3 W/m2 more net flux would warm the sea",
+  "the origin of the field ExoPlaSim ships for code 174"
+ ],
+ "checked_and_left_unchecked": {
+  "checked": [
+   "the inputs' and the executable's hashes against the twin's before the run, and the inputs' hashes after it",
+   "the first year's diagnostic output for the two files read, and each year's namelist echoes",
+   "the albedo the shortwave read, cell by cell over the land without snow, against the map and against the twin's uniform value",
+   "the sea's temperature, the ice mask and the ice thickness, record for record against the twin's, and the surface temperature over the sea cells without ice",
+   "this work's reduction of the twin against the form runs' reduction of the same run, 34 fields equal",
+   "the twin's readings against sections 21 and 27: 244.01, 16.46 and 227.55 W/m2, 285.18 K and 2.84 mm/day return"
+  ],
+  "left_unchecked": [
+   "years 1 to 5 of either run, beyond the segments' exit statuses and the diagnostic output",
+   "the months' means against the map month by month: the check holds the year's mean",
+   "a second realization of either run, and the lab's check suite, which this work left unrun since it changes no code",
+   "the marks' diagnostic entrainment and raining layer's humidity",
+   "the single-layer split against a clear-sky field of interval means, which the output lacks"
+  ]
+ },
+ "raw_output": {
+  "where": "agents/earth_land_probe on the compute machine: runs/earth_map (fifteen years by year with restarts, sea and ice output and diagnostic output), reduced/ (the yearly reductions of both runs), out/, logs/, scripts/ and the checkout; scripts, logs, out and reduced are copied to the same path on the research drive",
+  "only_copy": "the run folder (6.9 GB) lies on the compute machine alone, which has no backup; it is rebuilt in about 26 minutes from the twin's inputs and the two band files, whose hashes this record holds"
+ },
+ "full_record": {
+  "where": "agents/earth_land_probe/out on the research drive and on the compute machine",
+  "sha256": {
+   "readings.json": "34866154f96c459cd085c6dbfb041b061424fda51a7e61535b712b772dba2130",
+   "twin_readings.json": "61f9768c45f418e5c9bcfa033d4b725bf380febfd516ae4f565025588651daea",
+   "integrity.json": "888e7d0e8cb96cd8543841fb537d6f65487b5ce88beeb1feb7ee1203f4507e92",
+   "check_sea.json": "910e974f114acca7eae8aae5342c2927ad784d7aef5a58da311e1fa242c57c2e",
+   "added_readings.json": "420ea3d9fcbdd4c10c744540043c499678cae23cb36356a1b120a6f94e8fbd7a",
+   "maps.json": "15c615061c167117cb7dcdcd3087cdd6ec53dfbd47f7620fc6f17fde7825f5fe",
+   "prepare.json": "32a5c18c3b8202d51de3c0544bbec82b4764cb4e406e566496372a9e461ee48a",
+   "prediction.json": "d240e27f8cb731cfdea858ad41af285975a59021ea9ecdb1b211d61f7604589b",
+   "check_reduction.json": "6332ea4394c0e80615cf7308a6b9cf0689576c0adf669c3d5c3bcf6cc743ad53"
+  }
+ },
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "checkout": "the lab at fae5c751ec03dfe1c5d3e65bdd2402621dcb8df2, sent by lab/tools/send_checkout.sh to agents/earth_land_probe/checkout; its python folder equals that of the form runs' checkout at 32b4d9b",
+  "scripts_sha256": {
+   "check_reduction.py": "2f38205e49764b6eed197c3e5646bbbced2ff3cb4e2f0ee4433ed7118c7c36d8",
+   "make_maps.py": "9ce8ce724df111a6ce9edbe08ee8204715337a9b652386f097de440987f1cb5e",
+   "make_prediction.py": "acbd01d002b5a7462a657e2257220122f0ecaad00249b920d7588b02f5f9e9cc",
+   "prepare.py": "3b7841b73b248b4a3622092657d410c53d9ed6639d6f71c42a12cca4236fda96",
+   "readings.py": "c07c5ecb2c1861c0d15d8798f492c71ed820ce61fc44a6b4bbfd1a7ab3c25001",
+   "reduce_year.py": "1a955333d11bf5c8d36d4faea640ba5d09df4e766ba1e00887e20c96a8fef519",
+   "run_earth.sh": "4b092d4202f9f284fa38a5328c3976ee42dafa62948e6b8f4810c4976c7a9f17",
+   "make_rules.py": "faf40bea05d8ed8bd16cd210443c98c815d18522a1735edb7d32586b3ff6c65e",
+   "integrity.py": "7316782b33256e0fce3ce9e546c5caec7e8651e885b68c923cb3b562f47a375a",
+   "after_run.sh": "637447944486d5c055e48936e39c29c6dffa80ca0903897ee7f07edebce26f01",
+   "check_sea.py": "6341ecd36326f5fefd55764192a1735fb7d6b26401ae6395fb03072b4390b8b4",
+   "added_readings.py": "c65d089d06f81f579184c20b22e38cac888fab69bddcb4728a931057c5f3cfcd",
+   "write_text.py": "480e19714a4a568bd73854f5cacc06cf92d8c226fd98488aa597891f6528cd8f",
+   "make_record.py": "df1c7fa85f593d0fcba1a003a7e4f87d9ea204f701280fba1a7e7640f7981e40"
+  },
+  "logs_sha256": {
+   "added_readings.log": "420ea3d9fcbdd4c10c744540043c499678cae23cb36356a1b120a6f94e8fbd7a",
+   "after.txt": "b5485330f18d3954ee6bbd1ede705b518b0b450e0268f500656d2a2c67afedde",
+   "check_reduction.log": "6332ea4394c0e80615cf7308a6b9cf0689576c0adf669c3d5c3bcf6cc743ad53",
+   "check_sea.log": "910e974f114acca7eae8aae5342c2927ad784d7aef5a58da311e1fa242c57c2e",
+   "earth_map.driver.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "earth_map.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "earth_map.load_before.txt": "631dd5136c13deb5f8effeba1132f677c53a9bdc0181957598beab1574e63cc0",
+   "earth_map.log": "47bd3582fdd7a62edfed3feb9c1cf4fa791424f9e2b2d5f0c10798705671c78a",
+   "earth_map.pid": "6bcc3c33c1e25c07c6ead37804b7da06f335622fda5fe924eea786a7d5987274",
+   "integrity.log": "888e7d0e8cb96cd8543841fb537d6f65487b5ce88beeb1feb7ee1203f4507e92",
+   "make_maps.log": "6e14c2baaae0a3e79445a2b2d1834ed7843bbb7c6fb37051bcb3c3afcc32082a",
+   "make_prediction.log": "d240e27f8cb731cfdea858ad41af285975a59021ea9ecdb1b211d61f7604589b",
+   "prepare.log": "d81e2bdbbd0776f44702b36a832832f904ca9793cca63b23e724827dd77d72be",
+   "readings.log": "b185e9f77edba7492625879a96f5a7c00fb2ba790e5ad5080336b56d87d6a9f7",
+   "reduce.probe.log": "231799e48dbf32ff5e3c9a352c8dde63e5c619220c9e38927b845dac3e7fdf85",
+   "reduce.twin.log": "438660b5ee0f6e1deaecdd725649efee0dee88d646e43aece064f0a065370b6a",
+   "twin_readings.log": "767b93bcfa50fabdab0f4c9abb9b3c2bee4922da9e7b94bd65ea7956b10fb74a"
+  }
+ }
+}
