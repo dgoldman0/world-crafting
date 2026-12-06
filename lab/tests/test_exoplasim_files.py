@@ -1,6 +1,7 @@
 """The namelists of a GCM run, written by the lab's ExoPlaSim adapter: their format, the rules each entry follows,
 Terluna's design run A28_corrected_970 with each difference's cause, and ExoPlaSim's own configure, run in the lab's
 environment."""
+import dataclasses
 import hashlib
 import io
 import json
@@ -180,8 +181,8 @@ def test_the_templates_come_from_the_pinned_archive_alone(tmp_path):
 def test_the_switches_resolve_to_what_the_build_does():
     assert ex.series(DESIGN)[10:] == ('11-ice-weights.patch', ex.PATCH_12, ex.PATCH_13, ex.PATCH_14, ex.PATCH_15,
                                       ex.PATCH_16, ex.PATCH_17, ex.PATCH_18, ex.PATCH_19, ex.PATCH_20, ex.PATCH_21,
-                                      ex.PATCH_22, ex.PATCH_23, ex.PATCH_24, ex.PATCH_25, ex.PATCH_26)
-    assert len(ex.series(DESIGN)) == 26
+                                      ex.PATCH_22, ex.PATCH_23, ex.PATCH_24, ex.PATCH_25, ex.PATCH_26, ex.PATCH_27)
+    assert len(ex.series(DESIGN)) == 27
     first, later = ex.resolve(DESIGN, ex.Calibrations.identity()), ex.resolve(LW_ICE, _given())
     assert (first['twilight'], first['gas_bands'], first['ice_weights']) == ('none', False, 'from-spectrum')
     assert (later['twilight'], later['gas_bands'], later['ice_weights'], later['ice_optics']) == \
@@ -619,7 +620,7 @@ def test_the_cold_clouds_factors_set_their_entries_where_a_run_takes_them():
         written = ex.namelists(world, scenario, run, top=top, calibrations=calibrations or _given(cold_cloud=COLD))
         return {k: v for k, v in written['radmod_namelist'].items() if k.split('(')[0] in names}
 
-    assert ex.series(DEFAULTS)[-1] == ex.PATCH_26 and len(ex.series(DEFAULTS)) == 26
+    assert ex.series(DEFAULTS)[25] == ex.PATCH_26
     assert DEFAULTS['switches']['cold_cloud'] is False and DEFAULTS['calibration']['cold_cloud'] == \
         'calibration:plasim-cold-cloud'
     icy = _with(DESIGN, switches={'ice_optics': True, 'ice_weights': 'patch-10'})     # patch 10's own weights
@@ -667,6 +668,57 @@ def test_the_cold_clouds_factors_set_their_entries_where_a_run_takes_them():
             ((1.0, 1.0), (1.0, 1.0), (0.0, 0.2, 0.1), 'rise from 0 at the top')):
         with pytest.raises(SpecError, match=message):
             ex.ColdCloud(water, radius, half)
+
+
+@needs_archive
+def test_the_longwave_corrections_exponent_sets_its_entry_where_it_is_another_than_four(tmp_path):
+    """Patch 27: NLWCEXP in radmod_namelist where a run reads a longwave correction whose calibration states another
+    exponent than 4. At 4, stated or left to the default, the namelist holds no such name on any point of the
+    series, so every run written before the patch keeps its files byte for byte; with the correction off the
+    exponent is unread. Another exponent is written as an integer and refused on a series before patch 27, whose
+    build would scale the rows with the fourth power. The calibration checks its exponent, and the run's record
+    states one that is written."""
+    rows = ((0.5,) * 11, (-1.5,) * 11, (250.0,) * 11)
+
+    def entries(run, exponent=None, top=LATER):
+        longwave = ex.Longwave(*rows) if exponent is None else ex.Longwave(*rows, exponent=exponent)
+        written = ex.namelists(MOON, OPEN_MOON, run, top=top, calibrations=_given(longwave=longwave))
+        return {k: v for k, v in written['radmod_namelist'].items() if k in ('NLWCORR', 'NLWCEXP')}
+
+    assert ex.series(DEFAULTS)[26] == ex.PATCH_27 == '27-longwave-exponent.patch'
+    assert ex.Longwave(*rows).exponent == 4 == ex.LONGWAVE_FOURTH_POWER and 'NLWCEXP' in ex.ADDITIONS['radmod_namelist']
+    plain = _with(LW_ICE, switches={'ice_optics': False})
+    twenty_six = {**plain, 'patches': list(ex.series(DESIGN))[:26]}
+    deployed = {**plain, 'patches': list(ex.series(DESIGN))[:10]}
+    for run in (plain, twenty_six, deployed):
+        assert entries(run) == {'NLWCORR': 1} == entries(run, 4)
+    for exponent in (0, 1, 2, 3):
+        assert entries(plain, exponent) == {'NLWCORR': 1, 'NLWCEXP': exponent}
+        assert type(entries(plain, exponent)['NLWCEXP']) is int
+        for run in (twenty_six, deployed):
+            with pytest.raises(SpecError, match=f"the longwave correction's exponent {exponent} takes "
+                                                f"{re.escape(ex.PATCH_27)}, which the run's series lacks"):
+                entries(run, exponent)
+    # The correction off: no table and no exponent, on the whole series and on one before the patch.
+    assert entries(DESIGN, 0) == {'NLWCORR': 0} == entries({**DESIGN, 'patches': list(ex.series(DESIGN))[:26]}, 0)
+    for bad in (5, -1, 2.0, True, None, '0'):
+        with pytest.raises(SpecError, match="the longwave correction's exponent is an integer from 0 to 4"):
+            ex.Longwave(*rows, exponent=bad)
+    # The files: a run at 4 on the whole series is the run of the series before the patch, byte for byte; at 0 the
+    # namelist gains its one line and the table stays as it was.
+    texts = {}
+    for name, run, exponent in (('before', twenty_six, 4), ('at_four', plain, 4), ('unstated', plain, None),
+                                ('fixed', plain, 0)):
+        longwave = ex.Longwave(*rows) if exponent is None else ex.Longwave(*rows, exponent=exponent)
+        written = ex.namelists(MOON, OPEN_MOON, run, top=LATER, calibrations=_given(longwave=longwave))
+        ex.write_namelists(tmp_path / name, written)
+        texts[name] = {path.name: path.read_text() for path in sorted((tmp_path / name).iterdir())}
+    assert texts['before'] == texts['at_four'] == texts['unstated']
+    differing = {name for name in texts['fixed'] if texts['fixed'][name] != texts['at_four'][name]}
+    assert differing == {'radmod_namelist'}
+    ours, theirs = (texts[name]['radmod_namelist'].splitlines() for name in ('fixed', 'at_four'))
+    assert [line for line in ours if line not in theirs] == [' NLWCEXP = 0'] and all(line in ours for line in theirs)
+    assert ex.longwave_table(ex.Longwave(*rows, exponent=0), 10) == ex.longwave_table(ex.Longwave(*rows), 10)
 
 
 def test_the_cold_clouds_factors_come_from_terlunas_product_as_its_runner_writes_them():
@@ -1102,6 +1154,16 @@ def test_a_run_on_a_generated_set_holds_its_tables_by_the_sets_layers(tmp_path):
     rows = (tmp_path / 'fifteen' / 'twilight.dat').read_text().splitlines()
     assert rows[0] == '2' and [len(row.split()) for row in rows[1:]] == [17, 17, 16, 16]
     assert [len(row.split()) for row in (tmp_path / 'fifteen' / 'lwcorr.dat').read_text().splitlines()] == [16] * 3
+    # The same run under the same rows held fixed (patch 27): the radiation's namelist alone differs, by NLWCEXP,
+    # and the record states the exponent, which a run at 4 leaves out.
+    held = _laid(fifteen['half_levels'], 15)
+    held = ex.Calibrations(**{**{f.name: getattr(held, f.name) for f in dataclasses.fields(held)},
+                              'longwave': dataclasses.replace(held.longwave, exponent=0)})
+    fixed = ex.write_run(tmp_path / 'fixed', MOON, OPEN_MOON, run, calibrations=held, surface=surface, store=STORE)
+    assert {name for name in record['files'] if fixed['files'][name] != record['files'][name]} == {'radmod_namelist'}
+    assert fixed['longwave_correction'] == {'exponent': 0} and 'longwave_correction' not in record
+    assert ' NLWCEXP = 0' in (tmp_path / 'fixed' / 'radmod_namelist').read_text().splitlines()
+    assert 'NLWCEXP' not in (tmp_path / 'fifteen' / 'radmod_namelist').read_text()
     rows = (tmp_path / 'ten' / 'twilight.dat').read_text().splitlines()
     assert [len(row.split()) for row in rows[1:]] == [12, 12, 11, 11]
     ours, theirs = ((tmp_path / name / 'plasim_namelist').read_text().splitlines() for name in ('fifteen', 'ten'))

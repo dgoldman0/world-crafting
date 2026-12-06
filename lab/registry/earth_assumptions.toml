@@ -310,9 +310,9 @@ when = [{ config = "exoplasim.switches.longwave_correction", eq = true },
         { calibration = "calibration:plasim-longwave", outside_envelope = true }]
 effect = "PlaSim's cooling of a layer depends on the layers around it: Terluna's correction fitted on ten levels, carried onto its fourteen and fifteen by the restart's remap, left 6.4-8.8 W/m2 by layer, where its provisional refit on the fifteen levels' own columns, over one month, left 1.9-2.1 W/m2 (Terluna's climate/gcm/README.md at 39c5ee04)"
 state = "calibrated"
-repair = { patch = "09-longwave-by-height", switch = "NLWCORR" }
+repair = { patch = "09-longwave-by-height", switch = "NLWCORR", exponent = { patch = "27-longwave-exponent", namelist = ["NLWCEXP"], default = 4 } }
 action = "require-refit"
-note = "the envelope of a calibration holds the GCM's level set among its dimensions (lab/design/architecture.md, Calibrations, envelopes and loops), so a calibration fitted on one set and read on another lies outside it; the adapter also refuses a table by layer whose stated half levels differ from the run's, the correction's and the curved-air ledger's alike, and the rain's births hold their level set in their own entry (exoplasim-rain-births); Terluna's fits are its own, and stage 5 fits the lab's"
+note = "the envelope of a calibration holds the GCM's level set among its dimensions (lab/design/architecture.md, Calibrations, envelopes and loops), so a calibration fitted on one set and read on another lies outside it; the adapter also refuses a table by layer whose stated half levels differ from the run's, the correction's and the curved-air ledger's alike, and the rain's births hold their level set in their own entry (exoplasim-rain-births); Terluna's fits are its own, and stage 5 fits the lab's; a table is applied under the exponent of T/T_ref it was fitted with, a field of the calibration that the adapter writes as NLWCEXP where it differs from patch 09's 4 (patch 27; 0 holds the rows fixed), and on three lunar states of one configuration a table of either form left more than 2.5 W/m2 in a layer of another state (lab/validation/longwave_correction_form.json)"
 evidence = ["notes/defect_log.md B18", "notes/defect_log.md B31", "lab/design/terluna_fixes.md, row 9"]
 
 [[entry]]

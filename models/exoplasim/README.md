@@ -1,6 +1,6 @@
 # ExoPlaSim 3.4.2 for a breathable Moon
 
-Twenty-six patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output, time-stepping,
+Twenty-seven patches to PlaSim's radiation, cloud, surface-transfer, rain, convection, output, time-stepping,
 damping, boundary-layer and orbit code inside ExoPlaSim 3.4.2, the settings that carry the Moon's orbit and
 calendar, the level set generated for a world,
 which takes no patch, the design case's namelists and input tables, and a column of PlaSim's own physics that the
@@ -8,10 +8,11 @@ twenty-first patch's forcing drives. The first
 ten patches are Terluna's and the eleventh the world-crafting lab's; the lab wrote the twelfth to the twentieth
 from Terluna's later code, the twenty-first to the twenty-third are its own, the twenty-fourth is Terluna's
 nonlocal boundary layer with the lab's switches of its parts, the twenty-fifth Terluna's regressing equinox with
-the lab's carrying of its count, and the twenty-sixth Terluna's factors for the cold cloud. Each patch adds a
+the lab's carrying of its count, the twenty-sixth Terluna's factors for the cold cloud, and the twenty-seventh the
+lab's exponent for the rows of patch 09's longwave correction. Each patch adds a
 namelist switch or values,
 patch 14 a third value of PlaSim's own `NEVAPPREC` and patch 18 a second value of its own `NPRC`, whose defaults
-reproduce ExoPlaSim as released, and each of patches 11 to 26 at its default reproduces the build of the patches
+reproduce ExoPlaSim as released, and each of patches 11 to 27 at its default reproduces the build of the patches
 before it. Correctness, limits and room for improvement are in
 [../../notes/exoplasim.md](../../notes/exoplasim.md).
 
@@ -40,8 +41,8 @@ rm -f plasim/run/most_plasim_*.x      # ExoPlaSim recompiles PlaSim at the next 
 Terluna applied patches 01–06 to its shared installation and 07–10 to a separate copy that every run
 imports first since 2026-10-14, so earlier runs kept their source. Applied in order to a pristine
 3.4.2, patches 01–10 give `radmod.f90` sha256 `a49791572fa8f5b2…` and `rainmod.f90` `44c0668de3e8f7db…`,
-the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 26 follow them, and the
-whole series gives `radmod.f90` `78501064830e234c…`, as patch 26 leaves it, `rainmod.f90` `f8462e2938c40275…`, as
+the copy deployed on 2026-10-17 byte for byte (`expected.sha256`); patches 11 to 27 follow them, and the
+whole series gives `radmod.f90` `0c57ca8d8bb3f81e…`, as patch 27 leaves it, `rainmod.f90` `f8462e2938c40275…`, as
 patch 20 leaves it, `fluxmod.f90` `7d0ec24094372bc6…`, as patch 24 leaves it, `outmod.f90` `fb3881f805444df4…`, as
 patch 21 leaves it, and `plasimmod.f90` `6980a0b00037b2f8…` and `plasim.f90` `33d12dc91567acdb…`, as patch 23
 leaves them (`expected-series.sha256`). `models/check_patches.sh` reproduces these digests under the locale the
@@ -60,7 +61,7 @@ a build of its own (`lab/worldlab/builds.py`).
 | 06 | `top-infrared` | `IRTOPDAY`, `IRTOPNIGHT` (radmod) | 0, 0 | Adds infrared from space to the downward longwave flux at the model top, by day and by night | Capability |
 | 07 | `curved-air` | `NTWILIGHT`, `NTWILW`, `ZMLUNAR(3)` (radmod); `twilight.dat` | 0, 0, 0 (Earth's slant factor) | Adds the sunlight and the infrared escape the tall curved air adds to flat columns, by solar elevation (below the horizon too) and layer; replaces Earth's horizon slant factor | General repair (method); lunar table |
 | 08 | `gas-bands` | `NGASBANDS`, `ZGASQ(5,3)`, `ZGASW(2)`, `ZMAIRLUNAR(3)` (radmod) | 0 | CO2 and O2 absorption in PlaSim's two solar bands, along a slant path for well-mixed air | Calibration (its structure general, its coefficients lunar fits) |
-| 09 | `longwave-by-height` | `NLWCORR` (radmod); `lwcorr.dat` | 0 | Adds a fitted extra escape to space for each layer and the ground, over land and over sea, scaled with temperature to the fourth power | Calibration |
+| 09 | `longwave-by-height` | `NLWCORR` (radmod); `lwcorr.dat` | 0 | Adds a fitted extra escape to space for each layer and the ground, over land and over sea, scaled with temperature to the fourth power, or to the power patch 27 reads | Calibration |
 | 10 | `ice-optics` | `NICEOPT`, `TICEOPT` (radmod) | 0, 235.15 K | Gives cloud colder than `TICEOPT` Ebert and Curry's ice optics (CAM3's, as RRTMG carries them) through a delta-scaled PIFM two-stream, with the Kristjánsson–Mitchell effective radius | General repair, within the parameterization's range (crystals of 10 µm and more, which the radius table reaches above 190 K) |
 | 11 | `ice-weights` | `ZICEW(4)` (radmod) | patch 10's 0.6164, 0.2283, 0.0811, 0.0742 | Reads the shares of Ebert and Curry's four near-infrared bands within PlaSim's band 2 from the namelist, where patch 10 held them as constants from the unfiltered TSIS-1 Sun; the lab writes the shares of the light at the top of the air | General repair (the world-crafting lab's) |
 | 12 | `surface-gust` | `NGUST`; `GUST_BETA`, `GUST_UMIN`; `PBL_B`, `PBL_EPS`, `PBL_BETAM`, `PBL_RICRU`, `PBL_BU` (fluxmod) | 0; 1.0, 0.1 m/s; 8.5, 0.1, 15, 0, 100 | 1: adds Beljaars's convective gust β w* to the lowest level's wind in the surface transfer, at least `GUST_UMIN`, and gives unstable water Louis's factor as land has it, in place of the free-convection term with its Earth constant and the least wind of 1 m/s; w* takes the surface fluxes of the step before and a boundary-layer depth by the bulk Richardson rule | General repair of an Earth value (B33, and B32's wind floor in the surface transfer), for convective surface layers; written by the lab from Terluna's code |
@@ -78,6 +79,7 @@ a build of its own (`lab/worldlab/builds.py`).
 | 24 | `nonlocal-boundary-layer` | `NPBL`; `NPBLCG`, `NPBLENT`; `PBL_A`, `PBL_BETAH`, `PBL_BETAS`, `PBL_RICRS`, `PBL_ENT`, `PBL_ENTU` (fluxmod) | 0; 1, 1; 7.2, 15, 5, 0.3, 0.15, 5 | 1: runs beneath `vdiff`'s local diffusion Holtslag and Boville's nonlocal boundary layer, as CAM3 describes it, with Hong, Noh and Dudhia's explicit entrainment: a depth from the bulk Richardson number, the profile's diffusivity inside it where it exceeds the local one, a countergradient flux (`NPBLCG`) and an entrainment flux at the depth (`NPBLENT`), the two fluxes explicit ahead of the implicit solve; leaves each column's depth and scales in a common block for the column's driver | Capability: a second boundary layer, whose eleven constants are Earth's (defect log B32; registry `exoplasim-nonlocal-layer-constants`); written by the lab from Terluna's code |
 | 25 | `equinox-regression` | `PRECYEARS`, `PRECSTEP0` (radmod) | 0 (the held equinox), −1 (the count from the state) | A period other than 0: the equinox regresses once around the orbit in `PRECYEARS` orbital years, the Sun's mean longitude at the equinox and the perihelion's longitude from it both gaining the angle regressed since step `PRECSTEP0`, so that the Sun's distance keeps the orbit's year and its declination gains a turn each period; a period below 0 advances the equinox. The count's step enters each restart of a run whose equinox regresses, and a restarted run left at −1 reads it there | Capability: the orbit of a world whose spin axis precesses within a run's span, the Moon's with its orbit's node in 18.6 years (defect log B45); written by the lab from Terluna's patch |
 | 26 | `cold-cloud-factors` | `ZICEWF`, `ZICERF` (radmod), each by level | 1 on every level | For cloud colder than `TICEOPT` under the ice optics (`NICEOPT` 1), the level's `ZICEWF` multiplies the water path and its `ZICERF` the crystals' radius that the ice optics take, in sunlight and in the infrared alike; the shortwave's path takes its factor before its cap of 1,000 g/m². PlaSim's cloud water, cover and rain stay as they are | Calibration: the cold cloud's water and crystals carried from Earth's gravity to the world's on the layers the factors were made for (registry `exoplasim-cold-cloud-earth`, `exoplasim-cold-cloud-factors`); written by the lab from Terluna's edit list |
+| 27 | `longwave-exponent` | `NLWCEXP` (radmod), an integer from 0 to 4 | 4 (patch 09's fourth power) | Under the longwave correction (`NLWCORR` 1), each row of `lwcorr.dat` is applied times (T/T_ref)ⁿ with n = `NLWCEXP`, where patch 09 holds n = 4: at 0 each layer and the ground send their row to space as the table states it, at every temperature. The curved air's escape (patch 07, `twilight_lw`) keeps its fourth power. A value outside 0 to 4 stops the run as it reads its namelist | Calibration: the form under which a table of patch 09 is fitted and applied, a field of the lab's longwave calibration (defect log B18); the lab's own |
 
 ## The surface gust and the similarity over water (patches 12 and 13)
 
@@ -2113,6 +2115,111 @@ climate, is the part of its own run that Terluna judges least certain; the lab's
 below `TICEOPT` alone, a step at 235.15 K in each layer's own temperature. The run test takes Earth's control with
 a threshold of 400 K, a setting chosen so that every cloud takes the ice optics within two days. The lab holds no
 envelope for the calibration, so the registry holds each run with the factors until an override states its reason.
+
+## The longwave correction's exponent (patch 27)
+
+Patch 09 applies each row of `lwcorr.dat`, a layer's or the ground's extra escape to space over land or over sea,
+times (T/T_ref)⁴, T the layer's own temperature and T_ref the row's temperature in the table. A table removes the
+mean errors of the state it was fitted on, and on another state its rows change with that fourth power: fitted at
+305.2 K and applied to states at 300.2 and 289.5 K of the same lunar configuration, the scaled rows leave 6.0 to
+10.7 W/m² in the mean at the top, where rows fitted on the same state and held fixed leave 1.5 to 1.9 W/m²
+(`lab/design/gap_series.md`, section 25; `lab/validation/longwave_correction_form.json`, a calculation on stored
+columns). The patch lets one build run either form, so that a run can test the rows held fixed.
+
+**What changes.** `NLWCEXP`, an integer of `radmod_nl`, 4 by default, is the power of each temperature ratio in
+the two statements of `lw_correction`, the ground's and the layers': (T/T_ref)ⁿ with n = `NLWCEXP`. At 4 the
+routine computes what patch 09's does. At 0 each ratio's power is 1, so each layer and the ground send the row
+that `lwcorr.dat` states, and the table's sum leaves the top of every column whatever its temperatures; the
+routine still forms each ratio, so the table's third row, the temperatures, holds values above 0 K as before.
+Values of 1 to 3 scale the rows with lower powers. The
+entry is read with `NLWCORR` 1 and idle without it. `twilight_lw`, the curved air's escape of patch 07, keeps its
+fourth power, and patch 09's file is unchanged, so every build of the first 26 patches keeps its sources. On the
+root `radini` stops a run whose namelist states a value below 0 or above 4, with the correction on or off.
+
+**An integer.** Under gfortran the literal 4 of patch 09 compiles to two multiplications, (x·x)·(x·x), and an
+integer exponent to the library's power by repeated squaring, which at 4 forms the same two products, so the
+default returns patch 09's bits, which the tests below hold. The forms that the reading of section 25 compared
+are the integers 0 to 4, and its bound at the top holds up to an exponent of 0.19, so 0 and 4 are the values a run
+takes; a real exponent would serve values that no finding asks for, through another power routine.
+
+**The lab's settings.** The exponent is a field of the longwave calibration, `worldlab.exoplasim.Longwave.exponent`,
+4 where a calibration states none: a table belongs to the exponent it was fitted with, and the fit tool's product
+states it in its `calibration` (`python/climate/gcm/longwave_fit.py`, `--exponent`). The writer states `NLWCEXP`
+in `radmod_namelist` where a run reads the correction under an exponent other than 4, and the run's record then
+holds it; at 4 it writes no entry, so the files of every run written before the patch stay byte for byte and a
+build of an earlier point of the series reads a namelist of the names it knows. An exponent other than 4 is refused
+on a series before patch 27, whose build would scale the rows with the fourth power. `lwcorr.dat` keeps its three
+rows under every exponent. No switch is added, and the registry's entry `exoplasim-longwave-fit` names the entry.
+
+**Verification.** The tests are code checks; the runs below test the code's path, and none is a statement about
+a climate.
+
+- **The patch applies.** `models/check_patches.sh` applies the series of twenty-seven to the pinned archive and
+  finds the recorded digests.
+- **From the sources** (`python/climate/tests/test_longwave_exponent.py`). The patch touches `radmod.f90` alone and
+  removes two lines of it, the two statements it restates. The exponent is declared once, 4 by default, named in
+  one further statement of `radmod_nl`, checked on the root after the namelist is read and before it is broadcast,
+  and broadcast once; it appears in no other statement of the series; `lw_correction` is the earlier routine but
+  for the two powers, and `twilight_lw` is the earlier routine. The check's message fits the 60 characters that
+  PlaSim's abort prints of one.
+- **The routine compiled alone** (the same file). `lw_correction` from the patched source, compiled against a stub
+  of the module's arrays under ExoPlaSim's flags, in double and in single precision, on 48 columns of fifteen
+  levels between 150 and 330 K: with the exponent unstated and with 4 stated it prints the upward and the net flux
+  of the routine before the patch digit for digit, in 17 significant digits; at each exponent from 0 to 4 it
+  returns what the off-line copy forms (`plasim_longwave.escape`, `with_escape`) within 10⁻¹¹ W/m²; and at 0 each
+  column gives up its rows' sums from the ground upward, on those temperatures and on temperatures 60 K lower.
+- **Identity at the default, and rows held fixed, in the model** (`lab/tests/test_longwave_exponent.py`, two
+  processes, Earth's control with the correction on under a table of the test's own, 0.5 W/m² over land and 0.25
+  W/m² over sea in each layer and at the ground at 150 K; two days from a state the test spins up for ten). The
+  folder written for the build of 26 patches gives the same output and restart under the builds of 26 and 27
+  patches, and so do the folder of the whole series, whose files are those of the series of 26 by sha256, and the
+  folder that states `NLWCEXP = 4`. With the calibration's exponent at 0 the writer states `NLWCEXP = 0` and the
+  run ends in another state. In the first step from the common state the net infrared at the top under rows held
+  fixed stands below the run without the correction by 5.5 W/m² over land and 2.75 W/m² over sea, each column's
+  rows' sum as the copy forms it, within 0.001 W/m², and under the scaled rows by more than 1.5 times that on
+  every column. An exponent of 5 or of −1 stops the run as it reads its namelist, with the patch's message.
+- **The copy, the fit and the writer** (`python/climate/tests/test_plasim_longwave.py`, `test_longwave_state.py`,
+  `test_longwave_fit.py`; `lab/tests/test_longwave_calibration.py`, `test_exoplasim_files.py`). The copy takes the
+  exponent in `escape` and in a run folder's settings; the reader of a run's state returns the surface
+  temperature from code 107 under each exponent; the fit returns, under each exponent from 0 to 4, the table whose
+  terms made the errors, and at 0 its rows are the mean errors; the product states its exponent; the writer
+  states `NLWCEXP` at 0 to 3, leaves it out at 4 on every point of the series, and refuses it before patch 27.
+- **A model year at the default on the Moon and on Earth** (`lab/validation/longwave_exponent_patch.json`; research
+  drive, `agents/longwave_exponent/`). On the compute machine, under gfortran 15.2.0 on 4 processes, the build of
+  27 patches ran two stored first years again, each from the stored run's own input files, held to the hashes of
+  its preparation, with no `NLWCEXP` stated: year 1 of the refit run, the lunar baseline configuration on fifteen
+  levels from Terluna's year-49 state under the table of the power lay-out, and year 1 of the fixed-sea Kuo run of
+  Earth's control under its fitted table, from a cold start. Each gave the stored year's mean output, end restart,
+  ice output and sea output byte for byte: 128,180,720, 8,445,340, 105,999,360 and 44,166,400 bytes on the Moon,
+  and 329,626,600, 7,116,300, 108,372,480 and 45,155,200 bytes on Earth. Both stored years ran on builds of the
+  first 23 patches, so the identity holds across patches 24 to 27 at their defaults.
+- **A lunar year under rows held fixed, beside the copy** (the same record). The same lunar year with
+  `NLWCEXP = 0` and hourly snapshots ran to its end in 182 s. On its 60 snapshots that hold their own step's
+  humidity, 122,880 columns, the off-line copy under the run's exponent stands 0.0024 W/m² from the run's
+  clear-sky net infrared at the top and 0.0010 W/m² at the ground in the area-weighted mean, and 0.0038 W/m² at
+  the most among the means over every column, land and sea, within the 0.01 W/m² that bounded the earlier copy
+  tests. On those states the table's rows sum to +1.67 W/m² where the same rows scaled with the fourth power sum
+  to −2.93 W/m², and the copy under the exponent 4 stands 4.61 W/m² from the records at the top, so the test
+  tells the two forms apart. The year's climate was left unread.
+- **The fit tool beside the form reading** (the same record). On the stored columns of the three lunar states,
+  `longwave_fit.fit` and `residual` at the exponents 0 to 4 return the mean residuals of
+  `lab/validation/longwave_correction_form.json` on its 30 pairs, at the top and by layer over land and over sea,
+  to that record's third decimal: 1.509 and 1.752 W/m² at the top for the rows fitted on the 305.2 K state and
+  held fixed on the 300.2 K state, and 5.962 and 6.280 W/m² for the rows fitted there under the fourth power.
+- **Where the tests ran.** The tests named above passed on the repository's machine under gfortran 13.3.0 and
+  Open MPI 4.1.6, at the commit the record names; the whole suite had yet to run on the compute machine when the
+  record was made.
+
+**Limits.** The exponent is one integer for every layer, the ground, land and sea. The patch changes how a table
+is applied and fits nothing: by layer neither rows held fixed nor rows scaled with the fourth power held within
+2.5 W/m² on another of the three lunar states read in section 25, and rows held fixed keep the upper air's extra
+cooling at its fitted size while that air cools. A table fitted under one exponent and run under another removes
+no mean error; the writer takes both from one calibration, and a namelist edited by hand has no such guard. With
+`NLWCORR` 0 a stated exponent is checked and unused. The model ran at 0 and at 4; the exponents 1 to 3 ran in the
+routine compiled alone and in the tools. The lunar year under rows held fixed read a table whose ground term is
+zero, so the ground's term at 0 is tested in the model by the run test on Earth's control alone. Each identity at
+the default is one model year beside a year stored from a build of 23 patches, and the builds of 26 and of 27
+patches stand side by side in the run test's two days.
 
 ## Level sets (no source change)
 

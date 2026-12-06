@@ -10,7 +10,9 @@ test against the run's own clear-sky fluxes.
 What the output holds (outmod.f90, plasim.f90 and radmod.f90 of ExoPlaSim 3.4.2 under the lab's series, read in the
 build of key 61b9513f). The clear-sky codes 101 to 107 are single steps: code 104 the net infrared at the top, code
 102 at the ground, and code 107 the ground's upward infrared, the emissivity times sigma T^4 plus the ground's terms
-of the curved air's escape and of the correction, from which the surface temperature of the step follows. The
+of the curved air's escape and of the correction, from which the surface temperature of the step follows: in closed
+form where the correction's term scales with T^4, as the curved air's does, and by iteration under another exponent
+of the run's (NLWCEXP, patch 27). The
 temperature (code 130) and the logarithm of the surface pressure (152) are spectral fields, means over the interval
 in the mean output and the step's own in a snapshot. The header's seventh integer is the model's step count less its
 count at the segment's start, so a step's own count is the start's plus the header's.
@@ -56,6 +58,8 @@ CLEAR_GROUND, CLEAR_TOP, CLEAR_GROUND_UP = 102, 104, 107        # the clear-sky 
 CLOUD, LAND, SUN, VAPOUR = 162, 172, 318, 230                   # cover by level, the mask, cos(zenith), the column
 GRID_CODES = (CLEAR_GROUND, CLEAR_TOP, CLEAR_GROUND_UP, LAND)
 SAME_TABLE = 1e-6                                               # the output states its half levels in single precision
+SURFACE_STEPS, SURFACE_WITHIN_K = 60, 1e-10                     # the iteration of `surface_temperature`: its most
+                                                                # steps, and the change at which it has settled
 
 
 def start_step(restart) -> int:
@@ -246,16 +250,31 @@ def read_snapshots(path, steps, codes, layout: dict | None = None) -> dict:
 
 def surface_temperature(ground_up, land, settings: pl.Settings) -> np.ndarray:
     """The surface temperature lwr took at a step, from code 107, the ground's upward infrared, negative upward:
-    the emissivity times sigma T^4 with, where the run adds them, the ground's term of the curved air's escape and
-    of the correction, each a coefficient times (T / T_ref)^4."""
+    the emissivity times sigma T^4 with, where the run adds them, the ground's term of the curved air's escape, a
+    coefficient times (T / T_ref)^4, and of the correction, a coefficient times (T / T_ref)^n. With the run's
+    exponent n at 4 the temperature follows in closed form. Under another exponent it solves
+    a T^4 + c (T / T_ref)^n = the upward infrared, by iteration from the closed form without the correction's term:
+    one step is exact at n = 0, where the term is c at every temperature, and each further step shortens the
+    distance by about n/4 of the term's share of the upward infrared."""
     land = np.asarray(land, float)
     per_t4 = (land + pl.EPS_SEA * (1.0 - land)) * pl.SBK
     if settings.curved_air is not None:
         per_t4 = per_t4 + settings.curved_air['w_m2'][-1] / settings.curved_air['temperature_k'][-1] ** 4
-    if settings.correction is not None:
-        c = settings.correction
-        per_t4 = per_t4 + (land * c['land'][-1] + (1.0 - land) * c['sea'][-1]) / c['temperature_k'][-1] ** 4
-    return (np.maximum(-np.asarray(ground_up, float), 0.0) / per_t4) ** 0.25
+    up = np.maximum(-np.asarray(ground_up, float), 0.0)
+    if settings.correction is None:
+        return (up / per_t4) ** 0.25
+    c, n = settings.correction, pl.exponent_of(settings.correction_exponent)
+    ground, reference = land * c['land'][-1] + (1.0 - land) * c['sea'][-1], c['temperature_k'][-1]
+    if n == pl.FOURTH_POWER:
+        per_t4 = per_t4 + ground / reference ** 4
+        return (up / per_t4) ** 0.25
+    found = (up / per_t4) ** 0.25
+    for _ in range(SURFACE_STEPS):
+        last, found = found, (np.maximum(up - ground * (found / reference) ** n, 0.0) / per_t4) ** 0.25
+        if not np.any(np.abs(found - last) > SURFACE_WITHIN_K):       # a column without a number stays as at 4
+            return found
+    raise ValueError(f"the surface temperature fails to settle within {SURFACE_STEPS} steps under the correction's "
+                     f"ground term of up to {float(np.abs(ground).max()):g} W/m2 at the exponent {n}")
 
 
 def _grid_sizes(codes: dict) -> tuple[int, int, int]:

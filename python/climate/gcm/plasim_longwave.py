@@ -19,6 +19,7 @@ The switches of the lab's runs enter as follows.
 | `NTWILW` (patch 07) | the curved air's escape, `escape` with the last two rows of `twilight.dat`; under a clear sky each term passes whole, so `NTWLCLEAR` (patch 15) changes nothing here |
 | `NGASBANDS` (patch 08) | enters the shortwave routine alone; `lwr` takes nothing from it |
 | `NLWCORR` (patch 09) | the correction by height, `escape` with the rows of `lwcorr.dat` that `correction_rows` picks by the land share |
+| `NLWCEXP` (patch 27) | the exponent of T / T_ref in the correction by height, an integer from 0 to 4: 4, the default, scales each row with its layer's temperature to the fourth power, and 0 holds the rows fixed; the curved air's escape keeps its fourth power |
 
 `land` is PlaSim's land share `dls`, which landmod.f90 sets to 1 where the mask exceeds 0.5 and to 0 elsewhere, so
 sea ice takes the sea's emissivity, 0.98, and the sea's row of the correction.
@@ -51,9 +52,11 @@ UNBROADENED_PA = 101100.0                     # the surface pressure lwr takes w
 SIDEREAL_YEAR_S = 31558149.0                  # PlaSim's own (p_exo.f90), where a planet_namelist states none
 # The defaults of radmod's namelist (radmod.f90 and plasimmod.f90), which a run's radmod_namelist overrides.
 RADMOD_DEFAULTS = dict(CO2=360.0, TH2OC=0.024, TPOFMT=1.0, NO3=1, NPBROADEN=1, NLWR=1, IRTOPDAY=0.0, IRTOPNIGHT=0.0,
-                       NTWILW=0, NTWLCLEAR=0, NGASBANDS=0, NLWCORR=0, A0O3=0.25, A1O3=0.11, ACO3=0.08, BO3=20000.0,
-                       CO3=5000.0, TOFFO3=0.25, O3SCALE=1.0)
+                       NTWILW=0, NTWLCLEAR=0, NGASBANDS=0, NLWCORR=0, NLWCEXP=4, A0O3=0.25, A1O3=0.11, ACO3=0.08,
+                       BO3=20000.0, CO3=5000.0, TOFFO3=0.25, O3SCALE=1.0)
 SWITCHES = ('NO3', 'NPBROADEN', 'NTWILW', 'NTWLCLEAR', 'NGASBANDS', 'NLWCORR')
+FOURTH_POWER = 4                              # the exponent of T / T_ref in twilight_lw, and lw_correction's default
+EXPONENTS = (0, 1, 2, 3, 4)                   # the values of NLWCEXP that patch 27 lets a run state
 
 
 @dataclass(frozen=True)
@@ -205,17 +208,34 @@ def lwr(t, ts, q, ps, land, half_levels, *, gravity: float, co2_ppmv: float, th2
     return dict(net=dftu + dftd, up=dftu, down=dftd, emissivity=eps, to_ground=tausf)
 
 
-def escape(t, ts, coefficient, temperature) -> np.ndarray:
+def exponent_of(value) -> int:
+    """An exponent of T / T_ref as patch 27 reads NLWCEXP, an integer from 0 to 4; anything else is refused."""
+    if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)) or int(value) not in EXPONENTS:
+        raise ValueError(f'the exponent of T / T_ref is an integer from {EXPONENTS[0]} to {EXPONENTS[-1]}, as patch 27 '
+                         f'reads NLWCEXP, where it is {value!r}')
+    return int(value)
+
+
+def table_exponent(table: dict, exponent: int | None = None) -> int:
+    """The exponent a correction table is applied with: the one stated; else the table's own, which a fit's
+    calibration holds as `exponent`; else 4, patch 09's form, as for the three rows of a lwcorr.dat."""
+    return exponent_of(table.get('exponent', FOURTH_POWER) if exponent is None else exponent)
+
+
+def escape(t, ts, coefficient, temperature, exponent: int = FOURTH_POWER) -> np.ndarray:
     """Each layer's and the ground's extra escape to space, W/m2, (columns, levels + 1), the top layer first and the
-    ground last: its coefficient times (T / T_ref)^4 with the layer's own temperature and the surface's, the form
-    twilight_lw and lw_correction share. `coefficient` is one row or a row for each column."""
+    ground last: its coefficient times (T / T_ref)^n with the layer's own temperature and the surface's. With the
+    exponent n at 4, where none is stated, this is the form twilight_lw holds and lw_correction's default; the
+    correction takes the n of NLWCEXP (patch 27), and at 0 each term is its coefficient at every temperature.
+    `coefficient` is one row or a row for each column."""
+    exponent = exponent_of(exponent)
     temps = np.concatenate([np.asarray(t, float), np.asarray(ts, float)[:, None]], axis=1)
     temperature = np.asarray(temperature, float)
     coefficient = np.asarray(coefficient, float)
     if temperature.shape != temps.shape[1:] or coefficient.shape[-1] != temps.shape[1]:
         raise ValueError(f'an escape holds {temps.shape[1] - 1} layers and the ground, where its rows hold '
                          f'{coefficient.shape[-1]} coefficients and {temperature.size} temperatures')
-    return np.broadcast_to(coefficient, temps.shape) * (temps / temperature) ** 4
+    return np.broadcast_to(coefficient, temps.shape) * (temps / temperature) ** exponent
 
 
 def with_escape(net, terms) -> np.ndarray:
@@ -257,7 +277,8 @@ def table_rows(path, count: int, width: int) -> list[np.ndarray]:
 @dataclass(frozen=True)
 class Settings:
     """What the copy takes from a run: the planet's gravity and gas constant, the gases, the switches of the table
-    above, the steps of the model's year, and the two tables' rows where the run reads them."""
+    above, the steps of the model's year, the two tables' rows where the run reads them, and the exponent under
+    which the run applies the correction's rows."""
     gravity: float
     gas_constant: float
     co2_ppmv: float
@@ -271,12 +292,14 @@ class Settings:
     steps_per_year: int = 0
     curved_air: dict | None = None            # twilight.dat's escape: {'w_m2': row, 'temperature_k': row}
     correction: dict | None = None            # lwcorr.dat: {'land': row, 'sea': row, 'temperature_k': row}
+    correction_exponent: int = FOURTH_POWER   # NLWCEXP: the exponent of T / T_ref in the correction's terms
     switches: dict = field(default_factory=dict)
 
     @classmethod
     def from_run(cls, folder, levels: int) -> 'Settings':
         """From a run folder's planet_namelist, radmod_namelist and plasim_namelist, with twilight.dat where NTWILW
-        is 1 and lwcorr.dat where NLWCORR is 1, for a model of `levels` levels."""
+        is 1 and lwcorr.dat where NLWCORR is 1, for a model of `levels` levels. NLWCEXP is 4 where the folder states
+        none, and a value that patch 27 would stop the run on is refused."""
         folder = Path(folder)
         planet, plasim = namelist(folder / 'planet_namelist'), namelist(folder / 'plasim_namelist')
         rad = {**RADMOD_DEFAULTS, **namelist(folder / 'radmod_namelist')}
@@ -294,6 +317,11 @@ class Settings:
         if not mpstep > 0.0:
             raise ValueError(f'{folder}: plasim_namelist states no MPSTEP, from which the steps of a year follow')
         year_s = float(planet.get('SIDEREAL_YEAR', SIDEREAL_YEAR_S))
+        try:
+            exponent = exponent_of(int(str(rad['NLWCEXP'])))
+        except ValueError:
+            raise ValueError(f'{folder}: NLWCEXP is {rad["NLWCEXP"]}, where patch 27 reads an integer from '
+                             f'{EXPONENTS[0]} to {EXPONENTS[-1]}') from None
         curved = correction = None
         if switch('NTWILW') == 1:
             w, temp = table_rows(folder / 'twilight.dat', 2, levels + 1)
@@ -309,16 +337,18 @@ class Settings:
                    pressure_broadening=switch('NPBROADEN') == 1, top_day=number('IRTOPDAY'),
                    top_night=number('IRTOPNIGHT'), tpofmt=number('TPOFMT'),
                    steps_per_year=int(round(year_s / (mpstep * 60.0))), curved_air=curved, correction=correction,
-                   switches={name: switch(name) for name in SWITCHES})
+                   correction_exponent=exponent, switches={name: switch(name) for name in SWITCHES})
 
 
 def clear_sky(state: dict, half_levels, settings: Settings, *, curved_air: bool = True,
-              correction: dict | bool | None = True) -> dict:
+              correction: dict | bool | None = True, exponent: int | None = None) -> dict:
     """lwr's clear-sky pass on a state (longwave_state.py: `t`, `ts`, `q`, `ps`, `land`, with `sin_latitude` and
     `step` where the run holds ozone and `sun_up` where it takes a flux at the top): the routine's own fluxes as
     `plain`, and `net` with the curved air's escape and the correction as the run adds them. `correction` True
     takes the run's own table, a table takes that one, and None or False leaves the correction out; `curved_air`
-    False leaves the curved air's escape out."""
+    False leaves the curved air's escape out. The correction's rows scale as (T / T_ref)^n: the run's own table
+    with the run's exponent (`settings.correction_exponent`), a table given in its place with its own where it
+    states one and with 4 otherwise (`table_exponent`), and either with `exponent` where one is stated."""
     t, ts = np.asarray(state['t'], float), np.asarray(state['ts'], float)
     o3 = None
     if settings.ozone:
@@ -336,6 +366,9 @@ def clear_sky(state: dict, half_levels, settings: Settings, *, curved_air: bool 
         net = with_escape(net, escape(t, ts, settings.curved_air['w_m2'], settings.curved_air['temperature_k']))
     table = settings.correction if correction is True else (correction or None)
     if table is not None:
-        net = with_escape(net, escape(t, ts, correction_rows(state['land'], table), table['temperature_k']))
+        if exponent is None and correction is True:
+            exponent = settings.correction_exponent
+        net = with_escape(net, escape(t, ts, correction_rows(state['land'], table), table['temperature_k'],
+                                      table_exponent(table, exponent)))
     return dict(plain=out['net'], net=net, down=out['down'], up=out['up'], emissivity=out['emissivity'],
                 ozone_cm=o3)

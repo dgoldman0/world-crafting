@@ -1,7 +1,8 @@
 """Tests of the fit of the longwave correction by height (climate/gcm/longwave_fit.py) on errors built here: the
 errors' closure, the formula's return of a known table and its removal of each mean error, the two treatments of
-the ground, the weights, the residuals by half and by band, the table's text, the product and each refusal. The
-reference pass itself runs where the correlated-k table stands in the tool's cache."""
+the ground, the weights, the exponent of T / T_ref from rows held fixed to patch 09's fourth power, the residuals
+by half and by band, the table's text, the product and each refusal. The reference pass itself runs where the
+correlated-k table stands in the tool's cache."""
 import json
 
 import numpy as np
@@ -69,6 +70,67 @@ def test_the_fit_removes_each_mean_error_over_land_and_over_sea():
     assert table['sea'][1] == round(by_hand, 4)
     unweighted = lf.fit(err, TEMPS, LAND, np.ones(COLUMNS))
     assert unweighted['sea'][1] != table['sea'][1]
+
+
+@pytest.mark.parametrize('exponent', pl.EXPONENTS)
+def test_under_each_exponent_the_fit_returns_the_table_whose_terms_made_the_errors(exponent):
+    table = dict(TRUE, temperature_k=reference_temperatures())
+    err = lf.applied(TEMPS, LAND, table, exponent)
+    found = lf.fit(err, TEMPS, LAND, WEIGHT, exponent=exponent)
+    assert found['land'] == TRUE['land'] and found['sea'] == TRUE['sea']
+    assert np.array_equal(found['temperature_k'], table['temperature_k'])
+    assert np.allclose(lf.residual(err, TEMPS, LAND, found, exponent=exponent), 0.0, atol=1e-12)
+    # the same rows applied under another exponent leave errors: in the worst layer more than 0.3 W/m2 of root
+    # mean square for each unit between the two exponents
+    for other in set(pl.EXPONENTS) - {exponent}:
+        left = lf.rms(lf.residual(err, TEMPS, LAND, found, exponent=other), LAND, WEIGHT)['all']
+        assert max(left) > 0.3 * abs(exponent - other)
+    # each term is the weighted mean error over the weighted mean of (T / T_ref)^n, and removes that mean error
+    noisy = err + 4.0 * np.random.default_rng(11).standard_normal(err.shape)
+    fitted = lf.fit(noisy, TEMPS, LAND, WEIGHT, exponent=exponent)
+    sea = LAND <= 0.5
+    scale = (TEMPS[sea, 1] / fitted['temperature_k'][1]) ** exponent
+    assert fitted['sea'][1] == round((WEIGHT[sea] * noisy[sea, 1]).sum() / (WEIGHT[sea] * scale).sum(), 4)
+    means = lf.means(lf.with_top(lf.residual(noisy, TEMPS, LAND, fitted, exponent=exponent)), LAND, WEIGHT, LAT)
+    assert np.abs(means['land']).max() < 2e-4 and np.abs(means['sea']).max() < 2e-4
+
+
+def test_the_exponent_is_four_where_none_is_stated():
+    err = exact_errors()[0] + 2.0 * np.random.default_rng(3).standard_normal((COLUMNS, N + 1))
+    unstated, stated = lf.fit(err, TEMPS, LAND, WEIGHT), lf.fit(err, TEMPS, LAND, WEIGHT, exponent=4)
+    assert unstated == stated and 'exponent' not in stated            # the table's three rows, as lwcorr.dat holds them
+    assert np.array_equal(lf.applied(TEMPS, LAND, stated), lf.applied(TEMPS, LAND, stated, 4))
+    assert np.array_equal(lf.residual(err, TEMPS, LAND, stated), lf.residual(err, TEMPS, LAND, stated, exponent=4))
+    # a table that states its own exponent, as a product's calibration does, is applied with it unless one is stated
+    fixed = dict(lf.fit(err, TEMPS, LAND, WEIGHT, exponent=0), exponent=0)
+    assert np.array_equal(lf.applied(TEMPS, LAND, fixed), lf.applied(TEMPS, LAND, fixed, 0))
+    assert np.array_equal(lf.residual(err, TEMPS, LAND, fixed), lf.residual(err, TEMPS, LAND, fixed, exponent=0))
+    assert not np.allclose(lf.applied(TEMPS, LAND, fixed), lf.applied(TEMPS, LAND, fixed, 4))
+    assert np.array_equal(lf.applied(TEMPS, LAND, dict(stated, exponent=4)), lf.applied(TEMPS, LAND, stated))
+    for bad in (5, -1, 0.0, 2.5, True, None):
+        with pytest.raises(ValueError, match='an integer from 0 to 4'):
+            lf.fit(err, TEMPS, LAND, WEIGHT, exponent=bad)
+        if bad is not None:                                        # unstated, `applied` takes the table's own or 4
+            with pytest.raises(ValueError, match='an integer from 0 to 4'):
+                lf.applied(TEMPS, LAND, stated, bad)
+
+
+def test_rows_held_fixed_are_the_mean_errors_and_add_the_same_at_every_temperature():
+    err = exact_errors()[0] + 4.0 * np.random.default_rng(5).standard_normal((COLUMNS, N + 1))
+    table, fourth = lf.fit(err, TEMPS, LAND, WEIGHT, exponent=0), lf.fit(err, TEMPS, LAND, WEIGHT)
+    for name, sel in (('land', LAND > 0.5), ('sea', LAND <= 0.5)):
+        mean = (WEIGHT[sel, None] * err[sel]).sum(axis=0) / WEIGHT[sel].sum()
+        assert table[name] == mean.round(4).tolist() and table[name] != fourth[name]
+        added = lf.applied(TEMPS, LAND, table, 0)[sel]
+        assert np.array_equal(added, np.tile(table[name], (sel.sum(), 1)))        # the row itself on every column
+    assert table['temperature_k'] == fourth['temperature_k']       # stated in lwcorr.dat, where the model divides by them
+    colder = TEMPS - 40.0
+    assert np.array_equal(lf.applied(colder, LAND, table, 0), lf.applied(TEMPS, LAND, table, 0))
+    assert not np.allclose(lf.applied(colder, LAND, fourth), lf.applied(TEMPS, LAND, fourth))
+    # on a state 40 K colder the fixed rows leave the errors' own change, and the scaled rows their change besides
+    assert np.array_equal(lf.residual(err, colder, LAND, table, exponent=0), lf.residual(err, TEMPS, LAND, table, exponent=0))
+    lowest = lf.fit(err, TEMPS, LAND, WEIGHT, ground='lowest', exponent=0)
+    assert lowest['sea'][-1] == 0.0 and np.isclose(lowest['sea'][-2], table['sea'][-2] + table['sea'][-1], atol=1e-4)
 
 
 def test_without_its_term_the_grounds_error_joins_the_lowest_layers():
@@ -175,6 +237,10 @@ def test_the_product_records_the_table_its_state_and_its_residuals(tmp_path, gro
                   seconds_a_column_a_process=0.05, processes=1)
     made = lf.product(s, HALF, SETTINGS, WORLD, passed, ground=ground, source=dict(run='synthetic'))
     assert made['schema'] == lf.SCHEMA and made['form']['ground'] == ground
+    assert made['calibration']['exponent'] == 4 and made['form']['exponent'] == 4          # where none is stated
+    assert '(T / T_ref)^4;' in made['form']['term'] and 'leaves unstated' in made['form']['exponent_note']
+    assert made['fitted_on']['switches']['NLWCEXP'] == 4                                     # the fitted run's own
+    assert made == lf.product(s, HALF, SETTINGS, WORLD, passed, ground=ground, source=dict(run='synthetic'), exponent=4)
     assert sorted(made['producer']['code_sha256']) == ['longwave_fit.py', 'longwave_reference.py', 'longwave_state.py',
                                                        'plasim_longwave.py']
     assert all(len(v) == 64 for v in made['producer']['code_sha256'].values())
@@ -205,6 +271,44 @@ def test_the_product_records_the_table_its_state_and_its_residuals(tmp_path, gro
     assert json.loads((tmp_path / 'out' / f'lwcorr_{ground}.json').read_text())['calibration'] == cal
     assert (tmp_path / 'out' / f'lwcorr_{ground}.dat').read_text() == made['lwcorr_dat']['text']
     assert hashes[f'lwcorr_{ground}.dat'] == made['lwcorr_dat']['sha256']
+
+
+@pytest.mark.parametrize('exponent', (0, 2))
+def test_a_product_of_another_exponent_states_it_and_fits_every_table_under_it(exponent):
+    s = states()
+    plain = pl.clear_sky(s, HALF, SETTINGS, curved_air=False, correction=None)['plain']
+    table = dict(TRUE, temperature_k=reference_temperatures())
+    err = lf.applied(TEMPS, LAND, table, exponent)              # errors that a table of this exponent removes
+    net = plain.copy()
+    net[:, -1] = plain[:, -1] - err[:, -1]
+    for k in range(N - 1, -1, -1):
+        net[:, k] = net[:, k + 1] + (plain[:, k] - plain[:, k + 1]) - err[:, k]
+    passed = dict(net=net, layout='power', sublayers=8, identity=dict(table_key='0123456789abcdef'), seconds=1.0,
+                  seconds_a_column_a_process=0.05, processes=1)
+    ran = pl.Settings(gravity=9.80665, gas_constant=287.04, co2_ppmv=400.0, th2oc=0.024, steps_per_year=17532,
+                      switches=dict(NO3=0, NLWCORR=0), correction_exponent=3)
+    made = lf.product(s, HALF, ran, WORLD, passed, exponent=exponent)
+    cal = made['calibration']
+    assert cal['exponent'] == exponent == made['form']['exponent'] and f'(T / T_ref)^{exponent};' in made['form']['term']
+    assert f'NLWCEXP = {exponent}' in made['form']['exponent_note']
+    assert ('as it stands' in made['form']['exponent_note']) == (exponent == 0)
+    assert cal['land'] == TRUE['land'] and cal['sea'] == TRUE['sea']
+    assert np.abs(made['residual']['mean']['land']).max() < 1e-3 and np.abs(made['residual']['mean']['sea']).max() < 1e-3
+    assert np.abs(made['residual']['rms_by_column']['all']).max() < 1e-3
+    assert np.abs(lf.residual(err, TEMPS, LAND, cal)).max() < 1e-3      # the calibration, applied as it was fitted
+    assert np.abs(made['held_out']['on_half_b_of_half_a_table']['sea']).max() < 0.05
+    top = made['at_the_top']['sea']
+    assert np.isclose(top['outgoing_copy'] + top['the_table_adds'], top['outgoing_reference'], atol=2e-3)
+    if exponent == 0:                                           # the rows held fixed add their sum on every column
+        assert np.isclose(top['the_table_adds'], sum(TRUE['sea']), atol=1e-3)
+        assert np.allclose(top['applied_by_layer_and_ground'], TRUE['sea'], atol=1e-3)
+    # the table's text keeps patch 09's three rows, and the exponent the fitted run ran under stands apart
+    assert made['lwcorr_dat']['text'] == lf.table_text(cal) and len(made['lwcorr_dat']['text'].splitlines()) == 3
+    assert made['fitted_on']['switches']['NLWCEXP'] == 3
+    fourth = lf.product(s, HALF, ran, WORLD, passed)
+    assert fourth['calibration']['land'] != cal['land'] and np.abs(fourth['residual']['rms_by_column']['all']).max() > 0.1
+    with pytest.raises(ValueError, match='an integer from 0 to 4'):
+        lf.product(s, HALF, ran, WORLD, passed, exponent=5)
 
 
 def test_a_sample_of_one_step_has_no_held_out_half_and_is_refused():
@@ -247,6 +351,34 @@ def test_the_command_line_takes_a_restart_for_each_file(tmp_path, capsys):
         lf.main([str(tmp_path), '--restart', 'r', '--dry-pressure', '101325', '--out', str(tmp_path / 'out')])
 
 
+def test_the_command_line_takes_the_exponent_and_refuses_one_outside_patch_27s_range(tmp_path, capsys, monkeypatch):
+    seen = {}
+
+    def product(states, half, settings, world, passed, **kw):
+        seen.update(kw)
+        return dict(calibration=dict(land=[], sea=[]), lwcorr_dat=dict(text=''))
+
+    s = states()
+    monkeypatch.setattr(lf, 'product', product)
+    monkeypatch.setattr(lf.ls, 'half_levels', lambda run, output: HALF)
+    monkeypatch.setattr(lf.pl.Settings, 'from_run', classmethod(lambda cls, run, levels: SETTINGS))
+    monkeypatch.setattr(lf.ls, 'start_step', lambda restart: 1000)
+    monkeypatch.setattr(lf.ls, 'snapshot_states', lambda run, **kw: s)
+    monkeypatch.setattr(lf, 'reference_pass', lambda *a, **kw: {})
+    monkeypatch.setattr(lf, 'source_record', lambda *a: {})
+    common = [str(tmp_path), '--snapshot', 'plasim_snapshot', '--restart', 'r', '--dry-pressure', '101325',
+              '--out', str(tmp_path / 'out'), '--ground', 'lowest']
+    assert lf.main(common) == 0 and seen['exponent'] == 4 and seen['ground'] == 'lowest'
+    assert sorted(path.name for path in (tmp_path / 'out').iterdir()) == ['lwcorr_lowest.dat', 'lwcorr_lowest.json']
+    assert lf.main(common + ['--exponent', '0']) == 0 and seen['exponent'] == 0
+    assert sorted(path.name for path in (tmp_path / 'out').iterdir()) == [       # each exponent's files of their own
+        'lwcorr_lowest.dat', 'lwcorr_lowest.json', 'lwcorr_lowest_n0.dat', 'lwcorr_lowest_n0.json']
+    for bad in ('5', '-1', '0.5'):
+        with pytest.raises(SystemExit):
+            lf.main(common + ['--exponent', bad])
+        assert '--exponent' in capsys.readouterr().err
+
+
 @needs_table
 def test_the_reference_pass_gives_each_columns_fluxes_alone_and_on_several_processes():
     keep = np.isin(np.arange(COLUMNS), [0, 1, 60, 61, 120, 121, 180, 181])      # land and sea at each of four steps
@@ -259,3 +391,6 @@ def test_the_reference_pass_gives_each_columns_fluxes_alone_and_on_several_proce
     assert np.array_equal(one['net'][3], alone['net'])
     made = lf.product(s, HALF, SETTINGS, WORLD, one)
     assert np.abs(made['residual']['mean']['land']).max() < 1e-3 and made['reference'] == one['identity']
+    fixed = lf.product(s, HALF, SETTINGS, WORLD, one, exponent=0)
+    assert np.abs(fixed['residual']['mean']['land']).max() < 1e-3 and fixed['calibration']['exponent'] == 0
+    assert fixed['error_before'] == made['error_before'] and fixed['calibration']['land'] != made['calibration']['land']

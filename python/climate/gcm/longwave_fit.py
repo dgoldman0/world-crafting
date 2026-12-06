@@ -2,10 +2,11 @@
 
     python -m climate.gcm.longwave_fit RUN --snapshot plasim_snapshot --restart RUN/plasim_restart
         --dry-pressure 121590 --out OUT --processes 16               # OUT/lwcorr_own.json, .dat; lwcorr_lowest.*
+        [--exponent 0]                                               # the table's rows held fixed (patch 27)
 
     states = ls.snapshot_states(run, settings=settings, start_step=start)          # longwave_state.py
     passed = reference_pass(states, half, world, settings, processes=16)           # longwave_reference.py
-    made = product(states, half, settings, world, passed, ground='own', source={...})
+    made = product(states, half, settings, world, passed, ground='own', source={...}, exponent=4)
 
 What is fitted. For each column the off-line copy of lwr (plasim_longwave.py), without the curved air's escape and
 without any correction, gives PlaSim's net infrared at each layer's top and at the ground, and the correlated-k model
@@ -13,8 +14,19 @@ on the reference column gives the same under the power lay-out. A layer's error 
 layer less the reference's, W/m2, negative where PlaSim cools the layer more; the ground's error is the copy's net
 flux at the ground less the reference's. The errors of a column sum to the copy's net flux at the top less the
 reference's. Each term of the table is the weighted mean of its error over land or over sea divided by the weighted
-mean of (T / T_ref)^4, T_ref the sample's mean temperature of the layer or of the surface, so that the table as
+mean of (T / T_ref)^n, T_ref the sample's mean temperature of the layer or of the surface, so that the table as
 lw_correction applies it removes each mean error over land and over sea.
+
+The exponent. n is the exponent under which a run is to apply the table, patch 27's `NLWCEXP`, an integer from 0 to
+4: 4 where none is stated, patch 09's form, under which each row scales with its layer's temperature to the fourth
+power, and 0 for rows held fixed, whose terms are the mean errors themselves. `fit`, `applied`, `residual` and
+`product` take it, the command line as `--exponent`, and a product states it in its `calibration` and its `form`;
+`applied` and `residual` read it from a table that states its own, so a calibration is applied as it was fitted.
+At 4 the command line names its files as before, `lwcorr_own` and `lwcorr_lowest`, and under another exponent
+`lwcorr_own_n0` and the like.
+It is the table's own and independent of the exponent the fitted run ran under, which the reader of the run's state
+takes from the run's namelist (longwave_state.py, `surface_temperature`) and the product states among the switches
+of the state fitted on.
 
 The ground. With `ground='own'` the ground takes its own term. With `ground='lowest'` the ground's term is zero and
 its error joins the lowest layer's: the two sum to the copy's net flux at the lowest layer's top less the
@@ -44,7 +56,8 @@ and why:
 7. The residuals are stated on a held-out half and by band of latitude beside the sample's own.
 
 The product is a JSON file whose `calibration` holds what `worldlab.exoplasim.Longwave` takes (the two rows, the
-temperatures and the half levels they are laid on), with `lwcorr.dat` as the writer's `longwave_table` writes it,
+temperatures, the half levels they are laid on and the exponent), with `lwcorr.dat` as the writer's `longwave_table`
+writes it,
 the state the table was fitted on, the lay-out, the reference's identity, the residuals, the inputs' hashes and
 the hashes of the four modules that made it.
 
@@ -92,18 +105,28 @@ def errors(copy_net, reference_net) -> np.ndarray:
     return np.concatenate([diff[:, :-1] - diff[:, 1:], diff[:, -1:]], axis=1)
 
 
+def exponent_note(exponent: int) -> str:
+    """What a product states beside its exponent: how a run applies a table fitted under it."""
+    if exponent == 0:
+        return 'a run applies each row as it stands, at every temperature: NLWCEXP = 0 in radmod_namelist (patch 27)'
+    return (f"a run applies each row times (T / T_ref)^{exponent} with its layer's own temperature: NLWCEXP = "
+            f"{exponent} in radmod_namelist (patch 27), which a run at 4, patch 09's form, leaves unstated")
+
+
 def temperatures(states: dict) -> np.ndarray:
     """(columns, levels + 1): each layer's temperature, then the surface's."""
     return np.concatenate([states['t'], states['ts'][:, None]], axis=1)
 
 
-def fit(err, temps, land, weight, *, ground: str = 'own', places: int = 4) -> dict:
+def fit(err, temps, land, weight, *, ground: str = 'own', places: int = 4, exponent: int = pl.FOURTH_POWER) -> dict:
     """The table from the errors and temperatures of the columns (columns, levels + 1), their land share and their
     weights: the reference temperatures, the weighted mean of each layer's and the surface's, rounded to three
     places; then over land and over sea each term the weighted mean error over the weighted mean of
-    (T / T_ref)^4, rounded to `places`. `ground` is 'own' or 'lowest' (the module's text)."""
+    (T / T_ref)^n, rounded to `places`. `ground` is 'own' or 'lowest' and `exponent` the n a run is to apply the
+    table with, 4 where unstated (the module's text)."""
     if ground not in GROUND:
         raise ValueError(f"the ground's share is fitted as one of {GROUND}, where it is {ground!r}")
+    exponent = pl.exponent_of(exponent)
     err, temps = np.asarray(err, float), np.asarray(temps, float)
     land, weight = np.asarray(land, float), np.asarray(weight, float)
     if err.shape != temps.shape or land.shape != err.shape[:1] or weight.shape != land.shape:
@@ -116,7 +139,7 @@ def fit(err, temps, land, weight, *, ground: str = 'own', places: int = 4) -> di
         err[:, -2] += err[:, -1]
         err[:, -1] = 0.0
     tref = ((temps * weight[:, None]).sum(axis=0) / weight.sum()).round(3)
-    scale = (temps / tref) ** 4
+    scale = (temps / tref) ** exponent
     out = dict(temperature_k=tref.tolist())
     for name, sel in (('land', land > 0.5), ('sea', land <= 0.5)):
         if not sel.any():
@@ -126,22 +149,26 @@ def fit(err, temps, land, weight, *, ground: str = 'own', places: int = 4) -> di
     return out
 
 
-def applied(temps, land, table: dict) -> np.ndarray:
+def applied(temps, land, table: dict, exponent: int | None = None) -> np.ndarray:
     """What the table adds on each column, (columns, levels + 1): lw_correction's terms at the columns' own
-    temperatures, the row by the land share."""
+    temperatures, the row by the land share, under the exponent of T / T_ref the table is applied with: the one
+    stated, else the table's own where it states one, as a product's calibration does, else 4
+    (plasim_longwave.table_exponent)."""
     temps = np.asarray(temps, float)
-    return pl.escape(temps[:, :-1], temps[:, -1], pl.correction_rows(land, table), table['temperature_k'])
+    return pl.escape(temps[:, :-1], temps[:, -1], pl.correction_rows(land, table), table['temperature_k'],
+                     pl.table_exponent(table, exponent))
 
 
-def residual(err, temps, land, table: dict, *, ground: str = 'own') -> np.ndarray:
+def residual(err, temps, land, table: dict, *, ground: str = 'own', exponent: int | None = None) -> np.ndarray:
     """The errors the table leaves on the columns, in the form it was fitted in: with 'lowest' the ground's error
-    stands in the lowest layer's column and the ground's own column reads zero."""
+    stands in the lowest layer's column and the ground's own column reads zero; `exponent` is the one the table is
+    applied with, as `applied` takes it."""
     err = np.asarray(err, float)
     if ground == 'lowest':
         err = err.copy()
         err[:, -2] += err[:, -1]
         err[:, -1] = 0.0
-    return err - applied(temps, land, table)
+    return err - applied(temps, land, table, exponent)
 
 
 def with_top(field) -> np.ndarray:
@@ -272,7 +299,8 @@ def reference_pass(states: dict, half, world: lr.World, settings: pl.Settings, *
 def envelope(states: dict, half, settings: pl.Settings, world: lr.World) -> dict:
     """The state a table was fitted on, as ranges a calibration's envelope tests (lab/design/architecture.md,
     "Calibrations, envelopes and loops"): the level set, the surface temperature, each layer's temperature, the
-    vapour column, the surface pressure, the gravity, the air and the switches of the longwave in force."""
+    vapour column, the surface pressure, the gravity, the air and the switches of the longwave in force, with the
+    exponent under which the fitted run applied its own correction."""
     w = states['weight'] / states['weight'].sum()
     _, _, depth = pl.layers(half)
     vapour = (states['q'] * depth[None, :]).sum(axis=1) * states['ps'] / settings.gravity
@@ -290,27 +318,32 @@ def envelope(states: dict, half, settings: pl.Settings, world: lr.World) -> dict
                 co2_ppmv=settings.co2_ppmv, dry_air=dict(surface_pressure_pa=world.air.surface_pressure_pa,
                                                          mole_fractions=dict(world.air.fractions)),
                 switches=dict(settings.switches, TH2OC=settings.th2oc, TPOFMT=settings.tpofmt,
-                              IRTOPDAY=settings.top_day, IRTOPNIGHT=settings.top_night))
+                              IRTOPDAY=settings.top_day, IRTOPNIGHT=settings.top_night,
+                              NLWCEXP=settings.correction_exponent))
 
 
 def product(states: dict, half, settings: pl.Settings, world: lr.World, passed: dict, *, ground: str = 'own',
-            source: dict | None = None) -> dict:
+            source: dict | None = None, exponent: int = pl.FOURTH_POWER) -> dict:
     """The fit on a sample and its record: the calibration, `lwcorr.dat`, the errors before and the residuals after
     on the sample, on each held-out half and by band of latitude, the table's effect at the top, the state fitted
     on, the lay-out and the reference's identity. `passed` is `reference_pass`'s result on the same states;
-    `source` names the run, its files' hashes and how the columns were chosen."""
+    `source` names the run, its files' hashes and how the columns were chosen; `exponent` is the one a run is to
+    apply the table with, under which every table here is fitted and every residual formed, and which the
+    calibration states."""
     half = np.asarray(half, float)
+    exponent = pl.exponent_of(exponent)
     if np.unique(states['step']).size < 2:
         raise ValueError('a held-out half takes a sample of two records or snapshots or more, where this one holds '
                          f"{np.unique(states['step']).size}")
     plain = pl.clear_sky(states, half, settings, curved_air=False, correction=None)['plain']
     err, temps = errors(plain, passed['net']), temperatures(states)
     land, weight, lat = states['land'], states['weight'], states['latitude']
-    table = fit(err, temps, land, weight, ground=ground)
+    table = fit(err, temps, land, weight, ground=ground, exponent=exponent)
     a = halves(states)
-    table_a, table_b = (fit(err[sel], temps[sel], land[sel], weight[sel], ground=ground) for sel in (a, ~a))
-    left = residual(err, temps, land, table, ground=ground)
-    added = applied(temps, land, table)
+    table_a, table_b = (fit(err[sel], temps[sel], land[sel], weight[sel], ground=ground, exponent=exponent)
+                        for sel in (a, ~a))
+    left = residual(err, temps, land, table, ground=ground, exponent=exponent)
+    added = applied(temps, land, table, exponent)
     text = table_text(table)
     w = weight / weight.sum()
     mean = lambda v, sel: round(float((v[sel] * w[sel]).sum() / w[sel].sum()), 3)            # noqa: E731
@@ -321,11 +354,13 @@ def product(states: dict, half, settings: pl.Settings, world: lr.World, passed: 
         what="the longwave correction by height for patch 09 of the lab's ExoPlaSim series (NLWCORR, lwcorr.dat), "
              'fitted on the columns of one run against the correlated-k model; W/m2 and K',
         calibration=dict(land=table['land'], sea=table['sea'], temperature_k=table['temperature_k'],
-                         half_levels=[float(x) for x in half]),
+                         half_levels=[float(x) for x in half], exponent=exponent),
         lwcorr_dat=dict(text=text, sha256=hashlib.sha256(text.encode()).hexdigest()),
         order=[f'sigma {s:.3f}' for s in sigma] + ['ground', 'top (sum)'],
         form=dict(term='the weighted mean of the error over land or over sea divided by the weighted mean of '
-                       '(T / T_ref)^4; T_ref the weighted mean temperature of the layer or the surface',
+                       f'(T / T_ref)^{exponent}; T_ref the weighted mean temperature of the layer or the surface',
+                  exponent=exponent,
+                  exponent_note=exponent_note(exponent),
                   error="the copy's flux converging in the layer less the reference's; at the ground the copy's net "
                         "flux less the reference's; the copy without the curved air's escape and without a correction",
                   ground=ground,
@@ -348,9 +383,11 @@ def product(states: dict, half, settings: pl.Settings, world: lr.World, passed: 
                            'half B; a table fitted on one half, its residual on the other',
                       records=dict(a=int(np.unique(states['step'][a]).size), b=int(np.unique(states['step'][~a]).size)),
                       table_from_half_a=table_a, table_from_half_b=table_b,
-                      on_half_b_of_half_a_table=means(with_top(residual(err[~a], temps[~a], land[~a], table_a, ground=ground)),
+                      on_half_b_of_half_a_table=means(with_top(residual(err[~a], temps[~a], land[~a], table_a,
+                                                                        ground=ground, exponent=exponent)),
                                                       land[~a], weight[~a], lat[~a]),
-                      on_half_a_of_half_b_table=means(with_top(residual(err[a], temps[a], land[a], table_b, ground=ground)),
+                      on_half_a_of_half_b_table=means(with_top(residual(err[a], temps[a], land[a], table_b,
+                                                                        ground=ground, exponent=exponent)),
                                                       land[a], weight[a], lat[a])),
         at_the_top={name: dict(outgoing_copy=mean(-plain[:, 0], sel), outgoing_reference=mean(-passed['net'][:, 0], sel),
                                the_table_adds=mean(added.sum(axis=1), sel),
@@ -412,6 +449,9 @@ def main(argv=None) -> int:
     parser.add_argument('--oxygen', type=float, default=21227.0, help="oxygen's partial pressure, Pa")
     parser.add_argument('--out', required=True)
     parser.add_argument('--ground', choices=(*GROUND, 'both'), default='both')
+    parser.add_argument('--exponent', type=int, choices=pl.EXPONENTS, default=pl.FOURTH_POWER,
+                        help="the exponent of T / T_ref a run applies the table with (NLWCEXP, patch 27): 4, patch "
+                             "09's form, where unstated; 0 holds the rows fixed")
     parser.add_argument('--columns', choices=('all', 'cloud_free'), default='all')
     parser.add_argument('--every', type=int, default=1)
     parser.add_argument('--within', type=int, default=None, help='steps a humidity may lie from its step')
@@ -436,8 +476,9 @@ def main(argv=None) -> int:
     passed = reference_pass(states, half, world, settings, processes=args.processes)
     source = source_record(run, files, args.restart, starts, args.columns, args.every)
     for ground in (GROUND if args.ground == 'both' else (args.ground,)):
-        made = product(states, half, settings, world, passed, ground=ground, source=source)
-        print(ground, write(made, args.out, f'lwcorr_{ground}'))
+        made = product(states, half, settings, world, passed, ground=ground, source=source, exponent=args.exponent)
+        name = f'lwcorr_{ground}' if args.exponent == pl.FOURTH_POWER else f'lwcorr_{ground}_n{args.exponent}'
+        print(ground, write(made, args.out, name))
         print(' land', made['calibration']['land'])
         print(' sea ', made['calibration']['sea'])
     return 0

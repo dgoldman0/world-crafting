@@ -452,7 +452,8 @@ holds 301 K at a sunlight scale of 0.897, where the design case here took 0.970 
 copy of `lwr`, the reader of a run's state and the reference column beside it (`plasim_longwave.py`,
 `longwave_state.py`, `longwave_reference.py`). A layer's error is the copy's flux converging in the layer less the
 correlated-k model's on the reference column, and each term is the area-weighted mean error over land or over sea
-divided by the mean of (T/T_ref)⁴, which removes each mean error as `lw_correction` applies the table. The ground
+divided by the mean of (T/T_ref)ⁿ, which removes each mean error as `lw_correction` applies the table under the
+exponent n, 4 where none is stated and from 0 to 4 with patch 27 of the series (`--exponent`). The ground
 takes its own term, or its error joins the lowest layer's: the two sum to the net flux at the lowest layer's top,
 which the reference's flux at the ground leaves untouched, so that second table takes nothing from the reference
 at the ground and still brings the outgoing infrared to the reference's. On six lunar columns the scheme stands
@@ -469,6 +470,27 @@ what the lab's writer takes. Reproduction (`lab/validation/longwave_fit_tool.jso
 lab's Earth fit the tool returns each of that table's 22 terms within 0.0004 W/m², and on the 2,083 lunar
 columns of the lab's lay-out reading its errors by layer under the power lay-out within 0.005 W/m². A table of
 either kind is a calculation until a run reads it.
+
+**The exponent of the rows (patch 27, `NLWCEXP`, December 2026).** Patch 09 scales each row with its layer's
+temperature to the fourth power. Read on three lunar states of one configuration, a table of that form fitted on one
+state leaves 5.7 to 15.4 W/m² in the mean at the top of the other two, where rows fitted on that state and held fixed
+leave 0.02 to 1.91 W/m² (`lab/design/gap_series.md`, section 25; a calculation on stored columns, with no run under
+fixed rows). Patch 27 reads the power from the namelist, an integer from 0 to 4 and 4 by default, so that one build
+runs either form: at 0 each layer and the ground send the row `lwcorr.dat` states at every temperature. `twilight_lw`
+keeps its fourth power. In the lab the exponent is a field of the longwave calibration, which the fit tool's product
+states and the writer turns into `NLWCEXP` where it differs from 4; at 4 the writer adds no entry, so the files of
+every earlier run stay as they were. Correctness: compiled alone under ExoPlaSim's flags, the patched routine at the
+default returns the routine before it digit for digit in double and in single precision, and at each exponent what the
+off-line copy forms (`python/climate/tests/test_longwave_exponent.py`); in the model, Earth's control with the
+correction on runs byte for byte under the builds of 26 and 27 patches, unstated and at a stated 4, and under rows
+held fixed a step's net infrared at the top stands below the uncorrected step's by each column's rows' sum within
+0.001 W/m² (`lab/tests/test_longwave_exponent.py`). On the compute machine the build of 27 patches returns the first
+year of the refit run and of Earth's control under its table byte for byte, each stored from a build of 23 patches,
+and a lunar year at `NLWCEXP = 0` stands within 0.004 W/m² of the off-line copy in the mean on its 60 own-step
+snapshots, where the copy under the fourth power stands 4.6 W/m² away (`lab/validation/longwave_exponent_patch.json`).
+Limits: one exponent for every layer and the ground; by layer neither form held within 2.5 W/m² across those three
+states; and what rows held fixed do to the upper air and the cloud in a run is unread (`models/exoplasim/README.md`,
+"The longwave correction's exponent (patch 27)").
 
 **Improvement, in order.** (1) Refit for each state, level set and convection scheme, as Terluna now does;
 (2) carry humidity in the correction; (3) replace Sasamori's scheme with a reduced correlated-k scheme
@@ -851,7 +873,8 @@ choices, while its column arithmetic runs alone.
 The longwave copy is the lab's since 2026-12-05 (`python/README.md`, "Changed from Terluna"): `lwr` for many columns
 at once, with mko3's ozone, `TH2OC`, `NPBROADEN`, the flux at the top of patch 06, `TPOFMT`, and the curved air's
 escape and the correction by height as `twilight_lw` and `lw_correction` add them, each layer's term joining the sum
-from the ground upward. The gas bands of patch 08 enter the shortwave routine alone, and under a clear sky the
+from the ground upward, the correction's under the exponent the run states in `NLWCEXP` (patch 27), 4 where it
+states none. The gas bands of patch 08 enter the shortwave routine alone, and under a clear sky the
 clear share of patch 15 is 1, so the copy takes nothing from either. The land share `dls` sets the emissivity and
 the correction's row, so sea ice takes the sea's. Terluna measured its copy against PlaSim's own heating, within
 0.01 K a day on cloud-free 3-day means.
@@ -862,7 +885,10 @@ A10), so the reader works out its age at each record from the model's own step c
 header's. From a snapshot file it takes the snapshots whose humidity was renewed at their own step, whose
 temperature, pressure and fluxes are that step's too; from the mean output it estimates the state at a record's
 last step, with the temperature of the two intervals about it and the humidity renewed nearest it, within one
-step by default. Reproduction on the compute machine, 2026-12-05 (`lab/validation/longwave_fit_tool.json`): on the
+step by default. The surface temperature follows from code 107, which holds the ground's terms of the two escapes
+as the run applied them: in closed form where the correction's term scales with the fourth power, and by
+iteration under another exponent of the run's, exact in one step at 0.
+Reproduction on the compute machine, 2026-12-05 (`lab/validation/longwave_fit_tool.json`): on the
 60 qualifying snapshots of the Open Moon's hourly rerun the copy stands 0.0024 W/m² from code 104 and 0.0003 W/m²
 from code 102 in the mean, 0.098 and 0.006 W/m² root mean square by column; on every record but each year's last
 of years 6 to 15 of the fixed-sea Earth run it stands 0.007 W/m² from code 104 in the global mean and 1.26 W/m²

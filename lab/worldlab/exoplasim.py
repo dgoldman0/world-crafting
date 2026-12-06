@@ -157,6 +157,15 @@ PATCH_26 = '26-cold-cloud-factors.patch'
 COLD_CLOUD_WATER_BELOW, COLD_CLOUD_RADIUS_BELOW = 1e3, 1e2      # the bounds Terluna's runner holds the factors to
 COLD_CLOUD_SAME_LEVEL = 1e-5         # and the distance within which it counts a layer's bound as the run's: its
                                      # products state their bounds as a run's output holds them, in single precision
+# The exponent of the longwave correction's rows (patch 27, NLWCEXP; defect log B18): patch 09 gives each layer and
+# the ground its row times (T/T_ref)^4, and patch 27 reads the power from the namelist, an integer from 0 to 4, 4 by
+# default; at 0 the rows are held fixed. The exponent belongs to the calibration (`Longwave.exponent`), since a
+# table removes its state's mean errors under the exponent it was fitted with. The writer states NLWCEXP where the
+# calibration's exponent is another than 4 and leaves it out at 4, so that a run at patch 09's form keeps the namelist
+# every earlier build reads.
+PATCH_27 = '27-longwave-exponent.patch'
+LONGWAVE_EXPONENTS = (0, 1, 2, 3, 4)
+LONGWAVE_FOURTH_POWER = 4            # patch 09's own, and patch 27's default
 # PlaSim presets parts of rainmod for pairs of truncation and level count (rainmod.f90, rainini): at T42 its ten levels
 # evaporate falling rain with a gamma of 0.007, where every other count keeps 0.01, and at T21 five levels switch its
 # shallow convection off. A generated set that would run on another such preset than the released ten at its
@@ -210,7 +219,7 @@ ADDITIONS = {
     'radmod_namelist': ('TH2OC', 'RAYSCALE', 'NSUNCLOCK', 'SWH2OSCALE', 'IRTOPDAY', 'IRTOPNIGHT', 'NTWILIGHT',
                         'NTWILW', 'ZMLUNAR', 'NGASBANDS', 'ZGASQ', 'ZGASW', 'ZMAIRLUNAR', 'NLWCORR', 'NICEOPT',
                         'TICEOPT', 'ZICEW', 'NTWLCLEAR', 'NTWLZERO', 'PRECYEARS', 'PRECSTEP0', 'ZICEWF',
-                        'ZICERF'),
+                        'ZICERF', 'NLWCEXP'),
     'rainmod_namelist': ('CWGREF', 'CWSCALE', 'CONVDAY', 'RCRIT', 'NEVAPPREC', 'NRDROP_JOIN', 'RDROP_WARM',
                          'RDROP_MELT', 'RDROP_KSC', 'RDROP_RHOEXP', 'RDROP_STEP', 'NPRC', 'TAU_BM', 'RH_BM', 'EPS_BM',
                          'CIN_BM', 'DSIGDEEP_BM', 'NSUB_BM', 'NSHCAP_BM'),
@@ -242,11 +251,20 @@ class Ledger:
 class Longwave:
     """The longwave correction by height (patch 09): the extra escape to space over land and over sea, W/m², for
     each layer, top first, and the ground, and the temperatures it is given at. `half_levels` states the level set
-    its layers are, as the ledger's does."""
+    its layers are, as the ledger's does. `exponent` is the power of T/T_ref under which a run applies each row, the
+    one the table was fitted with (python/climate/gcm/longwave_fit.py): 4 where a calibration states none, patch
+    09's form, and from 0, the rows held fixed, to 4 on a series with patch 27."""
     land: tuple
     sea: tuple
     temperature_k: tuple
     half_levels: tuple | None = None
+    exponent: int = LONGWAVE_FOURTH_POWER
+
+    def __post_init__(self):
+        if isinstance(self.exponent, bool) or not isinstance(self.exponent, int) \
+                or self.exponent not in LONGWAVE_EXPONENTS:
+            raise SpecError(f"the longwave correction's exponent is an integer from {LONGWAVE_EXPONENTS[0]} to "
+                            f'{LONGWAVE_EXPONENTS[-1]}, as patch 27 reads NLWCEXP, where it is {self.exponent!r}')
 
 
 @dataclass(frozen=True)
@@ -691,6 +709,20 @@ def cold_cloud_entries(cold: ColdCloud, level_set: dict) -> dict:
     return out
 
 
+def longwave_exponent_entries(longwave: Longwave, patches: tuple) -> dict:
+    """radmod_namelist's entry for the exponent of the longwave correction's rows (patch 27, NLWCEXP) on a run that
+    reads the correction. A calibration at 4, patch 09's fourth power, takes none: every build of the series applies
+    that form, and the run's namelist stays as the writer gave it before the patch. Another exponent is stated, and
+    refused on a series before patch 27, whose build would scale the rows with the fourth power whatever the
+    calibration states."""
+    if longwave.exponent == LONGWAVE_FOURTH_POWER:
+        return {}
+    if PATCH_27 not in patches:
+        raise SpecError(f"the longwave correction's exponent {longwave.exponent} takes {PATCH_27}, which the run's "
+                        'series lacks')
+    return {'NLWCEXP': int(longwave.exponent)}
+
+
 def nonlocal_layer(run: dict) -> dict:
     """The nonlocal boundary layer's settings as the run states them in [nonlocal_boundary_layer], checked: whether
     its countergradient transport and its entrainment flux act (NONLOCAL_LAYER)."""
@@ -834,6 +866,9 @@ def namelists(world: dict, scenario: dict, run: dict, *, top: TopOfAir,
     patches = series(run)
     radmod.update({entry: int(switches[name]) for name, (patch, entry) in TWILIGHT_QUALIFIERS.items()
                    if patch in patches})
+    # The longwave correction's exponent, where the run reads a correction fitted with another than patch 09's 4.
+    if radmod['NLWCORR']:
+        radmod.update(longwave_exponent_entries(calibrations.longwave, patches))
     # The equinox, where the run's series holds patch 25: its regression's period in the orbit's years, 0 for the
     # held equinox, and the step it is counted from where the run states one.
     if PATCH_25 in patches:
@@ -1278,8 +1313,8 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
     and basis, the Rayleigh scale with its basis (`rayleigh_scale`), the level set with its half levels
     (`derive.levels`), the surface's kind and land shares, and with the simplified Betts-Miller scheme its settings
     (`betts_miller`), with the nonlocal boundary layer its two parts (`nonlocal_layer`), with a regressing equinox
-    its period and count (`equinox_regression`), and with the cold cloud's factors the factors and the layers they
-    are laid on."""
+    its period and count (`equinox_regression`), with the cold cloud's factors the factors and the layers they
+    are laid on, and with a longwave correction of another exponent than 4 that exponent."""
     folder = Path(folder)
     if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
         raise SpecError(f'{folder}: a run is written into a new or empty folder')
@@ -1329,6 +1364,8 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
         cold = calibrations.cold_cloud
         record['cold_cloud'] = dict(water=list(cold.water), radius=list(cold.radius),
                                     half_levels=list(cold.half_levels), source=cold.source)
+    if 'NLWCEXP' in radmod:
+        record['longwave_correction'] = dict(exponent=radmod['NLWCEXP'])
     data = {}
     if geometry == 'model-default':
         data = model_surfaces(run['resolution'], albedo_map=scenario['land']['albedo'] == 'model-default',

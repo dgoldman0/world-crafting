@@ -6,15 +6,16 @@
 schema = "worldlab.defaults.exoplasim/0"
 id = "exoplasim/defaults"
 upstream = "exoplasim-3.4.2"                   # models/pins.sha256
-patches = "models/exoplasim/patches/series"    # all twenty-six applied: Terluna's ten, the lab's patch 11,
+patches = "models/exoplasim/patches/series"    # all twenty-seven applied: Terluna's ten, the lab's patch 11,
                                                # patches 12 to 20, written here from Terluna's gust, similarity, rain
                                                # from its drops, two corrections of the twilight, its wind at 10 m and
                                                # its simplified Betts-Miller convection, the lab's forcing of a
                                                # column, patch 21, dynamics on the physics' step, patch 22, damping
                                                # times at their stated lengths, patch 23, Terluna's nonlocal boundary
-                                               # layer, patch 24, its regressing equinox, patch 25, and its cold
-                                               # cloud's factors, patch 26; each switch below, at its default when
-                                               # omitted
+                                               # layer, patch 24, its regressing equinox, patch 25, its cold
+                                               # cloud's factors, patch 26, and the lab's exponent for the longwave
+                                               # correction's rows, patch 27; each switch below, at its default
+                                               # when omitted
 
 resolution = "T21"
 levels = 10                                    # the released model's own ten sigma levels, which PlaSim computes from
@@ -255,6 +256,9 @@ ledger = "ledger:curved-air"                   # Open Moon: climate/results/gcm/
 gas_bands = "calibration:plasim-gas-bands"     # Open Moon: climate/results/gcm/shortwave_gases.json
 longwave = "calibration:plasim-longwave"       # read with longwave_correction on. Open Moon:
                                                # climate/results/gcm/longwave_A28_corrected_970_heating.json
+                                               # The calibration states the exponent of T/T_ref its rows were fitted
+                                               # with, 4 where it states none (patch 09's fourth power); another, 0
+                                               # for rows held fixed, is written as NLWCEXP on a series with patch 27
 cold_cloud = "calibration:plasim-cold-cloud"   # read with cold_cloud on: for each of the model's top layers a factor
                                                # on the cold cloud's water path and one on its crystals' radius, with
                                                # the half levels that bound those layers. Open Moon, Terluna's for the

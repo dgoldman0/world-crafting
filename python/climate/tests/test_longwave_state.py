@@ -175,6 +175,43 @@ def test_the_surface_temperature_comes_back_from_code_107_with_the_grounds_terms
     assert np.allclose(ls.surface_temperature(np.array([5.0]), np.array([1.0]), SETTINGS), 0.0)
 
 
+@pytest.mark.parametrize('exponent', pl.EXPONENTS)
+def test_the_surface_temperature_comes_back_under_each_exponent_of_the_correction(exponent):
+    """Code 107 holds the correction's ground term as the run applied it, the coefficient times (T / T_ref)^n, so
+    the reader returns the surface temperature under the run's exponent: at 0 the term is the coefficient itself."""
+    land, ts = np.array([1.0, 0.0, 0.0]), np.array([290.0, 300.0, 271.0])
+    eps = land + pl.EPS_SEA * (1.0 - land)
+    curved = dict(w_m2=np.r_[np.zeros(3), 0.03], temperature_k=np.full(4, 301.0))
+    table = dict(land=np.r_[np.zeros(3), -3.0], sea=np.r_[np.zeros(3), 7.0], temperature_k=np.full(4, 288.0))
+    run = pl.Settings(gravity=1.62, gas_constant=288.0, co2_ppmv=400.0, th2oc=0.004, curved_air=curved, correction=table,
+                      correction_exponent=exponent)
+    up = -(eps * pl.SBK * ts ** 4 + 0.03 * (ts / 301.0) ** 4 + np.array([-3.0, 7.0, 7.0]) * (ts / 288.0) ** exponent)
+    assert np.allclose(ls.surface_temperature(up, land, run), ts, rtol=0.0, atol=1e-9)
+    if exponent != 4:                                         # read as a fourth power, the term misplaces the surface
+        as_fourth = pl.Settings(gravity=1.62, gas_constant=288.0, co2_ppmv=400.0, th2oc=0.004, curved_air=curved,
+                                correction=table)
+        assert np.abs(ls.surface_temperature(up, land, as_fourth) - ts).max() > 1e-3
+
+
+def test_a_grounds_term_too_large_for_the_iteration_and_an_exponent_outside_the_patchs_are_refused():
+    table = dict(land=np.r_[np.zeros(3), -5000.0], sea=np.zeros(4), temperature_k=np.full(4, 100.0))
+    run = lambda n: pl.Settings(gravity=1.62, gas_constant=288.0, co2_ppmv=400.0, th2oc=0.004, correction=table,   # noqa: E731
+                                correction_exponent=n)
+    with pytest.raises(ValueError, match='fails to settle'):
+        ls.surface_temperature(np.array([-400.0]), np.array([1.0]), run(3))
+    for bad in (5, -1, 2.5, True):
+        with pytest.raises(ValueError, match='an integer from 0 to 4'):
+            ls.surface_temperature(np.array([-400.0]), np.array([1.0]), run(bad))
+    # a column whose code 107 holds no number comes back without one, under 0 as under 4, beside the others
+    mild = dict(land=np.r_[np.zeros(3), 2.0], sea=np.zeros(4), temperature_k=np.full(4, 290.0))
+    for n in (0, 2, 4):
+        s = pl.Settings(gravity=1.62, gas_constant=288.0, co2_ppmv=400.0, th2oc=0.004, correction=mild,
+                        correction_exponent=n)
+        up = -(pl.SBK * 290.0 ** 4 + 2.0)
+        found = ls.surface_temperature(np.array([up, np.nan]), np.array([1.0, 1.0]), s)
+        assert np.isclose(found[0], 290.0) and np.isnan(found[1])
+
+
 def test_the_half_levels_come_from_the_namelist_or_the_released_set_and_match_the_outputs_table(tmp_path):
     folder = run_folder(tmp_path, 6)
     output(folder / 'plasim_output', [5, 11], start=0, nstpw=6, fluxes=False)

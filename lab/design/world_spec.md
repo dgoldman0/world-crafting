@@ -381,7 +381,10 @@ on them (`notes/geography.md`):
   generated set (`exoplasim.top_friction`); the Open Moon's `design_corrected` states 546.4 and 2,732 days with
   patch 23's conversion, the lengths over which the preset acted on the Moon under PlaSim's (`PLAN.md`,
   30 November 2026). The ledger and the longwave correction state the half levels their rows are laid on,
-  which the writer takes on those half levels alone, and a run on a generated set refuses one that states none. A
+  which the writer takes on those half levels alone, and a run on a generated set refuses one that states none. The
+  longwave correction also states the exponent of T/T_ref its rows were fitted with, 4 where it states none: the
+  writer adds `NLWCEXP` to `radmod_namelist` for an exponent from 0 to 3, on a series with patch 27 alone, and
+  writes no entry at 4, patch 09's form, so that a run at 4 holds the files it held before the patch. A
   generated set is refused where rainmod's presets by truncation and count would differ from the released ten's:
   at T42 with another count than ten, and at T21 with five levels. The run's record holds the set.
 - **A first run.** A first run
@@ -430,7 +433,8 @@ on them (`notes/geography.md`):
   removes it; on Earth's control they are configure's files by sha256.
 - **The tables.** Where the switches read them, `twilight.dat` holds the ledger's terms and `lwcorr.dat` the longwave
   correction, in patches 07 and 09's layout, the ledger at 2 to 400 elevations as patch 07 reads them; from Terluna's
-  products they are the design runs' files byte for byte.
+  products they are the design runs' files byte for byte. `lwcorr.dat` holds the same three rows under every
+  exponent of the correction.
 - **The folder.** `write_run` makes every file before it writes any, into a new or empty folder, and moves them there
   together, so that a refused run leaves no files and an earlier run's files never mix with a later run's.
 - **The record.** `write_run` returns each file's sha256, the switches as resolved, the sunlight at the top with its
