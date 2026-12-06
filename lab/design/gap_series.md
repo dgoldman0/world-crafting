@@ -2234,12 +2234,13 @@ layer's T⁴, and the upper levels cooled nearly twice as much as the lower, so 
 1.7 to 3.4 W/m². That scaling supplied 0.56 W/m² per kelvin of the run's clear-sky 1.76, beside 0.45 from the
 curved air's escape, which scales likewise, and 0.75 from `lwr` itself, whereas the reference's outgoing infrared
 changes by 0.64 W/m² per kelvin between the two states. Over the two states the run's 0.80 W/m² per kelvin is the
-clear sky's 1.76 less 0.51 from the cloud's longwave effect and 0.46 from the absorbed sunlight; with the
-reference's 0.64 in place of `lwr`'s 0.75 and the table's 0.56, and with the cloud and the sunlight answering as
-they did here, the sum is about 0.1 W/m² per kelvin, so the table's scaling supplies most of the lunar GCM's
-restoring response between 289 and 305 K [int]. A table fitted on the new state (ffd1eb06…5b40, with +11.4 and
-+11.5 W/m² at σ 0.21 and 0.32 over land) would send 10.4 W/m² more to space there, so at one sunlight each round
-of fit and run would settle colder than the last.
+clear sky's 1.76 less 0.51 from the cloud's longwave effect and 0.46 from the absorbed sunlight, or 1.18 W/m² per
+kelvin where the 5.9 W/m² that the cloud's longwave effect lost within the first year count with the table's 12.5
+W/m². With the reference's 0.64 in place of `lwr`'s 0.75 and the table's 0.56, and with the cloud and the sunlight
+answering as they did here, 0.1 or 0.5 W/m² per kelvin stays, so the table's scaling supplies about half to seven
+tenths of the lunar GCM's restoring response between 289 and 305 K [int]. A table fitted on the new state
+(ffd1eb06…5b40, with +11.4 and +11.5 W/m² at σ 0.21 and 0.32 over land) would send 10.4 W/m² more to space there,
+so at one sunlight each round of fit and run would settle colder than the last.
 
 **Limits.** One realization at T21 on fifteen levels in the twin runs' baseline configuration, with PlaSim's own
 conversion of the damping and without the cold cloud's factors and the nonlocal boundary layer. The account of the

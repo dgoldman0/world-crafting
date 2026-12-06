@@ -1100,11 +1100,12 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   to 3.4 W/m². The table's form thus supplied 0.56 W/m² per kelvin of the run's clear-sky response of 1.76, where
   the reference's outgoing infrared changes by 0.64 W/m² per kelvin between the two states, and a table of this
   form holds within the bound over about 4 K. The run's 0.80 W/m² per kelvin is that 1.76 less 0.51 from the
-  cloud's longwave effect and 0.46 from the absorbed sunlight; with the reference's 0.64 in place of `lwr`'s 0.75
-  and the table's 0.56, at the same answers of cloud and sunlight, the sum is about 0.1 W/m² per kelvin, so the
-  table's scaling supplies most of the lunar GCM's restoring response between the two states [int]. A table fitted
-  on the new state (sha256 ffd1eb06…5b40) would send 10.4 W/m² more to space there, so at the sunlight scale of
-  0.938 the loop of fit and run moves toward colder states; the scale that holds 301 K under the table in force is
+  cloud's longwave effect and 0.46 from the absorbed sunlight, or 1.18 W/m² per kelvin where the first year's 5.9
+  W/m² count with the table's 12.5 W/m²; with the reference's 0.64 in place of `lwr`'s 0.75 and the table's 0.56,
+  at the same answers of cloud and sunlight, 0.1 or 0.5 W/m² per kelvin stays, so the table's scaling supplies
+  about half to seven tenths of the lunar GCM's restoring response between the two states [int]. A table fitted on
+  the new state (sha256 ffd1eb06…5b40) would send 10.4 W/m² more to space there, so at the sunlight scale of 0.938
+  the loop of fit and run moves toward colder states; the scale that holds 301 K under the table in force is
   estimated between 0.98 and 1.03. One realization at T21 on fifteen levels in the twin runs' baseline
   configuration, against a reference calculation; the sunlight search and the correction's form stay open with the
   author.
