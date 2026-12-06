@@ -942,6 +942,27 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     note for Terluna on what the corrected reference does to its dimming was written for the author to send (on
     the lab's research drive, `agents/terluna_note/`). Open with the author: which quantity of the design moves if
     the design configuration also falls short at the shield's full light.
+- The gas tables entered the lab as a product on 6 December 2026 (`lab` ddf84c6; `notes/reference_radiation.md`;
+  `lab/validation/gas_tables.json`), with the registry's rule on the class of air.
+  - **The product.** `python -m worldlab tables build` computes a declared set of nodes from the pinned
+    spectroscopic inputs and files them in the store under a key, with a record of the gases, the nodes and their
+    range, the sources and a digest. The reference pass and the longwave fit can read a named product, and a fit's
+    product then states the tables it rests on. The kernel's files are unchanged byte for byte.
+  - **The range.** The pass scans every column before any flux and reports each layer beyond 0.1 Pa to 3.2×10⁵ Pa,
+    100 to 375 K or a water fraction of 0.5. A column beyond the range is refused by default and passes under a
+    stated override whose justification the fit's product keeps. The two worlds' samples lie wholly inside the
+    range.
+  - **The registry.** Two entries, placed first, refuse for both three-dimensional models an air whose largest dry
+    gas is other than nitrogen or oxygen and an air whose condensable is other than water; the condensable is a
+    new optional field of a scenario. ExoPlaSim's run writer now evaluates these two entries before it makes a
+    file. The change to the derived quantities gives every CM1 case a new key.
+  - **Cost of the tables, measured.** A build of every one of the 2,268 nodes takes about 19 minutes on 16
+    processes and 4.9 MB; with this week's 1,683 nodes adopted, under 5 minutes; the part the two worlds use is
+    514 nodes. This week's table can be registered as the first instance by one command of about 15 seconds.
+  - **Open with the author:** the registration of this week's table and the build of the remaining nodes; whether
+    the rule on the air's majority gas also bounds a minor gas's share, since an air of 40% nitrogen and 39% CO₂
+    passes today; and, noted for later, that a surface pressure of several bar has no entry and that a dry run of
+    a methane world, Titan's check, would take an override.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
