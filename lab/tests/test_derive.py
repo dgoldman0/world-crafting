@@ -254,6 +254,24 @@ def test_the_air_takes_each_gas_in_either_form():
     assert pressures['pAr'] == pytest.approx(0.00975 * 1.2159) and sum(pressures.values()) == pytest.approx(1.2159)
 
 
+def test_the_airs_majority_gas_and_condensable_enter_the_planet_record():
+    """The majority gas is the dry gas of the largest mole fraction, and the condensable the scenario's own or
+    water where it states none: the Open Moon's air is nitrogen's with water, an air of 60% oxygen is oxygen's,
+    one of 95% CO2 is CO2's, and a scenario that states methane keeps it."""
+    record = derive.planet(MOON, OPEN_MOON)
+    assert (record['air_majority_gas'], record['air_condensable']) == ('N2', 'H2O') == \
+        (derive.majority_gas(OPEN_MOON), derive.condensable(OPEN_MOON))
+    forms = {k: v for k, v in OPEN_MOON['air'].items() if k not in ('o2_partial_pressure_pa', 'ar_per_n2')}
+    air = lambda **stated: {**OPEN_MOON, 'air': {**forms, 'o2_mole_fraction': 0.2, 'ar_mole_fraction': 0.01, **stated}}   # noqa: E731
+    assert derive.majority_gas(air(o2_mole_fraction=0.6)) == 'O2'
+    assert derive.majority_gas(air(co2_ppm=950000.0, o2_mole_fraction=0.001)) == 'CO2'
+    assert derive.majority_gas(air(ar_mole_fraction=0.7)) == 'Ar'
+    assert derive.condensable(air(condensable='CH4')) == 'CH4'
+    for stated in ('unchosen', '', 2):
+        with pytest.raises(SpecError, match='a substance by name'):
+            derive.condensable(air(condensable=stated))
+
+
 def test_the_advective_limit_of_exoplasims_step():
     assert derive.advective_limit_wind_m_s(1737400.0, 21, 1800.0) == pytest.approx(45.96, abs=5e-3)
 

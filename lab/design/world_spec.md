@@ -127,6 +127,7 @@ scenario, and the waterworlds' anchors are illustrative worlds under illustrativ
 | `air.reference_temperature_k` | K | The surface temperature the scenario is stated at, observed for a found scenario and designed or supposed otherwise, with its basis, or `settled`, the GCM's settled global mean, which the fixpoint finds: the design column, the ledger and the gas fits are computed at it, and the scale height and horizon factor take it as their reference |
 | `air.cloud_droplets_per_cm3` | cm⁻³ | The cloud droplets the air's aerosol supports, which CM1's two-moment schemes take |
 | `air.ozone`, `air.water_vapour` | – | `none`, `model-default` or a pinned profile; `prognostic` |
+| `air.condensable` | – | The air's principal condensable by name, `H2O` where a scenario leaves the field out, as every seed scenario does; for another, such as `CH4`, registry entry `air-condensable` refuses ExoPlaSim and CM1 |
 | `water.seas_share`, `water.seas`, `water.lakes` | –, pinned names | The standing water: the seas `from-heights`, the world's heights flooded to the share, and the lakes `from-runoff`, a GCM run's runoff routed over the heights; either may be pinned instead. `water.lakes_start` pins the first link of the runoff chain, a climatology whose runoff the lab routes over the world's heights, and a study's GCM run names `lakes_from`, an earlier run whose runoff fills its lakes; a run derived from another keeps its parent's lakes unless its delta sets `lakes_from` |
 | `water.ocean` | – | `kind` (`slab`), `mixed_layer_m`, `sea_ice` |
 | `land.albedo` | – | One value marked as a placeholder until a surface map exists |
@@ -145,6 +146,7 @@ scenario, and the waterworlds' anchors are illustrative worlds under illustrativ
 | Mole fractions | CO2 as ppm of the total; O2 as p_O2/p or as given; the rest N2 and Ar, split by Ar/N2 or with Ar as given | CO2 4.0 × 10⁻⁴, O2 0.17457850 | CM1's CO2 and O2, compiled in as `TERLUNA_CO2` and `TERLUNA_O2` (written as 0.174579) or stated in the namelist as `world_co2` and `world_o2` (patch 06 of the lab's CM1 series) |
 | Mass fractions | x_i M_i / Σ x_j M_j, from the mole fractions | CO2 6.1057 × 10⁻⁴, O2 0.19375 | PlaSim `ZGASW` (patch 08) |
 | Molar mass and gas constant | Σ x_i M_i; 8314.46/M | 28.8319 g/mol; 288.38 J kg⁻¹ K⁻¹ | ExoPlaSim `GASCON`, computed inside ExoPlaSim |
+| Majority gas and condensable | The dry gas of the largest mole fraction among N2, O2, Ar and CO2; `air.condensable`, or `H2O` where the scenario states none | N2; H2O | Registry entries `air-majority-gas` and `air-condensable`, which refuse ExoPlaSim and CM1 for an air outside nitrogen–oxygen air with water as its condensable (`air_majority_gas`, `air_condensable`) |
 | ExoPlaSim's rotation period | 1 for a stated one-day solar day, otherwise P_rot (rule 7) | 27.321661 d | `rotationperiod` |
 | ExoPlaSim's days per year | The year in whole days when `rotationperiod` is 1 (`exoplasim/__init__.py:2609-2610`); otherwise N = 12 · max(1, ⌊360/(12 P_rot) + 0.5⌋) (`:2618-2619`) | 12 | `N_DAYS_PER_YEAR` |
 | PlaSim's model day | P_rot · N/(N − 1) (`plasim.f90:1292-1300`); exactly one day when `rotationperiod` is 1 (`:1287`) | 29.8054 d | PlaSim's `solar_day`, which registry entry B11 tests |
@@ -503,7 +505,8 @@ stage 2 (World fields):
 - **The water's share of the body's mass** (`body.water_mass_fraction`), from which the steam column takes the
   water's lifetime (stage 9).
 - **Air of steam alone** (`air.kind = "steam"`), whose pressure follows the vapour curve at the surface
-  temperature, and for which the registry refuses ExoPlaSim and CM1 (stage 9).
+  temperature, and for which the registry refuses ExoPlaSim and CM1 (stage 9), through `air-majority-gas` once the
+  field's derivation gives the majority gas as H2O.
 
 CM1 under a star fixed in the sky comes with stage 12.
 

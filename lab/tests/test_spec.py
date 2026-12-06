@@ -48,7 +48,8 @@ def test_every_seed_loads():
         {e['id'] for e in LIB.registry()}
     assert {'A9', 'A14', 'A15', 'B35', 'B45', 'exoplasim-nonlocal-layer-constants', 'exoplasim-cold-cloud-earth',
             'exoplasim-cold-cloud-factors'} <= {e['id'] for e in LIB.registry()}
-    assert len(LIB.registry()) == 31
+    assert {'air-majority-gas', 'air-condensable'} <= {e['id'] for e in LIB.registry()}
+    assert len(LIB.registry()) == 33
 
 
 def test_a_moon_takes_its_hosts_orbit():

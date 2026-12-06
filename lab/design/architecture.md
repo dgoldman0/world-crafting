@@ -28,7 +28,10 @@ and under such air ([waterworlds.md](waterworlds.md)). A scenario of steam alone
 runs in a one-dimensional column of the lab's own, and the adapted three-dimensional models exclude it, as they
 exclude scenarios whose air is dominated by CO2 or CH4, whose surface pressure reaches several bar, or whose
 condensables are other than water; the registry refuses each of these for the three-dimensional models until one
-that handles it is adapted.
+that handles it is adapted. Two entries of the registry's seed carry that rule since 6 December 2026:
+`air-majority-gas` refuses a dry air whose majority gas is other than nitrogen or oxygen, and `air-condensable` an
+air whose condensable is other than water. An air of steam alone joins the first with its scenario field (plan.md,
+stage 9), and a surface pressure of several bar has no entry yet.
 
 The lab runs from the command line on one shared machine. Its stages are plain Python functions, which the
 lab's runner, a small local service, calls in the order the stage graph sets; the command line is the
