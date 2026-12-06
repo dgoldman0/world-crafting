@@ -116,7 +116,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B47 | PlaSim, the Earth control | One layer for the low cloud on the released ten levels: one full level, σ 0.924, between those at σ 0.823 and 0.983 | 12-02, `lab` 673aabc | None adopted; the writer generates level sets (`levels`) | With the Betts–Miller parcel's mixing at 2.1 per e-folding the corrected control cooled by 6.0 K on ten levels and by 1.9 K on the Moon's fifteen, over years 6–10 of runs that still warmed by 0.4 K a year | Open; the fifteen-level runs' continuation is held | L |
 | B48 | PlaSim, the simplified Betts–Miller scheme with the cloud rule | The cloud of a convecting column follows the gap between two Earth values: `mksbm` relaxes the column toward `RH_BM` of saturation, and `mkclouds` forms stratiform cover above `rcrit`, 0.85 or more | 12-03, `lab` ca6c3ed | None adopted; `RH_BM` is being fitted on Earth at 0.74 and 0.78, with and without the mixing | On ten levels the corrected control settles at 297.58 K at `RH_BM` 0.7 and at 282.32 K at 0.83, against Kuo's 291.88 K and an observed 288.0 K; 0.13 of reference humidity moves the surface by 15.3 K | Open; the fit is under way | L |
 | B49 | PlaSim, sea ice | The ice's thickness built from its cover with constants keyed to Earth's hemispheres and calendar months: `make_ice_thickness` gives the north 0.25 to 3.0 m times a monthly factor of 0.876 to 1.175 and the south 0.25 to 0.5 m | 12-03, `lab` 2d83d1c | None; the registry holds no entry, and the writer has no setting for a prescribed sea | The nine fixed-sea Earth runs of 3 December took their ice's thickness from it; its part in their readings is unread | Open | L |
-| B50 | PlaSim, the Earth control | The clear sky sends 13 to 15 W/m² too little infrared to space with the sea at its observed temperature: 253.1 to 255.0 W/m² across nine runs against CERES's 268.1 | 12-03, `lab` 42565d6 | None; the cause is divided in part: 2.2 to 3.3 W/m² the longwave scheme's at the top (B18), 10.0 to 11.2 W/m² the model's state | Under Kuo's scheme the sea takes 7.0 W/m² against an observed 0.71, and a reference humidity fitted to the sea's balance makes the cloud reflect 15 to 16 W/m² more sunlight than observed | Open | L |
+| B50 | PlaSim, the Earth control | The clear sky sends 13 to 15 W/m² too little infrared to space with the sea at its observed temperature: 253.1 to 255.0 W/m² across nine runs against CERES's 268.1 | 12-03, `lab` 42565d6 | None; the cause is divided in part: 2.2 to 3.3 W/m² the longwave scheme's at the top (B18), 10.0 to 11.2 W/m² the model's state, which a run under the corrected cooling leaves at 8.6 to 10.1 W/m² (12-05) | Under Kuo's scheme the sea takes 7.0 W/m² against an observed 0.71, and a reference humidity fitted to the sea's balance makes the cloud reflect 15 to 16 W/m² more sunlight than observed | Open | L |
 | C1 | GCM runner | Solar spectrum beyond 2.73 µm held at its last value | 09-25, d73482c | Blackbody tail; band-split guard | 86% of sunlight in the near IR; >320 K | Fixed | R, V |
 | C2 | CM1–GCM check | GCM's missing sunlight booked as reflection | 09-29, be50d8b retracts 36e29c4 | Each model's own arriving sunlight | A false "reflects too much" finding | Fixed | R |
 | C3 | Twilight ledger | Sky model's channels overstate absorbed energy by 58%; ledger's first channels put near-IR sunlight too high | 10-14, 2ac4359 and 55e5020 | 10,697 channels keeping heights | First two 20-year GCM tests used the old terms | Fixed | R |
@@ -671,7 +671,9 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   contrasts and likewise of the 16 against 6 W/m² in B18's first numbers. The lunar fit leaves the ground's row at
   zero, sets the lowest sea row to −11.4 W/m² and the top sea row 8.2 W/m² above the land's, and so passes the
   sea's share to the top layer. On Earth 2% of the 310 W/m² of clear-sky infrared that reaches the ground is about
-  6 W/m², beside the 7.0 W/m² that the fixed-sea Kuo run's sea takes (B50); that relation is unread.
+  6 W/m², beside the 7.0 W/m² that the fixed-sea Kuo run's sea takes (B50); that relation is unread. The table
+  fitted on Earth (B18) holds +7.0 W/m² for the ground over sea and −13.5 W/m² for the lowest layer there, of
+  which this term would supply about 6 W/m² each [int].
 - **Fix and status.** None. A refit of `lwcorr.dat` could give the ground its row; a change to `lwr` itself would
   be a patch with its Earth control. Open, found by reading, with no run.
 
@@ -1027,6 +1029,16 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   the scheme's outgoing infrared stands 2.2 to 3.3 W/m² below the reference's, by the lay-out of the humidity inside
   each reference layer (B50). The lunar tables of `NLWCORR` belong to lunar columns, so Earth takes a fit of its
   own.
+- **The correction fitted on Earth** (L; `lab/design/gap_series.md`, section 21;
+  `lab/validation/earth_longwave_fit.json`). A table for `NLWCORR` was fitted on 122,880 columns of the fixed-sea
+  Kuo run against the correlated-k model under the power lay-out, with a term for the ground: from +9.0 W/m² at
+  σ 0.211 to −13.5 W/m² in the lowest layer over sea, +8.4 to −8.7 W/m² over land, and −3.2 and +7.0 W/m² at the
+  ground. The patch applies it as the off-line copy does, within 0.02 W/m² at the top over ten years. Under it, with
+  the sea at the files, the three levels above σ 0.26 cool by 7 to 10 K, the cover above σ 0.4 rises from 0.22 to
+  0.36 of the sky and the cloud's longwave effect from 21.3 to 28.0 W/m², CERES's value; the net flux at the top
+  rises from 6.9 to 16.5 W/m² and the sea's uptake from 7.0 to 16.7 W/m². On the corrected state the table leaves
+  2.7 W/m² at the top, its upper terms falling with temperature as the upper air cools, so on Earth as on the Moon
+  a table holds near the state it was fitted on.
 - **The lunar tables' reference reads low** (L; `lab/design/gap_series.md`, sections 20 and 22;
   `lab/validation/lunar_longwave_layout.json`). Every table of `NLWCORR` was fitted against the correlated-k model
   on a column laid out by Terluna's `gcm_column_levels`, which carries the humidity to the half levels along
@@ -1845,16 +1857,27 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   day of the clear-sky records (C29) holds −0.55 W/m², the vapour column's excess of 2.1 kg/m² −1.54 W/m², the single
   layer above σ 0.076 −2.15 W/m², and the methane and nitrous oxide that both codes lack +4.88 W/m². The 10.6 to
   11.8 W/m² that remain belong to the model's temperature, to the distribution of its vapour and to both sides'
-  own errors, undivided: no observed profile has stood beside the model's. Two candidates are named and unread,
-  the vapour of the layers above σ 0.4, which the model holds up to saturation over liquid (B20), and the upper air
-  as it forms under the scheme's misplaced cooling (B18).
+  own errors, undivided: no observed profile has stood beside the model's. Two candidates were named: the vapour
+  of the layers above σ 0.4, which the model holds up to saturation over liquid (B20), still unread, and the upper
+  air as it forms under the scheme's misplaced cooling (B18), tested on 5 December.
 - **Effect.** Under Kuo's scheme the fixed sea takes 7.0 W/m² of the globe against an observed 0.71, the likely
   reason the slab control settles 3.9 K above the observed surface [int]. A reference humidity fitted to the sea's
   balance (B48) closes it with cloud that reflects 15 to 16 W/m² more sunlight than CERES's, so a convection
   setting fitted on Earth offsets this deficit.
-- **Fix.** None. Proposed, each at the author's word: a correction by height fitted on Earth's columns with one
-  fixed-sea run under it, which tests whether the repaired cooling moves the state's share; and a reanalysis's
-  zonal means passed through the same reference, which would divide that share between temperature and vapour.
+- **The misplaced cooling tested** (2026-12-05; `lab/design/gap_series.md`, section 21;
+  `lab/validation/earth_longwave_fit.json`). One fixed-sea Kuo run under a correction fitted on Earth (B18) sends
+  255.6 W/m² to space under clear sky, 2.1 W/m² more, and the reference on its columns reads 1.0 to 1.4 W/m² more
+  than on the uncorrected run's: the state's share stands at 8.6 to 10.1 W/m² where it stood at 10.0 to 11.1 W/m²
+  on the same records, unmoved by the rules' 2.5 W/m² and provisional, since the table leaves 2.7 W/m² at the top of
+  the corrected state. The misplaced cooling therefore holds about a tenth of the state's share. The upper air's
+  vapour falls by a quarter to two thirds in the same run while its temperature falls 7 to 10 K, so the vapour
+  aloft (B20) stays unseparated from the temperature. Under the corrected cooling the cloud's two effects stand 0.1
+  and 3.3 W/m² from CERES's by the records (C29), the cloud's offset of the clear sky's excess falls from 14.3 to
+  3.2 W/m², and the fixed sea takes 16.7 W/m²; a reference humidity fitted to the sea's balance (B48) under the
+  uncorrected scheme stands for that scheme alone.
+- **Fix.** None. Proposed, at the author's word: a reanalysis's zonal means of temperature and humidity passed
+  through the same reference, which would divide the state's share between temperature and vapour and test the
+  reference against the observed sky.
 - **Status.** Open. Each run is one realization at T21 on the ten levels, and the reference is a calculation: on
   six columns it stands within 1.24 W/m² of its line-by-line model at the top.
 
