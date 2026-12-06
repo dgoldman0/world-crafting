@@ -894,12 +894,48 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     model's clear-sky records within 0.004 W/m² on 122,880 columns. The verification took 8.1 minutes of machine
     time and 16 GB. A fault in the state reader, which had inverted the ground's infrared as a fourth power
     whatever the exponent, was fixed with a test.
-  - **Open with the author:** the pair of runs from one start at a scale of 1.00, one in each form (about 32
-    minutes side by side and 3 GB each, then each run's table test at 11 minutes and 16 GB), with the Earth
-    control's fifteen years under fixed rows beside them (26 minutes and a pass of 6 minutes), read at the top and
-    in the lowest layer by latitude; and one further calculation toward a correction that follows the state, the
-    errors by layer set against each column's own layer temperature and vapour path across the five states that
-    hold a pass (under ten minutes of machine time, no run).
+  - **What followed.** The pair of runs, the Earth control under fixed rows and the calculation by layer were made
+    the same day (next entry).
+- The two forms of the longwave table were run in the model, and the errors read by layer against the layer's own
+  state, on 6 December 2026 (`lab` 24da3b2 and 6f46f94; `lab/design/gap_series.md`, sections 27 and 28;
+  `lab/validation/correction_form_runs.json` and `longwave_correction_by_state.json`), each under rules committed
+  beforehand.
+  - **At the shield's full light the baseline configuration stays below 300.3 K.** Under a table fitted on the
+    held state, two runs at a sunlight scale of 1.00 stand after ten model years at 299.0 K with rows scaled with
+    T⁴ and at 298.6 K with rows held fixed, still cooling under −0.5 and −0.7 W/m², and by their own lines head
+    for 298.7 and 298.2 K, 1.6 and 2.1 K short. The tenth years imply scales of 1.016 and 1.022 for 300.3 K, where
+    the earlier estimate gave 1.02 to 1.03. Each level is an estimate from one run of ten years at T21 in the
+    baseline configuration, and no cell holds snow or ice.
+  - **The forms.** Each table holds on the state its own run produced, with 0.1 to 1.0 W/m² at the top. The two
+    forms share a response of 1.9 W/m² per kelvin near 300 K and differ by 0.45 K in level, so the earlier reading
+    that the scaling supplies half or more of the restoring response holds between 305 and 289.5 K under one table
+    and fails near the design state under tables fitted there.
+  - **Rain and cloud.** Global rain stays at 2.37 to 2.39 mm/day in both runs, beside 2.37 on the held state at
+    300.2 K and 2.56 under the earlier table at 305.1 K, and land rain at about 2.6 mm/day; the vapour column
+    falls by 11 to 14% and cloud cover from 0.49 to 0.46 to 0.47. Rain fell to 1.64 mm/day only in the run that
+    was dimmed to 0.938 under the new table. Terluna's relation between dimming, cooling and rain therefore does
+    not carry over to a cooling that comes from the table at full light.
+  - **Earth under fixed rows.** The fixed-sea control holds at the top (−0.02 W/m² over land, −0.60 over sea) and
+    leaves 7.5 W/m² in the lowest layer between 90° S and 60° S, where the T⁴ table leaves 4.3, with the polar low
+    air about 1 K warmer.
+  - **No correction that follows a layer's own state serves.** Forms that scale each row with the layer's
+    temperature, its vapour path or both, fitted on two lunar states and tested on the third, all do worse at the
+    top than rows held fixed, and none holds the layers; only the two uppermost layers follow their own
+    temperature by a steady law, and no form fitted on one world holds on the other. A correction of that kind is
+    set aside. The Open Moon's design run takes a table fitted at its own state, and the general route for other
+    worlds is a scheme that reads the gas tables.
+  - **Cost.** The three runs took 69 minutes of machine time and 46 GB, 6 GB above the stated 40; the load read
+    29.1 against the ceiling of 28 for some minutes when another session's job started beside the last reference
+    pass.
+  - **Under way.** The Open Moon's design configuration (`design_corrected` with the cold cloud's factors) at a
+    scale of 1.00 under rows held fixed, started on 6 December 2026 at the author's word: ten model years at most,
+    about 30 minutes, then its table's test. The form was taken as rows held fixed for this run, ahead of the
+    author's ruling on it.
+  - **Open with the author:** the form of the Open Moon's table, with rows held fixed recommended and the Earth
+    control keeping its T⁴ table for the pole's sake; which quantity of the design moves if the design
+    configuration also falls short, the land's albedo among the candidates, since every run of the lab and of
+    Terluna carries a uniform 0.2 as a stated placeholder; and a note for Terluna on what the corrected reference
+    does to its dimming.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
