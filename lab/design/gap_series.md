@@ -2522,6 +2522,130 @@ fifteen years under its table's rows held fixed beside them (26 minutes on 4 pro
 lab decision the pair settles is the form of the correction for the design run, by what each form does to the upper
 air, the cloud and the temperature reached at the shield's full light.
 
+## 26. The correction's form read on the Earth control, 6 December 2026
+
+Section 25 proposed as its first step the same arithmetic on the Earth control, with which a change of patch 09 runs.
+It is made here on the fixed-sea runs that hold a reference pass, with no model run and no new pass, against the lunar
+criterion, named before any number was formed (the readings in `lab/validation/longwave_correction_form_earth.json`):
+a form passes where a table fitted on one state leaves at most 2.5 W/m² in the mean at the top, over land and over
+sea, on the other. Rows are scaled as (T/T_ref)ⁿ, the ground keeping the term the Earth table gives it. Lab code and
+model code are unchanged.
+
+**The states** [read; calc]. Three runs of sections 20 and 21 hold a pass, each over years 6 to 15 at T21 on ten
+levels with the sea at its files:
+
+| State | Run and sample | Formed under | Surface, K: globe; land; sea | Vapour, kg/m² | Outgoing infrared, W/m²: the scheme's own; the reference under the power lay-out; under the even one |
+|---|---|---|---|---|---|
+| A | the fixed-sea Kuo run, years 6 to 15: the 60 records of the Earth fit | no table | 287.534; 281.526; 289.969 | 26.963 | 253.58; 256.90; 255.72 |
+| B | the same run under the Earth table: 60 records, the same record numbers | the Earth table (82f54a27…1887), fitted on A with a term for the ground, rows scaled with T⁴ | 288.440; 284.024; 290.230 | 25.918 | 255.33; 258.26; 256.77 |
+| C | the fixed-sea Betts–Miller run with mixing 2.1 and `RH_BM` 0.83: 120 records | no table | 287.905; 282.722; 290.006 | 28.412 | 253.89; no pass; 255.90 |
+
+A and B hold the power lay-out, the lay-out of the Earth table and of the lunar tables, so the verdict is read on
+their two pairs. Under the even lay-out, which reads the outgoing infrared 1.17 and 1.49 W/m² lower on A and B and
+moves a layer's error by up to 0.85 W/m², C joins them in six pairs, read beside the verdict. With the sea at its
+files the states lie within 0.9 K of one another at the surface. A and B differ by what the table did: on B the three
+top layers stand 7.9, 10.2 and 7.4 K cooler and the four layers below σ 0.63 0.7 to 1.8 K warmer, so the pair tests a
+form against the change the table itself makes.
+
+**Integrity** [calc]. At n = 4 the routine returns the fit tool's rows, applied terms and residuals on every column
+with a difference of zero, and fitted on A it returns the Earth table that the corrected run read, by hash
+(82f54a27…1887). The record's errors on A return within 0.0005 W/m², and its table's residual there by band and by
+column to its three decimals. On B the table in force leaves 3.2156 and 2.5172 W/m² at the top over land and over sea,
+where the record states 3.22 and 2.52, and by layer, at the ground and by band the largest difference is 0.0049 W/m²
+under either lay-out, inside the record's two decimals. The lab's copy of `lwr` on the stored states stands within 2.4
+× 10⁻⁶ W/m² in the mean of the stored copy whose fluxes the record takes, one column of each Kuo sample differing by
+0.7 W/m².
+
+**Pairs under five forms** [calc]. Each cell of the five forms holds the mean residual at the top over land and over
+sea, W/m², positive where the scheme with its table sends too little to space.
+
+| Lay-out | Fitted on; applied to | n = 0 | n = 1 | n = 2 | n = 3 | n = 4 | Largest in a layer, n = 0: land; sea (σ) | The same, n = 4 |
+|---|---|---|---|---|---|---|---|---|
+| power | A; B | 0.023; −0.550 | 0.904; 0.281 | 1.725; 1.066 | 2.494; 1.811 | 3.216; 2.517 | −1.6 (0.038); −1.9 (0.119) | 1.9 (0.317); 2.1 (0.211) |
+| power | B; A | −0.023; 0.550 | −0.846; −0.205 | −1.652; −0.956 | −2.446; −1.704 | −3.229; −2.451 | 1.6 (0.038); 1.9 (0.119) | −2.0 (0.317); −2.3 (0.211) |
+| power | Pairs within 2.5 W/m² over land and over sea | passes, 2 of 2 | passes, 2 of 2 | passes, 2 of 2 | passes, 2 of 2 | fails, 0 of 2 | | |
+| even | A; B | −0.267; −0.880 | 0.570; −0.091 | 1.352; 0.656 | 2.083; 1.364 | 2.770; 2.035 | −1.6 (0.038); −1.8 (0.119) | 1.7 (0.317); 1.7 (0.317) |
+| even | A; C | 0.287; −0.301 | 0.449; −0.147 | 0.618; 0.012 | 0.795; 0.175 | 0.978; 0.343 | 0.7 (0.437); 0.9 (0.317) | 0.8 (0.437); 1.0 (0.317) |
+| even | B; A | 0.267; 0.880 | −0.509; 0.170 | −1.269; −0.537 | −2.016; −1.241 | −2.754; −1.943 | 1.6 (0.038); 1.8 (0.119) | −1.8 (0.317); −2.0 (0.211) |
+| even | B; C | 0.553; 0.579 | −0.043; 0.028 | −0.611; −0.509 | −1.153; −1.031 | −1.673; −1.542 | 1.4 (0.038); 1.5 (0.119) | −1.7 (0.211); −2.0 (0.211) |
+| even | C; A | −0.287; 0.301 | −0.453; 0.142 | −0.628; −0.022 | −0.811; −0.194 | −1.002; −0.370 | −0.7 (0.437); −0.9 (0.317) | −0.8 (0.437); −1.0 (0.317) |
+| even | C; B | −0.553; −0.579 | 0.094; 0.037 | 0.682; 0.611 | 1.218; 1.145 | 1.705; 1.643 | −1.4 (0.038); −1.5 (0.119) | 1.5 (0.211); 1.9 (0.211) |
+| even | Pairs within 2.5 W/m² over land and over sea | passes, 6 of 6 | passes, 6 of 6 | passes, 6 of 6 | passes, 6 of 6 | fails, 4 of 6 | | |
+
+Under the power lay-out rows held fixed leave 0.02 W/m² over land and −0.55 W/m² over sea, and the residual grows by
+0.80 and 0.77 W/m² per unit of exponent. Forms n = 1 to 3 therefore pass as well, n = 3 by 0.006 W/m² over land, and
+the form in the model fails with 3.22 and 2.52 W/m², 3.23 W/m² over land in the reverse pair. The largest residual is
+smallest at n = 0.32, 0.31 W/m², and the bound holds from n = 0 to 3.00, where on the Moon it held up to 0.19. Under
+the even lay-out the two Kuo pairs keep that order and fail at n = 4 over land alone (2.77 W/m²), while the four pairs
+with the Betts–Miller run stay within 1.7 W/m² under every form: the table of A holds on the other scheme's state
+within 1.0 W/m² at the top, the two schemes' upper air standing within 1.4 K.
+
+**Between the two Kuo states** [calc]. The surface differs by 0.91 K in the mean, held there by the sea's files, so
+the changes are stated in W/m² and no response per kelvin is formed. From A to B the reference's outgoing infrared
+rises by 1.37 W/m² and the scheme's own by 1.75 W/m², so a table that held on both would add 0.385 W/m² less on B. The
+table of A adds the same on both with its rows held fixed, and 0.845, 1.641, 2.393 and 3.104 W/m² less at n = 1 to 4:
+under the form in the model its sum falls from 3.32 to 0.21 W/m², eight times the fall asked for, as its upper rows
+shrink with the upper air's cooling.
+
+**By layer and by latitude** [calc; int]. On the other state both forms hold within 2.5 W/m² in every layer over land
+and over sea, fixed rows within 1.92 W/m² and scaled rows within 2.34 W/m², where each lunar pair held a layer at 5.7
+W/m² or more. Fixed rows do worse in the top two layers, whose error falls as they cool: −1.4 and −1.9 W/m² at σ 0.119
+over land and over sea against −0.6 and −0.9, the largest difference. Scaled rows do worse at σ 0.211 and 0.317, where
+the error grows (1.5 and 2.1 W/m² at σ 0.211 against 0.4 and 1.1), and at the top. Within a state the form matters on
+Earth, whose surface runs from about 250 to 300 K between the bands. On its own sample a table of fixed rows leaves
+7.2 and 7.7 W/m² in the lowest layer between 90° S and 60° S, for A and for B, where scaled rows leave 3.7 and 4.3
+W/m²: that layer's error runs from −14.7 W/m² within 30° of the equator to −3.2 and −3.0 W/m² in the polar bands, and
+T⁴ follows about half of it. At the top the order turns, fixed rows leaving 2.6 and 2.9 W/m² by column where scaled
+rows leave 4.1 and 3.4 W/m². The pairs' residuals by band carry this pattern of the fitted sample, 7.5 W/m² in a layer
+of a band with fixed rows and 5.2 W/m² with scaled ones for the table of A on B.
+
+**Beside the Moon** [calc; int]. The six upper layers of the two level sets share their bounds. The rows below set
+Earth's one step, which the correction's table made, beside the Moon's two steps of climate, each cell giving the
+layer's change of temperature and the scheme's mean error before and after:
+
+| Layer, σ | Earth, A to B: the layer's change, K; the scheme's error, W/m² | The Moon, 305.2 to 300.2 K | The Moon, 300.2 to 289.5 K |
+|---|---|---|---|
+| 0.038 | −7.9; 1.8 to 0.2 | −4.4; 4.6 to 3.2 | −11.5; 3.2 to 1.8 |
+| 0.119 | −10.2; 5.2 to 3.4 | −9.8; 12.7 to 8.2 | −14.6; 8.2 to 4.2 |
+| 0.211 | −7.4; 8.9 to 9.8 | −11.5; 19.0 to 17.0 | −17.4; 17.0 to 11.5 |
+| 0.317 | −2.8; 7.0 to 8.6 | −10.3; 7.2 to 10.4 | −17.7; 10.4 to 11.4 |
+| 0.437 | −1.2; 3.1 to 4.0 | −8.5; −0.6 to 0.1 | −16.1; 0.1 to 5.5 |
+| 0.567 | 0.0; −0.8 to 0.1 | −6.5; −4.2 to −4.5 | −13.4; −4.5 to −3.8 |
+| Below σ 0.63, with the ground | +0.65 to +1.81; −21.87 to −23.07 | −5.95 to −4.59; −37.06 to −31.05 | −11.15 to −9.13; −31.05 to −27.24 |
+| The top, their sum | 3.32 to 2.93 | 1.68 to 3.28 | 3.28 to 3.35 |
+
+In the two top layers the error falls as the layer cools on both worlds, faster than T⁴: at σ 0.119 to 0.66 of its
+size for 10.2 K on Earth and to 0.65 and 0.51 for 9.8 and 14.6 K on the Moon, where T⁴ gives 0.82, 0.82 and 0.73,
+three steps that give exponents of 8.4, 8.6 and 8.5 on the layer's temperature. At σ 0.317 and 0.437 the error grows
+on both worlds as the upper air cools. At σ 0.211 the worlds differ, the error growing by 0.87 W/m² on Earth and
+falling by 2.09 and 5.48 W/m² on the Moon. Below σ 0.63 the comparison is left unmade, since Earth's states differ
+there by 0.7 to 1.8 K and by 0.65 W/m² at most in a layer, where the Moon's errors change by up to 6.7 W/m² in a layer
+with no common trend. At the top the worlds therefore move apart: the scheme's shortfall falls on Earth, where the
+upper air alone changed, and grows on the Moon, where the low air's errors shrink by 6.0 and 3.8 W/m² in their sum as
+the whole column cools. Within a state, the Moon's own samples leave fixed and scaled rows within 0.35 W/m² of one
+another by band and 0.07 W/m² by column, so the exponent acts between states on the Moon and chiefly between latitudes
+on Earth.
+
+**Limits.** Under the tables' lay-out Earth gives one pair of states of one configuration, sixty records each, which
+differ by the table's own effect and by under 1 K at the surface, and B formed under the T⁴ form; the state under rows
+held fixed is unread. The Betts–Miller run holds the even lay-out alone. The reference is a calculation, within 1.24
+W/m² of its line-by-line model at the top on six columns of A and unread against it on B and C, and the states are
+estimates at a record's step. The Earth table holds a term for the ground where the lunar tables hold none, and the
+comparison sets ten levels beside fifteen at another gravity, with 27 kg/m² of vapour beside 114 to 402 kg/m².
+
+**What follows for the Open Moon's design run** [int; prop]. The Earth control agrees with the Moon at the top: rows
+held fixed pass and the form in the model fails. Alone it would leave the exponent open from 0 to 3, so the Moon's
+three states are what narrow it to zero, and it adds that the scaling does work inside an Earth state, halving the
+lowest layer's residual at the pole, which rows held fixed give up. Section 25's third step keeps its place with that
+reading added: the fixed-sea Kuo run under the Earth table's rows held fixed (fifteen model years, 26 minutes on 4
+processes, and a pass of 6 minutes), read at the top and in the lowest layer by latitude, settles whether the Earth
+control can run the form chosen for the Moon. A form that follows the state would rest on the layers' behaviour, which
+the two worlds share at σ 0.119, 0.317 and 0.437 and which differs at σ 0.211. Proposed beside it, at the author's
+word: the errors by layer set against each column's own layer temperature and vapour path, within and across the five
+states that hold a pass under the power lay-out (arithmetic on stored states, under ten minutes on the compute
+machine, no run), which settles which quantity such a form would take in each layer, and with it whether the form is
+designed before the design run or after it.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
