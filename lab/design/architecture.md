@@ -575,6 +575,13 @@ its condensable.
   held at a bound is an extrapolation whose error no check has measured, which a fit would take into its table
   unseen. A layer that takes a node the product leaves out is refused under the override too, since the product
   holds no value for it (`notes/reference_radiation.md`, "The gas tables as a product of the lab's store").
+- **Cost and state** (`lab/validation/gas_tables.json`, a timing probe of 6 December 2026 on the compute machine).
+  Every node, 2,268, takes about 19 minutes on 16 processes and 4.9 MB; the routine set, 1,683, takes 14.7 minutes
+  and 3.7 MB; and the 514 nodes that the Open Moon's and the Earth control's columns take, all of them in the
+  routine set, would take 4.6 minutes and 1.1 MB. The table built there on 5 December can stand as the product's
+  first instance as it is: adopted into a scratch store in 14 s, its sixteen nodes computed anew equal its files
+  byte for byte, and the product reads back equal to the cache. The lab's store holds no product yet; that
+  registration and the build of the whole grid each wait for the author's word.
 
 Each refit changes the climate that supplies the next columns, so a **fixpoint stage** runs the loop that
 `notes/exoplasim.md` puts first among its improvements: run, take the columns, refit, run again. A world's

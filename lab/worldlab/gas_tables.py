@@ -70,9 +70,9 @@ EVIDENCE = ("correlated-k tables computed by the reference radiation's kernel fr
             "under inputs.sources, each checked against the tool's record of inputs: a runnable calculation, pinned by "
             "this key. The reduction's agreement with the tool's line-by-line model is recorded in "
             'notes/reference_radiation.md, section 1.4, and no measurement of an atmosphere validates the tables')
-# A node's cost, from the build of 5 December 2026 on the compute machine (lab/validation/longwave_fit_tool.json,
-# reference_table: 870.3 s on 16 processes), whose log counts 1,659 nodes computed, the routine set's other 24
-# having come from the sizing sample just before; and a node's 2,176 bytes on disk.
+# A node's cost, from the build of 5 December 2026 on the compute machine, which computed 1,659 nodes of the
+# routine set in 870.3 s on 16 processes (lab/validation/gas_tables.json, built_table); the nodes that set leaves
+# out, timed on 6 December, cost 7.5 s in the mean (cost). A node takes 2,176 bytes on disk.
 SECONDS_A_NODE, BYTES_A_NODE = 8.4, 2176
 RECOMPUTE = 16                                            # the nodes an adoption computes anew, by default
 ADOPTED = '.adopted.json'                                 # a build's adoptions, in its partial folder until the record
@@ -179,7 +179,7 @@ def price(count: int) -> dict:
     processes and bytes."""
     return dict(nodes=count, process_seconds=round(count * SECONDS_A_NODE), bytes=count * BYTES_A_NODE,
                 minutes_on_16=count * SECONDS_A_NODE / 16 / 60,
-                basis='1,659 routine nodes computed in 870.3 s on 16 processes (lab/validation/longwave_fit_tool.json)')
+                basis='1,659 routine nodes computed in 870.3 s on 16 processes (lab/validation/gas_tables.json)')
 
 
 def show(store: Path, *, nodes='routine') -> dict:

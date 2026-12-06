@@ -253,6 +253,27 @@ that day they are a standing product of the lab's toolkit (`PLAN.md` on main; `l
   set's coefficient (`spectroscopy.py`, `CollisionInduced.coefficient`), so those bands' tables repeat the span's
   end at colder and warmer nodes. A product's record states the spans (`range.pairs_data`); the report leaves
   layers inside the tables' range and outside a span uncounted, and their effect on a flux is unmeasured.
+- **On the real table** (`lab/validation/gas_tables.json`, one timing probe of 58 s on the compute machine,
+  6 December 2026).
+  - From the lab's inputs there, their line lists parsed anew, this code gives the kernel's key
+    `4d7f190b96de7e0a`, the key of the table that the lab built on 5 December (`lab/validation/longwave_fit_tool.json`,
+    `reference_table`), and the kernel's eight modules bear the hashes of the code that built it. Adopted into a
+    scratch store in 14 s, that table's sixteen nodes computed anew equal its files byte for byte, and the
+    product's arrays equal `ck.load`'s of the cache, the pairs' tables included.
+  - On every 2000th column of the Open Moon's 60 snapshots and of the Earth control's 60 records, 62 columns
+    each, the net flux at every half level is the same to the bit through the product and through the cache,
+    and through `gas_tables.Longwave` and `ck.CKLongwave`; the changed reference on the table that the passes of
+    5 December read returns their recorded fluxes to the bit.
+  - No column of either world, 122,880 each, lies beyond the range or on a node the routine set leaves out; the
+    scan of a world takes 4 s on 16 processes. Together they take 514 nodes, between 1.8 Pa and 1.8×10⁵ Pa, 150
+    and 325 K and water fractions up to 0.05.
+  - A build of every node, 2,268, takes about 19 minutes on 16 processes and 4.9 MB: 14.7 minutes for the routine
+    set at the rate of the build of 5 December, 8.4 process-seconds a node, and 4.6 minutes for the 585 nodes
+    outside it, twenty of which were timed beside other work on the machine, 7.5 s a node by their parts' means.
+    The two worlds' 514 nodes alone would take 4.6 minutes and 1.1 MB.
+  - The lab's store holds no product yet. The table of 5 December can be registered as the first as it stands,
+    by one command and in about 15 s, and the whole grid then takes the remaining 585 nodes; both wait for the
+    author's word.
 - **What stays as it was.** `ck.CKLongwave`, the kernel's own class, still holds a bound's value in silence and
   computes a missing node on first use. The middle atmosphere's solver and `validate_ck.py`, both brought from
   Terluna, call it directly, and a caller of the lab that wants the report takes `gas_tables.Longwave`.
