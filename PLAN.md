@@ -875,13 +875,31 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **Limits.** Each state formed in a run under the T⁴ form, so what the model does under fixed rows is unread.
     Beside its line-by-line model on six columns of the warmest state the reference reads the outgoing infrared
     0.8 to 1.5 W/m² high, the size of what fixed rows leave at the top.
-  - **Open with the author,** in three steps: the same arithmetic on the Earth control's two states that hold a
-    reference pass (under five minutes of machine time, no run); a selectable exponent as a patch 27 with its
-    namelist entry, 4 by default, with the fit tool's and the writer's part and their tests (about 9 minutes of
-    machine time and 15 GB for its verification, besides the check suite); and a pair of runs from one start at a
-    scale of 1.00, one in each form (about 32 minutes side by side and 3 GB each, then each run's table test at 11
-    minutes and 16 GB), with the Earth control's fifteen years under fixed rows beside them (26 minutes and a pass
-    of 6 minutes).
+  - **What followed.** The first two steps, the same arithmetic on the Earth control and a selectable exponent in
+    the model, were made the same day (next entry); the pair of runs at the bound stays open there.
+- The Earth reading of the correction's form and the selectable exponent entered the lab on 6 December 2026 (`lab`
+  6ed5035 and 32b4d9b; `lab/design/gap_series.md`, section 26;
+  `lab/validation/longwave_correction_form_earth.json`; `models/exoplasim/README.md`, patch 27;
+  `lab/validation/longwave_exponent_patch.json`).
+  - **Earth agrees at the top.** Between the Earth control's two states read under the power lay-out, rows held
+    fixed leave at most 0.6 W/m² at the top and the T⁴ form 2.5 to 3.2 W/m². Earth alone would leave the exponent
+    open from 0 to 3, so the Moon's three states narrow it to zero. By layer both forms hold within 2.5 W/m² on
+    Earth. Within one Earth state the scaling does work by latitude: between 90° S and 60° S fixed rows leave 7.2
+    to 7.7 W/m² in the lowest layer where scaled rows leave 3.7 to 4.3. The states lie within 0.9 K at the
+    surface, so the reading tests the form chiefly in the upper air.
+  - **Patch 27, `NLWCEXP`.** The model reads the power of T/T_ref for the table's rows, an integer from 0 to 4,
+    with 4 as the default; the fit tool, the off-line copy and the writer take the same exponent, and the writer
+    states the entry only where it differs from 4. Under the build of 27 patches at the default, one stored lunar
+    year and one stored Earth year return byte for byte; with the exponent at 0 the off-line copy returns the
+    model's clear-sky records within 0.004 W/m² on 122,880 columns. The verification took 8.1 minutes of machine
+    time and 16 GB. A fault in the state reader, which had inverted the ground's infrared as a fourth power
+    whatever the exponent, was fixed with a test.
+  - **Open with the author:** the pair of runs from one start at a scale of 1.00, one in each form (about 32
+    minutes side by side and 3 GB each, then each run's table test at 11 minutes and 16 GB), with the Earth
+    control's fifteen years under fixed rows beside them (26 minutes and a pass of 6 minutes), read at the top and
+    in the lowest layer by latitude; and one further calculation toward a correction that follows the state, the
+    errors by layer set against each column's own layer temperature and vapour path across the five states that
+    hold a pass (under ten minutes of machine time, no run).
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
