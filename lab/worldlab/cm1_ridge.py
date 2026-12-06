@@ -273,12 +273,13 @@ def namelist_entries(v: dict) -> dict:
 
 def context(v: dict) -> dict:
     """What the registry tests for the case: its gravity, its build's compiled gravity against it, the height of its
-    Rayleigh layer's base above the crest, its scenario's majority gas and condensable, the world, the scenario and
-    the case's resolved settings."""
+    Rayleigh layer's base above the crest, its scenario's majority gas, share of nitrogen and oxygen and
+    condensable, the world, the scenario and the case's resolved settings."""
     q = dict(gravity_m_s2=v['gravity_m_s2'],
              cm1_build_gravity_departure=abs(v['build_gravity_m_s2'] - v['gravity_m_s2']) / v['gravity_m_s2'],
              cm1_damping_clearance_m=v['scaled']['damping_base_m'] - v['scaled']['height_m'],
-             air_majority_gas=derive.majority_gas(v['scenario']), air_condensable=derive.condensable(v['scenario']))
+             air_majority_gas=derive.majority_gas(v['scenario']), air_n2_o2_share=derive.n2_o2_share(v['scenario']),
+             air_condensable=derive.condensable(v['scenario']))
     return dict(q=q, world=copy.deepcopy(v['world']), scenario=copy.deepcopy(v['scenario']),
                 settings=copy.deepcopy(v['settings']))
 

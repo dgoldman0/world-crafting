@@ -54,7 +54,8 @@ NAMELISTS = ('plasim_namelist', 'planet_namelist', 'radmod_namelist', 'rainmod_n
              'carbonmod_namelist', 'glacier_namelist', 'hurricane_namelist', 'fluxmod_namelist', 'miscmod_namelist',
              'aero_namelist')
 EARTH_RADIUS_M = 6371220.0           # ExoPlaSim's unit of radius (world_spec.md, rule 7)
-AIR_CLASS = ('air-majority-gas', 'air-condensable')   # the registry's entries a run is held to as it is written
+# The registry's entries a run is held to as it is written: the class of air the model is adapted for.
+AIR_CLASS = ('air-majority-gas', 'air-minor-gases', 'air-condensable')
 # ExoPlaSim's own molar masses, g/mol, and gas constant, from which configure computes GASCON
 # (exoplasim/__init__.py:25-34, 2575-2581); its CO2 takes 44.01 g/mol, the lab's derivations 44.0095.
 MOLAR_MASS = {'N2': 28.0134, 'O2': 31.9988, 'Ar': 39.948, 'CO2': 44.01}
@@ -1303,13 +1304,15 @@ def model_surfaces(resolution: str, *, albedo_map: bool, archive: Path = ARCHIVE
 
 
 def air_class(scenario: dict, *, overrides: dict | None = None, entries: list | None = None) -> dict:
-    """The registry's two entries on the class of air PlaSim is adapted for, nitrogen-oxygen air with water as its
-    condensable (`AIR_CLASS`), evaluated on a scenario's air: the checks, once neither entry stops the run, and
-    registry.Refused where one does and `overrides` holds no justification under its id. `entries` are the
+    """The registry's three entries on the class of air PlaSim is adapted for, nitrogen-oxygen air with minor
+    gases alone beside them and water as its condensable (`AIR_CLASS`), evaluated on a scenario's air: the checks,
+    once no entry stops the run, and registry.Refused where one does and `overrides` holds no justification under
+    its id. `entries` are the
     registry's, read from the lab's own file where none are given. The registry's other ExoPlaSim entries wait for
     the reach report of plan stage 6, which evaluates them with the calibrations' envelopes."""
     held = [e for e in (Library().registry() if entries is None else entries) if e['id'] in AIR_CLASS]
-    q = dict(air_majority_gas=derive.majority_gas(scenario), air_condensable=derive.condensable(scenario))
+    q = dict(air_majority_gas=derive.majority_gas(scenario), air_n2_o2_share=derive.n2_o2_share(scenario),
+             air_condensable=derive.condensable(scenario))
     checks = registry.evaluate(held, 'exoplasim', dict(q=q, world={}, scenario=scenario, settings={}), overrides)
     return registry.require(checks, scenario.get('id', 'the scenario'))
 

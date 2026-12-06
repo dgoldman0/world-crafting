@@ -59,7 +59,7 @@ def context(**physics) -> dict:
     settings['physics'].update(physics)
     q = dict(gravity_m_s2=1.6242107, scale_height_over_radius=0.0302, chapman_horizon=7.2, soil_layer_ratio=1.0,
              cm1_damping_clearance_m=20800.0, lowest_level_pressure_hpa=1214.6, cm1_build_gravity_departure=0.0,
-             air_majority_gas='N2', air_condensable='H2O')
+             air_majority_gas='N2', air_n2_o2_share=0.9898, air_condensable='H2O')
     return dict(q=q, world=LIB.world('moon'), scenario=LIB.scenario('moon/open-moon'), settings=settings)
 
 
