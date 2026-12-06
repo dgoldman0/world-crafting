@@ -1,0 +1,577 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the gas tables of the reference radiation as a product of the store (lab/worldlab/gas_tables.py; python/atmosphere/radiative_convective/gas_tables.py): one timing probe on the compute machine of what a build of every node costs, of which nodes the lab's two worlds take, and of whether the table built on 5 December 2026 can stand as the product's first instance, with a trial product in a scratch store of the probe's own. No model ran, and nothing was filed in the lab's store",
+ "made": "2026-12-06",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "timings of the kernel's nodes, and software checks on the real table: equal bytes of nodes computed anew, equal arrays through a product and through the cache, and equal fluxes are checks of the code and of the table's identity. What the tables' physics rests on is recorded in notes/reference_radiation.md, section 1.4; no measurement of an atmosphere validates the tables",
+ "code": {
+  "tag": "[code]",
+  "branch": "lab-gas-tables, from lab at 32b4d9b",
+  "commit": "7b861009371625eb4f53233236a52d93430895ab",
+  "sent": "2026-12-06T17:43:54Z",
+  "environment": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1"
+  },
+  "environment_class": {
+   "python": "3.13",
+   "numpy": "2.5",
+   "scipy": "1.18"
+  },
+  "environment_since": "the environment's Python, numpy and scipy were installed on 30 November 2026, by their folders' dates [read], before the table of 5 December was built"
+ },
+ "probe": {
+  "tag": "[code]",
+  "what": "one run of probe.py behind run_probe.sh, which waited for a load average of 12 or less, on 16 processes at nice 10 under a limit of ten minutes",
+  "started": "2026-12-06T17:47:04+00:00",
+  "wall_s": 57.8,
+  "processes": 16,
+  "exit": 0,
+  "load_before": [
+   8.04,
+   10.27,
+   13.64
+  ],
+  "load_after": [
+   14.05,
+   11.65,
+   13.9
+  ],
+  "beside": "other sessions' work on about eight processes, a solver of Terluna's and a check suite, at nice 10; 94 GB of memory available and 727 GB of disk free",
+  "scripts_sha256": {
+   "probe.py": "f55917c60bad6f5839c548a959291f224c5e80edc39b9eeb532ddc8ac3518f35",
+   "run_probe.sh": "18c54a0c367de8d0c7f5df7f00ff2b251d2a93469a9fe47cea879c7245860d99"
+  },
+  "output_sha256": {
+   "probe.json": "0ce8374ee960788d9b0444ff747c0975921a943c724fd719a849f34b7bc1253a"
+  }
+ },
+ "identity": {
+  "tag": "[code]",
+  "table_key": "4d7f190b96de7e0a",
+  "finding": "from the lab's inputs on the compute machine, their line lists parsed anew, this branch's code gives the kernel's key 4d7f190b96de7e0a, the name of the built table's folder; each of the 34 spectroscopic files the tables read gives the sha256 that the tool's record of inputs holds; and the eight modules of the kernel bear the hashes of the copy of the code that built the table on 5 December",
+  "producer": {
+   "python/atmosphere/radiative_convective/ck.py": "97abc1ae6ba32a06873e5a8855231d2f7ff1fc960ced50053640854d3bea1199",
+   "python/atmosphere/radiative_convective/fetch_inputs.py": "a8c5f9a7e70293aa5ae28c95dfed28ecae429a457f4626b5cdb7c466455695fb",
+   "python/atmosphere/radiative_convective/longwave.py": "87a40a93f2e82dab85908b9a44607dd05f604250f8c91ae66f7d0e60505ad468",
+   "python/atmosphere/radiative_convective/spectroscopy.py": "42df50591383ce4eb4769511de0654c8255fc08c2bf6abbaaf1ec00b14d98efc",
+   "python/atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+   "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6",
+   "python/shared/constants.py": "0368e82a587d94ac1828a36f1a4c7f97d72f3803c531174c14f3fa1d2875d2c5",
+   "python/shared/external_inputs.py": "5b3fdf8291091761a66c8340248155946d431ad3eb77d397c1e13a362d104057"
+  },
+  "producer_equals_the_code_that_built_the_table": true,
+  "sources_checked": 34,
+  "key_of_the_routine_set": "22cc13ace4f9ea27116b18b650b7df091a94f7d40df18891392e0da5610b354a",
+  "key_of_every_node": "76f4369a5ae903dda43ace1c8d226ed9f3288549807c92091dffc33c283076d7",
+  "keys_hold_for": "this commit's kernel, these inputs, the stated set of nodes, the environment's class above and the record's schema worldlab.product.gas-tables/1"
+ },
+ "built_table": {
+  "tag": "[read]",
+  "where": "agents/longwave_fit_tool/cache_built/ck/4d7f190b96de7e0a on the compute machine, read and left as it was",
+  "nodes": 1683,
+  "of_the_routine_set": 1683,
+  "beyond_the_routine_set": 0,
+  "bytes": 3662208,
+  "written_from": "2026-12-06T03:14:12+00:00",
+  "written_to": "2026-12-06T03:29:40+00:00",
+  "its_build": "that work's logs: a sizing sample wrote 24 nodes from 03:14:08 to 03:14:25 UTC on 6 December, the evening of 5 December by the record's date, and ck.build then computed the other 1,659 in 870.3 s on 16 processes, from 03:15:09 to 03:29:40 UTC (out/build_table.json: nodes_before 24, nodes_after 1683, wall_s 870.3); lab/validation/longwave_fit_tool.json records the build as 1683 nodes and 870.3 s",
+  "process_seconds_a_node": 8.39
+ },
+ "trial_adoption": {
+  "tag": "[code]",
+  "what": "worldlab.gas_tables.build, the function behind `python -m worldlab tables build --adopt`, on the routine set with the built table's folder adopted, into a scratch store under agents/gas_tables, never the lab's store",
+  "seconds": 14.2,
+  "key": "22cc13ace4f9ea27116b18b650b7df091a94f7d40df18891392e0da5610b354a",
+  "files": 1687,
+  "bytes": 3761024,
+  "content_sha256": "62c2f4fc3c4a670894e14e4edcc59a79305f5a04b48ca45edb9754d488696bd6",
+  "nodes_adopted": 1683,
+  "unsound": 0,
+  "computed_here": 0,
+  "computed_anew": [
+   "H2O_p24_t06_x0",
+   "H2O_p01_t10_x1",
+   "H2O_p03_t08_x0",
+   "H2O_p05_t05_x1",
+   "H2O_p07_t04_x1",
+   "O3_p08_t09_x0",
+   "H2O_p11_t01_x2",
+   "CO2_p12_t11_x0",
+   "CO2_p14_t07_x0",
+   "CO2_p16_t01_x0",
+   "H2O_p18_t10_x1",
+   "H2O_p20_t05_x1",
+   "H2O_p21_t10_x3",
+   "H2O_p23_t07_x1",
+   "H2O_p25_t04_x4",
+   "CO2_p26_t11_x0"
+  ],
+  "equal_byte_for_byte": true,
+  "pairs_check": "equal to ck.load's own on these nodes, to the bit",
+  "read_back": {
+   "gases_equal": true,
+   "pairs_equal": true,
+   "what": "the trial product's arrays against ck.load's of the built table's cache: each gas's nodes, NaN where the set leaves a node out, and each pair's table"
+  },
+  "range_as_recorded": {
+   "between_nodes": "a gas's ln k, linear in ln p, T and the water fraction",
+   "beyond_a_bound": "refused; under the override the bound's value is held and the layer reported",
+   "left_out": {
+    "a_layer_that_takes_one": "refused: the product holds no value for it",
+    "nodes": 585,
+    "which": "water fractions above 0.05 at pressures below 1e4 Pa, and temperatures of 150 K or less at pressures above 3e4 Pa (ck.routine)"
+   },
+   "nodes": {
+    "CO2": {
+     "held": 309,
+     "of": 324
+    },
+    "H2O": {
+     "held": 1065,
+     "of": 1620
+    },
+    "O3": {
+     "held": 309,
+     "of": 324
+    }
+   },
+   "pairs": "each pair's coefficient by temperature alone, linear in T between the same bounds",
+   "pairs_data": [
+    {
+     "band_cm1": [
+      0.0,
+      650.0
+     ],
+     "pair": "N2-N2",
+     "temperature_k": [
+      70.0,
+      400.0
+     ]
+    },
+    {
+     "band_cm1": [
+      1850.004,
+      3000.094
+     ],
+     "pair": "N2-N2",
+     "temperature_k": [
+      228.2,
+      362.5
+     ]
+    },
+    {
+     "band_cm1": [
+      1300.045,
+      1849.786
+     ],
+     "pair": "O2-N2",
+     "temperature_k": [
+      193.0,
+      356.0
+     ]
+    },
+    {
+     "band_cm1": [
+      1850.004,
+      3000.094
+     ],
+     "pair": "O2-N2",
+     "temperature_k": [
+      228.2,
+      362.5
+     ]
+    },
+    {
+     "band_cm1": [
+      1150.0,
+      1950.0
+     ],
+     "pair": "O2-O2",
+     "temperature_k": [
+      193.4,
+      353.4
+     ]
+    },
+    {
+     "band_cm1": [
+      1930.0,
+      2830.0
+     ],
+     "pair": "N2-H2O",
+     "temperature_k": [
+      250.0,
+      350.0
+     ]
+    }
+   ],
+   "pressure_pa": [
+    0.1,
+    316227.7660168379
+   ],
+   "temperature_k": [
+    100.0,
+    375.0
+   ],
+   "water_fraction": [
+    0.0,
+    0.5
+   ]
+  }
+ },
+ "cost": {
+  "tag": "[code; calc]",
+  "nodes_outside_the_routine_set_timed": [
+   {
+    "node": "H2O_p00_t00_x3",
+    "pressure_pa": 0.1,
+    "temperature_k": 100.0,
+    "water_fraction": 0.2,
+    "seconds": 6.75
+   },
+   {
+    "node": "H2O_p00_t06_x4",
+    "pressure_pa": 0.1,
+    "temperature_k": 250.0,
+    "water_fraction": 0.5,
+    "seconds": 7.19
+   },
+   {
+    "node": "H2O_p00_t11_x3",
+    "pressure_pa": 0.1,
+    "temperature_k": 375.0,
+    "water_fraction": 0.2,
+    "seconds": 7.32
+   },
+   {
+    "node": "H2O_p06_t00_x4",
+    "pressure_pa": 3.1622776601683795,
+    "temperature_k": 100.0,
+    "water_fraction": 0.5,
+    "seconds": 9.63
+   },
+   {
+    "node": "H2O_p06_t06_x3",
+    "pressure_pa": 3.1622776601683795,
+    "temperature_k": 250.0,
+    "water_fraction": 0.2,
+    "seconds": 9.92
+   },
+   {
+    "node": "H2O_p06_t11_x4",
+    "pressure_pa": 3.1622776601683795,
+    "temperature_k": 375.0,
+    "water_fraction": 0.5,
+    "seconds": 9.94
+   },
+   {
+    "node": "H2O_p12_t00_x3",
+    "pressure_pa": 100.0,
+    "temperature_k": 100.0,
+    "water_fraction": 0.2,
+    "seconds": 8.57
+   },
+   {
+    "node": "H2O_p12_t06_x4",
+    "pressure_pa": 100.0,
+    "temperature_k": 250.0,
+    "water_fraction": 0.5,
+    "seconds": 9.0
+   },
+   {
+    "node": "H2O_p12_t11_x3",
+    "pressure_pa": 100.0,
+    "temperature_k": 375.0,
+    "water_fraction": 0.2,
+    "seconds": 8.93
+   },
+   {
+    "node": "H2O_p18_t00_x4",
+    "pressure_pa": 3162.2776601683795,
+    "temperature_k": 100.0,
+    "water_fraction": 0.5,
+    "seconds": 6.43
+   },
+   {
+    "node": "H2O_p18_t06_x3",
+    "pressure_pa": 3162.2776601683795,
+    "temperature_k": 250.0,
+    "water_fraction": 0.2,
+    "seconds": 6.46
+   },
+   {
+    "node": "H2O_p18_t11_x4",
+    "pressure_pa": 3162.2776601683795,
+    "temperature_k": 375.0,
+    "water_fraction": 0.5,
+    "seconds": 7.75
+   },
+   {
+    "node": "H2O_p22_t00_x0",
+    "pressure_pa": 31622.776601683792,
+    "temperature_k": 100.0,
+    "water_fraction": 0.0,
+    "seconds": 6.03
+   },
+   {
+    "node": "H2O_p24_t01_x2",
+    "pressure_pa": 100000.0,
+    "temperature_k": 125.0,
+    "water_fraction": 0.05,
+    "seconds": 2.7
+   },
+   {
+    "node": "H2O_p26_t02_x4",
+    "pressure_pa": 316227.7660168379,
+    "temperature_k": 150.0,
+    "water_fraction": 0.5,
+    "seconds": 1.81
+   },
+   {
+    "node": "H2O_p24_t00_x3",
+    "pressure_pa": 100000.0,
+    "temperature_k": 100.0,
+    "water_fraction": 0.2,
+    "seconds": 3.18
+   },
+   {
+    "node": "CO2_p22_t00_x0",
+    "pressure_pa": 31622.776601683792,
+    "temperature_k": 100.0,
+    "water_fraction": null,
+    "seconds": 11.1
+   },
+   {
+    "node": "CO2_p26_t02_x0",
+    "pressure_pa": 316227.7660168379,
+    "temperature_k": 150.0,
+    "water_fraction": null,
+    "seconds": 4.88
+   },
+   {
+    "node": "O3_p22_t00_x0",
+    "pressure_pa": 31622.776601683792,
+    "temperature_k": 100.0,
+    "water_fraction": null,
+    "seconds": 5.77
+   },
+   {
+    "node": "O3_p26_t02_x0",
+    "pressure_pa": 316227.7660168379,
+    "temperature_k": 150.0,
+    "water_fraction": null,
+    "seconds": 5.44
+   }
+  ],
+  "sample_wall_s": 11.5,
+  "by_part": {
+   "water_fractions_above_005_below_1e4_pa": {
+    "nodes": 480,
+    "mean_seconds": 8.1575
+   },
+   "water_at_150_k_or_less_above_3e4_pa": {
+    "nodes": 75,
+    "mean_seconds": 3.43
+   },
+   "co2_at_150_k_or_less_above_3e4_pa": {
+    "nodes": 15,
+    "mean_seconds": 7.99
+   },
+   "o3_at_150_k_or_less_above_3e4_pa": {
+    "nodes": 15,
+    "mean_seconds": 5.605
+   }
+  },
+  "routine_set": {
+   "nodes": 1683,
+   "process_seconds": 14126,
+   "minutes_on_16": 14.7,
+   "basis": "the build of 5 December: 1,659 nodes in 870.3 s on 16 processes, the machine's load at most 16.1 during that work's passes (lab/validation/longwave_fit_tool.json, costs)"
+  },
+  "nodes_the_routine_set_leaves_out": {
+   "nodes": 585,
+   "process_seconds": 4377,
+   "minutes_on_16": 4.6,
+   "basis": "each part's count times the mean of its timed nodes; timed beside other work on about eight processes, so that the figure leans high"
+  },
+  "every_node": {
+   "nodes": 2268,
+   "process_seconds": 18503,
+   "minutes_on_16": 19.3,
+   "bytes": 4935168,
+   "megabytes": 4.9,
+   "with_the_built_table_adopted": "the 585 nodes the routine set leaves out, about 4.6 minutes on 16 processes, and the adoption's 14 s"
+  },
+  "reading": "[calc] a build of every node, 2,268, takes about 18,500 process-seconds, 19 minutes on 16 processes, and 4.9 MB of nodes; the routine set's 1,683 take 14.7 minutes of it and 3.7 MB; with the built table's nodes adopted the whole grid takes the remaining 585, under 5 minutes"
+ },
+ "two_worlds": {
+  "tag": "[code; calc]",
+  "open_moon": {
+   "what": "the Open Moon: every column of the 60 snapshots of the hourly rerun of year 30 of `base`, the states of lab/validation/longwave_fit_tool.json's lunar pass",
+   "columns": 122880,
+   "columns_outside_the_range": 0,
+   "columns_on_a_node_the_routine_set_leaves_out": 0,
+   "scan_seconds_on_16_processes": 4.5,
+   "states": {
+    "surface_pressure_pa": [
+     104255.28298328831,
+     122777.89893990151
+    ],
+    "layer_temperature_k": [
+     165.88246345136497,
+     311.89167320695265
+    ],
+    "surface_temperature_k": [
+     295.73049914719945,
+     315.91067966230895
+    ],
+    "specific_humidity": [
+     0.0,
+     0.02541218658980037
+    ]
+   },
+   "nodes_taken": {
+    "count": 224,
+    "by_gas": {
+     "H2O": 116,
+     "CO2": 54,
+     "O3": 54
+    },
+    "outside_the_routine_set": 0,
+    "pressure_pa": [
+     1.778,
+     177827.941
+    ],
+    "temperature_k": [
+     150.0,
+     325.0
+    ],
+    "water_fraction": [
+     0.0,
+     0.05
+    ],
+    "process_seconds": 1773,
+    "megabytes": 0.49
+   },
+   "fluxes_on_every_2000th_column": {
+    "columns": 62,
+    "recorded_pass_equals_this_code_on_the_copied_table": true,
+    "largest_difference_from_the_recorded_pass_w_m2": 0.0,
+    "product_equals_cache": true,
+    "this_code_equals_the_kernels_class": true,
+    "largest_difference_built_from_copied_table_w_m2": 1.1368683772161603e-13
+   }
+  },
+  "earth_control": {
+   "what": "the Earth control: every column of the 60 records of the Earth fit, read anew from the run earth_fixed_kuo as that record's Earth pass read them",
+   "columns": 122880,
+   "columns_outside_the_range": 0,
+   "columns_on_a_node_the_routine_set_leaves_out": 0,
+   "scan_seconds_on_16_processes": 3.7,
+   "states": {
+    "surface_pressure_pa": [
+     57941.60383727039,
+     108399.86826786894
+    ],
+    "layer_temperature_k": [
+     183.86358652351873,
+     319.53318788111585
+    ],
+    "surface_temperature_k": [
+     168.18267797427666,
+     319.6072776607724
+    ],
+    "specific_humidity": [
+     0.0,
+     0.02425633517103717
+    ]
+   },
+   "nodes_taken": {
+    "count": 454,
+    "by_gas": {
+     "H2O": 234,
+     "CO2": 110,
+     "O3": 110
+    },
+    "outside_the_routine_set": 0,
+    "pressure_pa": [
+     1.778,
+     177827.941
+    ],
+    "temperature_k": [
+     175.0,
+     325.0
+    ],
+    "water_fraction": [
+     0.0,
+     0.05
+    ],
+    "process_seconds": 3820,
+    "megabytes": 0.99
+   },
+   "fluxes_on_every_2000th_column": {
+    "columns": 62,
+    "recorded_pass_equals_this_code_on_the_copied_table": true,
+    "largest_difference_from_the_recorded_pass_w_m2": 0.0,
+    "product_equals_cache": true,
+    "this_code_equals_the_kernels_class": true,
+    "largest_difference_built_from_copied_table_w_m2": 1.1368683772161603e-13
+   }
+  },
+  "both": {
+   "nodes": 514,
+   "by_gas": {
+    "H2O": 264,
+    "CO2": 125,
+    "O3": 125
+   },
+   "outside_the_routine_set": 0,
+   "process_seconds": 4396,
+   "minutes_on_16": 4.6,
+   "megabytes": 1.12,
+   "basis": "a node's seconds by its gas and pressure from the sized sample of 5 December (24 nodes at 250 K); at the build's mean of 8.4 s a node, 4,314 process-seconds"
+  },
+  "nodes_counted_as": "the corners ck.CKLongwave.ensure asks of each sublayer: water's by pressure, temperature and vapour fraction, and the same pressure and temperature corners for CO2 and for O3, ozone's whether or not a column holds ozone",
+  "reading": "[calc] the two worlds' 245,760 columns take 514 nodes between 1.8 Pa and 1.8e5 Pa, 150 and 325 K and water fractions up to 0.05, every one in the routine set, and no column lies beyond the tables' range. Built alone they would take about 4.6 minutes on 16 processes and 1.1 MB"
+ },
+ "fluxes": {
+  "tag": "[code]",
+  "what": "the net flux at every half level on every 2000th column of each world, 62 columns each, four ways: this code on the copied table against the pass recorded on 5 December, which read that table; this code on the built table's cache against the trial product; and this code against the kernel's own class on the built table's cache",
+  "open_moon": {
+   "columns": 62,
+   "recorded_pass_equals_this_code_on_the_copied_table": true,
+   "largest_difference_from_the_recorded_pass_w_m2": 0.0,
+   "product_equals_cache": true,
+   "this_code_equals_the_kernels_class": true,
+   "largest_difference_built_from_copied_table_w_m2": 1.1368683772161603e-13
+  },
+  "earth_control": {
+   "columns": 62,
+   "recorded_pass_equals_this_code_on_the_copied_table": true,
+   "largest_difference_from_the_recorded_pass_w_m2": 0.0,
+   "product_equals_cache": true,
+   "this_code_equals_the_kernels_class": true,
+   "largest_difference_built_from_copied_table_w_m2": 1.1368683772161603e-13
+  },
+  "reading": "[code] at the same tables the results stand as they were, to the bit: the changed reference returns the recorded pass's fluxes, a read through the product returns the cache's, and gas_tables.Longwave returns ck.CKLongwave's. The built and the copied tables, whose nodes differ in their last bits, part by 1.1e-13 W/m2 at most on these columns"
+ },
+ "first_instance": {
+  "tag": "[int]",
+  "can_the_built_table_be_registered_as_it_stands": true,
+  "because": "its folder bears the key the lab's inputs give; the kernel that built it bears this branch's hashes; the environment stands as it stood; sixteen of its nodes, the first and the last written among them, computed anew, equal its files byte for byte; and the lab's two worlds lie within its range and on its nodes",
+  "takes": "the author's word, and then one command on the compute machine, about 15 seconds: python -m worldlab tables build --adopt <the built table's folder>, which files products/gas-tables/22cc13ace4f9ea27 in the lab's store with the adoption stated in its record, and leaves the folder as it is",
+  "what_it_leaves_out": "the 585 nodes of water fractions above 0.05 below 1e4 Pa and of 150 K or less above 3e4 Pa: a column that takes one is refused on this product, where the cache computed the node on first use"
+ },
+ "limits": [
+  "the nodes outside the routine set were timed once each, twenty of 585, beside other work; the routine set's cost is one build's",
+  "the adoption's check computed 16 of 1,683 nodes anew; equal bytes on them are evidence for the others, which were left uncomputed",
+  "the two worlds are the states of two runs, 60 snapshots and 60 records; another run of the same worlds, or a warmer or colder state, may take other nodes",
+  "the fluxes were compared on 62 columns of each world; the whole passes were left as recorded",
+  "the keys hold on the compute machine's environment class; the laptop's lab environment holds the same class today (Python 3.13, numpy 2.5, scipy 1.18), and its store and the tool's cache there hold no table"
+ ],
+ "raw_output": {
+  "where": "agents/gas_tables on the compute machine: checkout/ (the branch's code as sent), scripts/, out/probe.json, logs/, cache/ (the line lists parsed there, 32 MB), timing/ (the twenty timed nodes) and store/ (the trial product, 3.8 MB)",
+  "only_copy": "the trial product and the timed nodes lie on the compute machine alone; the probe rebuilds them in a minute"
+ }
+}

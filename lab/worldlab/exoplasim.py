@@ -38,10 +38,10 @@ from pathlib import Path
 
 import numpy as np
 
-from . import derive, sunlight
+from . import derive, registry, sunlight
 from .data import DataError
 from .geography import REFERENCE_LEVELS, ModelSurface
-from .spec import LAB, SpecError
+from .spec import LAB, Library, SpecError
 
 ARCHIVE = LAB.parent / 'upstream' / 'exoplasim-3.4.2.tar.gz'
 PINS = LAB.parent / 'models' / 'pins.sha256'
@@ -54,6 +54,7 @@ NAMELISTS = ('plasim_namelist', 'planet_namelist', 'radmod_namelist', 'rainmod_n
              'carbonmod_namelist', 'glacier_namelist', 'hurricane_namelist', 'fluxmod_namelist', 'miscmod_namelist',
              'aero_namelist')
 EARTH_RADIUS_M = 6371220.0           # ExoPlaSim's unit of radius (world_spec.md, rule 7)
+AIR_CLASS = ('air-majority-gas', 'air-condensable')   # the registry's entries a run is held to as it is written
 # ExoPlaSim's own molar masses, g/mol, and gas constant, from which configure computes GASCON
 # (exoplasim/__init__.py:25-34, 2575-2581); its CO2 takes 44.01 g/mol, the lab's derivations 44.0095.
 MOLAR_MASS = {'N2': 28.0134, 'O2': 31.9988, 'Ar': 39.948, 'CO2': 44.01}
@@ -1301,8 +1302,21 @@ def model_surfaces(resolution: str, *, albedo_map: bool, archive: Path = ARCHIVE
     return out
 
 
+def air_class(scenario: dict, *, overrides: dict | None = None, entries: list | None = None) -> dict:
+    """The registry's two entries on the class of air PlaSim is adapted for, nitrogen-oxygen air with water as its
+    condensable (`AIR_CLASS`), evaluated on a scenario's air: the checks, once neither entry stops the run, and
+    registry.Refused where one does and `overrides` holds no justification under its id. `entries` are the
+    registry's, read from the lab's own file where none are given. The registry's other ExoPlaSim entries wait for
+    the reach report of plan stage 6, which evaluates them with the calibrations' envelopes."""
+    held = [e for e in (Library().registry() if entries is None else entries) if e['id'] in AIR_CLASS]
+    q = dict(air_majority_gas=derive.majority_gas(scenario), air_condensable=derive.condensable(scenario))
+    checks = registry.evaluate(held, 'exoplasim', dict(q=q, world={}, scenario=scenario, settings={}), overrides)
+    return registry.require(checks, scenario.get('id', 'the scenario'))
+
+
 def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrations: Calibrations,
-              surface: ModelSurface | None = None, archive: Path = ARCHIVE, manifest=None, store=None) -> dict:
+              surface: ModelSurface | None = None, archive: Path = ARCHIVE, manifest=None, store=None,
+              overrides: dict | None = None) -> dict:
     """Write a GCM run's input files into `folder`, a new or empty folder: its namelists, the star's two files, its
     surface files, and the curved air's, the longwave correction's and the rain's tables where its switches read
     them. A world of pinned heights takes `surface`, its scenario's surface on the run's grid
@@ -1314,10 +1328,14 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
     (`derive.levels`), the surface's kind and land shares, and with the simplified Betts-Miller scheme its settings
     (`betts_miller`), with the nonlocal boundary layer its two parts (`nonlocal_layer`), with a regressing equinox
     its period and count (`equinox_regression`), with the cold cloud's factors the factors and the layers they
-    are laid on, and with a longwave correction of another exponent than 4 that exponent."""
+    are laid on, and with a longwave correction of another exponent than 4 that exponent.
+    Before any file is made the scenario's air is held to the class the model is adapted for (`air_class`): a run
+    of an air outside it is refused (registry.Refused) unless `overrides` states a justification under the entry's
+    id, and the record keeps the entries checked and those overridden (`registry`)."""
     folder = Path(folder)
     if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
         raise SpecError(f'{folder}: a run is written into a new or empty folder')
+    air = air_class(scenario, overrides=overrides)
     geometry, where = world.get('surface', {}).get('geometry'), world.get('id', 'the world')
     nlat = next(n for n, t in derive.TRUNCATION_BY_LATITUDES.items() if t == derive.truncation(run['resolution']))
     if geometry == 'model-default':
@@ -1354,6 +1372,7 @@ def write_run(folder: Path, world: dict, scenario: dict, run: dict, *, calibrati
     record = dict(files={}, switches=resolve(run, calibrations, world), first_run=calibrations.first_run,
                   sunlight=dict(top_w_m2=top.w_m2, scale=top.scale, basis=top.basis), levels=level_set)
     record['rayleigh_scale'] = dict(zip(('value', 'basis'), rayleigh_scale(scenario, calibrations)))
+    record['registry'] = dict(checked=air['checked'], overridden=air['overridden'])
     if record['switches']['convection'] == 'betts_miller':
         record['betts_miller'] = betts_miller(run, world, scenario)
     if record['switches']['boundary_layer'] == 'nonlocal':

@@ -18,6 +18,7 @@ R_GAS = 8.314462618                      # J mol-1 K-1, CODATA 2018
 MOLAR_MASS = {'N2': 28.0134, 'O2': 31.9988, 'Ar': 39.948, 'CO2': 44.0095}             # g/mol
 CM1_EARTH_G = 9.81                       # CM1's and Morrison's Earth gravity
 STANDARD_G = 9.80665
+WATER = 'H2O'                            # the condensable of a scenario that states none: the one the models hold
 # A stated value must lie this close to its derivation (world_spec.md, rule 2), relatively; a breach refuses.
 TOLERANCE = {'gravity_m_s2': 2e-3, 'solar_day_days': 1e-5, 'sidereal_year_days': 1e-4, 'sidereal_period_days': 1e-6}
 
@@ -42,6 +43,7 @@ def planet(world: dict, scenario: dict, *, exoplasim: dict | None = None) -> dic
     record = dict(gravity_m_s2=g, rotation_rate_rad_s=rotation_rate(world), solar_day_days=day,
                   exoplasim_rotationperiod_days=exoplasim_rotationperiod_days(world),
                   partial_pressures_bar=pressures, mole_fractions=fractions, molar_mass_g_mol=molar_mass,
+                  air_majority_gas=majority_gas(scenario), air_condensable=condensable(scenario),
                   zgasw=zgasw(fractions), specific_gas_constant=specific_gas_constant(molar_mass),
                   capillary_factor=capillary_factor(g), soil_factor=None if day is None else soil_factor(day),
                   stated=stated)
@@ -192,6 +194,23 @@ def mole_fractions(scenario: dict) -> dict:
     if min(fractions.values()) < 0.0:
         raise SpecError(f'{scenario["id"]}: the stated gases exceed the total pressure, leaving {fractions}')
     return fractions
+
+
+def majority_gas(scenario: dict) -> str:
+    """The dry air's majority gas: the one of N2, O2, Ar and CO2 with the largest mole fraction (registry entry
+    air-majority-gas)."""
+    fractions = mole_fractions(scenario)
+    return max(fractions, key=fractions.get)
+
+
+def condensable(scenario: dict) -> str:
+    """The air's principal condensable: `air.condensable` where the scenario states it, and water, 'H2O', where it
+    leaves the field out, water being the one condensable the lab's models hold (registry entry air-condensable)."""
+    value = scenario['air'].get('condensable', WATER)
+    if not isinstance(value, str) or not value or value == 'unchosen':
+        raise SpecError(f'{scenario["id"]}: the air\'s condensable is a substance by name, such as "H2O", where the '
+                        f'scenario states {value!r}')
+    return value
 
 
 def partial_pressures_bar(scenario: dict) -> dict:

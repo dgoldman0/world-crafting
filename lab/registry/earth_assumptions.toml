@@ -1,6 +1,7 @@
-# The registry of Earth assumptions: a seed of thirty-one entries in draft schema 0 (lab/design/architecture.md,
+# The registry of Earth assumptions: a seed of thirty-three entries in draft schema 0 (lab/design/architecture.md,
 # "The registry of Earth assumptions and the reach report"). Ids are the defect log's (notes/defect_log.md) where
-# it has one; the rest are named by model. Conditions are all-of lists of tests on derived quantities (q),
+# it has one; the rest are named by model, and the two on the class of air the models are adapted for, which come
+# first, by the air. Conditions are all-of lists of tests on derived quantities (q),
 # specification fields (field), the run's settings (config: its model's defaults with the study's changes) or a
 # calibration's envelope (calibration). Tolerances are relative (rel_tolerance).
 # Thresholds marked "proposed" come from the design and await the author's decision before the reach report uses
@@ -12,6 +13,32 @@
 # state:  repaired | calibrated | bounded | open
 
 schema = "worldlab.registry/0"
+
+[[entry]]
+id = "air-majority-gas"
+model = "exoplasim, cm1"
+where = "plasim/src/p_earth.f90 (akap = 0.286, from which plasim.f90 takes the dry air's heat capacity as gascon/akap) and radmod.f90 (swr and lwr: water vapour, CO2 and ozone as the absorbers of an air otherwise transparent); CM1's constants.F (rd = 287.04 and cp = 1005.7 J/kg/K for the dry air whatever its composition) and RRTMG's tables, which take CO2 and O2 as mole fractions of an air of nitrogen and oxygen (the lab's patch 06)"
+form = "fit beyond its range"
+assumes = "a dry air of nitrogen and oxygen, in which argon, CO2 and other gases are minor; the entry tests that nitrogen or oxygen holds the largest mole fraction"
+when = [{ q = "air_majority_gas", ne = "N2" }, { q = "air_majority_gas", ne = "O2" }]
+effect = "unmeasured, since the lab holds no run of such an air: both models would compute an air of CO2 or of argon with the ratio of gas constant to heat capacity of Earth's diatomic air, CM1 with Earth air's gas constant as well, and each radiation scheme would read as a minor absorber, on lines broadened by nitrogen and oxygen, a gas that makes up most of the column"
+state = "open"
+action = "refuse"
+note = "with air-condensable the entry states the class of air the three-dimensional models are adapted for, nitrogen-oxygen air with water as its condensable (lab/design/architecture.md, What the lab is for), and refuses a scenario outside it until a model that handles it is adapted (the decision of 6 December 2026, lab/design/real_world_checks.md, section 8); the quantity is the gas of the largest mole fraction among the dry air's N2, O2, Ar and CO2 (worldlab.derive, majority_gas), so that an air of CO2, stated in ppm of the total, or of argon is refused and an air mostly of oxygen passes; the test draws no line on the second gas's share, so that an air of 40% nitrogen and 39% CO2 passes it, and a bound on a minor gas's share is a threshold still to set; CM1's case writer and job wrapper evaluate the entry with the registry's others, and ExoPlaSim's run writer evaluates it and air-condensable as it writes a run (worldlab.exoplasim, air_class), its other entries waiting for plan stage 6; the scenario's schema balances its air with N2 and holds no field for methane or another dry gas, and worldlab.derive refuses another balance before the registry is read; an air of steam alone, whose main gas condenses, takes its field with plan stage 9 (lab/design/world_spec.md, Fields still to add), whose derivation is to give H2O here; the reference radiation shares the bound, its gas tables holding CO2 broadened by air alone (notes/reference_radiation.md, section 1.5, item 2)"
+evidence = ["lab/design/architecture.md, What the lab is for", "lab/design/real_world_checks.md, sections 2 and 8", "notes/cm1.md, What a build still holds of a world", "notes/reference_radiation.md, section 1.5, item 2", "lab/tests/test_registry.py"]
+
+[[entry]]
+id = "air-condensable"
+model = "exoplasim, cm1"
+where = "PlaSim's one condensing tracer, water, with its vapour's gas constant (plasimmod.f90, RV = 461.51) and its saturation, cloud, convection and rain (rainmod.f90); CM1's vapour constant (constants.F, rv = 461.5) and its microphysics, each scheme written for water"
+form = "constant"
+assumes = "water as the air's condensable, and a minor part of the air"
+when = [{ q = "air_condensable", ne = "H2O" }]
+effect = "unmeasured, since the lab holds no run of such an air: a methane or CO2 that condenses would stay a dry gas in both models, which hold water's saturation curve, latent heats, cloud and rain alone"
+state = "open"
+action = "refuse"
+note = "the quantity is the scenario's air.condensable, and H2O where the scenario leaves the field out, water being the one condensable the models hold (worldlab.derive, condensable); every seed scenario leaves it out. A world such as Titan, whose nitrogen air rains methane, states it and is refused here while its majority gas passes air-majority-gas (lab/design/real_world_checks.md, section 2); a run of such a world that takes no condensation, as the dry-dynamics check held ready for Titan, goes ahead on an override that says so. Water as the air's main gas is the other entry's case"
+evidence = ["lab/design/architecture.md, What the lab is for", "lab/design/real_world_checks.md, sections 2 and 8", "lab/design/waterworlds.md, What the lab adds", "lab/tests/test_registry.py"]
 
 [[entry]]
 id = "A1"
