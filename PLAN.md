@@ -103,6 +103,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   serve every world of the Gaean class and every fitted correction rests on their exact version. The build of the
   whole range starts at the author's word once its machine time is measured. Methane and nitrous oxide, and a fast
   solver that reads the tables inside the GCM, stay later steps.
+- The Earth control stays the lab's one gate against measurement (the author's decision of 6 December 2026, on the
+  reading study `lab/design/real_world_checks.md`). Neither Titan nor Mars can test the ensemble's climate, since
+  methane and haze at 70 to 94 K on the one, and dust, CO₂ frost and a column a sixtieth of Earth's on the other,
+  lie outside the Gaean class and the lab's physics. A dry-dynamics run beside the wind profile that Huygens
+  measured on Titan, the one real world near the Open Moon in rotation, gravity and column mass, is held ready for
+  the day the Open Moon's damping is reopened or the gap series closes (2 to 4 days of work, about an hour for its
+  gate and 17 to 29 hours of machine time for each of two runs, each at the author's word). Mars stays the
+  illustration its seed was written for, the reference radiation keeps its floor at 100 K, and the registry gains
+  an entry on the air's majority gas and condensable.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
