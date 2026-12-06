@@ -145,12 +145,14 @@ def _air(scenario: str, **air) -> dict:
     return made
 
 
-def test_an_air_outside_nitrogen_oxygen_air_with_water_is_refused_for_both_models():
+def test_an_air_outside_nitrogen_oxygen_air_with_water_is_refused_for_both_models(tmp_path):
     """The two entries on the air's class refuse ExoPlaSim and CM1 for a dry air whose majority gas is other than
     nitrogen or oxygen and for an air whose condensable is other than water. Every seed scenario lies inside the
     class and stops on neither. An air of CO2, as Mars's own, and one of argon are refused by the first, an air
     mostly of oxygen passes it, and a nitrogen air that rains methane, as Titan's, is refused by the second alone.
-    An override with its justification lets a run past, and a context without the quantities stops, unevaluated."""
+    An override with its justification lets a run past, and a context without the quantities stops, unevaluated.
+    CM1 meets the entries on its case's context, and ExoPlaSim's run writer evaluates the two before it makes a
+    file."""
     from worldlab import derive
     entries = {e['id']: e for e in ENTRIES}
     majority, condensable = entries['air-majority-gas'], entries['air-condensable']
@@ -195,6 +197,17 @@ def test_an_air_outside_nitrogen_oxygen_air_with_water_is_refused_for_both_model
     past = registry.evaluate(ENTRIES, 'cm1', _context(air_majority_gas='CO2'),
                              {'air-majority-gas': "a test of the models' reach in an air of CO2"})
     assert past['stops'] == [] and [o['id'] for o in past['overridden']] == ['air-majority-gas']
+    # ExoPlaSim's run writer holds a run to the two entries, the rest of its entries waiting for plan stage 6
+    from worldlab import exoplasim as ex
+    assert ex.AIR_CLASS == ('air-majority-gas', 'air-condensable')
+    assert ex.air_class(LIB.scenario('earth/control'))['checked'] == list(ex.AIR_CLASS)
+    with pytest.raises(registry.Refused, match='air-majority-gas'):
+        ex.air_class(co2['scenario'])
+    held = ex.air_class(co2['scenario'], overrides={'air-majority-gas': 'a test of the writer'})
+    assert [o['id'] for o in held['overridden']] == ['air-majority-gas'] and held['stops'] == []
+    with pytest.raises(registry.Refused, match='air-condensable'):
+        ex.write_run(tmp_path / 'run', LIB.world('mars'), methane['scenario'], {}, calibrations=None)
+    assert not (tmp_path / 'run').exists()
     bare = _context()
     del bare['q']['air_majority_gas'], bare['q']['air_condensable']
     lacking = registry.evaluate(ENTRIES, 'cm1', bare)

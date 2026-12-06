@@ -39,8 +39,9 @@ check of the correlated-k scheme that a fit's record carries; its whole-spectrum
 collision-induced absorption and lacks ozone.
 
 The tables and their range (2026-12-06). The model is `gas_tables.Longwave` on a named product of the lab's store
-(atmosphere/radiative_convective/gas_tables.py; lab/worldlab/gas_tables.py), or on the tool's own cache, the source
-of every reading before that day, whose results at the same tables stay as they were to the bit. The tables span
+(atmosphere/radiative_convective/gas_tables.py; lab/worldlab/gas_tables.py), or on the tool's cache, which every
+reading before that day read where its work had turned it, and whose results at the same tables stay as they were
+to the bit. The tables span
 0.1 Pa to 3.2e5 Pa, 100 to 375 K and water fractions up to 0.5; the model refuses a column with a sublayer beyond
 them unless it was made with `beyond='hold'`, and `reference` returns each column's report as `range`, None for a
 column within the range. `identity` states the tables a model read: the product's key and the digest of its arrays,

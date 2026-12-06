@@ -404,6 +404,12 @@ def test_a_pass_reads_a_named_product_and_states_its_key_and_its_range(monkeypat
     assert one['range'] == two['range'] == dict(stated=record['range'], policy='refuse', justification=None, columns=8,
                                                 columns_outside=0, layers_outside=0, beyond=[], lacking=None)
     assert not (ck.CACHE / standin.TABLE_KEY).exists()                # the tool's own cache stays unread and unwritten
+    clear = dict(columns=8, columns_outside=0, layers_outside=0, beyond=[], lacking=None)
+    assert lf.range_scan(s, HALF, WORLD, SETTINGS, tables=tmp_path / 'product') == clear
+    assert lf.range_scan(s, HALF, WORLD, SETTINGS, model=gt.Longwave.from_product(tmp_path / 'product')) == clear
+    for both in (lf.range_scan, lf.reference_pass):               # the tables are named once, by folder or by model
+        with pytest.raises(ValueError, match='where both are given'):
+            both(s, HALF, WORLD, SETTINGS, tables=tmp_path / 'product', model=ck.CKLongwave(standin.tables()))
     alone = lr.reference(gt.Longwave.from_product(tmp_path / 'product'), WORLD, s['t'][3], s['ts'][3], s['q'][3],
                          s['ps'][3], s['land'][3], HALF)
     assert np.array_equal(one['net'][3], alone['net']) and alone['range'] is None
@@ -455,6 +461,38 @@ def test_a_sample_beyond_the_tables_range_is_refused_whole_and_held_only_with_a_
         assert lacking.value.report['lacking']['columns'] == 8
     with pytest.raises(gt.OutsideRange, match='the product leaves out'):          # a worker's own refusal crosses the pool
         lf._over(_refusing, 4, 2, 2)
+
+
+def test_the_command_line_names_the_tables_and_the_override_to_the_pass(tmp_path, capsys, monkeypatch):
+    """`--tables`, `--beyond-range` and `--justification` reach the reference pass as given, the refusal being
+    the default, and a pass that held a bound's value is stated on the command's output."""
+    seen = {}
+    held = dict(columns=4, columns_outside=1, layers_outside=2, lacking=None, beyond=[dict(
+        quantity='temperature_k', bound='upper', limit=375.0, layers=2, columns=1, furthest=380.0, by=5.0)])
+
+    def reference_pass(states, half, world, settings, **kw):
+        seen.update(kw)
+        return dict(range=held if kw['beyond'] == 'hold' else dict(columns_outside=0))
+
+    monkeypatch.setattr(lf, 'reference_pass', reference_pass)
+    monkeypatch.setattr(lf, 'product', lambda *a, **kw: dict(calibration=dict(land=[], sea=[]), lwcorr_dat=dict(text='')))
+    monkeypatch.setattr(lf.ls, 'half_levels', lambda run, output: HALF)
+    monkeypatch.setattr(lf.pl.Settings, 'from_run', classmethod(lambda cls, run, levels: SETTINGS))
+    monkeypatch.setattr(lf.ls, 'start_step', lambda restart: 1000)
+    monkeypatch.setattr(lf.ls, 'snapshot_states', lambda run, **kw: states())
+    monkeypatch.setattr(lf, 'source_record', lambda *a: {})
+    common = [str(tmp_path), '--snapshot', 'plasim_snapshot', '--restart', 'r', '--dry-pressure', '101325',
+              '--out', str(tmp_path / 'out'), '--ground', 'own', '--processes', '3']
+    assert lf.main(common) == 0
+    assert seen == dict(processes=3, tables=None, beyond='refuse', justification=None)
+    assert 'held beyond the range' not in capsys.readouterr().out
+    assert lf.main(common + ['--tables', 'STORE/products/gas-tables/0123456789abcdef', '--beyond-range', 'hold',
+                             '--justification', 'a warm tail of the sample']) == 0
+    assert seen == dict(processes=3, tables='STORE/products/gas-tables/0123456789abcdef', beyond='hold',
+                        justification='a warm tail of the sample')
+    assert 'held beyond the range: 2 layers in 1 of 4 columns' in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        lf.main(common + ['--beyond-range', 'warn'])
 
 
 @needs_table

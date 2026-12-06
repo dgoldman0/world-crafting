@@ -3,8 +3,13 @@ on a stand-in for the kernel (gas_tables_standin.py), so that they take no spect
 names, the stated range, the report at each bound and over a pass, the model's refusal and its override, a product
 that leaves nodes out, the cache's nodes on first use, the kernel's nodes computed into a folder, and a product's
 arrays read back equal to the cache's."""
+import hashlib
 import json
+import os
 import pickle
+import signal
+from concurrent.futures.process import BrokenProcessPool
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -183,6 +188,49 @@ def test_the_kernels_nodes_are_computed_into_a_folder_where_it_lacks_them(kernel
         assert np.array_equal(np.load(first['folder'] / f'{gt.node_name(*n)}.npy'), standin.k_of(*n))
 
 
+def _dies_on_the_third_pressure(job):
+    if job[1] == 2:
+        os.kill(os.getpid(), signal.SIGKILL)                     # as the machine's memory killer ends a worker
+    return standin.node(job)
+
+
+def test_a_worker_that_dies_ends_the_computation_with_its_pools_error(kernel, monkeypatch):
+    """One of two workers is killed at a node: the computation ends with the pool's error, where a pool that
+    waits for the lost node would hang the build under its lock, and the nodes already written stay."""
+    monkeypatch.setattr(ck, '_node', _dies_on_the_third_pressure)
+    nodes = [('CO2', ip, 0, 0) for ip in range(6)]
+    with pytest.raises(BrokenProcessPool):
+        gt.compute(kernel / 'made', nodes, processes=2, nice=0)
+    assert ck.CACHE == kernel / 'cache' / 'ck'                   # the kernel's cache is turned back
+    monkeypatch.setattr(ck, '_node', standin.node)
+    again = gt.compute(kernel / 'made', nodes, processes=2, nice=0)
+    assert 'CO2_p02_t00_x0' in again['computed'] and len(list(again['folder'].glob('CO2_*.npy'))) == 6
+
+
+def test_a_node_cut_short_or_of_another_form_reads_as_unsound(kernel, tmp_path):
+    path = standin.node(('O3', 4, 5, 0))
+    assert gt.sound(path)
+    for content in (b'', path.read_bytes()[:200], b'no array at all'):
+        (tmp_path / 'node.npy').write_bytes(content)
+        assert not gt.sound(tmp_path / 'node.npy')
+    for arr in (np.ones((ck.NB, ck.NG - 1)), np.full((ck.NB, ck.NG), np.nan), -np.ones((ck.NB, ck.NG))):
+        np.save(tmp_path / 'node.npy', arr)
+        assert not gt.sound(tmp_path / 'node.npy')
+    assert not gt.sound(tmp_path / 'absent.npy')
+
+
+def test_the_kernel_stands_byte_for_byte_as_it_came_from_terluna():
+    """ck.py, spectroscopy.py and optics.py hold the bytes python/provenance.json records for them from Terluna:
+    the product's key hashes the first two as the kernel, and the sky's optics hash all three into their own key,
+    so the change that added this module leaves them untouched."""
+    python = Path(gt.__file__).resolve().parents[2]
+    recorded = {f['path']: f for f in json.loads((python / 'provenance.json').read_text())['files']}
+    for name in ('ck.py', 'spectroscopy.py', 'optics.py'):
+        entry = recorded[f'atmosphere/radiative_convective/{name}']
+        assert 'terluna_sha256' not in entry and 'modified' not in entry
+        assert hashlib.sha256((python / entry['path']).read_bytes()).hexdigest() == entry['sha256']
+
+
 def test_a_products_arrays_read_back_equal_the_caches(kernel):
     """A read through a product against a read through the present cache, on the routine set: the same arrays for
     each gas, node by node and NaN where the set leaves a node out, and the same tables of the pairs."""
@@ -228,4 +276,10 @@ def test_a_product_is_refused_where_its_record_or_its_arrays_differ(kernel):
     node = folder / gt.NODES / standin.TABLE_KEY / f'{gt.node_name(*nodes[0])}.npy'
     np.save(node, 2.0 * np.load(node))
     with pytest.raises(ValueError, match="differ from its record's digest"):
+        gt.load(folder)
+    # a node of another shape under a record that names its bytes: the reader refuses the array itself
+    np.save(node, np.ones((ck.NB, 1)))
+    data = [(name, (folder / name).read_bytes()) for name in gt.product_files(record)]
+    path.write_text(json.dumps(dict(record, content_sha256=gt.content_sha256(data))))
+    with pytest.raises(ValueError, match='holds an array of shape'):
         gt.load(folder)

@@ -59,14 +59,15 @@ and why:
 
 The gas tables and their range (2026-12-06). The reference reads the correlated-k model's gas tables from a named
 product of the lab's store (`tables`, `--tables`: its folder, products/gas-tables/<key>; lab/worldlab/gas_tables.py)
-or, where none is named, from the tool's own cache, as every fit before that day did; a product states the key of
-the tables it rests on with the digest of their arrays (`reference.tables`). The tables span 0.1 Pa to 3.2e5 Pa,
+or, where none is named, from the tool's cache, wherever the caller has turned it, as every fit before that day
+did; a product states the key of the tables it rests on with the digest of their arrays (`reference.tables`). The tables span 0.1 Pa to 3.2e5 Pa,
 100 to 375 K and water fractions up to 0.5. A pass first lays every column out and counts the sublayers beyond
 that range, and it refuses a sample that holds any (gas_tables.OutsideRange, with the count by quantity and bound),
 after the lab's rule for a calibration's envelope: a value held at a bound is an extrapolation of unmeasured error,
 which the fit would take into its table. `beyond='hold'` with a `justification` is the override, under which the
-bound's value is held; the pass's result and the product then carry the count and the justification
-(`reference_range`). `range_scan` gives the count alone, with no flux computed, before a pass is asked for.
+bound's value is held; the pass then writes the count and the justification into its result, and `product` into
+the fit's record (`reference_range`). `range_scan` gives the count alone, with no flux computed, before a pass is
+asked for.
 
 The product is a JSON file whose `calibration` holds what `worldlab.exoplasim.Longwave` takes (the two rows, the
 temperatures, the half levels they are laid on and the exponent), with `lwcorr.dat` as the writer's `longwave_table`
@@ -315,12 +316,22 @@ def _over(work, count: int, processes: int, chunk: int) -> list:
     return [work(job) for job in jobs]
 
 
+def _tables(tables, model) -> dict | None:
+    """The tables a pass or a scan reads: a product's, from its folder `tables`; a `model`'s own; None for the
+    tool's cache. One of the two names them."""
+    if tables is not None and model is not None:
+        raise ValueError('the gas tables are named by a product\'s folder or by a model, where both are given')
+    return gt.load(tables) if tables is not None else getattr(model, 'tables', None)
+
+
 def range_scan(states: dict, half, world: lr.World, settings: pl.Settings, *, layout: str = 'power',
-               sublayers: int = lr.SUBLAYERS, processes: int = 1, tables: dict | None = None, chunk: int = 64) -> dict:
+               sublayers: int = lr.SUBLAYERS, processes: int = 1, tables=None, model=None, chunk: int = 64) -> dict:
     """The report of every column of the states against the gas tables' range, the columns laid out as a pass lays
     them and no flux computed: gas_tables.merge's count of the columns and sublayers beyond each bound, with the
-    furthest value. `tables` are a model's, whose product may leave nodes out."""
-    count = _columns(states, half, world, settings, layout, sublayers, tables=tables)
+    furthest value. `tables` is a product's folder, as `reference_pass` takes it, or `model` a model whose tables
+    are read; a product may leave nodes out, and the sublayers that take them are counted apart. With neither,
+    the range is the node grid's bounds alone."""
+    count = _columns(states, half, world, settings, layout, sublayers, tables=_tables(tables, model))
     try:
         parts = _over(_scan, count, processes, chunk)
     finally:
@@ -336,18 +347,19 @@ def reference_pass(states: dict, half, world: lr.World, settings: pl.Settings, *
     hold the ozone the copy holds, mko3's on the same temperatures.
 
     The gas tables are those of `tables`, a product's folder in the lab's store, or the tool's own cache where none
-    is named; a `model` given is read through its own tables, a gas_tables.Longwave under its own setting. The
+    is named; a `model` given in its place is read through its own tables, a gas_tables.Longwave under its own
+    setting. The
     pass first lays every column out and counts the sublayers beyond the tables' range, without a flux. With
-    `beyond` 'refuse' it refuses a sample that holds any (gas_tables.OutsideRange, carrying that count); 'hold'
+    `beyond` 'refuse' it refuses a sample that holds any (gas_tables.OutsideRange, with that count); 'hold'
     with a `justification` holds the bound's value there, and a sublayer on a node a product leaves out is refused
-    under either. The result carries the reference's identity with the tables read (longwave_reference.identity)
+    under either. The result holds the reference's identity with the tables read (longwave_reference.identity)
     and `range`: the range the tables state (`stated`), the setting (`policy`), the justification and the count of
     the columns as gas_tables.merge gives it."""
     start = time.time()
+    read = _tables(tables, model)
     if isinstance(model, gt.Longwave):
         beyond = model.beyond
     else:
-        read = model.tables if model is not None else None if tables is None else gt.load(tables)
         model = gt.Longwave(read, beyond=beyond)
     if beyond == 'hold' and not (justification and justification.strip()):
         raise ValueError("a pass that holds a bound's value beyond the tables' range states its justification")

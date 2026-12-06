@@ -13,7 +13,9 @@ temperatures from 100 to 375 K and, for water, five vapour fractions from 0 to 0
 N2-N2, O2-N2, O2-O2 and N2-H2O enter as tables by temperature. ck.py and spectroscopy.py are the kernel that computes
 a node, and they stay as they came from Terluna, byte for byte, so that the nodes of a product are the nodes the
 kernel has always written. This module files the kernel's nodes as a product, reads a product back, and holds what
-the kernel leaves out: the range and its report.
+the kernel leaves out: the range and its report. The pairs' tables are the one part computed here (`pair_tables`),
+by the lines ck.load computes them with, since the kernel makes them only as it loads a whole cache; the stage
+holds them equal to ck.load's own at each build whose nodes the kernel can load (`kernel_pairs`).
 
 A product is a folder that holds `tables.json`, its record; `nodes/<table key>/<gas>_pNN_tNN_xN.npy`, a file for
 each declared node as ck.py writes it; and `pairs/<pair>.npy`, each pair's table by temperature. The lab's stage
@@ -30,7 +32,7 @@ node that a product leaves out is counted apart, since the product holds no valu
 hold remains, which a product's record states (`pair_spans`): HITRAN's sets for a collision-induced pair span fewer
 temperatures in some bands than the tables do, and the kernel holds the nearest set's coefficient beyond them.
 
-The default. `Longwave` refuses a column with a layer beyond the range (OutsideRange, which carries the report),
+The default. `Longwave` refuses a column with a layer beyond the range (OutsideRange, whose `report` is the count),
 after the lab's rule for a calibration's envelope (lab/design/architecture.md, Principles, "Refusal with a reason"):
 a value held at a bound is an extrapolation whose error no check has measured, and a fit would take it into its
 table unseen. `beyond='hold'` is the override: the bound's value is held, as ck.py holds it, and the column's report
@@ -41,12 +43,15 @@ computes such a node on first use, as it did for every caller before this module
 from __future__ import annotations
 
 import contextlib
+import ctypes
 import hashlib
 import io
 import json
 import multiprocessing as mp
 import os
+import signal
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -357,7 +362,16 @@ def load(folder) -> dict:
     data = [(name, (folder / name).read_bytes()) for name in names]
     if content_sha256(data) != record['content_sha256']:
         raise ValueError(f"{folder}: its arrays differ from its record's digest")
-    arrays = {name: np.load(io.BytesIO(blob)) for name, blob in data}
+    arrays = {}
+    for name, blob in data:
+        shape = (ck.NB, ck.NG) if name.startswith(f'{NODES}/') else (ck.T_NODES.size, ck.NB, ck.NG)
+        try:
+            arrays[name] = np.load(io.BytesIO(blob))
+        except (OSError, ValueError, EOFError) as error:
+            raise ValueError(f'{folder}: {name} holds no array ({error})') from None
+        if arrays[name].shape != shape or not np.all(np.isfinite(arrays[name])):
+            raise ValueError(f'{folder}: {name} holds an array of shape {arrays[name].shape} or a value that is no '
+                             f'finite number, where the tables take {shape} finite values')
     gas = {m: np.full((ck.P_NODES.size, ck.T_NODES.size, ck.X_NODES.size if m == 'H2O' else 1, ck.NB, ck.NG), np.nan)
            for m in GASES}
     for name in record['nodes']['declared']['names']:
@@ -389,26 +403,51 @@ def _timed(job):
     return job, time.monotonic() - start
 
 
-def _lowered(nice: int):
-    """A worker's start: its priority lowered to `nice` where it stands above it."""
+def _worker_start(nice: int, parent: int):
+    """A worker's start: its priority lowered to `nice` where it stands above it, and its end tied to its
+    parent's (PR_SET_PDEATHSIG, where the system has it), so that a computation that is killed leaves no worker
+    behind holding what it inherited, a build's lock among it; a worker whose parent died before the tie exits."""
     os.nice(max(0, nice - os.nice(0)))
+    try:
+        ctypes.CDLL(None, use_errno=True).prctl(1, signal.SIGKILL)
+    except (OSError, AttributeError):
+        pass
+    if os.getppid() != parent:
+        os._exit(70)
+
+
+def sound(path) -> bool:
+    """Whether a file holds a node as the kernel writes it: an array of (bands, g) finite values, none below
+    zero. A file cut short, as a stopped machine leaves it, reads as unsound."""
+    try:
+        arr = np.load(path)
+    except (OSError, ValueError, EOFError):
+        return False
+    return arr.shape == (ck.NB, ck.NG) and bool(np.all(np.isfinite(arr)) and np.all(arr >= 0.0))
 
 
 def compute(folder, nodes, *, processes: int = 1, nice: int = 10, report=None) -> dict:
     """The kernel's nodes for `nodes`, written into `folder/<table key>/` where the folder lacks them, on
     `processes` processes at priority `nice`, the costly low pressures first as ck.build orders them. Returns the
-    folder of the nodes, the names computed with each one's seconds, and the wall time."""
+    folder of the nodes, the names computed with each one's seconds, and the wall time. A worker that dies ends
+    the computation with its pool's error, and the nodes already written stay."""
     nodes = checked_nodes(nodes)
     start = time.monotonic()
     with _kernel_writes_to(folder) as target:
         jobs = sorted((n for n in nodes if not (target / f'{node_name(*n)}.npy').is_file()), key=lambda n: n[1])
         done = {}
         if processes > 1 and len(jobs) > 1:
-            with mp.get_context('fork').Pool(min(processes, len(jobs)), initializer=_lowered, initargs=(nice,)) as pool:
-                for n, (job, seconds) in enumerate(pool.imap_unordered(_timed, jobs, chunksize=1), 1):
+            pool = ProcessPoolExecutor(min(processes, len(jobs)), mp_context=mp.get_context('fork'),
+                                       initializer=_worker_start, initargs=(nice, os.getpid()))
+            try:
+                futures = [pool.submit(_timed, job) for job in jobs]
+                for n, future in enumerate(as_completed(futures), 1):
+                    job, seconds = future.result()
                     done[node_name(*job)] = round(seconds, 2)
                     if report is not None and (n % 50 == 0 or n == len(jobs)):
                         report(f'gas tables: {n}/{len(jobs)} nodes')
+            finally:
+                pool.shutdown(wait=True, cancel_futures=True)     # a failure leaves no node waiting to start
         else:
             for job in jobs:
                 done[node_name(*job)] = round(_timed(job)[1], 2)
@@ -429,6 +468,17 @@ def pair_tables() -> dict:
     return out
 
 
+def kernel_pairs(folder) -> dict | None:
+    """The pairs' tables as the kernel itself computes them, by ck.load on the nodes of `folder/<table key>/`: the
+    check of `pair_tables` at a build. None where the folder lacks a node of the kernel's routine set, without
+    which ck.load reads no cache."""
+    with _kernel_writes_to(folder):
+        try:
+            return ck.load()['cia']
+        except FileNotFoundError:
+            return None
+
+
 def pair_spans() -> list:
     """The temperatures that each pair's HITRAN sets span, band by band within the tables' wavenumbers. Beyond a
     span the kernel holds the nearest set's coefficient (spectroscopy.CollisionInduced.coefficient), so a pair's
@@ -441,11 +491,11 @@ def pair_spans() -> list:
             if band['hi'] > low and band['lo'] < high]
 
 
-def write_pairs(folder) -> list:
-    """The pairs' tables written into `folder/pairs/`; returns their names."""
+def write_pairs(folder, tables: dict | None = None) -> list:
+    """The pairs' tables, `pair_tables`' where none are given, written into `folder/pairs/`; returns their names."""
     target = Path(folder) / PAIRS
     target.mkdir(parents=True, exist_ok=True)
-    tables = pair_tables()
+    tables = pair_tables() if tables is None else tables
     for name, arr in tables.items():
         np.save(target / f'{name}.npy', arr)
     return list(tables)

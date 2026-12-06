@@ -28,10 +28,12 @@ and under such air ([waterworlds.md](waterworlds.md)). A scenario of steam alone
 runs in a one-dimensional column of the lab's own, and the adapted three-dimensional models exclude it, as they
 exclude scenarios whose air is dominated by CO2 or CH4, whose surface pressure reaches several bar, or whose
 condensables are other than water; the registry refuses each of these for the three-dimensional models until one
-that handles it is adapted. Two entries of the registry's seed carry that rule since 6 December 2026:
+that handles it is adapted. Two entries of the registry's seed state that rule since 6 December 2026:
 `air-majority-gas` refuses a dry air whose majority gas is other than nitrogen or oxygen, and `air-condensable` an
-air whose condensable is other than water. An air of steam alone joins the first with its scenario field (plan.md,
-stage 9), and a surface pressure of several bar has no entry yet.
+air whose condensable is other than water. CM1's case writer and job wrapper evaluate them with the registry's
+other entries, and ExoPlaSim's run writer evaluates these two as it writes a run, the rest of its entries waiting
+for plan.md's stage 6. An air of steam alone joins the first with its scenario field (plan.md, stage 9), and a
+surface pressure of several bar has no entry yet.
 
 The lab runs from the command line on one shared machine. Its stages are plain Python functions, which the
 lab's runner, a small local service, calls in the order the stage graph sets; the command line is the
@@ -541,7 +543,7 @@ registry reports a `calibration` test as unevaluated, and the adapter takes the 
 script that prepares a run.
 
 **The gas tables of the reference radiation** are a standing product of the lab's toolkit (the author's decision of
-6 December 2026): the correlated-k tables of water vapour, CO2 and ozone, with the collision-induced pairs' tables,
+6 December 2026, `PLAN.md` on main): the correlated-k tables of water vapour, CO2 and ozone, with the collision-induced pairs' tables,
 on which every fitted longwave correction rests and which serve every world of nitrogen–oxygen air with water as
 its condensable.
 
@@ -552,12 +554,16 @@ its condensable.
   product's header with the gases, the bands and g-points, the node axes and the declared nodes, the range and a
   digest of the arrays.
 - **The key** hashes the kernel's modules, the spectroscopic files as read and checked against the tool's record
-  of inputs, the kernel's key of the table, the tables' settings with the declared nodes, and the environment's
-  class. The modules that file and read the nodes leave their values as the kernel wrote them and stay out of the
-  key, so a change to the range's report leaves a product current.
+  of inputs, the kernel's key of the table, the tables' settings with the declared nodes, the environment's class
+  and the record's schema. The modules that file and read the gases' nodes leave their values as the kernel wrote
+  them and stay out of the key, so a change to the range's report leaves a product current; the record states
+  their hashes. The pairs' tables are the tool's copy of the lines `ck.load` computes them with, and each build
+  whose nodes the kernel can load holds them equal to `ck.load`'s own to the bit.
 - **A build** keeps to the machine's budget, runs at its priority and resumes from the nodes its partial folder
-  holds. Nodes that the kernel computed earlier into a cache are adopted once a sample of them, computed anew,
-  equals the cache's files byte for byte, and the record states the cache's folder and the sample.
+  holds, one build of a key at a time; before it is filed the folder is swept of every file the record leaves
+  unnamed and read once as a reader reads it. Nodes that the kernel computed earlier into a cache are adopted once
+  a sample of them, computed anew, equals the cache's files byte for byte, and the record states the cache's
+  folder and the sample.
 - **A reader** takes the product of the key its own code and inputs give, or one named by key, so that a
   calibration's product states the key and the digest of the tables it was fitted against and that product stays
   in the store under it.

@@ -106,11 +106,12 @@ DE440s kernel restored by `python -m protection.fetch_inputs` and need jplephem,
 later that day (2.24), so that they pass there; and the lab's twelve of the films' coefficients, one of which reads
 Terluna's `glow.json` in place and skips where Terluna's checkout is absent. The lab's environment then collected 649
 here, and `make check` passed 1,072 of the 1,079 here and in `lab/tests/` and skipped seven.
-The gas tables' product and range brought twenty-one of the lab's own on 2026-12-06, on a stand-in for the tables'
-kernel that takes no spectroscopic input (`atmosphere/tests/gas_tables_standin.py`): eighteen of the node sets, the
-range, the report at each bound, the model's refusal and override and a product's arrays read back
-(`atmosphere/tests/test_gas_tables.py`), one of the reference's report and two of the pass on a named product and
-beyond the range; the product's stage is tested in `lab/tests/test_gas_tables.py`.
+The gas tables' product and range brought twenty-five of the lab's own on 2026-12-06, on a stand-in for the tables'
+kernel that takes no spectroscopic input (`atmosphere/tests/gas_tables_standin.py`): twenty-one of the node sets,
+the range, the report at each bound, the model's refusal and override, a product's arrays read back, a worker that
+dies and the kernel's bytes against `provenance.json` (`atmosphere/tests/test_gas_tables.py`), one of the
+reference's report and three of the pass on a named product, beyond the range and from the command line; the
+product's stage is tested in `lab/tests/test_gas_tables.py`.
 
 ## What still needs Terluna
 
