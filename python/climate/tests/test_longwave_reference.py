@@ -1,11 +1,13 @@
 """Tests of the reference column for a column of the GCM (climate/gcm/longwave_reference.py): the power lay-out
 keeps each layer's mean humidity and ozone, the temperature's line and the top; Terluna's lay-out, the named
-comparison, holds more vapour aloft; and, where the correlated-k table stands in the tool's cache, the surface's
-emissivity and the lay-outs' fluxes."""
+comparison, holds more vapour aloft; on a stand-in for the tables' kernel, each column's report against the gas
+tables' range and the tables a model read; and, where the correlated-k table stands in the tool's cache, the
+surface's emissivity and the lay-outs' fluxes."""
 import numpy as np
 import pytest
 
 from atmosphere.radiative_convective import thermodynamics as td
+from atmosphere.tests import gas_tables_standin as standin
 from climate.gcm import longwave_reference as lr
 from climate.gcm import plasim_longwave as pl
 from shared.constants import AVOGADRO
@@ -125,6 +127,35 @@ def test_the_worlds_gravity_sets_the_columns_mass():
     t, q, ps = moist(HALF10)
     col, _ = lr.column(lr.power_layout(t, q, ps, HALF10), MOON)
     assert np.isclose(col['layer_mass_kg_m2'].sum(), (ps - 1.0) / MOON.gravity) and np.all(col['g'] == MOON.gravity)
+
+
+def test_the_reference_states_each_columns_range_and_the_tables_it_read(monkeypatch, tmp_path):
+    """On the stand-in's tables: a column within the range reads `range` None; one whose lowest layer stands at
+    400 K is refused by the model, and under the override gives the fluxes the kernel's own class gives, which
+    holds the bound's value in silence, each with the report of the sublayers above 375 K. The identity states a
+    product by its key and the cache as the cache."""
+    standin.install(monkeypatch, tmp_path / 'cache' / 'ck')
+    tables = standin.tables()
+    t, q, ps = moist(HALF15)
+    inside = lr.reference(lr.gt.Longwave(tables), MOON, t, 305.0, q, ps, 0.0, HALF15)
+    assert inside['range'] is None and np.all(np.isfinite(inside['net'])) and inside['layers'] == 14 * 8 + 4 + 6
+    hot = t.copy()
+    hot[-1] = 400.0
+    with pytest.raises(lr.gt.OutsideRange, match='temperature above 375 K'):
+        lr.reference(lr.gt.Longwave(tables), MOON, hot, 305.0, q, ps, 0.0, HALF15)
+    held = lr.reference(lr.gt.Longwave(tables, beyond='hold'), MOON, hot, 305.0, q, ps, 0.0, HALF15)
+    kernel = lr.reference(lr.ck.CKLongwave(tables), MOON, hot, 305.0, q, ps, 0.0, HALF15)
+    assert np.array_equal(held['net'], kernel['net']) and held['range'] == kernel['range']
+    (row,) = held['range']['beyond']
+    assert (row['quantity'], row['bound'], row['limit']) == ('temperature_k', 'upper', 375.0)
+    assert 0 < row['layers'] == held['range']['outside'] <= 8 and 375.0 < row['furthest'] < 440.0
+    laid, col, extra = lr.laid_column(MOON, hot, q, ps, HALF15)
+    assert lr.column_range(col) == held['range'] and extra is None and laid['sublayers'] == 8
+    ident = lr.identity(lr.gt.Longwave(standin.tables(product=True)))
+    assert ident['tables'] == dict(stage='gas-tables', key='f' * 64, table_key=standin.TABLE_KEY, nodes=2268)
+    assert ident['table_key'] == standin.TABLE_KEY and len(ident['code_sha256']['gas_tables.py']) == 64
+    cache = lr.identity(lr.ck.CKLongwave(tables))['tables']
+    assert cache['table_key'] == standin.TABLE_KEY and cache['source'].startswith("the reference tool's cache")
 
 
 @needs_table

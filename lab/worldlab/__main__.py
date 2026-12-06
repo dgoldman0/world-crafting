@@ -11,6 +11,11 @@ ridge cases beside them (lab/design/terrain.md):
 
 <env> is the lab's Python environment (lab/local.toml, [roots] env), which holds netCDF4 for the forcing. `case` and
 `run` take `--override ID=justification` for a registry entry that stops the case, recorded with it.
+
+The gas tables of the reference radiation, a standing product of the toolkit (lab/worldlab/gas_tables.py):
+
+    PYTHONPATH=lab:python <env>/bin/python -m worldlab tables                     # the key, the range, the cost
+    PYTHONPATH=lab:python <env>/bin/python -m worldlab tables build [--nodes every] [--processes N] [--adopt FOLDER]
 """
 from __future__ import annotations
 
@@ -168,6 +173,29 @@ def read(args) -> int:
     return 0
 
 
+def tables(args) -> int:
+    from . import gas_tables                              # the reference radiation's tools load with the command
+    store = _store()
+    if args.action == 'build':
+        gas_tables.build(store, nodes=args.nodes, processes=args.processes, adopt=args.adopt,
+                         recompute=args.recompute)
+    found = gas_tables.show(store, nodes=args.nodes)
+    bounds = found['range']
+    print(f"gas tables, the {found['rule']} set of {found['nodes']} nodes: key {found['key'][:16]}, the kernel's table "
+          f"{found['table_key']}")
+    print(f"  range: {bounds['pressure_pa'][0]:g} to {bounds['pressure_pa'][1]:.4g} Pa, {bounds['temperature_k'][0]:g} "
+          f"to {bounds['temperature_k'][1]:g} K, water fraction {bounds['water_fraction'][0]:g} to "
+          f"{bounds['water_fraction'][1]:g}" + (f"; left out: {bounds['left_out']['which']}" if 'left_out' in bounds
+                                                else ''))
+    if found['stands']:
+        print(f"  stands in the store: {found['folder']}")
+    else:
+        cost = found['price']
+        print(f"  to build: {cost['nodes']} nodes, about {cost['minutes_on_16']:.0f} minutes on 16 processes and "
+              f"{cost['bytes'] / 1e6:.1f} MB ({cost['basis']}); the partial folder holds {found['partial_nodes']}")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog='python -m worldlab', description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest='command', required=True)
@@ -194,6 +222,14 @@ def main(argv=None) -> int:
     p.add_argument('study')
     p.add_argument('--override', action='append', metavar='ID=JUSTIFICATION')
     p.set_defaults(fn=plan)
+    p = sub.add_parser('tables')
+    p.add_argument('action', nargs='?', choices=('show', 'build'), default='show')
+    p.add_argument('--nodes', choices=('routine', 'every'), default='routine')
+    p.add_argument('--processes', type=int, help="the build's processes, the budget's threads where omitted")
+    p.add_argument('--adopt', type=Path, metavar='FOLDER',
+                   help="a table's folder of the kernel's cache, named by its key, whose nodes the build takes")
+    p.add_argument('--recompute', type=int, default=16, help='the adopted nodes computed anew as the check')
+    p.set_defaults(fn=tables)
     args = parser.parse_args(argv)
     try:
         return args.fn(args)

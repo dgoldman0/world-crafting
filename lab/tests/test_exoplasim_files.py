@@ -1622,6 +1622,7 @@ def test_the_seed_waterworld_runs_all_ocean_under_a_fixed_star(tmp_path):
     run = tmp_path / 'run'
     assert {p.name for p in run.iterdir()} == set(ex.NAMELISTS) | {'sun.dat', 'sun_hr.dat'}   # no surface files
     assert record['surface'] == {'kind': 'ocean', 'mask_land_share': 0.0}
+    assert record['registry'] == dict(checked=['air-majority-gas', 'air-condensable'], overridden=[])
     assert record['sunlight'] == dict(top_w_m2=pytest.approx(32.664 / 0.16 ** 2, rel=1e-9), scale=1.0, basis='scenario')
     assert record['switches']['sun_clock'] == 'plasim'           # patch 04's synodic clock replaces the fixed hour angle
     plasim, planet, radmod = (_entries((run / name).read_text())
