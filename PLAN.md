@@ -91,8 +91,10 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   the Open Moon's sunlight scale runs from 0.80, the array's deepest dimming, to 1.00, the Sun's light through the
   shield, while a study that seeks a star or an orbit for a world states its own range. A calibration that holds
   only near the state it was fitted on is fitted with the world held at the target, and the lock follows. The thin
-  sea and its test wait for the waterworld work. The stage is built within stage 5 of the lab's plan, and each of
-  its validation runs starts at the author's word.
+  sea and its test wait for the waterworld work. The stage is built within stage 5 of the lab's plan, and its
+  validation runs go in an accepted order, each at the author's word: the known answer on the Open Moon, the Earth
+  control from a cold start, the Open Moon from a cold start, then one round of hold, fit and lock, the last two
+  after the decision on the correction's form where it changes the Open Moon's table.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -837,12 +839,32 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     estimates a lock at 43 to 49 minutes where the accepted design takes 3.8 to 5 hours, and it finds the thin sea
     of little use on the Open Moon, whose air and vapour hold as much heat as its 50 m sea. The proposal was
     accepted the same day, with its decisions (the decisions list above; `lab` 2005051).
-  - **Open with the author:** the correction's form, on which a calculation of what rows held fixed leave by layer
-    on the three states was started on 6 December 2026 (no machine time), a change of patch 09 with its tests and
-    its Earth control to follow its result at the author's word; a second round under the table fitted on the held
-    state at a scale of 1.00 (29 minutes and 3 GB, then 11 minutes and 16 GB), set aside for now, since under rows
-    scaled with T⁴ its answer would again mix the table's form with the climate; which quantity of the design
-    moves should 300.3 K lie beyond the bound; and the order of the target stage's validation runs.
+  - **What followed.** The calculation on the correction's form was made the same day (next entry). A second round
+    under the table fitted on the held state stays set aside until that form is decided, and which quantity of the
+    design moves should 300.3 K lie beyond the bound stays the author's decision.
+- The form of the longwave correction was read on three lunar states on 6 December 2026 (`lab` 98e676e;
+  `lab/design/gap_series.md`, section 25; `lab/validation/longwave_correction_form.json`), by arithmetic with no
+  model run, against a criterion fixed beforehand: 2.5 W/m² in the mean at the top over land and over sea.
+  - **At the top, rows held fixed pass.** A table fitted on one of the states at 305.2, 300.2 and 289.5 K and
+    applied to the other two leaves 0.02 to 1.91 W/m² with its rows held fixed, and 5.7 to 15.4 W/m² with rows
+    scaled with T⁴, the form patch 09 applies; the bound holds up to an exponent of 0.19. Fixed rows add nothing
+    to the clear sky's response, where the table in force adds 0.91 W/m² per kelvin between the two warm states.
+  - **By layer, neither form holds.** Fixed rows leave 5.8 to 8.7 W/m² in the worst layer of a pair and scaled
+    rows 5.7 to 11.3. Fixed rows do worse in the three upper layers, by up to 7.3 W/m², since the scheme's error
+    there falls as the air cools, and they pass at the top through layers that offset one another.
+  - **The scale's estimate stands under every form.** A table fitted on the 300.2 K state asks for a sunlight
+    scale of 1.026, and the 305.2 K rows held fixed for 1.017, both beyond the Open Moon's bound of 1.00, with the
+    state and the cloud held and no run behind them.
+  - **Limits.** Each state formed in a run under the T⁴ form, so what the model does under fixed rows is unread.
+    Beside its line-by-line model on six columns of the warmest state the reference reads the outgoing infrared
+    0.8 to 1.5 W/m² high, the size of what fixed rows leave at the top.
+  - **Open with the author,** in three steps: the same arithmetic on the Earth control's two states that hold a
+    reference pass (under five minutes of machine time, no run); a selectable exponent as a patch 27 with its
+    namelist entry, 4 by default, with the fit tool's and the writer's part and their tests (about 9 minutes of
+    machine time and 15 GB for its verification, besides the check suite); and a pair of runs from one start at a
+    scale of 1.00, one in each form (about 32 minutes side by side and 3 GB each, then each run's table test at 11
+    minutes and 16 GB), with the Earth control's fifteen years under fixed rows beside them (26 minutes and a pass
+    of 6 minutes).
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
