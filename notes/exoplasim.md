@@ -834,6 +834,18 @@ clear share of patch 15 is 1, so the copy takes nothing from either. The land sh
 the correction's row, so sea ice takes the sea's. Terluna measured its copy against PlaSim's own heating, within
 0.01 K a day on cloud-free 3-day means.
 
+`python/climate/gcm/longwave_state.py` reads the state that the copy is set on from a run's raw output, and tests
+the copy against the run's clear-sky codes 104 and 102. The humidity in the output is a held field (defect log
+A10), so the reader works out its age at each record from the model's own step count, the restart's plus the
+header's. From a snapshot file it takes the snapshots whose humidity was renewed at their own step, whose
+temperature, pressure and fluxes are that step's too; from the mean output it estimates the state at a record's
+last step, with the temperature of the two intervals about it and the humidity renewed nearest it, within one
+step by default. Reproduction on the compute machine, 2026-12-05 (`lab/validation/longwave_fit_tool.json`): on the
+60 qualifying snapshots of the Open Moon's hourly rerun the copy stands 0.0024 W/m² from code 104 and 0.0003 W/m²
+from code 102 in the mean, 0.098 and 0.006 W/m² root mean square by column; on every record but each year's last
+of years 6 to 15 of the fixed-sea Earth run it stands 0.007 W/m² from code 104 in the global mean and 1.26 W/m²
+root mean square, the temperature there being a mean of 48 hours.
+
 `python/climate/gcm/surface_gust.py` and `surface_similarity.py` repeat `surflx`'s transfer on one column, as
 released and with patches 12 and 13, so that the patches' Fortran can be tested against them without the GCM.
 Reproduction: `surflx` from the patched source, compiled alone, gives their transfer coefficients to 10⁻¹⁰ ("The gust
