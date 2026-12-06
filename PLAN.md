@@ -127,8 +127,8 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   calibrations' loops are, with one start from a dark map and one from a bright map to show whether it has more
   than one settled state. Each run starts at the author's word.
 - The registry's rule on the class of air also bounds the minor gases (the author's decision of 6 December 2026):
-  beside the largest gas being nitrogen or oxygen, the two together hold a stated least share of the dry air, a
-  proposed value kept as data.
+  beside the largest gas being nitrogen or oxygen, the two together hold at least 0.95 of the dry air, a proposed
+  value kept as data (`lab` 2eea2d1).
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -971,10 +971,14 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **Cost of the tables, measured.** A build of every one of the 2,268 nodes takes about 19 minutes on 16
     processes and 4.9 MB; with this week's 1,683 nodes adopted, under 5 minutes; the part the two worlds use is
     514 nodes. This week's table can be registered as the first instance by one command of about 15 seconds.
-  - **Open with the author:** the registration of this week's table and the build of the remaining nodes; whether
-    the rule on the air's majority gas also bounds a minor gas's share, since an air of 40% nitrogen and 39% CO₂
-    passes today; and, noted for later, that a surface pressure of several bar has no entry and that a dry run of
-    a methane world, Titan's check, would take an override.
+  - **In the store.** At the author's word of 6 December 2026 the table rebuilt on 5 December was registered as
+    the first product (1,683 nodes, 15 s) and the whole grid built beside it (2,268 nodes, 585 computed in 305.5 s
+    on 16 processes, 5 MB), on the compute machine (`lab` fd48137; `lab/validation/gas_tables.json`). Fluxes on 62
+    columns of each world agree to the bit through the product and through the cache.
+  - **The minor gases.** The registry's third entry on the class of air refuses an air in which nitrogen and
+    oxygen together hold less than 0.95 of the dry air, a proposed value kept as data (`lab` 2eea2d1); the five
+    seed scenarios stand at 0.990. Noted for later: a surface pressure of several bar has no entry, and a dry run
+    of a methane world, Titan's check, would take an override.
 - The land's albedo was scoped on 6 December 2026 (`lab` 7ae6104; `lab/design/land_albedo.md`), by reading and
   arithmetic, with no run.
   - **What exists.** Terluna's true-colour ground is a rule set and a display texture in three visible channels,
