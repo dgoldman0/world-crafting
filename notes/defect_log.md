@@ -84,7 +84,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B15 | PlaSim | No CO₂ or O₂ in the shortwave bands | 10-14, 6a16d63 | `NGASBANDS` (`--gas-bands`, on), 55e5020 | With B14, 292.0 K (−2.9 K), 7.6% less rain | Fixed | R |
 | B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody that `solarini` lays on PlaSim's own wavelengths and integrates over the star file's: 0.274 for the unfiltered Sun, where PlaSim's Earth value is 1.0, and 0.214 for the Open Moon's filtered Sun; water continuum fitted on Earth | 09-25, 0a33f3c; the cause in the code 12-02, on the lab's Earth control | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration; an Earth-like control states `RAYSCALE` as the reciprocal of the coded coefficient, 3.6522 for the lab's Sun | Uncalibrated run passed 310 K; the Earth control at `RAYSCALE` 1 held 5.0 K more over years 6–10 than at 3.6522 | Calibrated on the Open Moon; restored by the stated scale on the Earth control; a patch to `solarini` is proposed | R, L |
 | B17 | PlaSim | Lacis–Hansen water absorptivity fitted to Earth's water paths | 09-29, be50d8b | `SWH2OSCALE` (1.292): calibration | Air absorbed 8 points too little; fix cut rain 18% | Calibrated | R |
-| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22); the lab's tool fitted two tables, which no run has read (12-05) | R, L |
+| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22); the lab's tool fitted two tables (12-05); under the one without the ground's term `base` settles 15.6 K colder, and the table leaves 10 W/m² at the top of that state (12-06, `lab` section 23) | R, L |
 | B19 | PlaSim | Liquid-water optics for all cloud | 10-17, 9e30a1f | `NICEOPT` (`--ice-optics`, off); for the cold cloud's water and crystals at the world's gravity, `ZICEWF` and `ZICERF` (1 on every level): the lab's series, patch 26, after Terluna's factors of 20 October 2026 (f9994921); `switches.cold_cloud`, off by default | High cloud's net warming 12.4 → 5.7 W/m² | Opt-in | R |
 | B20 | PlaSim | Saturation over liquid at all temperatures; Earth's spacing of the top levels | 10-17, 9e30a1f | None | High cloud starts at 136–149% of ice saturation | Open | R |
 | B21 | PlaSim, CM1 | Constant gravity and a thin shell in the dynamics | S | None | Not quantified; g is 5.4% lower at 48.6 km; the air over a square metre of ground exceeds p_s/g by about 12% | Open | S, V, P |
@@ -683,8 +683,8 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
 - **In the lab's fit** (L; `lab/validation/longwave_fit_tool.json`). The fit tool gives the ground its row or
   leaves the reflected share where `lwr` puts it (`python/climate/gcm/longwave_fit.py`, `ground`). On the 60
   snapshots of `base`'s hourly rerun the ground's row is +9.1 W/m² over sea and +0.9 W/m² over land, with −12.4
-  and −0.8 W/m² in the lowest layer; without the row the lowest layer takes −3.2 and +0.06 W/m². Both tables are
-  calculations that no run has read.
+  and −0.8 W/m² in the lowest layer; without the row the lowest layer takes −3.2 and +0.06 W/m². The run of
+  section 23 read the table without the row (B18); the table with it stays a calculation.
 
 ## (b) Earth constants, units, geometry and fitted forms in upstream code
 
@@ -1073,8 +1073,8 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   (`python/climate/gcm/longwave_fit.py`, with the copy of `lwr`, the reader of a run's state and the reference
   column beside it); it returns the Earth table of section 21 within 0.0004 W/m² and the by-layer errors of
   section 22 within 0.005 W/m². On the 122,880 columns of the 60 snapshots of `base`'s hourly rerun that hold
-  their own step's humidity (305.2 K), two tables were fitted on fifteen levels. Both run from +19.1 W/m² at
-  σ 0.211, with +12.6 at σ 0.119 and +4.6 in the top layer, to −12.8 and −12.1 W/m² at σ 0.686 and 0.768 over land
+  their own step's humidity (305.2 K), two tables were fitted on fifteen levels. Both run from +19.1 W/m² at σ
+  0.211, with +12.6 at σ 0.119 and +4.6 in the top layer, to −12.8 and −12.1 W/m² at σ 0.686 and 0.768 over land
   and −13.7 and −13.9 W/m² over sea. The first gives the ground +0.9 W/m² over land and +9.1 W/m² over sea, with
   −0.8 and −12.4 W/m² in the lowest layer; the second joins the ground's error to the lowest layer's, +0.06 and
   −3.2 W/m², and leaves the surface with `lwr`'s own net flux. At the fixed state each adds 1.7 W/m² to the
@@ -1085,7 +1085,30 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   line-by-line model on six of the columns the reference stands 1.5 W/m² low at the ground in the mean, 0.04 W/m²
   beyond the bound set beforehand for the ground's term, so by that rule the table without the term is the one for
   the next run; in the layer at σ 0.211, where the term is 19 W/m², the reference's own error reaches 3.2 to 4.5
-  W/m². Both tables are calculations that no run has read.
+  W/m². At that fit no run had read either table; the next entry records the first run under the second.
+- **The first run under a table of the power lay-out** (L; `lab/design/gap_series.md`, section 23;
+  `lab/validation/lunar_refit_run.json`). The twin runs' `base` was repeated from its own start with the table
+  without the ground's term as its one changed input (2026-12-06); the tool's copy returns the run's clear-sky
+  records within 0.006 W/m² in the mean, so the model applied the table as the copy does. Over years 26 to 30 the
+  run stands settled at 289.52 K, 15.59 K below `base`'s 305.11 K, where 12.5 W/m² over the twin runs' feedback of
+  1.4 to 1.7 W/m² per kelvin predicted 7.3 to 8.9 K. The vapour column falls from 402 to 114 kg/m², the cloud's
+  longwave effect by 8.0 W/m², of which 5.9 W/m² within the first year, its shortwave effect strengthens by 4.7
+  W/m² and the clear sky absorbs 2.6 W/m² less sunlight; the four levels from σ 0.12 to 0.44 cool by 24 to 29 K.
+  On that state the table leaves 10.3 W/m² at the top over land and 10.7 W/m² over sea, four times Terluna's
+  bound, and up to 7.1 W/m² in a layer (σ 0.317): its rows, each scaled with its layer's T⁴, sum to −7.1 W/m²
+  there and to +1.7 W/m² on `base`'s state, while the scheme's own shortfall against the reference grows from 1.7
+  to 3.4 W/m². The table's form thus supplied 0.56 W/m² per kelvin of the run's clear-sky response of 1.76, where
+  the reference's outgoing infrared changes by 0.64 W/m² per kelvin between the two states, and a table of this
+  form holds within the bound over about 4 K. The run's 0.80 W/m² per kelvin is that 1.76 less 0.51 from the
+  cloud's longwave effect and 0.46 from the absorbed sunlight, or 1.18 W/m² per kelvin where the first year's 5.9
+  W/m² count with the table's 12.5 W/m²; with the reference's 0.64 in place of `lwr`'s 0.75 and the table's 0.56,
+  at the same answers of cloud and sunlight, 0.1 or 0.5 W/m² per kelvin stays, so the table's scaling supplies
+  about half to seven tenths of the lunar GCM's restoring response between the two states [int]. A table fitted on
+  the new state (sha256 ffd1eb06…5b40) would send 10.4 W/m² more to space there, so at the sunlight scale of 0.938
+  the loop of fit and run moves toward colder states; the scale that holds 301 K under the table in force is
+  estimated between 0.98 and 1.03. One realization at T21 on fifteen levels in the twin runs' baseline
+  configuration, against a reference calculation; the sunlight search and the correction's form stay open with the
+  author.
 
 ### B19. PlaSim: liquid-water optics for all cloud (R; opt-in)
 

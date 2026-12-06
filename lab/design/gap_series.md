@@ -2188,6 +2188,78 @@ tests. At a fixed state such a table sends about 15 W/m² more infrared to space
 two to four runs of 20 to 30 model years, 1.4 to 2.1 hours each. A refit could give the ground a row, since `lwr`
 leaves the sea's reflected infrared, 9.7 W/m², with the ground. Each waits on the author's word.
 
+## 23. The lunar baseline run under the table of the power lay-out, 6 December 2026
+
+Section 22's refit was tried in one run of the GCM, under rules committed in the run's third year, before its output
+was opened (`1462e62`; the readings in `lab/validation/lunar_refit_run.json`): the twin runs' `base` repeated from its
+own start with `lwcorr.dat` alone replaced by the fit tool's table without the ground's term, which at `base`'s state
+sends 12.5 W/m² more infrared to space. Lab code and model code are unchanged.
+
+**The run and its integrity** [code; calc]. The two folders agree by hash in 23 of 24 input files and name one
+executable (build `61b9513f`); the table alone differs, with the hash fixed beforehand (b91b1c39…0fa5). Thirty yearly
+segments ran alone on 4 processes in 86 minutes, each with exit status 0 and every field finite, and year 30 wrote
+hourly snapshots inside the run, since the hourly rerun of `base` had returned its mean output byte for byte. On the
+60 snapshots that hold their own step's humidity the tool's copy with the run's table returns codes 104 and 102 within
+0.006 W/m² in each of twelve means, against a bound of 0.01, and stands 8.6 W/m² away under `base`'s table, so the
+model applied the table as the copy does.
+
+| Years 26 to 30 | Surface, K: globe; land; sea | Net flux at the top; absorbed sunlight; outgoing infrared, W/m² | Clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | Cloud cover; above σ 0.4 | Vapour, kg/m² | Rain; evaporation, mm/day | Ground's net infrared; sea's net heat, W/m² | Temperature at σ 0.04; 0.12; 0.21; 0.99, K | Humidity at σ 0.04; 0.12; 0.21, mg/kg |
+|---|---|---|---|---|---|---|---|---|---|
+| `base` | 305.11; 303.93; 307.00 | 0.14; 205.63; 205.49 | 234.10; 28.61; −24.72 | 0.452; 0.422 | 402.1 | 2.56; 2.57 | −8.69; 0.14 | 168.5; 199.9; 231.4; 304.1 | 0.04; 7.9; 202 |
+| `refit` | 289.52; 286.94; 293.65 | −0.02; 198.41; 198.43 | 219.06; 20.63; −29.39 | 0.584; 0.500 | 113.5 | 1.64; 1.64 | −35.83; 0.09 | 152.6; 175.6; 202.6; 288.2 | 0.00; 0.09; 6.1 |
+| Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03; 0.04 | 0.10; 0.27 | 0.20; 0.11; 0.10; 0.11 | 0.002; 0.13; 1.7 |
+
+**The run settles 15.6 K colder, twice the prediction** [calc; int]. By the twin runs' criterion the run is
+settled: the line of its surface temperature falls 0.05 K across years 26 to 30 under a net flux of −0.02 W/m².
+The rules predicted 7.3 to 8.9 K of cooling, 12.5 W/m² over the twin runs' 1.4 to 1.7 W/m² per kelvin; the run
+cooled by 15.59 K, which implies 0.80 W/m² per kelvin, and every reading of the list moved beyond twice `base`'s
+spread except the globe's net flux at the top and the surface's net heat, which balance in both runs. By the
+readings the cloud and the absorbed sunlight account for the cooling beyond the prediction (the clear-sky codes
+are single steps, C29). The clear sky's outgoing infrared fell by 15.0 W/m² against a table that adds 12.5 W/m²,
+so the cooler state lowered it by 27.5 W/m², 1.76 W/m² per kelvin, while the cloud's longwave effect fell by 8.0
+W/m², its shortwave effect strengthened by 4.7 W/m² and the clear sky absorbed 2.6 W/m² less sunlight, 15.2 W/m²
+that the prediction held at zero. Of the 8.0 W/m², 5.9 stood in the first year, when the run at 300.3 K lost 9.9
+W/m², 18.2 W/m² below `base`'s line of net flux on temperature. The four levels from σ 0.12 to 0.44 cooled by 24
+to 29 K; cover fell from 0.090 to 0.018 of the sky at the top level and rose from 0.088 to 0.261 at σ 0.21, and
+the relative humidity, reckoned over liquid (B20), fell from 0.39 to 0.19 at the top level. The polar bands cooled
+by 19 to 20 K and the tropical ones by 14 to 15 K; no output held snow or sea ice, and the coldest surface of any
+read 274.2 K.
+
+**The table on the new state** [calc; int]. On the 122,880 columns of year 30's own-step snapshots (289.5 K, 113
+kg/m² of vapour) the table in force leaves 10.3 W/m² at the top over land and 10.7 W/m² over sea, the run sending
+that much too little to space, and up to 6.8 and 7.1 W/m² in a layer, at σ 0.317. The rules' bound is 2.5 W/m² at
+the top, so a second round is called for. The residual follows from the table's form: each row scales with its own
+layer's T⁴, and the upper levels cooled nearly twice as much as the lower, so the rows that sum to +1.7 W/m² on
+`base`'s state sum to −7.1 W/m² on the new one, while the scheme's own shortfall against the reference grew from
+1.7 to 3.4 W/m². That scaling supplied 0.56 W/m² per kelvin of the run's clear-sky 1.76, beside 0.45 from the
+curved air's escape, which scales likewise, and 0.75 from `lwr` itself, whereas the reference's outgoing infrared
+changes by 0.64 W/m² per kelvin between the two states. Over the two states the run's 0.80 W/m² per kelvin is the
+clear sky's 1.76 less 0.51 from the cloud's longwave effect and 0.46 from the absorbed sunlight, or 1.18 W/m² per
+kelvin where the 5.9 W/m² that the cloud's longwave effect lost within the first year count with the table's 12.5
+W/m². With the reference's 0.64 in place of `lwr`'s 0.75 and the table's 0.56, and with the cloud and the sunlight
+answering as they did here, 0.1 or 0.5 W/m² per kelvin stays, so the table's scaling supplies about half to seven
+tenths of the lunar GCM's restoring response between 289 and 305 K [int]. A table fitted on the new state
+(ffd1eb06…5b40, with +11.4 and +11.5 W/m² at σ 0.21 and 0.32 over land) would send 10.4 W/m² more to space there,
+so at one sunlight each round of fit and run would settle colder than the last.
+
+**Limits.** One realization at T21 on fifteen levels in the twin runs' baseline configuration, with PlaSim's own
+conversion of the damping and without the cold cloud's factors and the nonlocal boundary layer. The account of the
+difference divides two settled states and one transient year, and the cause of the cloud's early change is
+unseparated. The reference is a calculation, unread against its line-by-line model on the cold state, and the reach of
+a table, about 4 K of surface temperature for a residual of 2.5 W/m², takes the residual as growing evenly between two
+states.
+
+**What follows for the Open Moon's design run** [int; prop]. Under a table of the power lay-out the baseline
+configuration at the sunlight scale of 0.938 stands at 289.5 K, and a table that held there would leave it colder, so
+the design's 301 K takes more sunlight. By the rules' method the scale is 1.01 to 1.03 with the twin runs' feedback
+and 0.98 with this run's 0.80 W/m² per kelvin, and the first year's loss puts it near 0.99, each an estimate.
+Proposed, at the author's word: three runs side by side at scales of 0.97, 1.00 and 1.03 under the table in force (1.2
+to 1.9 hours on 12 processes, 16 to 24 GB), then the table's test on the one nearest 301 K (11 minutes, 16 GB) and,
+past 2.5 W/m², a table fitted there with one more run (1 to 1.5 hours). The correction's form is a decision before a
+design run, since rows scaled with T⁴ add a feedback of their own to every sensitivity read from the lunar GCM;
+another form would be a change of patch 09 with its Earth control. A second round at 0.938 under the new state's table
+(1.6 hours) would cool the run toward surfaces that freeze, and the proposal leaves it out.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
