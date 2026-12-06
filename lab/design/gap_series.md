@@ -2268,6 +2268,121 @@ add a feedback of their own to every sensitivity read from the lunar GCM; anothe
 with its Earth control. A second round at 0.938 under the new state's table (1.6 hours) would cool the run toward
 surfaces that freeze, and the proposal leaves it out.
 
+## 24. The sunlight scale that holds 300.3 K under the table of the power lay-out, 6 December 2026
+
+Section 23's search for the sunlight scale was made under rules committed before the output of its runs was opened
+(`5b4efdc`; the readings in `lab/validation/lunar_sunlight_sweep.json`), on a leaner course than the one proposed. The
+two runs at scales of 0.97 and 1.00 were started as thirty-year runs, paused after two model years and ended there:
+the three runs share a start whose surface stands near 300.8 K, half a kelvin from the design temperature of 300.31 K,
+so each run's net flux of its first years states the imbalance of its scale close to that temperature, and one run
+steered at each year's end then confirmed the scale. Lab code and model code are unchanged.
+
+**The first two years of three runs** [code; calc]. Each new folder is the refit run's with `GSOL0` alone changed, to
+the Open Moon's 1,236.12 W/m² times the scale, and agrees with it by hash in 23 of 24 input files and in the
+executable (build `61b9513f`); in each year read the model's echo of `GSOL0` equals the value written. The paused
+drivers left year 2 complete under the model's own file names, where it meets the marks the rules set: a timing file
+without a failed status, the bytes and the 120 records of a year, and finite fields.
+
+| Scale | Year 1: surface, K; net flux at the top; absorbed sunlight, W/m² | Year 2 | Net flux carried to 300.31 K, both years, W/m² |
+|---|---|---|---|
+| 0.938 (`refit`) | 300.27; −9.93; 202.17 | 299.18; −8.23; 200.42 | −9.75 |
+| 0.97 | 300.68; −4.32; 209.21 | 300.25; −3.64; 207.80 | −3.80 |
+| 1.00 | 301.07; +0.80; 215.69 | 301.19; +0.56; 214.82 | +1.62 |
+
+**The scale of zero net flux** [calc]. Carried to 300.31 K along the refit run's early feedback of 1.14 W/m² per
+kelvin, the two years' net flux crosses zero at a scale of 0.9910 on the line between the upper two runs. Year 1 alone
+and year 2 alone give 0.9910 and 0.9911, while the feedback's bounds of 0.80 and 1.7 W/m² per kelvin move the crossing
+between 0.9923 and 0.9892, since the run at 1.00 stands 0.8 K above the design temperature; the nine values span
+0.9891 to 0.9923. Between 0.97 and 1.00 the net flux rises by 181 W/m² per unit of scale, 0.84 of the 215 W/m² that an
+absorbed sunlight proportional to the scale gives, because the outgoing infrared rises with the sunlight within the
+first years. Read with that proportionality, the refit run alone had predicted 0.981 to 0.986, and the prediction
+fails.
+
+**The confirming run** [code; calc]. A run from the same start at 0.9910 was corrected at each year's end by a rule
+fixed beforehand and applied by its driver. A year whose surface temperature T lies within 0.15 K of 300.31 K and
+whose net flux N lies within 0.5 W/m² of zero keeps its scale, and two such years at one scale count as holding; after
+any other year the scale changes by −(N + 5.19 (T − 300.31 K))/G, with G the 181 W/m² above, within 0.01 a step and at
+or below 1.00. The factor of 5.19 W/m² per kelvin joins the feedback of 1.14 to the heat capacity of 8.1 W yr/m² per
+kelvin over two years, so that a run standing warm is cooled to the design temperature in about two years.
+
+| Year | Scale | Surface, K | Net flux at the top, W/m² | The rule's step | Scale the year implies for zero net flux at 300.31 K |
+|---|---|---|---|---|---|
+| 1 | 0.9910 | 300.95 | −0.51 | −0.0100, where it asked for −0.0155 | 0.9898 |
+| 2 | 0.9810 | 300.83 | −2.05 | −0.0035 | 0.9891 |
+| 3 | 0.9775 | 300.54 | −2.83 | +0.0090 | 0.9917 |
+| 4 | 0.9865 | 300.31 | −1.07 | +0.0060 | 0.9924 |
+| 5 | 0.9925 | 300.25 | −0.03 | kept | 0.9931 |
+| 6 | 0.9925 | 300.24 | −0.38 | holds | 0.9951 |
+
+The run holds the design temperature after its sixth year, at a scale of 0.9925, 0.75% below the shield's full light,
+in 17 minutes of machine time. Standing 0.64 K warm in its first year, it was cooled by two lowered scales and reached
+300.31 K in year 4, after which two raised scales brought the net flux to −0.03 and −0.38 W/m²; the rules' prediction
+that it would hold within ten years held, and the scale it holds at lies 0.0002 above the first years' range. The
+scale that each year implies, its own less (N + 1.14 (T − 300.31 K))/G, rose by 0.005 across the six years, nearly
+five times the 0.001 of scale by which `base`'s yearly net flux varies, while the vapour column fell from 284 to 264
+kg/m² and the cloud's shortwave effect strengthened from −29.0 to −30.7 W/m². The scale that holds 300.31 K under the
+table in force is therefore read as 0.9925 to 0.995, and whether the implied scale levels there is unread [int].
+
+**The held state** [calc]. Years 5 and 6 stand 4.9 K below `base` and 10.7 K above the refit run at the surface, with
+the four levels from σ 0.12 to 0.44 8.5 to 11.4 K below `base`'s. No cell holds snow or sea ice in any yearly mean of
+the three new runs, and the coldest surface of any output of the confirming run reads 290.4 K. A mean of two steered
+years stands here beside means of five years at fixed sunlight.
+
+| Years | Surface, K: globe; land; sea | Net flux at the top; absorbed sunlight; outgoing infrared, W/m² | Clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | Cloud cover; above σ 0.4 | Vapour, kg/m² | Rain; evaporation, mm/day | Ground's net infrared, W/m² | Temperature at σ 0.04; 0.12; 0.21; 0.99, K | Humidity at σ 0.04; 0.12; 0.21, mg/kg |
+|---|---|---|---|---|---|---|---|---|---|
+| `base`, 26 to 30 | 305.11; 303.93; 307.00 | 0.14; 205.63; 205.49 | 234.10; 28.61; −24.72 | 0.452; 0.422 | 402.1 | 2.56; 2.57 | −8.69 | 168.5; 199.9; 231.4; 304.1 | 0.04; 7.9; 202 |
+| `refit`, 26 to 30 | 289.52; 286.94; 293.65 | −0.02; 198.41; 198.43 | 219.06; 20.63; −29.39 | 0.584; 0.500 | 113.5 | 1.64; 1.64 | −35.83 | 152.6; 175.6; 202.6; 288.2 | 0.00; 0.09; 6.1 |
+| Confirming run, 5 and 6 | 300.24; 298.67; 302.75 | −0.21; 212.25; 212.46 | 236.56; 24.10; −30.61 | 0.488; 0.420 | 264.0 | 2.37; 2.37 | −14.75 | 164.2; 190.2; 220.0; 298.6 | 0.01; 1.6; 55 |
+
+**The table on the held state** [calc; int]. Year 6 was run again with hourly snapshots for the full year, since the
+sixty snapshots that hold their own step's humidity lie 286 steps apart across it and `NSTPS = 2` is the widest
+spacing that writes them all; the rerun returned the year's mean output and end restart byte for byte, and the tool's
+copy returns the clear-sky records within 0.005 W/m² in each of twelve means. On those 122,880 columns (300.24 K) the
+table in force leaves 6.0 W/m² at the top over land and 6.3 W/m² over sea, 2.4 times the bound of 2.5 W/m², and up to
+5.7 W/m² in a layer over land (σ 0.889) and 6.3 W/m² over sea (σ 0.768). The rules had predicted 3.3 W/m² from even
+growth between the two earlier states, and the prediction fails, since the residual grows fastest near the fitted
+state: between `base`'s state at 305.16 K and this one the table's rows, each scaled with its layer's T⁴, fall from
++1.7 to −2.8 W/m² in their sum, 0.91 W/m² per kelvin, where the reference's outgoing infrared changes by 0.20 W/m² per
+kelvin and the scheme's own by 0.53. Near the design state a table of this form thus stays within the bound over about
+2 K, and its scaling changes the clear sky's outgoing infrared more than the scheme itself does. A table fitted on the
+held state (09562a5e…1c68, with +16.9 W/m² at σ 0.211) would send 6.1 W/m² more to space there; with the cloud held,
+181 W/m² per unit of scale turns that into a scale near 1.03, beyond the bound of 1.00, an estimate that no run has
+tested.
+
+**What the year-end rule showed about steering** [int]. Two model years at three scales from a start near the target,
+6 minutes on 8 processes, placed the scale within 0.0015 of the one the steered run held, and the measured 181 W/m²
+per unit of scale replaced a proportional 215 that would have shortened each step by 16%. The term in the temperature
+did the cooling: a rule on the net flux alone answers year 1's loss of 0.5 W/m² with +0.003 of scale and leaves the
+0.6 K of warmth to the run's own relaxation over five to ten years, whereas this rule stepped −0.0100 and −0.0035,
+reached the design temperature in year 4 and returned in two steps, with the temperature inside the band from then on
+and the step limit binding once. A year is the shortest reading such a rule can take, since the net flux swings by
+about 13 W/m² within one. The scale that holds moved as the run aged, by 0.003 to 0.006 between the first two years
+and the last two, and the band of 0.5 W/m², 0.003 of scale, bounds what two held years can state, so a design run's
+scale would follow the implied scale over more years at one scale, five by the twin runs' criterion. Under a
+correction whose rows follow the state, the scale that holds belongs to its table: the table fitted on the held state
+moves it by about 0.03.
+
+**Limits.** One realization of each run at T21 on fifteen levels in the twin runs' baseline configuration, with
+PlaSim's own conversion of the damping and without the cold cloud's factors and the nonlocal boundary layer. The held
+state is two years inside the band after four corrections, short of the twin runs' five settled years, with its
+implied scale still rising. The first years' scale takes a feedback from the refit run to carry each net flux to
+300.31 K. The reference is a calculation, unread against its line-by-line model on the held state, and the scale under
+a fitted table holds the cloud fixed, where the refit run's cloud answered a change of table within a year.
+
+**What follows for the Open Moon's design run** [int; prop]. Under the table in force the baseline configuration holds
+300.3 K within the shield's light, at 0.9925 to 0.995 of it, where Terluna's design climate holds 300.3 K at 0.930 to
+0.936 under a table fitted with Terluna's lay-out. That table stands 6 W/m² from the reference on the state it
+produces, and by the estimate above a table that holds there leaves the configuration below 300.3 K with the array
+removing nothing. Proposed, at the author's word: the table fitted on the held state in a run from the same start at a
+scale of 1.00, the bound, under the same year-end rule (ten model years at most, 29 minutes on 4 processes, 3 GB),
+then the table's test on its last year (11 minutes, 16 GB). It tells whether a table that holds on its own state
+leaves 300.3 K within the bound, and where the world stands at 1.00 if it falls short; the lab decision it settles is
+whether the design run can take a correction of this form at the design temperature. The form itself stays a decision
+before a design run, now with its size near the design state: rows scaled with T⁴ add 0.91 W/m² per kelvin to the
+clear sky's response between 305 and 300 K, where the reference changes by 0.20. Should the second round place 300.3 K
+beyond the bound, which quantity of the design then moves, the design temperature, the air, the shield or the
+configuration, is the author's decision.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
