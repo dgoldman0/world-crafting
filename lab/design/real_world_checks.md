@@ -6,16 +6,16 @@ Terluna's records and published sources as read that day (section 7), with arith
 ran no model and handled no dataset for it, and each run named here waits on the author's word.
 
 **Verdict.** Neither world can test the ensemble's climate as the Earth control does. On each, the measured
-temperatures, winds and pressure follow from physics that the Gaean class excludes and the lab's models lack: on
-Titan methane as the condensable, with haze and collision-induced absorption at 70 to 94 K; on Mars dust, carbon
-dioxide frost and a column a sixtieth of Earth's. The lab's design has the registry refuse both airs for the
-three-dimensional models. Each world can test one component. On Titan Huygens measured a wind profile in the Open
-Moon's regime of rotation, gravity and column mass, and a run of the GCM's dry dynamics beside it would test the
-damping aloft, which the Open Moon's runs keep without an anchor; that check takes a forcing patch and 17 to 29
-hours of machine time a run. Mars's record includes gridded reanalyses under open licences, and a Mars year costs
-minutes, for dynamics in Earth's own regime of rotation, which the Earth control already tests. Recommended: the
+temperatures, winds and pressure follow from physics that the Gaean class excludes and the lab's models lack: on Titan
+methane as the condensable, with haze and collision-induced absorption at 70 to 94 K; on Mars dust, carbon dioxide
+frost and a column a sixtieth of Earth's. The lab's design has the registry refuse both airs for the three-dimensional
+models. Each world can test one component. On Titan Huygens measured a wind profile in the Open Moon's regime of
+rotation, gravity and column mass, and a run of the GCM's dry dynamics beside it would test the damping aloft, which
+the Open Moon's runs keep without an anchor; that check takes a forcing patch and 17 to 29 hours of machine time a
+run. Mars's record includes gridded reanalyses under open licences, and a Mars year costs minutes, for dynamics in
+Earth's own regime of rotation, which the Earth control already tests. Decided on 6 December 2026 (section 8): the
 Earth control stays the lab's one gate against measurement, Titan's dry-dynamics check is held as an option tied to
-the damping, and Mars stays the illustration its seed was written for (section 8).
+the damping, and Mars stays the illustration its seed was written for.
 
 Tags: [read] a named source, at the reading level section 7 states for it; [calc] arithmetic here; [exp] an
 expectation that no run has tested; [prop] a proposal.
@@ -251,21 +251,18 @@ pinned. The costs are arithmetic on two timings, T0's and T1's forcing is unwrit
 Venus, a third found world that turns slowly, was left unweighed: `paper/data/worlds.json` holds it at 92 bar and
 737 K, outside the tables' ranges.
 
-## 8. Decisions open for the author
+## 8. Decisions
 
-1. **Whether the lab's validation takes a real-data check beyond Earth beside the Earth control.** The Earth control
-   is the lab's one test against measurement, and the question is whether Titan or Mars adds a second. Options: (a)
-   none, with a registry entry on the air's majority gas and condensable, which the seed lacks, at the cost of one
-   entry and its test; (b) Titan's dry dynamics as an optional check, T0 as its gate and T1 after it, at 2 to 4 days
-   of work, about an hour for T0 and 34 to 58 hours on 4 processes, or 15 to 25 on 16, for T1's two runs; (c)
-   option (b) with M1 added, at 1 to 2 further days and about an hour. Recommended: (a) as the standing rule, with
-   (b) held ready for the day the Open Moon's damping is reopened or the gap series closes, since T1 tests that one
-   setting and nothing in the plan's next steps waits on it. Under (b) the relaxation switch would also give any
-   world a dry-dynamics run that separates the core from the physics [prop].
-2. **Whether Mars as observed joins the seeds.** The seed holds a crafted Mars at 1 bar. Options: leave it so; or
-   add `mars/observed` for M1 and M2, which the design's refusal would admit under an override alone, at 1 to 2
-   days and about an hour of machine time. Recommended: leave it, and weigh M1 again when the MOLA reader is written
-   for the 1 bar illustration, since the reanalysis reader is then its whole added cost.
-3. **Whether the reference radiation is extended toward Titan (T3).** Options: leave the tables' floor at 100 K; or
-   read N2–CH4, CH4–CH4 and N2–H2 into the line-by-line model and run HASI's column, at 2 to 4 days. Recommended:
-   leave it, the pair at stake being worth 2.6 W/m² on the Open Moon and the comparison confounded by haze.
+The three recommendations were taken on 6 December 2026 (the author's decisions):
+
+1. **The Earth control stays the lab's one gate against measurement.** The registry gains an entry on the air's
+   majority gas and condensable, which the seed lacks, with its test. Titan's dry-dynamics check, T0 as its gate and
+   T1 after it, is held ready for the day the Open Moon's damping is reopened or the gap series closes: 2 to 4 days of
+   work, about an hour for T0 and 34 to 58 hours on 4 processes, or 15 to 25 on 16, for T1's two runs, each at the
+   author's word. The relaxation switch that T0 needs would also give any world a dry-dynamics run that separates the
+   core from the physics [prop].
+2. **Mars stays the illustration its seed was written for,** a crafted Mars at 1 bar. M1 is weighed again when the
+   MOLA reader is written for that illustration, since the reanalysis reader is then its whole added cost.
+3. **The reference radiation keeps its floor at 100 K.** Reading N2–CH4, CH4–CH4 and N2–H2 into the line-by-line model
+   for HASI's column (T3) stays out, the pair at stake being worth 2.6 W/m² on the Open Moon and the comparison
+   confounded by haze.
