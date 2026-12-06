@@ -709,6 +709,36 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     under a minute of computing once lunar columns with their heating are at hand; and a reanalysis's zonal
     means of temperature and humidity passed through the same reference, which needs a download and a rights
     review.
+- The first two of those steps were taken on 5 December 2026 (the author's decision; `lab` 3ff0906;
+  `lab/design/gap_series.md`, sections 21 and 22; `lab/validation/earth_longwave_fit.json`,
+  `lab/validation/lunar_longwave_layout.json`), each under rules committed beforehand.
+  - **The correction fitted on Earth.** A table for patch 09 (`NLWCORR`) was fitted on the fixed-sea Kuo run's
+    columns under the better lay-out, and the run was repeated under it (41 minutes of machine time, 7.5 GB).
+    The upper air cools by 7 to 10 K, high cloud grows from 0.22 to 0.36 of the sky, the cloud's longwave effect
+    reaches CERES's 27.9 W/m² and its shortwave effect comes within 3.3 W/m², and the sea's heat uptake rises
+    from 7.0 to 16.7 W/m².
+  - **What it settles.** The state's share of the clear-sky shortfall moves by 1.0 to 1.4 W/m², inside the rules'
+    2.5 W/m², so the misplaced cooling holds about a tenth of it and 8.6 to 10.1 W/m² stay unplaced. The
+    correction moves the sea's uptake by 9.7 W/m² through cloud, however, so a convection setting fitted before
+    the longwave repair stands for the uncorrected scheme alone, the reference humidity's fit of sections 17 and
+    19 included. The result points to the longwave repair first, a proposal whose acceptance stays open.
+  - **The lunar table takes a refit.** Each of the lab's 32 lunar run folders reads one `lwcorr.dat`, from
+    Terluna's refit, whose reference column held 1.3 to 30 times the state's vapour in the four highest layers.
+    On a known lunar column that lay-out reads the outgoing infrared 6 to 26 W/m² low, where the better one
+    stays within 1.2 W/m². The table therefore takes about 11 W/m² from the Moon's outgoing infrared where a few
+    W/m² more are asked for, about 15 W/m² at a fixed state and near 8% of the sunlight the turned design run
+    absorbs, before any answer of the climate. The verdict carries the rules' provisional mark, a tenth of the
+    effect's size. Terluna's own tables hold the same lay-out.
+  - **A table holds near its state.** The Earth table leaves 2.7 W/m² at the top of the state it produced, and
+    the lunar table strays by up to 7.4 W/m² in a layer on a run 3.8 K warmer than its fit, so a refit belongs
+    with each configuration's own settled years.
+  - **The defect log** states both results in B18 and B50, extends A10 to snapshot output, and gains A16: `lwr`
+    leaves the surface's reflected infrared with the ground, 9.7 W/m² over the Open Moon's sea.
+  - **Open with the author:** the longwave fit brought into the lab as tested code, since the lab's tool stops
+    at imports from Terluna; one lunar run under a table refitted on the lab's own columns, 1.4 to 2.1 hours of
+    machine time, which reads how far the Moon's climate and upper air move; the sunlight search under the new
+    table, two to four such runs, once the configuration is settled; and observed profiles through the same
+    reference on Earth, which places the 8.6 to 10.1 W/m² and needs a download after a rights review.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
