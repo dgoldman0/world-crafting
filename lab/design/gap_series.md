@@ -2646,6 +2646,131 @@ states that hold a pass under the power lay-out (arithmetic on stored states, un
 machine, no run), which settles which quantity such a form would take in each layer, and with it whether the form is
 designed before the design run or after it.
 
+## 27. The longwave table's two forms run in the model, 6 December 2026
+
+Sections 24 to 26 left three questions to runs: whether a table that holds on its own state leaves 300.31 K within the
+shield's light, what each form of the table does to the upper air and the cloud, and whether the Earth control can run
+rows held fixed. Three runs read them under rules committed before their output was opened (`32da58d`; the readings in
+`lab/validation/correction_form_runs.json`). A lunar pair started from the confirming run's start at a sunlight scale
+of 1.00 on the build of 27 patches: `t4` under the table fitted on the held state with its rows scaled with T⁴
+(09562a5e…1c68), and `fixed` under the table that the fit tool gives on the same columns with rows held fixed
+(2552a2e0…95e5), read with `NLWCEXP = 0`. Both took section 24's year-end rule, with the scale held between 0.80 and
+1.00, for ten model years at most. Beside them the fixed-sea Kuo run of the Earth control ran fifteen years under a
+table of state A with rows held fixed and the ground's own term (0397a57f…18d2). Lab code and model code are
+unchanged.
+
+**Integrity** [code; calc]. At the exponent 4 the fit tool returns the two earlier tables byte for byte from the
+stored columns on which the three new tables were fitted. Each folder differs from its earlier run's inputs in the
+stated lines alone, each year's diagnostic output echoes the sunlight and the exponent written, and the thirty-five
+yearly segments ended with exit status 0 and finite fields. Each lunar run's year 10, run again with hourly snapshots,
+returned its mean output and end restart byte for byte. Under each run's own exponent the copy returns the clear-sky
+records within 0.0042 W/m² on the Moon's snapshots and within 0.001 W/m² in the global mean at the top of Earth's 60
+records, whose states are estimates at a record's step, while under the other exponent it stands 0.8 to 3.5 W/m² away.
+
+**The lunar pair at the shield's full light** [code; calc]. In every year of both runs the rule asked for a higher
+scale, by 0.014 to 0.052, and the bound held both at 1.00 for the ten years:
+
+| Year | `t4`: surface, K; net flux at the top, W/m² | `fixed`: surface, K; net flux at the top, W/m² | `fixed` less `t4`, K |
+|---|---|---|---|
+| 1 | 300.68; −4.87 | 300.72; −4.61 | +0.05 |
+| 2 | 300.23; −3.06 | 300.22; −3.81 | −0.01 |
+| 3 | 299.92; −2.21 | 299.80; −3.09 | −0.11 |
+| 4 | 299.69; −1.72 | 299.46; −2.07 | −0.23 |
+| 5 | 299.51; −1.50 | 299.23; −2.00 | −0.28 |
+| 6 | 299.34; −1.07 | 299.03; −1.30 | −0.31 |
+| 7 | 299.22; −0.93 | 298.87; −1.04 | −0.34 |
+| 8 | 299.08; −0.71 | 298.76; −0.91 | −0.32 |
+| 9 | 299.03; −0.52 | 298.66; −0.85 | −0.37 |
+| 10 | 299.00; −0.46 | 298.55; −0.73 | −0.45 |
+
+Neither form reaches the design temperature. The tenth year of `t4` stands 1.31 K below 300.31 K, still losing 0.46
+W/m², and the tenth year of `fixed` 1.76 K below, losing 0.73 W/m². Over years 3 to 10 each run's net flux follows its
+surface temperature along a line of 1.86 and 1.88 W/m² per kelvin (correlations −0.997 and −0.982), which reads zero
+net flux at 298.7 K for `t4` and 298.2 K for `fixed`: 1.6 and 2.1 K short, as estimates from eight years of runs that
+are still cooling. At each run's own feedback the tenth year implies a scale of 1.016 and 1.022 for 300.31 K, beyond
+the bound, where section 24's estimate with the cloud held was 1.026. The rules had predicted lower levels, 294.1 to
+297.3 K and 282.0 to 296.0 K, from feedbacks of 0.80 to 1.7 W/m² per kelvin and, for rows held fixed, 0.53 less; the
+first year's net flux came as predicted (−4.87 and −4.61 against −4.94 W/m²), and the prediction fails on the
+feedback, which stands at 1.9 W/m² per kelvin under both forms. The forms therefore differ by a level and share the
+feedback of these years: on its own tenth year the T⁴ table's sum has fallen from 3.28 to 2.44 W/m², 0.84 W/m² less to
+space than the fixed rows send [calc; int]. No cell holds snow or sea ice, and the coldest surface of any output reads
+287.8 K.
+
+| Years | Surface, K: globe; land; sea | Net flux at the top; absorbed sunlight; outgoing infrared, W/m² | Clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | Cloud cover; above σ 0.4 | Vapour, kg/m² | Rain, mm/day | Temperature at σ 0.04; 0.12; 0.21; 0.32; 0.44, K | Humidity at σ 0.12; 0.21; 0.32; 0.44, mg/kg |
+|---|---|---|---|---|---|---|---|---|
+| The held state: the confirming run's 5 and 6, at 0.9925 under the table in force | 300.24; 298.67; 302.75 | −0.21; 212.25; 212.46 | 236.56; 24.10; −30.61 | 0.488; 0.420 | 264.0 | 2.37 | 164.2; 190.2; 220.0; 244.1; 262.1 | 1.6; 55; 420; 1,594 |
+| `t4`, 9 and 10, at 1.00 | 299.02; 297.21; 301.92 | −0.49; 216.76; 217.25 | 239.36; 22.11; −27.61 | 0.463; 0.412 | 235.1 | 2.39 | 164.4; 188.9; 217.2; 241.2; 259.6 | 1.2; 40; 331; 1,336 |
+| `fixed`, 9 and 10, at 1.00 | 298.61; 296.73; 301.61 | −0.79; 216.29; 217.07 | 239.68; 22.61; −28.02 | 0.473; 0.423 | 227.5 | 2.37 | 163.9; 188.2; 216.4; 240.4; 259.0 | 1.0; 37; 306; 1,263 |
+| `fixed` less `t4` | −0.41; −0.47; −0.31 | −0.30; −0.48; −0.18 | +0.32; +0.50; −0.41 | +0.011; +0.011 | −7.6 | −0.02 | −0.49; −0.74; −0.81; −0.75; −0.64 | −0.13; −3.3; −24; −73 |
+| Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03 | 0.20; 0.11; 0.10; 0.08; 0.06 | 0.13; 1.7; 26; 45 |
+
+**What each form does to the upper air and the cloud** [calc; int]. Beside the held state both runs cool the levels
+from σ 0.21 to 0.44 about twice as much as the surface, by 2.4 to 2.9 K in `t4` and 3.1 to 3.6 K in `fixed` where the
+surface cools by 1.22 and 1.64 K. Both hold less vapour, less cloud and a weaker shortwave effect of the cloud, so
+they absorb 4.5 and 4.0 W/m² more sunlight where the scale alone adds 1.6 W/m², while the cloud's longwave effect
+falls by 2.0 and 1.5 W/m²: the cloud's two effects together return about 1 W/m² of the 6.1 W/m² that each table sends
+to space beyond the table in force. Between the forms, rows held fixed leave the five upper levels 0.49 to 0.81 K
+colder where the surface is 0.41 K colder, as the rules predicted from the upper rows' cooling staying at its fitted
+size, with 7.6 kg/m² less vapour, 0.011 more cover above σ 0.4, where the cover at σ 0.12 and 0.21 rises by 0.006 and
+0.009, and 0.50 W/m² more of the cloud's longwave effect. Each of these differences passes twice `base`'s year-to-year
+spread; the temperature's and the vapour's grew from year 3 on and the cloud's from year 4, while the net flux, the
+outgoing infrared and the rain differ by less than that spread.
+
+**Each table on the state its run produced** [calc]. On the 122,880 columns of each run's own-step snapshots of year
+10 both tables hold. The T⁴ table leaves 0.92 W/m² at the top over land and 1.04 W/m² over sea on its state at 299.00
+K, the run sending that much too little to space, and at most 1.56 and 1.90 W/m² in a layer (σ 0.954 over land, σ
+0.924 over sea); the fixed rows leave 0.09 and 0.29 W/m² at 298.55 K, and at most 1.73 and 1.94 W/m² in the same
+layers. Even growth below the fitted state had predicted 0.66 and 0.01 W/m², and both predictions hold. By band the
+largest residual in a layer is 3.1 and 3.0 W/m², between 90° S and 60° S at σ 0.954. Each state lies 1.2 and 1.7 K
+below the fitted one and formed under the table it is tested with, inside the 2 K that section 24 found for a T⁴ table
+near 305 K. Tables fitted on the two end states (8341f8d0…e906 and 69a4720c…a05f) would send 0.96 and 0.17 W/m² more
+to space there, a calculation that no run has read.
+
+**The Earth control under rows held fixed** [calc; int]. The fifteen years ran to their end. Read on the 60 records of
+state B's sample, through one reference pass, beside the same run without a table and under the Earth table:
+
+| Years 6 to 15 | Net flux at the top; absorbed sunlight; outgoing infrared; clear-sky outgoing, W/m² | Cloud's longwave; shortwave effect, W/m² | Vapour, kg/m² | Rain, mm/day | Cloud cover; above σ 0.4 | Land's surface, K | Temperature at σ 0.04; 0.12; 0.21; 0.32, K | 90° S to 60° S: surface; over land; lowest level, K | The table on the run's own sample: at the top over land; over sea, W/m² | In the lowest layer, 90° S to 60° S; 60° N to 90° N, W/m² |
+|---|---|---|---|---|---|---|---|---|---|---|
+| No table | 6.92; 239.12; 232.19; 253.46 | 21.27; −53.51 | 26.97 | 2.85 | 0.500; 0.222 | 282.63 | 215.3; 209.4; 223.3; 238.7 | 251.64; 232.40; 254.38 | | |
+| The Earth table, rows scaled with T⁴ (state B) | 16.46; 244.01; 227.55; 255.58 | 28.02; −49.12 | 25.91 | 2.84 | 0.536; 0.358 | 285.18 | 207.3; 199.2; 216.0; 235.9 | 253.91; 236.37; 257.77 | 3.22; 2.52 | 4.28; 3.75 |
+| The table of state A, rows held fixed | 14.33; 244.44; 230.11; 258.83 | 28.72; −48.75 | 25.64 | 2.91 | 0.553; 0.390 | 285.37 | 205.9; 197.4; 215.1; 235.5 | 254.62; 237.68; 258.97 | −0.02; −0.60 | 7.50; 6.08 |
+
+At the top the control runs rows held fixed: on its own state the table leaves −0.02 W/m² over land and −0.60 W/m²
+over sea, inside the bound of 2.5 W/m² and within 0.06 W/m² of what section 26 found for the same rows on state B,
+where the Earth table's scaled rows fail with 3.22 and 2.52 W/m²; by layer it leaves at most 1.81 and 2.25 W/m² over
+land and over sea. The fixed rows keep sending the table's 3.3 W/m² to space where the scaled rows' sum falls to 0.2
+W/m², so the clear sky sends 3.3 W/m² more than under the Earth table, the net flux at the top stands 2.1 W/m² lower,
+the three top levels 1.4, 1.8 and 0.9 K colder, and the cover above σ 0.4 0.032 higher, the direction the lunar pair
+shows. At the pole the run returns what section 26 computed: in the lowest layer between 90° S and 60° S the fixed
+rows leave 7.50 W/m², three times the bound and 3.2 W/m² beyond state B's 4.28 W/m², as predicted (6.2 to 8.5 W/m²),
+with 6.08 against 3.75 W/m² between 60° N and 90° N. The low air warms with it: the two lowest levels of the southern
+band stand 1.0 and 1.2 K above the run under the Earth table and the band's surface 0.7 K above, each beyond twice the
+yearly spread, and the northern band's surface 1.0 K above. Over the southern band's land the surface reads 1.30 K
+above, 0.008 K inside twice its spread of 1.31 K, so the prediction that land and low air would both pass it fails by
+that margin.
+
+**Limits.** One realization of each run. The lunar pair ran the twin runs' baseline configuration and ended its ten
+years still cooling, so each level is an estimate from the run's own eight years, where the refit run's line read its
+level 0.9 K low; its yardstick is `base`'s spread under another table. Each table passed its test 1.2 to 1.7 K from
+the state it was fitted on, against a reference calculation that is unread beside its line-by-line model on these
+states. The Earth run holds the sea and its ice at their files, its states are estimates at a record's step, and its
+cloud effects are read over the globe alone, since its clear-sky codes hold each day's last step. During the last
+reference pass another session's job started on the compute machine, and the load read 29.1 against a ceiling of 28
+for some minutes.
+
+**What follows for the Open Moon's design run** [int; prop]. With a table that holds on the state its run produces,
+the baseline configuration stands 1.6 to 2.1 K below the design temperature at the shield's full light, and which
+quantity of the design then moves, the design temperature, the air, the shield or the configuration, is the author's
+decision. The form is a decision with both forms now run: at the top both hold on the states their runs produced, rows
+held fixed passed section 25's criterion across 15.7 K where T⁴ failed, and on Earth they pass at the top where T⁴
+fails, with 3.2 W/m² more left in the polar lowest layer and the polar low air about 1 K warmer; a form with rows by
+latitude or by the layer's state would be a change of patch 09 with its tests and its Earth control. Proposed, at the
+author's word, once the form is chosen: the design configuration from the same start at a scale of 1.00 under the
+chosen form's table and the year-end rule (ten model years at most, about 30 minutes on 4 processes and 2.7 GB, then
+its table's test, 11 minutes and 16 GB; the set-up of that configuration on the build of 27 patches is unsized here).
+It settles whether the cold cloud's factors and the nonlocal boundary layer close the 1.6 to 2.1 K, the lab decision
+being whether the design run can hold 300.3 K within the bound or takes a changed design quantity.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
