@@ -92,6 +92,28 @@ def test_an_escape_scales_with_the_fourth_power_of_each_layers_temperature():
     assert np.allclose(terms[0, :10], 4.0 * 1.1 ** 4) and np.isclose(terms[0, 10], 4.0 * 0.9 ** 4)
     with pytest.raises(ValueError, match='10 layers and the ground'):
         pl.escape(T, TS, np.full(10, 4.0), tref)
+    assert np.array_equal(pl.escape(1.1 * T, 0.9 * TS, np.full(11, 4.0), tref, 4), terms)       # 4 where unstated
+
+
+def test_an_escape_takes_the_exponent_of_patch_27_and_holds_its_rows_fixed_at_zero():
+    tref = np.append(T[0], TS[0])
+    row = np.linspace(-6.0, 9.0, 11)
+    for n in pl.EXPONENTS:
+        terms = pl.escape(1.1 * T, 0.9 * TS, row, tref, n)
+        assert np.allclose(terms[0, :10], row[:10] * 1.1 ** n) and np.isclose(terms[0, 10], row[10] * 0.9 ** n)
+    # at 0 each term is its coefficient whatever the temperatures, the reference's among them
+    fixed = pl.escape(np.vstack([T, T + 40.0]), np.array([296.0, 230.0]), row, 0.5 * tref, 0)
+    assert np.array_equal(fixed, np.vstack([row, row]))
+    plain = column()['net']
+    table = dict(land=row, sea=np.zeros(11), temperature_k=0.9 * tref)
+    held = pl.with_escape(plain, pl.escape(T, TS, pl.correction_rows(LAND, table), table['temperature_k'], 0))
+    scaled = pl.with_escape(plain, pl.escape(T, TS, pl.correction_rows(LAND, table), table['temperature_k']))
+    assert np.isclose(plain[0, 0] - held[0, 0], row.sum())             # the rows' sum leaves at the top
+    assert np.isclose(plain[0, 0] - scaled[0, 0], row.sum() / 0.9 ** 4)
+    for bad in (5, -1, 2.0, 0.5, True, None, '4'):
+        with pytest.raises(ValueError, match='an integer from 0 to 4'):
+            pl.escape(T, TS, row, tref, bad)
+    assert pl.exponent_of(np.int64(3)) == 3 and pl.EXPONENTS == (0, 1, 2, 3, 4) and pl.FOURTH_POWER == 4
 
 
 def test_the_reflected_infrared_stays_with_the_sea_and_leaves_the_air_above():
@@ -175,12 +197,53 @@ def test_a_run_folders_settings_reach_the_copy(tmp_path):
     assert np.isclose(plain[0, 0] - swapped[0, 0], 33.0)
     night = pl.clear_sky(dict(state, sun_up=np.array([False])), HALF, s, curved_air=False, correction=None)
     assert np.array_equal(night['net'], pl.lwr(T, TS, Q, PS, SEA, HALF, **MOON)['net'])
+    # the folder states no NLWCEXP, so the run's rows scale with the fourth power, as an exponent of 4 states it
+    assert s.correction_exponent == 4
+    assert np.array_equal(pl.clear_sky(state, HALF, s, exponent=4)['net'], out['net'])
+    assert np.array_equal(pl.clear_sky(state, HALF, s, curved_air=False, correction=other, exponent=4)['net'], swapped)
+
+
+def test_a_run_folders_exponent_reaches_the_copys_correction_and_leaves_the_curved_airs_escape(tmp_path):
+    """NLWCEXP (patch 27) in radmod_namelist: the copy applies the run's own table with the run's exponent; a
+    table given in its place with its own exponent where it states one, as a fit's calibration does, and with the
+    fourth power otherwise; either with an exponent that is stated. The curved air's escape keeps its fourth
+    power."""
+    radmod = ' CO2 = 400.0\n TH2OC = 0.004\n NO3 = 0\n NTWILW = 1\n NLWCORR = 1\n NLWCEXP = 0\n'
+    run = write_run(tmp_path / 'run', radmod)
+    rows = lambda *values: ''.join(' '.join(f'{v:.6e}' for v in np.full(11, x)) + '\n' for x in values)   # noqa: E731
+    (run / 'twilight.dat').write_text('1\n0.0 ' + ' '.join(['0.0'] * 11) + '\n' + rows(1.5, 280.0))
+    (run / 'lwcorr.dat').write_text(rows(2.0, 1.0, 290.0))
+    s = pl.Settings.from_run(run, 10)
+    assert s.correction_exponent == 0 and s.switches['NLWCORR'] == 1 and 'NLWCEXP' not in s.switches
+    state = dict(t=T, ts=TS, q=Q, ps=PS, land=SEA)
+    plain = pl.lwr(T, TS, Q, PS, SEA, HALF, **MOON)['net']
+    temps = np.append(T[0], TS[0])
+    curved = (1.5 * (temps / 280.0) ** 4).sum()
+    out = pl.clear_sky(state, HALF, s)
+    assert np.isclose(plain[0, 0] - out['net'][0, 0], curved + 11 * 1.0)             # the sea's row, held fixed
+    assert np.isclose(plain[0, -1] - out['net'][0, -1], 1.5 * (TS[0] / 280.0) ** 4 + 1.0)
+    as_fourth = pl.clear_sky(state, HALF, s, exponent=4)['net']
+    assert np.isclose(plain[0, 0] - as_fourth[0, 0], curved + (1.0 * (temps / 290.0) ** 4).sum())
+    other = dict(land=np.zeros(11), sea=np.full(11, 3.0), temperature_k=0.5 * temps)
+    given = lambda table, **kw: plain[0, 0] - pl.clear_sky(state, HALF, s, curved_air=False, correction=table,   # noqa: E731
+                                                           **kw)['net'][0, 0]
+    assert np.isclose(given(other), 33.0 * 16.0)                       # three rows alone: patch 09's fourth power
+    assert np.isclose(given(dict(other, exponent=0)), 33.0)            # a calibration fitted with its rows held fixed
+    assert np.isclose(given(dict(other, exponent=0), exponent=2), 33.0 * 4.0) and np.isclose(given(other, exponent=0), 33.0)
+    assert pl.table_exponent(other) == 4 and pl.table_exponent(dict(other, exponent=1)) == 1
+    assert pl.table_exponent(dict(other, exponent=1), 3) == 3
+    with pytest.raises(ValueError, match='an integer from 0 to 4'):
+        pl.table_exponent(dict(other, exponent=7))
+    for n in (1, 2, 3, 4):
+        folder = write_run(tmp_path / f'run{n}', f' NLWCEXP = {n}\n')
+        assert pl.Settings.from_run(folder, 10).correction_exponent == n
 
 
 def test_a_run_without_stated_switches_takes_radmods_defaults(tmp_path):
     s = pl.Settings.from_run(write_run(tmp_path / 'run'), 10)
     assert (s.co2_ppmv, s.th2oc, s.ozone, s.pressure_broadening) == (360.0, 0.024, True, True)
     assert s.curved_air is None and s.correction is None and s.ozone_profile == pl.OzoneProfile()
+    assert s.correction_exponent == 4 and pl.RADMOD_DEFAULTS['NLWCEXP'] == 4       # patch 27's default, patch 09's form
     state = dict(t=T, ts=TS, q=Q, ps=PS, land=LAND, sin_latitude=np.array([0.3]), step=np.array([4000]))
     o3 = pl.ozone(T, 0.3, 4000, HALF, gravity=1.6242, gas_constant=288.37, steps_per_year=17532)
     assert np.array_equal(pl.clear_sky(state, HALF, s)['ozone_cm'], o3)
@@ -191,6 +254,9 @@ def test_a_run_without_stated_switches_takes_radmods_defaults(tmp_path):
     (' NLWR = 0\n', None, None, 'computes no longwave'),
     ('', ' GASCON = 288.37\n', None, 'states no GA'),
     ('', None, ' NSTPW = 48\n', 'states no MPSTEP'),
+    (' NLWCEXP = 5\n', None, None, 'NLWCEXP is 5, where patch 27 reads an integer from 0 to 4'),
+    (' NLWCEXP = -1\n', None, None, 'NLWCEXP is -1'),
+    (' NLWCEXP = 2.0\n', None, None, 'NLWCEXP is 2.0'),
 ))
 def test_settings_the_copy_lacks_are_refused(tmp_path, radmod, planet, plasim, message):
     kw = {k: v for k, v in (('planet', planet), ('plasim', plasim)) if v is not None}
