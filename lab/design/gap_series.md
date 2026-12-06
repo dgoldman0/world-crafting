@@ -2093,6 +2093,101 @@ fitted on this sample and the fixed-sea Kuo run with `NLWCORR = 1` (the fit abou
 26 minutes alone, 7.4 GB), read for the upper air, the clear sky and the sea's 7.0 W/m² of uptake. Each waits on the
 author's word, and the record proposes defect-log texts and three further steps.
 
+## 21. The longwave correction fitted on Earth and the fixed-sea run under it, 5 December 2026
+
+Section 20's test of the order of the two repairs was made under rules committed in the run's second year, before its
+output was opened (`5081ac5`; the readings in `lab/validation/earth_longwave_fit.json`): a table for patch 09 fitted on
+the fixed-sea Kuo run's columns, the patch set beside the off-line copy, and that run repeated with `NLWCORR = 1`. Lab
+code and model code are unchanged, since the control's executable holds the patch.
+
+**The table and the patch** [calc; code]. On the 60 records of section 20's checks, whose halves agree within 0.11 W/m²
+by layer, each term is the mean of the copy's flux converging in a layer, or of its net flux at the ground, less the
+reference's under the power lay-out, over land and over sea, divided by the mean of (T/T_ref)⁴. From the top the layers
+take +1.7, +4.2, +8.4, +7.1, +3.9, +0.6, −1.9, −4.7, −8.7 and −4.6 W/m² over land and +1.9, +5.5, +9.0, +6.9, +2.7,
+−1.3, −3.6, −4.0, −7.0 and −13.5 W/m² over sea, the ground −3.2 and +7.0 W/m², and their sum raises the outgoing
+infrared by 3.3 W/m². The fit departs from Terluna's routine chiefly in the ground's own term and in the reference's
+lay-out; two rows scaled with temperature leave up to 3.7 W/m² in a layer of a band of 30°. The patch applies the table
+as the copy does: in cold starts of four steps the ground's term enters the model's net flux within 0.01 W/m², sea ice
+taking the sea's row, and over the run's years 6 to 15 the records' clear-sky outgoing infrared stands 0.02 W/m² from
+the copy with the table. The sea and the ice follow the files in every record of the fifteen years.
+
+| Years 6 to 15, Kuo, sea and ice at the files | Net flux at the top; the sea's uptake, W/m² | Absorbed sunlight; outgoing infrared; clear-sky outgoing, W/m² | Cloud's shortwave; longwave effect, W/m² | Vapour, kg/m² | Rain, mm/day | Cloud cover; above σ 0.4 | Land's surface, K | Temperature at σ 0.04; 0.12; 0.21; 0.32; 0.92, K |
+|---|---|---|---|---|---|---|---|---|
+| Uncorrected (section 19) | 6.92; 7.01 | 239.12; 232.19; 253.46 | −53.51; 21.27 | 27.0 | 2.85 | 0.500; 0.222 | 282.63 | 215.3; 209.4; 223.3; 238.7; 282.7 |
+| `NLWCORR = 1`, the Earth table | 16.46; 16.66 | 244.01; 227.55; 255.58 | −49.12; 28.02 | 25.9 | 2.84 | 0.536; 0.358 | 285.18 | 207.3; 199.2; 216.0; 235.9; 284.4 |
+| Observed (band) | 0.71; 0.71 (1.0) | 240.9; 240.1 (2.5); 268.1 | −45.8; 27.9 (3.0) | 24.9 (1.5) | 2.69 (0.15) | 0.68 (0.03) | 281.74 (2.0) | |
+
+**The upper air cools and high cloud forms, as on the Moon** [calc]. The three levels above σ 0.26 cool by 7.9, 10.1 and
+7.4 K and the levels below σ 0.63 warm by 0.7 to 1.8 K; the vapour of the four levels above σ 0.4 falls by a quarter to
+two thirds, their cover rises from 0.22 to 0.36 of the sky, and the cloud's longwave effect rises by 6.8 W/m² to CERES's
+value while its shortwave effect weakens by 4.4 W/m². The net flux and the sea's uptake therefore rise by 9.5 and 9.7
+W/m², although the ground's term takes 5.2 W/m² from the sea, and five of the ten marks move away.
+
+**The state's share is unmoved, provisionally** [calc; int]. On 60 records the reference reads 258.26 W/m² under the
+power lay-out where it read 256.90 W/m² on the uncorrected run's: the state's share is −8.59 against −9.95 W/m², and
+−10.08 against −11.13 W/m² under the even lay-out, a change of 1.0 to 1.4 W/m² inside the rules' 2.5 W/m². The verdict
+is provisional because the table, fitted on the uncorrected state, leaves −2.70 W/m² at the top of the corrected one,
+its upper terms falling with temperature as the upper air cools; each layer stays within 2.1 W/m² over land and over
+sea. Set against CERES term by term, a reading added afterwards, the cloud's two effects offset 14.3 of a clear-sky
+excess of 20.6 W/m² in the uncorrected run and 3.2 of 19.0 W/m² in the corrected one; each split carries the 4.2 W/m² of
+the clear-sky records' one step a day (C29), which belong to the cloud's side, while each sum holds.
+
+**Limits.** One realization under Kuo's scheme at T21 on ten levels, with the sea at its files. The reference's
+correlated-k scheme reads 2.6 to 5.4 W/m² low at the ground of moist columns beside its line-by-line model, the size of
+the ground's term over sea; the upper air's cooling and drying stay unseparated inside the state's share. Section 22
+finds that `lwr` leaves the surface's reflected infrared with the ground (A16), about 6 W/m² over Earth's sea at an
+emissivity of 0.98, which would supply most of the ground's +7.0 W/m² there [int].
+
+**What follows for the Open Moon's design run** [int; prop]. The misplaced cooling holds about a tenth of the state's
+share, so B50's undivided remainder stands at 9.2 to 10.7 W/m² and forms elsewhere. The order of the repairs follows
+from the cloud: the correction moves the sea's uptake, on which sections 17 and 19 fitted the reference humidity, by 9.7
+W/m², 0.13 of `RH_BM` at section 19's slope with the mixing should the Betts–Miller scheme's cloud respond alike, so a
+setting fitted before the longwave repair stands for the uncorrected scheme alone. Under the correction alone Earth's
+net flux stands at 16.5 W/m², the cloud's offset having fallen away, so both repairs wait on the clear sky's excess
+being placed. Proposed, at the author's word: first section 20's reanalysis profiles through the same reference (a
+download, no run), then a refit with a second run (40 minutes) or the mixing run at 0.83 under the table (30 minutes).
+
+## 22. The lunar longwave correction against two lay-outs of its reference column, 5 December 2026
+
+Section 20 left unread what the reference column's lay-out moves in the lunar tables of `NLWCORR`. It is read here
+with no GCM run and no refit, under rules committed beforehand (`de783b3`; the readings in
+`lab/validation/lunar_longwave_layout.json`). Each of the 32 lunar run folders on the compute machine holds one
+`lwcorr.dat`, from Terluna's refit on year 19 of its turned design run: 1,447 cloud-free 3-day means, a copy of `lwr`
+differenced by layer against the correlated-k model on a column laid out by `gcm_column_levels` [read; code].
+
+**A known lunar column** [calc]. On the reference tool's column under the Open Moon's gravity and air, reduced to
+fifteen levels, that lay-out reads the outgoing infrared 6.1 to 26.0 W/m² low from 270 to 316 K; the lay-out that
+keeps each layer's mean, the humidity a power of pressure inside it, stays within 1.4 W/m² at every half level. On the
+two samples below the fit's column holds 1.3 to 3 times the state's vapour at σ 0.32 and 0.21 and 7 to 30 times above.
+
+**The run's own columns** [code; calc]. On the 60 hourly snapshots of `base` (year 30, 305.1 K) that hold their own
+step's humidity, a copy of `lwr` with the curved air's escape and the correction returns the run's clear-sky net
+infrared within 0.003 W/m² in the mean. Copy less reference on 2,083 of their columns and on the fit's own, W/m²:
+
+| Layer from the ground, σ | Run, land: fit's lay-out; power; table's row | Run, sea | Fit's columns, land: fit's; power | Fit's columns, sea |
+|---|---|---|---|---|
+| 1, 0.994 | −1.0; −1.1; −0.7 | −12.2; −12.1; −11.4 | −0.7; −0.7 | −11.5; −11.5 |
+| 11, 0.437 | −5.9; −0.6; −6.5 | −5.3; −0.4; −6.6 | −6.6; −0.5 | −6.9; −0.9 |
+| 12, 0.317 | −3.3; +7.8; +0.6 | −3.9; +6.9; −0.7 | +0.5; +10.0 | −0.8; +9.4 |
+| 13, 0.211 | +9.9; +18.8; +12.8 | +8.7; +19.0; +12.6 | +12.6; +17.3 | +12.7; +17.3 |
+| 14, 0.119 | +18.4; +12.5; +15.0 | +19.0; +13.1; +15.3 | +14.9; +10.5 | +15.4; +11.4 |
+| Outgoing; the rows' sum as applied | +14.6; −1.9; −10.5 | +15.0; −1.9; −11.2 | +10.8; −4.0; −10.8 | +11.4; −4.0; −11.3 |
+
+**The verdict by the rules, and its limits** [calc; int]. The bound was 2.5 W/m² between the lay-outs in a layer's
+mean or in the outgoing infrared, Terluna's bound for a table, against which B18's 1.9 to 2.65 W/m² were judged. On
+both samples the lay-outs differ by more in the eleventh to the fourteenth layers, by up to 9.5 to 11.1 W/m² at
+σ 0.32, and by 14.8 to 16.9 W/m² in the outgoing infrared, so a refit is called for: the table takes 10.5 to 11.3 W/m²
+from the outgoing infrared where the power lay-out asks for 1.9 to 4.0 W/m² more. The verdict carries the rules'
+provisional mark: on the known column at 308 K the power lay-out strays 1.4 W/m², where the rules allowed 1.0, a tenth
+of the difference found. One year of one run was read, 3.8 K warmer than the fit's columns, against a calculation.
+
+**What follows for the Open Moon's design run** [int; prop]. The design run would take a table fitted under the power
+lay-out on cloud-free columns of its own settled years. The lab's fit tool stops at three imports from Terluna's
+`climate/crm`; this reading's scripts return the table's rows within 0.0003 W/m² and would enter the lab as code with
+tests. At a fixed state such a table sends about 15 W/m² more infrared to space, so the sunlight search runs again:
+two to four runs of 20 to 30 model years, 1.4 to 2.1 hours each. A refit could give the ground a row, since `lwr`
+leaves the sea's reflected infrared, 9.7 W/m², with the ground. Each waits on the author's word.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
