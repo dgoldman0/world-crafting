@@ -2939,6 +2939,133 @@ lunar GCM. No further reading is proposed here: what the low layers' error follo
 `lwr`'s own absorptivities or another longwave scheme is a line of its own, outside the design run's path. The form
 remains the author's decision.
 
+## 30. The model's own map of Earth's albedo in the Earth control's two band fields, 6 December 2026
+
+The scoping study of a land albedo map left one decision open: whether the Earth control, whose snow-free land reflects
+0.203 everywhere under its star file (B51), takes Earth's albedo (`lab/design/land_albedo.md`, section 8). One run
+reads what a map does to that control, under rules committed before its output was opened (`076f643`; the readings in
+`lab/validation/earth_land_probe.json`): the fixed-sea Kuo run under the Earth table, state B of section 26, for
+fifteen model years from its own cold start, with the model's own map of Earth's albedo, the surface file of code 174,
+written into both band fields that the shortwave reads (codes 175 and 176), read over years 6 to 15 beside its twin.
+The rules fix the criterion: little moves where the two runs' ten-year means differ by less than 1 W/m² in the globe's
+absorbed sunlight and in the net flux at the top, by less than 0.3 K in the land's mean surface temperature and by
+less than 3% in the land's rain, each read beside twice the twin's year-to-year spread. Lab code and model code are
+unchanged.
+
+**The two files and what the model read** [read; code]. The pinned source reads codes 175 and 176 as it reads code
+174: `get_surf_array` takes a header of eight integers, whose values it leaves unused, and 2,048 values from the
+north, for up to fourteen records, the months 0 to 13; it expands twelve records cyclically and copies a single record
+to all fourteen (`surfmod.f90`, 91–186; `landmod.f90`, 306–325). The file of code 174 holds fourteen records, so each
+band file is that file with the code of its fourteen headers changed and every other byte kept (sha256 844a47d7…bd19
+and 96c078d3…ccad). The map thereby keeps its months, where a single record of the year's mean would have dropped a
+cycle of up to 0.067 in a land cell. The folder's other 34 inputs and the executable, the build of the first 23
+patches, equal the twin's by sha256. At the cold start the diagnostic output prints `Read dalbcl1
+<N032_surf_0175.sra>` and `Read dalbcl2 <N032_surf_0176.sra>`, where the twin's prints `Init dalbcl1 [code = 175]
+internally` and the same for code 176, and over the 193 land cells that hold no snow the output's albedo in each band
+(codes 174 and 184) equals the map's year mean within 0.00005 through years 6 to 15.
+
+**Integrity** [code; calc]. The fifteen segments ended with exit status 0 and finite fields, the inputs carry their
+hashes after the run, and this work's reduction returns the form runs' reduction of the twin in each of the 34 fields
+both hold. The sea's temperature, the ice mask and the ice thickness equal the twin's record for record over years 6
+to 15, and the surface temperature is equal in every record over the 924 sea cells that hold no ice. The rules' own
+check of the held sea failed through its definition: it took open sea from the output's ice cover, which marks a cell
+from a cover of 0.5 on, while PlaSim builds ice wherever the file's cover exceeds zero (B49), so 136 of its cells hold
+ice whose computed surface differs by up to 2.4 K in a year's mean. The record states both checks.
+
+**The land's albedo** [calc]. Glacier cells take the glacier's albedo in both runs, so the map acts on the land
+outside them, 0.260 of the globe, and both bands hold the same field. There the map's year mean is 0.170 against the
+twin's 0.203, darker over 84% of the area and brighter between the equator and 30° N alone:
+
+| Land outside the glaciers | 60° S–30° S | 30° S–0° | 0°–30° N | 30° N–60° N | 60° N–90° N | All |
+|---|---|---|---|---|---|---|
+| Share of that land | 0.05 | 0.20 | 0.25 | 0.39 | 0.11 | 1 |
+| The map's year mean, in each band | 0.156 | 0.149 | 0.213 | 0.167 | 0.124 | 0.170 |
+| As the shortwave read it, with snow: twin; probe | 0.203; 0.156 | 0.203; 0.149 | 0.203; 0.213 | 0.243; 0.212 | 0.392; 0.338 | 0.239; 0.210 |
+| Under the light that fell at the ground: twin; probe | 0.203; 0.160 | 0.203; 0.151 | 0.203; 0.228 | 0.221; 0.202 | 0.289; 0.224 | 0.214; 0.197 |
+
+Thirty-six cells of the Sahara, Arabia and their margins stand more than 0.05 above the uniform value, the brightest
+at 0.37 to 0.43, and the darkest cells, at 0.09, lie in the boreal forest. Weighted by the light at the ground the
+bright cells count for more, since they lie under clear sky: over the land that holds no snow the albedo falls from
+0.203 to 0.191 by area and from 0.2034 to 0.2008 under the light that fell.
+
+| Years 6 to 15 | Twin | Probe | Probe less twin | Twice the twin's spread |
+|---|---|---|---|---|
+| Absorbed sunlight, W/m²: globe; land | 244.01; 218.81 | 244.63; 220.94 | +0.62; +2.14 | 0.31; 0.62 |
+| Net flux at the top, W/m²: globe; land | 16.46; −6.29 | 16.78; −5.11 | +0.32; +1.18 | 0.29; 0.41 |
+| Outgoing infrared, W/m²: globe; land | 227.55; 225.10 | 227.86; 226.05 | +0.30; +0.95 | 0.25; 0.77 |
+| Surface temperature, K: land; land without snow; glacier land | 285.18; 299.24; 240.06 | 285.17; 298.71; 240.31 | −0.02; −0.53; +0.25 | 0.23; 0.39; 1.03 |
+| Rain, mm/day: globe; land; sea | 2.840; 2.719; 2.890 | 2.842; 2.765; 2.874 | +0.002; +0.046; −0.016 | 0.018; 0.065; 0.019 |
+| Evaporation, mm/day: land; sea | 2.011; 3.177 | 2.056; 3.161 | +0.045; −0.016 | 0.053; 0.010 |
+| Cloud cover: globe; land; above σ 0.4, globe | 0.536; 0.513; 0.358 | 0.532; 0.503; 0.354 | −0.004; −0.010; −0.004 | 0.002; 0.006; 0.002 |
+| Vapour, kg/m²: globe; land | 25.91; 21.42 | 25.77; 21.02 | −0.14; −0.40 | 0.21; 0.33 |
+| The clear sky's reflected sunlight, single steps, W/m²: globe | 47.17 | 45.51 | −1.66 | 0.60 |
+| The cloud's shortwave; longwave effect, W/m²: globe | −49.12; 28.02 | −50.15; 27.85 | −1.04; −0.17 | 0.55; 0.12 |
+
+**By the criterion, little moves** [calc]. The probe absorbs 0.62 W/m² more sunlight over the globe, in each of the
+ten years, and holds 0.32 W/m² more net flux at the top, both below the bound of 1 W/m² and both beyond twice the
+twin's spread. The land's mean surface stands 0.02 K lower against a bound of 0.3 K, and the land's rain 1.7% higher
+against 3%, both inside twice the spread (0.23 K and 2.4%). All of the added sunlight arises over land, which absorbs
+2.14 W/m² more at the top and 2.97 W/m² more at the ground, while the sea's differs by 0.01 W/m². The land's mean
+surface is unmoved because its parts move apart: the land that holds no snow cools by 0.53 K, in each of the ten
+years, and the cold land warms inside its spread.
+
+**The bands move under the verdict** [calc; int]. The means are small because bands of opposite sign cancel in them:
+
+| Over each band's land, probe less twin (twice the twin's spread) | 60° S–30° S | 30° S–0° | 0°–30° N | 30° N–60° N | 60° N–90° N |
+|---|---|---|---|---|---|
+| Absorbed sunlight, W/m² | +7.4 (1.6) | +6.0 (2.9) | −4.6 (1.2) | +3.7 (1.0) | +3.8 (1.8) |
+| Net flux at the top, W/m² | +8.6 (1.2) | +10.3 (1.2) | −9.8 (1.3) | +2.2 (0.6) | +3.4 (0.7) |
+| Surface temperature, K | +0.25 (0.53) | −0.09 (0.87) | −0.67 (0.23) | +0.14 (0.40) | +0.61 (1.08) |
+| Rain, % of the twin's | +10.9 (8.4) | +10.6 (8.3) | −4.4 (5.5) | −1.3 (2.4) | +4.1 (5.5) |
+| Cloud cover | +0.009 (0.020) | +0.025 (0.023) | −0.038 (0.016) | −0.018 (0.009) | 0.000 (0.012) |
+| Vapour, kg/m² | +0.73 (0.80) | +1.22 (0.80) | −2.85 (0.84) | −0.14 (0.37) | +0.22 (0.29) |
+
+South of the equator the darkened land absorbs 6.0 to 7.4 W/m² more, evaporates 11 to 13% more and takes 11% more
+rain, in each of the ten years. Between the equator and 30° N the brightened land dries: it absorbs 4.6 W/m² less,
+loses 0.038 of cloud cover, 2.9 kg/m² of vapour and 7% of its evaporation, and sends 5.2 W/m² more infrared to space,
+so that its net flux at the top falls by 9.8 W/m², twice the fall of its absorbed sunlight, and its surface stands
+0.67 K colder, about three times twice its spread. The cloud answers the pattern. In a split of the reflected sunlight
+by Donohoe and Battisti's single-layer model, added after the output was read, the light returned from the ground
+falls by 0.27 W/m² over the globe and the light the air returns by 0.35 W/m², the two making the probe's 0.62 W/m².
+Between 30° S and the equator the air returns 3.0 W/m² more against the ground's 9.0 W/m² less, between the equator
+and 30° N 4.0 W/m² less against the ground's 8.7 W/m² more, and between 30° N and 60° N the air's 2.3 W/m² less
+exceeds the ground's 1.4 W/m². The clear-sky codes leave that split unchecked: they hold each day's last step (C29),
+whose sunlight is centred at 179° E to 168° E, and none of the 36 brightened cells lies in its lit span, so the fall
+of the clear sky's reflected sunlight and the stronger shortwave effect of the cloud in the table are values of a
+sample that holds the darkened land alone.
+
+**Beside measurement** [calc]. No mark of section 19 changes its band: the cloud's longwave effect and the vapour lie
+inside theirs in both runs and the other eight outside. The probe stands farther from measurement in the net flux at
+the top, the sea's uptake, the absorbed sunlight (244.63 against 240.9 W/m², the twin 244.01), the cloud's shortwave
+effect as sampled, the rain and the cloud cover, and nearer in the outgoing infrared, the clear sky's, the cloud's
+longwave effect, the vapour and the land's surface (285.17 against 281.74 K, the twin 285.18). The absorbed sunlight's
+shift of 0.6 W/m² is a fifth of that mark's distance from measurement.
+
+**The prediction** [calc]. Formed from the map and the twin's fluxes with the cloud held, it gave 0.41 to 0.55 W/m²
+more absorbed sunlight, 0.20 to 0.53 W/m² more net flux, a land surface 0.07 to 0.28 K warmer, 0.9 to 1.7% more rain
+over land, a verdict of little movement, and bands of opposite sign. The verdict, the net flux, the land's rain and
+each band's sign hold. The globe's absorbed sunlight fails by 0.07 W/m², each band's size fails, the tropical bands
+moving less and the bands north of 30° N more than predicted, and the land's surface fails in sign, since one
+coefficient stood for land that cooled where it brightened and warmed where it holds snow.
+
+**Limits.** One realization beside one twin at T21 on ten levels, with the sea and its ice held, so the sea's answer
+to 0.3 W/m² more net flux is held out. The map is the model's own broadband field in both bands, which leaves the
+bands' difference unread, and it is the field ExoPlaSim ships for code 174, whose origin this work left unread. The
+clear sky's reflected sunlight and the cloud's shortwave effect are sample values, and the split is a single-layer
+model's reading of two all-sky fluxes. The run took 34.7 minutes on 4 processes beside other sessions' work, against
+about 26 approved, and 6.9 GB.
+
+**What follows for the Earth control** [int; prop]. By the criterion fixed beforehand the control moves little under
+the model's own map, and by the rule set for the probe it keeps its uniform land and the open decision of
+land_albedo.md closes. Under that verdict the bands move: the land's absorbed sunlight changes by 3.7 to 7.4 W/m² in
+each band from 60° S to 90° N, with opposite signs, the northern tropics' land cools by 0.67 K and dries, and the
+southern land takes 11% more rain. Whether a control whose global marks hold while its land's bands move by this much
+counts as closed is the author's decision. Those changes would enter a gate that reads the control by latitude or by
+land region, and measured albedo in two bands would then follow as land_albedo.md sizes it: 1 to 2 days with a reader,
+a download whose terms are reviewed first, and this run again (about 26 minutes on 4 processes, 6.9 GB). For the Open
+Moon the probe gives one size: under a map of bright dry land and dark wet land the cloud offset a third to a half of
+the ground's change in the tropical bands, which the bracket's uniform runs leave unread [int].
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
