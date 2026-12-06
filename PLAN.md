@@ -739,6 +739,29 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     machine time, which reads how far the Moon's climate and upper air move; the sunlight search under the new
     table, two to four such runs, once the configuration is settled; and observed profiles through the same
     reference on Earth, which places the 8.6 to 10.1 W/m² and needs a download after a rights review.
+- The longwave fit entered the lab as tested code on 5 December 2026 (the author's decision; `lab` bfb6556;
+  `lab/validation/longwave_fit_tool.json`), ahead of one lunar run under a refitted table.
+  - **The tool.** Four modules under `python/climate/gcm` run with no import from Terluna: the off-line copy of
+    PlaSim's clear-sky longwave for many columns, the reader of the state a run's longwave met at one step, the
+    reference column under the better lay-out, and the fit, `python -m climate.gcm.longwave_fit`. The fit takes
+    its level set from the run, gives the ground its own term or joins the ground's error to the lowest layer's,
+    and writes a calibration that the lab's writer returns byte for byte.
+  - **Acceptance.** The copy stands 0.0024 W/m² from the lunar rerun's clear-sky outgoing infrared and 0.007 W/m²
+    from the Earth run's in the mean, and the tool returns the Earth table of section 21 within 0.0004 W/m² and
+    the lunar errors by layer of section 22 within 0.005 W/m². The full suite passed on the compute machine with
+    1,286 tests.
+  - **Two lunar tables.** Fitted on the 122,880 columns of the 60 snapshots of `base`'s hourly rerun whose
+    humidity is their own step's, each table adds 1.7 W/m² to the outgoing infrared at the fixed state where the
+    table in force takes 10.5 to 11.2 W/m² from it, so the air sends 12.5 W/m² more to space over the globe, where
+    section 22 estimated about 15 W/m². On six columns the reference's net infrared at the ground stands 1.54 W/m²
+    below its line-by-line model in the mean, 0.04 W/m² beyond the bound fixed beforehand, so by that rule the
+    lunar run reads the table without the ground's term. The reference's own table was rebuilt from the lab's
+    inputs in 14.5 minutes on 16 processes and equals the copied one to rounding.
+  - **The lunar run** under that table started the same day: `base`'s inputs with `lwcorr.dat` alone replaced,
+    thirty years, 1.4 to 2.1 hours of machine time, read under rules committed beforehand.
+  - **Open with the author:** the product's envelope, which is recorded and tested nowhere yet (its evaluation in
+    the registry and a reader in the adapter are new lab code); whether a fit takes every column or the cloud-free
+    ones, which moves a term by up to 2.2 W/m²; and whether the lab's cache takes the rebuilt reference table.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
