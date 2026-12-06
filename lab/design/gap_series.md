@@ -2251,14 +2251,22 @@ states.
 
 **What follows for the Open Moon's design run** [int; prop]. Under a table of the power lay-out the baseline
 configuration at the sunlight scale of 0.938 stands at 289.5 K, and a table that held there would leave it colder, so
-the design's 301 K takes more sunlight. By the rules' method the scale is 1.01 to 1.03 with the twin runs' feedback
-and 0.98 with this run's 0.80 W/m² per kelvin, and the first year's loss puts it near 0.99, each an estimate.
-Proposed, at the author's word: three runs side by side at scales of 0.97, 1.00 and 1.03 under the table in force (1.2
-to 1.9 hours on 12 processes, 16 to 24 GB), then the table's test on the one nearest 301 K (11 minutes, 16 GB) and,
-past 2.5 W/m², a table fitted there with one more run (1 to 1.5 hours). The correction's form is a decision before a
-design run, since rows scaled with T⁴ add a feedback of their own to every sensitivity read from the lunar GCM;
-another form would be a change of patch 09 with its Earth control. A second round at 0.938 under the new state's table
-(1.6 hours) would cool the run toward surfaces that freeze, and the proposal leaves it out.
+the design temperature takes more sunlight. By the rules' method the scale for 301 K is 1.01 to 1.03 with the twin
+runs' feedback and 0.98 with this run's 0.80 W/m² per kelvin, and the first year's loss puts it near 0.99, each an
+estimate. For 300.3 K, where Terluna's design climate has stood since 17 November 2026 and which the lab's design
+temperature follows from 6 December 2026 (`PLAN.md`), the same method gives 1.01 to 1.02, 0.98 and 0.98 [calc]. A
+scale of 1.00 is the Sun's 1,361 W/m² through the Open Moon's shield, 1,236 W/m², and the array removes light, so 1.00
+bounds every state of the design. The estimates therefore place the design temperature at that bound: the baseline
+configuration reaches it with about 2% of dimming at most, or falls short of it with the array removing nothing, where
+Terluna's design climate holds 300.3 K at scales of 0.930 to 0.936 under a table fitted with Terluna's lay-out. An
+earlier wording of this paragraph proposed a search up to a scale of 1.03, beyond the bound, and is withdrawn.
+Proposed, at the author's word: two runs side by side at scales of 0.97 and 1.00 under the table in force (1 to 1.9
+hours on 8 processes, 11 to 16 GB), which tell whether the configuration reaches 300.3 K within the bound and at what
+scale, then the table's test on the one nearer 300.3 K (11 minutes, 16 GB) and, past 2.5 W/m², a table fitted there
+with one more run (1 to 1.5 hours). The correction's form is a decision before a design run, since rows scaled with T⁴
+add a feedback of their own to every sensitivity read from the lunar GCM; another form would be a change of patch 09
+with its Earth control. A second round at 0.938 under the new state's table (1.6 hours) would cool the run toward
+surfaces that freeze, and the proposal leaves it out.
 
 ## First steps, at the author's word [prop]
 
