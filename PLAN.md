@@ -913,8 +913,8 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **Rain and cloud.** Global rain stays at 2.37 to 2.39 mm/day in both runs, beside 2.37 on the held state at
     300.2 K and 2.56 under the earlier table at 305.1 K, and land rain at about 2.6 mm/day; the vapour column
     falls by 11 to 14% and cloud cover from 0.49 to 0.46 to 0.47. Rain fell to 1.64 mm/day only in the run that
-    was dimmed to 0.938 under the new table. Terluna's relation between dimming, cooling and rain therefore does
-    not carry over to a cooling that comes from the table at full light.
+    was dimmed to 0.938 under the new table. Terluna's relation between dimming, cooling and rain therefore fails
+    to carry over to a cooling that comes from the table at full light.
   - **Earth under fixed rows.** The fixed-sea control holds at the top (−0.02 W/m² over land, −0.60 over sea) and
     leaves 7.5 W/m² in the lowest layer between 90° S and 60° S, where the T⁴ table leaves 4.3, with the polar low
     air about 1 K warmer.
