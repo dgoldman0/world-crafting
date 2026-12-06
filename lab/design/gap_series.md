@@ -2093,6 +2093,47 @@ fitted on this sample and the fixed-sea Kuo run with `NLWCORR = 1` (the fit abou
 26 minutes alone, 7.4 GB), read for the upper air, the clear sky and the sea's 7.0 W/m² of uptake. Each waits on the
 author's word, and the record proposes defect-log texts and three further steps.
 
+## 22. The lunar longwave correction against two lay-outs of its reference column, 5 December 2026
+
+Section 20 left unread what the reference column's lay-out moves in the lunar tables of `NLWCORR`. It is read here
+with no GCM run and no refit, under rules committed beforehand (`de783b3`; the readings in
+`lab/validation/lunar_longwave_layout.json`). Each of the 32 lunar run folders on the compute machine holds one
+`lwcorr.dat`, from Terluna's refit on year 19 of its turned design run: 1,447 cloud-free 3-day means, a copy of `lwr`
+differenced by layer against the correlated-k model on a column laid out by `gcm_column_levels` [read; code].
+
+**A known lunar column** [calc]. On the reference tool's column under the Open Moon's gravity and air, reduced to
+fifteen levels, that lay-out reads the outgoing infrared 6.1 to 26.0 W/m² low from 270 to 316 K; the lay-out that
+keeps each layer's mean, the humidity a power of pressure inside it, stays within 1.4 W/m² at every half level. On the
+two samples below the fit's column holds 1.3 to 3 times the state's vapour at σ 0.32 and 0.21 and 7 to 30 times above.
+
+**The run's own columns** [code; calc]. On the 60 hourly snapshots of `base` (year 30, 305.1 K) that hold their own
+step's humidity, a copy of `lwr` with the curved air's escape and the correction returns the run's clear-sky net
+infrared within 0.003 W/m² in the mean. Copy less reference on 2,083 of their columns and on the fit's own, W/m²:
+
+| Layer from the ground, σ | Run, land: fit's lay-out; power; table's row | Run, sea | Fit's columns, land: fit's; power | Fit's columns, sea |
+|---|---|---|---|---|
+| 1, 0.994 | −1.0; −1.1; −0.7 | −12.2; −12.1; −11.4 | −0.7; −0.7 | −11.5; −11.5 |
+| 11, 0.437 | −5.9; −0.6; −6.5 | −5.3; −0.4; −6.6 | −6.6; −0.5 | −6.9; −0.9 |
+| 12, 0.317 | −3.3; +7.8; +0.6 | −3.9; +6.9; −0.7 | +0.5; +10.0 | −0.8; +9.4 |
+| 13, 0.211 | +9.9; +18.8; +12.8 | +8.7; +19.0; +12.6 | +12.6; +17.3 | +12.7; +17.3 |
+| 14, 0.119 | +18.4; +12.5; +15.0 | +19.0; +13.1; +15.3 | +14.9; +10.5 | +15.4; +11.4 |
+| Outgoing; the rows' sum as applied | +14.6; −1.9; −10.5 | +15.0; −1.9; −11.2 | +10.8; −4.0; −10.8 | +11.4; −4.0; −11.3 |
+
+**The verdict by the rules, and its limits** [calc; int]. The bound was 2.5 W/m² between the lay-outs in a layer's
+mean or in the outgoing infrared, Terluna's bound for a table, against which B18's 1.9 to 2.65 W/m² were judged. On
+both samples the lay-outs differ by more in the eleventh to the fourteenth layers, by up to 9.5 to 11.1 W/m² at
+σ 0.32, and by 14.8 to 16.9 W/m² in the outgoing infrared, so a refit is called for: the table takes 10.5 to 11.3 W/m²
+from the outgoing infrared where the power lay-out asks for 1.9 to 4.0 W/m² more. The verdict carries the rules'
+provisional mark: on the known column at 308 K the power lay-out strays 1.4 W/m², where the rules allowed 1.0, a tenth
+of the difference found. One year of one run was read, 3.8 K warmer than the fit's columns, against a calculation.
+
+**What follows for the Open Moon's design run** [int; prop]. The design run would take a table fitted under the power
+lay-out on cloud-free columns of its own settled years. The lab's fit tool stops at three imports from Terluna's
+`climate/crm`; this reading's scripts return the table's rows within 0.0003 W/m² and would enter the lab as code with
+tests. At a fixed state such a table sends about 15 W/m² more infrared to space, so the sunlight search runs again:
+two to four runs of 20 to 30 model years, 1.4 to 2.1 hours each. A refit could give the ground a row, since `lwr`
+leaves the sea's reflected infrared, 9.7 W/m², with the ground. Each waits on the author's word.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
