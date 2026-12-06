@@ -271,9 +271,18 @@ that day they are a standing product of the lab's toolkit (`PLAN.md` on main; `l
     set at the rate of the build of 5 December, 8.4 process-seconds a node, and 4.6 minutes for the 585 nodes
     outside it, twenty of which were timed beside other work on the machine, 7.5 s a node by their parts' means.
     The two worlds' 514 nodes alone would take 4.6 minutes and 1.1 MB.
-  - The lab's store holds no product yet. The table of 5 December can be registered as the first as it stands,
-    by one command and in about 15 s, and the whole grid then takes the remaining 585 nodes; both wait for the
-    author's word.
+  - **In the store since 6 December 2026** (`lab/validation/gas_tables.json`, `in_the_store`). The table of
+    5 December is registered on the compute machine as the first product, `products/gas-tables/22cc13ace4f9ea27`:
+    its 1,683 nodes adopted in 15 s, sixteen of them computed anew and equal byte for byte, the adopted folder
+    left unchanged, 3.8 MB. The whole grid stands beside it as `products/gas-tables/76f4369a5ae903dd`: those
+    nodes adopted from the first product and the 585 outside the routine set computed in 288 s on 16 processes,
+    4,561 process-seconds, the command 306 s in all, 5.1 MB. The two keys hash the same kernel, files, settings,
+    environment class and schema and differ in the declared nodes alone.
+  - Through the whole-grid product the fluxes on the 62 sample columns of each world equal those through the
+    cache to the bit, as do the first product's and the kernel's class's, and no column of either world lies
+    outside it. Two single-layer columns built to take nodes outside the routine set, a water fraction of 0.1 at
+    102 Pa and 155 K at 7.1×10⁴ Pa, are refused on the first product, which names the nodes, and computed on
+    the whole grid. The twenty nodes that the probe had timed equal the whole grid's files byte for byte.
 - **What stays as it was.** `ck.CKLongwave`, the kernel's own class, still holds a bound's value in silence and
   computes a missing node on first use. The middle atmosphere's solver and `validate_ck.py`, both brought from
   Terluna, call it directly, and a caller of the lab that wants the report takes `gas_tables.Longwave`.
