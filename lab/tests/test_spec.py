@@ -294,6 +294,10 @@ def test_plasims_levels_warn_where_the_lowest_stands_high_and_the_longwave_fit_k
                            {'calibration': 'calibration:plasim-longwave', 'outside_envelope': True}]
     assert defaults['calibration']['longwave'] == 'calibration:plasim-longwave'
     assert (LAB.parent / 'models' / 'exoplasim' / 'patches' / (fit['repair']['patch'] + '.patch')).exists()
+    # The correction's rows are applied under the calibration's exponent, patch 27's entry, 4 by default.
+    exponent = fit['repair']['exponent']
+    assert (exponent['namelist'], exponent['default']) == (['NLWCEXP'], 4)
+    assert (LAB.parent / 'models' / 'exoplasim' / 'patches' / (exponent['patch'] + '.patch')).exists()
 
 
 def test_a_study_generates_a_runs_level_set_by_setting_a_table_in_place_of_the_count(tmp_path):

@@ -524,14 +524,16 @@ Three calibrations are fitted on the GCM's own columns, as Terluna fitted its ow
 
 The lab fits the longwave correction with `python/climate/gcm/longwave_fit.py` (2026-12-05), on the states of single
 steps whose humidity belongs to the step, read from a run's snapshots or mean output. Its product is a calibration
-with this section's header: the reference's table key and code hashes, the lay-out of the reference column, the
-fit's form, the level set, the ranges of surface temperature, layer temperature, vapour column and surface pressure
-of the columns fitted on, the gravity, the dry air, the longwave's switches in force, the residuals on the sample,
-on a held-out half and by band of latitude, and the hashes of the run's inputs. Its `calibration` holds what the
-adapter's `Longwave` takes, and the adapter's `longwave_table` returns the product's `lwcorr.dat` byte for byte
+with this section's header: the reference's table key and code hashes, the lay-out of the reference column, the fit's
+form, the level set, the ranges of surface temperature, layer temperature, vapour column and surface pressure of the
+columns fitted on, the gravity, the dry air, the longwave's switches in force, the residuals on the sample, on a
+held-out half and by band of latitude, and the hashes of the run's inputs. Its `calibration` holds what the adapter's
+`Longwave` takes: the two rows, their temperatures, the half levels they are laid on and the exponent of T/T_ref the
+table was fitted with, 4 where a product states none, which the adapter writes as `NLWCEXP` where it differs from 4
+(patch 27; 0 holds the rows fixed). The adapter's `longwave_table` returns the product's `lwcorr.dat` byte for byte
 (`lab/tests/test_longwave_calibration.py`). The envelope's two checks are still to be built on these ranges: the
-registry reports a `calibration` test as unevaluated, and the adapter takes the rows and their half levels from
-the script that prepares a run.
+registry reports a `calibration` test as unevaluated, and the adapter takes the rows and their half levels from the
+script that prepares a run.
 
 Each refit changes the climate that supplies the next columns, so a **fixpoint stage** runs the loop that
 `notes/exoplasim.md` puts first among its improvements: run, take the columns, refit, run again. A world's

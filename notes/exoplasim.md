@@ -471,6 +471,23 @@ lab's Earth fit the tool returns each of that table's 22 terms within 0.0004 W/m
 columns of the lab's lay-out reading its errors by layer under the power lay-out within 0.005 W/m². A table of
 either kind is a calculation until a run reads it.
 
+**The exponent of the rows (patch 27, `NLWCEXP`, December 2026).** Patch 09 scales each row with its layer's
+temperature to the fourth power. Read on three lunar states of one configuration, a table of that form fitted on one
+state leaves 5.7 to 15.4 W/m² in the mean at the top of the other two, where rows fitted on that state and held fixed
+leave 0.02 to 1.91 W/m² (`lab/design/gap_series.md`, section 25; a calculation on stored columns, with no run under
+fixed rows). Patch 27 reads the power from the namelist, an integer from 0 to 4 and 4 by default, so that one build
+runs either form: at 0 each layer and the ground send the row `lwcorr.dat` states at every temperature. `twilight_lw`
+keeps its fourth power. In the lab the exponent is a field of the longwave calibration, which the fit tool's product
+states and the writer turns into `NLWCEXP` where it differs from 4; at 4 the writer adds no entry, so the files of
+every earlier run stay as they were. Correctness: compiled alone under ExoPlaSim's flags, the patched routine at the
+default returns the routine before it digit for digit in double and in single precision, and at each exponent what the
+off-line copy forms (`python/climate/tests/test_longwave_exponent.py`); in the model, Earth's control with the
+correction on runs byte for byte under the builds of 26 and 27 patches, unstated and at a stated 4, and under rows
+held fixed a step's net infrared at the top stands below the uncorrected step's by each column's rows' sum within
+0.001 W/m² (`lab/tests/test_longwave_exponent.py`). Limits: one exponent for every layer and the ground; by layer
+neither form held within 2.5 W/m² across those three states; and what rows held fixed do to the upper air and the
+cloud in a run is unread (`models/exoplasim/README.md`, "The longwave correction's exponent (patch 27)").
+
 **Improvement, in order.** (1) Refit for each state, level set and convection scheme, as Terluna now does;
 (2) carry humidity in the correction; (3) replace Sasamori's scheme with a reduced correlated-k scheme
 built from the same spectroscopy.
