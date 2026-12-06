@@ -2209,32 +2209,37 @@ model applied the table as the copy does.
 | `refit` | 289.52; 286.94; 293.65 | −0.02; 198.41; 198.43 | 219.06; 20.63; −29.39 | 0.584; 0.500 | 113.5 | 1.64; 1.64 | −35.83; 0.09 | 152.6; 175.6; 202.6; 288.2 | 0.00; 0.09; 6.1 |
 | Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03; 0.04 | 0.10; 0.27 | 0.20; 0.11; 0.10; 0.11 | 0.002; 0.13; 1.7 |
 
-**The run settles 15.6 K colder, twice the prediction** [calc; int]. By the twin runs' criterion the run is settled:
-the line of its surface temperature falls 0.05 K across years 26 to 30 under a net flux of −0.02 W/m². The rules
-predicted 7.3 to 8.9 K of cooling, 12.5 W/m² over the twin runs' 1.4 to 1.7 W/m² per kelvin; the run cooled by 15.59
-K, which implies 0.80 W/m² per kelvin, and every reading of the list moved beyond twice `base`'s spread except the
-globe's net flux at the top and the surface's net heat, which balance in both runs. By the readings the difference
-lies in the cloud and the sunlight (the clear-sky codes are single steps, C29). The clear sky's outgoing infrared fell
-by 15.0 W/m² against a table that adds 12.5 W/m², so the cooler state lowered it by 27.5 W/m², 1.76 W/m² per kelvin,
-while the cloud's longwave effect fell by 8.0 W/m², its shortwave effect strengthened by 4.7 W/m² and the clear sky
-absorbed 2.6 W/m² less sunlight, 15.2 W/m² that the prediction held at zero. Of the 8.0 W/m², 5.9 stood in the first
-year, when the run at 300.3 K lost 9.9 W/m², 18.2 W/m² below `base`'s line of net flux on temperature. The four levels
-from σ 0.12 to 0.44 cooled by 24 to 29 K; cover fell from 0.090 to 0.018 of the sky at the top level and rose from
-0.088 to 0.261 at σ 0.21, and the relative humidity, reckoned over liquid (B20), fell from 0.39 to 0.19 at the top
-level. The polar bands cooled by 19 to 20 K and the tropical ones by 14 to 15 K; no output held snow or sea ice, and
-the coldest surface of any read 274.2 K.
+**The run settles 15.6 K colder, twice the prediction** [calc; int]. By the twin runs' criterion the run is
+settled: the line of its surface temperature falls 0.05 K across years 26 to 30 under a net flux of −0.02 W/m².
+The rules predicted 7.3 to 8.9 K of cooling, 12.5 W/m² over the twin runs' 1.4 to 1.7 W/m² per kelvin; the run
+cooled by 15.59 K, which implies 0.80 W/m² per kelvin, and every reading of the list moved beyond twice `base`'s
+spread except the globe's net flux at the top and the surface's net heat, which balance in both runs. By the
+readings the cloud and the absorbed sunlight account for the cooling beyond the prediction (the clear-sky codes
+are single steps, C29). The clear sky's outgoing infrared fell by 15.0 W/m² against a table that adds 12.5 W/m²,
+so the cooler state lowered it by 27.5 W/m², 1.76 W/m² per kelvin, while the cloud's longwave effect fell by 8.0
+W/m², its shortwave effect strengthened by 4.7 W/m² and the clear sky absorbed 2.6 W/m² less sunlight, 15.2 W/m²
+that the prediction held at zero. Of the 8.0 W/m², 5.9 stood in the first year, when the run at 300.3 K lost 9.9
+W/m², 18.2 W/m² below `base`'s line of net flux on temperature. The four levels from σ 0.12 to 0.44 cooled by 24
+to 29 K; cover fell from 0.090 to 0.018 of the sky at the top level and rose from 0.088 to 0.261 at σ 0.21, and
+the relative humidity, reckoned over liquid (B20), fell from 0.39 to 0.19 at the top level. The polar bands cooled
+by 19 to 20 K and the tropical ones by 14 to 15 K; no output held snow or sea ice, and the coldest surface of any
+read 274.2 K.
 
-**The table on the new state** [calc; int]. On the 122,880 columns of year 30's own-step snapshots (289.5 K, 113 kg/m²
-of vapour) the table in force leaves 10.3 W/m² at the top over land and 10.7 W/m² over sea, the run sending that much
-too little to space, and up to 6.8 and 7.1 W/m² in a layer, at σ 0.317. The rules' bound is 2.5 W/m² at the top, so a
-second round is called for. The residual follows from the table's form: each row scales with its own layer's T⁴, and
-the upper levels cooled nearly twice as much as the lower, so the rows that sum to +1.7 W/m² on `base`'s state sum to
-−7.1 W/m² on the new one, while the scheme's own shortfall against the reference grew from 1.7 to 3.4 W/m². That
-scaling supplied 0.56 W/m² per kelvin of the run's clear-sky 1.76, beside 0.45 from the curved air's escape, which
-scales likewise, and 0.75 from `lwr` itself, whereas the reference's outgoing infrared changes by 0.64 W/m² per kelvin
-between the two states. A table fitted on the new state (ffd1eb06…5b40, with +11.4 and +11.5 W/m² at σ 0.21 and 0.32
-over land) would send 10.4 W/m² more to space there, so at one sunlight each round of fit and run would settle colder
-than the last.
+**The table on the new state** [calc; int]. On the 122,880 columns of year 30's own-step snapshots (289.5 K, 113
+kg/m² of vapour) the table in force leaves 10.3 W/m² at the top over land and 10.7 W/m² over sea, the run sending
+that much too little to space, and up to 6.8 and 7.1 W/m² in a layer, at σ 0.317. The rules' bound is 2.5 W/m² at
+the top, so a second round is called for. The residual follows from the table's form: each row scales with its own
+layer's T⁴, and the upper levels cooled nearly twice as much as the lower, so the rows that sum to +1.7 W/m² on
+`base`'s state sum to −7.1 W/m² on the new one, while the scheme's own shortfall against the reference grew from
+1.7 to 3.4 W/m². That scaling supplied 0.56 W/m² per kelvin of the run's clear-sky 1.76, beside 0.45 from the
+curved air's escape, which scales likewise, and 0.75 from `lwr` itself, whereas the reference's outgoing infrared
+changes by 0.64 W/m² per kelvin between the two states. Over the two states the run's 0.80 W/m² per kelvin is the
+clear sky's 1.76 less 0.51 from the cloud's longwave effect and 0.46 from the absorbed sunlight; with the
+reference's 0.64 in place of `lwr`'s 0.75 and the table's 0.56, and with the cloud and the sunlight answering as
+they did here, the sum is about 0.1 W/m² per kelvin, so the table's scaling supplies most of the lunar GCM's
+restoring response between 289 and 305 K [int]. A table fitted on the new state (ffd1eb06…5b40, with +11.4 and
++11.5 W/m² at σ 0.21 and 0.32 over land) would send 10.4 W/m² more to space there, so at one sunlight each round
+of fit and run would settle colder than the last.
 
 **Limits.** One realization at T21 on fifteen levels in the twin runs' baseline configuration, with PlaSim's own
 conversion of the damping and without the cold cloud's factors and the nonlocal boundary layer. The account of the
