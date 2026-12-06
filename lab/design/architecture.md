@@ -546,14 +546,17 @@ starts from it.
   state.
 
 A **target stage** finds the sunlight scale of a scenario whose `sunlight.scale` is
-`to-reference-temperature`: secant steps over GCM runs move
-the scale until the global-mean surface temperature meets the scenario's reference temperature, and each
-run is kept as the stage's record. Terluna took the same steps by hand (regeneration.md, "Loops").
+`to-reference-temperature`, within the bounds that the scenario declares. Within one GCM run it corrects the
+scale after each model year, from that year's surface temperature and net flux at the top, until the
+global-mean surface temperature meets the scenario's reference temperature, and it then holds the scale for
+the record ([target_stage.md](target_stage.md), accepted on 6 December 2026 in place of secant steps over
+whole runs; the stage is unbuilt). Terluna took secant steps by hand (regeneration.md, "Loops").
 
-- **Stopping.** The stage averages each run's last ten model years and stops within 0.1 K or after six
-  runs, recording which.
-- **Nesting.** Within the fixpoint it runs first in each pass, so that the calibrations are refitted on the
-  climate at the target.
+- **Stopping.** Steering ends after three successive years within 0.1 K of the target whose corrections fall
+  below twice a year's noise. The record is ten model years at the constant scale, and the stage returns the
+  scale with its uncertainty and one of five verdicts, "out of reach" at a bound among them.
+- **Nesting.** Within the fixpoint, a calibration that holds only near the state it was fitted on is fitted
+  with the world held at the target, and the lock follows (hold, fit, lock).
 - **Order.** Stage 5 builds it and tests it by replaying Terluna's trial runs, and its own runs wait for
   stage 7's runner like any others.
 
@@ -756,4 +759,4 @@ lab stop open-moon-0.960:design                  # the runner writes the job's s
 | Decision | Choice | Reason |
 |---|---|---|
 | Registry thresholds | The schemes that hard-code Earth's gravity refused beyond 0.5% from 9.81 m/s²; a ledger of the world's own column required beyond 10% from Earth's horizon air mass of 35; the thin-shell warning above H/R = 0.01; the soil-layer warning beyond 10% of the day's depth; the equinox-Sun warning above an obliquity of 5° | 0.5% passes the Earth control's 9.80665 m/s², 0.01 is about 7.5 times Earth's H/R, and 10% admits Terluna's lunar layers (`lab/registry/earth_assumptions.toml`) |
-| Target stage and seasons | The target stage averages each run's last ten model years and stops within 0.1 K or after six runs; a CM1 case's GCM reference averages ±15° of solar longitude around its season | Ten years, as Terluna's ring references average; Terluna's trials stopped at 295.02 K, within 0.1 K; ±15° spans a twelfth of the year |
+| Target stage and seasons | The target stage stops steering after three years within 0.1 K, records ten model years at a constant scale and ends within 30 model years (target_stage.md); a CM1 case's GCM reference averages ±15° of solar longitude around its season | Ten years, as Terluna's ring references average; Terluna's trials stopped at 295.02 K, within 0.1 K; ±15° spans a twelfth of the year |
