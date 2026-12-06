@@ -95,6 +95,14 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   validation runs go in an accepted order, each at the author's word: the known answer on the Open Moon, the Earth
   control from a cold start, the Open Moon from a cold start, then one round of hold, fit and lock, the last two
   after the decision on the correction's form where it changes the Open Moon's table.
+- The gas tables of the lab's reference radiation become a standing product of its toolkit (the author's decision
+  of 6 December 2026): the correlated-k tables of water vapour, CO₂ and ozone in nitrogen–oxygen air, which span
+  0.1 Pa to 3.2 bar, 100 to 375 K and water vapour up to half the air (`notes/reference_radiation.md`), built from
+  the lab's pinned inputs, kept in the lab's store under a key, with their range stated and a report wherever a
+  column leaves it. They are built soon, whatever the correction's form turns out to need, since the same tables
+  serve every world of the Gaean class and every fitted correction rests on their exact version. The build of the
+  whole range starts at the author's word once its machine time is measured. Methane and nitrous oxide, and a fast
+  solver that reads the tables inside the GCM, stay later steps.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
