@@ -84,7 +84,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B15 | PlaSim | No CO₂ or O₂ in the shortwave bands | 10-14, 6a16d63 | `NGASBANDS` (`--gas-bands`, on), 55e5020 | With B14, 292.0 K (−2.9 K), 7.6% less rain | Fixed | R |
 | B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody that `solarini` lays on PlaSim's own wavelengths and integrates over the star file's: 0.274 for the unfiltered Sun, where PlaSim's Earth value is 1.0, and 0.214 for the Open Moon's filtered Sun; water continuum fitted on Earth | 09-25, 0a33f3c; the cause in the code 12-02, on the lab's Earth control | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration; an Earth-like control states `RAYSCALE` as the reciprocal of the coded coefficient, 3.6522 for the lab's Sun | Uncalibrated run passed 310 K; the Earth control at `RAYSCALE` 1 held 5.0 K more over years 6–10 than at 3.6522 | Calibrated on the Open Moon; restored by the stated scale on the Earth control; a patch to `solarini` is proposed | R, L |
 | B17 | PlaSim | Lacis–Hansen water absorptivity fitted to Earth's water paths | 09-29, be50d8b | `SWH2OSCALE` (1.292): calibration | Air absorbed 8 points too little; fix cut rain 18% | Calibrated | R |
-| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22); the lab's tool fitted two tables (12-05); under the one without the ground's term `base` settles 15.6 K colder, and the table leaves 10 W/m² at the top of that state (12-06, `lab` section 23) | R, L |
+| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22); the lab's tool fitted two tables (12-05); under the one without the ground's term `base` settles 15.6 K colder, and the table leaves 10 W/m² at the top of that state (12-06, `lab` section 23); under it 300.3 K holds at a sunlight scale of 0.9925, where the table leaves 6 W/m² at the top, and a table fitted there asks for a scale near 1.03, beyond the shield's light (12-06, `lab` section 24) | R, L |
 | B19 | PlaSim | Liquid-water optics for all cloud | 10-17, 9e30a1f | `NICEOPT` (`--ice-optics`, off); for the cold cloud's water and crystals at the world's gravity, `ZICEWF` and `ZICERF` (1 on every level): the lab's series, patch 26, after Terluna's factors of 20 October 2026 (f9994921); `switches.cold_cloud`, off by default | High cloud's net warming 12.4 → 5.7 W/m² | Opt-in | R |
 | B20 | PlaSim | Saturation over liquid at all temperatures; Earth's spacing of the top levels | 10-17, 9e30a1f | None | High cloud starts at 136–149% of ice saturation | Open | R |
 | B21 | PlaSim, CM1 | Constant gravity and a thin shell in the dynamics | S | None | Not quantified; g is 5.4% lower at 48.6 km; the air over a square metre of ground exceeds p_s/g by about 12% | Open | S, V, P |
@@ -1110,6 +1110,22 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   1.02, where 1.00 is the Sun's light through the shield and bounds the design, since the array removes light. One
   realization at T21 on fifteen levels in the twin runs' baseline configuration, against a reference calculation;
   the sunlight search, held at or below 1.00, and the correction's form stay open with the author.
+- **The sunlight scale that holds 300.3 K under that table** (L; `lab/design/gap_series.md`, section 24;
+  `lab/validation/lunar_sunlight_sweep.json`). Three runs from one start, at sunlight scales of 0.938, 0.97 and
+  1.00, lose 9.9 and 4.3 W/m² and gain 0.8 W/m² in their first year, at 300.3 to 301.1 K; carried to 300.31 K,
+  their first two years place the scale of zero net flux at 0.9910 (0.9891 to 0.9923), with the net flux rising by
+  181 W/m² per unit of scale (2026-12-06). A confirming run, whose scale a rule fixed beforehand corrected at each
+  year's end, holds 300.25 and 300.24 K with −0.03 and −0.38 W/m² in its years 5 and 6 at a scale of 0.9925, 0.75%
+  below the shield's full light; the scale each year implies rose from 0.990 to 0.995 across the six years, so the
+  scale that holds is read as 0.9925 to 0.995. On that state (264 kg/m² of vapour) the table leaves 6.0 W/m² at
+  the top over land and 6.3 W/m² over sea, 2.4 times Terluna's bound, and up to 5.7 and 6.3 W/m² in a layer: its
+  rows sum to −2.8 W/m² there and to +1.7 W/m² on `base`'s state 4.9 K warmer, 0.91 W/m² per kelvin, where the
+  reference's outgoing infrared changes by 0.20 W/m² per kelvin, so near the design state a table of this form
+  reaches about 2 K. A table fitted on the held state (sha256 09562a5e…1c68) would send 6.1 W/m² more to space,
+  which at 181 W/m² per unit of scale asks for a scale near 1.03, beyond the bound of 1.00, an estimate that no
+  run has tested. One realization at T21 on fifteen levels in the twin runs' baseline configuration, two held
+  years after four corrections, against a reference calculation; a second round under the fitted table and the
+  correction's form stay open with the author.
 
 ### B19. PlaSim: liquid-water optics for all cloud (R; opt-in)
 
