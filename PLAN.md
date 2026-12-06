@@ -1000,8 +1000,8 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     opposite signs: south of the equator the land absorbs 6.0 to 7.4 W/m² more and takes 11% more rain, and
     between the equator and 30° N it absorbs 4.6 W/m² less and stands 0.67 K colder. The run took 34.7 minutes
     where 26 were stated, the machine being shared.
-  - **Open with the author:** whether the Earth control keeps its uniform land, as the probe's rule has it, the
-    regional reading staying on record under B51.
+  - **Decided:** the Earth control keeps its uniform land (the author's decision of 6 December 2026), and its
+    calibrations keep the state they were fitted on; the regional reading stays on record under B51.
 - The Open Moon's design configuration was run at the shield's full light on 6 December 2026 (`lab` ae80a21;
   `lab/design/gap_series.md`, section 29; `lab/validation/design_at_bound.json`), under rules committed before the
   run started.
@@ -1020,11 +1020,11 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     cloud's treatment moves the answer by about 10 K.
   - **Cost.** 30 minutes for the run and 17 for its table's test, where 11 were stated, the pass sharing the
     machine with another session's job; 18 GB.
-  - **Open with the author:** a run of the three `design_corrected` settings without the factors, otherwise the
-    same (ten model years at most, about 30 minutes and 2.7 GB, with a table's test of 17 minutes and 16 GB where
-    it nears a level), which settles whether the distance from 300.3 K lies with the factors or with the rest; a
-    scoping study of a refit of the cold cloud's factors under the corrected table, with no machine time; and,
-    held until the first is read, the land's bracket.
+  - **Under way, at the author's word of 6 December 2026:** the run of the three `design_corrected` settings
+    without the factors, otherwise the same (ten model years at most, about 30 minutes and 3 GB, with its table's
+    test where its tenth year stands within 3 K of the baseline's), which separates the factors' share of the drop
+    from the rest; and a scoping study of a fit of the cold cloud's factors under the corrected table, with no
+    machine time. The land's bracket waits on the first.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
