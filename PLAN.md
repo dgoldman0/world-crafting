@@ -975,8 +975,8 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     the rule on the air's majority gas also bounds a minor gas's share, since an air of 40% nitrogen and 39% CO₂
     passes today; and, noted for later, that a surface pressure of several bar has no entry and that a dry run of
     a methane world, Titan's check, would take an override.
-- The land's albedo was scoped on 6 December 2026 (`lab/design/land_albedo.md`, on the lab's branch
-  `lab-land-albedo` until its merge), by reading and arithmetic, with no run.
+- The land's albedo was scoped on 6 December 2026 (`lab` 7ae6104; `lab/design/land_albedo.md`), by reading and
+  arithmetic, with no run.
   - **What exists.** Terluna's true-colour ground is a rule set and a display texture in three visible channels,
     called a guess by its own source, on Terluna's design surface; it holds nothing beyond 700 nm, where plants
     reflect three to five times as much. The model reads two band albedos over land, below and above 0.75 µm,
@@ -991,6 +991,29 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **Open with the author:** a first probe of the Earth control's land, the model's own albedo map in both band
     fields on the fixed-sea control beside the uniform run (fifteen model years, 26 minutes of machine time, no
     dataset to fetch), the map being dropped where little moves.
+- The Open Moon's design configuration was run at the shield's full light on 6 December 2026 (`lab` ae80a21;
+  `lab/design/gap_series.md`, section 29; `lab/validation/design_at_bound.json`), under rules committed before the
+  run started.
+  - **The run.** The study's `design_corrected` (the corrected conversion of the damping times, the top friction
+    of 546.4 and 2,732 days, the nonlocal boundary layer) with the cold cloud's factors of patch 26 at Terluna's
+    values, from the baseline's start, at a sunlight scale of 1.00 under the table of rows held fixed.
+  - **It cools through all ten years.** From 300.2 to 291.1 K, still losing 5.9 W/m² at its end, 9.25 K below the
+    design temperature, where the baseline under the same table stands at 298.6 K. Rain falls to 1.62 mm/day over
+    the globe and 1.70 over land, a third below the baseline's; cloud cover falls from 0.47 to 0.35 while the
+    cloud takes 16 W/m² from the balance where the baseline's takes 5. The table holds at the top of that state,
+    within 0.3 W/m².
+  - **What it shows.** The cold cloud's factors, 6.1, 36.6 and 42.1 on the three upper layers' ice, were fitted in
+    Terluna on its climate near 301 K under the earlier table and entered unchanged. The run leaves their share
+    unseparated from the other three settings, which the earlier reading puts at 0.7 to 1.2 K. Read so, the
+    factors are a calibration of the earlier climate and take a fit of their own before a design run, and the
+    cloud's treatment moves the answer by about 10 K.
+  - **Cost.** 30 minutes for the run and 17 for its table's test, where 11 were stated, the pass sharing the
+    machine with another session's job; 18 GB.
+  - **Open with the author:** a run of the three `design_corrected` settings without the factors, otherwise the
+    same (ten model years at most, about 30 minutes and 2.7 GB, with a table's test of 17 minutes and 16 GB where
+    it nears a level), which settles whether the distance from 300.3 K lies with the factors or with the rest; a
+    scoping study of a refit of the cold cloud's factors under the corrected table, with no machine time; and,
+    held until the first is read, the land's bracket.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
