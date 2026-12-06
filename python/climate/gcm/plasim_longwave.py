@@ -1,363 +1,341 @@
-#!/usr/bin/env python3
-"""PlaSim's clear-sky longwave, column by column: a copy of its arithmetic to refit, offline, how it cools the air by
-height against the atmosphere domain's correlated-k model, which follows the line-by-line spectroscopy.
+"""PlaSim's clear-sky longwave off line, for many columns at once, with the terms the lab's patch series adds to it.
 
-    climate/gcm/.venv/bin/python -m climate.gcm.plasim_longwave validate A28_corrected_970_heating --year 0
-    climate/gcm/.venv/bin/python -m climate.gcm.plasim_longwave fit A28_corrected_970_heating --year 0
+`lwr` repeats the arithmetic of the routine of that name in radmod.f90 (ExoPlaSim 3.4.2 under the lab's series, read
+in the build of key 61b9513f, lines 2338 to 2681; sha256 3a90be4f...a87f): Sasamori's (1968) broadband absorptivities
+of water vapour with the continuum term 1 - exp(-TH2OC u), carbon dioxide with the water overlap of Boer et al.
+(1984), ozone, each on the absorber path between two levels scaled by pressure, and each layer's effective emission
+between its half levels. Arrays hold the columns first and the levels from the top, as PlaSim's do. The copy holds
+the clear sky alone, the pass whose fluxes PlaSim writes as codes 102, 104 and 107.
 
-PlaSim's longwave (plasim/src/radmod.f90, lwr) follows Sasamori (1968): broadband absorptivities of water vapour, its
-continuum (1 - exp(-TH2OC u)), carbon dioxide with the water overlap of Boer et al. (1984), and ozone, each on the
-absorber path between two levels scaled by pressure, with the layers' effective Planck emission between their half
-levels. The Terluna build then adds the curved air's extra escape to space (twilight_lw). `lwr` repeats that for one
-cloud-free column. `validate` sets it against PlaSim's own longwave heating (the gridpoint diagnostics) on a run's
-cloud-free 3-day means; `fit` finds the continuum settings that bring its heating by layer, its outgoing longwave and
-the longwave reaching the ground to the correlated-k model on the same columns, and writes
-../results/gcm/longwave_<run>.json.
+The switches of the lab's runs enter as follows.
 
-The water continuum PlaSim has scales with the pressure-scaled water path alone. The self-broadened continuum, which
-dominates the window in moist air, scales with the vapour's own pressure as well, so `lwr` also takes TH2OE, a
-continuum on the path weighted by the vapour pressure over a reference of 1 kPa, which puts its absorption in the
-moist air near the ground. TH2OE = 0 is PlaSim as it is.
+| Switch | Where it enters |
+|---|---|
+| `NO3` | 0 leaves ozone out; 1 takes `ozone`, mko3's synthetic profile from each column's temperatures, latitude and step; 2, ozone from a file, is refused by `Settings.from_run` |
+| `TH2OC` | the continuum's coefficient; at 0 or below, `lwr` leaves the term out, as the routine does |
+| `NPBROADEN` | 1 scales the paths with the column's own surface pressure, 0 with 1,011 hPa |
+| `IRTOPDAY`, `IRTOPNIGHT` (patch 06) | the downward flux at the top of the air, by day and by night |
+| `TPOFMT` | the factor on each layer's own transmissivity in its effective emission |
+| `NTWILW` (patch 07) | the curved air's escape, `escape` with the last two rows of `twilight.dat`; under a clear sky each term passes whole, so `NTWLCLEAR` (patch 15) changes nothing here |
+| `NGASBANDS` (patch 08) | enters the shortwave routine alone; `lwr` takes nothing from it |
+| `NLWCORR` (patch 09) | the correction by height, `escape` with the rows of `lwcorr.dat` that `correction_rows` picks by the land share |
+
+`land` is PlaSim's land share `dls`, which landmod.f90 sets to 1 where the mask exceeds 0.5 and to 0 elsewhere, so
+sea ice takes the sea's emissivity, 0.98, and the sea's row of the correction.
+
+`Settings.from_run` reads a run folder's namelists and tables, and `clear_sky` returns the net flux as the run's
+clear-sky pass forms it. The readers of a run's output are in longwave_state.py, the reference column in
+longwave_reference.py and the fit of `lwcorr.dat` in longwave_fit.py.
+
+Brought from Terluna's climate/gcm/plasim_longwave.py at 186b294 (python/provenance.json) and rewritten for the lab
+on 2026-12-05 from the copy that the lab's readings of 3 and 5 December checked against two runs
+(lab/validation/earth_clear_sky_infrared.json, lunar_longwave_layout.json). Against Terluna's module the copy takes
+many columns at once, holds ozone, the top's flux and the pressure switch, and returns fluxes, where Terluna's
+returned one column's heating. Terluna's trial exponents on the absorber paths and its second continuum (pexp, texp,
+TH2OE), which PlaSim itself lacks, stay in Terluna with its fit of TH2OC, and its `validate`, which read the model's
+heating diagnostic from netCDF year files, gives way to the test against the clear-sky codes in longwave_state.py.
 """
 from __future__ import annotations
-import argparse
-import ast
-import hashlib
-import json
+
+from dataclasses import dataclass, field
 from pathlib import Path
+
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
-RESULTS = HERE.parent / 'results' / 'gcm'
-SCHEMA = 'terluna.climate.gcm-longwave/1'
-SBK = 5.67e-8
-ADV = 1850.0 / 1004.64 - 1.0           # the vapour's heat capacity over the dry air's, less one
-E_REF_PA = 1000.0                      # the vapour pressure over which TH2OE's path is weighted
-ZERO = 1e-6
+SBK = 5.67e-8                                 # radmod.f90, line 18
+ZERO = 1.0e-6                                 # lwr's bound on a transmissivity
+EPS_SEA = 0.98                                # lwr's emissivity of sea and sea ice; land's is 1
+O3_DENSITY, CO2_DENSITY = 2.14, 1.9635        # kg/m3 at STP (lwr's and mko3's parameters)
+CO2_MASS_OVER_AIR = 0.0440098 / 0.0289644     # lwr's zpv2pm
+UNBROADENED_PA = 101100.0                     # the surface pressure lwr takes with NPBROADEN 0
+SIDEREAL_YEAR_S = 31558149.0                  # PlaSim's own (p_exo.f90), where a planet_namelist states none
+# The defaults of radmod's namelist (radmod.f90 and plasimmod.f90), which a run's radmod_namelist overrides.
+RADMOD_DEFAULTS = dict(CO2=360.0, TH2OC=0.024, TPOFMT=1.0, NO3=1, NPBROADEN=1, NLWR=1, IRTOPDAY=0.0, IRTOPNIGHT=0.0,
+                       NTWILW=0, NTWLCLEAR=0, NGASBANDS=0, NLWCORR=0, A0O3=0.25, A1O3=0.11, ACO3=0.08, BO3=20000.0,
+                       CO3=5000.0, TOFFO3=0.25, O3SCALE=1.0)
+SWITCHES = ('NO3', 'NPBROADEN', 'NTWILW', 'NTWLCLEAR', 'NGASBANDS', 'NLWCORR')
 
 
-def half_sigma(sigma):
-    """PlaSim's half levels (the top first, from 0 to 1) for full levels midway between them."""
-    half = [1.0]
-    for s in np.asarray(sigma)[::-1]:
-        half.append(2.0 * s - half[-1])
-    return np.array(half[::-1])
+@dataclass(frozen=True)
+class OzoneProfile:
+    """mko3's parameters (radmod_namelist: A0O3, A1O3, ACO3, BO3, CO3, TOFFO3, O3SCALE): the column's amount in cm
+    at STP, a0 + a1 |sin(latitude)| + ac sin(latitude) cos(2 pi (year's share - toff)), laid out in height about b
+    with the scale c, m, and multiplied by `scale`."""
+    a0: float = 0.25
+    a1: float = 0.11
+    ac: float = 0.08
+    b: float = 20000.0
+    c: float = 5000.0
+    toff: float = 0.25
+    scale: float = 1.0
 
 
-def lwr(sigma, ps, t, q, land, gravity, acpd, co2_ppmv=400.0, th2oc=0.004, th2oe=0.0, twlw=None, twlt=None,
-        irtop=0.0, tpofmt=1.0, pexp=1.0, texp=0.0, correction=None):
-    """Net longwave flux (W/m2, positive down) at the tops of PlaSim's layers and the ground, and each layer's heating
-    (K/s), for one cloud-free column: sigma, t (K) and q (specific humidity) on the full levels from the top, t with the
-    ground's temperature appended; land 1 or 0 sets the ground's emissivity. pexp is the power of p/p0 that scales
-    each layer's absorber paths (PlaSim's own is 1) and texp the power of 295 K over the layer's temperature (PlaSim's
-    own is 0). correction, the fitted escape of each layer over land and over sea (CORRECTION), is added after the
-    curved air's as the GCM adds it."""
-    n = len(sigma)
-    sig = np.asarray(sigma, float)
-    halfs = half_sigma(sig)
-    sigmah = halfs[1:]                                   # sigmah(1..NLEV): the half level below each full level
-    dsig = halfs[1:] - halfs[:-1]
+def layers(half_levels) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """A level set's full levels, its interfaces with the top's 0 first, and its layers' depths in sigma, from the
+    half levels as PlaSim states them: the top layer's base first and the ground's 1 last."""
+    half = np.asarray(half_levels, float)
+    if half.ndim != 1 or half.size < 2 or half[-1] != 1.0 or np.any(np.diff(np.r_[0.0, half]) <= 0.0):
+        raise ValueError(f"half levels rise from above 0 to the ground's 1, where these are {half.tolist()}")
+    edges = np.r_[0.0, half]
+    return 0.5 * (edges[:-1] + edges[1:]), edges, edges[1:] - edges[:-1]
+
+
+def ozone(t, sin_latitude, step, half_levels, *, gravity: float, gas_constant: float, steps_per_year: int,
+          profile: OzoneProfile = OzoneProfile()) -> np.ndarray:
+    """mko3's synthetic ozone (NO3 1): each layer's amount in cm at STP, (columns, levels), from the columns'
+    temperatures, the sine of their latitude and the model's step count, whose share of `steps_per_year` sets the
+    season. The heights of the half levels follow from the temperatures below them, as mko3 sums them."""
     t = np.asarray(t, float)
-    q = np.asarray(q, float)
-    # 1) absorber paths per layer: water in g/cm2 and CO2 in cm-STP, scaled by pressure (PlaSim's npbroaden = 1).
-    zsfac = (sig * ps / 1.0e5) ** pexp * (295.0 / t[:n]) ** texp * dsig * ps / gravity
+    _, edges, _ = layers(half_levels)
+    n = t.shape[1]
+    if edges.size != n + 1:
+        raise ValueError(f'the temperatures hold {n} levels, where the half levels bound {edges.size - 1}')
+    if steps_per_year < 1:
+        raise ValueError(f"mko3 takes the season from the steps of the model's year, where they are {steps_per_year}")
+    sin_latitude = np.broadcast_to(np.asarray(sin_latitude, float), t.shape[:1])
+    day = (np.asarray(step) % steps_per_year) / float(steps_per_year)
+    column = profile.a0 + profile.a1 * np.abs(sin_latitude) \
+        + profile.ac * sin_latitude * np.cos(2.0 * np.pi * (day - profile.toff))
+    floor = np.exp(-profile.b / profile.c)
+    left = column.copy()
+    height = np.zeros_like(column)
+    amount = np.zeros_like(t)
+    for j in range(n - 1, 0, -1):                             # Fortran's jlev = j + 1, from NLEV down to 2
+        height = height - t[:, j] * gas_constant / gravity * np.log(edges[j] / edges[j + 1])
+        layer = -(column + column * floor) / (1.0 + np.exp((height - profile.b) / profile.c)) + left
+        amount[:, j] = layer
+        left = left - layer
+    amount[:, 0] = left
+    return amount * profile.scale
+
+
+def lwr(t, ts, q, ps, land, half_levels, *, gravity: float, co2_ppmv: float, th2oc: float, ozone_cm=None,
+        pressure_broadening: bool = True, top_down=0.0, tpofmt: float = 1.0) -> dict:
+    """The clear-sky longwave of lwr for columns: `t` (columns, levels) and specific humidity `q` on the full levels
+    from the top, `ts` the surface temperature, `ps` the surface pressure, Pa, `land` the land share, `ozone_cm`
+    each layer's ozone in cm at STP (`ozone`), `top_down` the downward flux at the top of the air, W/m2. Returns the
+    net flux, positive downward, at each layer's top and at the ground, (columns, levels + 1), with its upward and
+    downward parts, the ground's emissivity and the transmissivity from each layer's top to the ground."""
+    sigma, edges, dsig = layers(half_levels)
+    t, q = np.asarray(t, float), np.asarray(q, float)
+    ts, ps, land = (np.asarray(v, float) for v in (ts, ps, land))
+    if t.ndim != 2 or sigma.size != t.shape[1] or q.shape != t.shape \
+            or not ts.shape == ps.shape == land.shape == t.shape[:1]:
+        raise ValueError(f'the columns hold {t.shape} temperatures, {q.shape} humidities and {ts.shape}, {ps.shape} '
+                         f'and {land.shape} surface values, where the level set holds {sigma.size} levels')
+    ncol, n = t.shape
+    o3_cm = np.zeros_like(t) if ozone_cm is None else np.asarray(ozone_cm, float)
+    # a) absorber amounts of each layer, scaled by pressure: water in g/cm2, ozone and CO2 in cm at STP
+    ps2 = ps * ps if pressure_broadening else np.full(ncol, UNBROADENED_PA ** 2)
+    zsfac = (sigma * dsig / gravity / 100000.0)[None, :] * ps2[:, None]
     zq = 0.1 * zsfac * q
-    zqco2 = (100.0 / 1.9635) * (0.0440098 / 0.0289644) * 1.0e-6 * zsfac * co2_ppmv
-    e = q * sig * ps / (0.622 + 0.378 * q)               # the vapour's partial pressure, Pa
-    zqe = zq * e / E_REF_PA
-    # 2) sigma T^4 on full levels (index 1..NLEP, NLEP the ground) and half levels.
-    st4 = np.zeros(n + 2)
-    st4[1:] = SBK * t ** 4
-    st4h = np.zeros(n + 2)
-    st4h[1] = st4[1] - (st4[1] - st4[2]) * sig[0] / (sig[0] - sig[1])
-    for jl in range(2, n + 1):
-        jm = jl - 1
-        st4h[jl] = (st4[jl] * (sig[jm - 1] - sigmah[jm - 1]) + st4[jm] * (sigmah[jm - 1] - sig[jl - 1])) \
-            / (sig[jm - 1] - sig[jl - 1])
-    if (st4[n] - st4h[n]) * (st4[n] - st4[n + 1]) > 0.0:
-        st4h[n + 1] = st4[n + 1]
-    else:
-        st4h[n + 1] = st4[n] + (st4[n] - st4[n - 1]) * (1.0 - sig[n - 1]) / (sig[n - 1] - sig[n - 2])
+    # zfo3 * zsfac * dqo3, with dqo3 = amount * ga / (zfo3 * dsigma * ps) as mko3 forms it
+    zqo3 = o3_cm * sigma[None, :] * (ps2 / ps)[:, None] / 100000.0
+    zqco2 = (100.0 / CO2_DENSITY) * CO2_MASS_OVER_AIR * 1.0e-6 * zsfac * co2_ppmv
+    # b) sigma T^4 on the full levels (0 to n - 1) and the surface (n), and on the half level above each
+    st4 = SBK * np.concatenate([t, ts[:, None]], axis=1) ** 4
+    st4h = np.empty_like(st4)
+    st4h[:, 0] = st4[:, 0] - (st4[:, 0] - st4[:, 1]) * sigma[0] / (sigma[0] - sigma[1])
+    for j in range(1, n):                                     # Fortran's jlev = j + 1, jlem = j
+        st4h[:, j] = (st4[:, j] * (sigma[j - 1] - edges[j]) + st4[:, j - 1] * (edges[j] - sigma[j])) \
+            / (sigma[j - 1] - sigma[j])
+    monotone = (st4[:, n - 1] - st4h[:, n - 1]) * (st4[:, n - 1] - st4[:, n]) > 0.0
+    st4h[:, n] = np.where(monotone, st4[:, n], st4[:, n - 1] + (st4[:, n - 1] - st4[:, n - 2]) * (1.0 - sigma[n - 1])
+                          / (sigma[n - 1] - sigma[n - 2]))
+    zao30 = 0.209 * 7.0e-5 ** 0.436
+    zco20 = 0.0676 * 0.01022 ** 0.421
     zh2o0a = 0.846 * 3.59e-5 ** 0.243
     zh2o0 = 0.832 * 0.0286 ** 0.26
-    zco20 = 0.0676 * 0.01022 ** 0.421
+    zao3c = 0.209 * (0.01 + 7.0e-5) ** 0.436 - zao30 - 0.0212 * np.log10(0.01)
     zaco2c = 0.0676 * 1.01022 ** 0.421 - zco20
     zah2oc = 0.846 * (0.01 + 3.59e-5) ** 0.243 - zh2o0a - 0.24 * np.log10(0.02)
     zth2oc = 1.0 - (0.832 * (2.0 + 0.0286) ** 0.26 - zh2o0) + 0.1196 * np.log(2.0 - 0.6931)
 
-    def transmissivity(wv, wve, co2):
-        ah2o = 0.846 * (wv + 3.59e-5) ** 0.243 - zh2o0a if wv <= 0.01 else 0.24 * np.log10(wv + 0.01) + zah2oc
-        ah2o = min(ah2o + (1.0 - np.exp(-th2oc * wv)) + (1.0 - np.exp(-th2oe * wve)), 1.0)
-        aco2 = 0.0676 * (co2 + 0.01022) ** 0.421 - zco20 if co2 <= 1.0 else 0.0546 * np.log10(co2) + zaco2c
-        th2o = 1.0 - (0.832 * (wv + 0.0286) ** 0.26 - zh2o0) if wv <= 2.0 else max(0.0, zth2oc - 0.1196 * np.log(wv - 0.6931))
-        return min(1.0 - ZERO, max(ZERO, 1.0 - ah2o - aco2 * th2o))
+    def clear(wv, o3, co2):
+        with np.errstate(invalid='ignore', divide='ignore'):
+            ah2o = np.where(wv <= 0.01, 0.846 * (wv + 3.59e-5) ** 0.243 - zh2o0a, 0.24 * np.log10(wv + 0.01) + zah2oc)
+            if th2oc > 0.0:
+                ah2o = np.minimum(ah2o + (1.0 - np.exp(-th2oc * wv)), 1.0)
+            aco2 = np.where(co2 <= 1.0, 0.0676 * (co2 + 0.01022) ** 0.421 - zco20,
+                            0.0546 * np.log10(np.maximum(co2, 1e-30)) + zaco2c)
+            th2o = np.where(wv <= 2.0, 1.0 - (0.832 * (wv + 0.0286) ** 0.26 - zh2o0),
+                            np.maximum(0.0, zth2oc - 0.1196 * np.log(np.maximum(wv - 0.6931, 1e-30))))
+            ao3 = np.where(o3 <= 0.01, 0.209 * (o3 + 7.0e-5) ** 0.436 - zao30,
+                           0.0212 * np.log10(np.maximum(o3, 1e-30)) + zao3c)
+        return np.minimum(1.0 - ZERO, np.maximum(ZERO, 1.0 - ah2o - ao3 - aco2 * th2o))
 
-    zbd = np.zeros(n + 2)
-    zbu = np.zeros(n + 2)
-    zbd[0] = irtop
-    eps = 1.0 if land > 0.5 else 0.98
-    zbu[n + 1] = eps * st4[n + 1]
-    dftu = np.zeros(n + 2)
-    dftd = np.zeros(n + 2)
-    tausf = np.zeros(n + 2)
-    for jl in range(1, n + 1):
-        jm = jl - 1
-        tau = np.zeros(n + 2)
-        wv = wve = co2 = 0.0
-        for j2 in range(jl, n + 1):
-            wv += zq[j2 - 1]
-            wve += zqe[j2 - 1]
-            co2 += zqco2[j2 - 1]
-            tau[j2] = transmissivity(wv, wve, co2)
-        if jl == 1:
-            tau0 = 1.0 - ZERO
-            for j2 in range(1, n + 1):
-                tau0 = min(1.0 - ZERO, max(ZERO, tau[j2] / tau0 * tpofmt))
-                if (st4[j2] - st4h[j2]) * (st4[j2] - st4h[j2 + 1]) > 0.0:
-                    zbd[j2] = 0.5 * st4[j2] + 0.25 * (st4h[j2] + st4h[j2 + 1])
-                    zbu[j2] = zbd[j2]
-                else:
-                    zbd[j2] = (st4h[j2 + 1] - tau0 * st4h[j2]) / (1.0 - tau0) - (st4h[j2] - st4h[j2 + 1]) / np.log(tau0)
-                    zbu[j2] = st4h[j2] + st4h[j2 + 1] - zbd[j2]
-                tau0 = tau[j2]
-        dftu[jl] -= zbu[jl]
-        dftd[jl] += zbd[jm]
-        zbdl = zbd[jm] - zbd[jl]
-        for j2 in range(jl, n + 1):
-            dftu[jl] -= (zbu[j2 + 1] - zbu[j2]) * tau[j2]
-            dftd[j2 + 1] += zbdl * tau[j2]
-        tausf[jl] = tau[n]
-    dftu[n + 1] -= zbu[n + 1]
-    dftd[n + 1] += zbd[n]
-    grey = (1.0 - eps) * dftd[n + 1]
-    for jl in range(1, n + 1):
-        dftu[jl] -= tausf[jl] * grey
-    net = (dftu + dftd)[1:]                              # tops of layers 1..NLEV, then the ground
-    if twlw is not None:
-        total = twlw[n] * (t[n] / twlt[n]) ** 4
-        net[n] -= total
-        for jl in range(n - 1, -1, -1):
-            total += twlw[jl] * (t[jl] / twlt[jl]) ** 4
-            net[jl] -= total
-    olr = float(-dftu[1])
-    if correction is not None:
-        coeff, tref = np.asarray(correction['land' if land > 0.5 else 'sea']), np.asarray(correction['tref'])
-        total = coeff[n] * (t[n] / tref[n]) ** 4
-        net[n] -= total
-        for jl in range(n - 1, -1, -1):
-            total += coeff[jl] * (t[jl] / tref[jl]) ** 4
-            net[jl] -= total
-        olr += total
-    heating = -gravity * (net[1:] - net[:-1]) / (dsig * ps * acpd * (1.0 + ADV * q))
-    return net, heating, dict(olr=olr, ground_down=float(dftd[n + 1]))
+    eps = land + EPS_SEA * (1.0 - land)
+    zbd = np.zeros((ncol, n + 1))                             # 0 the space above, 1 to n the layers
+    zbd[:, 0] = top_down
+    zbu = np.zeros((ncol, n + 2))                             # 1 to n the layers, n + 1 the surface
+    zbu[:, n + 1] = eps * st4[:, n]
+    dftu = np.zeros((ncol, n + 1))                            # 0 to n - 1 the layers' tops, n the ground
+    dftd = np.zeros((ncol, n + 1))
+    tausf = np.zeros((ncol, n))
+    for jl in range(n):                                       # Fortran's jlev = jl + 1
+        tau = np.zeros((ncol, n))
+        wv, o3, co2 = np.zeros(ncol), np.zeros(ncol), np.zeros(ncol)
+        for j2 in range(jl, n):
+            wv, o3, co2 = wv + zq[:, j2], o3 + zqo3[:, j2], co2 + zqco2[:, j2]
+            tau[:, j2] = clear(wv, o3, co2)
+        if jl == 0:
+            tau0 = np.full(ncol, 1.0 - ZERO)
+            for j2 in range(n):
+                tau0 = np.minimum(1.0 - ZERO, np.maximum(ZERO, tau[:, j2] / tau0 * tpofmt))
+                full, above, below = st4[:, j2], st4h[:, j2], st4h[:, j2 + 1]
+                extreme = (full - above) * (full - below) > 0.0
+                with np.errstate(invalid='ignore', divide='ignore'):
+                    sloped = (below - tau0 * above) / (1.0 - tau0) - (above - below) / np.log(tau0)
+                zbd[:, j2 + 1] = np.where(extreme, 0.5 * full + 0.25 * (above + below), sloped)
+                zbu[:, j2 + 1] = np.where(extreme, zbd[:, j2 + 1], above + below - zbd[:, j2 + 1])
+                tau0 = tau[:, j2]
+        dftu[:, jl] -= zbu[:, jl + 1]
+        dftd[:, jl] += zbd[:, jl]
+        zbdl = zbd[:, jl] - zbd[:, jl + 1]
+        for j2 in range(jl, n):
+            dftu[:, jl] -= (zbu[:, j2 + 2] - zbu[:, j2 + 1]) * tau[:, j2]
+            dftd[:, j2 + 1] += zbdl * tau[:, j2]
+        tausf[:, jl] = tau[:, n - 1]
+    dftu[:, n] -= zbu[:, n + 1]
+    dftd[:, n] += zbd[:, n]
+    # the surface's reflected share joins the upward flux at each layer's top and stays out of the ground's own
+    # net flux (defect log A16)
+    reflected = (1.0 - eps) * dftd[:, n]
+    dftu[:, :n] -= tausf * reflected[:, None]
+    return dict(net=dftu + dftd, up=dftu, down=dftd, emissivity=eps, to_ground=tausf)
 
 
-def twilight_terms(run):
-    """The curved air's extra escape (twlw, W/m2) and the temperatures it is given at (twlt), as the run's
-    twilight.dat holds them for its layers and the ground."""
-    lines = (HERE / 'runs' / run / 'model' / 'twilight.dat').read_text().split('\n')
-    lines = [line for line in lines if line.strip()]
-    return np.array(lines[-2].split(), float), np.array(lines[-1].split(), float)
+def escape(t, ts, coefficient, temperature) -> np.ndarray:
+    """Each layer's and the ground's extra escape to space, W/m2, (columns, levels + 1), the top layer first and the
+    ground last: its coefficient times (T / T_ref)^4 with the layer's own temperature and the surface's, the form
+    twilight_lw and lw_correction share. `coefficient` is one row or a row for each column."""
+    temps = np.concatenate([np.asarray(t, float), np.asarray(ts, float)[:, None]], axis=1)
+    temperature = np.asarray(temperature, float)
+    coefficient = np.asarray(coefficient, float)
+    if temperature.shape != temps.shape[1:] or coefficient.shape[-1] != temps.shape[1]:
+        raise ValueError(f'an escape holds {temps.shape[1] - 1} layers and the ground, where its rows hold '
+                         f'{coefficient.shape[-1]} coefficients and {temperature.size} temperatures')
+    return np.broadcast_to(coefficient, temps.shape) * (temps / temperature) ** 4
 
 
-def cloud_free_columns(run, year, every=1, max_cloud=0.01):
-    """The run's cloud-free 3-day mean columns at every latitude: profiles on the full levels from the top, the
-    ground's temperature, land, and PlaSim's own longwave heating (K/s)."""
-    import netCDF4
-    path = HERE / 'runs' / run / 'model' / f'MOST.{year:05d}.nc'
-    with netCDF4.Dataset(path) as d:
-        sigma = np.asarray(d['lev'][:], float)
-        lat = np.asarray(d['lat'][:], float)
-        cl = np.asarray(d['cl'][:], float).max(axis=1)             # (time, lat, lon)
-        pick = np.argwhere(cl < max_cloud)[::every]
-        ta, hus, lw = (np.asarray(d[k][:], float) for k in ('ta', 'hus', 'dt_lw'))
-        ps = np.asarray(d['ps'][:], float) * 100.0
-        ts = np.asarray(d['ts'][:], float)
-        lsm = np.asarray(d['lsm'][0], float)
-    columns = [dict(lat=float(lat[j]), land=float(lsm[j, i]), ps=float(ps[k, j, i]),
-                    t=np.append(ta[k, :, j, i], ts[k, j, i]), q=hus[k, :, j, i], plasim_k_s=lw[k, :, j, i])
-               for k, j, i in pick]
-    return sigma, columns
+def with_escape(net, terms) -> np.ndarray:
+    """A net flux (columns, levels + 1; positive downward, the layers' tops from the top, the ground last) with an
+    escape taken from it as twilight_lw and lw_correction take it: the ground's term leaves the net flux at the
+    ground, and each layer's joins the sum on the way up and leaves the net flux at that layer's top."""
+    terms = np.asarray(terms, float)
+    return np.asarray(net, float) - np.cumsum(terms[:, ::-1], axis=1)[:, ::-1]
 
 
-def run_settings(run):
-    from climate.crm.cm1_run import planet
-    record = json.loads((HERE / 'runs' / run / 'progress.json').read_text())
-    cfg = record['configuration']
-    cfg = ast.literal_eval(cfg) if isinstance(cfg, str) else cfg
-    gascon = 8.314462618 / 0.0289644 if 'gascon' not in cfg else cfg['gascon']
-    planet_nml = (HERE / 'runs' / run / 'model' / 'planet_namelist').read_text()
-    for line in planet_nml.splitlines():
-        if line.strip().upper().startswith('GASCON'):
-            gascon = float(line.split('=')[1])
-    return dict(gravity=planet()['gravity_m_s2'], acpd=gascon / 0.286, co2=cfg.get('co2_ppm', 400.0),
-                th2oc=cfg['model']['h2o_continuum'], pressure_pa=float(cfg['pressure_pa']),
-                correction=cfg.get('longwave_correction'))
+def correction_rows(land, table: dict) -> np.ndarray:
+    """The correction's coefficients for each column, (columns, levels + 1), as lw_correction mixes the two rows by
+    the land share: the land's row where it is 1 and the sea's where it is 0, sea ice included."""
+    land = np.asarray(land, float)[:, None]
+    return land * np.asarray(table['land'], float)[None, :] + (1.0 - land) * np.asarray(table['sea'], float)[None, :]
 
 
-def validate(run, year, every=20):
-    s = run_settings(run)
-    twlw, twlt = twilight_terms(run)
-    sigma, columns = cloud_free_columns(run, year, every)
-    ours, theirs = [], []
-    for c in columns:
-        _, h, _ = lwr(sigma, c['ps'], c['t'], c['q'], c['land'], s['gravity'], s['acpd'], s['co2'], s['th2oc'],
-                      twlw=twlw, twlt=twlt, correction=s['correction'])
-        ours.append(h)
-        theirs.append(c['plasim_k_s'])
-    ours, theirs = np.array(ours) * 86400.0, np.array(theirs) * 86400.0
-    return dict(columns=len(columns), sigma=sigma.tolist(), copy_k_day=ours.mean(axis=0).tolist(),
-                plasim_k_day=theirs.mean(axis=0).tolist(),
-                rms_k_day=np.sqrt(((ours - theirs) ** 2).mean(axis=0)).tolist())
-
-
-def targets(run, year, every):
-    """The correlated-k model on the run's cloud-free columns (plane-parallel, the design air): heating of the GCM's
-    lowest nine layers (K/day, the ground first), outgoing longwave and the longwave reaching the ground."""
-    from climate.crm.gcm_heating import gcm_column_levels
-    from climate.crm.ring_radiation import mole_fraction
-    from atmosphere.radiative_convective import ck
-    from atmosphere.radiative_convective import thermodynamics as td
-    s = run_settings(run)
-    sigma, columns = cloud_free_columns(run, year, every)
-    model = ck.CKLongwave()
-    air = td.earthlike_air(s['pressure_pa'], s['co2'])
-    out = []
-    for c in columns:
-        q = c['q']
-        p, t, x = gcm_column_levels(sigma, c['t'][:-1], q / (1.0 - q), c['ps'])
-        col = td.column_from_levels(td.MOON, air, p, t, mole_fraction(x, air.molar_mass), constant_gravity=True)
-        rate, f = model.heating_rate(col, 1004.64, t_surface=float(c['t'][-1]))
-        out.append(dict(c, ck_k_day=rate[:sigma.size - 1], ck_olr=f['olr'], ck_ground_down=f['surface_down']))
-    return sigma, out
-
-
-def misfit(sigma, columns, s, th2oc, th2oe, pexp=1.0, texp=0.0):
-    """Mean errors of the copy against the correlated-k model, W/m2: by layer (the lowest nine, the ground first),
-    in the outgoing longwave and in the longwave reaching the ground; and the score the fit lowers."""
-    halfs = half_sigma(sigma)
-    heat = []
-    for c in columns:
-        _, h, f = lwr(sigma, c['ps'], c['t'], c['q'], c['land'], s['gravity'], s['acpd'], s['co2'], th2oc, th2oe,
-                      pexp=pexp, texp=texp)
-        cap = s['acpd'] * c['ps'] * (halfs[1:] - halfs[:-1]) / s['gravity'] / 86400.0       # W/m2 per K/day, top first
-        layer = (h[::-1][:sigma.size - 1] * 86400.0 - c['ck_k_day']) * cap[::-1][:sigma.size - 1]
-        heat.append(np.concatenate([layer, [f['olr'] - c['ck_olr'], f['ground_down'] - c['ck_ground_down']]]))
-    heat = np.array(heat)
-    return heat.mean(axis=0), float((heat ** 2).mean(axis=0).sum())
-
-
-def layer_errors(sigma, columns, s, correction=None):
-    """Each column's error against correlated-k, W/m2: heating of the lowest nine layers (the ground first, negative
-    cools too much), then the outgoing longwave; and the layers' temperatures, the top first."""
-    halfs = half_sigma(sigma)
-    n = sigma.size
-    errs, temps = [], []
-    for c in columns:
-        _, h, f = lwr(sigma, c['ps'], c['t'], c['q'], c['land'], s['gravity'], s['acpd'], s['co2'], s['th2oc'],
-                      correction=correction)
-        cap = s['acpd'] * c['ps'] * (halfs[1:] - halfs[:-1]) / s['gravity'] / 86400.0
-        layer = (h[::-1][:n - 1] * 86400.0 - c['ck_k_day']) * cap[::-1][:n - 1]
-        errs.append(np.append(layer, f['olr'] - c['ck_olr']))
-        temps.append(c['t'])
-    return np.array(errs), np.array(temps)
-
-
-def fit_correction(sigma, columns, s):
-    """Each layer's extra escape over land and over sea, c (T / tref)^4 as the curved air's is given, that removes
-    the mean errors in the lowest nine layers; the top layer's carries the outgoing longwave to correlated-k's."""
-    n = sigma.size
-    errs, temps = layer_errors(sigma, columns, s)
-    tref = temps.mean(axis=0)
-    out = dict(tref=tref.round(3).tolist())
-    for surface in ('land', 'sea'):
-        sel = np.array([(c['land'] > 0.5) == (surface == 'land') for c in columns])
-        coeff = np.zeros(n + 1)
-        for k in range(n - 1):                               # layer k from the ground is level n - 1 - k from the top
-            level = n - 1 - k
-            scale = (temps[sel, level] / tref[level]) ** 4
-            coeff[level] = float((errs[sel, k] * scale).sum() / (scale ** 2).sum())
-        scales = (temps[sel] / tref) ** 4
-        added = (coeff * scales).sum(axis=1)                  # each column's change in the outgoing longwave so far
-        coeff[0] = float(-(errs[sel, -1] + added).sum() / scales[:, 0].sum())
-        out[surface] = coeff.round(4).tolist()
+def namelist(path) -> dict:
+    """A namelist file's entries, names in capitals, values as the text states them."""
+    out = {}
+    for line in Path(path).read_text().splitlines():
+        if '=' in line:
+            name, value = line.split('=', 1)
+            out[name.strip().upper()] = value.strip().rstrip(',').strip()
     return out
 
 
-def fit(run, year, every):
-    from scipy.optimize import minimize
-    s = run_settings(run)
-    sigma, columns = targets(run, year, every)
-    base_bias, base_score = misfit(sigma, columns, s, s['th2oc'], 0.0)
-    # A coarse grid, then a simplex from its best point.
-    grid = [(misfit(sigma, columns, s, c0, e0)[1], c0, e0) for c0 in (0.0, 0.002, 0.004, 0.008, 0.016, 0.032)
-            for e0 in (0.0, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0)]
-    _, c0, e0 = min(grid)
-    best = minimize(lambda x: misfit(sigma, columns, s, max(x[0], 0.0), max(x[1], 0.0))[1], [c0, max(e0, 1e-3)],
-                    method='Nelder-Mead', options=dict(xatol=1e-5, fatol=1e-3, maxiter=120))
-    th2oc, th2oe = (max(float(x), 0.0) for x in best.x)
-    bias, score = misfit(sigma, columns, s, th2oc, th2oe)
-    pbest = minimize(lambda x: misfit(sigma, columns, s, max(x[0], 0.0), 0.0, x[1])[1], [th2oc, 0.8],
-                     method='Nelder-Mead', options=dict(xatol=1e-4, fatol=0.5, maxiter=120))
-    pbias, pscore = misfit(sigma, columns, s, max(float(pbest.x[0]), 0.0), 0.0, float(pbest.x[1]))
-    correction = fit_correction(sigma, columns, s)
-    errs0, _ = layer_errors(sigma, columns, s)
-    errs1, _ = layer_errors(sigma, columns, s, correction)
-    names = [f'layer_{k + 1}' for k in range(sigma.size - 1)] + ['olr', 'ground_down']
-    lnames = names[:-1]
-    bands = {}
-    for name, sel in (('tropics', lambda c: abs(c['lat']) < 30), ('mid_latitudes', lambda c: 30 <= abs(c['lat']) < 60),
-                      ('high_latitudes', lambda c: abs(c['lat']) >= 60), ('land', lambda c: c['land'] > 0.5),
-                      ('sea', lambda c: c['land'] <= 0.5)):
-        pick = np.array([sel(c) for c in columns])
-        if pick.any():
-            bands[name] = dict(columns=int(pick.sum()),
-                               plasim=dict(zip(lnames, errs0[pick].mean(axis=0).round(2).tolist())),
-                               corrected=dict(zip(lnames, errs1[pick].mean(axis=0).round(2).tolist())),
-                               corrected_rms=dict(zip(lnames, np.sqrt((errs1[pick] ** 2).mean(axis=0)).round(2).tolist())))
-    return dict(schema=SCHEMA, run=run, year=year, columns=len(columns), e_ref_pa=E_REF_PA,
-                plasim=dict(th2oc=s['th2oc'], score=base_score, mean_error_w_m2=dict(zip(names, base_bias.round(2).tolist()))),
-                continua=dict(th2oc=th2oc, th2oe=th2oe, score=score, mean_error_w_m2=dict(zip(names, bias.round(2).tolist()))),
-                pressure_exponent=dict(th2oc=max(float(pbest.x[0]), 0.0), pexp=float(pbest.x[1]), score=pscore,
-                                       mean_error_w_m2=dict(zip(names, pbias.round(2).tolist()))),
-                correction=correction, bands=bands,
-                evidence=('PlaSim\'s clear-sky longwave as a copy of its arithmetic, which reproduces its own heating on '
-                          'the run\'s cloud-free 3-day means within 0.01 K/day on average, against the atmosphere '
-                          'domain\'s correlated-k model on the same columns; both plane-parallel, without the curved '
-                          'air\'s escape, which the GCM adds on top.'),
-                reading_rule=('Mean errors of PlaSim against correlated-k in W/m2: by layer from the ground (negative '
-                              'cools too much), in the outgoing longwave and in the longwave reaching the ground. The '
-                              'score is the sum over these of the mean squared error across columns. continua and '
-                              'pressure_exponent are PlaSim\'s own settings refitted; correction is each layer\'s extra '
-                              'escape to space over land and over sea, W/m2 at tref, scaled by (T / tref)^4, the top '
-                              'layer first and the ground last, as the GCM reads it after the curved air\'s.'))
+def table_rows(path, count: int, width: int) -> list[np.ndarray]:
+    """The last `count` rows of numbers of a table file, each of `width` values: twilight.dat's two escape rows,
+    lwcorr.dat's three."""
+    lines = [line for line in Path(path).read_text().split('\n') if line.strip()]
+    rows = [np.array(line.split(), float) for line in lines[-count:]]
+    if len(rows) != count or any(row.size != width for row in rows):
+        raise ValueError(f'{path}: its last {count} rows hold {[row.size for row in rows]} values, where the layers '
+                         f'and the ground take {width} a row')
+    return rows
 
 
-def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('action', choices=('validate', 'fit'))
-    parser.add_argument('run')
-    parser.add_argument('--year', type=int, default=0)
-    parser.add_argument('--every', type=int, default=20)
-    args = parser.parse_args(argv)
-    if args.action == 'fit':
-        out = fit(args.run, args.year, args.every)
-        out['producer'] = dict(domain='climate', files={f'gcm/{Path(__file__).name}':
-                                                        hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]})
-        RESULTS.mkdir(parents=True, exist_ok=True)
-        (RESULTS / f'longwave_{args.run}.json').write_text(json.dumps(out, indent=1) + '\n')
-        for k in ('plasim', 'continua', 'pressure_exponent'):
-            print(k, round(out[k]['score'], 1), out[k]['mean_error_w_m2'])
-        print('correction land', out['correction']['land']); print('correction sea', out['correction']['sea'])
-        for name, b in out['bands'].items():
-            print(f'{name:15s} corrected', list(b['corrected'].values()), 'rms', list(b['corrected_rms'].values()))
-        return 0
-    out = validate(args.run, args.year, args.every)
-    print(f'{out["columns"]} cloud-free columns; by level from the top, the copy against PlaSim (K/day), rms:')
-    for s, a, b, r in zip(out['sigma'], out['copy_k_day'], out['plasim_k_day'], out['rms_k_day']):
-        print(f'  sigma {s:.3f}: {a:+.3f} against {b:+.3f}, rms {r:.3f}')
-    return 0
+@dataclass(frozen=True)
+class Settings:
+    """What the copy takes from a run: the planet's gravity and gas constant, the gases, the switches of the table
+    above, the steps of the model's year, and the two tables' rows where the run reads them."""
+    gravity: float
+    gas_constant: float
+    co2_ppmv: float
+    th2oc: float
+    ozone: bool = False
+    ozone_profile: OzoneProfile = OzoneProfile()
+    pressure_broadening: bool = True
+    top_day: float = 0.0
+    top_night: float = 0.0
+    tpofmt: float = 1.0
+    steps_per_year: int = 0
+    curved_air: dict | None = None            # twilight.dat's escape: {'w_m2': row, 'temperature_k': row}
+    correction: dict | None = None            # lwcorr.dat: {'land': row, 'sea': row, 'temperature_k': row}
+    switches: dict = field(default_factory=dict)
+
+    @classmethod
+    def from_run(cls, folder, levels: int) -> 'Settings':
+        """From a run folder's planet_namelist, radmod_namelist and plasim_namelist, with twilight.dat where NTWILW
+        is 1 and lwcorr.dat where NLWCORR is 1, for a model of `levels` levels."""
+        folder = Path(folder)
+        planet, plasim = namelist(folder / 'planet_namelist'), namelist(folder / 'plasim_namelist')
+        rad = {**RADMOD_DEFAULTS, **namelist(folder / 'radmod_namelist')}
+        for name in ('GA', 'GASCON'):
+            if name not in planet:
+                raise ValueError(f'{folder}: planet_namelist states no {name}, which the copy takes from the run')
+        number = lambda name: float(str(rad[name]).lower().replace('d', 'e'))                # noqa: E731
+        switch = lambda name: int(number(name))                                               # noqa: E731
+        if switch('NLWR') != 1:
+            raise ValueError(f'{folder}: NLWR is {rad["NLWR"]}, so the run computes no longwave for the copy to repeat')
+        if switch('NO3') not in (0, 1):
+            raise ValueError(f"{folder}: NO3 is {rad['NO3']}; the copy holds a run without ozone (0) or with mko3's "
+                             'own profile (1), and ozone read from a file stays outside it')
+        mpstep = float(plasim.get('MPSTEP', 0.0))
+        if not mpstep > 0.0:
+            raise ValueError(f'{folder}: plasim_namelist states no MPSTEP, from which the steps of a year follow')
+        year_s = float(planet.get('SIDEREAL_YEAR', SIDEREAL_YEAR_S))
+        curved = correction = None
+        if switch('NTWILW') == 1:
+            w, temp = table_rows(folder / 'twilight.dat', 2, levels + 1)
+            curved = dict(w_m2=w, temperature_k=temp)
+        if switch('NLWCORR') == 1:
+            land, sea, temp = table_rows(folder / 'lwcorr.dat', 3, levels + 1)
+            correction = dict(land=land, sea=sea, temperature_k=temp)
+        return cls(gravity=float(planet['GA']), gas_constant=float(planet['GASCON']), co2_ppmv=number('CO2'),
+                   th2oc=number('TH2OC'), ozone=switch('NO3') == 1,
+                   ozone_profile=OzoneProfile(a0=number('A0O3'), a1=number('A1O3'), ac=number('ACO3'),
+                                              b=number('BO3'), c=number('CO3'), toff=number('TOFFO3'),
+                                              scale=number('O3SCALE')),
+                   pressure_broadening=switch('NPBROADEN') == 1, top_day=number('IRTOPDAY'),
+                   top_night=number('IRTOPNIGHT'), tpofmt=number('TPOFMT'),
+                   steps_per_year=int(round(year_s / (mpstep * 60.0))), curved_air=curved, correction=correction,
+                   switches={name: switch(name) for name in SWITCHES})
 
 
-if __name__ == '__main__':
-    raise SystemExit(main())
+def clear_sky(state: dict, half_levels, settings: Settings, *, curved_air: bool = True,
+              correction: dict | bool | None = True) -> dict:
+    """lwr's clear-sky pass on a state (longwave_state.py: `t`, `ts`, `q`, `ps`, `land`, with `sin_latitude` and
+    `step` where the run holds ozone and `sun_up` where it takes a flux at the top): the routine's own fluxes as
+    `plain`, and `net` with the curved air's escape and the correction as the run adds them. `correction` True
+    takes the run's own table, a table takes that one, and None or False leaves the correction out; `curved_air`
+    False leaves the curved air's escape out."""
+    t, ts = np.asarray(state['t'], float), np.asarray(state['ts'], float)
+    o3 = None
+    if settings.ozone:
+        o3 = ozone(t, state['sin_latitude'], state['step'], half_levels, gravity=settings.gravity,
+                   gas_constant=settings.gas_constant, steps_per_year=settings.steps_per_year,
+                   profile=settings.ozone_profile)
+    top = 0.0
+    if settings.top_day != 0.0 or settings.top_night != 0.0:
+        top = np.where(np.asarray(state['sun_up'], bool), settings.top_day, settings.top_night)
+    out = lwr(t, ts, state['q'], state['ps'], state['land'], half_levels, gravity=settings.gravity,
+              co2_ppmv=settings.co2_ppmv, th2oc=settings.th2oc, ozone_cm=o3,
+              pressure_broadening=settings.pressure_broadening, top_down=top, tpofmt=settings.tpofmt)
+    net = out['net']
+    if curved_air and settings.curved_air is not None:
+        net = with_escape(net, escape(t, ts, settings.curved_air['w_m2'], settings.curved_air['temperature_k']))
+    table = settings.correction if correction is True else (correction or None)
+    if table is not None:
+        net = with_escape(net, escape(t, ts, correction_rows(state['land'], table), table['temperature_k']))
+    return dict(plain=out['net'], net=net, down=out['down'], up=out['up'], emissivity=out['emissivity'],
+                ozone_cm=o3)

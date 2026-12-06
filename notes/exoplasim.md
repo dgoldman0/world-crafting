@@ -448,6 +448,28 @@ scheme: on Terluna's settled 301 K design years the refit holds within 1.9–2.6
 00da68d, 3fd43d5). With the 301 K refit, rebuilt lakes and the curved air rebuilt on a 301 K column, Terluna's design case
 holds 301 K at a sunlight scale of 0.897, where the design case here took 0.970 for 295 K (8641746, b73fa08).
 
+**The lab's fit tool (December 2026).** `python/climate/gcm/longwave_fit.py` fits the table in the lab, with the
+copy of `lwr`, the reader of a run's state and the reference column beside it (`plasim_longwave.py`,
+`longwave_state.py`, `longwave_reference.py`). A layer's error is the copy's flux converging in the layer less the
+correlated-k model's on the reference column, and each term is the area-weighted mean error over land or over sea
+divided by the mean of (T/T_ref)⁴, which removes each mean error as `lw_correction` applies the table. The ground
+takes its own term, or its error joins the lowest layer's: the two sum to the net flux at the lowest layer's top,
+which the reference's flux at the ground leaves untouched, so that second table takes nothing from the reference
+at the ground and still brings the outgoing infrared to the reference's. On six lunar columns the scheme stands
+about as far below its line-by-line model at the lowest layer's top as at the ground, 1.4 to 2.0 and 1.3 to 1.8
+W/m², so the second table holds that offset in its lowest layer where the first holds it at the ground
+(`notes/reference_radiation.md`, "The reference on a column of the GCM"). The method departs from Terluna's routine
+in seven places, which the module states with their reasons: the reference column's lay-out; the mean-removing
+form of each term; the ground's share, which Terluna's routine passed to the top layer; flux convergence where
+Terluna differenced heating rates through two heat capacities; `lwr`'s emissivity in the reference; columns at
+single steps whose humidity is the step's own, weighted by area, where Terluna's were cloud-free 3-day means of the
+held humidity (defect A10); and residuals on a held-out half and by band of latitude. The product states the level
+set, the state fitted on, the lay-out, the reference's identity and the inputs' hashes, and its `calibration` is
+what the lab's writer takes. Reproduction (`lab/validation/longwave_fit_tool.json`): on the 60 records of the
+lab's Earth fit the tool returns each of that table's 22 terms within 0.0004 W/m², and on the 2,083 lunar
+columns of the lab's lay-out reading its errors by layer under the power lay-out within 0.005 W/m². A table of
+either kind is a calculation until a run reads it.
+
 **Improvement, in order.** (1) Refit for each state, level set and convection scheme, as Terluna now does;
 (2) carry humidity in the correction; (3) replace Sasamori's scheme with a reduced correlated-k scheme
 built from the same spectroscopy.
@@ -821,11 +843,30 @@ field of its own, which the GCM run read through a dump of one lunar day.
 ## Offline copies of PlaSim's radiation, surface transfer and falling rain
 
 `python/climate/gcm/plasim_shortwave.py` and `plasim_longwave.py` repeat PlaSim's clear-sky shortwave and
-longwave arithmetic for one column so their corrections can be fitted against the line-by-line and
-correlated-k models without running the GCM. Reproduction: the shortwave copy matches the GCM's own
-clear-sky split within 0.4 points on all 11 columns of the corrected Sun's test; the longwave copy
-matches PlaSim's own heating within 0.01 K a day on the run's cloud-free 3-day means. Their fitting
-drivers read GCM output (netCDF) and Terluna's column choices; their column arithmetic runs alone.
+longwave arithmetic so their corrections can be fitted against the line-by-line and correlated-k models without
+running the GCM. Reproduction: the shortwave copy matches the GCM's own clear-sky split within 0.4 points on all
+11 columns of the corrected Sun's test, and its fitting driver reads GCM output (netCDF) and Terluna's column
+choices, while its column arithmetic runs alone.
+
+The longwave copy is the lab's since 2026-12-05 (`python/README.md`, "Changed from Terluna"): `lwr` for many columns
+at once, with mko3's ozone, `TH2OC`, `NPBROADEN`, the flux at the top of patch 06, `TPOFMT`, and the curved air's
+escape and the correction by height as `twilight_lw` and `lw_correction` add them, each layer's term joining the sum
+from the ground upward. The gas bands of patch 08 enter the shortwave routine alone, and under a clear sky the
+clear share of patch 15 is 1, so the copy takes nothing from either. The land share `dls` sets the emissivity and
+the correction's row, so sea ice takes the sea's. Terluna measured its copy against PlaSim's own heating, within
+0.01 K a day on cloud-free 3-day means.
+
+`python/climate/gcm/longwave_state.py` reads the state that the copy is set on from a run's raw output, and tests
+the copy against the run's clear-sky codes 104 and 102. The humidity in the output is a held field (defect log
+A10), so the reader works out its age at each record from the model's own step count, the restart's plus the
+header's. From a snapshot file it takes the snapshots whose humidity was renewed at their own step, whose
+temperature, pressure and fluxes are that step's too; from the mean output it estimates the state at a record's
+last step, with the temperature of the two intervals about it and the humidity renewed nearest it, within one
+step by default. Reproduction on the compute machine, 2026-12-05 (`lab/validation/longwave_fit_tool.json`): on the
+60 qualifying snapshots of the Open Moon's hourly rerun the copy stands 0.0024 W/m² from code 104 and 0.0003 W/m²
+from code 102 in the mean, 0.098 and 0.006 W/m² root mean square by column; on every record but each year's last
+of years 6 to 15 of the fixed-sea Earth run it stands 0.007 W/m² from code 104 in the global mean and 1.26 W/m²
+root mean square, the temperature there being a mean of 48 hours.
 
 `python/climate/gcm/surface_gust.py` and `surface_similarity.py` repeat `surflx`'s transfer on one column, as
 released and with patches 12 and 13, so that the patches' Fortran can be tested against them without the GCM.

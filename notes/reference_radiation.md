@@ -154,6 +154,41 @@ flat column holds 5.5% more air and the spherical shells 11.5% more over each sq
 - **Other users:** the twilight ledger (Section 2) is built on its optics and two-stream, and so are the middle
   atmosphere, `climate/lunar_day.py`, `illumination/surface_light` and the spherical sky's optics.
 
+#### The reference on a column of the GCM
+
+`python/climate/gcm/longwave_reference.py` (the lab, 2026-12-05) lays a column of the GCM out for ck.py, since a GCM
+layer states one temperature and one humidity where the scheme takes layers between levels. Under the power
+lay-out each layer below the top one becomes eight sublayers that meet at the full level, the temperature runs as a
+straight line in ln p between full levels, and the humidity follows a power of pressure taken from the layers above
+and below, between 0 and 8, scaled so that the layer's mean stays the GCM's. The top layer keeps its temperature
+and humidity up to 1 Pa in six sublayers, each layer's ozone is spread by mass, and the surface takes `lwr`'s
+emissivity with the reflected share returned at each angle.
+
+- **Against finely layered columns** (the lab's readings; `lab/validation/earth_clear_sky_infrared.json`,
+  `lunar_longwave_layout.json`). The power lay-out returns the outgoing infrared of the tool's own columns on 320
+  layers within 0.64 W/m² for Earth's ten levels from 260 to 300 K and within 1.2 W/m² for the Open Moon's fifteen
+  from 270 to 316 K, the net flux at every half level within 0.64 and 1.4 W/m². A lay-out that holds each layer's
+  humidity evenly reads 0.7 to 4.0 and 1.3 to 8.2 W/m² low.
+- **Terluna's lay-out**, `gcm_column_levels`, carries the humidity to the half levels along straight lines in ln p,
+  after which each reference layer takes the mean of its two levels. It reads 3.2 to 12.5 W/m² low on those Earth
+  columns and 6.1 to 26.0 W/m² low on the lunar ones, and every table of the longwave correction made before
+  December 2026 was fitted against it. The module keeps it as `terluna_layout`, a named comparison.
+- **Against the line-by-line model at the ground** (`lab/validation/longwave_fit_tool.json`,
+  `line_by_line_at_the_ground`). On six columns of the Open Moon's hourly rerun, three over land and three over
+  sea at the 10th, 50th and 90th percentile of the vapour column, laid out as the fit lays them out, the
+  correlated-k scheme's net infrared at the ground stands 1.26 to 1.80 W/m² below the line-by-line model's, 1.54
+  W/m² in the mean, with the downward flux there 1.29 to 1.80 W/m² low and the outgoing infrared 0.80 to 1.55 W/m²
+  high. The net flux at the lowest layer's top stands 1.43 to 2.03 W/m² below, so the scheme's offset is nearly one
+  value through the lowest levels, and a layer's convergence there differs by under 0.5 W/m². The largest
+  difference at a half level, 3.8 to 4.2 W/m², lies at σ 0.37: in the layer at σ 0.21 the scheme's flux converges
+  3.2 to 4.5 W/m² more than the line-by-line model's, and in the layer at σ 0.12 it converges 1.3 to 1.5 W/m²
+  less, so a fitted term of those layers carries that much of the scheme's own error. On moist Earth columns laid
+  on 25 layers the scheme read the downward flux at the ground 2.6 to 5.4 W/m² low
+  (`lab/validation/earth_clear_sky_infrared.json`, `checks.line_by_line`).
+- **Limits.** Both lay-outs hold one temperature from the top full level up to 1 Pa. On the known lunar column at
+  308 K the power lay-out strays 1.4 W/m² at a half level. The reference holds water, CO2 and ozone, as the GCM's
+  scheme does, and the line-by-line model's whole-spectrum form lacks ozone.
+
 ### 1.4 Checks and their evidence state
 
 | Check | Where | What it establishes | Evidence state |

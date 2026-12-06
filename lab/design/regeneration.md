@@ -101,7 +101,7 @@ flowchart LR
 | Gas-band fits | `python -m climate.gcm.plasim_shortwave gases` | Minutes |
 | Radiation check on a GCM run's columns | `python -m climate.gcm.radiation_check RUN --years A B` | About 30 min on 8 cores |
 | Shortwave fit | `python -m climate.gcm.plasim_shortwave fit RUN --years A B --lunar`, then copied by hand into `MODEL` | Minutes |
-| Longwave correction | `python -m climate.gcm.plasim_longwave fit RUN --year 0`, on a run with heating diagnostics | About 2 min |
+| Longwave correction | `python -m climate.gcm.plasim_longwave fit RUN --year 0`, on a run with heating diagnostics. In the lab since 2026-12-05: `python -m climate.gcm.longwave_fit RUN --snapshot FILE --restart FILE --dry-pressure PA --out DIR --processes N`, on the snapshots of a run whose humidity belongs to their own step, or with `--records FILES` on its mean output; it writes the table with the ground's own term and the one without it | About 2 min in Terluna. In the lab the reference takes 0.05 s a column on one process: 6.2 min on 16 processes for the 122,880 columns of 60 snapshots at T21 |
 | Water continuum (`TH2OC`) | Hand trials in calibration runs (`gcm-runs/cal_*`), the chosen value typed into `MODEL` | A GCM run for each value tried |
 | Seas and lakes | Terluna's `geography/atlas.py`, from the heights and the seas share, and `geography/drainage.py`, from a GCM run's runoff | Untimed in Terluna |
 | Infrared from space | Terluna's `research/studies/solar_shield_array/glow.py`, copied into a study's runner | Untimed in Terluna |
@@ -214,7 +214,8 @@ The product groups that head the columns:
 10. **Only the GCM receives infrared from space,** through patch 06.
 11. **PlaSim's levels enter four calibrations.** The ledger's GCM terms and the longwave correction are
     computed per PlaSim layer, and the offline shortwave copy and the water-continuum fit run on PlaSim's
-    levels.
+    levels. The lab's longwave fit takes the level set from the run's own namelist or output and states it in
+    its product, on ten levels, fifteen or any other set.
 12. **The air has two Ar/N2 ratios.** The reference tools build the air with 0.0093/0.7808 by default
     (`python/atmosphere/radiative_convective/thermodynamics.py:124, 148`), and the GCM runner with
     0.00934/0.78084. Terluna's products hold both; the lab passes the scenario's air to every tool.

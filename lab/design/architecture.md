@@ -522,6 +522,17 @@ Three calibrations are fitted on the GCM's own columns, as Terluna fitted its ow
   trials (inventory.md);
 - the longwave correction, on about 2,100 cloud-free columns (Terluna's from `A28_corrected_970_heating`).
 
+The lab fits the longwave correction with `python/climate/gcm/longwave_fit.py` (2026-12-05), on the states of single
+steps whose humidity belongs to the step, read from a run's snapshots or mean output. Its product is a calibration
+with this section's header: the reference's table key and code hashes, the lay-out of the reference column, the
+fit's form, the level set, the ranges of surface temperature, layer temperature, vapour column and surface pressure
+of the columns fitted on, the gravity, the dry air, the longwave's switches in force, the residuals on the sample,
+on a held-out half and by band of latitude, and the hashes of the run's inputs. Its `calibration` holds what the
+adapter's `Longwave` takes, and the adapter's `longwave_table` returns the product's `lwcorr.dat` byte for byte
+(`lab/tests/test_longwave_calibration.py`). The envelope's two checks are still to be built on these ranges: the
+registry reports a `calibration` test as unevaluated, and the adapter takes the rows and their half levels from
+the script that prepares a run.
+
 Each refit changes the climate that supplies the next columns, so a **fixpoint stage** runs the loop that
 `notes/exoplasim.md` puts first among its improvements: run, take the columns, refit, run again. A world's
 first run takes each calibration at its identity default, the released model's own value, and the fixpoint
@@ -629,6 +640,13 @@ Four kernels were picked out, each called from Python:
 | The sky's scattering solver (`python/illumination/sky/solver.py`): 37 minutes of each ledger on 6 threads | numba | 1.3–1.5 times faster, equal to the last bit with `-ffp-contract=off` |
 | The ledger's beam step (`python/climate/gcm/twilight.py`, `illumination/sky/solved_transport.py`): 412 of the step's 523 s | numba | 3–4 times faster with its loops reordered |
 | PlaSim's radiation, as the shortwave and longwave fits call it (`python/climate/gcm/plasim_shortwave.py`, `plasim_longwave.py`) | Python copies of `radmod.f90` | PlaSim's own patched routines, compiled from `models/exoplasim/`'s series, so that the fits run the model's own code |
+
+The longwave copy has been the lab's own since 2026-12-05, for many columns at once in NumPy: the 7.5 million
+columns of ten Earth years are read and passed through it in 12 s on 10 processes, where the reference takes 6 min
+on 16 for 122,880 columns, nearly all of a fit's time. The copy returns the clear-sky fluxes of two runs within
+0.003 and 0.007 W/m² in the mean (`notes/exoplasim.md`, "Offline copies of PlaSim's radiation, surface transfer and
+falling rain"), and the compiled routine remains the way to run the model's own code where a switch outside the
+copy enters.
 
 The row loop of the correlated-k overlap (`python/atmosphere/radiative_convective/ck.py`) becomes NumPy
 array operations. The line absorption, already batched with FFTs, and the longwave, whose exponentials ran
