@@ -420,6 +420,9 @@ def test_the_case_records_its_key_inputs_and_the_registrys_checks(written):
     assert h['schema'] == cm1.SCHEMA and written['sea_imposed']['folder'].name == f"cm1-{h['key'][:16]}"
     assert [w['id'] for w in h['registry']['warnings']] == ['B21', 'B22', 'B38'] and h['registry']['stops'] == []
     assert h['registry_context']['q']['cm1_damping_clearance_m'] > 0.0
+    assert (h['registry_context']['q']['air_majority_gas'], h['registry_context']['q']['air_condensable']) == ('N2', 'H2O')
+    assert h['registry_context']['q']['air_n2_o2_share'] == pytest.approx(0.98985, abs=1e-5)
+    assert {'air-majority-gas', 'air-minor-gases', 'air-condensable'} <= set(h['registry']['checked'])
     files = h['inputs']['forcing']['files']
     assert len([n for n in files if n.startswith('model/MOST.')]) == 40 and 'model/MOST.00049.nc' in files
     assert h['inputs']['build'] == case['record']['build']['key'] and h['inputs']['forcing']['years'] == [10, 49]

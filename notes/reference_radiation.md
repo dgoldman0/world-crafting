@@ -34,6 +34,14 @@ Main points:
   what the model includes that a constant-gravity code leaves out: its layers take gravity at their own height,
   which gives the 1.2 atm column 5.3% more air than its surface pressure over surface gravity, 1.3 W/m² of outgoing
   longwave. The PyRADS check ran with MT_CKD 3.2 on both sides, which left the window's revision untested.
+- **Added 6 December 2026: the gas tables as a standing product, with their range reported.** The correlated-k
+  tables of water vapour, CO2 and ozone, with the four collision-induced pairs' tables, are built from the lab's
+  pinned inputs into the lab's store under a key, and the lab's reference pass and fit read them from that named
+  product and state its key. The tables span 0.1 Pa to 3.2×10⁵ Pa, 100 to 375 K and water fractions up to 0.5;
+  the lab's model on them refuses a column with a layer beyond that range, and under an override holds the bound's
+  value and reports the quantity, the bound, the distance and the count ("The gas tables as a product of the lab's
+  store", in section 1.3). That repairs, for callers of `gas_tables.Longwave`, this review's finding that the
+  interpolation holds a bound's value in silence (section 1.5, item 3); `ck.CKLongwave` holds it as before.
 - Two of its recorded checks, PyRADS and the Monte Carlo Rayleigh reference, are numbers in `validation.json` with
   no harness in the repository. The Monte Carlo stops at Rayleigh depth 1.5; the lunar column reaches about 4 at
   360 nm.
@@ -103,6 +111,8 @@ same columns.
   - Transfer is the same plane-parallel, linear-in-τ scheme with band-integrated Planck functions (294-323).
   - `fluxes_nonlte` treats the CO2 15 µm bands (500–820 cm⁻¹) above 50 Pa as a two-level system,
     S = (J + εB)/(1 + ε), with López-Puertas & Taylor quenching rates (331-401).
+- **gas_tables.py** (the lab's, 2026-12-06): the tables filed as a product and read back from it, their stated
+  range, and the report of each layer beyond it (section 1.3).
 
 ### 1.2 Adaptations for a tall, low-gravity column
 
@@ -188,6 +198,94 @@ emissivity with the reflected share returned at each angle.
 - **Limits.** Both lay-outs hold one temperature from the top full level up to 1 Pa. On the known lunar column at
   308 K the power lay-out strays 1.4 W/m² at a half level. The reference holds water, CO2 and ozone, as the GCM's
   scheme does, and the line-by-line model's whole-spectrum form lacks ozone.
+
+#### The gas tables as a product of the lab's store
+
+Until 6 December 2026 the tables were computed on first use into the cache beside the tool, or into whichever
+folder a piece of work turned the tool's `CACHE` to, and a fit recorded the kernel's key of the table alone. Since
+that day they are a standing product of the lab's toolkit (`PLAN.md` on main; `lab/design/architecture.md`,
+"Calibrations, envelopes and loops").
+
+- **The product.** `python -m worldlab tables build` (`lab/worldlab/gas_tables.py`) computes a declared set of
+  nodes with the kernel, `ck.py` on `spectroscopy.py`, both kept byte for byte as they came from Terluna, and files
+  them in the store at `products/gas-tables/<key>/`, read-only, with the four pairs' tables by temperature and a
+  record. The record states the gases, the bands and g-points, the node axes and the declared nodes, the range,
+  each spectroscopic file with its sha256 as read and checked against `inputs.json`, the kernel's modules with
+  theirs, the kernel's key of the table, the environment and one digest of the arrays. Two sets are named:
+  `routine`, the 1,683 nodes of `ck.routine`, and `every`, the grid's 2,268.
+- **The key.** The key hashes the kernel's modules, those files, the kernel's key of the table, the tables'
+  settings with the declared nodes by name, the environment's class and the record's schema. `gas_tables.py` and
+  the lab's stage file and read the gases' nodes and leave their values as the kernel wrote them, so they stay out
+  of the key, and a change to the range's report leaves a product current; the record states their hashes. The
+  pairs' tables are computed by `gas_tables.pair_tables`, a copy of the lines `ck.load` computes them with, since
+  the kernel makes them only as it loads a whole cache; their sampling is a setting of the key, and each build
+  whose nodes `ck.load` can read holds them equal to the kernel's own to the bit.
+- **Reading.** `gas_tables.Longwave.from_product(folder)` reads a product's arrays, checked against the record's
+  digest, without the spectroscopic inputs, and `gas_tables.Longwave()` reads the tool's cache as before. The
+  lab's reference pass and fit take either (`--tables`), and a fit's product states the tables it rests on, the
+  product's key with the digest of its arrays or the cache (`reference.tables`). On the stand-in kernel of the
+  tests a read through a product returns the arrays and the fluxes of a read through the cache to the bit
+  (`python/atmosphere/tests/test_gas_tables.py`, `lab/tests/test_gas_tables.py`).
+- **Nodes computed before.** `--adopt` takes nodes from a table's folder of the kernel's cache: the folder's name
+  must be the kernel's key that the lab's inputs give, and a sample of the adopted nodes, the first and the last
+  written with others spread through the order of writing, must equal, computed anew, the folder's files byte for
+  byte, since equal bytes on the sample are the evidence that the folder's nodes are this kernel's on these inputs
+  in this environment. The record states the folder, the nodes taken, the times their files were written and the
+  sample.
+- **The range.** The tables span 0.1 Pa to 3.2×10⁵ Pa, 100 to 375 K and water fractions from 0 to 0.5, and the
+  scheme reads a gas's ln k between nodes linearly in ln p, T and the water fraction. `gas_tables.departures`
+  counts the layers of a column beyond each bound, with the furthest value and its distance from the bound, and
+  `merge` counts layers and columns over a pass. A product of the routine set also leaves out water fractions above
+  0.05 below 10⁴ Pa and temperatures of 150 K or less above 3×10⁴ Pa, and a layer whose interpolation takes one of
+  those nodes is counted apart.
+- **The default.** `gas_tables.Longwave` refuses a column with a layer beyond a bound, as the lab refuses a run
+  outside a calibration's envelope: the value held at a bound is an extrapolation whose error no check has
+  measured, and a fit would take it into its table unseen. `beyond='hold'` is the override. The reference pass
+  scans its columns first and refuses a sample that holds any such layer, with the count by quantity and bound;
+  under the override, which takes a justification, it holds the bound's value as the kernel does and writes the
+  report and the justification into its result and the fit's product (`reference_range`). A layer on a node that
+  a product leaves out is refused under either setting, since the product holds no value for it.
+- **Finding: the pairs' data span fewer temperatures than the tables in five of their six bands.** Within 1 to
+  3000 cm⁻¹ HITRAN's sets span 70 to 400 K for N2–N2 below 650 cm⁻¹, which covers the tables. They span 228 to
+  363 K for N2–N2 and O2–N2 from 1850 cm⁻¹ up, 193 to 356 K for O2–N2 at 1300 to 1850 cm⁻¹, 193 to 353 K for O2–O2
+  at 1150 to 1950 cm⁻¹ and 250 to 350 K for N2–H2O at 1930 to 2830 cm⁻¹ (read on 6 December 2026 from the files'
+  headers through `CollisionInduced`). Beyond a span the kernel holds the nearest
+  set's coefficient (`spectroscopy.py`, `CollisionInduced.coefficient`), so those bands' tables repeat the span's
+  end at colder and warmer nodes. A product's record states the spans (`range.pairs_data`); the report leaves
+  layers inside the tables' range and outside a span uncounted, and their effect on a flux is unmeasured.
+- **On the real table** (`lab/validation/gas_tables.json`, one timing probe of 58 s on the compute machine,
+  6 December 2026).
+  - From the lab's inputs there, their line lists parsed anew, this code gives the kernel's key
+    `4d7f190b96de7e0a`, the key of the table that the lab built on 5 December (`lab/validation/longwave_fit_tool.json`,
+    `reference_table`), and the kernel's eight modules bear the hashes of the code that built it. Adopted into a
+    scratch store in 14 s, that table's sixteen nodes computed anew equal its files byte for byte, and the
+    product's arrays equal `ck.load`'s of the cache, the pairs' tables included.
+  - On every 2000th column of the Open Moon's 60 snapshots and of the Earth control's 60 records, 62 columns
+    each, the net flux at every half level is the same to the bit through the product and through the cache,
+    and through `gas_tables.Longwave` and `ck.CKLongwave`; the changed reference on the table that the passes of
+    5 December read returns their recorded fluxes to the bit.
+  - No column of either world, 122,880 each, lies beyond the range or on a node the routine set leaves out; the
+    scan of a world takes 4 s on 16 processes. Together they take 514 nodes, between 1.8 Pa and 1.8×10⁵ Pa, 150
+    and 325 K and water fractions up to 0.05.
+  - A build of every node, 2,268, takes about 19 minutes on 16 processes and 4.9 MB: 14.7 minutes for the routine
+    set at the rate of the build of 5 December, 8.4 process-seconds a node, and 4.6 minutes for the 585 nodes
+    outside it, twenty of which were timed beside other work on the machine, 7.5 s a node by their parts' means.
+    The two worlds' 514 nodes alone would take 4.6 minutes and 1.1 MB.
+  - **In the store since 6 December 2026** (`lab/validation/gas_tables.json`, `in_the_store`). The table of
+    5 December is registered on the compute machine as the first product, `products/gas-tables/22cc13ace4f9ea27`:
+    its 1,683 nodes adopted in 15 s, sixteen of them computed anew and equal byte for byte, the adopted folder
+    left unchanged, 3.8 MB. The whole grid stands beside it as `products/gas-tables/76f4369a5ae903dd`: those
+    nodes adopted from the first product and the 585 outside the routine set computed in 288 s on 16 processes,
+    4,561 process-seconds, the command 306 s in all, 5.1 MB. The two keys hash the same kernel, files, settings,
+    environment class and schema and differ in the declared nodes alone.
+  - Through the whole-grid product the fluxes on the 62 sample columns of each world equal those through the
+    cache to the bit, as do the first product's and the kernel's class's, and no column of either world lies
+    outside it. Two single-layer columns built to take nodes outside the routine set, a water fraction of 0.1 at
+    102 Pa and 155 K at 7.1×10⁴ Pa, are refused on the first product, which names the nodes, and computed on
+    the whole grid. The twenty nodes that the probe had timed equal the whole grid's files byte for byte.
+- **What stays as it was.** `ck.CKLongwave`, the kernel's own class, still holds a bound's value in silence and
+  computes a missing node on first use. The middle atmosphere's solver and `validate_ck.py`, both brought from
+  Terluna, call it directly, and a caller of the lab that wants the report takes `gas_tables.Longwave`.
 
 ### 1.4 Checks and their evidence state
 
@@ -285,9 +383,13 @@ The Earth control is not compared with published runaway limits or clear-sky obs
      ppm than on Earth. The model is not fit for CO2-rich or non-N2/O2 atmospheres without these additions.
 3. **ck node ranges:** 0.1 Pa–3.2×10⁵ Pa, 100–375 K, water fraction 0–0.5 (ck.py:32-34). Findings:
    - Interpolation clamps silently at the node edges (ck.py:182-189), so states beyond them take edge values with no
-     warning.
+     warning. Since 6 December 2026 the lab's model on the tables, `gas_tables.Longwave`, counts each layer beyond a
+     bound and refuses its column unless a caller overrides, and the reference pass and the fit write the report
+     into their outputs (section 1.3, "The gas tables as a product of the lab's store"). The kernel's own class
+     clamps as before for the callers brought from Terluna.
    - Nodes far from Earth-like states are computed on first use (ck.py:125-131, 255-271). That can stall a run for a
-     line-by-line node calculation.
+     line-by-line node calculation. A product holds its declared nodes alone, so a layer that takes another node is
+     refused there, and a product of the whole grid leaves none out.
    - k-distributions are sampled uniformly in wavenumber within each band, without Planck weighting
      (ck.py:61-65). This is a common simplification; the flux checks absorb it, but it is largest in the widest
      bands (1–350 and 1480–1800 cm⁻¹).
@@ -331,7 +433,9 @@ The Earth control is not compared with published runaway limits or clear-sky obs
    the refit acts.
 4. **Carry the ledger's net geometry** into the 1-D balance tables, or give the longwave a spherical-shell option;
    the ledger's `outgoing_infrared` is a starting point.
-5. **ck housekeeping:** report clamping when a column leaves the node box, and add CH4 and N2O to ck.
+5. **ck housekeeping:** report clamping when a column leaves the node box, and add CH4 and N2O to ck. The report
+   stands since 6 December 2026 (section 1.3, "The gas tables as a product of the lab's store"); CH4 and N2O stay a
+   later step (`PLAN.md` on main).
 6. **Composition generality for other worlds:** CO2 self-broadening, CO2–CO2 collision-induced absorption,
    χ-factor wings, a general dry-air definition, and a foreign continuum for non-air backgrounds.
 7. **Resolution:** a Doppler-resolving line-by-line option as an upper-air heating reference, and more levels or a

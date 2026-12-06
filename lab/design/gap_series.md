@@ -2939,6 +2939,163 @@ lunar GCM. No further reading is proposed here: what the low layers' error follo
 `lwr`'s own absorptivities or another longwave scheme is a line of its own, outside the design run's path. The form
 remains the author's decision.
 
+## 29. The Open Moon's design configuration at the shield's full light, 6 December 2026
+
+Section 27 ran the twin runs' baseline configuration at the shield's full light and proposed the same run for the
+design configuration. It is made here: one run with the settings of the study's `design_corrected` and the cold
+cloud's factors, from the start of section 27's `fixed`, on the same build of 27 patches, under the same table (rows
+held fixed, fitted on the held state, 2552a2e0…95e5, `NLWCEXP = 0`) and the same year-end rule from a sunlight scale
+of 1.00, for ten model years, followed by the table's test on its last year. The rules were committed alone before the
+run started (`90bc47e`; the readings in `lab/validation/design_at_bound.json`). Lab code and model code are unchanged.
+
+**The settings that differ from `fixed`** [read; code]. Three namelists differ, in these entries alone:
+
+| File | Entry | `fixed` | This run | Source |
+|---|---|---|---|---|
+| `plasim_namelist` | `NDAMPTIME` | 0 | 1: patch 23's conversion, under which each damping time acts over its stated length | The study's `design_corrected` (`switches.damping_times = "stated"`); the namelist that run read (08bf2caa…b022) |
+| `plasim_namelist` | `TFRC` on the two top levels | 1,728,000 and 8,640,000 s, PlaSim's 20 and 100 days | 47,208,960 and 236,044,800 s, 546.4 and 2,732 days, the lengths over which the friction acted in `fixed` | The study (`top_friction_days = [546.4, 2732.0]`); the same namelist |
+| `fluxmod_namelist` | `NPBL` | absent; the model echoes 0 | 1, the nonlocal boundary layer of patch 24; `NPBLCG = 1` and `NPBLENT = 1` stand beside it at the model's defaults | The study (`switches.boundary_layer = "nonlocal"`); the namelist that run read (0f4e5760…795f) |
+| `radmod_namelist` | `ZICEWF(1)` to `(3)` | absent; 1 on every level | 6.088986, 36.612346 and 42.066985, the factors on the ice optics' water path at σ 0.038, 0.119 and 0.211 | Port 8's run `p8_factors` (its namelist, 555cbe72…316d); Terluna's `cold_cloud_A28R_301k_s0897.json` (db8132c9…e6f3) |
+| `radmod_namelist` | `ZICERF(1)` to `(3)` | absent; 1 on every level | 1.000651, 1.680425 and 1.604935, the factors on the crystals' radius on the same levels | The same six lines and the same product |
+
+The cold cloud's factors were fitted in Terluna, on Terluna's climate under the earlier longwave table: they are its
+central values for the mean column of one ten-level run near 301 K. This run applies them unchanged, on fifteen
+levels, at full light and under the table of rows held fixed. Every other input equals that of `fixed` by hash, so the
+comparison takes the five settings together and separates none of them.
+
+**Integrity** [code; calc]. Each of the three namelists differs from that of `fixed` in the stated lines alone, and in
+each of the ten years the diagnostic output echoes every changed entry, the exponent and the sunlight as written; the
+model on the build of 27 patches took the five settings together without a message. The ten segments ended with exit
+status 0 and finite fields, and no yearly mean of a cell holds snow or sea ice. Year 10, run again with hourly
+snapshots, returned its mean output and end restart byte for byte, and on its 60 own-step snapshots the copy returns
+the clear-sky records within 0.0028 W/m² under the exponent 0, where it stands 4.09 W/m² away under the exponent 4.
+
+**The course** [code; calc]. In each of years 1 to 9 the rule asked for a higher scale, by 0.064 to 0.282, and the
+bound held the run at 1.00:
+
+| Year | Design: surface, K; net flux at the top, W/m² | `fixed`: surface, K; net flux at the top, W/m² | Design less `fixed`, K | Rain, mm/day: design; `fixed` | Design: the cloud's longwave; shortwave effect, W/m² | Design: cover; cover at σ 0.119 | Design: vapour, kg/m² |
+|---|---|---|---|---|---|---|---|
+| 1 | 300.24; −11.19 | 300.72; −4.61 | −0.48 | 2.24; 2.54 | 31.8; −46.6 | 0.322; 0.078 | 269 |
+| 2 | 298.90; −11.18 | 300.22; −3.81 | −1.32 | 2.13; 2.51 | 31.9; −48.0 | 0.327; 0.074 | 239 |
+| 3 | 297.55; −9.34 | 299.80; −3.09 | −2.25 | 2.02; 2.48 | 33.1; −48.3 | 0.333; 0.073 | 215 |
+| 4 | 296.43; −7.50 | 299.46; −2.07 | −3.03 | 1.92; 2.46 | 34.6; −48.7 | 0.346; 0.074 | 195 |
+| 5 | 295.55; −5.70 | 299.23; −2.00 | −3.68 | 1.82; 2.42 | 35.4; −48.7 | 0.348; 0.074 | 183 |
+| 6 | 294.81; −5.01 | 299.03; −1.30 | −4.21 | 1.76; 2.40 | 35.6; −48.8 | 0.348; 0.073 | 173 |
+| 7 | 294.09; −5.01 | 298.87; −1.04 | −4.78 | 1.74; 2.39 | 34.9; −48.6 | 0.346; 0.071 | 165 |
+| 8 | 293.24; −7.48 | 298.76; −0.91 | −5.52 | 1.71; 2.38 | 33.5; −49.1 | 0.337; 0.066 | 153 |
+| 9 | 292.07; −8.25 | 298.66; −0.85 | −6.59 | 1.66; 2.37 | 33.1; −49.6 | 0.340; 0.063 | 138 |
+| 10 | 291.06; −5.94 | 298.55; −0.73 | −7.49 | 1.59; 2.37 | 34.4; −49.9 | 0.354; 0.065 | 128 |
+
+The design configuration stands at 291.06 K in its tenth year, 9.25 K below 300.31 K and 7.49 K below `fixed`, and it
+is still cooling, by 1.01 K in the last year with a net flux of −5.94 W/m². The net flux rises from −11.19 W/m² to
+−5.01 W/m² in year 7 and falls back to −8.25 W/m² in year 9, while the cover on the two top levels thins and the
+cloud's longwave effect falls by 1.8 W/m², so that across years 3 to 10 it follows no line on the surface temperature
+(correlation −0.27, where `fixed` gave −0.98). By the rules the level then stands as the range of the tenth year's
+temperature plus its net flux over 0.80 to 1.88 W/m² per kelvin: 283.6 to 287.9 K, 12.4 to 16.7 K below the design
+temperature and 10.3 to 14.6 K below the 298.2 K that `fixed` heads for. For 300.31 K the tenth year implies a scale
+of 1.07 to 1.12, beyond the shield's light [calc]. The coldest surface of any output falls from 290.0 K to 275.9 K,
+and what the model does once cells freeze lies beyond these ten years.
+
+**Years 9 and 10 beside `fixed`** [calc]. The window is two years of a run in adjustment; every reading differs from
+`fixed` by more than twice `base`'s year-to-year spread:
+
+| Years | Surface, K: globe; land; sea | Net flux at the top; absorbed sunlight; outgoing infrared, W/m² | Clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | Cloud cover; above σ 0.4 | Vapour, kg/m² | Rain, mm/day: globe; land; sea | Evaporation, mm/day: globe; land; sea |
+|---|---|---|---|---|---|---|---|
+| The held state: the confirming run's 5 and 6, at 0.9925 under the table in force | 300.24; 298.67; 302.75 | −0.21; 212.25; 212.46 | 236.56; 24.10; −30.61 | 0.488; 0.420 | 264.0 | 2.37; 2.62; 1.96 | 2.37; 1.80; 3.28 |
+| `fixed`, 9 and 10, at 1.00 | 298.61; 296.73; 301.61 | −0.79; 216.29; 217.07 | 239.68; 22.60; −28.02 | 0.474; 0.423 | 227.5 | 2.37; 2.59; 2.02 | 2.36; 1.81; 3.25 |
+| The design configuration, 9 and 10, at 1.00 | 291.57; 289.13; 295.48 | −7.10; 193.30; 200.39 | 234.14; 33.75; −49.79 | 0.347; 0.253 | 132.8 | 1.62; 1.70; 1.50 | 1.59; 1.18; 2.26 |
+| Design less `fixed` | −7.04; −7.60; −6.14 | −6.31; −22.99; −16.68 | −5.54; +11.14; −21.77 | −0.127; −0.170 | −94.7 | −0.74; −0.89; −0.51 | −0.77; −0.64; −0.99 |
+| Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03; 0.08; 0.07 | 0.04; 0.07; 0.02 |
+
+The rows are formed from unrounded means; section 27's table printed 22.61 W/m² and 0.473 for the longwave effect and
+the cover of `fixed`, each a rounding of an already rounded value.
+
+**Rain** [calc]. Over years 9 and 10 the design configuration rains 1.62 mm/day over the globe, 1.70 over land and
+1.50 over sea, 31%, 34% and 25% less than the 2.37, 2.59 and 2.02 mm/day of `fixed`, and evaporation falls with it, to
+1.18 mm/day over land and 2.26 over sea. The rain falls in every year, from 2.24 to 1.59 mm/day, as the vapour column
+falls from 269 to 128 kg/m². The loss lies between 30° S and 30° N, 2.71 and 2.76 mm/day against 4.17 and 4.03, and
+between 60° S and 30° S, 0.57 against 1.05; between 30° N and 60° N the rain is unchanged at 1.14 mm/day.
+
+**Cloud** [calc]. The total cover falls to 0.347 from 0.474 and the cover above σ 0.4 to 0.253 from 0.423. By level
+the loss lies at σ 0.119, the level whose water path takes the factor 36.6, where the cover is 0.064 against 0.251; it
+stood at 0.078 in the first year. From σ 0.317 to 0.954 each level holds more cover than in `fixed`, and the lowest
+level 0.017 against 0.004. With less cover the cloud's two effects are larger: its longwave effect is 33.7 W/m²
+against 22.6 W/m² (31.9 over land, 36.7 over sea) and its shortwave effect −49.8 W/m² against −28.0 W/m² (−44.6 over
+land, −58.1 over sea), so that together they take 16.0 W/m² from the planet where they take 5.4 W/m² in `fixed`. Both
+stand near these sizes from the first year. Between 30° S and 30° N the shortwave effect doubles, to −67.9 and −76.0
+W/m², and poleward of 60° it weakens. The upper air cools more than the surface: the levels at σ 0.211, 0.317 and
+0.437 stand 11.6, 12.2 and 10.9 K below `fixed` where the surface stands 7.04 K below.
+
+| Level, σ | Cloud cover: held state; `fixed`; design | Temperature, K: `fixed`; design | Left by the table on year 10 of the design run, W/m²: land; sea |
+|---|---|---|---|
+| 0.038 | 0.024; 0.017; 0.015 | 163.9; 160.5 | −1.2; −1.2 |
+| 0.119 | 0.286; 0.251; 0.064 | 188.2; 182.5 | −3.3; −3.2 |
+| 0.211 | 0.142; 0.177; 0.157 | 216.4; 204.8 | −5.4; −5.7 |
+| 0.317 | 0.046; 0.059; 0.072 | 240.4; 228.2 | 0.5; 0.7 |
+| 0.437 | 0.013; 0.016; 0.025 | 259.0; 248.1 | 5.2; 5.5 |
+| 0.567 | 0.002; 0.002; 0.005 | 272.1; 262.9 | 0.4; 0.0 |
+| 0.686 | 0.002; 0.002; 0.003 | 280.0; 272.2 | −1.5; −1.1 |
+| 0.768 | 0.011; 0.013; 0.024 | 284.6; 277.3 | 0.2; 0.6 |
+| 0.818 | 0.035; 0.028; 0.040 | 287.4; 280.4 | 1.8; 2.1 |
+| 0.855 | 0.045; 0.028; 0.033 | 289.6; 282.8 | 2.6; 3.0 |
+| 0.889 | 0.039; 0.022; 0.030 | 291.5; 284.9 | 4.1; 4.7 |
+| 0.924 | 0.028; 0.020; 0.037 | 293.3; 286.7 | 3.8; 2.5 |
+| 0.954 | 0.016; 0.011; 0.011 | 294.8; 288.3 | 0.3; −1.1 |
+| 0.977 | 0.005; 0.005; 0.003 | 296.1; 289.5 | −0.8; −0.9 |
+| 0.994 | 0.002; 0.004; 0.017 | 296.7; 289.9 | −6.9; −5.9 |
+| At the top | | | −0.34; −0.08 |
+
+**The table on this configuration's own state** [calc]. On the 122,880 columns of year 10's own-step snapshots, at
+291.06 K, the table holds at the top: it leaves −0.34 W/m² over land and −0.08 W/m² over sea against the bound of 2.5
+W/m², the run sending that much too much to space, and at most 1.15 W/m² at the top of a band of 30°. By layer the
+rows leave up to 6.9 W/m² over land and 5.9 W/m² over sea, in the lowest layer, and 4 to 6 W/m² at σ 0.211, 0.437 and
+0.889, where the end state of `fixed` left at most 1.9 W/m²: the state lies 9.2 K below the one the table was fitted
+on, with the levels at σ 0.211 and 0.317 16 and 17 K colder, and the residuals have the size section 25 found for rows
+held fixed that far from their fitted state. The same rows under T⁴ would leave 3.85 W/m² at the top. A table fitted
+on this state (04a1e7a4…ddd1) would send 0.24 W/m² less to space, a calculation that no run has read.
+
+**The predictions** [calc; int]. The rules added two earlier readings under the earlier table to `fixed`: the three
+settings of `design_corrected` beside `base` (0.71 to 1.20 K colder, 7.7 to 10.6% less rain) and the factors beside
+`base` (2.9 to 3.6 K colder, 22% less rain). Four of thirteen predictions hold: the scale stays at 1.00; the first
+year comes as the sum, −11.19 W/m² and 300.24 K against −12.17 W/m² and 300.26 K; the rain is lower than in `fixed`
+over land and over sea alike; and the table holds at the top. Nine fail. The window's surface stands at 291.57 K
+against a predicted 293.8 to 295.0 K, and the level's range lies 5.5 to 11.0 K below the predicted 293.4 to 294.6 K.
+The rain is 1.62 against 1.66 to 1.71 mm/day, the cloud's longwave effect 33.7 against 41.2 to 44.2 W/m², its
+shortwave effect −49.8 against −57.2 to −54.2 W/m², and the cover at σ 0.119 0.064 against 0.118; the absorbed
+sunlight, the outgoing infrared and the total cover fail with them. By `open_moon_corrected.json` alone the three
+settings would have placed the level at 297.1 to 297.5 K and the rain at 2.12 to 2.19 mm/day. The two readings
+therefore add in the first year and fail to carry over. The earlier run with the factors came to balance 3.6 K below
+`base`; here the cloud's longwave effect gains 11.1 W/m² beside `fixed` where that run's gain is estimated at 18.7
+W/m², its cover at σ 0.119 having stood at 0.141, and across the 7.0 K the clear sky's outgoing infrared falls by 5.5
+W/m², 0.79 W/m² per kelvin against the 1.63 of `fixed`'s own years, so the cooling returns less to the balance than
+the earlier runs' did.
+
+**Limits.** One realization of ten model years, ended still cooling by 1.0 K a year: its level is a range from
+feedbacks borrowed from other runs, and the readings of years 9 and 10 are readings of an adjustment, against `base`'s
+spread under another table. The five settings change together, and the earlier readings alone assign most of the
+difference to the factors. The factors act 10 K below the climate near 301 K that they were fitted on. The table's
+test is a calibration against a reference calculation on clear-sky columns, and by layer the table leaves up to 6.9
+W/m² on this state. The hourly rerun's folder was checked against the rules after the form runs' preparation script
+stopped on a check of the baseline's namelist, and the reference pass ran on 12 processes beside another session's
+job, the load reading 23.0 to 26.8 at five readings.
+
+**What follows for the Open Moon's design run** [int; prop]. With a table that holds at the top of its own state, the
+design configuration with Terluna's factors stands 9.2 K below the design temperature at the shield's full light after
+ten years and is still cooling, where the baseline configuration heads for 2.1 K below. The factors were fitted to
+Terluna's climate under the earlier table, under which the baseline configuration settled near 305 K at a scale of
+0.938 and the factors brought it to 301.3 K; under a table fitted on the baseline's held state the configuration with
+the same factors stands a further 7.5 K below the baseline after ten years. As they stand they are a calibration of
+the earlier table's climate, and the design run takes a fit of its own, which PLAN.md places in stage 5; until then
+the design configuration's temperature, rain and cloud at full light are this run's: a climate 9 K below the design
+temperature with a third less rain than the baseline configuration's. Which design quantity moves, and whether the
+factors are refitted first, are the author's decisions. Proposed, at the author's word: the three settings of
+`design_corrected` without the factors, from the same start at a scale of 1.00 under the same table and rule (ten
+model years at most, about 30 minutes on 4 processes and 2.7 GB; its table's test, 17 minutes and 16 GB, where it
+nears a level). It settles whether the distance from 300.3 K at full light lies with the factors, a calibration the
+lab refits, or with the corrected damping and boundary layer, the decision of 30 November, for which the earlier
+reading predicts 0.7 to 1.2 K below `fixed`. A continuation of this run is left unproposed: it names no lab decision
+while the factors stand to be refitted.
+
 ## 30. The model's own map of Earth's albedo in the Earth control's two band fields, 6 December 2026
 
 The scoping study of a land albedo map left one decision open: whether the Earth control, whose snow-free land reflects

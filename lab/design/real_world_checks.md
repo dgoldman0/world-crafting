@@ -256,7 +256,11 @@ Venus, a third found world that turns slowly, was left unweighed: `paper/data/wo
 The three recommendations were taken on 6 December 2026 (the author's decisions):
 
 1. **The Earth control stays the lab's one gate against measurement.** The registry gains an entry on the air's
-   majority gas and condensable, which the seed lacks, with its test. Titan's dry-dynamics check, T0 as its gate and
+   majority gas and condensable, which the seed lacks, with its test. It stands since that day as two entries, since
+   an entry's tests must all hold and the two exclusions are alternatives: `air-majority-gas` and `air-condensable`
+   (`lab/registry/earth_assumptions.toml`; `lab/tests/test_registry.py`). A third joined them the same day,
+   `air-minor-gases`, which bounds the minor gases: nitrogen and oxygen together hold at least 0.95 of the dry
+   air's mole fractions, a proposed value. Titan's dry-dynamics check, T0 as its gate and
    T1 after it, is held ready for the day the Open Moon's damping is reopened or the gap series closes: 2 to 4 days of
    work, about an hour for T0 and 34 to 58 hours on 4 processes, or 15 to 25 on 16, for T1's two runs, each at the
    author's word. The relaxation switch that T0 needs would also give any world a dry-dynamics run that separates the

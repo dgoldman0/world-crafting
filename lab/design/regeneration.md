@@ -37,6 +37,7 @@ flowchart LR
   CG --> LWF
   PL --> LWF
   S --> LWF
+  TAB[gas tables: spectroscopic inputs and the kernel of the reference radiation] --> LWF
   CG --> H2O[water-continuum fit]
   PL --> H2O
   S --> H2O
@@ -98,6 +99,7 @@ flowchart LR
 | Middle-atmosphere cases (the column's upper part, ozone) | `python -m atmosphere.middle_atmosphere.run [--only CASE]` | 7–15 min a case on 4 cores |
 | Reference columns | `python -m atmosphere.radiative_convective.run [--only SWEEP]` | 1–2 min a column on 8 cores |
 | Ledger | `python -m climate.gcm.twilight optics`, then `longwave`, `solve` and `ledger`, in `venvs/optics` | About 50 min on 6 threads |
+| Gas tables of the reference radiation | In Terluna the correlated-k tables fill a cache on first use (`ck.build()` computes the routine nodes). In the lab since 2026-12-06: `python -m worldlab tables build [--nodes every] [--adopt FOLDER]`, which files them in the store under a key; `python -m worldlab tables` states the key, the range and the cost | In the lab, on the compute machine: 14.7 min on 16 processes for the routine set's 1,683 nodes, at the 8.4 process-seconds a node of the build of 5 December 2026, and about 19 min for every node, 2,268, the 585 outside the routine set timed at 7.5 s a node in the mean; 3.7 MB and 4.9 MB of nodes. Both stand in the compute machine's store since 6 December 2026: the routine set, that build's nodes adopted in 15 s, and the whole grid, the 585 further nodes computed in 4.8 min on 16 processes at 7.8 process-seconds a node, 5.1 MB on disk (`lab/validation/gas_tables.json`, `in_the_store`) |
 | Gas-band fits | `python -m climate.gcm.plasim_shortwave gases` | Minutes |
 | Radiation check on a GCM run's columns | `python -m climate.gcm.radiation_check RUN --years A B` | About 30 min on 8 cores |
 | Shortwave fit | `python -m climate.gcm.plasim_shortwave fit RUN --years A B --lunar`, then copied by hand into `MODEL` | Minutes |
@@ -235,6 +237,11 @@ The product groups that head the columns:
 15. **CM1's raindrops and soil follow the world.** Its breakup diameter and rain cap scale with the capillary
     length, and its soil layers with the square root of the solar day, so a change of gravity or of the day
     reaches the case inputs through them.
+16. **The gas tables follow no world.** The correlated-k tables of the reference radiation depend on the
+    spectroscopic inputs, the kernel's code, the tables' settings and the environment's class alone, so one
+    product serves every world of nitrogen–oxygen air with water as its condensable, and a change of world,
+    scenario or run leaves it current. A longwave correction states the key of the tables it was fitted against,
+    and a change of that key makes the correction stale (architecture.md, "Calibrations, envelopes and loops").
 
 ## Loops
 

@@ -37,7 +37,8 @@ def _context(**changes) -> dict:
     settings = json.loads(json.dumps({k: v for k, v in LIB.defaults('cm1/defaults').items() if k not in ('schema', 'id')}))
     settings['physics']['gust_over_water'] = 'beljaars'
     q = dict(gravity_m_s2=1.6242107, scale_height_over_radius=0.0302, chapman_horizon=7.2, soil_layer_ratio=1.0,
-             cm1_damping_clearance_m=20800.0, lowest_level_pressure_hpa=1214.6, cm1_build_gravity_departure=0.0)
+             cm1_damping_clearance_m=20800.0, lowest_level_pressure_hpa=1214.6, cm1_build_gravity_departure=0.0,
+             air_majority_gas='N2', air_n2_o2_share=0.9898, air_condensable='H2O')
     for path, value in changes.items():
         if path in q:
             q[path] = value
@@ -58,7 +59,8 @@ def test_a_sea_box_on_the_open_moon_draws_its_warnings_and_nothing_stops_it():
     assert [w['id'] for w in checks['warnings']] == ['B21', 'B22', 'B38']
     assert checks['stops'] == [] and checks['unevaluated'] == [] and checks['unused_overrides'] == []
     assert {'A9', 'B1', 'B28', 'B35', 'B38', 'cm1-damping-below-convection', 'cm1-rain-limits-range', 'cm1-soil-day',
-            'cm1-equinox-sun', 'cm1-earth-g-schemes'} <= set(checks['checked'])
+            'cm1-equinox-sun', 'cm1-earth-g-schemes', 'air-majority-gas', 'air-minor-gases',
+            'air-condensable'} <= set(checks['checked'])
     assert 'A1' not in checks['checked'] and 'B30' not in checks['checked']
     assert registry.require(checks, 'probe') is checks
 
@@ -131,6 +133,128 @@ def test_a_stopping_entry_the_context_cannot_evaluate_stops_the_run_unless_overr
     # B1's first test fails at Earth's gravity, so the entry holds nothing whatever its second lacks.
     earth = _context(gravity_m_s2=9.81, cm1_build_gravity_departure=float('nan'))
     assert registry.evaluate(ENTRIES, 'cm1', earth)['stops'] == []
+
+
+def _air(scenario: str, **air) -> dict:
+    """A scenario with fields of its air restated; a field given None is left out."""
+    made = json.loads(json.dumps(LIB.scenario(scenario)))
+    for name, value in air.items():
+        if value is None:
+            made['air'].pop(name, None)
+        else:
+            made['air'][name] = value
+    return made
+
+
+def test_an_air_outside_nitrogen_oxygen_air_with_water_is_refused_for_both_models(tmp_path):
+    """The three entries on the air's class refuse ExoPlaSim and CM1 for a dry air whose largest gas is other than
+    nitrogen or oxygen, for one in which nitrogen and oxygen together hold less than 0.95 of the mole fractions, a
+    proposed bound, and for an air whose condensable is other than water. Every seed scenario lies inside the
+    class, near 0.99, and stops on none. An air of CO2, as Mars's own, and one of argon are refused by the first
+    two; an air of 40% nitrogen and 39% CO2, whose largest gas is nitrogen, by the second alone; an air mostly of
+    oxygen passes; and a nitrogen air that rains methane, as Titan's, is refused by the third alone. An override
+    with its justification lets a run past, and a context without the quantities stops, unevaluated. CM1 meets
+    the entries on its case's context, and ExoPlaSim's run writer evaluates the three before it makes a file."""
+    from worldlab import derive
+    entries = {e['id']: e for e in ENTRIES}
+    majority, minor, condensable = entries['air-majority-gas'], entries['air-minor-gases'], entries['air-condensable']
+    for entry in (majority, minor, condensable):
+        assert (entry['state'], entry['action']) == ('open', 'refuse') and registry.models(entry) == {'exoplasim', 'cm1'}
+    assert majority['when'] == [{'q': 'air_majority_gas', 'ne': 'N2'}, {'q': 'air_majority_gas', 'ne': 'O2'}]
+    assert minor['when'] == [{'q': 'air_n2_o2_share', 'lt': 0.95}]
+    assert condensable['when'] == [{'q': 'air_condensable', 'ne': 'H2O'}]
+    line = next(x for x in (LAB / 'registry' / 'earth_assumptions.toml').read_text().splitlines()
+                if 'air_n2_o2_share' in x and 'lt' in x)
+    assert '# proposed' in line
+    ours = {'air-majority-gas', 'air-minor-gases', 'air-condensable'}
+    stopped = lambda model, ctx, **kw: {s['id'] for s in registry.evaluate(ENTRIES, model, ctx, **kw)['stops']} & ours
+
+    shares = {}
+    for world, scenario in (('moon', 'moon/open-moon'), ('moon', 'moon/open-moon-1.0atm'), ('earth', 'earth/control'),
+                            ('mars', 'mars/breathable-1bar'), ('waterworld-seed', 'waterworld-seed/gaean-1bar')):
+        ctx = _plasim_context(world, scenario)
+        assert (ctx['q']['air_majority_gas'], ctx['q']['air_condensable']) == ('N2', 'H2O')
+        assert stopped('exoplasim', ctx) == set() and 'condensable' not in ctx['scenario']['air']
+        shares[scenario] = ctx['q']['air_n2_o2_share']
+    assert {name: round(share, 4) for name, share in shares.items()} == {
+        'moon/open-moon': 0.9898, 'moon/open-moon-1.0atm': 0.9903, 'earth/control': 0.9903,
+        'mars/breathable-1bar': 0.9903, 'waterworld-seed/gaean-1bar': 0.9903}
+    assert stopped('cm1', _context()) == set()
+
+    def plasim(scenario: dict) -> dict:
+        settings = json.loads(json.dumps({k: v for k, v in LIB.defaults('exoplasim/defaults').items()
+                                          if k not in ('schema', 'id')}))
+        mars = LIB.world('mars')
+        return dict(q=derive.planet(mars, scenario, exoplasim=settings), world=mars, scenario=scenario, settings=settings)
+
+    thin = dict(o2_partial_pressure_pa=None, ar_per_n2=None)
+    co2 = plasim(_air('mars/breathable-1bar', co2_ppm=953000.0, o2_mole_fraction=0.0013, ar_mole_fraction=0.016, **thin))
+    assert co2['q']['air_majority_gas'] == 'CO2' and co2['q']['air_n2_o2_share'] == pytest.approx(0.031)
+    assert stopped('exoplasim', co2) == {'air-majority-gas', 'air-minor-gases'}
+    argon = plasim(_air('mars/breathable-1bar', o2_mole_fraction=0.1, ar_mole_fraction=0.6, **thin))
+    assert argon['q']['air_majority_gas'] == 'Ar' and stopped('exoplasim', argon) == {'air-majority-gas', 'air-minor-gases'}
+    oxygen = plasim(_air('mars/breathable-1bar', o2_mole_fraction=0.6, ar_mole_fraction=0.01, **thin))
+    assert oxygen['q']['air_majority_gas'] == 'O2' and oxygen['q']['air_n2_o2_share'] == pytest.approx(0.9896)
+    assert stopped('exoplasim', oxygen) == set()
+    # the air the largest gas alone let through: 40% nitrogen, 39% CO2, 20% oxygen and 1% argon
+    mixed = plasim(_air('mars/breathable-1bar', co2_ppm=390000.0, o2_mole_fraction=0.2, ar_mole_fraction=0.01, **thin))
+    assert mixed['q']['air_majority_gas'] == 'N2' and mixed['q']['mole_fractions']['N2'] == pytest.approx(0.40)
+    assert mixed['q']['air_n2_o2_share'] == pytest.approx(0.60) and stopped('exoplasim', mixed) == {'air-minor-gases'}
+    # the bound's edge: the entry holds below 0.95, so an air at the bound passes and one a hair below is refused
+    assert stopped('cm1', _context(air_n2_o2_share=0.95)) == set()
+    assert stopped('cm1', _context(air_n2_o2_share=0.95 - 1e-9)) == {'air-minor-gases'}
+    assert stopped('cm1', _context(air_n2_o2_share=0.60)) == {'air-minor-gases'}
+    for argon_share, refused in ((0.04, set()), (0.06, {'air-minor-gases'})):      # 0.9596 and 0.9396 of N2 and O2
+        ctx = plasim(_air('mars/breathable-1bar', o2_mole_fraction=0.2, ar_mole_fraction=argon_share, **thin))
+        assert ctx['q']['air_n2_o2_share'] == pytest.approx(1.0 - 0.0004 - argon_share)
+        assert stopped('exoplasim', ctx) == refused
+    methane = plasim(_air('mars/breathable-1bar', condensable='CH4'))
+    assert (methane['q']['air_majority_gas'], methane['q']['air_condensable']) == ('N2', 'CH4')
+    assert stopped('exoplasim', methane) == {'air-condensable'}
+    with pytest.raises(SpecError, match="the air's condensable is a substance by name"):
+        derive.condensable(_air('mars/breathable-1bar', condensable=2))
+
+    # CM1 meets the same three entries on its case's context
+    assert stopped('cm1', _context(air_majority_gas='CO2')) == {'air-majority-gas'}
+    assert stopped('cm1', _context(air_condensable='CH4')) == {'air-condensable'}
+    with pytest.raises(registry.Refused, match='air-majority-gas'):
+        registry.require(registry.evaluate(ENTRIES, 'cm1', _context(air_majority_gas='CO2')), 'probe')
+    with pytest.raises(registry.Refused, match='air-minor-gases'):
+        registry.require(registry.evaluate(ENTRIES, 'cm1', _context(air_n2_o2_share=0.60)), 'probe')
+    past = registry.evaluate(ENTRIES, 'cm1', _context(air_majority_gas='CO2'),
+                             {'air-majority-gas': "a test of the models' reach in an air of CO2"})
+    assert past['stops'] == [] and [o['id'] for o in past['overridden']] == ['air-majority-gas']
+    past = registry.evaluate(ENTRIES, 'cm1', _context(air_n2_o2_share=0.60),
+                             {'air-minor-gases': 'a test of the models in an air two fifths CO2'})
+    assert past['stops'] == [] and [o['id'] for o in past['overridden']] == ['air-minor-gases']
+    assert past['overridden'][0]['justification'] == 'a test of the models in an air two fifths CO2'
+    # ExoPlaSim's run writer holds a run to the three entries, the rest of its entries waiting for plan stage 6
+    from worldlab import exoplasim as ex
+    assert ex.AIR_CLASS == ('air-majority-gas', 'air-minor-gases', 'air-condensable')
+    assert ex.air_class(LIB.scenario('earth/control'))['checked'] == list(ex.AIR_CLASS)
+    with pytest.raises(registry.Refused, match='air-majority-gas'):
+        ex.air_class(co2['scenario'])
+    with pytest.raises(registry.Refused, match='air-minor-gases') as refused:
+        ex.air_class(mixed['scenario'])
+    assert [e['id'] for e in refused.value.entries] == ['air-minor-gases']
+    with pytest.raises(registry.Refused, match='air-minor-gases'):      # an override of one entry leaves the other
+        ex.air_class(co2['scenario'], overrides={'air-majority-gas': 'a test of the writer'})
+    held = ex.air_class(co2['scenario'], overrides={'air-majority-gas': 'a test of the writer',
+                                                    'air-minor-gases': 'a test of the writer'})
+    assert [o['id'] for o in held['overridden']] == ['air-majority-gas', 'air-minor-gases'] and held['stops'] == []
+    held = ex.air_class(mixed['scenario'], overrides={'air-minor-gases': 'a test of the writer'})
+    assert [o['id'] for o in held['overridden']] == ['air-minor-gases'] and held['stops'] == []
+    with pytest.raises(registry.Refused, match='air-condensable'):
+        ex.write_run(tmp_path / 'run', LIB.world('mars'), methane['scenario'], {}, calibrations=None)
+    with pytest.raises(registry.Refused, match='air-minor-gases'):
+        ex.write_run(tmp_path / 'run', LIB.world('mars'), mixed['scenario'], {}, calibrations=None)
+    assert not (tmp_path / 'run').exists()
+    bare = _context()
+    del bare['q']['air_majority_gas'], bare['q']['air_n2_o2_share'], bare['q']['air_condensable']
+    lacking = registry.evaluate(ENTRIES, 'cm1', bare)
+    assert {(s['id'], s['lacks']) for s in lacking['stops']} == {('air-majority-gas', 'quantity air_majority_gas'),
+                                                                  ('air-minor-gases', 'quantity air_n2_o2_share'),
+                                                                  ('air-condensable', 'quantity air_condensable')}
 
 
 def _plasim_context(world: str, scenario: str, **switches) -> dict:

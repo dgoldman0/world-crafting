@@ -31,6 +31,20 @@ PYTHONPATH=lab:python <env>/bin/python -m worldlab status open-moon-couplings se
 case's name as above. `run` resumes from the run's last recorded segment and takes `--override ID=justification` for a registry entry that
 stops it; `stop` ends a run after the segment under way, and `read` gives a box's rain and ascent over solar days.
 
+The gas tables of the reference radiation, on which every fitted longwave correction rests, are a standing product
+of the toolkit since 6 December 2026 ([design/architecture.md](design/architecture.md), "Calibrations, envelopes and
+loops"):
+
+```sh
+PYTHONPATH=lab:python <env>/bin/python -m worldlab tables                  # the key, the range, the cost of a build
+PYTHONPATH=lab:python <env>/bin/python -m worldlab tables build            # the routine nodes, filed in the store
+PYTHONPATH=lab:python <env>/bin/python -m worldlab tables build --nodes every [--adopt FOLDER]
+```
+
+A fit names the product it reads (`python -m climate.gcm.longwave_fit ... --tables STORE/products/gas-tables/KEY`)
+and states its key; a column beyond the tables' range, 0.1 Pa to 3.2 × 10⁵ Pa, 100 to 375 K and water fractions up
+to 0.5, is refused unless the fit is told to hold the bound's value, with a justification that its product keeps.
+
 Following Terluna's comparison of CM1 boxes with the GCM, stage 3 forces CM1 through the whole column, holding the
 air to the GCM's only above the GCM's convection, and the ExoPlaSim runs of stages 8 and 12 gain level sets and a
 convection setting ([design/plan.md](design/plan.md), stage 3 and "The GCM's convection, boundary layer and
@@ -115,7 +129,7 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 | [studies/](studies/) | The Open Moon study: the design case's two GCM runs and three CM1 cases forced from the first, each extending its model's defaults, the subjects of plan stages 2 and 3; and a third GCM run, `design_corrected`, which states the Open Moon's damping and boundary layer as decided on 30 November 2026. The coupling test's study: five sea boxes over the Near-side Sea that test the couplings of a CM1 box to the GCM, run on 30 November 2026 ([validation/coupling_boxes.json](validation/coupling_boxes.json); [design/gap_series.md](design/gap_series.md), section 5). The fine-grid test's study: the coupling study extended by its raining box on a 2 km grid over the same 192 km square, with a third of the time step, run through its first lunar daytime on 2 December 2026 ([validation/fine_grid_box.json](validation/fine_grid_box.json); [design/gap_series.md](design/gap_series.md), section 13) The ridge study, `ridge-similarity`: three dry two-dimensional ridges under the Moon's gravity at N h / U = 0.5, 1 and 2, each beside its twin under 9.81 m/s² with every length and time scaled by the ratio of the gravities, with a control for the pairs whose waves break, written on 3 December 2026 and run at the author's word ([design/terrain.md](design/terrain.md), section 4) |
 | [requirements.txt](requirements.txt) | The lab's Python environment, which holds ExoPlaSim and netCDF4, and how to build it; [local.example.toml](local.example.toml) names its folder and the other roots on a machine |
 | [data/manifest.toml](data/manifest.toml) | The data the lab's stages read, each file with its source, size, hash, licence and credit; the lab's copies sit in the store |
-| [registry/](registry/) | A seed of the registry of Earth assumptions: thirty-one entries, twenty under the defect log's ids and eleven named by model, with the thresholds awaiting the author's decision marked "proposed"; `worldlab.registry` evaluates a CM1 case's entries before it is written and before each run |
+| [registry/](registry/) | A seed of the registry of Earth assumptions: thirty-four entries, twenty under the defect log's ids, eleven named by model and three on the class of air the models are adapted for, nitrogen–oxygen air with water as its condensable, with the thresholds awaiting the author's decision marked "proposed"; `worldlab.registry` evaluates a CM1 case's entries before it is written and before each run |
 
 ## What the lab is built from
 
