@@ -1,14 +1,16 @@
 """Tests of the fit of the longwave correction by height (climate/gcm/longwave_fit.py) on errors built here: the
 errors' closure, the formula's return of a known table and its removal of each mean error, the two treatments of
 the ground, the weights, the exponent of T / T_ref from rows held fixed to patch 09's fourth power, the residuals
-by half and by band, the table's text, the product and each refusal. The reference pass itself runs where the
-correlated-k table stands in the tool's cache."""
+by half and by band, the table's text, the product and each refusal; on a stand-in for the gas tables' kernel, a
+pass on a named product, its report against the tables' range, its refusal of a sample beyond it and the override.
+The reference pass on the tool's own table runs where that table stands in the tool's cache."""
 import json
 
 import numpy as np
 import pytest
 
-from atmosphere.radiative_convective import thermodynamics as td
+from atmosphere.radiative_convective import ck, gas_tables as gt, thermodynamics as td
+from atmosphere.tests import gas_tables_standin as standin
 from climate.gcm import longwave_fit as lf
 from climate.gcm import longwave_reference as lr
 from climate.gcm import plasim_longwave as pl
@@ -379,6 +381,82 @@ def test_the_command_line_takes_the_exponent_and_refuses_one_outside_patch_27s_r
         assert '--exponent' in capsys.readouterr().err
 
 
+EIGHT = np.isin(np.arange(COLUMNS), [0, 1, 60, 61, 120, 121, 180, 181])       # land and sea at each of four steps
+
+
+def _refusing(bounds):
+    """A pass's work that refuses its columns, as a model on a product that leaves their nodes out refuses them."""
+    raise gt.OutsideRange(dict(layers=1, outside=1, beyond=[], lacking=dict(layers=1, nodes=['H2O_p12_t06_x3'])))
+
+
+def test_a_pass_reads_a_named_product_and_states_its_key_and_its_range(monkeypatch, tmp_path):
+    """A pass on a product's folder, on one process and on two: the same fluxes, the product's key and digest in
+    the reference's identity, and a report that counts the eight columns with none outside; the fit's product
+    carries both."""
+    standin.install(monkeypatch, tmp_path / 'cache' / 'ck')
+    record = standin.filed(tmp_path / 'product', gt.declared('every'), 'every')
+    s = lf.subset(states(), EIGHT)
+    one = lf.reference_pass(s, HALF, WORLD, SETTINGS, tables=tmp_path / 'product', chunk=4)
+    two = lf.reference_pass(s, HALF, WORLD, SETTINGS, tables=tmp_path / 'product', processes=2, chunk=2)
+    assert one['net'].shape == (8, N + 1) and np.array_equal(one['net'], two['net']) and np.all(np.isfinite(one['net']))
+    assert one['identity']['tables'] == dict(stage='gas-tables', key='a' * 64, table_key=standin.TABLE_KEY,
+                                             content_sha256=record['content_sha256'], nodes=2268, rule='every')
+    assert one['range'] == two['range'] == dict(stated=record['range'], policy='refuse', justification=None, columns=8,
+                                                columns_outside=0, layers_outside=0, beyond=[], lacking=None)
+    assert not (ck.CACHE / standin.TABLE_KEY).exists()                # the tool's own cache stays unread and unwritten
+    alone = lr.reference(gt.Longwave.from_product(tmp_path / 'product'), WORLD, s['t'][3], s['ts'][3], s['q'][3],
+                         s['ps'][3], s['land'][3], HALF)
+    assert np.array_equal(one['net'][3], alone['net']) and alone['range'] is None
+    made = lf.product(s, HALF, SETTINGS, WORLD, one)
+    assert made['reference'] == one['identity'] and made['reference_range'] == one['range']
+    assert json.loads(json.dumps(made))['reference_range']['stated']['temperature_k'] == [100.0, 375.0]
+
+
+def test_a_sample_beyond_the_tables_range_is_refused_whole_and_held_only_with_a_justification(monkeypatch, tmp_path):
+    """Two of eight columns hold a lowest layer at 400 K. The pass refuses the sample before any flux, with the
+    count over the whole sample, which `range_scan` gives alone; `beyond='hold'` takes a justification, gives the
+    fluxes the kernel's own class gives, and leaves the report and the justification in its result and in the
+    fit's product."""
+    standin.install(monkeypatch, tmp_path / 'cache' / 'ck')
+    tables = standin.tables()
+    s = lf.subset(states(), EIGHT)
+    s['t'] = s['t'].copy()
+    s['t'][[1, 5], -1] = 400.0
+    with pytest.raises(gt.OutsideRange, match='the reference pass: .* in 2 of 8 columns') as refused:
+        lf.reference_pass(s, HALF, WORLD, SETTINGS, model=ck.CKLongwave(tables))
+    report = refused.value.report
+    assert (report['columns'], report['columns_outside']) == (8, 2) and report['lacking'] is None
+    (row,) = report['beyond']
+    assert (row['quantity'], row['bound'], row['columns']) == ('temperature_k', 'upper', 2)
+    assert row['layers'] == report['layers_outside'] and row['furthest'] > 375.0
+    assert lf.range_scan(s, HALF, WORLD, SETTINGS) == lf.range_scan(s, HALF, WORLD, SETTINGS, processes=2) == report
+    with pytest.raises(ValueError, match='states its justification'):
+        lf.reference_pass(s, HALF, WORLD, SETTINGS, model=ck.CKLongwave(tables), beyond='hold', justification=' ')
+    held = lf.reference_pass(s, HALF, WORLD, SETTINGS, model=ck.CKLongwave(tables), beyond='hold',
+                             justification='a test of the override')
+    assert held['range'] == dict(stated=gt.stated_range(), policy='hold', justification='a test of the override',
+                                 **report)
+    kernel = lr.reference(ck.CKLongwave(tables), WORLD, s['t'][1], s['ts'][1], s['q'][1], s['ps'][1], s['land'][1], HALF)
+    assert np.array_equal(held['net'][1], kernel['net']) and kernel['range'] is not None
+    made = lf.product(s, HALF, SETTINGS, WORLD, held)
+    assert made['reference_range'] == held['range']
+    assert made['reference']['tables']['source'].startswith("the reference tool's cache")
+    # a model given with its own setting keeps it, and states why
+    own = lf.reference_pass(s, HALF, WORLD, SETTINGS, model=gt.Longwave(tables, beyond='hold'),
+                            justification="the model's own setting")
+    assert own['range']['policy'] == 'hold' and np.array_equal(own['net'], held['net'])
+    with pytest.raises(ValueError, match='states its justification'):
+        lf.reference_pass(s, HALF, WORLD, SETTINGS, model=gt.Longwave(tables, beyond='hold'))
+    # a product that holds a few nodes alone: the columns take others, and the override leaves the refusal standing
+    few = gt.Longwave(standin.tables(gt.declared('every')[:40], product=True), beyond='hold')
+    for processes in (1, 2):
+        with pytest.raises(gt.OutsideRange, match='the product leaves out') as lacking:
+            lf.reference_pass(s, HALF, WORLD, SETTINGS, model=few, justification='a test', processes=processes)
+        assert lacking.value.report['lacking']['columns'] == 8
+    with pytest.raises(gt.OutsideRange, match='the product leaves out'):          # a worker's own refusal crosses the pool
+        lf._over(_refusing, 4, 2, 2)
+
+
 @needs_table
 def test_the_reference_pass_gives_each_columns_fluxes_alone_and_on_several_processes():
     keep = np.isin(np.arange(COLUMNS), [0, 1, 60, 61, 120, 121, 180, 181])      # land and sea at each of four steps
@@ -391,6 +469,8 @@ def test_the_reference_pass_gives_each_columns_fluxes_alone_and_on_several_proce
     assert np.array_equal(one['net'][3], alone['net'])
     made = lf.product(s, HALF, SETTINGS, WORLD, one)
     assert np.abs(made['residual']['mean']['land']).max() < 1e-3 and made['reference'] == one['identity']
+    assert one['identity']['tables']['source'].startswith("the reference tool's cache")
+    assert one['range']['columns_outside'] == 0 and made['reference_range'] == one['range']
     fixed = lf.product(s, HALF, SETTINGS, WORLD, one, exponent=0)
     assert np.abs(fixed['residual']['mean']['land']).max() < 1e-3 and fixed['calibration']['exponent'] == 0
     assert fixed['error_before'] == made['error_before'] and fixed['calibration']['land'] != made['calibration']['land']

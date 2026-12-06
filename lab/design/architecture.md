@@ -160,7 +160,7 @@ flowchart TB
 | Stage graph and store | `worldlab.stages`, `worldlab.store` | Stage definitions, product keys and headers, read-set tracking, staleness, priced plans | Terluna's run key, `case.json`'s input hashes, `shared/provenance.py` |
 | Model adapters | `worldlab.exoplasim`; `worldlab.cm1`, planned | Builds, input files, namelists, runs and guards for each model | `exoplasim_run.py`, `cm1_run.py`, `cm1_elec.py` |
 | Coupling | `worldlab.couple` | GCM state to CRM inputs: reference profiles, mean vertical wind, sideways forcing, surfaces along rings and in boxes; a ring's output to a box's day–night forcing, which plan stage 3 replaces with the GCM's own budget at the box's site, through the whole column. That forcing is ported as `python/climate/crm/gcm_site.py` (16 November 2026), which the coupling calls: from a run's record and year files, the humidity read by the rule of defect A10, it gives a site box's files and namelist entries, and since 17 November 2026 a box that makes its own large-scale vertical wind by the damped gravity wave (patch 10 of the lab's CM1 series) or, since 18 November, by the weak temperature gradient (patch 11), against the GCM's air by local time or a column series the case supplies | `cm1_run.py:1162-1956`, `ring_crossings.day_night_advection`, `ring_heat_budget.gcm_sideways`; Terluna's `climate/crm/gcm_site.py` at `39c5ee04` |
-| Producers | `worldlab.produce.*`, calling `python/` | The surface grid and sunlight files, reference columns, the curved-air ledger, the gas-band, shortwave, water-continuum and longwave fits, the ice optics; the seas from the heights and the lakes from runoff; the infrared of a glow in space. Each runs on the scenario's own values, where Terluna's tools default to Earth's air and a ground albedo of 0.1 | `boundary.py`, `exoplasim_run.sunlight`, `python/climate/gcm/*`, `python/atmosphere/*`, `python/illumination/sky/*`; Terluna's `geography/atlas.py`, `geography/drainage.py` and `glow.py` |
+| Producers | `worldlab.produce.*`, calling `python/`; `worldlab.gas_tables` since 6 December 2026 | The surface grid and sunlight files, reference columns, the reference radiation's gas tables, the curved-air ledger, the gas-band, shortwave, water-continuum and longwave fits, the ice optics; the seas from the heights and the lakes from runoff; the infrared of a glow in space. Each runs on the scenario's own values, where Terluna's tools default to Earth's air and a ground albedo of 0.1 | `boundary.py`, `exoplasim_run.sunlight`, `python/climate/gcm/*`, `python/atmosphere/*`, `python/illumination/sky/*`; Terluna's `geography/atlas.py`, `geography/drainage.py` and `glow.py` |
 | Runner | `worldlab.runner` | A local service that keeps the job queue in the store, orders the stale products by the stage graph, starts each job once its inputs exist and the machine budget allows, and takes start, stop, resume, cancel and reorder from its clients | The shell chains in `session-tools/` |
 | Jobs | `worldlab.jobs` | Each model job's wrapper: locks, segments, resume and stop files, with its progress written to its record | The loops of Terluna's two run scripts |
 | Diagnostics | `worldlab.diag` | One implementation of the diagnostics every world needs: global and zonal means, energy budgets, composites by local solar time, profiles by band, GCM–CRM comparisons | `summarise_year`, `climatology.py`, the generic parts of the ring and box analyses |
@@ -524,7 +524,9 @@ Three calibrations are fitted on the GCM's own columns, as Terluna fitted its ow
 
 The lab fits the longwave correction with `python/climate/gcm/longwave_fit.py` (2026-12-05), on the states of single
 steps whose humidity belongs to the step, read from a run's snapshots or mean output. Its product is a calibration
-with this section's header: the reference's table key and code hashes, the lay-out of the reference column, the fit's
+with this section's header: the reference's gas tables, a product of the store by its key with the digest of its
+arrays or the tool's cache, with the kernel's key of the table and the code's hashes, the report of the columns
+against the tables' range, the lay-out of the reference column, the fit's
 form, the level set, the ranges of surface temperature, layer temperature, vapour column and surface pressure of the
 columns fitted on, the gravity, the dry air, the longwave's switches in force, the residuals on the sample, on a
 held-out half and by band of latitude, and the hashes of the run's inputs. Its `calibration` holds what the adapter's
@@ -534,6 +536,36 @@ table was fitted with, 4 where a product states none, which the adapter writes a
 (`lab/tests/test_longwave_calibration.py`). The envelope's two checks are still to be built on these ranges: the
 registry reports a `calibration` test as unevaluated, and the adapter takes the rows and their half levels from the
 script that prepares a run.
+
+**The gas tables of the reference radiation** are a standing product of the lab's toolkit (the author's decision of
+6 December 2026): the correlated-k tables of water vapour, CO2 and ozone, with the collision-induced pairs' tables,
+on which every fitted longwave correction rests and which serve every world of nitrogen–oxygen air with water as
+its condensable.
+
+- **The product.** `python -m worldlab tables build` (`lab/worldlab/gas_tables.py`) computes a declared set of
+  nodes, the routine 1,683 or the grid's 2,268, with the reference radiation's kernel
+  (`python/atmosphere/radiative_convective/ck.py` on `spectroscopy.py`) and files them at
+  `products/gas-tables/<the key's first 16 hex digits>/`, read-only, the record written last. The record is a
+  product's header with the gases, the bands and g-points, the node axes and the declared nodes, the range and a
+  digest of the arrays.
+- **The key** hashes the kernel's modules, the spectroscopic files as read and checked against the tool's record
+  of inputs, the kernel's key of the table, the tables' settings with the declared nodes, and the environment's
+  class. The modules that file and read the nodes leave their values as the kernel wrote them and stay out of the
+  key, so a change to the range's report leaves a product current.
+- **A build** keeps to the machine's budget, runs at its priority and resumes from the nodes its partial folder
+  holds. Nodes that the kernel computed earlier into a cache are adopted once a sample of them, computed anew,
+  equals the cache's files byte for byte, and the record states the cache's folder and the sample.
+- **A reader** takes the product of the key its own code and inputs give, or one named by key, so that a
+  calibration's product states the key and the digest of the tables it was fitted against and that product stays
+  in the store under it.
+- **The range.** The tables state their range, 0.1 Pa to 3.2 × 10⁵ Pa, 100 to 375 K and water fractions up to 0.5,
+  and the lab treats it as a calibration's envelope (Principles, "Refusal with a reason"). The model on the tables
+  refuses a column with a layer beyond a bound. An explicit override holds the bound's value there, as the
+  kernel's interpolation does, and the report of each quantity, bound, distance and count goes with the override's
+  justification into the reference pass's result and the fit's product. Refusal is the default because a value
+  held at a bound is an extrapolation whose error no check has measured, which a fit would take into its table
+  unseen. A layer that takes a node the product leaves out is refused under the override too, since the product
+  holds no value for it (`notes/reference_radiation.md`, "The gas tables as a product of the lab's store").
 
 Each refit changes the climate that supplies the next columns, so a **fixpoint stage** runs the loop that
 `notes/exoplasim.md` puts first among its improvements: run, take the columns, refit, run again. A world's

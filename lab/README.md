@@ -31,6 +31,20 @@ PYTHONPATH=lab:python <env>/bin/python -m worldlab status open-moon-couplings se
 case's name as above. `run` resumes from the run's last recorded segment and takes `--override ID=justification` for a registry entry that
 stops it; `stop` ends a run after the segment under way, and `read` gives a box's rain and ascent over solar days.
 
+The gas tables of the reference radiation, on which every fitted longwave correction rests, are a standing product
+of the toolkit since 6 December 2026 ([design/architecture.md](design/architecture.md), "Calibrations, envelopes and
+loops"):
+
+```sh
+PYTHONPATH=lab:python <env>/bin/python -m worldlab tables                  # the key, the range, the cost of a build
+PYTHONPATH=lab:python <env>/bin/python -m worldlab tables build            # the routine nodes, filed in the store
+PYTHONPATH=lab:python <env>/bin/python -m worldlab tables build --nodes every [--adopt FOLDER]
+```
+
+A fit names the product it reads (`python -m climate.gcm.longwave_fit ... --tables STORE/products/gas-tables/KEY`)
+and states its key; a column beyond the tables' range, 0.1 Pa to 3.2 × 10⁵ Pa, 100 to 375 K and water fractions up
+to 0.5, is refused unless the fit is told to hold the bound's value, with a justification that its product keeps.
+
 Following Terluna's comparison of CM1 boxes with the GCM, stage 3 forces CM1 through the whole column, holding the
 air to the GCM's only above the GCM's convection, and the ExoPlaSim runs of stages 8 and 12 gain level sets and a
 convection setting ([design/plan.md](design/plan.md), stage 3 and "The GCM's convection, boundary layer and

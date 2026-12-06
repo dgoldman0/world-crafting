@@ -3,9 +3,11 @@
     python -m climate.gcm.longwave_fit RUN --snapshot plasim_snapshot --restart RUN/plasim_restart
         --dry-pressure 121590 --out OUT --processes 16               # OUT/lwcorr_own.json, .dat; lwcorr_lowest.*
         [--exponent 0]                                               # the table's rows held fixed (patch 27)
+        [--tables STORE/products/gas-tables/KEY]                     # the gas tables, a named product of the store
+        [--beyond-range hold --justification TEXT]                   # past the tables' range, each column reported
 
     states = ls.snapshot_states(run, settings=settings, start_step=start)          # longwave_state.py
-    passed = reference_pass(states, half, world, settings, processes=16)           # longwave_reference.py
+    passed = reference_pass(states, half, world, settings, processes=16, tables=FOLDER)     # longwave_reference.py
     made = product(states, half, settings, world, passed, ground='own', source={...}, exponent=4)
 
 What is fitted. For each column the off-line copy of lwr (plasim_longwave.py), without the curved air's escape and
@@ -55,11 +57,23 @@ and why:
    held field of defect A10.
 7. The residuals are stated on a held-out half and by band of latitude beside the sample's own.
 
+The gas tables and their range (2026-12-06). The reference reads the correlated-k model's gas tables from a named
+product of the lab's store (`tables`, `--tables`: its folder, products/gas-tables/<key>; lab/worldlab/gas_tables.py)
+or, where none is named, from the tool's own cache, as every fit before that day did; a product states the key of
+the tables it rests on with the digest of their arrays (`reference.tables`). The tables span 0.1 Pa to 3.2e5 Pa,
+100 to 375 K and water fractions up to 0.5. A pass first lays every column out and counts the sublayers beyond
+that range, and it refuses a sample that holds any (gas_tables.OutsideRange, with the count by quantity and bound),
+after the lab's rule for a calibration's envelope: a value held at a bound is an extrapolation of unmeasured error,
+which the fit would take into its table. `beyond='hold'` with a `justification` is the override, under which the
+bound's value is held; the pass's result and the product then carry the count and the justification
+(`reference_range`). `range_scan` gives the count alone, with no flux computed, before a pass is asked for.
+
 The product is a JSON file whose `calibration` holds what `worldlab.exoplasim.Longwave` takes (the two rows, the
 temperatures, the half levels they are laid on and the exponent), with `lwcorr.dat` as the writer's `longwave_table`
 writes it,
-the state the table was fitted on, the lay-out, the reference's identity, the residuals, the inputs' hashes and
-the hashes of the four modules that made it.
+the state the table was fitted on, the lay-out, the reference's identity with the tables it read, the report of the
+columns against the tables' range, the residuals, the inputs' hashes and the hashes of the four modules that made
+it.
 
 The lab's own module, written on 2026-12-05 from the script of the lab's Earth fit
 (lab/validation/earth_longwave_fit.json).
@@ -75,6 +89,7 @@ from pathlib import Path
 
 import numpy as np
 
+from atmosphere.radiative_convective import gas_tables as gt
 from climate.gcm import longwave_reference as lr
 from climate.gcm import longwave_state as ls
 from climate.gcm import plasim_longwave as pl
@@ -266,34 +281,92 @@ def _chunk(bounds):
     return lo, np.array(net), np.array(outgoing), np.array(down)
 
 
-def reference_pass(states: dict, half, world: lr.World, settings: pl.Settings, *, layout: str = 'power',
-                   sublayers: int = lr.SUBLAYERS, processes: int = 1, model=None, chunk: int = 16) -> dict:
-    """The reference on every column of the states: its net flux at the GCM's half levels, (columns, levels + 1),
-    its outgoing infrared and its downward flux at the ground, W/m2, with the seconds a column took. The columns
-    hold the ozone the copy holds, mko3's on the same temperatures, and the result carries the reference's
-    identity (longwave_reference.identity)."""
-    start = time.time()
+def _scan(bounds):
+    lo, hi = bounds
+    d = _PASS
+    ranges = []
+    for c in range(lo, hi):
+        o3 = None if d['ozone'] is None else d['ozone'][c]
+        _, col, _ = lr.laid_column(d['world'], d['t'][c], d['q'][c], d['ps'][c], d['half'], layout=d['layout'],
+                                   sublayers=d['sublayers'], ozone_cm=o3)
+        ranges.append(lr.column_range(col, d['tables']))
+    return lo, ranges
+
+
+def _columns(states: dict, half, world: lr.World, settings: pl.Settings, layout: str, sublayers: int, **more) -> int:
+    """The columns of a pass set out for its workers, with the ozone the copy holds; returns their count."""
     ozone = None
     if settings.ozone:
         ozone = pl.ozone(states['t'], states['sin_latitude'], states['step'], half, gravity=settings.gravity,
                          gas_constant=settings.gas_constant, steps_per_year=settings.steps_per_year,
                          profile=settings.ozone_profile)
     _PASS.clear()
-    _PASS.update(model=model or lr.ck.CKLongwave(), world=world, half=np.asarray(half, float), layout=layout,
-                 sublayers=sublayers, ozone=ozone, **{k: np.asarray(states[k], float) for k in ('t', 'ts', 'q', 'ps', 'land')})
-    count = states['ts'].size
+    _PASS.update(world=world, half=np.asarray(half, float), layout=layout, sublayers=sublayers, ozone=ozone, **more,
+                 **{k: np.asarray(states[k], float) for k in ('t', 'ts', 'q', 'ps', 'land')})
+    return states['ts'].size
+
+
+def _over(work, count: int, processes: int, chunk: int) -> list:
+    """`work` on the columns in chunks, on `processes` processes, its parts in the columns' order."""
     jobs = [(lo, min(lo + chunk, count)) for lo in range(0, count, chunk)]
     if processes > 1:
         with mp.get_context('fork').Pool(processes) as pool:
-            parts = sorted(pool.imap_unordered(_chunk, jobs, chunksize=1), key=lambda part: part[0])
+            return sorted(pool.imap_unordered(work, jobs, chunksize=1), key=lambda part: part[0])
+    return [work(job) for job in jobs]
+
+
+def range_scan(states: dict, half, world: lr.World, settings: pl.Settings, *, layout: str = 'power',
+               sublayers: int = lr.SUBLAYERS, processes: int = 1, tables: dict | None = None, chunk: int = 64) -> dict:
+    """The report of every column of the states against the gas tables' range, the columns laid out as a pass lays
+    them and no flux computed: gas_tables.merge's count of the columns and sublayers beyond each bound, with the
+    furthest value. `tables` are a model's, whose product may leave nodes out."""
+    count = _columns(states, half, world, settings, layout, sublayers, tables=tables)
+    try:
+        parts = _over(_scan, count, processes, chunk)
+    finally:
+        _PASS.clear()
+    return gt.merge([r for part in parts for r in part[1]], count)
+
+
+def reference_pass(states: dict, half, world: lr.World, settings: pl.Settings, *, layout: str = 'power',
+                   sublayers: int = lr.SUBLAYERS, processes: int = 1, model=None, chunk: int = 16, tables=None,
+                   beyond: str = 'refuse', justification: str | None = None) -> dict:
+    """The reference on every column of the states: its net flux at the GCM's half levels, (columns, levels + 1),
+    its outgoing infrared and its downward flux at the ground, W/m2, with the seconds a column took. The columns
+    hold the ozone the copy holds, mko3's on the same temperatures.
+
+    The gas tables are those of `tables`, a product's folder in the lab's store, or the tool's own cache where none
+    is named; a `model` given is read through its own tables, a gas_tables.Longwave under its own setting. The
+    pass first lays every column out and counts the sublayers beyond the tables' range, without a flux. With
+    `beyond` 'refuse' it refuses a sample that holds any (gas_tables.OutsideRange, carrying that count); 'hold'
+    with a `justification` holds the bound's value there, and a sublayer on a node a product leaves out is refused
+    under either. The result carries the reference's identity with the tables read (longwave_reference.identity)
+    and `range`: the range the tables state (`stated`), the setting (`policy`), the justification and the count of
+    the columns as gas_tables.merge gives it."""
+    start = time.time()
+    if isinstance(model, gt.Longwave):
+        beyond = model.beyond
     else:
-        parts = [_chunk(job) for job in jobs]
-    _PASS.clear()
+        read = model.tables if model is not None else None if tables is None else gt.load(tables)
+        model = gt.Longwave(read, beyond=beyond)
+    if beyond == 'hold' and not (justification and justification.strip()):
+        raise ValueError("a pass that holds a bound's value beyond the tables' range states its justification")
+    count = _columns(states, half, world, settings, layout, sublayers, model=model, tables=model.tables)
+    try:
+        found = gt.merge([r for part in _over(_scan, count, processes, 64) for r in part[1]], count)
+        if found['columns_outside'] and (beyond == 'refuse' or found['lacking']):
+            raise gt.OutsideRange(found, 'the reference pass')
+        parts = _over(_chunk, count, processes, chunk)
+    finally:
+        _PASS.clear()
     wall = time.time() - start
+    product = model.tables.get('product')
     return dict(net=np.concatenate([p[1] for p in parts]), outgoing=np.concatenate([p[2] for p in parts]),
                 ground_down=np.concatenate([p[3] for p in parts]), layout=layout, sublayers=sublayers,
-                identity=lr.identity(), seconds=wall, seconds_a_column_a_process=wall * processes / count,
-                processes=processes)
+                identity=lr.identity(model), seconds=wall, seconds_a_column_a_process=wall * processes / count,
+                processes=processes,
+                range=dict(stated=(product or {}).get('range') or gt.stated_range(), policy=beyond,
+                           justification=justification if beyond == 'hold' else None, **found))
 
 
 def envelope(states: dict, half, settings: pl.Settings, world: lr.World) -> dict:
@@ -329,7 +402,8 @@ def product(states: dict, half, settings: pl.Settings, world: lr.World, passed: 
     on, the lay-out and the reference's identity. `passed` is `reference_pass`'s result on the same states;
     `source` names the run, its files' hashes and how the columns were chosen; `exponent` is the one a run is to
     apply the table with, under which every table here is fitted and every residual formed, and which the
-    calibration states."""
+    calibration states. `reference_range` is the pass's report of the columns against the gas tables' range, with
+    the justification of a pass that held a bound's value."""
     half = np.asarray(half, float)
     exponent = pl.exponent_of(exponent)
     if np.unique(states['step']).size < 2:
@@ -372,7 +446,7 @@ def product(states: dict, half, settings: pl.Settings, world: lr.World, passed: 
         layout=dict(name=passed['layout'], sublayers_a_layer=passed['sublayers'], top_pa=lr.TOP_PA,
                     top_sublayers=lr.TOP_SUBLAYERS, power_bound=lr.POWER_MAX,
                     surface='the emissivity of lwr, 1 on land and 0.98 on sea and sea ice'),
-        reference=passed['identity'],
+        reference=passed['identity'], reference_range=passed.get('range'),
         fitted_on=dict(source or {}, columns=int(land.size), over_land=int(groups['land'].sum()),
                        over_sea=int(groups['sea'].sum()), records=int(np.unique(states['step']).size),
                        rule=states.get('rule'), **envelope(states, half, settings, world)),
@@ -456,6 +530,12 @@ def main(argv=None) -> int:
     parser.add_argument('--every', type=int, default=1)
     parser.add_argument('--within', type=int, default=None, help='steps a humidity may lie from its step')
     parser.add_argument('--processes', type=int, default=1)
+    parser.add_argument('--tables', help="the gas tables' product, its folder in the lab's store (products/gas-tables/"
+                                         "KEY); the reference tool's own cache where omitted")
+    parser.add_argument('--beyond-range', choices=gt.POLICIES, default='refuse',
+                        help="a column with a sublayer beyond the tables' range: refused, or the bound's value held "
+                             'and reported, with --justification')
+    parser.add_argument('--justification', help="why the pass holds a bound's value, kept in the product")
     args = parser.parse_args(argv)
     run = Path(args.run)
     files = [args.snapshot] if args.snapshot else args.records
@@ -473,7 +553,10 @@ def main(argv=None) -> int:
                        for f, s in zip(files, starts)])
     states = subset(states, select(states, args.columns, args.every))
     world = lr.World(gravity=settings.gravity, air=lr.td.earthlike_air(args.dry_pressure, settings.co2_ppmv, args.oxygen))
-    passed = reference_pass(states, half, world, settings, processes=args.processes)
+    passed = reference_pass(states, half, world, settings, processes=args.processes, tables=args.tables,
+                            beyond=args.beyond_range, justification=args.justification)
+    if (passed.get('range') or {}).get('columns_outside'):
+        print('held beyond the range:', gt.describe(passed['range']))
     source = source_record(run, files, args.restart, starts, args.columns, args.every)
     for ground in (GROUND if args.ground == 'both' else (args.ground,)):
         made = product(states, half, settings, world, passed, ground=ground, source=source, exponent=args.exponent)

@@ -1,9 +1,10 @@
 """The reference column for a column of the GCM, and the correlated-k model's clear-sky infrared on it.
 
     from climate.gcm import longwave_reference as lr
-    model = lr.ck.CKLongwave()                                       # the table of atmosphere/radiative_convective
+    model = lr.gt.Longwave.from_product(FOLDER)                      # the gas tables, a product of the lab's store
     world = lr.World(gravity=1.6242, air=lr.td.earthlike_air(121590.0, 400.0))
-    net = lr.reference(model, world, t, ts, q, ps, land, half_levels)['net']     # at the GCM's half levels
+    found = lr.reference(model, world, t, ts, q, ps, land, half_levels)
+    found['net'], found['range']                                     # at the GCM's half levels; the range's report
 
 A GCM column states one temperature and one humidity for each layer, and the correlated-k model
 (atmosphere/radiative_convective/ck.py) takes layers between levels, so the reference's fluxes depend on how each
@@ -37,6 +38,14 @@ value at every height, as in the GCM. `line_by_line` runs the tool's line-by-lin
 check of the correlated-k scheme that a fit's record carries; its whole-spectrum form holds water, CO2 and the
 collision-induced absorption and lacks ozone.
 
+The tables and their range (2026-12-06). The model is `gas_tables.Longwave` on a named product of the lab's store
+(atmosphere/radiative_convective/gas_tables.py; lab/worldlab/gas_tables.py), or on the tool's own cache, the source
+of every reading before that day, whose results at the same tables stay as they were to the bit. The tables span
+0.1 Pa to 3.2e5 Pa, 100 to 375 K and water fractions up to 0.5; the model refuses a column with a sublayer beyond
+them unless it was made with `beyond='hold'`, and `reference` returns each column's report as `range`, None for a
+column within the range. `identity` states the tables a model read: the product's key and the digest of its arrays,
+or the cache.
+
 The lab's own module, written on 2026-12-05 from the wrapper of the readings behind the two records named above.
 """
 from __future__ import annotations
@@ -49,7 +58,7 @@ from pathlib import Path
 
 import numpy as np
 
-from atmosphere.radiative_convective import ck, longwave as lw, thermodynamics as td
+from atmosphere.radiative_convective import ck, gas_tables as gt, longwave as lw, thermodynamics as td
 from climate.gcm import plasim_longwave as pl
 from shared.constants import AVOGADRO
 
@@ -232,24 +241,38 @@ def fluxes(model, col: dict, t_surface: float, emissivity: float, extra=None, n_
     return (up * ck.W).sum(axis=(1, 2)), (down * ck.W).sum(axis=(1, 2))
 
 
-def reference(model, world: World, t, ts: float, q, ps: float, land: float, half_levels, *, layout: str = 'power',
-              sublayers: int = SUBLAYERS, ozone_cm=None) -> dict:
-    """The reference's clear-sky infrared on one GCM column: the net flux, positive downward, at the GCM's half
-    levels, the top of the column first and the ground last, with the outgoing infrared and the downward flux at
-    the ground, W/m2. `layout` is 'power', 'even' or 'terluna'; `land` is the land share, which sets the
-    emissivity as lwr sets it."""
-    emissivity = land + pl.EPS_SEA * (1.0 - land)
+def laid_column(world: World, t, q, ps: float, half_levels, *, layout: str = 'power', sublayers: int = SUBLAYERS,
+                ozone_cm=None) -> tuple:
+    """One GCM column laid out for the model under `layout`, 'power', 'even' or 'terluna': the lay-out, the model's
+    column and its ozone as `extra`."""
     if layout == 'terluna':
         if ozone_cm is not None and np.any(np.asarray(ozone_cm) > 0.0):
             raise ValueError("Terluna's lay-out holds no ozone; it is kept as a comparison on columns without it")
         laid = terluna_layout(t, q, ps, half_levels)
-        col, extra = terluna_column(laid, world), None
-    else:
-        laid = power_layout(t, q, ps, half_levels, sublayers=sublayers, within=layout, ozone_cm=ozone_cm)
-        col, extra = column(laid, world)
+        return laid, terluna_column(laid, world), None
+    laid = power_layout(t, q, ps, half_levels, sublayers=sublayers, within=layout, ozone_cm=ozone_cm)
+    return (laid, *column(laid, world))
+
+
+def column_range(col: dict, tables: dict | None = None) -> dict | None:
+    """The report of a laid column's sublayers against the gas tables' range (gas_tables.departures): None within
+    it; `tables` are the model's, whose product may leave nodes out."""
+    return gt.departures(col['layer_p_pa'], col['layer_t_k'], col['layer_x_h2o'], tables)
+
+
+def reference(model, world: World, t, ts: float, q, ps: float, land: float, half_levels, *, layout: str = 'power',
+              sublayers: int = SUBLAYERS, ozone_cm=None) -> dict:
+    """The reference's clear-sky infrared on one GCM column: the net flux, positive downward, at the GCM's half
+    levels, the top of the column first and the ground last, with the outgoing infrared and the downward flux at
+    the ground, W/m2, and `range`, the report of the column's sublayers against the tables' range, None within it.
+    `layout` is 'power', 'even' or 'terluna'; `land` is the land share, which sets the emissivity as lwr sets it.
+    A `gas_tables.Longwave` refuses a column beyond the range unless it holds the bound's value (the module's
+    text); the kernel's own ck.CKLongwave holds it for every caller, and the report states where."""
+    emissivity = land + pl.EPS_SEA * (1.0 - land)
+    laid, col, extra = laid_column(world, t, q, ps, half_levels, layout=layout, sublayers=sublayers, ozone_cm=ozone_cm)
     up, down = fluxes(model, col, float(ts), float(emissivity), extra)
     return dict(net=(down - up)[laid['marks']], outgoing=float(up[-1]), ground_down=float(down[0]),
-                layers=int(col['layer_p_pa'].size))
+                layers=int(col['layer_p_pa'].size), range=column_range(col, getattr(model, 'tables', None)))
 
 
 def line_by_line(col: dict, t_surface: float, emissivity: float, processes: int = 1) -> tuple[np.ndarray, np.ndarray]:
@@ -270,14 +293,21 @@ def table_present() -> bool:
     return any(ck.CACHE.glob('*/H2O_p*.npy'))
 
 
-def identity() -> dict:
-    """What a fit records of its reference: the table's key, which hashes the line lists and the table's settings,
-    the bands and quadrature, and the hashes of the tool's code and of its record of inputs."""
+def identity(model=None) -> dict:
+    """What a fit records of its reference: the tables the model read, a product of the lab's store by its key
+    with the digest of its arrays and its count of nodes, or the tool's cache; the kernel's key of the table, which
+    hashes the line lists and the table's settings; the bands and quadrature; and the hashes of the tool's code and
+    of its record of inputs. Without a model the tables are the cache's."""
     sha = lambda name: hashlib.sha256((TOOL / name).read_bytes()).hexdigest()       # noqa: E731
     inputs = json.loads((TOOL / 'inputs.json').read_text())
+    tables = getattr(model, 'tables', None)
+    product = None if tables is None else tables.get('product')
+    table_key = ck.table_key() if tables is None else tables['key']
+    read = ({k: v for k, v in product.items() if k != 'range'} if product is not None else
+            dict(source="the reference tool's cache, its nodes computed on first use", table_key=table_key))
     return dict(model='atmosphere/radiative_convective/ck.py, the correlated-k scheme: water lines with the MT_CKD '
                       'continuum, CO2, O3 and the collision-induced absorption of N2 and O2',
-                table_key=ck.table_key(), bands=ck.NB, g_points=ck.NG, table_version=ck.TABLE_VERSION,
+                table_key=table_key, tables=read, bands=ck.NB, g_points=ck.NG, table_version=ck.TABLE_VERSION,
                 code_sha256={name: sha(name) for name in ('ck.py', 'spectroscopy.py', 'longwave.py',
-                                                          'thermodynamics.py', 'optics.py')},
+                                                          'thermodynamics.py', 'optics.py', 'gas_tables.py')},
                 inputs_json_sha256=sha('inputs.json'), inputs_retrieved=inputs.get('retrieved'))
