@@ -1,0 +1,93 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the reference column behind the lunar longwave correction: the table that the lab's lunar GCM runs read (`lwcorr.dat`, patch 09) was fitted against the in-house correlated-k model on a column laid out by Terluna's gcm_column_levels. This reading lays lunar columns out that way and with each layer's mean kept and its humidity as a power of pressure, on a known lunar column and on columns of the lab's own lunar run, and sizes what the lay-out moves in PlaSim's error by layer and at the top; existing output alone, with no GCM run and no refit",
+ "made": "2026-12-05",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [lit] published work, with the state of the reading beside it; [int] interpretation; [prop] proposal",
+ "evidence": "rules alone: the tracing of the table from the sources, the definitions, the sample and the verdict's bounds, fixed before the output was read. The readings follow in a later commit",
+ "rules": {
+  "fixed": "written and committed before any field of the lunar run's output, and before the cached columns of Terluna's fit, were opened for this record. Read beforehand: the sources of `read_beforehand`, the run folders' namelists, tables and logs, and the hashes of the tables",
+  "read_beforehand": {
+   "lab": "AGENTS.md (Commits, File and evidence practice, Writing, Software work); lab/design/gap_series.md, section 20; lab/validation/earth_clear_sky_infrared.json (rules, reference_tool, checks, column_and_layers, noticed, raw_output, machine, costs); notes/defect_log.md, B18 with its Earth evidence and its caution; lab/worldlab/exoplasim.py (Longwave, Calibrations, longwave_table, write_run); models/exoplasim/patches/09-longwave-by-height.patch and the README's passages on `lwcorr.dat` and on calibrations by layer; lab/design/regeneration.md (the longwave correction's rows); the registry's entry exoplasim-longwave-fit; python/climate/gcm/plasim_longwave.py (its imports and its fit); python/atmosphere/radiative_convective/thermodynamics.py (build_column, column_from_levels) and ck.py (fluxes, heating_rate); lab/worlds/moon/world.toml and scenarios/open-moon.toml",
+   "terluna": "at 0800daaf, read-only: climate/gcm/README.md, \"The longwave by height\", \"The longwave correction near 301 K\" and the passages found under \"longwave\", \"lwcorr\", \"refit\" and \"half level\" (the fourteen- and fifteen-level checks of 26 October, the design refit of 31 October, the turned refit of 5 November and its checks); climate/gcm/plasim_longwave.py and climate/crm/gcm_heating.py whole; research/decisions.md, the rows on the longwave of 17, 19 and 29 October and 5 November; the commits B18 cites (6fb0958, 8641746, 5578b55, 6c78965, 805691b, 00da68d, 3fd43d5) by their subjects; climate/crm/README.md searched for \"half level\" and \"lay-out\", where the reference column's lay-out goes unmentioned; the product climate/results/gcm/longwave_A28R_301k_design_l15_snow_s934_turned_refit.json",
+   "compute_machine": "agents/twin_runs/scripts/prepare.py and twin_common.py; the namelists, `lwcorr.dat` and `twilight.dat` of agents/twin_runs/runs/base; agents/terrain_hourly: the rerun's namelists, its logs (run.txt, compare.txt, split.json) and its scripts; the build's source (radmod.f90: radstep, lwr, twilight_lw, lw_correction; plasim.f90: the master loop and gridpointd; outmod.f90: the snapshot routines), whose three files match by hash the copies the Earth reading read; the Earth reading's lwcopy.py, refmodel.py, ref_pass.py, mapping_test.py and reduce_lw.py"
+  },
+  "the_table": {
+   "tag": "[read; code]",
+   "in_the_runs": "each of the 32 lunar run folders under agents/ on the compute machine holds `NLWCORR = 1` and one `lwcorr.dat`, sha256 94148e6be7cf4dd73ff836f81b7c114fcdd808fb99194910f8903fa22eb1808b: the twin runs with `base`, the hourly rerun, and the runs of cloud_threshold, mixing_settled, nonlocal_gcm, open_moon_config, port7 and port8",
+   "written_by": "lab/worldlab/exoplasim.py, longwave_table, called by write_run where NLWCORR is 1, from the calibration that agents/twin_runs/scripts/prepare.py builds (`calibrations`): the `correction` of Terluna's product climate/results/gcm/longwave_A28R_301k_design_l15_snow_s934_turned_refit.json (sha256 a7b9782363c98457ee6b398e8ba5434ae471eda300e8415ef69aca2e49627412), laid on that product's fifteen half levels",
+   "fit": "Terluna's `plasim_longwave refit` (the runner's `l15_turned`; producer hash be5d19558cede1cc) on year 19 of A28R_301k_design_l15_snow_s934_turned, its turned design run at sunlight 0.934 on fifteen levels: 1,447 columns, every sixth of that year's 3-day means free of cloud (no level's cover reaching 0.01), 1,053 over land and 394 over sea",
+   "quantity_differenced": "a copy of lwr on each 3-day mean column (TH2OC 0.004, 400 ppm of CO2, no ozone, without the curved air's escape) less the correlated-k model, formed as heating of each of the fourteen layers below the top one through the layer's mass. The model's own heating diagnostic entered the copy's validation alone. Each row below the top is that error's least-squares mean under the weight (T/tref)^4; the top layer's row brings the outgoing infrared to the reference's; the ground's is zero",
+   "reference_column": "gcm_column_levels (climate/crm/gcm_heating.py): levels at the model's half levels from the ground to sigma 0.0766, then nine levels from the top full level to 1 Pa at that level's temperature and humidity; the temperature and the mixing ratio carried to the half levels along straight lines in ln p between full levels, the temperature continued to the ground and the lowest level's humidity held there; thermodynamics.column_from_levels then gives each layer the mean of its two levels; a black surface at the 3-day mean surface temperature; GM/R² at every height",
+   "earlier_tables": "the fit near 295 K (ten levels, about 2,100 columns of year 0 of A28_corrected_970_heating), its refit at 301.2 K (1,553 columns of year 2 of A28_corrected_970_lw_ice), the provisional fifteen-level refit (one month) and the design refit (1,449 columns of the bridge run's year 5) came from the same routine, the same lay-out and the same kind of record: cloud-free 3-day means, the copy differenced"
+  },
+  "run": {
+   "which": "agents/terrain_hourly/run on the compute machine: year 30 of the twin runs' `base` run again from its year-29 restart with a snapshot every second step, an hour; its mean output matches base's year 30 byte for byte (logs/compare.txt). T21, fifteen levels, the simplified Betts-Miller scheme, MPSTEP 30 minutes, 17,160 steps",
+   "settings_read": "radmod_namelist: CO2 400 ppm, NO3 0, TH2OC 0.004, NPBROADEN 1, NLWCORR 1, NTWILW 1, NGASBANDS 1, NTWLCLEAR 1, NTWLZERO 1, IRTOPDAY and IRTOPNIGHT 0, tpofmt at its default of 1; planet_namelist: GA 1.62421067065339, GASCON 288.37672091990595; PSURF 121,590 Pa",
+   "why_the_rerun": "its snapshots hold the clear-sky codes beside the state of the same step; base's own records hold means over 143 steps beside clear-sky codes of one step"
+  },
+  "what_the_output_holds": {
+   "tag": "[code]",
+   "snapshots": "written where the run's count of steps is even (plasim.f90, the master loop): 8,580 of them, at header steps 1, 3, ..., 17,159",
+   "state": "codes 130 and 152 are the spectral temperature and surface pressure after the adiabatic step, which gridpointd transforms for the physics of the same step; snapshotsp writes them between gridpointd and spectrald",
+   "humidity": "code 133 is `sqout`, which gridpointd recomputes where the model's step count divides by NSTPW, 143 (plasim.f90 line 3268; defect A10), so a snapshot holds the humidity of its own step where its header step is an odd multiple of 143, 60 snapshots of the year, and an older one elsewhere",
+   "clear_sky": "codes 101 to 107 are the clear-sky pass of the snapshot's step (radstep; snapshotdiag): code 104 the net infrared at the top and code 102 at the ground, each with the curved air's escape and the correction added, as lwr adds them before radstep stores the pass; code 107 the ground's upward infrared, the emissivity times sigma T^4 plus the ground's two escape terms",
+   "surface": "code 139 is written after the surface's step, one step later than the radiation's; code 172 is the land mask and code 162 the cloud cover by level"
+  },
+  "state_at_a_snapshot": {
+   "surface_temperature": "from code 107: T^4 = -F107 / (eps sigma + w_g / T_g^4), eps 1 on land and 0.98 on sea, w_g and T_g the ground's terms of `twilight.dat`; the correction's ground row is zero",
+   "humidity": "code 133 through ExoPlaSim's transform, floored at zero",
+   "air_temperature_and_surface_pressure": "codes 130 and 152 of the same snapshot through the same transform",
+   "carbon_dioxide_and_ozone": "400 ppm; none"
+  },
+  "sample": {
+   "snapshots": "the 60 at header steps 143 (2m + 1), m from 0 to 59. The rule on the humidity is tested first on the snapshots at steps 141, 143 and 145: the field changes from 141 to 143 and stays from 143 to 145. Should the test fail, the steps at which the field changes are found from the file and the 60 snapshots taken there",
+   "columns": "every 59th of the 60 snapshots' 122,880 columns, counted by snapshot, then by row from the north, then by longitude: 2,083 columns. 59 shares no factor with the grid's 32 rows and 64 longitudes, so the sample passes through every row and longitude, and each snapshot holds every local hour",
+   "groups": "land and sea by code 172 at 0.5; the columns free of cloud at the step (no level's cover reaching 0.01, the fit's rule) apart, over land and over sea, where a group holds 100 columns or more",
+   "means": "plain means over the sampled columns, as the fit's are; the difference at the top also weighted by the Gaussian rows' areas",
+   "beside_it": "B18's first fit read about 2,100 cloud-free 3-day means, and the table in the runs 1,447"
+  },
+  "layouts": {
+   "old": "the fit's: `the_table.reference_column`, rebuilt from gcm_column_levels line for line. In the comparison with the power lay-out the surface takes the model's emissivity; with a black surface, as the fit took it, it is a variant",
+   "power": "the Earth reading's refmodel.build with `within` power on eight sublayers a layer: the sublayers meet at the full level; the temperature is the model's at full levels and a straight line in ln p between them, continued to the ground; the humidity inside a layer follows a power of pressure taken from the adjoining full levels, between 0 and 8, and keeps the layer's mean; the top layer holds its humidity evenly and its temperature from the top full level up to 1 Pa in six sublayers; the surface takes the model's emissivity",
+   "common": "atmosphere/radiative_convective/ck.py with the table of key 4d7f190b96de7e0a, as the Earth reading placed it on the compute machine; the tool's earthlike_air at the scenario's 121,590 Pa and 400 ppm of CO2, as the fit took it (oxygen at 21,227 Pa, argon to nitrogen 0.0093/0.7808), no ozone, one gravity at every height, four Gauss angles, the step's surface temperature"
+  },
+  "plasim_offline": {
+   "what": "the Earth reading's lwcopy.lwr, unchanged, with TH2OC 0.004, 400 ppm of CO2, no ozone and the run's gravity; the curved air's escape (the last two rows of `twilight.dat`, each layer's term times (T/T_ref)^4, at the clear pass's share of 1) and the correction (`lwcorr.dat`, the land and sea rows by the land share, times (T/tref)^4) summed from the ground upward, as twilight_lw and lw_correction sum them",
+   "test": "on every column of the 60 snapshots the copy with both additions is set against code 104 and code 102: mean and root mean square, over land and over sea. The copy stands where both means lie within 1.0 W/m2. Past that, the cause is searched for; should the search fail, the reading rests on the difference between the two lay-outs, which the reference gives alone",
+   "use": "without either addition the copy is PlaSim's plane-parallel scheme, the quantity the fit differenced"
+  },
+  "quantity": {
+   "by_layer": "for each of the fifteen layers, C the copy's net infrared converging in the layer, the net downward flux at its upper half level less that at its lower, W/m2, negative where the layer cools; R the reference's between the same half levels under a lay-out, the top layer reaching from sigma 0.0766 to the top of each code's column. E = mean(C - R), over land and over sea, under the old lay-out and under the power lay-out; D = E(old) - E(power), which equals the mean of R(power) - R(old) and needs no copy",
+   "ground": "the same for the net infrared at the ground and for the downward infrared there",
+   "top": "the same for the outgoing infrared; and the top row as the fit forms it, minus the outgoing infrared's error minus the sum of the rows below",
+   "table": "the rows of `lwcorr.dat` at their reference temperatures, and times the sample's mean of (T/tref)^4. A row equals the error E that it removes, so E under the power lay-out beside the row gives what the row leaves against the better reference"
+  },
+  "known_column": {
+   "fine": "the reference tool's column (thermodynamics.build_column: a moist adiabat from the surface, Manabe and Wetherald's humidity at 77% at the surface, an isothermal layer above) on 320 layers to 1 Pa, for the Moon of lab/worlds/moon/world.toml with the gravity the lab derives from it, held at every height, and the tool's earthlike_air at the 121,590 Pa and 400 ppm of scenarios/open-moon.toml; the upper layer at 170 K, near the 167.7 K of the table's reference temperature for the top level; a black surface; no ozone",
+   "surface_temperatures": "270, 285, 300 and 308 K, across the 268 to 308 K that Terluna's record gives for the ground of its turned design run",
+   "reduced": "to the run's fifteen levels: the air temperature at each full level, and each layer's mass-weighted mean specific humidity",
+   "through_the_reference": "the fifteen-level state under the old lay-out, under the even lay-out on two sublayers and under the power lay-out on eight, with the copy beside them; each less the fine column: the outgoing infrared, the net flux at each half level, the convergence in each layer, the downward flux at the ground and the vapour column",
+   "reading": "the power lay-out counts as the better one on lunar columns where, at each of the four temperatures, it returns the fine column's outgoing infrared and net flux at every half level within 1.0 W/m2 and its largest error lies below the old lay-out's"
+  },
+  "verdict": {
+   "scale": "B18's entry gives the residuals the fits hold: 0.3 W/m2 by layer on the columns they were fitted on, and 1.9 to 2.65 W/m2 on Terluna's settled design years. Terluna judged those years against a bound of 2.5 W/m2 on a layer's mean over land or over sea (HOLDS_W_M2 in plasim_longwave.py: a table whose layers stray further is refitted); the 2.65 passed that bound by 0.15 and was read as the table's edge",
+   "figure_taken": "2.5 W/m2. The lay-out moves the reference that a row was fitted to, so D is a mean error that the present row holds against the better lay-out, of the same kind as the error a drifting state leaves; Terluna refits a table at that bound for the one, and this reading applies it to the other. 0.3 W/m2, the fits' residual on their own columns, is the size below which the two lay-outs count as alike",
+   "by_layer": "a refit is called for where |D| exceeds 2.5 W/m2 in any layer over land or over sea; the table stands where every |D| lies within 2.5 W/m2, each D beyond 0.3 W/m2 then stated as a bias of its row",
+   "at_the_top": "a refit is called for where the outgoing infrared under the two lay-outs differs by more than 2.5 W/m2 in the mean over land or over sea, since the fit sets the top row so that the outgoing infrared equals the reference's, and the difference then enters the run's balance at the top; 2.5 W/m2 is also the outgoing infrared's band in lab/validation/earth_fixed_sea_rules.json",
+   "provisional": "the verdict is provisional where the copy's test fails, or where the known column leaves the power lay-out outside `known_column.reading`"
+  },
+  "checks": {
+   "the_fits_own_columns": "Terluna's cache of the 1,447 columns the table was fitted on (on Terluna's research drive, gcm-runs/longwave_check/A28R_301k_design_l15_snow_s934_turned_00019_cloud_free_6_bfc5b6ccb3eab1e7.npz, sha256 10e2c6a2e199f14172041ea9fa64cb46c5d5dbf07b70419b617d2c88a49cdc59), read-only. First the old lay-out with a black surface is set against the cache's own reference values, and the copy's errors in the fit's form against the product's residuals, which tests this reading's rebuilding of the fit. Then `quantity` is formed on these columns under both lay-outs, beside the table's rows. The main sample's verdict counts as confirmed where this check falls on the same side of each bound",
+   "surface": "the old lay-out with a black surface less the same with the model's emissivity, by layer",
+   "form_of_the_error": "the fit formed its error as heating through the layer's mass, the copy's convergence over 1 + 0.84 q and the reference's times 1008.3/1004.64; its size against the plain convergence is given by layer"
+  },
+  "limits_known_beforehand": [
+   "one year of one run at T21 on fifteen levels, read at single steps; the fit took 3-day means of another run, which the check on its own columns covers",
+   "the humidity passes a spectral truncation between the physics and the snapshot; the copy's test measures what that leaves",
+   "the reference stands on HITRAN lines and MT_CKD 4.3 and is a calculation; the Earth reading's record gives its tested range and its distance from the tool's line-by-line model",
+   "both lay-outs hold one temperature from the top full level up to 1 Pa",
+   "the reading sizes the reference the fit aimed at; what a table fitted under the power lay-out does to the climate takes a GCM run"
+  ],
+  "budget": "about 30 minutes of machine time on the compute machine, on 8 processes at most at nice 10; sized beforehand from the Earth reading's 0.014 to 0.054 s a column: under 10 minutes on one process for 3,530 columns under three lay-outs"
+ }
+}
