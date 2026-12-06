@@ -117,6 +117,18 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   0.3 W/m² at the top of that state and across 15.7 K in the reading of three states. The Earth control keeps its
   table scaled with T⁴, since fixed rows leave 7.5 W/m² in its lowest layer near the south pole where the scaled
   rows leave 4.3.
+- The Open Moon's land takes a map of its albedo in the model's two solar bands, in place of the uniform
+  placeholder of 0.2 that every climate run of the lab and of Terluna carries (the author's decisions of 6
+  December 2026, on the scoping study `lab/design/land_albedo.md`). A bracket of three runs at the shield's full
+  light comes first, in the design configuration, once that configuration's run is read (about 35 minutes of
+  machine time, 8 GB); the smallest map follows, one pair of band albedos for each moisture class. The map holds
+  Terluna's cover rule as a stated input, with the dry soils' brightness given as a dark map and a bright map. The
+  loop between the climate and a cover that follows it is closed by passes to a fixed point, as the lakes' and the
+  calibrations' loops are, with one start from a dark map and one from a bright map to show whether it has more
+  than one settled state. Each run starts at the author's word.
+- The registry's rule on the class of air also bounds the minor gases (the author's decision of 6 December 2026):
+  beside the largest gas being nitrogen or oxygen, the two together hold a stated least share of the dry air, a
+  proposed value kept as data.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -963,6 +975,22 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     the rule on the air's majority gas also bounds a minor gas's share, since an air of 40% nitrogen and 39% CO₂
     passes today; and, noted for later, that a surface pressure of several bar has no entry and that a dry run of
     a methane world, Titan's check, would take an override.
+- The land's albedo was scoped on 6 December 2026 (`lab/design/land_albedo.md`, on the lab's branch
+  `lab-land-albedo` until its merge), by reading and arithmetic, with no run.
+  - **What exists.** Terluna's true-colour ground is a rule set and a display texture in three visible channels,
+    called a guess by its own source, on Terluna's design surface; it holds nothing beyond 700 nm, where plants
+    reflect three to five times as much. The model reads two band albedos over land, below and above 0.75 µm,
+    which a run the lab writes fills with one value.
+  - **The size.** By arithmetic on the held run, each 0.01 of land albedo is worth 0.16 to 0.24 K, and published
+    class values put the land's mean between 0.13 and 0.24: between 1.6 K warmer and 0.9 K cooler than under 0.2,
+    where the shortfall at full light is 1.6 to 2.1 K. The sign rests on the brightness of the dry soils, about
+    half the land, whose cover waits on Terluna's biome design.
+  - **A defect found on the way (B51).** The Earth control's land is uniform as well: the model reads Earth's
+    albedo map and the shortwave leaves it unused under a star file, taking 0.203 over all snow-free land. Its
+    effect on the control is uncomputed.
+  - **Open with the author:** a first probe of the Earth control's land, the model's own albedo map in both band
+    fields on the fixed-sea control beside the uniform run (fifteen model years, 26 minutes of machine time, no
+    dataset to fetch), the map being dropped where little moves.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
