@@ -33,13 +33,24 @@ runs' keys, queueing and checks before each start.
 
 ## 1. The readings behind the design
 
-The design's basis is the lab's lunar run of 6 December 2026: thirty model years at a sunlight scale of 0.938
-under a refitted longwave table, drifting for 25 years from 300.3 K to 289.5 K [run:
-`lab/validation/lunar_refit_run.json`; [gap_series.md](gap_series.md), section 23]. Its first year lost 9.9 W/m²
-while absorbing 202.2, which places the lock for 300.3 K at 0.938 × (1 + 9.9/202.2) = 0.984 [calc]. A prediction of
-its end from one feedback gave half of the cooling found, the response reading 1.14, 0.18 and 1.48 W/m² per kelvin
-over three stretches. The table, fitted at 305 K, left four times its bound at 289.5 K, and a search proposed for
-the design temperature held a run at a scale of 1.03, above the 1.00 of the Sun's light through the shield.
+The design's basis is the lab's lunar run of 6 December 2026: thirty model years at a sunlight scale of 0.938 under a
+refitted longwave table, drifting for 25 years from 300.3 K to 289.5 K [run: `lab/validation/lunar_refit_run.json`;
+[gap_series.md](gap_series.md), section 23]. Its first year lost 9.9 W/m² while absorbing 202.2, which places the lock
+for 300.3 K at 0.938 × (1 + 9.9/202.2) = 0.984 [calc]. A prediction of its end from one feedback gave half of the
+cooling found, the response reading 1.14, 0.18 and 1.48 W/m² per kelvin over three stretches. The table, fitted at 305
+K, left four times its bound at 289.5 K, and a search proposed for the design temperature included a run at a scale of
+1.03, above the 1.00 of the Sun's light through the shield.
+
+The same day the lab steered one run by hand, with a rule fixed beforehand and applied at each year's end [run:
+gap_series.md, section 24; `lab/validation/lunar_sunlight_sweep.json`]. Two model years at three scales from a start
+near the target placed the lock at 0.9910, and a run corrected year by year held 300.3 K after six years at 0.9925, in
+17 minutes of machine time. Three of its readings enter this design. The net flux rose by 181 W/m² per unit of scale
+where absorbed sunlight proportional to the scale gives 215, so the stage takes the gain from the store's rows
+wherever two knob values stand there (section 4). The term in the temperature did the cooling that a rule on the net
+flux alone leaves to the world's own relaxation. And the scale that each year implies rose by 0.005 across the six
+years, five times the yearly noise, so two held years bound the lock to 0.9925 to 0.995 and the record at a constant
+knob is where a lock is stated (section 3). On the held state the table in force stood 6 W/m² from the reference, and
+a table fitted there moves the lock by about 0.03 (section 6).
 
 | Quantity | The Open Moon, fifteen levels | The Earth control, ten levels |
 |---|---|---|
@@ -62,10 +73,11 @@ absorbed sunlight A, the stage sets the knob s for the next period toward the ta
 s(k+1) = s(k) + γ · [ (λ̂ + Ĉ/3P) · (T* − T(k)) − (N(k) − N₀) ] / g(k),        g(k) = A(k) / s(k)
 ```
 
-The gain g is the balance gained per unit of knob, for the sunlight scale the period's own A/s. The heat capacity
-Ĉ and the feedback near the target λ̂ come from the store's series (section 4), or else from the specification's
-slab, air and soil and from 0. N₀ is the net flux at which the configuration's settled runs stand (section 3),
-and γ is 1, halved where successive corrections alternate in sign without shrinking.
+The gain g is the balance gained per unit of knob: the store's fitted value where its rows hold two knob values
+(section 4), and otherwise, for the sunlight scale, the period's own A/s, which overstated the Open Moon's measured
+gain by 19% [run]. The heat capacity Ĉ and the feedback near the target λ̂ come from the store's series (section 4),
+or else from the specification's slab, air and soil and from 0. N₀ is the net flux at which the configuration's
+settled runs stand (section 3), and γ is 1, halved where successive corrections alternate in sign without shrinking.
 
 The bracket is the imbalance wanted less the imbalance measured, the wanted one closing a third of the temperature
 error within a period beside the flux by which the world's own response opposes it. At the rule's fixed point the
@@ -113,15 +125,15 @@ run the store keeps a series of one row a period (the configuration's key, the k
 means of surface temperature, net flux at the top, absorbed sunlight, vapour, ice and snow), under 1 kB a row, and
 the restart at each run's and each phase's end, 8.4 MB on fifteen levels [read: a restart on the research drive].
 
-Runs belong to one configuration where their resolved inputs (the input files by hash, the build, the level set,
-the calibrations) agree apart from the knob's own entry, `GSOL0` in `planet_namelist` for the sunlight scale:
-`base` and `refit`, whose longwave tables differ, are two [run]. The first guess is a least-squares fit of
-N − N₀ = g (s − s*) − λ (T − T*) to the configuration's rows within 3 K of the target, which returns the lock s*
-and λ̂; settled runs at two scales reduce it to the accepted design's secant step, and one drifting year to the
-0.984 of section 1. The start is the restart nearest the target in temperature among runs on the same grid, level
-set and surface, on the side from which the wanted imbalance lies within the knob's bounds. By the estimate of
-0.984 the Open Moon's lock stands within 0.02 of its upper bound, where the remaining scale adds 3.4 W/m² at most
-and warms the world by 0.45 K a year, so the stage starts warm [calc].
+Runs belong to one configuration where their resolved inputs (the input files by hash, the build, the level set, the
+calibrations) agree apart from the knob's own entry, `GSOL0` in `planet_namelist` for the sunlight scale: `base` and
+`refit`, whose longwave tables differ, are two [run]. The first guess is a least-squares fit of N − N₀ = g (s − s*) −
+λ (T − T*) to the configuration's rows within 3 K of the target, which returns the lock s*, λ̂ and, from rows at two
+knob values, g; settled runs at two scales reduce it to the accepted design's secant step, and one drifting year to
+the 0.984 of section 1. The start is the restart nearest the target in temperature among runs on the same grid, level
+set and surface, on the side from which the wanted imbalance lies within the knob's bounds. By section 24's 0.9925 the
+Open Moon's lock stands within 0.008 of its upper bound, where the remaining scale adds 1.4 W/m² at most and warms the
+world by 0.2 K a year, so the stage starts warm [calc].
 
 With an empty store the stage takes the scenario's stated first guess, or else the unscaled value, and the first
 period then measures g and the balance. The start is a cold start at the target: PlaSim starts its air on a
@@ -237,7 +249,7 @@ The validation runs, on the compute machine:
 |---|---|---|
 | 1. A known answer on the Open Moon: under `refit`'s table and from its start, the stage is asked for 289.5 K, where thirty years at a constant 0.938 settled | Whether steering returns the scale that a long constant run holds, within 0.001 of 0.938 [prop] | About 25 model years: 72 minutes on 4 processes or 31 on 16; 2.8 GB |
 | 2. The Earth control from a cold start, asked for 291.9 K, where the corrected control settled at a scale of 1.00 | The rule under seasons and sea ice with N₀ at −0.32 W/m², within 0.001 of 1.00 [prop] | 18 to 25 model years: 31 to 43 minutes on 4 processes; 4.9 GB |
-| 3. The Open Moon from a cold start at 300.3 K under the table in force, beside the lock that the runs at 0.97 and 1.00 of gap_series.md, section 23, bracket | Agreement of the two locks within their uncertainties, or one verdict of out of reach at 1.00; the settling from a cold start | 18 to 25 model years: 52 to 72 minutes on 4 processes; 2.8 GB |
+| 3. The Open Moon from a cold start at 300.3 K under the table in force, beside the lock of gap_series.md, section 24, 0.9925 to 0.995 under that table | Agreement of the two locks within their uncertainties, or one verdict of out of reach at 1.00; the settling from a cold start | 18 to 25 model years: 52 to 72 minutes on 4 processes; 2.8 GB |
 | 4. Thin-sea pairs: `refit`'s and the Earth control's settled states continued for ten years at 50 m and at 5 m | The shift of the settled mean, the balance and the ice under a thin slab's swing; the continuation at another depth | About an hour, side by side; 15 GB |
 | 5. One round of hold, fit and lock on the Open Moon at 300.3 K | Whether the loop closes within 2.5 W/m² in two passes, with the target inside the bound of 1.00 | 1.2 to 1.4 hours; 16 GB while a pass is open |
 
@@ -264,6 +276,6 @@ architecture.md keeps its thresholds. Five decisions are the author's:
 4. **The order for calibrations.** The fixpoint can hold, fit and lock, or keep the lock first in each pass. Hold,
    fit, lock is recommended, at 22 to 28 minutes a pass on the Open Moon against a whole search a pass; run 5
    tests it in 1.2 to 1.4 hours.
-5. **The validation runs' order.** Run 1 first is recommended (31 to 72 minutes), its answer being known; then
-   run 2 (31 to 43 minutes), which adds seasons and ice; then run 3 (52 to 72 minutes), once the runs at 0.97
-   and 1.00 supply the lock to compare.
+5. **The validation runs' order.** Run 1 first is recommended (31 to 72 minutes), its answer being known; then run 2
+   (31 to 43 minutes), which adds seasons and ice; then run 3 (52 to 72 minutes), beside the lock that gap_series.md,
+   section 24, found.
