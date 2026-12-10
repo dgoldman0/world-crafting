@@ -1092,13 +1092,13 @@ in each of the initial short steps from that step's own `deltsec`, so that `delt
 part of the model advances the same seconds a step. `makebm` builds the semi-implicit matrices from `delt` after each
 setting, as before. `readnl` prints both steps in seconds to `plasim_diag` and stops the run on any value other than
 0 and 1. At the default, 0, the model computes as released, the patch adding the two lines of `plasim_diag` and
-the check of the entry. The lab's writer sets the entry
-through `switches.dynamics_step` (`lab/configs/exoplasim/defaults.toml`): `plasim`, the default under the opt-in rule
-for each fix (`PLAN.md`), and `physics`, which the Open Moon's own configuration states since 10 December 2026
-(`lab/studies/open-moon.toml`, `design_corrected`). It writes `NDYNSTEP` where the run's series holds the patch and refuses
-`physics` on a series without it. Registry entry A14 warns where a run keeps PlaSim's step and that step departs more
-than 1% from the physics' step, a proposed threshold about four times the Earth control's 0.27%; ExoPlaSim's runs
-take the registry's checks when plan stage 8 builds them.
+the check of the entry. The lab's writer sets the entry through `switches.dynamics_step`
+(`lab/configs/exoplasim/defaults.toml`): `plasim`, the default under the opt-in rule for each fix (`PLAN.md`), and
+`physics`, which the Open Moon's own configuration states since 10 December 2026 (`lab/studies/open-moon.toml`,
+`design_corrected`). It writes `NDYNSTEP` where the run's series holds the patch and refuses `physics` on a series
+without it. Registry entry A14 warns where a run keeps PlaSim's step and that step departs more than 1% from the
+physics' step, a proposed threshold about four times the Earth control's 0.27%; ExoPlaSim's runs take the registry's
+checks when plan stage 8 builds them.
 
 **What depends on the step.** The review of 29 November 2026 read every use of `delt`, `delt2`, `ww`, `deltsec`,
 `ntspd`, `mtspd`, `mpstep`, `sidereal_day` and `solar_day` in PlaSim, ExoPlaSim's additions and the lab's series:
