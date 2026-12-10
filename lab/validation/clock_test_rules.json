@@ -1,0 +1,339 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules for the clock test: the run without the cold cloud's factors, `nofactors` (lab/validation/design_without_factors.json), repeated with the dynamics on the physics' step, NDYNSTEP = 1 (patch 22, the fix of defect A14), and nothing else changed: the same start, the build of 27 patches, the three settings of design_corrected, the table of rows held fixed with NLWCEXP = 0, a sunlight scale of 1.00 under the year-end rule within 0.80 to 1.00, ten model years. The oscillation study (lab/design/oscillation.md, lab/validation/oscillation_hunt.json) reads the event of year 7 in `nofactors` as the first swing of a beat whose clock is PlaSim's dynamics step beside the Sun's clock; this run removes that clock and keeps the three settings. The rules are fixed here before any output of the run is opened for a physical quantity",
+ "made": "2026-12-10",
+ "evidence": "rules, with no reading of the new run. The comparison of the run folder's inputs with those of `nofactors` was made before the run started and is stated here with its result. Whatever the run gives is a sensitivity of one model at T21 on fifteen levels to one setting, read beside two earlier runs, and states nothing measured about the Moon",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "state_of_knowledge": "as these rules are written the run is prepared and unstarted. Read beforehand for a physical quantity: the committed records named below; the stored reductions of `fixed` and `nofactors` through this work's two reading scripts, as their trial; and the oscillation study's stored indices of `fixed`, `nofactors`, `design` and the baseline's run under the physics' step, for the thresholds",
+ "read_beforehand": [
+  "AGENTS.md of the lab's checkout: Commits, File and evidence practice, Writing, Software work",
+  "lab/design/oscillation.md; lab/validation/oscillation_hunt.json (the clocks, the polar wave, the ranges over years 1 to 10, the run under the physics' step, the scripts' hashes); lab/design/gap_series.md, section 31, and the titles of sections 32 and 33",
+  "lab/validation/design_without_factors.json and its rules, dynamics_step.json, twin_runs_a14_a15.json, open_moon_corrected.json; notes/defect_log.md, A14 and B18; models/exoplasim/README.md, patch 22",
+  "on the compute machine: agents/design_without_factors (scripts, out/prepare.json, the folder of `nofactors` and the steps its diagnostic output prints), the diagnostic output of the baseline's run under the physics' step (agents/twin_runs/runs/dyn)"
+ ],
+ "configuration": {
+  "tag": "[read] the records and the namelists named; [code] the comparison of the folders",
+  "what": "the inputs of `nofactors` with one line changed in plasim_namelist: NDYNSTEP = 0 becomes NDYNSTEP = 1 (the study's `switches.dynamics_step = \"physics\"`)",
+  "what_the_line_does": "patch 22: the dynamics step by the physics' step, delt = ww x deltsec, 1,800 s, where PlaSim's own delt = 2 pi / ntspd gives the Moon's air 1650.763 s a step against the 1,800 s of the physics, the surface and the Sun (A14). By the oscillation study's reading of the code the dynamics then turn the planet once in 1311.44 steps in place of 1430, and the Sun, which circles the ground in 1417.468 steps, passes through the dynamics' frame once in 1.022 model years, the orbit's year, in place of once in 9.426",
+  "beside_nofactors": "the step is the one difference",
+  "beside_fixed": "the three settings of design_corrected (NDAMPTIME = 1, the top friction's 546.4 and 2,732 days, NPBL = 1) and the step are the differences; `fixed` and `nofactors` both ran under PlaSim's step",
+  "everything_else": "as `nofactors`: the start, the refit run's MOST_REST.00000; no factor of the cold cloud; lwcorr.dat, the table of rows held fixed fitted on the held state (sha256 2552a2e0e8c177b328cbfca0b4c58c4df89b427dfc1d0a573fcda517eb7d95e5); NLWCORR = 1 and NLWCEXP = 0; GSOL0 = 1236.1201775833852 W/m2, a sunlight scale of 1.00; yearly segments of 17,160 steps of 30 minutes on 4 processes; the executable, the build of 27 patches on fifteen levels, which holds patch 22 and needs no rebuild"
+ },
+ "run": {
+  "tag": "[code]",
+  "name": "nofactors_dyn",
+  "folder": "agents/clock_test/runs/nofactors_dyn",
+  "executable": "store/builds/exoplasim-95cf55a571f4e73a, sha256 a2d22233ee55c5d22e73d5c4e889d83bab39536c72cf32c5ed9c09153d787c9c",
+  "course": "the driver of `nofactors` with this work's folder (run_year_end.sh): each year a segment under `timeout -s TERM 1200 nice -n 10 mpirun --bind-to none -np 4`, the year's reduction, then the year-end rule. No year writes hourly snapshots, and the driver deletes no file",
+  "a_failed_run": "a run that fails to start, aborts, or writes a field that is no number is a result: the year, the message and the log's last lines are recorded, its reading stops and the folder stays as it is. No setting is changed and no further run is started. Under a step of 1,800 s the air's advective limit at T21 on the Moon is 45.96 m/s (lab/validation/dynamics_step.json), where PlaSim's step allowed 9% more; an abort from the winds is recorded as such"
+ },
+ "integrity": {
+  "tag": "[code; calc]",
+  "inputs": {
+   "rule": "before the run starts, each of the 24 input files is copied from the folder of `nofactors` and held to the sha256 that run's preparation recorded; the line of NDYNSTEP is changed; the folder then differs from that of `nofactors` in plasim_namelist alone, by that one line; the executable has the hash that run's record names. A failure stops the work before the run",
+   "result": "made at 2026-12-10T15:17Z, before the run started (prepare.py; out/prepare.json): the comparison passed; the lines changed are `- NDYNSTEP = 0` and `+ NDYNSTEP = 1`",
+   "passed": true,
+   "lines_changed_in_plasim_namelist": [
+    "- NDYNSTEP = 0",
+    "+ NDYNSTEP = 1"
+   ],
+   "input_hashes": {
+    "N032_surf_0129.sra": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626",
+    "N032_surf_0172.sra": "bd6cfcbcad70b4d42be9de599e6b7663a9cf75dcc762cb961dde65d0e8ee7e36",
+    "aero_namelist": "c9ff6f472cd2e70ba097f3f02f1ea93f8ed39d8bd3cd9a7813b5cc2e38743bb7",
+    "carbonmod_namelist": "4323fc5cc35f318ba2d1a39433433257e37553a18aafe9ec352f2770c3a03554",
+    "fluxmod_namelist": "0f4e5760c371b0bde4c7cce3895e897e50cca4298986e231938729af8ce0795f",
+    "glacier_namelist": "1616a8e27680fd7a30f1a411fb3befd71d58e0a2eb1d67a5677422a7e5abae6d",
+    "hurricane_namelist": "c8dec326b0906c7fc0f53049cab2625387f0e48dc4547ae502ec7376c4e5b839",
+    "icemod_namelist": "994727e267824b161cae161dd858db43ce6bfa26bc849fb1ce074a45d6f69f7b",
+    "lab_rain_law.txt": "37a5556a2abf611563352d3abd2fb34f9e55bbc62c15a53129164c7b6c28240e",
+    "landmod_namelist": "35307cb4e7653394ca47e2ad512006dfd55e174d198216b5b2e425136de56711",
+    "lwcorr.dat": "2552a2e0e8c177b328cbfca0b4c58c4df89b427dfc1d0a573fcda517eb7d95e5",
+    "miscmod_namelist": "0799eff28b38789263426dddf0eebbc71909ea3932f878dffd4a2b4271c26ecf",
+    "oceanmod_namelist": "1ec5afdeb201b549f3e30b4643d74e65b6b3dd580c28d58bc4849402455d6f30",
+    "planet_namelist": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289",
+    "plasim_namelist": "cd7646b96ff47cf51b352c329cf992bffab33856c23ec9824d5ef1e1c1ad413b",
+    "radmod_namelist": "33f6ece31aebac03c43d2d6f4253f0fa9482764b0b1808f878450b32b2a39239",
+    "rainmod_namelist": "d04ff8af4cf3ec2532fd7528804ef235d50a191a5e900b099118717b7e511265",
+    "seamod_namelist": "28d0de42dfc453d1275ddf96b70ac892e708d9d789ab3534e3f19da740cf8f3a",
+    "sun.dat": "c84d2d6dc65ab2aca4f08a7422778e141aff81d6c30f6551550b134025947208",
+    "sun_hr.dat": "445acfc022def40547f1ab2b77ed181c1cff9ef8708e4a055e2ae109153cca52",
+    "surfmod_namelist": "798910a1d8016651331d452cb2a02027320e2bcba3d1f2bd4292a1df487e2b4f",
+    "twilight.dat": "a74f3d641620aa522e1c0e56d01c708dacd6ccabd63f9ce669db3df1964d6646",
+    "vegmod_namelist": "728b5e3075a76d0c160146eda29dc9d06ea37868a9b6ddd877d65bced6f41da5",
+    "MOST_REST.00000": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88",
+    "plasim_restart": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88"
+   },
+   "prepare_json_sha256": "6ed50db446cb4283aba4cddd3615168badd1a275f7cbbe923062b93d3b79b3e2"
+  },
+  "what_the_model_read": "each segment's diagnostic output echoes its namelists and prints its steps. In every year the echo is read for NDYNSTEP = 1; NDAMPTIME = 1; TFRC = 47208960 and 236044800 on the two top levels and 0 below; NPBL = 1, NPBLCG = 1 and NPBLENT = 1; ZICEWF = 1 and ZICERF = 1 on each of the fifteen levels; NLWCORR = 1 and NLWCEXP = 0; and GSOL0 equal to the value written for that year's scale. In every year the printed `Dynamics step` reads 1800.000 s and the printed `Timestep` 30.000 minutes (integrity.py). On the folder of `nofactors` the script reports NDYNSTEP and the printed dynamics step, 1650.763 s, as other than stated and every other entry as stated",
+  "the_airs_step_by_the_dump_of_patch_21": "the step that the air takes was read from the model's own tendencies on the build of 22 patches, through the dump of patch 21 over three steps, at 1,800.000 s under this setting on the Moon (lab/validation/dynamics_step.json). That check takes a run of three steps with NCOLDUMP and is left out here; this run's check is the echo and the printed step of each year",
+  "completion": "each segment ends with exit status 0 and without an Abort_Message, and every field read is finite; the record states whether any yearly mean holds snow or sea ice and the coldest surface of any output"
+ },
+ "year_end_rule": {
+  "tag": "[read] lab/validation/design_without_factors_rules.json, `year_end_rule`, unchanged",
+  "rule": "the rule of the form runs' pair, unchanged in its band, its gain and its step: a year lies inside the band where |T - 300.31 K| <= 0.15 K and |N| <= 0.5 W/m2, T and N the year's global mean surface temperature and net flux at the top; two successive years inside the band at one scale hold the design temperature and end the run; after a year inside the band the scale is kept, and after a year outside it the scale changes by -(N + 5.19 (T - 300.31 K)) / G, within 0.01 a step and rounded to four decimals",
+  "start": "a scale of 1.00, the Sun's light through the shield",
+  "bounds_on_the_scale": "at or below 1.00 and at or above 0.80, the Open Moon's bounds",
+  "g_w_m2_per_unit_of_scale": 180.63487964236626,
+  "g_source": "the sunlight search's first years (agents/lunar_sweep/out/first_years.json, sha256 c851c8595dbc860622aae739d1401e46a495e3709c8b6c9093441f70df0c9617), measured without the factors under the table in force between 0.97 and 1.00",
+  "cap": "ten model years",
+  "script": "steer.py, called by the driver at each year's end; each year's planet_namelist is kept as planet_namelist.year_NN, and a correction changes the line of GSOL0 alone"
+ },
+ "readings": {
+  "tag": "[prop] the list is fixed here; it is section 31's",
+  "by_year": "for this run, for `fixed` and for `nofactors`, each year: the scale; the global mean surface temperature, with land and sea; the net flux at the top; the absorbed sunlight and the outgoing infrared, each over the globe, over land and over sea, with the clear sky's; the cloud's longwave and shortwave effects over the globe, over land and over sea; cloud cover, total over the globe, over land and over sea, above sigma 0.4, and on each of the fifteen levels; the vapour column; rain and evaporation, each over the globe, over land and over sea; the temperature, the specific humidity and the relative humidity (over liquid, B20) on each of the fifteen levels; the coldest surface of an output; the largest yearly snow depth and sea-ice cover of a cell",
+  "window": "the last two model years that the three runs ran, as means over the globe, over land and over sea, by level and by band of 30 degrees, beside the confirming run's years 5 and 6, the held state under the table in force",
+  "the_list": [
+   "surface temperature, K: code 139",
+   "net flux at the top, W/m2: codes 178 + 179",
+   "absorbed sunlight, W/m2: code 178",
+   "outgoing infrared, W/m2: code 179 with the sign reversed",
+   "the clear sky's outgoing infrared, W/m2: code 104 with the sign reversed, each record's last step alone (C29)",
+   "the cloud's longwave effect, W/m2: code 179 less code 104 (C29)",
+   "the cloud's shortwave effect, W/m2: code 178 less code 103 (C29)",
+   "cloud cover: code 164",
+   "cloud cover above sigma 0.4: the random overlap of code 162 on the four levels above it, formed record by record",
+   "vapour column, kg/m2: code 230",
+   "rain, mm/day: codes 142 + 143",
+   "evaporation, mm/day: code 182 with the sign reversed",
+   "the ground's net infrared, W/m2, positive downward: code 177",
+   "the surface's net heat, W/m2, positive downward: codes 176 + 177 + 146 + 147; over sea it is the sea's net heat",
+   "temperature on each level, K: code 130, the global mean",
+   "specific humidity on each level, g/kg: code 133 by the rule of defect A10 (the mean of each record and the next, records 1 to n - 2 of a year), the global mean",
+   "cloud cover on each level: code 162, the global mean",
+   "relative humidity on each level, as mkclouds reckons it over liquid at every temperature (B20), from each record's temperature and surface pressure and the humidity by A10's rule, the global mean; the raw output holds no relative humidity of its own (code 157 belongs to the postprocessor)",
+   "the top three levels, sigma 0.038, 0.119 and 0.211, are named in the record's table with their temperature and specific humidity",
+   "surface temperature by band of 30 degrees of latitude, by the Gaussian rows' centres",
+   "relative humidity aloft is read on the four levels above sigma 0.4; the same quantity at the own-step snapshots of the last year, where temperature and humidity belong to one step, stands beside it in the table's test",
+   "rain and evaporation over land and over sea: the same codes, averaged with the area weights over the cells of the land mask and over the others",
+   "cloud cover on each of the fifteen levels (code 162), each year and over the window, with the total cover (code 164) over land and over sea",
+   "the cloud's longwave and shortwave effects over land and over sea and by band of 30 degrees, each beside the all-sky and the clear-sky flux it is formed from"
+  ],
+  "the_three_differences": "each reading is stated as differences of runs: the step, this run less `nofactors`; the three settings with the step, this run less `fixed`; and the three settings under PlaSim's step, `nofactors` less `fixed`, by year and over the window. The surface temperature, the rain over the globe, over land and over sea, the cloud's two effects, the cover and the vapour are stated in the section; every reading of the list stands in the record",
+  "a_difference": "s is the standard deviation (n - 1) of `base`'s five yearly values of years 26 to 30, the yardstick of the refit run's, the search's, the form runs' and the design run's records. A difference counts where the two runs' window means differ by more than 2 s; each year's difference is listed beside the window's, so that a share that grows or changes sign across the years shows. The three runs share a start and, while each stays at 1.00, a sunlight, so a year's difference is a difference of runs of one age",
+  "the_state_by_year": "by year, for the three runs (state_readings.py): the net flux at the top and its four terms with each year's change from the year before, over the globe, over land, over sea and by band of 30 degrees; the temperature, relative humidity and cover of each level over the globe and by band; the share of each level's area and cover in cells whose yearly mean is colder than TICEOPT; sea ice, snow and the coldest surface; and the global surface temperature and net flux by sixth of a year. The routine read the break of `nofactors` after its output was opened (section 31); here it is fixed beforehand",
+  "the_level_the_run_heads_for": "where the run ends its tenth year outside the band, it is unsettled, and the level it heads for at its last scale is formed in the two ways of the form runs and of the design run. (1) Its own line: the least-squares line of its yearly net flux on its yearly surface temperature over the years from the third on that ran at the last year's scale, read at zero net flux; it counts as formed where at least five such years enter, its slope lies between 0.1 and 3 W/m2 per kelvin and its correlation at or below -0.8. (2) Beside it, the last year's temperature plus its net flux over each of 0.80, 1.14 and 1.7 W/m2 per kelvin, the search's set, and 1.88, the own line of `fixed`. Where the line is unformed, (2) stands alone as a range and the record says so. By the same reading `fixed` heads for 298.249 K by its own line, and the line of `nofactors` is unformed",
+  "scripts": "three_readings.py and state_readings.py, on the reductions of reduce_year.py; on stored runs in this run's place they return the yearly series of sections 27 and 31"
+ },
+ "the_wind_readings": {
+  "tag": "[prop] owed after this record's first commit",
+  "what": "predictions 1, 2 and 6 need the winds, which the yearly reductions leave out. They are read from this run's raw output by the oscillation study's scripts at the hashes its record names (lab/validation/oscillation_hunt.json, `scripts`: reduce_records.py, reduce_waves.py, build_indices.py, wave_indices.py, cross_checks.py and the synthesis they reuse) and by that record's method, by the agent that wrote them. This work makes the run, the integrity checks and every reading of the yearly reductions; its record marks the three wind predictions as owed until those readings are added",
+  "sha256_of_the_studys_scripts": {
+   "budgets.py": "909fedc96c684cf510cae89ff865d3a794b80db5d7e378101dc4734c8fd16879",
+   "build_indices.py": "4d1674669f5375162e25b3d26c649bae2ed2a43e076221bb37ef78434f8cecb9",
+   "check_sample.py": "96e81a19aad94380cfaae61c09daab956225875b4f5a7e357756a3d908855a5c",
+   "checks.py": "55f4cfaf5e4230a24ed282711e2968969d9be1ddca9457ac3a3e9c5238aa96fb",
+   "cross_checks.py": "ee34ffd960667516b40eb7f65cb18bbeb5031f3c852fbf57f2cfb4156ebe183e",
+   "linear_model.py": "d83bd4c316b7358dd7badf737d5c38e16fa065f19ed23790c7dd27648eaef3c5",
+   "list_codes.py": "308652f4eef9c4d3d405c64c100178ef043509d6e86155f3339f413b16eee919",
+   "make_record.py": "440783a390b39966587b1e821038bb0f8e5882f3b2f487d705503156df5a4bdb",
+   "osc.py": "cd426b56d9a5f51a3a64a6e96bcf58baba42aef597fdf64dcb241cba9326a5ec",
+   "phases.py": "1af301d8548e053ad929e01494897cad28e315da7ffeb0a323f701966ef5a5e0",
+   "reduce_records.py": "9e4f2df8c3499ed10969cbd79cfb2b74b6ca924bfa5e8ef1274999fa0b87dbc4",
+   "reduce_waves.py": "a20c85717f00ccc28774688bc1ac2b6c6d58a7e6cd608728a23e076d7036940b",
+   "spectral_circ.py": "7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0",
+   "wave_indices.py": "23ff42f9cd82bcd3e8c216bb06d911fc574ba190a12e890eac4b0a8e64c404f0",
+   "wave_link.py": "2d179efc8956e5c7f43353893d007a2b19a43642ae19c2595b89e2c2eeef7276",
+   "waves.py": "94cc8db9050964dfad74945f159028a13258e6bf5184a7e62aedfeec40b947d7",
+   "reduce_all.sh": "970c03927c3eac1a193fda8f1a9222f27ae0d95e8f79f2d0beed10c336a50a2a",
+   "reduce_more.sh": "0fcf72979d3a9cea90417a10dc7d5dcdb9df45516ae36613a551f5c01dce9c94",
+   "reduce_waves_all.sh": "377e7dcbe7efe86b2e4c252ea9cc47bca9afb11c9968f9c9435829ed28ee6a9f"
+  }
+ },
+ "predictions": {
+  "tag": "[calc] written before the output is opened; the results test them",
+  "1_no_drift_at_the_old_clock": {
+   "reading": "the meridional wind of zonal wavenumber 1 at 86 N and at 86 S on sigma 0.119, as its running yearly mean in the frame that follows the Sun over years 1 to 10, fitted by least squares as a steady part plus a part that drifts against the Sun once in 9.426 model years and, under the physics' step, a part that drifts once in 1.022 model years as well (the method of oscillation_hunt.json, `polar_wave.years_1_to_10_of_each_run`)",
+   "predicted": "the part that drifts once in 9.426 years stays at or below 2.0 m/s at each pole",
+   "basis_m_s_at_86n_and_86s": {
+    "nofactors": [
+     5.997,
+     11.257
+    ],
+    "design": [
+     6.371,
+     7.6
+    ],
+    "fixed": [
+     1.224,
+     1.202
+    ],
+    "base": [
+     1.933,
+     3.088
+    ],
+    "the_baseline_under_the_physics_step": [
+     0.135,
+     0.199
+    ]
+   },
+   "why_2": "under the physics' step the baseline keeps 0.1 and 0.2 m/s of such a part, the size of the fit's residue; the three settings raised the part five to nine times between `fixed` and `nofactors`, which from 0.2 m/s gives at most 1.9 m/s",
+   "owed": true
+  },
+  "2_the_northern_jet_holds": {
+   "reading": "the zonal wind of the northern jet, the oscillation study's index `jet.north` (build_indices.py), as the mean of each year's six sixths; section 32 reads the zonal wind at 63.7 N and sigma 0.211 by its own reduction, and the record states which of the two was read",
+   "predicted": "at or above 10 m/s in each of years 7 to 10",
+   "basis_m_s_years_7_to_10": {
+    "nofactors": [
+     6.6,
+     4.2,
+     5.3,
+     6.7
+    ],
+    "design": [
+     11.7,
+     6.9,
+     5.1,
+     7.2
+    ],
+    "fixed": [
+     17.8,
+     18.1,
+     18.2,
+     18.1
+    ],
+    "the_baseline_under_the_physics_step": [
+     20.0,
+     20.4,
+     20.7,
+     20.9
+    ],
+    "source": "agents/oscillator_hunt/out/indices.<run>.npz, `jet.north`; by section 32's reading `nofactors` stood at 3.4 and 0.8 m/s in years 7 and 8 and `fixed` at 16 to 18"
+   },
+   "owed": true
+  },
+  "3_the_south_stays_moist": {
+   "reading": "the relative humidity at sigma 0.437, the yearly mean over the Gaussian rows between 90 S and 60 S weighted by area, as reduce_year.py reckons it (over liquid, B20); state_readings.py",
+   "predicted": "at or above 0.35 in each of years 5 to 10",
+   "basis_years_1_to_10": {
+    "nofactors": [
+     0.425,
+     0.411,
+     0.444,
+     0.463,
+     0.425,
+     0.302,
+     0.087,
+     0.084,
+     0.094,
+     0.121
+    ],
+    "fixed": [
+     0.445,
+     0.443,
+     0.445,
+     0.458,
+     0.465,
+     0.459,
+     0.469,
+     0.477,
+     0.479,
+     0.477
+    ]
+   },
+   "why_0_35": "`fixed` holds 0.44 to 0.48 through ten years and `nofactors` 0.41 to 0.46 through its first five; 0.35 lies below every such year and above year 6 of `nofactors`, 0.30, the first year of its drying"
+  },
+  "4_no_break_of_the_net_flux": {
+   "reading": "the global yearly net flux at the top and its change from the year before; state_readings.py",
+   "predicted": "in each of years 4 to 10 the net flux differs from that of the year before by at most 1.5 W/m2",
+   "basis_changes_years_2_to_10_w_m2": {
+    "nofactors": [
+     0.99,
+     0.39,
+     0.79,
+     1.24,
+     -0.19,
+     -4.06,
+     -0.8,
+     0.05,
+     1.23
+    ],
+    "fixed": [
+     0.79,
+     0.73,
+     1.01,
+     0.08,
+     0.69,
+     0.26,
+     0.13,
+     0.07,
+     0.12
+    ]
+   },
+   "why_1_5": "outside its break `nofactors` changed by at most 1.24 W/m2 from year 4 on and `fixed` by at most 1.01 W/m2; the break read -4.06 W/m2"
+  },
+  "5_year_10_near_fixed": {
+   "reading": "the global mean surface temperature of year 10",
+   "predicted": "within 2.0 K of the 298.553 K of `fixed`, at or above 296.553 K; `nofactors` stood at 294.135 K, 4.42 K below",
+   "expected_k": [
+    296.82,
+    297.31
+   ],
+   "expected_from": "`fixed` less the three settings' earlier reading under the earlier table, 0.71 to 1.20 K (lab/validation/open_moon_corrected.json, years 26 to 30 and 6 to 10), less the step's on the baseline, 0.53 K over years 6 to 10 (lab/validation/twin_runs_a14_a15.json): 1.24 to 1.73 K below `fixed`. In year 6, before its break, `nofactors` stood 0.86 K below `fixed`"
+  },
+  "6_the_cells_difference_keeps_a_small_range": {
+   "reading": "the oscillation study's index `cell.diff`, the overturning cells' difference, north less the size of the south, in 10^9 kg/s, by sixth with a running mean over six sixths; the largest less the smallest over years 1 to 10 (oscillation_hunt.json, `cross_checks.range_over_years_1_to_10`)",
+   "predicted": "below 30 x 10^9 kg/s",
+   "basis_1e9_kg_s": {
+    "nofactors": 139.72,
+    "design": 65.871,
+    "design_corrected": 72.282,
+    "damp_diffusion": 22.555,
+    "pbl_nonlocal": 16.65,
+    "base": 12.791,
+    "fixed": 9.45,
+    "dyn": 7.134
+   },
+   "why_30": "every run without the event stays at or below 22.6, the corrected diffusion alone under the earlier table; the three runs with it read 66 to 140",
+   "owed": true
+  },
+  "grading": {
+   "all_six_hold": "the reading of the clock stands for this configuration: with the dynamics on the physics' step the three settings keep the circulation and leave the configuration near the baseline",
+   "prediction_1_holds_and_another_fails": "the drift is gone and the event or the cooling remains: the three settings unsettle the circulation without the clock",
+   "prediction_1_fails": "the drift at the old clock remains under the physics' step: the reading of the clock fails",
+   "while_the_wind_readings_are_owed": "the record grades predictions 3, 4 and 5 and states the grading as open until predictions 1, 2 and 6 are read"
+  },
+  "premises": "the oscillation study read the clock from stored output and the code, and from the baseline's run under the physics' step under the earlier table; this is the first run that holds the three settings without that clock. The step also shortens the air's day by 8%, sized at 0.53 K on the baseline. Ten years hold one period of the old beat, so a part drifting once in 9.4 years and a trend share their fit"
+ },
+ "tables_test": {
+  "tag": "[prop]",
+  "standing": "outside this run's approval and left out; it waits on the author's word. Where the run ends within 3 K of the tenth year of `fixed`, the test of section 31's rules would read whether the table holds on its state: a rerun of the last year with snapshots, about 3.5 minutes and 15.7 GB, and a reference pass of 8 to 14 minutes"
+ },
+ "the_questions": {
+  "tag": "[prop] how each is answered from the readings",
+  "does_the_event_of_year_7_return_under_the_physics_step": "predictions 3 and 4 by the yearly reductions, with the humidity of the two southern bands at sigma 0.317, 0.437 and 0.567 and the terms of the net flux by year beside those of `nofactors`; predictions 1, 2 and 6 once the winds are read",
+  "where_the_run_stands_beside_fixed_and_nofactors": "the yearly course of the three runs, the tenth year's surface temperature and net flux, the three differences by year and over the window, and the level the run heads for by its own line where formed and otherwise as the range from the borrowed feedbacks, each as a distance from 300.31 K as well",
+  "what_the_step_does_to_rain_and_cloud": "the window's rain and evaporation over the globe, over land and over sea, the cloud's two effects, the cover by level and the vapour, each as the three differences against 2 s"
+ },
+ "limits_known_beforehand": [
+  "one realization of the run; the yardstick comes from `base`, a settled run under another table, and has four degrees of freedom",
+  "ten model years hold one period of the beat that the oscillation study reads; a run without the event through ten years leaves later years unread",
+  "the step changes the air's day as well as the clock, so its difference from `nofactors` joins the two; the baseline's run under the physics' step sizes the first at 0.53 K under the earlier table",
+  "the three settings change together between `fixed` and both other runs",
+  "the wind predictions are read by another work's scripts after this record's first commit",
+  "the table's test is outside the approval, so the table's standing on this run's state is unread",
+  "the clear-sky codes hold one step in 143 (C29), the humidity is a held field (A10) and the relative humidity is reckoned over liquid at every temperature (B20)"
+ ],
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "checkout": "the yearly reduction reads the lab's python from the checkout of the three earlier runs (agents/design_at_bound/checkout, the lab at c055c76), linked into this work's folder, so that the four runs' reductions are one measure. The branch of these rules starts from the lab at 2e467e1",
+  "load_before_the_run": "1.8 of 32 over one minute, 5 GB of 122 in use, 670 GB of disk free (2026-12-10T15:17Z)",
+  "bounds": "the load at or below 28 over all jobs, read before the run; the run on 4 processes at nice 10; memory below 100 GB; 100 GB of disk left free; nothing on the machine is deleted",
+  "cost_expected": "ten model years on 4 processes, 30 to 45 minutes and about 2.9 GB: `nofactors` took 180 s a year, and the baseline's run under the physics' step 199 to 222 s beside three other runs"
+ },
+ "scripts": {
+  "where": "agents/clock_test/scripts on the compute machine and on the research drive",
+  "sha256_as_these_rules_are_written": {
+   "integrity.py": "cefa6eb76dd63b2cb45e06864fd90c33ccb2ae8aa530604b53411431b5144394",
+   "make_steer_config.py": "849c3422ede9324647eceb6e0986460fb409c975a84b3b270404d632d0e21445",
+   "prepare.py": "3d64734584467177ff7c73e4c5324afd96856ba865050042af382860190d72fd",
+   "reading_parts.py": "284f1679bfd016199fd82c4497d838183e42dc093bae4a4eea3d3f0543fb355f",
+   "reduce_year.py": "4d1d43f06007d0bbb50db54fd78ef02ddafeef06d7c74c27fca21f02a290249c",
+   "run_year_end.sh": "d2f693ba3d77895a58ef4cf94ed929fcc733af662f54a67f13ee5b9164299ac9",
+   "state_readings.py": "b6e71bbeadd468dbf140b88b112b305025b9a31129e1828021f193d7c6b3e73e",
+   "steer.py": "d6cc4018ce299506b7cfe1694a58a8e43493e59244668c5c1b840c2a75efdd8c",
+   "three_readings.py": "6fc49c464237cca49a92d177742b2ae293e6a20350d75ca907b1e173788b7c91"
+  }
+ }
+}
