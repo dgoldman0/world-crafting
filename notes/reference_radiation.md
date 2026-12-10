@@ -644,6 +644,21 @@ ledger's terms.
    - The Planck function's sensitivity is x/(1 − e⁻ˣ), with x = hcν/kT. It is about 2.1 in water's rotation band
      (300 cm⁻¹, 250 K), 4.8 in the CO2 band (667 cm⁻¹, 200 K) and 5.0 in the window (1000 cm⁻¹, 290 K).
    - The curved escape also depends on humidity, which varies far more between columns than temperature does.
+   - Read in the lab on 2026-12-10 on a cooled column (`lab/validation/curved_escape.json`;
+     `lab/design/gap_series.md`, section 38): the ledger's longwave part on the mean columns of years 1 and 10 of the
+     Open Moon run `nofactors_dyn`, 6.07 K apart at the surface and drier in the middle air, beside the scaled rows of
+     the table the run read. The escape's sum falls 3.01 W/m² (17.0%) where the scaling's falls 2.74 (15.6%), an
+     exponent of 4.4 for the sum, and 2.77 W/m² with the design column's upper air above the model's top level: by
+     that reading's rules the fourth power stands for the global mean.
+   - The sum holds by a balance that the scaling leaves out. The flat column's outgoing infrared falls 1.1% between
+     the two columns, far less than the layers' fourth powers, while the escape falls with the height the infrared
+     leaves from: colder air stands lower (the half level at σ 0.0766 at 115.0 and 110.1 km) and the drier air
+     uncovers lower shells, which widen less. The shells' widening gives 12.00 and 9.31 W/m² and the escape past the
+     limb 5.68 and 5.36.
+   - By layer the fourth power misplaces the fall: the three layers above σ 0.26 lose 2.40 W/m² by the ledger and 1.27
+     by the scaling, with exponents of 7.6, 10.8 and 7.3, and the layers from σ 0.74 down with the ground gain 0.58
+     W/m² where the scaling takes 0.08 from them (defect log C31). One path of one run on mean columns: a cooling at
+     held relative humidity or a warming is unread.
 5. **Longwave optics from the 0.01 cm⁻¹ grid** (twilight.py:120-141), with isothermal layers, LTE and a black ground.
    Finding: validate_ck.py:11-14 documents that this grid does not resolve Doppler cores for upper-air cooling, so
    the highest shells' terms inherit that error. The top shell at 0.1 Pa is anomalous: its curved escape is 1.15×
@@ -713,6 +728,14 @@ ledger's terms.
   - per elevation: the elevation, the ground term and ten layer terms, per unit sunlight at the beam;
   - the layers' and ground's extra infrared escape (W/m²);
   - the temperatures the escape was computed at.
+  The lab's Open Moon runs read a later table than this ledger's (`twilight.dat`, sha256 a74f3d64…6646): Terluna's
+  ledger of 19 October 2026 on the design column at 301.0 K (`climate/results/gcm/twilight_301k.json` at 33652197 on
+  `domain/climate`), laid on fifteen levels, with the cone and the curved escape together in each longwave row, 19.851
+  W/m² in sum. The lab's tree lacks what built it, the middle atmosphere's stored case at 308 K and the later
+  `twilight.py` with its column by ground temperature and its laying on level sets. Its longwave part was rebuilt in
+  the lab on 2026-12-10 from that stored case and the lab's copy of the line model, and returns the table's sixteen rows
+  within 0.00002 W/m² (`lab/validation/curved_escape.json`, `method_checks`); `python/climate/gcm/curved_escape.py`
+  holds the laying of shells on a level set.
 - **Shortwave**, at the end of `swr` (`twilight_term`, 371-413):
   - The elevation comes from `gmuz`; the `solang` edit keeps the cosine below the horizon (356-364). The terms are
     interpolated linearly in elevation and scaled by zsun = gsol0·gdist2.
@@ -776,6 +799,7 @@ ledger's terms.
 | `twilight longwave` | Longwave line optics | About 52 s | Not needed |
 | `twilight solve` | 12 sky batches of multiple scattering | About 37 min on 6 threads | Needed |
 | `twilight ledger` | Builds `twilight.json` | 523 s for the corrected ledger (`ledger_heights.log`) | Needed |
+| The longwave part alone, on the compute machine (2026-12-10) | Line optics of a column's 100 shells and the tracing of its outgoing infrared | 7 to 14 s of optics on 6 processes and 29 to 36 s of tracing on one, a column (`lab/validation/curved_escape.json`, `costs`) | Not needed |
 
 The README's "2.5 minutes" for `ledger` dates from the first ledger, which had 1,504 channels.
 
