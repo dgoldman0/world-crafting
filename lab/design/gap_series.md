@@ -4799,6 +4799,182 @@ as the next step; each run named here waits on the author's word. Three would ea
 - The table's test on the state of `pbl_dyn`: about 3.5 minutes and 15.7 GB for the rerun with snapshots and 8 to 14
   minutes for the reference pass.
 
+## 38. The curved air's escape on the cooled column, 10 December 2026
+
+Section 36 left one part of the clear sky's response unjudged. Patch 07 adds to PlaSim's flat longwave the infrared
+that the Moon's tall, curved air sends to space beyond a flat column, and scales each layer's share of the design
+column's ledger with the fourth power of the layer's own temperature. In `nofactors_dyn` that term falls from 17.65 to
+14.90 W/m² as the surface cools 6.07 K, and supplies 2.75 of the 6.05 W/m² by which the model's clear-sky outgoing
+infrared falls, while the plane-parallel reference holds no such term. This section computes the escape by the
+ledger's own arithmetic on the run's mean columns of years 1 and 10 and sets it beside the scaled value on the same
+columns. The rules were committed alone before any optical depth or flux was computed (`61265f5`;
+`lab/validation/curved_escape_rules.json`, with the readings in `curved_escape.json`). No model ran. The lab gains one
+module, `python/climate/gcm/curved_escape.py`, which lays a column of the model on the ledger's shells and forms the
+scaled term, with its tests.
+
+**The table and its ledger** [read]. The runs read `twilight.dat` (a74f3d64…6646), whose two longwave rows hold the
+escape of fifteen layers and the ground at the design column's temperatures, 19.851 W/m² in sum. The rows are
+Terluna's ledger of 19 October 2026 on its design column at 301.0 K (`climate/results/gcm/twilight_301k.json` at
+33652197 on `domain/climate`), laid on the fifteen levels: each row is the outgoing infrared through spherical shells
+less through flat layers, the shells' widening above each square metre of ground and the escape past the limb
+together, 259.695 less 239.843 W/m² on that column. The ledger in the lab's tree is the earlier one, at 294.9 K on ten
+levels, so the stored case of the middle atmosphere at 308 K and Terluna's two products were read from its checkout
+for this work.
+
+**The rules** [read]. L is the escape that the ledger's arithmetic gives a column: line-by-line optical depths of 100
+shells from 1 to 3,000 cm⁻¹, the outgoing infrared traced through flat layers and through the same layers as spherical
+shells, each layer isothermal over a black ground, and the difference laid on the fifteen layers by the shells'
+overlap in σ. S is patch 07's value on the same column, each row times (T/T_design)⁴. D is the fall of L from year 1
+to year 10 less the fall of S. Where D stays within 0.3 W/m², half a unit of the exponent on these temperatures and
+0.05 W/m² per kelvin, the escape keeps its fourth power; from 0.65 W/m², a whole unit and more than a quarter of the
+run's own line of 0.38 W/m² per kelvin, it takes another form, an exponent of its own where one whole number serves
+every layer and a ledger at more than one state otherwise; between the two the verdict is undecided. A year's 243,712
+columns are beyond the cost, so the verdict is read on the whole globe's mean column, with the means over land, over
+sea and over three belts of equal area as sub-columns. A mean column is laid on the ledger's 100 shells with its
+temperature along straight lines in ln p between the full levels and each layer's vapour kept. The model's top layer
+spans σ 0 to 0.0766, and 76 of the shells lie above its full level at σ 0.038: the primary rule holds the top level's
+temperature through them, and the whole globe's columns are formed again with the design column's own upper air in
+both years.
+
+**The method's checks** [calc]. Each could fail before a column of the run was read. The 301 K design column, rebuilt
+in the lab from the stored cases at 298 and 308 K with its optical depths computed anew, returns the table's sixteen
+rows within 0.00002 W/m² a term, against a bound of 0.02, and 19.85123 against 19.85121 W/m² in sum; its flat outgoing
+infrared reads 239.8433 W/m² beside the ledger's 239.843. The same column reduced to its fifteen layers' means and
+laid on the shells by the rule gives 20.03 W/m² where its own shells give 19.85, +0.18 against a bound of 2.0: the
+held top gives the top layer 0.33 W/m² more than the design's own upper air, and the layer at σ 0.317 0.21 less.
+
+| Layer, σ | The table's temperature, K | The table's row, W/m² | The design column rebuilt, less the row | The design column's fifteen layers laid on the shells by the rule, W/m² |
+|---|---|---|---|---|
+| 0.038 | 166.3 | 1.108 | 0.00000 | 1.438 |
+| 0.119 | 195.3 | 1.749 | −0.00002 | 1.765 |
+| 0.211 | 229.4 | 4.932 | −0.00001 | 4.997 |
+| 0.317 | 252.8 | 4.637 | −0.00001 | 4.424 |
+| 0.437 | 268.5 | 2.853 | +0.00002 | 2.860 |
+| 0.567 | 279.6 | 2.205 | −0.00001 | 2.220 |
+| 0.686 | 286.9 | 1.296 | +0.00001 | 1.287 |
+| 0.768 | 291.8 | 0.442 | +0.00001 | 0.431 |
+| 0.818 | 293.4 | 0.227 | −0.00001 | 0.218 |
+| 0.855 | 293.8 | 0.178 | +0.00002 | 0.172 |
+| 0.889 | 298.5 | 0.053 | 0.00000 | 0.053 |
+| 0.924 | 298.5 | 0.053 | 0.00000 | 0.052 |
+| 0.954 | 298.5 | 0.039 | 0.00000 | 0.039 |
+| 0.977 | 298.5 | 0.033 | 0.00000 | 0.033 |
+| 0.994 | 298.5 | 0.018 | 0.00000 | 0.018 |
+| ground | 301.0 | 0.026 | 0.00000 | 0.026 |
+| Sum | | 19.851 | +0.00001 | 20.032 |
+
+**The verdict** [calc]. By the rules the escape keeps its fourth power. On the whole globe's mean column L falls from
+17.68 to 14.67 W/m², by 3.01 W/m² and 17.0%, where S falls from 17.64 to 14.89, by 2.74 W/m² and 15.6%. D reads +0.27
+W/m², +0.04 W/m² per kelvin, and the exponent that carries the escape of year 1 to the sum of year 10 is 4.4. The
+margin is thin under the primary rule, 0.03 W/m², and wide under the design's upper air, where D reads +0.03: the two
+rules differ in the top layer, whose escape falls 0.42 W/m² under the held top and 0.17 under the design's upper air,
+beside the scaling's 0.20. Land and sea together give +0.27 W/m² and the three belts +0.27, the class of the whole
+globe's column, with +0.33 in the belt of high latitudes alone. The area-weighted escape of the sub-columns stands
+within 0.003 W/m² of the mean column's in each year, so the mean column stands for these means. In year 1 the ledger's
+escape on the run's own column and the scaled rows agree within 0.04 W/m², on a column that holds 273 kg/m² of vapour
+where the design column holds 331; S on the mean column stands within 0.01 W/m² of the model's own term over every
+column, 17.65 and 14.90 W/m².
+
+| Columns | Share of the globe | Surface cooling, K | L, W/m²: year 1; year 10 | Fall of L | S: year 1; year 10 | Fall of S | D | The exponent of the sum | By the thresholds |
+|---|---|---|---|---|---|---|---|---|---|
+| The whole globe's mean column | 1 | 6.07 | 17.681; 14.668 | +3.013 | 17.639; 14.8945 | +2.744 | +0.269 | 4.4 | keeps its fourth power |
+| Land | 0.616 | 6.76 | 17.606; 14.588 | +3.018 | 17.574; 14.838 | +2.7365 | +0.281 | 4.5 | keeps its fourth power |
+| Sea | 0.384 | 4.95 | 17.800; 14.793 | +3.007 | 17.7425; 14.986 | +2.756 | +0.250 | 4.4 | keeps its fourth power |
+| Land and sea, by area | 1 | | 17.681; 14.667 | +3.014 | 17.639; 14.895 | +2.744 | +0.2695 | | keeps its fourth power |
+| Sine of latitude below 1/3 | 0.377 | 5.31 | 17.592; 14.606 | +2.9855 | 17.576; 14.826 | +2.750 | +0.236 | 4.4 | keeps its fourth power |
+| From 1/3 to 2/3 | 0.3215 | 5.73 | 17.750; 14.729 | +3.021 | 17.706; 14.947 | +2.759 | +0.262 | 4.4 | keeps its fourth power |
+| Above 2/3 | 0.301 | 7.37 | 17.719; 14.670 | +3.049 | 17.647; 14.925 | +2.722 | +0.327 | 4.6 | undecided |
+| The three belts, by area | 1 | | 17.681; 14.665 | +3.016 | 17.639; 14.895 | +2.744 | +0.272 | | keeps its fourth power |
+| The whole globe's column under the design's upper air | 1 | 6.07 | 17.385; 14.6115 | +2.774 | 17.639; 14.8945 | +2.744 | +0.030 | 4.1 | keeps its fourth power |
+
+**By layer** [calc; int]. The sum holds by a balance between layers. In the three layers above σ 0.26 L falls 2.40
+W/m² where S falls 1.27, with exponents of 7.6, 10.8 and 7.3; from σ 0.74 down, the ground included, L rises by 0.58
+W/m² where S falls 0.08, as the drier air above uncovers the low layers. Under the fourth power the largest difference
+in a layer that holds a twentieth of the term is 0.47 W/m², at σ 0.211, and no whole exponent from 0 to 4 returns each
+such layer within 0.15 W/m². In year 10 the model's term therefore stands 0.31, 0.67 and 0.30 W/m² above the ledger's
+at σ 0.119, 0.211 and 0.317, and 0.31 W/m² below it at σ 0.437, where the lay-out leaves 0.02, 0.06, 0.21 and 0.01
+W/m² on the design column.
+
+| Layer, σ | Temperature, K: year 1; year 10 | The ledger on the column, L, W/m²: year 1; year 10 | Its fall | Patch 07's value, S: year 1; year 10 | Its fall | D, the fall of L less the fall of S | The exponent the layer follows |
+|---|---|---|---|---|---|---|---|
+| 0.038 | 166.7; 158.9 | 1.357; 0.939 | +0.417 | 1.118; 0.9215 | +0.197 | +0.221 | 7.6 |
+| 0.119 | 190.6; 181.1 | 1.715; 0.983 | +0.731 | 1.586; 1.292 | +0.295 | +0.437 | 10.8 |
+| 0.211 | 219.2; 207.95 | 3.907; 2.657 | +1.250 | 4.112; 3.328 | +0.783 | +0.467 | 7.3 |
+| 0.317 | 243.6; 232.3 | 3.667; 3.009 | +0.658 | 3.997; 3.305 | +0.692 | −0.034 | 4.2 |
+| 0.437 | 261.7; 251.9 | 2.7385; 2.522 | +0.216 | 2.575; 2.209 | +0.366 | −0.1495 | 2.1 |
+| 0.567 | 274.1; 266.2 | 1.991; 1.733 | +0.258 | 2.038; 1.813 | +0.225 | +0.0325 | 4.7 |
+| 0.686 | 281.7; 275.2 | 1.135; 1.069 | +0.0665 | 1.2055; 1.097 | +0.108 | −0.042 | 2.6 |
+| 0.768 | 286.0; 280.0 | 0.423; 0.508 | −0.085 | 0.408; 0.375 | +0.033 | −0.119 | −8.7 |
+| 0.818 | 288.75; 283.1 | 0.2295; 0.313 | −0.084 | 0.213; 0.196 | +0.016 | −0.100 | −15.6 |
+| 0.855 | 290.8; 285.3 | 0.184; 0.254 | −0.070 | 0.171; 0.159 | +0.013 | −0.082 | −16.7 |
+| 0.889 | 292.8; 287.4 | 0.075; 0.144 | −0.069 | 0.049; 0.046 | +0.0035 | −0.073 | −35.5 |
+| 0.924 | 294.8; 289.3 | 0.074; 0.142 | −0.068 | 0.050; 0.046 | +0.004 | −0.072 | −34.8 |
+| 0.954 | 296.7; 290.9 | 0.055; 0.106 | −0.051 | 0.038; 0.035 | +0.003 | −0.054 | −33.2 |
+| 0.977 | 298.3; 292.3 | 0.0465; 0.090 | −0.043 | 0.033; 0.0305 | +0.003 | −0.046 | −32.1 |
+| 0.994 | 299.1; 292.8 | 0.025; 0.048 | −0.023 | 0.018; 0.017 | +0.0015 | −0.025 | −30.8 |
+| ground | 300.8; 294.7 | 0.060; 0.150 | −0.091 | 0.026; 0.024 | +0.002 | −0.093 | −45.4 |
+| Sum | | 17.681; 14.668 | +3.013 | 17.639; 14.8945 | +2.744 | +0.269 | 4.4 |
+
+**By band and by height** [calc; int]. The flat outgoing infrared of the mean column falls 1.1%, from 221.00 to 218.59
+W/m², while the escape falls 17.0%: the escape is 8.0% of the flat column's infrared in year 1 and 6.7% in year 10.
+The shells' widening gives 12.00 and 9.31 W/m² in the two years and the escape past the limb 5.68 and 5.36, so the
+widening holds 2.69 of the fall. The escape weighs the outgoing infrared by the height it leaves from, and the cooled
+column sends it from lower shells for two reasons. Colder air stands lower: the half level at σ 0.0766 lies at 115.0
+km in year 1 and 110.1 km in year 10, and that at σ 0.2601 at 66.5 and 64.2 km. And the drier air uncovers lower
+layers: in the window the flat outgoing infrared rises by 0.58 W/m² while the escape falls 21.8%, its emission moving
+from the layers at σ 0.437 and 0.567 to the low layers and the ground, whose shells widen least; in water's rotation
+band the escape falls 12.6% as the emission leaves the layers above σ 0.26 for the one at σ 0.437. The fourth power
+follows neither effect: it lowers each layer's emission in place, by 7% to 19%, where the flat column's infrared falls
+1.1%. On this run's path the two come to nearly the same sum.
+
+| Band | Flat outgoing infrared, W/m²: year 1; year 10 | The escape, L: year 1; year 10 | Its fall | L over the flat outgoing infrared: year 1; year 10 |
+|---|---|---|---|---|
+| Below 500 cm⁻¹, water's rotation band | 64.88; 64.16 | 6.9585; 6.082 | +0.876 | 10.7%; 9.5% |
+| 500 to 800 cm⁻¹, the CO2 band | 49.96; 47.98 | 5.071; 4.124 | +0.947 | 10.2%; 8.6% |
+| 800 to 1,250 cm⁻¹, the window | 94.40; 94.97 | 4.755; 3.7165 | +1.039 | 5.0%; 3.9% |
+| Above 1,250 cm⁻¹ | 11.76; 11.48 | 0.896; 0.745 | +0.151 | 7.6%; 6.5% |
+| Whole spectrum | 221.00; 218.59 | 17.681; 14.668 | +3.013 | 8.0%; 6.7% |
+
+**The clear sky's response** [calc; int]. Section 36 read the model's clear-sky outgoing infrared falling 6.05 W/m²
+across 6.07 K, 1.00 W/m² per kelvin, 0.45 of it from the escape. With the ledger's fall in the place of the scaling's
+the response reads 1.04 W/m² per kelvin under the held top and 1.00 under the design's upper air. Both parts of the
+model's response are now read against a reference on the run's own columns: the scheme with its table within 0.22 W/m²
+of the correlated-k model across the cooling (section 36), and the escape within 0.27 W/m² of the ledger.
+
+**The prediction** [int]. The rules predicted another form, with L falling by 0.5 to 1.4 W/m² and an exponent between
+0.7 and 2. L falls by 3.01 W/m² and the exponent is 4.4: the prediction failed. It took the escape to follow what the
+flat column sends to space, and left out that the escape follows the height of the emission, which the cooling and the
+drying both lower.
+
+**Limits.** A mean column stands for a year's 243,712 columns. The sub-columns of land, sea and three belts return its
+escape within 0.003 W/m², which sizes the means' part alone; the spread of single columns about their means is unread.
+Two years of one run in adjustment, on a path that dries the middle air. The sum holds by a balance between the upper
+layers and the low ones, which another path, a cooling at held relative humidity or a warming, may strike otherwise.
+The air above the top full level is the rule's: the held top and the design's upper air give D = +0.27 and +0.03 W/m²,
+and the top layer's own fall reads 0.42 and 0.17 W/m² beside the scaling's 0.20. Isothermal shells in local
+thermodynamic equilibrium over a black ground, a clear sky, no refraction; water, CO2 and the collision-induced
+absorption alone; a grid of 0.01 cm⁻¹ that leaves the highest shells' Doppler cores unresolved. The lay-out of fifteen
+levels on 100 shells stands +0.18 W/m² from the design column's own escape in sum and up to 0.33 W/m² in a layer; the
+lowest shell spans five of the model's layers. Gravity falls with height in the shells where the model holds one
+value. The sunlight side of patch 07 and the cloud's part in the escape (patch 15) are outside this reading.
+
+**What follows for the Open Moon's design run** [int; prop]. Patch 07 keeps its fourth power: no other form of the
+escape is asked before a further Open Moon run of the GCM is read for the design temperature, and the clear sky's
+response of 1.00 W/m² per kelvin in `nofactors_dyn` stands, with 0.00 to 0.04 W/m² per kelvin more by the ledger. The
+form holds for the sum on this run's path. By layer it misplaces the fall: across the cooling the three layers above σ
+0.26 keep 1.12 W/m² more escape in the model than the ledger gives them, and the layers from σ 0.74 down with the
+ground 0.66 W/m² less, which a reading of heating by level from the cooled runs carries beside the longwave table's
+own layers. Three options wait on the author's word, and none is started here:
+
+- Leave patch 07 as it is, the verdict's course, at no cost.
+- A form by layer, should heating by level in cooled states be read: a ledger's longwave part at a second state, about
+  a minute of 6 processes, and a patch that reads a second pair of rows or a row of exponents beside the present two,
+  with a verification of about the size of patch 27's, 8 minutes of machine time and up to 16 GB where a year is
+  written hourly.
+- The ledger's builder brought into the lab, the stored case at 308 K with the column by ground temperature and the
+  laying on level sets, so that the lab can rebuild its runs' own table: a port of a few functions with their tests,
+  no machine time beyond the suite.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
