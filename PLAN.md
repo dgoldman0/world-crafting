@@ -156,6 +156,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   at the shield's full light, ten model years at about 30 minutes and 2.7 GB, and a reading without a model run
   that passes the runs' own columns through the reference radiation model, within 30 minutes of machine time.
   Every other run of the GCM stays paused.
+- Two further pieces of work are approved (the author's word of 10 December 2026), after the baseline under the
+  common clock and the clear sky's reading. The first is two runs of the GCM, the two decisions of 30 November
+  apart under the physics' step: the corrected damping alone and the nonlocal boundary layer alone on the baseline
+  of `fixed_dyn`, ten model years each at the shield's full light, about 31 minutes and 2.7 GB each, with their
+  predictions fixed beforehand. They settle which of the two cools the configuration by 3.3 K and dries the middle
+  air, and so which belongs in the design run. The second, with no model run, is a ledger of the curved air's
+  longwave escape on the cooled column of the run with the three settings, at most about 46 minutes on 6 threads,
+  to show whether the escape falls as patch 07's scaling with the fourth power of temperature makes it. Every
+  other run of the GCM stays paused.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -1378,6 +1387,10 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     04:30 UTC on 11 December and the control's 1.7 hours later. As planned Step 3 takes 10.7 hours and 12.2 GB in
     all, and 12.5 hours and 14.2 GB with the lunar runs at their longest, inside the approved 8 to 16 hours and 10
     to 15 GB. The readings, the results and the verdict follow the two ends.
+- Under way at the author's word of 10 December 2026, beside the cold cloud's chain: the two settings apart under
+  the physics' step (branch `lab-settings-apart`, rules before the runs, section 37 of the gap series) and the
+  ledger of the curved air's longwave escape on the cooled column (branch `lab-curved-escape`, rules before any
+  column, section 38).
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
