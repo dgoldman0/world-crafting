@@ -163,6 +163,18 @@ run's own record ten model years take about 45 minutes on 4 processes and 2.9 GB
 | Years 2 to 7 of `design_corrected` with records of 13 steps | The link from the wave to the cells | The jet's and the cap's budgets close | About 30 minutes and 8 GB |
 | `design_corrected` over a sea held at its own means | The sea | The swing unchanged; the budget already excludes the sea | Ten years |
 
+**The first experiment, made on 10 December 2026** [calc; int]. It was made on `nofactors`, which holds the same
+three settings at full light under the fitted table and whose first swing broke its net flux in year 7: the run
+`nofactors_dyn` repeats it with `NDYNSTEP` = 1 for ten model years, under rules fixed beforehand (`gap_series.md`,
+section 34; `lab/validation/clock_test.json`). Five of its six predictions hold. The part of the polar wave that
+drifts once in 9.43 years reads 0.16 and 0.18 m/s at 86° N and 86° S, where `nofactors` read 6.0 and 11.3; the
+northern jet holds 17.4 to 20.8 m/s, the cells' difference ranges over 12.7 × 10⁹ kg/s against 140, the southern cap
+stays moist and the net flux shows no break. The sixth fails: the run cools 0.6 to 0.8 K in every year and stands
+3.9 K below `fixed` in year 10, with both cells stronger than the baseline's from the first year. The clock is
+confirmed for this configuration, and the cooling under the three settings stands without it. On the fifth open
+point of section 7, the wave holds 1.8 m/s fixed in the dynamics' frame at each pole, which meets the Sun once an
+orbit, and the cells and the jets show no added swing at that period within the ten years.
+
 ## 9. What follows for the lab
 
 The ten-year period belongs to the pairing of PlaSim's dynamics step with the synodic clock, both in force in the

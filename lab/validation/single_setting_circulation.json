@@ -10,6 +10,7 @@
   "file": "lab/validation/single_setting_circulation_rules.json",
   "sha256": "84a72bd8963564864e2cd698e84cba38dd5797aa75566f7dae57fe1f51e3cd3e",
   "commit": "ab7ed05",
+  "edited_since": "on 10 December 2026 the compute machine's name was replaced in the rules file's keys and text, with no other change; the sha256 above is the file's at the commit named, and the file as edited reads ecf55bec8a3372c148991f621e5559be5926212791568af54d4021958337bbb3",
   "committed": "alone on lab-single-setting-circ on 2026-12-10 before any script read physical wind, vorticity, divergence, vertical velocity, overturning, eddy kinetic energy, meridional vapour transport, or band-humidity fields from base (years 1 to 10), damp_diffusion, pbl_nonlocal, pbl_base, or cand",
   "scripts_changed_since": "none; spectral_circ.py and read_single_setting.py ran unchanged at their pre-registered SHA-256 hashes",
   "scripts_added_since": "make_record.py, which formats this validation record from single_setting_readings.json"
