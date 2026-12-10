@@ -4347,6 +4347,199 @@ waits on the author's word. Three would each settle a part:
 - The table's test on this run's state: about 3.5 minutes and 15.7 GB for the rerun with snapshots and 8 to 14 minutes
   for the reference pass.
 
+## 36. The clear sky's weak response on the runs' own columns, 10 December 2026
+
+Section 34's run `nofactors_dyn` cools 6.07 K in ten years while its clear-sky outgoing infrared falls 6.05 W/m², 1.0
+W/m² per kelvin, where the reference gives 1.75 to 1.79 W/m² per kelvin on the known column between 270 and 300 K.
+That weakness belongs either to the columns, as the model produced them, or to the scheme with its table, whose error
+against the reference would then move as the columns leave the state the table was fitted on. This section passes the
+runs' own columns through the off-line copy of PlaSim's longwave and through the reference radiation model, at years 1
+and 10 of four runs under the table of rows held fixed: `nofactors_dyn`, `fixed`, `nofactors` and `fixed_dyn`, the
+baseline on the physics' step, whose ten years ended while this reading ran. The rules were committed alone before any
+column was computed (`130a4d0`; `lab/validation/clear_sky_response_rules.json`, with the readings in
+`clear_sky_response.json`). No model ran. The lab gains one module, `python/climate/gcm/longwave_response.py`, which
+forms the mixed columns and the parts of a change, with its tests.
+
+**The rules** [read]. For a run and a year, M is the model's own clear-sky outgoing infrared (code 104); C the copy
+with the curved air's escape and the run's table; S the copy with the table and without the escape; A = C − S, the
+curved air's escape; R the reference, the correlated-k model under the power lay-out on eight sublayers; and E = R −
+S, positive where the scheme with its table sends too little to space. The verdict rests on D = E(year 10) − E(year 1)
+in `nofactors_dyn`, the fall of S less the fall of R. Where D stays within 1.0 W/m², twice the 0.5 W/m² taken as the
+reference's uncertainty of a change, the weak response is the columns' and the table stands; where it reaches 2.5
+W/m², the lab's bound for a table at the top, the response is the scheme's and the table is refitted or extended
+before a further run is read for the design temperature; between the two, or where the closure C − M over every column
+passes 0.3 W/m² or the standard error of D passes 0.3 W/m², the verdict is undecided. M, C and S are formed on every
+column of a year; the reference is passed on a sample of 2,048 columns, each cell of the grid once over 17 records
+spread through the year, with the same cells and records in both years.
+
+**The states and the closure** [calc; int]. A record's clear-sky codes belong to its last step, so the state at that
+step is an estimate: the surface temperature from code 107, the air temperature and the surface pressure as the mean
+of the record and the next, and the humidity renewed 3 steps before the step. The rules placed that humidity in the
+record's own field, as the lab's reader does, and on those states the closure failed: C − M read +0.61 and +0.65 W/m²
+in years 1 and 10 of `nofactors_dyn` and 0.60 to 0.70 W/m² in the forty years of the four runs, with 10.6 to 11.2 W/m²
+root mean square by column. By record the whole offset lay in the first record of each yearly segment, +86.3 and +73.1
+W/m², whose humidity gives a vapour column of 6.2 kg/m² beside the 295.2 of code 230; the records after it averaged
+−0.12 and +0.04 W/m². Defect A10 records the cause: the mean output adds the held humidity at every step and the
+restart leaves it out, so that with a renewal 3 steps before each record's last step a record holds 139 parts in 142
+of the field renewed 146 steps before its last step, and a segment's first record 3 parts in 142 of its vapour. The
+field the rules name therefore fills the record after. The states were formed again with it, 118 a year on the same
+sample of records and cells, and the sixteen passes were repeated. On this second form C − M reads −0.06 and −0.06
+W/m² (1.76 and 1.72 by column), the falls of C and M agree within 0.004 W/m², and the forty years of the four runs
+close between −0.09 and −0.04 W/m². The closure holds, and the verdict is read on the second form. Two readings stand
+beside it: the first form's, and that of the state at each year's last step, rebuilt from the year's restart with the
+last record's codes, one step of 2,048 columns on which C − M reads −0.04 and −0.09 W/m² (0.65 and 1.13 by column).
+The reader's branch that took a record's own field (`longwave_state.nearest_renewal`) was a defect of the lab's code,
+found here and fixed in the commit that follows the reading (defect log C30). Its default refuses a lunar run, the
+lunar readings of sections 22 to 25, 27 and 29 stand on own-step snapshots, and the Earth control's readings took the
+record after already, so the first form here is the one use of that branch. With `within = 3` the fixed reader returns
+−0.06 and −0.06 W/m² on the stored output of the two years.
+
+**The verdict** [calc]. Falls are year 1 less year 10, W/m²; D is the fall of S less the fall of R on the paired
+sample.
+
+| Run | Every column: surface cooling, K; fall of M; fall of C less fall of M | Fall of S; of A | The sample: fall of S; of R | D ± its standard error; over land; over sea | Fall of R per kelvin; of S | Year-end states: cooling, K; fall of S; of R | D ± its standard error | First form: D ± its standard error |
+|---|---|---|---|---|---|---|---|---|
+| `nofactors_dyn` | 6.07; 6.05; −0.004 | 3.30; 2.75 | 3.31; 3.09 | +0.22 ± 0.08; −0.01; +0.59 | 0.51; 0.55 | 6.14; 3.13; 3.11 | +0.02 ± 0.18 | +0.22 ± 0.06 |
+| `fixed` | 2.175; 3.38; −0.017 | 2.25; 1.11 | 2.17; 1.85 | +0.32 ± 0.06; +0.32; +0.32 | 0.86; 1.01 | 1.97; 1.70; 1.47 | +0.23 ± 0.14 | +0.30 ± 0.07 |
+| `nofactors` | 6.76; 3.26; +0.018 | 0.25; 3.03 | 0.17; 0.72 | −0.55 ± 0.06; −0.66; −0.38 | 0.11; 0.03 | 7.16; 0.18; 0.73 | −0.55 ± 0.22 | −0.37 ± 0.05 |
+| `fixed_dyn` | 2.59; 3.54; −0.005 | 2.23; 1.30 | 2.39; 2.05 | +0.34 ± 0.07; +0.26; +0.46 | 0.79; 0.92 | 2.42; 1.39; 1.24 | +0.15 ± 0.17 | +0.42 ± 0.05 |
+
+By the rules the verdict is the columns'. In `nofactors_dyn` D reads +0.22 W/m² with a standard error of 0.08 (−0.01
+over land, +0.59 over sea; +0.36 and +0.10 on two halves of the records): the scheme with its table falls 0.22 W/m²
+more than the reference across 6.05 K of surface cooling. The reference itself falls 3.09 W/m² on those columns, 0.51
+W/m² per kelvin, and the scheme 3.31, 0.55 per kelvin. The first form gives +0.22 ± 0.06 and the year-end states +0.02
+± 0.18, so that the three readings of the run agree within 0.20 W/m². The three other runs give +0.32, −0.55 and +0.34
+W/m², each within the lower threshold, across coolings of 2.0 to 7.2 K; over the eight readings of the four runs D
+ranges from −0.55 to +0.34 W/m². In `nofactors`, which holds its break of year 7 between the two years, the reference
+falls 0.72 W/m² over 6.75 K and the scheme 0.17: there the drying returns nearly all that the cooling takes (+8.56
+against −8.73 W/m² in the scheme's parts).
+
+**The table on the sixteen states** [calc]. Each state holds 2,048 columns and a pass of the reference; W/m².
+
+| Run and state | Surface, K | M | S | R | E at the top: every column; land; sea | Largest E in a layer: land; sea (σ) | Layers beyond 2.5 W/m², land or sea |
+|---|---|---|---|---|---|---|---|
+| `nofactors_dyn`, year 1, the sample | 300.78 | 242.45 | 224.765 | 224.61 | −0.15; −0.11; −0.22 | −0.6 (0.889); −0.7 (0.889) | 0 |
+| `nofactors_dyn`, year 10, the sample | 294.73 | 236.365 | 221.46 | 221.52 | +0.07; −0.12; +0.37 | −5.0 (0.994); +4.2 (0.437) | 8 |
+| `nofactors_dyn`, end of year 1 | 300.335 | 241.63 | 224.18 | 224.41 | +0.23; +0.11; +0.42 | −1.0 (0.924); −0.8 (0.889) | 0 |
+| `nofactors_dyn`, end of year 10 | 294.20 | 236.02 | 221.06 | 221.30 | +0.25; −0.07; +0.75 | −5.3 (0.994); +4.1 (0.437) | 9 |
+| `fixed`, year 1, the sample | 300.73 | 242.94 | 224.93 | 224.85 | −0.07; −0.08; −0.06 | +0.5 (0.119); +0.8 (0.119) | 0 |
+| `fixed`, year 10, the sample | 298.57 | 239.64 | 222.76 | 223.00 | +0.25; +0.24; +0.26 | −1.8 (0.954); −2.0 (0.924) | 0 |
+| `fixed`, end of year 1 | 300.37 | 242.32 | 224.34 | 224.73 | +0.38; +0.38; +0.39 | +1.2 (0.994); −0.7 (0.889) | 0 |
+| `fixed`, end of year 10 | 298.40 | 239.67 | 222.65 | 223.26 | +0.61; +0.52; +0.77 | −1.9 (0.954); −2.2 (0.924) | 0 |
+| `nofactors`, year 1, the sample | 300.92 | 242.46 | 224.68 | 224.58 | −0.10; −0.16; −0.01 | −0.8 (0.889); −0.6 (0.889) | 0 |
+| `nofactors`, year 10, the sample | 294.17 | 239.23 | 224.51 | 223.86 | −0.65; −0.82; −0.39 | −5.8 (0.994); +4.8 (0.437) | 7 |
+| `nofactors`, end of year 1 | 300.54 | 241.72 | 224.17 | 224.35 | +0.18; +0.09; +0.32 | −1.0 (0.924); −0.8 (0.889) | 0 |
+| `nofactors`, end of year 10 | 293.39 | 238.62 | 223.99 | 223.62 | −0.37; −0.67; +0.11 | −6.1 (0.994); +4.5 (0.437) | 7 |
+| `fixed_dyn`, year 1, the sample | 300.61 | 242.96 | 225.03 | 224.98 | −0.04; −0.03; −0.06 | +0.5 (0.119); −0.5 (0.855) | 0 |
+| `fixed_dyn`, year 10, the sample | 298.02 | 239.37 | 222.64 | 222.93 | +0.29; +0.23; +0.40 | −1.9 (0.954); −2.6 (0.954) | 1 |
+| `fixed_dyn`, end of year 1 | 300.20 | 241.92 | 224.02 | 224.47 | +0.44; +0.43; +0.47 | +1.2 (0.994); +0.7 (0.119) | 0 |
+| `fixed_dyn`, end of year 10 | 297.78 | 239.40 | 222.63 | 223.23 | +0.59; +0.47; +0.79 | +2.0 (0.889); −2.6 (0.954) | 1 |
+
+At the top the table holds on each of the sixteen states: E stays between −0.82 and +0.79 W/m² over every column, over
+land and over sea, against the lab's bound of 2.5. On year 10 of `fixed` the sample of the records reads +0.25 W/m²
+(+0.24 over land, +0.26 over sea) where section 27's test on the 122,880 columns of the own-step snapshots read +0.17
+(+0.09; +0.29), and a like sample drawn from those snapshots reads +0.17: the estimate of the state and the sample
+together move E by 0.08 W/m². A year-end state, one step of a year, reads +0.61 W/m² there. By layer the table strays
+as the state leaves the fitted one. In year 1, within 0.7 K of the 300.2 K of the held state the table was fitted on,
+the largest mean residual of a layer is 0.8 W/m² in the four runs. In year 10 of `nofactors_dyn` it reaches −5.0 W/m²
+at σ 0.994 over land and +4.2 at σ 0.437 over sea, with 8 of the fifteen layers beyond 2.5 W/m² over land or sea;
+`nofactors` reads −5.8 and +4.8 in the same layers, and the two baselines, 2.2 and 2.6 K below their first year, −1.8
+and −2.0, and −1.9 and −2.6. Section 25 found 5.8 to 7.1 W/m² in the worst layer 5 K from the fitted state; the two
+cooled runs stand near it, with residuals of both signs that sum to the small E at the top.
+
+**The parts of the change** [calc; int]. In `nofactors_dyn`, on the paired columns of the sample; negative where the
+outgoing infrared falls. A layer whose temperature is exchanged keeps its relative humidity over liquid, and a layer
+whose relative humidity is exchanged keeps its temperature.
+
+| Part of the change of the outgoing infrared, W/m² | The reference: every column of the sample | Land | Sea | The scheme with its table: the sample | Every column of the records |
+|---|---|---|---|---|---|
+| The change, year 1 to year 10 | −3.09 | −3.37 | −2.64 | −3.31 | −3.30 |
+| Temperature at held relative humidity: the surface, the fifteen layers and the surface pressure (two-sided) | −7.18 | −7.72 | −6.31 | −7.70 | −7.72 |
+| Relative humidity of the fifteen layers (two-sided) | +4.09 | +4.36 | +3.66 | +4.39 | +4.42 |
+| Alone, from year 1: the surface temperature | −0.76 | −0.90 | −0.54 | −0.03 | −0.03 |
+| Alone: the fourteen layers below the top one, with the surface pressure, at held relative humidity | −4.27 | −4.44 | −3.99 | −5.62 | −5.64 |
+| Alone: the top layer, the air above the tropopause | −0.74 | −0.76 | −0.71 | −0.95 | −0.95 |
+| The interaction of the temperature's three parts | −1.11 | −1.265 | −0.86 | −0.96 | −0.96 |
+| Alone: relative humidity of the three layers above σ 0.26 | −0.17 | +0.02 | −0.48 | +0.06 | +0.07 |
+| Alone: relative humidity of the three layers from σ 0.26 to 0.63 | +3.36 | +3.36 | +3.35 | +3.62 | +3.59 |
+| Alone: relative humidity of the nine layers below σ 0.63 | +1.12 | +1.23 | +0.95 | +0.81 | +0.82 |
+| The interaction of the humidity's three parts | +0.08 | +0.10 | +0.05 | +0.05 | +0.08 |
+
+| Layer, σ | Cooling, K | Relative humidity: year 1; year 10 | The scheme's change from the layer's temperature alone, W/m² | From its relative humidity alone |
+|---|---|---|---|---|
+| 0.038 | 7.9 | 0.28; 0.24 | −0.95 | 0.00 |
+| 0.119 | 9.5 | 0.54; 0.56 | +0.04 | +0.05 |
+| 0.211 | 11.3 | 0.52; 0.57 | +1.12 | +0.085 |
+| 0.317 | 11.3 | 0.42; 0.40 | −0.77 | +0.85 |
+| 0.437 | 9.8 | 0.50; 0.38 | −1.79 | +1.62 |
+| 0.567 | 7.9 | 0.59; 0.48 | −0.81 | +1.00 |
+| 0.686 | 6.6 | 0.63; 0.54 | −0.58 | +0.455 |
+| 0.768 | 6.0 | 0.67; 0.62 | −0.48 | +0.15 |
+| 0.818 | 5.7 | 0.69; 0.64 | −0.45 | +0.07 |
+| 0.855 | 5.5 | 0.69; 0.64 | −0.46 | +0.045 |
+| 0.889 | 5.4 | 0.69; 0.66 | −0.48 | +0.02 |
+| 0.924 | 5.5 | 0.70; 0.70 | −0.35 | +0.005 |
+| 0.954 | 5.8 | 0.69; 0.71 | −0.18 | 0.00 |
+| 0.977 | 6.0 | 0.67; 0.70 | −0.07 | 0.00 |
+| 0.994 | 6.3 | 0.68; 0.71 | −0.02 | 0.00 |
+
+The reference's change of −3.09 W/m² is a fall of 7.18 W/m² from the temperature at held relative humidity, 1.19 W/m²
+per kelvin of the surface, of which the relative humidity returns 4.09, 57%. The two parts read −6.88 and +4.39 from
+year 1's columns and −7.47 and +3.80 from year 10's. The return is the middle air's: the three layers from σ 0.26 to
+0.63 give +3.36 W/m² and the nine below +1.12, as the relative humidity falls from 0.50 to 0.38 at σ 0.437, from 0.59
+to 0.48 at σ 0.567 and from 0.63 to 0.54 at σ 0.686, while it rises by 0.02 to 0.03 in the three lowest layers. The
+vapour column falls from 269 to 162 kg/m²; at held relative humidity it would stand at 174, so the cooling at held
+relative humidity removes 88% of the vapour lost and the change of relative humidity 12%, and that smaller part,
+placed in the middle air, returns 57% of the temperature's fall. Of the temperature's parts the surface gives −0.76
+W/m², the fourteen layers below the top one −4.27, the top layer −0.74 and their interaction −1.11: the air cools more
+than the surface, by 11.3 K at σ 0.317 against 6.1 K. The top layer stands for the air above the tropopause, the lapse
+first falling below half the dry adiabat between σ 0.038 and 0.119 in 99.8% and 100.0% of the columns of years 1 and
+10. On the year-end states the reference's change of −3.11 W/m² divides into −6.95 and +3.84. The scheme with its
+table divides its −3.31 W/m² into −7.70 and +4.39, close to the reference in each, by another route: it passes −0.03
+W/m² of the surface's cooling to space where the reference passes −0.76, and gives the air below the top layer −5.62
+where the reference gives −4.27.
+
+**The curved air's escape** [calc; int]. Over every column of the records the model's own figure falls 6.05 W/m²
+across 6.07 K, 1.00 W/m² per kelvin. The scheme with its table gives 3.30 of it, 0.54 per kelvin, and the curved air's
+escape 2.75, 0.45 per kelvin and 45% of the fall: A falls from 17.65 to 14.90 W/m², by 15.6%, as patch 07 scales each
+layer's share of the ledger with its temperature to the fourth power. In the three other runs it gives 1.11, 3.03 and
+1.30 W/m², 0.51, 0.45 and 0.50 per kelvin. The reference is plane-parallel and holds no such term, so this part of the
+response is sized here and judged by nothing. The ledger was computed on the design column, and
+`notes/reference_radiation.md` (section 2, item 4) lists the scaling among its open points: it holds the escaping
+spectrum and the absorber amounts fixed, while the Planck function's own sensitivity runs from about 2 in water's
+rotation band to about 5 in the CO2 band and the window. The run's own line of 0.38 W/m² per kelvin (section 34) holds
+this term. With it the clear sky that the model gives `nofactors_dyn` responds 2.0 times as strongly as the
+reference's on the same columns.
+
+**Limits.** The records' states are estimates at a record's last step: the air temperature and the surface pressure
+are means of two intervals of 71.5 hours about the step, and the humidity holds 3 parts in 142 of the next renewal.
+The closure sizes that at 1.76 W/m² root mean square by column. A year-end state is one step of 2,048 columns, one
+step of tendencies later than the state its codes belong to. The clear-sky codes hold one step in 143 (C29), so 118
+steps stand for a year. The reference is a calculation, plane-parallel, unread against its line-by-line model on
+states cooler than 305 K, and it holds one temperature from the top full level up to 1 Pa. Its uncertainty for a
+change across 6 K is taken as 0.5 W/m², an estimate. The curved air's escape lies outside the reference. The mixed
+columns pair one year's weather with another's at the same cell and record; the two-sided split halves that bias and
+the one-at-a-time parts carry it, with an interaction of −1.11 W/m² among the temperature's parts. The top layer
+stands for the air above the tropopause; the fifteen levels hold no temperature minimum. The runs are in adjustment:
+years 1 and 10 are two states of a cooling run. `nofactors` holds its break of year 7 between them. The verdict
+concerns the top of the air in the global mean. By layer the table strays on the cooled states.
+
+**What follows for the Open Moon's design run** [int; prop]. The weak fall of the clear sky is the columns'. On the
+columns the model produced the reference falls 0.51 W/m² per kelvin, and the table follows it within 0.55 W/m² across
+each of the four coolings. By the rules' decision the table therefore stands, no refit is asked before a further Open
+Moon run of the GCM is read for the design temperature, and the next step is the attribution of the settings, to which
+the drying of the middle air now belongs: what lowers the relative humidity between σ 0.26 and 0.63 as the
+configuration cools returns 57% of the fall that the temperature gives at held relative humidity. Two matters wait on
+the author's word, and neither is started here:
+
+- The curved air's escape. It supplies 45% of the model's clear-sky response by a scaling that is unread away from the
+  design column. A ledger of the longwave escape on the mean column of year 10 would show whether the escape falls as
+  the scaling makes it; by the note's record a whole ledger costs about 37 minutes on 6 threads for its solve and 523
+  s for its ledger step, and the longwave part alone less, unmeasured here.
+- The table's layers. On the cooled states the table leaves up to 6.1 W/m² in a layer while it holds the top, so a
+  reading of heating by level from those runs carries that error; a table fitted on the design run's own settled
+  state, which section 28 supports, would remove it there.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

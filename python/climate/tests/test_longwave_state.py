@@ -1,6 +1,7 @@
 """Tests of the reader of the state a run's clear-sky longwave met (climate/gcm/longwave_state.py), on raw output
 written here as PlaSim writes it: the synthesis of its spectral fields, the two rules on the held humidity (defect
-log A10), the surface temperature from code 107, the states' layout, the copy's test and each refusal."""
+log A10), with the record after as the place of the field renewed nearest a record's step (C30), the surface
+temperature from code 107, the states' layout, the copy's test and each refusal."""
 import struct
 
 import numpy as np
@@ -51,16 +52,31 @@ def humidity_of(step):
     return [spectral(**{'0_0': 0.002 * (k + 1) * (1.0 + 0.001 * step), '0_1': 0.0005 * (k + 1)}) for k in range(NLEV)]
 
 
+def held(step, start, nstpw):
+    """The held humidity as a step leaves it: the field renewed at the last step, this one included, whose own count
+    divides by nstpw, and zeros before the segment's first renewal, the restart leaving the field out."""
+    renewed = step - (start + step) % nstpw
+    return np.array(humidity_of(renewed)) if renewed >= 0 else np.zeros((NLEV, 2 * len(MODES)))
+
+
+def record_humidity(steps, i, start, nstpw):
+    """The humidity of record i of a mean output as PlaSim writes it (defect log A10 and C30): outaccu adds the held
+    field after each step's physics, outsp writes the mean ahead of its own step's outaccu and outreset follows that
+    step, so the record holds the steps after the record before it and before its own header step."""
+    before = steps[i - 1] if i else -1
+    return np.mean([held(s, start, nstpw) for s in range(before + 1, steps[i])], axis=0)
+
+
 def output(path, steps, *, start, nstpw, settings=SETTINGS, snapshots=False, fluxes=True, table=HALF):
-    """A raw output of the given header steps. The humidity is the field renewed where the model's own step count
-    divides by nstpw, zeros before the segment's first renewal; with `fluxes` the clear-sky codes hold the copy's own
-    fluxes on the state the reader is to return, so that the copy's test reads zero."""
+    """A raw output of the given header steps. In a snapshot the humidity is the field renewed where the model's own
+    step count divides by nstpw, zeros before the segment's first renewal; in a record of the mean output it is the
+    mean of that held field over the record's steps (`record_humidity`). With `fluxes` the clear-sky codes hold the
+    copy's own fluxes on the state the reader is to return, so that the copy's test reads zero."""
     blocks = [rec(struct.pack('<8i', 333, 0, 0, 0, NLON, NLAT, table.size, 0)) + rec(np.asarray(table, '<f4').tobytes())]
     steps = list(steps)
     for i, h in enumerate(steps):
         t, lnps = state_of(h)
-        renewed = h - (start + h) % nstpw
-        q = humidity_of(renewed) if renewed >= 0 else [np.zeros(2 * len(MODES))] * NLEV
+        q = held(h, start, nstpw) if snapshots else record_humidity(steps, i, start, nstpw)
         ts = 280.0 + 10.0 * MASK + 0.001 * h
         land = MASK.reshape(-1)
         up = -(land + pl.EPS_SEA * (1.0 - land)) * pl.SBK * ts.reshape(-1) ** 4
@@ -73,8 +89,7 @@ def output(path, steps, *, start, nstpw, settings=SETTINGS, snapshots=False, flu
                 tg, qg, psg = (SYNTH.grid(np.array(v)) for v in (t, q, lnps))
             else:                                             # the state the record rule estimates at this step
                 t2, lnps2 = state_of(steps[min(i + 1, len(steps) - 1)])
-                h2 = steps[min(i + 1, len(steps) - 1)]
-                q2 = humidity_of(h2 - (start + h2) % nstpw)
+                q2 = record_humidity(steps, min(i + 1, len(steps) - 1), start, nstpw)     # the record after
                 tg = 0.5 * (SYNTH.grid(np.array(t)) + SYNTH.grid(np.array(t2)))
                 psg = np.log(0.5 * (np.exp(SYNTH.grid(lnps)) + np.exp(SYNTH.grid(lnps2))))
                 qg = SYNTH.grid(np.array(q2))
@@ -146,19 +161,22 @@ def test_the_snapshot_rule_keeps_the_snapshots_of_a_renewal_and_refuses_a_run_wi
 
 
 def test_the_record_rule_takes_the_nearest_renewal_and_refuses_a_run_whose_renewals_lie_far():
+    """The field renewed nearest a record's step stands in the record after, whichever side of the step the renewal
+    lies on (defect log C30): `source` is 1 for each record taken."""
     earth = 48 * np.arange(1, 6) - 1
     source, distance = ls.nearest_renewal(earth, 17520 * 5, 48)
-    assert source.tolist() == [1] * 5 and distance.tolist() == [1] * 5     # the next record, one step on
+    assert source.tolist() == [1] * 5 and distance.tolist() == [1] * 5     # the Earth control: one step on
     source, distance = ls.nearest_renewal(earth, 17520 * 5 + 1, 48)
-    assert source.tolist() == [0] * 5 and distance.tolist() == [0] * 5     # the record's own step
+    assert source.tolist() == [1] * 5 and distance.tolist() == [0] * 5     # renewed at the record's own step
     moon = 143 * np.arange(1, 4) - 1
     with pytest.raises(ValueError, match='nearest renewal lies 3 to 3 steps away'):
         ls.nearest_renewal(moon, 143 * 3432 + 4, 143)
     source, distance = ls.nearest_renewal(moon, 143 * 3432 + 4, 143, within=3)
-    assert source.tolist() == [0, 0, 0] and distance.tolist() == [3, 3, 3]
-    # a first record whose own renewal lies before the segment takes the next record's
+    assert source.tolist() == [1, 1, 1] and distance.tolist() == [3, 3, 3]  # an Open Moon segment: 3 steps before
     source, distance = ls.nearest_renewal(np.array([9, 19]), 5, 10, within=10)
-    assert source.tolist() == [0, 0] and distance.tolist() == [4, 4]
+    assert source.tolist() == [1, 1] and distance.tolist() == [4, 4]
+    # a short first record whose last renewal lies before the segment takes the renewal after it; PlaSim's own
+    # first record spans NSTPW steps less one, so its last renewal lies inside the segment
     source, distance = ls.nearest_renewal(np.array([2, 12]), 5, 10, within=10)
     assert source.tolist() == [1, 1] and distance.tolist() == [3, 3]
 
@@ -303,6 +321,43 @@ def test_records_give_the_state_estimated_at_their_last_step(tmp_path):
     assert abs(test['all']['top']['records_less_copy']) < 1e-4 and test['all']['ground']['rms'] < 2e-4
     two = ls.record_states(path, folder, settings=SETTINGS, start_step=start, records=[1, 3])
     assert two['records'] == 2 and np.allclose(two['t'][first], states['t'][NLAT * NLON:2 * NLAT * NLON])
+
+
+def test_a_record_takes_the_humidity_renewed_nearest_its_step_from_the_record_after(tmp_path):
+    """Defect C30. PlaSim adds the held humidity to a record's mean at every step ahead of the write (A10), so in an
+    Open Moon run the field renewed 3 steps before a record's step fills 139 of the 142 steps of the record after,
+    and 3 steps of the record itself. The reader takes the record after."""
+    nstpw, start = 143, 143 * 3432 + 4
+    folder = run_folder(tmp_path, nstpw)
+    steps = [143 * k - 1 for k in range(1, 5)]                    # renewals at header steps 139, 282, 425 and 568
+    path = output(folder / 'MOST.00001', steps, start=start, nstpw=nstpw)
+    with pytest.raises(ValueError, match='nearest renewal lies 3 to 3 steps away'):
+        ls.record_states(path, folder, settings=SETTINGS, start_step=start)
+    states = ls.record_states(path, folder, settings=SETTINGS, start_step=start, within=3)
+    assert states['records'] == 3 and np.all(states['humidity_distance'] == 3)
+    assert np.all(states['humidity_from_next']), "the reader takes each record's own humidity"
+    first = slice(0, NLAT * NLON)
+    grid = lambda step: np.moveaxis(SYNTH.grid(np.array(humidity_of(step))), 0, -1).reshape(-1, NLEV)   # noqa: E731
+    assert np.allclose(states['q'][first], (139 * grid(139) + 3 * grid(282)) / 142, atol=1e-9)
+    assert np.abs(states['q'][first] - 3 * grid(139) / 142).max() > 1e-4     # the first record's own 3 parts in 142
+    test = ls.against_the_records(states, HALF, SETTINGS)
+    assert abs(test['all']['top']['records_less_copy']) < 1e-4 and test['all']['top']['rms'] < 2e-4
+
+
+def test_the_earth_controls_records_keep_the_record_after_one_step_on(tmp_path):
+    """The Earth control's segments start on a multiple of NSTPW, so a renewal falls one step after each record's
+    step and the record after holds that field at each of its 47 steps. The reader's default took the record after
+    there before defect C30 was fixed and takes it since: this test passes on the reader of either side of the fix."""
+    nstpw, start = 48, 17520 * 5
+    folder = run_folder(tmp_path, nstpw)
+    path = output(folder / 'MOST.00006', [48 * k - 1 for k in range(1, 4)], start=start, nstpw=nstpw)
+    states = ls.record_states(path, folder, settings=SETTINGS, start_step=start)
+    assert states['records'] == 2 and np.all(states['humidity_from_next']) and np.all(states['humidity_distance'] == 1)
+    first = slice(0, NLAT * NLON)
+    q_48 = np.moveaxis(SYNTH.grid(np.array(humidity_of(48))), 0, -1).reshape(-1, NLEV)
+    assert np.allclose(states['q'][first], q_48, atol=1e-9)        # the field renewed at header step 48, alone
+    test = ls.against_the_records(states, HALF, SETTINGS)
+    assert abs(test['all']['top']['records_less_copy']) < 1e-4 and test['all']['top']['rms'] < 2e-4
 
 
 def test_the_record_reader_refuses_what_the_rule_excludes(tmp_path):
