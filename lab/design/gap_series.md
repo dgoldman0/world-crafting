@@ -5304,6 +5304,138 @@ as the next step; each run and reading named here waits on the author's word. Th
 - The table's test on the state of `both10_dyn`: about 3.5 minutes and 15.7 GB for the rerun with snapshots and 8 to
   14 minutes for the reference pass.
 
+**Addendum, 10 December 2026: the spectra and the sea site's night at the three sizes** [read; calc; int]. The
+decision of 30 November kept the diffusion at its stated times on the ground of the Earth control's kinetic tail, and
+the choice now lies among the stated times, ten times and 27.32 times. The same reading was made on the six runs of
+the table above, from their stored output of years 6 to 10, with no model run. What counts as piled energy was fixed
+beforehand and committed alone (`98183dd`, `lab/validation/diffusion_sized_spectra_rules.json`): the rule of 30
+November (a slope over n = 17 to 21 flatter than that over n = 8 to 16 by 1 or more), a level or rising tail (that
+slope at or above zero, or more energy at n = 21 than at n = 20), or a tail ratio at or above 1. The readings are in
+`lab/validation/diffusion_sized_spectra.json`. The tail ratio is the mean kinetic energy at total wavenumbers 18 to 21
+over the mean at 8 to 12, on the spectrum of fields averaged over 143 steps (71.5 hours), as the mean of the yearly
+spectra of years 6 to 10; beside it stand the slopes of log E on log n over n = 8 to 16 and over n = 17 to 21. On the
+lab's Earth control the ratio reads 0.055, 0.097 and 0.187 at σ 0.21, 0.44 and 0.82 from means over 3 days. The lab's
+records hold no spectrum of Earth's observed winds: a spectrum falling as n⁻³ would read 0.122 by arithmetic, the
+slope's attribution to analyses of the observed troposphere being cited from memory and unread in this work, and that
+figure holds for instantaneous fields. No lunar value has an observed counterpart.
+
+| Run (size of the time) | Tail ratio at σ 0.21; 0.44; 0.86 | Slope over n = 8 to 16 | Slope over n = 17 to 21 | E(21)/E(20) | Marks of piled energy | Humidity's tail ratio | Turnover over the diffusion's time |
+|---|---|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 0.583; 0.666; 0.749 | −1.11; −0.60; −0.51 | −0.06; −0.94; −0.33 | 1.002; 0.939; 1.017 | the rule of 30 November and a level or rising tail; none; a level or rising tail | 2.39; 1.16; 0.79 | 0.04; 0.04; 0.04 |
+| `damp10_dyn` (10) | 0.458; 0.568; 0.640 | −1.36; −0.64; −0.60 | −0.83; −1.65; −0.97 | 0.928; 0.909; 0.985 | none; none; none | 1.82; 0.78; 0.51 | 0.12; 0.12; 0.12 |
+| `damp_dyn` (1) | 0.121; 0.226; 0.242 | −2.45; −1.38; −1.05 | −5.58; −5.27; −5.33 | 0.666; 0.727; 0.739 | none; none; none | 0.31; 0.12; 0.07 | 1.5; 1.5; 1.6 |
+| `pbl_dyn` (27.32) | 0.631; 0.669; 0.828 | −0.93; −0.54; −0.29 | 0.07; −1.00; −0.04 | 0.991; 0.924; 1.075 | a level or rising tail; none; a level or rising tail | 2.69; 1.16; 0.84 | 0.04; 0.04; 0.04 |
+| `both10_dyn` (10) | 0.496; 0.570; 0.716 | −1.18; −0.69; −0.41 | −0.61; −1.57; −0.53 | 0.930; 0.938; 1.016 | none; none; a level or rising tail | 2.07; 0.78; 0.56 | 0.11; 0.12; 0.11 |
+| `nofactors_dyn` (1) | 0.136; 0.223; 0.312 | −2.15; −1.32; −0.81 | −5.57; −5.48; −4.57 | 0.678; 0.738; 0.741 | none; none; none | 0.33; 0.13; 0.08 | 1.4; 1.5; 1.5 |
+| The Earth control, means over 3 days (σ 0.21; 0.44; 0.82) | 0.055; 0.097; 0.187 | −3.66; −2.52; −1.67 | −6.32; −6.51; −5.36 | 0.776; 0.653; 0.646 | none; none; none | 0.07; 0.03; 0.02 | 1.5; 1.4; 1.7 |
+
+The spectrum by total wavenumber, each energy over the mean energy at n = 8 to 12 of its own spectrum, so that the
+tail ratio is the mean of the last four columns:
+
+| σ 0.21 | n = 13 | n = 14 | n = 15 | n = 16 | n = 17 | n = 18 | n = 19 | n = 20 | n = 21 |
+|---|---|---|---|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 0.680 | 0.661 | 0.642 | 0.627 | 0.607 | 0.579 | 0.570 | 0.591 | 0.592 |
+| `damp10_dyn` (10) | 0.637 | 0.602 | 0.577 | 0.544 | 0.516 | 0.492 | 0.451 | 0.462 | 0.428 |
+| `damp_dyn` (1) | 0.455 | 0.391 | 0.355 | 0.299 | 0.239 | 0.176 | 0.130 | 0.106 | 0.071 |
+| `pbl_dyn` (27.32) | 0.733 | 0.723 | 0.698 | 0.664 | 0.651 | 0.622 | 0.599 | 0.654 | 0.648 |
+| `both10_dyn` (10) | 0.688 | 0.652 | 0.613 | 0.584 | 0.548 | 0.522 | 0.481 | 0.509 | 0.473 |
+| `nofactors_dyn` (1) | 0.508 | 0.450 | 0.402 | 0.346 | 0.273 | 0.198 | 0.146 | 0.119 | 0.081 |
+| The Earth control | 0.324 | 0.231 | 0.197 | 0.150 | 0.115 | 0.087 | 0.063 | 0.041 | 0.032 |
+
+| σ 0.44 | n = 13 | n = 14 | n = 15 | n = 16 | n = 17 | n = 18 | n = 19 | n = 20 | n = 21 |
+|---|---|---|---|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 0.858 | 0.803 | 0.765 | 0.752 | 0.730 | 0.717 | 0.706 | 0.641 | 0.601 |
+| `damp10_dyn` (10) | 0.843 | 0.794 | 0.767 | 0.726 | 0.676 | 0.646 | 0.617 | 0.529 | 0.481 |
+| `damp_dyn` (1) | 0.678 | 0.605 | 0.564 | 0.502 | 0.409 | 0.322 | 0.263 | 0.184 | 0.134 |
+| `pbl_dyn` (27.32) | 0.861 | 0.820 | 0.794 | 0.771 | 0.745 | 0.727 | 0.694 | 0.653 | 0.603 |
+| `both10_dyn` (10) | 0.836 | 0.788 | 0.733 | 0.717 | 0.680 | 0.645 | 0.611 | 0.528 | 0.496 |
+| `nofactors_dyn` (1) | 0.695 | 0.627 | 0.579 | 0.518 | 0.413 | 0.323 | 0.259 | 0.177 | 0.131 |
+| The Earth control | 0.446 | 0.382 | 0.326 | 0.270 | 0.201 | 0.154 | 0.104 | 0.077 | 0.051 |
+
+| σ 0.86 | n = 13 | n = 14 | n = 15 | n = 16 | n = 17 | n = 18 | n = 19 | n = 20 | n = 21 |
+|---|---|---|---|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 0.869 | 0.851 | 0.823 | 0.795 | 0.781 | 0.769 | 0.763 | 0.725 | 0.738 |
+| `damp10_dyn` (10) | 0.845 | 0.823 | 0.789 | 0.738 | 0.721 | 0.697 | 0.657 | 0.607 | 0.598 |
+| `damp_dyn` (1) | 0.756 | 0.688 | 0.639 | 0.589 | 0.470 | 0.349 | 0.264 | 0.203 | 0.150 |
+| `pbl_dyn` (27.32) | 0.925 | 0.915 | 0.891 | 0.860 | 0.854 | 0.826 | 0.825 | 0.801 | 0.861 |
+| `both10_dyn` (10) | 0.908 | 0.898 | 0.850 | 0.805 | 0.796 | 0.732 | 0.724 | 0.699 | 0.710 |
+| `nofactors_dyn` (1) | 0.795 | 0.739 | 0.732 | 0.658 | 0.537 | 0.427 | 0.349 | 0.271 | 0.201 |
+| The Earth control | 0.606 | 0.518 | 0.505 | 0.442 | 0.331 | 0.274 | 0.210 | 0.161 | 0.104 |
+
+At 27.32 times the statement both runs hold marks of piled energy at σ 0.21 and at σ 0.86. At σ 0.21 the slope over n
+= 17 to 21 reads −0.06 in `fixed_dyn`, flatter than its −1.11 over n = 8 to 16 by 1 or more, and +0.07 in `pbl_dyn`, a
+level tail; at σ 0.86 the last wavenumber holds 1.02 and 1.08 times the energy of the one before it. At ten times
+`damp10_dyn` holds no mark: its slopes over n = 17 to 21 read −0.83, −1.65 and −0.97 and its last step falls at every
+level. `both10_dyn` clears the pile at σ 0.21, where its slope over n = 17 to 21 reads −0.61 against the +0.07 of
+`pbl_dyn`, and keeps one mark at σ 0.86: its last wavenumber holds 1.02 times the energy of the one before it, while
+its slope over n = 17 to 21 reads −0.53 against −0.04. At the stated times both runs fall off early at every level,
+with slopes of −5.6 to −4.6 over n = 17 to 21, where the Earth control reads −6.5 to −5.4. The tail ratios read 0.583,
+0.666 and 0.749 and 0.631, 0.669 and 0.828 at 27.32 times, 0.458, 0.568 and 0.640 and 0.496, 0.570 and 0.716 at ten
+times and 0.121, 0.226 and 0.242 and 0.136, 0.223 and 0.312 at the stated times. The humidity's variance is piled at σ
+0.21 at 27.32 times and at ten times alike (tail ratios of 2.39 and 2.69, and of 1.82 and 2.07), at σ 0.44 at 27.32
+times alone (1.16 and 1.16 against 0.78 and 0.78), and at no level at the stated times. The smallest wave turns over
+in 0.04 of the diffusion's time at 27.32 times, 0.11 to 0.12 at ten times and 1.4 to 1.6 at the stated times, where
+the Earth control reads 1.4 to 1.7 from its means over 3 days. By the addendum's grading the outcome is stated level
+by level, between two of its cases. Without the layer ten times clears what 27.32 times leaves: `fixed_dyn` holds
+marks at two levels and `damp10_dyn` at none. With the layer ten times clears the pile at σ 0.21 and keeps the weakest
+mark at σ 0.86, a last step rising by 2% on a tail that falls. The kinetic spectra therefore speak for ten times over
+the rates as they have acted, most plainly at σ 0.21, and the humidity's variance stays piled there at both. The Earth
+control's early fall is reached at the stated times alone.
+
+| After midnight at the turned sea site, years 6 to 10 | Vapour's fall from 0.3 to 6.3 km, g/kg; from `fixed_dyn` | Lowest level's excess, K; from `fixed_dyn` | B_L, K | Night's share of the site's rain |
+|---|---|---|---|---|
+| `fixed_dyn` (27.32), the baseline; its spread s | 2.91; s 0.37 | 2.77; s 0.40 | −6.50 | 0.43 |
+| `damp10_dyn` (10) | 3.05; +0.14 (within the noise) | 2.95; +0.18 (within the noise) | −6.40 | 0.35 |
+| `damp_dyn` (1) | 3.81; +0.90 (an effect) | 3.65; +0.88 (an effect) | −6.34 | 0.20 |
+| `pbl_dyn` (27.32) | 1.75; −1.15 (an effect) | 1.90; −0.88 (an effect) | −6.20 | 0.43 |
+| `both10_dyn` (10) | 1.86; −1.05 (an effect) | 2.15; −0.62 (marginal) | −6.17 | 0.39 |
+| `nofactors_dyn` (1) | 1.85; −1.06 (an effect) | 2.12; −0.65 (marginal) | −5.54 | 0.44 |
+| CM1's turned box, at the baseline's heights | 3.58 | 2.77 | 1.24 | 0.08 |
+
+The shares of the two gaps cannot be formed on these runs, because the baseline holds no gap to close: after midnight
+`fixed_dyn` reads 2.91 g/kg in the vapour's fall from 0.3 to 6.3 km where CM1's turned box reads 3.58 at the same
+heights, and 2.77 K in the lowest level's excess where the box reads 2.77 K. Under the earlier table the baseline read
+6.70 g/kg and 6.96 K against the box's 3.72 and 2.77: at full light under the fitted table the cooler, drier baseline
+already stands at the box's excess and below its fall. The measures themselves separate the layer from the diffusion.
+With the layer the vapour's fall reads 1.75, 1.86 and 1.85 g/kg and the excess 1.90, 2.15 and 2.12 K at 27.32, ten and
+one times the statement, alike within the baseline's spread (0.37 g/kg and 0.40 K), each below the baseline's and
+below the box's. Without the layer ten times leaves both within the noise (3.05 g/kg and 2.95 K) and the stated times
+raise them to 3.81 g/kg and 3.65 K. The night's share of the site's rain reads 0.43 in `fixed_dyn`, 0.35 in
+`damp10_dyn` and 0.20 in `damp_dyn`, and 0.43, 0.39 and 0.44 with the layer, where the box reads 0.08. The layer's
+night reading therefore stands apart from the diffusion's times in this climate too, and the box, formed for Terluna's
+turned climate near 301 K, is no measure of a gap for runs near 298 K.
+
+**The choice among the three forms, as this record sees it** [int]. The spectra add to section 39's grading a reason
+for ten times over 27.32 times, and they leave the stated times as the only form with the Earth control's tail.
+Between ten times and the stated times the choice is 2.5 K of cooling with a changed circulation against the likeness
+to the Earth control's spectrum; no reading in hand sets a size between them.
+
+- The stated times: they alone give the Earth control's fall at the truncation (slopes of −5.6 to −4.6 over n = 17 to
+  21 beside the layer, tail ratios of 0.14, 0.22 and 0.31, a turnover of 1.4 to 1.5 of the diffusion's time) and clear
+  the humidity's variance at every level, with A15 corrected. They give up 2.82 K beside the layer in year 10 with a
+  net loss of 3.8 W/m² still standing, a middle air drier by 0.12 in relative humidity, cells a third to a half
+  stronger and the weak response.
+- Ten times: they keep nine tenths of that cooling away (0.28 K beside the layer), with the middle air, the cells and
+  the response near the baseline's and A15 corrected, and they clear the kinetic pile at σ 0.21 that 27.32 times
+  leaves. They give up the Earth control's fall (tail ratios of 0.50, 0.57 and 0.72, a turnover of 0.11 to 0.12), keep
+  a last step rising by 2% at σ 0.86 beside the layer and the humidity's variance piled at σ 0.21 (2.07), and have no
+  anchor of their own for the size.
+- 27.32 times, the rates as they have acted: no cooling beyond the layer's 0.48 K, and the diffusion of every lunar
+  run made before patch 23. They give up the most at the truncation: kinetic energy piled at σ 0.21 and 0.86 by the
+  marks, the humidity's variance piled at σ 0.21 and 0.44 (2.69 and 1.16) and a turnover of 0.04 of the diffusion's
+  time; and either A15 stands in the design run or the form under patch 23 at 27.32 times, which none of the runs
+  holds, is taken on the conversion's arithmetic.
+
+**Limits and cost of the addendum.** One realization of each run; years 6 to 10 of runs that still adjust. Each
+spectrum is formed on fields averaged over 71.5 hours, so passing motion is averaged out, and the last step's rise at
+σ 0.86 is 2% to 8% of one wavenumber's energy. The marks were committed with a trial on the earlier runs' stored
+spectra already seen, as the rules addendum states. CM1's turned box belongs to another climate, and the site's
+records sample the local time once in 71.5 hours; s comes from five years of a baseline that still cools. The lab's
+readers were taken from this branch's worktree, the nonlocal work's own being gone; the trial returned the committed
+numbers. Stored output only, no model run: the reductions took 101 s on 4 processes at nice 10 on the compute machine
+(30 year files for the site's columns and 30 for the spectra, 5.3 MB written), and the readings ran on the laptop in
+seconds.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
