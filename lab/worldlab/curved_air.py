@@ -89,8 +89,9 @@ MOON_PREFIX = 'moon'                           # the column names to which the s
 AIR_TOLERANCE = 1.0e-4                         # mole fraction: the scenario's dry air against the tools' recipe
 TOOLS_CO2_PPM = 400.0                          # the CO2 of the tools' own columns and cases, whose names state none
 CASE_FIELDS = ('planet', 'dry_pressure_pa', 'shield', 'n2o_ppb', 'kzz_scale', 'surface_temperature_k')
-MINUTES = ('by Terluna\'s record of its 301.0 K ledger on four threads, 681 s for each upper-air case, 2,346 s for the '
-           'sky\'s scattering and about 450 s for the optics and the ledger (lab/design/curved_air.md)')
+MINUTES = ('by the build of the Open Moon\'s on 10 December 2026 on six threads, 92 s for each upper-air case, '
+           '52 s for the optics, 854 s for the sky\'s scattering and 120 s for the ledger '
+           '(lab/validation/curved_air_table.json, costs)')
 
 
 @dataclass(frozen=True)
@@ -270,20 +271,177 @@ def find(store: Path, world: dict, scenario: dict, ts_k: float | None = None) ->
     return checked(target, k)
 
 
-def ledger(store: Path, world: dict, scenario: dict, run: dict, *, ts_k: float | None = None, mode: str = 'full'):
+def ledger(store: Path, world: dict, scenario: dict, run: dict, *, slant_ts_k: float | None,
+           ts_k: float | None = None, mode: str = 'full'):
     """The curved air's terms for a run of the scenario, as the lab's writer takes them (exoplasim.Ledger): the
     store's product laid on the run's level set (twilight.levels_ledger), its terms in `mode` (twilight.table_terms;
-    'full' holds the shells' widening in each layer's sunlight and escape), and the slant factors of the same
-    column, for the air's path and for well-mixed gases."""
+    'full' holds the shells' widening in each layer's sunlight and escape), and the two slant factors, for the
+    water's path and for well-mixed gases. A caller states whose slant factors the run takes, since a run's
+    shortwave calibration is fitted with the factors of one column and holds for those: `slant_ts_k` names that
+    column's ground temperature (slant_factors), or None for the product's own column. The Open Moon's shortwave
+    calibration was fitted with the factors of the column at 294.9 K, so a caller forming its cases names 294.9
+    while the table stands at 301.0 K."""
     from climate.gcm import twilight as tw
     from . import exoplasim as ex
     level_set = derive.levels(run, world, scenario)
     target = find(store, world, scenario, ts_k)
     laid = tw.levels_ledger(target / LEDGER, level_set['half_levels'], f'{level_set["count"]}-levels')
-    product = stages.read_json(target / LEDGER)
-    slants = {name: tuple(float(product[block][k]) for k in 'abc')
-              for name, block in (('slant', 'magnification'), ('slant_air', 'magnification_air'))}
+    if slant_ts_k is None:
+        product = stages.read_json(target / LEDGER)
+        slants = {name: tuple(float(product[block][k]) for k in 'abc')
+                  for name, block in (('slant', 'magnification'), ('slant_air', 'magnification_air'))}
+    else:
+        slants = slant_factors(store, world, scenario, slant_ts_k)
     return ex.Ledger(**tw.table_terms(laid, mode), **slants)
+
+
+def slant_factors(store: Path | None, world: dict, scenario: dict, ts_k: float | None = None) -> dict:
+    """The two slant factors of a scenario's column at a ground temperature, each as (a, b, c) of
+    (mu + a) / (mu^2 + b mu + c): `slant` along the water's path and `slant_air` for well-mixed gases, formed as
+    the ledger forms them (twilight.magnification) from the column's water and air by height, and stated to six
+    figures as a ledger's product states them. They take the column alone, with no line optics, so a column whose
+    cases the tools' tree holds needs no product; a column on a case the lab solved reads that case from its
+    product in `store`."""
+    import numpy as np
+    from climate.gcm import twilight as tw
+    _, _, surface = _tools()
+    p = plan(world, scenario, ts_k)
+    if p.to_solve:
+        if store is None:
+            raise DataError(f'the column of {p.scenario} at {p.ts_k:g} K stands on a case the lab solves, which its '
+                            'product in the store holds, and the store is unset')
+        register(p, find(store, world, scenario, p.ts_k) / UPPER_AIR)
+    col, air, _, _ = surface.build(p.column)
+    edges = p.column.planet.radius_m + np.asarray(col['z_m'], float)
+    mass = col['layer_mass_kg_m2']
+    water = mass * tw.water_fraction(col['layer_x_h2o'], air.molar_mass)
+    dz = np.diff(edges)
+    return {name: tuple(tw.rounded(tw.magnification(edges, density / dz))[k] for k in 'abc')
+            for name, density in (('slant', water), ('slant_air', mass))}
+
+
+# Two tables set beside each other, by the rules of lab/validation/curved_air_table_rules.json (`compared`,
+# `tolerances`): the bounds T1 to T9 of the table and C1 to C4 of an upper-air case, as numbers.
+TOLERANCES = dict(escape_term_w_m2=0.02, escape_sum_w_m2=0.02, sunlight_term_w_m2=0.02, sunlight_sum_w_m2=0.02,
+                  net_w_m2=0.02, shape_share=0.005, temperature_k=0.2, slant_share=0.01, covered_share=0.001,
+                  case_temperature_k=0.2, case_tropopause_share=0.01, case_tropopause_k=0.2, case_water_share=0.05,
+                  case_flux_w_m2=0.05)
+SLANT_MU = (0.0, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0)
+
+
+def slant_factor(coefficients, mu):
+    """(mu + a) / (mu^2 + b mu + c), the slant factor patch 07 forms from a ledger's three coefficients."""
+    a, b, c = coefficients
+    return (mu + a) / (mu * mu + b * mu + c)
+
+
+def table_differences(mine: Path, theirs: Path, half_levels, *, mode: str = 'full') -> dict:
+    """Two ledgers' tables on one level set, term by term, `mine` less `theirs`: each ledger's product laid on
+    `half_levels` and read in `mode`. The sunlight's terms as global means, W/m2, at the sunlight `theirs` covers;
+    the escape as patch 07 would apply `mine` at the temperatures `theirs` is stated at; their net; each sunlight
+    term's largest difference over the elevations as a share of its largest value; the stated temperatures; the
+    slant factors at SLANT_MU; the two covered sunlights; and the sha256 of twilight.dat as the lab's writer forms
+    it from each. `within` holds each tolerance of TOLERANCES that the table meets."""
+    import hashlib
+    import numpy as np
+    from climate.gcm import twilight as tw
+    from . import exoplasim as ex
+    sides = {}
+    for name, path in (('mine', Path(mine)), ('theirs', Path(theirs))):
+        product = stages.read_json(path)
+        terms = tw.table_terms(tw.levels_ledger(path, half_levels, 'compared'), mode)
+        slants = {kind: tuple(float(product[block][k]) for k in 'abc')
+                  for kind, block in (('slant', 'magnification'), ('slant_air', 'magnification_air'))}
+        text = ex.twilight_table(ex.Ledger(**terms, **slants), len(terms['layers']))
+        sides[name] = dict(terms=terms, slants=slants, covered=float(product['sunlight']['covered_w_m2']),
+                           sha256=hashlib.sha256(text.encode()).hexdigest(), ledger_sha256=stages.sha256_file(path),
+                           channels={k: product['channels'][k] for k in ('count', 'solved', 'batches')},
+                           continued=len(product['channels'].get('continued_orders', [])))
+    a, b = sides['mine'], sides['theirs']
+    if a['terms']['elevation_deg'] != b['terms']['elevation_deg']:
+        raise DataError('the two tables stand on other solar elevations, so their terms are read apart')
+    grid = np.radians(a['terms']['elevation_deg'])
+    sun = b['covered']
+    fields = lambda t: np.vstack([t['ground'], *t['layers']])                 # the ground, then the layers, top first
+    fa, fb = fields(a['terms']), fields(b['terms'])
+    mean = lambda f: sun / 4.0 * tw.sphere_share(f.T, grid)
+    ga, gb = mean(fa), mean(fb)
+    shape = np.abs(fa - fb).max(1) / np.abs(fb).max(1)
+    la, lb = np.array(a['terms']['escape_w_m2']), np.array(b['terms']['escape_w_m2'])
+    ta, tb = np.array(a['terms']['escape_temperature_k']), np.array(b['terms']['escape_temperature_k'])
+    applied = la * (tb / ta) ** 4 - lb
+    mu = np.array(SLANT_MU)
+    slant = {kind: dict(mine=list(slant_factor(a['slants'][kind], mu)),
+                        theirs=list(slant_factor(b['slants'][kind], mu)),
+                        coefficients=dict(mine=list(a['slants'][kind]), theirs=list(b['slants'][kind])))
+             for kind in ('slant', 'slant_air')}
+    for kind in slant:
+        slant[kind]['relative'] = list(np.array(slant[kind]['mine']) / np.array(slant[kind]['theirs']) - 1.0)
+    out = dict(
+        mode=mode, half_levels=[float(x) for x in half_levels], elevations=len(grid), sunlight_at_the_beam_w_m2=sun,
+        rows=['ground', *(f'layer {k + 1}' for k in range(len(a['terms']['layers'])))],
+        sunlight=dict(mine_w_m2=list(ga), theirs_w_m2=list(gb), difference_w_m2=list(ga - gb),
+                      sum=dict(mine=float(ga.sum()), theirs=float(gb.sum()), difference=float((ga - gb).sum())),
+                      shape_share=list(shape)),
+        escape=dict(rows=[*(f'layer {k + 1}' for k in range(la.size - 1)), 'ground'],
+                    mine_w_m2=list(la), theirs_w_m2=list(lb), plain_difference_w_m2=list(la - lb),
+                    mine_k=list(ta), theirs_k=list(tb), temperature_difference_k=list(ta - tb),
+                    as_applied_w_m2=list(applied),
+                    sum=dict(mine=float(la.sum()), theirs=float(lb.sum()), as_applied=float(applied.sum()))),
+        net_w_m2=float((ga - gb).sum() - applied.sum()),
+        slant=slant,
+        covered_sunlight_w_m2=dict(mine=a['covered'], theirs=b['covered'], relative=a['covered'] / b['covered'] - 1.0),
+        channels=dict(mine=dict(a['channels'], continued=a['continued']),
+                      theirs=dict(b['channels'], continued=b['continued'])),
+        twilight_dat_sha256=dict(mine=a['sha256'], theirs=b['sha256']),
+        ledger_sha256=dict(mine=a['ledger_sha256'], theirs=b['ledger_sha256']))
+    t = TOLERANCES
+    largest = lambda x: float(np.abs(np.asarray(x, float)).max())
+    out['largest'] = dict(
+        escape_term_w_m2=largest(applied), escape_sum_w_m2=abs(float(applied.sum())),
+        sunlight_term_w_m2=largest(ga - gb), sunlight_sum_w_m2=abs(float((ga - gb).sum())),
+        net_w_m2=abs(out['net_w_m2']), shape_share=largest(shape), temperature_k=largest(ta - tb),
+        slant_share=max(largest(slant[kind]['relative']) for kind in slant),
+        covered_share=abs(out['covered_sunlight_w_m2']['relative']))
+    out['within'] = {name: bool(value <= t[name]) for name, value in out['largest'].items()}
+    return out
+
+
+def case_differences(mine: Path, theirs: Path, name: str, their_name: str | None = None) -> dict:
+    """Two solves of an upper-air case, `mine` less `theirs`, each a folder that holds `profiles/<name>.csv` and
+    `cases/<name>.json`: the temperature at each level above the tropopause, the tropopause, the water above it
+    and the summary's fluxes, with what TOLERANCES holds of them."""
+    import csv
+    import numpy as np
+    sides = {}
+    for side, (root_, case) in (('mine', (Path(mine), name)), ('theirs', (Path(theirs), their_name or name))):
+        rows = list(csv.DictReader((root_ / 'profiles' / f'{case}.csv').read_text().splitlines()))
+        sides[side] = dict(p=np.array([float(r['p_pa']) for r in rows]), t=np.array([float(r['t_k']) for r in rows]),
+                           summary=stages.read_json(root_ / 'cases' / f'{case}.json'))
+    a, b = sides['mine'], sides['theirs']
+    if a['p'].size != b['p'].size or float(np.abs(a['p'] / b['p'] - 1.0).max()) > 1e-3:
+        raise DataError('the two cases stand on other levels, so their temperatures are read apart')
+    above = b['p'] < b['summary']['tropopause_pa']
+    dt = a['t'] - b['t']
+    worst = int(np.abs(np.where(above, dt, 0.0)).argmax())
+    largest = float(np.abs(dt[above]).max())
+    get = lambda key: (float(a['summary'][key]), float(b['summary'][key]))
+    out = dict(levels=int(a['p'].size), levels_above_the_tropopause=int(above.sum()),
+               temperature=dict(largest_difference_k=largest, at_pa=float(b['p'][worst]) if largest > 0.0 else None,
+                                mean_difference_k=float(dt[above].mean()),
+                                largest_below_the_tropopause_k=float(np.abs(dt[~above]).max())),
+               summary={key: dict(mine=get(key)[0], theirs=get(key)[1], difference=get(key)[0] - get(key)[1])
+                        for key in ('tropopause_pa', 'tropopause_k', 'stratospheric_h2o', 'olr', 'asr', 'net_toa',
+                                    't_100pa', 't_1pa', 't_top', 'outer_iterations', 'seconds')})
+    s, t = out['summary'], TOLERANCES
+    out['largest'] = dict(
+        case_temperature_k=out['temperature']['largest_difference_k'],
+        case_tropopause_share=abs(s['tropopause_pa']['difference'] / s['tropopause_pa']['theirs']),
+        case_tropopause_k=abs(s['tropopause_k']['difference']),
+        case_water_share=abs(s['stratospheric_h2o']['difference'] / s['stratospheric_h2o']['theirs']),
+        case_flux_w_m2=max(abs(s['olr']['difference']), abs(s['asr']['difference'])))
+    out['within'] = {key: bool(value <= t[key]) for key, value in out['largest'].items()}
+    return out
 
 
 def register(p: Plan, upper_air: Path) -> None:

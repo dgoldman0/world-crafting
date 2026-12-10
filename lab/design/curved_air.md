@@ -38,22 +38,45 @@ store, so a machine that holds the code alone computes it and finds the product 
    `MKL_NUM_THREADS` at 1, as the lab's jobs set them. A build stopped midway resumes from the cases, the optics
    and the sky batches it holds.
 4. The caller of the case writer forms the run's calibrations with
-   `curved_air.ledger(store, world, scenario, run, ts_k=<T>)`. It lays the product on the run's own level set, in
-   under a second, and returns the writer's `Ledger`: the terms in the `full` mode, the half levels the writer
-   checks them against, and the slant factors of the same column.
+   `curved_air.ledger(store, world, scenario, run, ts_k=<T>, slant_ts_k=<T or None>)`. It lays the product on the
+   run's own level set, in under a second, and returns the writer's `Ledger`: the terms in the `full` mode, the
+   half levels the writer checks them against, and the two slant factors, whose column the caller must state (the
+   next section).
 
-The steps of a build, with what each cost for the 301.0 K column in Terluna's logs of 19 October 2026 on four
-threads of the laptop [read]; the lab's own times replace them in this table once its build is recorded:
+The steps of a build, with what each cost for the Open Moon's column at 301.0 K: in the lab's build of 10
+December 2026 on six threads of the compute machine at nice 10 [code; `lab/validation/curved_air_table.json`,
+`costs`], and in Terluna's logs of 19 October 2026 on four threads of the laptop [read]:
 
-| Step | Tool | Cost in Terluna's record |
-|---|---|---|
-| An upper-air case at a stored ground temperature | `atmosphere/middle_atmosphere` (`equilibrium.Solver`) on the lab's gas tables | 681 s on four cores, a case |
-| The column's line optics: visible at 0.025 cm⁻¹, near infrared, longwave | `illumination/sky/solved_optics.py`, `twilight.near_infrared_optics`, `longwave_optics` | 34 s, 32 s and about 42 s |
-| The multiple scattering of 267 channels in 12 batches | `illumination/sky/solved_transport.py` under numba | 2,346 s on four threads |
-| The ledger: the beam channels, the two-stream columns, the infrared's tracing | `twilight.ledger` | 345 s on one process |
-| The laying on a level set | `twilight.levels_ledger`, `table_terms` | Under a second |
+| Step | Tool | The lab's build | Terluna's record |
+|---|---|---|---|
+| An upper-air case at a stored ground temperature | `atmosphere/middle_atmosphere` (`equilibrium.Solver`) on the lab's gas tables | 92 s, one case | 681 s, a case |
+| The column's line optics: near infrared, longwave, visible at 0.025 cm⁻¹ | `twilight.near_infrared_optics`, `longwave_optics`, `illumination/sky/solved_optics.py` | 52 s | 34 s, 32 s and about 42 s |
+| The multiple scattering of 267 channels in 12 batches | `illumination/sky/solved_transport.py` under numba | 854 s | 2,346 s |
+| The ledger: the beam channels, the two-stream columns, the infrared's tracing | `twilight.ledger` | 120 s | 345 s |
+| The laying on a level set | `twilight.levels_ledger`, `table_terms` | Under a second | Under a second |
 
-The caches of a column, about 1.0 GB, lie in `caches/curved-air/` of the store, each by its own key.
+The build took 18.6 minutes in all. The caches of a column, 1.04 GB, lie in `caches/curved-air/` of the
+store, each by its own key, and the product holds 0.85 MB.
+
+A machine that builds holds, beside the code: the lab's environment with numba (`lab/requirements.txt`); the line
+model's inputs, 62 files of 329 MB, and the middle atmosphere's, 25 files of 1.2 MB, each restored into the code
+folder and checked by its `fetch_inputs`; and the gas tables' whole grid in the store. The line model keeps its
+own caches of line lists in the code folder, 0.8 GB more after this build, outside the store and the key.
+
+## The slant factors and the shortwave calibration
+
+The two slant factors stretch the absorber paths of PlaSim's own shortwave at the low Sun, one along the water's
+path and one for well-mixed gases, and a run's shortwave calibration, its Rayleigh and water multipliers, is fitted
+with them in place. Terluna refitted the Open Moon's calibration with the factors of its first ledger, on the
+column at 294.9 K, and kept those factors when its table moved to the column at 301.0 K (its runner at 33652197,
+`SLANT_PRODUCT`) [read]. The lab's writer therefore takes the factors of the column its caller names
+(`curved_air.ledger(..., slant_ts_k=<T>)`, `curved_air.slant_factors`), or the product's own where the caller
+states None; the argument has no default, so that every caller chooses. The factors take the column alone, with no line optics: the column at 294.9 K that the lab's description
+gives returns the first ledger's six coefficients to their six figures [calc; `lab/tests/test_curved_air.py`].
+A caller forming the Open Moon's cases names 294.9 K for as long as their shortwave calibration is the one fitted
+with those factors; no study file states it yet, and the lab's Open Moon cases so far were prepared by scripts
+outside the repository. A refit of that calibration with the factors of the 301.0 K column would let the table and the factors
+stand on one column; it is a separate piece of work with its own runs [prop].
 
 ## What the lab's description supplies
 
@@ -96,22 +119,37 @@ What a study of another world would need, in the order the plan refuses it:
    `near_infrared_optics`, the upper-air solver's `Sunlight`). The lab's `sunlight.py` already holds a star's
    spectrum for the GCM. A change of code with its tests; no machine time.
 2. **Its upper-air cases.** One at each stored temperature that brackets the ledger's, two for most temperatures,
-   each a solve of the middle atmosphere's column: 681 s on four cores for the Moon's in Terluna's record. The
+   each a solve of the middle atmosphere's column: 92 s on six processes for the Moon's at 308 K. The
    solver holds oxygen, hydrogen and nitrogen photochemistry in N2–O2 air with water and CO2, the Gaean class; an
    air of another majority gas lies beyond it. Its correlated-k tables span 0.1 Pa to 3.2 × 10⁵ Pa, 100 to 375 K
    and water up to half the air, and a layer beyond them stops the solve.
 3. **Its gases' line data.** The line model reads HITRAN's lines of water, CO2 and O2 with the collision-induced
-   pairs and the MT_CKD continuum, which the store's inputs hold. A gas beyond those needs its line list, its
+   pairs and the MT_CKD continuum, which its restored inputs hold. A gas beyond those needs its line list, its
    partition sums and its pairs, each a dataset with its licence review, and the registry's air class holds a run
    of such an air back before the ledger does.
 4. **Its ground.** An albedo other than 0.1 for the sky's solve is a setting of the solve; the ledger's ground term
    is stated over that albedo (`notes/reference_radiation.md`, section 2.5).
-5. **The build's machine time.** The steps of the table above for each ledger: about an hour on four threads by
-   Terluna's record, with about 1.0 GB of caches. A second ledger of the same column at another level set costs
+5. **The build's machine time.** The steps of the table above for each ledger: about 19 minutes on six threads
+   of the compute machine, with 1.0 GB of caches. A second ledger of the same column at another level set costs
    nothing more, since the laying reads the product.
 6. **Whether it needs a ledger at all.** The terms scale with the air's height against the radius. The reach
    report's Chapman horizon (`lab/design/world_spec.md`, the derived quantities) sizes that before a build is
    asked.
+
+## The Open Moon's table beside Terluna's
+
+The lab built the Open Moon's product at 301.0 K on 10 December 2026 and set its table, on the fifteen levels in
+the full mode, beside the table of Terluna's ledger on the same column, by rules committed beforehand
+(`lab/validation/curved_air_table_rules.json`, `curved_air_table.json`) [calc]. The verdict is "within": every
+number of the table equals Terluna's at the six figures the products keep, where the rules allow 0.02 W/m² in each
+term and in each sum. The lab's upper-air case at 308 K equals Terluna's stored case in its temperatures at the
+six figures of the profile table; its unrounded summary stands 2.1 × 10⁻⁸ K off at the top and 3.6 × 10⁻¹⁰ W/m²
+off in the outgoing infrared, and 8 of its 27 columns differ in some rows, seven trace species of at most 10⁻²⁰ of
+the air in their sixth figure and the ultraviolet's heating, which changes sign in one layer, by at most 2e-08 K a day. The two ledgers differ in
+4 of the 49,240 numbers both state beside the solver's seconds, each in a shell's last figure. The `twilight.dat` that the writer forms, 2,872
+numbers, is byte for byte the one the runs of 10 December read (sha256 a74f3d64…6646): an equality that the rules
+asked of nothing and that their prediction denied. The comparison sets two calculations of one method beside each
+other and validates neither against the Moon.
 
 ## Limits
 

@@ -1,9 +1,13 @@
 """Tests of the curved-air ledger as a product of the lab (worldlab/curved_air.py): the plan a world and a scenario
 of the lab give, what the plan refuses, the key, a product found and checked in a store, and the terms the writer
 takes on a run's levels, on small cases that run anywhere; a stand-in product holds the ledger in the tools' tree,
-and the build's filing is run with the tools' computations stubbed.
+and the build's filing is run with the tools' computations stubbed. Where the store holds the lab's own product of
+the Open Moon at 301.0 K under this code's key, the product and the table the writer forms from it are read against
+their record (lab/validation/curved_air_table.json), and where Terluna's checkout stands as well, the table and the
+case are set beside Terluna's within the tolerances of lab/validation/curved_air_table_rules.json.
 """
 import copy
+import hashlib
 import json
 import shutil
 
@@ -15,6 +19,7 @@ from climate.gcm import twilight as tw
 from worldlab import curved_air as ca
 from worldlab import derive, exoplasim as ex, stages
 from worldlab.data import DataError
+from worldlab.roots import root
 from worldlab.spec import LAB, Library, SpecError
 
 LIB = Library()
@@ -23,6 +28,8 @@ DEFAULTS = LIB.defaults('exoplasim/defaults')
 FIFTEEN = {**DEFAULTS, 'levels': {**lv.TERLUNA_OPEN_MOON_LEVELS,
                                   'interfaces_m': list(lv.TERLUNA_OPEN_MOON_LEVELS['interfaces_m'])}}
 TS = 301.0                                     # the ground temperature of the ledger the Open Moon's runs read
+SLANT_TS = 294.9                               # the column whose slant factors their shortwave calibration holds for
+RECORD = LAB / 'validation' / 'curved_air_table.json'
 
 
 def test_the_open_moons_plan_is_the_design_column_from_the_labs_world():
@@ -146,7 +153,9 @@ def test_the_writer_takes_the_ledger_on_the_runs_levels_with_its_slant_factors(t
     stand_in(tmp_path, ca.plan(MOON, OPEN_MOON, TS))
     product = json.loads(tw.OUT.read_text())
     level_set = derive.levels(FIFTEEN, MOON, OPEN_MOON)
-    ledger = ca.ledger(tmp_path, MOON, OPEN_MOON, FIFTEEN, ts_k=TS)
+    ledger = ca.ledger(tmp_path, MOON, OPEN_MOON, FIFTEEN, ts_k=TS, slant_ts_k=None)
+    with pytest.raises(TypeError, match='slant_ts_k'):                    # every caller states whose slant factors
+        ca.ledger(tmp_path, MOON, OPEN_MOON, FIFTEEN, ts_k=TS)
     assert isinstance(ledger, ex.Ledger) and len(ledger.layers) == level_set['count'] == 15
     assert ledger.half_levels == tuple(level_set['half_levels'])
     ex.laid_on(ledger.half_levels, level_set, "the ledger's terms")
@@ -154,15 +163,108 @@ def test_the_writer_takes_the_ledger_on_the_runs_levels_with_its_slant_factors(t
     assert ledger.slant_air == tuple(product['magnification_air'][k] for k in 'abc')
     laid = tw.levels_ledger(tw.OUT, level_set['half_levels'], 'fifteen')
     assert ledger.escape_w_m2 == tw.table_terms(laid, 'full')['escape_w_m2'] and len(ledger.escape_w_m2) == 16
-    curved = ca.ledger(tmp_path, MOON, OPEN_MOON, FIFTEEN, ts_k=TS, mode='curved')
+    # the slant factors of another column, the one a run's shortwave calibration was fitted with
+    other = ca.ledger(tmp_path, MOON, OPEN_MOON, FIFTEEN, ts_k=TS, slant_ts_k=294.9)
+    assert (other.slant, other.slant_air) == tuple(ca.slant_factors(None, MOON, OPEN_MOON, 294.9).values())
+    assert other.layers == ledger.layers and other.escape_w_m2 == ledger.escape_w_m2
+    curved = ca.ledger(tmp_path, MOON, OPEN_MOON, FIFTEEN, ts_k=TS, slant_ts_k=None, mode='curved')
     assert sum(curved.escape_w_m2) < sum(ledger.escape_w_m2) and curved.ground == ledger.ground
     text = ex.twilight_table(ledger, 15)
     assert len(text.splitlines()) == len(ledger.elevation_deg) + 3
     # on the released ten the run reads the product's own layers
-    ten = ca.ledger(tmp_path, MOON, OPEN_MOON, DEFAULTS, ts_k=TS)
+    ten = ca.ledger(tmp_path, MOON, OPEN_MOON, DEFAULTS, ts_k=TS, slant_ts_k=None)
     assert len(ten.layers) == 10 and np.allclose(ten.half_levels, lv.plasim_half())
     lw = product['longwave']['gcm_layers']
     assert np.allclose(ten.escape_w_m2[:10], np.add(lw['curved'], lw['cone']), atol=5e-5)
+
+
+def test_the_slant_factors_of_a_column_are_the_labs_to_compute(tmp_path):
+    """The column at 294.9 K that the lab's description gives returns the slant factors of the ledger in the tools'
+    tree, to the six figures a product states, from the column alone; a column on a case the lab solves reads that
+    case from its product."""
+    found = ca.slant_factors(None, MOON, OPEN_MOON, 294.9)
+    product = json.loads(tw.OUT.read_text())
+    assert found == dict(slant=tuple(product['magnification'][k] for k in 'abc'),
+                         slant_air=tuple(product['magnification_air'][k] for k in 'abc'))
+    assert found['slant'] == (0.184013, 0.170061, 0.0135932)
+    mu = np.array(ca.SLANT_MU)
+    water, air = ca.slant_factor(found['slant'], mu), ca.slant_factor(found['slant_air'], mu)
+    assert water[-1] == pytest.approx(1.0, abs=2e-3) and air[-1] == pytest.approx(1.0, abs=2e-3)   # 1 overhead
+    assert water[0] == pytest.approx(13.537, abs=1e-3) and air[0] == pytest.approx(7.142, abs=1e-3)   # the horizon
+    with pytest.raises(DataError, match='the store is unset'):
+        ca.slant_factors(None, MOON, OPEN_MOON, TS)
+    with pytest.raises(DataError, match='holds no curved-air ledger'):
+        ca.slant_factors(tmp_path, MOON, OPEN_MOON, TS)
+
+
+def test_two_tables_are_set_beside_each_other_by_the_rules(tmp_path):
+    """A ledger beside itself differs in nothing and meets every tolerance; one whose escape by shell is a tenth
+    of a per cent larger, whose stated temperatures are a kelvin warmer and whose water path is 2% longer fails
+    the escape's, the temperatures' and the slant's and meets the sunlight's."""
+    half = derive.levels(FIFTEEN, MOON, OPEN_MOON)['half_levels']
+    same = ca.table_differences(tw.OUT, tw.OUT, half)
+    assert all(same['within'].values()) and max(same['largest'].values()) == 0.0
+    assert same['twilight_dat_sha256']['mine'] == same['twilight_dat_sha256']['theirs']
+    assert same['rows'][0] == 'ground' and len(same['rows']) == 16 == len(same['escape']['rows'])
+    assert set(same['within']) == {k for k in ca.TOLERANCES if not k.startswith('case_')}
+    product = json.loads(tw.OUT.read_text())
+    shells = product['longwave']['shells']
+    shells['cone'] = [1.001 * x for x in shells['cone']]
+    shells['curved'] = [1.001 * x for x in shells['curved']]
+    shells['temperature_k'] = [x + 1.0 for x in shells['temperature_k']]
+    product['magnification']['a'] *= 1.02
+    other = tmp_path / 'other.json'
+    other.write_text(json.dumps(product))
+    apart = ca.table_differences(other, tw.OUT, half)
+    lw = apart['escape']
+    assert lw['sum']['mine'] == pytest.approx(1.001 * (lw['sum']['theirs'] - lw['theirs_w_m2'][-1])
+                                              + lw['theirs_w_m2'][-1], rel=1e-6)       # six-figure terms
+    assert apart['largest']['temperature_k'] == pytest.approx(1.0, abs=1e-9)
+    assert lw['sum']['as_applied'] < -0.1                                  # the warmer rows, applied at the cooler
+    assert apart['within'] == dict(escape_term_w_m2=False, escape_sum_w_m2=False, sunlight_term_w_m2=True,
+                                   sunlight_sum_w_m2=True, net_w_m2=False, shape_share=True, temperature_k=False,
+                                   slant_share=False, covered_share=True)
+    assert apart['twilight_dat_sha256']['mine'] != apart['twilight_dat_sha256']['theirs']
+    assert apart['slant']['slant_air']['relative'] == [0.0] * len(ca.SLANT_MU)
+    # the sunlight's side: the curved light by shell half a per cent larger, and the covered sunlight 0.2% larger
+    product = json.loads(tw.OUT.read_text())
+    product['cm1_term']['shells'] = [[1.005 * x for x in row] for row in product['cm1_term']['shells']]
+    product['sunlight']['covered_w_m2'] *= 1.002
+    other.write_text(json.dumps(product))
+    lit = ca.table_differences(other, tw.OUT, half)
+    assert lit['sunlight']['sum']['difference'] > 0.02 and lit['sunlight']['difference_w_m2'][0] == 0.0   # the ground's
+    assert 0.004 < lit['largest']['shape_share'] <= 0.005            # the layers' share of the curved light's 0.5%
+    assert lit['largest']['covered_share'] == pytest.approx(0.002, rel=1e-6)
+    assert lit['within'] == dict(escape_term_w_m2=True, escape_sum_w_m2=True, sunlight_term_w_m2=True,
+                                 sunlight_sum_w_m2=False, net_w_m2=False, shape_share=True, temperature_k=True,
+                                 slant_share=True, covered_share=False)
+
+
+def test_two_solves_of_a_case_are_set_beside_each_other_by_the_rules(tmp_path):
+    from illumination.surface_light import model as surface
+    name = 'moon_1.2atm_titania_stack_ts298'
+    same = ca.case_differences(surface.MIDDLE, surface.MIDDLE, name)
+    assert all(same['within'].values()) and same['levels'] == 100 and same['levels_above_the_tropopause'] > 50
+    for sub in ('profiles', 'cases'):
+        (tmp_path / sub).mkdir()
+    summary = json.loads((surface.MIDDLE / 'cases' / f'{name}.json').read_text())
+    lines = (surface.MIDDLE / 'profiles' / f'{name}.csv').read_text().splitlines()
+    head = lines[0].split(',')
+    p, t = head.index('p_pa'), head.index('t_k')
+    warmed = [lines[0]]
+    for line in lines[1:]:
+        cells = line.split(',')
+        if float(cells[p]) < summary['tropopause_pa']:
+            cells[t] = f'{float(cells[t]) + 0.3:.6g}'
+        warmed.append(','.join(cells))
+    (tmp_path / 'profiles' / 'warmed.csv').write_text('\n'.join(warmed) + '\n')
+    (tmp_path / 'cases' / 'warmed.json').write_text(json.dumps(dict(summary, olr=summary['olr'] + 0.01)))
+    apart = ca.case_differences(tmp_path, surface.MIDDLE, 'warmed', name)
+    assert apart['temperature']['largest_difference_k'] == pytest.approx(0.3, abs=2e-3)
+    assert apart['temperature']['largest_below_the_tropopause_k'] == 0.0
+    assert apart['within'] == dict(case_temperature_k=False, case_tropopause_share=True, case_tropopause_k=True,
+                                   case_water_share=True, case_flux_w_m2=True)
+    assert apart['summary']['olr']['difference'] == pytest.approx(0.01)
 
 
 def test_a_build_files_the_cases_the_ledger_and_the_record_read_only(tmp_path, monkeypatch):
@@ -172,8 +274,10 @@ def test_a_build_files_the_cases_the_ledger_and_the_record_read_only(tmp_path, m
     from illumination.surface_light import model as surface
     monkeypatch.setattr(surface, 'STORED_ELSEWHERE', {})
     monkeypatch.setattr(surface, 'COLUMNS', dict(surface.COLUMNS))
-    monkeypatch.delenv(tw.CACHE_VARIABLE, raising=False)
+    monkeypatch.setenv(tw.CACHE_VARIABLE, str(tmp_path / 'elsewhere'))      # restored once the test ends, as is
+    monkeypatch.setenv('NUMBA_NUM_THREADS', '2')                             # the solver's count of threads
     monkeypatch.setattr(tw, 'PROCESSES', tw.PROCESSES)
+    monkeypatch.setattr(ca, '_solver_versions', lambda: dict(numba='stub', llvmlite='stub', threads=2))
     calls = []
 
     def solve_case(case, out, *, store, processes, log=print):
@@ -219,3 +323,82 @@ def test_a_build_files_the_cases_the_ledger_and_the_record_read_only(tmp_path, m
     assert ca.build(tmp_path, MOON, OPEN_MOON, TS, processes=2) == target and calls == []
     for path in [target, *target.rglob('*')]:                               # so that pytest clears its folder
         path.chmod(0o755 if path.is_dir() else 0o644)
+
+
+# The lab's own product of the Open Moon, in this machine's store.
+
+def the_product():
+    """The store and the folder of the Open Moon's product under this code's key, or a skip where the store is unset
+    or holds no product of that key. A product that fails its record's check fails the test."""
+    store = root('store')
+    if store is None:
+        pytest.skip('the store is unset (lab/local.example.toml)')
+    try:
+        return store, ca.find(store, MOON, OPEN_MOON, TS)
+    except DataError as refused:
+        if 'holds no curved-air ledger' in str(refused):
+            pytest.skip("the store holds no curved-air ledger of the Open Moon at 301.0 K under this code's key")
+        raise
+
+
+@pytest.fixture
+def registrations(monkeypatch):
+    """The column builder's registrations of cases and columns, restored once a test that reads a product ends."""
+    from illumination.surface_light import model as surface
+    monkeypatch.setattr(surface, 'STORED_ELSEWHERE', {})
+    monkeypatch.setattr(surface, 'COLUMNS', dict(surface.COLUMNS))
+
+
+def test_the_tolerances_in_the_code_are_the_records():
+    assert json.loads(RECORD.read_text())['rules']['tolerances'] == ca.TOLERANCES
+
+
+def test_the_open_moons_product_and_its_table_stand_as_recorded(registrations):
+    """The product that the lab built on 10 December 2026: its files as its record and the validation record state
+    them, a ledger of the lab's own column with every sky batch converged, and the table that the writer forms from
+    it on the fifteen levels, with the slant factors of the column at 294.9 K, byte for byte the lab's own of
+    record."""
+    store, target = the_product()
+    stated = json.loads(RECORD.read_text())
+    record = stages.read_json(target / ca.RECORD)
+    if record['key'] != stated['product']['key']:
+        pytest.skip('the validation record was read on a product of another key, built by other code')
+    assert record['files'] == stated['product']['files'] and record['schema'] == ca.SCHEMA
+    assert [c['source'] for c in record['read_set']['upper_air']] == ['tree', 'solve']
+    product = stages.read_json(target / ca.LEDGER)
+    assert product['schema'] == tw.SCHEMA and product['column_name'] == 'moon_1.2atm_ts301'
+    assert product['column']['planet']['radius_m'] == 1737400.0 and product['channels']['orders_converged'] is True
+    assert set(product['column']['source']['stored_cases']) == {c['case'] for c in record['read_set']['upper_air']}
+    ledger = ca.ledger(store, MOON, OPEN_MOON, FIFTEEN, ts_k=TS, slant_ts_k=SLANT_TS)
+    text = ex.twilight_table(ledger, 15)
+    written = stated['the_writer']['twilight_dat']['the_labs']
+    assert hashlib.sha256(text.encode()).hexdigest() == written['sha256'] and len(text.encode()) == written['bytes']
+    assert sum(ledger.escape_w_m2) == pytest.approx(stated['the_table']['escape']['sum']['mine'], rel=1e-6)
+    runs = stated['the_writer']['slant_factors']                           # the factors the runs read, as recorded
+    assert list(ledger.slant) == runs['slant']['the_runs'] and list(ledger.slant_air) == runs['slant_air']['the_runs']
+    assert product['column']['source']['stored_case_tables']['moon_1.2atm_titania_stack_ts308'] == record['files'][
+        'upper_air/profiles/moon_1.2atm_titania_stack_ts308.csv']['sha256'][:16]
+    own = ca.slant_factors(store, MOON, OPEN_MOON, TS)                     # the product's own column, on its case
+    assert own == dict(slant=tuple(product['magnification'][k] for k in 'abc'),
+                       slant_air=tuple(product['magnification_air'][k] for k in 'abc'))
+
+
+def test_the_labs_table_and_case_stand_within_the_rules_beside_terlunas(registrations):
+    """The comparison of record, made again where Terluna's checkout stands: each tolerance of the rules holds for
+    the table on the fifteen levels and for the upper-air case at 308 K."""
+    _, target = the_product()
+    terluna = root('terluna')
+    theirs = None if terluna is None else terluna / 'climate' / 'results' / 'gcm' / 'twilight_301k.json'
+    if theirs is None or not theirs.is_file():
+        pytest.skip("Terluna's checkout, with its ledger on the 301.0 K column, is absent (lab/local.example.toml)")
+    half = derive.levels(FIFTEEN, MOON, OPEN_MOON)['half_levels']
+    table = ca.table_differences(target / ca.LEDGER, theirs, half)
+    assert all(table['within'].values()), table['largest']
+    assert table['ledger_sha256']['mine'] != table['ledger_sha256']['theirs']      # two files, two calculations
+    case = ca.case_differences(target / ca.UPPER_AIR, terluna / 'atmosphere' / 'middle_atmosphere' / 'results',
+                               'moon_1.2atm_titania_stack_ts308')
+    assert all(case['within'].values()), case['largest']
+    stated = json.loads(RECORD.read_text())
+    if stated['product']['key'] == stages.read_json(target / ca.RECORD)['key']:
+        assert stated['verdict']['table_within'] == table['within']
+        assert stated['verdict']['case_within'] == case['within']

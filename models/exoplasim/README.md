@@ -479,7 +479,8 @@ ledger, as before (`lab/design/terluna_fixes.md`, row 10). The ledger itself is 
   counts the night's twilight twice, as every Terluna run with the twilight before 8 November did.
 - Untested anywhere: a run past the tests' 96 steps; a run restarted with either switch on, though the patches keep
   nothing between steps that the next step reads; either switch in a test on a ledger laid on a level set other
-  than the released ten, which the lab lays since 10 December 2026 (`lab/worldlab/curved_air.py`, `ledger`); ranks other than four; and PlaSim compiled in single precision.
+  than the released ten, which the lab lays since 10 December 2026 (`lab/worldlab/curved_air.py`, `ledger`); ranks
+  other than four; and PlaSim compiled in single precision.
 
 **Choices made in the port,** where the lab's form differs from Terluna's or the design left it open:
 
@@ -2312,7 +2313,13 @@ product of its store. `curved_air.ledger` lays that product on a run's level set
 `levels_ledger` shares the ledger's terms by shell among the set's layers by their overlap in σ, as the ledger
 shares them among the released ten; `table_terms` gives the curved light and the curved escape, with the shells'
 widening in each layer's sunlight and escape in the `full` mode that Terluna's runs have read since 14 October
-2026; and the two slant factors are those of the same product's column. From the ledger in the lab's tree on the
+2026; and the two slant factors are those of the column the caller names, or the product's own where it states so.
+For the Open Moon's cases the caller names the column at 294.9 K, whose factors their shortwave calibration was
+fitted with, so the namelist's slant factors keep the values the runs of 10 December read. The lab's first
+product, the Open Moon's at 301.0 K, stands within the tolerances of rules committed beforehand beside Terluna's
+ledger on the same column (`lab/validation/curved_air_table.json`): every number of its table equals Terluna's at
+the six figures the products keep, so the `twilight.dat` the writer forms from it is byte for byte the one those
+runs read (sha256 a74f3d64…6646), an equality the rules asked of nothing. From the ledger in the lab's tree on the
 released ten the writer returns the design case's table below within its seven figures. `infrared_terms` computes
 the longwave rows anew from the line model for a column.
 

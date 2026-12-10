@@ -626,7 +626,8 @@ ledger's terms.
 
 ### 2.5 Limitations
 
-1. **`orders_converged = false` and its residual** (`twilight.json`; twilight.py, `ledger`, `channels.orders_converged`). Findings:
+1. **`orders_converged = false` and its residual** (`twilight.json`; twilight.py, `ledger`,
+   `channels.orders_converged`). Findings:
    - The batch metadata on the drive (`sky_a6acd69c82efba01_00.npz` … `_11.npz`, `meta`) show the cause. One
      channel of 282, the bluest of batch 1 (366–513 nm), reached the 100-order cap with its last ground increment
      at 2.75×10⁻⁵ of the field, against a 2×10⁻⁵ tolerance. The other 281 converged at orders 8–92.
@@ -670,7 +671,8 @@ ledger's terms.
      by the scaling, with exponents of 7.6, 10.8 and 7.3, and the layers from σ 0.74 down with the ground gain 0.58
      W/m² where the scaling takes 0.08 from them (defect log C31). One path of one run on mean columns: a cooling at
      held relative humidity or a warming is unread.
-5. **Longwave optics from the 0.01 cm⁻¹ grid** (twilight.py, `longwave_optics`), with isothermal layers, LTE and a black ground.
+5. **Longwave optics from the 0.01 cm⁻¹ grid** (twilight.py, `longwave_optics`), with isothermal layers, LTE and
+   a black ground.
    Finding: validate_ck.py:11-14 documents that this grid does not resolve Doppler cores for upper-air cooling, so
    the highest shells' terms inherit that error. The top shell at 0.1 Pa is anomalous: its curved escape is 1.15×
    its curved sunlight, against about 0.5 just below.
@@ -702,7 +704,8 @@ ledger's terms.
      records the fine optics by an absolute path in another worktree (`twilight.json` `inputs`:
      `/home/kir/Documents/Projects/terluna-ecology/...`).
 10. **The PlaSim comparator is pinned to the design run before the bands:** Rayleigh multiplier 2.215, water
-    multiplier 1.356, Earth's magnification (twilight.py, `PLASIM_SOLAR1`, `DESIGN_RAYLEIGH`, `DESIGN_WATER`, `plasim_column`, `plasim`). `pseudo_spherical_minus_plasim` describes
+    multiplier 1.356, Earth's magnification (twilight.py, `PLASIM_SOLAR1`, `DESIGN_RAYLEIGH`, `DESIGN_WATER`,
+    `plasim_column`, `plasim`). `pseudo_spherical_minus_plasim` describes
     that version, not the current standard (2.237, 1.292, lunar slant factors, CO2/O2 bands).
 11. **The exobase check applies only the solar side.**
     - Documented: `atmosphere/middle_atmosphere/curved_light.py` scales the middle atmosphere's 500 nm–5 µm
@@ -749,7 +752,11 @@ ledger's terms.
   W/m² in sum. Since 10 December 2026 the lab makes the table itself (section 3, "The lab's builder";
   `lab/design/curved_air.md`): the upper-air case, the optics, the sky's scattering and the ledger are computed by
   the lab's own tools and filed as a product of its store, and the writer's `Ledger` is laid from that product on a
-  run's levels. `python/climate/gcm/curved_escape.py` lays a column of the model itself on the ledger's shells.
+  run's levels. The lab's first product, the Open Moon's at 301.0 K, stands within the tolerances of rules
+  committed beforehand beside Terluna's ledger on the same column: every number of its table equals Terluna's at
+  the six figures the products keep, and the `twilight.dat` the writer forms is byte for byte the one the runs
+  of 10 December read, an equality the rules asked of nothing (`lab/validation/curved_air_table.json`).
+  `python/climate/gcm/curved_escape.py` lays a column of the model itself on the ledger's shells.
 - **Shortwave**, at the end of `swr` (`twilight_term`, 371-413):
   - The elevation comes from `gmuz`; the `solang` edit keeps the cosine below the horizon (356-364). The terms are
     interpolated linearly in elevation and scaled by zsun = gsol0·gdist2.
@@ -838,8 +845,10 @@ record of the Moon's gravity and pressure, which the lab's `plasim_column` takes
 standard solution of the first design column (`moon_1.2atm_standard.npz`) is absent here, so that column's ledger is
 computed without the production channels' row of its reduction check. The tests cover the pure pieces on small
 cases anywhere (`python/climate/tests/test_twilight.py`, Terluna's own; `test_twilight_levels.py`;
-`lab/tests/test_curved_air.py`); `solve_case`, `build`, `sky_batches` and `finish_orders` are exercised by the
-build of the Open Moon's product alone.
+`lab/tests/test_curved_air.py`, which also runs the build's filing with the computations stubbed); `solve_case`,
+`sky_batches` and `finish_orders` are exercised by the build of the Open Moon's product alone, 18.6 minutes on
+six threads of the compute machine on 10 December 2026: 92 s for the case at 308 K, 52 s for the optics,
+854 s for the sky's twelve batches and 120 s for the ledger (`lab/validation/curved_air_table.json`, `costs`).
 
 **Modules** (Terluna package paths, to go under `python/`):
 
