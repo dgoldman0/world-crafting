@@ -1,13 +1,13 @@
 {
  "schema": "worldlab.validation/0",
- "check": "the clock test: the run without the cold cloud's factors, `nofactors`, repeated with the dynamics on the physics' step (NDYNSTEP = 1, patch 22) and nothing else changed, ten model years at the shield's full light under the table of rows held fixed and the year-end rule; read beside `fixed` and `nofactors` from the yearly reductions. It tests the oscillation study's reading that the event of year 7 in `nofactors` is the first swing of a beat whose clock is PlaSim's dynamics step beside the Sun's. The three predictions that need the winds are owed",
+ "check": "the clock test: the run without the cold cloud's factors, `nofactors`, repeated with the dynamics on the physics' step (NDYNSTEP = 1, patch 22) and nothing else changed, ten model years at the shield's full light under the table of rows held fixed and the year-end rule; read beside `fixed` and `nofactors` from the yearly reductions. It tests the oscillation study's reading that the event of year 7 in `nofactors` is the first swing of a beat whose clock is PlaSim's dynamics step beside the Sun's. The three predictions that need the winds were read afterwards from the run's raw output by the oscillation study's scripts (`the_wind_readings`)",
  "made": "2026-12-10",
  "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
- "evidence": "one run of the lab's GCM at T21 on fifteen levels, ten model years from one start, read beside two earlier runs of the same start, table and sunlight; each difference is a difference of two of the three runs. The readings here come from yearly reductions, which hold no wind: predictions 1, 2 and 6 are unread, and the grading of the outcome stays open until they are read. The run ended its tenth year still cooling. A sensitivity of one model; nothing measured about the Moon",
- "summary": "with the dynamics on the physics' step the event of year 7 is absent from every reading that the yearly reductions give: from year 4 on the net flux at the top changes by at most 0.73 W/m2 from one year to the next, where `nofactors` broke by 4.06 W/m2 between years 6 and 7, and the relative humidity at sigma 0.437 between 90 S and 60 S stays between 0.37 and 0.38 through years 5 to 10, where `nofactors` fell to 0.08. Predictions 3 and 4 hold. The cooling stays: the surface falls by 0.58 to 0.76 K in every year, and year 10 stands at 294.69 K, 3.86 K below `fixed` and 0.56 K above `nofactors`, with a net flux of -3.83 W/m2, so prediction 5 fails; 1.24 to 1.73 K below `fixed` was expected. The run's own line of net flux on surface temperature is formed at 0.38 W/m2 per kelvin and reads a level of 284.6 K. The three settings with the physics' step therefore cool the configuration steadily without the break; whether the drift of the polar wave, the jet's fall and the cells' swing are gone with it is owed to the wind readings",
+ "evidence": "one run of the lab's GCM at T21 on fifteen levels, ten model years from one start, read beside two earlier runs of the same start, table and sunlight; each difference is a difference of two of the three runs. The readings of the record's first commit come from yearly reductions, which hold no wind; predictions 1, 2 and 6 were read afterwards from records that are means over 71.5 hours, and the grading is complete. The run ended its tenth year still cooling. A sensitivity of one model; nothing measured about the Moon",
+ "summary": "with the dynamics on the physics' step the event of year 7 is absent from every reading that the yearly reductions give: from year 4 on the net flux at the top changes by at most 0.73 W/m2 from one year to the next, where `nofactors` broke by 4.06 W/m2 between years 6 and 7, and the relative humidity at sigma 0.437 between 90 S and 60 S stays between 0.37 and 0.38 through years 5 to 10, where `nofactors` fell to 0.08. Predictions 3 and 4 hold. The cooling stays: the surface falls by 0.58 to 0.76 K in every year, and year 10 stands at 294.69 K, 3.86 K below `fixed` and 0.56 K above `nofactors`, with a net flux of -3.83 W/m2, so prediction 5 fails; 1.24 to 1.73 K below `fixed` was expected. The run's own line of net flux on surface temperature is formed at 0.38 W/m2 per kelvin and reads a level of 284.6 K. The three settings with the physics' step therefore cool the configuration steadily without the break. The wind readings, made afterwards, complete the six: the part of the polar wave that drifts once in 9.43 years stands at 0.16 and 0.18 m/s at the two poles against a bound of 2.0, the northern jet holds 17.4 to 18.4 m/s through years 7 to 10 against a bound of 10, and the cells' difference ranges over 12.7 x 10^9 kg/s against a bound of 30, so predictions 1, 2 and 6 hold. By the rules' grading prediction 1 holds and another fails: the drift and the event are gone and the cooling remains",
  "the_questions": {
   "tag": "[calc; int] each answer from the readings below",
-  "does_the_event_of_year_7_return_under_the_physics_step": "by the yearly reductions it stays away through ten years. Prediction 4 holds: the yearly changes of the net flux from year 4 on read +0.73, +0.16, +0.47, -0.25, +0.46, +0.16, +0.26 W/m2, against a bound of 1.5 W/m2 and the -4.06 W/m2 of `nofactors`. Prediction 3 holds: the relative humidity at sigma 0.437 between 90 S and 60 S reads 0.37, 0.38, 0.38, 0.38, 0.38, 0.37 in years 5 to 10, against a bound of 0.35, the 0.42, 0.30, 0.09, 0.08, 0.09, 0.12 of `nofactors` and the 0.46 to 0.48 of `fixed`; it fell from 0.42 to 0.36 between years 1 and 2 and held from there. Between 60 S and 30 S the same level falls slowly, from 0.45 to 0.32, with no year's fall beyond 0.05. By band no year's net flux moves by more than 2.1 W/m2 from year 4 on, where the southern polar band of `nofactors` moved by 15.1 W/m2. Predictions 1, 2 and 6, on the polar wave, the northern jet and the cells' difference, are owed",
+  "does_the_event_of_year_7_return_under_the_physics_step": "by the yearly reductions it stays away through ten years. Prediction 4 holds: the yearly changes of the net flux from year 4 on read +0.73, +0.16, +0.47, -0.25, +0.46, +0.16, +0.26 W/m2, against a bound of 1.5 W/m2 and the -4.06 W/m2 of `nofactors`. Prediction 3 holds: the relative humidity at sigma 0.437 between 90 S and 60 S reads 0.37, 0.38, 0.38, 0.38, 0.38, 0.37 in years 5 to 10, against a bound of 0.35, the 0.42, 0.30, 0.09, 0.08, 0.09, 0.12 of `nofactors` and the 0.46 to 0.48 of `fixed`; it fell from 0.42 to 0.36 between years 1 and 2 and held from there. Between 60 S and 30 S the same level falls slowly, from 0.45 to 0.32, with no year's fall beyond 0.05. By band no year's net flux moves by more than 2.1 W/m2 from year 4 on, where the southern polar band of `nofactors` moved by 15.1 W/m2. Predictions 1, 2 and 6 hold by the wind readings: the polar wave's part at the old clock reads 0.16 and 0.18 m/s, the northern jet 18.4, 18.2, 18.3, 17.4 m/s in years 7 to 10, and the cells' difference ranges over 12.7 x 10^9 kg/s",
   "where_the_run_stands_beside_fixed_and_nofactors": "year 10 stands at 294.69 K, 5.62 K below 300.31 K, 3.86 K below `fixed` and 0.56 K above `nofactors`, with a net flux of -3.83 W/m2 and a cooling of 0.58 K in the last year. Prediction 5 fails: the run stands beyond 2 K from `fixed`, where 1.24 to 1.73 K was expected. Beside `fixed` it runs +0.04, -0.19, -0.53, -0.92, -1.38, -1.83, -2.34, -2.89, -3.39, -3.86 K by year, a distance that grows by 0.3 to 0.6 K in every year from the second; `nofactors` ran +0.17, +0.07, -0.17, -0.45, -0.66, -0.86, -1.44, -2.45, -3.49, -4.42 K. The step's difference, this run less `nofactors`, reaches -0.97 K in year 6 and turns to +0.56 K in year 10, as `nofactors` cools faster after its break. The year-end rule asked for a higher scale in every year, by 0.028 to 0.167, and the bound held the scale at 1.00. The own line is formed over years 3 to 10 at 0.38 W/m2 per kelvin (correlation -0.96) and reads zero net flux at 284.6 K, 15.7 K below the design temperature; the borrowed feedbacks of 0.80 to 1.88 W/m2 per kelvin give 289.9 to 292.7 K. A slope that low carries a level far from the years it was fitted on, so the level is an estimate of a run still 10 K above it by its own line",
   "what_the_step_does_to_rain_and_cloud": "over years 9 and 10 the run rains 1.99 mm/day (2.12 over land, 1.79 over sea), against 2.37 in `fixed` and 2.07 in `nofactors`: -0.37 mm/day beside `fixed` and -0.07 beside `nofactors`, the latter over land alone (-0.13; over sea +0.02, inside twice the yearly spread). Its cover is 0.482 against 0.474 and 0.440, and its cover above sigma 0.4 0.417 against 0.423 and 0.374: the upper cloud that `nofactors` lost in its break stands here. The cloud's longwave effect is 21.43 W/m2 against 22.60 and 19.11, and its shortwave effect -32.17 W/m2 against -28.02 and -29.87. The vapour column is 165 kg/m2 against 228 and 158"
  },
@@ -12422,13 +12422,115 @@
   "tag": "[calc] each written in the rules before the output was opened",
   "1_no_drift_at_the_old_clock": {
    "predicted": "the part that drifts once in 9.426 years stays at or below 2.0 m/s at each pole",
-   "found": null,
-   "outcome": "owed: read by the oscillation study's scripts from this run's raw output"
+   "found": {
+    "part_drifting_once_in_9426_years_m_s_at_86n_and_86s": [
+     0.16328321926300396,
+     0.1757579330195362
+    ],
+    "steady_part_m_s_at_86n_and_86s": [
+     11.108860238693145,
+     10.333449365408088
+    ],
+    "part_at_1022_years_in_the_running_yearly_mean_m_s": [
+     0.07791971940530397,
+     0.0741113576332879
+    ],
+    "residual_m_s": [
+     0.5824962175851283,
+     0.5039982845365887
+    ],
+    "angle_to_the_sun_of_the_yearly_wave_deg": [
+     [
+      107.99975683715823,
+      116.43685510056781
+     ],
+     [
+      -59.772781611681616,
+      -52.61403110415279
+     ]
+    ],
+    "without_the_third_term_m_s": [
+     0.16474662414641406,
+     0.17447759166909693
+    ]
+   },
+   "beside_it_m_s_at_86n_and_86s": {
+    "nofactors": [
+     5.997,
+     11.257
+    ],
+    "fixed": [
+     1.224,
+     1.202
+    ]
+   },
+   "holds": true,
+   "outcome": "holds"
   },
   "2_the_northern_jet_holds": {
    "predicted": "at or above 10 m/s in each of years 7 to 10",
-   "found": null,
-   "outcome": "owed"
+   "index_read": "jet.north of build_indices.py: the largest westerly zonal-mean wind poleward of 30 N over the fifteen levels, by sixth, as the mean of each year's six sixths",
+   "found": {
+    "years_7_to_10_m_s": [
+     18.412676604588828,
+     18.18442641099294,
+     18.251089533170067,
+     17.42125605742137
+    ],
+    "all_ten_years_m_s": [
+     20.76236934661865,
+     19.993397490183515,
+     20.164676396052045,
+     19.643683369954424,
+     18.909790444374085,
+     18.9719796260198,
+     18.412676604588828,
+     18.18442641099294,
+     18.251089533170067,
+     17.42125605742137
+    ]
+   },
+   "beside_it_section_32s_reading": {
+    "what": "the zonal-mean wind at 63.7 N and sigma 0.211, the index `jet.u211_64n` of build_indices.py, by year",
+    "this_run_m_s": [
+     20.402722962697343,
+     19.773462915420534,
+     19.72520710627238,
+     19.27088317871094,
+     18.72352578639984,
+     18.561577304204306,
+     18.187751785914106,
+     17.95496678352356,
+     17.901305961608887,
+     17.355083250999453
+    ],
+    "nofactors_m_s": [
+     20.9790288289388,
+     21.447821474075315,
+     20.37539043426513,
+     18.88365611235301,
+     16.035058999061587,
+     11.416084130605062,
+     3.411251938482747,
+     0.8423639278043993,
+     2.688973127786691,
+     4.437689172228176
+    ],
+    "fixed_m_s": [
+     18.029365428288774,
+     17.58603584766388,
+     17.30396606127421,
+     16.925902390480044,
+     16.91685889561971,
+     17.217480810483295,
+     17.672249261538187,
+     17.800142216682435,
+     18.000252779324846,
+     18.08622603416443
+    ]
+   },
+   "holds": true,
+   "outcome": "holds"
   },
   "3_the_south_stays_moist": {
    "predicted": "at or above 0.35 in each of years 5 to 10",
@@ -12480,17 +12582,272 @@
   },
   "6_the_cells_difference_keeps_a_small_range": {
    "predicted": "below 30 x 10^9 kg/s",
-   "found": null,
-   "outcome": "owed"
+   "found": {
+    "range_1e9_kg_s": 12.738109762701047
+   },
+   "beside_it_1e9_kg_s": {
+    "nofactors": 139.72,
+    "fixed": 9.45
+   },
+   "holds": true,
+   "outcome": "holds"
   },
-  "grading": "open until predictions 1, 2 and 6 are read. Of the three read here, 3 and 4 hold and 5 fails, so the first grade of the rules, all six holding, is excluded. Where prediction 1 holds, the outcome is the second grade in this form: the drift and the event are gone and the cooling remains, so the three settings cool the configuration without the clock. Where prediction 1 fails, the reading of the clock fails by the rules, and the absence of the break here would stand unexplained",
-  "reading": "[int] by these readings the break of `nofactors` belongs to PlaSim's dynamics step: with that step replaced and nothing else changed, the net flux and the southern humidity run without it for ten years. A steady cooling stands in its place: the distance below `fixed` grows in every year from the second, where `nofactors` before its break grew by about 0.2 K a year, and passes the sum of the two earlier readings, the settings' 0.71 to 1.20 K and the step's 0.53 K, in year 6 (1.83 K). Both earlier readings were made under the earlier table, and their sum fails to carry over to the fitted table at full light; which of the two exceeds its reading here, the three settings' or the step's own, is unseparated"
+  "grading": "complete: predictions 1, 2, 3, 4 and 6 hold and prediction 5 fails, so the outcome is the rules' second grade, prediction 1 holding and another failing, in this form: the drift at the old clock, the jet's fall, the cells' swing, the southern drying and the break of the net flux are gone, and the cooling remains, so the three settings cool the configuration without the clock",
+  "reading": "[int] by these readings the break of `nofactors` belongs to PlaSim's dynamics step: with that step replaced and nothing else changed, the net flux and the southern humidity run without it for ten years. A steady cooling stands in its place: the distance below `fixed` grows in every year from the second, where `nofactors` before its break grew by about 0.2 K a year, and passes the sum of the two earlier readings, the settings' 0.71 to 1.20 K and the step's 0.53 K, in year 6 (1.83 K). Both earlier readings were made under the earlier table, and their sum fails to carry over to the fitted table at full light; which of the two exceeds its reading here, the three settings' or the step's own, is unseparated",
+  "grade": "prediction_1_holds_and_another_fails"
  },
  "the_wind_readings": {
-  "tag": "[prop] owed",
-  "owed": "predictions 1, 2 and 6, by the oscillation study's scripts at the hashes that lab/validation/oscillation_hunt.json names, from the raw output of this run",
+  "tag": "[calc] read on 10 December 2026, after this record's first commit, by the oscillation study's agent from the raw output of this run",
+  "what": "predictions 1, 2 and 6, by the oscillation study's scripts at the hashes the rules name and by the method of lab/validation/oscillation_hunt.json",
   "where_the_raw_output_is": "agents/clock_test/runs/nofactors_dyn on the compute machine: MOST.00001 to MOST.00010, 120 records a year, with the vorticity and the divergence (codes 138 and 155) by record",
-  "method": "as the rules fix it: the wave of zonal wavenumber 1 at 86 N and 86 S on sigma 0.119 fitted as a steady part, a part drifting once in 9.426 years and a part drifting once in 1.022 years; the index `jet.north` by year; the range of `cell.diff` over years 1 to 10"
+  "method": "as the rules fix it: the wave of zonal wavenumber 1 at 86 N and 86 S on sigma 0.119 fitted as a steady part, a part drifting once in 9.426 years and a part drifting once in 1.022 years; the index `jet.north` by year; the range of `cell.diff` over years 1 to 10",
+  "scripts": {
+   "of_the_study": "19 of the 19 scripts stand at the hashes of the rules; reduce_records.py and reduce_waves.py reduced the ten years unchanged, and build_indices.py and wave_indices.py formed the indices unchanged",
+   "added": {
+    "reduce_clock_test.sh": "f3b0a7344b5a28318961cd3811c77623703fa96dc504f818c9a1dbde426ac6c4",
+    "clock_test_winds.py": "fc4f5d94a7b4d8982c30829985e3c951b3fa99653603e3e4924a8baa2d1ff3d4",
+    "apply_clock_test_record.py": "3556268d51718644d406a2285dc850ebf256eb440223499f731b7bc81c713daf"
+   },
+   "where": "agents/oscillator_hunt/scripts on the research drive and on the compute machine's store"
+  },
+  "departures": [
+   "the study formed the ten-year parts of the polar wave by an unsaved passage and the range of the cells' difference inside cross_checks.py, whose list of runs stands in its source; clock_test_winds.py holds both operations as they were made and repeats the study's figures for its runs, the wave's parts of five runs within 0.0005 m/s and the ranges of eight within 0.0005 x 10^9 kg/s",
+   "the running yearly mean keeps 2% of a part that drifts once in 1.022 years, so the third term of the rules' fit decides nothing there: with it the part at 9.426 years reads 0.163 and 0.176 m/s, without it 0.165 and 0.174. The part at the orbit's year is read on the sixths themselves, beyond the rules (`the_circulation_beyond_the_rules`)"
+  ],
+  "integrity": {
+   "files": "the ten files MOST.00001 to MOST.00010, 120 records each, every field read finite; no record holds snow or sea ice",
+   "sha256_of_the_files": {
+    "MOST.00001": "52c57140b522cb7cec038c8e7c0a9ecf0ab12f30841f9b19b76abaf9d1596e1f",
+    "MOST.00002": "6d5d01dd4691bbf1a8e0d64e66c8c62b61df72974dc5177bdd110e5b6f83e89b",
+    "MOST.00003": "8ebabe8242b014eb9f1f02de3ab4a85d9b8e6651c824e4cabbd1271737fb99fb",
+    "MOST.00004": "f0efff3cf27090e0e477a0e989603ba75cfe7ac3ff8f07057b1e4f3bc239d962",
+    "MOST.00005": "47861ae52a857fe44b817c416898d53924dc18ee81a30653106abc56821477b3",
+    "MOST.00006": "59183093362f9fe09e06b04f7d549a55f84cb98786d82fa81ff0574305b5478b",
+    "MOST.00007": "1d8d36afe24af9a0f9ca782bdeec744518a5aeebb9e60142781e59cc290d4be1",
+    "MOST.00008": "94b08760d9e09c1228527519f5d56b8799f61fa5e669879522457ee86e72948c",
+    "MOST.00009": "a6ffae3f2bf3abf5bd76c3ed1d0e2e611132e5b1a090d064bb5a82ebfb7eefd7",
+    "MOST.00010": "88990f10f083549d95b46c2ecc8e2562a8dc39c8a109d12bb219bf7febf32ce1"
+   },
+   "against_this_records_course": {
+    "surface_temperature_k": 4.4643485352935386e-07,
+    "net_flux_at_the_top_w_m2": 4.3724212606122137e-07,
+    "relative_humidity": 0.00047882328267767615,
+    "what": "the largest difference by year between the global means of these reductions and those of this record: surface temperature, net flux at the top, and the relative humidity of prediction 3"
+   },
+   "the_studys_figures_repeated": {
+    "drifting_part_m_s": {
+     "nofactors": {
+      "here": [
+       5.997295538545306,
+       11.25691943379474
+      ],
+      "in_the_rules": [
+       5.997,
+       11.257
+      ]
+     },
+     "design": {
+      "here": [
+       6.370717997973614,
+       7.600307170728458
+      ],
+      "in_the_rules": [
+       6.371,
+       7.6
+      ]
+     },
+     "fixed": {
+      "here": [
+       1.2235168293960752,
+       1.2017912707153946
+      ],
+      "in_the_rules": [
+       1.224,
+       1.202
+      ]
+     },
+     "base": {
+      "here": [
+       1.932602765988426,
+       3.088096753129843
+      ],
+      "in_the_rules": [
+       1.933,
+       3.088
+      ]
+     },
+     "dyn": {
+      "here": [
+       0.13455736628225745,
+       0.19939789083678602
+      ],
+      "in_the_rules": [
+       0.135,
+       0.199
+      ]
+     }
+    },
+    "largest_difference_m_s": 0.0004831706039247763,
+    "cells_range": {
+     "nofactors": {
+      "here": 139.72045916078352,
+      "in_the_rules": 139.72
+     },
+     "design": {
+      "here": 65.87093404704638,
+      "in_the_rules": 65.871
+     },
+     "design_corrected": {
+      "here": 72.28168307703977,
+      "in_the_rules": 72.282
+     },
+     "damp_diffusion": {
+      "here": 22.555350209618446,
+      "in_the_rules": 22.555
+     },
+     "pbl_nonlocal": {
+      "here": 16.650487555072612,
+      "in_the_rules": 16.65
+     },
+     "base": {
+      "here": 12.790541682561994,
+      "in_the_rules": 12.791
+     },
+     "fixed": {
+      "here": 9.44997862493624,
+      "in_the_rules": 9.45
+     },
+     "dyn": {
+      "here": 7.134436700355836,
+      "in_the_rules": 7.134
+     }
+    },
+    "northern_jet_years_7_to_10": {
+     "nofactors": {
+      "here": [
+       6.6,
+       4.2,
+       5.3,
+       6.7
+      ],
+      "in_the_rules": [
+       6.6,
+       4.2,
+       5.3,
+       6.7
+      ]
+     },
+     "design": {
+      "here": [
+       11.7,
+       6.9,
+       5.1,
+       7.2
+      ],
+      "in_the_rules": [
+       11.7,
+       6.9,
+       5.1,
+       7.2
+      ]
+     },
+     "fixed": {
+      "here": [
+       17.8,
+       18.1,
+       18.2,
+       18.1
+      ],
+      "in_the_rules": [
+       17.8,
+       18.1,
+       18.2,
+       18.1
+      ]
+     },
+     "dyn": {
+      "here": [
+       20.0,
+       20.4,
+       20.7,
+       20.9
+      ],
+      "in_the_rules": [
+       20.0,
+       20.4,
+       20.7,
+       20.9
+      ]
+     }
+    }
+   }
+  },
+  "fits_of_prediction_1": {
+   "86N": {
+    "the_rules_fit_steady_plus_old_clock_plus_orbit": {
+     "steady_m_s": 11.108860238693145,
+     "steady_phase_deg": 112.96085684497322,
+     "residual_m_s": 0.5824962175851283,
+     "part_+9.426_years_m_s": 0.16328321926300396,
+     "part_-1.022_years_m_s": 0.07791971940530397,
+     "amplitude_range_m_s": [
+      10.30189344581238,
+      12.594212206059483
+     ],
+     "phase_range_deg": [
+      107.99975683715823,
+      116.43685510056781
+     ]
+    },
+    "the_studys_fit_steady_plus_old_clock": {
+     "steady_m_s": 11.109773206036365,
+     "steady_phase_deg": 112.96856959854873,
+     "residual_m_s": 0.5876793129985993,
+     "part_+9.426_years_m_s": 0.16474662414641406,
+     "amplitude_range_m_s": [
+      10.30189344581238,
+      12.594212206059483
+     ],
+     "phase_range_deg": [
+      107.99975683715823,
+      116.43685510056781
+     ]
+    }
+   },
+   "86S": {
+    "the_rules_fit_steady_plus_old_clock_plus_orbit": {
+     "steady_m_s": 10.333449365408088,
+     "steady_phase_deg": -56.84655626112321,
+     "residual_m_s": 0.5039982845365887,
+     "part_+9.426_years_m_s": 0.1757579330195362,
+     "part_-1.022_years_m_s": 0.0741113576332879,
+     "amplitude_range_m_s": [
+      9.184507035330425,
+      11.244655606613195
+     ],
+     "phase_range_deg": [
+      -59.772781611681616,
+      -52.61403110415279
+     ]
+    },
+    "the_studys_fit_steady_plus_old_clock": {
+     "steady_m_s": 10.332554294139653,
+     "steady_phase_deg": -56.854350782078996,
+     "residual_m_s": 0.5094124248265075,
+     "part_+9.426_years_m_s": 0.17447759166909693,
+     "amplitude_range_m_s": [
+      9.184507035330425,
+      11.244655606613195
+     ],
+     "phase_range_deg": [
+      -59.772781611681616,
+      -52.61403110415279
+     ]
+    }
+   }
+  },
+  "full_readings": "agents/oscillator_hunt/out/clock_test_winds.json on the research drive and on the compute machine's store; the reductions beside it in agents/oscillator_hunt/reduced/nofactors_dyn.*",
+  "cost": "one process at nice 10 for 8 s on the compute machine beside another session's CM1 tests (load 8.0 of 32 threads), 71 MB of reductions; the fits on the laptop, seconds"
  },
  "tables_test": {
   "tag": "[prop]",
@@ -12502,11 +12859,12 @@
   "the_run": "ten model years in 30.6 minutes of wall time on 4 processes (178 to 198 s a year), 2.7 GB, beside other sessions' work (load 3.9 to 11.4 at the starts of its years)",
   "the_readings": "the integrity and the two reading scripts, each under a minute on one process",
   "disk": "2.8 GB in agents/clock_test on the compute machine; 666 GB free afterwards",
-  "beside_the_approved_cost": "within the 30 to 45 minutes and the 2.9 GB named"
+  "beside_the_approved_cost": "within the 30 to 45 minutes and the 2.9 GB named",
+  "the_wind_readings": "one process at nice 10 for 8 s on the compute machine beside another session's CM1 tests (load 8.0 of 32 threads), 71 MB of reductions; the fits on the laptop, seconds"
  },
  "limits": [
   "one realization of the run, ten model years from one start; the yardstick is `base`'s spread under another table",
-  "the readings here hold no wind: the polar wave, the jet and the cells are unread, and with them the grading",
+  "the winds are read from records that are means over 71.5 hours, and the fit parts a steady wave from a drifting one over a single turn of the old beat; a drift that grew late in the ten years would read low",
   "ten model years hold one period of the old beat; later years are unread, and a break that came later would be missed",
   "the step changes the air's day as well as the clock; its own effect on the baseline, 0.53 K under the earlier table, is unseparated from the settings' here",
   "the run ended still cooling by 0.6 K a year, so its level is an estimate from a line of low slope, and the differences of year 10 are differences of runs in adjustment",
@@ -12520,8 +12878,8 @@
  ],
  "what_follows": {
   "tag": "[int] the reading; [prop] each step waits on the author's word; costs for the compute machine",
-  "the_reading": "[int] two things that section 31 read as one come apart here. The break of year 7 is absent under the physics' step, which supports the oscillation study's reading of the clock so far as the yearly reductions reach. A steady cooling takes its place: with the clock removed the configuration stands 3.9 K below the baseline's run in year 10 and cools 0.6 K a year, with a feedback of 0.38 W/m2 per kelvin by its own line where `fixed` showed 1.88. The fix of A14 therefore removes the event and leaves the larger question standing: at the shield's full light under the fitted table the corrected damping and the nonlocal boundary layer, here with the physics' step, take the configuration away from the baseline by a steady loss, in which the cover grows and the cloud's shortwave effect strengthens as the surface cools. How much of that loss is the step's own is unread",
-  "next": "the wind readings of predictions 1, 2 and 6, owed by the oscillation study's scripts: readings of stored output, with no model run",
+  "the_reading": "[int] two things that section 31 read as one come apart here. The break of year 7 is absent under the physics' step, and with it the polar wave's drift at the old clock, the jet's fall and the cells' swing, which supports the oscillation study's reading of the clock. A steady cooling takes its place: with the clock removed the configuration stands 3.9 K below the baseline's run in year 10 and cools 0.6 K a year, with a feedback of 0.38 W/m2 per kelvin by its own line where `fixed` showed 1.88. The fix of A14 therefore removes the event and leaves the larger question standing: at the shield's full light under the fitted table the corrected damping and the nonlocal boundary layer, here with the physics' step, take the configuration away from the baseline by a steady loss, in which the cover grows and the cloud's shortwave effect strengthens as the surface cools. How much of that loss is the step's own is unread",
+  "next": "the wind readings are made (`the_wind_readings`), and nothing further is owed to this record; the readings beyond the rules name what the stored output leaves open (`the_circulation_beyond_the_rules`)",
   "runs_waiting_on_the_authors_word": [
    "no run is proposed as the next step; each run named here waits on the author's word",
    "the table's test on this run's state, outside this approval: about 3.5 minutes and 15.7 GB for the rerun with snapshots and 8 to 14 minutes for the reference pass",
@@ -12531,11 +12889,12 @@
   ]
  },
  "what_stays_open": [
-  "predictions 1, 2 and 6 and, with them, the grading of the outcome",
+  "whether the stronger cells and drier caps that the three settings bring from the first year make the steady loss at the top or follow from it",
   "whether the corrected damping and the nonlocal boundary layer stand in the design run at full light under the fitted table, now that their cooling stands without the clock: the author's decision",
   "the default of the fix of A14, which this run supports for the three settings at full light: the author's decision",
   "which of the three settings the steady cooling belongs to, how much of it is the step's own, and where the run settles",
-  "whether the table holds on this run's state"
+  "whether the table holds on this run's state",
+  "whether the part of the polar wave fixed in the dynamics' frame under the physics' step, 1.8 m/s at each pole, is a remainder of the start or is raised by the orbit, and whether it takes the yearly swing from the cells in years 6 to 10"
  ],
  "raw_output": {
   "where": "agents/clock_test/runs/nofactors_dyn on the compute machine, the only copy: ten years of MOST, MOST_REST, MOST_DIAG, MOST_ICE and MOST_OCEAN with the inputs, 2.7 GB",
@@ -12593,5 +12952,1301 @@
    "trial_state.log": "ee65cf1516c05bcd7630facf2de34adfc2b96ed6ce974f7fd4f71047fe5e2242"
   },
   "rules_sha256": "e7c285146b166dce6e6dea5ed9b6c50f8ac579bc887a6d2a0c31bfe869be6b97"
+ },
+ "the_circulation_beyond_the_rules": {
+  "tag": "[calc; int] beyond the rules: two further readings made after the wind readings, from the same reductions",
+  "runs": [
+   "nofactors_dyn",
+   "fixed",
+   "nofactors"
+  ],
+  "by_pairs_of_years": {
+   "pairs": [
+    "years 1-2",
+    "3-4",
+    "5-6",
+    "7-8",
+    "9-10"
+   ],
+   "rows": {
+    "cell.north": {
+     "name": "northern cell, 1e9 kg/s",
+     "nofactors_dyn": [
+      46.49825156341695,
+      58.70492048000671,
+      61.77887169717804,
+      66.48592980739039,
+      67.62608448136275
+     ],
+     "fixed": [
+      40.02515903109977,
+      41.40451897044459,
+      43.53087398585339,
+      45.600841566539145,
+      44.711450736898946
+     ],
+     "nofactors": [
+      59.205703826460194,
+      78.83763227996906,
+      54.17546352603291,
+      44.97631247933227,
+      50.76632858818729
+     ]
+    },
+    "cell.south": {
+     "name": "southern cell, 1e9 kg/s",
+     "nofactors_dyn": [
+      62.031832577734356,
+      69.22101531155171,
+      74.13994693372717,
+      75.70621369789733,
+      76.94215062231034
+     ],
+     "fixed": [
+      45.15126738707437,
+      52.18838507947107,
+      52.29528718758817,
+      51.152452855187356,
+      50.045864400555956
+     ],
+     "nofactors": [
+      52.457434928097946,
+      59.10713196820705,
+      100.58652004162336,
+      140.49392762406382,
+      118.33652635695545
+     ]
+    },
+    "cell.diff": {
+     "name": "cells' difference, 1e9 kg/s",
+     "nofactors_dyn": [
+      -15.533581014317411,
+      -10.516094831545006,
+      -12.36107523654912,
+      -9.22028389050692,
+      -9.316066140947587
+     ],
+     "fixed": [
+      -5.126108355974605,
+      -10.783866109026476,
+      -8.764413201734778,
+      -5.551611288648215,
+      -5.334413663657
+     ],
+     "nofactors": [
+      6.748268898362248,
+      19.730500311762015,
+      -46.41105651559044,
+      -95.51761514473155,
+      -67.57019776876815
+     ]
+    },
+    "cell.rising": {
+     "name": "rising branch, degrees north",
+     "nofactors_dyn": [
+      0.9400994212922358,
+      0.07003558729894954,
+      -0.6203141954745374,
+      -1.0789953281708027,
+      -0.054865269111492
+     ],
+     "fixed": [
+      0.6887477795458664,
+      0.9102419414051002,
+      0.388497031534647,
+      0.13224747566929365,
+      0.16412175344468535
+     ],
+     "nofactors": [
+      1.165684738806095,
+      3.9695894502672555,
+      10.63909587602764,
+      12.992114335800446,
+      6.7424288207729886
+     ]
+    },
+    "jet.north": {
+     "name": "northern jet, m/s",
+     "nofactors_dyn": [
+      20.37788341840108,
+      19.904179883003234,
+      18.94088503519694,
+      18.298551507790886,
+      17.83617279529572
+     ],
+     "fixed": [
+      18.06188660065333,
+      17.27215800285339,
+      17.321818653742472,
+      17.92524954477946,
+      18.15057238737742
+     ],
+     "nofactors": [
+      21.951651676495867,
+      19.67753672997157,
+      14.568365490436555,
+      5.4091191252072655,
+      6.014071945349375
+     ]
+    },
+    "jet.south": {
+     "name": "southern jet, m/s",
+     "nofactors_dyn": [
+      21.654419000943502,
+      20.171143913269045,
+      19.79307640393575,
+      18.860870575904844,
+      18.180884317557016
+     ],
+     "fixed": [
+      18.46874144474665,
+      19.171243878205615,
+      19.15215872923533,
+      18.898312703768415,
+      18.691501808166503
+     ],
+     "nofactors": [
+      19.981241941452023,
+      17.185060540835064,
+      20.10448173681895,
+      14.837040551503499,
+      13.829471325874328
+     ]
+    },
+    "jet.u211_64n": {
+     "name": "zonal wind at 63.7 N, sigma 0.211, m/s",
+     "nofactors_dyn": [
+      20.088092939058935,
+      19.49804514249166,
+      18.642551545302073,
+      18.07135928471883,
+      17.62819460630417
+     ],
+     "fixed": [
+      17.807700637976332,
+      17.114934225877125,
+      17.067169853051507,
+      17.736195739110315,
+      18.043239406744636
+     ],
+     "nofactors": [
+      21.21342515150706,
+      19.629523273309076,
+      13.725571564833322,
+      2.126807933143573,
+      3.5633311500074343
+     ]
+    },
+    "wind.equator_s0119_0211": {
+     "name": "equatorial wind at sigma 0.119 and 0.211, m/s",
+     "nofactors_dyn": [
+      9.70960565507412,
+      9.346375422676404,
+      8.892130268613498,
+      8.754700215160847,
+      8.602840120097001
+     ],
+     "fixed": [
+      11.533808616300425,
+      11.697724630435308,
+      11.743826630711554,
+      11.886329401532807,
+      11.90716664493084
+     ],
+     "nofactors": [
+      9.344164354105791,
+      8.8335941568017,
+      9.029886913796268,
+      5.190369879687204,
+      4.735717339813709
+     ]
+    },
+    "mom.column.mean": {
+     "name": "column's relative angular momentum, m/s",
+     "nofactors_dyn": [
+      3.823626314888125,
+      3.6942852844984397,
+      3.6358643585092647,
+      3.582284158936149,
+      3.5608787233873254
+     ],
+     "fixed": [
+      3.704004267408303,
+      3.7972351428626774,
+      3.9063544583185776,
+      3.9829773150403103,
+      3.987026517407926
+     ],
+     "nofactors": [
+      3.8182640665723984,
+      3.7364290965948115,
+      3.7851174290600063,
+      3.062203338283492,
+      2.296365480441781
+     ]
+    },
+    "eke.passing.n": {
+     "name": "passing eddies' kinetic energy, north, J/kg",
+     "nofactors_dyn": [
+      2.8144291347575745,
+      2.8636782817430784,
+      3.090841941425188,
+      3.2851157667160025,
+      3.3713470906865193
+     ],
+     "fixed": [
+      2.28779082326249,
+      2.4843813202240836,
+      2.3388814231191843,
+      2.2192812007922793,
+      2.1457316127558212
+     ],
+     "nofactors": [
+      2.5506874041801693,
+      6.110333223054575,
+      8.006803941933835,
+      5.715886253092322,
+      6.049864559302088
+     ]
+    },
+    "eke.passing.s": {
+     "name": "passing eddies' kinetic energy, south, J/kg",
+     "nofactors_dyn": [
+      2.5335626871028314,
+      2.712544685212286,
+      2.807832717077357,
+      3.0269757622628135,
+      3.111837844163036
+     ],
+     "fixed": [
+      2.4295312164983915,
+      2.4745708760861542,
+      2.806403491466502,
+      2.8680569489938965,
+      2.7452407245254773
+     ],
+     "nofactors": [
+      3.2118030694162947,
+      3.587452112250645,
+      4.756235980352071,
+      8.216664733515922,
+      4.304062538312365
+     ]
+    },
+    "eke.standing.n": {
+     "name": "standing eddies, north, J/kg",
+     "nofactors_dyn": [
+      0.5010375841009865,
+      0.5051135516120893,
+      0.5101737091802802,
+      0.5186522564172236,
+      0.5505250290672753
+     ],
+     "fixed": [
+      0.3181701189860651,
+      0.3219436633039865,
+      0.33044879818552114,
+      0.32161483779122296,
+      0.3120101155385823
+     ],
+     "nofactors": [
+      0.48122668344182756,
+      0.45119405853059696,
+      0.4459249803497749,
+      0.35170323488544647,
+      0.3999159177413443
+     ]
+    },
+    "eke.standing.s": {
+     "name": "standing eddies, south, J/kg",
+     "nofactors_dyn": [
+      0.44766160636725766,
+      0.44827093804787826,
+      0.4867553117145447,
+      0.44267449816811627,
+      0.46633507558305826
+     ],
+     "fixed": [
+      0.3064913836249526,
+      0.31295018476958275,
+      0.34660673912070417,
+      0.31758099788923905,
+      0.3217597907917769
+     ],
+     "nofactors": [
+      0.4136048609206801,
+      0.36289584697151395,
+      0.4516327563497094,
+      0.4611958837927827,
+      0.4965721430915441
+     ]
+    },
+    "wave.amp.n": {
+     "name": "polar wave's size at 86 N, m/s",
+     "nofactors_dyn": [
+      11.810644079309164,
+      11.474620846896071,
+      11.106350316933295,
+      11.064141583111308,
+      11.1226904910797
+     ],
+     "fixed": [
+      6.741067546627124,
+      7.517805622644279,
+      6.539807511070346,
+      5.60096306493264,
+      5.36072855968846
+     ],
+     "nofactors": [
+      8.828674134645631,
+      18.359260909279858,
+      16.87530168002359,
+      7.187218736696674,
+      9.19568000992249
+     ]
+    },
+    "wave.amp.s": {
+     "name": "polar wave's size at 86 S, m/s",
+     "nofactors_dyn": [
+      9.907300738564386,
+      10.72615802490287,
+      10.473192045021099,
+      10.297576345006464,
+      10.284916437746345
+     ],
+     "fixed": [
+      8.447685436138647,
+      8.980664347524467,
+      10.493779421043774,
+      10.223345469527684,
+      10.255910620924096
+     ],
+     "nofactors": [
+      13.139413588796485,
+      13.363735737481413,
+      14.025568642828167,
+      13.612709354900455,
+      7.269651006461165
+     ]
+    },
+    "transport": {
+     "name": "energy across the equator, northward, W/m2 of a hemisphere",
+     "nofactors_dyn": [
+      -0.16505399275501556,
+      -0.7119736918131677,
+      -0.6090716193223391,
+      -0.05815478212770767,
+      -0.04575310236912222
+     ],
+     "fixed": [
+      -0.23813558538765425,
+      -1.005624604256812,
+      -0.907138030232384,
+      -0.6444192136191363,
+      -0.7913099115754637
+     ],
+     "nofactors": [
+      0.4687795637336302,
+      0.8062332675714904,
+      -2.7354593313404005,
+      -6.88542771185617,
+      -5.192215191380874
+     ]
+    },
+    "toa.net.diff": {
+     "name": "net flux at the top, north less south, W/m2",
+     "nofactors_dyn": [
+      0.5996300345367302,
+      1.117532199090005,
+      0.6975101066129928,
+      0.04359759944067557,
+      -0.028221574259655807
+     ],
+     "fixed": [
+      0.9618171114576294,
+      1.695307475191053,
+      1.7186695643472756,
+      1.387471424936803,
+      1.3544744516789347
+     ],
+     "nofactors": [
+      -0.6004525354214655,
+      -1.8332576781478143,
+      6.317452764659279,
+      14.55323296374219,
+      9.547001398939349
+     ]
+    },
+    "rh437.90S_60S": {
+     "name": "relative humidity at sigma 0.437, 90 S to 60 S",
+     "nofactors_dyn": [
+      0.3902785549854189,
+      0.37125694345044474,
+      0.3754692082018393,
+      0.3804544108097034,
+      0.3746887691844039
+     ],
+     "fixed": [
+      0.44421968120108146,
+      0.451548458774444,
+      0.4614794938558114,
+      0.47289164483983465,
+      0.4775066624494917
+     ],
+     "nofactors": [
+      0.418370157430366,
+      0.4537688997645903,
+      0.3634437135381085,
+      0.08612677986155942,
+      0.10798579240647294
+     ]
+    },
+    "rh437.60N_90N": {
+     "name": "relative humidity at sigma 0.437, 60 N to 90 N",
+     "nofactors_dyn": [
+      0.46814683000732393,
+      0.44699425417083366,
+      0.4090576153100138,
+      0.39777954577126146,
+      0.3763399188833749
+     ],
+     "fixed": [
+      0.447976656317445,
+      0.44912395975593555,
+      0.4532016416129246,
+      0.4604582741190581,
+      0.4806427667747147
+     ],
+     "nofactors": [
+      0.44662210448655576,
+      0.32636510502459254,
+      0.40948825102131803,
+      0.3950763104823784,
+      0.23412489084825128
+     ]
+    },
+    "ts.globe": {
+     "name": "surface temperature, K",
+     "nofactors_dyn": [
+      300.39759866923004,
+      298.9107825800658,
+      297.5200443341608,
+      296.20194087283136,
+      294.98356858347955
+     ],
+     "fixed": [
+      300.4722147345965,
+      299.6342230561035,
+      299.1285959506719,
+      298.81845895599116,
+      298.60615449324905
+     ],
+     "nofactors": [
+      300.59235381254786,
+      299.32392496151925,
+      298.3711777950262,
+      296.8770259867912,
+      294.652097124244
+     ]
+    },
+    "toa.net.globe": {
+     "name": "net flux at the top, globe, W/m2",
+     "nofactors_dyn": [
+      -6.759376556605605,
+      -5.460214907021975,
+      -4.699684761522138,
+      -4.483588116591998,
+      -3.9617486502969115
+     ],
+     "fixed": [
+      -4.211602372263248,
+      -2.57947574621704,
+      -1.650061485592455,
+      -0.9775962445353485,
+      -0.787520392698338
+     ],
+     "nofactors": [
+      -6.0623888010167235,
+      -4.7776451812376095,
+      -3.2311475289978495,
+      -7.7837211134958295,
+      -7.518400512673146
+     ]
+    }
+   }
+  },
+  "by_year": {
+   "cell.north": {
+    "nofactors_dyn": [
+     44.2626832067343,
+     48.7338199200996,
+     59.80917130039959,
+     57.600669659613835,
+     58.21335244444714,
+     65.34439094990897,
+     66.77274662848426,
+     66.19911298629654,
+     67.72513532150647,
+     67.52703364121903
+    ],
+    "fixed": [
+     40.15217712791641,
+     39.89814093428312,
+     40.842789263292424,
+     41.96624867759676,
+     42.73247171026793,
+     44.32927626143885,
+     44.43768586655869,
+     46.76399726651962,
+     44.1795336789263,
+     45.2433677948716
+    ],
+    "nofactors": [
+     51.51681947842703,
+     66.89458817449336,
+     84.0108778007503,
+     73.66438675918782,
+     57.28824347618173,
+     51.0626835758841,
+     44.543367530311514,
+     45.40925742835302,
+     47.25159374102122,
+     54.28106343535336
+    ]
+   },
+   "cell.south": {
+    "nofactors_dyn": [
+     57.7311650872358,
+     66.3325000682329,
+     67.61109338305101,
+     70.83093724005244,
+     75.84748765925566,
+     72.43240620819866,
+     74.69578482585513,
+     76.71664256993951,
+     75.46292692930432,
+     78.42137431531638
+    ],
+    "fixed": [
+     43.384002482928025,
+     46.918532291220714,
+     51.82452909797837,
+     52.55224106096377,
+     52.00311666650526,
+     52.587457708671074,
+     50.94919497117703,
+     51.35571073919768,
+     49.4203019081697,
+     50.671426892942215
+    ],
+    "nofactors": [
+     51.37618748361364,
+     53.53868237258226,
+     55.00515441158179,
+     63.20910952483231,
+     84.5921316700853,
+     116.5809084131614,
+     154.02813384083694,
+     126.9597214072907,
+     119.4337311802279,
+     117.23932153368297
+    ]
+   },
+   "cell.diff": {
+    "nofactors_dyn": [
+     -13.468481880501505,
+     -17.59868014813331,
+     -7.801922082651409,
+     -13.230267580438602,
+     -17.634135214808534,
+     -7.088015258289708,
+     -7.9230381973708655,
+     -10.517529583642974,
+     -7.737791607797838,
+     -10.894340674097336
+    ],
+    "fixed": [
+     -3.231825355011615,
+     -7.020391356937597,
+     -10.981739834685945,
+     -10.585992383367012,
+     -9.270644956237328,
+     -8.258181447232227,
+     -6.511509104618355,
+     -4.5917134726780775,
+     -5.240768229243398,
+     -5.428059098070602
+    ],
+    "nofactors": [
+     0.1406319948133866,
+     13.355905801911112,
+     29.005723389168505,
+     10.455277234355519,
+     -27.30388819390357,
+     -65.5182248372773,
+     -109.48476631052544,
+     -81.55046397893769,
+     -72.1821374392067,
+     -62.958258098329594
+    ]
+   },
+   "cell.rising": {
+    "nofactors_dyn": [
+     0.9391339829474831,
+     0.9410648596369887,
+     0.1207643878717044,
+     0.01930678672619453,
+     -0.14032680890992322,
+     -1.1003015820391515,
+     -1.1632132395313783,
+     -0.9947774168102269,
+     0.10312233586452824,
+     -0.2128528740875121
+    ],
+    "fixed": [
+     0.018427345910524345,
+     1.3590682131812082,
+     1.1528978578712294,
+     0.6675860249389706,
+     0.6063491965828183,
+     0.17064486648647584,
+     0.20043881036562153,
+     0.06405614097296579,
+     -0.3854538256413104,
+     0.7136973325306813
+    ],
+    "nofactors": [
+     1.0079989009792163,
+     1.323370576632973,
+     1.456455805563228,
+     6.482723094971283,
+     10.422669822124218,
+     10.855521929931067,
+     15.54581160659948,
+     10.438417065001415,
+     7.20676327594551,
+     6.278094365600464
+    ]
+   },
+   "jet.north": {
+    "nofactors_dyn": [
+     20.76236934661865,
+     19.993397490183515,
+     20.164676396052045,
+     19.643683369954424,
+     18.909790444374085,
+     18.9719796260198,
+     18.412676604588828,
+     18.18442641099294,
+     18.251089533170067,
+     17.42125605742137
+    ],
+    "fixed": [
+     18.239333740870155,
+     17.884439460436507,
+     17.44818398952484,
+     17.096132016181947,
+     17.240597359339393,
+     17.403039948145548,
+     17.756067426999408,
+     18.09443166255951,
+     18.19508605003357,
+     18.106058724721276
+    ],
+    "nofactors": [
+     21.78281569480896,
+     22.120487658182782,
+     20.47141734759013,
+     18.88365611235301,
+     16.375560569763184,
+     12.761170411109925,
+     6.579134541749954,
+     4.239103708664577,
+     5.300145665804545,
+     6.727998224894207
+    ]
+   },
+   "jet.south": {
+    "nofactors_dyn": [
+     22.146043030420937,
+     21.162794971466067,
+     20.655466334025064,
+     19.686821492513022,
+     20.531829357147217,
+     19.054323450724283,
+     19.089103309313458,
+     18.632637842496237,
+     18.326607632637025,
+     18.03516100247701
+    ],
+    "fixed": [
+     18.372917389869688,
+     18.564565499623615,
+     19.030179190635682,
+     19.312308565775556,
+     19.325563685099286,
+     18.978753773371377,
+     18.95852031707764,
+     18.83810509045919,
+     18.85877097447713,
+     18.52423264185588
+    ],
+    "nofactors": [
+     20.681697511672976,
+     19.280786371231077,
+     17.488331468900046,
+     16.88178961277008,
+     19.34638223648071,
+     20.862581237157187,
+     16.728261431058247,
+     12.945819671948753,
+     13.028469546635947,
+     14.630473105112712
+    ]
+   },
+   "transport": {
+    "nofactors_dyn": [
+     0.31149225124952873,
+     -0.6416002367595599,
+     -0.5470540603401988,
+     -0.8768933232861366,
+     -0.9659225340940077,
+     -0.2522207045506706,
+     -0.0040514004343104775,
+     -0.11225816382110487,
+     0.2353754922078092,
+     -0.32688169694605335
+    ],
+    "fixed": [
+     0.23049353874331321,
+     -0.7067647095186219,
+     -0.7726360288527873,
+     -1.2386131796608366,
+     -0.8638800187528631,
+     -0.9503960417119056,
+     -0.7240665594881336,
+     -0.5647718677501389,
+     -0.7634867799226499,
+     -0.8191330432282781
+    ],
+    "nofactors": [
+     0.7324347945306403,
+     0.20512433293662014,
+     0.8918651551242194,
+     0.7206013800187613,
+     -1.3561258999709678,
+     -4.114792762709834,
+     -6.4546637052936795,
+     -7.316191718418662,
+     -6.3496643959689445,
+     -4.034765986792801
+    ]
+   }
+  },
+  "polar_wave_parts_over_years_1_to_10": {
+   "what": "years 1 to 10, the wave at 86 degrees and sigma 0.119 in the Sun's frame by sixth, unsmoothed, as a steady part, a part drifting once in 9.426 years, and two parts at the orbit's year of 1.0217 model years: one drifting as a wave fixed in the frame under the physics' step drifts, one the other way. A yearly change of the Sun-following part's size gives the two in equal measure; a wave fixed in the frame gives the first alone",
+   "rows": {
+    "nofactors_dyn": {
+     "86N": {
+      "steady_m_s": 11.205158005577232,
+      "steady_phase_deg": 112.58797411524017,
+      "part_at_the_old_clock_m_s": 0.2435280699806185,
+      "part_fixed_in_the_frame_under_the_physics_step_m_s": 1.7584911309803302,
+      "part_drifting_the_other_way_at_the_orbits_year_m_s": 0.10980905981849542,
+      "residual_m_s": 1.6127940721418332
+     },
+     "86S": {
+      "steady_m_s": 10.15112439934341,
+      "steady_phase_deg": -56.42769399058756,
+      "part_at_the_old_clock_m_s": 0.33077305490161363,
+      "part_fixed_in_the_frame_under_the_physics_step_m_s": 1.764978896083755,
+      "part_drifting_the_other_way_at_the_orbits_year_m_s": 0.37090296909845677,
+      "residual_m_s": 1.734359122298878
+     }
+    },
+    "fixed": {
+     "86N": {
+      "steady_m_s": 6.261430943770715,
+      "steady_phase_deg": 89.04641029593034,
+      "part_at_the_old_clock_m_s": 1.2550831451275888,
+      "part_fixed_in_the_frame_under_the_physics_step_m_s": 0.3477082122170842,
+      "part_drifting_the_other_way_at_the_orbits_year_m_s": 0.43787669965472437,
+      "residual_m_s": 0.7447095475395498
+     },
+     "86S": {
+      "steady_m_s": 9.624474685111261,
+      "steady_phase_deg": -39.09883976595392,
+      "part_at_the_old_clock_m_s": 1.289163619213567,
+      "part_fixed_in_the_frame_under_the_physics_step_m_s": 0.1889065708087102,
+      "part_drifting_the_other_way_at_the_orbits_year_m_s": 0.25790938140711805,
+      "residual_m_s": 1.0839410697234302
+     }
+    },
+    "nofactors": {
+     "86N": {
+      "steady_m_s": 11.390935250637105,
+      "steady_phase_deg": 130.57687492739223,
+      "part_at_the_old_clock_m_s": 5.679482529499344,
+      "part_fixed_in_the_frame_under_the_physics_step_m_s": 0.45134876144138053,
+      "part_drifting_the_other_way_at_the_orbits_year_m_s": 0.2819875575300628,
+      "residual_m_s": 4.20074563589975
+     },
+     "86S": {
+      "steady_m_s": 3.1168614364886027,
+      "steady_phase_deg": 148.2463603717702,
+      "part_at_the_old_clock_m_s": 11.014879790465907,
+      "part_fixed_in_the_frame_under_the_physics_step_m_s": 0.6112697239187699,
+      "part_drifting_the_other_way_at_the_orbits_year_m_s": 0.5090736296652826,
+      "residual_m_s": 5.750231911479936
+     }
+    },
+    "dyn": {
+     "86N": {
+      "steady_m_s": 6.103645246314519,
+      "steady_phase_deg": 119.84599067955115,
+      "part_at_the_old_clock_m_s": 0.11639780010416194,
+      "part_fixed_in_the_frame_under_the_physics_step_m_s": 0.6230083479197699,
+      "part_drifting_the_other_way_at_the_orbits_year_m_s": 0.25910710114651403,
+      "residual_m_s": 1.2973644170716763
+     },
+     "86S": {
+      "steady_m_s": 7.854466040933167,
+      "steady_phase_deg": -58.653094066530386,
+      "part_at_the_old_clock_m_s": 0.1819398827782389,
+      "part_fixed_in_the_frame_under_the_physics_step_m_s": 0.5815668627613875,
+      "part_drifting_the_other_way_at_the_orbits_year_m_s": 0.32652617887012886,
+      "residual_m_s": 1.5471356592658
+     }
+    },
+    "base": {
+     "86N": {
+      "steady_m_s": 6.242753664694845,
+      "steady_phase_deg": 100.35987413613879,
+      "part_at_the_old_clock_m_s": 1.959280775438993,
+      "part_fixed_in_the_frame_under_the_physics_step_m_s": 0.29271914554156664,
+      "part_drifting_the_other_way_at_the_orbits_year_m_s": 0.28496581680864624,
+      "residual_m_s": 0.9255120394490338
+     },
+     "86S": {
+      "steady_m_s": 7.695804214425697,
+      "steady_phase_deg": -33.996015769401374,
+      "part_at_the_old_clock_m_s": 3.0814499013916437,
+      "part_fixed_in_the_frame_under_the_physics_step_m_s": 0.4183526731132153,
+      "part_drifting_the_other_way_at_the_orbits_year_m_s": 0.4259089751631385,
+      "residual_m_s": 1.1824324490674336
+     }
+    }
+   }
+  },
+  "line_at_the_orbits_year": {
+   "what": "the amplitude and phase of the line of 1.0217 model years in the unsmoothed sixths, a quadratic trend fitted beside it; the orbit and the start are common to the runs, so the lines of two runs are also set against each other as the size of their difference in amplitude and phase together",
+   "rows": {
+    "cell.diff": {
+     "years_1_to_5": {
+      "nofactors_dyn": {
+       "amplitude": 11.21498017005064,
+       "phase_deg": 117.18654904871339
+      },
+      "fixed": {
+       "amplitude": 13.554863427217576,
+       "phase_deg": 118.83529199872856
+      },
+      "nofactors": {
+       "amplitude": 13.273998553746292,
+       "phase_deg": 99.39794228406521
+      }
+     },
+     "years_6_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 0.632193531906952,
+       "phase_deg": 141.8678724902941
+      },
+      "fixed": {
+       "amplitude": 13.218778305625786,
+       "phase_deg": 123.30950428962666
+      },
+      "nofactors": {
+       "amplitude": 13.196444049214556,
+       "phase_deg": 148.4270917182669
+      }
+     },
+     "years_1_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 5.5196288843744234,
+       "phase_deg": 117.2465453694782
+      },
+      "fixed": {
+       "amplitude": 13.196420089735893,
+       "phase_deg": 120.96261629081478
+      },
+      "nofactors": {
+       "amplitude": 15.663813163787609,
+       "phase_deg": 124.47182210311497
+      }
+     }
+    },
+    "cell.north": {
+     "years_1_to_5": {
+      "nofactors_dyn": {
+       "amplitude": 5.839197049898839,
+       "phase_deg": 137.95904742023188
+      },
+      "fixed": {
+       "amplitude": 6.257955214318669,
+       "phase_deg": 137.26167916909816
+      },
+      "nofactors": {
+       "amplitude": 8.276099042937792,
+       "phase_deg": 108.32478477386188
+      }
+     },
+     "years_6_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 2.0769430659757195,
+       "phase_deg": 142.09689784854547
+      },
+      "fixed": {
+       "amplitude": 7.602098862657449,
+       "phase_deg": 137.19010427442643
+      },
+      "nofactors": {
+       "amplitude": 7.3494886408594375,
+       "phase_deg": 130.62143704179235
+      }
+     },
+     "years_1_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 3.811414754679152,
+       "phase_deg": 138.96055772707118
+      },
+      "fixed": {
+       "amplitude": 6.862003068705694,
+       "phase_deg": 137.36144108931705
+      },
+      "nofactors": {
+       "amplitude": 8.780731330717417,
+       "phase_deg": 119.2983765679205
+      }
+     }
+    },
+    "cell.south": {
+     "years_1_to_5": {
+      "nofactors_dyn": {
+       "amplitude": 6.116601015959198,
+       "phase_deg": -82.60344038375037
+      },
+      "fixed": {
+       "amplitude": 7.870375331012271,
+       "phase_deg": -75.72086607005217
+      },
+      "nofactors": {
+       "amplitude": 5.257407397388964,
+       "phase_deg": -94.74077752765581
+      }
+     },
+     "years_6_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 1.4447567946650526,
+       "phase_deg": 142.19711405027553
+      },
+      "fixed": {
+       "amplitude": 6.116876641299868,
+       "phase_deg": -74.03693694691968
+      },
+      "nofactors": {
+       "amplitude": 6.5938156536237225,
+       "phase_deg": -11.645230790542556
+      }
+     },
+     "years_1_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 2.4297246517173243,
+       "phase_deg": -98.22959028391942
+      },
+      "fixed": {
+       "amplitude": 6.891468983581125,
+       "phase_deg": -75.36412573695564
+      },
+      "nofactors": {
+       "amplitude": 6.964008021466111,
+       "phase_deg": -48.9998625279099
+      }
+     }
+    },
+    "jet.north": {
+     "years_1_to_5": {
+      "nofactors_dyn": {
+       "amplitude": 0.5857014859612295,
+       "phase_deg": 77.05217853176084
+      },
+      "fixed": {
+       "amplitude": 0.8514258001077157,
+       "phase_deg": 84.69306847575557
+      },
+      "nofactors": {
+       "amplitude": 0.919646325771982,
+       "phase_deg": 108.80290436805684
+      }
+     },
+     "years_6_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 0.641977569763461,
+       "phase_deg": -49.206020981376476
+      },
+      "fixed": {
+       "amplitude": 0.7517471702444312,
+       "phase_deg": 95.56525175236469
+      },
+      "nofactors": {
+       "amplitude": 0.6445088452452492,
+       "phase_deg": 80.8841820928045
+      }
+     },
+     "years_1_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 0.28660072526172636,
+       "phase_deg": 8.157540746751936
+      },
+      "fixed": {
+       "amplitude": 0.7806057159615412,
+       "phase_deg": 88.53528154010608
+      },
+      "nofactors": {
+       "amplitude": 0.983993502185537,
+       "phase_deg": 106.01320669844485
+      }
+     }
+    },
+    "jet.south": {
+     "years_1_to_5": {
+      "nofactors_dyn": {
+       "amplitude": 0.4677108541354241,
+       "phase_deg": -68.1693934842606
+      },
+      "fixed": {
+       "amplitude": 1.0015599256373844,
+       "phase_deg": -71.22266936475461
+      },
+      "nofactors": {
+       "amplitude": 0.772647710628538,
+       "phase_deg": -93.22700891782766
+      }
+     },
+     "years_6_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 0.4343724104379512,
+       "phase_deg": 118.55790066185251
+      },
+      "fixed": {
+       "amplitude": 0.9067803162277609,
+       "phase_deg": -66.23806159873575
+      },
+      "nofactors": {
+       "amplitude": 0.27781810610250585,
+       "phase_deg": 54.52159879407529
+      }
+     },
+     "years_1_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 0.036729847685313476,
+       "phase_deg": -152.45981270963244
+      },
+      "fixed": {
+       "amplitude": 0.9316650274612756,
+       "phase_deg": -69.2701873628341
+      },
+      "nofactors": {
+       "amplitude": 0.4011292735570879,
+       "phase_deg": -76.33882338993844
+      }
+     }
+    },
+    "wave.amp.n": {
+     "years_1_to_5": {
+      "nofactors_dyn": {
+       "amplitude": 0.9764686741443005,
+       "phase_deg": 80.92979626424562
+      },
+      "fixed": {
+       "amplitude": 0.14822148908968139,
+       "phase_deg": -73.41260252055729
+      },
+      "nofactors": {
+       "amplitude": 0.3697846213041031,
+       "phase_deg": 139.10648299300675
+      }
+     },
+     "years_6_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 2.3253020230589208,
+       "phase_deg": 83.36019775047022
+      },
+      "fixed": {
+       "amplitude": 0.3075424202699024,
+       "phase_deg": -118.62624825790515
+      },
+      "nofactors": {
+       "amplitude": 0.937721532411726,
+       "phase_deg": 91.61908809511158
+      }
+     },
+     "years_1_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 1.6632539944355569,
+       "phase_deg": 83.46050900386984
+      },
+      "fixed": {
+       "amplitude": 0.18103530867614745,
+       "phase_deg": -120.02774434547001
+      },
+      "nofactors": {
+       "amplitude": 1.018409443488718,
+       "phase_deg": 116.5691401704308
+      }
+     }
+    },
+    "wave.amp.s": {
+     "years_1_to_5": {
+      "nofactors_dyn": {
+       "amplitude": 0.37614183229403025,
+       "phase_deg": -143.34267218436852
+      },
+      "fixed": {
+       "amplitude": 0.5089975805411467,
+       "phase_deg": 164.66721558786043
+      },
+      "nofactors": {
+       "amplitude": 0.13241662117233874,
+       "phase_deg": -135.18626433708576
+      }
+     },
+     "years_6_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 2.512844944005036,
+       "phase_deg": -101.74460798585126
+      },
+      "fixed": {
+       "amplitude": 0.3163998052357791,
+       "phase_deg": 112.13590357148645
+      },
+      "nofactors": {
+       "amplitude": 0.8908343609545885,
+       "phase_deg": -39.51876824128404
+      }
+     },
+     "years_1_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 1.4014800727924628,
+       "phase_deg": -106.00046810453591
+      },
+      "fixed": {
+       "amplitude": 0.359926696940126,
+       "phase_deg": 146.63134258154298
+      },
+      "nofactors": {
+       "amplitude": 0.6547671936648373,
+       "phase_deg": -48.73609395098496
+      }
+     }
+    },
+    "toa.net.diff": {
+     "years_1_to_5": {
+      "nofactors_dyn": {
+       "amplitude": 11.91014172760658,
+       "phase_deg": -47.6418939324213
+      },
+      "fixed": {
+       "amplitude": 12.311260326883401,
+       "phase_deg": -49.026159938439925
+      },
+      "nofactors": {
+       "amplitude": 11.607593855551869,
+       "phase_deg": -50.25831738998642
+      }
+     },
+     "years_6_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 10.78632805316199,
+       "phase_deg": -50.70014716496206
+      },
+      "fixed": {
+       "amplitude": 12.530388302305944,
+       "phase_deg": -46.86581545707486
+      },
+      "nofactors": {
+       "amplitude": 12.304082911130832,
+       "phase_deg": -48.48802512588854
+      }
+     },
+     "years_1_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 11.27812021296007,
+       "phase_deg": -49.10719919087382
+      },
+      "fixed": {
+       "amplitude": 12.398939780181143,
+       "phase_deg": -47.92835426086279
+      },
+      "nofactors": {
+       "amplitude": 12.471602070227183,
+       "phase_deg": -49.417373466057086
+      }
+     }
+    },
+    "transport": {
+     "years_1_to_5": {
+      "nofactors_dyn": {
+       "amplitude": 4.801748005468009,
+       "phase_deg": 115.91493403008366
+      },
+      "fixed": {
+       "amplitude": 5.008812666444187,
+       "phase_deg": 108.5802164628847
+      },
+      "nofactors": {
+       "amplitude": 4.811403693997423,
+       "phase_deg": 113.64862165713879
+      }
+     },
+     "years_6_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 4.112470078475893,
+       "phase_deg": 117.20284957181887
+      },
+      "fixed": {
+       "amplitude": 5.147658857859791,
+       "phase_deg": 111.35653472369167
+      },
+      "nofactors": {
+       "amplitude": 4.870062716321009,
+       "phase_deg": 115.66199379236161
+      }
+     },
+     "years_1_to_10": {
+      "nofactors_dyn": {
+       "amplitude": 4.408687267224529,
+       "phase_deg": 116.35294009526618
+      },
+      "fixed": {
+       "amplitude": 5.056258668138286,
+       "phase_deg": 109.93482588946169
+      },
+      "nofactors": {
+       "amplitude": 5.057666675327639,
+       "phase_deg": 115.37321319131999
+      }
+     }
+    }
+   }
+  },
+  "does_a_swing_at_the_orbits_year_show_in_the_cells_or_the_jets": "[calc] no swing at the orbit's year stands out in the cells or the jets. Every run holds a line at 1.022 years from the orbit itself: the net flux's contrast between the hemispheres swings by 11.3 to 12.5 W/m2 in the three runs, and the cells' difference of `fixed` by 13 x 10^9 kg/s. In this run the polar wave holds a part fixed in the dynamics' frame, 1.8 m/s at each pole, which meets the Sun once an orbit (0.1 and 0.4 m/s drift the other way; `fixed` holds 0.35 and 0.19 m/s of such a part), and the wave's size swings yearly by 1.0 and 0.4 m/s over years 1 to 5 and by 2.3 and 2.5 m/s over years 6 to 10. The cells' yearly line shrinks meanwhile: 11.2 against the 13.6 of `fixed` over years 1 to 5 and 0.6 against 13.2 over years 6 to 10. Over those five years the jets' yearly lines keep a like size (0.6 and 0.4 m/s against 0.8 and 0.9) with their phase turned by 145 and 175 degrees from that of `fixed`. The running yearly mean of the cells' difference ranges over 12.7 x 10^9 kg/s, where the old beat gave 140",
+  "what_differs_from_fixed": "[calc] the circulation keeps the symmetry of `fixed` and runs stronger. In year 1, at one surface temperature (300.76 against 300.72 K), the two cells read 44 and 58 x 10^9 kg/s against 40 and 43, the jets 20.8 and 22.2 m/s against 18.2 and 18.4, the northern polar wave 12.5 m/s against 6.6, the standing eddies' energy 0.49 and 0.43 J/kg against 0.32 and 0.32, and the net flux at the top stands 2.7 W/m2 lower. Through the ten years the cells grow to 68 and 77 (45 and 50 in `fixed`) and the northern passing eddies' energy to 3.4 J/kg (2.15), while the jets slow to 17.8 and 18.2 m/s, the equatorial wind at sigma 0.119 and 0.211 falls from 9.7 to 8.6 m/s (11.5 to 11.9) and the column's relative angular momentum from 3.82 to 3.56 m/s (3.70 rising to 3.99). The rising branch stays within 1.2 degrees of the equator, the cells' difference between -18 and -7, and the energy carried across the equator within 1.0 W/m2 of a hemisphere, as in `fixed`. Both caps are drier at sigma 0.437: 0.36 to 0.38 in the south from year 2 against 0.44 to 0.48, and 0.48 falling to 0.37 in the north against 0.44 to 0.48. `nofactors` held stronger cells in its first two years as well (59 and 52), so the stronger overturning comes with the three settings under either step",
+  "settled": "[int] with the physics' step the three settings give a symmetric circulation without the seesaw: both cells stronger than the baseline's from the first year, by a tenth and a third, and half again as strong by years 9 and 10, with more eddy energy, a northern polar wave twice the size, drier caps and a weaker wind aloft at the equator. A swing of the old beat's size is absent at the orbit's year",
+  "open": [
+   "whether the stronger cells and the drier caps make the steady loss at the top or follow from it: the indices show them together from the first year at one surface temperature, and the terms of the top's flux by band stand in this record's yearly readings",
+   "which of the two settings, the corrected diffusion or the nonlocal boundary layer, strengthens the cells",
+   "whether the part of the polar wave fixed in the dynamics' frame is a remainder of the start or is raised by the orbit's yearly cycle, one half of which holds still in that frame under the physics' step; its yearly swing in the wave's size grows from the first five years to the second",
+   "whether the fading of the cells' yearly line and the turned phase of the jets' in years 6 to 10 are that wave's work against the orbit's own yearly line or a weaker response of the colder state to the orbit"
+  ]
  }
 }
