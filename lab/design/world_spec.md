@@ -344,7 +344,8 @@ on them (`notes/geography.md`):
   0, PlaSim's step of the dynamics, 2π/`ntspd` of the rotation, which advances the air `sidereal_day/ntspd` seconds
   in each step of the physics' `deltsec`, and `physics` 1, the physics' step (defect log A14). `physics` is refused
   on a series without the patch, and registry entry A14 warns where PlaSim's step departs more than 1% from the
-  physics'. `damping_times` becomes `NDAMPTIME` in plasim's namelist through patch 23, written where the run's series
+  physics'. The Open Moon's own configuration, `design_corrected` of the study `open-moon`, states `physics` since 10
+  December 2026; the default and the Earth control keep `plasim`. `damping_times` becomes `NDAMPTIME` in plasim's namelist through patch 23, written where the run's series
   holds it: `plasim`, the default, 0, PlaSim's conversion of the diffusion's, the friction's, the cooling's and the
   sponge's times by the 24-hour day, under which a stated time acts over that time times `sidereal_day`/86,400 s, and
   `stated` 1, the conversion by the sidereal day, under which each acts over its stated length (defect log A15).
