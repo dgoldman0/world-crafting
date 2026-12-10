@@ -1015,31 +1015,33 @@ def test_a_top_friction_the_adapter_cannot_write_is_refused(stated):
         ex.namelists(MOON, OPEN_MOON, {**DESIGN, 'top_friction_days': stated}, top=LATER, calibrations=_given())
 
 
-def test_the_open_moons_corrected_design_states_its_damping_its_friction_and_its_boundary_layer():
-    """`design_corrected` beside `design` (PLAN.md, 30 November 2026), on the released ten levels and on Terluna's
-    fifteen: plasim_namelist gains NDAMPTIME 1 and the friction's 546.4 and 2,732 days on the top two levels,
-    fluxmod_namelist NPBL 1 with both of the scheme's fluxes, and no other entry of any namelist differs. `design`
-    keeps PlaSim's conversion, its preset friction and its diffusion alone, and patch 22's step stays off in both."""
+def test_the_open_moons_corrected_design_states_its_damping_its_friction_its_boundary_layer_and_its_step():
+    """`design_corrected` beside `design` (PLAN.md, 30 November and 10 December 2026), on the released ten levels and on
+    Terluna's fifteen: plasim_namelist gains NDAMPTIME 1, the friction's 546.4 and 2,732 days on the top two levels
+    and NDYNSTEP 1, fluxmod_namelist NPBL 1 with both of the scheme's fluxes, and no other entry of any namelist
+    differs. `design` keeps PlaSim's conversion, its preset friction, its diffusion alone and its step of the
+    dynamics."""
     for base, corrected in ((DESIGN, CORRECTED), (FIFTEEN, {**CORRECTED, 'levels': OPEN_MOON_LEVELS})):
         a, b = (ex.namelists(MOON, OPEN_MOON, run, top=LATER, calibrations=_given()) for run in (base, corrected))
         count = derive.level_count(base)
         differing = {(name, key): b[name].get(key) for name in b for key in set(a[name]) | set(b[name])
                      if a[name].get(key) != b[name].get(key)}
-        assert differing == {('plasim_namelist', 'NDAMPTIME'): 1,
+        assert differing == {('plasim_namelist', 'NDAMPTIME'): 1, ('plasim_namelist', 'NDYNSTEP'): 1,
                              ('plasim_namelist', 'TFRC'): STATED_FRICTION_S + (0.0,) * (count - 2),
                              ('fluxmod_namelist', 'NPBL'): 1, ('fluxmod_namelist', 'NPBLCG'): 1,
                              ('fluxmod_namelist', 'NPBLENT'): 1}
         assert (a['plasim_namelist']['NDAMPTIME'], a['fluxmod_namelist']['NPBL']) == (0, 0)
-        assert a['plasim_namelist']['NDYNSTEP'] == 0 == b['plasim_namelist']['NDYNSTEP']
+        assert (a['plasim_namelist']['NDYNSTEP'], b['plasim_namelist']['NDYNSTEP']) == (0, 1)
     assert ex.resolve(CORRECTED, _given(), MOON)['damping_times'] == 'stated'
     assert ex.resolve(CORRECTED, _given(), MOON)['boundary_layer'] == 'nonlocal'
+    assert ex.resolve(CORRECTED, _given(), MOON)['dynamics_step'] == 'physics'
 
 
 @needs_archive
 def test_the_corrected_designs_entries_are_written_into_the_namelists():
     texts = ex.namelist_texts(ex.namelists(MOON, OPEN_MOON, CORRECTED, top=LATER, calibrations=_given()))
     plasim, fluxmod = texts['plasim_namelist'].splitlines(), texts['fluxmod_namelist'].splitlines()
-    assert ' NDAMPTIME = 1' in plasim and ' NDYNSTEP = 0' in plasim
+    assert ' NDAMPTIME = 1' in plasim and ' NDYNSTEP = 1' in plasim
     assert ' TFRC = 47208960.0,236044800.0,' + ','.join(['0.0'] * 8) in plasim
     assert [line for line in fluxmod if line.split()[0].startswith('NPBL')] == [' NPBL = 1', ' NPBLCG = 1',
                                                                              ' NPBLENT = 1']
