@@ -1,0 +1,179 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "pre-registered rules for reading the atmospheric overturning circulation, mid-tropospheric vertical velocity, zonal-mean jets and eddy activity, and meridional vapour transport from stored raw PlaSim outputs across the year-7 southern-hemisphere drying break of `nofactors` (years 5 to 8), beside `fixed` (years 5 to 8) and `design` (years 5 to 9, where the same drying appeared in year 8), together with a 30-year southern-hemisphere drying and overturning check on `design_corrected` (years 1 to 30, beside `base` years 26 to 30) under the earlier longwave table at sunlight scale 0.938. Zero model runs; reading and arithmetic on stored outputs alone. Committed alone before any script reads physical wind, vorticity, divergence, vertical velocity, overturning, or band humidity values from those raw outputs",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or stored run output; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "rules fixed before opening the raw wind, vorticity, divergence, and overturning outputs, and before opening the 30-year band profiles of `design_corrected`. Synthetic analytical tests verified the spectral synthesis, inverse transform, solid-body vorticity, analytical Hadley streamfunction, scalar gradient, and four-term vapour flux closure on synthetic arrays alone; zero physical values from the stored MOST files were read before this commit. Whatever the readings return is a dynamical diagnosis of one GCM at T21 on fifteen levels from one initial state and states nothing measured about the Moon",
+ "lab_decision_served": "Open Decision #1 (lab/design/gap_series.md, section 31): whether the three settings of 30 November 2026 (patch 23 stated damping times NDAMPTIME = 1, top friction TFRC = 546.4 and 2,732 days, and patch 24 nonlocal boundary layer NPBL = 1) stay in the Open Moon design configuration at full shield light (sunlight scale 1.00, 1,236.12 W/m2) under the fitted longwave table (rows held fixed, NLWCEXP = 0)",
+ "state_of_knowledge": "before this commit, physical quantities read were limited to the committed yearly reduction records of `nofactors` (lab/validation/design_without_factors.json, section 31), `fixed` (lab/validation/correction_form_runs.json), `design` (lab/validation/design_at_bound.json), and the global-mean and site records of `design_corrected` (lab/validation/open_moon_corrected.json). On the compute machine, SHA-256 hashes, file sizes, namelists, and record header code lists alone were inspected; zero wind, vorticity, divergence, vertical motion, overturning, or meridional vapour-transport values from MOST.00005 to MOST.00009, and zero latitude-band humidity values from `design_corrected` MOST.00001 to MOST.00030, were opened",
+ "read_beforehand": [
+  "AGENTS.md and world-crafting-memory rules: Commits, File and evidence practice, Writing, Software work, GEEKOM rules",
+  "lab/design/gap_series.md, sections 30 and 31; lab/validation/design_without_factors.json and its rules",
+  "lab/validation/open_moon_corrected.json; python/climate/gcm/year_files.py, longwave_state.py, and plasim_column.py",
+  "agents/design_without_factors/scripts/reduce_year.py, break_reading.py, and reading_parts.py",
+  "agents/open_moon_config/scripts/reduce.py, reduce_spectra.py, and omc_common.py",
+  "pinned ExoPlaSim 3.4.2 sources: outmod.f90 (writesp, outsp), legmod.f90 (legini, dv2uv), plasim.f90 (spnorm, calcgp, ww), fftmod.f90, burn7.cpp (OMEGA), and pyburn.py (_transformvectorvar)"
+ ],
+ "inputs": {
+  "tag": "[code]",
+  "planetary_constants": {
+   "ga_m_s2": 1.62421067065339,
+   "plarad_m": 1737400.0,
+   "gascon_j_kg_k": 288.37672091990595,
+   "rotspd_per_day": 0.03660099581793362,
+   "omega_rad_s": 2.6616995271583675e-06,
+   "equatorial_rotation_speed_m_s": 4.624436758484947,
+   "grid": "T21 Gaussian grid: nlat = 32, nlon = 64, nlev = 15, ntru = 21, 120 output records per model year (143 steps of 30 minutes per record, 71.5 hours = 1/10 lunar solar day)"
+  },
+  "planet_namelist_sha256": {
+   "nofactors": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289",
+   "fixed": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289",
+   "design": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289",
+   "design_corrected": "b950609e6e05879013a51682e3398fa82baa0a29cec3eae05345ba6063999531"
+  },
+  "primary_folders_on_geekom": {
+   "nofactors": "/media/projectspace/world-crafting-research/agents/design_without_factors/runs/nofactors",
+   "fixed": "/media/projectspace/world-crafting-research/agents/form_runs/runs/fixed",
+   "design": "/media/projectspace/world-crafting-research/agents/design_at_bound/runs/design"
+  },
+  "primary_most_sha256": {
+   "nofactors.MOST.00005": "835f344751ad213da9d954a87e36e64e91fa88f8f59f3223d438a1711d8385dd",
+   "nofactors.MOST.00006": "f7fbe0a4cd8687d639a8a2cc9c9c92c97a77bd87f8f1f7937fcfb3bcd8baa144",
+   "nofactors.MOST.00007": "f531c79e7f1ec45f9a9dc1bd03fe1dd760eeb48213d7fd35505cc752a6406f9b",
+   "nofactors.MOST.00008": "2a732defe4c3a14fa16a5d44bbbd47bda70b3573cfd6093de9b218529e2e3d0a",
+   "fixed.MOST.00005": "db34c14faeb4d1ec7ca5fb0e9579ec2662e3adf07570f98eb751517730e10158",
+   "fixed.MOST.00006": "063ec6338046968d3e6e272eeda7ddb883c76f40fc95e35d4dc13f405dc8eef4",
+   "fixed.MOST.00007": "63b98281f56d4d2502f7f9ba8cf5f35e34be50d9d59c78e790bae5d9c2a6d981",
+   "fixed.MOST.00008": "4ecdd1e04fa4ba52e6f3a181f513999d28bca0ef5fca777c5652eaf39019b883",
+   "design.MOST.00005": "c33b6937da8ffa651651dc491b27fb363d2cd178824e97b14fb4f4f2b8f5ad76",
+   "design.MOST.00006": "5a0b328d5e53171e5b308429d22569178b88f729707d713908728b41878a5c90",
+   "design.MOST.00007": "607b870a6f1a20807a427d97df8e17fda3f00299b8779f1c4359a2b50acfac32",
+   "design.MOST.00008": "fbe4a5b5e28286919529800afaed20e4ee7461a1be9704c82c2cf47ca0e33846",
+   "design.MOST.00009": "32be14e898964a7850967d12a13bb6058f6dca0126fb3a851d3543d68e354ee4"
+  },
+  "earlier_table_folders_on_geekom": {
+   "design_corrected": "/media/projectspace/world-crafting-research/agents/open_moon_config/runs/design_corrected",
+   "base": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/base"
+  },
+  "earlier_table_most_sha256": {
+   "design_corrected.MOST.00001": "d779cdbb934edb3c348af9f59053c3c8667f2083c3550ca9b2435b934472a1c4",
+   "design_corrected.MOST.00002": "cf95f22689bb25fe2006af13e1b342f6b44afc61b1bf497538dd2ec51df2384a",
+   "design_corrected.MOST.00003": "c535e187f1bc76453a4855fdbbef43bdca7b1195c644a190e77f8bb951819a43",
+   "design_corrected.MOST.00004": "a41ed66da6f02f84e20b35b9fe0c527807a0ef44ff0f5b597f996a772857bb77",
+   "design_corrected.MOST.00005": "11469473532da12e503a32e53262c0a17fff6b5ae8382e4d1676ee01bc5b0d88",
+   "design_corrected.MOST.00006": "d4276d2622890db7e7455cb4ef8a690a274ecee8a791a77702a64b874262d13c",
+   "design_corrected.MOST.00007": "5783762e47e62b8e6a26dbbae6cf0d58d9a09879c57dbb96a4cf170dd7fd159b",
+   "design_corrected.MOST.00008": "5c4d8afefaf3e687511db1a4cb70f784cc29a0eccf9d68187af162f9a88ad58d",
+   "design_corrected.MOST.00009": "d5fa97852b5fea9679a1d4570ae572bea482af67ff1b9e1330524d0b0f9b5217",
+   "design_corrected.MOST.00010": "16362eba4871c8775c218a17f8fd83e42dc9f44059d62f77c866de30ef2a56b0",
+   "design_corrected.MOST.00011": "2b2995bb2c0a29e2e97ad8321df9b5f4af81133b37d9709656761e0ad1b6f5d5",
+   "design_corrected.MOST.00012": "5db86f91c583902624156a733b649051223050328b241796819b5cca677d619d",
+   "design_corrected.MOST.00013": "eb6edb0c09596d3f94033e4bd0fd8317d0d689be7f8ff865172a90bc389ca4d3",
+   "design_corrected.MOST.00014": "f17151012232298f0a09521e530027721b0229ad24f79431505abad1dee3837c",
+   "design_corrected.MOST.00015": "78f2dc62080d7bc8b47aa63069c6cd5ff7fd45ca2dc5fd33b4b35c16044abcab",
+   "design_corrected.MOST.00016": "d0a77fb8cc8110056b2ca62f784e953b1728f445dbba55c6190e3c2505a8038a",
+   "design_corrected.MOST.00017": "1e1e93e22b7dd02186a3337d1f453f9787ff162a6e8dcb6299052ca0165ec294",
+   "design_corrected.MOST.00018": "a15f6a272039498ecf1f1b037ca6b0cb0732c05bddcb7bc6cf5fa02b8fc80f3f",
+   "design_corrected.MOST.00019": "aef1607f3fbae5c7bd7d44a624f5948361d5e5610b234a9a83cd2bcb0aa60aae",
+   "design_corrected.MOST.00020": "1b9f83b6bd84f1031e6a30c7542a317ecdaf87a3ba356aa690f96f4d001c945c",
+   "design_corrected.MOST.00021": "75569b51b8abe115138118febff7864c5ccac2c8d0ec0c923cb75e1179cbd308",
+   "design_corrected.MOST.00022": "6e591d4d6244113db1413cab4f1cf078c43021ceb8fb7ea7e948d3761647a1fb",
+   "design_corrected.MOST.00023": "6a0f85fca9905045f768097cbcc24074f1719d45ad5d9c8fa8a8ad2c066ebe41",
+   "design_corrected.MOST.00024": "ff39135924888630c600612abd02809a65665400439ada2b5532800335bd2416",
+   "design_corrected.MOST.00025": "78437f915a61ce3e3cdb97e46d25277b67aa208a66880e82eb8c01f8a0311f24",
+   "design_corrected.MOST.00026": "99d4cb777a9373ad7ae838f5f02b546d33df3356dfde302aa99151041777dab9",
+   "design_corrected.MOST.00027": "94a5b8967a15a6942f268b9a16301886f43c40c7d62868dbb6ae8da450d0f685",
+   "design_corrected.MOST.00028": "2a08313b6807a726851463e758398b4036ffd85c8971e417af467d6c7d922a5a",
+   "design_corrected.MOST.00029": "422cbf958fa8fe70af186caacc8932be800e6efefc72389ee105105a4a10b772",
+   "design_corrected.MOST.00030": "af1bd29b72f1bfc83d2543f77bb4ddcf32b3e979570d8d6cd0f91417902ac454",
+   "base.MOST.00026": "4d57b97cc6cb92baef96691fd1d88866b95a6f4102a532343b3a232fe459ab57",
+   "base.MOST.00027": "794819619b12af9d0597a34ab6961b3c76a461ba3cafc1317671557489f528ae",
+   "base.MOST.00028": "d05f70f322e5142cdfab60a8e376118aab0623d3d01960e70da4a783471a50e4",
+   "base.MOST.00029": "79870e3c87957c25915da21044e30ec324524c1e9c6bf1a990c87e249a299ca8",
+   "base.MOST.00030": "beb1697726d9e077d391a55d0d83ca192ff3ee538c3edeb6c87b04dd90d40999"
+  }
+ },
+ "integrity_checks": {
+  "tag": "[code; calc]",
+  "file_identity": "every MOST file read matches its pre-registered SHA-256 hash above, carries header code 333 with nlat = 32, nlon = 64, nlev = 15, ntru = 21 and 120 output records, and yields finite values in every grid and spectral field",
+  "spectral_to_grid_verification": {
+   "round_trip": "on every primary year, projecting the synthesized horizontal wind (u, v) back to spectral (div, vor) by exact Gaussian quadrature (uv_to_div_vor) returns the raw spectral coefficients of codes 155 and 138 within 1e-12 relative root-mean-square error",
+   "pyburn_cross_check": "on nofactors year 5 (120 records x 15 levels x 32 x 64), the pure-Python double-precision VectorSynthesis (u, v) matches ExoPlaSim's pyburn + pyfft transform (with radius = PLARAD / 6371220.0 m) within 1e-4 m/s maximum absolute difference across all grid points and records (accounting for float constants in pyfft.f90)",
+   "stored_reduction_cross_check": "on every primary year, global annual means of surface temperature (code 139), precipitable water (code 230), rain (codes 142 + 143), evaporation (-code 182), spectral temperature (code 130), A10-adjusted specific humidity (code 133), and B20 relative humidity match the stored reduce_year.py .npz files within 1e-4 in each quantity's unit"
+  },
+  "global_mean_divergence": "on every record and level of every read year, the area-weighted global mean of gridpoint divergence (code 155) stays below 1e-12 s^-1, and the n = 0 spectral mode stays at zero",
+  "streamfunction_consistency": {
+   "bottom_mass_residual": "the raw unadjusted mass-weighted meridional streamfunction Psi_raw(phi, sigma_half) = (2 pi a cos(phi) / g) sum_{j<=k} overline{[ps * v_j]} dsigma_j is checked at the ground (sigma_half = 1); pass criterion: max_phi |Psi_raw(phi, 1)| / max_{phi, sigma} |Psi_bal| < 0.05 (5% of peak overturning)",
+   "vertical_velocity_consistency": "using the barotropically mass-balanced streamfunction Psi_bal(phi, sigma_half) = Psi_raw(phi, sigma_half) - sigma_half * Psi_raw(phi, 1), the implied zonal-mean vertical mass flux -(g / (2 pi a^2)) d(Psi_bal)/d(mu) at interior half-levels and interior latitudes correlates above 0.99 with zonal-mean mass-balanced [ps * sigma_dot] computed independently from 3-D divergence and surface-pressure advection",
+   "omega_global_mean": "report max |<omega>| and its ratio to global RMS omega (Pa/s) on every primary year"
+  },
+  "a10_humidity_handling": {
+   "restart_remnant": "confirm defect A10 in every primary year: record 0 column-integrated vapour from raw spectral humidity (code 133) stands below 0.20 of the mean over records 1 to 119",
+   "interval_mean_match_to_prw": "using year_files.interval_means(hus) = 0.5 * (hus[1:-1] + hus[2:]) paired with ps[1:-1], u[1:-1], v[1:-1] over the 118 interior intervals, column-integrated vapour (ps/g) sum(q dsigma) achieves smaller cell-by-record RMS difference from true interval-mean precipitable water (code 230, records 1..118) than raw unadjusted hus[1:-1], and stays within 2% of global-mean precipitable water in mean bias",
+   "four_term_closure": "the four-term meridional vapour flux decomposition (mean circulation + zonal-mean transient + stationary eddy + transient eddy) sums to total overline{[ps * v * q]} within 1e-12 relative error on every primary year",
+   "southern_cap_hydrological_budget": "report Gauss-theorem cap moisture flux convergence -F_q(phi_edge) / A_cap (mm/day) and spectral -div(Q) (mm/day) beside model <P - E> + d<PRW>/dt (mm/day) for the 90S-30S and 90S-60S Gaussian caps to quantify the combined residual of defect A10, 143-step interval averaging, and T21 truncation"
+  }
+ },
+ "diagnostics": {
+  "tag": "[calc]",
+  "meridional_overturning": {
+   "definition": "mass-weighted zonal-mean meridional streamfunction Psi_bal(phi, sigma_half) in 10^9 kg/s (also stored in kg/s), positive clockwise looking west (NH Hadley cell: northward aloft, southward near surface) and negative counter-clockwise (SH Hadley cell: southward aloft, northward near surface), evaluated on the 14 interior half-levels (sigma_half = 0.0766 to 0.9883) and interpolated to the 15 full levels",
+   "cell_peaks_and_edges": "NH peak Psi_NH_max = max(Psi_bal) and SH peak Psi_SH_min = min(Psi_bal) (strength |Psi_SH_min|) over tropospheric half-levels 0.0766 to 0.9666 across all 32 latitudes, with each peak's latitude (deg) and sigma_half; hemispheric asymmetry |Psi_SH_min| - Psi_NH_max (10^9 kg/s); poleward cell edge latitudes moving poleward from each peak at sigma_half = 0.500 and in the mid-tropospheric mean (sigma_half = 0.3736 to 0.7379), reporting both the zero-crossing latitude where a Ferrel reversal occurs and the 10%-of-peak latitude where a slow-rotator Hadley cell extends to the pole",
+   "ascending_branch_and_itcz": "three measures: (1) phi_Psi0_mid (deg), the ascending zero-crossing latitude (dPsi/dphi > 0) of mid-tropospheric Psi_bal (averaged over sigma_half 0.3736 to 0.7379) and phi_Psi0_500 at sigma_half = 0.500; (2) phi_omega_min (deg), latitude of minimum (most upward) zonal-mean mid-tropospheric omega (mean of sigma 0.437 and 0.567) by parabolic fit and by ascent-weighted centroid; (3) phi_rain_peak (deg), phi_rain_centroid_30S_30N (deg), and global precipitation median latitude phi_rain_median (deg)",
+   "sub_annual_evolution": "Psi_NH_max, |Psi_SH_min|, asymmetry, phi_Psi0_mid, 90S-60S and 90S-30S omega at sigma 0.437, 90S-60S RH at sigma 0.437, and global top net flux evaluated by sixth of a year (six 20-record bins of two lunar days each) across years 5 to 8 of `nofactors` and `fixed` and years 5 to 9 of `design`"
+  },
+  "vertical_velocity_omega": {
+   "definition": "hydrostatic sigma-coordinate omega = dp/dt (Pa/s, positive downward / subsidence) computed on each record by burn7.cpp OMEGA: omega_k = 0.5*(I_{k-1} + I_k) + sigma_k * ps * (v_k . grad(lnps)) with I_k = -sum_{j<=k} dsigma_j * ps * (div_j + v_j . grad(lnps))",
+   "band_readings": "area-weighted annual means of omega (Pa/s) at sigma 0.317, 0.437, 0.567, and the sigma 0.317-0.686 mean, plus fractional area-time in subsidence (omega > 0) at sigma 0.437 and 0.567, in all six 30-degree bands, in combined 90S-30S, and separately over land and sea inside 90S-30S"
+  },
+  "zonal_wind_jets_and_eddies": {
+   "definition": "zonal-mean zonal wind u(phi, sigma) (m/s), NH and SH westerly jet peak speed (m/s), latitude (deg), and sigma level; equatorial upper-level u averaged over 15S to 15N at sigma 0.119, 0.211, and 0.317; global superrotation index S = M_rel / M_omega; low-level zonal wind at sigma 0.994 and 10 m wind (codes 165 and 166) by 30-degree band; mass-weighted zonal-mean kinetic energy (ZKE), stationary eddy kinetic energy (SEKE), transient eddy kinetic energy (TEKE), and zonal-mean transient KE (J/kg) over globe, NH, and SH; stationary and transient eddy momentum flux [u* v*] (m^2/s^2); rotational and divergent spectral KE by total wavenumber n = 1 to 21"
+  },
+  "meridional_vapour_transport": {
+   "definition": "over the 118 A10-aligned intervals (records 1 to 118), column-integrated northward vapour transport F_q(phi) = (2 pi a cos(phi) / g) sum_k overline{[ps * v_k * q_k]} dsigma_k in 10^8 kg/s (and kg/s), decomposed exactly into mean meridional circulation (MMC: overline{[ps*v]} overline{[q]}), stationary eddies ([overline{(ps*v)}^* overline{q}^*]), transient zonal eddies (overline{[(ps*v)^{*'} q^{*'}]}), and zonal-mean transient covariance (overline{[ps*v]' [q]'}), with eddy_total = total - MMC",
+   "latitudes_and_caps": "F_q(phi) interpolated to 60S, 30S, equator (0), 30N, and 60N; unweighted level-by-level [v][q] and [v'q'] in (m/s)(g/kg) at sigma 0.437, 0.567, 0.855, and 0.954 across 30S, equator, and 30N; column-integrated moisture flux convergence (mm/day) into southern caps south of 30S (Gaussian cap 90S-30S edge -27.70 deg and exact -30.0 deg) and south of 60S (Gaussian cap 90S-60S edge -60.95 deg and exact -60.0 deg), split into MMC and eddy_total shares"
+  },
+  "earlier_table_30yr_check": {
+   "definition": "on `design_corrected` (years 1 to 30) and `base` (years 26 to 30) at sunlight scale 0.938 under the earlier longwave table, read by year in all six 30-degree bands: RH at sigma 0.317, 0.437, 0.567 (A10 + B20), vapour column, rain, evaporation, top net flux, clear-sky outgoing infrared, cloud longwave effect, mid-tropospheric omega at sigma 0.437 and 0.567, overturning peaks and phi_Psi0_mid, and 90S-30S and 90S-60S cap MFC (MMC vs eddy)"
+  }
+ },
+ "decision_criteria": {
+  "tag": "[prop] fixed before reading the raw dynamical outputs",
+  "yardstick": "s_fixed is the sample standard deviation (n - 1, three degrees of freedom) of `fixed` across its four years 5 to 8; a shift counts as clear beyond internal spread where its magnitude exceeds 2 * s_fixed alongside the physical thresholds below",
+  "criterion_1_nofactors_northward_overturning_shift": {
+   "comparison": "post-break mean (years 7 and 8) less pre-break mean (years 5 and 6) of `nofactors`",
+   "confirmed_northward_shift_and_structural_transition": "all four indicators pass together: (1a) phi_Psi0_mid shifts northward by >= +3.0 deg and exceeds 2 * s_fixed, accompanied by a northward shift of phi_rain_centroid_30S_30N (>= +2.0 deg) or phi_omega_min_parabolic (>= +3.0 deg); (1b) hemispheric overturning asymmetry |Psi_SH_min| - Psi_NH_max increases by >= 25% of the pre-break mean cell strength 0.5*(Psi_NH_max + |Psi_SH_min|) (or |Psi_SH_min| grows by >= 20% while Psi_NH_max weakens or remains smaller) and exceeds 2 * s_fixed; (1c) area-weighted mid-tropospheric omega across 90S-30S (and 90S-60S) at sigma 0.437 and 0.567 becomes more positive (stronger subsidence) by >= +0.005 Pa/s or >= +30% of its pre-break magnitude and exceeds 2 * s_fixed; (1d) column-integrated moisture flux convergence into 90S-30S drops by >= 0.15 mm/day (or >= 20% of its pre-break magnitude) and exceeds 2 * s_fixed",
+   "partial_or_eddy_transition": "indicators (1c) and (1d) pass while (1a) stays below +3.0 deg or (1b) stays below 20% (pointing to local subsidence intensification or eddy moisture-transport collapse with limited ITCZ shift)",
+   "circulation_unchanged": "|delta phi_Psi0_mid| < 2.0 deg, overturning peak changes stay below 15%, and 90S-30S mid-tropospheric omega stays within 2 * s_fixed (pointing to a radiative or convective drying mechanism with unchanged mean circulation)"
+  },
+  "criterion_2_replication_in_design_and_steadiness_of_fixed": {
+   "design_repeats_transition": "between `design` years 5 to 7 (pre-break) and years 8 to 9 (post-break), all four indicators (1a) to (1d) move in the same direction as `nofactors` with amplitude at least 50% of `nofactors`'s shift or exceeding 2 * s_fixed",
+   "fixed_stays_steady": "across `fixed` years 5 to 8, the four-year range on each of indicators (1a) to (1d) stays smaller than `nofactors`'s year 5-6 to 7-8 step, |phi_Psi0_mid| varies by < 2.0 deg across all four years, and 90S-60S RH at sigma 0.437 stays >= 0.40"
+  },
+  "criterion_3_design_corrected_earlier_table": {
+   "present": "in any year 1 to 30 of `design_corrected`, 90S-60S RH at sigma 0.437 drops below 0.25, or drops by >= 0.15 within two years beside a >= +5 W/m2 jump in 90S-60S clear-sky outgoing infrared",
+   "partial_or_transient": "90S-60S RH at sigma 0.437 stays >= 0.25 while showing a two-year drop of 0.08 to 0.15 or a transient shift that recovers",
+   "absent": "90S-60S RH at sigma 0.437 stays >= 0.30 across all 30 years and within 0.10 of `base` (years 26 to 30)"
+  }
+ },
+ "limits_known_beforehand": [
+  "stored MOST files hold 143-step (71.5-hour, 1/10 lunar solar day) interval means of spectral vor, div, ta, and lnps; products formed from interval means (ps*v, v.grad(lnps), v*q) resolve the lunar diurnal tide and multi-day planetary/synoptic waves while omitting sub-71.5-hour transient covariances",
+  "specific humidity (code 133) is a held field (defect A10); interval_means(hus) omits the first and last record of each year (118 of 120 intervals) and carries a few kg/m2 cell-by-record RMS discrepancy against true precipitable water",
+  "relative humidity is computed over liquid water at every temperature (defect B20), matching PlaSim mkclouds and section 31",
+  "clear-sky radiative fluxes (codes 103 and 104) hold the last step of each 143-step interval alone (defect C29)",
+  "these readings diagnose one realization each of `nofactors`, `fixed`, `design`, and `design_corrected` at T21 on fifteen levels; because NDAMPTIME = 1, TFRC, and NPBL = 1 changed together between `fixed` and `nofactors`, this reading separates circulation mechanics from radiation while leaving attribution between damping and the nonlocal boundary layer to separate runs"
+ ],
+ "machine": {
+  "where": "GEEKOM A9 Mega over ssh geekom; single-process execution under OPENBLAS_NUM_THREADS=1 nice -n 10; load checked beforehand with uptime and free -g; zero modifications to existing run directories",
+  "storage": "scripts and reduced outputs kept under /media/projectspace/world-crafting-research/agents/nofactors_circulation/ on the laptop research drive (and mirrored during execution on GEEKOM, with all outputs copied back to the laptop drive)"
+ },
+ "scripts": {
+  "where": "/media/projectspace/world-crafting-research/agents/nofactors_circulation/scripts",
+  "sha256_before_reading": {
+   "spectral_circ.py": "7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0",
+   "read_circulation.py": "509d2fe3398c9c66892d3465fa5f5d1ecd0e09986f27430b5767b7c949577f25",
+   "read_design_corrected.py": "971f84e6033708bb6d0f8aad2160d4379cea4fbdf4ac529de121e5c61b492409"
+  },
+  "synthetic_self_test": "spectral_circ.py passed all 6 synthetic analytical tests (random T21 uv/div-vor round-trip < 1e-18, zero global-mean divergence < 1e-18, solid-body vorticity < 1e-13, analytical Hadley streamfunction bottom residual < 1e-14 and ascent/subsidence signs, spectral gradient < 1e-18, and 4-term vapour flux closure < 1e-14) on 2026-12-10 before this commit"
+ }
+}
