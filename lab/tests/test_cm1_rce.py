@@ -598,16 +598,17 @@ def _differences(a: dict, b: dict) -> set:
 
 def test_each_pair_of_the_cold_cloud_study_differs_in_gravity_its_start_and_its_clock_alone():
     """The Earth side and the lunar side of a pair share the air, the surface pressure, the sea, the Sun, the sounding,
-    the physics and the ice; the lunar side takes the Moon's gravity, starts from the Earth side's days 40 to 50 and
+    the physics and the ice; the lunar side takes the Moon's gravity, starts from the Earth side's days 60 to 70 and
     states its own intervals and days, each six times the Earth side's; and the two take the same grid in ratio and
-    the same count of steps within 1%, to their planned ends at days 50 and 300 as to their longest at 70 and 420."""
+    the same count of steps within 1% to days 50 and 300 as to their longest at 70 and 420. Since the amendment of
+    10 December 2026 the Earth side runs its 70 days whole and is read over days 60 to 70."""
     assert set(LIB.study(STUDY).crm) == {name for pair in PAIRS for name in pair} | set(SENSITIVITIES)
     f = derive.gravity(LIB.world('moon')) / 9.81
     for earth, moon in PAIRS:
         e, m = cm1.values(LIB, STUDY, earth), cm1.values(LIB, STUDY, moon)
         assert _differences(e['settings'], m['settings']) == CLOCK | {'ideal.gravity_m_s2', 'ideal.start_from'}
         assert e['settings']['ideal']['start_from'] == 'sounding'
-        assert m['settings']['ideal']['start_from'] == dict(case=earth, days=[40.0, 50.0])
+        assert m['settings']['ideal']['start_from'] == dict(case=earth, days=[60.0, 70.0])
         assert (e['gravity_m_s2'], m['gravity_m_s2']) == (9.81, derive.gravity(LIB.world('moon')))
         assert e['surface_pressure_pa'] == m['surface_pressure_pa'] == 121590.0 and e['sea_k'] == m['sea_k'] == 300.0
         assert len(e['zw']) == len(m['zw']) == 62 and np.allclose(e['zw'], np.asarray(m['zw']) * f, rtol=1e-9)

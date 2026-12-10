@@ -785,5 +785,129 @@
   "the storage is a linear trend over 480 records; between windows it differs from the halves' difference by up to 0.5 W/m2",
   "the adiabats are pseudo-adiabats over liquid water from one level's air; each run stands 6.5 to 8.2 K below its own at 12 km, so the calculation speaks of their difference alone",
   "the published run's cloud fraction is CM1 r19.6's own variable, read as the intercomparison's threshold on 600 records; the lab's is computed from 30 files of fields a window"
- ]
+ ],
+ "amendment_taken": {
+  "tag": "[read] the project's decision of 10 December 2026; [code] the amended reader on the run's four windows",
+  "decision": "of this record's proposals the energy part, the rain and the Earth sides' length are taken (lab/validation/cold_cloud_rce_rules.json, `amendments`; lab/design/cold_cloud_step3.md, section 11); the check's rule stands as written with this record as the reading of its miss, the pair goes on, and the share-weighted mean temperature is reported beside the single-level value with no mark of its own",
+  "windows_read_both_ways": {
+   "40": {
+    "by_the_first_rule": {
+     "energy_residual_by_the_fluxes": -8.25,
+     "water_residual_on_sampled_rain": -3.59
+    },
+    "as_amended": {
+     "storage_under_the_cloud_top": -4.26,
+     "water_residual_on_accumulated_rain": -2.72,
+     "counts_as_in_equilibrium": false,
+     "failing": [
+      "energy_w_m2",
+      "mean_temperature_k"
+     ]
+    },
+    "reported": {
+     "column_storage": -8.26,
+     "layers_above_the_top": -1.92,
+     "rain_accumulated_mm_day": 2.132,
+     "rain_sampled_mm_day": 2.162
+    },
+    "check": {
+     "passes": true,
+     "missing": [],
+     "peak_temperature_k": 210.55,
+     "share_weighted_temperature_k": 211.57
+    }
+   },
+   "50": {
+    "by_the_first_rule": {
+     "energy_residual_by_the_fluxes": -5.36,
+     "water_residual_on_sampled_rain": -3.33
+    },
+    "as_amended": {
+     "storage_under_the_cloud_top": -1.74,
+     "water_residual_on_accumulated_rain": -1.61,
+     "counts_as_in_equilibrium": true,
+     "failing": []
+    },
+    "reported": {
+     "column_storage": -4.88,
+     "layers_above_the_top": -1.77,
+     "rain_accumulated_mm_day": 2.147,
+     "rain_sampled_mm_day": 2.206
+    },
+    "check": {
+     "passes": true,
+     "missing": [],
+     "peak_temperature_k": 205.85,
+     "share_weighted_temperature_k": 210.02
+    }
+   },
+   "60": {
+    "by_the_first_rule": {
+     "energy_residual_by_the_fluxes": -5.77,
+     "water_residual_on_sampled_rain": -0.82
+    },
+    "as_amended": {
+     "storage_under_the_cloud_top": -0.41,
+     "water_residual_on_accumulated_rain": -1.87,
+     "counts_as_in_equilibrium": true,
+     "failing": []
+    },
+    "reported": {
+     "column_storage": -3.12,
+     "layers_above_the_top": -1.68,
+     "rain_accumulated_mm_day": 2.169,
+     "rain_sampled_mm_day": 2.133
+    },
+    "check": {
+     "passes": false,
+     "missing": [
+      "peak_temperature_k"
+     ],
+     "peak_temperature_k": 201.46,
+     "share_weighted_temperature_k": 209.2
+    }
+   },
+   "70": {
+    "by_the_first_rule": {
+     "energy_residual_by_the_fluxes": -5.85,
+     "water_residual_on_sampled_rain": -1.04
+    },
+    "as_amended": {
+     "storage_under_the_cloud_top": -0.09,
+     "water_residual_on_accumulated_rain": -1.33,
+     "counts_as_in_equilibrium": true,
+     "failing": []
+    },
+    "reported": {
+     "column_storage": -2.36,
+     "layers_above_the_top": -1.6,
+     "rain_accumulated_mm_day": 2.147,
+     "rain_sampled_mm_day": 2.137
+    },
+    "check": {
+     "passes": false,
+     "missing": [
+      "peak_temperature_k"
+     ],
+     "peak_temperature_k": 201.42,
+     "share_weighted_temperature_k": 208.64
+    }
+   }
+  },
+  "first_rule_failing": {
+   "note": "the criterion's parts that failed under the first rule, from the chain's three gates",
+   "50": [
+    "energy_w_m2",
+    "water_w_m2"
+   ],
+   "60": [
+    "energy_w_m2"
+   ],
+   "70": [
+    "energy_w_m2"
+   ]
+  },
+  "form": "the amended reader weighs the vapour's trend by the latent heat of 2.501e6 J/kg that it takes for the rain and the evaporation; this record's proposal weighed it by CM1's enthalpy constant, 3.135e6 J/kg, and held the air's heat capacity at 1,011 J/kg/K, which gave -4.58, -1.88, -0.46 and -0.13 W/m2 where the reader gives -4.26, -1.74, -0.41 and -0.09",
+  "scripts": "agents/cold_cloud_step3/stop_reading/amended_gate_40.json to amended_gate_70.json, the reader's gate with --check --end-day on the run in place"
+ }
 }

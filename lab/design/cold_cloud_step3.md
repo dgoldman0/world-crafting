@@ -7,6 +7,10 @@ of Step 2 (`models/cm1/README.md`, patches 14 and 15). The study is
 [cold_cloud_rce_rules.json](../validation/cold_cloud_rce_rules.json), and the timing tests that size it are
 [cold_cloud_rce_timing.json](../validation/cold_cloud_rce_timing.json). Each run starts at the author's word.
 
+**Amended on 10 December 2026 (section 11),** after the first Earth run and before any lunar run: the test of
+equilibrium's energy part, the reading of the rain and the Earth sides' length. Sections 1 to 10 stand as first
+written, and section 11 states each change beside the text it replaces.
+
 **The plan in brief.** Seven runs of CM1 in radiative–convective equilibrium (RCE) take the Open Moon's air over a
 sea held at 300 K under a Sun that stands still: the air under the Moon's gravity beside the same air under CM1's
 Earth gravity, once with Morrison's microphysics and once with stock NSSL's, and three lunar runs that change
@@ -118,7 +122,8 @@ rain by gravity, which leaves more cloud water to rise and freeze. The plan's "c
 dusty Cooper nucleation" has no switch in Morrison's scheme, whose nucleation is Cooper's alone; the lifted
 ceiling is the part of it that the build can run, and NSSL's four nucleation options could serve a further run.
 
-**Order and gates [prop].** The runs go in the table's order. The Earth side under Morrison is read for
+**Order and gates [prop]; lengths amended in section 11.** The runs go in the table's order. The Earth side under
+Morrison is read for
 equilibrium and checked against the intercomparison run before any lunar run is written (section 6). Each lunar
 run is written once the run it starts from counts as in equilibrium over the window it names. A run goes on past
 its planned end, 6 segments at a time to its longest, only where it is short of equilibrium; 6 segments cost 0.23
@@ -165,7 +170,8 @@ where the defaults give 16.6 m, and keeps the defaults' top and damping [prop].
 run reached, 480 records of domain means on either side, in two halves and five blocks; a reading's standard
 error is the spread of its five block means over √5.
 
-**Equilibrium [prop].** A run counts as in equilibrium where three conditions hold over its window. The
+**Equilibrium [prop]; its energy part and its rain amended in section 11.** A run counts as in equilibrium where
+three conditions hold over its window. The
 atmosphere's energy residual, its net radiative heating plus the surface's sensible heat plus the latent heat of
 the rain, lies within 3 W/m² of zero. The latent heat of evaporation less rain lies within 3 W/m², 0.10 mm/day.
 And between the window's halves the precipitable water stays within 1%, the mass-weighted mean temperature below
@@ -318,3 +324,58 @@ sounding against the published run's first record. One independent review read t
 in the code, and its eight findings on records, tests and wording are folded in. Left for the session: the full
 suite on the compute machine at this branch's head. Left unread: `gap_series.md`, the bodies of the two patches,
 and Wing et al. (2018, 2020) themselves.
+
+## 11. Amendment of 10 December 2026
+
+The first run of the study, `earth_morrison`, ran its 70 days, and the chain stopped on its gate: by the rules
+above it stood short of equilibrium through the energy residual alone, and its check missed in one of six
+quantities. [cold_cloud_rce_earth_stop.json](../validation/cold_cloud_rce_earth_stop.json) reads both from the
+run's output. The project amended the rules on that reading, with the Earth run's cloud readings in hand and
+before any lunar run was written; the amendment's evidence is the atmosphere's energy budget, whose terms stand
+apart from the verdict's quantity. The rules' record keeps each first text beside its amended text
+(`amendments`), and the verdict's quantity, its standard errors and its threshold of 2 W/m² are untouched.
+
+**The energy part.** Section 6 bounded the residual of the atmosphere's energy by the fluxes: the net radiative
+heating from the fluxes at the top and the surface, plus the sensible heat, plus the latent heat of the rain. In
+three windows whose drifts all held, that residual read −5.36, −5.77 and −5.85 W/m², and the output gave its terms
+[calc]. The layers RRTMG adds above the model's top take 1.6 to 1.8 W/m² that the model's air never loses. The air
+above the cloud's top, which holds no ozone and which section 6 already keeps outside the criterion, stores −2.1 to
+−3.1 W/m² as it cools. And the latent heat's bookkeeping against CM1's own handling of falling water, whose energy
+fallout term the namelist leaves off, leaves about −2 W/m², which the output closes within 1 W/m². At zero storage
+the residual would stand near its own bound in this box. The amended part therefore reads the storage it was meant
+to bound: the trend over the window of the mean temperature of the air from the sea to the cloud's top, weighted
+by heat capacity, times that heat capacity, plus the latent heat of the precipitable water's trend, within the
+same 3 W/m². The residual by the fluxes stays a reported value with its terms.
+
+**The rain.** The window's rain is CM1's accumulated rain, differenced over the window, where section 6 took the
+mean of 480 sampled rates; the two differed by −1.7 to +1.1 W/m² of latent heat in the three windows. The water's
+residual and the check's rain take it, and the sampled mean stays reported.
+
+| Window of `earth_morrison` ending at day | 40 | 50 | 60 | 70 |
+|---|---|---|---|---|
+| Energy by the first text (the fluxes' residual), W/m² | −8.25 | −5.36 | −5.77 | −5.85 |
+| Energy as amended (storage under the cloud's top), W/m² | −4.26 | −1.74 | −0.41 | −0.09 |
+| Water by the first text (sampled rain), W/m² | −3.59 | −3.33 | −0.82 | −1.04 |
+| Water as amended (accumulated rain), W/m² | −2.72 | −1.61 | −1.87 | −1.33 |
+| Counts as in equilibrium, as amended | short | yes | yes | yes |
+
+**The Earth sides' length.** The two Earth sides run their 70 days whole and are read over days 60 to 70, and each
+lunar side starts from those days, where section 4 planned 50 days and a start from days 40 to 50. The first Earth
+run stood at day 70 as the amendment was made, its last window is its most settled, and the two schemes' Earth
+sides are then read at one age of the ozone-free air above the cloud. The lunar sides and the sensitivities keep
+their planned and longest lengths. [cold_cloud_rce_chain.json](../validation/cold_cloud_rce_chain.json) holds the
+plan and the decisions that the chain's driver, `lab/tools/rce_chain.py`, honours: a case is written only where its
+start days are the window its source run was read over.
+
+**The check.** Its rule stands as written. The miss, a temperature of 201.4 K at the cold cloud's peak against
+203.0 to 220.0 K at days 60 and 70, is read against the known differences as the rule asks: the cloudy share is a
+plateau whose largest value passed between two levels 4.4 K apart on a difference within one standard error, the
+peak stands at the published run's height, 12.0 km, and the air there is 8.4 K colder as the thicker air's
+steeper moist adiabat gives, 6.1 K of it by the surface pressure alone in a calculation of two pseudo-adiabats
+[calc]. The reading's statement is that the pair goes on. The share-weighted mean temperature of the cold layers,
+208.6 to 210.0 K against 211.4 K in the published run, is reported beside the single-level value and carries no
+mark. The Earth-air control of section 9 follows the chain, to day 70, under rules of its own.
+
+**Cost [calc].** The timing tests and the first Earth run took 2.1 hours and 2.5 GB. The six runs left plan 6.9
+hours and the control 1.7, which brings the study to 10.7 hours and 12.2 GB as planned, and to 12.5 hours and
+14.2 GB with the lunar runs at their longest, inside the approved 8 to 16 hours and 10 to 15 GB.

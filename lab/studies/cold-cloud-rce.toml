@@ -28,9 +28,10 @@ purpose = "the Open Moon's air under CM1's Earth gravity with Morrison's microph
 [crm.earth_morrison.ideal]
 gravity_m_s2 = 9.81                              # CM1's Earth gravity, with the scenario's air and surface pressure
 sea_temperature_k = 300.0
-run_days = 70.0                                  # the longest the run may go, 42 segments. The plan runs 30, to
-                                                 # day 50, as many steps as the Moon's 300 days, and goes on by 6 at
-                                                 # a time only where the rules find the run short of equilibrium
+run_days = 70.0                                  # 42 segments. Since the amendment of 10 December 2026 an Earth side
+                                                 # runs them all and is read over days 60 to 70 (cold_cloud_step3.md,
+                                                 # section 11); the first plan ran 30, to day 50, as many steps as the
+                                                 # Moon's 300 days, and went on only where short of equilibrium
 sun = { constant_w_m2 = 551.58, zenith_deg = 42.05 }   # the intercomparison's Sun: 409.6 W/m2 on the top of the
                                                  # air at every column and step
 start = { profile = "rcemip", surface_vapour_kg_kg = 0.01553 }   # the intercomparison's analytic sounding at its
@@ -60,7 +61,8 @@ purpose = "the same air under the Moon's gravity with Morrison's microphysics, s
 [crm.moon_morrison.set]
 "ideal.gravity_m_s2" = "world"                   # 1.6242 m/s2
 "ideal.run_days" = 420.0                         # the longest; the plan runs 30 segments, to day 300
-"ideal.start_from" = { case = "earth_morrison", days = [40.0, 50.0] }   # the Earth side's window of readings
+"ideal.start_from" = { case = "earth_morrison", days = [60.0, 70.0] }   # the Earth side's window of readings
+                                                 # (days 40 to 50 before the amendment of 10 December 2026)
 "unscaled.radiation_s" = 1800.0
 "unscaled.segment_s" = 864000.0                  # 10 days
 "unscaled.restart_s" = 864000.0
@@ -83,7 +85,7 @@ purpose = "the pair's lunar side under stock NSSL, started from the NSSL Earth s
 [crm.moon_nssl.set]
 "physics.microphysics" = "nssl"
 "physics.nssl_gravity" = "world"
-"ideal.start_from" = { case = "earth_nssl", days = [40.0, 50.0] }
+"ideal.start_from" = { case = "earth_nssl", days = [60.0, 70.0] }
 
 [crm.moon_morrison_habit]
 extends = "moon_morrison"
