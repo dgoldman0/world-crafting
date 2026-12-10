@@ -3881,6 +3881,174 @@ baseline `ZKE` (`29.4–30.7` against `base`'s `38.8 J/kg`). The concrete runs a
   diffusion rate preserves both patch 23 and patch 24 while avoiding dynamical breakdown (alongside continuing `nofactors` past
   year 10 at `~3 min` per model year to test recovery).
 
+## 34. The clock test: the run without the cold cloud's factors on the physics' step, 10 December 2026
+
+The oscillation study (`lab/design/oscillation.md`) reads the event of year 7 in section 31's run `nofactors` as the
+first swing of a beat whose clock is PlaSim's dynamics step beside the Sun's clock: under that step the Sun passes
+through the dynamics' frame once in 9.43 model years, and under the physics' step once in 1.022. One run tests the
+reading: the inputs of `nofactors` with `NDYNSTEP = 1` (patch 22, the fix of defect A14) and nothing else changed, the
+same start, build of 27 patches, three settings of `design_corrected`, table (rows held fixed, 2552a2e0…95e5,
+`NLWCEXP = 0`), sunlight scale of 1.00 and year-end rule, for ten model years. The run is `nofactors_dyn`. Its rules
+were committed alone before it started (`e36ccf7`; the readings in `lab/validation/clock_test.json`). This section
+holds the run, its integrity and every reading that the yearly reductions give; three of the six predictions need the
+winds and are owed to the oscillation study's scripts. Lab code and model code are unchanged.
+
+**Integrity** [code; calc]. The folder differs from that of `nofactors` in `plasim_namelist` alone, by the one line of
+`NDYNSTEP`. In each of the ten years the diagnostic output echoes `NDYNSTEP = 1` with the three settings, the factors
+at 1, the exponent and the sunlight as written, and prints a dynamics step of 1,800.000 s, where `nofactors` printed
+1,650.763 s. The ten segments ended with exit status 0 and finite fields, and no yearly mean of a cell holds snow or
+sea ice.
+
+**The course** [code; calc]. The rule asked for a higher scale in every year and the bound held the run at 1.00. The
+two differences of the surface are differences of runs: this run less `fixed`, and this run less `nofactors`.
+
+| Year | `fixed`: surface, K; net flux at the top, W/m² | `nofactors`: surface, K; net flux, W/m² | This run: surface, K; net flux, W/m² | This run less `fixed`, K | This run less `nofactors`, K | Relative humidity at σ 0.437, 90° S to 60° S: `fixed`; `nofactors`; this run | This run: rain, mm/day | This run: cloud's longwave; shortwave effect, W/m² | This run: cover | This run: vapour, kg/m² |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 300.72; −4.61 | 300.89; −6.56 | 300.76; −7.32 | +0.04 | −0.13 | 0.45; 0.42; 0.42 | 2.47 | 19.65; −29.24 | 0.412 | 269 |
+| 2 | 300.22; −3.81 | 300.29; −5.57 | 300.03; −6.20 | −0.19 | −0.26 | 0.44; 0.41; 0.36 | 2.41 | 21.15; −30.21 | 0.432 | 247 |
+| 3 | 299.80; −3.09 | 299.63; −5.18 | 299.28; −5.82 | −0.53 | −0.35 | 0.45; 0.44; 0.38 | 2.32 | 21.55; −30.91 | 0.441 | 232 |
+| 4 | 299.46; −2.07 | 299.02; −4.38 | 298.54; −5.10 | −0.92 | −0.47 | 0.46; 0.46; 0.36 | 2.25 | 21.73; −30.86 | 0.446 | 218 |
+| 5 | 299.23; −2.00 | 298.57; −3.14 | 297.85; −4.93 | −1.38 | −0.73 | 0.46; 0.42; 0.37 | 2.20 | 21.85; −31.44 | 0.454 | 206 |
+| 6 | 299.03; −1.30 | 298.17; −3.33 | 297.19; −4.46 | −1.83 | −0.97 | 0.46; 0.30; 0.38 | 2.16 | 21.81; −31.29 | 0.459 | 196 |
+| 7 | 298.87; −1.04 | 297.44; −7.38 | 296.53; −4.71 | −2.34 | −0.91 | 0.47; 0.09; 0.38 | 2.11 | 21.70; −31.93 | 0.468 | 186 |
+| 8 | 298.76; −0.91 | 296.32; −8.19 | 295.87; −4.25 | −2.89 | −0.45 | 0.48; 0.08; 0.38 | 2.05 | 21.61; −31.95 | 0.473 | 177 |
+| 9 | 298.66; −0.85 | 295.17; −8.14 | 295.27; −4.09 | −3.39 | +0.10 | 0.48; 0.09; 0.38 | 2.00 | 21.43; −32.02 | 0.478 | 169 |
+| 10 | 298.55; −0.73 | 294.13; −6.90 | 294.69; −3.83 | −3.86 | +0.56 | 0.48; 0.12; 0.37 | 1.98 | 21.44; −32.31 | 0.487 | 161 |
+
+The run cools evenly: 0.73, 0.76, 0.73, 0.70, 0.65, 0.66, 0.66, 0.60, 0.58 K from each year to the next, with a net
+flux that rises from −7.32 to −3.83 W/m² and never falls by more than 0.25 W/m² in a year. Across the ten years the
+surface cools 6.07 K and the net flux gains 3.48 W/m²: the clear sky's outgoing infrared falls by 6.05 W/m² and the
+cloud's longwave effect gains 1.78 W/m², while the cloud's shortwave effect strengthens by 3.06 W/m² as the cover
+grows from 0.412 to 0.487, and the clear sky absorbs 1.28 W/m² less. The vapour column falls from 269 to 161 kg/m².
+Both runs that hold the three settings end the ten years far below `fixed`, by different courses. Under PlaSim's step
+the distance stayed within 0.86 K for six years, growing by about 0.2 K a year, and then grew by about 1 K a year
+after the break; under the physics' step it grows from the second year on, by 0.34 to 0.55 K a year, to 1.83 K in year
+6 and 3.86 K in year 10, with no break. By year 10 the two runs stand 0.56 K apart. Section 31 gave the growth of the
+settings' share to the event of year 7; without the event this run reaches 87% of that distance by a steady course, in
+which the step's own share is unseparated.
+
+**The predictions** [calc]. Six were fixed with their thresholds before the run; three are read here.
+
+| Prediction | Predicted | Found | Outcome |
+|---|---|---|---|
+| 1. No drift at the old clock: the part of the polar wave (86° N and 86° S, σ 0.119) that drifts once in 9.43 years | At or below 2.0 m/s at each pole (`nofactors` 6.0 and 11.3; `fixed` 1.2 and 1.2) | Unread | Owed to the wind readings |
+| 2. The northern jet holds (`jet.north`, years 7 to 10) | At or above 10 m/s in each year (`nofactors` 4.2 to 6.7; `fixed` 17.8 to 18.2) | Unread | Owed |
+| 3. The south stays moist: relative humidity at σ 0.437, 90° S to 60° S, years 5 to 10 | At or above 0.35 in each year | 0.37; 0.38; 0.38; 0.38; 0.38; 0.37 | Holds |
+| 4. No break of the net flux: its change from the year before, years 4 to 10 | At most 1.5 W/m² in each year | +0.73; +0.16; +0.47; −0.25; +0.46; +0.16; +0.26 W/m² | Holds |
+| 5. Year 10's surface near `fixed` | Within 2.0 K of 298.553 K; expected 296.82 to 297.31 K | 294.69 K, 3.86 K below | Fails |
+| 6. The cells' difference keeps a small range (`cell.diff`, years 1 to 10) | Below 30 × 10⁹ kg/s (`nofactors` 140; `fixed` 9.5) | Unread | Owed |
+
+**Whether the event of year 7 returns** [calc]. By the yearly reductions it stays away through ten years. Prediction 4
+holds: the yearly changes of the net flux from year 4 on read +0.73, +0.16, +0.47, −0.25, +0.46, +0.16, +0.26 W/m²,
+against a bound of 1.5 W/m² and the −4.06 W/m² of `nofactors`. Prediction 3 holds: the relative humidity at σ 0.437
+between 90° S and 60° S reads 0.37, 0.38, 0.38, 0.38, 0.38, 0.37 in years 5 to 10, against a bound of 0.35, the 0.42,
+0.30, 0.09, 0.08, 0.09, 0.12 of `nofactors` and the 0.46 to 0.48 of `fixed`; it fell from 0.42 to 0.36 between years 1
+and 2 and held from there. Between 60° S and 30° S the same level falls slowly, from 0.45 to 0.32, with no year's fall
+beyond 0.05. By band no year's net flux moves by more than 2.1 W/m² from year 4 on, where the southern polar band of
+`nofactors` moved by 15.1 W/m². Predictions 1, 2 and 6, on the polar wave, the northern jet and the cells' difference,
+are owed. No band shows the drying of `nofactors`. Between 90° S and 60° S the relative humidity at σ 0.317, 0.437 and
+0.567 reads 0.39, 0.38 and 0.42 in year 7, where `nofactors` read 0.11, 0.09 and 0.18; the rain between 30° S and the
+equator and between the equator and 30° N falls together, from 4.23 and 4.38 mm/day in year 1 to 3.56 and 3.43 in year
+10, where the two parted in `nofactors` (2.98 and 4.30 in its year 7). The two polar bands cool alike, to 291.9 and
+291.1 K. The level at σ 0.317 passes the ice optics' threshold over years 3 to 10 by its yearly means, as in
+`nofactors`, with no step in any reading.
+
+**Where the run stands beside `fixed` and `nofactors`** [calc; int]. Year 10 stands at 294.69 K, 5.62 K below 300.31
+K, 3.86 K below `fixed` and 0.56 K above `nofactors`, with a net flux of −3.83 W/m² and a cooling of 0.58 K in the
+last year. Prediction 5 fails: the run stands beyond 2 K from `fixed`, where 1.24 to 1.73 K was expected. Beside
+`fixed` it runs +0.04, −0.19, −0.53, −0.92, −1.38, −1.83, −2.34, −2.89, −3.39, −3.86 K by year, a distance that grows
+by 0.3 to 0.6 K in every year from the second; `nofactors` ran +0.17, +0.07, −0.17, −0.45, −0.66, −0.86, −1.44, −2.45,
+−3.49, −4.42 K. The step's difference, this run less `nofactors`, reaches −0.97 K in year 6 and turns to +0.56 K in
+year 10, as `nofactors` cools faster after its break. The year-end rule asked for a higher scale in every year, by
+0.028 to 0.167, and the bound held the scale at 1.00. The own line is formed over years 3 to 10 at 0.38 W/m² per
+kelvin (correlation −0.96) and reads zero net flux at 284.6 K, 15.7 K below the design temperature; the borrowed
+feedbacks of 0.80 to 1.88 W/m² per kelvin give 289.9 to 292.7 K. A slope that low carries a level far from the years
+it was fitted on, so the level is an estimate of a run still 10 K above it by its own line.
+
+**Years 9 and 10 of the three runs** [calc].
+
+| Years | Surface, K: globe; land; sea | Net flux at the top; absorbed sunlight; outgoing infrared, W/m² | Clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | Cloud cover; above σ 0.4 | Vapour, kg/m² | Rain, mm/day: globe; land; sea | Evaporation, mm/day: globe; land; sea |
+|---|---|---|---|---|---|---|---|
+| `fixed`, 9 and 10, at 1.00 | 298.61; 296.73; 301.61 | −0.79; 216.29; 217.07 | 239.68; 22.60; −28.02 | 0.474; 0.423 | 227.5 | 2.37; 2.59; 2.02 | 2.36; 1.81; 3.25 |
+| `nofactors`, 9 and 10, at 1.00 | 294.65; 292.27; 298.48 | −7.52; 213.63; 221.15 | 240.26; 19.11; −29.87 | 0.440; 0.374 | 157.7 | 2.07; 2.25; 1.77 | 2.02; 1.46; 2.92 |
+| This run, 9 and 10, at 1.00 | 294.98; 292.71; 298.63 | −3.96; 211.43; 215.39 | 236.82; 21.43; −32.17 | 0.482; 0.417 | 165.1 | 1.99; 2.12; 1.79 | 1.97; 1.41; 2.88 |
+| This run less `nofactors` | +0.33; +0.44; +0.16 | +3.56; −2.20; −5.76 | −3.44; +2.32; −2.30 | +0.043; +0.042 | +7.4 | −0.07; −0.13; +0.02 | −0.05; −0.05; −0.05 |
+| This run less `fixed` | −3.62; −4.03; −2.98 | −3.17; −4.86; −1.68 | −2.86; −1.17; −4.15 | +0.009; −0.007 | −62.4 | −0.37; −0.47; −0.22 | −0.39; −0.40; −0.37 |
+| Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03; 0.08; 0.07 | 0.04; 0.07; 0.02 |
+
+Over years 9 and 10 the run rains 1.99 mm/day (2.12 over land, 1.79 over sea), against 2.37 in `fixed` and 2.07 in
+`nofactors`: −0.37 mm/day beside `fixed` and −0.07 beside `nofactors`, the latter over land alone (−0.13; over sea
++0.02, inside twice the yearly spread). Its cover is 0.482 against 0.474 and 0.440, and its cover above σ 0.4 0.417
+against 0.423 and 0.374: the upper cloud that `nofactors` lost in its break stands here. The cloud's longwave effect
+is 21.43 W/m² against 22.60 and 19.11, and its shortwave effect −32.17 W/m² against −28.02 and −29.87. The vapour
+column is 165 kg/m² against 228 and 158. Beside `nofactors` the run is 0.33 K warmer over years 9 and 10 and its net
+flux 3.56 W/m² higher: it sends 5.76 W/m² less infrared to space, with 2.32 W/m² more of the cloud's longwave effect,
+and absorbs 2.20 W/m² less sunlight under 0.043 more cover. Beside `fixed` it is 3.62 K colder (4.03 K over land, 2.98
+K over sea), absorbs 4.86 W/m² less sunlight and sends 1.68 W/m² less infrared, with a cloud's shortwave effect 4.15
+W/m² stronger and 62 kg/m² less vapour. By level its cover exceeds that of `fixed` from σ 0.211 to 0.924 (0.195
+against 0.177 at σ 0.211, 0.036 against 0.013 at σ 0.768) and falls short at σ 0.119 (0.233 against 0.251).
+
+| Level, σ | Cloud cover: `fixed`; `nofactors`; this run | Temperature, K: `fixed`; `nofactors`; this run |
+|---|---|---|
+| 0.038 | 0.017; 0.012; 0.018 | 163.9; 157.3; 159.2 |
+| 0.119 | 0.251; 0.222; 0.233 | 188.2; 180.9; 181.4 |
+| 0.211 | 0.177; 0.169; 0.195 | 216.4; 207.9; 208.4 |
+| 0.317 | 0.059; 0.060; 0.070 | 240.4; 232.4; 232.7 |
+| 0.437 | 0.016; 0.020; 0.020 | 259.0; 252.2; 252.3 |
+| 0.567 | 0.002; 0.004; 0.004 | 272.1; 266.3; 266.6 |
+| 0.686 | 0.002; 0.003; 0.003 | 280.0; 275.1; 275.5 |
+| 0.768 | 0.013; 0.029; 0.036 | 284.6; 280.0; 280.3 |
+| 0.818 | 0.028; 0.044; 0.049 | 287.4; 283.1; 283.3 |
+| 0.855 | 0.028; 0.037; 0.039 | 289.6; 285.4; 285.6 |
+| 0.889 | 0.022; 0.032; 0.032 | 291.5; 287.4; 287.7 |
+| 0.924 | 0.020; 0.032; 0.033 | 293.3; 289.3; 289.6 |
+| 0.954 | 0.011; 0.007; 0.007 | 294.8; 290.9; 291.2 |
+| 0.977 | 0.005; 0.002; 0.002 | 296.1; 292.2; 292.5 |
+| 0.994 | 0.004; 0.008; 0.006 | 296.7; 292.7; 293.1 |
+
+**The grading and its reading** [int]. Open until predictions 1, 2 and 6 are read. Of the three read here, 3 and 4
+hold and 5 fails, so the first grade of the rules, all six holding, is excluded. Where prediction 1 holds, the outcome
+is the second grade in this form: the drift and the event are gone and the cooling remains, so the three settings cool
+the configuration without the clock. Where prediction 1 fails, the reading of the clock fails by the rules, and the
+absence of the break here would stand unexplained. By these readings the break of `nofactors` belongs to PlaSim's
+dynamics step: with that step replaced and nothing else changed, the net flux and the southern humidity run without it
+for ten years. A steady cooling stands in its place: the distance below `fixed` grows in every year from the second,
+where `nofactors` before its break grew by about 0.2 K a year, and passes the sum of the two earlier readings, the
+settings' 0.71 to 1.20 K and the step's 0.53 K, in year 6 (1.83 K). Both earlier readings were made under the earlier
+table, and their sum fails to carry over to the fitted table at full light; which of the two exceeds its reading here,
+the three settings' or the step's own, is unseparated.
+
+**Limits.** One realization of the run, ten model years from one start; the yardstick is `base`'s spread under another
+table. The readings here hold no wind: the polar wave, the jet and the cells are unread, and with them the grading.
+Ten model years hold one period of the old beat; later years are unread, and a break that came later would be missed.
+The step changes the air's day as well as the clock; its own effect on the baseline, 0.53 K under the earlier table,
+is unseparated from the settings' here. The run ended still cooling by 0.6 K a year, so its level is an estimate from
+a line of low slope, and the differences of year 10 are differences of runs in adjustment. The three settings change
+together between `fixed` and both other runs. The table's test is outside the approval, so the table's standing on
+this run's state is unread. The clear-sky codes hold one step in 143 (C29), the humidity is a held field (A10) and the
+relative humidity is reckoned over liquid at every temperature (B20).
+
+**What follows for the Open Moon's design run** [int; prop]. Two things that section 31 read as one come apart here.
+The break of year 7 is absent under the physics' step, which supports the oscillation study's reading of the clock so
+far as the yearly reductions reach. A steady cooling takes its place: with the clock removed the configuration stands
+3.9 K below the baseline's run in year 10 and cools 0.6 K a year, with a feedback of 0.38 W/m² per kelvin by its own
+line where `fixed` showed 1.88. The fix of A14 therefore removes the event and leaves the larger question standing: at
+the shield's full light under the fitted table the corrected damping and the nonlocal boundary layer, here with the
+physics' step, take the configuration away from the baseline by a steady loss, in which the cover grows and the
+cloud's shortwave effect strengthens as the surface cools. How much of that loss is the step's own is unread. The next
+step is the wind readings of predictions 1, 2 and 6, owed by the oscillation study's scripts: readings of stored
+output, with no model run. The table's test lies outside this run's approval and is left out; it waits on the author's
+word. Year 10 stands 3.86 K from that of `fixed`, beyond the 3 K within which section 31's rules made the test. No run
+is proposed as the next step; each run named here waits on the author's word. Three would each settle a part:
+
+- The baseline configuration on the physics' step at full light under this table (`fixed` with `NDYNSTEP = 1`): ten
+  model years, about 30 minutes on 4 processes and 2.7 GB. It would separate the step's own share from the three
+  settings' in this run's distance from `fixed`.
+- The two settings apart under the physics' step, the corrected damping alone and the nonlocal boundary layer alone:
+  two runs of the same cost. They would settle which setting the steady cooling belongs to.
+- A continuation of this run, about 3 minutes a model year: it would show whether the run stays without a break beyond
+  one period of the old beat, and where it settles.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
