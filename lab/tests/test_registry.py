@@ -59,7 +59,7 @@ def test_a_sea_box_on_the_open_moon_draws_its_warnings_and_nothing_stops_it():
     assert [w['id'] for w in checks['warnings']] == ['B21', 'B22', 'B38']
     assert checks['stops'] == [] and checks['unevaluated'] == [] and checks['unused_overrides'] == []
     assert {'A9', 'B1', 'B28', 'B35', 'B38', 'cm1-damping-below-convection', 'cm1-rain-limits-range', 'cm1-soil-day',
-            'cm1-equinox-sun', 'cm1-earth-g-schemes', 'air-majority-gas', 'air-minor-gases',
+            'cm1-equinox-sun', 'cm1-earth-g-schemes', 'cm1-nssl-gravity', 'air-majority-gas', 'air-minor-gases',
             'air-condensable'} <= set(checks['checked'])
     assert 'A1' not in checks['checked'] and 'B30' not in checks['checked']
     assert registry.require(checks, 'probe') is checks
@@ -74,7 +74,10 @@ def test_a_sea_box_on_the_open_moon_draws_its_warnings_and_nothing_stops_it():
     (dict(soil_layer_ratio=0.2), [], ['cm1-soil-day']),
     (dict(gravity_m_s2=1.5), [], ['cm1-rain-limits-range']),
     (dict(**{'physics.pbl': 'mynn'}), ['cm1-earth-g-schemes'], []),
-    (dict(**{'physics.microphysics': 'nssl'}), ['cm1-earth-g-schemes'], []),
+    (dict(**{'physics.microphysics': 'nssl'}), ['cm1-nssl-gravity'], []),
+    (dict(**{'physics.microphysics': 'nssl', 'physics.nssl_gravity': 'world'}), [], []),
+    (dict(**{'physics.microphysics': 'nssl', 'gravity_m_s2': 9.81}), [], []),
+    (dict(**{'physics.microphysics': 'wsm6', 'physics.nssl_gravity': 'world'}), ['cm1-earth-g-schemes'], []),
 ])
 def test_each_cm1_entry_acts_where_its_condition_holds(changes, stops, warns):
     checks = registry.evaluate(ENTRIES, 'cm1', _context(**changes))

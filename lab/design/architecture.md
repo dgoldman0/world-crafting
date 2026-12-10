@@ -418,8 +418,9 @@ radiation or a deep-atmosphere core, also has its own patches and identity tests
   - a finer box;
   - CM1's own samples.
 
-  The lab adds a kind of its own, an idealized case with its own base state: dry air of constant stability and wind
-  over a two-dimensional ridge, at any gravity (`lab/worldlab/cm1_ridge.py`; [terrain.md](terrain.md)).
+  The lab adds two kinds of its own, idealized cases with their own base states: dry air of constant stability and
+  wind over a two-dimensional ridge, at any gravity (`lab/worldlab/cm1_ridge.py`; [terrain.md](terrain.md)), and a
+  periodic box in radiative-convective equilibrium over a sea of fixed temperature (`lab/worldlab/cm1_rce.py`).
 - **Variants.** Twilight, terrain, sea and the electrified build are variants in CM1's defaults, each adding
   its patch series and the settings it needs (`lab/configs/cm1/defaults.toml`). A case names its variants,
   and those names form its declared delta.
@@ -487,9 +488,20 @@ radiation or a deep-atmosphere core, also has its own patches and identity tests
   namelist, with no forcing run, scales them to the case's gravity where that differs from its world's, and keys the
   case by its producer, its build, its settings and its read set; the header, the record's run, grid and build and
   the folder take the forced box's forms, and the job wrapper runs a case that holds no nudging windows.
+  A case of kind `rce` goes to a second idealized writer (10 December 2026): a periodic box with RRTMG, the MM5
+  surface layer and CM1's simple boundary layer over water held at the case's temperature, under a Sun that stands
+  still (CM1's `testcase = 8`), with no nudging, large-scale wind or rotation. It takes the defaults' scaled values at
+  the scenario's world by rule 9 and, under another gravity, each scaled length and time times g_world / g and each
+  scaled rate times its inverse, with its intervals in seconds and its days stated by the case. It starts from the
+  intercomparison's analytic sounding, or from the domain mean of another case's run, whose files enter its key, read
+  at Earth-equivalent heights so that a case and its twin start from one state in pressure. Its microphysics is
+  Morrison's or stock NSSL's, with the ice switches of patches 14 and 15 from the settings' table `ice`
+  (`cm1.ice_entries`), which a forced box takes for Morrison too.
 - **Refused schemes.** At a gravity more than 0.5% from 9.81 m/s², the registry refuses the schemes that
   hard-code Earth's gravity (`notes/cm1.md`): MYNN, the GFS EDMF and GFDL layers, P3, WSM6, Jensen–Ishmael,
-  LFO and Goddard radiation. The tolerance is proposed; it passes the Earth control's 9.80665 m/s².
+  LFO and Goddard radiation. The tolerance is proposed; it passes the Earth control's 9.80665 m/s². Stock NSSL,
+  which patch 15 of the lab's series wires to the run's gravity behind a switch, runs there where a case states
+  `physics.nssl_gravity = "world"` (`cm1-nssl-gravity`, require-switch).
 
 ## Calibrations, envelopes and loops
 

@@ -49,7 +49,8 @@ def test_every_seed_loads():
     assert {'A9', 'A14', 'A15', 'B35', 'B45', 'exoplasim-nonlocal-layer-constants', 'exoplasim-cold-cloud-earth',
             'exoplasim-cold-cloud-factors'} <= {e['id'] for e in LIB.registry()}
     assert {'air-majority-gas', 'air-minor-gases', 'air-condensable'} <= {e['id'] for e in LIB.registry()}
-    assert len(LIB.registry()) == 34
+    assert 'cm1-nssl-gravity' in {e['id'] for e in LIB.registry()}
+    assert len(LIB.registry()) == 35
 
 
 def test_a_moon_takes_its_hosts_orbit():
@@ -211,7 +212,12 @@ def test_cm1s_world_entries_stand_in_the_registry_with_their_identity_defaults()
     assert 0.9 < 0.05 / (0.01 * derive.soil_factor(moon['solar_day_days'])) < 1.1
     assert LIB.world('moon')['rotation']['obliquity_deg'] < 5.0 < LIB.world('mars')['rotation']['obliquity_deg']
     assert schemes['action'] == 'refuse' and schemes['when'][0] == {'q': 'gravity_m_s2', 'ne': 9.81, 'rel_tolerance': 0.005}
-    assert {'mynn', 'myj', 'nssl', 'gsfc-lfo', 'lfo', 'goddard'} <= set(schemes['when'][1]['any_in'])
+    assert {'mynn', 'myj', 'gsfc-lfo', 'lfo', 'goddard'} <= set(schemes['when'][1]['any_in'])
+    # Stock NSSL, which patch 15 wires to the run's gravity, has an entry of its own that requires the switch.
+    nssl = next(e for e in LIB.registry() if e['id'] == 'cm1-nssl-gravity')
+    assert 'nssl' not in schemes['when'][1]['any_in'] and nssl['action'] == 'require-switch'
+    assert nssl['repair']['switch'] == 'nssl_gscale' and nssl['repair']['setting'] == 'cm1.physics.nssl_gravity'
+    assert defaults['physics']['nssl_gravity'] == 'earth'
 
 
 def test_plasims_rain_constant_warns_off_earths_gravity_and_the_births_keep_their_envelope():

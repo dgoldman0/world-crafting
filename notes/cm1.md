@@ -87,8 +87,10 @@ found two more: the NASA-GSFC version of the LFO microphysics (`ptype` 2; `godda
 hail's drag) and CM1's own copy of the NSSL scheme (`ptype` 26 to 28; `module_mp_nssl_2mom.F` 935 and 6857,
 `gr = 9.8`), whose place the electrified build's WRF-ELEC module takes with the build's gravity. Since 10 December
 2026 patch 15 of the lab's series wires stock NSSL's `gr`, fall speeds and ventilation to `world_g` behind opt-in
-`nssl_gscale = 1` while keeping `gr = 9.8 m/s²` at default `nssl_gscale = 0`, and `cm1-earth-g-schemes` continues to
-refuse `nssl` off Earth's gravity until the CM1 case writer exposes stock NSSL and `nssl_gscale`. Three schemes
+`nssl_gscale = 1` while keeping `gr = 9.8 m/s²` at default `nssl_gscale = 0`. Since the same day the lab's writer of
+boxes in radiative-convective equilibrium hands CM1 stock NSSL with that switch set by `physics.nssl_gravity`
+(`lab/worldlab/cm1_rce.py`), and the registry's entry `cm1-nssl-gravity` requires `"world"` wherever stock NSSL runs
+off Earth's gravity, in place of the refusal that `cm1-earth-g-schemes` held for `nssl` until then. Three schemes
 hold the build's gravity as a compile-time constant, `g` of `module_model_constants`: the MYNN boundary layer
 (`module_bl_mynn_common.F`, `grav`, `gtr` and `g_inv`) and the MYJ boundary layer and surface layer
 (`module_bl_myjpbl.F`, `module_sf_myjsfc.F`). They follow a gravity compiled in as `TERLUNA_G` and keep 9.81 in a

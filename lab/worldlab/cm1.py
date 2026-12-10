@@ -33,7 +33,14 @@ waits on that case's run (worldlab.cm1_read).
 Beside the thin path. A case of kind 'ridge', dry air of constant stability and wind over a two-dimensional ridge with
 its own base state and no forcing run, is written by `worldlab.cm1_ridge`, to which `values`, `case_key`, `assess` and
 `write_case` hand it; its folder, its header and its record's run, grid and build take the forms above, so that the
-commands and the job wrapper serve both (lab/design/terrain.md).
+commands and the job wrapper serve both (lab/design/terrain.md). A case of kind 'rce', a periodic box in
+radiative-convective equilibrium over a sea of fixed temperature under a fixed Sun, goes the same way to
+`worldlab.cm1_rce` (lab/design/cold_cloud_step3.md).
+
+The ice. The settings' table `ice` holds the switches of patches 14 and 15 of the lab's CM1 series, each at CM1's own
+value by default, and `ice_entries` gives the namelist entries of the ones a case changes, so that a case that changes
+none writes the namelist it wrote before the table. A box takes Morrison's; stock NSSL, which patch 15 wires to the
+run's gravity, is written by the 'rce' writer alone.
 
 The registry. Every CM1 entry is evaluated on the case's world, scenario, resolved settings and quantities, among
 them the build's compiled gravity against the world's (B1), the soil's layer against the day's depth, the box's
@@ -63,7 +70,7 @@ SCHEMA = 'worldlab.case.cm1/0'
 DAY_S = derive.DAY_S
 TEMPLATE = cm1_builds.TREE + 'run/config_files/cpm_RadConvEquil/namelist.input'   # CM1's radiative-convective case
 KINDS = ('box',)
-IDEAL_KINDS = ('ridge',)                     # the idealized cases, which worldlab.cm1_ridge writes
+IDEAL_KINDS = ('ridge', 'rce')               # the idealized cases, which worldlab.cm1_ridge and cm1_rce write
 SURFACES = ('sea',)
 # The physics of the thin path's cases: Morrison's rain (ptype 5), RRTMG (radopt 2), the MM5 surface layer over a
 # sea held at the GCM's temperature (sfcmodel 2, oceanmodel 1) and CM1's simple boundary layer (ipbl 2).
@@ -73,6 +80,28 @@ FALL_LAWS = ('morrison', 'world')
 WARM_RAIN = ('earth', 'gravity')
 GUSTS = {'mm5': 0, 'beljaars': 1}
 SUN_DECLINATIONS = ('from-season', 'equinox')
+# The microphysics the writers hand CM1, by the ptype each takes: Morrison's two-moment scheme with graupel, and stock
+# NSSL's two-moment scheme, with graupel alone or with hail (ice.nssl_hail).
+MICROPHYSICS = {'morrison': (5,), 'nssl': (26, 27)}
+NSSL_GRAVITIES = {'earth': 0, 'world': 1}    # physics.nssl_gravity as patch 15's nssl_gscale
+NSSL_SECTION = 'nssl2mom_params'
+# The ice switches of patches 14 and 15 (models/cm1/README.md): each field of the settings' table `ice` with the
+# schemes it acts in, the entry it sets under each (Morrison's in &param3, NSSL's in &nssl2mom_params; None where it
+# chooses the ptype), CM1's own value and the values it takes: a flag, a positive number, a number from zero, or one
+# of a list.
+ICE = dict(
+    morrison_number_cap_per_cm3=(dict(morrison='ice_nmax_cm3'), 0.3, 'positive'),
+    morrison_snow_diameter_um=(dict(morrison='ice_dcs_um'), 125.0, 'positive'),
+    morrison_instant_snow=(dict(morrison='ice_instant_snow_dump'), True, 'flag'),
+    fall_exponent_ice=(dict(morrison='ice_fall_gexp', nssl='nssl_ice_gexp'), 0.0, 'from-zero'),
+    fall_exponent_snow=(dict(morrison='snow_fall_gexp', nssl='nssl_snow_gexp'), 0.0, 'from-zero'),
+    nssl_hail=(dict(nssl=None), False, 'flag'),
+    nssl_ice_fall_law=(dict(nssl='icefallopt'), 3, (1, 2, 3)),
+    nssl_snow_fall_law=(dict(nssl='isnowfall'), 2, (1, 2, 3)),
+    nssl_nucleation=(dict(nssl='icenucopt'), 1, (1, 2, 3, 4)),
+    nssl_initiation_cap_per_m3=(dict(nssl='ciintmx'), 1.0e6, 'positive'),
+    nssl_ice_fall_factor=(dict(nssl='icefallfac'), 1.0, 'positive'),
+    nssl_snow_fall_factor=(dict(nssl='snowfallfac'), 1.0, 'positive'))
 WIND_PULLS = ('gcm-lowest-level', 'ground')
 INFLOWS = {'gcm-air': True, 'box-air': False}
 BREAKUP_DIAMETER_M = 3.0e-4                  # Morrison's brkup_db, which patch 03 scales inside CM1
@@ -177,6 +206,68 @@ def vertical_grid(dz0: float, z_fine: float, stretch: float, dz_max: float, ztop
     return levels
 
 
+# The ice.
+
+def _ice_value(name: str, value, takes, where: str):
+    """A field of the table `ice` as CM1 reads it, refused where it lies outside the values the patch takes."""
+    if takes == 'flag':
+        if not isinstance(value, bool):
+            raise SpecError(f'{where}: ice.{name} is true or false, where it is {value!r}')
+        return value
+    if isinstance(takes, tuple):
+        if isinstance(value, bool) or not isinstance(value, int) or value not in takes:
+            raise SpecError(f'{where}: ice.{name} is one of {takes}, where it is {value!r}')
+        return value
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) \
+            or value < 0 or (takes == 'positive' and value == 0):
+        raise SpecError(f'{where}: ice.{name} is a {"positive number" if takes == "positive" else "number from zero"}, '
+                        f'where it is {value!r}')
+    return float(value)
+
+
+def ice_entries(settings: dict, where: str) -> dict:
+    """The ptype and the namelist entries of a case's ice, by section: for each field of the settings' table `ice`
+    that the case changes from CM1's own value, the entry of patch 14 (Morrison, &param3) or patch 15 (stock NSSL,
+    &nssl2mom_params) that sets it, and under NSSL `nssl_gscale` by physics.nssl_gravity. A field at CM1's own value
+    gives no entry. A field changed under a scheme it has no entry in is refused, as is a fall exponent under NSSL at
+    Earth's gravity, which patch 15 stops."""
+    physics = settings['physics']
+    scheme = physics.get('microphysics')
+    if scheme not in MICROPHYSICS:
+        raise SpecError(f'{where}: physics.microphysics is one of {tuple(MICROPHYSICS)}, where the case states '
+                        f'{scheme!r}')
+    gravity = physics.get('nssl_gravity')
+    if gravity not in NSSL_GRAVITIES:
+        raise SpecError(f'{where}: physics.nssl_gravity is one of {tuple(NSSL_GRAVITIES)}, where the case states '
+                        f'{gravity!r}')
+    if scheme != 'nssl' and gravity != 'earth':
+        raise SpecError(f"{where}: physics.nssl_gravity acts under physics.microphysics = 'nssl', where the case runs "
+                        f'{scheme!r}')
+    table = settings.get('ice')
+    if not isinstance(table, dict) or set(table) != set(ICE):
+        raise SpecError(f'{where}: the table `ice` states {tuple(ICE)}, where it states '
+                        f'{sorted(table) if isinstance(table, dict) else table!r}')
+    entries = {'param3': {}, NSSL_SECTION: {}}
+    section = 'param3' if scheme == 'morrison' else NSSL_SECTION
+    if scheme == 'nssl' and gravity == 'world':
+        entries[NSSL_SECTION]['nssl_gscale'] = NSSL_GRAVITIES[gravity]
+    hail = False
+    for name, (acts, own, takes) in ICE.items():
+        value = _ice_value(name, table[name], takes, where)
+        if value == own:                                   # CM1's own value: the namelist stays as it was
+            continue
+        if scheme not in acts:
+            raise SpecError(f'{where}: ice.{name} acts under {tuple(acts)}, where the case runs {scheme!r}')
+        if name.startswith('fall_exponent') and scheme == 'nssl' and gravity != 'world':
+            raise SpecError(f"{where}: ice.{name} scales NSSL's fall speed by the run's gravity, which takes "
+                            "physics.nssl_gravity = 'world'")
+        if acts[scheme] is None:
+            hail = value
+        else:
+            entries[section][acts[scheme]] = int(value) if takes == 'flag' else value
+    return dict(ptype=MICROPHYSICS[scheme][int(hail)], entries=entries)
+
+
 # The case's settings.
 
 INTERVALS = ('segment_s', 'restart_s', 'output_s', 'diagnostics_s', 'stats_s')
@@ -236,6 +327,7 @@ def checked_settings(item) -> dict:
     if s['physics']['rain_fall_law'] == 'world' and s['physics']['rain_size_limits'] != 'capillary':
         raise SpecError(f"{where}: the world's fall law takes the capillary limits, at whose balance its rate is "
                         'computed (models/cm1/README.md, the limits of patches 03 and 04)')
+    ice_entries(s, where)                                  # the ice's switches, refused where they act on nothing
     site = s.get('site', {})
     if site.get('surface') not in SURFACES:
         raise SpecError(f'{where}: the thin path writes a box over the sea, where the site states '
@@ -333,9 +425,13 @@ def sunlight_w_m2(model: Path) -> float:
 def _ideal(library: Library, study_id: str, name: str):
     """The module that writes the case where its kind is an idealized one (IDEAL_KINDS), or None for a forced box."""
     item = library.study(study_id).crm.get(name)
-    if item is not None and item.settings.get('kind') in IDEAL_KINDS:
+    kind = None if item is None else item.settings.get('kind')
+    if kind == 'ridge':
         from . import cm1_ridge
         return cm1_ridge
+    if kind == 'rce':
+        from . import cm1_rce
+        return cm1_rce
     return None
 
 
@@ -618,6 +714,7 @@ def namelist_entries(v: dict, case: dict, rain_: dict, sea_k: float, sunlight: f
                   sun_decl=v['declination_deg'])
     if s['world_constants'] == 'namelist':
         param3.update(world_g=v['gravity_m_s2'], world_co2=v['fractions']['CO2'], world_o2=v['fractions']['O2'])
+    param3.update(ice_entries(s, v.get('where', 'the case'))['entries']['param3'])   # the ice a case changes (patch 14)
     param3.update(case['namelist']['param3'])
     param8 = dict(var12=0.0, var16=0.0, var17=round(sunlight, 3), var20=0.0)
     param8.update(case['namelist']['param8'])
