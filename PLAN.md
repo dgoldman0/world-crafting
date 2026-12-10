@@ -149,12 +149,13 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   any production run. Every other run of the GCM stays paused.
 - Every run of the Open Moon's GCM steps the dynamics by the physics' step from 10 December 2026 (`NDYNSTEP` 1,
   patch 22, the fix of defect A14; the author's decision of 10 December 2026), on the ground of the clock test, in
-  which the fix removed the ten-year swing in five of six readings (`lab` 111d430). The lab's Open Moon studies
-  take the setting in the change under way on branch `lab-baseline-clock`, while the general default and the Earth
-  control keep PlaSim's step. Two further pieces of work are approved with it (the author's word of the same day):
-  the baseline configuration repeated on the physics' step at the shield's full light, ten model years at about 30
-  minutes and 2.7 GB, and a reading without a model run that passes the runs' own columns through the reference
-  radiation model, within 30 minutes of machine time. Every other run of the GCM stays paused.
+  which the fix removed the ten-year swing in five of six readings (`lab` 111d430). The setting stands on the
+  study's `design_corrected`, the Open Moon's own configuration (`lab` fa9996b), while the general default, the
+  Earth control and the two cases kept as the chain Terluna ran keep PlaSim's step. Two further pieces of work are
+  approved with it (the author's word of the same day): the baseline configuration repeated on the physics' step
+  at the shield's full light, ten model years at about 30 minutes and 2.7 GB, and a reading without a model run
+  that passes the runs' own columns through the reference radiation model, within 30 minutes of machine time.
+  Every other run of the GCM stays paused.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -1290,6 +1291,30 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   beside; the check assigns the clear sky's weak response to the columns or to the longwave scheme with its table.
   In the chain, the Earth run under Morrison passed the check against CM1's published run at day 50 and was
   extended, its energy and water residuals still outside the equilibrium bounds.
+- The baseline under the common clock ran on 10 December 2026 (`lab` fa9996b; `lab/design/gap_series.md`, section
+  35; `lab/validation/baseline_clock.json`, its rules committed before the run): the run `fixed` with `NDYNSTEP` 1
+  as its one change, named `fixed_dyn`, ten model years at the shield's full light under the fitted table.
+  - **The two shares.** The step's own share of the cooling is 0.56 K in year 10 (298.00 K against 298.55 K), the
+    size that A14's sizing gave, and the three settings' share under one clock is 3.30 K, growing 0.3 to 0.5 K a
+    year. The steady cooling of section 34 therefore belongs to the three settings. The baseline's own weak swing
+    is absent under the fix: the polar wave's drifting part reads 0.13 m/s at each pole against 1.2.
+  - **Two of eight predictions fail, both on the baseline's response.** Its own line over years 3 to 10 reads 1.06
+    W/m² per kelvin, where 1.3 to 2.5 was predicted and `fixed` read 1.88: from year 6 the net flux stays between
+    −1.46 and −1.18 W/m² while the surface cools 0.15 to 0.22 K a year. Between years 1 and 10 the two baselines
+    gain 1.61 and 1.79 W/m² per kelvin, so the difference lies in the later years, and ten years leave the line's
+    level of 297.07 K an estimate. The clear sky's outgoing infrared falls 1.36 W/m² per kelvin of cooling, beside
+    1.55 in `fixed` and 1.00 under the three settings.
+  - **At full light.** Year 10 stands 2.31 K below 300.31 K, and that temperature implies a sunlight scale of
+    1.017 to 1.028, beyond the shield's bound of 1.00; `fixed` stood 1.76 K below it.
+  - **The setting's place.** The physics' step is the third setting of `design_corrected`, whose settings hash
+    changes with no stored record orphaned. The study's three CM1 cases are forced by `design`, a run under
+    PlaSim's step, a matter for the plan's third block.
+  - **Cost.** 31.2 minutes on 4 processes and 2.7 GB, within the approval; the full suite passed on the compute
+    machine (1,423 passed, 5 skipped).
+  - **Open with the author:** a continuation of `fixed_dyn` to year 20 (about 31 minutes and 2.7 GB), which would
+    firm the baseline's level, to be weighed once the clear sky's check is read; and whether the corrected damping
+    and the nonlocal boundary layer stand in the design run at full light, now that their 3.3 K stands under one
+    clock.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
