@@ -132,13 +132,13 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
 - Further cold-cloud runs of the GCM stay paused (the author's direction of 10 December 2026), after the run of the
   design configuration without the cold cloud's factors was read: the three other design settings carry 4.4 K of
   the configuration's 7.5 K below the baseline at full light and the factors 3.1 K, both runs still cooling.
-  Following the year 5 to 8 circulation reading and Step 1 zero-compute cold-cloud audit (10 December 2026; `lab`
-  ffbef80), the lab runs a zero-compute circulation check on stored earlier-table single-setting runs before
-  deciding whether single-setting runs at full light are needed, and proceeds with cold-cloud Step 2: opt-in CM1
-  ice microphysics patches (Morrison and stock non-electrified NSSL two-moment, patches 14 and 15 of `series-lab`)
-  ahead of Step 3 Earth-against-lunar radiative–convective equilibrium runs. Whether the corrected damping and the
-  nonlocal boundary layer stay in the design run at full light, and how the design run treats cold cloud, stay
-  open with the author.
+  Following the year 5 to 8 circulation reading and Step 1 zero-compute cold-cloud audit (`lab` ffbef80), the
+  ten-year swing beat reading (`lab` eb2fea8), the zero-compute single-setting circulation attribution (`lab`
+  ae2de85), and cold-cloud Step 2 (`lab` 2e467e1: opt-in identity-default CM1 `series-lab` patches 14 and 15 for
+  Morrison and stock non-electrified NSSL two-moment ice) all landed on `lab`. Whether the Open Moon's design runs
+  take the physics' step (`NDYNSTEP` 1) ahead of re-judging the corrected damping and nonlocal boundary layer at
+  full light, how the design run treats cold cloud, and when cold-cloud Step 3 Earth-against-lunar CM1
+  radiative–convective equilibrium runs start stay open with the author.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -1153,6 +1153,48 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     same beat is expected in its runs, whose output is unread. The note describes five experiments, which wait on
     the author's word (ten model years about 45 minutes and 2.9 GB, thirty years 2.1 hours and 8.6 GB);
     ExoPlaSim's runs stay paused.
+- Both approved follow-on items from 10 December 2026 completed and merged into `lab` on top of the ten-year swing
+  reading (`lab` 2e467e1; `make check` on GEEKOM: 1,370 passed, 7 skipped in 11 minutes, with all 18 new patch 14
+  and 15 tests passing and the two store-dependent CM1 smoke tests skipping because the shared store still holds
+  the 13-patch CM1 build):
+  - **Zero-compute single-setting circulation attribution** (`lab` ae2de85; `lab/design/gap_series.md`, section 33;
+    `lab/validation/single_setting_circulation_rules.json` committed at `ab7ed05` ahead of reading physical fields;
+    `lab/validation/single_setting_circulation.json`). Across 52 stored earlier-table `MOST` files at sunlight
+    scale `0.938` (`base`, `damp_diffusion`, `pbl_nonlocal`, `cand`, `design_corrected`), the pre-registered verdict
+    is Outcome C (asymmetric nonlinear combination), reinforcing and sharpening `lab/design/oscillation.md`
+    (`eb2fea8`): fast Earth-timescale horizontal diffusion under `NDAMPTIME = 1` (`0.2, 1.1, 5.6, 0.1` days,
+    `27.32×` faster than `base`, with weak top friction and `NPBL = 0`) is the primary dynamical amplifier (`D2`
+    full; `D1`, `D3`, `D4` partial: `ZKE −12%`, `NH TEKE +49%`, `SH TEKE +36%`, `|Ψ_SH| +68%` to `59.5 × 10⁹ kg/s`,
+    `90° S–60° S` RH down `−0.133` to `0.375`); `NPBL = 1` alone (`pbl_nonlocal`, `NDAMPTIME = 0`) stays wet and
+    symmetric (`D1` and `D2` absent, `RH = 0.522`, `|Ψ_SH| = 31.0 × 10⁹ kg/s`, flat eddy energy, symmetric
+    `ZKE −11%`); combining both in `design_corrected` amplifies nonlinearly (`4/4` full, `ZKE −30%`, overturning
+    asymmetry `+26.3` against additive `+13.1 × 10⁹ kg/s`, `RH` down to `0.206`); and slowing horizontal diffusion
+    tenfold in `cand` (`2.0, 11.0, 56.0, 1.0` days under `NDAMPTIME = 1`, weak top friction, `NPBL = 0`) clears all
+    four indicators (`4/4` absent, `RH = 0.518`, `|Ψ_SH| = 36.0 × 10⁹ kg/s`, `ZKE = 40.1 J/kg`), isolating the
+    amplification specifically to fast horizontal diffusion speed. Paired with `oscillation.md`'s finding that the
+    ten-year period arises from PlaSim's dynamics step (`NDYNSTEP = 0`, defect A14), deciding whether the Open
+    Moon's design runs adopt `NDYNSTEP = 1` comes ahead of running single-setting full-light tests (`NPBL = 1`
+    alone, `NDAMPTIME = 1` alone, or `cand`-speed diffusion with `NPBL = 1`, ~30 minutes and 2.7 GB each);
+    ExoPlaSim's runs stay paused.
+  - **Cold-cloud Step 2 — CM1 `series-lab` patches 14 and 15** (`lab` 2e467e1; `models/cm1/README.md`;
+    `notes/cm1.md`; `python/climate/tests/test_cm1_ice.py` and `test_cm1_nssl_ice.py`). Patch 14 (`7088310`) adds
+    five opt-in Morrison ice controls to `&param3` (`ice_nmax_cm3 = 0.3`, `ice_dcs_um = 125.0`,
+    `ice_instant_snow_dump = 1`, `ice_fall_gexp = 0.0`, `snow_fall_gexp = 0.0`) with twelve validation stops,
+    leaving Cooper's `500 L⁻¹` cap and Morrison's `EFFI <= 140 µm` clamp intact. Patch 15 (`05492a5`) wires CM1's
+    stock non-electrified NSSL microphysics (`ptype = 26, 27, 28` in `src/module_mp_nssl_2mom.F` and `src/param.F`
+    alone) to `world_g` behind opt-in `nssl_gscale = 0`, adds nonspherical exponents `nssl_ice_gexp = 0.0` and
+    `nssl_snow_gexp = 0.0`, and exposes six built-in ice controls (`icefallopt = 3`, `isnowfall = 2`,
+    `icenucopt = 1`, `ciintmx = 1.0e6`, `icefallfac = 1.0`, `snowfallfac = 1.0`) in `&nssl2mom_params` with eleven
+    validation stops, keeping `nssl_mp_params.out` unchanged and stock `re_ice <= 125 µm` intact while
+    `cm1-earth-g-schemes` in `lab/registry/earth_assumptions.toml` continues to refuse `nssl` off Earth until the
+    CM1 case writer exposes stock NSSL and `nssl_gscale`. Each patch passed a fresh independent code review and
+    verified byte-for-byte default identity across single-column tests (`-O2` and `-O3 -march=native`) and GEEKOM
+    scratch 3-D supercell builds (`gfortran 15.2.0`, `-O3 -march=native`: 22/22 Morrison files across Earth,
+    `10.5 m/s²`, and lunar gravity; 24/24 NSSL files across Earth `ptype = 26/27`, `10.5 m/s²` `ptype = 27`, and
+    lunar `ptype = 26`, plus 23/23 Morrison regression). Ready at the author's word: compiling the 15-patch OpenMP
+    CM1 build into GEEKOM's shared store (~102 s) and scoping or running cold-cloud Step 3 Earth-against-lunar
+    CM1 radiative–convective equilibrium intercomparison runs with interactive RRTMG (~8 to 16 hours at 8 threads,
+    ~10 to 15 GB disk).
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
