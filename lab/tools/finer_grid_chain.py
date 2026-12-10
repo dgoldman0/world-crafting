@@ -77,9 +77,9 @@ import json, sys
 import numpy as np
 sys.path.insert(0, sys.argv[1])
 import twin_common as tc
-ds = tc.pb.dataset(sys.argv[2], ['ua', 'va', 'ts'], mode='grid', radius=tc.PLARAD / tc.EARTH_RADIUS, gravity=tc.GA,
-                   gascon=tc.GASCON, logfile=sys.argv[3])
-ua, va, ts = (np.asarray(ds[k][0], float) for k in ('ua', 'va', 'ts'))
+state = tc.grid_state(sys.argv[2], sys.argv[3])     # the postprocessor gives the winds with the temperature beside them alone
+ua, va = state['ua'], state['va']
+ts = np.asarray(tc.pc.read_output(sys.argv[2], [139])[139]['field'], float).reshape(-1, *ua.shape[-2:])
 w = np.polynomial.legendre.leggauss(ts.shape[-2])[1][:, None] * np.ones((1, ts.shape[-1]))
 print(json.dumps(dict(largest_wind_m_s=float(np.sqrt(ua ** 2 + va ** 2).max()), records=int(ts.shape[0]),
                       surface_k=float((ts * w).sum(axis=(-2, -1)).mean() / w.sum()))))
