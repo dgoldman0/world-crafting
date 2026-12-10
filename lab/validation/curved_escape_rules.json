@@ -1,0 +1,90 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules of one reading, fixed before any optical depth or flux is computed: the longwave escape of the curved air, the outgoing infrared through spherical shells less through flat layers, computed by the ledger's own arithmetic on the mean columns of years 1 and 10 of the Open Moon run `nofactors_dyn`, beside the value that patch 07 gives the model on the same columns by scaling each layer's share of the design column's ledger with the fourth power of its temperature. It asks whether the escape falls across the cooling as the scaling makes it. Arithmetic on stored output and line data: no model run, and lab code changed by one module of this reading with its tests",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "rules, with no optical depth and no flux computed. Whatever the reading gives is a line-by-line calculation on mean columns of one model at T21 on fifteen levels, under a clear sky, through isothermal shells over a black ground; it states nothing measured about the Moon",
+ "decision": "whether the escape keeps its fourth power in the Open Moon's design run, or takes another form before a run is read for the design temperature: an exponent of its own, as patch 27 gave the longwave table, or a ledger at more than one state. The verdict below states what size of departure calls for which",
+ "known_when_written": {
+  "tag": "[read] the committed records and Terluna's products",
+  "the_term": "section 36 of lab/design/gap_series.md: in `nofactors_dyn` the model's clear-sky outgoing infrared falls 6.05 W/m2 across 6.07 K of surface cooling from year 1 to year 10, and the curved air's escape supplies 2.75 W/m2 of it, falling from 17.65 to 14.90 W/m2, by 15.6%, 0.45 W/m2 per kelvin; the plane-parallel reference left that part unjudged. The run's own line of net flux on surface temperature gives 0.38 W/m2 per kelvin (section 34)",
+  "the_table": "the runs read twilight.dat, sha256 a74f3d64...6646, whose two longwave rows hold the escape of fifteen layers and the ground at the design column's temperatures: 19.851 W/m2 in sum, the ground 0.026, at 166.3 K in the top layer, 298.5 K in the five lowest and 301.0 K at the ground. The rows are Terluna's ledger of 19 October 2026 on its design column at 301.0 K (climate/results/gcm/twilight_301k.json, sha256 01c6eb85...a454, at 33652197 on domain/climate), laid on the fifteen levels (twilight_301k_l15.json, 7e3700ff...c959): each layer takes the cone and the curved escape together, the outgoing infrared through shells less through flat layers, 259.695 less 239.843 W/m2 on that column. The ledger in the lab's tree (python/climate/results/gcm/twilight.json) is the earlier one, at 294.9 K on ten levels",
+  "the_scaling": "patch 07 (twilight_lw) adds each row's term times (T / T_design)^4 with the layer's own temperature and the ground's. On the mean column of section 36's yearly means the terms sum to 17.64 and 14.89 W/m2 in years 1 and 10, a fall of 2.74 W/m2, of which the six layers above sigma 0.63 hold 2.56. With another exponent on the same temperatures the fall would be 0.73 W/m2 at 1, 1.43 at 2, 2.10 at 3 and 3.35 at 5: a unit of the exponent moves it by 0.61 to 0.70 W/m2",
+  "the_note": "notes/reference_radiation.md, section 2, item 4: the scaling holds the escaping spectrum and the absorber amounts fixed; the Planck function's sensitivity is about 2.1 in water's rotation band, 4.8 in the CO2 band and 5.0 in the window; the escape also depends on humidity",
+  "the_cost": "Terluna's logs of the 301 K ledger: 52 s for the longwave line optics of 100 layers on 4 processes and 53 s for the tracing of the outgoing infrared on one"
+ },
+ "columns": {
+  "tag": "[code] the lab's reader and reference tools; [calc] the means",
+  "states": "the states at the last steps of the records of years 1 and 10 of `nofactors_dyn` (agents/clock_test/runs/nofactors_dyn in the compute machine's store), as the lab's reader gives them since the fix of defect C30 (longwave_state.record_states with `within = 3`): 119 records of 2,048 columns a year",
+  "mean_column": "area-weighted means over the columns and records of a year: the temperature and the specific humidity on the fifteen full levels, the surface pressure and the surface temperature. The whole globe's column is the one the verdict is read on",
+  "sub_columns": "the same means over land and over sea, by the land share that the model reads, and over three belts of equal area by the size of the sine of latitude, below 1/3, from 1/3 to 2/3 and above 2/3, both hemispheres together: ten further columns for the two years",
+  "shells": "each mean column is laid on the ledger's own grid: 100 shells evenly spaced in the logarithm of pressure from the surface pressure to 0.1 Pa. The temperature at the shells' edges follows straight lines in ln p between the full levels, continued to the ground from the lowest two and held at the top full level's value above it, as the lab's reference column holds it. Each shell's humidity is the mass mean over the shell of the reference's lay-out, a power of pressure inside each layer whose mass mean is the layer's own (longwave_reference.humidity_powers), so each layer's vapour is kept. The dry air is the design's 121,590 Pa with the run's CO2. Heights follow hydrostatically with the Moon's gravity by height, as the ledger's column has them, and the ground emits at the mean surface temperature",
+  "the_upper_air": "the fifteen levels end at sigma 0.038 and the top layer spans sigma 0 to 0.0766, 7.7% of the mass, while 76 of the 100 shells lie above the top full level. The primary rule holds the model's top temperature through them. Beside it, the whole globe's two columns are formed again with the design column's own temperatures above the top full level in both years, the upper air that keeps its state while the model cools: the pair brackets what the fifteen levels leave open",
+  "why_mean_columns": "a pass costs about two minutes of one process for a column, so the 243,712 columns of a year are beyond the approval; the mean column stands for them, and the sub-columns size what that costs"
+ },
+ "computed": {
+  "tag": "[code] python/climate/gcm/twilight.py, outgoing_infrared; python/atmosphere/radiative_convective/optics.py",
+  "optics": "line-by-line absorption optical depths of the 100 shells from 1 to 3000 cm-1 at 0.01 cm-1 (optics.LONGWAVE: water's lines with the MT_CKD continuum, CO2 and the collision-induced absorption), from the line lists in the compute machine's copy of the tool's inputs",
+  "tracing": "the infrared leaving the top per square metre of ground, through flat layers at eight Gauss angles and through the same layers as spherical shells by impact parameter, each layer isothermal, the ground black: the ledger's own function, unchanged. Four spectral bands are traced apart and summed: below 500 cm-1, 500 to 800, 800 to 1250 and above 1250 cm-1",
+  "L": "the escape of a shell: its share of the outgoing infrared through shells less through flat layers, the cone and the curved escape together, which the table's rows hold; the ground's likewise. Laid on the fifteen layers by the shells' overlap in sigma, as Terluna's terms_on_levels lays the ledger, with the ground apart",
+  "S": "patch 07's value on the same column: each row's term times (T / T_design)^4 with the mean column's temperature on that full level, and the ground's with the mean surface temperature",
+  "falls": "for X in L and S, X(year 1) less X(year 10), by layer and in sum",
+  "D": "the fall of L less the fall of S, W/m2: negative where the escape falls less than the scaling makes it; per kelvin of the mean column's surface cooling beside it",
+  "exponent": "n, the exponent for which the terms of year 1 scaled with (T10 / T1)^n return the sum of L in year 10; and by layer, 4 ln(L10 / L1) / ln(S10 / S1)",
+  "the_model": "the model's own term over every column of the states, the mean of the scaled rows, which section 36 gave as 17.65 and 14.90 W/m2; set beside S on the mean column"
+ },
+ "method_checks": {
+  "tag": "[calc]; each can fail",
+  "the_design_column": "before a column of the run is read: the 301 K design column rebuilt in the lab from the middle atmosphere's stored cases at 298 and 308 K (the tables whose hashes the ledger names, 2144c1b0... and 3ec5cfc5...), its optical depths computed anew and traced, and the escape laid on the fifteen levels. It returns the committed rows where each of the sixteen terms stands within 0.02 W/m2 of twilight.dat's and their sum within 0.05 W/m2 of 19.851, with the flat outgoing infrared within 0.1 W/m2 of the ledger's 239.843. A trial ahead of these rules rebuilt the column alone: its edges stand within 0.5 m and its shells' temperatures within 0.0005 K of the ledger's, with 331.45 kg/m2 of vapour",
+  "where_it_fails": "no verdict is read. The lab's tracing is then run on the optical depths that Terluna's ledger cached, to part the tracing from the optics, and the reading returns to the coordinator",
+  "the_lay_out": "the design column reduced to the model's view, its fifteen layers' mass-mean temperatures and humidities with its surface pressure and ground, and laid on the shells by the rule above: the sum of its escape beside the design column's own sizes what the fifteen levels and the held top cost on a known column. Beyond 2.0 W/m2, a tenth of the term, the rule misplaces the escape and the verdict is undecided",
+  "the_mean_column": "the area-weighted mean of L over the land and sea columns, and over the three belts, beside L on the whole globe's column, in each year and in the fall"
+ },
+ "limits_of_the_reference": {
+  "tag": "[read] notes/reference_radiation.md, section 2",
+  "items": [
+   "isothermal shells in local thermodynamic equilibrium over a black ground; the model's ground emits at 1 on land and 0.98 on sea",
+   "a clear sky without cloud or aerosol, without refraction; the model lets the escape through its cloud by patch 15",
+   "the 0.01 cm-1 grid leaves the Doppler cores of the highest shells unresolved, and the ledger's top shell at 0.1 Pa is anomalous",
+   "water, CO2 and the collision-induced absorption alone: no ozone and no trace gas in the infrared",
+   "the lowest shell spans sigma 1 to 0.87, five of the model's layers",
+   "gravity falls with height in the shells, where the model holds one value: the design column's mass is 85,876 kg/m2 as shells and 74,861 kg/m2 in the model",
+   "the air above the top full level is the rule's, since the model holds one temperature for its top 7.7%"
+  ]
+ },
+ "verdict": {
+  "tag": "[calc] by the thresholds; [int] its reading",
+  "on": "D on the whole globe's mean column of `nofactors_dyn`, years 1 and 10, under the primary rule for the upper air, with the design column's check passed",
+  "keeps": "|D| at or below 0.3 W/m2, 0.05 W/m2 per kelvin of the 6.07 K: half a unit of the exponent on these temperatures. The escape keeps its fourth power in the design run, and patch 07 stands as it is",
+  "another_form": "|D| at or above 0.65 W/m2, 0.11 W/m2 per kelvin: a whole unit of the exponent, and more than a quarter of the run's own line of 0.38 W/m2 per kelvin. The escape takes another form before a run is read for the design temperature",
+  "which_form": "an exponent of its own, where one whole number from 0 to 4 applied to every row returns the fall of L within 0.3 W/m2 in sum and within 0.15 W/m2 in each layer that holds a twentieth or more of the term; otherwise a ledger at more than one state, each row following the column between them",
+  "undecided": "|D| between 0.3 and 0.65 W/m2, or the lay-out's check beyond its bound: the fourth power stays for now, and the departure is carried as a range of the clear sky's response",
+  "the_sub_columns": "the verdict holds where D formed from the land and sea columns and D formed from the three belts fall in the same class as the whole globe's; where one differs, the verdict is undecided and the spread is the finding",
+  "the_upper_air": "D under the design column's upper air is stated beside the verdict. Where it falls in another class, both are given, and the choice between them goes to the author"
+ },
+ "prediction": {
+  "tag": "[int] written before any flux",
+  "verdict": "another form",
+  "numbers": "L falls by 0.5 to 1.4 W/m2 between the two years, 3 to 8% of itself and a fifth to a half of the scaling's 2.74 W/m2, so D lies between -2.2 and -1.3 W/m2 and the exponent between 0.7 and 2",
+  "ground": [
+   "the escape is the outgoing infrared through shells less through flat layers, 8.3% of the flat column's on the design column, so it follows what the column sends to space more than each layer's own fourth power. On the run's columns section 36's reference sends 1.4% less in year 10 than in year 1, where the fourth powers of the layers' temperatures fall by 7 to 19%: as the air dries, lower and warmer layers are uncovered, and the emission to space moves down where the scaling cools it in place",
+   "the upper layers, which hold most of the term, emit in water's rotation band, where the Planck function follows the temperature with a power near 2",
+   "the shells' heights shrink with the scale height, 3 to 4%, and the emission moves lower, which takes a few hundredths off the widening"
+  ],
+  "which_form": "the sum is expected near the exponent 1; whether one exponent serves every layer is open, since the drying moves the emission between layers"
+ },
+ "cost": {
+  "tag": "[prop] an estimate before the start, for the compute machine",
+  "estimate": "16 columns: the two of the design's checks, the whole globe's two, land and sea in both years, three belts in both years and the two with the design's upper air. The optics on 6 processes, a column after another, about 35 s each; the tracing of 16 columns on 6 processes, about 3 minutes; missing nodes of the CO2 table, about 2 minutes; the states' means under a minute. In all about 16 minutes on at most 6 processes at nice 10, between 12 and 25; under 0.1 GB written, into agents/curved_escape alone, the optical depths left unsaved",
+  "approved": "at most about 46 minutes on 6 threads at nice 10",
+  "stop": "the design column is run first and timed. Where its times place the whole beyond 40 minutes, the belts are left out, then the pair with the design's upper air; beyond that the reading returns to the coordinator",
+  "the_machine": "load, memory and free disk are read before the start; the sum of all jobs stays at or below a load of 28; other works' processes and folders are left as they are; the line model's inputs and cache are linked into this work's own copy of the code, so new nodes of the CO2 table stay there"
+ },
+ "limits_known_beforehand": [
+  "a mean column stands for a year's columns: the escape of the mean column differs from the mean escape, which the sub-columns size in part",
+  "two years of one run in adjustment; the cooled column is drier in its middle air than a column cooled at held relative humidity, so the result holds for this run's path",
+  "the verdict concerns the term's fall in the global mean; a form that follows the mean can still misplace the escape by layer, latitude or hour",
+  "the ledger is a calculation on isothermal shells, unread against a spherical model with a temperature gradient inside its layers",
+  "the sunlight side of patch 07, the curved light by solar elevation, is outside this reading"
+ ]
+}
