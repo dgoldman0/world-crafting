@@ -148,6 +148,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | C28 | Annulus films (`annulus_film`, `weighted`, `power`) | Half-open bands drop the grid's last sample, so the 0.1–2,500 nm shares end at 2,499.5 nm | 11-29, the lab's port of the array's core | None | The annulus film's absorptance 5.5 × 10⁻⁷ above glow's integral of the same film to 2,500 nm (by estimate 5.9 × 10⁻⁷), 2 × 10⁻⁵ of itself | Open in the lab and in Terluna | L |
 | C29 | GCM cloud readings (the lab's) | The cloud's shortwave effect is formed as an interval mean less a record of one instant a day: PlaSim writes its clear-sky fluxes (codes 101 to 107) at the output step and its all-sky fluxes as means over the output interval | 12-03, `lab` 42565d6 | None; proposed: accumulate the clear-sky fluxes over the output interval, or read hourly records | Nine fixed-sea Earth runs: the records' clear sky reflects 47.6 W/m² where an estimate of the day's mean holds 51.9, so the shortwave effect reads 4.2 to 4.3 W/m² too strong; sections 11, 16 and 17 of the gap series share the definition | Open | L |
 | C30 | The lab's reader of a run's state (`longwave_state.nearest_renewal`, `record_states`) | Where the renewal of the held humidity (A10) nearest a mean record's last step falls before that step, the reader took the record's own field as that renewal's. PlaSim adds the held field to a record's sum at every step ahead of the write, so a renewal `a` steps before the step fills `a` of the record's NSTPW − 1 steps and NSTPW − 1 − `a` of the record after's | 12-10, `lab-clear-sky-response` f7e99f8 | The record after on either side of the step; no switch | Open Moon records read with `within = 3`: the copy stood +0.61 and +0.65 W/m² from code 104 in years 1 and 10 of `nofactors_dyn`, +86 and +73 W/m² in each year's first record, where the record after gives −0.06 and −0.06 W/m²; the Earth control's readings took the record after already, and the lunar tables stand on own-step snapshots | Fixed in the lab | L |
+| C31 | PlaSim, curved-air patch (07); CM1's twilight build | The curved air's longwave escape follows the column by each layer's own temperature to the fourth power, at the design column's absorbers and heights. On a cooled, drier column the ledger's own arithmetic moves the escape between layers: the upper layers lose it faster than their fourth powers and the low layers and the ground gain it | 12-10, `lab-curved-escape` 61265f5 | None; the sum keeps its fourth power by the reading's rules. A form by layer is an option: a second pair of rows or a row of exponents | `nofactors_dyn`, years 1 to 10, mean columns: the sum falls 3.01 W/m² by the ledger and 2.74 by the scaling; the three layers above σ 0.26 keep 1.12 W/m² more escape in the model than the ledger gives, the layers from σ 0.74 down with the ground 0.66 W/m² less | Open | L |
 
 ## (a) Upstream defects exposed by the adaptation
 
@@ -2672,6 +2673,34 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   step. A test of an Open Moon start with `within = 3` was written first and failed on the earlier reader, which took
   each record's own humidity; it now returns 139 parts in 142 of the field renewed 3 steps before the step. A test on
   the Earth control's start passes on the reader of either side of the fix. Fixed in the lab.
+
+### C31. The curved air's longwave escape: the fall with the column laid on each layer's own fourth power (L; open)
+
+- **Defect.** Patch 07 (`twilight_lw`) adds to PlaSim's flat longwave each layer's and the ground's share of the
+  ledger's escape, the outgoing infrared through spherical shells less through flat layers on the design column, times
+  the fourth power of the model's own temperature over the design's. CM1's twilight build scales each shell's escape
+  with its level's temperature in the same way (`notes/reference_radiation.md`, section 2.6). The form holds the
+  design column's absorbers and heights, and that note listed it among the ledger's open points (section 2, item 4).
+  On a column that cools and dries, the escape moves between layers in a way the form leaves out: the infrared leaves
+  from lower shells, which widen less above each square metre of ground, as cold air stands lower and as drier air
+  uncovers the layers below it.
+- **Found** on 2026-12-10 in the reading of the escape on the cooled column (`lab-curved-escape`, rules `61265f5`;
+  `lab/design/gap_series.md`, section 38; `lab/validation/curved_escape.json`). The ledger's longwave part was run on
+  the mean columns of years 1 and 10 of the Open Moon run `nofactors_dyn`, laid on the ledger's 100 shells, after the
+  301 K design column rebuilt in the lab had returned the table's sixteen rows within 0.00002 W/m².
+- **Effect.** In sum the form holds on that path: the escape falls 3.01 W/m² by the ledger and 2.74 by the scaling
+  across 6.07 K of surface cooling, +0.27 W/m² apart, and +0.03 with the design column's upper air above the model's
+  top level; the clear sky's response of the global mean stands within 0.04 W/m² per kelvin. By layer it misplaces the
+  fall. The three layers above σ 0.26 lose 2.40 W/m² by the ledger and 1.27 by the scaling, with exponents of 7.6,
+  10.8 and 7.3, and the layers from σ 0.74 down with the ground gain 0.58 W/m² where the scaling takes 0.08 from them.
+  In year 10 the model's term stands 0.31, 0.67 and 0.30 W/m² above the ledger's at σ 0.119, 0.211 and 0.317 and 0.31
+  W/m² below it at σ 0.437, so a reading of heating by level from the cooled runs carries that beside the longwave
+  table's own layers (B18). The balance in the sum belongs to this run's path, a cooling that dries the middle air; a
+  cooling at held relative humidity, a warming and CM1's boxes are unread.
+- **Fix and status.** None made, and none asked for the response of the global mean, where the reading's rules keep
+  the fourth power. A form by layer is an option that waits on a decision: the ledger's longwave part at a second
+  state, about a minute of 6 processes for a column, and a patch that reads a second pair of rows or a row of
+  exponents beside the present two. Open.
 
 ## (d) Record inconsistencies found in this pass, not yet corrected in Terluna (V)
 
