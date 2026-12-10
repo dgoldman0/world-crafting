@@ -1315,6 +1315,69 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     firm the baseline's level, to be weighed once the clear sky's check is read; and whether the corrected damping
     and the nonlocal boundary layer stand in the design run at full light, now that their 3.3 K stands under one
     clock.
+- The clear sky's weak response was read on the runs' own columns on 10 December 2026 with no model run (`lab`
+  ef34db2; `lab/design/gap_series.md`, section 36; `lab/validation/clear_sky_response.json`, its rules committed
+  before any column was computed): the columns of years 1 and 10 of four Open Moon runs passed through the
+  off-line copy of PlaSim's longwave and through the reference radiation model.
+  - **The verdict: the columns'.** Across 6.05 K of cooling in the run with the three settings on the physics'
+    step, the error of the scheme with its table at the top moves by +0.22 W/m² (standard error 0.08) against a
+    threshold of 1.0, and stays within 0.55 W/m² across each of the four runs' coolings. The fitted table
+    therefore stands at the top of the air, and no refit is asked before a further run is read for the design
+    temperature.
+  - **Why the response is weak.** On those columns the reference itself falls 0.51 W/m² per kelvin. The
+    temperature at held relative humidity gives 1.19 W/m² per kelvin, and the drying of the middle air returns 57%
+    of it, the relative humidity at σ 0.437 falling from 0.50 to 0.38. That drying belongs to the question of the
+    three settings.
+  - **The curved air's escape.** Of the model's own fall of 6.05 W/m², the scheme with its table gives 3.30 and
+    the curved air's escape of patch 07 gives 2.75, 45%, by a scaling with the fourth power of each layer's
+    temperature that was computed on the design column and is unread away from it; the plane-parallel reference
+    holds no such term.
+  - **By layer.** On the states 6 to 7 K below the fitted one the table leaves up to 6.1 W/m² in a layer, with
+    residuals of both signs that sum to the small error at the top; heating read by level from those runs carries
+    that error.
+  - **A defect of the lab's reader, fixed.** The first form of the states failed the rules' closure (+0.61 and
+    +0.65 W/m² against a bound of 0.3): the reader took a mean record's own humidity where PlaSim's accumulation
+    places the field renewed nearest the record's step in the record after. The states were formed again (closure
+    −0.06 W/m²), both forms are recorded and give the same verdict, and the reader is fixed with a test that
+    failed first (defect log C30). The Earth control's readings took the record after already and stand unchanged.
+  - **Cost.** 25.2 minutes on at most 4 processes and 0.09 GB, within the ceiling of 30 minutes; the estimate
+    given beforehand was a few minutes.
+  - **Open with the author:** a ledger of the longwave escape on the cooled column of year 10, at most about 46
+    minutes on 6 threads, to show whether the escape falls as the scaling makes it; the two settings apart under
+    the physics' step, two runs of ten model years at about 31 minutes and 2.7 GB each; and, once the design
+    configuration is settled, a table fitted on its own settled state.
+- The cold cloud's chain stopped at its first gate on 10 December 2026 (18:47 UTC, exit code 10, 1.68 hours) once
+  the Earth run under Morrison had reached its longest length of 70 days; the stop was read from the output in
+  hand, the test of equilibrium was amended, and the chain restarted at 19:34 UTC (`lab` ef34db2;
+  `lab/validation/cold_cloud_rce_earth_stop.json`; `lab/design/cold_cloud_step3.md`, section 11; the rules'
+  `amendments`).
+  - **The missed check.** Five of the six quantities pass in the windows ending at days 60 and 70; the temperature
+    at the cold cloud's peak reads 201.4 K against a range from 203.0 K, having read 205.9 K at day 50. The peak
+    moved one level of 4.4 K between two levels whose shares tie within 0.006. At equal height the box is 7.7 to
+    8.4 K colder than the published run, of which a pseudo-adiabat assigns 6.1 K to the Open Moon's thicker air.
+    The rule gives the decision to the reading, and the pair goes on.
+  - **The energy residual.** It stood at −5.4 to −5.9 W/m² against a bound of 3 through three windows whose drifts
+    held. The layers RRTMG adds above the model's top take 1.6 W/m², the latent heat's bookkeeping beside the
+    model's handling of falling water about 2, and 2.4 W/m² is storage, nearly all in the ozone-free air above the
+    cloud, which the rules already kept outside the criterion. The test as first written stands near its own bound
+    in a settled box.
+  - **The amendment (the author's decision of 10 December 2026).** The energy part reads the storage of the air
+    from the sea to the cloud's top within the same 3 W/m²; the rain is taken from CM1's accumulated rain; both
+    Earth sides run their 70 days and are read over days 60 to 70, from which each lunar side starts. It was made
+    after the first Earth run and before any lunar run, the rules keep the first text beside the amended one, and
+    the verdict's quantity, errors and threshold are untouched. Under it the Earth run counts as in equilibrium at
+    −0.09 W/m².
+  - **Kept as specified.** The check's rule, with the reading as its answer and a share-weighted mean temperature
+    reported beside the single-level value; and the Earth-air control at 1,014.8 hPa that the specification names
+    for a missed check, defined with its rules before it runs and queued to start when the chain ends (1.7 hours).
+    The control runs without ozone, as the lab's CM1 series does, and measures the thicker air's part.
+  - **The chain's driver.** It entered the repository as `lab/tools/rce_chain.py` with a plan that holds the
+    decisions it honours, read by one fresh reviewer before the restart. A run that stops short now holds only the
+    cases that start from it, and the chain goes on with the others.
+  - **Under way.** The first lunar run started at the timed cost. The chain's end is expected between 02:30 and
+    04:30 UTC on 11 December and the control's 1.7 hours later. As planned Step 3 takes 10.7 hours and 12.2 GB in
+    all, and 12.5 hours and 14.2 GB with the lunar runs at their longest, inside the approved 8 to 16 hours and 10
+    to 15 GB. The readings, the results and the verdict follow the two ends.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
