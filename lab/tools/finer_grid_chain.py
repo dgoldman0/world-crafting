@@ -9,8 +9,10 @@ step, at the shield's full light with the fitted table and the nonlocal boundary
 
 1. the timing test: one model day from a cold start on 4, 8 and 16 processes, under PlaSim's conversion of the
    damping times; it gives the seconds a model day and the projection of the whole;
-2. the spin-up: SPIN_YEARS model years from a cold start on 16 processes, under PlaSim's conversion;
-3. the three forms, side by side on 4 processes each, from the spin-up's last restart to year 7: PlaSim's
+2. the spin-up: SPIN_YEARS model years from a cold start under PlaSim's conversion, on 16 processes, or on 8 where
+   16 find no room within 90 minutes; the chain ends where its last year stands below 290 K at the surface;
+3. the three forms, side by side from the spin-up's last restart to year 7, on 8 processes each where the load
+   leaves room for 24 and on 4 each otherwise: PlaSim's
    conversion (each time of the diffusion acting over 27.32 times its statement), patch 23's conversion with each
    T42 time stated at ten times PlaSim's value, and patch 23's conversion at the stated T42 times;
 4. the three forms on to year 10, left out where the projection after stage 1 puts the whole beyond 20 wall hours.
@@ -33,7 +35,7 @@ chain.log, and the run folders under runs/. Nothing is deleted.
 Exit codes: 0 every stage finished, the forms at year 10; 1 the forms finished at year 7 and stage 4 was left, the
 projection standing beyond 20 hours; 2 a STOP file; 3 the disk would fall under 100 GB free; 4 a second failure of a
 stage (abort or winds); 5 a build or the preparation failed; 6 an error of this driver or a signal to it; 8 the load
-left no room within the longest wait.
+left no room within the longest wait; 9 the spin-up ended below 290 K at the surface, and the forms were left unrun.
 """
 from __future__ import annotations
 
@@ -62,12 +64,14 @@ from worldlab.roots import root                               # noqa: E402
 
 MEANINGS = {0: 'every stage finished, the forms at year 10', 1: 'the forms finished at year 7; stage 4 was left, the projection standing beyond 20 hours',
             2: 'a STOP file', 3: 'the disk would fall under 100 GB free', 4: 'a second failure of a stage (abort or winds)',
-            5: 'a build or the preparation failed', 6: 'an error of this driver or a signal to it', 8: 'the load left no room within the longest wait'}
+            5: 'a build or the preparation failed', 6: 'an error of this driver or a signal to it', 8: 'the load left no room within the longest wait',
+            9: 'the spin-up ended below 290 K at the surface; the forms were left unrun'}
 RADIUS_M, TRUNCATION, LEVELS = 1737400.0, 42, 15
 MODEL_DAY_S = 27.321661 * 12 / 11 * 86400.0                   # PlaSim's solar day at twelve model days a year
 STEPS = {14.4: 864, 12.0: 720}                                # minutes: seconds
 RECORD_STEPS = 298                                            # ten records a model day at 14.4 minutes, twelve at 12
-DAYS_A_YEAR, SPIN_YEARS, YEARS_3, YEARS_4 = 12, 15, 7, 10
+DAYS_A_YEAR, SPIN_YEARS, YEARS_3, YEARS_4 = 12, 20, 7, 10
+SPIN_UP_AT_LEAST_K = 290.0                                    # Terluna's lunar cold start stood at 282 K in its year 4
 WIND_SHARE, LOAD_CEILING, FREE_GB, LONGEST_WAIT_S, WHOLE_HOURS, SIDE_BY_SIDE = 0.9, 28.0, 100.0, 10 * 3600.0, 20.0, 1.17
 FORMS = ('t42_plasim', 't42_ten', 't42_stated')
 STATED_FRICTION = '47208960.0,236044800.0,' + ','.join(['0.0'] * 13)
@@ -134,16 +138,23 @@ class Chain:
         tmp.replace(self.work / 'status.json')
 
     # ---- the gates before a stage and a segment
-    def room(self, processes: int) -> None:
+    def load(self) -> float:
+        return float(Path('/proc/loadavg').read_text().split()[0])
+
+    def room(self, processes: int, longest: float = LONGEST_WAIT_S, final: bool = True) -> bool:
+        """Wait while the load with the processes would pass the ceiling; False where a wait that has another
+        choice behind it runs out."""
         start = time.time()
         while True:
             if (self.work / 'STOP').exists():
                 raise Ended(2)
-            load = float(Path('/proc/loadavg').read_text().split()[0])
+            load = self.load()
             if load + processes <= LOAD_CEILING or self.smoke:
-                return
-            if time.time() - start > LONGEST_WAIT_S:
-                raise Ended(8, f'a load of {load} with {processes} processes to add')
+                return True
+            if time.time() - start > longest:
+                if final:
+                    raise Ended(8, f'a load of {load} with {processes} processes to add')
+                return False
             self.save(doing=f'waiting for the load: {load} with {processes} processes to add')
             time.sleep(60)
 
@@ -366,10 +377,15 @@ class Chain:
     def spin_up(self) -> Path:
         years = 2 if self.smoke else SPIN_YEARS
         while True:
-            self.room(16)
+            processes = 16 if self.room(16, 5400.0, final=False) else 8
+            self.room(processes)
             folders = {'spinup': self.folder('spinup', 't42_plasim', self.year_steps())}
-            why = self.years('2 spin-up', folders, 1, years, 16, self.limit(16))
+            why = self.years('2 spin-up', folders, 1, years, processes, self.limit(processes))
             if why is None:
+                last = self.state['stages']['2 spin-up']['spinup'][-1].get('surface_k')
+                self.save(spin_up=dict(years=years, processes=processes, last_year_surface_k=last))
+                if last is not None and last < SPIN_UP_AT_LEAST_K and not self.smoke:
+                    raise Ended(9, f'{last} K in year {years}')
                 return folders['spinup'] / f'MOST_REST.{years:05d}'
             self.aside(['spinup'])
             self.state['stages'].pop('2 spin-up', None)
@@ -377,10 +393,14 @@ class Chain:
 
     def forms(self, restart: Path) -> None:
         to_7, to_10 = (2, 3) if self.smoke else (YEARS_3, YEARS_4)
+        if not self.smoke:
+            time.sleep(120)                                       # the spin-up's own processes leave the load's mean
+        each = 8 if self.load() + 8 * len(FORMS) <= LOAD_CEILING else 4
+        self.save(forms=dict(processes_each=each, from_restart=str(restart)))
         while True:
-            self.room(4 * len(FORMS))
+            self.room(each * len(FORMS))
             folders = {name: self.folder(name, name, self.year_steps(), restart) for name in FORMS}
-            why = self.years('3 the forms to year 7', folders, 1, to_7, 4, self.limit(4, SIDE_BY_SIDE))
+            why = self.years('3 the forms to year 7', folders, 1, to_7, each, self.limit(each, SIDE_BY_SIDE))
             if why is None:
                 break
             self.aside(FORMS)
@@ -390,8 +410,8 @@ class Chain:
             raise Ended(1)
         first = to_7 + 1
         while True:
-            self.room(4 * len(FORMS))
-            why = self.years('4 the forms to year 10', folders, first, to_10, 4, self.limit(4, SIDE_BY_SIDE))
+            self.room(each * len(FORMS))
+            why = self.years('4 the forms to year 10', folders, first, to_10, each, self.limit(each, SIDE_BY_SIDE))
             if why is None:
                 return
             done = [rows for rows in self.state['stages']['4 the forms to year 10'].values()]
