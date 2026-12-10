@@ -1115,6 +1115,44 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - Open with the author: whether the corrected damping and the nonlocal boundary layer stay in the design run at
     full light, how the design run treats cold cloud, and which design quantity moves where 300.3 K lies beyond
     the shield's light. The land's bracket waits on the design configuration.
+- The ten-year swing of the runs that carry the three settings of 30 November was read from stored output and code
+  on 10 December 2026, with no model run (`lab` eb2fea8; `lab/design/oscillation.md`;
+  `lab/validation/oscillation_hunt.json`, its plan committed before any phase was computed).
+  - **The observation.** In the thirty-year run `design_corrected` the circulation event of years 6 to 9 returns
+    near years 17 and 27, each time at about half its size: the hemispheres' cells, the jets and the polar
+    humidity swing with a period of 10.0 to 10.2 model years and an e-folding of about 13 years. The reading of
+    section 32 records the first event alone, as one that recovered by year 12.
+  - **The clock is the model's.** PlaSim steps its dynamics as though the planet turned once in the model day's
+    1,430 steps (defect A14, `NDYNSTEP` 0), while the synodic clock of patch 04 moves the Sun round the ground in
+    1,417.47 steps. The Sun therefore passes through the dynamics' frame once in 9.43 model years, where under the
+    physics' step (`NDYNSTEP` 1) it passes once in 1.022 model years, the orbit's year.
+  - **The memory is a free polar wave.** Over each polar cap, between σ 0.12 and 0.32, a flow across the pole of
+    zonal wavenumber 1 has a part that follows the Sun and a free part that keeps its place in the dynamics'
+    frame. The two pass each other once in 9.9 to 10.1 years, and the cells follow the angle between them. The top
+    friction of 546.4 and 2,732 days damps the free wave over 12 to 15 years. The sea's mixed layer, the soil and
+    the zonal-mean momentum hold no memory of the swing: the sea's uptake is 0.4% of the swing in the energy
+    carried across the equator.
+  - **What the three settings do.** They raise the free wave fourfold and the cells' response to it, and they set
+    neither the clock nor the memory. The baseline holds the same beat weakly, its cells' difference swinging by 4
+    against 31 with 8.7 to 9.1 years, and the run under the physics' step shows no drifting part over its ten
+    years (0.1 and 0.2 m/s at the two poles against the baseline's 1.9 and 3.1). The corrected diffusion alone and
+    the nonlocal boundary layer alone each raise it part of the way.
+  - **What it revises.** The southern drying of sections 31 and 32 and the collapse of the northern jet at full
+    light read as responses to this beat, which the physics' step would move to one year. The 4.4 K by which the
+    run without the cold cloud's factors stood below the baseline in its tenth year was read in the middle of the
+    first swing, so a ten-year run under PlaSim's step with the three settings gives no level.
+  - **Checked.** The merging session read patch 22 and the defect log's A14 against the note and recomputed the
+    beat: 9.43 model years from the two step counts, and 9.98 and 8.9 years from the free wave's fitted speed in
+    `design_corrected` and in the baseline, beside swings of 10.0 to 10.2 and 8.7 to 9.1 years. The spectral lines
+    and the other runs' readings stand as the reading made them. The note states its confidence as high for the
+    clock and moderate for the decay and for the link from the wave to the cells; why the three settings raise the
+    free wave is unread.
+  - **Open with the author:** whether the Open Moon's design runs take the physics' step (`NDYNSTEP` 1, sized on
+    30 November at 0.53 K on the baseline), which removes the ten-year clock, before the three settings are judged
+    at full light. Terluna's design case carries the same pairing of PlaSim's step with the synodic clock, so the
+    same beat is expected in its runs, whose output is unread. The note describes five experiments, which wait on
+    the author's word (ten model years about 45 minutes and 2.9 GB, thirty years 2.1 hours and 8.6 GB);
+    ExoPlaSim's runs stay paused.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
