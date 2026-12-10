@@ -139,6 +139,14 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   take the physics' step (`NDYNSTEP` 1) ahead of re-judging the corrected damping and nonlocal boundary layer at
   full light, how the design run treats cold cloud, and when cold-cloud Step 3 Earth-against-lunar CM1
   radiative–convective equilibrium runs start stay open with the author.
+- Two pieces of machine work are approved beyond the pause on the GCM's runs (the author's word of 10 December
+  2026). The first is one run of the GCM: the run without the cold cloud's factors repeated with the dynamics on
+  the physics' step (`NDYNSTEP` 1), ten model years at the shield's full light under the fitted table, about 30 to
+  45 minutes and 2.9 GB, with its predictions fixed beforehand; it tests the reading of the ten-year swing and
+  shows what the three settings of 30 November do without the model's ten-year clock. The second is Step 3 of the
+  cold cloud's plan: CM1's Earth-against-Moon pair in radiative-convective equilibrium under Morrison and under
+  stock NSSL, about 8 to 16 hours at 8 threads and 10 to 15 GB, its case specification and rules committed before
+  any production run. Every other run of the GCM stays paused.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -1197,6 +1205,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     the 15-patch OpenMP CM1 build into the compute machine's shared store (~102 s) and scoping or running
     cold-cloud Step 3 Earth-against-lunar CM1 radiative–convective equilibrium intercomparison runs with
     interactive RRTMG (~8 to 16 hours at 8 threads, ~10 to 15 GB disk).
+- Under way at the author's word of 10 December 2026: the GCM's run with the three settings of 30 November under
+  the physics' step at full light (branch `lab-clock-test`; rules before the run; the wind readings by the scripts
+  of `lab/design/oscillation.md`), and the preparation of the cold cloud's Step 3 in CM1 (branch
+  `lab-cold-cloud-step3`: the build of the full series in the store, what the case writer lacks for stock NSSL at
+  the Moon's gravity, timing tests, the specification and its rules), whose production runs start once the
+  specification is checked against the approved cost. The single-setting tests at full light, the continuation of
+  the run without the factors, the land's bracket and a run of a hundred model years wait on the first run's
+  reading. The compute machine's name was replaced in the records and in this plan's entries of 10 December by
+  commits of their own.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
