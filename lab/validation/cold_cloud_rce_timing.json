@@ -1,0 +1,389 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the timing tests of cold-cloud Step 3's preparation: five short runs of the boxes in radiative-convective equilibrium that lab/worldlab/cm1_rce.py writes, under the lab's job wrapper on 8 threads of the compute machine, to measure the wall time of a step and of a model day for the lunar box and its twin under 9.81 m/s2, under Morrison's microphysics and stock NSSL's, and to confirm that each scheme starts and that the domain means hold the quantities the readings take",
+ "made": "2026-12-10",
+ "tags": "[code] a run of the lab's code or its output; [calc] arithmetic here; [int] interpretation",
+ "evidence": "measured wall times of short runs, each a preparation test: a runnable calculation timed on one machine, beside one other job of 4 processes during the first test and part of the second. The model states they reached are spin-up states, read here for the onset of rain and the clear sky's fluxes alone; no reading of the cold cloud rests on them",
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json: gfortran 15.2.0, 8 threads a run at nice 10",
+  "code": "the code of this change as it stood before its review, sent to the machine as one commit: lab/worldlab/cm1_rce.py sha256 5e7817ed7852cb8c762d4fa77ea200ab8ad1a5101a07259fa6feee28efc82d0a, lab/worldlab/cm1.py 620a6ed45ec2b171c9436c9e433c4fe93913fea4a8512fbd21f3bdc935e9ab0d, lab/configs/cm1/defaults.toml 8e12155d79e1f613c6c5ada55f80dd5b83090d59c9038bfe3640c1f28ff46bcc. The review then changed a refusal's wording, comments, the record's note on the sounding's vapour, the planner's rates and the `read` command; the files CM1 reads from a case stayed as the tests ran them",
+  "scratch": "agents/cold_cloud_step3/timing in the store's drive (the study timing.toml, the driver timing.py, a scratch store whose builds are the lab's store's); its JSON records are copied to agents/cold_cloud_step3/logs on the research drive",
+  "sha256": {
+   "timing.py": "49419bc78f26940751a05f5087f1b5f30c4c819798fa3b97487000a9bd9decce",
+   "timing.toml": "131e1e18361c89a1bf055dde75ea84f1c1c8b4504af665a5cde562df15aa8bce",
+   "summarize.py": "b1924aa2e0088566e8f1b5d6c5ade726c34b6e7b3c5cd9a12fcbebdfce957d31"
+  }
+ },
+ "builds": {
+  "[code]": "both compiled by the lab's own tooling from the pinned CM1 r22.0 archive with the core series and the lab's fifteen patches (34 patches with the two makefile patches), OpenMP, -O3 -march=native; sources digest 11161dd5e6e4217eeba6f9d8cda91d66e3b7ae1d16784a75fac186aa1969e852, the one models/cm1/expected-series.sha256 records",
+  "the Moon's": {
+   "key": "2ac70fa9e6dab1d4fbd836476f40f3657323007016a8420112a23f78129150f9",
+   "folder": "builds/cm1-2ac70fa9e6dab1d4",
+   "macros": "TERLUNA_G = 1.62421067065339, TERLUNA_CO2 = 0.0004, TERLUNA_O2 = 0.1745785015215067",
+   "compile_s": 129.8,
+   "executable_sha256": "2393889ba7b0681be857d0f9e024cfa461ae2d2246e742da1f65a2fb291610f0",
+   "smoke_tests": "with it in the store, lab/tests/test_cm1.py, test_cm1_ridge.py and test_cm1_builds.py ran whole on the compute machine at 2e467e1: 68 passed, none skipped, among them the tiny wave box and the small ridge that the store's build runs"
+  },
+  "the twin's": {
+   "key_first_16": "57aa43fab8cc9116",
+   "folder": "builds/cm1-57aa43fab8cc9116",
+   "macros": "TERLUNA_G = 9.81 with the same CO2 and O2, the macros of the ridge study's twins",
+   "compile_s": 111.8
+  }
+ },
+ "tests": [
+  {
+   "case": "moon_morrison",
+   "what": "the lunar box on the defaults' grid: 111 levels, 100 m at the sea growing 1.08 a level to 2,000 m, a step from 40 s; 10 days",
+   "case_key": "6a2dd9c18db0553f",
+   "build": "2ac70fa9e6dab1d4",
+   "levels": 111,
+   "cells": 113664,
+   "column_m": 6000.0,
+   "top_m": 150001,
+   "first_step_s": 40.0,
+   "threads": 8,
+   "state": "complete",
+   "segments": [
+    {
+     "to_day": 2.0,
+     "wall_s": 76.4,
+     "steps": 2162,
+     "ms_per_step": 35.34
+    },
+    {
+     "to_day": 4.0,
+     "wall_s": 78.0,
+     "steps": 2160,
+     "ms_per_step": 36.11
+    },
+    {
+     "to_day": 6.0,
+     "wall_s": 77.8,
+     "steps": 2160,
+     "ms_per_step": 36.02
+    },
+    {
+     "to_day": 8.0,
+     "wall_s": 79.4,
+     "steps": 2160,
+     "ms_per_step": 36.76
+    },
+    {
+     "to_day": 10.0,
+     "wall_s": 66.2,
+     "steps": 2160,
+     "ms_per_step": 30.65
+    }
+   ],
+   "run_wall_s": 377.8,
+   "run_bytes": 136156961,
+   "first_rain_day": null,
+   "registry_warnings": [
+    "B21",
+    "B22",
+    "B38"
+   ],
+   "domain_mean_variables": 310,
+   "end_of_test": {
+    "olr_w_m2": 217.3,
+    "olr_clear_w_m2": 217.3,
+    "reflected_sunlight_w_m2": 100.6,
+    "reflected_sunlight_clear_w_m2": 100.6,
+    "sunlight_at_the_top_w_m2": 409.58,
+    "precipitable_water_kg_m2": 313.8
+   }
+  },
+  {
+   "case": "moon_morrison_g2",
+   "what": "the lunar box on the grid of the study: 61 levels, 450 m at the sea growing 1.1 a level to 3,000 m, a step from 60 s; 24 days",
+   "case_key": "c633f7e16fa46de6",
+   "build": "2ac70fa9e6dab1d4",
+   "levels": 61,
+   "cells": 62464,
+   "column_m": 6000.0,
+   "top_m": 150001,
+   "first_step_s": 60.0,
+   "threads": 8,
+   "state": "complete",
+   "segments": [
+    {
+     "to_day": 4.0,
+     "wall_s": 42.9,
+     "steps": 2882,
+     "ms_per_step": 14.89
+    },
+    {
+     "to_day": 8.0,
+     "wall_s": 43.1,
+     "steps": 2880,
+     "ms_per_step": 14.97
+    },
+    {
+     "to_day": 12.0,
+     "wall_s": 44.5,
+     "steps": 2880,
+     "ms_per_step": 15.45
+    },
+    {
+     "to_day": 16.0,
+     "wall_s": 48.3,
+     "steps": 2880,
+     "ms_per_step": 16.77
+    },
+    {
+     "to_day": 20.0,
+     "wall_s": 49.7,
+     "steps": 2880,
+     "ms_per_step": 17.26
+    },
+    {
+     "to_day": 24.0,
+     "wall_s": 53.1,
+     "steps": 2880,
+     "ms_per_step": 18.44
+    }
+   ],
+   "run_wall_s": 281.6,
+   "run_bytes": 96256365,
+   "first_rain_day": 22.88,
+   "registry_warnings": [
+    "B21",
+    "B22",
+    "B38"
+   ],
+   "domain_mean_variables": 310,
+   "end_of_test": {
+    "olr_w_m2": 198.9,
+    "olr_clear_w_m2": 213.3,
+    "reflected_sunlight_w_m2": 108.2,
+    "reflected_sunlight_clear_w_m2": 100.6,
+    "sunlight_at_the_top_w_m2": 409.58,
+    "precipitable_water_kg_m2": 311.9
+   }
+  },
+  {
+   "case": "earth_morrison_g2",
+   "what": "its twin under 9.81 m/s2 on the same grid in ratio: 993 m columns, 74.5 m to 497 m levels, a step from 9.93 s; 6 days, as many steps as 36 lunar days",
+   "case_key": "087785bd6f92c938",
+   "build": "57aa43fab8cc9116",
+   "levels": 61,
+   "cells": 62464,
+   "column_m": 993.4,
+   "top_m": 24835,
+   "first_step_s": 9.934,
+   "threads": 8,
+   "state": "complete",
+   "segments": [
+    {
+     "to_day": 0.667,
+     "wall_s": 42.9,
+     "steps": 2914,
+     "ms_per_step": 14.72
+    },
+    {
+     "to_day": 1.333,
+     "wall_s": 42.7,
+     "steps": 2912,
+     "ms_per_step": 14.66
+    },
+    {
+     "to_day": 2.0,
+     "wall_s": 50.4,
+     "steps": 2912,
+     "ms_per_step": 17.31
+    },
+    {
+     "to_day": 2.667,
+     "wall_s": 54.0,
+     "steps": 2912,
+     "ms_per_step": 18.54
+    },
+    {
+     "to_day": 3.333,
+     "wall_s": 55.5,
+     "steps": 2912,
+     "ms_per_step": 19.06
+    },
+    {
+     "to_day": 4.0,
+     "wall_s": 55.5,
+     "steps": 2912,
+     "ms_per_step": 19.06
+    },
+    {
+     "to_day": 4.667,
+     "wall_s": 56.3,
+     "steps": 2912,
+     "ms_per_step": 19.33
+    },
+    {
+     "to_day": 5.333,
+     "wall_s": 55.9,
+     "steps": 2912,
+     "ms_per_step": 19.2
+    },
+    {
+     "to_day": 6.0,
+     "wall_s": 56.2,
+     "steps": 2912,
+     "ms_per_step": 19.3
+    }
+   ],
+   "run_wall_s": 469.4,
+   "run_bytes": 131461546,
+   "first_rain_day": 1.58,
+   "registry_warnings": [
+    "B22"
+   ],
+   "domain_mean_variables": 310,
+   "end_of_test": {
+    "olr_w_m2": 256.5,
+    "olr_clear_w_m2": 266.7,
+    "reflected_sunlight_w_m2": 57.1,
+    "reflected_sunlight_clear_w_m2": 49.2,
+    "sunlight_at_the_top_w_m2": 409.58,
+    "precipitable_water_kg_m2": 46.2
+   }
+  },
+  {
+   "case": "earth_nssl_g2",
+   "what": "the twin under stock NSSL (ptype 26, nssl_gscale = 1); 3.33 days",
+   "case_key": "98990b476a85f42c",
+   "build": "57aa43fab8cc9116",
+   "levels": 61,
+   "cells": 62464,
+   "column_m": 993.4,
+   "top_m": 24835,
+   "first_step_s": 9.934,
+   "threads": 8,
+   "state": "complete",
+   "segments": [
+    {
+     "to_day": 0.667,
+     "wall_s": 58.3,
+     "steps": 2914,
+     "ms_per_step": 20.01
+    },
+    {
+     "to_day": 1.333,
+     "wall_s": 50.5,
+     "steps": 2912,
+     "ms_per_step": 17.34
+    },
+    {
+     "to_day": 2.0,
+     "wall_s": 79.8,
+     "steps": 2912,
+     "ms_per_step": 27.4
+    },
+    {
+     "to_day": 2.667,
+     "wall_s": 69.7,
+     "steps": 2912,
+     "ms_per_step": 23.94
+    },
+    {
+     "to_day": 3.333,
+     "wall_s": 73.0,
+     "steps": 2912,
+     "ms_per_step": 25.07
+    }
+   ],
+   "run_wall_s": 331.3,
+   "run_bytes": 63132289,
+   "first_rain_day": 1.6,
+   "registry_warnings": [
+    "B22"
+   ],
+   "domain_mean_variables": 264,
+   "end_of_test": {
+    "olr_w_m2": 264.4,
+    "olr_clear_w_m2": 266.3,
+    "reflected_sunlight_w_m2": 54.9,
+    "reflected_sunlight_clear_w_m2": 49.1,
+    "sunlight_at_the_top_w_m2": 409.58,
+    "precipitable_water_kg_m2": 49.6
+   }
+  },
+  {
+   "case": "moon_nssl_g2",
+   "what": "the lunar box under stock NSSL (ptype 26, nssl_gscale = 1); one segment of 4 days, the start alone",
+   "case_key": "42196698b330f032",
+   "build": "2ac70fa9e6dab1d4",
+   "levels": 61,
+   "cells": 62464,
+   "column_m": 6000.0,
+   "top_m": 150001,
+   "first_step_s": 60.0,
+   "threads": 8,
+   "state": "complete",
+   "segments": [
+    {
+     "to_day": 4.0,
+     "wall_s": 46.0,
+     "steps": 2882,
+     "ms_per_step": 15.96
+    }
+   ],
+   "run_wall_s": 46.0,
+   "run_bytes": 21826299,
+   "first_rain_day": null,
+   "registry_warnings": [
+    "B21",
+    "B22"
+   ],
+   "domain_mean_variables": 264,
+   "end_of_test": {
+    "olr_w_m2": 220.3,
+    "olr_clear_w_m2": 220.3,
+    "reflected_sunlight_w_m2": 100.6,
+    "reflected_sunlight_clear_w_m2": 100.6,
+    "sunlight_at_the_top_w_m2": 409.58,
+    "precipitable_water_kg_m2": 313.2
+   }
+  }
+ ],
+ "rates": {
+  "[calc]": "a step of CM1's, with convection under way, from the twin's segments past the onset of rain: 19.19 ms under Morrison (the mean of its last five segments, 19.06 to 19.33) and 25.47 ms under NSSL (its last three, 23.94 to 27.40), for 62,464 cells. CM1 held its step at the ceiling, twice the case's own step, in every segment of the four tests on the study's grid",
+  "seconds_per_cell_step_of_the_cases_own_step": {
+   "morrison": 1.54e-07,
+   "nssl": 2.04e-07
+  },
+  "wall_s_per_model_day": {
+   "moon_morrison": 13.8,
+   "earth_morrison": 83.5,
+   "moon_nssl": 18.3,
+   "earth_nssl": 110.8
+  },
+  "hours_per_run": {
+   "the Moon, 300 days": {
+    "morrison": 1.15,
+    "nssl": 1.53
+   },
+   "the twin, 50 days": {
+    "morrison": 1.16,
+    "nssl": 1.54
+   },
+   "a lunar sensitivity, 180 days, Morrison": 0.69
+  },
+  "disk": "a field file in three dimensions holds 8.4 MB under Morrison on 61 levels (15.2 MB on 111), a restart set 8.5 MB, a record of domain means 50 kB",
+  "without_convection": "14.7 to 15.0 ms a step on the study's grid; 30.6 ms on the defaults' 111 levels alone on the machine and 35.3 to 36.8 ms beside the other job, at a ceiling of 80 s"
+ },
+ "findings": [
+  "[code] rain first falls at day 1.58 of the twin under Morrison and at day 1.60 under NSSL, and at day 22.9 of the lunar box, 14.5 times later by the clock and 2.4 times later in the twin's time times the gravities' ratio: a lunar box started from the analytic sounding spends its first 23 days without convection",
+  "[code] under a clear sky at the start the lunar box sends 222.5 W/m2 of infrared to space and returns 100.6 W/m2 of the 409.6 W/m2 of sunlight, where its twin sends 275.6 and returns 49.0: six times the air over each pascal absorbs and scatters more",
+  "[code] each timing test's domain means hold the 28 quantities its driver reads, among 310 variables under Morrison; the small boxes of lab/tests/test_cm1_rce.py, run on the store's build for each scheme, hold the 42 quantities that file lists for the readings",
+  "[code] CM1 printed the gravity and the factors in force: under Morrison on the Moon AI = 211.06 1/s and AS = 5.033, the sphere's (g/9.81)^0.667 and (g/9.81)^0.470 on 700 and 11.72; under NSSL gr = 1.62421 m/s2 with factors of 0.3399 on rain and 0.3949 on cloud ice, (g/9.81)^0.6 and (g/9.81)^0.517; under NSSL on the twin gr = 9.81 with every factor 1"
+ ],
+ "totals": {
+  "test_wall_s": 1566.0,
+  "note": "the five tests' segments, 1,506 s, with about 12 s each of writing and reading: 26 minutes; the two compiles add 242 s",
+  "disk_mb": 433
+ },
+ "limits": [
+  "one timing of each configuration on a machine that other work shares; the wall time of a segment varied by 15% between tests of one configuration",
+  "the lunar tests ended at or before the onset of rain, so the lunar cost with convection under way is the twin's cost of a step times the lunar count of steps",
+  "the NSSL tests ran 3.33 days of the twin, 1.7 days past the onset of rain, where the cloud is still building"
+ ]
+}

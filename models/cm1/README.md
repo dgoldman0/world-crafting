@@ -1208,10 +1208,12 @@ two summary lines (`Lab nssl:` and `Lab nssl fall:`) when `dowr` holds.
   `constants.F` sets `9.81 m/s²`.
 - **Cloud-ice optical radius cap stays intact.** Stock NSSL keeps `re_ice <= 125 µm`, staying inside Fu's `<= 140 µm`
   RRTMG lookup table across all ice-control settings.
-- **Registry gate stays active until case-writer wiring.** `cm1-earth-g-schemes` in `lab/registry/earth_assumptions.toml`
-  continues to refuse `nssl` off Earth's gravity because the CM1 case writer currently writes Morrison alone and exposes
-  no `nssl_gscale` setting, keeping unscaled `nssl_gscale = 0` off-Earth runs blocked until the CM1 case writer supports
-  stock NSSL under a `require-switch` gate.
+- **Registry gate on the switch.** Since 10 December 2026 the lab's writer of boxes in radiative-convective equilibrium
+  (`lab/worldlab/cm1_rce.py`) hands CM1 stock NSSL (`physics.microphysics = "nssl"`), with `nssl_gscale` set by
+  `physics.nssl_gravity` and the ice controls by the settings' table `ice`. The entry `cm1-nssl-gravity` in
+  `lab/registry/earth_assumptions.toml` requires `physics.nssl_gravity = "world"` wherever stock NSSL runs off Earth's
+  gravity, so a run at `nssl_gscale = 0` there is refused unless overridden; `cm1-earth-g-schemes` lists the schemes
+  that hold Earth's gravity with no switch. The forced boxes of the thin path run Morrison alone.
 - **Unscaled NSSL Earth fits.** NSSL's built-in droplet breakup, warm-rain rates and `icdx = 6` mean-exponent `bxx`
   table stay at stock calibrations. An optional `&nssl_mp_params` namelist block inside `namelist.input` (or
   `namelist_filename`), where present, is read ahead of `nssl_2mom_init`'s validation guards.
@@ -1252,6 +1254,31 @@ droplets per cm³, RRTMG every 30 minutes, the MM5 surface layer with fixed sea 
 `cm1setup` 2 with CM1's simple boundary-layer scheme, 111 stretched levels to 150 km (100 m apart near
 the ground, 2 km above 27 km), damping above 115 km, and nudging toward the GCM over 3 days from 8 km,
 fully from 16 km. Case set-up stays in Terluna (`climate/crm/cm1_run.py`).
+
+## The lab's settings for the ice (patches 14 and 15)
+
+The case writers take the switches of patches 14 and 15 from the settings' table `ice` of `lab/configs/cm1/defaults.toml`,
+each at CM1's own value by default, and hand CM1 an entry only where a case changes it (`cm1.ice_entries` in
+`lab/worldlab/cm1.py`), so a case that changes none writes the namelist it wrote before the table existed.
+
+| Setting | Entry | Scheme |
+|---|---|---|
+| `ice.morrison_number_cap_per_cm3` | `ice_nmax_cm3` (`&param3`) | Morrison |
+| `ice.morrison_snow_diameter_um` | `ice_dcs_um` (`&param3`) | Morrison |
+| `ice.morrison_instant_snow` | `ice_instant_snow_dump` (`&param3`) | Morrison |
+| `ice.fall_exponent_ice` | `ice_fall_gexp` (`&param3`), or `nssl_ice_gexp` (`&nssl2mom_params`) | Morrison, or stock NSSL |
+| `ice.fall_exponent_snow` | `snow_fall_gexp` (`&param3`), or `nssl_snow_gexp` (`&nssl2mom_params`) | Morrison, or stock NSSL |
+| `physics.nssl_gravity` (`"earth"`, `"world"`) | `nssl_gscale` (`0`, `1`) | stock NSSL |
+| `ice.nssl_hail` | `ptype` `26` or `27` | stock NSSL |
+| `ice.nssl_ice_fall_law`, `ice.nssl_snow_fall_law`, `ice.nssl_nucleation` | `icefallopt`, `isnowfall`, `icenucopt` | stock NSSL |
+| `ice.nssl_initiation_cap_per_m3`, `ice.nssl_ice_fall_factor`, `ice.nssl_snow_fall_factor` | `ciintmx`, `icefallfac`, `snowfallfac` | stock NSSL |
+
+A forced box of the thin path takes Morrison's five. Stock NSSL is written by the writer of boxes in
+radiative-convective equilibrium, which also gives NSSL's base count of condensation nuclei (`ccn`) the scenario's
+cloud droplets per cm³. A setting changed under a scheme in which it has no entry is refused, as is a fall exponent
+under NSSL at `physics.nssl_gravity = "earth"`, which patch 15 itself stops. `lab/tests/test_cm1_rce.py` and
+`lab/tests/test_cm1.py` pin the entries, and a small box of each scheme runs on the store's build at the Moon's
+gravity wherever the store holds it.
 
 ## Terrain from CM1's own options
 

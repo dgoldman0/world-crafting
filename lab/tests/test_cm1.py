@@ -150,6 +150,23 @@ def test_the_namelist_carries_the_world_where_the_build_compiles_none(tmp_path):
             assert not {'world_g', 'world_co2', 'world_o2'} & set(entries)
 
 
+def test_a_box_hands_cm1_the_ice_it_changes_and_no_entry_at_cm1s_own_values(tmp_path):
+    """Morrison's ice switches of patch 14 reach &param3 where a box changes them; a box that changes none writes the
+    entries it wrote before the settings held them."""
+    inputs = dict(namelist=dict(param3={}, param8={}, param19={}))
+    plain = cm1.namelist_entries(cm1.values(_probe(tmp_path / 'plain', BOX), 'probe', 'box'), inputs, dict(entries={}),
+                                 300.0, 1158.665)['param3']
+    assert sorted(plain) == ['fcor', 'gust_over_water', 'ipbl2_per_mass', 'l_inf', 'ndcnst', 'rdalpha', 'soil_dz1',
+                             'sun_decl', 'zd']
+    lib = _probe(tmp_path / 'changed', BOX + '[crm.box.set]\n"ice.fall_exponent_ice" = 0.81\n'
+                 '"ice.fall_exponent_snow" = 0.665\n"ice.morrison_number_cap_per_cm3" = 1.0\n'
+                 '"ice.morrison_instant_snow" = false\n')
+    changed = cm1.namelist_entries(cm1.values(lib, 'probe', 'box'), inputs, dict(entries={}), 300.0, 1158.665)['param3']
+    assert {k: v for k, v in changed.items() if k not in plain} == dict(
+        ice_fall_gexp=0.81, snow_fall_gexp=0.665, ice_nmax_cm3=1.0, ice_instant_snow_dump=0)
+    assert {k: changed[k] for k in plain} == plain
+
+
 @pytest.mark.parametrize('limits, law, warm, expected', [
     ('earth', 'morrison', 'earth', dict(brkup_db=3.0e-4, brkup_gscale=0, rain_fall_law=0)),
     ('breakup-only', 'morrison', 'earth', dict(brkup_db=3.0e-4 * math.sqrt(9.81 / 1.6242107), brkup_gscale=0,
@@ -191,6 +208,10 @@ def test_the_producer_holds_every_module_and_constant_the_writer_computes_with()
      + '\n[gcm.design]\nmodel = "exoplasim"\nextends = "exoplasim/defaults"\nmodel_years = 50\n', 'block 3'),
     (BOX + '[crm.box.set]\n"physics.rain_fall_law" = "world"\n"physics.rain_size_limits" = "earth"\n', 'capillary'),
     (BOX + '[crm.box.set]\n"physics.microphysics" = "nssl-2mom-elec"\n', 'morrison'),
+    (BOX + '[crm.box.set]\n"physics.microphysics" = "nssl"\n"physics.nssl_gravity" = "world"\n', 'morrison'),
+    (BOX + '[crm.box.set]\n"physics.nssl_gravity" = "world"\n', "acts under physics.microphysics = 'nssl'"),
+    (BOX + '[crm.box.set]\n"ice.nssl_nucleation" = 2\n', "acts under \\('nssl',\\)"),
+    (BOX + '[crm.box.set]\n"ice.fall_exponent_snow" = -1.0\n', 'number from zero'),
     (BOX + '[crm.box.set]\n"unscaled.segment_s" = 2700.0\n', 'no whole number of restart intervals'),
     (BOX + '[crm.box.set]\n"unscaled.output_s" = 7000.0\n', 'divides no segment'),
     (BOX + '[crm.box.set]\n"unscaled.stats_s" = 0.0\n', 'positive'),

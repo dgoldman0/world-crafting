@@ -1,5 +1,6 @@
 """The lab's commands for CM1's cases, the site boxes of the thin path of plan stages 3, 4, 6 and 7 and the idealized
-ridge cases beside them (lab/design/terrain.md):
+cases beside them, the ridge (lab/design/terrain.md) and the box in radiative-convective equilibrium
+(lab/design/cold_cloud_step3.md):
 
     PYTHONPATH=lab:python <env>/bin/python -m worldlab build <study> <case>       # the case's CM1 build, in the store
     PYTHONPATH=lab:python <env>/bin/python -m worldlab case <study> <case>        # its case's folder, from its forcing
@@ -7,7 +8,8 @@ ridge cases beside them (lab/design/terrain.md):
     PYTHONPATH=lab:python <env>/bin/python -m worldlab run <study> <case> --segments 1      # a model day; again resumes
     PYTHONPATH=lab:python <env>/bin/python -m worldlab status <study> <case>
     PYTHONPATH=lab:python <env>/bin/python -m worldlab stop <study> <case>        # after the segment under way
-    PYTHONPATH=lab:python <env>/bin/python -m worldlab read <study> <case> 2 4    # rain and ascent over solar days 2-4
+    PYTHONPATH=lab:python <env>/bin/python -m worldlab read <study> <case> 2 4    # a forced box's rain and ascent
+                                                                                  # over solar days 2-4
 
 <env> is the lab's Python environment (lab/local.toml, [roots] env), which holds netCDF4 for the forcing. `case` and
 `run` take `--override ID=justification` for a registry entry that stops the case, recorded with it.
@@ -89,13 +91,17 @@ def plan(args) -> int:
                                 float(times['output_s']), v['restart_s'],
                                 diagnostics_s=float(times['diagnostics_s']),
                                 keep_restarts=int(s.get('keep_restarts') or 0))
-        if ideal:                                         # a dry slab, at its own measured rate
-            from . import cm1_ridge
-            own = cm1_ridge.estimate(v)
+        if ideal:                                         # an idealized case, at its own measured rate
+            own = cm1._ideal(library, args.study, name).estimate(v)
             est['four_thread_hours'] = own['hours']
         total_h += est['four_thread_hours']
         total_disk += est['disk_bytes']
-        if ideal:
+        if s['kind'] == 'rce':
+            line.append(f"{s['kind']} at {v['gravity_m_s2']:.4g} m/s2 under {s['physics']['microphysics']}, "
+                        f"{v['length_s'] / 86400.0:g} days in {own['steps']} steps of {v['scaled']['time_step_s']:.3g} s, "
+                        f"{g['nx']} x {g['ny']} x {len(v['zw']) - 1}; about {own['hours']:.2f} hours ({own['basis']}) "
+                        f"and about {_gb(est['disk_bytes'])}")
+        elif ideal:
             n = v['numbers']
             line.append(f"{s['kind']} at {v['gravity_m_s2']:.4g} m/s2, N h / U = {n['n_h_over_u']:.3g}, "
                         f"{v['length_s']:g} s in {own['steps']} steps, {g['nx']} x {g['ny']} x {len(v['zw']) - 1}; "
@@ -169,6 +175,10 @@ def stop(args) -> int:
 
 
 def read(args) -> int:
+    item = Library().study(args.study).crm.get(args.case)
+    if item is not None and item.settings.get('kind') in cm1.IDEAL_KINDS:
+        raise SpecError(f"{args.study}:{args.case}: `read` gives a forced box's rain and ascent by solar day, and a "
+                        f"case of kind {item.settings['kind']!r} runs under no solar day")
     print(json.dumps(cm1_read.summary(_run_folder(args), (args.first, args.last)), indent=1))
     return 0
 

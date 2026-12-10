@@ -15,7 +15,10 @@ each run that uses it.
 under way. Since 2026-11-18 the thin path of stages 3, 4, 6 and 7 builds CM1, writes a forced site box's case, checks
 it against the registry and runs it in segments under the lab's own bookkeeping ([design/plan.md](design/plan.md)).
 Since 3 December 2026 the same commands write and run an idealized case beside the thin path, dry air over a
-two-dimensional ridge at any gravity ([design/terrain.md](design/terrain.md)).**
+two-dimensional ridge at any gravity ([design/terrain.md](design/terrain.md)). Since 10 December 2026 they write and
+run a second idealized kind, a periodic box in radiative-convective equilibrium over a sea of fixed temperature
+under a fixed Sun, with Morrison's or stock NSSL's microphysics and the ice switches of patches 14 and 15
+(`worldlab/cm1_rce.py`).**
 
 The commands, from the repository's root, with the lab's Python environment (`lab/local.toml`, `[roots] env`):
 
@@ -132,7 +135,7 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 | [studies/](studies/) | The Open Moon study: the design case's two GCM runs and three CM1 cases forced from the first, each extending its model's defaults, the subjects of plan stages 2 and 3; and a third GCM run, `design_corrected`, which states the Open Moon's damping and boundary layer as decided on 30 November 2026. The coupling test's study: five sea boxes over the Near-side Sea that test the couplings of a CM1 box to the GCM, run on 30 November 2026 ([validation/coupling_boxes.json](validation/coupling_boxes.json); [design/gap_series.md](design/gap_series.md), section 5). The fine-grid test's study: the coupling study extended by its raining box on a 2 km grid over the same 192 km square, with a third of the time step, run through its first lunar daytime on 2 December 2026 ([validation/fine_grid_box.json](validation/fine_grid_box.json); [design/gap_series.md](design/gap_series.md), section 13) The ridge study, `ridge-similarity`: three dry two-dimensional ridges under the Moon's gravity at N h / U = 0.5, 1 and 2, each beside its twin under 9.81 m/s² with every length and time scaled by the ratio of the gravities, with a control for the pairs whose waves break, written on 3 December 2026 and run at the author's word ([design/terrain.md](design/terrain.md), section 4) |
 | [requirements.txt](requirements.txt) | The lab's Python environment, which holds ExoPlaSim and netCDF4, and how to build it; [local.example.toml](local.example.toml) names its folder and the other roots on a machine |
 | [data/manifest.toml](data/manifest.toml) | The data the lab's stages read, each file with its source, size, hash, licence and credit; the lab's copies sit in the store |
-| [registry/](registry/) | A seed of the registry of Earth assumptions: thirty-four entries, twenty under the defect log's ids, eleven named by model and three on the class of air the models are adapted for, nitrogen–oxygen air with water as its condensable, with the thresholds awaiting the author's decision marked "proposed"; `worldlab.registry` evaluates a CM1 case's entries before it is written and before each run |
+| [registry/](registry/) | A seed of the registry of Earth assumptions: thirty-five entries, twenty under the defect log's ids, twelve named by model and three on the class of air the models are adapted for, nitrogen–oxygen air with water as its condensable, with the thresholds awaiting the author's decision marked "proposed"; `worldlab.registry` evaluates a CM1 case's entries before it is written and before each run |
 
 ## What the lab is built from
 
