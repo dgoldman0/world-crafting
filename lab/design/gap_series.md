@@ -3493,6 +3493,215 @@ model run and no further disk. It would settle whether the break is a northward 
 decision whether the corrected damping and the nonlocal boundary layer stand in the design run at full light; it too
 waits on the author's word.
 
+## 32. Overturning circulation, jets and meridional vapour transport across the year-7 southern drying, 10 December 2026
+
+Section 31 placed the year-7 net-flux break of `nofactors` in a mid-tropospheric drying south of 30° S that repeats a
+year later in `design`, stays absent from `fixed`, and leaves Open Decision #1 open: whether the three settings of 30
+November 2026 (`NDAMPTIME = 1`, `TFRC = 546.4` and `2,732` days, `NPBL = 1`) stay in the Open Moon design configuration
+at full shield light (sunlight scale `1.00`, `1,236.12 W/m²`) under the fitted longwave table (`NLWCEXP = 0`). The
+reading proposed at the close of section 31 is made here from stored raw `MOST` outputs alone, with zero model runs and
+unchanged lab and model code. Before any script read physical wind, vorticity, divergence, vertical velocity,
+overturning, or band-humidity values, the inputs, SHA-256 hashes, integrity checks, diagnostics, and decision criteria
+were committed alone in `lab/validation/nofactors_circulation_rules.json` (`d048156`; full readings and tables in
+`lab/validation/nofactors_circulation.json`). The primary reading covers years 5 to 8 of `nofactors`, years 5 to 8 of
+`fixed`, and years 5 to 9 of `design` (13 files), paired with a 30-year southern-hemisphere check on `design_corrected`
+(years 1 to 30) and `base` (years 26 to 30) under the earlier longwave table at sunlight scale `0.938` (35 files).
+
+**Integrity** [code; calc]. Every one of the 48 `MOST` files matches its pre-registered SHA-256 hash, holds 120
+143-step records on the T21 15-level grid (`32 × 64`), and synthesizes to finite fields. Horizontal winds `(u, v)`
+synthesized in double precision from spectral vorticity (code 138) and divergence (code 155) pass exact
+Gaussian-quadrature round-trip inversion within `1.9e-14` to `4.5e-14` relative root-mean-square error across all 13
+primary years, match ExoPlaSim's `pyburn` and `pyfft` transform on `nofactors` year 5 within `5.75e-6 m/s` in `u` and
+`7.61e-6 m/s` in `v` (after one post-rules one-line fix in `read_circulation.py` changing `['ua', 'va']` to `['ta',
+'ua', 'va']` to avoid an `UnboundLocalError` inside `pyburn.py` line 2155, applied before any physical output was
+printed), and reproduce the stored `reduce_year.py` scalar means within `1e-4` in every quantity's unit. Global-mean
+divergence stays at or below `9.8e-21 s⁻¹` across all 48 years with zero `n = 0` spectral mode. The raw mass-weighted
+meridional streamfunction `Ψ_raw(φ, σ)` closes at the ground within `0.22%` to `0.76%` of peak overturning across the
+13 primary years (`0.93%` across the 35 earlier-table files), well inside the `5%` bound; vertical mass flux implied by
+`Ψ_bal` correlates above `0.99` (`0.9907` to `0.9951`) with independently computed `[p_s σ̇]` on 12 of 13 primary years
+and narrowly misses `0.99` on `design` year 5 (`0.9882`) where second-order finite differences across 32 Gaussian rows
+smooth sharp meridional gradients beside spectral divergence. Defect `A10` holds across all 13 primary years: record-0
+column vapour stands at `0.021` to `0.023` of records 1 to 119, `year_files.interval_means` halves cell-by-record RMS
+error against precipitable water (code 230) from `7.2–12.0` to `3.7–6.1 kg/m²` with global mean bias within `0.02
+kg/m²` (`< 0.01%`), and the four-term vapour flux decomposition closes within `1e-14` relative error.
+
+**Overturning, jets and eddy activity** [code; calc]. The table sets annual overturning peaks, ascending-branch
+position `φ_{Ψ=0}` (mid-tropospheric `σ_half = 0.374–0.738`), hemispheric westerly jet maxima, global superrotation
+index `S = M_rel / M_Ω` (with equatorial rotation speed `Ωa = 4.62 m/s`), zonal-mean and southern transient eddy
+kinetic energy (`ZKE`, `SH TEKE`), and southern mid-tropospheric `ω` (`Pa/s`, positive downward) beside `90° S–60° S`
+relative humidity at `σ 0.437`.
+
+| Run, year | `Ψ_NH`; `Ψ_SH` peak (`10⁹ kg/s`) | `φ_{Ψ=0}` mid (`°`) | NH jet; SH jet (`m/s` at lat) | `S`; `ZKE`; `SH TEKE` (`J/kg`) | `ω` at `σ 0.437`: `90° S–60° S`; `60° S–30° S` (`10⁻³ Pa/s`) | `ω` at `σ 0.567`: `90° S–60° S`; `60° S–30° S` (`10⁻³ Pa/s`) | `RH` at `σ 0.437`, `90° S–60° S` |
+|---|---|---|---|---|---|---|---|
+| `fixed`, y5 | +41.5; −51.8 | +0.40 | 17.05 (+63.7°); 19.33 (−63.7°) | 1.26; 29.4; 2.9 | +8.18; +4.40 | +5.02; +1.86 | 0.466 |
+| `fixed`, y6 | +43.7; −51.7 | +0.10 | 17.25 (+63.7°); 18.96 (−63.7°) | 1.28; 29.6; 2.9 | +8.21; +4.45 | +4.92; +2.00 | 0.459 |
+| `fixed`, y7 | +43.8; −50.8 | +0.14 | 17.67 (+63.7°); 18.91 (−63.7°) | 1.29; 30.0; 2.9 | +8.51; +4.26 | +4.98; +1.87 | 0.453 |
+| `fixed`, y8 | +45.5; −50.3 | +0.01 | 17.80 (+63.7°); 18.82 (−63.7°) | 1.30; 30.7; 2.9 | +8.36; +4.26 | +5.12; +1.83 | 0.456 |
+| `nofactors`, y5 | +56.8; −82.9 | +10.39 | 16.38 (+58.1°); 19.29 (−69.2°) | 1.22; 23.4; 4.2 | +4.99; +6.20 | +6.13; +2.29 | 0.415 |
+| `nofactors`, y6 | +50.1; −115.6 | +10.95 | 12.75 (+52.6°); 20.80 (−69.2°) | 1.24; 23.3; 5.6 | +6.07; +6.26 | +6.18; +2.89 | 0.299 |
+| `nofactors`, y7 | +44.2; −153.2 | +15.50 | 8.31 (+2.8°); 16.66 (−63.7°) | 1.15; 17.2; 8.4 | +2.57; +6.56 | +5.98; +4.18 | 0.088 |
+| `nofactors`, y8 | +43.6; −126.4 | +10.17 | 6.36 (+2.8°); 12.95 (−58.1°) | 0.84; 9.5; 8.3 | +0.05; +8.35 | +4.00; +3.64 | 0.080 |
+| `design`, y5 | +29.6; −60.3 | +6.08 | 16.09 (+63.7°); 17.89 (−63.7°) | 1.23; 22.9; 3.1 | +4.71; +5.32 | +5.37; +2.46 | 0.458 |
+| `design`, y6 | +34.2; −76.3 | +6.74 | 13.03 (+58.1°); 20.09 (−69.2°) | 1.24; 22.8; 3.2 | +6.53; +5.00 | +5.90; +2.64 | 0.394 |
+| `design`, y7 | +31.4; −90.0 | +6.09 | 11.65 (+58.1°); 19.72 (−69.2°) | 1.23; 21.5; 3.8 | +8.19; +4.29 | +5.76; +3.15 | 0.266 |
+| `design`, y8 | +29.4; −82.2 | +8.68 | 7.63 (+2.8°); 15.90 (−63.7°) | 1.10; 15.5; 5.7 | +3.58; +5.56 | +5.17; +3.68 | 0.123 |
+| `design`, y9 | +38.1; −50.6 | +4.95 | 5.58 (+2.8°); 11.62 (−63.7°) | 0.84; 8.4; 4.9 | +4.55; +5.36 | +2.67; +3.74 | 0.105 |
+
+Over years 5 to 8, `fixed` holds a symmetric, superrotating slow-rotator circulation: two nearly matched planetary-scale
+Hadley cells (`+41.5` to `+45.5` against `−50.3` to `−51.8 × 10⁹ kg/s`, extending poleward to `±75°` with zero Ferrel
+reversal) ascend at the equator (`φ_{Ψ=0} = +0.01°` to `+0.40°`), flanked by symmetric high-latitude westerly jets
+(`17.05–17.80 m/s` at `+63.7° N` and `18.82–19.33 m/s` at `−63.7° S`), steady equatorial upper-level superrotation
+(`+11.5` to `+12.4 m/s` at `σ 0.119–0.211`, `S = 1.26–1.30`, `ZKE = 29.4–30.7 J/kg`), and weak transient eddies
+(`TEKE = 2.6–2.7 J/kg`). By contrast, `nofactors` stands already shifted northward in year 5 (`φ_{Ψ=0} = +10.39° N`,
+tropical rain centroid `+3.23° N` against `−0.49° S` in `fixed`, `|Ψ_SH| = 82.9 × 10⁹ kg/s`, global `TEKE = 6.3 J/kg`,
+and negative northern transient eddy momentum flux `−5.67 m²/s²` at `σ 0.211` decelerating the northern jet). Across
+years 6 and 7 the circulation undergoes a full structural breakdown: the cross-equatorial southern cell triples relative
+to `fixed` to `−153.2 × 10⁹ kg/s` at `σ_half = 0.260` (`−125.7 × 10⁹ kg/s` directly over the equator at `−2.8° S`,
+paired with a counter-rotating low-level cell below `σ 0.77` peaking at `+32.9` to `+38.7 × 10⁹ kg/s`), `φ_{Ψ=0}` jumps
+to `+15.50° N` (`+22.20° N` in sixth 2 of year 7), the northern high-latitude westerly jet collapses completely (zonal
+wind at `+63.7° N, σ 0.211` falling from `+16.04 m/s` in year 5 to `+3.41 m/s` in year 7 and `+0.84 m/s` in year 8,
+leaving the northern maximum at `+2.8° N`), global superrotation drops from `1.24` to `0.84` as `ZKE` falls `60%` (`23.4`
+to `9.5 J/kg`), and southern-hemisphere `TEKE` doubles (`4.2` to `8.4 J/kg`).
+
+The sub-annual sixths resolve why polar and midlatitude `ω` move in opposite directions across the break. In `nofactors`
+year 6, `90° S–60° S` subsidence at `σ 0.437` ramps up from `+4.60 × 10⁻³ Pa/s` (sixth 1) to `+8.47 × 10⁻³ Pa/s`
+(sixth 6), driving `90° S–60° S` relative humidity down from `0.395` to `0.175` before year 7 starts; once the polar
+middle troposphere dries in year 7 (`RH = 0.058–0.095`), the southern cell's poleward edge contracts equatorward from
+`−76.4°` (year 6) to `−72.8°` (year 7) and `−69.0°` (year 8), and a shallow reverse polar cell grows over the
+south pole (`ω` at `90° S–60° S, σ 0.437` falling to `+0.05 × 10⁻³ Pa/s` in year 8 and flipping to `−4.11 × 10⁻³ Pa/s`
+in sixth 2) while subsidence across `60° S–30° S` intensifies to `+8.35 × 10⁻³ Pa/s` at `σ 0.437` and `+4.18 × 10⁻³
+Pa/s` at `σ 0.567` (nearly double `fixed`). `design` repeats every element of that dynamical sequence one year later:
+`90° S–60° S` subsidence peaks in year 7 sixth 5 (`+9.65 × 10⁻³ Pa/s`) alongside peak `|Ψ_SH|` (`90.0 × 10⁹ kg/s`),
+followed in year 8 by `φ_{Ψ=0}` peaking at `+8.68° N` (`+14.65° N` in sixth 3), complete collapse of the northern
+high-latitude westerly jet (`11.65 m/s` at `+58.1° N` in year 7 to `3.06 m/s` at `+63.7° N` in year 9), superrotation
+falling from `1.23` to `0.84` (`ZKE` from `21.5` to `8.4 J/kg`), southern `TEKE` jumping from `3.8` to `5.7 J/kg`,
+`90° S–60° S` `ω` dropping (`+8.19` to `+3.58 × 10⁻³ Pa/s`), and `60° S–30° S` subsidence intensifying (`+4.29` to
+`+5.56 × 10⁻³ Pa/s`).
+
+**Meridional vapour transport and the southern moisture budget** [calc]. On the 118 `A10`-aligned intervals per year,
+column-integrated northward vapour transport `F_q(φ)` splits into mean meridional circulation (`MMC`), stationary
+eddies, transient zonal eddies, and zonal-mean transient covariance, while `-F_q(φ_edge) / A_cap` gives the
+Gauss-theorem moisture flux convergence (`MFC`, `mm/day`) into the `90° S–30° S` Gaussian cap (`φ_edge = −27.70°`).
+
+| Run, year | `F_q(30° S)`: total; MMC; eddy (`10⁸ kg/s`) | `F_q(0°)`: total; MMC; transient eddy (`10⁸ kg/s`) | `F_q(30° N)`: total; MMC; eddy (`10⁸ kg/s`) | `90° S–30° S` `MFC`: total; MMC; eddy (`mm/day`) | `90° S–30° S` `P − E + dQ/dt` (`mm/day`) |
+|---|---|---|---|---|---|
+| `fixed`, y5–8 mean | +1.18; +1.18; −0.00 | −0.05; +0.09; −0.11 | −1.10; −1.36; +0.26 | −1.01; −0.96; −0.05 | −0.61 |
+| `nofactors`, y5 | +1.05; +0.90; +0.15 | +0.78; +0.06; +0.76 | −0.63; −1.47; +0.84 | −0.96; −0.75; −0.20 | −0.72 |
+| `nofactors`, y6 | +1.13; +1.00; +0.14 | +0.92; +0.06; +0.99 | −0.54; −1.62; +1.09 | −1.03; −0.81; −0.21 | −0.74 |
+| `nofactors`, y7 | +1.30; +1.04; +0.25 | +1.23; +0.14; +1.31 | −0.26; −1.17; +0.90 | −1.17; −0.82; −0.35 | −0.80 |
+| `nofactors`, y8 | +1.15; +0.73; +0.42 | +0.93; −0.10; +1.11 | −0.24; −1.27; +1.03 | −1.03; −0.51; −0.51 | −0.70 |
+| `design`, y5 | +0.87; +0.86; +0.01 | +0.53; +0.06; +0.49 | −0.65; −1.21; +0.55 | −0.77; −0.70; −0.07 | −0.59 |
+| `design`, y6 | +0.85; +0.78; +0.08 | +0.55; +0.03; +0.60 | −0.59; −1.17; +0.58 | −0.77; −0.63; −0.15 | −0.57 |
+| `design`, y7 | +0.89; +0.79; +0.10 | +0.41; −0.18; +0.69 | −0.47; −0.96; +0.49 | −0.78; −0.62; −0.17 | −0.55 |
+| `design`, y8 | +0.98; +0.71; +0.27 | +0.56; −0.20; +0.86 | −0.37; −0.83; +0.47 | −0.87; −0.52; −0.35 | −0.59 |
+| `design`, y9 | +0.87; +0.64; +0.22 | +0.42; −0.21; +0.72 | −0.31; −0.90; +0.59 | −0.76; −0.49; −0.27 | −0.53 |
+
+In `fixed`, meridional vapour transport stays hemispherically balanced (`F_q(0°) = −0.05 × 10⁸ kg/s`) and
+mean-circulation driven (`90° S–30° S` eddy export `−0.05 mm/day`, `5%` of total divergence). Under the three settings
+in `nofactors`, transient zonal eddies drive large northward cross-equatorial vapour export that already stands at
+`+0.76 × 10⁸ kg/s` in year 5 and surges to `+1.31 × 10⁸ kg/s` in year 7 (total `F_q(0°) = +1.23 × 10⁸ kg/s`), while
+eddy moisture export out of `90° S–30° S` more than doubles from `−0.20 mm/day` (year 5) to `−0.35` (year 7) and
+`−0.51 mm/day` (year 8). At the same time, mean-circulation moisture export out of `90° S–30° S` weakens from `−0.81`
+(year 6) to `−0.51 mm/day` (year 8) as southern subtropical humidity drops, so total `90° S–30° S` export peaks in year
+7 (`−1.17 mm/day`, matching the year-7 drop of `P − E + dQ/dt` to `−0.80 mm/day`, with `dQ/dt = −0.101 mm/day` in
+`90° S–30° S` and `−0.154 mm/day` in `90° S–60° S`). `design` follows the same split: eddy moisture export out of
+`90° S–30° S` doubles from `−0.17 mm/day` (year 7) to `−0.35 mm/day` (year 8) while mean-circulation export weakens
+from `−0.62` to `−0.52 mm/day` and transient-eddy equatorial transport rises to `+0.86 × 10⁸ kg/s`. Across all three
+runs, Gauss-theorem cap `MFC` and spectral `−∇·Q` agree within `0.06 mm/day` (`global mean −∇·Q <= 1.6e-15 mm/day`)
+while reading `0.18–0.42 mm/day` more negative than `P − E + dQ/dt` in `90° S–30° S` and `0.40–1.26 mm/day` more
+negative in both polar caps, quantifying the poleward moisture supply missed by 143-step interval averaging and handled
+by spectral hyperdiffusion (`TDISSQ`) and PlaSim's humidity fixer (`miscstep`).
+
+**Thirty years of `design_corrected` under the earlier table** [code; calc; int]. Reading all 30 years of
+`design_corrected` (`lab/validation/open_moon_corrected.json`, sunlight scale `0.938`, earlier longwave table) beside
+years 26 to 30 of `base` confirms that the same southern-hemisphere drying event occurred there in years 6 to 9 and then
+recovered completely:
+
+| `design_corrected` year (beside `base` y26–30) | `90° S–60° S` `RH` at `σ 0.437` | `90° S–60° S` clear-sky OLR (`W/m²`) | `90° S–60° S` vapour (`kg/m²`) | `Ψ_NH`; `|Ψ_SH|` (`10⁹ kg/s`) | `φ_{Ψ=0}` mid (`°`) | `90° S–30° S` `MFC`: total; eddy (`mm/day`) | NH jet; SH jet (`m/s`, beyond rules) |
+|---|---|---|---|---|---|---|---|
+| y3 | 0.495 | 227.82 | 281.8 | 64.2; 41.5 | +1.46 | −0.82; +0.17 | 21.60; 16.33 |
+| y5 | 0.492 | 227.81 | 281.5 | 49.1; 45.6 | +4.51 | −0.89; +0.17 | 18.63; 17.06 |
+| y6 | 0.463 | 228.58 | 279.0 | 36.4; 53.0 | +5.10 | −0.98; +0.05 | 17.67; 19.98 |
+| y7 | 0.377 | 230.94 | 276.3 | 27.6; 66.1 | +5.76 | −1.08; +0.02 | 15.74; 22.96 |
+| y8 | 0.258 | 235.29 | 264.9 | 27.8; 75.1 | +6.64 | −1.16; −0.12 | 13.69; 24.09 |
+| y9 | 0.206 | 237.71 | 261.2 | 26.1; 69.5 | +4.88 | −1.05; +0.13 | 13.50; 23.96 |
+| y10 | 0.282 | 234.45 | 272.6 | 31.3; 55.5 | +2.49 | −0.93; +0.30 | 16.75; 23.08 |
+| y11 | 0.414 | 230.56 | 290.4 | 42.0; 40.3 | +1.92 | −0.80; +0.37 | 20.22; 21.66 |
+| y12 | 0.495 | 229.14 | 297.7 | 54.4; 34.7 | +1.75 | −0.85; +0.31 | 22.47; 19.73 |
+| y26–30 mean | 0.520 | 231.00 | 333.1 | 28.8; 38.0 | +1.82 | −0.93; +0.36 | 23.23; 28.52 |
+| `base` y26–30 mean | 0.553 | 235.15 | 374.8 | 25.3; 30.3 | +2.55 | −1.20; −0.19 | 23.87; 24.87 |
+
+Across years 6 to 9, `90° S–60° S` relative humidity at `σ 0.437` drops from `0.492` (year 5) to `0.206` (year 9;
+two-year drop `0.205` across years 6 to 8), `90° S–60° S` clear-sky outgoing infrared jumps `+6.77 W/m²` across years 7
+to 9 (`+9.13 W/m²` from year 6), `|Ψ_SH|` swells from `45.6` to `75.1 × 10⁹ kg/s` while `Ψ_NH` drops from `64.2` to
+`26.1 × 10⁹ kg/s`, `φ_{Ψ=0}` pushes north to `+6.64° N`, and `90° S–30° S` eddy moisture flux flips from poleward
+import (`+0.17 mm/day`) to equatorward export (`−0.12 mm/day`). Between years 10 and 12 every indicator reverses:
+relative humidity returns to `0.495` in year 12 and stays `0.442–0.541` through year 30 (`0.520` mean over years 26 to
+30 beside `base`'s `0.553 ± 0.008`), `|Ψ_SH|` relaxes to `32.5–38.8 × 10⁹ kg/s`, and `90° S–30° S` eddy transport
+returns to poleward import (`+0.23` to `+0.41 mm/day`). That transient excursion explains two earlier findings of
+`open_moon_corrected.json`: the lack of a linear global feedback relation over years 3 to 30 (`r = 0.06`, with global
+net flux dipping from `+1.84 W/m²` in year 7 to `+0.27 W/m²` in year 9 and `−0.41 W/m²` in year 14) and the larger
+cooling below `base` in years 6 to 10 (`−1.20 K`) than in years 26 to 30 (`−0.71 K`). In an extra reading beyond the
+pre-registered rules on the stored `open_moon_config/reduced` files (last column above), the northern westerly jet of
+`design_corrected` weakens from `21.80 m/s` (year 2) to `13.50 m/s` (year 9) and stays above `13 m/s`, rebuilding to
+`22.47 m/s` by year 12; under the cooler fitted table (`nofactors` and `design`), the same excursion crosses the
+threshold of complete northern-jet collapse (`< 2 m/s` at `+63.7° N`, `S = 0.84`) and holds dry conditions through
+year 10.
+
+**Verdicts against the pre-registered criteria** [calc; int]. Evaluated strictly as written in `d048156`:
+
+- **Criterion 1 (`nofactors` years 5–6 to 7–8): PARTIAL** on the four-part step gate, while recording a full
+  structural transition from `fixed` through years 5–6 into years 7–8. Part 1b passes decisively (asymmetry `|Ψ_SH| −
+  Ψ_NH` rising `+50.08 × 10⁹ kg/s`, `+65.6%` of pre-break mean cell strength, `11×` `2 s_fixed`). Part 1a misses the
+  `+3.0°` y5–6 to y7–8 threshold at `+2.16°` (`> 2 s_fixed = 0.33°`, with a `+4.55°` jump from year 6 to year 7 alone)
+  because `nofactors` already stood `+10.5°` north of `fixed` in years 5–6. Part 1c passes at `σ 0.567` in `90° S–30° S`
+  (`+21.4%`) and intensifies in `60° S–30° S` at both levels (`+20%` and `+51%`) while reversing in `90° S–60° S`
+  (`−4.22 × 10⁻³ Pa/s` at `σ 0.437`) once polar drying triggers cell contraction. Part 1d narrowly misses `−0.15 mm/day`
+  on total `90° S–30° S` `MFC` (`−0.108 mm/day`, `2.7×` `2 s_fixed`, `−0.146 mm/day` from year 6 to year 7) while eddy
+  moisture export doubles (`−0.225 mm/day`, `+108%`).
+- **Criterion 2 (`fixed` steadiness and `design` year-8 replication): PASS on `fixed`, PARTIAL on `design`'s
+  window-averaged gate.** `fixed` passes all three sub-checks (`φ_{Ψ=0}` range `0.39° < 2.0°`, `90° S–60° S` `RH`
+  `0.453–0.466 >= 0.40`, steady jets, superrotation, and `TEKE`). On the pre-registered y5–7 vs y8–9 window averages,
+  `design` matches `nofactors` in sign on `φ_{Ψ=0}` (`+0.51°`), `90° S–30° S` `ω` at `σ 0.567` (`+0.35 × 10⁻³ Pa/s`),
+  `90° S–60° S` `ω` drop (`−2.4 × 10⁻³ Pa/s`), and `90° S–30° S` total and eddy `MFC` (`−0.040` and `−0.185 mm/day`),
+  while missing on `|Ψ_SH|` asymmetry because `|Ψ_SH|` peaked in year 7 (`90.0`) and relaxed in year 9 (`50.6`); year by
+  year, `design` replicates the northern-jet collapse, superrotation breakdown, southern `TEKE` jump, and eddy moisture
+  export surge one year later in year 8.
+- **Criterion 3 (`design_corrected` years 1–30): PRESENT and reversible.** Both pre-registered drying thresholds pass
+  (`90° S–60° S` `RH` dropping to `0.206 < 0.25`, two-year drop `0.205 >= 0.15`, clear-sky OLR jump `+6.77 >= +5 W/m²`),
+  followed by full recovery in years 10 to 12.
+
+**Limits.** Stored `MOST` files hold 143-step (`71.5 h`, `1/10` lunar solar day) interval means of spectral vorticity,
+divergence, temperature, and log surface pressure, resolving the diurnal tide and multi-day planetary waves while
+omitting sub-`71.5 h` transient covariances and producing a `0.18–0.42 mm/day` moisture-budget offset in `90° S–30° S`
+(`0.40–1.26 mm/day` in the polar caps) alongside spectral hyperdiffusion and PlaSim's humidity fixer. Specific humidity
+is a held field (`A10`), omitting the first and last record of each year (`118` of `120` intervals); relative humidity
+is evaluated over liquid at every temperature (`B20`); clear-sky fluxes hold each record's last step (`C29`). Years 1
+to 4 and 9 to 10 of `nofactors` and years 1 to 4 of `design` were left unread in this pass, so the onset of the
+pre-year-5 northward shift and post-year-8 persistence remain unread from raw winds. Because `NDAMPTIME = 1`, `TFRC`,
+and `NPBL = 1` changed together between `fixed` and `nofactors`, this reading isolates the circulation mechanism while
+leaving attribution between horizontal diffusion and the nonlocal boundary layer open. One realization of each run at
+T21 on fifteen levels; nothing measured about the Moon.
+
+**What follows for Open Decision #1** [int; prop]. The year-7 drying in `nofactors` and year-8 drying in `design` are a
+dynamical instability of the slow-rotating circulation introduced by the three settings of 30 November 2026 — an
+asymmetric overturning, northern-jet collapse, superrotation breakdown, and transient-eddy moisture export event that
+appears as a milder, reversible oscillation under the earlier table (`design_corrected`) and crosses into full jet
+collapse under the cooler fitted table (`nofactors` and `design`), while staying absent from `fixed`. Before deciding
+whether `NDAMPTIME = 1` and `NPBL = 1` stand in the Open Moon design configuration at full shield light, three steps
+each settle one remaining part, and each waits on the author's word:
+
+- Read the stored raw `MOST` outputs of the earlier-table single-setting runs `damp_diffusion` (years 6 to 10) and
+  `pbl_nonlocal` (years 1 to 10) on the compute machine (zero model runs, minutes on one process, zero new run disk):
+  this checks which setting weakened the northern jet, elevated `TEKE`, and drove hemispheric overturning asymmetry
+  under the earlier table.
+- Run the two single-setting 10-year runs under the fitted table at full light named in section 31 (`NDAMPTIME = 1`
+  with `TFRC` alone, and `NPBL = 1` alone; about 30 minutes on 4 processes and `2.7 GB` each) to settle whether
+  horizontal hyperdiffusion on Earth timescales (`27.3×` faster than in `fixed`), the nonlocal boundary layer, or their
+  combination triggers the jet-collapsing transition at full light.
+- Continue `nofactors` past year 10 (about 3 minutes per model year on 4 processes) to settle whether the collapsed-jet
+  dry state recovers after year 10 as `design_corrected` did in years 10 to 12 or remains locked.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
