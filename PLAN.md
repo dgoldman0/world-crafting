@@ -175,10 +175,18 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   its stated times, alone and with the nonlocal layer, ten model years each under the physics' step, about 35
   minutes and 2.7 GB each. The choice among that form, PlaSim's conversion with defect A15 standing, and the
   decision of 30 November as it is follows their reading. Every other run of the GCM stays paused.
-- The builder of the curved air's ledger is ported into the lab (the author's agreement of 10 December 2026), so
-  that the lab can rebuild the table its runs read: that table is Terluna's ledger of 19 October on a column at
-  301.0 K, and the lab's tree held the earlier one alone. The port is code with tests and no machine time beyond
-  the suite; the data it reads is reported before any file enters the store's manifest.
+- The lab makes its own curved-air table, for each world from its own tools, and reads no file from Terluna for it
+  (the author's direction of 10 December 2026). A first port of the ledger's builder, agreed the same day, rebuilt
+  the Open Moon runs' table from Terluna's ledger of 19 October on a column at 301.0 K and read three of Terluna's
+  files from the lab's store; that arrangement is set aside as a dependence the lab is to hold none of, and the
+  port stays unmerged until it is finished. The work approved: numba joins the lab's environment (numba 0.68.1
+  with llvmlite 0.50.0, installed on both machines with NumPy unchanged), since the sky model's solver needs it
+  for the sunlight half; the rest of the builder, the runner of the middle atmosphere's cases and the world as an
+  input come into the lab; the lab computes the Open Moon's table itself and compares it with Terluna's within a
+  tolerance fixed beforehand, never byte for byte; and the three files leave the manifest. About an hour of
+  machine time on 6 threads is stated for it. The runs of 10 December stand as made under Terluna's table, a table
+  of the lab's own differs from it within the tolerance, and a run of the GCM under the lab's table waits on the
+  author's word.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
