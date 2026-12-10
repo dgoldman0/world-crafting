@@ -1190,7 +1190,7 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   state its run produced: the T⁴ table leaves 0.92 and 1.04 W/m² at the top over land and over sea and the fixed
   rows 0.09 and 0.29 W/m², with at most 1.9 W/m² in a layer. Rows held fixed leave the levels from σ 0.04 to 0.44
   0.49 to 0.81 K colder than rows scaled with T⁴ where the surface is 0.41 K colder, with 7.6 kg/m² less vapour,
-  0.011 more cover above σ 0.4 and 0.50 W/m² more of the cloud's longwave effect; beside the held state both runs
+  0.011 more cover above σ 0.4 and 0.49 W/m² more of the cloud's longwave effect; beside the held state both runs
   lose cloud, whose two effects return about 1 W/m² of the 6.1 W/m² that each table sends to space beyond the
   table fitted at 305.2 K. On Earth the fixed-sea Kuo run under the table of its uncorrected state with rows held
   fixed (0397a57f…18d2) ran its fifteen years: on its own state the table leaves −0.02 and −0.60 W/m² at the top,

@@ -2700,8 +2700,8 @@ space than the fixed rows send [calc; int]. No cell holds snow or sea ice, and t
 |---|---|---|---|---|---|---|---|---|
 | The held state: the confirming run's 5 and 6, at 0.9925 under the table in force | 300.24; 298.67; 302.75 | −0.21; 212.25; 212.46 | 236.56; 24.10; −30.61 | 0.488; 0.420 | 264.0 | 2.37 | 164.2; 190.2; 220.0; 244.1; 262.1 | 1.6; 55; 420; 1,594 |
 | `t4`, 9 and 10, at 1.00 | 299.02; 297.21; 301.92 | −0.49; 216.76; 217.25 | 239.36; 22.11; −27.61 | 0.463; 0.412 | 235.1 | 2.39 | 164.4; 188.9; 217.2; 241.2; 259.6 | 1.2; 40; 331; 1,336 |
-| `fixed`, 9 and 10, at 1.00 | 298.61; 296.73; 301.61 | −0.79; 216.29; 217.07 | 239.68; 22.61; −28.02 | 0.473; 0.423 | 227.5 | 2.37 | 163.9; 188.2; 216.4; 240.4; 259.0 | 1.0; 37; 306; 1,263 |
-| `fixed` less `t4` | −0.41; −0.47; −0.31 | −0.30; −0.48; −0.18 | +0.32; +0.50; −0.41 | +0.011; +0.011 | −7.6 | −0.02 | −0.49; −0.74; −0.81; −0.75; −0.64 | −0.13; −3.3; −24; −73 |
+| `fixed`, 9 and 10, at 1.00 | 298.61; 296.73; 301.61 | −0.79; 216.29; 217.07 | 239.68; 22.60; −28.02 | 0.474; 0.423 | 227.5 | 2.37 | 163.9; 188.2; 216.4; 240.4; 259.0 | 1.0; 37; 306; 1,263 |
+| `fixed` less `t4` | −0.41; −0.47; −0.31 | −0.30; −0.48; −0.18 | +0.32; +0.49; −0.41 | +0.011; +0.011 | −7.6 | −0.02 | −0.49; −0.74; −0.81; −0.75; −0.64 | −0.13; −3.3; −24; −73 |
 | Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03 | 0.20; 0.11; 0.10; 0.08; 0.06 | 0.13; 1.7; 26; 45 |
 
 **What each form does to the upper air and the cloud** [calc; int]. Beside the held state both runs cool the levels
@@ -2712,7 +2712,7 @@ falls by 2.0 and 1.5 W/m²: the cloud's two effects together return about 1 W/m�
 to space beyond the table in force. Between the forms, rows held fixed leave the five upper levels 0.49 to 0.81 K
 colder where the surface is 0.41 K colder, as the rules predicted from the upper rows' cooling staying at its fitted
 size, with 7.6 kg/m² less vapour, 0.011 more cover above σ 0.4, where the cover at σ 0.12 and 0.21 rises by 0.006 and
-0.009, and 0.50 W/m² more of the cloud's longwave effect. Each of these differences passes twice `base`'s year-to-year
+0.009, and 0.49 W/m² more of the cloud's longwave effect. Each of these differences passes twice `base`'s year-to-year
 spread; the temperature's and the vapour's grew from year 3 on and the cloud's from year 4, while the net flux, the
 outgoing infrared and the rain differ by less than that spread.
 
@@ -3007,8 +3007,9 @@ and what the model does once cells freeze lies beyond these ten years.
 | Design less `fixed` | −7.04; −7.60; −6.14 | −6.31; −22.99; −16.68 | −5.54; +11.14; −21.77 | −0.127; −0.170 | −94.7 | −0.74; −0.89; −0.51 | −0.77; −0.64; −0.99 |
 | Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03; 0.08; 0.07 | 0.04; 0.07; 0.02 |
 
-The rows are formed from unrounded means; section 27's table printed 22.61 W/m² and 0.473 for the longwave effect and
-the cover of `fixed`, each a rounding of an already rounded value.
+The rows are formed from unrounded means. Section 27's table first printed 22.61 W/m² and 0.473 for the longwave
+effect and the cover of `fixed`, each a rounding of an already rounded value, and was corrected to these rows' 22.60
+W/m² and 0.474 on 10 December 2026.
 
 **Rain** [calc]. Over years 9 and 10 the design configuration rains 1.62 mm/day over the globe, 1.70 over land and
 1.50 over sea, 31%, 34% and 25% less than the 2.37, 2.59 and 2.02 mm/day of `fixed`, and evaporation falls with it, to
