@@ -224,8 +224,8 @@ def cold_anvil():
 
 # The patch's texts.
 
-def test_the_ice_patch_ends_the_labs_series(cm1_series):
-    assert cm1_series.names[-1] == PATCH_14 and cm1_series.before(PATCH_14) == PATCH_13
+def test_the_ice_patch_follows_patch_13(cm1_series):
+    assert PATCH_14 in cm1_series.names and cm1_series.before(PATCH_14) == PATCH_13
     text = (cm1_series.folder / PATCH_14).read_text(encoding='latin-1')
     assert re.findall(r'^\+\+\+ b/src/(\S+)', text, flags=re.M) == FILES
     for line in cm1_series.added(PATCH_14):

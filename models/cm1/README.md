@@ -115,7 +115,10 @@ r22.0 left shared, the cause of the parting of runs on several threads (defect l
 with it writes, on one thread and wherever the threads kept clear of one another, the bytes of the build without it.
 The fourteenth, the lab's own, adds five opt-in controls on Morrison's ice microphysics and nonspherical gravity
 fall-speed exponents to `&param3` (`lab/design/cold_cloud_step1.md`, section 4); at their defaults Morrison follows
-CM1's and core patch 04's exact path.
+CM1's and core patch 04's exact path. The fifteenth, the lab's own, wires CM1's stock non-electrified NSSL
+microphysics (`ptype = 26`, `27` and `28`) to `world_g` behind opt-in `nssl_gscale`, adds nonspherical ice and snow
+fall-speed gravity exponents, and exposes six built-in NSSL ice controls in `&nssl2mom_params`
+(`lab/design/cold_cloud_step1.md`, section 4); at their defaults NSSL follows CM1's exact path.
 
 | # | Files | Switch | Change | Kind |
 |---|---|---|---|---|
@@ -133,8 +136,9 @@ CM1's and core patch 04's exact path.
 | 12 | solve1.F, lsnudge.F; input.F, cm1.F, param.F | `nudge_window_by_time` = 1 | CM1's count of its nudging windows moves on at each step until the window holds the step's time, bounded by the windows read, where CM1 moves it one window a step and starts it at the first after each restart; the restart files keep their layout (the lab's own patch) | General repair of a defect (A12) |
 | 13 | module_ra_rrtmg_lw.F, module_ra_rrtmg_sw.F, misclibs.F | None: the loops' `!$omp private` lists | Each thread's own copy of the variables that three threaded loops set for their own iteration: in `RRTMG_LWRAD`'s loop over rows the module's `minpres`, `ptop` and `deltapnew`, the spacing of a column's layers above the model's top, with `dzsum`, `hgt`, `plwp`, `uflxcln` and `dflxcln`; in `RRTMG_SWRAD`'s `dzsum`, `hgt`, `qndrop1d`, `swuflxcln`, `swdflxcln` and `swdkdirc`; and `tem4` in the two loops of `calcksquick` that left it out (the lab's own patch) | General repair of a defect (A6), for every run on several threads |
 | 14 | morrison.F; input.F, cm1.F, param.F | `ice_nmax_cm3` (`0.3` cm⁻³), `ice_dcs_um` (`125.0` µm), `ice_instant_snow_dump` (`1`), `ice_fall_gexp` (`0.0`), `snow_fall_gexp` (`0.0`) | Five opt-in controls on Morrison's ice and snow: total cloud-ice number ceiling `ice_nmax_cm3`, cloud-ice-to-snow threshold diameter `DCS` and slope bound `LAMMINI`, toggle on the instant cloud-ice-to-snow transfer at `2 * DCS`, and nonspherical gravity exponents `(g/9.81)^p` replacing core patch 04's spherical `(B + 1)/3` scaling on `AI`, `VCAPI`, `AS` and `VCAPS` (the lab's own patch, from `lab/design/cold_cloud_step1.md`) | General repair of Earth microphysics thresholds and spherical ice/snow gravity scaling; climate effect awaits Step 3 |
+| 15 | module_mp_nssl_2mom.F, param.F | `nssl_gscale` (`0`), `nssl_ice_gexp` (`0.0`), `nssl_snow_gexp` (`0.0`), plus exposed stock controls `icefallopt` (`3`), `isnowfall` (`2`), `icenucopt` (`1`), `ciintmx` (`1.0e6` m⁻³), `icefallfac` (`1.0`), `snowfallfac` (`1.0`) in `&nssl2mom_params` | Opt-in host-gravity scaling and ice controls for stock non-electrified NSSL (`ptype = 26`, `27` and `28`): `nssl_gscale = 1` sets module `gr = world_g` across both hardcoded `9.8 m/s²` sites, scales Stokes droplets, rain, cloud ice, snow and graupel/hail (including `icdx/icdxhl = 6`) fall speeds by `(g/9.81)^((B + 1)/3)` or positive `nssl_ice_gexp`/`nssl_snow_gexp`, scales rain `rwvent`/`rwventz`, cloud-ice `cireyn` and snow/graupel/hail ventilation consistently, and exposes six built-in NSSL ice controls at CM1's exact defaults (the lab's own patch, from `lab/design/cold_cloud_step1.md`) | General repair of Earth gravity and spherical ice/snow gravity scaling in stock NSSL; climate effect awaits Step 3 |
 
-Applied to pristine CM1 r22.0 on the OpenMP makefile after the core series, the fourteen patches give the sources
+Applied to pristine CM1 r22.0 on the OpenMP makefile after the core series, the fifteen patches give the sources
 `expected-series.sha256` records (`models/check_patches.sh`). The sources of the first two compiled with gfortran and
 OpenMP on 8 November 2026, those of the first four on 11 November under CM1's flags and under `-O3 -march=native`,
 those of the first five the same day under CM1's flags (gfortran 13.3.0, at CM1's own gravity and air), those
@@ -142,7 +146,8 @@ of the first eight the same day under both flag sets, at CM1's own gravity and a
 those of the first nine on 16 November under both flag sets, at CM1's own gravity and air, those of the first ten on
 17 November, those of the first eleven on 18 November and those of the first twelve the same day, each under both
 flag sets, at CM1's own gravity and air, those of the first thirteen on 30 November under gfortran 15.2.0 under both
-flag sets, and those of all fourteen on 10 December 2026 under gfortran 15.2.0 (`-O3 -march=native`). Where
+flag sets, those of the first fourteen on 10 December 2026 under gfortran 15.2.0 (`-O3 -march=native`), and those of
+all fifteen the same day under gfortran 15.2.0 (`-O3 -march=native`). Where
 the rows of patches 02 to 04, their names and their comments say the build's gravity, they mean CM1's `g`, which
 since patch 06 is the run's. Stage 3's CM1
 builds will test the identity at the defaults of a compiled case on the lab's own builds and measure each fix's
@@ -1140,6 +1145,103 @@ Max+ 395) from scratch builds outside the shared store and the suite:
 
 The climate effect of these switches on tropical and lunar cirrus cover, ice water path and cloud radiative effect
 awaits Step 3's Earth-against-lunar radiative–convective equilibrium runs (`lab/design/cold_cloud_step1.md`, section 4).
+
+### Stock NSSL gravity scaling, nonspherical fall speeds and ice controls (patch 15)
+
+**Why.** CM1 r22.0 includes stock non-electrified NSSL microphysics (`ptype = 26` two-moment three-ice, `ptype = 27`
+two-moment four-ice with hail, and `ptype = 28` single-moment) in `src/module_mp_nssl_2mom.F`, alongside Morrison's
+scheme in the single OpenMP build. Stock NSSL hardcodes `gr = 9.8 m/s²` at two sites (module declaration line 935 and
+local declaration in `setvtz` line 6857), sets Earth power-law fall speeds for rain, cloud ice, snow, and default
+`icdx = 6` variable-density graupel and hail, computes rain and cloud-ice ventilation at Earth fall speeds, and keeps
+six built-in ice controls (`icefallopt`, `isnowfall`, `icenucopt`, `ciintmx`, `icefallfac`, `snowfallfac`) outside
+`&nssl2mom_params` (`lab/design/cold_cloud_step1.md`, sections 2.2, 2.3 and 4). Patch 15 wires stock NSSL to
+`world_g` behind an opt-in switch, adds nonspherical gravity exponents for cloud ice and snow, and exposes those six
+ice controls in `&nssl2mom_params` at CM1's stock defaults so Step 3's radiative–convective tests can compare Morrison
+and stock NSSL inside one OpenMP executable while default runs keep exact bytes.
+
+**The entries (`&nssl2mom_params`).**
+
+| Entry | Type & unit | Default | Effect when changed | Validation (`nssl_2mom_init`) |
+|---|---|---|---|---|
+| `nssl_gscale` | `integer`, `0` or `1` | `0` | `0` preserves stock `gr = 9.8 m/s²` and stock Earth fall speeds and ventilation; `1` sets `gr = world_g` and scales fall speeds and ventilation across all hydrometeors | Stops outside `{0, 1}` (`Lab nssl: nssl_gscale must be 0 or 1`) |
+| `nssl_ice_gexp` | `real`, dimensionless | `0.0` | With `nssl_gscale = 1`, `0.0` applies spherical `(B_i + 1)/3` (`0.517` for `icefallopt = 3`); positive `p` overrides cloud-ice fall speed and `cireyn` ventilation to `(g / 9.81)^p` (`0.627` for side planes, `0.775` for plates/columns) | Stops on `< 0` or NaN, or positive with `nssl_gscale = 0` |
+| `nssl_snow_gexp` | `real`, dimensionless | `0.0` | With `nssl_gscale = 1`, `0.0` applies spherical `(B_s + 1)/3` (`0.473` for `isnowfall = 2`); positive `p` overrides snow fall speed and ventilation to `(g / 9.81)^p` (`0.670–0.676` for aggregates) | Stops on `< 0` or NaN, or positive with `nssl_gscale = 0` |
+| `icefallopt` | `integer`, `1..3` | `3` | Selects NSSL's built-in cloud-ice fall-speed habit: `1` default column (`B_i = 1.415`, `ixtaltype = 1`) or disk (`B_i = 0.42`, `ixtaltype = 2`, Ferrier snow fall speed), `2` Ferrier (1994) ice fall speed (`B_i = 0.6635`), `3` adjusted Ferrier stock (`B_i = 0.55`) | Stops outside `{1, 2, 3}` |
+| `isnowfall` | `integer`, `1..3` | `2` | Selects NSSL's built-in snow fall-speed relation: `1` Zrnic et al. (1993) (`5.72462 xv^(1/12)`, `B_s = 0.25`), `2` Ferrier (1994) stock (`11.9495 xv^0.14`, `B_s = 0.42`), `3` Cox (1988/1998) mass relation (`50.092 m^0.2635`, `B_s = 3 × 0.2635` at `isnowdens = 1` or `2 × 0.2635` at `isnowdens = 2`) | Stops outside `{1, 2, 3}` |
+| `icenucopt` | `integer`, `1..4` | `1` | Selects NSSL's built-in ice-nucleation scheme (`1` Meyers/Ferrier, `2` Thompson/Cooper, `3` Phillips (Meyers/DeMott), `4` DeMott (2010)) | Stops outside `{1, 2, 3, 4}` |
+| `ciintmx` | `real`, `m⁻³` | `1.0e6` | Caps primary ice-initiation concentration (`1.0e6 m⁻³ = 1.0 cm⁻³` stock; at `lcin = 0`, caps `icenucopt = 1` directly, while `icenucopt = 2..4` apply `ciintmx` only when `lcin > 1`) | Stops on `<= 0` or NaN |
+| `icefallfac` | `real`, dimensionless | `1.0` | Multiplier on cloud-ice fall speed inside `setvtz` | Stops on `<= 0` or NaN |
+| `snowfallfac` | `real`, dimensionless | `1.0` | Multiplier on snow fall speed inside `setvtz` | Stops on `<= 0` or NaN |
+
+**What the patch does.** Patch 15 modifies `src/param.F` and `src/module_mp_nssl_2mom.F` alone, leaving `Makefile`,
+`cm1.F`, `input.F` and `init_physics.F` unchanged. In `param.F`, the namelist reader imports all nine controls from
+`module_mp_nssl_2mom`, lists them in `NAMELIST /nssl2mom_params/`, broadcasts them under `#ifdef MPI`, prints them
+through `write(outfile, NML=nssl2mom_params)` when `dowr` holds, and passes `outfile=outfile, grv_in=g, dowr_in=dowr`
+to `nssl_2mom_init` at all three call sites (`ptype = 26`, `27` and `28`), after `set_constants(testcase, world_g)` has
+assigned `constants::g = world_g`.
+
+Inside `module_mp_nssl_2mom.F`, the module replaces `real, parameter :: gr = 9.8` with module variable `real :: gr = 9.8`,
+removes the duplicate local `gr = 9.8` inside `setvtz`, promotes `ciintmx` from `private` to `public`, and keeps the
+three new lab switches out of `&nssl_mp_params` so `nssl_mp_params.out` stays byte-identical to the 14-patch build.
+Eleven validation guards execute at the start of `nssl_2mom_init` ahead of the `1,000,001`-entry `tabqvs` table build so
+invalid values stop immediately with `STOP 'Lab nssl: ...'`. When `nssl_gscale = 0`, `gr` stays `9.8 m/s²`, all fall-speed
+and `cireyn` scaling branches are bypassed, and the four ventilation scalars hold CM1's exact constants (`lab_ar = ar`,
+`lab_axr = ax(lr)`, `lab_cs_vent = cs`, `lab_zw_vent = 124.9`). When `nssl_gscale = 1`, `gr` takes `world_g` (scaling
+Stokes cloud-droplet fall speeds as `g`, drag-law graupel and hail `icdx/icdxhl` in `1..5` as `g^0.5`, and drag-law
+`hwventc` as `g^0.25`); when `world_g / 9.81` differs from `1.0`, `setvtz` scales rain (`0.6`), cloud ice (`nssl_ice_gexp`
+when positive, else spherical `(B_i + 1)/3` across `icefallopt = 1, 2, 3`), snow (`nssl_snow_gexp` when positive, else
+spherical `(B_s + 1)/3` across `isnowfall = 1, 2, 3` and single-moment `ds`), and `icdx/icdxhl = 6` (or `<= 0`) graupel
+and hail `vtxbar` and `axx` by `(g / 9.81)^((bxx + 1)/3)`. All ten `rwvent`/`rwventz` rain-ventilation calls (four in
+`NUCOND` and six in `nssl_2mom_gs`, covering `imurain = 1` with `iferwisventr = 1` and `2`, `imurain = 3` with
+`izwisventr = 1` and `2`, plus single-moment `qracw` fall speed), cloud-ice `cireyn` (multiplied by `lab_gfac_i`), and
+single-moment `swvent` scale consistently, while
+two-moment `swvent`, `hwvent` and `hlvent` inherit scaled `vtxbar(ls, 1)` and `axx` directly. All module scaling scalars
+are written once during `nssl_2mom_init` and read alone inside `!$OMP PARALLEL DO` loops, and `nssl_2mom_init` echoes
+two summary lines (`Lab nssl:` and `Lab nssl fall:`) when `dowr` holds.
+
+**Interactions and limits.**
+
+- **Earth `9.81 m/s²` offset on Stokes droplets and drag-law graupel/hail.** With `nssl_gscale = 1` at `world_g = 9.81 m/s²`,
+  `lab_gratio = 1.0` keeps every power-law fall speed and ventilation factor at exact `1.0` (matching `nssl_gscale = 0`
+  bit for bit on droplet-free runs), while Stokes cloud droplets shift by `9.81 / 9.8` (`+0.102%`) and drag-law
+  graupel/hail (`icdx` in `1..5`) by `(9.81 / 9.8)^0.5` (`+0.051%`) because stock NSSL hardcodes `9.8 m/s²` where
+  `constants.F` sets `9.81 m/s²`.
+- **Cloud-ice optical radius cap stays intact.** Stock NSSL keeps `re_ice <= 125 µm`, staying inside Fu's `<= 140 µm`
+  RRTMG lookup table across all ice-control settings.
+- **Registry gate stays active until case-writer wiring.** `cm1-earth-g-schemes` in `lab/registry/earth_assumptions.toml`
+  continues to refuse `nssl` off Earth's gravity because the CM1 case writer currently writes Morrison alone and exposes
+  no `nssl_gscale` setting, keeping unscaled `nssl_gscale = 0` off-Earth runs blocked until the CM1 case writer supports
+  stock NSSL under a `require-switch` gate.
+- **Unscaled NSSL Earth fits.** NSSL's built-in droplet breakup, warm-rain rates and `icdx = 6` mean-exponent `bxx`
+  table stay at stock calibrations. An optional `&nssl_mp_params` namelist block inside `namelist.input` (or
+  `namelist_filename`), where present, is read ahead of `nssl_2mom_init`'s validation guards.
+- **Stops and MPI.** Matching patches 03 to 05 and 14, `nssl_2mom_init` stops with gfortran `STOP 'Lab nssl: ...'`
+  (returning status `0`, detected by message text). MPI broadcasts compile only under MPI builds.
+
+**Checks in the suite** (`make check`; `python/climate/tests/test_cm1_nssl_ice.py` and `test_cm1_world.py`).
+
+| Check | Result | Evidence state |
+|---|---|---|
+| The series on the pinned archive | The sources of `expected-series.sha256`, with every Terluna build reproduced (`models/check_patches.sh`) | Patches apply cleanly |
+| Patch text, wiring and gravity audit | Ends `series-lab`, modifies `module_mp_nssl_2mom.F` and `param.F` alone, bounds lines at `<= 120` chars with zero cpp tokens, declares/exposes/broadcasts/echoes all nine entries, keeps `re_ice <= 125 µm` intact, keeps OpenMP parallel loops free of shared writes to new scalars, and accounts for both gravity literals in `test_cm1_world.py` | Static source verification |
+| Column bit-for-byte identity at defaults | 40-level storm, 20-level cold anvil and 4 random columns, under both `ptype = 26` and `ptype = 27`, at lunar (`1.6242 m/s²`) and Earth (`9.81 m/s²`) gravity, under `-O2` and `-O3 -march=native`: every field matches patch 14 bit for bit | Identity at defaults, scheme routine |
+| Hydrometeor fall speeds and nonspherical exponents | At lunar gravity, echoed factors and single-step pure sedimentation fluxes match closed-form `(g/9.81)^p` across cloud droplets (`MOON_G / 9.8`), rain (`0.6`), cloud ice (`icefallopt = 1..3` and nonspherical `0.627` / `0.775`, giving `1.22×` / `1.59×` extra slowdown), snow (`isnowfall = 1..3` and nonspherical `0.670` / `0.676`, giving `1.42×` / `1.44×` extra slowdown), graupel (`icdx = 6` and drag-law `icdx = 1` at `(MOON_G / 9.8)^0.5`), and hail (`icdxhl = 6`); at `9.81 m/s²`, droplet-free columns match `nssl_gscale = 0` bit for bit for spherical and nonspherical exponents alike | Effect against closed-form scaling |
+| Ventilation scaling across all species | With sedimentation off, `nssl_gscale = 1` reduces rain evaporation across `imurain = 1` (`iferwisventr = 1, 2`) and `imurain = 3` (`izwisventr = 2`), scales cloud-ice `civent` to exact closed form (spherical and nonspherical `nssl_ice_gexp = 0.775`), reduces snow sublimation (enhanced further by `nssl_snow_gexp = 0.670`), and reduces graupel sublimation (`icdx = 6` and drag-law `icdx = 1`) | Effect in one column |
+| Exposed NSSL ice controls | `icenucopt = 1..4` produce distinct nucleation counts, `ciintmx = 100 m⁻³` caps primary initiation from `1,828 m⁻³` to `100 m⁻³`, `icefallopt = 1..3` and `isnowfall = 1..3` change sedimentation fluxes, and `icefallfac = 0.5` and `snowfallfac = 0.5` halve both cloud-ice and snow fluxes to `2 × 10⁻⁴` | Effect in one column |
+| Invalid-value stops | Twenty-six invalid cases across all nine entries and `grv_in <= 0` stop at `nssl_2mom_init` with their `Lab nssl:` message | Stops enforced |
+
+**Checks run once,** on 10 December 2026, on the compute machine (`gfortran 15.2.0`, `-O3 -march=native` on a Ryzen AI
+Max+ 395) from scratch builds outside the shared store and the suite:
+
+| Check | Result | Evidence state |
+|---|---|---|
+| Whole-model compilation | Both the 14-patch (`102 s`) and 15-patch (`102 s`) CM1 OpenMP executables compiled cleanly under `-O3 -march=native` with zero new warnings (`2` warnings in both builds) | Sources compile and link |
+| Whole-model identity at defaults | Five 3-D supercell cases (`60 × 60 × 40`, 1 thread): Earth `ptype = 26` (`125` steps × `12 s = 1,500 s`, omitted and explicitly defaulted; `massqi = 3.0930 × 10⁴ kg`, `massqs = 1.5984 × 10⁴ kg`, `massqg = 1.5567 × 10⁴ kg`), Earth `ptype = 27` (omitted and explicitly defaulted), off-Earth `world_g = 10.5 m/s²` `ptype = 27` (`200` steps × `7.5 s = 1,500 s`, active hail `massqhl = 1.2402 kg`, `massqi = 1.2420 × 10⁸ kg`), lunar `ptype = 26` (`1.6242188765608128 m/s²`, `150` steps × `24 s = 3,600 s`), and Earth `ptype = 5` Morrison regression. Every NSSL run matched the 14-patch executable byte for byte across all 24 output, statistics, restart and `nssl_mp_params.out` files, and Morrison matched across all 23 files | Identity at defaults, compiled whole model |
+| Non-default switches in whole model | In the Earth `ptype = 26` supercell (`4` threads, `4.7 s`), `icenucopt = 2`, `ciintmx = 5.0e4 m⁻³`, `icefallopt = 1`, `isnowfall = 1`, `icefallfac = 0.7` and `snowfallfac = 0.8` shifted `massqi` (`3.0930 → 1.3952 × 10⁴ kg`), `massqs` (`1.5984 × 10⁴ → 2.1333 × 10³ kg`) and `massqg` (`1.5567 × 10⁴ → 2.2325 × 10³ kg`). In `world_g = 10.5 m/s²` `ptype = 26` and `27` (`4` threads, `7.1–7.8 s`), `nssl_gscale = 1` shifted `massqi` (`1.2420 → 1.2564 × 10⁸ kg` spherical, `1.2631 × 10⁸ kg` with `nssl_ice_gexp = 1.0`, `nssl_snow_gexp = 0.670`), `massqs` (`2.4217 → 2.3537` / `2.3837 × 10⁷ kg`), `massqg` (`4.6503 → 4.7489` / `4.7555 × 10⁷ kg`) and `ptype = 27` hail `massqhl` (`1.2402 → 3.2456 kg`). In lunar `ptype = 26` and `27` (`4` threads, `5.5–6.0 s`), `nssl_gscale = 1` with `nssl_ice_gexp = 0.775`, `nssl_snow_gexp = 0.670` and exposed controls echoed exact scaled factors (`gfac_r = 0.339927`, `gfac_i = 0.248145`, `gfac_s = 0.299719`) and finished with finite fields | Switches act in compiled whole model |
+| Stops in whole model | Eleven runs of compiled `cm1.exe` with invalid `&nssl2mom_params` entries across all nine controls each stopped within `0.01 s` with their `Lab nssl:` message and wrote zero output files | Stops act in compiled whole model |
+
+The climate effect of stock NSSL gravity scaling, nonspherical ice/snow exponents and ice controls awaits Step 3's
+Earth-against-lunar radiative–convective equilibrium intercomparison (`lab/design/cold_cloud_step1.md`, section 4).
 
 ## Settings of the lunar cases
 

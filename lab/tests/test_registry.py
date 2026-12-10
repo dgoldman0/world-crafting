@@ -74,6 +74,7 @@ def test_a_sea_box_on_the_open_moon_draws_its_warnings_and_nothing_stops_it():
     (dict(soil_layer_ratio=0.2), [], ['cm1-soil-day']),
     (dict(gravity_m_s2=1.5), [], ['cm1-rain-limits-range']),
     (dict(**{'physics.pbl': 'mynn'}), ['cm1-earth-g-schemes'], []),
+    (dict(**{'physics.microphysics': 'nssl'}), ['cm1-earth-g-schemes'], []),
 ])
 def test_each_cm1_entry_acts_where_its_condition_holds(changes, stops, warns):
     checks = registry.evaluate(ENTRIES, 'cm1', _context(**changes))
