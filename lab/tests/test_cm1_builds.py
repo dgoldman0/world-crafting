@@ -87,6 +87,16 @@ def _twin_macros() -> list:
     return [cm1.values(LIB, 'ridge-similarity', name)['macros'] for name in study.crm]
 
 
+def _control_macros() -> list:
+    """The world macros of the Earth-air control of cold-cloud Step 3, which compiles Earth's gravity with the
+    intercomparison's air (lab/studies/cold-cloud-rce-control.toml)."""
+    return [cm1.values(LIB, 'cold-cloud-rce-control', name)['macros'] for name in LIB.study('cold-cloud-rce-control').crm]
+
+
+def test_the_earth_air_control_compiles_earths_gravity_with_the_intercomparisons_air():
+    assert _control_macros() == [dict(TERLUNA_G='9.80665', TERLUNA_CO2='0.000348', TERLUNA_O2='0.2095')]
+
+
 def test_a_ridge_twin_compiles_its_own_gravity_with_the_scenarios_air():
     moon, air = LIB.world('moon'), derive.mole_fractions(LIB.scenario('moon/open-moon'))
     gravities = {m['TERLUNA_G'] for m in _twin_macros()}
@@ -98,11 +108,12 @@ def test_a_ridge_twin_compiles_its_own_gravity_with_the_scenarios_air():
 @pytest.mark.skipif(not _builds(), reason="the lab's store holds no CM1 build")
 def test_the_stores_builds_match_their_records_and_compile_the_recorded_sources():
     """Each CM1 build in the store holds the executable and run files its record names, compiled from the sources
-    expected-series.sha256 records; a build compiles no world macros, the Open Moon's derived gravity, CO2 and O2, or
-    those of an idealized case of the lab's studies, whose twin compiles its own gravity."""
+    expected-series.sha256 records; a build compiles no world macros, the Open Moon's derived gravity, CO2 and O2,
+    those of an idealized case of the lab's studies, whose twin compiles its own gravity, or those of the Earth-air
+    control of cold-cloud Step 3."""
     moon, air = LIB.world('moon'), derive.mole_fractions(LIB.scenario('moon/open-moon'))
     expected = cm1_builds.world_macros(derive.gravity(moon), air['CO2'], air['O2'])
-    allowed = ({}, expected, *_twin_macros())
+    allowed = ({}, expected, *_twin_macros(), *_control_macros())
     current = cm1_builds.gather(SETTINGS, macros={})[0]['patches']    # the series as it stands
     for folder in _builds():
         record = cm1_builds.record(cm1_builds.checked(folder))

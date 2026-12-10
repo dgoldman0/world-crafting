@@ -277,5 +277,71 @@
  "scripts": {
   "where": "agents/cold_cloud_step3 on the store's drive and on the research drive",
   "state": "the timing tests' driver and summary are there with their hashes in lab/validation/cold_cloud_rce_timing.json; the reader of the runs is unwritten as these rules are committed"
- }
+ },
+ "amendments": [
+  {
+   "date": "2026-12-10",
+   "when": "after the first run of the study, earth_morrison, had run its 70 days and the chain had stopped on its gate, and before any lunar run was written; the run's cloud readings were in hand as the amendment was made, and its evidence is the atmosphere's energy budget, whose terms stand apart from the verdict's quantity",
+   "record": "lab/validation/cold_cloud_rce_earth_stop.json, with the four windows read both ways under `amendment_taken`",
+   "energy": {
+    "first_text": "over the window the atmosphere's energy residual, its net radiative heating (the net flux down at the top less the net flux down at the surface) plus the surface's sensible heat flux plus the latent heat of the rain, lies within 3 W/m2 of zero",
+    "amended_text": "over the window the storage of the air from the sea to the cloud's top lies within 3 W/m2 of zero: the trend of that air's mean temperature, weighted by each level's heat capacity (cp + cpv qv) rho dz, times that heat capacity, plus the latent heat of the precipitable water's trend at 2.501e6 J/kg. The cloud's top is the highest level under the Rayleigh layer's base whose window-mean cloudy share (qtotfrac) reaches 0.01; a window in which no level reaches it takes the air up to that base. The residual by the fluxes of the first text stays a reported value, with the heating of the model's own levels, the layers RRTMG adds above the model's top as the difference, and the whole column's storage beside it",
+    "ground": "the residual by the fluxes read -5.36, -5.77 and -5.85 W/m2 in three windows whose drifts held, and its terms were found in the output: the layers above the model's top take -1.6 to -1.8 W/m2 that the model's air never loses, the air above the cloud's top stores -2.1 to -3.1 as it cools without ozone, which these rules already keep outside the criterion, and the latent heat's bookkeeping against the model's own handling of falling water leaves about -2 W/m2; at zero storage the first text's residual stands near its own bound in this box"
+   },
+   "water": {
+    "first_text": "over the window the latent heat of evaporation less rain lies within 3 W/m2 of zero, 0.10 mm/day",
+    "amended_text": "the same bound, with the window's rain taken from CM1's accumulated rain in the domain means, differenced over the window; the mean of the 480 sampled rates stays reported. The check's rain is the accumulated rain too",
+    "ground": "the sampled rates differed from the accumulation by -1.7 to +1.1 W/m2 of latent heat in the three windows"
+   },
+   "runs": {
+    "first_text": "the Earth sides planned 50 of their 70 days and the lunar sides started from the Earth sides' days 40 to 50",
+    "amended_text": "the two Earth sides run their 70 days whole, 42 segments, and are read over days 60 to 70, and each lunar side starts from those days of its Earth side; the lunar sides and the sensitivities keep their planned and longest lengths. lab/validation/cold_cloud_rce_chain.json holds the plan and the decisions the chain honours",
+    "ground": "the first Earth run stood at day 70 when the amendment was made, its last window is its most settled, and both schemes' Earth sides are then read at one age of the ozone-free air above the cloud, which cools through the run"
+   },
+   "check": {
+    "text": "unchanged. The miss of earth_morrison in the temperature at the cold cloud's peak (201.4 K at days 60 and 70 against 203.0 to 220.0 K) is read against the known differences in the record above, whose statement is that the pair goes on. The share-weighted mean temperature of the cold layers on the intercomparison's share is reported beside the single-level value and carries no mark"
+   },
+   "in_the_verdicts_terms": "the verdict's quantity D, its standard errors and its threshold of 2 W/m2 are untouched. The amendment decides which runs count as in equilibrium, hence whether a side's drift enters u and whether a run goes on past its planned end",
+   "windows_of_the_first_earth_run": {
+    "40": {
+     "first_rule_energy": -8.25,
+     "amended_energy": -4.26,
+     "first_rule_water": -3.59,
+     "amended_water": -2.72,
+     "counts_as_amended": false
+    },
+    "50": {
+     "first_rule_energy": -5.36,
+     "amended_energy": -1.74,
+     "first_rule_water": -3.33,
+     "amended_water": -1.61,
+     "counts_as_amended": true
+    },
+    "60": {
+     "first_rule_energy": -5.77,
+     "amended_energy": -0.41,
+     "first_rule_water": -0.82,
+     "amended_water": -1.87,
+     "counts_as_amended": true
+    },
+    "70": {
+     "first_rule_energy": -5.85,
+     "amended_energy": -0.09,
+     "first_rule_water": -1.04,
+     "amended_water": -1.33,
+     "counts_as_amended": true
+    }
+   },
+   "cost": {
+    "spent_hours": 2.11,
+    "spent_note": "the timing tests, 0.43, and earth_morrison, 1.68",
+    "planned_hours_left": 8.6,
+    "planned_note": "earth_nssl 2.15, moon_morrison 1.15, moon_nssl 1.53, the three sensitivities 2.07, and the Earth-air control 1.7 that the specification names for a missed check",
+    "total_hours": 10.7,
+    "with_the_lunar_runs_at_their_longest": 12.5,
+    "disk_gb": "2.5 spent, 12.2 in all as planned, 14.2 with the lunar runs at their longest",
+    "budget": "8 to 16 hours at 8 threads and 10 to 15 GB"
+   }
+  }
+ ]
 }
