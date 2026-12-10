@@ -122,6 +122,8 @@ that drifts once in 9.43 years [calc; beyond the plan].
 | `nofactors_dyn` (10 December 2026) | Physics' step; the three, full light, fitted table | 0.2; 0.2 | 12.7 |
 | `damp_dyn` (10 December 2026) | Physics' step; the corrected damping alone, full light, fitted table | 0.1; 0.3 | 10.7 |
 | `pbl_dyn` (10 December 2026) | Physics' step; the nonlocal boundary layer alone, full light, fitted table | 0.2; 0.2 | 7.5 |
+| `damp10_dyn` (10 December 2026) | Physics' step; the corrected damping with the diffusion at ten times its stated times, full light, fitted table | 0.1; 0.1 | 5.8 |
+| `both10_dyn` (10 December 2026) | Physics' step; the same with the nonlocal boundary layer | 0.1; 0.1 | 5.0 |
 | `damp_friction` | PlaSim's; top friction acting over 20 and 100 days | 0.2; 0.4 | unread |
 | `fixed` | PlaSim's; none, full light, fitted table | 1.2; 1.2 | 9.5 |
 | `base` | PlaSim's; none | 1.9; 3.1 | 12.8 |
@@ -200,6 +202,17 @@ year 10, still cooling; the layer alone keeps the baseline's cells within 7% and
 Under PlaSim's step the corrected diffusion enlarged the drifting part and the cells' range beyond those of `base`
 (`damp_diffusion` in section 6's table: 3.2 and 5.3 m/s and 22.6 × 10⁹ kg/s against 1.9 and 3.1 m/s and 12.8); under
 the fix the corrected damping cools the configuration with a drifting part of at most 0.26 m/s.
+
+**The diffusion's times sized under the fix, 10 December 2026** [calc; int]. `damp10_dyn` and `both10_dyn` repeat
+`damp_dyn` and `nofactors_dyn` with every time of the horizontal diffusion stated at ten times PlaSim's value, ten
+model years each under rules fixed beforehand (`gap_series.md`, section 39; `lab/validation/diffusion_sized.json`).
+Both keep the common clock: the part of the polar wave that drifts once in 9.43 years reads 0.10 and 0.15 m/s at 86° N
+and 86° S without the layer and 0.14 and 0.07 m/s with it, and the cells' difference ranges over 5.84 and 5.01 × 10⁹
+kg/s, below the 6.72 of `fixed_dyn` and the 7.54 of `pbl_dyn`. At these times the cells stand at 52 and 52 × 10⁹ kg/s
+without the layer and at 56 and 58 with it in year 10, 3% to 10% above those under PlaSim's conversion, where the
+stated times raise them to 67 and 67 and to 68 and 78; the passing eddies' energy in the north ranges over 0.13 and
+0.17 J/kg against 0.50 and 0.71 at the stated times. The surface stands 0.18 and 0.28 K below the partners' under
+PlaSim's conversion in year 10, where the stated times leave it 1.85 and 2.82 K below.
 
 ## 9. What follows for the lab
 
