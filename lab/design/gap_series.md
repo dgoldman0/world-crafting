@@ -3702,6 +3702,185 @@ each settle one remaining part, and each waits on the author's word:
 - Continue `nofactors` past year 10 (about 3 minutes per model year on 4 processes) to settle whether the collapsed-jet
   dry state recovers after year 10 as `design_corrected` did in years 10 to 12 or remains locked.
 
+## 33. Single-setting circulation attribution on stored earlier-table runs, 10 December 2026
+
+Section 32 traced the year-7 southern drying of `nofactors` and the year-8 drying of `design` to a slow-rotator
+dynamical instability introduced by the three settings of 30 November 2026 (`NDAMPTIME = 1`, weak top friction `TFRC =
+546.4` and `2,732` days, and `NPBL = 1`), and found the same excursion in milder, reversible form across years 6 to 9 of
+`design_corrected` under the earlier longwave table at sunlight scale `0.938` (`1,159.48 W/m²`). The zero-compute
+attribution read proposed at the close of section 32 is carried out here on stored raw `MOST` outputs from five runs
+sharing that exact earlier-table configuration, identical `planet_namelist` (`b950609e…`), identical non-namelist inputs
+and surface files, and identical Terluna year-49 restart (`MOST_REST.00049`, `2754bb66…`): baseline `base` (years 1 to
+10, `NDAMPTIME = 0`, `NPBL = 0`; year 1 bridged byte for byte to `pbl_base` under the 24-patch build), `damp_diffusion`
+(years 1 to 10, `NDAMPTIME = 1` with stated Earth diffusion times `0.2, 1.1, 5.6, 0.1` days — `27.32×` faster than
+`base` — weak `TFRC = 546.43` and `2,732.17` days, and `NPBL = 0`), `pbl_nonlocal` (years 1 to 10, `NDAMPTIME = 0` and
+`NPBL = 1, NPBLCG = 1, NPBLENT = 1`), `design_corrected` (years 1 to 12, combining `NDAMPTIME = 1`, weak `TFRC = 546.4`
+and `2,732.0` days, and `NPBL = 1`), and the diffusion dose-response run `cand` (`lab/validation/twin_runs_a15_candidate.json`,
+years 1 to 10, `NDAMPTIME = 1` with weak `TFRC`, `NPBL = 0`, and diffusion times `10×` longer than `damp_diffusion` at
+`2.0, 11.0, 56.0, 1.0` days — `2.73×` faster than `base`). Before any script opened physical fields from `base` (years 1
+to 10), `damp_diffusion`, `pbl_nonlocal`, `pbl_base`, or `cand`, the inputs, 53 SHA-256 hashes, integrity checks,
+diagnostics, and four-outcome attribution criteria were committed alone in
+`lab/validation/single_setting_circulation_rules.json` (`ab7ed05`; full readings in
+`lab/validation/single_setting_circulation.json`). Zero model runs were performed; `spectral_circ.py` ran unchanged at
+its section 32 SHA-256 (`7e6bc2cc…`).
+
+**Integrity** [code; calc]. Every one of the 52 read `MOST` files matches its pre-registered SHA-256 hash, holds 120
+143-step records on the T21 15-level Gaussian grid (`32 × 64`), and synthesizes to finite fields; `pbl_base.MOST.00001`
+matches `base.MOST.00001` byte for byte (`0412e81f…`), confirming identical default behaviour between the 23-patch build
+(`base`, `damp_diffusion`, `cand`) and the 24-patch build (`pbl_nonlocal`, `design_corrected`). Exact spectral
+round-trip inversion passes on all 52 files within `1.6e-14` to `4.1e-14` relative root-mean-square error in divergence
+and `1.9e-14` to `2.6e-14` in vorticity; global-mean divergence stays at or below `8.95e-21 s⁻¹` with exact `0.0`
+`n = 0` mode. Raw meridional streamfunction bottom closure spans `0.30%` to `0.92%` of peak overturning across all 52
+files (well below `5%`), while vertical mass-flux correlation between `-(g / (2πa²)) dΨ_bal/dμ` and `[p_s σ̇]` exceeds
+`0.99` on 51 of 52 files (`0.9901` to `0.9956`) and reads `0.9892` on `pbl_nonlocal` year 10 (mirroring section 32's
+finite-difference rounding on `design` year 5 at `0.9882`). Defect `A10` holds across all 52 files (record-0 column
+vapour ratio `0.0208` to `0.0217`, `year_files.interval_means` cutting cell-by-record RMS against precipitable water
+from `10.8–14.1` down to `5.3–7.6 kg/m²` with global mean bias `<= 0.037 kg/m²` or `< 0.012%`), and four-term vapour
+flux closure holds within `2.03e-15` relative error. All 12 years of `design_corrected` reproduce section 32's stored
+`design_corrected_30yr.json` with `0.0` maximum absolute difference across all seven compared metrics, while years 6 to
+10 global means of `ts`, `prw`, `rain`, and `evap` match `twin_runs_a15_followup.json` and `gcm_nonlocal.json` within
+`4.8e-7 K`, `3.4e-7 kg/m²`, and `3.6e-9 mm/day`.
+
+**Five-year comparison and additive decomposition (years 6 to 10)** [code; calc]. The table compares five-year means
+over years 6 to 10 across all five earlier-table runs, placing the additive sum of the two single-setting shifts
+`(damp_diffusion − base) + (pbl_nonlocal − base)` beside the actual combined shift `(design_corrected − base)`.
+
+| Quantity (years 6 to 10 mean) | `base` | `damp_diffusion` | `pbl_nonlocal` | `cand` (`10×` diff.) | `design_corrected` | Sum `(dd − b) + (pb − b)` | Actual `(dc − b)` |
+|---|---|---|---|---|---|---|---|
+| `90° S–60° S` `RH` at `σ 0.437` | 0.508 | 0.375 | 0.522 | 0.518 | 0.317 | −0.119 | −0.191 |
+| `60° S–30° S` `RH` at `σ 0.437` | 0.514 | 0.426 | 0.535 | 0.514 | 0.421 | −0.067 | −0.093 |
+| `90° S–60° S` clear-sky OLR (`W/m²`) | 232.92 | 233.46 | 231.48 | 232.06 | 233.39 | −0.89 | +0.48 |
+| `Ψ_NH`; `|Ψ_SH|` (`10⁹ kg/s`) | 27.8; 35.5 | 37.0; 59.5 | 24.9; 31.0 | 33.7; 36.0 | 29.9; 63.8 | +6.3; +19.5 | +2.1; +28.3 |
+| Asymmetry `|Ψ_SH| − Ψ_NH` (`10⁹ kg/s`) | +7.7 | +22.5 | +6.0 | +2.3 | +34.0 | +13.1 | +26.3 |
+| `φ_{Ψ=0}` mid (`°`) | +1.69 | +2.81 | +1.34 | +1.90 | +4.97 | +0.78 | +3.28 |
+| NH; SH high-lat. jet (`m/s`) | 20.2; 22.9 | 19.0; 24.5 | 19.0; 21.7 | 21.8; 23.4 | 15.5; 22.8 | −2.5; +0.5 | −4.7; −0.0 |
+| Jet asymmetry `SH − NH` (`m/s`) | +2.64 | +5.54 | +2.75 | +1.66 | +7.34 | +3.00 | +4.70 |
+| Superrotation `S`; `ZKE` (`J/kg`) | 1.42; 38.8 | 1.31; 34.0 | 1.33; 34.6 | 1.45; 40.1 | 1.26; 27.0 | −0.20; −9.0 | −0.16; −11.8 |
+| `NH TEKE`; `SH TEKE` (`J/kg`) | 2.21; 2.39 | 3.30; 3.25 | 2.02; 2.43 | 2.26; 2.29 | 4.43; 3.47 | +0.89; +0.90 | +2.22; +1.09 |
+| NH `[u*' v*']` at `σ 0.211` (`m²/s²`) | −1.07 | −2.33 | −0.87 | −1.09 | −2.78 | −1.07 | −1.71 |
+| `90° S–30° S` `MFC`: total; eddy (`mm/day`) | −1.20; −0.28 | −1.07; −0.08 | −1.06; −0.09 | −1.14; −0.22 | −1.04; +0.08 | +0.27; +0.38 | +0.16; +0.35 |
+| `F_q(0°)`: total; transient eddy (`10⁸ kg/s`) | +0.23; +0.15 | +0.36; +0.33 | +0.24; +0.05 | +0.22; +0.07 | +0.70; +0.75 | +0.14; +0.08 | +0.47; +0.59 |
+
+Across the two single-setting runs, the two switches alter different parts of the circulation. In `base`, the circulation settles
+smoothly across years 1 to 10 as the model adjusts from Terluna's restart (`90° S–60° S` `RH` rising monotonically from
+`0.425` in year 1 to `0.523` in year 10, `|Ψ_SH|` easing from `39.0` to `29.9 × 10⁹ kg/s`, asymmetry falling to `+0.5`,
+symmetric high-latitude jets at `21.2` and `22.9 m/s`, `S = 1.46`, `ZKE = 40.2 J/kg`, and low `SH TEKE = 2.49 J/kg`).
+Turning on Earth-timescale horizontal hyperdiffusion alone in `damp_diffusion` (`27.32×` faster than `base`, with
+unchanged weak top friction and local boundary layer) shifts kinetic energy out of the zonal-mean flow (`ZKE` down `−12%`
+to `34.0 J/kg`, `rot_n1_5` down `40.3` to `36.1 J/kg`, `S` down `1.42` to `1.31`) and into transient eddies (`NH TEKE`
+up `+49%` to `3.30 J/kg` and peaking at `3.89 J/kg` in year 5; `SH TEKE` up `+36%` to `3.25 J/kg`, peaking at `3.58 J/kg`
+in year 10 and `+46%` above `base` in year 8) and divergent overturning (`ke_div` up `+41%` from `0.73` to `1.03 J/kg`,
+`|Ψ_SH|` up `+68%` from `35.5` to `59.5 × 10⁹ kg/s`, peaking at `62.7` with asymmetry `+26.1` in year 8). That eddy surge
+more than doubles negative northern transient-eddy momentum flux at `σ 0.211` (`−1.07` to `−2.33 m²/s²`, peaking at
+`−2.77` in year 6), widens high-latitude jet asymmetry (`+2.64` to `+5.54 m/s`, peaking at `+7.1 m/s` in year 7), doubles
+transient-eddy northward vapour transport at the equator (`+0.15` to `+0.33 × 10⁸ kg/s`), and depresses mid-tropospheric
+relative humidity throughout years 5 to 10 (`90° S–60° S` `RH` `−0.133` below `base` at `0.375`, minimum `0.356` in year
+9 and `0.318` in year 7 sixth 1; `60° S–30° S` `RH` `−0.088` below `base` at `0.426`).
+
+By contrast, enabling the nonlocal boundary layer alone in `pbl_nonlocal` (`NPBL = 1`, `NDAMPTIME = 0`) leaves southern
+mid-tropospheric humidity wetter than `base` (`90° S–60° S` `RH = 0.522`, `60° S–30° S` `RH = 0.535`, clear-sky OLR
+`−1.43 W/m²` lower), weakens southern overturning (`|Ψ_SH| = 31.0 × 10⁹ kg/s`, declining to `25.8` with asymmetry `+0.3`
+and `φ_{Ψ=0} = +0.35°` by year 10), and holds transient eddy energy flat or lower (`SH TEKE = 2.43` against `2.39 J/kg`,
+`NH TEKE = 2.02` against `2.21 J/kg`, `ke_div = 0.65` against `0.73 J/kg`, and equatorial transient-eddy vapour flux
+three times smaller at `+0.05` against `+0.15 × 10⁸ kg/s`). Its sole dynamical overlap with `damp_diffusion` is a modest,
+hemispherically symmetric slowing of the zonal-mean circulation (`ZKE` down `−11%` to `34.6 J/kg`, `S` down `−0.086` to
+`1.334`, and both jets slower by `~1.2 m/s`, leaving jet asymmetry unchanged at `+2.75` against `+2.64 m/s`). When the
+two settings combine in `design_corrected`, those two `ZKE` reductions stack nonlinearly (`ZKE` drops `−30%` to `27.0
+J/kg`, below the additive `−9.0 J/kg` sum), allowing northern transient eddies to erupt across years 3 to 6 (`NH TEKE`
+climbing from `2.31` in year 1 to `6.84` in year 5 and `6.95 J/kg` in year 6; northern `[u*' v*']` peaking at `−3.65
+m²/s²` in year 7), which cuts the northern jet to `13.5 m/s` in year 9 (`12.1 m/s` in sixth 3), doubles the additive
+overturning asymmetry (`+26.3` against `+13.1 × 10⁹ kg/s`, peaking at `+47.3` in year 8 and `+55.3` in sixth 3), boosts
+equatorial transient-eddy vapour export nearly eight times past the additive sum (`+0.59` against `+0.08 × 10⁸ kg/s`,
+peaking at `+0.90` in year 8), and drives `90° S–60° S` `RH` down to `0.206` (`0.181` in year 9 sixth 3) before the
+oscillation relaxes in years 10 to 12.
+
+Slowing horizontal hyperdiffusion tenfold in `cand` (`2.0, 11.0, 56.0, 1.0` days under `NDAMPTIME = 1` with the same weak
+top friction and `NPBL = 0`) removes every single dynamical shift of `damp_diffusion`: `90° S–60° S` `RH` holds `0.518`
+(`0.533` in year 10), `|Ψ_SH|` holds `36.0 × 10⁹ kg/s` (asymmetry `+2.3`, turning `−1.8` in year 10), jets strengthen
+symmetrically to `21.8` and `23.4 m/s` (`23.1` and `23.9` in year 10), superrotation rises to `1.45` (`ZKE = 40.1 J/kg`),
+and `SH TEKE` stays `2.29 J/kg` (`NH [u*' v*'] = −1.09 m²/s²`). That contrast pins the instability threshold cleanly
+between `2.73×` (`cand`) and `27.32×` (`damp_diffusion`) faster horizontal diffusion relative to `base`, separating the
+diffusion rate from `NDAMPTIME = 1` bookkeeping and weak top friction.
+
+**Yearly evolution across the excursion window** [code; calc]. The table tracks years 5 to 10 of the single-setting runs
+beside `base` and years 5 to 12 of `design_corrected`.
+
+| Run, year | `90° S–60° S` `RH` (`σ 0.437`) | `Ψ_NH`; `|Ψ_SH|` (`10⁹ kg/s`) | `φ_{Ψ=0}` (`°`) | NH; SH high-lat. jet (`m/s`) | `S`; `ZKE` (`J/kg`) | `NH`; `SH TEKE` (`J/kg`) | `F_q(0°)` tot; tr. eddy (`10⁸ kg/s`) |
+|---|---|---|---|---|---|---|---|
+| `base`, y5 / y8 / y10 | 0.495 / 0.509 / 0.523 | 27.5; 38.6 / 25.8; 35.6 / 29.4; 29.9 | +2.52 / +2.30 / +0.60 | 19.6; 21.7 / 20.3; 22.8 / 21.2; 22.9 | 1.34; 35.5 / 1.42; 39.2 / 1.46; 40.2 | 2.37; 2.16 / 2.24; 2.34 / 2.08; 2.49 | +0.31; +0.15 / +0.22; +0.18 / +0.14; −0.01 |
+| `damp_diffusion`, y5 | 0.376 | 37.0; 58.0 | +4.35 | 19.2; 23.7 | 1.27; 32.5 | 3.89; 2.85 | +0.36; +0.42 |
+| `damp_diffusion`, y7 | 0.359 | 35.7; 61.6 | +3.12 | 18.1; 25.2 | 1.31; 33.9 | 3.32; 3.00 | +0.38; +0.41 |
+| `damp_diffusion`, y8 | 0.364 | 36.7; 62.7 | +3.10 | 19.0; 24.7 | 1.32; 34.5 | 3.14; 3.43 | +0.42; +0.33 |
+| `damp_diffusion`, y9 | 0.356 | 37.6; 59.1 | +2.44 | 19.6; 24.8 | 1.31; 34.3 | 3.18; 3.31 | +0.36; +0.29 |
+| `damp_diffusion`, y10 | 0.401 | 39.7; 53.5 | +3.03 | 19.3; 23.4 | 1.31; 34.6 | 3.13; 3.58 | +0.26; +0.23 |
+| `pbl_nonlocal`, y5 | 0.489 | 24.1; 41.5 | +3.22 | 17.3; 21.6 | 1.32; 32.5 | 2.42; 2.08 | +0.42; +0.31 |
+| `pbl_nonlocal`, y7 | 0.517 | 24.8; 34.8 | +2.39 | 18.4; 21.5 | 1.32; 33.4 | 2.09; 2.48 | +0.29; +0.10 |
+| `pbl_nonlocal`, y9 | 0.532 | 25.2; 27.1 | −0.12 | 20.0; 21.7 | 1.34; 35.5 | 1.93; 2.44 | +0.20; −0.03 |
+| `pbl_nonlocal`, y10 | 0.529 | 25.6; 25.8 | +0.35 | 20.4; 21.5 | 1.36; 36.3 | 1.82; 2.36 | +0.13; −0.07 |
+| `cand`, y5 / y8 / y10 | 0.486 / 0.522 / 0.533 | 32.1; 44.4 / 33.9; 34.2 / 35.4; 33.5 | +2.62 / +1.95 / +1.59 | 19.6; 22.0 / 21.7; 23.2 / 23.1; 23.9 | 1.35; 35.2 / 1.45; 40.3 / 1.50; 42.2 | 2.38; 2.22 / 2.19; 2.39 / 2.21; 2.15 | +0.17; +0.12 / +0.26; +0.10 / +0.10; −0.01 |
+| `design_corrected`, y5 | 0.492 | 49.1; 45.6 | +4.51 | 18.6; 17.1 | 1.19; 23.9 | 6.84; 3.27 | +0.39; +0.48 |
+| `design_corrected`, y6 | 0.463 | 36.4; 53.0 | +5.10 | 17.7; 20.0 | 1.22; 25.5 | 6.95; 3.76 | +0.70; +0.78 |
+| `design_corrected`, y8 | 0.258 | 27.8; 75.1 | +6.64 | 13.7; 24.1 | 1.28; 27.6 | 4.03; 3.43 | +0.90; +0.90 |
+| `design_corrected`, y9 | 0.206 | 26.1; 69.5 | +4.88 | 13.5; 24.0 | 1.28; 27.1 | 3.22; 3.26 | +0.66; +0.72 |
+| `design_corrected`, y12 | 0.495 | 54.4; 34.7 | +1.75 | 22.5; 19.7 | 1.30; 29.8 | 2.83; 2.87 | +0.18; +0.16 |
+
+**Verdicts against the pre-registered criteria** [calc; int]. Evaluated strictly as committed in `ab7ed05` against the
+`base` years 5 to 10 control yardstick (`s_base`, five degrees of freedom):
+
+- **Baseline steadiness (`base` years 2 to 10): PASS.** Minimum `90° S–60° S` `RH` reads `0.447` (`>= 0.35`), maximum
+  two-year drop reads `−0.001` (`< 0.10`, rising smoothly), and maximum overturning asymmetry reads `+12.1 × 10⁹ kg/s`
+  (`< 20`).
+- **Combined reference (`design_corrected` years 1 to 10): FULL on 4 of 4 indicators** (`D1`: `RH` minimum `0.206 < 0.30`,
+  two-year drop `0.205`, clear-sky OLR jump `+6.77 W/m²`; `D2`: asymmetry `+47.3`, `+37.4` above `base`, `φ_{Ψ=0} =
+  +6.64°`; `D3`: NH jet `−7.36 m/s` below `base`, `ZKE −32.6%`, `SH TEKE +67.5%`; `D4`: two-year `MFC_eddy` drop
+  `0.164 mm/day`, `F_q(0°)` `+0.68 × 10⁸ kg/s` above `base`).
+- **`damp_diffusion` (`NDAMPTIME = 1` fast diffusion alone, years 1 to 10): 1 FULL (`D2`) + 3 PARTIAL (`D1`, `D3`, `D4`),
+  0 ABSENT.** `D2` passes `full` (asymmetry `+26.1 >= +25` in year 8, `+16.3 >= +15` above `base`, `> 2 s_base = 8.66`).
+  `D1` scores `partial` (`RH` minimum `0.356`, deficit `−0.159` below `base` in year 9 = `6.7×` `2 s_base`, while global
+  `−0.58 K` cooling holds clear-sky OLR excess to `+1.12 W/m²`). `D3` scores `partial` (`SH TEKE +46.4%` above `base`,
+  jet asymmetry `+3.53 m/s` above `base`, `S −0.146`, `ZKE −14.0%`). `D4` scores `partial` (`F_q(0°)` `+0.20 × 10⁸ kg/s`
+  above `base` in year 8).
+- **`pbl_nonlocal` (`NPBL = 1` alone, years 1 to 10): 2 ABSENT (`D1`, `D2`) + 2 PARTIAL (`D3`, `D4`), 0 FULL.** `D1` and
+  `D2` stay absent (`RH` stays above `0.474`, maximum deficit `0.006`; maximum asymmetry difference `+6.2 × 10⁹ kg/s`).
+  `D3` triggers `partial` solely through a transient year-5 NH jet drop (`−2.34 m/s` below `base`, before recovering to
+  `20.4 m/s` in year 10, with `SH TEKE` unchanged at `+7.7%` peak and `+1.8%` y6–10 mean), and `D4` triggers `partial`
+  solely through early spin-up drift of `MFC_eddy` from `−0.115` (year 2) to `−0.247 mm/day` (year 4, still above
+  `base`'s `−0.274`), before trending positive to `+0.08 mm/day` in years 9 and 10.
+- **Secondary dose-response (`cand`, `10×` slower diffusion, years 1 to 10): ABSENT on 4 of 4 indicators** (`0 full`,
+  `0 partial`, `4 absent`).
+- **Pre-registered attribution outcome: Outcome C (asymmetric nonlinear combination).** Fast Earth-timescale horizontal
+  hyperdiffusion (`NDAMPTIME = 1` at `0.2, 1.1, 5.6, 0.1` days) supplies the primary dynamical destabilizer, while
+  `NPBL = 1` stays free of drying and eddy growth on its own yet weakens the zonal-mean flow enough to amplify the
+  combined run nonlinearly into the year 6 to 9 excursion.
+
+**Limits.** All five runs ran under the earlier longwave table at sunlight scale `0.938` (`~5 K` warmer than `nofactors`
+under the fitted table at scale `1.00`), where `design_corrected` stayed above complete northern-jet collapse (`NH` jet
+minimum `13.5 m/s`) whereas `nofactors` and `design` collapsed completely (`NH` high-latitude jet `< 2 m/s`, `S = 0.84`).
+All five runs adjust together from Terluna's year-49 restart (`base` warming `+2.7 K` over years 1 to 10); comparing
+same-year values against `base` removes the shared baseline drift while leaving single-realization chaotic spread.
+`damp_diffusion`, `pbl_nonlocal`, and `cand` stop at year 10, leaving any later single-setting transition unseen. Raw
+`MOST` outputs hold 143-step (`71.5 h`) interval means, held specific humidity (`A10`, `118` of `120` intervals), liquid
+`RH` (`B20`), and end-of-interval clear-sky fluxes (`C29`). One realization each at T21 on fifteen levels; zero measured
+facts about the Moon.
+
+**What follows for Open Decision #1** [int; prop]. This zero-compute attribution narrows the mechanism sharply while
+confirming that the two 30-minute single-setting runs at full shield light (`1.00`, `1,236.12 W/m²`) under the fitted
+longwave table (`NLWCEXP = 0`) remain necessary to close Open Decision #1 cleanly, because Outcome C shows nonlinear
+amplification between the two settings and the fitted-table control `fixed` runs `~5 K` cooler with `~9 J/kg` lower
+baseline `ZKE` (`29.4–30.7` against `base`'s `38.8 J/kg`). The concrete runs awaiting the author's word stand in order:
+
+- Run `NPBL = 1` alone (`NDAMPTIME = 0`, about `30 min` on 4 processes and `2.7 GB`) at full light under the fitted
+  table: highest-priority confirmation run testing whether keeping patch 24 under PlaSim's slow-rotator damping stays
+  completely free of northern-jet collapse and southern drying at full light.
+- Run `NDAMPTIME = 1` with weak `TFRC` alone (`NPBL = 0`, about `30 min` on 4 processes and `2.7 GB`) at full light
+  under the fitted table: tests whether `27.32×` faster horizontal diffusion triggers full northern-jet collapse on its
+  own in the cooler fitted-table state or requires `NPBL = 1` to cross the collapse threshold.
+- Optional follow-on surfaced by `cand` (`4/4 absent`): if `NPBL = 1` alone stays steady while fast Earth-timescale
+  diffusion destabilizes the circulation, testing `cand`-speed diffusion (`2.0, 11.0, 56.0, 1.0` days, `NDAMPTIME = 1`,
+  weak `TFRC`) paired with `NPBL = 1` at full light (about `30 min` and `2.7 GB`) checks whether an intermediate
+  diffusion rate preserves both patch 23 and patch 24 while avoiding dynamical breakdown (alongside continuing `nofactors` past
+  year 10 at `~3 min` per model year to test recovery).
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
