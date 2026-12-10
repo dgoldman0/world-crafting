@@ -204,7 +204,7 @@ CM1's normal end. The estimates of a box's wall time and disk take the records o
 ## Python tools
 
 The in-house reference and calibration tools under `python/` were copied byte for byte from Terluna, at
-186b294 unless their entry names another commit, under their Terluna package paths; `python/provenance.json` lists the 170 files they hold with their
+186b294 unless their entry names another commit, under their Terluna package paths; `python/provenance.json` lists the 176 files they hold with their
 sha256 (98 brought first; the electricity package's conductivity column, muon ionization and charging laws, with
 their three tests and committed products, added on 2026-10-17; and on 2026-10-18 the geography package's
 heights above the geoid, storage levels, atlas, drainage and gazetteer reader, with their three tests and the
@@ -255,6 +255,28 @@ lab's `atmosphere/rain/morrison.py`; and the calls of Terluna's `snow_sublimatio
 the entries that the lab's modules computed from the Open Moon's air, the copy gave every field of Terluna's module,
 run in place from its worktree, bit for bit on 72 columns: Terluna's eight test columns at three seeds under each
 of its three birth rules.
+On 2026-12-10 the builder of the curved-air ledger came over from Terluna at `33652197` (branch `domain/climate`), so
+that the lab makes the table its runs read with its own tools. `climate/gcm/twilight.py` is Terluna's file at that
+commit (`2bbb17cc4ed5396c…`), where it had stood as at 186b294 (`e59c31a0b2476e5c…`), with the lab's changes: the
+caches lie in the folder that `$CURVED_AIR_CACHE` names, where Terluna's file named its research drive;
+`plasim_column` takes its gravity and surface pressure from the column's own planet and dry pressure, where Terluna's
+read its runner's records of the Moon; the product states the planet it was computed for, and the laying on a level
+set weights the shells with that planet's radius; `levels_ledger` takes a set's half levels and a name, where
+Terluna's named one of its three sets, with the changes its docstring states; `table_terms` holds the arithmetic of
+`twilight_table` in Terluna's `climate/gcm/exoplasim_run.py` (`b7b0010f71016a30…`), whose text the lab's writer forms;
+and `infrared_terms` and `infrared_on_levels` are the lab's own. Byte for byte from that commit:
+`illumination/sky/solved_checks.py` (`5afe8bf87653f7a2…`), whose `finish_orders` completes the scattering orders, with
+`illumination/sky/solved_sky.py` (`a5f6fb2b9960bf94…`), which it imports; `atmosphere/middle_atmosphere/run.py`
+(`551829d244329d12…`), the runner of the upper-air cases; and `climate/tests/test_twilight.py` (`8024e49ac275c81e…`).
+Two files that are the same in Terluna at both commits are changed: `illumination/surface_light/model.py`
+(`48749d6652dbd7f4…`) reads a stored case that the tree lacks from the files registered for it, the tree's own cases
+first, and its column states its CO2; `illumination/sky/solved_optics.py` (`9927832942de3f82…`) hashes such a case's
+files into its record of inputs. `climate/tests/test_twilight_levels.py` and `lab/worldlab/curved_air.py`, which forms
+a column from the lab's description of a world, solves the upper-air cases the tree lacks and files the ledger as a
+product of the store, are the lab's own. No file of Terluna's is read for the table beyond these tools and the stored
+cases at 288 and 298 K that the tree has held since 186b294: three files that the lab's store had held for it since
+that morning, Terluna's ledger on the 301.0 K column and its stored case at 308 K, left the data manifest the same
+day.
 The same day `climate/gcm/levels.py` came over from Terluna at `39c5ee04` (commits `697ac363` and `a75fd470`) with
 its test, each changed as its entry records, with both hashes. Terluna's work on its level sets is Python and
 namelist entries alone, PlaSim reading its half levels under `NEQSIG` −1, so the port adds no patch and

@@ -384,7 +384,8 @@ so a run's levels stand off them by its own temperatures. Two of the fifteen dou
 those of Terluna's runs, whose module computes the released formula with numpy's powers. The remap's slopes are
 unlimited, the cloud cover and cloud water are clipped after it, and it keeps the vapour, the temperature and the
 vorticity and divergence of each column, while kinetic and potential energy lie outside it. Each set takes its own
-longwave correction, ledger terms and rain births, and the lab has fitted none on a generated set. PlaSim's presets
+longwave correction, ledger terms and rain births, and the lab has fitted none on a generated set; a ledger's terms
+it lays on one from its own product since 10 December 2026 (`lab/worldlab/curved_air.py`, `ledger`). PlaSim's presets
 of `gamma` at T42 and of the shallow convection at five levels follow the count, so the writer refuses a generated
 set there. The lab has run no climate on a generated set; the Earth control's test of one is ahead.
 
