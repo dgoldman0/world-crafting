@@ -120,6 +120,8 @@ that drifts once in 9.43 years [calc; beyond the plan].
 | `dyn` | Physics' step; none | 0.1; 0.2 | 7.1 |
 | `fixed_dyn` (10 December 2026) | Physics' step; none, full light, fitted table | 0.1; 0.1 | 6.7 |
 | `nofactors_dyn` (10 December 2026) | Physics' step; the three, full light, fitted table | 0.2; 0.2 | 12.7 |
+| `damp_dyn` (10 December 2026) | Physics' step; the corrected damping alone, full light, fitted table | 0.1; 0.3 | 10.7 |
+| `pbl_dyn` (10 December 2026) | Physics' step; the nonlocal boundary layer alone, full light, fitted table | 0.2; 0.2 | 7.5 |
 | `damp_friction` | PlaSim's; top friction acting over 20 and 100 days | 0.2; 0.4 | unread |
 | `fixed` | PlaSim's; none, full light, fitted table | 1.2; 1.2 | 9.5 |
 | `base` | PlaSim's; none | 1.9; 3.1 | 12.8 |
@@ -186,6 +188,18 @@ shown under the earlier table. The run stands 0.56 K below `fixed` in year 10, t
 baseline, and the three settings' share under one clock, `nofactors_dyn` less `fixed_dyn`, is 3.30 K: the cooling
 under the three settings belongs to them and stands without the clock. Since 10 December 2026 the Open Moon's own
 configuration states the fix (`lab/studies/open-moon.toml`, `design_corrected`).
+
+**The two decisions apart under the fix, 10 December 2026** [calc; int]. `damp_dyn` and `pbl_dyn` repeat `fixed_dyn`
+with the corrected damping alone and with the nonlocal boundary layer alone, ten model years each under rules fixed
+beforehand (`gap_series.md`, section 37; `lab/validation/settings_apart.json`). Both keep the common clock: the part
+of the polar wave that drifts once in 9.43 years reads 0.06 and 0.26 m/s at 86° N and 86° S under the damping and 0.18
+and 0.15 m/s under the layer, and the cells' difference ranges over 10.65 and 7.54 × 10⁹ kg/s, beside the 6.72 of
+`fixed_dyn`. With the swing absent, the corrected damping alone strengthens both cells, to 67 and 67 × 10⁹ kg/s in
+year 10 against the baseline's 47 and 51, dries the middle air and leaves the surface 1.85 K below the baseline's in
+year 10, still cooling; the layer alone keeps the baseline's cells within 7% and leaves the surface 0.48 K below.
+Under PlaSim's step the corrected diffusion enlarged the drifting part and the cells' range beyond those of `base`
+(`damp_diffusion` in section 6's table: 3.2 and 5.3 m/s and 22.6 × 10⁹ kg/s against 1.9 and 3.1 m/s and 12.8); under
+the fix the corrected damping cools the configuration with a drifting part of at most 0.26 m/s.
 
 ## 9. What follows for the lab
 
