@@ -1245,6 +1245,35 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     without a model run passes the runs' own yearly columns through the reference model, to show whether the clear
     sky's weak response belongs to the state or to the model's longwave. The two settings apart under the physics'
     step (two runs of the same cost) and a continuation of this run (3 minutes a model year) follow from those.
+- Step 3 of the cold cloud's plan was prepared and started on 10 December 2026 (`lab` 4155eb2;
+  `lab/design/cold_cloud_step3.md`; `lab/validation/cold_cloud_rce_rules.json`, fixed before any production run;
+  `lab/studies/cold-cloud-rce.toml`).
+  - **The preparation.** The lab's CM1 writer gained a case kind for a periodic box in radiative-convective
+    equilibrium over a sea of fixed temperature, with the ice switches of patches 14 and 15 and stock NSSL at
+    another gravity behind its own registry entry; one fresh reviewer read the code, and the full suite passed on
+    the compute machine (1,423 passed, 5 skipped). The Moon's build and the twin's build of the full series are in
+    the store. Timing tests took 26 minutes and 0.4 GB.
+  - **The study.** Seven runs of 32 × 32 columns on 61 levels over a sea at 300 K under the intercomparison's
+    fixed Sun, with the Open Moon's air on both sides so that gravity alone differs: the pair under Morrison, the
+    pair under stock NSSL, and three sensitivities of the lunar side (the slow end of the crystals' fall,
+    Morrison's two anvil limits lifted, the warm rain's rates scaled by gravity). At the measured rates the plan
+    takes 7.5 hours on 8 threads and 8.4 GB, and 10.3 hours with every run at its longest, inside the approved 8
+    to 16 hours and 10 to 15 GB. Two numbers of the plan's wording moved on test: 61 levels in place of 74 to 80,
+    since the finer grid would take about 18 hours, and a lunar start from the twin's settled state, since a lunar
+    box started from the sounding went 23 days without rain.
+  - **The rules.** A run counts as in equilibrium by stated residuals and drifts; the Earth side under Morrison is
+    held to CM1's published intercomparison run in six quantities before any lunar run is written; low gravity
+    warms or cools through cold cloud where the lunar side's net cloud effect at the top differs from the twin's
+    beyond 2 W/m² and its uncertainty under both schemes, and the outcome is undecided otherwise. The predictions
+    written beforehand put the cold layers' ice path on the Moon at 6 to 25 times the twin's and leave the sign of
+    the net effect open.
+  - **Under way.** The runs go one at a time as an unattended chain on the compute machine, started at 17:06 UTC
+    on 10 December, with the equilibrium gates and the check encoded and a stop on any gate that calls for a
+    decision; its end is expected between 00:40 and 02:00 UTC on 11 December. The reader of the runs was committed
+    before any production output was opened. The readings, the record and the verdict follow the chain's end.
+  - **Taken as defaults, open to the author:** the warm-rain run as the third sensitivity, where a lunar run under
+    the Moon's own day of 29.53 days (0.9 hours) or a wider domain (4.6 hours) could stand; an Earth-air control
+    (1.2 hours) only where the check misses; the tolerances of the check and the threshold of 2 W/m².
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
