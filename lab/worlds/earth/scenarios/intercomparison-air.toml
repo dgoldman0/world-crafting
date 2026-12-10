@@ -1,0 +1,14 @@
+# Earth's air as the radiative-convective intercomparison takes it (Wing et al. 2018): the control's dry air at the
+# protocol's surface pressure and CO2. The scenario serves the Earth-air control of cold-cloud Step 3
+# (lab/design/cold_cloud_step3.md, sections 9 and 11; lab/studies/cold-cloud-rce-control.toml). The protocol's
+# methane (1,650 ppb), nitrous oxide (306 ppb) and ozone profile are absent from the lab's CM1 series, which sets
+# the three to zero in RRTMG, so a CM1 case under this scenario runs without them. Draft schema 0.
+
+schema = "worldlab.scenario/0"
+id = "earth/intercomparison-air"
+extends = "earth/control"
+title = "Earth's air at the intercomparison's 1,014.8 hPa and 348 ppm of CO2"
+
+[set]
+"air.surface_pressure_pa" = 101480.0             # the protocol's surface pressure
+"air.co2_ppm" = 348.0                            # the protocol's CO2

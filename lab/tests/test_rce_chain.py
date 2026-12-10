@@ -93,6 +93,14 @@ def test_the_plan_of_cold_cloud_step_3_holds_the_studys_runs_in_order_with_the_d
             assert other['days'][1] == days and other['days'][0] == days - (10.0 if v['gravity_m_s2'] == 9.81 else 60.0)
 
 
+def test_the_controls_plan_holds_its_one_run_read_as_the_earth_sides_are():
+    plan = chain.load_plan(LAB / 'validation' / 'cold_cloud_rce_control_chain.json')
+    assert plan['study'] == 'cold-cloud-rce-control' and plan['decisions'] == {}
+    assert plan['runs'] == [dict(name='earth_air_morrison', planned_segments=42, check='report')]
+    assert list(Library().study('cold-cloud-rce-control').crm) == ['earth_air_morrison']
+    assert chain.dependents_of(Library(), 'cold-cloud-rce-control', 'earth_air_morrison') == []
+
+
 @pytest.mark.parametrize('change', [dict(schema='x'), dict(runs=[]), dict(runs=[dict(name='a', planned_segments=0)]),
                                     dict(runs=[dict(name='a', planned_segments=3, check='pass')]),
                                     dict(more_segments=0), dict(threads=True),

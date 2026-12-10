@@ -669,3 +669,30 @@ def test_the_cold_cloud_study_passes_the_registry_on_the_builds_the_store_may_ho
         assert v['macros'] in ridge
         with pytest.raises(DataError, match="waits on that case's run"):
             cm1.case_key(LIB, STUDY, name, store=tmp_path)
+
+
+# The Earth-air control of cold-cloud Step 3 (lab/studies/cold-cloud-rce-control.toml).
+
+def test_the_earth_air_control_is_the_earth_sides_box_under_the_intercomparisons_air(tmp_path):
+    """The control holds the grid, the step, the intervals, the Sun, the sea and the physics of `earth_morrison`, to
+    the digit, under Earth's air at 1,014.8 hPa and 348 ppm of CO2 at Earth's own gravity; it starts from the
+    intercomparison's own sounding, and nothing in the registry stops or warns it."""
+    lib = LIB
+    e, c = cm1.values(lib, STUDY, 'earth_morrison'), cm1.values(lib, 'cold-cloud-rce-control', 'earth_air_morrison')
+    assert c['zw'] == e['zw'] and c['run'] == e['run'] and c['length_s'] == e['length_s'] == 70.0 * 86400.0
+    for name in ('column_target_m', 'dz0_m', 'z_fine_m', 'dz_max_m', 'ztop_m', 'pbl_length_m', 'time_step_s',
+                 'rayleigh_rate_per_s'):
+        assert c['scaled'][name] == e['scaled'][name], name
+    assert c['factor'] == 1.0 and c['gravity_m_s2'] == 9.80665 and abs(c['gravity_m_s2'] / e['gravity_m_s2'] - 1.0) < 4e-4
+    assert (c['surface_pressure_pa'], e['surface_pressure_pa']) == (101480.0, 121590.0)
+    assert c['fractions']['CO2'] == pytest.approx(348e-6) and c['fractions']['O2'] == 0.2095
+    assert c['settings']['physics'] == e['settings']['physics'] and c['settings']['ice'] == e['settings']['ice']
+    assert c['settings']['ideal']['sun'] == e['settings']['ideal']['sun'] and c['sea_k'] == e['sea_k'] == 300.0
+    assert c['settings']['ideal']['start'] == dict(profile='rcemip', surface_vapour_kg_kg=0.01865)
+    assert c['settings']['unscaled']['radiation_s'] == e['settings']['unscaled']['radiation_s'] == 300.0
+    a = cm1.assess(lib, 'cold-cloud-rce-control', 'earth_air_morrison', store=tmp_path)
+    assert a['checks']['stops'] == [] and a['checks']['warnings'] == []
+    assert [u['id'] for u in a['checks']['unevaluated']] == ['cm1-soil-day']
+    air = cm1_rce.start_air(c, None)
+    assert air['surface_qv_kg_kg'] == pytest.approx(0.01865 / (1.0 - 0.01865))
+    assert air['surface_theta_k'] == pytest.approx(300.0 * (1.0e5 / 101480.0) ** (287.04 / 1005.7))

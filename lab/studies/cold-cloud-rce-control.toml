@@ -1,0 +1,49 @@
+# The Earth-air control of cold-cloud Step 3 (lab/design/cold_cloud_step3.md, sections 9 and 11;
+# lab/validation/cold_cloud_rce_control_rules.json, fixed before it runs): the box of the study cold-cloud-rce's
+# Earth side, `earth_morrison`, with Earth's air at the intercomparison's 1,014.8 hPa in place of the Open Moon's air
+# at 1,215.9 hPa. It separates what the thicker air does to the Earth side's cold cloud from what the box, the
+# surface layer and CM1's version do, which the published run's comparison holds joined. Draft schema 0; run at the
+# author's word, after the study's chain.
+#
+# The case states each scaled length, time and rate as `earth_morrison` holds it, to the digit, so that the two boxes
+# share their grid and their step; under this scenario's world rule 9 leaves a stated value as stated. The gravity is
+# Earth's own, 9.80665 m/s2, 0.03% under the 9.81 m/s2 of `earth_morrison`.
+
+schema = "worldlab.study/0"
+id = "cold-cloud-rce-control"
+scenario = "earth/intercomparison-air"
+
+[crm.earth_air_morrison]
+model = "cm1"
+extends = "cm1/defaults"
+kind = "rce"
+columns = { nx = 32, ny = 32 }
+keep_restarts = 2
+purpose = "the Earth side's box under Earth's air at 1,014.8 hPa: the control that divides the Earth side's departure from the published intercomparison run between the thicker air and the rest"
+
+[crm.earth_air_morrison.ideal]
+gravity_m_s2 = "world"                           # 9.80665 m/s2
+sea_temperature_k = 300.0
+run_days = 70.0                                  # 42 segments, read over days 60 to 70 as the Earth sides are
+sun = { constant_w_m2 = 551.58, zenith_deg = 42.05 }
+start = { profile = "rcemip", surface_vapour_kg_kg = 0.01865 }   # the intercomparison's own sounding at 300 K
+start_from = "sounding"
+
+[crm.earth_air_morrison.set]
+"scaled_length.column_target_m" = 993.4060407099771
+"scaled_length.dz0_m" = 74.5050766354766
+"scaled_length.z_fine_m" = 74.5050766354766
+"scaled_length.dz_max_m" = 496.70051090317736
+"scaled_length.ztop_m" = 24835.151017749427
+"scaled_length.pbl_length_m" = 74.99999999999999
+"scaled_time.time_step_s" = 9.934010218063547
+"scaled_rate.rayleigh_rate_per_s" = 0.003333333333333334
+"unscaled.z_stretch" = 1.1
+"unscaled.radiation_s" = 300.0
+"unscaled.segment_s" = 144000.0
+"unscaled.restart_s" = 144000.0
+"unscaled.output_s" = 28800.0
+"unscaled.diagnostics_s" = 1800.0
+"unscaled.stats_s" = 1800.0
+"physics.gust_over_water" = "beljaars"
+"physics.rain_fall_law" = "world"

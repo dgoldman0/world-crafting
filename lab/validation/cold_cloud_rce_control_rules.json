@@ -1,0 +1,78 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules of the Earth-air control of cold-cloud Step 3 (lab/design/cold_cloud_step3.md, section 9, choice 1, and section 11), fixed before it runs: one box, earth_air_morrison of the study cold-cloud-rce-control, the Earth side's box of the study cold-cloud-rce under Earth's air at the intercomparison's 1,014.8 hPa",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or a written case; [calc] arithmetic here; [int] interpretation; [prop] a proposal, fixed here for this run",
+ "evidence": "rules and predictions written with no output of the control: as they are committed its case is unwritten. The Earth side earth_morrison has run and is read (lab/validation/cold_cloud_rce_earth_stop.json); the lunar side is under way, and none of its output is read. The control is one realization of one scheme on 32 x 32 columns",
+ "what_it_tests": "the specification names the control as the response to a missed check. earth_morrison missed in the temperature at the cold cloud's peak, 201.4 K against the published run's 209.9 K, and its reading gave the thicker air's steeper moist adiabat 6.1 K of the 8.4 K by which its air is colder at the peak's height, in a calculation of two pseudo-adiabats, and left the surface layer's, the box's and CM1's version's parts joined. The control holds earth_morrison's box and changes the air: it measures the thicker air's part as its own difference from earth_morrison, and the rest as its difference from the published run. It serves the judgement of how far the Earth side stands for the published cloud; the pair's verdict takes nothing from it",
+ "the_run": {
+  "tag": "[code] lab/studies/cold-cloud-rce-control.toml; lab/worlds/earth/scenarios/intercomparison-air.toml",
+  "same_as_earth_morrison": "32 x 32 periodic columns of 993.4 m, 61 levels of 74.5 m growing a tenth a level to 497 m under a top at 24.8 km, the first step of 9.93 s, the Rayleigh layer from 19.1 km, a sea at 300 K with an albedo of 0.08, the intercomparison's Sun, RRTMG every 300 s, the MM5 surface layer with Beljaars's gust, CM1's simple boundary layer per unit mass, Morrison's microphysics with CM1's own ice, the capillary limits and the single-drop fall law, 70 days in 42 segments read over days 60 to 70 by the amended test of equilibrium, 8 threads",
+  "differs_from_earth_morrison": "the air: Earth's dry air at 1,014.8 hPa with 20.95% of oxygen and 348 ppm of CO2, where earth_morrison holds the Open Moon's at 1,215.9 hPa with 17.46% and 400 ppm; the start: the intercomparison's own sounding at 18.65 g/kg on the sea; the gravity: Earth's 9.80665 m/s2, 0.03% under CM1's 9.81; the build, which compiles that gravity and air (TERLUNA_G = 9.80665, TERLUNA_CO2 = 0.000348, TERLUNA_O2 = 0.2095)",
+  "differs_from_the_published_run": [
+   "no ozone, methane or nitrous oxide: the lab's CM1 series sets the three to zero in RRTMG, where the protocol holds an ozone profile, 1,650 ppb and 306 ppb",
+   "a square of 31.8 km against about 100 km; a top at 24.8 km against 33 km; 61 levels against 74 at the same spacing in the cloud",
+   "CM1 r22.0 with the lab's series against r19.6; the MM5 surface layer with Beljaars's gust against the revised MM5 layer; rain by the single-drop table; an albedo of 0.08 against 0.07; a gravity of 9.80665 against 9.79764 m/s2",
+   "a window of 10 days ending at day 70 against 25 days ending at day 100"
+  ],
+  "cost": "1.7 hours on 8 threads and 2.1 GB by earth_morrison's own run; the build compiles in about 2 minutes",
+  "order": "queued behind the study's chain: it starts once that chain has ended with code 0, 10, 11 or 12 and stays unstarted on any other code or a STOP file"
+ },
+ "readings": {
+  "tag": "[prop] the reader of the study, lab/worldlab/cm1_rce_read.py, as amended",
+  "window": "days 60 to 70, 480 records of domain means and 30 files of fields, as the Earth sides",
+  "equilibrium": "the amended test, reported; the control has no run that starts from it",
+  "check": "the six quantities of the Earth side's check against CM1_RCE_small300 with the same ranges, reported with their marks; nothing is gated",
+  "peak": "the temperature at the single level of the largest share of the intercomparison's threshold, with the standard error of the share's difference to each neighbour level, and the share-weighted mean temperature of the cold layers",
+  "the_thicker_airs_part": "D_air(z), the control's window-mean temperature less earth_morrison's at equal height, at 9, 10, 11, 12 and 13 km; and D_rest(z), the published run's less the control's. The thicker air's share of earth_morrison's colder air at the peak's height is D_air at 12 km over 8.4 K",
+  "under_the_cloud": "the temperature of the lowest level, 37 m, against earth_morrison's 296.08 K and the published run's 297.59 K: whether the colder air under the cloud base follows the thicker air or the box and its surface layer"
+ },
+ "predictions": {
+  "tag": "[int] written before the control runs; its output tests them",
+  "p1": "the control counts as in equilibrium over days 60 to 70 by the amended test",
+  "p2": "D_air at 12 km is 6.1 K, within 5.0 to 8.4 K: the pseudo-adiabats give 6.1 K to the surface pressure at one starting temperature, and up to 8.4 K where the air under the cloud base warms with the thinner air too. The thicker air's share of the 8.4 K is then 0.6 to 1.0, central 0.73, and D_rest at 12 km is 0 to 3.4 K",
+  "p3": "the lowest level's temperature lies between 296.3 and 297.2 K, part of the way from earth_morrison's 296.1 K to the published 297.6 K",
+  "p4": "the largest share stands at 11.5 to 12.5 km, and the single-level temperature reads 203 to 212 K, central 207.5 K at 12.0 km, inside the check's 203 to 220 K with the form's resolution of one level, 4.4 K",
+  "p5": "the share-weighted mean temperature of the cold layers reads 210 to 214 K, against 211.4 K in the published run and 208.6 K in earth_morrison",
+  "p6": {
+   "the six quantities, each expected inside its range of the check": {
+    "peak share by the intercomparison's threshold": [
+     0.5,
+     0.7
+    ],
+    "temperature at that peak, K": [
+     203.0,
+     212.0
+    ],
+    "ice path of the cold layers, g/m2": [
+     20.0,
+     32.0
+    ],
+    "longwave cloud effect at the top, W/m2": [
+     24.0,
+     32.0
+    ],
+    "shortwave cloud effect at the top, W/m2": [
+     -24.0,
+     -15.0
+    ],
+    "rain, mm/day": [
+     2.3,
+     2.9
+    ]
+   }
+  },
+  "p7": "the outgoing infrared reads 245 to 262 W/m2, above earth_morrison's 238.5 through the thinner air, and the clear sky returns 39 to 43 W/m2 of sunlight, against the published 38.8 under an albedo of 0.07"
+ },
+ "what_follows": {
+  "tag": "[prop]",
+  "reading": "D_air at 12 km of 5 K or more assigns the larger part of the Earth side's colder peak to the thicker air, as the stop's reading stated; under 5 K the surface layer, the box or the version carries the larger part, and the results say which of the six quantities the control then holds apart from the published run",
+  "the_pair": "the pair's verdict, its quantity and its uncertainty take nothing from the control; it bears on the sentence that says how near the Earth side's cold cloud stands to the published one"
+ },
+ "limits_known_beforehand": [
+  "the control changes pressure, oxygen and CO2 together with the start's humidity; the pressure carries nearly all of the change in the adiabat",
+  "without ozone the air above the cloud cools through the run as in earth_morrison, so the upper flank of the cloud is read at the same age and still drifting",
+  "the surface layer, the box's size and CM1's version stay joined in D_rest",
+  "one run; the standard errors are those of five blocks of 2 days"
+ ]
+}
