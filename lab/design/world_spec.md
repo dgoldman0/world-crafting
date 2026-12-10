@@ -389,7 +389,8 @@ on them (`notes/geography.md`):
   writer adds `NLWCEXP` to `radmod_namelist` for an exponent from 0 to 3, on a series with patch 27 alone, and
   writes no entry at 4, patch 09's form, so that a run at 4 holds the files it held before the patch. A
   generated set is refused where rainmod's presets by truncation and count would differ from the released ten's:
-  at T42 with another count than ten, and at T21 with five levels. The run's record holds the set.
+  at T42 with another count than ten, and at T21 with five levels, unless the run states
+  `switches.level_presets = "by_count"` and so takes the preset of its own count. The run's record holds the set.
 - **A first run.** A first run
   (`Calibrations.identity()`) takes each calibration at its identity default: RAYSCALE and SWH2OSCALE 1, TH2OC
   PlaSim's 0.024, the curved air's terms and the gas bands off, and a sunlight scale of 1 where the scenario's

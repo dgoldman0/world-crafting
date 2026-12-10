@@ -386,7 +386,7 @@ unlimited, the cloud cover and cloud water are clipped after it, and it keeps th
 vorticity and divergence of each column, while kinetic and potential energy lie outside it. Each set takes its own
 longwave correction, ledger terms and rain births, and the lab has fitted none on a generated set. PlaSim's presets
 of `gamma` at T42 and of the shallow convection at five levels follow the count, so the writer refuses a generated
-set there. The lab has run no climate on a generated set; the Earth control's test of one is ahead.
+set there unless the run states `switches.level_presets = "by_count"` (10 December 2026, for the finer-grid test). The lab has run no climate on a generated set; the Earth control's test of one is ahead.
 
 **Improvement.** A study's heights for each world from its own boxes, or a rule that places them from the boundary
 layer's depth; the Earth control's test; the calibrations fitted on each set in stage 5; and more levels about the
