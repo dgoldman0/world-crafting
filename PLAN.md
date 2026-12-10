@@ -147,6 +147,14 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   cold cloud's plan: CM1's Earth-against-Moon pair in radiative-convective equilibrium under Morrison and under
   stock NSSL, about 8 to 16 hours at 8 threads and 10 to 15 GB, its case specification and rules committed before
   any production run. Every other run of the GCM stays paused.
+- Every run of the Open Moon's GCM steps the dynamics by the physics' step from 10 December 2026 (`NDYNSTEP` 1,
+  patch 22, the fix of defect A14; the author's decision of 10 December 2026), on the ground of the clock test, in
+  which the fix removed the ten-year swing in five of six readings (`lab` 111d430). The lab's Open Moon studies
+  take the setting in the change under way on branch `lab-baseline-clock`, while the general default and the Earth
+  control keep PlaSim's step. Two further pieces of work are approved with it (the author's word of the same day):
+  the baseline configuration repeated on the physics' step at the shield's full light, ten model years at about 30
+  minutes and 2.7 GB, and a reading without a model run that passes the runs' own columns through the reference
+  radiation model, within 30 minutes of machine time. Every other run of the GCM stays paused.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -1274,6 +1282,14 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **Taken as defaults, open to the author:** the warm-rain run as the third sensitivity, where a lunar run under
     the Moon's own day of 29.53 days (0.9 hours) or a wider domain (4.6 hours) could stand; an Earth-air control
     (1.2 hours) only where the check misses; the tolerances of the check and the threshold of 2 W/m².
+- Under way at the author's word of 10 December 2026, beside the cold cloud's chain: the baseline's run on the
+  physics' step (`fixed_dyn`, branch `lab-baseline-clock`, its rules committed before the run, with the setting's
+  change in the Open Moon studies), and the clear sky's check on the runs' own columns (branch
+  `lab-clear-sky-response`, its method and thresholds committed before any column is computed). The run separates
+  the step's own share of the cooling from the three settings' and gives the baseline that later runs are set
+  beside; the check assigns the clear sky's weak response to the columns or to the longwave scheme with its table.
+  In the chain, the Earth run under Morrison passed the check against CM1's published run at day 50 and was
+  extended, its energy and water residuals still outside the equilibrium bounds.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
