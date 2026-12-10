@@ -1,0 +1,242 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "pre-registered zero-compute circulation and southern-drying attribution rules for stored earlier-table single-setting GCM outputs on the compute machine (`base` years 1 to 10, `damp_diffusion` years 1 to 10, `pbl_nonlocal` years 1 to 10, and secondary dose-response check `cand` years 1 to 10, alongside `design_corrected` years 1 to 12 and byte-for-byte identity check of `pbl_base` year 1 against `base` year 1), all at sunlight scale 0.938 (1,159.48 W/m2) under the earlier longwave table from the identical Terluna year-49 restart. Zero model runs; reading and arithmetic on stored outputs alone. Committed alone before any script reads physical wind, vorticity, divergence, vertical velocity, overturning, eddy kinetic energy, meridional vapour transport, or latitude-band humidity values from `base` (years 1 to 10), `damp_diffusion`, `pbl_nonlocal`, `pbl_base`, or `cand`",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or stored run output; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "rules fixed before opening any physical circulation, overturning, eddy, vapour-transport, or latitude-band humidity field from `base` (years 1 to 10), `damp_diffusion`, `pbl_nonlocal`, `pbl_base`, or `cand`. Synthetic analytical tests verified `spectral_circ.py` on synthetic arrays alone (6 of 6 passed, unchanged at section 32 SHA-256). Whatever the readings return diagnoses one GCM at T21 on fifteen levels from one initial state under the earlier longwave table at sunlight scale 0.938 and states zero measured facts about the Moon",
+ "lab_decision_served": "Open Decision #1 (lab/design/gap_series.md, sections 31 and 32): whether patch 23 stated damping times (`NDAMPTIME = 1` with weak top friction `TFRC = 546.4` and `2,732` days), patch 24 nonlocal boundary layer (`NPBL = 1`), or their combination triggers the southern-hemisphere drying and dynamical transition seen in `design_corrected` (years 6 to 9, reversible) and amplified to northern-jet collapse in `nofactors` and `design` under the fitted table at full shield light (sunlight scale 1.00, 1,236.12 W/m2), and whether the two 30-minute single-setting runs at full light under the fitted table remain necessary",
+ "state_of_knowledge": "before this commit, physical quantities read were limited to the committed records `lab/validation/nofactors_circulation.json` (section 32: `nofactors`, `fixed`, `design`, `design_corrected` years 1 to 30 overturning/RH/MFC and jets, and `base` years 26 to 30), `lab/validation/twin_runs_a15_followup.json` (global means, sea-site readings, largest zonal-mean wind, and wavenumber spectra of `base` and `damp_diffusion` over years 6 to 10), and `lab/validation/gcm_nonlocal.json` (global means, sea-site readings, largest zonal-mean wind, and spectra of `base` and `pbl_nonlocal` over years 6 to 10). On the compute machine, file listings, byte-for-byte input comparisons, namelist diffs, `.prepare.json` metadata, and SHA-256 hashes of `MOST.*` files alone were inspected; zero wind, vorticity, divergence, vertical motion, overturning, jet-by-hemisphere, superrotation, eddy kinetic energy, meridional vapour-transport, or band-humidity fields from `base` (years 1 to 10), `damp_diffusion`, `pbl_nonlocal`, `pbl_base`, or `cand` were opened",
+ "read_beforehand": [
+  "AGENTS.md and world-crafting-memory rules: Commits, File and evidence practice, Writing, Software work, GEEKOM rules",
+  "lab/design/gap_series.md, section 32; lab/validation/nofactors_circulation_rules.json and lab/validation/nofactors_circulation.json",
+  "lab/validation/twin_runs_a15_followup.json and lab/validation/gcm_nonlocal.json",
+  "agents/nofactors_circulation/scripts/spectral_circ.py, read_circulation.py, and read_design_corrected.py",
+  "metadata and namelists on GEEKOM: .prepare.json, *_namelist, and MOST.* file listings and SHA-256 hashes for twin_runs/runs/{base,damp_diffusion,cand}, nonlocal_gcm/runs/{pbl_base,pbl_nonlocal}, and open_moon_config/runs/design_corrected"
+ ],
+ "inputs": {
+  "tag": "[code]",
+  "shared_configuration": {
+   "restart_file": "/media/projectspace/world-crafting-research/terluna/drive/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession/model/MOST_REST.00049",
+   "restart_sha256": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88",
+   "planet_namelist_sha256_all_six_runs": "b950609e6e05879013a51682e3398fa82baa0a29cec3eae05345ba6063999531",
+   "sunlight_scale": 0.938,
+   "gsol0_w_m2": 1159.4807265732152,
+   "obliq_deg": 1.613,
+   "ga_m_s2": 1.62421067065339,
+   "plarad_m": 1737400.0,
+   "gascon_j_kg_k": 288.37672091990595,
+   "rotspd_per_day": 0.03660099581793362,
+   "equatorial_rotation_speed_m_s": 4.624436758484947,
+   "grid": "T21 Gaussian grid: nlat = 32, nlon = 64, nlev = 15, ntru = 21, 120 output records per model year (143 steps of 30 minutes per record, 71.5 hours = 1/10 lunar solar day)",
+   "verified_identical_non_namelist_inputs": [
+    "sun.dat",
+    "sun_hr.dat",
+    "twilight.dat",
+    "lwcorr.dat (earlier longwave table, sha256 94148e6be7cf4dd73ff836f81b7c114fcdd808fb99194910f8903fa22eb1808b)",
+    "lab_rain_law.txt",
+    "N032_surf_0172.sra",
+    "N032_surf_0129.sra"
+   ],
+   "verified_identical_other_namelists": "every *_namelist file outside plasim_namelist and fluxmod_namelist matches twin_runs/runs/base byte for byte across damp_diffusion, cand, pbl_base, pbl_nonlocal, and design_corrected"
+  },
+  "factorial_design_and_namelist_diffs": {
+   "base": {
+    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/base",
+    "years_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "build_executable_sha256": "0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08",
+    "patches": "23-patch build (exoplasim-61b9513fa4fc3c43)",
+    "ndamptime": 0,
+    "effective_diffusion_days": {"tdissd": 5.464, "tdissz": 30.054, "tdisst": 153.001, "tdissq": 2.732},
+    "effective_tfrc_days": [546.433, 2732.166],
+    "npbl": 0,
+    "role": "baseline control (years 1 to 10; year 1 verified bit-for-bit identical to pbl_base on the 24-patch build)"
+   },
+   "pbl_base": {
+    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/nonlocal_gcm/runs/pbl_base",
+    "years_available": [1],
+    "build_executable_sha256": "fad6ccc9dc4cb0a4d4bf84ad3a562d93920e3702ac7e1a0378bbe31ca4a8806f",
+    "patches": "24-patch build (exoplasim-b1431e08c51460f7)",
+    "diff_vs_base": "fluxmod_namelist adds NPBL = 0 alone",
+    "role": "year-1 bit-for-bit identity bridge confirming that the 24-patch build with NPBL = 0 matches twin_runs/runs/base"
+   },
+   "damp_diffusion": {
+    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/damp_diffusion",
+    "years_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "build_executable_sha256": "0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08",
+    "patches": "23-patch build (exoplasim-61b9513fa4fc3c43)",
+    "diff_vs_base": "plasim_namelist changes NDAMPTIME = 0 -> 1 and TFRC = 1728000,8640000 -> 47211830.208,236059151.04 s",
+    "ndamptime": 1,
+    "effective_diffusion_days": {"tdissd": 0.2, "tdissz": 1.1, "tdisst": 5.6, "tdissq": 0.1},
+    "effective_tfrc_days": [546.433, 2732.166],
+    "npbl": 0,
+    "role": "single-setting test of corrected horizontal diffusion alone (27.32x faster than base, weak top friction matched to base, local boundary layer)"
+   },
+   "pbl_nonlocal": {
+    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/nonlocal_gcm/runs/pbl_nonlocal",
+    "years_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "build_executable_sha256": "fad6ccc9dc4cb0a4d4bf84ad3a562d93920e3702ac7e1a0378bbe31ca4a8806f",
+    "patches": "24-patch build (exoplasim-b1431e08c51460f7)",
+    "diff_vs_base": "fluxmod_namelist adds NPBL = 1, NPBLCG = 1, NPBLENT = 1 alone",
+    "ndamptime": 0,
+    "effective_diffusion_days": {"tdissd": 5.464, "tdissz": 30.054, "tdisst": 153.001, "tdissq": 2.732},
+    "effective_tfrc_days": [546.433, 2732.166],
+    "npbl": 1,
+    "role": "single-setting test of the nonlocal boundary layer alone (diffusion and top friction matched to base)"
+   },
+   "design_corrected": {
+    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/open_moon_config/runs/design_corrected",
+    "years_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "build_executable_sha256": "fad6ccc9dc4cb0a4d4bf84ad3a562d93920e3702ac7e1a0378bbe31ca4a8806f",
+    "patches": "24-patch build (exoplasim-b1431e08c51460f7)",
+    "diff_vs_base": "plasim_namelist changes NDAMPTIME = 0 -> 1 and TFRC = 47208960.0,236044800.0 s (546.4 and 2,732.0 days, within 0.006% of damp_diffusion); fluxmod_namelist adds NPBL = 1, NPBLCG = 1, NPBLENT = 1",
+    "ndamptime": 1,
+    "effective_diffusion_days": {"tdissd": 0.2, "tdissz": 1.1, "tdisst": 5.6, "tdissq": 0.1},
+    "effective_tfrc_days": [546.4, 2732.0],
+    "npbl": 1,
+    "role": "combined configuration reference (years 1 to 12 cross-checked to machine precision against section 32's design_corrected_30yr.json and extended with exact spectral jets, superrotation S, ZKE, SH TEKE, F_q(0), and sub-annual sixths)"
+   },
+   "cand": {
+    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/cand",
+    "years_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "build_executable_sha256": "0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08",
+    "patches": "23-patch build (exoplasim-61b9513fa4fc3c43)",
+    "diff_vs_base": "plasim_namelist changes NDAMPTIME = 0 -> 1, TFRC = 47211830.208,236059151.04 s, and sets TDISSD = 172800 s (2.0 d), TDISSZ = 950400 s (11.0 d), TDISST = 4838400 s (56.0 d), TDISSQ = 86400 s (1.0 d)",
+    "ndamptime": 1,
+    "effective_diffusion_days": {"tdissd": 2.0, "tdissz": 11.0, "tdisst": 56.0, "tdissq": 1.0},
+    "effective_tfrc_days": [546.433, 2732.166],
+    "npbl": 0,
+    "role": "secondary diffusion dose-response test (10x longer diffusion times than damp_diffusion, 2.73x faster than base, weak top friction, local boundary layer)"
+   }
+  },
+  "most_sha256": {
+   "base.MOST.00001": "0412e81f4fb962187c1771bff4849fd1719028e9e94a13d48af18068e805f47a",
+   "base.MOST.00002": "765cd884578cf48d7926a631b6606c1b0dde2a16d095e114eb3815f67da6478e",
+   "base.MOST.00003": "5ac92c8b27c16b13639b8e9cce71e3fdc98558ec6af092c63527208d1f10a93a",
+   "base.MOST.00004": "ccbc947ad8cb87b1fbf9ebc4dec0fbc261bb356e04d7f3d06990eb22ca338f24",
+   "base.MOST.00005": "ea34462faee9395b79210cb58df0d6f1044bc6f5a1afa51fb9e347ed46108ba4",
+   "base.MOST.00006": "8ae73adb71d90ceb0c5f12e6643d7fbf03208e68c4e9693a10b25c8efb74438d",
+   "base.MOST.00007": "cb847d36036e219e468246eccf4ef4e2676efff2864a14eddd33471d062c3b74",
+   "base.MOST.00008": "0cd0d2530de9ed996595ad99105b057710413f7014a12a14986984bd6d340075",
+   "base.MOST.00009": "98bd324b420ff9adc6761419baa49adf3e46a79851dadb22be0f95a89bc67590",
+   "base.MOST.00010": "6a97bba6aaa356603b9c2c0c5e42fc42aadf455ce54569e1b287c2b18b76ca2d",
+   "pbl_base.MOST.00001": "0412e81f4fb962187c1771bff4849fd1719028e9e94a13d48af18068e805f47a",
+   "damp_diffusion.MOST.00001": "00a3cf8fd2cfb367c26008d0e9c5c6f031b51a489cd9dbdec38b61b19ab73a04",
+   "damp_diffusion.MOST.00002": "1f988a38b1df04f24b15d79ad5a8995c107fe24f11928c18747ef5b43fb95d75",
+   "damp_diffusion.MOST.00003": "5d430858dd4df150abedcfeefc31b3a52c75d220bf402a2c5580790f4b5a685e",
+   "damp_diffusion.MOST.00004": "f88398f21acbb4df7ded97416f1066a3e2021ad6972b49fc8260069047cc41af",
+   "damp_diffusion.MOST.00005": "bbec6488db3c93efb9b2a9b3bc2cd174a14ffa0c350c4b731dfb0296d7f933d1",
+   "damp_diffusion.MOST.00006": "4361aa4bdcefe1c7410b195f1d71943606b36d636a10487933609bc8abc4a0ad",
+   "damp_diffusion.MOST.00007": "f843e43f32ca94e422832e2a5f2c238a002894fa5d5d773a3da6ed362c6e1d29",
+   "damp_diffusion.MOST.00008": "08a225b5ce8b25124ef1141dc5e2fdf04a9c9fc25c120d9afad48f91c43fd6a5",
+   "damp_diffusion.MOST.00009": "6257b666520a3cafbfc83fe441cddcb22d984c9b49b44b351d0ae9072cfd4bb3",
+   "damp_diffusion.MOST.00010": "93d40218aa21718899806e00f527d6ec45ed799862b8c639f6621784f6269642",
+   "pbl_nonlocal.MOST.00001": "c66d9eb5685d2424958f5fbc3ac7f5e442ec11c52caef532fb84d82e45a7a418",
+   "pbl_nonlocal.MOST.00002": "48b6b462c5d6a99daa7b92ff01a85ce6e77a7807ebc267f9e40c615b8a3a99da",
+   "pbl_nonlocal.MOST.00003": "0b30b9a3ead850ce6d3aee4fb287120c7ab4bd58e2ab7bba702ada8b3bdf7480",
+   "pbl_nonlocal.MOST.00004": "776e21c0aca705129feb480f35b335f308f54c5b1b3a0f1d30f53a10c2a164d1",
+   "pbl_nonlocal.MOST.00005": "5b36be0546a3233e73598d01b7d95e3ee2aeeab1e163bcd8b7ea5415aa4ab5d2",
+   "pbl_nonlocal.MOST.00006": "0a51eec2d1bb28988acb845001121830c2162ec115af16b0ecbadd38cb4530e1",
+   "pbl_nonlocal.MOST.00007": "c491e381ced2a790fd23239f7bf592ff353310c2eb9d47ad18cda063259e4bbe",
+   "pbl_nonlocal.MOST.00008": "74f28268aae4d46e1ae849a70f86a928992a8569d50116cc288d9662c8e98d0c",
+   "pbl_nonlocal.MOST.00009": "138abe91ed229a07d38d51ff8b728f7cc5550febf676c60ea9393899ffd77ab3",
+   "pbl_nonlocal.MOST.00010": "0de0f68fa94999af36ca61fcb8b990458b17786489857783ece4a15d2ab1d68f",
+   "cand.MOST.00001": "9c3c9786502583bb8b9a6fe1a4463ff08896f2a8d88f418e02af6ae32833282c",
+   "cand.MOST.00002": "0a0c32048166c16fd0db08a0e12d5bb7dea6fb60ece30842b585b8423d4273f6",
+   "cand.MOST.00003": "2422e23aac0b834d9fcbaca4d6f98bb8d487c1e6b5ab34fe0b110606b697d377",
+   "cand.MOST.00004": "0aba472d4095140fce51a7072d5464f4a8c412b5252b11dbfe328e53e1bf01fd",
+   "cand.MOST.00005": "9c2fdba55a051f1cf0a52888326bd41857e8b3b02c0fcb70366a72c9085ff27a",
+   "cand.MOST.00006": "7cb8983f79fc7b352b4f9f1cea4e21042a07b0baf67450d94c29e6a80843d7ef",
+   "cand.MOST.00007": "3c352f990673aacf390977507a2db3fde629091ac630e9f46f68220499cb407d",
+   "cand.MOST.00008": "ad1011d302b37c81e7579c1455eb02af3a3b8bc21c96d93a47a0c87435242edc",
+   "cand.MOST.00009": "5734985530c90839d71225995adb26a1f2603d46a0d0ba6c0a9384f16451a90a",
+   "cand.MOST.00010": "58b5961e4ceaac2fb2a0e107c9438a5d763ef1f354a71f807d4232460192dc1c",
+   "design_corrected.MOST.00001": "d779cdbb934edb3c348af9f59053c3c8667f2083c3550ca9b2435b934472a1c4",
+   "design_corrected.MOST.00002": "cf95f22689bb25fe2006af13e1b342f6b44afc61b1bf497538dd2ec51df2384a",
+   "design_corrected.MOST.00003": "c535e187f1bc76453a4855fdbbef43bdca7b1195c644a190e77f8bb951819a43",
+   "design_corrected.MOST.00004": "a41ed66da6f02f84e20b35b9fe0c527807a0ef44ff0f5b597f996a772857bb77",
+   "design_corrected.MOST.00005": "11469473532da12e503a32e53262c0a17fff6b5ae8382e4d1676ee01bc5b0d88",
+   "design_corrected.MOST.00006": "d4276d2622890db7e7455cb4ef8a690a274ecee8a791a77702a64b874262d13c",
+   "design_corrected.MOST.00007": "5783762e47e62b8e6a26dbbae6cf0d58d9a09879c57dbb96a4cf170dd7fd159b",
+   "design_corrected.MOST.00008": "5c4d8afefaf3e687511db1a4cb70f784cc29a0eccf9d68187af162f9a88ad58d",
+   "design_corrected.MOST.00009": "d5fa97852b5fea9679a1d4570ae572bea482af67ff1b9e1330524d0b0f9b5217",
+   "design_corrected.MOST.00010": "16362eba4871c8775c218a17f8fd83e42dc9f44059d62f77c866de30ef2a56b0",
+   "design_corrected.MOST.00011": "2b2995bb2c0a29e2e97ad8321df9b5f4af81133b37d9709656761e0ad1b6f5d5",
+   "design_corrected.MOST.00012": "5db86f91c583902624156a733b649051223050328b241796819b5cca677d619d"
+  }
+ },
+ "integrity_checks": {
+  "tag": "[code; calc]",
+  "file_identity": "every one of the 52 MOST files matches its pre-registered SHA-256 hash above, holds header code 333 with nlat = 32, nlon = 64, nlev = 15, ntru = 21 and 120 output records, and synthesizes to finite values in every grid and spectral field; `pbl_base.MOST.00001` matches `base.MOST.00001` byte for byte",
+  "spectral_round_trip": "on all 52 years, projecting the synthesized horizontal wind (u, v) back to spectral (div, vor) by exact Gaussian quadrature (`uv_to_div_vor`) reproduces raw spectral codes 155 and 138 within 1e-12 relative root-mean-square error",
+  "global_mean_divergence": "on every record and level of all 52 years, area-weighted global-mean gridpoint divergence (code 155) stays below 1e-12 s^-1 and the n = 0 spectral mode stays at zero",
+  "streamfunction_bottom_closure": "raw unadjusted mass-weighted meridional streamfunction Psi_raw(phi, sigma_half = 1) stays below 5% (0.05) of peak overturning |Psi_bal| on every one of the 52 years; report correlation between -(g / (2 pi a^2)) d(Psi_bal)/d(mu) and independently computed [ps * sigma_dot] across interior latitudes and half-levels beside section 32's 0.99 benchmark",
+  "a10_humidity_handling": "on all 52 years, record-0 column vapour from raw spectral humidity (code 133) stands below 0.20 of records 1 to 119; `year_files.interval_means(hus)` reduces cell-by-record RMS against true precipitable water (code 230) relative to raw hus and holds global-mean bias within 2% of precipitable water",
+  "four_term_vapour_flux_closure": "the four-term meridional vapour flux decomposition (mean meridional circulation + zonal-mean transient + stationary eddy + transient eddy) equals total overline{[ps * v * q]} within 1e-12 relative error on all 52 years",
+  "section_32_cross_check": "on all 12 years of `design_corrected`, 90S-60S RH at sigma 0.437, 90S-60S clear-sky OLR, Psi_NH, |Psi_SH|, phi_Psi0_mid, 90S-60S omega at sigma 0.437, and 90S-30S eddy MFC match stored `agents/nofactors_circulation/out/design_corrected_30yr.json` within 1e-10"
+ },
+ "diagnostics": {
+  "tag": "[calc]",
+  "exact_definitions": "reuses `spectral_circ.py` verbatim at section 32 SHA-256 `7e6bc2cc...1fd0` for every field",
+  "quantities_per_run_and_year": [
+   "90S-60S and 60S-30S relative humidity (over liquid, defect B20, A10-aligned records 1 to 118) at sigma 0.317, 0.437, and 0.567, plus clear-sky OLR (W/m2, code 104, defect C29), cloud longwave effect (W/m2), top net flux (W/m2), and precipitable water (kg/m2)",
+   "Hadley overturning peaks Psi_NH_max and |Psi_SH_min| (10^9 kg/s), hemispheric asymmetry |Psi_SH_min| - Psi_NH_max (10^9 kg/s), ascending-branch latitude phi_Psi0_mid (deg, averaged over sigma_half = 0.374 to 0.738), phi_rain_centroid_30S_30N (deg), and sub-annual sixths (six 20-record bins of two lunar days each)",
+   "NH and SH hemispheric maximum westerly jets and high-latitude westerly jets (|lat| >= 30 deg: speed in m/s, latitude in deg, sigma level), high-latitude jet asymmetry SH_hl_jet - NH_hl_jet (m/s), fixed-latitude zonal winds at +/-63.7 deg (sigma 0.211 and 0.119), and equatorial upper-level zonal wind (15S to 15N)",
+   "global superrotation index S = M_rel / M_omega, mass-weighted zonal-mean kinetic energy ZKE (J/kg), stationary eddy KE SEKE (J/kg), transient eddy KE TEKE (J/kg, globe, NH, and SH), transient eddy momentum flux [u*' v*'] at sigma 0.211 (m^2/s^2), and rotational/divergent spectral KE by total wavenumber",
+   "hydrostatic vertical pressure velocity omega (Pa/s, positive downward) at sigma 0.317, 0.437, and 0.567 across all six 30-degree bands and combined 90S-30S (land and sea apart)",
+   "90S-30S and 90S-60S Gaussian-cap moisture flux convergence MFC (total, MMC, and eddy_total, mm/day) alongside hydrological budget P - E + dPRW/dt (mm/day), plus column-integrated northward vapour flux F_q at 60S, 30S, equator (0 deg), 30N, and 60N (10^8 kg/s)"
+  ]
+ },
+ "attribution_criteria": {
+  "tag": "[prop] fixed before reading physical fields from base (years 1 to 10), damp_diffusion, pbl_nonlocal, pbl_base, or cand",
+  "control_yardstick": "s_base is the sample standard deviation (n - 1, five degrees of freedom) of `base` across years 5 to 10; same-year differences against `base` (years 5 to 10) test whether a single-setting run departs from the shared adjustment drift from Terluna's year-49 restart by more than 2 * s_base alongside the physical thresholds below",
+  "base_steadiness_check": "verify over `base` years 2 to 10 that 90S-60S RH at sigma 0.437 stays >= 0.35 with max two-year drop < 0.10 and hemispheric overturning asymmetry |Psi_SH| - Psi_NH stays < 20 x 10^9 kg/s",
+  "four_excursion_indicators": {
+   "D1_southern_drying": {
+    "full": "in years 2 to 10, 90S-60S RH at sigma 0.437 drops below 0.30, OR drops by >= 0.12 (relative to same-year `base` in years 5 to 10 or over two years within the run) paired with a >= +4.0 W/m2 rise in 90S-60S clear-sky OLR",
+    "partial": "90S-60S RH at sigma 0.437 stays >= 0.30 while dropping 0.06 to 0.12 below same-year `base` (exceeding 2 * s_base) or dropping 0.06 to 0.12 over two years",
+    "absent": "stays >= 0.35 across years 2 to 10, stays within 0.06 of same-year `base` over years 5 to 10, and keeps max two-year drop < 0.06"
+   },
+   "D2_overturning_shift": {
+    "full": "in at least one year of years 5 to 10, hemispheric asymmetry |Psi_SH| - Psi_NH reaches >= +25 x 10^9 kg/s and exceeds same-year `base` by >= +15 x 10^9 kg/s (and > 2 * s_base), OR phi_Psi0_mid reaches >= +5.0 deg N and exceeds same-year `base` by >= +2.5 deg (and > 2 * s_base)",
+    "partial": "asymmetry exceeds same-year `base` by +10 to +25 x 10^9 kg/s (and > 2 * s_base) OR phi_Psi0_mid exceeds same-year `base` by +1.5 to +2.5 deg (and > 2 * s_base)",
+    "absent": "both stay below the partial thresholds relative to `base`"
+   },
+   "D3_jet_and_eddies": {
+    "full": "in years 5 to 10, NH high-latitude westerly jet (lat >= 30 deg N) drops >= 4.0 m/s below same-year `base` (and > 2 * s_base) OR high-latitude jet asymmetry SH_hl_jet - NH_hl_jet exceeds same-year `base` by >= +5.0 m/s (and > 2 * s_base), paired with ZKE dropping >= 15% below `base`, superrotation S dropping >= 0.08 below `base`, or SH TEKE rising >= +25% above `base` (and > 2 * s_base)",
+    "partial": "NH high-latitude jet drops 2.0 to 4.0 m/s below `base`, OR jet asymmetry exceeds `base` by +2.5 to +5.0 m/s, OR SH TEKE rises +15% to +25% above `base` (each > 2 * s_base)",
+    "absent": "NH high-latitude jet, jet asymmetry, S, ZKE, and SH TEKE stay within the partial bounds of `base`"
+   },
+   "D4_vapour_export": {
+    "full": "90S-30S eddy MFC drops (shifts toward export) by >= 0.15 mm/day over two years or relative to same-year `base` (and > 2 * s_base), OR equatorial northward vapour flux F_q(0 deg) exceeds same-year `base` by >= +0.25 x 10^8 kg/s (and > 2 * s_base)",
+    "partial": "90S-30S eddy MFC shifts negative by 0.08 to 0.15 mm/day OR F_q(0 deg) exceeds `base` by +0.12 to +0.25 x 10^8 kg/s (exceeding 2 * s_base)",
+    "absent": "both stay within the partial bounds"
+   }
+  },
+  "four_attribution_outcomes": {
+   "A_damp_diffusion_alone": "`damp_diffusion` scores `full` on >= 3 of 4 indicators (including D1 or D2+D3) while `pbl_nonlocal` scores `absent` on >= 3 of 4 indicators (and zero `full`): points to `NDAMPTIME = 1` (27.32x faster horizontal hyperdiffusion with weak top friction) as the sole driver under the earlier table",
+   "B_pbl_nonlocal_alone": "`pbl_nonlocal` scores `full` on >= 3 of 4 indicators (including D1 or D2+D3) while `damp_diffusion` scores `absent` on >= 3 of 4 indicators (and zero `full`): points to `NPBL = 1` (nonlocal boundary layer) as the sole driver under the earlier table",
+   "C_partial_or_combined": "both `damp_diffusion` and `pbl_nonlocal` show partial or full shifts, OR one shows partial shifts without reaching `full` on >= 3 indicators while `design_corrected` reaches `full` on >= 3 indicators: points to shared contribution or nonlinear amplification when combined",
+   "D_neither_within_10_years": "both `damp_diffusion` and `pbl_nonlocal` score `absent` on >= 3 of 4 indicators (and zero `full`) across years 1 to 10 while `design_corrected` scores `full` on >= 3 indicators: points to strict combination onset, onset past year 10, or fitted-table amplification, leaving both 30-minute single-setting runs at full light necessary"
+  },
+  "secondary_cand_dose_response": "evaluate D1 to D4 on `cand` (years 1 to 10, diffusion 10x slower than `damp_diffusion` and 2.73x faster than `base`, weak top friction, `NPBL = 0`) to test whether intermediate diffusion times weaken or remove any diffusion-driven dynamical shift"
+ },
+ "limits_known_beforehand": [
+  "all five runs (`base`, `damp_diffusion`, `pbl_nonlocal`, `cand`, `design_corrected`) ran under the earlier longwave table at sunlight scale 0.938 (warmer by ~5 K than `nofactors` under the fitted table at scale 1.00), where `design_corrected` experienced a reversible excursion (NH jet minimum 13.5 m/s) whereas `nofactors` and `design` crossed into full northern-jet collapse (NH high-latitude jet < 2 m/s, S = 0.84)",
+  "all five runs start from Terluna's year-49 restart and adjust over years 1 to 10 (`base` warms +2.7 K from year 1 to year 10); comparing same-year differences against `base` removes the shared baseline drift while leaving sensitivity to initial-condition chaos across single realizations",
+  "`damp_diffusion`, `pbl_nonlocal`, and `cand` span years 1 to 10 alone; any single-setting excursion starting after year 10 stays unseen in these stored files",
+  "stored MOST files hold 143-step (71.5-hour) interval means of spectral vorticity, divergence, temperature, and log surface pressure, omitting sub-71.5-hour transient covariances; specific humidity (code 133) is a held field (defect A10, 118 of 120 intervals); relative humidity evaluates over liquid at every temperature (defect B20); clear-sky fluxes hold each interval last step alone (defect C29)",
+  "one realization each at T21 on fifteen levels; zero measured facts about the Moon"
+ ],
+ "machine": {
+  "where": "GEEKOM A9 Mega over ssh geekom; single-process execution under OPENBLAS_NUM_THREADS=1 nice -n 10; load checked beforehand with uptime and free -g; zero modifications to existing run folders",
+  "storage": "scripts and reduced outputs kept under /media/projectspace/world-crafting-research/agents/single_setting_circulation/ on the laptop research drive (mirrored to matching folder on GEEKOM during execution, with all reduced outputs and scripts copied back to the laptop drive)"
+ },
+ "scripts": {
+  "where": "/media/projectspace/world-crafting-research/agents/single_setting_circulation/scripts",
+  "sha256_before_reading": {
+   "spectral_circ.py": "7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0",
+   "read_single_setting.py": "4afb5af3d5fd5280c854d1598a8a80a1fdcf3559df818f1e9f24d8f6cacbdc4c"
+  },
+  "synthetic_self_test": "spectral_circ.py passed all 6 synthetic analytical tests on 2026-12-10 before this commit"
+ }
+}
