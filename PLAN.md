@@ -165,6 +165,20 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   longwave escape on the cooled column of the run with the three settings, at most about 46 minutes on 6 threads,
   to show whether the escape falls as patch 07's scaling with the fourth power of temperature makes it. Every
   other run of the GCM stays paused.
+- The nonlocal boundary layer stays in the Open Moon's design run at full light (the author's decision of 10
+  December 2026; `lab` 6e7ce46, section 37 of the gap series): alone it leaves the baseline within 0.5 K in year
+  10, with the baseline's rain, middle air, cells and response kept.
+- The form of the Open Moon's damping is sized before it is chosen (the author's decision of 10 December 2026).
+  The corrected damping of 30 November, with the horizontal diffusion at its stated times, cools the configuration
+  by 1.9 K alone and 2.8 K beside the nonlocal layer in ten years at full light, drying the middle air and
+  strengthening the cells. Two runs are approved to size it: patch 23's conversion with the diffusion at ten times
+  its stated times, alone and with the nonlocal layer, ten model years each under the physics' step, about 35
+  minutes and 2.7 GB each. The choice among that form, PlaSim's conversion with defect A15 standing, and the
+  decision of 30 November as it is follows their reading. Every other run of the GCM stays paused.
+- The builder of the curved air's ledger is ported into the lab (the author's agreement of 10 December 2026), so
+  that the lab can rebuild the table its runs read: that table is Terluna's ledger of 19 October on a column at
+  301.0 K, and the lab's tree held the earlier one alone. The port is code with tests and no machine time beyond
+  the suite; the data it reads is reported before any file enters the store's manifest.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -1391,6 +1405,44 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   the physics' step (branch `lab-settings-apart`, rules before the runs, section 37 of the gap series) and the
   ledger of the curved air's longwave escape on the cooled column (branch `lab-curved-escape`, rules before any
   column, section 38).
+- The two decisions of 30 November ran apart under the physics' step on 10 December 2026 (`lab` 6e7ce46;
+  `lab/design/gap_series.md`, section 37; `lab/validation/settings_apart.json`, its rules committed before either
+  run): the corrected damping alone (`damp_dyn`) and the nonlocal boundary layer alone (`pbl_dyn`), each on the
+  baseline `fixed_dyn`, ten model years at the shield's full light under the fitted table.
+  - **The damping carries the cooling.** Alone it stands 1.85 K below the baseline in year 10 and still gains 0.19
+    to 0.33 K a year; the relative humidity at σ 0.437 falls from 0.47 to 0.39, the two cells strengthen by 41%
+    and 33%, and the net flux stays between −3.6 and −2.8 W/m² from year 6 on while the surface cools about 0.5 K
+    a year.
+  - **The layer alone is nearly neutral.** It stands 0.48 K below the baseline, steady since year 8, through 0.02
+    more cloud cover, with the baseline's rain of 2.34 mm/day, its middle air (0.50), its cells within 7% and its
+    response; the northern jet holds 17.9 to 18.6 m/s.
+  - **The two do more together than apart.** Both cool 3.30 K, 0.97 K beyond the sum of 2.33 K; beside the damping
+    the layer costs 1.45 K.
+  - **Predictions and cost.** All nine predictions hold. The runs took 34.6 and 36.4 minutes side by side, where
+    about 31 were stated, and 2.7 GB each.
+  - **What followed.** The layer stays in the design run and the diffusion's times are sized by two further runs
+    (the decisions above), under way on branch `lab-diffusion-sized`. The top friction at its stated 20 and 100
+    days is held by no run of the square, so its part at full light is unread.
+- The curved air's escape was read on the cooled column on 10 December 2026 with no model run (`lab` 6e7ce46;
+  `lab/design/gap_series.md`, section 38; `lab/validation/curved_escape.json`, its rules committed before any flux
+  was computed): the ledger's own arithmetic on the mean columns of years 1 and 10 of the run with the three
+  settings, beside patch 07's scaled value on the same columns.
+  - **The verdict: the escape keeps its fourth power.** The ledger's escape falls 3.01 W/m² across 6.07 K where
+    the scaling gives 2.74, a difference of +0.27 W/m² against a bound of 0.3, and of +0.03 under the design
+    column's upper air. Land, sea and three belts give the same class, the belt of high latitudes alone reading
+    +0.33. The model's clear-sky response of 1.00 W/m² per kelvin stands, with at most 0.04 more by the ledger.
+  - **The method's check.** The design column rebuilt in the lab returns the table's sixteen rows within 0.00002
+    W/m² a term before any column of the run was read. The prediction written beforehand, another form, failed:
+    the cooled, drier column sends its infrared from lower and narrower shells.
+  - **By layer.** The sum holds by a balance: the three layers above σ 0.26 keep 1.12 W/m² more escape in the
+    model than the ledger gives them, and the layers from σ 0.74 down 0.66 less (defect log C31). A reading of
+    heating by level from cooled runs carries that beside the longwave table's own layers.
+  - **Both parts of the clear-sky response are now read against a reference on the run's own columns:** the scheme
+    with its table within 0.22 W/m² and the escape within 0.27 W/m² across the cooling. The weak response is the
+    drying of the middle air, which section 37 assigns to the corrected damping.
+  - **Cost.** 4.3 minutes on at most 6 processes and 0.1 GB, against a ceiling of 46 minutes.
+  - **What followed.** The builder of the ledger is ported into the lab (the decision above), under way on branch
+    `lab-ledger-builder`. A form of the escape by layer waits until heating by level is read from cooled states.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
