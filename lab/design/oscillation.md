@@ -118,6 +118,8 @@ that drifts once in 9.43 years [calc; beyond the plan].
 | Run | Dynamics' step; settings beyond the baseline | Drifting part at 86° N; 86° S, m/s | Range of the cells' difference, 10⁹ kg/s |
 |---|---|---|---|
 | `dyn` | Physics' step; none | 0.1; 0.2 | 7.1 |
+| `fixed_dyn` (10 December 2026) | Physics' step; none, full light, fitted table | 0.1; 0.1 | 6.7 |
+| `nofactors_dyn` (10 December 2026) | Physics' step; the three, full light, fitted table | 0.2; 0.2 | 12.7 |
 | `damp_friction` | PlaSim's; top friction acting over 20 and 100 days | 0.2; 0.4 | unread |
 | `fixed` | PlaSim's; none, full light, fitted table | 1.2; 1.2 | 9.5 |
 | `base` | PlaSim's; none | 1.9; 3.1 | 12.8 |
@@ -174,6 +176,16 @@ stays moist and the net flux shows no break. The sixth fails: the run cools 0.6 
 confirmed for this configuration, and the cooling under the three settings stands without it. On the fifth open
 point of section 7, the wave holds 1.8 m/s fixed in the dynamics' frame at each pole, which meets the Sun once an
 orbit, and the cells and the jets show no added swing at that period within the ten years.
+
+**The baseline under the fix, 10 December 2026** [calc; int]. `fixed` was repeated with `NDYNSTEP` = 1 for ten model
+years under rules fixed beforehand (`gap_series.md`, section 35; `lab/validation/baseline_clock.json`). The part of
+the polar wave that drifts once in 9.43 years reads 0.13 and 0.13 m/s at 86° N and 86° S, where `fixed` held 1.22 and
+1.20; the wave's size ranges over 1.07 and 1.00 m/s against 2.63 and 2.81, and the cells' difference over 6.72 × 10⁹
+kg/s against 9.45. The baseline's own weak swing is therefore absent under the fix, as the drifting part of `dyn` had
+shown under the earlier table. The run stands 0.56 K below `fixed` in year 10, the size of A14's effect on the
+baseline, and the three settings' share under one clock, `nofactors_dyn` less `fixed_dyn`, is 3.30 K: the cooling
+under the three settings belongs to them and stands without the clock. Since 10 December 2026 the Open Moon's own
+configuration states the fix (`lab/studies/open-moon.toml`, `design_corrected`).
 
 ## 9. What follows for the lab
 
