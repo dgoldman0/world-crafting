@@ -43,6 +43,22 @@ its ratio read by each layer's own temperature and pressure in each column, is 2
 where the bracket shows that the factor's size beyond the gravity ratio moves the climate. PlaSim's cover, which
 sets the sign of the response, is a question of its own (section 8).
 
+**Read with the run without the factors (10 December 2026).** The run that takes the design configuration's inputs
+with the factors left out was read after this study closed ([gap_series.md](gap_series.md), section 31), and three
+statements of this note are revised by its readings. The first is the start. Of the 11.19 W/m² by which the run with
+the factors started short, 4.61 W/m² is the baseline's own, 1.95 W/m² the three other settings' and 4.63 W/m² the
+factors', whose cloud trapped 12.07 W/m² more infrared and returned 18.01 W/m² more sunlight in that year than the
+cloud of the same configuration without them [calc on the three runs' first years]. The second is the size. The
+factors' share of the surface grows to 3.35 K by the sixth year and holds between 3.07 and 3.35 K from there, the
+size of their reading under the earlier table, so the bracket of decision 2 spans about 3 K in the tenth year, where
+section 6 gave 6 to 7 K on the earlier reading of the three other settings. The third is the response. Both runs
+that hold the three settings lose the humidity of the middle troposphere south of 30° S, the run without the factors
+from its seventh year and the run with them a year later, and the clear sky then sends more infrared to space as the
+surface cools. The response of 0.57 W/m² per kelvin in section 3, with the clear sky's smaller part that the section
+left unread, therefore belongs to the factors and the three settings together. The order of the recommendation
+stands as written. Further cold-cloud runs of the GCM are paused since 10 December 2026, so the bracket's middle run
+waits on the author's word with the runs that section 31 names.
+
 Tags: [read] a named source, at the reading level section 7 states for it; [calc] arithmetic here; [exp] an
 expectation that no run or calculation has tested; [prop] a proposal.
 
