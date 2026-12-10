@@ -129,6 +129,11 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
 - The registry's rule on the class of air also bounds the minor gases (the author's decision of 6 December 2026):
   beside the largest gas being nitrogen or oxygen, the two together hold at least 0.95 of the dry air, a proposed
   value kept as data (`lab` 2eea2d1).
+- Further cold-cloud runs of the GCM are paused (the author's direction of 10 December 2026), after the run of the
+  design configuration without the cold cloud's factors was read: the three other design settings carry 4.4 K of
+  the configuration's 7.5 K below the baseline at full light and the factors 3.1 K, both runs still cooling.
+  Whether the corrected damping and the nonlocal boundary layer stand in the design run at full light, and the
+  cold cloud's treatment there, stay open with the author.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -1020,11 +1025,62 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     cloud's treatment moves the answer by about 10 K.
   - **Cost.** 30 minutes for the run and 17 for its table's test, where 11 were stated, the pass sharing the
     machine with another session's job; 18 GB.
-  - **Under way, at the author's word of 6 December 2026:** the run of the three `design_corrected` settings
-    without the factors, otherwise the same (ten model years at most, about 30 minutes and 3 GB, with its table's
-    test where its tenth year stands within 3 K of the baseline's), which separates the factors' share of the drop
-    from the rest; and a scoping study of a fit of the cold cloud's factors under the corrected table, with no
-    machine time. The land's bracket waits on the first.
+  - **Revised on 10 December 2026.** The run without the factors, in the next entry, places the larger part of the
+    drop with the three other settings, and the scoping study after it expects a fit of the factors by Terluna's
+    method to return nearly the same numbers.
+- The design configuration was run without the cold cloud's factors on 6 December 2026 and read on 10 December
+  (`lab` 72db85b; `lab/design/gap_series.md`, section 31; `lab/validation/design_without_factors.json`), under
+  rules committed before the run started.
+  - **The run.** The inputs of the run above with the six factors left out, so that the three settings of
+    `design_corrected` are its one difference from the baseline's run under the same table and the factors its one
+    difference from the design run.
+  - **The two shares.** It stands at 294.1 K in its tenth year, 4.4 K below the baseline's run and 6.2 K below the
+    design temperature, still losing 6.9 W/m² and cooling 1.0 K a year, where the earlier reading of the three
+    settings predicted 0.7 to 1.2 K below the baseline. Of the 7.5 K between the design run and the baseline's in
+    that year, the three settings' share is 4.4 K and the factors' 3.1 K. Rain over years 9 and 10 is 2.07 mm/day,
+    13% below the baseline's, and the factors take it to 1.62.
+  - **The shares differ in their course.** The factors' share holds between 3.1 and 3.4 K from year 6 on, the size
+    of their reading under the earlier table. The settings' share stays within 0.9 K for six years, as the earlier
+    reading gave, and then grows by about 1 K a year.
+  - **The event of year 7.** A reading beyond the rules, made after the output was opened, from the stored yearly
+    means: the middle troposphere south of 30° S dries, the relative humidity at σ 0.44 between 90° S and 60° S
+    falling from 0.42 to 0.09 within two years, so that the clear sky sends 2.5 W/m² more infrared to space in the
+    global mean and the cloud's longwave effect falls by 2.2 W/m². The design run shows the same drying a year
+    later and the baseline's run none, so the event belongs to the corrected damping, the nonlocal boundary layer
+    or the two together. By the yearly means no level's crossing of the ice optics' threshold marks it, and no
+    snow or sea ice formed. The reductions hold no wind, so what the circulation did is unread, as is whether the
+    dry state lasts.
+  - **Cost.** 30.1 minutes and 2.7 GB for the run, as stated. The table's test (17 minutes, 16 GB) was left out by
+    the rules' condition, the tenth year standing more than 3 K from the baseline's, so the table's standing on
+    this state is unread.
+- The scoping study of the cold cloud's factors closed on 6 December 2026 and was read with the run above on 10
+  December (`lab` 72db85b; `lab/design/cold_cloud.md`), a reading study without machine time.
+  - **What the factors are.** Ratios of the ice path and the crystal radius from two slabs of rising air, the
+    Moon's over Earth's, at the ascent at which Earth's slab holds the water of PlaSim's formula. That match is
+    the one fitted quantity, and no radiative reference enters.
+  - **A remake by Terluna's method is expected to return nearly the same six numbers.** The lab's held state lies
+    within 2.1 K of the fitted state at the three layers' bottoms, and Terluna's own remake on a later state moved
+    one factor by 11.5% and the rest by under 2.5%. No slab was run for the study.
+  - **Where the form fails.** Each factor belongs to a level number while the cold cloud is defined by
+    temperature, so a fourth layer that cooled below 235.15 K took ice optics at a factor of 1 beneath a layer at
+    42; the layers' bottoms stood 7 to 18 K below their fitted temperatures by year 10, where no slab has been
+    run; and the second layer's factor spans 7 to 50 across ascents. With the factors a cloudy cold layer is black
+    in the infrared and reflects half the sunlight on it, so the response follows the cover that PlaSim draws,
+    which the factors take from 0.22 to 0.06 of the sky at σ 0.12.
+  - **Its recommendation, undecided.** No remake by Terluna's method; one run with the gravity ratio alone, 6.04
+    on the water path of the five upper levels (30 minutes, 2.7 GB); a design run without factors, with the cold
+    cloud's ice at the world's gravity stated as an open defect; a form that follows temperature (2 to 3 weeks of
+    work) where that run shows the factor's size to matter; and a reading study of PlaSim's cover for cold cloud.
+- Further cold-cloud runs of the GCM are paused (the author's direction of 10 December 2026). The runs that the
+  two records name wait on the author's word: the gravity-ratio run; the corrected damping and the nonlocal
+  boundary layer each alone at full light (two runs, 30 minutes and 2.7 GB each); the factors on the baseline
+  configuration (30 minutes, 2.7 GB); and a continuation of the run without the factors beyond its tenth year (3
+  minutes a model year). One reading takes no run: the stored raw output of years 5 to 8 holds the vorticity and
+  the divergence, from which the overturning and the transport of vapour across the southern drying follow (a
+  reading script and minutes of one process); it waits on the author's word as well. Open with the author: whether
+  the corrected damping and the nonlocal boundary layer stand in the design run at full light, the cold cloud's
+  treatment in the design run, and which design quantity moves where 300.3 K lies beyond the shield's light. The
+  land's bracket waits on the design configuration.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
