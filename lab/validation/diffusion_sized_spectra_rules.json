@@ -1,0 +1,60 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "a rules addendum to lab/validation/diffusion_sized_rules.json: the kinetic spectra and the sea site's night measures of the six runs of section 39's table (`fixed_dyn`, `damp10_dyn`, `damp_dyn`, `pbl_dyn`, `both10_dyn`, `nofactors_dyn`), read from their stored output with no model run, and what counts as energy piled at the truncation, fixed here before any of the six runs' spectra or site columns is reduced",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "why": "the decision of 30 November kept the diffusion at its stated times on the ground of the Earth control's kinetic tail. The choice now lies among the stated times, ten times and 27.32 times, the rates as they have acted, and the same reading on the lunar runs is the evidence in hand that can separate ten times from 27.32: whether either leaves energy piled at the truncation",
+ "state_of_knowledge": "read beforehand: section 39 and its record, with the six runs' yearly means and winds; the committed records of the earlier runs' spectra and site measures; and a trial of this work's reading script on the earlier runs' stored reductions (`base`, `damp_diffusion`, `pbl_nonlocal`), which returns the committed numbers and shows the marks below on those runs. No spectrum and no site column of the six runs has been reduced or read",
+ "the_spectrum": "[read] as the twin runs' fifth amendment and the Earth control's reading formed it (lab/validation/twin_runs_a15_candidate.json, `rules`): the kinetic energy by total wavenumber n, rotational plus divergent, from the raw output's vorticity and divergence, at the levels nearest sigma 0.2, 0.5 and 0.85 (sigma 0.211, 0.437 and 0.855), as the mean over model years 6 to 10 of each year's mean spectrum of the output's fields. Each field is a mean over 143 steps, 71.5 hours, so motion that passes within an interval is averaged out, alike in every run. The record gives each spectrum from n = 1 to 21, so that an upturn or a break at the truncation shows as such",
+ "the_ratio": {
+  "definition": "[read] the tail ratio is the mean energy at n = 18 to 21 over the mean energy at n = 8 to 12. Beside it stand the slope of log E on log n over n = 8 to 16 and over n = 17 to 21, by least squares; PlaSim's diffusion acts on n = 16 to 21",
+  "on_the_earth_control": "[read] the lab's Earth control, years 6 to 10 on ten levels at sigma 0.21, 0.44 and 0.82: 0.055, 0.097, 0.187 from fields averaged over 3 days, 0.083, 0.135, 0.211 from daily means and 0.039, 0.073, 0.169 from means over 11 days, with slopes of -6.3, -6.5, -5.4 over n = 17 to 21 against -3.7, -2.5, -1.7 over n = 8 to 16",
+  "on_the_earlier_lunar_runs": "[read] under the earlier table and PlaSim's step, at sigma 0.21, 0.44 and 0.86: `base`, at 27.32 times, 0.509, 0.629, 0.822 (piles up toward the truncation, keeps one slope, keeps one slope); `cand`, at ten times, 0.399, 0.518, 0.717 (keeps one slope, keeps one slope, keeps one slope); `damp_diffusion`, at the stated times, 0.093, 0.188, 0.261 (falls off early, falls off early, falls off early)",
+  "in_earths_observations": "the lab's records hold no spectrum of Earth's observed winds, and the ratio has been formed on no observation. [calc] A spectrum falling as n to the power -3 through n = 8 to 21 reads 0.122; that slope is the one analyses of the observed troposphere are known for at wavenumbers above about 10 (Boer and Shepherd 1983; Nastrom and Gage 1985), cited here from memory and unread in this work, and it holds for instantaneous fields, where the lab's ratio is formed on fields averaged over 71.5 hours. The figure is therefore an order of magnitude for the comparison and no observed value of this ratio",
+  "on_the_moon": "no lunar value has an observed counterpart: each is a reading of one model, and the Earth control's values are the model's own at home"
+ },
+ "piled_energy": {
+  "tag": "[prop] fixed here, before the six runs' spectra are formed",
+  "marks": {
+   "piles_by_the_rule_of_30_november": "the slope over n = 17 to 21 is flatter than the slope over n = 8 to 16 by 1 or more: the twin runs' rule, under which `base` read piled at sigma 0.21 and the candidate at ten times kept one slope",
+   "level_or_rising_tail": "the slope over n = 17 to 21 is at or above zero, or the last wavenumber holds more energy than the one before it (E at 21 above E at 20): an upturn at the truncation",
+   "tail_ratio_at_or_above_1": "the mean energy at n = 18 to 21 is at or above that at n = 8 to 12"
+  },
+  "ground": "energy that stops falling with wavenumber inside the range the diffusion acts on arrives at the truncation faster than the diffusion removes it; the model's own Earth control falls there with a slope of -5.4 to -6.5, steeper than its middle wavenumbers by 2.7 to 4.0, and a spectrum of one slope to the truncation is the shape the rule of 30 November asked for. The tail ratio between the Earth control's 0.06 to 0.19 and 1 decides nothing by itself, since it follows the energy of the middle wavenumbers as well as the diffusion (the twin runs' eighth amendment)",
+  "a_run": "a run leaves energy piled at the truncation at each level where one of the three marks holds; the record states the marks level by level, with the slope over n = 19 to 21 and the last step's ratio beside them",
+  "the_humidity": "beside the kinetic energy, the humidity's variance counts as piled at a level where its tail ratio is at or above 1, the bound of the candidate's second statement"
+ },
+ "the_supplement": "[read] the turnover time of the smallest wave over the time the diffusion of vorticity acts over, as the twin runs' eighth amendment formed it: a/(21 u), with u the root-mean-square wind held in n = 16 to 21 of the output's fields, over 1.1 days times the run's factor (27.32, 10 or 1). The Earth control reads 1.0 to 1.7; under the earlier table the stated times read 1.5 to 1.9, ten times 0.11 to 0.14 and PlaSim's conversion 0.04 to 0.05",
+ "the_sea_site": {
+  "reading": "[read] the two gaps' closure as the thirty-year check read them (lab/validation/open_moon_corrected.json, `sea_site`): after midnight at the turned sea site, the vapour's fall from 0.3 to 6.3 km and the lowest level's excess of equivalent potential temperature over its boundary layer's mean, each run's mean over years 6 to 10 against the baseline's, with the share of the gap between the baseline and CM1's turned box that the run closes. The baseline is `fixed_dyn`; the other five runs are read against it. The four quarters, the night's share of the rain and the other measures of that check are kept in the record",
+  "trial": "on the stored reductions of the earlier runs the script returns the committed shares: the nonlocal layer under PlaSim's conversion closes 71% and 63%, the stated times alone 12% and 5%",
+  "limits": "CM1's turned box belongs to Terluna's turned climate near 301 K, and the six runs stand near 298 K at full light under the fitted table, so each gap is read against a box of another climate; s is the standard deviation of the baseline's five yearly values, and `fixed_dyn` still cools across those years; the output's records sample the local time once in 71.5 hours"
+ },
+ "expectations": "[read; int] from the earlier table's runs, with no threshold: at 27.32 times (`fixed_dyn`, `pbl_dyn`) energy piled at sigma 0.21 by the rule of 30 November, a tail near level at sigma 0.86 and ratios near 0.5, 0.6 and 0.8; at ten times (`damp10_dyn`, `both10_dyn`) one slope at each level with ratios near 0.4, 0.5 and 0.7; at the stated times (`damp_dyn`, `nofactors_dyn`) an early fall with ratios near 0.1, 0.2 and 0.3. At the site, the layer closing most of each gap at every size of the time, and the runs without it little",
+ "what_the_reading_says_for_the_choice": {
+  "ten_times_clears_what_27_32_leaves": "the runs at 27.32 times hold a mark of piled energy at one level or more and the runs at ten times hold none: the spectra speak for ten times over the rates as they have acted",
+  "neither_piles": "no run at ten or at 27.32 times holds a mark: the spectra leave the two unseparated, and the choice between them rests on section 39's readings",
+  "both_pile": "runs at ten times hold a mark as those at 27.32 times do: both leave energy at the truncation, ten times less of it where its ratios and slopes say so, and the stated times alone give the Earth control's fall",
+  "otherwise": "stated as found, level by level"
+ },
+ "scripts": {
+  "reductions": "the thirty-year check's reduce.py and reduce_spectra.py (agents/open_moon_config/scripts), copied unchanged into agents/diffusion_sized/spectra/scripts and held to their hashes; omc_common.py is that check's file with this work's folder and the six runs' folders, read in place, and no other change; run_reduce.sh drives them over years 6 to 10",
+  "sha256_of_the_copied_scripts": {
+   "reduce.py": "700262fd27e35f9427318c168a90de103d73b5878f72317fc1ed17d792cd032a",
+   "reduce_spectra.py": "123771aa01ee947ce3a6e3de0261df38fab60aeba8f84be657a54d16dd1e7534"
+  },
+  "readings": "tail_readings.py, on the laptop: the thirty-year check's `shape_numbers`, `site` and `site_table` loaded from its file and read only, the marks above and the supplement. The lab's readers come from this branch's worktree, the nonlocal work's own worktree being gone; the trial above is the check that they read alike",
+  "sha256_as_this_addendum_is_written": {
+   "omc_common.py": "7313319f17cba92ab102aa2abc09505279ac082dc906714485e3cefab9a7652f",
+   "reduce.py": "700262fd27e35f9427318c168a90de103d73b5878f72317fc1ed17d792cd032a",
+   "reduce_spectra.py": "123771aa01ee947ce3a6e3de0261df38fab60aeba8f84be657a54d16dd1e7534",
+   "run_reduce.sh": "3fa440642e1a045f8dc81d1ea3e364caf81dd563702de3480a9c18bf62870267",
+   "tail_readings.py": "4fee91a2e4108005ff992fbfc178a5ea943c12cb22f72747f32ad3ea5970aea9"
+  }
+ },
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json; stored output only, no model run",
+  "bound": "at most 10 minutes on at most 4 processes at nice 10, the load read first and kept at or below 28 over all jobs; nothing on the machine is deleted",
+  "load_beforehand": "8.11 of 32 over one minute, 4 GB of 122 in use, 635 GB of disk free (2026-12-10T22:11Z)"
+ }
+}
