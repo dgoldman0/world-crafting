@@ -2075,9 +2075,9 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   one published table put the land's mean between 0.13 and 0.24, so the settled surface stands between 1.6 K
   warmer and 0.9 K cooler than under 0.2.
 - **State.** Open. A map enters as surface fields of codes 175 and 176 with a tool for restart files; a bracket of
-  three runs at the shield's full light comes first, in the design configuration (`PLAN.md` on main). Whether the
-  Earth control takes Earth's albedo in two bands stays the author's decision, since it changes the state on which
-  the control's calibrations were fitted.
+  three runs at the shield's full light comes first, in the design configuration (`PLAN.md` on main). The Earth
+  control keeps its uniform land (the author's decision of 6 December 2026, on the probe below), so its
+  calibrations keep the state they were fitted on.
 - **Probe** of 2026-12-06 (`lab/design/gap_series.md`, section 30; `lab/validation/earth_land_probe.json`, under rules
   committed first). One fixed-sea Kuo run of the Earth control ran fifteen model years with the model's own map of
   code 174 written into both band fields as fourteen monthly records, and was read over years 6 to 15 beside its twin
@@ -2089,7 +2089,7 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   equator the land absorbs 6.0 to 7.4 W/m² more and takes 11% more rain, and between the equator and 30° N it absorbs
   4.6 W/m² less, loses 0.038 of cloud cover and stands 0.67 K colder. The evidence is one run of one model at T21 on
   ten levels with the sea held, beside one twin, and the map is the model's own broadband field in both bands, which
-  leaves the bands' difference unread. Whether the control keeps its uniform land stays the author's decision.
+  leaves the bands' difference unread. The control keeps its uniform land (decided 6 December 2026).
 
 ## (c) Defects in Terluna's own work
 
