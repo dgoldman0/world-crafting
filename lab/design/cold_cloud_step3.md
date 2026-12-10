@@ -200,7 +200,8 @@ the spread of the intercomparison's explicit models.
 ## 7. The readings and the verdict
 
 The rules fix the readings [prop]; the reader is written, tested on the timing tests' output and hashed before
-any run of the study is opened.
+any run of the study is opened. It is `lab/worldlab/cm1_rce_read.py`, whose arithmetic
+`lab/tests/test_cm1_rce_read.py` pins on a run made for the tests.
 
 - **Ice in the cold layers.** Cloud ice, snow with graupel, and their sum over the levels colder than 235.15 K,
   in g/m²; the Moon's over the twin's, with the ratio of the mean mixing ratios; and the same by PlaSim's five
