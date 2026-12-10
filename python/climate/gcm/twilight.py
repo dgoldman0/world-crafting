@@ -493,12 +493,12 @@ def plasim(column, elevation):
     return layers, ground, reflected
 
 
-def onto_gcm_layers(air, p_edges):
+def onto_gcm_layers(air, p_edges, half=None):
     """Absorption in the shells (bottom-up, first axis) shared among the GCM's layers (top first) by their overlap
-    in sigma, each level's share of the column's surface pressure."""
+    in sigma; the layers PlaSim's own ten unless half gives another set's half levels (the top layer's bottom first)."""
     from climate.gcm import plasim_shortwave as ps
     s = np.asarray(p_edges, float) / p_edges[0]
-    half = np.r_[0.0, ps.half_levels(plasim_sigma())]
+    half = np.r_[0.0, ps.half_levels(plasim_sigma()) if half is None else np.asarray(half, float)]
     lo, hi = s[1:], s[:-1]
     out = np.zeros((half.size - 1,) + air.shape[1:])
     for l in range(half.size - 1):
@@ -823,6 +823,287 @@ def ledger() -> dict:
                    for m in (solved_optics, solved_transport, surface, sw, optics)}},
         producer=dict(domain='climate', files={f'gcm/{Path(m.__file__).name}': digest(m.__file__)
                                                for m in (sys.modules[__name__], ps, er)}))
+    return rounded(out)
+
+
+# The ledger's builder, in the lab since 10 December 2026: the port from Terluna's file at 33652197 (domain/climate) of
+# what rebuilds the table a run reads, placed after `ledger` so that the lines of the file brought at 186b294, which
+# the notes cite by number, keep their numbers.
+#
+#     from climate.gcm import twilight as tw                         # in the lab, without numba:
+#     column = tw.design_column(301.0)                                # the design column at another ground temperature
+#     found = tw.infrared_terms(column)                               # the ledger's infrared alone, the optics anew
+#     laid = tw.levels_ledger(LEDGER, half_levels, 'open-moon-15')    # a ledger's GCM terms on another level set
+#     terms = tw.table_terms(laid, 'full')                            # the fields of twilight.dat, for the lab's writer
+#
+# The Open Moon runs read twilight.dat of sha256 a74f3d64...6646: Terluna's ledger of 19 October 2026 on the 301.0 K
+# column, laid on fifteen levels, in full mode. Terluna's, as they stand there: STORED_TS, stored_case and
+# design_column, the column by ground temperature, and the `half` of onto_gcm_layers above, with its docstring kept
+# to two lines. Terluna's, changed: terms_on_levels, whose infrared part stands apart as infrared_on_levels with the
+# same arithmetic, and levels_ledger, whose docstring states its changes. table_terms holds the arithmetic of
+# Terluna's exoplasim_run.twilight_table, whose text the lab's writer forms, and refuses a mode other than its two.
+# The lab's own: infrared_terms, the infrared lines of `ledger` as a function of a column, and the two readers of the
+# lab's store. The sunlight of a column other than the design's takes the sky model's solver (illumination/sky) under
+# numba, a package the lab's environment lacks, with that column's fine optics and sky batches; the ledger of the
+# 301.0 K column (twilight_301k.json) therefore stays Terluna's product, kept in the lab's store with the stored
+# case at 308 K (lab/data/manifest.toml). Left in Terluna: `ledger`, the
+# optics and the sky batches for a column other than the design's, their cache keys, the completion of the solver's
+# scattering orders, registered, product_path, and the command line's --ts and levels.
+
+# The middle atmosphere's stored cases of the design air behind the titania stack, by their ground temperature
+# (atmosphere/middle_atmosphere/results/cases); 288 K is the case without a suffix.
+STORED_TS = (268.0, 278.0, 288.0, 298.0, 308.0)
+# What the lab's store holds for the builder, by the entries of lab/data/manifest.toml: the stored cases this tree
+# lacks, each by its profile table and its summary, and Terluna's ledger on the 301.0 K column.
+STORE_CASES = {'moon_1.2atm_titania_stack_ts308': (
+    'terluna:atmosphere/middle_atmosphere/results/profiles/moon_1.2atm_titania_stack_ts308.csv',
+    'terluna:atmosphere/middle_atmosphere/results/cases/moon_1.2atm_titania_stack_ts308.json')}
+LEDGER_301K = 'terluna:climate/results/gcm/twilight_301k.json'
+STORE_ENTRIES = (LEDGER_301K, *(pin for pins in STORE_CASES.values() for pin in pins))
+TABLE_MODES = ('curved', 'full')
+INFRARED_SCHEMA = 'worldlab.climate.gcm-twilight-infrared/1'
+
+
+def stored_case(ts_k):
+    """The name of the middle atmosphere's stored case of the design air behind the titania stack at a ground
+    temperature in STORED_TS."""
+    return 'moon_1.2atm_titania_stack' + ('' if ts_k == 288.0 else f'_ts{ts_k:g}')
+
+
+def design_column(ts_k=None):
+    """The clear column the ledger is built on. Without ts_k (or at 294.9 K) it is illumination's design column, the
+    sky model's own (illumination/surface_light/model.py, COLUMNS['moon_1.2atm']). At another ground temperature it is
+    built the same way: the moist adiabat from that ground with Manabe-Wetherald humidity up to the tropopause, and
+    above it the solved upper air and trace gases of the middle atmosphere's two stored cases that bracket it,
+    weighted linearly by the ground's temperature, as the design column weights its cases at 288 and 298 K."""
+    from illumination.surface_light import model as surface
+    base = surface.COLUMNS[WORLD]
+    if ts_k is None or abs(float(ts_k) - base.surface_temperature_k) < 1e-9:
+        return base
+    ts_k = float(ts_k)
+    below, above = [t for t in STORED_TS if t <= ts_k], [t for t in STORED_TS if t > ts_k]
+    if not below or not above:
+        raise ValueError(f'no stored cases bracket {ts_k} K (they span {STORED_TS[0]:g}-{STORED_TS[-1]:g} K)')
+    lo, hi = below[-1], above[0]
+    w = (ts_k - lo) / (hi - lo)
+    return replace(base, name=f'{WORLD}_ts{ts_k:g}', surface_temperature_k=ts_k,
+                   stored=((stored_case(lo), 1.0 - w), (stored_case(hi), w)))
+
+
+def stored_cases_from_the_store(column, store=None) -> list:
+    """Names to the column builder the stored cases of `column` that this tree lacks, from the lab's store
+    (STORE_CASES, through lab/data/manifest.toml), and returns their names. Each call reads the manifest and checks
+    each file against its record, in `store` or in the lab's own store, so a file that is missing or changed raises
+    the store's DataError whatever an earlier call named. A case that stands neither in the tree nor among the
+    store's entries raises FileNotFoundError. The lab's own: Terluna keeps every stored case in its tree."""
+    from illumination.surface_light import model as surface
+    named = []
+    for name, _ in column.stored:
+        if surface.in_the_tree(name):
+            continue
+        if name not in STORE_CASES:
+            raise FileNotFoundError(f'the stored case {name} stands neither in this tree nor among the '
+                                    "store's entries")
+        from worldlab.data import Manifest             # the lab's manifest records the files
+        manifest = Manifest()
+        surface.register_stored_case(name, *(manifest.path(pin, store=store) for pin in STORE_CASES[name]))
+        named.append(name)
+    return named
+
+
+def ledger_in_the_store(store=None) -> Path:
+    """Terluna's ledger on the 301.0 K column, the lab's copy in its store, checked against its record."""
+    from worldlab.data import Manifest
+    return Manifest().path(LEDGER_301K, store=store)
+
+
+LEVELS_SCHEMA = 'terluna.climate.gcm-twilight-levels/1'
+SAME_HALF_LEVEL = 1e-9                     # two sets share a half level that agrees this closely
+
+
+def infrared_on_levels(product: dict, half) -> dict:
+    """A ledger's infrared on a set of PlaSim's half levels (the top layer's bottom first), from the escape it keeps
+    by shell (longwave.shells): the cone and the curved escape shared among the layers by their overlap in sigma, and
+    each layer's temperature the mean of its shells' weighted by their mass in it, the shells' pressure over the
+    Moon's gravity at their heights, as the ledger's column weights them. The ground's terms are the ledger's. The
+    infrared's part of Terluna's terms_on_levels, apart, so that a product of `infrared_terms` is laid by it."""
+    from shared.constants import MOON_RADIUS
+    p_edges = np.asarray(product['shells_w_m2']['pressure_edges_pa'], float)
+    z = 0.5 * np.diff(np.asarray(product['shells_w_m2']['height_edges_km'], float)) * 1e3
+    z += np.asarray(product['shells_w_m2']['height_edges_km'][:-1], float) * 1e3
+    on = lambda shells: onto_gcm_layers(np.asarray(shells, float), p_edges, half)
+    lw = product['longwave']
+    weights = on(np.diag(-np.diff(p_edges) * ((MOON_RADIUS + z) / MOON_RADIUS) ** 2))   # each shell's mass in each layer
+    return dict(reading_rule=lw['reading_rule'], ground_curved_w_m2=lw['ground_curved_w_m2'],
+                ground_temperature_k=lw['ground_temperature_k'],
+                gcm_layers=dict(temperature_k=(weights @ np.asarray(lw['shells']['temperature_k'], float))
+                                / weights.sum(1),
+                                cone=on(np.asarray(lw['shells']['cone'], float)[:, None])[:, 0],
+                                curved=on(np.asarray(lw['shells']['curved'], float)[:, None])[:, 0]))
+
+
+def terms_on_levels(product: dict, half) -> dict:
+    """A ledger's GCM terms on another set of PlaSim's half levels (levels.py; the top layer's bottom first), from the
+    terms it keeps by shell: the curved light (cm1_term) and the cone (cm1_term_cone) shared among the layers by their
+    overlap in sigma as onto_gcm_layers shares them for the ledger's own, and the infrared's escape by shell
+    likewise (infrared_on_levels). The ground's terms are the ledger's."""
+    p_edges = np.asarray(product['shells_w_m2']['pressure_edges_pa'], float)
+    on = lambda shells: onto_gcm_layers(np.asarray(shells, float), p_edges, half)
+    return dict(
+        gcm_term=dict(reading_rule=product['gcm_term']['reading_rule'], elevation_deg=product['gcm_term']['elevation_deg'],
+                      ground=product['gcm_term']['ground'], layers=on(product['cm1_term']['shells'])),
+        gcm_term_cone=dict(reading_rule=product['gcm_term_cone']['reading_rule'],
+                           layers=on(product['cm1_term_cone']['shells'])),
+        longwave=infrared_on_levels(product, half))
+
+
+def levels_ledger(ledger_path: Path, half, name: str) -> dict:
+    """The product a run on another level set reads for its twilight: the ledger's GCM terms on the set's layers
+    (terms_on_levels), with checks. The same arithmetic on PlaSim's own ten levels gives the ledger's own terms back
+    within its six-figure rounding; on the set, each term summed over the layers that one grid alone holds equals
+    the ledger's over the same sigma range, and the shared layers keep the ledger's values. The set is given by its
+    half levels and a name, where Terluna's function named one of its three sets; a set that shares no layer with the
+    ten reports 0 for the shared layers, where Terluna's sets each shared some; and the set's half and full levels
+    stand in the product as given, outside the six-figure rounding of its terms, since the lab's writer reads a
+    calibration on half levels within 1e-9 of the run's."""
+    from climate.gcm import levels as lv
+    ledger_path = Path(ledger_path)
+    product = json.loads(ledger_path.read_text())
+    half, ten = lv.check(half), lv.plasim_half()
+    terms, again = terms_on_levels(product, half), terms_on_levels(product, ten)
+    pairs = dict(curved_light=('gcm_term', 'layers'), cone=('gcm_term_cone', 'layers'))
+    check = {}
+    for key, (block, field) in pairs.items():
+        ledger_ten = np.asarray(product[block][field], float)
+        check[f'{key}_ten_levels_largest_difference'] = float(np.abs(np.asarray(again[block][field]) - ledger_ten).max())
+        check[f'{key}_ledger_largest'] = float(np.abs(ledger_ten).max())
+    for key in ('cone', 'curved', 'temperature_k'):
+        ledger_ten = np.asarray(product['longwave']['gcm_layers'][key], float)
+        check[f'longwave_{key}_ten_levels_largest_difference'] = float(
+            np.abs(np.asarray(again['longwave']['gcm_layers'][key]) - ledger_ten).max())
+    a, b = np.r_[0.0, ten], np.r_[0.0, half]
+    shared = {k: j for k in range(half.size) for j in range(ten.size)
+              if abs(a[j] - b[k]) <= SAME_HALF_LEVEL and abs(a[j + 1] - b[k + 1]) <= SAME_HALF_LEVEL}
+    split_new = [k for k in range(half.size) if k not in shared]
+    split_old = [j for j in range(ten.size) if j not in shared.values()]
+    for key, (block, field) in pairs.items():
+        new, old = np.asarray(terms[block][field]), np.asarray(product[block][field], float)
+        check[f'{key}_split_layers_sum_difference'] = float(np.abs(new[split_new].sum(0) - old[split_old].sum(0)).max())
+        check[f'{key}_shared_layers_largest_difference'] = float(max((np.abs(new[k] - old[j]).max()
+                                                                     for k, j in shared.items()), default=0.0))
+    for key in ('cone', 'curved'):
+        new, old = (np.asarray(x[key], float) for x in (terms['longwave']['gcm_layers'],
+                                                         product['longwave']['gcm_layers']))
+        check[f'longwave_{key}_split_layers_sum_difference'] = float(abs(new[split_new].sum() - old[split_old].sum()))
+    out = dict(schema=LEVELS_SCHEMA, ledger=ledger_path.name, ledger_sha256=digest(ledger_path),
+               levels=dict(name=name, half_levels=list(half), full_levels=list(lv.full_levels(half)),
+                           shared_with_the_ten=len(shared)),
+               **terms, check=check,
+               evidence=('The ledger\'s own terms by shell (six significant figures) shared among the level set\'s '
+                         'layers by their overlap in sigma, as the ledger shares them among PlaSim\'s ten; a '
+                         'regridding of the calculation the ledger records, with no new calculation.'),
+               reading_rule=('gcm_term, gcm_term_cone and longwave read as in the ledger, on the level set\'s layers (top '
+                             'first) in place of PlaSim\'s ten. check: the same arithmetic on the ten levels against the '
+                             'ledger\'s own terms (largest absolute difference, per unit sunlight at the beam or W/m2, '
+                             'beside the largest term), and on the set the sums over the layers that one grid alone '
+                             'holds against the ledger\'s over the same range, and the shared layers against the '
+                             'ledger\'s.'),
+               producer=dict(domain='climate', files={f'gcm/{Path(m.__file__).name}': digest(m.__file__)
+                                                      for m in (sys.modules[__name__], lv)}))
+    out = rounded(out)
+    out['levels'].update(half_levels=[float(x) for x in half], full_levels=[float(x) for x in lv.full_levels(half)])
+    return out
+
+
+def table_terms(product: dict, mode: str = 'full') -> dict:
+    """The terms of twilight.dat as PlaSim's patch 07 reads them, from a ledger's product on its own ten levels or
+    laid on a set (levels_ledger): the solar elevations in degrees; for each, what the curved air adds to the
+    ground and to each layer, top first, per unit sunlight at the beam; the extra infrared each layer and the ground
+    lose to space, W/m2, and the temperatures it is given at; and the half levels the layers are, where the product
+    states them. 'curved' takes the curved light and the curved escape; 'full' adds the shells' widening, the cone,
+    to each layer's sunlight and escape; another mode is refused, where Terluna's function read every mode but
+    'full' as 'curved'. The arithmetic of Terluna's exoplasim_run.twilight_table at 33652197, whose text the lab's
+    writer forms from these fields with the two slant factors (lab/worldlab/exoplasim.py, Ledger and
+    twilight_table)."""
+    if mode not in TABLE_MODES:
+        raise ValueError(f'the table takes the ledger\'s terms in one of {TABLE_MODES}, where the mode is {mode!r}')
+    term, cone, lw = product['gcm_term'], product['gcm_term_cone'], product['longwave']
+    full = mode == 'full'
+    layers = tuple(tuple(x + (y if full else 0.0) for x, y in zip(q, c))
+                   for q, c in zip(term['layers'], cone['layers']))
+    escape = [a + (b if full else 0.0) for a, b in zip(lw['gcm_layers']['curved'], lw['gcm_layers']['cone'])]
+    levels = product.get('levels')
+    return dict(elevation_deg=tuple(term['elevation_deg']), ground=tuple(term['ground']), layers=layers,
+                escape_w_m2=tuple(escape + [lw['ground_curved_w_m2']]),
+                escape_temperature_k=tuple(list(lw['gcm_layers']['temperature_k']) + [lw['ground_temperature_k']]),
+                half_levels=None if levels is None else tuple(levels['half_levels']))
+
+
+def infrared_terms(column=None, processes: int = PROCESSES, store=None) -> dict:
+    """The ledger's infrared alone, on the design column or on another (design_column): the parts of a ledger's
+    product that its infrared needs, in the ledger's own form and rounding, so that infrared_on_levels lays them
+    on a level set. `column` records the column and the stored cases it is built from, `shells_w_m2` the shells'
+    edges, and `longwave` the outgoing infrared through flat layers and through spherical shells, the cone and the
+    curved escape by GCM layer and by shell, and the ground's share (outgoing_infrared). The line optics are computed
+    anew on `processes` processes and held in single precision, as the ledger's cache holds them: the ledger's own
+    cache of a column's optics on Terluna's drive is passed by, read and written by `longwave_optics` alone, while
+    the line model keeps and fills its table of CO2 nodes as ever (atmosphere/radiative_convective/cache). A stored
+    case this tree lacks is taken from the lab's store (stored_cases_from_the_store). The lab's own: `ledger`
+    computes these lines beside the sunlight, which a column other than the design's takes from the sky model's
+    solver; the net of the geometry, which sets the sunlight against the infrared, is left to it."""
+    from atmosphere.radiative_convective import optics
+    from illumination.surface_light import model as surface
+    column = column or design_column()
+    stored_cases_from_the_store(column, store)
+    col, air_spec, _, built_from = surface.build(column)
+    R = column.planet.radius_m
+    edges, p_edges = R + np.asarray(col['z_m'], float), col['p_pa']
+    nu, tau = optics.optical_depth(col, replace(optics.LONGWAVE, processes=processes))
+    lw = outgoing_infrared(nu, tau.astype(np.float32).astype(float), edges, col['layer_t_k'], float(col['t_k'][0]))
+    lw_cone = lw['layers']['sphere'] - lw['layers']['sphere_shallow']
+    lw_curved = lw['layers']['sphere_shallow'] - lw['layers']['flat']
+    mass = col['layer_mass_kg_m2']
+    water = mass * water_fraction(col['layer_x_h2o'], air_spec.molar_mass)
+    weights = onto_gcm_layers(np.diag(mass), p_edges)                 # each shell's mass in each GCM layer
+    layer_t = (weights @ col['layer_t_k']) / weights.sum(1)
+    out = dict(
+        schema=INFRARED_SCHEMA, world=WORLD, column_name=column.name,
+        evidence=('A runnable calculation of the infrared that leaves the top of one clear, cloudless global-mean '
+                  f'column ({column.surface_temperature_k:g} K at the ground; column.source), through flat layers and '
+                  'through the same layers as spherical shells: isothermal layers over a black ground, without '
+                  'refraction and without empirical check. The column\'s line-by-line optics from '
+                  f'{optics.LONGWAVE.nu_min:g} to {optics.LONGWAVE.nu_max:g} cm-1 are computed anew. The sunlight of '
+                  'the same column is the ledger\'s, which this product leaves out.'),
+        column=dict(
+            source=dict(
+                surface_temperature_k=column.surface_temperature_k, dry_pressure_pa=column.dry_pressure_pa,
+                stored_cases={name: float(w) for name, w in column.stored}, stored_case_tables=built_from,
+                construction=('illumination/surface_light/model.py build(): the moist adiabat from the ground with '
+                              'Manabe-Wetherald humidity up to the tropopause, and above it the middle atmosphere\'s '
+                              'solved temperatures and trace gases of the stored cases, weighted as given, with the '
+                              'tropopause pressure weighted in its logarithm')),
+            temperature_k=dict(ground=float(col['t_k'][0]), tropopause=float(np.interp(
+                -math.log(col['tropopause_pa']), -np.log(col['p_pa']), col['t_k']))),
+            tropopause_pa=float(col['tropopause_pa']),
+            mass_kg_m2=dict(sphere=float(mass @ ((0.5 * (edges[1:] + edges[:-1])) / R) ** 2), flat=float(mass.sum())),
+            water_kg_m2=float(water.sum()), surface_pressure_pa=float(col['surface_pressure_pa'])),
+        shells_w_m2=dict(
+            reading_rule='The edges of the column\'s 100 shells, bottom-up, by height and by pressure.',
+            height_edges_km=list((edges - R) / 1e3), pressure_edges_pa=list(p_edges)),
+        longwave=dict(
+            reading_rule=('The infrared leaving the top of the column (clear sky, its temperatures), W/m2 per square '
+                          'metre of ground: through flat layers, and through the same layers as spherical shells, '
+                          'which lose more infrared by their geometry: the shells\' widening (cone) and the escape below '
+                          'the horizontal past the Moon\'s limb (curved). By GCM layer (top first) and by shell '
+                          '(bottom-up) each with its temperature, so a model may scale them with its own; the ground\'s '
+                          'share apart.'),
+            olr_w_m2=dict(flat=lw['flat'], sphere=lw['sphere'], sphere_shallow=lw['sphere_shallow']),
+            cone_w_m2=float(lw_cone.sum()), curved_w_m2=float(lw['sphere_shallow'] - lw['flat']),
+            ground_curved_w_m2=lw['ground']['sphere'] - lw['ground']['flat'], ground_temperature_k=float(col['t_k'][0]),
+            gcm_layers=dict(temperature_k=layer_t, cone=onto_gcm_layers(lw_cone[:, None], p_edges)[:, 0],
+                            curved=onto_gcm_layers(lw_curved[:, None], p_edges)[:, 0]),
+            shells=dict(temperature_k=col['layer_t_k'], cone=lw_cone, curved=lw_curved)),
+        producer=dict(domain='climate', files={f'gcm/{Path(__file__).name}': digest(__file__)}))
     return rounded(out)
 
 

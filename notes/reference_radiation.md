@@ -474,6 +474,15 @@ The design column is defined in `illumination/surface_light/model.py:103-111`:
 - sunlight through the titania stack × 0.95;
 - ground albedo 0.1.
 
+**A column at another ground temperature** (`design_column`, in the lab since 10 December 2026, from Terluna at
+33652197). The same construction from another ground: the moist adiabat from that ground with Manabe–Wetherald
+humidity to the tropopause, and above it the upper air of the two stored cases that bracket the ground's temperature
+among 268, 278, 288, 298 and 308 K, weighted linearly, with the tropopause's pressure weighted in its logarithm. The
+column at 301.0 K takes 0.7 of the case at 298 K and 0.3 of the case at 308 K: 124,478 Pa at the surface, 331.5 kg/m²
+of water, a tropopause at 11,453 Pa and 181.8 K, and a top at 587 km. The lab's tree holds the cases at 288 and 298 K;
+the case at 308 K is read from the lab's store (`lab/data/manifest.toml`), and the cases at 268 and 278 K are
+Terluna's alone.
+
 ### 2.2 Method
 
 1. **Optics** (twilight.py:84-141, 210-228).
@@ -731,11 +740,13 @@ ledger's terms.
   The lab's Open Moon runs read a later table than this ledger's (`twilight.dat`, sha256 a74f3d64…6646): Terluna's
   ledger of 19 October 2026 on the design column at 301.0 K (`climate/results/gcm/twilight_301k.json` at 33652197 on
   `domain/climate`), laid on fifteen levels, with the cone and the curved escape together in each longwave row, 19.851
-  W/m² in sum. The lab's tree lacks what built it, the middle atmosphere's stored case at 308 K and the later
-  `twilight.py` with its column by ground temperature and its laying on level sets. Its longwave part was rebuilt in
-  the lab on 2026-12-10 from that stored case and the lab's copy of the line model, and returns the table's sixteen rows
-  within 0.00002 W/m² (`lab/validation/curved_escape.json`, `method_checks`); `python/climate/gcm/curved_escape.py`
-  holds the laying of shells on a level set.
+  W/m² in sum. Since 10 December 2026 the lab holds the builder of that table (section 3, "The lab's builder"):
+  `levels_ledger` and `table_terms` return it byte for byte from Terluna's ledger, which the lab keeps in its store.
+  The stored cases and the lab's copy of the line model returned its sixteen longwave rows within 0.000023 W/m² in
+  the reading of the curved escape (`lab/validation/curved_escape.json`, `method_checks`); `infrared_terms` holds
+  that rebuild, and its test bounds each row at 0.0001 W/m² where the line model's inputs stand
+  (`python/climate/tests/test_twilight_levels.py`). `python/climate/gcm/curved_escape.py` lays a column of the model
+  itself on the ledger's shells.
 - **Shortwave**, at the end of `swr` (`twilight_term`, 371-413):
   - The elevation comes from `gmuz`; the `solang` edit keeps the cosine below the horizon (356-364). The terms are
     interpolated linearly in elevation and scaled by zsun = gsol0·gdist2.
@@ -803,6 +814,31 @@ ledger's terms.
 
 The README's "2.5 minutes" for `ledger` dates from the first ledger, which had 1,504 channels.
 
+**The lab's builder** (2026-12-10; `python/climate/gcm/twilight.py`, the port from Terluna at 33652197). What the lab
+runs of the chain without numba, and what it reads in its place:
+
+| Piece | What it does | Reads | Cost |
+|---|---|---|---|
+| `design_column`, with `surface_light/model.py` `build` | The design column at a ground temperature, from the stored cases that bracket it | The stored cases at 288 and 298 K in the tree; the case at 308 K from the store (`STORE_CASES`) | Under a second |
+| `infrared_terms` | The ledger's infrared alone for a column, in the product's form: the outgoing infrared flat and as shells, the cone and the curved escape by shell and by layer | The line model's inputs (`atmosphere/radiative_convective/inputs`) | 7 to 14 s of optics on 6 processes and about 30 s of tracing on one, a column. The ledger's drive cache is passed by, and the line model's CO2 node table is read and filled (`atmosphere/radiative_convective/cache/nodes`) |
+| `levels_ledger`, `terms_on_levels`, `infrared_on_levels` | A ledger's terms by shell shared among another level set's layers, with the checks against the ledger's own ten | A ledger's product | Under a second |
+| `table_terms`, with the lab's writer (`lab/worldlab/exoplasim.py`, `Ledger`, `twilight_table`) | The fields and the text of `twilight.dat`, in the curved or the full mode | A ledger's product, on its ten levels or laid on a set | Under a second |
+
+Three files stay Terluna's, kept in the lab's store with their entries in `lab/data/manifest.toml`. The ledger of
+the 301.0 K column (`twilight_301k.json`, 817,521 bytes, sha256 01c6eb85…a454) holds the sunlight's terms, which take
+the sky model's solver under numba, a package the lab's environment lacks, with the fine optics and the sky batches
+of that column: about 39 minutes on 6 threads for the scattering (2,346 s by the ledger's own count) and 6 to 9
+minutes for the ledger's step by Terluna's logs. The stored case at 308 K, in two files
+(`moon_1.2atm_titania_stack_ts308.csv` and `.json`, 24,033 and 1,682 bytes), took 681 s on four cores in Terluna; the
+lab's tree holds the middle atmosphere's solver without the runner of its cases. Terluna's product of the ledger laid
+on fifteen levels (`twilight_301k_l15.json`) needs no copy: `levels_ledger` returns its three blocks of terms and its
+checks, from which the table is written, while its `ledger`, `levels`, `evidence`, `reading_rule` and `producer` are
+the lab's own. Left in Terluna:
+`ledger`, the optics and the sky batches for a column other than the design's with their cache keys, the completion of
+the solver's scattering orders, and the command line's `--ts` and `levels`. The tests rebuild the design case's table
+from the ledger in the tree anywhere, the Open Moon runs' table from the store's ledger where the store holds it, and
+the sixteen longwave rows of the 301.0 K column where the line model's inputs stand as well.
+
 **Modules** (Terluna package paths, to go under `python/`):
 
 | Package | Files | Role |
@@ -828,6 +864,7 @@ The README's "2.5 minutes" for `ledger` dates from the first ledger, which had 1
   - `middle_atmosphere.json`;
   - `profiles/moon_1.2atm_titania_stack.csv` and `_ts298.csv`;
   - `cases/moon_1.2atm_titania_stack.json` and `_ts298.json`.
+  - For the design column at 301.0 K, `_ts308.csv` and `_ts308.json` as well, which the lab keeps in its store.
 - `protection/spectra/shield_transmission.json` (climate.py:25-45).
 - `protection/transmission/results/uv_transmission.json`. It is hashed into the fine-optics key
   (solved_optics.py:35-66).

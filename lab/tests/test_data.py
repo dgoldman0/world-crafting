@@ -117,13 +117,15 @@ def test_every_entry_records_its_licence_credit_and_one_source_for_each_file():
 
 
 def test_the_manifest_holds_the_seeds_pins_and_the_data_a_stages_tool_names_alone():
-    """Every entry is a pin the seeds name or the data a stage's tool names by its entry, stage 9's water lines."""
+    """Every entry is a pin the seeds name or the data a tool names by its entry: stage 9's water lines, and what the
+    curved-air ledger's builder reads of Terluna's, its ledger on the 301.0 K column and the stored case at 308 K."""
     from atmosphere.waterworlds import hitemp
+    from climate.gcm import twilight
     seeds = {p.name for p in _seed_pins()}
     assert seeds == {'tsis1-hsrs-stride100', 'lola-ldem16-grail-jggrx0420a',
                      'terluna:protection/spectra/shield_transmission.json',
                      'terluna:climate/gcm/products/climatology_A28_dim5_moon.npz'}
-    assert set(MANIFEST.entries) == seeds | {hitemp.ENTRY}
+    assert set(MANIFEST.entries) == seeds | {hitemp.ENTRY} | set(twilight.STORE_ENTRIES)
     for pin in _seed_pins():
         assert MANIFEST.files(pin)
 

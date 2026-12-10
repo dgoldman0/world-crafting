@@ -478,8 +478,9 @@ ledger, as before (`lab/design/terluna_fixes.md`, row 10). The ledger itself is 
 - At the writer's defaults a run with the twilight and the clear-sky diagnostic, as `exoplasim/defaults` has it,
   counts the night's twilight twice, as every Terluna run with the twilight before 8 November did.
 - Untested anywhere: a run past the tests' 96 steps; a run restarted with either switch on, though the patches keep
-  nothing between steps that the next step reads; a ledger on a level set other than the released ten, which the
-  lab has yet to compute; ranks other than four; and PlaSim compiled in single precision.
+  nothing between steps that the next step reads; either switch in a test on a ledger laid on a level set other
+  than the released ten, which the lab's tool lays since 10 December 2026 (`python/climate/gcm/twilight.py`,
+  `levels_ledger`); ranks other than four; and PlaSim compiled in single precision.
 
 **Choices made in the port,** where the lab's form differs from Terluna's or the design left it open:
 
@@ -2306,6 +2307,20 @@ longwave correction state the half levels their rows are laid on (`Ledger.half_l
 on a generated set it refuses a calibration that states none. A calibration fitted on one set and read on
 another lies outside its envelope (registry `exoplasim-longwave-fit`, `exoplasim-rain-births`).
 
+**The ledger on a set** (`python/climate/gcm/twilight.py`, since 10 December 2026, from Terluna at 33652197).
+`levels_ledger` shares a ledger's terms by shell among a set's layers by their overlap in σ, as the ledger shares
+them among the released ten, and `table_terms` gives six of the eight fields of `Ledger` from the laid product,
+all but the two slant factors: the curved light and the curved escape, with the shells' widening in each layer's
+sunlight and escape in the `full` mode that Terluna's runs have read since 14 October 2026. From Terluna's ledger on its design column at 301.0 K, which
+the lab keeps in its store (`lab/data/manifest.toml`), laid on the Open Moon's fifteen levels, the writer returns
+the `twilight.dat` that the lab's Open Moon runs read (sha256 a74f3d64…6646) byte for byte, and from the ledger in
+the lab's tree on the released ten it returns the design case's table below. `infrared_terms` computes the
+longwave rows anew from the line model for a design column at a given ground temperature (`design_column`): for
+the 301.0 K column that rebuild stood within 0.000023 W/m² of the table's rows in the reading of the curved escape
+(`lab/validation/curved_escape.json`, `method_checks`), and the tool's test bounds a row at 0.0001 W/m². The
+sunlight of a ledger takes the sky model's solver under numba, a package the lab's environment lacks, so a ledger
+on another column is Terluna's to make.
+
 **The restart** (`levels.carry_restart`). PlaSim reads a restart by its records' names and takes each field at
 the size of its own level count, so a restart from one set starts a run on another once it is carried there.
 σ counts the air's mass, and the carry is a conservative remap in σ: each old layer's profile is reconstructed
@@ -2391,7 +2406,7 @@ anew. A record sized like a field by level that the carrier's lists leave out st
 - the refusals at T42 and at five levels, where Terluna ran T21 alone;
 - the calibrations by layer keyed to stated half levels and refused elsewhere, where Terluna's runner also
   carried a ten-level correction and ledger onto a new set (`levels_product`); the lab lays or fits each on
-  the run's own set;
+  the run's own set, the ledger by `twilight.levels_ledger` since 10 December 2026;
 - the carrier's horizontal sizes read from the restart's own `nrsp`, `nlat` and `nlon`, where Terluna's holds
   T21's 506 and 2,048, and a carried restart written to a new path alone;
 - Terluna's command line, with its heights at 51 km, left there: the lab's runner will call the carrier.
@@ -2427,7 +2442,9 @@ sunlight added to the ground and to each layer, top first, per unit sunlight at 
 infrared each layer and the ground lose to space (W/m²); the temperatures that infrared is given at.
 `lwcorr.dat` holds three rows of 11 values, the extra escape over land and over sea (W/m², top layer
 first, ground last) and the temperatures they are given at. Both were written by Terluna's runner from
-`climate/results/gcm/twilight.json` and `longwave_A28_corrected_970_heating.json` at 186b294.
+`climate/results/gcm/twilight.json` and `longwave_A28_corrected_970_heating.json` at 186b294. The lab's writer
+returns this `twilight.dat` byte for byte from that ledger through `twilight.table_terms` in the `full` mode
+(`python/climate/tests/test_twilight_levels.py`).
 
 ## Provenance of runs
 

@@ -519,6 +519,7 @@ Later:
 - Surface geometry beyond a height image over a gravity field and a global ocean: heights measured from an
   equipotential already, as MOLA's MEGDR topography is, idealized continents and designed height fields.
 - A rule that places a world's level heights from its boundary layer's depth, where today a study states them
-  ("The levels", above), and the ledger's GCM terms computed on a generated set, where the ledger's producer
-  computes them on PlaSim's ten.
+  ("The levels", above), and a ledger solved for a column of the lab's own, where the lab lays Terluna's ledger on
+  a generated set (`python/climate/gcm/twilight.py`, `levels_ledger`, since 10 December 2026) and its sunlight
+  takes the sky model's solver under numba.
 - Scenarios that change in time, such as a shield dimming over years.
