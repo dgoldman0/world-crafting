@@ -1,0 +1,191 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules of the finer-grid test of the Open Moon's damping: the three forms of the horizontal diffusion at T42 under the physics' step, with the nonlocal boundary layer, at the shield's full light under the fitted table, from one common spin-up, run unattended as one chain. Fixed here before the chain starts",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "rules, with no reading of a T42 run but the three smoke runs of the chain on a few steps. Whatever the chain gives is a sensitivity of one model on fifteen levels and states nothing measured about the Moon",
+ "why": "at T21 the climate moves 2.5 K between the diffusion at ten times its stated times and at the stated times, and only the stated times give the Earth control's tail (lab/design/gap_series.md, section 39 and its addendum; lab/design/gcm_finer_grid.md). On a grid twice as fine the diffusion acts on smaller scales: if the forms then agree, the finer run says which T21 form stands nearer the model's own answer",
+ "the_runs": {
+  "tag": "[read; code]",
+  "grid_and_step": "T42 (64 rows) on the Open Moon's fifteen levels; a step of 14.4 minutes, 864 s, for the air, the ground and the Sun alike (NDYNSTEP = 1); 2,980 steps a model day, 35,760 a model year and a record every 298 steps, ten a model day of 71.5 hours, as at T21. The advective limit is 47.9 m/s",
+  "the_three_forms": {
+   "t42_plasim": "PlaSim's conversion (NDAMPTIME = 0): each time of the diffusion acts over 27.32 times its statement; TFRC as `pbl_dyn` holds it",
+   "t42_ten": "patch 23's conversion (NDAMPTIME = 1) with each T42 time stated at ten times PlaSim's value: TDISSD, TDISSZ, TDISST and TDISSQ at 51,840, 259,200, 656,640 and 86,400 s on every level, 0.6, 3.0, 7.6 and 1.0 days; TFRC at 47,208,960 and 236,044,800 s",
+   "t42_stated": "patch 23's conversion at PlaSim's stated T42 times, 0.06, 0.3, 0.76 and 0.1 days for divergence, vorticity, temperature and humidity at n = 42; TFRC at 47,208,960 and 236,044,800 s",
+   "the_models_own_diffusion_at_t42": "fourth order (NDEL 4) from wavenumber 17 (NHDIFF 16), where T21 holds second order from wavenumber 16; the model's print in the smoke runs confirms NDEL 4, NHDIFF 16 and, in `t42_ten`, 0.6, 3.0, 7.6 and 1.0 days with the friction at 546.4 and 2,732 days"
+  },
+  "inputs": "every run takes the input files of the T21 run `pbl_dyn` (agents/settings_apart), each held to its recorded hash: the tables, the star's files, the rain law and every namelist but plasim_namelist, whose step, counts and damping lines the driver writes. The sunlight scale stays at 1.00 with no year-end rule; under that rule the T21 runs' scale never left 1.00. Fifteen levels at T42 run on rainmod's gamma of 0.01, the T21 runs' value, which under patch 14 sets the falling snow's sublimation; the model echoes it",
+  "the_surface": "the T21 runs' own two surface files, the turned Open Moon's, carried onto the finer Gaussian grid area for area, PlaSim's binary mask keeping the T21 mask's water share (land 0.6160 at T21 and 0.6158 at T42 in the smoke runs' record). The lab's scenario holds the Open Moon before its turn, so its geography tool makes no turned surface; and the carried surface holds the relief and the coasts fixed, so that the grid of the air is what changes",
+  "the_start": "cold, with one common spin-up of 20 model years under PlaSim's conversion with the nonlocal layer, from whose last restart the three forms branch; `t42_plasim` continues the spin-up's own form. Ground for the length [read]: Terluna's lunar cold start at T21 had its seas 87% frozen at first, the ice gone by year 3, 282 K at year 4 under an imbalance of 25 W/m2, and the climate settled within 0.3 W/m2 by year 27 (Terluna, climate/gcm/README.md), an e-folding time of about 5 years: 20 years leave about 1 W/m2, less than the 5.4 W/m2 the T21 runs' own start held, where 15 years would leave about 3",
+  "processes": "the spin-up on 16 processes, or on 8 where 16 find no room within 90 minutes; the three forms side by side on 8 processes each where the load leaves room for 24, and on 4 each otherwise, one count for the three"
+ },
+ "the_chain": {
+  "tag": "[code]",
+  "driver": "lab/tools/finer_grid_chain.py at a01e6df, sent to the compute machine by lab/tools/send_checkout.sh and run from that copy; work folder agents/finer_grid in the machine's store, with status.json, chain.log, chain.exit and the run folders under runs/",
+  "stages": [
+   "1 the timing test: one model day from a cold start on 4, 8 and 16 processes; it gives the seconds a model day and the projection of the whole",
+   "2 the spin-up, 20 model years",
+   "3 the three forms to year 7",
+   "4 the three forms on to year 10"
+  ],
+  "gates": "a stage fails where a segment aborts, ends with another exit status than 0, or holds a 71.5-hour mean wind above 90% of the advective limit of its step; a failed stage starts once more from its own start at 12 minutes (57.5 m/s, 3,576 steps a model day), its folders renamed aside and kept, and the later stages keep that step; a second failure ends the chain. Where the projection after stage 1 puts the spin-up and the forms beyond 20 wall hours, the chain ends stage 3 at year 7 and leaves stage 4. Before each stage the driver waits while the one-minute load with the stage's processes would pass 28; before each segment it stops where less than 100 GB of disk would stay free. The chain ends where the spin-up's last year stands below 290 K at the surface. A STOP file ends it at the next segment's boundary",
+  "exit_codes": {
+   "0": "every stage finished, the forms at year 10",
+   "1": "the forms finished at year 7; stage 4 was left, the projection standing beyond 20 hours",
+   "2": "a STOP file",
+   "3": "the disk would fall under 100 GB free",
+   "4": "a second failure of a stage (abort or winds)",
+   "5": "a build or the preparation failed",
+   "6": "an error of the driver or a signal to it",
+   "8": "the load left no room within the longest wait of 10 hours",
+   "9": "the spin-up ended below 290 K at the surface; the forms were left unrun"
+  },
+  "smoke_runs": "three runs of the whole chain on a few steps (agents/finer_grid_smoke, _smoke2 and _smoke3) in place of a reviewer's reading: the builds for 4, 8 and 16 processes, the cold start, the restarts, the three forms and both later stages ran at T42 and each ended with code 0; the first showed the wind reading failing in ExoPlaSim's postprocessor where the winds are asked for alone, which the second and third, after the fix, read at 31% of the limit"
+ },
+ "readings": {
+  "tag": "[prop] made in a later turn, after the chain has ended; no reduction runs tonight",
+  "by_year": "the yearly reduction of the T21 work (reduce_year.py, which takes its sizes from each file) and its readings of section 39 for the three T42 runs, beside the T21 runs `pbl_dyn`, `both10_dyn` and `nofactors_dyn`: the surface, the net flux at the top and its terms, the middle air's relative humidity at sigma 0.317, 0.437 and 0.567, the vapour, the rain, the response and the clear sky",
+  "restated_for_the_grid": "the two cells from the zonal-mean mass streamfunction on 64 rows, in 10^9 kg/s as at T21; the polar wave of zonal wavenumber 1 on the rows nearest 86 degrees, rows 2 and 63 of 64 at 85.1 degrees, where T21 read rows 1 and 32 at 85.8 degrees; the kinetic spectrum by total wavenumber from 1 to 42, with the T21 tail ratio kept on its own wavenumbers (mean of n = 18 to 21 over mean of n = 8 to 12) and a T42 tail ratio beside it (mean of n = 38 to 42 over mean of n = 8 to 12), the slopes over n = 8 to 16, 17 to 21 and 34 to 42, and the marks of piled energy of lab/validation/diffusion_sized_spectra_rules.json applied at n = 42",
+  "window": "the last model year the three forms share, year 10 or year 7, and the mean of the last two"
+ },
+ "outcomes": {
+  "tag": "[prop] fixed here",
+  "the_t21_partners": {
+   "year_7_surface_k": {
+    "pbl_dyn": 298.17,
+    "both10_dyn": 297.93,
+    "nofactors_dyn": 296.53
+   },
+   "year_10_surface_k": {
+    "pbl_dyn": 297.52,
+    "both10_dyn": 297.24,
+    "nofactors_dyn": 294.69
+   },
+   "year_10_net_flux_w_m2": {
+    "pbl_dyn": -1.51,
+    "both10_dyn": -1.61,
+    "nofactors_dyn": -3.83
+   },
+   "year_10_relative_humidity_sigma_0437": {
+    "pbl_dyn": 0.501,
+    "both10_dyn": 0.483,
+    "nofactors_dyn": 0.377
+   },
+   "year_10_cells_north_south_1e9_kg_s": {
+    "pbl_dyn": [
+     50.9,
+     52.6
+    ],
+    "both10_dyn": [
+     55.8,
+     57.7
+    ],
+    "nofactors_dyn": [
+     67.5,
+     78.4
+    ]
+   },
+   "years_6_to_10_tail_ratio_sigma_021_044_086": {
+    "pbl_dyn": [
+     0.631,
+     0.669,
+     0.828
+    ],
+    "both10_dyn": [
+     0.496,
+     0.57,
+     0.716
+    ],
+    "nofactors_dyn": [
+     0.136,
+     0.223,
+     0.312
+    ]
+   }
+  },
+  "the_forms_agree": "`t42_stated` and `t42_plasim` stand within 0.5 K of each other in the global surface of the last year, within 0.03 in the relative humidity at sigma 0.437 and within 15% in each cell. At T21 they stand 1.64 K apart in year 7 and 2.82 K in year 10, 0.12 apart in the middle air and 33% and 49% in the cells",
+  "agreement_is_an_outcome": "agreement of the three T42 forms is itself an outcome: the T42 climate is then the reference that the three T21 forms are set beside",
+  "the_forms_still_part": "`t42_stated` and `t42_plasim` stand more than half the T21 difference apart in the same year, 0.82 K in year 7 or 1.41 K in year 10: the dependence belongs to the diffusion and the finer grid leaves it standing. Between the two bounds the forms part by less, and the outcome is stated with its numbers",
+  "the_finer_run_sides_with_a_t21_form": "where the forms agree, their mean is set beside each T21 form by the readings that part the T21 forms and depend least on the start: the middle air's relative humidity (0.50, 0.48 and 0.38 at 27.32 times, ten times and the stated times), the two cells (50.93, 52.62; 55.84, 57.75; 67.53, 78.42) and the kinetic tail ratio on n up to 21 (0.63, 0.67, 0.83; 0.50, 0.57, 0.72; 0.14, 0.22, 0.31). The finer run sides with the stated times where its middle air reads below 0.43 and each cell above 60 x 10^9 kg/s, and with the weaker pair where its middle air reads at or above 0.45 and each cell below 60; within the pair, ten times and 27.32 times stand 0.02 apart in the middle air and 10% in the cells, so the spectrum's tail ratio on n up to 21 parts them, the nearer T21 form at two levels of three taking it. The surface is read beside them with its caution: the T42 runs come from a cold spin-up and the T21 runs from a warmer start, so a T42 surface within 0.5 K of one T21 form counts only where the other readings agree",
+  "away_from_all_three": "a T42 state away from all three T21 forms is an outcome of its own: the finer grid changes the step and the share of rain that resolved ascent makes, each apart from the diffusion"
+ },
+ "predictions": {
+  "tag": "[calc] written before the chain starts; the results test them",
+  "1_the_spread_shrinks": {
+   "reading": "the global mean surface of the last year, `t42_plasim` less `t42_stated`",
+   "predicted": "below half the T21 difference of the same year: 1.41 K at year 10 (0.82 K at year 7)",
+   "expected": "0.7 K or less",
+   "basis": "at the stated T42 times the wavenumber 21 is damped over 219 days, where T21's stated times damp it over 1.1 days and PlaSim's conversion at T21 over 30: the scales on which the T21 forms differ are left nearly free by all three T42 forms"
+  },
+  "2_ten_times_stays_with_plasims_conversion": {
+   "reading": "the last year's surface, `t42_plasim` less `t42_ten`",
+   "predicted": "within 0.3 K",
+   "expected": "within 0.2 K",
+   "basis": "at T21 the two stand 0.28 K apart in year 10 and 0.24 K in year 7"
+  },
+  "3_the_middle_air": {
+   "reading": "relative humidity at sigma 0.437, global mean, last year, `t42_plasim` less `t42_stated`",
+   "predicted": "below 0.06",
+   "expected": "0.03 or less",
+   "basis": "at T21 the two stand 0.124 apart"
+  },
+  "4_the_cells": {
+   "reading": "each cell of `t42_stated` over that of `t42_plasim`, last year",
+   "predicted": "within 20%",
+   "expected": "within 10%",
+   "basis": "at T21 the stated times hold the cells 33% and 49% stronger"
+  },
+  "5_the_net_flux": {
+   "reading": "the net flux at the top in the last year, `t42_stated` less `t42_plasim`",
+   "predicted": "within 1.2 W/m2",
+   "expected": "within 0.6 W/m2",
+   "basis": "at T21 the two stand 2.32 W/m2 apart in year 10"
+  },
+  "6_the_step_holds": {
+   "reading": "the chain's gates",
+   "predicted": "no segment holds a 71.5-hour mean wind above 90% of the limit at 14.4 minutes, and the chain ends with code 0 or 1 at that step",
+   "expected": "largest winds of 60% to 85% of the limit",
+   "basis": "the thirty-year check at T21 reached 82% of the same wind's limit"
+  },
+  "7_the_spin_up": {
+   "reading": "the global mean surface of the spin-up's twentieth year, as the driver reads it",
+   "predicted": "at or above 294 K and at or below 300 K",
+   "expected": "296 to 299 K",
+   "basis": "the T21 runs under PlaSim's conversion with the layer head for 296.3 K by their own line; Terluna's cold start settled by year 27"
+  },
+  "8_the_finer_run_sides_with_the_weaker_pair": {
+   "reading": "the three T42 forms' mean relative humidity at sigma 0.437 and their cells, last year",
+   "predicted": "the middle air at or above 0.45 and each cell below 60 x 10^9 kg/s",
+   "expected": "the middle air 0.47 to 0.52",
+   "basis": "a diffusion that leaves the T21 scales nearly free stands nearest T21's weakest damping; this is the outcome risk 4 of the sizing note names, and the forms' spread by year 3 to 5 is read beside it"
+  },
+  "9_the_cost": {
+   "reading": "the timing test's minutes a model year and the chain's wall time",
+   "predicted": "17 to 68 minutes a model year on 4 processes, and the whole within 20 wall hours",
+   "expected": "about 34 minutes; 4.7 hours for the spin-up on 16 processes and 3.8 to 6.7 for the forms",
+   "basis": "lab/design/gcm_finer_grid.md, section 2"
+  },
+  "grading": {
+   "the_forms_agree_and_side": "predictions 1, 3 and 4 hold within the bounds of `the_forms_agree`: the T42 climate is the reference, and prediction 8 says which T21 form it stands beside. With the weaker pair, the cooling and drying of the stated times at T21 read as the coarse grid's; with the stated times, they read as the model's own answer",
+   "the_forms_part_as_at_t21": "prediction 1 fails: the dependence on the diffusion's times stands on the finer grid too, and the choice among the T21 forms rests on section 39 and its addendum",
+   "between": "prediction 1 holds and the bounds of `the_forms_agree` fail: the finer grid reduces the dependence and keeps a part; the outcome is stated with its numbers, and risk 4's fourth run, T42 with the T21 damping on the shared scales, is the reading that would separate the grid from the diffusion",
+   "a_chain_that_ends_early": "codes 4, 8 and 9 and a stop are outcomes of the chain alone; the test is then read as far as it ran"
+  }
+ },
+ "limits_known_beforehand": [
+  "one realization of each form; a cold start with a spin-up of 20 years, so the three forms branch from a state that still adjusts, and each difference is a difference of adjusting runs",
+  "the T21 partners came from another start, so a T42 state is set beside them by readings that depend least on the start",
+  "the model's own diffusion at T42 is of another order and other times than at T21, and leaves the T21 scales nearly free in all three forms (the sizing note's risk 4)",
+  "the surface is T21's carried to the finer grid, so the finer relief and coasts stay out of the test",
+  "lwcorr.dat was fitted on a T21 state; every T42 form shares it, and its standing on a T42 state is unread",
+  "the step, the resolved share of the rain and the boundary layer's constants change or stay with the grid apart from the diffusion",
+  "the driver reads each segment's winds and surface by ExoPlaSim's postprocessor; a reading that fails is counted in the status and leaves the abort's gate standing"
+ ],
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "load_beforehand": "9.31 of 32 over one minute, 4 GB of 122 in use, 629 GB of disk free (2026-12-10T22:49Z)",
+  "approved_cost": "about 3.6 hours for the spin-up and 6.7 hours for the three runs to year 10, within a factor of two, and about 50 GB in all; the spin-up of 20 years in place of 15 puts its estimate at 4.7 hours and the disk near 55 GB",
+  "expected_end_by_stage": "stage 1 within 30 minutes of the launch; stage 2 about 4.7 hours after it starts (3.3 to 9.3), its start waiting on the load; stage 3 about 2.7 hours on 8 processes each or 4.7 on 4 each; stage 4 about 1.2 or 2.0 hours more"
+ },
+ "driver_sha256": "d2f7e64df931272418b421a710d59ab32b01c23f13cca34a1f9902cb059060dc"
+}
