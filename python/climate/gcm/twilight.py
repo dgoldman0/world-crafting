@@ -43,7 +43,9 @@ Terluna's file named its research drive. PlaSim's clear sky, which the product s
 gravity and surface pressure from the column and keeps the Rayleigh and water multipliers of Terluna's design run; the
 terms a model reads are formed without it. The lab's builder (lab/worldlab/curved_air.py) forms a column from a world
 and a scenario of the lab, solves the upper-air cases the tree lacks, files the ledger as a product of the lab's store
-and lays it on a run's levels (levels_ledger, table_terms). `infrared_terms` computes the infrared alone.
+and lays it on a run's levels (levels_ledger, table_terms). `infrared_terms` computes the infrared alone. The
+tools' tree holds the stored cases at 288 and 298 K, so the commands above serve the design column and a column
+between those two; a column on another case is the builder's, which names the case it solved to the column builder.
 """
 from __future__ import annotations
 

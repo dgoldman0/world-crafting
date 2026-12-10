@@ -434,7 +434,7 @@ Finding:
 
 Finding:
 - The ledger's sky-batch cache key and its input record hash `solved_transport.py` and
-  `solved_optics.py`, but not `solver.py` (`twilight.py`, `sky_batches`; `twilight.json` `inputs`).
+  `solved_optics.py` and leave `solver.py` out (`twilight.py`, `sky_batches`; `twilight.json` `inputs`).
 - The file from Terluna at 33652197, in the lab since 10 December 2026, hashes `solver.py` too (`sky_key`).
 - Yet `transport`, `ray_path`, `bracket` and `interpolate` live in `solver.py`.
 - At 186b294, `solver.py` is unchanged since commit 36f124e, so the cached batches match the code. A

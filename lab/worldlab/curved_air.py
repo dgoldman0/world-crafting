@@ -3,7 +3,11 @@ sunlight and its infrared against flat columns, which patch 07 of the lab's ExoP
 (lab/design/curved_air.md; PLAN.md on main, the direction of 10 December 2026).
 
     PYTHONPATH=lab:python <env>/bin/python -m worldlab.curved_air show moon/open-moon --ts 301
-    PYTHONPATH=lab:python <env>/bin/python -m worldlab.curved_air build moon/open-moon --ts 301 --processes 6
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=6 PYTHONPATH=lab:python \
+        <env>/bin/python -m worldlab.curved_air build moon/open-moon --ts 301 --processes 6
+
+A build runs its line optics on `--processes` processes and the sky's solver on $NUMBA_NUM_THREADS threads; the
+three variables ahead of it hold each process's linear algebra to one thread, as the lab's jobs do.
 
 The lab makes the table for a world from its own description of it. `plan` reads the world's radius and GM, the
 scenario's pressure, CO2 and filter, and the ground temperature a study states for its ledger, and forms the two
@@ -38,7 +42,6 @@ from __future__ import annotations
 import argparse
 import math
 import os
-import shutil
 import stat
 import sys
 import time
@@ -84,9 +87,10 @@ STORED_SPAN_K = (268.0, 308.0)                 # the span the middle atmosphere'
 SUN, FILTER = 'sun', 'titania_stack'           # the tools' sunlight (surface_light/model.py, SUNLIGHTS['design'])
 MOON_PREFIX = 'moon'                           # the column names to which the sky's fine optics give that sunlight
 AIR_TOLERANCE = 1.0e-4                         # mole fraction: the scenario's dry air against the tools' recipe
+TOOLS_CO2_PPM = 400.0                          # the CO2 of the tools' own columns and cases, whose names state none
 CASE_FIELDS = ('planet', 'dry_pressure_pa', 'shield', 'n2o_ppb', 'kzz_scale', 'surface_temperature_k')
-MINUTES = ('about 5 minutes on 6 processes for each upper-air case and 21 minutes on 6 threads for the optics, the '
-           'sky and the ledger, by the build of 10 December 2026 (lab/validation/curved_air_table.json)')
+MINUTES = ('by Terluna\'s record of its 301.0 K ledger on four threads, 681 s for each upper-air case, 2,346 s for the '
+           'sky\'s scattering and about 450 s for the optics and the ledger (lab/design/curved_air.md)')
 
 
 @dataclass(frozen=True)
@@ -161,7 +165,7 @@ def plan(world: dict, scenario: dict, ts_k: float | None = None) -> Plan:
         raise SpecError(f'{where}: the tools build air of Earth\'s oxygen pressure and argon share, from which the '
                         f'scenario\'s mole fractions stand off by {apart}')
     body = th.Planet(world['id'], float(world['body']['radius_m']), float(world['body']['gm_m3_s2']))
-    base = f'{world["id"]}_{pressure / 101325.0:.1f}atm'
+    base = f'{world["id"]}_{pressure / 101325.0:.1f}atm' + ('' if co2 == TOOLS_CO2_PPM else f'_co2_{co2:g}')
     kzz = mixing_scale(body.surface_gravity)
     day = derive.solar_day_days(world)
     cases = []
@@ -176,16 +180,22 @@ def plan(world: dict, scenario: dict, ts_k: float | None = None) -> Plan:
 
 
 def _tree_holds(case, surface) -> bool:
-    """Whether the tools' tree holds the case under its name. A case of that name whose summary states another
-    planet, pressure, filter, mixing or ground temperature is refused, since the name would then read two airs."""
+    """Whether the tools' tree holds the case under its name. The tree's cases were solved from the runner's own
+    definitions (middle_atmosphere/run.py, cases), so the plan reads one only where its case equals that
+    definition in every field, the planet's radius and GM and the CO2 among them, and the case's summary states
+    the same planet, pressure, filter, mixing and ground temperature. A case of the tree's name that differs is
+    refused, since the name would then read two airs."""
     if not surface.in_the_tree(case.name):
         return False
+    from atmosphere.middle_atmosphere import run as runner
+    defined = runner.cases().get(case.name)
     summary = stages.read_json(surface.MIDDLE / 'cases' / f'{case.name}.json')
     mine = dict(planet=case.planet.name, dry_pressure_pa=case.dry_pressure_pa, shield=case.shield,
                 n2o_ppb=case.n2o_ppb, kzz_scale=case.kzz_scale, surface_temperature_k=case.surface_temperature_k)
     apart = {k: (summary.get(k), mine[k]) for k in CASE_FIELDS if summary.get(k) != mine[k]}
-    if apart:
-        raise SpecError(f'{case.name}: the tree\'s case of that name states {apart} (its value, then the plan\'s)')
+    if defined != case or apart:
+        raise SpecError(f'{case.name}: the tree holds a case of that name solved from another definition '
+                        f'({apart or defined}), where the plan\'s is {case}')
     return True
 
 
@@ -304,7 +314,7 @@ def solve_case(case, out: Path, *, store: Path, processes: int, log=print) -> di
     tables = gas_tables.find(store, nodes='every')
     eq.SW_CONFIG = replace(eq.optics.SHORTWAVE, processes=processes)
     solver = eq.Solver(tables=gt.load(tables))
-    solver.lw = gt.Longwave.from_product(tables, beyond='refuse')
+    solver.lw = gt.Longwave(solver.lw.tables, beyond='refuse')         # the same tables, each layer held to their range
     for sub in ('profiles', 'cases'):
         (out / sub).mkdir(parents=True, exist_ok=True)
     start = time.time()
@@ -332,6 +342,7 @@ def build(store: Path, world: dict, scenario: dict, ts_k: float | None = None, *
     k = stages.key(gathered)
     target = folder(store, k)
     if (target / RECORD).is_file():
+        register(p, target / UPPER_AIR)
         return checked(target, k)
     partial = target.parent / f'.{target.name}.partial'
     partial.mkdir(parents=True, exist_ok=True)
@@ -369,7 +380,8 @@ def build(store: Path, world: dict, scenario: dict, ts_k: float | None = None, *
                for name in names},
         upstream=dict(gas_tables=sorted({s['gas_tables'] for s in solved.values()})),
         seconds=dict(seconds, processes=processes),
-        summary=dict(curved_escape_w_m2=lw['cone_w_m2'] + lw['curved_w_m2'] + lw['ground_curved_w_m2'],
+        solver=_solver_versions(),
+        summary=dict(curved_escape_w_m2=lw['cone_w_m2'] + lw['curved_w_m2'],            # the ground's share within
                      outgoing_infrared_w_m2=lw['olr_w_m2'],
                      curved_light_w_m2=product['gcm_term']['global_mean_w_m2'],
                      channels=product['channels']['count'], solved_channels=product['channels']['solved']))
@@ -380,7 +392,15 @@ def build(store: Path, world: dict, scenario: dict, ts_k: float | None = None, *
     partial.chmod(stat.S_IRWXU | stat.S_IRGRP | stat.S_IXGRP | stat.S_IROTH | stat.S_IXOTH)
     os.replace(partial, target)
     target.chmod(stat.S_IRUSR | stat.S_IXUSR | stat.S_IRGRP | stat.S_IXGRP | stat.S_IROTH | stat.S_IXOTH)
+    register(p, target / UPPER_AIR)                # the cases' files stand in the product from here on
     return checked(target, k)
+
+
+def _solver_versions() -> dict:
+    """The versions of the sky solver's compiler, which the header's environment leaves out."""
+    import llvmlite
+    import numba
+    return dict(numba=numba.__version__, llvmlite=llvmlite.__version__, threads=numba.get_num_threads())
 
 
 def show(store: Path | None, world: dict, scenario: dict, ts_k: float | None = None) -> dict:

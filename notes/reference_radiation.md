@@ -846,17 +846,20 @@ build of the Open Moon's product alone.
 | Package | Files | Role |
 |---|---|---|
 | `climate/gcm` | `twilight.py` | The ledger |
-| | `exoplasim_run.py` | Imported for `PRODUCTS` and `EXPERIMENTS`; it imports `plasim_ice_optics.py` at module level |
+| | `exoplasim_run.py`, `plasim_ice_optics.py` | Terluna's file imported its runner for `PRODUCTS` and `EXPERIMENTS`, and the runner the ice optics; the lab's file takes gravity and pressure from the column and imports neither |
 | | `plasim_shortwave.py` | `half_levels`, `net_flux`, `RCOEFF_PER_RAYSCALE` |
-| | `plasim_ice_optics.py` | Imported by `exoplasim_run.py` |
-| `illumination/sky` | `solved_optics.py` | `fine_optics` |
+| | `levels.py` | `check`, `plasim_half`, `full_levels`, for the laying on a level set |
+| `illumination/sky` | `solved_optics.py` | `fine_optics`, `inputs` |
 | | `solved_transport.py` | `solve`, `solar_table`; numba |
 | | `solver.py` | `bracket`, `interpolate`, `ray_path`, `transport`; numba |
+| | `solved_checks.py`, with `solved_sky.py`, `solved_reference.py` and `reference_mc.py`, which it imports | `finish_orders`, the completion of the scattering orders |
 | | `atmospheres.py`, `colour_matching.py` | Imported along the chain |
 | `illumination/cloud_light` | `model.py` | `MolecularColumn`, imported by `solved_optics.py` |
 | `illumination/surface_light` | `model.py` | `COLUMNS`, `build`, `sunlight`, `column_facts` |
 | `atmosphere/radiative_convective` | `climate.py`, `thermodynamics.py`, `spectroscopy.py`, `optics.py`, `shortwave.py`, `longwave.py`, `ck.py`, `fetch_inputs.py`, `inputs.json` | `ck.py` is imported through the middle atmosphere's `equilibrium.py` |
 | `atmosphere/middle_atmosphere` | `equilibrium.py`, `photolysis.py`, `chemistry.py`, `fetch_inputs.py`, `inputs.json` | Column build and photolysis optics |
+| | `run.py` | The runner of the upper-air cases: `cases`, `summarise`, `profile_rows`, which the lab's `solve_case` calls |
+| `atmosphere/radiative_convective` | `gas_tables.py` | `load`, `Longwave`: the solver's correlated-k tables from the lab's product |
 | `shared` | `constants.py`, `constants.json`, `provenance.py`, `external_inputs.py` | Constants, provenance, fetching |
 | `climate/tests` | `test_twilight.py`, `test_plasim_shortwave.py` | The second supplies `SIGMA` and `moist_column` |
 
@@ -866,7 +869,8 @@ build of the Open Moon's product alone.
   - `middle_atmosphere.json`;
   - `profiles/moon_1.2atm_titania_stack.csv` and `_ts298.csv`;
   - `cases/moon_1.2atm_titania_stack.json` and `_ts298.json`.
-  - For the design column at 301.0 K, `_ts308.csv` and `_ts308.json` as well, which the lab keeps in its store.
+  - For the design column at 301.0 K, the case at 308 K as well: the lab solves its own and keeps it in the
+    ledger's product (`lab/worldlab/curved_air.py`).
 - `protection/spectra/shield_transmission.json` (climate.py:25-45).
 - `protection/transmission/results/uv_transmission.json`. It is hashed into the fine-optics key
   (solved_optics.py:35-66).

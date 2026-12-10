@@ -33,8 +33,10 @@ store, so a machine that holds the code alone computes it and finds the product 
    it states none. The Open Moon's runs read a ledger at 301.0 K.
 2. `python -m worldlab.curved_air show <scenario> --ts <T>` gives the plan, the key and whether the store holds the
    product.
-3. Where it is missing, `python -m worldlab.curved_air build <scenario> --ts <T> --processes <n>` computes it. A
-   build stopped midway resumes from the cases, the optics and the sky batches it holds.
+3. Where it is missing, `python -m worldlab.curved_air build <scenario> --ts <T> --processes <n>` computes it,
+   with `NUMBA_NUM_THREADS=<n>` for the sky's solver and `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS` and
+   `MKL_NUM_THREADS` at 1, as the lab's jobs set them. A build stopped midway resumes from the cases, the optics
+   and the sky batches it holds.
 4. The caller of the case writer forms the run's calibrations with
    `curved_air.ledger(store, world, scenario, run, ts_k=<T>)`. It lays the product on the run's own level set, in
    under a second, and returns the writer's `Ledger`: the terms in the `full` mode, the half levels the writer
@@ -68,8 +70,9 @@ The caches of a column, about 1.0 GB, lie in `caches/curved-air/` of the store, 
 | The ground temperature | The study | The column, and the stored temperatures that bracket it |
 
 For the Open Moon the plan formed from `lab/worlds/moon` equals, field for field, the column that the tools'
-`design_column(301.0)` builds, and its case at 308 K equals the definition of Terluna's stored case [calc;
-`lab/tests/test_curved_air.py`].
+`design_column(301.0)` builds, and each of its cases equals the runner's own definition, the one from which
+Terluna's stored cases were solved [calc; `lab/tests/test_curved_air.py`]. A scenario of another CO2 takes column
+and case names that state it, so that no cache or stored case of the 400 ppm air serves it.
 
 ## What stays written into the tools
 

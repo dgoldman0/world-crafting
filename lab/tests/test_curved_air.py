@@ -1,9 +1,7 @@
 """Tests of the curved-air ledger as a product of the lab (worldlab/curved_air.py): the plan a world and a scenario
 of the lab give, what the plan refuses, the key, a product found and checked in a store, and the terms the writer
-takes on a run's levels, on small cases that run anywhere; a stand-in product holds the ledger in the tools' tree.
-Where the store holds the lab's own product of the Open Moon at 301.0 K, its record and its table are read, and
-where Terluna's checkout stands as well, the table is set beside Terluna's by the rules of
-lab/validation/curved_air_table_rules.json.
+takes on a run's levels, on small cases that run anywhere; a stand-in product holds the ledger in the tools' tree,
+and the build's filing is run with the tools' computations stubbed.
 """
 import copy
 import json
@@ -17,7 +15,6 @@ from climate.gcm import twilight as tw
 from worldlab import curved_air as ca
 from worldlab import derive, exoplasim as ex, stages
 from worldlab.data import DataError
-from worldlab.roots import root
 from worldlab.spec import LAB, Library, SpecError
 
 LIB = Library()
@@ -41,6 +38,9 @@ def test_the_open_moons_plan_is_the_design_column_from_the_labs_world():
     assert (w_cool, w_warm) == pytest.approx((0.7, 0.3)) and plan.to_solve == (warm,)
     assert (warm.shield, warm.kzz_scale, warm.co2_ppm, warm.dry_pressure_pa) == ('titania_stack', 36.0, 400.0, 121590.0)
     assert warm.day_days == pytest.approx(29.53059) and warm.surface_temperature_k == 308.0
+    # each case is the runner's own definition, the one the tree's cases were solved from
+    from atmosphere.middle_atmosphere import run as runner
+    assert runner.cases()[cool.name] == cool and runner.cases()[warm.name] == warm
     # without a temperature the ledger stands at the scenario's reference, 295.0 K, between two cases of the tree
     reference = ca.plan(MOON, OPEN_MOON)
     assert reference.ts_k == 295.0 and [where for _, _, where in reference.cases] == ['tree', 'tree']
@@ -79,12 +79,16 @@ def test_the_plan_refuses_a_sunlight_an_air_or_a_temperature_the_tools_leave_out
     # a case of the tree's name on another planet would read two airs under one name
     heavy = copy.deepcopy(MOON)
     heavy['body']['gm_m3_s2'] = 2.0 * MOON['body']['gm_m3_s2']
-    with pytest.raises(SpecError, match="the tree's case of that name states"):
+    with pytest.raises(SpecError, match='the tree holds a case of that name solved from another definition'):
         ca.plan(heavy, OPEN_MOON, TS)
-    # more CO2 is carried into the column and its cases, which the lab then solves under the same names
+    # more CO2 is carried into the column and its cases, which take names of their own and are the lab's to solve
     carbon = copy.deepcopy(OPEN_MOON)
     carbon['air']['co2_ppm'] = 800.0
-    assert ca.plan(MOON, carbon, TS).column.co2_ppm == 800.0
+    richer = ca.plan(MOON, carbon, TS)
+    assert richer.column.co2_ppm == 800.0 and richer.column.name == 'moon_1.2atm_co2_800_ts301'
+    assert [(case.name, case.co2_ppm, where) for case, _, where in richer.cases] == [
+        ('moon_1.2atm_co2_800_titania_stack_ts298', 800.0, 'solve'),
+        ('moon_1.2atm_co2_800_titania_stack_ts308', 800.0, 'solve')]
 
 
 def test_the_key_follows_the_plan_and_holds_on_the_same_plan():
@@ -161,4 +165,57 @@ def test_the_writer_takes_the_ledger_on_the_runs_levels_with_its_slant_factors(t
     assert np.allclose(ten.escape_w_m2[:10], np.add(lw['curved'], lw['cone']), atol=5e-5)
 
 
-needs_store = pytest.mark.skipif(root('store') is None, reason='the store is unset (lab/local.example.toml)')
+def test_a_build_files_the_cases_the_ledger_and_the_record_read_only(tmp_path, monkeypatch):
+    """The build's own steps, with the tools' computations stubbed: the solved case and the ledger land in the
+    product with a record that names each file's hash, the folder is read-only, the product is found by its key,
+    the column builder reads the case from the product, and a second build returns the product as it stands."""
+    from illumination.surface_light import model as surface
+    monkeypatch.setattr(surface, 'STORED_ELSEWHERE', {})
+    monkeypatch.setattr(surface, 'COLUMNS', dict(surface.COLUMNS))
+    monkeypatch.delenv(tw.CACHE_VARIABLE, raising=False)
+    monkeypatch.setattr(tw, 'PROCESSES', tw.PROCESSES)
+    calls = []
+
+    def solve_case(case, out, *, store, processes, log=print):
+        calls.append(('case', case.name, processes))
+        name = 'moon_1.2atm_titania_stack_ts298'                            # the tree's case stands in for the solve
+        for sub, ext in (('profiles', 'csv'), ('cases', 'json')):
+            (out / sub).mkdir(parents=True, exist_ok=True)
+            shutil.copy(surface.MIDDLE / sub / f'{name}.{ext}', out / sub / f'{case.name}.{ext}')
+        return dict(gas_tables='0' * 64, seconds=1.0)
+
+    monkeypatch.setattr(ca, 'solve_case', solve_case)
+    for name in ('near_infrared_optics', 'longwave_optics'):
+        monkeypatch.setattr(tw, name, lambda column, name=name: calls.append((name, column.name)))
+    monkeypatch.setattr(tw, 'fine_inputs', lambda column: ({}, {}))
+    monkeypatch.setattr(tw, 'channels', lambda fine: {})
+    monkeypatch.setattr(tw, 'sky_batches',
+                        lambda ch, solve=False, column=None: calls.append(('sky', solve, column.name)))
+    product = json.loads(tw.OUT.read_text())
+    monkeypatch.setattr(tw, 'ledger', lambda column: calls.append(('ledger', column.name)) or product)
+    target = ca.build(tmp_path, MOON, OPEN_MOON, TS, processes=2, log=lambda *a: None)
+    assert [c[0] for c in calls] == ['case', 'near_infrared_optics', 'longwave_optics', 'sky', 'ledger']
+    assert calls[0] == ('case', 'moon_1.2atm_titania_stack_ts308', 2) and calls[3] == ('sky', True, 'moon_1.2atm_ts301')
+    assert tw.cache_folder() == tmp_path / 'caches' / 'curved-air' and tw.PROCESSES == 2
+    assert target == ca.find(tmp_path, MOON, OPEN_MOON, TS) and target.name == ca.key(ca.plan(MOON, OPEN_MOON, TS))[:16]
+    record = stages.read_json(target / ca.RECORD)
+    assert sorted(record['files']) == ['ledger.json', 'upper_air/cases/moon_1.2atm_titania_stack_ts308.json',
+                                       'upper_air/profiles/moon_1.2atm_titania_stack_ts308.csv']
+    assert record['schema'] == ca.SCHEMA and record['upstream'] == dict(gas_tables=['0' * 64])
+    assert record['read_set'] == ca.read_set(ca.plan(MOON, OPEN_MOON, TS))
+    assert 'lab/worldlab/curved_air.py' in record['filed_by']
+    assert set(record['solver']) == {'numba', 'llvmlite', 'threads'}
+    assert set(record['seconds']) == {'upper_air', 'optics', 'sky', 'ledger', 'processes'}
+    lw = product['longwave']
+    assert record['summary']['curved_escape_w_m2'] == pytest.approx(lw['olr_w_m2']['sphere'] - lw['olr_w_m2']['flat'],
+                                                                    abs=2e-3)       # six-figure fluxes
+    assert stages.read_json(target / ca.LEDGER) == product
+    assert all(path.stat().st_mode & 0o222 == 0 for path in [target, *target.rglob('*')])
+    assert not list(target.parent.glob('.*.partial'))
+    # the column builder reads the solved case from the product, and a second build computes nothing
+    assert surface.STORED_ELSEWHERE['moon_1.2atm_titania_stack_ts308'][0].parent == target / 'upper_air' / 'profiles'
+    assert surface.build(ca.plan(MOON, OPEN_MOON, TS).column)[3]['moon_1.2atm_titania_stack_ts308']
+    calls.clear()
+    assert ca.build(tmp_path, MOON, OPEN_MOON, TS, processes=2) == target and calls == []
+    for path in [target, *target.rglob('*')]:                               # so that pytest clears its folder
+        path.chmod(0o755 if path.is_dir() else 0o644)

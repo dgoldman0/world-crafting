@@ -124,9 +124,9 @@ def in_the_tree(name) -> bool:
 
 def register_stored_case(name, table, summary) -> None:
     """Names the two files of a middle-atmosphere case that this tree lacks, so that `stored_case` reads it there;
-    a case the tree holds is refused, since the tree's own stands. The lab's addition (2026-12-10): the lab keeps
-    the stored cases it takes from Terluna after 186b294 in its store, outside Git (lab/data/manifest.toml), where
-    Terluna keeps every case in its own tree."""
+    a case the tree holds is refused, since the tree's own stands. The lab's addition (2026-12-10): the lab solves
+    the cases its tree lacks and keeps each with the ledger computed on it, in its store
+    (lab/worldlab/curved_air.py), where Terluna keeps every case in its own tree."""
     if in_the_tree(name):
         raise ValueError(f"the stored case {name} stands in this tree, whose own is read")
     STORED_ELSEWHERE[name] = (Path(table), Path(summary))
