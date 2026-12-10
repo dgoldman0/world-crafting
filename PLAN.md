@@ -1486,6 +1486,38 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     output.
   - **What followed.** The choice is held and a test at T42 is approved (the decision above); its sizing note was
     written from records with no machine time, and the chain is prepared on branch `lab-finer-grid-sizing`.
+- The lab makes the Open Moon's curved-air table with its own tools since 10 December 2026 (`lab` ee6302e;
+  `lab/worldlab/curved_air.py`; `lab/design/curved_air.md`; the comparison's rules committed before the lab's
+  table was computed).
+  - **The chain.** The builder of the design column, the sunlight half with the sky model's solver under numba,
+    the runner of the middle atmosphere's cases and the world as an input from the lab's world description are in
+    the lab. The lab solved its own upper-air case, computed its own ledger and filed it as a product in both
+    stores; the build took 19.0 minutes on six threads, within the 70 stated.
+  - **The comparison.** The lab's table agrees with Terluna's ledger of 19 October in every number the products
+    keep, and the text the lab's writer forms is the table the runs of 10 December read. Taking the lab's table
+    therefore changes nothing a run reads. Fourteen of fifteen predictions held; the one that failed expected the
+    bytes to differ.
+  - **What left.** The three files of Terluna's that the first port read are out of the manifest and the stores,
+    with their readers.
+  - **What the chain refuses for now, each with its reason:** a star other than the Sun, a filter other than the
+    shield's, air away from Earth's oxygen pressure and argon share, and a ground outside 268 to 308 K. For
+    another world the design note lists, in order, its sunlight as an input of three functions, its upper-air
+    cases at about 1.5 minutes each, line data for any gas beyond water, CO2 and O2, and about 19 minutes and 1 GB
+    a ledger.
+  - **Checks.** One reviewer read the first port against its source and one read the whole chain twice; the full
+    suite passed on the compute machine (1,537 passed, 9 skipped, the sky model's 34 solver tests among those
+    passing since numba joined the environment).
+  - **Open, each at no machine cost beyond minutes:** the Open Moon's study stating the two ground temperatures
+    its table takes (301.0 K for the terms, 294.9 K for the slant factors, kept as the shortwave calibration was
+    fitted); and the two stored cases and the first ledger that came with the import of 17 October remade by the
+    lab's chain.
+- Under way since 22:50 UTC on 10 December 2026: the finer-grid test's chain on the compute machine (branch
+  `lab-finer-grid-sizing` at 570ce4c; `lab/validation/finer_grid_rules.json`, committed before the chain). The
+  timing test passed into the spin-up, which runs 20 model years from a cold start under PlaSim's conversion with
+  the nonlocal layer, five more than the sizing gave, on the ground of Terluna's record of a lunar cold start; the
+  three forms branch from its end. The whole is expected to take about 11 hours within a factor of two and about
+  55 GB, and the chain stops by rules fixed beforehand where a stage fails twice, the projection passes 20 hours,
+  the disk runs short or the spin-up stays below 290 K.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
