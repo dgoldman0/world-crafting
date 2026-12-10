@@ -3224,6 +3224,275 @@ a download whose terms are reviewed first, and this run again (about 26 minutes 
 Moon the probe gives one size: under a map of bright dry land and dark wet land the cloud offset a third to a half of
 the ground's change in the tropical bands, which the bracket's uniform runs leave unread [int].
 
+## 31. The design configuration without the cold cloud's factors at the shield's full light, run 6 December and read 10 December 2026
+
+Section 29 left the 7.5 K between `fixed` and `design` undivided among five settings and proposed the run that divides
+it. It is made here: the inputs of `design` with the six entries of the cold cloud's factors left out of
+`radmod_namelist`, so that the model takes its default of 1 on every level. The run, `nofactors`, stands between the
+two earlier ones: the three settings of the study's `design_corrected` (`NDAMPTIME = 1`, the top friction's 546.4 and
+2,732 days, `NPBL = 1`) are its one difference from `fixed`, and the factors its one difference from `design`. The
+start, the build of 27 patches, the table (rows held fixed, 2552a2e0…95e5, `NLWCEXP = 0`), the sunlight scale of 1.00
+and the year-end rule are those of both. The rules were committed alone before the run started (`c382baa`; the
+readings in `lab/validation/design_without_factors.json`). The run was made on 6 December and read on 10 December
+2026. Lab code and model code are unchanged.
+
+**Integrity** [code; calc]. The folder differs from that of `design` in `radmod_namelist`, by the six lines of the
+factors alone, and from that of `fixed` in `plasim_namelist` and `fluxmod_namelist`, by the lines of the three
+settings alone; its `radmod_namelist` carries the hash of `fixed`. In each of the ten years the diagnostic output
+echoes the three settings, `ZICEWF` and `ZICERF` at 1 on every level, the exponent and the sunlight as written. The
+ten segments ended with exit status 0 and finite fields, and no yearly mean of a cell holds snow or sea ice.
+
+**The course** [code; calc]. The table sets the run between the two earlier ones, with the two shares of the surface
+as differences of runs: the three settings', this run less `fixed`, and the factors', `design` less this run.
+
+| Year | `fixed`: surface, K; net flux at the top, W/m² | This run: surface, K; net flux, W/m² | `design`: surface, K; net flux, W/m² | The three settings' share of the surface, K | The factors' share, K | This run: rain, mm/day | This run: clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | This run: vapour, kg/m² |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 300.72; −4.61 | 300.89; −6.56 | 300.24; −11.19 | +0.17 | −0.65 | 2.46 | 242.53; 19.70; −28.57 | 272 |
+| 2 | 300.22; −3.81 | 300.29; −5.57 | 298.90; −11.18 | +0.07 | −1.39 | 2.41 | 241.75; 21.08; −29.56 | 254 |
+| 3 | 299.80; −3.09 | 299.63; −5.18 | 297.55; −9.34 | −0.17 | −2.08 | 2.36 | 241.15; 21.16; −29.70 | 241 |
+| 4 | 299.46; −2.07 | 299.02; −4.38 | 296.43; −7.50 | −0.45 | −2.59 | 2.32 | 240.23; 21.63; −30.16 | 230 |
+| 5 | 299.23; −2.00 | 298.57; −3.14 | 295.55; −5.70 | −0.66 | −3.02 | 2.24 | 239.41; 21.97; −29.98 | 221 |
+| 6 | 299.03; −1.30 | 298.17; −3.33 | 294.81; −5.01 | −0.86 | −3.35 | 2.22 | 239.36; 21.72; −29.89 | 215 |
+| 7 | 298.87; −1.04 | 297.44; −7.38 | 294.09; −5.01 | −1.44 | −3.35 | 2.27 | 241.90; 19.50; −29.03 | 201 |
+| 8 | 298.76; −0.91 | 296.32; −8.19 | 293.24; −7.48 | −2.45 | −3.07 | 2.17 | 242.30; 18.90; −28.58 | 179 |
+| 9 | 298.66; −0.85 | 295.17; −8.14 | 292.07; −8.25 | −3.49 | −3.10 | 2.10 | 241.26; 18.83; −29.29 | 163 |
+| 10 | 298.55; −0.73 | 294.13; −6.90 | 291.06; −5.94 | −4.42 | −3.07 | 2.04 | 239.27; 19.40; −30.44 | 152 |
+
+For six years the run stays within 0.86 K of `fixed`: its surface stands 0.17 K above it in year 1 and 0.86 K below it
+in year 6, its net flux rising from −6.56 to −3.33 W/m² as that of `fixed` rises from −4.61 to −1.30 W/m². Between
+years 6 and 7 the net flux breaks, from −3.33 to −7.38 W/m², and stays between −8.19 and −6.90 W/m² through year 10
+while the surface cools 1.12, 1.15 and 1.03 K a year. The absorbed sunlight moves little across the break (214.32 to
+215.01 W/m²), and the outgoing infrared rises from 217.64 to 222.40 W/m² as the surface cools. For 300.31 K the tenth
+year implies a scale of 1.07 to 1.10 at feedbacks of 0.80 to 1.7 W/m² per kelvin, a calculation beyond the shield's
+light.
+
+**Where the run stands or heads beside 300.31 K** [calc; int]. It stands at 294.13 K in year 10 (294.65 K over years 9
+and 10), 6.18 K below 300.31 K, between the 298.55 K of `fixed` and the 291.06 K of `design`, with a net flux of −6.90
+W/m² and a cooling of 1.03 K in the last year. The year-end rule asked for a higher scale in every year, by 0.020 to
+0.193, and the bound held the scale at 1.00. Its own line is unformed: over years 3 to 10 the net flux falls as the
+surface cools, by 0.76 W/m² per kelvin of cooling (correlation +0.71), the sign of an unstable balance. By the rules
+the level then stands as the range of the tenth year's temperature plus its net flux over 0.80 to 1.88 W/m² per
+kelvin, 285.5 to 290.5 K, 9.8 to 14.8 K below the design temperature; a net flux that grew more negative through three
+years of cooling gives that range little support. The table's test was left out by the rules' condition, so whether
+the table holds on this state is unread.
+
+**The two shares of the difference between `design` and `fixed`** [calc]. Each row splits `design` less `fixed` into
+this run less `fixed` and `design` less this run, beside what the rules predicted from the earlier reading of the
+three settings under the earlier table (0.71 to 1.20 K colder, 7.7 to 10.6% less rain):
+
+| Reading | `design` less `fixed` | The three settings: this run less `fixed` | Predicted | The factors: `design` less this run | Predicted |
+|---|---|---|---|---|---|
+| Surface in year 10, K | −7.49 | −4.42 | −1.20 to −0.71 | −3.07 | −6.78 to −6.30 |
+| Surface over land in year 10, K | −8.08 | −4.97 |  | −3.10 |  |
+| Surface over sea in year 10, K | −6.56 | −3.53 |  | −3.03 |  |
+| Surface over years 9 and 10, K | −7.04 | −3.95 |  | −3.09 |  |
+| Rain over years 9 and 10, mm/day | −0.74 | −0.30 | −0.25 to −0.18 | −0.44 | −0.56 to −0.49 |
+| Rain over land, mm/day | −0.89 | −0.34 |  | −0.55 |  |
+| Rain over sea, mm/day | −0.51 | −0.25 |  | −0.27 |  |
+| Evaporation, mm/day | −0.77 | −0.34 |  | −0.43 |  |
+| The cloud's longwave effect, W/m² | +11.14 | −3.49 | +0.57 to +2.87 | +14.63 | +8.28 to +10.57 |
+| The cloud's shortwave effect, W/m² | −21.77 | −1.85 | −3.29 to −3.14 | −19.92 | −18.63 to −18.48 |
+| Absorbed sunlight, W/m² | −22.99 | −2.65 |  | −20.34 |  |
+| Outgoing infrared, W/m² | −16.68 | +4.08 |  | −20.76 |  |
+| The clear sky's outgoing infrared, W/m² | −5.54 | +0.59 |  | −6.12 |  |
+| Net flux at the top, W/m² | −6.31 | −6.73 |  | +0.42 |  |
+| Cloud cover | −0.127 | −0.034 |  | −0.093 |  |
+| Cloud cover above σ 0.4 | −0.170 | −0.049 |  | −0.121 |  |
+| Vapour column, kg/m² | −94.7 | −69.8 |  | −24.9 |  |
+
+In year 10, of the 7.49 K between `design` and `fixed` at the surface: the three settings (this run less `fixed`) 4.42
+K, the factors (`design` less this run) 3.07 K, 59% and 41%; over land 4.97 and 3.10 K, over sea 3.53 and 3.03 K. Over
+years 9 and 10: the surface 3.95 and 3.09 K of 7.04 K; the rain −0.302 and −0.442 mm/day of −0.744 over the globe (41%
+and 59%), −0.336 and −0.551 over land, −0.247 and −0.266 over sea; the cloud's longwave effect −3.49 and +14.63 W/m²
+of +11.14, the two shares of opposite sign; its shortwave effect −1.85 and −19.92 W/m² of −21.77. Each share passes
+twice the yearly spread. The cloud's two effects together change by −5.34 W/m² under the settings and by −5.29 W/m²
+under the factors. By year the settings' share of the surface runs +0.17, +0.07, −0.17, −0.45, −0.66, −0.86, −1.44,
+−2.45, −3.49, −4.42 K and the factors' −0.65, −1.39, −2.08, −2.59, −3.02, −3.35, −3.35, −3.07, −3.10, −3.07 K. The two
+shares differ in their course. The factors' share of the surface grows through six years, to −3.35 K, and then holds
+between −3.35 and −3.07 K, with +14.6 W/m² of the cloud's longwave effect and −19.9 W/m² of its shortwave effect over
+years 9 and 10; under the earlier table the factors' own reading was 2.9 to 3.6 K. The settings' share stays within
+0.86 K through year 6 and then grows by 0.58, 1.01, 1.04 and 0.93 K a year. Their share of the net flux at the top
+runs −1.9, −1.8, −2.1, −2.3, −1.1, −2.0, −6.3, −7.3, −7.3, −6.2 W/m² by year, and their share of the cloud's longwave
+effect falls from −0.64 W/m² in year 6 to −2.97 W/m² in year 7. `design` holds the same three settings and breaks a
+year later, between its years 7 and 8, so the factors' share in years 7 to 10 is a difference of two runs past their
+breaks.
+
+**Whether the three settings alone keep the configuration near the baseline** [calc; int]. For six years they do: the
+run stands 0.86 K below `fixed` in year 6, inside the 0.71 to 1.20 K of the earlier reading. From year 7 they carry it
+away: 1.44, 2.45, 3.49 and 4.42 K below `fixed` in years 7 to 10, beyond the 3 K of the rules' grading in the tenth
+year and growing by about 1 K a year, with 2.07 mm/day of rain over years 9 and 10 against a predicted 2.12 to 2.19.
+The own line is unformed, so the grading is stated for the tenth year alone.
+
+**Years 9 and 10 of the three runs** [calc].
+
+| Years | Surface, K: globe; land; sea | Net flux at the top; absorbed sunlight; outgoing infrared, W/m² | Clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | Cloud cover; above σ 0.4 | Vapour, kg/m² | Rain, mm/day: globe; land; sea | Evaporation, mm/day: globe; land; sea |
+|---|---|---|---|---|---|---|---|
+| The held state: the confirming run's 5 and 6, at 0.9925 under the table in force | 300.24; 298.67; 302.75 | −0.21; 212.25; 212.46 | 236.56; 24.10; −30.61 | 0.488; 0.420 | 264.0 | 2.37; 2.62; 1.96 | 2.37; 1.80; 3.28 |
+| `fixed`, 9 and 10, at 1.00 | 298.61; 296.73; 301.61 | −0.79; 216.29; 217.07 | 239.68; 22.60; −28.02 | 0.474; 0.423 | 227.5 | 2.37; 2.59; 2.02 | 2.36; 1.81; 3.25 |
+| This run, 9 and 10, at 1.00 | 294.65; 292.27; 298.48 | −7.52; 213.63; 221.15 | 240.26; 19.11; −29.87 | 0.440; 0.374 | 157.7 | 2.07; 2.25; 1.77 | 2.02; 1.46; 2.92 |
+| `design`, 9 and 10, at 1.00 | 291.57; 289.13; 295.48 | −7.10; 193.30; 200.39 | 234.14; 33.75; −49.79 | 0.347; 0.253 | 132.8 | 1.62; 1.70; 1.50 | 1.59; 1.18; 2.26 |
+| Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03; 0.08; 0.07 | 0.04; 0.07; 0.02 |
+
+Every reading of the list differs from `fixed` by more than twice the yearly spread. Beside `fixed` the run is 3.95 K
+colder at the surface (4.46 K over land, 3.14 K over sea) and 8.4, 8.0 and 6.8 K colder at σ 0.211, 0.317 and 0.437;
+it holds 158 kg/m² of vapour against 228, sends 4.08 W/m² more infrared to space while colder, and absorbs 2.65 W/m²
+less sunlight. Its cover is 0.440 against 0.474, with 0.222 against 0.251 at σ 0.119 and more cover than `fixed` on
+each level from σ 0.768 to 0.924. The factors then take the cover at σ 0.119 from 0.222 to 0.064 and leave the levels
+below it within 0.013 of this run. By band the rain of years 9 and 10 falls beside `fixed` between 60° S and the
+equator (0.58 against 1.05 and 3.35 against 4.17 mm/day) and rises between 30° N and 60° N (1.39 against 1.13).
+
+| Level, σ | Cloud cover: `fixed`; this run; `design` | The three settings' share; the factors' share | Temperature, K: `fixed`; this run; `design` |
+|---|---|---|---|
+| 0.038 | 0.017; 0.012; 0.015 | −0.005; +0.002 | 163.9; 157.3; 160.5 |
+| 0.119 | 0.251; 0.222; 0.064 | −0.029; −0.157 | 188.2; 180.9; 182.5 |
+| 0.211 | 0.177; 0.169; 0.157 | −0.008; −0.012 | 216.4; 207.9; 204.8 |
+| 0.317 | 0.059; 0.060; 0.072 | +0.001; +0.012 | 240.4; 232.4; 228.2 |
+| 0.437 | 0.016; 0.020; 0.025 | +0.004; +0.006 | 259.0; 252.2; 248.1 |
+| 0.567 | 0.002; 0.004; 0.005 | +0.002; +0.002 | 272.1; 266.3; 262.9 |
+| 0.686 | 0.002; 0.003; 0.003 | +0.001; 0.000 | 280.0; 275.1; 272.2 |
+| 0.768 | 0.013; 0.029; 0.024 | +0.017; −0.005 | 284.6; 280.0; 277.3 |
+| 0.818 | 0.028; 0.044; 0.040 | +0.017; −0.005 | 287.4; 283.1; 280.4 |
+| 0.855 | 0.028; 0.037; 0.033 | +0.009; −0.004 | 289.6; 285.4; 282.8 |
+| 0.889 | 0.022; 0.032; 0.030 | +0.010; −0.003 | 291.5; 287.4; 284.9 |
+| 0.924 | 0.020; 0.032; 0.037 | +0.011; +0.006 | 293.3; 289.3; 286.7 |
+| 0.954 | 0.011; 0.007; 0.011 | −0.004; +0.005 | 294.8; 290.9; 288.3 |
+| 0.977 | 0.005; 0.002; 0.003 | −0.003; +0.001 | 296.1; 292.2; 289.5 |
+| 0.994 | 0.004; 0.008; 0.017 | +0.004; +0.008 | 296.7; 292.7; 289.9 |
+
+**The table's test** [calc]. By the rules the table's test is made where the last year stands within 3 K of the tenth
+year of `fixed` (298.553 K), at or above 295.553 K. Year 10 stands at 294.135 K, 4.42 K below, so the test is left
+out: no rerun with snapshots and no reference pass were made. The table's standing on this run's state is unread. The
+same rows left 0.09 and 0.29 W/m² at the top of the end state of `fixed` and −0.34 and −0.08 W/m² at the top of that
+of `design`, with up to 6.9 W/m² in a layer there; this run's state lies between the two at the surface, and its
+southern drying stands in the end state of `design` as well.
+
+**The predictions** [calc; int]. Of 14 predictions 3 hold: the scale stays at 1.00 and the run ends below the band;
+the first year comes as predicted, −6.56 W/m² and 300.89 K against −7.39 W/m² and 300.87 K; and the rain is lower than
+in `fixed` over land and over sea alike. The other 11 fail: the tenth year stands 4.42 K below `fixed` against 0.71 to
+1.20 K; the level's range is 285.5 to 290.5 K against 297.1 to 297.5 K; over years 9 and 10 the surface is 294.65 K
+against 297.4 to 297.9 K, the rain 2.07 against 2.12 to 2.19 mm/day, the cloud's longwave effect 19.1 against 23.2 to
+25.5 W/m² and its shortwave effect −29.9 against −31.3 to −31.2 W/m²; the absorbed sunlight, the outgoing infrared and
+the cover fail with them, as do the eight predicted shares of the table above and the prediction that the table's test
+would be made. The earlier reading of the three settings carries over for six years: the first year comes as predicted
+and year 6 stands 0.86 K below `fixed`. The break between years 6 and 7 ends that, and by year 10 the settings' share
+of the surface is 3.7 to 6.2 times the predicted one. The factors' share then comes out at 3.07 K where `design` less
+the predicted run gave 6.30 to 6.78 K, and stands at the size of the factors' own earlier reading. Section 29 read the
+distance of `design` from the predicted sum of the two readings, 2.2 to 3.4 K over years 9 and 10, as the factors'
+reading failing to carry over to this table; by this run that distance lies with the three settings, whose share
+exceeds its prediction by 2.8 to 3.2 K over those years.
+
+**The break between years 6 and 7** [calc; int]. This reading lies beyond the rules: it was made on 10 December 2026,
+after the run's output was opened, from the stored yearly reductions alone and without a model run. The net flux is
+the sum of four terms, the clear sky's absorbed sunlight plus the cloud's shortwave effect less the clear sky's
+outgoing infrared plus the cloud's longwave effect:
+
+| Year | Net flux at the top, W/m² | Clear-sky absorbed sunlight; cloud's shortwave effect, W/m² | Clear-sky outgoing infrared; cloud's longwave effect, W/m² | 90° S to 60° S: relative humidity at σ 0.317; 0.437; 0.567 | 60° S to 30° S: the same | Vapour, kg/m²: 90° S to 60° S; 60° N to 90° N | Rain, mm/day: 30° S to 0°; 30° N to 60° N | σ 0.317: temperature, K; share of the area colder than `TICEOPT` by the yearly mean | Cover at σ 0.317 between 90° S and 60° S |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | −6.56 | 244.84; −28.57 | 242.53; 19.70 | 0.37; 0.42; 0.51 | 0.34; 0.44; 0.56 | 247; 251 | 4.24; 1.14 | 243.77; 0.00 | 0.013 |
+| 2 | −5.57 | 244.66; −29.56 | 241.75; 21.08 | 0.36; 0.41; 0.49 | 0.33; 0.43; 0.54 | 230; 233 | 4.11; 1.22 | 242.09; 0.00 | 0.014 |
+| 3 | −5.18 | 244.51; −29.70 | 241.15; 21.16 | 0.39; 0.44; 0.50 | 0.33; 0.44; 0.55 | 220; 219 | 3.98; 1.20 | 240.80; 0.01 | 0.023 |
+| 4 | −4.38 | 244.38; −30.16 | 240.23; 21.63 | 0.43; 0.46; 0.50 | 0.32; 0.43; 0.55 | 210; 206 | 3.47; 1.47 | 239.64; 0.04 | 0.033 |
+| 5 | −3.14 | 244.29; −29.98 | 239.41; 21.97 | 0.40; 0.42; 0.46 | 0.27; 0.39; 0.51 | 195; 206 | 3.22; 1.64 | 238.75; 0.07 | 0.025 |
+| 6 | −3.33 | 244.21; −29.89 | 239.36; 21.72 | 0.29; 0.30; 0.42 | 0.20; 0.32; 0.47 | 179; 209 | 3.05; 1.71 | 238.10; 0.10 | 0.009 |
+| 7 | −7.38 | 244.04; −29.03 | 241.90; 19.50 | 0.11; 0.09; 0.18 | 0.11; 0.17; 0.32 | 150; 203 | 2.98; 2.01 | 237.08; 0.17 | 0.000 |
+| 8 | −8.19 | 243.79; −28.58 | 242.30; 18.90 | 0.16; 0.08; 0.12 | 0.14; 0.15; 0.24 | 123; 191 | 3.17; 1.93 | 235.35; 0.37 | 0.000 |
+| 9 | −8.14 | 243.58; −29.29 | 241.26; 18.83 | 0.18; 0.09; 0.14 | 0.15; 0.15; 0.25 | 117; 171 | 3.38; 1.52 | 233.36; 0.75 | 0.000 |
+| 10 | −6.90 | 243.41; −30.44 | 239.27; 19.40 | 0.22; 0.12; 0.17 | 0.16; 0.17; 0.28 | 117; 148 | 3.32; 1.25 | 231.44; 1.00 | 0.001 |
+
+**By term and by band.** Between years 6 and 7 the net flux at the top falls by 4.06 W/m² while the surface cools 0.73
+K. By term: the clear sky sends 2.54 W/m² more infrared to space, the cloud's longwave effect falls by 2.21 W/m², its
+shortwave effect returns 0.86 W/m² and the clear sky absorbs 0.17 W/m² less sunlight: 4.75 W/m² of longwave against
+0.70 W/m² of shortwave. Over land the four read 2.90, −2.01, 0.99 and −0.23 W/m², over sea 1.96, −2.53, 0.66 and −0.06
+W/m². In `fixed` no year's net flux changes by more than 1.01 W/m² from the year before after year 3. The break lies
+south of the equator. The net flux falls by 15.1 W/m² between 90° S and 60° S, where the clear sky sends 12.8 W/m²
+more to space, by 7.3 W/m² between 60° S and 30° S (7.2 W/m² more from the clear sky) and by 4.3 W/m² between 30° S
+and the equator, against 1.1, 1.4 and 1.2 W/m² in the three northern bands; weighted by area the three southern bands
+hold 3.44 of the 4.06 W/m². By sixth of a year the global net flux of year 6 ends at 0.71 W/m² beside year 5's 1.01,
+and the six sixths of year 7 stand 1.8, 3.5, 5.1, 5.6, 4.4, 3.9 W/m² below those of year 6: the break sets in during
+the first third of year 7 and holds from there.
+
+**In the column.** The middle troposphere of the south dries. Between 90° S and 60° S the relative humidity at σ
+0.317, 0.437 and 0.567 falls from 0.40, 0.42 and 0.46 in year 5 to 0.11, 0.09 and 0.18 in year 7, and between 60° S
+and 30° S from 0.27, 0.39 and 0.51 to 0.11, 0.17 and 0.32; in years 8 to 10 the southern polar value at σ 0.437 stays
+at 0.08 to 0.12. The southern polar band's vapour column falls from 195 to 150 kg/m² across the two years where the
+northern polar band's reads 206 and 203 kg/m², its cover at σ 0.211 falls from 0.113 to 0.014 and its cover above σ
+0.4 from 0.323 to 0.234. The drying begins at the southern pole in year 6 (0.30 at σ 0.437). At the same time the
+north moistens: between 30° N and 60° N the rain rises from 1.47 mm/day in year 4 to 2.01 in year 7 and the relative
+humidity at σ 0.317 from 0.33 to 0.49 in year 6, while the rain between 30° S and the equator falls from 4.24 mm/day
+in year 1 to 2.98 in year 7. `design`, which holds the same three settings, shows the same event a year later and
+smaller in the global mean: between its years 7 and 8 its net flux falls by 2.48 W/m², by 7.1 W/m² between 90° S and
+60° S with 7.2 W/m² more from the clear sky, and the relative humidity at σ 0.437 there falls from 0.46 in year 5 to
+0.12 in year 8; its level at σ 0.317 lay wholly below the threshold from year 7. In `fixed` the same humidity stays
+between 0.44 and 0.48 through the ten years.
+
+**The ice optics' threshold, ice and snow.** The level at σ 0.317 crosses `TICEOPT`, 235.15 K, gradually: its global
+mean reads 238.10 K in year 6 and 237.08 K in year 7, and the share of its area in cells whose yearly mean is colder
+than the threshold runs 0.00, 0.00, 0.01, 0.04, 0.07, 0.10, 0.17, 0.37, 0.75, 1.00 through the ten years, the share of
+its cover in those cells 0.00, 0.00, 0.04, 0.09, 0.15, 0.21, 0.32, 0.49, 0.75, 1.00. No step stands at year 7. In the
+southern polar band, where the break is largest, the level's cover is 0.009 in year 6 and 0.000 from year 7 on, with
+9% and 14% of the band colder than the threshold in the two years: the cloud of that level had gone from the band
+before the level crossed. At σ 0.437 no cell's yearly mean lies below the threshold in any year (the global mean reads
+251.35 K in year 10), and from σ 0.211 up every cell lies below it in every year. No yearly mean of a cell holds sea
+ice or snow in any of the ten years, and the coldest surface of any output reads 279.6 K, in year 10.
+
+**What the break is, and what the stored means settle** [int]. The break is a drying of the middle troposphere south
+of 30° S, which raises the clear sky's outgoing infrared and thins the upper cloud there. It stands in both runs that
+hold the three settings and is absent from `fixed`, so it belongs to the corrected damping, the nonlocal boundary
+layer or the two together on this state. By the yearly means no level's crossing of the ice optics' threshold marks
+it, and no ice or snow formed. The stored means settle the terms of the net flux by year, by region and by band, the
+levels' temperature, humidity and cover by band, the year of the break and, for the global surface temperature and net
+flux, the sixth of the year, the absence of sea ice and snow, and the years over which a level's yearly means pass the
+threshold. They leave the rest open: the reductions hold no wind and no vertical motion, so whether the overturning
+moved northward, as the rain's shift and the southern drying suggest, is unread; each run's raw output on the compute
+machine holds the vorticity and the divergence by record (codes 138 and 155), from which both follow. The model
+applies the threshold to each column at each radiation step, where a cell's yearly mean places it on one side for the
+whole year, so a part of the ice optics in setting the drying off is neither shown nor excluded. Which of the three
+settings the event belongs to is unread, since they change together. Whether the dry state lasts beyond year 10 is
+unread: the southern polar cover above σ 0.4 returns from 0.234 to 0.324 by year 10 while the humidity at σ 0.437
+stays near 0.09.
+
+**Limits.** One realization of the run, ten model years from one start; the yardstick is `base`'s spread under another
+table. The run ended still cooling by 1.0 K a year with a net flux of −6.9 W/m² and an unformed line of the wrong
+sign, so its level is a range from feedbacks borrowed from other runs, and the shares of year 10 are shares of an
+adjustment in which the settings' share is still growing. A share is the effect of one group of settings with the
+other group in one state: the factors' share is read with the three settings in force, and what the factors do on the
+baseline configuration at full light under this table is unread. The three settings change together between `fixed`
+and this run; no part of their share or of the break is assigned to the damping or to the boundary layer. The table's
+test was left out by the rules' condition, so the table's standing on this run's state is unread; on the end state of
+`design` the same rows left up to 6.9 W/m² in a layer. The reading of the break was made after the output was opened
+and uses yearly means; the reductions hold no wind and no vertical motion. The clear-sky codes hold one step in 143
+(C29), the humidity is a held field (A10) and the relative humidity is reckoned over liquid at every temperature
+(B20).
+
+**What follows for the Open Moon's design run** [int; prop]. The drop of section 29 has two parts of unlike kind. The
+factors cool the configuration by 3.1 K at full light under the fitted table, a share that settled by year 6 and
+matches their effect under the earlier table. The three settings cool it by 0.9 K for six years, as their earlier
+reading gave, and by about 1 K a year more once the southern middle troposphere dries. Under the earlier table at a
+scale of 0.938 the same settings ran thirty years and ended 0.71 K below `base`, with a net flux that formed no line
+on the temperature there either (correlation 0.06 over years 3 to 30, `lab/validation/open_moon_corrected.json`); that
+run's bands are unread here. By year 10 the larger part of the design configuration's distance below `fixed` belongs
+to the settings' event, and it is the part still growing. Whether the settings of 30 November stand in the design run
+at full light under the fitted table is therefore a decision for the author, beside the two that sections 27 and 29
+left open: which design quantity moves, and the fit of the cold cloud's factors. Further cold-cloud runs of the GCM
+are paused, and no run is proposed as the next step; each run named here waits on the author's word. Three runs would
+each settle a part:
+
+- The two settings apart at full light under this table, the corrected damping alone and the nonlocal boundary layer
+  alone: two runs of ten model years, each about 30 minutes on 4 processes and 2.7 GB. They would settle which setting
+  the southern drying belongs to, for the decision whether the settings of 30 November stand in the design run.
+- The factors on the baseline configuration at full light, the fourth corner beside the three runs: ten model years,
+  about 30 minutes on 4 processes and 2.7 GB. It would settle whether the factors' 3.1 K holds without the three
+  settings.
+- A continuation of this run beyond year 10, about 3 minutes a model year: it would show whether the southern drying
+  lasts and where the run settles.
+
+One reading takes no run. The raw output of years 5 to 8 of this run, stored on the compute machine, holds the
+vorticity and the divergence by record, from which the winds and the vertical motion follow. Reading the zonal-mean
+overturning and the meridional transport of vapour from it takes a reading script and minutes of one process, with no
+model run and no further disk. It would settle whether the break is a northward shift of the overturning, for the lab
+decision whether the corrected damping and the nonlocal boundary layer stand in the design run at full light; it too
+waits on the author's word.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
