@@ -7,11 +7,11 @@
  "lab_decision_served": "Open Decision #1 (lab/design/gap_series.md, sections 31 and 32): whether patch 23 stated damping times (`NDAMPTIME = 1` with weak top friction `TFRC = 546.4` and `2,732` days), patch 24 nonlocal boundary layer (`NPBL = 1`), or their combination triggers the southern-hemisphere drying and dynamical transition seen in `design_corrected` (years 6 to 9, reversible) and amplified to northern-jet collapse in `nofactors` and `design` under the fitted table at full shield light (sunlight scale 1.00, 1,236.12 W/m2), and whether the two 30-minute single-setting runs at full light under the fitted table remain necessary",
  "state_of_knowledge": "before this commit, physical quantities read were limited to the committed records `lab/validation/nofactors_circulation.json` (section 32: `nofactors`, `fixed`, `design`, `design_corrected` years 1 to 30 overturning/RH/MFC and jets, and `base` years 26 to 30), `lab/validation/twin_runs_a15_followup.json` (global means, sea-site readings, largest zonal-mean wind, and wavenumber spectra of `base` and `damp_diffusion` over years 6 to 10), and `lab/validation/gcm_nonlocal.json` (global means, sea-site readings, largest zonal-mean wind, and spectra of `base` and `pbl_nonlocal` over years 6 to 10). On the compute machine, file listings, byte-for-byte input comparisons, namelist diffs, `.prepare.json` metadata, and SHA-256 hashes of `MOST.*` files alone were inspected; zero wind, vorticity, divergence, vertical motion, overturning, jet-by-hemisphere, superrotation, eddy kinetic energy, meridional vapour-transport, or band-humidity fields from `base` (years 1 to 10), `damp_diffusion`, `pbl_nonlocal`, `pbl_base`, or `cand` were opened",
  "read_beforehand": [
-  "AGENTS.md and world-crafting-memory rules: Commits, File and evidence practice, Writing, Software work, GEEKOM rules",
+  "AGENTS.md and world-crafting-memory rules: Commits, File and evidence practice, Writing, Software work, the compute machine's rules",
   "lab/design/gap_series.md, section 32; lab/validation/nofactors_circulation_rules.json and lab/validation/nofactors_circulation.json",
   "lab/validation/twin_runs_a15_followup.json and lab/validation/gcm_nonlocal.json",
   "agents/nofactors_circulation/scripts/spectral_circ.py, read_circulation.py, and read_design_corrected.py",
-  "metadata and namelists on GEEKOM: .prepare.json, *_namelist, and MOST.* file listings and SHA-256 hashes for twin_runs/runs/{base,damp_diffusion,cand}, nonlocal_gcm/runs/{pbl_base,pbl_nonlocal}, and open_moon_config/runs/design_corrected"
+  "metadata and namelists on the compute machine: .prepare.json, *_namelist, and MOST.* file listings and SHA-256 hashes for twin_runs/runs/{base,damp_diffusion,cand}, nonlocal_gcm/runs/{pbl_base,pbl_nonlocal}, and open_moon_config/runs/design_corrected"
  ],
  "inputs": {
   "tag": "[code]",
@@ -41,7 +41,7 @@
   },
   "factorial_design_and_namelist_diffs": {
    "base": {
-    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/base",
+    "folder_on_the_compute_machine": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/base",
     "years_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     "build_executable_sha256": "0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08",
     "patches": "23-patch build (exoplasim-61b9513fa4fc3c43)",
@@ -52,7 +52,7 @@
     "role": "baseline control (years 1 to 10; year 1 verified bit-for-bit identical to pbl_base on the 24-patch build)"
    },
    "pbl_base": {
-    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/nonlocal_gcm/runs/pbl_base",
+    "folder_on_the_compute_machine": "/media/projectspace/world-crafting-research/agents/nonlocal_gcm/runs/pbl_base",
     "years_available": [1],
     "build_executable_sha256": "fad6ccc9dc4cb0a4d4bf84ad3a562d93920e3702ac7e1a0378bbe31ca4a8806f",
     "patches": "24-patch build (exoplasim-b1431e08c51460f7)",
@@ -60,7 +60,7 @@
     "role": "year-1 bit-for-bit identity bridge confirming that the 24-patch build with NPBL = 0 matches twin_runs/runs/base"
    },
    "damp_diffusion": {
-    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/damp_diffusion",
+    "folder_on_the_compute_machine": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/damp_diffusion",
     "years_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     "build_executable_sha256": "0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08",
     "patches": "23-patch build (exoplasim-61b9513fa4fc3c43)",
@@ -72,7 +72,7 @@
     "role": "single-setting test of corrected horizontal diffusion alone (27.32x faster than base, weak top friction matched to base, local boundary layer)"
    },
    "pbl_nonlocal": {
-    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/nonlocal_gcm/runs/pbl_nonlocal",
+    "folder_on_the_compute_machine": "/media/projectspace/world-crafting-research/agents/nonlocal_gcm/runs/pbl_nonlocal",
     "years_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     "build_executable_sha256": "fad6ccc9dc4cb0a4d4bf84ad3a562d93920e3702ac7e1a0378bbe31ca4a8806f",
     "patches": "24-patch build (exoplasim-b1431e08c51460f7)",
@@ -84,7 +84,7 @@
     "role": "single-setting test of the nonlocal boundary layer alone (diffusion and top friction matched to base)"
    },
    "design_corrected": {
-    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/open_moon_config/runs/design_corrected",
+    "folder_on_the_compute_machine": "/media/projectspace/world-crafting-research/agents/open_moon_config/runs/design_corrected",
     "years_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     "build_executable_sha256": "fad6ccc9dc4cb0a4d4bf84ad3a562d93920e3702ac7e1a0378bbe31ca4a8806f",
     "patches": "24-patch build (exoplasim-b1431e08c51460f7)",
@@ -96,7 +96,7 @@
     "role": "combined configuration reference (years 1 to 12 cross-checked to machine precision against section 32's design_corrected_30yr.json and extended with exact spectral jets, superrotation S, ZKE, SH TEKE, F_q(0), and sub-annual sixths)"
    },
    "cand": {
-    "folder_on_geekom": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/cand",
+    "folder_on_the_compute_machine": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/cand",
     "years_read": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     "build_executable_sha256": "0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08",
     "patches": "23-patch build (exoplasim-61b9513fa4fc3c43)",
@@ -228,8 +228,8 @@
   "one realization each at T21 on fifteen levels; zero measured facts about the Moon"
  ],
  "machine": {
-  "where": "GEEKOM A9 Mega over ssh geekom; single-process execution under OPENBLAS_NUM_THREADS=1 nice -n 10; load checked beforehand with uptime and free -g; zero modifications to existing run folders",
-  "storage": "scripts and reduced outputs kept under /media/projectspace/world-crafting-research/agents/single_setting_circulation/ on the laptop research drive (mirrored to matching folder on GEEKOM during execution, with all reduced outputs and scripts copied back to the laptop drive)"
+  "where": "the compute machine over SSH; single-process execution under OPENBLAS_NUM_THREADS=1 nice -n 10; load checked beforehand with uptime and free -g; zero modifications to existing run folders",
+  "storage": "scripts and reduced outputs kept under /media/projectspace/world-crafting-research/agents/single_setting_circulation/ on the laptop research drive (mirrored to the matching folder on the compute machine during execution, with all reduced outputs and scripts copied back to the laptop drive)"
  },
  "scripts": {
   "where": "/media/projectspace/world-crafting-research/agents/single_setting_circulation/scripts",
