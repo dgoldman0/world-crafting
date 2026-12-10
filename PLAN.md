@@ -1214,6 +1214,37 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   the run without the factors, the land's bracket and a run of a hundred model years wait on the first run's
   reading. The compute machine's name was replaced in the records and in this plan's entries of 10 December by
   commits of their own.
+- The clock test ran on 10 December 2026 (`lab` 111d430; `lab/design/gap_series.md`, section 34;
+  `lab/validation/clock_test.json`, its rules committed before the run): the run without the cold cloud's factors
+  with `NDYNSTEP` 1 as its one change, ten model years at the shield's full light under the fitted table.
+  - **Five of six predictions hold.** Under the physics' step the polar wave's part that drifts once in 9.43 years
+    reads 0.16 and 0.18 m/s at the two poles (the bound 2.0; 6.0 and 11.3 under PlaSim's step); the northern jet
+    stays at 17 to 18 m/s through years 7 to 10, where it had fallen to 4 to 7; the cells' difference ranges over
+    12.7 × 10⁹ kg/s against 140; the southern polar middle troposphere stays at 0.37 to 0.38 of saturation, where
+    it had dried to 0.08; and no year's net flux moves by more than 0.73 W/m² from the year before, against a
+    break of 4.06. The reading of the ten-year swing as a beat of the model's two clocks therefore stands at full
+    light.
+  - **The sixth fails: a steady cooling remains.** The run cools 0.58 to 0.76 K in every year and stands at 294.69
+    K in year 10, 3.86 K below the baseline's run where 1.2 to 1.7 K was expected, with a net flux of −3.83 W/m²
+    and a response near 0.4 W/m² per kelvin where the baseline showed 1.8. The 4.4 K of section 31 was therefore
+    two things, the beat and this cooling, and the clock's fix removes the first alone.
+  - **What differs from the baseline.** From the first year, at the baseline's surface temperature, the two cells
+    are stronger (44 and 58 × 10⁹ kg/s against 40 and 43), the polar caps drier (0.36 to 0.38 against 0.44 to
+    0.48) and the net flux 2.7 W/m² lower, the circulation staying symmetric. Over the ten years the clear sky's
+    outgoing infrared falls by 6.05 W/m² across 6.1 K of cooling while the cover grows from 0.41 to 0.49 and the
+    cloud's shortwave effect strengthens by 3.06 W/m².
+  - **Beside the reference model.** On the known lunar column of `lab/validation/lunar_longwave_layout.json` the
+    reference gives the clear sky's outgoing infrared 1.75 to 1.79 W/m² for each kelvin of surface between 270 and
+    300 K, where this run shows 1.0 and the baseline's run 1.55, a comparison of unlike columns made by the
+    merging session; the clear sky's part of the weak response is unexplained.
+  - **Cost.** 30.6 minutes on 4 processes and 2.7 GB, within the approval; the wind readings took seconds.
+  - **Open with the author:** whether every run of the Open Moon's GCM takes the physics' step from here on; and
+    three steps that would each settle a part, each waiting on the author's word. The baseline configuration on
+    the physics' step at full light (ten model years, about 30 minutes and 2.7 GB) separates the step's own share
+    of the cooling from the three settings' and gives the baseline that later runs are set beside. A reading
+    without a model run passes the runs' own yearly columns through the reference model, to show whether the clear
+    sky's weak response belongs to the state or to the model's longwave. The two settings apart under the physics'
+    step (two runs of the same cost) and a continuation of this run (3 minutes a model year) follow from those.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
