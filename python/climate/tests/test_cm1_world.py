@@ -220,10 +220,10 @@ def test_the_namelists_values_stand_where_the_builds_macros_were_read(cm1_series
 GRAVITY_LITERAL = re.compile(r'(?<![\w])(?<!\d\.)(?:9\.8\d{0,5}|980\.\d{1,3}|981\.\d{0,3})(?:[eEdD][+-]?0+)?(?:_\w+)?(?![\w.])')
 # Each file that holds one, with its count of such lines. The first group the series accounts for: the macro's default
 # (cm1.F, module_ra_etc.F), test cases 4 and 5 with the stop that guards them, in its test and in its message
-# (constants.F, param.F), and Morrison's reference gravity, against which core patch 04 and the lab's patch 03 scale
-# Earth's values (morrison.F, whose G takes CM1's g four lines on). The second group is Earth's gravity inside a
+# (constants.F, param.F), and Morrison's reference gravity, against which core patch 04 and the lab's patches 03 and 14
+# scale Earth's values (morrison.F, whose G takes CM1's g four lines on). The second group is Earth's gravity inside a
 # scheme, which the registry refuses at another gravity (cm1-earth-g-schemes).
-ACCOUNTED = {'cm1.F': 1, 'module_ra_etc.F': 1, 'constants.F': 2, 'param.F': 2, 'morrison.F': 11}
+ACCOUNTED = {'cm1.F': 1, 'module_ra_etc.F': 1, 'constants.F': 2, 'param.F': 2, 'morrison.F': 13}
 EARTHS = {'goddard.F': 1, 'lfoice.F': 1, 'module_gfs_physcons.F': 1, 'module_mp_jensen_ishmael.F': 1,
           'module_mp_nssl_2mom.F': 2, 'module_mp_p3.F': 1, 'module_sf_exchcoef.F': 5, 'module_sf_gfdl.F': 1,
           'module_sf_mynn.F': 5, 'mp_wsm6.F': 1, 'radtrns3d.F': 1}

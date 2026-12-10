@@ -1,0 +1,153 @@
+--- a/src/cm1.F
++++ b/src/cm1.F
+@@ -436,6 +436,11 @@
+       lsw_base = 0.0            ! Lab: the lowest height of the coupled layer's base (m), read with lsw_coupling 1 or 2
+       lsw_table_heat = 0        ! Lab: the table heats every level unless the namelist sets 1
+       lsw_stab_min = 0.0        ! Lab: the least static stability (K/m), read with lsw_coupling 2
++      ice_nmax_cm3 = 0.3        ! Lab: Morrison's ice number ceiling (cm-3); 0.3 keeps CM1's 0.3e6/rho cap
++      ice_dcs_um = 125.0        ! Lab: Morrison's cloud-ice autoconversion size DCS (um); 125 keeps CM1's
++      ice_instant_snow_dump = 1 ! Lab: 1 keeps Morrison's instant cloud-ice-to-snow dump at 2*DCS; 0 skips it
++      ice_fall_gexp = 0.0       ! Lab: gravity exponent on Morrison's ice fall speed; 0 keeps spherical (BI+1)/3
++      snow_fall_gexp = 0.0      ! Lab: gravity exponent on Morrison's snow fall speed; 0 keeps spherical (BS+1)/3
+       solconrce = 0.0
+       zenanglrce = 0.0
+       trn_swirl = 0.0
+--- a/src/input.F
++++ b/src/input.F
+@@ -312,6 +312,10 @@
+       integer :: lsw_table_heat   ! Lab: 1 applies the table's heating (var11) below the coupled layer's base alone
+       real :: lsw_stab_min   ! Lab: the least static stability (K/m) by which the weak temperature gradient divides
+       real :: lab_lsw_hpbl = 0.0   ! Lab: the domain-mean depth of the boundary layer (m), set by cm1.F each step
++      real :: ice_nmax_cm3   ! Lab: Morrison's total cloud-ice number ceiling (cm-3); 0.3 keeps CM1's cap
++      real :: ice_dcs_um   ! Lab: Morrison's cloud-ice-to-snow threshold diameter DCS (um); 125 keeps CM1's
++      integer :: ice_instant_snow_dump   ! Lab: 1 keeps Morrison's instant dump at 2*DCS; 0 skips it
++      real :: ice_fall_gexp,snow_fall_gexp   ! Lab: gravity exponents for Morrison's ice and snow; 0 keeps spherical
+ !  Begin namelists:
+ 
+       namelist /param0/ nx,ny,nz,ppnode,                                &
+@@ -340,6 +344,7 @@
+                         nudge_window_by_time, &
+                         lsw_coupling,lsw_tau,lsw_mode_speed,lsw_top,lsw_base,lsw_table_heat, &
+                         lsw_stab_min, &
++                        ice_nmax_cm3,ice_dcs_um,ice_instant_snow_dump,ice_fall_gexp,snow_fall_gexp, &
+                         csound,cstar,solconrce,zenanglrce
+       namelist /param4/ stretch_x,dx_inner,dx_outer,nos_x_len,tot_x_len
+       namelist /param5/ stretch_y,dy_inner,dy_outer,nos_y_len,tot_y_len
+--- a/src/morrison.F
++++ b/src/morrison.F
+@@ -259,6 +259,8 @@
+      REAL, PRIVATE ::      KB_r    ! Lab: the breakup law's rate (1/m), CM1's 2300 unless brkup_gscale = 1
+      REAL, PRIVATE ::      KSC_r   ! Lab: rain's self-collection rate (m3/kg/s), CM1's 5.78 unless rain_selfcoll > 0
+      REAL, PRIVATE ::      LAB_FAUT,LAB_FACC   ! Lab: the factors on the autoconversion and on the accretion
++     REAL, PRIVATE ::      LAB_NIMAX   ! Lab: total cloud-ice number ceiling (m-3), 0.3e6 unless ice_nmax_cm3 is set
++     INTEGER, PRIVATE ::   LAB_IDUMP   ! Lab: 1 keeps Morrison's instant cloud-ice-to-snow dump at 2*DCS; 0 skips it
+      LOGICAL, PRIVATE ::   LAB_RLAW = .FALSE.   ! Lab: rain's moments from lab_rain_law.txt (rain_fall_law = 1)
+      INTEGER, PRIVATE ::   LAB_RN = 0           ! Lab: the table's rows, its first ln(lambda) and its step
+      REAL, PRIVATE ::      LAB_RX0,LAB_RDX
+@@ -326,6 +328,7 @@
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ SUBROUTINE GRAUPEL_INIT(cm1hail,cm1inum,cm1ndcnst,cm1db)
++      use input, only : ice_nmax_cm3,ice_dcs_um,ice_instant_snow_dump,ice_fall_gexp,snow_fall_gexp   ! Lab: ice
+       use input, only : rain_autoconv_fac,rain_accr_fac   ! Lab: the warm rain's factors
+       use input, only : rain_fall_law,rain_selfcoll   ! Lab: rain's fall law
+       use input, only : brkup_gscale,brkup_rhor,brkup_rhoexp,dowr,outfile   ! Lab: rain limits
+@@ -343,6 +346,7 @@
+       real,    intent(in) :: cm1ndcnst
+       real,    intent(inout) :: cm1db
+       real :: lab_scap,lab_scol   ! Lab: rain limits
++      real :: lab_gfac   ! Lab: nonspherical gravity factor on ice and snow fall speeds
+       integer n,i
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+@@ -603,6 +607,39 @@
+          LAB_FAUT = rain_autoconv_fac
+          LAB_FACC = rain_accr_fac
+          if(dowr) write(outfile,*) '  Lab warm rain: rain_autoconv_fac',LAB_FAUT,' rain_accr_fac',LAB_FACC
++         ! Lab: five opt-in controls on Morrison's ice and snow (param3), each with CM1's own path as its default.
++         ! ice_nmax_cm3 (cm-3, default 0.3) sets the total cloud-ice number ceiling LAB_NIMAX/RHO at the end of each
++         ! step (Cooper's 500/L primary nucleation cap stays untouched). ice_dcs_um (um, default 125) sets DCS before
++         ! CONS21 and CONS22 are formed and updates LAMMINI = 1/(2*DCS + 100 um) when changed. ice_instant_snow_dump
++         ! (default 1) toggles the instant transfer of cloud ice to snow when 1/LAMI >= 2*DCS. ice_fall_gexp and
++         ! snow_fall_gexp (default 0) replace core patch 04's spherical (B+1)/3 gravity scaling on AI, VCAPI, AS and
++         ! VCAPS with (G/9.81)**p for nonspherical crystal and aggregate habits (lab/design/cold_cloud_step1.md).
++         IF (.NOT.(ice_nmax_cm3.GT.0.)) STOP 'Lab ice: ice_nmax_cm3 must be positive'
++         IF (.NOT.(ice_dcs_um.GT.0.)) STOP 'Lab ice: ice_dcs_um must be positive'
++         IF (ice_instant_snow_dump.NE.0 .AND. ice_instant_snow_dump.NE.1) &
++           STOP 'Lab ice: ice_instant_snow_dump must be 0 or 1'
++         IF (.NOT.(ice_fall_gexp.GE.0.)) STOP 'Lab ice: ice_fall_gexp must be zero or positive'
++         IF (.NOT.(snow_fall_gexp.GE.0.)) STOP 'Lab ice: snow_fall_gexp must be zero or positive'
++         LAB_NIMAX = 0.3E6
++         IF (ice_nmax_cm3.NE.0.3) LAB_NIMAX = ice_nmax_cm3*1.E6
++         IF (ice_dcs_um.NE.125.0) THEN
++           DCS = ice_dcs_um*1.E-6
++           LAMMINI = 1./(2.*DCS+100.E-6)
++         END IF
++         LAB_IDUMP = ice_instant_snow_dump
++         IF (ice_fall_gexp.GT.0.) THEN
++           lab_gfac = (G/9.81)**ice_fall_gexp
++           AI = 700.*lab_gfac
++           VCAPI = 1.2*lab_gfac
++         END IF
++         IF (snow_fall_gexp.GT.0.) THEN
++           lab_gfac = (G/9.81)**snow_fall_gexp
++           AS = 11.72*lab_gfac
++           VCAPS = 1.2*lab_gfac
++         END IF
++         if(dowr) write(outfile,*) '  Lab ice: nmax',LAB_NIMAX,' DCS',DCS,' cap on 1/lambda',1./LAMMINI,  &
++                                   ' instant_dump',LAB_IDUMP
++         if(dowr) write(outfile,*) '  Lab ice fall: AI',AI,' VCAPI',VCAPI,' AS',AS,' VCAPS',VCAPS
+ 
+          LAMMAXS = 1./10.E-6
+          LAMMINS = 1./2000.E-6
+@@ -5039,6 +5076,7 @@
+ ! V1.7
+ !hm 7/9/09 bug fix
+ !        IF (QI3D(K).GE.QSMALL.AND.T3D(K).LT.273.15) THEN
++        IF (LAB_IDUMP.EQ.1) THEN   ! Lab: CM1's instant dump of cloud ice to snow unless ice_instant_snow_dump = 0
+         IF (QI3D(K).GE.QSMALL.AND.T3D(K).LT.TMELT.AND.LAMI(K).GE.1.E-10) THEN
+ 
+         IF (1./LAMI(K).GE.2.*DCS) THEN
+@@ -5048,6 +5086,7 @@
+            NI3DTEN(K) = -NI3D(K)/DT
+         END IF
+         END IF
++        END IF
+ 
+ ! hm add tendencies here, then call sizeparameter
+ ! to ensure consisitency between mixing ratio and number concentration
+@@ -5434,7 +5473,7 @@
+ ! HM, 3/4/13, LOWER MAXIMUM ICE CONCENTRATION TO ADDRESS PROBLEM
+ ! OF EXCESSIVE AND PERSISTENT ANVIL
+ ! NOTE: THIS MAY CHANGE/REDUCE SENSITIVITY TO AEROSOL/CCN CONCENTRATION
+-          NI3D(K) = MIN(NI3D(K),0.3E6/RHO(K))
++          NI3D(K) = MIN(NI3D(K),LAB_NIMAX/RHO(K))   ! Lab: 0.3e6/rho unless ice_nmax_cm3 is set
+ 
+ ! ADD BOUND ON DROPLET NUMBER - CANNOT EXCEED AEROSOL CONCENTRATION
+           IF (INUM.EQ.0.AND.IACT.EQ.2) THEN
+--- a/src/param.F
++++ b/src/param.F
+@@ -439,6 +439,11 @@
+       call MPI_BCAST(lsw_base,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)            ! Lab
+       call MPI_BCAST(lsw_table_heat,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)   ! Lab
+       call MPI_BCAST(lsw_stab_min,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)        ! Lab
++      call MPI_BCAST(ice_nmax_cm3,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)        ! Lab
++      call MPI_BCAST(ice_dcs_um,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)          ! Lab
++      call MPI_BCAST(ice_instant_snow_dump,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)  ! Lab
++      call MPI_BCAST(ice_fall_gexp,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)       ! Lab
++      call MPI_BCAST(snow_fall_gexp,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)      ! Lab
+       call MPI_BCAST(ndcnst ,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)
+       call MPI_BCAST(nt_c   ,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)
+       call MPI_BCAST(csound ,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)
+@@ -3339,6 +3344,11 @@
+       if(dowr) write(outfile,*) 'lsw_base =',lsw_base  ! Lab
+       if(dowr) write(outfile,*) 'lsw_table_heat =',lsw_table_heat  ! Lab
+       if(dowr) write(outfile,*) 'lsw_stab_min =',lsw_stab_min  ! Lab
++      if(dowr) write(outfile,*) 'ice_nmax_cm3 =',ice_nmax_cm3  ! Lab
++      if(dowr) write(outfile,*) 'ice_dcs_um =',ice_dcs_um  ! Lab
++      if(dowr) write(outfile,*) 'ice_instant_snow_dump =',ice_instant_snow_dump  ! Lab
++      if(dowr) write(outfile,*) 'ice_fall_gexp =',ice_fall_gexp  ! Lab
++      if(dowr) write(outfile,*) 'snow_fall_gexp =',snow_fall_gexp  ! Lab
+       if(dowr) write(outfile,*) 'ndcnst    =',ndcnst
+       if(dowr) write(outfile,*) 'nt_c      =',nt_c
+       if(dowr) write(outfile,*) 'csound    =',csound

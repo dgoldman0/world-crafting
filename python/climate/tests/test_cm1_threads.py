@@ -185,10 +185,10 @@ def loops_of(text, routine, folder, name):
 
 # The patch's texts.
 
-def test_the_threads_patch_ends_the_labs_series(cm1_series):
+def test_the_threads_patch_follows_patch_12(cm1_series):
     """The patch follows patch 12 and changes three files. Each line it removes is the last line of a private list,
     which it gives back with names added; every other line it adds is a comment; so it adds no statement."""
-    assert cm1_series.names[-1] == PATCH_13 and cm1_series.before(PATCH_13) == PATCH_12
+    assert PATCH_13 in cm1_series.names and cm1_series.before(PATCH_13) == PATCH_12
     text = (cm1_series.folder / PATCH_13).read_text(encoding='latin-1')
     assert re.findall(r'^\+\+\+ b/src/(\S+)', text, flags=re.M) == FILES
     removed = [line[1:] for line in text.splitlines() if line.startswith('-') and not line.startswith('---')]
