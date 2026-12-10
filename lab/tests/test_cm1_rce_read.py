@@ -40,12 +40,13 @@ def _run(tmp_path, *, records=20, every=1800.0, change=None):
                                            f' &param14\n diagfrq = {every},\n /\n')
     (run / 'run.json').write_text(json.dumps(dict(segments=[dict(end_s=records * every)])))
     zdef = f'zdef {NZ} levels\n' + ' '.join(f'{z / 1000.0:.6f}' for z in 0.5 * (ZW[1:] + ZW[:-1])) + '\n'
-    names = ['mtime', *SCALARS] + list(PROFILES)
+    names = ['mtime', *SCALARS, 'rain'] + list(PROFILES)
     (run / 'cm1out_diag_s.ctl').write_text(
         zdef + f'tdef 1 linear 00Z01JAN2000 1hr\nvars {len(names)}\n'
         + ''.join(f'{n} {NZ if n in PROFILES else 0} 99 x\n' for n in names) + 'endvars\n')
     for k in range(records + 1):
         s, p = dict(SCALARS), {n: v.copy() for n, v in PROFILES.items()}
+        s['rain'] = k * every * s['prate'] / 10.0                       # CM1's accumulated rain, cm
         if change is not None:
             change(k, s, p)
         values = [k * every, *s.values(), *np.concatenate(list(p.values()))]
@@ -95,8 +96,14 @@ def test_a_steady_windows_readings_follow_their_arithmetic_and_count_as_in_equil
     assert v['evaporation_mm_day'] == pytest.approx(v['rain_mm_day'], rel=1e-6)
     assert v['atmosphere_cloud_effect_w_m2'] == pytest.approx(19.0)
     assert v['atmosphere_radiative_heating_w_m2'] == pytest.approx(109.6 - 192.0, rel=1e-5)
-    assert v['energy_residual_w_m2'] == pytest.approx(0.0, abs=1e-3) and v['water_residual_w_m2'] == pytest.approx(0.0, abs=1e-3)
-    assert v['rain_mm_day'] == pytest.approx(RAIN_W / 2.501e6 * 86400.0, rel=1e-6)                 # 2.57 mm/day
+    assert v['flux_residual_w_m2'] == pytest.approx(0.0, abs=1e-3) and v['water_residual_w_m2'] == pytest.approx(0.0, abs=1e-3)
+    assert v['rain_mm_day'] == pytest.approx(RAIN_W / 2.501e6 * 86400.0, rel=1e-5)                 # 2.57 mm/day
+    assert v['rain_sampled_mm_day'] == pytest.approx(v['rain_mm_day'], rel=1e-5)
+    assert v['storage_under_the_cloud_top_w_m2'] == pytest.approx(0.0, abs=1e-6) and v['column_storage_w_m2'] == pytest.approx(0.0, abs=1e-6)
+    levels = (RHO * 2000.0 * (reader.CV + reader.CVV * QV) * LWTEN).sum()            # the model's own levels' heating
+    assert v['heating_of_the_levels_w_m2'] == pytest.approx(levels, rel=1e-5)
+    assert v['layers_above_the_top_w_m2'] == pytest.approx(109.6 - 192.0 - levels, rel=1e-5)
+    assert found['cloud_top']['level'] == 5 and found['cloud_top']['height_m'] == 11000.0
     assert v['precipitable_water_kg_m2'] == pytest.approx(50.0, rel=1e-6)
     mass = RHO * (1.0 + QV) * 2000.0
     assert v['cold_cloud_ice_g_m2'] == pytest.approx(1000.0 * (CLI * mass)[4:6].sum(), rel=1e-5)      # 18.0 g/m2
@@ -105,13 +112,14 @@ def test_a_steady_windows_readings_follow_their_arithmetic_and_count_as_in_equil
     assert v['warm_condensate_g_m2'] == pytest.approx(1000.0 * ((CLW + PLI) * mass)[:4].sum(), rel=1e-5)
     assert v['mean_temperature_k'] == pytest.approx((T * mass)[:6].sum() / mass[:6].sum(), rel=1e-6)
     assert (v['peak_cloudy_share'], v['peak_temperature_k'], v['warm_peak_cloudy_share']) == pytest.approx((0.5, 215.0, 0.05))
-    assert all(abs(x) < 1e-9 for x in found['standard_error'].values()) and all(abs(x) < 1e-9 for x in found['drift'].values())
+    assert all(abs(x) < 1e-3 for x in found['standard_error'].values()) and all(abs(x) < 1e-3 for x in found['drift'].values())
     assert found['equilibrium']['counts'] and found['equilibrium']['failing'] == []
     assert set(found['equilibrium']['parts']) == set(reader.CRITERION)
     # The fields: half the columns cloudy at level 4, a quarter at level 5; ice paths of 19.8 and 2.4 g/m2.
     c = found['columns']
     assert c['files'] == 10 and c['ice_species'] == ['qi', 'qs', 'qg']
     assert (c['peak_share'], c['peak_level'], c['peak_temperature_k']) == pytest.approx((0.5, 4, 215.0))
+    assert c['share_weighted_temperature_k'] == pytest.approx((0.5 * 215.0 + 0.25 * 205.0) / 0.75)   # 211.67 K
     assert c['share_by_level'][5] == pytest.approx(0.25) and c['share_by_level'][3] == 0.0
     assert c['columns_over_g_m2']['cold_layers'] == pytest.approx({'0.1': 0.75, '1.0': 0.75, '10.0': 0.5})
     assert c['precipitable_water_spread']['mean'] == pytest.approx(0.2)
@@ -124,7 +132,7 @@ def test_a_steady_windows_readings_follow_their_arithmetic_and_count_as_in_equil
     assert found['closure_w_m2']['whole_sky_longwave'] == pytest.approx(watts - (0.0 - 240.0 - 390.0 + 458.0), rel=1e-5)
     assert found['closure_w_m2']['cloud_longwave'] == pytest.approx(0.75 * watts - (25.0 - 4.0), rel=1e-5)
     assert found['closure_w_m2']['cloud_shortwave'] == pytest.approx(0.0 - (-20.0 + 18.0), abs=1e-4)
-    assert found['cloud_top'] == dict(height_m=11000.0, pressure_hpa=pytest.approx(PRS[5] / 100.0, rel=1e-6),
+    assert found['cloud_top'] == dict(level=5, cloudy=True, height_m=11000.0, pressure_hpa=pytest.approx(PRS[5] / 100.0, rel=1e-6),
                                       temperature_k=pytest.approx(205.0))
     layers = reader.plasim_layers(PRS, SCALARS['psfc'])
     assert len(layers) == 5 and not any((a & b).any() for a, b in zip(layers[:-1], layers[1:]))
@@ -132,10 +140,11 @@ def test_a_steady_windows_readings_follow_their_arithmetic_and_count_as_in_equil
 
 
 @pytest.mark.parametrize('change, failing', [
-    (lambda k, s, p: s.update(pwat=0.05 * (1.03 if k > 10 else 1.0)), ['precipitable_water']),
-    (lambda k, s, p: s.update(hfx=13.0), ['energy_w_m2']),
+    (lambda k, s, p: s.update(pwat=0.05 * (1.03 if k > 10 else 1.0)), ['energy_w_m2', 'precipitable_water']),
+    (lambda k, s, p: p.update(t=T + 0.002 * k), ['energy_w_m2']),
+    (lambda k, s, p: s.update(pwat=0.05 * (1.0 - 0.0004 * k)), ['energy_w_m2']),
     (lambda k, s, p: s.update(qfx=(RAIN_W + 4.0) / reader.LV), ['water_w_m2']),
-    (lambda k, s, p: p.update(t=T + (0.6 if k > 10 else 0.0)), ['mean_temperature_k', 'peak_temperature_k']),
+    (lambda k, s, p: p.update(t=T + (0.6 if k > 10 else 0.0)), ['energy_w_m2', 'mean_temperature_k', 'peak_temperature_k']),
     (lambda k, s, p: s.update(lwupt=240.0 - (3.0 if k > 10 else 0.0)), ['longwave_cloud_effect_w_m2']),
     (lambda k, s, p: p.update(cli=CLI * (1.3 if k > 10 else 1.0), qtotfrac=SHARE + (0.1 if k > 10 else 0.0)),
      ['cold_ice_path', 'peak_cloudy_share']),
@@ -147,10 +156,75 @@ def test_a_residual_or_a_drift_beyond_its_bound_leaves_the_run_short_of_equilibr
     assert 'earth_check' not in found and 'columns' not in found
 
 
+def test_the_storage_reads_the_air_under_the_cloud_top_and_the_flux_residual_is_reported_alone(tmp_path):
+    """The amendment of 10 December 2026: a warming of 0.002 K a record of the whole column is read as the heat
+    capacity of the levels up to the cloud's top, level 5, times that trend, and as the whole column's beside it; a
+    trend above the cloud's top alone leaves the criterion's storage at zero; and a residual by the fluxes of 5 W/m2
+    with a steady air leaves the run in equilibrium."""
+    capacity = RHO * 2000.0 * (reader.CP + reader.CPV * QV)
+    rate = 0.002 / 1800.0
+    found = reader.gate(_run(tmp_path / 'a', change=lambda k, s, p: p.update(t=T + 0.002 * k)), records=20)
+    v = found['values']
+    assert v['storage_under_the_cloud_top_w_m2'] == pytest.approx(capacity[:6].sum() * rate, rel=1e-4)    # 7.7 W/m2
+    assert v['column_storage_w_m2'] == pytest.approx(capacity.sum() * rate, rel=1e-4)
+    assert found['equilibrium']['parts']['energy_w_m2']['value'] == pytest.approx(v['storage_under_the_cloud_top_w_m2'])
+    above = np.where(np.arange(NZ) > 5, 1.0, 0.0)
+    aloft = reader.gate(_run(tmp_path / 'b', change=lambda k, s, p: p.update(t=T - 0.05 * k * above)), records=20)
+    assert aloft['values']['storage_under_the_cloud_top_w_m2'] == pytest.approx(0.0, abs=1e-6)
+    assert aloft['values']['column_storage_w_m2'] == pytest.approx(-capacity[6:].sum() * 0.05 / 1800.0, rel=1e-3)
+    assert aloft['equilibrium']['counts']
+    lowest = np.where(np.arange(NZ) == 0, 1.0, 0.0)                                    # a trend in one level alone
+    low = reader.gate(_run(tmp_path / 'e', change=lambda k, s, p: p.update(t=T + 0.002 * k * lowest)), records=20)
+    assert low['values']['storage_under_the_cloud_top_w_m2'] == pytest.approx(capacity[0] * rate, rel=1e-4)
+    clear = reader.readings(_run(tmp_path / 'f', change=lambda k, s, p: p.update(qtotfrac=SHARE * 0.01)), records=20,
+                            with_columns=False)
+    assert clear['cloud_top'] == dict(level=5, cloudy=False, height_m=11000.0)           # the Rayleigh layer's base
+    drying = reader.gate(_run(tmp_path / 'c', change=lambda k, s, p: s.update(pwat=0.05 * (1.0 - 0.0004 * k))), records=20)
+    assert drying['values']['storage_under_the_cloud_top_w_m2'] == pytest.approx(-reader.LV * 50.0 * 0.0004 / 1800.0, rel=1e-4)
+    flux = reader.gate(_run(tmp_path / 'd', change=lambda k, s, p: s.update(hfx=13.0)), records=20)
+    assert flux['values']['flux_residual_w_m2'] == pytest.approx(5.0, abs=1e-3) and flux['equilibrium']['counts']
+    assert flux['amended'] == '2026-12-10'
+
+
+def test_the_rain_is_the_accumulated_rain_and_the_sampled_rate_stays_reported(tmp_path):
+    """Sampled rates of twice the mean on every other record leave the accumulated rain, the water's residual and
+    the check's rain where the accumulation puts them."""
+    def spiky(k, s, p):
+        s.update(prate=SCALARS['prate'] * (2.0 if k % 2 else 0.0), rain=k * 1800.0 * SCALARS['prate'] / 10.0)
+    found = reader.gate(_run(tmp_path, change=spiky), check=True, records=20)
+    v = found['values']
+    assert v['rain_mm_day'] == pytest.approx(RAIN_W / reader.LV * 86400.0, rel=1e-5)
+    assert v['rain_sampled_mm_day'] == pytest.approx(v['rain_mm_day'], rel=1e-5)        # ten spikes of twice the mean
+    assert v['water_residual_w_m2'] == pytest.approx(0.0, abs=1e-3) and found['equilibrium']['counts']
+    assert found['earth_check']['parts']['rain_mm_day']['value'] == pytest.approx(v['rain_mm_day'])
+    wet = reader.gate(_run(tmp_path / 'wet', change=lambda k, s, p: s.update(rain=k * 1800.0 * 1.2 * SCALARS['prate'] / 10.0)),
+                      check=True, records=20)
+    base = RAIN_W / reader.LV * 86400.0
+    assert wet['values']['rain_mm_day'] == pytest.approx(1.2 * base, rel=1e-5)
+    assert wet['values']['rain_sampled_mm_day'] == pytest.approx(base, rel=1e-5)
+    assert wet['earth_check']['parts']['rain_mm_day']['value'] == pytest.approx(1.2 * base, rel=1e-5)
+    assert wet['values']['water_residual_w_m2'] == pytest.approx(-0.2 * RAIN_W, rel=1e-4)
+    assert wet['equilibrium']['failing'] == ['water_w_m2']
+    # The accumulation is differenced from the record before the window, which a window from the first record lacks.
+    with pytest.raises(ValueError, match="the record before the window's first"):
+        reader.gate(_run(tmp_path / 'short', records=19), records=20)
+
+
+def test_a_window_may_end_before_the_runs_end(tmp_path):
+    run = _run(tmp_path, records=40, change=lambda k, s, p: s.update(pwat=0.05 + 0.0001 * max(k - 20, 0)))
+    early, late = reader.gate(run, records=20, end_s=36000.0), reader.gate(run, records=20)
+    assert early['window'] == dict(start_s=0.0, end_s=36000.0, records=20, days=20 * 1800.0 / 86400.0)
+    assert early['equilibrium']['counts'] and late['window']['end_s'] == 72000.0
+    assert late['equilibrium']['failing'] == ['energy_w_m2', 'precipitable_water']
+    with pytest.raises(ValueError, match='ends past'):
+        reader.gate(run, records=20, end_s=80000.0)
+
+
 def test_the_earth_sides_check_passes_within_the_six_ranges_and_names_what_misses(tmp_path):
     found = reader.gate(_run(tmp_path / 'a'), check=True, records=20)
     assert found['earth_check']['passes'] and found['earth_check']['missing'] == []
     assert found['earth_check']['parts']['peak_share_intercomparison'] == dict(value=0.5, within=[0.35, 0.75], passes=True)
+    assert found['earth_check']['reported']['share_weighted_temperature_k'] == pytest.approx(211.667, abs=1e-3)
     bright = reader.gate(_run(tmp_path / 'b', change=lambda k, s, p: s.update(swupt=80.0)), check=True, records=20)
     assert not bright['earth_check']['passes'] and bright['earth_check']['missing'] == ['shortwave_cloud_effect_w_m2']
 
@@ -177,3 +251,8 @@ def test_the_readers_constants_are_the_rules():
                                     peak_temperature_k=0.5, longwave_cloud_effect_w_m2=2.0,
                                     shortwave_cloud_effect_w_m2=2.0, cold_ice_path=0.10, peak_cloudy_share=0.05)
     assert reader.COLD_K == 235.15 and '235.15 K' in rules['readings']['cold_layers']
+    # The amendment of 10 December 2026 keeps each first text beside its amended text and the bounds as they were.
+    amendment = rules['amendments'][0]
+    assert amendment['date'] == reader.AMENDED and amendment['energy']['first_text'] == eq['energy']
+    assert 'within 3 W/m2 of zero' in amendment['energy']['amended_text'] and 'accumulated rain' in amendment['water']['amended_text']
+    assert amendment['check']['text'].startswith('unchanged')

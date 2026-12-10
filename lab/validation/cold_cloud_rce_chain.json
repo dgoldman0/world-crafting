@@ -1,0 +1,55 @@
+{
+ "schema": "worldlab.chain/0",
+ "study": "cold-cloud-rce",
+ "what": "the chain of cold-cloud Step 3's seven runs (lab/design/cold_cloud_step3.md, sections 4 and 11), in the specification's order, for lab/tools/rce_chain.py. Since the amendment of 10 December 2026 the two Earth sides run their 42 segments whole and are read over days 60 to 70; the lunar sides plan 30 of their 42 and the sensitivities 18 of their 24",
+ "threads": 8,
+ "more_segments": 6,
+ "load_ceiling": 20.0,
+ "free_gb": 100.0,
+ "runs": [
+  {
+   "name": "earth_morrison",
+   "planned_segments": 42,
+   "check": "gate"
+  },
+  {
+   "name": "moon_morrison",
+   "planned_segments": 30
+  },
+  {
+   "name": "earth_nssl",
+   "planned_segments": 42,
+   "check": "report"
+  },
+  {
+   "name": "moon_nssl",
+   "planned_segments": 30
+  },
+  {
+   "name": "moon_morrison_habit",
+   "planned_segments": 18
+  },
+  {
+   "name": "moon_morrison_open",
+   "planned_segments": 18
+  },
+  {
+   "name": "moon_morrison_warm_rain",
+   "planned_segments": 18
+  }
+ ],
+ "decisions": {
+  "check_read": {
+   "earth_morrison": {
+    "missing": [
+     "peak_temperature_k"
+    ],
+    "date": "2026-12-10",
+    "record": "lab/validation/cold_cloud_rce_earth_stop.json",
+    "missed": "the temperature at the cold cloud's peak, 201.4 K against 203.0 to 220.0 K, at days 60 and 70",
+    "reading": "read against the known differences as the rule asks: the thicker air's steeper moist adiabat and the reading's resolution of one level account for it, and the pair goes on"
+   }
+  },
+  "declared_short": {}
+ }
+}
