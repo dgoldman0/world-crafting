@@ -187,6 +187,16 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   machine time on 6 threads is stated for it. The runs of 10 December stand as made under Terluna's table, a table
   of the lab's own differs from it within the tolerance, and a run of the GCM under the lab's table waits on the
   author's word.
+- The choice of the damping's form is held until a finer grid has been read (the author's decision of 10 December
+  2026). At T21 the Open Moon's climate at full light moves 2.5 K with the horizontal diffusion's times between
+  ten times their statement and the statement itself, and the stated times alone give a spectrum's tail like the
+  Earth control's, so the coarse grid itself may be the limit. A test at T42 is approved at full length, to run
+  unattended overnight with little agent work: the three forms (the stated times, ten times, 27.32 times) with the
+  nonlocal layer under the physics' step, ten model years each from one common spin-up after a cold start, with a
+  timing test first. By the sizing from records it takes about 3.6 hours for the spin-up and 6.7 hours for the
+  three runs, within a factor of two, and about 50 GB (`lab/design/gcm_finer_grid.md`). Where the three T42 forms
+  agree, their climate is the reference that the T21 forms are set beside. Every other run of the GCM stays
+  paused.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
@@ -1451,6 +1461,31 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   - **Cost.** 4.3 minutes on at most 6 processes and 0.1 GB, against a ceiling of 46 minutes.
   - **What followed.** The builder of the ledger is ported into the lab (the decision above), under way on branch
     `lab-ledger-builder`. A form of the escape by layer waits until heating by level is read from cooled states.
+- The diffusion's times were sized on 10 December 2026 (`lab` c531675; `lab/design/gap_series.md`, section 39 with
+  its addendum; `lab/validation/diffusion_sized.json` and `diffusion_sized_spectra.json`, each with rules
+  committed beforehand): the corrected damping with the horizontal diffusion at ten times its stated times, alone
+  (`damp10_dyn`) and with the nonlocal layer (`both10_dyn`), ten model years at the shield's full light.
+  - **Ten times keeps a tenth of the cooling.** Beside the layer the run stands 0.28 K below its partner of
+    PlaSim's conversion in year 10, where the stated times stand 2.82 K below; without the layer 0.18 K against
+    1.85 K. The middle air stays at 0.48 of saturation, the cells within 10% of the partner's, the rain 2.6%
+    lower, and the response as the baseline's. The share kept, 0.098 at both states of the layer, lies nearest a
+    line in the diffusion's rate. All nine predictions hold.
+  - **The spectra separate the forms.** Under PlaSim's conversion, 27.32 times the stated times, kinetic energy
+    stands piled at the truncation at σ 0.21 and 0.86, by marks fixed beforehand, and the humidity's variance at
+    two levels. Ten times clears the kinetic pile at σ 0.21 and leaves one small mark at σ 0.86 beside the layer
+    and the humidity's pile at σ 0.21. The stated times alone give the early fall of the Earth control, and a
+    turnover of the smallest wave over the diffusion's time of 1.4 to 1.6, the Earth control's 1.4 to 1.7, where
+    ten times gives 0.11 to 0.12.
+  - **The sea site's night.** The layer's effect on the night measures is alike at the three sizes within the
+    noise; the shares of the gap were left unformed, since this climate's baseline already stands at the turned
+    box's values.
+  - **The trade.** The cleanest numerics come with the configuration 2.8 K colder and still cooling, drier and
+    with cells a third to a half stronger; the baseline's climate comes with energy piled at the truncation; ten
+    times stands between, with no ground of its own for its size.
+  - **Cost.** 33.9 and 35.5 minutes side by side and 2.7 GB each; the spectra's reading took 101 seconds on stored
+    output.
+  - **What followed.** The choice is held and a test at T42 is approved (the decision above); its sizing note was
+    written from records with no machine time, and the chain is prepared on branch `lab-finer-grid-sizing`.
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
