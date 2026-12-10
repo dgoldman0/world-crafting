@@ -10765,7 +10765,7 @@
         "identity_default": true,
         "tests": "Column unit test verifying bit-identical defaults and exact fall-speed / number-cap / autoconversion responses at g = 1.6242 m/s^2",
         "effort_days": "1-2",
-        "geekom_compute_minutes": "<10 (rebuild ~2 min + make check ~7 min)"
+        "compute_machine_minutes": "<10 (rebuild ~2 min + make check ~7 min)"
       },
       {
         "id": "cm1_lab_patch_15",
@@ -10802,12 +10802,12 @@
         "identity_default": true,
         "tests": "Earth control identity check (nssl_gscale=0/1 at g=9.81 m/s^2), lunar gravity scaling check on all species, test_cm1_world.py EARTHS/ACCOUNTED update, registry cm1-earth-g-schemes update",
         "effort_days": "2-3",
-        "geekom_compute_minutes": "<10 (rebuild ~2 min + make check ~7 min)"
+        "compute_machine_minutes": "<10 (rebuild ~2 min + make check ~7 min)"
       }
     ],
     "total_step2_cost": {
       "work_days": "3-5",
-      "geekom_compute_minutes": "<20 (compile and full make check only; zero climate runs)"
+      "compute_machine_minutes": "<20 (compile and full make check only; zero climate runs)"
     },
     "plasim_diagnostic_follow_on_note": "Wait for Step 3 Earth-vs-lunar CM1 RCE runs before proposing a GCM cold-cloud cover or condensation patch; any future PlaSim ice-saturation fix must pair mkclouds and mklsp jointly and test on the 2-sigma Earth control."
   },

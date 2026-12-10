@@ -7,7 +7,7 @@
  "lab_decision_served": "Open Decision #1 (lab/design/gap_series.md, section 31): whether the three settings of 30 November 2026 (patch 23 stated damping times NDAMPTIME = 1, top friction TFRC = 546.4 and 2,732 days, and patch 24 nonlocal boundary layer NPBL = 1) stay in the Open Moon design configuration at full shield light (sunlight scale 1.00, 1,236.12 W/m2) under the fitted longwave table (rows held fixed, NLWCEXP = 0)",
  "state_of_knowledge": "before this commit, physical quantities read were limited to the committed yearly reduction records of `nofactors` (lab/validation/design_without_factors.json, section 31), `fixed` (lab/validation/correction_form_runs.json), `design` (lab/validation/design_at_bound.json), and the global-mean and site records of `design_corrected` (lab/validation/open_moon_corrected.json). On the compute machine, SHA-256 hashes, file sizes, namelists, and record header code lists alone were inspected; zero wind, vorticity, divergence, vertical motion, overturning, or meridional vapour-transport values from MOST.00005 to MOST.00009, and zero latitude-band humidity values from `design_corrected` MOST.00001 to MOST.00030, were opened",
  "read_beforehand": [
-  "AGENTS.md and world-crafting-memory rules: Commits, File and evidence practice, Writing, Software work, GEEKOM rules",
+  "AGENTS.md and world-crafting-memory rules: Commits, File and evidence practice, Writing, Software work, the compute machine's rules",
   "lab/design/gap_series.md, sections 30 and 31; lab/validation/design_without_factors.json and its rules",
   "lab/validation/open_moon_corrected.json; python/climate/gcm/year_files.py, longwave_state.py, and plasim_column.py",
   "agents/design_without_factors/scripts/reduce_year.py, break_reading.py, and reading_parts.py",
@@ -31,7 +31,7 @@
    "design": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289",
    "design_corrected": "b950609e6e05879013a51682e3398fa82baa0a29cec3eae05345ba6063999531"
   },
-  "primary_folders_on_geekom": {
+  "primary_folders_on_the_compute_machine": {
    "nofactors": "/media/projectspace/world-crafting-research/agents/design_without_factors/runs/nofactors",
    "fixed": "/media/projectspace/world-crafting-research/agents/form_runs/runs/fixed",
    "design": "/media/projectspace/world-crafting-research/agents/design_at_bound/runs/design"
@@ -51,7 +51,7 @@
    "design.MOST.00008": "fbe4a5b5e28286919529800afaed20e4ee7461a1be9704c82c2cf47ca0e33846",
    "design.MOST.00009": "32be14e898964a7850967d12a13bb6058f6dca0126fb3a851d3543d68e354ee4"
   },
-  "earlier_table_folders_on_geekom": {
+  "earlier_table_folders_on_the_compute_machine": {
    "design_corrected": "/media/projectspace/world-crafting-research/agents/open_moon_config/runs/design_corrected",
    "base": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/base"
   },
@@ -164,8 +164,8 @@
   "these readings diagnose one realization each of `nofactors`, `fixed`, `design`, and `design_corrected` at T21 on fifteen levels; because NDAMPTIME = 1, TFRC, and NPBL = 1 changed together between `fixed` and `nofactors`, this reading separates circulation mechanics from radiation while leaving attribution between damping and the nonlocal boundary layer to separate runs"
  ],
  "machine": {
-  "where": "GEEKOM A9 Mega over ssh geekom; single-process execution under OPENBLAS_NUM_THREADS=1 nice -n 10; load checked beforehand with uptime and free -g; zero modifications to existing run directories",
-  "storage": "scripts and reduced outputs kept under /media/projectspace/world-crafting-research/agents/nofactors_circulation/ on the laptop research drive (and mirrored during execution on GEEKOM, with all outputs copied back to the laptop drive)"
+  "where": "the compute machine over SSH; single-process execution under OPENBLAS_NUM_THREADS=1 nice -n 10; load checked beforehand with uptime and free -g; zero modifications to existing run directories",
+  "storage": "scripts and reduced outputs kept under /media/projectspace/world-crafting-research/agents/nofactors_circulation/ on the laptop research drive (and mirrored during execution on the compute machine, with all outputs copied back to the laptop drive)"
  },
  "scripts": {
   "where": "/media/projectspace/world-crafting-research/agents/nofactors_circulation/scripts",
