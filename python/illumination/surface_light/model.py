@@ -94,10 +94,11 @@ class Column:
     surface_temperature_k: float
     stored: tuple                        # (middle-atmosphere case, weight): its solved upper air and trace gases
     stratospheric_h2o: float | None = None
+    co2_ppm: float = 400.0               # the lab's own field: a column of another world states its CO2
 
     def case(self):
-        return eq.Case(self.name, self.planet, self.dry_pressure_pa, surface_temperature_k=self.surface_temperature_k,
-                       stratospheric_h2o=self.stratospheric_h2o)
+        return eq.Case(self.name, self.planet, self.dry_pressure_pa, co2_ppm=self.co2_ppm,
+                       surface_temperature_k=self.surface_temperature_k, stratospheric_h2o=self.stratospheric_h2o)
 
 
 COLUMNS = {c.name: c for c in (

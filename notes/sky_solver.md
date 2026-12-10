@@ -162,7 +162,7 @@ column (`SOLVED_COLUMN.md:23-31`):
   Earth) meets the target. The production target is 1% (`solved_sky.py:52`).
 - Result: 114 channels for the Moon, 90 for Earth.
 
-**Use in the curved-air ledger** (Terluna; `twilight.py:9-26, 57-66, 234-372`;
+**Use in the curved-air ledger** (Terluna; `twilight.py`, the module's text, `SKY_EDGES_NM`, `faithful_channels`, `channels`, `sky_batches`, `field`;
 `climate/gcm/README.md:975-985`):
 - The ledger builds 10,697 energy-faithful channels from 360 nm to 5 µm.
 - The 282 channels below 1,250 nm with whole-column absorption below 3 go through
@@ -205,7 +205,9 @@ stated inputs. The evidence state of each kind:
   - `test_aerial.py`: 3 tests; skipped unless the cached Moon solution is restored.
   - `illumination/tests/test_engine_atmosphere.py`: 5 tests.
   - Terluna collects the tests in `illumination/sky` only when numba is installed
-    (`illumination/sky/conftest.py`).
+    (`illumination/sky/conftest.py`). The lab's environment holds numba 0.68.1 since 10 December 2026
+    (`lab/requirements.txt`), and the 34 tests of `test_solver.py` and `test_solved_sky.py` passed there in 15 s on
+    the compute machine that day.
 
 ### Monte Carlo spot checks (independent sampling)
 
@@ -284,7 +286,7 @@ bluest channels (16 of 114 exceed 1%); the energy-weighted residual is 0.67%. Ea
    - The second solved criterion is normalised by the field's maximum J, so it does not control
      relative convergence where the field is faint.
    - Yet the product exports samples down to −30°, and the ledger's terms reach down to −40°
-     (`twilight.py:73`).
+     (`twilight.py`, `TERM_FROM_DEG`).
    - The calendar's full-range test needed 182 orders to reach 10⁻⁶.
 4. **The ledger's unconverged orders are negligible.**
    - The ledger records `orders_converged: false` (`climate/results/gcm/twilight.json`, line 25)
@@ -405,7 +407,7 @@ Finding, why the reduction never splits those channels:
   between the lines.
 
 Use the production channels for photometry and colour only. For heating, use energy-faithful
-channels (`twilight.py:234-302`).
+channels (`twilight.py`, `faithful_channels`).
 
 The single wavelength ordering for all layers (`solved_optics.py:131`) is a further correlated-k-type
 assumption, checked only on slant beams.
@@ -432,7 +434,8 @@ Finding:
 
 Finding:
 - The ledger's sky-batch cache key and its input record hash `solved_transport.py` and
-  `solved_optics.py`, but not `solver.py` (`twilight.py:310-312`; `twilight.json` `inputs`).
+  `solved_optics.py`, but not `solver.py` (`twilight.py`, `sky_batches`; `twilight.json` `inputs`).
+- The file from Terluna at 33652197, in the lab since 10 December 2026, hashes `solver.py` too (`sky_key`).
 - Yet `transport`, `ray_path`, `bracket` and `interpolate` live in `solver.py`.
 - At 186b294, `solver.py` is unchanged since commit 36f124e, so the cached batches match the code. A
   later edit to `solver.py` would not invalidate them.

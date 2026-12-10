@@ -92,53 +92,6 @@ retrieved = 2026-10-18
 bytes = 85721
 sha256 = "3fb185c8087ea9b5bffdfbfb191cfed5cc3f4397a9a7d0eb52269f925ee6f05c"
 
-[data."terluna:climate/results/gcm/twilight_301k.json"]
-title = "Terluna's curved-air ledger on its design column at 301.0 K"
-use = "The curved air's terms of the Open Moon's GCM runs (python/climate/gcm/twilight.py, LEDGER_301K): laid on a run's levels and written in full mode, the ledger gives the table that patch 07 reads, twilight.dat (a74f3d64...6646 on the fifteen levels)"
-licence = "The author's own work, in Terluna, whose repository states no licence. The lab keeps its copy in the store, outside Git."
-credit = "Terluna's climate domain: climate/gcm/twilight.py's ledger of 19 October 2026 on the design column at 301.0 K, with the sky model's solved scattering (illumination/sky)"
-reviewed = 2026-12-10
-note = "The ledger's infrared is rebuilt in the lab from the stored cases and the line model (twilight.py, infrared_terms). Its sunlight takes the sky model's solver under numba, a package the lab's environment lacks, and about 39 minutes on 6 threads for the scattering (2,346 s by the ledger's own count) with 6 to 9 minutes for the ledger's own step by Terluna's logs, so the lab reads Terluna's bytes. Terluna's product of the ledger laid on fifteen levels, twilight_301k_l15.json (7e3700ff...c959), has no entry: twilight.py's levels_ledger returns its three blocks of terms and its checks from this file."
-
-[[data."terluna:climate/results/gcm/twilight_301k.json".files]]
-name = "twilight_301k.json"
-source = "terluna:climate/results/gcm/twilight_301k.json"
-commit = "b73fa08871c0a95c09e8c54aac34acc57187ced2"   # the Terluna commit that last wrote the file, 2026-10-19
-retrieved = 2026-12-10
-bytes = 817521
-sha256 = "01c6eb854493aac61adc40e11ccc8322f924809c8acc22080459ff9bd881a454"
-
-[data."terluna:atmosphere/middle_atmosphere/results/profiles/moon_1.2atm_titania_stack_ts308.csv"]
-title = "The middle atmosphere's stored case of the design air at a ground of 308 K: its profiles"
-use = "The upper air of a design column warmer than 298 K (python/climate/gcm/twilight.py, STORE_CASES and design_column): the column at 301.0 K takes 0.3 of this case and 0.7 of the case at 298 K, which the lab's tree holds"
-licence = "The author's own work, in Terluna, whose repository states no licence. The lab keeps its copy in the store, outside Git."
-credit = "Terluna's atmosphere domain: atmosphere/middle_atmosphere's solved case moon_1.2atm_titania_stack_ts308, its temperatures and trace gases by level"
-reviewed = 2026-12-10
-note = "The case took 681 s on four cores in Terluna (its summary's `seconds`). The lab's tree holds the solver's modules without the runner of cases, so the lab reads Terluna's bytes, the ones the ledger's product names by hash (3ec5cfc5100f8902)."
-
-[[data."terluna:atmosphere/middle_atmosphere/results/profiles/moon_1.2atm_titania_stack_ts308.csv".files]]
-name = "moon_1.2atm_titania_stack_ts308.csv"
-source = "terluna:atmosphere/middle_atmosphere/results/profiles/moon_1.2atm_titania_stack_ts308.csv"
-commit = "b199681d0b61144fc712906422bab93b3471873c"   # the Terluna commit that last wrote the file
-retrieved = 2026-12-10
-bytes = 24033
-sha256 = "3ec5cfc5100f8902fcd33a4421166df560ff0633fd4298cbb74ab5d7fbf4ab18"
-
-[data."terluna:atmosphere/middle_atmosphere/results/cases/moon_1.2atm_titania_stack_ts308.json"]
-title = "The middle atmosphere's stored case of the design air at a ground of 308 K: its summary"
-use = "The tropopause's pressure of that case, which the design column's builder weights with the case at 298 K (python/climate/gcm/twilight.py, STORE_CASES)"
-licence = "The author's own work, in Terluna, whose repository states no licence. The lab keeps its copy in the store, outside Git."
-credit = "Terluna's atmosphere domain: atmosphere/middle_atmosphere's solved case moon_1.2atm_titania_stack_ts308, its summary"
-reviewed = 2026-12-10
-
-[[data."terluna:atmosphere/middle_atmosphere/results/cases/moon_1.2atm_titania_stack_ts308.json".files]]
-name = "moon_1.2atm_titania_stack_ts308.json"
-source = "terluna:atmosphere/middle_atmosphere/results/cases/moon_1.2atm_titania_stack_ts308.json"
-commit = "b199681d0b61144fc712906422bab93b3471873c"   # the Terluna commit that last wrote the file
-retrieved = 2026-12-10
-bytes = 1682
-sha256 = "d1f848e752b8eec40789e5b4d461ca7371aeebe554e68cdd5324df66412fc8be"
-
 [data.hitemp2010-h2o]
 title = "HITEMP2010's water lines, 0 to 30,000 cm-1, in the 34 zips HITRANonline serves"
 use = "The steam columns of plan stage 9's reproduction (python/atmosphere/waterworlds/hitemp.py): the lines whose strength at 1000 K reaches 1e-30 cm/molecule, as Schaefer et al. (2016) cut them for the model that Arnscheidt, Wordsworth and Ding (2019) used"

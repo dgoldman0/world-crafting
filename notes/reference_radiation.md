@@ -446,7 +446,7 @@ The Earth control is not compared with published runaway limits or clear-sky obs
 ### 2.1 What it computes
 
 **Documented.** For one clear design column, the ledger computes three things in five configurations
-(twilight.py:1-28, 608-826):
+(twilight.py, the module's text and `ledger`):
 
 - the sunlight from 360 nm to 5 µm absorbed by the ground;
 - the sunlight absorbed in each of 100 layers;
@@ -479,13 +479,15 @@ The design column is defined in `illumination/surface_light/model.py:103-111`:
 humidity to the tropopause, and above it the upper air of the two stored cases that bracket the ground's temperature
 among 268, 278, 288, 298 and 308 K, weighted linearly, with the tropopause's pressure weighted in its logarithm. The
 column at 301.0 K takes 0.7 of the case at 298 K and 0.3 of the case at 308 K: 124,478 Pa at the surface, 331.5 kg/m²
-of water, a tropopause at 11,453 Pa and 181.8 K, and a top at 587 km. The lab's tree holds the cases at 288 and 298 K;
-the case at 308 K is read from the lab's store (`lab/data/manifest.toml`), and the cases at 268 and 278 K are
-Terluna's alone.
+of water, a tropopause at 11,453 Pa and 181.8 K, and a top at 587 km, with Terluna's stored cases. The lab's tree
+holds the cases at 288 and 298 K. A case at another stored temperature the lab solves itself, with the middle
+atmosphere's runner on its own gas tables, and keeps with the ledger's product in its store
+(`lab/worldlab/curved_air.py`, `solve_case`); the column builder reads such a case from the files named for it
+(`surface_light/model.py`, `register_stored_case`).
 
 ### 2.2 Method
 
-1. **Optics** (twilight.py:84-141, 210-228).
+1. **Optics** (twilight.py, `near_infrared_optics`, `longwave_optics`, `fine_inputs`).
    - 360–830 nm: the sky model's fine optics at 0.025 cm⁻¹ (`illumination/sky/solved_optics.fine_optics`). Below
      500 nm these are `photolysis.py`'s 1-nm absorbers; above, line-by-line H2O and O2 with continuum and
      collision-induced bands; plus the solved trace gases and Rayleigh scattering.
@@ -624,12 +626,12 @@ ledger's terms.
 
 ### 2.5 Limitations
 
-1. **`orders_converged = false` and its residual** (`twilight.json`; twilight.py:745). Findings:
+1. **`orders_converged = false` and its residual** (`twilight.json`; twilight.py, `ledger`, `channels.orders_converged`). Findings:
    - The batch metadata on the drive (`sky_a6acd69c82efba01_00.npz` … `_11.npz`, `meta`) show the cause. One
      channel of 282, the bluest of batch 1 (366–513 nm), reached the 100-order cap with its last ground increment
      at 2.75×10⁻⁵ of the field, against a 2×10⁻⁵ tolerance. The other 281 converged at orders 8–92.
    - The increments fall by about 0.914 per order. The omitted tail is therefore about 3×10⁻⁴ of that channel's
-     ground diffuse field, plus about 3×10⁻⁵ from the dropped last order (twilight.py:357). The effect on the
+     ground diffuse field, plus about 3×10⁻⁵ from the dropped last order (twilight.py, `field`). The effect on the
      ledger's watts is negligible.
    - The README does not record it. The sky product's own pipeline would refuse such a solution
      (illumination/sky/solved_sky.py:87-88) until `solved_checks.py --finish` completes it (solved_checks.py:112-153).
@@ -668,7 +670,7 @@ ledger's terms.
      by the scaling, with exponents of 7.6, 10.8 and 7.3, and the layers from σ 0.74 down with the ground gain 0.58
      W/m² where the scaling takes 0.08 from them (defect log C31). One path of one run on mean columns: a cooling at
      held relative humidity or a warming is unread.
-5. **Longwave optics from the 0.01 cm⁻¹ grid** (twilight.py:120-141), with isothermal layers, LTE and a black ground.
+5. **Longwave optics from the 0.01 cm⁻¹ grid** (twilight.py, `longwave_optics`), with isothermal layers, LTE and a black ground.
    Finding: validate_ck.py:11-14 documents that this grid does not resolve Doppler cores for upper-air cooling, so
    the highest shells' terms inherit that error. The top shell at 0.1 Pa is anomalous: its curved escape is 1.15×
    its curved sunlight, against about 0.5 just below.
@@ -687,16 +689,20 @@ ledger's terms.
    - CM1 receives them on the design column's fixed heights, so a column with a different temperature profile puts
      them at different pressures.
 9. **Cached optics on the drive.**
-   - `RUNS` is an absolute path (twilight.py:46).
-   - The near-infrared and longwave caches are keyed on column heights and grid settings only (84-89, 127-129), not
-     on the spectroscopic inputs or the line code.
-   - The sky batches are keyed on `solved_transport.py` but not on `solver.py`, whose transport kernel they use
-     (310-312).
-   - Finding: a change of HITRAN files or of `spectroscopy.py` would not invalidate cached optics. The product
+   - `RUNS` was an absolute path on Terluna's drive. Since 10 December 2026 the lab's file takes the folder that
+     `$CURVED_AIR_CACHE` names (`cache_folder`), which the lab's builder sets to `caches/curved-air` in its store,
+     and keys each column's optics on its levels, its line settings, the producing function and the inputs'
+     hashes (`optics_key`, from Terluna at 33652197).
+   - At 186b294 the near-infrared and longwave caches were keyed on column heights and grid settings alone,
+     leaving out the spectroscopic inputs and the line code, and the sky batches on `solved_transport.py` without
+     `solver.py`, whose transport kernel they use.
+   - Finding, for the file at 186b294: a change of HITRAN files or of `spectroscopy.py` would leave cached optics
+     in place. The file in the lab since 10 December 2026 closes both: the optics' key holds the line model's code and
+     the restored files' hashes, and the batches' key holds `solver.py`. The product
      records the fine optics by an absolute path in another worktree (`twilight.json` `inputs`:
      `/home/kir/Documents/Projects/terluna-ecology/...`).
 10. **The PlaSim comparator is pinned to the design run before the bands:** Rayleigh multiplier 2.215, water
-    multiplier 1.356, Earth's magnification (twilight.py:53-55, 466-493). `pseudo_spherical_minus_plasim` describes
+    multiplier 1.356, Earth's magnification (twilight.py, `PLASIM_SOLAR1`, `DESIGN_RAYLEIGH`, `DESIGN_WATER`, `plasim_column`, `plasim`). `pseudo_spherical_minus_plasim` describes
     that version, not the current standard (2.237, 1.292, lunar slant factors, CO2/O2 bands).
 11. **The exobase check applies only the solar side.**
     - Documented: `atmosphere/middle_atmosphere/curved_light.py` scales the middle atmosphere's 500 nm–5 µm
@@ -740,14 +746,10 @@ ledger's terms.
   The lab's Open Moon runs read a later table than this ledger's (`twilight.dat`, sha256 a74f3d64…6646): Terluna's
   ledger of 19 October 2026 on the design column at 301.0 K (`climate/results/gcm/twilight_301k.json` at 33652197 on
   `domain/climate`), laid on fifteen levels, with the cone and the curved escape together in each longwave row, 19.851
-  W/m² in sum. Since 10 December 2026 the lab holds the builder of that table (section 3, "The lab's builder"):
-  `levels_ledger` and `table_terms` return it byte for byte from Terluna's ledger, which the lab keeps in its store.
-  From the stored cases and the lab's copy of the line model, `infrared_terms` returned its sixteen longwave rows
-  within 0.0000081 W/m² and their temperatures within 0.0005 K, in its test's run of that day on the compute machine,
-  where the test bounds a row at 0.0001 W/m² (`python/climate/tests/test_twilight_levels.py`); the rebuild in the
-  reading of the curved escape, with a lay-out of its own, had stood within 0.000023 W/m²
-  (`lab/validation/curved_escape.json`, `method_checks`). `python/climate/gcm/curved_escape.py` lays a column of the
-  model itself on the ledger's shells.
+  W/m² in sum. Since 10 December 2026 the lab makes the table itself (section 3, "The lab's builder";
+  `lab/design/curved_air.md`): the upper-air case, the optics, the sky's scattering and the ledger are computed by
+  the lab's own tools and filed as a product of its store, and the writer's `Ledger` is laid from that product on a
+  run's levels. `python/climate/gcm/curved_escape.py` lays a column of the model itself on the ledger's shells.
 - **Shortwave**, at the end of `swr` (`twilight_term`, 371-413):
   - The elevation comes from `gmuz`; the `solang` edit keeps the cosine below the horizon (356-364). The terms are
     interpolated linearly in elevation and scaled by zsun = gsol0·gdist2.
@@ -809,36 +811,35 @@ ledger's terms.
 |---|---|---|---|
 | `twilight optics` | Near-infrared line optics | About 40 s | Not needed |
 | `twilight longwave` | Longwave line optics | About 52 s | Not needed |
-| `twilight solve` | 12 sky batches of multiple scattering | About 37 min on 6 threads | Needed |
+| `twilight solve` | 12 sky batches of multiple scattering | About 37 min on 6 threads for the first ledger; 2,346 s on 4 threads for the ledger of the 301.0 K column (`ledger_301k.sh`, `ledger_301k.log`) | Needed |
 | `twilight ledger` | Builds `twilight.json` | 523 s for the corrected ledger (`ledger_heights.log`) | Needed |
 | The longwave part alone, on the compute machine (2026-12-10) | Line optics of a column's 100 shells and the tracing of its outgoing infrared | 7 to 14 s of optics on 6 processes and 29 to 36 s of tracing on one, a column (`lab/validation/curved_escape.json`, `costs`) | Not needed |
 
 The README's "2.5 minutes" for `ledger` dates from the first ledger, which had 1,504 channels.
 
-**The lab's builder** (2026-12-10; `python/climate/gcm/twilight.py`, the port from Terluna at 33652197). What the lab
-runs of the chain without numba, and what it reads in its place:
+**The lab's builder** (2026-12-10; `lab/worldlab/curved_air.py` over `python/climate/gcm/twilight.py`, Terluna's file
+at 33652197 with the lab's changes; `lab/design/curved_air.md`). The lab runs the whole chain in its own
+environment, which holds numba since 10 December 2026 (`lab/requirements.txt`), and reads no file of Terluna's for
+it beyond the tools and cases its tree has held since 186b294:
 
-| Piece | What it does | Reads | Cost |
+| Piece | What it does | Reads | Writes |
 |---|---|---|---|
-| `design_column`, with `surface_light/model.py` `build` | The design column at a ground temperature, from the stored cases that bracket it | The stored cases at 288 and 298 K in the tree; the case at 308 K from the store (`STORE_CASES`) | Under a second |
-| `infrared_terms` | The ledger's infrared alone for a column, in the product's form: the outgoing infrared flat and as shells, the cone and the curved escape by shell and by layer | The line model's inputs (`atmosphere/radiative_convective/inputs`) | 7 to 14 s of optics on 6 processes and about 30 s of tracing on one, a column: 39 s in all for the 301.0 K column in the test's run of 10 December 2026 on the compute machine. The ledger's drive cache is passed by, and the line model's CO2 node table is read and filled (`atmosphere/radiative_convective/cache/nodes`) |
-| `levels_ledger`, `terms_on_levels`, `infrared_on_levels` | A ledger's terms by shell shared among another level set's layers, with the checks against the ledger's own ten | A ledger's product | Under a second |
-| `table_terms`, with the lab's writer (`lab/worldlab/exoplasim.py`, `Ledger`, `twilight_table`) | The fields and the text of `twilight.dat`, in the curved or the full mode | A ledger's product, on its ten levels or laid on a set | Under a second |
+| `curved_air.plan` | The builder's column and its upper-air cases from a world and a scenario of the lab: radius, GM, pressure, CO2, filter and solar day, with the mixing from the gravity | `lab/worlds/`; the tree's stored cases at 288 and 298 K | Nothing |
+| `curved_air.solve_case`, with `middle_atmosphere/run.py` | An upper-air case the tree lacks, by the middle atmosphere's solver | The lab's gas tables (the whole grid, `products/gas-tables/`); the line model's and the middle atmosphere's inputs | The case's profile table and summary, in the product |
+| `twilight.near_infrared_optics`, `longwave_optics`, `fine_inputs` | The column's line optics on 100 layers | The same inputs; the shield's transmission | Caches in `caches/curved-air/` of the store, each by `optics_key` |
+| `twilight.sky_batches` | The multiple scattering of the channels below 1250 nm, in batches of 24, each completed to its tolerance (`solved_checks.finish_orders`) | The channels | Batches under `sky/` of the caches, by `sky_key` |
+| `twilight.ledger` | The ledger's product for the column, with the planet it was computed for | The optics and the batches | `ledger.json`, in the product |
+| `twilight.infrared_terms` | The ledger's infrared alone for a column, the optics computed anew and uncached by the ledger | The line model's inputs | Nothing; the line model fills its CO2 node table |
+| `twilight.levels_ledger`, `terms_on_levels`, `infrared_on_levels` | A ledger's terms by shell shared among another level set's layers, with the checks against the ledger's own ten | A ledger's product | Nothing |
+| `twilight.table_terms`, `curved_air.ledger`, with the lab's writer (`lab/worldlab/exoplasim.py`, `Ledger`, `twilight_table`) | The fields and the text of `twilight.dat`, in the curved or the full mode, with the slant factors of the same column | The store's product | Nothing |
 
-Three files stay Terluna's, kept in the lab's store with their entries in `lab/data/manifest.toml`. The ledger of
-the 301.0 K column (`twilight_301k.json`, 817,521 bytes, sha256 01c6eb85…a454) holds the sunlight's terms, which take
-the sky model's solver under numba, a package the lab's environment lacks, with the fine optics and the sky batches
-of that column: about 39 minutes on 6 threads for the scattering (2,346 s by the ledger's own count) and 6 to 9
-minutes for the ledger's step by Terluna's logs. The stored case at 308 K, in two files
-(`moon_1.2atm_titania_stack_ts308.csv` and `.json`, 24,033 and 1,682 bytes), took 681 s on four cores in Terluna; the
-lab's tree holds the middle atmosphere's solver without the runner of its cases. Terluna's product of the ledger laid
-on fifteen levels (`twilight_301k_l15.json`) needs no copy: `levels_ledger` returns its three blocks of terms and its
-checks, from which the table is written, while its `ledger`, `levels`, `evidence`, `reading_rule` and `producer` are
-the lab's own. Left in Terluna:
-`ledger`, the optics and the sky batches for a column other than the design's with their cache keys, the completion of
-the solver's scattering orders, and the command line's `--ts` and `levels`. The tests rebuild the design case's table
-from the ledger in the tree anywhere, the Open Moon runs' table from the store's ledger where the store holds it, and
-the sixteen longwave rows of the 301.0 K column where the line model's inputs stand as well.
+Left in Terluna: `levels_ledger`'s three named level sets, which the lab's takes as half levels, and the runner's
+record of the Moon's gravity and pressure, which the lab's `plasim_column` takes from the column. The sky product's
+standard solution of the first design column (`moon_1.2atm_standard.npz`) is absent here, so that column's ledger is
+computed without the production channels' row of its reduction check. The tests cover the pure pieces on small
+cases anywhere (`python/climate/tests/test_twilight.py`, Terluna's own; `test_twilight_levels.py`;
+`lab/tests/test_curved_air.py`); `solve_case`, `build`, `sky_batches` and `finish_orders` are exercised by the
+build of the Open Moon's product alone.
 
 **Modules** (Terluna package paths, to go under `python/`):
 
@@ -869,11 +870,14 @@ the sixteen longwave rows of the 301.0 K column where the line model's inputs st
 - `protection/spectra/shield_transmission.json` (climate.py:25-45).
 - `protection/transmission/results/uv_transmission.json`. It is hashed into the fine-optics key
   (solved_optics.py:35-66).
-- `climate/gcm/products/moon_gcm_configuration.json`, which supplies gravity (twilight.py:473). It is ignored in
-  Terluna and written by `python -m climate.gcm.boundary`, which reads geography products; bring the file itself.
+- `climate/gcm/products/moon_gcm_configuration.json` supplied gravity to Terluna's `plasim_column`. The lab's file
+  takes the gravity and the surface pressure from the column's own planet and dry pressure since 10 December 2026,
+  so the lab reads no such file.
 - `research/runs/optical_comfort/spherical/moon_1.2atm_standard.npz` (155 MB, ignored in Terluna). It is the sky
   product's standard solution. It serves as the fine-optics directory, supplies the reduction check's
-  production-channel row, and enters the input digest (twilight.py:71, 221, 587-589, 821).
+  production-channel row, and enters the input digest (twilight.py, `STANDARD`, `fine_inputs`, `reduction_check`,
+  `ledger`). The lab holds no such file: a column other than the first design column never reads it, and the lab's
+  file passes it by for that column too where the file is absent.
 
 **External inputs** (checked by hash, not committed):
 
@@ -891,7 +895,7 @@ the sixteen longwave rows of the 301.0 K column where the line model's inputs st
 | `research/runs/optical_comfort/spherical/moon_1.2atm_fine_cf785973b6545596.npz` | 435 MB | The 0.025 cm⁻¹ visible optics. Its key hashes about 25 files at their package paths, the restored input files, and the Python, numpy and scipy versions (solved_optics.py:35-79). A different environment, an edited file (comments included) or a missing file makes the ledger recompute it. |
 | `/media/projectspace/terluna-research/gcm-runs/twilight/moon_1.2atm_near_infrared_fe0b783a97b5429e.npz` | 142 MB | Near-infrared optics |
 | `.../twilight/moon_1.2atm_longwave_5b5751fd8861bc01.npz` | 108 MB | Longwave optics |
-| `.../twilight/sky/sky_a6acd69c82efba01_00.npz` … `_11.npz` | 358 MB in all | The sky batches; `RUNS` is hard-coded (twilight.py:46) |
+| `.../twilight/sky/sky_a6acd69c82efba01_00.npz` … `_11.npz` | 358 MB in all | The sky batches, under `sky/` of the caches' folder |
 
 **Environment.** numba is needed for `solve` and `ledger`. Terluna's environment is
 `/media/projectspace/terluna-research/venvs/optics`: Python 3.13, numpy 2.3.3, scipy 1.16.2, numba 0.68.0,
@@ -899,6 +903,6 @@ llvmlite 0.50.0. `illumination/sky/requirements.txt` asks for numpy ≥ 2.0 and 
 
 **Notes for the port.**
 
-- Each module computes `ROOT` relative to itself (twilight.py:43; solved_optics.py:27; surface_light/model.py:55),
+- Each module computes `ROOT` relative to itself (twilight.py, solved_optics.py and surface_light/model.py, `ROOT`),
   and it resolves to `python/` here. The products and runs above must sit at the same relative paths under it.
-- Make `RUNS` configurable before running on any machine other than this one.
+- `RUNS` is configurable since 10 December 2026 (`cache_folder`, `$CURVED_AIR_CACHE`).

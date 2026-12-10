@@ -1,0 +1,423 @@
+"""The curved-air ledger as a product of the lab's toolkit: the table of what a world's tall, curved air does to its
+sunlight and its infrared against flat columns, which patch 07 of the lab's ExoPlaSim series reads as twilight.dat
+(lab/design/curved_air.md; PLAN.md on main, the direction of 10 December 2026).
+
+    PYTHONPATH=lab:python <env>/bin/python -m worldlab.curved_air show moon/open-moon --ts 301
+    PYTHONPATH=lab:python <env>/bin/python -m worldlab.curved_air build moon/open-moon --ts 301 --processes 6
+
+The lab makes the table for a world from its own description of it. `plan` reads the world's radius and GM, the
+scenario's pressure, CO2 and filter, and the ground temperature a study states for its ledger, and forms the two
+things the reference tools compute on: the upper-air cases of the middle atmosphere (python/atmosphere/
+middle_atmosphere), one at each stored ground temperature that brackets the ledger's, and the clear column that the
+ledger's builder lays between them (python/illumination/surface_light/model.py, python/climate/gcm/twilight.py). A
+case that the tools' tree holds under the plan's name, with the plan's planet, pressure, filter and mixing, is read
+there; every other case is solved here, on the lab's gas tables (worldlab.gas_tables). `build` solves those cases,
+computes the column's line optics, the sky model's multiple scattering and the ledger, and files the result in the
+store at products/curved-air/<the key's first 16 hex digits>/, read-only: `ledger.json`, the tool's product; the
+solved cases under `upper_air/`; and `record.json`, the product's header, written last, so that a folder holding its
+record is complete. `ledger` lays the product on a run's level set and gives the terms the lab's writer takes
+(worldlab.exoplasim.Ledger): the curved light by solar elevation, the curved escape by layer with its temperatures,
+and the two slant factors, all from the one product.
+
+The key hashes the producer, the reference tools' modules along the chain; the tools' records of their outside
+files, which state each file's sha256 and which the build checks the files against; the tree's cases that the plan
+reads; the read set, the world's and the scenario's values by name with the cases and their weights; and the
+environment's class. It holds no file of the store, so a reader computes it on a machine that holds the code alone
+and finds the product by it. This module forms the plan, whose every value stands in the read set, and files what
+the tools compute, so it stays out of the key, and the record states its hash beside it (`filed_by`), as the gas
+tables' record does. The gas tables the cases were solved on are named in the record by their own key.
+
+What the plan refuses, each with its reason: a star other than the Sun, a filter other than the titania stack and
+a world whose name the sky's optics would give unfiltered sunlight, since the tools' sunlight is the Sun's through
+that stack, chosen by a column's name; an air whose oxygen or argon departs from the tools' Earth-like recipe; and a
+ground temperature beyond the stored temperatures' span. lab/design/curved_air.md states
+what each of those needs for another world.
+"""
+from __future__ import annotations
+
+import argparse
+import math
+import os
+import shutil
+import stat
+import sys
+import time
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+from . import derive, stages
+from .data import DataError, parse_pin
+from .roots import root
+from .spec import LAB, Library, SpecError
+
+SCHEMA = 'worldlab.curved-air/1'
+STAGE = 'curved-air'
+RECORD, LEDGER, UPPER_AIR = 'record.json', 'ledger.json', 'upper_air'
+TOOLS = LAB.parent / 'python'
+EVIDENCE = ('A runnable calculation on one clear, cloudless, aerosol-free global-mean column over ground of albedo '
+            '0.1, without refraction and without empirical check: the upper air of one-dimensional radiative-'
+            'convective and photochemical equilibrium at fixed ground temperatures, the line-by-line optics of the '
+            'column from 360 nm to 5 um and from 1 to 3000 cm-1, the spherical sky model\'s multiple scattering '
+            'below 1250 nm and the direct beam above, and the infrared traced through isothermal shells. It states '
+            'nothing measured about the world.')
+# The reference tools along the chain, whose bytes set the product.
+MODULES = ('climate/gcm/twilight.py', 'climate/gcm/plasim_shortwave.py', 'climate/gcm/levels.py',
+           'illumination/sky/solved_optics.py', 'illumination/sky/solved_transport.py', 'illumination/sky/solver.py',
+           'illumination/sky/solved_checks.py', 'illumination/sky/solved_sky.py',
+           'illumination/sky/solved_reference.py',
+           'illumination/sky/colour_matching.py', 'illumination/sky/atmospheres.py',
+           'illumination/surface_light/model.py', 'illumination/cloud_light/model.py',
+           'atmosphere/middle_atmosphere/run.py', 'atmosphere/middle_atmosphere/equilibrium.py',
+           'atmosphere/middle_atmosphere/chemistry.py', 'atmosphere/middle_atmosphere/photolysis.py',
+           'atmosphere/radiative_convective/optics.py', 'atmosphere/radiative_convective/spectroscopy.py',
+           'atmosphere/radiative_convective/shortwave.py', 'atmosphere/radiative_convective/longwave.py',
+           'atmosphere/radiative_convective/ck.py', 'atmosphere/radiative_convective/climate.py',
+           'atmosphere/radiative_convective/thermodynamics.py', 'atmosphere/radiative_convective/gas_tables.py',
+           'shared/constants.py', 'shared/external_inputs.py')
+# Their records of the outside files they read, and the products in the tree that the chain reads whole.
+RECORDS = ('atmosphere/radiative_convective/inputs.json', 'atmosphere/middle_atmosphere/inputs.json',
+           'atmosphere/middle_atmosphere/results/middle_atmosphere.json', 'shared/constants.json',
+           'protection/spectra/shield_transmission.json', 'protection/transmission/results/uv_transmission.json')
+EARTH_GRAVITY = 9.80665                        # m/s2, the standard value the mixing's scale is formed against
+STORED_STEP_K, STORED_AT_K = 10.0, 288.0       # the cases' ground temperatures: 288 K and every 10 K from it
+STORED_SPAN_K = (268.0, 308.0)                 # the span the middle atmosphere's cases were solved over in Terluna
+SUN, FILTER = 'sun', 'titania_stack'           # the tools' sunlight (surface_light/model.py, SUNLIGHTS['design'])
+MOON_PREFIX = 'moon'                           # the column names to which the sky's fine optics give that sunlight
+AIR_TOLERANCE = 1.0e-4                         # mole fraction: the scenario's dry air against the tools' recipe
+CASE_FIELDS = ('planet', 'dry_pressure_pa', 'shield', 'n2o_ppb', 'kzz_scale', 'surface_temperature_k')
+MINUTES = ('about 5 minutes on 6 processes for each upper-air case and 21 minutes on 6 threads for the optics, the '
+           'sky and the ledger, by the build of 10 December 2026 (lab/validation/curved_air_table.json)')
+
+
+@dataclass(frozen=True)
+class Plan:
+    """What a ledger is computed on: the lab's world and scenario by name, the ground temperature, the builder's
+    column, and the upper-air cases with their weights, each read in the tools' tree or solved by the lab."""
+    world: str
+    scenario: str
+    ts_k: float
+    column: object                             # illumination.surface_light.model.Column
+    cases: tuple                               # (equilibrium.Case, weight, 'tree' | 'solve')
+
+    @property
+    def to_solve(self) -> tuple:
+        return tuple(case for case, _, where in self.cases if where == 'solve')
+
+
+def _tools():
+    """The reference tools the plan forms its column and cases with. They load with the first call, since they read
+    the tools' constants and the middle atmosphere's results."""
+    from atmosphere.middle_atmosphere import equilibrium as eq
+    from atmosphere.radiative_convective import thermodynamics as th
+    from illumination.surface_light import model as surface
+    return eq, th, surface
+
+
+def mixing_scale(gravity_m_s2: float) -> float:
+    """The factor on Earth's eddy diffusion in a world's upper air: (g_Earth / g)^2, the same mixing time per scale
+    height, to two significant figures, the precision of that argument. The Moon's is 36, the value of the cases
+    the tools' tree holds."""
+    scale = (EARTH_GRAVITY / gravity_m_s2) ** 2
+    return float(f'{scale:.2g}')
+
+
+def stored_temperatures(ts_k: float) -> tuple:
+    """The stored ground temperatures that bracket a ledger's, with their weights, linear in temperature: one where
+    the ledger's temperature is a stored one."""
+    lo = STORED_AT_K + STORED_STEP_K * math.floor((ts_k - STORED_AT_K) / STORED_STEP_K + 1e-9)
+    w = (ts_k - lo) / STORED_STEP_K
+    if abs(w) < 1e-9:
+        return ((lo, 1.0),)
+    return ((lo, 1.0 - w), (lo + STORED_STEP_K, w))
+
+
+def plan(world: dict, scenario: dict, ts_k: float | None = None) -> Plan:
+    """The plan of a scenario's ledger at a ground temperature, the scenario's reference temperature where none is
+    given. Refused with its reason where the tools' sunlight or air differs from the scenario's."""
+    eq, th, surface = _tools()
+    where = scenario['id']
+    ts_k = float(derive.reference_temperature_k(scenario) if ts_k is None else ts_k)
+    if not STORED_SPAN_K[0] <= ts_k <= STORED_SPAN_K[1]:
+        raise SpecError(f'{where}: a ledger at {ts_k:g} K lies beyond the upper-air cases\' span of '
+                        f'{STORED_SPAN_K[0]:g} to {STORED_SPAN_K[1]:g} K, the range the solver was run over')
+    if world.get('star', {}).get('id') != SUN:
+        raise SpecError(f'{world["id"]}: the ledger\'s sunlight is the Sun\'s, where the world\'s star is '
+                        f'{world.get("star", {}).get("id")!r} (lab/design/curved_air.md, "Another world")')
+    pin = scenario.get('sunlight', {}).get('filter')
+    shield = parse_pin(pin).entry if isinstance(pin, str) and pin not in ('none', 'unchosen') else 'none'
+    if shield != FILTER:
+        raise SpecError(f'{where}: the ledger\'s sunlight passes the titania stack, where the scenario\'s filter is '
+                        f'{pin!r} (lab/design/curved_air.md, "Another world")')
+    if not world['id'].startswith(MOON_PREFIX):
+        raise SpecError(f'{world["id"]}: the sky model\'s fine optics give the stack\'s sunlight to a column whose '
+                        f'name starts with {MOON_PREFIX!r} and unfiltered sunlight to every other (solved_optics.py, '
+                        'fine_optics), so a world of another name waits for the sunlight as an input of the tools')
+    air = scenario['air']
+    fractions = derive.mole_fractions(scenario)
+    pressure, co2 = float(air['surface_pressure_pa']), float(air['co2_ppm'])
+    recipe = th.earthlike_air(pressure, co2).fractions
+    apart = {gas: fractions[gas] - recipe[gas] for gas in recipe if abs(fractions[gas] - recipe[gas]) > AIR_TOLERANCE}
+    if apart:
+        raise SpecError(f'{where}: the tools build air of Earth\'s oxygen pressure and argon share, from which the '
+                        f'scenario\'s mole fractions stand off by {apart}')
+    body = th.Planet(world['id'], float(world['body']['radius_m']), float(world['body']['gm_m3_s2']))
+    base = f'{world["id"]}_{pressure / 101325.0:.1f}atm'
+    kzz = mixing_scale(body.surface_gravity)
+    day = derive.solar_day_days(world)
+    cases = []
+    for stored_k, weight in stored_temperatures(ts_k):
+        name = f'{base}_{shield}' + ('' if stored_k == STORED_AT_K else f'_ts{stored_k:g}')
+        case = eq.Case(name, body, pressure, shield=shield, co2_ppm=co2, surface_temperature_k=stored_k,
+                       kzz_scale=kzz, **({} if day is None else dict(day_days=float(day))))
+        cases.append((case, float(weight), 'tree' if _tree_holds(case, surface) else 'solve'))
+    column = surface.Column(f'{base}_ts{ts_k:g}', body, pressure, ts_k,
+                            tuple((case.name, weight) for case, weight, _ in cases), co2_ppm=co2)
+    return Plan(world['id'], where, ts_k, column, tuple(cases))
+
+
+def _tree_holds(case, surface) -> bool:
+    """Whether the tools' tree holds the case under its name. A case of that name whose summary states another
+    planet, pressure, filter, mixing or ground temperature is refused, since the name would then read two airs."""
+    if not surface.in_the_tree(case.name):
+        return False
+    summary = stages.read_json(surface.MIDDLE / 'cases' / f'{case.name}.json')
+    mine = dict(planet=case.planet.name, dry_pressure_pa=case.dry_pressure_pa, shield=case.shield,
+                n2o_ppb=case.n2o_ppb, kzz_scale=case.kzz_scale, surface_temperature_k=case.surface_temperature_k)
+    apart = {k: (summary.get(k), mine[k]) for k in CASE_FIELDS if summary.get(k) != mine[k]}
+    if apart:
+        raise SpecError(f'{case.name}: the tree\'s case of that name states {apart} (its value, then the plan\'s)')
+    return True
+
+
+def read_set(p: Plan) -> dict:
+    """The values the product takes from the world, the scenario and the study, by name."""
+    column = p.column
+    return dict(world=p.world, scenario=p.scenario, ground_temperature_k=p.ts_k,
+                planet=dict(radius_m=column.planet.radius_m, gm_m3_s2=column.planet.gm_m3_s2),
+                air=dict(dry_pressure_pa=column.dry_pressure_pa, co2_ppm=column.co2_ppm),
+                column=column.name,
+                upper_air=[dict(case=case.name, weight=weight, source=where, shield=case.shield,
+                                kzz_scale=case.kzz_scale, n2o_ppb=case.n2o_ppb, h2_ppm=case.h2_ppm,
+                                surface_temperature_k=case.surface_temperature_k,
+                                surface_albedo=case.surface_albedo, day_days=case.day_days,
+                                top_pressure_pa=case.top_pressure_pa, layers=case.layers)
+                           for case, weight, where in p.cases])
+
+
+def gather(p: Plan) -> dict:
+    """What the product's key hashes. Every file is one the repository holds."""
+    _, _, surface = _tools()
+    held = [surface.MIDDLE / folder / f'{case.name}.{ext}' for case, _, where in p.cases if where == 'tree'
+            for folder, ext in (('profiles', 'csv'), ('cases', 'json'))]
+    return dict(schema=SCHEMA,
+                producer=stages.producer([TOOLS / m for m in MODULES]),
+                inputs=stages.producer([*(TOOLS / r for r in RECORDS), *held]),
+                read_set=read_set(p), environment=stages.environment_class())
+
+
+def key(p: Plan) -> str:
+    return stages.key(gather(p))
+
+
+def folder(store: Path, k: str) -> Path:
+    return Path(store) / 'products' / STAGE / k[:16]
+
+
+def cache(store: Path) -> Path:
+    """The folder of the ledger's caches in the store: a column's optics by key and the sky's batches."""
+    return Path(store) / 'caches' / STAGE
+
+
+def checked(target: Path, k: str | None = None) -> Path:
+    """A product found in the store, once its record names the key and each file it names holds its sha256."""
+    target = Path(target)
+    path = target / RECORD
+    if not path.is_file():
+        raise DataError(f'{target}: no record of a curved-air ledger')
+    record = stages.read_json(path)
+    if record.get('schema') != SCHEMA:
+        raise DataError(f'{target}: its record is of schema {record.get("schema")!r}, where this code reads '
+                        f'{SCHEMA!r}')
+    if k is not None and record.get('key') != k:
+        raise DataError(f'{target}: its record names key {record.get("key")}, where its inputs give {k}')
+    for name, stated in record['files'].items():
+        file = target / name
+        if not file.is_file() or stages.sha256_file(file) != stated['sha256']:
+            raise DataError(f'{target}: {name} is absent or differs from its record')
+    return target
+
+
+def find(store: Path, world: dict, scenario: dict, ts_k: float | None = None) -> Path:
+    """The folder of the product that this code, these records and this plan give. A product the store lacks is
+    refused with the command that builds it."""
+    p = plan(world, scenario, ts_k)
+    k = key(p)
+    target = folder(store, k)
+    if not (target / RECORD).is_file():
+        raise DataError(f'the store holds no curved-air ledger under the key {k[:16]} that this code gives for '
+                        f'{p.scenario} at {p.ts_k:g} K ({target}); `python -m worldlab.curved_air build {p.scenario} '
+                        f'--ts {p.ts_k:g}` computes it, {MINUTES}')
+    return checked(target, k)
+
+
+def ledger(store: Path, world: dict, scenario: dict, run: dict, *, ts_k: float | None = None, mode: str = 'full'):
+    """The curved air's terms for a run of the scenario, as the lab's writer takes them (exoplasim.Ledger): the
+    store's product laid on the run's level set (twilight.levels_ledger), its terms in `mode` (twilight.table_terms;
+    'full' holds the shells' widening in each layer's sunlight and escape), and the slant factors of the same
+    column, for the air's path and for well-mixed gases."""
+    from climate.gcm import twilight as tw
+    from . import exoplasim as ex
+    level_set = derive.levels(run, world, scenario)
+    target = find(store, world, scenario, ts_k)
+    laid = tw.levels_ledger(target / LEDGER, level_set['half_levels'], f'{level_set["count"]}-levels')
+    product = stages.read_json(target / LEDGER)
+    slants = {name: tuple(float(product[block][k]) for k in 'abc')
+              for name, block in (('slant', 'magnification'), ('slant_air', 'magnification_air'))}
+    return ex.Ledger(**tw.table_terms(laid, mode), **slants)
+
+
+def register(p: Plan, upper_air: Path) -> None:
+    """Names the plan's solved cases to the column builder, from a product's `upper_air` folder, and the column to
+    the sky model's register."""
+    from climate.gcm import twilight as tw
+    _, _, surface = _tools()
+    for case in p.to_solve:
+        surface.register_stored_case(case.name, upper_air / 'profiles' / f'{case.name}.csv',
+                                     upper_air / 'cases' / f'{case.name}.json')
+    tw.registered(p.column)
+
+
+def solve_case(case, out: Path, *, store: Path, processes: int, log=print) -> dict:
+    """One upper-air case, solved by the middle atmosphere's solver on the lab's gas tables and written as the
+    tools' runner writes a case (run.py): its profile table under `profiles/` and its summary under `cases/`. A case
+    already there is kept. A layer beyond the tables' range stops the solve."""
+    from atmosphere.middle_atmosphere import equilibrium as eq, fetch_inputs, run as runner
+    from atmosphere.radiative_convective import fetch_inputs as line_inputs, gas_tables as gt
+    from . import gas_tables
+    summary_path = out / 'cases' / f'{case.name}.json'
+    if summary_path.is_file() and (out / 'profiles' / f'{case.name}.csv').is_file():
+        return stages.read_json(summary_path)
+    for restore in (fetch_inputs.restore, line_inputs.restore):
+        if restore()['status'] != 'PASS':
+            raise DataError('the upper air\'s inputs are absent or changed: the middle atmosphere\'s cross-sections '
+                            'and the line model\'s files, each restored and checked by its fetch_inputs')
+    tables = gas_tables.find(store, nodes='every')
+    eq.SW_CONFIG = replace(eq.optics.SHORTWAVE, processes=processes)
+    solver = eq.Solver(tables=gt.load(tables))
+    solver.lw = gt.Longwave.from_product(tables, beyond='refuse')
+    for sub in ('profiles', 'cases'):
+        (out / sub).mkdir(parents=True, exist_ok=True)
+    start = time.time()
+    result = solver.solve(case)
+    summary = dict(runner.summarise(result, time.time() - start),
+                   gas_tables=stages.read_json(tables / gt.RECORD)['key'], co2_ppm=case.co2_ppm)
+    runner._write_csv(out / 'profiles' / f'{case.name}.csv', runner.profile_rows(result, solver))
+    stages.write_json(summary_path, summary)
+    log(f'{case.name}: tropopause {summary["tropopause_k"]:.1f} K at {summary["tropopause_pa"]:.0f} Pa, '
+        f'net flux at the top {summary["net_toa"]:.1f} W/m2, {summary["seconds"]:.0f} s')
+    return summary
+
+
+def build(store: Path, world: dict, scenario: dict, ts_k: float | None = None, *, processes: int = 6,
+          log=print) -> Path:
+    """Compute and file the product, on `processes` processes for the line optics and as many threads for the sky's
+    solver. The work stands in a partial folder beside the product's, so that a build stopped midway resumes from
+    the cases it holds; the optics and the sky's batches are cached in the store (`cache`), each by its own key, so
+    that it resumes from those too. Returns the product's folder."""
+    os.environ.setdefault('NUMBA_NUM_THREADS', str(processes))
+    from climate.gcm import twilight as tw
+    store = Path(store)
+    p = plan(world, scenario, ts_k)
+    gathered = gather(p)
+    k = stages.key(gathered)
+    target = folder(store, k)
+    if (target / RECORD).is_file():
+        return checked(target, k)
+    partial = target.parent / f'.{target.name}.partial'
+    partial.mkdir(parents=True, exist_ok=True)
+    os.environ[tw.CACHE_VARIABLE] = str(cache(store))
+    tw.PROCESSES = processes
+    seconds, start = {}, time.time()
+
+    def lap(name):
+        nonlocal start
+        seconds[name], start = round(time.time() - start, 1), time.time()
+
+    solved = {case.name: solve_case(case, partial / UPPER_AIR, store=store, processes=processes, log=log)
+              for case in p.to_solve}
+    lap('upper_air')
+    register(p, partial / UPPER_AIR)
+    tw.near_infrared_optics(p.column)
+    tw.longwave_optics(p.column)
+    fine, _ = tw.fine_inputs(p.column)
+    channels = tw.channels(fine)
+    del fine
+    lap('optics')
+    tw.sky_batches(channels, solve=True, column=p.column)
+    del channels
+    lap('sky')
+    product = tw.ledger(p.column)
+    lap('ledger')
+    stages.write_json(partial / LEDGER, product)
+    names = [LEDGER, *(f'{UPPER_AIR}/{sub}/{case.name}.{ext}' for case in p.to_solve
+                       for sub, ext in (('profiles', 'csv'), ('cases', 'json')))]
+    lw = product['longwave']
+    record = stages.header(
+        SCHEMA, k, producer_=gathered['producer'], inputs=gathered['inputs'], read_set=gathered['read_set'],
+        evidence=EVIDENCE, environment_class=gathered['environment'], filed_by=stages.producer([Path(__file__)]),
+        files={name: dict(sha256=stages.sha256_file(partial / name), bytes=(partial / name).stat().st_size)
+               for name in names},
+        upstream=dict(gas_tables=sorted({s['gas_tables'] for s in solved.values()})),
+        seconds=dict(seconds, processes=processes),
+        summary=dict(curved_escape_w_m2=lw['cone_w_m2'] + lw['curved_w_m2'] + lw['ground_curved_w_m2'],
+                     outgoing_infrared_w_m2=lw['olr_w_m2'],
+                     curved_light_w_m2=product['gcm_term']['global_mean_w_m2'],
+                     channels=product['channels']['count'], solved_channels=product['channels']['solved']))
+    stages.write_json(partial / RECORD, record)
+    for path in sorted(partial.rglob('*'), reverse=True):
+        path.chmod(stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH | (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH
+                                                               if path.is_dir() else 0))
+    partial.chmod(stat.S_IRWXU | stat.S_IRGRP | stat.S_IXGRP | stat.S_IROTH | stat.S_IXOTH)
+    os.replace(partial, target)
+    target.chmod(stat.S_IRUSR | stat.S_IXUSR | stat.S_IRGRP | stat.S_IXGRP | stat.S_IROTH | stat.S_IXOTH)
+    return checked(target, k)
+
+
+def show(store: Path | None, world: dict, scenario: dict, ts_k: float | None = None) -> dict:
+    """The plan, the key this code gives it, and whether the store holds the product."""
+    p = plan(world, scenario, ts_k)
+    k = key(p)
+    target = folder(store, k) if store is not None else None
+    return dict(key=k, scenario=p.scenario, ground_temperature_k=p.ts_k, column=p.column.name,
+                cases=[dict(case=case.name, weight=weight, source=where) for case, weight, where in p.cases],
+                folder=target, stands=bool(target is not None and (target / RECORD).is_file()), price=MINUTES)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="The curved-air ledger of a scenario, a product of the lab's store.")
+    parser.add_argument('task', choices=('show', 'build'))
+    parser.add_argument('scenario', help='a scenario of the lab, as moon/open-moon')
+    parser.add_argument('--ts', type=float, help="the ledger's ground temperature, K (default: the scenario's "
+                                                 'reference temperature)')
+    parser.add_argument('--processes', type=int, default=6)
+    args = parser.parse_args(argv)
+    library = Library()
+    scenario = library.scenario(args.scenario)
+    world = library.world(scenario['world'])
+    store = root('store', allow_empty=True)
+    try:
+        if args.task == 'build':
+            if store is None:
+                raise DataError('the store is unset (lab/local.example.toml)')
+            print(build(store, world, scenario, args.ts, processes=args.processes))
+            return 0
+        for name, value in show(store, world, scenario, args.ts).items():
+            print(f'{name}: {value}')
+    except (DataError, SpecError) as error:
+        print(f'refused: {error}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
