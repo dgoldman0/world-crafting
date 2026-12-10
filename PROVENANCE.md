@@ -285,8 +285,10 @@ of 19 October 2026 on the 301.0 K column (`climate/results/gcm/twilight_301k.jso
 (`twilight_301k_l15.json`, `7e3700ffb0d1953b…`) in each of its three blocks of terms and its checks, and the lab's
 writer returned from it the table the Open Moon runs read (`twilight.dat`, `a74f3d641620aa52…`) byte for byte and,
 from the ledger in the lab's tree, the design case's table (`33f11867ade29a40…`). The 301.0 K column rebuilt from the
-stored cases had returned the table's sixteen longwave rows from the line model within 0.000023 W/m² in the reading of
-the curved escape (`lab/validation/curved_escape.json`, `method_checks`), the rebuild that `infrared_terms` holds.
+stored cases returned the table's sixteen longwave rows from the line model within 0.0000081 W/m² and their
+temperatures within 0.0005 K, in the port's test, run once that day on the compute machine in 40 s on at most 6
+processes; the rebuild in the reading of the curved escape, with a lay-out of its own, had stood within 0.000023 W/m²
+(`lab/validation/curved_escape.json`, `method_checks`).
 The same day `climate/gcm/levels.py` came over from Terluna at `39c5ee04` (commits `697ac363` and `a75fd470`) with
 its test, each changed as its entry records, with both hashes. Terluna's work on its level sets is Python and
 namelist entries alone, PlaSim reading its half levels under `NEQSIG` −1, so the port adds no patch and

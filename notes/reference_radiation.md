@@ -742,11 +742,12 @@ ledger's terms.
   `domain/climate`), laid on fifteen levels, with the cone and the curved escape together in each longwave row, 19.851
   W/m² in sum. Since 10 December 2026 the lab holds the builder of that table (section 3, "The lab's builder"):
   `levels_ledger` and `table_terms` return it byte for byte from Terluna's ledger, which the lab keeps in its store.
-  The stored cases and the lab's copy of the line model returned its sixteen longwave rows within 0.000023 W/m² in
-  the reading of the curved escape (`lab/validation/curved_escape.json`, `method_checks`); `infrared_terms` holds
-  that rebuild, and its test bounds each row at 0.0001 W/m² where the line model's inputs stand
-  (`python/climate/tests/test_twilight_levels.py`). `python/climate/gcm/curved_escape.py` lays a column of the model
-  itself on the ledger's shells.
+  From the stored cases and the lab's copy of the line model, `infrared_terms` returned its sixteen longwave rows
+  within 0.0000081 W/m² and their temperatures within 0.0005 K, in its test's run of that day on the compute machine,
+  where the test bounds a row at 0.0001 W/m² (`python/climate/tests/test_twilight_levels.py`); the rebuild in the
+  reading of the curved escape, with a lay-out of its own, had stood within 0.000023 W/m²
+  (`lab/validation/curved_escape.json`, `method_checks`). `python/climate/gcm/curved_escape.py` lays a column of the
+  model itself on the ledger's shells.
 - **Shortwave**, at the end of `swr` (`twilight_term`, 371-413):
   - The elevation comes from `gmuz`; the `solang` edit keeps the cosine below the horizon (356-364). The terms are
     interpolated linearly in elevation and scaled by zsun = gsol0·gdist2.
@@ -820,7 +821,7 @@ runs of the chain without numba, and what it reads in its place:
 | Piece | What it does | Reads | Cost |
 |---|---|---|---|
 | `design_column`, with `surface_light/model.py` `build` | The design column at a ground temperature, from the stored cases that bracket it | The stored cases at 288 and 298 K in the tree; the case at 308 K from the store (`STORE_CASES`) | Under a second |
-| `infrared_terms` | The ledger's infrared alone for a column, in the product's form: the outgoing infrared flat and as shells, the cone and the curved escape by shell and by layer | The line model's inputs (`atmosphere/radiative_convective/inputs`) | 7 to 14 s of optics on 6 processes and about 30 s of tracing on one, a column. The ledger's drive cache is passed by, and the line model's CO2 node table is read and filled (`atmosphere/radiative_convective/cache/nodes`) |
+| `infrared_terms` | The ledger's infrared alone for a column, in the product's form: the outgoing infrared flat and as shells, the cone and the curved escape by shell and by layer | The line model's inputs (`atmosphere/radiative_convective/inputs`) | 7 to 14 s of optics on 6 processes and about 30 s of tracing on one, a column: 39 s in all for the 301.0 K column in the test's run of 10 December 2026 on the compute machine. The ledger's drive cache is passed by, and the line model's CO2 node table is read and filled (`atmosphere/radiative_convective/cache/nodes`) |
 | `levels_ledger`, `terms_on_levels`, `infrared_on_levels` | A ledger's terms by shell shared among another level set's layers, with the checks against the ledger's own ten | A ledger's product | Under a second |
 | `table_terms`, with the lab's writer (`lab/worldlab/exoplasim.py`, `Ledger`, `twilight_table`) | The fields and the text of `twilight.dat`, in the curved or the full mode | A ledger's product, on its ten levels or laid on a set | Under a second |
 

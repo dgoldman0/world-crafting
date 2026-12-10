@@ -34,7 +34,8 @@ TABLE_TEMPERATURE = (166.342, 195.346, 229.435, 252.775, 268.529, 279.602, 286.9
 # The rebuilt rows stand within this of the table's. The ledger keeps six significant figures by shell, a layer sums
 # up to thirty shells, and the optics are held in single precision: the rebuild of 10 December 2026 by the reading of
 # the curved escape stood 0.000023 W/m2 off at the most (lab/validation/curved_escape.json, method_checks), so four
-# times that bounds a row.
+# times that bounds a row. This test's run of that day on the compute machine stood 0.0000081 W/m2 off at the most,
+# and 0.0005 K in the layers' temperatures.
 ROW_TOLERANCE_W_M2 = 1.0e-4
 # A ledger's own layers, laid again from its six-figure shells, stand within these of its own, each bound two to
 # three times the largest that the checks of the two ledgers give on the fifteen levels (levels_ledger, `check`):

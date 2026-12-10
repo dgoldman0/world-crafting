@@ -996,8 +996,8 @@
   },
   {
    "path": "climate/tests/test_twilight_levels.py",
-   "sha256": "e6de661fcf771e697845b45523b1b57766d35748bdd9cab199276b13035f2949",
-   "bytes": 21793,
+   "sha256": "37a709ffc1b815a627ed91b1173d45ff7fc21055d1ba9efe5434e272dcddec7b",
+   "bytes": 21926,
    "terluna_sha256": "8024e49ac275c81ee0e5a87b3c6182d6767ab563dbaa4db73e0d9a300af89628",
    "terluna_commit": "33652197",
    "modified": "the lab's own file; its first test is test_the_301_k_column_is_built_between_the_stored_cases_that_bracket_it of Terluna's climate/tests/test_twilight.py, without its checks of product_path and registered, which the port leaves out, and with a check of stored_case and STORE_CASES in their place"

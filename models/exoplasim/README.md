@@ -2316,10 +2316,9 @@ the lab keeps in its store (`lab/data/manifest.toml`), laid on the Open Moon's f
 the `twilight.dat` that the lab's Open Moon runs read (sha256 a74f3d64…6646) byte for byte, and from the ledger in
 the lab's tree on the released ten it returns the design case's table below. `infrared_terms` computes the
 longwave rows anew from the line model for a design column at a given ground temperature (`design_column`): for
-the 301.0 K column that rebuild stood within 0.000023 W/m² of the table's rows in the reading of the curved escape
-(`lab/validation/curved_escape.json`, `method_checks`), and the tool's test bounds a row at 0.0001 W/m². The
-sunlight of a ledger takes the sky model's solver under numba, a package the lab's environment lacks, so a ledger
-on another column is Terluna's to make.
+the 301.0 K column they stood within 0.0000081 W/m² of the table's rows in the tool's test, run on the compute
+machine on 10 December 2026, which bounds a row at 0.0001 W/m². The sunlight of a ledger takes the sky model's
+solver under numba, a package the lab's environment lacks, so a ledger on another column is Terluna's to make.
 
 **The restart** (`levels.carry_restart`). PlaSim reads a restart by its records' names and takes each field at
 the size of its own level count, so a restart from one set starts a run on another once it is carried there.
