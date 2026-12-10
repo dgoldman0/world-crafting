@@ -26,8 +26,8 @@ CM1_SOURCES = 'cm1r22.0/src/'
 # gravity, air, soil and Sun reach the model, the two that nudge a box toward its reference, and misclibs.F, whose
 # threaded loops patch 13 changes with RRTMG's.
 CM1_KEPT = ('cm1.F', 'constants.F', 'input.F', 'morrison.F', 'param.F', 'getcape.F', 'init_physics.F', 'init_surface.F',
-            'misclibs.F', 'module_ra_etc.F', 'module_ra_rrtmg_lw.F', 'module_ra_rrtmg_sw.F', 'radiation_driver.F',
-            'solve1.F', 'solve3.F')
+            'misclibs.F', 'module_mp_nssl_2mom.F', 'module_ra_etc.F', 'module_ra_rrtmg_lw.F', 'module_ra_rrtmg_sw.F',
+            'radiation_driver.F', 'solve1.F', 'solve3.F')
 CM1_DATA = ('RRTMG_LW_DATA', 'RRTMG_SW_DATA')            # RRTMG's tables, which a column of it reads as it starts
 
 

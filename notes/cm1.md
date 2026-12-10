@@ -85,14 +85,17 @@ LFO (`lfoice.F` 122) microphysics, and the Goddard radiation (`radtrns3d.F` 1725
 for gravity's numbers on 11 November 2026, which the suite repeats (`python/climate/tests/test_cm1_world.py`),
 found two more: the NASA-GSFC version of the LFO microphysics (`ptype` 2; `goddard.F` 1170, 981 cm/s² in its
 hail's drag) and CM1's own copy of the NSSL scheme (`ptype` 26 to 28; `module_mp_nssl_2mom.F` 935 and 6857,
-`gr = 9.8`), whose place the electrified build's WRF-ELEC module takes with the build's gravity. Three schemes
+`gr = 9.8`), whose place the electrified build's WRF-ELEC module takes with the build's gravity. Since 10 December
+2026 patch 15 of the lab's series wires stock NSSL's `gr`, fall speeds and ventilation to `world_g` behind opt-in
+`nssl_gscale = 1` while keeping `gr = 9.8 m/s²` at default `nssl_gscale = 0`, and `cm1-earth-g-schemes` continues to
+refuse `nssl` off Earth's gravity until the CM1 case writer exposes stock NSSL and `nssl_gscale`. Three schemes
 hold the build's gravity as a compile-time constant, `g` of `module_model_constants`: the MYNN boundary layer
 (`module_bl_mynn_common.F`, `grav`, `gtr` and `g_inv`) and the MYJ boundary layer and surface layer
 (`module_bl_myjpbl.F`, `module_sf_myjsfc.F`). They follow a gravity compiled in as `TERLUNA_G` and keep 9.81 in a
 build told its gravity by the namelist, where the model stops on them unless `world_g` equals the build's value.
 The registry refuses each of these schemes off 9.81 m/s² (`cm1-earth-g-schemes`). The scan finds numbers: the
-fall-speed fits of the microphysics other than Morrison's hold Earth's gravity without one, as Morrison's did
-before core patch 04, and no entry of the registry names them yet. CM1's `omega` is Earth's
+fall-speed fits of the microphysics other than Morrison's and scaled NSSL hold Earth's gravity without one, as
+Morrison's did before core patch 04, and no entry of the registry names them yet. CM1's `omega` is Earth's
 2π/86,400 s and its `earth_radius` 6,370 km; both enter only the stock beta plane, which the tilted rings
 replace and the boxes leave off. A case that switches to any of these options brings Earth's gravity
 back, and a port to another world should either patch them or refuse them.
@@ -105,7 +108,7 @@ Earth's, about a hundredth of the Open Moon's scale height, and on a sounding wh
 the sounding's at any gravity, with their heights as 1/g. The depth is an Earth length that no patch scales; a
 reader of CM1's CAPE fields on another world takes it as the parcel of the lowest 500 m (defect log B40).
 
-## Fall speeds (core patch 04; the lab's patches 03 and 04)
+## Fall speeds and microphysics (core patch 04; the lab's patches 03, 04, 05, 14 and 15)
 
 **The repair.** In Morrison's scheme a particle regime V = A·D^B has a Reynolds number growing as the
 Best number X to the power (B + 1)/3; X is proportional to g, so at a fixed size V ∝ g^((B+1)/3): cloud
@@ -201,6 +204,56 @@ collisions that turbulence drives, which are independent of gravity, and the two
 Earth's clouds; the boxes' 100 droplets per cm³, to whose −1.79 power the autoconversion goes, have no lunar basis
 either. The factors multiply the formulas that the scheme's `IRAIN = 0` selects, the only ones CM1's copy takes, and
 NSSL's rain keeps its own rates.
+
+**Ice microphysics and nonspherical fall speeds.** Since 10 December 2026 patch 14 of the lab's series adds five
+opt-in controls on Morrison's ice and snow to `&param3`, each preserving CM1's and core patch 04's exact path at its
+default ([../models/cm1/README.md](../models/cm1/README.md), "Ice microphysics controls and nonspherical gravity fall
+speeds"; `lab/design/cold_cloud_step1.md`, sections 2 and 4). `ice_nmax_cm3` (default `0.3 cm⁻³`) replaces the hard
+`0.3E6/RHO(K)` anvil ceiling at the end of `M2005MICRO_GRAUPEL` while leaving Cooper's `500 L⁻¹` (`0.5 cm⁻³`) primary
+nucleation cap untouched, so raising `ice_nmax_cm3` above `0.5 cm⁻³` opens headroom for homogeneous droplet freezing
+(`T <= 233.15 K`), immersion freezing and ice multiplication while leaving primary deposition nucleation intact.
+`ice_dcs_um` (default `125.0 µm`) sets `DCS` ahead of `CONS21`, `CONS22` and `LAMMINI = 1/(2*DCS + 100 µm)`, shifting
+Harrington's continuous autoconversion `PRCI`, the `D < DCS` vapour-deposition partition, the `2*DCS` instant dump
+threshold and the `1/LAMMINI` mean-diameter cap. `ice_instant_snow_dump` (default `1`) toggles the instant 100%
+transfer of cloud ice into snow at `1/LAMI >= 2*DCS`; with `0`, `LAMMINI` and continuous `PRCI` stay active, and under
+`radopt = 2` Morrison's `EFFI <= 140 µm` clamp bounds cloud-ice optical radii inside RRTMG's Fu tables (saturating
+above `1/LAMI = 93.3 µm` while staying clear of RRTMG's quadratic `(130 / re_snow)²` snow mass clamping). Finally,
+positive `ice_fall_gexp` and `snow_fall_gexp` (each `0.0` by default) replace core patch 04's spherical `(B + 1)/3`
+scaling on `AI`, `VCAPI`, `AS` and `VCAPS` with `(g/9.81)^p`, correcting the spherical bias that places Morrison snow
+(`p = 0.470`) below the `0.50` turbulent aerodynamic floor and understates lunar slowdowns by `1.29×` to `1.82×` for
+planar ice habits (`p = 0.81–1.00`) and `1.42×` to `1.44×` for snow aggregates (`p = 0.665–0.671`). The evidence so
+far, by its state:
+
+| Evidence state | What was found | How it is held |
+|---|---|---|
+| Identity at the defaults, of the scheme's routine | Storm, cold-anvil and 12 random columns keep every field's bits at lunar and Earth gravity under `-O2` and `-O3 -march=native` (gfortran 13.3.0 and 15.2.0) | In the suite (`test_cm1_ice.py`) |
+| Effect, in one column | Nonspherical fall speeds and caps match `(g/9.81)^p` to `2 × 10⁻⁵`; `ice_nmax_cm3` bounds frozen droplets while keeping Cooper's `500 L⁻¹` cap; `ice_dcs_um` scales `PRCI` analytically and shifts `LAMMINI` and `2*DCS`; `ice_instant_snow_dump = 0` retains `280 µm` cloud ice; twelve invalid values stop cleanly | In the suite (`test_cm1_ice.py`) |
+| Identity at the defaults, of compiled 3-D cases | Earth (`9.81 m/s²`), `10.5 m/s²` and lunar (`1.6242 m/s²`) supercells on scratch builds under gfortran 15.2.0 (`-O3 -march=native`) matched the 13-patch executable byte for byte across all 22 output, statistics and restart files | Scratch runs, 10 December 2026 |
+| Effect in compiled 3-D test storms | Non-default ice thresholds shifted Earth supercell cloud ice from `9.85 × 10³` to `1.21 × 10⁴ kg` and snow from `6.98 × 10⁴` to `3.90 × 10⁴ kg`; nonspherical fall exponents moved ice and snow mass at `10.5 m/s²` and echoed exact lunar coefficients; five invalid values stopped compiled `cm1.exe` | Scratch runs, 10 December 2026 |
+| Climate effect in Earth and lunar cirrus | None yet | Waits for Step 3 RCE runs (`lab/design/cold_cloud_step1.md`) |
+
+**Stock NSSL gravity scaling, nonspherical fall speeds and ice controls.** Since 10 December 2026 patch 15 of the lab's
+series wires CM1's stock non-electrified NSSL microphysics (`ptype = 26`, `27` and `28`; `module_mp_nssl_2mom.F`) to
+`world_g` behind opt-in `nssl_gscale` in `&nssl2mom_params`, adds nonspherical gravity exponents `nssl_ice_gexp` and
+`nssl_snow_gexp`, and exposes six built-in NSSL ice controls (`icefallopt`, `isnowfall`, `icenucopt`, `ciintmx`,
+`icefallfac`, `snowfallfac`) at CM1's exact stock defaults ([../models/cm1/README.md](../models/cm1/README.md), "Stock
+NSSL gravity scaling, nonspherical fall speeds and ice controls"; `lab/design/cold_cloud_step1.md`, sections 2.2, 2.3
+and 4). At default `nssl_gscale = 0`, NSSL keeps `gr = 9.8 m/s²` and stock Earth fall speeds and ventilation bit for
+bit, and `nssl_mp_params.out` stays byte-identical. With `nssl_gscale = 1`, `gr` takes `world_g` (scaling Stokes cloud
+droplets as `g`, drag-law graupel and hail `icdx/icdxhl` in `1..5` as `g^0.5`, and drag-law `hwventc` as `g^0.25`),
+`setvtz` scales rain (`0.6`), cloud ice (spherical `(B_i + 1)/3` across `icefallopt = 1..3`, or positive
+`nssl_ice_gexp`), snow (spherical `(B_s + 1)/3` across `isnowfall = 1..3` and single-moment `ds`, or positive
+`nssl_snow_gexp`), and `icdx/icdxhl = 6` graupel and hail by `(g / 9.81)^((bxx + 1)/3)`, and rain `rwvent`/`rwventz`,
+cloud-ice `cireyn` and snow/graupel/hail ventilation scale consistently while preserving NSSL's `re_ice <= 125 µm`
+optical radius cap. The evidence so far, by its state:
+
+| Evidence state | What was found | How it is held |
+|---|---|---|
+| Identity at the defaults, of the scheme's routine | Storm, cold-anvil and 4 random columns under `ptype = 26` and `27` keep every field's bits at lunar and Earth gravity under `-O2` and `-O3 -march=native` | In the suite (`test_cm1_nssl_ice.py`) |
+| Effect, in one column | Fall speeds match closed-form `(g/9.81)^p` across cloud droplets (`MOON_G/9.8`), rain, ice (`icefallopt = 1..3` and nonspherical `0.627`/`0.775`), snow (`isnowfall = 1..3` and nonspherical `0.670`/`0.676`), graupel (`icdx = 6` and drag-law `1`) and hail (`icdxhl = 6`); rain, ice, snow and graupel ventilation scale consistently; all six exposed ice controls take effect; 26 invalid cases stop cleanly | In the suite (`test_cm1_nssl_ice.py`) |
+| Identity at the defaults, of compiled 3-D cases | Earth `ptype = 26` and `27` (omitted and explicitly defaulted), `10.5 m/s²` `ptype = 27` (active hail), lunar `ptype = 26`, and Earth `ptype = 5` supercells under gfortran 15.2.0 (`-O3 -march=native`) matched the 14-patch executable byte for byte across all 24 NSSL files (`nssl_mp_params.out` included) and 23 Morrison files | Scratch runs, 10 December 2026 |
+| Effect in compiled 3-D test storms | Exposed ice controls shifted Earth `ptype = 26` cloud ice (`3.0930 → 1.3952 × 10⁴ kg`) and snow (`1.5984 × 10⁴ → 2.1333 × 10³ kg`); `nssl_gscale = 1` with spherical and nonspherical exponents shifted `10.5 m/s²` `ptype = 26`/`27` ice, snow, graupel and hail mass; lunar `ptype = 26`/`27` echoed exact scaled factors and finished cleanly; 11 invalid values stopped compiled `cm1.exe` in `<= 0.01 s` | Scratch runs, 10 December 2026 |
+| Climate effect in Earth and lunar cirrus | None yet | Waits for Step 3 RCE intercomparison (`lab/design/cold_cloud_step1.md`) |
 
 ## The Sun, the rings and the boxes (core patches 05, 15, 16; the lab's patch 08)
 
