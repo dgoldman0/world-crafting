@@ -145,9 +145,14 @@ dynamics_step = "plasim"                       # 22: NDYNSTEP. "plasim" keeps Pl
                                                # the physics' step: 0.27% less on Earth's control, 8.3% less on the
                                                # Moon (defect log A14). "physics" steps the dynamics by the physics'
                                                # step, so that every part of the model advances the same seconds.
-                                               # PlaSim's step stays the default under the opt-in rule for each fix
-                                               # (PLAN.md), until a two-year run sizes the fix's effect; the registry's
-                                               # A14 warns where PlaSim's step departs more than 1% from the physics',
+                                               # PlaSim's step stays the model's default under the opt-in rule for each
+                                               # fix (PLAN.md), and the Earth control keeps it. The Open Moon's own
+                                               # configuration states "physics" since 10 December 2026
+                                               # (lab/studies/open-moon.toml, design_corrected): there the fix was
+                                               # sized at 0.53 K on the baseline (twin_runs_a14_a15.json) and removed
+                                               # a ten-year swing clocked by PlaSim's step (clock_test.json). The
+                                               # registry's A14 warns where PlaSim's step departs more than 1% from the
+                                               # physics',
                                                # and the switch is refused on a series before patch 22
 damping_times = "plasim"                       # 23: NDAMPTIME. "plasim" keeps PlaSim's conversion of the times of the
                                                # horizontal diffusion, the Rayleigh friction, the Newtonian cooling and

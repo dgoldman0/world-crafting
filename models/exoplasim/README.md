@@ -1094,7 +1094,8 @@ setting, as before. `readnl` prints both steps in seconds to `plasim_diag` and s
 0 and 1. At the default, 0, the model computes as released, the patch adding the two lines of `plasim_diag` and
 the check of the entry. The lab's writer sets the entry
 through `switches.dynamics_step` (`lab/configs/exoplasim/defaults.toml`): `plasim`, the default under the opt-in rule
-for each fix (`PLAN.md`), and `physics`. It writes `NDYNSTEP` where the run's series holds the patch and refuses
+for each fix (`PLAN.md`), and `physics`, which the Open Moon's own configuration states since 10 December 2026
+(`lab/studies/open-moon.toml`, `design_corrected`). It writes `NDYNSTEP` where the run's series holds the patch and refuses
 `physics` on a series without it. Registry entry A14 warns where a run keeps PlaSim's step and that step departs more
 than 1% from the physics' step, a proposed threshold about four times the Earth control's 0.27%; ExoPlaSim's runs
 take the registry's checks when plan stage 8 builds them.
