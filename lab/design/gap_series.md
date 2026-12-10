@@ -4154,16 +4154,19 @@ in years 1 and 10 of `nofactors_dyn` and 0.60 to 0.70 W/m² in the forty years o
 root mean square by column. By record the whole offset lay in the first record of each yearly segment, +86.3 and +73.1
 W/m², whose humidity gives a vapour column of 6.2 kg/m² beside the 295.2 of code 230; the records after it averaged
 −0.12 and +0.04 W/m². Defect A10 records the cause: the mean output adds the held humidity at every step and the
-restart leaves it out, so that with a renewal 3 steps before each record's last step a record holds 140 parts in 143
-of the field renewed 146 steps before its last step, and a segment's first record 3 parts of its vapour. The field the
-rules name therefore fills the record after. The states were formed again with it, 118 a year on the same sample of
-records and cells, and the sixteen passes were repeated. On this second form C − M reads −0.06 and −0.06 W/m² (1.76
-and 1.72 by column), the falls of C and M agree within 0.004 W/m², and the forty years of the four runs close between
-−0.09 and −0.04 W/m². The closure holds, and the verdict is read on the second form. Two readings stand beside it: the
-first form's, and that of the state at each year's last step, rebuilt from the year's restart with the last record's
-codes, one step of 2,048 columns on which C − M reads −0.04 and −0.09 W/m² (0.65 and 1.13 by column). The reader's
-branch that takes a record's own field (`longwave_state.nearest_renewal`) is a defect of the lab's code, found here
-and left as it is: its default refuses a lunar run, and sections 22 to 29 read their tables on own-step snapshots.
+restart leaves it out, so that with a renewal 3 steps before each record's last step a record holds 139 parts in 142
+of the field renewed 146 steps before its last step, and a segment's first record 3 parts in 142 of its vapour. The
+field the rules name therefore fills the record after. The states were formed again with it, 118 a year on the same
+sample of records and cells, and the sixteen passes were repeated. On this second form C − M reads −0.06 and −0.06
+W/m² (1.76 and 1.72 by column), the falls of C and M agree within 0.004 W/m², and the forty years of the four runs
+close between −0.09 and −0.04 W/m². The closure holds, and the verdict is read on the second form. Two readings stand
+beside it: the first form's, and that of the state at each year's last step, rebuilt from the year's restart with the
+last record's codes, one step of 2,048 columns on which C − M reads −0.04 and −0.09 W/m² (0.65 and 1.13 by column).
+The reader's branch that took a record's own field (`longwave_state.nearest_renewal`) was a defect of the lab's code,
+found here and fixed in the commit that follows the reading (defect log C30). Its default refuses a lunar run, the
+lunar readings of sections 22 to 25, 27 and 29 stand on own-step snapshots, and the Earth control's readings took the
+record after already, so the first form here is the one use of that branch. With `within = 3` the fixed reader returns
+−0.06 and −0.06 W/m² on the stored output of the two years.
 
 **The verdict** [calc]. Falls are year 1 less year 10, W/m²; D is the fall of S less the fall of R on the paired
 sample.
@@ -4283,7 +4286,7 @@ this term. With it the clear sky that the model gives `nofactors_dyn` responds 2
 reference's on the same columns.
 
 **Limits.** The records' states are estimates at a record's last step: the air temperature and the surface pressure
-are means of two intervals of 71.5 hours about the step, and the humidity holds 3 parts in 143 of the next renewal.
+are means of two intervals of 71.5 hours about the step, and the humidity holds 3 parts in 142 of the next renewal.
 The closure sizes that at 1.76 W/m² root mean square by column. A year-end state is one step of 2,048 columns, one
 step of tendencies later than the state its codes belong to. The clear-sky codes hold one step in 143 (C29), so 118
 steps stand for a year. The reference is a calculation, plane-parallel, unread against its line-by-line model on
@@ -4300,16 +4303,13 @@ columns the model produced the reference falls 0.51 W/m² per kelvin, and the ta
 each of the four coolings. By the rules' decision the table therefore stands, no refit is asked before a further Open
 Moon run of the GCM is read for the design temperature, and the next step is the attribution of the settings, to which
 the drying of the middle air now belongs: what lowers the relative humidity between σ 0.26 and 0.63 as the
-configuration cools returns 57% of the fall that the temperature gives at held relative humidity. Three matters wait
-on the author's word, and none is started here:
+configuration cools returns 57% of the fall that the temperature gives at held relative humidity. Two matters wait on
+the author's word, and neither is started here:
 
 - The curved air's escape. It supplies 45% of the model's clear-sky response by a scaling that is unread away from the
   design column. A ledger of the longwave escape on the mean column of year 10 would show whether the escape falls as
   the scaling makes it; by the note's record a whole ledger costs about 37 minutes on 6 threads for its solve and 523
   s for its ledger step, and the longwave part alone less, unmeasured here.
-- The reader's pairing. `nearest_renewal` takes a record's own humidity where defect A10 places the field in the
-  record after; the fix is a small change of lab code with a failing test first and an entry in the defect log, with
-  no machine time.
 - The table's layers. On the cooled states the table leaves up to 6.1 W/m² in a layer while it holds the top, so a
   reading of heating by level from those runs carries that error; a table fitted on the design run's own settled
   state, which section 28 supports, would remove it there.

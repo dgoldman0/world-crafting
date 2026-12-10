@@ -147,6 +147,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | C27 | Array core (`array_flexible`, `_elastic_modes`) | The retained modes are cut by count, so a count that ends inside a degenerate pair of squared frequencies keeps one vector of the pair, the one the eigensolver returns | 11-29, the lab's port of the array's core | None; proposed: whole clusters, or a refusal | Benchmark, 12-division mesh, 20 and 40 modes: probes 12.4 and 17.4 µm apart across two library builds, the 40-mode error 3.461 against 3.444 mm, no verdict changed | Open in the lab and in Terluna | L |
 | C28 | Annulus films (`annulus_film`, `weighted`, `power`) | Half-open bands drop the grid's last sample, so the 0.1–2,500 nm shares end at 2,499.5 nm | 11-29, the lab's port of the array's core | None | The annulus film's absorptance 5.5 × 10⁻⁷ above glow's integral of the same film to 2,500 nm (by estimate 5.9 × 10⁻⁷), 2 × 10⁻⁵ of itself | Open in the lab and in Terluna | L |
 | C29 | GCM cloud readings (the lab's) | The cloud's shortwave effect is formed as an interval mean less a record of one instant a day: PlaSim writes its clear-sky fluxes (codes 101 to 107) at the output step and its all-sky fluxes as means over the output interval | 12-03, `lab` 42565d6 | None; proposed: accumulate the clear-sky fluxes over the output interval, or read hourly records | Nine fixed-sea Earth runs: the records' clear sky reflects 47.6 W/m² where an estimate of the day's mean holds 51.9, so the shortwave effect reads 4.2 to 4.3 W/m² too strong; sections 11, 16 and 17 of the gap series share the definition | Open | L |
+| C30 | The lab's reader of a run's state (`longwave_state.nearest_renewal`, `record_states`) | Where the renewal of the held humidity (A10) nearest a mean record's last step falls before that step, the reader took the record's own field as that renewal's. PlaSim adds the held field to a record's sum at every step ahead of the write, so a renewal `a` steps before the step fills `a` of the record's NSTPW − 1 steps and NSTPW − 1 − `a` of the record after's | 12-10, `lab-clear-sky-response` f7e99f8 | The record after on either side of the step; no switch | Open Moon records read with `within = 3`: the copy stood +0.61 and +0.65 W/m² from code 104 in years 1 and 10 of `nofactors_dyn`, +86 and +73 W/m² in each year's first record, where the record after gives −0.06 and −0.06 W/m²; the Earth control's readings took the record after already, and the lunar tables stand on own-step snapshots | Fixed in the lab | L |
 
 ## (a) Upstream defects exposed by the adaptation
 
@@ -418,7 +419,8 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
 - **In the lab's reader** (L). `python/climate/gcm/longwave_state.py` works the held field's age out from the
   restart's step count and each header's: it takes the snapshots renewed at their own step, checks on the file
   that the field changes there, and refuses a run that offers none; from the mean output it takes the renewal
-  nearest a record's last step, within one step unless a caller widens it.
+  nearest a record's last step, within one step unless a caller widens it, and reads that renewal's field from the
+  record after, which holds it at most of its steps (C30).
 
 ### A11. CM1 r22.0: the MM5 surface layer writes its roughness lengths over land from unset memory (L)
 
@@ -2573,6 +2575,56 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   over land and −13.0 to +7.5 W/m² by column (section 20).
 - **Fix and status.** Proposed: accumulate the clear-sky fluxes over the output interval, by a patch of a few
   lines, or read a year written every hour. Unfixed; open.
+
+### C30. The lab's reader of a run's state: a mean record's own humidity taken for the renewal before its step (L; fixed in the lab)
+
+- **Defect.** `nearest_renewal` in `python/climate/gcm/longwave_state.py` finds the renewal of the held humidity (A10)
+  nearest a mean record's last step, to which the record's clear-sky codes belong, and `record_states` reads the
+  humidity where the function places it. For a renewal after the step the function named the record after; for a
+  renewal before the step it named the record itself, as though a record held the field of its last renewal. PlaSim
+  adds the held field to the output's sum at every step. `gridpointd` recomputes `sqout` where the model's own step
+  count divides by `nafter`, which low-I/O output sets to `NSTPW` (`plasim.f90` lines 3218 and 1356 of the pinned
+  source); `outaccu` adds it after the step's physics (`outmod.f90` 2556); `outsp` writes the sum over `naccuout`
+  ahead of its own step's `outaccu` (`plasim.f90` 635 to 658; `outmod.f90` 373); and `outreset` follows that step
+  (`plasim.f90` 696). A record therefore holds the NSTPW − 1 steps before its header step. Where a record's step lies
+  `a` steps past a renewal, the record holds that renewal's field at `a` of those steps and the renewal before it at
+  the other NSTPW − 1 − `a`, and the record after holds it at NSTPW − 1 − `a` steps and the next renewal's at its last
+  `a`. The field renewed nearest a record's step thus stands in the record after on either side of the step, and the
+  reader's branch for a renewal before the step took a record that holds it at `a` steps alone.
+- **Found** on 2026-12-10 in the reading of the clear sky's response on the Open Moon runs' own columns
+  (`lab-clear-sky-response` f7e99f8; `lab/design/gap_series.md`, section 36; `lab/validation/clear_sky_response.json`,
+  `closure`). Those runs' yearly segments start 4 steps past a multiple of 143, so a renewal falls 3 steps before each
+  record's last step, the record holds it at 3 of its 142 steps and the record after at 139. The four source passages
+  were read in the pinned archive for this entry, on the same day; the lab's patches leave them as they are.
+- **Evidence.** The pairing is fixed by the closure of an off-line copy of `lwr` against the runs' own clear-sky
+  outgoing infrared (code 104), over every column of a year's records. With each record's own field the copy stood
+  +0.61 and +0.65 W/m² off in years 1 and 10 of `nofactors_dyn`, against the reading's bound of 0.3 W/m², and 0.60 to
+  0.70 W/m² off in each of the forty years of the four runs read, with 10.6 to 11.2 W/m² root mean square by column.
+  The whole offset lay in each year's first record, +86.3 and +73.1 W/m², whose humidity holds 6.2 kg/m² of vapour
+  beside the 295.2 kg/m² of code 230, 3 parts in 142 (the share that A10 records for Terluna's runs), while the later
+  records averaged −0.12 and +0.04 W/m². With the field of the record after the copy stands −0.06 and −0.06 W/m² off
+  in those two years (1.76 and 1.72 W/m² root mean square), and between −0.09 and −0.04 W/m² in each of the forty
+  years. The fixed reader returns those figures on the stored output with `within = 3`: −0.065 and −0.061 W/m² over
+  119 records a year of `nofactors_dyn`, −0.061 and −0.044 W/m² for `fixed`, and −0.07 to +0.03 W/m² in the four first
+  records.
+- **Effect.** One reading took the faulty branch: the first form of section 36's states, read with `within = 3`, which
+  that section sets aside for the record after. In the lab's code `record_states` is called by the fit tool alone
+  (`python -m climate.gcm.longwave_fit RUN --records`, with `within = 1` unless `--within` widens it). The committed
+  readings that take a state from a mean record are the Earth control's, each with the humidity of the record after
+  under the default `within = 1`: sections 20 and 21 of the gap series by the scripts the module was written from, and
+  through `record_states` the tool's acceptance (`lab/validation/longwave_fit_tool.json`), the gas tables'
+  verification (`lab/validation/gas_tables.json`) and the Earth states of sections 26 and 27, which section 28 reads
+  again. The Earth control's segments start on a multiple of 48, so a renewal falls one step after each record's step
+  and the reader took the record after, which holds that field at each of its 47 steps; those readings stand as they
+  are, and a test holds that pairing. The lunar readings of sections 22 to 25, 27 and 29 stand on own-step snapshots
+  (`snapshot_states`), and the default `within = 1` refuses a lunar run's records, whose nearest renewal lies 3 steps
+  away.
+- **Fix and status.** `nearest_renewal` names the record after for each record it takes, and `record_states` reads the
+  humidity there; both signatures and the states' keys stay, `humidity_from_next` being true throughout. The tests'
+  mean output now holds the humidity as PlaSim adds it, the mean of the held field over the steps before each header
+  step. A test of an Open Moon start with `within = 3` was written first and failed on the earlier reader, which took
+  each record's own humidity; it now returns 139 parts in 142 of the field renewed 3 steps before the step. A test on
+  the Earth control's start passes on the reader of either side of the fix. Fixed in the lab.
 
 ## (d) Record inconsistencies found in this pass, not yet corrected in Terluna (V)
 

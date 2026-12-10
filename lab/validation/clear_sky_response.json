@@ -6,7 +6,7 @@
  "evidence": "a calculation on clear-sky columns of four runs of one model at T21 on fifteen levels, against a reference that is itself a calculation; it states nothing measured about the Moon. The runs are in adjustment, and each reading compares two years of one run",
  "summary": [
   "By the rules the verdict is \"the columns'\". On the paired sample of `nofactors_dyn` the scheme's error at the top moves by D = +0.22 W/m2 from year 1 to year 10, with a standard error of 0.08 (-0.01 over land, +0.59 over sea), against thresholds of 1.0 and 2.5 W/m2. Across 6.05 K of surface cooling the reference's outgoing infrared falls 3.09 W/m2 on the run's own columns and the scheme's with its table 3.31: 0.51 and 0.55 W/m2 per kelvin, where the known column gave 1.75 to 1.79. The weak response is the columns', and the table stands at the top.",
-  "The closure holds on the states the verdict is read on: over every column of the records the copy stands -0.06 and -0.06 W/m2 from the model's own figure in years 1 and 10 (1.76 and 1.72 W/m2 root mean square by column), and the two falls agree within 0.004 W/m2. Those states are the second form of the estimate. The first took each record's own humidity, as the lab's reader chooses it, and failed the closure at +0.61 and +0.65 W/m2: the mean output accumulates the held humidity over a record's 143 steps, so that a record holds 140 parts in 143 of the field renewed 146 steps before its last step, and the first record of each yearly segment holds 3 parts in 143 of its vapour. The field the rules name is read from the record after. The first form gives D = +0.22 with a standard error of 0.06, and the exact states at the two years' last steps, rebuilt from the restarts, give +0.02 with 0.18: the three readings agree within 0.20 W/m2.",
+  "The closure holds on the states the verdict is read on: over every column of the records the copy stands -0.06 and -0.06 W/m2 from the model's own figure in years 1 and 10 (1.76 and 1.72 W/m2 root mean square by column), and the two falls agree within 0.004 W/m2. Those states are the second form of the estimate. The first took each record's own humidity, as the lab's reader chooses it, and failed the closure at +0.61 and +0.65 W/m2: the mean output adds the held humidity at each of the 142 steps before a record's write, so that a record holds 139 parts in 142 of the field renewed 146 steps before its last step, and the first record of each yearly segment holds 3 parts in 142 of its vapour. The field the rules name is read from the record after. The first form gives D = +0.22 with a standard error of 0.06, and the exact states at the two years' last steps, rebuilt from the restarts, give +0.02 with 0.18: the three readings agree within 0.20 W/m2.",
   "The reference's change of -3.09 W/m2 holds -7.18 from the temperature at held relative humidity and +4.09 from the relative humidity, which offsets 57% of it. Taken one at a time from year 1, the surface gives -0.76, the fourteen layers below the top one -4.27, the top layer, the air above the tropopause, -0.74 and their interaction -1.11; the relative humidity gives -0.17 above sigma 0.26, +3.36 from sigma 0.26 to 0.63, where it falls from 0.50 to 0.38 at sigma 0.437, and +1.12 below.",
   "The model's own figure falls 6.05 W/m2 over 6.07 K, 1.00 W/m2 per kelvin. Of that the scheme with its table gives 3.30 and the curved air's escape 2.75, 45% of the fall: the ledger's term falls with each layer's temperature to the fourth power, and the plane-parallel reference leaves it unjudged.",
   "In the three other runs D reads +0.32 (`fixed`), -0.55 (`nofactors`) and +0.34 W/m2 (`fixed_dyn`), each within 1.0, and on the sixteen states read the error at the top stays between -0.82 and +0.79 W/m2 over all columns, land or sea. By layer the table strays on the cooled states: -4.99 W/m2 at sigma 0.994 over land and +4.20 at sigma 0.437 over sea in year 10 of `nofactors_dyn`, beyond the lab's 2.5."
@@ -22,7 +22,7 @@
  },
  "departures": [
   "A trial ran before the job: the reduction of one year and the copy on it, to time the work; no reference pass.",
-  "The records' states took two forms. The rules name the humidity renewed 3 steps before a record's last step and place it in the record's own field, as the lab's reader does (longwave_state.nearest_renewal). The first form followed that, and its closure failed: +0.61 and +0.65 W/m2 in years 1 and 10 of `nofactors_dyn` against 0.3, 0.60 to 0.70 in the forty years of the four runs. By record the whole offset lies in the first record of each yearly segment (+86.32 and +73.14 W/m2; the records after it average -0.12 and +0.04), whose humidity gives a vapour column of 6.22 kg/m2 beside the 295.18 of code 230, 3 parts in 143. The mean output accumulates the held field over the 143 steps of a record, and the restart leaves it out, as defect A10 states (notes/defect_log.md); with a renewal 3 steps before each record's last step, a record holds 140 parts of the field renewed 146 steps before its last step and 3 parts of the one renewed 3 steps before it. The second form reads the field the rules name from the record after, which holds 140 parts of it in 143; a year then gives 118 states of 2,048 columns, the sample keeps its records and cells, and the sixteen passes of the plan were made again. The verdict is read on the second form; the first form's readings stand beside it.",
+  "The records' states took two forms. The rules name the humidity renewed 3 steps before a record's last step and place it in the record's own field, as the lab's reader does (longwave_state.nearest_renewal). The first form followed that, and its closure failed: +0.61 and +0.65 W/m2 in years 1 and 10 of `nofactors_dyn` against 0.3, 0.60 to 0.70 in the forty years of the four runs. By record the whole offset lies in the first record of each yearly segment (+86.32 and +73.14 W/m2; the records after it average -0.12 and +0.04), whose humidity gives a vapour column of 6.22 kg/m2 beside the 295.18 of code 230, 3 parts in 142. The mean output adds the held field at each of the 142 steps before a record's write, and the restart leaves it out, as defects A10 and C30 state (notes/defect_log.md); with a renewal 3 steps before each record's last step, a record holds 139 parts of the field renewed 146 steps before its last step and 3 parts of the one renewed 3 steps before it. The second form reads the field the rules name from the record after, which holds 139 parts of it in 142; a year then gives 118 states of 2,048 columns, the sample keeps its records and cells, and the sixteen passes of the plan were made again. The verdict is read on the second form; the first form's readings stand beside it. The scripts' own notes give the shares as 140 and 3 parts in 143, written before PlaSim's source was read for the reader's fix; the source gives 139 and 3 in 142.",
   "The states at the last step of each year were added after the first form's closure was read: the temperature, humidity and surface pressure of each year's restart, brought to the grid as the model brings them, with the last record's clear-sky codes. They are one step of the physics' tendencies later than the state the radiation met. A first reconstruction took the namelist's surface pressure and stood -2.26 W/m2 from code 104; the model's own, 117,418 Pa, the namelist's 121,590 Pa lowered for the mean height of the ground, is read from the first coefficient of code 152. Twelve passes were made on those states, eight of the four runs and four mixed ones of `nofactors_dyn`.",
   "The rules planned 16 passes; 44 were made: 16 on the first form, 12 on the year-end states and 16 on the second form.",
   "The standard error of D on a year-end state is formed from eight sectors of longitude, a choice made with the states in hand; the rules fix the error of the records' sample alone.",
@@ -389,6 +389,35 @@
       "first_record": -0.039,
       "mean_of_the_records_after_the_first": -0.044
      }
+    }
+   }
+  },
+  "the_fixed_reader": {
+   "what": "record_states of the lab's reader as fixed for defect C30, with `within = 3`, on the stored output: C less M over every column of a year, W/m2; its default refuses the records, whose nearest renewal lies 3 steps away",
+   "by_year": {
+    "nofactors_dyn year 1": {
+     "records": 119,
+     "C_less_M": -0.0649,
+     "rms_by_column": 1.757,
+     "first_record": 0.032
+    },
+    "nofactors_dyn year 10": {
+     "records": 119,
+     "C_less_M": -0.0608,
+     "rms_by_column": 1.724,
+     "first_record": -0.031
+    },
+    "fixed year 1": {
+     "records": 119,
+     "C_less_M": -0.0611,
+     "rms_by_column": 2.131,
+     "first_record": -0.069
+    },
+    "fixed year 10": {
+     "records": 119,
+     "C_less_M": -0.0437,
+     "rms_by_column": 2.299,
+     "first_record": -0.039
     }
    }
   },
@@ -3955,7 +3984,7 @@
   "reading": "the ledger's escape was computed on the design column and is scaled with each layer's temperature to the fourth power (patch 07); notes/reference_radiation.md, section 2, lists that scaling among its open points, the escaping spectrum and the absorber amounts being held fixed. The reference is plane-parallel, so this part of the model's fall, 0.45 of its 1.00 W/m2 per kelvin, is sized here and judged by nothing"
  },
  "limits": [
-  "The records' states are estimates at a record's last step: the air temperature and the surface pressure are means of two intervals of 71.5 hours about the step, and the humidity holds 3 parts in 143 of the next renewal. The closure sizes that at 1.76 W/m2 root mean square by column.",
+  "The records' states are estimates at a record's last step: the air temperature and the surface pressure are means of two intervals of 71.5 hours about the step, and the humidity holds 3 parts in 142 of the next renewal. The closure sizes that at 1.76 W/m2 root mean square by column.",
   "A year-end state is one step of 2,048 columns, one step of tendencies later than the state its codes belong to.",
   "The clear-sky codes hold one step in 143 (C29), so 118 steps stand for a year.",
   "The reference is a calculation, plane-parallel, unread against its line-by-line model on states cooler than 305 K, and it holds one temperature from the top full level up to 1 Pa. Its uncertainty for a change across 6 K is taken as 0.5 W/m2, an estimate.",
@@ -3966,7 +3995,7 @@
   "The verdict concerns the top of the air in the global mean. By layer the table strays on the cooled states."
  ],
  "noticed": [
-  "The lab's reader of the records' states (python/climate/gcm/longwave_state.py, nearest_renewal and record_states) takes a record's own humidity as the field renewed within the record. By defect A10 the mean output adds the held field at every step, so that field fills the record after: with the renewal 3 steps before a record's last step the record itself holds 3 parts in 143 of it. The branch that takes the next record, which the Earth control's runs use, agrees with A10 and is borne out here; the other branch, and the reader's test that fixes it for a lunar start (test_longwave_state.py, the case of 143 x 3432 + 4 with `within = 3`), give the older field. The default `within = 1` refuses a lunar run, and sections 22 to 29 read the lunar tables on own-step snapshots, so no committed lunar reading is seen to rest on that branch. A fix with a failing test, and its entry in notes/defect_log.md, wait on the author's word.",
+  "The lab's reader of the records' states (python/climate/gcm/longwave_state.py, nearest_renewal and record_states) took a record's own humidity as the field renewed within the record, at the commit this reading ran on. By defect A10 the mean output adds the held field at every step, so that field fills the record after: with the renewal 3 steps before a record's last step the record itself holds 3 parts in 142 of it. The branch that takes the next record, which the Earth control's readings use with the default `within = 1`, agrees with A10 and is borne out here; the other branch, and the reader's test that fixed it for a lunar start, gave the older field. The default refuses a lunar run, and the lunar readings of sections 22 to 25, 27 and 29 stand on own-step snapshots, so this reading's first form is the one use of that branch. The reader is fixed in the commit that follows this reading, with a test written first (defect log C30). On the stored output the fixed reader, with `within = 3`, returns the second form's closure: -0.06 and -0.06 W/m2 over 119 records a year.",
   "The first record of a yearly segment holds 6.22 kg/m2 of vapour in its humidity field where code 230 holds 295.18, the 2% that defect A10 records for Terluna's runs, here in the lab's own.",
   "The scheme with its table passes -0.03 W/m2 of the surface's 6.05 K of cooling to space, the reference -0.76 W/m2.",
   "In `nofactors` the reference falls 0.72 W/m2 over 6.75 K and the scheme 0.17: the relative humidity's part of the scheme's change, +8.56 W/m2, nearly cancels the temperature's -8.73.",
@@ -3978,7 +4007,7 @@
   "the_table": "by the rules' decision the table stands and the next step is the attribution of the settings: across coolings of 1.97 to 7.16 K in the four runs the table's error at the top moves by -0.55 to +0.34 W/m2, and no refit is asked before a further Open Moon run of the GCM is read for the design temperature",
   "by_layer": "the table's layers stray on the cooled states, by up to 6.15 W/m2 in a layer on the four states of `nofactors_dyn` and `nofactors` that lie 6 to 7 K below the fitted one, as section 25 bounded; a reading of heating by level from those runs carries that error",
   "the_curved_air": "the curved air's escape supplies 45% of the model's clear-sky response in the run in question, by a scaling that is unread away from the design column. A ledger of the longwave escape on the mean column of year 10 would show whether the escape falls as the scaling makes it: by the note's record a whole ledger costs about 37 minutes on 6 threads for its solve and 523 s for its ledger step, and the longwave part alone less, unmeasured here. It bears on the design temperature through the run's own line of 0.38 W/m2 per kelvin, which holds this term",
-  "the_reader": "the fix of the reader's pairing: a small change of lab code with a failing test first, no machine time",
+  "the_reader": "the reader's pairing is fixed in the commit that follows this reading (defect log C30)",
   "the_columns": "what dries the air between sigma 0.26 and 0.63 as the configuration cools belongs to the attribution of the settings, which the rules name as the next step"
  },
  "what_stays_open": [
@@ -3990,7 +4019,7 @@
  "costs": {
   "tag": "[code]",
   "estimate_before_the_start": "11 to 17 minutes on at most 4 threads, 16 passes",
-  "on_the_compute_machine": "25.2 minutes on at most 4 processes at nice 10: 12.9 for the first job (three runs' reductions, the year-end states and 24 passes), 2.1 for `fixed_dyn` (its reduction, year-end states and 4 passes), 9.2 for the second form (four reductions, the closure by record and 16 passes) and about 1 for the trials and the small readings on one process",
+  "on_the_compute_machine": "25.2 minutes on at most 4 processes at nice 10: 12.9 for the first job (three runs' reductions, the year-end states and 24 passes), 2.1 for `fixed_dyn` (its reduction, year-end states and 4 passes), 9.2 for the second form (four reductions, the closure by record and 16 passes) and about 1 for the trials and the small readings on one process; the check of the fixed reader took 9 s more on one process",
   "passes": {
    "made": 44,
    "columns_each": 2048,
@@ -4030,9 +4059,10 @@
    "run_more.sh": "1d5f03c8bb6d93fb288ff8c533f1b281d7c2aee988c6c743fef5c96666b3979c",
    "run_redo.sh": "f306861ef2b53c795b31ecb9639754386c507023fe27e4d11b611441a0dc490f",
    "digest.py": "23dadd176abaaaa4af9f9a6e33e3ec4f5ebfc82c81f50e9369ce7b9ee1df0116",
-   "make_record.py": "52ffa97620e9d15d22e08a66769caa919981d1405a647545833a50a954e70b82",
-   "make_section.py": "0d74a5b82f49aa98f4d04898159ddfb0f588a10a9da02bd7338c1d444bd79376",
-   "insert_section.py": "92a30144fb15ee45495c6215b3c6a50e8c601e4013181d9ebf8ee8e163412595"
+   "make_record.py": "856adf3f416737ca681d85f89df719a137949ef052fd0b4713c57cc6f00e0496",
+   "make_section.py": "607d099633861c72c80142652ca0080573ad2a29d4e403a82d8350101e91b63e",
+   "insert_section.py": "92a30144fb15ee45495c6215b3c6a50e8c601e4013181d9ebf8ee8e163412595",
+   "check_fixed_reader.py": "beaf321a3bb252663aa3f09b6851997769b826b2160bc5cfb233809dd71f5f24"
   },
   "outputs_sha256": {
    "ref_fixed_01.npz": "b262fccb96b40437444ed3c0d167a998bd99aab595f37fa77a278dbdda7b2471",
@@ -4159,6 +4189,11 @@
   "other_outputs_sha256": {
    "passes.json": "3d7c14c5c09574f060d83dc3e8d63b5ba164c7d9b9ad973221e8b81579cdcaec",
    "closure_by_record.json": "84a904c6b4dede8045c34e026d73ebc97d3938f13359419b88c65d4acedc2484"
+  },
+  "fixed_reader_check_sha256": {
+   "what": "agents/clear_sky_response/fix_check: longwave_state_fixed.py is python/climate/gcm/longwave_state.py as the fix of defect C30 commits it, set on the other modules of the code at a189890",
+   "check_fixed_reader.json": "1e72b58e95c06b46226caae0803f54b03dd4a307fefa2a660fb5f2df79144123",
+   "longwave_state_fixed.py": "1b48b2f390d62f36df671835e8921f3a8a648726d751545f9448873fb85ecbba"
   }
  }
 }
