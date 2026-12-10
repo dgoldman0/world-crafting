@@ -1077,24 +1077,25 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     cloud's ice at the world's gravity stated as an open defect; a form that follows temperature (2 to 3 weeks of
     work) where that run shows the factor's size to matter; and a reading study of PlaSim's cover for cold cloud.
 - Further cold-cloud runs of the GCM stay paused (the author's direction of 10 December 2026). Two zero-compute
-  studies ran on 10 December and merged into `lab` (`ffbef80`; `make check` on GEEKOM: 1,354 passed, 5 skipped):
+  studies ran on 10 December and merged into `lab` (`ffbef80`; `make check` on the compute machine: 1,354 passed,
+  5 skipped):
   - **The year 5 to 8 circulation reading** (`lab/design/gap_series.md`, section 32;
     `lab/validation/nofactors_circulation_rules.json` committed before opening wind fields;
-    `lab/validation/nofactors_circulation.json`). Across 48 stored raw `MOST` files read on GEEKOM with zero model
-    runs, `fixed` stays symmetric and superrotating (`S = 1.26–1.30`, high-latitude westerly jets `17.1–19.3 m/s` at
-    `±63.7°`, equatorial Hadley center `+0.01°` to `+0.40°`), whereas `nofactors` undergoes a full dynamical regime
-    transition across years 6 to 8: the cross-equatorial southern Hadley cell triples relative to `fixed` to
-    `−153.2 × 10⁹ kg/s` in year 7 (`φ_{Ψ=0}` shifting to `+15.5° N`), the northern westerly jet collapses from
-    `16.38` to `0.84 m/s`, superrotation drops from `1.24` to `0.84` (`ZKE` down `60%`), southern transient eddy
-    kinetic energy doubles (`4.2 → 8.4 J/kg`), and eddy northward moisture export out of `90° S–30° S` more than
-    doubles (`−0.20 → −0.51 mm/day`). `design` repeats the exact transition one year later in year 8. Under the
-    warmer earlier longwave table (`0.938`), the 30-year `design_corrected` run underwent a milder version in years
-    6 to 9 (`90° S–60° S` RH at σ 0.437 falling `0.492 → 0.206`, northern jet staying above `13.5 m/s`) and
-    recovered completely by year 12. **Under way at the author's direction of 10 December 2026:** a zero-compute
-    circulation read on stored earlier-table single-setting runs (`damp_diffusion` and `pbl_nonlocal` beside `base`)
-    to attribute the instability between corrected damping and the nonlocal boundary layer before deciding whether
-    single-setting runs at full light (~30 minutes and 2.7 GB each) or a `nofactors` continuation (~3 minutes a
-    model year) are needed.
+    `lab/validation/nofactors_circulation.json`). Across 48 stored raw `MOST` files read on the compute machine
+    with zero model runs, `fixed` stays symmetric and superrotating (`S = 1.26–1.30`, high-latitude westerly jets
+    `17.1–19.3 m/s` at `±63.7°`, equatorial Hadley center `+0.01°` to `+0.40°`), whereas `nofactors` undergoes a
+    full dynamical regime transition across years 6 to 8: the cross-equatorial southern Hadley cell triples
+    relative to `fixed` to `−153.2 × 10⁹ kg/s` in year 7 (`φ_{Ψ=0}` shifting to `+15.5° N`), the northern westerly
+    jet collapses from `16.38` to `0.84 m/s`, superrotation drops from `1.24` to `0.84` (`ZKE` down `60%`),
+    southern transient eddy kinetic energy doubles (`4.2 → 8.4 J/kg`), and eddy northward moisture export out of
+    `90° S–30° S` more than doubles (`−0.20 → −0.51 mm/day`). `design` repeats the exact transition one year later
+    in year 8. Under the warmer earlier longwave table (`0.938`), the 30-year `design_corrected` run underwent a
+    milder version in years 6 to 9 (`90° S–60° S` RH at σ 0.437 falling `0.492 → 0.206`, northern jet staying
+    above `13.5 m/s`) and recovered completely by year 12. **Under way at the author's direction of 10 December
+    2026:** a zero-compute circulation read on stored earlier-table single-setting runs (`damp_diffusion` and
+    `pbl_nonlocal` beside `base`) to attribute the instability between corrected damping and the nonlocal boundary
+    layer before deciding whether single-setting runs at full light (~30 minutes and 2.7 GB each) or a `nofactors`
+    continuation (~3 minutes a model year) are needed.
   - **Cold-cloud Step 1 zero-compute audit** (`lab/design/cold_cloud_step1.md`;
     `lab/validation/cold_cloud_step1_audit.json`). Part A audits the four 300 K RCEMIP Earth CM1 runs (uncovering
     that CM1 r19.6 exported `eqtset = 2` constant-volume heating rates `1.396×` RRTMG constant-pressure rates;
@@ -1105,13 +1106,14 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     clamping `re_ice <= 125 µm` inside CM1's single OpenMP build), and computes exact nonspherical gravity
     fall-speed exponents (`1.29×` to `1.82×` extra lunar slowdown over spherical `(B + 1)/3`). Part B audits
     PlaSim's `mkclouds` and `mklsp` diagnostics (defect B20) across `122,880` exact own-step columns and stored
-    runs: over `99%` of cold cloud comes from stratiform `mkclouds`, Terluna's factors add `+9.80` to `+14.90 W/m²`
-    net warming at held cover, and `σ 0.119` flips to cooling only when cover collapses below `0.479×` (reaching
-    `0.374×` in year 1 of `design`), while switching `mkclouds` to ice saturation retains `0.71–0.84×` under the
-    year-1 shift and stays net warming. **Under way at the author's direction of 10 December 2026:** Step 2, opt-in
-    identity-default CM1 `series-lab` patches 14 (Morrison ice switches) and 15 (stock NSSL gravity and ice
-    switches), 3 to 5 days of code and tests and under 20 minutes of GEEKOM compile and `make check` time, with
-    zero climate runs until Step 3 approval; any PlaSim `mkclouds`/`mklsp` change waits for Step 3 CM1 RCE results.
+    runs: over `99%` of cold cloud comes from stratiform `mkclouds`, Terluna's factors add `+9.80` to
+    `+14.90 W/m²` net warming at held cover, and `σ 0.119` flips to cooling only when cover collapses below
+    `0.479×` (reaching `0.374×` in year 1 of `design`), while switching `mkclouds` to ice saturation retains
+    `0.71–0.84×` under the year-1 shift and stays net warming. **Under way at the author's direction of 10
+    December 2026:** Step 2, opt-in identity-default CM1 `series-lab` patches 14 (Morrison ice switches) and 15
+    (stock NSSL gravity and ice switches), 3 to 5 days of code and tests and under 20 minutes of compile and
+    `make check` time on the compute machine, with zero climate runs until Step 3 approval; any PlaSim
+    `mkclouds`/`mklsp` change waits for Step 3 CM1 RCE results.
   - Open with the author: whether the corrected damping and the nonlocal boundary layer stay in the design run at
     full light, how the design run treats cold cloud, and which design quantity moves where 300.3 K lies beyond
     the shield's light. The land's bracket waits on the design configuration.
@@ -1154,9 +1156,9 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     the author's word (ten model years about 45 minutes and 2.9 GB, thirty years 2.1 hours and 8.6 GB);
     ExoPlaSim's runs stay paused.
 - Both approved follow-on items from 10 December 2026 completed and merged into `lab` on top of the ten-year swing
-  reading (`lab` 2e467e1; `make check` on GEEKOM: 1,370 passed, 7 skipped in 11 minutes, with all 18 new patch 14
-  and 15 tests passing and the two store-dependent CM1 smoke tests skipping because the shared store still holds
-  the 13-patch CM1 build):
+  reading (`lab` 2e467e1; `make check` on the compute machine: 1,370 passed, 7 skipped in 11 minutes, with all 18
+  new patch 14 and 15 tests passing and the two store-dependent CM1 smoke tests skipping because the shared store
+  still holds the 13-patch CM1 build):
   - **Zero-compute single-setting circulation attribution** (`lab` ae2de85; `lab/design/gap_series.md`, section 33;
     `lab/validation/single_setting_circulation_rules.json` committed at `ab7ed05` ahead of reading physical fields;
     `lab/validation/single_setting_circulation.json`). Across 52 stored earlier-table `MOST` files at sunlight
@@ -1188,13 +1190,13 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     validation stops, keeping `nssl_mp_params.out` unchanged and stock `re_ice <= 125 µm` intact while
     `cm1-earth-g-schemes` in `lab/registry/earth_assumptions.toml` continues to refuse `nssl` off Earth until the
     CM1 case writer exposes stock NSSL and `nssl_gscale`. Each patch passed a fresh independent code review and
-    verified byte-for-byte default identity across single-column tests (`-O2` and `-O3 -march=native`) and GEEKOM
-    scratch 3-D supercell builds (`gfortran 15.2.0`, `-O3 -march=native`: 22/22 Morrison files across Earth,
-    `10.5 m/s²`, and lunar gravity; 24/24 NSSL files across Earth `ptype = 26/27`, `10.5 m/s²` `ptype = 27`, and
-    lunar `ptype = 26`, plus 23/23 Morrison regression). Ready at the author's word: compiling the 15-patch OpenMP
-    CM1 build into GEEKOM's shared store (~102 s) and scoping or running cold-cloud Step 3 Earth-against-lunar
-    CM1 radiative–convective equilibrium intercomparison runs with interactive RRTMG (~8 to 16 hours at 8 threads,
-    ~10 to 15 GB disk).
+    verified byte-for-byte default identity across single-column tests (`-O2` and `-O3 -march=native`) and scratch
+    3-D supercell builds on the compute machine (`gfortran 15.2.0`, `-O3 -march=native`: 22/22 Morrison files
+    across Earth, `10.5 m/s²`, and lunar gravity; 24/24 NSSL files across Earth `ptype = 26/27`, `10.5 m/s²`
+    `ptype = 27`, and lunar `ptype = 26`, plus 23/23 Morrison regression). Ready at the author's word: compiling
+    the 15-patch OpenMP CM1 build into the compute machine's shared store (~102 s) and scoping or running
+    cold-cloud Step 3 Earth-against-lunar CM1 radiative–convective equilibrium intercomparison runs with
+    interactive RRTMG (~8 to 16 hours at 8 threads, ~10 to 15 GB disk).
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
