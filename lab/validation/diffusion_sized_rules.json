@@ -1,0 +1,713 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules for the diffusion sized under the physics' step: two runs that each take the inputs of a run of the square of damping by boundary layer at the stated times (lab/validation/settings_apart.json) with every time of the horizontal diffusion stated at ten times PlaSim's value as its one change, in the form section 33's run `cand` held them. `damp10_dyn` takes the inputs of `damp_dyn`, patch 23's conversion with PlaSim's boundary layer, and `both10_dyn` those of `nofactors_dyn`, the same damping with the nonlocal boundary layer. With the square they give three sizes of the diffusion's time at each state of the layer: PlaSim's conversion, under which each time acts over 27.32 times its statement (`fixed_dyn`, `pbl_dyn`); ten times the statement (the two new runs); and the stated times (`damp_dyn`, `nofactors_dyn`). Each runs ten model years at the shield's full light under the table of rows held fixed. The rules are fixed here before any output of either run is opened for a physical quantity",
+ "made": "2026-12-10",
+ "evidence": "rules, with no reading of the new runs. The comparisons of the two run folders' inputs with those of their partners, of `cand` and of each other were made before either run started and are stated here with their results. Whatever the runs give is a sensitivity of one model at T21 on fifteen levels, read beside four earlier runs, and states nothing measured about the Moon",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "state_of_knowledge": "as these rules are written both runs are prepared and unstarted. Read beforehand for a physical quantity: the committed records named below; the stored reductions of the four runs of the square through this work's reading scripts, as their trial; and the stored wind reductions through this work's winds script, as its trial",
+ "decisions_these_runs_follow": "of 10 December 2026: the nonlocal boundary layer stays in the Open Moon's design run at full light, at its cost of 0.5 K on the baseline; and the damping's form is sized before it is chosen, by the corrected damping with the horizontal diffusion at ten times its stated times, alone and with the nonlocal layer",
+ "what_the_runs_settle_for_the_lab": "whether diffusion times ten times the stated ones remove the cooling, the drying of the middle air and the cells' strengthening under one clock, alone and beside the layer, and so whether the design run can take patch 23's conversion with those times in place of PlaSim's conversion with defect A15 standing",
+ "read_beforehand": [
+  "AGENTS.md of the lab's checkout: Commits, File and evidence practice, Writing, Software work",
+  "lab/design/gap_series.md, section 33 (the single settings and the run `cand` on the stored runs under the earlier table) and sections 34 to 37; lab/design/oscillation.md; notes/defect_log.md, A15, B18 and B32",
+  "lab/validation/settings_apart.json and its rules, twin_runs_a15_candidate.json (the run `cand`, the Earth control's spectra, the turnover times), open_moon_corrected.json (`sea_site`), oscillation_hunt.json",
+  "on the compute machine: the folders and namelists of `damp_dyn` (agents/settings_apart), `nofactors_dyn` (agents/clock_test) and `cand` (agents/twin_runs), and the first year's diagnostic output of `damp_dyn`, `cand` and `fixed_dyn` for the model's print of its damping times"
+ ],
+ "runs": {
+  "tag": "[read] the records and the namelists named; [code] the comparison of the folders",
+  "the_three_sizes": {
+   "without_the_layer": {
+    "fixed_dyn": "PlaSim's conversion: each time acts over 27.32 times its statement",
+    "damp10_dyn": "patch 23's conversion, each time stated at ten times PlaSim's value (new)",
+    "damp_dyn": "patch 23's conversion at PlaSim's stated times"
+   },
+   "with_the_layer": {
+    "pbl_dyn": "PlaSim's conversion: each time acts over 27.32 times its statement",
+    "both10_dyn": "patch 23's conversion, each time stated at ten times PlaSim's value (new)",
+    "nofactors_dyn": "patch 23's conversion at PlaSim's stated times"
+   },
+   "the_times_in_days": "divergence, vorticity, temperature and humidity at T21: 5.46, 30.05, 153.0 and 2.73 days under PlaSim's conversion; 2, 11, 56 and 1 days at ten times; 0.2, 1.1, 5.6 and 0.1 days as stated",
+   "the_top_friction": "546.4 and 2,732 days on the two top levels in all six runs, the lengths over which it acts under PlaSim's conversion"
+  },
+  "damp10_dyn": {
+   "what": "the inputs of `damp_dyn` with plasim_namelist gaining, after the line of TFRC, the four lines of TDISSD, TDISSZ, TDISST and TDISSQ as `cand` states them: 172,800, 950,400, 4,838,400 and 86,400 s on each of the fifteen levels, 2, 11, 56 and 1 days, ten times PlaSim's 0.2, 1.1, 5.6 and 0.1. NDAMPTIME = 1, NDYNSTEP = 1 and TFRC stay as `damp_dyn` holds them; fluxmod_namelist is that of `damp_dyn`, the local boundary layer",
+   "partner_at_the_stated_times": "damp_dyn",
+   "partner_under_plasims_conversion": "fixed_dyn",
+   "lines_changed_beside_the_partner": {
+    "only_in_the_partner": [],
+    "only_in_this_run": [
+     " TDISSD = 172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0",
+     " TDISSZ = 950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001",
+     " TDISST = 4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999",
+     " TDISSQ = 86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0"
+    ]
+   },
+   "lines_added_in_short": [
+    " TDISSD = 172800.0, ... the same on each of 15 levels",
+    " TDISSZ = 950400.0000000001, ... the same on each of 15 levels",
+    " TDISST = 4838399.999999999, ... the same on each of 15 levels",
+    " TDISSQ = 86400.0, ... the same on each of 15 levels"
+   ],
+   "folder": "agents/diffusion_sized/runs/damp10_dyn"
+  },
+  "both10_dyn": {
+   "what": "the inputs of `nofactors_dyn` with the same four lines added to plasim_namelist. fluxmod_namelist is that of `nofactors_dyn`: NPBL = 1 with NPBLCG = 1 and NPBLENT = 1, the nonlocal boundary layer of patch 24",
+   "partner_at_the_stated_times": "nofactors_dyn",
+   "partner_under_plasims_conversion": "pbl_dyn",
+   "lines_changed_beside_the_partner": {
+    "only_in_the_partner": [],
+    "only_in_this_run": [
+     " TDISSD = 172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0",
+     " TDISSZ = 950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001",
+     " TDISST = 4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999",
+     " TDISSQ = 86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0"
+    ]
+   },
+   "lines_added_in_short": [
+    " TDISSD = 172800.0, ... the same on each of 15 levels",
+    " TDISSZ = 950400.0000000001, ... the same on each of 15 levels",
+    " TDISST = 4838399.999999999, ... the same on each of 15 levels",
+    " TDISSQ = 86400.0, ... the same on each of 15 levels"
+   ],
+   "folder": "agents/diffusion_sized/runs/both10_dyn"
+  },
+  "everything_else": "as the four runs of the square: the start, the refit run's MOST_REST.00000; NDYNSTEP = 1, the dynamics on the physics' step; no factor of the cold cloud; lwcorr.dat, the table of rows held fixed fitted on the held state (sha256 2552a2e0e8c177b328cbfca0b4c58c4df89b427dfc1d0a573fcda517eb7d95e5); NLWCORR = 1 and NLWCEXP = 0; GSOL0 = 1236.1201775833852 W/m2, a sunlight scale of 1.00 under the year-end rule; yearly segments of 17,160 steps of 30 minutes on 4 processes; the executable, the build of 27 patches on fifteen levels (store/builds/exoplasim-95cf55a571f4e73a, sha256 a2d22233ee55c5d22e73d5c4e889d83bab39536c72cf32c5ed9c09153d787c9c)",
+  "course": "the two runs side by side, each under the driver of the earlier runs (run_year_end.sh): each year a segment under `timeout -s TERM 1200 nice -n 10 mpirun --bind-to none -np 4`, the year's reduction, then the year-end rule. No year writes hourly snapshots, and no driver deletes a file",
+  "a_failed_run": "a run that fails to start, aborts, or writes a field that is no number is a result: the year, the message and the log's last lines are recorded, its reading stops, the folder stays as it is and the other run goes on. No setting is changed and no further run is started"
+ },
+ "integrity": {
+  "tag": "[code; calc]",
+  "inputs": {
+   "rule": "before either run starts, each of the 24 input files is copied from the partner's folder and held to the sha256 that the partner's preparation recorded; plasim_namelist then gains the four lines, read from the plasim_namelist of `cand` and held to their stated seconds on fifteen levels and to ten times PlaSim's days. Each folder then differs from its partner in plasim_namelist alone, by the four added lines; its plasim_namelist differs from that of `cand` in the lines of NDYNSTEP and TFRC alone; the two new folders differ from each other in fluxmod_namelist alone, by the three lines of the boundary layer; and the executable has the hash the square's records name. A failure stops the work before the runs",
+   "result": "made at 2026-12-10T21:16Z, before either run started (prepare.py; out/prepare.json): the five comparisons passed. `damp10_dyn` differs from `damp_dyn` and `both10_dyn` from `nofactors_dyn` in plasim_namelist alone, by the four added lines of TDISSD, TDISSZ, TDISST and TDISSQ; each plasim_namelist differs from that of `cand` in NDYNSTEP (1 where `cand` holds 0) and in TFRC (47208960 and 236044800 s where `cand` holds 47211830.208 and 236059151.04 s, the friction's 546.4 and 2,732 days as the square states them); and the two new folders differ in fluxmod_namelist alone, by NPBL = 1, NPBLCG = 1 and NPBLENT = 1",
+   "passed": true,
+   "lines_changed": {
+    "damp10_dyn": {
+     "beside_the_partner": {
+      "only_in_the_partner": [],
+      "only_in_this_run": [
+       " TDISSD = 172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0",
+       " TDISSZ = 950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001",
+       " TDISST = 4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999",
+       " TDISSQ = 86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0"
+      ]
+     },
+     "added_in_short": [
+      " TDISSD = 172800.0, ... the same on each of 15 levels",
+      " TDISSZ = 950400.0000000001, ... the same on each of 15 levels",
+      " TDISST = 4838399.999999999, ... the same on each of 15 levels",
+      " TDISSQ = 86400.0, ... the same on each of 15 levels"
+     ],
+     "plasim_namelist_beside_cand": {
+      "only_in_cand": [
+       " NDYNSTEP = 0",
+       " TFRC = 47211830.20799999,236059151.03999996,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+      ],
+      "only_in_this_run": [
+       " NDYNSTEP = 1",
+       " TFRC = 47208960.0,236044800.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+      ]
+     }
+    },
+    "both10_dyn": {
+     "beside_the_partner": {
+      "only_in_the_partner": [],
+      "only_in_this_run": [
+       " TDISSD = 172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0,172800.0",
+       " TDISSZ = 950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001,950400.0000000001",
+       " TDISST = 4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999,4838399.999999999",
+       " TDISSQ = 86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0"
+      ]
+     },
+     "added_in_short": [
+      " TDISSD = 172800.0, ... the same on each of 15 levels",
+      " TDISSZ = 950400.0000000001, ... the same on each of 15 levels",
+      " TDISST = 4838399.999999999, ... the same on each of 15 levels",
+      " TDISSQ = 86400.0, ... the same on each of 15 levels"
+     ],
+     "plasim_namelist_beside_cand": {
+      "only_in_cand": [
+       " NDYNSTEP = 0",
+       " TFRC = 47211830.20799999,236059151.03999996,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+      ],
+      "only_in_this_run": [
+       " NDYNSTEP = 1",
+       " TFRC = 47208960.0,236044800.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+      ]
+     }
+    }
+   },
+   "the_two_new_folders": {
+    "files_differing": [
+     "fluxmod_namelist"
+    ],
+    "lines_only_in_both10_dyn": [
+     " NPBL = 1",
+     " NPBLCG = 1",
+     " NPBLENT = 1"
+    ],
+    "lines_only_in_damp10_dyn": [],
+    "comparison_passed": true
+   },
+   "input_hashes": {
+    "damp10_dyn": {
+     "N032_surf_0129.sra": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626",
+     "N032_surf_0172.sra": "bd6cfcbcad70b4d42be9de599e6b7663a9cf75dcc762cb961dde65d0e8ee7e36",
+     "aero_namelist": "c9ff6f472cd2e70ba097f3f02f1ea93f8ed39d8bd3cd9a7813b5cc2e38743bb7",
+     "carbonmod_namelist": "4323fc5cc35f318ba2d1a39433433257e37553a18aafe9ec352f2770c3a03554",
+     "fluxmod_namelist": "e909b0c9c3d78fd327b65f01e5d7011bf841c7ec11a39273526d451ff602408a",
+     "glacier_namelist": "1616a8e27680fd7a30f1a411fb3befd71d58e0a2eb1d67a5677422a7e5abae6d",
+     "hurricane_namelist": "c8dec326b0906c7fc0f53049cab2625387f0e48dc4547ae502ec7376c4e5b839",
+     "icemod_namelist": "994727e267824b161cae161dd858db43ce6bfa26bc849fb1ce074a45d6f69f7b",
+     "lab_rain_law.txt": "37a5556a2abf611563352d3abd2fb34f9e55bbc62c15a53129164c7b6c28240e",
+     "landmod_namelist": "35307cb4e7653394ca47e2ad512006dfd55e174d198216b5b2e425136de56711",
+     "lwcorr.dat": "2552a2e0e8c177b328cbfca0b4c58c4df89b427dfc1d0a573fcda517eb7d95e5",
+     "miscmod_namelist": "0799eff28b38789263426dddf0eebbc71909ea3932f878dffd4a2b4271c26ecf",
+     "oceanmod_namelist": "1ec5afdeb201b549f3e30b4643d74e65b6b3dd580c28d58bc4849402455d6f30",
+     "planet_namelist": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289",
+     "plasim_namelist": "afbde97172881869b83ae68ed2c8f090adfafe97153ead02766f5e280b7a9d33",
+     "radmod_namelist": "33f6ece31aebac03c43d2d6f4253f0fa9482764b0b1808f878450b32b2a39239",
+     "rainmod_namelist": "d04ff8af4cf3ec2532fd7528804ef235d50a191a5e900b099118717b7e511265",
+     "seamod_namelist": "28d0de42dfc453d1275ddf96b70ac892e708d9d789ab3534e3f19da740cf8f3a",
+     "sun.dat": "c84d2d6dc65ab2aca4f08a7422778e141aff81d6c30f6551550b134025947208",
+     "sun_hr.dat": "445acfc022def40547f1ab2b77ed181c1cff9ef8708e4a055e2ae109153cca52",
+     "surfmod_namelist": "798910a1d8016651331d452cb2a02027320e2bcba3d1f2bd4292a1df487e2b4f",
+     "twilight.dat": "a74f3d641620aa522e1c0e56d01c708dacd6ccabd63f9ce669db3df1964d6646",
+     "vegmod_namelist": "728b5e3075a76d0c160146eda29dc9d06ea37868a9b6ddd877d65bced6f41da5",
+     "MOST_REST.00000": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88",
+     "plasim_restart": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88"
+    },
+    "both10_dyn": {
+     "N032_surf_0129.sra": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626",
+     "N032_surf_0172.sra": "bd6cfcbcad70b4d42be9de599e6b7663a9cf75dcc762cb961dde65d0e8ee7e36",
+     "aero_namelist": "c9ff6f472cd2e70ba097f3f02f1ea93f8ed39d8bd3cd9a7813b5cc2e38743bb7",
+     "carbonmod_namelist": "4323fc5cc35f318ba2d1a39433433257e37553a18aafe9ec352f2770c3a03554",
+     "fluxmod_namelist": "0f4e5760c371b0bde4c7cce3895e897e50cca4298986e231938729af8ce0795f",
+     "glacier_namelist": "1616a8e27680fd7a30f1a411fb3befd71d58e0a2eb1d67a5677422a7e5abae6d",
+     "hurricane_namelist": "c8dec326b0906c7fc0f53049cab2625387f0e48dc4547ae502ec7376c4e5b839",
+     "icemod_namelist": "994727e267824b161cae161dd858db43ce6bfa26bc849fb1ce074a45d6f69f7b",
+     "lab_rain_law.txt": "37a5556a2abf611563352d3abd2fb34f9e55bbc62c15a53129164c7b6c28240e",
+     "landmod_namelist": "35307cb4e7653394ca47e2ad512006dfd55e174d198216b5b2e425136de56711",
+     "lwcorr.dat": "2552a2e0e8c177b328cbfca0b4c58c4df89b427dfc1d0a573fcda517eb7d95e5",
+     "miscmod_namelist": "0799eff28b38789263426dddf0eebbc71909ea3932f878dffd4a2b4271c26ecf",
+     "oceanmod_namelist": "1ec5afdeb201b549f3e30b4643d74e65b6b3dd580c28d58bc4849402455d6f30",
+     "planet_namelist": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289",
+     "plasim_namelist": "afbde97172881869b83ae68ed2c8f090adfafe97153ead02766f5e280b7a9d33",
+     "radmod_namelist": "33f6ece31aebac03c43d2d6f4253f0fa9482764b0b1808f878450b32b2a39239",
+     "rainmod_namelist": "d04ff8af4cf3ec2532fd7528804ef235d50a191a5e900b099118717b7e511265",
+     "seamod_namelist": "28d0de42dfc453d1275ddf96b70ac892e708d9d789ab3534e3f19da740cf8f3a",
+     "sun.dat": "c84d2d6dc65ab2aca4f08a7422778e141aff81d6c30f6551550b134025947208",
+     "sun_hr.dat": "445acfc022def40547f1ab2b77ed181c1cff9ef8708e4a055e2ae109153cca52",
+     "surfmod_namelist": "798910a1d8016651331d452cb2a02027320e2bcba3d1f2bd4292a1df487e2b4f",
+     "twilight.dat": "a74f3d641620aa522e1c0e56d01c708dacd6ccabd63f9ce669db3df1964d6646",
+     "vegmod_namelist": "728b5e3075a76d0c160146eda29dc9d06ea37868a9b6ddd877d65bced6f41da5",
+     "MOST_REST.00000": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88",
+     "plasim_restart": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88"
+    }
+   },
+   "prepare_json_sha256": "69aa565adfefec35ffc5fbaf090f5ba8c1474fda9c5cb8c4800e7c10078e7a5c",
+   "cand_plasim_namelist_sha256": "1688154317b9af5678b131b7a20750557e019edecc125c3445a005a4d8313a3a"
+  },
+  "what_the_model_read": "each segment's diagnostic output echoes its namelists and prints its steps and its damping times. In every year of both runs the echo is read for NDYNSTEP = 1; NDAMPTIME = 1; TFRC = 47208960 and 236044800 on the two top levels; TDISSD = 172800, TDISSZ = 950400, TDISST = 4838400 and TDISSQ = 86400 on each of the fifteen levels; ZICEWF = 1 and ZICERF = 1 on each level; NPBLCG = 1 and NPBLENT = 1; NLWCORR = 1 and NLWCEXP = 0; GSOL0 equal to the value written for that year's scale; a printed `Dynamics step` of 1800.000 s beside a `Timestep` of 30.000 minutes; and the model's own print of the days over which each time acts, `Damping times converted by the sidereal day` with 2, 11, 56 and 1 days for the diffusion and 546.4 and 2,732 days for the friction. `damp10_dyn` echoes NPBL = 0 and `both10_dyn` NPBL = 1 (integrity.py). Read against the statement of `damp_dyn`, the stored folder of `damp_dyn` returns every entry as stated, with 0.2, 1.1, 5.6 and 0.1 days printed, and that of `nofactors_dyn` is reported with NPBL other than stated",
+  "completion": "each segment ends with exit status 0 and without an Abort_Message, and every field read is finite; the record states whether any yearly mean holds snow or sea ice and the coldest surface of any output",
+  "the_wind_reductions": "the oscillation study's reductions name each raw file by sha256 and state whether every field is finite; their global yearly means of the surface temperature, the net flux at the top and the relative humidity at sigma 0.437 between 90 S and 60 S are set against this work's yearly reductions, and the record states the largest difference of each"
+ },
+ "year_end_rule": {
+  "tag": "[read] lab/validation/settings_apart_rules.json, `year_end_rule`, unchanged",
+  "rule": "the rule of the form runs' pair, unchanged in its band, its gain and its step: a year lies inside the band where |T - 300.31 K| <= 0.15 K and |N| <= 0.5 W/m2, T and N the year's global mean surface temperature and net flux at the top; two successive years inside the band at one scale hold the design temperature and end the run; after a year inside the band the scale is kept, and after a year outside it the scale changes by -(N + 5.19 (T - 300.31 K)) / G, within 0.01 a step and rounded to four decimals",
+  "start": "a scale of 1.00, the Sun's light through the shield",
+  "bounds_on_the_scale": "at or below 1.00 and at or above 0.80, the Open Moon's bounds",
+  "g_w_m2_per_unit_of_scale": 180.63487964236626,
+  "g_source": "the sunlight search's first years (agents/lunar_sweep/out/first_years.json, sha256 c851c8595dbc860622aae739d1401e46a495e3709c8b6c9093441f70df0c9617), measured without the factors under the table in force between 0.97 and 1.00",
+  "cap": "ten model years",
+  "script": "steer.py, called by the driver at each year's end; each year's planet_namelist is kept as planet_namelist.year_NN, and a correction changes the line of GSOL0 alone"
+ },
+ "readings": {
+  "tag": "[prop] the list is fixed here; it is section 37's, for the three sizes of the diffusion's time at each state of the layer",
+  "by_year": "for `damp10_dyn`, `both10_dyn` and the four runs of the square, each year: the scale; the global mean surface temperature, with land and sea; the net flux at the top; the absorbed sunlight and the outgoing infrared, each over the globe, over land and over sea, with the clear sky's; the cloud's longwave and shortwave effects over the globe, over land and over sea; cloud cover, total over the globe, over land and over sea, above sigma 0.4, and on each of the fifteen levels; the vapour column; rain and evaporation, each over the globe, over land and over sea; the temperature, the specific humidity and the relative humidity (over liquid, B20) on each of the fifteen levels; the coldest surface of an output; the largest yearly snow depth and sea-ice cover of a cell",
+  "window": "the last two model years that the six runs ran, as means over the globe, over land and over sea, by level and by band of 30 degrees, beside the confirming run's years 5 and 6, the held state under the table in force",
+  "the_list": [
+   "surface temperature, K: code 139",
+   "net flux at the top, W/m2: codes 178 + 179",
+   "absorbed sunlight, W/m2: code 178",
+   "outgoing infrared, W/m2: code 179 with the sign reversed",
+   "the clear sky's outgoing infrared, W/m2: code 104 with the sign reversed, each record's last step alone (C29)",
+   "the cloud's longwave effect, W/m2: code 179 less code 104 (C29)",
+   "the cloud's shortwave effect, W/m2: code 178 less code 103 (C29)",
+   "cloud cover: code 164",
+   "cloud cover above sigma 0.4: the random overlap of code 162 on the four levels above it, formed record by record",
+   "vapour column, kg/m2: code 230",
+   "rain, mm/day: codes 142 + 143",
+   "evaporation, mm/day: code 182 with the sign reversed",
+   "the ground's net infrared, W/m2, positive downward: code 177",
+   "the surface's net heat, W/m2, positive downward: codes 176 + 177 + 146 + 147; over sea it is the sea's net heat",
+   "temperature on each level, K: code 130, the global mean",
+   "specific humidity on each level, g/kg: code 133 by the rule of defect A10 (the mean of each record and the next, records 1 to n - 2 of a year), the global mean",
+   "cloud cover on each level: code 162, the global mean",
+   "relative humidity on each level, as mkclouds reckons it over liquid at every temperature (B20), from each record's temperature and surface pressure and the humidity by A10's rule, the global mean; the raw output holds no relative humidity of its own (code 157 belongs to the postprocessor)",
+   "the top three levels, sigma 0.038, 0.119 and 0.211, are named in the record's table with their temperature and specific humidity",
+   "surface temperature by band of 30 degrees of latitude, by the Gaussian rows' centres",
+   "relative humidity aloft is read on the four levels above sigma 0.4; the same quantity at the own-step snapshots of the last year, where temperature and humidity belong to one step, stands beside it in the table's test",
+   "rain and evaporation over land and over sea: the same codes, averaged with the area weights over the cells of the land mask and over the others",
+   "cloud cover on each of the fifteen levels (code 162), each year and over the window, with the total cover (code 164) over land and over sea",
+   "the cloud's longwave and shortwave effects over land and over sea and by band of 30 degrees, each beside the all-sky and the clear-sky flux it is formed from"
+  ],
+  "the_differences": "each reading is stated as differences of runs: the ten-fold times without the layer, `damp10_dyn` less `fixed_dyn`, beside the stated times', `damp_dyn` less `fixed_dyn`; the ten-fold times with the layer, `both10_dyn` less `pbl_dyn`, beside the stated times', `nofactors_dyn` less `pbl_dyn`; and the layer's cost at each size of the time, `pbl_dyn` less `fixed_dyn`, `both10_dyn` less `damp10_dyn` and `nofactors_dyn` less `damp_dyn`, by year and over the window",
+  "the_scale": "at each state of the layer the share of the stated times' effect that the ten-fold times keep is the ten-fold times' difference over the stated times', each from the partner under PlaSim's conversion; it is read for the surface temperature in year 10 and over the window, and stated beside it for the relative humidity at sigma 0.437, the two cells and the vapour column. In units of the stated time the three sizes are 27.32 (the sidereal day over the day of 24 hours, 27.3217), 10 and 1. A line in the time leaves a share of 0.658 at ten times, a line in the logarithm of the time 0.304, and a line in the rate, the reciprocal of the time, 0.066; a share is counted nearest the rate's line below 0.185, nearest the logarithm's between 0.185 and 0.481, and nearest the time's above 0.481",
+  "a_difference": "s is the standard deviation (n - 1) of `base`'s five yearly values of years 26 to 30, the yardstick of the refit run's, the search's, the form runs' and the design run's records. A difference counts where the two runs' window means differ by more than 2 s; each year's difference is listed beside the window's, so that a share that grows or changes sign across the years shows. The three runs share a start and, while each stays at 1.00, a sunlight, so a year's difference is a difference of runs of one age",
+  "the_state_by_year": "by year, for the four runs (state_readings.py): the net flux at the top and its four terms with each year's change from the year before, over the globe, over land, over sea and by band of 30 degrees; the temperature, relative humidity and cover of each level over the globe and by band; the share of each level's area and cover in cells whose yearly mean is colder than TICEOPT; sea ice, snow and the coldest surface; and the global surface temperature and net flux by sixth of a year.. The relative humidity of the middle air is read on the levels at sigma 0.317, 0.437 and 0.567, in the global mean and by band of 30 degrees, in each year, with years 1 and 10 set out in the section",
+  "the_response": "each run's own line: the least-squares line of its yearly net flux on its yearly surface temperature over years 3 to 10, formed where its slope lies between 0.1 and 3 W/m2 per kelvin and its correlation at or below -0.8; its slope is the run's response and its zero the level the run heads for. Beside it, the last year's temperature plus its net flux over each of 0.80, 1.14, 1.7 and 1.88 W/m2 per kelvin. Beside each line stands the gain of the net flux per kelvin of surface cooling between years 1 and 10",
+  "the_clear_sky": "for each of the six runs: the clear sky's outgoing infrared in years 1 and 10 and its fall per kelvin of surface cooling between the two years; the same per kelvin from the least-squares line over years 3 to 10; and the all-sky outgoing infrared per kelvin",
+  "scripts": "six_readings.py and state_readings.py, on the reductions of reduce_year.py; with `damp_dyn` and `nofactors_dyn` in the two runs' place they return the yearly series of section 37"
+ },
+ "the_wind_readings": {
+  "tag": "[prop] fixed here; made by this work after the runs",
+  "reductions": "the oscillation study's reduce_records.py, reduce_waves.py, build_indices.py and wave_indices.py, with osc.py, waves.py and spectral_circ.py, copied unchanged into agents/diffusion_sized/hunt/scripts and held to the hashes of lab/validation/oscillation_hunt.json; they write the two runs' reductions and indices into agents/diffusion_sized/hunt. Those of `damp_dyn` and `pbl_dyn` are read from agents/settings_apart/hunt, those of `fixed_dyn` from agents/baseline_clock/hunt and the earlier runs' from the study's own folder",
+  "readings": "winds.py, the square's script for these runs: the wave of zonal wavenumber 1 at 86 N and 86 S on sigma 0.119, as its running yearly mean in the Sun's frame over years 1 to 10, fitted as a steady part plus a part drifting once in 9.426 years, with the fits beside it as in sections 35 and 37; the indices `jet.north`, `jet.south`, `jet.u211_64n`, `cell.north`, `cell.south`, `cell.diff`, `cell.rising`, `wave.amp.n`, `wave.amp.s` and `eke.passing.n` by year; and the ranges of their running yearly means over years 1 to 10. The cells' strength is the study's index of each cell's overturning, in 10^9 kg/s, as the mean of each year's six sixths",
+  "trial": "on the stored runs winds.py returns the figures of section 37: the drifting part of `damp_dyn` at 0.058 and 0.259 m/s and of `pbl_dyn` at 0.179 and 0.152; the cells' ranges at 10.65 and 7.54 x 10^9 kg/s",
+  "sha256_of_the_copied_scripts": {
+   "build_indices.py": "4d1674669f5375162e25b3d26c649bae2ed2a43e076221bb37ef78434f8cecb9",
+   "osc.py": "cd426b56d9a5f51a3a64a6e96bcf58baba42aef597fdf64dcb241cba9326a5ec",
+   "reduce_records.py": "9e4f2df8c3499ed10969cbd79cfb2b74b6ca924bfa5e8ef1274999fa0b87dbc4",
+   "reduce_waves.py": "a20c85717f00ccc28774688bc1ac2b6c6d58a7e6cd608728a23e076d7036940b",
+   "spectral_circ.py": "7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0",
+   "wave_indices.py": "23ff42f9cd82bcd3e8c216bb06d911fc574ba190a12e890eac4b0a8e64c404f0",
+   "waves.py": "94cc8db9050964dfad74945f159028a13258e6bf5184a7e62aedfeec40b947d7"
+  }
+ },
+ "the_evidence_in_hand": {
+  "tag": "[read; calc]",
+  "section_33_and_its_record": "under the earlier table at a sunlight scale of 0.938 and under PlaSim's step, over years 6 to 10 (lab/validation/twin_runs_a15_candidate.json): the run `cand`, patch 23's conversion with the diffusion at ten times its stated times and PlaSim's boundary layer, stood +0.06 K from the baseline `base` (s 0.25 K) where `damp_diffusion`, at the stated times, stood -0.58 K; its vapour column -2.9 kg/m2 against -39.2, its rain -0.062 mm/day against -0.232 and its cloud cover -0.010 against -0.038. Section 33 reads its four indicators of the circulation's shift absent under the ten-fold times: the relative humidity of the middle air between 90 S and 60 S holds 0.518, the southern cell 36.0 x 10^9 kg/s, and the jets strengthen alike in the two hemispheres. No stored run holds the ten-fold times with the nonlocal layer or under the physics' step",
+  "section_37": "under one clock at full light under the fitted table, year 10: the stated times cool the configuration by 1.85 K without the layer (`damp_dyn` less `fixed_dyn`) and by 2.82 K with it (`nofactors_dyn` less `pbl_dyn`); the layer costs 0.48 K under PlaSim's conversion and 1.45 K beside the stated times. At the stated times the middle air dries, the two cells strengthen by a third or more, the net flux gains 0.58 and 0.57 W/m2 per kelvin of cooling where the partners under PlaSim's conversion gain 1.61 and 1.38, and the common clock holds in all four runs",
+  "the_four_runs_of_the_square": {
+   "year_10_surface_k": {
+    "fixed_dyn": 297.997,
+    "damp_dyn": 296.145,
+    "pbl_dyn": 297.515,
+    "nofactors_dyn": 294.694
+   },
+   "relative_humidity_at_sigma_0317_0437_0567": {
+    "fixed_dyn": {
+     "global_year_1": [
+      0.471,
+      0.504,
+      0.556
+     ],
+     "global_year_10": [
+      0.461,
+      0.491,
+      0.528
+     ],
+     "by_band_year_10": {
+      "90S-60S": [
+       0.484,
+       0.468,
+       0.438
+      ],
+      "60S-30S": [
+       0.413,
+       0.449,
+       0.498
+      ],
+      "30S-0": [
+       0.488,
+       0.533,
+       0.585
+      ],
+      "0-30N": [
+       0.489,
+       0.536,
+       0.583
+      ],
+      "30N-60N": [
+       0.43,
+       0.453,
+       0.491
+      ],
+      "60N-90N": [
+       0.486,
+       0.444,
+       0.421
+      ]
+     }
+    },
+    "damp_dyn": {
+     "global_year_1": [
+      0.41,
+      0.473,
+      0.563
+     ],
+     "global_year_10": [
+      0.378,
+      0.392,
+      0.466
+     ],
+     "by_band_year_10": {
+      "90S-60S": [
+       0.405,
+       0.363,
+       0.38
+      ],
+      "60S-30S": [
+       0.309,
+       0.332,
+       0.433
+      ],
+      "30S-0": [
+       0.42,
+       0.419,
+       0.52
+      ],
+      "0-30N": [
+       0.424,
+       0.443,
+       0.53
+      ],
+      "30N-60N": [
+       0.33,
+       0.368,
+       0.429
+      ],
+      "60N-90N": [
+       0.417,
+       0.402,
+       0.353
+      ]
+     }
+    },
+    "pbl_dyn": {
+     "global_year_1": [
+      0.473,
+      0.524,
+      0.575
+     ],
+     "global_year_10": [
+      0.458,
+      0.501,
+      0.532
+     ],
+     "by_band_year_10": {
+      "90S-60S": [
+       0.477,
+       0.471,
+       0.441
+      ],
+      "60S-30S": [
+       0.419,
+       0.462,
+       0.501
+      ],
+      "30S-0": [
+       0.486,
+       0.55,
+       0.594
+      ],
+      "0-30N": [
+       0.485,
+       0.545,
+       0.592
+      ],
+      "30N-60N": [
+       0.424,
+       0.455,
+       0.49
+      ],
+      "60N-90N": [
+       0.47,
+       0.467,
+       0.413
+      ]
+     }
+    },
+    "nofactors_dyn": {
+     "global_year_1": [
+      0.416,
+      0.499,
+      0.584
+     ],
+     "global_year_10": [
+      0.39,
+      0.377,
+      0.477
+     ],
+     "by_band_year_10": {
+      "90S-60S": [
+       0.404,
+       0.372,
+       0.401
+      ],
+      "60S-30S": [
+       0.31,
+       0.321,
+       0.453
+      ],
+      "30S-0": [
+       0.433,
+       0.415,
+       0.536
+      ],
+      "0-30N": [
+       0.444,
+       0.428,
+       0.539
+      ],
+      "30N-60N": [
+       0.346,
+       0.336,
+       0.428
+      ],
+      "60N-90N": [
+       0.42,
+       0.369,
+       0.347
+      ]
+     }
+    }
+   },
+   "cells_north_and_south_1e9_kg_s": {
+    "fixed_dyn": {
+     "year_1": [
+      41.6,
+      42.4
+     ],
+     "year_10": [
+      47.5,
+      50.7
+     ]
+    },
+    "damp_dyn": {
+     "year_1": [
+      45.2,
+      51.1
+     ],
+     "year_10": [
+      66.9,
+      67.5
+     ]
+    },
+    "pbl_dyn": {
+     "year_1": [
+      39.6,
+      42.6
+     ],
+     "year_10": [
+      50.9,
+      52.6
+     ]
+    },
+    "nofactors_dyn": {
+     "year_1": [
+      44.3,
+      57.7
+     ],
+     "year_10": [
+      67.5,
+      78.4
+     ]
+    }
+   },
+   "own_line_w_m2_per_k": {
+    "fixed_dyn": 1.063,
+    "damp_dyn": "unformed (0.30, r -0.56)",
+    "pbl_dyn": 1.055,
+    "nofactors_dyn": 0.379
+   },
+   "gain_between_years_1_and_10_w_m2_per_k": {
+    "fixed_dyn": 1.608,
+    "damp_dyn": 0.582,
+    "pbl_dyn": 1.376,
+    "nofactors_dyn": 0.574
+   },
+   "clear_sky_fall_per_kelvin_w_m2": {
+    "fixed_dyn": 1.359,
+    "damp_dyn": 0.937,
+    "pbl_dyn": 1.338,
+    "nofactors_dyn": 0.997
+   },
+   "drifting_part_m_s": {
+    "fixed_dyn": [
+     0.131,
+     0.128
+    ],
+    "damp_dyn": [
+     0.058,
+     0.259
+    ],
+    "pbl_dyn": [
+     0.179,
+     0.152
+    ],
+    "nofactors_dyn": [
+     0.165,
+     0.174
+    ]
+   },
+   "jet_north_m_s": {
+    "fixed_dyn": [
+     18.8,
+     18.9,
+     18.7,
+     18.9,
+     19.2,
+     19.0,
+     18.7,
+     18.4,
+     18.2,
+     18.1
+    ],
+    "damp_dyn": [
+     21.5,
+     21.7,
+     21.0,
+     20.4,
+     20.0,
+     20.2,
+     19.4,
+     19.3,
+     18.6,
+     19.2
+    ],
+    "pbl_dyn": [
+     18.2,
+     18.6,
+     18.1,
+     18.4,
+     18.3,
+     18.3,
+     18.4,
+     17.9,
+     17.9,
+     17.9
+    ],
+    "nofactors_dyn": [
+     20.8,
+     20.0,
+     20.2,
+     19.6,
+     18.9,
+     19.0,
+     18.4,
+     18.2,
+     18.3,
+     17.4
+    ]
+   },
+   "cells_range_1e9_kg_s": {
+    "fixed_dyn": 6.72,
+    "damp_dyn": 10.65,
+    "pbl_dyn": 7.54,
+    "nofactors_dyn": 12.74
+   }
+  }
+ },
+ "the_readings_the_decision_of_30_november_rested_on": {
+  "tag": "[read] the records named, with no further run; [int] the last sentence of each",
+  "the_earth_controls_reading_of_the_diffusion": "it depends on the diffusion's times directly (lab/validation/twin_runs_a15_candidate.json; notes/defect_log.md, A15 and B36). The decision took the stated times because the Earth control, at home with those times, cuts its last five wavenumbers and the Moon's run at the stated times does the same: the kinetic energy's tail ratio at sigma 0.21, 0.44 and 0.86 reads 0.055, 0.097 and 0.187 in the Earth control and 0.093, 0.188 and 0.261 at the stated times, and the smallest wave turns over in 1.0 to 1.7 and in 1.5 to 1.9 of the diffusion's time. At ten times the stated times the tail ratio reads 0.399, 0.518 and 0.717, beside the baseline's 0.509, 0.629 and 0.822, the kinetic spectrum keeps one slope where the Earth control's steepens over its last five wavenumbers, and the turnover reads 0.11 to 0.14 of the diffusion's time; of the four statements fixed for `cand` one failed, its humidity's tail ratio reading 1.14 at sigma 0.21 where the statement asked for less than 1. A design run with the ten-fold times therefore gives up the likeness to the Earth control's spectrum on which the stated times were chosen, whatever the present runs read",
+  "the_sea_sites_night_gaps": "they belong to the nonlocal layer and were first met under PlaSim's conversion (lab/validation/gcm_nonlocal.json and open_moon_corrected.json, `sea_site`; notes/defect_log.md, B32). After midnight at the turned sea site over years 6 to 10, the layer under PlaSim's conversion closes 71% of the gap in the vapour's fall and 63% of the gap in the lowest level's excess; the diffusion at the stated times alone closes 12% and 5%, each marginal; and the two together 104% and 73%, falling to 44% and 47% over years 26 to 30. Without the layer the ten-fold times leave the site's night measures inside the noise (`cand`: B_L -0.25 K, the excess +0.05 K), where the stated times move them by +0.51 and -0.47 K. No record reads the site with the layer at the ten-fold times, and the yearly reductions of the present runs hold no reading by local time. The meeting of the mark therefore stands apart from the diffusion's times, and the size of the closing beside the layer moved with them by 9 to 33 points of the gap"
+ },
+ "predictions": {
+  "tag": "[calc] written before the output is opened; the results test them",
+  "1_the_tenfold_times_alone_leave_the_baseline_near": {
+   "reading": "the global mean surface temperature of year 10, `damp10_dyn` less `fixed_dyn`",
+   "predicted": "within 0.6 K of the 297.997 K of `fixed_dyn`: between 297.397 and 298.597 K, where `damp_dyn` stands 1.85 K below",
+   "expected": "0.0 to 0.35 K below, 297.65 to 298.00 K",
+   "basis": "under the earlier table `cand` stood +0.06 K from the baseline where the stated times stood -0.58 K; of the 1.85 K here a line in the rate leaves 0.12 K, a line in the logarithm of the time 0.56 K and a line in the time 1.22 K"
+  },
+  "2_the_tenfold_times_beside_the_layer_leave_its_run_near": {
+   "reading": "the global mean surface temperature of year 10, `both10_dyn` less `pbl_dyn`",
+   "predicted": "within 0.9 K of the 297.515 K of `pbl_dyn`: between 296.615 and 298.415 K, where `nofactors_dyn` stands 2.82 K below",
+   "expected": "0.1 to 0.6 K below, 296.92 to 297.42 K",
+   "basis": "no stored run holds the ten-fold times with the layer; of the 2.82 K of the stated times a line in the rate leaves 0.19 K, a line in the logarithm 0.86 K and a line in the time 1.86 K, and 0.9 K is one third of it, rounded"
+  },
+  "3_the_share_kept_lies_below_a_line_in_the_time": {
+   "reading": "the share of the stated times' cooling of year 10 that the ten-fold times keep, at each state of the layer: (`fixed_dyn` less `damp10_dyn`) over (`fixed_dyn` less `damp_dyn`), and (`pbl_dyn` less `both10_dyn`) over (`pbl_dyn` less `nofactors_dyn`)",
+   "predicted": "below 0.481 at both states of the layer: nearer a line in the logarithm of the time (0.304) or in the rate (0.066) than a line in the time (0.658)",
+   "expected": "below 0.185 at both, nearest the line in the rate",
+   "basis": "under the earlier table the ten-fold times kept none of the stated times' cooling within the noise, and A15's sweep of every time found the surface moving at every halving, most of it through the friction"
+  },
+  "4_the_middle_air_stays_moist": {
+   "reading": "the global mean relative humidity at sigma 0.437 in year 10 (state_readings.py)",
+   "predicted": "at or above 0.46 in `damp10_dyn` and in `both10_dyn`",
+   "expected": "0.47 to 0.51 in both",
+   "basis": "the partners under PlaSim's conversion read 0.491 and 0.501 in year 10 and those at the stated times 0.392 and 0.377; section 33 reads the southern middle air unmoved under the ten-fold times"
+  },
+  "5_the_cells_keep_their_strength": {
+   "reading": "the northern and the southern cell in year 10, 10^9 kg/s (`the_wind_readings`)",
+   "predicted": "in `damp10_dyn` each cell within 15% of `fixed_dyn`, 40.4 to 54.6 and 43.1 to 58.3; in `both10_dyn` each within 15% of `pbl_dyn`, 43.3 to 58.5 and 44.7 to 60.5",
+   "expected": "within 10% in both runs",
+   "basis": "`fixed_dyn` holds 47.5 and 50.7, `pbl_dyn` 50.9 and 52.6, `damp_dyn` 66.9 and 67.5 and `nofactors_dyn` 67.5 and 78.4 in year 10; section 33 reads the southern cell unmoved under the ten-fold times"
+  },
+  "6_the_response_is_the_baselines": {
+   "reading": "the gain of the net flux at the top per kelvin of surface cooling between years 1 and 10",
+   "predicted": "at or above 1.2 W/m2 per kelvin in `damp10_dyn` and in `both10_dyn`",
+   "expected": "1.3 to 1.7 in both",
+   "basis": "`fixed_dyn` and `pbl_dyn` gain 1.61 and 1.38 W/m2 per kelvin, `damp_dyn` and `nofactors_dyn` 0.58 and 0.57. Each run's own line over years 3 to 10 is stated beside its gain without a threshold, as in section 37"
+  },
+  "7_the_clear_sky": {
+   "reading": "the fall of the clear sky's outgoing infrared per kelvin of surface cooling between years 1 and 10",
+   "predicted": "at or above 1.2 W/m2 per kelvin in `damp10_dyn` and in `both10_dyn`",
+   "expected": "1.25 to 1.45 in both",
+   "basis": "`fixed_dyn` and `pbl_dyn` read 1.36 and 1.34, `damp_dyn` and `nofactors_dyn` 0.94 and 1.00; section 36 reads the weak rate as the drying of the middle air"
+  },
+  "8_the_layers_cost_beside_this_damping": {
+   "reading": "year 10, `damp10_dyn` less `both10_dyn`: the layer's cost beside the ten-fold times",
+   "predicted": "between 0.2 K and 0.97 K: nearer the 0.48 K the layer costs under PlaSim's conversion than the 1.45 K it costs beside the stated times",
+   "expected": "0.4 to 0.8 K",
+   "basis": "section 37 reads the layer's larger cost beside the stated times as part of what the pair holds beyond the sum of its two effects; if the ten-fold times remove the damping's effect, the layer's cost returns toward its own"
+  },
+  "9_the_winds_keep_the_common_clock": {
+   "reading": "in each run: the part of the polar wave drifting once in 9.426 years at 86 N and 86 S; `jet.north` by year; the range of `cell.diff` over years 1 to 10",
+   "predicted": "in both runs the drifting part at or below 0.6 m/s at each pole, the northern jet at or above 15 m/s in each of years 1 to 10, and the cells' difference ranging below 30 x 10^9 kg/s",
+   "expected": "drifting parts of 0.05 to 0.3 m/s; ranges of 5 to 12",
+   "basis": "under the physics' step the four runs of the square hold drifting parts of 0.058 to 0.259 m/s and ranges of 6.7 to 12.7 x 10^9 kg/s"
+  },
+  "grading": {
+   "which_run_decides": "the design run holds the nonlocal layer by the decision of 10 December, so `both10_dyn` beside `pbl_dyn` decides; `damp10_dyn` beside `fixed_dyn` says whether the damping's own effect is removed",
+   "the_tenfold_times_can_stand": "predictions 2, 4, 5 and 6 hold for `both10_dyn`: beside the layer the ten-fold times leave the surface within 0.9 K of `pbl_dyn`, the middle air at or above 0.46, each cell within 15% and the gain at or above 1.2 W/m2 per kelvin. The design run can then take patch 23's conversion with each time of the diffusion stated at ten times PlaSim's value, at the cost read beside `pbl_dyn`, which is stated beside the layer's 0.48 K for the author's acceptance; A15 then stands corrected in the design run, and the likeness to the Earth control's spectrum is given up (`the_readings_the_decision_of_30_november_rested_on`)",
+   "the_tenfold_times_keep_a_part": "`both10_dyn` stands more than 0.9 K and at most 1.41 K below `pbl_dyn`, half of the stated times' effect, or prediction 2 holds while one of 4, 5 and 6 fails for `both10_dyn`: the ten-fold times reduce the damping's effect and keep a part of it. The design run then keeps PlaSim's rates for the diffusion, and a size between ten and 27.32 times is the open decision",
+   "the_tenfold_times_fail": "`both10_dyn` stands more than 1.41 K below `pbl_dyn`: beside the layer the ten-fold times keep more than half of the stated times' cooling. The design run then keeps PlaSim's rates for the diffusion",
+   "plasims_rates_in_either_form": "where the design run keeps PlaSim's rates for the diffusion it can hold them in two forms that give the same rates by the conversion's arithmetic (notes/defect_log.md, A15): PlaSim's conversion with defect A15 standing, as `pbl_dyn` holds it, or patch 23's conversion with each time stated at 27.32 times PlaSim's value, as the top friction is stated in all six runs. The second form is run by none of the six",
+   "alone_and_beside_differ": "prediction 1 holds and prediction 2 fails, or the reverse: the outcome is stated as found, and the pair's run decides for the design run by the three grades above",
+   "predictions_3_and_7_to_9": "say on which scale of the time the effect lies, what the ten-fold times do to the clear sky and to the layer's cost, and whether the common clock holds in both runs; a failure of one is stated as found beside the grade",
+   "otherwise": "the outcome is stated as found, with each prediction's fate"
+  },
+  "premises": "the expectations rest on `cand` under the earlier table, at a sunlight scale of 0.938 and under PlaSim's step, where the ten-fold times alone left the baseline within its noise; section 37 found the earlier table's single effects keeping their order and growing about threefold under one clock at full light. Ten years leave each run adjusting, so each difference is a difference of adjusting runs"
+ },
+ "tables_test": {
+  "tag": "[prop]",
+  "standing": "outside these runs' approval and left out; it waits on the author's word"
+ },
+ "limits_known_beforehand": [
+  "one realization of each run; the yardstick comes from `base`, a settled run under another table, and has four degrees of freedom",
+  "ten model years leave the six runs adjusting, so each difference and each share holds for its year or its window alone; the stated times' effect still grows in year 10, so a share formed from it falls as it grows",
+  "three sizes of the time give one point between two ends, so the scale on which the effect lies is read from one share at each state of the layer",
+  "the four times of the diffusion move together by one factor, and the top friction keeps its lengths; which of the four times holds the effect is unread",
+  "the nonlocal boundary layer's constants were fitted on Earth and are carried to lunar gravity by the decision of 30 November 2026",
+  "the yearly reductions hold no reading by local time, so the sea site's night gaps under the ten-fold times stay unread by these runs",
+  "the table's test is outside the approval, so the table's standing on these runs' states is unread",
+  "the clear-sky codes hold one step in 143 (C29), the humidity is a held field (A10) and the relative humidity is reckoned over liquid at every temperature (B20)"
+ ],
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "checkout": "the yearly reduction and the wind reductions read the lab's python from the checkout of the earlier runs (agents/design_at_bound/checkout, the lab at c055c76), so that the six runs' reductions are one measure. The branch of these rules starts from ee8c280, the join of sections 37 and 38",
+  "load_before_the_runs": "9.57 of 32 over one minute from other work (a chain of runs on 8 threads, a check suite and a short test), 6 GB of 122 in use, 643 GB of disk free (2026-12-10T21:20Z)",
+  "bounds": "the load at or below 28 over all jobs, read before the runs; each run on 4 processes at nice 10, the two side by side, and the wind reductions on one; memory below 100 GB; 100 GB of disk left free; nothing on the machine is deleted",
+  "cost_expected": "ten model years each on 4 processes, about 35 minutes and 2.7 GB a run, side by side; the wind reductions about two minutes and 0.2 GB"
+ },
+ "scripts": {
+  "where": "agents/diffusion_sized/scripts and agents/diffusion_sized/hunt/scripts on the compute machine and on the research drive",
+  "sha256_as_these_rules_are_written": {
+   "integrity.py": "667032c85cd47753f6fc65fdc5f333c7df724c41e9d2b245a4735751be8ccca1",
+   "make_steer_config.py": "cb2915890568f45b0a4af638d3db750f2ca5b5a0bf7842ff40c6199346fba5d8",
+   "prepare.py": "2c4309e11741165a597dbaae67bc321c1361c434562c435fead4cd4787a18620",
+   "reading_parts.py": "036c6a7b8b706169f12262d8a10edc78e86ad92f9e48dfae6ff8978c21834e0f",
+   "reduce_winds.sh": "856e3a19b3d9237b84e8461b6f5172ed786b8a847cbb485c38bd1fa51f52ad4a",
+   "reduce_year.py": "eddf9b7209939a8008debf204b2dd19ddd6021c7089df6fc35dcaefae452e97f",
+   "run_year_end.sh": "253be90b3e48a145dce74b099d31bb77606a0b4441edf6a1fadedfe5a1c9d675",
+   "six_readings.py": "0ed61be4c08b1e3c9389120fc71d6fc4b7b2bc622fb404c0a0ac373f8ceae9e8",
+   "state_readings.py": "30e0e1c5fc0cc05d1c92fc577fd2c68a3f958589bec109304b15e7cb42f65429",
+   "steer.py": "f820d63e62d1f55a7e5e17b4a5d4768bc6a72ac01e0614b57f33783a7d252edb",
+   "winds.py": "cae04ad973ddef574e14157fb59ec96ad2944fe8ddd7278b384a20f6e494fedc"
+  }
+ }
+}
