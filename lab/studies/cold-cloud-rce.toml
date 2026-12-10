@@ -1,0 +1,116 @@
+# Cold-cloud Step 3 (lab/design/cold_cloud_step3.md): the Open Moon's air in radiative-convective equilibrium over a
+# sea at 300 K under a Sun that stands still, once under the Moon's gravity and once under CM1's Earth gravity, with
+# Morrison's microphysics and with stock NSSL's, and three lunar runs that change Morrison's ice or rain. The pair
+# shares its air, its surface pressure, its sea and its Sun, so that gravity is the one difference, and the readings
+# take the Moon's ice in the cold layers over the twin's with the cloud's effect on the radiation
+# (lab/validation/cold_cloud_rce_rules.json, fixed before any run). Draft schema 0; written and checked by the lab's
+# commands, run at the author's word.
+#
+# A case of kind "rce" takes the settings of cm1/defaults at the study's world, the Moon, by rule 9. Each scaled
+# length and time below is therefore stated as it applies under the Moon's gravity, and under `ideal.gravity_m_s2`
+# = 9.81 the writer multiplies it by g_moon / 9.81 = 0.16557 (lab/worldlab/cm1_rce.py). The intervals in seconds and
+# the run's days are each case's own. The first case is the twin under Earth's gravity, since each lunar run starts
+# from the air of a run before it, over that run's window of readings; where a run goes on past its planned end the
+# window moves with it, and the days below are edited to it before the run that starts from them is written.
+
+schema = "worldlab.study/0"
+id = "cold-cloud-rce"
+scenario = "moon/open-moon"
+
+[crm.earth_morrison]
+model = "cm1"
+extends = "cm1/defaults"
+kind = "rce"
+columns = { nx = 32, ny = 32 }                   # 31.8 km square at 993 m under 9.81 m/s2; 192 km at 6 km on the Moon
+keep_restarts = 2
+purpose = "the Open Moon's air under CM1's Earth gravity with Morrison's microphysics: the pair's Earth side, checked against CM1's published intercomparison run at 300 K, and the air from which the lunar side starts"
+
+[crm.earth_morrison.ideal]
+gravity_m_s2 = 9.81                              # CM1's Earth gravity, with the scenario's air and surface pressure
+sea_temperature_k = 300.0
+run_days = 70.0                                  # the longest the run may go, 42 segments. The plan runs 30, to
+                                                 # day 50, as many steps as the Moon's 300 days, and goes on by 6 at
+                                                 # a time only where the rules find the run short of equilibrium
+sun = { constant_w_m2 = 551.58, zenith_deg = 42.05 }   # the intercomparison's Sun: 409.6 W/m2 on the top of the
+                                                 # air at every column and step
+start = { profile = "rcemip", surface_vapour_kg_kg = 0.01553 }   # the intercomparison's analytic sounding at its
+                                                 # surface relative humidity, 0.849 at 300 K: 18.65 g/kg at its
+                                                 # 1,014.8 hPa, 15.53 g/kg at the scenario's 1,215.9 hPa
+start_from = "sounding"
+
+[crm.earth_morrison.set]
+"scaled_length.dz0_m" = 450.0                    # the intercomparison's vertical spacing at Earth-equivalent heights:
+"scaled_length.z_fine_m" = 450.0                 # 450 m at the sea (74.5 m under 9.81 m/s2), growing 1.1 a level
+"unscaled.z_stretch" = 1.1                       # to 3,000 m (497 m) from 25.8 km (4.3 km), 61 levels under the
+"scaled_length.dz_max_m" = 3000.0                # defaults' top at 150 km (24.8 km), 14 of them from 60 to 100 km
+"scaled_time.time_step_s" = 60.0                 # 9.93 s under 9.81 m/s2; CM1 adapts it up to twice this value
+"unscaled.radiation_s" = 300.0                   # the Moon's 1,800 s over 6
+"unscaled.segment_s" = 144000.0                  # 40 hours, the Moon's 10 days over 6
+"unscaled.restart_s" = 144000.0
+"unscaled.output_s" = 28800.0                    # the fields in three dimensions every 8 hours
+"unscaled.diagnostics_s" = 1800.0                # the domain means, which hold the readings
+"unscaled.stats_s" = 1800.0
+"physics.gust_over_water" = "beljaars"           # the gust over water with the run's gravity in it (registry B35)
+"physics.rain_fall_law" = "world"                # the single-drop solver's table at each gravity, as the lab's boxes
+
+[crm.moon_morrison]
+extends = "earth_morrison"
+purpose = "the same air under the Moon's gravity with Morrison's microphysics, started from the Earth side's settled air at equal pressure: the pair's lunar side"
+
+[crm.moon_morrison.set]
+"ideal.gravity_m_s2" = "world"                   # 1.6242 m/s2
+"ideal.run_days" = 420.0                         # the longest; the plan runs 30 segments, to day 300
+"ideal.start_from" = { case = "earth_morrison", days = [40.0, 50.0] }   # the Earth side's window of readings
+"unscaled.radiation_s" = 1800.0
+"unscaled.segment_s" = 864000.0                  # 10 days
+"unscaled.restart_s" = 864000.0
+"unscaled.output_s" = 172800.0                   # every 2 days
+"unscaled.diagnostics_s" = 10800.0
+"unscaled.stats_s" = 10800.0
+
+[crm.earth_nssl]
+extends = "earth_morrison"
+purpose = "the pair's Earth side under stock NSSL's two-moment microphysics with graupel, its fall speeds at the run's gravity"
+
+[crm.earth_nssl.set]
+"physics.microphysics" = "nssl"                  # ptype 26; the settings of Morrison's rain stay unread
+"physics.nssl_gravity" = "world"                 # nssl_gscale = 1 on both sides, each at its gravity
+
+[crm.moon_nssl]
+extends = "moon_morrison"
+purpose = "the pair's lunar side under stock NSSL, started from the NSSL Earth side's settled air"
+
+[crm.moon_nssl.set]
+"physics.microphysics" = "nssl"
+"physics.nssl_gravity" = "world"
+"ideal.start_from" = { case = "earth_nssl", days = [40.0, 50.0] }
+
+[crm.moon_morrison_habit]
+extends = "moon_morrison"
+purpose = "the lunar side with the fall speeds of plates and of aggregates in place of spheres': the slow end of the crystals' fall under the Moon's gravity"
+
+[crm.moon_morrison_habit.set]
+"ideal.run_days" = 240.0                         # the longest; the plan runs 18 segments, to day 180
+"ideal.start_from" = { case = "moon_morrison", days = [240.0, 300.0] }
+"ice.fall_exponent_ice" = 1.0                    # hexagonal plates and columns: 6.04 times slower than on Earth,
+                                                 # where the sphere's 0.667 gives 3.32 (cold_cloud_step1.md, 2.3)
+"ice.fall_exponent_snow" = 0.67                  # aggregates: 3.34 times slower, where the sphere's 0.470 gives 2.33
+
+[crm.moon_morrison_open]
+extends = "moon_morrison"
+purpose = "the lunar side with Morrison's two limits on anvil ice lifted, the ceiling on the crystals' number and the transfer of all cloud ice to snow at 250 um"
+
+[crm.moon_morrison_open.set]
+"ideal.run_days" = 240.0                         # the longest; the plan runs 18 segments, to day 180
+"ideal.start_from" = { case = "moon_morrison", days = [240.0, 300.0] }
+"ice.morrison_number_cap_per_cm3" = 10.0         # from 0.3 per cm3, above NSSL's 1 per cm3 on the crystals nucleation starts
+"ice.morrison_instant_snow" = false
+
+[crm.moon_morrison_warm_rain]
+extends = "moon_morrison"
+purpose = "the lunar side with the warm rain's rates scaled by gravity, which leaves more cloud water to rise and freeze"
+
+[crm.moon_morrison_warm_rain.set]
+"ideal.run_days" = 240.0                         # the longest; the plan runs 18 segments, to day 180
+"ideal.start_from" = { case = "moon_morrison", days = [240.0, 300.0] }
+"physics.warm_rain_rates" = "gravity"            # autoconversion times g/9.81, accretion times (g/9.81)^0.6 (registry B38)

@@ -1,0 +1,281 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules of cold-cloud Step 3 (lab/design/cold_cloud_step3.md), fixed before any of its runs: the study lab/studies/cold-cloud-rce.toml, seven boxes in radiative-convective equilibrium over a sea at 300 K under a Sun that stands still, the Open Moon's air under the Moon's gravity beside the same air under CM1's Earth gravity, with Morrison's microphysics and with stock NSSL's; when a run counts as in equilibrium; the Earth side's check against CM1's published intercomparison run; the readings; and what counts as warming, cooling or undecided",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code, a written case or a timing test; [calc] arithmetic here; [int] interpretation; [prop] a proposal, fixed here for these runs",
+ "evidence": "rules and predictions, with no reading of any run of the study: as they are written none has started. The timing tests of lab/validation/cold_cloud_rce_timing.json are spin-up states of other cases, read for the cost, the onset of rain and the clear sky's fluxes at the start. Whatever the runs give is a result of two microphysics schemes in one box of 32 x 32 columns at one sea temperature; it validates no cloud of the Moon",
+ "lab_decision_served": "how the Open Moon's design run of the GCM treats cold cloud, which today takes no factor on PlaSim's ice with the cold cloud at the world's gravity stated as an open defect (lab/design/cold_cloud.md, recommendation), and whether a change to PlaSim's diagnosis of cold cloud cover is warranted (lab/design/cold_cloud_step1.md, part B). The runs give the factor's size by layer under resolved convection, the cover and the humidity at which the cold cloud stands, and the sign and size of the change in the cloud's effect on the radiation",
+ "state_of_knowledge": "three estimates of the Moon's ice path over Earth's in cold layers stand apart: 1.5 to 3.5 (Terluna's 45 N ring, where it made ice at 63 to 107 km in air held to the GCM's vapour, against PlaSim's water), 6.04 (the gravity ratio: one mixing ratio in six times the air) and 6.1, 36.6 and 42.1 (Terluna's slab model, PlaSim's three top layers). Under the last a cloudy cold layer is black in the infrared and returns half the sunlight, and the GCM cooled 3.1 to 3.4 K as PlaSim's cover fell (cold_cloud.md; cold_cloud_step1.md)",
+ "read_beforehand": [
+  "AGENTS.md: Commits, File and evidence practice, Writing, Software work",
+  "lab/design/cold_cloud_step1.md, sections 1, 2 and 4, and lab/validation/cold_cloud_step1_audit.json, the run small300; lab/design/cold_cloud.md, its opening and section 4's table",
+  "models/cm1/README.md, the series, patches 14 and 15; notes/cm1.md, the passage on stock NSSL; lab/README.md; the lab's CM1 adapter, builds, job wrapper, reader, registry and defaults",
+  "Terluna's climate/crm/README.md, read in place: 'The gravity pair' (its pair ran without radiation and failed to convect) and lines 1286 to 1300 (the ring's ice above 107 km came from a start whose vapour was held while the temperature fell; at 63 to 107 km the air was held to the GCM's vapour)",
+  "CM1 r22.0 in the pinned archive: README.namelist, param.F, radiation_driver.F, init3d.F, base.F and domaindiag.F at the options the writer sets",
+  "left unread: lab/design/gap_series.md; the bodies of patches 14 and 15 beyond their README sections; Wing et al. (2018, 2020) themselves. The analytic sounding's formulas were written from the published protocol as remembered and then held to the first record of CM1's intercomparison run (CM1_RCE_small300, 1D file, sha256 ca2a9d22...1ec31): at Earth's 1,014.8 hPa and 18.65 g/kg the writer's sounding gives that record's temperature and humidity to its digits below 15 km and its pressure within 0.3%, the run's gravity being 9.79764 m/s2 [calc]; at 15 km itself the record holds the dry value and the writer the moist one, a level the study's grid lacks. The Sun's 551.58 W/m2 and 42.05 degrees stand in CM1's own comment (radiation_driver.F) and give the 409.58 W/m2 the run's files hold"
+ ],
+ "the_pair": {
+  "tag": "[code] lab/worldlab/cm1_rce.py and the study; [prop] the choices",
+  "shared": "the scenario moon/open-moon's air (N2 with 0.1746 O2, 400 ppm CO2, no ozone, methane or nitrous oxide) at 1,215.9 hPa on the sea; a sea held at 300 K with an albedo of 0.08 (CM1's water); the Sun: 551.58 W/m2 at a zenith angle of 42.05 degrees, 409.6 W/m2 on the top of the air at every column and step (CM1's testcase 8), the intercomparison's; RRTMG every 1,800 s on the Moon and 300 s on the twin; the MM5 surface layer with Beljaars's gust; CM1's simple boundary layer per unit mass; 32 x 32 periodic columns, 61 levels, no rotation, no nudging, no large-scale wind, vapour free at every level; Rayleigh damping toward the horizontal mean above 0.77 of the top",
+  "differs": "gravity, 1.62421 m/s2 against 9.81 m/s2, with every length and time of the grid in the ratio 6.040: columns of 6,000 m against 993 m, levels of 450 m growing to 3,000 m against 74.5 m to 497 m, a top at 150 km against 24.8 km, a first step of 60 s against 9.93 s, a boundary-layer length of 453 m against 75 m, a damping rate of 1/1,812 per second against 1/300; each side at its own gravity in the fall speeds, the raindrops' limits and fall law",
+  "start": "the Earth side from the intercomparison's analytic sounding at 15.53 g/kg on the sea (its relative humidity of 0.849 at 300 K), at rest, with CM1's random temperature perturbations of 0.1 K falling to 0.02 K over the five lowest levels; each lunar run from the domain-mean potential temperature and vapour of the run before it over that run's window, placed at equal pressure, with no cloud and no wind",
+  "builds": "the Moon's and the twin's of lab/validation/cold_cloud_rce_timing.json, which differ in the compiled gravity alone"
+ },
+ "runs": {
+  "tag": "[code] the study; [calc] the costs from the timing tests' rates at 8 threads",
+  "order": [
+   "earth_morrison",
+   "moon_morrison",
+   "earth_nssl",
+   "moon_nssl",
+   "moon_morrison_habit",
+   "moon_morrison_open",
+   "moon_morrison_warm_rain"
+  ],
+  "core": {
+   "earth_morrison": {
+    "gravity_m_s2": 9.81,
+    "scheme": "Morrison (ptype 5), CM1's own ice",
+    "start": "sounding",
+    "planned_days": 50,
+    "longest_days": 70,
+    "hours": 1.16,
+    "disk_gb": 1.4
+   },
+   "moon_morrison": {
+    "gravity_m_s2": 1.62421,
+    "scheme": "Morrison, CM1's own ice, fall speeds by the sphere's exponents",
+    "start": "earth_morrison, days 40 to 50",
+    "planned_days": 300,
+    "longest_days": 420,
+    "hours": 1.15,
+    "disk_gb": 1.4
+   },
+   "earth_nssl": {
+    "gravity_m_s2": 9.81,
+    "scheme": "stock NSSL two-moment with graupel (ptype 26), nssl_gscale = 1, base condensation nuclei 1e8 per m3",
+    "start": "sounding",
+    "planned_days": 50,
+    "longest_days": 70,
+    "hours": 1.54,
+    "disk_gb": 1.5
+   },
+   "moon_nssl": {
+    "gravity_m_s2": 1.62421,
+    "scheme": "stock NSSL, nssl_gscale = 1",
+    "start": "earth_nssl, days 40 to 50",
+    "planned_days": 300,
+    "longest_days": 420,
+    "hours": 1.53,
+    "disk_gb": 1.5
+   }
+  },
+  "sensitivity": {
+   "moon_morrison_habit": {
+    "change": "ice_fall_gexp = 1.0 and snow_fall_gexp = 0.67: plates and aggregates, 6.04 and 3.34 times slower than on Earth where the spheres give 3.32 and 2.33",
+    "start": "moon_morrison, days 240 to 300",
+    "planned_days": 180,
+    "longest_days": 240,
+    "hours": 0.69,
+    "disk_gb": 0.85
+   },
+   "moon_morrison_open": {
+    "change": "ice_nmax_cm3 = 10 and ice_instant_snow_dump = 0: Morrison's ceiling on the crystals' number and its transfer of all cloud ice to snow at 250 um lifted",
+    "start": "moon_morrison, days 240 to 300",
+    "planned_days": 180,
+    "longest_days": 240,
+    "hours": 0.69,
+    "disk_gb": 0.85
+   },
+   "moon_morrison_warm_rain": {
+    "change": "rain_autoconv_fac = 0.166 and rain_accr_fac = 0.340: the warm rain's rates scaled by gravity (registry B38)",
+    "start": "moon_morrison, days 240 to 300",
+    "planned_days": 180,
+    "longest_days": 240,
+    "hours": 0.69,
+    "disk_gb": 0.85
+   }
+  },
+  "totals": {
+   "planned_hours": 7.45,
+   "planned_disk_gb": 8.4,
+   "every_run_to_its_longest_hours": 10.3,
+   "budget": "8 to 16 hours at 8 threads and 10 to 15 GB",
+   "margin": "the rates come from the twin's second to sixth day; a third more cost a step in the settled state brings the plan to 9.9 hours"
+  },
+  "gates": [
+   "the Earth side under Morrison is read for equilibrium and checked against the intercomparison run before any lunar run is written",
+   "each lunar run is written once the run it starts from counts as in equilibrium over the window it names, or is declared short of it with the reading below",
+   "a run goes on past its planned end by 6 segments at a time, to its longest, only where it is short of equilibrium; each 6 segments cost 0.23 hours under Morrison and 0.31 under NSSL"
+  ],
+  "machine": "the compute machine; one run at a time on 8 threads at nice 10 under the lab's job wrapper, which holds a run back under the budget's load and disk; the runs of the study share that machine and thread count"
+ },
+ "window": {
+  "tag": "[prop]",
+  "rule": "the last 10 days a run on the twin's side reached and the last 60 days a lunar run reached, in two halves and in five blocks of 2 and of 12 days; every reading is the window's mean of the domain means, 480 records on either side",
+  "standard_error": "the standard deviation of the five block means over the square root of 5"
+ },
+ "equilibrium": {
+  "tag": "[prop]",
+  "energy": "over the window the atmosphere's energy residual, its net radiative heating (the net flux down at the top less the net flux down at the surface) plus the surface's sensible heat flux plus the latent heat of the rain, lies within 3 W/m2 of zero",
+  "water": "over the window the latent heat of evaporation less rain lies within 3 W/m2 of zero, 0.10 mm/day",
+  "drift": {
+   "between the window's two halves": {
+    "precipitable water": "within 1%",
+    "the mass-weighted mean temperature below the Rayleigh layer": "within 0.15 K",
+    "the temperature at the level of the cold cloud's peak": "within 0.5 K",
+    "the longwave and the shortwave cloud effect at the top, each": "within 2 W/m2",
+    "the ice path of the cold layers": "within 10%",
+    "the peak cloudy share of the cold layers": "within 0.05"
+   }
+  },
+  "counts": "a run counts as in equilibrium where the energy, the water and each drift hold; 3 W/m2 on the Moon's 74,860 kg/m2 of air is 0.2 K in 60 days",
+  "above_the_cloud": "the air above the cloud's top holds no ozone and cools toward a cold radiative state through the run; its drift is reported and stays outside the criterion",
+  "short_of_it": "a run at its longest and still short is read over its window with each reading's difference between the halves stated as its drift; in a comparison the drift of each side is added to the uncertainty, and a verdict that changes sign within it is reported as undecided for want of equilibrium"
+ },
+ "earth_check": {
+  "tag": "[read] lab/validation/cold_cloud_step1_audit.json, CM1_RCE_small300, days 75 to 100; [prop] the tolerances",
+  "what": "earth_morrison over its window against CM1 r19.6's run of the intercomparison at 300 K on about 100 km at 1 km and 74 levels, with the two other small-domain runs of the family beside it",
+  "known_differences": [
+   "the Open Moon's air at 1,215.9 hPa against 1,014.8 hPa: a fifth more air, more Rayleigh scattering and more absorber",
+   "no ozone, methane or nitrous oxide, 400 against 348 ppm of CO2, 17.5% against 21% of O2",
+   "a square of 31.8 km against about 100 km; a top at 24.8 km against 33 km; 61 against 74 levels at the same spacing in the cloud",
+   "CM1 r22.0 with the lab's series against r19.6; the MM5 surface layer with Beljaars's gust against the revised MM5 layer; an albedo of 0.08 against 0.07; rain by the single-drop table",
+   "a window of 10 days against 25"
+  ],
+  "passes": {
+   "the peak cloudy share of the cold layers, by the intercomparison's threshold (condensate above the lesser of 1e-5 kg/kg and 1% of saturation over liquid), from the fields in three dimensions": {
+    "theirs": 0.568,
+    "family": [
+     0.471,
+     0.568
+    ],
+    "within": [
+     0.35,
+     0.75
+    ]
+   },
+   "the temperature at that peak, K": {
+    "theirs": 209.9,
+    "family": [
+     209.9,
+     215.9
+    ],
+    "within": [
+     203.0,
+     220.0
+    ]
+   },
+   "the ice path of the layers colder than 235.15 K, cloud ice with snow and graupel, g/m2": {
+    "theirs": 24.7,
+    "family": [
+     24.1,
+     31.0
+    ],
+    "within": [
+     15.0,
+     45.0
+    ]
+   },
+   "the longwave cloud effect at the top, W/m2": {
+    "theirs": 27.4,
+    "family": [
+     26.4,
+     27.4
+    ],
+    "within": [
+     18.0,
+     37.0
+    ]
+   },
+   "the shortwave cloud effect at the top, W/m2": {
+    "theirs": -21.8,
+    "family": [
+     -22.5,
+     -21.4
+    ],
+    "within": [
+     -32.0,
+     -13.0
+    ]
+   },
+   "rain, mm/day": {
+    "theirs": 2.75,
+    "within": [
+     2.1,
+     3.4
+    ]
+   }
+  },
+  "reported_without_a_mark": {
+   "outgoing infrared, W/m2": 243.0,
+   "under a clear sky": 270.4,
+   "reflected sunlight under a clear sky, W/m2": 38.8,
+   "precipitable water, kg/m2": 42.6,
+   "evaporation's heat and sensible heat, W/m2": [
+    75.1,
+    7.9
+   ],
+   "the net cloud effect at the top, W/m2": 5.6
+  },
+  "rule": "the check passes where the six lie within their ranges; a miss holds the lunar runs until it is read against the known differences, and the reading states whether the pair goes on",
+  "nssl": "earth_nssl has no published CM1 run beside it; its six values are reported beside the spread of the intercomparison's 31 explicit models (peak cloud share 0.064 to 1.0, interquartile 0.139 to 0.462), with no mark"
+ },
+ "readings": {
+  "tag": "[prop] the list is fixed here; the reader is written, tested on the timing tests' output and hashed before any run of the study is opened",
+  "cold_layers": "the levels whose window-mean domain-mean temperature lies below 235.15 K, from the lowest such level to the Rayleigh layer's base",
+  "ice_path": "cloud ice (CM1's cli), snow with graupel (pli) and their sum over the cold layers, g/m2, each level's mass from its density and depth; the Moon's over the twin's, with the same ratio of the mean mixing ratios; and the same three by PlaSim's five upper layers, between 0, 0.0766, 0.1616, 0.2601, 0.3752 and 0.5008 of the surface pressure",
+  "cloud_by_layer": "by level: CM1's cloudy share at 1e-6 kg/kg of cloud water with ice (qtotfrac) and of ice (qicefrac); RRTMG's own cloud fraction (cldfra); the relative humidity over ice; and, from the fields in three dimensions, the share of columns whose ice path within a PlaSim layer exceeds 0.1, 1 and 10 g/m2, with the intercomparison's share. The peak of the cold layers with its pressure and temperature, and the cloud's top, the highest level whose share reaches 0.01",
+  "cloud_effects": "at the top, the longwave effect (outgoing infrared under a clear sky less under the whole sky), the shortwave effect (reflected sunlight under a clear sky less under the whole sky) and their sum; the same at the surface; and the atmosphere's, the top's less the surface's; each with its standard error",
+  "heating_by_layer": "the longwave and shortwave temperature tendencies under the whole sky and the clear sky by level, and the cloud's share of them, in K/day and, by PlaSim layer and for the cold layers, in W/m2. CM1 writes these tendencies at constant volume (the Step 1 audit, archive finding C20), so a layer's W/m2 is its mass times the moist air's heat capacity at constant volume times the tendency, and the column's sum is held to the flux differences within 1 W/m2",
+  "water_and_fluxes": "rain, evaporation, precipitable water, the surface's sensible heat flux and the atmosphere's net radiative cooling",
+  "state": "temperature and humidity against pressure; the effective radii of cloud ice and snow by level; under Morrison the mean fall speeds of cloud ice and snow by level, held against the gravity factors CM1 printed; the standard deviation of precipitable water across columns over its mean, by output, as the measure of aggregation",
+  "pair": "each reading for the lunar side, the Earth side and their difference or ratio, under each scheme; each sensitivity against moon_morrison"
+ },
+ "verdict": {
+  "tag": "[prop]",
+  "quantity": "D, the net cloud effect at the top of the lunar side less the Earth side's, W/m2, with u, twice the root of the two squared standard errors plus each side's drift where a side is short of equilibrium",
+  "warms": "low gravity warms through cold cloud: D - u above +2 W/m2 under Morrison and under NSSL",
+  "cools": "low gravity cools through cold cloud: D + u below -2 W/m2 under both",
+  "undecided": "every other case, stated by its cause: a size within 2 W/m2 and u of zero, two schemes of opposite sign, or a side short of equilibrium",
+  "of_cold_cloud": "the verdict speaks of cold cloud where the warm layers' cloud differs little between the sides, their condensate path within 25% and their peak cloudy share within 0.05; otherwise it speaks of the whole cloud, with the warm layers' change beside it",
+  "how_much": "D under each scheme with the bracket of the three sensitivities (each one's net effect less moon_morrison's, added to Morrison's D), beside the same at the surface and for the atmosphere",
+  "scale": "2 W/m2 is the response of 1.1 to 3.5 K by the two feedbacks the GCM's runs gave, 1.8 and 0.57 W/m2 per kelvin (cold_cloud.md, section 3)",
+  "three_estimates": "R, the cold layers' ice path on the Moon over the twin's, is nearest the ring's 1.5 to 3.5 below 4.6, nearest the gravity ratio from 4.6 to 15 and toward the slab's 37 to 42 from 15, the bounds being the geometric means of 3.5 with 6.04 and of 6.04 with 37; the same by PlaSim layer against 6.1, 36.6 and 42.1",
+  "for_the_design_run": "the factor on PlaSim's ice path that the bin names, by layer, with the bracket; and for the cover, PlaSim's over its tropical sea columns on the held state, read from the stored years without a run, against the box's share of columns above 1 g/m2 by PlaSim layer: a change to PlaSim's diagnosis is warranted where the two differ beyond a factor of 2 in a layer that holds a share of 0.05 or more in either, or where the box holds its cold cloud at a relative humidity over ice under 120% in layers whose PlaSim onset stands at 148%"
+ },
+ "predictions": {
+  "tag": "[int] written before any run of the study; the results test them",
+  "p1": "earth_morrison counts as in equilibrium by day 50 and passes its check on four or more of the six; its outgoing infrared lies 5 to 25 W/m2 below the intercomparison run's 243 and its clear sky returns 45 to 52 W/m2 of sunlight, both through the thicker air",
+  "p2": "below 300 hPa the lunar side's temperature lies within 2 K of the Earth side's at equal pressure, both on one moist adiabat; the lunar cloud's peak stands 8 to 15 K colder and at a lower pressure, since six times the vapour over each pascal keeps the clear air cooling to a lower temperature",
+  "p3": "lunar rain is 0.4 to 0.9 of the Earth side's in mm/day: the anvil warms the lunar troposphere by tens of W/m2 and the convection answers to the cooling that is left",
+  "p4": "R, the cold layers' ice path over the twin's, is 6 to 15 under Morrison, central 9, a mean mixing ratio 1 to 2.5 times the twin's; higher under NSSL, 8 to 25; every sensitivity raises it, the habit by 1.2 to 1.8 times, the lifted limits by 1.2 to 2, the warm rain by 1.1 to 1.5. No run gives 37 or more",
+  "p5": "the peak cloudy share of the lunar cold layers is 0.8 or more by each measure, where the Earth side holds 0.4 to 0.7",
+  "p6": "the longwave cloud effect at the top rises to +40 to +90 W/m2 from the Earth side's +18 to +37, and the shortwave to -50 to -120 from -13 to -32; D lies between -30 and +35 W/m2, central -5, and the schemes may differ in its sign: the infrared saturates near a black cloud while the reflection grows with the path, and larger crystals from a longer life pull the reflection back",
+  "p7": "at the surface the lunar cloud's net effect is more negative than the Earth side's by 30 W/m2 or more, and the atmosphere's more positive by 30 W/m2 or more",
+  "p8": "the lunar cold cloud stands at a relative humidity over ice of 95% to 125% at its peak, far below the 148% at which PlaSim's diagnostic starts cloud at 190 K"
+ },
+ "limits_known_beforehand": [
+  "neither scheme holds the homogeneous freezing of haze below 235 K, the process of Terluna's slab model; droplets carried up freeze at 233 to 235 K in both, and the lifted ceiling of moon_morrison_open is the one run that lets their number through",
+  "a square of 192 km on the Moon, 31.8 km under Earth's gravity, holds one or two convective cells at a time and suppresses aggregation, which in CM1's intercomparison runs halves the anvil cover and turns the net cloud effect from +5.6 to -2.9 W/m2",
+  "one sea temperature, 300 K, held: the surface feels no cloud, so the verdict is a change in the flux at the top, a forcing on a climate whose response the GCM gives",
+  "a Sun that stands still: the Moon's day of 29.53 days, under which the cloud's shortwave effect acts by day alone and its longwave effect through day and night, is untested here",
+  "the fall speeds' scaling with gravity is the similarity law of Earth's fits; no measurement at low gravity tests it, and the habit run brackets its exponent alone",
+  "the warm rain's rates stay Earth's in the core lunar runs (registry B38), and NSSL's rain keeps its own rates and limits",
+  "constant gravity through 150 km of air on a world of 1,737 km radius (registry B21), and a surface pressure of 1,215.9 hPa beyond RRTMG's reference pressures over the lowest air (B22), the same on both sides",
+  "no ozone: the air above the cloud cools through the run, and the temperature's minimum lies at the top",
+  "the vertical spacing of 3 km in the lunar cloud, 497 m in the twin's, is the intercomparison's; doubling its levels moved CM1's cold cloud ice by 30% and its peak share from 0.57 to 0.47 there",
+  "the cloud effect at the top is the whole cloud's; CM1 writes no flux with the cold cloud alone taken out",
+  "each lunar run starts from a mean profile without cloud or wind and takes some days to convect again; the sensitivities start from moon_morrison's settled air and are read after 120 days or more"
+ ],
+ "integrity": {
+  "tag": "[code]",
+  "before_a_run": "the case is written by the lab's command from this commit's study, its key and its registry checks recorded; the build's executable is held to its record by the wrapper",
+  "pair": "for each pair the two namelists are compared entry by entry before the lunar run starts: they differ in the grid's lengths, the step, the damping, the boundary-layer length, the intervals, the length, the rain's entries and, where the build compiles none, the gravity, as lab/tests/test_cm1_rce.py pins for the settings",
+  "during": "CM1's echo of each entry and the lab's printed lines (the gravity, the fall factors, the rain's limits) are kept with the first segment's record; a segment whose step falls below a quarter of the ceiling, or whose cloud reaches the Rayleigh layer's base, is reported"
+ },
+ "scripts": {
+  "where": "agents/cold_cloud_step3 on the store's drive and on the research drive",
+  "state": "the timing tests' driver and summary are there with their hashes in lab/validation/cold_cloud_rce_timing.json; the reader of the runs is unwritten as these rules are committed"
+ }
+}

@@ -569,3 +569,102 @@ def test_the_labs_build_runs_a_small_box_from_the_writers_files(tmp_path, scheme
     assert 150.0 < means['lwupt'][-1] < 350.0
     assert means['prs'][-1, 0] == pytest.approx(121590.0, rel=0.01)                      # the scenario's surface pressure
     assert sorted(jobs.restart_sets(run)) == [1, 2]
+
+
+# The study of cold-cloud Step 3 (lab/studies/cold-cloud-rce.toml; lab/design/cold_cloud_step3.md).
+
+STUDY = 'cold-cloud-rce'
+PAIRS = (('earth_morrison', 'moon_morrison'), ('earth_nssl', 'moon_nssl'))
+SENSITIVITIES = dict(moon_morrison_habit={'ice.fall_exponent_ice': 1.0, 'ice.fall_exponent_snow': 0.67},
+                     moon_morrison_open={'ice.morrison_number_cap_per_cm3': 10.0, 'ice.morrison_instant_snow': False},
+                     moon_morrison_warm_rain={'physics.warm_rain_rates': 'gravity'})
+CLOCK = {'ideal.run_days', 'unscaled.radiation_s', 'unscaled.segment_s', 'unscaled.restart_s', 'unscaled.output_s',
+         'unscaled.diagnostics_s', 'unscaled.stats_s'}
+
+
+def _flat(tree: dict, prefix: str = '') -> dict:
+    out = {}
+    for key, value in tree.items():
+        out.update(_flat(value, f'{prefix}{key}.') if isinstance(value, dict) and not key == 'start_from'
+                   else {f'{prefix}{key}': value})
+    return out
+
+
+def _differences(a: dict, b: dict) -> set:
+    """The settings two cases state differently, their purposes aside."""
+    a, b = _flat(a), _flat(b)
+    return {k for k in set(a) | set(b) if a.get(k) != b.get(k)} - {'purpose'}
+
+
+def test_each_pair_of_the_cold_cloud_study_differs_in_gravity_its_start_and_its_clock_alone():
+    """The Earth side and the lunar side of a pair share the air, the surface pressure, the sea, the Sun, the sounding,
+    the physics and the ice; the lunar side takes the Moon's gravity, starts from the Earth side's days 40 to 50 and
+    states its own intervals and days, each six times the Earth side's; and the two take the same grid in ratio and
+    the same count of steps within 1%, to their planned ends at days 50 and 300 as to their longest at 70 and 420."""
+    assert set(LIB.study(STUDY).crm) == {name for pair in PAIRS for name in pair} | set(SENSITIVITIES)
+    f = derive.gravity(LIB.world('moon')) / 9.81
+    for earth, moon in PAIRS:
+        e, m = cm1.values(LIB, STUDY, earth), cm1.values(LIB, STUDY, moon)
+        assert _differences(e['settings'], m['settings']) == CLOCK | {'ideal.gravity_m_s2', 'ideal.start_from'}
+        assert e['settings']['ideal']['start_from'] == 'sounding'
+        assert m['settings']['ideal']['start_from'] == dict(case=earth, days=[40.0, 50.0])
+        assert (e['gravity_m_s2'], m['gravity_m_s2']) == (9.81, derive.gravity(LIB.world('moon')))
+        assert e['surface_pressure_pa'] == m['surface_pressure_pa'] == 121590.0 and e['sea_k'] == m['sea_k'] == 300.0
+        assert len(e['zw']) == len(m['zw']) == 62 and np.allclose(e['zw'], np.asarray(m['zw']) * f, rtol=1e-9)
+        for name in ('column_target_m', 'time_step_s', 'pbl_length_m'):
+            assert e['scaled'][name] == pytest.approx(m['scaled'][name] * f, rel=1e-12)
+        assert m['scaled']['column_target_m'] == pytest.approx(6000.0, rel=1e-4) and m['scaled']['time_step_s'] == 60.0
+        for name in CLOCK - {'ideal.run_days'}:
+            field = name.split('.')[1]
+            assert m['settings']['unscaled'][field] == 6.0 * e['settings']['unscaled'][field], name
+        assert (e['length_s'], m['length_s']) == (70.0 * 86400.0, 420.0 * 86400.0)
+        assert 30 * e['run']['segment_s'] == 50.0 * 86400.0 and 30 * m['run']['segment_s'] == 300.0 * 86400.0
+        steps = [cm1_rce.estimate(v)['steps'] for v in (e, m)]
+        assert abs(steps[0] / steps[1] - 1.0) < 0.01
+        scheme = e['settings']['physics']['microphysics']
+        assert scheme == m['settings']['physics']['microphysics'] == earth.split('_')[1]
+        if scheme == 'nssl':
+            assert e['settings']['physics']['nssl_gravity'] == m['settings']['physics']['nssl_gravity'] == 'world'
+    # The schemes' Earth sides differ in the scheme and NSSL's gravity alone.
+    assert _differences(cm1.values(LIB, STUDY, 'earth_morrison')['settings'],
+                        cm1.values(LIB, STUDY, 'earth_nssl')['settings']) == {'physics.microphysics',
+                                                                             'physics.nssl_gravity'}
+
+
+def test_each_lunar_sensitivity_changes_what_it_names_and_starts_from_the_lunar_sides_last_days():
+    base = cm1.values(LIB, STUDY, 'moon_morrison')
+    for name, changes in SENSITIVITIES.items():
+        v = cm1.values(LIB, STUDY, name)
+        assert _differences(base['settings'], v['settings']) == set(changes) | {'ideal.run_days', 'ideal.start_from'}
+        assert {path: _flat(v['settings'])[path] for path in changes} == changes
+        assert v['settings']['ideal']['start_from'] == dict(case='moon_morrison', days=[240.0, 300.0])
+        assert v['length_s'] == 240.0 * 86400.0 and v['zw'] == base['zw'] and v['macros'] == base['macros']
+        assert 18 * v['run']['segment_s'] == 180.0 * 86400.0
+    habit = cm1.ice_entries(cm1.values(LIB, STUDY, 'moon_morrison_habit')['settings'], 'habit')['entries']['param3']
+    opened = cm1.ice_entries(cm1.values(LIB, STUDY, 'moon_morrison_open')['settings'], 'open')['entries']['param3']
+    assert habit == dict(ice_fall_gexp=1.0, snow_fall_gexp=0.67)
+    assert opened == dict(ice_nmax_cm3=10.0, ice_instant_snow_dump=0)
+    v = cm1.values(LIB, STUDY, 'moon_morrison_warm_rain')
+    rain = cm1_rce.microphysics(v)['entries']['param3']
+    g = v['gravity_m_s2']
+    assert rain['rain_autoconv_fac'] == pytest.approx(g / 9.81) and rain['rain_accr_fac'] == pytest.approx((g / 9.81) ** 0.6)
+    assert 'rain_autoconv_fac' not in cm1_rce.microphysics(base)['entries']['param3']
+
+
+def test_the_cold_cloud_study_passes_the_registry_on_the_builds_the_store_may_hold(tmp_path):
+    """Nothing stops a case; each draws B22 at 1,215.9 hPa, the lunar ones B21 and, under Morrison at Earth's
+    warm-rain rates, B38; and the builds are the Moon's own and the one the ridge study's twins compile."""
+    ridge = [cm1.values(LIB, 'ridge-similarity', name)['macros'] for name in LIB.study('ridge-similarity').crm]
+    for name in ('earth_morrison', 'earth_nssl'):
+        a = cm1.assess(LIB, STUDY, name, store=tmp_path)
+        assert a['checks']['stops'] == [] and {w['id'] for w in a['checks']['warnings']} == {'B22'}
+        assert a['keyed']['values']['macros'] in ridge
+    for name in ('moon_morrison', 'moon_nssl', *SENSITIVITIES):
+        v = cm1.values(LIB, STUDY, name)
+        checks = registry.evaluate(LIB.registry(), 'cm1', cm1_rce.context(v))
+        expected = {'B21', 'B22'} | ({'B38'} if name in ('moon_morrison', 'moon_morrison_habit', 'moon_morrison_open')
+                                    else set())
+        assert checks['stops'] == [] and {w['id'] for w in checks['warnings']} == expected, name
+        assert v['macros'] in ridge
+        with pytest.raises(DataError, match="waits on that case's run"):
+            cm1.case_key(LIB, STUDY, name, store=tmp_path)
