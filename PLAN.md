@@ -226,8 +226,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   with the global model at matched sea temperature, separating the solar and infrared effects of cover and ice
   optics, and examine the lunar NSSL heat budget. Estimate the effect of ground cover in both solar bands from
   the climate, the distribution of rock and the plausible range of soil and plant reflectances. Carbon dioxide
-  stays at 400 ppm for these comparisons. The land experiments of 6 December remain separate runs, each awaiting
-  approval. The lab records the analysis in section 41 of the gap series and in `lab/design/settled_climate.md`.
+  stays at 400 ppm for these comparisons. The lab records the analysis in section 41 of the gap series and in
+  `lab/design/settled_climate.md`.
+- On 11 December 2026 the Open Moon kept the factors on ice path and particle radius at one for the present
+  comparisons. Three investigations proceed. Repeat years 71 and 118 from their saved states, accounting for
+  water by process, level and latitude. Compare the two radiation schemes on individual cloud columns and
+  repeat the lunar NSSL microphysics with a budget at every step and a second time-step ceiling. Run the three
+  ten-year tests of land reflectance in the design configuration at full light, then compare mapped soils
+  and vegetation as rain and evaporative demand change the cover. Carbon dioxide remains at 400 ppm.
+  The tests measure the response to the proposed surfaces. The choice of soil and vegetation stays open.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
