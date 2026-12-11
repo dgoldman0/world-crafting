@@ -1113,6 +1113,20 @@ def test_plasims_presets_decide_where_a_generated_set_runs():
     assert ex.PRESET_LEVELS == {21: (5,), 42: (10,)} and ex.PRESETS_FOR == 10
 
 
+def test_a_generated_set_takes_the_preset_of_its_own_count_where_the_run_states_so():
+    """Fifteen levels at T42 would run on a gamma of 0.01 where the released ten run on 0.007, so the writer refuses
+    them until the run states `switches.level_presets` "by_count"; the switch takes its two values alone."""
+    fine = {**DESIGN, 'levels': OPEN_MOON_LEVELS, 'resolution': 'T42'}
+    with pytest.raises(SpecError, match='by_count'):
+        ex.level_entries(derive.levels(fine), fine, 'a run')
+    stated = {**fine, 'switches': {**fine['switches'], 'level_presets': 'by_count'}}
+    entries = ex.level_entries(derive.levels(stated), stated, 'a run')
+    assert entries['NEQSIG'] == -1 and len(entries['SIGH']) == 15
+    assert DEFAULTS['switches']['level_presets'] == 'released' and ex.LEVEL_PRESETS == ('released', 'by_count')
+    with pytest.raises(SpecError, match='level_presets'):
+        ex.resolve(_with(DESIGN, switches={'level_presets': 'ten'}), _given())
+
+
 def test_a_calibration_by_layer_is_read_on_the_half_levels_it_is_laid_on():
     fifteen, ten = derive.levels(FIFTEEN), derive.levels(DESIGN)
     other = derive.levels({**DESIGN, 'levels': {**OPEN_MOON_LEVELS, 'scale_height_m': 52000.0}})

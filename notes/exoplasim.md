@@ -387,7 +387,7 @@ vorticity and divergence of each column, while kinetic and potential energy lie 
 longwave correction, ledger terms and rain births, and the lab has fitted none on a generated set; a ledger's terms
 it lays on one from its own product since 10 December 2026 (`lab/worldlab/curved_air.py`, `ledger`). PlaSim's presets
 of `gamma` at T42 and of the shallow convection at five levels follow the count, so the writer refuses a generated
-set there. The lab has run no climate on a generated set; the Earth control's test of one is ahead.
+set there unless the run states `switches.level_presets = "by_count"` (10 December 2026, for the finer-grid test). The lab has run no climate on a generated set; the Earth control's test of one is ahead.
 
 **Improvement.** A study's heights for each world from its own boxes, or a rule that places them from the boundary
 layer's depth; the Earth control's test; the calibrations fitted on each set in stage 5; and more levels about the

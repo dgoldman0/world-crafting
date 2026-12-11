@@ -175,6 +175,10 @@ LONGWAVE_FOURTH_POWER = 4            # patch 09's own, and patch 27's default
 # which radini tests before it reads the namelist, so that no count takes them. By truncation, the counts PlaSim
 # presets.
 PRESET_LEVELS = {21: (5,), 42: (10,)}
+# switches.level_presets: "released" refuses such a set; "by_count" lets it run on the preset of its own count, the
+# gamma of 0.01 that every count but ten keeps at T42 and that every count keeps at T21. Under patch 14 gamma still
+# sets the sublimation of falling snow (rainmod.f90, the evaporation of precipitation), so the choice is stated.
+LEVEL_PRESETS = ('released', 'by_count')
 PRESETS_FOR = 10                     # the released count whose presets a generated set keeps
 SAME_LEVEL = 1e-9                    # two half levels this close in sigma bound the same layer: the last digits of a
                                      # double differ between the compiled model's arithmetic and numpy's powers
@@ -601,6 +605,9 @@ def resolve(run: dict, calibrations: Calibrations, world: dict | None = None) ->
     if missing:
         raise SpecError(f'switches.surface_gust {switches["surface_gust"]!r} takes {" and ".join(missing)}, which the '
                         "run's series lacks")
+    if switches.get('level_presets', LEVEL_PRESETS[0]) not in LEVEL_PRESETS:
+        raise SpecError(f'switches.level_presets is one of {LEVEL_PRESETS}, where the run states '
+                        f'{switches.get("level_presets")!r}')
     if switches.get('rain_evaporation') not in RAIN_EVAPORATION:
         raise SpecError(f'switches.rain_evaporation is one of {tuple(RAIN_EVAPORATION)}, where the run states '
                         f'{switches.get("rain_evaporation")!r}')
@@ -952,17 +959,20 @@ def level_entries(level_set: dict, run: dict, where: str) -> dict:
     so that PlaSim computes them from its formula under configure's NEQSIG 0. A generated set takes NEQSIG -1, its
     half levels in SIGH and, in TFRC, the friction PlaSim presets on the top two levels of its ten
     (python/climate/gcm/levels.py, `namelist_entries`). A generated set is refused at a truncation and count for
-    which rainmod's presets differ from those of the released ten at that truncation (`PRESET_LEVELS`)."""
+    which rainmod's presets differ from those of the released ten at that truncation (`PRESET_LEVELS`), unless the
+    run states `switches.level_presets` "by_count" and so takes the preset of its own count."""
     if level_set['basis'] == 'released':
         return {}
     from climate.gcm import levels                    # the level tools load with the first generated set written
     truncation, count = derive.truncation(run['resolution']), level_set['count']
     preset = PRESET_LEVELS.get(truncation, ())
-    if (count in preset) != (PRESETS_FOR in preset):
+    by_count = run.get('switches', {}).get('level_presets', LEVEL_PRESETS[0]) == 'by_count'
+    if not by_count and (count in preset) != (PRESETS_FOR in preset):
         raise SpecError(f'{where}: PlaSim presets its rain for {" and ".join(str(n) for n in preset)} levels at '
                         f'T{truncation} (rainmod.f90, rainini: gamma 0.007 on ten levels at T42, shallow convection '
                         f'off on five at T21), so a generated set of {count} levels would run there on another '
-                        f"preset than the released model's {PRESETS_FOR}")
+                        f"preset than the released model's {PRESETS_FOR}; switches.level_presets \"by_count\" states "
+                        'that choice')
     try:
         return levels.namelist_entries(level_set['half_levels'])
     except ValueError as error:

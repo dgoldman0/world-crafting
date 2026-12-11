@@ -2296,7 +2296,8 @@ revisited when the automatic rule for the heights is designed (`PLAN.md`, "Decis
 **What follows the count in PlaSim.** The friction's preset holds for ten levels alone (`readnl`), which the
 `TFRC` entry replaces. `rainmod` presets `gamma` 0.007 for ten levels at T42 and switches the shallow
 convection off for five at T21 (`rainini`), so the writer refuses a generated set of another count at T42 and
-one of five levels at T21. `radmod`'s presets by level count are idle in every run, since `radini` tests the
+one of five levels at T21, unless the run states `switches.level_presets = "by_count"`: fifteen levels at T42 then
+keep the `gamma` of 0.01 that fifteen keep at T21, which under patch 14 still sets the falling snow's sublimation. `radmod`'s presets by level count are idle in every run, since `radini` tests the
 daily cycle's module default, on, before it reads the namelist. The reference temperature of the semi-implicit
 scheme is 250 K at every level of every set, and the lowest layer's cloud threshold `RCRIT` takes the set's
 count as its index.

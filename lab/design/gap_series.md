@@ -5436,6 +5436,388 @@ numbers. Stored output only, no model run: the reductions took 101 s on 4 proces
 (30 year files for the site's columns and 30 for the spectra, 5.3 MB written), and the readings ran on the laptop in
 seconds.
 
+## 40. The damping's three forms on a grid twice as fine, T42, read 11 December 2026
+
+Section 39 and its addendum left the choice among three forms of the horizontal diffusion with the author: at T21,
+beside the nonlocal layer, the stated times stand 2.82 K below the run under PlaSim's conversion in year 10, ten times
+the stated times stand 0.28 K below it, and the stated times alone give the Earth control's tail. The finer-grid test
+asks whether that dependence belongs to the coarse grid (`lab/design/gcm_finer_grid.md`). It runs the Open Moon at T42,
+64 rows, on the same fifteen levels, at the shield's full light under the fitted table, with the nonlocal boundary layer
+and the dynamics on the physics' step of 14.4 minutes, in three forms: `t42_plasim` under PlaSim's conversion, where
+each time of the diffusion acts over 27.32 times its statement; `t42_ten` under patch 23's conversion with each T42 time
+stated at ten times PlaSim's value; and `t42_stated` under patch 23's conversion at PlaSim's stated T42 times. The three
+branch from the last restart of one spin-up, `spinup`, 20 model years from a cold start under PlaSim's conversion, and
+run ten model years each. One driver ran the whole unattended on the compute machine as a chain of four stages
+(`lab/tools/finer_grid_chain.py` at `a01e6df`, sha256 d2f7e64d…60dc, from the lab's code at `570ce4c`), and the chain
+ended with code 0 after 12.9 hours. The rules, with nine predictions and the meaning of agreement among the forms, were
+committed before the chain started (`570ce4c`; `lab/validation/finer_grid_rules.json`, sha256 bffa66b3…9b3f), and the
+readings are in `lab/validation/finer_grid.json`. Lab code and model code are unchanged. Each number below is a
+sensitivity of one model on fifteen levels and states nothing measured about the Moon.
+
+**Integrity** [code; calc]. Read after the chain ended (integrity.py; out/integrity.json): each run's `plasim_namelist`
+differs from that of the T21 run `pbl_dyn` in the lines the rules name and in no other, each of the 20 other input files
+in each of the seven folders stands at the hash `pbl_dyn` recorded, the two surface files stand at the driver's record
+(land over 0.6160 of the globe at T21 and 0.6158 at T42), and the restart from which each form starts is the spin-up's
+`MOST_REST.00020` (sha256 6dae4c6f…1607).
+
+| Run | Start | Lines of `plasim_namelist` that differ from those of `pbl_dyn` | The model's print: the day of the conversion; days over which divergence, vorticity, temperature and humidity are damped at n = 42; the top friction's days |
+|---|---|---|---|
+| `spinup`, and the three timing runs of one model day | cold | `MPSTEP = 14.4`; `NSTPW = 298`; `N_RUN_STEPS = 35760` (2,980 in the timing runs) | the 24-hour day; 1.6393, 8.1965, 20.7645 and 2.73217; 546.433 and 2,732.17 |
+| `t42_plasim` | the spin-up's last restart | the same three lines | the 24-hour day; 1.6393, 8.1965, 20.7645 and 2.73217; 546.433 and 2,732.17 |
+| `t42_ten` | the same restart | the three lines; `NDAMPTIME = 1`; `TFRC = 47208960.0,236044800.0` on the two top levels; `TDISSD = 51840.0`, `TDISSZ = 259200.0`, `TDISST = 656640.0` and `TDISSQ = 86400.0`, each on every one of the fifteen levels | the sidereal day; 0.6, 3.0, 7.6 and 1.0; 546.4 and 2,732 |
+| `t42_stated` | the same restart | the three lines; `NDAMPTIME = 1`; `TFRC = 47208960.0,236044800.0` on the two top levels | the sidereal day; 0.06, 0.3, 0.76 and 0.1; 546.4 and 2,732 |
+
+In each of the 53 segments (three timing runs, 20 years of the spin-up and ten years of each form) the model prints a
+truncation of 42, 15 levels and 64 latitudes, a timestep of 14.400 minutes beside a dynamics step of 864.000 s, 2,980
+steps a day and 298 a write, and echoes `NDYNSTEP = 1`, `NDEL = 4` on each level with `NHDIFF = 16`, `NPBL = 1`, `NPBLCG
+= 1`, `NPBLENT = 1`, ZICEWF = 1 and ZICERF = 1 on each level, `NLWCORR = 1`, `NLWCEXP = 0`, `NEVAPPREC = 2`, GAMMA =
+0.01 and GSOL0 = 1236.1201775833852, with the run's own `NDAMPTIME`, TFRC and four times of the diffusion (5,184,
+25,920, 65,664 and 8,640 s under PlaSim's preset in `spinup`, `t42_plasim` and `t42_stated`; ten times those in
+`t42_ten`). Every segment ended with exit status 0 and no Abort_Message, no stage failed, no folder was set aside and
+the step stayed at 14.4 minutes. Each year's output holds 120 records, and every field read is finite. The largest
+71.5-hour mean wind of a segment, as a share of the advective limit of 47.9 m/s, reads 0.25 to 0.40 in the spin-up, 0.40
+to 0.43 in `t42_plasim`, 0.46 to 0.49 in `t42_ten` and 0.62 to 0.72 in `t42_stated`, against a gate of 0.90 (prediction
+6 holds: no abort, code 0 at 14.4 minutes; the largest share lies inside the 0.60 to 0.85 expected).
+
+The cold start froze 68% of the sea in the mean of year 1, with ice on the rows poleward of 26.5° N and of 40.5° S in
+that year's last record, and laid snow deeper than 0.01 m on 23% of the land. The ice covers 24%, 8% and 2.3% of the sea
+in years 2, 3 and 5 and 0.3% in year 10; the last of it lies poleward of 85° N in year 12, where the most iced cell
+holds it through 91% of the year. The snow covers 5% of the land in year 2 and under 0.1% from year 7 on. From year 13
+on no yearly mean of a cell holds sea ice or snow. At the branch, in the spin-up's year 20, the sea and the land are
+free of both and the coldest surface of any output reads 276.2 K. In each of the ten years of each form no cell holds
+sea ice or snow; the coldest surface of an output in year 10 reads 277.8 K in `t42_plasim`, 276.2 K in `t42_ten` and
+274.9 K in `t42_stated`, whose coldest of the ten years is 273.5 K in year 4.
+
+**The chain and its cost** [code]. The timing test ran one model day of 2,980 steps from the cold start in 159.1, 108.0
+and 80.5 s on 4, 8 and 16 processes: 31.8, 21.6 and 16.1 minutes a model year with a run alone. The spin-up ran on 16
+processes at 910 to 996 s a model year (15.2 to 16.6 minutes), 5.27 hours of run time for its 20 years. The load left
+room for 4 processes to each form, and side by side the three took 2,487 to 2,553 s a model year over years 1 to 9 (41.5
+to 42.5 minutes) and 2,132 s in year 10, 6.91 hours of run time for the ten years. With the driver's reading of each
+segment's winds the spin-up's stage lasted 5.51 hours, the forms' two stages 7.25 hours and the chain 12.87 hours, from
+2026-12-10T22:49:56Z to 2026-12-11T11:42:22Z. A model year fills 1.79 GB of a run's folder (0.51 GB of output, 0.88 GB
+of the ice module's, 0.37 GB of the sea's and a restart of 0.03 GB): 35.8 GB for the spin-up, 17.9 GB for each form and
+90.1 GB for the seven runs, which `du` prints as 84 GB in units of 2³⁰ bytes. The sizing note had estimated 34 minutes a
+model year on 4 processes alone (25 to 49), 40 minutes side by side and 1.1 GB a model year. Prediction 9 holds: 31.8
+minutes a model year on 4 processes within 17 to 68, and the whole within 20 hours; the spin-up's 5.3 hours and the
+forms' 6.9 stand above the 4.7 and the 3.8 to 6.7 expected.
+
+**The spin-up** [code; calc].
+
+| Year of `spinup` | Surface, K | Net flux at the top, W/m² | Sea ice, share of the sea | Vapour, kg/m² | Relative humidity at σ 0.437 | Northern; southern cell, 10⁹ kg/s | Northern jet, m/s |
+|---|---|---|---|---|---|---|---|
+| 1 | 257.92 | +13.51 | 0.678 | 8 | 0.531 | 75; 77 | 2.4 |
+| 2 | 269.03 | +20.12 | 0.240 | 16 | 0.486 | 86; 83 | 2.5 |
+| 3 | 273.96 | +18.22 | 0.079 | 24 | 0.463 | 87; 94 | 3.0 |
+| 5 | 280.14 | +12.71 | 0.023 | 46 | 0.401 | 88; 102 | 4.0 |
+| 8 | 284.98 | +7.40 | 0.005 | 73 | 0.339 | 93; 106 | 5.4 |
+| 10 | 286.91 | +5.39 | 0.003 | 87 | 0.319 | 93; 105 | 6.6 |
+| 12 | 288.31 | +4.18 | 0.001 | 97 | 0.318 | 90; 101 | 7.8 |
+| 15 | 289.71 | +2.73 | 0.000 | 109 | 0.328 | 91; 91 | 9.0 |
+| 18 | 290.71 | +1.91 | 0.000 | 117 | 0.338 | 92; 84 | 9.7 |
+| 19 | 290.94 | +1.64 | 0.000 | 120 | 0.336 | 89; 85 | 9.8 |
+| 20 | 291.13 | +1.61 | 0.000 | 122 | 0.340 | 89; 83 | 10.1 |
+
+The spin-up warms in every year, from 257.92 K in year 1 to 291.13 K in year 20, where it still gains 0.20 K a year
+under a net flux of +1.61 W/m². Prediction 7 fails: the rules asked for 294 to 300 K in year 20, and the driver's own
+figure reads 291.13 K, 1.13 K above the 290 K at which the chain would have ended. The rules took an e-folding time of
+about 5 years from Terluna's lunar cold start at T21, which leaves about 1 W/m² after 20 years; an exponential approach
+fitted to years 11 to 20 gives 7.4 years and a level of 292.6 K, and the spin-up's own line of net flux on surface
+temperature over those years reads 0.90 W/m² per kelvin (correlation −0.99) and a level of 292.8 K. `t42_plasim`
+continues the spin-up's form, so its ten years serve as years 21 to 30 of one course: over years 21 to 30 the line reads
+0.84 W/m² per kelvin and 293.0 K, and the approach fitted to years 16 to 30 gives 292.8 K with 8.3 years. Under PlaSim's
+conversion the T42 configuration therefore heads for about 293 K at the shield's full light, where `pbl_dyn` at T21
+heads for 296.3 K by its own line and the design temperature is 300.31 K. The winds are further from level than the
+surface: the northern jet's yearly mean rises in each year of the spin-up, from 2.4 to 10.1 m/s, by 0.05 to 0.39 m/s a
+year over its last five years, and reads 11.3 m/s in year 10 of `t42_plasim`, where `pbl_dyn` holds 17.9 to 18.6 m/s.
+The southern cell weakens from 108 × 10⁹ kg/s in year 6 to 83 in year 20 while the northern keeps 89 to 93 from year 10
+on, and the relative humidity at σ 0.437 falls to 0.317 by year 11 and reads 0.340 in year 20.
+
+**The course of the three forms** [code; calc]. Each effect is a difference of runs from the partner under PlaSim's
+conversion, `t42_ten` and `t42_stated` less `t42_plasim` at T42 and `both10_dyn` and `nofactors_dyn` less `pbl_dyn` at
+T21. The T42 years count from the branch, after the 20 years of the spin-up; the T21 years count from the settled warm
+start of section 37's square.
+
+| Year | `t42_plasim` (27.32): surface, K; net flux at the top, W/m² | `t42_ten` (10) | `t42_stated` (1) | At T42: ten times; stated, K | `pbl_dyn` (27.32) | `both10_dyn` (10) | `nofactors_dyn` (1) | At T21: ten times; stated, K |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 291.33; +1.46 | 291.13; −1.04 | 290.89; −3.96 | −0.20; −0.43 | 300.60; −5.76 | 300.67; −6.08 | 300.76; −7.32 | +0.07; +0.16 |
+| 2 | 291.49; +1.27 | 290.97; −0.44 | 290.44; −1.93 | −0.52; −1.06 | 300.02; −4.20 | 300.05; −4.79 | 300.03; −6.20 | +0.03; +0.02 |
+| 3 | 291.63; +1.13 | 290.89; −0.07 | 290.28; −0.27 | −0.74; −1.35 | 299.54; −3.63 | 299.46; −4.00 | 299.28; −5.82 | −0.07; −0.26 |
+| 4 | 291.76; +1.03 | 290.87; +0.14 | 290.31; +0.87 | −0.89; −1.45 | 299.07; −2.93 | 298.96; −3.24 | 298.54; −5.10 | −0.11; −0.53 |
+| 5 | 291.89; +0.93 | 290.89; +0.38 | 290.49; +1.34 | −1.00; −1.39 | 298.72; −2.47 | 298.55; −2.74 | 297.85; −4.93 | −0.16; −0.87 |
+| 6 | 291.99; +0.81 | 290.91; +0.21 | 290.70; +1.91 | −1.07; −1.29 | 298.42; −1.99 | 298.21; −2.53 | 297.19; −4.46 | −0.21; −1.23 |
+| 7 | 292.09; +0.76 | 290.93; +0.30 | 290.95; +1.40 | −1.16; −1.14 | 298.17; −1.81 | 297.93; −1.89 | 296.53; −4.71 | −0.24; −1.64 |
+| 8 | 292.17; +0.83 | 290.96; +0.42 | 291.13; +1.32 | −1.21; −1.04 | 297.95; −1.66 | 297.69; −1.66 | 295.87; −4.25 | −0.26; −2.08 |
+| 9 | 292.24; +0.59 | 290.99; +0.48 | 291.24; +0.48 | −1.24; −1.00 | 297.71; −1.63 | 297.45; −1.61 | 295.27; −4.09 | −0.26; −2.44 |
+| 10 | 292.29; +0.62 | 291.04; +0.55 | 291.23; +0.12 | −1.25; −1.06 | 297.52; −1.51 | 297.24; −1.61 | 294.69; −3.83 | −0.28; −2.82 |
+
+From the common restart the three forms part within the first year. `t42_plasim` keeps the spin-up's course: its surface
+rises in every year, from 291.33 to 292.29 K, by 0.17 K in year 2 and 0.06 K in year 10, while its net flux falls from
++1.46 to +0.62 W/m². `t42_ten` loses 1.04 W/m² in year 1, cools to 290.87 K by year 4 and regains 0.16 K by year 10, its
+net flux positive from year 4 on and +0.55 W/m² in year 10. `t42_stated` loses 3.96 W/m² in year 1 and cools to 290.28 K
+by year 3; its net flux then rises to +1.91 W/m² in year 6 and returns to +0.12 W/m² in year 10, a swing of 5.9 W/m²
+within the ten years, while its surface warms to 291.24 K in year 9. The ten-fold times' effect grows through year 9 and
+reads −1.16, −1.21, −1.24, −1.25 K in years 7 to 10. The stated times' effect reaches −1.45 K in year 4, returns to
+−1.00 K in year 9 and reads −1.06 K in year 10. From year 7 on the two forms under patch 23's conversion stand within
+0.25 K of each other (+0.03, +0.17, +0.25, +0.19 K, `t42_stated` less `t42_ten`), and both stand 1.00 to 1.25 K below
+PlaSim's conversion. At T21 the grouping is the other one: there the ten-fold form follows PlaSim's conversion within
+0.28 K and the stated times' effect grows in every year from year 3, to −2.82 K.
+
+**The predictions** [calc]. Nine were fixed with their thresholds before the chain started; five hold and four fail.
+
+| Prediction | Predicted; expected | Found | Outcome |
+|---|---|---|---|
+| 1. The spread shrinks: `t42_plasim` less `t42_stated`, surface of year 10 | Below 1.41 K, half the T21 difference; 0.7 K or less | 1.06 K | Holds; above the expected |
+| 2. Ten times stays with PlaSim's conversion: `t42_plasim` less `t42_ten`, surface of year 10 | Within 0.3 K; within 0.2 K | 1.25 K | Fails |
+| 3. The middle air: relative humidity at σ 0.437, year 10, `t42_plasim` less `t42_stated` | Below 0.06; 0.03 or less | 0.047 | Holds; above the expected |
+| 4. The cells: each cell of `t42_stated` over that of `t42_plasim`, year 10 | Within 20%; within 10% | northern −6.3%; southern +21.9% | Fails, by the southern cell |
+| 5. The net flux at the top, year 10, `t42_stated` less `t42_plasim` | Within 1.2 W/m²; within 0.6 | −0.51 W/m² | Holds |
+| 6. The step holds | No segment above 90% of the limit, code 0 or 1 at 14.4 minutes; largest winds of 60% to 85% | Largest 72%, in `t42_stated`; code 0 at 14.4 minutes | Holds |
+| 7. The spin-up's surface in year 20, as the driver reads it | 294 to 300 K; 296 to 299 K | 291.13 K | Fails |
+| 8. The finer runs side with the weaker pair: the three forms' mean of year 10 | Middle air at or above 0.45 and each cell below 60 × 10⁹ kg/s; middle air 0.47 to 0.52 | 0.326; 85.2 and 80.1 | Fails |
+| 9. The cost | 17 to 68 minutes a model year on 4 processes and the whole within 20 hours; about 34 minutes | 31.8 minutes; 12.9 hours | Holds |
+
+Predictions 1, 3, 5, 6 and 9 hold, the first and the third above the narrower values expected. Predictions 2, 4, 7 and 8
+fail: the ten-fold form leaves PlaSim's conversion by four times the bound, the southern cell of `t42_stated` stands
+21.9% above that of `t42_plasim`, the spin-up ends 2.9 K below its lower bound, and the three forms' middle air and
+cells stand on the far side of both thresholds of prediction 8.
+
+**The outcome by the rules** [calc]. The forms agree where `t42_stated` and `t42_plasim` stand within 0.5 K of each
+other in the surface of year 10, within 0.03 in the relative humidity at σ 0.437 and within 15% in each cell. They stand
+1.06 K apart, 0.047 apart in the middle air, and 6.3% and 21.9% apart in the northern and the southern cell: the surface
+and the middle air exceed their bounds, the cells exceed theirs in the southern cell, and the forms part. They still
+part as at T21 where they stand more than 1.41 K apart in year 10, half the T21 difference, and 1.06 K lies below that.
+The outcome is the rules' grade `between`: prediction 1 holds and the bounds of agreement fail, so the finer grid
+reduces the dependence on the diffusion's times and keeps a part of it, and the rules name the fourth run of the sizing
+note's risk 4 as the reading that would separate the grid from the diffusion. Between the stated times and PlaSim's
+conversion the difference of year 10 falls from 2.82 K at T21 to 1.06 K, 38% of it, and the middle air's from 0.124 to
+0.047. Between ten times and PlaSim's conversion it rises from 0.28 K to 1.25 K, so that at T42 the ten-fold times hold
+1.18 of the stated times' cooling of year 10, where at T21 they hold 0.10. With the forms apart, the three T42 runs give
+no reference climate, and the rule by which the finer run sides with a T21 form, written for forms that agree, gives no
+siding; its readings are stated below beside that limit. The grade belongs to year 10. In year 7, the rules' window for
+a chain that ends early, the two forms stand 1.14 K apart against a bound of 0.82 K, so a chain ended there would have
+read the forms as parting as at T21: the T42 difference reaches its largest value, 1.45 K, in year 4, while the T21
+difference grows through year 10.
+
+**The three forms side by side, with the T21 forms** [calc].
+
+| Reading | `t42_plasim` (27.32) | `t42_ten` (10) | `t42_stated` (1) | `pbl_dyn` (27.32) | `both10_dyn` (10) | `nofactors_dyn` (1) |
+|---|---|---|---|---|---|---|
+| Surface, year 10, K | 292.29 | 291.04 | 291.23 | 297.52 | 297.24 | 294.69 |
+| Surface, years 9 and 10, K: globe; land; sea | 292.26; 289.58; 296.56 | 291.02; 288.21; 295.52 | 291.24; 288.50; 295.62 | 297.61; 295.52; 300.97 | 297.34; 295.24; 300.72 | 294.98; 292.71; 298.63 |
+| Net flux at the top, year 10, W/m² | +0.62 | +0.55 | +0.12 | −1.51 | −1.61 | −3.83 |
+| Relative humidity at σ 0.317; 0.437; 0.567, year 10 | 0.426; 0.356; 0.430 | 0.385; 0.314; 0.425 | 0.354; 0.309; 0.460 | 0.458; 0.501; 0.532 | 0.442; 0.483; 0.528 | 0.390; 0.377; 0.477 |
+| Northern; southern cell, year 10, 10⁹ kg/s | 86.3; 73.1 | 88.5; 78.1 | 80.9; 89.1 | 50.9; 52.6 | 55.8; 57.7 | 67.5; 78.4 |
+| Vapour column, years 9 and 10, kg/m² | 133.4 | 121.5 | 124.0 | 208.9 | 203.8 | 165.1 |
+| Rain, years 9 and 10, mm/day: globe; land; sea | 1.99; 2.02; 1.95 | 1.91; 1.90; 1.93 | 1.79; 1.82; 1.75 | 2.34; 2.56; 1.99 | 2.28; 2.49; 1.94 | 1.99; 2.12; 1.79 |
+| Share of the rain outside the convection scheme, years 9 and 10 | 0.33 | 0.33 | 0.27 | 0.23 | 0.22 | 0.24 |
+| Cloud cover; above σ 0.4, years 9 and 10 | 0.506; 0.441 | 0.496; 0.433 | 0.478; 0.423 | 0.498; 0.434 | 0.489; 0.425 | 0.482; 0.417 |
+| Absorbed sunlight; outgoing infrared, years 9 and 10, W/m² | 215.48; 214.87 | 214.97; 214.46 | 214.13; 213.83 | 213.18; 214.74 | 213.21; 214.82 | 211.43; 215.39 |
+| Clear-sky outgoing infrared; the cloud's longwave; shortwave effect, years 9 and 10, W/m² | 234.08; 19.20; −27.93 | 233.40; 18.95; −28.24 | 233.88; 20.05; −29.11 | 237.92; 23.18; −30.92 | 237.60; 22.78; −30.84 | 236.82; 21.43; −32.17 |
+| Surface by the year-10 state and 1.06 W/m² per kelvin, K | 292.9 | 291.6 | 291.3 | 296.1 | 295.7 | 291.1 |
+
+Over years 9 and 10 `t42_ten` stands 1.25 K and `t42_stated` 1.03 K below `t42_plasim`, with 11.9 and 9.4 kg/m² less
+vapour, 4.3% and 10.0% less rain and 0.011 and 0.028 less cloud cover. `t42_stated` absorbs 1.35 W/m² less sunlight than
+`t42_plasim` through a cloud's shortwave effect 1.17 W/m² stronger, and `t42_ten` 0.51 W/m² less. Beside the T21 forms
+every T42 form is colder and drier: the T42 surfaces of year 10 read 291.04 to 292.29 K where the T21 forms read 294.69
+to 297.52 K, the vapour columns 121 to 133 kg/m² where T21 holds 165 to 209, and the rain 1.79 to 1.99 mm/day where T21
+holds 1.99 to 2.34. `t42_plasim` sends out as much infrared as `pbl_dyn` (214.87 beside 214.74 W/m²) from a surface 5.35
+K colder, with a cloud's longwave effect 3.97 W/m² weaker, and absorbs 2.30 W/m² more sunlight. The share of the rain
+that falls outside the convection scheme reads 0.33, 0.33 and 0.27 at T42 and 0.23, 0.22 and 0.24 at T21.
+
+**The middle air and the cells, beside the T21 forms** [calc; int].
+
+| Run (size of the time) | Relative humidity at σ 0.317; 0.437; 0.567, global mean: year 1 | Year 10 | At σ 0.437 by band, 90° S to 90° N, year 10 | Northern; southern cell, 10⁹ kg/s: year 1 | Year 10 |
+|---|---|---|---|---|---|
+| `t42_plasim` (27.32) | 0.43; 0.34; 0.42 | 0.43; 0.36; 0.43 | 0.30; 0.32; 0.42; 0.41; 0.28; 0.24 | 91; 78 | 86; 73 |
+| `t42_ten` (10) | 0.37; 0.29; 0.41 | 0.39; 0.31; 0.43 | 0.32; 0.27; 0.37; 0.37; 0.23; 0.20 | 86; 76 | 89; 78 |
+| `t42_stated` (1) | 0.33; 0.27; 0.42 | 0.35; 0.31; 0.46 | 0.28; 0.23; 0.35; 0.37; 0.26; 0.30 | 62; 81 | 81; 89 |
+| `pbl_dyn` (27.32) | 0.47; 0.52; 0.58 | 0.46; 0.50; 0.53 | 0.47; 0.46; 0.55; 0.55; 0.46; 0.47 | 40; 43 | 51; 53 |
+| `both10_dyn` (10) | 0.45; 0.52; 0.58 | 0.44; 0.48; 0.53 | 0.46; 0.44; 0.53; 0.53; 0.43; 0.46 | 42; 47 | 56; 58 |
+| `nofactors_dyn` (1) | 0.42; 0.50; 0.58 | 0.39; 0.38; 0.48 | 0.37; 0.32; 0.41; 0.43; 0.34; 0.37 | 44; 58 | 68; 78 |
+
+At T42 the middle air of year 10 reads 0.356, 0.314 and 0.309 at 27.32, ten and one times the statement, so the two
+forms under patch 23's conversion stand 0.005 apart and 0.042 and 0.047 below PlaSim's conversion; prediction 3 holds
+(below 0.06). The cells read 86.3 and 73.1, 88.5 and 78.1, and 80.9 and 89.1 × 10⁹ kg/s. Those of `t42_ten` stand 2.6%
+and 6.8% above those of `t42_plasim`. Those of `t42_stated` still move: its northern cell grows from 62 in year 1 to 81
+in year 10, passing 84 in year 8, and its southern from 73 in year 3 to 89, so that prediction 4 fails by the southern
+cell (+21.9% against a bound of 20%) in a year in which that cell gains 2.5 × 10⁹ kg/s.
+
+By the thresholds of the siding rule each T42 form taken alone stands on the stated times' side: its middle air reads
+below 0.43 (0.356, 0.314, 0.309) and each of its cells above 60 × 10⁹ kg/s (73.1 to 89.1). The three forms' mean, 0.326
+with cells of 85.2 and 80.1, lies beyond the T21 form at the stated times (0.377; 67.5 and 78.4) and far from the weaker
+pair (0.501 and 0.483; 50.9 to 57.7). Prediction 8 fails. It expected the finer runs beside the weaker pair on the
+ground that a diffusion which leaves T21's scales nearly free stands nearest T21's weakest damping; all three T42 forms
+damp the vorticity at wavenumber 21 over 219 days or longer, and all three hold the dry middle air and the strong cells
+that set the stated times apart at T21. With each T42 surface 2.4 to 6.5 K below each T21 form's, the T42 state stands
+away from all three T21 forms, the outcome the rules' last clause names: colder than each, and past the stated times'
+form in the middle air and the cells.
+
+The colder state limits that comparison, and the T21 runs size the limit. Within each T21 run the cells strengthen and
+the middle air dries as the surface cools through its ten years. Each run's least-squares line of a reading on its
+yearly surface temperature, extended to the year-10 surface of its T42 partner, gives:
+
+| T42 form | Its surface in year 10, K | T21 partner; kelvin beyond that run's coldest year | Relative humidity at σ 0.437: the T21 line extended; found at T42 | Northern cell, 10⁹ kg/s: extended; found | Southern cell: extended; found |
+|---|---|---|---|---|---|
+| `t42_plasim` | 292.29 | `pbl_dyn`; 5.2 | 0.471; 0.356 | 72.7; 86.3 | 67.4; 73.1 |
+| `t42_ten` | 291.04 | `both10_dyn`; 6.2 | 0.423; 0.314 | 78.3; 88.5 | 77.9; 78.1 |
+| `t42_stated` | 291.23 | `nofactors_dyn`; 3.5 | 0.313; 0.309 | 83.8; 80.9 | 89.2; 89.1 |
+
+At the stated times the T42 run stands on its T21 partner's lines: 0.309 beside 0.313 in the middle air, and 80.9 and
+89.1 beside 83.8 and 89.2 in the cells. Under PlaSim's conversion and at ten times the T42 cells stand 6 to 14 × 10⁹
+kg/s and 0 to 10 above the partners' lines, and the middle air 0.12 and 0.11 below them. By this sizing the colder state
+accounts for the greater part of the cells' strength at T42 in each form, and for the middle air at the stated times
+alone: under the two slower dampings the T42 middle air is drier than the colder surface gives by the T21 lines, by
+about the 0.12 that parts the stated times from PlaSim's conversion at T21. The lines are extended 3.5 to 6.2 K beyond
+the years they were drawn from, on runs in which the years and the cooling move together, so the sizing ranks the
+readings and fixes no number.
+
+**The response and the clear sky** [calc; int]. Only `t42_plasim` forms a response among the T42 runs. Between years 1
+and 10 its surface warms 0.97 K while its net flux falls 0.83 W/m², 0.86 W/m² per kelvin, and its own line over years 3
+to 10 reads 0.75 W/m² per kelvin (correlation −0.95) with a level of 293.1 K; its clear sky's outgoing infrared rises
+1.18 W/m² per kelvin. `pbl_dyn` reads 1.38 W/m² per kelvin between its years 1 and 10, 1.06 by its own line with a level
+of 296.3 K, and 1.34 in the clear sky. In `t42_ten` and `t42_stated` the net flux moves by +1.59 and +4.07 W/m² between
+years 1 and 10 while the surface moves by −0.09 and +0.34 K: each run is adjusting to its changed diffusion, its own
+line stays unformed (correlations of +0.79 and +0.04), and the weak response that marks the stated times at T21 (0.57
+W/m² per kelvin) is left unread at T42. By each run's state of year 10 and the 1.06 W/m² per kelvin of the T21 line, the
+three T42 forms head for 292.9, 291.6 and 291.3 K, 1.3 and 1.5 K apart from PlaSim's conversion, where the same
+arithmetic puts the T21 forms at 296.1, 295.7 and 291.1 K, 0.4 and 5.0 K apart.
+
+**The winds** [calc]. The oscillation study's reduction scripts, copied unchanged and held to their recorded hashes,
+read the T42 runs' raw output; the polar wave is read on rows 2 and 63 of 64, at 85.1°, with a record of 298 steps of
+864 s, as the rules restate it.
+
+| Run (size of the time) | Polar wave at σ 0.119, north; south: its steady part, m/s | The part fitted at 9.43 years, m/s | The fit's residual, m/s | Range of the wave's size, m/s | Northern jet, `jet.north`, years 1 to 10, m/s | Range of the cells' difference, 10⁹ kg/s | Passing eddies' energy, north, J/kg: year 10; its range |
+|---|---|---|---|---|---|---|---|
+| `t42_plasim` (27.32) | 7.6; 7.2 | 0.26; 0.14 | 0.26; 0.31 | 1.29; 1.44 | 10.4 to 11.3 | 5.9 | 2.63; 0.18 |
+| `t42_ten` (10) | 11.3; 10.2 | 0.20; 0.08 | 0.52; 0.48 | 2.24; 1.91 | 12.1 to 13.0 | 10.3 | 3.26; 0.27 |
+| `t42_stated` (1) | 8.7; 9.5 | 2.45; 1.38 | 2.66; 1.42 | 3.34; 3.29 | 15.4 to 20.1 | 25.9 | 5.88; 1.99 |
+| `pbl_dyn` (27.32) | 8.1; 8.0 | 0.18; 0.15 | 0.42; 0.42 | 1.30; 1.40 | 17.9 to 18.6 | 7.5 | 2.22; 0.21 |
+| `both10_dyn` (10) | 9.0; 8.9 | 0.14; 0.07 | 0.38; 0.28 | 1.35; 0.80 | 18.2 to 18.9 | 5.0 | 2.25; 0.17 |
+| `nofactors_dyn` (1) | 11.1; 10.3 | 0.16; 0.17 | 0.59; 0.51 | 2.16; 2.04 | 17.4 to 20.8 | 12.7 | 3.46; 0.71 |
+
+`t42_plasim` and `t42_ten` hold the wave as the T21 runs do, with a part at 9.43 years of 0.08 to 0.26 m/s beside steady
+parts of 7.2 to 11.3 m/s. In `t42_stated` the fit puts 2.45 and 1.38 m/s at that period and leaves a residual of 2.66
+and 1.42 m/s: the wave changes through the run's ten years of adjustment, and a record of ten years leaves a drift at
+one period inseparable from that change. The jets follow the form more strongly than at T21: the northern jet reads 10.4
+to 11.3 m/s in `t42_plasim`, 12.1 to 13.0 in `t42_ten` and 15.4 to 20.1 in `t42_stated`, where the three T21 forms hold
+17.4 to 20.8 m/s, and the passing eddies' energy in the north reads 2.63, 3.26 and 5.88 J/kg in year 10 beside 2.22,
+2.25 and 3.46 at T21. In `t42_plasim` the jet still gains 1.0 m/s across the ten years; in `t42_stated` it rises 4.8 m/s
+by year 6 and falls 2.8 m/s by year 10, and the cells' difference ranges over 25.9 × 10⁹ kg/s, where `t42_plasim` and
+`t42_ten` range over 5.9 and 10.3.
+
+**The spectra** [calc]. The kinetic energy by total wavenumber n = 1 to 42 at σ 0.21, 0.44 and 0.86, on fields averaged
+over 298 steps (71.5 hours, T21's interval), as the mean of the yearly spectra of years 6 to 10. The tail ratio on T21's
+wavenumbers is the mean energy at n = 18 to 21 over the mean at n = 8 to 12; the T42 tail ratio takes n = 38 to 42 over
+the same middle; and the three marks of piled energy of `lab/validation/diffusion_sized_spectra_rules.json` are applied
+at n = 42 (a slope over n = 34 to 42 flatter than that over n = 8 to 16 by 1 or more; that slope at or above zero, or
+more energy at n = 42 than at n = 41; a T42 tail ratio at or above 1). The last column lies beyond the rules and was
+formed after the spectra were seen: the turnover time of the smallest wave, a/(42 u) with u the root-mean-square wind
+held in n = 34 to 42, over the time the diffusion of vorticity acts over at n = 42 (0.3 days times the form's factor),
+set beside T21's a/(21 u) over n = 16 to 21.
+
+| Run (size of the time) | Tail ratio on n = 18 to 21, at σ 0.21; 0.44; 0.86 | T42 tail ratio, n = 38 to 42 | Slope over n = 8 to 16 | Slope over n = 17 to 21 | Slope over n = 34 to 42 | E(42)/E(41) | Marks of piled energy | Humidity's tail ratio, n = 38 to 42 | Turnover over the diffusion's time |
+|---|---|---|---|---|---|---|---|---|---|
+| `t42_plasim` (27.32) | 0.587; 0.777; 0.532 | 0.453; 0.573; 0.389 | −1.30; −0.47; −1.13 | −0.15; −0.21; −0.55 | −0.71; −1.09; −0.36 | 0.990; 0.969; 1.129 | none; none; a level or rising tail | 7.23; 1.50; 0.59 | 0.09; 0.10; 0.12 |
+| `t42_ten` (10) | 0.364; 0.628; 0.492 | 0.167; 0.308; 0.257 | −2.16; −0.81; −1.26 | −0.46; −0.47; −0.66 | −2.00; −1.92; −1.30 | 0.934; 0.941; 1.099 | none; none; a level or rising tail | 3.66; 0.83; 0.32 | 0.30; 0.33; 0.39 |
+| `t42_stated` (1) | 0.153; 0.264; 0.406 | 0.007; 0.018; 0.037 | −2.99; −2.22; −1.45 | −1.94; −1.54; −1.04 | −6.43; −6.06; −6.60 | 0.762; 0.807; 0.854 | none; none; none | 0.16; 0.05; 0.03 | 7.95; 7.84; 7.74 |
+| `spinup`, years 16 to 20 (27.32) | 0.720; 0.846; 0.545 | 0.577; 0.653; 0.402 | −0.86; −0.36; −1.10 | −0.04; −0.14; −0.58 | −0.78; −1.06; −0.35 | 1.016; 0.988; 1.123 | a level or rising tail; none; a level or rising tail | 7.67; 1.53; 0.59 | 0.08; 0.10; 0.12 |
+| `pbl_dyn` (27.32), T21 | 0.631; 0.669; 0.828 | | −0.93; −0.54; −0.29 | 0.07; −1.00; −0.04 | | 0.991; 0.924; 1.075 at n = 21 | a level or rising tail; none; a level or rising tail at n = 21 | 2.69; 1.16; 0.84 at n = 18 to 21 | 0.04; 0.04; 0.04 |
+| `both10_dyn` (10), T21 | 0.496; 0.570; 0.716 | | −1.18; −0.69; −0.41 | −0.61; −1.57; −0.53 | | 0.930; 0.938; 1.016 at n = 21 | none; none; a level or rising tail at n = 21 | 2.07; 0.78; 0.56 at n = 18 to 21 | 0.11; 0.12; 0.11 |
+| `nofactors_dyn` (1), T21 | 0.136; 0.223; 0.312 | | −2.15; −1.32; −0.81 | −5.57; −5.48; −4.57 | | 0.678; 0.738; 0.741 at n = 21 | none; none; none at n = 21 | 0.33; 0.13; 0.08 at n = 18 to 21 | 1.44; 1.46; 1.52 |
+
+At T42 the stated times alone leave a tail free of marks, as at T21. `t42_stated` falls with slopes of −6.43, −6.06 and
+−6.60 over n = 34 to 42 against −2.99, −2.22 and −1.45 over n = 8 to 16, each last wavenumber holding 0.76, 0.81 and
+0.85 of the energy of the one before it, where the Earth control at home falls with −6.5 to −5.4 over its last five
+wavenumbers. `t42_ten` falls with −2.00, −1.92 and −1.30 and holds one mark, at σ 0.86, where its last wavenumber holds
+1.10 times the energy of the one before it. `t42_plasim` falls with −0.71, −1.09 and −0.36 and holds the same mark, a
+last step of 1.13; the spin-up's years 16 to 20 under the same form hold it too (1.12), with a second mark at σ 0.21, a
+last step of 1.016. The humidity's variance is piled at σ 0.21 in `t42_plasim` (7.23) and in `t42_ten` (3.66), at σ 0.44
+in `t42_plasim` (1.50), and at no level in `t42_stated` (0.16, 0.05 and 0.03). On T21's wavenumbers each T42 form's tail
+ratio follows its form as the T21 partner's does: 0.587, 0.777 and 0.532 beside 0.631, 0.669 and 0.828 at 27.32 times,
+0.364, 0.628 and 0.492 beside 0.496, 0.570 and 0.716 at ten times, and 0.153, 0.264 and 0.406 beside 0.136, 0.223 and
+0.312 at the stated times, although every T42 form damps the vorticity at n = 21 over 219 days or longer [calc]. The
+energy of the middle wavenumbers moves with the form: at σ 0.21 the mean over n = 8 to 12 reads 0.051, 0.082 and 0.220
+J/kg at 27.32, ten and one times the statement (T21: 0.089, 0.098 and 0.156), so the tail ratios follow the middle as
+well as the tail. The turnover reads 0.09 to 0.12 of the diffusion's time in `t42_plasim`, 0.30 to 0.39 in `t42_ten` and
+7.7 to 8.0 in `t42_stated`, where the Earth control reads 1.0 to 1.7 and the T21 forms 0.04, 0.11 to 0.12 and 1.4 to
+1.5: by this restated measure the Earth control's ratio lies between ten times and the stated times at T42, where at T21
+the stated times hold it.
+
+**Limits.** The start comes first: the three forms branch from a state that still warms 0.20 K a year under +1.61 W/m²,
+with jets that still gain 0.05 to 0.39 m/s a year. `t42_plasim` rises 1.16 K from the spin-up's year 20 to its own year
+10, as much as the forms differ (1.06 and 1.25 K), so each difference is a difference of three approaches to three
+levels. `t42_stated` is read in the middle of a swing: its net flux ranges over 5.9 W/m², its difference from
+`t42_plasim` runs from −1.45 to −1.00 K over years 4 to 10, and its cells still gain; the grade `between` holds in year
+10 and would have read otherwise in year 7. The T42 runs stand 3.5 to 6.2 K colder than their T21 partners and come from
+a cold start where those come from a settled warm one, so the comparison of grids mixes the grid with the state; the T21
+runs' own lines size that and settle none of it. One realization of each form. The model's own diffusion at T42 is of
+fourth order from wavenumber 17 where T21 holds second order from wavenumber 16, and the four times move together by one
+factor with the top friction at its lengths. The surface is T21's carried to the finer grid, so the finer relief and
+coasts stay out of the test. `lwcorr.dat` was fitted on a T21 state and its standing on the colder T42 states is unread;
+from a cold start the common offset by which risk 3 of the sizing note would show is unreadable. The step, the share of
+the rain outside the convection scheme (0.33 at T42 beside 0.23 under PlaSim's conversion) and the boundary layer's
+constants change or stay with the grid apart from the diffusion. The turnover at T42 was restated after the spectra were
+seen, and each spectrum is formed on fields averaged over 71.5 hours. The clear-sky codes hold one step in 298 (C29),
+the humidity is a held field (A10) and the relative humidity is reckoned over liquid at every temperature (B20).
+
+**What the test says for the held choice** [int]. The test was sized to tell whether the stated times' cooling and
+drying at T21 are the coarse grid's. Its forms part, so it names no reference. It shows two things. All three T42 forms
+are colder than any T21 form and drier in the middle air, with cells of 73 to 89 × 10⁹ kg/s where the T21 forms hold 51
+to 78. And the dependence on the diffusion breaks between other forms: at T21 the stated times stand alone, 2.82 K below
+a pair 0.28 K apart, and at T42 PlaSim's conversion stands alone, 1.06 and 1.25 K above a pair 0.19 K apart. In the days
+over which the vorticity is damped at the truncation, the break lies between 8.2 and 3.0 days at T42 and between 11 and
+1.1 days at T21, under diffusions of different order. For the three forms at T21, as this record sees it:
+
+- The stated times gain the most. The readings that set them apart at T21, a middle air near 0.38 and cells of 68 and 78
+  × 10⁹ kg/s, are met or passed by every T42 form (0.31 to 0.36; 73 to 89), the form under PlaSim's conversion included,
+  and the T42 run at the stated times stands on its T21 partner's own lines. Their cost beside PlaSim's conversion falls
+  from 2.82 K to 1.06 K in year 10, and they alone keep a tail free of marks on both grids. They give up what they gave
+  up before, 2.82 K at T21 with a net loss of 3.8 W/m² still standing, and at T42 their turnover reads 7.7 to 8.0 of the
+  diffusion's time, past the Earth control's 1.0 to 1.7 by a measure restated after the fact.
+- Ten times lose their reason. By section 39's grading they could stand because they held the T21 climate within 0.28 K
+  of PlaSim's conversion; at T42 they stand 1.25 K below it and 0.19 K from the stated times, with the middle air 0.042
+  drier, while they keep a rising last wavenumber at σ 0.86 and the humidity's variance piled at σ 0.21 (3.66). Their
+  nearness to the baseline is therefore a property of the T21 grid, and the size has no anchor on either grid. They keep
+  A15 corrected.
+- 27.32 times, the rates as they have acted, give up the most. At T21 they hold the moistest middle air and the weakest
+  cells, furthest from every T42 form; at T42 they stand apart from both forms under patch 23's conversion and keep
+  marks of piled energy (a last step of 1.13 at σ 0.86; the humidity's variance at 7.23 and 1.50 at σ 0.21 and 0.44).
+  They keep the warmest climate of the three on both grids, and A15 stands with them.
+
+The limits above bound this reading: the T42 runs are unsettled and 3.5 to 6.2 K colder than their T21 partners, and the
+choice stays the author's.
+
+**What would firm it** [prop]. Nothing is started; each step waits on the author's word. Costs are for the compute
+machine, from the times and sizes measured here.
+
+- A continuation of the three T42 forms from year 10 to year 20, side by side on 4 processes each at the measured 42
+  minutes a model year: 7.0 hours of run time (7.4 with the driver's readings) and 54 GB, with 574 GB free now. It would
+  say whether the swing of `t42_stated` ends, whether the two forms under patch 23's conversion stay together, and what
+  level each form heads for. With the machine otherwise free and 8 processes to each form, a rate unmeasured side by
+  side, the time falls toward the 3.6 hours of a run alone on 8 processes.
+- The same protocol at T21: a cold start, a spin-up of 20 years under PlaSim's conversion with the layer, and the three
+  forms for ten years from its last restart. About one hour (the spin-up in 25 minutes on 16 processes at the profile's
+  74.5 s a model year, the forms in 35 minutes side by side) and 14 GB, after the driver takes its truncation, step and
+  surface as arguments, with their tests. It would give each T42 form a T21 partner from a cold start, read in the same
+  years, and so separate the grid from the start: the first limit of this record.
+- The fourth run of the sizing note's risk 4: T42 with T21's damping on the shared scales (`NDEL` 2 and `NHDIFF` as
+  namelist entries), ten years from the spin-up's last restart, 2.7 hours alone on 16 processes or 5.3 on 4, and 18 GB,
+  with its rules fixed first. It would separate the grid from the diffusion on the scales the two grids share.
+
+Three matters go to the author: the damping's form at T21, on which this record reads the test as speaking for the
+stated times within the limits stated; which of the three steps, if any, comes first; and what the lab takes from a T42
+configuration that heads for about 293 K at the sunlight scale's bound of 1.00, 7 K below the design temperature, where
+the T21 configuration under the same form heads for 296.3 K.
+
+**Cost of the reading.** Stored output only, no model run and no build. On the compute machine, at a one-minute load of
+0.23 beforehand: the yearly, spectral and wind reductions of the 50 year files in 49 s on 8 processes at nice 10 (0.9 GB
+written under agents/finer_grid), with trials of 4 s on one process beforehand, among them the restated spectra script
+on year 10 of `pbl_dyn`, which returned the stored T21 spectrum exactly; the integrity and the reading scripts in under
+a minute on one process. The T21 values of this section were formed again from the T21 runs' stored reductions by the
+routines that formed the T42 values, and return the rules' own T21 figures. The record was formed on the laptop in
+seconds. The scripts lie outside the Git tree, in agents/finer_grid/scripts on the compute machine, at the hashes that
+`lab/validation/finer_grid.json` records.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

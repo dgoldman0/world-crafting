@@ -118,6 +118,12 @@ rain_evaporation = "gamma"                     # 14: NEVAPPREC. "gamma" keeps th
                                                # RDROP_RHOEXP and RDROP_STEP), reading the fall law of the scenario's
                                                # air from lab_rain_law.txt in the run's folder. The released model's
                                                # evaporation stays the default until the Earth control's test (PLAN.md)
+level_presets = "released"                     # rainmod's presets by level count (rainini). "released" refuses a
+                                               # generated level set that would run on another preset than the
+                                               # released ten's at its truncation; "by_count" lets it run on the
+                                               # preset of its own count: at T42 the gamma of 0.01 that every count
+                                               # but ten keeps, as every count keeps it at T21. Under patch 14 gamma
+                                               # still sets the falling snow's sublimation (design/gcm_finer_grid.md)
 wind_10m = true                                # 17: NWIND10. true writes the wind at 10 m, codes 165 and 166 (uas and
                                                # vas to ExoPlaSim's postprocessor), each a mean since the last output:
                                                # the lowest level's wind brought down Geleyn's profile through the
