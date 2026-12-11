@@ -4121,6 +4121,1321 @@ as the next step; each run named here waits on the author's word. Three would ea
 - A continuation of this run, about 3 minutes a model year: it would show whether the run stays without a break beyond
   one period of the old beat, and where it settles.
 
+## 35. The baseline under the common clock: `fixed` on the physics' step, 10 December 2026
+
+From 10 December 2026 every GCM run of the Open Moon's own configuration steps its dynamics by the physics' step
+(`lab/studies/open-moon.toml`; defect A14), and section 34 left two things joined: the step's own share of the cooling
+and the three settings' share under one clock. One run separates them and gives the later runs their baseline: section
+27's `fixed` with `NDYNSTEP = 1` and nothing else changed, the same start, build of 27 patches, table (rows held
+fixed, 2552a2e0…95e5, `NLWCEXP = 0`), sunlight scale of 1.00 and year-end rule, for ten model years. The run is
+`fixed_dyn`. With `fixed`, `nofactors` (section 31) and `nofactors_dyn` (section 34) it closes a square of two steps
+by two sets of settings. Its rules were committed alone before it started (`53eef89`; the readings in
+`lab/validation/baseline_clock.json`). Lab code and model code are unchanged.
+
+**Integrity** [code; calc]. The folder differs from that of `fixed` in `plasim_namelist` alone, by the one line of
+`NDYNSTEP`. In each of the ten years the diagnostic output echoes `NDYNSTEP = 1`, NDAMPTIME = 0, TFRC = 1728000 and
+8640000 on the two top levels and 0 below, NPBL = 0, NPBLCG = 1, NPBLENT = 1, ZICEWF = 1 and ZICERF = 1 on each of the
+fifteen levels, NLWCORR = 1, NLWCEXP = 0 and GSOL0 = 1236.1201775833852, and prints a dynamics step of 1800.000 s
+beside a timestep of 30.000 minutes (integrity.py; out/fixed_dyn_integrity.json); `fixed` printed 1650.763 s. The ten
+segments ended with exit status 0 and no Abort_Message, and every field read is finite. No yearly mean of a cell holds
+snow or sea ice. The coldest surface of any output falls from 290.2 K in year 1 to 286.6 K in year 10. The oscillation
+study's seven scripts stand in agents/baseline_clock/hunt/scripts at the hashes of its record; its reductions read the
+ten raw files, 120 records each, with every field finite and no sea ice or snow, and their global yearly means agree
+with this work's yearly reductions within 5e-7 K, 5e-7 W/m² and 0.0005 of relative humidity.
+
+**The course** [code; calc]. The rule asked for a higher scale in every year and the bound held the run at 1.00. The
+three differences of the surface are differences of runs: the step on the baseline, this run less `fixed`; the three
+settings under the physics' step, `nofactors_dyn` less this run; and the three settings under PlaSim's step,
+`nofactors` less `fixed`.
+
+| Year | `fixed`: surface, K; net flux at the top, W/m² | This run: surface, K; net flux, W/m² | `nofactors`: surface, K; net flux, W/m² | `nofactors_dyn`: surface, K; net flux, W/m² | The step on the baseline, K | The three settings under the physics' step, K | The three settings under PlaSim's step, K | Relative humidity at σ 0.437, 90° S to 60° S: `fixed`; this run | This run: rain, mm/day; vapour, kg/m² |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 300.72; −4.61 | 300.59; −5.35 | 300.89; −6.56 | 300.76; −7.32 | −0.13 | +0.17 | +0.17 | 0.45; 0.47 | 2.54; 268 |
+| 2 | 300.22; −3.81 | 300.00; −3.87 | 300.29; −5.57 | 300.03; −6.20 | −0.22 | +0.04 | +0.07 | 0.44; 0.46 | 2.50; 253 |
+| 3 | 299.80; −3.09 | 299.57; −3.00 | 299.63; −5.18 | 299.28; −5.82 | −0.23 | −0.29 | −0.17 | 0.45; 0.47 | 2.46; 244 |
+| 4 | 299.46; −2.07 | 299.18; −2.27 | 299.02; −4.38 | 298.54; −5.10 | −0.28 | −0.64 | −0.45 | 0.46; 0.48 | 2.44; 238 |
+| 5 | 299.23; −2.00 | 298.91; −1.66 | 298.57; −3.14 | 297.85; −4.93 | −0.32 | −1.06 | −0.66 | 0.46; 0.48 | 2.43; 234 |
+| 6 | 299.03; −1.30 | 298.72; −1.45 | 298.17; −3.33 | 297.19; −4.46 | −0.31 | −1.53 | −0.86 | 0.46; 0.48 | 2.39; 230 |
+| 7 | 298.87; −1.04 | 298.57; −1.29 | 297.44; −7.38 | 296.53; −4.71 | −0.30 | −2.04 | −1.44 | 0.47; 0.47 | 2.37; 226 |
+| 8 | 298.76; −0.91 | 298.41; −1.45 | 296.32; −8.19 | 295.87; −4.25 | −0.36 | −2.54 | −2.45 | 0.48; 0.47 | 2.34; 222 |
+| 9 | 298.66; −0.85 | 298.19; −1.46 | 295.17; −8.14 | 295.27; −4.09 | −0.47 | −2.92 | −3.49 | 0.48; 0.45 | 2.33; 219 |
+| 10 | 298.55; −0.73 | 298.00; −1.18 | 294.13; −6.90 | 294.69; −3.83 | −0.56 | −3.30 | −4.42 | 0.48; 0.47 | 2.35; 216 |
+
+The run follows `fixed` from below: −0.13, −0.22, −0.23, −0.28, −0.32, −0.31, −0.30, −0.36, −0.47, −0.56 K by year.
+Its surface cools 0.60, 0.43, 0.39, 0.28, 0.19, 0.15, 0.17, 0.22, 0.19 K from each year to the next, where `fixed`
+cooled 0.50, 0.42, 0.34, 0.23, 0.20, 0.15, 0.11, 0.10, 0.11 K; its net flux rises from −5.35 to −1.45 W/m² by year 6
+and then stays between −1.46 and −1.18 W/m². No year shows a break. The square separates what section 34 left joined.
+The step's own share of the surface is small and grows slowly, −0.13 K in year 1 and −0.56 K in year 10. The three
+settings' share is large under either step: −3.30 K under the physics' step in year 10 and −4.42 K under PlaSim's, the
+difference being the break that the old clock set off in year 7. Under PlaSim's step the settings' share stayed within
+0.86 K for six years; under the physics' step it reads −1.53 K in year 6, so the steady cooling of the three settings
+starts earlier under the common clock and runs without the swing.
+
+**The predictions** [calc]. Eight were fixed with their thresholds before the run; six hold and two fail.
+
+| Prediction | Predicted; expected | Found | Outcome |
+|---|---|---|---|
+| 1. The step's own share: year 10 below `fixed` | 0.2 to 1.0 K; 0.53 to 0.57 K from A14's sizing | 0.56 K (298.00 K) | Holds |
+| 2. The baseline's response: its own line over years 3 to 10 | 1.3 to 2.5 W/m² per kelvin; 1.6 to 2.1 | 1.06 W/m² per kelvin (correlation −0.90) | Fails |
+| 3. The three settings under one clock: `nofactors_dyn` below this run in year 10 | At or beyond 2.5 K; 3.29 to 3.33 K | 3.30 K | Holds |
+| 4. No break and a moist south: the net flux's yearly change, years 4 to 10; relative humidity at σ 0.437, 90° S to 60° S, years 5 to 10 | At most 1.5 W/m²; at or above 0.40 | +0.73; +0.61; +0.21; +0.16; −0.15; −0.02; +0.28 W/m²; 0.48; 0.48; 0.47; 0.47; 0.45; 0.47 | Holds |
+| 5. No drift at the old clock: the part of the polar wave drifting once in 9.43 years, 86° N and 86° S | At or below 0.6 m/s; 0.1 to 0.3 m/s | 0.13 and 0.13 m/s (`fixed` 1.22 and 1.20) | Holds: the baseline's own swing is absent |
+| 6. The jet and the cells: `jet.north` in years 1 to 10; the range of `cell.diff` | At or above 15 m/s; below 15 × 10⁹ kg/s | 18.1 to 19.2 m/s; 6.7 × 10⁹ kg/s | Holds |
+| 7. The clear sky's rate: its outgoing infrared per kelvin of cooling, years 1 to 10 | 1.2 to 1.9 W/m² per kelvin; 1.4 to 1.7 | 1.36 W/m² per kelvin | Holds |
+| 8. The baseline at full light: the rule and the band; the level by its own line | A higher scale asked each year, the scale at 1.00, the run below the band; 297.2 to 298.2 K | As predicted; 297.07 K | Holds in the rule and the band; fails in the level |
+
+**The two shares** [calc]. The step's own share, this run less `fixed`, runs −0.13, −0.22, −0.23, −0.28, −0.32, −0.31,
+−0.30, −0.36, −0.47, −0.56 K by year and reads −0.56 K in year 10; prediction 1 holds, inside 0.2 to 1.0 K and at the
+0.53 to 0.57 K expected. The three settings' share under the physics' step, `nofactors_dyn` less this run, runs +0.17,
++0.04, −0.29, −0.64, −1.06, −1.53, −2.04, −2.54, −2.92, −3.30 K and reads −3.30 K in year 10; prediction 3 holds,
+beyond 2.5 K and at the expected 3.29 to 3.33 K. The two add to the −3.86 K of section 34. Under PlaSim's step the
+three settings' share ran +0.17, +0.07, −0.17, −0.45, −0.66, −0.86, −1.44, −2.45, −3.49, −4.42 K: there the break
+added 1.12 K to it by year 10, and without the break the share grows from the third year on, by 0.35 to 0.51 K a year.
+Over years 9 and 10 the step's share of the rain is −0.027 mm/day, inside twice the yearly spread, and the settings'
+−0.348 mm/day; of the cloud's shortwave effect −0.43 and −3.71 W/m²; of its longwave effect −0.17 and −1.01 W/m²; of
+the vapour column −9.9 and −52.5 kg/m².
+
+**The response and the clear sky** [calc; int]. Prediction 2 fails. The baseline's own line over years 3 to 10 is
+formed at 1.06 W/m² per kelvin (correlation −0.90), below the 1.3 that the rules set and beside the 1.88 of `fixed`
+(correlation −0.98) and the 0.38 of `nofactors_dyn`. The line of `fixed` bends less: between years 1 and 10 the net
+flux gains 1.61 W/m² per kelvin of cooling in this run and 1.79 in `fixed`, so the two baselines part in their later
+years, where this run's net flux reads −1.45, −1.29, −1.45, −1.46, −1.18 W/m² over years 6 to 10 while `fixed` rose
+from −1.30 to −0.73 W/m². By the rules' grading the step itself weakens the baseline's response, a cost of the
+standard on the baseline: 0.82 W/m² per kelvin by the lines, 1.18 K in the level they read. Of the distance between
+the 1.88 of `fixed` and the 0.38 of `nofactors_dyn`, the lines give 0.82 W/m² per kelvin to the step and 0.68 to the
+three settings; by the gains between years 1 and 10, 1.79, 1.61 and 0.57 W/m² per kelvin in the three runs, the step
+holds 0.18 and the settings 1.03. The weak response therefore belongs to both, in parts that the two readings divide
+unlike. Prediction 7 holds: the clear sky's outgoing infrared falls 3.53 W/m² over 2.59 K, 1.36 W/m² per kelvin,
+inside 1.2 to 1.9 and a little under the 1.4 to 1.7 expected; `fixed` reads 3.37 W/m² over 2.17 K, 1.55, and
+`nofactors_dyn` 6.05 W/m² over 6.07 K, 1.00. The clear sky's outgoing infrared between years 1 and 10: `fixed` 242.95
+to 239.58 W/m², 3.37 W/m² over 2.17 K of surface cooling, 1.55 W/m² per kelvin; this run 242.95 to 239.42 W/m², 3.53
+W/m² over 2.59 K, 1.36 W/m² per kelvin; `nofactors_dyn` 6.05 W/m² over 6.07 K, 1.00; `nofactors` 3.26 W/m² over 6.76
+K, 0.48, across its break. By the least-squares line over years 3 to 10 the four read 1.63, 1.25, 0.95 and −0.02 W/m²
+per kelvin. The all-sky outgoing infrared falls 2.75, 2.34 and 1.29 W/m² per kelvin in `fixed`, this run and
+`nofactors_dyn`. The clear sky of the baseline keeps most of its rate under the physics' step, and the rate near 1.0
+belongs to the three settings.
+
+| Run | Own line over years 3 to 10, W/m² per kelvin; correlation; its level, K | Net flux's gain per kelvin, years 1 to 10, W/m² | Clear-sky outgoing infrared: years 1; 10, W/m²; fall over the surface's cooling | Per kelvin: between years 1 and 10; by the line over years 3 to 10 | All-sky outgoing infrared per kelvin |
+|---|---|---|---|---|---|
+| `fixed` | 1.88; −0.98; 298.25 | 1.79 | 242.95; 239.58; 3.37 W/m² over 2.17 K | 1.55; 1.63 | 2.75 |
+| `fixed_dyn` | 1.06; −0.90; 297.07 | 1.61 | 242.95; 239.42; 3.53 W/m² over 2.59 K | 1.36; 1.25 | 2.34 |
+| `nofactors` | unformed | −0.05 | 242.53; 239.27; 3.26 W/m² over 6.76 K | 0.48; −0.02 | 0.44 |
+| `nofactors_dyn` | 0.38; −0.96; 284.63 | 0.57 | 242.55; 236.50; 6.05 W/m² over 6.07 K | 1.00; 0.95 | 1.29 |
+
+**Years 9 and 10 of the four runs** [calc].
+
+| Years | Surface, K: globe; land; sea | Net flux at the top; absorbed sunlight; outgoing infrared, W/m² | Clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | Cloud cover; above σ 0.4 | Vapour, kg/m² | Rain, mm/day: globe; land; sea | Evaporation, mm/day: globe; land; sea |
+|---|---|---|---|---|---|---|---|
+| `fixed`, 9 and 10, at 1.00 | 298.61; 296.73; 301.61 | −0.79; 216.29; 217.07 | 239.68; 22.60; −28.02 | 0.474; 0.423 | 227.5 | 2.37; 2.59; 2.02 | 2.36; 1.81; 3.25 |
+| This run, 9 and 10, at 1.00 | 298.09; 296.15; 301.21 | −1.32; 215.77; 217.09 | 239.53; 22.44; −28.45 | 0.478; 0.425 | 217.6 | 2.34; 2.60; 1.93 | 2.33; 1.79; 3.20 |
+| `nofactors`, 9 and 10, at 1.00 | 294.65; 292.27; 298.48 | −7.52; 213.63; 221.15 | 240.26; 19.11; −29.87 | 0.440; 0.374 | 157.7 | 2.07; 2.25; 1.77 | 2.02; 1.46; 2.92 |
+| `nofactors_dyn`, 9 and 10, at 1.00 | 294.98; 292.71; 298.63 | −3.96; 211.43; 215.39 | 236.82; 21.43; −32.17 | 0.482; 0.417 | 165.1 | 1.99; 2.12; 1.79 | 1.97; 1.41; 2.88 |
+| The step on the baseline: this run less `fixed` | −0.51; −0.58; −0.40 | −0.53; −0.52; +0.02 | −0.15; −0.17; −0.43 | +0.004; +0.002 | −9.9 | −0.03; +0.01; −0.09 | −0.03; −0.02; −0.05 |
+| The three settings under the physics' step: `nofactors_dyn` less this run | −3.11; −3.44; −2.57 | −2.64; −4.34; −1.70 | −2.70; −1.01; −3.71 | +0.005; −0.009 | −52.5 | −0.35; −0.48; −0.14 | −0.36; −0.38; −0.32 |
+| Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03; 0.08; 0.07 | 0.04; 0.07; 0.02 |
+
+Beside `fixed` this run is 0.51 K colder over years 9 and 10 (0.58 K over land, 0.40 K over sea) and its net flux 0.53
+W/m² lower: it absorbs 0.52 W/m² less sunlight, with a cloud's shortwave effect 0.43 W/m² stronger, and sends the same
+infrared to space (+0.02 W/m²) from a surface half a kelvin colder. It holds 9.9 kg/m² less vapour, and its rain
+differs by −0.027 mm/day over the globe, inside twice the yearly spread, with −0.088 mm/day over sea. The cover by
+level stays within 0.005 of `fixed` on every level. Beside this run `nofactors_dyn` is 3.11 K colder, absorbs 4.34
+W/m² less sunlight under a shortwave effect 3.71 W/m² stronger, rains 0.35 mm/day less and holds 53 kg/m² less vapour.
+The relative humidity at σ 0.437 between 90° S and 60° S stays between 0.45 and 0.48 through the ten years, as in
+`fixed` (0.44 to 0.48), and no band's net flux moves by more than 1.4 W/m² from one year to the next from year 4 on.
+No yearly mean of a cell holds sea ice or snow.
+
+| Level, σ | Cloud cover: `fixed`; this run; `nofactors_dyn` | Temperature, K: `fixed`; this run; `nofactors_dyn` |
+|---|---|---|
+| 0.038 | 0.017; 0.017; 0.018 | 163.9; 163.3; 159.2 |
+| 0.119 | 0.251; 0.249; 0.233 | 188.2; 187.5; 181.4 |
+| 0.211 | 0.177; 0.181; 0.195 | 216.4; 215.5; 208.4 |
+| 0.317 | 0.059; 0.059; 0.070 | 240.4; 239.6; 232.7 |
+| 0.437 | 0.016; 0.017; 0.020 | 259.0; 258.3; 252.3 |
+| 0.567 | 0.002; 0.002; 0.004 | 272.1; 271.6; 266.6 |
+| 0.686 | 0.002; 0.003; 0.003 | 280.0; 279.5; 275.5 |
+| 0.768 | 0.013; 0.012; 0.036 | 284.6; 284.1; 280.3 |
+| 0.818 | 0.028; 0.028; 0.049 | 287.4; 287.0; 283.3 |
+| 0.855 | 0.028; 0.029; 0.039 | 289.6; 289.2; 285.6 |
+| 0.889 | 0.022; 0.023; 0.032 | 291.5; 291.1; 287.7 |
+| 0.924 | 0.020; 0.022; 0.033 | 293.3; 292.9; 289.6 |
+| 0.954 | 0.011; 0.012; 0.007 | 294.8; 294.4; 291.2 |
+| 0.977 | 0.005; 0.005; 0.002 | 296.1; 295.6; 292.5 |
+| 0.994 | 0.004; 0.005; 0.006 | 296.7; 296.2; 293.1 |
+
+**The winds** [calc]. The oscillation study's reduction scripts, copied unchanged and held to their recorded hashes,
+read this run's raw output; the earlier runs' figures are the study's own.
+
+| Run | Polar wave at σ 0.119, 86° N; 86° S: the part drifting once in 9.43 years, m/s | Its steady part, m/s | Range of the wave's size, m/s | Northern jet, `jet.north`, years 1 to 10, m/s | Range of the cells' difference, 10⁹ kg/s | Northern; southern cell in year 10, 10⁹ kg/s |
+|---|---|---|---|---|---|---|
+| `fixed` | 1.22; 1.20 | 6.3; 9.7 | 2.63; 2.81 | 17.1 to 18.2 | 9.45 | 45; 51 |
+| `fixed_dyn` | 0.13; 0.13 | 7.9; 8.3 | 1.07; 1.00 | 18.1 to 19.2 | 6.72 | 47; 51 |
+| `nofactors` | 6.00; 11.26 | 11.2; 2.7 | 14.96; 9.01 | 4.2 to 22.1 | 139.72 | 54; 117 |
+| `nofactors_dyn` | 0.16; 0.17 | 11.1; 10.3 | 2.16; 2.04 | 17.4 to 20.8 | 12.74 | 68; 78 |
+
+Prediction 5 holds: the part of the polar wave that drifts once in 9.426 years reads 0.131 m/s at 86° N and 0.128 m/s
+at 86° S, against a bound of 0.6 m/s, the 1.22 and 1.20 of `fixed` and the 0.13 and 0.20 of the baseline under the
+physics' step and the earlier table; with a third part at the orbit's year the fit gives 0.132 and 0.128 m/s. By the
+rules the baseline's own weak swing is absent under the fix. The ranges of the running yearly mean agree: the wave's
+size ranges over 1.07 and 1.00 m/s at the two poles where `fixed` ranged over 2.63 and 2.81, the cells' difference
+over 6.72 × 10⁹ kg/s against 9.45, and the passing eddies' energy in the north over 0.15 J/kg against 0.40; the jets
+range over 1.34 and 1.00 m/s, as in `fixed` (1.20 and 1.06). On the sixths themselves the wave holds 0.96 and 1.02 m/s
+fixed in the dynamics' frame under the physics' step, a part that meets the Sun once an orbit, beside a steady part of
+7.88 and 8.26 m/s. Prediction 6 holds: the northern jet reads 18.1 to 19.2 m/s through the ten years, where `fixed`
+read 17.1 to 18.2. The two cells of the baseline keep their size under the fix, 47 and 51 × 10⁹ kg/s in year 10
+against 45 and 51, where the three settings hold 68 and 78.
+
+**The baseline at full light, and for later runs** [calc; int]. The year-end rule asked for a higher scale in every
+year, by 0.022 to 0.069, and the bound held the scale at 1.00; year 10 stands 2.31 K below 300.31 K, outside the band.
+Those two parts of prediction 8 hold; its third fails: the level by the run's own line is 297.07 K, 3.24 K below the
+design temperature, where 297.2 to 298.2 K was predicted, and the borrowed feedbacks of 0.80 to 1.88 W/m² per kelvin
+give 296.5 to 297.4 K. For 300.31 K the tenth year implies a scale of 1.017 to 1.028, beyond the shield's light, a
+calculation. Under the common clock the baseline therefore stands and heads about half a kelvin to a kelvin further
+from the design temperature than `fixed`, which headed for 298.25 K. `fixed_dyn` is the baseline of the Open Moon's
+GCM runs under the common clock at full light and under the fitted table: 298.00 K in year 10 (298.09 K over years 9
+and 10), 2.34 mm/day of rain (2.60 over land, 1.93 over sea), a cover of 0.478, 22.44 and −28.45 W/m² of the cloud's
+two effects and 218 kg/m² of vapour. It runs without a break (prediction 4 holds: yearly changes of the net flux of
++0.73, +0.61, +0.21, +0.16, −0.15, −0.02, +0.28 W/m² from year 4 on; relative humidity at σ 0.437 between 90° S and
+60° S of 0.48, 0.48, 0.47, 0.47, 0.45, 0.47 in years 5 to 10), and it keeps its jet and its cells (prediction 6 holds:
+the northern jet at 18.1 to 19.2 m/s, the cells' difference ranging over 6.7 × 10⁹ kg/s). It is a baseline in
+adjustment: it cools 0.19 K in its last year where `fixed` cooled 0.11 K.
+
+**The grading and its reading** [int]. By the rules: predictions 1, 3 and 7 hold and prediction 2 fails, so the grade
+is the second, prediction 2 or 7 failing, in its part on the response: the step itself weakens the baseline's response
+as its own line reads it, a cost of the standard on the baseline, handed back with its size (1.88 to 1.06 W/m² per
+kelvin; a level 1.18 K lower). The other statements of the first grade stand: the step's own share is small (0.56 K),
+the cooling belongs to the three settings (3.30 K under one clock), and the clear sky keeps its rate. Prediction 5
+holds, so no drift at the old clock remains. Predictions 4 and 6 hold; prediction 8 holds in its rule and its band and
+fails in its level, with prediction 2. The common clock costs the baseline about half a kelvin in ten years and leaves
+it settling more slowly: its net flux stops rising after year 6 while it still cools about 0.2 K a year, and the line
+that follows reads a level about a kelvin below that of `fixed`. Between the first and the last year the two
+baselines' net fluxes gain 1.61 and 1.79 W/m² per kelvin, so the difference lies in the later years, and ten years
+leave it an estimate. Whether a part of the difference in the later years is the swing of `fixed` itself, whose
+drifting wave of 1.2 m/s is absent here, is unread.
+
+**Limits.** One realization of the run, ten model years from one start; the yardstick is `base`'s spread under another
+table. All four runs are still adjusting in year 10, so each share is a difference of adjusting runs, and each line
+over years 3 to 10 an estimate; the refit run's line read its level 0.9 K low. Ten model years hold one period of the
+old beat; later years are unread. The three settings change together between the two baselines and the two other runs.
+The table's test is outside the approval, so the table's standing on this run's state is unread. The clear-sky codes
+hold one step in 143 (C29), the humidity is a held field (A10) and the relative humidity is reckoned over liquid at
+every temperature (B20).
+
+**What follows for the Open Moon's design run** [int; prop]. The square assigns the readings of section 34. The
+cooling of the configuration at full light under the fitted table belongs to the three settings: 3.3 K in year 10
+under one clock, growing 0.3 to 0.5 K a year. The weak response belongs to both: by the lines the step lowers the
+baseline's from 1.88 to 1.06 W/m² per kelvin and the three settings lower it further to 0.38, while between years 1
+and 10 the step's part is 0.18 and the settings' 1.03 W/m² per kelvin. The step's own share of the surface is the half
+kelvin that A14's sizing gave. `fixed_dyn` is the baseline for later Open Moon GCM runs under the standard of 10
+December; beside 300.31 K it stands 2.3 K low in year 10 and heads for about 297 K by its own line, where `fixed`
+headed for 298.2 K. Two matters go to the author:
+
+- The standard's cost on the baseline: under the physics' step the baseline's own line reads 1.06 W/m² per kelvin
+  against 1.88 and a level 1.2 K lower, where the gains between years 1 and 10 differ by 0.18 W/m² per kelvin alone.
+  The options: keep the standard, with `fixed_dyn` as the baseline and this cost stated (no machine cost); or read the
+  level more firmly first by a continuation of `fixed_dyn` to year 20, about 31 minutes on 4 processes and 2.7 GB,
+  which would settle whether the slower settling lasts.
+- Whether the corrected damping and the nonlocal boundary layer stand in the design run at full light, now that their
+  cooling of 3.3 K stands under one clock: the question of sections 31 and 34, with the same options.
+
+The table's test lies outside this run's approval and is left out; it waits on the author's word. The same rows held
+at the top of the end state of `fixed`, half a kelvin warmer. No run is proposed as the next step; each run named here
+waits on the author's word. Three would each settle a part:
+
+- A continuation of `fixed_dyn` to year 20: about 31 minutes on 4 processes and 2.7 GB.
+- The two settings apart under the physics' step, the corrected damping alone and the nonlocal boundary layer alone:
+  two runs of ten model years, about 31 minutes and 2.7 GB each.
+- The table's test on this run's state: about 3.5 minutes and 15.7 GB for the rerun with snapshots and 8 to 14 minutes
+  for the reference pass.
+
+## 36. The clear sky's weak response on the runs' own columns, 10 December 2026
+
+Section 34's run `nofactors_dyn` cools 6.07 K in ten years while its clear-sky outgoing infrared falls 6.05 W/m², 1.0
+W/m² per kelvin, where the reference gives 1.75 to 1.79 W/m² per kelvin on the known column between 270 and 300 K.
+That weakness belongs either to the columns, as the model produced them, or to the scheme with its table, whose error
+against the reference would then move as the columns leave the state the table was fitted on. This section passes the
+runs' own columns through the off-line copy of PlaSim's longwave and through the reference radiation model, at years 1
+and 10 of four runs under the table of rows held fixed: `nofactors_dyn`, `fixed`, `nofactors` and `fixed_dyn`, the
+baseline on the physics' step, whose ten years ended while this reading ran. The rules were committed alone before any
+column was computed (`130a4d0`; `lab/validation/clear_sky_response_rules.json`, with the readings in
+`clear_sky_response.json`). No model ran. The lab gains one module, `python/climate/gcm/longwave_response.py`, which
+forms the mixed columns and the parts of a change, with its tests.
+
+**The rules** [read]. For a run and a year, M is the model's own clear-sky outgoing infrared (code 104); C the copy
+with the curved air's escape and the run's table; S the copy with the table and without the escape; A = C − S, the
+curved air's escape; R the reference, the correlated-k model under the power lay-out on eight sublayers; and E = R −
+S, positive where the scheme with its table sends too little to space. The verdict rests on D = E(year 10) − E(year 1)
+in `nofactors_dyn`, the fall of S less the fall of R. Where D stays within 1.0 W/m², twice the 0.5 W/m² taken as the
+reference's uncertainty of a change, the weak response is the columns' and the table stands; where it reaches 2.5
+W/m², the lab's bound for a table at the top, the response is the scheme's and the table is refitted or extended
+before a further run is read for the design temperature; between the two, or where the closure C − M over every column
+passes 0.3 W/m² or the standard error of D passes 0.3 W/m², the verdict is undecided. M, C and S are formed on every
+column of a year; the reference is passed on a sample of 2,048 columns, each cell of the grid once over 17 records
+spread through the year, with the same cells and records in both years.
+
+**The states and the closure** [calc; int]. A record's clear-sky codes belong to its last step, so the state at that
+step is an estimate: the surface temperature from code 107, the air temperature and the surface pressure as the mean
+of the record and the next, and the humidity renewed 3 steps before the step. The rules placed that humidity in the
+record's own field, as the lab's reader does, and on those states the closure failed: C − M read +0.61 and +0.65 W/m²
+in years 1 and 10 of `nofactors_dyn` and 0.60 to 0.70 W/m² in the forty years of the four runs, with 10.6 to 11.2 W/m²
+root mean square by column. By record the whole offset lay in the first record of each yearly segment, +86.3 and +73.1
+W/m², whose humidity gives a vapour column of 6.2 kg/m² beside the 295.2 of code 230; the records after it averaged
+−0.12 and +0.04 W/m². Defect A10 records the cause: the mean output adds the held humidity at every step and the
+restart leaves it out, so that with a renewal 3 steps before each record's last step a record holds 139 parts in 142
+of the field renewed 146 steps before its last step, and a segment's first record 3 parts in 142 of its vapour. The
+field the rules name therefore fills the record after. The states were formed again with it, 118 a year on the same
+sample of records and cells, and the sixteen passes were repeated. On this second form C − M reads −0.06 and −0.06
+W/m² (1.76 and 1.72 by column), the falls of C and M agree within 0.004 W/m², and the forty years of the four runs
+close between −0.09 and −0.04 W/m². The closure holds, and the verdict is read on the second form. Two readings stand
+beside it: the first form's, and that of the state at each year's last step, rebuilt from the year's restart with the
+last record's codes, one step of 2,048 columns on which C − M reads −0.04 and −0.09 W/m² (0.65 and 1.13 by column).
+The reader's branch that took a record's own field (`longwave_state.nearest_renewal`) was a defect of the lab's code,
+found here and fixed in the commit that follows the reading (defect log C30). Its default refuses a lunar run, the
+lunar readings of sections 22 to 25, 27 and 29 stand on own-step snapshots, and the Earth control's readings took the
+record after already, so the first form here is the one use of that branch. With `within = 3` the fixed reader returns
+−0.06 and −0.06 W/m² on the stored output of the two years.
+
+**The verdict** [calc]. Falls are year 1 less year 10, W/m²; D is the fall of S less the fall of R on the paired
+sample.
+
+| Run | Every column: surface cooling, K; fall of M; fall of C less fall of M | Fall of S; of A | The sample: fall of S; of R | D ± its standard error; over land; over sea | Fall of R per kelvin; of S | Year-end states: cooling, K; fall of S; of R | D ± its standard error | First form: D ± its standard error |
+|---|---|---|---|---|---|---|---|---|
+| `nofactors_dyn` | 6.07; 6.05; −0.004 | 3.30; 2.75 | 3.31; 3.09 | +0.22 ± 0.08; −0.01; +0.59 | 0.51; 0.55 | 6.14; 3.13; 3.11 | +0.02 ± 0.18 | +0.22 ± 0.06 |
+| `fixed` | 2.175; 3.38; −0.017 | 2.25; 1.11 | 2.17; 1.85 | +0.32 ± 0.06; +0.32; +0.32 | 0.86; 1.01 | 1.97; 1.70; 1.47 | +0.23 ± 0.14 | +0.30 ± 0.07 |
+| `nofactors` | 6.76; 3.26; +0.018 | 0.25; 3.03 | 0.17; 0.72 | −0.55 ± 0.06; −0.66; −0.38 | 0.11; 0.03 | 7.16; 0.18; 0.73 | −0.55 ± 0.22 | −0.37 ± 0.05 |
+| `fixed_dyn` | 2.59; 3.54; −0.005 | 2.23; 1.30 | 2.39; 2.05 | +0.34 ± 0.07; +0.26; +0.46 | 0.79; 0.92 | 2.42; 1.39; 1.24 | +0.15 ± 0.17 | +0.42 ± 0.05 |
+
+By the rules the verdict is the columns'. In `nofactors_dyn` D reads +0.22 W/m² with a standard error of 0.08 (−0.01
+over land, +0.59 over sea; +0.36 and +0.10 on two halves of the records): the scheme with its table falls 0.22 W/m²
+more than the reference across 6.05 K of surface cooling. The reference itself falls 3.09 W/m² on those columns, 0.51
+W/m² per kelvin, and the scheme 3.31, 0.55 per kelvin. The first form gives +0.22 ± 0.06 and the year-end states +0.02
+± 0.18, so that the three readings of the run agree within 0.20 W/m². The three other runs give +0.32, −0.55 and +0.34
+W/m², each within the lower threshold, across coolings of 2.0 to 7.2 K; over the eight readings of the four runs D
+ranges from −0.55 to +0.34 W/m². In `nofactors`, which holds its break of year 7 between the two years, the reference
+falls 0.72 W/m² over 6.75 K and the scheme 0.17: there the drying returns nearly all that the cooling takes (+8.56
+against −8.73 W/m² in the scheme's parts).
+
+**The table on the sixteen states** [calc]. Each state holds 2,048 columns and a pass of the reference; W/m².
+
+| Run and state | Surface, K | M | S | R | E at the top: every column; land; sea | Largest E in a layer: land; sea (σ) | Layers beyond 2.5 W/m², land or sea |
+|---|---|---|---|---|---|---|---|
+| `nofactors_dyn`, year 1, the sample | 300.78 | 242.45 | 224.765 | 224.61 | −0.15; −0.11; −0.22 | −0.6 (0.889); −0.7 (0.889) | 0 |
+| `nofactors_dyn`, year 10, the sample | 294.73 | 236.365 | 221.46 | 221.52 | +0.07; −0.12; +0.37 | −5.0 (0.994); +4.2 (0.437) | 8 |
+| `nofactors_dyn`, end of year 1 | 300.335 | 241.63 | 224.18 | 224.41 | +0.23; +0.11; +0.42 | −1.0 (0.924); −0.8 (0.889) | 0 |
+| `nofactors_dyn`, end of year 10 | 294.20 | 236.02 | 221.06 | 221.30 | +0.25; −0.07; +0.75 | −5.3 (0.994); +4.1 (0.437) | 9 |
+| `fixed`, year 1, the sample | 300.73 | 242.94 | 224.93 | 224.85 | −0.07; −0.08; −0.06 | +0.5 (0.119); +0.8 (0.119) | 0 |
+| `fixed`, year 10, the sample | 298.57 | 239.64 | 222.76 | 223.00 | +0.25; +0.24; +0.26 | −1.8 (0.954); −2.0 (0.924) | 0 |
+| `fixed`, end of year 1 | 300.37 | 242.32 | 224.34 | 224.73 | +0.38; +0.38; +0.39 | +1.2 (0.994); −0.7 (0.889) | 0 |
+| `fixed`, end of year 10 | 298.40 | 239.67 | 222.65 | 223.26 | +0.61; +0.52; +0.77 | −1.9 (0.954); −2.2 (0.924) | 0 |
+| `nofactors`, year 1, the sample | 300.92 | 242.46 | 224.68 | 224.58 | −0.10; −0.16; −0.01 | −0.8 (0.889); −0.6 (0.889) | 0 |
+| `nofactors`, year 10, the sample | 294.17 | 239.23 | 224.51 | 223.86 | −0.65; −0.82; −0.39 | −5.8 (0.994); +4.8 (0.437) | 7 |
+| `nofactors`, end of year 1 | 300.54 | 241.72 | 224.17 | 224.35 | +0.18; +0.09; +0.32 | −1.0 (0.924); −0.8 (0.889) | 0 |
+| `nofactors`, end of year 10 | 293.39 | 238.62 | 223.99 | 223.62 | −0.37; −0.67; +0.11 | −6.1 (0.994); +4.5 (0.437) | 7 |
+| `fixed_dyn`, year 1, the sample | 300.61 | 242.96 | 225.03 | 224.98 | −0.04; −0.03; −0.06 | +0.5 (0.119); −0.5 (0.855) | 0 |
+| `fixed_dyn`, year 10, the sample | 298.02 | 239.37 | 222.64 | 222.93 | +0.29; +0.23; +0.40 | −1.9 (0.954); −2.6 (0.954) | 1 |
+| `fixed_dyn`, end of year 1 | 300.20 | 241.92 | 224.02 | 224.47 | +0.44; +0.43; +0.47 | +1.2 (0.994); +0.7 (0.119) | 0 |
+| `fixed_dyn`, end of year 10 | 297.78 | 239.40 | 222.63 | 223.23 | +0.59; +0.47; +0.79 | +2.0 (0.889); −2.6 (0.954) | 1 |
+
+At the top the table holds on each of the sixteen states: E stays between −0.82 and +0.79 W/m² over every column, over
+land and over sea, against the lab's bound of 2.5. On year 10 of `fixed` the sample of the records reads +0.25 W/m²
+(+0.24 over land, +0.26 over sea) where section 27's test on the 122,880 columns of the own-step snapshots read +0.17
+(+0.09; +0.29), and a like sample drawn from those snapshots reads +0.17: the estimate of the state and the sample
+together move E by 0.08 W/m². A year-end state, one step of a year, reads +0.61 W/m² there. By layer the table strays
+as the state leaves the fitted one. In year 1, within 0.7 K of the 300.2 K of the held state the table was fitted on,
+the largest mean residual of a layer is 0.8 W/m² in the four runs. In year 10 of `nofactors_dyn` it reaches −5.0 W/m²
+at σ 0.994 over land and +4.2 at σ 0.437 over sea, with 8 of the fifteen layers beyond 2.5 W/m² over land or sea;
+`nofactors` reads −5.8 and +4.8 in the same layers, and the two baselines, 2.2 and 2.6 K below their first year, −1.8
+and −2.0, and −1.9 and −2.6. Section 25 found 5.8 to 7.1 W/m² in the worst layer 5 K from the fitted state; the two
+cooled runs stand near it, with residuals of both signs that sum to the small E at the top.
+
+**The parts of the change** [calc; int]. In `nofactors_dyn`, on the paired columns of the sample; negative where the
+outgoing infrared falls. A layer whose temperature is exchanged keeps its relative humidity over liquid, and a layer
+whose relative humidity is exchanged keeps its temperature.
+
+| Part of the change of the outgoing infrared, W/m² | The reference: every column of the sample | Land | Sea | The scheme with its table: the sample | Every column of the records |
+|---|---|---|---|---|---|
+| The change, year 1 to year 10 | −3.09 | −3.37 | −2.64 | −3.31 | −3.30 |
+| Temperature at held relative humidity: the surface, the fifteen layers and the surface pressure (two-sided) | −7.18 | −7.72 | −6.31 | −7.70 | −7.72 |
+| Relative humidity of the fifteen layers (two-sided) | +4.09 | +4.36 | +3.66 | +4.39 | +4.42 |
+| Alone, from year 1: the surface temperature | −0.76 | −0.90 | −0.54 | −0.03 | −0.03 |
+| Alone: the fourteen layers below the top one, with the surface pressure, at held relative humidity | −4.27 | −4.44 | −3.99 | −5.62 | −5.64 |
+| Alone: the top layer, the air above the tropopause | −0.74 | −0.76 | −0.71 | −0.95 | −0.95 |
+| The interaction of the temperature's three parts | −1.11 | −1.265 | −0.86 | −0.96 | −0.96 |
+| Alone: relative humidity of the three layers above σ 0.26 | −0.17 | +0.02 | −0.48 | +0.06 | +0.07 |
+| Alone: relative humidity of the three layers from σ 0.26 to 0.63 | +3.36 | +3.36 | +3.35 | +3.62 | +3.59 |
+| Alone: relative humidity of the nine layers below σ 0.63 | +1.12 | +1.23 | +0.95 | +0.81 | +0.82 |
+| The interaction of the humidity's three parts | +0.08 | +0.10 | +0.05 | +0.05 | +0.08 |
+
+| Layer, σ | Cooling, K | Relative humidity: year 1; year 10 | The scheme's change from the layer's temperature alone, W/m² | From its relative humidity alone |
+|---|---|---|---|---|
+| 0.038 | 7.9 | 0.28; 0.24 | −0.95 | 0.00 |
+| 0.119 | 9.5 | 0.54; 0.56 | +0.04 | +0.05 |
+| 0.211 | 11.3 | 0.52; 0.57 | +1.12 | +0.085 |
+| 0.317 | 11.3 | 0.42; 0.40 | −0.77 | +0.85 |
+| 0.437 | 9.8 | 0.50; 0.38 | −1.79 | +1.62 |
+| 0.567 | 7.9 | 0.59; 0.48 | −0.81 | +1.00 |
+| 0.686 | 6.6 | 0.63; 0.54 | −0.58 | +0.455 |
+| 0.768 | 6.0 | 0.67; 0.62 | −0.48 | +0.15 |
+| 0.818 | 5.7 | 0.69; 0.64 | −0.45 | +0.07 |
+| 0.855 | 5.5 | 0.69; 0.64 | −0.46 | +0.045 |
+| 0.889 | 5.4 | 0.69; 0.66 | −0.48 | +0.02 |
+| 0.924 | 5.5 | 0.70; 0.70 | −0.35 | +0.005 |
+| 0.954 | 5.8 | 0.69; 0.71 | −0.18 | 0.00 |
+| 0.977 | 6.0 | 0.67; 0.70 | −0.07 | 0.00 |
+| 0.994 | 6.3 | 0.68; 0.71 | −0.02 | 0.00 |
+
+The reference's change of −3.09 W/m² is a fall of 7.18 W/m² from the temperature at held relative humidity, 1.19 W/m²
+per kelvin of the surface, of which the relative humidity returns 4.09, 57%. The two parts read −6.88 and +4.39 from
+year 1's columns and −7.47 and +3.80 from year 10's. The return is the middle air's: the three layers from σ 0.26 to
+0.63 give +3.36 W/m² and the nine below +1.12, as the relative humidity falls from 0.50 to 0.38 at σ 0.437, from 0.59
+to 0.48 at σ 0.567 and from 0.63 to 0.54 at σ 0.686, while it rises by 0.02 to 0.03 in the three lowest layers. The
+vapour column falls from 269 to 162 kg/m²; at held relative humidity it would stand at 174, so the cooling at held
+relative humidity removes 88% of the vapour lost and the change of relative humidity 12%, and that smaller part,
+placed in the middle air, returns 57% of the temperature's fall. Of the temperature's parts the surface gives −0.76
+W/m², the fourteen layers below the top one −4.27, the top layer −0.74 and their interaction −1.11: the air cools more
+than the surface, by 11.3 K at σ 0.317 against 6.1 K. The top layer stands for the air above the tropopause, the lapse
+first falling below half the dry adiabat between σ 0.038 and 0.119 in 99.8% and 100.0% of the columns of years 1 and
+10. On the year-end states the reference's change of −3.11 W/m² divides into −6.95 and +3.84. The scheme with its
+table divides its −3.31 W/m² into −7.70 and +4.39, close to the reference in each, by another route: it passes −0.03
+W/m² of the surface's cooling to space where the reference passes −0.76, and gives the air below the top layer −5.62
+where the reference gives −4.27.
+
+**The curved air's escape** [calc; int]. Over every column of the records the model's own figure falls 6.05 W/m²
+across 6.07 K, 1.00 W/m² per kelvin. The scheme with its table gives 3.30 of it, 0.54 per kelvin, and the curved air's
+escape 2.75, 0.45 per kelvin and 45% of the fall: A falls from 17.65 to 14.90 W/m², by 15.6%, as patch 07 scales each
+layer's share of the ledger with its temperature to the fourth power. In the three other runs it gives 1.11, 3.03 and
+1.30 W/m², 0.51, 0.45 and 0.50 per kelvin. The reference is plane-parallel and holds no such term, so this part of the
+response is sized here and judged by nothing. The ledger was computed on the design column, and
+`notes/reference_radiation.md` (section 2, item 4) lists the scaling among its open points: it holds the escaping
+spectrum and the absorber amounts fixed, while the Planck function's own sensitivity runs from about 2 in water's
+rotation band to about 5 in the CO2 band and the window. The run's own line of 0.38 W/m² per kelvin (section 34) holds
+this term. With it the clear sky that the model gives `nofactors_dyn` responds 2.0 times as strongly as the
+reference's on the same columns.
+
+**Limits.** The records' states are estimates at a record's last step: the air temperature and the surface pressure
+are means of two intervals of 71.5 hours about the step, and the humidity holds 3 parts in 142 of the next renewal.
+The closure sizes that at 1.76 W/m² root mean square by column. A year-end state is one step of 2,048 columns, one
+step of tendencies later than the state its codes belong to. The clear-sky codes hold one step in 143 (C29), so 118
+steps stand for a year. The reference is a calculation, plane-parallel, unread against its line-by-line model on
+states cooler than 305 K, and it holds one temperature from the top full level up to 1 Pa. Its uncertainty for a
+change across 6 K is taken as 0.5 W/m², an estimate. The curved air's escape lies outside the reference. The mixed
+columns pair one year's weather with another's at the same cell and record; the two-sided split halves that bias and
+the one-at-a-time parts carry it, with an interaction of −1.11 W/m² among the temperature's parts. The top layer
+stands for the air above the tropopause; the fifteen levels hold no temperature minimum. The runs are in adjustment:
+years 1 and 10 are two states of a cooling run. `nofactors` holds its break of year 7 between them. The verdict
+concerns the top of the air in the global mean. By layer the table strays on the cooled states.
+
+**What follows for the Open Moon's design run** [int; prop]. The weak fall of the clear sky is the columns'. On the
+columns the model produced the reference falls 0.51 W/m² per kelvin, and the table follows it within 0.55 W/m² across
+each of the four coolings. By the rules' decision the table therefore stands, no refit is asked before a further Open
+Moon run of the GCM is read for the design temperature, and the next step is the attribution of the settings, to which
+the drying of the middle air now belongs: what lowers the relative humidity between σ 0.26 and 0.63 as the
+configuration cools returns 57% of the fall that the temperature gives at held relative humidity. Two matters wait on
+the author's word, and neither is started here:
+
+- The curved air's escape. It supplies 45% of the model's clear-sky response by a scaling that is unread away from the
+  design column. A ledger of the longwave escape on the mean column of year 10 would show whether the escape falls as
+  the scaling makes it; by the note's record a whole ledger costs about 37 minutes on 6 threads for its solve and 523
+  s for its ledger step, and the longwave part alone less, unmeasured here.
+- The table's layers. On the cooled states the table leaves up to 6.1 W/m² in a layer while it holds the top, so a
+  reading of heating by level from those runs carries that error; a table fitted on the design run's own settled
+  state, which section 28 supports, would remove it there.
+
+## 37. The two decisions of 30 November apart under the physics' step, 10 December 2026
+
+Section 35 read the three settings' share of the cooling under one clock at 3.30 K in year 10 and left it undivided
+between the two decisions of 30 November: the corrected damping and the nonlocal boundary layer. Two runs divide it.
+Each takes the inputs of `fixed_dyn` with one of the two as its one change: `damp_dyn` the corrected damping alone
+(`NDAMPTIME = 1`, the top friction stated at 546.4 and 2,732 days), `pbl_dyn` the nonlocal boundary layer alone
+(`NPBL = 1`). With `fixed_dyn`, which holds neither, and `nofactors_dyn`, which holds both, they close a square of
+damping by boundary layer: the same start, build of 27 patches, table (rows held fixed, 2552a2e0…95e5, `NLWCEXP = 0`),
+dynamics on the physics' step, sunlight scale of 1.00 and year-end rule, ten model years each. Their rules were
+committed alone before either started (`f39913a`; the readings in `lab/validation/settings_apart.json`). Lab code and
+model code are unchanged.
+
+**Integrity** [code; calc]. Each folder differs from `fixed_dyn` in one file and from `nofactors_dyn` in the other, by
+the stated lines alone:
+
+| Run | File changed from `fixed_dyn` | Lines in `fixed_dyn` | Lines in the run | File differing from `nofactors_dyn` |
+|---|---|---|---|---|
+| `damp_dyn` | `plasim_namelist` | `NDAMPTIME = 0`; `TFRC = 1728000.0,8640000.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0` | `NDAMPTIME = 1`; `TFRC = 47208960.0,236044800.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0` | `fluxmod_namelist`, by the three lines of the boundary layer |
+| `pbl_dyn` | `fluxmod_namelist` | the three lines absent | `NPBL = 1`; `NPBLCG = 1`; `NPBLENT = 1` | `plasim_namelist`, by the lines of `NDAMPTIME` and `TFRC` |
+
+In each of the ten years both runs echo `NDYNSTEP = 1`, `NPBLCG = 1`, `NPBLENT = 1`, ZICEWF = 1 and ZICERF = 1 on each
+of the fifteen levels, `NLWCORR = 1`, `NLWCEXP = 0` and GSOL0 = 1236.1201775833852, and print a dynamics step of
+1800.000 s beside a timestep of 30.000 minutes. `damp_dyn` echoes `NDAMPTIME = 1`, TFRC = 47208960 and 236044800 on
+the two top levels and `NPBL = 0`; `pbl_dyn` echoes `NDAMPTIME = 0`, TFRC = 1728000 and 8640000 and `NPBL = 1`
+(integrity.py; out/damp_dyn_integrity.json, out/pbl_dyn_integrity.json). The twenty segments ended with exit status 0
+and no Abort_Message, and every field read is finite. No yearly mean of a cell holds snow or sea ice. The coldest
+surface of any output reads 283.0 K in `damp_dyn` and 285.7 K in `pbl_dyn`. The oscillation study's seven scripts
+stand in agents/settings_apart/hunt/scripts at the hashes of its record; its reductions read the ten raw files of each
+run, 120 records each, with every field finite and no sea ice or snow, and their global yearly means agree with this
+work's yearly reductions within 1e-6 K, 1e-6 W/m² and 0.001 of relative humidity.
+
+**The course** [code; calc]. The rule asked for a higher scale in every year of both runs and the bound held them at
+1.00. The effects of the surface are differences of runs: the damping alone, `damp_dyn` less `fixed_dyn`; the layer
+alone, `pbl_dyn` less `fixed_dyn`; both, `nofactors_dyn` less `fixed_dyn`.
+
+| Year | `fixed_dyn`: surface, K; net flux at the top, W/m² | `damp_dyn`: surface, K; net flux, W/m² | `pbl_dyn`: surface, K; net flux, W/m² | `nofactors_dyn`: surface, K; net flux, W/m² | The damping alone, K | The layer alone, K | Their sum, K | Both, K | Both beyond the sum, K |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 300.59; −5.35 | 300.76; −6.27 | 300.60; −5.76 | 300.76; −7.32 | +0.17 | +0.01 | +0.18 | +0.17 | −0.01 |
+| 2 | 300.00; −3.87 | 300.10; −4.94 | 300.02; −4.20 | 300.03; −6.20 | +0.10 | +0.02 | +0.12 | +0.04 | −0.08 |
+| 3 | 299.57; −3.00 | 299.49; −4.71 | 299.54; −3.63 | 299.28; −5.82 | −0.08 | −0.03 | −0.11 | −0.29 | −0.18 |
+| 4 | 299.18; −2.27 | 298.91; −4.20 | 299.07; −2.93 | 298.54; −5.10 | −0.28 | −0.11 | −0.39 | −0.64 | −0.25 |
+| 5 | 298.91; −1.66 | 298.41; −3.30 | 298.72; −2.47 | 297.85; −4.93 | −0.50 | −0.19 | −0.69 | −1.06 | −0.37 |
+| 6 | 298.72; −1.45 | 298.03; −2.99 | 298.42; −1.99 | 297.19; −4.46 | −0.69 | −0.30 | −0.99 | −1.53 | −0.54 |
+| 7 | 298.57; −1.29 | 297.58; −3.50 | 298.17; −1.81 | 296.53; −4.71 | −1.00 | −0.40 | −1.40 | −2.04 | −0.64 |
+| 8 | 298.41; −1.45 | 297.12; −2.82 | 297.95; −1.66 | 295.87; −4.25 | −1.29 | −0.45 | −1.74 | −2.54 | −0.80 |
+| 9 | 298.19; −1.46 | 296.66; −3.64 | 297.71; −1.63 | 295.27; −4.09 | −1.52 | −0.48 | −2.01 | −2.92 | −0.91 |
+| 10 | 298.00; −1.18 | 296.14; −3.59 | 297.52; −1.51 | 294.69; −3.83 | −1.85 | −0.48 | −2.33 | −3.30 | −0.97 |
+
+`pbl_dyn` follows `fixed_dyn` from a little below, −0.48 K in year 10, with a net flux that rises in every year, from
+−5.76 to −1.51 W/m². `damp_dyn` parts from the baseline from year 3 on and cools 0.38 to 0.58 K a year through year
+10, while its net flux rises to −2.99 W/m² by year 6 and then stays between −3.64 and −2.82 W/m². No run shows a
+break: from year 4 on the largest yearly change of the net flux is 0.90 W/m² in `damp_dyn` and 0.70 in `pbl_dyn`. The
+damping's effect grows by 0.19 to 0.33 K a year from year 3 on and shows no slowing; the layer's grows to 0.45 K by
+year 8 and holds there (−0.45, −0.48, −0.48 K in years 8 to 10). What both hold beyond the sum grows with the
+damping's effect, 0.37 K in year 5 and 0.97 K in year 10, 29% of both. Under the earlier table and the old clock the
+same reading gave the damping 0.58 K, the layer 0.15 K and both 1.20 K over years 6 to 10, 0.46 K beyond the sum: the
+three stand in the same order in year 10 here, the two single effects at about three times those sizes and the part
+beyond the sum at about twice.
+
+**The predictions** [calc]. Nine were fixed with their thresholds before the runs; all nine hold.
+
+| Prediction | Predicted; expected | Found | Outcome |
+|---|---|---|---|
+| 1. The damping alone, year 10 below `fixed_dyn` | 1.2 to 3.3 K; 1.6 to 2.4 K | 1.85 K (296.14 K) | Holds |
+| 2. The layer alone, year 10 beside `fixed_dyn` | Within 1.0 K; 0.1 to 0.6 K below | 0.48 K below (297.52 K) | Holds |
+| 3. The damping the larger: `damp_dyn` below `pbl_dyn` | At least 1.0 K; 1.2 to 2.2 K | 1.37 K | Holds |
+| 4. Both beyond the sum of the two | 0.3 to 2.0 K; 0.5 to 1.3 K | 0.97 K (3.30 K against 2.33 K) | Holds |
+| 5. Relative humidity at σ 0.437, global mean, year 10 | `damp_dyn` at or below 0.45; `pbl_dyn` at or above 0.46 | 0.392; 0.501 | Holds |
+| 6. The cells in year 10, 10⁹ kg/s | `damp_dyn` at least 15% above `fixed_dyn`'s 47.5 and 50.7; `pbl_dyn` within 15% | 66.9 and 67.5; 50.9 and 52.6 | Holds |
+| 7. Net flux's gain per kelvin, years 1 to 10 | `damp_dyn` at or below 1.2 W/m²; `pbl_dyn` at or above 1.2 | 0.58; 1.38 | Holds |
+| 8. Clear-sky outgoing infrared per kelvin, years 1 to 10 | `damp_dyn` at or below 1.2 W/m²; `pbl_dyn` at or above 1.2 | 0.94; 1.34 | Holds |
+| 9. The common clock: drifting part at each pole; `jet.north`; range of `cell.diff` | At or below 0.6 m/s; at or above 15 m/s; below 30 × 10⁹ kg/s | `damp_dyn` 0.06 and 0.26 m/s, 18.6 to 21.7 m/s, 10.7; `pbl_dyn` 0.18 and 0.15 m/s, 17.9 to 18.6 m/s, 7.5 | Holds |
+
+Each found value lies inside its threshold, and five lie outside the narrower range expected: the damping's middle air
+reads 0.392 at σ 0.437 against an expected 0.40 to 0.44, its gain 0.58 against 0.6 to 1.0, its clear-sky rate 0.94
+against 0.95 to 1.15 and its drifting part at 86° N 0.06 m/s against 0.1 to 0.3, and the layer's northern cell reads
+50.9 × 10⁹ kg/s against 42 to 50.
+
+**Which decision cools, and whether the two add** [calc]. The corrected damping. In year 10 `damp_dyn` stands at
+296.14 K, 1.85 K below the 298.00 K of `fixed_dyn` (prediction 1 holds: 1.2 to 3.3 K, expected 1.6 to 2.4), and
+`pbl_dyn` at 297.52 K, 0.48 K below (prediction 2 holds: within 1.0 K, expected 0.1 to 0.6); `damp_dyn` is the colder
+of the two by 1.37 K (prediction 3 holds: at least 1.0 K). By year the damping's effect runs +0.17, +0.10, −0.08,
+−0.28, −0.50, −0.69, −1.00, −1.29, −1.52, −1.85 K and the layer's +0.01, +0.02, −0.03, −0.11, −0.19, −0.30, −0.40,
+−0.45, −0.48, −0.48 K. The damping's run cools 0.38, 0.45, 0.46, 0.46, 0.52 K a year over years 5 to 10 with a net
+flux of −3.30, −2.99, −3.50, −2.82, −3.64, −3.59 W/m² from year 5 on, where the layer's run cools 0.30, 0.24, 0.22,
+0.25, 0.19 K a year as its net flux rises from −2.47 to −1.51 W/m². They pass their sum. The two single coolings sum
+to 2.33 K in year 10, and both together hold 3.30 K: 0.97 K beyond the sum, a part that grows in every year (−0.01,
+−0.08, −0.18, −0.25, −0.37, −0.54, −0.64, −0.80, −0.91, −0.97 K). Prediction 4 holds (0.3 to 2.0 K, expected 0.5 to
+1.3). Read as the layer's effect in each state of the damping, the layer adds 0.48 K on the baseline and 1.45 K beside
+the corrected damping; read as the damping's, 1.85 K alone and 2.82 K beside the layer. Over years 9 and 10 the sum
+and both read −2.17 and −3.11 K at the surface, −0.26 and −0.35 mm/day of rain, −44 and −53 kg/m² of vapour and −3.23
+and −4.34 W/m² of absorbed sunlight.
+
+**The middle air and the cells** [calc]. The damping dries the middle air and strengthens the cells; the layer does
+neither. Global mean relative humidity at σ 0.317, 0.437 and 0.567, year 1 and year 10: `fixed_dyn` 0.47, 0.50, 0.56
+and 0.46, 0.49, 0.53; `damp_dyn` 0.41, 0.47, 0.56 and 0.38, 0.39, 0.47; `pbl_dyn` 0.47, 0.52, 0.58 and 0.46, 0.50,
+0.53; `nofactors_dyn` 0.42, 0.50, 0.58 and 0.39, 0.38, 0.48. Prediction 5 holds: at σ 0.437 in year 10 `damp_dyn`
+reads 0.392, at or below 0.45, and `pbl_dyn` 0.501, at or above 0.46 and above the baseline's 0.491. Between 90° S and
+60° S the same level reads 0.36 in `damp_dyn` and 0.47 in `pbl_dyn` in year 10, beside the 0.47 of `fixed_dyn` and the
+0.37 of `nofactors_dyn`; by band from 90° S to 90° N the level reads 0.42, 0.42, 0.52, 0.52, 0.44, 0.45 in year 1 of
+`damp_dyn` and 0.36, 0.33, 0.42, 0.44, 0.37, 0.40 in year 10, a fall in each of the six bands, and 0.49, 0.49, 0.57,
+0.57, 0.48, 0.47 and 0.47, 0.46, 0.55, 0.55, 0.46, 0.47 in `pbl_dyn`. The northern and the southern cell, year 1 and
+year 10, in 10⁹ kg/s: `fixed_dyn` 42 and 42, then 47 and 51; `damp_dyn` 45 and 51, then 67 and 67; `pbl_dyn` 40 and
+43, then 51 and 53; `nofactors_dyn` 44 and 58, then 68 and 78. Prediction 6 holds: under the damping both cells stand
+41% and 33% above the baseline's in year 10, and under the layer 7% and 4%.
+
+| Run | Relative humidity at σ 0.317; 0.437; 0.567, global mean: year 1 | Year 10 | At σ 0.437 by band, 90° S to 90° N, year 10 | Northern; southern cell, 10⁹ kg/s: year 1 | Year 10 |
+|---|---|---|---|---|---|
+| `fixed_dyn` | 0.47; 0.50; 0.56 | 0.46; 0.49; 0.53 | 0.47; 0.45; 0.53; 0.54; 0.45; 0.44 | 42; 42 | 47; 51 |
+| `damp_dyn` | 0.41; 0.47; 0.56 | 0.38; 0.39; 0.47 | 0.36; 0.33; 0.42; 0.44; 0.37; 0.40 | 45; 51 | 67; 67 |
+| `pbl_dyn` | 0.47; 0.52; 0.58 | 0.46; 0.50; 0.53 | 0.47; 0.46; 0.55; 0.55; 0.46; 0.47 | 40; 43 | 51; 53 |
+| `nofactors_dyn` | 0.42; 0.50; 0.58 | 0.39; 0.38; 0.48 | 0.37; 0.32; 0.41; 0.43; 0.34; 0.37 | 44; 58 | 68; 78 |
+
+**The response and the clear sky** [calc; int]. The weak response is the damping's. The net flux gains, per kelvin of
+surface cooling between years 1 and 10, 1.61 W/m² in `fixed_dyn`, 1.38 in `pbl_dyn`, 0.58 in `damp_dyn` and 0.57 in
+`nofactors_dyn`; prediction 7 holds (`damp_dyn` at or below 1.2, `pbl_dyn` at or above). By their own lines over years
+3 to 10 `fixed_dyn` reads 1.06 W/m² per kelvin, `pbl_dyn` 1.06 (correlation −0.97, a level of 296.3 K) and
+`nofactors_dyn` 0.38; the line of `damp_dyn` is unformed (slope 0.30, correlation −0.56), its net flux standing still
+while it cools. The clear sky's outgoing infrared falls 1.36 W/m² per kelvin in `fixed_dyn`, 1.34 in `pbl_dyn` (4.14
+W/m² over 3.09 K), 0.94 in `damp_dyn` (4.32 W/m² over 4.62 K) and 1.00 in `nofactors_dyn`; prediction 8 holds. The
+damping's run therefore holds the weak clear-sky rate that section 36 read as the drying of the middle air, and the
+layer's run keeps the baseline's. The clear sky's outgoing infrared between years 1 and 10: `fixed_dyn` 3.53 W/m² over
+2.59 K, 1.36 W/m² per kelvin; `pbl_dyn` 4.14 over 3.09 K, 1.34; `damp_dyn` 4.32 over 4.62 K, 0.94; `nofactors_dyn`
+6.05 over 6.07 K, 1.00. By the least-squares line over years 3 to 10 the four read 1.25, 1.20, 0.83 and 0.95 W/m² per
+kelvin, and the all-sky outgoing infrared falls 2.34, 2.28, 1.26 and 1.29 W/m² per kelvin.
+
+| Run | Own line over years 3 to 10, W/m² per kelvin; correlation; its level, K | Net flux's gain per kelvin, years 1 to 10, W/m² | Clear-sky outgoing infrared: years 1; 10, W/m²; fall over the surface's cooling | Per kelvin: between years 1 and 10; by the line over years 3 to 10 | All-sky outgoing infrared per kelvin |
+|---|---|---|---|---|---|
+| `fixed_dyn` | 1.06; −0.90; 297.07 | 1.61 | 242.95; 239.42; 3.53 W/m² over 2.59 K | 1.36; 1.25 | 2.34 |
+| `damp_dyn` | unformed (0.30; −0.56) | 0.58 | 243.81; 239.48; 4.32 W/m² over 4.62 K | 0.94; 0.83 | 1.26 |
+| `pbl_dyn` | 1.06; −0.97; 296.30 | 1.38 | 241.95; 237.82; 4.14 W/m² over 3.09 K | 1.34; 1.20 | 2.28 |
+| `nofactors_dyn` | 0.38; −0.96; 284.63 | 0.57 | 242.55; 236.50; 6.05 W/m² over 6.07 K | 1.00; 0.95 | 1.29 |
+
+**Years 9 and 10 of the four runs** [calc].
+
+| Years | Surface, K: globe; land; sea | Net flux at the top; absorbed sunlight; outgoing infrared, W/m² | Clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | Cloud cover; above σ 0.4 | Vapour, kg/m² | Rain, mm/day: globe; land; sea | Evaporation, mm/day: globe; land; sea |
+|---|---|---|---|---|---|---|---|
+| `fixed_dyn`, 9 and 10, at 1.00 | 298.09; 296.15; 301.21 | −1.32; 215.77; 217.09 | 239.53; 22.44; −28.45 | 0.478; 0.425 | 217.6 | 2.34; 2.60; 1.93 | 2.33; 1.79; 3.20 |
+| `damp_dyn`, 9 and 10, at 1.00 | 296.40; 294.31; 299.76 | −3.62; 215.13; 218.75 | 239.81; 21.06; −28.73 | 0.457; 0.404 | 182.7 | 2.08; 2.31; 1.72 | 2.06; 1.44; 3.06 |
+| `pbl_dyn`, 9 and 10, at 1.00 | 297.61; 295.52; 300.97 | −1.57; 213.18; 214.74 | 237.92; 23.18; −30.92 | 0.498; 0.434 | 208.9 | 2.34; 2.56; 1.99 | 2.33; 1.87; 3.07 |
+| `nofactors_dyn`, 9 and 10, at 1.00 | 294.98; 292.71; 298.63 | −3.96; 211.43; 215.39 | 236.82; 21.43; −32.17 | 0.482; 0.417 | 165.1 | 1.99; 2.12; 1.79 | 1.97; 1.41; 2.88 |
+| The damping alone: `damp_dyn` less `fixed_dyn` | −1.69; −1.84; −1.45 | −2.29; −0.64; +1.66 | +0.28; −1.37; −0.28 | −0.021; −0.021 | −34.9 | −0.26; −0.29; −0.20 | −0.27; −0.35; −0.14 |
+| The layer alone: `pbl_dyn` less `fixed_dyn` | −0.48; −0.63; −0.24 | −0.24; −2.59; −2.35 | −1.60; +0.74; −2.47 | +0.020; +0.009 | −8.7 | +0.00; −0.03; +0.06 | +0.00; +0.08; −0.13 |
+| Both: `nofactors_dyn` less `fixed_dyn` | −3.11; −3.44; −2.57 | −2.64; −4.34; −1.70 | −2.70; −1.01; −3.71 | +0.005; −0.009 | −52.5 | −0.35; −0.48; −0.14 | −0.36; −0.38; −0.32 |
+| Both beyond the sum of the two | −0.94; −0.98; −0.88 | −0.10; −1.11; −1.01 | −1.38; −0.37; −0.97 | +0.005; +0.003 | −8.9 | −0.09; −0.15; +0.01 | −0.09; −0.11; −0.05 |
+| Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03; 0.08; 0.07 | 0.04; 0.07; 0.02 |
+
+The two decisions cool by unlike means. Beside `fixed_dyn` the damping's run is 1.69 K colder over years 9 and 10 and
+sends 1.66 W/m² more infrared to space from that colder surface, with 35 kg/m² less vapour, 1.37 W/m² less of the
+cloud's longwave effect and 0.021 less cover; its absorbed sunlight differs by −0.64 W/m² and its rain by −0.26
+mm/day. The layer's run is 0.48 K colder and absorbs 2.59 W/m² less sunlight under 0.020 more cover and a shortwave
+effect 2.47 W/m² stronger, while it sends 2.35 W/m² less infrared to space; its rain stands at the baseline's (+0.002
+mm/day) and its vapour 9 kg/m² lower. Together the two losses stand side by side: `nofactors_dyn` absorbs 4.34 W/m²
+less sunlight than the baseline, and from a surface 3.11 K colder sends 1.70 W/m² less infrared, where the baseline's
+own rate over that cooling would give 7.3 W/m² less. The relative humidity at σ 0.437 in the global mean by year:
+`damp_dyn` 0.47, 0.45, 0.44, 0.43, 0.44, 0.43, 0.41, 0.41, 0.38, 0.39; `pbl_dyn` 0.52, 0.52, 0.52, 0.52, 0.52, 0.51,
+0.51, 0.51, 0.50, 0.50. No band of either run moves its net flux by more than 2.1 W/m² from one year to the next from
+year 4 on, and no yearly mean of a cell holds sea ice or snow.
+
+| Level, σ | Cloud cover: `fixed_dyn`; `damp_dyn`; `pbl_dyn`; `nofactors_dyn` | Temperature, K: `fixed_dyn`; `damp_dyn`; `pbl_dyn`; `nofactors_dyn` |
+|---|---|---|
+| 0.038 | 0.017; 0.017; 0.018; 0.018 | 163.3; 160.8; 162.7; 159.2 |
+| 0.119 | 0.249; 0.242; 0.240; 0.233 | 187.5; 183.8; 186.2; 181.4 |
+| 0.211 | 0.181; 0.174; 0.199; 0.195 | 215.5; 211.5; 213.8; 208.4 |
+| 0.317 | 0.059; 0.062; 0.063; 0.070 | 239.6; 235.9; 238.0; 232.7 |
+| 0.437 | 0.017; 0.017; 0.019; 0.020 | 258.3; 255.2; 256.8; 252.3 |
+| 0.567 | 0.002; 0.002; 0.002; 0.004 | 271.6; 268.9; 270.4; 266.6 |
+| 0.686 | 0.003; 0.003; 0.003; 0.003 | 279.5; 277.3; 278.6; 275.5 |
+| 0.768 | 0.012; 0.020; 0.020; 0.036 | 284.1; 282.1; 283.2; 280.3 |
+| 0.818 | 0.028; 0.034; 0.040; 0.049 | 287.0; 285.2; 286.0; 283.3 |
+| 0.855 | 0.029; 0.028; 0.040; 0.039 | 289.2; 287.4; 288.2; 285.6 |
+| 0.889 | 0.023; 0.021; 0.034; 0.032 | 291.1; 289.5; 290.1; 287.7 |
+| 0.924 | 0.022; 0.025; 0.029; 0.033 | 292.9; 291.3; 292.0; 289.6 |
+| 0.954 | 0.012; 0.015; 0.008; 0.007 | 294.4; 292.7; 293.6; 291.2 |
+| 0.977 | 0.005; 0.004; 0.002; 0.002 | 295.6; 293.9; 295.0; 292.5 |
+| 0.994 | 0.005; 0.006; 0.005; 0.006 | 296.2; 294.5; 295.7; 293.1 |
+
+**The winds** [calc]. The oscillation study's reduction scripts, copied unchanged and held to their recorded hashes,
+read the two runs' raw output.
+
+| Run | Polar wave at σ 0.119, 86° N; 86° S: the part drifting once in 9.43 years, m/s | Its steady part, m/s | Range of the wave's size, m/s | Northern jet, `jet.north`, years 1 to 10, m/s | Range of the cells' difference, 10⁹ kg/s | Range of the passing eddies' energy, north, J/kg |
+|---|---|---|---|---|---|---|
+| `fixed_dyn` | 0.13; 0.13 | 7.9; 8.3 | 1.07; 1.00 | 18.1 to 19.2 | 6.72 | 0.15 |
+| `damp_dyn` | 0.06; 0.26 | 11.3; 11.3 | 1.67; 1.55 | 18.6 to 21.7 | 10.65 | 0.50 |
+| `pbl_dyn` | 0.18; 0.15 | 8.1; 8.0 | 1.30; 1.40 | 17.9 to 18.6 | 7.54 | 0.21 |
+| `nofactors_dyn` | 0.16; 0.17 | 11.1; 10.3 | 2.16; 2.04 | 17.4 to 20.8 | 12.74 | 0.71 |
+
+Prediction 9 holds in both runs. The part of the polar wave that drifts once in 9.426 years reads 0.06 and 0.26 m/s at
+86° N and 86° S in `damp_dyn` and 0.18 and 0.15 m/s in `pbl_dyn`, against a bound of 0.6 m/s and the 0.13 to 0.17 m/s
+of the two runs that bound the square: the common clock holds. The northern jet reads 18.6 to 21.7 m/s in `damp_dyn`,
+falling by 2.3 m/s across the ten years, and 17.9 to 18.6 m/s in `pbl_dyn`. The cells' difference ranges over 10.7 ×
+10⁹ kg/s in `damp_dyn` and 7.5 in `pbl_dyn`, beside the 6.7 of `fixed_dyn` and the 12.7 of `nofactors_dyn`; the
+passing eddies' energy in the north ranges over 0.50 and 0.21 J/kg, beside 0.15 and 0.71 in those two. The damping's
+run holds the stronger cells and the larger eddies of `nofactors_dyn` without a swing, and the layer's run the
+baseline's circulation.
+
+**The grading and its reading** [int]. The rules' first grade, the damping carries it: predictions 1, 2 and 3 hold.
+Predictions 5 to 9 hold as well: the damping dries the middle air, strengthens both cells and holds the weak response
+and the weak clear-sky rate, the layer keeps the baseline's, and the common clock holds in both runs. Prediction 4
+holds: the two together pass their sum, so the grade of both adding is excluded. Scaled to the 3.30 K of both, the
+earlier table's single effects placed each run's year 10 within its expected range, where section 34's prediction from
+the earlier sizes of the pair failed. Under one clock the two decisions keep their order, the damping's effect near
+four times the layer's in both readings (1.85 against 0.48 K here, 0.58 against 0.15 K there); the damping's effect is
+56% of both, the layer's 15% and the part beyond their sum 29%. The damping's run is the one whose net flux stands
+still while it cools, as that of `nofactors_dyn` does in section 35; the layer alone cools through its cloud's
+shortwave effect, and its own line reads 1.06 W/m² per kelvin beside the baseline's 1.06.
+
+**Limits.** One realization of each run, ten model years from one start; the yardstick is `base`'s spread under
+another table. All four runs are still adjusting in year 10, so each effect is a difference of adjusting runs; the
+damping's effect and the part beyond the sum are still growing, and their sizes hold for year 10 and for the window
+alone. The corrected damping joins the conversion, the diffusion's times and the top friction's stated lengths;
+`damp_dyn` reads them together, and the reading of the diffusion as the active part rests on section 33's runs under
+the earlier table and the old clock. The nonlocal boundary layer's constants were fitted on Earth and are carried to
+lunar gravity by the decision of 30 November 2026. The table's test is outside the approval, so the table's standing
+on these runs' states is unread. The clear-sky codes hold one step in 143 (C29), the humidity is a held field (A10)
+and the relative humidity is reckoned over liquid at every temperature (B20).
+
+**What follows for the Open Moon's design run** [int; prop]. Under one clock at full light under the fitted table, the
+corrected damping is what takes the configuration away from the baseline: 1.9 K alone in year 10 and still cooling 0.5
+K a year under a net flux of −3.6 W/m², with a drier middle air, stronger cells and the weak response. The nonlocal
+boundary layer alone costs 0.5 K, through 0.02 more cover, and leaves the circulation, the middle air and the response
+of the baseline in place; beside the damping its cost is 1.5 K. Section 33 read the fast diffusion as the primary
+destabilizer of the flow under the old clock, and the nonlocal layer as free of drying on its own while it enlarged
+the pair's excursion; under one clock, where the swing is absent, the run with that diffusion cools steadily and the
+layer's cost beside it is 3.0 times its cost alone. Section 33 named the run with `NPBL = 1` alone as the test of
+whether patch 24 under PlaSim's damping stays free of the northern jet's collapse and the southern drying at full
+light: through the ten years of `pbl_dyn` the northern jet holds 17.9 to 18.6 m/s and the relative humidity at σ 0.437
+between 90° S and 60° S 0.47 to 0.50. By the rules' grading the damping carries it (predictions 1, 2 and 3 hold). The
+nonlocal boundary layer can stand in the design run at full light by this reading: alone it leaves the baseline within
+0.5 K in year 10, with its middle air, its cells and its response kept, and with 2.34 mm/day of rain against the
+baseline's 2.34. The corrected damping as it is stated takes the configuration away from the design temperature: 1.9 K
+alone and 2.8 K beside the layer in year 10, still losing 3.6 W/m². Its diffusion times become the open decision, for
+which section 33's run with times ten times longer is the evidence in hand, under the earlier table and the old clock.
+Three matters go to the author:
+
+- The nonlocal boundary layer in the design run at full light: by this reading it can stand, at a cost of 0.5 K on the
+  baseline in year 10 and no change of rain. Standing with PlaSim's damping it gives the configuration of `pbl_dyn`,
+  whose own line reads a level of 296.3 K, 4.0 K below 300.31 K.
+- The corrected damping in the design run: as it is stated it cools the configuration 1.9 to 2.8 K in ten years
+  without settling. The options: keep PlaSim's conversion for the design run, with defect A15 standing in it (no
+  machine cost); or keep patch 23's conversion with diffusion times longer than PlaSim's stated ones, which takes a
+  run to size, since section 33's evidence for times ten times longer was read under the earlier table and the old
+  clock; or keep the decision of 30 November as it is and accept the cooling.
+- The top friction's part: `damp_dyn` holds the friction at the lengths over which it acted in the baseline, so the
+  cooling read here belongs to the conversion and the diffusion; A15's sizing gave three quarters of the earlier
+  cooling to the friction at its stated 20 and 100 days, a setting that no run of this square holds.
+
+The table's test lies outside these runs' approval and is left out; it waits on the author's word. No run is proposed
+as the next step; each run named here waits on the author's word. Three would each settle a part:
+
+- The corrected damping with diffusion times ten times longer, alone and with the nonlocal layer, under the physics'
+  step at full light: two runs of ten model years, about 35 minutes on 4 processes and 2.7 GB each. They would settle
+  whether the longer times remove the cooling under one clock, as the four indicators of section 33 stayed absent
+  under them.
+- A continuation of `pbl_dyn` and `fixed_dyn` to year 20, about 35 minutes and 2.7 GB each: it would read the level of
+  the configuration that the first decision above leaves.
+- The table's test on the state of `pbl_dyn`: about 3.5 minutes and 15.7 GB for the rerun with snapshots and 8 to 14
+  minutes for the reference pass.
+
+## 38. The curved air's escape on the cooled column, 10 December 2026
+
+Section 36 left one part of the clear sky's response unjudged. Patch 07 adds to PlaSim's flat longwave the infrared
+that the Moon's tall, curved air sends to space beyond a flat column, and scales each layer's share of the design
+column's ledger with the fourth power of the layer's own temperature. In `nofactors_dyn` that term falls from 17.65 to
+14.90 W/m² as the surface cools 6.07 K, and supplies 2.75 of the 6.05 W/m² by which the model's clear-sky outgoing
+infrared falls, while the plane-parallel reference holds no such term. This section computes the escape by the
+ledger's own arithmetic on the run's mean columns of years 1 and 10 and sets it beside the scaled value on the same
+columns. The rules were committed alone before any optical depth or flux was computed (`61265f5`;
+`lab/validation/curved_escape_rules.json`, with the readings in `curved_escape.json`). No model ran. The lab gains one
+module, `python/climate/gcm/curved_escape.py`, which lays a column of the model on the ledger's shells and forms the
+scaled term, with its tests.
+
+**The table and its ledger** [read]. The runs read `twilight.dat` (a74f3d64…6646), whose two longwave rows hold the
+escape of fifteen layers and the ground at the design column's temperatures, 19.851 W/m² in sum. The rows are
+Terluna's ledger of 19 October 2026 on its design column at 301.0 K (`climate/results/gcm/twilight_301k.json` at
+33652197 on `domain/climate`), laid on the fifteen levels: each row is the outgoing infrared through spherical shells
+less through flat layers, the shells' widening above each square metre of ground and the escape past the limb
+together, 259.695 less 239.843 W/m² on that column. The ledger in the lab's tree is the earlier one, at 294.9 K on ten
+levels, so the stored case of the middle atmosphere at 308 K and Terluna's two products were read from its checkout
+for this work.
+
+**The rules** [read]. L is the escape that the ledger's arithmetic gives a column: line-by-line optical depths of 100
+shells from 1 to 3,000 cm⁻¹, the outgoing infrared traced through flat layers and through the same layers as spherical
+shells, each layer isothermal over a black ground, and the difference laid on the fifteen layers by the shells'
+overlap in σ. S is patch 07's value on the same column, each row times (T/T_design)⁴. D is the fall of L from year 1
+to year 10 less the fall of S. Where D stays within 0.3 W/m², half a unit of the exponent on these temperatures and
+0.05 W/m² per kelvin, the escape keeps its fourth power; from 0.65 W/m², a whole unit and more than a quarter of the
+run's own line of 0.38 W/m² per kelvin, it takes another form, an exponent of its own where one whole number serves
+every layer and a ledger at more than one state otherwise; between the two the verdict is undecided. A year's 243,712
+columns are beyond the cost, so the verdict is read on the whole globe's mean column, with the means over land, over
+sea and over three belts of equal area as sub-columns. A mean column is laid on the ledger's 100 shells with its
+temperature along straight lines in ln p between the full levels and each layer's vapour kept. The model's top layer
+spans σ 0 to 0.0766, and 76 of the shells lie above its full level at σ 0.038: the primary rule holds the top level's
+temperature through them, and the whole globe's columns are formed again with the design column's own upper air in
+both years.
+
+**The method's checks** [calc]. Each could fail before a column of the run was read. The 301 K design column, rebuilt
+in the lab from the stored cases at 298 and 308 K with its optical depths computed anew, returns the table's sixteen
+rows within 0.00002 W/m² a term, against a bound of 0.02, and 19.85123 against 19.85121 W/m² in sum; its flat outgoing
+infrared reads 239.8433 W/m² beside the ledger's 239.843. The same column reduced to its fifteen layers' means and
+laid on the shells by the rule gives 20.03 W/m² where its own shells give 19.85, +0.18 against a bound of 2.0: the
+held top gives the top layer 0.33 W/m² more than the design's own upper air, and the layer at σ 0.317 0.21 less.
+
+| Layer, σ | The table's temperature, K | The table's row, W/m² | The design column rebuilt, less the row | The design column's fifteen layers laid on the shells by the rule, W/m² |
+|---|---|---|---|---|
+| 0.038 | 166.3 | 1.108 | 0.00000 | 1.438 |
+| 0.119 | 195.3 | 1.749 | −0.00002 | 1.765 |
+| 0.211 | 229.4 | 4.932 | −0.00001 | 4.997 |
+| 0.317 | 252.8 | 4.637 | −0.00001 | 4.424 |
+| 0.437 | 268.5 | 2.853 | +0.00002 | 2.860 |
+| 0.567 | 279.6 | 2.205 | −0.00001 | 2.220 |
+| 0.686 | 286.9 | 1.296 | +0.00001 | 1.287 |
+| 0.768 | 291.8 | 0.442 | +0.00001 | 0.431 |
+| 0.818 | 293.4 | 0.227 | −0.00001 | 0.218 |
+| 0.855 | 293.8 | 0.178 | +0.00002 | 0.172 |
+| 0.889 | 298.5 | 0.053 | 0.00000 | 0.053 |
+| 0.924 | 298.5 | 0.053 | 0.00000 | 0.052 |
+| 0.954 | 298.5 | 0.039 | 0.00000 | 0.039 |
+| 0.977 | 298.5 | 0.033 | 0.00000 | 0.033 |
+| 0.994 | 298.5 | 0.018 | 0.00000 | 0.018 |
+| ground | 301.0 | 0.026 | 0.00000 | 0.026 |
+| Sum | | 19.851 | +0.00001 | 20.032 |
+
+**The verdict** [calc]. By the rules the escape keeps its fourth power. On the whole globe's mean column L falls from
+17.68 to 14.67 W/m², by 3.01 W/m² and 17.0%, where S falls from 17.64 to 14.89, by 2.74 W/m² and 15.6%. D reads +0.27
+W/m², +0.04 W/m² per kelvin, and the exponent that carries the escape of year 1 to the sum of year 10 is 4.4. The
+margin is thin under the primary rule, 0.03 W/m², and wide under the design's upper air, where D reads +0.03: the two
+rules differ in the top layer, whose escape falls 0.42 W/m² under the held top and 0.17 under the design's upper air,
+beside the scaling's 0.20. Land and sea together give +0.27 W/m² and the three belts +0.27, the class of the whole
+globe's column, with +0.33 in the belt of high latitudes alone. The area-weighted escape of the sub-columns stands
+within 0.003 W/m² of the mean column's in each year, so the mean column stands for these means. In year 1 the ledger's
+escape on the run's own column and the scaled rows agree within 0.04 W/m², on a column that holds 273 kg/m² of vapour
+where the design column holds 331; S on the mean column stands within 0.01 W/m² of the model's own term over every
+column, 17.65 and 14.90 W/m².
+
+| Columns | Share of the globe | Surface cooling, K | L, W/m²: year 1; year 10 | Fall of L | S: year 1; year 10 | Fall of S | D | The exponent of the sum | By the thresholds |
+|---|---|---|---|---|---|---|---|---|---|
+| The whole globe's mean column | 1 | 6.07 | 17.681; 14.668 | +3.013 | 17.639; 14.8945 | +2.744 | +0.269 | 4.4 | keeps its fourth power |
+| Land | 0.616 | 6.76 | 17.606; 14.588 | +3.018 | 17.574; 14.838 | +2.7365 | +0.281 | 4.5 | keeps its fourth power |
+| Sea | 0.384 | 4.95 | 17.800; 14.793 | +3.007 | 17.7425; 14.986 | +2.756 | +0.250 | 4.4 | keeps its fourth power |
+| Land and sea, by area | 1 | | 17.681; 14.667 | +3.014 | 17.639; 14.895 | +2.744 | +0.2695 | | keeps its fourth power |
+| Sine of latitude below 1/3 | 0.377 | 5.31 | 17.592; 14.606 | +2.9855 | 17.576; 14.826 | +2.750 | +0.236 | 4.4 | keeps its fourth power |
+| From 1/3 to 2/3 | 0.3215 | 5.73 | 17.750; 14.729 | +3.021 | 17.706; 14.947 | +2.759 | +0.262 | 4.4 | keeps its fourth power |
+| Above 2/3 | 0.301 | 7.37 | 17.719; 14.670 | +3.049 | 17.647; 14.925 | +2.722 | +0.327 | 4.6 | undecided |
+| The three belts, by area | 1 | | 17.681; 14.665 | +3.016 | 17.639; 14.895 | +2.744 | +0.272 | | keeps its fourth power |
+| The whole globe's column under the design's upper air | 1 | 6.07 | 17.385; 14.6115 | +2.774 | 17.639; 14.8945 | +2.744 | +0.030 | 4.1 | keeps its fourth power |
+
+**By layer** [calc; int]. The sum holds by a balance between layers. In the three layers above σ 0.26 L falls 2.40
+W/m² where S falls 1.27, with exponents of 7.6, 10.8 and 7.3; from σ 0.74 down, the ground included, L rises by 0.58
+W/m² where S falls 0.08, as the drier air above uncovers the low layers. Under the fourth power the largest difference
+in a layer that holds a twentieth of the term is 0.47 W/m², at σ 0.211, and no whole exponent from 0 to 4 returns each
+such layer within 0.15 W/m². In year 10 the model's term therefore stands 0.31, 0.67 and 0.30 W/m² above the ledger's
+at σ 0.119, 0.211 and 0.317, and 0.31 W/m² below it at σ 0.437, where the lay-out leaves 0.02, 0.06, 0.21 and 0.01
+W/m² on the design column.
+
+| Layer, σ | Temperature, K: year 1; year 10 | The ledger on the column, L, W/m²: year 1; year 10 | Its fall | Patch 07's value, S: year 1; year 10 | Its fall | D, the fall of L less the fall of S | The exponent the layer follows |
+|---|---|---|---|---|---|---|---|
+| 0.038 | 166.7; 158.9 | 1.357; 0.939 | +0.417 | 1.118; 0.9215 | +0.197 | +0.221 | 7.6 |
+| 0.119 | 190.6; 181.1 | 1.715; 0.983 | +0.731 | 1.586; 1.292 | +0.295 | +0.437 | 10.8 |
+| 0.211 | 219.2; 207.95 | 3.907; 2.657 | +1.250 | 4.112; 3.328 | +0.783 | +0.467 | 7.3 |
+| 0.317 | 243.6; 232.3 | 3.667; 3.009 | +0.658 | 3.997; 3.305 | +0.692 | −0.034 | 4.2 |
+| 0.437 | 261.7; 251.9 | 2.7385; 2.522 | +0.216 | 2.575; 2.209 | +0.366 | −0.1495 | 2.1 |
+| 0.567 | 274.1; 266.2 | 1.991; 1.733 | +0.258 | 2.038; 1.813 | +0.225 | +0.0325 | 4.7 |
+| 0.686 | 281.7; 275.2 | 1.135; 1.069 | +0.0665 | 1.2055; 1.097 | +0.108 | −0.042 | 2.6 |
+| 0.768 | 286.0; 280.0 | 0.423; 0.508 | −0.085 | 0.408; 0.375 | +0.033 | −0.119 | −8.7 |
+| 0.818 | 288.75; 283.1 | 0.2295; 0.313 | −0.084 | 0.213; 0.196 | +0.016 | −0.100 | −15.6 |
+| 0.855 | 290.8; 285.3 | 0.184; 0.254 | −0.070 | 0.171; 0.159 | +0.013 | −0.082 | −16.7 |
+| 0.889 | 292.8; 287.4 | 0.075; 0.144 | −0.069 | 0.049; 0.046 | +0.0035 | −0.073 | −35.5 |
+| 0.924 | 294.8; 289.3 | 0.074; 0.142 | −0.068 | 0.050; 0.046 | +0.004 | −0.072 | −34.8 |
+| 0.954 | 296.7; 290.9 | 0.055; 0.106 | −0.051 | 0.038; 0.035 | +0.003 | −0.054 | −33.2 |
+| 0.977 | 298.3; 292.3 | 0.0465; 0.090 | −0.043 | 0.033; 0.0305 | +0.003 | −0.046 | −32.1 |
+| 0.994 | 299.1; 292.8 | 0.025; 0.048 | −0.023 | 0.018; 0.017 | +0.0015 | −0.025 | −30.8 |
+| ground | 300.8; 294.7 | 0.060; 0.150 | −0.091 | 0.026; 0.024 | +0.002 | −0.093 | −45.4 |
+| Sum | | 17.681; 14.668 | +3.013 | 17.639; 14.8945 | +2.744 | +0.269 | 4.4 |
+
+**By band and by height** [calc; int]. The flat outgoing infrared of the mean column falls 1.1%, from 221.00 to 218.59
+W/m², while the escape falls 17.0%: the escape is 8.0% of the flat column's infrared in year 1 and 6.7% in year 10.
+The shells' widening gives 12.00 and 9.31 W/m² in the two years and the escape past the limb 5.68 and 5.36, so the
+widening holds 2.69 of the fall. The escape weighs the outgoing infrared by the height it leaves from, and the cooled
+column sends it from lower shells for two reasons. Colder air stands lower: the half level at σ 0.0766 lies at 115.0
+km in year 1 and 110.1 km in year 10, and that at σ 0.2601 at 66.5 and 64.2 km. And the drier air uncovers lower
+layers: in the window the flat outgoing infrared rises by 0.58 W/m² while the escape falls 21.8%, its emission moving
+from the layers at σ 0.437 and 0.567 to the low layers and the ground, whose shells widen least; in water's rotation
+band the escape falls 12.6% as the emission leaves the layers above σ 0.26 for the one at σ 0.437. The fourth power
+follows neither effect: it lowers each layer's emission in place, by 7% to 19%, where the flat column's infrared falls
+1.1%. On this run's path the two come to nearly the same sum.
+
+| Band | Flat outgoing infrared, W/m²: year 1; year 10 | The escape, L: year 1; year 10 | Its fall | L over the flat outgoing infrared: year 1; year 10 |
+|---|---|---|---|---|
+| Below 500 cm⁻¹, water's rotation band | 64.88; 64.16 | 6.9585; 6.082 | +0.876 | 10.7%; 9.5% |
+| 500 to 800 cm⁻¹, the CO2 band | 49.96; 47.98 | 5.071; 4.124 | +0.947 | 10.2%; 8.6% |
+| 800 to 1,250 cm⁻¹, the window | 94.40; 94.97 | 4.755; 3.7165 | +1.039 | 5.0%; 3.9% |
+| Above 1,250 cm⁻¹ | 11.76; 11.48 | 0.896; 0.745 | +0.151 | 7.6%; 6.5% |
+| Whole spectrum | 221.00; 218.59 | 17.681; 14.668 | +3.013 | 8.0%; 6.7% |
+
+**The clear sky's response** [calc; int]. Section 36 read the model's clear-sky outgoing infrared falling 6.05 W/m²
+across 6.07 K, 1.00 W/m² per kelvin, 0.45 of it from the escape. With the ledger's fall in the place of the scaling's
+the response reads 1.04 W/m² per kelvin under the held top and 1.00 under the design's upper air. Both parts of the
+model's response are now read against a reference on the run's own columns: the scheme with its table within 0.22 W/m²
+of the correlated-k model across the cooling (section 36), and the escape within 0.27 W/m² of the ledger.
+
+**The prediction** [int]. The rules predicted another form, with L falling by 0.5 to 1.4 W/m² and an exponent between
+0.7 and 2. L falls by 3.01 W/m² and the exponent is 4.4: the prediction failed. It took the escape to follow what the
+flat column sends to space, and left out that the escape follows the height of the emission, which the cooling and the
+drying both lower.
+
+**Limits.** A mean column stands for a year's 243,712 columns. The sub-columns of land, sea and three belts return its
+escape within 0.003 W/m², which sizes the means' part alone; the spread of single columns about their means is unread.
+Two years of one run in adjustment, on a path that dries the middle air. The sum holds by a balance between the upper
+layers and the low ones, which another path, a cooling at held relative humidity or a warming, may strike otherwise.
+The air above the top full level is the rule's: the held top and the design's upper air give D = +0.27 and +0.03 W/m²,
+and the top layer's own fall reads 0.42 and 0.17 W/m² beside the scaling's 0.20. Isothermal shells in local
+thermodynamic equilibrium over a black ground, a clear sky, no refraction; water, CO2 and the collision-induced
+absorption alone; a grid of 0.01 cm⁻¹ that leaves the highest shells' Doppler cores unresolved. The lay-out of fifteen
+levels on 100 shells stands +0.18 W/m² from the design column's own escape in sum and up to 0.33 W/m² in a layer; the
+lowest shell spans five of the model's layers. Gravity falls with height in the shells where the model holds one
+value. The sunlight side of patch 07 and the cloud's part in the escape (patch 15) are outside this reading.
+
+**What follows for the Open Moon's design run** [int; prop]. Patch 07 keeps its fourth power: no other form of the
+escape is asked before a further Open Moon run of the GCM is read for the design temperature, and the clear sky's
+response of 1.00 W/m² per kelvin in `nofactors_dyn` stands, with 0.00 to 0.04 W/m² per kelvin more by the ledger. The
+form holds for the sum on this run's path. By layer it misplaces the fall: across the cooling the three layers above σ
+0.26 keep 1.12 W/m² more escape in the model than the ledger gives them, and the layers from σ 0.74 down with the
+ground 0.66 W/m² less, which a reading of heating by level from the cooled runs carries beside the longwave table's
+own layers. Three options wait on the author's word, and none is started here:
+
+- Leave patch 07 as it is, the verdict's course, at no cost.
+- A form by layer, should heating by level in cooled states be read: a ledger's longwave part at a second state, about
+  a minute of 6 processes, and a patch that reads a second pair of rows or a row of exponents beside the present two,
+  with a verification of about the size of patch 27's, 8 minutes of machine time and up to 16 GB where a year is
+  written hourly.
+- The ledger's builder brought into the lab, the stored case at 308 K with the column by ground temperature and the
+  laying on level sets, so that the lab can rebuild its runs' own table: a port of a few functions with their tests,
+  no machine time beyond the suite.
+
+## 39. The diffusion's times sized under the physics' step, at ten times their statement, 10 December 2026
+
+Section 37 read the corrected damping at PlaSim's stated times as the decision that cools the configuration under one
+clock, 1.85 K alone and 2.82 K beside the nonlocal layer in year 10. Two decisions of 10 December 2026 followed: the
+nonlocal boundary layer stays in the Open Moon's design run at full light, at its cost of 0.5 K on the baseline, and
+the damping's form is sized before it is chosen. Two runs size it. Each takes the inputs of a run of section 37's
+square at the stated times and states every time of the horizontal diffusion at ten times PlaSim's value, in the form
+section 33's run `cand` held them (2, 11, 56 and 1 days for divergence, vorticity, temperature and humidity):
+`damp10_dyn` from `damp_dyn`, with PlaSim's boundary layer, and `both10_dyn` from `nofactors_dyn`, with the nonlocal
+layer. With the square they give three sizes of the diffusion's time at each state of the layer: PlaSim's conversion,
+under which each time acts over 27.32 times its statement (`fixed_dyn`, `pbl_dyn`); ten times the statement; and the
+stated times (`damp_dyn`, `nofactors_dyn`). The start, the build of 27 patches, the table (rows held fixed,
+2552a2e0…95e5, `NLWCEXP = 0`), the physics' step, the top friction at 546.4 and 2,732 days, the sunlight scale of 1.00
+and the year-end rule are the square's, for ten model years each. Their rules were committed alone before either
+started (`6252958`; the readings in `lab/validation/diffusion_sized.json`). Lab code and model code are unchanged.
+
+**Integrity** [code; calc]. Made at 2026-12-10T21:16Z, before either run started (prepare.py; out/prepare.json): the
+five comparisons passed. `damp10_dyn` differs from `damp_dyn` and `both10_dyn` from `nofactors_dyn` in plasim_namelist
+alone, by the four added lines of TDISSD, TDISSZ, TDISST and TDISSQ; each plasim_namelist differs from that of `cand`
+in NDYNSTEP (1 where `cand` holds 0) and in TFRC (47208960 and 236044800 s where `cand` holds 47211830.208 and
+236059151.04 s, the friction's 546.4 and 2,732 days as the square states them); and the two new folders differ in
+fluxmod_namelist alone, by `NPBL = 1`, `NPBLCG = 1` and `NPBLENT = 1`.
+
+| Run | Inputs taken from | Lines added to `plasim_namelist` after the line of `TFRC` | Days stated; PlaSim's | Boundary layer |
+|---|---|---|---|---|
+| `damp10_dyn` | `damp_dyn` | `TDISSD = 172800.0`; `TDISSZ = 950400.0000000001`; `TDISST = 4838399.999999999`; `TDISSQ = 86400.0`, each value on every one of the fifteen levels | 2, 11, 56 and 1; 0.2, 1.1, 5.6 and 0.1 | PlaSim's (`NPBL = 0`) |
+| `both10_dyn` | `nofactors_dyn` | the same four lines | 2, 11, 56 and 1; 0.2, 1.1, 5.6 and 0.1 | nonlocal (`NPBL = 1`, `NPBLCG = 1`, `NPBLENT = 1`) |
+
+In each of the ten years both runs echo `NDYNSTEP = 1`, `NDAMPTIME = 1`, TFRC = 47208960 and 236044800 on the two top
+levels, TDISSD = 172800, TDISSZ = 950400.0000000001, TDISST = 4838399.999999999 and TDISSQ = 86400 on each of the
+fifteen levels, `NPBLCG = 1`, `NPBLENT = 1`, ZICEWF = 1 and ZICERF = 1 on each level, `NLWCORR = 1`, `NLWCEXP = 0` and
+GSOL0 = 1236.1201775833852, and print a dynamics step of 1800.000 s beside a timestep of 30.000 minutes. Under
+`Damping times converted by the sidereal day` the model prints 2, 11, 56 and 1 days for the four times of the
+diffusion and 546.4 and 2,732 days for the friction. `damp10_dyn` echoes `NPBL = 0` and `both10_dyn` `NPBL = 1`
+(integrity.py; out/damp10_dyn_integrity.json, out/both10_dyn_integrity.json). The twenty segments ended with exit
+status 0 and no Abort_Message, and every field read is finite. No yearly mean of a cell holds snow or sea ice. The
+coldest surface of any output reads 286.1 K in `damp10_dyn` and 285.5 K in `both10_dyn`. The oscillation study's seven
+scripts stand in agents/diffusion_sized/hunt/scripts at the hashes of its record; its reductions read the ten raw
+files of each run, 120 records each, with every field finite and no sea ice or snow, and their global yearly means
+agree with this work's yearly reductions within 1e-6 K, 1e-6 W/m² and 0.001 of relative humidity.
+
+**The course** [code; calc]. The year-end rule of the earlier runs from a scale of 1.00 within 0.80 to 1.00: in each
+of years 1 to 9 it asked for a higher scale, by 0.021 to 0.074 in `damp10_dyn` and by 0.023 to 0.091 in `both10_dyn`,
+and the bound held both at 1.00; year 10 is the cap. Each effect is a difference of runs from the partner under
+PlaSim's conversion: without the layer `damp10_dyn` and `damp_dyn` less `fixed_dyn`, with it `both10_dyn` and
+`nofactors_dyn` less `pbl_dyn`.
+
+| Year | `fixed_dyn` (27.32): surface, K; net flux at the top, W/m² | `damp10_dyn` (10) | `damp_dyn` (1) | `pbl_dyn` (27.32) | `both10_dyn` (10) | `nofactors_dyn` (1) | Without the layer: ten times; stated, K | With the layer: ten times; stated, K | The layer beside PlaSim's; ten times; stated, K |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 300.59; −5.35 | 300.63; −5.48 | 300.76; −6.27 | 300.60; −5.76 | 300.67; −6.08 | 300.76; −7.32 | +0.04; +0.17 | +0.07; +0.16 | +0.01; +0.04; +0.00 |
+| 2 | 300.00; −3.87 | 300.05; −4.14 | 300.10; −4.94 | 300.02; −4.20 | 300.05; −4.79 | 300.03; −6.20 | +0.05; +0.10 | +0.03; +0.02 | +0.02; 0.00; −0.06 |
+| 3 | 299.57; −3.00 | 299.59; −3.24 | 299.49; −4.71 | 299.54; −3.63 | 299.46; −4.00 | 299.28; −5.82 | +0.02; −0.08 | −0.07; −0.26 | −0.03; −0.12; −0.21 |
+| 4 | 299.18; −2.27 | 299.22; −2.61 | 298.91; −4.20 | 299.07; −2.93 | 298.96; −3.24 | 298.54; −5.10 | +0.03; −0.28 | −0.11; −0.53 | −0.11; −0.26; −0.36 |
+| 5 | 298.91; −1.66 | 298.88; −2.13 | 298.41; −3.30 | 298.72; −2.47 | 298.55; −2.74 | 297.85; −4.93 | −0.03; −0.50 | −0.16; −0.87 | −0.19; −0.33; −0.56 |
+| 6 | 298.72; −1.45 | 298.63; −1.68 | 298.03; −2.99 | 298.42; −1.99 | 298.21; −2.53 | 297.19; −4.46 | −0.09; −0.69 | −0.21; −1.23 | −0.30; −0.42; −0.84 |
+| 7 | 298.57; −1.29 | 298.42; −1.51 | 297.58; −3.50 | 298.17; −1.81 | 297.93; −1.89 | 296.53; −4.71 | −0.15; −1.00 | −0.24; −1.64 | −0.40; −0.49; −1.04 |
+| 8 | 298.41; −1.45 | 298.20; −1.45 | 297.12; −2.82 | 297.95; −1.66 | 297.69; −1.66 | 295.87; −4.25 | −0.20; −1.29 | −0.26; −2.08 | −0.45; −0.51; −1.25 |
+| 9 | 298.19; −1.46 | 298.03; −1.48 | 296.66; −3.64 | 297.71; −1.63 | 297.45; −1.61 | 295.27; −4.09 | −0.16; −1.52 | −0.26; −2.44 | −0.48; −0.58; −1.39 |
+| 10 | 298.00; −1.18 | 297.82; −1.48 | 296.14; −3.59 | 297.52; −1.51 | 297.24; −1.61 | 294.69; −3.83 | −0.18; −1.85 | −0.28; −2.82 | −0.48; −0.58; −1.45 |
+
+`damp10_dyn` follows `fixed_dyn` within 0.20 K in every year and `both10_dyn` follows `pbl_dyn` within 0.28 K. Their
+net fluxes rise in every year through year 8, from −5.48 to −1.45 W/m² and from −6.08 to −1.66 W/m², and read −1.48
+and −1.61 W/m² in year 10, where the runs at the stated times still lose 3.59 and 3.83 W/m². No run shows a break:
+from year 4 on the largest yearly change of the net flux is 0.64 W/m² in `damp10_dyn` and 0.76 in `both10_dyn`. The
+ten-fold times' effect stays within 0.05 K of zero through year 4 without the layer and within 0.11 K with it; from
+year 7 on it reads −0.15, −0.20, −0.16, −0.18 K without the layer and −0.24, −0.26, −0.26, −0.28 K with it, while the
+stated times' effect grows in every year from year 3 on, to −1.85 and −2.82 K. The layer's effect beside the ten-fold
+times reads −0.49, −0.51, −0.58, −0.58 K in years 7 to 10, beside −0.40, −0.45, −0.48, −0.48 K under PlaSim's
+conversion and −1.04, −1.25, −1.39, −1.45 K beside the stated times.
+
+**The predictions** [calc]. Nine were fixed with their thresholds before the runs; all nine hold.
+
+| Prediction | Predicted; expected | Found | Outcome |
+|---|---|---|---|
+| 1. `damp10_dyn` beside `fixed_dyn`, year 10 | Within 0.6 K; 0.0 to 0.35 K below | −0.18 K (297.82 K) | Holds |
+| 2. `both10_dyn` beside `pbl_dyn`, year 10 | Within 0.9 K; 0.1 to 0.6 K below | −0.28 K (297.24 K) | Holds |
+| 3. The share of the stated times' cooling kept, without; with the layer | Below 0.481 at both; below 0.185 | 0.098; 0.098 | Holds |
+| 4. Relative humidity at σ 0.437, global mean, year 10: `damp10_dyn`; `both10_dyn` | At or above 0.46 in both; 0.47 to 0.51 | 0.475; 0.483 | Holds |
+| 5. The cells in year 10, 10⁹ kg/s | Each within 15% of the partner's under PlaSim's conversion; within 10% | `damp10_dyn` 52.4 and 52.4 beside 47.5 and 50.7; `both10_dyn` 55.8 and 57.7 beside 50.9 and 52.6 | Holds |
+| 6. Net flux's gain per kelvin, years 1 to 10, W/m² | At or above 1.2 in both; 1.3 to 1.7 | 1.42; 1.30 | Holds |
+| 7. Clear-sky outgoing infrared per kelvin, years 1 to 10, W/m² | At or above 1.2 in both; 1.25 to 1.45 | 1.34; 1.29 | Holds |
+| 8. The layer's cost beside the ten-fold times, year 10 | 0.2 to 0.97 K; 0.4 to 0.8 K | 0.58 K | Holds |
+| 9. The common clock: drifting part at each pole; `jet.north`; range of `cell.diff` | At or below 0.6 m/s; at or above 15 m/s; below 30 × 10⁹ kg/s | `damp10_dyn` 0.10 and 0.15 m/s, 18.5 to 19.3 m/s, 5.8; `both10_dyn` 0.14 and 0.07 m/s, 18.2 to 18.8 m/s, 5.0 | Holds |
+
+Each found value lies inside its threshold, and one lies outside the narrower range expected: the northern cell of
+`damp10_dyn` stands 10.4% above that of `fixed_dyn`, where a strength within 10% was expected.
+
+**The three sizes side by side** [calc]. Ten times the stated times remove 90% of the stated times' cooling without
+the layer and 90% with it. Year 10 at the three sizes of the time, 27.32, 10 and 1 times the statement: the surface
+reads 298.00, 297.82 and 296.14 K without the layer and 297.52, 297.24 and 294.69 with it, so that the ten-fold times
+stand 0.18 K below `fixed_dyn` (prediction 1 holds: within 0.6 K) and 0.28 K below `pbl_dyn` (prediction 2 holds:
+within 0.9 K), where the stated times stand 1.85 and 2.82 K below. By year the ten-fold times' effect runs +0.04,
++0.05, +0.02, +0.03, −0.03, −0.09, −0.15, −0.20, −0.16, −0.18 K without the layer and +0.07, +0.03, −0.07, −0.11,
+−0.16, −0.21, −0.24, −0.26, −0.26, −0.28 K with it. In year 10 the net flux reads −1.48 W/m² in `damp10_dyn` and −1.61
+in `both10_dyn`, beside −1.18 and −1.51 under PlaSim's conversion and −3.59 and −3.83 at the stated times. Over years
+9 and 10 the vapour column reads 218, 213 and 183 kg/m² without the layer and 209, 204 and 165 with it, and the rain
+2.34, 2.28 and 2.08 mm/day without the layer and 2.34, 2.28 and 1.99 with it.
+
+| Reading | Without the layer: `fixed_dyn` (27.32) | `damp10_dyn` (10) | `damp_dyn` (1) | Share kept at ten times | With the layer: `pbl_dyn` (27.32) | `both10_dyn` (10) | `nofactors_dyn` (1) | Share kept at ten times |
+|---|---|---|---|---|---|---|---|---|
+| Surface, year 10, K | 298.00 | 297.82 | 296.14 | 0.10 | 297.52 | 297.24 | 294.69 | 0.10 |
+| Surface, years 9 and 10, K | 298.09 | 297.92 | 296.40 | 0.10 | 297.61 | 297.34 | 294.98 | 0.10 |
+| Net flux at the top, year 10, W/m² | −1.18 | −1.48 | −3.59 |  | −1.51 | −1.61 | −3.83 |  |
+| Relative humidity at σ 0.437, year 10 | 0.491 | 0.475 | 0.392 | 0.16 | 0.501 | 0.483 | 0.377 | 0.14 |
+| Northern cell, year 10, 10⁹ kg/s | 47.5 | 52.4 | 66.9 | 0.25 | 50.9 | 55.8 | 67.5 | 0.30 |
+| Southern cell, year 10, 10⁹ kg/s | 50.7 | 52.4 | 67.5 | 0.10 | 52.6 | 57.7 | 78.4 | 0.20 |
+| Vapour column, years 9 and 10, kg/m² | 217.6 | 213.4 | 182.7 | 0.12 | 208.9 | 203.8 | 165.1 | 0.12 |
+| Rain, years 9 and 10, mm/day | 2.34 | 2.28 | 2.08 | 0.23 | 2.34 | 2.28 | 1.99 | 0.18 |
+| Cloud cover, years 9 and 10 | 0.478 | 0.467 | 0.457 |  | 0.498 | 0.489 | 0.482 |  |
+| Absorbed sunlight, years 9 and 10, W/m² | 215.77 | 215.92 | 215.13 |  | 213.18 | 213.21 | 211.43 |  |
+| Outgoing infrared, years 9 and 10, W/m² | 217.09 | 217.40 | 218.75 |  | 214.74 | 214.82 | 215.39 |  |
+| Net flux's gain per kelvin, years 1 to 10, W/m² | 1.61 | 1.42 | 0.58 | 0.18 | 1.38 | 1.30 | 0.57 | 0.09 |
+| Clear-sky outgoing infrared per kelvin, years 1 to 10, W/m² | 1.36 | 1.34 | 0.94 | 0.06 | 1.34 | 1.29 | 1.00 | 0.15 |
+
+**The scale of the time** [calc; int]. In units of the stated time the three sizes are 27.32, 10 and 1. Of the stated
+times' cooling of year 10 the ten-fold times keep 0.098 without the layer and 0.098 with it (0.100 and 0.102 over
+years 9 and 10), where a line in the time leaves 0.658, a line in its logarithm 0.304 and a line in the rate 0.066: by
+the rules' edges (0.185 and 0.481) the share lies nearest the line in the rate without the layer and nearest the line
+in the rate with it. Prediction 3 holds (below 0.481 at both). By year from year 4 the share runs −0.11, 0.06, 0.13,
+0.15, 0.16, 0.10, 0.10 without the layer and 0.21, 0.19, 0.17, 0.15, 0.13, 0.11, 0.10 with it. Of the stated times'
+change of the middle air's relative humidity the ten-fold times keep 0.16 and 0.14, of the northern cell's 0.25 and
+0.30, of the southern cell's 0.10 and 0.20, of the vapour column's 0.12 and 0.12 and of the rain's 0.23 and 0.18. Both
+shares lie between the rate's line and the logarithm's, at 1.5 times the rate's: the surface's cooling follows the
+strength of the diffusion more nearly than its time. The middle air and the cells keep larger shares of their change
+than the surface keeps of its cooling. One point between two ends leaves open whether the effect follows the rate
+throughout or sets in at a threshold between ten times and the stated times.
+
+**The middle air and the cells** [calc]. The middle air stays moist and the cells stay near their partners' strength:
+the relative humidity at σ 0.437 reads 0.016 and 0.018 below the partners' under PlaSim's conversion, and each cell
+stands 3% to 10% above its partner's. Global mean relative humidity at σ 0.437 in year 10: 0.491, 0.475 and 0.392
+without the layer and 0.501, 0.483 and 0.377 with it; prediction 4 holds (at or above 0.46 in both new runs). In year
+1 the six read 0.50, 0.50 and 0.47 without the layer and 0.52, 0.52 and 0.50 with it. By band from 90° S to 90° N the
+level reads 0.45, 0.43, 0.52, 0.52, 0.42, 0.44 in year 10 of `damp10_dyn`, beside 0.47, 0.45, 0.53, 0.54, 0.45, 0.44
+in `fixed_dyn`, and 0.46, 0.44, 0.53, 0.53, 0.43, 0.46 in `both10_dyn`, beside 0.47, 0.46, 0.55, 0.55, 0.46, 0.47 in
+`pbl_dyn`. The northern and the southern cell in year 10, in 10⁹ kg/s: 47.5 and 50.7, 52.4 and 52.4, and 66.9 and 67.5
+without the layer; 50.9 and 52.6, 55.8 and 57.7, and 67.5 and 78.4 with it. Prediction 5 holds: `damp10_dyn` stands
++10% and +3% from `fixed_dyn` and `both10_dyn` +10% and +10% from `pbl_dyn`, against a bound of 15%.
+
+| Run (size of the time) | Relative humidity at σ 0.317; 0.437; 0.567, global mean: year 1 | Year 10 | At σ 0.437 by band, 90° S to 90° N, year 10 | Northern; southern cell, 10⁹ kg/s: year 1 | Year 10 |
+|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 0.47; 0.50; 0.56 | 0.46; 0.49; 0.53 | 0.47; 0.45; 0.53; 0.54; 0.45; 0.44 | 42; 42 | 47; 51 |
+| `damp10_dyn` (10) | 0.45; 0.50; 0.56 | 0.44; 0.47; 0.52 | 0.45; 0.43; 0.52; 0.52; 0.42; 0.44 | 46; 46 | 52; 52 |
+| `damp_dyn` (1) | 0.41; 0.47; 0.56 | 0.38; 0.39; 0.47 | 0.36; 0.33; 0.42; 0.44; 0.37; 0.40 | 45; 51 | 67; 67 |
+| `pbl_dyn` (27.32) | 0.47; 0.52; 0.58 | 0.46; 0.50; 0.53 | 0.47; 0.46; 0.55; 0.55; 0.46; 0.47 | 40; 43 | 51; 53 |
+| `both10_dyn` (10) | 0.45; 0.52; 0.58 | 0.44; 0.48; 0.53 | 0.46; 0.44; 0.53; 0.53; 0.43; 0.46 | 42; 47 | 56; 58 |
+| `nofactors_dyn` (1) | 0.42; 0.50; 0.58 | 0.39; 0.38; 0.48 | 0.37; 0.32; 0.41; 0.43; 0.34; 0.37 | 44; 58 | 68; 78 |
+
+**The response and the clear sky** [calc; int]. The response and the clear-sky rate stay near the partners' under
+PlaSim's conversion, at both states of the layer. The net flux gains, per kelvin of surface cooling between years 1
+and 10, 1.61, 1.42 and 0.58 W/m² without the layer and 1.38, 1.30 and 0.57 with it; prediction 6 holds (at or above
+1.2 in both new runs). By its own line over years 3 to 10 `damp10_dyn` reads 1.03 (correlation −0.94, a level of 296.7
+K) and `both10_dyn` 1.13 (correlation −0.98, a level of 296.1 K), beside the 1.06 of `fixed_dyn` and the 1.06 of
+`pbl_dyn`. The clear sky's outgoing infrared falls 1.36, 1.34 and 0.94 W/m² per kelvin without the layer and 1.34,
+1.29 and 1.00 with it; prediction 7 holds (at or above 1.2): `damp10_dyn` loses 3.76 W/m² over 2.82 K and `both10_dyn`
+4.42 W/m² over 3.43 K.
+
+| Run (size of the time) | Own line over years 3 to 10, W/m² per kelvin; correlation; its level, K | Net flux's gain per kelvin, years 1 to 10, W/m² | Clear-sky outgoing infrared: years 1; 10, W/m²; fall over the surface's cooling | Per kelvin: between years 1 and 10; by the line over years 3 to 10 | All-sky outgoing infrared per kelvin |
+|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 1.06; −0.90; 297.07 | 1.61 | 242.95; 239.42; 3.53 W/m² over 2.59 K | 1.36; 1.25 | 2.34 |
+| `damp10_dyn` (10) | 1.03; −0.94; 296.71 | 1.42 | 243.11; 239.35; 3.76 W/m² over 2.82 K | 1.34; 1.24 | 2.25 |
+| `damp_dyn` (1) | unformed (0.30; −0.56) | 0.58 | 243.81; 239.48; 4.32 W/m² over 4.62 K | 0.94; 0.83 | 1.26 |
+| `pbl_dyn` (27.32) | 1.06; −0.97; 296.30 | 1.38 | 241.95; 237.82; 4.14 W/m² over 3.09 K | 1.34; 1.20 | 2.28 |
+| `both10_dyn` (10) | 1.13; −0.98; 296.05 | 1.30 | 241.96; 237.53; 4.42 W/m² over 3.43 K | 1.29; 1.28 | 2.16 |
+| `nofactors_dyn` (1) | 0.38; −0.96; 284.63 | 0.57 | 242.55; 236.50; 6.05 W/m² over 6.07 K | 1.00; 0.95 | 1.29 |
+
+**Years 9 and 10 of the six runs** [calc].
+
+| Years 9 and 10, at 1.00 | Surface, K: globe; land; sea | Net flux at the top; absorbed sunlight; outgoing infrared, W/m² | Clear-sky outgoing; cloud's longwave; shortwave effect, W/m² | Cloud cover; above σ 0.4 | Vapour, kg/m² | Rain, mm/day: globe; land; sea | Evaporation, mm/day: globe; land; sea |
+|---|---|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 298.09; 296.15; 301.21 | −1.32; 215.77; 217.09 | 239.53; 22.44; −28.45 | 0.478; 0.425 | 217.6 | 2.34; 2.60; 1.93 | 2.33; 1.79; 3.20 |
+| `damp10_dyn` (10) | 297.92; 295.98; 301.04 | −1.48; 215.92; 217.40 | 239.47; 22.07; −28.26 | 0.467; 0.416 | 213.4 | 2.28; 2.54; 1.87 | 2.27; 1.70; 3.19 |
+| `damp_dyn` (1) | 296.40; 294.31; 299.76 | −3.62; 215.13; 218.75 | 239.81; 21.06; −28.73 | 0.457; 0.404 | 182.7 | 2.08; 2.31; 1.72 | 2.06; 1.44; 3.06 |
+| `pbl_dyn` (27.32) | 297.61; 295.52; 300.97 | −1.57; 213.18; 214.74 | 237.92; 23.18; −30.92 | 0.498; 0.434 | 208.9 | 2.34; 2.56; 1.99 | 2.33; 1.87; 3.07 |
+| `both10_dyn` (10) | 297.34; 295.24; 300.72 | −1.61; 213.21; 214.82 | 237.60; 22.78; −30.84 | 0.489; 0.425 | 203.8 | 2.28; 2.49; 1.94 | 2.27; 1.78; 3.06 |
+| `nofactors_dyn` (1) | 294.98; 292.71; 298.63 | −3.96; 211.43; 215.39 | 236.82; 21.43; −32.17 | 0.482; 0.417 | 165.1 | 1.99; 2.12; 1.79 | 1.97; 1.41; 2.88 |
+| Ten times without the layer: `damp10_dyn` less `fixed_dyn` | −0.17; −0.17; −0.17 | −0.16; +0.15; +0.31 | −0.06; −0.37; +0.19 | −0.011; −0.009 | −4.2 | −0.06; −0.06; −0.06 | −0.06; −0.09; −0.01 |
+| Stated times without the layer: `damp_dyn` less `fixed_dyn` | −1.69; −1.84; −1.45 | −2.29; −0.64; +1.66 | +0.28; −1.37; −0.28 | −0.021; −0.021 | −34.9 | −0.26; −0.29; −0.20 | −0.27; −0.35; −0.14 |
+| Ten times with the layer: `both10_dyn` less `pbl_dyn` | −0.27; −0.28; −0.24 | −0.05; +0.03; +0.08 | −0.32; −0.40; +0.08 | −0.009; −0.009 | −5.1 | −0.06; −0.07; −0.05 | −0.06; −0.09; −0.01 |
+| Stated times with the layer: `nofactors_dyn` less `pbl_dyn` | −2.63; −2.81; −2.33 | −2.40; −1.75; +0.65 | −1.10; −1.75; −1.25 | −0.015; −0.018 | −43.8 | −0.35; −0.45; −0.20 | −0.36; −0.46; −0.19 |
+| The layer beside ten times: `both10_dyn` less `damp10_dyn` | −0.58; −0.75; −0.32 | −0.13; −2.71; −2.58 | −1.86; +0.71; −2.57 | +0.022; +0.009 | −9.6 | 0.00; −0.05; +0.07 | 0.00; +0.08; −0.13 |
+| Twice `base`'s spread | 0.10; 0.15; 0.04 | 0.41; 0.28; 0.26 | 0.16; 0.15; 0.33 | 0.001; 0.001 | 2.2 | 0.03; 0.08; 0.07 | 0.04; 0.07; 0.02 |
+
+Over years 9 and 10 the ten-fold times leave the surface 0.17 K colder than under PlaSim's conversion without the
+layer and 0.27 K colder with it, with 4.2 and 5.1 kg/m² less vapour, 0.058 and 0.061 mm/day less rain (2.5% and 2.6%),
+0.011 and 0.009 less cloud cover and 0.37 and 0.40 W/m² less of the cloud's longwave effect, each beyond twice
+`base`'s spread. The absorbed sunlight (+0.15 and +0.03 W/m²), the cloud's shortwave effect (+0.19 and +0.08 W/m²) and
+the net flux at the top (−0.16 and −0.05 W/m²) stay within it. At the stated times the same readings stand 1.69 and
+2.63 K colder, with 35 and 44 kg/m² less vapour and 0.26 and 0.35 mm/day less rain. Under the earlier table and the
+old clock the run `cand` stood 2.5% below its baseline in rain and 0.010 below it in cloud cover
+(lab/validation/twin_runs_a15_candidate.json), the residue these runs hold. The relative humidity at σ 0.437 in the
+global mean by year: `damp10_dyn` 0.50, 0.49, 0.48, 0.49, 0.48, 0.49, 0.48, 0.48, 0.48, 0.47; `both10_dyn` 0.52, 0.51,
+0.50, 0.50, 0.50, 0.49, 0.49, 0.49, 0.49, 0.48. No band of either run moves its net flux by more than 1.3 W/m² from
+one year to the next from year 4 on, and no yearly mean of a cell holds sea ice or snow.
+
+| Level, σ | Cloud cover: `fixed_dyn`; `damp10_dyn`; `damp_dyn`; `pbl_dyn`; `both10_dyn`; `nofactors_dyn` | Temperature, K, in the same order |
+|---|---|---|
+| 0.038 | 0.017; 0.017; 0.017; 0.018; 0.018; 0.018 | 163.3; 162.9; 160.8; 162.7; 162.1; 159.2 |
+| 0.119 | 0.249; 0.246; 0.242; 0.240; 0.236; 0.233 | 187.5; 186.9; 183.8; 186.2; 185.4; 181.4 |
+| 0.211 | 0.181; 0.176; 0.174; 0.199; 0.195; 0.195 | 215.5; 214.8; 211.5; 213.8; 213.0; 208.4 |
+| 0.317 | 0.059; 0.057; 0.062; 0.063; 0.062; 0.070 | 239.6; 239.0; 235.9; 238.0; 237.2; 232.7 |
+| 0.437 | 0.017; 0.016; 0.017; 0.019; 0.018; 0.020 | 258.3; 257.8; 255.2; 256.8; 256.2; 252.3 |
+| 0.567 | 0.002; 0.002; 0.002; 0.002; 0.002; 0.004 | 271.6; 271.2; 268.9; 270.4; 269.9; 266.6 |
+| 0.686 | 0.003; 0.002; 0.003; 0.003; 0.002; 0.003 | 279.5; 279.2; 277.3; 278.6; 278.2; 275.5 |
+| 0.768 | 0.012; 0.013; 0.020; 0.020; 0.022; 0.036 | 284.1; 283.8; 282.1; 283.2; 282.8; 280.3 |
+| 0.818 | 0.028; 0.029; 0.034; 0.040; 0.043; 0.049 | 287.0; 286.7; 285.2; 286.0; 285.7; 283.3 |
+| 0.855 | 0.029; 0.029; 0.028; 0.040; 0.042; 0.039 | 289.2; 288.9; 287.4; 288.2; 287.8; 285.6 |
+| 0.889 | 0.023; 0.022; 0.021; 0.034; 0.033; 0.032 | 291.1; 290.9; 289.5; 290.1; 289.8; 287.7 |
+| 0.924 | 0.022; 0.022; 0.025; 0.029; 0.029; 0.033 | 292.9; 292.6; 291.3; 292.0; 291.7; 289.6 |
+| 0.954 | 0.012; 0.011; 0.015; 0.008; 0.007; 0.007 | 294.4; 294.1; 292.7; 293.6; 293.3; 291.2 |
+| 0.977 | 0.005; 0.004; 0.004; 0.002; 0.002; 0.002 | 295.6; 295.4; 293.9; 295.0; 294.7; 292.5 |
+| 0.994 | 0.005; 0.005; 0.006; 0.005; 0.004; 0.006 | 296.2; 296.0; 294.5; 295.7; 295.4; 293.1 |
+
+**The layer's cost at each size** [calc]. Beside the ten-fold times the layer costs 0.10 K more than under PlaSim's
+conversion, where beside the stated times it costs 0.97 K more. In year 10 the layer costs 0.48 K under PlaSim's
+conversion (`pbl_dyn` less `fixed_dyn`), 0.58 K beside the ten-fold times (`both10_dyn` less `damp10_dyn`) and 1.45 K
+beside the stated times (`nofactors_dyn` less `damp_dyn`); prediction 8 holds (0.2 to 0.97 K). By year the layer's
+effect beside the ten-fold times runs +0.04, 0.00, −0.12, −0.26, −0.33, −0.42, −0.49, −0.51, −0.58, −0.58 K. Over
+years 9 and 10, beside the ten-fold times, that effect is +0.022 in cloud cover, −2.71 W/m² in absorbed sunlight and
+−0.001 mm/day in rain, where under PlaSim's conversion it is +0.020, −2.59 W/m² and +0.002 mm/day.
+
+**The winds** [calc]. The oscillation study's reduction scripts, copied unchanged and held to their recorded hashes,
+read the two runs' raw output.
+
+| Run (size of the time) | Polar wave at σ 0.119, 86° N; 86° S: the part drifting once in 9.43 years, m/s | Its steady part, m/s | Range of the wave's size, m/s | Northern jet, `jet.north`, years 1 to 10, m/s | Range of the cells' difference, 10⁹ kg/s | Range of the passing eddies' energy, north, J/kg |
+|---|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 0.13; 0.13 | 7.9; 8.3 | 1.07; 1.00 | 18.1 to 19.2 | 6.72 | 0.15 |
+| `damp10_dyn` (10) | 0.10; 0.15 | 8.5; 9.3 | 0.94; 1.40 | 18.5 to 19.3 | 5.84 | 0.13 |
+| `damp_dyn` (1) | 0.06; 0.26 | 11.3; 11.3 | 1.67; 1.55 | 18.6 to 21.7 | 10.65 | 0.50 |
+| `pbl_dyn` (27.32) | 0.18; 0.15 | 8.1; 8.0 | 1.30; 1.40 | 17.9 to 18.6 | 7.54 | 0.21 |
+| `both10_dyn` (10) | 0.14; 0.07 | 9.0; 8.9 | 1.35; 0.80 | 18.2 to 18.8 | 5.01 | 0.17 |
+| `nofactors_dyn` (1) | 0.16; 0.17 | 11.1; 10.3 | 2.16; 2.04 | 17.4 to 20.8 | 12.74 | 0.71 |
+
+Prediction 9 holds. The part of the polar wave that drifts once in 9.426 years reads 0.10 and 0.15 m/s at 86° N and
+86° S in `damp10_dyn` and 0.14 and 0.07 m/s in `both10_dyn`, against a bound of 0.6 m/s and the 0.06 to 0.26 m/s of
+the four runs of the square. The northern jet reads 18.5 to 19.3 m/s in `damp10_dyn` and 18.2 to 18.8 m/s in
+`both10_dyn`. The cells' difference ranges over 5.8 × 10⁹ kg/s in `damp10_dyn`, beside the 6.7 of `fixed_dyn` and the
+10.7 of `damp_dyn`, and over 5.0 in `both10_dyn`, beside the 7.5 of `pbl_dyn` and the 12.7 of `nofactors_dyn`; the
+passing eddies' energy in the north ranges over 0.13 and 0.17 J/kg, beside 0.15 and 0.21 under PlaSim's conversion and
+0.50 and 0.71 at the stated times. The common clock holds in both runs; the cells' difference ranges less widely than
+in the partners under PlaSim's conversion, and the passing eddies' energy stays at theirs, away from the larger eddies
+of the runs at the stated times.
+
+**The grading and its reading** [int]. The rules' first grade, the ten-fold times can stand: predictions 2, 4, 5 and 6
+hold for `both10_dyn`, which stands 0.28 K below `pbl_dyn` in year 10 with its middle air at 0.483, its cells 9.7% and
+9.8% stronger and its gain at 1.30 W/m² per kelvin. Prediction 1 holds as well, so the damping's own effect is removed
+alike without the layer. Predictions 3 and 7 to 9 hold: the share kept lies nearest a line in the rate, the clear
+sky's rate stays at the partners', the layer's cost returns toward its own and the common clock holds in both runs.
+The expectations from `cand`, read under the earlier table and the old clock, held under one clock at full light:
+there the ten-fold times stood within the noise of the baseline with 2.5% less rain and 0.010 less cloud cover, and
+here they stand 0.18 K below it without the layer, with 2.5% less rain and 0.011 less cover. What section 37 read as
+the pair holding 0.97 K beyond the sum of its two effects falls to 0.10 K at the ten-fold times, so the layer's larger
+cost beside the stated times belonged to the fast diffusion. The cooling, the drying of the middle air, the cells'
+strengthening, the weak response and the weak clear-sky rate of section 37 are therefore one effect of the diffusion
+at its stated times, removed in its greater part by times ten times longer.
+
+**The readings behind the decision of 30 November** [read; int]. From the records in hand, with no further run. The
+Earth control's reading of the diffusion: it depends on the diffusion's times directly
+(lab/validation/twin_runs_a15_candidate.json; notes/defect_log.md, A15 and B36). The decision took the stated times
+because the Earth control, at home with those times, cuts its last five wavenumbers and the Moon's run at the stated
+times does the same: the kinetic energy's tail ratio at σ 0.21, 0.44 and 0.86 reads 0.055, 0.097 and 0.187 in the
+Earth control and 0.093, 0.188 and 0.261 at the stated times, and the smallest wave turns over in 1.0 to 1.7 and in
+1.5 to 1.9 of the diffusion's time. At ten times the stated times the tail ratio reads 0.399, 0.518 and 0.717, beside
+the baseline's 0.509, 0.629 and 0.822, the kinetic spectrum keeps one slope where the Earth control's steepens over
+its last five wavenumbers, and the turnover reads 0.11 to 0.14 of the diffusion's time; of the four statements fixed
+for `cand` one failed, its humidity's tail ratio reading 1.14 at σ 0.21 where the statement asked for less than 1. A
+design run with the ten-fold times therefore gives up the likeness to the Earth control's spectrum on which the stated
+times were chosen, whatever the present runs read. The sea site's night gaps: they belong to the nonlocal layer and
+were first met under PlaSim's conversion (lab/validation/gcm_nonlocal.json and open_moon_corrected.json, `sea_site`;
+notes/defect_log.md, B32). After midnight at the turned sea site over years 6 to 10, the layer under PlaSim's
+conversion closes 71% of the gap in the vapour's fall and 63% of the gap in the lowest level's excess; the diffusion
+at the stated times alone closes 12% and 5%, each marginal; and the two together 104% and 73%, falling to 44% and 47%
+over years 26 to 30. Without the layer the ten-fold times leave the site's night measures inside the noise (`cand`:
+B_L −0.25 K, the excess +0.05 K), where the stated times move them by +0.51 and −0.47 K. No record reads the site with
+the layer at the ten-fold times, and the yearly reductions of the present runs hold no reading by local time. The
+meeting of the mark therefore stands apart from the diffusion's times, and the size of the closing beside the layer
+moved with them by 9 to 33 points of the gap.
+
+**Limits.** One realization of each run, ten model years from one start; the yardstick is `base`'s spread under
+another table. All six runs are still adjusting in year 10, so each effect is a difference of adjusting runs; the
+stated times' effect still grows in year 10, so each share holds for its year or its window alone. Three sizes of the
+time give one point between two ends, so the scale on which the effect lies is read from one share at each state of
+the layer. The four times of the diffusion move together by one factor and the top friction keeps its lengths; which
+of the four times holds the effect is unread. The nonlocal boundary layer's constants were fitted on Earth and are
+carried to lunar gravity by the decision of 30 November 2026. The yearly reductions hold no reading by local time, so
+the sea site's night gaps under the ten-fold times are unread, and no spectrum of these runs was formed. The table's
+test is outside the approval, so the table's standing on these runs' states is unread. The clear-sky codes hold one
+step in 143 (C29), the humidity is a held field (A10) and the relative humidity is reckoned over liquid at every
+temperature (B20).
+
+**What follows for the Open Moon's design run** [int; prop]. Under one clock at full light under the fitted table, the
+cooling that section 37 gave to the corrected damping belongs to the diffusion at its stated times and follows its
+strength: at ten times those times one tenth of it stays, 0.18 K alone and 0.28 K beside the layer in year 10, the
+middle air stays within 0.02 of the partners' relative humidity, each cell stands 3% to 10% stronger, and the response
+and the clear-sky rate are the partners'. The layer's cost beside this damping is 0.58 K, 0.10 K above its cost under
+PlaSim's conversion. By the rules' grading the ten-fold times can stand (predictions 2, 4, 5 and 6 hold for
+`both10_dyn`). The design run can take patch 23's conversion with each time of the horizontal diffusion stated at ten
+times PlaSim's value, beside the nonlocal layer and the top friction at 546.4 and 2,732 days: the configuration of
+`both10_dyn`. Its cost beside `pbl_dyn` is 0.28 K in year 10, with 0.061 mm/day less rain (2.6%), 5 kg/m² less vapour,
+0.009 less cloud cover and the two cells 9.7% and 9.8% stronger; with the layer's own cost it stands 0.76 K below the
+baseline `fixed_dyn`. Its own line reads a level of 296.1 K, 4.3 K below 300.31 K, where that of `pbl_dyn` reads 296.3
+K and that of `fixed_dyn` 297.1 K. A15 then stands corrected in the design run, and the likeness to the Earth
+control's spectrum, on which the stated times were chosen, is given up. Two matters go to the author:
+
+- The damping's form in the design run. By the grading patch 23's conversion with the diffusion at ten times its
+  stated times can stand, at 0.28 K beside the layer in year 10 and 2.6% less rain, with A15 corrected and the
+  likeness to the Earth control's spectrum given up. The other forms: PlaSim's rates for the diffusion, without that
+  cost, either by PlaSim's conversion with A15 standing (`pbl_dyn`) or by patch 23's conversion with each time stated
+  at 27.32 times PlaSim's value, which gives the same rates by the conversion's arithmetic and which none of the six
+  runs holds; or the stated times of the decision of 30 November, at 2.82 K beside the layer with the drier middle air
+  and the stronger cells. The choice itself costs no machine time; a run of the form at 27.32 times beside `pbl_dyn`
+  would take about 35 minutes and 2.7 GB.
+- The ground for the size. Ten times is the size the candidate of 30 November held, with no anchor of its own: the
+  Earth control's reading anchors the stated times, and under the earlier table the smallest wave turned over in 0.11
+  to 0.14 of the diffusion's time at ten times, where the Earth control reads 1.0 to 1.7 and the baseline under
+  PlaSim's conversion 0.04 to 0.05. Whether the design run states its diffusion by such a measure, and what the
+  paper's version 2 says of A15 under the form chosen, are the author's to settle.
+
+The table's test lies outside these runs' approval and is left out; it waits on the author's word. No run is proposed
+as the next step; each run and reading named here waits on the author's word. Three would each settle a part:
+
+- A continuation of `both10_dyn`, `pbl_dyn` and `fixed_dyn` to year 20, about 35 minutes and 2.7 GB each: it would
+  read the level each configuration settles at and whether the ten-fold times' 0.28 K holds.
+- The sea site's night measures and the spectra of `both10_dyn` from its stored raw output, by the scripts of the
+  earlier records where they read this output as they read the earlier runs': a reading on one process, with no run.
+  It would say what the ten-fold times leave of the night gaps' closing beside the layer and where their spectrum
+  stands beside the Earth control's.
+- The table's test on the state of `both10_dyn`: about 3.5 minutes and 15.7 GB for the rerun with snapshots and 8 to
+  14 minutes for the reference pass.
+
+**Addendum, 10 December 2026: the spectra and the sea site's night at the three sizes** [read; calc; int]. The
+decision of 30 November kept the diffusion at its stated times on the ground of the Earth control's kinetic tail, and
+the choice now lies among the stated times, ten times and 27.32 times. The same reading was made on the six runs of
+the table above, from their stored output of years 6 to 10, with no model run. What counts as piled energy was fixed
+beforehand and committed alone (`98183dd`, `lab/validation/diffusion_sized_spectra_rules.json`): the rule of 30
+November (a slope over n = 17 to 21 flatter than that over n = 8 to 16 by 1 or more), a level or rising tail (that
+slope at or above zero, or more energy at n = 21 than at n = 20), or a tail ratio at or above 1. The readings are in
+`lab/validation/diffusion_sized_spectra.json`. The tail ratio is the mean kinetic energy at total wavenumbers 18 to 21
+over the mean at 8 to 12, on the spectrum of fields averaged over 143 steps (71.5 hours), as the mean of the yearly
+spectra of years 6 to 10; beside it stand the slopes of log E on log n over n = 8 to 16 and over n = 17 to 21. On the
+lab's Earth control the ratio reads 0.055, 0.097 and 0.187 at σ 0.21, 0.44 and 0.82 from means over 3 days. The lab's
+records hold no spectrum of Earth's observed winds: a spectrum falling as n⁻³ would read 0.122 by arithmetic, the
+slope's attribution to analyses of the observed troposphere being cited from memory and unread in this work, and that
+figure holds for instantaneous fields. No lunar value has an observed counterpart.
+
+| Run (size of the time) | Tail ratio at σ 0.21; 0.44; 0.86 | Slope over n = 8 to 16 | Slope over n = 17 to 21 | E(21)/E(20) | Marks of piled energy | Humidity's tail ratio | Turnover over the diffusion's time |
+|---|---|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 0.583; 0.666; 0.749 | −1.11; −0.60; −0.51 | −0.06; −0.94; −0.33 | 1.002; 0.939; 1.017 | the rule of 30 November and a level or rising tail; none; a level or rising tail | 2.39; 1.16; 0.79 | 0.04; 0.04; 0.04 |
+| `damp10_dyn` (10) | 0.458; 0.568; 0.640 | −1.36; −0.64; −0.60 | −0.83; −1.65; −0.97 | 0.928; 0.909; 0.985 | none; none; none | 1.82; 0.78; 0.51 | 0.12; 0.12; 0.12 |
+| `damp_dyn` (1) | 0.121; 0.226; 0.242 | −2.45; −1.38; −1.05 | −5.58; −5.27; −5.33 | 0.666; 0.727; 0.739 | none; none; none | 0.31; 0.12; 0.07 | 1.5; 1.5; 1.6 |
+| `pbl_dyn` (27.32) | 0.631; 0.669; 0.828 | −0.93; −0.54; −0.29 | 0.07; −1.00; −0.04 | 0.991; 0.924; 1.075 | a level or rising tail; none; a level or rising tail | 2.69; 1.16; 0.84 | 0.04; 0.04; 0.04 |
+| `both10_dyn` (10) | 0.496; 0.570; 0.716 | −1.18; −0.69; −0.41 | −0.61; −1.57; −0.53 | 0.930; 0.938; 1.016 | none; none; a level or rising tail | 2.07; 0.78; 0.56 | 0.11; 0.12; 0.11 |
+| `nofactors_dyn` (1) | 0.136; 0.223; 0.312 | −2.15; −1.32; −0.81 | −5.57; −5.48; −4.57 | 0.678; 0.738; 0.741 | none; none; none | 0.33; 0.13; 0.08 | 1.4; 1.5; 1.5 |
+| The Earth control, means over 3 days (σ 0.21; 0.44; 0.82) | 0.055; 0.097; 0.187 | −3.66; −2.52; −1.67 | −6.32; −6.51; −5.36 | 0.776; 0.653; 0.646 | none; none; none | 0.07; 0.03; 0.02 | 1.5; 1.4; 1.7 |
+
+The spectrum by total wavenumber, each energy over the mean energy at n = 8 to 12 of its own spectrum, so that the
+tail ratio is the mean of the last four columns:
+
+| σ 0.21 | n = 13 | n = 14 | n = 15 | n = 16 | n = 17 | n = 18 | n = 19 | n = 20 | n = 21 |
+|---|---|---|---|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 0.680 | 0.661 | 0.642 | 0.627 | 0.607 | 0.579 | 0.570 | 0.591 | 0.592 |
+| `damp10_dyn` (10) | 0.637 | 0.602 | 0.577 | 0.544 | 0.516 | 0.492 | 0.451 | 0.462 | 0.428 |
+| `damp_dyn` (1) | 0.455 | 0.391 | 0.355 | 0.299 | 0.239 | 0.176 | 0.130 | 0.106 | 0.071 |
+| `pbl_dyn` (27.32) | 0.733 | 0.723 | 0.698 | 0.664 | 0.651 | 0.622 | 0.599 | 0.654 | 0.648 |
+| `both10_dyn` (10) | 0.688 | 0.652 | 0.613 | 0.584 | 0.548 | 0.522 | 0.481 | 0.509 | 0.473 |
+| `nofactors_dyn` (1) | 0.508 | 0.450 | 0.402 | 0.346 | 0.273 | 0.198 | 0.146 | 0.119 | 0.081 |
+| The Earth control | 0.324 | 0.231 | 0.197 | 0.150 | 0.115 | 0.087 | 0.063 | 0.041 | 0.032 |
+
+| σ 0.44 | n = 13 | n = 14 | n = 15 | n = 16 | n = 17 | n = 18 | n = 19 | n = 20 | n = 21 |
+|---|---|---|---|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 0.858 | 0.803 | 0.765 | 0.752 | 0.730 | 0.717 | 0.706 | 0.641 | 0.601 |
+| `damp10_dyn` (10) | 0.843 | 0.794 | 0.767 | 0.726 | 0.676 | 0.646 | 0.617 | 0.529 | 0.481 |
+| `damp_dyn` (1) | 0.678 | 0.605 | 0.564 | 0.502 | 0.409 | 0.322 | 0.263 | 0.184 | 0.134 |
+| `pbl_dyn` (27.32) | 0.861 | 0.820 | 0.794 | 0.771 | 0.745 | 0.727 | 0.694 | 0.653 | 0.603 |
+| `both10_dyn` (10) | 0.836 | 0.788 | 0.733 | 0.717 | 0.680 | 0.645 | 0.611 | 0.528 | 0.496 |
+| `nofactors_dyn` (1) | 0.695 | 0.627 | 0.579 | 0.518 | 0.413 | 0.323 | 0.259 | 0.177 | 0.131 |
+| The Earth control | 0.446 | 0.382 | 0.326 | 0.270 | 0.201 | 0.154 | 0.104 | 0.077 | 0.051 |
+
+| σ 0.86 | n = 13 | n = 14 | n = 15 | n = 16 | n = 17 | n = 18 | n = 19 | n = 20 | n = 21 |
+|---|---|---|---|---|---|---|---|---|---|
+| `fixed_dyn` (27.32) | 0.869 | 0.851 | 0.823 | 0.795 | 0.781 | 0.769 | 0.763 | 0.725 | 0.738 |
+| `damp10_dyn` (10) | 0.845 | 0.823 | 0.789 | 0.738 | 0.721 | 0.697 | 0.657 | 0.607 | 0.598 |
+| `damp_dyn` (1) | 0.756 | 0.688 | 0.639 | 0.589 | 0.470 | 0.349 | 0.264 | 0.203 | 0.150 |
+| `pbl_dyn` (27.32) | 0.925 | 0.915 | 0.891 | 0.860 | 0.854 | 0.826 | 0.825 | 0.801 | 0.861 |
+| `both10_dyn` (10) | 0.908 | 0.898 | 0.850 | 0.805 | 0.796 | 0.732 | 0.724 | 0.699 | 0.710 |
+| `nofactors_dyn` (1) | 0.795 | 0.739 | 0.732 | 0.658 | 0.537 | 0.427 | 0.349 | 0.271 | 0.201 |
+| The Earth control | 0.606 | 0.518 | 0.505 | 0.442 | 0.331 | 0.274 | 0.210 | 0.161 | 0.104 |
+
+At 27.32 times the statement both runs hold marks of piled energy at σ 0.21 and at σ 0.86. At σ 0.21 the slope over n
+= 17 to 21 reads −0.06 in `fixed_dyn`, flatter than its −1.11 over n = 8 to 16 by 1 or more, and +0.07 in `pbl_dyn`, a
+level tail; at σ 0.86 the last wavenumber holds 1.02 and 1.08 times the energy of the one before it. At ten times
+`damp10_dyn` holds no mark: its slopes over n = 17 to 21 read −0.83, −1.65 and −0.97 and its last step falls at every
+level. `both10_dyn` clears the pile at σ 0.21, where its slope over n = 17 to 21 reads −0.61 against the +0.07 of
+`pbl_dyn`, and keeps one mark at σ 0.86: its last wavenumber holds 1.02 times the energy of the one before it, while
+its slope over n = 17 to 21 reads −0.53 against −0.04. At the stated times both runs fall off early at every level,
+with slopes of −5.6 to −4.6 over n = 17 to 21, where the Earth control reads −6.5 to −5.4. The tail ratios read 0.583,
+0.666 and 0.749 and 0.631, 0.669 and 0.828 at 27.32 times, 0.458, 0.568 and 0.640 and 0.496, 0.570 and 0.716 at ten
+times and 0.121, 0.226 and 0.242 and 0.136, 0.223 and 0.312 at the stated times. The humidity's variance is piled at σ
+0.21 at 27.32 times and at ten times alike (tail ratios of 2.39 and 2.69, and of 1.82 and 2.07), at σ 0.44 at 27.32
+times alone (1.16 and 1.16 against 0.78 and 0.78), and at no level at the stated times. The smallest wave turns over
+in 0.04 of the diffusion's time at 27.32 times, 0.11 to 0.12 at ten times and 1.4 to 1.6 at the stated times, where
+the Earth control reads 1.4 to 1.7 from its means over 3 days. By the addendum's grading the outcome is stated level
+by level, between two of its cases. Without the layer ten times clears what 27.32 times leaves: `fixed_dyn` holds
+marks at two levels and `damp10_dyn` at none. With the layer ten times clears the pile at σ 0.21 and keeps the weakest
+mark at σ 0.86, a last step rising by 2% on a tail that falls. The kinetic spectra therefore speak for ten times over
+the rates as they have acted, most plainly at σ 0.21, and the humidity's variance stays piled there at both. The Earth
+control's early fall is reached at the stated times alone.
+
+| After midnight at the turned sea site, years 6 to 10 | Vapour's fall from 0.3 to 6.3 km, g/kg; from `fixed_dyn` | Lowest level's excess, K; from `fixed_dyn` | B_L, K | Night's share of the site's rain |
+|---|---|---|---|---|
+| `fixed_dyn` (27.32), the baseline; its spread s | 2.91; s 0.37 | 2.77; s 0.40 | −6.50 | 0.43 |
+| `damp10_dyn` (10) | 3.05; +0.14 (within the noise) | 2.95; +0.18 (within the noise) | −6.40 | 0.35 |
+| `damp_dyn` (1) | 3.81; +0.90 (an effect) | 3.65; +0.88 (an effect) | −6.34 | 0.20 |
+| `pbl_dyn` (27.32) | 1.75; −1.15 (an effect) | 1.90; −0.88 (an effect) | −6.20 | 0.43 |
+| `both10_dyn` (10) | 1.86; −1.05 (an effect) | 2.15; −0.62 (marginal) | −6.17 | 0.39 |
+| `nofactors_dyn` (1) | 1.85; −1.06 (an effect) | 2.12; −0.65 (marginal) | −5.54 | 0.44 |
+| CM1's turned box, at the baseline's heights | 3.58 | 2.77 | 1.24 | 0.08 |
+
+The shares of the two gaps cannot be formed on these runs, because the baseline holds no gap to close: after midnight
+`fixed_dyn` reads 2.91 g/kg in the vapour's fall from 0.3 to 6.3 km where CM1's turned box reads 3.58 at the same
+heights, and 2.77 K in the lowest level's excess where the box reads 2.77 K. Under the earlier table the baseline read
+6.70 g/kg and 6.96 K against the box's 3.72 and 2.77: at full light under the fitted table the cooler, drier baseline
+already stands at the box's excess and below its fall. The measures themselves separate the layer from the diffusion.
+With the layer the vapour's fall reads 1.75, 1.86 and 1.85 g/kg and the excess 1.90, 2.15 and 2.12 K at 27.32, ten and
+one times the statement, alike within the baseline's spread (0.37 g/kg and 0.40 K), each below the baseline's and
+below the box's. Without the layer ten times leaves both within the noise (3.05 g/kg and 2.95 K) and the stated times
+raise them to 3.81 g/kg and 3.65 K. The night's share of the site's rain reads 0.43 in `fixed_dyn`, 0.35 in
+`damp10_dyn` and 0.20 in `damp_dyn`, and 0.43, 0.39 and 0.44 with the layer, where the box reads 0.08. The layer's
+night reading therefore stands apart from the diffusion's times in this climate too, and the box, formed for Terluna's
+turned climate near 301 K, is no measure of a gap for runs near 298 K.
+
+**The choice among the three forms, as this record sees it** [int]. The spectra add to section 39's grading a reason
+for ten times over 27.32 times, and they leave the stated times as the only form with the Earth control's tail.
+Between ten times and the stated times the choice is 2.5 K of cooling with a changed circulation against the likeness
+to the Earth control's spectrum; no reading in hand sets a size between them.
+
+- The stated times: they alone give the Earth control's fall at the truncation (slopes of −5.6 to −4.6 over n = 17 to
+  21 beside the layer, tail ratios of 0.14, 0.22 and 0.31, a turnover of 1.4 to 1.5 of the diffusion's time) and clear
+  the humidity's variance at every level, with A15 corrected. They give up 2.82 K beside the layer in year 10 with a
+  net loss of 3.8 W/m² still standing, a middle air drier by 0.12 in relative humidity, cells a third to a half
+  stronger and the weak response.
+- Ten times: they keep nine tenths of that cooling away (0.28 K beside the layer), with the middle air, the cells and
+  the response near the baseline's and A15 corrected, and they clear the kinetic pile at σ 0.21 that 27.32 times
+  leaves. They give up the Earth control's fall (tail ratios of 0.50, 0.57 and 0.72, a turnover of 0.11 to 0.12), keep
+  a last step rising by 2% at σ 0.86 beside the layer and the humidity's variance piled at σ 0.21 (2.07), and have no
+  anchor of their own for the size.
+- 27.32 times, the rates as they have acted: no cooling beyond the layer's 0.48 K, and the diffusion of every lunar
+  run made before patch 23. They give up the most at the truncation: kinetic energy piled at σ 0.21 and 0.86 by the
+  marks, the humidity's variance piled at σ 0.21 and 0.44 (2.69 and 1.16) and a turnover of 0.04 of the diffusion's
+  time; and either A15 stands in the design run or the form under patch 23 at 27.32 times, which none of the runs
+  holds, is taken on the conversion's arithmetic.
+
+**Limits and cost of the addendum.** One realization of each run; years 6 to 10 of runs that still adjust. Each
+spectrum is formed on fields averaged over 71.5 hours, so passing motion is averaged out, and the last step's rise at
+σ 0.86 is 2% to 8% of one wavenumber's energy. The marks were committed with a trial on the earlier runs' stored
+spectra already seen, as the rules addendum states. CM1's turned box belongs to another climate, and the site's
+records sample the local time once in 71.5 hours; s comes from five years of a baseline that still cools. The lab's
+readers were taken from this branch's worktree, the nonlocal work's own being gone; the trial returned the committed
+numbers. Stored output only, no model run: the reductions took 101 s on 4 processes at nice 10 on the compute machine
+(30 year files for the site's columns and 30 for the spectra, 5.3 MB written), and the readings ran on the laptop in
+seconds.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

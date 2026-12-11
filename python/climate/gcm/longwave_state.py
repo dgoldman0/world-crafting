@@ -28,13 +28,21 @@ gives the steps since the renewal from the start's step count, and two rules fol
   two steps after a renewal the copy already stands 1.8 W/m2 root mean square from code 104
   (lab/validation/lunar_longwave_layout.json).
 - **Records of the mean output** (`record_states`). A record's clear-sky codes belong to its last step, while its
-  temperature is the interval's mean, so the state at that step is an estimate: the temperature and the surface
-  pressure are the mean of the record and the next, the two intervals about the step, and the humidity is the
-  field renewed nearest the step, in the record itself or in the next. The reader takes a record where that
-  renewal lies within `within` steps, 1 by default, and refuses a run where none does. In the Earth control's
-  runs, whose segments start on a multiple of NSTPW, the next record's humidity is one step younger than the
-  fluxes, and the copy returns code 104 within 0.01 W/m2 in the mean and 1.26 W/m2 root mean square
-  (lab/validation/earth_clear_sky_infrared.json).
+  spectral fields are means: `outaccu` adds each field after a step's physics, `outsp` writes the sums ahead of its
+  own step's `outaccu`, and `outreset` follows that step, so a record holds the NSTPW - 1 steps before its header
+  step. The state at that step is therefore an estimate: the temperature and the surface pressure are the mean of
+  the record and the next, the two intervals about the step, and the humidity is the field renewed nearest the
+  step, read from the record after (defect log C30). Where the step lies `a` steps past a renewal, the record after
+  holds that renewal's field at NSTPW - 1 - a of its steps and the next renewal's, NSTPW - a steps past the step,
+  at its last `a`, while the record itself holds the first of the two at `a` steps alone. The reader takes a record
+  where the nearer of the two renewals lies within `within` steps, 1 by default, and refuses a run where none does.
+  In the Earth control's runs, whose segments start on a multiple of NSTPW, a renewal falls one step after the
+  fluxes and the record after holds its field at each of its 47 steps: the copy returns code 104 within 0.01 W/m2
+  in the mean and 1.26 W/m2 root mean square (lab/validation/earth_clear_sky_infrared.json). In the Open Moon's
+  runs, whose segments start 4 steps past a multiple of 143, a renewal falls 3 steps before the fluxes and the
+  record after holds its field at 139 of its 142 steps: with it the copy returns code 104 within 0.09 W/m2 in the
+  mean and 1.3 to 2.6 W/m2 root mean square in the forty years of four runs, where each record's own field, which
+  holds that renewal at 3 steps, left 0.60 to 0.70 W/m2 (lab/validation/clear_sky_response.json).
 
 The spectral fields pass to the Gaussian grid through `to_grid`, the lab's synthesis of PlaSim's coefficients as
 writesp scales them; the humidity is floored at zero there. The lab's own module, written on 2026-12-05 from the
@@ -139,16 +147,19 @@ def own_step(header_steps, start: int, nstpw: int, within: int = 0) -> np.ndarra
 
 
 def nearest_renewal(header_steps, start: int, nstpw: int, within: int = 1) -> tuple[np.ndarray, np.ndarray]:
-    """For each record of the mean output, where the humidity nearest its step stands: 0 for the record itself, 1
-    for the next, and that renewal's distance from the record's step in steps. The record's own field was renewed
-    `renewal_age` steps before its step, and the next record's at the first renewal after it. Records whose nearest
-    renewal lies beyond `within` steps get -1, and a run with none inside is refused."""
+    """For each record of the mean output, the renewal of the held humidity nearest its step: where its field
+    stands, 1 for the record after, and its distance from the record's step in steps, counted back to the renewal
+    before the step (`renewal_age`) or on to the one after it, whichever is less. The record after is the place on
+    either side of the step (the module's second rule; defect log C30): a record holds the mean of the NSTPW - 1
+    steps before its header step, so the renewal `a` steps before a record's step fills NSTPW - 1 - a steps of the
+    record after and `a` steps of the record itself, and the renewal after the step fills the steps of the record
+    after that follow it. Records whose nearest renewal lies beyond `within` steps get -1, and a run with none
+    inside is refused."""
     header = np.asarray(header_steps)
     before = renewal_age(header, start, nstpw)
     after = nstpw - (start + header) % nstpw
-    use_next = (before < 0) | (after < before)
-    distance = np.where(use_next, after, before)
-    source = np.where(distance <= within, use_next.astype(int), -1)
+    distance = np.where((before < 0) | (after < before), after, before)
+    source = np.where(distance <= within, 1, -1)
     if not (source >= 0).any():
         raise ValueError(f'no record holds a humidity renewed within {within} steps of its step: with the segment '
                          f'starting at step {start} and NSTPW {nstpw} the nearest renewal lies {distance.min()} to '
@@ -376,7 +387,9 @@ def record_states(path, folder, *, settings: pl.Settings, start_step: int, withi
                   optional=(CLOUD, SUN, VAPOUR)) -> dict:
     """The estimated states at the last steps of a mean output's records (the module's second rule), as columns for
     plasim_longwave.clear_sky, with the run's clear-sky fluxes of those steps. Every record but the file's last has
-    the next record beside it; `records` narrows the choice to indices among those that qualify."""
+    the next record beside it, whose humidity the state takes; `records` narrows the choice to indices among those
+    that qualify. `humidity_distance` gives the steps between each record's step and the renewal taken, and
+    `humidity_from_next` is true throughout, kept for the readers of earlier states."""
     folder = Path(folder)
     nstpw = int(float(pl.namelist(folder / 'plasim_namelist')['NSTPW']))
     codes = pc.read_output(path, _wanted(settings, optional))
@@ -399,8 +412,7 @@ def record_states(path, folder, *, settings: pl.Settings, start_step: int, withi
     t = synth.grid(codes[TEMPERATURE]['field'][need])
     q = synth.grid(codes[HUMIDITY]['field'][need])
     ps = np.exp(synth.grid(codes[LOG_PRESSURE]['field'][need]))
-    pick = np.where(source[take] == 1, after, here)
-    return _columns(codes, 0.5 * (t[here] + t[after]), q[pick], 0.5 * (ps[here] + ps[after]), take, steps[take],
+    return _columns(codes, 0.5 * (t[here] + t[after]), q[after], 0.5 * (ps[here] + ps[after]), take, steps[take],
                     settings, start_step,
                     dict(rule='record', humidity_distance=distance[take].repeat(nlat * nlon),
                          humidity_from_next=(source[take] == 1).repeat(nlat * nlon), record=np.repeat(take, nlat * nlon),

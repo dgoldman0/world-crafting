@@ -344,34 +344,35 @@ on them (`notes/geography.md`):
   0, PlaSim's step of the dynamics, 2π/`ntspd` of the rotation, which advances the air `sidereal_day/ntspd` seconds
   in each step of the physics' `deltsec`, and `physics` 1, the physics' step (defect log A14). `physics` is refused
   on a series without the patch, and registry entry A14 warns where PlaSim's step departs more than 1% from the
-  physics'. `damping_times` becomes `NDAMPTIME` in plasim's namelist through patch 23, written where the run's series
-  holds it: `plasim`, the default, 0, PlaSim's conversion of the diffusion's, the friction's, the cooling's and the
-  sponge's times by the 24-hour day, under which a stated time acts over that time times `sidereal_day`/86,400 s, and
-  `stated` 1, the conversion by the sidereal day, under which each acts over its stated length (defect log A15).
-  `stated` is refused on a series without the patch, and registry entry A15 warns where PlaSim's conversion makes a
-  time act more than 10% from its statement. `boundary_layer` becomes `NPBL` in fluxmod's namelist through patch 24,
-  written where the run's series holds it: `plasim`, the default, 0, PlaSim's local vertical diffusion alone, and
-  `nonlocal` 1, Holtslag and Boville's boundary layer with explicit entrainment beneath it, whose two explicit
-  fluxes `[nonlocal_boundary_layer]` states (`countergradient`, `entrainment`; `NPBLCG`, `NPBLENT`) (defect log
-  B32). `nonlocal` is refused on a series without the patch, and the registry's
-  `exoplasim-nonlocal-layer-constants` warns where a run takes the scheme more than 10% from Earth's gravity.
-  `equinox` becomes `PRECYEARS` in radmod's namelist through patch 25, written where the run's series holds it:
-  `held`, the default, 0, PlaSim's equinox at one place in the orbit, and `regressing`, the world's
-  `rotation.equinox_regression_days` in the orbit's years, 18.61 for the Moon, under which the equinox turns once
-  around the orbit in that period while the star's distance keeps the orbit's year (defect log B45).
-  `[equinox_regression]` states `count_from`: `state`, under which a run from rest counts from its first step and a
-  restarted run from the count its restart carries, or a step, written as `PRECSTEP0`. `regressing` is refused on a
-  series without the patch and for a world that states no period, and registry entry B45 warns where a world states
-  a regression of under 100,000 days and the run holds its equinox. `cold_cloud` becomes `ZICEWF` and `ZICERF` in
-  radmod's namelist through patch 26: false, the default, writes neither, and the ice optics take PlaSim's cloud
-  water and Kristjánsson and Mitchell's radii for cloud colder than `TICEOPT`; true writes, for each layer the run's
-  calibration holds (`ColdCloud`), a factor on that water path and one on that radius, the world's cold cloud over
-  Earth's on the layer, and leaves the levels below at 1. The calibration states the half levels that bound its
-  layers, and the writer lays the factors on a run whose first half levels equal them within 10⁻⁵ in sigma. True is
-  read with `ice_optics` on and is refused on a series without the patch, in a first run, without the calibration
-  and on other top layers. The registry's `exoplasim-cold-cloud-earth` warns where a run takes the ice optics more
-  than 10% from Earth's gravity without the factors, and `exoplasim-cold-cloud-factors` asks for a refit where a
-  run takes the factors outside the envelope they were made in.
+  physics'. The Open Moon's own configuration, `design_corrected` of the study `open-moon`, states `physics` since 10
+  December 2026; the default and the Earth control keep `plasim`. `damping_times` becomes `NDAMPTIME` in plasim's
+  namelist through patch 23, written where the run's series holds it: `plasim`, the default, 0, PlaSim's conversion of
+  the diffusion's, the friction's, the cooling's and the sponge's times by the 24-hour day, under which a stated time
+  acts over that time times `sidereal_day`/86,400 s, and `stated` 1, the conversion by the sidereal day, under which
+  each acts over its stated length (defect log A15). `stated` is refused on a series without the patch, and registry
+  entry A15 warns where PlaSim's conversion makes a time act more than 10% from its statement. `boundary_layer` becomes
+  `NPBL` in fluxmod's namelist through patch 24, written where the run's series holds it: `plasim`, the default, 0,
+  PlaSim's local vertical diffusion alone, and `nonlocal` 1, Holtslag and Boville's boundary layer with explicit
+  entrainment beneath it, whose two explicit fluxes `[nonlocal_boundary_layer]` states (`countergradient`,
+  `entrainment`; `NPBLCG`, `NPBLENT`) (defect log B32). `nonlocal` is refused on a series without the patch, and the
+  registry's `exoplasim-nonlocal-layer-constants` warns where a run takes the scheme more than 10% from Earth's gravity.
+  `equinox` becomes `PRECYEARS` in radmod's namelist through patch 25, written where the run's series holds it: `held`,
+  the default, 0, PlaSim's equinox at one place in the orbit, and `regressing`, the world's
+  `rotation.equinox_regression_days` in the orbit's years, 18.61 for the Moon, under which the equinox turns once around
+  the orbit in that period while the star's distance keeps the orbit's year (defect log B45). `[equinox_regression]`
+  states `count_from`: `state`, under which a run from rest counts from its first step and a restarted run from the
+  count its restart carries, or a step, written as `PRECSTEP0`. `regressing` is refused on a series without the patch
+  and for a world that states no period, and registry entry B45 warns where a world states a regression of under 100,000
+  days and the run holds its equinox. `cold_cloud` becomes `ZICEWF` and `ZICERF` in radmod's namelist through patch 26:
+  false, the default, writes neither, and the ice optics take PlaSim's cloud water and Kristjánsson and Mitchell's radii
+  for cloud colder than `TICEOPT`; true writes, for each layer the run's calibration holds (`ColdCloud`), a factor on
+  that water path and one on that radius, the world's cold cloud over Earth's on the layer, and leaves the levels below
+  at 1. The calibration states the half levels that bound its layers, and the writer lays the factors on a run whose
+  first half levels equal them within 10⁻⁵ in sigma. True is read with `ice_optics` on and is refused on a series
+  without the patch, in a first run, without the calibration and on other top layers. The registry's
+  `exoplasim-cold-cloud-earth` warns where a run takes the ice optics more than 10% from Earth's gravity without the
+  factors, and `exoplasim-cold-cloud-factors` asks for a refit where a run takes the factors outside the envelope they
+  were made in.
 - **The levels.** A run's `levels` is the released model's count, 10 by default, or the table of a set generated
   for the world: `scale_height_m`, a number of metres or "scenario" for the scenario's own at its reference
   temperature, `upper`, the count of the released model's highest half levels kept, and `interfaces_m`, the heights
@@ -518,6 +519,7 @@ Later:
 - Surface geometry beyond a height image over a gravity field and a global ocean: heights measured from an
   equipotential already, as MOLA's MEGDR topography is, idealized continents and designed height fields.
 - A rule that places a world's level heights from its boundary layer's depth, where today a study states them
-  ("The levels", above), and the ledger's GCM terms computed on a generated set, where the ledger's producer
-  computes them on PlaSim's ten.
+  ("The levels", above), and the ledger's sunlight as an input of the reference tools, where the lab computes a
+  ledger for a world under the Sun and the titania stack and lays it on a generated set
+  (`lab/worldlab/curved_air.py`, since 10 December 2026; `lab/design/curved_air.md`, "Another world").
 - Scenarios that change in time, such as a shield dimming over years.

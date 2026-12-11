@@ -64,8 +64,8 @@ corrected there. The companion note `verification_record.md` describes the check
 | A11 | CM1 r22.0 | The MM5 surface layer (`sfcmodel = 2`) sets its roughness lengths for heat and moisture over water alone and copies them to the output at every point, so `z0t` and `z0q` over land hold unset memory | 11-11, `lab` 3174a0e | None; a reader takes both over water alone | Output and domain averages alone: NaN or 9.5 × 10²² m over land in the lab's test builds; the model reads neither back, and no analysis of Terluna's or the lab's reads either | Open | L |
 | A12 | CM1 r22.0 | After a restart the large-scale nudging counts its windows again from the first, one a step, since the restart files keep no count (`lsnudge.F`, `solve1.F`) | 11-17, the lab's port of the damped gravity wave | `nudge_window_by_time` (0): the lab's series, patch 12, moves the count on at each step until the window holds the step's time; `gcm_site` writes it on for every forced case; the lab's job wrapper also writes each segment's windows from its start | Each one-day segment of Terluna's boxes after the first nudged its wind and held air toward earlier windows for as many steps as windows had passed: 35 steps, 47 minutes of model time, at the sea box's thirtieth; under a coupled wind, the damped gravity wave or the weak temperature gradient, the box's own ascent answers those windows too | Fixed in the lab's series; open upstream | L, R |
 | A13 | CM1 r22.0 | The restart files keep none of the radiation's diagnostics, so a restarted run writes the fluxes at the top and the ground, the cloud's forcing and fraction and the Sun's angles unset until its next radiation call | 11-18, the lab's fix of A12 | None | The model's state and every output after the next radiation call agree with the run done whole; the field outputs and domain means a run writes between a restart and that call carry the unset values. Checked on 11-29: no record behind Terluna's radiation readings fell inside the interval, so the paper leaves it out of its count | Open; met by no lunar reading | L |
-| A14 | ExoPlaSim 3.4.2 | Two clocks: the dynamics, and the physics' tendencies they carry, step `sidereal_day/ntspd` seconds (`delt` = 2π/`ntspd` in units of the rotation, `ww` = 2π/`sidereal_day`), while the physics' own clock, the surface, the slab sea and the Sun step `deltsec` = `day_24hr`/`mtspd` (plasim.f90) | 11-18, the lab's column driver | `NDYNSTEP` via `dynamics_step` (`plasim`): the lab's series, patch 22, steps the dynamics by the physics' step, `delt` = `ww` × `deltsec` | 0.27% on Earth's control; on the Moon the air advances 1,651 s a step against the ground's, the sea's and the Sun's 1,800 s, so that it lives a 27.3-day day under a 29.5-day Sun; on a 1.026-day Mars 0.50% more than the ground, where `ntspd` rounds the solar day's steps down. Each part balances its own rates, so the error falls on timing. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 0.53 K cooler over years 6–10 of ten, with 5.7% less column vapour and its rain within the noise. At the shield's full light the run without the cold cloud's factors, repeated on the physics' step, shows no break of the net flux and keeps the southern middle troposphere moist through ten years, where PlaSim's step broke in year 7, and stands 3.9 K below the baseline's run by a steady cooling (12-10, `lab` section 34; by the winds the polar wave's drift at the old clock is gone, 0.2 m/s at each pole, and the northern jet holds 17 to 21 m/s) | Fixed in the lab's series, opt-in; sized on the Open Moon; its default and the paper's count are the author's; open upstream | L |
-| A15 | ExoPlaSim 3.4.2 | PlaSim turns each damping time τ into a rate of its scaled time with the 24-hour day, `day_24hr/(TWOPI*τ)`, while its scaled time runs on the sidereal day (`ww` = 2π/`sidereal_day`), so a stated τ acts over τ × `sidereal_day`/`day_24hr` of real time: the horizontal diffusion's four times, the Rayleigh friction `tfrc`, the Newtonian cooling `restim` and the top sponge `dampsp` (plasim.f90) | 11-29, the review of every use of the step for patch 22 | `NDAMPTIME` via `damping_times` (`plasim`): the lab's series, patch 23, converts each of the seven times with the sidereal day, `sidereal_day`/(2π τ) | 0.27% short on Earth's control and 2.6% long on Mars; 27.3 times long on the Moon, where the diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21 act over about 5.5, 30, 153 and 2.7 days and Terluna's friction of 20 and 100 days over 546 and 2,732. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 7.5 K cooler over years 6–10 and 10.5 K cooler once near level by year 30, with no frozen surface, the flow aloft nearly stopped and the sea site's rain moved into the night; three quarters of the cooling comes through the top levels' friction | Fixed in the lab's series, opt-in; sized on the Open Moon, with its parts, its settling and a sweep of the times; the Open Moon's study takes it with the diffusion at its stated times and the friction stated at the lengths it acted over, and the paper's version 2 counts it (30 November 2026); the model's default stays PlaSim's conversion; open upstream | L |
+| A14 | ExoPlaSim 3.4.2 | Two clocks: the dynamics, and the physics' tendencies they carry, step `sidereal_day/ntspd` seconds (`delt` = 2π/`ntspd` in units of the rotation, `ww` = 2π/`sidereal_day`), while the physics' own clock, the surface, the slab sea and the Sun step `deltsec` = `day_24hr`/`mtspd` (plasim.f90) | 11-18, the lab's column driver | `NDYNSTEP` via `dynamics_step` (`plasim`): the lab's series, patch 22, steps the dynamics by the physics' step, `delt` = `ww` × `deltsec` | 0.27% on Earth's control; on the Moon the air advances 1,651 s a step against the ground's, the sea's and the Sun's 1,800 s, so that it lives a 27.3-day day under a 29.5-day Sun; on a 1.026-day Mars 0.50% more than the ground, where `ntspd` rounds the solar day's steps down. Each part balances its own rates, so the error falls on timing. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 0.53 K cooler over years 6–10 of ten, with 5.7% less column vapour and its rain within the noise. At the shield's full light the run without the cold cloud's factors, repeated on the physics' step, shows no break of the net flux and keeps the southern middle troposphere moist through ten years, where PlaSim's step broke in year 7, and stands 3.9 K below the baseline's run by a steady cooling (12-10, `lab` section 34; by the winds the polar wave's drift at the old clock is gone, 0.2 m/s at each pole, and the northern jet holds 17 to 21 m/s). On the baseline at full light the fix costs 0.6 K in year 10, removes the baseline's own weak swing and leaves its net flux rising more slowly in the later years (12-10, `lab` section 35) | Fixed in the lab's series; the standard of the Open Moon's GCM runs since 12-10 (`design_corrected`), opt-in elsewhere; sized on the Open Moon; the model's default and the paper's count are the author's; open upstream | L |
+| A15 | ExoPlaSim 3.4.2 | PlaSim turns each damping time τ into a rate of its scaled time with the 24-hour day, `day_24hr/(TWOPI*τ)`, while its scaled time runs on the sidereal day (`ww` = 2π/`sidereal_day`), so a stated τ acts over τ × `sidereal_day`/`day_24hr` of real time: the horizontal diffusion's four times, the Rayleigh friction `tfrc`, the Newtonian cooling `restim` and the top sponge `dampsp` (plasim.f90) | 11-29, the review of every use of the step for patch 22 | `NDAMPTIME` via `damping_times` (`plasim`): the lab's series, patch 23, converts each of the seven times with the sidereal day, `sidereal_day`/(2π τ) | 0.27% short on Earth's control and 2.6% long on Mars; 27.3 times long on the Moon, where the diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21 act over about 5.5, 30, 153 and 2.7 days and Terluna's friction of 20 and 100 days over 546 and 2,732. Sized on 11-30 on the Open Moon: with the fix the lab's GCM ran 7.5 K cooler over years 6–10 and 10.5 K cooler once near level by year 30, with no frozen surface, the flow aloft nearly stopped and the sea site's rain moved into the night; three quarters of the cooling comes through the top levels' friction. Alone at the shield's full light under the fitted table and the physics' step, the conversion with the diffusion at its stated times and the friction at the lengths it acted over leaves the baseline 1.9 K colder in year 10 and still cooling, with a drier middle air and both cells stronger (12-10, `lab` section 37); with every time of the diffusion at ten times its statement the surface stands 0.2 K below the baseline's without the nonlocal layer and 0.3 K below with it in year 10, one tenth of the stated times' cooling, with the middle air, the cells and the response near those under PlaSim's conversion, and by the rules' grading the design run can take that form (12-10, `lab` section 39) | Fixed in the lab's series, opt-in; sized on the Open Moon, with its parts, its settling and a sweep of the times; the Open Moon's study takes it with the diffusion at its stated times and the friction stated at the lengths it acted over, and the paper's version 2 counts it (30 November 2026); the model's default stays PlaSim's conversion; open upstream | L |
 | A16 | PlaSim (`lwr`) | The surface's reflected infrared, (1 − ε) of the downward flux at the ground, enters the upward flux at each layer's top and stays out of the ground's own net flux, so the ground keeps what the lowest layer loses | 12-05, the lab's reading of the lunar longwave correction (section 22) | None; a refitted `lwcorr.dat` could give the ground a row | Over the Open Moon's sea (ε 0.98) 9.7 W/m², most of the sea's excess over land in B18's lowest row; on Earth about 6 W/m² over sea, its part in B50's 7.0 W/m² of uptake unread | Open; found by reading, with no run | L |
 | B1 | CM1 | `g = 9.81` in dynamics, RRTMG, CAPE and Morrison; Morrison fall speeds and caps at Earth's g | 09-27, 16319e1 | `TERLUNA_G` build constant, which the namelist's `world_g` replaces in the lab's series (patch 06, default the build's value); fall speeds × (g/9.81)^((B+1)/3) | Required for any lunar run | Fixed | R |
 | B2 | WRF-ELEC NSSL | `gr = 9.8` twice; fall-speed laws at Earth's g | 10-02 a21a615; 10-04 6027230 | `TERLUNA_G`, still compiled in beside the lab's patch 06; same scaling | Required | Fixed | R |
@@ -84,7 +84,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B15 | PlaSim | No CO₂ or O₂ in the shortwave bands | 10-14, 6a16d63 | `NGASBANDS` (`--gas-bands`, on), 55e5020 | With B14, 292.0 K (−2.9 K), 7.6% less rain | Fixed | R |
 | B16 | PlaSim | Rayleigh coefficient normalised to a 5772 K blackbody that `solarini` lays on PlaSim's own wavelengths and integrates over the star file's: 0.274 for the unfiltered Sun, where PlaSim's Earth value is 1.0, and 0.214 for the Open Moon's filtered Sun; water continuum fitted on Earth | 09-25, 0a33f3c; the cause in the code 12-02, on the lab's Earth control | `RAYSCALE` (2.237), `TH2OC` (0.004): calibration; an Earth-like control states `RAYSCALE` as the reciprocal of the coded coefficient, 3.6522 for the lab's Sun | Uncalibrated run passed 310 K; the Earth control at `RAYSCALE` 1 held 5.0 K more over years 6–10 than at 3.6522 | Calibrated on the Open Moon; restored by the stated scale on the Earth control; a patch to `solarini` is proposed | R, L |
 | B17 | PlaSim | Lacis–Hansen water absorptivity fitted to Earth's water paths | 09-29, be50d8b | `SWH2OSCALE` (1.292): calibration | Air absorbed 8 points too little; fix cut rain 18% | Calibrated | R |
-| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22); the lab's tool fitted two tables (12-05); under the one without the ground's term `base` settles 15.6 K colder, and the table leaves 10 W/m² at the top of that state (12-06, `lab` section 23); under it 300.3 K holds at a sunlight scale of 0.9925, where the table leaves 6 W/m² at the top, and a table fitted there asks for a scale near 1.03, beyond the shield's light (12-06, `lab` section 24); by arithmetic on the three states rows held fixed leave at most 1.9 W/m² at the top, where rows scaled with T⁴ leave 5.7 to 15.4 W/m², and neither form holds by layer (12-06, `lab` section 25); on the Earth control fixed rows leave at most 0.6 W/m² at the top where rows scaled with T⁴ leave 3.2 W/m², exponents up to 3 pass, and fixed rows leave 7 W/m² in the lowest layer of the southern polar band where scaled rows leave 4 W/m² (12-06, `lab` section 26); run at the shield's full light under a table fitted on the held state, the baseline configuration heads for 298.7 K with rows scaled with T⁴ and 298.2 K with rows held fixed, 1.6 and 2.1 K short of 300.3 K, each table holding on its run's state, and on Earth rows held fixed hold at the top and leave 7.5 W/m² in the lowest layer of the southern polar band (12-06, `lab` section 27); the design configuration with Terluna's cold-cloud factors, run at full light under the same fixed rows, stands at 291.1 K in its tenth year, 9.2 K short and still cooling, with 1.6 mm/day of rain, the table holding at the top of that state and leaving up to 6.9 W/m² in a layer (12-06, `lab` section 29); without the factors the three corrected settings alone stand at 294.1 K in year 10, 4.4 K below the baseline configuration's run and still cooling, after the middle troposphere south of 30° S dries from year 7, so that of the 7.5 K between the two runs the settings' share is 4.4 K and the factors' 3.1 K (run 12-06, read 12-10, `lab` section 31); repeated on the physics' step that run shows no break through ten years and stands at 294.7 K in year 10, 3.9 K below the baseline's run and cooling 0.6 K a year (12-10, `lab` section 34; by the winds the jets hold, the polar wave's drift at the old clock is gone and both cells run half again as strong as the baseline's by years 9 and 10) | R, L |
+| B18 | PlaSim | Sasamori longwave cools the low air too much and the high air too little | 10-17, a822183 | `NLWCORR` (`--longwave-correction`, off): calibration | With B19, 306.5 K (+11.5 K) | Opt-in; open; the lunar tables' reference reads the outgoing infrared about 15 W/m² low, and the table takes a refit (12-05, `lab` section 22); the lab's tool fitted two tables (12-05); under the one without the ground's term `base` settles 15.6 K colder, and the table leaves 10 W/m² at the top of that state (12-06, `lab` section 23); under it 300.3 K holds at a sunlight scale of 0.9925, where the table leaves 6 W/m² at the top, and a table fitted there asks for a scale near 1.03, beyond the shield's light (12-06, `lab` section 24); by arithmetic on the three states rows held fixed leave at most 1.9 W/m² at the top, where rows scaled with T⁴ leave 5.7 to 15.4 W/m², and neither form holds by layer (12-06, `lab` section 25); on the Earth control fixed rows leave at most 0.6 W/m² at the top where rows scaled with T⁴ leave 3.2 W/m², exponents up to 3 pass, and fixed rows leave 7 W/m² in the lowest layer of the southern polar band where scaled rows leave 4 W/m² (12-06, `lab` section 26); run at the shield's full light under a table fitted on the held state, the baseline configuration heads for 298.7 K with rows scaled with T⁴ and 298.2 K with rows held fixed, 1.6 and 2.1 K short of 300.3 K, each table holding on its run's state, and on Earth rows held fixed hold at the top and leave 7.5 W/m² in the lowest layer of the southern polar band (12-06, `lab` section 27); the design configuration with Terluna's cold-cloud factors, run at full light under the same fixed rows, stands at 291.1 K in its tenth year, 9.2 K short and still cooling, with 1.6 mm/day of rain, the table holding at the top of that state and leaving up to 6.9 W/m² in a layer (12-06, `lab` section 29); without the factors the three corrected settings alone stand at 294.1 K in year 10, 4.4 K below the baseline configuration's run and still cooling, after the middle troposphere south of 30° S dries from year 7, so that of the 7.5 K between the two runs the settings' share is 4.4 K and the factors' 3.1 K (run 12-06, read 12-10, `lab` section 31); repeated on the physics' step that run shows no break through ten years and stands at 294.7 K in year 10, 3.9 K below the baseline's run and cooling 0.6 K a year (12-10, `lab` section 34; by the winds the jets hold, the polar wave's drift at the old clock is gone and both cells run half again as strong as the baseline's by years 9 and 10); with the baseline repeated on the same step, the step's own share is 0.6 K and the three corrected settings' share 3.3 K in year 10 (12-10, `lab` section 35); apart under one clock, the corrected damping alone leaves the baseline 1.9 K colder in year 10 and the nonlocal boundary layer alone 0.5 K, 1.0 K less than both together (12-10, `lab` section 37); with the diffusion at ten times its stated times under patch 23's conversion the configuration with the nonlocal layer stands 0.3 K below its partner under PlaSim's conversion in year 10, and by the rules' grading the design run can take that form (12-10, `lab` section 39) | R, L |
 | B19 | PlaSim | Liquid-water optics for all cloud | 10-17, 9e30a1f | `NICEOPT` (`--ice-optics`, off); for the cold cloud's water and crystals at the world's gravity, `ZICEWF` and `ZICERF` (1 on every level): the lab's series, patch 26, after Terluna's factors of 20 October 2026 (f9994921); `switches.cold_cloud`, off by default | High cloud's net warming 12.4 → 5.7 W/m² | Opt-in | R |
 | B20 | PlaSim | Saturation over liquid at all temperatures; Earth's spacing of the top levels | 10-17, 9e30a1f | None | High cloud starts at 136–149% of ice saturation | Open | R |
 | B21 | PlaSim, CM1 | Constant gravity and a thin shell in the dynamics | S | None | Not quantified; g is 5.4% lower at 48.6 km; the air over a square metre of ground exceeds p_s/g by about 12% | Open | S, V, P |
@@ -98,7 +98,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B29 | PlaSim | Kuo-type deep convection rains a column's moisture supply wherever an undiluted surface parcel is buoyant | 10-21, Terluna `domain/climate` f07ad8d | `NPRC` (1): the lab's series, patches 18 to 20, the simplified Betts–Miller scheme of Terluna's design runs at 2 (`switches.convection`). In Terluna also the mass-flux scheme (`nprc` 3) | Near-side Sea rains 2.9 mm/day after midnight against CM1's 0.14–0.17; upper air within 1.3 K of the undiluted adiabat, where CM1's mixing updrafts hold theirs 3.0–6.3 K below | Open: the Betts–Miller scheme an option in the lab's series, Kuo's the default; no setting of either scheme has matched CM1 at both sites | R |
 | B30 | PlaSim | Falling rain evaporates by one constant (`gamma` 0.01 in `rainmod.f90`), with no drop size or fall speed | 10-21, 05b1384 | `NEVAPPREC` 2 (PlaSim's own 1 the default), with the six `RDROP` entries and the table `lab_rain_law.txt`: the lab's series, patch 14, rain evaporated from its drops' sizes and fall speeds (Terluna's `rain_drops.py`, 8e805f60, f5f767fa). In Terluna also `--rain-evaporation`, which sets the constant | PlaSim evaporates 29% of its rain against 61% in CM1's boxes; matching takes 0.027 over the sea and about 0.046 over land. With the drops' sizes Terluna's column gives 0.96–1.05 of CM1's column evaporation on three boxes | Replaced in the lab's series, off by default until the Earth control's test; replaced in Terluna's design runs | R |
 | B31 | PlaSim | Ten σ levels set for Earth: on the Moon the lowest layer spans 0–1.73 km and one layer 6.4–13.7 km | 10-26, 697ac36, a75fd47 | `levels` (10, the released model's own): a table of a scale height, the released half levels kept and the heights of those below generates a world's set, written as `NEQSIG` −1, `SIGH` and `TFRC`, with a conservative restart remap; no patch (`python/climate/gcm/levels.py`, from Terluna's `levels.py`). In Terluna: 14- and 15-level sets (`--levels`) | The lowest layer averages away 1.4–2.3 kJ/kg of surface-layer moist static energy; CM1's 6 km night boundary layer and 7–8 km cloud tops fall inside one layer | A set generated for the world in the lab, the released ten by default, before any lab run on one; fifteen levels in Terluna's design runs | R |
-| B32 | PlaSim | Vertical diffusion's mixing lengths (160 m for momentum, 438 m for heat and vapour) and 1 m/s wind floor | 10-26, b182515; compared 10-27, 21d98fc; tested in the lab's column 11-30 | The lengths: none yet; the stretched lengths and a floor of 0.1 m/s in the diffusion, tested in the lab's column, miss the sea night's mark (`lab/validation/column_mixing.json`). A nonlocal boundary layer beneath the diffusion: `NPBL` (0), the lab's series, patch 24, Terluna's scheme of 6d0c707, which in the lab's column meets the mark at the sea site by night and mixes the day's lowest levels past CM1's (`lab/validation/column_nonlocal.json`), and in a GCM run of ten model years meets the night's mark with the global climate within the baseline's noise, the boundary layer deeper than CM1's in every quarter and the land site's afternoon rain halved (`lab/validation/gcm_nonlocal.json`). The floor in the surface transfer: `NGUST` (0), the lab's series, patch 12, Beljaars's gust with a least wind of 0.1 m/s | Over the sea after midnight CM1's October box mixes to 6.5 km and the GCM to 4.3 km, while Terluna's later sea boxes stand at 3.2–5.0 km; in every box the vapour falls less with height than in the GCM; through the day CM1 carries 28–112 W/m² of vapour through 5.2 km where PlaSim's median diffusivity is 0.1–0.3 m²/s | The lengths open; a nonlocal layer in the lab's series, off by default, tested in the column and in a GCM run, its place in the Open Moon's runs awaiting the author's decision; the floor in the surface transfer replaced by the gust in the lab's series and in Terluna's design runs, and kept in the vertical diffusion's wind shear | R |
+| B32 | PlaSim | Vertical diffusion's mixing lengths (160 m for momentum, 438 m for heat and vapour) and 1 m/s wind floor | 10-26, b182515; compared 10-27, 21d98fc; tested in the lab's column 11-30 | The lengths: none yet; the stretched lengths and a floor of 0.1 m/s in the diffusion, tested in the lab's column, miss the sea night's mark (`lab/validation/column_mixing.json`). A nonlocal boundary layer beneath the diffusion: `NPBL` (0), the lab's series, patch 24, Terluna's scheme of 6d0c707, which in the lab's column meets the mark at the sea site by night and mixes the day's lowest levels past CM1's (`lab/validation/column_nonlocal.json`), and in a GCM run of ten model years meets the night's mark with the global climate within the baseline's noise, the boundary layer deeper than CM1's in every quarter and the land site's afternoon rain halved (`lab/validation/gcm_nonlocal.json`). The floor in the surface transfer: `NGUST` (0), the lab's series, patch 12, Beljaars's gust with a least wind of 0.1 m/s | Over the sea after midnight CM1's October box mixes to 6.5 km and the GCM to 4.3 km, while Terluna's later sea boxes stand at 3.2–5.0 km; in every box the vapour falls less with height than in the GCM; through the day CM1 carries 28–112 W/m² of vapour through 5.2 km where PlaSim's median diffusivity is 0.1–0.3 m²/s | The lengths open; a nonlocal layer in the lab's series, off by default, tested in the column and in a GCM run, its place in the Open Moon's runs awaiting the author's decision; the floor in the surface transfer replaced by the gust in the lab's series and in Terluna's design runs, and kept in the vertical diffusion's wind shear; alone under the physics' step at the shield's full light under the fitted table the nonlocal layer leaves the baseline 0.5 K colder in year 10 through 0.02 more cloud cover, with the baseline's cells, middle air and response kept (12-10, `lab` section 37) | R |
 | B33 | PlaSim | Free-convection constant over water, 0.0016 m s⁻¹ K⁻¹ᐟ³, from a tank law that scales as (g/p_s)^⅓ | 10-26, b182515 | `NGUST`, `NSIMW` (0, 0): the lab's series, patches 12 and 13, Beljaars's gust with similarity over ice-free water, which drop the term (Terluna's `surface_gust.py`, `surface_similarity.py`). In Terluna also `cfree`, `--free-convection lunar` (0.00083), which has no patch here | Near-side Sea's evaporation 3.82 → 3.62 mm/day at the lunar constant (CM1 2.98), global evaporation and rain 3% lower; with the gust the site's transfer coefficient for vapour falls to 0.67 of the baseline's | Replaced in the lab's series, off by default until the Earth control's test; replaced in Terluna's design runs | R |
 | B34 | PlaSim | Shallow convection's tops capped at 700 hPa | 10-25, 1d05c3d | `NSHCAP_BM` (0): the lab's series, patch 20, the top within the simplified Betts–Miller scheme's depth test, a share of the surface pressure, above the cloud's base (Terluna's `--sbm-shallow-cap`, ea1b62f) | Near 28 km in the Moon's air, to which a column too dry to rain mixes; below 700 hPa of surface pressure every shallow top at the second-lowest level; in Terluna's two fourteen-level years the cap moved the global ground under 0.05 K | Repaired for the Betts–Miller scheme in the lab's series, on with it by default; Kuo's scheme keeps 700 hPa | R, L |
 | B35 | CM1 r22.0 | The MM5 surface layer's gust over water, √Δθv m/s, has no gravity in it; over land the same scheme takes Beljaars's gust from the build's gravity | 10-28, Terluna `domain/climate` 238638f | `gust_over_water` (0): the lab's series, patch 02, from Terluna's `GUST_PATCH` | Raised the sea box's surface wind 1.6–1.8 times, where Beljaars's gust, computed from the box's own fluxes, raises it 1.1–1.2 times; every CM1 run over the seas behind the paper's first released draft | Fixed in the lab's series, before any lab run; fixed in Terluna's new builds | R |
@@ -147,6 +147,8 @@ corrected there. The companion note `verification_record.md` describes the check
 | C27 | Array core (`array_flexible`, `_elastic_modes`) | The retained modes are cut by count, so a count that ends inside a degenerate pair of squared frequencies keeps one vector of the pair, the one the eigensolver returns | 11-29, the lab's port of the array's core | None; proposed: whole clusters, or a refusal | Benchmark, 12-division mesh, 20 and 40 modes: probes 12.4 and 17.4 µm apart across two library builds, the 40-mode error 3.461 against 3.444 mm, no verdict changed | Open in the lab and in Terluna | L |
 | C28 | Annulus films (`annulus_film`, `weighted`, `power`) | Half-open bands drop the grid's last sample, so the 0.1–2,500 nm shares end at 2,499.5 nm | 11-29, the lab's port of the array's core | None | The annulus film's absorptance 5.5 × 10⁻⁷ above glow's integral of the same film to 2,500 nm (by estimate 5.9 × 10⁻⁷), 2 × 10⁻⁵ of itself | Open in the lab and in Terluna | L |
 | C29 | GCM cloud readings (the lab's) | The cloud's shortwave effect is formed as an interval mean less a record of one instant a day: PlaSim writes its clear-sky fluxes (codes 101 to 107) at the output step and its all-sky fluxes as means over the output interval | 12-03, `lab` 42565d6 | None; proposed: accumulate the clear-sky fluxes over the output interval, or read hourly records | Nine fixed-sea Earth runs: the records' clear sky reflects 47.6 W/m² where an estimate of the day's mean holds 51.9, so the shortwave effect reads 4.2 to 4.3 W/m² too strong; sections 11, 16 and 17 of the gap series share the definition | Open | L |
+| C30 | The lab's reader of a run's state (`longwave_state.nearest_renewal`, `record_states`) | Where the renewal of the held humidity (A10) nearest a mean record's last step falls before that step, the reader took the record's own field as that renewal's. PlaSim adds the held field to a record's sum at every step ahead of the write, so a renewal `a` steps before the step fills `a` of the record's NSTPW − 1 steps and NSTPW − 1 − `a` of the record after's | 12-10, `lab-clear-sky-response` f7e99f8 | The record after on either side of the step; no switch | Open Moon records read with `within = 3`: the copy stood +0.61 and +0.65 W/m² from code 104 in years 1 and 10 of `nofactors_dyn`, +86 and +73 W/m² in each year's first record, where the record after gives −0.06 and −0.06 W/m²; the Earth control's readings took the record after already, and the lunar tables stand on own-step snapshots | Fixed in the lab | L |
+| C31 | PlaSim, curved-air patch (07); CM1's twilight build | The curved air's longwave escape follows the column by each layer's own temperature to the fourth power, at the design column's absorbers and heights. On a cooled, drier column the ledger's own arithmetic moves the escape between layers: the upper layers lose it faster than their fourth powers and the low layers and the ground gain it | 12-10, `lab-curved-escape` 61265f5 | None; the sum keeps its fourth power by the reading's rules. A form by layer is an option: a second pair of rows or a row of exponents | `nofactors_dyn`, years 1 to 10, mean columns: the sum falls 3.01 W/m² by the ledger and 2.74 by the scaling; the three layers above σ 0.26 keep 1.12 W/m² more escape in the model than the ledger gives, the layers from σ 0.74 down with the ground 0.66 W/m² less | Open | L |
 | C32 | CM1 r22.0, stock NSSL at the Moon's gravity (the lab's patch 15, `nssl_gscale = 1`) | A lunar box's heat budget stays open: the air's storage exceeds its radiative heating, the surface's sensible heat and the rain's latent heat by 14 to 24 W/m² in each 60-day window of 420 days, where the same box under Morrison and the Earth-gravity box under NSSL leave 2 to 3 W/m² | 12-11, the results of cold-cloud Step 3 (`lab/design/cold_cloud_step3.md`, section 12) | None; the cause is unread | The lunar NSSL run warmed 1.5 to 4.3 K above its twin and stood short of equilibrium at 420 days; NSSL's D in Step 3's verdict is taken from it | Open; found in one run's output, with no source read | L |
 
 ## (a) Upstream defects exposed by the adaptation
@@ -419,7 +421,8 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
 - **In the lab's reader** (L). `python/climate/gcm/longwave_state.py` works the held field's age out from the
   restart's step count and each header's: it takes the snapshots renewed at their own step, checks on the file
   that the field changes there, and refuses a run that offers none; from the mean output it takes the renewal
-  nearest a record's last step, within one step unless a caller widens it.
+  nearest a record's last step, within one step unless a caller widens it, and reads that renewal's field from the
+  record after, which holds it at most of its steps (C30).
 
 ### A11. CM1 r22.0: the MM5 surface layer writes its roughness lengths over land from unset memory (L)
 
@@ -570,6 +573,35 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   realization, ten years, still cooling; the step's own share of the cooling is unseparated, and the table's test
   was outside the run's approval. The fix's default stays the author's decision; by the yearly reductions this run
   shows the fix removing the event of year 7 at full light.
+- **The standard of the Open Moon's GCM runs** (L; `lab/studies/open-moon.toml`; `lab/design/gap_series.md`,
+  section 34). From 10 December 2026 every GCM run of the Open Moon's own configuration steps the dynamics by the
+  physics' step: the study's `design_corrected` states `switches.dynamics_step = "physics"` beside the corrected
+  damping and the nonlocal boundary layer, and the registry's A14 falls silent for it. The ground is the clock
+  test: with the fix the run without the cold cloud's factors lost the ten-year swing in five of its six readings,
+  the drift of the polar wave at the old clock, the fall of the northern jet, the swing of the cells, the southern
+  drying and the break of the net flux, while its steady cooling stayed. The scope is the Open Moon. The model's
+  default stays PlaSim's step under the opt-in rule, the Earth control keeps it at its 0.27%, and `design` and
+  `design_lw_ice` keep it as the chain that Terluna ran. The change gives `design_corrected` a new settings hash
+  (d7246a2d…4f3d becomes 0f06ea3c…66c1); the store holds no case under either, and the thirty-year run of the
+  configuration under PlaSim's step stays the record of the earlier setting
+  (`lab/validation/open_moon_corrected.json`). The paper's count of A14 stays the author's decision.
+- **The baseline under the common clock** (L; `lab/design/gap_series.md`, section 35;
+  `lab/validation/baseline_clock.json`). One run repeated section 27's `fixed` with the dynamics on the physics'
+  step (`NDYNSTEP = 1`) and nothing else changed, ten model years at the shield's full light under the table of
+  rows held fixed (2026-12-10; rules `53eef89`), closing a square with `fixed`, `nofactors` and `nofactors_dyn`.
+  The step's own share of the surface, `fixed_dyn` less `fixed`, is 0.56 K in year 10, the size of the sizing
+  under the earlier table (0.53 K), and the three settings' share under one clock, `nofactors_dyn` less
+  `fixed_dyn`, is 3.30 K. The part of the polar wave that drifts once in 9.43 years reads 0.13 and 0.13 m/s at the
+  two poles where `fixed` held 1.22 and 1.20, so the baseline's own weak swing is absent under the fix; the
+  northern jet holds 18.1 to 19.2 m/s, the cells' difference ranges over 6.7 × 10⁹ kg/s, and the net flux and the
+  southern humidity show no break. Six of eight predictions hold. Two fail together: the baseline's own line of
+  net flux on surface temperature over years 3 to 10 reads 1.06 W/m² per kelvin where `fixed` read 1.88 and the
+  rules set 1.3 as the least, and the level it reads is 297.1 K against 298.2 K; between years 1 and 10 the two
+  runs' net fluxes gain 1.61 and 1.79 W/m² per kelvin, so the difference lies in the later years. The clear sky's
+  outgoing infrared falls 1.36 W/m² per kelvin of cooling against 1.55 in `fixed` and 1.00 in `nofactors_dyn`.
+  Year 10 stands at 298.00 K, 2.31 K below 300.31 K, with a net flux of −1.18 W/m². One realization, ten years,
+  all four runs still adjusting. `fixed_dyn` is the baseline of the Open Moon's GCM runs under the standard of 10
+  December; whether the slower settling of the baseline under the fix lasts is open.
 
 ### A15. ExoPlaSim 3.4.2: the damping times count in rotations (L; fixed in the lab's series, opt-in)
 
@@ -681,6 +713,40 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   for about 304.8 K, which puts the sunlight scale for 301 K near 0.91, an estimate. Its largest wind rises to 82%
   of the advective limit by year 28, and its kinetic spectrum keeps the stated diffusion's cut, beside the Earth
   control's.
+- **The corrected damping alone under the physics' step** (L; `lab/design/gap_series.md`, section 37;
+  `lab/validation/settings_apart.json`). `damp_dyn` repeats `fixed_dyn`, the baseline on the physics' step at the
+  shield's full light under the table of rows held fixed, with this conversion as its one change (`NDAMPTIME = 1`,
+  the diffusion at its stated times, the top friction stated at the 546.4 and 2,732 days over which it acted), for
+  ten model years (2026-12-10; rules `f39913a`). In year 10 it stands 1.85 K below the baseline and loses 3.59
+  W/m²: from year 4 on the surface cools 0.38 to 0.58 K a year, and from year 6 on the net flux stays between
+  −3.64 and −2.82 W/m². The relative humidity of the middle air at σ 0.437 falls from 0.47 to 0.39 in the global
+  mean, both cells strengthen to 67 and 67 × 10⁹ kg/s against the baseline's 47 and 51, the net flux gains 0.58
+  W/m² per kelvin of cooling against 1.61, and the clear sky's outgoing infrared falls 0.94 W/m² per kelvin
+  against 1.36. The part of the polar wave that drifts once in 9.43 years reads 0.06 and 0.26 m/s at the two
+  poles, so the run cools without the swing. Beside the nonlocal boundary layer the damping's effect is 2.82 K
+  (`nofactors_dyn` less `pbl_dyn`; B32, B18). With the friction acting over the lengths it had before, the cooling
+  read here belongs to the conversion and the diffusion at PlaSim's stated times. One realization, ten years,
+  every run of the square still adjusting. Which form of the damping stands in the Open Moon's design run is open
+  with the author.
+- **The diffusion's times sized under the physics' step** (L; `lab/design/gap_series.md`, section 39;
+  `lab/validation/diffusion_sized.json`). `damp10_dyn` and `both10_dyn` repeat `damp_dyn` and `nofactors_dyn`, the
+  runs of section 37's square at the stated times, with every time of the horizontal diffusion stated at ten times
+  PlaSim's value under this conversion (2, 11, 56 and 1 days, as the candidate of 30 November held them) and the
+  top friction at 546.4 and 2,732 days, ten model years at the shield's full light under the table of rows held
+  fixed and the physics' step (2026-12-10; rules `6252958`). All nine predictions fixed beforehand hold. In year
+  10 the ten-fold times leave the surface 0.18 K below the baseline under PlaSim's conversion without the nonlocal
+  layer and 0.28 K below with it, where the stated times leave it 1.85 and 2.82 K below: 0.098 and 0.098 of the
+  stated times' cooling, nearest a line in the diffusion's rate (0.066) among the three scales set beforehand, a
+  line in the logarithm of the time leaving 0.304 and a line in the time 0.658. The relative humidity of the
+  middle air at σ 0.437 reads 0.475 and 0.483 against 0.491 and 0.501 under PlaSim's conversion and 0.392 and
+  0.377 at the stated times; the cells stand 3% to 10% stronger than under PlaSim's conversion; the net flux gains
+  1.42 and 1.30 W/m² per kelvin of cooling against 0.58 and 0.57 at the stated times; and the common clock holds.
+  Over years 9 and 10 the ten-fold times hold 2.5% and 2.6% less rain and 0.011 and 0.009 less cloud cover than
+  their partners, the residue the candidate left under the earlier table. By the rules' grading the design run can
+  take this conversion with the diffusion at ten times its stated times beside the nonlocal layer, at 0.28 K; that
+  form gives up the likeness to the Earth control's spectrum on which the stated times were chosen. One
+  realization of each, ten years, all six runs still adjusting. Which form stands in the design run is open with
+  the author.
 
 ### A16. PlaSim: the surface's reflected infrared stays with the ground (L; open)
 
@@ -1296,6 +1362,47 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   realization, ten years, still cooling; the step's own share of the cooling is unseparated, and the table's test
   was outside the run's approval. Whether the corrected damping and the nonlocal boundary layer stand in the
   design run at full light stays open with the author, now that their run cools without the break.
+- **The baseline under the common clock** (L; `lab/design/gap_series.md`, section 35;
+  `lab/validation/baseline_clock.json`). One run repeated section 27's `fixed` with the dynamics on the physics'
+  step (`NDYNSTEP = 1`) and nothing else changed, ten model years at the shield's full light under the table of
+  rows held fixed (2026-12-10; rules `53eef89`), closing a square with `fixed`, `nofactors` and `nofactors_dyn`.
+  The step's own share of the surface, `fixed_dyn` less `fixed`, is 0.56 K in year 10, the size of the sizing
+  under the earlier table (0.53 K), and the three settings' share under one clock, `nofactors_dyn` less
+  `fixed_dyn`, is 3.30 K. The part of the polar wave that drifts once in 9.43 years reads 0.13 and 0.13 m/s at the
+  two poles where `fixed` held 1.22 and 1.20, so the baseline's own weak swing is absent under the fix; the
+  northern jet holds 18.1 to 19.2 m/s, the cells' difference ranges over 6.7 × 10⁹ kg/s, and the net flux and the
+  southern humidity show no break. Six of eight predictions hold. Two fail together: the baseline's own line of
+  net flux on surface temperature over years 3 to 10 reads 1.06 W/m² per kelvin where `fixed` read 1.88 and the
+  rules set 1.3 as the least, and the level it reads is 297.1 K against 298.2 K; between years 1 and 10 the two
+  runs' net fluxes gain 1.61 and 1.79 W/m² per kelvin, so the difference lies in the later years. The clear sky's
+  outgoing infrared falls 1.36 W/m² per kelvin of cooling against 1.55 in `fixed` and 1.00 in `nofactors_dyn`.
+  Year 10 stands at 298.00 K, 2.31 K below 300.31 K, with a net flux of −1.18 W/m². One realization, ten years,
+  all four runs still adjusting. The cooling at full light under the fitted table therefore belongs to the
+  corrected damping and the nonlocal boundary layer, and whether they stand in the design run stays open with the
+  author.
+- **The two decisions of 30 November apart under one clock** (L; `lab/design/gap_series.md`, section 37;
+  `lab/validation/settings_apart.json`). `damp_dyn` and `pbl_dyn` repeat `fixed_dyn` with the corrected damping
+  alone and with the nonlocal boundary layer alone, and with `nofactors_dyn` close a square of damping by boundary
+  layer under the physics' step, the shield's full light and the table of rows held fixed (2026-12-10; rules
+  `f39913a`). All nine predictions fixed beforehand hold. In year 10 the damping alone stands 1.85 K below the
+  baseline and the layer alone 0.48 K, a sum of 2.33 K where both together hold 3.30 K, 0.97 K beyond the sum: the
+  layer costs 1.45 K beside the damping, and the damping 2.82 K beside the layer. The drier middle air, the
+  stronger cells, the weak response and the weak clear-sky rate of `nofactors_dyn` are the damping's (A15); the
+  layer alone keeps the baseline's and cools through 0.020 more cloud cover (B32). By the rules' first grade the
+  cooling is the damping's: the nonlocal boundary layer can stand in the design run at full light by this reading,
+  and the form of the damping there is open with the author, among PlaSim's conversion, patch 23's with diffusion
+  times longer than the stated ones, and the decision of 30 November as it stands. One realization of each, ten
+  years, all four runs still adjusting; the table's test on these states waits on the author's word.
+- **The damping's form sized for the design run** (L; `lab/design/gap_series.md`, section 39;
+  `lab/validation/diffusion_sized.json`). Two runs sized the corrected damping's diffusion for the Open Moon's
+  design run under one clock, at the shield's full light under the table of rows held fixed (2026-12-10; rules
+  `6252958`; A15 holds the readings). With every time of the horizontal diffusion at ten times its stated value
+  the configuration with the nonlocal layer, `both10_dyn`, stands at 297.24 K in year 10, 0.28 K below `pbl_dyn`
+  and 0.76 K below the baseline `fixed_dyn`, where the stated times leave it at 294.69 K. Its own line of net flux
+  on surface temperature reads 1.13 W/m² per kelvin and a level of 296.1 K, 4.3 K below 300.31 K, beside the 296.3
+  K of `pbl_dyn` and the 297.1 K of `fixed_dyn`; its rain reads 2.28 mm/day against 2.34. By the rules' grading
+  the design run can take patch 23's conversion with the ten-fold times; the choice among that form, PlaSim's
+  rates and the stated times is open with the author. The table's test on this state waits on the author's word.
 
 ### B19. PlaSim: liquid-water optics for all cloud (R; opt-in)
 
@@ -1671,6 +1778,20 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   with the corrected damping closes 104% and 73% of the night's gap in the vapour's fall and the excess over years
   6 to 10 and 44% and 47% over years 26 to 30, where the run is warmer and moister, short of one half in the later
   period; its mixed layer stands 0.4 to 1.4 km deeper than the baseline's in every quarter.
+- **The nonlocal boundary layer alone under the physics' step** (L; `lab/design/gap_series.md`, section 37;
+  `lab/validation/settings_apart.json`). `pbl_dyn` repeats `fixed_dyn`, the baseline on the physics' step at the
+  shield's full light under the table of rows held fixed, with the scheme as its one change (`NPBL = 1` with
+  `NPBLCG = 1` and `NPBLENT = 1`; PlaSim's conversion of the damping times kept), for ten model years (2026-12-10;
+  rules `f39913a`). In year 10 it stands 0.48 K below the baseline, an effect of 0.45, 0.48 and 0.48 K in years 8
+  to 10, with a net flux that rises in every year to −1.51 W/m². Over years 9 and 10 the run holds 0.020 more
+  cloud cover and absorbs 2.59 W/m² less sunlight than the baseline while it sends 2.35 W/m² less infrared to
+  space; its rain reads 2.34 mm/day against the baseline's 2.34, and its vapour column 8.7 kg/m² less. The
+  relative humidity of the middle air at σ 0.437 reads 0.50 against 0.49, the cells 51 and 53 × 10⁹ kg/s against
+  47 and 51, the net flux's gain 1.38 W/m² per kelvin of cooling against 1.61 and the clear sky's rate 1.34
+  against 1.36; its own line over years 3 to 10 reads 1.06 W/m² per kelvin beside the baseline's 1.06, with a
+  level of 296.3 K. Beside the corrected damping the scheme's cost is 1.45 K (`nofactors_dyn` less `damp_dyn`;
+  A15, B18). By the rules' grading the scheme can stand in the Open Moon's design run at full light. One
+  realization, ten years, every run of the square still adjusting.
 - **The wind floor.** `zumin`, 1 m/s, floors the wind of `surflx`'s bulk formulas as well as the wind shear in
   `vdiff`. In the surface transfer, patch 12 of the lab's `models/exoplasim/patches/series` puts Beljaars's gust in
   its place with CM1's least wind of 0.1 m/s when a run sets `NGUST = 1` (default 0, PlaSim's floor), as Terluna's
@@ -2598,6 +2719,84 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   over land and −13.0 to +7.5 W/m² by column (section 20).
 - **Fix and status.** Proposed: accumulate the clear-sky fluxes over the output interval, by a patch of a few
   lines, or read a year written every hour. Unfixed; open.
+
+### C30. The lab's reader of a run's state: a mean record's own humidity taken for the renewal before its step (L; fixed in the lab)
+
+- **Defect.** `nearest_renewal` in `python/climate/gcm/longwave_state.py` finds the renewal of the held humidity (A10)
+  nearest a mean record's last step, to which the record's clear-sky codes belong, and `record_states` reads the
+  humidity where the function places it. For a renewal after the step the function named the record after; for a
+  renewal before the step it named the record itself, as though a record held the field of its last renewal. PlaSim
+  adds the held field to the output's sum at every step. `gridpointd` recomputes `sqout` where the model's own step
+  count divides by `nafter`, which low-I/O output sets to `NSTPW` (`plasim.f90` lines 3218 and 1356 of the pinned
+  source); `outaccu` adds it after the step's physics (`outmod.f90` 2556); `outsp` writes the sum over `naccuout`
+  ahead of its own step's `outaccu` (`plasim.f90` 635 to 658; `outmod.f90` 373); and `outreset` follows that step
+  (`plasim.f90` 696). A record therefore holds the NSTPW − 1 steps before its header step. Where a record's step lies
+  `a` steps past a renewal, the record holds that renewal's field at `a` of those steps and the renewal before it at
+  the other NSTPW − 1 − `a`, and the record after holds it at NSTPW − 1 − `a` steps and the next renewal's at its last
+  `a`. The field renewed nearest a record's step thus stands in the record after on either side of the step, and the
+  reader's branch for a renewal before the step took a record that holds it at `a` steps alone.
+- **Found** on 2026-12-10 in the reading of the clear sky's response on the Open Moon runs' own columns
+  (`lab-clear-sky-response` f7e99f8; `lab/design/gap_series.md`, section 36; `lab/validation/clear_sky_response.json`,
+  `closure`). Those runs' yearly segments start 4 steps past a multiple of 143, so a renewal falls 3 steps before each
+  record's last step, the record holds it at 3 of its 142 steps and the record after at 139. The four source passages
+  were read in the pinned archive for this entry, on the same day; the lab's patches leave them as they are.
+- **Evidence.** The pairing is fixed by the closure of an off-line copy of `lwr` against the runs' own clear-sky
+  outgoing infrared (code 104), over every column of a year's records. With each record's own field the copy stood
+  +0.61 and +0.65 W/m² off in years 1 and 10 of `nofactors_dyn`, against the reading's bound of 0.3 W/m², and 0.60 to
+  0.70 W/m² off in each of the forty years of the four runs read, with 10.6 to 11.2 W/m² root mean square by column.
+  The whole offset lay in each year's first record, +86.3 and +73.1 W/m², whose humidity holds 6.2 kg/m² of vapour
+  beside the 295.2 kg/m² of code 230, 3 parts in 142 (the share that A10 records for Terluna's runs), while the later
+  records averaged −0.12 and +0.04 W/m². With the field of the record after the copy stands −0.06 and −0.06 W/m² off
+  in those two years (1.76 and 1.72 W/m² root mean square), and between −0.09 and −0.04 W/m² in each of the forty
+  years. The fixed reader returns those figures on the stored output with `within = 3`: −0.065 and −0.061 W/m² over
+  119 records a year of `nofactors_dyn`, −0.061 and −0.044 W/m² for `fixed`, and −0.07 to +0.03 W/m² in the four first
+  records.
+- **Effect.** One reading took the faulty branch: the first form of section 36's states, read with `within = 3`, which
+  that section sets aside for the record after. In the lab's code `record_states` is called by the fit tool alone
+  (`python -m climate.gcm.longwave_fit RUN --records`, with `within = 1` unless `--within` widens it). The committed
+  readings that take a state from a mean record are the Earth control's, each with the humidity of the record after
+  under the default `within = 1`: sections 20 and 21 of the gap series by the scripts the module was written from, and
+  through `record_states` the tool's acceptance (`lab/validation/longwave_fit_tool.json`), the gas tables'
+  verification (`lab/validation/gas_tables.json`) and the Earth states of sections 26 and 27, which section 28 reads
+  again. The Earth control's segments start on a multiple of 48, so a renewal falls one step after each record's step
+  and the reader took the record after, which holds that field at each of its 47 steps; those readings stand as they
+  are, and a test holds that pairing. The lunar readings of sections 22 to 25, 27 and 29 stand on own-step snapshots
+  (`snapshot_states`), and the default `within = 1` refuses a lunar run's records, whose nearest renewal lies 3 steps
+  away.
+- **Fix and status.** `nearest_renewal` names the record after for each record it takes, and `record_states` reads the
+  humidity there; both signatures and the states' keys stay, `humidity_from_next` being true throughout. The tests'
+  mean output now holds the humidity as PlaSim adds it, the mean of the held field over the steps before each header
+  step. A test of an Open Moon start with `within = 3` was written first and failed on the earlier reader, which took
+  each record's own humidity; it now returns 139 parts in 142 of the field renewed 3 steps before the step. A test on
+  the Earth control's start passes on the reader of either side of the fix. Fixed in the lab.
+
+### C31. The curved air's longwave escape: the fall with the column laid on each layer's own fourth power (L; open)
+
+- **Defect.** Patch 07 (`twilight_lw`) adds to PlaSim's flat longwave each layer's and the ground's share of the
+  ledger's escape, the outgoing infrared through spherical shells less through flat layers on the design column, times
+  the fourth power of the model's own temperature over the design's. CM1's twilight build scales each shell's escape
+  with its level's temperature in the same way (`notes/reference_radiation.md`, section 2.6). The form holds the
+  design column's absorbers and heights, and that note listed it among the ledger's open points (section 2, item 4).
+  On a column that cools and dries, the escape moves between layers in a way the form leaves out: the infrared leaves
+  from lower shells, which widen less above each square metre of ground, as cold air stands lower and as drier air
+  uncovers the layers below it.
+- **Found** on 2026-12-10 in the reading of the escape on the cooled column (`lab-curved-escape`, rules `61265f5`;
+  `lab/design/gap_series.md`, section 38; `lab/validation/curved_escape.json`). The ledger's longwave part was run on
+  the mean columns of years 1 and 10 of the Open Moon run `nofactors_dyn`, laid on the ledger's 100 shells, after the
+  301 K design column rebuilt in the lab had returned the table's sixteen rows within 0.00002 W/m².
+- **Effect.** In sum the form holds on that path: the escape falls 3.01 W/m² by the ledger and 2.74 by the scaling
+  across 6.07 K of surface cooling, +0.27 W/m² apart, and +0.03 with the design column's upper air above the model's
+  top level; the clear sky's response of the global mean stands within 0.04 W/m² per kelvin. By layer it misplaces the
+  fall. The three layers above σ 0.26 lose 2.40 W/m² by the ledger and 1.27 by the scaling, with exponents of 7.6,
+  10.8 and 7.3, and the layers from σ 0.74 down with the ground gain 0.58 W/m² where the scaling takes 0.08 from them.
+  In year 10 the model's term stands 0.31, 0.67 and 0.30 W/m² above the ledger's at σ 0.119, 0.211 and 0.317 and 0.31
+  W/m² below it at σ 0.437, so a reading of heating by level from the cooled runs carries that beside the longwave
+  table's own layers (B18). The balance in the sum belongs to this run's path, a cooling that dries the middle air; a
+  cooling at held relative humidity, a warming and CM1's boxes are unread.
+- **Fix and status.** None made, and none asked for the response of the global mean, where the reading's rules keep
+  the fourth power. A form by layer is an option that waits on a decision: the ledger's longwave part at a second
+  state, about a minute of 6 processes for a column, and a patch that reads a second pair of rows or a row of
+  exponents beside the present two. Open.
 
 ### C32. CM1, stock NSSL at the Moon's gravity: a box's heat budget left open (L; open)
 

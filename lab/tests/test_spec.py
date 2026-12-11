@@ -80,22 +80,25 @@ def test_the_lw_ice_pair_differs_by_its_delta():
     assert design.settings_hash != lw_ice.settings_hash
 
 
-def test_the_corrected_design_states_the_open_moons_two_settings_as_its_whole_delta():
-    """The Open Moon's study states the corrected damping and the nonlocal boundary layer on a run of its own (PLAN.md,
-    30 November 2026): `design_corrected` differs from `design` by three paths, the conversion of the damping times,
-    the top friction's two times and the boundary layer, with the scheme whole and patch 22's step off. `design`,
-    `design_lw_ice` and the model's defaults keep PlaSim's conversion, its preset friction and its diffusion alone, the
-    CM1 cases stay forced by `design`, and the coupling study runs no GCM of its own."""
+def test_the_corrected_design_states_the_open_moons_three_settings_as_its_whole_delta():
+    """The Open Moon's study states the corrected damping, the nonlocal boundary layer and the dynamics on the physics'
+    step on a run of its own (PLAN.md, 30 November and 10 December 2026): `design_corrected` differs from `design` by
+    four paths, the conversion of the damping times, the top friction's two times, the boundary layer, with the scheme
+    whole, and patch 22's step. `design`, `design_lw_ice` and the model's defaults keep PlaSim's conversion, its preset
+    friction, its diffusion alone and its step, the CM1 cases stay forced by `design`, and the coupling study runs no
+    GCM of its own."""
     study = LIB.study('open-moon')
     design, corrected, lw_ice = (study.gcm[name] for name in ('design', 'design_corrected', 'design_lw_ice'))
     assert corrected.parent == 'design' and corrected.delta == {
         'set': {'switches.damping_times': 'stated', 'top_friction_days': [546.4, 2732.0],
-                'switches.boundary_layer': 'nonlocal'}, 'variants': []}
+                'switches.boundary_layer': 'nonlocal', 'switches.dynamics_step': 'physics'}, 'variants': []}
     a, b = design.settings, corrected.settings
     assert {key for key in set(a) | set(b) if a.get(key) != b.get(key)} == {'switches', 'top_friction_days', 'purpose'}
     assert {key for key, value in b['switches'].items() if a['switches'][key] != value} == {'damping_times',
-                                                                                         'boundary_layer'}
-    assert b['switches']['dynamics_step'] == 'plasim'
+                                                                                         'boundary_layer',
+                                                                                         'dynamics_step'}
+    assert (a['switches']['dynamics_step'], b['switches']['dynamics_step']) == ('plasim', 'physics')
+    assert lw_ice.settings['switches']['dynamics_step'] == 'plasim' == LIB.defaults('exoplasim/defaults')['switches']['dynamics_step']
     assert b['nonlocal_boundary_layer'] == {'countergradient': True, 'entrainment': True}
     assert corrected.settings_hash not in (design.settings_hash, lw_ice.settings_hash)
     for run in (LIB.defaults('exoplasim/defaults'), design.settings, lw_ice.settings):

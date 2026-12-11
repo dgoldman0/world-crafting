@@ -1,0 +1,990 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the curved-air table that the lab made for the Open Moon at a ground of 301.0 K with its own tools, laid on the fifteen levels of the Open Moon's runs in the full mode, beside the table that Terluna's ledger on its 301.0 K column gives under the same laying; and the upper-air case at 308 K that the lab solved, beside Terluna's stored case; by the rules committed beforehand",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "two runnable calculations of one method on one column, set beside each other: agreement says that the lab's chain returns what Terluna's returned, on another machine and environment, and states nothing measured about the Moon. No GCM run was made",
+ "rules": {
+  "record": "lab/validation/curved_air_table_rules.json",
+  "sha256": "eefc9434ef796625c591bbdafa845088a265e3c3bf9cc668b758293dcc6859e8",
+  "committed": "423bade",
+  "tolerances": {
+   "escape_term_w_m2": 0.02,
+   "escape_sum_w_m2": 0.02,
+   "sunlight_term_w_m2": 0.02,
+   "sunlight_sum_w_m2": 0.02,
+   "net_w_m2": 0.02,
+   "shape_share": 0.005,
+   "temperature_k": 0.2,
+   "slant_share": 0.01,
+   "covered_share": 0.001,
+   "case_temperature_k": 0.2,
+   "case_tropopause_share": 0.01,
+   "case_tropopause_k": 0.2,
+   "case_water_share": 0.05,
+   "case_flux_w_m2": 0.05
+  }
+ },
+ "verdict": {
+  "tag": "[calc] by the tolerances",
+  "found": "within",
+  "table_within": {
+   "escape_term_w_m2": true,
+   "escape_sum_w_m2": true,
+   "sunlight_term_w_m2": true,
+   "sunlight_sum_w_m2": true,
+   "net_w_m2": true,
+   "shape_share": true,
+   "temperature_k": true,
+   "slant_share": true,
+   "covered_share": true
+  },
+  "table_largest": {
+   "escape_term_w_m2": 0.0,
+   "escape_sum_w_m2": 0.0,
+   "sunlight_term_w_m2": 0.0,
+   "sunlight_sum_w_m2": 0.0,
+   "net_w_m2": 0.0,
+   "shape_share": 0.0,
+   "temperature_k": 0.0,
+   "slant_share": 0.0,
+   "covered_share": 0.0
+  },
+  "case_within": {
+   "case_temperature_k": true,
+   "case_tropopause_share": true,
+   "case_tropopause_k": true,
+   "case_water_share": true,
+   "case_flux_w_m2": true
+  },
+  "case_largest": {
+   "case_temperature_k": 0.0,
+   "case_tropopause_share": 0.0,
+   "case_tropopause_k": 0.0,
+   "case_water_share": 0.0,
+   "case_flux_w_m2": 3.56579e-10
+  }
+ },
+ "product": {
+  "tag": "[code] lab/worldlab/curved_air.py, build",
+  "key": "aaee4b6bbfd6d73068f4e7450deb6f980128b04a94f014ecebb94670e0a0782b",
+  "folder": "products/curved-air/aaee4b6bbfd6d730",
+  "files": {
+   "ledger.json": {
+    "bytes": 817787,
+    "sha256": "70bac6474a61461bce739a1b4c97ce20f30559c58070f14c0085696b514cf924"
+   },
+   "upper_air/cases/moon_1.2atm_titania_stack_ts308.json": {
+    "bytes": 1787,
+    "sha256": "ae23609f050d118eb88220072b26b165734ee087d1c18dd1720f8032720f6b4f"
+   },
+   "upper_air/profiles/moon_1.2atm_titania_stack_ts308.csv": {
+    "bytes": 24023,
+    "sha256": "ed10748b10d6fb88bf3badda9362057589d1c81269b6d85755f8f3bb08b583ab"
+   }
+  },
+  "code": {
+   "python/atmosphere/middle_atmosphere/chemistry.py": "c7eb0ece06ef9fc181331fdf9c85db2afc0fcea1902d172b7ccbdb2fe00fd432",
+   "python/atmosphere/middle_atmosphere/equilibrium.py": "265bc854a481936e739d9fc4b6a2a6e34986f35740ee89bd8793f7c8f3590f4f",
+   "python/atmosphere/middle_atmosphere/photolysis.py": "95965ecee7883f488d51c19cc8ff41c282f4fb4d4ec4f9c4eea4f302770fa25a",
+   "python/atmosphere/middle_atmosphere/run.py": "551829d244329d129d33b78eeffc61584f33311e7c5648a62f8e255295258acd",
+   "python/atmosphere/radiative_convective/ck.py": "97abc1ae6ba32a06873e5a8855231d2f7ff1fc960ced50053640854d3bea1199",
+   "python/atmosphere/radiative_convective/climate.py": "a74bf6fada62a9dc26e2e9edecc2c469d4f46fc3ff0eb1529fb43c5cfc46545f",
+   "python/atmosphere/radiative_convective/gas_tables.py": "5a9d62e2351baf0cfc3f32399985c5791ed069c97f3b5ce7f658be5132517b13",
+   "python/atmosphere/radiative_convective/longwave.py": "87a40a93f2e82dab85908b9a44607dd05f604250f8c91ae66f7d0e60505ad468",
+   "python/atmosphere/radiative_convective/optics.py": "e4167418b3c759ff2603044ba0abec2848e185a639fae5a41543ec170dbdeabb",
+   "python/atmosphere/radiative_convective/shortwave.py": "c72e84955bdb6ab7c097f6db5dad8b6d1bc8bf63411c61dcffd2e6a5520cd102",
+   "python/atmosphere/radiative_convective/spectroscopy.py": "42df50591383ce4eb4769511de0654c8255fc08c2bf6abbaaf1ec00b14d98efc",
+   "python/atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+   "python/climate/gcm/levels.py": "b2d94c09c523f54a22e2540e03aa1097361f37aebde9aa4fd6bedeb273ceb6ea",
+   "python/climate/gcm/plasim_shortwave.py": "ebe41ca08091b0204f9ff6257b5240de0b634cf10bcdc2f7cf2e856e6c4421cc",
+   "python/climate/gcm/twilight.py": "897c4b69fab7e6e72c4d8886ba53cc62ae0c8c7601d81006e3d9ec07e10e45f4",
+   "python/illumination/cloud_light/model.py": "7bb800ee4695c58856acd23125b8cee4579947106dd4c81b2a2411f46af009d3",
+   "python/illumination/sky/atmospheres.py": "69065d459a41ef20e912cb22b9c611844e393da8c93ab8786cfa1e2149af3aca",
+   "python/illumination/sky/colour_matching.py": "485f65f4eccac4c91b1d2143d0c4c976ebe9ee74c6db88a4c41f5301aee031e7",
+   "python/illumination/sky/solved_checks.py": "5afe8bf87653f7a2ce527b3496739888cf055d9266a969201cfb2e1fa7b4dfe2",
+   "python/illumination/sky/solved_optics.py": "111f30047523284631364f15ca843e77fa958c7f36a2530c6c7f3d3d81400373",
+   "python/illumination/sky/solved_reference.py": "4d7dafbd3aacc0bb4c338d32e3f772d5ca1a9141efd938d17ca9cd876f8a1a82",
+   "python/illumination/sky/solved_sky.py": "a5f6fb2b9960bf94de4c90f9b1af61310083b07db6f8722767b8655965bfe30f",
+   "python/illumination/sky/solved_transport.py": "3fe4c255e8ffe53227a57529e957a441daf5b1899cf4ba1e71b3a2d8906eb00c",
+   "python/illumination/sky/solver.py": "4734f86860f38f65a603c9e8bbea4f446c503978f31e12f4bc65446d6e65cf71",
+   "python/illumination/surface_light/model.py": "1bd54a80ffc611f435a140cd3b54b9e8db7a6914ed71d6563cf745fd3ce7811c",
+   "python/shared/constants.py": "0368e82a587d94ac1828a36f1a4c7f97d72f3803c531174c14f3fa1d2875d2c5",
+   "python/shared/external_inputs.py": "5b3fdf8291091761a66c8340248155946d431ad3eb77d397c1e13a362d104057"
+  },
+  "filed_by": {
+   "lab/worldlab/curved_air.py": "73f2a0ab078144ab2db5ba90a7ba209ee79efa36dbbbde40cfbc460807411497"
+  },
+  "upstream": {
+   "gas_tables": [
+    "76f4369a5ae903dda43ace1c8d226ed9f3288549807c92091dffc33c283076d7"
+   ]
+  },
+  "environment": {
+   "machine": "the compute machine",
+   "numpy": "2.5.3",
+   "python": "3.13.18",
+   "scipy": "1.18.1"
+  },
+  "solver": {
+   "llvmlite": "0.50.0",
+   "numba": "0.68.1",
+   "threads": 6
+  },
+  "read_set": {
+   "air": {
+    "co2_ppm": 400.0,
+    "dry_pressure_pa": 121590.0
+   },
+   "column": "moon_1.2atm_ts301",
+   "ground_temperature_k": 301.0,
+   "planet": {
+    "gm_m3_s2": 4902800118000.0,
+    "radius_m": 1737400.0
+   },
+   "scenario": "moon/open-moon",
+   "upper_air": [
+    {
+     "case": "moon_1.2atm_titania_stack_ts298",
+     "day_days": 29.53059,
+     "h2_ppm": 0.53,
+     "kzz_scale": 36.0,
+     "layers": 100,
+     "n2o_ppb": 330.0,
+     "shield": "titania_stack",
+     "source": "tree",
+     "surface_albedo": 0.13,
+     "surface_temperature_k": 298.0,
+     "top_pressure_pa": 0.1,
+     "weight": 0.7
+    },
+    {
+     "case": "moon_1.2atm_titania_stack_ts308",
+     "day_days": 29.53059,
+     "h2_ppm": 0.53,
+     "kzz_scale": 36.0,
+     "layers": 100,
+     "n2o_ppb": 330.0,
+     "shield": "titania_stack",
+     "source": "solve",
+     "surface_albedo": 0.13,
+     "surface_temperature_k": 308.0,
+     "top_pressure_pa": 0.1,
+     "weight": 0.3
+    }
+   ],
+   "world": "moon"
+  },
+  "summary": {
+   "channels": 11559,
+   "curved_escape_w_m2": 19.85123,
+   "curved_light_w_m2": {
+    "air": 5.36137,
+    "ground": 1.53378
+   },
+   "outgoing_infrared_w_m2": {
+    "flat": 239.843,
+    "sphere": 259.695,
+    "sphere_shallow": 246.0
+   },
+   "solved_channels": 267
+  },
+  "seconds": {
+   "ledger": 120.5,
+   "optics": 51.6,
+   "processes": 6,
+   "sky": 853.8,
+   "upper_air": 92.4
+  }
+ },
+ "beyond_the_tables_figures": {
+  "tag": "[calc] every number, where the comparison above reads the six figures the products keep",
+  "the_ledgers": {
+   "set_apart": [
+    "inputs",
+    "producer",
+    "channels.solve_seconds"
+   ],
+   "solve_seconds": {
+    "mine": 841.208,
+    "theirs": 2345.56
+   },
+   "numbers_both_state": 49240,
+   "numbers_that_differ": 4,
+   "where": [
+    {
+     "block": "/cm1_term/shells",
+     "differ": 4,
+     "of": 16700,
+     "largest_absolute": 9.999999999956538e-17,
+     "largest_value": 0.00239882
+    }
+   ]
+  },
+  "the_case": {
+   "profiles": {
+    "mine": "ed10748b10d6fb88bf3badda9362057589d1c81269b6d85755f8f3bb08b583ab",
+    "theirs": "3ec5cfc5100f8902fcd33a4421166df560ff0633fd4298cbb74ab5d7fbf4ab18"
+   },
+   "columns_that_differ": {
+    "uv_heating_k_day": {
+     "rows": 54,
+     "largest_absolute": 2.19753e-08,
+     "largest_value": 0.000470292
+    },
+    "O": {
+     "rows": 35,
+     "largest_absolute": 1.000000000011348e-26,
+     "largest_value": 3.92107e-21
+    },
+    "O3": {
+     "rows": 28,
+     "largest_absolute": 1.000000000011348e-26,
+     "largest_value": 3.93499e-21
+    },
+    "H": {
+     "rows": 1,
+     "largest_absolute": 9.999999999958242e-36,
+     "largest_value": 7.04296e-30
+    },
+    "OH": {
+     "rows": 40,
+     "largest_absolute": 1.00000000004867e-30,
+     "largest_value": 5.79386e-25
+    },
+    "HO2": {
+     "rows": 69,
+     "largest_absolute": 1.000000000011348e-26,
+     "largest_value": 8.50563e-21
+    },
+    "H2O2": {
+     "rows": 46,
+     "largest_absolute": 1.0000000000371905e-31,
+     "largest_value": 4.12422e-26
+    },
+    "NO2": {
+     "rows": 33,
+     "largest_absolute": 1.0000000000371905e-31,
+     "largest_value": 7.33144e-26
+    }
+   },
+   "columns": 27,
+   "summary_unrounded": {
+    "tropopause_pa": {
+     "mine": 8729.489132941813,
+     "theirs": 8729.489132941813,
+     "difference": 0.0
+    },
+    "tropopause_k": {
+     "mine": 186.06250416493674,
+     "theirs": 186.06250416493674,
+     "difference": 0.0
+    },
+    "t_100pa": {
+     "mine": 153.3738115892249,
+     "theirs": 153.37381158850488,
+     "difference": 7.200355867098551e-10
+    },
+    "t_1pa": {
+     "mine": 169.2890816172649,
+     "theirs": 169.28908162469796,
+     "difference": -7.433044402205269e-09
+    },
+    "t_top": {
+     "mine": 167.94055062853334,
+     "theirs": 167.94055064974725,
+     "difference": -2.121390707543469e-08
+    },
+    "olr": {
+     "mine": 253.6765894920876,
+     "theirs": 253.67658949173102,
+     "difference": 3.565787665138487e-10
+    },
+    "asr": {
+     "mine": 234.76378422267217,
+     "theirs": 234.7637842226415,
+     "difference": 3.0667024475405924e-11
+    },
+    "net_toa": {
+     "mine": -18.91280526941543,
+     "theirs": -18.912805269089517,
+     "difference": -3.2591174203844275e-10
+    }
+   }
+  },
+  "reading": "the two calculations are separate and close: the lab's case differs from Terluna's below the ninth figure of its temperatures and fluxes, in the sixth of trace species of 1e-20 of the air, and in the ultraviolet's heating by up to 2.2e-8 K a day, with a change of sign in the layer at 0.14 Pa; the ledgers differ in four shell terms at their last figure, the solver's seconds set apart; none of it reaches a number of the table"
+ },
+ "the_case": {
+  "tag": "[calc] curved_air.case_differences: the lab's solve less Terluna's stored case",
+  "name": "moon_1.2atm_titania_stack_ts308",
+  "theirs": {
+   "profiles": "3ec5cfc5100f8902fcd33a4421166df560ff0633fd4298cbb74ab5d7fbf4ab18",
+   "summary": "d1f848e752b8eec40789e5b4d461ca7371aeebe554e68cdd5324df66412fc8be"
+  },
+  "levels": 100,
+  "levels_above_the_tropopause": 81,
+  "temperature": {
+   "largest_difference_k": 0.0,
+   "at_pa": null,
+   "mean_difference_k": 0.0,
+   "largest_below_the_tropopause_k": 0.0
+  },
+  "summary": {
+   "tropopause_pa": {
+    "mine": 8729.49,
+    "theirs": 8729.49,
+    "difference": 0.0
+   },
+   "tropopause_k": {
+    "mine": 186.063,
+    "theirs": 186.063,
+    "difference": 0.0
+   },
+   "stratospheric_h2o": {
+    "mine": 7.25968e-08,
+    "theirs": 7.25968e-08,
+    "difference": 0.0
+   },
+   "olr": {
+    "mine": 253.677,
+    "theirs": 253.677,
+    "difference": 3.56579e-10
+   },
+   "asr": {
+    "mine": 234.764,
+    "theirs": 234.764,
+    "difference": 3.0667e-11
+   },
+   "net_toa": {
+    "mine": -18.9128,
+    "theirs": -18.9128,
+    "difference": -3.25912e-10
+   },
+   "t_100pa": {
+    "mine": 153.374,
+    "theirs": 153.374,
+    "difference": 7.20036e-10
+   },
+   "t_1pa": {
+    "mine": 169.289,
+    "theirs": 169.289,
+    "difference": -7.43304e-09
+   },
+   "t_top": {
+    "mine": 167.941,
+    "theirs": 167.941,
+    "difference": -2.12139e-08
+   },
+   "outer_iterations": {
+    "mine": 4.0,
+    "theirs": 4.0,
+    "difference": 0.0
+   },
+   "seconds": {
+    "mine": 91.5,
+    "theirs": 681.3,
+    "difference": -589.8
+   }
+  }
+ },
+ "the_table": {
+  "tag": "[calc] curved_air.table_differences: the lab's table less Terluna's",
+  "theirs": {
+   "ledger": "climate/results/gcm/twilight_301k.json",
+   "sha256": "01c6eb854493aac61adc40e11ccc8322f924809c8acc22080459ff9bd881a454",
+   "terlunas_checkout": "0800daaf"
+  },
+  "half_levels": [
+   0.07660000000000002,
+   0.16160000000000002,
+   0.2601,
+   0.37360000000000004,
+   0.5,
+   0.6335999999999999,
+   0.7379,
+   0.7981,
+   0.8382,
+   0.8717,
+   0.9066,
+   0.941,
+   0.9666,
+   0.9883,
+   1.0
+  ],
+  "elevations": 167,
+  "sunlight_at_the_beam_w_m2": 1166.67,
+  "rows": [
+   "ground",
+   "layer 1",
+   "layer 2",
+   "layer 3",
+   "layer 4",
+   "layer 5",
+   "layer 6",
+   "layer 7",
+   "layer 8",
+   "layer 9",
+   "layer 10",
+   "layer 11",
+   "layer 12",
+   "layer 13",
+   "layer 14",
+   "layer 15"
+  ],
+  "sunlight": {
+   "mine_w_m2": [
+    1.53378,
+    0.889374,
+    0.524884,
+    1.3116,
+    1.93491,
+    1.8524,
+    1.51534,
+    0.909013,
+    0.409502,
+    0.248959,
+    0.202209,
+    0.140531,
+    0.138518,
+    0.103083,
+    0.0873788,
+    0.0471121
+   ],
+   "theirs_w_m2": [
+    1.53378,
+    0.889374,
+    0.524884,
+    1.3116,
+    1.93491,
+    1.8524,
+    1.51534,
+    0.909013,
+    0.409502,
+    0.248959,
+    0.202209,
+    0.140531,
+    0.138518,
+    0.103083,
+    0.0873788,
+    0.0471121
+   ],
+   "difference_w_m2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sum": {
+    "mine": 11.8486,
+    "theirs": 11.8486,
+    "difference": 0.0
+   },
+   "shape_share": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "escape": {
+   "rows": [
+    "layer 1",
+    "layer 2",
+    "layer 3",
+    "layer 4",
+    "layer 5",
+    "layer 6",
+    "layer 7",
+    "layer 8",
+    "layer 9",
+    "layer 10",
+    "layer 11",
+    "layer 12",
+    "layer 13",
+    "layer 14",
+    "layer 15",
+    "ground"
+   ],
+   "mine_w_m2": [
+    1.10769,
+    1.74948,
+    4.93218,
+    4.63746,
+    2.85311,
+    2.20538,
+    1.29631,
+    0.442243,
+    0.226587,
+    0.178383,
+    0.0533416,
+    0.0525774,
+    0.0391274,
+    0.0331666,
+    0.0178824,
+    0.026298
+   ],
+   "theirs_w_m2": [
+    1.10769,
+    1.74948,
+    4.93218,
+    4.63746,
+    2.85311,
+    2.20538,
+    1.29631,
+    0.442243,
+    0.226587,
+    0.178383,
+    0.0533416,
+    0.0525774,
+    0.0391274,
+    0.0331666,
+    0.0178824,
+    0.026298
+   ],
+   "plain_difference_w_m2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mine_k": [
+    166.342,
+    195.346,
+    229.435,
+    252.775,
+    268.529,
+    279.602,
+    286.91,
+    291.848,
+    293.375,
+    293.775,
+    298.48,
+    298.48,
+    298.48,
+    298.48,
+    298.48,
+    301.0
+   ],
+   "theirs_k": [
+    166.342,
+    195.346,
+    229.435,
+    252.775,
+    268.529,
+    279.602,
+    286.91,
+    291.848,
+    293.375,
+    293.775,
+    298.48,
+    298.48,
+    298.48,
+    298.48,
+    298.48,
+    301.0
+   ],
+   "temperature_difference_k": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "as_applied_w_m2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sum": {
+    "mine": 19.8512,
+    "theirs": 19.8512,
+    "as_applied": 0.0
+   }
+  },
+  "net_w_m2": 0.0,
+  "slant": {
+   "slant": {
+    "mine": [
+     12.7081,
+     11.0895,
+     9.09659,
+     6.78562,
+     4.31766,
+     1.95604,
+     1.00013
+    ],
+    "theirs": [
+     12.7081,
+     11.0895,
+     9.09659,
+     6.78562,
+     4.31766,
+     1.95604,
+     1.00013
+    ],
+    "coefficients": {
+     "mine": [
+      0.202666,
+      0.186562,
+      0.0159478
+     ],
+     "theirs": [
+      0.202666,
+      0.186562,
+      0.0159478
+     ]
+    },
+    "relative": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "slant_air": {
+    "mine": [
+     7.03526,
+     6.49033,
+     5.77842,
+     4.8285,
+     3.54686,
+     1.86445,
+     0.999367
+    ],
+    "theirs": [
+     7.03526,
+     6.49033,
+     5.77842,
+     4.8285,
+     3.54686,
+     1.86445,
+     0.999367
+    ],
+    "coefficients": {
+     "mine": [
+      0.509759,
+      0.438257,
+      0.0724577
+     ],
+     "theirs": [
+      0.509759,
+      0.438257,
+      0.0724577
+     ]
+    },
+    "relative": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "covered_sunlight_w_m2": {
+   "mine": 1166.67,
+   "theirs": 1166.67,
+   "relative": 0.0
+  },
+  "channels": {
+   "mine": {
+    "count": 11559,
+    "solved": 267,
+    "batches": 12,
+    "continued": 1
+   },
+   "theirs": {
+    "count": 11559,
+    "solved": 267,
+    "batches": 12,
+    "continued": 1
+   }
+  },
+  "ledger_sha256": {
+   "mine": "70bac6474a61461bce739a1b4c97ce20f30559c58070f14c0085696b514cf924",
+   "theirs": "01c6eb854493aac61adc40e11ccc8322f924809c8acc22080459ff9bd881a454"
+  }
+ },
+ "the_writer": {
+  "tag": "[code] lab/worldlab/curved_air.py, ledger; lab/worldlab/exoplasim.py, twilight_table; [calc] the differences",
+  "call": "curved_air.ledger(store, moon, moon/open-moon, run, ts_k=301.0, slant_ts_k=294.9) on the fifteen levels; no case, study or script in the repository calls it yet",
+  "twilight_dat": {
+   "the_labs": {
+    "sha256": "a74f3d641620aa522e1c0e56d01c708dacd6ccabd63f9ce669db3df1964d6646",
+    "bytes": 37535
+   },
+   "the_runs": {
+    "sha256": "a74f3d641620aa522e1c0e56d01c708dacd6ccabd63f9ce669db3df1964d6646",
+    "bytes": 37535,
+    "formed": "by the lab's writer from Terluna's ledger with the first ledger's slant factors"
+   },
+   "numbers": 2872,
+   "numbers_that_differ": 0,
+   "largest_relative_difference": 0.0,
+   "median_relative_difference": 0.0
+  },
+  "slant_factors": {
+   "slant": {
+    "the_labs_301k": [
+     0.202666,
+     0.186562,
+     0.0159478
+    ],
+    "the_runs": [
+     0.184013,
+     0.170061,
+     0.0135932
+    ],
+    "the_labs_294_9k": [
+     0.184013,
+     0.170061,
+     0.0135932
+    ],
+    "factor_301k_less_the_runs_relative": [
+     -0.0612427,
+     -0.0544966,
+     -0.0438906,
+     -0.0300035,
+     -0.015006,
+     -0.00305696,
+     -0.000173182
+    ]
+   },
+   "slant_air": {
+    "the_labs_301k": [
+     0.509759,
+     0.438257,
+     0.0724577
+    ],
+    "the_runs": [
+     0.491679,
+     0.42366,
+     0.068844
+    ],
+    "the_labs_294_9k": [
+     0.491679,
+     0.42366,
+     0.068844
+    ],
+    "factor_301k_less_the_runs_relative": [
+     -0.0149352,
+     -0.0142059,
+     -0.0129576,
+     -0.0108452,
+     -0.00736179,
+     -0.00228423,
+     -7.98963e-05
+    ]
+   }
+  },
+  "namelist": "with slant_ts_k=294.9 the writer's ZMLUNAR and ZMAIRLUNAR hold the values the runs read, so the entries of radmod_namelist that the ledger sets stay as they were; with the product's own column's the slant factors change as factor_301k_less_the_runs_relative states. No namelist was written for this record",
+  "the_same_slants": true
+ },
+ "predictions": {
+  "tag": "[calc] each prediction of the rules beside what was found",
+  "verdict": {
+   "predicted": "within",
+   "found": "within",
+   "held": true
+  },
+  "the_case_temperatures": {
+   "predicted_within_k": 0.05,
+   "found_k": 0.0,
+   "held": true
+  },
+  "the_case_tropopause": {
+   "predicted_within": [
+    0.001,
+    0.05
+   ],
+   "found": [
+    0.0,
+    0.0
+   ],
+   "held": true
+  },
+  "the_case_fluxes": {
+   "predicted_within_w_m2": 0.02,
+   "found_w_m2": 3.56579e-10,
+   "held": true
+  },
+  "the_case_iterations": {
+   "predicted": 4,
+   "found": 4.0,
+   "held": true
+  },
+  "escape_terms": {
+   "predicted_within_w_m2": 0.002,
+   "found_w_m2": 0.0,
+   "held": true
+  },
+  "escape_sum": {
+   "predicted_within_w_m2": 0.005,
+   "found_w_m2": 0.0,
+   "held": true
+  },
+  "sunlight_terms": {
+   "predicted_within_w_m2": 0.002,
+   "found_w_m2": 0.0,
+   "held": true
+  },
+  "sunlight_sum": {
+   "predicted_within_w_m2": 0.005,
+   "found_w_m2": 0.0,
+   "held": true
+  },
+  "net": {
+   "predicted_within_w_m2": 0.005,
+   "found_w_m2": 0.0,
+   "held": true
+  },
+  "shape": {
+   "predicted_within": 0.001,
+   "found": 0.0,
+   "held": true
+  },
+  "temperatures": {
+   "predicted_within_k": 0.02,
+   "found_k": 0.0,
+   "held": true
+  },
+  "slant": {
+   "predicted_within": 0.0005,
+   "found": 0.0,
+   "held": true
+  },
+  "channels": {
+   "predicted": {
+    "count": 11559,
+    "solved": 267
+   },
+   "found": {
+    "count": 11559,
+    "solved": 267,
+    "batches": 12,
+    "continued": 1
+   },
+   "held": true
+  },
+  "the_bytes": {
+   "predicted": "the bytes differ",
+   "found": {
+    "equal": true
+   },
+   "held": false
+  },
+  "held": 14,
+  "of": 15
+ },
+ "costs": {
+  "tag": "[code] the build's record and its logs on the compute machine",
+  "build": {
+   "wall_seconds": 1119,
+   "by_step": {
+    "ledger": 120.5,
+    "optics": 51.6,
+    "sky": 853.8,
+    "upper_air": 92.4
+   },
+   "processes": 6,
+   "threads": 6,
+   "nice": 10,
+   "load_before": [
+    10.05,
+    8.97,
+    10.03
+   ],
+   "load_after": [
+    11.21,
+    12.78,
+    12.47
+   ]
+  },
+  "sky_tests_and_checks_seconds": 18,
+  "sky_batches": 12,
+  "orders_completed": [
+   {
+    "batch": "sky_c2978c9a41bb15e7_00.npz",
+    "detail": "[{'channel': 0, 'final_order': 106, 'ground_increment_fraction': 1.849966937818651e-05, 'maximum_increment_fraction': 2.4336158458400086e-06}]"
+   }
+  ],
+  "in_all_seconds": 1137,
+  "ceiling_seconds": 4200,
+  "estimate": "25 to 58 minutes, about 35 expected (the rules, cost)"
+ },
+ "limits": [
+  "the comparison sets like beside like: an error both ledgers share stays unseen",
+  "one column at one ground temperature, on one level set; another set lays the same shells",
+  "the case at 298 K is Terluna's solve in both columns, so the lab's own solver is read on one case alone",
+  "the tolerances rest on the yearly spread of one run's years and on two estimates of the response",
+  "a table within its tolerances says that a switch should stay within the runs' spread; a run under the lab's table has yet to be made",
+  "the comparison reads the six figures the products keep; what lies below them is stated apart (beyond_the_tables_figures)",
+  "the line model keeps parsed line lists and its CO2 node table in the code folder, outside the store, the key and the product's record. The build's folder started from a copy of that cache as the lab's own earlier runs on the compute machine had left it, and the build added to it; no file of it was made by Terluna",
+  "the hash of the table the runs read is the one the lab's writer forms from Terluna's ledger and the one the earlier records state for the runs' twilight.dat; no run's file was read for this record"
+ ]
+}

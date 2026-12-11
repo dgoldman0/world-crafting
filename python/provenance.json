@@ -311,8 +311,11 @@
   },
   {
    "path": "climate/gcm/twilight.py",
-   "sha256": "e59c31a0b2476e5ccec37c0c3c7ac3fccc6996df3ae2de6270334fe59012e3e4",
-   "bytes": 52116
+   "sha256": "897c4b69fab7e6e72c4d8886ba53cc62ae0c8c7601d81006e3d9ec07e10e45f4",
+   "bytes": 81007,
+   "terluna_sha256": "2bbb17cc4ed5396c583818629c4c13534280030aea51fc990ce8f7273388e59a",
+   "terluna_commit": "33652197",
+   "modified": "the file is Terluna's at 33652197, domain/climate, in the lab since 2026-12-10 where it had stood as at 186b294 (e59c31a0b2476e5ccec37c0c3c7ac3fccc6996df3ae2de6270334fe59012e3e4), with these changes: the caches lie in the folder $CURVED_AIR_CACHE names (cache_folder) where Terluna's RUNS and SKY_RUNS named its research drive; the design column's fine optics and the production channels' row of its reduction check take the sky product's folder and standard solution only where they stand; plasim_column takes its gravity and surface pressure from the column's planet and dry pressure where Terluna's read its runner's records (exoplasim_run.PRODUCTS and EXPERIMENTS), and the product's producer names the runner no more; world_of and planet_of are added and the product states its planet (column.planet) and names its world by world_of; terms_on_levels keeps Terluna's arithmetic with its infrared part apart as infrared_on_levels, which weights the shells with the product's own radius, the Moon's where a product states none; levels_ledger takes a set's half levels and a name where Terluna's named one of its three sets, finds the layers the set shares with the released ten within 1e-9, reports 0 for the shared layers of a set that shares none where Terluna's max raises, names the ledger by its file, adds the count of shared layers, keeps the set's half and full levels as given outside the six-figure rounding and rewords one clause each of its evidence and its reading rule; table_terms holds the arithmetic of exoplasim_run.py's twilight_table at the same commit (b7b0010f71016a30cd25f38a206a26d33c61b215a44fdd7e4c98813027b97e1b) and refuses a mode other than curved and full; infrared_terms under INFRARED_SCHEMA, with TABLE_MODES and SAME_HALF_LEVEL, is the lab's own; the command line's levels task takes --half and --name; the module's text gains the lab's paragraph"
   },
   {
    "path": "climate/results/gcm/ice_optics.json",
@@ -410,8 +413,9 @@
   },
   {
    "path": "climate/tests/test_twilight.py",
-   "sha256": "41cf1db7bf35a2db4cbd405f7ab939392fd3de00f8257eb02c0407430afeb5f3",
-   "bytes": 7503
+   "sha256": "8024e49ac275c81ee0e5a87b3c6182d6767ab563dbaa4db73e0d9a300af89628",
+   "bytes": 9668,
+   "terluna_commit": "33652197"
   },
   {
    "path": "geography/.gitignore",
@@ -541,8 +545,11 @@
   },
   {
    "path": "illumination/sky/solved_optics.py",
-   "sha256": "9927832942de3f82896a25e14b9aca2d395b2a114b4bfda9e4ed54ea9b1815b3",
-   "bytes": 13662
+   "sha256": "111f30047523284631364f15ca843e77fa958c7f36a2530c6c7f3d3d81400373",
+   "bytes": 14097,
+   "terluna_sha256": "9927832942de3f82896a25e14b9aca2d395b2a114b4bfda9e4ed54ea9b1815b3",
+   "terluna_commit": "186b294",
+   "modified": "on 2026-12-10 inputs() hashes the two files of a stored case registered outside the tree (surface_light/model.py, STORED_ELSEWHERE) under the case's name, where it hashed the tree's files alone; Terluna's file is the same at 33652197"
   },
   {
    "path": "illumination/sky/solved_reference.py",
@@ -576,8 +583,11 @@
   },
   {
    "path": "illumination/surface_light/model.py",
-   "sha256": "48749d6652dbd7f4d2b9744d8a28e3f2cb3b2e6c9ca01c5e75a310a62e1a34ca",
-   "bytes": 27021
+   "sha256": "1bd54a80ffc611f435a140cd3b54b9e8db7a6914ed71d6563cf745fd3ce7811c",
+   "bytes": 28376,
+   "terluna_sha256": "48749d6652dbd7f4d2b9744d8a28e3f2cb3b2e6c9ca01c5e75a310a62e1a34ca",
+   "terluna_commit": "186b294",
+   "modified": "on 2026-12-10 STORED_ELSEWHERE, in_the_tree and register_stored_case added, and stored_case reads a case this tree lacks from the files registered for it, the tree's own cases read first and a registration for one of them refused, so that a case the lab solves itself, kept with its ledger in the store, serves the column's builder; Column gains co2_ppm, 400 by default, which its case takes; Terluna's file is the same at 33652197"
   },
   {
    "path": "illumination/surface_light/results/surface_light.json",
@@ -987,7 +997,25 @@
    "sha256": "9b03947949e54cd98f58a989bd031a5fddb1a36a9d9f7fd64d5ff2bd68c2885c",
    "bytes": 52162,
    "source": "Terluna's protection/sources, which Terluna's Git ignores; the bytes its protection/inputs.json records from the refractiveindex.info database (CC0), recorded with their URL, terms and credit in protection/inputs.json"
+  },
+  {
+   "path": "illumination/sky/solved_checks.py",
+   "sha256": "5afe8bf87653f7a2ce527b3496739888cf055d9266a969201cfb2e1fa7b4dfe2",
+   "bytes": 13207,
+   "terluna_commit": "33652197"
+  },
+  {
+   "path": "illumination/sky/solved_sky.py",
+   "sha256": "a5f6fb2b9960bf94de4c90f9b1af61310083b07db6f8722767b8655965bfe30f",
+   "bytes": 11393,
+   "terluna_commit": "33652197"
+  },
+  {
+   "path": "atmosphere/middle_atmosphere/run.py",
+   "sha256": "551829d244329d129d33b78eeffc61584f33311e7c5648a62f8e255295258acd",
+   "bytes": 16147,
+   "terluna_commit": "33652197"
   }
  ],
- "checked": "2026-10-17: every other file byte-identical to Terluna 186b294; 2026-10-18: the geography package brought from 186b294 byte for byte (82b4b59), then generalised, its modified files holding both hashes; 2026-11-08: climate/crm/cm1_output.py brought from Terluna bdda5a07 byte for byte, and its test with one check adapted; 2026-11-11: climate/gcm/surface_gust.py and surface_similarity.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-11: atmosphere/rain/drops.py, sources.json and the licence and Gunn-Kinzer fall speeds of its vendored rainprops brought from Terluna 39c5ee04 byte for byte, and breakup.py, fall_law.py and three tests brought from it and changed as their entries record; 2026-11-11: climate/gcm/rain_drops.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-11: climate/gcm/levels.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-16: climate/gcm/year_files.py and climate/crm/gcm_site.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-29: the orbital shield array's core brought from Terluna 0800daaf, 23 files byte for byte (engineering/array_flexible.py, array_support.py, array_tile.py, flexible_sources.json and their three tests; protection/dynamics/__init__.py, flexible_fleet.py, flexible_optics.py, flexible_environment.py, model.py, optical.py and five tests; protection/spectra/annulus_film.py, short_wave.py, annulus_film.json and stack_short_wave.json; protection/results/results.json), protection/dynamics/ephemeris.py and ephemeris.json changed as their entries record, and the two CC0 optical-constant files of protection/sources from Terluna's input copy, byte for byte; 2026-11-30: climate/gcm/pbl_scheme.py and its two tests brought from Terluna 0800daaf and changed as their entries record, the copy returning every number of Terluna's module to the bit on Terluna's 24 test columns at both mixing lengths that day; 2026-12-05: climate/gcm/plasim_longwave.py and its test, from 186b294, changed as their entries record; 2026-12-06: the same two files changed again as their entries record, for the exponent of the longwave correction's rows"
+ "checked": "2026-10-17: every other file byte-identical to Terluna 186b294; 2026-10-18: the geography package brought from 186b294 byte for byte (82b4b59), then generalised, its modified files holding both hashes; 2026-11-08: climate/crm/cm1_output.py brought from Terluna bdda5a07 byte for byte, and its test with one check adapted; 2026-11-11: climate/gcm/surface_gust.py and surface_similarity.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-11: atmosphere/rain/drops.py, sources.json and the licence and Gunn-Kinzer fall speeds of its vendored rainprops brought from Terluna 39c5ee04 byte for byte, and breakup.py, fall_law.py and three tests brought from it and changed as their entries record; 2026-11-11: climate/gcm/rain_drops.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-11: climate/gcm/levels.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-16: climate/gcm/year_files.py and climate/crm/gcm_site.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-29: the orbital shield array's core brought from Terluna 0800daaf, 23 files byte for byte (engineering/array_flexible.py, array_support.py, array_tile.py, flexible_sources.json and their three tests; protection/dynamics/__init__.py, flexible_fleet.py, flexible_optics.py, flexible_environment.py, model.py, optical.py and five tests; protection/spectra/annulus_film.py, short_wave.py, annulus_film.json and stack_short_wave.json; protection/results/results.json), protection/dynamics/ephemeris.py and ephemeris.json changed as their entries record, and the two CC0 optical-constant files of protection/sources from Terluna's input copy, byte for byte; 2026-11-30: climate/gcm/pbl_scheme.py and its two tests brought from Terluna 0800daaf and changed as their entries record, the copy returning every number of Terluna's module to the bit on Terluna's 24 test columns at both mixing lengths that day; 2026-12-05: climate/gcm/plasim_longwave.py and its test, from 186b294, changed as their entries record; 2026-12-06: the same two files changed again as their entries record, for the exponent of the longwave correction's rows; 2026-12-10: the curved-air ledger's chain brought from Terluna 33652197 (domain/climate): climate/gcm/twilight.py, illumination/surface_light/model.py and illumination/sky/solved_optics.py changed as their entries record, and illumination/sky/solved_checks.py, illumination/sky/solved_sky.py, atmosphere/middle_atmosphere/run.py and climate/tests/test_twilight.py byte for byte"
 }

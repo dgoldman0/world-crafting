@@ -174,6 +174,8 @@ each with an identity default equal to the released model:
   (`lab/validation/gcm_nonlocal.json`). By the decision of 30 November 2026 it becomes a setting of the Open
   Moon's runs with the corrected damping, patch 23's conversion with the diffusion at its stated times and the top
   friction stated at 546.4 and 2,732 days, and the Open Moon's study states both on its run `design_corrected`.
+  Since 10 December 2026 that run states the dynamics on the physics' step as well (patch 22, defect A14), the
+  standard of every GCM run of the Open Moon's own configuration (`lab/design/gap_series.md`, section 34).
   One run of thirty model years checked the configuration: no abort, 304.4 K over years 26 to 30 and still
   warming, 0.71 K below the baseline, the night's two gaps at the sea site closed by 104% and 73% over years 6
   to 10 and by 44% and 47% over years 26 to 30, and a largest wind at 82% of the advective limit

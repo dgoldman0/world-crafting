@@ -478,8 +478,9 @@ ledger, as before (`lab/design/terluna_fixes.md`, row 10). The ledger itself is 
 - At the writer's defaults a run with the twilight and the clear-sky diagnostic, as `exoplasim/defaults` has it,
   counts the night's twilight twice, as every Terluna run with the twilight before 8 November did.
 - Untested anywhere: a run past the tests' 96 steps; a run restarted with either switch on, though the patches keep
-  nothing between steps that the next step reads; a ledger on a level set other than the released ten, which the
-  lab has yet to compute; ranks other than four; and PlaSim compiled in single precision.
+  nothing between steps that the next step reads; either switch in a test on a ledger laid on a level set other
+  than the released ten, which the lab lays since 10 December 2026 (`lab/worldlab/curved_air.py`, `ledger`); ranks
+  other than four; and PlaSim compiled in single precision.
 
 **Choices made in the port,** where the lab's form differs from Terluna's or the design left it open:
 
@@ -1092,12 +1093,13 @@ in each of the initial short steps from that step's own `deltsec`, so that `delt
 part of the model advances the same seconds a step. `makebm` builds the semi-implicit matrices from `delt` after each
 setting, as before. `readnl` prints both steps in seconds to `plasim_diag` and stops the run on any value other than
 0 and 1. At the default, 0, the model computes as released, the patch adding the two lines of `plasim_diag` and
-the check of the entry. The lab's writer sets the entry
-through `switches.dynamics_step` (`lab/configs/exoplasim/defaults.toml`): `plasim`, the default under the opt-in rule
-for each fix (`PLAN.md`), and `physics`. It writes `NDYNSTEP` where the run's series holds the patch and refuses
-`physics` on a series without it. Registry entry A14 warns where a run keeps PlaSim's step and that step departs more
-than 1% from the physics' step, a proposed threshold about four times the Earth control's 0.27%; ExoPlaSim's runs
-take the registry's checks when plan stage 8 builds them.
+the check of the entry. The lab's writer sets the entry through `switches.dynamics_step`
+(`lab/configs/exoplasim/defaults.toml`): `plasim`, the default under the opt-in rule for each fix (`PLAN.md`), and
+`physics`, which the Open Moon's own configuration states since 10 December 2026 (`lab/studies/open-moon.toml`,
+`design_corrected`). It writes `NDYNSTEP` where the run's series holds the patch and refuses `physics` on a series
+without it. Registry entry A14 warns where a run keeps PlaSim's step and that step departs more than 1% from the
+physics' step, a proposed threshold about four times the Earth control's 0.27%; ExoPlaSim's runs take the registry's
+checks when plan stage 8 builds them.
 
 **What depends on the step.** The review of 29 November 2026 read every use of `delt`, `delt2`, `ww`, `deltsec`,
 `ntspd`, `mtspd`, `mpstep`, `sidereal_day` and `solar_day` in PlaSim, ExoPlaSim's additions and the lab's series:
@@ -2305,6 +2307,22 @@ longwave correction state the half levels their rows are laid on (`Ledger.half_l
 on a generated set it refuses a calibration that states none. A calibration fitted on one set and read on
 another lies outside its envelope (registry `exoplasim-longwave-fit`, `exoplasim-rain-births`).
 
+**The ledger on a set** (`lab/worldlab/curved_air.py` over `python/climate/gcm/twilight.py`, since 10 December
+2026; `lab/design/curved_air.md`). The lab computes a scenario's ledger with its own tools and files it as a
+product of its store. `curved_air.ledger` lays that product on a run's level set and returns the writer's `Ledger`:
+`levels_ledger` shares the ledger's terms by shell among the set's layers by their overlap in σ, as the ledger
+shares them among the released ten; `table_terms` gives the curved light and the curved escape, with the shells'
+widening in each layer's sunlight and escape in the `full` mode that Terluna's runs have read since 14 October
+2026; and the two slant factors are those of the column the caller names, or the product's own where it states so.
+For the Open Moon's cases the caller names the column at 294.9 K, whose factors their shortwave calibration was
+fitted with, so the namelist's slant factors keep the values the runs of 10 December read. The lab's first
+product, the Open Moon's at 301.0 K, stands within the tolerances of rules committed beforehand beside Terluna's
+ledger on the same column (`lab/validation/curved_air_table.json`): every number of its table equals Terluna's at
+the six figures the products keep, so the `twilight.dat` the writer forms from it is byte for byte the one those
+runs read (sha256 a74f3d64…6646), an equality the rules asked of nothing. From the ledger in the lab's tree on the
+released ten the writer returns the design case's table below within its seven figures. `infrared_terms` computes
+the longwave rows anew from the line model for a column.
+
 **The restart** (`levels.carry_restart`). PlaSim reads a restart by its records' names and takes each field at
 the size of its own level count, so a restart from one set starts a run on another once it is carried there.
 σ counts the air's mass, and the carry is a conservative remap in σ: each old layer's profile is reconstructed
@@ -2390,7 +2408,7 @@ anew. A record sized like a field by level that the carrier's lists leave out st
 - the refusals at T42 and at five levels, where Terluna ran T21 alone;
 - the calibrations by layer keyed to stated half levels and refused elsewhere, where Terluna's runner also
   carried a ten-level correction and ledger onto a new set (`levels_product`); the lab lays or fits each on
-  the run's own set;
+  the run's own set, the ledger by `curved_air.ledger` since 10 December 2026;
 - the carrier's horizontal sizes read from the restart's own `nrsp`, `nlat` and `nlon`, where Terluna's holds
   T21's 506 and 2,048, and a carried restart written to a new path alone;
 - Terluna's command line, with its heights at 51 km, left there: the lab's runner will call the carrier.
@@ -2426,7 +2444,9 @@ sunlight added to the ground and to each layer, top first, per unit sunlight at 
 infrared each layer and the ground lose to space (W/m²); the temperatures that infrared is given at.
 `lwcorr.dat` holds three rows of 11 values, the extra escape over land and over sea (W/m², top layer
 first, ground last) and the temperatures they are given at. Both were written by Terluna's runner from
-`climate/results/gcm/twilight.json` and `longwave_A28_corrected_970_heating.json` at 186b294.
+`climate/results/gcm/twilight.json` and `longwave_A28_corrected_970_heating.json` at 186b294. The lab's writer
+returns each number of this `twilight.dat` within a part in a million from that ledger through
+`twilight.table_terms` in the `full` mode (`python/climate/tests/test_twilight_levels.py`).
 
 ## Provenance of runs
 

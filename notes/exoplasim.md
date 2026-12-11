@@ -384,7 +384,8 @@ so a run's levels stand off them by its own temperatures. Two of the fifteen dou
 those of Terluna's runs, whose module computes the released formula with numpy's powers. The remap's slopes are
 unlimited, the cloud cover and cloud water are clipped after it, and it keeps the vapour, the temperature and the
 vorticity and divergence of each column, while kinetic and potential energy lie outside it. Each set takes its own
-longwave correction, ledger terms and rain births, and the lab has fitted none on a generated set. PlaSim's presets
+longwave correction, ledger terms and rain births, and the lab has fitted none on a generated set; a ledger's terms
+it lays on one from its own product since 10 December 2026 (`lab/worldlab/curved_air.py`, `ledger`). PlaSim's presets
 of `gamma` at T42 and of the shallow convection at five levels follow the count, so the writer refuses a generated
 set there. The lab has run no climate on a generated set; the Earth control's test of one is ahead.
 
@@ -885,7 +886,10 @@ A10), so the reader works out its age at each record from the model's own step c
 header's. From a snapshot file it takes the snapshots whose humidity was renewed at their own step, whose
 temperature, pressure and fluxes are that step's too; from the mean output it estimates the state at a record's
 last step, with the temperature of the two intervals about it and the humidity renewed nearest it, within one
-step by default. The surface temperature follows from code 107, which holds the ground's terms of the two escapes
+step by default. That humidity is read from the record after on either side of the step, since PlaSim adds the held
+field to a record at each of the steps before its write (defect log C30): the Earth control's record after holds
+it at each of its 47 steps, and an Open Moon run's, read with three steps allowed, at 139 of its 142. The surface
+temperature follows from code 107, which holds the ground's terms of the two escapes
 as the run applied them: in closed form where the correction's term scales with the fourth power, and by
 iteration under another exponent of the run's, exact in one step at 0.
 Reproduction on the compute machine, 2026-12-05 (`lab/validation/longwave_fit_tool.json`): on the
