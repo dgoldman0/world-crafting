@@ -1,0 +1,8374 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the finer-grid test of the Open Moon's damping: the three forms of the horizontal diffusion at T42 on fifteen levels under the physics' step of 14.4 minutes, with the nonlocal boundary layer, at the shield's full light under the fitted table, ten model years each from one spin-up of 20 model years after a cold start, run as one unattended chain; read beside the T21 runs `pbl_dyn`, `both10_dyn` and `nofactors_dyn` by rules committed before the chain started",
+ "made": "2026-12-11",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "four runs of the lab's GCM at T42 on fifteen levels, one realization of each, and three timing runs of one model day, read beside three earlier runs at T21 from another start. A sensitivity of one model; nothing here is measured on the Moon, and no run is settled",
+ "summary": "the three forms part at T42: in year 10 `t42_stated` stands 1.06 K and `t42_ten` 1.25 K below `t42_plasim`, where at T21 the stated times stand 2.82 K and ten times 0.28 K below PlaSim's conversion. By the rules the outcome is `between`: the spread between the stated times and PlaSim's conversion falls to 38% of T21's, the bounds of agreement fail (0.5 K, 0.03 in the middle air, 15% in each cell against 1.06 K, 0.047, 6.3% and 21.9%), and no reference climate is formed. Every T42 form is colder and drier than every T21 form, with a middle air of 0.31 to 0.36 and cells of 73 to 89 x 10^9 kg/s, on the stated times' side of the siding rule's thresholds. Only the stated times leave a tail free of marks at T42. Five predictions hold and four fail (2, 4, 7, 8). The spin-up ended at 291.13 K, still warming 0.20 K a year, so every difference is a difference of adjusting runs",
+ "rules": {
+  "file": "lab/validation/finer_grid_rules.json",
+  "sha256": "bffa66b3fcce1273c02f0f1aff25a921b30d9537ac6a2a5ec24ecc042c989b3f",
+  "commit": "570ce4c",
+  "committed": "before the chain started; the chain ran from the lab's code at that commit (agents/finer_grid/status.json, `code`)",
+  "changed_since": "no rule was changed; where the unsettled start or the colder state bounds a rule's reading, the rule is applied as written and the limit is stated beside it",
+  "driver": {
+   "file": "lab/tools/finer_grid_chain.py",
+   "commit": "a01e6df",
+   "sha256": "d2f7e64df931272418b421a710d59ab32b01c23f13cca34a1f9902cb059060dc",
+   "as_the_rules_record": true,
+   "on_the_compute_machine": "the same hash in the code folder the chain ran from"
+  },
+  "marks_of_piled_energy": {
+   "file": "lab/validation/diffusion_sized_spectra_rules.json",
+   "sha256": "1027d3dd38c8157b26295e723c13d58d5bb47e78dad7940b515bf5e39a9466ff"
+  }
+ },
+ "runs": {
+  "tag": "[read; code]",
+  "the_three_forms": {
+   "t42_plasim": "PlaSim's conversion (NDAMPTIME = 0): each time acts over 27.32 times its statement, 1.64, 8.20, 20.76 and 2.73 days at n = 42; the top friction over 546.433 and 2,732.17 days",
+   "t42_ten": "patch 23's conversion (NDAMPTIME = 1) with each T42 time at ten times PlaSim's value: 0.6, 3.0, 7.6 and 1.0 days; the top friction at 546.4 and 2,732 days",
+   "t42_stated": "patch 23's conversion at PlaSim's stated T42 times: 0.06, 0.3, 0.76 and 0.1 days; the top friction at 546.4 and 2,732 days"
+  },
+  "spinup": "20 model years from a cold start under PlaSim's conversion, on 16 processes; the three forms start from its MOST_REST.00020",
+  "t21_partners": {
+   "pbl_dyn": "27.32 times",
+   "both10_dyn": "ten times",
+   "nofactors_dyn": "the stated times",
+   "where": "lab/validation/diffusion_sized.json and settings_apart.json; lab/design/gap_series.md, sections 37 and 39"
+  },
+  "times_in_units_of_the_statement": {
+   "t42_plasim": 27.3217,
+   "t42_ten": 10.0,
+   "t42_stated": 1.0,
+   "pbl_dyn": 27.3217,
+   "both10_dyn": 10.0,
+   "nofactors_dyn": 1.0,
+   "spinup": 27.3217
+  }
+ },
+ "integrity": {
+  "tag": "[code; calc]",
+  "reading": "Integrity [code; calc]. Read after the chain ended (integrity.py; out/integrity.json): each run's `plasim_namelist` differs from that of the T21 run `pbl_dyn` in the lines the rules name and in no other, each of the 20 other input files in each of the seven folders stands at the hash `pbl_dyn` recorded, the two surface files stand at the driver's record (land over 0.6160 of the globe at T21 and 0.6158 at T42), and the restart from which each form starts is the spin-up's `MOST_REST.00020` (sha256 6dae4c6f...1607). In each of the 53 segments (three timing runs, 20 years of the spin-up and ten years of each form) the model prints a truncation of 42, 15 levels and 64 latitudes, a timestep of 14.400 minutes beside a dynamics step of 864.000 s, 2,980 steps a day and 298 a write, and echoes `NDYNSTEP = 1`, `NDEL = 4` on each level with `NHDIFF = 16`, `NPBL = 1`, `NPBLCG = 1`, `NPBLENT = 1`, ZICEWF = 1 and ZICERF = 1 on each level, `NLWCORR = 1`, `NLWCEXP = 0`, `NEVAPPREC = 2`, GAMMA = 0.01 and GSOL0 = 1236.1201775833852, with the run's own `NDAMPTIME`, TFRC and four times of the diffusion (5,184, 25,920, 65,664 and 8,640 s under PlaSim's preset in `spinup`, `t42_plasim` and `t42_stated`; ten times those in `t42_ten`). Every segment ended with exit status 0 and no Abort_Message, no stage failed, no folder was set aside and the step stayed at 14.4 minutes. Each year's output holds 120 records, and every field read is finite. The largest 71.5-hour mean wind of a segment, as a share of the advective limit of 47.9 m/s, reads 0.25 to 0.40 in the spin-up, 0.40 to 0.43 in `t42_plasim`, 0.46 to 0.49 in `t42_ten` and 0.62 to 0.72 in `t42_stated`, against a gate of 0.90 (prediction 6 holds: no abort, code 0 at 14.4 minutes; the largest share lies inside the 0.60 to 0.85 expected). The cold start froze 68% of the sea in the mean of year 1, with ice on the rows poleward of 26.5 degrees N and of 40.5 degrees S in that year's last record, and laid snow deeper than 0.01 m on 23% of the land. The ice covers 24%, 8% and 2.3% of the sea in years 2, 3 and 5 and 0.3% in year 10; the last of it lies poleward of 85 degrees N in year 12, where the most iced cell holds it through 91% of the year. The snow covers 5% of the land in year 2 and under 0.1% from year 7 on. From year 13 on no yearly mean of a cell holds sea ice or snow. At the branch, in the spin-up's year 20, the sea and the land are free of both and the coldest surface of any output reads 276.2 K. In each of the ten years of each form no cell holds sea ice or snow; the coldest surface of an output in year 10 reads 277.8 K in `t42_plasim`, 276.2 K in `t42_ten` and 274.9 K in `t42_stated`, whose coldest of the ten years is 273.5 K in year 4.",
+  "chain": {
+   "started": "2026-12-10T22:49:56Z",
+   "ended": {
+    "code": 0,
+    "meaning": "every stage finished, the forms at year 10",
+    "why": "",
+    "at": "2026-12-11T11:42:22Z"
+   },
+   "code_commit": "570ce4ccdcd42d3a873d4af59018c37a0e74cc2a",
+   "step_min": 14.4,
+   "failures": [],
+   "winds_unread": 0,
+   "processes": {
+    "spin_up": 16,
+    "each_form": 4
+   },
+   "builds": {
+    "most_plasim_t42_l15_p4.x": "7d30fe5c78e02f4281bf081da3e2b3109c129ab95ec50991cf6807cbc3d3ec1b",
+    "most_plasim_t42_l15_p8.x": "129d53f42294afc0d4d53994f97310a9c0197d7d34b4cfbac3f7f1aa058aea50",
+    "most_plasim_t42_l15_p16.x": "e1cebb6db8c9b9f0882762062b7ed87c3492699cc63f8c8013a85087e7079b50"
+   }
+  },
+  "surface": {
+   "files": {
+    "N064_surf_0172.sra": "ef7dddadf32917680494b0fdbef1558c5fb2ffce5924fa9c60487f89e7c34765",
+    "N064_surf_0129.sra": "d13cf59c45aa7c76be377010b4b4058769510d7f719f58f72dd52332c2ca8baa"
+   },
+   "t21_land_share": 0.6159989539969488,
+   "t42_land_share": 0.6158425517123505,
+   "t21_largest_geopotential": 13740.739,
+   "t42_largest_geopotential": 13740.739,
+   "t21_mean_geopotential": 2899.4805526343334,
+   "t42_mean_geopotential": 2907.6891892193635
+  },
+  "by_run": {
+   "timing_p04": {
+    "form": "t42_plasim",
+    "segments": 1,
+    "plasim_namelist_sha256": "ccf814d7e093c47401e8a9a287c64162fac6ac3f98f79546123d787f9b078aca",
+    "lines_differing_from_pbl_dyn": {
+     "MPSTEP": {
+      "pbl_dyn": "30.0",
+      "here": "14.4"
+     },
+     "NSTPW": {
+      "pbl_dyn": "143",
+      "here": "298"
+     },
+     "N_RUN_STEPS": {
+      "pbl_dyn": "17160",
+      "here": "2980"
+     }
+    },
+    "lines_as_the_rules_state": true,
+    "differs_in_the_lines_the_rules_name_alone": true,
+    "fluxmod_boundary_layer": {
+     "NPBL": "1",
+     "NPBLCG": "1",
+     "NPBLENT": "1"
+    },
+    "input_files_at_the_hashes_pbl_dyn_recorded": {
+     "files": 20,
+     "all": true,
+     "differing": []
+    },
+    "surface_files_at_the_drivers_record": {
+     "N064_surf_0172.sra": true,
+     "N064_surf_0129.sra": true
+    },
+    "start": {
+     "cold": true
+    },
+    "every_segment_exit_0": true,
+    "every_entry_as_stated_in_every_segment": true,
+    "abort_message_in_the_folder": false,
+    "printed_in_the_last_segment": {
+     "grid": {
+      "truncation": 42,
+      "levels": 15,
+      "latitudes": 64
+     },
+     "step": {
+      "dynamics_step_s": 864.0,
+      "timestep_min": 14.4,
+      "timesteps_a_day": 2980.0,
+      "timesteps_a_write": 298.0,
+      "as_stated": true
+     },
+     "damping": {
+      "converted_by": "24-hour day",
+      "acts_over_days": {
+       "tdissd": [
+        1.6393,
+        1.6393
+       ],
+       "tdissz": [
+        8.1965,
+        8.1965
+       ],
+       "tdisst": [
+        20.7645,
+        20.7645
+       ],
+       "tdissq": [
+        2.73217,
+        2.73217
+       ]
+      },
+      "top_friction_days": [
+       546.433,
+       2732.17
+      ],
+      "as_stated": true
+     }
+    },
+    "wind_share_of_limit_by_segment": [
+     0.317
+    ],
+    "wall_s_by_segment": [
+     159.1
+    ]
+   },
+   "timing_p08": {
+    "form": "t42_plasim",
+    "segments": 1,
+    "plasim_namelist_sha256": "ccf814d7e093c47401e8a9a287c64162fac6ac3f98f79546123d787f9b078aca",
+    "lines_differing_from_pbl_dyn": {
+     "MPSTEP": {
+      "pbl_dyn": "30.0",
+      "here": "14.4"
+     },
+     "NSTPW": {
+      "pbl_dyn": "143",
+      "here": "298"
+     },
+     "N_RUN_STEPS": {
+      "pbl_dyn": "17160",
+      "here": "2980"
+     }
+    },
+    "lines_as_the_rules_state": true,
+    "differs_in_the_lines_the_rules_name_alone": true,
+    "fluxmod_boundary_layer": {
+     "NPBL": "1",
+     "NPBLCG": "1",
+     "NPBLENT": "1"
+    },
+    "input_files_at_the_hashes_pbl_dyn_recorded": {
+     "files": 20,
+     "all": true,
+     "differing": []
+    },
+    "surface_files_at_the_drivers_record": {
+     "N064_surf_0172.sra": true,
+     "N064_surf_0129.sra": true
+    },
+    "start": {
+     "cold": true
+    },
+    "every_segment_exit_0": true,
+    "every_entry_as_stated_in_every_segment": true,
+    "abort_message_in_the_folder": false,
+    "printed_in_the_last_segment": {
+     "grid": {
+      "truncation": 42,
+      "levels": 15,
+      "latitudes": 64
+     },
+     "step": {
+      "dynamics_step_s": 864.0,
+      "timestep_min": 14.4,
+      "timesteps_a_day": 2980.0,
+      "timesteps_a_write": 298.0,
+      "as_stated": true
+     },
+     "damping": {
+      "converted_by": "24-hour day",
+      "acts_over_days": {
+       "tdissd": [
+        1.6393,
+        1.6393
+       ],
+       "tdissz": [
+        8.1965,
+        8.1965
+       ],
+       "tdisst": [
+        20.7645,
+        20.7645
+       ],
+       "tdissq": [
+        2.73217,
+        2.73217
+       ]
+      },
+      "top_friction_days": [
+       546.433,
+       2732.17
+      ],
+      "as_stated": true
+     }
+    },
+    "wind_share_of_limit_by_segment": [
+     0.317
+    ],
+    "wall_s_by_segment": [
+     108.0
+    ]
+   },
+   "timing_p16": {
+    "form": "t42_plasim",
+    "segments": 1,
+    "plasim_namelist_sha256": "ccf814d7e093c47401e8a9a287c64162fac6ac3f98f79546123d787f9b078aca",
+    "lines_differing_from_pbl_dyn": {
+     "MPSTEP": {
+      "pbl_dyn": "30.0",
+      "here": "14.4"
+     },
+     "NSTPW": {
+      "pbl_dyn": "143",
+      "here": "298"
+     },
+     "N_RUN_STEPS": {
+      "pbl_dyn": "17160",
+      "here": "2980"
+     }
+    },
+    "lines_as_the_rules_state": true,
+    "differs_in_the_lines_the_rules_name_alone": true,
+    "fluxmod_boundary_layer": {
+     "NPBL": "1",
+     "NPBLCG": "1",
+     "NPBLENT": "1"
+    },
+    "input_files_at_the_hashes_pbl_dyn_recorded": {
+     "files": 20,
+     "all": true,
+     "differing": []
+    },
+    "surface_files_at_the_drivers_record": {
+     "N064_surf_0172.sra": true,
+     "N064_surf_0129.sra": true
+    },
+    "start": {
+     "cold": true
+    },
+    "every_segment_exit_0": true,
+    "every_entry_as_stated_in_every_segment": true,
+    "abort_message_in_the_folder": false,
+    "printed_in_the_last_segment": {
+     "grid": {
+      "truncation": 42,
+      "levels": 15,
+      "latitudes": 64
+     },
+     "step": {
+      "dynamics_step_s": 864.0,
+      "timestep_min": 14.4,
+      "timesteps_a_day": 2980.0,
+      "timesteps_a_write": 298.0,
+      "as_stated": true
+     },
+     "damping": {
+      "converted_by": "24-hour day",
+      "acts_over_days": {
+       "tdissd": [
+        1.6393,
+        1.6393
+       ],
+       "tdissz": [
+        8.1965,
+        8.1965
+       ],
+       "tdisst": [
+        20.7645,
+        20.7645
+       ],
+       "tdissq": [
+        2.73217,
+        2.73217
+       ]
+      },
+      "top_friction_days": [
+       546.433,
+       2732.17
+      ],
+      "as_stated": true
+     }
+    },
+    "wind_share_of_limit_by_segment": [
+     0.317
+    ],
+    "wall_s_by_segment": [
+     80.5
+    ]
+   },
+   "spinup": {
+    "form": "t42_plasim",
+    "segments": 20,
+    "plasim_namelist_sha256": "9c2c4f56e548f35d7b996a65c55f27cafce976c030d2397b4afbbec4660925c6",
+    "lines_differing_from_pbl_dyn": {
+     "MPSTEP": {
+      "pbl_dyn": "30.0",
+      "here": "14.4"
+     },
+     "NSTPW": {
+      "pbl_dyn": "143",
+      "here": "298"
+     },
+     "N_RUN_STEPS": {
+      "pbl_dyn": "17160",
+      "here": "35760"
+     }
+    },
+    "lines_as_the_rules_state": true,
+    "differs_in_the_lines_the_rules_name_alone": true,
+    "fluxmod_boundary_layer": {
+     "NPBL": "1",
+     "NPBLCG": "1",
+     "NPBLENT": "1"
+    },
+    "input_files_at_the_hashes_pbl_dyn_recorded": {
+     "files": 20,
+     "all": true,
+     "differing": []
+    },
+    "surface_files_at_the_drivers_record": {
+     "N064_surf_0172.sra": true,
+     "N064_surf_0129.sra": true
+    },
+    "start": {
+     "cold": true
+    },
+    "every_segment_exit_0": true,
+    "every_entry_as_stated_in_every_segment": true,
+    "abort_message_in_the_folder": false,
+    "printed_in_the_last_segment": {
+     "grid": {
+      "truncation": 42,
+      "levels": 15,
+      "latitudes": 64
+     },
+     "step": {
+      "dynamics_step_s": 864.0,
+      "timestep_min": 14.4,
+      "timesteps_a_day": 2980.0,
+      "timesteps_a_write": 298.0,
+      "as_stated": true
+     },
+     "damping": {
+      "converted_by": "24-hour day",
+      "acts_over_days": {
+       "tdissd": [
+        1.6393,
+        1.6393
+       ],
+       "tdissz": [
+        8.1965,
+        8.1965
+       ],
+       "tdisst": [
+        20.7645,
+        20.7645
+       ],
+       "tdissq": [
+        2.73217,
+        2.73217
+       ]
+      },
+      "top_friction_days": [
+       546.433,
+       2732.17
+      ],
+      "as_stated": true
+     }
+    },
+    "wind_share_of_limit_by_segment": [
+     0.317,
+     0.31,
+     0.267,
+     0.28,
+     0.253,
+     0.257,
+     0.279,
+     0.304,
+     0.308,
+     0.318,
+     0.341,
+     0.366,
+     0.365,
+     0.37,
+     0.378,
+     0.389,
+     0.379,
+     0.395,
+     0.396,
+     0.404
+    ],
+    "wall_s_by_segment": [
+     988.1,
+     996.5,
+     958.5,
+     959.6,
+     976.7,
+     949.0,
+     947.4,
+     945.6,
+     959.0,
+     946.1,
+     923.2,
+     964.9,
+     926.5,
+     909.7,
+     936.9,
+     923.6,
+     953.5,
+     924.7,
+     937.2,
+     938.3
+    ]
+   },
+   "t42_plasim": {
+    "form": "t42_plasim",
+    "segments": 10,
+    "plasim_namelist_sha256": "9c2c4f56e548f35d7b996a65c55f27cafce976c030d2397b4afbbec4660925c6",
+    "lines_differing_from_pbl_dyn": {
+     "MPSTEP": {
+      "pbl_dyn": "30.0",
+      "here": "14.4"
+     },
+     "NSTPW": {
+      "pbl_dyn": "143",
+      "here": "298"
+     },
+     "N_RUN_STEPS": {
+      "pbl_dyn": "17160",
+      "here": "35760"
+     }
+    },
+    "lines_as_the_rules_state": true,
+    "differs_in_the_lines_the_rules_name_alone": true,
+    "fluxmod_boundary_layer": {
+     "NPBL": "1",
+     "NPBLCG": "1",
+     "NPBLENT": "1"
+    },
+    "input_files_at_the_hashes_pbl_dyn_recorded": {
+     "files": 20,
+     "all": true,
+     "differing": []
+    },
+    "surface_files_at_the_drivers_record": {
+     "N064_surf_0172.sra": true,
+     "N064_surf_0129.sra": true
+    },
+    "start": {
+     "most_rest_00000_sha256": "6dae4c6f11314709f0bdbd14a48106d42c8d597b7f9b23fb34e1cbb860261607",
+     "spinup_most_rest_00020_sha256": "6dae4c6f11314709f0bdbd14a48106d42c8d597b7f9b23fb34e1cbb860261607",
+     "same": true
+    },
+    "every_segment_exit_0": true,
+    "every_entry_as_stated_in_every_segment": true,
+    "abort_message_in_the_folder": false,
+    "printed_in_the_last_segment": {
+     "grid": {
+      "truncation": 42,
+      "levels": 15,
+      "latitudes": 64
+     },
+     "step": {
+      "dynamics_step_s": 864.0,
+      "timestep_min": 14.4,
+      "timesteps_a_day": 2980.0,
+      "timesteps_a_write": 298.0,
+      "as_stated": true
+     },
+     "damping": {
+      "converted_by": "24-hour day",
+      "acts_over_days": {
+       "tdissd": [
+        1.6393,
+        1.6393
+       ],
+       "tdissz": [
+        8.1965,
+        8.1965
+       ],
+       "tdisst": [
+        20.7645,
+        20.7645
+       ],
+       "tdissq": [
+        2.73217,
+        2.73217
+       ]
+      },
+      "top_friction_days": [
+       546.433,
+       2732.17
+      ],
+      "as_stated": true
+     }
+    },
+    "wind_share_of_limit_by_segment": [
+     0.412,
+     0.409,
+     0.411,
+     0.423,
+     0.399,
+     0.414,
+     0.426,
+     0.418,
+     0.426,
+     0.43
+    ],
+    "wall_s_by_segment": [
+     2524.2,
+     2552.6,
+     2535.9,
+     2532.3,
+     2487.1,
+     2527.0,
+     2526.9,
+     2541.4,
+     2519.5,
+     2132.5
+    ]
+   },
+   "t42_ten": {
+    "form": "t42_ten",
+    "segments": 10,
+    "plasim_namelist_sha256": "43662acba0a88b87041a73ea694595865ed112ea54a6839f1c76d26f0b36dc02",
+    "lines_differing_from_pbl_dyn": {
+     "MPSTEP": {
+      "pbl_dyn": "30.0",
+      "here": "14.4"
+     },
+     "NDAMPTIME": {
+      "pbl_dyn": "0",
+      "here": "1"
+     },
+     "NSTPW": {
+      "pbl_dyn": "143",
+      "here": "298"
+     },
+     "N_RUN_STEPS": {
+      "pbl_dyn": "17160",
+      "here": "35760"
+     },
+     "TDISSD": {
+      "pbl_dyn": null,
+      "here": "51840.0,51840.0,51840.0,51840.0,51840.0,51840.0,51840.0,51840.0,51840.0,51840.0,51840.0,51840.0,51840.0,51840.0,51840.0"
+     },
+     "TDISSQ": {
+      "pbl_dyn": null,
+      "here": "86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0,86400.0"
+     },
+     "TDISST": {
+      "pbl_dyn": null,
+      "here": "656640.0,656640.0,656640.0,656640.0,656640.0,656640.0,656640.0,656640.0,656640.0,656640.0,656640.0,656640.0,656640.0,656640.0,656640.0"
+     },
+     "TDISSZ": {
+      "pbl_dyn": null,
+      "here": "259200.0,259200.0,259200.0,259200.0,259200.0,259200.0,259200.0,259200.0,259200.0,259200.0,259200.0,259200.0,259200.0,259200.0,259200.0"
+     },
+     "TFRC": {
+      "pbl_dyn": "1728000.0,8640000.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0",
+      "here": "47208960.0,236044800.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+     }
+    },
+    "lines_as_the_rules_state": true,
+    "differs_in_the_lines_the_rules_name_alone": true,
+    "fluxmod_boundary_layer": {
+     "NPBL": "1",
+     "NPBLCG": "1",
+     "NPBLENT": "1"
+    },
+    "input_files_at_the_hashes_pbl_dyn_recorded": {
+     "files": 20,
+     "all": true,
+     "differing": []
+    },
+    "surface_files_at_the_drivers_record": {
+     "N064_surf_0172.sra": true,
+     "N064_surf_0129.sra": true
+    },
+    "start": {
+     "most_rest_00000_sha256": "6dae4c6f11314709f0bdbd14a48106d42c8d597b7f9b23fb34e1cbb860261607",
+     "spinup_most_rest_00020_sha256": "6dae4c6f11314709f0bdbd14a48106d42c8d597b7f9b23fb34e1cbb860261607",
+     "same": true
+    },
+    "every_segment_exit_0": true,
+    "every_entry_as_stated_in_every_segment": true,
+    "abort_message_in_the_folder": false,
+    "printed_in_the_last_segment": {
+     "grid": {
+      "truncation": 42,
+      "levels": 15,
+      "latitudes": 64
+     },
+     "step": {
+      "dynamics_step_s": 864.0,
+      "timestep_min": 14.4,
+      "timesteps_a_day": 2980.0,
+      "timesteps_a_write": 298.0,
+      "as_stated": true
+     },
+     "damping": {
+      "converted_by": "sidereal day",
+      "acts_over_days": {
+       "tdissd": [
+        0.6,
+        0.6
+       ],
+       "tdissz": [
+        3.0,
+        3.0
+       ],
+       "tdisst": [
+        7.6,
+        7.6
+       ],
+       "tdissq": [
+        1.0,
+        1.0
+       ]
+      },
+      "top_friction_days": [
+       546.4,
+       2732.0
+      ],
+      "as_stated": true
+     }
+    },
+    "wind_share_of_limit_by_segment": [
+     0.461,
+     0.482,
+     0.482,
+     0.471,
+     0.476,
+     0.485,
+     0.492,
+     0.488,
+     0.464,
+     0.483
+    ],
+    "wall_s_by_segment": [
+     2524.2,
+     2552.6,
+     2535.9,
+     2532.3,
+     2487.1,
+     2527.0,
+     2526.9,
+     2541.4,
+     2519.5,
+     2132.5
+    ]
+   },
+   "t42_stated": {
+    "form": "t42_stated",
+    "segments": 10,
+    "plasim_namelist_sha256": "3ba8c6b9cd66dd3d74327a1c2fe83d12dea9718bd6dccbdcbd57b67de1ec3cd0",
+    "lines_differing_from_pbl_dyn": {
+     "MPSTEP": {
+      "pbl_dyn": "30.0",
+      "here": "14.4"
+     },
+     "NDAMPTIME": {
+      "pbl_dyn": "0",
+      "here": "1"
+     },
+     "NSTPW": {
+      "pbl_dyn": "143",
+      "here": "298"
+     },
+     "N_RUN_STEPS": {
+      "pbl_dyn": "17160",
+      "here": "35760"
+     },
+     "TFRC": {
+      "pbl_dyn": "1728000.0,8640000.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0",
+      "here": "47208960.0,236044800.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+     }
+    },
+    "lines_as_the_rules_state": true,
+    "differs_in_the_lines_the_rules_name_alone": true,
+    "fluxmod_boundary_layer": {
+     "NPBL": "1",
+     "NPBLCG": "1",
+     "NPBLENT": "1"
+    },
+    "input_files_at_the_hashes_pbl_dyn_recorded": {
+     "files": 20,
+     "all": true,
+     "differing": []
+    },
+    "surface_files_at_the_drivers_record": {
+     "N064_surf_0172.sra": true,
+     "N064_surf_0129.sra": true
+    },
+    "start": {
+     "most_rest_00000_sha256": "6dae4c6f11314709f0bdbd14a48106d42c8d597b7f9b23fb34e1cbb860261607",
+     "spinup_most_rest_00020_sha256": "6dae4c6f11314709f0bdbd14a48106d42c8d597b7f9b23fb34e1cbb860261607",
+     "same": true
+    },
+    "every_segment_exit_0": true,
+    "every_entry_as_stated_in_every_segment": true,
+    "abort_message_in_the_folder": false,
+    "printed_in_the_last_segment": {
+     "grid": {
+      "truncation": 42,
+      "levels": 15,
+      "latitudes": 64
+     },
+     "step": {
+      "dynamics_step_s": 864.0,
+      "timestep_min": 14.4,
+      "timesteps_a_day": 2980.0,
+      "timesteps_a_write": 298.0,
+      "as_stated": true
+     },
+     "damping": {
+      "converted_by": "sidereal day",
+      "acts_over_days": {
+       "tdissd": [
+        0.06,
+        0.06
+       ],
+       "tdissz": [
+        0.3,
+        0.3
+       ],
+       "tdisst": [
+        0.76,
+        0.76
+       ],
+       "tdissq": [
+        0.1,
+        0.1
+       ]
+      },
+      "top_friction_days": [
+       546.4,
+       2732.0
+      ],
+      "as_stated": true
+     }
+    },
+    "wind_share_of_limit_by_segment": [
+     0.618,
+     0.638,
+     0.635,
+     0.667,
+     0.63,
+     0.666,
+     0.683,
+     0.722,
+     0.676,
+     0.658
+    ],
+    "wall_s_by_segment": [
+     2524.2,
+     2552.6,
+     2535.9,
+     2532.3,
+     2487.1,
+     2527.0,
+     2526.9,
+     2541.4,
+     2519.5,
+     2132.5
+    ]
+   }
+  },
+  "finite": {
+   "yearly_reductions": true,
+   "records": {
+    "spinup": true,
+    "t42_plasim": true,
+    "t42_ten": true,
+    "t42_stated": true
+   },
+   "spectra": {
+    "spinup": true,
+    "t42_plasim": true,
+    "t42_ten": true,
+    "t42_stated": true
+   },
+   "records_a_year": {
+    "spinup": [
+     120
+    ],
+    "t42_plasim": [
+     120
+    ],
+    "t42_ten": [
+     120
+    ],
+    "t42_stated": [
+     120
+    ]
+   }
+  },
+  "snow_and_sea_ice": {
+   "spinup": {
+    "sea_ice_cover_of_the_sea_by_year": [
+     0.6778,
+     0.2396,
+     0.0785,
+     0.0419,
+     0.0231,
+     0.0123,
+     0.0073,
+     0.005,
+     0.0038,
+     0.0029,
+     0.002,
+     0.0007,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "largest_ice_cover_of_a_cell_by_year": [
+     0.9591,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.9112,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "land_share_with_snow_deeper_than_001_m_by_year": [
+     0.2323,
+     0.0513,
+     0.0103,
+     0.0024,
+     0.0021,
+     0.0012,
+     0.0005,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "largest_snow_depth_of_a_cell_m_by_year": [
+     0.4927,
+     1.0832,
+     0.4095,
+     0.1954,
+     0.2915,
+     0.3466,
+     0.3362,
+     0.124,
+     0.002,
+     0.0008,
+     0.0001,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "last_year_with_sea_ice": 12,
+    "first_year_from_which_no_cell_holds_either": 13,
+    "last_record_of_year_1": {
+     "year": 1,
+     "sea_ice_cover_of_the_sea": 0.475732,
+     "rows_whose_sea_is_iced_by_half_or_more_deg": [
+      87.9,
+      85.1,
+      82.3,
+      79.5,
+      76.7,
+      73.9,
+      71.2,
+      68.4,
+      65.6,
+      62.8,
+      60.0,
+      57.2,
+      54.4,
+      51.6,
+      48.8,
+      46.0,
+      43.3,
+      40.5,
+      37.7,
+      34.9,
+      32.1,
+      29.3,
+      26.5,
+      -40.5,
+      -43.3,
+      -46.0,
+      -48.8,
+      -51.6,
+      -54.4,
+      -57.2,
+      -60.0,
+      -62.8,
+      -65.6,
+      -68.4,
+      -71.2,
+      -73.9,
+      -76.7,
+      -79.5,
+      -82.3,
+      -85.1,
+      -87.9
+     ],
+     "snow_depth_over_land_m": 0.014057,
+     "largest_ice_cover_in_the_year": 1.0,
+     "largest_snow_depth_in_the_year_m": 0.995651,
+     "coldest_surface_of_an_output_k": 217.065,
+     "finite": true,
+     "records": 120,
+     "most_sha256": "28ee3feefc0580440e0b074662fb243bb3c15ab4fd25fee7342f5b6b0f9e819c"
+    },
+    "at_the_branch": {
+     "year": 20,
+     "sea_ice_cover_of_the_sea": 0.0,
+     "rows_whose_sea_is_iced_by_half_or_more_deg": [],
+     "snow_depth_over_land_m": 0.0,
+     "largest_ice_cover_in_the_year": 0.0,
+     "largest_snow_depth_in_the_year_m": 0.0,
+     "coldest_surface_of_an_output_k": 276.163,
+     "finite": true,
+     "records": 120,
+     "most_sha256": "b854cb2df65a4dc2d5432b5bfd2c4a657a8e53a8bef4867a221296c690aff59e"
+    }
+   },
+   "year_10_of_each_form": {
+    "t42_plasim": {
+     "year": 10,
+     "sea_ice_cover_of_the_sea": 0.0,
+     "rows_whose_sea_is_iced_by_half_or_more_deg": [],
+     "snow_depth_over_land_m": 0.0,
+     "largest_ice_cover_in_the_year": 0.0,
+     "largest_snow_depth_in_the_year_m": 0.0,
+     "coldest_surface_of_an_output_k": 277.764,
+     "finite": true,
+     "records": 120,
+     "most_sha256": "75851d57838a6db0bd8cff50bfb6c238b3f5b163af33cd8e6b28e758778ef882"
+    },
+    "t42_ten": {
+     "year": 10,
+     "sea_ice_cover_of_the_sea": 0.0,
+     "rows_whose_sea_is_iced_by_half_or_more_deg": [],
+     "snow_depth_over_land_m": 0.0,
+     "largest_ice_cover_in_the_year": 0.0,
+     "largest_snow_depth_in_the_year_m": 0.0,
+     "coldest_surface_of_an_output_k": 276.157,
+     "finite": true,
+     "records": 120,
+     "most_sha256": "edd7abda8417984b8ed0264d80cadf90e0f6d78a29664d610dad3433018befe6"
+    },
+    "t42_stated": {
+     "year": 10,
+     "sea_ice_cover_of_the_sea": 0.0,
+     "rows_whose_sea_is_iced_by_half_or_more_deg": [],
+     "snow_depth_over_land_m": 0.0,
+     "largest_ice_cover_in_the_year": 0.0,
+     "largest_snow_depth_in_the_year_m": 0.0,
+     "coldest_surface_of_an_output_k": 274.867,
+     "finite": true,
+     "records": 120,
+     "most_sha256": "df4744d9ebaed6dd04fb69cfc563a1c534f804fb80f0aeace063e36725dabcc1"
+    }
+   }
+  }
+ },
+ "the_chain_and_its_cost": {
+  "tag": "[code]",
+  "reading": "The timing test ran one model day of 2,980 steps from the cold start in 159.1, 108.0 and 80.5 s on 4, 8 and 16 processes: 31.8, 21.6 and 16.1 minutes a model year with a run alone. The spin-up ran on 16 processes at 910 to 996 s a model year (15.2 to 16.6 minutes), 5.27 hours of run time for its 20 years. The load left room for 4 processes to each form, and side by side the three took 2,487 to 2,553 s a model year over years 1 to 9 (41.5 to 42.5 minutes) and 2,132 s in year 10, 6.91 hours of run time for the ten years. With the driver's reading of each segment's winds the spin-up's stage lasted 5.51 hours, the forms' two stages 7.25 hours and the chain 12.87 hours, from 2026-12-10T22:49:56Z to 2026-12-11T11:42:22Z. A model year fills 1.79 GB of a run's folder (0.51 GB of output, 0.88 GB of the ice module's, 0.37 GB of the sea's and a restart of 0.03 GB): 35.8 GB for the spin-up, 17.9 GB for each form and 90.1 GB for the seven runs, which `du` prints as 84 GB in units of 2^30 bytes. The sizing note had estimated 34 minutes a model year on 4 processes alone (25 to 49), 40 minutes side by side and 1.1 GB a model year. Prediction 9 holds: 31.8 minutes a model year on 4 processes within 17 to 68, and the whole within 20 hours; the spin-up's 5.3 hours and the forms' 6.9 stand above the 4.7 and the 3.8 to 6.7 expected.",
+  "seconds_a_model_day_alone": {
+   "4": 159.1,
+   "8": 108.0,
+   "16": 80.5
+  },
+  "minutes_a_model_year_alone": {
+   "4": 31.8,
+   "8": 21.6,
+   "16": 16.1
+  },
+  "spin_up": {
+   "processes": 16,
+   "seconds_a_model_year": [
+    909.7,
+    996.5
+   ],
+   "run_hours": 5.27,
+   "stage_hours": 5.51
+  },
+  "forms": {
+   "processes_each": 4,
+   "side_by_side": 3,
+   "seconds_a_model_year_years_1_to_9": [
+    2487.1,
+    2552.6
+   ],
+   "seconds_year_10": 2132.5,
+   "minutes_a_model_year_mean_of_years_1_to_9": 42.1,
+   "run_hours": 6.91,
+   "stage_hours": 7.25
+  },
+  "whole_hours": 12.87,
+  "bytes_a_model_year": 1785909896,
+  "bytes": {
+   "runs": 90103118341,
+   "runs/spinup": 35763924554,
+   "runs/t42_plasim": 17932704551,
+   "runs/t42_ten": 17932705101,
+   "runs/t42_stated": 17932704595,
+   "runs/timing_p04": 180358092,
+   "reduced": 208414671,
+   "hunt": 729713325,
+   "spectra": 1099944
+  },
+  "du_prints": "84 GB for the folder before the reductions, in units of 2^30 bytes",
+  "beside_the_estimate": "34 minutes a model year on 4 processes alone (25 to 49), 40 side by side and 1.1 GB a model year (lab/design/gcm_finer_grid.md, section 2, as it stood on 10 December)",
+  "beside_the_approved_cost": "about 4.7 hours for the spin-up and 6.7 for the three runs within a factor of two, and about 55 GB: the chain took 5.5 and 7.3 hours and 90 GB"
+ },
+ "the_spin_up": {
+  "tag": "[code; calc]",
+  "reading": "The spin-up warms in every year, from 257.92 K in year 1 to 291.13 K in year 20, where it still gains 0.20 K a year under a net flux of +1.61 W/m2. Prediction 7 fails: the rules asked for 294 to 300 K in year 20, and the driver's own figure reads 291.13 K, 1.13 K above the 290 K at which the chain would have ended. The rules took an e-folding time of about 5 years from Terluna's lunar cold start at T21, which leaves about 1 W/m2 after 20 years; an exponential approach fitted to years 11 to 20 gives 7.4 years and a level of 292.6 K, and the spin-up's own line of net flux on surface temperature over those years reads 0.90 W/m2 per kelvin (correlation -0.99) and a level of 292.8 K. `t42_plasim` continues the spin-up's form, so its ten years serve as years 21 to 30 of one course: over years 21 to 30 the line reads 0.84 W/m2 per kelvin and 293.0 K, and the approach fitted to years 16 to 30 gives 292.8 K with 8.3 years. Under PlaSim's conversion the T42 configuration therefore heads for about 293 K at the shield's full light, where `pbl_dyn` at T21 heads for 296.3 K by its own line and the design temperature is 300.31 K. The winds are further from level than the surface: the northern jet's yearly mean rises in each year of the spin-up, from 2.4 to 10.1 m/s, by 0.05 to 0.39 m/s a year over its last five years, and reads 11.3 m/s in year 10 of `t42_plasim`, where `pbl_dyn` holds 17.9 to 18.6 m/s. The southern cell weakens from 108 x 10^9 kg/s in year 6 to 83 in year 20 while the northern keeps 89 to 93 from year 10 on, and the relative humidity at sigma 0.437 falls to 0.317 by year 11 and reads 0.340 in year 20.",
+  "last_year": {
+   "surface_temperature_k": 291.1345,
+   "net_flux_top_w_m2": 1.6097,
+   "change_from_year_19_k": 0.1966
+  },
+  "yearly_change_k": [
+   11.107864,
+   4.93374,
+   3.570087,
+   2.609975,
+   1.975095,
+   1.586228,
+   1.275763,
+   1.055833,
+   0.873923,
+   0.750782,
+   0.649679,
+   0.532446,
+   0.464282,
+   0.405745,
+   0.39226,
+   0.327286,
+   0.278539,
+   0.2312,
+   0.19656
+  ],
+  "own_line_years_11_to_20": {
+   "w_m2_per_k": 0.8987,
+   "correlation": -0.9933,
+   "formed": true,
+   "surface_temperature_at_zero_net_flux_k": 292.808
+  },
+  "own_line_years_16_to_20": {
+   "w_m2_per_k": 0.9329,
+   "correlation": -0.9861,
+   "formed": true,
+   "surface_temperature_at_zero_net_flux_k": 292.773
+  },
+  "approach_fitted": [
+   {
+    "years": [
+     6,
+     20
+    ],
+    "level_k": 292.171,
+    "e_folding_years": 6.309,
+    "rms_residual_k": 0.0469
+   },
+   {
+    "years": [
+     11,
+     20
+    ],
+    "level_k": 292.614,
+    "e_folding_years": 7.396,
+    "rms_residual_k": 0.0125
+   }
+  ],
+  "with_t42_plasim_as_years_21_to_30": {
+   "own_line_years_11_to_30": {
+    "w_m2_per_k": 0.8632,
+    "correlation": -0.9967,
+    "formed": true,
+    "surface_temperature_at_zero_net_flux_k": 292.957
+   },
+   "own_line_years_21_to_30": {
+    "w_m2_per_k": 0.8356,
+    "correlation": -0.981,
+    "formed": true,
+    "surface_temperature_at_zero_net_flux_k": 293.015
+   },
+   "approach_fitted": [
+    {
+     "years": [
+      6,
+      30
+     ],
+     "level_k": 292.515,
+     "e_folding_years": 6.827,
+     "rms_residual_k": 0.0656
+    },
+    {
+     "years": [
+      11,
+      30
+     ],
+     "level_k": 292.703,
+     "e_folding_years": 7.665,
+     "rms_residual_k": 0.0147
+    },
+    {
+     "years": [
+      16,
+      30
+     ],
+     "level_k": 292.794,
+     "e_folding_years": 8.312,
+     "rms_residual_k": 0.0087
+    }
+   ],
+   "yearly_change_k": [
+    11.107864,
+    4.93374,
+    3.570087,
+    2.609975,
+    1.975095,
+    1.586228,
+    1.275763,
+    1.055833,
+    0.873923,
+    0.750782,
+    0.649679,
+    0.532446,
+    0.464282,
+    0.405745,
+    0.39226,
+    0.327286,
+    0.278539,
+    0.2312,
+    0.19656,
+    0.190669,
+    0.165821,
+    0.136974,
+    0.134925,
+    0.123649,
+    0.102083,
+    0.097783,
+    0.084795,
+    0.065781,
+    0.056122
+   ]
+  }
+ },
+ "by_year": {
+  "tag": "[code; calc] the T42 years count from the branch; the T21 runs are formed again from their stored reductions by the same routines",
+  "spinup": {
+   "year": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "surface_temperature_k": [
+    257.9172,
+    269.025,
+    273.9588,
+    277.5289,
+    280.1388,
+    282.1139,
+    283.7002,
+    284.9759,
+    286.0317,
+    286.9057,
+    287.6565,
+    288.3061,
+    288.8386,
+    289.3029,
+    289.7086,
+    290.1009,
+    290.4282,
+    290.7067,
+    290.9379,
+    291.1345
+   ],
+   "net_flux_top_w_m2": [
+    13.5115,
+    20.12,
+    18.2217,
+    15.3406,
+    12.7054,
+    10.624,
+    8.7602,
+    7.4041,
+    6.3247,
+    5.3898,
+    4.7307,
+    4.1762,
+    3.4285,
+    2.9084,
+    2.7267,
+    2.5449,
+    2.1408,
+    1.9114,
+    1.6421,
+    1.6097
+   ],
+   "absorbed_sunlight_w_m2": [
+    201.8434,
+    218.06,
+    221.0952,
+    220.6644,
+    218.878,
+    217.0998,
+    215.6865,
+    214.908,
+    214.3969,
+    214.3086,
+    214.3472,
+    214.3637,
+    214.2681,
+    214.2965,
+    214.3549,
+    214.6391,
+    214.7376,
+    214.8462,
+    214.9257,
+    215.1151
+   ],
+   "outgoing_infrared_w_m2": [
+    188.3319,
+    197.94,
+    202.8735,
+    205.3237,
+    206.1726,
+    206.4758,
+    206.9263,
+    207.5039,
+    208.0722,
+    208.9189,
+    209.6166,
+    210.1875,
+    210.8395,
+    211.3882,
+    211.6281,
+    212.0942,
+    212.5968,
+    212.9348,
+    213.2837,
+    213.5054
+   ],
+   "clear_sky_outgoing_infrared_w_m2": [
+    189.7521,
+    200.9402,
+    207.5526,
+    212.6437,
+    216.7765,
+    219.8976,
+    222.3693,
+    224.3765,
+    225.921,
+    227.3262,
+    228.3919,
+    229.2031,
+    229.9747,
+    230.6143,
+    230.9545,
+    231.4505,
+    231.9325,
+    232.2532,
+    232.5986,
+    232.8216
+   ],
+   "cloud_longwave_effect_w_m2": [
+    1.4201,
+    3.0002,
+    4.6791,
+    7.32,
+    10.6039,
+    13.4218,
+    15.443,
+    16.8725,
+    17.8488,
+    18.4073,
+    18.7753,
+    19.0156,
+    19.1352,
+    19.2262,
+    19.3263,
+    19.3563,
+    19.3357,
+    19.3184,
+    19.315,
+    19.3161
+   ],
+   "cloud_shortwave_effect_w_m2": [
+    -7.7024,
+    -14.324,
+    -16.8531,
+    -18.8871,
+    -21.6008,
+    -23.9493,
+    -25.7494,
+    -26.8317,
+    -27.6031,
+    -27.8974,
+    -28.0206,
+    -28.1468,
+    -28.3792,
+    -28.4623,
+    -28.4897,
+    -28.2711,
+    -28.2476,
+    -28.2176,
+    -28.2065,
+    -28.0691
+   ],
+   "cloud_cover": [
+    0.4417,
+    0.6883,
+    0.7004,
+    0.6844,
+    0.6761,
+    0.6571,
+    0.6378,
+    0.621,
+    0.6048,
+    0.5904,
+    0.5786,
+    0.5688,
+    0.5594,
+    0.5528,
+    0.5471,
+    0.5411,
+    0.5347,
+    0.5308,
+    0.5265,
+    0.5233
+   ],
+   "cloud_cover_above_sigma_04": [
+    0.3032,
+    0.6282,
+    0.657,
+    0.6379,
+    0.6234,
+    0.6008,
+    0.5784,
+    0.5599,
+    0.542,
+    0.5269,
+    0.5146,
+    0.5039,
+    0.4944,
+    0.4873,
+    0.4818,
+    0.4763,
+    0.4695,
+    0.4657,
+    0.4615,
+    0.4586
+   ],
+   "vapour_column_kg_m2": [
+    8.4245,
+    16.1658,
+    24.1693,
+    35.1741,
+    46.0575,
+    55.9962,
+    65.0194,
+    72.9482,
+    80.3384,
+    86.537,
+    92.0366,
+    97.0933,
+    101.4266,
+    105.0954,
+    108.7863,
+    112.088,
+    114.9812,
+    117.4983,
+    119.6968,
+    121.6862
+   ],
+   "rain_mm_day": [
+    0.6683,
+    0.8307,
+    1.0927,
+    1.2492,
+    1.3713,
+    1.4623,
+    1.5286,
+    1.5849,
+    1.6301,
+    1.6778,
+    1.7087,
+    1.7407,
+    1.7816,
+    1.8052,
+    1.8312,
+    1.8504,
+    1.8657,
+    1.8836,
+    1.9021,
+    1.919
+   ],
+   "convective_rain_mm_day": [
+    0.0743,
+    0.2002,
+    0.3096,
+    0.4098,
+    0.5237,
+    0.6276,
+    0.717,
+    0.802,
+    0.8748,
+    0.9504,
+    1.0017,
+    1.0405,
+    1.0923,
+    1.1178,
+    1.1478,
+    1.1771,
+    1.1969,
+    1.2143,
+    1.2321,
+    1.2524
+   ],
+   "evaporation_mm_day": [
+    0.7021,
+    0.8505,
+    1.1252,
+    1.277,
+    1.3961,
+    1.4876,
+    1.5506,
+    1.6055,
+    1.6507,
+    1.6939,
+    1.7256,
+    1.7616,
+    1.7919,
+    1.8119,
+    1.8359,
+    1.8556,
+    1.8738,
+    1.8925,
+    1.9087,
+    1.9274
+   ],
+   "surface_temperature_k_land": [
+    257.0122,
+    266.3035,
+    270.4158,
+    273.9712,
+    276.6284,
+    278.6791,
+    280.3603,
+    281.7179,
+    282.8492,
+    283.789,
+    284.5947,
+    285.2906,
+    285.8614,
+    286.3686,
+    286.808,
+    287.238,
+    287.594,
+    287.897,
+    288.1436,
+    288.3568
+   ],
+   "surface_temperature_k_sea": [
+    259.368,
+    273.3879,
+    279.6386,
+    283.2321,
+    285.7665,
+    287.6203,
+    289.0542,
+    290.1989,
+    291.1337,
+    291.902,
+    292.5647,
+    293.1403,
+    293.6113,
+    294.0067,
+    294.3586,
+    294.6902,
+    294.9715,
+    295.2108,
+    295.4174,
+    295.5873
+   ],
+   "relative_humidity_sigma_0317": [
+    0.4337,
+    0.4757,
+    0.4737,
+    0.4714,
+    0.4715,
+    0.4684,
+    0.4645,
+    0.457,
+    0.4508,
+    0.4452,
+    0.4427,
+    0.4417,
+    0.4392,
+    0.4374,
+    0.4394,
+    0.44,
+    0.4367,
+    0.4354,
+    0.4322,
+    0.4311
+   ],
+   "relative_humidity_sigma_0437": [
+    0.5314,
+    0.4859,
+    0.4633,
+    0.4351,
+    0.401,
+    0.3761,
+    0.3562,
+    0.3388,
+    0.3281,
+    0.3191,
+    0.3171,
+    0.3183,
+    0.318,
+    0.3196,
+    0.3283,
+    0.3321,
+    0.3325,
+    0.3376,
+    0.3361,
+    0.3401
+   ],
+   "relative_humidity_sigma_0567": [
+    0.405,
+    0.3731,
+    0.3516,
+    0.3393,
+    0.323,
+    0.3209,
+    0.3281,
+    0.3392,
+    0.3546,
+    0.3632,
+    0.372,
+    0.381,
+    0.3882,
+    0.3926,
+    0.4002,
+    0.4027,
+    0.4069,
+    0.4093,
+    0.4119,
+    0.4135
+   ],
+   "northern_cell_1e9_kg_s": [
+    75.4779,
+    86.1157,
+    86.6942,
+    82.8727,
+    88.0086,
+    92.673,
+    94.1977,
+    93.4907,
+    93.203,
+    92.5494,
+    90.5256,
+    89.9321,
+    90.9144,
+    91.0785,
+    90.732,
+    90.7927,
+    89.5798,
+    92.3114,
+    88.6689,
+    88.587
+   ],
+   "southern_cell_1e9_kg_s": [
+    76.6049,
+    83.1958,
+    93.5901,
+    100.4354,
+    102.4923,
+    107.7405,
+    105.9193,
+    106.1976,
+    104.383,
+    105.2721,
+    103.6895,
+    100.5089,
+    99.1626,
+    95.0118,
+    90.892,
+    89.6495,
+    86.2022,
+    83.8302,
+    85.4989,
+    82.5499
+   ],
+   "coldest_surface_of_an_output_k": [
+    217.0652,
+    240.5033,
+    245.6411,
+    252.0809,
+    256.2769,
+    260.0058,
+    262.3246,
+    265.4848,
+    267.1433,
+    269.2119,
+    270.3092,
+    270.8643,
+    271.25,
+    273.5556,
+    274.0228,
+    274.831,
+    275.3601,
+    274.995,
+    275.9559,
+    276.1627
+   ],
+   "sea_ice_cover_of_the_sea": [
+    0.6778,
+    0.2396,
+    0.0785,
+    0.0419,
+    0.0231,
+    0.0123,
+    0.0073,
+    0.005,
+    0.0038,
+    0.0029,
+    0.002,
+    0.0007,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_ice_cover_of_a_cell": [
+    0.9591,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9112,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_snow_depth_of_a_cell_m": [
+    0.4927,
+    1.0832,
+    0.4095,
+    0.1954,
+    0.2915,
+    0.3466,
+    0.3362,
+    0.124,
+    0.002,
+    0.0008,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "land_share_with_snow_deeper_than_001_m": [
+    0.2323,
+    0.0513,
+    0.0103,
+    0.0024,
+    0.0021,
+    0.0012,
+    0.0005,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "relative_humidity_sigma_0437_by_band": {
+    "90S-60S": [
+     0.535,
+     0.448,
+     0.3831,
+     0.3321,
+     0.2941,
+     0.2612,
+     0.2471,
+     0.2293,
+     0.22,
+     0.211,
+     0.2081,
+     0.2211,
+     0.2196,
+     0.2193,
+     0.2486,
+     0.2429,
+     0.2611,
+     0.2663,
+     0.2569,
+     0.2751
+    ],
+    "60S-30S": [
+     0.5292,
+     0.4675,
+     0.4296,
+     0.3852,
+     0.3368,
+     0.3081,
+     0.2877,
+     0.2661,
+     0.2548,
+     0.2427,
+     0.2369,
+     0.2438,
+     0.2466,
+     0.2522,
+     0.2712,
+     0.2712,
+     0.2812,
+     0.2893,
+     0.2784,
+     0.2939
+    ],
+    "30S-0": [
+     0.5324,
+     0.5042,
+     0.4974,
+     0.481,
+     0.455,
+     0.4288,
+     0.4142,
+     0.3953,
+     0.3843,
+     0.3745,
+     0.37,
+     0.3699,
+     0.3727,
+     0.3776,
+     0.3852,
+     0.3903,
+     0.3937,
+     0.4001,
+     0.3947,
+     0.4024
+    ],
+    "0-30N": [
+     0.5342,
+     0.5035,
+     0.5008,
+     0.4916,
+     0.4699,
+     0.4522,
+     0.4276,
+     0.4093,
+     0.3999,
+     0.3894,
+     0.3896,
+     0.3864,
+     0.3862,
+     0.3882,
+     0.3924,
+     0.3978,
+     0.3972,
+     0.3984,
+     0.4022,
+     0.3994
+    ],
+    "30N-60N": [
+     0.5263,
+     0.477,
+     0.446,
+     0.4088,
+     0.3646,
+     0.338,
+     0.3154,
+     0.3013,
+     0.2895,
+     0.284,
+     0.2848,
+     0.2832,
+     0.2772,
+     0.273,
+     0.2748,
+     0.2806,
+     0.2685,
+     0.2731,
+     0.2793,
+     0.2742
+    ],
+    "60N-90N": [
+     0.5342,
+     0.456,
+     0.3973,
+     0.3384,
+     0.2958,
+     0.2709,
+     0.254,
+     0.2495,
+     0.2371,
+     0.2376,
+     0.2396,
+     0.2453,
+     0.2403,
+     0.2334,
+     0.2349,
+     0.2413,
+     0.2233,
+     0.2317,
+     0.2379,
+     0.2334
+    ]
+   },
+   "northern_jet_m_s": [
+    2.3623,
+    2.5354,
+    2.977,
+    3.5067,
+    3.9879,
+    4.3581,
+    4.8798,
+    5.3997,
+    6.0376,
+    6.6498,
+    7.2416,
+    7.82,
+    8.3361,
+    8.5697,
+    8.9514,
+    9.3383,
+    9.3918,
+    9.7334,
+    9.8169,
+    10.0579
+   ],
+   "southern_jet_m_s": [
+    2.1179,
+    2.3898,
+    3.102,
+    3.743,
+    4.0177,
+    4.3829,
+    4.8217,
+    5.5161,
+    6.159,
+    6.5614,
+    7.0863,
+    7.5073,
+    8.1222,
+    8.4308,
+    9.2598,
+    9.5176,
+    9.9311,
+    10.0682,
+    10.2657,
+    10.753
+   ],
+   "passing_eddies_energy_north_j_kg": [
+    2.6382,
+    2.5846,
+    2.4686,
+    2.3846,
+    2.4007,
+    2.4247,
+    2.4051,
+    2.3779,
+    2.4134,
+    2.4276,
+    2.4687,
+    2.4811,
+    2.4836,
+    2.5224,
+    2.6006,
+    2.5973,
+    2.5578,
+    2.627,
+    2.532,
+    2.5963
+   ]
+  },
+  "t42_plasim": {
+   "year": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "surface_temperature_k": [
+    291.3251,
+    291.4909,
+    291.6279,
+    291.7628,
+    291.8865,
+    291.9886,
+    292.0864,
+    292.1712,
+    292.2369,
+    292.2931
+   ],
+   "net_flux_top_w_m2": [
+    1.4577,
+    1.2741,
+    1.1276,
+    1.0252,
+    0.9258,
+    0.8073,
+    0.7616,
+    0.8315,
+    0.5903,
+    0.6232
+   ],
+   "absorbed_sunlight_w_m2": [
+    215.1183,
+    215.1136,
+    215.1226,
+    215.1518,
+    215.283,
+    215.439,
+    215.4959,
+    215.4521,
+    215.4258,
+    215.5333
+   ],
+   "outgoing_infrared_w_m2": [
+    213.6606,
+    213.8394,
+    213.9951,
+    214.1265,
+    214.3573,
+    214.6317,
+    214.7343,
+    214.6205,
+    214.8356,
+    214.9101
+   ],
+   "clear_sky_outgoing_infrared_w_m2": [
+    232.9545,
+    233.16,
+    233.3009,
+    233.4368,
+    233.6299,
+    233.8355,
+    233.9259,
+    233.8657,
+    234.0549,
+    234.0963
+   ],
+   "cloud_longwave_effect_w_m2": [
+    19.2939,
+    19.3206,
+    19.3059,
+    19.3103,
+    19.2726,
+    19.2037,
+    19.1916,
+    19.2452,
+    19.2194,
+    19.1862
+   ],
+   "cloud_shortwave_effect_w_m2": [
+    -28.1184,
+    -28.1729,
+    -28.2058,
+    -28.1962,
+    -28.0678,
+    -27.9192,
+    -27.8874,
+    -27.9515,
+    -27.9874,
+    -27.8743
+   ],
+   "cloud_cover": [
+    0.5206,
+    0.5179,
+    0.5163,
+    0.514,
+    0.5116,
+    0.5096,
+    0.5076,
+    0.5078,
+    0.5064,
+    0.5061
+   ],
+   "cloud_cover_above_sigma_04": [
+    0.4552,
+    0.4523,
+    0.451,
+    0.4487,
+    0.4463,
+    0.4446,
+    0.4425,
+    0.443,
+    0.441,
+    0.4406
+   ],
+   "vapour_column_kg_m2": [
+    123.7673,
+    125.5379,
+    126.8613,
+    128.3053,
+    129.5374,
+    130.3304,
+    131.4545,
+    132.4342,
+    133.1071,
+    133.6444
+   ],
+   "rain_mm_day": [
+    1.9243,
+    1.9496,
+    1.9655,
+    1.9708,
+    1.9797,
+    1.9864,
+    1.982,
+    1.9843,
+    1.9959,
+    1.9899
+   ],
+   "convective_rain_mm_day": [
+    1.2656,
+    1.2862,
+    1.299,
+    1.312,
+    1.3196,
+    1.3281,
+    1.3286,
+    1.3328,
+    1.3392,
+    1.3351
+   ],
+   "evaporation_mm_day": [
+    1.9392,
+    1.9561,
+    1.9662,
+    1.9699,
+    1.98,
+    1.9876,
+    1.9873,
+    1.9895,
+    1.996,
+    2.001
+   ],
+   "surface_temperature_k_land": [
+    288.5657,
+    288.7416,
+    288.8877,
+    289.035,
+    289.169,
+    289.2802,
+    289.3942,
+    289.4855,
+    289.5531,
+    289.6157
+   ],
+   "surface_temperature_k_sea": [
+    295.7487,
+    295.8983,
+    296.0207,
+    296.1358,
+    296.243,
+    296.3303,
+    296.4022,
+    296.4765,
+    296.5394,
+    296.585
+   ],
+   "relative_humidity_sigma_0317": [
+    0.4323,
+    0.4299,
+    0.4303,
+    0.4295,
+    0.4284,
+    0.427,
+    0.4255,
+    0.4278,
+    0.4253,
+    0.426
+   ],
+   "relative_humidity_sigma_0437": [
+    0.3443,
+    0.3451,
+    0.3489,
+    0.3505,
+    0.3508,
+    0.3496,
+    0.3507,
+    0.3572,
+    0.3551,
+    0.3557
+   ],
+   "relative_humidity_sigma_0567": [
+    0.4168,
+    0.4193,
+    0.4211,
+    0.4245,
+    0.425,
+    0.4261,
+    0.4282,
+    0.4298,
+    0.4303,
+    0.4304
+   ],
+   "northern_cell_1e9_kg_s": [
+    90.9955,
+    88.5453,
+    87.3448,
+    87.3566,
+    88.0588,
+    85.1929,
+    86.5125,
+    85.216,
+    87.7975,
+    86.3389
+   ],
+   "southern_cell_1e9_kg_s": [
+    78.0986,
+    78.1455,
+    78.1464,
+    76.4215,
+    76.0459,
+    75.971,
+    76.2321,
+    75.6052,
+    74.3778,
+    73.1178
+   ],
+   "coldest_surface_of_an_output_k": [
+    276.2596,
+    276.7485,
+    276.9365,
+    277.2866,
+    277.1729,
+    276.8445,
+    277.2416,
+    277.6298,
+    277.6806,
+    277.7639
+   ],
+   "sea_ice_cover_of_the_sea": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_ice_cover_of_a_cell": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_snow_depth_of_a_cell_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "land_share_with_snow_deeper_than_001_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "relative_humidity_sigma_0437_by_band": {
+    "90S-60S": [
+     0.2837,
+     0.2839,
+     0.2895,
+     0.2908,
+     0.2885,
+     0.2777,
+     0.2878,
+     0.2984,
+     0.3025,
+     0.2996
+    ],
+    "60S-30S": [
+     0.3026,
+     0.3018,
+     0.3053,
+     0.3123,
+     0.313,
+     0.3032,
+     0.3083,
+     0.3185,
+     0.317,
+     0.3168
+    ],
+    "30S-0": [
+     0.4095,
+     0.4089,
+     0.4103,
+     0.4161,
+     0.4184,
+     0.4144,
+     0.4166,
+     0.4211,
+     0.4198,
+     0.4217
+    ],
+    "0-30N": [
+     0.4051,
+     0.4053,
+     0.4084,
+     0.4094,
+     0.4103,
+     0.4126,
+     0.4125,
+     0.416,
+     0.4134,
+     0.413
+    ],
+    "30N-60N": [
+     0.2684,
+     0.2738,
+     0.2797,
+     0.2746,
+     0.2725,
+     0.2793,
+     0.2766,
+     0.2825,
+     0.2796,
+     0.2807
+    ],
+    "60N-90N": [
+     0.2324,
+     0.2331,
+     0.242,
+     0.2336,
+     0.2309,
+     0.2383,
+     0.2303,
+     0.2445,
+     0.2346,
+     0.2391
+    ]
+   },
+   "northern_jet_m_s": [
+    10.3834,
+    10.5761,
+    10.7429,
+    10.9064,
+    10.9678,
+    11.329,
+    11.1298,
+    11.3037,
+    11.3179,
+    11.3336
+   ],
+   "southern_jet_m_s": [
+    10.9139,
+    10.9918,
+    11.2536,
+    11.3315,
+    11.4107,
+    11.2755,
+    11.6182,
+    11.7264,
+    11.8029,
+    11.8843
+   ],
+   "passing_eddies_energy_north_j_kg": [
+    2.6839,
+    2.5975,
+    2.6222,
+    2.6006,
+    2.591,
+    2.5134,
+    2.5807,
+    2.5655,
+    2.5511,
+    2.629
+   ]
+  },
+  "t42_ten": {
+   "year": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "surface_temperature_k": [
+    291.126,
+    290.9679,
+    290.8892,
+    290.8746,
+    290.8909,
+    290.9144,
+    290.9256,
+    290.9565,
+    290.9923,
+    291.0386
+   ],
+   "net_flux_top_w_m2": [
+    -1.0382,
+    -0.4432,
+    -0.0667,
+    0.1353,
+    0.3844,
+    0.2068,
+    0.3041,
+    0.4247,
+    0.4776,
+    0.5496
+   ],
+   "absorbed_sunlight_w_m2": [
+    214.8863,
+    214.902,
+    214.772,
+    214.667,
+    214.8204,
+    214.8471,
+    214.8976,
+    214.8695,
+    215.0255,
+    214.9169
+   ],
+   "outgoing_infrared_w_m2": [
+    215.9245,
+    215.3452,
+    214.8387,
+    214.5317,
+    214.4361,
+    214.6403,
+    214.5935,
+    214.4449,
+    214.5479,
+    214.3674
+   ],
+   "clear_sky_outgoing_infrared_w_m2": [
+    234.4606,
+    233.9592,
+    233.6115,
+    233.4223,
+    233.3793,
+    233.5358,
+    233.4979,
+    233.3895,
+    233.4718,
+    233.3377
+   ],
+   "cloud_longwave_effect_w_m2": [
+    18.5361,
+    18.614,
+    18.7729,
+    18.8906,
+    18.9432,
+    18.8955,
+    18.9044,
+    18.9447,
+    18.9239,
+    18.9703
+   ],
+   "cloud_shortwave_effect_w_m2": [
+    -28.327,
+    -28.3025,
+    -28.4424,
+    -28.5463,
+    -28.3726,
+    -28.3448,
+    -28.3027,
+    -28.3415,
+    -28.1834,
+    -28.2938
+   ],
+   "cloud_cover": [
+    0.4879,
+    0.4921,
+    0.4953,
+    0.497,
+    0.4975,
+    0.4962,
+    0.4957,
+    0.4969,
+    0.4961,
+    0.4951
+   ],
+   "cloud_cover_above_sigma_04": [
+    0.4238,
+    0.4288,
+    0.4316,
+    0.4332,
+    0.4343,
+    0.433,
+    0.4324,
+    0.4342,
+    0.4337,
+    0.4323
+   ],
+   "vapour_column_kg_m2": [
+    121.6392,
+    120.3415,
+    120.0906,
+    120.2039,
+    120.3005,
+    120.4258,
+    120.6155,
+    120.7703,
+    121.0832,
+    121.9122
+   ],
+   "rain_mm_day": [
+    1.9256,
+    1.9206,
+    1.917,
+    1.9192,
+    1.9161,
+    1.9182,
+    1.9151,
+    1.9044,
+    1.9118,
+    1.9039
+   ],
+   "convective_rain_mm_day": [
+    1.2802,
+    1.2738,
+    1.2696,
+    1.2756,
+    1.2745,
+    1.2777,
+    1.2758,
+    1.2636,
+    1.2734,
+    1.2712
+   ],
+   "evaporation_mm_day": [
+    1.9258,
+    1.9211,
+    1.9162,
+    1.9153,
+    1.9167,
+    1.9168,
+    1.9162,
+    1.9082,
+    1.9127,
+    1.9128
+   ],
+   "surface_temperature_k_land": [
+    288.3081,
+    288.1311,
+    288.0516,
+    288.0421,
+    288.0658,
+    288.0935,
+    288.1022,
+    288.141,
+    288.182,
+    288.2303
+   ],
+   "surface_temperature_k_sea": [
+    295.6434,
+    295.5155,
+    295.4382,
+    295.4152,
+    295.4199,
+    295.4365,
+    295.4519,
+    295.4701,
+    295.4973,
+    295.5407
+   ],
+   "relative_humidity_sigma_0317": [
+    0.3702,
+    0.3751,
+    0.3783,
+    0.382,
+    0.3841,
+    0.3814,
+    0.382,
+    0.3846,
+    0.3843,
+    0.385
+   ],
+   "relative_humidity_sigma_0437": [
+    0.2892,
+    0.2942,
+    0.2981,
+    0.304,
+    0.3072,
+    0.303,
+    0.3034,
+    0.3089,
+    0.3092,
+    0.3137
+   ],
+   "relative_humidity_sigma_0567": [
+    0.4111,
+    0.4133,
+    0.4176,
+    0.4189,
+    0.4197,
+    0.4188,
+    0.4201,
+    0.4202,
+    0.4211,
+    0.4254
+   ],
+   "northern_cell_1e9_kg_s": [
+    85.6322,
+    88.6467,
+    87.8307,
+    86.8265,
+    87.3476,
+    89.0603,
+    86.4551,
+    87.7465,
+    90.6991,
+    88.5417
+   ],
+   "southern_cell_1e9_kg_s": [
+    75.92,
+    77.2433,
+    78.8192,
+    78.4289,
+    77.7142,
+    77.6302,
+    80.3012,
+    77.8941,
+    76.6127,
+    78.0645
+   ],
+   "coldest_surface_of_an_output_k": [
+    275.8565,
+    275.9001,
+    275.8641,
+    275.9793,
+    275.8132,
+    276.009,
+    275.8699,
+    275.9486,
+    275.8367,
+    276.1565
+   ],
+   "sea_ice_cover_of_the_sea": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_ice_cover_of_a_cell": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_snow_depth_of_a_cell_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "land_share_with_snow_deeper_than_001_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "relative_humidity_sigma_0437_by_band": {
+    "90S-60S": [
+     0.2582,
+     0.2753,
+     0.2589,
+     0.2797,
+     0.2922,
+     0.2881,
+     0.2837,
+     0.3024,
+     0.3029,
+     0.3232
+    ],
+    "60S-30S": [
+     0.2414,
+     0.2541,
+     0.2485,
+     0.2548,
+     0.262,
+     0.2619,
+     0.2554,
+     0.2668,
+     0.2681,
+     0.2736
+    ],
+    "30S-0": [
+     0.3523,
+     0.3574,
+     0.3572,
+     0.3632,
+     0.3671,
+     0.3652,
+     0.3619,
+     0.3661,
+     0.3696,
+     0.3728
+    ],
+    "0-30N": [
+     0.3498,
+     0.3503,
+     0.3584,
+     0.3605,
+     0.3609,
+     0.3592,
+     0.3607,
+     0.3625,
+     0.3643,
+     0.3683
+    ],
+    "30N-60N": [
+     0.2108,
+     0.2106,
+     0.2257,
+     0.2305,
+     0.2302,
+     0.2182,
+     0.2267,
+     0.2308,
+     0.2255,
+     0.229
+    ],
+    "60N-90N": [
+     0.1827,
+     0.1861,
+     0.2054,
+     0.2141,
+     0.2146,
+     0.2014,
+     0.2142,
+     0.2141,
+     0.2081,
+     0.2048
+    ]
+   },
+   "northern_jet_m_s": [
+    12.1462,
+    12.2508,
+    12.8105,
+    12.9396,
+    12.7914,
+    12.8197,
+    13.0179,
+    12.8078,
+    12.9696,
+    13.032
+   ],
+   "southern_jet_m_s": [
+    12.8983,
+    13.4695,
+    13.5027,
+    13.887,
+    14.0464,
+    13.943,
+    13.8913,
+    14.5962,
+    14.222,
+    14.4123
+   ],
+   "passing_eddies_energy_north_j_kg": [
+    3.3319,
+    3.3522,
+    3.2801,
+    3.281,
+    3.3257,
+    3.3261,
+    3.1593,
+    3.3899,
+    3.3126,
+    3.2619
+   ]
+  },
+  "t42_stated": {
+   "year": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "surface_temperature_k": [
+    290.8933,
+    290.4358,
+    290.2755,
+    290.3115,
+    290.4947,
+    290.7007,
+    290.9513,
+    291.1274,
+    291.2403,
+    291.2335
+   ],
+   "net_flux_top_w_m2": [
+    -3.9562,
+    -1.9318,
+    -0.2743,
+    0.8726,
+    1.3393,
+    1.912,
+    1.3965,
+    1.3173,
+    0.4768,
+    0.1157
+   ],
+   "absorbed_sunlight_w_m2": [
+    212.5329,
+    212.453,
+    212.5709,
+    213.0145,
+    213.1368,
+    213.8509,
+    213.5489,
+    213.8719,
+    214.1676,
+    214.0876
+   ],
+   "outgoing_infrared_w_m2": [
+    216.489,
+    214.3848,
+    212.8452,
+    212.1418,
+    211.7975,
+    211.9389,
+    212.1524,
+    212.5546,
+    213.6908,
+    213.9719
+   ],
+   "clear_sky_outgoing_infrared_w_m2": [
+    235.6023,
+    234.0039,
+    232.9639,
+    232.4985,
+    232.4227,
+    232.5556,
+    232.8061,
+    232.9797,
+    233.8238,
+    233.9349
+   ],
+   "cloud_longwave_effect_w_m2": [
+    19.1132,
+    19.6192,
+    20.1187,
+    20.3567,
+    20.6252,
+    20.6166,
+    20.6537,
+    20.4251,
+    20.133,
+    19.963
+   ],
+   "cloud_shortwave_effect_w_m2": [
+    -30.6398,
+    -30.652,
+    -30.5307,
+    -30.0931,
+    -29.9842,
+    -29.3079,
+    -29.659,
+    -29.3729,
+    -29.0738,
+    -29.1374
+   ],
+   "cloud_cover": [
+    0.4782,
+    0.4928,
+    0.4978,
+    0.498,
+    0.4991,
+    0.4937,
+    0.4907,
+    0.4844,
+    0.4795,
+    0.4769
+   ],
+   "cloud_cover_above_sigma_04": [
+    0.4148,
+    0.4327,
+    0.44,
+    0.4424,
+    0.4444,
+    0.4403,
+    0.4364,
+    0.4296,
+    0.4253,
+    0.4214
+   ],
+   "vapour_column_kg_m2": [
+    118.9472,
+    115.0156,
+    114.7581,
+    115.7531,
+    117.5421,
+    120.1087,
+    122.4279,
+    124.3456,
+    124.1354,
+    123.9049
+   ],
+   "rain_mm_day": [
+    1.8783,
+    1.8202,
+    1.7807,
+    1.7705,
+    1.7555,
+    1.776,
+    1.7795,
+    1.7845,
+    1.7996,
+    1.7871
+   ],
+   "convective_rain_mm_day": [
+    1.3128,
+    1.274,
+    1.2555,
+    1.2562,
+    1.2512,
+    1.2894,
+    1.2901,
+    1.2997,
+    1.312,
+    1.3007
+   ],
+   "evaporation_mm_day": [
+    1.8657,
+    1.8168,
+    1.7806,
+    1.7708,
+    1.7618,
+    1.7807,
+    1.7864,
+    1.7934,
+    1.7957,
+    1.7958
+   ],
+   "surface_temperature_k_land": [
+    288.0377,
+    287.5554,
+    287.4121,
+    287.4755,
+    287.6961,
+    287.9362,
+    288.2089,
+    288.3989,
+    288.5155,
+    288.4912
+   ],
+   "surface_temperature_k_sea": [
+    295.4713,
+    295.0533,
+    294.8659,
+    294.8578,
+    294.9812,
+    295.1325,
+    295.3477,
+    295.5015,
+    295.6086,
+    295.6295
+   ],
+   "relative_humidity_sigma_0317": [
+    0.3316,
+    0.3512,
+    0.3602,
+    0.3671,
+    0.375,
+    0.3729,
+    0.3734,
+    0.3687,
+    0.3586,
+    0.3545
+   ],
+   "relative_humidity_sigma_0437": [
+    0.2682,
+    0.283,
+    0.2956,
+    0.3034,
+    0.3122,
+    0.3192,
+    0.3205,
+    0.3235,
+    0.3115,
+    0.3088
+   ],
+   "relative_humidity_sigma_0567": [
+    0.4163,
+    0.4225,
+    0.4371,
+    0.4489,
+    0.4513,
+    0.458,
+    0.4631,
+    0.4691,
+    0.458,
+    0.4596
+   ],
+   "northern_cell_1e9_kg_s": [
+    62.0894,
+    59.5669,
+    67.712,
+    65.6095,
+    70.7196,
+    69.2431,
+    73.6675,
+    84.2535,
+    78.8079,
+    80.8606
+   ],
+   "southern_cell_1e9_kg_s": [
+    80.5609,
+    73.4608,
+    73.2061,
+    75.1712,
+    76.4946,
+    79.5047,
+    80.3551,
+    79.2975,
+    86.5559,
+    89.1017
+   ],
+   "coldest_surface_of_an_output_k": [
+    274.8805,
+    274.3354,
+    273.9817,
+    273.5314,
+    274.4509,
+    274.7286,
+    275.3703,
+    275.0883,
+    274.8194,
+    274.8668
+   ],
+   "sea_ice_cover_of_the_sea": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_ice_cover_of_a_cell": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_snow_depth_of_a_cell_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "land_share_with_snow_deeper_than_001_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "relative_humidity_sigma_0437_by_band": {
+    "90S-60S": [
+     0.2806,
+     0.3249,
+     0.3571,
+     0.3451,
+     0.3814,
+     0.3443,
+     0.3634,
+     0.3481,
+     0.2961,
+     0.2812
+    ],
+    "60S-30S": [
+     0.2076,
+     0.212,
+     0.2136,
+     0.2213,
+     0.2401,
+     0.2363,
+     0.2436,
+     0.2541,
+     0.2312,
+     0.2291
+    ],
+    "30S-0": [
+     0.3102,
+     0.3166,
+     0.3195,
+     0.3272,
+     0.3331,
+     0.3436,
+     0.3413,
+     0.3596,
+     0.3423,
+     0.3471
+    ],
+    "0-30N": [
+     0.3131,
+     0.3185,
+     0.3343,
+     0.3445,
+     0.3497,
+     0.3628,
+     0.3657,
+     0.3647,
+     0.3677,
+     0.3688
+    ],
+    "30N-60N": [
+     0.2079,
+     0.2298,
+     0.2466,
+     0.2577,
+     0.2587,
+     0.2819,
+     0.2764,
+     0.2696,
+     0.2679,
+     0.2636
+    ],
+    "60N-90N": [
+     0.2569,
+     0.3263,
+     0.3673,
+     0.3756,
+     0.3763,
+     0.3724,
+     0.3661,
+     0.3464,
+     0.3358,
+     0.3005
+    ]
+   },
+   "northern_jet_m_s": [
+    15.3833,
+    17.7427,
+    18.7233,
+    19.0895,
+    19.2891,
+    20.146,
+    19.4266,
+    19.518,
+    18.2291,
+    17.3387
+   ],
+   "southern_jet_m_s": [
+    15.7246,
+    17.2697,
+    18.4124,
+    18.2358,
+    18.8121,
+    17.2036,
+    17.5261,
+    15.999,
+    16.2886,
+    15.7075
+   ],
+   "passing_eddies_energy_north_j_kg": [
+    4.3746,
+    4.4053,
+    4.1635,
+    3.8975,
+    4.3156,
+    4.2305,
+    4.6454,
+    5.0668,
+    5.3901,
+    5.8827
+   ]
+  },
+  "pbl_dyn": {
+   "year": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "surface_temperature_k": [
+    300.6049,
+    300.0151,
+    299.5371,
+    299.0716,
+    298.7188,
+    298.4178,
+    298.1728,
+    297.954,
+    297.7087,
+    297.5152
+   ],
+   "net_flux_top_w_m2": [
+    -5.7596,
+    -4.1998,
+    -3.6323,
+    -2.9301,
+    -2.4663,
+    -1.9869,
+    -1.8092,
+    -1.657,
+    -1.6258,
+    -1.5073
+   ],
+   "absorbed_sunlight_w_m2": [
+    215.9523,
+    214.9277,
+    214.4089,
+    214.0308,
+    213.7847,
+    213.872,
+    213.557,
+    213.4699,
+    213.2084,
+    213.1477
+   ],
+   "outgoing_infrared_w_m2": [
+    221.7118,
+    219.1276,
+    218.0412,
+    216.9608,
+    216.251,
+    215.8589,
+    215.3662,
+    215.1269,
+    214.8343,
+    214.655
+   ],
+   "clear_sky_outgoing_infrared_w_m2": [
+    241.9539,
+    240.9784,
+    240.2929,
+    239.5556,
+    239.0579,
+    238.8114,
+    238.444,
+    238.2057,
+    238.0236,
+    237.8187
+   ],
+   "cloud_longwave_effect_w_m2": [
+    20.242,
+    21.8508,
+    22.2518,
+    22.5947,
+    22.8069,
+    22.9525,
+    23.0778,
+    23.0788,
+    23.1893,
+    23.1637
+   ],
+   "cloud_shortwave_effect_w_m2": [
+    -28.8905,
+    -29.7489,
+    -30.1398,
+    -30.424,
+    -30.5917,
+    -30.4336,
+    -30.6849,
+    -30.7075,
+    -30.9121,
+    -30.9281
+   ],
+   "cloud_cover": [
+    0.4347,
+    0.4604,
+    0.4691,
+    0.4766,
+    0.4817,
+    0.4857,
+    0.4896,
+    0.4927,
+    0.4969,
+    0.4989
+   ],
+   "cloud_cover_above_sigma_04": [
+    0.373,
+    0.3995,
+    0.4073,
+    0.413,
+    0.4178,
+    0.4226,
+    0.4264,
+    0.4292,
+    0.4333,
+    0.4353
+   ],
+   "vapour_column_kg_m2": [
+    269.9802,
+    253.7029,
+    243.3725,
+    235.7313,
+    229.0993,
+    223.4044,
+    218.9714,
+    214.7921,
+    210.6489,
+    207.133
+   ],
+   "rain_mm_day": [
+    2.5888,
+    2.5631,
+    2.501,
+    2.4723,
+    2.4459,
+    2.424,
+    2.3881,
+    2.3634,
+    2.3537,
+    2.3351
+   ],
+   "convective_rain_mm_day": [
+    2.0812,
+    2.0313,
+    1.9671,
+    1.9399,
+    1.9151,
+    1.8957,
+    1.8567,
+    1.8299,
+    1.8158,
+    1.8006
+   ],
+   "evaporation_mm_day": [
+    2.502,
+    2.5253,
+    2.4715,
+    2.4551,
+    2.4272,
+    2.4068,
+    2.3791,
+    2.354,
+    2.3451,
+    2.3218
+   ],
+   "surface_temperature_k_land": [
+    298.9105,
+    298.1539,
+    297.6442,
+    297.1246,
+    296.7379,
+    296.4002,
+    296.1374,
+    295.9061,
+    295.6214,
+    295.4192
+   ],
+   "surface_temperature_k_sea": [
+    303.3229,
+    303.0007,
+    302.5735,
+    302.1949,
+    301.8964,
+    301.6542,
+    301.4379,
+    301.2392,
+    301.0572,
+    300.8776
+   ],
+   "relative_humidity_sigma_0317": [
+    0.473,
+    0.4698,
+    0.4692,
+    0.468,
+    0.4661,
+    0.463,
+    0.4619,
+    0.4593,
+    0.4602,
+    0.4577
+   ],
+   "relative_humidity_sigma_0437": [
+    0.5239,
+    0.519,
+    0.5163,
+    0.5207,
+    0.5181,
+    0.5111,
+    0.5111,
+    0.5092,
+    0.5034,
+    0.5012
+   ],
+   "relative_humidity_sigma_0567": [
+    0.5752,
+    0.5611,
+    0.5543,
+    0.5553,
+    0.5527,
+    0.5464,
+    0.5451,
+    0.5422,
+    0.5342,
+    0.5324
+   ],
+   "northern_cell_1e9_kg_s": [
+    39.5525,
+    42.021,
+    41.8456,
+    45.7061,
+    46.0106,
+    49.7838,
+    50.2551,
+    47.9265,
+    52.0328,
+    50.9274
+   ],
+   "southern_cell_1e9_kg_s": [
+    42.5993,
+    48.4509,
+    49.1791,
+    49.2939,
+    50.9981,
+    49.8455,
+    51.6012,
+    51.8268,
+    53.1229,
+    52.6171
+   ],
+   "coldest_surface_of_an_output_k": [
+    290.4356,
+    289.3349,
+    288.5957,
+    287.7848,
+    287.2431,
+    286.6522,
+    286.4771,
+    286.5133,
+    286.3912,
+    285.7361
+   ],
+   "sea_ice_cover_of_the_sea": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_ice_cover_of_a_cell": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_snow_depth_of_a_cell_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "land_share_with_snow_deeper_than_001_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "relative_humidity_sigma_0437_by_band": {
+    "90S-60S": [
+     0.491,
+     0.4844,
+     0.4788,
+     0.5048,
+     0.4972,
+     0.4783,
+     0.4951,
+     0.4855,
+     0.4811,
+     0.4709
+    ],
+    "60S-30S": [
+     0.4881,
+     0.4706,
+     0.4701,
+     0.4746,
+     0.4785,
+     0.4732,
+     0.4739,
+     0.4682,
+     0.4663,
+     0.4617
+    ],
+    "30S-0": [
+     0.5716,
+     0.5625,
+     0.5593,
+     0.5584,
+     0.5643,
+     0.5602,
+     0.5563,
+     0.5522,
+     0.5553,
+     0.5496
+    ],
+    "0-30N": [
+     0.5703,
+     0.5682,
+     0.5667,
+     0.5623,
+     0.5621,
+     0.5562,
+     0.5583,
+     0.5541,
+     0.5488,
+     0.5454
+    ],
+    "30N-60N": [
+     0.4801,
+     0.4834,
+     0.4791,
+     0.4837,
+     0.4731,
+     0.4613,
+     0.4596,
+     0.4653,
+     0.4498,
+     0.4552
+    ],
+    "60N-90N": [
+     0.4678,
+     0.4839,
+     0.4798,
+     0.5139,
+     0.4809,
+     0.4815,
+     0.4736,
+     0.4837,
+     0.4616,
+     0.4667
+    ]
+   },
+   "northern_jet_m_s": [
+    18.1872,
+    18.5773,
+    18.0556,
+    18.4226,
+    18.3424,
+    18.3473,
+    18.4005,
+    17.883,
+    17.9309,
+    17.9046
+   ],
+   "southern_jet_m_s": [
+    18.2582,
+    18.7076,
+    18.9205,
+    18.862,
+    18.6293,
+    18.1377,
+    18.2508,
+    18.0646,
+    17.6779,
+    17.9609
+   ],
+   "passing_eddies_energy_north_j_kg": [
+    2.2116,
+    2.1964,
+    2.2037,
+    2.1972,
+    2.1088,
+    2.194,
+    2.1867,
+    2.2595,
+    2.2514,
+    2.2233
+   ]
+  },
+  "both10_dyn": {
+   "year": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "surface_temperature_k": [
+    300.6703,
+    300.0471,
+    299.4638,
+    298.9585,
+    298.5549,
+    298.2056,
+    297.9304,
+    297.6933,
+    297.4501,
+    297.2386
+   ],
+   "net_flux_top_w_m2": [
+    -6.0805,
+    -4.7917,
+    -3.999,
+    -3.2379,
+    -2.745,
+    -2.5336,
+    -1.8889,
+    -1.6554,
+    -1.6116,
+    -1.6137
+   ],
+   "absorbed_sunlight_w_m2": [
+    216.0527,
+    214.6505,
+    214.4978,
+    214.1172,
+    213.7381,
+    213.7106,
+    213.6409,
+    213.5319,
+    213.2972,
+    213.1227
+   ],
+   "outgoing_infrared_w_m2": [
+    222.1332,
+    219.4422,
+    218.4967,
+    217.3551,
+    216.4831,
+    216.2442,
+    215.5299,
+    215.1873,
+    214.9088,
+    214.7364
+   ],
+   "clear_sky_outgoing_infrared_w_m2": [
+    241.9555,
+    240.9397,
+    240.3392,
+    239.6034,
+    239.0279,
+    238.785,
+    238.2243,
+    237.9934,
+    237.6712,
+    237.5329
+   ],
+   "cloud_longwave_effect_w_m2": [
+    19.8223,
+    21.4976,
+    21.8425,
+    22.2483,
+    22.5448,
+    22.5408,
+    22.6944,
+    22.8061,
+    22.7623,
+    22.7965
+   ],
+   "cloud_shortwave_effect_w_m2": [
+    -28.791,
+    -30.0183,
+    -30.0285,
+    -30.3076,
+    -30.6036,
+    -30.5508,
+    -30.5492,
+    -30.5891,
+    -30.7708,
+    -30.9
+   ],
+   "cloud_cover": [
+    0.4239,
+    0.4513,
+    0.4579,
+    0.4661,
+    0.4723,
+    0.4749,
+    0.4793,
+    0.4838,
+    0.4875,
+    0.4899
+   ],
+   "cloud_cover_above_sigma_04": [
+    0.3623,
+    0.3885,
+    0.3953,
+    0.4031,
+    0.4096,
+    0.4126,
+    0.417,
+    0.4214,
+    0.4243,
+    0.4266
+   ],
+   "vapour_column_kg_m2": [
+    269.9311,
+    252.7609,
+    240.6662,
+    232.1159,
+    225.1008,
+    218.3325,
+    213.617,
+    209.342,
+    205.4896,
+    202.0829
+   ],
+   "rain_mm_day": [
+    2.5479,
+    2.5168,
+    2.4668,
+    2.4398,
+    2.4051,
+    2.3675,
+    2.3337,
+    2.3033,
+    2.2885,
+    2.2775
+   ],
+   "convective_rain_mm_day": [
+    2.0667,
+    2.0109,
+    1.9619,
+    1.9322,
+    1.9018,
+    1.8606,
+    1.827,
+    1.7988,
+    1.7818,
+    1.773
+   ],
+   "evaporation_mm_day": [
+    2.4594,
+    2.4738,
+    2.4374,
+    2.4166,
+    2.3846,
+    2.3539,
+    2.3192,
+    2.2964,
+    2.2825,
+    2.263
+   ],
+   "surface_temperature_k_land": [
+    299.0071,
+    298.219,
+    297.5675,
+    297.0027,
+    296.5664,
+    296.178,
+    295.8861,
+    295.6162,
+    295.3531,
+    295.1224
+   ],
+   "surface_temperature_k_sea": [
+    303.3383,
+    302.9796,
+    302.5059,
+    302.0957,
+    301.7449,
+    301.458,
+    301.2096,
+    301.0254,
+    300.814,
+    300.6334
+   ],
+   "relative_humidity_sigma_0317": [
+    0.4548,
+    0.4559,
+    0.447,
+    0.4507,
+    0.4529,
+    0.4442,
+    0.4454,
+    0.4431,
+    0.4446,
+    0.4415
+   ],
+   "relative_humidity_sigma_0437": [
+    0.5219,
+    0.5107,
+    0.502,
+    0.5025,
+    0.4997,
+    0.4904,
+    0.4938,
+    0.4885,
+    0.4895,
+    0.4834
+   ],
+   "relative_humidity_sigma_0567": [
+    0.5777,
+    0.5629,
+    0.5524,
+    0.5486,
+    0.5447,
+    0.5407,
+    0.5424,
+    0.538,
+    0.5323,
+    0.5282
+   ],
+   "northern_cell_1e9_kg_s": [
+    42.4066,
+    46.9211,
+    49.9507,
+    48.9599,
+    52.6749,
+    52.9934,
+    53.0341,
+    53.5073,
+    56.1256,
+    55.8424
+   ],
+   "southern_cell_1e9_kg_s": [
+    46.7617,
+    49.3978,
+    51.3537,
+    54.2717,
+    52.9939,
+    55.3084,
+    56.6833,
+    56.1803,
+    57.8101,
+    57.7483
+   ],
+   "coldest_surface_of_an_output_k": [
+    290.3819,
+    289.6646,
+    288.5552,
+    288.2914,
+    287.3357,
+    286.9748,
+    286.5053,
+    286.1999,
+    285.6384,
+    285.4523
+   ],
+   "sea_ice_cover_of_the_sea": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_ice_cover_of_a_cell": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_snow_depth_of_a_cell_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "land_share_with_snow_deeper_than_001_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "relative_humidity_sigma_0437_by_band": {
+    "90S-60S": [
+     0.5043,
+     0.4844,
+     0.4811,
+     0.4699,
+     0.4771,
+     0.4681,
+     0.4855,
+     0.4769,
+     0.478,
+     0.4635
+    ],
+    "60S-30S": [
+     0.4837,
+     0.4669,
+     0.4579,
+     0.4536,
+     0.4595,
+     0.4439,
+     0.4445,
+     0.4437,
+     0.4486,
+     0.4425
+    ],
+    "30S-0": [
+     0.5677,
+     0.5537,
+     0.5458,
+     0.5487,
+     0.5495,
+     0.5384,
+     0.5368,
+     0.5357,
+     0.5352,
+     0.5306
+    ],
+    "0-30N": [
+     0.5672,
+     0.5582,
+     0.5533,
+     0.5523,
+     0.5464,
+     0.5391,
+     0.5434,
+     0.5374,
+     0.5325,
+     0.5295
+    ],
+    "30N-60N": [
+     0.4749,
+     0.4692,
+     0.4544,
+     0.4626,
+     0.4486,
+     0.4411,
+     0.4468,
+     0.4373,
+     0.4373,
+     0.4313
+    ],
+    "60N-90N": [
+     0.4803,
+     0.48,
+     0.4706,
+     0.4685,
+     0.4635,
+     0.4673,
+     0.4738,
+     0.457,
+     0.4765,
+     0.4612
+    ]
+   },
+   "northern_jet_m_s": [
+    18.7455,
+    18.85,
+    18.5876,
+    18.3505,
+    18.557,
+    18.5416,
+    18.2792,
+    18.4528,
+    18.3936,
+    18.2086
+   ],
+   "southern_jet_m_s": [
+    18.9934,
+    18.8749,
+    18.8911,
+    18.8145,
+    18.3458,
+    18.4117,
+    18.4119,
+    18.1283,
+    18.0937,
+    18.0421
+   ],
+   "passing_eddies_energy_north_j_kg": [
+    2.3027,
+    2.395,
+    2.2982,
+    2.3906,
+    2.2258,
+    2.2823,
+    2.306,
+    2.2622,
+    2.2677,
+    2.2535
+   ]
+  },
+  "nofactors_dyn": {
+   "year": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "surface_temperature_k": [
+    300.7617,
+    300.0335,
+    299.2774,
+    298.5442,
+    297.8475,
+    297.1926,
+    296.5338,
+    295.8701,
+    295.2727,
+    294.6944
+   ],
+   "net_flux_top_w_m2": [
+    -7.3153,
+    -6.2034,
+    -5.8235,
+    -5.0969,
+    -4.9346,
+    -4.4648,
+    -4.714,
+    -4.2532,
+    -4.0927,
+    -3.8308
+   ],
+   "absorbed_sunlight_w_m2": [
+    215.5848,
+    214.4064,
+    213.5255,
+    213.4154,
+    212.7065,
+    212.7314,
+    211.9676,
+    211.8086,
+    211.6239,
+    211.2367
+   ],
+   "outgoing_infrared_w_m2": [
+    222.9002,
+    220.6099,
+    219.349,
+    218.5123,
+    217.641,
+    217.1962,
+    216.6815,
+    216.0618,
+    215.7166,
+    215.0675
+   ],
+   "clear_sky_outgoing_infrared_w_m2": [
+    242.5507,
+    241.7606,
+    240.8981,
+    240.2424,
+    239.4865,
+    239.0093,
+    238.3825,
+    237.6735,
+    237.1419,
+    236.5028
+   ],
+   "cloud_longwave_effect_w_m2": [
+    19.6505,
+    21.1507,
+    21.5491,
+    21.7301,
+    21.8455,
+    21.8132,
+    21.701,
+    21.6117,
+    21.4253,
+    21.4353
+   ],
+   "cloud_shortwave_effect_w_m2": [
+    -29.2449,
+    -30.2112,
+    -30.912,
+    -30.8631,
+    -31.4443,
+    -31.2937,
+    -31.9258,
+    -31.9547,
+    -32.0246,
+    -32.3089
+   ],
+   "cloud_cover": [
+    0.4122,
+    0.4323,
+    0.4407,
+    0.446,
+    0.4537,
+    0.4594,
+    0.4676,
+    0.4734,
+    0.4777,
+    0.4872
+   ],
+   "cloud_cover_above_sigma_04": [
+    0.347,
+    0.3689,
+    0.3757,
+    0.383,
+    0.3892,
+    0.3949,
+    0.4007,
+    0.4066,
+    0.412,
+    0.4211
+   ],
+   "vapour_column_kg_m2": [
+    268.8321,
+    247.3211,
+    231.6421,
+    217.5395,
+    206.3003,
+    195.7374,
+    185.7137,
+    176.7434,
+    168.7397,
+    161.4166
+   ],
+   "rain_mm_day": [
+    2.4669,
+    2.4086,
+    2.3222,
+    2.2549,
+    2.1964,
+    2.157,
+    2.1116,
+    2.0548,
+    2.0047,
+    1.9833
+   ],
+   "convective_rain_mm_day": [
+    2.0385,
+    1.9632,
+    1.8712,
+    1.8156,
+    1.7446,
+    1.7014,
+    1.6405,
+    1.5846,
+    1.5355,
+    1.501
+   ],
+   "evaporation_mm_day": [
+    2.3675,
+    2.3576,
+    2.2791,
+    2.2167,
+    2.1694,
+    2.1308,
+    2.0814,
+    2.0342,
+    1.9884,
+    1.9591
+   ],
+   "surface_temperature_k_land": [
+    299.1461,
+    298.2565,
+    297.4339,
+    296.6255,
+    295.8534,
+    295.122,
+    294.399,
+    293.6648,
+    293.0327,
+    292.3822
+   ],
+   "surface_temperature_k_sea": [
+    303.3534,
+    302.884,
+    302.2347,
+    301.622,
+    301.0463,
+    300.5142,
+    299.9584,
+    299.4077,
+    298.8662,
+    298.4036
+   ],
+   "relative_humidity_sigma_0317": [
+    0.4161,
+    0.3993,
+    0.3954,
+    0.3891,
+    0.39,
+    0.3854,
+    0.3842,
+    0.3843,
+    0.3826,
+    0.39
+   ],
+   "relative_humidity_sigma_0437": [
+    0.4988,
+    0.4648,
+    0.4539,
+    0.4449,
+    0.4289,
+    0.419,
+    0.4086,
+    0.4008,
+    0.3878,
+    0.3768
+   ],
+   "relative_humidity_sigma_0567": [
+    0.5844,
+    0.5615,
+    0.5485,
+    0.5319,
+    0.5247,
+    0.509,
+    0.4968,
+    0.4935,
+    0.4839,
+    0.4773
+   ],
+   "northern_cell_1e9_kg_s": [
+    44.2627,
+    48.7338,
+    59.8092,
+    57.6007,
+    58.2134,
+    65.3444,
+    66.7727,
+    66.1991,
+    67.7251,
+    67.527
+   ],
+   "southern_cell_1e9_kg_s": [
+    57.7312,
+    66.3325,
+    67.6111,
+    70.8309,
+    75.8475,
+    72.4324,
+    74.6958,
+    76.7166,
+    75.4629,
+    78.4214
+   ],
+   "coldest_surface_of_an_output_k": [
+    290.67,
+    288.4377,
+    288.0321,
+    287.3675,
+    286.1412,
+    285.1275,
+    284.2339,
+    283.6787,
+    282.2636,
+    281.7504
+   ],
+   "sea_ice_cover_of_the_sea": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_ice_cover_of_a_cell": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "largest_snow_depth_of_a_cell_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "land_share_with_snow_deeper_than_001_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "relative_humidity_sigma_0437_by_band": {
+    "90S-60S": [
+     0.4241,
+     0.3562,
+     0.3798,
+     0.3627,
+     0.3705,
+     0.3806,
+     0.381,
+     0.3794,
+     0.3771,
+     0.3725
+    ],
+    "60S-30S": [
+     0.4454,
+     0.3913,
+     0.3785,
+     0.3736,
+     0.3569,
+     0.3667,
+     0.3548,
+     0.3393,
+     0.3228,
+     0.3207
+    ],
+    "30S-0": [
+     0.5466,
+     0.5154,
+     0.5066,
+     0.496,
+     0.4785,
+     0.468,
+     0.4538,
+     0.4443,
+     0.4307,
+     0.4148
+    ],
+    "0-30N": [
+     0.552,
+     0.5331,
+     0.5154,
+     0.5045,
+     0.4874,
+     0.4723,
+     0.4561,
+     0.4532,
+     0.4401,
+     0.4276
+    ],
+    "30N-60N": [
+     0.4655,
+     0.44,
+     0.4227,
+     0.4166,
+     0.3975,
+     0.3743,
+     0.3703,
+     0.3595,
+     0.3488,
+     0.3358
+    ],
+    "60N-90N": [
+     0.4824,
+     0.4534,
+     0.4531,
+     0.4412,
+     0.4238,
+     0.3943,
+     0.3937,
+     0.4023,
+     0.3849,
+     0.3685
+    ]
+   },
+   "northern_jet_m_s": [
+    20.7624,
+    19.9934,
+    20.1647,
+    19.6437,
+    18.9098,
+    18.972,
+    18.4127,
+    18.1844,
+    18.2511,
+    17.4213
+   ],
+   "southern_jet_m_s": [
+    22.146,
+    21.1628,
+    20.6555,
+    19.6868,
+    20.5318,
+    19.0543,
+    19.0891,
+    18.6326,
+    18.3266,
+    18.0352
+   ],
+   "passing_eddies_energy_north_j_kg": [
+    2.7816,
+    2.8473,
+    2.8878,
+    2.8396,
+    3.1307,
+    3.0509,
+    3.2927,
+    3.2775,
+    3.2808,
+    3.4619
+   ]
+  }
+ },
+ "course": {
+  "tag": "[code; calc]",
+  "reading": "From the common restart the three forms part within the first year. `t42_plasim` keeps the spin-up's course: its surface rises in every year, from 291.33 to 292.29 K, by 0.17 K in year 2 and 0.06 K in year 10, while its net flux falls from +1.46 to +0.62 W/m2. `t42_ten` loses 1.04 W/m2 in year 1, cools to 290.87 K by year 4 and regains 0.16 K by year 10, its net flux positive from year 4 on and +0.55 W/m2 in year 10. `t42_stated` loses 3.96 W/m2 in year 1 and cools to 290.28 K by year 3; its net flux then rises to +1.91 W/m2 in year 6 and returns to +0.12 W/m2 in year 10, a swing of 5.9 W/m2 within the ten years, while its surface warms to 291.24 K in year 9. The ten-fold times' effect grows through year 9 and reads -1.16, -1.21, -1.24, -1.25 K in years 7 to 10. The stated times' effect reaches -1.45 K in year 4, returns to -1.00 K in year 9 and reads -1.06 K in year 10. From year 7 on the two forms under patch 23's conversion stand within 0.25 K of each other (+0.03, +0.17, +0.25, +0.19 K, `t42_stated` less `t42_ten`), and both stand 1.00 to 1.25 K below PlaSim's conversion. At T21 the grouping is the other one: there the ten-fold form follows PlaSim's conversion within 0.28 K and the stated times' effect grows in every year from year 3, to -2.82 K.",
+  "difference_by_year_k": {
+   "t42_ten less t42_plasim": [
+    -0.1991,
+    -0.523,
+    -0.7387,
+    -0.8883,
+    -0.9956,
+    -1.0742,
+    -1.1607,
+    -1.2147,
+    -1.2447,
+    -1.2544
+   ],
+   "t42_stated less t42_plasim": [
+    -0.4318,
+    -1.0552,
+    -1.3524,
+    -1.4514,
+    -1.3918,
+    -1.2878,
+    -1.1351,
+    -1.0437,
+    -0.9966,
+    -1.0596
+   ],
+   "t42_stated less t42_ten": [
+    -0.2327,
+    -0.5321,
+    -0.6137,
+    -0.5631,
+    -0.3962,
+    -0.2136,
+    0.0257,
+    0.1709,
+    0.2481,
+    0.1948
+   ],
+   "both10_dyn less pbl_dyn": [
+    0.0654,
+    0.032,
+    -0.0732,
+    -0.1131,
+    -0.1638,
+    -0.2122,
+    -0.2425,
+    -0.2607,
+    -0.2587,
+    -0.2766
+   ],
+   "nofactors_dyn less pbl_dyn": [
+    0.1568,
+    0.0184,
+    -0.2597,
+    -0.5274,
+    -0.8713,
+    -1.2252,
+    -1.639,
+    -2.0839,
+    -2.436,
+    -2.8208
+   ]
+  },
+  "other_differences_by_year": {
+   "t42_ten less t42_plasim": {
+    "net_flux_top_w_m2": [
+     -2.4959,
+     -1.7174,
+     -1.1942,
+     -0.89,
+     -0.5414,
+     -0.6004,
+     -0.4575,
+     -0.4068,
+     -0.1127,
+     -0.0737
+    ],
+    "relative_humidity_sigma_0437": [
+     -0.0551,
+     -0.0509,
+     -0.0508,
+     -0.0465,
+     -0.0436,
+     -0.0466,
+     -0.0473,
+     -0.0483,
+     -0.0459,
+     -0.042
+    ],
+    "vapour_column_kg_m2": [
+     -2.128,
+     -5.1963,
+     -6.7707,
+     -8.1014,
+     -9.237,
+     -9.9046,
+     -10.839,
+     -11.6639,
+     -12.0239,
+     -11.7322
+    ],
+    "rain_mm_day": [
+     0.0013,
+     -0.029,
+     -0.0485,
+     -0.0516,
+     -0.0636,
+     -0.0682,
+     -0.0669,
+     -0.0799,
+     -0.0841,
+     -0.086
+    ],
+    "cloud_cover": [
+     -0.0327,
+     -0.0258,
+     -0.0209,
+     -0.0169,
+     -0.0141,
+     -0.0133,
+     -0.0119,
+     -0.0109,
+     -0.0103,
+     -0.0109
+    ],
+    "absorbed_sunlight_w_m2": [
+     -0.232,
+     -0.2116,
+     -0.3506,
+     -0.4848,
+     -0.4626,
+     -0.5919,
+     -0.5983,
+     -0.5825,
+     -0.4003,
+     -0.6164
+    ],
+    "outgoing_infrared_w_m2": [
+     2.2639,
+     1.5058,
+     0.8436,
+     0.4052,
+     0.0788,
+     0.0085,
+     -0.1407,
+     -0.1757,
+     -0.2877,
+     -0.5427
+    ],
+    "cells_ratio_north_south": [
+     [
+      0.9411,
+      0.9721
+     ],
+     [
+      1.0011,
+      0.9885
+     ],
+     [
+      1.0056,
+      1.0086
+     ],
+     [
+      0.9939,
+      1.0263
+     ],
+     [
+      0.9919,
+      1.0219
+     ],
+     [
+      1.0454,
+      1.0218
+     ],
+     [
+      0.9993,
+      1.0534
+     ],
+     [
+      1.0297,
+      1.0303
+     ],
+     [
+      1.033,
+      1.03
+     ],
+     [
+      1.0255,
+      1.0677
+     ]
+    ]
+   },
+   "t42_stated less t42_plasim": {
+    "net_flux_top_w_m2": [
+     -5.4139,
+     -3.2059,
+     -1.4018,
+     -0.1526,
+     0.4135,
+     1.1047,
+     0.6349,
+     0.4858,
+     -0.1134,
+     -0.5075
+    ],
+    "relative_humidity_sigma_0437": [
+     -0.0761,
+     -0.0621,
+     -0.0533,
+     -0.0471,
+     -0.0387,
+     -0.0304,
+     -0.0302,
+     -0.0337,
+     -0.0436,
+     -0.047
+    ],
+    "vapour_column_kg_m2": [
+     -4.8201,
+     -10.5223,
+     -12.1032,
+     -12.5522,
+     -11.9953,
+     -10.2217,
+     -9.0266,
+     -8.0887,
+     -8.9717,
+     -9.7395
+    ],
+    "rain_mm_day": [
+     -0.046,
+     -0.1295,
+     -0.1848,
+     -0.2004,
+     -0.2242,
+     -0.2103,
+     -0.2025,
+     -0.1999,
+     -0.1963,
+     -0.2028
+    ],
+    "cloud_cover": [
+     -0.0424,
+     -0.0251,
+     -0.0185,
+     -0.016,
+     -0.0125,
+     -0.0158,
+     -0.0169,
+     -0.0233,
+     -0.0269,
+     -0.0291
+    ],
+    "absorbed_sunlight_w_m2": [
+     -2.5854,
+     -2.6606,
+     -2.5517,
+     -2.1373,
+     -2.1462,
+     -1.5881,
+     -1.947,
+     -1.5801,
+     -1.2582,
+     -1.4457
+    ],
+    "outgoing_infrared_w_m2": [
+     2.8284,
+     0.5453,
+     -1.1499,
+     -1.9847,
+     -2.5597,
+     -2.6928,
+     -2.5819,
+     -2.0659,
+     -1.1447,
+     -0.9382
+    ],
+    "cells_ratio_north_south": [
+     [
+      0.6823,
+      1.0315
+     ],
+     [
+      0.6727,
+      0.9401
+     ],
+     [
+      0.7752,
+      0.9368
+     ],
+     [
+      0.7511,
+      0.9836
+     ],
+     [
+      0.8031,
+      1.0059
+     ],
+     [
+      0.8128,
+      1.0465
+     ],
+     [
+      0.8515,
+      1.0541
+     ],
+     [
+      0.9887,
+      1.0488
+     ],
+     [
+      0.8976,
+      1.1637
+     ],
+     [
+      0.9365,
+      1.2186
+     ]
+    ]
+   },
+   "t42_stated less t42_ten": {
+    "net_flux_top_w_m2": [
+     -2.9179,
+     -1.4885,
+     -0.2076,
+     0.7373,
+     0.9549,
+     1.7051,
+     1.0924,
+     0.8926,
+     -0.0008,
+     -0.4338
+    ],
+    "relative_humidity_sigma_0437": [
+     -0.021,
+     -0.0112,
+     -0.0025,
+     -0.0006,
+     0.0049,
+     0.0162,
+     0.0171,
+     0.0146,
+     0.0023,
+     -0.005
+    ],
+    "vapour_column_kg_m2": [
+     -2.6921,
+     -5.3259,
+     -5.3325,
+     -4.4509,
+     -2.7583,
+     -0.3171,
+     1.8124,
+     3.5752,
+     3.0522,
+     1.9927
+    ],
+    "rain_mm_day": [
+     -0.0473,
+     -0.1004,
+     -0.1363,
+     -0.1487,
+     -0.1606,
+     -0.1421,
+     -0.1357,
+     -0.1199,
+     -0.1122,
+     -0.1168
+    ],
+    "cloud_cover": [
+     -0.0097,
+     0.0007,
+     0.0025,
+     0.0009,
+     0.0016,
+     -0.0025,
+     -0.005,
+     -0.0125,
+     -0.0166,
+     -0.0182
+    ],
+    "absorbed_sunlight_w_m2": [
+     -2.3535,
+     -2.449,
+     -2.2011,
+     -1.6525,
+     -1.6836,
+     -0.9962,
+     -1.3487,
+     -0.9976,
+     -0.8578,
+     -0.8293
+    ],
+    "outgoing_infrared_w_m2": [
+     0.5645,
+     -0.9605,
+     -1.9935,
+     -2.3898,
+     -2.6385,
+     -2.7013,
+     -2.4411,
+     -1.8903,
+     -0.8571,
+     -0.3955
+    ],
+    "cells_ratio_north_south": [
+     [
+      0.7251,
+      1.0611
+     ],
+     [
+      0.672,
+      0.951
+     ],
+     [
+      0.7709,
+      0.9288
+     ],
+     [
+      0.7556,
+      0.9585
+     ],
+     [
+      0.8096,
+      0.9843
+     ],
+     [
+      0.7775,
+      1.0241
+     ],
+     [
+      0.8521,
+      1.0007
+     ],
+     [
+      0.9602,
+      1.018
+     ],
+     [
+      0.8689,
+      1.1298
+     ],
+     [
+      0.9132,
+      1.1414
+     ]
+    ]
+   },
+   "both10_dyn less pbl_dyn": {
+    "net_flux_top_w_m2": [
+     -0.321,
+     -0.5919,
+     -0.3666,
+     -0.3079,
+     -0.2786,
+     -0.5467,
+     -0.0797,
+     0.0016,
+     0.0142,
+     -0.1064
+    ],
+    "relative_humidity_sigma_0437": [
+     -0.002,
+     -0.0083,
+     -0.0142,
+     -0.0183,
+     -0.0184,
+     -0.0207,
+     -0.0172,
+     -0.0207,
+     -0.0139,
+     -0.0177
+    ],
+    "vapour_column_kg_m2": [
+     -0.0491,
+     -0.942,
+     -2.7063,
+     -3.6154,
+     -3.9985,
+     -5.0718,
+     -5.3544,
+     -5.4501,
+     -5.1593,
+     -5.0502
+    ],
+    "rain_mm_day": [
+     -0.0409,
+     -0.0463,
+     -0.0343,
+     -0.0324,
+     -0.0408,
+     -0.0565,
+     -0.0544,
+     -0.06,
+     -0.0653,
+     -0.0575
+    ],
+    "cloud_cover": [
+     -0.0108,
+     -0.0092,
+     -0.0112,
+     -0.0106,
+     -0.0094,
+     -0.0108,
+     -0.0103,
+     -0.0089,
+     -0.0095,
+     -0.0091
+    ],
+    "absorbed_sunlight_w_m2": [
+     0.1004,
+     -0.2773,
+     0.0889,
+     0.0864,
+     -0.0466,
+     -0.1614,
+     0.0839,
+     0.062,
+     0.0888,
+     -0.025
+    ],
+    "outgoing_infrared_w_m2": [
+     0.4214,
+     0.3146,
+     0.4555,
+     0.3942,
+     0.2321,
+     0.3853,
+     0.1637,
+     0.0604,
+     0.0746,
+     0.0813
+    ],
+    "cells_ratio_north_south": [
+     [
+      1.0722,
+      1.0977
+     ],
+     [
+      1.1166,
+      1.0195
+     ],
+     [
+      1.1937,
+      1.0442
+     ],
+     [
+      1.0712,
+      1.101
+     ],
+     [
+      1.1448,
+      1.0391
+     ],
+     [
+      1.0645,
+      1.1096
+     ],
+     [
+      1.0553,
+      1.0985
+     ],
+     [
+      1.1164,
+      1.084
+     ],
+     [
+      1.0787,
+      1.0882
+     ],
+     [
+      1.0965,
+      1.0975
+     ]
+    ]
+   },
+   "nofactors_dyn less pbl_dyn": {
+    "net_flux_top_w_m2": [
+     -1.5558,
+     -2.0036,
+     -2.1912,
+     -2.1669,
+     -2.4682,
+     -2.4779,
+     -2.9047,
+     -2.5962,
+     -2.4668,
+     -2.3235
+    ],
+    "relative_humidity_sigma_0437": [
+     -0.025,
+     -0.0542,
+     -0.0624,
+     -0.0759,
+     -0.0892,
+     -0.0921,
+     -0.1024,
+     -0.1084,
+     -0.1157,
+     -0.1244
+    ],
+    "vapour_column_kg_m2": [
+     -1.1481,
+     -6.3818,
+     -11.7303,
+     -18.1918,
+     -22.7989,
+     -27.6669,
+     -33.2577,
+     -38.0487,
+     -41.9093,
+     -45.7164
+    ],
+    "rain_mm_day": [
+     -0.1219,
+     -0.1544,
+     -0.1789,
+     -0.2174,
+     -0.2495,
+     -0.267,
+     -0.2765,
+     -0.3085,
+     -0.349,
+     -0.3517
+    ],
+    "cloud_cover": [
+     -0.0225,
+     -0.0281,
+     -0.0284,
+     -0.0307,
+     -0.028,
+     -0.0262,
+     -0.0219,
+     -0.0193,
+     -0.0193,
+     -0.0117
+    ],
+    "absorbed_sunlight_w_m2": [
+     -0.3675,
+     -0.5213,
+     -0.8834,
+     -0.6154,
+     -1.0782,
+     -1.1406,
+     -1.5894,
+     -1.6613,
+     -1.5845,
+     -1.911
+    ],
+    "outgoing_infrared_w_m2": [
+     1.1883,
+     1.4823,
+     1.3078,
+     1.5515,
+     1.39,
+     1.3373,
+     1.3153,
+     0.9349,
+     0.8823,
+     0.4125
+    ],
+    "cells_ratio_north_south": [
+     [
+      1.1191,
+      1.3552
+     ],
+     [
+      1.1597,
+      1.3691
+     ],
+     [
+      1.4293,
+      1.3748
+     ],
+     [
+      1.2602,
+      1.4369
+     ],
+     [
+      1.2652,
+      1.4873
+     ],
+     [
+      1.3126,
+      1.4531
+     ],
+     [
+      1.3287,
+      1.4476
+     ],
+     [
+      1.3813,
+      1.4803
+     ],
+     [
+      1.3016,
+      1.4205
+     ],
+     [
+      1.3259,
+      1.4904
+     ]
+    ]
+   }
+  }
+ },
+ "predictions": {
+  "tag": "[calc] each written in the rules before the chain started",
+  "1_the_spread_shrinks": {
+   "found_k": 1.0596,
+   "bound_k": 1.41,
+   "expected_at_most_k": 0.7,
+   "holds": true,
+   "inside_the_expected": false,
+   "predicted_and_expected": "Below 1.41 K, half the T21 difference; 0.7 K or less",
+   "found": "1.06 K",
+   "outcome": "Holds; above the expected"
+  },
+  "2_ten_times_stays_with_plasims_conversion": {
+   "found_k": 1.2544,
+   "bound_k": 0.3,
+   "expected_k": 0.2,
+   "holds": false,
+   "inside_the_expected": false,
+   "predicted_and_expected": "Within 0.3 K; within 0.2 K",
+   "found": "1.25 K",
+   "outcome": "Fails"
+  },
+  "3_the_middle_air": {
+   "found": "0.047",
+   "bound": 0.06,
+   "expected_at_most": 0.03,
+   "holds": true,
+   "inside_the_expected": false,
+   "predicted_and_expected": "Below 0.06; 0.03 or less",
+   "outcome": "Holds; above the expected"
+  },
+  "4_the_cells": {
+   "found_ratio_north_south": [
+    0.9365,
+    1.2186
+   ],
+   "bound": 0.2,
+   "expected": 0.1,
+   "holds": false,
+   "inside_the_expected": false,
+   "predicted_and_expected": "Within 20%; within 10%",
+   "found": "northern -6.3%; southern +21.9%",
+   "outcome": "Fails, by the southern cell"
+  },
+  "5_the_net_flux": {
+   "found_w_m2": -0.5075,
+   "bound_w_m2": 1.2,
+   "expected_w_m2": 0.6,
+   "holds": true,
+   "inside_the_expected": true,
+   "predicted_and_expected": "Within 1.2 W/m2; within 0.6",
+   "found": "-0.51 W/m2",
+   "outcome": "Holds"
+  },
+  "6_the_step_holds": {
+   "largest_wind_share_of_limit": 0.722,
+   "by_run": {
+    "timing_p04": [
+     0.317,
+     0.317
+    ],
+    "timing_p08": [
+     0.317,
+     0.317
+    ],
+    "timing_p16": [
+     0.317,
+     0.317
+    ],
+    "spinup": [
+     0.253,
+     0.404
+    ],
+    "t42_plasim": [
+     0.399,
+     0.43
+    ],
+    "t42_ten": [
+     0.461,
+     0.492
+    ],
+    "t42_stated": [
+     0.618,
+     0.722
+    ]
+   },
+   "chain_code": 0,
+   "step_min": 14.4,
+   "holds": true,
+   "inside_the_expected": true,
+   "predicted_and_expected": "No segment above 90% of the limit, code 0 or 1 at 14.4 minutes; largest winds of 60% to 85%",
+   "found": "Largest 72%, in `t42_stated`; code 0 at 14.4 minutes",
+   "outcome": "Holds"
+  },
+  "7_the_spin_up": {
+   "found_k_by_the_driver": 291.134,
+   "found_k_by_the_yearly_reduction": 291.1345,
+   "bounds_k": [
+    294.0,
+    300.0
+   ],
+   "expected_k": [
+    296.0,
+    299.0
+   ],
+   "holds": false,
+   "inside_the_expected": false,
+   "predicted_and_expected": "294 to 300 K; 296 to 299 K",
+   "found": "291.13 K",
+   "outcome": "Fails"
+  },
+  "8_the_finer_run_sides_with_the_weaker_pair": {
+   "mean_relative_humidity_sigma_0437": 0.3261,
+   "mean_cells_north_south_1e9_kg_s": [
+    85.247,
+    80.095
+   ],
+   "by_form": {
+    "t42_plasim": {
+     "relative_humidity": 0.3557,
+     "cells": [
+      86.339,
+      73.118
+     ]
+    },
+    "t42_ten": {
+     "relative_humidity": 0.3137,
+     "cells": [
+      88.542,
+      78.065
+     ]
+    },
+    "t42_stated": {
+     "relative_humidity": 0.3088,
+     "cells": [
+      80.861,
+      89.102
+     ]
+    }
+   },
+   "holds": false,
+   "inside_the_expected": false,
+   "predicted_and_expected": "Middle air at or above 0.45 and each cell below 60 x 10^9 kg/s; middle air 0.47 to 0.52",
+   "found": "0.326; 85.2 and 80.1",
+   "outcome": "Fails"
+  },
+  "9_the_cost": {
+   "minutes_a_model_year_on_4_processes_alone": 31.8,
+   "whole_wall_hours": 12.87,
+   "bounds": {
+    "minutes": [
+     17,
+     68
+    ],
+    "hours": 20
+   },
+   "holds": true,
+   "predicted_and_expected": "17 to 68 minutes a model year on 4 processes and the whole within 20 hours; about 34 minutes",
+   "found": "31.8 minutes; 12.9 hours",
+   "outcome": "Holds"
+  },
+  "count": {
+   "hold": 5,
+   "fail": 4,
+   "failed": [
+    "2_ten_times_stays_with_plasims_conversion",
+    "4_the_cells",
+    "7_the_spin_up",
+    "8_the_finer_run_sides_with_the_weaker_pair"
+   ]
+  },
+  "reading": "Predictions 1, 3, 5, 6 and 9 hold, the first and the third above the narrower values expected. Predictions 2, 4, 7 and 8 fail: the ten-fold form leaves PlaSim's conversion by four times the bound, the southern cell of `t42_stated` stands 21.9% above that of `t42_plasim`, the spin-up ends 2.9 K below its lower bound, and the three forms' middle air and cells stand on the far side of both thresholds of prediction 8."
+ },
+ "outcome": {
+  "tag": "[calc] by the rules' own terms; [int] the last entry",
+  "grade": "between",
+  "the_forms_agree": {
+   "surface_k": 1.0596,
+   "relative_humidity": 0.047,
+   "cells_percent": [
+    6.35,
+    21.86
+   ],
+   "within": {
+    "surface_05_k": false,
+    "middle_air_003": false,
+    "each_cell_15_percent": false
+   },
+   "the_forms_agree": false
+  },
+  "the_forms_still_part": {
+   "surface_k": 1.0596,
+   "half_the_t21_difference_k": 1.41,
+   "the_forms_still_part": false,
+   "year_7": {
+    "surface_k": 1.1351,
+    "half_the_t21_difference_k": 0.82,
+    "would_still_part": true
+   }
+  },
+  "the_finer_run_sides_with_a_t21_form": {
+   "condition_the_forms_agree": false,
+   "mean_of_the_three_forms": {
+    "relative_humidity_sigma_0437": 0.3261,
+    "cells_north_south_1e9_kg_s": [
+     85.247,
+     80.095
+    ],
+    "tail_ratio_n_18_to_21": [
+     0.3678,
+     0.5565,
+     0.4768
+    ],
+    "surface_k": 291.5217
+   },
+   "with_the_stated_times": true,
+   "with_the_weaker_pair": false,
+   "nearer_of_the_pair_by_the_tail_at_each_level": [
+    "both10_dyn",
+    "both10_dyn",
+    "both10_dyn"
+   ],
+   "by_form": {
+    "t42_plasim": {
+     "relative_humidity": 0.3557,
+     "cells": [
+      86.339,
+      73.118
+     ],
+     "tail_ratio_n_18_to_21": [
+      0.5867,
+      0.7769,
+      0.5319
+     ],
+     "surface_k": 292.2931
+    },
+    "t42_ten": {
+     "relative_humidity": 0.3137,
+     "cells": [
+      88.542,
+      78.065
+     ],
+     "tail_ratio_n_18_to_21": [
+      0.3638,
+      0.6285,
+      0.4921
+     ],
+     "surface_k": 291.0386
+    },
+    "t42_stated": {
+     "relative_humidity": 0.3088,
+     "cells": [
+      80.861,
+      89.102
+     ],
+     "tail_ratio_n_18_to_21": [
+      0.1528,
+      0.2641,
+      0.4064
+     ],
+     "surface_k": 291.2335
+    },
+    "pbl_dyn": {
+     "relative_humidity": 0.5012,
+     "cells": [
+      50.927,
+      52.617
+     ],
+     "tail_ratio_n_18_to_21": [
+      0.6308,
+      0.6691,
+      0.8284
+     ],
+     "surface_k": 297.5152
+    },
+    "both10_dyn": {
+     "relative_humidity": 0.4834,
+     "cells": [
+      55.842,
+      57.748
+     ],
+     "tail_ratio_n_18_to_21": [
+      0.4961,
+      0.5698,
+      0.7163
+     ],
+     "surface_k": 297.2386
+    },
+    "nofactors_dyn": {
+     "relative_humidity": 0.3768,
+     "cells": [
+      67.527,
+      78.421
+     ],
+     "tail_ratio_n_18_to_21": [
+      0.1362,
+      0.2226,
+      0.3122
+     ],
+     "surface_k": 294.6944
+    }
+   },
+   "siding": "none: the rule is written for forms that agree, and the forms part; each T42 form taken alone meets the thresholds of the stated times' side"
+  },
+  "away_from_all_three": true,
+  "reading": "The forms agree where `t42_stated` and `t42_plasim` stand within 0.5 K of each other in the surface of year 10, within 0.03 in the relative humidity at sigma 0.437 and within 15% in each cell. They stand 1.06 K apart, 0.047 apart in the middle air, and 6.3% and 21.9% apart in the northern and the southern cell: the surface and the middle air exceed their bounds, the cells exceed theirs in the southern cell, and the forms part. They still part as at T21 where they stand more than 1.41 K apart in year 10, half the T21 difference, and 1.06 K lies below that. The outcome is the rules' grade `between`: prediction 1 holds and the bounds of agreement fail, so the finer grid reduces the dependence on the diffusion's times and keeps a part of it, and the rules name the fourth run of the sizing note's risk 4 as the reading that would separate the grid from the diffusion. Between the stated times and PlaSim's conversion the difference of year 10 falls from 2.82 K at T21 to 1.06 K, 38% of it, and the middle air's from 0.124 to 0.047. Between ten times and PlaSim's conversion it rises from 0.28 K to 1.25 K, so that at T42 the ten-fold times hold 1.18 of the stated times' cooling of year 10, where at T21 they hold 0.10. With the forms apart, the three T42 runs give no reference climate, and the rule by which the finer run sides with a T21 form, written for forms that agree, gives no siding; its readings are stated below beside that limit. The grade belongs to year 10. In year 7, the rules' window for a chain that ends early, the two forms stand 1.14 K apart against a bound of 0.82 K, so a chain ended there would have read the forms as parting as at T21: the T42 difference reaches its largest value, 1.45 K, in year 4, while the T21 difference grows through year 10.",
+  "the_t21_partners_formed_again_by_the_same_routines": {
+   "year_10_surface_k": {
+    "pbl_dyn": 297.52,
+    "both10_dyn": 297.24,
+    "nofactors_dyn": 294.69
+   },
+   "year_10_net_flux_w_m2": {
+    "pbl_dyn": -1.51,
+    "both10_dyn": -1.61,
+    "nofactors_dyn": -3.83
+   },
+   "year_10_relative_humidity_sigma_0437": {
+    "pbl_dyn": 0.501,
+    "both10_dyn": 0.483,
+    "nofactors_dyn": 0.377
+   },
+   "year_10_cells_north_south_1e9_kg_s": {
+    "pbl_dyn": [
+     50.9,
+     52.6
+    ],
+    "both10_dyn": [
+     55.8,
+     57.7
+    ],
+    "nofactors_dyn": [
+     67.5,
+     78.4
+    ]
+   },
+   "years_6_to_10_tail_ratio_sigma_021_044_086": {
+    "pbl_dyn": [
+     0.631,
+     0.669,
+     0.828
+    ],
+    "both10_dyn": [
+     0.496,
+     0.57,
+     0.716
+    ],
+    "nofactors_dyn": [
+     0.136,
+     0.223,
+     0.312
+    ]
+   }
+  }
+ },
+ "years_9_and_10": {
+  "tag": "[calc]",
+  "by_run": {
+   "spinup": {
+    "surface_temperature_k": 291.0362,
+    "net_flux_top_w_m2": 1.6259,
+    "absorbed_sunlight_w_m2": 215.0204,
+    "outgoing_infrared_w_m2": 213.3946,
+    "clear_sky_outgoing_infrared_w_m2": 232.7101,
+    "clear_sky_absorbed_sunlight_w_m2": 243.1582,
+    "cloud_longwave_effect_w_m2": 19.3156,
+    "cloud_shortwave_effect_w_m2": -28.1378,
+    "cloud_cover": 0.5249,
+    "cloud_cover_above_sigma_04": 0.46,
+    "vapour_column_kg_m2": 120.6915,
+    "rain_mm_day": 1.9105,
+    "evaporation_mm_day": 1.918,
+    "surface_net_heat_w_m2": 0.7937,
+    "surface_temperature_k_land": 288.2502,
+    "surface_temperature_k_sea": 295.5024,
+    "relative_humidity_sigma_0317": 0.4316,
+    "relative_humidity_sigma_0437": 0.3381,
+    "relative_humidity_sigma_0567": 0.4127,
+    "northern_cell_1e9_kg_s": 88.6279,
+    "southern_cell_1e9_kg_s": 84.0244,
+    "convective_rain_mm_day": 1.2423,
+    "sea_ice_cover_of_the_sea": 0.0,
+    "rain_mm_day_land": 1.9062,
+    "rain_mm_day_sea": 1.9175,
+    "evaporation_mm_day_land": 1.5168,
+    "evaporation_mm_day_sea": 2.5613,
+    "share_of_the_rain_outside_the_convection_scheme": 0.3498,
+    "temperature_by_level_k": [
+     152.196532,
+     176.352386,
+     203.881286,
+     227.809092,
+     247.812416,
+     262.688594,
+     272.196268,
+     277.510759,
+     280.743241,
+     283.070498,
+     285.100197,
+     286.90258,
+     288.326861,
+     289.390498,
+     289.638945
+    ],
+    "cloud_cover_by_level": [
+     0.012973,
+     0.254597,
+     0.22356,
+     0.06014,
+     0.020675,
+     0.00575,
+     0.004582,
+     0.02199,
+     0.027605,
+     0.025902,
+     0.024122,
+     0.027201,
+     0.009501,
+     0.002844,
+     0.007241
+    ],
+    "relative_humidity_by_level": [
+     0.163249,
+     0.541821,
+     0.553498,
+     0.431642,
+     0.338083,
+     0.412712,
+     0.479696,
+     0.5276,
+     0.534044,
+     0.548309,
+     0.592836,
+     0.663329,
+     0.692563,
+     0.697256,
+     0.714952
+    ]
+   },
+   "t42_plasim": {
+    "surface_temperature_k": 292.265,
+    "net_flux_top_w_m2": 0.6068,
+    "absorbed_sunlight_w_m2": 215.4796,
+    "outgoing_infrared_w_m2": 214.8728,
+    "clear_sky_outgoing_infrared_w_m2": 234.0756,
+    "clear_sky_absorbed_sunlight_w_m2": 243.4104,
+    "cloud_longwave_effect_w_m2": 19.2028,
+    "cloud_shortwave_effect_w_m2": -27.9308,
+    "cloud_cover": 0.5062,
+    "cloud_cover_above_sigma_04": 0.4408,
+    "vapour_column_kg_m2": 133.3758,
+    "rain_mm_day": 1.9929,
+    "evaporation_mm_day": 1.9985,
+    "surface_net_heat_w_m2": 0.3351,
+    "surface_temperature_k_land": 289.5844,
+    "surface_temperature_k_sea": 296.5622,
+    "relative_humidity_sigma_0317": 0.4257,
+    "relative_humidity_sigma_0437": 0.3554,
+    "relative_humidity_sigma_0567": 0.4304,
+    "northern_cell_1e9_kg_s": 87.0682,
+    "southern_cell_1e9_kg_s": 73.7478,
+    "convective_rain_mm_day": 1.3372,
+    "sea_ice_cover_of_the_sea": 0.0,
+    "rain_mm_day_land": 2.022,
+    "rain_mm_day_sea": 1.9462,
+    "evaporation_mm_day_land": 1.5727,
+    "evaporation_mm_day_sea": 2.6811,
+    "share_of_the_rain_outside_the_convection_scheme": 0.329,
+    "temperature_by_level_k": [
+     154.023519,
+     178.073541,
+     205.640138,
+     229.680936,
+     249.52568,
+     264.165411,
+     273.447524,
+     278.603722,
+     281.774707,
+     284.071371,
+     286.080611,
+     287.871067,
+     289.310674,
+     290.420089,
+     290.745458
+    ],
+    "cloud_cover_by_level": [
+     0.012826,
+     0.242809,
+     0.211568,
+     0.056912,
+     0.019306,
+     0.004641,
+     0.003765,
+     0.022197,
+     0.028368,
+     0.027725,
+     0.024766,
+     0.027186,
+     0.008764,
+     0.002746,
+     0.006284
+    ],
+    "relative_humidity_by_level": [
+     0.170866,
+     0.52871,
+     0.549659,
+     0.425674,
+     0.355386,
+     0.430354,
+     0.493128,
+     0.545814,
+     0.553221,
+     0.561764,
+     0.600872,
+     0.668724,
+     0.696784,
+     0.699669,
+     0.715084
+    ]
+   },
+   "t42_ten": {
+    "surface_temperature_k": 291.0154,
+    "net_flux_top_w_m2": 0.5136,
+    "absorbed_sunlight_w_m2": 214.9712,
+    "outgoing_infrared_w_m2": 214.4576,
+    "clear_sky_outgoing_infrared_w_m2": 233.4048,
+    "clear_sky_absorbed_sunlight_w_m2": 243.2098,
+    "cloud_longwave_effect_w_m2": 18.9471,
+    "cloud_shortwave_effect_w_m2": -28.2386,
+    "cloud_cover": 0.4956,
+    "cloud_cover_above_sigma_04": 0.433,
+    "vapour_column_kg_m2": 121.4977,
+    "rain_mm_day": 1.9079,
+    "evaporation_mm_day": 1.9128,
+    "surface_net_heat_w_m2": 0.2786,
+    "surface_temperature_k_land": 288.2062,
+    "surface_temperature_k_sea": 295.519,
+    "relative_humidity_sigma_0317": 0.3847,
+    "relative_humidity_sigma_0437": 0.3115,
+    "relative_humidity_sigma_0567": 0.4232,
+    "northern_cell_1e9_kg_s": 89.6204,
+    "southern_cell_1e9_kg_s": 77.3386,
+    "convective_rain_mm_day": 1.2723,
+    "sea_ice_cover_of_the_sea": 0.0,
+    "rain_mm_day_land": 1.8963,
+    "rain_mm_day_sea": 1.9263,
+    "evaporation_mm_day_land": 1.5097,
+    "evaporation_mm_day_sea": 2.5589,
+    "share_of_the_rain_outside_the_convection_scheme": 0.3331,
+    "temperature_by_level_k": [
+     152.70024,
+     176.202009,
+     203.477652,
+     227.48509,
+     247.55219,
+     262.432861,
+     272.013808,
+     277.313594,
+     280.538121,
+     282.868285,
+     284.90613,
+     286.725586,
+     288.181697,
+     289.280244,
+     289.556269
+    ],
+    "cloud_cover_by_level": [
+     0.014511,
+     0.250984,
+     0.197892,
+     0.055899,
+     0.020286,
+     0.005566,
+     0.004313,
+     0.022342,
+     0.030367,
+     0.029594,
+     0.027182,
+     0.029759,
+     0.009736,
+     0.002647,
+     0.00697
+    ],
+    "relative_humidity_by_level": [
+     0.175851,
+     0.552016,
+     0.546542,
+     0.384671,
+     0.311459,
+     0.423247,
+     0.486444,
+     0.544142,
+     0.55252,
+     0.563195,
+     0.60629,
+     0.677591,
+     0.703844,
+     0.704556,
+     0.720936
+    ]
+   },
+   "t42_stated": {
+    "surface_temperature_k": 291.2369,
+    "net_flux_top_w_m2": 0.2963,
+    "absorbed_sunlight_w_m2": 214.1276,
+    "outgoing_infrared_w_m2": 213.8314,
+    "clear_sky_outgoing_infrared_w_m2": 233.8793,
+    "clear_sky_absorbed_sunlight_w_m2": 243.2332,
+    "cloud_longwave_effect_w_m2": 20.048,
+    "cloud_shortwave_effect_w_m2": -29.1056,
+    "cloud_cover": 0.4782,
+    "cloud_cover_above_sigma_04": 0.4234,
+    "vapour_column_kg_m2": 124.0202,
+    "rain_mm_day": 1.7934,
+    "evaporation_mm_day": 1.7957,
+    "surface_net_heat_w_m2": 0.3339,
+    "surface_temperature_k_land": 288.5033,
+    "surface_temperature_k_sea": 295.6191,
+    "relative_humidity_sigma_0317": 0.3565,
+    "relative_humidity_sigma_0437": 0.3101,
+    "relative_humidity_sigma_0567": 0.4588,
+    "northern_cell_1e9_kg_s": 79.8343,
+    "southern_cell_1e9_kg_s": 87.8288,
+    "convective_rain_mm_day": 1.3064,
+    "sea_ice_cover_of_the_sea": 0.0,
+    "rain_mm_day_land": 1.82,
+    "rain_mm_day_sea": 1.7506,
+    "evaporation_mm_day_land": 1.3148,
+    "evaporation_mm_day_sea": 2.5667,
+    "share_of_the_rain_outside_the_convection_scheme": 0.2716,
+    "temperature_by_level_k": [
+     153.782779,
+     176.036947,
+     203.202206,
+     227.297303,
+     247.380054,
+     262.198633,
+     271.870883,
+     277.181817,
+     280.408453,
+     282.756089,
+     284.832425,
+     286.700367,
+     288.208959,
+     289.369694,
+     289.69229
+    ],
+    "cloud_cover_by_level": [
+     0.01833,
+     0.249312,
+     0.186771,
+     0.067381,
+     0.021956,
+     0.005661,
+     0.003991,
+     0.026287,
+     0.035563,
+     0.032089,
+     0.030714,
+     0.033518,
+     0.007939,
+     0.002041,
+     0.006406
+    ],
+    "relative_humidity_by_level": [
+     0.211152,
+     0.563226,
+     0.542797,
+     0.356542,
+     0.310121,
+     0.458774,
+     0.50849,
+     0.558058,
+     0.574306,
+     0.58369,
+     0.622002,
+     0.686437,
+     0.705804,
+     0.700844,
+     0.715691
+    ]
+   },
+   "pbl_dyn": {
+    "surface_temperature_k": 297.612,
+    "net_flux_top_w_m2": -1.5666,
+    "absorbed_sunlight_w_m2": 213.1781,
+    "outgoing_infrared_w_m2": 214.7447,
+    "clear_sky_outgoing_infrared_w_m2": 237.9212,
+    "clear_sky_absorbed_sunlight_w_m2": 244.0981,
+    "cloud_longwave_effect_w_m2": 23.1765,
+    "cloud_shortwave_effect_w_m2": -30.9201,
+    "cloud_cover": 0.4979,
+    "cloud_cover_above_sigma_04": 0.4343,
+    "vapour_column_kg_m2": 208.891,
+    "rain_mm_day": 2.3444,
+    "evaporation_mm_day": 2.3335,
+    "surface_net_heat_w_m2": -0.6854,
+    "surface_temperature_k_land": 295.5203,
+    "surface_temperature_k_sea": 300.9674,
+    "relative_humidity_sigma_0317": 0.459,
+    "relative_humidity_sigma_0437": 0.5023,
+    "relative_humidity_sigma_0567": 0.5333,
+    "northern_cell_1e9_kg_s": 51.4801,
+    "southern_cell_1e9_kg_s": 52.87,
+    "convective_rain_mm_day": 1.8082,
+    "sea_ice_cover_of_the_sea": 0.0,
+    "rain_mm_day_land": 2.5647,
+    "rain_mm_day_sea": 1.991,
+    "evaporation_mm_day_land": 1.8742,
+    "evaporation_mm_day_sea": 3.0701,
+    "share_of_the_rain_outside_the_convection_scheme": 0.2287,
+    "temperature_by_level_k": [
+     162.678717,
+     186.157287,
+     213.768791,
+     237.979828,
+     256.84363,
+     270.4008,
+     278.598716,
+     283.173537,
+     286.034111,
+     288.183186,
+     290.140682,
+     291.996504,
+     293.602587,
+     294.995253,
+     295.70702
+    ],
+    "cloud_cover_by_level": [
+     0.017767,
+     0.239912,
+     0.19851,
+     0.063268,
+     0.01894,
+     0.002308,
+     0.002687,
+     0.020431,
+     0.040421,
+     0.040335,
+     0.033609,
+     0.028507,
+     0.007718,
+     0.002089,
+     0.004531
+    ],
+    "relative_humidity_by_level": [
+     0.257093,
+     0.541644,
+     0.554458,
+     0.458952,
+     0.50229,
+     0.533281,
+     0.578461,
+     0.625746,
+     0.645514,
+     0.646633,
+     0.665285,
+     0.705042,
+     0.714581,
+     0.702309,
+     0.708869
+    ]
+   },
+   "both10_dyn": {
+    "surface_temperature_k": 297.3444,
+    "net_flux_top_w_m2": -1.6127,
+    "absorbed_sunlight_w_m2": 213.21,
+    "outgoing_infrared_w_m2": 214.8226,
+    "clear_sky_outgoing_infrared_w_m2": 237.602,
+    "clear_sky_absorbed_sunlight_w_m2": 244.0454,
+    "cloud_longwave_effect_w_m2": 22.7794,
+    "cloud_shortwave_effect_w_m2": -30.8354,
+    "cloud_cover": 0.4887,
+    "cloud_cover_above_sigma_04": 0.4255,
+    "vapour_column_kg_m2": 203.7862,
+    "rain_mm_day": 2.283,
+    "evaporation_mm_day": 2.2728,
+    "surface_net_heat_w_m2": -0.7226,
+    "surface_temperature_k_land": 295.2378,
+    "surface_temperature_k_sea": 300.7237,
+    "relative_humidity_sigma_0317": 0.443,
+    "relative_humidity_sigma_0437": 0.4865,
+    "relative_humidity_sigma_0567": 0.5303,
+    "northern_cell_1e9_kg_s": 55.984,
+    "southern_cell_1e9_kg_s": 57.7792,
+    "convective_rain_mm_day": 1.7774,
+    "sea_ice_cover_of_the_sea": 0.0,
+    "rain_mm_day_land": 2.4945,
+    "rain_mm_day_sea": 1.9437,
+    "evaporation_mm_day_land": 1.7811,
+    "evaporation_mm_day_sea": 3.0616,
+    "share_of_the_rain_outside_the_convection_scheme": 0.2215,
+    "temperature_by_level_k": [
+     162.143715,
+     185.433122,
+     212.972543,
+     237.247923,
+     256.207815,
+     269.900868,
+     278.170708,
+     282.76863,
+     285.66196,
+     287.828743,
+     289.80822,
+     291.69659,
+     293.31189,
+     294.695455,
+     295.401365
+    ],
+    "cloud_cover_by_level": [
+     0.017637,
+     0.235711,
+     0.194549,
+     0.062429,
+     0.018133,
+     0.002087,
+     0.002459,
+     0.022496,
+     0.043203,
+     0.041548,
+     0.033355,
+     0.028663,
+     0.006914,
+     0.001845,
+     0.003861
+    ],
+    "relative_humidity_by_level": [
+     0.256319,
+     0.542633,
+     0.555659,
+     0.443042,
+     0.486469,
+     0.530253,
+     0.581682,
+     0.63167,
+     0.651915,
+     0.65326,
+     0.669691,
+     0.70674,
+     0.715105,
+     0.702158,
+     0.708183
+    ]
+   },
+   "nofactors_dyn": {
+    "surface_temperature_k": 294.9836,
+    "net_flux_top_w_m2": -3.9617,
+    "absorbed_sunlight_w_m2": 211.4303,
+    "outgoing_infrared_w_m2": 215.392,
+    "clear_sky_outgoing_infrared_w_m2": 236.8223,
+    "clear_sky_absorbed_sunlight_w_m2": 243.5971,
+    "cloud_longwave_effect_w_m2": 21.4303,
+    "cloud_shortwave_effect_w_m2": -32.1668,
+    "cloud_cover": 0.4825,
+    "cloud_cover_above_sigma_04": 0.4166,
+    "vapour_column_kg_m2": 165.0781,
+    "rain_mm_day": 1.994,
+    "evaporation_mm_day": 1.9737,
+    "surface_net_heat_w_m2": -1.7458,
+    "surface_temperature_k_land": 292.7074,
+    "surface_temperature_k_sea": 298.6349,
+    "relative_humidity_sigma_0317": 0.3863,
+    "relative_humidity_sigma_0437": 0.3823,
+    "relative_humidity_sigma_0567": 0.4806,
+    "northern_cell_1e9_kg_s": 67.6261,
+    "southern_cell_1e9_kg_s": 76.9421,
+    "convective_rain_mm_day": 1.5182,
+    "sea_ice_cover_of_the_sea": 0.0,
+    "rain_mm_day_land": 2.1191,
+    "rain_mm_day_sea": 1.7933,
+    "evaporation_mm_day_land": 1.4102,
+    "evaporation_mm_day_sea": 2.8777,
+    "share_of_the_rain_outside_the_convection_scheme": 0.2386,
+    "temperature_by_level_k": [
+     159.189866,
+     181.449096,
+     208.39282,
+     232.737866,
+     252.309381,
+     266.571527,
+     275.471043,
+     280.291532,
+     283.316599,
+     285.573356,
+     287.650009,
+     289.573195,
+     291.179852,
+     292.502069,
+     293.071618
+    ],
+    "cloud_cover_by_level": [
+     0.018245,
+     0.232553,
+     0.194995,
+     0.069908,
+     0.020372,
+     0.003668,
+     0.002826,
+     0.035598,
+     0.049157,
+     0.039401,
+     0.032144,
+     0.032771,
+     0.007179,
+     0.001688,
+     0.005903
+    ],
+    "relative_humidity_by_level": [
+     0.249083,
+     0.552341,
+     0.562588,
+     0.386271,
+     0.382267,
+     0.48059,
+     0.548353,
+     0.619752,
+     0.641019,
+     0.642097,
+     0.658903,
+     0.701401,
+     0.711732,
+     0.699915,
+     0.708479
+    ]
+   }
+  },
+  "sigma": [
+   0.0383,
+   0.1191,
+   0.21085,
+   0.31685,
+   0.4368,
+   0.5668,
+   0.68575,
+   0.768,
+   0.81815,
+   0.85495,
+   0.88915,
+   0.9238,
+   0.9538,
+   0.97745,
+   0.99415
+  ],
+  "reading": "Over years 9 and 10 `t42_ten` stands 1.25 K and `t42_stated` 1.03 K below `t42_plasim`, with 11.9 and 9.4 kg/m2 less vapour, 4.3% and 10.0% less rain and 0.011 and 0.028 less cloud cover. `t42_stated` absorbs 1.35 W/m2 less sunlight than `t42_plasim` through a cloud's shortwave effect 1.17 W/m2 stronger, and `t42_ten` 0.51 W/m2 less. Beside the T21 forms every T42 form is colder and drier: the T42 surfaces of year 10 read 291.04 to 292.29 K where the T21 forms read 294.69 to 297.52 K, the vapour columns 121 to 133 kg/m2 where T21 holds 165 to 209, and the rain 1.79 to 1.99 mm/day where T21 holds 1.99 to 2.34. `t42_plasim` sends out as much infrared as `pbl_dyn` (214.87 beside 214.74 W/m2) from a surface 5.35 K colder, with a cloud's longwave effect 3.97 W/m2 weaker, and absorbs 2.30 W/m2 more sunlight. The share of the rain that falls outside the convection scheme reads 0.33, 0.33 and 0.27 at T42 and 0.23, 0.22 and 0.24 at T21."
+ },
+ "the_middle_air_and_the_cells": {
+  "tag": "[calc; int]",
+  "reading": "At T42 the middle air of year 10 reads 0.356, 0.314 and 0.309 at 27.32, ten and one times the statement, so the two forms under patch 23's conversion stand 0.005 apart and 0.042 and 0.047 below PlaSim's conversion; prediction 3 holds (below 0.06). The cells read 86.3 and 73.1, 88.5 and 78.1, and 80.9 and 89.1 x 10^9 kg/s. Those of `t42_ten` stand 2.6% and 6.8% above those of `t42_plasim`. Those of `t42_stated` still move: its northern cell grows from 62 in year 1 to 81 in year 10, passing 84 in year 8, and its southern from 73 in year 3 to 89, so that prediction 4 fails by the southern cell (+21.9% against a bound of 20%) in a year in which that cell gains 2.5 x 10^9 kg/s. By the thresholds of the siding rule each T42 form taken alone stands on the stated times' side: its middle air reads below 0.43 (0.356, 0.314, 0.309) and each of its cells above 60 x 10^9 kg/s (73.1 to 89.1). The three forms' mean, 0.326 with cells of 85.2 and 80.1, lies beyond the T21 form at the stated times (0.377; 67.5 and 78.4) and far from the weaker pair (0.501 and 0.483; 50.9 to 57.7). Prediction 8 fails. It expected the finer runs beside the weaker pair on the ground that a diffusion which leaves T21's scales nearly free stands nearest T21's weakest damping; all three T42 forms damp the vorticity at wavenumber 21 over 219 days or longer, and all three hold the dry middle air and the strong cells that set the stated times apart at T21. With each T42 surface 2.4 to 6.5 K below each T21 form's, the T42 state stands away from all three T21 forms, the outcome the rules' last clause names: colder than each, and past the stated times' form in the middle air and the cells. The colder state limits that comparison, and the T21 runs size the limit. Within each T21 run the cells strengthen and the middle air dries as the surface cools through its ten years. Each run's least-squares line of a reading on its yearly surface temperature, extended to the year-10 surface of its T42 partner, gives: At the stated times the T42 run stands on its T21 partner's lines: 0.309 beside 0.313 in the middle air, and 80.9 and 89.1 beside 83.8 and 89.2 in the cells. Under PlaSim's conversion and at ten times the T42 cells stand 6 to 14 x 10^9 kg/s and 0 to 10 above the partners' lines, and the middle air 0.12 and 0.11 below them. By this sizing the colder state accounts for the greater part of the cells' strength at T42 in each form, and for the middle air at the stated times alone: under the two slower dampings the T42 middle air is drier than the colder surface gives by the T21 lines, by about the 0.12 that parts the stated times from PlaSim's conversion at T21. The lines are extended 3.5 to 6.2 K beyond the years they were drawn from, on runs in which the years and the cooling move together, so the sizing ranks the readings and fixes no number.",
+  "the_t21_runs_own_lines_extended_to_the_t42_surface": {
+   "t42_plasim": {
+    "t21_partner": "pbl_dyn",
+    "t42_surface_year_10_k": 292.293,
+    "t21_surface_years_1_and_10_k": [
+     300.605,
+     297.515
+    ],
+    "kelvin_beyond_the_t21_runs_coldest_year": 5.222,
+    "relative_humidity_sigma_0437": {
+     "per_kelvin": 0.0066,
+     "correlation": 0.899,
+     "at_the_t42_surface": 0.4709,
+     "t42_year_10": 0.3557,
+     "t21_year_10": 0.5012
+    },
+    "northern_cell_1e9_kg_s": {
+     "per_kelvin": -4.0335,
+     "correlation": -0.957,
+     "at_the_t42_surface": 72.7372,
+     "t42_year_10": 86.3389,
+     "t21_year_10": 50.9274
+    },
+    "southern_cell_1e9_kg_s": {
+     "per_kelvin": -2.688,
+     "correlation": -0.913,
+     "at_the_t42_surface": 67.3679,
+     "t42_year_10": 73.1178,
+     "t21_year_10": 52.6171
+    }
+   },
+   "t42_ten": {
+    "t21_partner": "both10_dyn",
+    "t42_surface_year_10_k": 291.039,
+    "t21_surface_years_1_and_10_k": [
+     300.67,
+     297.239
+    ],
+    "kelvin_beyond_the_t21_runs_coldest_year": 6.2,
+    "relative_humidity_sigma_0437": {
+     "per_kelvin": 0.0099,
+     "correlation": 0.971,
+     "at_the_t42_surface": 0.4235,
+     "t42_year_10": 0.3137,
+     "t21_year_10": 0.4834
+    },
+    "northern_cell_1e9_kg_s": {
+     "per_kelvin": -3.5739,
+     "correlation": -0.967,
+     "at_the_t42_surface": 78.3413,
+     "t42_year_10": 88.5417,
+     "t21_year_10": 55.8424
+    },
+    "southern_cell_1e9_kg_s": {
+     "per_kelvin": -3.166,
+     "correlation": -0.98,
+     "at_the_t42_surface": 77.8578,
+     "t42_year_10": 78.0645,
+     "t21_year_10": 57.7483
+    }
+   },
+   "t42_stated": {
+    "t21_partner": "nofactors_dyn",
+    "t42_surface_year_10_k": 291.233,
+    "t21_surface_years_1_and_10_k": [
+     300.762,
+     294.694
+    ],
+    "kelvin_beyond_the_t21_runs_coldest_year": 3.461,
+    "relative_humidity_sigma_0437": {
+     "per_kelvin": 0.0182,
+     "correlation": 0.988,
+     "at_the_t42_surface": 0.3128,
+     "t42_year_10": 0.3088,
+     "t21_year_10": 0.3768
+    },
+    "northern_cell_1e9_kg_s": {
+     "per_kelvin": -3.7046,
+     "correlation": -0.921,
+     "at_the_t42_surface": 83.8148,
+     "t42_year_10": 80.8606,
+     "t21_year_10": 67.527
+    },
+    "southern_cell_1e9_kg_s": {
+     "per_kelvin": -2.7574,
+     "correlation": -0.903,
+     "at_the_t42_surface": 89.1708,
+     "t42_year_10": 89.1017,
+     "t21_year_10": 78.4214
+    }
+   }
+  }
+ },
+ "the_response": {
+  "tag": "[calc; int]",
+  "what": "between a run's years 1 and 10, formed where the surface moves by half a kelvin or more; the own line is the least-squares line of yearly net flux on yearly surface temperature over years 3 to 10, formed where its slope lies between 0.1 and 3.0 W/m2 per kelvin with a correlation at or below -0.8",
+  "t42_plasim": {
+   "surface_change_first_to_last_year_k": 0.9679,
+   "net_flux_change_w_m2": -0.8344,
+   "clear_sky_outgoing_infrared_change_w_m2": 1.1418,
+   "formed_between_the_two_years": true,
+   "net_flux_gain_per_kelvin_w_m2": 0.8621,
+   "clear_sky_outgoing_infrared_per_kelvin_w_m2": 1.1796,
+   "outgoing_infrared_per_kelvin_w_m2": 1.2908,
+   "own_line_years_3_to_last": {
+    "w_m2_per_k": 0.7537,
+    "correlation": -0.9542,
+    "formed": true,
+    "surface_temperature_at_zero_net_flux_k": 293.117
+   },
+   "clear_sky_line_years_3_to_last_w_m2_per_k": 1.196,
+   "last_year_plus_net_flux_over_106_k": 292.881
+  },
+  "t42_ten": {
+   "surface_change_first_to_last_year_k": -0.0873,
+   "net_flux_change_w_m2": 1.5878,
+   "clear_sky_outgoing_infrared_change_w_m2": -1.1229,
+   "formed_between_the_two_years": false,
+   "own_line_years_3_to_last": {
+    "w_m2_per_k": -2.804,
+    "correlation": 0.7887,
+    "formed": false,
+    "surface_temperature_at_zero_net_flux_k": null
+   },
+   "clear_sky_line_years_3_to_last_w_m2_per_k": -0.7283,
+   "last_year_plus_net_flux_over_106_k": 291.557
+  },
+  "t42_stated": {
+   "surface_change_first_to_last_year_k": 0.3401,
+   "net_flux_change_w_m2": 4.0719,
+   "clear_sky_outgoing_infrared_change_w_m2": -1.6674,
+   "formed_between_the_two_years": false,
+   "own_line_years_3_to_last": {
+    "w_m2_per_k": -0.0707,
+    "correlation": 0.0385,
+    "formed": false,
+    "surface_temperature_at_zero_net_flux_k": null
+   },
+   "clear_sky_line_years_3_to_last_w_m2_per_k": 1.078,
+   "last_year_plus_net_flux_over_106_k": 291.343
+  },
+  "pbl_dyn": {
+   "surface_change_first_to_last_year_k": -3.0896,
+   "net_flux_change_w_m2": 4.2522,
+   "clear_sky_outgoing_infrared_change_w_m2": -4.1351,
+   "formed_between_the_two_years": true,
+   "net_flux_gain_per_kelvin_w_m2": 1.3763,
+   "clear_sky_outgoing_infrared_per_kelvin_w_m2": 1.3384,
+   "outgoing_infrared_per_kelvin_w_m2": 2.284,
+   "own_line_years_3_to_last": {
+    "w_m2_per_k": 1.0552,
+    "correlation": -0.9716,
+    "formed": true,
+    "surface_temperature_at_zero_net_flux_k": 296.3
+   },
+   "clear_sky_line_years_3_to_last_w_m2_per_k": 1.2027,
+   "last_year_plus_net_flux_over_106_k": 296.093
+  },
+  "both10_dyn": {
+   "surface_change_first_to_last_year_k": -3.4317,
+   "net_flux_change_w_m2": 4.4668,
+   "clear_sky_outgoing_infrared_change_w_m2": -4.4226,
+   "formed_between_the_two_years": true,
+   "net_flux_gain_per_kelvin_w_m2": 1.3016,
+   "clear_sky_outgoing_infrared_per_kelvin_w_m2": 1.2888,
+   "outgoing_infrared_per_kelvin_w_m2": 2.1555,
+   "own_line_years_3_to_last": {
+    "w_m2_per_k": 1.1288,
+    "correlation": -0.9806,
+    "formed": true,
+    "surface_temperature_at_zero_net_flux_k": 296.051
+   },
+   "clear_sky_line_years_3_to_last_w_m2_per_k": 1.2759,
+   "last_year_plus_net_flux_over_106_k": 295.716
+  },
+  "nofactors_dyn": {
+   "surface_change_first_to_last_year_k": -6.0673,
+   "net_flux_change_w_m2": 3.4845,
+   "clear_sky_outgoing_infrared_change_w_m2": -6.0479,
+   "formed_between_the_two_years": true,
+   "net_flux_gain_per_kelvin_w_m2": 0.5743,
+   "clear_sky_outgoing_infrared_per_kelvin_w_m2": 0.9968,
+   "outgoing_infrared_per_kelvin_w_m2": 1.291,
+   "own_line_years_3_to_last": {
+    "w_m2_per_k": 0.379,
+    "correlation": -0.9561,
+    "formed": true,
+    "surface_temperature_at_zero_net_flux_k": 284.631
+   },
+   "clear_sky_line_years_3_to_last_w_m2_per_k": 0.9506,
+   "last_year_plus_net_flux_over_106_k": 291.08
+  },
+  "reading": "Only `t42_plasim` forms a response among the T42 runs. Between years 1 and 10 its surface warms 0.97 K while its net flux falls 0.83 W/m2, 0.86 W/m2 per kelvin, and its own line over years 3 to 10 reads 0.75 W/m2 per kelvin (correlation -0.95) with a level of 293.1 K; its clear sky's outgoing infrared rises 1.18 W/m2 per kelvin. `pbl_dyn` reads 1.38 W/m2 per kelvin between its years 1 and 10, 1.06 by its own line with a level of 296.3 K, and 1.34 in the clear sky. In `t42_ten` and `t42_stated` the net flux moves by +1.59 and +4.07 W/m2 between years 1 and 10 while the surface moves by -0.09 and +0.34 K: each run is adjusting to its changed diffusion, its own line stays unformed (correlations of +0.79 and +0.04), and the weak response that marks the stated times at T21 (0.57 W/m2 per kelvin) is left unread at T42. By each run's state of year 10 and the 1.06 W/m2 per kelvin of the T21 line, the three T42 forms head for 292.9, 291.6 and 291.3 K, 1.3 and 1.5 K apart from PlaSim's conversion, where the same arithmetic puts the T21 forms at 296.1, 295.7 and 291.1 K, 0.4 and 5.0 K apart."
+ },
+ "the_winds": {
+  "tag": "[calc]",
+  "restated": {
+   "rows": {
+    "85N": 1,
+    "85S": 62
+   },
+   "record_steps": 298.0,
+   "step_s": 864.0,
+   "sun_circuit_steps": 2953.059,
+   "period_years": 9.426
+  },
+  "polar_wave": {
+   "t42_plasim": {
+    "85N": {
+     "steady_part_m_s": 7.5601,
+     "drifting_part_at_9426_years_m_s": 0.2586,
+     "residual_m_s": 0.2552,
+     "range_of_the_waves_size_m_s": 1.2881,
+     "size_by_year_m_s": [
+      7.474487,
+      7.392003,
+      7.576723,
+      7.388757,
+      7.124125,
+      7.371206,
+      7.775416,
+      8.065778,
+      7.823163,
+      8.526299
+     ]
+    },
+    "85S": {
+     "steady_part_m_s": 7.1899,
+     "drifting_part_at_9426_years_m_s": 0.1423,
+     "residual_m_s": 0.3056,
+     "range_of_the_waves_size_m_s": 1.4446,
+     "size_by_year_m_s": [
+      6.311035,
+      7.109643,
+      7.063136,
+      7.475567,
+      7.546371,
+      7.488073,
+      7.401533,
+      7.410326,
+      7.448832,
+      7.515457
+     ]
+    }
+   },
+   "t42_ten": {
+    "85N": {
+     "steady_part_m_s": 11.3216,
+     "drifting_part_at_9426_years_m_s": 0.203,
+     "residual_m_s": 0.5164,
+     "range_of_the_waves_size_m_s": 2.2388,
+     "size_by_year_m_s": [
+      10.857694,
+      11.334816,
+      12.096054,
+      11.925328,
+      11.467663,
+      10.912344,
+      10.181555,
+      11.571558,
+      11.248334,
+      11.615679
+     ]
+    },
+    "85S": {
+     "steady_part_m_s": 10.1709,
+     "drifting_part_at_9426_years_m_s": 0.0839,
+     "residual_m_s": 0.4791,
+     "range_of_the_waves_size_m_s": 1.9128,
+     "size_by_year_m_s": [
+      9.479604,
+      9.631847,
+      9.79042,
+      11.033907,
+      9.656091,
+      10.666152,
+      10.239594,
+      10.329481,
+      10.335377,
+      10.682455
+     ]
+    }
+   },
+   "t42_stated": {
+    "85N": {
+     "steady_part_m_s": 8.7246,
+     "drifting_part_at_9426_years_m_s": 2.4526,
+     "residual_m_s": 2.6581,
+     "range_of_the_waves_size_m_s": 3.3413,
+     "size_by_year_m_s": [
+      12.648087,
+      13.531538,
+      12.469523,
+      10.987405,
+      11.842875,
+      11.932061,
+      12.024227,
+      13.217336,
+      13.641316,
+      14.578574
+     ]
+    },
+    "85S": {
+     "steady_part_m_s": 9.4949,
+     "drifting_part_at_9426_years_m_s": 1.3783,
+     "residual_m_s": 1.4223,
+     "range_of_the_waves_size_m_s": 3.2901,
+     "size_by_year_m_s": [
+      10.571316,
+      10.927393,
+      11.741217,
+      11.822764,
+      11.157988,
+      12.11925,
+      11.737084,
+      11.695247,
+      11.089869,
+      10.609528
+     ]
+    }
+   },
+   "pbl_dyn": {
+    "86N": {
+     "steady_part_m_s": 8.1036,
+     "drifting_part_at_9426_years_m_s": 0.1788,
+     "residual_m_s": 0.424,
+     "range_of_the_waves_size_m_s": 1.3045
+    },
+    "86S": {
+     "steady_part_m_s": 8.0225,
+     "drifting_part_at_9426_years_m_s": 0.1519,
+     "residual_m_s": 0.4215,
+     "range_of_the_waves_size_m_s": 1.3967
+    }
+   },
+   "both10_dyn": {
+    "86N": {
+     "steady_part_m_s": 8.9757,
+     "drifting_part_at_9426_years_m_s": 0.1388,
+     "residual_m_s": 0.3807,
+     "range_of_the_waves_size_m_s": 1.3505
+    },
+    "86S": {
+     "steady_part_m_s": 8.8505,
+     "drifting_part_at_9426_years_m_s": 0.0688,
+     "residual_m_s": 0.2762,
+     "range_of_the_waves_size_m_s": 0.795
+    }
+   },
+   "nofactors_dyn": {
+    "86N": {
+     "steady_part_m_s": 11.1098,
+     "drifting_part_at_9426_years_m_s": 0.1647,
+     "residual_m_s": 0.5877,
+     "range_of_the_waves_size_m_s": 2.1554
+    },
+    "86S": {
+     "steady_part_m_s": 10.3326,
+     "drifting_part_at_9426_years_m_s": 0.1745,
+     "residual_m_s": 0.5094,
+     "range_of_the_waves_size_m_s": 2.0352
+    }
+   }
+  },
+  "by_run": {
+   "spinup": {
+    "range_of_the_running_yearly_mean": {
+     "cell.diff": 25.6175,
+     "jet.north": 7.6392,
+     "jet.south": 8.4898,
+     "eke.passing.n": 0.2471,
+     "eke.passing.s": 0.2811
+    },
+    "jet_north_least_and_largest_yearly_m_s": [
+     2.362,
+     10.058
+    ]
+   },
+   "t42_plasim": {
+    "range_of_the_running_yearly_mean": {
+     "cell.diff": 5.9455,
+     "jet.north": 1.0187,
+     "jet.south": 1.0156,
+     "eke.passing.n": 0.1765,
+     "eke.passing.s": 0.1243
+    },
+    "jet_north_least_and_largest_yearly_m_s": [
+     10.383,
+     11.334
+    ]
+   },
+   "t42_ten": {
+    "range_of_the_running_yearly_mean": {
+     "cell.diff": 10.3295,
+     "jet.north": 0.9862,
+     "jet.south": 1.5928,
+     "eke.passing.n": 0.2701,
+     "eke.passing.s": 0.1744
+    },
+    "jet_north_least_and_largest_yearly_m_s": [
+     12.146,
+     13.032
+    ]
+   },
+   "t42_stated": {
+    "range_of_the_running_yearly_mean": {
+     "cell.diff": 25.9075,
+     "jet.north": 4.7216,
+     "jet.south": 2.9714,
+     "eke.passing.n": 1.9854,
+     "eke.passing.s": 2.4231
+    },
+    "jet_north_least_and_largest_yearly_m_s": [
+     15.383,
+     20.146
+    ]
+   },
+   "pbl_dyn": {
+    "range_of_the_running_yearly_mean": {
+     "cell.diff": 7.5381,
+     "jet.north": 0.882,
+     "jet.south": 1.2508,
+     "eke.passing.n": 0.2099,
+     "eke.passing.s": 0.1206
+    },
+    "jet_north_least_and_largest_yearly_m_s": [
+     17.883,
+     18.577
+    ]
+   },
+   "both10_dyn": {
+    "range_of_the_running_yearly_mean": {
+     "cell.diff": 5.0111,
+     "jet.north": 0.7492,
+     "jet.south": 0.962,
+     "eke.passing.n": 0.1739,
+     "eke.passing.s": 0.1401
+    },
+    "jet_north_least_and_largest_yearly_m_s": [
+     18.209,
+     18.85
+    ]
+   },
+   "nofactors_dyn": {
+    "range_of_the_running_yearly_mean": {
+     "cell.diff": 12.7381,
+     "jet.north": 3.6807,
+     "jet.south": 4.1739,
+     "eke.passing.n": 0.7122,
+     "eke.passing.s": 0.7798
+    },
+    "jet_north_least_and_largest_yearly_m_s": [
+     17.421,
+     20.762
+    ]
+   }
+  },
+  "reading": "`t42_plasim` and `t42_ten` hold the wave as the T21 runs do, with a part at 9.43 years of 0.08 to 0.26 m/s beside steady parts of 7.2 to 11.3 m/s. In `t42_stated` the fit puts 2.45 and 1.38 m/s at that period and leaves a residual of 2.66 and 1.42 m/s: the wave changes through the run's ten years of adjustment, and a record of ten years leaves a drift at one period inseparable from that change. The jets follow the form more strongly than at T21: the northern jet reads 10.4 to 11.3 m/s in `t42_plasim`, 12.1 to 13.0 in `t42_ten` and 15.4 to 20.1 in `t42_stated`, where the three T21 forms hold 17.4 to 20.8 m/s, and the passing eddies' energy in the north reads 2.63, 3.26 and 5.88 J/kg in year 10 beside 2.22, 2.25 and 3.46 at T21. In `t42_plasim` the jet still gains 1.0 m/s across the ten years; in `t42_stated` it rises 4.8 m/s by year 6 and falls 2.8 m/s by year 10, and the cells' difference ranges over 25.9 x 10^9 kg/s, where `t42_plasim` and `t42_ten` range over 5.9 and 10.3."
+ },
+ "the_spectra": {
+  "tag": "[calc]; the turnover at T42 lies beyond the rules and was formed after the spectra were seen",
+  "levels": {
+   "sigma_0211": 2,
+   "sigma_0437": 4,
+   "sigma_0855": 9
+  },
+  "years_6_to_10": {
+   "t42_plasim": {
+    "years": [
+     6,
+     10
+    ],
+    "truncation": 42,
+    "piled_at": [
+     "sigma_0855"
+    ],
+    "sigma_0211": {
+     "sigma": 0.2109,
+     "tail_ratio_n_18_to_21": 0.5867,
+     "slope_8_to_16": -1.3049,
+     "slope_17_to_21": -0.1482,
+     "e21_over_e20": 0.9921,
+     "humidity_tail_ratio_n_18_to_21": 2.3731,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      690.6759,
+      81.4885,
+      118.9622,
+      15.4755,
+      14.3893,
+      4.2276,
+      3.0009,
+      1.6151,
+      1.0968,
+      0.8687,
+      0.7296,
+      0.6897,
+      0.649,
+      0.6255,
+      0.614,
+      0.6028,
+      0.6024,
+      0.5892,
+      0.5909,
+      0.5857,
+      0.5811,
+      0.5855,
+      0.5773,
+      0.5659,
+      0.5715,
+      0.5628,
+      0.5654,
+      0.5551,
+      0.553,
+      0.5421,
+      0.5385,
+      0.5273,
+      0.5192,
+      0.5083,
+      0.4932,
+      0.4872,
+      0.4768,
+      0.4654,
+      0.459,
+      0.4682,
+      0.4372,
+      0.4326
+     ],
+     "energy_n_8_to_12_j_kg": 0.0513796,
+     "tail_ratio_n_38_to_42": 0.4525,
+     "slope_34_to_42": -0.7087,
+     "slope_22_to_33": -0.2655,
+     "slope_40_to_42": -1.625,
+     "e42_over_e41": 0.9895,
+     "humidity_tail_ratio_n_38_to_42": 7.2301,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "shape_at_n_42": "keeps one slope",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.6591,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 0.0886
+     }
+    },
+    "sigma_0437": {
+     "sigma": 0.4368,
+     "tail_ratio_n_18_to_21": 0.7769,
+     "slope_8_to_16": -0.4708,
+     "slope_17_to_21": -0.209,
+     "e21_over_e20": 0.9821,
+     "humidity_tail_ratio_n_18_to_21": 1.0876,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      316.8593,
+      11.9131,
+      67.0503,
+      3.7284,
+      2.3982,
+      1.8894,
+      1.5285,
+      1.1295,
+      1.0355,
+      0.9654,
+      0.9616,
+      0.908,
+      0.869,
+      0.8203,
+      0.8409,
+      0.8068,
+      0.7985,
+      0.7931,
+      0.7739,
+      0.7772,
+      0.7633,
+      0.7581,
+      0.745,
+      0.7544,
+      0.7453,
+      0.734,
+      0.7297,
+      0.7139,
+      0.7064,
+      0.6928,
+      0.6882,
+      0.6726,
+      0.6672,
+      0.6537,
+      0.6527,
+      0.6255,
+      0.6244,
+      0.6119,
+      0.614,
+      0.6029,
+      0.5257,
+      0.5093
+     ],
+     "energy_n_8_to_12_j_kg": 0.0307264,
+     "tail_ratio_n_38_to_42": 0.5728,
+     "slope_34_to_42": -1.0851,
+     "slope_22_to_33": -0.3267,
+     "slope_40_to_42": -3.4674,
+     "e42_over_e41": 0.9687,
+     "humidity_tail_ratio_n_38_to_42": 1.5002,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "shape_at_n_42": "keeps one slope",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.5771,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 0.1012
+     }
+    },
+    "sigma_0855": {
+     "sigma": 0.8549,
+     "tail_ratio_n_18_to_21": 0.5319,
+     "slope_8_to_16": -1.1272,
+     "slope_17_to_21": -0.5512,
+     "e21_over_e20": 0.9646,
+     "humidity_tail_ratio_n_18_to_21": 0.6477,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      6.5471,
+      5.2518,
+      9.2421,
+      5.4298,
+      2.7701,
+      1.8395,
+      1.5151,
+      1.2376,
+      1.113,
+      1.0404,
+      0.86,
+      0.749,
+      0.6988,
+      0.6688,
+      0.6207,
+      0.5951,
+      0.579,
+      0.5434,
+      0.549,
+      0.5269,
+      0.5083,
+      0.5082,
+      0.5026,
+      0.4909,
+      0.4752,
+      0.4691,
+      0.4698,
+      0.4594,
+      0.4477,
+      0.4456,
+      0.4339,
+      0.4358,
+      0.4297,
+      0.4249,
+      0.4133,
+      0.4056,
+      0.401,
+      0.391,
+      0.386,
+      0.3768,
+      0.3715,
+      0.4195
+     ],
+     "energy_n_8_to_12_j_kg": 0.0315958,
+     "tail_ratio_n_38_to_42": 0.389,
+     "slope_34_to_42": -0.3619,
+     "slope_22_to_33": -0.4274,
+     "slope_40_to_42": 2.1864,
+     "e42_over_e41": 1.129,
+     "humidity_tail_ratio_n_38_to_42": 0.5908,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": true,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": true,
+     "shape_at_n_42": "keeps one slope",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.4763,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 0.1226
+     }
+    }
+   },
+   "t42_ten": {
+    "years": [
+     6,
+     10
+    ],
+    "truncation": 42,
+    "piled_at": [
+     "sigma_0855"
+    ],
+    "sigma_0211": {
+     "sigma": 0.2109,
+     "tail_ratio_n_18_to_21": 0.3638,
+     "slope_8_to_16": -2.1564,
+     "slope_17_to_21": -0.4577,
+     "e21_over_e20": 0.9823,
+     "humidity_tail_ratio_n_18_to_21": 2.1705,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      531.2642,
+      57.7366,
+      103.0143,
+      12.2569,
+      16.8419,
+      4.164,
+      4.0181,
+      1.7073,
+      1.3045,
+      0.8191,
+      0.6363,
+      0.5328,
+      0.4655,
+      0.439,
+      0.4148,
+      0.3981,
+      0.3852,
+      0.3776,
+      0.3698,
+      0.3572,
+      0.3508,
+      0.3486,
+      0.3396,
+      0.3296,
+      0.3188,
+      0.3149,
+      0.3085,
+      0.2981,
+      0.2902,
+      0.2808,
+      0.2668,
+      0.2563,
+      0.2442,
+      0.23,
+      0.2175,
+      0.2097,
+      0.1951,
+      0.183,
+      0.175,
+      0.1672,
+      0.1608,
+      0.1502
+     ],
+     "energy_n_8_to_12_j_kg": 0.0824582,
+     "tail_ratio_n_38_to_42": 0.1672,
+     "slope_34_to_42": -2.0024,
+     "slope_22_to_33": -0.834,
+     "slope_40_to_42": -2.1923,
+     "e42_over_e41": 0.9341,
+     "humidity_tail_ratio_n_38_to_42": 3.6629,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "shape_at_n_42": "keeps one slope",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.5277,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 0.3024
+     }
+    },
+    "sigma_0437": {
+     "sigma": 0.4368,
+     "tail_ratio_n_18_to_21": 0.6285,
+     "slope_8_to_16": -0.8097,
+     "slope_17_to_21": -0.4748,
+     "e21_over_e20": 0.9487,
+     "humidity_tail_ratio_n_18_to_21": 0.9146,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      352.7397,
+      13.6014,
+      90.7735,
+      4.9806,
+      5.3574,
+      2.553,
+      2.4235,
+      1.2182,
+      1.0896,
+      0.9694,
+      0.885,
+      0.8378,
+      0.7923,
+      0.7425,
+      0.7277,
+      0.6912,
+      0.6705,
+      0.6462,
+      0.6388,
+      0.6308,
+      0.5984,
+      0.5968,
+      0.5794,
+      0.5769,
+      0.5491,
+      0.533,
+      0.5217,
+      0.4989,
+      0.4917,
+      0.4702,
+      0.4535,
+      0.4401,
+      0.4244,
+      0.4048,
+      0.39,
+      0.3671,
+      0.3528,
+      0.3417,
+      0.333,
+      0.3261,
+      0.2779,
+      0.2616
+     ],
+     "energy_n_8_to_12_j_kg": 0.0379554,
+     "tail_ratio_n_38_to_42": 0.3081,
+     "slope_34_to_42": -1.92,
+     "slope_22_to_33": -0.8493,
+     "slope_40_to_42": -4.5255,
+     "e42_over_e41": 0.9414,
+     "humidity_tail_ratio_n_38_to_42": 0.8284,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "shape_at_n_42": "falls off early",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.4816,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 0.3314
+     }
+    },
+    "sigma_0855": {
+     "sigma": 0.8549,
+     "tail_ratio_n_18_to_21": 0.4921,
+     "slope_8_to_16": -1.256,
+     "slope_17_to_21": -0.6552,
+     "e21_over_e20": 0.9406,
+     "humidity_tail_ratio_n_18_to_21": 0.6097,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      8.0616,
+      5.3912,
+      8.6455,
+      5.9759,
+      3.2308,
+      1.7532,
+      1.5348,
+      1.2527,
+      1.1743,
+      1.0244,
+      0.8304,
+      0.7181,
+      0.6629,
+      0.6525,
+      0.5792,
+      0.5668,
+      0.5321,
+      0.5115,
+      0.5117,
+      0.487,
+      0.4581,
+      0.4476,
+      0.4432,
+      0.4429,
+      0.4129,
+      0.414,
+      0.4055,
+      0.3898,
+      0.376,
+      0.3667,
+      0.3564,
+      0.3517,
+      0.3343,
+      0.3248,
+      0.3077,
+      0.2972,
+      0.285,
+      0.2728,
+      0.26,
+      0.2488,
+      0.2395,
+      0.2633
+     ],
+     "energy_n_8_to_12_j_kg": 0.0335187,
+     "tail_ratio_n_38_to_42": 0.2569,
+     "slope_34_to_42": -1.2969,
+     "slope_22_to_33": -0.7315,
+     "slope_40_to_42": 1.1555,
+     "e42_over_e41": 1.0994,
+     "humidity_tail_ratio_n_38_to_42": 0.3213,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": true,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": true,
+     "shape_at_n_42": "keeps one slope",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.4093,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 0.3899
+     }
+    }
+   },
+   "t42_stated": {
+    "years": [
+     6,
+     10
+    ],
+    "truncation": 42,
+    "piled_at": [],
+    "sigma_0211": {
+     "sigma": 0.2109,
+     "tail_ratio_n_18_to_21": 0.1528,
+     "slope_8_to_16": -2.9882,
+     "slope_17_to_21": -1.9355,
+     "e21_over_e20": 0.9213,
+     "humidity_tail_ratio_n_18_to_21": 1.3917,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      318.9126,
+      22.6538,
+      67.3024,
+      7.9226,
+      15.6845,
+      3.8842,
+      3.8158,
+      1.6581,
+      1.389,
+      0.8566,
+      0.6186,
+      0.4777,
+      0.3833,
+      0.3235,
+      0.2623,
+      0.2315,
+      0.1966,
+      0.1784,
+      0.158,
+      0.143,
+      0.1318,
+      0.1222,
+      0.1092,
+      0.1001,
+      0.0901,
+      0.0783,
+      0.0687,
+      0.0595,
+      0.0505,
+      0.043,
+      0.0351,
+      0.029,
+      0.0233,
+      0.0192,
+      0.0156,
+      0.0127,
+      0.0106,
+      0.0087,
+      0.0072,
+      0.0063,
+      0.0062,
+      0.0047
+     ],
+     "energy_n_8_to_12_j_kg": 0.220454,
+     "tail_ratio_n_38_to_42": 0.0066,
+     "slope_34_to_42": -6.4298,
+     "slope_22_to_33": -4.0252,
+     "slope_40_to_42": -5.829,
+     "e42_over_e41": 0.7624,
+     "humidity_tail_ratio_n_38_to_42": 0.1559,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "shape_at_n_42": "falls off early",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.2006,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 7.954
+     }
+    },
+    "sigma_0437": {
+     "sigma": 0.4368,
+     "tail_ratio_n_18_to_21": 0.2641,
+     "slope_8_to_16": -2.216,
+     "slope_17_to_21": -1.5364,
+     "e21_over_e20": 0.9366,
+     "humidity_tail_ratio_n_18_to_21": 0.6132,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      269.2141,
+      28.3552,
+      78.5229,
+      6.0501,
+      10.6062,
+      3.9751,
+      3.346,
+      1.5762,
+      1.2452,
+      0.8913,
+      0.6929,
+      0.5945,
+      0.4936,
+      0.429,
+      0.3887,
+      0.3511,
+      0.3229,
+      0.2972,
+      0.2743,
+      0.2503,
+      0.2345,
+      0.2205,
+      0.1994,
+      0.1832,
+      0.1651,
+      0.1463,
+      0.1305,
+      0.1149,
+      0.1018,
+      0.087,
+      0.074,
+      0.0632,
+      0.0533,
+      0.0454,
+      0.0379,
+      0.0321,
+      0.0272,
+      0.0233,
+      0.0204,
+      0.0187,
+      0.0147,
+      0.0118
+     ],
+     "energy_n_8_to_12_j_kg": 0.0893299,
+     "tail_ratio_n_38_to_42": 0.0178,
+     "slope_34_to_42": -6.0573,
+     "slope_22_to_33": -3.4672,
+     "slope_40_to_42": -9.3768,
+     "e42_over_e41": 0.807,
+     "humidity_tail_ratio_n_38_to_42": 0.0527,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "shape_at_n_42": "falls off early",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.2034,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 7.8449
+     }
+    },
+    "sigma_0855": {
+     "sigma": 0.8549,
+     "tail_ratio_n_18_to_21": 0.4064,
+     "slope_8_to_16": -1.4479,
+     "slope_17_to_21": -1.0384,
+     "e21_over_e20": 0.9382,
+     "humidity_tail_ratio_n_18_to_21": 0.5433,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      9.0528,
+      8.0679,
+      8.3077,
+      4.6585,
+      2.6119,
+      1.8805,
+      1.5922,
+      1.2551,
+      1.1874,
+      1.0387,
+      0.8076,
+      0.7111,
+      0.6393,
+      0.5925,
+      0.5329,
+      0.4992,
+      0.4713,
+      0.435,
+      0.4175,
+      0.3989,
+      0.3742,
+      0.355,
+      0.3268,
+      0.3156,
+      0.284,
+      0.2599,
+      0.237,
+      0.2152,
+      0.1898,
+      0.1691,
+      0.1497,
+      0.1315,
+      0.1171,
+      0.1008,
+      0.0825,
+      0.0732,
+      0.0614,
+      0.0516,
+      0.0435,
+      0.0357,
+      0.0293,
+      0.025
+     ],
+     "energy_n_8_to_12_j_kg": 0.0422643,
+     "tail_ratio_n_38_to_42": 0.037,
+     "slope_34_to_42": -6.5972,
+     "slope_22_to_33": -2.7606,
+     "slope_40_to_42": -7.3095,
+     "e42_over_e41": 0.8542,
+     "humidity_tail_ratio_n_38_to_42": 0.0275,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "shape_at_n_42": "falls off early",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.2062,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 7.74
+     }
+    }
+   },
+   "spinup_years_16_to_20": {
+    "years": [
+     16,
+     20
+    ],
+    "truncation": 42,
+    "piled_at": [
+     "sigma_0211",
+     "sigma_0855"
+    ],
+    "sigma_0211": {
+     "sigma": 0.2109,
+     "tail_ratio_n_18_to_21": 0.7195,
+     "slope_8_to_16": -0.8614,
+     "slope_17_to_21": -0.0437,
+     "e21_over_e20": 0.9894,
+     "humidity_tail_ratio_n_18_to_21": 2.4055,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      658.026,
+      91.3896,
+      93.3243,
+      14.3611,
+      9.2883,
+      3.6771,
+      2.1478,
+      1.4763,
+      0.9994,
+      0.9025,
+      0.8206,
+      0.8013,
+      0.7717,
+      0.744,
+      0.73,
+      0.7232,
+      0.7317,
+      0.7139,
+      0.7209,
+      0.7254,
+      0.7178,
+      0.7195,
+      0.7103,
+      0.7124,
+      0.7058,
+      0.7162,
+      0.7122,
+      0.7102,
+      0.7001,
+      0.6902,
+      0.675,
+      0.6785,
+      0.6677,
+      0.6405,
+      0.6413,
+      0.6284,
+      0.617,
+      0.6054,
+      0.5909,
+      0.5949,
+      0.5436,
+      0.5523
+     ],
+     "energy_n_8_to_12_j_kg": 0.0464172,
+     "tail_ratio_n_38_to_42": 0.5774,
+     "slope_34_to_42": -0.7795,
+     "slope_22_to_33": -0.1667,
+     "slope_40_to_42": -1.5319,
+     "e42_over_e41": 1.016,
+     "humidity_tail_ratio_n_38_to_42": 7.667,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": true,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": true,
+     "shape_at_n_42": "keeps one slope",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.709,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 0.0824
+     }
+    },
+    "sigma_0437": {
+     "sigma": 0.4368,
+     "tail_ratio_n_18_to_21": 0.846,
+     "slope_8_to_16": -0.3595,
+     "slope_17_to_21": -0.1405,
+     "e21_over_e20": 0.9912,
+     "humidity_tail_ratio_n_18_to_21": 1.0995,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      289.8159,
+      12.5547,
+      47.156,
+      3.0988,
+      1.8151,
+      1.6561,
+      1.3345,
+      1.121,
+      1.0286,
+      0.964,
+      0.9591,
+      0.9273,
+      0.9036,
+      0.8734,
+      0.8836,
+      0.8506,
+      0.8563,
+      0.8589,
+      0.8508,
+      0.8409,
+      0.8336,
+      0.8188,
+      0.8216,
+      0.816,
+      0.8086,
+      0.8042,
+      0.7999,
+      0.7874,
+      0.7902,
+      0.7778,
+      0.775,
+      0.7628,
+      0.7559,
+      0.7476,
+      0.7289,
+      0.7202,
+      0.71,
+      0.703,
+      0.6929,
+      0.6865,
+      0.5942,
+      0.5869
+     ],
+     "energy_n_8_to_12_j_kg": 0.0306305,
+     "tail_ratio_n_38_to_42": 0.6527,
+     "slope_34_to_42": -1.062,
+     "slope_22_to_33": -0.2045,
+     "slope_40_to_42": -3.221,
+     "e42_over_e41": 0.9878,
+     "humidity_tail_ratio_n_38_to_42": 1.5346,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "shape_at_n_42": "keeps one slope",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.6148,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 0.095
+     }
+    },
+    "sigma_0855": {
+     "sigma": 0.8549,
+     "tail_ratio_n_18_to_21": 0.5447,
+     "slope_8_to_16": -1.0995,
+     "slope_17_to_21": -0.5806,
+     "e21_over_e20": 0.9554,
+     "humidity_tail_ratio_n_18_to_21": 0.6621,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      5.8405,
+      4.9256,
+      9.8309,
+      5.3297,
+      2.8444,
+      1.8898,
+      1.5697,
+      1.2232,
+      1.1134,
+      1.0596,
+      0.8526,
+      0.7512,
+      0.7131,
+      0.6849,
+      0.6313,
+      0.5946,
+      0.5874,
+      0.5645,
+      0.5598,
+      0.5393,
+      0.5152,
+      0.5135,
+      0.5072,
+      0.5069,
+      0.4828,
+      0.485,
+      0.4854,
+      0.4737,
+      0.4625,
+      0.4623,
+      0.4502,
+      0.4478,
+      0.4463,
+      0.437,
+      0.4282,
+      0.4165,
+      0.4169,
+      0.4028,
+      0.3988,
+      0.3892,
+      0.3848,
+      0.4321
+     ],
+     "energy_n_8_to_12_j_kg": 0.0305325,
+     "tail_ratio_n_38_to_42": 0.4016,
+     "slope_34_to_42": -0.3547,
+     "slope_22_to_33": -0.3688,
+     "slope_40_to_42": 2.133,
+     "e42_over_e41": 1.123,
+     "humidity_tail_ratio_n_38_to_42": 0.5906,
+     "marks_at_n_42": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": true,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": true,
+     "shape_at_n_42": "keeps one slope",
+     "turnover_beyond_the_rules": {
+      "rms_wind_m_s": 0.4757,
+      "wavenumbers": [
+       34,
+       42
+      ],
+      "over_the_diffusions_time": 0.1228
+     }
+    }
+   },
+   "pbl_dyn": {
+    "years": [
+     6,
+     10
+    ],
+    "truncation": 21,
+    "piled_at": [
+     "sigma_0211",
+     "sigma_0855"
+    ],
+    "sigma_0211": {
+     "sigma": 0.2109,
+     "tail_ratio_n_18_to_21": 0.6308,
+     "slope_8_to_16": -0.9269,
+     "slope_17_to_21": 0.0709,
+     "e21_over_e20": 0.9911,
+     "humidity_tail_ratio_n_18_to_21": 2.6893,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      1020.6657,
+      28.1484,
+      146.9794,
+      6.6026,
+      20.6547,
+      2.3154,
+      3.6648,
+      1.1503,
+      1.346,
+      0.8662,
+      0.8662,
+      0.7712,
+      0.7325,
+      0.7231,
+      0.6984,
+      0.6641,
+      0.6512,
+      0.6216,
+      0.5989,
+      0.6543,
+      0.6485
+     ],
+     "energy_n_8_to_12_j_kg": 0.0893856,
+     "marks_at_n_21": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": true,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": true,
+     "turnover": {
+      "rms_wind_m_s": 0.8284,
+      "wavenumbers": [
+       16,
+       21
+      ],
+      "over_the_diffusions_time": 0.0385
+     }
+    },
+    "sigma_0437": {
+     "sigma": 0.4368,
+     "tail_ratio_n_18_to_21": 0.6691,
+     "slope_8_to_16": -0.5448,
+     "slope_17_to_21": -0.9988,
+     "e21_over_e20": 0.9239,
+     "humidity_tail_ratio_n_18_to_21": 1.162,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      250.9299,
+      5.1297,
+      36.3771,
+      2.4885,
+      2.6307,
+      1.4377,
+      1.2367,
+      1.1284,
+      1.0507,
+      0.9806,
+      0.929,
+      0.9113,
+      0.8608,
+      0.8204,
+      0.794,
+      0.7711,
+      0.7452,
+      0.7266,
+      0.6942,
+      0.6526,
+      0.6029
+     ],
+     "energy_n_8_to_12_j_kg": 0.0744393,
+     "marks_at_n_21": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "turnover": {
+      "rms_wind_m_s": 0.7901,
+      "wavenumbers": [
+       16,
+       21
+      ],
+      "over_the_diffusions_time": 0.0403
+     }
+    },
+    "sigma_0855": {
+     "sigma": 0.8549,
+     "tail_ratio_n_18_to_21": 0.8284,
+     "slope_8_to_16": -0.2899,
+     "slope_17_to_21": -0.0363,
+     "e21_over_e20": 1.0752,
+     "humidity_tail_ratio_n_18_to_21": 0.8431,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      4.4847,
+      3.736,
+      3.4988,
+      2.4694,
+      1.4279,
+      1.2578,
+      1.1402,
+      1.0405,
+      1.0512,
+      1.015,
+      0.958,
+      0.9353,
+      0.9247,
+      0.915,
+      0.8905,
+      0.8604,
+      0.8539,
+      0.8263,
+      0.8252,
+      0.8009,
+      0.8611
+     ],
+     "energy_n_8_to_12_j_kg": 0.0653909,
+     "marks_at_n_21": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": true,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": true,
+     "turnover": {
+      "rms_wind_m_s": 0.8109,
+      "wavenumbers": [
+       16,
+       21
+      ],
+      "over_the_diffusions_time": 0.0393
+     }
+    }
+   },
+   "both10_dyn": {
+    "years": [
+     6,
+     10
+    ],
+    "truncation": 21,
+    "piled_at": [
+     "sigma_0855"
+    ],
+    "sigma_0211": {
+     "sigma": 0.2109,
+     "tail_ratio_n_18_to_21": 0.4961,
+     "slope_8_to_16": -1.1834,
+     "slope_17_to_21": -0.6112,
+     "e21_over_e20": 0.9302,
+     "humidity_tail_ratio_n_18_to_21": 2.0684,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      904.6129,
+      28.0219,
+      142.9373,
+      7.1224,
+      21.5339,
+      2.4927,
+      3.9297,
+      1.1693,
+      1.4187,
+      0.8422,
+      0.8568,
+      0.7129,
+      0.6876,
+      0.652,
+      0.6133,
+      0.5838,
+      0.5483,
+      0.5219,
+      0.4809,
+      0.5086,
+      0.4731
+     ],
+     "energy_n_8_to_12_j_kg": 0.0978013,
+     "marks_at_n_21": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "turnover": {
+      "rms_wind_m_s": 0.7808,
+      "wavenumbers": [
+       16,
+       21
+      ],
+      "over_the_diffusions_time": 0.1115
+     }
+    },
+    "sigma_0437": {
+     "sigma": 0.4368,
+     "tail_ratio_n_18_to_21": 0.5698,
+     "slope_8_to_16": -0.6946,
+     "slope_17_to_21": -1.5684,
+     "e21_over_e20": 0.9378,
+     "humidity_tail_ratio_n_18_to_21": 0.7781,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      236.2454,
+      5.7696,
+      42.3061,
+      2.703,
+      3.4014,
+      1.5751,
+      1.3078,
+      1.1514,
+      1.0735,
+      0.9773,
+      0.9326,
+      0.8652,
+      0.8363,
+      0.7884,
+      0.7334,
+      0.7169,
+      0.6801,
+      0.6446,
+      0.6109,
+      0.5284,
+      0.4955
+     ],
+     "energy_n_8_to_12_j_kg": 0.0765088,
+     "marks_at_n_21": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "turnover": {
+      "rms_wind_m_s": 0.75,
+      "wavenumbers": [
+       16,
+       21
+      ],
+      "over_the_diffusions_time": 0.1161
+     }
+    },
+    "sigma_0855": {
+     "sigma": 0.8549,
+     "tail_ratio_n_18_to_21": 0.7163,
+     "slope_8_to_16": -0.4055,
+     "slope_17_to_21": -0.5337,
+     "e21_over_e20": 1.0163,
+     "humidity_tail_ratio_n_18_to_21": 0.556,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      3.436,
+      3.9758,
+      3.744,
+      2.6276,
+      1.4984,
+      1.3306,
+      1.1893,
+      1.0662,
+      1.0948,
+      0.9827,
+      0.9398,
+      0.9166,
+      0.9082,
+      0.8983,
+      0.8502,
+      0.8052,
+      0.7965,
+      0.7325,
+      0.7243,
+      0.6985,
+      0.7099
+     ],
+     "energy_n_8_to_12_j_kg": 0.0667352,
+     "marks_at_n_21": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": true,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": true,
+     "turnover": {
+      "rms_wind_m_s": 0.7721,
+      "wavenumbers": [
+       16,
+       21
+      ],
+      "over_the_diffusions_time": 0.1127
+     }
+    }
+   },
+   "nofactors_dyn": {
+    "years": [
+     6,
+     10
+    ],
+    "truncation": 21,
+    "piled_at": [],
+    "sigma_0211": {
+     "sigma": 0.2109,
+     "tail_ratio_n_18_to_21": 0.1362,
+     "slope_8_to_16": -2.1507,
+     "slope_17_to_21": -5.5666,
+     "e21_over_e20": 0.6776,
+     "humidity_tail_ratio_n_18_to_21": 0.3288,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      467.5342,
+      23.4489,
+      98.8133,
+      8.7732,
+      18.0418,
+      3.283,
+      3.9694,
+      1.3593,
+      1.5281,
+      0.7992,
+      0.7473,
+      0.5659,
+      0.5076,
+      0.4502,
+      0.402,
+      0.3461,
+      0.2729,
+      0.1985,
+      0.1463,
+      0.1193,
+      0.0808
+     ],
+     "energy_n_8_to_12_j_kg": 0.15647,
+     "marks_at_n_21": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "turnover": {
+      "rms_wind_m_s": 0.6035,
+      "wavenumbers": [
+       16,
+       21
+      ],
+      "over_the_diffusions_time": 1.4424
+     }
+    },
+    "sigma_0437": {
+     "sigma": 0.4368,
+     "tail_ratio_n_18_to_21": 0.2226,
+     "slope_8_to_16": -1.3189,
+     "slope_17_to_21": -5.4776,
+     "e21_over_e20": 0.7384,
+     "humidity_tail_ratio_n_18_to_21": 0.1297,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      155.4902,
+      9.2248,
+      51.2159,
+      4.1546,
+      6.1309,
+      2.1979,
+      2.2841,
+      1.2786,
+      1.2052,
+      0.9307,
+      0.8238,
+      0.7617,
+      0.6954,
+      0.6274,
+      0.579,
+      0.5175,
+      0.4134,
+      0.3234,
+      0.2589,
+      0.1772,
+      0.1309
+     ],
+     "energy_n_8_to_12_j_kg": 0.0978177,
+     "marks_at_n_21": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "turnover": {
+      "rms_wind_m_s": 0.5969,
+      "wavenumbers": [
+       16,
+       21
+      ],
+      "over_the_diffusions_time": 1.4584
+     }
+    },
+    "sigma_0855": {
+     "sigma": 0.8549,
+     "tail_ratio_n_18_to_21": 0.3122,
+     "slope_8_to_16": -0.8054,
+     "slope_17_to_21": -4.5667,
+     "e21_over_e20": 0.7413,
+     "humidity_tail_ratio_n_18_to_21": 0.0757,
+     "by_wavenumber_over_the_mean_of_8_to_12": [
+      3.3344,
+      3.6735,
+      4.4992,
+      2.7713,
+      1.833,
+      1.6773,
+      1.2256,
+      1.1331,
+      1.1045,
+      1.0128,
+      0.9009,
+      0.8485,
+      0.7954,
+      0.7389,
+      0.7317,
+      0.6582,
+      0.537,
+      0.4275,
+      0.349,
+      0.2713,
+      0.2011
+     ],
+     "energy_n_8_to_12_j_kg": 0.0667322,
+     "marks_at_n_21": {
+      "rule_of_30_november": false,
+      "level_or_rising_tail": false,
+      "tail_ratio_at_or_above_1": false
+     },
+     "piled": false,
+     "turnover": {
+      "rms_wind_m_s": 0.5711,
+      "wavenumbers": [
+       16,
+       21
+      ],
+      "over_the_diffusions_time": 1.5241
+     }
+    }
+   }
+  },
+  "tail_ratios_by_year": {
+   "t42_plasim": {
+    "sigma_0211": {
+     "tail_ratio_n_18_to_21": [
+      0.6724,
+      0.6366,
+      0.65,
+      0.6202,
+      0.6114,
+      0.611,
+      0.5913,
+      0.5679,
+      0.5868,
+      0.5776
+     ],
+     "tail_ratio_n_38_to_42": [
+      0.5312,
+      0.4997,
+      0.5031,
+      0.4896,
+      0.4729,
+      0.477,
+      0.4481,
+      0.4442,
+      0.4463,
+      0.4476
+     ]
+    },
+    "sigma_0437": {
+     "tail_ratio_n_18_to_21": [
+      0.8169,
+      0.8112,
+      0.804,
+      0.7981,
+      0.7743,
+      0.7942,
+      0.7825,
+      0.7775,
+      0.7611,
+      0.7698
+     ],
+     "tail_ratio_n_38_to_42": [
+      0.6268,
+      0.6172,
+      0.5951,
+      0.5842,
+      0.5788,
+      0.5892,
+      0.5711,
+      0.5786,
+      0.5565,
+      0.569
+     ]
+    },
+    "sigma_0855": {
+     "tail_ratio_n_18_to_21": [
+      0.5373,
+      0.5295,
+      0.5394,
+      0.5226,
+      0.5429,
+      0.5404,
+      0.5333,
+      0.5162,
+      0.5379,
+      0.5323
+     ],
+     "tail_ratio_n_38_to_42": [
+      0.3807,
+      0.3874,
+      0.3992,
+      0.3814,
+      0.3886,
+      0.3972,
+      0.3924,
+      0.3758,
+      0.3903,
+      0.3897
+     ]
+    }
+   },
+   "t42_ten": {
+    "sigma_0211": {
+     "tail_ratio_n_18_to_21": [
+      0.3965,
+      0.39,
+      0.3714,
+      0.358,
+      0.3687,
+      0.3724,
+      0.3794,
+      0.3535,
+      0.3668,
+      0.3486
+     ],
+     "tail_ratio_n_38_to_42": [
+      0.1857,
+      0.1785,
+      0.1745,
+      0.1647,
+      0.1714,
+      0.1712,
+      0.1744,
+      0.1624,
+      0.1698,
+      0.1591
+     ]
+    },
+    "sigma_0437": {
+     "tail_ratio_n_18_to_21": [
+      0.6544,
+      0.6388,
+      0.6218,
+      0.6496,
+      0.6199,
+      0.6314,
+      0.6112,
+      0.6427,
+      0.6375,
+      0.6207
+     ],
+     "tail_ratio_n_38_to_42": [
+      0.3311,
+      0.3142,
+      0.314,
+      0.3186,
+      0.3051,
+      0.3096,
+      0.3002,
+      0.318,
+      0.306,
+      0.3067
+     ]
+    },
+    "sigma_0855": {
+     "tail_ratio_n_18_to_21": [
+      0.4927,
+      0.4934,
+      0.509,
+      0.4932,
+      0.4993,
+      0.4848,
+      0.4925,
+      0.4942,
+      0.4895,
+      0.4993
+     ],
+     "tail_ratio_n_38_to_42": [
+      0.2652,
+      0.2571,
+      0.2647,
+      0.2612,
+      0.2631,
+      0.2542,
+      0.2592,
+      0.2605,
+      0.2506,
+      0.26
+     ]
+    }
+   },
+   "t42_stated": {
+    "sigma_0211": {
+     "tail_ratio_n_18_to_21": [
+      0.2105,
+      0.1814,
+      0.1717,
+      0.1774,
+      0.17,
+      0.1541,
+      0.1561,
+      0.1492,
+      0.1497,
+      0.1552
+     ],
+     "tail_ratio_n_38_to_42": [
+      0.0105,
+      0.0089,
+      0.0079,
+      0.0081,
+      0.0076,
+      0.0066,
+      0.0071,
+      0.0065,
+      0.0065,
+      0.0066
+     ]
+    },
+    "sigma_0437": {
+     "tail_ratio_n_18_to_21": [
+      0.3231,
+      0.3125,
+      0.2906,
+      0.2938,
+      0.3106,
+      0.264,
+      0.2625,
+      0.2653,
+      0.2591,
+      0.2695
+     ],
+     "tail_ratio_n_38_to_42": [
+      0.0229,
+      0.0227,
+      0.0211,
+      0.0202,
+      0.0214,
+      0.0182,
+      0.0181,
+      0.0178,
+      0.0171,
+      0.0178
+     ]
+    },
+    "sigma_0855": {
+     "tail_ratio_n_18_to_21": [
+      0.4198,
+      0.417,
+      0.4142,
+      0.4197,
+      0.4158,
+      0.4215,
+      0.4041,
+      0.4024,
+      0.4063,
+      0.3984
+     ],
+     "tail_ratio_n_38_to_42": [
+      0.0327,
+      0.0355,
+      0.0357,
+      0.0355,
+      0.0362,
+      0.0367,
+      0.036,
+      0.0372,
+      0.0374,
+      0.0378
+     ]
+    }
+   }
+  },
+  "reading": "At T42 the stated times alone leave a tail free of marks, as at T21. `t42_stated` falls with slopes of -6.43, -6.06 and -6.60 over n = 34 to 42 against -2.99, -2.22 and -1.45 over n = 8 to 16, each last wavenumber holding 0.76, 0.81 and 0.85 of the energy of the one before it, where the Earth control at home falls with -6.5 to -5.4 over its last five wavenumbers. `t42_ten` falls with -2.00, -1.92 and -1.30 and holds one mark, at sigma 0.86, where its last wavenumber holds 1.10 times the energy of the one before it. `t42_plasim` falls with -0.71, -1.09 and -0.36 and holds the same mark, a last step of 1.13; the spin-up's years 16 to 20 under the same form hold it too (1.12), with a second mark at sigma 0.21, a last step of 1.016. The humidity's variance is piled at sigma 0.21 in `t42_plasim` (7.23) and in `t42_ten` (3.66), at sigma 0.44 in `t42_plasim` (1.50), and at no level in `t42_stated` (0.16, 0.05 and 0.03). On T21's wavenumbers each T42 form's tail ratio follows its form as the T21 partner's does: 0.587, 0.777 and 0.532 beside 0.631, 0.669 and 0.828 at 27.32 times, 0.364, 0.628 and 0.492 beside 0.496, 0.570 and 0.716 at ten times, and 0.153, 0.264 and 0.406 beside 0.136, 0.223 and 0.312 at the stated times, although every T42 form damps the vorticity at n = 21 over 219 days or longer [calc]. The energy of the middle wavenumbers moves with the form: at sigma 0.21 the mean over n = 8 to 12 reads 0.051, 0.082 and 0.220 J/kg at 27.32, ten and one times the statement (T21: 0.089, 0.098 and 0.156), so the tail ratios follow the middle as well as the tail. The turnover reads 0.09 to 0.12 of the diffusion's time in `t42_plasim`, 0.30 to 0.39 in `t42_ten` and 7.7 to 8.0 in `t42_stated`, where the Earth control reads 1.0 to 1.7 and the T21 forms 0.04, 0.11 to 0.12 and 1.4 to 1.5: by this restated measure the Earth control's ratio lies between ten times and the stated times at T42, where at T21 the stated times hold it."
+ },
+ "limits": [
+  "the start comes first: the three forms branch from a state that still warms 0.20 K a year under +1.61 W/m2, with jets that still gain 0.05 to 0.39 m/s a year",
+  "`t42_plasim` rises 1.16 K from the spin-up's year 20 to its own year 10, as much as the forms differ (1.06 and 1.25 K), so each difference is a difference of three approaches to three levels",
+  "`t42_stated` is read in the middle of a swing: its net flux ranges over 5.9 W/m2, its difference from `t42_plasim` runs from -1.45 to -1.00 K over years 4 to 10, and its cells still gain; the grade `between` holds in year 10 and would have read otherwise in year 7",
+  "the T42 runs stand 3.5 to 6.2 K colder than their T21 partners and come from a cold start where those come from a settled warm one, so the comparison of grids mixes the grid with the state; the T21 runs' own lines size that and settle none of it",
+  "one realization of each form",
+  "the model's own diffusion at T42 is of fourth order from wavenumber 17 where T21 holds second order from wavenumber 16, and the four times move together by one factor with the top friction at its lengths",
+  "the surface is T21's carried to the finer grid, so the finer relief and coasts stay out of the test",
+  "`lwcorr.dat` was fitted on a T21 state and its standing on the colder T42 states is unread; from a cold start the common offset by which risk 3 of the sizing note would show is unreadable",
+  "the step, the share of the rain outside the convection scheme (0.33 at T42 beside 0.23 under PlaSim's conversion) and the boundary layer's constants change or stay with the grid apart from the diffusion",
+  "the turnover at T42 was restated after the spectra were seen, and each spectrum is formed on fields averaged over 71.5 hours",
+  "the clear-sky codes hold one step in 298 (C29), the humidity is a held field (A10) and the relative humidity is reckoned over liquid at every temperature (B20)"
+ ],
+ "noticed": [
+  "under PlaSim's conversion the T42 configuration heads for about 293 K at the sunlight scale's bound of 1.00 (293.0 K by its own line over years 21 to 30, 292.8 K by the approach fitted to years 16 to 30), 7 K below the design temperature of 300.31 K, where `pbl_dyn` at T21 heads for 296.3 K",
+  "the spin-up approaches its level with an e-folding time of 6.3 to 8.3 years, where the rules took about 5 from Terluna's lunar cold start at T21; its jets gain in each of its 20 years",
+  "the T42 run at the stated times stands on the T21 stated-times run's own lines of middle air and cells extended to its surface temperature (0.309 beside 0.313; 80.9 and 89.1 beside 83.8 and 89.2)",
+  "at T42 the grouping of the forms is the other one: PlaSim's conversion stands apart from the two forms under patch 23's conversion, where at T21 the stated times stand apart from the other two; in the days over which vorticity is damped at the truncation the break lies between 8.2 and 3.0 days at T42 and between 11 and 1.1 days at T21, across diffusions of different order [int]",
+  "the lab's series of 27 patches ran at T42 for 50 model years and three model days with no abort; models/exoplasim/README.md still lists T42 as untested for each patch and is left unchanged here",
+  "a model year at T42 fills 1.79 GB of a run's folder, of which the ice and the sea modules' own output files take 1.25 GB; neither file is read by any reduction of this record"
+ ],
+ "what_the_test_says_for_the_held_choice": {
+  "tag": "[int]",
+  "reading": "The test was sized to tell whether the stated times' cooling and drying at T21 are the coarse grid's. Its forms part, so it names no reference. It shows two things. All three T42 forms are colder than any T21 form and drier in the middle air, with cells of 73 to 89 x 10^9 kg/s where the T21 forms hold 51 to 78. And the dependence on the diffusion breaks between other forms: at T21 the stated times stand alone, 2.82 K below a pair 0.28 K apart, and at T42 PlaSim's conversion stands alone, 1.06 and 1.25 K above a pair 0.19 K apart. In the days over which the vorticity is damped at the truncation, the break lies between 8.2 and 3.0 days at T42 and between 11 and 1.1 days at T21, under diffusions of different order. For the three forms at T21, as this record sees it: - The stated times gain the most. The readings that set them apart at T21, a middle air near 0.38 and cells of 68 and 78 x 10^9 kg/s, are met or passed by every T42 form (0.31 to 0.36; 73 to 89), the form under PlaSim's conversion included, and the T42 run at the stated times stands on its T21 partner's own lines. Their cost beside PlaSim's conversion falls from 2.82 K to 1.06 K in year 10, and they alone keep a tail free of marks on both grids. They give up what they gave up before, 2.82 K at T21 with a net loss of 3.8 W/m2 still standing, and at T42 their turnover reads 7.7 to 8.0 of the diffusion's time, past the Earth control's 1.0 to 1.7 by a measure restated after the fact. - Ten times lose their reason. By section 39's grading they could stand because they held the T21 climate within 0.28 K of PlaSim's conversion; at T42 they stand 1.25 K below it and 0.19 K from the stated times, with the middle air 0.042 drier, while they keep a rising last wavenumber at sigma 0.86 and the humidity's variance piled at sigma 0.21 (3.66). Their nearness to the baseline is therefore a property of the T21 grid, and the size has no anchor on either grid. They keep A15 corrected. - 27.32 times, the rates as they have acted, give up the most. At T21 they hold the moistest middle air and the weakest cells, furthest from every T42 form; at T42 they stand apart from both forms under patch 23's conversion and keep marks of piled energy (a last step of 1.13 at sigma 0.86; the humidity's variance at 7.23 and 1.50 at sigma 0.21 and 0.44). They keep the warmest climate of the three on both grids, and A15 stands with them. The limits above bound this reading: the T42 runs are unsettled and 3.5 to 6.2 K colder than their T21 partners, and the choice stays the author's."
+ },
+ "what_would_firm_it": {
+  "tag": "[prop] nothing is started; each step waits on the author's word",
+  "reading": "Nothing is started; each step waits on the author's word. Costs are for the compute machine, from the times and sizes measured here. - A continuation of the three T42 forms from year 10 to year 20, side by side on 4 processes each at the measured 42 minutes a model year: 7.0 hours of run time (7.4 with the driver's readings) and 54 GB, with 574 GB free now. It would say whether the swing of `t42_stated` ends, whether the two forms under patch 23's conversion stay together, and what level each form heads for. With the machine otherwise free and 8 processes to each form, a rate unmeasured side by side, the time falls toward the 3.6 hours of a run alone on 8 processes. - The same protocol at T21: a cold start, a spin-up of 20 years under PlaSim's conversion with the layer, and the three forms for ten years from its last restart. About one hour (the spin-up in 25 minutes on 16 processes at the profile's 74.5 s a model year, the forms in 35 minutes side by side) and 14 GB, after the driver takes its truncation, step and surface as arguments, with their tests. It would give each T42 form a T21 partner from a cold start, read in the same years, and so separate the grid from the start: the first limit of this record. - The fourth run of the sizing note's risk 4: T42 with T21's damping on the shared scales (`NDEL` 2 and `NHDIFF` as namelist entries), ten years from the spin-up's last restart, 2.7 hours alone on 16 processes or 5.3 on 4, and 18 GB, with its rules fixed first. It would separate the grid from the diffusion on the scales the two grids share. Three matters go to the author: the damping's form at T21, on which this record reads the test as speaking for the stated times within the limits stated; which of the three steps, if any, comes first; and what the lab takes from a T42 configuration that heads for about 293 K at the sunlight scale's bound of 1.00, 7 K below the design temperature, where the T21 configuration under the same form heads for 296.3 K."
+ },
+ "costs": {
+  "tag": "[code]",
+  "the_chain": "12.87 hours and 90.1 GB (see the_chain_and_its_cost)",
+  "the_reading": "Stored output only, no model run and no build. On the compute machine, at a one-minute load of 0.23 beforehand: the yearly, spectral and wind reductions of the 50 year files in 49 s on 8 processes at nice 10 (0.9 GB written under agents/finer_grid), with trials of 4 s on one process beforehand, among them the restated spectra script on year 10 of `pbl_dyn`, which returned the stored T21 spectrum exactly; the integrity and the reading scripts in under a minute on one process. The T21 values of this section were formed again from the T21 runs' stored reductions by the routines that formed the T42 values, and return the rules' own T21 figures. The record was formed on the laptop in seconds. The scripts lie outside the Git tree, in agents/finer_grid/scripts on the compute machine, at the hashes that `lab/validation/finer_grid.json` records.",
+  "disk_free_afterwards_gb": 574
+ },
+ "raw_output": "on the compute machine alone: agents/finer_grid/runs (spinup, t42_plasim, t42_ten, t42_stated and the three timing runs), each segment's MOST, MOST_DIAG, MOST_REST, MOST_ICE, MOST_OCEAN and logs; status.json, chain.log and chain.exit; the yearly reductions in agents/finer_grid/reduced, the spectra in agents/finer_grid/spectra and the wind reductions and indices in agents/finer_grid/hunt",
+ "full_record": {
+  "where": "agents/finer_grid/out on the compute machine: readings.json (every reading by year, the winds, the spectra by wavenumber, the predictions) and integrity.json (each segment's echo and print)",
+  "sha256": {
+   "integrity.json": "935f7b53494e88fef79a825fe40e0b3b555d54b48b50473b678bb23b75521a4e",
+   "readings.json": "6674370d2b6b0c969728de50338b633ce070b16463ea3210709a87a4cbef70fe"
+  }
+ },
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "readers": "the reductions read the lab's python from the checkout of the T21 runs' reductions (agents/design_at_bound/checkout, the lab at c055c76), so that the T42 and the T21 reductions are one measure",
+  "scripts_sha256": {
+   "integrity.py": "1c8dd7d53abb611de71710050df61736c62e3c8a8905395ad67fd7d0f142509d",
+   "reading_parts.py": "036c6a7b8b706169f12262d8a10edc78e86ad92f9e48dfae6ff8978c21834e0f",
+   "readings.py": "8f82853dd73c40d6e6375c423e10bfd19896f07d9f3a45ff7a9b59e6295fdc16",
+   "reduce_spectra.py": "9ab6f4a980398e4faa70fe035da2ee9b161ee4ea3da9b36c94ebc5d826146f45",
+   "reduce_year.py": "13e22a27586dfe46d1553777bbcc59af997c327fa47f0c7c33b9e654c5b04e82",
+   "run_reduce.sh": "d9cac5d2caa506478b8198ba1ec43993ea0ae517f442eca6a0e8af59f46d458e"
+  },
+  "copied_scripts_sha256": {
+   "build_indices.py": "4d1674669f5375162e25b3d26c649bae2ed2a43e076221bb37ef78434f8cecb9",
+   "osc.py": "cd426b56d9a5f51a3a64a6e96bcf58baba42aef597fdf64dcb241cba9326a5ec",
+   "reduce_records.py": "9e4f2df8c3499ed10969cbd79cfb2b74b6ca924bfa5e8ef1274999fa0b87dbc4",
+   "reduce_waves.py": "a20c85717f00ccc28774688bc1ac2b6c6d58a7e6cd608728a23e076d7036940b",
+   "spectral_circ.py": "7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0",
+   "wave_indices.py": "23ff42f9cd82bcd3e8c216bb06d911fc574ba190a12e890eac4b0a8e64c404f0",
+   "waves.py": "94cc8db9050964dfad74945f159028a13258e6bf5184a7e62aedfeec40b947d7"
+  },
+  "this_script_sha256": "80a9161932213062c8f5edfd2b1df04cdcecb3bd78a15cfd7aece4ea7bea7790",
+  "chain_files_sha256": {
+   "status.json": "9280c3dc669283d58b8e9d1eaf018570dfee8b1a831944293a3bc05e693e7c89",
+   "chain.log": "905e20f7ef466223afc128ff7f18cbce136445aca0cae91c6a00751b62655e84",
+   "chain.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "rules_sha256": "bffa66b3fcce1273c02f0f1aff25a921b30d9537ac6a2a5ec24ecc042c989b3f",
+  "driver_sha256": "d2f7e64df931272418b421a710d59ab32b01c23f13cca34a1f9902cb059060dc"
+ }
+}

@@ -1,7 +1,12 @@
-# A finer-grid test of the damping's form: sizing [prop]
+# A finer-grid test of the damping's form: sizing [prop], with its measured costs [code]
 
 10 December 2026. A proposal, written with no machine time: no build, no run and no timing test was made. It sizes
 a test of the Open Moon's damping on a grid twice as fine, so that its cost is seen before anything is built.
+
+11 December 2026. The test ran on 10 and 11 December as option B to year 10, from a cold start with one spin-up of 20
+model years, by the rules of `lab/validation/finer_grid_rules.json`. Section 2 now holds the measured costs in place
+of the estimates, section 3 states its hours and disk at the measured rates, and section 4 says how each risk showed.
+The outcome is section 40 of `gap_series.md`, and its record is `lab/validation/finer_grid.json`.
 
 **Why.** At T21 the climate moves 2.5 K between the horizontal diffusion at ten times its stated times and at the
 stated times, and only the stated times give the Earth control's tail (`gap_series.md`, section 39 and its
@@ -20,6 +25,10 @@ Tags: [read] a named source; [code] source code or a run; [calc] arithmetic here
 
 ## 1. What a T42 run of the Open Moon needs
 
+The table holds the state of 10 December, before the driver and the rules were written. For the test the level set's
+refusal was lifted, the T21 runs' own surface was carried to the finer grid area for area, the start was cold, and the
+readings were restated for the grid (`lab/validation/finer_grid_rules.json`, `the_runs` and `readings`).
+
 | Piece | State | Work |
 |---|---|---|
 | The build | Made by an existing tool. The builder compiles PlaSim for a run's resolution, levels, ranks and precision with ExoPlaSim's own script, which offers T21, T42 and T63 to T170 [code] | One build for each count of processes, about 15 s each at T21. Every patch's entry in the README lists T42 as untested [read] |
@@ -34,51 +43,54 @@ Tags: [read] a named source; [code] source code or a run; [calc] arithmetic here
 | Reductions and readings | To be adapted. The yearly reduction takes its sizes from the file; the wind readings name the T21 rows at 86° and the spectra the wavenumbers 8 to 21 | The rows and the wavenumbers restated for T42, with the T21 measures kept on n up to 21 |
 | T31 | To be written. PlaSim holds T31 (48 latitudes, its own step preset and surface files), and ExoPlaSim's script and the lab's table of grids leave it out [code] | A change to the compile script and to the lab's table, each with tests |
 
-## 2. The cost, from records
+## 2. The cost, measured on 10 and 11 December 2026 [code]
 
-The compute machine's profile timed the Open Moon at T21 on fifteen levels, alone on the machine: 177.1, 103.7 and
-74.5 s a model year of 17,160 steps on 4, 8 and 16 processes, with 276 MB of output a year [read]. Side by side on 4
-processes each, under other work, the runs of section 39 took 203 to 213 s a year, 15% to 20% more, and 0.27 GB a
-year in each folder [read].
+The chain of the test measured each cost that this section had estimated from T21 records
+(`lab/validation/finer_grid.json`, `the_chain_and_its_cost`): the Open Moon at T42 on fifteen levels, at a step of 14.4
+minutes with 35,760 steps a model year.
 
-A T42 year at 14.4 minutes holds 2.08 times the steps [calc]. A step costs 4 times T21's where the grid's points
-rule (physics, grid-point dynamics) and 8 times where the Legendre transforms rule; the share of each at T21 is
-unread, so the estimate is the range between them, with 5.5 as its middle [prop].
+| Processes | Minutes a model year, a run alone; its one model day of 2,980 steps from the cold start | In the chain | The estimate of 10 December, alone: low; middle; high |
+|---|---|---|---|
+| 4 | 31.8; 159.1 s | 41.5 to 42.5 with three runs side by side beside other work, and 35.5 in their last year | 25; 34; 49, and 40 side by side |
+| 8 | 21.6; 108.0 s | unmeasured | 14; 20; 29, and 23 side by side |
+| 16 | 16.1; 80.5 s | 15.2 to 16.6 over the spin-up's 20 years | 10; 14; 21, and 17 side by side |
 
-| Processes | Minutes a model year at T42, alone: low; middle; high | Side by side, middle |
-|---|---|---|
-| 4 | 25; 34; 49 | 40 |
-| 8 | 14; 20; 29 | 23 |
-| 16 | 10; 14; 21 | 17 |
+Each measured rate lies inside its estimate's range. A run gains a factor of 1.98 from 4 to 16 processes. Beside the
+T21 records the estimate was drawn from (177.1, 103.7 and 74.5 s a model year of 17,160 steps on 4, 8 and 16 processes
+[read]), a T42 year costs 10.8, 12.5 and 13.0 times a T21 year and a T42 step 5.2, 6.0 and 6.2 times a T21 step [calc],
+inside the 4 to 8 that the estimate spanned.
 
-The disk is about 1.1 GB a model year, four times T21's [calc]. The estimate carries a factor of two either way: no
-T42 run exists to set the cost of a step, the processes may scale better on 64 latitudes than on 32, and a step of
-12 minutes adds 20%.
+A model year fills 1.79 GB of a run's folder, where the estimate held 1.1 GB: 0.51 GB of output, 0.88 GB of the ice
+module's output, 0.37 GB of the sea's and a restart of 0.03 GB. The estimate took four times T21's 276 MB a year; the
+measured year is 6.5 times that.
 
-**The first step of the work, unrun: a timing test.** One model day (2,980 steps) at T42 on fifteen levels from a
-cold start, on 4, 8 and 16 processes: 4 to 8 minutes of runs, three builds, about 10 minutes of machine time and
-0.3 GB. It needs the level set's refusal lifted and the surface files, and it also shows whether the patched model
-runs at T42 at all and what share of the advective limit its winds take.
+The whole chain took 12.9 hours and 90.1 GB, which `du` prints as 84 GB in units of 2³⁰ bytes: the timing test on 4, 8
+and 16 processes (6 minutes and 0.5 GB), the spin-up of 20 years on 16 processes (5.3 hours of run time, 5.5 with the
+driver's reading of each segment's winds, and 35.8 GB) and the three forms for ten years side by side on 4 processes
+each (6.9 hours of run time, 7.3 with the readings, and 17.9 GB each). The approval had held about 4.7 hours for the
+spin-up and 6.7 for the three runs, within a factor of two, and about 55 GB. The patched model ran its 50 model years
+with no abort at the step of 14.4 minutes, its largest 71.5-hour mean wind between 25% and 72% of the advective limit
+of 47.9 m/s.
 
 ## 3. The test's design, as options
 
 Each option runs under the physics' step at the shield's full light with the fitted table, the square's settings,
-from one start. Hours are wall time with the runs side by side on 4 processes each, at 40 minutes a model year
-(29 to 58).
+from one start. Hours are wall time with the runs side by side on 4 processes each, at the measured 42 minutes a
+model year, where the proposal held 40 (29 to 58); disk follows the measured 1.79 GB a model year.
 
 | Option | Runs | Model years | Hours | Disk |
 |---|---|---|---|---|
-| A | T42, the nonlocal layer; the stated times and 27.32 times | 7 | 4.7 (3.4 to 6.8) | 15 GB |
-| B | T42, the nonlocal layer; the stated times, ten times and 27.32 times | 7, then to 10 | 4.7 (3.4 to 6.8), then 2.0 more | 23 GB, then 33 GB |
-| C | T42, the three forms with and without the layer | 10 | 6.7 with six runs at once on 24 processes, or 13 in two batches | 66 GB |
-| D | T31, the nonlocal layer; the three forms | 10 | 1.9 to 2.9 | 18 GB |
+| A | T42, the nonlocal layer; the stated times and 27.32 times | 7 | 4.9, at the rate of three side by side | 25 GB |
+| B, as run | T42, the nonlocal layer; the stated times, ten times and 27.32 times | 7, then to 10 | 4.9, then 2.0 more: 6.9 measured | 38 GB, then 54 GB measured |
+| C | T42, the three forms with and without the layer | 10 | 7.0 with six runs at once on 24 processes, a rate unmeasured, or 14 in two batches | 107 GB |
+| D | T31, the nonlocal layer; the three forms | 10 | 1.9 to 2.9, an estimate still | 18 GB, an estimate still |
 
 The years follow the T21 runs: beside the layer the stated times' effect showed from year 3, passed 1 K in year 6
-and read 1.64 K in year 7 and 2.82 K in year 10. A cold start adds a common spin-up of about 15 years once, 3.6
-hours on 16 processes (2.6 to 5.2) and 17 GB. Option D costs a third of B and says less: T31 keeps T21's second
-order and its times, so at the stated times the wavenumber 21 is damped over 7.8 days there, inside the range of
-the three T21 forms (1.1, 11 and 30 days for vorticity), where T42 at its stated times damps it over 219 days
-[calc].
+and read 1.64 K in year 7 and 2.82 K in year 10. A cold start adds a common spin-up once: the proposal held about 15
+years, 3.6 hours on 16 processes and 17 GB, and the 20 years that ran took 5.3 hours and 35.8 GB. Option D costs a
+third of B and says less: T31 keeps T21's second order and its times, so at the stated times the wavenumber 21 is
+damped over 7.8 days there, inside the range of the three T21 forms (1.1, 11 and 30 days for vorticity), where T42
+at its stated times damps it over 219 days [calc].
 
 **A sketch of the rules, to be fixed before any run.** Readings as in section 39: the global surface in the last
 year, the relative humidity at σ 0.437, the two cells, the net flux's gain, and the spectrum.
@@ -116,6 +128,22 @@ year, the relative humidity at σ 0.437, the two cells, the net flux's gain, and
 5. **The untested path.** No patch has run at T42. It shows in the timing test.
 6. **The cost.** The estimate holds within a factor of two; the timing test sets it.
 
+**How each risk showed, 11 December 2026** [code; calc] (`gap_series.md`, section 40).
+
+1. The start adjusts too long, and this is the test's first limit. The spin-up ended its 20 years at 291.13 K, still
+   warming 0.20 K a year under +1.61 W/m², with an e-folding time of 6 to 8 years where the rules took 5; the form
+   that continues it rose 1.16 K more in ten years, as much as the forms differ.
+2. No abort and no restart at the shorter step: the largest 71.5-hour mean wind reads 72% of the limit, in the run
+   at the stated times.
+3. Unread. From a cold start the first year shows no common offset of the net flux, and the table's standing on the
+   colder T42 states stays open.
+4. The three forms part (1.06 K and 1.25 K below PlaSim's conversion in year 10 at the stated times and at ten
+   times), so the agreement by construction that this risk named stayed away. Every T42 form holds the dry middle
+   air and the strong cells of T21's stated times, where the risk expected the finer runs beside T21's weakest
+   damping. The fourth run stays the reading that would separate the grid from the diffusion.
+5. The path ran: the series of 27 patches at T42 for 50 model years, each namelist entry echoed as stated.
+6. Each measured rate lies inside the estimate's range; the disk a model year stands 1.6 times the estimate.
+
 ## 5. Recommendation
 
 Option B in two stages, after the timing test, from a carried T21 start. The layer stays in the design run, so the
@@ -129,3 +157,7 @@ machine time); the restart's carrier with its tests; one model year at T42 under
 start, as a check of risks 1 to 3 (14 minutes on 16 processes, 10 to 21, and 1.1 GB); the rules; then the three runs
 (4.7 hours and 23 GB to year 7). Before the first run three things are written: the writer's change, the carrier, and
 the readings restated for the finer grid.
+
+As run on 10 and 11 December 2026, by the rules: option B to year 10 from a cold start with one spin-up of 20 model
+years in place of the carried start, as one unattended chain whose first stage was the timing test. The carrier
+between truncations stays unwritten.
