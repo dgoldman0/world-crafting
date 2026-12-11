@@ -11,6 +11,11 @@ of Step 2 (`models/cm1/README.md`, patches 14 and 15). The study is
 equilibrium's energy part, the reading of the rain and the Earth sides' length. Sections 1 to 10 stand as first
 written, and section 11 states each change beside the text it replaces.
 
+**Read on 11 December 2026 (section 12).** The seven runs and the Earth-air control are complete and read by the
+committed reader. The rule's verdict is undecided: low gravity lowered the cloud's net effect at the top by
+3.0 ± 1.0 W/m² under Morrison and by 6.8 ± 3.0 W/m² under NSSL, and Morrison's D + u stands 0.06 W/m² inside the
+threshold. [cold_cloud_rce.json](../validation/cold_cloud_rce.json) holds the results.
+
 **The plan in brief.** Seven runs of CM1 in radiative–convective equilibrium (RCE) take the Open Moon's air over a
 sea held at 300 K under a Sun that stands still: the air under the Moon's gravity beside the same air under CM1's
 Earth gravity, once with Morrison's microphysics and once with stock NSSL's, and three lunar runs that change
@@ -379,3 +384,308 @@ mark. The Earth-air control of section 9 follows the chain, to day 70, under rul
 **Cost [calc].** The timing tests and the first Earth run took 2.1 hours and 2.5 GB. The six runs left plan 6.9
 hours and the control 1.7, which brings the study to 10.7 hours and 12.2 GB as planned, and to 12.5 hours and
 14.2 GB with the lunar runs at their longest, inside the approved 8 to 16 hours and 10 to 15 GB.
+
+## 12. Results of 11 December 2026
+
+The seven runs and the control are complete. The committed reader (`lab/worldlab/cm1_rce_read.py`, sha256
+37199ef0…3434, unchanged since the amendment) read each run over its rule-given window, the last 480 records it
+reached, and [cold_cloud_rce.json](../validation/cold_cloud_rce.json) holds the readings, the verdict, each
+prediction's outcome, the costs and the hashes that this section states. Each run is one realization on 32 × 32
+columns over a sea at 300 K, so the readings are two schemes' answers in one box and validate no cloud of the Moon
+[code].
+
+**The verdict [calc, by the rule of section 7].** Low gravity lowered the cloud's net effect at the top under both
+schemes, by 3.0 W/m² under Morrison and by 6.8 W/m² under NSSL, and the rule's outcome is *undecided*: cooling
+takes D + u below −2 W/m² under both schemes, and Morrison's D + u stands at −1.94 W/m², 0.06 W/m² inside the
+threshold.
+
+| W/m² | Morrison | NSSL |
+|---|---|---|
+| Net cloud effect at the top, lunar side, with its standard error | +8.46 ± 0.22 | +7.50 ± 0.40; drift −1.37 |
+| The same on the Earth side | +11.44 ± 0.47 | +14.31 ± 0.72 |
+| D | −2.98 | −6.82 |
+| u | 1.04 | 3.01: 1.64 with the lunar side's drift |
+| D + u | −1.94 | −3.80 |
+| By the scheme alone | within the threshold | cools |
+
+`moon_nssl` ran to its longest, 420 days, and stands short of equilibrium through the energy part alone, with
+3.47 W/m² stored under its cloud's top against a bound of 3, so its drift enters u as section 6 says. The rule's
+text admits two further places for that drift, both sides' drifts added or the drift inside the doubling, and they
+give D + u of −3.73 and −2.43 W/m², so NSSL's outcome holds under each. The six other runs of the study and the
+control count as in equilibrium over their windows. The verdict speaks of the whole cloud, since the lunar warm
+layers hold 9.0 and 13.1 times the twin's condensate path, nearly all of it snow falling through them. With each
+sensitivity's difference from `moon_morrison` added, Morrison's D spans −3.5 to +0.1 W/m². At the surface D reads
++0.4 ± 0.7 W/m² under Morrison and +5.0 ± 4.2 W/m² under NSSL, and for the atmosphere −3.4 ± 1.8 and
+−11.8 ± 4.6 W/m², each with its u.
+
+**The cloud's effects, run by run [calc].** Each value stands with its standard error from five blocks, in W/m²;
+the last two columns give the whole sky with the clear sky in brackets.
+
+| Run | Days read | Longwave, top | Shortwave, top | Net, top | Net, surface | Atmosphere | Outgoing infrared | Reflected sunlight |
+|---|---|---|---|---|---|---|---|---|
+| `earth_morrison` | 60–70 | +29.55 ± 0.89 | −18.11 ± 0.42 | +11.44 ± 0.47 | −13.19 ± 0.31 | +24.63 ± 0.79 | 238.5 (268.1) | 67.8 (49.7) |
+| `moon_morrison` | 240–300 | +24.91 ± 0.50 | −16.45 ± 0.28 | +8.46 ± 0.22 | −12.75 ± 0.19 | +21.21 ± 0.41 | 183.7 (208.6) | 118.2 (101.7) |
+| `earth_nssl` | 60–70 | +52.07 ± 1.75 | −37.76 ± 1.04 | +14.31 ± 0.72 | −29.08 ± 0.85 | +43.39 ± 1.56 | 214.5 (266.5) | 87.3 (49.6) |
+| `moon_nssl` | 360–420 | +41.64 ± 2.15 | −34.15 ± 1.94 | +7.50 ± 0.40 | −24.13 ± 1.26 | +31.62 ± 1.49 | 165.4 (207.1) | 135.3 (101.1) |
+| `moon_morrison_habit` | 120–180 | +31.35 ± 0.79 | −19.79 ± 0.47 | +11.57 ± 0.32 | −15.03 ± 0.33 | +26.60 ± 0.64 | 176.7 (208.0) | 121.5 (101.7) |
+| `moon_morrison_open` | 120–180 | +27.66 ± 1.06 | −17.96 ± 0.59 | +9.69 ± 0.47 | −13.82 ± 0.41 | +23.51 ± 0.88 | 180.8 (208.4) | 119.7 (101.7) |
+| `moon_morrison_warm_rain` | 120–180 | +22.39 ± 0.31 | −14.42 ± 0.18 | +7.97 ± 0.15 | −11.10 ± 0.12 | +19.07 ± 0.25 | 185.7 (208.0) | 116.1 (101.7) |
+| `earth_air_morrison` | 60–70 | +29.48 ± 0.40 | −18.25 ± 0.20 | +11.23 ± 0.21 | −13.37 ± 0.15 | +24.60 ± 0.36 | 243.4 (272.9) | 64.9 (46.6) |
+
+Both of the cloud's effects shrank from the Earth side to the lunar side, the longwave by 4.6 and 10.4 W/m² and
+the shortwave by 1.7 and 3.6 W/m², where the sixth prediction had each grow severalfold. Six times the air over
+each pascal changes the clear sky's fluxes by far more than the cloud's: the lunar clear sky sends 59.5 W/m² less
+infrared to space than the twin's under both schemes and returns 52 W/m² more sunlight, so a cloud at one top
+pressure adds less to either on the lunar side [int]. The atmosphere's radiative cooling fell with it, from 76.8
+to 49.1 W/m² under Morrison and from 60.9 to 39.2 W/m² under NSSL, and the rain fell to 0.62 and 0.44 of the
+twin's.
+
+**Ice in the cold layers [calc].** Paths in g/m² with their standard errors; R is the path over the twin's.
+
+| Run | Cloud ice | Snow with graupel | Ice path | Mean mixing ratio, mg/kg | R | Nearest estimate, by the rule's bins |
+|---|---|---|---|---|---|---|
+| `earth_morrison` | 10.81 ± 0.41 | 17.74 ± 0.98 | 28.55 ± 1.36 | 7.90 | | |
+| `moon_morrison` | 8.71 ± 0.17 | 361.7 ± 12.7 | 370.5 ± 12.8 | 16.73 | 13.0 ± 0.8 | the gravity ratio |
+| `earth_nssl` | 16.20 ± 0.65 | 5.26 ± 0.19 | 21.46 ± 0.83 | 5.91 | | |
+| `moon_nssl` | 19.16 ± 1.51 | 519.5 ± 47.8 | 538.7 ± 49.0 | 26.10 | 25.1 ± 2.5 | toward the slab's 37 to 42 |
+| `moon_morrison_habit` | 12.21 ± 0.38 | 376.0 ± 11.4 | 388.2 ± 11.8 | 17.48 | 13.6 ± 0.8 | the gravity ratio |
+| `moon_morrison_open` | 10.46 ± 0.42 | 300.1 ± 14.9 | 310.6 ± 15.1 | 13.99 | 10.9 ± 0.7 | the gravity ratio |
+| `moon_morrison_warm_rain` | 6.37 ± 0.08 | 511.7 ± 18.5 | 518.1 ± 18.6 | 23.31 | 18.2 ± 1.1 | toward the slab's 37 to 42 |
+| `earth_air_morrison` | 9.94 ± 0.20 | 13.13 ± 0.50 | 23.08 ± 0.69 | 8.30 | | |
+
+The added ice is snow. Of Morrison's 370 g/m² on the lunar side 362 are snow, 20 times the twin's, and of NSSL's
+539 g/m² 520 are snow with graupel, 99 times the twin's, while the cloud ice path stands at 0.81 and 1.18 of the
+twin's. The mean mixing ratio of the cold layers' ice is 2.1 and 4.4 times the twin's. The lunar snow is also
+larger: its mass-weighted effective radius over the cold layers reads 428 µm under Morrison and 314 µm under NSSL
+against the twin's 146 and 178 µm, from domain means that average cloudy and clear columns alike. Morrison's mean
+fall speeds there stand at 0.35 (cloud ice) and 0.58 (snow) of the twin's, beside the 0.30 and 0.43 that CM1
+printed for the two fall laws, the difference being the larger snow [calc].
+
+By PlaSim's five upper layers, each pair the lunar side over the Earth side in g/m², the layers taken between 0,
+0.0766, 0.1616, 0.2601, 0.3752 and 0.5008 of each run's surface pressure:
+
+| Layer, at 1,215.9 hPa | Morrison: ice path | Ratio (cloud ice alone) | NSSL: ice path | Ratio (cloud ice alone) | The three sensitivities' ratios | Terluna's factor |
+|---|---|---|---|---|---|---|
+| 1, to 93 hPa | 0.002 / 0.000 | none | 0.18 / 0.000 | none | none | 6.1 |
+| 2, 93–196 hPa | 0.58 / 0.053 | 10.9 (8.3) | 42.1 / 0.066 | 636 (46) | 16.9, 10.9, 29.1 | 36.6 |
+| 3, 196–316 hPa | 84.4 / 7.71 | 10.9 (1.43) | 264.0 / 6.27 | 42.1 (2.08) | 10.1, 8.3, 17.9 | 42.1 |
+| 4, 316–456 hPa | 380.9 / 27.5 | 13.8 (0.35) | 401.1 / 20.2 | 19.9 (0.59) | 15.1, 12.1, 18.3 | |
+| 5, 456–609 hPa | 425.7 / 31.7 | 13.4 (0.28) | 290.1 / 18.2 | 16.0 (0.73) | 14.9, 12.4, 17.7 | |
+
+By the rule's bins the ice path names the gravity ratio on layers 2 to 5 under Morrison and the slab's factors
+under NSSL, and the sensitivities cross the bins' bound of 14.95, so the two schemes name different factors for
+the design run and the bracket spans both. Layer 1 holds too little ice on either side for a ratio.
+
+**Cloud by layer [calc].** CM1's share counts columns with cloud water and cloud ice above 10⁻⁶ kg/kg, the
+intercomparison's share counts those above the lesser of 10⁻⁵ kg/kg and 1% of saturation over liquid water, and
+the last share counts columns whose ice path in the cold layers, snow included, exceeds 1 g/m².
+
+| Run | CM1's share: peak, where | Intercomparison's share: peak, where | RRTMG's fraction, peak | Columns over 1 g/m² | Cloud's top | Humidity over ice at the two peaks |
+|---|---|---|---|---|---|---|
+| `earth_morrison` | 0.52 at 219.4 K, 322 hPa | 0.65 at 201.4 K, 233 hPa | 0.99 | 0.64 | 180 hPa, 192.1 K | 0.85, 0.98 |
+| `moon_morrison` | 0.43 at 210.3 K, 277 hPa | 0.995 at 188.3 K, 166 hPa | 0.88 | 0.95 | 181 hPa, 191.1 K | 0.96, 1.00 |
+| `earth_nssl` | 0.56 at 224.7 K, 348 hPa | 0.53 at 215.5 K, 299 hPa | 0.99 | 0.75 | 180 hPa, 190.2 K | 0.87, 0.87 |
+| `moon_nssl` | 0.58 at 235.1 K, 385 hPa | 0.52 at 191.3 K, 173 hPa | 0.90 | 0.89 | 99 hPa, 175.8 K | 0.96, 1.00 |
+| `moon_morrison_habit` | 0.58 at 211.1 K, 278 hPa | 1.00 at 186.0 K, 152 hPa | 0.92 | 0.98 | 182 hPa, 191.7 K | 0.96, 1.00 |
+| `moon_morrison_open` | 0.46 at 210.8 K, 278 hPa | 0.98 at 188.1 K, 166 hPa | 0.88 | 0.94 | 182 hPa, 191.1 K | 0.95, 1.00 |
+| `moon_morrison_warm_rain` | 0.36 at 208.0 K, 258 hPa | 1.00 at 186.6 K, 153 hPa | 0.85 | 0.95 | 168 hPa, 189.3 K | 0.97, 1.00 |
+| `earth_air_morrison` | 0.53 at 218.0 K, 251 hPa | 0.64 at 204.6 K, 197 hPa | 0.97 | 0.63 | 140 hPa, 191.4 K | 0.86, 0.96 |
+
+The measures of cover differ most on the lunar side. Under Morrison CM1's share peaks at 0.43 where the twin
+holds 0.52, while the intercomparison's share reaches 0.995 at 188 K, where 1% of saturation is about
+2 × 10⁻⁸ kg/kg and thin ice in nearly every column counts. The lunar cloud's top stands at the twin's pressure
+under Morrison and at 99 hPa under NSSL, and the lunar cold cloud stands at ice saturation under both schemes.
+
+**The predictions of section 8 [calc].**
+
+| | Reading | Outcome |
+|---|---|---|
+| 1 | `earth_morrison` counts as in equilibrium at day 50 by the amended test and stood short there by the first text; its check passed six of six at day 50 and five of six at days 60 and 70; its outgoing infrared lies 4.5 W/m² below the published 243; its clear sky returns 49.7 W/m² | Three parts hold; the outgoing infrared misses 5 to 25 by 0.5 W/m² |
+| 2 | Under Morrison the sides agree within 0.65 K at equal pressure from the sea to 300 hPa, and the lunar peak stands 9.1 K colder by CM1's share and 13.1 K colder by the intercomparison's, at a lower pressure. Under NSSL the lunar side stands 1.5 to 4.3 K warmer through that air, and its peak 10.3 K warmer by CM1's share and 24.2 K colder by the intercomparison's | Holds under Morrison; fails under NSSL |
+| 3 | Lunar rain is 0.62 (1.33 against 2.15 mm/day) and 0.44 (0.71 against 1.63) of the twin's; the cloud's heating of the atmosphere fell, so the smaller cooling is the clear sky's | The ratio holds under both; its stated cause fails |
+| 4 | R is 13.0 ± 0.8 under Morrison at 2.12 times the mixing ratio, and 25.1 ± 2.5 under NSSL; the habit raises Morrison's path 1.05 ± 0.05 times, the lifted limits lower it to 0.84 ± 0.05, the warm rain raises it 1.40 ± 0.07 times; the largest R is 25.1 | Morrison's range, the warm rain's and the ceiling of 37 hold; the habit's and the lifted limits' fail; NSSL stands 0.1 above 8 to 25 |
+| 5 | The lunar peak is 0.43 and 0.58 by CM1's share, 0.995 and 0.52 by the intercomparison's, 0.88 and 0.90 by RRTMG's fraction | Fails |
+| 6 | The longwave effect reads +24.9 and +41.6 W/m² and the shortwave −16.5 and −34.2 W/m², each below its Earth side's; D is −3.0 and −6.8 W/m², of one sign | The rise of the two effects fails; D's range and its central −5 hold |
+| 7 | At the surface the lunar cloud's net effect is less negative by 0.4 and 5.0 W/m², and the atmosphere's less positive by 3.4 and 11.8 W/m² | Fails in both parts |
+| 8 | The humidity over ice reads 0.96 at the peak of CM1's share and 1.00 at the peak of the intercomparison's, under both schemes | Holds |
+
+Predictions 5, 6 and 7 fail for one reason in the readings: they took the cloud's cover and its two effects to
+grow with the ice path, and the path grew 13 to 25 times as snow while both effects shrank.
+
+**The three sensitivities beside `moon_morrison` [calc].** Differences in W/m² with their u, twice the root of the
+two squared standard errors; all four runs count as in equilibrium.
+
+| Run | Net, top | Longwave | Shortwave | Net, surface | Atmosphere | Ice path, times | Cloud ice, times | Morrison's D with it |
+|---|---|---|---|---|---|---|---|---|
+| `moon_morrison_habit` | +3.11 ± 0.77 | +6.44 ± 1.86 | −3.33 ± 1.10 | −2.29 ± 0.76 | +5.39 ± 1.52 | 1.05 ± 0.05 | 1.40 | +0.13 |
+| `moon_morrison_open` | +1.24 ± 1.04 | +2.75 ± 2.34 | −1.51 ± 1.31 | −1.07 ± 0.90 | +2.30 ± 1.94 | 0.84 ± 0.05 | 1.20 | −1.74 |
+| `moon_morrison_warm_rain` | −0.49 ± 0.53 | −2.52 ± 1.17 | +2.03 ± 0.67 | +1.65 ± 0.46 | −2.14 ± 0.96 | 1.40 ± 0.07 | 0.73 | −3.47 |
+
+Across the three runs the net effect rose where the cloud ice rose and fell where it fell, while the ice path
+moved the other way in two of them: the habit's slower crystals hold 1.40 times the cloud ice and warm by
+3.1 W/m², the lifted limits hold 1.20 times the cloud ice under a smaller path, and the warm rain scaled by
+gravity holds 1.40 times the path with 0.73 of the cloud ice, 9% more rain and a net effect 0.5 W/m² lower.
+
+**The control by its own rules [calc; read: the published values through the stop's record].**
+`earth_air_morrison` counts as in equilibrium, and all six quantities lie inside the check's ranges and inside
+the narrower ranges its sixth prediction gave.
+
+| Quantity | Control | `earth_morrison` | Published run | Passes within |
+|---|---|---|---|---|
+| Peak share by the intercomparison's threshold | 0.644 | 0.652 | 0.568 | 0.35–0.75 |
+| Temperature at that peak | 204.6 K | 201.4 K | 209.9 K | 203–220 K |
+| Ice path of the cold layers | 23.1 g/m² | 28.5 g/m² | 24.7 g/m² | 15–45 g/m² |
+| Longwave cloud effect at the top | +29.5 W/m² | +29.5 W/m² | +27.4 W/m² | +18 to +37 W/m² |
+| Shortwave cloud effect at the top | −18.3 W/m² | −18.1 W/m² | −21.8 W/m² | −32 to −13 W/m² |
+| Rain | 2.33 mm/day | 2.15 mm/day | 2.75 mm/day | 2.1–3.4 mm/day |
+| Share-weighted temperature of the cold layers | 208.1 K | 208.6 K | 211.4 K | no mark |
+| Temperature of the lowest level, 37 m | 295.86 K | 296.08 K | 297.59 K | no mark |
+| Outgoing infrared; the clear sky's reflected sunlight | 243.4; 46.6 W/m² | 238.5; 49.7 W/m² | 243.0; 38.8 W/m² | no mark |
+
+| Height | Control | `earth_morrison` | Published run | D_air, the thicker air's part | D_rest |
+|---|---|---|---|---|---|
+| 9 km | 231.30 K | 228.42 K | 236.10 K | 2.88 K | 4.80 K |
+| 10 km | 222.49 K | 219.41 K | 227.48 K | 3.08 K | 4.99 K |
+| 11 km | 213.52 K | 210.31 K | 218.62 K | 3.21 K | 5.10 K |
+| 12 km | 204.61 K | 201.42 K | 209.86 K | 3.19 K | 5.25 K |
+| 13 km | 196.76 K | 194.39 K | 202.23 K | 2.37 K | 5.47 K |
+
+The thicker air gives 3.2 K of the 8.4 K by which `earth_morrison` is colder than the published run at 12 km, a
+share of 0.38, where the control's second prediction gave 6.1 K within 5.0 to 8.4 K. By the control's own rule a
+D_air under 5 K assigns the larger part to what the control shares with `earth_morrison`: the box, its surface
+layer, CM1's version with the lab's series, the missing ozone and the lower top, which stay joined at about 5 K
+from 9 to 13 km. The air under the cloud base follows the box as well, since the control's lowest level is 0.23 K
+colder than `earth_morrison`'s where a warming toward the published 297.59 K was predicted. Of the control's seven
+predictions the first, fourth and sixth hold (equilibrium; the largest share at 11.97 km and 204.6 K; the six
+quantities) and the second, third, fifth and seventh fail (D_air; the lowest level; the share-weighted
+temperature, 208.1 K against 210 to 214 K; the outgoing infrared, 243.4 W/m² against 245 to 262, with the clear
+sky's 46.6 W/m² against 39 to 43). The control's largest share ties with the level above it, at 200.4 K, within
+one standard error. The reading that let the pair go on (section 11) gave the thicker air 6.1 K by two
+pseudo-adiabats; the run gives it half of that, and the pair's verdict takes nothing from either.
+
+**Equilibrium, the heat budget and the runs' integrity [calc; code].** Seven runs count as in equilibrium by the
+amended test. In them the column's storage exceeds the sum of the levels' radiative heating, the surface's
+sensible heat and the latent heat of the accumulated rain by 0.8 to 3.1 W/m², the size the stop's reading gave to
+the handling of falling water. `moon_nssl` leaves 16.6 W/m²:
+
+| W/m² | Storage | Radiative heating | Sensible heat | Rain's latent heat | Left | Microphysics' heating over the rain's |
+|---|---|---|---|---|---|---|
+| `earth_morrison` | −2.36 | −75.18 | 9.08 | 62.14 | 1.60 | 0.69 |
+| `moon_morrison` | −1.27 | −46.72 | 4.35 | 38.62 | 2.48 | 0.63 |
+| `earth_nssl` | −1.91 | −59.30 | 7.27 | 47.30 | 2.81 | 0.72 |
+| `moon_nssl` | +2.68 | −36.92 | 2.35 | 20.64 | 16.60 | 0.93 |
+| `moon_morrison_habit` | +0.79 | −41.51 | 3.76 | 35.47 | 3.06 | 0.74 |
+| `moon_morrison_open` | −0.87 | −44.70 | 4.10 | 37.74 | 1.99 | 0.75 |
+| `moon_morrison_warm_rain` | +1.40 | −48.08 | 4.56 | 42.06 | 2.86 | 0.64 |
+| `earth_air_morrison` | −1.68 | −79.16 | 9.09 | 67.55 | 0.84 | 0.67 |
+
+The lunar NSSL run's air warms while its radiation, sensible heat and rain together cool it by 13.9 W/m², and
+what the three leave reads 13.8 to 24.2 W/m² in each of its earlier 60-day windows from day 60, against 1.9 to
+2.5 W/m² in `moon_morrison`'s. The last column takes CM1's own tendency of the microphysics as a column's
+heating, in one convention for the eight runs, over the rain's latent heat. The water's residual in `moon_nssl`
+is 0.41 W/m², so a missed rain leaves the heat unexplained. The cause is unread: no source of NSSL's was opened
+for it and no run tests it. The run's troposphere stands 1.5 to 4.3 K above its twin's at equal pressure, and
+NSSL's D is taken from it.
+
+Two events that the rules' integrity clause asks to be reported occurred in `moon_nssl` alone. Its step fell
+below a quarter of the ceiling in 11 of 317,013 steps, in segments 9, 23 and 41 (21.4 s at the least against
+30 s), the last inside the window. And its thinnest cloud reaches the Rayleigh layer: the intercomparison's share
+reads 0.023 at the highest level under the base and 0.01 or more to 117.3 km, 1.8 km inside the layer, while its
+cloud's top by the reader's 0.01 of CM1's share stands at 102.3 km. In the four lunar runs under Morrison the
+intercomparison's share ends one or two levels under the base. The window-mean surface pressure reads 1,206.4 hPa
+on the two Earth sides and 1,214.7 to 1,216.1 hPa on the lunar runs, so an Earth side holds 0.8% less air than its
+lunar side.
+
+**The column's sum [code; calc].** The reader's band `column` is every level of the model, 61 from the sea to the
+model's top with the Rayleigh layer's 11, and its heating is each level's dry mass times the heat capacity at
+constant volume times CM1's radiative tendency. The fluxes it is held against are RRTMG's at the surface and at
+the top of RRTMG's own column, whose layers above the model's top lie outside the sum. The earlier note is
+corrected in its sizes: the whole sky's infrared sum stands 2.5 to 2.6 W/m² above the fluxes' difference on the
+three Earth-gravity runs and 4.5 to 4.6 W/m² on the five lunar runs, where the timing tests' spin-up states gave 5
+to 9, and the shortwave sum stands 1.0 and 2.1 to 2.2 W/m² below, so those layers lose 1.5 to 1.6 and 2.3 to
+2.4 W/m² net. The cloud's sum closes within 0.11 W/m² in the infrared and 0.05 W/m² in the shortwave in every run,
+a tenth of the rule's 1 W/m².
+
+**For the design run [calc; int].** The rules' test of PlaSim's cover is met in both of its conditions. PlaSim's
+cover over the held state's 293 sea columns within 30° of the equator, read from the stored years 5 and 6 without a
+run, is 0.03, 0.29, 0.17, 0.08 and 0.03 on its five upper layers; the rules leave the latitude open, and the
+columns within 15° read within 0.014 of these. The box's share of columns over 1 g/m² is 0.00, 0.04, 0.90, 0.62
+and 0.55 under Morrison and 0.01, 0.33, 0.71, 0.87 and 0.83 under NSSL, beyond a factor of 2 from PlaSim's in
+layers 3 to 5 under both schemes and in layer 2 under Morrison. And the box holds its cold cloud at 0.95 to 1.02 of
+ice saturation in layers 2 and 3, where PlaSim's onset at σ 0.119 stands at 148% to 150% [read: the Step 1 audit].
+By the rules a change to PlaSim's diagnosis of cold cloud cover is warranted. The box's share counts snow; by
+CM1's cloudy share, which leaves snow out, the box still holds 0.43 to 0.49 at its largest level in layer 3 and
+0.39 to 0.68 in layers 4 and 5, beyond twice PlaSim's cover [int].
+
+On the factors the ice path and the radiation give different answers [int]. The lunar cold layers hold 13 to 25
+times the twin's ice, yet both of the cloud's effects at the top fell, where Terluna's factors raised the two by
+12.1 and 18.0 W/m² in the GCM's first year [read: `cold_cloud.md`]. Two readings bear on the difference. The added
+ice is snow at 2.9 and 1.8 times the twin's effective radius, and CM1's RRTMG scales snow's mass by the square of
+130 µm over its radius above 130 µm [read: the Step 1 audit, section 2.1], which by the mean radii leaves 0.09 and
+0.17 of the lunar snow in the optics and 0.79 and 0.53 of the twin's, an estimate from domain means that the
+fields could test. And the lunar clear sky already traps and returns more, as stated above. The box's two sides
+differ in that clear sky, which the GCM's runs with and without factors share, so the box tests the direction of
+the factors' effect, and their size remains for Step 4.
+
+**Cost [code; calc].** The eight runs took 17.3 hours on 8 threads and the timing tests 0.43: 17.7 hours against
+an approval of 8 to 16 and a plan of 10.7, 1.7 hours past the approval's upper bound. `moon_nssl` ran its 420 days
+in 4.10 hours against 2.14 planned for them, the control took 3.16 hours against 1.7, and the three sensitivities
+4.18 against 2.07; from midnight UTC the runs shared the machine with other approved work. The run folders hold
+11.5 GB and the timing tests 0.45 GB, 11.9 GB against the approved 10 to 15. The readings took under a minute of
+one process at nice 10.
+
+**Limits.** Each run is one realization in a box that suppresses aggregation. The rule's outcome is decided by
+0.06 W/m², a twentieth of Morrison's u, while D's size stands within that u. NSSL's D comes from a run short of
+equilibrium whose heat budget is open. `earth_nssl`'s cloud effects and rain lie outside the ranges of the
+Morrison check, which the rules report for it with no mark. The sea is held, the Sun stands still, and the
+cloud's effect at the top is the whole cloud's, with warm layers that differ 9 and 13 times in condensate. The
+radii and fall speeds are domain means over cloudy and clear columns. The Earth side's troposphere stands about
+5 K below the published run's at equal height in one air, from causes no run separates. The arithmetic beyond
+the committed reader is four scripts kept outside Git (`agents/cold_cloud_step3/results`, hashed in the record),
+each run once with no review. The record lists these with the rest.
+
+**What follows for Step 4 [prop].** The box's forcing and its factor disagree: the net effect at the top is lower
+by 3.0 ± 1.0 and 6.8 ± 3.0 W/m², with both of the cloud's effects smaller on the lunar side, while the ice path is
+11 to 14 times the twin's by layer under Morrison and 16 to 42 and more under NSSL; and the cover's test warrants a
+change to PlaSim's diagnosis. Nothing is started, and each run waits on the author's word.
+
+1. *A reading on stored output, with no run.* Lay PlaSim's cold cloud over the tropical sea columns of the stored
+   states, the held state and the runs without and with the factors, beside the box's lunar side: the cloud's two
+   effects at the top, the cover by layer, and the factor on the path, with its radius factor, at which the lab's
+   copy of PlaSim's ice optics returns the box's effects at the box's cover and at PlaSim's own. Half a day to a
+   day of work and no time on the compute machine. It settles whether the box supports any factor above 1 once
+   the snow's radius and the lunar clear sky are counted.
+2. *The bracket's middle run of the GCM.* Ten model years of the design configuration at the shield's full light
+   with the gravity ratio, 6.04, on the water path of levels 1 to 5 and 1 on the radius (`cold_cloud.md`, decision
+   1): the bin Morrison's ice path names, between the stored runs without factors and with Terluna's, the bin
+   NSSL's names. 30 minutes of the compute machine on 4 processes and 2.7 GB, with 17 minutes and 16 GB more
+   where its tenth year calls for the table's test. It reads the gravity ratio on PlaSim's own cover and repeats
+   the cover's retreat without testing it.
+3. *The cover first.* The change to PlaSim's diagnosis that the rules warrant: saturation over ice below 235.15 K
+   in `mkclouds` and `mklsp` together, tested on the Earth control as the Step 1 audit requires, with the box's
+   cover and humidity over ice by layer as the lunar reference. 3 to 5 days of work, the Earth control's test,
+   whose machine time is unread here, and one lunar run of ten years at 30 minutes and 2.7 GB.
+4. *More of the box before the GCM.* (a) A diagnosis of `moon_nssl`'s heat budget by reading NSSL's source beside
+   CM1's budget output: half a day, and 0.1 to 0.6 hours of the compute machine for each short test it names.
+   (b) More of Morrison's pair, since 0.06 W/m² decides the rule's outcome; the Earth sides stand at their longest
+   length, so it takes an amendment: 0.25 hours for 10 more days of a twin and 0.3 to 0.5 hours for 60 more lunar
+   days. (c) The lunar run under the 29.53-day Sun: 0.9 hours as planned and 1.2 to 1.8 at the measured lunar
+   rates. (d) 64 × 64 columns for aggregation: 4.6 hours as planned and 6 to 9 at the measured rates. Step 3 has
+   spent 17.7 of its approved 8 to 16 hours, so each takes a new approval.
+
+Recommended: option 1 first, since it costs no machine time and decides whether option 2's run has a factor worth
+laying on; the design run meanwhile without factors, as `cold_cloud.md` recommends; option 4(a) before stock NSSL
+runs again at lunar gravity; and option 3 as a piece of its own, since the warrant holds under both schemes and
+the Step 1 audit traced the GCM's sign to the cover.
+
+**Open for the author.** Whether the verdict stands as undecided by 0.06 W/m², as recommended, or more of
+Morrison's pair is bought; the 1.7 hours past the approval; whether `moon_nssl`'s heat budget is diagnosed before
+NSSL's side is cited; the control's finding that about 5 K at equal height separate the lab's box from the
+published run in one air; when the change to PlaSim's cover is scheduled; and the order of Step 4's options.
+
+**Checks performed on 11 December 2026.** The eight readings by the committed reader, whose hash on the compute
+machine equals this branch's; the readings' script reproduces the reader's mean share by level in every run; each
+run's equilibrium as the chains' gates recorded it; the time steps of every segment's log; and the sums of hours
+and bytes. Left: the full suite on the compute machine at this branch's head, a review of the four scripts, the
+fields' own radii and the snow RRTMG counted, NSSL's source for the heat budget, and the Earth control's cost for
+option 3.

@@ -59,6 +59,23 @@ left unread, therefore belongs to the factors and the three settings together. T
 stands as written. Further cold-cloud runs of the GCM are paused since 10 December 2026, so the bracket's middle run
 waits on the author's word with the runs that section 31 names.
 
+**Read with cold-cloud Step 3 (11 December 2026).** Eight boxes of CM1 in radiative–convective equilibrium over a
+sea at 300 K set the Open Moon's air under the Moon's gravity beside the same air under Earth's, with Morrison's
+microphysics and with stock NSSL's ([cold_cloud_step3.md](cold_cloud_step3.md), section 12;
+`lab/validation/cold_cloud_rce.json`). The lunar cold layers hold 13.0 ± 0.8 times the twin's ice path under
+Morrison and 25.1 ± 2.5 times under NSSL, between the gravity ratio and Terluna's 37 to 42, and nearly all of the
+added ice is snow: the cloud ice path stands at 0.81 and 1.18 of the twin's. The cloud's longwave and shortwave
+effects at the top both shrank on the lunar side, and its net effect fell by 3.0 ± 1.0 and 6.8 ± 3.0 W/m², an
+outcome the study's rule names undecided, 0.06 W/m² short of cooling under Morrison [calc]. Terluna's factors
+raised the two effects by 12.1 and 18.0 W/m² in the GCM's first year, so the box gives a thickened, black cold
+cloud no support in direction, with the limit that its two sides differ in a clear sky that the GCM's runs share
+[int]. For decision 4 the box meets both conditions its rules set for a change to PlaSim's cover: it holds its cold
+cloud at 0.95 to 1.02 of ice saturation, and 0.55 to 0.90 of its columns hold more than 1 g/m² of ice in the third
+to fifth layers, where PlaSim's tropical sea holds a cover of 0.17, 0.08 and 0.03 on the held state. The
+recommendation stands, with no factor in the design run, and the options for Step 4, the first a reading on stored
+output with no run, wait on the author's word. Each box is one realization, and the lunar NSSL run stands short of
+equilibrium with 16.6 W/m² of its heat budget unaccounted for.
+
 Tags: [read] a named source, at the reading level section 7 states for it; [calc] arithmetic here; [exp] an
 expectation that no run or calculation has tested; [prop] a proposal.
 

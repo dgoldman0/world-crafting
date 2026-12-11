@@ -104,7 +104,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | B35 | CM1 r22.0 | The MM5 surface layer's gust over water, √Δθv m/s, has no gravity in it; over land the same scheme takes Beljaars's gust from the build's gravity | 10-28, Terluna `domain/climate` 238638f | `gust_over_water` (0): the lab's series, patch 02, from Terluna's `GUST_PATCH` | Raised the sea box's surface wind 1.6–1.8 times, where Beljaars's gust, computed from the box's own fluxes, raises it 1.1–1.2 times; every CM1 run over the seas behind the paper's first released draft | Fixed in the lab's series, before any lab run; fixed in Terluna's new builds | R |
 | B36 | PlaSim | Horizontal diffusion's damping times at the truncation scale, 0.2–5.6 Earth days, Earth's for T21 | 11-09 | None | The Moon's smallest wave is 3.7 times shorter than Earth's and, under A15, damped 27.3 times more slowly than stated. By the lab's runs of 11-30 that leaves the kinetic energy and the humidity's variance high to the truncation; at the stated times the Moon's spectrum falls over the last five wavenumbers as the Earth control's does, and its smallest waves turn over in about the time Earth's do, so the evidence stands with the stated times, acting as stated. At T42 the Moon's run at the stated T42 times alone leaves a kinetic tail free of marks, as at T21 (12-11, `lab` section 40) | Open | P |
 | B37 | PlaSim; CM1 set-up | A slab sea 50 m deep, Earth's seasonal mixed layer; CM1's sea boxes hold its mean temperature | 11-09 | `MLDEPTH` (50 m) | The sea site's surface swings 0.63 K through the lunar day; 2.5 to 5 times that in a layer of 10–20 m, by estimate; Terluna's calm column reaches 37.1 °C where the slab shows 30.9 °C | Open | P, R |
-| B38 | CM1 Morrison | Cloud turns into rain at Earth's rates: Khairoutdinov and Kogan's autoconversion and accretion carry no gravity | Limit noted 10-17; sized 11-09 | `rain_autoconv_fac`, `rain_accr_fac` (1 each): the lab's series, patch 05, the lab's own | Unmeasured; by scaling, rain forms about 6 and 3 times too readily in each passage through a lunar cloud | A switch in the lab's series, off by default; its effect unmeasured | V, P |
+| B38 | CM1 Morrison | Cloud turns into rain at Earth's rates: Khairoutdinov and Kogan's autoconversion and accretion carry no gravity | Limit noted 10-17; sized 11-09 | `rain_autoconv_fac`, `rain_accr_fac` (1 each): the lab's series, patch 05, the lab's own | By scaling, rain forms about 6 and 3 times too readily in each passage through a lunar cloud; in one lunar box in radiative–convective equilibrium the factors give 9% more rain and a net cloud effect at the top 0.5 ± 0.5 W/m² lower (12-11) | A switch in the lab's series, off by default; measured in one box, unmeasured in the forced boxes | V, P, L |
 | B39 | PlaSim, `NPRC` 2 | The simplified Betts–Miller scheme relaxes over 2 h, Frierson's value for Earth | 11-09, `lab/design/gap_series.md` | `TAU_BM` (7,200 s): the lab's series, patch 18; the writer's `relaxation_s` takes "similarity", the time scaled by rule 9 | Unmeasured; 12.25 h for the Open Moon at 295 K by similarity | Open: the similarity an option, 7,200 s by default; registry B39 warns | P, L |
 | B40 | CM1 r22.0 | CAPE, CIN, LCL and LFC in the output are those of a parcel mixed over the lowest 500 m at every gravity | 11-11, `lab` 3174a0e | None | Terluna's box analyses read CM1's CAPE and inhibition; at the Moon's gravity 500 m is about a hundredth of the scale height, and a sounding whose second level stands above it gives the lowest level alone | Open | L |
 | B41 | PlaSim | Roughness lengths set for Earth: Charnock's 0.018 with a floor of 1.5 × 10⁻⁵ m over the sea, 10⁻³ m over sea ice, 2 m over land | 11-16, the lab's port of the wind at 10 m | None; over ice-free water with `NSIMW` 1 (the lab's patch 13) the similarity's own roughness, which patch 17's wind at 10 m takes too | Unmeasured; they set PlaSim's neutral transfer coefficient and the log of the wind at 10 m, and at 2 m/s in neutral air over the sea PlaSim's roughness stands at 0.4–0.5 of the similarity's | Open | L |
@@ -149,6 +149,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | C29 | GCM cloud readings (the lab's) | The cloud's shortwave effect is formed as an interval mean less a record of one instant a day: PlaSim writes its clear-sky fluxes (codes 101 to 107) at the output step and its all-sky fluxes as means over the output interval | 12-03, `lab` 42565d6 | None; proposed: accumulate the clear-sky fluxes over the output interval, or read hourly records | Nine fixed-sea Earth runs: the records' clear sky reflects 47.6 W/m² where an estimate of the day's mean holds 51.9, so the shortwave effect reads 4.2 to 4.3 W/m² too strong; sections 11, 16 and 17 of the gap series share the definition | Open | L |
 | C30 | The lab's reader of a run's state (`longwave_state.nearest_renewal`, `record_states`) | Where the renewal of the held humidity (A10) nearest a mean record's last step falls before that step, the reader took the record's own field as that renewal's. PlaSim adds the held field to a record's sum at every step ahead of the write, so a renewal `a` steps before the step fills `a` of the record's NSTPW − 1 steps and NSTPW − 1 − `a` of the record after's | 12-10, `lab-clear-sky-response` f7e99f8 | The record after on either side of the step; no switch | Open Moon records read with `within = 3`: the copy stood +0.61 and +0.65 W/m² from code 104 in years 1 and 10 of `nofactors_dyn`, +86 and +73 W/m² in each year's first record, where the record after gives −0.06 and −0.06 W/m²; the Earth control's readings took the record after already, and the lunar tables stand on own-step snapshots | Fixed in the lab | L |
 | C31 | PlaSim, curved-air patch (07); CM1's twilight build | The curved air's longwave escape follows the column by each layer's own temperature to the fourth power, at the design column's absorbers and heights. On a cooled, drier column the ledger's own arithmetic moves the escape between layers: the upper layers lose it faster than their fourth powers and the low layers and the ground gain it | 12-10, `lab-curved-escape` 61265f5 | None; the sum keeps its fourth power by the reading's rules. A form by layer is an option: a second pair of rows or a row of exponents | `nofactors_dyn`, years 1 to 10, mean columns: the sum falls 3.01 W/m² by the ledger and 2.74 by the scaling; the three layers above σ 0.26 keep 1.12 W/m² more escape in the model than the ledger gives, the layers from σ 0.74 down with the ground 0.66 W/m² less | Open | L |
+| C32 | CM1 r22.0, stock NSSL at the Moon's gravity (the lab's patch 15, `nssl_gscale = 1`) | A lunar box's heat budget stays open: the air's storage exceeds its radiative heating, the surface's sensible heat and the rain's latent heat by 14 to 24 W/m² in each 60-day window of 420 days, where the same box under Morrison and the Earth-gravity box under NSSL leave 2 to 3 W/m² | 12-11, the results of cold-cloud Step 3 (`lab/design/cold_cloud_step3.md`, section 12) | None; the cause is unread | The lunar NSSL run warmed 1.5 to 4.3 K above its twin and stood short of equilibrium at 420 days; NSSL's D in Step 3's verdict is taken from it | Open; found in one run's output, with no source read | L |
 
 ## (a) Upstream defects exposed by the adaptation
 
@@ -1454,6 +1455,16 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
 - **Status of the factors.** In the lab's series and off by default until the Earth control's test (`PLAN.md`). The
   factors are Terluna's, for the Moon's gravity and air, three layers and the mean column of one run near 301 K;
   another world, level set, top or state takes its own, and the lab has yet to bring the slab model that makes them.
+- **The cold cloud in a resolved box** (L; `lab/design/cold_cloud_step3.md`, section 12;
+  `lab/validation/cold_cloud_rce.json`). Eight boxes of CM1 in radiative–convective equilibrium over a sea at
+  300 K, read on 2026-12-11 under rules fixed beforehand, set the Open Moon's air under the Moon's gravity beside
+  the same air under 9.81 m/s². The lunar cold layers hold 13.0 ± 0.8 times the twin's ice path under Morrison and
+  25.1 ± 2.5 times under stock NSSL, 11 to 14 and 16 to 42 times on PlaSim's third to fifth layers, nearly all of
+  it snow; the cloud ice path stands at 0.81 and 1.18 of the twin's. The cloud's net effect at the top fell by
+  3.0 ± 1.0 and 6.8 ± 3.0 W/m², its longwave and shortwave effects both smaller on the lunar side, and the rule's
+  verdict is undecided, 0.06 W/m² short of cooling under Morrison. One realization of each box on 32 × 32 columns;
+  the lunar NSSL run stands short of equilibrium (C32). The factor for the design run stays open with the plan's
+  Step 4.
 
 ### B20. PlaSim: saturation over liquid, and Earth's top levels (R; open)
 
@@ -1461,6 +1472,12 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   saturation. Its top three σ levels are Earth's pressures. On the Moon the 81–107 km layer spans about 180–204 K, a
   55-fold change in ice saturation (`climate/gcm/README.md:811-822`; 9e30a1f).
 - **Status.** Not changed.
+- **Against a resolved box** (L; `lab/design/cold_cloud_step3.md`, section 12). In the boxes of cold-cloud Step 3,
+  read on 2026-12-11, the lunar cold cloud stands at 0.95 to 1.02 of ice saturation in the two layers where
+  PlaSim's onset stands at 148% to 150%, and the share of columns whose ice path exceeds 1 g/m² is 0.55 to 0.90 on
+  PlaSim's third to fifth layers, where PlaSim's cover over the held state's tropical sea is 0.17, 0.08 and 0.03.
+  Both conditions that the study's rules set for a change to the diagnosis hold, under Morrison and under NSSL;
+  the change is unscheduled.
 
 ### B21. PlaSim and CM1: constant gravity and a thin shell (S; arithmetic V)
 
@@ -1962,7 +1979,7 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   swing. One GCM run at 15 m would size it, and a box that follows the GCM's sea temperature by local time, as it
   follows the wind, would carry the swing into CM1.
 
-### B38. CM1 Morrison: cloud turned into rain at Earth's rates (V; sized P; a switch in the lab's series, unmeasured)
+### B38. CM1 Morrison: cloud turned into rain at Earth's rates (V; sized P; a switch in the lab's series, measured in one box)
 
 - **Earth value.** Morrison's scheme forms rain from cloud by Khairoutdinov and Kogan's (2000) fits, the
   autoconversion `1350 q_c^2.47 (N_c ρ)^−1.79` and the accretion `67 (q_c q_r)^1.15` (`morrison.F` 2106–2107 and
@@ -1985,8 +2002,16 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   against hand arithmetic (`python/climate/tests/test_cm1_rain.py`). In a single scratch run on 11 November 2026,
   under CM1's flags, CM1's released supercell case kept its output byte for byte at the defaults and read the two
   entries from its namelist (`models/cm1/README.md`, "Factors on autoconversion and accretion").
-- **Status.** A switch in the lab's series, off by default; its effect is unmeasured. A sea box of two lunar days
-  with the factors at 0.166 and 0.340 would size it (`PLAN.md`, block 4, step 2). The scaling omits the collision
+- **Measured in one box** (L; `lab/design/cold_cloud_step3.md`, section 12). A lunar box in radiative–convective
+  equilibrium over a sea at 300 K ran 180 days with the factors at 0.166 and 0.340 beside the same box at 1
+  (`moon_morrison_warm_rain` and `moon_morrison` of the study `cold-cloud-rce`, read on 2026-12-11). The scaled
+  rates give 9% more rain (1.45 against 1.33 mm/day), 1.36 times the condensate below the cold layers (1,278
+  against 943 g/m²), 1.40 ± 0.07 times the cold layers' ice path with 0.73 of their cloud ice, and a net cloud
+  effect at the top 0.5 ± 0.5 W/m² lower. One realization on 32 × 32 columns; low cloud's water and its drizzle,
+  the quantities the scaling was sized for, are unread in it.
+- **Status.** A switch in the lab's series, off by default; its effect is measured in that one box and unmeasured
+  in the forced boxes. A sea box of two lunar days with the factors at 0.166 and 0.340 would size it there
+  (`PLAN.md`, block 4, step 2). The scaling omits the collision
   efficiency's own dependence on the closing speed and the collisions that turbulence drives.
 
 ### B39. PlaSim, Terluna's simplified Betts–Miller scheme: a relaxation time of 2 h (P; open)
@@ -2808,6 +2833,27 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   the fourth power. A form by layer is an option that waits on a decision: the ledger's longwave part at a second
   state, about a minute of 6 processes for a column, and a patch that reads a second pair of rows or a row of
   exponents beside the present two. Open.
+
+### C32. CM1, stock NSSL at the Moon's gravity: a box's heat budget left open (L; open)
+
+- **Finding.** In `moon_nssl` of the study `cold-cloud-rce`, a box in radiative–convective equilibrium under the
+  Moon's gravity with stock NSSL and `nssl_gscale = 1` (the lab's series, patch 15), the column's storage exceeds
+  the sum of the levels' radiative heating, the surface's sensible heat and the latent heat of the accumulated rain
+  by 16.6 W/m² over days 360 to 420, and by 13.8 to 24.2 W/m² in each 60-day window from day 60. The same box under
+  Morrison leaves 1.9 to 2.5 W/m², the Earth-gravity box under NSSL 2.8 W/m², and the five other runs of the study
+  0.8 to 3.1 W/m². CM1's own tendency of the microphysics, taken as a column's heating in one convention for the
+  eight runs, stands at 0.93 of the rain's latent heat in `moon_nssl` and at 0.63 to 0.75 in the others. The
+  water's residual, evaporation less rain, is 0.41 W/m², so a missed rain leaves the heat unexplained.
+- **Found** on 2026-12-11 in the results of cold-cloud Step 3 (`lab/design/cold_cloud_step3.md`, section 12;
+  `lab/validation/cold_cloud_rce.json`, `equilibrium.heat_budget`), by arithmetic on the committed reader's values
+  and on CM1's domain means. No source was read for it and no run tests it.
+- **Effect.** The run warmed 1.5 to 4.3 K above its twin at equal pressure from the sea to 300 hPa, where
+  Morrison's pair agrees within 0.65 K, and stood short of equilibrium at its longest through the energy part
+  alone. NSSL's D in Step 3's verdict is taken from it. In the same run the step fell below a quarter of its ceiling
+  in 11 of 317,013 steps, and thin cloud reached the Rayleigh layer.
+- **Fix and status.** None; open. Three candidates stand untested: stock NSSL's heating at low gravity, patch
+  15's scaling, and the step of 120 s. A reading of NSSL's source beside CM1's budget output, half a day, would
+  name which to test.
 
 ## (d) Record inconsistencies found in this pass, not yet corrected in Terluna (V)
 

@@ -1143,8 +1143,11 @@ Max+ 395) from scratch builds outside the shared store and the suite:
 | Non-default switches in whole model | In the Earth supercell (`4` threads, `3.8 s`), `ice_nmax_cm3 = 10.0`, `ice_dcs_um = 250.0` and `ice_instant_snow_dump = 0` finished with finite statistics, shifting `massqi` from `9.8517 × 10³` to `1.2051 × 10⁴ kg` and `massqs` from `6.9799 × 10⁴` to `3.8977 × 10⁴ kg`. In the `10.5 m/s²` supercell (`4` threads, `6.1 s`), `ice_fall_gexp = 1.0` and `snow_fall_gexp = 0.665` alone shifted `massqi` (`1.3759 → 1.3754 × 10⁷ kg`) and `massqs` (`1.6885 → 1.6822 × 10⁷ kg`). In the lunar run (`4` threads, `4.4 s`, `ice_nmax_cm3 = 10.0`, `ice_dcs_um = 250.0`, `ice_instant_snow_dump = 0`, `ice_fall_gexp = 0.81`, `snow_fall_gexp = 0.665`), all five entries echoed in `param.F` and `GRAUPEL_INIT` (`AI = 163.105 s⁻¹`, `VCAPI = 0.279609 m/s`, `AS = 3.54443 m^0.59 s⁻¹`, `VCAPS = 0.362911 m/s`, matching analytical values within `2 × 10⁻⁶`) | Switches act in compiled whole model |
 | Stops in whole model | Five runs of compiled `cm1.exe` with invalid values (`ice_nmax_cm3 = 0.0`, `ice_dcs_um = -5.0`, `ice_instant_snow_dump = 2`, `ice_fall_gexp = -0.1`, `snow_fall_gexp = -0.2`) each stopped at startup with their `Lab ice:` message | Stops act in compiled whole model |
 
-The climate effect of these switches on tropical and lunar cirrus cover, ice water path and cloud radiative effect
-awaits Step 3's Earth-against-lunar radiative–convective equilibrium runs (`lab/design/cold_cloud_step1.md`, section 4).
+Step 3's Earth-against-lunar radiative–convective equilibrium runs give the climate effect of these switches in one
+box, read on 11 December 2026 (`lab/design/cold_cloud_step3.md`, section 12): the nonspherical exponents raise the
+lunar cold layers' ice path 1.05 ± 0.05 times and the cloud's net effect at the top by 3.1 ± 0.8 W/m², and the lifted
+ceiling with the dump off lowers the path to 0.84 ± 0.05 and raises the net effect by 1.2 ± 1.0 W/m², each in one
+realization on 32 × 32 columns.
 
 ### Stock NSSL gravity scaling, nonspherical fall speeds and ice controls (patch 15)
 
@@ -1242,8 +1245,12 @@ Max+ 395) from scratch builds outside the shared store and the suite:
 | Non-default switches in whole model | In the Earth `ptype = 26` supercell (`4` threads, `4.7 s`), `icenucopt = 2`, `ciintmx = 5.0e4 m⁻³`, `icefallopt = 1`, `isnowfall = 1`, `icefallfac = 0.7` and `snowfallfac = 0.8` shifted `massqi` (`3.0930 → 1.3952 × 10⁴ kg`), `massqs` (`1.5984 × 10⁴ → 2.1333 × 10³ kg`) and `massqg` (`1.5567 × 10⁴ → 2.2325 × 10³ kg`). In `world_g = 10.5 m/s²` `ptype = 26` and `27` (`4` threads, `7.1–7.8 s`), `nssl_gscale = 1` shifted `massqi` (`1.2420 → 1.2564 × 10⁸ kg` spherical, `1.2631 × 10⁸ kg` with `nssl_ice_gexp = 1.0`, `nssl_snow_gexp = 0.670`), `massqs` (`2.4217 → 2.3537` / `2.3837 × 10⁷ kg`), `massqg` (`4.6503 → 4.7489` / `4.7555 × 10⁷ kg`) and `ptype = 27` hail `massqhl` (`1.2402 → 3.2456 kg`). In lunar `ptype = 26` and `27` (`4` threads, `5.5–6.0 s`), `nssl_gscale = 1` with `nssl_ice_gexp = 0.775`, `nssl_snow_gexp = 0.670` and exposed controls echoed exact scaled factors (`gfac_r = 0.339927`, `gfac_i = 0.248145`, `gfac_s = 0.299719`) and finished with finite fields | Switches act in compiled whole model |
 | Stops in whole model | Eleven runs of compiled `cm1.exe` with invalid `&nssl2mom_params` entries across all nine controls each stopped within `0.01 s` with their `Lab nssl:` message and wrote zero output files | Stops act in compiled whole model |
 
-The climate effect of stock NSSL gravity scaling, nonspherical ice/snow exponents and ice controls awaits Step 3's
-Earth-against-lunar radiative–convective equilibrium intercomparison (`lab/design/cold_cloud_step1.md`, section 4).
+Step 3's Earth-against-lunar radiative–convective equilibrium runs give the climate effect of stock NSSL's gravity
+scaling in one pair of boxes, read on 11 December 2026 (`lab/design/cold_cloud_step3.md`, section 12): under
+`nssl_gscale = 1` the lunar cold layers hold 25.1 ± 2.5 times the twin's ice path and the cloud's net effect at the top
+stands 6.8 ± 3.0 W/m² lower. The lunar run stood short of equilibrium at 420 days with 16.6 W/m² of its heat budget
+unaccounted for, cause unread (`notes/defect_log.md`, C32). NSSL's nonspherical exponents and its ice controls stay
+unrun in such a box.
 
 ## Settings of the lunar cases
 
