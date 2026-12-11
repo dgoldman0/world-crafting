@@ -689,3 +689,15 @@ run's equilibrium as the chains' gates recorded it; the time steps of every segm
 and bytes. Left: the full suite on the compute machine at this branch's head, a review of the four scripts, the
 fields' own radii and the snow RRTMG counted, NSSL's source for the heat budget, and the Earth control's cost for
 option 3.
+
+## 13. Step 4 on stored columns, 11 December 2026
+
+The [paired radiation calculations](settled_climate.md#3-the-two-effects-of-cloud) follow options 1 and 4(a)
+of section 12. At 300 ± 1 K over the tropical sea, the design start's cloud at 235.15 K and warmer alone
+reduced absorbed sunlight by 41.06 W/m² against clear sky at the box's illumination. Morrison's whole cloud
+reduced absorption by 16.45 and NSSL's by 34.15 W/m². The solar mismatch persisted across the path, radius and cover
+choices tested. Clear-sky fluxes also differed. The comparison therefore leaves the factors at one as the
+reference and calls for matching individual cloudy and clear columns before a fit.
+
+For lunar NSSL, the archived tendencies single out the mixed-phase region for a step-integrated heat and mass
+budget (defect C32). This reading leaves the original verdict intact. The further runs remain proposals.

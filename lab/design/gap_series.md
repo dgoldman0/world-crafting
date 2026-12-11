@@ -5818,6 +5818,24 @@ routines that formed the T42 values, and return the rules' own T21 figures. The 
 seconds. The scripts lie outside the Git tree, in agents/finer_grid/scripts on the compute machine, at the hashes that
 `lab/validation/finer_grid.json` records.
 
+## 41. The design climate at full light, 11 December 2026
+
+The design run reached year 160 with no 20-year window meeting both trend bounds. Its surface averaged
+288.59 K over years 31–160. The same restart with the six ice factors met the bounds in years 49–68 at
+288.42 K. Comparing those years at equal age, the factors lowered absorbed sunlight and outgoing infrared
+by 18.24 and 17.96 W/m² and rain by 16%. Four of the sixteen predictions passed, five missed numerically
+and seven required the design run's settled sample.
+
+The [analysis of the two continuations](settled_climate.md) and [numerical record](../validation/settled_climate.json)
+give the original verdict and three subsequent calculations. The northern circulation and humidity changed together
+several years before the surface temperature. The two periods of opposite trend at nearly equal temperature differed
+in northern infrared loss by 2.36 W/m². Stored columns account for 2.22 W/m², mainly through vapor and cloud,
+while the transport of moisture remains open. Over a 300 K tropical sea, warmer clouds alone in the sampled design
+columns reduced absorbed sunlight by more than CM1's entire cloud field. The lunar NSSL
+heat budget warrants a check of freezing and melting tendencies at each step (C32). In the later design air,
+the central ground-cover map reduced global solar absorption by 1.05 W/m². Darker exposed soils changed the sign.
+These fixed-atmosphere comparisons leave the coupled temperature response open.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

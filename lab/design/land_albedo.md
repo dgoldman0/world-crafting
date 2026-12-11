@@ -287,3 +287,13 @@ Taken on 6 December 2026 (the author's decisions):
    Under those means the land's bands of latitude moved by several W/m² with opposite signs, the northern tropics'
    land cooling by 0.67 K and the southern land taking 11% more rain; that reading stays on record under B51, and it
    shows for the Open Moon that a map moves where the rain falls even where the global means hold.
+
+## 9. The later climate and the turned surface, 11 December 2026
+
+The [fixed-atmosphere comparison](settled_climate.md#4-cover-rock-and-the-two-solar-bands) used the climate's
+own 2 m temperature, rain and net surface radiation to assign classes, with the parent rock in that climate's
+orientation. The short band supplied 61.0% of the two-band light over land in the later design sample, compared
+with 67.1% at the warm start. The central map changed global solar absorption by −1.05 W/m² in the later sample
+and +0.54 W/m² at the start. The same canopy on darker soils changed the later result to +0.93 W/m². The
+three planned bracket runs and the subsequent maps in section 8 will require a coupled climate calculation
+to measure the temperature and rainfall response.
