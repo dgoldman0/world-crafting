@@ -216,6 +216,18 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   model years or a ceiling of 150 further model years is reached. The cost stated: on 8 processes each, about 1.75
   minutes a model year, one to three hours for 40 to 100 model years, at most about 4.4 hours at the ceiling and
   up to 40 GB a run. The finer grid is left out of these runs.
+- The runs ended on 11 December 2026. With the ice factors at 1 the surface averaged 288.59 K over years
+  31–160, yet none of the 131 windows met both trend bounds. With the factors on, years 49–68 met them at
+  288.42 K. Over those same years the factors reduced the rain by 16% and the absorbed sunlight and outgoing
+  infrared by about 18 W/m² each. The design run's mean and the second run's settled sample have different
+  standing under the original test.
+- Three investigations follow from the stored climates (11 December 2026). Trace the temperature swings through
+  the circulation, moisture and energy budgets and check the clocks. Compare the two cloud schemes of Cloud Model 1
+  with the global model at matched sea temperature, separating the solar and infrared effects of cover and ice
+  optics, and examine the lunar NSSL heat budget. Estimate the effect of ground cover in both solar bands from
+  the climate, the distribution of rock and the plausible range of soil and plant reflectances. Carbon dioxide
+  stays at 400 ppm for these comparisons. The land experiments of 6 December remain separate runs, each awaiting
+  approval. The lab records the analysis in section 41 of the gap series and in `lab/design/settled_climate.md`.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
