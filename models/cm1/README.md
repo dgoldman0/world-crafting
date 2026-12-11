@@ -1249,7 +1249,7 @@ Step 3's Earth-against-lunar radiative–convective equilibrium runs give the cl
 scaling in one pair of boxes, read on 11 December 2026 (`lab/design/cold_cloud_step3.md`, section 12): under
 `nssl_gscale = 1` the lunar cold layers hold 25.1 ± 2.5 times the twin's ice path and the cloud's net effect at the top
 stands 6.8 ± 3.0 W/m² lower. The lunar run stood short of equilibrium at 420 days with 16.6 W/m² of its heat budget
-unaccounted for, cause unread (`notes/defect_log.md`, C30). NSSL's nonspherical exponents and its ice controls stay
+unaccounted for, cause unread (`notes/defect_log.md`, C32). NSSL's nonspherical exponents and its ice controls stay
 unrun in such a box.
 
 ## Settings of the lunar cases

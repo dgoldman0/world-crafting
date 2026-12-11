@@ -147,7 +147,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | C27 | Array core (`array_flexible`, `_elastic_modes`) | The retained modes are cut by count, so a count that ends inside a degenerate pair of squared frequencies keeps one vector of the pair, the one the eigensolver returns | 11-29, the lab's port of the array's core | None; proposed: whole clusters, or a refusal | Benchmark, 12-division mesh, 20 and 40 modes: probes 12.4 and 17.4 µm apart across two library builds, the 40-mode error 3.461 against 3.444 mm, no verdict changed | Open in the lab and in Terluna | L |
 | C28 | Annulus films (`annulus_film`, `weighted`, `power`) | Half-open bands drop the grid's last sample, so the 0.1–2,500 nm shares end at 2,499.5 nm | 11-29, the lab's port of the array's core | None | The annulus film's absorptance 5.5 × 10⁻⁷ above glow's integral of the same film to 2,500 nm (by estimate 5.9 × 10⁻⁷), 2 × 10⁻⁵ of itself | Open in the lab and in Terluna | L |
 | C29 | GCM cloud readings (the lab's) | The cloud's shortwave effect is formed as an interval mean less a record of one instant a day: PlaSim writes its clear-sky fluxes (codes 101 to 107) at the output step and its all-sky fluxes as means over the output interval | 12-03, `lab` 42565d6 | None; proposed: accumulate the clear-sky fluxes over the output interval, or read hourly records | Nine fixed-sea Earth runs: the records' clear sky reflects 47.6 W/m² where an estimate of the day's mean holds 51.9, so the shortwave effect reads 4.2 to 4.3 W/m² too strong; sections 11, 16 and 17 of the gap series share the definition | Open | L |
-| C30 | CM1 r22.0, stock NSSL at the Moon's gravity (the lab's patch 15, `nssl_gscale = 1`) | A lunar box's heat budget stays open: the air's storage exceeds its radiative heating, the surface's sensible heat and the rain's latent heat by 14 to 24 W/m² in each 60-day window of 420 days, where the same box under Morrison and the Earth-gravity box under NSSL leave 2 to 3 W/m² | 12-11, the results of cold-cloud Step 3 (`lab/design/cold_cloud_step3.md`, section 12) | None; the cause is unread | The lunar NSSL run warmed 1.5 to 4.3 K above its twin and stood short of equilibrium at 420 days; NSSL's D in Step 3's verdict is taken from it | Open; found in one run's output, with no source read | L |
+| C32 | CM1 r22.0, stock NSSL at the Moon's gravity (the lab's patch 15, `nssl_gscale = 1`) | A lunar box's heat budget stays open: the air's storage exceeds its radiative heating, the surface's sensible heat and the rain's latent heat by 14 to 24 W/m² in each 60-day window of 420 days, where the same box under Morrison and the Earth-gravity box under NSSL leave 2 to 3 W/m² | 12-11, the results of cold-cloud Step 3 (`lab/design/cold_cloud_step3.md`, section 12) | None; the cause is unread | The lunar NSSL run warmed 1.5 to 4.3 K above its twin and stood short of equilibrium at 420 days; NSSL's D in Step 3's verdict is taken from it | Open; found in one run's output, with no source read | L |
 
 ## (a) Upstream defects exposed by the adaptation
 
@@ -1335,7 +1335,7 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   it snow; the cloud ice path stands at 0.81 and 1.18 of the twin's. The cloud's net effect at the top fell by
   3.0 ± 1.0 and 6.8 ± 3.0 W/m², its longwave and shortwave effects both smaller on the lunar side, and the rule's
   verdict is undecided, 0.06 W/m² short of cooling under Morrison. One realization of each box on 32 × 32 columns;
-  the lunar NSSL run stands short of equilibrium (C30). The factor for the design run stays open with the plan's
+  the lunar NSSL run stands short of equilibrium (C32). The factor for the design run stays open with the plan's
   Step 4.
 
 ### B20. PlaSim: saturation over liquid, and Earth's top levels (R; open)
@@ -2599,7 +2599,7 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
 - **Fix and status.** Proposed: accumulate the clear-sky fluxes over the output interval, by a patch of a few
   lines, or read a year written every hour. Unfixed; open.
 
-### C30. CM1, stock NSSL at the Moon's gravity: a box's heat budget left open (L; open)
+### C32. CM1, stock NSSL at the Moon's gravity: a box's heat budget left open (L; open)
 
 - **Finding.** In `moon_nssl` of the study `cold-cloud-rce`, a box in radiative–convective equilibrium under the
   Moon's gravity with stock NSSL and `nssl_gscale = 1` (the lab's series, patch 15), the column's storage exceeds
