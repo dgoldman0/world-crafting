@@ -1,0 +1,222 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules of the settled-climate runs of the Open Moon's design configuration: the run `nofactors_dyn` (lab/validation/clock_test.json) continued from the end of its year 10 until its climate is settled, and beside it a second run, `factors_dyn`, from the same restart with the cold cloud's factors as its one change. Each runs to its own settled state or to year 160, the two side by side as one unattended chain. Fixed here before either run starts",
+ "made": "2026-12-11",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "rules, with no reading of either run beyond year 10 of `nofactors_dyn`. Read beforehand for a physical quantity: the ten stored yearly reductions of `nofactors_dyn` and the committed records named below. Whatever the runs give is a sensitivity of one model at T21 on fifteen levels and states nothing measured about the Moon",
+ "why": "after ten model years at the shield's full light `nofactors_dyn` stands at 294.69 K and still cools 0.58 K a year under a net flux of -3.83 W/m2, and the estimates of its settled level run from 284.6 K to about 293 K (lab/design/gap_series.md, sections 34 and 40). A settled climate of the design configuration is wanted in place of these estimates, so the run is continued until its yearly means hold. The second run gives the settled share of the cold cloud's factors, which section 31 read at 3.1 K over ten years under PlaSim's dynamics step",
+ "read_beforehand": [
+  "AGENTS.md of the lab's checkout: Commits, File and evidence practice, Writing, Software work",
+  "lab/design/gap_series.md: section 34 whole, the head, the course and the predictions of section 37, the course and the factors' readings of section 31, the heads of sections 29 and 40",
+  "lab/validation/clock_test_rules.json, finer_grid_rules.json; the settled marks of lunar_refit_run.json and earth_convection_settled.json; lab/tools/finer_grid_chain.py",
+  "on the compute machine: agents/clock_test (the folder of `nofactors_dyn`, its driver, reduce_year.py, out/prepare.json and the ten reductions), the namelists of agents/design_at_bound/runs/design, and the records of the store's builds"
+ ],
+ "the_runs": {
+  "tag": "[read; code]",
+  "configuration": "T21 on fifteen levels, the build of 27 patches; patch 23's conversion of the damping times (NDAMPTIME = 1) with the horizontal diffusion at its stated times and the top friction at 546.4 and 2,732 days (TFRC = 47208960 and 236044800 s on the two top levels); the nonlocal boundary layer (NPBL = 1, NPBLCG = 1, NPBLENT = 1); the dynamics on the physics' step of 1,800 s (NDYNSTEP = 1); the fitted longwave table with rows held fixed (lwcorr.dat, sha256 2552a2e0e8c177b328cbfca0b4c58c4df89b427dfc1d0a573fcda517eb7d95e5; NLWCORR = 1, NLWCEXP = 0); a sunlight scale of 1.00 (GSOL0 = 1236.1201775833852 W/m2); a mixed layer of 50 m (MLDEPTH = 50) with the sea-ice model on (NICE = 1)",
+  "nofactors_dyn": "the first run, the design configuration as now decided, with the cold cloud's factors at 1 on every level. Its folder takes the 23 input files of agents/clock_test/runs/nofactors_dyn, each held to the sha256 that run's preparation recorded (agents/clock_test/out/prepare.json, sha256 6ed50db446cb4283aba4cddd3615168badd1a275f7cbbe923062b93d3b79b3e2; the list stands in lab/validation/clock_test_rules.json, `integrity.inputs.input_hashes`). Every namelist line stays as it was: the run is the continuation of `nofactors_dyn` in a folder of its own, and the earlier folder stays as it is",
+  "factors_dyn": "the second run: the same 23 files with one replaced, radmod_namelist, by that of the run `design` of section 29 (agents/design_at_bound/runs/design/radmod_namelist, sha256 8171f50b4ab8a3c4a110b724a7c191f38de2005029a8730d654f8ffbd374b514, the hash that run's preparation recorded). That file adds the six lines of the cold cloud's factors, ZICEWF and ZICERF on levels 1 to 3 from the top, sigma 0.038, 0.119 and 0.211; the level at sigma 0.317, which stands below TICEOPT (235.15 K) at 232.7 K in years 9 and 10, keeps the default of 1",
+  "the_start": "both runs start from MOST_REST.00010 of `nofactors_dyn`, the state at the end of its year 10 (sha256 00e623f65a41c2dd0e1c2a562fb26b9113eb82267a878a7f8da64449888a70c5, 8,445,340 bytes), so the two branch from one state and differ by the factors alone. Years are counted on from 11",
+  "sunlight": "the scale is held at 1.00 in every year and no year-end rule acts. Under that rule the earlier runs asked for a higher scale in every year and the bound of 1.00 held them there, so the held scale continues their course",
+  "segments": "yearly, 17,160 steps of 30 minutes, each from the restart of the year before, under `timeout -s TERM 1800 nice -n 10 mpirun --bind-to none -np 8`. No year writes hourly snapshots and no file is deleted",
+  "processes": "8 for each run, the two side by side, 16 in all under the machine's load ceiling of 28; the lab's builds at T21 stand at 2, 4, 8 and 16 processes, and 16 each would pass the ceiling. The executable is the lab's build for 8 processes, made on 2026-12-11 by the lab's builder from this branch's code at 69b6a10 (store/builds/exoplasim-8973f3301ef089b5, key 8973f3301ef089b55b322d1b3b5d3c02af618f28271cfcac647e5e88fcba3fce, most_plasim_t21_l15_p8.x, sha256 c7fa1104427198327624b7dcdf24be6c0d9a2767cbd7637defd1f67463fb34d1). Its recorded inputs equal those of the build that ran years 1 to 10 on 4 processes (exoplasim-95cf55a571f4e73a) in the archive, the configured files, the 27 patches, the flags and the toolchain, and differ in the count of processes alone [code]. A build for 16 processes from the same inputs (exoplasim-4babf8b1400f06e0, sha256 4ae00d1918982dcec3b336df81df341c438318b7479b39861cf8f0cb77199c13) was made before the second run joined the chain and stays unused",
+  "a_change_of_process_count": "years 1 to 10 ran on 4 processes. On 8 the model's sums over the processes take another order, so years 11 on are another realization at round-off than a continuation on 4 would give. Both runs take the same count, so their difference holds none of that change",
+  "years_1_to_10_of_nofactors_dyn": {
+   "tag": "[calc] the stored reductions, read on 2026-12-11",
+   "surface_k": [300.762, 300.033, 299.277, 298.544, 297.847, 297.193, 296.534, 295.870, 295.273, 294.694],
+   "net_flux_w_m2": [-7.315, -6.203, -5.824, -5.097, -4.935, -4.465, -4.714, -4.253, -4.093, -3.831],
+   "rain_mm_day": [2.467, 2.409, 2.322, 2.255, 2.196, 2.157, 2.112, 2.055, 2.005, 1.983],
+   "cloud_cover": [0.4122, 0.4323, 0.4407, 0.4460, 0.4537, 0.4594, 0.4676, 0.4734, 0.4777, 0.4872],
+   "relative_humidity_sigma_0437": [0.499, 0.465, 0.454, 0.445, 0.429, 0.419, 0.409, 0.401, 0.388, 0.377],
+   "coldest_71_5_hour_mean_of_a_cell_k": [290.67, 288.44, 288.03, 287.37, 286.14, 285.13, 284.23, 283.68, 282.26, 281.75],
+   "coldest_yearly_mean_of_a_cell_k": [293.13, 292.15, 291.25, 290.69, 290.19, 289.49, 288.58, 288.14, 287.50, 286.88],
+   "snow_and_sea_ice": "none in any yearly mean of a cell"
+  }
+ },
+ "integrity": {
+  "tag": "[code; calc]",
+  "before_the_start": "the driver copies each input file and holds it to its recorded hash, holds the restart and the executable to the hashes above, and compares the two folders: they differ in radmod_namelist alone, by the six lines below, each present in `factors_dyn` and absent from `nofactors_dyn`. A failure ends the chain before either run starts (code 5)",
+  "lines_of_the_factors": [
+   "+ ZICEWF(1) = 6.088986",
+   "+ ZICERF(1) = 1.000651",
+   "+ ZICEWF(2) = 36.612346",
+   "+ ZICERF(2) = 1.680425",
+   "+ ZICEWF(3) = 42.066985",
+   "+ ZICERF(3) = 1.604935"
+  ],
+  "checked_as_these_rules_are_written": "2026-12-11: each of the 23 input files of agents/clock_test/runs/nofactors_dyn stands at its recorded hash, and the radmod_namelist of `design` differs from that of `nofactors_dyn` by the six lines alone",
+  "what_the_model_read": "left to the readings: each year's diagnostic output echoes its namelists, and the clock test's integrity.py reads the echo for the settings above, with ZICEWF and ZICERF at 1 on every level in `nofactors_dyn` and at the six values in `factors_dyn`",
+  "completion": "each segment ends with exit status 0, without an Abort_Message and with a restart, and every field of its reduction is finite"
+ },
+ "settled": {
+  "tag": "[prop] fixed here; [calc] its ground",
+  "criterion": "a run is settled at the end of a model year where, over the 20 model years that end with it, the least-squares trend of the yearly global mean surface temperature is at most 0.005 K a year in size and the least-squares trend of the yearly global mean net flux at the top is at most 0.02 W/m2 a year in size",
+  "tested": "by the driver at the end of each year from year 30 on, so that every year of a window belongs to the continuation: the first window holds years 11 to 30. A run ends at the first year that meets the criterion",
+  "the_sample": "the 20 years that meet it are the run's settled climate, and every reading of the settled state is a mean over them",
+  "ground": "the yearly spread of the lab's baseline is about 0.05 K in the global surface temperature and 0.2 W/m2 in the net flux at the top (the standard deviation of `base`'s yearly values of years 26 to 30; section 34 states twice the spread as 0.10 K and 0.41 W/m2). Each bound allows a change of twice that spread across the window, 0.1 K and 0.4 W/m2 in 20 years. For yearly values that scatter by the spread about a level line, the trend of 20 years has a standard error of 0.0019 K a year and 0.0078 W/m2 a year, so each bound stands at 2.6 standard errors and a settled run passes each test in about 99 cases of 100. The lab's earlier marks agree in size: the refit run counted as settled where its line changed by less than 0.1 K across its last five years, and the settled Earth runs where the surface moved by at most 0.1 K between two halves of ten years with a trend within 0.02 K a year (lab/validation/lunar_refit_run.json, earth_convection_settled.json)",
+  "what_remains_at_the_bound": "a run that approaches its level with an e-folding time of tau years stands 0.005 x tau K above it at the middle of the first window that meets the bound: 0.04 to 0.09 K for 8 to 17 years, within twice the yearly spread",
+  "the_models_own_imbalance": "the criterion rests on trends and sets no bound on the net flux itself, since a settled PlaSim run may hold a net flux away from zero: the lab's three settled Earth runs hold -0.32, -0.40 and -0.52 W/m2 over years 21 to 30 with surface trends within 0.02 K a year (lab/validation/earth_convection_settled.json). The sample's mean net flux is recorded as the configuration's own imbalance",
+  "the_ceiling": "at most 150 further model years: a run that reaches the end of year 160 with the criterion unmet ends there as unsettled. The record says which of the two ends each run took, with the last window's two trends"
+ },
+ "the_chain": {
+  "tag": "[code]",
+  "driver": "lab/tools/settled_climate_chain.py, committed after these rules and before the chain starts, sent to the compute machine by lab/tools/send_checkout.sh and run from that copy; the status file names the commit sent and the driver's sha256. The work folder is agents/settled_climate in the machine's store, with status.json, chain.log, an exit file for each run and chain.exit, the run folders under runs/ and the yearly reductions under reduced/",
+  "each_year": "one segment of each run still under way, side by side; then the year's reduction of each by the routine of years 1 to 10 (agents/clock_test/scripts/reduce_year.py, sha256 4d1d43f06007d0bbb50db54fd78ef02ddafeef06d7c74c27fca21f02a290249c, which reads the lab's python at c055c76), called by the driver and written under reduced/; then, from that reduction, the driver's own test of the criterion",
+  "gates": "decided beforehand. A run ends where its segment aborts, ends with another exit status than 0 or leaves no restart, or where its reduction holds a field that is no number (code 4); the other run goes on to its own end. Before each year the chain ends for both runs where a file named STOP lies in the work folder (code 2), or where the year's output would leave less than 100 GB of the disk free (code 3). Snow or sea ice in a cell's yearly mean is recorded by year, with the cells' number, their share of the globe's area and the place of the largest, and stops nothing. Before the first year the driver waits, for an hour at most, while the one-minute load with the 16 processes would pass 28 (code 8)",
+  "exit_codes": {
+   "0": "settled: the criterion is met, and the 20 years that end with the run's last year are its sample",
+   "1": "the ceiling: year 160 reached with the criterion unmet",
+   "2": "a STOP file",
+   "3": "the disk would fall under 100 GB free",
+   "4": "a segment aborted or ended with another exit status than 0, or a reduction holds a field that is no number",
+   "5": "the preparation failed: an input, the restart or the executable away from its hash, or the two folders differing by other lines than the six",
+   "6": "an error of the driver, a reduction that failed, or a signal to the driver",
+   "8": "the load left no room within an hour before the first year",
+   "overall": "each run ends with its own code; the chain ends when both have ended and takes the larger of the two"
+  },
+  "status": "status.json states at any moment the stage (preparing, waiting for the load, a year under way, a year's reduction, ended) and the year, and for each run its state, its last finished year with the surface temperature and the net flux at the top, the last test of the criterion with its two trends, the first years with snow and with sea ice, and every finished year's row",
+  "a_trial": "before the launch the whole path runs once on short segments in a scratch folder (agents/settled_climate_smoke): the preparation, both runs side by side over segments of one model day, the reductions, the test on a window of three segments, a STOP file, a resumed chain and the ceiling"
+ },
+ "readings": {
+  "tag": "[prop] made in a later turn, after the chain has ended; the driver makes the yearly reductions and its own test alone",
+  "by_year": "the clock test's list (lab/validation/clock_test_rules.json, `readings.the_list`) for both runs from year 11 on, by the same scripts on the same reductions, with the cover on each level and the share of each level colder than TICEOPT",
+  "the_settled_state": "means over each run's sample of 20 years, over the globe, over land and over sea, by level and by band of 30 degrees, with the sample's spread about its line as the run's own yearly spread",
+  "the_winds": "the two cells, the jets and the polar wave from the raw output by the oscillation study's scripts at the hashes of lab/validation/clock_test_rules.json, over the last two years of each sample and by decade along the course",
+  "the_factors_share": "`factors_dyn` less `nofactors_dyn`: by year from year 11, at one age, and between the two samples once both runs are settled",
+  "the_response": "the least-squares line of each run's yearly net flux on its yearly surface temperature from year 11 to its last year, with its slope, its correlation and its reading at the sample's mean net flux",
+  "integrity": "the echo of each year's namelists and the printed steps by the clock test's integrity.py"
+ },
+ "estimates_in_hand": {
+  "tag": "[read] the estimates; [calc] what each would look like for `nofactors_dyn`",
+  "how_the_courses_are_reckoned": "each estimate's course is an approach to its level at one e-folding time, the heat capacity that year 10 shows (3.83 W/m2 over 0.58 K a year, 6.6 W/m2 for each kelvin a model year) over the estimate's response, from 294.69 K at year 10 and toward a net flux of zero. Year 11 cools 0.49 to 0.56 K under every one of them, and the courses part by year 20",
+  "the_own_line_284_6_k": "the line of years 3 to 10, 0.38 W/m2 per kelvin, read at zero net flux (section 34). Where it is right: an e-folding time of about 17 years; 290.3 K with a net flux near -2.2 W/m2 in year 20 and 287.8 K in year 30; the net flux following 0.38 W/m2 per kelvin from year 11 on; the criterion first met near year 100, between 90 and 115; a settled level within 1 K of 284.6 K; the coldest 71.5-hour mean of a cell near 267 K, so snow on the highest ground in the lunar night",
+  "the_borrowed_feedbacks_289_9_to_292_7_k": "year 10's surface plus its net flux over 0.80, 1.14, 1.7 and 1.88 W/m2 per kelvin, the sunlight search's set and the own line of `fixed` (section 34). Where they are right: e-folding times of 3.5 to 8.3 years; 291.3 to 292.8 K with a net flux of -1.1 to -0.2 W/m2 in year 20; the yearly cooling below 0.1 K from a year between 16 and 25; the criterion first met between years 36 and 59; a settled level between 289.9 and 292.7 K; no snow and no sea ice",
+  "the_finer_grids_293_k": "the T42 runs under PlaSim's conversion with the nonlocal layer head for about 293 K at full light (section 40). Where that level is right for this run: a response of 2.3 W/m2 per kelvin from year 10 on and an e-folding time near 3 years; 293.1 K with a net flux within 0.2 W/m2 of zero in year 20; the yearly cooling below 0.1 K from year 16; the criterion met by year 35; a settled level of 292.5 K or above; no snow and no sea ice"
+ },
+ "predictions": {
+  "tag": "[calc] written before either run starts; the results test them. A prediction on a settled sample fails as well where its run ends at the ceiling unsettled",
+  "nofactors_dyn": {
+   "1_the_settled_level": {
+    "reading": "the mean global surface temperature of the sample's 20 years",
+    "predicted": "between 282.0 and 290.5 K",
+    "expected": "284.5 to 289.0 K",
+    "basis": "year 10's net flux less an imbalance of 0 to 0.6 W/m2, over a response of 0.35 to 0.6 W/m2 per kelvin: the net flux gained 0.57 W/m2 per kelvin from year 1 to year 10, 0.38 by the line of years 3 to 10 and 0.35 from year 5 to year 10. The borrowed feedbacks of 0.80 and above come from states near 300 K, and the run's own line over years 3 to 10 stands at half the lowest of them"
+   },
+   "2_the_year_it_is_reached": {
+    "reading": "the first year at whose end the criterion is met",
+    "predicted": "between year 50 and year 130",
+    "expected": "year 65 to year 110",
+    "basis": "e-folding times of 9 to 19 years, year 10's heat capacity or a sixth less over the response above; the trend falls from 0.58 to 0.005 K a year in 4.75 e-folding times, and the window ends 9.5 years after its middle"
+   },
+   "3_the_models_own_imbalance": {
+    "reading": "the mean net flux at the top over the sample",
+    "predicted": "between -1.0 and +0.3 W/m2",
+    "expected": "-0.6 to 0.0 W/m2",
+    "basis": "the lab's settled Earth runs hold -0.32 to -0.52 W/m2 and the refit run settled within 0.3 W/m2 of zero"
+   },
+   "4_ice": {
+    "reading": "the largest yearly mean of snow depth and of sea-ice cover in a cell, by year, with the cells' place",
+    "predicted": "no sea ice in any year; snow, where it appears, first in a year whose global mean surface stands at or below 290.0 K, and on land",
+    "expected": "with a settled level above 289 K neither; below it, snow on the highest ground in the lunar night and no sea ice",
+    "basis": "the coldest 71.5-hour mean of a cell fell from 290.67 to 281.75 K over years 1 to 10, 1.47 K for each kelvin of the globe's cooling, and reaches the snow's 273.16 K where the globe stands near 288.9 K; in year 10 the coldest cell by its yearly mean lies on land at 2.8 N. The coldest sea cell's yearly mean stands 5.4 K below the globe's (289.27 K in year 10) and reaches the sea's freezing point of 271.25 K where the globe stands near 276.7 K"
+   },
+   "5_the_rain": {
+    "reading": "the global rain of the sample beside that of years 9 and 10 (1.994 mm/day at 294.98 K), as the logarithm of their ratio over the cooling between them",
+    "predicted": "a fall of 2.0% to 4.5% for each kelvin, and a settled rain between 1.20 and 1.85 mm/day",
+    "expected": "2.8% to 3.8% for each kelvin; 1.35 to 1.70 mm/day",
+    "basis": "the rain fell from 2.322 to 1.983 mm/day between years 3 and 10 over 4.58 K, 3.4% for each kelvin"
+   },
+   "6_the_cloud_cover": {
+    "reading": "the total cover of the sample beside that of years 9 and 10 (0.482), over the cooling between them",
+    "predicted": "a gain of 0.004 to 0.016 for each kelvin of cooling, and a settled cover at or above 0.50",
+    "expected": "0.007 to 0.012 for each kelvin; 0.52 to 0.61",
+    "basis": "the cover grew from 0.441 to 0.487 between years 3 and 10, 0.010 for each kelvin"
+   },
+   "7_the_middle_air": {
+    "reading": "the global mean relative humidity at sigma 0.437 over the sample",
+    "predicted": "at or below 0.36 and at or above 0.20",
+    "expected": "0.25 to 0.33",
+    "basis": "it fell from 0.454 to 0.377 between years 3 and 10, 0.017 for each kelvin, by 0.008 to 0.016 a year"
+   },
+   "8_the_two_cells": {
+    "reading": "the northern and the southern cell over the last two years of the sample, by the oscillation study's indices",
+    "predicted": "each at or above 65 x 10^9 kg/s, and their difference within 25 x 10^9 kg/s",
+    "expected": "72 to 95 in the north and 78 to 95 in the south",
+    "basis": "the cells grew from 46 and 62 x 10^9 kg/s in years 1 and 2 through 62 and 74 in years 5 and 6 to 68 and 77 in years 9 and 10, by 2.4 and 1.2 for each kelvin over the last four years, and their difference stayed between -18 and -7"
+   },
+   "9_the_response_by_the_own_line": {
+    "reading": "the slope and the correlation of the line of the yearly net flux on the yearly surface temperature from year 11 to the run's last year",
+    "predicted": "a slope between 0.25 and 0.80 W/m2 per kelvin with a correlation at or below -0.8",
+    "expected": "0.33 to 0.55 W/m2 per kelvin",
+    "basis": "0.38 over years 3 to 10 (correlation -0.96); a slope at 0.80 or above is what the borrowed feedbacks need"
+   },
+   "10_no_break": {
+    "reading": "the yearly net flux at the top and its change from the year before, from year 11 on",
+    "predicted": "a change of at most 1.5 W/m2 in size in every year",
+    "expected": "at most 0.6 W/m2",
+    "basis": "the clock test's prediction 4 carried on beyond one period of the old beat: years 4 to 10 changed by at most 0.73 W/m2, and the break of `nofactors` read -4.06 W/m2"
+   }
+  },
+  "factors_dyn": {
+   "11_the_factors_at_once": {
+    "reading": "the net flux at the top in year 11, `factors_dyn` less `nofactors_dyn`",
+    "predicted": "between -7.0 and -3.0 W/m2",
+    "expected": "-6.0 to -4.0 W/m2",
+    "basis": "under PlaSim's step `design` less `nofactors` read -4.63 W/m2 in the first year and -5.61 in the second (section 31)"
+   },
+   "12_the_share_at_ten_years": {
+    "reading": "the global surface temperature in year 20, `factors_dyn` less `nofactors_dyn`",
+    "predicted": "between -5.5 and -2.5 K",
+    "expected": "-4.6 to -3.2 K",
+    "basis": "section 31's share grew by 0.74, 0.69, 0.51, 0.43 and 0.33 K a year to -3.35 K in year 6, each step about a fifth smaller than the one before, when the break of `nofactors` set in; carried on, the steps give about 4.1 K at ten years. The 3.07 K of that section's year 10 is a difference of two runs past the break"
+   },
+   "13_the_settled_share": {
+    "reading": "the two samples' mean global surface temperature, `factors_dyn` less `nofactors_dyn`",
+    "predicted": "between -8.0 and -2.5 K, with the level of `factors_dyn` between 274.0 and 287.5 K",
+    "expected": "-5.8 to -3.8 K; 278.5 to 285.0 K",
+    "basis": "the steps of prediction 12 summed to their end give about 4.7 K. A settled share within 0.6 K of section 31's 3.1 K confirms the ten-year reading as the settled one; a larger share says that reading stopped short of the settled one"
+   },
+   "14_the_year_it_is_reached": {
+    "reading": "the first year at whose end the criterion is met",
+    "predicted": "between year 55 and year 150",
+    "expected": "year 70 to year 125",
+    "basis": "the e-folding times of prediction 2 from a first cooling near 1.3 K a year, year 10's net flux with the factors' 5 W/m2 over the heat capacity"
+   },
+   "15_the_high_cloud": {
+    "reading": "the global mean cloud cover at sigma 0.119, in year 20 and over each run's sample",
+    "predicted": "at or below 0.12 in `factors_dyn` in year 20 and over its sample; at or above 0.15 over the sample of `nofactors_dyn`",
+    "expected": "0.04 to 0.09 in `factors_dyn`; 0.19 to 0.26 in `nofactors_dyn`",
+    "basis": "under PlaSim's step the factors took that level's cover from 0.222 to 0.064 over years 9 and 10 (section 31); `nofactors_dyn` holds 0.233"
+   },
+   "16_ice": {
+    "reading": "as prediction 4, for `factors_dyn`",
+    "predicted": "snow in a cell's yearly mean in at least one year before the run ends, first in a year whose global mean surface stands between 284.0 and 290.0 K, and on land; no sea ice in a year whose global mean stands at or above 279.0 K",
+    "expected": "first snow in a year between 286 and 289 K; no sea ice",
+    "basis": "the marks of prediction 4, 288.9 K for snow and 276.7 K for sea ice, with the run expected to settle between them"
+   }
+  }
+ },
+ "outcomes": {
+  "tag": "[prop] fixed here",
+  "the_settled_climate": "where `nofactors_dyn` ends settled, its sample of 20 years is the design configuration's settled climate at the shield's full light, and its level says which estimate in hand stood: the own line within 1 K of 284.6 K, the borrowed feedbacks between 289.9 and 292.7 K, the finer grid's level at 292.5 K or above. A level outside all three is stated with its distance from each",
+  "unsettled_at_the_ceiling": "a run that ends year 160 unsettled is an outcome of its own: the record states its last window's trends, and its level stays an estimate",
+  "the_factors": "where both runs end settled, the difference of the two samples is the factors' settled share; where one ends otherwise, the share is read by year, at one age, as far as both ran",
+  "an_early_end": "codes 2 to 8 are outcomes of the chain alone: the runs are read as far as they ran, and a resumed chain waits on the author's word"
+ },
+ "limits_known_beforehand": [
+  "one realization of each run on one grid, T21 on fifteen levels; the finer grid's forms stand beside it in section 40",
+  "the yardstick of the criterion is `base`'s yearly spread, of a settled run under another table and near 305 K; each sample's own spread about its line is recorded beside it",
+  "the criterion rests on two trends over 20 years, so a swing with a period of several decades could meet it at a crest; the course before the sample and the sample's spread are read for one",
+  "lwcorr.dat was fitted on a held state near 300 K, and the factors on the earlier design state; the standing of either on a column 6 to 20 K colder is unread",
+  "years 1 to 10 ran on 4 processes and the continuation on 8, a change at round-off; a window's years all come from the continuation",
+  "the second run branches at year 10 of the first, from a state 6 K below the start of section 31's pair and under the physics' step, so its share at ten years is set beside section 31's with both differences in view",
+  "the clear-sky codes hold one step in 143 (C29), the humidity is a held field (A10) and the relative humidity is reckoned over liquid at every temperature (B20)",
+  "the driver's test reads two global means; snow, sea ice, the cover and the humidity enter its record and leave its decisions alone"
+ ],
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "load_beforehand": "0.18 of 32 over one minute, 3 GB of 122 in use, 533 GB of disk free (2026-12-11T12:36Z)",
+  "bounds": "the load at or below 28 over all jobs; each run on 8 processes at nice 10; 100 GB of disk left free; nothing on the machine is deleted",
+  "cost_expected": "about 104 s a model year on 8 processes by the lab's earlier timing at T21, the two runs side by side on the machine's 16 cores: one to three hours for 40 to 100 model years, about 4.4 hours at the ceiling, and 0.27 GB a model year for each run, 81 GB for both at the ceiling. The trial and the first years measure the rate"
+ }
+}
