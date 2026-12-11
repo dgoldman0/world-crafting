@@ -54,7 +54,7 @@
   "tested": "by the driver at the end of each year from year 30 on, so that every year of a window belongs to the continuation: the first window holds years 11 to 30. A run ends at the first year that meets the criterion",
   "the_sample": "the 20 years that meet it are the run's settled climate, and every reading of the settled state is a mean over them",
   "ground": "the yearly spread of the lab's baseline is about 0.05 K in the global surface temperature and 0.2 W/m2 in the net flux at the top (the standard deviation of `base`'s yearly values of years 26 to 30; section 34 states twice the spread as 0.10 K and 0.41 W/m2). Each bound allows a change of twice that spread across the window, 0.1 K and 0.4 W/m2 in 20 years. For yearly values that scatter by the spread about a level line, the trend of 20 years has a standard error of 0.0019 K a year and 0.0078 W/m2 a year, so each bound stands at 2.6 standard errors and a settled run passes each test in about 99 cases of 100. The lab's earlier marks agree in size: the refit run counted as settled where its line changed by less than 0.1 K across its last five years, and the settled Earth runs where the surface moved by at most 0.1 K between two halves of ten years with a trend within 0.02 K a year (lab/validation/lunar_refit_run.json, earth_convection_settled.json)",
-  "what_remains_at_the_bound": "a run that approaches its level with an e-folding time of tau years stands 0.005 x tau K above it at the middle of the first window that meets the bound: 0.04 to 0.09 K for 8 to 17 years, within twice the yearly spread",
+  "what_remains_at_the_bound": "a run that approaches its level with an e-folding time of tau years stands about 0.005 x tau K above it at the middle of the first window that meets the bound: 0.04 to 0.09 K for 8 to 17 years, within twice the yearly spread",
   "the_models_own_imbalance": "the criterion rests on trends and sets no bound on the net flux itself, since a settled PlaSim run may hold a net flux away from zero: the lab's three settled Earth runs hold -0.32, -0.40 and -0.52 W/m2 over years 21 to 30 with surface trends within 0.02 K a year (lab/validation/earth_convection_settled.json). The sample's mean net flux is recorded as the configuration's own imbalance",
   "the_ceiling": "at most 150 further model years: a run that reaches the end of year 160 with the criterion unmet ends there as unsettled. The record says which of the two ends each run took, with the last window's two trends"
  },
@@ -88,10 +88,10 @@
  },
  "estimates_in_hand": {
   "tag": "[read] the estimates; [calc] what each would look like for `nofactors_dyn`",
-  "how_the_courses_are_reckoned": "each estimate's course is an approach to its level at one e-folding time, the heat capacity that year 10 shows (3.83 W/m2 over 0.58 K a year, 6.6 W/m2 for each kelvin a model year) over the estimate's response, from 294.69 K at year 10 and toward a net flux of zero. Year 11 cools 0.49 to 0.56 K under every one of them, and the courses part by year 20",
-  "the_own_line_284_6_k": "the line of years 3 to 10, 0.38 W/m2 per kelvin, read at zero net flux (section 34). Where it is right: an e-folding time of about 17 years; 290.3 K with a net flux near -2.2 W/m2 in year 20 and 287.8 K in year 30; the net flux following 0.38 W/m2 per kelvin from year 11 on; the criterion first met near year 100, between 90 and 115; a settled level within 1 K of 284.6 K; the coldest 71.5-hour mean of a cell near 267 K, so snow on the highest ground in the lunar night",
-  "the_borrowed_feedbacks_289_9_to_292_7_k": "year 10's surface plus its net flux over 0.80, 1.14, 1.7 and 1.88 W/m2 per kelvin, the sunlight search's set and the own line of `fixed` (section 34). Where they are right: e-folding times of 3.5 to 8.3 years; 291.3 to 292.8 K with a net flux of -1.1 to -0.2 W/m2 in year 20; the yearly cooling below 0.1 K from a year between 16 and 25; the criterion first met between years 36 and 59; a settled level between 289.9 and 292.7 K; no snow and no sea ice",
-  "the_finer_grids_293_k": "the T42 runs under PlaSim's conversion with the nonlocal layer head for about 293 K at full light (section 40). Where that level is right for this run: a response of 2.3 W/m2 per kelvin from year 10 on and an e-folding time near 3 years; 293.1 K with a net flux within 0.2 W/m2 of zero in year 20; the yearly cooling below 0.1 K from year 16; the criterion met by year 35; a settled level of 292.5 K or above; no snow and no sea ice"
+  "how_the_courses_are_reckoned": "each estimate's course is an approach to its level at one e-folding time, the heat capacity that year 10 shows (3.83 W/m2 over 0.58 K a year, 6.6 W/m2 for each kelvin a model year) over the estimate's response, from 294.69 K at year 10 and toward a net flux of zero; the year the criterion is first met is the driver's own test applied to that course. Year 11 cools 0.49 to 0.56 K under every one of them, and the courses part by year 20",
+  "the_own_line_284_6_k": "the line of years 3 to 10, 0.38 W/m2 per kelvin, read at zero net flux (section 34). Where it is right: an e-folding time of about 17 years; 290.3 K with a net flux near -2.2 W/m2 in year 20 and 287.8 K in year 30; the net flux following 0.38 W/m2 per kelvin from year 11 on; the criterion first met near year 103; a settled level within 1 K of 284.6 K; the coldest 71.5-hour mean of a cell near 267 K, so snow on the highest ground in the lunar night",
+  "the_borrowed_feedbacks_289_9_to_292_7_k": "year 10's surface plus its net flux over 0.80, 1.14, 1.7 and 1.88 W/m2 per kelvin, the sunlight search's set and the own line of `fixed` (section 34). Where they are right: e-folding times of 3.5 to 8.3 years; 291.3 to 292.8 K with a net flux of -1.1 to -0.2 W/m2 in year 20; the yearly cooling below 0.1 K from a year between 16 and 25; the criterion first met between years 39 and 60; a settled level between 289.9 and 292.7 K; no snow and no sea ice",
+  "the_finer_grids_293_k": "the T42 runs under PlaSim's conversion with the nonlocal layer head for about 293 K at full light (section 40). Where that level is right for this run: a response of 2.3 W/m2 per kelvin from year 10 on and an e-folding time near 3 years; 293.1 K with a net flux within 0.2 W/m2 of zero in year 20; the yearly cooling below 0.1 K from year 16; the criterion first met near year 37; a settled level of 292.5 K or above; no snow and no sea ice"
  },
  "predictions": {
   "tag": "[calc] written before either run starts; the results test them. A prediction on a settled sample fails as well where its run ends at the ceiling unsettled",
@@ -106,7 +106,7 @@
     "reading": "the first year at whose end the criterion is met",
     "predicted": "between year 50 and year 130",
     "expected": "year 65 to year 110",
-    "basis": "e-folding times of 9 to 19 years, year 10's heat capacity or a sixth less over the response above; the trend falls from 0.58 to 0.005 K a year in 4.75 e-folding times, and the window ends 9.5 years after its middle"
+    "basis": "e-folding times of 9 to 19 years, year 10's heat capacity or a sixth less over the response above; the driver's test applied to such courses from 0.58 K a year is first met in years 64 to 111"
    },
    "3_the_models_own_imbalance": {
     "reading": "the mean net flux at the top over the sample",
@@ -180,7 +180,7 @@
     "reading": "the first year at whose end the criterion is met",
     "predicted": "between year 55 and year 150",
     "expected": "year 70 to year 125",
-    "basis": "the e-folding times of prediction 2 from a first cooling near 1.3 K a year, year 10's net flux with the factors' 5 W/m2 over the heat capacity"
+    "basis": "the e-folding times of prediction 2 from a first cooling near 1.3 K a year, year 10's net flux with the factors' 5 W/m2 over the heat capacity; the driver's test applied to such courses is first met in years 71 to 126"
    },
    "15_the_high_cloud": {
     "reading": "the global mean cloud cover at sigma 0.119, in year 20 and over each run's sample",
