@@ -1518,6 +1518,49 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   three forms branch from its end. The whole is expected to take about 11 hours within a factor of two and about
   55 GB, and the chain stops by rules fixed beforehand where a stage fails twice, the projection passes 20 hours,
   the disk runs short or the spin-up stays below 290 K.
+- Step 3 of the cold cloud's plan was read on 11 December 2026 (`lab` 69b6a10;
+  `lab/validation/cold_cloud_rce.json`; the results section of `lab/design/cold_cloud_step3.md`): seven boxes in
+  radiative-convective equilibrium and the Earth-air control, read by the reader committed before the runs under
+  the rules as amended, with no rule changed.
+  - **The verdict by the rules: undecided, 0.06 W/m² short of cooling.** The lunar side's net cloud effect at the
+    top stands 2.98 W/m² below the twin's under Morrison (uncertainty 1.04) and 6.82 below under NSSL (3.01, with
+    the drift of the lunar run that ended short of equilibrium at its longest). The sign is negative under both
+    schemes: the cloud's longwave effect falls by 4.6 and 10.4 W/m² under the Moon's gravity and its shortwave
+    effect by 1.7 and 3.6.
+  - **The ice.** The cold layers hold 13.0 and 25.1 times the twin's ice path, against predictions of 6 to 15 and
+    8 to 25, nearly all of it snow; the cloud ice stands at 0.81 and 1.18 of the twin's. The three sensitivities
+    move Morrison's difference between −3.5 and +0.1 W/m².
+  - **Two limits.** The lunar box under stock NSSL leaves 16.6 W/m² of its heat budget unaccounted for, where the
+    other seven runs leave 0.8 to 3.1 (defect log C32), and NSSL's difference rests on it. The Earth-air control
+    passes its six checks and assigns 3.2 K of the colder peak to the thicker air, where the reading that let the
+    pair go on had given 6.1 K; about 5 K between the lab's box and the published run in the same air stays
+    unread. Several predictions written beforehand fail, among them the rise of both cloud effects.
+  - **Cost.** 17.7 hours on 8 threads, 1.7 hours past the 16 stated, the runs having shared the machine with the
+    finer-grid chain, and 11.9 GB within the 10 to 15 stated.
+  - **Held, each at the author's word:** a reading on stored output that lays PlaSim's cold cloud beside the box
+    and finds the factor at which its ice optics return the box's effects (Step 4's first option, no machine
+    time); the diagnosis of the lunar NSSL run's heat budget; and the change to PlaSim's cloud cover, whose two
+    conditions the boxes meet.
+- The finer-grid test of the damping's form was read on 11 December 2026 (`lab` 69b6a10;
+  `lab/design/gap_series.md`, section 40; `lab/validation/finer_grid.json`, its rules committed before the chain;
+  `lab/design/gcm_finer_grid.md` with the measured costs).
+  - **The three T42 forms part, by less than at T21.** In year 10 the run at the stated times stands 1.06 K below
+    the run under PlaSim's conversion, against 2.82 K at T21, and the run at ten times the stated times 1.25 K
+    below, beside the stated times where at T21 it stood beside PlaSim's conversion. By the rules the grade lies
+    between agreement and the T21 dependence, and the three runs give no reference climate. Four of nine
+    predictions fail.
+  - **What every T42 form shows.** The dry middle air (0.31 to 0.36 of saturation at σ 0.437) and the strong cells
+    (73 to 89 × 10⁹ kg/s) that the stated times alone gave at T21; and the stated times alone keep a tail free of
+    marks on both grids.
+  - **The first limit.** The spin-up from a cold start was still warming 0.20 K a year at the branch, and the T42
+    runs stand 3.5 to 6.2 K colder than their T21 partners, so the comparison mixes grid with state.
+  - **A finding at a bound.** Under PlaSim's conversion the T42 configuration heads for about 293 K at the
+    shield's full light, 7 K below the design temperature, where T21 heads for 296.3 K.
+  - **Cost.** 12.9 hours and 90 GB, against about 11 hours and 55 GB expected; a model year at T42 takes 31.8,
+    21.6 and 16.1 minutes on 4, 8 and 16 processes, and 1.79 GB.
+  - **Open with the author:** the damping's form, for which the stated times of 30 November are recommended; and,
+    held, the same cold start at T21 to separate grid from start (about 1 hour and 14 GB) and a continuation of
+    the T42 forms to year 20 (about 7 hours and 54 GB).
 - A study of air meeting terrain under low gravity started on 3 December 2026 (the author's direction). An
   earlier wording of this entry, that neither this project nor Terluna had studied the question, was wrong.
   Terluna ran one case over real relief on 29 September 2026: a great-circle ring tilted 70° with its
