@@ -208,6 +208,12 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   decision: at the shield's full light the configuration stands 2.8 K below its partner under PlaSim's conversion
   in year 10 at T21 and still cools, so the design temperature of 300.3 K lies well beyond the reach of sunlight
   alone, and how the design climate is warmed is the open question that follows.
+- The design configuration is run to its settled state on the coarse grid (the author's direction of 11 December
+  2026): the run `nofactors_dyn` is continued from the end of its year 10 at the shield's full light, at T21
+  alone, in yearly segments by an unattended chain, until a criterion of settling fixed beforehand holds over 20
+  model years or a ceiling of 150 further model years is reached. The cold cloud's factors stay at 1, as in that
+  run. The cost stated: about 1.25 minutes a model year on 16 processes, one to two hours for 40 to 100 model
+  years and at most about 3.1 hours and 40 GB at the ceiling. The finer grid is left out of this run.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
