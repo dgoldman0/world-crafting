@@ -175,7 +175,7 @@ The product groups that head the columns:
 
 1. **The ledger and PlaSim's shortwave depend on each other.** The ledger computes the sunlight the curved
    air absorbs and the infrared it lets escape beyond PlaSim's flat column of the same air, and computes
-   that column with PlaSim's Rayleigh and water multipliers and band split (`twilight.py:53-55, 476, 491`).
+   that column with PlaSim's Rayleigh and water multipliers and band split (`twilight.py`, `PLASIM_SOLAR1`, `DESIGN_RAYLEIGH`, `DESIGN_WATER`, `plasim_column`, `plasim`).
    The shortwave fit then uses the ledger's slant factors.
 2. **The Rayleigh multiplier scales a coefficient that ExoPlaSim derives from the spectrum,** so a
    multiplier fitted under one spectrum is refitted under another.

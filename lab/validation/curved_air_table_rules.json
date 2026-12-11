@@ -1,0 +1,85 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules of one comparison, fixed before the lab solves its own upper-air case or computes its own ledger: the curved-air table that the lab makes for the Open Moon at a ground of 301.0 K with its own tools (lab/worldlab/curved_air.py at 894b697), laid on the fifteen levels of the Open Moon's runs in the full mode, beside the table that Terluna's ledger on its 301.0 K column gives under the same laying; and the upper-air case at 308 K that the lab solves, beside Terluna's stored case",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "rules, with no case solved and no ledger computed by the lab. Whatever the comparison gives sets one runnable calculation beside another of the same method on the same column; it states nothing measured about the Moon and no validation of either",
+ "decision": "whether the lab's own table may take the place of Terluna's for the Open Moon's GCM cases. Within the tolerances, a run under the lab's table is expected to stand within the yearly spread of the runs of 10 December 2026, and the switch waits on the author's word alone; beyond them the difference is traced to its step before any switch is proposed. No GCM run is made by this work",
+ "known_when_written": {
+  "tag": "[read] the committed records, and Terluna's products in its checkout at 0800daaf",
+  "the_yardstick": "lab/design/gap_series.md, section 29, the row \"Twice `base`'s spread\" of the Open Moon's runs: 0.10 K in the global mean surface temperature, 0.41 W/m2 in the net flux at the top, 0.28 W/m2 in the absorbed sunlight, 0.26 W/m2 in the outgoing infrared and 0.16 W/m2 in the clear sky's. One yearly spread is half of each: 0.05 K, 0.21, 0.14, 0.13 and 0.08 W/m2",
+  "the_response": "sections 36 and 38: the clear sky's outgoing infrared answers the surface with 1.00 W/m2 per kelvin on the Open Moon's columns, and the run `nofactors_dyn`'s own line of net flux on surface temperature gives 0.38 W/m2 per kelvin. A lasting change of forcing F therefore moves the global mean surface by F / 1.00 to F / 0.38 kelvin",
+  "terlunas_table": "Terluna's ledger of 19 October 2026 on its design column at 301.0 K (climate/results/gcm/twilight_301k.json, sha256 01c6eb85...a454), laid on the fifteen levels by the lab's levels_ledger and read in the full mode: 167 solar elevations from -40 to 90 degrees; the sunlight the curved air adds, as global means at the ledger's own 1,166.67 W/m2 at the beam, 1.534 W/m2 to the ground and 10.315 W/m2 to the fifteen layers (0.047 to 1.935 W/m2 a layer), 11.849 W/m2 in sum; the escape, 19.851 W/m2 in sum over fifteen layers and the ground (0.018 to 4.932 W/m2 a term), at temperatures from 166.3 K to 301.0 K; the slant factors (a, b, c) 0.202666, 0.186562, 0.0159478 along the water's path, 12.71 at the horizon, and 0.509759, 0.438257, 0.0724577 for well-mixed gases, 7.035 at the horizon; 11,559 channels, 267 of them solved in 12 batches, one channel continued to order 106",
+  "what_the_runs_read": "the runs of 10 December 2026 read twilight.dat of sha256 a74f3d64...6646, that table to the byte, and by the script that prepared the lab's Open Moon cases (agents/open_moon_config/scripts/prepare.py in the store) the slant factors of Terluna's first ledger, on the column at 294.9 K: 0.184013, 0.170061, 0.0135932 (13.54 at the horizon) and 0.491679, 0.42366, 0.068844 (7.142)",
+  "terlunas_case": "atmosphere/middle_atmosphere/results/cases/moon_1.2atm_titania_stack_ts308.json and its profile table (3ec5cfc5...ab18): a tropopause at 8,729 Pa and 186.06 K, 155.06, 153.37, 162.72 and 169.29 K at 1,000, 100, 10 and 1 Pa, 167.94 K at the top, 7.26e-8 of water above the tropopause, an outgoing infrared of 253.68 W/m2 and absorbed sunlight of 234.76 W/m2, four outer iterations, 681 s on four cores",
+  "what_is_the_same": "the reference tools along the chain are Terluna's at 33652197 byte for byte, or changed as PROVENANCE.md states with the Moon's arithmetic as it was; the plan that the lab's description of the Moon gives equals Terluna's design column at 301.0 K and its case at 308 K field for field (lab/tests/test_curved_air.py); the case at 298 K is the tree's, Terluna's solve of 186b294; the spectroscopic inputs are the same files by hash",
+  "what_differs": "NumPy 2.5.3 and SciPy 1.18.1 where Terluna ran 2.3.3 and 1.16.2, numba 0.68.1 where it ran 0.68.0, another machine, six threads where it ran four, and the upper-air solver's correlated-k tables read from the lab's gas tables, the whole grid computed by the lab, where Terluna's solver filled its own cache node by node"
+ },
+ "compared": {
+  "tag": "[code] lab/worldlab/curved_air.py and python/climate/gcm/twilight.py; [calc] the differences",
+  "the_two_tables": "each ledger laid on the Open Moon's fifteen half levels by twilight.levels_ledger and read by twilight.table_terms in the full mode: by solar elevation the sunlight added to the ground and to each layer, per unit sunlight at the beam; the escape of each layer and the ground, W/m2, with the temperature each is stated at",
+  "sunlight": "G_k, the global mean of term k, the ground or a layer: S / 4 times twilight.sphere_share of the term over the table's elevations, with S = 1,166.67 W/m2 for both tables, the sunlight Terluna's ledger covers. A run scales the terms with its own sunlight at the beam, so a difference here scales with that sunlight alike. The two ledgers' own covered sunlight is compared apart",
+  "escape_as_applied": "A_k = L_lab,k (T_ter,k / T_lab,k)^4 - L_ter,k for each of the sixteen terms: the lab's row as patch 07 would apply it at the temperature Terluna's row is stated at, less Terluna's row. It folds a difference of the stated temperatures into the flux it would cause; the plain differences of L and T are given beside it",
+  "net": "the sum of the sunlight's differences less the sum of the escape's as applied: what the pair adds to the column",
+  "shape": "for each sunlight term, the largest absolute difference over the 167 elevations, as a share of that term's largest value in Terluna's table",
+  "slant": "m(mu) = (mu + a) / (mu^2 + b mu + c) at mu = 0, 0.02, 0.05, 0.1, 0.2, 0.5 and 1, for the water's path and for well-mixed gases: the lab's ledger against Terluna's on the same column, as a relative difference; and, apart, against the first ledger's factors that the runs read",
+  "the_case": "the lab's case at 308 K beside Terluna's on its 100 levels: the temperature of each level above the tropopause, the tropopause's pressure and temperature, the water above it, and the summary's outgoing infrared and absorbed sunlight",
+  "bytes": "the sha256 of twilight.dat as the lab's writer forms it from each table, stated for the record; equal bytes are asked of nothing"
+ },
+ "tolerances": {
+  "tag": "[calc] from the yardstick; [int] the choice of one spread and of the stricter response",
+  "T1_escape_a_term": "|A_k| at or below 0.02 W/m2 for each of the sixteen terms",
+  "T2_escape_the_sum": "|sum of A_k| at or below 0.02 W/m2",
+  "T3_sunlight_a_term": "|G_lab,k - G_ter,k| at or below 0.02 W/m2 for the ground and for each layer",
+  "T4_sunlight_the_sum": "|sum over the sixteen terms| at or below 0.02 W/m2",
+  "T5_the_net": "|T4's sum less T2's sum| at or below 0.02 W/m2",
+  "T6_shape": "at or below 0.5% of the term's largest value at every elevation",
+  "T7_temperatures": "|T_lab,k - T_ter,k| at or below 0.2 K for each of the sixteen rows",
+  "T8_slant": "at or below 1% at each of the seven mu, on both paths, against Terluna's ledger on the same column",
+  "T9_covered_sunlight": "the two ledgers' covered sunlight within 0.1% of each other",
+  "C1_case_temperatures": "at or below 0.2 K at every level above the tropopause",
+  "C2_case_tropopause": "its pressure within 1% and its temperature within 0.2 K",
+  "C3_case_water": "the water above the tropopause within 5%",
+  "C4_case_fluxes": "the outgoing infrared and the absorbed sunlight each within 0.05 W/m2"
+ },
+ "grounds": {
+  "tag": "[calc; int]",
+  "the_sums": "T2, T4 and T5: a lasting 0.02 W/m2 moves the global mean surface by 0.02 K at the clear sky's 1.00 W/m2 per kelvin and by 0.05 K at the run's own 0.38, one yearly spread of the runs' surface temperature under the stricter of the two responses. It is a seventh of a yearly spread of the outgoing infrared and of the absorbed sunlight, and a thousandth of the escape's 19.85 W/m2",
+  "a_term": "T1 and T3: no single term may pass what the sum may. In a layer 0.02 W/m2 is far below what moves it: the top layer, 7.7% of the mass, 5,870 kg/m2, warms 0.0003 K a day under it",
+  "shape": "T6: the sums bound the sphere's mean and leave a term free to trade twilight against day. Half a per cent of the largest term, the ground's 0.0178 per unit sunlight at the beam with the Sun at the horizon, is 0.10 W/m2 at one elevation, and the belt within 10 degrees of the terminator is a sixth of the sphere, so a difference of that size confined there stays below 0.02 W/m2 in the mean; the largest layer term is 0.0050, a quarter of the ground's",
+  "temperatures": "T7: a row's temperature enters the run through its fourth power, which T1 already holds; 0.2 K is 0.4% of a row at 200 K, 0.02 W/m2 on the largest row of 4.93 W/m2, so the bound marks where a temperature alone would pass T1",
+  "slant": "T8: the factor stretches the absorber paths of the model's own shortwave at the low Sun. The sphere receives a hundredth of its sunlight below mu = 0.1, about 2 W/m2 of the 212 W/m2 absorbed, so 1% of path there changes the absorbed sunlight by less than 0.02 W/m2",
+  "covered_sunlight": "T9: the terms are stated per unit sunlight at the beam, so the covered sunlight enters a run through the check of the channels alone; 0.1% of 11.85 W/m2 is 0.012 W/m2",
+  "the_case": "C1 to C4 locate a difference; the table decides. The column at 301.0 K takes 0.3 of the case at 308 K above its tropopause. The three top rows hold 7.79 W/m2 of the escape at about 190 K, and section 38 gives the escape a power of 4.4 on temperature, so 0.4 K throughout the case's upper air moves the sum by 7.79 x 4.4 x 0.3 x 0.4 / 190 = 0.02 W/m2; half of that bounds a level. The tropopause's pressure enters in its logarithm with the same weight, 1% of it moving the column's by 0.3%; the water above it is 7e-8 of the air, and 5% of it is far below the escape's reach; 0.05 W/m2 in the case's fluxes is a fifth of a thousandth of each"
+ },
+ "verdict": {
+  "tag": "[calc] by the tolerances; [int] its reading",
+  "within": "T1 to T9 hold. The lab's table may take Terluna's place for the Open Moon's GCM cases at the author's word, and a run under it is expected within the yearly spread of the runs of 10 December",
+  "beyond": "one of T1 to T5 fails. The difference is traced, the case first (C1 to C4), then the optics by their channels' counts and covered sunlight, then the sky's batches, then the laying, and reported with its step; no switch is proposed",
+  "within_in_the_means": "T1 to T5 hold and one of T6 to T9 fails. The table agrees in what it adds to the column and differs in shape, in a stated temperature or in a slant factor: reported with its size, the switch's cost left to the author",
+  "the_case_apart": "C1 to C4 are read beside the verdict. A case beyond them under a table within its tolerances is a difference of the upper air that the table leaves unfelt, and is stated as such",
+  "the_slant_the_runs_read": "the difference between the lab's slant factors, of the 301.0 K column, and those the runs read, of the 294.9 K column, belongs to the switch and lies outside the verdict: it is reported term by term for the cost of the switch"
+ },
+ "prediction": {
+  "tag": "[int] written before the case is solved",
+  "verdict": "within",
+  "the_case": "every level above the tropopause within 0.05 K of Terluna's, the tropopause within 0.1% and 0.05 K, the fluxes within 0.02 W/m2, the same four outer iterations",
+  "the_table": "each escape term as applied within 0.002 W/m2 and their sum within 0.005 W/m2; each sunlight term within 0.002 W/m2 and their sum within 0.005 W/m2; the net within 0.005 W/m2; the shape within 0.1%; the temperatures within 0.02 K; the slant factors within 0.05%; the same 11,559 channels with 267 solved, and the first batch again the one that needs its orders completed",
+  "the_bytes": "the lab's twilight.dat differs from a74f3d64...6646 in its bytes, with most numbers equal in their first five figures",
+  "ground": "the method, the code, the column's definition and the inputs are the same, so what can differ is the upper-air solve, an iteration to a tolerance that another NumPy, SciPy and thread count may end a few hundredths of a kelvin apart, and the last figures of sums taken in another order. Thirty per cent of such a difference reaches the column, and the escape follows it with a power near four"
+ },
+ "cost": {
+  "tag": "[prop] an estimate before the start, for the compute machine",
+  "estimate": "on six threads at nice 10: the upper-air case 5 to 11 minutes, 681 s on four cores of the laptop in Terluna's record; the three sets of line optics about 2 minutes; the sky's 12 batches 15 to 39 minutes, 2,346 s on four threads in that record; the ledger 3 to 6 minutes, 345 s there; in all 25 to 58 minutes, about 35 expected, with 18 s already used by the sky solver's tests and the checks of inputs, and about 1.1 GB of caches and product in the store",
+  "ceiling": "70 minutes on at most six threads at nice 10 for all of this work",
+  "stop": "the case is solved first and timed, then the first sky batch. Where their times place the whole beyond the ceiling, the build is stopped with its caches kept and the work returns to the coordinator with the times",
+  "the_machine": "load, memory and free disk are read before the build; the sum of all jobs stays at or below a load of 28; other works' processes and folders are left as they are; the line model's inputs are linked and its cache copied into this work's own copy of the code, and the middle atmosphere's 25 input files are copied there from the project's main checkout, each checked against its record"
+ },
+ "limits_known_beforehand": [
+  "the comparison sets like beside like: an error both ledgers share stays unseen",
+  "one column at one ground temperature, on one level set; another set lays the same shells",
+  "the case at 298 K is Terluna's solve in both columns, so the lab's own solver is read on one case alone",
+  "the tolerances rest on the yearly spread of one run's years and on two estimates of the response",
+  "a table within its tolerances says that a switch should stay within the runs' spread; a run under the lab's table has yet to be made"
+ ]
+}
