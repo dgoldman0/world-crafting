@@ -730,3 +730,22 @@ path under the new rule to 2.03 g/m² for Morrison, 2.98 g/m² for NSSL and 1.04
 NSSL at the original time-step ceiling. Diagnosing cloud water on the 15 global levels still produced
 large errors in both solar and infrared cloud effects. The size comparisons implicate the radii of
 both cloud ice and falling snow. Their relative contributions vary with the microphysics.
+
+## 16. Transport and the optical areas of the frozen species, 12 December 2026
+
+The [joint transport study](open_moon_transport.md) separates the final advection
+of the five condensate populations from the exchange of cloud liquid and ice
+by the simple boundary layer. With both operations acting on mass and number,
+the original settling rule returned only 2.43e-08 mm/day
+to vapor over days 410–470. Joint mixing includes closed exterior fluxes for the
+two cloud species. This run passed all nine criteria at day 830. With the same advection, standard
+boundary-layer exchange and the earlier retention rule, the box passed all nine criteria at day 710.
+The archived gravity comparison in section 12 uses the original transport.
+
+On fresh columns the two-band calculation predicted the separate inverse-radius
+moments of cloud ice and snow at a supplied total path. In the joint-mixing run,
+using CM1 paths and masks and predicting phase and sizes left mean absolute errors
+of 9.92 and 8.10 W/m² in solar and infrared cloud effects on 15 layers
+during days 770–830. They grew to 21.70 and 24.93 W/m² with
+the global water estimate, the earlier mixed-phase law and cloud fraction
+interpolated from CM1. Both ice factors remain one.

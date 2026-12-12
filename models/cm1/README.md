@@ -1269,13 +1269,58 @@ maximum particle volume. This estimate creates particles at fixed mass. Its lowe
 the reference density, including for graupel whose density can vary. In a ten-day replay of the
 original calculation, most of the vaporization energy came from rain conversions following a negative
 particle count in the final scalar update. The positivity adjustment set that count to zero while
-rain mass stayed positive. The trial acts after transport. The appropriate distribution of sizes and
-a joint transport of mass and number remain open.
+rain mass stayed positive. The trial acts after transport. The two transport experiments below follow the count back to the mass flux
+and the boundary-layer exchange.
 
 The patch check verifies the resulting source digest. The [compiled cell test](../../python/climate/tests/test_nssl_number_repair.py)
 compares the original and modified loops at the mass and number cutoffs and outside the selected
 branch. The [Open Moon comparisons](../../lab/design/open_moon_trials.md) include recorded cells,
 two time-step ceilings and two 60-day integrations under lunar gravity.
+
+### Joint transport of condensate and particle number (two optional studies after patch 15)
+
+Apply [joint-transport.patch](patches/studies/joint-transport.patch) at the CM1 root with
+`patch -p1 -F0` after the lab series. For the second experiment apply
+[cloud-mixing.patch](patches/studies/cloud-mixing.patch) immediately afterwards and rebuild
+from clean source. Both changes act at compile time on the two-moment NSSL scheme with
+graupel density and no hail (`ptype = 26`). The standard series omits both. The separate
+condensate-retention study can accompany the first patch. The comparison with both
+transport changes uses CM1's original settling rule.
+
+In the last Runge–Kutta stage, the fifth-order weighted essentially nonoscillatory reconstruction
+supplies a candidate mass flux through each face. A cell exports condensate only with outgoing
+air. If its six exports together exceed 0.999999 of the initial mass, one ratio reduces them
+to that limit. Each export takes the same fraction of the cell's initial number and, for
+graupel, volume. The within-species ratio therefore has donor-cell accuracy. Count or volume
+in a cell with zero mass travels with the air. This operation preserves consistent inputs
+up to rounding. A missing count at entry remains a separate issue.
+
+Transport uses CM1's base density times the relative layer thickness as initial carrier.
+The dry mass transfers have their own six-face limit. Dividing the incoming and retained
+particle totals by the corresponding new carrier preserves uniform concentrations in
+a divergent velocity field. Conservation in this metric differs from summing mixing
+ratios with the initial weights at both times. The carrier is local to the transport
+calculation. CM1 computes its thermodynamic density separately. The earlier stages,
+vapor, the pressure solve and the subsequent microphysics retain their original code.
+
+The second patch takes the simple boundary layer's interior diffusivities, face and cell
+densities and grid metrics from the most recent turbulence call. After advection the same
+fully implicit tridiagonal solve mixes mass and number in each of the droplet and cloud-ice
+populations. The two cloud species have closed upper and lower faces. This changes their
+boundary condition in the study, which otherwise uses `bcturbs = 2`. Mixing conserves
+the moments with the boundary layer's own density and layer thickness. The final update
+checks the step and the earlier source tendencies before replacing them. The optional
+`output_pblten` diagnostic still refers to the preliminary tendencies. It is off in the runs.
+
+The tested configuration is a single flat, horizontally uniform, periodic domain with stretched
+vertical spacing, OpenMP, pressure solver 3, equation set 2 and fifth-order WENO advection.
+The mixing test uses `cm1setup = 2`, `ipbl = 2`, `ipbl2_per_mass = 1`, `doimpl = 1` and
+`cuparam = 0`. The [compiled tests](../../python/climate/tests/test_joint_transport.py)
+exercise face directions, the periodic seam, shared donor limits, a uniform tracer, unequal
+layer weights and an independent matrix solution. The patch checks verify the Fortran
+files and the build dependency. The [numerical study](../../lab/design/open_moon_transport.md)
+separates those checks from the full-step energy and water budgets, time-step sensitivity
+and adjustment of the cloud field.
 
 ## Settings of the lunar cases
 

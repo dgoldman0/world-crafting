@@ -89,8 +89,14 @@ if [ -e "$UP/cm1r22.0.tar.gz" ]; then
             got=$( (cd src && sha256sum *.F Makefile | sort -k2) | sha256sum | cut -d' ' -f1)
             [ "$got" = "$want" ] || exit 1
             patch -p1 -F0 --quiet < "$C/patches/studies/retain-condensate.patch" || exit 1
-            echo "a3f274029466566c9e15258e98b5d502f9d6c793ea73c5b152661412b58dddde  src/module_mp_nssl_2mom.F" | sha256sum -c --quiet -
-        ) && echo "ok  $label: the lab's series after the core and the separate condensate trial" || fail "CM1 $label"
+            echo "a3f274029466566c9e15258e98b5d502f9d6c793ea73c5b152661412b58dddde  src/module_mp_nssl_2mom.F" | sha256sum -c --quiet - || exit 1
+            patch -p1 -F0 --quiet < "$C/patches/studies/joint-transport.patch" || exit 1
+            echo "ef8635200e1b856749a10a98b894d7dbf1351fd4da47cca488ba80003a78b157  src/solve2.F" | sha256sum -c --quiet - || exit 1
+            patch -p1 -F0 --quiet < "$C/patches/studies/cloud-mixing.patch" || exit 1
+            echo "b0428a5fce0f29fd3c3d12cc85e741b57371686012d2315d42464b9bd5a72a18  src/Makefile" | sha256sum -c --quiet - || exit 1
+            echo "2728c1a50c86e9b6e8b0079910e6041a0e790b0a158e72b0c1a5449ec62dbafe  src/turb.F" | sha256sum -c --quiet - || exit 1
+            echo "952a7939bb5ea3f484d323a9560be312230de2f64e281244aa16d2df9dc6585c  src/solve2.F" | sha256sum -c --quiet -
+        ) && echo "ok  $label: the lab's series after the core and the separate condensate, transport and mixing trials" || fail "CM1 $label"
     done < "$C/expected-series.sha256"
 fi
 

@@ -5870,6 +5870,26 @@ comparisons sample adjustment from two states of one simulation.
 The comparisons used 400 ppm carbon dioxide and unit ice factors. The [numerical record](../validation/open_moon_trials.json)
 keeps the paired tests and their input identities. The original 20-year settling criteria remain in force.
 
+## 44. Joint transport and cloud particle areas, 12 December 2026
+
+The [same lunar box](open_moon_transport.md) with joint advection of mass, number and
+graupel volume still lost droplet counts during mixing. Applying the same boundary-layer
+exchange to both cloud moments with closed exterior faces reduced the settling transfer
+to 7.08e-07 W/m² over days 410–470 with the ordinary settling
+routine. The column residual fell from +14.715 to −0.950 W/m².
+The run with joint mixing passed all nine criteria at day 830. The comparison with the earlier retention rule
+and the same advection passed all nine criteria at day 710.
+
+Using separate optical areas for cloud ice and falling snow reduced solar and infrared
+mean absolute errors in the paired column effects from 32.40 and 50.95 to
+21.70 and 24.93 W/m² over days 770–830 with joint mixing. The test kept
+the mixed-phase law and interpolated CM1 cloud fraction. Supplying the CM1 masks
+and total paths and predicting phase as well as sizes gave errors of 9.92 and
+8.10 W/m². Predicting amount and occurrence from neighbouring thermodynamic
+profiles transferred poorly across microphysics schemes. The two ice multipliers remain
+one and carbon dioxide remains at 400 ppm. The [record](../validation/open_moon_transport.json)
+covers the 300 K prescribed sea and offline radiation. The global settling criteria remain in force.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

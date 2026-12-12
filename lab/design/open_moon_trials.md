@@ -1,5 +1,7 @@
 # Particle settling, cloud phase and the ground on the Open Moon
 
+The [transport and radiation study of 12 December](open_moon_transport.md) continues the cloud experiments from the same day-410 state. The ground comparisons below remain the current land tests.
+
 **11 December 2026.** The [original climate calculations](settled_climate.md) left two questions about the clouds. The National Severe Storms Laboratory (NSSL) microphysics scheme in Cloud Model 1 (CM1) produced a large heat discrepancy under lunar gravity. On cloudy columns, the global climate model ExoPlaSim reflected too much sunlight and retained too much infrared. A third question concerned how much sunlight the proposed soils and plants would absorb in the cooler climate.
 
 **The two proposed ground treatments differed by more than a degree.** With the same plants and soil, reducing the reflectance of the biological crust to 60% of the underlying ground warmed the global surface by 1.21 and 1.54 K in the last five years of the two ten-year comparisons. Against the original uniform ground, the darker surface was 0.79 and 0.50 K warmer. These are changes during adjustment.
