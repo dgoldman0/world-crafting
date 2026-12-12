@@ -246,6 +246,12 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   the existing equilibrium criteria. Compare separate predictions of the optical areas of
   cloud ice and falling snow against CM1 radiation on fresh columns. Keep both multipliers
   on ice at one and carbon dioxide at 400 ppm. The land comparisons retain their existing maps.
+- The next full-light study predicts how much condensate occurs at each height and tests
+  joint transport in CM1 at several horizontal spacings, time steps and sea temperatures.
+  Use the revised cloud treatment in the global model with the original responsive ocean,
+  land, sunlight, 400 ppm carbon dioxide and unit ice factors. Apply the existing global
+  settling test and measure geographic temperature differences separately from changes
+  in the annual global mean. Keep the earlier run for comparison.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
