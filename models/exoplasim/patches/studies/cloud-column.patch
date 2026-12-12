@@ -1,0 +1,116 @@
+--- a/plasim/src/radmod.f90
++++ b/plasim/src/radmod.f90
+@@ -145,4 +145,6 @@
+ ! A positive supplied radius (micrometres) replaces the table in mode 2 only.
+       integer :: phase_trial = 0
++      integer :: cloud_recipe = -1
++      real :: bulk_retained(0:5,0:31), frozen_moments(2,0:22,0:30)
+       real :: supplied_ice(NHOR,NLEV) = 0., supplied_radius(NHOR,NLEV) = 0.
+       integer :: niceopt = 0     ! Terluna: ice optics for cold cloud, 1 for cloud colder than ticeopt
+@@ -1115,4 +1117,10 @@
+       real, allocatable :: zalb2(:)
+       real, allocatable :: zdtdte(:,:)
++      real :: saved_condensate(nhor,nlev)
++! Diagnose optical input for both bands. Preserve the precipitation scheme
++! and the restart field, including the first radiation call on a restart.
++      call cloud_trial_init
++      if (cloud_recipe==2) saved_condensate=dql(:,1:nlev)
++      if (cloud_recipe>0) call cloud_trial_layers
+ !
+ !     cpu time estimates
+@@ -1426,6 +1434,95 @@
+       endif
+
++      if (cloud_recipe==2) dql(:,1:nlev)=saved_condensate
+       return
+       end subroutine radstep
++
++! Optional full-light column study. The input selects particle optics alone (1)
++! or the same optics with a diagnosed condensate path (2). Absence keeps mode 0.
++      subroutine cloud_trial_init
++      use radmod, only: niceopt, zicewf, zicerf, phase_trial, cloud_recipe, &
++                        bulk_retained, frozen_moments, nlev
++      use, intrinsic :: ieee_arithmetic
++      implicit none
++      integer :: unit, version, i, j
++      logical :: exists
++      if (cloud_recipe>=0) return
++      inquire(file='cloud_column.dat',exist=exists)
++      cloud_recipe=0
++      if (.not.exists) return
++      open(newunit=unit,file='cloud_column.dat',status='old',action='read')
++      read(unit,*) version,cloud_recipe
++      if (version/=1.or.cloud_recipe<1.or.cloud_recipe>2) error stop 'cloud column input'
++      if (nlev/=15.or.niceopt/=1.or.any(zicewf/=1.).or.any(zicerf/=1.)) error stop 'cloud study settings'
++      do i=0,31
++         read(unit,*) bulk_retained(:,i)
++      enddo
++      do i=0,30
++         do j=0,22
++           read(unit,*) frozen_moments(:,j,i)
++         enddo
++      enddo
++      close(unit)
++      if (any(.not.ieee_is_finite(bulk_retained)).or.any(bulk_retained<0.).or.any(bulk_retained>1.)) &
++           error stop 'cloud retention fraction'
++      if (any(.not.ieee_is_finite(frozen_moments)).or.any(frozen_moments<=0.)) error stop 'frozen moments'
++      phase_trial=2
++      write(*,'(a,i1)') 'Open Moon optical treatment ',cloud_recipe
++      end subroutine cloud_trial_init
++
++      subroutine cloud_trial_layers
++      use radmod, only: nhor,nlev,dt,dq,dp,dql,dcc,sigma,dsigma,gascon, &
++                        supplied_ice,supplied_radius,cloud_recipe,frozen_moments,bulk_retained
++      implicit none
++      integer :: k,j,i,ix,iy
++      real :: t,q,p,f,es,qs,latent,slope,lift,eff,rh,u,v,x,y,concentration,m(2),eps
++      real, parameter :: rv=461.5, cp=1004.
++      eps=gascon/rv
++      do k=1,nlev
++        do i=1,nhor
++          supplied_ice(i,k)=0.
++          supplied_radius(i,k)=0.
++          if (dcc(i,k)<=0.) cycle
++          t=dt(i,k)
++          q=min(1.,max(0.,dq(i,k)))
++          p=dp(i)*sigma(k)
++          f=1.-min(1.,max(0.,(t-250.16)/23.))**2
++          x=max(0.,(t-160.)*.2)
++          if (cloud_recipe==2) then
++! Moist-adiabatic vapour loss over one layer in log pressure. The fitted
++! fraction represents export and removal over the ascent time of cloudy air.
++            latent=2.5e6+3.34e5*f
++            es=min(.5*p,611.2*((1.-f)*exp(2.5e6/rv*(1./273.16-1./t)) &
++                               +f*exp(2.834e6/rv*(1./273.16-1./t))))
++            qs=eps*es/(p-(1.-eps)*es)
++            rh=min(1.,q/qs)
++            slope=(gascon+latent*qs/t)/(cp+latent**2*qs/(rv*t*t))
++            lift=qs*max(0.,latent/(rv*t)*slope-1.)*dsigma(k)/sigma(k)
++            ix=min(30,int(x))
++            y=min(5.,5.*dcc(i,k))
++            iy=min(4,int(y))
++            u=min(1.,x-ix)
++            v=y-iy
++            eff=(1.-u)*((1.-v)*bulk_retained(iy,ix)+v*bulk_retained(iy+1,ix)) &
++                     +u*((1.-v)*bulk_retained(iy,ix+1)+v*bulk_retained(iy+1,ix+1))
++            dql(i,k)=lift*rh*eff
++          endif
++          if (f<=0..or.dql(i,k)<=0.) cycle
++! Interpolate frozen mass and inverse-radius moment separately, then divide.
++          concentration=1000.*dql(i,k)*p/(gascon*t*(1.+.608*q))
++          y=min(22.,max(0.,20.+2.*log10(max(1.e-10,concentration))))
++          ix=min(29,int(x))
++          iy=min(21,int(y))
++          u=min(1.,x-ix)
++          v=y-iy
++          do j=1,2
++            m(j)=(1.-u)*((1.-v)*frozen_moments(j,iy,ix)+v*frozen_moments(j,iy+1,ix)) &
++                    +u*((1.-v)*frozen_moments(j,iy,ix+1)+v*frozen_moments(j,iy+1,ix+1))
++          enddo
++          supplied_radius(i,k)=m(1)/m(2)
++          supplied_ice(i,k)=f
++        enddo
++      enddo
++      end subroutine cloud_trial_layers
+
+ !     ==================

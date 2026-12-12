@@ -2245,6 +2245,45 @@ checks the original threshold, both pure phases, a mixed layer, and the supplied
 The [paired column results](../../lab/design/open_moon_trials.md) distinguish the phase estimate,
 the condensate path and the particle sizes. The experiment leaves the coupled runs unchanged.
 
+## Coupled cloud columns under full light (optional study after both patch 27 and the phase trial)
+
+Apply [the coupled trial](patches/studies/cloud-column.patch) to the result of the
+[phase trial](patches/studies/cloud-phase.patch), again with `patch -p1 -F0`. Both
+study patches stay outside the series. The first call to `radstep` reads
+`cloud_column.dat` in the run directory if present. An absent file keeps the
+original radiation. Each rank needs the same file. The study requires 15 levels,
+`NICEOPT=1` and unit values of both `ZICEWF` and `ZICERF` throughout.
+Keep the computed cloud optics active in both bands with `NCLOUDS=1`,
+`NSWRCL=1` and `CLGRAY` at or below zero. Prescribed optical properties
+bypass the corresponding calculation.
+
+The [study input](../../lab/validation/open_moon_cloud_column.dat) begins with format
+version 1 and mode 2. Changing that line to `1 1` selects mode 1. In both modes
+the phase trial uses the mixed-phase fraction and an effective frozen radius from
+two tabulated moments. Mode 1 keeps the model's own in-cloud water amount.
+Mode 2 estimates it in cloudy layers from saturation loss over a local ascent
+and a fitted fraction retained in the layer. Both solar and infrared radiation use
+that estimate. The routine restores the incoming water array before leaving
+`radstep`, so cloud occurrence, precipitation and the water field written to the
+restart still follow the existing scheme. The changed heating rates affect their
+subsequent evolution.
+
+The first 32 data rows contain the retained fractions from 160 to 315 K in 5 K
+steps, with six cloud fractions from zero to one along each row. The next 713 rows
+give frozen mass and its inverse-radius moment per gram of condensate. At each of
+31 temperatures from 160 to 310 K the 23 concentrations increase from 10⁻¹⁰ to
+10 g/m³ in half decades. Interpolation is bilinear in temperature and, respectively,
+cover or log concentration, holding the outer bins beyond the table. The ratio of
+the interpolated moments gives the radius in micrometres.
+
+The patch check verifies each resulting source digest. The [compiled column
+test](../../python/climate/tests/test_plasim_column_trial.py) checks both active modes
+and the default against the [Python calculation](../../lab/worldlab/cloud_water.py),
+including restoration of water after the call. The [study](../../lab/design/open_moon_columns.md)
+evaluates the fitted fractions on fresh CM1 columns. These are diagnostic inputs
+calibrated for the Open Moon's level set and cloud population. Applying the tables
+to other pressure grids or cloud regimes requires a new assessment.
+
 ## Level sets (no source change)
 
 PlaSim reads its half levels from the namelist under `NEQSIG` −1 (`SIGH`; `plasim.f90`, `initpm`), so a level

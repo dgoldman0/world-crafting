@@ -43,8 +43,10 @@ if [ -e "$UP/exoplasim-3.4.2.tar.gz" ]; then
       && apply_series "$HERE/exoplasim" "$TMP/exo.deployed" && sha256sum -c --quiet "$HERE/exoplasim/expected.sha256" \
       && apply_series "$HERE/exoplasim" "$TMP/exo.lab" && sha256sum -c --quiet "$HERE/exoplasim/expected-series.sha256" \
       && patch -p1 -F0 --quiet < "$HERE/exoplasim/patches/studies/cloud-phase.patch" \
-      && echo "09a9438fa20a6d97961b4bdd1965e96ab6e568b8eeb90bf9d37e3e1c2a0edee9  plasim/src/radmod.f90" | sha256sum -c --quiet - ) \
-      && echo "ok  patches 01-10 give the deployed copy, and the series of $(wc -l < "$TMP/exo.series") and the separate cloud phase trial give their expected sources" \
+      && echo "09a9438fa20a6d97961b4bdd1965e96ab6e568b8eeb90bf9d37e3e1c2a0edee9  plasim/src/radmod.f90" | sha256sum -c --quiet - \
+      && patch -p1 -F0 --quiet < "$HERE/exoplasim/patches/studies/cloud-column.patch" \
+      && echo "97117e177db4bdb03640eb59a3a08693408ff62992e376f4ba80dfd5acbe54e2  plasim/src/radmod.f90" | sha256sum -c --quiet - ) \
+      && echo "ok  patches 01-10 give the deployed copy, and the series of $(wc -l < "$TMP/exo.series") and both optional cloud trials give their expected sources" \
       || fail "ExoPlaSim series"
 fi
 
