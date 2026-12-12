@@ -235,6 +235,11 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   ten-year tests of land reflectance in the design configuration at full light, then compare mapped soils
   and vegetation as rain and evaporative demand change the cover. Carbon dioxide remains at 400 ppm.
   The tests measure the response to the proposed surfaces. The choice of soil and vegetation stays open.
+- The next comparisons on 11 December test a repair to the transfer of condensate in CM1's NSSL scheme
+  over a longer energy budget, a treatment of liquid and frozen cloud against both NSSL and Morrison,
+  and fixed maps of proposed soils and vegetation from two cooler starting climates. The maps distinguish
+  dry and wet reflectance. The comparisons keep full illumination, 400 ppm carbon dioxide and both ice
+  factors at one. The lab records the experiments in `lab/design/open_moon_trials.md`.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
