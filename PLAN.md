@@ -240,6 +240,12 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   and fixed maps of proposed soils and vegetation from two cooler starting climates. The maps distinguish
   dry and wet reflectance. The comparisons keep full illumination, 400 ppm carbon dioxide and both ice
   factors at one. The lab records the experiments in `lab/design/open_moon_trials.md`.
+- On 12 December the cloud comparisons continue from the finding that transport left rain mass
+  in cells where the particle count went negative. Test a joint treatment of mass and number
+  in lunar CM1, check the conservation of both and continue the corrected atmosphere under
+  the existing equilibrium criteria. Compare separate predictions of the optical areas of
+  cloud ice and falling snow against CM1 radiation on fresh columns. Keep both multipliers
+  on ice at one and carbon dioxide at 400 ppm. The land comparisons retain their existing maps.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
