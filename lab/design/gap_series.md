@@ -5836,6 +5836,20 @@ heat budget warrants a check of freezing and melting tendencies at each step (C3
 the central ground-cover map reduced global solar absorption by 1.05 W/m². Darker exposed soils changed the sign.
 These fixed-atmosphere comparisons leave the coupled temperature response open.
 
+## 42. Polar water, cloud phase and land cover at full light, 11 December 2026
+
+The [process study](open_moon_budgets.md) and its [numerical record](../validation/open_moon_budgets.json)
+follow section 41 with the ice factors at one. In years 71 and 118 the polar water budgets agree with
+storage at each output interval. Wind transport accounts for 95% of the difference in the second half
+of those years. The time integrals replace estimates of export from sampled fields for those two years.
+
+On the same cloud columns, applying ice optics to liquid-free frozen layers narrowed the solar and
+infrared differences between ExoPlaSim and CM1. In the last ten days of lunar NSSL, particle settling
+returned enough condensate to vapor at unchanged temperature to account for 8.79 W/m². C32 remains
+open for the longer interval. In the land tests, changing the soil with the same initial plants moved
+the global mean by 2.03 K in years 6–10. The four maps continued to change at year 40. The climate and
+map tests measure the response to these assumptions while the choice of surface remains open.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

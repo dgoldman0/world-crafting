@@ -700,4 +700,18 @@ choices tested. Clear-sky fluxes also differed. The comparison therefore leaves 
 reference and calls for matching individual cloudy and clear columns before a fit.
 
 For lunar NSSL, the archived tendencies single out the mixed-phase region for a step-integrated heat and mass
-budget (defect C32). This reading leaves the original verdict intact. The further runs remain proposals.
+budget (defect C32). This reading leaves the original verdict intact. The next section records the replays.
+
+## 14. The same cloud columns and the energy of settling, 11 December 2026
+
+The [paired columns and heat integrals](open_moon_budgets.md#2-cloud-radiation-and-heat) compare cloud
+paths and overlap on the 61 levels of CM1. Where frozen material occurred alone, applying ice optics to
+that material even above 235.15 K reduced the difference in solar cooling from 27.67 to 2.20 W/m² in
+NSSL and from 8.59 to 4.35 W/m² in Morrison. Both infrared differences also shrank. On the 15-level
+climate grid substantial errors of opposite sign remained. The ice factors stayed at one.
+
+During days 410–420 of lunar NSSL the energy added by microphysics beyond the vapor and fusion terms
+averaged 9.08 W/m². Particle settling alone returned 0.321 mm/day to vapor at unchanged temperature,
+equivalent to 8.79 W/m² for vaporization. With a 60 s ceiling in place of 120 s, the ten-day excess
+fell to 0.64 W/m² and the weather changed. The [defect record](../../notes/defect_log.md) keeps C32
+open pending the test of an energy-conserving treatment and the full column budget.

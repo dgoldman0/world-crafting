@@ -12,6 +12,10 @@ calculation with soil and plant reflectances in both solar bands. The distributi
 the climate used to infer it. Relative to uniform land, the central cover rule increased absorption at the warm start
 and decreased it in the cooler climate.
 
+The [subsequent replays and surface runs](open_moon_budgets.md) measured the polar transport at
+each step, compared radiation on individual cloud columns, traced a return of condensate to vapor during
+particle settling and tested the land maps over four decades. The ice path and radius factors stayed at one.
+
 [Rules fixed before the continuations](../validation/settled_climate_rules.json) ·
 [Numerical results and hashes](../validation/settled_climate.json) ·
 [Earlier clock test, section 34](gap_series.md)
@@ -112,10 +116,13 @@ sampled products of the fields omit transport within an output interval, use hum
 for defect A10, and interpolate the latitude boundary. The discrepancy precludes attributing the drying to
 increased horizontal export from these products.
 
-**Proposed test.** Save the actual moisture tendency from advection, diffusion, convection, condensation,
-surface exchange and any clipping at each step, accumulating by layer and latitude before output. Compare
-one moist and one dry restart at similar temperature against the unmodified integrations. Require the column
-sum to recover rain, evaporation and storage before assigning a mechanism. For a future comparison of mean
+**Follow-up.** The [direct polar water budget](open_moon_budgets.md#1-how-the-northern-air-dried-after-a-moist-first-half)
+recovered storage in years 71 and 118. The two northern caps had nearly equal vapor at midyear. Over
+the second half the wind exported 32.84 kg/m² more in year 71, accounting for 95% of the difference
+in storage changes. The replay resolves the transport in these two years. The longer swings require
+a separate test of the circulation and the correction for negative humidity.
+
+For a future comparison of mean
 climates, predeclare a precision and a test on long blocks alongside the existing trend test. Across years
 31–160 the range of moving means fell from 1.10 K over 20 years to 0.24 K over 60. The two successive 65-year
 blocks averaged 288.53 and 288.65 K with net gains of −0.028 and +0.151 W/m². These values help size a future
@@ -185,7 +192,9 @@ Using individual columns reduced the solar discrepancy by 2.59 W/m² for Morriso
 2.01 W/m² for NSSL. The excess solar cooling persisted in each of five successive 12-day blocks and when
 I averaged cover over each layer by pressure. Horizontal averaging accounts for little of the difference
 under this condensate diagnosis. The saved fields lack the radiative particle radii of individual columns.
-A comparison holding the condensate paths, radii and overlap common to both schemes remains open. The
+The [paired column replays](open_moon_budgets.md#2-cloud-radiation-and-heat) supplied the missing radii,
+paths and overlap. Weighting cloud masks by frequency preserves their sampled distribution while
+losing the association between a given mask and a particular wavelength. The
 supplement in the research archive, `agents/settled_climate_reading_20261211/paired/individual.json`
 (SHA-256 `e1186c7875edc3ca0e6e36d9beb5310b2b32cd8493029e5d66b5d1f79799f54a`), records the samples and
 the identities of the fields and calculations.
@@ -209,10 +218,9 @@ tendency agreed with the heating of the levels within 0.04 W/m² in the three bo
 
 The lunar diagnostics sample one step every three hours. A product of domain means also omits spatial
 covariance. The 7.91 W/m² is therefore a clue about the region and processes to inspect, separate from the
-16.60 W/m² residual. The next test should integrate heat, vapor, liquid, ice and fallout over every microphysics
-step before averaging, separating the freezing and melting updates and checking both sides of the pressure
-update. Start from the same saved state at the original and half time-step ceilings. Keep the original NSSL
-result qualified until that check closes the budget.
+16.60 W/m² residual. A [ten-day replay at two time-step ceilings](open_moon_budgets.md#2-cloud-radiation-and-heat)
+located 8.79 W/m² of vaporization energy during particle settling with the original ceiling. The air
+temperature stayed unchanged during that operation. The earlier 60-day residual remains open.
 
 ## 4. Cover, rock and the two solar bands
 
@@ -259,11 +267,10 @@ absorbed at the top. The two-band perturbations hold the atmosphere fixed within
 
 At 1.9 W/m²/K, the response magnitude used in the earlier land study on a warmer climate, the 1.98 W/m² soil
 contrast would amount to 1.04 K and the dark to bright span of 3.40 W/m² to 1.79 K. The central estimate
-against the current surface would be −0.55 K. These are conditional scales. The observed temperature change
-under any map remains to be measured with clouds, soil water, evaporation and the circulation free to adjust.
-The agreed three uniform and band tests and the subsequent maps remain prospective. Compare both map
-endpoints from common initial states, tracking regional rainfall as well as temperature and repeating the
-classification as the climate adjusts. No change in carbon dioxide enters these calculations.
+against the current surface would be −0.55 K. These are conditional scales. In the [coupled runs](open_moon_budgets.md#3-ground-cover-under-full-light) the same
+initial plants on darker soil averaged 2.03 K warmer than on the central soil in years 6–10. By years
+31–40 the climates and plant cover had diverged and temperatures differed by 3.19 K. The four mapped
+cases continued to adjust through the last decade.
 
 ## 5. Reproduction and limits
 
@@ -283,4 +290,5 @@ records downward short-band irradiance before the broadband curvature term. Humi
 temperature are averages over different parts of the output interval. Each replay approximates a column at
 the output cadence. The model states, inputs, criteria and climate runs remain unchanged. The numerical checks
 cover cloud-free identity under the factors, column ordering, the ground flux including curvature, the map
-sums, the two angular quadratures and the 170 settling windows. No new coupled simulation enters the results.
+sums, the two angular quadratures and the 170 settling windows. The original analysis used the archived runs.
+The subsequent [process study](open_moon_budgets.md) records the additional simulations.

@@ -294,6 +294,19 @@ The [fixed-atmosphere comparison](settled_climate.md#4-cover-rock-and-the-two-so
 own 2 m temperature, rain and net surface radiation to assign classes, with the parent rock in that climate's
 orientation. The short band supplied 61.0% of the two-band light over land in the later design sample, compared
 with 67.1% at the warm start. The central map changed global solar absorption by −1.05 W/m² in the later sample
-and +0.54 W/m² at the start. The same canopy on darker soils changed the later result to +0.93 W/m². The
-three planned bracket runs and the subsequent maps in section 8 will require a coupled climate calculation
-to measure the temperature and rainfall response.
+and +0.54 W/m² at the start. The same canopy on darker soils changed the later result to +0.93 W/m². The following
+test measured the response of temperature and precipitation.
+
+## 10. Coupled surface comparisons, 11 December 2026
+
+The [three uniform runs](open_moon_budgets.md#3-ground-cover-under-full-light) spanned 3.41 K in year 10.
+Raising near-infrared reflectance alone from 0.20 to 0.30 cooled the globe by 1.14 K relative to uniform
+0.20. With the initial plants held fixed, the darker soil prescription gave a 2.03 K warmer globe on
+average in years 6–10 than the central prescription. The driest third of land warmed by 2.68 K and
+received slightly less precipitation. Most of the extra land precipitation fell on the wettest third.
+
+Updating the cover rule every ten years gave four climates spanning 5.25 K in years 31–40. Their
+twenty-year temperature trends still indicated cooling. At year 40 the maps reclassified 21.9–30.0%
+of land cells, compared with 18.4% for the same calculation under constant 0.20 land. Each exceeded
+the 1% bound. Soil development, wetting and plant cover remain design choices. The next comparisons
+should separate the effect of fixed materials from the variability in inferred cover.
