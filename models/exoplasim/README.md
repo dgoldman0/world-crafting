@@ -2223,6 +2223,28 @@ zero, so the ground's term at 0 is tested in the model by the run test on Earth'
 the default is one model year beside a year stored from a build of 23 patches, and the builds of 26 and of 27
 patches stand side by side in the run test's two days.
 
+## Mixed cloud phase in individual columns (optional study after patch 27)
+
+Apply [the column experiment](patches/studies/cloud-phase.patch) with `patch -p1 -F0` at the
+`exoplasim/` package root after the lab series. The standard series omits it. With ice optics
+enabled, an offline driver sets `phase_trial` in `radmod`. Its default of 0 keeps the existing
+temperature threshold. Mode 1 uses the complement of the liquid fraction in
+[IFS cycle 48r1, part IV, equation 7.6](https://www.ecmwf.int/sites/default/files/2023-06/Part-IV-Physical-Processes.pdf#page=115)
+for the whole cloud. The original relation describes selected cloud sources. Mode 2 reads the
+frozen fraction from `supplied_ice` and, for positive entries, an effective ice radius in
+micrometres from `supplied_radius`. Otherwise the existing temperature table supplies the radius.
+The study keeps the two calibration factors at one.
+
+For equal condensate path per cloudy area, the ice mass fraction equals the ice share of the
+cloudy area. The calculation weights solar reflectance and transmission for each band and
+infrared transmission by these area shares before coupling the layers. It omits optical
+interaction between the two phases within a single patch of cloud.
+
+The patch check verifies the resulting source digest. A [compiled layer test](../../python/climate/tests/test_plasim_phase_trial.py)
+checks the original threshold, both pure phases, a mixed layer, and the supplied radius.
+The [paired column results](../../lab/design/open_moon_trials.md) distinguish the phase estimate,
+the condensate path and the particle sizes. The experiment leaves the coupled runs unchanged.
+
 ## Level sets (no source change)
 
 PlaSim reads its half levels from the namelist under `NEQSIG` −1 (`SIGH`; `plasim.f90`, `initpm`), so a level

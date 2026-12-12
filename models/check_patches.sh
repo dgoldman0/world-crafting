@@ -41,8 +41,10 @@ if [ -e "$UP/exoplasim-3.4.2.tar.gz" ]; then
     ( cd "$TMP/exo/exoplasim-3.4.2/exoplasim" && sed '/^[[:space:]]*$/d; s|^|patches/|' "$HERE/exoplasim/patches/series" > "$TMP/exo.series" \
       && head -n 10 "$TMP/exo.series" > "$TMP/exo.deployed" && tail -n +11 "$TMP/exo.series" > "$TMP/exo.lab" \
       && apply_series "$HERE/exoplasim" "$TMP/exo.deployed" && sha256sum -c --quiet "$HERE/exoplasim/expected.sha256" \
-      && apply_series "$HERE/exoplasim" "$TMP/exo.lab" && sha256sum -c --quiet "$HERE/exoplasim/expected-series.sha256" ) \
-      && echo "ok  patches 01-10 give the deployed copy, and the series of $(wc -l < "$TMP/exo.series") gives its expected sources" \
+      && apply_series "$HERE/exoplasim" "$TMP/exo.lab" && sha256sum -c --quiet "$HERE/exoplasim/expected-series.sha256" \
+      && patch -p1 -F0 --quiet < "$HERE/exoplasim/patches/studies/cloud-phase.patch" \
+      && echo "09a9438fa20a6d97961b4bdd1965e96ab6e568b8eeb90bf9d37e3e1c2a0edee9  plasim/src/radmod.f90" | sha256sum -c --quiet - ) \
+      && echo "ok  patches 01-10 give the deployed copy, and the series of $(wc -l < "$TMP/exo.series") and the separate cloud phase trial give their expected sources" \
       || fail "ExoPlaSim series"
 fi
 
@@ -85,8 +87,10 @@ if [ -e "$UP/cm1r22.0.tar.gz" ]; then
             patch -p1 --quiet < "$C/patches/makefile-gnu-omp.patch" || exit 1
             apply_series "$C" "$C/series-core" "$C/series-lab" || exit 1
             got=$( (cd src && sha256sum *.F Makefile | sort -k2) | sha256sum | cut -d' ' -f1)
-            [ "$got" = "$want" ]
-        ) && echo "ok  $label: the lab's series after the core" || fail "CM1 $label"
+            [ "$got" = "$want" ] || exit 1
+            patch -p1 -F0 --quiet < "$C/patches/studies/retain-condensate.patch" || exit 1
+            echo "a3f274029466566c9e15258e98b5d502f9d6c793ea73c5b152661412b58dddde  src/module_mp_nssl_2mom.F" | sha256sum -c --quiet -
+        ) && echo "ok  $label: the lab's series after the core and the separate condensate trial" || fail "CM1 $label"
     done < "$C/expected-series.sha256"
 fi
 

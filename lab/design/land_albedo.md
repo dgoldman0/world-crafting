@@ -308,5 +308,23 @@ received slightly less precipitation. Most of the extra land precipitation fell 
 Updating the cover rule every ten years gave four climates spanning 5.25 K in years 31–40. Their
 twenty-year temperature trends still indicated cooling. At year 40 the maps reclassified 21.9–30.0%
 of land cells, compared with 18.4% for the same calculation under constant 0.20 land. Each exceeded
-the 1% bound. Soil development, wetting and plant cover remain design choices. The next comparisons
-should separate the effect of fixed materials from the variability in inferred cover.
+the 1% bound. Soil development, wetting and plant cover remain design choices. This motivated a comparison of fixed materials
+across different starting climates.
+
+## 11. Fixed materials from two cooler climates, 11 December 2026
+
+The [fixed maps](open_moon_trials.md#3-soils-plants-and-reflectance) use a semi-arid plant share
+of 46.67% from the proposed soil design. In the arid and semi-arid cells I assigned crust to 85% of
+the gaps between plants. Giving it the reflectance of the ground underneath or 60% of that value
+changed mean land reflectance from 0.126 and 0.300 to 0.106 and 0.259 in the two solar bands.
+Across 33,144 land columns with the air held fixed, that change increased global solar absorption
+by 1.42 W/m². In a separate calculation at the lower crust reflectance, choosing between two measured
+clay loams moved absorption by 1.66 W/m².
+
+With the same fixed vegetation and soils, darkening the crust warmed the global surface by 1.21 and
+1.54 K relative to pale crust over years 6–10 after restarts at years 70 and 117 respectively. Against
+uniform land reflectance of 0.20 the darker map gave 0.79 and 0.50 K of warming. These ten-year
+comparisons sample adjustment from two states of one simulation.
+
+Only the two prescribed maps entered the coupled tests. The measured wet and dry reflectances
+constrain the next choice of surface by composition, crust cover and the duration of soil wetness in daylight.

@@ -713,5 +713,20 @@ climate grid substantial errors of opposite sign remained. The ice factors staye
 During days 410–420 of lunar NSSL the energy added by microphysics beyond the vapor and fusion terms
 averaged 9.08 W/m². Particle settling alone returned 0.321 mm/day to vapor at unchanged temperature,
 equivalent to 8.79 W/m² for vaporization. With a 60 s ceiling in place of 120 s, the ten-day excess
-fell to 0.64 W/m² and the weather changed. The [defect record](../../notes/defect_log.md) keeps C32
-open pending the test of an energy-conserving treatment and the full column budget.
+fell to 0.64 W/m² and the weather changed. This comparison led to the paired 60-day test in section 15.
+
+## 15. Retaining condensate and predicting cloud phase, 11 December 2026
+
+In two [continuations from day 410](open_moon_trials.md), the treatment that retained condensate
+and estimated missing particle counts reduced the C32 storage discrepancy from +14.71 to +0.18 W/m²
+over 60 days. With surface evaporation supplying the latent energy and the same temporal weighting
+for heating and storage, it fell from +15.13 to +1.31 W/m². The repaired atmosphere cooled and dried.
+Its storage rate below the cloud top was −19.50 W/m² against a limit of ±3 W/m². The equilibrium test
+still rejects the window, and the [C32 record](../../notes/defect_log.md) remains open.
+
+I tested a gradual phase change on 2,560 paired columns per sample with ice factors at one.
+On the 61 CM1 levels, holding the total path fixed reduced the mean absolute error in frozen
+path under the new rule to 2.03 g/m² for Morrison, 2.98 g/m² for NSSL and 1.04 g/m² for repaired
+NSSL at the original time-step ceiling. Diagnosing cloud water on the 15 global levels still produced
+large errors in both solar and infrared cloud effects. The size comparisons implicate the radii of
+both cloud ice and falling snow. Their relative contributions vary with the microphysics.

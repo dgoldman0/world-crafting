@@ -1252,6 +1252,31 @@ stands 6.8 ± 3.0 W/m² lower. The lunar run stood short of equilibrium at 420 d
 unaccounted for, cause unread (`notes/defect_log.md`, C32). NSSL's nonspherical exponents and its ice controls stay
 unrun in such a box.
 
+### Retaining condensate at the number cutoff (optional study after patch 15)
+
+Apply [the trial patch](patches/studies/retain-condensate.patch) with `patch -p1 -F0` at the CM1 root
+after the lab series. The standard build omits it. In the trial build the change acts inside
+`ziegfall1d` for the two-moment branch with `ipconc0 = 5` and no hail, for species with a number
+field and no third moment. In the standard calculation the first check on particle counts can
+transfer the full mass to vapor during settling, leaving the temperature unchanged.
+
+For positive mass below the species threshold the trial excludes the particles from the local
+fall-speed calculation while keeping their mass and number in the stored fields. At or above
+that threshold, a count at or below the cutoff is replaced in both arrays by the larger of the
+next representable value above the cutoff and ρq/(ρ₀Vₘₐₓ), where ρ is air density, q is condensate
+mass per unit mass of dry air, ρ₀ is the reference particle density and Vₘₐₓ is the species'
+maximum particle volume. This estimate creates particles at fixed mass. Its lower bound assumes
+the reference density, including for graupel whose density can vary. In a ten-day replay of the
+original calculation, most of the vaporization energy came from rain conversions following a negative
+particle count in the final scalar update. The positivity adjustment set that count to zero while
+rain mass stayed positive. The trial acts after transport. The appropriate distribution of sizes and
+a joint transport of mass and number remain open.
+
+The patch check verifies the resulting source digest. The [compiled cell test](../../python/climate/tests/test_nssl_number_repair.py)
+compares the original and modified loops at the mass and number cutoffs and outside the selected
+branch. The [Open Moon comparisons](../../lab/design/open_moon_trials.md) include recorded cells,
+two time-step ceilings and two 60-day integrations under lunar gravity.
+
 ## Settings of the lunar cases
 
 The Rayleigh damping rate `rdalpha` = (g/9.81)/300 s⁻¹ and the boundary-layer scheme's asymptotic

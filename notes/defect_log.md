@@ -149,7 +149,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | C29 | GCM cloud readings (the lab's) | The cloud's shortwave effect is formed as an interval mean less a record of one instant a day: PlaSim writes its clear-sky fluxes (codes 101 to 107) at the output step and its all-sky fluxes as means over the output interval | 12-03, `lab` 42565d6 | None; proposed: accumulate the clear-sky fluxes over the output interval, or read hourly records | Nine fixed-sea Earth runs: the records' clear sky reflects 47.6 W/m² where an estimate of the day's mean holds 51.9, so the shortwave effect reads 4.2 to 4.3 W/m² too strong; sections 11, 16 and 17 of the gap series share the definition | Open | L |
 | C30 | The lab's reader of a run's state (`longwave_state.nearest_renewal`, `record_states`) | Where the renewal of the held humidity (A10) nearest a mean record's last step falls before that step, the reader took the record's own field as that renewal's. PlaSim adds the held field to a record's sum at every step ahead of the write, so a renewal `a` steps before the step fills `a` of the record's NSTPW − 1 steps and NSTPW − 1 − `a` of the record after's | 12-10, `lab-clear-sky-response` f7e99f8 | The record after on either side of the step; no switch | Open Moon records read with `within = 3`: the copy stood +0.61 and +0.65 W/m² from code 104 in years 1 and 10 of `nofactors_dyn`, +86 and +73 W/m² in each year's first record, where the record after gives −0.06 and −0.06 W/m²; the Earth control's readings took the record after already, and the lunar tables stand on own-step snapshots | Fixed in the lab | L |
 | C31 | PlaSim, curved-air patch (07); CM1's twilight build | The curved air's longwave escape follows the column by each layer's own temperature to the fourth power, at the design column's absorbers and heights. On a cooled, drier column the ledger's own arithmetic moves the escape between layers: the upper layers lose it faster than their fourth powers and the low layers and the ground gain it | 12-10, `lab-curved-escape` 61265f5 | None; the sum keeps its fourth power by the reading's rules. A form by layer is an option: a second pair of rows or a row of exponents | `nofactors_dyn`, years 1 to 10, mean columns: the sum falls 3.01 W/m² by the ledger and 2.74 by the scaling; the three layers above σ 0.26 keep 1.12 W/m² more escape in the model than the ledger gives, the layers from σ 0.74 down with the ground 0.66 W/m² less | Open | L |
-| C32 | CM1 r22.0, stock NSSL at the Moon's gravity (the lab's patch 15, `nssl_gscale = 1`) | A lunar box's heat budget stays open: the air's storage exceeds its radiative heating, the surface's sensible heat and the rain's latent heat by 14 to 24 W/m² in each 60-day window of 420 days, where the same box under Morrison and the Earth-gravity box under NSSL leave 2 to 3 W/m² | 12-11, the results of cold-cloud Step 3 (`lab/design/cold_cloud_step3.md`, section 12) | In a ten-day replay, settling returned 0.321 mm/day to vapor at unchanged temperature | The lunar NSSL run warmed 1.5 to 4.3 K above its twin and stood short of equilibrium at 420 days; NSSL's D in Step 3's verdict is taken from it | Open pending a conservative particle update and a longer budget | L |
+| C32 | CM1 r22.0, stock NSSL at the Moon's gravity (the lab's patch 15, `nssl_gscale = 1`) | A lunar box's heat budget stays open: the air's storage exceeds its radiative heating, the surface's sensible heat and the rain's latent heat by 14 to 24 W/m² in each 60-day window of 420 days, where the same box under Morrison and the Earth-gravity box under NSSL leave 2 to 3 W/m² | 12-11, the results of cold-cloud Step 3 (`lab/design/cold_cloud_step3.md`, section 12) | In a ten-day replay, settling returned 0.321 mm/day to vapor at unchanged temperature | The lunar NSSL run warmed 1.5 to 4.3 K above its twin and stood short of equilibrium at 420 days; NSSL's D in Step 3's verdict is taken from it | Open after the 60-day repair trial. Particle number and equilibrium remain unresolved | L |
 
 ## (a) Upstream defects exposed by the adaptation
 
@@ -2866,9 +2866,22 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   of the mass met the number criterion while remaining above the mass threshold. At 60 s the same
   operation returned 0.00953 mm/day, equivalent to 0.260 W/m² including the frozen component. The cloud
   field and rain changed with the shorter step.
-- **Fix and status.** Open. Test a conservative treatment of the particle returns on the same incoming
-  states and repeat the longer column budget. The ten-day diagnostic covers part of the final 60-day
-  interval and measures a different quantity from its storage residual.
+- **Trial of 11 December 2026.** The [paired continuations](../lab/design/open_moon_trials.md)
+  began at day 410 and ended at day 470. An optional change to the two-moment scheme with graupel
+  retained the water and imposed a minimum particle count where the count was missing. On 301,185
+  recorded calls with mass mixing ratio at least 10⁻⁸ kg/kg, it retained the selected mass in every case.
+  In a second replay of days 410–420, 4,998 rain transfers followed a positive count in the
+  projection before scalar transport, a negative count after the update and zero after the positivity
+  adjustment. The subsequent transfers contributed 7.643 W/m² of the 8.786 W/m² in the selected calls.
+  The original calculation added 11.67 W/m² of vapor energy in settling over 60 days. The change
+  eliminated that transfer and reduced the excess heating in microphysics from 12.02 to 0.29 W/m².
+  The original column diagnostic fell from +14.71 to +0.18 W/m². Replacing rain by evaporation
+  and fitting the trend of stored energy less integrated heating gave +15.13 and +1.31 W/m².
+- **Fix and status.** Open. The repaired atmosphere cooled through this interval, with a storage rate
+  below cloud top of −19.50 W/m². Eight of the nine equilibrium tests exceeded their limits.
+  The count estimate depends on a reference particle density and maximum volume. Test the joint
+  transport of mass and number, then repeat the equilibrium check after adjustment. The standard
+  series and the original gravity comparison retain their recorded configurations.
 
 ## (d) Record inconsistencies found in this pass, not yet corrected in Terluna (V)
 

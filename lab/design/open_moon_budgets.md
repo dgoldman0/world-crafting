@@ -14,6 +14,9 @@ Three further tests kept those factors and carbon dioxide at 400 ppm fixed.
   global temperature by 2.03 K in years 6–10. The four mapped climates averaged 286.21–291.47 K in
   years 31–40. The successive maps still differed over more than a fifth of land cells.
 
+The [subsequent trials](open_moon_trials.md) tested condensate retention over 60 days, predicted
+phase on both microphysics schemes and compared two fixed maps from cooler climates.
+
 [Numerical record and input identities](../validation/open_moon_budgets.json) ·
 [Earlier cloud study](cold_cloud_step3.md) · [Land assumptions](land_albedo.md)
 
@@ -350,12 +353,11 @@ replays matched their corresponding 91 ordinary files and every step's phase bud
 particle assignments agreed with the separately measured settling change at each step to within
 2.1 × 10⁻¹³ W/m² for vaporization energy.
 
-The first repair test should follow the particle numbers and masses through settling in the same
-incoming cells, particularly on days 414–416. If numerical transport leaves mass after the number
-vanishes, test a joint update that keeps the two consistent. If water genuinely changes phase,
-account for the corresponding latent heat. Require water and energy conservation in the cell tests,
-then check the two ten-day runs and the longer column balance before using the lunar NSSL result to
-choose cloud parameters. The shorter-step run by itself changes the weather as well as the transfer.
+The subsequent [particle replay](open_moon_trials.md#where-the-count-changed) followed the same
+incoming cells through settling, including days 414–416. In the largest contribution to the energy
+discrepancy, numerical transport left positive rain mass after particle number went negative. The
+retention trial tested the transfer at both step sizes and over a longer column budget. A joint
+transport update and a test after adjustment remain open.
 
 ## 3. Ground cover under full light
 
@@ -532,9 +534,9 @@ at 0.70 μm while ExoPlaSim divides it at 0.75 μm. Integrating the proposed soi
 the actual stellar bands would remove this approximation. The resulting endpoints should be chosen
 for what the surfaces contain, before comparing their temperature response.
 
-I would then hold two such maps fixed across the same cooler starts, including the two contrasting
-polar states. Comparing the responses from each starting state would separate part of the variability
-from the effect of the surface. A separate test of changing cover could use a longer climate average
+The [fixed-map comparisons](open_moon_trials.md#4-fixed-land-maps-from-two-cooler-climates)
+use the two contrasting polar states to measure how much the starting climate changes the response.
+A separate test of changing cover could use a longer climate average
 and check both the spatial pattern and the energy change. Its tolerance should be set against the
 variability measured under fixed ground before the test begins. The present comparison retains the
 original criterion.

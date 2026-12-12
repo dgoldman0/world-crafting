@@ -16,6 +16,15 @@ The [subsequent replays and surface runs](open_moon_budgets.md) measured the pol
 each step, compared radiation on individual cloud columns, traced a return of condensate to vapor during
 particle settling and tested the land maps over four decades. The ice path and radius factors stayed at one.
 
+In the [later trials](open_moon_trials.md) retaining condensate reduced the 60-day excess heating from
+microphysics to 0.29 W/m², while the repaired atmosphere still cooled. Predicting the frozen share
+improved cloud radiation under both schemes.
+
+With the same fixed vegetation and soils, darkening the crust warmed the global surface by 1.21 and
+1.54 K relative to pale crust over years 6–10 after restarts at years 70 and 117 respectively. Against
+uniform land reflectance of 0.20 the darker map gave 0.79 and 0.50 K of warming. These ten-year
+comparisons sample adjustment from two states of one simulation.
+
 [Rules fixed before the continuations](../validation/settled_climate_rules.json) ·
 [Numerical results and hashes](../validation/settled_climate.json) ·
 [Earlier clock test, section 34](gap_series.md)

@@ -5850,6 +5850,26 @@ open for the longer interval. In the land tests, changing the soil with the same
 the global mean by 2.03 K in years 6–10. The four maps continued to change at year 40. The climate and
 map tests measure the response to these assumptions while the choice of surface remains open.
 
+## 43. Retaining condensate, predicting phase and testing the proposed soils, 11 December 2026
+
+In the [new comparisons](open_moon_trials.md) the original NSSL scheme returned 0.426 mm/day of
+condensed water to vapor at unchanged air temperature during settling. Over days 410–470 an optional
+repair reduced the microphysical heat excess from 12.02 to 0.29 W/m². In a replay of days 410–420,
+most of the vapor energy came from rain transfers after the final scalar update drove particle number
+negative while mass stayed positive. Over the 60 days the repaired air cooled, and eight of nine
+equilibrium limits were exceeded. A gradual phase change improved
+the cloud radiation on the Morrison and NSSL samples. On the repaired sample at the 120 s ceiling,
+ExoPlaSim still overestimated cloud solar cooling by 48.55 W/m² and infrared trapping by 75.60 W/m².
+Supplying CM1's paths, phase, masks and particle sizes reduced the differences to 9.88 and 4.26 W/m².
+
+With the same fixed vegetation and soils, darkening the crust warmed the global surface by 1.21 and
+1.54 K relative to pale crust over years 6–10 after restarts at years 70 and 117 respectively. Against
+uniform land reflectance of 0.20 the darker map gave 0.79 and 0.50 K of warming. These ten-year
+comparisons sample adjustment from two states of one simulation.
+
+The comparisons used 400 ppm carbon dioxide and unit ice factors. The [numerical record](../validation/open_moon_trials.json)
+keeps the paired tests and their input identities. The original 20-year settling criteria remain in force.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
