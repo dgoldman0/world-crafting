@@ -1930,6 +1930,9 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   71.5-hour means, fall smoothly to the truncation in the wind, the temperature and the surface pressure, while the
   vertical motion at σ 0.77 is flat from wavenumber 3 to 18. The Earth control's spectra, once the lab has them, are
   the comparison this reading lacks.
+- **Checked on the paper's branch (2026-11-11).** The spectra were computed again from
+  `A28R_301k_design_l15_snow_s938_turned_refit_precession` years 45–49 (`ua`, `va`, `ta`, `ps`, and `wap` at σ 0.77,
+  between 25° S and 25° N), with the same reading.
 - **Spectra and a sweep (2026-11-30;** `lab/validation/twin_runs_a15_followup.json`**).** The lab's runs from Terluna's
   state give the spectra by total wavenumber of the output's fields, means over 143 steps, for years 6 to 10. With the
   diffusion acting 27.3 times more slowly than stated, as in every lunar run before patch 23, the kinetic energy at
@@ -1975,8 +1978,6 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   resolution on 2026-12-11, unsettled, and the Earth control's second resolution stays unread. By the decision of 30
   November 2026 the Open Moon's runs take the stated times under the fix (A15), which answers `PLAN.md`'s block 4,
   step 4, for the Open Moon.
-- **Checked on the paper's branch (2026-11-11).** The spectra were computed again from the run's years 45–49 (`ua`, `va`,
-  `ta`, `ps`, and `wap` at σ 0.77, between 25° S and 25° N), with the same reading.
 
 ### B37. PlaSim and the CM1 set-up: a slab sea 50 m deep (P; Terluna's column R; open)
 
@@ -2005,8 +2006,9 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
 - **Checked on the paper's branch (2026-11-11).** Computed again from the same years and cells, binned by the Sun's hour
   angle in each 71.5-hour mean, the swing is 0.62–0.65 K by bin width, with the minimum of 304.18–304.21 K at or just
   after dawn and the maximum of 304.83–304.84 K in the afternoon. The same heating swings layers of 20–10 m by
-  1.6–3.2 K, 2.5 to 5 times the slab's 0.63 K, where the estimate above gives two to four times; both give 2.1 K for
-  15 m (`paper/tools/regime_calc.py`, `slab_sea`). The turned sea box holds 304.57 K (`reference.sea_surface_k`).
+  1.6–3.2 K, 2.5 to 5 times the slab's 0.63 K, revising the original two-to-four-times estimate to the 2.5 to 5 times
+  now stated above; both give 2.1 K for 15 m (`paper/tools/regime_calc.py`, `slab_sea`). The turned sea box holds
+  304.57 K (`reference.sea_surface_k`).
 
 ### B38. CM1 Morrison: cloud turned into rain at Earth's rates (V; sized P; a switch in the lab's series, measured in one box)
 
@@ -2375,9 +2377,6 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   4.6 W/m² less, loses 0.038 of cloud cover and stands 0.67 K colder. The evidence is one run of one model at T21 on
   ten levels with the sea held, beside one twin, and the map is the model's own broadband field in both bands, which
   leaves the bands' difference unread. The control keeps its uniform land (decided 6 December 2026).
-
-B35, the gust over water in CM1's MM5 surface layer, is recorded on the lab's branch and joins this log at the next
-integration.
 
 ## (c) Defects in Terluna's own work
 

@@ -2254,8 +2254,8 @@ the root README's "Where current understanding differs from the paper" then list
   of their own.
 - From the 11–13 December full-light cloud, surface, and basin-sea studies (`lab/design/open_moon_transport.md`,
   `lab/design/open_moon_columns.md`, `lab/design/open_moon_seas.md`): separating initial deep-water temperature
-  profile sensitivity from circulation cooling in the large near-side basin (which supplied 64.3% of year-62 deep
-  uptake below 243 m); adding local salinity-dependent freezing points and a salt-ice budget before running saline
+  profile sensitivity from circulation cooling in the large near-side basin (which accounted for 64.3% of year-62
+  deep uptake below 243 m); adding local salinity-dependent freezing points and a salt-ice budget before running saline
   basins that cool to 0 °C; verifying full dynamical water budgets, cloud boundary fluxes, and grid/step sensitivity
   for the optional CM1 NSSL joint-transport patches; and leaving multidecadal cycle searches until a specific
   question and stopping criterion are stated.
