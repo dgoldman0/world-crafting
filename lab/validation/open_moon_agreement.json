@@ -1,0 +1,4768 @@
+{
+ "schema": 1,
+ "date": "2026-12-13",
+ "scope": "Archived weather comparisons only. Only the 0.924 pair shares the historical atmospheric forcing. The full-light timing distance uses a fixed historical CM1 pattern.",
+ "definitions": {
+  "quarter_order": [
+   "sunrise to noon",
+   "noon to sunset",
+   "sunset to midnight",
+   "midnight to sunrise"
+  ],
+  "tenths": "Peak is zero based starting at midnight in 36 degree bins. Bin 5 starts at noon. Late evening is 135 through 180 degrees, excluding 180.",
+  "rate": "mm per 86400 s. Quarter shares normalize four mean rates. Night sums the last two. Displaced equals half the sum of absolute quarter share differences. Fractions in [0,1]. Shared windows require each slab run within the stated half width of 300 K on the same model date. Each raw mean weights records equally and equal_quarters weights four quarter means equally.",
+  "units": "ts, tas, t_low, t40, t60, lab40, lab60, excess and b_l in K. q_low is mixing ratio and q_fall a humidity difference, both in g/kg. pw or prw in kg/m2. rain, conv and evap in mm per 24 h. wind in m/s. ps in Pa. sw and net in W/m2. cover is a fraction.",
+  "variables": "ts is skin temperature. t40 and t60 follow the historical height convention. lab40 and lab60 use laboratory gas constants. Day means include the full cycle. sea_point_after_midnight uses the single cell at row 18, point 56 and the fall in specific humidity to the level nearest sigma 0.85. The three footprints each contain six grid cells.",
+  "sea": "Near-side Sea",
+  "land": "near-equatorial land",
+  "dry": "southeastern dry block",
+  "old": "Full light, original optics, 50 m slab",
+  "optics": "Full light, revised phase and particle sizes, 50 m slab",
+  "ascent": "Also predicts condensate from ascent, 50 m slab",
+  "ref": "Phase and particle sizes with original water profile",
+  "alt": "Phase, sizes and ascent estimate",
+  "walls": "Isolated columns",
+  "basin": "Circulating basins",
+  "ocean": "Years 61 and 62 are the first and second years of coupling from the warmer deep start. Southern seawater, freshwater elsewhere.",
+  "CM1": "turned uses 3-hourly rain on days 3 and 4. control and mix use integrated precipitation over days 410 to 470 at 300 K, mix_late over days 770 to 830. Three-hour samples and integrated precipitation differ."
+ },
+ "provenance": {
+  "lab_parent": "64332c8aaaace346e082b96db0d88acf69f887f0",
+  "original": "A28R_301k_design_l15_snow_s924_turned_refit",
+  "years": [
+   10,
+   49
+  ],
+  "site_definitions": {
+   "near_side_sea_turned": {
+    "lat_deg": -9.24,
+    "lon_deg": -52.01,
+    "half_lat_deg": 5.6,
+    "half_lon_deg": 8.5,
+    "surface": "sea"
+   },
+   "0e_turned": {
+    "lat_deg": -7.85,
+    "lon_deg": -6.28,
+    "half_lat_deg": 5.6,
+    "half_lon_deg": 8.5,
+    "surface": "land"
+   },
+   "se_dry_turned": {
+    "lat_deg": -49.85,
+    "lon_deg": 56.39,
+    "half_lat_deg": 5.6,
+    "half_lon_deg": 8.5,
+    "surface": "land"
+   }
+  },
+  "grid_indices_zero_based": [
+   [
+    [
+     17,
+     54
+    ],
+    [
+     17,
+     55
+    ],
+    [
+     17,
+     56
+    ],
+    [
+     18,
+     54
+    ],
+    [
+     18,
+     55
+    ],
+    [
+     18,
+     56
+    ]
+   ],
+   [
+    [
+     16,
+     0
+    ],
+    [
+     16,
+     62
+    ],
+    [
+     16,
+     63
+    ],
+    [
+     17,
+     0
+    ],
+    [
+     17,
+     62
+    ],
+    [
+     17,
+     63
+    ]
+   ],
+   [
+    [
+     24,
+     9
+    ],
+    [
+     24,
+     10
+    ],
+    [
+     24,
+     11
+    ],
+    [
+     25,
+     9
+    ],
+    [
+     25,
+     10
+    ],
+    [
+     25,
+     11
+    ]
+   ]
+  ],
+  "global_input_restart": "00e623f65a41c2dd0e1c2a562fb26b9113eb82267a878a7f8da64449888a70c5",
+  "raw_runs_relative_to_agents": {
+   "old": "settled_climate/runs/nofactors_dyn",
+   "optics": "cloud_budget_20261212_wzHOJZwb/runs/split",
+   "ascent": "cloud_budget_20261212_wzHOJZwb/runs/revised",
+   "ref_walls": "near_sea_20261213_ShFLWBjU/runs/walls",
+   "ref_basin": "near_sea_20261213_ShFLWBjU/runs/basin",
+   "alt_walls": "cloud_seas_20261213_91xRDxyk/runs/walls",
+   "alt_basin": "cloud_seas_20261213_91xRDxyk/runs/basin"
+  },
+  "years_read": 458,
+  "reader_hashes": {
+   "gcm_site.py": "4c1d322334299bd29a650b25c7d5362f17b78d11f5e4626bdde97af195e3609e",
+   "longwave_state.py": "ae30626cb6a84ae2f5b3bfd9992ad819ac72c92dc085fc76a61dcd5d6ebf4e21",
+   "plasim_column.py": "3ceb39caa1986a1fe62ece7fc93fc3ab1485f137895843942f8578c4471c07ee",
+   "reduce_year.py": "4d1d43f06007d0bbb50db54fd78ef02ddafeef06d7c74c27fca21f02a290249c",
+   "year_files.py": "65f3235a1e54d67c9e1ea46d019460c1019eb705db5a187545619e4d8f1183db"
+  },
+  "codes": [
+   50,
+   51,
+   52,
+   53,
+   54,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   110,
+   129,
+   130,
+   133,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   146,
+   147,
+   152,
+   155,
+   159,
+   160,
+   161,
+   162,
+   164,
+   165,
+   166,
+   167,
+   169,
+   170,
+   172,
+   173,
+   174,
+   175,
+   176,
+   177,
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   201,
+   202,
+   203,
+   204,
+   205,
+   207,
+   208,
+   209,
+   210,
+   211,
+   218,
+   221,
+   229,
+   230,
+   232,
+   265,
+   266,
+   267,
+   268,
+   269,
+   298,
+   318,
+   319,
+   320,
+   321,
+   322,
+   323,
+   324,
+   325,
+   326,
+   327,
+   328,
+   329
+  ],
+  "missing_forcing_codes": [
+   21,
+   27,
+   28,
+   40
+  ],
+  "original_sources": {
+   "read_rules.py": "51b954ce26b14be7b2f1f598586fd12c687371127ad1ea0904e808887b59fc35",
+   "rules.txt": "e38502dadbca1c6d6c18e00f78106c5be581c64c5eda8cf5ae9e1dd4b42c084f",
+   "forcing_audit.py": "c937b065485a3c126d61333355f9f7d24b88cda1928e106049c0a08f23e990b5",
+   "forcing_audit.json": "cf5c82647870515c2aeaa53e9d88d857d1d00077e0185e23aba5e6935146e7ae",
+   "rules_box_near_side_sea_turned.json": "25f23e8e9f6ed662e998ee62325e02ae871647695eb72605959a78b2667a0ec9"
+  },
+  "lab_sources": {
+   "coupling_boxes.json": "d70b4b80edd54d0902d9f8066515280b4063b858170da68d88931b43cb6cbf6a",
+   "open_moon_columns.json": "100b401075504a3d4b5c871f3bbe1d1440ad7c0701bf77dd20f7da8dbd34b7cf",
+   "open_moon_transport.json": "e8f0ec0c07e2d5e3ca7e9b2cb9ad3a9d1af9575ed87c79907e9ea0c31612e7db",
+   "open_moon_cloud_seas.json": "a0eb89cb92213c5f8c3cc96c1824b56f118bc2ab9d054729d7cf2fe5a71463a4",
+   "open_moon_deep_water.json": "aeaaeaebb32841030ea6487f9612ae0b2fdedc3b5223df69b10c2faadb8dd550"
+  },
+  "archive": "agents/gap_check_20261213_sCc8ZmgX",
+  "sha256": {
+   "extract.py": "e1cdab977ff29b309ea99f19b97cd7d25371198ef43ac9a4ba5be028c1e863c0",
+   "measure.py": "f5ea44f1e7f8554617a6557faba69a602d99010482f3d196d3e47849dae9ad67",
+   "storm.py": "2782b323dddf07b5d4d76ae3625df1fd2f88a2f3b7413a8f98a6c5107698bb0d",
+   "original.py": "604cdabe4d89df2050212d344dbe411e49d0378e261ad1a43d8b692e51253fd2",
+   "compare.py": "200602aed2adb8dc613a785bc9671749a9189e1e6a8e70c1b30e593916901d44",
+   "diagram.py": "2f6bfb1c7e6322f4a5f8c2d0983987f4bee41d98733c58eb5efa2db04dbc5676",
+   "sites.zip": "55a770f54c37408b1975fd3face037e8df6fa93209c76a0dc4092753083778cc",
+   "intermediate.zip": "601d84c07927107a68e5a12f249723b9f59fda7ce0acab32d9017363c9142f60",
+   "proof.json": "f4880d7875d9331ddc9e03b40b50e9789497bb889dc5ee7b342e96afc81ecf28",
+   "storm.json": "1796a8781174a2017adb4cc19e8a52c0a32981fc7cfbf2005ef6c04c31eb4184",
+   "original.npz": "f65830949cd4ce836f1bd0f3749567ee3562d3b19089f86dc62d4cada8e205fc",
+   "old.npz": "4c33e2a9821cddafdd6db6d45b8890d8b7b23b60a4518f7482dfc1c33fbf036c",
+   "optics.npz": "ce027f87b2d1dfdff656bc52aefd007f17a2ee8078baa81d52f9579f8eab1f46",
+   "ascent.npz": "e1945ff1dd362e5e506efecbbe17c7aed6419fcb0572c09ff910a6b73bd24f03",
+   "ref_walls.npz": "96980b58d6bc86105e439cd8583493b434726bd515c5008fb22a371722f9428a",
+   "ref_basin.npz": "f9c20a3509473d1e4c860dccbdd83ed65d264a236406c9f7b4750bf503bbbbe2",
+   "alt_walls.npz": "c6b120f75c92d543ca86f65bd207d079beede0269ff590fe7304699324a368ed",
+   "alt_basin.npz": "a1f465dbe5f5615d7eb1e7d5e1a0f47ff4cc8d41d7675c73c4755da8d7a8ce66"
+  }
+ },
+ "protocol": {
+  "full_light_settings": {
+   "model": "ExoPlaSim T21, 64 x 32, 15 layers, eight ranks, 1800 s step, 120 records of 143 steps per model year",
+   "incident_W_m2": 1236.120178,
+   "sunlight_scale": 1,
+   "co2_ppm": 400,
+   "ice_path_factor": 1,
+   "ice_radius_factor": 1,
+   "bare_land_reflectance": 0.2,
+   "mixed_ocean_m": 50,
+   "lowest_pressure_ratio": 0.9941500127,
+   "baseline": "nofactors_dyn",
+   "phase_size": "split",
+   "phase_size_and_amount": "revised",
+   "control_equal_arrays": 34,
+   "control_year": 11,
+   "year10_restart_sha256": "00e623f65a41c2dd0e1c2a562fb26b9113eb82267a878a7f8da64449888a70c5",
+   "window_years": 20,
+   "limits_per_year": {
+    "absolute_surface_K": 0.005,
+    "absolute_net_W_m2": 0.02
+   },
+   "common_years": [
+    31,
+    160
+   ]
+  },
+  "slab_years": [
+   11,
+   160
+  ],
+  "weather_means_per_year": 120,
+  "profile_means_per_year": 118,
+  "sampling_hours": 71.5,
+  "original_gravity_m_s2": 1.624218877,
+  "lab_gravity_m_s2": 1.624210671,
+  "history_gas_constant_J_kg_K": 287.04,
+  "lab_gas_constant_J_kg_K": 288.3767209,
+  "original_CM1_days": [
+   3,
+   4
+  ],
+  "original_CM1_case": "box_near_side_sea_turned",
+  "sunlight_fraction_original": 0.924,
+  "thermal_check": "Same dates with sea temperatures near 300 K on all three slab runs. ExoPlaSim has a daily cycle and large-scale circulation. CM1 uses a prescribed 300 K surface with steady sunlight. This comparison is exploratory."
+ },
+ "original_global": {
+  "records": 4720,
+  "means": {
+   "rain": 1.414284905,
+   "ts": 304.5737857,
+   "evap": 3.339030275,
+   "t_low": 302.3688721,
+   "q_low": 14.38213703,
+   "t40": 266.9704362,
+   "t60": 243.3263084
+  },
+  "timing": {
+   "by_quarter_mm_day": [
+    0.04231458035,
+    2.778701089,
+    1.711228209,
+    1.119361272
+   ],
+   "shares": [
+    0.007487179167,
+    0.4916658215,
+    0.3027862286,
+    0.1980607707
+   ],
+   "night": 0.5008469993,
+   "evening_late_mm_day": 1.644351795,
+   "after_midnight_mm_day": 1.119361272
+  },
+  "relative_to_old_CM1": {
+   "displaced": 0.4224379159,
+   "by_CM1_day": [
+    0.4241929729,
+    0.4208739781,
+    0.4360803325
+   ]
+  },
+  "tenths": {
+   "rate_mm_day": [
+    1.749271158,
+    0.9096369605,
+    0.1840648731,
+    0.01477942199,
+    0.04261843302,
+    1.814210786,
+    4.135112695,
+    1.963411209,
+    1.680933407,
+    1.629332363
+   ],
+   "peak": 6
+  },
+  "min_max_sea_K": [
+   303.9118247,
+   305.3103614
+  ],
+  "night_from_all_rain_mass": 0.4996766341
+ },
+ "original_land": {
+  "land": {
+   "ts": 299.3423718,
+   "t40": 265.94072,
+   "t60": 241.9755748,
+   "rain": 5.680211499,
+   "evap": 3.328729939,
+   "sw_net": 102.7203965,
+   "net": 98.7041488,
+   "prw": 315.6731634
+  },
+  "dry": {
+   "ts": 302.2287199,
+   "t40": 265.523412,
+   "t60": 241.2272812,
+   "rain": 0.3795917402,
+   "evap": 0.3799790792,
+   "sw_net": 67.54999245,
+   "net": 52.29815754,
+   "prw": 296.5872574
+  }
+ },
+ "CM1": {
+  "turned": {
+   "records": 472,
+   "mean": {
+    "ts": 304.5740051,
+    "pw": 324.6698209,
+    "evap": 2.484185767,
+    "t40": 259.2237185,
+    "t60": 234.2724709,
+    "rain_3h_sample": 1.061203414
+   },
+   "ptype": 5,
+   "shares": [
+    0.0004934972875,
+    0.9141037374,
+    0.05516392349,
+    0.0302388418
+   ],
+   "tenths": {
+    "rate_mm_day": [
+     0.2453131796,
+     0.06837364809,
+     0.004507595969,
+     8.129854202e-05,
+     0.004026790518,
+     1.544887053,
+     7.133655867,
+     1.137433526,
+     0.1555460232,
+     0.3290174663
+    ],
+    "peak": 6
+   },
+   "late_evening_mm_day": 0.3068863188,
+   "after_midnight_mm_day": 0.1283588412,
+   "day_3_4_5_separate_shares": [
+    [
+     0.000787881788,
+     0.9158587943,
+     0.05541011941,
+     0.02794320445
+    ],
+    [
+     0.0001817582285,
+     0.9125397996,
+     0.05472771051,
+     0.03255073167
+    ],
+    [
+     0.0006847232132,
+     0.927746154,
+     0.04857889404,
+     0.02299022874
+    ]
+   ]
+  },
+  "control": {
+   "records": 480,
+   "mean": {
+    "ts": 300.0,
+    "pw": 266.0872993,
+    "evap": 0.7295803865,
+    "t40": 254.2143427,
+    "t60": 226.9408078,
+    "rain_3h_sample": 0.7005038409
+   },
+   "ptype": 26,
+   "integrated_rain_mm_day": 0.7187346007,
+   "microphysics_excess_W_m2": 12.01942207
+  },
+  "mix": {
+   "records": 480,
+   "mean": {
+    "ts": 300.0,
+    "pw": 262.5980506,
+    "evap": 0.7501646459,
+    "t40": 253.0845199,
+    "t60": 224.8320852,
+    "rain_3h_sample": 0.8507382593
+   },
+   "ptype": 26,
+   "integrated_rain_mm_day": 0.8617261539,
+   "microphysics_excess_W_m2": 0.2881920574
+  },
+  "mix_late": {
+   "records": 480,
+   "mean": {
+    "ts": 300.0,
+    "pw": 246.408509,
+    "evap": 1.00980566,
+    "t40": 251.4351112,
+    "t60": 222.7853046,
+    "rain_3h_sample": 1.053286145
+   },
+   "ptype": 26,
+   "integrated_rain_mm_day": 1.059125125,
+   "microphysics_excess_W_m2": 0.32986288
+  }
+ },
+ "old_CM1_thresholds": {
+  "rain_relative": 0.1,
+  "displaced": 0.15,
+  "upper_temperature_K": 3,
+  "night_rate_break_mm_day": 0.5,
+  "night_rate_ratio_range": [
+   0.6666666667,
+   1.5
+  ],
+  "peak_distance_in_tenths": 1
+ },
+ "full_light": {
+  "old": {
+   "year11": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 300.8770824,
+      "tas": 296.1585792,
+      "pw": 186.747476,
+      "sw": 164.9500858,
+      "cover": 0.627419235,
+      "rain": 2.125500186,
+      "conv": 0.9158137677,
+      "evap": 3.73570683,
+      "net": 129.0057991,
+      "t_low": 295.6013293,
+      "q_low": 9.663931168,
+      "ps": 121511.2678,
+      "t40": 253.8850972,
+      "t60": 224.824573,
+      "lab40": 254.0967502,
+      "lab60": 225.2547908,
+      "excess": 2.265039685,
+      "b_l": -5.178763613,
+      "q_fall": 4.058240007,
+      "wind": 2.066358049
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.2025125912,
+       4.703236694,
+       1.240966052,
+       2.26170135
+      ],
+      "shares": [
+       0.02408450945,
+       0.5593486704,
+       0.1475861745,
+       0.2689806457
+      ],
+      "night": 0.4165668202,
+      "evening_late_mm_day": 1.006110467,
+      "after_midnight_mm_day": 2.26170135
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.3547550671,
+      "by_CM1_day": [
+       0.356510124,
+       0.3531911292,
+       0.3683974836
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       2.841236047,
+       2.459284018,
+       0.7864486526,
+       0.1369110327,
+       0.1565487245,
+       3.771098052,
+       6.614642526,
+       2.299021461,
+       1.055365945,
+       1.104912206
+      ],
+      "peak": 6
+     },
+     "min_max_sea_K": [
+      300.0696788,
+      301.6289666
+     ],
+     "night_from_all_rain_mass": 0.4140164305,
+     "all120": {
+      "night": 0.414242272,
+      "displaced": 0.3525264778
+     },
+     "individual_cells_night": [
+      0.3807987141,
+      0.5131016657,
+      0.2126296963,
+      0.2680847599,
+      0.6613687105,
+      0.4026511056
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 293.2765393,
+      "tas": 293.6721577,
+      "pw": 170.0240993,
+      "sw": 136.8804772,
+      "cover": 0.4770842779,
+      "rain": 2.916541516,
+      "conv": 2.31289623,
+      "evap": 2.596467121,
+      "net": 115.8842629,
+      "t_low": 293.021519,
+      "q_low": 8.90899145,
+      "ps": 119173.6383,
+      "t40": 252.6080339,
+      "t60": 223.2686606,
+      "lab40": 252.8235648,
+      "lab60": 223.7004488,
+      "excess": 1.459589992,
+      "b_l": -5.979122822,
+      "q_fall": 3.325799178,
+      "wind": 0.6404324463
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       2.416791877,
+       9.016040808,
+       0.1228422506,
+       0.0007095003013
+      ],
+      "shares": [
+       0.20913045,
+       0.7801783385,
+       0.0106298169,
+       6.13946607e-05
+      ],
+      "night": 0.01069121156,
+      "evening_late_mm_day": 0.00892723354,
+      "after_midnight_mm_day": 0.0007095003013
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 292.9913374,
+      "tas": 292.7452725,
+      "pw": 154.5307486,
+      "sw": 86.05166237,
+      "cover": 0.4962500763,
+      "rain": 0.5564803835,
+      "conv": 0.274512796,
+      "evap": 0.5751471287,
+      "net": 60.31467708,
+      "t_low": 292.1080853,
+      "q_low": 8.252454798,
+      "ps": 119168.7263,
+      "t40": 251.8825348,
+      "t60": 222.7179254,
+      "lab40": 252.1076976,
+      "lab60": 223.1412886,
+      "excess": 0.1474024815,
+      "b_l": -7.073589394,
+      "q_fall": 2.715578533,
+      "wind": 0.8432787792
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.0005509161731,
+       1.984584047,
+       0.1006737019,
+       0.1065853867
+      ],
+      "shares": [
+       0.0002512851978,
+       0.9052132054,
+       0.04591952886,
+       0.04861598059
+      ],
+      "night": 0.09453550945,
+      "evening_late_mm_day": 0.1333020532,
+      "after_midnight_mm_day": 0.1065853867
+     }
+    }
+   },
+   "years31_160": {
+    "sea": {
+     "records": 15340,
+     "means": {
+      "ts": 296.425316,
+      "tas": 291.3705203,
+      "pw": 123.1447762,
+      "sw": 166.5486935,
+      "cover": 0.6832839396,
+      "rain": 3.330991731,
+      "conv": 1.61204801,
+      "evap": 3.197930727,
+      "net": 118.5151148,
+      "t_low": 290.8126401,
+      "q_low": 7.394168586,
+      "ps": 121583.3551,
+      "t40": 245.0605899,
+      "t60": 214.2976813,
+      "lab40": 245.3405786,
+      "lab60": 214.7349657,
+      "excess": 1.790078392,
+      "b_l": -4.179245967,
+      "q_fall": 3.664051325,
+      "wind": 2.312040295
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.09244712009,
+       9.090583945,
+       1.863704367,
+       2.279224294
+      ],
+      "shares": [
+       0.006937370515,
+       0.6821710505,
+       0.1398551703,
+       0.1710364087
+      ],
+      "night": 0.310891579,
+      "evening_late_mm_day": 1.945550806,
+      "after_midnight_mm_day": 2.279224294
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.2319326869,
+      "by_CM1_day": [
+       0.2336877439,
+       0.2303687491,
+       0.2455751035
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       3.306398206,
+       2.007023505,
+       0.5144532486,
+       0.04999733767,
+       0.05282105332,
+       11.0163025,
+       9.838181631,
+       3.086887581,
+       1.349243661,
+       2.098164259
+      ],
+      "peak": 5
+     },
+     "min_max_sea_K": [
+      295.0449462,
+      297.8175557
+     ],
+     "night_from_all_rain_mass": 0.3109664192,
+     "all120": {
+      "night": 0.3107641631,
+      "displaced": 0.2317812166
+     },
+     "individual_cells_night": [
+      0.2429017197,
+      0.445853511,
+      0.2533618097,
+      0.04077390254,
+      0.418233153,
+      0.414134199
+     ]
+    },
+    "land": {
+     "records": 15340,
+     "means": {
+      "ts": 286.6453562,
+      "tas": 288.3504105,
+      "pw": 109.6359252,
+      "sw": 141.4508333,
+      "cover": 0.550464079,
+      "rain": 4.603672055,
+      "conv": 3.845369875,
+      "evap": 3.295594678,
+      "net": 114.3973722,
+      "t_low": 287.7942121,
+      "q_low": 6.960790264,
+      "ps": 119207.6322,
+      "t40": 243.6069641,
+      "t60": 212.7138176,
+      "lab40": 243.8889673,
+      "lab60": 213.1507101,
+      "excess": 1.104281049,
+      "b_l": -4.924705842,
+      "q_fall": 3.29493374,
+      "wind": 0.6801636149
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       3.102771754,
+       14.95514351,
+       0.2718244171,
+       0.08338347056
+      ],
+      "shares": [
+       0.1685087167,
+       0.8122002654,
+       0.01476253729,
+       0.004528480577
+      ],
+      "night": 0.01929101786,
+      "evening_late_mm_day": 0.01971567497,
+      "after_midnight_mm_day": 0.08338347056
+     }
+    },
+    "dry": {
+     "records": 15340,
+     "means": {
+      "ts": 286.6769197,
+      "tas": 286.9475232,
+      "pw": 92.71749439,
+      "sw": 98.88962263,
+      "cover": 0.5921079017,
+      "rain": 0.3526586637,
+      "conv": 0.1098132831,
+      "evap": 0.3515072669,
+      "net": 61.61471185,
+      "t_low": 286.2990273,
+      "q_low": 5.574841435,
+      "ps": 119203.8099,
+      "t40": 243.1636151,
+      "t60": 212.2822815,
+      "lab40": 243.4474926,
+      "lab60": 212.7145527,
+      "excess": -2.174898159,
+      "b_l": -6.168661556,
+      "q_fall": 2.073114756,
+      "wind": 0.8864115801
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.01534914096,
+       1.073420775,
+       0.1823144847,
+       0.1401345906
+      ],
+      "shares": [
+       0.01087651248,
+       0.7606337369,
+       0.1291893645,
+       0.09930038608
+      ],
+      "night": 0.2284897506,
+      "evening_late_mm_day": 0.2515002949,
+      "after_midnight_mm_day": 0.1401345906
+     }
+    }
+   },
+   "decades_sea": [
+    {
+     "first_year": 31,
+     "last_year": 40,
+     "night": 0.3181794062,
+     "displaced": 0.2378044318,
+     "rain": 3.276255194,
+     "t40": 245.5407093,
+     "t60": 214.8568313,
+     "evap": 3.211963771,
+     "ts": 296.6983122
+    },
+    {
+     "first_year": 41,
+     "last_year": 50,
+     "night": 0.3051312552,
+     "displaced": 0.2271897268,
+     "rain": 3.291448252,
+     "t40": 244.4737283,
+     "t60": 213.6226565,
+     "evap": 3.177503261,
+     "ts": 296.1402367
+    },
+    {
+     "first_year": 51,
+     "last_year": 60,
+     "night": 0.3141440353,
+     "displaced": 0.2332493835,
+     "rain": 3.286431076,
+     "t40": 245.7648029,
+     "t60": 215.0811607,
+     "evap": 3.26917709,
+     "ts": 296.7583709
+    },
+    {
+     "first_year": 61,
+     "last_year": 70,
+     "night": 0.3314601992,
+     "displaced": 0.2570180268,
+     "rain": 3.251338372,
+     "t40": 245.9660298,
+     "t60": 215.3357217,
+     "evap": 3.238754593,
+     "ts": 296.8931718
+    },
+    {
+     "first_year": 71,
+     "last_year": 80,
+     "night": 0.3071939245,
+     "displaced": 0.2332106911,
+     "rain": 3.455872924,
+     "t40": 244.3758451,
+     "t60": 213.5247799,
+     "evap": 3.114029005,
+     "ts": 296.0505866
+    },
+    {
+     "first_year": 81,
+     "last_year": 90,
+     "night": 0.2892262925,
+     "displaced": 0.2090486228,
+     "rain": 3.575536275,
+     "t40": 244.0285836,
+     "t60": 213.1412436,
+     "evap": 3.11222874,
+     "ts": 295.8714587
+    },
+    {
+     "first_year": 91,
+     "last_year": 100,
+     "night": 0.3185605314,
+     "displaced": 0.2386823692,
+     "rain": 3.429509994,
+     "t40": 244.6940517,
+     "t60": 213.8682582,
+     "evap": 3.163494308,
+     "ts": 296.251597
+    },
+    {
+     "first_year": 101,
+     "last_year": 110,
+     "night": 0.3084299561,
+     "displaced": 0.2293775153,
+     "rain": 3.300643338,
+     "t40": 244.949658,
+     "t60": 214.1742842,
+     "evap": 3.200639211,
+     "ts": 296.3528955
+    },
+    {
+     "first_year": 111,
+     "last_year": 120,
+     "night": 0.3040511123,
+     "displaced": 0.2229304878,
+     "rain": 3.209249997,
+     "t40": 245.0135242,
+     "t60": 214.2305229,
+     "evap": 3.246417073,
+     "ts": 296.415906
+    },
+    {
+     "first_year": 121,
+     "last_year": 130,
+     "night": 0.3069455215,
+     "displaced": 0.2264418638,
+     "rain": 3.266353424,
+     "t40": 245.7172546,
+     "t60": 215.034943,
+     "evap": 3.245847512,
+     "ts": 296.7588119
+    },
+    {
+     "first_year": 131,
+     "last_year": 140,
+     "night": 0.3054164751,
+     "displaced": 0.2263986545,
+     "rain": 3.299256707,
+     "t40": 244.5867154,
+     "t60": 213.76869,
+     "evap": 3.158320694,
+     "ts": 296.1775048
+    },
+    {
+     "first_year": 141,
+     "last_year": 150,
+     "night": 0.3142237072,
+     "displaced": 0.2337959284,
+     "rain": 3.333134704,
+     "t40": 244.6028432,
+     "t60": 213.7813434,
+     "evap": 3.161055764,
+     "ts": 296.2262061
+    },
+    {
+     "first_year": 151,
+     "last_year": 160,
+     "night": 0.3203599887,
+     "displaced": 0.2415800013,
+     "rain": 3.327862241,
+     "t40": 246.0739231,
+     "t60": 215.449422,
+     "evap": 3.273668431,
+     "ts": 296.9340501
+    }
+   ],
+   "sea_point_after_midnight": {
+    "t_low": 290.3089796,
+    "q_low": 7.919825151,
+    "q_fall": 4.977917923,
+    "excess": 2.349141984,
+    "rain": 3.136695883,
+    "b_l": -4.796239472
+   }
+  },
+  "optics": {
+   "year11": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 300.6608366,
+      "tas": 295.7971421,
+      "pw": 178.3745652,
+      "sw": 169.9185566,
+      "cover": 0.6622570229,
+      "rain": 2.297512456,
+      "conv": 0.8589071648,
+      "evap": 3.90758258,
+      "net": 131.5736209,
+      "t_low": 295.2347331,
+      "q_low": 9.358867672,
+      "ps": 121516.0339,
+      "t40": 252.9861627,
+      "t60": 223.5242363,
+      "lab40": 253.1996227,
+      "lab60": 223.9561885,
+      "excess": 2.071266317,
+      "b_l": -4.920376398,
+      "q_fall": 3.861474439,
+      "wind": 2.151332775
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.1350716226,
+       5.644194257,
+       1.045738658,
+       2.25123813
+      ],
+      "shares": [
+       0.01488188753,
+       0.6218646265,
+       0.1152171329,
+       0.248036353
+      ],
+      "night": 0.3632534859,
+      "evening_late_mm_day": 1.189857066,
+      "after_midnight_mm_day": 2.25123813
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.2922391109,
+      "by_CM1_day": [
+       0.2939941678,
+       0.2906751731,
+       0.3058815275
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       2.502165198,
+       2.736046255,
+       0.7942781369,
+       0.1183266067,
+       0.01221598354,
+       5.489252171,
+       7.557411336,
+       1.784200333,
+       0.4617356197,
+       1.383565908
+      ],
+      "peak": 6
+     },
+     "min_max_sea_K": [
+      299.6869999,
+      301.6547913
+     ],
+     "night_from_all_rain_mass": 0.3609783458,
+     "all120": {
+      "night": 0.3618668025,
+      "displaced": 0.2908848367
+     },
+     "individual_cells_night": [
+      0.2081251338,
+      0.3171038656,
+      0.1994295452,
+      0.1390681853,
+      0.5746127559,
+      0.4952819889
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 292.8816549,
+      "tas": 293.2884916,
+      "pw": 162.3908034,
+      "sw": 142.7329708,
+      "cover": 0.5777876046,
+      "rain": 3.171177223,
+      "conv": 2.422491765,
+      "evap": 2.548687062,
+      "net": 119.6213924,
+      "t_low": 292.6162759,
+      "q_low": 8.633650196,
+      "ps": 119176.1462,
+      "t40": 251.7259112,
+      "t60": 221.9415085,
+      "lab40": 251.953773,
+      "lab60": 222.3755447,
+      "excess": 1.275803384,
+      "b_l": -5.741634567,
+      "q_fall": 3.276232226,
+      "wind": 0.637620368
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       2.644042166,
+       9.761835981,
+       0.1588523604,
+       0.001996387713
+      ],
+      "shares": [
+       0.210400225,
+       0.7768002012,
+       0.0126407108,
+       0.0001588629823
+      ],
+      "night": 0.01279957378,
+      "evening_late_mm_day": 0.015184067,
+      "after_midnight_mm_day": 0.001996387713
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 292.2399915,
+      "tas": 292.1327955,
+      "pw": 147.5079802,
+      "sw": 86.14873344,
+      "cover": 0.5403611577,
+      "rain": 0.7122669308,
+      "conv": 0.3388697284,
+      "evap": 0.7389116091,
+      "net": 59.94405123,
+      "t_low": 291.5137475,
+      "q_low": 7.988210546,
+      "ps": 119173.4493,
+      "t40": 251.1312684,
+      "t60": 221.4071091,
+      "lab40": 251.3693472,
+      "lab60": 221.8321415,
+      "excess": 0.06525971362,
+      "b_l": -6.868003261,
+      "q_fall": 2.773741431,
+      "wind": 0.7890502082
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.007590368311,
+       2.368386444,
+       0.3050533732,
+       0.1249718149
+      ],
+      "shares": [
+       0.002705047363,
+       0.8440430348,
+       0.1087145958,
+       0.04453732209
+      ],
+      "night": 0.1532519179,
+      "evening_late_mm_day": 0.1562136422,
+      "after_midnight_mm_day": 0.1249718149
+     }
+    }
+   },
+   "years31_160": {
+    "sea": {
+     "records": 15340,
+     "means": {
+      "ts": 293.1259514,
+      "tas": 287.4192228,
+      "pw": 84.09835898,
+      "sw": 180.9676155,
+      "cover": 0.7952495041,
+      "rain": 3.526019566,
+      "conv": 1.467947174,
+      "evap": 3.027988154,
+      "net": 119.3550047,
+      "t_low": 286.8563721,
+      "q_low": 5.577728679,
+      "ps": 121649.041,
+      "t40": 236.953514,
+      "t60": 205.427162,
+      "lab40": 237.2429816,
+      "lab60": 205.8688999,
+      "excess": 1.39719199,
+      "b_l": -3.364573191,
+      "q_fall": 3.122989674,
+      "wind": 2.395530441
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.1330942966,
+       11.35572868,
+       1.189969011,
+       1.427999132
+      ],
+      "shares": [
+       0.009434767659,
+       0.8049831165,
+       0.08435433693,
+       0.1012277789
+      ],
+      "night": 0.1855821158,
+      "evening_late_mm_day": 1.544958636,
+      "after_midnight_mm_day": 1.427999132
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.1091206209,
+      "by_CM1_day": [
+       0.1108756778,
+       0.107556683,
+       0.1227630375
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       2.06978101,
+       1.263691674,
+       0.329800024,
+       0.03518246025,
+       0.2051114817,
+       16.25604288,
+       11.13091104,
+       1.560359093,
+       0.7236326206,
+       1.69764652
+      ],
+      "peak": 5
+     },
+     "min_max_sea_K": [
+      292.1160851,
+      294.0855788
+     ],
+     "night_from_all_rain_mass": 0.1856354111,
+     "all120": {
+      "night": 0.1856470425,
+      "displaced": 0.1091781349
+     },
+     "individual_cells_night": [
+      0.1382164881,
+      0.3091508342,
+      0.1624113262,
+      0.02322239263,
+      0.1964436069,
+      0.3065694963
+     ]
+    },
+    "land": {
+     "records": 15340,
+     "means": {
+      "ts": 281.8641683,
+      "tas": 284.3205519,
+      "pw": 72.77874507,
+      "sw": 161.2009523,
+      "cover": 0.7224395309,
+      "rain": 4.232599218,
+      "conv": 3.170197382,
+      "evap": 3.404988928,
+      "net": 125.3334521,
+      "t_low": 283.734996,
+      "q_low": 5.164973803,
+      "ps": 119233.4073,
+      "t40": 235.3863074,
+      "t60": 203.8131626,
+      "lab40": 235.6764012,
+      "lab60": 204.2552377,
+      "excess": 0.289976568,
+      "b_l": -3.965971793,
+      "q_fall": 2.82715964,
+      "wind": 0.6887952326
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       1.585172992,
+       14.63803047,
+       0.5906740803,
+       0.1137587215
+      ],
+      "shares": [
+       0.09364408401,
+       0.8647415529,
+       0.03489406738,
+       0.00672029572
+      ],
+      "night": 0.0416143631,
+      "evening_late_mm_day": 0.02086136532,
+      "after_midnight_mm_day": 0.1137587215
+     }
+    },
+    "dry": {
+     "records": 15340,
+     "means": {
+      "ts": 281.1489696,
+      "tas": 282.019267,
+      "pw": 58.10742521,
+      "sw": 113.3426484,
+      "cover": 0.7785201421,
+      "rain": 0.2520109739,
+      "conv": 0.04778256911,
+      "evap": 0.2506529855,
+      "net": 65.63624294,
+      "t_low": 281.3553756,
+      "q_low": 3.81120909,
+      "ps": 119236.8177,
+      "t40": 234.9264306,
+      "t60": 203.5156578,
+      "lab40": 235.2153802,
+      "lab60": 203.9551627,
+      "excess": -3.472713719,
+      "b_l": -5.214111534,
+      "q_fall": 1.709153364,
+      "wind": 0.9211590714
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.01580682631,
+       0.6900564177,
+       0.1579879387,
+       0.1445779204
+      ],
+      "shares": [
+       0.01567470262,
+       0.6842884795,
+       0.1566673733,
+       0.1433694446
+      ],
+      "night": 0.3000368179,
+      "evening_late_mm_day": 0.1920467537,
+      "after_midnight_mm_day": 0.1445779204
+     }
+    }
+   },
+   "decades_sea": [
+    {
+     "first_year": 31,
+     "last_year": 40,
+     "night": 0.1759153415,
+     "displaced": 0.09695725133,
+     "rain": 3.574111723,
+     "t40": 237.0002772,
+     "t60": 205.4850908,
+     "evap": 3.031169797,
+     "ts": 293.1134839
+    },
+    {
+     "first_year": 41,
+     "last_year": 50,
+     "night": 0.1832572697,
+     "displaced": 0.1101049597,
+     "rain": 3.414793171,
+     "t40": 236.9334573,
+     "t60": 205.3952639,
+     "evap": 3.017053911,
+     "ts": 293.0985178
+    },
+    {
+     "first_year": 51,
+     "last_year": 60,
+     "night": 0.1867129952,
+     "displaced": 0.1057974127,
+     "rain": 3.434147719,
+     "t40": 236.9164878,
+     "t60": 205.3856575,
+     "evap": 3.022573511,
+     "ts": 293.1093067
+    },
+    {
+     "first_year": 61,
+     "last_year": 70,
+     "night": 0.1905815677,
+     "displaced": 0.1150025507,
+     "rain": 3.477227807,
+     "t40": 236.8926823,
+     "t60": 205.3544842,
+     "evap": 3.035982825,
+     "ts": 293.0614147
+    },
+    {
+     "first_year": 71,
+     "last_year": 80,
+     "night": 0.1901583375,
+     "displaced": 0.1130919533,
+     "rain": 3.524120009,
+     "t40": 236.9037446,
+     "t60": 205.3753101,
+     "evap": 3.038634888,
+     "ts": 293.1383883
+    },
+    {
+     "first_year": 81,
+     "last_year": 90,
+     "night": 0.1887313807,
+     "displaced": 0.111905592,
+     "rain": 3.45973441,
+     "t40": 236.911103,
+     "t60": 205.3866086,
+     "evap": 3.047739233,
+     "ts": 293.122125
+    },
+    {
+     "first_year": 91,
+     "last_year": 100,
+     "night": 0.1741838301,
+     "displaced": 0.09984930805,
+     "rain": 3.661597354,
+     "t40": 236.939881,
+     "t60": 205.4127182,
+     "evap": 3.02631855,
+     "ts": 293.0967857
+    },
+    {
+     "first_year": 101,
+     "last_year": 110,
+     "night": 0.1973320401,
+     "displaced": 0.1201235641,
+     "rain": 3.542969236,
+     "t40": 237.033042,
+     "t60": 205.5123972,
+     "evap": 3.028606389,
+     "ts": 293.1868386
+    },
+    {
+     "first_year": 111,
+     "last_year": 120,
+     "night": 0.1837898045,
+     "displaced": 0.1099984522,
+     "rain": 3.568246448,
+     "t40": 237.0008435,
+     "t60": 205.4842365,
+     "evap": 3.03793866,
+     "ts": 293.1460692
+    },
+    {
+     "first_year": 121,
+     "last_year": 130,
+     "night": 0.1843621371,
+     "displaced": 0.1027025642,
+     "rain": 3.410006357,
+     "t40": 237.0020103,
+     "t60": 205.4747631,
+     "evap": 3.020576215,
+     "ts": 293.119556
+    },
+    {
+     "first_year": 131,
+     "last_year": 140,
+     "night": 0.1902579116,
+     "displaced": 0.1102724323,
+     "rain": 3.541875232,
+     "t40": 236.9743915,
+     "t60": 205.4435107,
+     "evap": 3.026559986,
+     "ts": 293.163511
+    },
+    {
+     "first_year": 141,
+     "last_year": 150,
+     "night": 0.1831145777,
+     "displaced": 0.1126296249,
+     "rain": 3.575654717,
+     "t40": 236.9383788,
+     "t60": 205.4097908,
+     "evap": 3.019542654,
+     "ts": 293.1084514
+    },
+    {
+     "first_year": 151,
+     "last_year": 160,
+     "night": 0.1847412197,
+     "displaced": 0.1103655306,
+     "rain": 3.653770181,
+     "t40": 236.9493832,
+     "t60": 205.4332739,
+     "evap": 3.01114938,
+     "ts": 293.1729198
+    }
+   ],
+   "sea_point_after_midnight": {
+    "t_low": 286.4444662,
+    "q_low": 5.971491749,
+    "q_fall": 4.444164431,
+    "excess": 2.103409833,
+    "rain": 2.286236286,
+    "b_l": -4.190352115
+   }
+  },
+  "ascent": {
+   "year11": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 300.3670481,
+      "tas": 295.8054912,
+      "pw": 177.5949383,
+      "sw": 163.2824257,
+      "cover": 0.6613387899,
+      "rain": 2.327976027,
+      "conv": 1.08008062,
+      "evap": 3.832041757,
+      "net": 126.6321707,
+      "t_low": 295.2478255,
+      "q_low": 9.451019872,
+      "ps": 121514.5575,
+      "t40": 253.1308187,
+      "t60": 223.83812,
+      "lab40": 253.3451835,
+      "lab60": 224.2704286,
+      "excess": 2.330160967,
+      "b_l": -5.203576523,
+      "q_fall": 4.110197248,
+      "wind": 2.267636081
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.07127058894,
+       5.855556573,
+       0.8551006714,
+       2.405656916
+      ],
+      "shares": [
+       0.007757271458,
+       0.6373336119,
+       0.09307132339,
+       0.2618377932
+      ],
+      "night": 0.3549091166,
+      "evening_late_mm_day": 0.6479576941,
+      "after_midnight_mm_day": 2.405656916
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.2767701255,
+      "by_CM1_day": [
+       0.2785251824,
+       0.2752061877,
+       0.2904125421
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       2.830949775,
+       2.823506636,
+       0.6672754435,
+       0.09990449947,
+       0.0006556731168,
+       4.386907364,
+       8.855216439,
+       2.253997238,
+       0.59572318,
+       0.6631840993
+      ],
+      "peak": 6
+     },
+     "min_max_sea_K": [
+      299.412416,
+      301.4951559
+     ],
+     "night_from_all_rain_mass": 0.3529931325,
+     "all120": {
+      "night": 0.3522767998,
+      "displaced": 0.2741694625
+     },
+     "individual_cells_night": [
+      0.3549531696,
+      0.5021003395,
+      0.1642854816,
+      0.2354090969,
+      0.5561621137,
+      0.3449165294
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 292.8461877,
+      "tas": 293.2924813,
+      "pw": 163.1730035,
+      "sw": 133.7474535,
+      "cover": 0.5611610445,
+      "rain": 3.010388447,
+      "conv": 2.340762923,
+      "evap": 2.417406627,
+      "net": 111.4534044,
+      "t_low": 292.6362727,
+      "q_low": 8.666254347,
+      "ps": 119175.5376,
+      "t40": 251.8932211,
+      "t60": 222.2353064,
+      "lab40": 252.1186003,
+      "lab60": 222.6694365,
+      "excess": 1.191343623,
+      "b_l": -5.848860884,
+      "q_fall": 3.266346093,
+      "wind": 0.6342105261
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       1.932880823,
+       9.838174415,
+       0.1347602843,
+       0.0039670735
+      ],
+      "shares": [
+       0.1622935438,
+       0.8260582707,
+       0.01131509188,
+       0.0003330936957
+      ],
+      "night": 0.01164818557,
+      "evening_late_mm_day": 1.160086151e-05,
+      "after_midnight_mm_day": 0.0039670735
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 292.3802351,
+      "tas": 292.2820165,
+      "pw": 147.794,
+      "sw": 78.26167951,
+      "cover": 0.5471561762,
+      "rain": 0.512452099,
+      "conv": 0.2470190479,
+      "evap": 0.5319310158,
+      "net": 52.54846101,
+      "t_low": 291.6702598,
+      "q_low": 8.060286602,
+      "ps": 119171.7529,
+      "t40": 251.3480267,
+      "t60": 221.6697554,
+      "lab40": 251.5828058,
+      "lab60": 222.0950594,
+      "excess": -0.1641171636,
+      "b_l": -6.896758748,
+      "q_fall": 2.618334489,
+      "wind": 0.8050192113
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.02891349358,
+       1.726611553,
+       0.1658118502,
+       0.09855704331
+      ],
+      "shares": [
+       0.01431436226,
+       0.8548030759,
+       0.08208938443,
+       0.04879317737
+      ],
+      "night": 0.1308825618,
+      "evening_late_mm_day": 0.1589619861,
+      "after_midnight_mm_day": 0.09855704331
+     }
+    }
+   },
+   "years31_160": {
+    "sea": {
+     "records": 15340,
+     "means": {
+      "ts": 294.5048696,
+      "tas": 288.9717797,
+      "pw": 94.98219683,
+      "sw": 178.4148785,
+      "cover": 0.8407748972,
+      "rain": 3.572400484,
+      "conv": 1.591633314,
+      "evap": 3.137463932,
+      "net": 120.7457638,
+      "t_low": 288.4074268,
+      "q_low": 6.242883938,
+      "ps": 121622.9547,
+      "t40": 240.0569045,
+      "t60": 208.6513472,
+      "lab40": 240.34483,
+      "lab60": 209.0924085,
+      "excess": 1.639736809,
+      "b_l": -3.760040012,
+      "q_fall": 3.406820965,
+      "wind": 2.352794818
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.08310688478,
+       11.10585945,
+       1.323801323,
+       1.779503834
+      ],
+      "shares": [
+       0.005814812908,
+       0.7770534905,
+       0.09262357796,
+       0.1245081186
+      ],
+      "night": 0.2171316965,
+      "evening_late_mm_day": 1.792842829,
+      "after_midnight_mm_day": 1.779503834
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.1370502469,
+      "by_CM1_day": [
+       0.1388053038,
+       0.135486309,
+       0.1506926635
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       2.5014053,
+       1.627237373,
+       0.430332639,
+       0.03043455419,
+       0.06813281936,
+       14.79975508,
+       12.17718472,
+       1.283747634,
+       0.8336886806,
+       1.983116233
+      ],
+      "peak": 5
+     },
+     "min_max_sea_K": [
+      293.5391032,
+      295.4818216
+     ],
+     "night_from_all_rain_mass": 0.2171881018,
+     "all120": {
+      "night": 0.2167969281,
+      "displaced": 0.1366731928
+     },
+     "individual_cells_night": [
+      0.1855398979,
+      0.3342567153,
+      0.1665581047,
+      0.03218911918,
+      0.2567574574,
+      0.3362595865
+     ]
+    },
+    "land": {
+     "records": 15340,
+     "means": {
+      "ts": 283.5932585,
+      "tas": 285.9304275,
+      "pw": 83.79247932,
+      "sw": 159.7425533,
+      "cover": 0.7670143302,
+      "rain": 4.402117635,
+      "conv": 3.370351879,
+      "evap": 3.669673853,
+      "net": 126.7867356,
+      "t_low": 285.3668269,
+      "q_low": 5.801452154,
+      "ps": 119223.5592,
+      "t40": 238.5288618,
+      "t60": 207.0543425,
+      "lab40": 238.8176049,
+      "lab60": 207.4959876,
+      "excess": 0.6673378286,
+      "b_l": -4.347258819,
+      "q_fall": 3.060178851,
+      "wind": 0.6442676255
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       2.111435611,
+       15.00015676,
+       0.3901732908,
+       0.1043162664
+      ],
+      "shares": [
+       0.1199264902,
+       0.8519872179,
+       0.02216127884,
+       0.005925013119
+      ],
+      "night": 0.02808629196,
+      "evening_late_mm_day": 0.01986700689,
+      "after_midnight_mm_day": 0.1043162664
+     }
+    },
+    "dry": {
+     "records": 15340,
+     "means": {
+      "ts": 283.1688857,
+      "tas": 283.86272,
+      "pw": 68.08783756,
+      "sw": 110.5901607,
+      "cover": 0.8207243275,
+      "rain": 0.2661527565,
+      "conv": 0.0453006924,
+      "evap": 0.2659754179,
+      "net": 65.37560981,
+      "t_low": 283.1999219,
+      "q_low": 4.380034111,
+      "ps": 119224.5173,
+      "t40": 238.0480561,
+      "t60": 206.7265928,
+      "lab40": 238.3358997,
+      "lab60": 207.1654472,
+      "excess": -3.164040396,
+      "b_l": -5.626182884,
+      "q_fall": 1.869718537,
+      "wind": 0.9231849321
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.01192764217,
+       0.7546760737,
+       0.1589752112,
+       0.1394527043
+      ],
+      "shares": [
+       0.01119933138,
+       0.7085949857,
+       0.1492680654,
+       0.1309376174
+      ],
+      "night": 0.2802056829,
+      "evening_late_mm_day": 0.212158943,
+      "after_midnight_mm_day": 0.1394527043
+     }
+    }
+   },
+   "decades_sea": [
+    {
+     "first_year": 31,
+     "last_year": 40,
+     "night": 0.2220239889,
+     "displaced": 0.1429886863,
+     "rain": 3.668357922,
+     "t40": 240.081822,
+     "t60": 208.6749453,
+     "evap": 3.125414895,
+     "ts": 294.5468837
+    },
+    {
+     "first_year": 41,
+     "last_year": 50,
+     "night": 0.2070979916,
+     "displaced": 0.1269113056,
+     "rain": 3.686316545,
+     "t40": 239.9942303,
+     "t60": 208.5863289,
+     "evap": 3.149777435,
+     "ts": 294.4976051
+    },
+    {
+     "first_year": 51,
+     "last_year": 60,
+     "night": 0.2079709453,
+     "displaced": 0.1275856394,
+     "rain": 3.695529393,
+     "t40": 239.9776639,
+     "t60": 208.5702422,
+     "evap": 3.120700113,
+     "ts": 294.4616011
+    },
+    {
+     "first_year": 61,
+     "last_year": 70,
+     "night": 0.2138575621,
+     "displaced": 0.1352794682,
+     "rain": 3.605964588,
+     "t40": 240.0910704,
+     "t60": 208.6832278,
+     "evap": 3.132617503,
+     "ts": 294.4565234
+    },
+    {
+     "first_year": 71,
+     "last_year": 80,
+     "night": 0.2347267888,
+     "displaced": 0.1532955781,
+     "rain": 3.369008828,
+     "t40": 240.1500555,
+     "t60": 208.7547543,
+     "evap": 3.155375632,
+     "ts": 294.5875611
+    },
+    {
+     "first_year": 81,
+     "last_year": 90,
+     "night": 0.2395763628,
+     "displaced": 0.1621720319,
+     "rain": 3.41001401,
+     "t40": 239.9691823,
+     "t60": 208.567904,
+     "evap": 3.140043629,
+     "ts": 294.5067829
+    },
+    {
+     "first_year": 91,
+     "last_year": 100,
+     "night": 0.2097434759,
+     "displaced": 0.1306196632,
+     "rain": 3.723140543,
+     "t40": 239.8754329,
+     "t60": 208.4579821,
+     "evap": 3.11310505,
+     "ts": 294.4170719
+    },
+    {
+     "first_year": 101,
+     "last_year": 110,
+     "night": 0.2133936966,
+     "displaced": 0.1308550761,
+     "rain": 3.544830751,
+     "t40": 240.0238905,
+     "t60": 208.6125094,
+     "evap": 3.148469395,
+     "ts": 294.4512306
+    },
+    {
+     "first_year": 111,
+     "last_year": 120,
+     "night": 0.2021237799,
+     "displaced": 0.1203242323,
+     "rain": 3.802076113,
+     "t40": 240.0650106,
+     "t60": 208.6518965,
+     "evap": 3.116741761,
+     "ts": 294.5043864
+    },
+    {
+     "first_year": 121,
+     "last_year": 130,
+     "night": 0.2326221935,
+     "displaced": 0.154169758,
+     "rain": 3.318970468,
+     "t40": 240.1821148,
+     "t60": 208.7784346,
+     "evap": 3.155008431,
+     "ts": 294.5742815
+    },
+    {
+     "first_year": 131,
+     "last_year": 140,
+     "night": 0.2114532124,
+     "displaced": 0.1295730504,
+     "rain": 3.575836632,
+     "t40": 240.1093522,
+     "t60": 208.7058798,
+     "evap": 3.133943483,
+     "ts": 294.5250424
+    },
+    {
+     "first_year": 141,
+     "last_year": 150,
+     "night": 0.2199073931,
+     "displaced": 0.1393945507,
+     "rain": 3.552325467,
+     "t40": 240.1433674,
+     "t60": 208.7524038,
+     "evap": 3.155378429,
+     "ts": 294.5371558
+    },
+    {
+     "first_year": 151,
+     "last_year": 160,
+     "night": 0.2129246463,
+     "displaced": 0.1333826652,
+     "rain": 3.488835033,
+     "t40": 240.0765654,
+     "t60": 208.6710048,
+     "evap": 3.140455364,
+     "ts": 294.4971789
+    }
+   ],
+   "sea_point_after_midnight": {
+    "t_low": 287.9652297,
+    "q_low": 6.64121796,
+    "q_fall": 4.77854376,
+    "excess": 2.305372324,
+    "rain": 2.71752976,
+    "b_l": -4.549568611
+   }
+  },
+  "ref_walls": {
+   "61": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 293.1513927,
+      "tas": 287.4934164,
+      "pw": 86.55396078,
+      "sw": 175.3358612,
+      "cover": 0.7877614911,
+      "rain": 4.448945568,
+      "conv": 1.545351572,
+      "evap": 3.093861509,
+      "net": 114.3039262,
+      "t_low": 286.925838,
+      "q_low": 5.701773599,
+      "ps": 121647.0395,
+      "t40": 237.5243615,
+      "t60": 206.0361582,
+      "lab40": 237.8134961,
+      "lab60": 206.4773036,
+      "excess": 1.410435221,
+      "b_l": -3.481438707,
+      "q_fall": 3.106549978,
+      "wind": 2.375956298
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.04730858069,
+       15.51890423,
+       1.093383341,
+       0.9062439906
+      ],
+      "shares": [
+       0.002693214802,
+       0.8834706513,
+       0.06224486456,
+       0.05159126937
+      ],
+      "night": 0.1138361339,
+      "evening_late_mm_day": 1.115497458,
+      "after_midnight_mm_day": 0.9062439906
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.03063308616,
+      "by_CM1_day": [
+       0.03238814308,
+       0.02906914833,
+       0.04427550274
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       1.201649683,
+       0.8110041762,
+       0.3395159247,
+       0.01346385333,
+       0.01031113997,
+       19.49400611,
+       17.88929411,
+       2.340166471,
+       0.6483773719,
+       1.121791037
+      ],
+      "peak": 5
+     },
+     "min_max_sea_K": [
+      291.1493005,
+      296.4797842
+     ],
+     "night_from_all_rain_mass": 0.1104607436,
+     "all120": {
+      "night": 0.1161980112,
+      "displaced": 0.0329877853
+     },
+     "individual_cells_night": [
+      0.08645705255,
+      0.1227256743,
+      0.08410683316,
+      0.03237040778,
+      0.1436786595,
+      0.2035444356
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 282.3001603,
+      "tas": 284.2920998,
+      "pw": 73.85711032,
+      "sw": 161.5906162,
+      "cover": 0.7461993321,
+      "rain": 3.836387046,
+      "conv": 2.705305605,
+      "evap": 3.329525715,
+      "net": 125.8264291,
+      "t_low": 283.6992628,
+      "q_low": 5.292420613,
+      "ps": 119232.4483,
+      "t40": 235.9576848,
+      "t60": 204.4221718,
+      "lab40": 236.2474379,
+      "lab60": 204.8637511,
+      "excess": 0.2039317708,
+      "b_l": -4.178707647,
+      "q_fall": 2.889873095,
+      "wind": 0.7784171479
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.6300283837,
+       14.01195988,
+       0.7411991264,
+       0.1946679339
+      ],
+      "shares": [
+       0.04044384613,
+       0.8994793948,
+       0.04758030622,
+       0.01249645281
+      ],
+      "night": 0.06007675903,
+      "evening_late_mm_day": 0.06463415599,
+      "after_midnight_mm_day": 0.1946679339
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 281.0946314,
+      "tas": 282.0754614,
+      "pw": 57.15958253,
+      "sw": 111.8312373,
+      "cover": 0.754219696,
+      "rain": 0.1591958861,
+      "conv": 0.01601959224,
+      "evap": 0.1677900671,
+      "net": 63.21910779,
+      "t_low": 281.4104403,
+      "q_low": 3.830275403,
+      "ps": 119235.9294,
+      "t40": 235.5129109,
+      "t60": 204.1150517,
+      "lab40": 235.801909,
+      "lab60": 204.5541233,
+      "excess": -3.599487143,
+      "b_l": -5.586384699,
+      "q_fall": 1.689650487,
+      "wind": 0.9346057395
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.01331423194,
+       0.4014681707,
+       0.09949800946,
+       0.1127776888
+      ],
+      "shares": [
+       0.02123285214,
+       0.6402407849,
+       0.1586743068,
+       0.1798520562
+      ],
+      "night": 0.3385263629,
+      "evening_late_mm_day": 0.1569149166,
+      "after_midnight_mm_day": 0.1127776888
+     }
+    }
+   },
+   "62": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 292.7222268,
+      "tas": 287.26599,
+      "pw": 87.17255891,
+      "sw": 174.2459626,
+      "cover": 0.7919862221,
+      "rain": 4.299252886,
+      "conv": 1.44930601,
+      "evap": 2.858775351,
+      "net": 115.7002204,
+      "t_low": 286.7051299,
+      "q_low": 5.700078399,
+      "ps": 121649.8015,
+      "t40": 237.4674554,
+      "t60": 205.9835975,
+      "lab40": 237.7563342,
+      "lab60": 206.4251296,
+      "excess": 1.368862665,
+      "b_l": -3.519756715,
+      "q_fall": 3.144149088,
+      "wind": 2.396976379
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.02124953845,
+       14.68638926,
+       1.181133853,
+       1.057583118
+      ],
+      "shares": [
+       0.001253929679,
+       0.8666399702,
+       0.06969839824,
+       0.06240770185
+      ],
+      "night": 0.1321061001,
+      "evening_late_mm_day": 1.05026268,
+      "after_midnight_mm_day": 1.057583118
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.04746376719,
+      "by_CM1_day": [
+       0.04921882411,
+       0.04589982935,
+       0.06110618377
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       1.466611472,
+       0.8974987256,
+       0.2806318201,
+       0.009208873155,
+       0.0,
+       18.30496693,
+       16.93427234,
+       2.688693524,
+       0.5177786224,
+       1.223096368
+      ],
+      "peak": 5
+     },
+     "min_max_sea_K": [
+      290.9002824,
+      295.6902421
+     ],
+     "night_from_all_rain_mass": 0.130302352,
+     "all120": {
+      "night": 0.1298814882,
+      "displaced": 0.04524236946
+     },
+     "individual_cells_night": [
+      0.1408191418,
+      0.161882486,
+      0.1474264382,
+      0.02494732769,
+      0.1355594227,
+      0.1810859276
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 282.4949062,
+      "tas": 284.0266886,
+      "pw": 74.52144239,
+      "sw": 159.0840304,
+      "cover": 0.7395746421,
+      "rain": 3.991035714,
+      "conv": 2.823719113,
+      "evap": 3.182053357,
+      "net": 124.3930391,
+      "t_low": 283.4225933,
+      "q_low": 5.219206748,
+      "ps": 119234.5075,
+      "t40": 235.9158251,
+      "t60": 204.3522049,
+      "lab40": 236.2059751,
+      "lab60": 204.7938507,
+      "excess": -0.09695863177,
+      "b_l": -4.147316536,
+      "q_fall": 2.756078623,
+      "wind": 0.7669360202
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       1.048751407,
+       13.66015338,
+       0.7260245681,
+       0.3083822415
+      ],
+      "shares": [
+       0.06661567995,
+       0.8676797951,
+       0.04611638178,
+       0.01958814316
+      ],
+      "night": 0.06570452495,
+      "evening_late_mm_day": 0.1365145665,
+      "after_midnight_mm_day": 0.3083822415
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 281.1915169,
+      "tas": 281.9782472,
+      "pw": 59.25810718,
+      "sw": 111.621563,
+      "cover": 0.7743935466,
+      "rain": 0.1591286748,
+      "conv": 0.01787674933,
+      "evap": 0.1556438213,
+      "net": 63.9282433,
+      "t_low": 281.3111086,
+      "q_low": 3.86057016,
+      "ps": 119236.7731,
+      "t40": 235.4286342,
+      "t60": 204.0464504,
+      "lab40": 235.7172672,
+      "lab60": 204.4856717,
+      "excess": -3.62429722,
+      "b_l": -5.432197937,
+      "q_fall": 1.753430453,
+      "wind": 0.9137478131
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.01538294477,
+       0.3655158351,
+       0.1078641376,
+       0.1498398295
+      ],
+      "shares": [
+       0.02408844128,
+       0.5723680909,
+       0.168906473,
+       0.2346369949
+      ],
+      "night": 0.4035434679,
+      "evening_late_mm_day": 0.1763834968,
+      "after_midnight_mm_day": 0.1498398295
+     }
+    }
+   }
+  },
+  "ref_basin": {
+   "61": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 290.7233108,
+      "tas": 286.2907928,
+      "pw": 78.15602884,
+      "sw": 188.132736,
+      "cover": 0.8099939515,
+      "rain": 3.026419327,
+      "conv": 1.472631919,
+      "evap": 2.157109318,
+      "net": 133.4743432,
+      "t_low": 285.7627965,
+      "q_low": 5.406963295,
+      "ps": 121667.4068,
+      "t40": 236.1863654,
+      "t60": 204.6270435,
+      "lab40": 236.4762855,
+      "lab60": 205.069004,
+      "excess": 1.518066734,
+      "b_l": -3.758866297,
+      "q_fall": 3.199143158,
+      "wind": 2.254223595
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.06635661527,
+       9.590009324,
+       0.9132157846,
+       1.411836021
+      ],
+      "shares": [
+       0.005538294105,
+       0.8004068907,
+       0.07621934265,
+       0.1178354725
+      ],
+      "night": 0.1940548152,
+      "evening_late_mm_day": 1.238536333,
+      "after_midnight_mm_day": 1.411836021
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.1136968467,
+      "by_CM1_day": [
+       0.1154519036,
+       0.1121329088,
+       0.1273392633
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       1.977468722,
+       1.235258389,
+       0.4245624432,
+       0.03723264716,
+       0.00624458687,
+       16.74757522,
+       6.424495202,
+       1.283410961,
+       0.4631305778,
+       1.301943712
+      ],
+      "peak": 5
+     },
+     "min_max_sea_K": [
+      288.9011098,
+      294.112817
+     ],
+     "night_from_all_rain_mass": 0.1888076223,
+     "all120": {
+      "night": 0.1938136842,
+      "displaced": 0.1134573728
+     },
+     "individual_cells_night": [
+      0.1574177631,
+      0.2737906994,
+      0.1870046762,
+      0.0323701039,
+      0.2340248899,
+      0.2842288832
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 281.5674813,
+      "tas": 283.2385017,
+      "pw": 68.97239499,
+      "sw": 164.3715426,
+      "cover": 0.756386085,
+      "rain": 4.123140523,
+      "conv": 3.049117258,
+      "evap": 3.443040169,
+      "net": 128.2347412,
+      "t_low": 282.6483481,
+      "q_low": 4.959292392,
+      "ps": 119238.2773,
+      "t40": 234.6009018,
+      "t60": 203.0002626,
+      "lab40": 234.8913183,
+      "lab60": 203.4426097,
+      "excess": -0.244952077,
+      "b_l": -4.046004262,
+      "q_fall": 2.688377606,
+      "wind": 0.7471747987
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       1.027078381,
+       14.75051589,
+       0.6582997267,
+       0.3077118736
+      ],
+      "shares": [
+       0.06134152876,
+       0.8809641127,
+       0.03931648487,
+       0.01837787368
+      ],
+      "night": 0.05769435855,
+      "evening_late_mm_day": 0.1493874277,
+      "after_midnight_mm_day": 0.3077118736
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 280.0999855,
+      "tas": 281.1250538,
+      "pw": 54.76797146,
+      "sw": 112.3582877,
+      "cover": 0.7622360973,
+      "rain": 0.1703814672,
+      "conv": 0.01791233209,
+      "evap": 0.1743162272,
+      "net": 63.73018326,
+      "t_low": 280.4614421,
+      "q_low": 3.649953121,
+      "ps": 119241.8875,
+      "t40": 234.1953262,
+      "t60": 202.7500682,
+      "lab40": 234.4845907,
+      "lab60": 203.1900968,
+      "excess": -3.887991055,
+      "b_l": -5.265291174,
+      "q_fall": 1.651498759,
+      "wind": 0.9492888548
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.01561525802,
+       0.4191694892,
+       0.08233673336,
+       0.1540866408
+      ],
+      "shares": [
+       0.02326440566,
+       0.6245000259,
+       0.1226694534,
+       0.2295661151
+      ],
+      "night": 0.3522355684,
+      "evening_late_mm_day": 0.120179215,
+      "after_midnight_mm_day": 0.1540866408
+     }
+    }
+   },
+   "62": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 288.8865679,
+      "tas": 284.8612582,
+      "pw": 68.3322127,
+      "sw": 192.3120399,
+      "cover": 0.8166988152,
+      "rain": 2.701361291,
+      "conv": 1.290129267,
+      "evap": 1.817023196,
+      "net": 138.786371,
+      "t_low": 284.3506295,
+      "q_low": 4.981609909,
+      "ps": 121691.3485,
+      "t40": 234.1292583,
+      "t60": 202.5105608,
+      "lab40": 234.4197561,
+      "lab60": 202.9533784,
+      "excess": 1.449551409,
+      "b_l": -3.924262363,
+      "q_fall": 3.149970035,
+      "wind": 2.105236733
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.3197259263,
+       8.019169553,
+       0.8019170932,
+       1.546757969
+      ],
+      "shares": [
+       0.02991567869,
+       0.7503267016,
+       0.07503268306,
+       0.1447249366
+      ],
+      "night": 0.2197576197,
+      "evening_late_mm_day": 0.9479042667,
+      "after_midnight_mm_day": 1.546757969
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.1637770358,
+      "by_CM1_day": [
+       0.1655320927,
+       0.162213098,
+       0.1774194524
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       1.852105894,
+       1.44673149,
+       0.7270704114,
+       0.06010254676,
+       0.5458374744,
+       11.19213159,
+       8.105409814,
+       1.259237468,
+       0.4244057175,
+       1.071532027
+      ],
+      "peak": 5
+     },
+     "min_max_sea_K": [
+      287.7243819,
+      290.4150095
+     ],
+     "night_from_all_rain_mass": 0.2161919852,
+     "all120": {
+      "night": 0.2159977584,
+      "displaced": 0.1601613333
+     },
+     "individual_cells_night": [
+      0.2094438168,
+      0.3219010527,
+      0.2046433079,
+      0.05221897521,
+      0.2582975908,
+      0.309259356
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 280.2581667,
+      "tas": 281.9439293,
+      "pw": 60.98369026,
+      "sw": 166.4452583,
+      "cover": 0.7589215576,
+      "rain": 3.847392241,
+      "conv": 2.674350251,
+      "evap": 3.418329975,
+      "net": 128.0077525,
+      "t_low": 281.3573046,
+      "q_low": 4.488882687,
+      "ps": 119246.1978,
+      "t40": 232.5263085,
+      "t60": 200.891161,
+      "lab40": 232.8169884,
+      "lab60": 201.3341223,
+      "excess": -0.7543343373,
+      "b_l": -3.950980649,
+      "q_fall": 2.504983878,
+      "wind": 0.7460446175
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.2770170551,
+       14.06055103,
+       0.5272118714,
+       0.2871000964
+      ],
+      "shares": [
+       0.01828268532,
+       0.9279740191,
+       0.03479514552,
+       0.01894815002
+      ],
+      "night": 0.05374329555,
+      "evening_late_mm_day": 0.2135811987,
+      "after_midnight_mm_day": 0.2871000964
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 278.5131559,
+      "tas": 279.7800111,
+      "pw": 48.31564752,
+      "sw": 114.1102388,
+      "cover": 0.7559619838,
+      "rain": 0.1645188481,
+      "conv": 0.01929852996,
+      "evap": 0.1613453255,
+      "net": 63.03637862,
+      "t_low": 279.1217839,
+      "q_low": 3.313424537,
+      "ps": 119251.7601,
+      "t40": 232.1287386,
+      "t60": 200.6506983,
+      "lab40": 232.4182611,
+      "lab60": 201.0912313,
+      "excess": -4.105595148,
+      "b_l": -5.048809789,
+      "q_fall": 1.621343516,
+      "wind": 0.9466268682
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.02016432833,
+       0.4048233787,
+       0.1179523784,
+       0.1183336406
+      ],
+      "shares": [
+       0.03049316422,
+       0.6121873027,
+       0.1783714879,
+       0.1789480452
+      ],
+      "night": 0.3573195331,
+      "evening_late_mm_day": 0.1108527384,
+      "after_midnight_mm_day": 0.1183336406
+     }
+    }
+   }
+  },
+  "alt_walls": {
+   "61": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 293.3758994,
+      "tas": 287.9002324,
+      "pw": 90.19726373,
+      "sw": 174.5802982,
+      "cover": 0.8119953933,
+      "rain": 5.221328281,
+      "conv": 1.743857813,
+      "evap": 3.026693653,
+      "net": 115.2797549,
+      "t_low": 287.3361803,
+      "q_low": 5.861615482,
+      "ps": 121639.7173,
+      "t40": 238.5198445,
+      "t60": 207.0563531,
+      "lab40": 238.8083504,
+      "lab60": 207.4980267,
+      "excess": 1.528909326,
+      "b_l": -3.646299135,
+      "q_fall": 3.190422443,
+      "wind": 2.445876266
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.02711308957,
+       18.48928938,
+       1.080146296,
+       1.010359325
+      ],
+      "shares": [
+       0.001315728175,
+       0.8972374361,
+       0.05241670855,
+       0.04903012722
+      ],
+      "night": 0.1014468358,
+      "evening_late_mm_day": 1.067757536,
+      "after_midnight_mm_day": 1.010359325
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.01961351631,
+      "by_CM1_day": [
+       0.02161476915,
+       0.01761336549,
+       0.03050871795
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       1.390173615,
+       0.915751027,
+       0.2335617229,
+       0.01676435607,
+       0.02954629192,
+       13.87959041,
+       31.10768837,
+       2.173305312,
+       0.6222901535,
+       1.102560262
+      ],
+      "peak": 6
+     },
+     "min_max_sea_K": [
+      291.4804413,
+      296.6180455
+     ],
+     "night_from_all_rain_mass": 0.09839801348,
+     "all120": {
+      "night": 0.1018379503,
+      "displaced": 0.02002687359
+     },
+     "individual_cells_night": [
+      0.0689131673,
+      0.1143188854,
+      0.05738107534,
+      0.01733740827,
+      0.1640519991,
+      0.1623950622
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 282.9473123,
+      "tas": 284.8421069,
+      "pw": 78.33724088,
+      "sw": 163.734545,
+      "cover": 0.7500747239,
+      "rain": 3.810385135,
+      "conv": 2.819477178,
+      "evap": 3.296754971,
+      "net": 128.3390816,
+      "t_low": 284.2354204,
+      "q_low": 5.436258802,
+      "ps": 119228.0791,
+      "t40": 236.9795981,
+      "t60": 205.4454125,
+      "lab40": 237.2689928,
+      "lab60": 205.8876429,
+      "excess": 0.2244302234,
+      "b_l": -4.216717758,
+      "q_fall": 2.849974826,
+      "wind": 0.7328899631
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.3427429777,
+       14.38409669,
+       0.5964547788,
+       0.1551150787
+      ],
+      "shares": [
+       0.02214329433,
+       0.9293006924,
+       0.03853462968,
+       0.01002138356
+      ],
+      "night": 0.04855601324,
+      "evening_late_mm_day": 0.04680494663,
+      "after_midnight_mm_day": 0.1551150787
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 281.6522402,
+      "tas": 282.696782,
+      "pw": 61.95070334,
+      "sw": 110.1317579,
+      "cover": 0.7821569729,
+      "rain": 0.2209642785,
+      "conv": 0.02512620449,
+      "evap": 0.2271665582,
+      "net": 63.05507057,
+      "t_low": 282.0364514,
+      "q_low": 4.112006744,
+      "ps": 119232.487,
+      "t40": 236.4724677,
+      "t60": 205.1397445,
+      "lab40": 236.7604672,
+      "lab60": 205.5786597,
+      "excess": -3.375587741,
+      "b_l": -5.558617856,
+      "q_fall": 1.793053162,
+      "wind": 0.8785352702
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.005470605254,
+       0.6542101538,
+       0.1051344951,
+       0.1046756151
+      ],
+      "shares": [
+       0.006291733987,
+       0.7524060078,
+       0.1209150077,
+       0.1203872505
+      ],
+      "night": 0.2413022582,
+      "evening_late_mm_day": 0.1557387877,
+      "after_midnight_mm_day": 0.1046756151
+     }
+    }
+   },
+   "62": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 293.2706538,
+      "tas": 288.1566595,
+      "pw": 93.21761491,
+      "sw": 172.9913052,
+      "cover": 0.8280180243,
+      "rain": 4.304486006,
+      "conv": 1.704747242,
+      "evap": 2.9043119,
+      "net": 117.2918053,
+      "t_low": 287.6007573,
+      "q_low": 6.055823629,
+      "ps": 121635.015,
+      "t40": 239.325796,
+      "t60": 207.9337805,
+      "lab40": 239.6135212,
+      "lab60": 208.3747524,
+      "excess": 1.490724678,
+      "b_l": -3.787656253,
+      "q_fall": 3.251375072,
+      "wind": 2.290751848
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.0259708235,
+       15.1293611,
+       0.8700997478,
+       0.9376679045
+      ],
+      "shares": [
+       0.001531018749,
+       0.8918983841,
+       0.05129367683,
+       0.05527692036
+      ],
+      "night": 0.1065705972,
+      "evening_late_mm_day": 0.8441954345,
+      "after_midnight_mm_day": 0.9376679045
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.02607560002,
+      "by_CM1_day": [
+       0.02807685286,
+       0.0240754492,
+       0.03584776994
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       1.276496304,
+       0.8642050619,
+       0.2037384036,
+       0.01831022398,
+       0.0,
+       21.30787426,
+       14.9303028,
+       2.22086912,
+       0.5647929816,
+       0.9748129748
+      ],
+      "peak": 5
+     },
+     "min_max_sea_K": [
+      291.5494861,
+      296.1837967
+     ],
+     "night_from_all_rain_mass": 0.1049267222,
+     "all120": {
+      "night": 0.1051528772,
+      "displaced": 0.02457891516
+     },
+     "individual_cells_night": [
+      0.1167116837,
+      0.1611428855,
+      0.06306367132,
+      0.01795626481,
+      0.1592923426,
+      0.1218088564
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 283.5884617,
+      "tas": 285.0728441,
+      "pw": 81.16483265,
+      "sw": 160.1390492,
+      "cover": 0.7717491716,
+      "rain": 4.018748704,
+      "conv": 2.976792685,
+      "evap": 3.304889643,
+      "net": 126.2480724,
+      "t_low": 284.473646,
+      "q_low": 5.605519026,
+      "ps": 119227.4954,
+      "t40": 237.7924318,
+      "t60": 206.3062849,
+      "lab40": 238.0814661,
+      "lab60": 206.747683,
+      "excess": 0.1892793556,
+      "b_l": -4.366314302,
+      "q_fall": 2.903984374,
+      "wind": 0.7508570215
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.704602443,
+       14.4024012,
+       0.4691209363,
+       0.2632142171
+      ],
+      "shares": [
+       0.04448433437,
+       0.9092804557,
+       0.02961745705,
+       0.01661775283
+      ],
+      "night": 0.04623520988,
+      "evening_late_mm_day": 0.1251413844,
+      "after_midnight_mm_day": 0.2632142171
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 282.3255594,
+      "tas": 283.1666531,
+      "pw": 66.28214093,
+      "sw": 109.031084,
+      "cover": 0.8114123264,
+      "rain": 0.1705581142,
+      "conv": 0.01530815199,
+      "evap": 0.1606513489,
+      "net": 62.92074619,
+      "t_low": 282.5019307,
+      "q_low": 4.223374396,
+      "ps": 119227.4835,
+      "t40": 237.3196205,
+      "t60": 206.0257374,
+      "lab40": 237.6070592,
+      "lab60": 206.4645067,
+      "excess": -3.376161846,
+      "b_l": -5.616866097,
+      "q_fall": 1.843275094,
+      "wind": 0.917345049
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.01148639278,
+       0.4758862355,
+       0.09245785634,
+       0.1072771853
+      ],
+      "shares": [
+       0.01671702017,
+       0.6925933974,
+       0.1345609435,
+       0.156128639
+      ],
+      "night": 0.2906895825,
+      "evening_late_mm_day": 0.1411374268,
+      "after_midnight_mm_day": 0.1072771853
+     }
+    }
+   }
+  },
+  "alt_basin": {
+   "61": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 291.3480463,
+      "tas": 286.8249907,
+      "pw": 82.39058266,
+      "sw": 185.8471328,
+      "cover": 0.8016174571,
+      "rain": 3.208863853,
+      "conv": 1.656772372,
+      "evap": 2.268501032,
+      "net": 131.0296405,
+      "t_low": 286.2928133,
+      "q_low": 5.580012416,
+      "ps": 121659.6194,
+      "t40": 237.1754396,
+      "t60": 205.6573185,
+      "lab40": 237.4646188,
+      "lab60": 206.099435,
+      "excess": 1.597721412,
+      "b_l": -3.824465224,
+      "q_fall": 3.263400591,
+      "wind": 2.187869005
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.4073527424,
+       10.21161228,
+       0.8964493441,
+       1.175170794
+      ],
+      "shares": [
+       0.03209881477,
+       0.8046604748,
+       0.07063892899,
+       0.09260178147
+      ],
+      "night": 0.1632407105,
+      "evening_late_mm_day": 0.8963517888,
+      "after_midnight_mm_day": 1.175170794
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.1094432627,
+      "by_CM1_day": [
+       0.1111983196,
+       0.1078793248,
+       0.1230856792
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       1.593555613,
+       1.091182421,
+       0.3422157802,
+       0.03225729817,
+       0.8900986978,
+       15.04718162,
+       9.659449213,
+       1.581608577,
+       0.4683056889,
+       0.9779303253
+      ],
+      "peak": 5
+     },
+     "min_max_sea_K": [
+      289.4549233,
+      294.0990847
+     ],
+     "night_from_all_rain_mass": 0.1586626938,
+     "all120": {
+      "night": 0.163253008,
+      "displaced": 0.1094550885
+     },
+     "individual_cells_night": [
+      0.1443789983,
+      0.2408575937,
+      0.1191054263,
+      0.04422821382,
+      0.1728391065,
+      0.2725222449
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 281.9288235,
+      "tas": 283.7617838,
+      "pw": 72.5718792,
+      "sw": 164.7535763,
+      "cover": 0.7543808488,
+      "rain": 4.248079318,
+      "conv": 3.059540403,
+      "evap": 3.475183327,
+      "net": 128.2633973,
+      "t_low": 283.1770338,
+      "q_low": 5.141981157,
+      "ps": 119236.3235,
+      "t40": 235.6115504,
+      "t60": 204.039161,
+      "lab40": 235.9014668,
+      "lab60": 204.4815851,
+      "excess": -0.08877253249,
+      "b_l": -4.170939056,
+      "q_fall": 2.777916346,
+      "wind": 0.7295913619
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.7812749253,
+       15.27440373,
+       0.9851600548,
+       0.2034625649
+      ],
+      "shares": [
+       0.04530626744,
+       0.8857653022,
+       0.05712960121,
+       0.01179882917
+      ],
+      "night": 0.06892843038,
+      "evening_late_mm_day": 0.08825690326,
+      "after_midnight_mm_day": 0.2034625649
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 280.6446685,
+      "tas": 281.8243615,
+      "pw": 58.01239251,
+      "sw": 111.8145371,
+      "cover": 0.7665303525,
+      "rain": 0.1522290391,
+      "conv": 0.03905549154,
+      "evap": 0.1577739978,
+      "net": 62.87025709,
+      "t_low": 281.1643236,
+      "q_low": 3.826446223,
+      "ps": 119236.6125,
+      "t40": 235.1819141,
+      "t60": 203.7645806,
+      "lab40": 235.4709948,
+      "lab60": 204.204049,
+      "excess": -3.677783678,
+      "b_l": -5.346793352,
+      "q_fall": 1.666736662,
+      "wind": 0.9362356801
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.008137618146,
+       0.4105014269,
+       0.07796829189,
+       0.1027027249
+      ],
+      "shares": [
+       0.01357831057,
+       0.6849566744,
+       0.130096751,
+       0.171368264
+      ],
+      "night": 0.301465015,
+      "evening_late_mm_day": 0.1042236493,
+      "after_midnight_mm_day": 0.1027027249
+     }
+    }
+   },
+   "62": {
+    "sea": {
+     "records": 118,
+     "means": {
+      "ts": 289.3248137,
+      "tas": 285.7043123,
+      "pw": 76.00432858,
+      "sw": 187.8261088,
+      "cover": 0.8386429358,
+      "rain": 2.72634527,
+      "conv": 1.137029781,
+      "evap": 1.738143018,
+      "net": 138.6277425,
+      "t_low": 285.1996006,
+      "q_low": 5.393161709,
+      "ps": 121676.0332,
+      "t40": 236.1879856,
+      "t60": 204.6448408,
+      "lab40": 236.4772681,
+      "lab60": 205.0876421,
+      "excess": 1.643355758,
+      "b_l": -4.149715715,
+      "q_fall": 3.30494257,
+      "wind": 2.134779259
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.09115248081,
+       8.562639038,
+       0.6933839149,
+       1.427056254
+      ],
+      "shares": [
+       0.008460230247,
+       0.7947331454,
+       0.06435576429,
+       0.1324508601
+      ],
+      "night": 0.1968066244,
+      "evening_late_mm_day": 1.054144869,
+      "after_midnight_mm_day": 1.427056254
+     },
+     "relative_to_old_CM1": {
+      "displaced": 0.119370592,
+      "by_CM1_day": [
+       0.121125649,
+       0.1178066542,
+       0.1330130086
+      ]
+     },
+     "tenths": {
+      "rate_mm_day": [
+       1.665328236,
+       1.37593501,
+       0.6910690397,
+       0.04874338395,
+       0.003106945248,
+       14.71686048,
+       5.812035201,
+       1.009053158,
+       0.439526214,
+       1.162582329
+      ],
+      "peak": 5
+     },
+     "min_max_sea_K": [
+      288.3415152,
+      291.1411703
+     ],
+     "night_from_all_rain_mass": 0.1932995306,
+     "all120": {
+      "night": 0.1947132234,
+      "displaced": 0.1172992414
+     },
+     "individual_cells_night": [
+      0.2273423428,
+      0.2955320703,
+      0.1297453126,
+      0.05160531122,
+      0.213800004,
+      0.3219356626
+     ]
+    },
+    "land": {
+     "records": 118,
+     "means": {
+      "ts": 281.1553552,
+      "tas": 282.9029692,
+      "pw": 68.67065985,
+      "sw": 164.6446321,
+      "cover": 0.7991558992,
+      "rain": 4.84043465,
+      "conv": 3.624023378,
+      "evap": 3.739198072,
+      "net": 128.5399554,
+      "t_low": 282.3473834,
+      "q_low": 4.953084641,
+      "ps": 119242.1659,
+      "t40": 234.6342527,
+      "t60": 203.0217946,
+      "lab40": 234.924524,
+      "lab60": 203.4647943,
+      "excess": -0.326227028,
+      "b_l": -4.145037583,
+      "q_fall": 2.784682072,
+      "wind": 0.7057968025
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       1.067212707,
+       17.02245532,
+       0.7386240006,
+       0.2548186422
+      ],
+      "shares": [
+       0.0559244625,
+       0.8920168003,
+       0.03870563942,
+       0.01335309775
+      ],
+      "night": 0.05205873718,
+      "evening_late_mm_day": 0.1779900629,
+      "after_midnight_mm_day": 0.2548186422
+     }
+    },
+    "dry": {
+     "records": 118,
+     "means": {
+      "ts": 279.7700545,
+      "tas": 281.1046085,
+      "pw": 55.75623112,
+      "sw": 111.107785,
+      "cover": 0.7767245781,
+      "rain": 0.2417570338,
+      "conv": 0.03495256024,
+      "evap": 0.2353184398,
+      "net": 62.17820637,
+      "t_low": 280.4551571,
+      "q_low": 3.677772714,
+      "ps": 119239.4297,
+      "t40": 234.208004,
+      "t60": 202.7942115,
+      "lab40": 234.4970043,
+      "lab60": 203.2337146,
+      "excess": -3.858061614,
+      "b_l": -5.193775254,
+      "q_fall": 1.708408659,
+      "wind": 0.9197066142
+     },
+     "timing": {
+      "by_quarter_mm_day": [
+       0.01831302425,
+       0.7567984385,
+       0.08494560681,
+       0.1166909787
+      ],
+      "shares": [
+       0.0187489745,
+       0.7748143852,
+       0.08696777738,
+       0.1194688629
+      ],
+      "night": 0.2064366403,
+      "evening_late_mm_day": 0.07143323157,
+      "after_midnight_mm_day": 0.1166909787
+     }
+    }
+   }
+  }
+ },
+ "intersected_sea_windows_by_half_width_K": {
+  "0.5": {
+   "count": 21,
+   "by_year": {
+    "11": 19,
+    "12": 2
+   },
+   "count_by_quarter": [
+    9,
+    0,
+    0,
+    12
+   ],
+   "old": {
+    "raw": {
+     "ts": 300.3372381,
+     "t40": 253.7770849,
+     "t60": 224.362966,
+     "lab40": 253.9848393,
+     "lab60": 224.7938693,
+     "pw": 166.8100168,
+     "rain": 1.18969492,
+     "evap": 3.708061057,
+     "q_low": 9.880608379
+    },
+    "total_in_band": 343
+   },
+   "optics": {
+    "raw": {
+     "ts": 299.9910266,
+     "t40": 252.4976757,
+     "t60": 222.4286039,
+     "lab40": 252.7097495,
+     "lab60": 222.862064,
+     "pw": 152.3275292,
+     "rain": 1.420222753,
+     "evap": 3.866537349,
+     "q_low": 9.420880914
+    },
+    "total_in_band": 100
+   },
+   "ascent": {
+    "raw": {
+     "ts": 299.6635248,
+     "t40": 252.6768073,
+     "t60": 222.720089,
+     "lab40": 252.8883725,
+     "lab60": 223.153953,
+     "pw": 147.1064444,
+     "rain": 1.078532275,
+     "evap": 3.734359767,
+     "q_low": 9.55384485
+    },
+    "total_in_band": 109
+   }
+  },
+  "0.75": {
+   "count": 88,
+   "by_year": {
+    "11": 45,
+    "12": 37,
+    "13": 6
+   },
+   "count_by_quarter": [
+    31,
+    17,
+    13,
+    27
+   ],
+   "old": {
+    "raw": {
+     "ts": 300.5028055,
+     "t40": 253.4740372,
+     "t60": 224.2410515,
+     "lab40": 253.6863283,
+     "lab60": 224.672094,
+     "pw": 176.6089716,
+     "rain": 1.982866223,
+     "evap": 3.720931273,
+     "q_low": 9.592911501
+    },
+    "total_in_band": 528,
+    "equal_quarters": {
+     "ts": 300.5243771,
+     "t40": 253.3347353,
+     "t60": 224.1044883,
+     "lab40": 253.5476583,
+     "lab60": 224.5348339,
+     "pw": 181.1018521,
+     "rain": 2.300413556,
+     "evap": 3.644533443,
+     "q_low": 9.472419732
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.1965215138,
+      5.235934818,
+      1.598512449,
+      2.170685444
+     ],
+     "shares": [
+      0.02135719394,
+      0.5690210358,
+      0.173720117,
+      0.2359016533
+     ],
+     "night": 0.4096217703,
+     "evening_late_mm_day": 1.694292197,
+     "after_midnight_mm_day": 2.170685444
+    },
+    "displaced": 0.3450827017
+   },
+   "optics": {
+    "raw": {
+     "ts": 299.9336016,
+     "t40": 251.6139265,
+     "t60": 221.706928,
+     "lab40": 251.8415028,
+     "lab60": 222.1407988,
+     "pw": 160.190746,
+     "rain": 2.103313198,
+     "evap": 3.805950447,
+     "q_low": 9.053034999
+    },
+    "total_in_band": 161,
+    "equal_quarters": {
+     "ts": 299.8973224,
+     "t40": 251.2548612,
+     "t60": 221.3636041,
+     "lab40": 251.4877865,
+     "lab60": 221.7974027,
+     "pw": 163.7701812,
+     "rain": 2.396261914,
+     "evap": 3.675644174,
+     "q_low": 8.901780519
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.1370427579,
+      5.593659319,
+      1.308307362,
+      2.546038215
+     ],
+     "shares": [
+      0.01429755623,
+      0.5835817954,
+      0.1364946121,
+      0.2656260362
+     ],
+     "night": 0.4021206484,
+     "evening_late_mm_day": 1.542303941,
+     "after_midnight_mm_day": 2.546038215
+    },
+    "displaced": 0.330521942
+   },
+   "ascent": {
+    "raw": {
+     "ts": 299.6714213,
+     "t40": 251.7964181,
+     "t60": 222.0130097,
+     "lab40": 252.0224862,
+     "lab60": 222.4470655,
+     "pw": 158.4024701,
+     "rain": 2.028128068,
+     "evap": 3.746669184,
+     "q_low": 9.115182028
+    },
+    "total_in_band": 156,
+    "equal_quarters": {
+     "ts": 299.6384968,
+     "t40": 251.4589253,
+     "t60": 221.6860359,
+     "lab40": 251.6898072,
+     "lab60": 222.1200788,
+     "pw": 161.5618799,
+     "rain": 2.361822983,
+     "evap": 3.658356492,
+     "q_low": 8.947722897
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.08228646781,
+      6.440884625,
+      0.8944222735,
+      2.029698568
+     ],
+     "shares": [
+      0.008710058754,
+      0.681770466,
+      0.09467499043,
+      0.2148444848
+     ],
+     "night": 0.3095194752,
+     "evening_late_mm_day": 1.015586958,
+     "after_midnight_mm_day": 2.029698568
+    },
+    "displaced": 0.2323332714
+   }
+  },
+  "1.0": {
+   "count": 157,
+   "by_year": {
+    "11": 71,
+    "12": 69,
+    "13": 17
+   },
+   "count_by_quarter": [
+    40,
+    36,
+    42,
+    39
+   ],
+   "old": {
+    "raw": {
+     "ts": 300.5775753,
+     "t40": 253.3836301,
+     "t60": 224.1827875,
+     "lab40": 253.5967137,
+     "lab60": 224.6137393,
+     "pw": 181.6870231,
+     "rain": 2.160914786,
+     "evap": 3.783695554,
+     "q_low": 9.495005029
+    },
+    "total_in_band": 676,
+    "equal_quarters": {
+     "ts": 300.5791601,
+     "t40": 253.3735596,
+     "t60": 224.179496,
+     "lab40": 253.5866679,
+     "lab60": 224.61047,
+     "pw": 181.9304332,
+     "rain": 2.246861345,
+     "evap": 3.800425845,
+     "q_low": 9.492925045
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.1588870513,
+      5.16096129,
+      1.359082782,
+      2.308514257
+     ],
+     "shares": [
+      0.01767877796,
+      0.5742411855,
+      0.1512201437,
+      0.2568598928
+     ],
+     "night": 0.4080800365,
+     "evening_late_mm_day": 1.175435223,
+     "after_midnight_mm_day": 2.308514257
+    },
+    "displaced": 0.3398625519
+   },
+   "optics": {
+    "raw": {
+     "ts": 299.9603228,
+     "t40": 251.3821978,
+     "t60": 221.5170434,
+     "lab40": 251.6144712,
+     "lab60": 221.9508012,
+     "pw": 164.7316735,
+     "rain": 2.189634949,
+     "evap": 3.838236059,
+     "q_low": 8.935766693
+    },
+    "total_in_band": 207,
+    "equal_quarters": {
+     "ts": 299.9569343,
+     "t40": 251.3564929,
+     "t60": 221.497035,
+     "lab40": 251.5889951,
+     "lab60": 221.9308128,
+     "pw": 164.9845542,
+     "rain": 2.27943236,
+     "evap": 3.856291168,
+     "q_low": 8.933082872
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.1191118908,
+      5.212985243,
+      1.233694248,
+      2.551938057
+     ],
+     "shares": [
+      0.01306376676,
+      0.5717416028,
+      0.1353071789,
+      0.2798874516
+     ],
+     "night": 0.4151946305,
+     "evening_late_mm_day": 1.355539398,
+     "after_midnight_mm_day": 2.551938057
+    },
+    "displaced": 0.3423621346
+   },
+   "ascent": {
+    "raw": {
+     "ts": 299.7028277,
+     "t40": 251.59917,
+     "t60": 221.8383158,
+     "lab40": 251.8292291,
+     "lab60": 222.27245,
+     "pw": 163.6210268,
+     "rain": 2.592831287,
+     "evap": 3.778521262,
+     "q_low": 9.00127914
+    },
+    "total_in_band": 197,
+    "equal_quarters": {
+     "ts": 299.7009849,
+     "t40": 251.5733682,
+     "t60": 221.8195488,
+     "lab40": 251.8036678,
+     "lab60": 222.2536988,
+     "pw": 163.9562847,
+     "rain": 2.729323119,
+     "evap": 3.795638394,
+     "q_low": 8.996121608
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.09769553539,
+      7.412399198,
+      1.146535882,
+      2.260661859
+     ],
+     "shares": [
+      0.008948696357,
+      0.6789594779,
+      0.1050201673,
+      0.2070716585
+     ],
+     "night": 0.3120918258,
+     "evening_late_mm_day": 1.172900223,
+     "after_midnight_mm_day": 2.260661859
+    },
+    "displaced": 0.2351442595
+   }
+  },
+  "1.25": {
+   "count": 213,
+   "by_year": {
+    "11": 95,
+    "12": 93,
+    "13": 25
+   },
+   "count_by_quarter": [
+    46,
+    55,
+    59,
+    53
+   ],
+   "old": {
+    "raw": {
+     "ts": 300.606696,
+     "t40": 253.3657523,
+     "t60": 224.1618343,
+     "lab40": 253.5789692,
+     "lab60": 224.5926669,
+     "pw": 183.4085916,
+     "rain": 2.287983702,
+     "evap": 3.769132108,
+     "q_low": 9.476243776
+    },
+    "total_in_band": 820,
+    "equal_quarters": {
+     "ts": 300.5971211,
+     "t40": 253.38707,
+     "t60": 224.1829726,
+     "lab40": 253.6002743,
+     "lab60": 224.6139191,
+     "pw": 182.1193243,
+     "rain": 2.221001943,
+     "evap": 3.796011716,
+     "q_low": 9.496185701
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.1469894687,
+      5.119121227,
+      1.213133407,
+      2.404763669
+     ],
+     "shares": [
+      0.01654540073,
+      0.5762175539,
+      0.1365524928,
+      0.2706845526
+     ],
+     "night": 0.4072370454,
+     "evening_late_mm_day": 1.013743754,
+     "after_midnight_mm_day": 2.404763669
+    },
+    "displaced": 0.3378861836
+   },
+   "optics": {
+    "raw": {
+     "ts": 299.9851185,
+     "t40": 251.3397697,
+     "t60": 221.4886961,
+     "lab40": 251.5736342,
+     "lab60": 221.9220456,
+     "pw": 166.8714554,
+     "rain": 2.379003895,
+     "evap": 3.871224037,
+     "q_low": 8.916479232
+    },
+    "total_in_band": 238,
+    "equal_quarters": {
+     "ts": 299.9856208,
+     "t40": 251.3972736,
+     "t60": 221.5429359,
+     "lab40": 251.6303549,
+     "lab60": 221.9763645,
+     "pw": 165.7775072,
+     "rain": 2.30986327,
+     "evap": 3.903648319,
+     "q_low": 8.936936505
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.1047990078,
+      5.462383166,
+      1.14094052,
+      2.531330387
+     ],
+     "shares": [
+      0.01134255533,
+      0.5912020028,
+      0.1234857204,
+      0.2739697214
+     ],
+     "night": 0.3974554419,
+     "evening_late_mm_day": 1.273866862,
+     "after_midnight_mm_day": 2.531330387
+    },
+    "displaced": 0.3229017346
+   },
+   "ascent": {
+    "raw": {
+     "ts": 299.7196699,
+     "t40": 251.5416685,
+     "t60": 221.8208931,
+     "lab40": 251.7735486,
+     "lab60": 222.2551047,
+     "pw": 166.336882,
+     "rain": 2.776716102,
+     "evap": 3.792998163,
+     "q_low": 8.989351248
+    },
+    "total_in_band": 233,
+    "equal_quarters": {
+     "ts": 299.7202682,
+     "t40": 251.5959169,
+     "t60": 221.8717632,
+     "lab40": 251.8270666,
+     "lab60": 222.3060039,
+     "pw": 165.3090553,
+     "rain": 2.695612616,
+     "evap": 3.820532293,
+     "q_low": 9.014159301
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.08922466818,
+      6.934945098,
+      1.120889598,
+      2.637391102
+     ],
+     "shares": [
+      0.008274989851,
+      0.643169669,
+      0.1039549963,
+      0.2446003448
+     ],
+     "night": 0.3485553411,
+     "evening_late_mm_day": 1.262763034,
+     "after_midnight_mm_day": 2.637391102
+    },
+    "displaced": 0.2709340684
+   }
+  },
+  "1.5": {
+   "count": 255,
+   "by_year": {
+    "11": 109,
+    "12": 107,
+    "13": 39
+   },
+   "count_by_quarter": [
+    55,
+    69,
+    69,
+    62
+   ],
+   "old": {
+    "raw": {
+     "ts": 300.5975427,
+     "t40": 253.33171,
+     "t60": 224.1277026,
+     "lab40": 253.5450661,
+     "lab60": 224.5585735,
+     "pw": 183.3019666,
+     "rain": 2.350071746,
+     "evap": 3.772387151,
+     "q_low": 9.462859241
+    },
+    "total_in_band": 998,
+    "equal_quarters": {
+     "ts": 300.5803201,
+     "t40": 253.3539248,
+     "t60": 224.1411337,
+     "lab40": 253.5672053,
+     "lab60": 224.5721255,
+     "pw": 181.7932812,
+     "rain": 2.244547954,
+     "evap": 3.789704915,
+     "q_low": 9.485997964
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.1363630345,
+      4.952293588,
+      1.272698395,
+      2.616836798
+     ],
+     "shares": [
+      0.01518825141,
+      0.5515914217,
+      0.1417544224,
+      0.2914659044
+     ],
+     "night": 0.4332203269,
+     "evening_late_mm_day": 0.9842100293,
+     "after_midnight_mm_day": 2.616836798
+    },
+    "displaced": 0.3625123157
+   },
+   "optics": {
+    "raw": {
+     "ts": 299.947493,
+     "t40": 251.2424439,
+     "t60": 221.3747122,
+     "lab40": 251.4788537,
+     "lab60": 221.8081228,
+     "pw": 166.0900674,
+     "rain": 2.408859636,
+     "evap": 3.862714269,
+     "q_low": 8.885418917
+    },
+    "total_in_band": 271,
+    "equal_quarters": {
+     "ts": 299.9381344,
+     "t40": 251.2936299,
+     "t60": 221.4118133,
+     "lab40": 251.5295081,
+     "lab60": 221.8452895,
+     "pw": 164.6561404,
+     "rain": 2.296146938,
+     "evap": 3.884599652,
+     "q_low": 8.90635507
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.09966466718,
+      5.404060475,
+      1.097713683,
+      2.583148927
+     ],
+     "shares": [
+      0.01085129457,
+      0.5883835639,
+      0.1195169247,
+      0.2812482168
+     ],
+     "night": 0.4007651415,
+     "evening_late_mm_day": 1.221618666,
+     "after_midnight_mm_day": 2.583148927
+    },
+    "displaced": 0.3257201735
+   },
+   "ascent": {
+    "raw": {
+     "ts": 299.6887654,
+     "t40": 251.4569486,
+     "t60": 221.7308145,
+     "lab40": 251.6913356,
+     "lab60": 222.16497,
+     "pw": 165.72141,
+     "rain": 2.802680175,
+     "evap": 3.808152507,
+     "q_low": 8.971155941
+    },
+    "total_in_band": 289,
+    "equal_quarters": {
+     "ts": 299.6793879,
+     "t40": 251.5054093,
+     "t60": 221.764726,
+     "lab40": 251.7392409,
+     "lab60": 222.1989207,
+     "pw": 164.3347315,
+     "rain": 2.65851496,
+     "evap": 3.824343869,
+     "q_low": 8.997039855
+    },
+    "timing": {
+     "by_quarter_mm_day": [
+      0.08108682185,
+      6.835074186,
+      1.156260415,
+      2.561638418
+     ],
+     "shares": [
+      0.007625198943,
+      0.6427530302,
+      0.108731795,
+      0.2408899758
+     ],
+     "night": 0.3496217709,
+     "evening_late_mm_day": 1.31965791,
+     "after_midnight_mm_day": 2.561638418
+    },
+    "displaced": 0.2713507072
+   }
+  }
+ },
+ "five_year_blocks": {
+  "columns": [
+   "first_year",
+   "last_year",
+   "sea_K",
+   "rain_mm_day",
+   "night",
+   "displaced"
+  ],
+  "old": [
+   [
+    11,
+    15,
+    300.0652718,
+    2.311248726,
+    0.4212911369,
+    0.3468917273
+   ],
+   [
+    16,
+    20,
+    298.6797199,
+    2.700676639,
+    0.3668871282,
+    0.2950791896
+   ],
+   [
+    21,
+    25,
+    297.9499873,
+    3.128748135,
+    0.3298352193,
+    0.250671005
+   ],
+   [
+    26,
+    30,
+    297.4217879,
+    2.937439748,
+    0.3521449021,
+    0.2739833808
+   ],
+   [
+    31,
+    35,
+    296.980183,
+    3.157666981,
+    0.3295089223,
+    0.2499457728
+   ],
+   [
+    36,
+    40,
+    296.4164415,
+    3.394843406,
+    0.3074820407,
+    0.2263599291
+   ],
+   [
+    41,
+    45,
+    296.0886913,
+    3.279126765,
+    0.3146782213,
+    0.2403440467
+   ],
+   [
+    46,
+    50,
+    296.1917822,
+    3.303769739,
+    0.2957049048,
+    0.2143064353
+   ],
+   [
+    51,
+    55,
+    296.5746801,
+    3.446810568,
+    0.2913938216,
+    0.2094298719
+   ],
+   [
+    56,
+    60,
+    296.9420618,
+    3.126051585,
+    0.339147948,
+    0.2594346
+   ],
+   [
+    61,
+    65,
+    296.9483475,
+    3.233584093,
+    0.3262420397,
+    0.2465182836
+   ],
+   [
+    66,
+    70,
+    296.8379961,
+    3.269092652,
+    0.336641268,
+    0.2671522001
+   ],
+   [
+    71,
+    75,
+    296.1205205,
+    3.464798894,
+    0.3160659297,
+    0.2444206382
+   ],
+   [
+    76,
+    80,
+    295.9806527,
+    3.446946953,
+    0.298115016,
+    0.2217586267
+   ],
+   [
+    81,
+    85,
+    295.880939,
+    3.575752565,
+    0.299241957,
+    0.2206168295
+   ],
+   [
+    86,
+    90,
+    295.8619784,
+    3.575319986,
+    0.2791276273,
+    0.1974441004
+   ],
+   [
+    91,
+    95,
+    296.0979795,
+    3.439451199,
+    0.3151284353,
+    0.2356177136
+   ],
+   [
+    96,
+    100,
+    296.4052144,
+    3.41956879,
+    0.3219997351,
+    0.2417566885
+   ],
+   [
+    101,
+    105,
+    296.4249626,
+    3.31318846,
+    0.2943979601,
+    0.214608723
+   ],
+   [
+    106,
+    110,
+    296.2808283,
+    3.288098216,
+    0.3226170422,
+    0.2443303895
+   ],
+   [
+    111,
+    115,
+    296.2459703,
+    3.19956505,
+    0.301151893,
+    0.2204090092
+   ],
+   [
+    116,
+    120,
+    296.5858417,
+    3.218934945,
+    0.3070799503,
+    0.225584473
+   ],
+   [
+    121,
+    125,
+    296.7062281,
+    3.30477343,
+    0.2961732037,
+    0.2143387592
+   ],
+   [
+    126,
+    130,
+    296.8113957,
+    3.227933419,
+    0.3181453417,
+    0.2390340721
+   ],
+   [
+    131,
+    135,
+    296.2997402,
+    3.043563151,
+    0.3232918842,
+    0.2451956393
+   ],
+   [
+    136,
+    140,
+    296.0552694,
+    3.554950263,
+    0.290164687,
+    0.2103527862
+   ],
+   [
+    141,
+    145,
+    296.1236832,
+    3.330191218,
+    0.3080448767,
+    0.2272813347
+   ],
+   [
+    146,
+    150,
+    296.328729,
+    3.33607819,
+    0.3200854414,
+    0.2399949289
+   ],
+   [
+    151,
+    155,
+    296.8478312,
+    3.381719949,
+    0.3163946257,
+    0.2402804688
+   ],
+   [
+    156,
+    160,
+    297.0202689,
+    3.274004533,
+    0.3244479517,
+    0.2427544211
+   ]
+  ],
+  "optics": [
+   [
+    11,
+    15,
+    298.4674989,
+    2.402769128,
+    0.3539216156,
+    0.2779739223
+   ],
+   [
+    16,
+    20,
+    294.6246817,
+    2.803769784,
+    0.2610210829,
+    0.1848099751
+   ],
+   [
+    21,
+    25,
+    293.4397633,
+    3.667618279,
+    0.1893206106,
+    0.1080662305
+   ],
+   [
+    26,
+    30,
+    293.2194811,
+    3.62342661,
+    0.1841131771,
+    0.1044305231
+   ],
+   [
+    31,
+    35,
+    293.1191321,
+    3.594380275,
+    0.1799515894,
+    0.1027511761
+   ],
+   [
+    36,
+    40,
+    293.1078357,
+    3.553843171,
+    0.1719257409,
+    0.09122713231
+   ],
+   [
+    41,
+    45,
+    293.0740025,
+    3.749235712,
+    0.1707565388,
+    0.1045316716
+   ],
+   [
+    46,
+    50,
+    293.1230331,
+    3.08035063,
+    0.1985926984,
+    0.1173980739
+   ],
+   [
+    51,
+    55,
+    293.1006657,
+    3.203744475,
+    0.1990541805,
+    0.1202215051
+   ],
+   [
+    56,
+    60,
+    293.1179478,
+    3.664550962,
+    0.1760897892,
+    0.09334445033
+   ],
+   [
+    61,
+    65,
+    293.0558835,
+    3.545491664,
+    0.1918779605,
+    0.1109644345
+   ],
+   [
+    66,
+    70,
+    293.0669458,
+    3.408963951,
+    0.1893624276,
+    0.1190392507
+   ],
+   [
+    71,
+    75,
+    293.1260788,
+    3.342113748,
+    0.197783361,
+    0.1185221933
+   ],
+   [
+    76,
+    80,
+    293.1506978,
+    3.70612627,
+    0.1833252106,
+    0.1082739282
+   ],
+   [
+    81,
+    85,
+    293.1341599,
+    3.192024042,
+    0.2045575617,
+    0.1324564574
+   ],
+   [
+    86,
+    90,
+    293.1100901,
+    3.727444778,
+    0.175175362,
+    0.09440200042
+   ],
+   [
+    91,
+    95,
+    293.0977284,
+    3.66640559,
+    0.1674094175,
+    0.09750745296
+   ],
+   [
+    96,
+    100,
+    293.095843,
+    3.656789118,
+    0.1810887047,
+    0.1023517953
+   ],
+   [
+    101,
+    105,
+    293.1723088,
+    3.718214037,
+    0.1852892035,
+    0.1109963792
+   ],
+   [
+    106,
+    110,
+    293.2013685,
+    3.367724435,
+    0.2106290712,
+    0.1300197301
+   ],
+   [
+    111,
+    115,
+    293.114903,
+    3.826841196,
+    0.162189695,
+    0.08484991406
+   ],
+   [
+    116,
+    120,
+    293.1772354,
+    3.309651699,
+    0.2087814137,
+    0.1390808932
+   ],
+   [
+    121,
+    125,
+    293.1212135,
+    3.392146624,
+    0.1818790602,
+    0.1005614344
+   ],
+   [
+    126,
+    130,
+    293.1178985,
+    3.427866091,
+    0.1867598029,
+    0.104751816
+   ],
+   [
+    131,
+    135,
+    293.1678779,
+    3.452318733,
+    0.1903256069,
+    0.1103125616
+   ],
+   [
+    136,
+    140,
+    293.1591441,
+    3.631431732,
+    0.1901321064,
+    0.1101764062
+   ],
+   [
+    141,
+    145,
+    293.0862697,
+    3.330021407,
+    0.1992754337,
+    0.1353025064
+   ],
+   [
+    146,
+    150,
+    293.1306331,
+    3.821288026,
+    0.1690559361,
+    0.09289707202
+   ],
+   [
+    151,
+    155,
+    293.1818687,
+    3.658404874,
+    0.1804407223,
+    0.1129908271
+   ],
+   [
+    156,
+    160,
+    293.1639708,
+    3.649135488,
+    0.1891333542,
+    0.1074317681
+   ]
+  ],
+  "ascent": [
+   [
+    11,
+    15,
+    298.6000106,
+    2.705531124,
+    0.3237653727,
+    0.2438733571
+   ],
+   [
+    16,
+    20,
+    295.6311705,
+    2.648991727,
+    0.275400941,
+    0.2010396999
+   ],
+   [
+    21,
+    25,
+    294.4656842,
+    3.51177894,
+    0.2185507492,
+    0.1365193371
+   ],
+   [
+    26,
+    30,
+    294.4666672,
+    3.62362223,
+    0.2193191132,
+    0.1390086852
+   ],
+   [
+    31,
+    35,
+    294.5829041,
+    3.677826789,
+    0.2226559871,
+    0.1466906718
+   ],
+   [
+    36,
+    40,
+    294.5108633,
+    3.658889054,
+    0.2214204849,
+    0.1393606564
+   ],
+   [
+    41,
+    45,
+    294.5042957,
+    3.726570363,
+    0.2032761236,
+    0.1256135974
+   ],
+   [
+    46,
+    50,
+    294.4909145,
+    3.646062727,
+    0.2109327407,
+    0.1282689652
+   ],
+   [
+    51,
+    55,
+    294.478531,
+    3.552583846,
+    0.221392587,
+    0.1410052313
+   ],
+   [
+    56,
+    60,
+    294.4446712,
+    3.838474941,
+    0.1954626082,
+    0.1150812366
+   ],
+   [
+    61,
+    65,
+    294.4100904,
+    3.913568283,
+    0.200674987,
+    0.1195536009
+   ],
+   [
+    66,
+    70,
+    294.5029563,
+    3.298360893,
+    0.2296600386,
+    0.1539721808
+   ],
+   [
+    71,
+    75,
+    294.5846911,
+    3.254272055,
+    0.2499530395,
+    0.1679082529
+   ],
+   [
+    76,
+    80,
+    294.590431,
+    3.483745602,
+    0.2203528453,
+    0.1395062313
+   ],
+   [
+    81,
+    85,
+    294.5166874,
+    3.428099367,
+    0.2566278733,
+    0.17401713
+   ],
+   [
+    86,
+    90,
+    294.4968785,
+    3.391928654,
+    0.2222171193,
+    0.1499258344
+   ],
+   [
+    91,
+    95,
+    294.4179236,
+    3.539674963,
+    0.2205902631,
+    0.1432516159
+   ],
+   [
+    96,
+    100,
+    294.4162203,
+    3.906606124,
+    0.1998681686,
+    0.1191438882
+   ],
+   [
+    101,
+    105,
+    294.4935916,
+    3.863521085,
+    0.2024709161,
+    0.1199098765
+   ],
+   [
+    106,
+    110,
+    294.4088697,
+    3.226140417,
+    0.2260357382,
+    0.1435057438
+   ],
+   [
+    111,
+    115,
+    294.5081353,
+    3.911388015,
+    0.2027541357,
+    0.1213521949
+   ],
+   [
+    116,
+    120,
+    294.5006375,
+    3.69276421,
+    0.2013824666,
+    0.1191635218
+   ],
+   [
+    121,
+    125,
+    294.6783635,
+    3.282796388,
+    0.2386654486,
+    0.1567768039
+   ],
+   [
+    126,
+    130,
+    294.4701994,
+    3.355144548,
+    0.2265710145,
+    0.1515761803
+   ],
+   [
+    131,
+    135,
+    294.4963584,
+    3.493976576,
+    0.2186869906,
+    0.1366006707
+   ],
+   [
+    136,
+    140,
+    294.5537264,
+    3.657696688,
+    0.2045194848,
+    0.1228417971
+   ],
+   [
+    141,
+    145,
+    294.5786957,
+    3.490647998,
+    0.2231008148,
+    0.1435426754
+   ],
+   [
+    146,
+    150,
+    294.4956159,
+    3.614002937,
+    0.2166747896,
+    0.1352413892
+   ],
+   [
+    151,
+    155,
+    294.5444173,
+    3.642404236,
+    0.2066027421,
+    0.1286242707
+   ],
+   [
+    156,
+    160,
+    294.4499404,
+    3.335265829,
+    0.2199357307,
+    0.138573041
+   ]
+  ]
+ },
+ "cloud_effects_W_m2_solar_infrared_net": {
+  "n": 15360,
+  "original": {
+   "bias": [
+    -37.80810956,
+    49.43068099,
+    11.62257143
+   ],
+   "mae": [
+    44.08878868,
+    52.30082585,
+    24.48987369
+   ],
+   "rms": [
+    51.6949784,
+    58.73394727,
+    28.88595177
+   ],
+   "offset": 75.61621911
+  },
+  "split": {
+   "bias": [
+    2.401192563,
+    2.022804366,
+    4.423996929
+   ],
+   "mae": [
+    21.69848373,
+    24.92720237,
+    10.83597379
+   ],
+   "rms": [
+    30.1486115,
+    29.82500124,
+    15.03111459
+   ],
+   "offset": -1.421085472e-14
+  },
+  "revised": {
+   "bias": [
+    -1.623704383,
+    8.616553225,
+    6.992848842
+   ],
+   "mae": [
+    19.96841822,
+    23.7294235,
+    12.57829662
+   ],
+   "rms": [
+    27.43347279,
+    31.08504179,
+    18.50150381
+   ],
+   "offset": 3.247408765
+  }
+ }
+}

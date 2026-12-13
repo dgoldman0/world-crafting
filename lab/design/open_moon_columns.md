@@ -360,6 +360,9 @@ Averaging over the same years as the earlier design comparison omits the first t
 after the common restart. Despite cooling, both revised runs produced slightly more global
 rainfall, increasing marine rain by 0.086 and 0.143 mm/day respectively while reducing the
 excess of rain over evaporation on land; each configuration supplied one trajectory.
+At the [Near-side Sea site](open_moon_agreement.md), stronger afternoon rain raised the
+local mean even as the nighttime share declined from 31.1% to 18.6% with revised cloud
+phase and particle sizes.
 
 ### Temperatures across the surface and through a lunar day
 

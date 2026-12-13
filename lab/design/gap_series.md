@@ -8,8 +8,9 @@ machine's present resources, and whether MITgcm belongs in the lab. The decision
 on the grounds in section 2. On 13 December 2026 the lab used MITgcm as an ocean beneath ExoPlaSim
 (sections 46–50). The [guide to ocean models](ocean_models.md) develops the method for other worlds.
 [Section 51](#51-ocean-models-and-the-atmospheric-comparison) relates those results to the proposed
-atmospheric tests in section 1. Further runs depend on the stages and ports named below and on
-the author's direction (`PLAN.md`, "Decisions").
+atmospheric tests in section 1. The [reassessment at the original sites](open_moon_agreement.md)
+follows in section 52. Further runs depend on the stages and ports named below and on the
+author's direction (`PLAN.md`, "Decisions").
 
 Tags: [read] a named source; [calc] arithmetic here; [lit] published work, "to verify" marking a figure unchecked
 against its source; [int] interpretation; [prop] proposal. The paper is cited from its version 2 draft on
@@ -6009,6 +6010,29 @@ contributed to constructing the forcing, so that the comparison distinguishes in
 measurements from quantities already constrained by the inputs. The proposed Earth
 boxes in step 4 would then compare prescribed ascent with ascent responding to the
 simulated atmosphere. The gravity pair and the rotating waterworld follow in steps 5 and 6.
+
+## 52. Rain and upper air at the original sites
+
+The [comparison of saved weather at the November sites](open_moon_agreement.md) on
+13 December 2026 used the historical Near-side Sea storm as a fixed reference. In
+years 31–160 at full light with a 50 m slab, revising cloud phase and particle sizes
+reduced the share of rain that would need to change quarters to match that storm
+from 23.19% to 10.91%. The revised run met the original 15% timing tolerance in all
+thirteen decades, even as the mean rain rate rose from 3.331 to 3.526 mm per 24 hours.
+After midnight the revised rate still exceeded the historical storm rate elevenfold.
+
+During the early intervals when all three slab runs shared sea temperatures near
+300 K, the nighttime share changed from 40.8% to 41.5%. The later shift toward
+afternoon rain developed as the climates adjusted. Against a separate 300 K storm
+experiment with steady sunlight, both original and revised upper-air temperatures
+differed by less than 3 K at 40 and 60 km. The revised global model had about a
+third less column vapour than that storm experiment.
+
+The [numerical record](../validation/open_moon_agreement.json) identifies four
+atmospheric fields missing from the 458 full-light year files. A short continuation
+with those fields saved could supply the daily forcing for a direct comparison at
+the same site. Retaining the November storm physics for that comparison would
+separate the response to new forcing from the later changes in particle transport.
 
 ## First steps, at the author's word [prop]
 
