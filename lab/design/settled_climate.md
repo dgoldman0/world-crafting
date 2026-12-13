@@ -25,6 +25,13 @@ With the same fixed vegetation and soils, darkening the crust warmed the global 
 uniform land reflectance of 0.20 the darker map gave 0.79 and 0.50 K of warming. These ten-year
 comparisons sample adjustment from two states of one simulation.
 
+The [subsequent full-light cloud study](open_moon_columns.md#climate-with-an-adjusting-sea)
+restarted from the same year 10 state. Over years 31–160, revising cloud phase
+and particle size lowered the mean surface temperature to 10.91 °C. Using a
+new cloud water prediction as well gave 12.71 °C. Both treatments met the
+original trend limits with the two ice multipliers at one and bare land
+reflectance at 0.20.
+
 [Rules fixed before the continuations](../validation/settled_climate_rules.json) ·
 [Numerical results and hashes](../validation/settled_climate.json) ·
 [Earlier clock test, section 34](gap_series.md)

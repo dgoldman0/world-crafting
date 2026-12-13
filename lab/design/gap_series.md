@@ -5890,6 +5890,33 @@ profiles transferred poorly across microphysics schemes. The two ice multipliers
 one and carbon dioxide remains at 400 ppm. The [record](../validation/open_moon_transport.json)
 covers the 300 K prescribed sea and offline radiation. The global settling criteria remain in force.
 
+## 45. Cloud water and the full-light climate, 12 December 2026
+
+In the [paired marine columns](open_moon_columns.md), a saturated ascent
+calculation with fitted retention reduced the sum of absolute layer biases from
+40.28 to 19.80 g/m² over days 770–830. The estimate still fell short of CM1's
+62.31 g/m² by 18.17 g/m². With revised cloud phase and sizes, adding this estimate
+improved the two bands separately but raised the mean absolute net error from
+10.84 to 12.58 W/m². Of twelve new intervals with substantial condensate, eleven
+also gave lower net errors with phase and size alone.
+
+At 4–8 km spacing, step limits of 30–120 s and sea temperatures of 288–306 K,
+the joint transport and mixing correction preserved positive particle counts in
+439,711,103 sampled cell and species combinations at or above 10⁻⁸ kg/kg.
+Rain remained sensitive to the grid and step. At a 30 s limit in developed
+weather, the temperature and vapor additions and pressure update accounted
+for 0.991 W/m² of the 1.068 W/m² microphysical heat excess.
+
+The [global continuations](open_moon_columns.md#climate-with-an-adjusting-sea)
+first met both original trend limits in years 28–47 with phase and size changed
+and years 31–50 with cloud water changed as well. The respective surface means
+of 10.93 and 12.70 °C remained close to the means over years 31–160, 10.91
+and 12.71 °C. The original run averaged 15.44 °C and met the two limits in
+separate windows. These comparisons keep the shield at full light, the two ice
+factors at one, carbon dioxide at 400 ppm and bare land reflectance at 0.20.
+The [record](../validation/open_moon_columns.json) includes the local
+temperature and snow distributions and the residual net fluxes.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
