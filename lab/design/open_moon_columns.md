@@ -21,8 +21,11 @@ Using the phase and size run to drive a [storm over the Near-side Sea](open_moon
 at 293.175 K gave closer agreement on the timing of rainfall and air temperatures
 at 40 and 60 km. CM1 produced much more high-altitude ice than ExoPlaSim
 assigned to its upper layers, and the sea absorbed 74 W/m² less sunlight in
-CM1. Applying the 300 K column results below to the cooler sea therefore
-requires a separate test of condensate amount.
+CM1. In the [test on the cooler sea](open_moon_high_ice.md), the alternative
+profile based on rising air assigned the upper three layers 0.36 g/m² at the
+saved cloud fractions, against 0.65 g/m² from the reconstructed height law
+and about 106 g/m² of suspended ice in CM1. Both estimates for ExoPlaSim
+leave the amount of ice retained after condensation uncertain.
 
 ## Condensate at each level
 

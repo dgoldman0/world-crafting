@@ -9,8 +9,9 @@ on the grounds in section 2. On 13 December 2026 the lab used MITgcm as an ocean
 (sections 46–50). The [guide to ocean models](ocean_models.md) develops the method for other worlds.
 [Section 51](#51-ocean-models-and-the-atmospheric-comparison) relates those results to the proposed
 atmospheric tests in section 1. The [reassessment at the original sites](open_moon_agreement.md)
-follows in section 52 and the [new Near-side Sea comparison](open_moon_matched.md) in
-section 53. Further runs depend on the stages and ports named below and on the
+follows in section 52. The [Near-side Sea comparison](open_moon_matched.md)
+in section 53 led to the [high ice study](open_moon_high_ice.md) in section 54.
+Further runs depend on the stages and ports named below and on the
 author's direction (`PLAN.md`, "Decisions").
 
 Tags: [read] a named source; [calc] arithmetic here; [lit] published work, "to verify" marking a figure unchecked
@@ -6056,11 +6057,31 @@ the original executable from measurement after a negative gas absorption
 calculation interrupted CM1. A separate trial limited absorption to zero
 where it became negative. The large solar difference preceded that change.
 
-The next atmospheric comparison should isolate the radiative effects of ice
-amount, cloud cover and particle optics on common columns, alongside the
-water added by numerical corrections [prop]. The trial measures one site's
-response to imposed circulation, with the independent Earth test in section 51
-still open.
+## 54. High ice and radiation at the Near-side Sea
+
+In the [radiation calculations on saved columns](open_moon_high_ice.md),
+omitting suspended ice above about 59 km in CM1 increased sunlight absorbed
+by the sea by 37.35 W/m² and infrared escape by 112.27 W/m². These changes
+closed 51% and 78% of the differences in section 53. Giving the upper three
+layers of ExoPlaSim the storm's ice mass per cloudy area, cover and particle
+sizes reduced solar absorption from 178.95 to 107.29 W/m². The lower clouds
+already shaded the water more strongly in CM1, reducing the effect of
+additional ice on the sunlight reaching the water.
+
+The prescribed circulation supplied vapour to CM1's upper air in the
+afternoon, largely because condensation removed water there in ExoPlaSim.
+ExoPlaSim assigns radiation an ice amount from a separate height profile.
+Determining how much ice remains aloft therefore requires tracing the fate
+of that afternoon condensate. The numerical correction in CM1 added most of
+its vapour in the morning and after midnight, with a possible influence on
+later weather. The [water budget](../../notes/cm1.md#water-conservation-on-unequal-layers)
+identifies a source of error on layers of unequal thickness.
+
+The next comparison should test how conserving water redistributes the
+prescribed drying, then measure the formation and loss of high ice [prop].
+The results concern one site with a prescribed sea temperature of 293.175 K.
+The response of the coupled climate and the independent Earth test in
+section 51 remain open.
 
 ## First steps, at the author's word [prop]
 

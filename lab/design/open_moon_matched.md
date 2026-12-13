@@ -140,11 +140,10 @@ Assigning whole CM1 levels by their centre pressures and using dry density
 with the ice mixing ratio gave 106.29 g/m² against 106.12 g/m² with fractional
 levels. The comparison excludes falling snow, graupel and rain.
 
-This large difference makes the amount and persistence of high ice the first
-process to examine. Comparing the models' clear and cloudy fluxes locates the
-radiative disagreement. Separating cloud amount, fractional cover, particle
-optics and overlap requires evaluating their effects on the same columns.
-The physically correct ice amount remains uncertain.
+The [high ice study](open_moon_high_ice.md) reconstructed the height profile
+from the interval air state, giving 0.65 g/m² with the saved cloud fractions.
+Exchanging cloud properties on fixed columns identified a strong interaction
+between ice mass and cover. The physically correct ice amount remains uncertain.
 
 ## Other tests of the atmospheric response
 
@@ -166,10 +165,11 @@ ultimately reaching the ground remains unknown.
 
 Mean rain differed by 0.54% between measurement days. Moving 0.22% of the
 rain between quarters would reproduce the other day's timing. None of the November rules
-called for a fifth day in the updated case. The first priority is an offline
-comparison using the saved columns, exchanging one cloud property at a time.
-The vapour added by the numerical correction merits a separate budget by height
-and local time. Both checks can use existing output before further climate runs.
+called for a fifth day in the updated case. In the [hourly water
+budget](open_moon_high_ice.md#water-conservation-on-unequal-layers), CM1 added
+very little vapour through numerical corrections during the afternoon ice
+maximum. The hourly totals combine all heights. A separate calculation on
+saved states located most of the unmet drying demand at 20–60 km.
 
 ## Negative gas absorption
 
