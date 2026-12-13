@@ -1,0 +1,713 @@
+{
+  "date": "2026-12-13",
+  "status": "Review and arithmetic on stored results. Proposed tests remain open.",
+  "scope": "All powers for the planet are per unit surface area at the ocean radius R. A fixed instantaneous rate of intact water loss defines the lifetime. Gravitational work excludes evaporation, thermal energy changes, terminal speed and tides.",
+  "references": {
+    "wind": "https://arxiv.org/abs/1906.10561",
+    "quiet_sun": "https://doi.org/10.1029/2008GL036373",
+    "FISM2": "https://doi.org/10.1029/2020SW002588",
+    "sonic_transition": "https://arxiv.org/abs/1302.6538",
+    "species": "https://arxiv.org/abs/1912.07027"
+  },
+  "world": {
+    "water_mass_fraction": 0.4,
+    "mass_kg": 4.8715117089549105e+23,
+    "g_m_s2": 2.2999999999999994,
+    "radius_m": 3759852.5988150677,
+    "seconds_in_gyr": 3.15576e+16,
+    "whole_water_mass_kg": 1.9486046835819645e+23,
+    "mass_for_gyr_kg_s": 6174755.632817338,
+    "mass_flux_for_gyr_kg_m2_s": 3.4759079961300355e-08,
+    "gravity_j_kg": 8647660.977274653,
+    "gravity_w_m2": 0.30058473938730645
+  },
+  "thresholds": [
+    {
+      "factor": 1.0,
+      "surface_k": 554.414366130742,
+      "au": 0.9448343604472208,
+      "critical_radius_over_R": 16.89822216745035,
+      "prescribed_speed_m_s": 505.8407607399632,
+      "continuity_density_kg_m3": 2.4064254908004993e-13,
+      "ideal_pressure_at_Ts_pa": 6.157438221992067e-08,
+      "isothermal_expansion_to_sonic_w_m2": 0.2872437765152048
+    },
+    {
+      "factor": 1.2722,
+      "surface_k": 458.11015211376866,
+      "au": 0.9545746113508061,
+      "critical_radius_over_R": 16.074970458925595,
+      "prescribed_speed_m_s": 518.6319145633036,
+      "continuity_density_kg_m3": 2.5936338617780895e-13,
+      "ideal_pressure_at_Ts_pa": 5.483675565137138e-08
+    },
+    {
+      "factor": 1.3333333333333333,
+      "surface_k": 442.0140449283563,
+      "au": 0.9567855909501479,
+      "critical_radius_over_R": 15.896469647059433,
+      "prescribed_speed_m_s": 521.5356342307143,
+      "continuity_density_kg_m3": 2.637441983402525e-13,
+      "ideal_pressure_at_Ts_pa": 5.3803701292054436e-08
+    },
+    {
+      "factor": 1.42,
+      "surface_k": 421.6476099836139,
+      "au": 0.9600388739397812,
+      "critical_radius_over_R": 15.647231342397745,
+      "prescribed_speed_m_s": 525.6728873464732,
+      "continuity_density_kg_m3": 2.700708351423712e-13,
+      "ideal_pressure_at_Ts_pa": 5.255578156907126e-08
+    }
+  ],
+  "at_fixed_temperature": [
+    {
+      "surface_k": 300.0,
+      "printed_escape_w_m2": 3.4539046733296067e-16,
+      "fitted_escape_w_m2": 1.355605891733818e-09,
+      "fitted_over_printed_loss": 3924850.3359156037
+    },
+    {
+      "surface_k": 400.0,
+      "printed_escape_w_m2": 6.902822050881702e-08,
+      "fitted_escape_w_m2": 0.005464393638458616,
+      "fitted_over_printed_loss": 79161.73411656535
+    },
+    {
+      "surface_k": 440.0,
+      "printed_escape_w_m2": 1.1349337912419442e-05,
+      "fitted_escape_w_m2": 0.30983405643757633,
+      "fitted_over_printed_loss": 27299.74724768118
+    },
+    {
+      "surface_k": 445.0,
+      "printed_escape_w_m2": 2.0066583817821216e-05,
+      "fitted_escape_w_m2": 0.4860510455281203,
+      "fitted_over_printed_loss": 24221.91290459995
+    },
+    {
+      "surface_k": 450.0,
+      "printed_escape_w_m2": 3.500885935682057e-05,
+      "fitted_escape_w_m2": 0.7543808579025743,
+      "fitted_over_printed_loss": 21548.284398920376
+    },
+    {
+      "surface_k": 480.0,
+      "printed_escape_w_m2": 0.0007641142102272718,
+      "fitted_escape_w_m2": 8.590524384308152,
+      "fitted_over_printed_loss": 11242.46123070144
+    },
+    {
+      "surface_k": 500.0,
+      "printed_escape_w_m2": 0.00480769254937901,
+      "fitted_escape_w_m2": 36.581988200168084,
+      "fitted_over_printed_loss": 7609.053163121513
+    },
+    {
+      "surface_k": 550.0,
+      "printed_escape_w_m2": 0.25821110134769837,
+      "fitted_escape_w_m2": 838.3400033893232,
+      "fitted_over_printed_loss": 3246.7233167502077
+    },
+    {
+      "surface_k": 555.0,
+      "printed_escape_w_m2": 0.3689098108686097,
+      "fitted_escape_w_m2": 1109.283317272799,
+      "fitted_over_printed_loss": 3006.922788691785
+    }
+  ],
+  "at_fixed_distance": [
+    {
+      "au": 0.94,
+      "fitted_k": 481.02231442581467,
+      "printed_k": 584.1062220393936,
+      "figure5_k": 481.07768779523155
+    },
+    {
+      "au": 0.96,
+      "fitted_k": 424.47051552435164,
+      "printed_k": 425.07058678701475,
+      "figure5_k": 447.91148928198567
+    },
+    {
+      "au": 1.0,
+      "fitted_k": 310.24506423278086,
+      "printed_k": 310.2450642627159,
+      "figure5_k": 318.87192038904965
+    }
+  ],
+  "solar": {
+    "reference": {
+      "name": "whi2008_ref_solar_irradiance_ver2.dat",
+      "url": "https://lasp.colorado.edu/lisird/resources/whi_ref_spectra/data/ref_solar_irradiance_whi-2008_ver2.dat",
+      "sha256": "270869df7761805c451c0be7927cb9d06f88745fa6beab55b1bf929f6f2110ed",
+      "bytes": 1183716,
+      "credit": "Whole Heliosphere Interval 2008 reference solar spectral irradiance, 0.1-2400 nm, version 2 (Woods et al. 2009, Geophys. Res. Lett. 36, L01101), from TIMED SEE, SORCE and a rocket prototype of SDO EVE, as served by LASP LISIRD. Near solar minimum; cite the data paper for any use."
+    },
+    "scaling": "Chamberlin et al. 2020, doi:10.1029/2020SW002588, FISM2 time ratios relative to 10 to 16 April 2008. Band means scale WHI version 2. The broad-band diagnostic uses bins centred below 121 nm, including filled values at 113 to 116 nm.",
+    "integration": "Column 4 times a 0.1 nm bin width. FISM2 period mean divided by the quiet week mean for each band separately. Intervals include both dates.",
+    "band_edges_nm": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      30.0,
+      50.0,
+      80.0,
+      102.7,
+      121.0
+    ],
+    "fism2_files": [
+      "fism2_band_0-0.5nm_1947-02_1996-07.csv",
+      "fism2_band_0-0.5nm_1996-08_2025-12.csv",
+      "fism2_band_0.5-1nm_1947-02_1996-07.csv",
+      "fism2_band_0.5-1nm_1996-08_2025-12.csv",
+      "fism2_band_1-2nm_1947-02_1996-07.csv",
+      "fism2_band_1-2nm_1996-08_2025-12.csv",
+      "fism2_band_10-30nm_1947-02_1996-07.csv",
+      "fism2_band_10-30nm_1996-08_2025-12.csv",
+      "fism2_band_102.7-121nm_1947-02_1996-07.csv",
+      "fism2_band_102.7-121nm_1996-08_2025-12.csv",
+      "fism2_band_2-5nm_1947-02_1996-07.csv",
+      "fism2_band_2-5nm_1996-08_2025-12.csv",
+      "fism2_band_30-50nm_1947-02_1996-07.csv",
+      "fism2_band_30-50nm_1996-08_2025-12.csv",
+      "fism2_band_5-10nm_1947-02_1996-07.csv",
+      "fism2_band_5-10nm_1996-08_2025-12.csv",
+      "fism2_band_50-80nm_1947-02_1996-07.csv",
+      "fism2_band_50-80nm_1996-08_2025-12.csv",
+      "fism2_band_80-102.7nm_1947-02_1996-07.csv",
+      "fism2_band_80-102.7nm_1996-08_2025-12.csv"
+    ],
+    "band_checks_quiet_1au": [
+      {
+        "low_nm": 0.1,
+        "high_nm": 10,
+        "bins": 99,
+        "normal_incidence_w_m2": 0.00016259063777248202,
+        "filled_count": 0
+      },
+      {
+        "low_nm": 10,
+        "high_nm": 100,
+        "bins": 900,
+        "normal_incidence_w_m2": 0.002199678512,
+        "filled_count": 0
+      },
+      {
+        "low_nm": 0.1,
+        "high_nm": 100,
+        "bins": 999,
+        "normal_incidence_w_m2": 0.0023622691497724824,
+        "filled_count": 0
+      },
+      {
+        "low_nm": 100,
+        "high_nm": 175,
+        "bins": 750,
+        "normal_incidence_w_m2": 0.01591882303,
+        "filled_count": 30
+      },
+      {
+        "low_nm": 0.1,
+        "high_nm": 175,
+        "bins": 1749,
+        "normal_incidence_w_m2": 0.018281092179772484,
+        "filled_count": 30,
+        "filled_113_116_nm_w_m2": 3.163864e-05
+      }
+    ],
+    "fit_factor": 1.3333333333333333,
+    "fit_distance_au": 0.9567855909501479,
+    "radius_convention": "The absorption radius sets the intercepted disk. Surface lift starts at R. Aloft lift starts at the absorption radius. Fractions use the same fixed water loss rate. Required radius assumes full conversion and surface lift.",
+    "bolometric_reference": {
+      "flux_at_1au_w_m2": 1361,
+      "albedo": 0.2,
+      "absorbed_at_fit_R_w_m2": 297.3437869706952,
+      "gravity_fraction": 0.0010108996809707366
+    },
+    "below_121nm": [
+      {
+        "period": "quiet",
+        "dates": [
+          "2008-04-10",
+          "2008-04-16"
+        ],
+        "normal_at_1au_w_m2": 0.0029552982697724824,
+        "surface_at_fit_w_m2": 0.0008070716193626866,
+        "fraction_gravity_R": 0.002685005303355626,
+        "required_radius_over_R": 19.29867205150511,
+        "at_1R": {
+          "surface_lift_100pct": 0.002685005303355626,
+          "surface_lift_10pct": 0.0002685005303355626,
+          "aloft_lift_10pct": 0.0002685005303355626
+        },
+        "at_2R": {
+          "surface_lift_100pct": 0.010740021213422504,
+          "surface_lift_10pct": 0.0010740021213422504,
+          "aloft_lift_10pct": 0.0021480042426845008
+        },
+        "at_3R": {
+          "surface_lift_100pct": 0.024165047730200635,
+          "surface_lift_10pct": 0.0024165047730200636,
+          "aloft_lift_10pct": 0.007249514319060191
+        }
+      },
+      {
+        "period": "long_mean",
+        "dates": [
+          "1954-04-01",
+          "2019-11-30"
+        ],
+        "normal_at_1au_w_m2": 0.0046941873415353805,
+        "surface_at_fit_w_m2": 0.001281950257973944,
+        "fraction_gravity_R": 0.004264854764706262,
+        "required_radius_over_R": 15.312562588687463,
+        "at_1R": {
+          "surface_lift_100pct": 0.004264854764706262,
+          "surface_lift_10pct": 0.00042648547647062624,
+          "aloft_lift_10pct": 0.00042648547647062624
+        },
+        "at_2R": {
+          "surface_lift_100pct": 0.01705941905882505,
+          "surface_lift_10pct": 0.001705941905882505,
+          "aloft_lift_10pct": 0.00341188381176501
+        },
+        "at_3R": {
+          "surface_lift_100pct": 0.038383692882356366,
+          "surface_lift_10pct": 0.003838369288235636,
+          "aloft_lift_10pct": 0.011515107864706909
+        }
+      },
+      {
+        "period": "solar_maximum",
+        "dates": [
+          "1979-06-01",
+          "1980-05-31"
+        ],
+        "normal_at_1au_w_m2": 0.0068967558468122,
+        "surface_at_fit_w_m2": 0.0018834565588752973,
+        "fraction_gravity_R": 0.006265975321017361,
+        "required_radius_over_R": 12.632975677194446,
+        "at_1R": {
+          "surface_lift_100pct": 0.006265975321017361,
+          "surface_lift_10pct": 0.0006265975321017362,
+          "aloft_lift_10pct": 0.0006265975321017362
+        },
+        "at_2R": {
+          "surface_lift_100pct": 0.025063901284069445,
+          "surface_lift_10pct": 0.0025063901284069446,
+          "aloft_lift_10pct": 0.005012780256813889
+        },
+        "at_3R": {
+          "surface_lift_100pct": 0.05639377788915625,
+          "surface_lift_10pct": 0.005639377788915625,
+          "aloft_lift_10pct": 0.016918133366746874
+        }
+      }
+    ]
+  },
+  "controls": {
+    "saved_lunar_case": {
+      "surface_pressure_pa": "122891",
+      "dry_pressure_pa": "121590",
+      "surface_temperature_k": "288",
+      "case": "moon_1.2atm_titania_stack"
+    },
+    "matched_profile_pressure_pa": 0.3,
+    "matched_profile_temperature_k": 163.28874245336334,
+    "heat_distribution": "middle",
+    "infrared_cooling": false,
+    "regression_targets": [
+      {
+        "deposited_heat_w_m2": 0.0,
+        "exobase_temperature_k": 163.28874239633762,
+        "exobase_radius_R": 1.9800262779679692,
+        "molecular_loss_kg_s": 4.121470178071853e-08,
+        "kinetic_flag": false
+      },
+      {
+        "deposited_heat_w_m2": 1e-06,
+        "exobase_temperature_k": 178.52192638590455,
+        "exobase_radius_R": 2.0565439682782984,
+        "molecular_loss_kg_s": 1.169280420723148e-06,
+        "kinetic_flag": false
+      },
+      {
+        "deposited_heat_w_m2": 3e-06,
+        "exobase_temperature_k": 209.46438663789738,
+        "exobase_radius_R": 2.235569788122382,
+        "molecular_loss_kg_s": 0.00023141355129632237,
+        "kinetic_flag": false
+      },
+      {
+        "deposited_heat_w_m2": 1e-05,
+        "exobase_temperature_k": 315.53376570220826,
+        "exobase_radius_R": 3.3324251283461224,
+        "molecular_loss_kg_s": 7.300775354791225,
+        "kinetic_flag": true
+      }
+    ],
+    "solar_algebra_checks": 18,
+    "solar_algebra_relative_tolerance": 1e-12,
+    "solar_algebra_periods": [
+      "quiet",
+      "solar_maximum"
+    ],
+    "solar_algebra_radius_ratios": [
+      1.5,
+      2,
+      3
+    ],
+    "solar_algebra_efficiencies": [
+      0.01,
+      0.1,
+      0.3
+    ]
+  },
+  "sources": {
+    "lab_parent": "5f95cd1791f4f132f6894570f25b7c0c41db8ed0",
+    "terluna_comparison_head": "0800daaf67103a2d0286d6404579732cf716be60",
+    "direct_local_imports": {
+      "atmosphere/thermal_column.py": [
+        "shared/constants.py"
+      ],
+      "atmosphere/middle_atmosphere/escape.py": [
+        "atmosphere/middle_atmosphere/chemistry.py",
+        "atmosphere/middle_atmosphere/fetch_inputs.py",
+        "atmosphere/middle_atmosphere/fetch_limb_inputs.py",
+        "atmosphere/radiative_convective/thermodynamics.py",
+        "atmosphere/thermal_column.py",
+        "shared/constants.py"
+      ],
+      "atmosphere/middle_atmosphere/limb_heat.py": [
+        "atmosphere/loss_response/absorption.py",
+        "atmosphere/loss_response/model.py",
+        "atmosphere/loss_response/traced.py",
+        "atmosphere/middle_atmosphere/escape.py",
+        "atmosphere/middle_atmosphere/fetch_inputs.py",
+        "atmosphere/middle_atmosphere/fetch_limb_inputs.py",
+        "atmosphere/radiative_convective/thermodynamics.py",
+        "atmosphere/thermal_column.py",
+        "protection/spectra/annulus_film.py",
+        "shared/constants.py",
+        "shared/provenance.py"
+      ],
+      "atmosphere/middle_atmosphere/fetch_limb_inputs.py": [
+        "shared/external_inputs.py"
+      ],
+      "atmosphere/loss_response/absorption.py": [
+        "atmosphere/loss_response/model.py",
+        "atmosphere/loss_response/traced.py",
+        "atmosphere/middle_atmosphere/escape.py",
+        "atmosphere/thermal_column.py",
+        "shared/constants.py"
+      ],
+      "atmosphere/loss_response/cycle.py": [
+        "atmosphere/loss_response/traced.py",
+        "atmosphere/middle_atmosphere/escape.py",
+        "atmosphere/middle_atmosphere/fetch_inputs.py",
+        "atmosphere/middle_atmosphere/fetch_limb_inputs.py",
+        "shared/provenance.py"
+      ],
+      "atmosphere/loss_response/exosphere.py": [
+        "atmosphere/loss_response/absorption.py",
+        "atmosphere/loss_response/model.py",
+        "atmosphere/loss_response/traced.py",
+        "atmosphere/middle_atmosphere/escape.py",
+        "atmosphere/thermal_column.py",
+        "shared/constants.py"
+      ],
+      "atmosphere/loss_response/fate.py": [
+        "atmosphere/loss_response/tides.py",
+        "shared/constants.py"
+      ],
+      "atmosphere/loss_response/gravity_waves.py": [
+        "atmosphere/loss_response/model.py",
+        "atmosphere/loss_response/oxygen.py",
+        "atmosphere/middle_atmosphere/run.py",
+        "shared/constants.py",
+        "shared/provenance.py"
+      ],
+      "atmosphere/loss_response/hydrogen.py": [
+        "atmosphere/loss_response/model.py",
+        "atmosphere/radiative_convective/thermodynamics.py",
+        "shared/constants.py"
+      ],
+      "atmosphere/loss_response/infrared.py": [
+        "atmosphere/middle_atmosphere/run.py",
+        "atmosphere/radiative_convective/ck.py",
+        "atmosphere/radiative_convective/spectroscopy.py",
+        "atmosphere/thermal_column.py",
+        "shared/constants.py"
+      ],
+      "atmosphere/loss_response/model.py": [
+        "atmosphere/loss_response/infrared.py",
+        "atmosphere/loss_response/tides.py",
+        "atmosphere/loss_response/traced.py",
+        "atmosphere/middle_atmosphere/escape.py",
+        "atmosphere/radiative_convective/thermodynamics.py",
+        "atmosphere/thermal_column.py",
+        "shared/constants.py"
+      ],
+      "atmosphere/loss_response/oxygen.py": [
+        "atmosphere/loss_response/absorption.py",
+        "atmosphere/loss_response/cycle.py",
+        "atmosphere/loss_response/exosphere.py",
+        "atmosphere/loss_response/gravity_waves.py",
+        "atmosphere/loss_response/model.py",
+        "atmosphere/loss_response/tides.py",
+        "atmosphere/loss_response/traced.py",
+        "atmosphere/middle_atmosphere/chemistry.py",
+        "atmosphere/middle_atmosphere/escape.py",
+        "atmosphere/middle_atmosphere/photolysis.py",
+        "atmosphere/middle_atmosphere/run.py",
+        "atmosphere/radiative_convective/climate.py",
+        "atmosphere/radiative_convective/thermodynamics.py",
+        "atmosphere/thermal_column.py",
+        "shared/constants.py",
+        "shared/provenance.py"
+      ],
+      "atmosphere/loss_response/tides.py": [
+        "shared/constants.py"
+      ],
+      "atmosphere/loss_response/traced.py": [
+        "atmosphere/loss_response/model.py",
+        "atmosphere/middle_atmosphere/escape.py"
+      ]
+    },
+    "paths_relative_to_terluna_and_lab_python": {
+      "atmosphere/loss_response/absorption.py": {
+        "terluna_sha256": "c0836c3a8eacb2951364dd44a45cbcb7b38c504dad74000987f738708d082a87",
+        "lab_sha256": null
+      },
+      "atmosphere/loss_response/cycle.py": {
+        "terluna_sha256": "7813588455f257c93bc34d7f99617e8d64f7cae31ec0840f60c3ffa0d5e51757",
+        "lab_sha256": null
+      },
+      "atmosphere/loss_response/exosphere.py": {
+        "terluna_sha256": "88f1cc78386d5a37b49d43dd79274e0f3d83eab2fc161b7fbbe3c91371434192",
+        "lab_sha256": null
+      },
+      "atmosphere/loss_response/fate.py": {
+        "terluna_sha256": "97fbea999b3f0e0681e289b0644eff43314a274450fb594c4a50ba9e9bae077c",
+        "lab_sha256": null
+      },
+      "atmosphere/loss_response/gravity_waves.py": {
+        "terluna_sha256": "8f496f5eb8515bdc4e267c2ff2ca6298ef7d1a22f639c92a50c183398469507c",
+        "lab_sha256": null
+      },
+      "atmosphere/loss_response/hydrogen.py": {
+        "terluna_sha256": "8d18ce3537813b07e860ecad602d153b47adcb421f2852b0fb301ff7237f535e",
+        "lab_sha256": null
+      },
+      "atmosphere/loss_response/infrared.py": {
+        "terluna_sha256": "cd6e8fb72e0f764ec1a71d572d3ded9cb266c63494e7837d52e4d673957f7a15",
+        "lab_sha256": null
+      },
+      "atmosphere/loss_response/model.py": {
+        "terluna_sha256": "289dd85b04b9132dad2b59868716c85561816f116fd15dfa26d2d06fde667cc4",
+        "lab_sha256": null
+      },
+      "atmosphere/loss_response/oxygen.py": {
+        "terluna_sha256": "65a4b4b4cb5bf4d8a9ff383153ca67f1e061b240537cb4bf1434a71182e2367d",
+        "lab_sha256": null
+      },
+      "atmosphere/loss_response/tides.py": {
+        "terluna_sha256": "c24f3996aa309f3c1ddd406b44fa2db376bb0449d05a9837177a0ccb157245a1",
+        "lab_sha256": null
+      },
+      "atmosphere/loss_response/traced.py": {
+        "terluna_sha256": "a3d523f256771daf2a58fe7a9f94d1b9111abd46c62723a4c1009dc19d49c36a",
+        "lab_sha256": null
+      },
+      "atmosphere/middle_atmosphere/chemistry.py": {
+        "terluna_sha256": "c7eb0ece06ef9fc181331fdf9c85db2afc0fcea1902d172b7ccbdb2fe00fd432",
+        "lab_sha256": "c7eb0ece06ef9fc181331fdf9c85db2afc0fcea1902d172b7ccbdb2fe00fd432"
+      },
+      "atmosphere/middle_atmosphere/escape.py": {
+        "terluna_sha256": "5571aa6a55a04bb3c188ff66fea1c7d42f10b0a57eca0ee87bff0ebe8e8e5f71",
+        "lab_sha256": null
+      },
+      "atmosphere/middle_atmosphere/fetch_inputs.py": {
+        "terluna_sha256": "ddd37b9945fa41d5a08ca4f212cd1f4df5977773492bb775a2d9bfb8db8e41cd",
+        "lab_sha256": "ddd37b9945fa41d5a08ca4f212cd1f4df5977773492bb775a2d9bfb8db8e41cd"
+      },
+      "atmosphere/middle_atmosphere/fetch_limb_inputs.py": {
+        "terluna_sha256": "0ed7a5d207186f2cac73adb7829529dff4ba38a2d54aa4c6590d538638dc74cf",
+        "lab_sha256": null
+      },
+      "atmosphere/middle_atmosphere/limb_heat.py": {
+        "terluna_sha256": "27cadfa54c367d41fc8fadfd88503812d9a50f78957b424e9fa2b52105e53430",
+        "lab_sha256": null
+      },
+      "atmosphere/middle_atmosphere/photolysis.py": {
+        "terluna_sha256": "95965ecee7883f488d51c19cc8ff41c282f4fb4d4ec4f9c4eea4f302770fa25a",
+        "lab_sha256": "95965ecee7883f488d51c19cc8ff41c282f4fb4d4ec4f9c4eea4f302770fa25a"
+      },
+      "atmosphere/middle_atmosphere/run.py": {
+        "terluna_sha256": "551829d244329d129d33b78eeffc61584f33311e7c5648a62f8e255295258acd",
+        "lab_sha256": "551829d244329d129d33b78eeffc61584f33311e7c5648a62f8e255295258acd"
+      },
+      "atmosphere/radiative_convective/ck.py": {
+        "terluna_sha256": "97abc1ae6ba32a06873e5a8855231d2f7ff1fc960ced50053640854d3bea1199",
+        "lab_sha256": "97abc1ae6ba32a06873e5a8855231d2f7ff1fc960ced50053640854d3bea1199"
+      },
+      "atmosphere/radiative_convective/climate.py": {
+        "terluna_sha256": "a74bf6fada62a9dc26e2e9edecc2c469d4f46fc3ff0eb1529fb43c5cfc46545f",
+        "lab_sha256": "a74bf6fada62a9dc26e2e9edecc2c469d4f46fc3ff0eb1529fb43c5cfc46545f"
+      },
+      "atmosphere/radiative_convective/spectroscopy.py": {
+        "terluna_sha256": "42df50591383ce4eb4769511de0654c8255fc08c2bf6abbaaf1ec00b14d98efc",
+        "lab_sha256": "42df50591383ce4eb4769511de0654c8255fc08c2bf6abbaaf1ec00b14d98efc"
+      },
+      "atmosphere/radiative_convective/thermodynamics.py": {
+        "terluna_sha256": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+        "lab_sha256": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f"
+      },
+      "atmosphere/thermal_column.py": {
+        "terluna_sha256": "644ad5c556840b06d45346d6680e3eaa8f3b953342953701a8b8abd2879de086",
+        "lab_sha256": null
+      },
+      "protection/spectra/annulus_film.py": {
+        "terluna_sha256": "b1875c48b858b227673e864e2f5172a195a23c9507b1b85c3c118f8a86781aa1",
+        "lab_sha256": "b1875c48b858b227673e864e2f5172a195a23c9507b1b85c3c118f8a86781aa1"
+      },
+      "shared/constants.py": {
+        "terluna_sha256": "d06f1ac00fa52b080a3d78eba7c10f7572c217d6607aa1f3d04842e18c6fccd4",
+        "lab_sha256": "0368e82a587d94ac1828a36f1a4c7f97d72f3803c531174c14f3fa1d2875d2c5"
+      },
+      "shared/external_inputs.py": {
+        "terluna_sha256": "5b3fdf8291091761a66c8340248155946d431ad3eb77d397c1e13a362d104057",
+        "lab_sha256": "5b3fdf8291091761a66c8340248155946d431ad3eb77d397c1e13a362d104057"
+      },
+      "shared/provenance.py": {
+        "terluna_sha256": "c59d32186d453a80992eb02203b644fe759aca869dc892d91af9aa74fd65c7f8",
+        "lab_sha256": "c59d32186d453a80992eb02203b644fe759aca869dc892d91af9aa74fd65c7f8"
+      }
+    },
+    "equal_imported_constants": [
+      "AU",
+      "AVOGADRO",
+      "BOLTZMANN",
+      "CLASSICAL_ELECTRON_RADIUS",
+      "EARTH_GM",
+      "EARTH_MOON_DISTANCE",
+      "EARTH_RADIUS",
+      "ELEMENTARY_CHARGE",
+      "MOON_GM",
+      "MOON_RADIUS",
+      "MOON_SURFACE_GRAVITY",
+      "PLANCK",
+      "SPEED_OF_LIGHT",
+      "STANDARD_GRAVITY",
+      "SUN_RADIUS",
+      "SYNODIC_MONTH_DAYS",
+      "VACUUM_PERMEABILITY"
+    ],
+    "other_comparisons": {
+      "atmosphere/middle_atmosphere/results/profiles/moon_1.2atm_titania_stack.csv": {
+        "terluna_sha256": "e7079c911c9e70c475dec5fd3c2eecdad7e5e9435e63a7b31c68c644cecc3605",
+        "lab_sha256": "e7079c911c9e70c475dec5fd3c2eecdad7e5e9435e63a7b31c68c644cecc3605"
+      },
+      "shared/constants.json": {
+        "terluna_sha256": "40e0efed795ed079810c8fcda113f01f14e554b35c2a10282e1817daffafdd72",
+        "lab_sha256": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6"
+      },
+      "protection/spectra/annulus_film.py": {
+        "terluna_sha256": "b1875c48b858b227673e864e2f5172a195a23c9507b1b85c3c118f8a86781aa1",
+        "lab_sha256": "b1875c48b858b227673e864e2f5172a195a23c9507b1b85c3c118f8a86781aa1"
+      },
+      "protection/spectra/annulus_film.json": {
+        "terluna_sha256": "328f6698a2f021cf81e55e1c4b7b2a3e64280f3b6d9ec8fac67f4d8008eba630",
+        "lab_sha256": "328f6698a2f021cf81e55e1c4b7b2a3e64280f3b6d9ec8fac67f4d8008eba630"
+      },
+      "protection/spectra/short_wave.py": {
+        "terluna_sha256": "c0b72e9b92e20c85f1c7c97d29cd1b8aaa75e8af08030c1ccf48a9295449414c",
+        "lab_sha256": "c0b72e9b92e20c85f1c7c97d29cd1b8aaa75e8af08030c1ccf48a9295449414c"
+      }
+    },
+    "lab_sha256": {
+      "python/atmosphere/waterworlds/balance.py": "07850bef1857435830437d6aba393c5a9239fadd9669ca67f04d036da35f94c6",
+      "python/atmosphere/waterworlds/body.py": "c6ded8aaaf425be9f572d2c7d4b50da754029ffeb2a955ea7af28130a225619c",
+      "python/atmosphere/waterworlds/escape.py": "bdc1d0ac906466201eab9fe558cbf1bdb9f20418017769bf5c6d535008cd96d9",
+      "python/atmosphere/waterworlds/comparison.py": "4bbfb0330ae4d023239560e4cce89f990eabcd0757b6642ea07cecec1b2d1b95",
+      "python/atmosphere/waterworlds/maps.py": "c05f5624144d544fb6c494aa82092edded92173faa1337f7dbb4e718d71a9d9c",
+      "python/atmosphere/waterworlds/steam.py": "b3fdfa418aa525923946da63e340778b26041cd5a63ce28f1b453284afdecc44",
+      "python/atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+      "lab/validation/steam_density.json": "1ef64dc663aea34142bf56b871c80fd525b22295529ebb51ed06632a6afb685d",
+      "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6",
+      "python/atmosphere/middle_atmosphere/inputs.json": "30e5b72a2130d70c4f893011bc848d8aa875f8ef8e74c07b85f09b1d23f8686a",
+      "python/atmosphere/tests/test_waterworlds.py": "56627d67435c63f5370ee120ac58888950a3f36067889336d69f71154a32d6d7",
+      "lab/data/manifest.toml": "7451f6bc9e9da4de7f051bb355cbdf20449989203ba4f1ea5e2ff77fa8edd1aa"
+    },
+    "terluna_sha256": {
+      "atmosphere/middle_atmosphere/results/escape_coupling.csv": "2a61ac2995f2cf501b580c435af5b7ccdf8e2f1caa6b165237b02428945e729c",
+      "atmosphere/middle_atmosphere/results/profiles/moon_1.2atm_titania_stack.csv": "e7079c911c9e70c475dec5fd3c2eecdad7e5e9435e63a7b31c68c644cecc3605",
+      "atmosphere/middle_atmosphere/results/middle_atmosphere.csv": "737ba1c558ff80ba8f9cb6e933973f280e59dd8b7b56e3db57dc10e3042725b4",
+      "atmosphere/middle_atmosphere/results/limb_heat.json": "6d98d6ebea30a208186e34fec8b5b06086cd47ecc2e9f0883ac2c02ff8c7cc6c",
+      "atmosphere/loss_response/results/solar_cycle.json": "6d01acfe35cd4cc9522c61645bcf70910bafe5856cb1448bdc7817f50dd5faa9",
+      "atmosphere/loss_response/results/hydrogen_escape.json": "7189734a6035706ba880b0f9a3ae4a0084729b3505bec14ac0fe8639ef3f65ea",
+      "atmosphere/loss_response/results/oxygen_escape.json": "94421fe229a148da18e85f11dfeb20c7346816f4a3e3fe831c8b78f1d4caf793",
+      "atmosphere/loss_response/results/loss_response.json": "647283106d3f36ccc008b113939a773f7ba35d17093c9db3b78e0f23b52cd194",
+      "atmosphere/middle_atmosphere/limb_inputs.json": "480fd664796bc49db5f4cd388e0c5ce79879524d6a6d35e25352d77c5b81b2c4",
+      "atmosphere/tests/test_thermal_column.py": "bb41d8ad0637a697da4b248f9308e7aff4158c70aadb5ec4adbbefe068138ce8",
+      "shared/constants.json": "40e0efed795ed079810c8fcda113f01f14e554b35c2a10282e1817daffafdd72"
+    },
+    "limb_files_sha256": {
+      "n.nff": "06024c69974137e7ed06fbe6c00e6ab1a88d86789f0cd16edfd5a765b6414c41",
+      "o.nff": "adb1540b11008383aaef0b8c4f5fb1a2bc5df14f3717ac4d58fc54fff92ba6cb",
+      "N2_0.1nm.txt": "075651a0beeb895f3492f7ad2ff0d2d2fdebafac5480e924c11358ab1c349e44",
+      "O2_0.1nm.txt": "fd18778356059ff8748442f05ecf955593286178e7ac29470cf0d23962c0e9db",
+      "O_0.1nm.txt": "2f92e3ec7be740d9703aac2d726b63be89fc8baed5fc7dfb50720a9ac995a4fc",
+      "fism2_xray_2008-04-10_2008-04-16.csv": "96967d52bf98aedb1adae5055b2d5cb64a680c9bebb20970b484f8d223a2578b",
+      "fism2_xray_2001-05_2002-04.csv": "dc924e1a1f10af0b5ce4c0b6b126b3db3c47e8b22197ceda99634c212e74bb0b",
+      "fism2_xray_2013-10_2014-09.csv": "83045e70177d59623c3630646530ea0f9d5200c681198b183647d574d14e70f8",
+      "fism2_xray_2024-04_2025-03.csv": "e02f8e7a70f3c32cc77113ef62fbae235b5e831e40b8b2ff138cc0974a285f93",
+      "fism2_band_0-0.5nm_1996-08_2025-12.csv": "12d0120959907cfa5b4686c2c70e977fa44f1e1976360e3bffab946cbd742635",
+      "fism2_band_0-0.5nm_1947-02_1996-07.csv": "2ee4f37ec10a183ee44196027a16618aea9d8ad3a93bfe70458a9ebe3f89faeb",
+      "fism2_band_0.5-1nm_1996-08_2025-12.csv": "4cc67a6044b87866f83536c2081c900c9a724d617a39d7ed1700315451e9afad",
+      "fism2_band_0.5-1nm_1947-02_1996-07.csv": "821d4fba343a7a59255ec109943e3c9f1e4a70751d03c849626b3b4d35711bf8",
+      "fism2_band_1-2nm_1996-08_2025-12.csv": "2448225eb7c9018bf5392c3389a57f7134e41a441c15700a60c9ea4c8bb68111",
+      "fism2_band_1-2nm_1947-02_1996-07.csv": "1bd70a856185475b448b719bf12276bf2c1f6eeccd3708a5e87ac1f258ca19dc",
+      "fism2_band_2-5nm_1996-08_2025-12.csv": "b62f814313f3bf8c0a5d82973ce6bd99a341c69ef0cd9bfd00d4704a0d695896",
+      "fism2_band_2-5nm_1947-02_1996-07.csv": "e5f6f39b0ca818f24acd5e113d66d0d0a933320ee578730b373e072e855aa33b",
+      "fism2_band_5-10nm_1996-08_2025-12.csv": "cac0d52ee25640e7c0d95131434e32cf94fff4017ba0a221727016f66e9c1f14",
+      "fism2_band_5-10nm_1947-02_1996-07.csv": "93d66ba26b7b035e4397eedb1684fb2f6036d3fee97f99aa0c1bae631382b424",
+      "fism2_band_10-30nm_1996-08_2025-12.csv": "7bace74a3de0c909e6930cfffaad3e376b3e5102af2a7da28cb963ed58b6c786",
+      "fism2_band_10-30nm_1947-02_1996-07.csv": "77bfbc673b1512413b6999d583f16e9ff7e957623b1238a8a85ed515f633f5c6",
+      "fism2_band_30-50nm_1996-08_2025-12.csv": "5c10a79d17f80a4dc94e91d59d469f37d3f173be3c3ba6452961379fc014f3f0",
+      "fism2_band_30-50nm_1947-02_1996-07.csv": "1cdafee67ebac181cb390c7a0e7f62654592ab112e8d33b6085fac23024e1de6",
+      "fism2_band_50-80nm_1996-08_2025-12.csv": "3322b8dd517a8a5e027a69c5931f6ca68f2c20f83581107b79ba89719c18f5f8",
+      "fism2_band_50-80nm_1947-02_1996-07.csv": "199ae4dbb70da793e179f2c449077ff12f71fef5c8f9f71e7badd3eb4bf316af",
+      "fism2_band_80-102.7nm_1996-08_2025-12.csv": "5a56bb828e566c30b833d4a82f84e6a6ed068cef748cfaa010e13d98effad76e",
+      "fism2_band_80-102.7nm_1947-02_1996-07.csv": "0bee92e31a41a6b2991aed85bfcec558f60585746534c49231292c7dd9036e83",
+      "fism2_band_102.7-121nm_1996-08_2025-12.csv": "6c0a56e0f2f883dc75a82e157320582022aad21099a25719f3c7a6d3962d613f",
+      "fism2_band_102.7-121nm_1947-02_1996-07.csv": "d76d1f959cd2fa2cf9c8108d0bf2ecd4e578c63d60f73d43173e193d1ca81195",
+      "fism2_band_121-122nm_1996-08_2025-12.csv": "2e121ebc8b5d098dfef8f6b4703719c1c0e2f7dd1ee249d0c9c175ae5dd4e204",
+      "fism2_band_121-122nm_1947-02_1996-07.csv": "64c292eaca88d62b9ae3602930ddaedbdfe8553dc7df3d259d12a49e3e25a514",
+      "fism2_band_122-130nm_1996-08_2025-12.csv": "ce66fe7042ff4ac243bb49bb7789df12965f1d4df6fc3ff6356dd44b11bb9f4e",
+      "fism2_band_122-130nm_1947-02_1996-07.csv": "7d725748a290642473f78835fc8c436ee1a1466252fa4cf3902711d1788183f9",
+      "fism2_band_130-150nm_1996-08_2025-12.csv": "76aab71623fe8613f1a8852153b9838079a6bb4a43fb8a981b64c673c9a332e6",
+      "fism2_band_130-150nm_1947-02_1996-07.csv": "99fbc26d476090cc5981e4755961c9de22e3e4598e1cd27584e4314eda7eaf17",
+      "fism2_band_150-160nm_1996-08_2025-12.csv": "7e928551bf0d69153d80194b7dc506e01bdcd6be37f549f82b35f6399bf1ceb3",
+      "fism2_band_150-160nm_1947-02_1996-07.csv": "7d601ff0bdf46af510d89b13b27dde68205af98b276e64b7d5fc8c9b3ee927a4",
+      "fism2_band_160-175nm_1996-08_2025-12.csv": "f1c041182535ced34b4df3052b5198054e5808ac57a4e902265de3409b66b924",
+      "fism2_band_160-175nm_1947-02_1996-07.csv": "3fb6814d8e3558ed51e4b31cbf69646ff0561ec5f1689ecd0eb60d237aeea45c"
+    },
+    "previous_record": "agents/steam_density_20261213_0GnmWWED/suite.json",
+    "previous_sha256": "2e64d408bead439fea073962a5ca9c2d405680c4cb9e289d73b12b893c586b30"
+  },
+  "archive": "steam_escape_review_20261213_77BzBL1r",
+  "archive_files_sha256": {
+    "audit.py": "af090cf60c21b383707a3f66d7c7ce7fd83b89c8f7945e423cf263b0b0443baf",
+    "budget.py": "f8b5fe3f5c3e33d221a16fc83a6ea5eec70edb73aac4da48cd779545a8ee69f2",
+    "cycles.py": "ef387218acbb9e1e3275c546fcae87001a5b9f526428feda94f5683aa5e7ebd3",
+    "extract.py": "723ce480ede24b92e5460aafb74880416fdcade749e02538ea4a2fbc4d23674e",
+    "audit.json": "ebc339bcd612f0b56262f9b785074d5a010e639c195d2bb56ad873dfaa86b80c",
+    "cycles.json": "396652b10a4bb49b52e6666c75dab1de3e4de5e58dc17e648cd9d25311eb10a5",
+    "budget.json": "ad79aafe8c9a9705d76c81441cb36f5bb0b3742adda079d2935d606bbc6452f9"
+  }
+}

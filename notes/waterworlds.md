@@ -500,6 +500,20 @@ image columns between 302.7 and 323.2 K. Tracking the curve and
 excluding the lettering from the image gave identical readings and
 preserved the comparison at every sampled temperature on the 5 K grid.
 
+## Heating the steam wind
+
+At 440 K and 2.3 m/s² the fit to the published curves increases the
+escape rate by a factor of 27,300 relative to equation 9 as printed.
+In the [review of atmospheric escape](../lab/design/steam_escape.md),
+lifting intact water at the rate that exhausts the inventory in a
+billion years costs 0.301 W/m² against gravity. At the fitted orbit,
+0.95679 astronomical units from the Sun, a disk of the planet's radius
+intercepts an average of 0.00128 W/m² below 121 nm per unit planetary
+surface area over April 1954 to November 2019. The power available to
+the wind depends on the extent of the absorbing gas and the heat
+supplied by the lower atmosphere. Loss of hydrogen after water breaks
+apart requires a separate budget for hydrogen and oxygen.
+
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below

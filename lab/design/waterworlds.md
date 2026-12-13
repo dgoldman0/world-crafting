@@ -68,6 +68,14 @@ curves of its Figures 2 to 5. They set aside carbon dioxide's cycling, ocean che
 dynamics, treat clouds through the albedo alone and the stars as blackbodies, and name more detailed escape and
 three-dimensional cloud models as further work (Sections 2.1, 2.3, 4.1 and 4.3).
 
+The [escape review](steam_escape.md) compared the gravitational work
+at the fitted billion-year loss rate with solar heating. At 2.3 m/s²
+and 0.95679 astronomical units, lifting intact water from the ocean
+requires 0.301 W/m². Sunlight below 121 nm intercepted over a disk
+of the planet's radius supplies 0.00128 W/m² per unit planetary
+surface area at the 1954–2019 mean. The first proposed test for stage
+10 estimates the heat the rising gas would need from below.
+
 ## The worlds
 
 | Parameter | Values | Basis |
