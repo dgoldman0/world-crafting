@@ -1,0 +1,209 @@
+--- a/src/solve2.F
++++ b/src/solve2.F
+@@ -75,4 +75,121 @@
+   CONTAINS
+
++  subroutine packet_air(base,step,x,y,z,air,mass)
++    ! Outgoing dry-air mass through six faces. The first face in x and y is the periodic seam.
++    ! base and mass are the initial and transported carrier in units of the nominal cell volume.
++    implicit none
++    real(8), intent(in) :: base(:),step(:,:)
++    real, intent(in) :: x(:,:,:),y(:,:,:),z(:,:,:)
++    real(8), intent(out) :: air(0:,:,:,:),mass(:,:,:)
++    integer :: i,j,k,nx,ny,nz
++    real(8) :: a(6)
++    nx=size(mass,1)
++    ny=size(mass,2)
++    nz=size(mass,3)
++    !$omp parallel do private(i,j,k,a)
++    do k=1,nz
++      do j=1,ny
++        do i=1,nx
++          call outgoing(nx,ny,nz,i,j,k,x,y,z,step(:,k),a)
++          air(1:6,i,j,k)=a*(base(k)/max(base(k),sum(a)/(1.d0-1.d-6)))
++          air(0,i,j,k)=base(k)-sum(air(1:6,i,j,k))
++        enddo
++      enddo
++    enddo
++    !$omp parallel do private(i,j,k)
++    do k=1,nz
++      do j=1,ny
++        do i=1,nx
++          mass(i,j,k)=receive(nx,ny,nz,i,j,k,air)
++        enddo
++      enddo
++    enddo
++  end subroutine packet_air
++
++  pure subroutine outgoing(nx,ny,nz,i,j,k,x,y,z,h,a)
++    implicit none
++    integer, intent(in) :: nx,ny,nz,i,j,k
++    real, intent(in) :: x(:,:,:),y(:,:,:),z(:,:,:)
++    real(8), intent(in) :: h(3)
++    real(8), intent(out) :: a(6)
++    a(1)=h(1)*max(0.,-x(i,j,k))
++    a(2)=h(1)*max(0.,x(merge(i+1,1,i<nx),j,k))
++    a(3)=h(2)*max(0.,-y(i,j,k))
++    a(4)=h(2)*max(0.,y(i,merge(j+1,1,j<ny),k))
++    a(5:6)=0.d0
++    if(k>1) a(5)=h(3)*max(0.,-z(i,j,k))
++    if(k<nz) a(6)=h(3)*max(0.,z(i,j,k+1))
++  end subroutine outgoing
++
++  pure real(8) function receive(nx,ny,nz,i,j,k,a)
++    implicit none
++    integer, intent(in) :: nx,ny,nz,i,j,k
++    real(8), intent(in) :: a(0:,:,:,:)
++    receive=a(0,i,j,k)+a(2,merge(i-1,nx,i>1),j,k)+a(1,merge(i+1,1,i<nx),j,k) &
++                       +a(4,i,merge(j-1,ny,j>1),k)+a(3,i,merge(j+1,1,j<ny),k)
++    if(k>1) receive=receive+a(6,i,j,k-1)
++    if(k<nz) receive=receive+a(5,i,j,k+1)
++  end function receive
++
++  subroutine packet_flux(base,step,x,y,z,q,air,move)
++    ! WENO supplies candidate condensate fluxes. All faces share one donor budget.
++    ! move is the carrier mass whose donor mixing ratio gives the transported amount.
++    implicit none
++    real(8), intent(in) :: base(:),step(:,:),air(0:,:,:,:)
++    real, intent(in) :: x(:,:,:),y(:,:,:),z(:,:,:),q(:,:,:)
++    real(8), intent(out) :: move(0:,:,:,:)
++    integer :: i,j,k,nx,ny,nz
++    real(8) :: a(6),scale
++    nx=size(q,1)
++    ny=size(q,2)
++    nz=size(q,3)
++    !$omp parallel do private(i,j,k,a,scale)
++    do k=1,nz
++      do j=1,ny
++        do i=1,nx
++          if(q(i,j,k)>0.)then
++            call outgoing(nx,ny,nz,i,j,k,x,y,z,step(:,k),a)
++            where(air(1:6,i,j,k)==0.d0) a=0.d0
++            scale=base(k)/max(base(k)*q(i,j,k),sum(a)/(1.d0-1.d-6))
++            move(1:6,i,j,k)=a*scale
++            move(0,i,j,k)=base(k)-sum(move(1:6,i,j,k))
++          else
++            ! A number or volume tracer alone follows the dry air.
++            move(:,i,j,k)=air(:,i,j,k)
++          endif
++        enddo
++      enddo
++    enddo
++  end subroutine packet_flux
++
++  subroutine packet_apply(mass,move,src,dst)
++    ! The same nonnegative coefficients transfer mass, count and, for graupel, volume.
++    implicit none
++    real(8), intent(in) :: mass(:,:,:),move(0:,:,:,:)
++    real, intent(in) :: src(:,:,:)
++    real, intent(out) :: dst(:,:,:)
++    integer :: i,j,k,nx,ny,nz,im,ip,jm,jp
++    real(8) :: value
++    nx=size(mass,1)
++    ny=size(mass,2)
++    nz=size(mass,3)
++    !$omp parallel do private(i,j,k,im,ip,jm,jp,value)
++    do k=1,nz
++      do j=1,ny
++        jm=merge(j-1,ny,j>1)
++        jp=merge(j+1,1,j<ny)
++        do i=1,nx
++          im=merge(i-1,nx,i>1)
++          ip=merge(i+1,1,i<nx)
++          value=move(0,i,j,k)*src(i,j,k)+move(2,im,j,k)*src(im,j,k)+move(1,ip,j,k)*src(ip,j,k) &
++                 +move(4,i,jm,k)*src(i,jm,k)+move(3,i,jp,k)*src(i,jp,k)
++          if(k>1) value=value+move(6,i,j,k-1)*src(i,j,k-1)
++          if(k<nz) value=value+move(5,i,j,k+1)*src(i,j,k+1)
++          dst(i,j,k)=real(value/mass(i,j,k))
++        enddo
++      enddo
++    enddo
++  end subroutine packet_apply
++
+       subroutine solve2(nstep,                                       &
+                    dt,dtlast,mtime,dbldt,mass1,mass2,                &
+@@ -133,4 +250,7 @@
+       use bc_module, only : bcp,bcs,bcu,bcv,bcw,bcwsfc,bc2d,radbcew4,radbcns4
+       use adv_module, only : advs,advu,advv,advw
++      use adv_routines, only : hadv_weno5,vadv_weno5
++      use index_module, only : j_c=>lc,j_r=>lr,j_i=>li,j_s=>ls,j_g=>lgh, &
++                              j_nc=>lnc,j_nr=>lnr,j_ni=>lni,j_ns=>lns,j_ng=>lnh,j_vol=>lvh
+       use sound_module, only : sound
+       use sounde_module, only : sounde
+@@ -280,4 +400,6 @@
+       integer :: i,j,k,n,nrk,bflag,pdef,diffit,k1,k2,ii
+       integer :: reqc
++      logical :: joint
++      integer :: water_ids(5),count_ids(5)
+
+       real :: delqv,delpi,delth,delt,fac,epsd,dheat,dz1,xs
+@@ -1536,5 +1658,62 @@
+   IF(imoist.eq.1)THEN
+
++    ! Optional lunar NSSL study. Couple the final transport stage before the physics sources.
++    joint = nrk==nrkmax .and. ptype==26
++    if(joint)then
++#ifdef MPI
++      error stop 'joint transport requires a single periodic domain'
++#endif
++      if(terrain_flag .or. do_ib .or. axisymm/=0 .or. stretch_x/=0 .or. stretch_y/=0 .or. &
++         any([wbc,ebc,sbc,nbc]/=1) .or. idiff/=0 .or. dolsw .or. psolver/=3 .or. eqtset/=2 .or. &
++         advwenos/=2 .or. weno_order/=5 .or. nssl_3moment .or. .not.nssl_density_on) &
++         error stop 'unsupported configuration for joint transport'
++      water_ids=[j_c,j_r,j_i,j_s,j_g]
++      count_ids=[j_nc,j_nr,j_ni,j_ns,j_ng]
++      if(j_c/=nqc .or. minval([water_ids,count_ids,j_vol])<2 .or. &
++         maxval([water_ids,count_ids,j_vol])>numq) error stop 'invalid NSSL indices'
++      block
++        integer :: species,tracer,member,bundle(3)
++        real(8) :: base(nk),step(3,nk)
++        real(8), allocatable :: air(:,:,:,:),move(:,:,:,:),carrier(:,:,:)
++        allocate(air(0:6,ni,nj,nk),move(0:6,ni,nj,nk),carrier(ni,nj,nk))
++        do k=1,nk
++          base(k)=dble(rho0(1,1,k))*rmh(1,1,k)
++          step(:,k)=dble(dt)*[dble(rdx)*rmh(1,1,k),dble(rdy)*rmh(1,1,k),dble(rdz)]
++        enddo
++        call packet_air(base,step,rru(1:ni,1:nj,1:nk),rrv(1:ni,1:nj,1:nk),rrw(1:ni,1:nj,1:nk),air,carrier)
++        do species=1,5
++          tracer=water_ids(species)
++          weps=qmag(tracer)*epsilon
++          call hadv_weno5(1,ni,nj,nk,c1,c2,rru,rrv,dum4,dum5,q3d(ib,jb,kb,tracer),1,weps)
++          call vadv_weno5(1,ni,nj,nk,c1,c2,rrw,dum6,q3d(ib,jb,kb,tracer),1,1,weps)
++          call packet_flux(base,step,dum4(1:ni,1:nj,1:nk),dum5(1:ni,1:nj,1:nk),dum6(1:ni,1:nj,1:nk), &
++                           qa(1:ni,1:nj,1:nk,tracer),air,move)
++          bundle=[tracer,count_ids(species),j_vol]
++          do member=1,merge(3,2,species==5)
++            n=bundle(member)
++            call packet_apply(carrier,move,qa(1:ni,1:nj,1:nk,n),q3d(1:ni,1:nj,1:nk,n))
++            ! The temporary cloud tendency used in the pressure solve cancels here.
++            !$omp parallel do private(i,j,k)
++            do k=1,nk
++              do j=1,nj
++                do i=1,ni
++                  if(n==nqc)then
++                    q3d(i,j,k,n)=q3d(i,j,k,n)+dt*(qten(i,j,k,n)-qcten(i,j,k))
++                  else
++                    q3d(i,j,k,n)=q3d(i,j,k,n)+dt*qten(i,j,k,n)
++                  endif
++                  if(abs(q3d(i,j,k,n))<smeps) q3d(i,j,k,n)=0.
++                enddo
++              enddo
++            enddo
++          enddo
++        enddo
++      end block
++    endif
++
+     DO n=1,numq
++      if(joint)then
++        if(any(water_ids==n) .or. any(count_ids==n) .or. n==j_vol) cycle
++      endif
+
+       bflag=0
+@@ -1676,5 +1855,5 @@
+             q3d(i,j,k,nqv)=q3d(i,j,k,nqv)-dt*qvten(i,j,k)
+             qvten(i,j,k)=q3d(i,j,k,nqv)
+-            q3d(i,j,k,nqc)=q3d(i,j,k,nqc)-dt*qcten(i,j,k)
++            if(.not.joint) q3d(i,j,k,nqc)=q3d(i,j,k,nqc)-dt*qcten(i,j,k)
+             qcten(i,j,k)=q3d(i,j,k,nqc)
+           enddo

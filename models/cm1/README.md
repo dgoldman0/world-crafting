@@ -1252,6 +1252,88 @@ stands 6.8 ± 3.0 W/m² lower. The lunar run stood short of equilibrium at 420 d
 unaccounted for, cause unread (`notes/defect_log.md`, C32). NSSL's nonspherical exponents and its ice controls stay
 unrun in such a box.
 
+### Retaining condensate at the number cutoff (optional study after patch 15)
+
+Applied after the lab series at the CM1 root with `patch -p1 -F0` while remaining absent from the standard build,
+[the trial patch](patches/studies/retain-condensate.patch) modifies `ziegfall1d` for the two-moment branch with
+`ipconc0 = 5` and no hail for species with a number field and no third moment, where the standard check on particle
+counts can transfer the full condensate mass to vapor during settling at unchanged temperature.
+
+For positive mass below the species threshold, the trial excludes particles from the local fall-speed calculation
+while retaining both mass and number in the stored fields. At or above that threshold, any count at or below the
+cutoff is replaced in both arrays by the larger of the next representable value above the cutoff and
+ρq/(ρ₀Vₘₐₓ), where ρ is air density, q is condensate mass per unit mass of dry air, ρ₀ is the reference particle
+density, and Vₘₐₓ is the species' maximum particle volume. That estimate creates particles at fixed mass and bases
+its lower bound on reference density (even for graupel whose density varies); because a ten-day replay of the
+original run traced most of the vaporization energy to rain conversions following negative counts zeroed by
+positivity adjustment after the final scalar update, this post-transport trial precedes the two transport experiments
+below that trace count loss back to mass flux and boundary-layer exchange.
+
+The patch check verifies the resulting source digest, while the
+[compiled cell test](../../python/climate/tests/test_nssl_number_repair.py) checks original and modified loops at the
+mass and number cutoffs as well as outside the selected branch, and the
+[Open Moon comparisons](../../lab/design/open_moon_trials.md) document recorded cells, two time-step ceilings, and
+two 60-day integrations under lunar gravity.
+
+### Joint transport of condensate and particle number (two optional studies after patch 15)
+
+Both optional compile-time patches stay outside the standard series and target the two-moment NSSL scheme with
+graupel density and no hail (`ptype = 26`): apply [joint-transport.patch](patches/studies/joint-transport.patch) at
+the CM1 root with `patch -p1 -F0` after the lab series, then for the second experiment apply
+[cloud-mixing.patch](patches/studies/cloud-mixing.patch) immediately afterwards and rebuild from clean source.
+Although the separate condensate-retention trial can accompany the first patch, the run combining both transport
+patches retains CM1's original settling rule.
+
+In the last Runge–Kutta stage, fifth-order weighted essentially nonoscillatory reconstruction supplies candidate face
+mass fluxes so each cell exports condensate only with outgoing air; whenever its six exports together exceed 0.999999
+of initial mass, a single scale factor caps them at that limit and each export transfers the same fraction of initial
+number (and volume for graupel), giving donor-cell accuracy for the within-species ratio while advecting count or
+volume in zero-mass cells with the air. Although this step preserves consistent inputs up to rounding, any missing
+count present at entry remains separate.
+
+Using CM1's base density times relative layer thickness as the initial carrier—with dry mass transfers obeying their
+own six-face limit—and dividing incoming plus retained particle totals by the new carrier preserves uniform
+concentrations in divergent flow, a metric that differs from summing mixing ratios under initial weights at both
+times. That carrier stays local to transport while CM1 computes thermodynamic density separately and leaves earlier
+stages, vapor, the pressure solve, and subsequent microphysics unchanged.
+
+Reading interior diffusivities, face and cell densities, and grid metrics from the latest simple boundary-layer call,
+the second patch applies the same fully implicit tridiagonal solve after advection to mix mass and number for both
+cloud droplets and cloud ice across closed upper and lower faces—altering their boundary condition relative to the
+study's standard `bcturbs = 2` while conserving moments under the boundary layer's density and layer thickness. The
+final update verifies both the step and earlier source tendencies before replacing them, leaving the optional
+`output_pblten` diagnostic (disabled in the runs) pointing at the preliminary tendencies.
+
+Tested on a single flat, horizontally uniform, periodic domain with stretched vertical spacing, OpenMP, pressure
+solver 3, equation set 2, and fifth-order WENO advection—plus `cm1setup = 2`, `ipbl = 2`, `ipbl2_per_mass = 1`,
+`doimpl = 1`, and `cuparam = 0` for mixing—the [compiled tests](../../python/climate/tests/test_joint_transport.py)
+exercise face directions, the periodic seam, shared donor limits, uniform tracers, unequal layer weights, and an
+independent matrix solve while the patch checks verify the Fortran sources and build dependency. The
+[numerical study](../../lab/design/open_moon_transport.md) separates those checks from full-step energy and water
+budgets, time-step sensitivity, and cloud-field adjustment.
+
+### Retaining temperature increments through pressure adjustment (optional study)
+
+Applied after the condensate, joint transport, and mixing trials with `patch -p1 -F0` at the CM1 root while leaving
+the production series untouched, [the temperature return patch](patches/studies/temperature-return.patch) operates
+under graupel microphysics (`ptype=26`) and mass-conserving pressure calculation (`eqtset=2`), halting on any other
+selection in that family.
+
+Where the National Severe Storms Laboratory scheme twice adds an increment directly to full potential temperature,
+the trial accumulates the lost precision per active cell in a double-precision array for that call. The driver then
+applies the stored change plus the retained remainder to base plus perturbation potential temperature, computes new
+pressure and pressure factor in double precision, and divides target temperature by base plus **stored** perturbation
+pressure factor to return the updated potential-temperature perturbation while keeping pressure, returned
+perturbations, and vapor at CM1's original storage precision.
+
+Because the original thresholds on rounded temperature and vapor changes still govern which cells take this update,
+skipped increments remain possible, and a paired experiment would isolate the joint effect of increment retention,
+split-input reconstruction, and pressure arithmetic while a separate pressure probe compares returned against target
+temperatures in evaluated cells and pre-adjustment values in skipped ones. Both patched source digests are verified
+against the pinned tree; although the planned comparison targeted a 32 by 32 by 61 grid using the six restart streams
+and microphysical probes of the day 830 trials, both exploratory integrations ended short of the common comparison
+interval, leaving the heat-residual change unmeasured.
+
 ## Settings of the lunar cases
 
 The Rayleigh damping rate `rdalpha` = (g/9.81)/300 s⁻¹ and the boundary-layer scheme's asymptotic

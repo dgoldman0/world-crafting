@@ -149,7 +149,7 @@ corrected there. The companion note `verification_record.md` describes the check
 | C29 | GCM cloud readings (the lab's) | The cloud's shortwave effect is formed as an interval mean less a record of one instant a day: PlaSim writes its clear-sky fluxes (codes 101 to 107) at the output step and its all-sky fluxes as means over the output interval | 12-03, `lab` 42565d6 | None; proposed: accumulate the clear-sky fluxes over the output interval, or read hourly records | Nine fixed-sea Earth runs: the records' clear sky reflects 47.6 W/m² where an estimate of the day's mean holds 51.9, so the shortwave effect reads 4.2 to 4.3 W/m² too strong; sections 11, 16 and 17 of the gap series share the definition | Open | L |
 | C30 | The lab's reader of a run's state (`longwave_state.nearest_renewal`, `record_states`) | Where the renewal of the held humidity (A10) nearest a mean record's last step falls before that step, the reader took the record's own field as that renewal's. PlaSim adds the held field to a record's sum at every step ahead of the write, so a renewal `a` steps before the step fills `a` of the record's NSTPW − 1 steps and NSTPW − 1 − `a` of the record after's | 12-10, `lab-clear-sky-response` f7e99f8 | The record after on either side of the step; no switch | Open Moon records read with `within = 3`: the copy stood +0.61 and +0.65 W/m² from code 104 in years 1 and 10 of `nofactors_dyn`, +86 and +73 W/m² in each year's first record, where the record after gives −0.06 and −0.06 W/m²; the Earth control's readings took the record after already, and the lunar tables stand on own-step snapshots | Fixed in the lab | L |
 | C31 | PlaSim, curved-air patch (07); CM1's twilight build | The curved air's longwave escape follows the column by each layer's own temperature to the fourth power, at the design column's absorbers and heights. On a cooled, drier column the ledger's own arithmetic moves the escape between layers: the upper layers lose it faster than their fourth powers and the low layers and the ground gain it | 12-10, `lab-curved-escape` 61265f5 | None; the sum keeps its fourth power by the reading's rules. A form by layer is an option: a second pair of rows or a row of exponents | `nofactors_dyn`, years 1 to 10, mean columns: the sum falls 3.01 W/m² by the ledger and 2.74 by the scaling; the three layers above σ 0.26 keep 1.12 W/m² more escape in the model than the ledger gives, the layers from σ 0.74 down with the ground 0.66 W/m² less | Open | L |
-| C32 | CM1 r22.0, stock NSSL at the Moon's gravity (the lab's patch 15, `nssl_gscale = 1`) | A lunar box's heat budget stays open: the air's storage exceeds its radiative heating, the surface's sensible heat and the rain's latent heat by 14 to 24 W/m² in each 60-day window of 420 days, where the same box under Morrison and the Earth-gravity box under NSSL leave 2 to 3 W/m² | 12-11, the results of cold-cloud Step 3 (`lab/design/cold_cloud_step3.md`, section 12) | None; the cause is unread | The lunar NSSL run warmed 1.5 to 4.3 K above its twin and stood short of equilibrium at 420 days; NSSL's D in Step 3's verdict is taken from it | Open; found in one run's output, with no source read | L |
+| C32 | CM1 r22.0, stock NSSL at the Moon's gravity (the lab's patch 15, `nssl_gscale = 1`) | A lunar box's heat budget stays open: the air's storage exceeds its radiative heating, the surface's sensible heat and the rain's latent heat by 14 to 24 W/m² in each 60-day window of 420 days, where the same box under Morrison and the Earth-gravity box under NSSL leave 2 to 3 W/m² | 12-11, the results of cold-cloud Step 3 (`lab/design/cold_cloud_step3.md`, section 12) | In a ten-day replay, settling returned 0.321 mm/day to vapor at unchanged temperature | The lunar NSSL run warmed 1.5 to 4.3 K above its twin and stood short of equilibrium at 420 days; NSSL's D in Step 3's verdict is taken from it | Open in the standard series. The joint transport and mixing trial passed all nine criteria at day 830. In the [additional tests](../lab/design/open_moon_columns.md#transport-across-grids-steps-and-temperatures), particle counts stayed positive at or above 10⁻⁸ kg/kg in the sampled cells. The ten-day heat excess after day 830 rose from 0.343 to 1.068 W/m² as the step ceiling fell from 120 to 30 s | L |
 
 ## (a) Upstream defects exposed by the adaptation
 
@@ -2846,14 +2846,44 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   water's residual, evaporation less rain, is 0.41 W/m², so a missed rain leaves the heat unexplained.
 - **Found** on 2026-12-11 in the results of cold-cloud Step 3 (`lab/design/cold_cloud_step3.md`, section 12;
   `lab/validation/cold_cloud_rce.json`, `equilibrium.heat_budget`), by arithmetic on the committed reader's values
-  and on CM1's domain means. No source was read for it and no run tests it.
+  and on CM1's domain means. The first estimate used the archived quantities alone.
 - **Effect.** The run warmed 1.5 to 4.3 K above its twin at equal pressure from the sea to 300 hPa, where
   Morrison's pair agrees within 0.65 K, and stood short of equilibrium at its longest through the energy part
   alone. NSSL's D in Step 3's verdict is taken from it. In the same run the step fell below a quarter of its ceiling
   in 11 of 317,013 steps, and thin cloud reached the Rayleigh layer.
-- **Fix and status.** None; open. Three candidates stand untested: stock NSSL's heating at low gravity, patch
-  15's scaling, and the step of 120 s. A reading of NSSL's source beside CM1's budget output, half a day, would
-  name which to test.
+- **Follow-up, 11 December 2026.** Separating single-step potential-temperature and vapor tendencies from a time
+  integral in the [stored tendencies and source reading](../lab/design/settled_climate.md#3-the-two-effects-of-cloud)
+  under equation set 2 gave a diagnostic microphysical heating excess over vapor conversion of +7.91 W/m² in lunar
+  NSSL (+4.89 W/m² between 258.15 and 273.15 K), against −1.74 W/m² in lunar Morrison and −0.64 W/m² in
+  Earth-gravity NSSL; because fusion and sparse sampling contribute to that diagnostic, its value stays distinct from
+  the 16.60 W/m² residual.
+- **Direct tests, 11 December 2026.** Integrating heat and mass at every step in the
+  [replays of days 410–420](../lab/design/open_moon_budgets.md#2-cloud-radiation-and-heat) yielded a ten-day heat
+  excess beyond vapor conversion and fusion of 9.08 W/m² at the 120 s limit (with 0.05 W/m² from pressure updates)
+  and 0.64 W/m² at a 60 s limit (0.10 W/m² from pressure updates). At 120 s, the mass-or-number check at line 8615
+  of `module_mp_nssl_2mom.F` inside `sediment1d` returned 0.321 mm/day of condensate to vapor at unchanged
+  temperature—adding 8.79 W/m² of vaporization energy, 99.3% of it from rain and droplets whose mass stayed above
+  threshold while their count triggered the cutoff—whereas shortening the step to 60 s cut that return to
+  0.00953 mm/day (0.260 W/m² including frozen species) while altering cloud and rain.
+- **Trial of 11 December 2026.** Across [paired continuations over days 410–470](../lab/design/open_moon_trials.md),
+  an optional two-moment graupel patch retaining condensate mass and assigning a minimum particle count preserved the
+  selected mass across all 301,185 recorded calls at or above 10⁻⁸ kg/kg; a second days 410–420 replay traced 4,998
+  rain transfers (7.643 of the 8.786 W/m² in selected calls) to positive counts driven negative during scalar
+  transport and then zeroed by positivity adjustment. Over 60 days the patch eliminated the original 11.67 W/m²
+  settling vaporization transfer, cutting microphysical heat excess from 12.02 to 0.29 W/m², the original column
+  diagnostic from +14.71 to +0.18 W/m², and the evaporation-weighted trend residual from +15.13 to +1.31 W/m², yet
+  cooled the column below cloud top at −19.50 W/m² so eight of nine equilibrium tests exceeded their limits.
+- **Transport trial of 12 December 2026.** Because [joint advection](../lab/design/open_moon_transport.md) of all
+  five species and their counts still left droplet mass mixing separately from number in the boundary layer, applying
+  the same implicit mixing operator to cloud mass and number with zero exterior cloud flux cut settling vaporization
+  energy to 7.08e-07 W/m² over days 410–470 under CM1's standard settling rule, giving a microphysical excess of
+  +0.288 W/m², a column residual of −0.950 W/m², and a trend residual of +1.229 W/m². That joint-mixing run passed
+  all nine equilibrium criteria at day 830, while joint advection paired with the minimum-count rule passed all nine
+  at day 710.
+- **Fix and status.** Open for the standard series: these experiments test optional patches inside a single periodic
+  box whose conservation checks follow their respective transport and mixing weights, leaving full dynamical water
+  budgets, cloud boundary fluxes, and step/grid sensitivity to be verified while the original gravity comparison
+  retains its recorded configuration.
 
 ## (d) Record inconsistencies found in this pass, not yet corrected in Terluna (V)
 
