@@ -269,6 +269,12 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   0.82 °C warmer (12.01 against 11.19 °C) and raised the global mean by 0.12 °C relative to the circulating
   freshwater control, while year-62 perturbations moved global surface temperature to 9.126 °C under the revised
   cloud-water estimate, 8.730 °C under dark biological crust, and 8.486 °C under pale crust.
+- The next comparison tests which effects of basin circulation on heat exchange, mixing and the daily temperature
+  range persist under a warmer deep start (13 December 2026). In the large near-side basin alone, halve the
+  initial temperature difference between each layer below 243 m and the layer immediately above that interface.
+  Repeat the two coupled years with and without currents and compare both differences with the saved pair,
+  keeping the initial atmosphere, upper ocean and salinity fixed. This separates sensitivity to the chosen
+  profile from the contrasts common to both starts. Equilibrium and longer cycles remain separate questions.
 - The lab's work runs in the five blocks of "The sequence", in that order (11 November 2026).
 - The machinery of the lab's stages 3 to 7 is built as a thin path first, the least of each stage that runs one GCM
   run and one CM1 box under the lab's own bookkeeping, and widened afterwards (11 November 2026).
@@ -2252,10 +2258,9 @@ the root README's "Where current understanding differs from the paper" then list
 - `models/check_patches.sh` orders the files it hashes by the caller's locale, so its CM1 digests change under the C
   locale; the lab's builds pin en_US.UTF-8 meanwhile. The script and its digest files move to the C locale in a change
   of their own.
-- From the 11–13 December full-light cloud, surface, and basin-sea studies (`lab/design/open_moon_transport.md`,
-  `lab/design/open_moon_columns.md`, `lab/design/open_moon_seas.md`): separating initial deep-water temperature
-  profile sensitivity from circulation cooling in the large near-side basin (which accounted for 64.3% of year-62
-  deep uptake below 243 m); adding local salinity-dependent freezing points and a salt-ice budget before running saline
-  basins that cool to 0 °C; verifying full dynamical water budgets, cloud boundary fluxes, and grid/step sensitivity
-  for the optional CM1 NSSL joint-transport patches; and leaving multidecadal cycle searches until a specific
-  question and stopping criterion are stated.
+- The [basin comparison](lab/design/open_moon_seas.md) leaves the coupled equilibrium open. Before saline water
+  cools to 0 °C in a calculation, the ice scheme needs local salinity-dependent freezing points and a salt budget
+  during freezing and melt. Multidecadal cycle searches await a specific question and stopping criterion.
+- The optional CM1 NSSL joint-transport patches in the [transport](lab/design/open_moon_transport.md) and
+  [cloud](lab/design/open_moon_columns.md) studies still need checks of full dynamical water budgets, cloud
+  boundary fluxes and sensitivity to grid spacing and time step.
