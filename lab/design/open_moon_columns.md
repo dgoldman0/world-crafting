@@ -11,6 +11,13 @@ residual gains of energy at the top of the atmosphere. Their annual global
 means varied little, while the [local changes](#temperatures-across-the-surface-and-through-a-lunar-day)
 over a lunar day depended strongly on the underlying land or water.
 
+The [later sea comparison](open_moon_seas.md) starts from year 60 of
+the phase and particle size calculation. It resolves currents within the
+basins and the salinity of South Pole–Aitken. During the first two years
+the deeper water absorbed heat as the surface cooled. The comparison
+measures the initial response. The equilibrium temperature with currents
+remains open.
+
 ## Condensate at each level
 
 In the 300 K marine atmosphere adjusted with joint particle transport, the cloud water

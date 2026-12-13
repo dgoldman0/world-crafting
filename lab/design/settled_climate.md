@@ -32,6 +32,13 @@ new cloud water prediction as well gave 12.71 °C. Both treatments met the
 original trend limits with the two ice multipliers at one and bare land
 reflectance at 0.20.
 
+The [circulation experiment](open_moon_seas.md) retains the cloud phase
+and size treatment and puts seawater in South Pole–Aitken. In its second
+year, currents reduced the mean local temperature range over water from
+4.31 to 2.88 K compared with isolated water columns. The deep ocean was
+still absorbing heat, so the longer temperature means above apply to
+the prescribed 50 m mixed layer.
+
 [Rules fixed before the continuations](../validation/settled_climate_rules.json) ·
 [Numerical results and hashes](../validation/settled_climate.json) ·
 [Earlier clock test, section 34](gap_series.md)
