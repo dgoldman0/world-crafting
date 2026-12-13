@@ -2225,96 +2225,72 @@ patches stand side by side in the run test's two days.
 
 ## Mixed cloud phase in individual columns (optional study after patch 27)
 
-Apply [the column experiment](patches/studies/cloud-phase.patch) with `patch -p1 -F0` at the
-`exoplasim/` package root after the lab series. The standard series omits it. With ice optics
-enabled, an offline driver sets `phase_trial` in `radmod`. Its default of 0 keeps the existing
-temperature threshold. Mode 1 uses the complement of the liquid fraction in
+Applied after the lab series at the `exoplasim/` package root with `patch -p1 -F0` while remaining outside the
+standard series, [the column experiment](patches/studies/cloud-phase.patch) lets an offline driver set `phase_trial`
+in `radmod` when ice optics are enabled, keeping the two calibration factors at one. Its default of 0 retains the
+existing temperature threshold, mode 1 applies the complement of the liquid fraction from
 [IFS cycle 48r1, part IV, equation 7.6](https://www.ecmwf.int/sites/default/files/2023-06/Part-IV-Physical-Processes.pdf#page=115)
-for the whole cloud. The original relation describes selected cloud sources. Mode 2 reads the
-frozen fraction from `supplied_ice` and, for positive entries, an effective ice radius in
-micrometres from `supplied_radius`. Otherwise the existing temperature table supplies the radius.
-The study keeps the two calibration factors at one.
+across the whole cloud (whereas the original relation described selected cloud sources), and mode 2 reads frozen
+fraction from `supplied_ice` alongside positive effective ice radii in micrometres from `supplied_radius`, falling
+back to the existing temperature table otherwise.
 
-For equal condensate path per cloudy area, the ice mass fraction equals the ice share of the
-cloudy area. The calculation weights solar reflectance and transmission for each band and
-infrared transmission by these area shares before coupling the layers. It omits optical
-interaction between the two phases within a single patch of cloud.
+Assuming equal condensate path per cloudy area makes the ice mass fraction equal the ice share of cloudy area, so the
+routine weights per-band solar reflectance, solar transmission, and infrared transmission by those area shares ahead
+of layer coupling while omitting optical interaction between phases within a single cloud patch.
 
-The patch check verifies the resulting source digest. A [compiled layer test](../../python/climate/tests/test_plasim_phase_trial.py)
-checks the original threshold, both pure phases, a mixed layer, and the supplied radius.
-The [paired column results](../../lab/design/open_moon_trials.md) distinguish the phase estimate,
-the condensate path and the particle sizes. The experiment leaves the coupled runs unchanged.
+The patch check verifies the resulting source digest, a
+[compiled layer test](../../python/climate/tests/test_plasim_phase_trial.py) checks the original threshold, pure
+phases, a mixed layer, and supplied radii, and the [paired column results](../../lab/design/open_moon_trials.md)
+separate phase, condensate path, and particle size while leaving coupled runs untouched.
 
 ## Coupled cloud columns under full light (optional study after both patch 27 and the phase trial)
 
-Apply [the coupled trial](patches/studies/cloud-column.patch) to the result of the
-[phase trial](patches/studies/cloud-phase.patch), again with `patch -p1 -F0`. Both
-study patches stay outside the series. The first call to `radstep` reads
-`cloud_column.dat` in the run directory if present. An absent file keeps the
-original radiation. Each rank needs the same file. The study requires 15 levels,
-`NICEOPT=1` and unit values of both `ZICEWF` and `ZICERF` throughout.
-Keep the computed cloud optics active in both bands with `NCLOUDS=1`,
-`NSWRCL=1` and `CLGRAY` at or below zero. Prescribed optical properties
-bypass the corresponding calculation.
+Applied on top of the [phase trial](patches/studies/cloud-phase.patch) with `patch -p1 -F0` (both study patches
+stay outside the standard series), [the coupled trial](patches/studies/cloud-column.patch) reads
+`cloud_column.dat` on the first `radstep` call whenever present on every rank (retaining original radiation when
+absent), requiring 15 levels, `NICEOPT=1`, unit `ZICEWF` and `ZICERF`, and active computed cloud optics
+(`NCLOUDS=1`, `NSWRCL=1`, `CLGRAY` at or below zero, since prescribed optics bypass the calculation).
 
-The [study input](../../lab/validation/open_moon_cloud_column.dat) begins with format
-version 1 and mode 2. Changing that line to `1 1` selects mode 1. In both modes
-the phase trial uses the mixed-phase fraction and an effective frozen radius from
-two tabulated moments. Mode 1 keeps the model's own in-cloud water amount.
-Mode 2 estimates it in cloudy layers from saturation loss over a local ascent
-and a fitted fraction retained in the layer. Both solar and infrared radiation use
-that estimate. The routine restores the incoming water array before leaving
-`radstep`, so cloud occurrence, precipitation and the water field written to the
-restart still follow the existing scheme. The changed heating rates affect their
-subsequent evolution.
+The [study input](../../lab/validation/open_moon_cloud_column.dat) starts with format version 1 and mode 2 (editable
+to `1 1` for mode 1): both modes apply the mixed-phase fraction and an effective frozen radius derived from two
+tabulated moments, with mode 1 retaining PlaSim's own in-cloud water whereas mode 2 replaces it for solar and
+infrared radiation using saturation loss over local ascent scaled by a fitted retained fraction. Because `radstep`
+restores the incoming water array before returning, cloud occurrence, precipitation, and restart water fields still
+follow PlaSim's existing scheme while responding indirectly through altered radiative heating.
 
-The first 32 data rows contain the retained fractions from 160 to 315 K in 5 K
-steps, with six cloud fractions from zero to one along each row. The next 713 rows
-give frozen mass and its inverse-radius moment per gram of condensate. At each of
-31 temperatures from 160 to 310 K the 23 concentrations increase from 10⁻¹⁰ to
-10 g/m³ in half decades. Interpolation is bilinear in temperature and, respectively,
-cover or log concentration, holding the outer bins beyond the table. The ratio of
-the interpolated moments gives the radius in micrometres.
+Its first 32 data rows tabulate retained fractions from 160 to 315 K in 5 K steps across six cloud fractions from
+zero to one, and the next 713 rows tabulate frozen mass and its inverse-radius moment per gram of condensate across
+31 temperatures (160 to 310 K) and 23 concentrations spanning 10⁻¹⁰ to 10 g/m³ in half decades; both tables use
+bilinear interpolation clamped at the edges—in temperature and cover for retained fraction, and in temperature and
+log concentration for the two moments whose ratio gives the effective radius in micrometres.
 
-The patch check verifies each resulting source digest. The [compiled column
-test](../../python/climate/tests/test_plasim_column_trial.py) checks both active modes
-and the default against the [Python calculation](../../lab/worldlab/cloud_water.py),
-including restoration of water after the call. The [study](../../lab/design/open_moon_columns.md)
-evaluates the fitted fractions on fresh CM1 columns. These are diagnostic inputs
-calibrated for the Open Moon's level set and cloud population. Applying the tables
-to other pressure grids or cloud regimes requires a new assessment.
+The patch check verifies each resulting source digest, the
+[compiled column test](../../python/climate/tests/test_plasim_column_trial.py) checks both active modes, the default,
+and array restoration against the [Python calculation](../../lab/worldlab/cloud_water.py), and the
+[study](../../lab/design/open_moon_columns.md) evaluates the fitted fractions on fresh CM1 columns, noting that these
+Open Moon level-set and cloud calibrations require fresh evaluation on other pressure grids or cloud regimes.
 
 <a id="sea-exchange"></a>
 ## Sea exchange and thin ice (optional study following the cloud trials)
 
-Apply [the sea patch](patches/studies/sea-exchange.patch) at the same
-source root with `patch -p1 -F0`. With both activation files absent,
-the original ocean and ice routines operate as before. A file named
-`thin_ice.fix` activates only the heat correction. Between zero and
-the 0.10 m ice skin threshold the skin calculation assigns the full
-atmospheric heat flux to melt. The snow calculation already adds the
-unused balance to conduction. Clearing the duplicate conductive input
-before the snow calculation counts the flux once. This path requires
-interactive ice with skin temperature, snow and zero flux correction.
+Applied at the same source root with `patch -p1 -F0`, [the sea patch](patches/studies/sea-exchange.patch) leaves the
+original ocean and ice routines untouched whenever both activation files are absent. Placing `thin_ice.fix` activates
+only the heat correction: below the 0.10 m ice skin threshold the skin calculation assigns the full atmospheric flux
+to melt while the snow routine also adds the unused balance to conduction, so clearing the duplicate conductive input
+ahead of the snow step counts the flux once (requiring interactive ice with skin temperature, snow, and zero flux
+correction).
 
-A file named `ocean.mode` activates the same correction and exchanges
-fluxes with [MITgcm](../mitgcm/README.md). Its contents select open
-basins (0) or isolated water columns (1). The study uses the 64 by 32
-grid, 64-bit reals, a 1,800 s exchange interval, one ice calculation
-per step, fresh water freezing at 273.15 K, and zero flux correction.
-Shortwave penetrates only through open water above freezing. When
-the ice routine uses incoming heat to change phase, the remaining
-heat enters the top layer. Changes in snow and ice water equivalent
-enter the ocean's liquid water supply. The atmosphere's field 110
-retains the nominal slab depth. Use the ocean temperature profiles
-for the actual mixing diagnosis.
+Placing `ocean.mode` activates the same thin-ice correction alongside flux exchange with
+[MITgcm](../mitgcm/README.md), selecting open basins (0) or isolated water columns (1) on the 64 by 32 grid with
+64-bit reals, a 1,800 s exchange interval, one ice step per exchange, freshwater freezing at 273.15 K, and zero flux
+correction. Shortwave penetrates strictly through open water above freezing, leftover heat after ice phase change warms the top
+water layer, snow and ice water-equivalent changes adjust the ocean's liquid supply, and atmospheric field 110
+retains the nominal slab depth so mixing diagnostics use ocean temperature profiles directly.
 
-The [native heat test](check_ice.f90) drives the patched routines at
-both signs of 20 W/m², with a separate snowmelt case and a check of
-solar penetration across the ice threshold. The incoming flux at
-5 cm of ice drove melting and freezing at 40 W/m² in the original
-routines and 20 W/m² with the correction. The maximum corrected
-residual was below 3 × 10⁻¹³ W/m² in the six test conditions.
+The [native heat test](check_ice.f90) drives the patched routines with ±20 W/m² pulses, a snowmelt case, and a
+solar-penetration check across the ice threshold, confirming that a 20 W/m² flux on 5 cm ice drove 40 W/m² of
+melting or freezing originally against 20 W/m² after correction with a maximum residual below 3 × 10⁻¹³ W/m² across
+all six conditions.
 
 ## Level sets (no source change)
 

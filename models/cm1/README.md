@@ -1254,104 +1254,85 @@ unrun in such a box.
 
 ### Retaining condensate at the number cutoff (optional study after patch 15)
 
-Apply [the trial patch](patches/studies/retain-condensate.patch) with `patch -p1 -F0` at the CM1 root
-after the lab series. The standard build omits it. In the trial build the change acts inside
-`ziegfall1d` for the two-moment branch with `ipconc0 = 5` and no hail, for species with a number
-field and no third moment. In the standard calculation the first check on particle counts can
-transfer the full mass to vapor during settling, leaving the temperature unchanged.
+Applied after the lab series at the CM1 root with `patch -p1 -F0` while remaining absent from the standard build,
+[the trial patch](patches/studies/retain-condensate.patch) modifies `ziegfall1d` for the two-moment branch with
+`ipconc0 = 5` and no hail for species with a number field and no third moment, where the standard check on particle
+counts can transfer the full condensate mass to vapor during settling at unchanged temperature.
 
-For positive mass below the species threshold the trial excludes the particles from the local
-fall-speed calculation while keeping their mass and number in the stored fields. At or above
-that threshold, a count at or below the cutoff is replaced in both arrays by the larger of the
-next representable value above the cutoff and ρq/(ρ₀Vₘₐₓ), where ρ is air density, q is condensate
-mass per unit mass of dry air, ρ₀ is the reference particle density and Vₘₐₓ is the species'
-maximum particle volume. This estimate creates particles at fixed mass. Its lower bound assumes
-the reference density, including for graupel whose density can vary. In a ten-day replay of the
-original calculation, most of the vaporization energy came from rain conversions following a negative
-particle count in the final scalar update. The positivity adjustment set that count to zero while
-rain mass stayed positive. The trial acts after transport. The two transport experiments below follow the count back to the mass flux
-and the boundary-layer exchange.
+For positive mass below the species threshold, the trial excludes particles from the local fall-speed calculation
+while retaining both mass and number in the stored fields. At or above that threshold, any count at or below the
+cutoff is replaced in both arrays by the larger of the next representable value above the cutoff and
+ρq/(ρ₀Vₘₐₓ), where ρ is air density, q is condensate mass per unit mass of dry air, ρ₀ is the reference particle
+density, and Vₘₐₓ is the species' maximum particle volume. That estimate creates particles at fixed mass and bases
+its lower bound on reference density (even for graupel whose density varies); because a ten-day replay of the
+original run traced most of the vaporization energy to rain conversions following negative counts zeroed by
+positivity adjustment after the final scalar update, this post-transport trial precedes the two transport experiments
+below that trace count loss back to mass flux and boundary-layer exchange.
 
-The patch check verifies the resulting source digest. The [compiled cell test](../../python/climate/tests/test_nssl_number_repair.py)
-compares the original and modified loops at the mass and number cutoffs and outside the selected
-branch. The [Open Moon comparisons](../../lab/design/open_moon_trials.md) include recorded cells,
-two time-step ceilings and two 60-day integrations under lunar gravity.
+The patch check verifies the resulting source digest, while the
+[compiled cell test](../../python/climate/tests/test_nssl_number_repair.py) checks original and modified loops at the
+mass and number cutoffs as well as outside the selected branch, and the
+[Open Moon comparisons](../../lab/design/open_moon_trials.md) document recorded cells, two time-step ceilings, and
+two 60-day integrations under lunar gravity.
 
 ### Joint transport of condensate and particle number (two optional studies after patch 15)
 
-Apply [joint-transport.patch](patches/studies/joint-transport.patch) at the CM1 root with
-`patch -p1 -F0` after the lab series. For the second experiment apply
-[cloud-mixing.patch](patches/studies/cloud-mixing.patch) immediately afterwards and rebuild
-from clean source. Both changes act at compile time on the two-moment NSSL scheme with
-graupel density and no hail (`ptype = 26`). The standard series omits both. The separate
-condensate-retention study can accompany the first patch. The comparison with both
-transport changes uses CM1's original settling rule.
+Both optional compile-time patches stay outside the standard series and target the two-moment NSSL scheme with
+graupel density and no hail (`ptype = 26`): apply [joint-transport.patch](patches/studies/joint-transport.patch) at
+the CM1 root with `patch -p1 -F0` after the lab series, then for the second experiment apply
+[cloud-mixing.patch](patches/studies/cloud-mixing.patch) immediately afterwards and rebuild from clean source.
+Although the separate condensate-retention trial can accompany the first patch, the run combining both transport
+patches retains CM1's original settling rule.
 
-In the last Runge–Kutta stage, the fifth-order weighted essentially nonoscillatory reconstruction
-supplies a candidate mass flux through each face. A cell exports condensate only with outgoing
-air. If its six exports together exceed 0.999999 of the initial mass, one ratio reduces them
-to that limit. Each export takes the same fraction of the cell's initial number and, for
-graupel, volume. The within-species ratio therefore has donor-cell accuracy. Count or volume
-in a cell with zero mass travels with the air. This operation preserves consistent inputs
-up to rounding. A missing count at entry remains a separate issue.
+In the last Runge–Kutta stage, fifth-order weighted essentially nonoscillatory reconstruction supplies candidate face
+mass fluxes so each cell exports condensate only with outgoing air; whenever its six exports together exceed 0.999999
+of initial mass, a single scale factor caps them at that limit and each export transfers the same fraction of initial
+number (and volume for graupel), giving donor-cell accuracy for the within-species ratio while advecting count or
+volume in zero-mass cells with the air. Although this step preserves consistent inputs up to rounding, any missing
+count present at entry remains separate.
 
-Transport uses CM1's base density times the relative layer thickness as initial carrier.
-The dry mass transfers have their own six-face limit. Dividing the incoming and retained
-particle totals by the corresponding new carrier preserves uniform concentrations in
-a divergent velocity field. Conservation in this metric differs from summing mixing
-ratios with the initial weights at both times. The carrier is local to the transport
-calculation. CM1 computes its thermodynamic density separately. The earlier stages,
-vapor, the pressure solve and the subsequent microphysics retain their original code.
+Using CM1's base density times relative layer thickness as the initial carrier—with dry mass transfers obeying their
+own six-face limit—and dividing incoming plus retained particle totals by the new carrier preserves uniform
+concentrations in divergent flow, a metric that differs from summing mixing ratios under initial weights at both
+times. That carrier stays local to transport while CM1 computes thermodynamic density separately and leaves earlier
+stages, vapor, the pressure solve, and subsequent microphysics unchanged.
 
-The second patch takes the simple boundary layer's interior diffusivities, face and cell
-densities and grid metrics from the most recent turbulence call. After advection the same
-fully implicit tridiagonal solve mixes mass and number in each of the droplet and cloud-ice
-populations. The two cloud species have closed upper and lower faces. This changes their
-boundary condition in the study, which otherwise uses `bcturbs = 2`. Mixing conserves
-the moments with the boundary layer's own density and layer thickness. The final update
-checks the step and the earlier source tendencies before replacing them. The optional
-`output_pblten` diagnostic still refers to the preliminary tendencies. It is off in the runs.
+Reading interior diffusivities, face and cell densities, and grid metrics from the latest simple boundary-layer call,
+the second patch applies the same fully implicit tridiagonal solve after advection to mix mass and number for both
+cloud droplets and cloud ice across closed upper and lower faces—altering their boundary condition relative to the
+study's standard `bcturbs = 2` while conserving moments under the boundary layer's density and layer thickness. The
+final update verifies both the step and earlier source tendencies before replacing them, leaving the optional
+`output_pblten` diagnostic (disabled in the runs) pointing at the preliminary tendencies.
 
-The tested configuration is a single flat, horizontally uniform, periodic domain with stretched
-vertical spacing, OpenMP, pressure solver 3, equation set 2 and fifth-order WENO advection.
-The mixing test uses `cm1setup = 2`, `ipbl = 2`, `ipbl2_per_mass = 1`, `doimpl = 1` and
-`cuparam = 0`. The [compiled tests](../../python/climate/tests/test_joint_transport.py)
-exercise face directions, the periodic seam, shared donor limits, a uniform tracer, unequal
-layer weights and an independent matrix solution. The patch checks verify the Fortran
-files and the build dependency. The [numerical study](../../lab/design/open_moon_transport.md)
-separates those checks from the full-step energy and water budgets, time-step sensitivity
-and adjustment of the cloud field.
+Tested on a single flat, horizontally uniform, periodic domain with stretched vertical spacing, OpenMP, pressure
+solver 3, equation set 2, and fifth-order WENO advection—plus `cm1setup = 2`, `ipbl = 2`, `ipbl2_per_mass = 1`,
+`doimpl = 1`, and `cuparam = 0` for mixing—the [compiled tests](../../python/climate/tests/test_joint_transport.py)
+exercise face directions, the periodic seam, shared donor limits, uniform tracers, unequal layer weights, and an
+independent matrix solve while the patch checks verify the Fortran sources and build dependency. The
+[numerical study](../../lab/design/open_moon_transport.md) separates those checks from full-step energy and water
+budgets, time-step sensitivity, and cloud-field adjustment.
 
 ### Retaining temperature increments through pressure adjustment (optional study)
 
-Apply [the temperature return patch](patches/studies/temperature-return.patch)
-with `patch -p1 -F0` at the CM1 root after the condensate, joint transport
-and mixing trials. The production series is unchanged. The trial uses
-graupel microphysics (`ptype=26`) and the mass-conserving pressure
-calculation (`eqtset=2`). Other selections in this family stop the trial.
+Applied after the condensate, joint transport, and mixing trials with `patch -p1 -F0` at the CM1 root while leaving
+the production series untouched, [the temperature return patch](patches/studies/temperature-return.patch) operates
+under graupel microphysics (`ptype=26`) and mass-conserving pressure calculation (`eqtset=2`), halting on any other
+selection in that family.
 
-At two points the National Severe Storms Laboratory scheme stores an
-increment by adding it to a full potential temperature. For each active
-cell, the trial accumulates the part lost on storage in a double-precision
-array for that call. The driver applies the change in the stored field
-plus the retained part to the sum of the base and perturbation potential
-temperatures. It computes the new pressure and pressure factor in double
-precision and divides the target temperature by the sum of the base and
-the **stored** perturbation pressure factors before returning the new
-potential-temperature perturbation. Pressure, the returned perturbations
-and vapor still have the model's original storage precision.
+Where the National Severe Storms Laboratory scheme twice adds an increment directly to full potential temperature,
+the trial accumulates the lost precision per active cell in a double-precision array for that call. The driver then
+applies the stored change plus the retained remainder to base plus perturbation potential temperature, computes new
+pressure and pressure factor in double precision, and divides target temperature by base plus **stored** perturbation
+pressure factor to return the updated potential-temperature perturbation while keeping pressure, returned
+perturbations, and vapor at CM1's original storage precision.
 
-The original thresholds on the rounded changes in temperature and vapor
-still determine which cells receive this update. Changes skipped there
-remain possible. A paired experiment would measure the combined effect of
-increment retention, reconstruction of the split input and pressure arithmetic.
-The separate pressure probe compares the returned temperature with the
-target where evaluated and the pre-adjustment value in cells skipped by
-the threshold. The two modified source hashes are checked after application
-to the pinned source tree. The planned comparison uses a 32 by 32 by 61
-grid with the same six restart streams and microphysical probes as the
-day 830 trials. Both exploratory integrations ended before the comparison
-interval was complete. The change in the heat residual remains unmeasured.
+Because the original thresholds on rounded temperature and vapor changes still govern which cells take this update,
+skipped increments remain possible, and a paired experiment would isolate the joint effect of increment retention,
+split-input reconstruction, and pressure arithmetic while a separate pressure probe compares returned against target
+temperatures in evaluated cells and pre-adjustment values in skipped ones. Both patched source digests are verified
+against the pinned tree; although the planned comparison targeted a 32 by 32 by 61 grid using the six restart streams
+and microphysical probes of the day 830 trials, both exploratory integrations ended short of the common comparison
+interval, leaving the heat-residual change unmeasured.
 
 ## Settings of the lunar cases
 

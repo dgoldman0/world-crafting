@@ -290,41 +290,37 @@ Taken on 6 December 2026 (the author's decisions):
 
 ## 9. The later climate and the turned surface, 11 December 2026
 
-The [fixed-atmosphere comparison](settled_climate.md#4-cover-rock-and-the-two-solar-bands) used the climate's
-own 2 m temperature, rain and net surface radiation to assign classes, with the parent rock in that climate's
-orientation. The short band supplied 61.0% of the two-band light over land in the later design sample, compared
-with 67.1% at the warm start. The central map changed global solar absorption by −1.05 W/m² in the later sample
-and +0.54 W/m² at the start. The same canopy on darker soils changed the later result to +0.93 W/m². The following
-test measured the response of temperature and precipitation.
+Assigning classes from the climate's own 2 m temperature, rain, and net surface radiation with parent rock in the
+same orientation in the [fixed-atmosphere comparison](settled_climate.md#4-cover-rock-and-the-two-solar-bands)
+showed that the short band supplied 61.0% of two-band light over land in the later design sample, compared with
+67.1% at the warm start. Under that spectral split, the central map shifted global solar absorption by −1.05 W/m²
+in the later sample against +0.54 W/m² at the start, whereas placing the same canopy on darker soils turned the
+later change to +0.93 W/m² and led to the coupled temperature and precipitation tests below.
 
 ## 10. Coupled surface comparisons, 11 December 2026
 
-The [three uniform runs](open_moon_budgets.md#3-ground-cover-under-full-light) spanned 3.41 K in year 10.
-Raising near-infrared reflectance alone from 0.20 to 0.30 cooled the globe by 1.14 K relative to uniform
-0.20. With the initial plants held fixed, the darker soil prescription gave a 2.03 K warmer globe on
-average in years 6–10 than the central prescription. The driest third of land warmed by 2.68 K and
-received slightly less precipitation. Most of the extra land precipitation fell on the wettest third.
+In year 10, the [three uniform runs](open_moon_budgets.md#3-ground-cover-under-full-light) spanned 3.41 K, where
+raising near-infrared reflectance alone from 0.20 to 0.30 cooled the globe by 1.14 K relative to uniform 0.20.
+Holding the initial plants fixed while switching from the central soil prescription to the darker one warmed the
+globe by 2.03 K on average in years 6–10, warming the driest third of land by 2.68 K with slightly less rain while
+directing most of the extra land precipitation onto the wettest third.
 
-Updating the cover rule every ten years gave four climates spanning 5.25 K in years 31–40. Their
-twenty-year temperature trends still indicated cooling. At year 40 the maps reclassified 21.9–30.0%
-of land cells, compared with 18.4% for the same calculation under constant 0.20 land. Each exceeded
-the 1% bound. Soil development, wetting and plant cover remain design choices. This motivated a comparison of fixed materials
-across different starting climates.
+Updating the cover rule every ten years produced four climates spanning 5.25 K in years 31–40 whose twenty-year
+temperature trends remained negative, while reclassifying 21.9–30.0% of land cells at year 40 against 18.4% under
+constant 0.20 land—every case exceeding the 1% bound. Because soil development, wetting, and plant cover remain
+design choices, those drifts motivated comparing fixed materials from two cooler starting climates.
 
 ## 11. Fixed materials from two cooler climates, 11 December 2026
 
-The [fixed maps](open_moon_trials.md#3-soils-plants-and-reflectance) use a semi-arid plant share
-of 46.67% from the proposed soil design. In the arid and semi-arid cells I assigned crust to 85% of
-the gaps between plants. Giving it the reflectance of the ground underneath or 60% of that value
-changed mean land reflectance from 0.126 and 0.300 to 0.106 and 0.259 in the two solar bands.
-Across 33,144 land columns with the air held fixed, that change increased global solar absorption
-by 1.42 W/m². In a separate calculation at the lower crust reflectance, choosing between two measured
-clay loams moved absorption by 1.66 W/m².
+The [fixed maps](open_moon_trials.md#3-soils-plants-and-reflectance) pair a semi-arid plant share of 46.67% from the
+proposed soil design with biological crust covering 85% of the bare gaps between plants in arid and semi-arid cells.
+Setting that crust either to the underlying ground's reflectance or to 60% of it lowered mean land reflectance from
+0.126 and 0.300 to 0.106 and 0.259 in the two solar bands, raising global solar absorption by 1.42 W/m² across
+33,144 fixed-atmosphere land columns; in a separate fixed-atmosphere check at the darker crust reflectance,
+switching between two measured clay loams shifted absorption by 1.66 W/m².
 
-With the same fixed vegetation and soils, darkening the crust warmed the global surface by 1.21 and
-1.54 K relative to pale crust over years 6–10 after restarts at years 70 and 117 respectively. Against
-uniform land reflectance of 0.20 the darker map gave 0.79 and 0.50 K of warming. These ten-year
-comparisons sample adjustment from two states of one simulation.
-
-Only the two prescribed maps entered the coupled tests. The measured wet and dry reflectances
-constrain the next choice of surface by composition, crust cover and the duration of soil wetness in daylight.
+With fixed vegetation and soils, darkening the crust warmed the global surface by 1.21 and 1.54 K relative to pale
+crust over years 6–10 after restarts at years 70 and 117 respectively, and warmed it by 0.79 and 0.50 K against
+uniform 0.20 land reflectance across those two ten-year adjustments from one simulation. Because only those two
+prescribed maps ran coupled, the measured wet and dry reflectances constrain subsequent surface choices through
+composition, crust cover, and daylight soil-wetness duration.

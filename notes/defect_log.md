@@ -2851,47 +2851,38 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   Morrison's pair agrees within 0.65 K, and stood short of equilibrium at its longest through the energy part
   alone. NSSL's D in Step 3's verdict is taken from it. In the same run the step fell below a quarter of its ceiling
   in 11 of 317,013 steps, and thin cloud reached the Rayleigh layer.
-- **Follow-up, 11 December 2026.** The [stored tendencies and source reading](../lab/design/settled_climate.md#3-the-two-effects-of-cloud)
-  distinguish a single step's potential-temperature and vapor change from a time integral. Under equation set 2,
-  the diagnostic excess of microphysical heating over vapor conversion is +7.91 W/m² for lunar NSSL, of which
-  +4.89 W/m² occurs at 258.15–273.15 K. It is −1.74 W/m² in lunar Morrison and −0.64 W/m² in Earth-gravity
-  NSSL. Fusion and sparse sampling enter that diagnostic. Its value is separate from the 16.60 W/m² residual.
-- **Direct tests, 11 December 2026.** The [replays](../lab/design/open_moon_budgets.md#2-cloud-radiation-and-heat)
-  of days 410–420 integrated heat and mass at each step. After vapor conversion and fusion, the ten-day
-  heat excess averaged 9.08 W/m² with the 120 s limit and 0.64 W/m² with a 60 s limit. The pressure
-  update contributed 0.05 and 0.10 W/m². At the original limit, particle settling in `sediment1d` returned
-  0.321 mm/day of condensate to vapor at unchanged temperature. This internal transfer added 8.79 W/m²
-  in vaporization energy. The number or mass check at line 8615 of `module_mp_nssl_2mom.F`
-  accounted for this transfer. Rain and droplets contributed 99.3% of its vaporization energy. Most
-  of the mass met the number criterion while remaining above the mass threshold. At 60 s the same
-  operation returned 0.00953 mm/day, equivalent to 0.260 W/m² including the frozen component. The cloud
-  field and rain changed with the shorter step.
-- **Trial of 11 December 2026.** The [paired continuations](../lab/design/open_moon_trials.md)
-  began at day 410 and ended at day 470. An optional change to the two-moment scheme with graupel
-  retained the water and imposed a minimum particle count where the count was missing. On 301,185
-  recorded calls with mass mixing ratio at least 10⁻⁸ kg/kg, it retained the selected mass in every case.
-  In a second replay of days 410–420, 4,998 rain transfers followed a positive count in the
-  projection before scalar transport, a negative count after the update and zero after the positivity
-  adjustment. The subsequent transfers contributed 7.643 W/m² of the 8.786 W/m² in the selected calls.
-  The original calculation added 11.67 W/m² of vapor energy in settling over 60 days. The change
-  eliminated that transfer and reduced the excess heating in microphysics from 12.02 to 0.29 W/m².
-  The original column diagnostic fell from +14.71 to +0.18 W/m². Replacing rain by evaporation
-  and fitting the trend of stored energy less integrated heating gave +15.13 and +1.31 W/m².
-  The repaired atmosphere cooled through this interval, with storage below cloud top of
-  −19.50 W/m². Eight of the nine equilibrium tests exceeded their limits.
-- **Transport trial of 12 December 2026.** With [joint advection](../lab/design/open_moon_transport.md)
-  of the five species and their counts, droplet mass still travelled through the boundary
-  layer separately from number. Applying the same implicit mixing operator to cloud mass
-  and number, with zero exterior cloud flux, left 7.08e-07 W/m²
-  of vapor energy from settling over days 410–470 under CM1's standard settling rule.
-  The microphysical excess averaged +0.288 W/m² and the
-  column residual −0.950 W/m². The estimate from a trend
-  with integrated inputs was +1.229 W/m². This run passed all nine criteria at day 830.
-  The comparison with joint advection and the minimum-count rule passed all nine criteria at day 710.
-- **Fix and status.** Open for the standard series. The experiments use optional patches
-  in a single periodic box. Their conservation tests use the respective transport and
-  mixing weights. The remaining checks concern the full dynamical water budget, cloud
-  boundary fluxes and sensitivity to step and grid. The original gravity comparison
+- **Follow-up, 11 December 2026.** Separating single-step potential-temperature and vapor tendencies from a time
+  integral in the [stored tendencies and source reading](../lab/design/settled_climate.md#3-the-two-effects-of-cloud)
+  under equation set 2 gave a diagnostic microphysical heating excess over vapor conversion of +7.91 W/m² in lunar
+  NSSL (+4.89 W/m² between 258.15 and 273.15 K), against −1.74 W/m² in lunar Morrison and −0.64 W/m² in
+  Earth-gravity NSSL; because fusion and sparse sampling contribute to that diagnostic, its value stays distinct from
+  the 16.60 W/m² residual.
+- **Direct tests, 11 December 2026.** Integrating heat and mass at every step in the
+  [replays of days 410–420](../lab/design/open_moon_budgets.md#2-cloud-radiation-and-heat) yielded a ten-day heat
+  excess beyond vapor conversion and fusion of 9.08 W/m² at the 120 s limit (with 0.05 W/m² from pressure updates)
+  and 0.64 W/m² at a 60 s limit (0.10 W/m² from pressure updates). At 120 s, the mass-or-number check at line 8615
+  of `module_mp_nssl_2mom.F` inside `sediment1d` returned 0.321 mm/day of condensate to vapor at unchanged
+  temperature—adding 8.79 W/m² of vaporization energy, 99.3% of it from rain and droplets whose mass stayed above
+  threshold while their count triggered the cutoff—whereas shortening the step to 60 s cut that return to
+  0.00953 mm/day (0.260 W/m² including frozen species) while altering cloud and rain.
+- **Trial of 11 December 2026.** Across [paired continuations over days 410–470](../lab/design/open_moon_trials.md),
+  an optional two-moment graupel patch retaining condensate mass and assigning a minimum particle count preserved the
+  selected mass across all 301,185 recorded calls at or above 10⁻⁸ kg/kg; a second days 410–420 replay traced 4,998
+  rain transfers (7.643 of the 8.786 W/m² in selected calls) to positive counts driven negative during scalar
+  transport and then zeroed by positivity adjustment. Over 60 days the patch eliminated the original 11.67 W/m²
+  settling vaporization transfer, cutting microphysical heat excess from 12.02 to 0.29 W/m², the original column
+  diagnostic from +14.71 to +0.18 W/m², and the evaporation-weighted trend residual from +15.13 to +1.31 W/m², yet
+  cooled the column below cloud top at −19.50 W/m² so eight of nine equilibrium tests exceeded their limits.
+- **Transport trial of 12 December 2026.** Because [joint advection](../lab/design/open_moon_transport.md) of all
+  five species and their counts still left droplet mass mixing separately from number in the boundary layer, applying
+  the same implicit mixing operator to cloud mass and number with zero exterior cloud flux cut settling vaporization
+  energy to 7.08e-07 W/m² over days 410–470 under CM1's standard settling rule, giving a microphysical excess of
+  +0.288 W/m², a column residual of −0.950 W/m², and a trend residual of +1.229 W/m². That joint-mixing run passed
+  all nine equilibrium criteria at day 830, while joint advection paired with the minimum-count rule passed all nine
+  at day 710.
+- **Fix and status.** Open for the standard series: these experiments test optional patches inside a single periodic
+  box whose conservation checks follow their respective transport and mixing weights, leaving full dynamical water
+  budgets, cloud boundary fluxes, and step/grid sensitivity to be verified while the original gravity comparison
   retains its recorded configuration.
 
 ## (d) Record inconsistencies found in this pass, not yet corrected in Terluna (V)

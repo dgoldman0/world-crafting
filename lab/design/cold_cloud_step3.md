@@ -692,60 +692,53 @@ option 3.
 
 ## 13. Step 4 on stored columns, 11 December 2026
 
-The [paired radiation calculations](settled_climate.md#3-the-two-effects-of-cloud) follow options 1 and 4(a)
-of section 12. At 300 ± 1 K over the tropical sea, the design start's cloud at 235.15 K and warmer alone
-reduced absorbed sunlight by 41.06 W/m² against clear sky at the box's illumination. Morrison's whole cloud
-reduced absorption by 16.45 and NSSL's by 34.15 W/m². The solar mismatch persisted across the path, radius and cover
-choices tested. Clear-sky fluxes also differed. The comparison therefore leaves the factors at one as the
-reference and calls for matching individual cloudy and clear columns before a fit.
+Following options 1 and 4(a) of section 12, the [paired radiation calculations](settled_climate.md#3-the-two-effects-of-cloud)
+evaluate tropical-sea columns at 300 ± 1 K under the box's illumination, where the design start's cloud at 235.15 K
+and warmer alone reduced absorbed sunlight by 41.06 W/m² against clear sky, compared with 16.45 W/m² for Morrison's
+whole cloud and 34.15 W/m² for NSSL's. Because that solar mismatch persisted across the path, radius, and cover
+choices tested while clear-sky fluxes also differed, the comparison leaves both ice factors at one as the reference
+and calls for matching individual cloudy and clear columns before any fit.
 
-For lunar NSSL, the archived tendencies single out the mixed-phase region for a step-integrated heat and mass
-budget (defect C32). This reading leaves the original verdict intact. The next section records the replays.
+In lunar NSSL, the archived tendencies single out the mixed-phase region for a step-integrated heat and mass budget
+(defect C32); this reading leaves the original verdict intact and leads directly to the replays in section 14.
 
 ## 14. The same cloud columns and the energy of settling, 11 December 2026
 
-The [paired columns and heat integrals](open_moon_budgets.md#2-cloud-radiation-and-heat) compare cloud
-paths and overlap on the 61 levels of CM1. Where frozen material occurred alone, applying ice optics to
-that material even above 235.15 K reduced the difference in solar cooling from 27.67 to 2.20 W/m² in
-NSSL and from 8.59 to 4.35 W/m² in Morrison. Both infrared differences also shrank. On the 15-level
-climate grid substantial errors of opposite sign remained. The ice factors stayed at one.
+Comparing cloud paths and overlap on CM1's 61 levels in the [paired columns and heat integrals](open_moon_budgets.md#2-cloud-radiation-and-heat)
+showed that applying ice optics to liquid-free frozen material even above 235.15 K cut the solar-cooling difference
+from 27.67 to 2.20 W/m² in NSSL and from 8.59 to 4.35 W/m² in Morrison while shrinking both infrared differences,
+although substantial errors of opposite sign remained on the 15-level climate grid and the ice factors stayed at one.
 
-During days 410–420 of lunar NSSL the energy added by microphysics beyond the vapor and fusion terms
-averaged 9.08 W/m². Particle settling alone returned 0.321 mm/day to vapor at unchanged temperature,
-equivalent to 8.79 W/m² for vaporization. With a 60 s ceiling in place of 120 s, the ten-day excess
-fell to 0.64 W/m² and the weather changed. This comparison led to the paired 60-day test in section 15.
+During days 410–420 of lunar NSSL, microphysical heating exceeded the vapor and fusion terms by 9.08 W/m² on average,
+with particle settling alone returning 0.321 mm/day to vapor at unchanged temperature (8.79 W/m² of vaporization
+energy). Lowering the time-step ceiling from 120 s to 60 s reduced that ten-day excess to 0.64 W/m² while altering
+the weather, motivating the paired 60-day test in section 15.
 
 ## 15. Retaining condensate and predicting cloud phase, 11 December 2026
 
-In two [continuations from day 410](open_moon_trials.md), the treatment that retained condensate
-and estimated missing particle counts reduced the C32 storage discrepancy from +14.71 to +0.18 W/m²
-over 60 days. With surface evaporation supplying the latent energy and the same temporal weighting
-for heating and storage, it fell from +15.13 to +1.31 W/m². The repaired atmosphere cooled and dried.
-Its storage rate below the cloud top was −19.50 W/m² against a limit of ±3 W/m². The equilibrium test
-still rejects the window, and the [C32 record](../../notes/defect_log.md) remains open.
+Across two [continuations from day 410](open_moon_trials.md), retaining condensate and estimating missing particle
+counts reduced the C32 storage discrepancy from +14.71 to +0.18 W/m² over 60 days, and from +15.13 to +1.31 W/m²
+when surface evaporation supplied the latent energy under common temporal weighting for heating and storage. Because
+the repaired atmosphere cooled and dried with a storage rate below cloud top of −19.50 W/m² against the ±3 W/m²
+limit, the equilibrium test still rejects the window and the [C32 record](../../notes/defect_log.md) remains open.
 
-I tested a gradual phase change on 2,560 paired columns per sample with ice factors at one.
-On the 61 CM1 levels, holding the total path fixed reduced the mean absolute error in frozen
-path under the new rule to 2.03 g/m² for Morrison, 2.98 g/m² for NSSL and 1.04 g/m² for repaired
-NSSL at the original time-step ceiling. Diagnosing cloud water on the 15 global levels still produced
-large errors in both solar and infrared cloud effects. The size comparisons implicate the radii of
-both cloud ice and falling snow. Their relative contributions vary with the microphysics.
+Testing a gradual phase change on 2,560 paired columns per sample with unit ice factors on CM1's 61 levels at fixed
+total path lowered the mean absolute error in frozen path to 2.03 g/m² for Morrison, 2.98 g/m² for NSSL, and
+1.04 g/m² for repaired NSSL at the original time-step ceiling. On the 15 global levels, diagnosing cloud water still
+produced large errors in both solar and infrared cloud effects, and the size comparisons implicate the radii of both
+cloud ice and falling snow in proportions that vary with the microphysics.
 
 ## 16. Transport and the optical areas of the frozen species, 12 December 2026
 
-The [joint transport study](open_moon_transport.md) separates the final advection
-of the five condensate populations from the exchange of cloud liquid and ice
-by the simple boundary layer. With both operations acting on mass and number,
-the original settling rule returned only 2.43e-08 mm/day
-to vapor over days 410–470. Joint mixing includes closed exterior fluxes for the
-two cloud species. This run passed all nine criteria at day 830. With the same advection, standard
-boundary-layer exchange and the earlier retention rule, the box passed all nine criteria at day 710.
-The archived gravity comparison in section 12 uses the original transport.
+Separating final advection of the five condensate populations from simple boundary-layer exchange of cloud liquid and
+ice in the [joint transport study](open_moon_transport.md) showed that acting on mass and number in both operations,
+with closed exterior fluxes for the two cloud species under joint mixing, cut the original settling rule's return to
+vapor over days 410–470 to 2.43e-08 mm/day. That joint-mixing run passed all nine criteria at day 830, while the
+comparison pairing the same advection and standard boundary-layer exchange with the earlier retention rule passed all
+nine criteria at day 710; the archived gravity comparison in section 12 retains the original transport.
 
-On fresh columns the two-band calculation predicted the separate inverse-radius
-moments of cloud ice and snow at a supplied total path. In the joint-mixing run,
-using CM1 paths and masks and predicting phase and sizes left mean absolute errors
-of 9.92 and 8.10 W/m² in solar and infrared cloud effects on 15 layers
-during days 770–830. They grew to 21.70 and 24.93 W/m² with
-the global water estimate, the earlier mixed-phase law and cloud fraction
-interpolated from CM1. Both ice factors remain one.
+Predicting separate inverse-radius moments of cloud ice and snow on fresh columns at a supplied total path left mean
+absolute errors of 9.92 W/m² in solar cloud effect and 8.10 W/m² in infrared cloud effect on 15 layers during
+days 770–830 of the joint-mixing run when CM1 paths and masks were supplied alongside predicted phase and sizes.
+Replacing CM1 paths, masks, and the revised phase law with the global water estimate, the earlier mixed-phase law,
+and cloud fraction interpolated from CM1 widened those errors to 21.70 and 24.93 W/m²; both ice factors remain one.

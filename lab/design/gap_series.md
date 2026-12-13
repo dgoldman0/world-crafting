@@ -5820,102 +5820,102 @@ seconds. The scripts lie outside the Git tree, in agents/finer_grid/scripts on t
 
 ## 41. The design climate at full light, 11 December 2026
 
-The design run reached year 160 with no 20-year window meeting both trend bounds. Its surface averaged
-288.59 K over years 31–160. The same restart with the six ice factors met the bounds in years 49–68 at
-288.42 K. Comparing those years at equal age, the factors lowered absorbed sunlight and outgoing infrared
-by 18.24 and 17.96 W/m² and rain by 16%. Four of the sixteen predictions passed, five missed numerically
-and seven required the design run's settled sample.
+Although the design run reached year 160 averaging 288.59 K over years 31–160 with zero 20-year windows satisfying
+both trend bounds, the paired continuation with the six ice factors on satisfied both bounds in years 49–68 at
+288.42 K while lowering absorbed sunlight by 18.24 W/m², outgoing infrared by 17.96 W/m², and rain by 16% at equal
+age. Under the pre-registered rules, four of sixteen predictions passed, five missed numerically, and seven required
+the design run's settled sample.
 
-The [analysis of the two continuations](settled_climate.md) and [numerical record](../validation/settled_climate.json)
-give the original verdict and three subsequent calculations. The northern circulation and humidity changed together
-several years before the surface temperature. The two periods of opposite trend at nearly equal temperature differed
-in northern infrared loss by 2.36 W/m². Stored columns account for 2.22 W/m², mainly through vapor and cloud,
-while the transport of moisture remains open. Over a 300 K tropical sea, warmer clouds alone in the sampled design
-columns reduced absorbed sunlight by more than CM1's entire cloud field. The lunar NSSL
-heat budget warrants a check of freezing and melting tendencies at each step (C32). In the later design air,
-the central ground-cover map reduced global solar absorption by 1.05 W/m². Darker exposed soils changed the sign.
-These fixed-atmosphere comparisons leave the coupled temperature response open.
+The [analysis of the two continuations](settled_climate.md) and its [numerical record](../validation/settled_climate.json)
+report that verdict alongside three diagnostic calculations. Northern circulation and humidity shifted together
+several years ahead of surface temperature, and two opposite-trend periods at nearly equal temperature differed in
+northern infrared loss by 2.36 W/m², of which stored columns accounted for 2.22 W/m² through vapor and cloud while
+leaving moisture transport open. Over a 300 K tropical sea, warmer clouds alone in sampled design columns reduced
+absorbed sunlight by more than CM1's entire cloud field, and lunar NSSL's heat budget warranted a per-step check of
+freezing and melting tendencies (C32). In the later design air, the central ground-cover map cut global solar
+absorption by 1.05 W/m² whereas darker exposed soils reversed the sign, leaving coupled temperature responses open.
 
 ## 42. Polar water, cloud phase and land cover at full light, 11 December 2026
 
-The [process study](open_moon_budgets.md) and its [numerical record](../validation/open_moon_budgets.json)
-follow section 41 with the ice factors at one. In years 71 and 118 the polar water budgets agree with
-storage at each output interval. Wind transport accounts for 95% of the difference in the second half
-of those years. The time integrals replace estimates of export from sampled fields for those two years.
+Following section 41 with unit ice factors, the [process study](open_moon_budgets.md) and its
+[numerical record](../validation/open_moon_budgets.json) verified that polar water budgets match storage at every
+output interval in years 71 and 118, with wind transport supplying 95% of the second-half difference and replacing
+sampled-field export estimates for those two years.
 
-On the same cloud columns, applying ice optics to liquid-free frozen layers narrowed the solar and
-infrared differences between ExoPlaSim and CM1. In the last ten days of lunar NSSL, particle settling
-returned enough condensate to vapor at unchanged temperature to account for 8.79 W/m². C32 remains
-open for the longer interval. In the land tests, changing the soil with the same initial plants moved
-the global mean by 2.03 K in years 6–10. The four maps continued to change at year 40. The climate and
-map tests measure the response to these assumptions while the choice of surface remains open.
+On paired cloud columns, applying ice optics to liquid-free frozen layers narrowed both solar and infrared gaps
+between ExoPlaSim and CM1, while in the final ten days of lunar NSSL particle settling returned condensate to vapor
+at unchanged temperature worth 8.79 W/m², leaving C32 open over longer windows. In the land tests, switching soils
+under identical initial plants shifted the global mean by 2.03 K over years 6–10 while all four dynamic maps
+continued drifting at year 40, measuring climate sensitivity to surface assumptions while leaving surface design open.
 
 ## 43. Retaining condensate, predicting phase and testing the proposed soils, 11 December 2026
 
-In the [new comparisons](open_moon_trials.md) the original NSSL scheme returned 0.426 mm/day of
-condensed water to vapor at unchanged air temperature during settling. Over days 410–470 an optional
-repair reduced the microphysical heat excess from 12.02 to 0.29 W/m². In a replay of days 410–420,
-most of the vapor energy came from rain transfers after the final scalar update drove particle number
-negative while mass stayed positive. Over the 60 days the repaired air cooled, and eight of nine
-equilibrium limits were exceeded. A gradual phase change improved
-the cloud radiation on the Morrison and NSSL samples. On the repaired sample at the 120 s ceiling,
-ExoPlaSim still overestimated cloud solar cooling by 48.55 W/m² and infrared trapping by 75.60 W/m².
-Supplying CM1's paths, phase, masks and particle sizes reduced the differences to 9.88 and 4.26 W/m².
+In the [new comparisons](open_moon_trials.md), original NSSL settling returned 0.426 mm/day of condensate to vapor at
+unchanged air temperature, whereas an optional count-retention repair cut the microphysical heat excess from 12.02 to
+0.29 W/m² over days 410–470 after a days 410–420 replay traced most of that vaporization energy to rain transfers
+following negative particle counts produced by the final scalar update. Over those 60 days the repaired atmosphere cooled and exceeded eight of nine equilibrium limits. In parallel, a
+gradual phase change was tested on paired columns: although it improved cloud radiation on both Morrison and NSSL
+samples, ExoPlaSim still overstated cloud solar cooling by 48.55 W/m² and infrared trapping by 75.60 W/m² on the
+repaired 120 s sample until CM1's paths, phase, masks, and particle sizes were supplied, cutting the gaps to 9.88
+and 4.26 W/m².
 
-With the same fixed vegetation and soils, darkening the crust warmed the global surface by 1.21 and
-1.54 K relative to pale crust over years 6–10 after restarts at years 70 and 117 respectively. Against
-uniform land reflectance of 0.20 the darker map gave 0.79 and 0.50 K of warming. These ten-year
-comparisons sample adjustment from two states of one simulation.
-
-The comparisons used 400 ppm carbon dioxide and unit ice factors. The [numerical record](../validation/open_moon_trials.json)
-keeps the paired tests and their input identities. The original 20-year settling criteria remain in force.
+Holding vegetation and soils fixed, darkening biological crust warmed the global surface by 1.21 and 1.54 K relative
+to pale crust over years 6–10 from restarts at years 70 and 117 respectively, and by 0.79 and 0.50 K against uniform
+0.20 land reflectance across those two ten-year adjustments from one simulation. All comparisons used 400 ppm carbon
+dioxide and unit ice factors under the original 20-year settling criteria, with paired tests and input identities
+stored in [validation/open_moon_trials.json](../validation/open_moon_trials.json).
 
 ## 44. Joint transport and cloud particle areas, 12 December 2026
 
-The [same lunar box](open_moon_transport.md) with joint advection of mass, number and
-graupel volume still lost droplet counts during mixing. Applying the same boundary-layer
-exchange to both cloud moments with closed exterior faces reduced the settling transfer
-to 7.08e-07 W/m² over days 410–470 with the ordinary settling
-routine. The column residual fell from +14.715 to −0.950 W/m².
-The run with joint mixing passed all nine criteria at day 830. The comparison with the earlier retention rule
-and the same advection passed all nine criteria at day 710.
+Because [the lunar box](open_moon_transport.md) with joint advection of mass, number, and graupel volume still lost
+droplet counts during boundary-layer mixing, applying the same implicit boundary-layer operator to both cloud moments
+with closed exterior faces cut settling transfer to 7.08e-07 W/m² over days 410–470 under the ordinary settling
+routine and lowered the column residual from +14.715 to −0.950 W/m². That joint-mixing run passed all nine criteria
+at day 830, while the comparison pairing joint advection with the earlier retention rule passed all nine at day 710.
 
-Using separate optical areas for cloud ice and falling snow reduced solar and infrared
-mean absolute errors in the paired column effects from 32.40 and 50.95 to
-21.70 and 24.93 W/m² over days 770–830 with joint mixing. The test kept
-the mixed-phase law and interpolated CM1 cloud fraction. Supplying the CM1 masks
-and total paths and predicting phase as well as sizes gave errors of 9.92 and
-8.10 W/m². Predicting amount and occurrence from neighbouring thermodynamic
-profiles transferred poorly across microphysics schemes. The two ice multipliers remain
-one and carbon dioxide remains at 400 ppm. The [record](../validation/open_moon_transport.json)
-covers the 300 K prescribed sea and offline radiation. The global settling criteria remain in force.
+Predicting separate optical areas for cloud ice and falling snow lowered paired solar and infrared mean absolute
+errors from 32.40 and 50.95 W/m² to 21.70 and 24.93 W/m² over days 770–830 of the joint-mixing run while keeping the
+mixed-phase law and interpolated CM1 cloud fraction, and supplying CM1 masks and total paths alongside predicted phase and sizes lowered them to 9.92 and 8.10 W/m²,
+whereas predicting amount and occurrence from neighbouring thermodynamic profiles transferred poorly across
+microphysics schemes. Under unit ice multipliers, 400 ppm carbon dioxide, and the global settling criteria, the
+[record](../validation/open_moon_transport.json) covers the 300 K prescribed sea and offline radiation.
 
 ## 45. Cloud water and the full-light climate, 12 December 2026
 
-In the [paired marine columns](open_moon_columns.md), a saturated ascent
-calculation with fitted retention reduced the sum of absolute layer biases from
-40.28 to 19.80 g/m² over days 770–830. The estimate still fell short of CM1's
-62.31 g/m² by 18.17 g/m². With revised cloud phase and sizes, adding this estimate
-improved the two bands separately but raised the mean absolute net error from
-10.84 to 12.58 W/m². Of twelve new intervals with substantial condensate, eleven
-also gave lower net errors with phase and size alone.
+On [paired marine columns](open_moon_columns.md) over days 770–830, a saturated-ascent condensate estimate with
+fitted retention cut summed absolute layer biases from 40.28 to 19.80 g/m² while remaining 18.17 g/m² below CM1's
+62.31 g/m²; paired with revised cloud phase and sizes, adding that water estimate improved each band separately yet
+raised mean absolute net error from 10.84 to 12.58 W/m², and eleven of twelve fresh condensate-bearing intervals
+likewise favoured phase and size alone.
 
-At 4–8 km spacing, step limits of 30–120 s and sea temperatures of 288–306 K,
-the joint transport and mixing correction preserved positive particle counts in
-439,711,103 sampled cell and species combinations at or above 10⁻⁸ kg/kg.
-Rain remained sensitive to the grid and step. At a 30 s limit in developed
-weather, the temperature and vapor additions and pressure update accounted
-for 0.991 W/m² of the 1.068 W/m² microphysical heat excess.
+Across 4–8 km spacing, 30–120 s step limits, and 288–306 K seas, joint transport and mixing preserved positive
+particle counts across 439,711,103 sampled cell-species combinations at or above 10⁻⁸ kg/kg even though rain stayed
+sensitive to grid and step, and at a 30 s limit in developed weather temperature and vapor additions plus pressure
+updates accounted for 0.991 W/m² of the 1.068 W/m² microphysical heat excess.
 
-The [global continuations](open_moon_columns.md#climate-with-an-adjusting-sea)
-first met both original trend limits in years 28–47 with phase and size changed
-and years 31–50 with cloud water changed as well. The respective surface means
-of 10.93 and 12.70 °C remained close to the means over years 31–160, 10.91
-and 12.71 °C. The original run averaged 15.44 °C and met the two limits in
-separate windows. These comparisons keep the shield at full light, the two ice
-factors at one, carbon dioxide at 400 ppm and bare land reflectance at 0.20.
-The [record](../validation/open_moon_columns.json) includes the local
-temperature and snow distributions and the residual net fluxes.
+In the [global continuations](open_moon_columns.md#climate-with-an-adjusting-sea) at full shield light, unit ice
+factors, 400 ppm carbon dioxide, and 0.20 bare land reflectance, revised phase and size first satisfied both trend
+bounds in years 28–47 at 10.93 °C (years 31–160 mean 10.91 °C), while adding the cloud-water estimate satisfied them
+in years 31–50 at 12.70 °C (years 31–160 mean 12.71 °C), against 15.44 °C in the original run whose two bounds
+passed only in separate windows; local temperatures, snow distributions, and residual net fluxes are archived in
+[validation/open_moon_columns.json](../validation/open_moon_columns.json).
+
+## 46. Coupled basin circulation, salinity, and early deep heat storage, 13 December 2026
+
+Reopening the November ocean assessment on the basin geometry, the [paired two-year sea study](open_moon_seas.md)
+and its [numerical record](../validation/open_moon_seas.json) coupled ExoPlaSim to MITgcm (15 levels, 4 m surface
+layer, JMD95Z equation of state, GGL90 turbulence closure, thin-ice heat fix) from year 60 of the revised-phase
+full-light run with practical salinity 35 in South Pole–Aitken and fresh water elsewhere. In year 62, circulation
+narrowed the local water temperature range from 4.31 to 2.88 K while widening the local land range from 16.83 to
+18.53 K and cooling the global surface from 10.94 to 8.66 °C. At the same time, water below 243 m gained
++36.44 W/m² per unit wet area (64.3% in the large near-side basin and 20.7% in South Pole–Aitken) from cold initial
+deep water (4.50 °C mean), showing that early cooling blends circulation effects with deep-profile adjustment.
+
+Seawater in South Pole–Aitken left that basin 0.82 °C warmer (12.01 against 11.19 °C) and raised the global mean by
+0.12 °C relative to the circulating freshwater control. Three one-year perturbations run in year 62 from the coupled
+year-61 state moved global surface temperature to 9.126 °C under the revised cloud-water estimate, 8.730 °C under
+dark biological crust, and 8.486 °C under pale crust, leaving equilibrium temperature and multidecadal cycles open
+until initial deep-profile sensitivity is separated.
 
 ## First steps, at the author's word [prop]
 

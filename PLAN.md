@@ -216,58 +216,50 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   model years or a ceiling of 150 further model years is reached. The cost stated: on 8 processes each, about 1.75
   minutes a model year, one to three hours for 40 to 100 model years, at most about 4.4 hours at the ceiling and
   up to 40 GB a run. The finer grid is left out of these runs.
-- The runs ended on 11 December 2026. With the ice factors at 1 the surface averaged 288.59 K over years
-  31–160, yet none of the 131 windows met both trend bounds. With the factors on, years 49–68 met them at
-  288.42 K. Over those same years the factors reduced the rain by 16% and the absorbed sunlight and outgoing
-  infrared by about 18 W/m² each. The design run's mean and the second run's settled sample have different
-  standing under the original test.
-- Three investigations follow from the stored climates (11 December 2026). Trace the temperature swings through
-  the circulation, moisture and energy budgets and check the clocks. Compare the two cloud schemes of Cloud Model 1
-  with the global model at matched sea temperature, separating the solar and infrared effects of cover and ice
-  optics, and examine the lunar NSSL heat budget. Estimate the effect of ground cover in both solar bands from
-  the climate, the distribution of rock and the plausible range of soil and plant reflectances. Carbon dioxide
-  stays at 400 ppm for these comparisons. The lab records the analysis in section 41 of the gap series and in
-  `lab/design/settled_climate.md`.
-- On 11 December 2026 the Open Moon kept the factors on ice path and particle radius at one for the present
-  comparisons. Three investigations proceed. Repeat years 71 and 118 from their saved states, accounting for
-  water by process, level and latitude. Compare the two radiation schemes on individual cloud columns and
-  repeat the lunar NSSL microphysics with a budget at every step and a second time-step ceiling. Run the three
-  ten-year tests of land reflectance in the design configuration at full light, then compare mapped soils
-  and vegetation as rain and evaporative demand change the cover. Carbon dioxide remains at 400 ppm.
-  The tests measure the response to the proposed surfaces. The choice of soil and vegetation stays open.
-- The next comparisons on 11 December test a repair to the transfer of condensate in CM1's NSSL scheme
-  over a longer energy budget, a treatment of liquid and frozen cloud against both NSSL and Morrison,
-  and fixed maps of proposed soils and vegetation from two cooler starting climates. The maps distinguish
-  dry and wet reflectance. The comparisons keep full illumination, 400 ppm carbon dioxide and both ice
-  factors at one. The lab records the experiments in `lab/design/open_moon_trials.md`.
-- On 12 December the cloud comparisons continue from the finding that transport left rain mass
-  in cells where the particle count went negative. Test a joint treatment of mass and number
-  in lunar CM1, check the conservation of both and continue the corrected atmosphere under
-  the existing equilibrium criteria. Compare separate predictions of the optical areas of
-  cloud ice and falling snow against CM1 radiation on fresh columns. Keep both multipliers
-  on ice at one and carbon dioxide at 400 ppm. The land comparisons retain their existing maps.
-- The next full-light study predicts how much condensate occurs at each height and tests
-  joint transport in CM1 at several horizontal spacings, time steps and sea temperatures.
-  Use the revised cloud treatment in the global model with the original responsive ocean,
-  land, sunlight, 400 ppm carbon dioxide and unit ice factors. Apply the existing global
-  settling test and measure geographic temperature differences separately from changes
-  in the annual global mean. Keep the earlier run for comparison.
+- The two full-light continuations ended on 11 December 2026: with the six ice factors at 1 the surface averaged
+  288.59 K over years 31–160 while none of the 131 windows satisfied both trend bounds, whereas with those factors
+  on years 49–68 satisfied both bounds at 288.42 K while lowering rain by 16% and both absorbed sunlight and outgoing
+  infrared by about 18 W/m² at equal age, giving the two samples different standing under the original test.
+- Three follow-up investigations proceeded from those stored climates at 400 ppm carbon dioxide (11 December 2026,
+  recorded in section 41 of the gap series and `lab/design/settled_climate.md`). They traced the temperature swings
+  through circulation, moisture, and energy budgets alongside the model clocks; compared both CM1 cloud schemes
+  against the GCM at matched sea temperature to separate solar and infrared effects of cover and ice optics while
+  checking lunar NSSL's heat budget; and estimated two-band ground-cover reflectance effects from the climate, rock
+  distribution, and plausible soil and plant reflectances.
+- Three further process checks ran on 11 December 2026 at 400 ppm carbon dioxide with the ice path and
+  particle-radius factors at one (`lab/design/open_moon_budgets.md`). The checks replayed years 71 and 118 from saved
+  states for full process-resolved water budgets, compared both radiation schemes on individual cloud columns beside
+  per-step lunar NSSL microphysics budgets at two time-step ceilings, and ran three ten-year uniform-albedo tests
+  plus dynamic mapped-soil and vegetation comparisons whose surface choices remain open.
+- Paired trials on 11 December 2026 (`lab/design/open_moon_trials.md`) tested an optional NSSL condensate-retention
+  repair over a 60-day energy budget, a gradual mixed-phase cloud relation against both NSSL and Morrison, and fixed
+  wet/dry-reflectance soil and vegetation maps started from two cooler climate states, all at full illumination,
+  400 ppm carbon dioxide, and unit ice factors.
+- Following the finding that scalar transport left rain mass in cells with negative particle counts, the 12 December
+  2026 trials (`lab/design/open_moon_transport.md`) tested joint transport and mixing of mass and number in lunar CM1
+  for conservation and equilibrium beside separate optical-area predictions for cloud ice and falling snow on fresh
+  columns, with unit ice multipliers, 400 ppm carbon dioxide, and existing land maps.
+- The second 12 December 2026 full-light study (`lab/design/open_moon_columns.md`) tested diagnostic in-cloud
+  condensate predictions and joint CM1 transport across multiple horizontal spacings, time steps, and sea
+  temperatures, and ran global continuations with the revised cloud treatments over the 50 m slab ocean under 400 ppm
+  carbon dioxide, unit ice factors, and 0.20 bare land reflectance. Those runs retained the earlier run for
+  comparison, applied the original settling test, and separated local temperature shifts from annual global means.
 - The work of closing the gap between the GCM and CM1 is this project's. Terluna carries the gap as a range in its
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
-- MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
-  places it later, as the lab's ocean.
-- The Open Moon's seas now take priority in the full-light comparison (13 December 2026). Reopen the ocean
-  part of the November assessment. Distinguish fresh, brackish and saline water in the freezing and density
-  calculations. Compare the 50 m reference with 15 m and with mixing computed from the surface forcing and
-  water column. Exchange heat, water and momentum between the atmosphere and a circulating ocean on the
-  basin geometry, using Terluna's ocean calculations as comparisons. Measure changes through the lunar day
-  and across basins as well as the global mean, then reassess clouds, land reflectance and settling. Keep
-  full light, 400 ppm carbon dioxide and the two cloud ice factors at one.
-- Limit the current sea comparison to the initial response (13 December 2026). Reuse the completed controls.
-  Compare two years with and without currents, both with seawater in South Pole–Aitken, then use the same
-  second year for three cloud and land comparisons. Track heat storage above and below 243 m separately.
-  The search for multidecadal cycles is deferred. A longer run needs a specific question and a stopping
-  criterion. Keep simulations on geekom. The separate CM1 thermodynamic precision trial is suspended.
+- MITgcm stayed outside the lab by the decision of 9 November 2026 (`lab/design/gap_series.md` records the assessment
+  placing it later as the lab's ocean) until the 13 December 2026 sea comparison reopened the ocean branch below.
+- The Open Moon's seas took priority in the full-light comparison on 13 December 2026, reopening the ocean part of
+  the November assessment to distinguish fresh, brackish, and saline water in freezing and density calculations and
+  to compare the 50 m reference against 15 m and column-resolved mixing. Heat, water, and momentum were coupled
+  between ExoPlaSim and MITgcm on the basin geometry—using Terluna's ocean studies as comparisons—to measure diurnal,
+  basin, and global shifts ahead of cloud, land-reflectance, and settling reassessments at full light, 400 ppm carbon
+  dioxide, and unit cloud ice factors.
+- On 13 December 2026, the sea comparison was limited to the initial adjustment (`lab/design/open_moon_seas.md` and
+  `lab/validation/open_moon_seas.json`), reusing completed controls beside paired two-year runs with and without
+  circulation (both with seawater at practical salinity 35 in South Pole–Aitken and fresh water elsewhere) and three
+  one-year perturbations in year 62 for clouds and biological crust from the coupled year-61 state. Heat storage
+  above and below 243 m is tracked separately, simulations run on the compute machine, the separate CM1 thermodynamic
+  precision trial is suspended, and multidecadal cycle searches wait for a specific question and stopping criterion.
 - The lab's work runs in the five blocks of "The sequence", in that order (11 November 2026).
 - The machinery of the lab's stages 3 to 7 is built as a thin path first, the least of each stage that runs one GCM
   run and one CM1 box under the lab's own bookkeeping, and widened afterwards (11 November 2026).
