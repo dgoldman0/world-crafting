@@ -1322,6 +1322,37 @@ files and the build dependency. The [numerical study](../../lab/design/open_moon
 separates those checks from the full-step energy and water budgets, time-step sensitivity
 and adjustment of the cloud field.
 
+### Retaining temperature increments through pressure adjustment (optional study)
+
+Apply [the temperature return patch](patches/studies/temperature-return.patch)
+with `patch -p1 -F0` at the CM1 root after the condensate, joint transport
+and mixing trials. The production series is unchanged. The trial uses
+graupel microphysics (`ptype=26`) and the mass-conserving pressure
+calculation (`eqtset=2`). Other selections in this family stop the trial.
+
+At two points the National Severe Storms Laboratory scheme stores an
+increment by adding it to a full potential temperature. For each active
+cell, the trial accumulates the part lost on storage in a double-precision
+array for that call. The driver applies the change in the stored field
+plus the retained part to the sum of the base and perturbation potential
+temperatures. It computes the new pressure and pressure factor in double
+precision and divides the target temperature by the sum of the base and
+the **stored** perturbation pressure factors before returning the new
+potential-temperature perturbation. Pressure, the returned perturbations
+and vapor still have the model's original storage precision.
+
+The original thresholds on the rounded changes in temperature and vapor
+still determine which cells receive this update. Changes skipped there
+remain possible. A paired experiment would measure the combined effect of
+increment retention, reconstruction of the split input and pressure arithmetic.
+The separate pressure probe compares the returned temperature with the
+target where evaluated and the pre-adjustment value in cells skipped by
+the threshold. The two modified source hashes are checked after application
+to the pinned source tree. The planned comparison uses a 32 by 32 by 61
+grid with the same six restart streams and microphysical probes as the
+day 830 trials. Both exploratory integrations ended before the comparison
+interval was complete. The change in the heat residual remains unmeasured.
+
 ## Settings of the lunar cases
 
 The Rayleigh damping rate `rdalpha` = (g/9.81)/300 s⁻¹ and the boundary-layer scheme's asymptotic

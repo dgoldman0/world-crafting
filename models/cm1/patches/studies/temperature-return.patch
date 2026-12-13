@@ -1,0 +1,53 @@
+--- a/src/module_mp_nssl_2mom.F
++++ b/src/module_mp_nssl_2mom.F
+@@ -182,0 +183 @@ MODULE module_mp_nssl_2mom
++  real(8), allocatable, save, public :: theta_carry(:,:,:)
+@@ -12850,2 +12851,8 @@
+       an(igs(mgs),jy,kgs(mgs),lt) = theta0(mgs) + thetap(mgs)
++!     Preserve the low bits of the temperature increment for the
++!     return to perturbation variables. Each worker owns a y slab.
++      if (allocated(theta_carry)) then
++        theta_carry(igs(mgs),kgs(mgs),jyslab) = theta_carry(igs(mgs),kgs(mgs),jyslab) + &
++          (dble(theta0(mgs))-an(igs(mgs),jy,kgs(mgs),lt)+dble(thetap(mgs)))
++      end if
+       an(igs(mgs),jy,kgs(mgs),lv) =  qv0(mgs) + qwvp(mgs)
+@@ -27695,0 +27703,6 @@ theta0(mgs) + thetap(mgs)
++!     Preserve the low bits of the temperature increment for the
++!     return to perturbation variables. Each worker owns a y slab.
++      if (allocated(theta_carry)) then
++        theta_carry(igs(mgs),kgs(mgs),jyslab) = theta_carry(igs(mgs),kgs(mgs),jyslab) + &
++          (dble(theta0(mgs))-an(igs(mgs),jy,kgs(mgs),lt)+dble(thetap(mgs)))
++      end if
+--- a/src/mp_driver.F
++++ b/src/mp_driver.F
+@@ -36,2 +36,3 @@
+     use module_mp_nssl_2mom, only : nssl_2mom_driver
++    use module_mp_nssl_2mom, only : theta_carry
+     use microphy_p3, only : mp_p3_wrapper_wrf,mp_p3_wrapper_wrf_2cat
+@@ -793,2 +794,5 @@
+         ELSEIF( ptype.ge.26 .and. ptype.le.28 )THEN
++          if (ptype/=26 .or. eqtset/=2) error stop 'precision study requires ptype 26 and equations 2'
++          allocate(theta_carry(ni,nk,nj))
++          theta_carry=0.d0
+
+@@ -966,5 +970,13 @@
+                 abs(q3d(i,j,k,nqv)-qten(i,j,k,nqv)).ge.qsmall )then
+-              prs(i,j,k) = rho(i,j,k)*rd*dum4(i,j,k)*dum1(i,j,k)*(1.0+q3d(i,j,k,nqv)*reps)
+-              pp3d(i,j,k) = (prs(i,j,k)*rp00)**rovcp - pi0(i,j,k)
+-              th3d(i,j,k) = dum4(i,j,k)*dum1(i,j,k)/(pi0(i,j,k)+pp3d(i,j,k)) - th0(i,j,k)
++!             Apply the microphysical increment to the split input
++!             state and retain its temperature through pressure adjustment.
++              block
++                real(8) :: delta, target, pressure
++                delta=dble(dum4(i,j,k))-thten(i,j,k)+theta_carry(i,k,j)
++                target=(dble(th0(i,j,k))+th3d(i,j,k)+delta)*(dble(pi0(i,j,k))+pp3d(i,j,k))
++                pressure=dble(rho(i,j,k))*rd*target*(1.d0+dble(q3d(i,j,k,nqv))*reps)
++                prs(i,j,k)=real(pressure)
++                pp3d(i,j,k)=real((pressure*rp00)**dble(rovcp)-pi0(i,j,k))
++                th3d(i,j,k)=real(target/(dble(pi0(i,j,k))+pp3d(i,j,k))-th0(i,j,k))
++              end block
+             endif
+@@ -973,2 +985,3 @@
+           enddo
++          deallocate(theta_carry)
+         ELSE

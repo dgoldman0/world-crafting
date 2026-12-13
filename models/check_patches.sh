@@ -111,8 +111,11 @@ if [ -e "$UP/cm1r22.0.tar.gz" ]; then
             patch -p1 -F0 --quiet < "$C/patches/studies/cloud-mixing.patch" || exit 1
             echo "b0428a5fce0f29fd3c3d12cc85e741b57371686012d2315d42464b9bd5a72a18  src/Makefile" | sha256sum -c --quiet - || exit 1
             echo "2728c1a50c86e9b6e8b0079910e6041a0e790b0a158e72b0c1a5449ec62dbafe  src/turb.F" | sha256sum -c --quiet - || exit 1
-            echo "952a7939bb5ea3f484d323a9560be312230de2f64e281244aa16d2df9dc6585c  src/solve2.F" | sha256sum -c --quiet -
-        ) && echo "ok  $label: the lab's series after the core and the separate condensate, transport and mixing trials" || fail "CM1 $label"
+            echo "952a7939bb5ea3f484d323a9560be312230de2f64e281244aa16d2df9dc6585c  src/solve2.F" | sha256sum -c --quiet - || exit 1
+            patch -p1 -F0 --quiet < "$C/patches/studies/temperature-return.patch" || exit 1
+            echo "f8bf312649b9e739dc06371789760865b624596b77a158676c66d1eae775e132  src/module_mp_nssl_2mom.F" | sha256sum -c --quiet - || exit 1
+            echo "79bdc20469dbf558bed43b3bb846e532fc4ecc906f0cc92f4f9fe0059a92e732  src/mp_driver.F" | sha256sum -c --quiet -
+        ) && echo "ok  $label: the lab's series after the core and the separate condensate, transport, mixing and precision trials" || fail "CM1 $label"
     done < "$C/expected-series.sha256"
 fi
 
