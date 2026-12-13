@@ -275,9 +275,19 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   relative to isolated columns changed from 2.28 to 2.24 K (13 December 2026, lab study
   `lab/design/open_moon_deep_water.md`).
 - Primary climate reports use kelvin (K) for temperatures and differences. Source files retain their native units.
-  For the next full-light comparison, change only the cloud water estimate supplied to radiation in both ocean
-  modes from the same warmer deep start. Compare years 61 and 62 with the saved pair to measure how strongly
-  that estimate affects the cooling due to circulation. The longer 50 m slab means describe separate climates.
+  The full-light comparison from the warmer deep start covered years 61 and 62 with each of two estimates of
+  cloud water supplied to radiation. In the second year, estimating cloud water from ascent raised the global
+  surface mean by 1.03 K in both ocean modes. With either estimate, the global surface averaged 2.24 K cooler
+  with currents than with isolated columns. In the circulating runs, heat uptake below 243 m per unit water
+  area was still 32.22 W/m² with the reference estimate and 30.21 W/m² with the ascent estimate. The 2.24 K
+  difference measures early adjustment, while the longer 50 m slab means describe separate climates
+  (`lab/design/open_moon_cloud_seas.md`, 13 December 2026).
+- On 13 December 2026 the lab concluded this series of Open Moon ocean comparisons. The lab retains the
+  Open Moon as a test case for model development, including the comparison between the global climate model
+  ExoPlaSim and Cloud Model 1 (CM1). The ocean guide (`lab/design/ocean_models.md` on the lab branch)
+  draws on the paired runs, freshwater ice budgets and regional heat transport in sections 46–50 of
+  `lab/design/gap_series.md`. Further work on the world's settled climate, individual seas, regional climates,
+  hydrology and atlas belongs to Terluna. The lab resumes the broader comparison across worlds in block 4.
 - The lab's work runs in the five blocks of "The sequence", in that order (11 November 2026).
 - The machinery of the lab's stages 3 to 7 is built as a thin path first, the least of each stage that runs one GCM
   run and one CM1 box under the lab's own bookkeeping, and widened afterwards (11 November 2026).
@@ -2001,7 +2011,7 @@ model enters only on evidence apart from the comparison, as the agreement test r
 
 | Order | Step | Rough cost | Decides |
 |---|---|---|---|
-| 1 | The slab sea at 15 m | One GCM run of 10–20 years, 1.5–3 hours | The size of the sea's swing through the lunar day, and its share of the rain's timing |
+| 1 | Reducing slab depth from 50 m to 15 m | Completed (`lab/validation/open_moon_seas.json`, years 71–80) | At the original 271.25 K freezing threshold the mean local temperature range over water rose from 0.957 to 3.150 K, while the nighttime rain rate over water rose from 0.439 to 0.462 mm per 24 hours. |
 | 2 | The warm-rain factors at 0.166 and 0.34 | One sea box of two lunar days, about two hours | What Earth's rates cost the boxes' cloud and rain |
 | 3 | The design scheme's relaxation time at 10 h, inside the grid's bound of about 11 h at T21 and near the 12 h of gravity's similarity, a time Terluna ran only beside closures with reference profiles of their own (`lab/design/gap_series.md`, section 3) | One GCM run | Its share of the rain's timing and of the upper air's temperature |
 | 4 | The diffusion's times multiplied by 0.27, read beside the Earth control's spectra. By the follow-up's spectra of 30 November 2026 the factor 0.27 lies beyond the strong end of the range that keeps the spectrum's slope, about 7 to 14 times the stated times; a run with patch 23's fix, the friction held as the baseline has it and the diffusion in that range, beside an Earth control's spectra, is the test the spectra point to, and which run stands is the author's decision. That test's Earth control then spoke against both PlaSim's conversion on the Moon and the factor 0.27, which supposed equal winds on the two worlds: the step's run is the diffusion at its stated times with the friction held weak, already made, and a settled Earth control would firm it | One GCM run | Whether Earth's times leave noise at the Moon's truncation |
@@ -2010,8 +2020,11 @@ model enters only on evidence apart from the comparison, as the agreement test r
 | 7 | The gravity pair, each member then making its own ascent | About 24 four-thread hours | The microphysics against similarity |
 | 8 | The waterworld twin: the GCM, then sea boxes | 11–12 four-thread hours | Whether the sea's night-rain gap needs land |
 
-Steps 6 to 8 follow the series' own order and costs. The twin of step 8 takes the Moon's 29.5-day solar day and the
-Open Moon's air at 1.2 atm.
+Steps 6 to 8 follow the series' original order and cost estimates. The Earth controls in step 6 include the
+fifteen-level comparison and the runs with observed sea temperatures (`lab/design/gap_series.md`, sections 12
+and 19). The proposed test of CM1 under observed atmospheric forcing would compare its rain and upper air with
+observations before using the two models to assess each other. The twin of step 8 takes the Moon's 29.5-day
+solar day and the Open Moon's air at 1.2 atm.
 
 ### 5. The waterworlds
 
