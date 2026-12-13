@@ -1,126 +1,84 @@
 \section{Next steps}
 
-Developing the ensemble across worlds requires consistent heating, convection and cloud between its global and
-resolved calculations, followed by tests of the general repairs across planetary parameters. In the LMD's models the
-global and resolved calculations share their physics: the Mars GCM's parameterizations run in a mesoscale model on
-WRF's core, which the GCM drives at its boundaries \autocite{spiga2009new}, and the generic model's radiation and
-cloud have run on the same core over Proxima~b, where the resolved cloud feedback was much weaker than the GCMs'
-\autocite{lefevre2021convection}. Codes built separately, as here, are brought toward that consistency by repair and
-calibration. The first experiments take up the parts in which the two atmospheric models now differ, the boxes' large-scale
-ascent, the GCM's convection, the temperature of the upper air and PlaSim's cloud, and then replace PlaSim's
-broadband radiation with a scheme reduced from the reference spectroscopy, whose accuracy depends on an independent
-check of that reference, each change to the GCM's climate resetting the dimming that holds the design temperature;
-comparisons on worlds modelled in other studies would then test the reach proposed in Table~\ref{tab:reach}. The
-remaining experiments compare the present models with an independent GCM and use the lunar departures from Earth to
-test specific approximations in the dynamics, CM1's radiation, the microphysics and the wave physics, and in the
-models of the lakes and seas beneath the waves.
+Advancing the ensemble across Gaean worlds requires closing the remaining physical discrepancies inside its coupled
+ocean, cloud, transport and radiative modules before extending testing to other planetary parameters. Whereas the
+LMD planetary hierarchy executes shared radiation and cloud routines inside both global and mesoscale cores
+\autocite{spiga2009new,lefevre2021convection}, assembling independent community codes requires targeted closure
+studies in which every change passes internal conservation checks and an Earth control. Ordered by impact on
+current open uncertainties, the work ahead begins with deep-ocean equilibration and cold-cloud diagnosis, resolves
+microphysical transport conservation and convective closure, replaces PlaSim's broadband fits with a reduced
+correlated-$k$ radiation scheme, and closes remaining land, dynamical, storm and wave limits.
 
-\textbf{Convection's closure.} With simplified Betts--Miller convection on fifteen levels, the boxes miss the
-agreement test in their rain's amount and timing (Results), as does every variant of the scheme tried so far. A
-closure is chosen in GCM runs read against boxes that make their own large-scale ascent, and it passes when it
-brings the rain within the test's tolerances in amount and timing at every site while the land keeps its
-water.\claim{N05} A run of the design case's scheme relaxing over 12~h, in place of Earth's two, would size what
-the relaxation time contributes.\claim{H46}
+\textbf{Ocean equilibration and saline sea ice.} Because the large near-side basin absorbed 64.3\% of year-62 deep
+ocean heat uptake into 4.50\,\textdegree C initial water---and an all-fresh circulating control still gained
+11.09~W\,m$^{-2}$ below 243~m in year 20---separating equilibrium ocean circulation from initial-profile adjustment
+comes first.\claim{G34} A short paired perturbation varying only the near-side basin's initial deep temperature
+profile at fixed surface temperature, atmospheric state and salinity will isolate how strongly cold deep water
+drives early cooling and diurnal-range shifts; continuing from a warmer deep start will then establish equilibrium
+temperature and test whether multidecadal circulation cycles persist once deep uptake closes.\claim{G34} Adding
+salinity-dependent freezing points (TEOS-10 places seawater freezing at $-1.91$\,\textdegree C) together with a
+salt budget for ice formation and melt will lift the 0\,\textdegree C halt on saline basins and allow global
+seawater studies.\claim{R29}
 
-\textbf{The upper air's temperature.} The boxes forced with the GCM's ascent were still cooling aloft when they
-stopped (Results), so which free troposphere the GCM's convection should be closed toward waits on two tests: boxes
-that make their own ascent, run longer, and CM1 on finer grids, since resolved deep convection changes with grid
-spacing at kilometre scales \autocite{bryan2003resolution}, and one lunar pair on a finer grid diluted faster.
-Columns of 3 or 2~km, at 8 or 27 times the cost, would show whether the plumes' dilution converges.\claim{N06}
+\textbf{Cloud cover, condensate retention and mixed phase.} Radiative--convective equilibrium pairs confirmed that
+PlaSim waits until 148--150\% of ice saturation to form upper-level clouds that CM1 sustains near 95--102\% of ice
+saturation.\claim{G32} Introducing ice-aware saturation thresholds across PlaSim's cloud-cover and large-scale
+precipitation routines (\code{mkclouds} and \code{mklsp})---validated first against the Earth control---will test
+whether correcting cold-cloud onset eliminates the cover retreat that inverted earlier ice-path sensitivity tests.
+In parallel, measuring layer condensation, detrainment, export and fallout across equilibrated CM1 columns at
+several sea temperatures (288--306~K) will determine why the dilute saturated-ascent water diagnosis overpredicts
+condensate during cool-water adjustment, separating cloud occurrence from in-cloud water path on independent
+fitting and test samples.\claim{G31}
 
-\textbf{Cloud from the cloud-resolving model.} Varied in the tests, PlaSim's cloud amount and cloud water changed
-the test world's temperature by several kelvin. The cold cloud's water and crystal size take factors computed for
-lunar gravity, while the convective cloud keeps Slingo's Earth fit: in raining windows its anvils cover 0.16--0.29
-of the sky where CM1's cover 0.57--0.75, and over the lunar day the two models' net cloud effects agree within
-4--14~W\,m$^{-2}$.\claim{N07} The cloud cover and water by pressure of CM1 runs
-forced from the design case, once its convection is closed, become the target to which PlaSim's humidity thresholds
-and its cloud-water profile are fitted. Refitted cloud could change the test world's temperature as much as the cloud settings do, up to about 6~K.
-Cloud fitted this way remains a calibration, refitted for each other world from cloud-resolving runs of that
-world. On Titan a GCM's convection has been tuned by the same route: \textcite{rafkin2022interaction}
-started a cloud-resolving model from dozens of the GCM's unstable profiles, and \textcite{battalio2022interaction}
-tuned two parameters of its convection scheme with the resolved runs and observations.
+\textbf{Two-moment scalar transport and thermodynamic precision.} Jointly advecting and vertically mixing mass and
+particle number cut stock NSSL's settling vaporization fault from 11.7~W\,m$^{-2}$ to \SI{7.08e-7}{W\,m^{-2}} in a
+periodic box, yet left a +0.343 to +1.068~W\,m$^{-2}$ single-precision increment rounding residual growing as time
+steps shorten from 120 to 30~s.\claim{H51} Promoting NSSL's potential-temperature, vapour and pressure updates to
+double precision in paired restarts from day 830 will test whether that residual vanishes, while verifying full
+dynamical water budgets, cloud-edge fluxes and grid/step convergence across adjusted weather will determine whether
+joint transport advances from optional study patches into the standard CM1 series.\claim{H51}
 
-\textbf{A reduced radiation scheme.} The longwave correction runs refitted on each state, level set and convection
-scheme, so every change to them takes a refit before its climate is read, and each fit holds near the climate it was
-made on. A correction with
-humidity among its predictors would extend the fit, and a reduced correlated-$k$ scheme built from the reference
-model's own spectroscopy would replace the correction and the fits of Sasamori and of Lacis and Hansen. Once that spectroscopy is checked, and the reduction checked against it layer by layer, such a scheme would
-hold on columns within the gases, pressures and temperatures of the checks, under the starlight its shortwave would
-be built for, on another world as on the test world. Free tools exist for the reduction and for its check: ecCKD divides a spectrum into $k$-terms within an error tolerance the
-user sets \autocite{hogan2022tool}, and CKDMIP evaluates such schemes against benchmark line-by-line calculations
-\autocite{hogan2020evaluating}; both were built around Earth's columns, so the reference model would supply the spectra of the test world's columns. PlaSim would then compute its radiation as ROCKE-3D with SOCRATES and the LMD generic model do, from $k$-distributions of the air's own gases \autocite{tsigaridis2025rocke3d,wordsworth2011gliese}.
+\textbf{Convective closure and Earth-control calibration.} Neither Kuo-type convection nor any simplified
+Betts--Miller closure tested so far matches CM1 across both land and sea sites while maintaining soil moisture, and
+on ten-level Earth controls Betts--Miller surface temperature swings 15.3~K across reference humidities from 0.70
+to 0.83 beside PlaSim's 13--15~W\,m$^{-2}$ clear-sky outgoing infrared deficit.\claim{H52}\claim{N05} Closing
+convection therefore pairs settled Earth-control runs testing entraining plumes and reference humidity against
+self-consistent CM1 boxes---and measures the 12-hour gravity-stretched relaxation time directly---after resolving why
+self-ascent couplings drift dry across multiple lunar days.\claim{H46}\claim{G35}
 
-\textbf{The reference against an independent code.} Every calibration was fitted to the line-by-line model, the
-longwave correction through its correlated-$k$ emulation, and that model's carbon dioxide, oxygen,
-collision-induced absorption and sunlight have yet to be compared with an independent code on the lunar column. Running the 295~K column through LBLRTM \autocite{clough2005atmospheric} for the
-longwave and a solver built on DISORT \autocite{stamnes1988numerically} for the sunlight, with every absorber on
-identical layers, tests the reference itself. Layer heating or a split of sunlight departing from the reference by
-more than the calibration's residual by layer, 0.97~W\,m$^{-2}$ rms, or the split's 0.6 points rms on columns
-outside its fit, would require the
-multipliers and the gas bands to be refitted against a corrected reference before it is used for further worlds.
+\textbf{A reduced correlated-$k$ GCM radiation scheme and independent GCM.} Replacing per-state longwave tables and
+broadband shortwave fits with a fast correlated-$k$ solver generated directly from the lab's standing gas tables
+(0.1~Pa to 3.2~bar, 100--375~K) through open reduction tools such as ecCKD and CKDMIP
+\autocite{hogan2022tool,hogan2020evaluating} will allow PlaSim to compute gas optics natively across temperature,
+humidity and pressure changes, as ROCKE-3D and the LMD generic model already do
+\autocite{tsigaridis2025rocke3d,wordsworth2011gliese}. First, comparing the lab's line-by-line reference on full
+lunar columns against an independent line-by-line code such as LBLRTM \autocite{clough2005atmospheric} and a DISORT
+solar solver \autocite{stamnes1988numerically} will close the remaining 2.0~W\,m$^{-2}$ self-continuum gap noted
+against SOCRATES.\claim{V18} Generating custom MT\_CKD~4.3 and collision-induced-absorption spectral files for
+SOCRATES will then enable a clean ROCKE-3D~2.0 (or LMD generic) benchmark on the Open Moon, testing whether an
+independent dynamical core and convection scheme side with PlaSim or CM1 in upper-troposphere temperature and
+nocturnal marine rainfall.\claim{V18}
 
-\textbf{A test of the reach.} Released and repaired ExoPlaSim would be run on ozone-free planets of 1~bar
-nitrogen-dominated air with 400~ppm of carbon dioxide, at Earth's insolation and zero obliquity and eccentricity, rotating once in 16 and 64 days, two of
-the sidereal periods of the ROCKE-3D runs of \textcite{way2018climates}, with the released radiation, fitted on
-columns like theirs: the pair would measure, on worlds that other studies model, the joint effect of the three
-defects that change a run's climate; the
-repaired runs' sunlight by longitude and convective cover against rain would test the arithmetic of the Sun-clock
-and convective-cover repairs off the test world; and a comparison of the repaired climate with ROCKE-3D's would
-measure what the two models' own physics and configurations change once the defects are removed. A second set
-of runs would test the convective-cover repair in synchronous rotation, where the released unit biases the cover by
-ExoPlaSim's own arithmetic: released and repaired ExoPlaSim on the sixteen cases of the SAMOSA intercomparison, a
-planet rotating once in 15 days around a 3000~K blackbody star, sampled across surface pressure and instellation
-from a survey made with ExoPlaSim and compared with ExoCAM \autocite{haqqmisra2022samosa}. A general repair
-whose arithmetic fails off the test world would be reclassified, and the reach of Table~\ref{tab:reach} would
-narrow with it.
+\textbf{Cross-world reach tests and dry dynamics.} Running released and repaired ExoPlaSim on ozone-free 1~bar
+slow rotators (16- and 64-day periods, \citeauthor{way2018climates}~\citeyear{way2018climates}) and on the sixteen
+synchronous cases of SAMOSA \autocite{haqqmisra2022samosa} will quantify the climate impact of removing the
+timekeeping and orbit defects on standard exoplanet benchmarks and verify the reach bounds of
+Table~\ref{tab:reach}. Should horizontal damping aloft reopen as a dominant uncertainty, a dry-dynamics benchmark
+comparing PlaSim's spectral core against Huygens descent winds on Titan (17--29~hours per 20-Titan-year run)
+provides the sole observational check on slow-rotator damping outside Earth.\claim{W08} For tall atmospheres where
+gravity falls 5--15\% across the column and spherical shells hold 11.5\% more air over ground than $p_s/g_s$,
+testing column-mass adjustments and deep-atmosphere dynamical equations
+\autocite{white2005consistent,mayne2014unified} will establish when shallow-shell cores cease to suffice.\claim{S10}
 
-\textbf{An independent GCM.} ROCKE-3D or the LMD generic model on the test world's scenario
-\autocite{way2017resolving,wordsworth2011gliese} would indicate which of the two present models departs in the
-upper air and the rain's timing: an independent GCM whose upper air stands as cold as CM1's would point to PlaSim's
-convection, and one as warm as PlaSim's to CM1's dilution and grid, each then to be tested directly.
-
-\textbf{The tall air's dynamics.} Both dynamical cores hold gravity constant, PlaSim's in a thin shell and CM1's in
-a flat slab, while lunar gravity falls 5\% by the air's mass-mean height and the air in spherical shells holds
-11.5\% more over each square metre of ground than $p_s/g_s$. The consistent deep-atmosphere equations
-\autocite{white2005consistent} and the deep forms of global models \autocite{mayne2014unified} include both
-effects, and before they are adopted, the GCM's column mass and heights would first be corrected, while a test of
-the circulation's sensitivity would show whether the full equations are needed. A change in the GCM's poleward heat transport larger than the
-design case's spread from year to year would make a deep core a requirement for air as tall against its world's
-radius. The GCM's horizontal diffusion would be tested beside them: a run with its four damping times multiplied by
-the ratio of the radii, 0.27, would size what Earth's times do on the
-smaller world.\claim{H43}
-
-\textbf{Radiation in CM1.} Read at constant volume, RRTMG's longwave agrees with the reference's correlated-$k$
-emulation within 0.013~K a day in every layer, and its tables' extrapolation to 1.2~atm moves the lowest layers'
-cooling by 0.002--0.003~K a day, so giving RRTMG the shield's spectrum in place of the Sun's unfiltered one is the
-radiative step that remains: in a run of its own it would correct the difference of about 5~W\,m$^{-2}$ in the air's
-absorbed sunlight between the two spectra.\claim{N08}
-
-\textbf{Microphysics at lunar gravity.} With Morrison's limits on rain scaled to lunar gravity (Repairs), the size
-of ice crystals stays Earth's, snow falls with the drops' gravity exponent where its own mass and area laws give a larger
-one, and cloud turns into rain at Earth's rates.\claim{N03}\claim{H45} A sea box run with the autoconversion
-multiplied by 0.17 and the accretion by 0.34, the factors of the fall-speed scaling, would size those rates' part in
-its rain. A gravity-similarity pair that convects, under prescribed radiative cooling, would measure how far
-the scaled microphysics departs from similarity, and the share of falling rain each model evaporates at sea, 0.69 in
-CM1 against 0.51 in the GCM, would test the starting sizes of the GCM's drops.
-
-\textbf{The arrangement of the lunar storms' charge.} The lunar storms' arrangement of charge turns over with the
-laboratory charging law chosen, since the laws disagree on the charge rimed ice takes in the storms' little cloud
-water (Results).\claim{G11} Under Saunders and Peck's law, hail, striking ice and snow at 4--8~m\,s$^{-1}$, did most of the non-inductive charging, and under Takahashi's, hail did 37--43\% and graupel, striking at about 1--4~m\,s$^{-1}$, most of
-the rest. Measured in a laboratory at hail's
-speeds in 0.02--0.2~g\,m$^{-3}$ of cloud water at $-5$ to $-16$\,\textdegree C, the sign of that charge would determine which of the two laws holds for hail, and graupel's sign at its own speeds would complete the measurements that determine the arrangement the model's lunar storms take.\claim{N01} The sign of the ground strikes under Takahashi's law is undetermined as well. For their number, a leader model of the descent from the $-7$\,\textdegree C level, 27--34~km
-up, to the ground would replace the bound on ground strikes, now between none and a fifth of flashes, with a rate of
-strikes, each lowering a median 149~C.
-
-\textbf{The seas' Earth laws.} Wind input and breaking checked against theory at the lunar ratio of air to water
-density, and the spread between source-term packages, Komen's against Janssen's and ST6, would test whether the similarity image of an Earth sea holds on the test world; a wide spread would make the lunar wave heights a
-range. Beyond the source terms, the air's density as a field and a wider frequency band for the small seas whose
-spectra reach its upper edge are numerical needs, and swell decay over the long fetches, where swell carries a third
-to two thirds of the wave energy, a physical one that ST6 includes.\claim{N04} Beneath the waves, the GCM's winds and
-surface heat fluxes, with SWAN's sea states over the seas, could force one-dimensional models of the lakes and seas,
-which would compute their mixing and their exchange of gases with the air; since at lower gravity a given contrast
-of temperature resists the wind's mixing more weakly, the gas-transfer and mixing laws such models apply, fitted on
-Earth's lakes and seas, would be among the Earth values to test, and so would the one-dimensional form itself. Such
-models would also replace the GCM's 50~m slab with a depth of mixing computed for the sea. A GCM run with a shallower slab, and a sea box
-whose surface follows the GCM's by local time as its wind does, would size the swing's part in the sea's rain by
-time of day.\claim{H44}
+\textbf{Land reflectance, CM1 solar spectrum, lightning and waves.} On land, specifying measured mixtures of
+mineral sediment, organic soil and basalt alongside daylight wetness and biological-crust occupancy across the 608
+arid cells will narrow the 1.2--1.5~K slab crust spread before closing the climate--vegetation loop from both dark
+and bright starts.\claim{G33} Inside CM1, supplying the titania-filtered solar spectrum to RRTMG will remove the
+remaining 5~W\,m$^{-2}$ solar absorption bias.\claim{N08} For lunar lightning, laboratory charge-transfer
+measurements on riming hail (4--8~m\,s$^{-1}$) and graupel (1--4~m\,s$^{-1}$) in 0.02--0.2~g\,m$^{-3}$ of cloud
+water between $-5$ and $-16$\,\textdegree C are required to decide storm polarity between Saunders--Peck and
+Takahashi,\claim{N01} paired with a leader-propagation model across the 27--34~km descent below $-7$\,\textdegree C
+to replace the current ground-strike bound.\claim{G10} Finally, testing wave source-term packages (Komen against
+Janssen and ST6, which treats swell decay across fetches where swell carries a third to two thirds of wave energy)
+with spatially varying air density will measure how sensitive lunar wave heights remain to terrestrial drag and
+breaking fits.\claim{N04}

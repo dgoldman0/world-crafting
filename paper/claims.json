@@ -1,5 +1,5 @@
 {
- "about": "Every number the text cites, with its source and evidence state. Sources: terluna:<path> at commit 186b294, terluna@<commit>:<path> at a later commit (the version 2 numbers, at bdda5a07 and the later commits named), repo:<path> in this repository, drive:<path> on Terluna's research drive, calc:<text>. States: observation, calculation, conditional model, calibration, reproduction, identity, sensitivity, documented, finding.",
+ "about": "Every number the text cites, with its source and evidence state. Sources: terluna:<path> at commit 186b294, terluna@<commit>:<path> at a later commit (version 2 records), repo:<path> in this repository (including Version 3 lab records, validation JSON files and defect log), drive:<path> on Terluna's research drive, calc:<text>. States: observation, calculation, conditional model, calibration, reproduction, identity, sensitivity, documented, finding, similarity, benchmark, implementation.",
  "claims": [
   {
    "id": "S01",
@@ -1568,6 +1568,184 @@
    "source": [
     "repo:paper/notes/corrections_after_v1.md",
     "repo:README.md"
+   ],
+   "state": "documented"
+  },
+  {
+   "id": "H48",
+   "text": "Four CM1 r22.0 defects identified or located in the lab's builds: A6 located in RRTMG's OpenMP loops (module_ra_rrtmg_lw.F, module_ra_rrtmg_sw.F, calcksquick) sharing per-column module variables across threads, removed by lab patch 13 so 4, 8 and 16 unbound threads write identical bytes; A11 MM5 surface layer (sfcmodel = 2) copying unset z0t and z0q over land (NaN or 9.5e22 m in output alone); A12 large-scale nudging resetting its window counter to 1 after each restart (35 steps, 47 min of model time, at segment 30), fixed by lab patch 12; A13 restart omitting radiation diagnostics until the next radiation call",
+   "source": [
+    "repo:notes/defect_log.md#A6",
+    "repo:notes/defect_log.md#A11",
+    "repo:notes/defect_log.md#A12",
+    "repo:notes/defect_log.md#A13",
+    "repo:lab/validation/cm1_threads.json"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H49",
+   "text": "ExoPlaSim 3.4.2 timing defects: A14 steps dynamics by sidereal_day/ntspd (1,651 s on the Moon) while physics, surface, sea and Sun step deltsec = 1,800 s (8.3% apart; 0.27% on Earth, 0.50% on Mars), driving a 9.4-year beat between two polar wavenumber-1 waves that disappears under lab patch 22 (NDYNSTEP = 1); A15 converts the seven damping times by a 24-hour day while scaled time runs on the sidereal day, stretching stated diffusion and friction times 27.3x on the Moon, 15.9x on Titan, 2.6% on Mars and 0.27% short on Earth, fixed by lab patch 23 (NDAMPTIME = 1)",
+   "source": [
+    "repo:notes/defect_log.md#A14",
+    "repo:notes/defect_log.md#A15",
+    "repo:lab/design/oscillation.md",
+    "repo:lab/validation/oscillation_hunt.json",
+    "repo:lab/validation/twin_runs_a14_a15.json"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H50",
+   "text": "Two PlaSim surface-flux defects: A16 in lwr adds surface-reflected infrared (1 - eps) F_down to upward fluxes aloft while omitting it from ground net flux (9.7 W/m2 over lunar sea at eps = 0.98, ~6 W/m2 over Earth sea); A17 in icemod.f90 assigns full atmospheric heat flux xheat to both xqmelt (skintemp) and xcflux (mkcflux) whenever sea ice is thinner than 0.10 m, so subsnow sums both and counts heat twice (40 against 20 W/m2 on 5 cm ice; residual 2.9e-13 W/m2 after repair in sea-exchange.patch; shifted 50 m freshwater Open Moon slab years 61-70 from 10.884 to 10.889 C and peak ice from 1.15 to 1.28 m)",
+   "source": [
+    "repo:notes/defect_log.md#A16",
+    "repo:notes/defect_log.md#A17",
+    "repo:models/exoplasim/check_ice.f90",
+    "repo:lab/design/open_moon_seas.md",
+    "repo:lab/validation/open_moon_seas.json"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H51",
+   "text": "CM1 stock NSSL (ptype = 26) at lunar gravity (C32): uncoupled scalar advection and boundary-layer mixing drive particle counts negative before pdefq zeroes them and sediment1d returns 0.321-0.426 mm/day of condensate to vapor at fixed temperature, leaving +16.6 W/m2 column heat residual over days 360-420 and +8.79 to +11.67 W/m2 microphysical vaporization heating; optional joint advection and cloud mixing patches cut settling vaporization to 7.08e-7 W/m2 (2.43e-8 mm/day), keep positive counts across 439,711,103 sampled cell-species pairs at >= 1e-8 kg/kg, pass all 9 RCE equilibrium criteria at day 830, and isolate a single-precision increment-rounding residual (+0.343 to +1.068 W/m2 as step ceiling drops 120 to 30 s)",
+   "source": [
+    "repo:notes/defect_log.md#C32",
+    "repo:lab/design/open_moon_trials.md",
+    "repo:lab/design/open_moon_columns.md",
+    "repo:lab/validation/open_moon_columns.json"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H52",
+   "text": "Further Earth assumptions exposed in lab audits: solarini normalises Rayleigh scattering by integrating a 5772 K blackbody over the star file wavelengths (0.274 for unfiltered Sun against 1.0 default, +5.0 K on Earth control unless RAYSCALE = 3.6522; B16); Earth clear-sky OLR deficit of 13-15 W/m2 (253.1-255.0 against CERES 268.1 W/m2; B50); Betts-Miller reference humidity shifting ten-level Earth control by 15.3 K across 0.70-0.83 (B48); snow-free land albedo uniform under star files while ignoring Earth's albedo map (B51); sea-ice thickness keyed to Earth's hemispheres and months (B49); CM1 fixed 500 m CAPE parcel (B40) and bulk Richardson depth 0.125 (B43)",
+   "source": [
+    "repo:notes/defect_log.md#B16",
+    "repo:notes/defect_log.md#B40",
+    "repo:notes/defect_log.md#B43",
+    "repo:notes/defect_log.md#B48",
+    "repo:notes/defect_log.md#B49",
+    "repo:notes/defect_log.md#B50",
+    "repo:notes/defect_log.md#B51"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "R28",
+   "text": "Integrated lab series and standing products: 27 ExoPlaSim patches (01-27, including dynamics step NDYNSTEP, sidereal damping NDAMPTIME, nonlocal boundary layer NPBL, equinox regression, cold-cloud factors and fixed-row longwave NLWCEXP = 0) plus 3 optional study patches (cloud-phase, cloud-column, sea-exchange); 15 CM1 lab patches (01-15, bringing gravity, CO2, O2, soil top layer and Sun declination to namelists, damped gravity wave and weak temperature gradient couplings, nudging window counter, OpenMP thread-private loops, Morrison and NSSL ice switches) plus 4 optional study patches; 12 pinned upstream archives; standing correlated-k gas tables (0.1 Pa to 3.2 bar, 100-375 K, water fraction up to 0.5) and per-world curved-air table builder",
+   "source": [
+    "repo:models/exoplasim/README.md",
+    "repo:models/cm1/README.md",
+    "repo:models/pins.sha256",
+    "repo:lab/README.md",
+    "repo:lab/validation/gas_tables.json",
+    "repo:lab/validation/curved_air_table.json"
+   ],
+   "state": "implementation"
+  },
+  {
+   "id": "R29",
+   "text": "Coupled basin ocean using MITgcm checkpoint69s (hydrostatic solver, JMD95Z equation of state, GGL90 turbulence closure, 15 vertical levels with 4 m top layer and 1,027 m mean depth over 667 wet cells, 38.40% surface area in 167 connected components), exchanged with ExoPlaSim every 1,800 s over named pipes with cell-centred wind stress, real freshwater fluxes and basin-mean level constraint, practical salinity 35 in South Pole-Aitken (155 cells, 17.65% water area) and fresh water elsewhere; TEOS-10 maximum-density temperature reaches freezing at 23.82 g/kg absolute salinity",
+   "source": [
+    "repo:models/mitgcm/README.md",
+    "repo:lab/design/open_moon_seas.md",
+    "repo:lab/validation/open_moon_seas.json"
+   ],
+   "state": "implementation"
+  },
+  {
+   "id": "V17",
+   "text": "Lab verification checks: 1,575 automated tests passing (9 skipped) plus clean patch verification across 12 pinned upstream archives; CM1 patch 13 bit-identical across 4, 8 and 16 unbound OpenMP threads; ExoPlaSim bit-identical at fixed MPI rank count while parting across rank counts by 4-6 K locally after about 9 Earth days with global means within 0.02 K and 1.6% rain; MITgcm standalone 40 W/m2 heating conserved within 1e-6 W/m2, 143-step restarts byte-identical, coupled annual basin heat residuals <= 0.00122 W/m2, volume residuals < 9e-20 m/s, salt inventory drift < 5e-12",
+   "source": [
+    "repo:integration/full-light-and-seas.md",
+    "repo:lab/README.md",
+    "repo:lab/validation/cm1_threads.json",
+    "repo:models/mitgcm/README.md",
+    "repo:lab/design/open_moon_seas.md"
+   ],
+   "state": "identity"
+  },
+  {
+   "id": "V18",
+   "text": "Independent radiation and Earth-control benchmarks: SOCRATES (ROCKE-3D 2.0 trial) agrees with line-by-line within 0.15-0.73 W/m2 in lunar OLR (default and 12-band files) and differs by +4.9 to +8.1 W/m2 in lunar downward surface longwave, traced to MT_CKD 3.0 against 4.3 in the 780-1250 cm-1 window and absent N2/O2 collision-induced absorption (worth -2.6 W/m2 OLR on the Moon, 6x Earth's); Earth control clear-sky OLR stands at 253.1-255.0 against CERES 268.1 W/m2 and land albedo map shifts regional bands 3.7-7.4 W/m2 within 0.02 K global mean; T21 and T42 kinetic-energy spectra leave clean tails only at stated diffusion times",
+   "source": [
+    "repo:models/rocke3d/README.md",
+    "repo:lab/validation/rocke3d_radiation.json",
+    "repo:notes/defect_log.md#B36",
+    "repo:notes/defect_log.md#B50",
+    "repo:notes/defect_log.md#B51",
+    "repo:lab/validation/finer_grid.json"
+   ],
+   "state": "benchmark"
+  },
+  {
+   "id": "G31",
+   "text": "Full-light Open Moon 50 m slab climates (1,236.12 W/m2, 400 ppm CO2, 15 levels, 1,800 s step, stated damping, nonlocal PBL, fixed-row longwave, unit ice factors, 0.20 uniform land, years 31-160): original clouds average 15.44 C (288.59 K, 0.472 K annual SD, zero qualifying 20-year windows; old 6 ice factors settle at 288.42 K in years 49-68 while cutting rain 16% and both fluxes ~18 W/m2); ECMWF IFS 48r1 mixed-phase law with separate ice and snow radii averages 10.91 C (284.06 K, qualifying years 28-47 at 10.93 C, 0.034 K annual SD, rain 1.701 mm/day, precipitable water 64.36 kg/m2, 4.70% land with snow); adding dilute saturated-ascent condensate averages 12.71 C (285.86 K, qualifying years 31-50 at 12.70 C, rain 1.751 mm/day, precipitable water 75.06 kg/m2); on paired CM1 300 K columns (days 770-830), phase and size halve net absolute cloud-effect error (24.49 to 10.84 W/m2) and outperform the combined water update in 11 of 12 additional cloudy intervals",
+   "source": [
+    "repo:lab/design/settled_climate.md",
+    "repo:lab/design/open_moon_columns.md",
+    "repo:lab/validation/open_moon_columns.json"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "G32",
+   "text": "Cold-cloud RCE gravity pairs (cold-cloud-rce, 8 boxes over 300 K sea under fixed RCEMIP Sun): lunar cold layers (< 235.15 K) hold 13.0x (Morrison) and 25.1x (NSSL) the Earth twin's ice path, almost all snow at 2.9x and 1.8x larger effective radii, while net cloud effect at top falls 3.0 +/- 1.0 W/m2 (Morrison) and 6.8 +/- 3.0 W/m2 (NSSL) relative to Earth twin (undecided by 0.06 W/m2 under Morrison; NSSL carries C32); CM1 cold cloud stands at 0.95-1.02 ice saturation against PlaSim's 148-150% onset; B38 warm-rain scaling (0.166/0.340) raises rain 9% (1.45 against 1.33 mm/day), lower condensate 1.36x, cold-layer ice path 1.40 +/- 0.07x and shifts net cloud effect by -0.5 +/- 0.5 W/m2",
+   "source": [
+    "repo:lab/design/cold_cloud_step3.md",
+    "repo:lab/validation/cold_cloud_rce.json"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "G33",
+   "text": "Land reflectance sensitivity on the Open Moon: replacing pale biological crust with dark across 608 arid and semi-arid cells (28.88% of globe) with identical plants and substrate warms global surface by 1.21 and 1.54 K over years 6-10 after slab restarts at years 70 and 117 (+1.46 and +1.83 K locally; +0.79 and +0.50 K over uniform 0.20 land), and by 0.24 C globally (0.37 C on land, +2.11 W/m2 absorbed sunlight) in year 62 with circulating seas",
+   "source": [
+    "repo:lab/design/open_moon_trials.md",
+    "repo:lab/design/open_moon_seas.md",
+    "repo:lab/validation/open_moon_trials.json"
+   ],
+   "state": "sensitivity"
+  },
+  {
+   "id": "G34",
+   "text": "Coupled MITgcm basin seas and slab controls: cutting slab depth from 50 to 15 m triples water local diurnal range (0.96 to 3.15 K) while moving global mean 0.15-0.20 K (freezing threshold <= 0.043 K); in paired 2-year MITgcm runs with seawater (S = 35) in South Pole-Aitken and fresh water elsewhere, circulation narrows year-62 local water range 4.31 to 2.88 K, widens land range 16.83 to 18.53 K, deepens mean mixed layer from 22/46 m to 42/75 m (day/night), cuts rain 1.734 to 1.430 mm/day, expands land snow 5.06% to 12.14% and cools global surface 10.94 to 8.66 C while water below 243 m gains +36.44 W/m2 per wet area (64.3% near-side basin, 20.7% South Pole-Aitken) into cold 4.50 C initial deep water (20-year all-fresh control still gaining +11.09 W/m2 below 243 m at year 20 as surface recovers from 7.54 C in year 5 to 8.69 C in year 20); seawater keeps South Pole-Aitken 0.82 C warmer (12.01 against 11.19 C) and raises global mean +0.12 C over all-fresh circulating control; year-62 perturbations give 9.126 C (revised cloud water), 8.730 C (dark crust) and 8.486 C (pale crust)",
+   "source": [
+    "repo:lab/design/open_moon_seas.md",
+    "repo:lab/validation/open_moon_seas.json"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "G35",
+   "text": "Five-box coupling self-consistency and 2 km fine-grid test: under identical forcing, damped-gravity-wave self-consistency fails against sea_imposed (0.123 against 1.155 mm/day), weak temperature gradient and damped gravity wave diverge in ascent and night vapour fall, and every self-ascent box loses column vapour through four solar days while holding its nudging target aloft (establishing that the cool-aloft split belongs to the coupling); refining the raining box from 6 km (32 x 32) to 2 km (96 x 96, 13.33 s step) over the first lunar daytime produces zero cloud at the 4.8-5.3 km saturation level or anywhere below 12 km in either box (0 of 118 outputs)",
+   "source": [
+    "repo:lab/validation/coupling_boxes.json",
+    "repo:lab/validation/fine_grid_box.json"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "W08",
+   "text": "Real-world checks beyond Earth and air-composition rules: Earth control stays the ensemble's sole full-climate observational gate; present Mars (0.017 Earth column, CO2 frost, dust) tests zero Gaean physics; Titan (1.35 m/s2, 15.9-day solar day, 10.5x Earth column, 93.7 K methane and haze) lies outside Gaean radiation and water microphysics, leaving Huygens's measured wind profile as an optional dry-dynamics test of slow-rotator damping (stretched 15.9x under A15); lab registry requires nitrogen or oxygen as majority gas with N2 + O2 >= 0.95 of dry air and water as principal condensable",
+   "source": [
+    "repo:lab/design/real_world_checks.md",
+    "repo:lab/registry/earth_assumptions.toml",
+    "repo:PLAN.md"
+   ],
+   "state": "documented"
+  },
+  {
+   "id": "C02",
+   "text": "Version 2 (tag paper-v2, 11 November 2026, commit b272157) to Version 3 changes: released-code defects on the lunar path rise from 6 to 14 (adding A6 located in CM1 RRTMG OpenMP loops, A11-A13 in CM1, A14-A17 in ExoPlaSim/PlaSim, with C32 in stock NSSL under study); ensemble adds basin-resolved MITgcm ocean, 27 ExoPlaSim + 15 CM1 lab patches, standing gas and curved-air tables and 1,575 automated tests; full-light Open Moon slab climates (15.44, 10.91 and 12.71 C with unit ice factors and revised cloud phase/radii) replace the dimmed 301 K slab state; cold-cloud RCE, 5-box coupling and 2 km grid tests, land-crust reflectance, coupled basin seas with seawater salinity and open deep-ocean equilibrium, SOCRATES check and Titan/Mars scope replace earlier next steps",
+   "source": [
+    "repo:notes/defect_log.md",
+    "repo:lab/design/open_moon_seas.md",
+    "repo:lab/design/open_moon_columns.md",
+    "repo:lab/design/cold_cloud_step3.md",
+    "repo:lab/design/real_world_checks.md"
    ],
    "state": "documented"
   }

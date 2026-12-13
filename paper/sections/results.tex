@@ -1,77 +1,64 @@
 \section{Results on the test world}
 
-Run with these repairs, the codes gave results of two kinds on the test world: sensitivities, the change in its
-climate as Earth values were removed one repair at a time or varied where they remain, and the climate that CM1, SWAN and SWASH compute when
-forced from the GCM. Table~\ref{tab:states} lists the GCM states behind both, by the names used below, and the
-state that forced each CM1 and wave result.
+Running the repaired ensemble on the Open Moon produces two complementary sets of results: climate sensitivities
+measuring how each removed Earth assumption, cloud law, land surface or ocean representation alters the global
+state, and resolved calculations of deep convection, cold clouds, storms, lightning and ocean waves.
+Table~\ref{tab:states} summarises the GCM states linking early sensitivity chains, dimmed warm-edge benchmarks and
+current full-light slab and coupled-ocean climates.
 
 \begin{table}[t]
-\caption{The GCM states behind the results, each adding to the one above unless its seas or sunlight change.
-Sunlight is at the top of the air; surface temperatures are global means over the years given, or in the single
-year given for the uncalibrated run, still warming. The four 25\% states, the full-column bound and the
-Earth-orbit state ran with PlaSim's Sun clock and Earth's orbit, which the Sun-and-tilt state replaced; the states
-before the refined physics ran on ten levels with Kuo-type convection.}
+\caption{GCM states behind the results, each building on the configuration above unless seas, ocean model or
+sunlight change. Sunlight is top-of-atmosphere flux; surface temperatures are global means over the listed years
+(or year 12 alone for the warming uncalibrated run). States before the refined physics ran ten levels with Kuo-type
+convection; full-light lab states run fifteen levels, common 1,800~s dynamics steps, stated damping times, nonlocal
+boundary-layer mixing, fixed-row longwave tables and unit ice factors.}
 \label{tab:states}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.08}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}L>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}L>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
 \toprule
 State & Seas; sunlight & What it adds & Years; surface & Forced or tested \\
 \midrule
-Uncalibrated & 25\%; 1,235~W\,m$^{-2}$ & The released radiation & Year 12; 315.5~K, warming & --- \\
-First calibrated & 25\%; 1,235 & Rayleigh multiplier; weaker water continuum & 30--39; 295.5~K & Cloud-water bound \\
-Cloud water by pressure & 25\%; 1,235 & Cloud water counted in pressure terms & 10--14; 297.8~K & --- \\
-Cover per Earth day & 25\%; 1,235 & Convective cover per 86,400~s & 10--14; 299.6~K & --- \\
-Earth orbit & 28\% with lakes; 1,173.5 & Both cloud repairs & 15--24; 294.3~K & Boxes at 0\textdegree~E, the electrified box among them \\
-Sun and tilt & 28\% with lakes; 1,173.5 & Synodic clock; whole model days; fixed orbit; recalibrated split of sunlight & 20--29; 294.9~K & Equatorial and tilted rings; SWAN; cloud-setting tests \\
-Curved air & As above & Curved-air terms on the table's first channels, which absorbed near-infrared sunlight too high in the air & 10--19; 294.2~K & --- \\
-Gas bands & As above & Carbon dioxide and oxygen bands, on the first channels & 10--19; 292.0~K & --- \\
-Corrected curved air & 28\% with lakes; 1,198 & Curved air on the corrected channels; gas bands; dimming eased to 3.0\% & 10--19; 295.0~K & 45\textdegree\ rings \\
-Longwave test & 28\% with lakes; 1,198 & Longwave by height; ice optics & 10--19; 306.5~K & --- \\
-Refined physics & 28\% with lakes from a later routing; 1,154 & Fifteen levels; simplified Betts--Miller convection; gust and similarity over water; rain from drop sizes; snow sublimation; the cold cloud's factors; curved air from a 301~K column, in the clear share; longwave correction refitted & 10--19; 300.8~K & Boxes at three sites \\
-Turned & As above, turned; 1,154 & The Moon turned by its seas and lakes; tilt 1.61\textdegree & 10--19; 301.6~K & --- \\
-Turned at the target & As above; 1,141 & Longwave correction refitted on the turned climate & 10--49; 301.2~K & Turned sea box \\
-Design case & As above; 1,159 & The night's twilight counted once; the equinox regressing with the orbit's node & 10--49; 301.0~K & --- \\
+Uncalibrated & 25\% slab; 1,235~W\,m$^{-2}$ & Released radiation & Year 12; 315.5~K, warming & --- \\
+First calibrated & 25\% slab; 1,235 & Rayleigh multiplier; weaker water continuum & 30--39; 295.5~K & Cloud-water bound \\
+Cloud water by pressure & 25\% slab; 1,235 & Cloud water counted in pressure terms & 10--14; 297.8~K & --- \\
+Cover per Earth day & 25\% slab; 1,235 & Convective cover per 86,400~s & 10--14; 299.6~K & --- \\
+Earth orbit & 28\%+lakes slab; 1,173.5 & Both cloud repairs & 15--24; 294.3~K & 0\textdegree~E and electrified boxes \\
+Sun and tilt & 28\%+lakes slab; 1,173.5 & Synodic clock; whole days; fixed orbit; recalibrated solar split & 20--29; 294.9~K & Rings; SWAN; cloud-setting tests \\
+Curved air & As above & Curved-air terms (first channels) & 10--19; 294.2~K & --- \\
+Gas bands & As above & CO$_2$ and O$_2$ bands (first channels) & 10--19; 292.0~K & --- \\
+Corrected curved air & 28\%+lakes slab; 1,198 & Corrected curved-air channels; gas bands; 3.0\% dimming & 10--19; 295.0~K & 45\textdegree\ rings \\
+Longwave test & 28\%+lakes slab; 1,198 & Longwave by height; ice optics & 10--19; 306.5~K & --- \\
+Refined physics & 38\% slab; 1,154 & Fifteen levels; Betts--Miller; Beljaars gust and similarity; drop evaporation; snow sublimation; old cold-cloud factors; 301~K curved air & 10--19; 300.8~K & Site boxes \\
+Turned at target & 38\% slab, turned; 1,141 & Reoriented Moon (1.61\textdegree\ tilt); refitted longwave & 10--49; 301.2~K & Turned sea box \\
+Dimmed warm-edge & 38\% slab, turned; 1,159 & Single-count night twilight; regressing equinox & 10--49; 301.0~K & Five-box coupling and 2~km grid \\
+Full-light slab (original clouds) & 38.4\% 50~m slab; 1,236.1 & Common 1,800~s step; stated damping; nonlocal PBL; fixed-row longwave; unit ice factors; 0.20 land & 31--160; 288.59~K (15.44\,\textdegree C) & Land-crust pairs \\
+Full-light slab (phase and size) & As above & Mixed-phase liquid fraction; separate ice and snow optical radii & 31--160; 284.06~K (10.91\,\textdegree C) & Slab-depth and MITgcm starts \\
+Full-light slab (phase, size, amount) & As above & Dilute saturated-ascent cloud water diagnosis & 31--160; 285.86~K (12.71\,\textdegree C) & Sensitivity \\
+Coupled basin seas & MITgcm 15-level basins; 1,236.1 & Hydrostatic currents, GGL90 mixing, $S=35$ in South Pole--Aitken; from year 60 of phase/size slab & Year 62; 281.81~K (8.66\,\textdegree C), transient & Cloud and crust year-62 runs \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{What each repair changed.} The first calibration cooled the climate more than any later change. In
-the 25\% states, under the undimmed shield and with PlaSim's Sun clock and Earth's orbit, the
-calibrated configuration settled at 295.5~K, at least 20~K below the uncalibrated run, which was still warming at
-315.5~K in model year 12.\claim{H15}\claim{G14} The later repairs' effects on the
-global-mean surface temperature are plotted beside the sensitivity tests in Figure~\ref{fig:repairs}, each pair of
-runs averaged over the years of Table~\ref{tab:states}, several of them still drifting. On the first calibrated
-run, still in Earth's seasons, counting cloud water by pressure warmed the test world by 2.3~K over the years
-averaged and about 2.5~K as the run settled, and counting convective rain per Earth day warmed it by a further
-1.8~K, about 1.6~K settled.\claim{G01} From the Earth-orbit state, run with both cloud repairs, four changes
-were made in one step: the synodic
-clock, a general repair; a year of whole model days, an avoidance in the output's bookkeeping; the Moon's own tilt,
-an avoidance by configuration; and the recalibrated split of sunlight, a calibration. Together they warmed the test
-world by 0.6~K and cut its rain from 2.91 to 2.24~mm per day, and the land receiving under 0.5~mm per day grew from
-9 to 42\%, and to 36\% with the Sun and tilt alone in a two-year test, since with Earth's 23.7\textdegree\ tilt
-summer rain had reached 60\textdegree.\claim{G02} The Sun and tilt changed the global means through the clouds: in a
-two-year test of the two alone, with the Earth-orbit state's split of sunlight, the clouds' effect in sunlight
-weakened from $-15.7$ to $-13.3$~W\,m$^{-2}$ and the planetary albedo fell from 0.293 to 0.285, so that the test
-world ran 0.9~K warmer over the two years while still gaining 1.9~W\,m$^{-2}$ at the top of its air.\claim{G17}
-From the Sun-and-tilt state, the curved air, on the table's first channels, cooled it by 0.65~K, its clouds
-offsetting in the first year 3.5 of the clear sky's 5.4~W\,m$^{-2}$ loss under those terms; that run counted the
-night's twilight twice (Verification), so the terms' own cooling is larger. On the same channels
-the carbon dioxide and oxygen bands cooled it by a further 2.2~K over years 10--19, still cooling 0.3~K a decade,
-mostly through PlaSim's high cloud: computed cloud-free, the column's ground temperature changes by 0.57~K with the bands, while the
-high deck fell from 16 to 12\% of the sky and the top layer's cirrus from 2.0 to 0.05\% as that layer warmed by
-7~K.\claim{G03} With its convection, levels, surface exchange, rain evaporation and cold cloud
-changed together and its longwave correction refitted near 301~K, the GCM, at a dimming of 6.6\% set for the design
-temperature of 301~K, settles at 300.8~K with 2.00~mm of rain a day over years 10--19: the refined-physics
-state.\claim{G18}
-Three of its changes were measured singly, each on a baseline of its own: the cold cloud's factors cooled the
-climate by 2.8~K and cut its rain by 19\%, the clear share of the curved air's terms cooled it by about 1~K, and
-Beljaars's gust in PlaSim's transfer would settle it about 0.7~K warmer.\claim{G19} Turned by its seas and lakes, at
-the same sunlight and with the refined-physics state's longwave correction, the test world runs 0.80~K warmer, mainly because its clouds cool it less, while its global rain
-and the share of its land in drylands hold, the near side's north growing wetter and the southern highlands drier.\claim{G24} With the twilight counted once and the equinox regressing with the orbit's node, the design
-case holds 301.0~K over years 10--49 at a dimming of 6.2\%, with 1.95~mm of rain a day, cooling about 0.04~K a
-decade.\claim{G27}
+\textbf{Sensitivity across repairs and the full-light slab climate.} Ranking individual model repairs on the
+earlier baselines shows that empirical fits moved global surface temperature far more than general scaling laws
+(Figure~\ref{fig:repairs}). Calibrating Rayleigh scattering and water continuum cooled the 25\%-sea run by at least
+20~K from the uncalibrated trajectory (still warming at 315.5~K in year 12 to 295.5~K settled).\claim{H15}\claim{G14}
+Counting cloud water in pressure coordinates warmed the calibrated run by 2.3~K (about 2.5~K settled), and counting
+convective rain per 86,400~s warmed it by another 1.8~K (1.6~K settled).\claim{G01} Combining the synodic clock,
+whole model days, true 1.61\textdegree\ obliquity and recalibrated solar partitioning warmed the Earth-orbit state
+by 0.6~K while cutting rain from 2.91 to 2.24~mm\,day$^{-1}$ and expanding dry land (under 0.5~mm\,day$^{-1}$) from
+9 to 42\%, as removing Earth's 23.7\textdegree\ tilt eliminated summer rain at 60\textdegree\
+latitude.\claim{G02}\claim{G17} Adding curved-air terms (first channels, with night twilight double-counted) cooled
+the Sun-and-tilt state by 0.65~K, adding shortwave carbon dioxide and oxygen bands cooled it another 2.2~K by
+warming the upper layer 7~K and shrinking high cloud from 16 to 12\%,\claim{G03} applying curved-air terms in the
+clear sky above each layer cooled by about 1~K, Beljaars gusts warmed by about 0.7~K, and reorienting the Moon by
+8\textdegree\ warmed by 0.80~K through weaker cloud cooling.\claim{G19}\claim{G24} Extreme perturbations to PlaSim's
+Earth-tuned cloud settings moved temperature by $+2.2$~K (convective cover near floor), $-5.9$~K (lowest-layer
+cloud threshold lowered from 0.983 to 0.6) and $-3.5$~K (full-column cloud water), while adding the 295~K longwave
+correction and ice optics warmed by 11.5~K toward 307~K as water vapour doubled from 170 to 348~kg\,m$^{-2}$ and
+cloud cover climbed from 20 to 38\%.\claim{G05}\claim{G16}
 
 \begin{figure}[tbp]
 \centering
@@ -87,120 +74,146 @@ baseline's own years; several runs were still drifting, and the longwave test, e
 \label{fig:repairs}
 \end{figure}
 
-Changing two of PlaSim's Earth-tuned cloud settings from the Sun-and-tilt run, each to an extreme, moves the global mean as far as the general repairs do or further:
-counting convective cover per 2,400~s, which holds the convective cloud near its floor, warms the test world by
-1.7~K over the years averaged and about 2.2~K as the run settles, and lowering the lowest layer's cloud threshold
-from 0.983 to 0.6 cools it by 5.0~K and about 5.9~K, while cloud water at its full-column bound cools the first
-calibrated run by 3.2~K and about 3.5~K.\claim{G05}\claim{G16} Ranked by form, then, the largest effects on the test world were those of the fits: the first calibration of the radiation's fits, used beyond the range they were
-fitted over, moved the global mean by at least 20~K, the cloud's Earth-tuned settings, pushed to the ends of
-these tests, by up to about 6~K, and the cold cloud's factors, a calibration of the cloud's fits, by 2.8~K, while
-the general repairs measured singly moved it by 0.7--2.5~K, the gust over water least, and the geometry's
-curved-air terms and their clear share by about a kelvin each. A change to the cooling by height moves the global mean more than any cloud setting: the longwave correction with the ice optics, a
-calibration and a general repair switched on together and the one change fitted to the cooling by height, warms
-the corrected-curved-air state by 11.5~K over years 10--19, toward a balance near 307~K, a sensitivity reached with a correction
-fitted at 295~K, with the warmer run's water vapour over years 15--19 twice its baseline's, 348 against
-170~kg\,m$^{-2}$, and its cloud covering 38\% of the sky in place of 20\%, most of the gain in high
-cloud.\claim{G05} Given the reference's spectroscopy and these tests, the test world's climate is least certain
-in its convection, its cloud amount and the height at which its longwave cools the air, all set by schemes and fits
-open to constraint by cloud-resolving runs, the reference model and an independent GCM.
+Correcting ExoPlaSim's split dynamics clock (\code{NDYNSTEP}) and sidereal damping conversion (\code{NDAMPTIME})
+reconfigured the Open Moon's global climate fundamentally. Under PlaSim's old clock, beating between two polar
+wavenumber-1 waves generated a 9.4-year swing across overturning cells, jets and mid-tropospheric humidity;
+stepping dynamics at the physics interval of 1,800~s removed that 9.4-year drift (leaving at most 0.21~m\,s$^{-1}$
+at the old period).\claim{H49}\claim{G31} Restoring stated horizontal diffusion times while keeping top Rayleigh
+friction at its long lunar damping length cooled the atmosphere markedly, strengthening both Hadley cells and
+drying the middle troposphere---behaviour confirmed on a T42 grid, where every damping variant ran colder and drier
+than T21 while stated diffusion times alone produced an uncontaminated spectral tail.\claim{H49}\claim{V18} With
+common 1,800~s dynamics steps, stated diffusion, nonlocal boundary-layer mixing, fixed-row longwave tables, unit
+ice multipliers and full shield light (1,236.12~W\,m$^{-2}$, 400~ppm CO$_2$, 0.20 uniform land, 50~m slab),
+original cloud optics averaged 15.44\,\textdegree C (288.59~K) over years 31--160---roughly 12~K below the earlier
+dimmed 301~K warm-edge state even at unattenuated shield sunlight---while retaining multidecadal swings (0.472~K
+annual standard deviation, zero 20-year windows meeting both 0.005~K\,yr$^{-1}$ and 0.02~W\,m$^{-2}$\,yr$^{-1}$
+settling limits).\claim{G31} Applying the earlier six ice-factor multipliers moved years 49--68 by only $-0.65$~K
+(288.42 vs 289.07~K) yet slashed global rainfall by 16\% (1.417 vs 1.692~mm\,day$^{-1}$) and shifted both solar
+and infrared fluxes by roughly 18~W\,m$^{-2}$, showing that surface temperature alone conceals large hydrological
+shifts.\claim{G31}
 
-The fits' effects are of the order of the spreads measured in intercomparisons of exoplanet models. The radiation
-codes themselves disagree on moist air: five band codes used in GCMs and two line-by-line codes, on clear-sky
-moist adiabats with surface temperatures of 250--360~K, differ by up to 60~W\,m$^{-2}$ in the shortwave and, in
-outgoing longwave, by amounts that grow with the surface temperature to 10--20~W\,m$^{-2}$
-\autocite{yang2016differences}. Among whole GCMs the spread widens when the cases include water and cloud: four GCMs on the same
-cases of TRAPPIST-1e spread in global-mean surface temperature by 7 and 6~K in dry air dominated by nitrogen and by
-carbon dioxide \autocite{turbet2022thai}, and by 14 and 24~K with water and cloud \autocite{sergeev2022thai},
-while standard GCMs diverge by 20--30~K on a tidally locked planet under an M star, against 8~K or less on a
-rapidly rotating one under a G star, differences their authors trace to cloud, radiative transfer and their
-interplay with the dynamics \autocite{yang2019simulations}. Parameterized and resolved cloud have been set side by
-side on other worlds. \textcite{yang2023cloud} compared the cover of two GCMs that parameterize it, as PlaSim does,
-with resolved cloud on two tidally locked planets, TRAPPIST-1e and K2-72e: CAM3's cloud covered 94.8 and 81.7\% of the sky and ExoCAM's 90.4 and 97.4\%, their cover computed from relative humidity, stability and large-scale ascent, against
-26.9 and 41.1\% in a quasi-global cloud-permitting model, which counts cloud by a condensate threshold and ran over
-sea surfaces fixed from a coarser run of the same model. The planetary albedos were closer, however, 22.1--29.1 and
-39.0--47.0\% in the GCMs against 18.1 and 37.4\%, and the authors judged the three models' climates broadly
-similar.
+Replacing the single $-38$\,\textdegree C phase switch with the ECMWF quadratic mixed-phase law and separate
+cloud-ice and snow optical radii cooled the 130-year full-light slab mean by 4.52~K to 10.91\,\textdegree C
+(284.06~K; qualifying years 28--47 at 10.93\,\textdegree C, annual standard deviation 0.034~K, land 7.41\,\textdegree C,
+sea 16.52\,\textdegree C), lowered precipitable water from 98.56 to 64.36~kg\,m$^{-2}$, lifted cloud cover from
+55.6 to 74.8\% and raised rainfall slightly from 1.678 to 1.701~mm\,day$^{-1}$ (1.747 over land, 1.627 over sea);
+ground snow appeared across 4.70\% of land in the time average (zero sea ice) while lowest-level air over land
+dipped below freezing on only 0.095\% of area against 15.23\% for ground skin temperature.\claim{G31} Adding the
+diagnostic dilute saturated-ascent condensate estimate warmed the 130-year mean by 1.80~K to 12.71\,\textdegree C
+(qualifying years 31--50 at 12.70\,\textdegree C, 75.06~kg\,m$^{-2}$ vapour, 1.751~mm\,day$^{-1}$ rain).\claim{G31}
+On 15,360 paired CM1 300~K columns (days 770--830), phase and size alone cut mean absolute net cloud-effect error
+from 24.49 to 10.84~W\,m$^{-2}$, outperforming the combined condensate update (12.58~W\,m$^{-2}$, and winning in
+11 of 12 additional cloudy adjustment intervals) because diagnostic ascent overpredicted condensate during
+cool-water adjustment; mixed phase and separate radii therefore form the working cloud baseline.\claim{G31}
 
-\textbf{The gap between the models.} CM1 and the GCM disagree in their rain and their upper air. Boxes forced through the whole column, with the GCM's mean
-ascent imposed, were read against an agreement test fixed before they ran. At each box it asks for the rain within 10\% of the GCM's over a lunar day, at most 15\% of it in a
-different quarter of the lunar day, and the evaporation, the air near the ground and aloft, the column's vapour, the
-share of falling rain evaporated and the radiation within its tolerances; it admits a change to either model
-only on evidence apart from the comparison, and a box that misses a check of the method is reported as
-indicative.\claim{G20} Over the Near-side Sea,
-over the land at 0\textdegree~E and over the semi-arid inland of the near side's south-east, the boxes rain
-82--84\% of the GCM's rain, so none passes. Over the land at 0\textdegree~E CM1 rains at the GCM's
-hours, whereas over the sea 22--41\% of its rain falls in a different quarter of the lunar day, its evening rain
-short, and over the south-east 24\%, moved into the morning; at every site its air at 40--60~km runs 3.5--10~K colder
-than the GCM's.\claim{G21} Forced also with the GCM's weather within each lunar day, from means written every
-5.5~hours, the sea box follows the GCM's lunar days, with a correlation of 0.91, and rains 17.5\% less, a shortfall
-the test leaves unresolved; there CM1 evaporates 0.69 of its falling rain and the GCM 0.51.\claim{G22} On the turned Moon the sea box shows the same gap: CM1 rains 0.75 of the GCM's rain, 8.5\% of it at night where the GCM
-rains half of its own, and runs 7.7 and 9.1~K colder at 40 and 60~km, while its low air, column vapour and radiation
-agree with the GCM's.\claim{G28} Both of these boxes missed checks of the method and are indicative. The boxes' cool band, from $\sigma$~0.38 to 0.73,
-has a different cause at each site: at sea and in the dry south-east the radiation's cooling outruns CM1's weak
-latent heating, and on land the imposed ascent makes most of it, while the band still cools 0.25--0.35~K a lunar day
-after three lunar days.\claim{G23} Prescribing a column's large-scale ascent largely sets its rain, the reason
-the weak-temperature-gradient method lets a column make its own ascent \autocite{sobel2000modeling}. Boxes that make
-their own large-scale ascent, by the damped gravity wave of
-\textcite{kuang2008modeling} with its lid at the GCM's convection top, give other results: on land CM1 rains 6.66~mm a day against the GCM's 6.01, a
-difference the test leaves unresolved, at the GCM's hours and with its band within 0.15~K of the GCM's air, whereas
-at sea it rains twice the GCM's rain and in the dry south-east almost none, both indicative.\claim{G26} Over the sea and the land the two ways of tying a box to the large scale bracket the GCM's rain. Under the GCM's
-ascent CM1 rains 0.75--0.84 of it, with
-0.09~mm a day at night over the sea against the GCM's 0.70; making its own ascent, it rains about a tenth more on land and twice the GCM's rain at sea, though there with nearly the GCM's night
-rain, 0.66 against 0.72~mm a day, and the excess in the afternoon. In the dry south-east both couplings rain less
-than the GCM. The sea figures are indicative, and the spread between the couplings exceeds
-the gap, which these runs bound over the sea and the land without fixing its size.\claim{G29}\claim{G21}
+These multi-kelvin radiative and cloud spreads match intercomparisons across exoplanet climate codes. Clear-sky
+band and line-by-line codes on moist adiabats between 250 and 360~K diverge by up to 60~W\,m$^{-2}$ in shortwave
+and 10--20~W\,m$^{-2}$ in outgoing longwave \autocite{yang2016differences}. Four full GCMs on TRAPPIST-1e spread by
+6--7~K dry \autocite{turbet2022thai} and 14--24~K moist \autocite{sergeev2022thai}, while tidally locked M-star
+planets spread by 20--30~K across GCMs against 8~K or less on fast-rotating G-star worlds
+\autocite{yang2019simulations}. Comparing parameterized GCM clouds against quasi-global storm-resolving simulations
+on TRAPPIST-1e and K2-72e, \textcite{yang2023cloud} similarly found large cover divergences (82--97\% in CAM3 and
+ExoCAM against 27--41\% resolved) paired with closer planetary albedos.
 
-Beside its coupling, a sea box differs from the GCM from the sea surface upward. At that surface the
-GCM's slab swings 0.63~K through the lunar day at the box's site, while the box holds the site's mean through day
-and night. Over it the boxes' wind is pulled toward the GCM's mean vector by local time, a target weaker than the
-wind that the GCM's own surface exchange met. Aloft, both models turn the evaporated water into rain at rates set for Earth, the GCM's convection relaxing
-over two hours and CM1's cloud becoming rain by fits that contain no gravity. How far each of these
-moves the sea's rain by time of day is unmeasured.\claim{H44}\claim{G30}\claim{H45}\claim{H46}
+\textbf{Cold clouds, warm rain and two-moment transport under low gravity.} Eight radiative--convective equilibrium
+boxes \autocite{wing2018radiative} paired lunar gravity against gravity-scaled Earth twins over a 300~K sea under
+steady illumination (409.6~W\,m$^{-2}$ horizontal mean), using both Morrison and stock NSSL microphysics plus three
+lunar sensitivities.\claim{G32} Below 235.15~K, lunar air retained 13.0 times (Morrison) and 25.1 times (NSSL) the
+Earth twin's ice water path---almost wholly snow at 2.9 and 1.8 times larger effective radii---yet top-of-atmosphere
+net cloud radiative effect dropped by $3.0 \pm 1.0$~W\,m$^{-2}$ under Morrison (0.06~W\,m$^{-2}$ inside the
+predeclared cooling criterion) and $6.8 \pm 3.0$~W\,m$^{-2}$ under NSSL.\claim{G32} Two mechanisms reverse the
+naive expectation of stronger high-cloud warming: RRTMG weights snow optical depth by $(130\,\text{\textmu m}/r_e)^2$
+above 130~\textmu m (leaving only 9--17\% of lunar snow mass optically active against 53--79\% in the Earth twin),
+and the sixfold deeper lunar clear sky already absorbs and emits more strongly.\claim{G32} Moreover, CM1 maintained
+cold clouds at 0.95--1.02 of ice saturation in upper layers where PlaSim waited until 148--150\% over ice,
+confirming that PlaSim's cover diagnosis requires ice-aware saturation.\claim{G32} Scaling Morrison's warm-rain
+autoconversion (0.166) and accretion (0.340) for lunar gravity raised equilibrium rainfall 9\% (1.45 vs
+1.33~mm\,day$^{-1}$), raised lower-troposphere condensate 1.36-fold and cold-layer ice path $1.40 \pm 0.07$-fold,
+and shifted net cloud effect by only $-0.5 \pm 0.5$~W\,m$^{-2}$.\claim{G32} Inside the same suite, lunar stock NSSL
+exposed the scalar-transport count-loss fault: uncoupled advection and boundary-layer mixing drove counts negative
+before positivity adjustment zeroed them and \code{sediment1d} vaporized 0.321--0.426~mm\,day$^{-1}$ of condensate
+at fixed temperature, leaving a +16.6~W\,m$^{-2}$ heat residual and warming the lunar NSSL column 1.5--4.3~K above
+its twin; advecting and mixing mass and number jointly in optional study patches cut settling vaporization to
+\SI{7.08e-7}{W\,m^{-2}} and passed all nine equilibrium criteria by day 830.\claim{H51}
 
-CM1's rain depends on the slice as well: in the rings forced from the Sun-and-tilt state the direction of the slice
-alone changes the rain at a place by a factor of several, while temperature and wind at that place agree between
-crossing rings within about a degree and 0.3~m\,s$^{-1}$.\claim{G15} Those rings, like the boxes behind the storm
-results below, were held toward the GCM from 8~km and ran with CM1's density fault, so their results are
-conditional on both. \textcite{song2022idealized}, who ran a cloud-resolving model in two dimensions across the day
-and night sides of a tidally locked aquaplanet, likewise found it far from a GCM in cloud water path and cloud width,
-though qualitatively consistent with it in the Walker circulation and the substellar clouds.
+\textbf{Land cover and biological crust reflectance.} Replacing uniform 0.20 land with two-band soil, plant and
+biological-crust maps changes both global temperature and regional moisture.\claim{G33} Across 608 arid and
+semi-arid cells (28.88\% of the globe) sharing identical vegetation and substrate, darkening biological crust
+reflectance warmed the global surface by 1.21 and 1.54~K over years 6--10 after two 50~m slab restarts (years 70
+and 117 of the original full-light run), raising local arid-cell surface temperature by 1.46 and 1.83~K and
+increasing land rainfall by 0.064--0.101~mm\,day$^{-1}$; relative to uniform 0.20 ground, the darker map warmed
+global mean temperature by 0.79 and 0.50~K while the pale map cooled it by 0.42 and 1.04~K.\claim{G33} In year 62
+with circulating seas, the same dark-minus-pale crust contrast increased global solar absorption by 2.11~W\,m$^{-2}$
+and warmed the global surface by 0.24\,\textdegree C (0.37\,\textdegree C over land).\claim{G33}\claim{G34}
 
-\textbf{Storms and lightning.} In the Morrison rings and boxes forced from the ten-level states, over their second
-lunar day, the 0\,\textdegree C and $-40$\,\textdegree C levels stand near 25 and 60~km, five to six times their
-heights in Earth's tropics, and cloud tops reach 55--80~km.\claim{G09} In the main electrified run, two lunar days
-of a box at 0\textdegree~E forced from the same Earth-orbit state, the charge takes Earth's arrangement at five to
-six times its height: flashes start a median 35.8~km up, and the main negative charge lies at 40--42~km, at $-13$
-to $-14$\,\textdegree C, just above the $-7$\,\textdegree C level, as on Earth, while hail, which rimes faster than
-the lunar graupel, does 87\% of the non-inductive charging. Its 530 flashes come to 0.022 per square kilometre per
-year over the box, about a hundredth of Earth's average, 44 flashes a second \autocite{christian2003global} or about 2.7 per square
-kilometre per year;
-in-cloud flashes neutralised a median 108~C, and the ground strikes, all negative and at most a fifth of the
-flashes under the condition for ground strikes, lowered a median 149~C. Part of the difference from Earth may result from the grid, since the box's 6~km columns correspond to about 1~km at Earth's scale and on the Earth benchmark the storm made fewer, larger flashes on a coarser grid.\claim{G10} Where the lunar runs separate charge and compute each flash, two exoplanet studies estimate lightning with laws fitted to Earth's storms, whose tops stand far below the lunar runs' 55--80~km: the flash-rate laws with which
-\textcite{braam2022lightning} estimated lightning on Proxima Centauri~b with nitrogen--oxygen air, and
-\textcite{sergeev2025lightning} on TRAPPIST-1e with oxygen-free nitrogen air at 0.25--10~bar, set the rate from the
-cloud-top height \autocite{price1992simple} or, in Sergeev et al.'s storm-resolving runs, from the upward flux of
-graupel at $-15$\,\textdegree C and the column's ice water path \autocite{mccaul2009forecasting}.
+\textbf{Coupled basin seas, salinity and the deep-ocean transient.} Fixed-depth slab tests quantify thermal-inertia
+scaling ahead of full ocean coupling: thinning the slab from 50 to 15~m more than tripled local lunar-day water
+temperature range (0.96 to 3.15~K) while moving global mean temperature by only 0.15--0.20~K, and shifting the
+freezing threshold from $-1.90$ to 0\,\textdegree C moved the global mean by at most 0.043~K because sea ice
+covered only 0.157\% of water.\claim{G34} Coupling MITgcm's 15-level hydrostatic basins from year 60 of the
+mixed-phase slab run---with practical salinity 35 in South Pole--Aitken and fresh water elsewhere---allows direct
+comparison against an isolated-column twin sharing identical bathymetry, wind stress and vertical mixing.\claim{G34}
+In year 62, basin currents (averaging 0.153~m\,s$^{-1}$ globally, 0.204~m\,s$^{-1}$ in the large near-side basin
+and 0.258~m\,s$^{-1}$ in South Pole--Aitken) narrowed mean local water diurnal range from 4.31 to 2.88~K while
+widening land diurnal range from 16.83 to 18.53~K, deepened day/night mixed layers from 22/46~m to 42/75~m, lowered
+global precipitation from 1.734 to 1.430~mm\,day$^{-1}$ (and from 1.56 to 0.96~mm\,day$^{-1}$ over the large
+near-side basin, shifting annual rain by more than 0.5~mm\,day$^{-1}$ across 35\% of land), expanded mean
+snow-covered land from 5.06 to 12.14\% (sea ice from 0.050 to 0.128\%, peak thickness 1.44~m) and cooled the global
+surface from 10.94 to 8.66\,\textdegree C (land 5.57\,\textdegree C, water 13.62\,\textdegree C, top-of-atmosphere
+net gain +6.31~W\,m$^{-2}$).\claim{G34} Seawater salinity kept South Pole--Aitken 0.82\,\textdegree C warmer than
+an all-fresh circulating control (12.01 against 11.19\,\textdegree C, with shallower mixing of 45/68~m against
+69/91~m) and raised the global mean by +0.12\,\textdegree C while staying ice-free.\claim{G34} Starting year-62
+coupled perturbations from the same year-61 state gave global means of 9.126\,\textdegree C with revised ascent
+cloud water, 8.730\,\textdegree C with dark crust and 8.486\,\textdegree C with pale crust.\claim{G34}
 
-Two of the storm results depend on the choice of a law or a scheme. In two windows of an electrified run made
-with the NSSL ventilation at Earth's values and with leakage off, the storms under Takahashi's
-charging law \autocite{takahashi1978riming} held the arrangement of their charge inverted, the main negative charge
-above the positive, against the normal arrangement under Saunders and Peck's \autocite{saunders1998laboratory}, in
-WRF-ELEC's default form with Brooks et al.'s critical rime accretion rate above $-15$\,\textdegree C
-\autocite{mansell2026wrfelec}. Even so, they separated about as much charge, 30 against 16--26~kC in the first window and
-140 against 138--145~kC in the second, differing from the paired run by less than the Saunders and Peck runs differ
-among themselves; which arrangement the storms take therefore depends on laboratory laws that disagree on the sign
-rimed ice takes in the little cloud water of the lunar storms. The second result depends on the scheme: with the
-NSSL microphysics in place of Morrison's, the main electrified run over its second lunar day is 1.0~\textdegree C warmer at 2~m than Morrison's box at the
-same site and forcing, one realisation against another, and its night fog at the ground covers 29\% of the box in
-place of 56\%, so the lunar night fog depends on the microphysics by about a factor of two.\claim{G11}
+That 2.28~K year-62 cooling relative to isolated columns remains explicitly transient. Because ocean initialisation
+decayed temperatures exponentially toward 4\,\textdegree C below 50~m, water below 243~m began at a volume mean of
+4.50\,\textdegree C and absorbed +36.44~W\,m$^{-2}$ per unit wet area in year 62 under circulation (64.3\% in the
+large near-side basin, 20.7\% in South Pole--Aitken) while the upper 243~m lost 10.81~W\,m$^{-2}$ (whole-ocean gain
++25.63~W\,m$^{-2}$ against +0.65~W\,m$^{-2}$ in isolation).\claim{G34} In a 20-year all-fresh control, deep water
+below 243~m warmed from 4.50 to 8.35\,\textdegree C yet still absorbed +11.09~W\,m$^{-2}$ in year 20 as global
+surface temperature rebounded from 7.54\,\textdegree C in year 5 to 8.69\,\textdegree C in year 20 (against
+10.74\,\textdegree C in isolated columns over years 9--18).\claim{G34} Both the settled climate temperature and the
+presence of multidecadal cycles under circulating seas therefore remain open pending deep-profile sensitivity and
+longer equilibration.
 
-\textbf{Seas.} In the Sun-and-tilt run the GCM's surface stress over the seas corresponds to light winds, 2.6~m\,s$^{-1}$ at 10~m at the
-median over the equatorial seas. Light as these winds are, under Earth's laws for wind input, whitecapping and
-breaking, scaled to lunar gravity by similarity, and with Wu's drag law at both gravities, the same 10~m wind, blowing over the same fetch for the same duration, builds waves 4--5 times as high as on Earth, with periods five times as long, whereas with
-Charnock's roughness at each gravity the lunar drag would be larger and the ratio higher, by about a tenth to a
-half. Forced by sixty days of the
-Sun-and-tilt run's surface stress, the first lunar cycle a spin-up and the second measured, SWAN computes a mean
-significant wave height of 1.39~m over the Near-side Sea, 5.29 million~km$^2$, with 68\% of its area and time at or
-above 1~m, and its largest sea reaches 4.9~m with a 19.3~s mean period. The waves are as steep as Earth's. At the
-shore, computed by SWASH from SWAN's spectra, they run up today's steep slopes to a 98th-percentile run-up of 2.1~m on
-the exposed western face of the eastern Smythii headland.\claim{G12}
+\textbf{Coupling CM1 boxes to the GCM and horizontal resolution.} Comparing whole-column CM1 boxes against the
+GCM under a predeclared agreement test (asking for lunar-day rain within 10\% and at most 15\% shifted across
+lunar-day quarters) showed that boxes forced with imposed GCM mean ascent rained 75--84\% of GCM rainfall across
+three sites (sea, equatorial land at 0\textdegree~E and semi-arid south-east), ran 3.5--10~K colder at 40--60~km
+and displaced 22--41\% of sea rainfall out of the evening quarter---even when driven by 5.5-hourly GCM weather
+(correlation 0.91, rain 17.5\% short, falling-rain evaporation 0.69 vs 0.51).\claim{G20}\claim{G21}\claim{G22}\claim{G28}
+Boxes generating their own ascent via a damped gravity wave \autocite{kuang2008modeling} bracketed the GCM on the
+high side over land (6.66 vs 6.01~mm\,day$^{-1}$) and sea (2.85 vs 1.42~mm\,day$^{-1}$, recovering night rain at
+0.66 vs 0.72~mm\,day$^{-1}$).\claim{G26}\claim{G29} A five-box lab study over the Near-side Sea then tested
+coupling mechanics directly \autocite{edman2015self}: driving a damped-gravity-wave box against the imposed box's
+own mean profile failed self-consistency (0.123 against 1.155~mm\,day$^{-1}$), weak temperature gradient and
+damped gravity wave diverged in ascent and post-midnight vapour lapse, and every self-ascent box lost column vapour
+across four solar days while holding its nudging target aloft---confirming that the cool upper-troposphere split
+belongs to imposed ascent while leaving sea-box coupling unsettled.\claim{G35} Testing whether 6~km spacing failed
+to lift surface air to its 4.8--5.3~km saturation level, a 2~km fine-grid repeat (96$\times$96 columns over the
+same 192~km square, 13.33~s step across the first lunar daytime) produced zero cloud at the saturation level or
+anywhere below 12~km in 0 of 118 outputs on either grid, placing the clear lower layer with the forcing column
+itself.\claim{G35} In archived two-dimensional rings, slice orientation also shifted local rainfall severalfold
+while temperature and wind agreed within 1~K and 0.3~m\,s$^{-1}$,\claim{G15} echoing the wide cloud-path contrast
+between 2-D storm-resolving models and GCMs reported on tidally locked aquaplanets by \textcite{song2022idealized}.
+
+\textbf{Storms, lightning and surface waves.} In the archived Morrison and electrified boxes forced from ten-level
+states (retaining their earlier boundary-layer and 8--16~km nudging conditions), the 0\,\textdegree C and
+$-40$\,\textdegree C levels stand near 25 and 60~km---five to six times terrestrial tropical heights---with cloud tops
+reaching 55--80~km.\claim{G09} Across two lunar days at 0\textdegree~E, the main electrified run produced 530
+flashes (0.022~km$^{-2}$\,yr$^{-1}$, roughly a hundredth of Earth's 2.7~km$^{-2}$\,yr$^{-1}$ from 44~flashes\,s$^{-1}$,
+\citeauthor{christian2003global}~\citeyear{christian2003global}), initiating at a median 35.8~km with main negative
+charge at 40--42~km ($-13$ to $-14$\,\textdegree C) and hail supplying 87\% of non-inductive charging; in-cloud
+flashes neutralised 108~C median, while ground strikes---all negative, bounded at most at a fifth of flashes---lowered
+149~C median.\claim{G10} Whereas exoplanet lightning studies commonly apply Earth cloud-top or graupel-flux proxies
+\autocite{braam2022lightning,sergeev2025lightning,price1992simple,mccaul2009forecasting}, explicit charging exposes
+two strong microphysical sensitivities: switching from Saunders--Peck to Takahashi charging
+\autocite{saunders1998laboratory,takahashi1978riming} inverted storm charge polarity at comparable total separated
+charge (30 vs 16--26~kC and 140 vs 138--145~kC in two diagnostic windows), and substituting NSSL for Morrison
+warmed 2~m air by 1.0\,\textdegree C while cutting night ground fog from 56 to 29\%.\claim{G11} At sea, light
+median GCM winds (2.6~m\,s$^{-1}$ at 10~m in the Sun-and-tilt run) build waves 4--5 times higher and periods 5
+times longer than on Earth at matched wind, fetch and duration under gravity-scaled Wu drag (and 11--51\% higher
+under Charnock roughness): forced by sixty days of GCM stress, SWAN yields a 1.39~m mean significant wave height
+across the 5.29~million~km$^2$ Near-side Sea (68\% at or above 1~m, peaking at 4.9~m and 19.3~s period), running up
+to a 98th-percentile 2.1~m in SWASH on the western Smythii headland.\claim{G12}

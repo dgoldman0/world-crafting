@@ -1,23 +1,24 @@
 \section{Appendix: configurations, switches and checks}
 
-The lunar runs' configurations, the changes with their switches and lunar settings, and the verification
-record by kind of check, condensed from the code repository's record, are in Tables~\ref{tab:config},
-\ref{tab:repairs} and \ref{tab:verification}.
+Model configurations, patch switches with lunar settings, and the verification record by check category---condensed
+from the repository's validation records---appear in Tables~\ref{tab:config}, \ref{tab:repairs} and
+\ref{tab:verification}.
 
-\textbf{The curved-air table's channels.} Each channel is a group of a column's wavenumbers within bands 10--40~nm wide up to 1,250~nm and 50~cm$^{-1}$ wide beyond. Within each band the
-wavenumbers are sorted by whole-column absorption and bisected by energy until each group, at its energy-weighted mean optical depths, absorbs a direct beam, on slant columns of 0.03 to 13 vertical columns, within 1\% of the group's
-sunlight of what its members absorb; beyond 1,250~nm a group must also reproduce, within the same 1\%, the beam's loss
-above the bottom of every layer, while below 500~nm each band is one channel. Of the 295~K column's 10,697 channels, the 282 below
-1,250~nm whose whole-column absorption depth is under 3 are solved by spherical successive orders of scattering, continued
-until the newest order adds less than $2\times10^{-5}$, with a cap of 100; the 301~K column's table has 11,559
-channels, 267 of them solved so.\claim{R05}\claim{R24}
+\textbf{Constructing curved-air channels.} Each channel groups wavenumbers inside bands 10--40~nm wide up to
+1,250~nm and 50~cm$^{-1}$ wide beyond. Within each band, sorting wavenumbers by whole-column absorption and
+bisecting by energy ensures every group matches its members' direct-beam absorption across slant columns of 0.03 to
+13 vertical paths within 1\% of group energy; above 1,250~nm each group also matches beam loss above every layer
+boundary within 1\%, while below 500~nm each band forms a single channel. Out of 10,697 channels on the 295~K
+column (11,559 on the 301~K column), the 282 (267) weakly absorbing channels below 1,250~nm with optical depth
+under 3 run spherical successive orders of scattering until each order adds less than \SI{2e-5}{} (capped at 100
+orders).\claim{R05}\claim{R24}
 
 \Needspace{0.45\textheight}
 {\footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.08}
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}LL>{\raggedright\arraybackslash}p{0.1\textwidth}L@{}}
-\caption{The models as configured for the lunar runs. The GCM states are those of Table~\ref{tab:states}.}\label{tab:config}\\
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}LL>{\raggedright\arraybackslash}p{0.1\textwidth}L@{}}
+\caption{Model configurations across the lunar studies. GCM states match Table~\ref{tab:states}.}\label{tab:config}\\
 \toprule
 Model & Domain and grid & Levels & Step & Runs, forcing and physics \\
 \midrule
@@ -29,25 +30,22 @@ Model & Domain and grid & Levels & Step & Runs, forcing and physics \\
 \endhead
 \bottomrule
 \endlastfoot
-ExoPlaSim 3.4.2 & Global, T21: 32 by 64 cells, 170~km on the Moon & Fifteen $\sigma$ levels from the refined physics on, the lowest near 0.3~km; ten before, the lowest near 885~m; the top level near 130~km & 30~min, 1,430 a lunar model day & 10--50 model years per state on 4 MPI ranks; means written every 143 steps in low-I/O mode, with spectral humidity; the released horizontal diffusion; 50~m slab sea with sea ice; land albedo 0.2; no ozone; Kuo-type convection, simplified Betts--Miller from the refined physics on \\
-CM1 r22, rings & Equatorial ring 10,916~km round in 1,816 columns 6.0~km wide; 45\textdegree\ rings 7,719~km round; two-dimensional & 111 levels to 150~km, 100~m apart near the ground and 2~km above 27~km; damping above 115~km & 40~s, stretched to at most 80~s & Two lunar days, nudged above 8--16~km to a GCM state; Morrison double-moment microphysics with graupel; RRTMG every 30~min; MM5 surface layer and soil; fixed sea surface; first-order boundary layer \\
-CM1 r22, boxes & 385~km square, 64 by 64 columns 6.0~km apart, doubly periodic & As the rings & Adaptive & As the rings; the electrified box over two lunar days with NSSL microphysics with hail and WRF-ELEC's charging, discharge and leakage \\
-CM1 r22, boxes on the refined-physics state & 192~km square, 32 by 32 columns 6.0~km apart, doubly periodic, at three sites & As the rings & Adaptive & Two to fourteen lunar days, the first a spin-up; built with the boundary layer per unit mass, Beljaars's gust over water and the lunar drop limits; the GCM's heating and moistening through the whole column, temperature and vapour held above the GCM's convection top from about 94~km, the wind pulled toward the GCM's mean vector by local time from 0.3~km over two hours, the GCM's air drawn in where the mean wind converges, a sea box's surface held at the site's mean; curved air from the 301~K column \\
-SWAN 41.51 & Spherical at the lunar radius; the Near-side Sea on 1\textdegree\ nodes, 7,053 of them wet; Smythii--Marginis on a 1\textdegree\ basin grid; nests to 118~m at the shore & 36 directions; 48 frequencies from 0.00497 to 0.497~Hz, Earth's 0.03--3~Hz scaled by $g/g_\mathrm{E}$ & 300~s (nearside), 150~s (Smythii) & 60 days of the Sun-and-tilt run's stress, the first lunar cycle a spin-up; Komen growth and whitecapping, Wu drag, DIA, the AGROW knee; depth breaking with index 0.73 \\
-SWASH 12.01 & One-dimensional profiles on today's slopes, 0.25--1~m apart & --- & --- & SWAN's spectra at the boundary; lunar gravity; breaking thresholds 0.6 and 0.3 \\
+ExoPlaSim 3.4.2 & Global, T21 (32$\times$64 cells, 170~km on the Moon); T42 damping checks (64$\times$128) & Fifteen $\sigma$ levels (lowest near 0.30~km, top near 130~km); ten in early runs (lowest 0.89~km) & 30~min (1,800~s), 17,160 per year & 10--160 model years on 4--16 MPI ranks; low-I/O means every 143 steps; 50~m slab or coupled MITgcm; uniform 0.20 or mapped crust land; ozone-free; Kuo (early) or Betts--Miller, common 1,800~s step, stated damping, nonlocal PBL, fixed-row LW and mixed-phase optics in full-light runs \\
+MITgcm checkpoint69s & Same 32$\times$64 horizontal cells (667 wet cells, 38.40\% area, 167 basins, 1,027~m mean depth) & Fifteen $z^*$ levels (4~m top layer, partial bottom cells) & 1,800~s pipe exchange & Paired 2-year open-basin vs isolated-column runs ($S=35$ in South Pole--Aitken, fresh elsewhere) plus 20-year all-fresh control; hydrostatic solver, JMD95Z EOS, GGL90 turbulence, real freshwater flux with basin-mean level reservoir \\
+CM1 r22, rings and 0\textdegree~E boxes & Equatorial ring (1,816$\times$6~km); 45\textdegree\ rings; 385~km box (64$\times$64$\times$6~km) & 111 levels to 150~km (100~m near ground, 2~km above 27~km; damping above 115~km) & 40--80~s adaptive & Archived two-lunar-day runs nudged above 8--16~km from ten-level GCM states; Morrison or electrified NSSL with WRF-ELEC charging, discharge and leakage; RRTMG every 30~min \\
+CM1 r22, coupled site and fine-grid boxes & 192~km square: 32$\times$32 at 6~km, plus 96$\times$96 at 2~km & 111 levels to 150~km & 40--80~s (6~km); 13.33--26.67~s (2~km) & 2--14 lunar days on 4--16 OpenMP threads with lab patch~13; per-mass PBL, Beljaars marine gust, scaled drop limits; whole-column forcing, aloft hold above 94~km, imposed ascent or DGW/WTG self-ascent \\
+CM1 r22, RCE gravity pairs & 192~km lunar square (32$\times$32$\times$6~km) paired with gravity-scaled 31.8~km Earth twin & 61 RCEMIP-scaled levels (top 150~km Moon, 24.8~km twin) & 60--120~s (Moon); 10--20~s (twin); 30/60~s tests & 50--70 Earth-twin days and 180--840 lunar days over 300~K sea, fixed 409.6~W\,m$^{-2}$ Sun; Morrison and stock NSSL (\code{ptype=26}) with ice, warm-rain and joint-transport study patches \\
+SWAN 41.51 & Spherical at lunar radius; Near-side Sea (1\textdegree, 7,053 wet nodes); Smythii nests to 118~m & 36 directions; 48 frequencies (0.00497--0.497~Hz) & 300~s (nearside), 150~s (Smythii) & 60 days of Sun-and-tilt GCM stress (first cycle spin-up); Komen, Wu drag, DIA, scaled AGROW knee, depth breaking 0.73 \\
+SWASH 12.01 & 1-D coastal slope profiles, 0.25--1~m spacing & --- & --- & SWAN boundary spectra; lunar gravity; breaking thresholds 0.6 and 0.3 \\
 \end{xltabular}
 }
 
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.08}
-\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}L>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
-\caption{The changes, their switches and the settings of the lunar runs. At a default in parentheses, the patched code reproduces the released code unless the row says otherwise; changes marked unconditional act in every build that has them.
-Class: general; a general method with a lunar table; a calibration to the lunar design case, or a calibration of
-general structure whose coefficients are lunar fits; a setting of the scenario; a capability the released code
-lacks; a coupling, one model's fields used to force another; an avoidance by configuration; a bound; a
-mitigation. Where a lunar value is entered in a general repair, the value is its setting. In the ExoPlaSim rows the lunar
-setting is the design case's.}\label{tab:repairs}\\
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}L>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\caption{Model patches, switches and current settings. Defaults in parentheses reproduce the released code unless
+marked unconditional; study patches remain opt-in outside the standard build series.}\label{tab:repairs}\\
 \toprule
 Change & Switch (default) & Lunar setting & Class \\
 \midrule
@@ -59,70 +57,32 @@ Change & Switch (default) & Lunar setting & Class \\
 \endhead
 \bottomrule
 \endlastfoot
-\multicolumn{4}{@{}l}{\textit{ExoPlaSim 3.4.2}} \\
-Sun clock (patch 04) & \code{NSUNCLOCK} (0) & 2: synodic, continuous & General \\
-Orbit & \code{fixedorbit} (False) & True: tilt 1.613\textdegree, eccentricity 0.016715 & Avoidance \\
-Whole model days & \code{runsteps} (17,280) & 17,160 & Avoidance \\
-Convective cover (patch 03) & \code{CONVDAY} (0, model day) & 86,400~s & General \\
-Cloud water (patch 02) & \code{CWGREF}, \code{CWSCALE} (0, 1) & 9.80665, $g/9.80665$ & General \\
-Curved air, slant paths (patch 07) & \code{NTWILIGHT}, \code{NTWILW}, \code{ZMLUNAR} (0) & On; the 301~K column's terms, the 295~K column's slant factors & Method, lunar table \\
-Curved air in the clear share & \code{NTWLCLEAR} (0) & 1 & Method, lunar table \\
-Twilight from zero where the Sun is down & \code{NTWLZERO} (0) & 1 & General \\
-Equinox regressing with the node & Precession switch (off, a fixed equinox) & A turn in 6,798.38~d from the run's first step & General \\
-CO$_2$ and O$_2$ bands (patch 08) & \code{NGASBANDS} (0) & On; lunar fits & Calibration (structure general) \\
-Rayleigh (patch 01) & \code{RAYSCALE} (1) & 2.237 & Calibration \\
-Water continuum & \code{TH2OC} (0.024) & 0.004 & Calibration \\
-Near-infrared water (patch 05) & \code{SWH2OSCALE} (1; identity for this spectrum) & 1.292 & Calibration \\
-Longwave by height (patch 09) & \code{NLWCORR} (0) & 1: the refined-physics state's fit near 301~K; the design case's on the turned climate & Calibration \\
-Ice optics (patch 10) & \code{NICEOPT} (0), \code{TICEOPT} (235.15~K) & 1 & General, above 190~K \\
-Ice weights (patch 11) & \code{ZICEW} (the ice patch's constants) & 0.6258, 0.2262, 0.0748, 0.0733, from the shield's sunlight & Setting \\
-Cold cloud's factors & \code{ZICEWF}, \code{ZICERF} (1) & Water 6.1, 36.6, 42.1; radius 1.00, 1.68, 1.60 in the top three layers & Calibration \\
-Levels & \code{NEQSIG}, \code{SIGH} (ten levels) & Fifteen, the lowest at $\sigma = 0.994$ & Setting \\
-Deep convection & \code{nprc} (1, Kuo-type) & 2: simplified Betts--Miller, 2~h, 0.7, 200~hPa & Setting, under test \\
-Shallow convection's top & \code{nshcap\_bm} (0, 700~hPa) & 1: within 200~hPa of the cloud's base & Setting \\
-Gust in the surface transfer & \code{ngust} (0) & 1: Beljaars's gust over every surface, least wind 0.1~m\,s$^{-1}$ & General \\
-Similarity over water & \code{nsimw} (0) & 1: CM1's surface layer over ice-free water & General \\
-Rain evaporation & \code{nevapprec} (1, a constant) & 2: drop sizes, starting at 0.44 and 2.95~mm & General; lunar calibration \\
-Snow sublimation & \code{nsnowsub} (0) & 1: lunar flakes' closure & Calibration \\
-Infrared from space (patch 06) & \code{IRTOPDAY}, \code{IRTOPNIGHT} (0) & 0 & Capability \\
+\multicolumn{4}{@{}l}{\textit{ExoPlaSim 3.4.2 (27 standard patches + 3 optional study patches)}} \\
+Timekeeping (patches 03, 04, 22, 23, 25) & \code{CONVDAY} (0), \code{NSUNCLOCK} (0), \code{NDYNSTEP} (0), \code{NDAMPTIME} (0), \code{PRECYEARS} (0) & 86,400~s; synodic continuous; 1,800~s common step; sidereal damping (stated diffusion); 6,798.38~d nodal regression & General \\
+Orbit and calendar & \code{fixedorbit} (False), \code{runsteps} (17,280) & True (tilt 1.613\textdegree); 17,160 steps (12 whole days) & Avoidance \\
+Cloud water and ice optics (patches 02, 10, 11, 26) & \code{CWGREF}, \code{CWSCALE}; \code{NICEOPT} (0); \code{ZICEW}; \code{ZICEWF}, \code{ZICERF} (1) & Pressure-scaled; ice optics on; shield weights; ice factors held at 1 in full-light runs & General; setting; calibration \\
+Curved air and twilight (patches 07, 15, 16) & \code{NTWILIGHT}, \code{NTWILW}, \code{ZMLUNAR}, \code{NTWLCLEAR}, \code{NTWLZERO} (0) & On; per-world 301~K table from standing builder, clear share active, night twilight counted once & Method, table; general \\
+Radiative calibrations (patches 01, 05, 08, 09, 27) & \code{RAYSCALE} (1), \code{TH2OC} (0.024), \code{SWH2OSCALE} (1), \code{NGASBANDS} (0), \code{NLWCORR} (0), \code{NLWCEXP} (4) & 2.237; 0.004; 1.292; gas bands on; refitted lunar LW table with fixed rows (\code{NLWCEXP=0}; Earth keeps 4) & Calibration \\
+Boundary layer, surface and rain (patches 12--14, 17, 24) & \code{NGUST}, \code{NSIMW}, \code{NEVAPPREC} (1), \code{NPBL} (0), 10~m wind & Beljaars gust (0.1~m\,s$^{-1}$ floor); CM1 water similarity; drop-size evaporation (0.44/2.95~mm); nonlocal PBL on & General; calibration \\
+Levels, convection, top IR (patches 06, 18--21) & \code{NEQSIG}, \code{NPRC} (1), \code{NSHCAP\_BM}, \code{TAU\_BM}, \code{RH\_BM}, \code{IRTOPDAY/NIGHT}, column forcing & 15 levels from scale height; simplified Betts--Miller (2~h, 0.7, 200~hPa); top IR 0 & Setting; option; capability \\
+Cloud phase and water (study patches) & \code{cloud-phase.patch}, \code{cloud-column.patch} & ECMWF quadratic liquid fraction (250.16--273.16~K), separate ice/snow radii; optional ascent condensate & Study patch \\
+Sea exchange and thin ice (study patch) & \code{sea-exchange.patch} (\code{thin\_ice.fix}, \code{ocean.mode}) & Clears duplicate thin-ice conduction ($<0.10$~m); 1,800~s pipe exchange with MITgcm & Study patch \\
 \midrule
-\multicolumn{4}{@{}l}{\textit{CM1 release 22}} \\
-Gravity & \code{TERLUNA\_G} (9.81) & 1.6242~m\,s$^{-2}$ & General \\
-Fall speeds & With \code{TERLUNA\_G} & $(g/9.81)^{(b+1)/3}$ & General \\
-Air & \code{TERLUNA\_CO2} (400~ppm, in place of the calendar formula), \code{TERLUNA\_O2} (Earth's); other gases zero, unconditional & 400~ppm; 17.46\%; others zero & General; setting \\
-Sun & \code{var16}--\code{var19} (off) & 29.53~d at 1,198~W\,m$^{-2}$ (45\textdegree\ rings), 1,173.5 (boxes at 0\textdegree~E) or 1,154 (boxes on the refined-physics state), at equinox & General \\
-Soil & Unconditional & Five layers, 5--80~cm & General \\
-Damping, mixing length & \code{rdalpha}, \code{l\_inf} & $\times g/9.81$, $\times 9.81/g$ & General \\
-Boundary layer per unit mass & Compiled into the boxes' build & In the boxes on the refined-physics state & General \\
-Gust over water & Compiled into the boxes' build & At the build's gravity, in the boxes on the refined-physics state & General \\
-Raindrop limits & \code{brkup\_gscale} (0) & 1: scaled to 1.6242~m\,s$^{-2}$ & General \\
-Twilight & \code{var20} (0) & 1 in twilight builds & Method, lunar table \\
-Land and water along the domain & \code{initsfc} 9 & From the GCM's surface & Coupling \\
-Nudging aloft & \code{var14}, \code{var15} (off) & From 8~km, full at 16~km, in the rings and the boxes at 0\textdegree~E; temperature and vapour from about 94~km, full at about 131~km, in the boxes on the refined-physics state & Coupling \\
-Wind toward the GCM's & \code{var8}, \code{var10} (off) & From the GCM's lowest level, about 0.3~km, over 2~h, in the boxes on the refined-physics state & Coupling \\
-Inflow where the mean wind converges & \code{var7} (0) & 1 in the boxes on the refined-physics state & Coupling \\
-Vertical wind & \code{var13} (0) & By column or by height & Coupling \\
-Day--night forcing & \code{var11} (0) & On; through the whole column in the boxes on the refined-physics state & Coupling \\
-Tilted rings & \code{var12} (0) & Coriolis by column & Coupling \\
-Coriolis on departures from the base-state wind & Unconditional in beta-plane runs & Active on the tilted rings & Coupling \\
-Terrain forcing & Terrain series & Each column at its own height & Coupling \\
+\multicolumn{4}{@{}l}{\textit{CM1 release 22 (core lunar series + 15 lab patches + 4 optional study patches)}} \\
+Namelist planet and Sun (lab patches 06--08) & \code{world\_g}, \code{world\_co2}, \code{world\_o2}, \code{soil\_dz1}, \code{sun\_decl} & 1.6242~m\,s$^{-2}$, 400~ppm, 17.46\%, 0.05~m top soil (1.55~m total), configurable day/flux/declination & General \\
+PBL, gust, threads and restart (lab patches 01, 02, 12, 13) & \code{ipbl2\_per\_mass} (0), \code{gust\_over\_water} (0), \code{nudge\_window\_by\_time} (0), OpenMP \code{private} lists & All active; eliminates density bias, gravity-free marine gust, restart window reset and RRTMG thread race & General \\
+Rain and ice microphysics (lab patches 03--05, 14, 15) & \code{brkup\_gscale}, \code{rain\_fall\_law}, \code{rain\_autoconv\_fac}, \code{rain\_accr\_fac}, Morrison/NSSL ice switches & Capillary drop limits; fall-speed laws; warm-rain factors (0.166, 0.340) and ice habit/cap/NSSL switches & General \\
+Couplings and forcing (core + lab patches 09--11) & \code{var7}--\code{var20}, \code{initsfc} 9, \code{lsw\_coupling} & Whole-column forcing, 2~h wind nudge, convergence inflow, DGW and WTG self-ascent, twilight table & Coupling; method \\
+NSSL transport trials (study patches) & \code{retain-condensate}, \code{joint-transport}, \code{cloud-mixing}, \code{temperature-return} & Joint advection and vertical cloud mixing of mass and particle number; diagnostic precision probes & Study patch \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{WRF-ELEC, grafted into CM1}} \\
-Graft & Electrified series & NSSL with charge, field solver, lightning; screening available, off & Capability \\
-Gravity, ventilation & With \code{TERLUNA\_G} (9.81; released 9.8) & Scaled where each particle is present & General \\
-Sub-step & \code{var5} (0.75~s) & 6.8~s; 8~s per step in the boxes & General \\
-Breakdown cap & \code{var8} & 4: three-dimensional discharge, cap lifted & General \\
-Leader's crossing & \code{var1} & 1~kV\,m$^{-1}$ at sea-level density & Bound \\
-Leakage & \code{var9} (off) & On & Capability \\
-Point discharge & \code{var2} (off) & Off & Capability \\
-Flash reach in the log & Unconditional in the graft & From the charge each flash adds to the ions & General \\
-Ice size to RRTMG & Unconditional & Capped at 140~\textmu m, logged & Mitigation \\
+Electrification, leakage and bounds & \code{var1}, \code{var2}, \code{var5}, \code{var8}, \code{var9}; unconditional 140~\textmu m RRTMG cap & Scaled gravity and ventilation; 6.8/8~s sub-step; cap lifted; 1~kV\,m$^{-1}$ strike bound; ion leakage on & Capability; general; bound; mitigation \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{MITgcm checkpoint69s}} \\
+Coupled basin ocean (\code{forward\_step}, \code{wind}, \code{sea\_exchange.F}) & Open-basin vs isolated-column mode; \code{saline} flag & 15 levels (4~m top), JMD95Z, GGL90, cell-centred stress magnitude, $S=35$ in South Pole--Aitken & Capability \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{SWAN 41.51}} \\
-Wind-input knee & Gravity (identity at 9.80665 set by input) & $g/g_\mathrm{E}$~Hz & General \\
-Air density & Unconditional & 1.40390~kg\,m$^{-3}$ & Setting \\
-Breaking, initial state & Input & Breaking on; \code{INIT ZERO} & Avoidance \\
-Forcing & Input & GCM stress as a Wu-equivalent wind & Coupling \\
+Wind-input knee, air density, forcing & Gravity-scaled knee; unconditional 1.40390~kg\,m$^{-3}$; breaking on & Knee $g/g_\mathrm{E}$~Hz; Wu-equivalent GCM wind stress; \code{INIT ZERO} & General; setting; avoidance; coupling \\
 \end{xltabular}
 }
 
@@ -130,7 +90,7 @@ Forcing & Input & GCM stress as a Wu-equivalent wind & Coupling \\
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.08}
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}L>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
-\caption{The verification record by kind of check, with what each leaves open.}\label{tab:verification}\\
+\caption{Verification record grouped by check category, with remaining open limits.}\label{tab:verification}\\
 \toprule
 Check & Result & Leaves open \\
 \midrule
@@ -142,33 +102,28 @@ Check & Result & Leaves open \\
 \endhead
 \bottomrule
 \endlastfoot
-\multicolumn{3}{@{}l}{\textit{Identity and reproduction}} \\
-ExoPlaSim patches at neutral settings, five runs & Restart identical to the build before the patch; identity with the release established for patches 01--03 & Patches 04, 05 and 07--09 off, at runtime \\
-Kill and resume, one model year & Restart identical; output identical in all 39 variables & 12 header bytes differ \\
-CM1 tilted rings, local-time advection & First model day bit for bit, as recorded & Runs on several threads \\
-Electrified supercell restarted on 4 and 2 threads & Fields and 41 flashes bit for bit & The lunar boxes' parting on threads \\
-SWAN wind-input patch at standard gravity & Output identical & --- \\
-Patch series against pinned archives & ExoPlaSim's patched sources and the lunar CM1 builds behind the ten-level states' results byte for byte & The refined physics and the boxes' builds, outside the series \\
+\multicolumn{3}{@{}l}{\textit{Identity, conservation and reproduction}} \\
+Automated suite and upstream pins & 1,575 tests passing (9 skipped); clean patch application across all 12 pinned archives & Environment-optional tests (PyRADS, mpmath) \\
+ExoPlaSim neutral identity and restarts & Neutral restarts identical (chain closed to release for patches 01--03); kill-and-resume identical across 39 variables; bit-identical at fixed MPI rank count & Cross-rank local weather divergence (4--6~K after ~9~d, global mean within 0.02~K) \\
+CM1 multithread and restart identity & Lab patch~13 writes identical bytes across 4, 8 and 16 unbound OpenMP threads; electrified supercell identical on 4 and 2 threads & Restart diagnostics ahead of first radiation call \\
+MITgcm conservation and restarts & Standalone 40~W\,m$^{-2}$ heating within \SI{1e-6}{W\,m^{-2}}; uniform-stress TKE identical across 667 cells; 143-step saline restarts byte-identical; annual basin heat residuals $\le 0.00122$~W\,m$^{-2}$, volume $< \SI{9e-20}{m\,s^{-1}}$, salt drift $< \SI{5e-12}{}$ & Uncalibrated Earth turbulence, drag and optics; saline freezing \\
+Thin sea-ice heat harness (\code{check\_ice.f90}) & $\pm 20$~W\,m$^{-2}$ pulses on 5~cm ice applied once; maximum residual \SI{2.9e-13}{W\,m^{-2}} across six tests & Optional study patch awaiting standard series \\
+NSSL joint-transport trials & Relative error $\le \SI{5.73e-8}{}$ across 11 transported quantities over 280,916 steps; zero nonpositive counts across 439,711,103 cell-species samples; settling vaporization cut to \SI{7.08e-7}{W\,m^{-2}} & Single-precision increment excess (+0.34 to +1.07~W\,m$^{-2}$); general water-budget closure \\
+SWAN neutral identity & Patched wind-input knee equals stock at standard gravity & --- \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Similarity and arithmetic}} \\
-SWAN at a sixth of Earth's gravity & 0.303\% in height, 0.326\% in period (stock 5.44\%, 3.91\%) & Wind input, whitecapping, breaking on the Moon \\
-SWASH dispersion at three gravities; run-up under gravity scaling & Within 1.76\%; within 1.20\% & Breaking coefficients \\
-CM1 gravity pair & Failed to convect & Microphysics similarity \\
-Arithmetic: Sun clock rebuilt from PlaSim's solar-position routine & Correlation 1.0000 & --- \\
-Arithmetic: tilted ring's Sun and Coriolis parameter & Sun's elevation within $8\times10^{-7}$ of the formula; Coriolis within $3\times10^{-12}$~s$^{-1}$ & --- \\
-Arithmetic: field solver & One part in $10^5$ against a direct solve & Terrain under the solver \\
-Arithmetic: curved-air channels & Within 0.9~W\,m$^{-2}$ per layer of the fine grid, Sun overhead & One channel's orders at the cap \\
+SWAN and SWASH gravity similarity & SWAN 0.303\% height and 0.326\% period (stock 5.44\%, 3.91\%); SWASH dispersion within 1.76\%, breaking run-up within 1.20\% & Non-Earth drag and breaking coefficients \\
+CM1 RCE gravity pairs & Sustained convection at 1.62 and 9.81~m\,s$^{-2}$ over 300~K sea (Morrison and NSSL); measures snow-path and clear-sky departures & Diurnal solar cycle; larger 64$\times$64 aggregation domains \\
+Arithmetic and standing builders & \code{solang} correlation 1.0000; ring Sun \SI{8e-7}{}; Coriolis \SI{3e-12}{s^{-1}}; field solver $10^{-5}$; curved-air builder \SI{3.6e-10}{W\,m^{-2}} & One of 282 scattering channels capped at 100 orders (\SI{3e-4}{} tail) \\
 \midrule
-\multicolumn{3}{@{}l}{\textit{Calibration against the reference}} \\
-Clear-sky split of sunlight & 0.6 points rms on 11 columns outside the fit & Clouds; states far from the fit; an independent check of the reference \\
-Gas bands and layers & Within 0.13\% of band energy; 0.97~W\,m$^{-2}$ rms & 0.19~K of ground from water's lines\claim{V15} \\
-Longwave by height & Layer means removed; 1--5~W\,m$^{-2}$ by column; refitted for each state & States away from the fit \\
-RRTMG (checked) & Within 2.5 points; longwave within 0.013~K a day of correlated-$k$, read at constant volume; extrapolation to 1.2~atm 0.002--0.003~K a day & The shield's spectrum \\
-Reference against other codes & PyRADS for water-only longwave at constant gravity; Monte Carlo Rayleigh to depth 1.5; numbers alone & CO$_2$, O$_2$, collision-induced absorption and sunlight on the lunar column; an independent GCM \\
+\multicolumn{3}{@{}l}{\textit{Radiation, independent codes and Earth controls}} \\
+PlaSim clear-sky shortwave and longwave & Solar split 0.6 points rms outside fit; gas bands 0.97~W\,m$^{-2}$ layer rms; fixed-row lunar LW within 0.3~W\,m$^{-2}$ on fitted state and 1.9~W\,m$^{-2}$ across 15.7~K & Cloud cover uncalibrated; direct correlated-$k$ solver in GCM \\
+Line-by-line reference vs SOCRATES & OLR agrees within 0.15--0.73~W\,m$^{-2}$; +4.9 to +8.1~W\,m$^{-2}$ lunar downward LW excess traced to MT\_CKD~3.0 vs 4.3 window and absent N$_2$/O$_2$ CIA ($-2.6$~W\,m$^{-2}$ OLR) & Remaining 2.0~W\,m$^{-2}$ self-continuum gap; independent LBLRTM/DISORT check \\
+RRTMG in CM1 & Solar within 2.5 points; longwave within 0.013~K\,day$^{-1}$ read at constant volume; extrapolation to 1.2~atm 0.002--0.003~K\,day$^{-1}$ & Filtered shield solar spectrum (~5~W\,m$^{-2}$) \\
+Earth control and damping spectra & Clear-sky OLR 253.1--255.0 vs CERES 268.1~W\,m$^{-2}$; land map shifts regional bands 3.7--7.4~W\,m$^{-2}$ within 0.02~K global mean; stated T21/T42 diffusion gives clean spectral tails & Betts--Miller humidity trade-off; settled Earth runs \\
 \midrule
-\multicolumn{3}{@{}l}{\textit{Benchmark on Earth}} \\
-Electrified supercell against CM1's NSSL & Updrafts 6\%, reflectivity 3.4~dBZ, condensate 9\% & Hail within a factor of two \\
-Against published electrification & First flash 28.5~min (27--40); 1.1\% to ground with the rule on (published 0.33\%) & Charging several times stronger \\
-Conductivity column, run for Earth at a 3~GV cutoff & Earth's measured positive conductivity within 2--8\% at 5--30~km & The lunar aerosol \\
+\multicolumn{3}{@{}l}{\textit{Storm and conductivity benchmarks on Earth}} \\
+Electrified supercell and lightning & Updrafts 6\%, reflectivity 3.4~dBZ, condensate 9\% vs CM1 NSSL; first flash 28.5~min (27--40); 1.1\% ground strikes (0.33\% published) & Hail factor of two; strong ice charging at $2\times 10^8$~kg$^{-1}$ \\
+Conductivity column (Earth 3~GV) & Positive fair-weather conductivity within 2--8\% at 5--30~km & Lunar aerosol loading \\
 \end{xltabular}
 }

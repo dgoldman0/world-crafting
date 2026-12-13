@@ -10,10 +10,10 @@
   "originals": "Files under paper/sources/originals/ (git-ignored); upstream archives under upstream/ (git-ignored, pinned in models/pins.sha256)."
  },
  "summary": {
-  "total": 178,
-  "with_local_original": 89,
-  "blocked": 89,
-  "deferred": 89,
+  "total": 187,
+  "with_local_original": 90,
+  "blocked": 97,
+  "deferred": 90,
   "passed": 0,
   "depth": {
    "claim-locators": 73,
@@ -7868,6 +7868,309 @@
     }
    ],
    "notes": "Version 2 source (9 November 2026), added where the paper states the Moon's precession."
+  },
+  {
+   "key": "mitgcm2026checkpoint69s",
+   "citation": "MITgcm Developers and Contributors (2026). MITgcm, checkpoint69s (commit fef697a5).",
+   "entry_type": "misc",
+   "doi": null,
+   "verified_via": "Pinned archive models/pins.sha256 (MITgcm-fef697a5-seas.tar.gz, sha256 52120158...0620a)",
+   "corrections": [],
+   "open_access": {
+    "status_openalex": "open",
+    "local_copy_obtained": true
+   },
+   "license": "MIT",
+   "original": {
+    "path": "upstream/MITgcm-fef697a5-seas.tar.gz",
+    "url": "https://github.com/MITgcm/MITgcm/tree/fef697a599dd2ad9918d2876d17b68764d32f871",
+    "retrieved": "2026-12-12",
+    "sha256": "521201589e3ef5da364314909f537e93cd1ecc505e7a9baa57c8599c2de0620a",
+    "version": "checkpoint69s subset (commit fef697a599dd2ad9918d2876d17b68764d32f871)"
+   },
+   "additional_files": null,
+   "reading": {
+    "depth": "claim-locators",
+    "reader": "this agent",
+    "locators": []
+   },
+   "admission": "DEFERRED",
+   "admission_reason": "Pinned upstream code subset archived locally; model identity and patches verified against source",
+   "cited_in_paper": true,
+   "paper_use": [
+    {
+     "claim_id": "R29",
+     "section": "repairs.tex",
+     "statement": "MITgcm checkpoint69s coupled basin ocean model",
+     "support": "supported (pinned source)",
+     "note": ""
+    }
+   ],
+   "notes": "Version 3 source (13 December 2026)."
+  },
+  {
+   "key": "marshall1997finite",
+   "citation": "Marshall et al. (1997). A finite-volume, incompressible Navier Stokes model for studies of the ocean on parallel computers. J. Geophys. Res.-Oceans, 102(C3), 5753-5766. doi:10.1029/96JC02775",
+   "entry_type": "article",
+   "doi": "10.1029/96JC02775",
+   "verified_via": "Crossref api.crossref.org/works/10.1029/96JC02775 (2026-12-13)",
+   "corrections": [],
+   "open_access": {
+    "status_openalex": null,
+    "local_copy_obtained": false
+   },
+   "license": null,
+   "original": null,
+   "additional_files": null,
+   "reading": {
+    "depth": "not read",
+    "reader": "this agent",
+    "locators": []
+   },
+   "admission": "BLOCKED",
+   "admission_reason": "No local full-text original obtained on 2026-12-13; cited as MITgcm model lineage only",
+   "cited_in_paper": true,
+   "paper_use": [
+    {
+     "claim_id": "R29",
+     "section": "repairs.tex",
+     "statement": "MITgcm ocean model lineage",
+     "support": "model identity only",
+     "note": ""
+    }
+   ],
+   "notes": "Version 3 source (13 December 2026)."
+  },
+  {
+   "key": "gaspar1990simple",
+   "citation": "Gaspar et al. (1990). A simple eddy kinetic energy model for simulations of the oceanic vertical mixing. J. Geophys. Res.-Oceans, 95(C9), 16179-16193. doi:10.1029/JC095iC09p16179",
+   "entry_type": "article",
+   "doi": "10.1029/JC095iC09p16179",
+   "verified_via": "Crossref api.crossref.org/works/10.1029/JC095iC09p16179 (2026-12-13)",
+   "corrections": [],
+   "open_access": {
+    "status_openalex": null,
+    "local_copy_obtained": false
+   },
+   "license": null,
+   "original": null,
+   "additional_files": null,
+   "reading": {
+    "depth": "not read",
+    "reader": "this agent",
+    "locators": []
+   },
+   "admission": "BLOCKED",
+   "admission_reason": "No local full-text original obtained on 2026-12-13; cited as GGL90 turbulence closure lineage only",
+   "cited_in_paper": true,
+   "paper_use": [
+    {
+     "claim_id": "R29",
+     "section": "repairs.tex",
+     "statement": "Gaspar, Grégoris and Lefevre vertical mixing closure in MITgcm",
+     "support": "scheme identity only",
+     "note": ""
+    }
+   ],
+   "notes": "Version 3 source (13 December 2026)."
+  },
+  {
+   "key": "jackett1995minimal",
+   "citation": "Jackett and McDougall (1995). Minimal adjustment of hydrographic profiles to achieve static stability. J. Atmos. Ocean. Tech., 12(2), 381-389. doi:10.1175/1520-0426(1995)012<0381:MAOHPT>2.0.CO;2",
+   "entry_type": "article",
+   "doi": "10.1175/1520-0426(1995)012<0381:MAOHPT>2.0.CO;2",
+   "verified_via": "Crossref api.crossref.org/works/10.1175/1520-0426(1995)012<0381:MAOHPT>2.0.CO;2 (2026-12-13)",
+   "corrections": [],
+   "open_access": {
+    "status_openalex": null,
+    "local_copy_obtained": false
+   },
+   "license": null,
+   "original": null,
+   "additional_files": null,
+   "reading": {
+    "depth": "not read",
+    "reader": "this agent",
+    "locators": []
+   },
+   "admission": "BLOCKED",
+   "admission_reason": "No local full-text original obtained on 2026-12-13; cited as JMD95Z equation-of-state lineage only",
+   "cited_in_paper": true,
+   "paper_use": [
+    {
+     "claim_id": "R29",
+     "section": "repairs.tex",
+     "statement": "JMD95Z seawater equation of state in MITgcm",
+     "support": "scheme identity only",
+     "note": ""
+    }
+   ],
+   "notes": "Version 3 source (13 December 2026)."
+  },
+  {
+   "key": "wing2018radiative",
+   "citation": "Wing et al. (2018). Radiative-convective equilibrium model intercomparison project. Geosci. Model Dev., 11(2), 793-813. doi:10.5194/gmd-11-793-2018",
+   "entry_type": "article",
+   "doi": "10.5194/gmd-11-793-2018",
+   "verified_via": "Crossref api.crossref.org/works/10.5194/gmd-11-793-2018 (2026-12-13)",
+   "corrections": [],
+   "open_access": {
+    "status_openalex": "gold",
+    "local_copy_obtained": false
+   },
+   "license": null,
+   "original": null,
+   "additional_files": null,
+   "reading": {
+    "depth": "not read",
+    "reader": "this agent",
+    "locators": []
+   },
+   "admission": "BLOCKED",
+   "admission_reason": "No local full-text original archived on 2026-12-13; protocol parameters verified against CM1 source and lab/design/cold_cloud_step3.md",
+   "cited_in_paper": true,
+   "paper_use": [
+    {
+     "claim_id": "G32",
+     "section": "results.tex",
+     "statement": "RCEMIP fixed-sun radiative-convective equilibrium configuration",
+     "support": "protocol identity only",
+     "note": ""
+    }
+   ],
+   "notes": "Version 3 source (13 December 2026)."
+  },
+  {
+   "key": "edwards1996studies",
+   "citation": "Edwards and Slingo (1996). Studies with a flexible new radiation code. I: Choosing a configuration for a large-scale model. Q. J. Roy. Meteor. Soc., 122(531), 689-719. doi:10.1002/qj.49712253107",
+   "entry_type": "article",
+   "doi": "10.1002/qj.49712253107",
+   "verified_via": "Crossref api.crossref.org/works/10.1002/qj.49712253107 (2026-12-13)",
+   "corrections": [],
+   "open_access": {
+    "status_openalex": null,
+    "local_copy_obtained": false
+   },
+   "license": null,
+   "original": null,
+   "additional_files": null,
+   "reading": {
+    "depth": "not read",
+    "reader": "this agent",
+    "locators": []
+   },
+   "admission": "BLOCKED",
+   "admission_reason": "No local full-text original obtained on 2026-12-13; cited as SOCRATES code lineage only",
+   "cited_in_paper": true,
+   "paper_use": [
+    {
+     "claim_id": "V18",
+     "section": "verification.tex",
+     "statement": "SOCRATES radiation code lineage",
+     "support": "model identity only",
+     "note": ""
+    }
+   ],
+   "notes": "Version 3 source (13 December 2026)."
+  },
+  {
+   "key": "mlawer2024transparent",
+   "citation": "Mlawer et al. (2024). A more transparent infrared window. J. Geophys. Res.-Atmos., 129(22), e2024JD041366. doi:10.1029/2024JD041366",
+   "entry_type": "article",
+   "doi": "10.1029/2024JD041366",
+   "verified_via": "Crossref api.crossref.org/works/10.1029/2024JD041366 (2026-12-13)",
+   "corrections": [],
+   "open_access": {
+    "status_openalex": null,
+    "local_copy_obtained": false
+   },
+   "license": null,
+   "original": null,
+   "additional_files": null,
+   "reading": {
+    "depth": "not read",
+    "reader": "this agent",
+    "locators": []
+   },
+   "admission": "BLOCKED",
+   "admission_reason": "No local full-text original obtained on 2026-12-13; cited for MT_CKD 4.2 infrared-window revision documented in models/rocke3d/README.md",
+   "cited_in_paper": true,
+   "paper_use": [
+    {
+     "claim_id": "V18",
+     "section": "verification.tex",
+     "statement": "MT_CKD 4.2 infrared-window continuum revision lowering surface downwelling longwave",
+     "support": "secondary via lab record until local copy read",
+     "note": ""
+    }
+   ],
+   "notes": "Version 3 source (13 December 2026)."
+  },
+  {
+   "key": "edman2015self",
+   "citation": "Edman and Romps (2015). Self-consistency tests of large-scale dynamics parameterizations for single-column modeling. J. Adv. Model. Earth Sy., 7(1), 320-334. doi:10.1002/2014MS000378",
+   "entry_type": "article",
+   "doi": "10.1002/2014MS000378",
+   "verified_via": "Crossref api.crossref.org/works/10.1002/2014MS000378 (2026-12-13)",
+   "corrections": [],
+   "open_access": {
+    "status_openalex": null,
+    "local_copy_obtained": false
+   },
+   "license": null,
+   "original": null,
+   "additional_files": null,
+   "reading": {
+    "depth": "not read",
+    "reader": "this agent",
+    "locators": []
+   },
+   "admission": "BLOCKED",
+   "admission_reason": "No local full-text original obtained on 2026-12-13; cited for self-consistency test framework",
+   "cited_in_paper": true,
+   "paper_use": [
+    {
+     "claim_id": "G35",
+     "section": "results.tex",
+     "statement": "Self-consistency test of damped gravity wave coupling",
+     "support": "method identity only",
+     "note": ""
+    }
+   ],
+   "notes": "Version 3 source (13 December 2026)."
+  },
+  {
+   "key": "ecmwf2023ifs",
+   "citation": "ECMWF (2023). IFS Documentation CY48R1 - Part IV: Physical Processes (June 2023), Sect. 7.2, Eq. 7.6.",
+   "entry_type": "manual",
+   "doi": null,
+   "verified_via": "Official ECMWF PDF URL documented in lab/design/open_moon_trials.md (2026-12-11)",
+   "corrections": [],
+   "open_access": {
+    "status_openalex": "open",
+    "local_copy_obtained": false
+   },
+   "license": null,
+   "original": null,
+   "additional_files": null,
+   "reading": {
+    "depth": "not read",
+    "reader": "this agent",
+    "locators": []
+   },
+   "admission": "BLOCKED",
+   "admission_reason": "No local PDF copy archived in paper/sources/originals/ on 2026-12-13; equation 7.6 verified in lab/worldlab/cloud_water.py and open_moon_trials.md",
+   "cited_in_paper": true,
+   "paper_use": [
+    {
+     "claim_id": "G31",
+     "section": "repairs.tex",
+     "statement": "Quadratic mixed-phase liquid fraction between 250.16 and 273.16 K",
+     "support": "equation lineage",
+     "note": ""
+    }
+   ],
+   "notes": "Version 3 source (13 December 2026)."
   }
  ]
 }
