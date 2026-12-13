@@ -5,14 +5,14 @@
 In the second model year, circulation narrowed the local temperature range over water from
 **4.31 to 2.88 K** even as the local range on land grew from **16.83 to 18.53 K**. Over the
 same year, seawater salinity left the surface of the South Pole–Aitken Sea
-**0.82 °C warmer** than in the circulating freshwater control, raising the global mean by
-**0.12 °C**.
+**0.82 K warmer** than in the circulating freshwater control, raising the global mean by
+**0.12 K**.
 
-With circulation, the global surface cooled to **8.66 °C** in year two while water below
+With circulation, the global surface cooled to **281.81 K** in year two while water below
 243 m gained 36.44 W/m². Because the initial deep water was cold and the upper 243 m
 supplied part of that heat, the cooling relative to isolated columns includes a transient
 response to the initial profile. Whereas the
-[earlier 10.91 °C mean](open_moon_columns.md#the-original-test-and-the-following-century)
+[earlier 284.06 K mean](open_moon_columns.md#the-original-test-and-the-following-century)
 describes 130 years over a 50 m slab, this paired calculation spans only two years, leaving
 both the equilibrium temperature and the behaviour of multidecadal cycles with circulating
 seas open.
@@ -22,16 +22,16 @@ seas open.
 To measure the effect of circulation, the same seas were integrated both with currents and
 with vertical mixing confined to isolated columns, starting from identical air and water
 temperatures with seawater in South Pole–Aitken and fresh water elsewhere. In model year 61,
-the first year after coupling, the global surface averaged 11.18 °C over isolated columns
-and 10.11 °C with currents. The table compares the second year, where each range is the
+the first year after coupling, the global surface averaged 284.33 K over isolated columns
+and 283.26 K with currents. The table compares the second year, where each range is the
 area-weighted mean of local ranges through the model day and rates in mm/day use 24 hours.
 
 | Year 62 | Isolated columns | Circulating seas |
 |---|---:|---:|
-| Global surface | 10.94 °C | 8.66 °C |
-| Land surface | 7.55 °C | 5.57 °C |
-| Water surface including ice | 16.38 °C | 13.62 °C |
-| Air in the lowest layer over land | 8.90 °C | 7.14 °C |
+| Global surface | 284.09 K | 281.81 K |
+| Land surface | 280.70 K | 278.72 K |
+| Water surface including ice | 289.53 K | 286.77 K |
+| Air in the lowest layer over land | 282.05 K | 280.29 K |
 | Local range over land | 16.83 K | 18.53 K |
 | Local range over water | 4.31 K | 2.88 K |
 | Global precipitation | 1.734 mm/day | 1.430 mm/day |
@@ -43,8 +43,8 @@ area-weighted mean of local ranges through the model day and rates in mm/day use
 | Peak interval mean ice thickness | 0.58 m | 1.44 m |
 | Net radiation at the top, per unit global area | −0.24 W/m² | +6.31 W/m² |
 
-In the large near-side basin, circulation lowered mean surface temperature from 17.82 to
-13.94 °C, narrowed the local range from 4.56 to 2.50 K, and reduced rainfall from 1.56 to
+In the large near-side basin, circulation lowered mean surface temperature from 290.97 to
+287.09 K, narrowed the local range from 4.56 to 2.50 K, and reduced rainfall from 1.56 to
 0.96 mm/day. Over land, the area mean fell by 0.36 mm/day while the mean absolute local
 change was 0.63 mm/day, with annual rainfall shifting by more than 0.5 mm/day across 35% of
 land and 47% of land cells sharing a face with water. These comparisons include the
@@ -69,9 +69,9 @@ Raising the density threshold to 0.10 kg/m³ deepened the global water means to 
 in isolation and to 67 and 111 m with circulation. Although depth depends on that threshold,
 both estimates place the deepest mixing at night and under circulation.
 
-South Pole–Aitken stayed warmer in the saline run at 12.01 °C against 11.19 °C in the
+South Pole–Aitken stayed warmer in the saline run at 285.16 K against 284.34 K in the
 all-fresh control even though its mean surface current was faster, 0.258 against 0.209 m/s.
-With isolated columns, the corresponding temperatures were 14.75 and 14.62 °C, and the
+With isolated columns, the corresponding temperatures were 287.90 and 287.77 K, and the
 southern sea remained ice-free throughout. Over the two years with circulation, surface
 salinity ranged from 34.36 to 35.09 on the practical salinity scale while the volume mean
 stayed at 35, with the volume-weighted salinity total varying by less than five parts in a
@@ -87,8 +87,8 @@ trillion and the fresh basins retaining zero salinity.
 | Whole column | +0.65 W/m² | +25.63 W/m² |
 
 Because the two upper depth ranges cooled, the deeper layers gained 10.81 W/m² more than the
-whole ocean, warming the volume mean below 243 m from 4.50 to 5.19 °C over two years with
-circulation and to 4.52 °C in isolation. Having only one water temperature per cell, the
+whole ocean, warming the volume mean below 243 m from 277.65 to 278.34 K over two years with
+circulation and to 277.67 K in isolation. Having only one water temperature per cell, the
 50 m slab omits this deep exchange.
 
 Two basins occupied 58.35% of water area and accounted for 95.26% of full-depth circulating
@@ -105,8 +105,8 @@ changing layer volumes, reproduced the whole-ocean deep gain to within 10⁻⁸ 
 | Other water bodies | +0.35 W/m² | +5.48 W/m² | 15.0% |
 
 Because these rates use total water area, they add directly apart from rounding. Under
-circulation, mean temperature below 243 m warmed over that year from 5.96 to 6.99 °C in the
-near-side basin and from 4.42 to 4.60 °C in South Pole–Aitken.
+circulation, mean temperature below 243 m warmed over that year from 279.11 to 280.14 K in the
+near-side basin and from 277.57 to 277.75 K in South Pole–Aitken.
 
 Horizontal transport also redistributed heat between columns. Subtracting local surface
 heating, heat supplied with water and the freezing adjustment from each column's
@@ -129,20 +129,20 @@ able to cover either surface—the two maps differ only in biological crust refl
 
 | Year 62, with circulating seas | Global surface | Land | Water | Absorbed sunlight | Outgoing infrared | Ground snow |
 |---|---:|---:|---:|---:|---:|---:|
-| Reference clouds and uniform land | 8.662 °C | 5.57 °C | 13.62 °C | 223.60 W/m² | 217.29 W/m² | 12.14% |
-| Revised cloud amount | 9.126 °C | 6.13 °C | 13.94 °C | 224.11 W/m² | 212.80 W/m² | 10.06% |
-| Dark crust | 8.730 °C | 5.68 °C | 13.63 °C | 224.78 W/m² | 217.60 W/m² | 12.15% |
-| Pale crust | 8.486 °C | 5.31 °C | 13.59 °C | 222.67 W/m² | 217.53 W/m² | 13.15% |
+| Reference clouds and uniform land | 281.812 K | 278.72 K | 286.77 K | 223.60 W/m² | 217.29 W/m² | 12.14% |
+| Revised cloud amount | 282.276 K | 279.28 K | 287.09 K | 224.11 W/m² | 212.80 W/m² | 10.06% |
+| Dark crust | 281.880 K | 278.83 K | 286.78 K | 224.78 W/m² | 217.60 W/m² | 12.15% |
+| Pale crust | 281.636 K | 278.46 K | 286.74 K | 222.67 W/m² | 217.53 W/m² | 13.15% |
 
 Measured as global means at the top of the atmosphere, changing cloud amount cut outgoing
 infrared radiation by 4.49 W/m² while increasing absorbed sunlight by 0.51 W/m². Relative to
-the reference, the surface warmed by 0.46 °C and ocean heat uptake rose from 25.63 to
+the reference, the surface warmed by 0.46 K and ocean heat uptake rose from 25.63 to
 30.76 W/m² per unit wet area, even though the
 [earlier comparison with simulated cloud columns](open_moon_columns.md#choice-of-a-working-comparison)
 favoured the reference net cloud effect over cool water.
 
 Changing pale crust to dark increased absorbed sunlight by 2.11 W/m², warming the mean
-surface by 0.37 °C on land, 0.04 °C on water and 0.24 °C globally. After the first interval,
+surface by 0.37 K on land, 0.04 K on water and 0.24 K globally. After the first interval,
 both solar bands over snow-free land agreed with the specified maps to within 1.5 × 10⁻⁸.
 Ground snow reports the mean fraction of land with positive snow water equivalent, and soil
 moisture evolved while optical wetness and plant cover retained their assigned values.
@@ -154,18 +154,18 @@ uptake, their magnitude after adjustment remains unknown.
 To extend the adjustment record under an all-fresh salinity assumption, an earlier
 freshwater pair continued for 20 years with currents and 18 years with isolated columns. In
 both runs, upper water started at the 50 m slab temperature while at layer centres below
-50 m the departure from 4 °C decayed exponentially on a 150 m scale with a 0 °C lower bound
-below the surface layer. Water below 243 m therefore began at a volume mean of 4.50 °C, and
+50 m the departure from 277.15 K decayed exponentially on a 150 m scale with a 273.15 K lower bound
+below the surface layer. Water below 243 m therefore began at a volume mean of 277.65 K, and
 in the circulating run the first year's deep gain exceeded that of the whole ocean because
 the upper 63 m simultaneously lost 26.24 W/m².
 
 | Year of adjustment | Global surface | Whole ocean | Below 243 m | Deep temperature at year end |
 |---:|---:|---:|---:|---:|
-| 1 | 10.04 °C | +16.01 W/m² | +40.63 W/m² | 4.88 °C |
-| 5 | 7.54 °C | +27.67 W/m² | +25.44 W/m² | 6.07 °C |
-| 9 | 7.75 °C | +23.79 W/m² | +19.24 W/m² | 6.86 °C |
-| 18 | 8.57 °C | +15.45 W/m² | +12.50 W/m² | 8.13 °C |
-| 20 | 8.69 °C | +14.06 W/m² | +11.09 W/m² | 8.35 °C |
+| 1 | 283.19 K | +16.01 W/m² | +40.63 W/m² | 278.03 K |
+| 5 | 280.69 K | +27.67 W/m² | +25.44 W/m² | 279.22 K |
+| 9 | 280.90 K | +23.79 W/m² | +19.24 W/m² | 280.01 K |
+| 18 | 281.72 K | +15.45 W/m² | +12.50 W/m² | 281.28 K |
+| 20 | 281.84 K | +14.06 W/m² | +11.09 W/m² | 281.50 K |
 
 Using total wet area allows the three depth ranges to add directly across the resting 63 m
 and 243 m interfaces. Integrating temperature over changing layer volumes with a reference
@@ -175,10 +175,10 @@ radiative balance per unit area.
 
 In year 9 of this freshwater control, the near-side basin accounted for 9.03 W/m² of the
 19.24 W/m² gained in deep water, South Pole–Aitken for 6.22 W/m² and the remaining basins
-for 3.99 W/m². Over isolated columns, the volume mean below 243 m warmed to only 4.66 °C
+for 3.99 W/m². Over isolated columns, the volume mean below 243 m warmed to only 277.81 K
 by year 18. Across
 the last ten common years, the circulating ocean gained 19.74 W/m² against 2.10 W/m² in
-isolated columns, with surface means of 8.24 and 10.74 °C respectively. Even as the
+isolated columns, with surface means of 281.39 and 283.89 K respectively. Even as the
 circulating surface was already warming, deep water still absorbed most of the added heat,
 so a single initial profile leaves its contribution to the surface temperature difference
 uncertain.
@@ -225,9 +225,8 @@ Occupying 155 of the 667 water cells and 17.65% of water area, South Pole–Aitk
 seawater strength with practical salinity 35 throughout its column, affecting both the
 equation of state and mixing, while the other basins use fresh water to approximate soda
 lakes. Because the shared ice calculation applies the freshwater threshold, the ocean code
-stops before applying it to any salt cell at or below 0 °C. Diagnostics separate water and
-ice, so surface temperature can fall below zero on ice while the underlying water stays at
-freezing.
+stops before applying it to any salt cell at or below 273.15 K. Diagnostics separate water and
+ice, so the ice surface can cool below 273.15 K while the water beneath remains at freezing.
 
 Built from lunar laser altimetry at 16 pixels per degree and the gravity field through
 degree 330, the [basin projection](../tools/lunar_seas.py) yields 28.00% seas and 10.33%
@@ -255,19 +254,19 @@ thermal expansion located the temperature of greatest density. Absolute salinity
 table is mass per unit mass of solution, whereas the ocean model uses practical salinity and
 its own equation of state.
 
-| Absolute salinity, g/kg | Freezing, °C | Greatest density in liquid water, °C |
+| Absolute salinity, g/kg | Freezing, K | Greatest density in liquid water, K |
 |---:|---:|---:|
-| 0 | +0.001 | 3.975 |
-| 8.5 | −0.458 | 2.125 |
-| 17 | −0.914 | 0.245 |
-| 35 | −1.911 | At freezing |
+| 0 | 273.151 | 277.125 |
+| 8.5 | 272.692 | 275.275 |
+| 17 | 272.236 | 273.395 |
+| 35 | 271.239 | At freezing |
 
 At about 23.82 g/kg, the density maximum coincides with the freezing point. Below that
 salinity, further cooling of surface water past the maximum can leave a lighter layer on
 top, whereas seawater continues gaining density down to freezing—a contrast missed by
 altering the ice threshold alone. At zero sea pressure, the three interior maxima agreed with
 the [reference table](https://www.teos-10.org/pubs/gsw/pdf/t_maxdensity_exact.pdf#page=2)
-within 0.0011 °C, and across 0–25 °C at 1 °C intervals the freshwater density used in the
+within 0.0011 K, and across 273.15–298.15 K at 1 K intervals the freshwater density used in the
 mixed-depth diagnostic agreed with TEOS-10 to 0.0011 kg/m³.
 
 ## Fixed depths and the ice calculation
@@ -278,10 +277,10 @@ The ice column reports the largest 71.5-hour mean thickness anywhere during that
 
 | Depth | Freezing | Global surface | Local range over water | Peak ice |
 |---|---|---:|---:|---:|
-| 50 m | −1.90 °C | 10.879 °C | 0.957 K | 0 m |
-| 15 m | −1.90 °C | 11.077 °C | 3.150 K | 0 m |
-| 50 m | 0 °C | 10.922 °C | 0.962 K | 1.341 m |
-| 15 m | 0 °C | 11.070 °C | 3.157 K | 0.945 m |
+| 50 m | 271.25 K | 284.029 K | 0.957 K | 0 m |
+| 15 m | 271.25 K | 284.227 K | 3.150 K | 0 m |
+| 50 m | 273.15 K | 284.072 K | 0.962 K | 1.341 m |
+| 15 m | 273.15 K | 284.220 K | 3.157 K | 0.945 m |
 
 Reducing storage depth more than tripled the local temperature range over water while
 changing the global mean by 0.15–0.20 K. Changing the freezing threshold at fixed depth
@@ -293,7 +292,7 @@ second application of heat whenever ice was thinner than 0.10 m. The corrected r
 applied a 20 W/m² pulse once in each direction and excluded sunlight used to melt ice from
 the water below, leaving a maximum pulse residual of 2.9 × 10⁻¹³ W/m². Adopted in both ocean
 modes, that correction shifted the 50 m freshwater slab's year 61–70 mean surface
-temperature from 10.884 to 10.889 °C and raised peak ice thickness from 1.15 to 1.28 m.
+temperature from 284.034 to 284.039 K and raised peak ice thickness from 1.15 to 1.28 m.
 
 ## Numerical checks and limits
 
@@ -322,10 +321,10 @@ interval, its partial outputs are excluded from these comparisons.
 ## Separating deep storage from circulation
 
 The [paired test of a warmer deep start](open_moon_deep_water.md) raised the initial mean
-below 243 m in the large near-side basin from 4.88 to 7.03 °C while keeping the upper water,
+below 243 m in the large near-side basin from 278.03 to 280.18 K while keeping the upper water,
 other basins and initial atmosphere fixed. In year 62 with currents, the basin's deep heat
 uptake fell from 57.58 to 46.29 W/m² of its own area. The global surface cooling relative
-to isolated columns changed much less, from 2.28 to 2.24 °C. With both initial profiles,
+to isolated columns changed much less, from 2.28 to 2.24 K. With both initial profiles,
 currents reduced evaporative heat loss, increased the absorption of sunlight over water and
 narrowed the daily temperature range there. The continuing heat gain at depth leaves the
 eventual surface temperature and any multidecadal cycles open.

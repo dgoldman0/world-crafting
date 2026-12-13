@@ -122,6 +122,12 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 
 ## Reading order
 
+Primary climate reports use kelvin (K) for temperatures, ranges and differences.
+The atmosphere records absolute temperature in kelvin. The ocean's native temperature fields
+and the earlier [sea](validation/open_moon_seas.json) and [deep water](validation/open_moon_deep_water.json)
+summaries use Celsius for absolute values. Add 273.15 to those values when reporting them
+in kelvin. Temperature differences and ranges keep their numerical values.
+
 | Document | Holds |
 |---|---|
 | [design/inventory.md](design/inventory.md) | The ExoPlaSim and CM1 machinery as it stands: runners, builds, cases, calibration and reference tools, analyses, records, and the Moon's values within them |
@@ -140,7 +146,7 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 | [design/open_moon_budgets.md](design/open_moon_budgets.md) | Polar transport in years 71 and 118, radiation on individual cloud columns, the energy of particle settling in lunar NSSL, and 40-year land experiments, with checks on water, heat, and changing maps in [validation/open_moon_budgets.json](validation/open_moon_budgets.json) |
 | [design/open_moon_trials.md](design/open_moon_trials.md) | The 60-day CM1 energy budget with condensate retained, cloud phase and size comparisons, and four ten-year continuations with fixed ground cover, with land spectra, particle replays, and equilibrium tests in [validation/open_moon_trials.json](validation/open_moon_trials.json) |
 | [design/open_moon_transport.md](design/open_moon_transport.md) | Joint transport and mixing of particle mass and number in CM1 and separate optical predictions for cloud ice and snow on fresh columns, with equilibrium checks and paired radiation errors in [validation/open_moon_transport.json](validation/open_moon_transport.json) |
-| [design/open_moon_columns.md](design/open_moon_columns.md) | Full-light climate with an adjusting 50 m sea, [cloud water prediction](worldlab/cloud_water.py), [study input](validation/open_moon_cloud_column.dat), and [numerical record](validation/open_moon_columns.json), averaging 10.91 °C over years 31–160 with revised phase and size and 12.71 °C with the new water estimate as well |
+| [design/open_moon_columns.md](design/open_moon_columns.md) | Full-light climate with an adjusting 50 m sea, [cloud water prediction](worldlab/cloud_water.py), [study input](validation/open_moon_cloud_column.dat), and [numerical record](validation/open_moon_columns.json), averaging 284.06 K over years 31–160 with revised phase and size and 285.86 K with the new water estimate as well |
 | [design/open_moon_seas.md](design/open_moon_seas.md) | Paired two-year full-light runs coupling ExoPlaSim to MITgcm on the Open Moon basin geometry with seawater (practical salinity 35) in South Pole–Aitken and fresh water elsewhere, tracking deep heat uptake below 243 m beside isolated columns, slab-depth and freezing-threshold controls, the thin-ice heat fix, and year-2 cloud and crust perturbations ([validation/open_moon_seas.json](validation/open_moon_seas.json)) |
 | [design/open_moon_deep_water.md](design/open_moon_deep_water.md) | How a warmer deep start in the Near-side Sea changes the surface heat budget, mixing, daily temperatures and rain in the first two years with currents and in isolated columns ([numerical record](validation/open_moon_deep_water.json)) |
 | [design/land_albedo.md](design/land_albedo.md) | A map of the land's albedo for the Open Moon, a reading study of 6 December 2026 with decisions in section 8 and a comparison on the later climate in section 9: what the true-colour ground of Terluna's globe holds and lacks for the GCM, the two band fields PlaSim's shortwave reads under a star file, class albedos from a published table, the effect of the land's mean on the absorbed sunlight and the surface from the lab's held state (0.16 to 0.24 K for each 0.01, with the sign open), and a bracket of three runs, a smallest map and a fuller one with their cost |

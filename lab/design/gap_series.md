@@ -5896,8 +5896,8 @@ updates accounted for 0.991 W/m² of the 1.068 W/m² microphysical heat excess.
 
 In the [global continuations](open_moon_columns.md#climate-with-an-adjusting-sea) at full shield light, unit ice
 factors, 400 ppm carbon dioxide, and 0.20 bare land reflectance, revised phase and size first satisfied both trend
-bounds in years 28–47 at 10.93 °C (years 31–160 mean 10.91 °C), while adding the cloud-water estimate satisfied them
-in years 31–50 at 12.70 °C (years 31–160 mean 12.71 °C), against 15.44 °C in the original run whose two bounds
+bounds in years 28–47 at 284.08 K (years 31–160 mean 284.06 K), while adding the cloud-water estimate satisfied them
+in years 31–50 at 285.85 K (years 31–160 mean 285.86 K), against 288.59 K in the original run whose two bounds
 passed only in separate windows; local temperatures, snow distributions, and residual net fluxes are archived in
 [validation/open_moon_columns.json](../validation/open_moon_columns.json).
 
@@ -5908,22 +5908,22 @@ and its [numerical record](../validation/open_moon_seas.json) coupled ExoPlaSim 
 layer, JMD95Z equation of state, GGL90 turbulence closure, thin-ice heat fix) from year 60 of the revised-phase
 full-light run with practical salinity 35 in South Pole–Aitken and fresh water elsewhere. In year 62, circulation
 narrowed the local water temperature range from 4.31 to 2.88 K while widening the local land range from 16.83 to
-18.53 K and cooling the global surface from 10.94 to 8.66 °C. At the same time, water below 243 m gained
+18.53 K and cooling the global surface from 284.09 to 281.81 K. At the same time, water below 243 m gained
 +36.44 W/m² per unit wet area (64.3% in the large near-side basin and 20.7% in South Pole–Aitken) from cold initial
-deep water (4.50 °C mean), showing that early cooling blends circulation effects with deep-profile adjustment.
+deep water (277.65 K mean), showing that early cooling blends circulation effects with deep-profile adjustment.
 
-Seawater in South Pole–Aitken left that basin 0.82 °C warmer (12.01 against 11.19 °C) and raised the global mean by
-0.12 °C relative to the circulating freshwater control. Three one-year perturbations run in year 62 from the coupled
-year-61 state moved global surface temperature to 9.126 °C under the revised cloud-water estimate, 8.730 °C under
-dark biological crust, and 8.486 °C under pale crust, leaving equilibrium temperature and multidecadal cycles open
-until initial deep-profile sensitivity is separated.
+Seawater in South Pole–Aitken left that basin 0.82 K warmer (285.16 against 284.34 K) and raised the global mean by
+0.12 K relative to the circulating freshwater control. Three one-year perturbations run in year 62 from the coupled
+year-61 state moved global surface temperature to 282.276 K under the revised cloud-water estimate, 281.880 K under
+dark biological crust, and 281.636 K under pale crust, leaving equilibrium temperature and multidecadal cycles open.
+Section 47 tests the sensitivity to the deep initial temperature.
 
 ## 47. Initial deep temperature and surface heat exchange, 13 December 2026
 
 In the [paired test of the initial profile](open_moon_deep_water.md), halving the initial temperature
 contrast below 243 m with the layer centred at 198 m in the large near-side basin reduced its second-year
 deep heat uptake with currents from 57.58 to 46.29 W/m² of basin area. Relative to isolated columns,
-currents cooled the global surface by 2.28 °C at the original start and 2.24 °C at the warmer start.
+currents cooled the global surface by 2.28 K at the original start and 2.24 K at the warmer start.
 Over the whole water area the extra net heat supplied to liquid water fell from 24.98 to 22.94 W/m²,
 with lower evaporative heat loss and greater absorption of sunlight contributing most at both starts.
 

@@ -2,11 +2,11 @@
 
 13 December 2026 · [Original sea comparison](open_moon_seas.md) · [Numerical record](../validation/open_moon_deep_water.json)
 
-Raising the initial mean temperature below 243 m in the large Near-side Sea by **2.14 °C**
-reduced the second year's global cooling due to circulation by **0.04 °C**. With the original
-deep profile, the global surface was 2.28 °C cooler with currents than in isolated columns.
-With the warmer profile it was 2.24 °C cooler. In the Near-side Sea itself, the corresponding
-surface cooling fell from 3.89 to 3.52 °C. All four runs began with identical surface temperatures.
+Raising the initial mean temperature below 243 m in the large Near-side Sea by **2.14 K**
+reduced the second year's global cooling due to circulation by **0.04 K**. With the original
+deep profile, the global surface was 2.28 K cooler with currents than in isolated columns.
+With the warmer profile it was 2.24 K cooler. In the Near-side Sea itself, the corresponding
+surface cooling fell from 3.89 to 3.52 K. All four runs began with identical surface temperatures.
 
 The initial profile had a larger influence on the heat budget at depth. With currents, deep
 heat uptake in the Near-side Sea fell from **57.58 to 46.29 W/m²** of basin area. Part of the
@@ -24,8 +24,8 @@ the initial deep temperature matters for the response to circulation.
 In each near-side column extending below 243 m, every active layer below that interface began
 halfway between its original temperature and the temperature of the layer centred at 198 m.
 This halved the temperature contrast with the overlying layer while preserving the vertical
-density ordering. Across 506 layer cells in 208 columns the volume mean rose from **4.88 to
-7.03 °C**, close to the 6.99 °C reached after two years with currents in the original comparison.
+density ordering. Across 506 layer cells in 208 columns the volume mean rose from **278.03 to
+280.18 K**, close to the 280.14 K reached after two years with currents in the original comparison.
 The initial heat increment averaged 3.688 GJ/m² of the near-side basin. Each subsequent heat
 budget starts from its own initial inventory.
 
@@ -53,12 +53,12 @@ results, with a negative value indicating cooling.
 
 | Model year | Near-side deep start | Isolated columns | Currents | Effect of currents |
 |---|---|---:|---:|---:|
-| 61 | 4.88 °C | 11.184 °C | 10.115 °C | −1.069 K |
-| 61 | 7.03 °C | 11.171 °C | 10.118 °C | −1.053 K |
-| 62 | 4.88 °C | 10.941 °C | 8.662 °C | −2.279 K |
-| 62 | 7.03 °C | 10.979 °C | 8.739 °C | −2.240 K |
+| 61 | 278.03 K | 284.334 K | 283.265 K | −1.069 K |
+| 61 | 280.18 K | 284.321 K | 283.268 K | −1.053 K |
+| 62 | 278.03 K | 284.091 K | 281.812 K | −2.279 K |
+| 62 | 280.18 K | 284.129 K | 281.889 K | −2.240 K |
 
-In year 62 the warmer start raised the global mean by 0.077 °C with currents and 0.038 °C in
+In year 62 the warmer start raised the global mean by 0.077 K with currents and 0.038 K in
 isolation. These shifts offset one another in the paired comparison, leaving a 0.040 K change.
 In both pairs the cooling due to currents more than doubled between the first and second years.
 This continuing adjustment limits how far the comparison can constrain a settled climate.
@@ -87,7 +87,7 @@ Within the Near-side Sea, the warmer initial profile reduced full-depth uptake f
 43.13 W/m² of basin area. Meanwhile heat loss from its upper 243 m fell from 9.19 to
 3.16 W/m². Together those two changes account for the reduction in the deep gain.
 Even with the warmer start, that basin accounted for 58.5% of the deep gain across all water,
-and its deep mean rose from 7.83 to 8.66 °C during year 62.
+and its deep mean rose from 280.98 to 281.81 K during year 62.
 
 ### Exchange with the atmosphere
 
@@ -124,7 +124,7 @@ reports area means over twelve such days. Precipitation and evaporation use 24-h
 
 | Year 62 | Original, isolated | Original, currents | Warmer, isolated | Warmer, currents |
 |---|---:|---:|---:|---:|
-| Near-side surface, °C | 17.82 | 13.94 | 17.85 | 14.33 |
+| Near-side surface, K | 290.97 | 287.09 | 291.00 | 287.48 |
 | Local range in the near-side basin, K | 4.56 | 2.50 | 4.62 | 2.37 |
 | Local range over all water, K | 4.31 | 2.88 | 4.33 | 2.83 |
 | Local range on land, K | 16.83 | 18.53 | 16.92 | 18.40 |

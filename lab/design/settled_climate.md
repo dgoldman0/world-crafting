@@ -25,8 +25,8 @@ which sample adjustment from two states of one simulation.
 
 Restarting from the same year 10 state, the
 [subsequent full-light cloud study](open_moon_columns.md#climate-with-an-adjusting-sea) found that revising
-cloud phase and particle size lowered the mean surface temperature over years 31–160 to 10.91 °C, whereas
-adding a new cloud water prediction yielded 12.71 °C. Both treatments satisfied the original trend limits
+cloud phase and particle size lowered the mean surface temperature over years 31–160 to 284.06 K, whereas
+adding a new cloud water prediction yielded 285.86 K. Both treatments satisfied the original trend limits
 with the two ice multipliers at one and bare land reflectance at 0.20.
 
 Retaining that cloud phase and size treatment while placing seawater in South Pole–Aitken, the

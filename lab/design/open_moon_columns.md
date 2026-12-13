@@ -3,8 +3,8 @@
 12 December 2026 · [Joint particle transport](open_moon_transport.md) · [Global reference run](settled_climate.md) · [Numerical record](../validation/open_moon_columns.json)
 
 Under full light with a 50 m ocean mixed layer, global surface temperature over 130 years
-averaged **10.91 °C** with revised cloud phase and particle sizes and **12.71 °C** with the
-new cloud water prediction added, compared with **15.44 °C** in the corresponding
+averaged **284.06 K** with revised cloud phase and particle sizes and **285.86 K** with the
+new cloud water prediction added, compared with **288.59 K** in the corresponding
 [original run](settled_climate.md). Both revised runs passed the
 [original trend test](#the-original-test-and-the-following-century) while retaining small
 residual energy gains at the top of the atmosphere. Their annual global means varied little,
@@ -286,9 +286,9 @@ comparison while the independent column check retains the gauge.
 
 ## Climate with an adjusting sea
 
-Over years 31–160 at full light, global surface temperature averaged **10.91 °C** with
-revised cloud phase and particle sizes and rose by **1.80 K** to **12.71 °C** when the
-water amount supplied to radiation was updated as well. Relative to the **15.44 °C** mean
+Over years 31–160 at full light, global surface temperature averaged **284.06 K** with
+revised cloud phase and particle sizes and rose by **1.80 K** to **285.86 K** when the
+water amount supplied to radiation was updated as well. Relative to the **288.59 K** mean
 of the original calculation across those same years, the two radiation changes cooled the
 surface by 4.52 and 2.72 K respectively.
 
@@ -324,11 +324,11 @@ windows share nineteen years. Qualification requires absolute slopes at or below
 model year for surface temperature and 0.02 W/m² per model year for net energy gain, and
 each run continued through year 160 to test persistence after first passage.
 
-| Cloud treatment | First pass | Temperature, °C | Following 20 years, °C | Final 20 years, °C | Passes out of 131 | Longest sequence |
+| Cloud treatment | First pass | Temperature, K | Following 20 years, K | Final 20 years, K | Passes out of 131 | Longest sequence |
 |---|---:|---:|---:|---:|---:|---:|
-| Original | — | — | — | 15.62 | 0 | 0 |
-| Phase and size | 28–47 | 10.93 | 10.89 | 10.91 | 98 | 43 |
-| Phase, size and amount | 31–50 | 12.70 | 12.70 | 12.75 | 49 | 11 |
+| Original | — | — | — | 288.77 | 0 | 0 |
+| Phase and size | 28–47 | 284.08 | 284.04 | 284.06 | 98 | 43 |
+| Phase, size and amount | 31–50 | 285.85 | 285.85 | 285.90 | 49 | 11 |
 
 In their first qualifying windows, mode 1 had slopes of −0.003681 K and +0.016263 W/m² per
 model year with a mean net gain of +0.246 W/m². Mode 2 qualified with slopes of −0.004895 K
@@ -341,9 +341,9 @@ because the settling criterion constrains drift while permitting a steady energy
 
 | Global mean, years 31–160 | Original | Phase and size | Phase, size and amount |
 |---|---:|---:|---:|
-| Global surface, °C | 15.44 | 10.91 | 12.71 |
-| Land, °C | 12.55 | 7.41 | 9.36 |
-| Sea, °C | 20.06 | 16.52 | 18.10 |
+| Global surface, K | 288.59 | 284.06 | 285.86 |
+| Land, K | 285.70 | 280.56 | 282.51 |
+| Sea, K | 293.21 | 289.67 | 291.25 |
 | Absorbed sunlight, W/m² | 210.72 | 218.97 | 218.07 |
 | Outgoing infrared, W/m² | 210.66 | 218.78 | 217.92 |
 | Net gain, W/m² | +0.061 | +0.188 | +0.152 |
@@ -371,11 +371,11 @@ surfaces.
 
 | Years 31–160 | Original | Phase and size | Phase, size and amount |
 |---|---:|---:|---:|
-| Annual global surface mean, °C | 14.72 to 16.31 | 10.82 to 11.00 | 12.52 to 12.95 |
+| Annual global surface mean, K | 287.87 to 289.46 | 283.97 to 284.15 | 285.67 to 286.10 |
 | Standard deviation of annual means, K | 0.472 | 0.034 | 0.082 |
-| Middle 90% of surface means, °C | 9.3 to 23.0 | 3.8 to 19.6 | 5.9 to 20.9 |
-| Middle 90% of lowest air means, °C | 10.8 to 17.7 | 6.2 to 13.8 | 8.0 to 15.3 |
-| Lowest air, global mean, °C | 14.02 | 9.73 | 11.40 |
+| Middle 90% of surface means, K | 282.4 to 296.2 | 276.9 to 292.7 | 279.0 to 294.1 |
+| Middle 90% of lowest air means, K | 284.0 to 290.9 | 279.4 to 286.9 | 281.2 to 288.5 |
+| Lowest air, global mean, K | 287.17 | 282.88 | 284.55 |
 | Local range on land, K | 14.3 | 17.0 | 16.3 |
 | Local range at sea, K | 0.9 | 1.0 | 1.0 |
 | Local air range over land, K | 8.2 | 9.0 | 8.8 |
@@ -390,7 +390,7 @@ from spectral field 130 because field 167 includes a virtual temperature correct
 ranges take the difference between the warmest and coldest of ten successive 71.5-hour
 record means in each 715-hour model day—close to the [708.74-hour solar day](oscillation.md)—averaged
 over days and area, which smooths shorter extremes. Counting records with mean temperature
-below 0 °C confirms that even in the colder run, lowest-level air over land fell below
+below 273.15 K confirms that even in the colder run, lowest-level air over land fell below
 freezing on only 0.095% of the area in the time average, against 15.23% for the ground.
 
 ### Snow and reflectivity
