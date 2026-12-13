@@ -4,8 +4,8 @@ Auditing the code paths that lunar simulations execute across five community mod
 with WRF-ELEC, MITgcm~checkpoint69s, SWAN~41.51 and SWASH~12.01---uncovered both Earth assumptions built into the
 physics and fourteen confirmed defects in the released codes (Table~\ref{tab:inventory}). CM1, MITgcm, SWAN and
 SWASH were designed by their developers for terrestrial weather, oceans and waves, where those constants and
-closures are well suited, while ExoPlaSim extends the terrestrial Planet Simulator toward exoplanets; carrying all
-five onto the Moon's gravity, radius, column mass and slow rotation reveals where Earth assumptions stop matching
+closures are well suited, while ExoPlaSim extends the terrestrial Planet Simulator toward exoplanets; running all
+five at the Moon's gravity, radius, column mass and slow rotation identifies where Earth assumptions depart from
 the physics. The repository's defect log documents each item's discovery, source lines, repair and measured effect,
 together with issues off the lunar paths and errors made during adaptation. Each Earth value performs accurately at
 Earth's ratios and departs along the ratio it depends on, some smoothly and some across a threshold, turning the
@@ -57,7 +57,7 @@ PlaSim's default ten $\sigma$ levels leave the lowest lunar layer spanning 0--1.
 
 Broadband radiation schemes fitted to Earth's columns and unfiltered solar spectrum break down in total fluxes,
 spectral partitioning and vertical heating. Inside ExoPlaSim's \code{solarini}, the Rayleigh routine normalises against a 5,772~K blackbody integrated on
-PlaSim's wavelength grid while integrating the star file over its own grid (where PlaSim's Earth default stands at
+PlaSim's wavelength grid while integrating the star file over its own grid (where PlaSim's Earth default is
 1.0), yielding 0.274 for the unfiltered Sun (warming an uncorrected Earth control by 5.0~K) and 0.214 for the
 filtered lunar Sun; coupled with PlaSim's water continuum over-absorbing long paths, an uncalibrated lunar run
 climbed past 310~K to 315.5~K by year 12.\claim{H15}\claim{H52} Lacis and Hansen's near-infrared water absorptivity,
@@ -69,8 +69,8 @@ absorptivities \autocite{sasamori1968radiative} with a continuum tuned to outgoi
 lunar layers by 9.7--11.9~W\,m$^{-2}$ while undercooling air aloft by up to 12~W\,m$^{-2}$---and even on an Earth
 control over observed sea temperatures, PlaSim's clear-sky outgoing infrared falls 13--15~W\,m$^{-2}$ short of
 CERES measurements (253.1--255.0 against 268.1~W\,m$^{-2}$).\claim{H16}\claim{H17}\claim{H52} PlaSim further assigns
-liquid-water optics and liquid-water saturation thresholds to every cloud regardless of temperature, forcing high
-lunar clouds at 180--204~K to wait until 136--149\% of ice saturation, while fixing Earth relative-humidity cloud
+liquid-water optics and liquid-water saturation thresholds to every cloud regardless of temperature, delaying high
+lunar clouds at 180--204~K until 136--149\% of ice saturation, while fixing Earth relative-humidity cloud
 thresholds (0.983 in the lowest layer) and overriding Earth's land-albedo map with uniform snow-free reflectance
 whenever a star file is active.\claim{H19}\claim{G16}\claim{H52} In CM1, RRTMG's reference pressures end at
 1,053.63~hPa, extrapolating the lowest 7.5~km of lunar sea air in $\ln p$ (shifting cooling by only
@@ -85,7 +85,7 @@ Khairoutdinov--Kogan autoconversion and accretion \autocite{bryan2026cm1} with z
 warm rain roughly six and three times too readily per cloud transit by fall-speed scaling.\claim{H21}\claim{H45}
 PlaSim evaporates falling rain through a single constant lacking drop size or fall speed, evaporating a fifth of
 lunar rainfall where lunar drops evaporate half.\claim{H36} Its Kuo-type convection rains the column's moisture
-supply whenever an undiluted surface parcel is buoyant---even under subsidence---holding upper air within 1.3~K of an
+supply whenever an undiluted surface parcel is buoyant---even under subsidence---leaving upper air within 1.3~K of an
 undiluted adiabat where CM1's entraining updrafts stay 3.0--6.3~K cooler; shallow convection caps at 700~hPa (28~km
 on the Moon), vertical diffusion retains Earth mixing lengths (160~m and 438~m) and a 1~m\,s$^{-1}$ wind floor,
 horizontal diffusion applies Earth T21 damping times (0.1--5.6~days) to a 520~km smallest wave, and sea-ice

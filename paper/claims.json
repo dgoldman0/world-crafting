@@ -1669,7 +1669,7 @@
   },
   {
    "id": "V18",
-   "text": "Independent radiation and Earth-control benchmarks: SOCRATES (ROCKE-3D 2.0 trial) agrees with line-by-line within 0.73 W/m2 (-0.45 to +0.73 W/m2 across default 9-band and 12-band files on Earth and three lunar columns) in OLR and differs by +4.9 to +8.1 W/m2 in lunar downward surface longwave, traced to MT_CKD 3.0 against 4.3 in the 780-1250 cm-1 window and absent N2/O2 collision-induced absorption (worth -2.6 W/m2 OLR on the Moon, 6x Earth's); Earth control clear-sky OLR stands at 253.1-255.0 against CERES 268.1 W/m2 and land albedo map shifts regional bands 3.7-7.4 W/m2 within 0.02 K global mean; T21 and T42 kinetic-energy spectra leave clean tails only at stated diffusion times",
+   "text": "Independent radiation and Earth-control benchmarks: SOCRATES (ROCKE-3D 2.0 trial) agrees with line-by-line within 0.73 W/m2 (-0.45 to +0.73 W/m2 across default 9-band and 12-band files on Earth and three lunar columns) in OLR and differs by +4.9 to +8.1 W/m2 in lunar downward surface longwave, traced to MT_CKD 3.0 against 4.3 in the 780-1250 cm-1 window and absent N2/O2 collision-induced absorption (worth -2.6 W/m2 OLR on the Moon, 6x Earth's; replacing MT_CKD 4.3 with 4.1.1 and removing CIA leaves a 2.0 W/m2 downward-longwave self-continuum gap against SOCRATES's 350-band MT_CKD 3.0 file at the lunar surface); Earth control clear-sky OLR stands at 253.1-255.0 against CERES 268.1 W/m2 and land albedo map shifts regional bands 3.7-7.4 W/m2 within 0.02 K global mean; T21 and T42 kinetic-energy spectra leave clean tails only at stated diffusion times",
    "source": [
     "repo:models/rocke3d/README.md",
     "repo:lab/validation/rocke3d_radiation.json",
@@ -1677,6 +1677,15 @@
     "repo:notes/defect_log.md#B50",
     "repo:notes/defect_log.md#B51",
     "repo:lab/validation/finer_grid.json"
+   ],
+   "state": "benchmark"
+  },
+  {
+   "id": "V19",
+   "text": "Dry-ridge similarity suite (ridge-similarity): defines 2-D lunar ridges at Nh/U = 0.5, 1, 2 paired with gravity-scaled Earth twins; a two-segment sizing pair at Nh/U = 2 verified startup, restart and numerical stability through 10 of 50 crossing times while full similarity runs remain unexecuted",
+   "source": [
+    "repo:lab/studies/ridge-similarity.toml",
+    "repo:lab/validation/terrain_ridge_sizing.json"
    ],
    "state": "benchmark"
   },
@@ -1711,7 +1720,7 @@
   },
   {
    "id": "G34",
-   "text": "Coupled MITgcm basin seas and slab controls: cutting slab depth from 50 to 15 m triples water local diurnal range (0.96 to 3.15 K) while moving global mean 0.15-0.20 K (freezing threshold <= 0.043 K); in paired 2-year MITgcm runs with seawater (S = 35) in South Pole-Aitken and fresh water elsewhere, circulation narrows year-62 local water range 4.31 to 2.88 K, widens land range 16.83 to 18.53 K, deepens mean mixed layer from 22/46 m to 42/75 m (day/night), cuts rain 1.734 to 1.430 mm/day, expands land snow 5.06% to 12.14% and cools global surface 10.94 to 8.66 C while water below 243 m gains +36.44 W/m2 per wet area (64.3% near-side basin, 20.7% South Pole-Aitken) into cold 4.50 C initial deep water (20-year all-fresh control still gaining +11.09 W/m2 below 243 m at year 20 as surface recovers from 7.54 C in year 5 to 8.69 C in year 20); seawater keeps South Pole-Aitken 0.82 C warmer (12.01 against 11.19 C) and raises global mean +0.12 C over all-fresh circulating control; year-62 perturbations give 9.126 C (revised cloud water), 8.730 C (dark crust) and 8.486 C (pale crust)",
+   "text": "Coupled MITgcm basin seas and slab controls: cutting slab depth from 50 to 15 m triples water local diurnal range (0.96 to 3.15 K) while moving global mean 0.15-0.20 K (freezing threshold <= 0.043 K); in paired 2-year MITgcm runs coupled from model year 60 with seawater (S = 35) in South Pole-Aitken and fresh water elsewhere, circulation narrows year-2 (model year 62) local water range 4.31 to 2.88 K, widens land range 16.83 to 18.53 K, deepens mean mixed layer from 22/46 m to 42/75 m (day/night), cuts rain 1.734 to 1.430 mm/day, expands land snow 5.06% to 12.14% and cools global surface 10.94 to 8.66 C while water below 243 m gains +36.44 W/m2 per unit wet area (64.3% near-side basin, 20.7% South Pole-Aitken) into cold 4.50 C initial deep water (20-year all-fresh control still gaining +11.09 W/m2 per unit wet area below 243 m at year 20 as surface recovers from its year-6 minimum of 7.48 C to 8.69 C in year 20); seawater leaves South Pole-Aitken 0.82 C warmer (12.01 against 11.19 C) and raises global mean +0.12 C over all-fresh circulating control; year-62 perturbations give 9.126 C (revised cloud water), 8.730 C (dark crust) and 8.486 C (pale crust)",
    "source": [
     "repo:lab/design/open_moon_seas.md",
     "repo:lab/validation/open_moon_seas.json"

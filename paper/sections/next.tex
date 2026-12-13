@@ -11,20 +11,21 @@ correlated-$k$ radiation scheme, and closes remaining land, dynamical, storm and
 
 \textbf{Ocean equilibration and saline sea ice.} Because the large near-side basin absorbed 64.3\% of year-62 deep
 ocean heat uptake into 4.50\,\textdegree C initial water---and an all-fresh circulating control still gained
-11.09~W\,m$^{-2}$ below 243~m in year 20---separating equilibrium ocean circulation from initial-profile adjustment
-comes first.\claim{G34} A short paired perturbation varying only the near-side basin's initial deep temperature
-profile at fixed surface temperature, atmospheric state and salinity will isolate how strongly cold deep water
-drives early cooling and diurnal-range shifts; continuing from a warmer deep start will then establish equilibrium
-temperature and test whether multidecadal circulation cycles persist once deep uptake closes.\claim{G34} Adding
-salinity-dependent freezing points (TEOS-10 places seawater freezing at $-1.91$\,\textdegree C) together with a
-salt budget for ice formation and melt will lift the 0\,\textdegree C halt on saline basins and allow global
-seawater studies.\claim{R29}
+$+$11.09~W\,m$^{-2}$ per unit wet area below 243~m in year~20 after coupling---separating equilibrium ocean
+circulation from initial-profile adjustment comes first.\claim{G34} A short paired perturbation varying only the
+near-side basin's initial deep temperature profile at fixed surface temperature, atmospheric state and salinity
+will isolate how strongly cold deep water drives early cooling and diurnal-range shifts; continuing from a warmer
+deep start will then determine equilibrium temperature and test whether multidecadal circulation cycles persist
+once deep uptake closes.\claim{G34} Adding salinity-dependent freezing points (TEOS-10 places seawater freezing at
+$-1.91$\,\textdegree C) together with a salt budget for ice formation and melt will lift the 0\,\textdegree C halt
+on saline basins and permit global seawater studies.\claim{R29}
 
 \textbf{Cloud cover, condensate retention and mixed phase.} Radiative--convective equilibrium pairs confirmed that
-PlaSim waits until 148--150\% of ice saturation to form upper-level clouds that CM1 sustains near 95--102\% of ice
-saturation.\claim{G32} Introducing ice-aware saturation thresholds across PlaSim's cloud-cover and large-scale
+PlaSim forms upper-level clouds only above 148--150\% of ice saturation where CM1 sustains cloud near 95--102\% of
+ice saturation.\claim{G32} Introducing ice-aware saturation thresholds across PlaSim's cloud-cover and large-scale
 precipitation routines (\code{mkclouds} and \code{mklsp})---validated first against the Earth control---will test
-whether correcting cold-cloud onset eliminates the cover retreat that inverted earlier ice-path sensitivity tests.
+whether correcting cold-cloud onset aligns PlaSim's upper-level cloud cover and radiative response with CM1's
+radiative--convective columns.
 In parallel, measuring layer condensation, detrainment, export and fallout across equilibrated CM1 columns at
 several sea temperatures (288--306~K) will determine why the dilute saturated-ascent water diagnosis overpredicts
 condensate during cool-water adjustment, separating cloud occurrence from in-cloud water path on independent
@@ -50,14 +51,15 @@ self-ascent couplings drift dry across multiple lunar days.\claim{H46}\claim{G35
 \textbf{A reduced correlated-$k$ GCM radiation scheme and independent GCM.} Replacing per-state longwave tables and
 broadband shortwave fits with a fast correlated-$k$ solver generated directly from the lab's standing gas tables
 (0.1~Pa to 3.2~bar, 100--375~K) through open reduction tools such as ecCKD and CKDMIP
-\autocite{hogan2022tool,hogan2020evaluating} will allow PlaSim to compute gas optics natively across temperature,
+\autocite{hogan2022tool,hogan2020evaluating} will let PlaSim compute gas optics natively across temperature,
 humidity and pressure changes, as ROCKE-3D and the LMD generic model already do
 \autocite{tsigaridis2025rocke3d,wordsworth2011gliese}. First, comparing the lab's line-by-line reference on full
 lunar columns against an independent line-by-line code such as LBLRTM \autocite{clough2005atmospheric} and a DISORT
 solar solver \autocite{stamnes1988numerically} will close the remaining 2.0~W\,m$^{-2}$ self-continuum gap noted
 against SOCRATES.\claim{V18} Generating custom MT\_CKD~4.3 and collision-induced-absorption spectral files for
-SOCRATES will then enable a clean ROCKE-3D~2.0 (or LMD generic) benchmark on the Open Moon, testing whether an independent dynamical core and convection scheme agree more closely with PlaSim or CM1 in
-upper-troposphere temperature and nocturnal marine rainfall.\claim{V18}
+SOCRATES will then permit a clean ROCKE-3D~2.0 (or LMD generic) benchmark on the Open Moon, testing whether an
+independent dynamical core and convection scheme agree more closely with PlaSim or CM1 in upper-troposphere
+temperature and nocturnal marine rainfall.\claim{V18}
 
 \textbf{Cross-world reach tests and dry dynamics.} Running released and repaired ExoPlaSim on ozone-free 1~bar
 slow rotators (16- and 64-day periods, \citeauthor{way2018climates}~\citeyear{way2018climates}) and on the sixteen
@@ -65,11 +67,11 @@ synchronous cases of SAMOSA \autocite{haqqmisra2022samosa} will quantify the cli
 timekeeping and orbit defects on standard exoplanet benchmarks and verify the reach bounds of
 Table~\ref{tab:reach}. Should horizontal damping aloft reopen as a dominant uncertainty, a dry-dynamics benchmark
 comparing PlaSim's spectral core against Huygens descent winds on Titan (17--29~hours per 20-Titan-year run on
-four processes, or 7--12~hours on sixteen) provides the sole observational check on slow-rotator damping outside
+four processes, or 7--12~hours on sixteen) offers the sole observational check on slow-rotator damping outside
 Earth.\claim{W08} For tall atmospheres where
-gravity falls 5--15\% across the column and spherical shells hold 11.5\% more air over ground than $p_s/g_s$,
+gravity falls 5--15\% across the column and spherical shells enclose 11.5\% more air over ground than $p_s/g_s$,
 testing column-mass adjustments and deep-atmosphere dynamical equations
-\autocite{white2005consistent,mayne2014unified} will establish when shallow-shell cores cease to suffice.\claim{S10}
+\autocite{white2005consistent,mayne2014unified} will determine when shallow-shell cores cease to suffice.\claim{S10}
 
 \textbf{Land reflectance, CM1 solar spectrum, lightning and waves.} On land, specifying measured mixtures of
 mineral sediment, organic soil and basalt alongside daylight wetness and biological-crust occupancy across the 608

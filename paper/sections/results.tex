@@ -30,9 +30,9 @@ Curved air & As above & Curved-air terms (first channels) & 10--19; 294.2~K & --
 Gas bands & As above & CO$_2$ and O$_2$ bands (first channels) & 10--19; 292.0~K & --- \\
 Corrected curved air & 28\%+lakes slab; 1,198 & Corrected curved-air channels; gas bands; 3.0\% dimming & 10--19; 295.0~K & 45\textdegree\ rings \\
 Longwave test & 28\%+lakes slab; 1,198 & Longwave by height; ice optics & 10--19; 306.5~K & --- \\
-Refined physics & 38\% slab; 1,154 & Fifteen levels; Betts--Miller; Beljaars gust and similarity; drop evaporation; snow sublimation; old cold-cloud factors; 301~K curved air & 10--19; 300.8~K & Site boxes \\
+Refined physics & 38\% slab; 1,154 & Fifteen levels; Betts--Miller; Beljaars gust and similarity; drop evaporation; snow sublimation; slab-derived cold-cloud factors; 301~K curved air & 10--19; 300.8~K & Site boxes\claim{G18} \\
 Turned at target & 38\% slab, turned; 1,141 & Reoriented Moon (1.61\textdegree\ tilt); refitted longwave & 10--49; 301.2~K & Turned sea box \\
-Dimmed warm-edge & 38\% slab, turned; 1,159 & Single-count night twilight; regressing equinox & 10--49; 301.0~K & Five-box coupling and 2~km grid \\
+Dimmed warm-edge & 38\% slab, turned; 1,159 & Single-count night twilight; regressing equinox & 10--49; 301.0~K & Five-box coupling and 2~km grid\claim{G27} \\
 Full-light slab (original clouds) & 38.4\% 50~m slab; 1,236.1 & Common 1,800~s step; stated damping; nonlocal PBL; fixed-row longwave; unit ice factors; \code{gamma} snow sublimation; 0.20 land & 31--160; 288.59~K (15.44\,\textdegree C) & Land-crust pairs \\
 Full-light slab (phase and size) & As above & Mixed-phase liquid fraction; separate ice and snow optical radii & 31--160; 284.06~K (10.91\,\textdegree C) & Slab-depth and MITgcm starts \\
 Full-light slab (phase, size, amount) & As above & Dilute saturated-ascent cloud water diagnosis & 31--160; 285.86~K (12.71\,\textdegree C) & Sensitivity \\
@@ -55,8 +55,9 @@ the Sun-and-tilt state by 0.65~K, adding shortwave carbon dioxide and oxygen ban
 warming the upper layer 7~K and shrinking high cloud from 16 to 12\%,\claim{G03} applying curved-air terms in the
 clear sky above each layer cooled by about 1~K, Beljaars gusts warmed by about 0.7~K, and reorienting the Moon by
 8\textdegree\ warmed by 0.80~K through weaker cloud cooling.\claim{G19}\claim{G24} Extreme perturbations to PlaSim's
-Earth-tuned cloud settings moved temperature by $+2.2$~K (convective cover near floor), $-5.9$~K (lowest-layer
-cloud threshold lowered from 0.983 to 0.6) and $-3.5$~K (full-column cloud water), while adding the 295~K longwave
+Earth-tuned cloud settings moved settled temperature by $+2.2$~K (convective cover near floor; $+1.71$~K over the
+averaged window), $-5.9$~K (lowest-layer cloud threshold lowered from 0.983 to 0.6; $-4.98$~K window mean) and
+$-3.5$~K (full-column cloud water; $-3.21$~K window mean), while adding the 295~K longwave
 correction and ice optics warmed by 11.5~K toward 307~K as water vapour doubled from 170 to 348~kg\,m$^{-2}$ and
 cloud cover climbed from 20 to 38\%.\claim{G05}\claim{G16}
 
@@ -72,17 +73,17 @@ bands against the curved-air run, and the longwave test (extrapolating toward 30
 corrected-curved-air state. Full-light fifteen-level lab studies compare mixed phase and separate ice/snow radii
 against original clouds (years 31--160), dilute-ascent cloud water against mixed phase and radii (years 31--160),
 dark minus pale biological crust across two 50~m slab restarts (years 6--10, whisker spanning $+$1.21 to $+$1.54~K),
-circulating MITgcm seas against isolated columns in year 62 (hatched bar marking a transient response while deep
-water below 243~m still absorbs $+$36.44~W\,m$^{-2}$), and seawater salinity ($S=35$) in South Pole--Aitken against
-an all-fresh circulating control in year 62.\claim{G13}\claim{G31}\claim{G33}\claim{G34}}
+circulating MITgcm seas against isolated columns in year~2 after coupling (model year~62; hatched bar marking a
+transient response while deep water below 243~m still absorbs $+$36.44~W\,m$^{-2}$ per unit wet area), and seawater
+salinity ($S=35$) in South Pole--Aitken against an all-fresh circulating control in year~62.\claim{G13}\claim{G31}\claim{G33}\claim{G34}}
 \label{fig:repairs}
 \end{figure}
 
 Correcting ExoPlaSim's split dynamics clock (\code{NDYNSTEP}) and sidereal damping conversion (\code{NDAMPTIME})
-reconfigured the Open Moon's global climate fundamentally. Under PlaSim's old clock, beating between two polar
+reconfigured the Open Moon's global climate fundamentally. Under PlaSim's split clock, beating between two polar
 wavenumber-1 waves generated a 9.4-year swing across overturning cells, jets and mid-tropospheric humidity;
 stepping dynamics at the physics interval of 1,800~s removed that 9.4-year drift (leaving at most 0.21~m\,s$^{-1}$
-at the old period).\claim{H49}\claim{G31} Restoring stated horizontal diffusion times while keeping top Rayleigh
+at the 9.4-year period).\claim{H49}\claim{G31} Restoring stated horizontal diffusion times while keeping top Rayleigh
 friction at its long lunar damping length cooled the atmosphere markedly, strengthening both Hadley cells and
 drying the middle troposphere---behaviour confirmed on a T42 grid, where every damping variant ran colder and drier
 than T21 while stated diffusion times alone produced an uncontaminated spectral tail.\claim{H49}\claim{V18} With
@@ -90,8 +91,9 @@ common 1,800~s dynamics steps, stated diffusion, nonlocal boundary-layer mixing,
 ice multipliers and full shield light (1,236.12~W\,m$^{-2}$, 400~ppm CO$_2$, 0.20 uniform land, 50~m slab),
 original cloud optics averaged 15.44\,\textdegree C (288.59~K) over years 31--160---roughly 12~K below the earlier
 dimmed 301~K warm-edge state even at unattenuated shield sunlight---while retaining multidecadal swings (0.472~K
-annual standard deviation, zero 20-year windows meeting both 0.005~K\,yr$^{-1}$ and 0.02~W\,m$^{-2}$\,yr$^{-1}$
-settling limits).\claim{G31} Applying the earlier six ice-factor multipliers moved years 49--68 by only $-0.65$~K
+annual standard deviation, zero 20-year windows satisfying both 0.005~K\,yr$^{-1}$ and 0.02~W\,m$^{-2}$\,yr$^{-1}$
+settling limits).\claim{G31} Applying the six slab-derived upper-level ice-factor multipliers (three path and three
+radius factors across the top three levels) moved years 49--68 by only $-0.65$~K
 (288.42 vs 289.07~K) yet cut global rainfall by 16\% (1.417 vs 1.692~mm\,day$^{-1}$) and shifted both solar
 and infrared fluxes by roughly 18~W\,m$^{-2}$, showing that surface temperature alone conceals large hydrological
 shifts.\claim{G31}
@@ -131,13 +133,13 @@ NSSL.\claim{G32} Two mechanisms reverse the naive expectation of stronger high-c
 optical depth by $(130\,\text{\textmu m}/r_e)^2$ above 130~\textmu m (leaving only 9--17\% of lunar snow mass
 optically active against 53--79\% in the Earth twin), and the sixfold deeper lunar clear sky already absorbs and
 emits more strongly.\claim{G32} In the same boxes, CM1 maintained cold clouds at 0.95--1.02 of ice saturation in
-upper layers where PlaSim waited until 148--150\% over ice, confirming that PlaSim's cover diagnosis requires
-ice-aware saturation.\claim{G32} Scaling Morrison's warm-rain autoconversion (0.166) and accretion (0.340) for
-lunar gravity raised equilibrium rainfall 9\% (1.45 vs 1.33~mm\,day$^{-1}$), raised warm-layer condensate
-($\ge 235.15$~K) 1.36-fold and cold-layer ice path $1.40 \pm 0.07$-fold, and shifted net cloud effect by only
-$-0.5 \pm 0.5$~W\,m$^{-2}$.\claim{G32} Inside the same suite, the lunar stock-NSSL box exhibited the
+upper layers where PlaSim formed cloud only above 148--150\% over ice, confirming that PlaSim's cover diagnosis
+requires ice-aware saturation.\claim{G32} Scaling Morrison's warm-rain autoconversion (0.166) and accretion
+(0.340) for lunar gravity raised equilibrium rainfall 9\% (1.45 vs 1.33~mm\,day$^{-1}$), raised warm-layer
+condensate ($\ge 235.15$~K) 1.36-fold and cold-layer ice path $1.40 \pm 0.07$-fold, and shifted net cloud effect
+by only $-0.5 \pm 0.5$~W\,m$^{-2}$.\claim{G32} Inside the same suite, the lunar stock-NSSL box exhibited the
 scalar-transport count-loss fault: uncoupled advection and boundary-layer mixing drove counts negative before
-positivity adjustment zeroes them and \code{ziegfall1d} (called from \code{sediment1d}) vaporised
+positivity adjustment zeroed them and \code{ziegfall1d} (called from \code{sediment1d}) vaporised
 0.321--0.426~mm\,day$^{-1}$ of condensate at fixed temperature, leaving a $+$16.6~W\,m$^{-2}$ heat residual and
 warming the lunar NSSL column 1.5--4.3~K above its twin; advecting and mixing mass and number jointly in optional
 study patches cut settling vaporisation over days 410--470 to \SI{7.08e-7}{W\,m^{-2}} and passed all nine
@@ -160,7 +162,8 @@ freezing threshold from $-1.90$ to 0\,\textdegree C moved the global mean by at 
 covered only 0.157\% of water.\claim{G34} Coupling MITgcm's 15-level hydrostatic basins from year 60 of the
 mixed-phase slab run---with practical salinity 35 in South Pole--Aitken and fresh water elsewhere---allows direct
 comparison against an isolated-column twin sharing identical bathymetry, wind stress and vertical mixing.\claim{G34}
-In year 62, basin currents (averaging 0.153~m\,s$^{-1}$ globally, 0.204~m\,s$^{-1}$ in the large near-side basin
+In year~2 after coupling (model year~62), basin currents (averaging 0.153~m\,s$^{-1}$ globally, 0.204~m\,s$^{-1}$
+in the large near-side basin
 and 0.258~m\,s$^{-1}$ in South Pole--Aitken) narrowed mean local water diurnal range from 4.31 to 2.88~K while
 widening land diurnal range from 16.83 to 18.53~K, deepened day/night mixed layers from 22/46~m to 42/75~m, lowered
 global precipitation from 1.734 to 1.430~mm\,day$^{-1}$ (and from 1.56 to 0.96~mm\,day$^{-1}$ over the large
@@ -179,8 +182,9 @@ Because ocean initialisation decayed temperatures exponentially toward 4\,\textd
 under circulation (64.3\% in the large near-side basin, 20.7\% in South Pole--Aitken) while the upper 243~m lost
 10.81~W\,m$^{-2}$ (whole-ocean gain $+$25.63~W\,m$^{-2}$ against $+$0.65~W\,m$^{-2}$ in isolation).\claim{G34} In a
 20-year all-fresh control, deep water below 243~m warmed from 4.50 to 8.35\,\textdegree C yet still absorbed
-$+$11.09~W\,m$^{-2}$ in year 20 as global surface temperature rebounded from 7.54\,\textdegree C in year 5 to
-8.69\,\textdegree C in year 20 (against 10.74\,\textdegree C in isolated columns over years 9--18).\claim{G34} Both
+$+$11.09~W\,m$^{-2}$ per unit wet area in year~20 after coupling (model year~80) as global surface temperature
+rebounded from its year-6 minimum of 7.48\,\textdegree C to 8.69\,\textdegree C in year~20 (against
+10.74\,\textdegree C in isolated columns over years 9--18).\claim{G34} Both
 the settled climate temperature and the presence of multidecadal cycles under circulating seas therefore remain open
 pending deep-profile sensitivity and longer equilibration.
 
@@ -198,7 +202,7 @@ $+$0.85~W\,m$^{-2}$ in isolation).\claim{G31}\claim{G34}}
 \end{figure}
 
 \textbf{Coupling CM1 boxes to the GCM and horizontal resolution.} Comparing whole-column CM1 boxes against the
-GCM under a predeclared agreement test (asking for lunar-day rain within 10\% and at most 15\% shifted across
+GCM under a predeclared agreement test (requiring lunar-day rain within 10\% and at most 15\% shifted across
 lunar-day quarters) showed that boxes forced with imposed GCM mean ascent rained 75--84\% of GCM rainfall across
 three sites (sea, equatorial land at 0\textdegree~E and semi-arid south-east), ran 3.5--10~K colder at 40--60~km
 and displaced 22--41\% of sea rainfall out of the evening quarter---even when driven by 5.5-hourly GCM weather
@@ -209,7 +213,7 @@ high side over land (6.66 vs 6.01~mm\,day$^{-1}$) and sea (2.85 vs 1.42~mm\,day$
 coupling mechanics directly \autocite{edman2015self}: driving a damped-gravity-wave box against the imposed box's
 own mean profile failed self-consistency (0.123 against 1.155~mm\,day$^{-1}$), weak temperature gradient and
 damped gravity wave diverged in ascent and post-midnight vapour lapse, and every self-ascent box lost column vapour
-across four solar days while holding its nudging target aloft---confirming that the cool upper-troposphere split
+across four solar days while tracking its nudging target aloft---confirming that the cool upper-troposphere split
 stems from imposed ascent while leaving sea-box coupling unsettled.\claim{G35} Testing whether 6~km spacing failed
 to lift surface air to its 4.8--5.3~km saturation level, a 2~km fine-grid repeat (96$\times$96 columns over the
 same 192~km square, 13.33--26.67~s adaptive step across the first lunar daytime) produced cloud at the saturation
@@ -220,7 +224,7 @@ between 2-D storm-resolving models and GCMs reported on tidally locked aquaplane
 
 \textbf{Storms, lightning and surface waves.} In the archived Morrison and electrified boxes forced from ten-level
 states (retaining their earlier boundary-layer and 8--16~km nudging conditions), the 0\,\textdegree C and
-$-40$\,\textdegree C levels stand near 25 and 60~km---five to six times terrestrial tropical heights---with cloud tops
+$-40$\,\textdegree C levels occur near 25 and 60~km---five to six times terrestrial tropical heights---with cloud tops
 reaching 55--80~km.\claim{G09} Across two lunar days at 0\textdegree~E, the main electrified run produced 530
 flashes (0.022~km$^{-2}$\,yr$^{-1}$, roughly a hundredth of Earth's 2.7~km$^{-2}$\,yr$^{-1}$ from 44~flashes\,s$^{-1}$,
 \citeauthor{christian2003global}~\citeyear{christian2003global}), initiating at a median 35.8~km with main negative

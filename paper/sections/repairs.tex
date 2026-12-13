@@ -8,15 +8,16 @@ observations; otherwise it remains a switch defaulting to the released behaviour
 act unconditionally in every build or match the release under stated conditions, as listed in
 Table~\ref{tab:repairs}.
 
-\textbf{Switches, builds and standing products.} The integrated patch series in the code repository build every
-current component from twelve checksum-pinned upstream archives and source files.\claim{R01}\claim{R28} ExoPlaSim~3.4.2 takes
+\textbf{Switches, builds and standing products.} The integrated patch series and verification checks in the code
+repository cover every current component and offline radiation benchmark across twelve checksum-pinned upstream
+archives and source files.\claim{R01}\claim{R28} ExoPlaSim~3.4.2 takes
 twenty-seven ordered patches covering radiation, cloud, timekeeping, boundary-layer mixing, convection and
 horizontal damping, each adding an identity-default namelist switch, supplemented by three optional study patches
 for mixed-phase cloud optics, diagnostic cloud water and interactive ocean exchange. CM1~r22.0 takes a core lunar
 series plus fifteen lab patches that move surface gravity, carbon dioxide, oxygen, top soil thickness and solar
 declination into namelist parameters, repair density-weighted boundary-layer mixing, add Beljaars gusts over water,
 scale raindrop limits and warm-rain rates, add damped-gravity-wave and weak-temperature-gradient couplings, restore
-post-restart nudging window counts, privatise threaded RRTMG variables and expose Morrison and NSSL ice switches;
+post-restart nudging window counts, privatise threaded RRTMG variables and add Morrison and NSSL ice switches;
 four optional study patches further isolate two-moment scalar transport and condensate retention.\claim{R28}
 MITgcm~checkpoint69s \autocite{mitgcm2026checkpoint69s,marshall1997finite} adds two source patches and a native
 exchange module for basin-resolved seas, while SWAN~41.51 scales its wind-input knee and air density and
@@ -61,14 +62,14 @@ restrict MM5 \code{z0t} and \code{z0q} to wet cells, and post-restart diagnostic
 the first radiation call.\claim{H48} Outside those fourteen upstream defects, ExoPlaSim's calendar slip is avoided
 by configuring 17,160 half-hour steps (twelve whole lunar model days per year) and sorting outputs by solar hour
 angle, PlaSim's cold lowest-level windows are screened during analysis, and CM1's stock NSSL count-loss heating
-fault is addressed in optional study patches that advect and vertically mix condensate mass and particle number
+fault is mitigated in optional study patches that advect and vertically mix condensate mass and particle number
 jointly under identical transport weights.\claim{H51}
 
 \textbf{Scaling laws and general repairs.} Hydrometeor fall speeds follow a Best-number similarity balance between
 weight and drag \autocite{mitchell1996use}: in any power-law regime $V = aD^b$, terminal velocity scales as
 $g^{(b+1)/3}$ for fixed drop geometry, slowing cloud droplets 6.04-fold, raindrops 2.94-fold and graupel 2.27-fold
 at lunar gravity.\claim{R02} That exponent is exact where mass varies as $D^3$ and cross-section as $D^2$ (drops,
-graupel and hail), while nonspherical snow and cloud ice take steeper habit-dependent exponents now exposed via
+graupel and hail), while nonspherical snow and cloud ice take steeper habit-dependent exponents configurable via
 namelist switches alongside lifted Morrison anvil-ice ceilings (0.3~cm$^{-3}$ crystal cap and 250~\textmu m instant
 snow conversion).\claim{R28} Both Morrison and NSSL propagate scaled fall speeds into collection and ventilation
 (with NSSL ventilation patched at eleven sites). Raindrop breakup and mean-diameter caps scale with the capillary
@@ -141,7 +142,7 @@ band energy) with refitted multipliers reduced layer rms error from 1.71 to 0.97
 (Figure~\ref{fig:layers}).\claim{R09}\claim{R10} In the infrared, a per-layer correction table fitted on cloud-free
 columns removes mean layer biases while leaving 1--5~W\,m$^{-2}$ column scatter.\claim{R11} Because scaling those
 rows with $T^4$ drifts by 5.7--15.4~W\,m$^{-2}$ at the top across a 15.7~K lunar temperature swing, the lab added a
-temperature-exponent switch (\code{NLWCEXP}, patch 27): fixed rows (\code{NLWCEXP = 0}) hold top-of-atmosphere
+temperature-exponent switch (\code{NLWCEXP}, patch 27): fixed rows (\code{NLWCEXP = 0}) maintain top-of-atmosphere
 agreement within 0.3~W\,m$^{-2}$ on the fitted lunar state and within 1.9~W\,m$^{-2}$ across 15.7~K, whereas the
 Earth control retains $T^4$ scaling because fixed rows leave a 7.5~W\,m$^{-2}$ bias in the lowest south-polar layer
 against 4.3~W\,m$^{-2}$ when scaled.\claim{R25}\claim{R28}
@@ -163,7 +164,7 @@ ice optics \autocite{ebert1992parameterization} below $-38$\,\textdegree C using
 cold-cloud path and radius multipliers (\code{ZICEWF}, \code{ZICERF}, held at unity in current full-light runs
 because radiative--convective gravity pairs and PlaSim cover diagnostics leave zero basis for larger ice
 multipliers).\claim{R12}\claim{G31}\claim{G32}
-To address mixed-phase snow above $-38$\,\textdegree C, an optional study patch introduces the ECMWF Integrated
+To represent mixed-phase snow above $-38$\,\textdegree C, an optional study patch introduces the ECMWF Integrated
 Forecasting System quadratic liquid fraction between 250.16 and 273.16~K \autocite{ecmwf2023ifs}, combining
 separate liquid and frozen radiative patches per layer with separate cloud-ice and snow optical radii calibrated
 from CM1 columns; a second study patch tests a local dilute saturated-ascent condensate diagnosis against CM1
@@ -196,9 +197,10 @@ basin's mean liquid imbalance while allowing currents and local precipitation-mi
 heat and salinity internally; closing internal cell faces yields a paired isolated-column mode sharing identical
 bathymetry, stress and vertical mixing.\claim{R29} South Pole--Aitken (155 cells, 17.65\% of water area) runs at
 seawater strength (practical salinity 35) while other basins run fresh; because TEOS-10 places the crossover where
-maximum liquid density reaches freezing at 23.82~g\,kg$^{-1}$, seawater continues sinking to freezing whereas fresh
+maximum liquid density coincides with freezing at 23.82~g\,kg$^{-1}$, seawater continues sinking to freezing whereas fresh
 basins stratify below 3.98\,\textdegree C. Because the shared ice module uses the freshwater 0\,\textdegree C
-freezing threshold, the native coupler halts automatically whenever any saline cell reaches freezing.\claim{R29}
+freezing threshold, the native coupler halts automatically whenever any saline cell cools to or below
+0\,\textdegree C.\claim{R29}
 
 \textbf{Electrification, GCM forcing and waves.} Electrification grafts WRF-ELEC into CM1: charged NSSL
 hydrometeors, an FFT/tridiagonal Poisson field solver, cylindrical and three-dimensional wrapped discharges

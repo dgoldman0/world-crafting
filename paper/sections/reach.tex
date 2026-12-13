@@ -23,7 +23,7 @@ every new world. First, modellers close each model's heat, water and salt budget
 model, because CM1's density-weighted boundary layer, PlaSim's thin-ice double count and stock NSSL's settling
 vaporisation all produced superficially plausible climates while violating local conservation.\claim{H34}\claim{H50}\claim{H51}
 Second, after any parameter tuning, modellers audit regional energy fluxes alongside global mean temperature, since
-tuning insolation or cloud parameters absorbs hidden imbalances---just as dimming once masked double-counted night
+tuning insolation or cloud parameters absorbs hidden imbalances---just as shield dimming masked double-counted night
 twilight \autocite{hourdin2017art}.\claim{H40}
 
 \textbf{How the fourteen defects affect other configurations.} All fourteen confirmed defects remain active in the
@@ -53,7 +53,8 @@ Venus and seven times on the Moon; height-scaled CCM3 cloud water dries high clo
 them under high gravity; horizontal diffusion damps shorter truncation waves on smaller bodies; and a 50~m slab
 misses diurnal stratification on slow rotators while omitting basin heat transport.\claim{W02}\claim{H43}\claim{H44}
 Once patched, CM1 handles gravity as a namelist parameter across Morrison and stock NSSL paths (tested at 1.62 and
-9.81~m\,s$^{-2}$, while WRF-ELEC's electrified NSSL build retains compile-time \code{TERLUNA\_G}), scales raindrop breakup and warm-rain rates via switches, adapts soil depth from a few Earth
+9.81~m\,s$^{-2}$, while WRF-ELEC's electrified NSSL build retains compile-time gravity), scales raindrop breakup
+and warm-rain rates via switches, adapts soil depth from a few Earth
 days to a lunar month, and pairs cleanly with RRTMG up to 1.2~atm. Patched SWAN and SWASH represent water seas at
 arbitrary gravity as similarity images of Earth seas under Earth's drag and breaking fits, while MITgcm resolves
 arbitrary basin bathymetry and freshwater or ice-free saline circulation using Earth turbulence and drag constants.

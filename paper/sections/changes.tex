@@ -22,7 +22,7 @@ Subject & Earlier versions (v1 / v2) & Version~3 \\
 Defects in released codes & Four in v1; six in v2 (adding CM1 \code{ipbl = 2} density weighting and ExoPlaSim held low-I/O humidity); CM1 thread divergence of uncertain cause & Fourteen confirmed on the lunar path, adding split ExoPlaSim dynamics/physics clocks, sidereal damping conversion, omitted reflected infrared, thin-ice double heating, located CM1 RRTMG OpenMP races, unset MM5 land roughness, post-restart nudging reset and restart radiation diagnostics; NSSL scalar transport tracked separately under study\claim{H48}\claim{H49}\claim{H50}\claim{H51} \\
 Ensemble and infrastructure & Four models (ExoPlaSim, CM1/WRF-ELEC, SWAN, SWASH); eleven ExoPlaSim patches with refined physics outside the series & Five models adding MITgcm~checkpoint69s basin oceans; twenty-seven ExoPlaSim and fifteen CM1 lab patches plus optional study patches across twelve pinned upstream sources; standing correlated-$k$ gas tables and curved-air builder; 1,575 automated tests\claim{R28}\claim{R29}\claim{V17} \\
 Global lunar slab climate & 295~K at 3.0\% dimming on ten levels (v1); 301.0~K at 6.2\% dimming on fifteen levels with six cold-cloud factors and PlaSim's old clocks/damping (v2) & Full shield light (1,236.12~W\,m$^{-2}$) with common 1,800~s step, stated damping, nonlocal PBL, fixed-row longwave and unit ice factors: 15.44\,\textdegree C original clouds, 10.91\,\textdegree C mixed phase and separate ice/snow radii, 12.71\,\textdegree C with ascent condensate\claim{G31} \\
-Ocean representation & 50~m slab sea throughout & Coupled 15-level MITgcm hydrostatic basins ($S=35$ in South Pole--Aitken, fresh elsewhere): year-62 surface 8.66 vs 10.94\,\textdegree C isolated columns, water diurnal range narrowed 4.31 to 2.88~K, with $+$36.44~W\,m$^{-2}$ transient uptake below 243~m keeping equilibrium open\claim{R29}\claim{G34} \\
+Ocean representation & 50~m slab sea throughout & Coupled 15-level MITgcm hydrostatic basins ($S=35$ in South Pole--Aitken, fresh elsewhere; coupled from model year~60): year-2 (model year~62) surface 8.66 vs 10.94\,\textdegree C isolated columns, water diurnal range narrowed 4.31 to 2.88~K, with $+$36.44~W\,m$^{-2}$ per unit wet area transient uptake below 243~m leaving equilibrium open\claim{R29}\claim{G34} \\
 Cold clouds, warm rain and NSSL & Slab-derived ice multipliers; radiation-free gravity pair failed to convect; warm-rain scaling unmeasured & Eight radiative--convective gravity pairs show 13--25$\times$ cold-layer ice path (mostly snow) yet $-3.0$ and $-6.8$~W\,m$^{-2}$ net cloud effect; warm-rain scaling raises rain 9\%; optional joint transport cuts stock NSSL settling heating from 11.7 to \SI{7.08e-7}{W\,m^{-2}}\claim{G32}\claim{H51} \\
 GCM--CM1 tie, grid and RRTMG & 8--16~km nudging hold and constant-pressure RRTMG reading (v1); whole-column forcing and constant-volume RRTMG within 0.013~K\,day$^{-1}$ (v2) & CM1 patch~13 restores 4/8/16-thread bit-identity; five-box coupling test fails self-consistency while attributing cool aloft air to imposed ascent; 2~km fine grid confirms clear lower air below 12~km stems from the forcing column\claim{V08}\claim{G35} \\
 Land surface, radiation and planets & Uniform 0.20 land; full lunar column unchecked against an independent radiation code; non-terrestrial validation unassessed & Mapped dark vs pale crusts warm 1.21--1.54~K on slab restarts (0.24\,\textdegree C in year~62 with seas); SOCRATES check isolates MT\_CKD~4.3 window and N$_2$--N$_2$ CIA; Mars/Titan audit confirms Earth as the sole full-climate observational gate\claim{G33}\claim{V18}\claim{W08} \\
@@ -40,15 +40,15 @@ longwave tables, nonlocal boundary-layer mixing and mixed-phase ice/snow optics 
 climate roughly 12--17~K cooler (15.44\,\textdegree C with original clouds, 10.91\,\textdegree C with mixed phase
 and separate radii, 12.71\,\textdegree C with ascent condensate) even with shield dimming removed
 completely.\claim{H49}\claim{G31} Simultaneously, the number of confirmed released-code defects along lunar
-execution paths rose from four in Version~1 and six in Version~2 to fourteen---including locating CM1's long-standing
-OpenMP race inside RRTMG's loops, catching CM1's post-restart nudging reset and radiation-diagnostic gap, and
-exposing PlaSim's omitted surface-reflected infrared and thin-ice double-counted heat
+execution paths rose from four in Version~1 and six in Version~2 to fourteen, as lab audits located CM1's
+long-standing OpenMP race inside RRTMG's loops, caught CM1's post-restart nudging reset and radiation-diagnostic
+gap, and identified PlaSim's omitted surface-reflected infrared and thin-ice double-counted heat
 flux.\claim{H48}\claim{H49}\claim{H50}
 
 Direct cloud-resolving experiments overturned earlier assumptions about lunar cold clouds and two-moment
 microphysics. Where Version~2 relied on slab-derived cold-cloud multipliers and an earlier radiation-free gravity
 pair that failed to convect, active radiative--convective gravity pairs under both Morrison and stock NSSL
-microphysics demonstrated that lunar cold layers accumulate 13--25 times the cold-layer ice water path (almost wholly snow) of
+microphysics measured lunar cold layers accumulating 13--25 times the cold-layer ice water path (almost wholly snow) of
 scaled Earth twins yet lower net top-of-atmosphere cloud radiative effect because large snow crystals lose optical
 cross-section per unit mass above an already opaque lunar clear sky.\claim{G32} Those runs also confirmed that
 PlaSim's liquid-saturation cloud threshold delays high-cloud onset to 148--150\% over ice, directly motivating
@@ -59,14 +59,15 @@ days 410--470 to \SI{7.08e-7}{W\,m^{-2}} and closed the column residual to $+$0.
 770--830.\claim{G32}\claim{H51}
 
 Coupling MITgcm's hydrostatic basins transformed the surface boundary from a passive 50~m slab into a dynamic,
-salinity-aware ocean while introducing a major open equilibrium question. Currents in year~62 narrowed local water
-diurnal swings from 4.31 to 2.88~K, widened land swings from 16.83 to 18.53~K and expanded snow cover, while
-seawater salinity left circulating South Pole--Aitken 0.82\,\textdegree C warmer than an all-fresh circulating
-control; yet heavy deep heat absorption ($+$36.44~W\,m$^{-2}$ below 243~m into 4.50\,\textdegree C initial water,
-still $+$11.09~W\,m$^{-2}$ at year~20 of an all-fresh control) means equilibrated temperatures and multidecadal
-cycles with circulating seas remain undetermined.\claim{G34} Mapped soil, vegetation and biological-crust
-experiments likewise replaced the uniform 0.20 land placeholder with a 1.21--1.54~K slab sensitivity
-(0.24\,\textdegree C in year~62 with seas).\claim{G33}
+salinity-aware ocean while introducing a major open equilibrium question. Currents in year~2 of coupling (model
+year~62, started from year~60 of the mixed-phase slab) narrowed local water diurnal swings from 4.31 to 2.88~K,
+widened land swings from 16.83 to 18.53~K and expanded snow cover, while seawater salinity left circulating South
+Pole--Aitken 0.82\,\textdegree C warmer than an all-fresh circulating control; yet heavy deep heat absorption
+($+$36.44~W\,m$^{-2}$ per unit wet area below 243~m into 4.50\,\textdegree C initial water, still
+$+$11.09~W\,m$^{-2}$ per unit wet area at year~20 of coupling in an all-fresh control) means equilibrated
+temperatures and multidecadal cycles with circulating seas remain undetermined.\claim{G34} Mapped soil, vegetation
+and biological-crust experiments likewise replaced the uniform 0.20 land placeholder with a 1.21--1.54~K slab
+sensitivity (0.24\,\textdegree C in year~62 with seas).\claim{G33}
 
 Earlier corrections between Versions~1 and~2 remain foundational here: Version~1's 45\textdegree~N longwave cooling
 excess rested on reading CM1's constant-volume tendencies at constant pressure (38--40\% high), its 8--16~km
@@ -74,10 +75,10 @@ nudging hold suppressed convection across a 55--80~km troposphere (leaving archi
 lightning results conditional on those settings and withdrawing Version~1's 45\textdegree~N gap figure), and its
 fixed lunar orientation omitted the 8\textdegree\ load-driven polar shift.\claim{C01}\claim{V08}\claim{H39}\claim{S17}
 Version~3 closes the remaining loose threads around CM1's box coupling and grid spacing: a five-box coupling test
-established that self-ascent schemes fail self-consistency while confirming that imposed ascent causes the cool
-upper troposphere, and a 2~km fine-grid test ruled out 6~km under-lifting as the cause of clear low
-air.\claim{G35} In radiation and planetary scope, an offline SOCRATES comparison validated the line-by-line
-reference's newer MT\_CKD~4.3 continuum and N$_2$--N$_2$ collision-induced absorption, while a Mars-and-Titan audit
-confirmed Earth as the sole full-climate observational gate. All twenty-seven ExoPlaSim patches, fifteen CM1 lab
-patches, MITgcm coupling and standing radiative products now live consolidated inside the single standalone
+confirmed that self-ascent schemes fail self-consistency while attributing the cool upper troposphere to imposed
+ascent, and a 2~km fine-grid test ruled out 6~km under-lifting as the cause of clear low air.\claim{G35} In
+radiation and planetary scope, an offline SOCRATES comparison validated the line-by-line reference's newer
+MT\_CKD~4.3 continuum and N$_2$--N$_2$ collision-induced absorption, while a Mars-and-Titan audit confirmed Earth
+as the sole full-climate observational gate. All twenty-seven ExoPlaSim patches, fifteen CM1 lab patches, MITgcm
+coupling and standing radiative products are consolidated inside the single standalone
 lab.\claim{V18}\claim{W08}\claim{R28}
