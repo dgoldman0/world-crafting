@@ -321,9 +321,11 @@ interval, its partial outputs are excluded from these comparisons.
 
 ## Separating deep storage from circulation
 
-Because the large near-side basin alone accounted for 64% of the second year's deep heat
-uptake, a short paired test could vary its initial deep temperature profile while fixing its
-surface temperature, the atmospheric state, salinity and the other basins. Comparing
-currents against isolated columns again would then measure how strongly that single
-assumption alters early cooling and daily ranges, whereas searching for cycles would
-require a separate calculation after the initial adjustment.
+The [paired test of a warmer deep start](open_moon_deep_water.md) raised the initial mean
+below 243 m in the large near-side basin from 4.88 to 7.03 °C while keeping the upper water,
+other basins and initial atmosphere fixed. In year 62 with currents, the basin's deep heat
+uptake fell from 57.58 to 46.29 W/m² of its own area. The global surface cooling relative
+to isolated columns changed much less, from 2.28 to 2.24 °C. With both initial profiles,
+currents reduced evaporative heat loss, increased the absorption of sunlight over water and
+narrowed the daily temperature range there. The continuing heat gain at depth leaves the
+eventual surface temperature and any multidecadal cycles open.

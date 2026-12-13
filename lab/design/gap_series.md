@@ -4,9 +4,10 @@ A study of 9 November 2026, by reading and arithmetic; no model ran. That day Te
 gap between its GCM and CM1 to this project, carrying the gap as a range in its own studies meanwhile (Terluna's
 `research/decisions.md` at `03da9585`, line 846). The study asks whether ExoPlaSim and CM1, run on the Moon, a
 low-gravity waterworld and Earth, can separate the gap's causes without a third model, ROCKE-3D lying beyond the
-machine's present resources, and whether MITgcm belongs in the lab. By the author's decision of 9 November 2026,
-MITgcm stays out of the lab for now, and section 2 keeps the assessment behind that decision. The series is a
-proposal: its runs wait on the stages and ports named below, and on the author's word (`PLAN.md`, "Decisions").
+machine's present resources, and whether MITgcm belongs in the lab. The decision of 9 November 2026 deferred MITgcm
+on the grounds in section 2. The coupled sea comparisons in sections 46 and 47 reopened that work on
+13 December 2026. Further runs in the proposed series depend on the stages and ports named below and on
+the author's direction (`PLAN.md`, "Decisions").
 
 Tags: [read] a named source; [calc] arithmetic here; [lit] published work, "to verify" marking a figure unchecked
 against its source; [int] interpretation; [prop] proposal. The paper is cited from its version 2 draft on
@@ -5916,6 +5917,22 @@ Seawater in South Pole–Aitken left that basin 0.82 °C warmer (12.01 against 1
 year-61 state moved global surface temperature to 9.126 °C under the revised cloud-water estimate, 8.730 °C under
 dark biological crust, and 8.486 °C under pale crust, leaving equilibrium temperature and multidecadal cycles open
 until initial deep-profile sensitivity is separated.
+
+## 47. Initial deep temperature and surface heat exchange, 13 December 2026
+
+In the [paired test of the initial profile](open_moon_deep_water.md), halving the initial temperature
+contrast below 243 m with the layer centred at 198 m in the large near-side basin reduced its second-year
+deep heat uptake with currents from 57.58 to 46.29 W/m² of basin area. Relative to isolated columns,
+currents cooled the global surface by 2.28 °C at the original start and 2.24 °C at the warmer start.
+Over the whole water area the extra net heat supplied to liquid water fell from 24.98 to 22.94 W/m²,
+with lower evaporative heat loss and greater absorption of sunlight contributing most at both starts.
+
+Currents deepened the mixed layer by day and night and narrowed the local temperature range over water
+in both comparisons. In year 62 the two starts agreed on the sign of the circulation effect on net
+surface heating over 97.2% of water area, compared with 70.7% of land for precipitation. The
+[numerical record](../validation/open_moon_deep_water.json) separates surface heat exchange from storage
+by depth and local redistribution. The two years measure adjustment to circulation and the chosen profile,
+leaving coupled equilibrium and sensitivity to other initial states open.
 
 ## First steps, at the author's word [prop]
 

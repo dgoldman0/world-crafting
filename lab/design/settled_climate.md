@@ -31,8 +31,10 @@ with the two ice multipliers at one and bare land reflectance at 0.20.
 
 Retaining that cloud phase and size treatment while placing seawater in South Pole–Aitken, the
 [circulation experiment](open_moon_seas.md) found that currents in its second year reduced the mean local
-temperature range over water from 4.31 to 2.88 K compared with isolated water columns. Because the deep
-ocean was still absorbing heat, the longer temperature means above apply to the prescribed 50 m mixed layer.
+temperature range over water from 4.31 to 2.88 K compared with isolated water columns. With a
+[warmer initial profile](open_moon_deep_water.md) below 243 m in the large near-side basin, the
+corresponding range fell from 4.33 to 2.83 K. Both circulating oceans continued to absorb heat at
+depth, so the longer temperature means above apply to the prescribed 50 m mixed layer.
 
 [Rules fixed before the continuations](../validation/settled_climate_rules.json) ·
 [Numerical results and hashes](../validation/settled_climate.json) ·
