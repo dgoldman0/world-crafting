@@ -9,7 +9,8 @@ on the grounds in section 2. On 13 December 2026 the lab used MITgcm as an ocean
 (sections 46–50). The [guide to ocean models](ocean_models.md) develops the method for other worlds.
 [Section 51](#51-ocean-models-and-the-atmospheric-comparison) relates those results to the proposed
 atmospheric tests in section 1. The [reassessment at the original sites](open_moon_agreement.md)
-follows in section 52. Further runs depend on the stages and ports named below and on the
+follows in section 52 and the [new Near-side Sea comparison](open_moon_matched.md) in
+section 53. Further runs depend on the stages and ports named below and on the
 author's direction (`PLAN.md`, "Decisions").
 
 Tags: [read] a named source; [calc] arithmetic here; [lit] published work, "to verify" marking a figure unchecked
@@ -459,7 +460,11 @@ while the boxes ran: each box's budgets, and each box against its nudging target
 
 **The imposed box repeats Terluna's.** With the lab's writer, extraction and build, `sea_imposed` stands within
 0.1 km, 0.3 g/kg and 0.4 K of Terluna's turned box in the three measures after midnight and within 0.2 mm/day in the
-afternoon's rain, and it holds the forcing climate's own split of the rain, a tenth of it by night [calc].
+afternoon's rain [calc]. Its nighttime share approached the single global grid
+point's share over years 45 to 49.
+The atmospheric forcing for the imposed box used six sea cells over years 10 to 49.
+Across those cells and years the nighttime share averaged 52.40% against 10.10% in CM1
+on days three and four by the [original quarter test](open_moon_matched.md#rain-timing-amount-and-upper-air).
 
 **The couplings part.** By the rules' three questions [calc]:
 
@@ -6029,10 +6034,33 @@ differed by less than 3 K at 40 and 60 km. The revised global model had about a
 third less column vapour than that storm experiment.
 
 The [numerical record](../validation/open_moon_agreement.json) identifies four
-atmospheric fields missing from the 458 full-light year files. A short continuation
-with those fields saved could supply the daily forcing for a direct comparison at
-the same site. Retaining the November storm physics for that comparison would
-separate the response to new forcing from the later changes in particle transport.
+atmospheric fields missing from the 458 full-light year files. Replaying years
+157–160 with the fields saved supplied the daily forcing for the following test.
+
+## 53. Storms under the updated climate
+
+The [comparison over the same six sea cells](open_moon_matched.md) used the
+lab's imposed ascent and Morrison microphysics with a 293.175 K sea under full
+sunlight. Compared with the 30 November lab pair, the fraction of rain that would
+need to change quarters declined from 42.92% to 12.20% and the absolute temperature
+differences at 40 and 60 km fell from over 8 K to under 1.4 K. CM1 produced 3.238
+against 3.612 mm of rain per 24 hours, with only 7.35% falling at night against
+19.17% in ExoPlaSim. After midnight on day three the low wind reached 84.2% of
+its target against an 85% minimum.
+
+The sea absorbed 196–197 W/m² of sunlight in both clear-sky calculations. With
+clouds included it absorbed 104 W/m² in CM1 and 178 W/m² in ExoPlaSim. CM1
+produced far more suspended ice in the upper air. The [numerical
+record](../validation/open_moon_matched.json) distinguishes adjustment under
+the original executable from measurement after a negative gas absorption
+calculation interrupted CM1. A separate trial limited absorption to zero
+where it became negative. The large solar difference preceded that change.
+
+The next atmospheric comparison should isolate the radiative effects of ice
+amount, cloud cover and particle optics on common columns, alongside the
+water added by numerical corrections [prop]. The trial measures one site's
+response to imposed circulation, with the independent Earth test in section 51
+still open.
 
 ## First steps, at the author's word [prop]
 

@@ -17,6 +17,13 @@ of South Pole–Aitken. Because deeper water absorbed heat as the surface cooled
 first two years, that experiment measures the initial response and leaves the equilibrium
 temperature with currents open.
 
+Using the phase and size run to drive a [storm over the Near-side Sea](open_moon_matched.md)
+at 293.175 K gave closer agreement on the timing of rainfall and air temperatures
+at 40 and 60 km. CM1 produced much more high-altitude ice than ExoPlaSim
+assigned to its upper layers, and the sea absorbed 74 W/m² less sunlight in
+CM1. Applying the 300 K column results below to the cooler sea therefore
+requires a separate test of condensate amount.
+
 ## Condensate at each level
 
 In the 300 K marine atmosphere adjusted with joint particle transport, the cloud water

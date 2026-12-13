@@ -9,7 +9,9 @@ simulation produced **8.5%** of its rain at night. Against that fixed reference,
 the revised global model met the original 15% tolerance for the distribution of rain
 across quarters of the day in all thirteen decades. The reference storm ran
 over warmer water and missed its overnight wind target while its water vapour was
-still declining. Agreement under the new climate remains an open question.
+still declining. In the [subsequent storm driven by the revised climate](open_moon_matched.md),
+12.20% of the rain differed in timing by the same measure. Surface radiation
+diverged even as the upper-air temperatures moved closer together.
 
 ## What changed in the rain
 
@@ -142,17 +144,18 @@ at 40 and 60 km cooled by 1.13 and 2.11 K relative to the control. The repaired 
 qualified for the equilibrium sample much later, over days 770–830. Its increase in
 rain during the first 60 days applies to NSSL in this experiment.
 
-## What a matched test needs
+## Weather for the subsequent storm test
 
 A direct comparison needs the storm model driven by the updated global climate over
 the same sea cells through day and night. The [lab's forcing calculation](../../python/climate/crm/gcm_site.py)
 uses four additional fields. The 458 archived full-light year files checked here omit
 total diabatic heating, heating by large-scale precipitation and convection, and the
-moisture tendency from the physics (codes 21, 27, 28 and 40). A short continuation
-from a saved restart with those diagnostics enabled could supply the forcing. Keeping
-the original storm physics in the first comparison would separate the change in forcing
-from a change in storm microphysics. The temperature of the prescribed sea should match
-the new site mean, with a separate sensitivity to its daily cycle if needed.
+moisture tendency from the physics (codes 21, 27, 28 and 40). Replaying the final four
+years from saved restarts supplied the missing fields and reproduced the original
+weather. The [subsequent test](open_moon_matched.md#experiment-and-verification)
+prescribed the new site mean of 293.175 K and retained Morrison microphysics.
+After a numerical stop in the upper atmosphere, the continuation used a zero lower
+limit on shortwave gas absorption.
 
 ## Sources and checks
 
@@ -164,8 +167,9 @@ the storm study in `climate/crm/README.md` under “The boxes on
 the turned years” and the rules and forcing audit in `session-tools/gap_turned`.
 Recalculation from the forty original global years and 472 storm diagnostics recovered
 the quarter shares and mean rain, with temperatures at both heights within 0.00001 K
-of the recorded values. The later single-cell test in [section 5](gap_series.md)
-used different forcing and a different spatial average.
+of the recorded values. The [30 November lab case](gap_series.md#5-the-coupling-tests-boxes-30-november-2026)
+used the same six sea cells with different weather. The narrower sample in that
+section describes a single global grid point over years 45–49.
 
 The new extraction matched hashes for each weather file and its annual reduction.
 The analysis weighted the six cells of each site by cosine of latitude, reconstructed
