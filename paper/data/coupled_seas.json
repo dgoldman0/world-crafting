@@ -1,0 +1,358 @@
+{
+ "about": "Annual global surface temperature and ocean heat uptake below 243 m during the first 20 years after coupling MITgcm hydrostatic basins to ExoPlaSim (model years 61-80), beside isolated water columns and the 50 m mixed-phase slab mean (years 31-160).",
+ "sources": [
+  {
+   "path": "lab/validation/open_moon_seas.json",
+   "sha256": "6a972ca386943deb7858369c0deb63aa2a46f659d6a68ce418f0af6b48f30453"
+  },
+  {
+   "path": "lab/validation/open_moon_columns.json",
+   "sha256": "100b401075504a3d4b5c871f3bbe1d1440ad7c0701bf77dd20f7da8dbd34b7cf"
+  }
+ ],
+ "slab_phase_size_mean_c": 10.9113,
+ "fresh_circulating": [
+  {
+   "year_of_coupling": 1,
+   "model_year": 61,
+   "surface_c": 10.0423,
+   "whole_ocean_w_m2": 16.0116,
+   "deep_w_m2": 40.6276,
+   "deep_end_c": 4.88
+  },
+  {
+   "year_of_coupling": 2,
+   "model_year": 62,
+   "surface_c": 8.5395,
+   "whole_ocean_w_m2": 26.4042,
+   "deep_w_m2": 41.1667,
+   "deep_end_c": 5.2656
+  },
+  {
+   "year_of_coupling": 3,
+   "model_year": 63,
+   "surface_c": 7.8225,
+   "whole_ocean_w_m2": 27.9352,
+   "deep_w_m2": 32.3583,
+   "deep_end_c": 5.5688
+  },
+  {
+   "year_of_coupling": 4,
+   "model_year": 64,
+   "surface_c": 7.6089,
+   "whole_ocean_w_m2": 28.2874,
+   "deep_w_m2": 27.9728,
+   "deep_end_c": 5.831
+  },
+  {
+   "year_of_coupling": 5,
+   "model_year": 65,
+   "surface_c": 7.5367,
+   "whole_ocean_w_m2": 27.6719,
+   "deep_w_m2": 25.4358,
+   "deep_end_c": 6.0694
+  },
+  {
+   "year_of_coupling": 6,
+   "model_year": 66,
+   "surface_c": 7.4759,
+   "whole_ocean_w_m2": 26.4789,
+   "deep_w_m2": 23.175,
+   "deep_end_c": 6.2865
+  },
+  {
+   "year_of_coupling": 7,
+   "model_year": 67,
+   "surface_c": 7.4934,
+   "whole_ocean_w_m2": 25.5733,
+   "deep_w_m2": 21.5831,
+   "deep_end_c": 6.4887
+  },
+  {
+   "year_of_coupling": 8,
+   "model_year": 68,
+   "surface_c": 7.6187,
+   "whole_ocean_w_m2": 24.7465,
+   "deep_w_m2": 20.1219,
+   "deep_end_c": 6.6773
+  },
+  {
+   "year_of_coupling": 9,
+   "model_year": 69,
+   "surface_c": 7.7538,
+   "whole_ocean_w_m2": 23.7861,
+   "deep_w_m2": 19.2413,
+   "deep_end_c": 6.8575
+  },
+  {
+   "year_of_coupling": 10,
+   "model_year": 70,
+   "surface_c": 7.8916,
+   "whole_ocean_w_m2": 22.7806,
+   "deep_w_m2": 17.7454,
+   "deep_end_c": 7.0238
+  },
+  {
+   "year_of_coupling": 11,
+   "model_year": 71,
+   "surface_c": 8.0329,
+   "whole_ocean_w_m2": 22.0311,
+   "deep_w_m2": 17.0894,
+   "deep_end_c": 7.1839
+  },
+  {
+   "year_of_coupling": 12,
+   "model_year": 72,
+   "surface_c": 8.1483,
+   "whole_ocean_w_m2": 21.291,
+   "deep_w_m2": 16.0818,
+   "deep_end_c": 7.3345
+  },
+  {
+   "year_of_coupling": 13,
+   "model_year": 73,
+   "surface_c": 8.275,
+   "whole_ocean_w_m2": 20.6443,
+   "deep_w_m2": 15.6755,
+   "deep_end_c": 7.4815
+  },
+  {
+   "year_of_coupling": 14,
+   "model_year": 74,
+   "surface_c": 8.2985,
+   "whole_ocean_w_m2": 19.2405,
+   "deep_w_m2": 15.2499,
+   "deep_end_c": 7.6244
+  },
+  {
+   "year_of_coupling": 15,
+   "model_year": 75,
+   "surface_c": 8.4206,
+   "whole_ocean_w_m2": 18.3065,
+   "deep_w_m2": 14.2497,
+   "deep_end_c": 7.7579
+  },
+  {
+   "year_of_coupling": 16,
+   "model_year": 76,
+   "surface_c": 8.4707,
+   "whole_ocean_w_m2": 17.5419,
+   "deep_w_m2": 13.7837,
+   "deep_end_c": 7.8869
+  },
+  {
+   "year_of_coupling": 17,
+   "model_year": 77,
+   "surface_c": 8.5402,
+   "whole_ocean_w_m2": 16.3604,
+   "deep_w_m2": 13.324,
+   "deep_end_c": 8.0119
+  },
+  {
+   "year_of_coupling": 18,
+   "model_year": 78,
+   "surface_c": 8.5738,
+   "whole_ocean_w_m2": 15.4466,
+   "deep_w_m2": 12.5009,
+   "deep_end_c": 8.129
+  },
+  {
+   "year_of_coupling": 19,
+   "model_year": 79,
+   "surface_c": 8.6453,
+   "whole_ocean_w_m2": 14.8745,
+   "deep_w_m2": 12.0928,
+   "deep_end_c": 8.2422
+  },
+  {
+   "year_of_coupling": 20,
+   "model_year": 80,
+   "surface_c": 8.6876,
+   "whole_ocean_w_m2": 14.0614,
+   "deep_w_m2": 11.0861,
+   "deep_end_c": 8.3462
+  }
+ ],
+ "fresh_isolated": [
+  {
+   "year_of_coupling": 1,
+   "model_year": 61,
+   "surface_c": 11.1801,
+   "whole_ocean_w_m2": -6.0331,
+   "deep_w_m2": 0.8347,
+   "deep_end_c": 4.5071
+  },
+  {
+   "year_of_coupling": 2,
+   "model_year": 62,
+   "surface_c": 10.9807,
+   "whole_ocean_w_m2": 0.4319,
+   "deep_w_m2": 0.8459,
+   "deep_end_c": 4.515
+  },
+  {
+   "year_of_coupling": 3,
+   "model_year": 63,
+   "surface_c": 10.8538,
+   "whole_ocean_w_m2": 1.7165,
+   "deep_w_m2": 0.8579,
+   "deep_end_c": 4.5231
+  },
+  {
+   "year_of_coupling": 4,
+   "model_year": 64,
+   "surface_c": 10.7725,
+   "whole_ocean_w_m2": 2.1969,
+   "deep_w_m2": 0.8703,
+   "deep_end_c": 4.5312
+  },
+  {
+   "year_of_coupling": 5,
+   "model_year": 65,
+   "surface_c": 10.7464,
+   "whole_ocean_w_m2": 2.0811,
+   "deep_w_m2": 0.8825,
+   "deep_end_c": 4.5395
+  },
+  {
+   "year_of_coupling": 6,
+   "model_year": 66,
+   "surface_c": 10.7141,
+   "whole_ocean_w_m2": 2.1703,
+   "deep_w_m2": 0.8944,
+   "deep_end_c": 4.5479
+  },
+  {
+   "year_of_coupling": 7,
+   "model_year": 67,
+   "surface_c": 10.7153,
+   "whole_ocean_w_m2": 2.555,
+   "deep_w_m2": 0.9059,
+   "deep_end_c": 4.5564
+  },
+  {
+   "year_of_coupling": 8,
+   "model_year": 68,
+   "surface_c": 10.711,
+   "whole_ocean_w_m2": 2.1702,
+   "deep_w_m2": 0.9169,
+   "deep_end_c": 4.5649
+  },
+  {
+   "year_of_coupling": 9,
+   "model_year": 69,
+   "surface_c": 10.7044,
+   "whole_ocean_w_m2": 1.7244,
+   "deep_w_m2": 0.9278,
+   "deep_end_c": 4.5736
+  },
+  {
+   "year_of_coupling": 10,
+   "model_year": 70,
+   "surface_c": 10.712,
+   "whole_ocean_w_m2": 1.8801,
+   "deep_w_m2": 0.9377,
+   "deep_end_c": 4.5824
+  },
+  {
+   "year_of_coupling": 11,
+   "model_year": 71,
+   "surface_c": 10.7409,
+   "whole_ocean_w_m2": 2.4443,
+   "deep_w_m2": 0.947,
+   "deep_end_c": 4.5913
+  },
+  {
+   "year_of_coupling": 12,
+   "model_year": 72,
+   "surface_c": 10.7158,
+   "whole_ocean_w_m2": 2.079,
+   "deep_w_m2": 0.9556,
+   "deep_end_c": 4.6003
+  },
+  {
+   "year_of_coupling": 13,
+   "model_year": 73,
+   "surface_c": 10.7405,
+   "whole_ocean_w_m2": 2.5789,
+   "deep_w_m2": 0.9636,
+   "deep_end_c": 4.6093
+  },
+  {
+   "year_of_coupling": 14,
+   "model_year": 74,
+   "surface_c": 10.7443,
+   "whole_ocean_w_m2": 2.3402,
+   "deep_w_m2": 0.971,
+   "deep_end_c": 4.6184
+  },
+  {
+   "year_of_coupling": 15,
+   "model_year": 75,
+   "surface_c": 10.7637,
+   "whole_ocean_w_m2": 2.1699,
+   "deep_w_m2": 0.9779,
+   "deep_end_c": 4.6275
+  },
+  {
+   "year_of_coupling": 16,
+   "model_year": 76,
+   "surface_c": 10.7702,
+   "whole_ocean_w_m2": 2.3422,
+   "deep_w_m2": 0.9841,
+   "deep_end_c": 4.6368
+  },
+  {
+   "year_of_coupling": 17,
+   "model_year": 77,
+   "surface_c": 10.7424,
+   "whole_ocean_w_m2": 1.7613,
+   "deep_w_m2": 0.9899,
+   "deep_end_c": 4.646
+  },
+  {
+   "year_of_coupling": 18,
+   "model_year": 78,
+   "surface_c": 10.7302,
+   "whole_ocean_w_m2": 1.714,
+   "deep_w_m2": 0.9951,
+   "deep_end_c": 4.6554
+  }
+ ],
+ "saline_circulating": [
+  {
+   "year_of_coupling": 1,
+   "model_year": 61,
+   "surface_c": 10.1145,
+   "whole_ocean_w_m2": 15.2433,
+   "deep_w_m2": 37.7848,
+   "deep_end_c": 4.8533
+  },
+  {
+   "year_of_coupling": 2,
+   "model_year": 62,
+   "surface_c": 8.6618,
+   "whole_ocean_w_m2": 25.6271,
+   "deep_w_m2": 36.4405,
+   "deep_end_c": 5.1947
+  }
+ ],
+ "saline_isolated": [
+  {
+   "year_of_coupling": 1,
+   "model_year": 61,
+   "surface_c": 11.1838,
+   "whole_ocean_w_m2": -5.9984,
+   "deep_w_m2": 0.8346,
+   "deep_end_c": 4.5071
+  },
+  {
+   "year_of_coupling": 2,
+   "model_year": 62,
+   "surface_c": 10.9411,
+   "whole_ocean_w_m2": 0.6504,
+   "deep_w_m2": 0.846,
+   "deep_end_c": 4.515
+  }
+ ]
+}

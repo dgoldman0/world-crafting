@@ -1,6 +1,18 @@
 {
- "about": "Global-mean surface temperature of each test run against its baseline over the README's stated years, from the runs' yearly summaries (progress.json); each repair with its class, the first calibration against the uncalibrated run's year 12, and sensitivity tests: the longwave correction with ice optics, the cloud-water bracket's upper bound, and two of PlaSim's Earth-tuned cloud settings",
+ "about": "Global-mean surface temperature of each test run against its baseline over the stated years: earlier repairs with their class, the first calibration against the uncalibrated run's year 12, four sensitivity tests (longwave correction with ice optics, cloud-water full-column bound, and two Earth-tuned cloud settings), and five full-light lab studies (mixed-phase cloud law and radii, dilute-ascent cloud water, dark vs pale biological crust across two restarts, transient year-62 coupled basin circulation vs isolated columns, and seawater salinity in South Pole-Aitken).",
  "sources": [
+  {
+   "path": "lab/validation/open_moon_columns.json",
+   "sha256": "100b401075504a3d4b5c871f3bbe1d1440ad7c0701bf77dd20f7da8dbd34b7cf"
+  },
+  {
+   "path": "lab/validation/open_moon_seas.json",
+   "sha256": "6a972ca386943deb7858369c0deb63aa2a46f659d6a68ce418f0af6b48f30453"
+  },
+  {
+   "path": "lab/validation/open_moon_trials.json",
+   "sha256": "3bb5b8b3fc2d0d9ce2bad57e7bfe604bd90793305f8c0a09284b4d3589d6ef5a"
+  },
   {
    "path": "/media/projectspace/terluna-research/gcm-runs/A/progress.json",
    "sha256": "b832b428891da3ac70d21911897b95dad5d8796e79f44497bbd67c4ace814a25"
@@ -294,6 +306,130 @@
    },
    "change_k": -4.982,
    "note": "settles near 289.0 K"
+  },
+  {
+   "label": "Mixed phase and ice/snow radii",
+   "kind": "lab: cloud physics",
+   "baseline": {
+    "run": "nofactors_dyn",
+    "years": [
+     31,
+     160
+    ],
+    "surface_k": 288.586,
+    "n": 130
+   },
+   "test": {
+    "run": "split",
+    "years": [
+     31,
+     160
+    ],
+    "surface_k": 284.061,
+    "n": 130
+   },
+   "change_k": -4.524,
+   "note": "full-light 50 m slab; 15 levels, 1,800 s step, stated damping, unit ice factors"
+  },
+  {
+   "label": "Dilute-ascent cloud water",
+   "kind": "lab: cloud physics",
+   "baseline": {
+    "run": "split",
+    "years": [
+     31,
+     160
+    ],
+    "surface_k": 284.061,
+    "n": 130
+   },
+   "test": {
+    "run": "revised",
+    "years": [
+     31,
+     160
+    ],
+    "surface_k": 285.862,
+    "n": 130
+   },
+   "change_k": 1.801,
+   "note": "added over mixed phase and separate radii on the full-light 50 m slab"
+  },
+  {
+   "label": "Dark vs pale biological crust",
+   "kind": "lab: surface",
+   "baseline": {
+    "run": "pale70 / pale117",
+    "years": [
+     6,
+     10
+    ],
+    "surface_k": 287.825,
+    "n": 10
+   },
+   "test": {
+    "run": "crust70 / crust117",
+    "years": [
+     6,
+     10
+    ],
+    "surface_k": 289.203,
+    "n": 10
+   },
+   "change_k": 1.377,
+   "range_k": [
+    1.211,
+    1.544
+   ],
+   "note": "two 50 m slab restarts (years 6-10 after years 70 and 117): +1.211 and +1.544 K"
+  },
+  {
+   "label": "Circulating seas vs isolated columns",
+   "kind": "lab: ocean transient",
+   "baseline": {
+    "run": "walls",
+    "years": [
+     62,
+     62
+    ],
+    "surface_k": 284.091,
+    "n": 1
+   },
+   "test": {
+    "run": "basin",
+    "years": [
+     62,
+     62
+    ],
+    "surface_k": 281.812,
+    "n": 1
+   },
+   "change_k": -2.279,
+   "note": "year 62 transient; deep water below 243 m still absorbing +36.44 W/m2"
+  },
+  {
+   "label": "Seawater vs fresh in South Pole-Aitken",
+   "kind": "lab: ocean",
+   "baseline": {
+    "run": "motion",
+    "years": [
+     62,
+     62
+    ],
+    "surface_k": 281.69,
+    "n": 1
+   },
+   "test": {
+    "run": "basin",
+    "years": [
+     62,
+     62
+    ],
+    "surface_k": 281.812,
+    "n": 1
+   },
+   "change_k": 0.122,
+   "note": "year 62 global mean (+0.82 K locally in South Pole-Aitken)"
   }
  ]
 }

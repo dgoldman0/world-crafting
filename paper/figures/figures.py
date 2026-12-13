@@ -132,45 +132,154 @@ def fig_layers():
 
 
 def fig_repairs():
-    """Each repair's change to the global-mean surface temperature, coloured by its class, beside the sensitivity tests."""
+    """Each repair's change to the global-mean surface temperature, coloured by its class, beside sensitivity and lab studies."""
     from matplotlib.patches import Patch
     rows = load('repairs')['rows']
-    repairs = [r for r in rows if not r['kind'].startswith('test')]
+    repairs = [r for r in rows if not r['kind'].startswith(('test', 'lab'))]
     tests = [r for r in rows if r['kind'].startswith('test')]
-    order = repairs + tests
+    labs = [r for r in rows if r['kind'].startswith('lab')]
+    order = repairs + tests + labs
     y = np.arange(len(order))[::-1].astype(float)
-    y[len(repairs):] -= 0.6                                          # a gap before the sensitivity tests
-    face = {'general': BLUE, 'method': AQUA, 'calibration': ORANGE, 'general with a calibration': BLUE,
-            'test: calibration with a general repair': ORANGE, 'test: setting': CONTEXT}
-    hatch = {'general with a calibration': ORANGE, 'test: calibration with a general repair': BLUE}
-    lo, hi = -7.5, 13.5
-    fig, ax = plt.subplots(figsize=(FULL, 3.0))
-    plt.rcParams['hatch.linewidth'] = 1.6
+    y[len(repairs):] -= 0.72                                         # gap before sensitivity tests
+    y[len(repairs) + len(tests):] -= 0.72                            # gap before full-light lab studies
+    face = {
+        'general': BLUE,
+        'method': AQUA,
+        'calibration': ORANGE,
+        'general with a calibration': BLUE,
+        'test: calibration with a general repair': ORANGE,
+        'test: setting': CONTEXT,
+        'lab: cloud physics': BLUE,
+        'lab: surface': CONTEXT,
+        'lab: ocean': AQUA,
+        'lab: ocean transient': 'white',
+    }
+    hatch = {
+        'general with a calibration': ORANGE,
+        'test: calibration with a general repair': BLUE,
+        'lab: ocean transient': AQUA,
+    }
+    lo, hi = -8.6, 14.0
+    fig, ax = plt.subplots(figsize=(FULL, 4.45))
+    plt.rcParams['hatch.linewidth'] = 1.4
     for yi, r in zip(y, order):
         v = r['change_k']
         shown = max(v, lo)                                           # the first calibration runs off the scale
-        ax.barh(yi, shown, height=0.56, color=face[r['kind']], zorder=3,
-                hatch='////' if r['kind'] in hatch else None, edgecolor=hatch.get(r['kind'], 'none'), linewidth=0)
+        transient = r['kind'] == 'lab: ocean transient'
+        ax.barh(yi, shown, height=0.58, color=face[r['kind']], zorder=3,
+                hatch='////' if r['kind'] in hatch else None,
+                edgecolor=hatch.get(r['kind'], 'none'),
+                linewidth=0.9 if transient else 0)
+        if 'range_k' in r:
+            rlo, rhi = r['range_k']
+            ax.plot([rlo, rhi], [yi, yi], color=INK, lw=1.3, zorder=5)
+            ax.plot([rlo, rlo], [yi - 0.14, yi + 0.14], color=INK, lw=1.0, zorder=5)
+            ax.plot([rhi, rhi], [yi - 0.14, yi + 0.14], color=INK, lw=1.0, zorder=5)
+            ax.annotate(f'+{rlo:.2f} to +{rhi:.2f} K', (rhi, yi), xytext=(4, 0),
+                        textcoords='offset points', ha='left', va='center', color=INK2, fontsize=7)
+            continue
         if shown != v:                                               # labelled inside the bar, which runs to the axis edge
             ax.annotate(f'{v:+.1f} K or more, off the scale'.replace('-', '−'), (lo, yi), xytext=(4, 0),
                         textcoords='offset points', ha='left', va='center', color=INK, fontsize=7)
             continue
-        ax.annotate(f'{v:+.2f} K'.replace('-', '−'), (v, yi), xytext=(4 if v >= 0 else -4, 0), textcoords='offset points',
+        if transient:
+            txt = f'{v:+.2f} K (transient)'.replace('-', '−')
+        elif r['label'].startswith('Seawater vs fresh'):
+            txt = f'{v:+.2f} K (+0.82 K in basin)'
+        else:
+            txt = f'{v:+.2f} K'.replace('-', '−')
+        ax.annotate(txt, (v, yi), xytext=(4 if v >= 0 else -4, 0), textcoords='offset points',
                     ha='left' if v >= 0 else 'right', va='center', color=INK2, fontsize=7)
     ax.axvline(0, color=INK2, lw=0.8, zorder=4)
-    names = [r['label'].replace('CO2 and O2', 'CO₂ and O₂') for r in order]
+    names = [r['label'].replace('CO2 and O2', 'CO₂ and O₂').replace('Pole-Aitken', 'Pole–Aitken') for r in order]
     ax.set_yticks(y, names)
     ax.tick_params(axis='y', length=0)
     ax.grid(axis='y', visible=False)
-    ax.text(lo, y[0] + 0.62, 'Repairs, in the order made', color=INK, fontsize=7.5, fontweight='bold', va='bottom')
-    ax.text(lo, y[len(repairs)] + 0.62, 'Sensitivity tests', color=INK, fontsize=7.5, fontweight='bold', va='bottom')
-    handles = [Patch(facecolor=BLUE, label='General repair'), Patch(facecolor=AQUA, label='Method, lunar table'),
-               Patch(facecolor=ORANGE, label='Calibration'),
-               Patch(facecolor=BLUE, edgecolor=ORANGE, hatch='////', linewidth=0, label='Two classes in one step'),
-               Patch(facecolor=CONTEXT, label='Earth-tuned setting varied')]
-    ax.legend(handles=handles, loc='upper right', fontsize=7, handlelength=1.4, borderaxespad=0.2)
-    ax.set(xlim=(lo, hi), ylim=(y[-1] - 0.6, y[0] + 1.3), xlabel='Change in the global-mean surface temperature (K)')
+    hdr_bbox = dict(boxstyle='square,pad=0.12', fc='white', ec='none')
+    ax.text(lo, y[0] + 0.56, 'Repairs, in the order made', color=INK, fontsize=7.5, fontweight='bold',
+            va='bottom', bbox=hdr_bbox, zorder=5)
+    ax.text(lo, y[len(repairs)] + 0.56, 'Sensitivity tests', color=INK, fontsize=7.5, fontweight='bold',
+            va='bottom', bbox=hdr_bbox, zorder=5)
+    ax.text(lo, y[len(repairs) + len(tests)] + 0.56, 'Full-light lab studies (15-level, 1,800 s step)', color=INK,
+            fontsize=7.5, fontweight='bold', va='bottom', bbox=hdr_bbox, zorder=5)
+    handles = [
+        Patch(facecolor=BLUE, label='General repair or cloud law'),
+        Patch(facecolor=AQUA, label='Method or coupled seas'),
+        Patch(facecolor='white', edgecolor=AQUA, hatch='////', linewidth=0.9, label='Transient ocean response'),
+        Patch(facecolor=ORANGE, label='Calibration'),
+        Patch(facecolor=BLUE, edgecolor=ORANGE, hatch='////', linewidth=0, label='Two classes in one step'),
+        Patch(facecolor=CONTEXT, label='Setting or surface varied'),
+    ]
+    ax.legend(handles=handles, loc='upper right', fontsize=6.9, handlelength=1.4, borderaxespad=0.2)
+    ax.set(xlim=(lo, hi), ylim=(y[-1] - 0.65, y[0] + 1.25), xlabel='Change in the global-mean surface temperature (K)')
     save(fig, 'fig_repairs')
+
+
+def fig_coupled_seas():
+    """Global surface temperature and deep-ocean heat uptake below 243 m across 20 years after MITgcm basin coupling."""
+    d = load('coupled_seas')
+    fc = d['fresh_circulating']
+    fi = d['fresh_isolated']
+    sc = d['saline_circulating']
+    si = d['saline_isolated']
+    slab_c = d['slab_phase_size_mean_c']
+
+    fig, (a, b) = plt.subplots(1, 2, figsize=(FULL, 2.75), gridspec_kw=dict(wspace=0.32))
+
+    # Left panel: global surface temperature
+    a.axhline(slab_c, color=MUTED, lw=0.9, ls='--', zorder=1)
+    a.plot([r['year_of_coupling'] for r in fi], [r['surface_c'] for r in fi],
+           color=ORANGE, zorder=3)
+    a.plot([r['year_of_coupling'] for r in fc], [r['surface_c'] for r in fc],
+           color=BLUE, zorder=3)
+    a.scatter([sc[-1]['year_of_coupling']], [sc[-1]['surface_c']], s=28, marker='D',
+              color='white', edgecolor=INK, linewidth=1.1, zorder=5)
+    a.scatter([si[-1]['year_of_coupling']], [si[-1]['surface_c']], s=28, marker='D',
+              color='white', edgecolor=INK, linewidth=1.1, zorder=5)
+
+    label(a, 20.2, slab_c + 0.14, f'50 m slab mean ({slab_c:.2f} °C)', ha='right', va='bottom',
+          color=MUTED, fontsize=6.8)
+    label(a, 20.2, 10.50, 'Isolated columns\n(all fresh)', ha='right', va='top',
+          color=ORANGE, fontsize=7.0)
+    label(a, 20.0, 7.62, 'Circulating basins\n(all fresh)', ha='right', va='center',
+          color=BLUE, fontsize=7.0)
+    label(a, 2.0, sc[-1]['surface_c'], 'Seawater yr 2:\n8.66 °C (basin)',
+          xytext=(24, 18), textcoords='offset points', ha='left', va='center', color=INK2, fontsize=6.8,
+          arrowprops=dict(arrowstyle='-', color=AXIS, lw=0.7, shrinkA=0, shrinkB=4))
+    label(a, 2.0, si[-1]['surface_c'], 'Seawater yr 2:\n10.94 °C (isolated)',
+          xytext=(10, -24), textcoords='offset points', ha='left', va='top', color=INK2, fontsize=6.7,
+          arrowprops=dict(arrowstyle='-', color=AXIS, lw=0.7, shrinkA=0, shrinkB=4))
+
+    a.set(xlim=(0.5, 20.8), ylim=(7.0, 11.75), xticks=[1, 5, 10, 15, 20],
+          xlabel='Years after coupling (years 61–80)',
+          ylabel='Global surface temperature (°C)')
+    a.set_title('Surface temperature', pad=6)
+
+    # Right panel: deep-ocean heat uptake below 243 m
+    b.axhline(0.0, color=AXIS, lw=0.8, zorder=1)
+    b.plot([r['year_of_coupling'] for r in fi], [r['deep_w_m2'] for r in fi],
+           color=ORANGE, zorder=3)
+    b.plot([r['year_of_coupling'] for r in fc], [r['deep_w_m2'] for r in fc],
+           color=BLUE, zorder=3)
+    b.scatter([sc[-1]['year_of_coupling']], [sc[-1]['deep_w_m2']], s=28, marker='D',
+              color='white', edgecolor=INK, linewidth=1.1, zorder=5)
+    b.scatter([si[-1]['year_of_coupling']], [si[-1]['deep_w_m2']], s=28, marker='D',
+              color='white', edgecolor=INK, linewidth=1.1, zorder=5)
+
+    label(b, 2.0, sc[-1]['deep_w_m2'], 'Seawater yr 2:\n+36.4 W m$^{-2}$',
+          xytext=(30, 8), textcoords='offset points', ha='left', va='center', color=INK2, fontsize=6.8,
+          arrowprops=dict(arrowstyle='-', color=AXIS, lw=0.7, shrinkA=0, shrinkB=4))
+    label(b, 20.0, fc[-1]['deep_w_m2'], '+11.1 W m$^{-2}$ at yr 20\n(4.50→8.35 °C deep)',
+          xytext=(-4, 28), textcoords='offset points', ha='right', va='bottom', color=BLUE, fontsize=6.9,
+          arrowprops=dict(arrowstyle='-', color=AXIS, lw=0.7, shrinkA=0, shrinkB=3))
+    label(b, 19.6, 2.8, 'Isolated columns (0.8–1.0 W m$^{-2}$)',
+          ha='right', va='bottom', color=ORANGE, fontsize=6.9)
+
+    b.set(xlim=(0.5, 20.8), ylim=(-2.0, 45.5), xticks=[1, 5, 10, 15, 20],
+          xlabel='Years after coupling (years 61–80)',
+          ylabel='Storage below 243 m (W m$^{-2}$)')
+    b.set_title('Deep-ocean heat uptake', pad=6)
+    save(fig, 'fig_coupled_seas')
 
 
 def fig_gap():
@@ -196,4 +305,4 @@ def fig_gap():
 
 
 if __name__ == '__main__':
-    fig_regimes(); fig_sun_clock(); fig_slant(); fig_layers(); fig_repairs(); fig_gap()
+    fig_regimes(); fig_sun_clock(); fig_slant(); fig_layers(); fig_repairs(); fig_coupled_seas(); fig_gap()

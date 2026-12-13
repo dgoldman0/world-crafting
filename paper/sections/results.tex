@@ -63,14 +63,18 @@ cloud cover climbed from 20 to 38\%.\claim{G05}\claim{G16}
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_repairs.pdf}
-\caption{Change in the global-mean surface temperature from each repair, by class, and from four sensitivity
-tests, each against its own baseline in Table~\ref{tab:states}: the uncalibrated run for the first calibration,
-whose bar runs off the scale; the first calibrated run for the cloud water and the full-column bound; the
-cloud-water run for the convective cover; the Earth-orbit state for the Sun, the tilt and the split; the
-Sun-and-tilt run for the curved air and the two cloud settings; the curved-air run for the gas bands; and the
-corrected-curved-air state for the longwave test. The curved-air and gas-band runs used the first channels of the curved-air
-table. Bars are means over the years in Table~\ref{tab:states} and the accompanying data, against each
-baseline's own years; several runs were still drifting, and the longwave test, extrapolated to balance, would settle at 306.8--307.1~K.\claim{G13}}
+\caption{Change in global-mean surface temperature from earlier repairs by class, four ten-level sensitivity tests,
+and five full-light fifteen-level lab studies, each measured against its own baseline in Table~\ref{tab:states}.
+Earlier ten-level comparisons pair the first calibration against the warming uncalibrated run (off the scale),
+cloud water and the full-column bound against the first calibrated run, convective cover against the cloud-water run,
+Sun and tilt against the Earth-orbit state, curved air and the two cloud settings against the Sun-and-tilt state, gas
+bands against the curved-air run, and the longwave test (extrapolating toward 306.8--307.1~K) against the
+corrected-curved-air state. Full-light fifteen-level lab studies compare mixed phase and separate ice/snow radii
+against original clouds (years 31--160), dilute-ascent cloud water against mixed phase and radii (years 31--160),
+dark minus pale biological crust across two 50~m slab restarts (years 6--10, whisker spanning $+$1.21 to $+$1.54~K),
+circulating MITgcm seas against isolated columns in year 62 (hatched bar marking a transient response while deep
+water below 243~m still absorbs $+$36.44~W\,m$^{-2}$), and seawater salinity ($S=35$) in South Pole--Aitken against
+an all-fresh circulating control in year 62.\claim{G13}\claim{G31}\claim{G33}\claim{G34}}
 \label{fig:repairs}
 \end{figure}
 
@@ -169,16 +173,29 @@ warmer than an all-fresh circulating control (12.01 against 11.19\,\textdegree C
 coupled perturbations from the same year-61 state gave global means of 9.126\,\textdegree C with revised ascent
 cloud water, 8.730\,\textdegree C with dark crust and 8.486\,\textdegree C with pale crust.\claim{G34}
 
-That 2.28~K year-62 cooling relative to isolated columns remains explicitly transient. Because ocean initialisation
-decayed temperatures exponentially toward 4\,\textdegree C below 50~m, water below 243~m began at a volume mean of
-4.50\,\textdegree C and absorbed $+$36.44~W\,m$^{-2}$ per unit wet area in year 62 under circulation (64.3\% in the
-large near-side basin, 20.7\% in South Pole--Aitken) while the upper 243~m lost 10.81~W\,m$^{-2}$ (whole-ocean gain
-$+$25.63~W\,m$^{-2}$ against $+$0.65~W\,m$^{-2}$ in isolation).\claim{G34} In a 20-year all-fresh control, deep water
-below 243~m warmed from 4.50 to 8.35\,\textdegree C yet still absorbed $+$11.09~W\,m$^{-2}$ in year 20 as global
-surface temperature rebounded from 7.54\,\textdegree C in year 5 to 8.69\,\textdegree C in year 20 (against
-10.74\,\textdegree C in isolated columns over years 9--18).\claim{G34} Both the settled climate temperature and the
-presence of multidecadal cycles under circulating seas therefore remain open pending deep-profile sensitivity and
-longer equilibration.
+That 2.28~K year-62 cooling relative to isolated columns remains explicitly transient (Figure~\ref{fig:coupled_seas}).
+Because ocean initialisation decayed temperatures exponentially toward 4\,\textdegree C below 50~m, water below
+243~m began at a volume mean of 4.50\,\textdegree C and absorbed $+$36.44~W\,m$^{-2}$ per unit wet area in year 62
+under circulation (64.3\% in the large near-side basin, 20.7\% in South Pole--Aitken) while the upper 243~m lost
+10.81~W\,m$^{-2}$ (whole-ocean gain $+$25.63~W\,m$^{-2}$ against $+$0.65~W\,m$^{-2}$ in isolation).\claim{G34} In a
+20-year all-fresh control, deep water below 243~m warmed from 4.50 to 8.35\,\textdegree C yet still absorbed
+$+$11.09~W\,m$^{-2}$ in year 20 as global surface temperature rebounded from 7.54\,\textdegree C in year 5 to
+8.69\,\textdegree C in year 20 (against 10.74\,\textdegree C in isolated columns over years 9--18).\claim{G34} Both
+the settled climate temperature and the presence of multidecadal cycles under circulating seas therefore remain open
+pending deep-profile sensitivity and longer equilibration.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_coupled_seas.pdf}
+\caption{Global-mean surface temperature (left) and deep-ocean heat storage below 243~m per unit wet area (right)
+across twenty years after coupling fifteen-level MITgcm basins to ExoPlaSim from year 60 of the mixed-phase slab
+run (model years 61--80). Solid curves show all-fresh circulating basins (blue, 20~years) and isolated water columns
+sharing identical bathymetry and vertical mixing (orange, 18~years); the dashed horizontal line marks the 50~m slab
+mean (10.91\,\textdegree C over years 31--160), and diamonds mark year~2 (model year 62) with practical salinity 35
+in South Pole--Aitken (8.66\,\textdegree C and $+$36.44~W\,m$^{-2}$ circulating against 10.94\,\textdegree C and
+$+$0.85~W\,m$^{-2}$ in isolation).\claim{G31}\claim{G34}}
+\label{fig:coupled_seas}
+\end{figure}
 
 \textbf{Coupling CM1 boxes to the GCM and horizontal resolution.} Comparing whole-column CM1 boxes against the
 GCM under a predeclared agreement test (asking for lunar-day rain within 10\% and at most 15\% shifted across
