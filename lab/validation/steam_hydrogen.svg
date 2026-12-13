@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="580" viewBox="0 0 1160 580" role="img" aria-labelledby="title desc">
+<title id="title">Water destruction and the effect of escape cooling</title>
+<desc id="desc">The laboratory water absorption spectra differ mainly at high pressure. The ocean temperature depends strongly on the heat removed by the wind inward of 0.96 astronomical units.</desc>
+<rect width="1160" height="580" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34.00" y="45.00" text-anchor="start" font-size="27" fill="#132c3d" font-weight="700">Water loss and the temperature of the ocean</text>
+<text x="34.00" y="78.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">A billion years sets the comparison rate. The calculations below keep the planet and the Sun fixed.</text>
+<line x1="34.00" y1="101.00" x2="1126.00" y2="101.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="34.00" y="140.00" text-anchor="start" font-size="20" fill="#132c3d" font-weight="700">Water molecules struck by photons</text>
+<text x="34.00" y="168.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Share of the required rate at 440 K and 0.957 au</text>
+<text x="34.00" y="197.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Ranjan et al. spectra at 292 K</text>
+<line x1="36.00" y1="225.00" x2="57.00" y2="225.00" stroke="#4f5098" stroke-width="4" stroke-dasharray="none"/>
+<text x="64.00" y="230.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">Cutoff near 216 nm</text>
+<line x1="274.00" y1="225.00" x2="295.00" y2="225.00" stroke="#006a72" stroke-width="4" stroke-dasharray="none"/>
+<text x="302.00" y="230.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">Extrapolated to 230 nm</text>
+<text x="34.00" y="283.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">Above 0.01 Pa</text>
+<rect x="170.00" y="261.00" width="17.12" height="14.00" fill="#4f5098"/>
+<text x="196.12" y="273.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">2.1%</text>
+<rect x="170.00" y="280.00" width="17.12" height="14.00" fill="#006a72"/>
+<text x="196.12" y="292.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">2.1%</text>
+<text x="34.00" y="341.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">Above 1 Pa</text>
+<rect x="170.00" y="319.00" width="32.75" height="14.00" fill="#4f5098"/>
+<text x="211.75" y="331.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">4.0%</text>
+<rect x="170.00" y="338.00" width="32.45" height="14.00" fill="#006a72"/>
+<text x="211.45" y="350.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">4.0%</text>
+<text x="34.00" y="399.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">Above 100 Pa</text>
+<rect x="170.00" y="377.00" width="82.40" height="14.00" fill="#4f5098"/>
+<text x="261.40" y="389.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">10.2%</text>
+<rect x="170.00" y="396.00" width="72.65" height="14.00" fill="#006a72"/>
+<text x="251.65" y="408.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">9.0%</text>
+<text x="34.00" y="457.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">Whole column</text>
+<rect x="170.00" y="435.00" width="127.78" height="14.00" fill="#4f5098"/>
+<text x="306.78" y="447.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">15.8%</text>
+<rect x="170.00" y="454.00" width="270.62" height="14.00" fill="#006a72"/>
+<text x="449.62" y="466.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">33.4%</text>
+<line x1="550.00" y1="123.00" x2="550.00" y2="504.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="583.00" y="140.00" text-anchor="start" font-size="20" fill="#132c3d" font-weight="700">Ocean temperature at 20% reflection</text>
+<text x="583.00" y="168.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Each curve uses the same radiation table.</text>
+<line x1="584.00" y1="197.00" x2="605.00" y2="197.00" stroke="#006a72" stroke-width="4" stroke-dasharray="none"/>
+<text x="612.00" y="202.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">Fitted rate</text>
+<line x1="751.00" y1="197.00" x2="772.00" y2="197.00" stroke="#4f5098" stroke-width="4" stroke-dasharray="none"/>
+<text x="779.00" y="202.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">Printed rate</text>
+<line x1="918.00" y1="197.00" x2="939.00" y2="197.00" stroke="#ad4711" stroke-width="4" stroke-dasharray="none"/>
+<text x="946.00" y="202.00" text-anchor="start" font-size="15" fill="#ad4711" font-weight="700">Zero escape</text>
+<line x1="654.00" y1="444.00" x2="1095.00" y2="444.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="643.00" y="449.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">400 K</text>
+<line x1="654.00" y1="392.00" x2="1095.00" y2="392.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="643.00" y="397.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">450 K</text>
+<line x1="654.00" y1="340.00" x2="1095.00" y2="340.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="643.00" y="345.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">500 K</text>
+<line x1="654.00" y1="288.00" x2="1095.00" y2="288.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="643.00" y="293.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">550 K</text>
+<line x1="654.00" y1="236.00" x2="1095.00" y2="236.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="643.00" y="241.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">600 K</text>
+<line x1="654.00" y1="444.00" x2="654.00" y2="450.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="654.00" y="473.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0.940</text>
+<line x1="764.25" y1="444.00" x2="764.25" y2="450.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="764.25" y="473.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0.945</text>
+<line x1="874.50" y1="444.00" x2="874.50" y2="450.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="874.50" y="473.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0.950</text>
+<line x1="984.75" y1="444.00" x2="984.75" y2="450.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="984.75" y="473.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0.955</text>
+<line x1="1095.00" y1="444.00" x2="1095.00" y2="450.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="1095.00" y="473.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0.960</text>
+<text x="875.00" y="499.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Distance from the Sun in astronomical units</text>
+<polyline points="1095.00,417.93 1076.89,412.80 1059.29,407.60 1042.43,402.40 1026.26,397.20 1010.74,392.00 995.81,386.80 981.33,381.60 967.31,376.40 953.70,371.20 940.45,366.00 927.54,360.80 914.97,355.60 902.71,350.40 890.79,345.20 879.19,340.00 867.90,334.80 856.89,329.60 846.14,324.40 835.67,319.20 825.44,314.00 815.45,308.80 805.74,303.60 796.26,298.40 787.03,293.20 778.02,288.00 769.25,282.80 760.72,277.60 752.41,272.40 744.33,267.20 736.47,262.00 728.88,256.80 721.50,251.60 714.35,246.40 707.46,241.20 700.79,236.00" fill="none" stroke="#ad4711" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700.79" cy="236.00" fill="#ad4711" r="4.5"/>
+<polyline points="1095.00,417.93 1076.89,412.80 1059.29,407.60 1042.43,402.40 1026.26,397.20 1010.73,392.00 995.81,386.80 981.33,381.60 967.31,376.40 953.69,371.20 940.44,366.00 927.52,360.80 914.93,355.60 902.66,350.40 890.70,345.20 879.05,340.00 867.69,334.80 856.56,329.60 845.65,324.40 834.93,319.20 824.34,314.00 813.84,308.80 803.39,303.60 792.84,298.40 782.10,293.20 770.97,288.00 759.22,282.80 746.56,277.60 732.54,272.40 716.63,267.20 698.10,262.00 676.05,256.80 654.00,252.53" fill="none" stroke="#4f5098" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="654.00" cy="252.53" fill="#4f5098" r="4.5"/>
+<polyline points="1095.00,418.55 1092.88,418.00 1073.05,412.80 1053.17,407.60 1032.80,402.40 1011.27,397.20 987.65,392.00 960.62,386.80 928.24,381.60 888.00,376.40 836.43,371.20 768.77,366.00 678.80,360.80 654.00,359.74" fill="none" stroke="#006a72" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="654.00" cy="359.74" fill="#006a72" r="4.5"/>
+<rect x="34.00" y="518.00" width="1092.00" height="48.00" fill="#eff6f7"/>
+<text x="53.00" y="548.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">With zero escape cooling, the radiation table ends at 600 K and 0.9421 au. The curve stops there.</text>
+</g></svg>

@@ -115,6 +115,9 @@ Lighter particles can escape at lower temperatures, and dissociation
 removes a strong coolant. Both effects make composition important
 to any estimate of ocean lifetime. The calculations here determine
 neither a loss rate for that mixture nor a revised ocean temperature.
+The [hydrogen study](steam_hydrogen.md) tests the supply of photons,
+oxygen drag and the effect on ocean temperature of changing the power
+removed by escape.
 
 ## How the band calculation works
 

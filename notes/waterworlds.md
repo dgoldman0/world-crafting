@@ -553,6 +553,15 @@ the underlying atmosphere. These results concern a prescribed layer
 of hot molecular water. Gas composition, temperature and the separate
 loss rates of hydrogen and oxygen remain coupled unknowns.
 
+The [hydrogen and oxygen calculation](../lab/design/steam_hydrogen.md)
+compares the direct photon supply with the hydrogen flux needed
+to destroy the water inventory in a billion years. At 400 K a
+well-mixed neutral atomic flow at that rate would drag 98.7% of
+the oxygen along. Slower escape also removes less heat. At fixed
+albedo 0.20, reducing escape cooling from its fitted value to zero
+warms the 0.95 astronomical unit ocean by 36 K, whereas a change
+in albedo of 0.0068 could offset that warming.
+
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below

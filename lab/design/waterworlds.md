@@ -107,6 +107,20 @@ escape needs to resolve where molecules split, where the remaining
 gas can heat up and whether hydrogen escapes separately from oxygen.
 The resulting ocean lifetime and temperature remain open.
 
+The [hydrogen study](steam_hydrogen.md) tests destruction of the
+ocean through loss of its hydrogen. In a well-mixed neutral atomic
+gas at 400 K, the flux needed to empty the ocean in a billion years
+would remove 98.7% of the oxygen as well. The two published 292 K
+absorption prescriptions give direct photon counts equivalent to
+16–33% of that water loss rate in the saturated 440 K case. The
+products may recombine, and some water could escape intact.
+
+Reducing escape cooling at fixed albedo warms the ocean. At 0.95
+astronomical units the temperature rises from 466 K at the fitted
+rate to 502 K at zero escape. An albedo increase from 0.2000 to
+0.2068 would offset the difference. The effect of reflection
+therefore deserves a separate test.
+
 ## The worlds
 
 | Parameter | Values | Basis |

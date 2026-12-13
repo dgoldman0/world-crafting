@@ -1,0 +1,3007 @@
+{
+ "archive": "steam_hydrogen_20261213_kMajXY7c",
+ "inputs": {
+  "steam_density_20261213_0GnmWWED": {
+   "balance.json": "364f7910b41271312b44afc4fb5b2cbb028aad282f4dfb099a10762268a520ed",
+   "profiles3.json": "6a5759ccc72fd1152c47a5fe93774c2a8c650f5dc6f44ff717807becb31f7aa3"
+  },
+  "steam_heating_20261213_z544r7Yp": {
+   "balance.json": "200dbf0c13e76f778ea49c86f8853da7467295d78137c8311a4c83eff48be42b",
+   "base.py": "acb84ebe202070dd9ca32bfd376c9f2c6a0fc357064f909bf87cfb08cc032af8",
+   "oxygen.csv": "6ed9adf9c09b35ce0d82fac49536640bc4b998326b67c2f636a56ad448587e12",
+   "primary.json": "66ba0d8f89a852493cb9bcec71ffcc9a54257fedb33a24ef0c85f1cfe88ae523",
+   "setup.json": "43e5910f3bbac05c08d8b4c2ae6243ca6b23d25c8f32596aec640024b6ed978a",
+   "transfer.py": "49034ddc9ea652b8dc979251ca5ca7c935b5e90b3316f7eaba6804a12de6a8b2"
+  },
+  "steam_molecules_20261213_RiSZWzdE": {
+   "analysis.json": "96337fe905b8af637346c8ac25795d30c3f9121090f9e4fb918d3a17f1b82bc9",
+   "manifest.json": "34d440293fb9d82953ab5ae611d6327c15690fa0b4fccf1eebfc61c9f9862743",
+   "sun.csv": "b8d4c80c65ba6433190e3df511e836a125b91ada373b825ee45b6db83f53676b"
+  },
+  "steam_wind_20261213_ORt84bNq": {
+   "input.json": "ec830c4a291c9a7a2aef3d92617334b64dd06d729394c9827279cb752b2fe0ae",
+   "wind.json": "7cb8a7127f0c279740cad94c97d5be4769383908e7c7969de70dd43a2b8e6ed0"
+  }
+ },
+ "lab_sha256": {
+  "lab/validation/steam_cooling.json": "d863fb4b2b5efcd3638be74a475d4fef2a029f3d4f59d9ffff9865dfcaead43a",
+  "lab/validation/steam_density.json": "1ef64dc663aea34142bf56b871c80fd525b22295529ebb51ed06632a6afb685d",
+  "lab/validation/steam_escape.json": "0abadda1c7d9a3874db9ba6da89c2b3de1f2b543b2fddbc529e194b96f434dce",
+  "lab/validation/steam_heating.json": "7d89c905dcc7239c416d924d7d4695a43a99bdf5cf19427f597ec52a6ee1ad2b",
+  "python/atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+  "python/atmosphere/waterworlds/steam.py": "b3fdfa418aa525923946da63e340778b26041cd5a63ce28f1b453284afdecc44",
+  "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6"
+ },
+ "mass_unit": "Atomic masses from ATcT v1.228 using H 1.007940 and O 15.99940 in the 18.01528 molecular mass, normalized to the lab molecule.",
+ "masses": [
+  1.00794,
+  15.9994
+ ],
+ "orbit_au": 0.9567855909501479,
+ "parent": "39ab223c620fa8b5ae09fdab27a7a38486737f02",
+ "references": {
+  "chemistry": "https://atct.anl.gov/Thermochemical%20Data/version%201.228/index.php",
+  "fractionation": "https://arxiv.org/abs/1411.7412",
+  "limits": "https://arxiv.org/abs/2402.06933",
+  "water_atmospheres": "https://arxiv.org/abs/1912.07027"
+ },
+ "solar_reference": {
+  "bytes": 1183716,
+  "credit": "Whole Heliosphere Interval 2008 reference solar spectral irradiance, 0.1-2400 nm, version 2 (Woods et al. 2009, Geophys. Res. Lett. 36, L01101), from TIMED SEE, SORCE and a rocket prototype of SDO EVE, as served by LASP LISIRD. Near solar minimum; cite the data paper for any use.",
+  "name": "whi2008_ref_solar_irradiance_ver2.dat",
+  "sha256": "270869df7761805c451c0be7927cb9d06f88745fa6beab55b1bf929f6f2110ed",
+  "url": "https://lasp.colorado.edu/lisird/resources/whi_ref_spectra/data/ref_solar_irradiance_whi-2008_ver2.dat"
+ },
+ "solar_sha": "f19365593172ee2907ebff87cb8716969bed9bc8541f4e2ea837885c8ba7a114",
+ "source": {
+  "article": "https://arxiv.org/abs/2004.04185",
+  "blobs": {
+   "H2O_prescriptions.txt": "0ac036c3c715520be4b02ff741fcabb1a2a85e92",
+   "LICENSE": "b9d3ea7409e98a7316c3a984a1b8c03069da385d",
+   "README.md": "7db6c659615eb869175e0ec59614eaaa7d073e3b"
+  },
+  "licence": "MIT, copyright 2020 sukritranjan. Credit to Ranjan, Schwieterman, Harman et al. 2020. Original download and licence in the external archive.",
+  "sha256": {
+   "H2O_prescriptions.txt": "d4dedbfc2e759ca97a0c91cae5d4d7aed40a2f1b3c7870f2d9c1efed7e0cb859",
+   "LICENSE": "31397dbcf11aa4f9334e075c83695675c2ffb3e1795a96869da9b97a5b05e537",
+   "README.md": "b08c24094c84dd85d1fd3592667d76a525337311f6a52f3ca06f530c0c4bd70b"
+  },
+  "url": "https://github.com/sukritranjan/ranjanschwietermanharman2020/tree/8b3b2d706fff4279a5a467e413b68eb311167c7f"
+ },
+ "world": {
+  "g_m_s2": 2.2999999999999994,
+  "gravity_j_kg": 8647660.977274653,
+  "gravity_w_m2": 0.30058473938730645,
+  "mass_flux_for_gyr_kg_m2_s": 3.4759079961300355e-08,
+  "mass_for_gyr_kg_s": 6174755.632817338,
+  "mass_kg": 4.8715117089549105e+23,
+  "radius_m": 3759852.5988150677,
+  "seconds_in_gyr": 3.15576e+16,
+  "water_mass_fraction": 0.4,
+  "whole_water_mass_kg": 1.9486046835819645e+23
+ },
+ "date": "2026-12-13",
+ "status": "Mass, photon and power requirements or conditional rates. All area-normalized quantities refer to ocean area.",
+ "archive_sha256": {
+  "context.json": "bd198546d6733f46a0aa0b1c44dd62d604ebc6996d57622c7967a8981ea2746b",
+  "solar.csv": "f19365593172ee2907ebff87cb8716969bed9bc8541f4e2ea837885c8ba7a114",
+  "metadata.py": "58e83c6fac4755e4e2b64fee1375efa5502eb9ab33a623de09f6420ef5741c34",
+  "run.sh": "ffee834b83a95e9f2f5d2d046c7e9d5780ad56165c18190700eeecc013322cf1",
+  "chem.py": "c6db20a7b99713667d736bc8073cd3cd66c6c38150d05416a056233b21303261",
+  "absorbers.py": "54f961f58127a9161f7a55c38146a0fb2993cc25a7ab155dccaf179267c7e1af",
+  "cold.py": "4e2cc008fd8eb7ced72df39f799ad3829a9465d8f66f3039b67965648eb2d884",
+  "oh_input.py": "a469dcc3aad54a254097d2e16097c40487f3b8dfbc2c1e2a63be5f31349429f1",
+  "reduce.py": "91f15889c8114d18a22c80de0c5dc3efae5a3814e9fbabf495bb59c4b67cd59a",
+  "plot.py": "937586a8c4de6cea74780105560e1925da89f2a382f839581124b5205f2cfc1f",
+  "OH_0.1nm.txt": "ed5307281ba13325423107536fbf6cbfc8189c864a0ea311137c3a3effd5b90d",
+  "oh_solar.csv": "287d07ff3e84730cabacdeeacfa8a0427707c909ea19ccbf9699646d9366528e",
+  "drag.py": "4201b0eae8222a91082f659db818f39bb5d4c2f79039bd37446389bd0c14bb81",
+  "drag.json": "58daa4384fff216ef71b65d8a458c289ef7031eee01966c86e9cb00aeffd649e",
+  "drag.log": "3d588c98df937fbb5c8095f9efb51c6fd3140c2e45bd1d54ee8031aaa0c2c92b",
+  "drag.resource": "db6e7883db6ec322b52967a4f8f8d8eeaadbaf62331e1ba3c21c9ec041b5cd76",
+  "drag.sent": "c0636228f7374f6c26cc0df9abe5f1f60eab25526f6008df649ac4044dc0daff",
+  "drag.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "initial.py": "3043707db50c171996f14e026556e30d643c7846a091d221fce1b2fac3f64ee0",
+  "initial.json": "401db9ad0ebfa900081c2c9cb6049a34d6aa563cb50789df3f9687bc5efedd36",
+  "initial.log": "43f2f4ca43435107a749a131d79fb59682f3e1fd8cb64741e4a5891099cf8141",
+  "initial.resource": "ca1418c589a2764743dcc559f249dff4a746329436123dca4bf5a784073e607a",
+  "initial.sent": "c7d22e24ee352d54e0c811cb6481fc57ecb4a37653e2a5619651e3a31116e29d",
+  "initial.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "photons.py": "c44211ba3d2caa894b1f678eaa010a76acc9a17eb48ee5e03a5dbbe00e167b87",
+  "photons.json": "ffed8779e6ed05b1b398a6b73a6a280d45573a539054343a5a44a5f2d5af8893",
+  "photons.log": "02e4b4f3ed023384a75186ddfedb03e7e6de23c856c3c43b8af48f5fd1f11119",
+  "photons.resource": "ed8dbac377b9b1e00a7ef85e7847a80c2223a6fd65806d5a8c10e1ad6b049256",
+  "photons.sent": "8ec7eb7e55a6c7adb56d55354403940bc1b8ce955d0ec1c93e660ad082e35dfa",
+  "photons.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "secondary.py": "9abe02ba99a1fe56ab440d26cc60dd94f1ccfb850d325e4ca8e26fa3b0559b56",
+  "secondary.json": "278ee15275c5672e031455138cf46f9f3a5d22fccbd362684fe2ba775c938746",
+  "secondary.log": "f29d18814ada9e55ff62ddcae528cf5912f005eed8caa3458c549070bbfc26d6",
+  "secondary.resource": "fa15ffd332bb09ec56552d2b70d9344a65ceb775f958ef25296f480be007f75e",
+  "secondary.sent": "da1b967e360d75e41f7fb656871f0647a751be69b6eb2ee084477220f8b31b93",
+  "secondary.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "orbits.py": "dd58a85978b8f908a3b58d29200233021df186a93ef91a837815d3bc69aeae23",
+  "orbits.json": "678b0c39648d6e0edb70d2b4b5f525cdf2d675c2978a9705e9ccc760e33a2017",
+  "orbits.log": "8783d7c58d0a0d222c8524e9f8de441ffdff292f2a183e644320d46d7db3a2f9",
+  "orbits.resource": "5d1480fe9550f46069e66fca55431cb5d66774d4be28b46c2226551a78864d46",
+  "orbits.sent": "9cfbe063b076daf683b879758c636d0a5bb2ac8c8f6be6095de4156b3b7364a4",
+  "orbits.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+ },
+ "execution": {
+  "host": "GEEKOM",
+  "workers": 1,
+  "simulation_hours": 0,
+  "wall_s": {
+   "drag": 0.3,
+   "initial": 1.0,
+   "photons": 8.11,
+   "secondary": 0.31,
+   "orbits": 0.39
+  },
+  "total_seconds": 10.11,
+  "python": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ]",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1"
+ },
+ "definitions": {
+  "mass": "Hydrogen and oxygen masses are normalized to the model water molecule in kg. Rates per m2 per second. Energy fluxes in W/m2.",
+  "target": "Divide the initial water inventory by one billion Julian years. Hold gravity, mass, radius and source fixed.",
+  "frac_crit": "Atomic H flux at onset of O drag divided by the H flux in one target inventory per billion years. b_per_m_s denotes m^-1 s^-1.",
+  "drag": "Atomic O flux divided by half the H flux in a steady 2 to 1 H to O binary gas. The pressure term represents retained oxygen weight under fixed surface gravity.",
+  "geometry": "Geometric interception, full opacity over the specified wavelength interval. power_radius_R uses the energy of gas phase atomization only.",
+  "ratio": "Direct primary absorptions per target water molecule, at uniform solar beam incident on spheres. The value above each pressure is integrated from space to that pressure.",
+  "profiles": "Saved saturated heights up to 0.01 Pa, then hydrostatic to 1e-10 Pa along the ice saturation curve. p0 is the surface vapour pressure in Pa. Pressure percentiles count from above.",
+  "upper_controls": "refined uses the higher accuracy saved heights, cold and warmer use isothermal tops at 183.327 and 400 K, less truncates at 1e-8 Pa. Upper denotes the ratio above 0.01 Pa.",
+  "spectra": "Leiden throughout or to 192.1 nm, then 292 K cutoff or reported log extrapolation data from Ranjan et al. Continued extends the final slope to the 0 K H and OH threshold. Hot uses the DTU sensitivity from steam_heating.json.",
+  "hard": "Photons above the O + 2H energy threshold. Ion is the ionization rate. Short is below 192.1 nm and long is above 206.6 nm.",
+  "secondary": "Conditional OH photodissociation fraction by sound speed for unattenuated light throughout each saved faster wind, assigning OH to each parent loss. Endpoints bracket production time in the shell. Short excludes wavelengths from 250 nm onward.",
+  "fixed_gyr": "Insert evaporation and lift at the target water flux. atoms_gyr adds ground-state dissociation with 400 K atomic drag and molecular retained oxygen. Both use the same prescribed flux at every temperature.",
+  "orbit": "K at roots of the corrected 5 K grid. Null indicates solar input exceeds the requirement at every sampled open-water temperature, 275 to 600 K. Albedo is a fraction.",
+  "export": "Energy needed in addition to tabulated thermal emission to balance absorption for albedo 0.2. Negative values imply a deficit. The comparison fields scale the photon supply as inverse squared distance and assume both H atoms escape for each primary.",
+  "albedo_replacing_loss": "Fixed reflectivity reproducing the corresponding fitted or printed temperature in the radiation-only table."
+ },
+ "drag": {
+  "rows": [
+   {
+    "temperature_k": 183.32697606187654,
+    "flux_crit": 3.6064587225105816e+16,
+    "frac_crit": 0.015519324415713411,
+    "h_only_equivalent_gyr": 64.4357945754065,
+    "pressure_slope_bar_myr": 0.34772472091206097,
+    "at_target": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1438928733293215e+18,
+     "crossover_in_h": 959.3771225920426,
+     "drag": 0.9844806755842868,
+     "retained": 0.015519324415713243,
+     "mass_kg_s": 6089650.595491602,
+     "mechanical_w_m2": 0.2964418587639592,
+     "mechanical_fraction": 0.9862172622875268,
+     "oxygen_pressure_bar_equiv_myr": 0.34772472091206097
+    },
+    "parameter_half": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.152909020135598e+18,
+     "crossover_in_h": 1917.7542451840854,
+     "drag": 0.9922403377921435,
+     "retained": 0.00775966220785651,
+     "mass_kg_s": 6132203.114154471,
+     "mechanical_w_m2": 0.2985132990756329,
+     "mechanical_fraction": 0.9931086311437636,
+     "oxygen_pressure_bar_equiv_myr": 0.17386236045602801
+    },
+    "parameter_double": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1258605797167686e+18,
+     "crossover_in_h": 480.18856129602136,
+     "drag": 0.9689613511685734,
+     "retained": 0.031038648831426596,
+     "mass_kg_s": 6004545.558165863,
+     "mechanical_w_m2": 0.2922989781406118,
+     "mechanical_fraction": 0.9724345245750535,
+     "oxygen_pressure_bar_equiv_myr": 0.6954494418241245
+    },
+    "b_per_m_s": 2.391448421846066e+21
+   },
+   {
+    "temperature_k": 200.0,
+    "flux_crit": 3.528824505410065e+16,
+    "frac_crit": 0.015185248610707629,
+    "h_only_equivalent_gyr": 65.85338347999561,
+    "pressure_slope_bar_myr": 0.34023944559031527,
+    "at_target": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1442810444148241e+18,
+     "crossover_in_h": 980.4614404677012,
+     "drag": 0.9848147513892925,
+     "retained": 0.015185248610707469,
+     "mass_kg_s": 6091482.603966523,
+     "mechanical_w_m2": 0.2965310402348927,
+     "mechanical_fraction": 0.9865139555631578,
+     "oxygen_pressure_bar_equiv_myr": 0.34023944559031527
+    },
+    "parameter_half": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1531031056783493e+18,
+     "crossover_in_h": 1959.9228809354024,
+     "drag": 0.9924073756946464,
+     "retained": 0.007592624305353568,
+     "mass_kg_s": 6133119.118391932,
+     "mechanical_w_m2": 0.29855788981109965,
+     "mechanical_fraction": 0.993256977781579,
+     "oxygen_pressure_bar_equiv_myr": 0.1701197227951539
+    },
+    "parameter_double": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1266369218877738e+18,
+     "crossover_in_h": 490.7307202338506,
+     "drag": 0.969629502778585,
+     "retained": 0.03037049722141505,
+     "mass_kg_s": 6008209.575115707,
+     "mechanical_w_m2": 0.29247734108247886,
+     "mechanical_fraction": 0.9730279111263156,
+     "oxygen_pressure_bar_equiv_myr": 0.6804788911806329
+    },
+    "b_per_m_s": 2.5527820305335944e+21
+   },
+   {
+    "temperature_k": 400.0,
+    "flux_crit": 2.9673758766587856e+16,
+    "frac_crit": 0.012769221121480493,
+    "h_only_equivalent_gyr": 78.31331218141344,
+    "pressure_slope_bar_myr": 0.28610613012480524,
+    "at_target": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1470882875585805e+18,
+     "crossover_in_h": 1165.7825138750043,
+     "drag": 0.9872307788785197,
+     "retained": 0.012769221121480268,
+     "mass_kg_s": 6104731.641369369,
+     "mechanical_w_m2": 0.2971759983015247,
+     "mechanical_fraction": 0.9886596335771071,
+     "oxygen_pressure_bar_equiv_myr": 0.28610613012480524
+    },
+    "parameter_half": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1545067272502275e+18,
+     "crossover_in_h": 2330.565027750009,
+     "drag": 0.99361538943926,
+     "retained": 0.006384610560740023,
+     "mass_kg_s": 6139743.637093354,
+     "mechanical_w_m2": 0.2988803688444156,
+     "mechanical_fraction": 0.9943298167885536,
+     "oxygen_pressure_bar_equiv_myr": 0.14305306506240015
+    },
+    "parameter_double": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1322514081752865e+18,
+     "crossover_in_h": 583.3912569375021,
+     "drag": 0.9744615577570392,
+     "retained": 0.025538442242960757,
+     "mass_kg_s": 6034707.649921398,
+     "mechanical_w_m2": 0.29376725721574287,
+     "mechanical_fraction": 0.9773192671542141,
+     "oxygen_pressure_bar_equiv_myr": 0.5722122602496155
+    },
+    "b_per_m_s": 4.2932505167995963e+21
+   },
+   {
+    "temperature_k": 800.0,
+    "flux_crit": 2.4952557373927216e+16,
+    "frac_crit": 0.010737592266634965,
+    "h_only_equivalent_gyr": 93.13074804556611,
+    "pressure_slope_bar_myr": 0.24058561920406063,
+    "at_target": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1494488882549108e+18,
+     "crossover_in_h": 1386.1676529309107,
+     "drag": 0.9892624077333653,
+     "retained": 0.010737592266634732,
+     "mass_kg_s": 6115872.709426984,
+     "mechanical_w_m2": 0.2977183412277446,
+     "mechanical_fraction": 0.9904639265273258,
+     "oxygen_pressure_bar_equiv_myr": 0.24058561920406063
+    },
+    "parameter_half": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1556870275983926e+18,
+     "crossover_in_h": 2771.335305861822,
+     "drag": 0.9946312038666827,
+     "retained": 0.005368796133317311,
+     "mass_kg_s": 6145314.171122162,
+     "mechanical_w_m2": 0.29915154030752555,
+     "mechanical_fraction": 0.9952319632636629,
+     "oxygen_pressure_bar_equiv_myr": 0.12029280960202907
+    },
+    "parameter_double": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1369726095679473e+18,
+     "crossover_in_h": 693.5838264654553,
+     "drag": 0.9785248154667303,
+     "retained": 0.021475184533269687,
+     "mass_kg_s": 6056989.786036629,
+     "mechanical_w_m2": 0.2948519430681826,
+     "mechanical_fraction": 0.9809278530546516,
+     "oxygen_pressure_bar_equiv_myr": 0.48117123840812615
+    },
+    "b_per_m_s": 7.220357938725876e+21
+   },
+   {
+    "temperature_k": 1500.0,
+    "flux_crit": 2.1323807084471268e+16,
+    "frac_crit": 0.009176067311027613,
+    "h_only_equivalent_gyr": 108.97914826738685,
+    "pressure_slope_bar_myr": 0.20559821802337397,
+    "at_target": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1512632633996388e+18,
+     "crossover_in_h": 1621.8867016733125,
+     "drag": 0.9908239326889726,
+     "retained": 0.00917606731102738,
+     "mass_kg_s": 6124435.816690693,
+     "mechanical_w_m2": 0.29813519000982874,
+     "mechanical_fraction": 0.9918507194261731,
+     "oxygen_pressure_bar_equiv_myr": 0.20559821802337397
+    },
+    "parameter_half": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1565942151707566e+18,
+     "crossover_in_h": 3242.7734033466254,
+     "drag": 0.9954119663444864,
+     "retained": 0.004588033655513635,
+     "mass_kg_s": 6149595.724754017,
+     "mechanical_w_m2": 0.2993599646985677,
+     "mechanical_fraction": 0.9959253597130867,
+     "oxygen_pressure_bar_equiv_myr": 0.10279910901168574
+    },
+    "parameter_double": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1406013598574031e+18,
+     "crossover_in_h": 811.4433508366562,
+     "drag": 0.981647865377945,
+     "retained": 0.018352134622054983,
+     "mass_kg_s": 6074116.000564045,
+     "mechanical_w_m2": 0.2956856406323509,
+     "mechanical_fraction": 0.9837014388523461,
+     "oxygen_pressure_bar_equiv_myr": 0.4111964360467529
+    },
+    "b_per_m_s": 1.1569369232802985e+22
+   },
+   {
+    "temperature_k": 3000.0,
+    "flux_crit": 1.7931112936893656e+16,
+    "frac_crit": 0.007716122107969914,
+    "h_only_equivalent_gyr": 129.59877850651287,
+    "pressure_slope_bar_myr": 0.17288680451840352,
+    "at_target": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1529596104734277e+18,
+     "crossover_in_h": 1928.5699982431963,
+     "drag": 0.9922838778920304,
+     "retained": 0.00771612210796957,
+     "mass_kg_s": 6132441.879820216,
+     "mechanical_w_m2": 0.2985249220967985,
+     "mechanical_fraction": 0.9931472991785723,
+     "oxygen_pressure_bar_equiv_myr": 0.17288680451840352
+    },
+    "parameter_half": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.157442388707651e+18,
+     "crossover_in_h": 3856.139996486393,
+     "drag": 0.9961419389460153,
+     "retained": 0.003858061053984674,
+     "mass_kg_s": 6153598.756318778,
+     "mechanical_w_m2": 0.2995548307420525,
+     "mechanical_fraction": 0.9965736495892861,
+     "oxygen_pressure_bar_equiv_myr": 0.08644340225919926
+    },
+    "parameter_double": {
+     "hydrogen_m2_s": 2.3238503338837484e+18,
+     "oxygen_m2_s": 1.1439940540049807e+18,
+     "crossover_in_h": 964.7849991215982,
+     "drag": 0.9845677557840603,
+     "retained": 0.015432244215939694,
+     "mass_kg_s": 6090128.126823092,
+     "mechanical_w_m2": 0.2964651048062904,
+     "mechanical_fraction": 0.9862945983571443,
+     "oxygen_pressure_bar_equiv_myr": 0.3457736090368194
+    },
+    "b_per_m_s": 1.9457282229221296e+22
+   }
+  ],
+  "target": {
+   "planet_area_m2": 177644392190245.34,
+   "target_kg_m2_s": 3.4759079961300355e-08,
+   "target_molecules_m2_s": 1.1619251669418742e+18,
+   "target_h_m2_s": 2.3238503338837484e+18,
+   "m": 2.991507624607566e-26,
+   "mh": 1.6737237473672072e-27,
+   "mo": 2.6567628751341245e-26,
+   "h_only_kg_s": 690944.9303637699
+  },
+  "energy_w_m2": {
+   "H2_O2": 0.46092930042468655,
+   "H_H_O2": 1.2945708625163732,
+   "H_H_O": 1.7708352100528677,
+   "H_OH": 0.9496885856934498,
+   "full_lift": 0.30058473938730645,
+   "h_only_lift": 0.03363493459086306,
+   "atoms_drag_lift_and_split": 2.0680112083543922,
+   "atoms_drag_lift_and_split_retained_o2": 2.061929683588421
+  }
+ },
+ "photons": {
+  "controls": {
+   "direct": 4.793276886516651e-12,
+   "resolution_abs": 2.1651440049286208e-05,
+   "spectral_abs": 4.5903288141413423e-07,
+   "geometry": 1.2166485297004925e-07
+  },
+  "columns": [
+   {
+    "surface_k": 440.0,
+    "p0": 733665.5171928471,
+    "top_k": 117.87195806274086,
+    "top_R": 1.6712916381218827,
+    "checks": {
+     "refined": {
+      "top_pa": 1e-10,
+      "top_k": 117.87195806274086,
+      "top_radius_R": 1.671269225046681,
+      "ratio": 0.3341100082943513,
+      "upper": 0.021135751479476907,
+      "power": 0.36494584340417574
+     },
+     "cold": {
+      "top_pa": 1e-10,
+      "top_k": 183.32697606187654,
+      "top_radius_R": 1.7808304542185132,
+      "ratio": 0.3345036104902341,
+      "upper": 0.021524876849505156,
+      "power": 0.3655759444976249
+     },
+     "warmer": {
+      "top_pa": 1e-10,
+      "top_k": 400.0,
+      "top_radius_R": 2.8692486498604906,
+      "ratio": 0.3407802094920289,
+      "upper": 0.027806361030490407,
+      "power": 0.37537756389897436
+     },
+     "less": {
+      "top_pa": 1e-08,
+      "top_k": 129.49308176754462,
+      "top_radius_R": 1.590599137252656,
+      "ratio": 0.3341112106318222,
+      "upper": 0.021132262280859328,
+      "power": 0.36494423544607363
+     }
+    },
+    "at": {
+     "-6": {
+      "radius_R": 1.5101284383055626,
+      "radial_m2": 3.391634237545845e+19
+     },
+     "-4": {
+      "radius_R": 1.429475828709803,
+      "radial_m2": 3.043653603490423e+21
+     },
+     "-2": {
+      "radius_R": 1.34813485727828,
+      "radial_m2": 2.7118841874858332e+23
+     },
+     "0": {
+      "radius_R": 1.2654349642632428,
+      "radial_m2": 2.3947837660020813e+25
+     },
+     "2": {
+      "radius_R": 1.1804295909616271,
+      "radial_m2": 2.090165972696198e+27
+     },
+     "4": {
+      "radius_R": 1.0911987918147747,
+      "radial_m2": 1.794536685714701e+29
+     },
+     "5": {
+      "radius_R": 1.0434156774391092,
+      "radial_m2": 1.6467855075484022e+30
+     }
+    },
+    "cases": {
+     "leiden": {
+      "gross_ratio": 0.0679060531346592,
+      "gross_w_m2": 0.08489254928383405,
+      "pressure_pa": {
+       "10": 3.534930354990643e-05,
+       "50": 0.04033782422923451,
+       "90": 0.6613465963917888
+      },
+      "ion": 0.00029902898322437807,
+      "hard": 0.003175725270562611,
+      "short": 0.025445623861159877,
+      "long": 0.00014767035526501337,
+      "above": {
+       "-6": {
+        "frac": 0.0005488980410374545,
+        "power": 0.001011351678110596
+       },
+       "-4": {
+        "frac": 0.009900204805187277,
+        "power": 0.01636846857330801
+       },
+       "-2": {
+        "frac": 0.023980234852139615,
+        "power": 0.03404302059468396
+       },
+       "0": {
+        "frac": 0.06323061191086249,
+        "power": 0.07963800628556905
+       },
+       "2": {
+        "frac": 0.06785951283722723,
+        "power": 0.08484056101664544
+       },
+       "4": {
+        "frac": 0.0679060531346592,
+        "power": 0.08489254928383405
+       },
+       "5": {
+        "frac": 0.0679060531346592,
+        "power": 0.08489254928383405
+       }
+      }
+     },
+     "cutoff": {
+      "gross_ratio": 0.1577524630577133,
+      "gross_w_m2": 0.1823827165513186,
+      "pressure_pa": {
+       "10": 0.0013022924312224133,
+       "50": 33.091203750369196,
+       "90": 610.8074148071051
+      },
+      "ion": 0.00029902898322437807,
+      "hard": 0.003175725270562611,
+      "short": 0.025445623861159877,
+      "long": 0.093186668341999,
+      "above": {
+       "-6": {
+        "frac": 0.0005482735716004169,
+        "power": 0.0010106248084424813
+       },
+       "-4": {
+        "frac": 0.009854098642492828,
+        "power": 0.01631480906155478
+       },
+       "-2": {
+        "frac": 0.021141196363451548,
+        "power": 0.030742318862634982
+       },
+       "0": {
+        "frac": 0.0404293563689036,
+        "power": 0.053503683162936445
+       },
+       "2": {
+        "frac": 0.10172874928245007,
+        "power": 0.12168461255425231
+       },
+       "4": {
+        "frac": 0.1577242833283643,
+        "power": 0.18235256546183476
+       },
+       "5": {
+        "frac": 0.1577524630577133,
+        "power": 0.1823827165513186
+       }
+      },
+      "quiet": 0.1567944822204908,
+      "high": 0.15887658334111826
+     },
+     "reported": {
+      "gross_ratio": 0.33410336775395655,
+      "gross_w_m2": 0.36493888678644437,
+      "pressure_pa": {
+       "10": 0.2972317962072876,
+       "50": 2297.171996957049,
+       "90": 167445.55350593518
+      },
+      "ion": 0.00029902898322437807,
+      "hard": 0.003175725270562611,
+      "short": 0.025445623861159877,
+      "long": 0.2695406171297988,
+      "above": {
+       "-6": {
+        "frac": 0.0005482726136320109,
+        "power": 0.001010623760779386
+       },
+       "-4": {
+        "frac": 0.009854024930459148,
+        "power": 0.016314728448195287
+       },
+       "-2": {
+        "frac": 0.021135731913383384,
+        "power": 0.030736342890042956
+       },
+       "0": {
+        "frac": 0.040058641739797236,
+        "power": 0.053098318957658874
+       },
+       "2": {
+        "frac": 0.08969458653812423,
+        "power": 0.10855135143156391
+       },
+       "4": {
+        "frac": 0.2116261318695957,
+        "power": 0.23882583102615831
+       },
+       "5": {
+        "frac": 0.28554055673681394,
+        "power": 0.3154096696202653
+       }
+      },
+      "quiet": 0.33315260569174593,
+      "high": 0.33523470681237333
+     },
+     "continued": {
+      "gross_ratio": 0.35150944795388256,
+      "gross_w_m2": 0.38219452302930346,
+      "pressure_pa": {
+       "10": 0.42269425466902266,
+       "50": 3073.508022847416,
+       "90": 229242.12770370903
+      },
+      "ion": 0.00029902898322437807,
+      "hard": 0.003175725270562611,
+      "short": 0.025445623861159877,
+      "long": 0.28694669732972494,
+      "above": {
+       "-6": {
+        "frac": 0.0005482726138519631,
+        "power": 0.0010106237609977947
+       },
+       "-4": {
+        "frac": 0.009854024947801828,
+        "power": 0.016314728465406284
+       },
+       "-2": {
+        "frac": 0.02113573325286546,
+        "power": 0.030736344219309375
+       },
+       "0": {
+        "frac": 0.040058742343602884,
+        "power": 0.053098418792327746
+       },
+       "2": {
+        "frac": 0.08970183232332934,
+        "power": 0.10855854156872623
+       },
+       "4": {
+        "frac": 0.21210745813982712,
+        "power": 0.2393034090961246
+       },
+       "5": {
+        "frac": 0.289141671897688,
+        "power": 0.3189819545412652
+       }
+      }
+     },
+     "hot": {
+      "gross_ratio": 0.4705667614126393,
+      "gross_w_m2": 0.5080388036389563,
+      "pressure_pa": {
+       "10": 0.0014220387637157012,
+       "50": 0.0611638619006235,
+       "90": 0.6145604976892969
+      },
+      "ion": 0.00029902898322437807,
+      "hard": 0.0031386012216804617,
+      "short": 0.026320159235385294,
+      "long": 0.397721229429435,
+      "above": {
+       "-6": {
+        "frac": 0.0005057002408294357,
+        "power": 0.0008774990797272286
+       },
+       "-4": {
+        "frac": 0.01471641220052828,
+        "power": 0.021990580501619894
+       },
+       "-2": {
+        "frac": 0.110843721071782,
+        "power": 0.13068692968375958
+       },
+       "0": {
+        "frac": 0.44765136879130535,
+        "power": 0.48469774495893875
+       },
+       "2": {
+        "frac": 0.4705667614126393,
+        "power": 0.5080388036389563
+       },
+       "4": {
+        "frac": 0.4705667614126393,
+        "power": 0.5080388036389563
+       },
+       "5": {
+        "frac": 0.4705667614126393,
+        "power": 0.5080388036389563
+       }
+      }
+     }
+    }
+   },
+   {
+    "surface_k": 445.0,
+    "p0": 828237.5034806018,
+    "top_k": 117.87195806274086,
+    "top_R": 1.6788475063229917,
+    "checks": {},
+    "at": {
+     "-6": {
+      "radius_R": 1.5162946491701454,
+      "radial_m2": 3.4197188317052486e+19
+     },
+     "-4": {
+      "radius_R": 1.4349997760914834,
+      "radial_m2": 3.067520463784857e+21
+     },
+     "-2": {
+      "radius_R": 1.35304695604017,
+      "radial_m2": 2.7319510745967215e+23
+     },
+     "0": {
+      "radius_R": 1.2697619255931676,
+      "radial_m2": 2.4114311905448287e+25
+     },
+     "2": {
+      "radius_R": 1.1841938871357782,
+      "radial_m2": 2.10373654573605e+27
+     },
+     "4": {
+      "radius_R": 1.0944147225531722,
+      "radial_m2": 1.805329809626775e+29
+     },
+     "5": {
+      "radius_R": 1.0463557469967797,
+      "radial_m2": 1.6562725827478936e+30
+     }
+    },
+    "cases": {
+     "leiden": {
+      "gross_ratio": 0.06842672154363562,
+      "gross_w_m2": 0.08554742848932784,
+      "pressure_pa": {
+       "10": 3.5003948253694726e-05,
+       "50": 0.03999581857720944,
+       "90": 0.6562872940792054
+      },
+      "ion": 0.00030153494829363606,
+      "hard": 0.003202387678188434,
+      "short": 0.025649627216049724,
+      "long": 0.00014868917514008147,
+      "above": {
+       "-6": {
+        "frac": 0.0005578295486786442,
+        "power": 0.0010277595306862758
+       },
+       "-4": {
+        "frac": 0.010005731490062984,
+        "power": 0.016537651038349442
+       },
+       "-2": {
+        "frac": 0.024215757852559423,
+        "power": 0.03436914418340505
+       },
+       "0": {
+        "frac": 0.06374896922267576,
+        "power": 0.080290485880686
+       },
+       "2": {
+        "frac": 0.06838020672618433,
+        "power": 0.08549546871056637
+       },
+       "4": {
+        "frac": 0.06842672154363562,
+        "power": 0.08554742848932784
+       },
+       "5": {
+        "frac": 0.06842672154363562,
+        "power": 0.08554742848932784
+       }
+      }
+     },
+     "cutoff": {
+      "gross_ratio": 0.15886915030380352,
+      "gross_w_m2": 0.1836836261672271,
+      "pressure_pa": {
+       "10": 0.001282032834537115,
+       "50": 32.81170930173826,
+       "90": 606.5049419123907
+      },
+      "ion": 0.00030153494829363606,
+      "hard": 0.003202387678188434,
+      "short": 0.025649627216049724,
+      "long": 0.09381832473144587,
+      "above": {
+       "-6": {
+        "frac": 0.0005571944078878149,
+        "power": 0.0010270202399257355
+       },
+       "-4": {
+        "frac": 0.00995888589314366,
+        "power": 0.016483130989702235
+       },
+       "-2": {
+        "frac": 0.02133623325090054,
+        "power": 0.03102139186144868
+       },
+       "0": {
+        "frac": 0.04079236414971051,
+        "power": 0.05397880703310355
+       },
+       "2": {
+        "frac": 0.10262908836059266,
+        "power": 0.12275248593338073
+       },
+       "4": {
+        "frac": 0.15884157302099938,
+        "power": 0.18365411976957946
+       },
+       "5": {
+        "frac": 0.15886915030380352,
+        "power": 0.1836836261672271
+       }
+      }
+     },
+     "reported": {
+      "gross_ratio": 0.3383582479473646,
+      "gross_w_m2": 0.36944074370301894,
+      "pressure_pa": {
+       "10": 0.3051891477356424,
+       "50": 2358.0455131187555,
+       "90": 177601.22875272998
+      },
+      "ion": 0.00030153494829363606,
+      "hard": 0.003202387678188434,
+      "short": 0.025649627216049724,
+      "long": 0.2733104979048461,
+      "above": {
+       "-6": {
+        "frac": 0.000557193433499033,
+        "power": 0.0010270191743051577
+       },
+       "-4": {
+        "frac": 0.009958810986443804,
+        "power": 0.01648304906982999
+       },
+       "-2": {
+        "frac": 0.021330685643697212,
+        "power": 0.031015324948114986
+       },
+       "0": {
+        "frac": 0.04041646360627366,
+        "power": 0.053567772485852344
+       },
+       "2": {
+        "frac": 0.09047684861936545,
+        "power": 0.1094904193999776
+       },
+       "4": {
+        "frac": 0.21328458653813256,
+        "power": 0.24069379184317408
+       },
+       "5": {
+        "frac": 0.2876437379281147,
+        "power": 0.3177346171846941
+       }
+      }
+     },
+     "continued": {
+      "gross_ratio": 0.3575749775720005,
+      "gross_w_m2": 0.38848937698001096,
+      "pressure_pa": {
+       "10": 0.4468574894542672,
+       "50": 3243.415205592394,
+       "90": 253094.68860740235
+      },
+      "ion": 0.00030153494829363606,
+      "hard": 0.003202387678188434,
+      "short": 0.025649627216049724,
+      "long": 0.2925272275294825,
+      "above": {
+       "-6": {
+        "frac": 0.0005571934337229098,
+        "power": 0.0010270191745269386
+       },
+       "-4": {
+        "frac": 0.009958811004071073,
+        "power": 0.016483049087322482
+       },
+       "-2": {
+        "frac": 0.02133068700396679,
+        "power": 0.031015326298005866
+       },
+       "0": {
+        "frac": 0.04041656568416051,
+        "power": 0.05356787378297137
+       },
+       "2": {
+        "frac": 0.09048419425363813,
+        "power": 0.10949770858323368
+       },
+       "4": {
+        "frac": 0.21377212556524017,
+        "power": 0.24117753026248978
+       },
+       "5": {
+        "frac": 0.2912898802177382,
+        "power": 0.32135151984214183
+       }
+      }
+     },
+     "hot": {
+      "gross_ratio": 0.47412852422139085,
+      "gross_w_m2": 0.5118928073165617,
+      "pressure_pa": {
+       "10": 0.0014092346880710137,
+       "50": 0.06067759745592023,
+       "90": 0.609977718694
+      },
+      "ion": 0.00030153494829363606,
+      "hard": 0.0031647995356817826,
+      "short": 0.026534411623532803,
+      "long": 0.40070522320429736,
+      "above": {
+       "-6": {
+        "frac": 0.00051405127627292,
+        "power": 0.0008919220676684159
+       },
+       "-4": {
+        "frac": 0.014897013986710637,
+        "power": 0.02224913913703555
+       },
+       "-2": {
+        "frac": 0.11210368040068941,
+        "power": 0.132139940908633
+       },
+       "0": {
+        "frac": 0.4513317320766698,
+        "power": 0.48867353413810866
+       },
+       "2": {
+        "frac": 0.47412852422139085,
+        "power": 0.5118928073165617
+       },
+       "4": {
+        "frac": 0.47412852422139085,
+        "power": 0.5118928073165617
+       },
+       "5": {
+        "frac": 0.47412852422139085,
+        "power": 0.5118928073165617
+       }
+      }
+     }
+    }
+   },
+   {
+    "surface_k": 480.0,
+    "p0": 1790487.301349235,
+    "top_k": 117.87195806274086,
+    "top_R": 1.7295623992232139,
+    "checks": {},
+    "at": {
+     "-6": {
+      "radius_R": 1.5575434961851635,
+      "radial_m2": 3.610642082188172e+19
+     },
+     "-4": {
+      "radius_R": 1.4718903419221379,
+      "radial_m2": 3.229362636569087e+21
+     },
+     "-2": {
+      "radius_R": 1.3857961215215946,
+      "radial_m2": 2.8676812432549583e+23
+     },
+     "0": {
+      "radius_R": 1.2985606035205912,
+      "radial_m2": 2.523744061462863e+25
+     },
+     "2": {
+      "radius_R": 1.2092036922244571,
+      "radial_m2": 2.1950513715241025e+27
+     },
+     "4": {
+      "radius_R": 1.1157419157513322,
+      "radial_m2": 1.8777575808361676e+29
+     },
+     "5": {
+      "radius_R": 1.0658343179293885,
+      "radial_m2": 1.7198441593467317e+30
+     }
+    },
+    "cases": {
+     "leiden": {
+      "gross_ratio": 0.07195521817650029,
+      "gross_w_m2": 0.0899867026071668,
+      "pressure_pa": {
+       "10": 3.280867815719879e-05,
+       "50": 0.037798214941745824,
+       "90": 0.6235558075786939
+      },
+      "ion": 0.0003185857157425241,
+      "hard": 0.0033838162190904073,
+      "short": 0.027034861791373807,
+      "long": 0.00015556278623647926,
+      "above": {
+       "-6": {
+        "frac": 0.0006203714172084024,
+        "power": 0.0011426257268881065
+       },
+       "-4": {
+        "frac": 0.010727216848000206,
+        "power": 0.01769313943428619
+       },
+       "-2": {
+        "frac": 0.025826328567115833,
+        "power": 0.03659746108402793
+       },
+       "0": {
+        "frac": 0.06726280721776227,
+        "power": 0.08471456364043031
+       },
+       "2": {
+        "frac": 0.07190887497380055,
+        "power": 0.08993493469578029
+       },
+       "4": {
+        "frac": 0.07195521817650029,
+        "power": 0.0899867026071668
+       },
+       "5": {
+        "frac": 0.07195521817650029,
+        "power": 0.0899867026071668
+       }
+      }
+     },
+     "cutoff": {
+      "gross_ratio": 0.1664121248545992,
+      "gross_w_m2": 0.192474012444153,
+      "pressure_pa": {
+       "10": 0.0011553474181022886,
+       "50": 31.03282337566893,
+       "90": 579.0878705701712
+      },
+      "ion": 0.0003185857157425241,
+      "hard": 0.0033838162190904073,
+      "short": 0.027034861791373807,
+      "long": 0.09807695817582626,
+      "above": {
+       "-6": {
+        "frac": 0.0006196612642941422,
+        "power": 0.001141799124632914
+       },
+       "-4": {
+        "frac": 0.01067519897876679,
+        "power": 0.0176326000289148
+       },
+       "-2": {
+        "frac": 0.022666027886030855,
+        "power": 0.032923416965642036
+       },
+       "0": {
+        "frac": 0.04326391097331955,
+        "power": 0.05721296060644664
+       },
+       "2": {
+        "frac": 0.10874521014855296,
+        "power": 0.1300062016189887
+       },
+       "4": {
+        "frac": 0.16638826456645373,
+        "power": 0.19244848360799158
+       },
+       "5": {
+        "frac": 0.1664121248545992,
+        "power": 0.192474012444153
+       }
+      }
+     },
+     "reported": {
+      "gross_ratio": 0.363421407416274,
+      "gross_w_m2": 0.39610947172657707,
+      "pressure_pa": {
+       "10": 0.33389719403103985,
+       "50": 2623.2588123349337,
+       "90": 235430.6595484551
+      },
+      "ion": 0.0003185857157425241,
+      "hard": 0.0033838162190904073,
+      "short": 0.027034861791373807,
+      "long": 0.29508953118553777,
+      "above": {
+       "-6": {
+        "frac": 0.0006196601744661877,
+        "power": 0.0011417979327641714
+       },
+       "-4": {
+        "frac": 0.01067511570991802,
+        "power": 0.017632508964014804
+       },
+       "-2": {
+        "frac": 0.022659900895075778,
+        "power": 0.03291671643787859
+       },
+       "0": {
+        "frac": 0.04285208628729808,
+        "power": 0.05676264630266273
+       },
+       "2": {
+        "frac": 0.09579252595495641,
+        "power": 0.1158709658288016
+       },
+       "4": {
+        "frac": 0.22450359388549226,
+        "power": 0.2533313683634711
+       },
+       "5": {
+        "frac": 0.3018407085494711,
+        "power": 0.33343170328722815
+       }
+      }
+     },
+     "continued": {
+      "gross_ratio": 0.39781431854899224,
+      "gross_w_m2": 0.4301713618198156,
+      "pressure_pa": {
+       "10": 0.6155025372562556,
+       "50": 4508.3258213285935,
+       "90": 481482.880549516
+      },
+      "ion": 0.0003185857157425241,
+      "hard": 0.0033838162190904073,
+      "short": 0.027034861791373807,
+      "long": 0.32948244231825624,
+      "above": {
+       "-6": {
+        "frac": 0.0006196601747163656,
+        "power": 0.0011417979330125283
+       },
+       "-4": {
+        "frac": 0.01067511572952552,
+        "power": 0.017632508983472683
+       },
+       "-2": {
+        "frac": 0.022659902399474182,
+        "power": 0.03291671793077809
+       },
+       "0": {
+        "frac": 0.04285219852289752,
+        "power": 0.056762757677731396
+       },
+       "2": {
+        "frac": 0.09580055423841893,
+        "power": 0.11587893220864555
+       },
+       "4": {
+        "frac": 0.22503304022706502,
+        "power": 0.2538566645933388
+       },
+       "5": {
+        "frac": 0.3057853236893229,
+        "power": 0.3373444115158477
+       }
+      }
+     },
+     "hot": {
+      "gross_ratio": 0.4982511924670413,
+      "gross_w_m2": 0.5379974134394838,
+      "pressure_pa": {
+       "10": 0.001327133455185489,
+       "50": 0.05756679822948336,
+       "90": 0.5806824102480072
+      },
+      "ion": 0.0003185857157425241,
+      "hard": 0.00334302035653743,
+      "short": 0.027990205121386138,
+      "long": 0.4209067353837118,
+      "above": {
+       "-6": {
+        "frac": 0.0005725987777021261,
+        "power": 0.0009930004473624465
+       },
+       "-4": {
+        "frac": 0.01614045913621564,
+        "power": 0.024025657439742276
+       },
+       "-2": {
+        "frac": 0.12075727739624045,
+        "power": 0.14211211513359837
+       },
+       "0": {
+        "frac": 0.4762502803292498,
+        "power": 0.5155950081918701
+       },
+       "2": {
+        "frac": 0.4982511924670413,
+        "power": 0.5379974134394838
+       },
+       "4": {
+        "frac": 0.4982511924670413,
+        "power": 0.5379974134394838
+       },
+       "5": {
+        "frac": 0.4982511924670413,
+        "power": 0.5379974134394838
+       }
+      }
+     }
+    }
+   },
+   {
+    "surface_k": 585.0,
+    "p0": 10116514.549669165,
+    "top_k": 117.87195806274086,
+    "top_R": 1.8553198060968603,
+    "checks": {},
+    "at": {
+     "-6": {
+      "radius_R": 1.658797477221081,
+      "radial_m2": 4.101869252943195e+19
+     },
+     "-4": {
+      "radius_R": 1.5619920077990177,
+      "radial_m2": 3.6426217122796436e+21
+     },
+     "-2": {
+      "radius_R": 1.4653805926710544,
+      "radial_m2": 3.211642793583005e+23
+     },
+     "0": {
+      "radius_R": 1.368189081309306,
+      "radial_m2": 2.8061913796994543e+25
+     },
+     "2": {
+      "radius_R": 1.2693573330766659,
+      "radial_m2": 2.422907789830733e+27
+     },
+     "4": {
+      "radius_R": 1.1667599621156464,
+      "radial_m2": 2.057030841455735e+29
+     },
+     "5": {
+      "radius_R": 1.1122952970879347,
+      "radial_m2": 1.8765270907178266e+30
+     }
+    },
+    "cases": {
+     "leiden": {
+      "gross_ratio": 0.08094944199956168,
+      "gross_w_m2": 0.10131215006616101,
+      "pressure_pa": {
+       "10": 2.8150698947120535e-05,
+       "50": 0.03308570238981499,
+       "90": 0.5531903322082912
+      },
+      "ion": 0.00036257496411286235,
+      "hard": 0.0038520045900472576,
+      "short": 0.030586845931095247,
+      "long": 0.00017285059102024173,
+      "above": {
+       "-6": {
+        "frac": 0.000795784423827666,
+        "power": 0.001464555313185921
+       },
+       "-4": {
+        "frac": 0.012613703886135901,
+        "power": 0.020705563484696245
+       },
+       "-2": {
+        "frac": 0.030041509008952094,
+        "power": 0.04241588728751578
+       },
+       "0": {
+        "frac": 0.07622631330914957,
+        "power": 0.09600832148284749
+       },
+       "2": {
+        "frac": 0.08090353213667069,
+        "power": 0.10126086656332231
+       },
+       "4": {
+        "frac": 0.08094944199956168,
+        "power": 0.10131215006616101
+       },
+       "5": {
+        "frac": 0.08094944199956168,
+        "power": 0.10131215006616101
+       }
+      }
+     },
+     "cutoff": {
+      "gross_ratio": 0.18545303986364944,
+      "gross_w_m2": 0.21468695588381262,
+      "pressure_pa": {
+       "10": 0.0009004501710342623,
+       "50": 27.211986391226134,
+       "90": 519.7235163601264
+      },
+      "ion": 0.00036257496411286235,
+      "hard": 0.0038520045900472576,
+      "short": 0.030586845931095247,
+      "long": 0.10876595841838663,
+      "above": {
+       "-6": {
+        "frac": 0.0007948614283423452,
+        "power": 0.0014634809701086077
+       },
+       "-4": {
+        "frac": 0.012547225463893764,
+        "power": 0.02062819540592825
+       },
+       "-2": {
+        "frac": 0.026116254678048824,
+        "power": 0.03785296554213802
+       },
+       "0": {
+        "frac": 0.04964922451741087,
+        "power": 0.06556331428370331
+       },
+       "2": {
+        "frac": 0.12443439927298389,
+        "power": 0.14861115959642046
+       },
+       "4": {
+        "frac": 0.1854363376468084,
+        "power": 0.214669086501105
+       },
+       "5": {
+        "frac": 0.18545303986364944,
+        "power": 0.21468695588381262
+       }
+      }
+     },
+     "reported": {
+      "gross_ratio": 0.4077809757994561,
+      "gross_w_m2": 0.44433404194295784,
+      "pressure_pa": {
+       "10": 0.2856379923334868,
+       "50": 2494.9106783139514,
+       "90": 255776.3465209111
+      },
+      "ion": 0.00036257496411286235,
+      "hard": 0.0038520045900472576,
+      "short": 0.030586845931095247,
+      "long": 0.33109774648657486,
+      "above": {
+       "-6": {
+        "frac": 0.0007948600108375774,
+        "power": 0.0014634794198836176
+       },
+       "-4": {
+        "frac": 0.012547118770452824,
+        "power": 0.020628078723403886
+       },
+       "-2": {
+        "frac": 0.026108527029733642,
+        "power": 0.03784451453722548
+       },
+       "0": {
+        "frac": 0.04913985162894912,
+        "power": 0.06500634110060327
+       },
+       "2": {
+        "frac": 0.10944436716552823,
+        "power": 0.13225347121254863
+       },
+       "4": {
+        "frac": 0.25293645324406344,
+        "power": 0.2853705817271506
+       },
+       "5": {
+        "frac": 0.33759622653514715,
+        "power": 0.37299017728432093
+       }
+      }
+     },
+     "continued": {
+      "gross_ratio": 0.49503493534931936,
+      "gross_w_m2": 0.5304100252994776,
+      "pressure_pa": {
+       "10": 1.0489948497028305,
+       "50": 8490.894200679018,
+       "90": 1960122.3887316475
+      },
+      "ion": 0.00036257496411286235,
+      "hard": 0.0038520045900472576,
+      "short": 0.030586845931095247,
+      "long": 0.4183517060364389,
+      "above": {
+       "-6": {
+        "frac": 0.0007948600111628031,
+        "power": 0.0014634794202061097
+       },
+       "-4": {
+        "frac": 0.012547118795579454,
+        "power": 0.020628078748338274
+       },
+       "-2": {
+        "frac": 0.02610852893012219,
+        "power": 0.03784451642306366
+       },
+       "0": {
+        "frac": 0.049139991350518976,
+        "power": 0.06500647974850476
+       },
+       "2": {
+        "frac": 0.10945421051105371,
+        "power": 0.13226323841607962
+       },
+       "4": {
+        "frac": 0.2535745780525689,
+        "power": 0.286003676766472
+       },
+       "5": {
+        "frac": 0.3422954430709427,
+        "power": 0.377651035353811
+       }
+      }
+     },
+     "hot": {
+      "gross_ratio": 0.5596254220254843,
+      "gross_w_m2": 0.6044348395056937,
+      "pressure_pa": {
+       "10": 0.0011517749596714857,
+       "50": 0.05087937021060305,
+       "90": 0.5174956702544768
+      },
+      "ion": 0.00036257496411286235,
+      "hard": 0.0038025435886277752,
+      "short": 0.03173052494574005,
+      "long": 0.47224228791556155,
+      "above": {
+       "-6": {
+        "frac": 0.0007374105678514687,
+        "power": 0.0012772085996294313
+       },
+       "-4": {
+        "frac": 0.019459484537568905,
+        "power": 0.02873949558706851
+       },
+       "-2": {
+        "frac": 0.14368437301632675,
+        "power": 0.16847750399043368
+       },
+       "0": {
+        "frac": 0.5395753889845446,
+        "power": 0.5840322270753286
+       },
+       "2": {
+        "frac": 0.5596254220254843,
+        "power": 0.6044348395056937
+       },
+       "4": {
+        "frac": 0.5596254220254843,
+        "power": 0.6044348395056937
+       },
+       "5": {
+        "frac": 0.5596254220254843,
+        "power": 0.6044348395056937
+       }
+      }
+     }
+    }
+   },
+   {
+    "surface_k": 600.0,
+    "p0": 12344837.375010297,
+    "top_k": 117.87195806274086,
+    "top_R": 1.8692866682114906,
+    "checks": {
+     "refined": {
+      "top_pa": 1e-10,
+      "top_k": 117.87195806274086,
+      "top_radius_R": 1.8692286244846195,
+      "ratio": 0.41214489597727516,
+      "upper": 0.02650387187477752,
+      "power": 0.44912940224338804
+     },
+     "cold": {
+      "top_pa": 1e-10,
+      "top_k": 183.32697606187654,
+      "top_radius_R": 2.007388885788067,
+      "ratio": 0.41271376896961354,
+      "upper": 0.027058686740508445,
+      "power": 0.45003499293000804
+     },
+     "warmer": {
+      "top_pa": 1e-10,
+      "top_k": 400.0,
+      "top_radius_R": 3.506961780053871,
+      "ratio": 0.42191077988404585,
+      "upper": 0.036268669240693586,
+      "power": 0.4644255568647611
+     },
+     "less": {
+      "top_pa": 1e-08,
+      "top_k": 129.49308176754462,
+      "top_radius_R": 1.7689167663197676,
+      "ratio": 0.41215457229809327,
+      "upper": 0.026499058385896116,
+      "power": 0.44913537824490646
+     }
+    },
+    "at": {
+     "-6": {
+      "radius_R": 1.6699533062666791,
+      "radial_m2": 4.1579570967545725e+19
+     },
+     "-4": {
+      "radius_R": 1.571879867950564,
+      "radial_m2": 3.689530258240763e+21
+     },
+     "-2": {
+      "radius_R": 1.4740797174899758,
+      "radial_m2": 3.250456200760467e+23
+     },
+     "0": {
+      "radius_R": 1.375769548440282,
+      "radial_m2": 2.8378748042602664e+25
+     },
+     "2": {
+      "radius_R": 1.275879587588667,
+      "radial_m2": 2.448313597217977e+27
+     },
+     "4": {
+      "radius_R": 1.1722681996198414,
+      "radial_m2": 2.0768951293335377e+29
+     },
+     "5": {
+      "radius_R": 1.1173001823642983,
+      "radial_m2": 1.8938311621726563e+30
+     }
+    },
+    "cases": {
+     "leiden": {
+      "gross_ratio": 0.08196907387858604,
+      "gross_w_m2": 0.10259691504247799,
+      "pressure_pa": {
+       "10": 2.7692319425561815e-05,
+       "50": 0.03261744224157652,
+       "90": 0.5462183079553813
+      },
+      "ion": 0.0003676085608980253,
+      "hard": 0.0039055891431628415,
+      "short": 0.030991371379212616,
+      "long": 0.0001747901175270089,
+      "above": {
+       "-6": {
+        "frac": 0.0008171299696130124,
+        "power": 0.0015037079724577601
+       },
+       "-4": {
+        "frac": 0.01283164138130891,
+        "power": 0.0210528424845847
+       },
+       "-2": {
+        "frac": 0.030528944459426083,
+        "power": 0.043087576553924437
+       },
+       "0": {
+        "frac": 0.07724296607281589,
+        "power": 0.09729002631239388
+       },
+       "2": {
+        "frac": 0.08192321311299647,
+        "power": 0.10254568641734971
+       },
+       "4": {
+        "frac": 0.08196907387858604,
+        "power": 0.10259691504247799
+       },
+       "5": {
+        "frac": 0.08196907387858604,
+        "power": 0.10259691504247799
+       }
+      }
+     },
+     "cutoff": {
+      "gross_ratio": 0.18759543219777763,
+      "gross_w_m2": 0.21718829762959796,
+      "pressure_pa": {
+       "10": 0.0008764899679537623,
+       "50": 26.8342731785541,
+       "90": 513.8041165574439
+      },
+      "ion": 0.0003676085608980253,
+      "hard": 0.0039055891431628415,
+      "short": 0.030991371379212616,
+      "long": 0.10996326427759053,
+      "above": {
+       "-6": {
+        "frac": 0.0008161808471978619,
+        "power": 0.0015026032186517824
+       },
+       "-4": {
+        "frac": 0.01276340747393504,
+        "power": 0.020973431448150393
+       },
+       "-2": {
+        "frac": 0.02651262166519282,
+        "power": 0.038418840366525445
+       },
+       "0": {
+        "frac": 0.05038036863273018,
+        "power": 0.06651905320476993
+       },
+       "2": {
+        "frac": 0.12622059391968138,
+        "power": 0.15072921545851553
+       },
+       "4": {
+        "frac": 0.187579375008379,
+        "power": 0.21717111842645725
+       },
+       "5": {
+        "frac": 0.18759543219777763,
+        "power": 0.21718829762959796
+       }
+      },
+      "quiet": 0.1864188319336333,
+      "high": 0.1889767123206174
+     },
+     "reported": {
+      "gross_ratio": 0.412146029711324,
+      "gross_w_m2": 0.449131073469492,
+      "pressure_pa": {
+       "10": 0.2777479500450754,
+       "50": 2458.819884510773,
+       "90": 253015.0921854265
+      },
+      "ion": 0.0003676085608980253,
+      "hard": 0.0039055891431628415,
+      "short": 0.030991371379212616,
+      "long": 0.33451777878060474,
+      "above": {
+       "-6": {
+        "frac": 0.0008161793894592603,
+        "power": 0.0015026016244264473
+       },
+       "-4": {
+        "frac": 0.01276329793270759,
+        "power": 0.020973311651229454
+       },
+       "-2": {
+        "frac": 0.026504701436441364,
+        "power": 0.038410178756104224
+       },
+       "0": {
+        "frac": 0.049859410930670756,
+        "power": 0.06594941332776398
+       },
+       "2": {
+        "frac": 0.11100028314766498,
+        "power": 0.13412032400874777
+       },
+       "4": {
+        "frac": 0.25614434905339545,
+        "power": 0.28898644812532215
+       },
+       "5": {
+        "frac": 0.34161116410227493,
+        "power": 0.3774344270419092
+       }
+      },
+      "quiet": 0.410978385535316,
+      "high": 0.41353626592230003
+     },
+     "continued": {
+      "gross_ratio": 0.5060260587627241,
+      "gross_w_m2": 0.541686544570685,
+      "pressure_pa": {
+       "10": 1.1007814220837517,
+       "50": 9040.44266098898,
+       "90": 2279008.7883589445
+      },
+      "ion": 0.0003676085608980253,
+      "hard": 0.0039055891431628415,
+      "short": 0.030991371379212616,
+      "long": 0.4283978078320043,
+      "above": {
+       "-6": {
+        "frac": 0.0008161793897937397,
+        "power": 0.0015026016247587648
+       },
+       "-4": {
+        "frac": 0.012763297958504942,
+        "power": 0.020973311676829226
+       },
+       "-2": {
+        "frac": 0.026504703384413065,
+        "power": 0.03841018068916047
+       },
+       "0": {
+        "frac": 0.04985955392079224,
+        "power": 0.0659495552190196
+       },
+       "2": {
+        "frac": 0.11101033990874538,
+        "power": 0.13413030296777492
+       },
+       "4": {
+        "frac": 0.25679507331720497,
+        "power": 0.2896320420290058
+       },
+       "5": {
+        "frac": 0.34639684989252123,
+        "power": 0.3821810293360074
+       }
+      }
+     },
+     "hot": {
+      "gross_ratio": 0.5665729046911117,
+      "gross_w_m2": 0.6119572967645409,
+      "pressure_pa": {
+       "10": 0.0011345461889722636,
+       "50": 0.05021673404941582,
+       "90": 0.511192040430916
+      },
+      "ion": 0.0003676085608980253,
+      "hard": 0.00385510195845507,
+      "short": 0.0321571510650794,
+      "long": 0.47804790434976485,
+      "above": {
+       "-6": {
+        "frac": 0.0007575217604631294,
+        "power": 0.001311858870938376
+       },
+       "-4": {
+        "frac": 0.019848907047588772,
+        "power": 0.029290171145134825
+       },
+       "-2": {
+        "frac": 0.14635891348900232,
+        "power": 0.17154848269165898
+       },
+       "0": {
+        "frac": 0.546735878743123,
+        "power": 0.591772835893567
+       },
+       "2": {
+        "frac": 0.5665729046911117,
+        "power": 0.6119572967645409
+       },
+       "4": {
+        "frac": 0.5665729046911117,
+        "power": 0.6119572967645409
+       },
+       "5": {
+        "frac": 0.5665729046911117,
+        "power": 0.6119572967645409
+       }
+      }
+     }
+    }
+   }
+  ],
+  "geometric": [
+   {
+    "upper_nm": 121.0,
+    "normal_w_m2": 0.0051278010318957755,
+    "normal_photons_m2_s": 1255175178591775.5,
+    "radius_for_gyr_R": 60.85088567791378,
+    "power_radius_R": 37.166655934440975
+   },
+   {
+    "upper_nm": 175.0,
+    "normal_w_m2": 0.024307879148282755,
+    "normal_photons_m2_s": 1.5293434589204064e+16,
+    "radius_for_gyr_R": 17.43277640775304,
+    "power_radius_R": 17.070472242021747
+   },
+   {
+    "upper_nm": 192.1,
+    "normal_w_m2": 0.06828038484298606,
+    "normal_photons_m2_s": 5.632812889298464e+16,
+    "radius_for_gyr_R": 9.083566759294582,
+    "power_radius_R": 10.185235846401984
+   },
+   {
+    "upper_nm": 206.64,
+    "normal_w_m2": 0.17585988475353542,
+    "normal_photons_m2_s": 1.6493626094528e+17,
+    "radius_for_gyr_R": 5.308367754505303,
+    "power_radius_R": 6.346520363305836
+   },
+   {
+    "upper_nm": 216.328,
+    "normal_w_m2": 0.4467862033886005,
+    "normal_photons_m2_s": 4.5458359516677677e+17,
+    "radius_for_gyr_R": 3.197512091096558,
+    "power_radius_R": 3.981706032124943
+   },
+   {
+    "upper_nm": 230.413,
+    "normal_w_m2": 1.1003101395448165,
+    "normal_photons_m2_s": 1.1901040159184177e+18,
+    "radius_for_gyr_R": 1.976180522725975,
+    "power_radius_R": 2.5372397833986713
+   },
+   {
+    "upper_nm": 243.03771456865715,
+    "normal_w_m2": 1.7029797457733193,
+    "normal_photons_m2_s": 1.9085560799089065e+18,
+    "radius_for_gyr_R": 1.5605102015987158,
+    "power_radius_R": 2.0394559458465356
+   },
+   {
+    "upper_nm": 246.27796392025542,
+    "normal_w_m2": 1.890197359444559,
+    "normal_photons_m2_s": 2.1390283479292928e+18,
+    "radius_for_gyr_R": 1.474045213298343,
+    "power_radius_R": 1.935822324184929
+   }
+  ]
+ },
+ "secondary": {
+  "rate_s": 9.05693250806527e-06,
+  "thin_lifetime_s": 110412.65893386002,
+  "fraction_ge250": 0.5030027998947302,
+  "records": [
+   {
+    "ocean_k": 440,
+    "mass_flux": 2.8937048917472563e-08,
+    "base_pa": 0.01,
+    "seconds": 853207.364555602,
+    "converts": 0.47459366162225414,
+    "endpoint_gross_lo": 0.5145589465798022,
+    "endpoint_gross_hi": 0.5196835341536977,
+    "short_lo": 0.3825237934121542,
+    "short_hi": 0.3889521985468496
+   },
+   {
+    "ocean_k": 440,
+    "mass_flux": 2.8937048917472563e-08,
+    "base_pa": 0.1,
+    "seconds": 6416480.081576652,
+    "converts": 0.7784972347763564,
+    "endpoint_gross_lo": 0.7772296230383431,
+    "endpoint_gross_hi": 0.7804546359415757,
+    "short_lo": 0.693320983257212,
+    "short_hi": 0.6977658563161832
+   },
+   {
+    "ocean_k": 440,
+    "mass_flux": 2.8937048917472563e-08,
+    "base_pa": 1.0,
+    "seconds": 51848868.04534105,
+    "converts": 0.9722586168678434,
+    "endpoint_gross_lo": 0.9467123370049029,
+    "endpoint_gross_hi": 0.9481408554042611,
+    "short_lo": 0.9076791796016745,
+    "short_hi": 0.9101395892699491
+   },
+   {
+    "ocean_k": 445,
+    "mass_flux": 4.546668081210295e-08,
+    "base_pa": 0.01,
+    "seconds": 577848.7154064234,
+    "converts": 0.3505494465847554,
+    "endpoint_gross_lo": 0.43239028675737773,
+    "endpoint_gross_hi": 0.4376495900225031,
+    "short_lo": 0.3015369261433162,
+    "short_hi": 0.3073792960457626
+   },
+   {
+    "ocean_k": 445,
+    "mass_flux": 4.546668081210295e-08,
+    "base_pa": 0.1,
+    "seconds": 4241637.462264927,
+    "converts": 0.6083230334901875,
+    "endpoint_gross_lo": 0.6812512917384292,
+    "endpoint_gross_hi": 0.6850418028829242,
+    "short_lo": 0.5865355455314653,
+    "short_hi": 0.5914672423957347
+   },
+   {
+    "ocean_k": 445,
+    "mass_flux": 4.546668081210295e-08,
+    "base_pa": 1.0,
+    "seconds": 33896511.11433296,
+    "converts": 0.8277875407747196,
+    "endpoint_gross_lo": 0.8277545605299084,
+    "endpoint_gross_hi": 0.8304387793907199,
+    "short_lo": 0.7599887419083067,
+    "short_hi": 0.763602864122721
+   },
+   {
+    "ocean_k": 480,
+    "mass_flux": 8.1348145515134e-07,
+    "base_pa": 0.01,
+    "seconds": 54168.37034947166,
+    "converts": 0.02953899796462356,
+    "endpoint_gross_lo": 0.10741717283817309,
+    "endpoint_gross_hi": 0.10922642777093218,
+    "short_lo": 0.056628686092828784,
+    "short_hi": 0.05761894555588379
+   },
+   {
+    "ocean_k": 480,
+    "mass_flux": 8.1348145515134e-07,
+    "base_pa": 0.1,
+    "seconds": 337301.56089347415,
+    "converts": 0.06681028256472687,
+    "endpoint_gross_lo": 0.29631069727791387,
+    "endpoint_gross_hi": 0.3011400106221733,
+    "short_lo": 0.1856676995235637,
+    "short_hi": 0.18970160173626965
+   },
+   {
+    "ocean_k": 480,
+    "mass_flux": 8.1348145515134e-07,
+    "base_pa": 1.0,
+    "seconds": 2366765.64264831,
+    "converts": 0.1071804067404315,
+    "endpoint_gross_lo": 0.42646939152350644,
+    "endpoint_gross_hi": 0.4316523352129162,
+    "short_lo": 0.3138414735818097,
+    "short_hi": 0.31918113916624613
+   }
+  ],
+  "sources": {
+   "url": "https://home.strw.leidenuniv.nl/~ewine/photo/data/photo_data/cross_sections/OH/OH_0.1nm.txt",
+   "credit": "Leiden OH. Hrodmarsson 2023, after van Dishoeck and Dalgarno 1984 and Heays et al. 2018. Width of lines 1 nm. Only the dissociation column is used.",
+   "file": "ed5307281ba13325423107536fbf6cbfc8189c864a0ea311137c3a3effd5b90d",
+   "solar": "287d07ff3e84730cabacdeeacfa8a0427707c909ea19ccbf9699646d9366528e"
+  }
+ },
+ "climate": {
+  "settings": {
+   "albedo": 0.2,
+   "flux_at_one_au_w_m2": 1361.0
+  },
+  "balance_sha256": "07850bef1857435830437d6aba393c5a9239fadd9669ca67f04d036da35f94c6",
+  "distances": [
+   {
+    "au": 1.02,
+    "incident_w_m2": 1308.150711264898,
+    "albedo_replacing_loss": {
+     "fitted": 0.200000000000207,
+     "printed": 0.19999999999999996
+    },
+    "min_surplus": -58.171480548517536,
+    "roots_k": {
+     "fitted": 285.7720958853173,
+     "printed": 285.77209588545,
+     "radiation": 285.77209588545,
+     "fixed_gyr": 285.0201915896806,
+     "atoms_gyr": 282.1051562402069
+    },
+    "albedo_radiation_600": 0.06227376174374133,
+    "export_600_w_m2": -58.171480548517536,
+    "corrected_refined_without_escape_k": 285.7729341570348,
+    "original_without_escape_k": 285.76411576141294
+   },
+   {
+    "au": 1.0,
+    "incident_w_m2": 1361.0,
+    "albedo_replacing_loss": {
+     "fitted": 0.20000000003090745,
+     "printed": 0.20000000000000007
+    },
+    "min_surplus": -44.52047058025062,
+    "roots_k": {
+     "fitted": 310.24506423278086,
+     "printed": 310.2450642627159,
+     "radiation": 310.2450642627159,
+     "fixed_gyr": 309.218949813163,
+     "atoms_gyr": 304.5998221578969
+    },
+    "albedo_radiation_600": 0.0986868144403511,
+    "export_600_w_m2": -44.52047058025062,
+    "corrected_refined_without_escape_k": 310.24710651993115,
+    "original_without_escape_k": 310.18538175016363
+   },
+   {
+    "au": 0.98,
+    "incident_w_m2": 1417.1178675551855,
+    "albedo_replacing_loss": {
+     "fitted": 0.2000000204365363,
+     "printed": 0.20000000000004736
+    },
+    "min_surplus": -30.025184310013515,
+    "roots_k": {
+     "fitted": 348.83819896998386,
+     "printed": 348.8382299043916,
+     "radiation": 348.8382299044633,
+     "fixed_gyr": 347.28224883375856,
+     "atoms_gyr": 340.2993672640558
+    },
+    "albedo_radiation_600": 0.13437881658851325,
+    "export_600_w_m2": -30.025184310013515,
+    "corrected_refined_without_escape_k": 348.84373427699325,
+    "original_without_escape_k": 348.50739514087655
+   },
+   {
+    "au": 0.96,
+    "incident_w_m2": 1476.779513888889,
+    "albedo_replacing_loss": {
+     "fitted": 0.20017264902140264,
+     "printed": 0.2000000045832946
+    },
+    "min_surplus": -14.614537387084283,
+    "roots_k": {
+     "fitted": 424.47051552435164,
+     "printed": 425.07058678701475,
+     "radiation": 425.07060327148434,
+     "fixed_gyr": 421.9487888296959,
+     "atoms_gyr": 408.0848003122272
+    },
+    "albedo_radiation_600": 0.16934976818822756,
+    "export_600_w_m2": -14.614537387084283,
+    "corrected_refined_without_escape_k": 425.0914393741203,
+    "original_without_escape_k": 421.97676438826426
+   },
+   {
+    "au": 0.9567855909501479,
+    "incident_w_m2": 1486.7189348534762,
+    "albedo_replacing_loss": {
+     "fitted": 0.20089326203610747,
+     "printed": 0.20000005171170976
+    },
+    "min_surplus": -12.047177675840658,
+    "roots_k": {
+     "fitted": 442.0140449283563,
+     "printed": 445.68697589397993,
+     "radiation": 445.6871953531684,
+     "fixed_gyr": 442.0975801500261,
+     "atoms_gyr": 426.010638412454
+    },
+    "albedo_radiation_600": 0.17490305881684454,
+    "export_600_w_m2": -12.047177675840658,
+    "corrected_refined_without_escape_k": 445.7143853272432,
+    "original_without_escape_k": 440.88906992900957
+   },
+   {
+    "au": 0.95,
+    "incident_w_m2": 1508.03324099723,
+    "albedo_replacing_loss": {
+     "fitted": 0.2067743061224282,
+     "printed": 0.2000128458016398
+    },
+    "min_surplus": -6.541676795905005,
+    "roots_k": {
+     "fitted": 466.30554404352034,
+     "printed": 502.0008312527111,
+     "radiation": 502.07530614360536,
+     "fixed_gyr": 497.48898645024525,
+     "atoms_gyr": 476.2306985666806
+    },
+    "albedo_radiation_600": 0.18656485003241696,
+    "export_600_w_m2": -6.541676795905005,
+    "corrected_refined_without_escape_k": 502.12056622161583,
+    "original_without_escape_k": 489.92380277970784
+   },
+   {
+    "au": 0.945,
+    "incident_w_m2": 1524.0334817054395,
+    "albedo_replacing_loss": {
+     "fitted": 0.21331156805951945,
+     "printed": 0.20067179058665552
+    },
+    "min_surplus": -2.408802908098721,
+    "roots_k": {
+     "fitted": 475.24982732564234,
+     "printed": 552.8592134174744,
+     "radiation": 557.9299058846557,
+     "fixed_gyr": 552.3451375129201,
+     "atoms_gyr": 526.048420148599
+    },
+    "albedo_radiation_600": 0.19510479246559465,
+    "export_600_w_m2": -2.408802908098721,
+    "corrected_refined_without_escape_k": 557.9999825757311,
+    "original_without_escape_k": 532.7972285271015
+   },
+   {
+    "au": 0.9448343604472208,
+    "incident_w_m2": 1524.5678872322328,
+    "albedo_replacing_loss": {
+     "fitted": 0.21354830163020344,
+     "printed": 0.20074282561091872
+    },
+    "min_surplus": -2.270765569319792,
+    "roots_k": {
+     "fitted": 475.45166325511815,
+     "printed": 554.414366130742,
+     "radiation": 560.0733402981934,
+     "fixed_gyr": 554.4451795852948,
+     "atoms_gyr": 527.9397298593473
+    },
+    "albedo_radiation_600": 0.19538693172026356,
+    "export_600_w_m2": -2.270765569319792,
+    "corrected_refined_without_escape_k": 560.1447182062922,
+    "original_without_escape_k": 534.3027586297396
+   },
+   {
+    "au": 0.9425,
+    "incident_w_m2": 1532.1292628527606,
+    "albedo_replacing_loss": {
+     "fitted": 0.2168801775608431,
+     "printed": 0.20245978499487827
+    },
+    "min_surplus": -0.31765671127993755,
+    "roots_k": {
+     "fitted": 478.30746694719994,
+     "printed": 572.022862199918,
+     "radiation": 593.7893292107327,
+     "fixed_gyr": 587.2618587897115,
+     "atoms_gyr": 556.7160772542526
+    },
+    "albedo_radiation_600": 0.19935786405995415,
+    "export_600_w_m2": -0.31765671127993755,
+    "corrected_refined_without_escape_k": 593.8840466973468,
+    "original_without_escape_k": 556.0846958993259
+   },
+   {
+    "au": 0.94,
+    "incident_w_m2": 1540.289723856949,
+    "albedo_replacing_loss": {
+     "fitted": 0.22051426112847017,
+     "printed": 0.20528588947822746
+    },
+    "min_surplus": 1.7901963399161787,
+    "roots_k": {
+     "fitted": 481.02231442581467,
+     "printed": 584.1062220393936,
+     "radiation": null,
+     "fixed_gyr": null,
+     "atoms_gyr": 593.7143879023237
+    },
+    "albedo_radiation_600": 0.20359966923949435,
+    "export_600_w_m2": 1.7901963399161787,
+    "corrected_refined_without_escape_k": null,
+    "original_without_escape_k": 580.4257658105287
+   }
+  ],
+  "orbit_600_au": 0.9421219693579709,
+  "table": {
+   "k": [
+    275.0,
+    280.0,
+    285.0,
+    290.0,
+    295.0,
+    300.0,
+    305.0,
+    310.0,
+    315.0,
+    320.0,
+    325.0,
+    330.0,
+    335.0,
+    340.0,
+    345.0,
+    350.0,
+    355.0,
+    360.0,
+    365.0,
+    370.0,
+    375.0,
+    380.0,
+    385.0,
+    390.0,
+    395.0,
+    400.0,
+    405.0,
+    410.0,
+    415.0,
+    420.0,
+    425.0,
+    430.0,
+    435.0,
+    440.0,
+    445.0,
+    450.0,
+    455.0,
+    460.0,
+    465.0,
+    470.0,
+    475.0,
+    480.0,
+    485.0,
+    490.0,
+    495.0,
+    500.0,
+    505.0,
+    510.0,
+    515.0,
+    520.0,
+    525.0,
+    530.0,
+    535.0,
+    540.0,
+    545.0,
+    550.0,
+    555.0,
+    560.0,
+    565.0,
+    570.0,
+    575.0,
+    580.0,
+    585.0,
+    590.0,
+    595.0,
+    600.0
+   ],
+   "required_radiation_only": [
+    1272.4849317341661,
+    1291.1580057562344,
+    1306.1813009070463,
+    1318.934965283226,
+    1330.457959524739,
+    1341.2045999581512,
+    1351.2393920517586,
+    1360.5695417956942,
+    1369.352099471286,
+    1377.6676521101974,
+    1385.5340193842158,
+    1392.9539405623416,
+    1399.9266611239416,
+    1406.453269170393,
+    1412.6261602412576,
+    1418.4774346903268,
+    1424.0191532750332,
+    1429.2513122626317,
+    1434.1604289902955,
+    1438.7506813680566,
+    1443.07008811074,
+    1447.1812127552369,
+    1451.1200279292336,
+    1454.893040861088,
+    1458.5000253847409,
+    1461.9414663410478,
+    1465.221671758149,
+    1468.3413196085576,
+    1471.2931587070016,
+    1474.0758842953821,
+    1476.7432768009444,
+    1479.30952388714,
+    1481.7750536093217,
+    1484.1421666575864,
+    1486.418012653868,
+    1488.60750795692,
+    1490.717376895454,
+    1492.767908842989,
+    1494.7578629133188,
+    1496.693950649229,
+    1498.5823368736264,
+    1500.4246205527845,
+    1502.223095092531,
+    1503.9793536825646,
+    1505.689919626743,
+    1507.358473064526,
+    1508.9841800349968,
+    1510.5725768563073,
+    1512.1251894205448,
+    1513.640221330157,
+    1515.1225768050285,
+    1516.571095334614,
+    1517.9825261505252,
+    1519.3622818894607,
+    1520.7072848214382,
+    1522.0208779992254,
+    1523.3023747183724,
+    1524.5500376397242,
+    1525.766939735043,
+    1526.9519547772754,
+    1528.104832026601,
+    1529.2211116717142,
+    1530.3064896916271,
+    1531.3591154910225,
+    1532.3753208916469,
+    1533.3590569333526
+   ],
+   "required_printed": [
+    1272.4849317341661,
+    1291.1580057562344,
+    1306.1813009070463,
+    1318.934965283226,
+    1330.457959524739,
+    1341.2045999581512,
+    1351.2393920517586,
+    1360.5695417956942,
+    1369.352099471286,
+    1377.6676521101977,
+    1385.5340193842164,
+    1392.9539405623434,
+    1399.9266611239468,
+    1406.4532691704076,
+    1412.6261602412956,
+    1418.4774346904246,
+    1424.0191532752776,
+    1429.2513122632267,
+    1434.1604289917066,
+    1438.7506813713208,
+    1443.0700881181133,
+    1447.1812127715161,
+    1451.1200279644004,
+    1454.89304093548,
+    1458.500025538974,
+    1461.9414666546816,
+    1465.2216723841643,
+    1468.341320835912,
+    1471.2931610721964,
+    1474.075888778196,
+    1476.743285162801,
+    1479.3095392466155,
+    1481.775081407151,
+    1484.1422162523518,
+    1486.4180999248003,
+    1488.6076594953188,
+    1490.717636668252,
+    1492.7683486676283,
+    1494.7585987124048,
+    1496.695167421986,
+    1498.5843266121497,
+    1500.4278392430128,
+    1502.2282474995698,
+    1503.9875182763742,
+    1505.7027309264427,
+    1507.3783851637743,
+    1509.0148445917455,
+    1510.6193799184587,
+    1512.1960081710183,
+    1513.7464823405735,
+    1515.2807225227161,
+    1516.8046043071613,
+    1518.3246749597945,
+    1519.8598865156025,
+    1521.4257517656422,
+    1523.0509547551637,
+    1524.7691317619428,
+    1526.624740100436,
+    1528.6826172020496,
+    1531.0237364056532,
+    1533.7563161314304,
+    1537.0184176047724,
+    1541.0017704541713,
+    1545.946187361818,
+    1552.1601265312368,
+    1560.0481095984724
+   ],
+   "required_fitted": [
+    1272.4849317341898,
+    1291.1580057563137,
+    1306.1813009073023,
+    1318.9349652840167,
+    1330.457959527083,
+    1341.2045999648385,
+    1351.2393920701472,
+    1360.5695418445216,
+    1369.3520995967024,
+    1377.6676524223133,
+    1385.5340201379145,
+    1392.9539423308545,
+    1399.9266651614903,
+    1406.4532781501443,
+    1412.6261797209577,
+    1418.4774759530635,
+    1424.019238711783,
+    1429.2514853504676,
+    1434.1607724060555,
+    1438.7513492288547,
+    1443.0713623070953,
+    1447.1835996346852,
+    1451.1244213192936,
+    1454.9009923903961,
+    1458.5141856619061,
+    1461.9662941453228,
+    1465.2645573452487,
+    1468.4143390342722,
+    1471.4157765469972,
+    1474.2790634706707,
+    1477.0756653442106,
+    1479.846629661206,
+    1482.6327112350298,
+    1485.4960912173085,
+    1488.5318815786627,
+    1491.8729004696131,
+    1495.7099797611177,
+    1500.326024627584,
+    1506.0907096039607,
+    1513.530257135545,
+    1523.372008280396,
+    1536.6106206568227,
+    1554.6046110927616,
+    1579.1937000909993,
+    1612.8473227631382,
+    1658.8706948341955,
+    1721.6426907173063,
+    1806.936746293703,
+    1922.302775719454,
+    2077.5564703286877,
+    2285.384787748855,
+    2562.081179173287,
+    2928.4610650847353,
+    3410.9521281462285,
+    4042.947850504408,
+    4866.395099547075,
+    5933.727554504698,
+    7310.173274233472,
+    9076.43038785223,
+    11331.902990123166,
+    14198.43925956462,
+    17824.802200775124,
+    22391.471063961282,
+    28116.7886617551,
+    35263.58018018396,
+    44146.2164387363
+   ],
+   "required_gyr": [
+    1274.4120612290585,
+    1293.0807501741178,
+    1308.0992291430423,
+    1320.8476364428195,
+    1332.3649129259634,
+    1343.1053630509625,
+    1353.1334365033485,
+    1362.4563294565996,
+    1371.2311982981666,
+    1379.5386794981737,
+    1387.3966053463873,
+    1394.807724708196,
+    1401.7712898242323,
+    1408.2883976730693,
+    1414.4515701850248,
+    1420.2929520070272,
+    1425.8246210493699,
+    1431.0465749017947,
+    1435.9453153828067,
+    1440.5250272285903,
+    1444.8337879202556,
+    1448.934240589666,
+    1452.8623963467583,
+    1456.6247670353255,
+    1460.2211220482652,
+    1463.651947368185,
+    1466.9215502374261,
+    1470.0306056811564,
+    1472.9718551359238,
+    1475.743984121293,
+    1478.4008388605455,
+    1480.956613157773,
+    1483.4117312263759,
+    1485.7684960102156,
+    1488.0340562636552,
+    1490.213334931804,
+    1492.313053397901,
+    1494.3535245475082,
+    1496.3334950129415,
+    1498.2596848189276,
+    1500.1382544646506,
+    1501.9708046275794,
+    1503.7596216151044,
+    1505.506294524416,
+    1507.2073466696609,
+    1508.8664443467248,
+    1510.4827569453114,
+    1512.0618128741985,
+    1513.6051343906797,
+    1515.110926317875,
+    1516.584077988333,
+    1518.0234239066745,
+    1519.425714376808,
+    1520.7963420562055,
+    1522.1322294928682,
+    1523.436705829146,
+    1524.709074449335,
+    1525.947591013451,
+    1527.155310544371,
+    1528.331092387063,
+    1529.4746680161131,
+    1530.5815652228182,
+    1531.6574449132308,
+    1532.7004320830663,
+    1533.706829725034,
+    1534.680536568716
+   ],
+   "required_gyr_atoms": [
+    1283.174955758035,
+    1301.8328230793336,
+    1316.8385696004175,
+    1329.5722625026037,
+    1341.0727321993963,
+    1351.7942136828162,
+    1361.8008900294,
+    1371.0999034392214,
+    1379.8488902046286,
+    1388.1287105268163,
+    1395.9572536217026,
+    1403.3373127100879,
+    1410.2681723136498,
+    1416.7509721484087,
+    1422.878819959926,
+    1428.684069650389,
+    1434.1788838981192,
+    1439.3632721761587,
+    1444.2236701246559,
+    1448.7642996835798,
+    1453.0335170849885,
+    1457.0943423917429,
+    1460.9829737717755,
+    1464.705952922352,
+    1468.263036835467,
+    1471.6547250648196,
+    1474.8853293908628,
+    1477.955519202693,
+    1480.8580094161068,
+    1483.5914478366815,
+    1486.2099985489517,
+    1488.7278936648156,
+    1491.145548895173,
+    1493.465287658995,
+    1495.6942647492588,
+    1497.8374448662144,
+    1499.9015464434126,
+    1501.907005855311,
+    1503.852522812439,
+    1505.7448708970328,
+    1507.5902038969432,
+    1509.3901454597328,
+    1511.1469635576907,
+    1512.8622442744322,
+    1514.5325287940198,
+    1516.1614356506,
+    1517.7481708094776,
+    1519.2982464203849,
+    1520.8131909102804,
+    1522.2912410212512,
+    1523.7372417408114,
+    1525.1500339550012,
+    1526.5264071737631,
+    1527.87169325354,
+    1529.1828574864928,
+    1530.4632065362869,
+    1531.7120465225944,
+    1532.9276570935413,
+    1534.1130708243938,
+    1535.2671519678859,
+    1536.3896324008995,
+    1537.4760832416277,
+    1538.5321140641747,
+    1539.5558783254687,
+    1540.5437201324878,
+    1541.4995065742014
+   ],
+   "lw": [
+    255.7699278098972,
+    259.8441135297577,
+    263.25050978202717,
+    266.2692265448438,
+    269.1139224295289,
+    271.87991155184574,
+    274.59030088160483,
+    277.25016162226046,
+    279.87788649375335,
+    282.4841896080051,
+    285.07225873278196,
+    287.64254266094105,
+    290.19510978220717,
+    292.72999157966086,
+    295.24720541659684,
+    297.74675606313883,
+    300.2286355452658,
+    302.6928226191964,
+    305.1392818437045,
+    307.5679621516757,
+    309.9790435462027,
+    312.3717539627329,
+    314.74645100335647,
+    317.1030264243761,
+    319.4415402059357,
+    321.7611819381995,
+    324.06232442688923,
+    326.344956651681,
+    328.608175094704,
+    330.85289723367583,
+    333.0773614910161,
+    335.2824992542721,
+    337.46813163801005,
+    339.63324213570735,
+    341.77853729149115,
+    343.9026103500809,
+    346.0064467714818,
+    348.08839817877106,
+    350.1495505606737,
+    352.18821489333874,
+    354.2053588129922,
+    356.1994763891194,
+    358.1711898768461,
+    360.12024562644945,
+    362.04414886151903,
+    363.9453585394424,
+    365.82109513303834,
+    367.67274294903115,
+    369.4996078544347,
+    371.2988443146923,
+    373.07317193401263,
+    374.8212422421492,
+    376.53943414751694,
+    378.2315533148448,
+    379.8938321738205,
+    381.5275754128807,
+    383.1317486535378,
+    384.70387961479236,
+    386.2452538135985,
+    387.75461402049064,
+    389.2311760883395,
+    390.6706554773183,
+    392.07670064039974,
+    393.4465446090689,
+    394.77618671908823,
+    396.0677668917572
+   ],
+   "sw_area": [
+    1.0050017938575082,
+    1.0062444424745922,
+    1.007710451830918,
+    1.0094099919766155,
+    1.0113582338432576,
+    1.01356613137298,
+    1.0160682943999266,
+    1.0188753794103855,
+    1.021935434289748,
+    1.0252261827274494,
+    1.0287450713750028,
+    1.0324912198633736,
+    1.036465401513326,
+    1.0406673225351093,
+    1.0450295121469808,
+    1.0495294066068137,
+    1.0541594010683928,
+    1.0589209190230051,
+    1.063825481708955,
+    1.0688716472377977,
+    1.0740262933175535,
+    1.0792420161674825,
+    1.0844948899661442,
+    1.0897812331162728,
+    1.0951029641623404,
+    1.1004584976425373,
+    1.1058474313925495,
+    1.111270766182214,
+    1.1167324919239434,
+    1.1222383486445329,
+    1.1277429419301592,
+    1.1332398454829782,
+    1.1387292923308499,
+    1.1442072389216933,
+    1.1496716750669476,
+    1.1551151277682303,
+    1.160536705797546,
+    1.165916001130298,
+    1.171258433383397,
+    1.1765538797713726,
+    1.181801460278595,
+    1.1869955728195423,
+    1.1921371434340255,
+    1.197224698413173,
+    1.202253346264246,
+    1.207228953971133,
+    1.2121435730510908,
+    1.2169979403247364,
+    1.2217890768555648,
+    1.2265095730225848,
+    1.231164981782266,
+    1.2357522947496542,
+    1.2402627423597192,
+    1.2447049588610313,
+    1.2490695479847973,
+    1.2533585475989604,
+    1.2575695902934934,
+    1.2616964681932732,
+    1.265741325738359,
+    1.2697014231762431,
+    1.2735748488280543,
+    1.27735175932225,
+    1.2810397893542467,
+    1.284631869262463,
+    1.2881184568065833,
+    1.2915036602186132
+   ],
+   "latent": [
+    2496296.811704773,
+    2484687.099535192,
+    2472980.4863474225,
+    2461202.5600160607,
+    2449370.509351791,
+    2437494.8829049305,
+    2425580.9933843133,
+    2413630.0351001117,
+    2401639.9700436164,
+    2389606.2282389137,
+    2377522.259620697,
+    2365379.967695503,
+    2353170.049430255,
+    2340882.261004706,
+    2328505.6251060273,
+    2316028.5921980687,
+    2303439.165549226,
+    2290724.997652061,
+    2277873.4639307195,
+    2264871.71823871,
+    2251706.7335395725,
+    2238365.330286732,
+    2224834.194334048,
+    2211099.885679917,
+    2197148.838945491,
+    2182967.356186854,
+    2168541.59241985,
+    2153857.534078642,
+    2138900.9705177145,
+    2123657.458591,
+    2108112.280289308,
+    2092250.3933784638,
+    2076056.3749485658,
+    2059514.357750425,
+    2042607.9591535463,
+    2025320.202503199,
+    2007633.4305763575,
+    1989529.2107313557,
+    1970988.2312057363,
+    1951990.1878336389,
+    1932513.6602178763,
+    1912535.976090401,
+    1892033.0622132958,
+    1870979.2796909946,
+    1849347.2409583342,
+    1827107.604944551,
+    1804228.845947446,
+    1780676.9905248904,
+    1756415.315144089,
+    1731403.9953129708,
+    1705599.6943037247,
+    1678955.0761554022,
+    1651418.2231156556,
+    1622931.931626234,
+    1593432.8527573883,
+    1562850.4317437669,
+    1531105.5856047317,
+    1498109.0356604613,
+    1463759.1798286915,
+    1427939.3427174753,
+    1390514.1712322226,
+    1351324.8354312947,
+    1310182.5239733795,
+    1266859.446328792,
+    1221076.0870920892,
+    1172482.639163889
+   ]
+  },
+  "comparison_094": [
+   {
+    "k": 440.0,
+    "export_w_m2": 12.848888279056098,
+    "albedo": 0.22916207585090753,
+    "fixed_gyr_w_m2": 0.37217156362979964,
+    "atomic_gyr_w_m2": 2.1335165078309144,
+    "fit_loss_relative_to_gyr": 0.832503304163693,
+    "printed_loss_relative_to_gyr": 3.0494908857971395e-05,
+    "leiden": {
+     "eff_ratio": 0.07035290489611469,
+     "oxygen_drag": 0.8184975994902284,
+     "atomic_export": 0.14127648588887332,
+     "bulk_export": 0.02618335062108559
+    },
+    "cutoff": {
+     "eff_ratio": 0.16343674117856458,
+     "oxygen_drag": 0.9218705596465038,
+     "atomic_export": 0.34075577756253184,
+     "bulk_export": 0.06082650751898524
+    },
+    "reported": {
+     "eff_ratio": 0.34614207971201805,
+     "oxygen_drag": 0.9631098850157018,
+     "atomic_export": 0.7322945556277075,
+     "bulk_export": 0.1288242390444925
+    },
+    "continued": {
+     "eff_ratio": 0.36417535139239676,
+     "oxygen_drag": 0.9649366134400411,
+     "atomic_export": 0.770939978990419,
+     "bulk_export": 0.13553570996314004
+    },
+    "hot": {
+     "eff_ratio": 0.4875226446644852,
+     "oxygen_drag": 0.9738079425412778,
+     "atomic_export": 1.035274063987927,
+     "bulk_export": 0.18144206496971665
+    }
+   },
+   {
+    "k": 445.0,
+    "export_w_m2": 12.38695609151381,
+    "albedo": 0.22798004056960608,
+    "fixed_gyr_w_m2": 0.3715839127691131,
+    "atomic_gyr_w_m2": 2.132928856970228,
+    "fit_loss_relative_to_gyr": 1.30805190651548,
+    "printed_loss_relative_to_gyr": 5.4002832545363076e-05,
+    "leiden": {
+     "eff_ratio": 0.07089233449580723,
+     "oxygen_drag": 0.8198786764140813,
+     "atomic_export": 0.14239082723355678,
+     "bulk_export": 0.026342451037288824
+    },
+    "cutoff": {
+     "eff_ratio": 0.16459366590024,
+     "oxygen_drag": 0.9224197295100052,
+     "atomic_export": 0.3431383514682934,
+     "bulk_export": 0.06116035839222333
+    },
+    "reported": {
+     "eff_ratio": 0.3505502755616221,
+     "oxygen_drag": 0.9635737809618815,
+     "atomic_export": 0.7415353480219811,
+     "bulk_export": 0.13025884301547835
+    },
+    "continued": {
+     "eff_ratio": 0.3704594396094193,
+     "oxygen_drag": 0.9655313922222005,
+     "atomic_export": 0.7841891217973818,
+     "bulk_export": 0.137656768092321
+    },
+    "hot": {
+     "eff_ratio": 0.4912127481026825,
+     "oxygen_drag": 0.9740047033168383,
+     "atomic_export": 1.0428933190573708,
+     "bulk_export": 0.18252675494206352
+    }
+   },
+   {
+    "k": 480.0,
+    "export_w_m2": 9.463940226407374,
+    "albedo": 0.22070524924588364,
+    "fixed_gyr_w_m2": 0.36706273030909636,
+    "atomic_gyr_w_m2": 2.128407674510211,
+    "fit_loss_relative_to_gyr": 23.403423107200883,
+    "printed_loss_relative_to_gyr": 0.0020816992495637627,
+    "leiden": {
+     "eff_ratio": 0.07454797308145619,
+     "oxygen_drag": 0.8287113573493412,
+     "atomic_export": 0.14988569225725137,
+     "bulk_export": 0.02736378253828833
+    },
+    "cutoff": {
+     "eff_ratio": 0.1724084356697863,
+     "oxygen_drag": 0.9259362161029212,
+     "atomic_export": 0.3591013736677114,
+     "bulk_export": 0.06328471112527197
+    },
+    "reported": {
+     "eff_ratio": 0.37651653325319706,
+     "oxygen_drag": 0.9660858953227068,
+     "atomic_export": 0.7954636551024841,
+     "bulk_export": 0.13820518670243417
+    },
+    "continued": {
+     "eff_ratio": 0.4121487205815115,
+     "oxygen_drag": 0.9690179285199187,
+     "atomic_export": 0.871641635002279,
+     "bulk_export": 0.15128443467005045
+    },
+    "hot": {
+     "eff_ratio": 0.5162046259484083,
+     "oxygen_drag": 0.975263257089144,
+     "atomic_export": 1.0941025407686673,
+     "bulk_export": 0.18947947939880858
+    }
+   },
+   {
+    "k": 485.0,
+    "export_w_m2": 9.076128415075345,
+    "albedo": 0.21977115249154422,
+    "fixed_gyr_w_m2": 0.3663500678862024,
+    "atomic_gyr_w_m2": 2.127695012087317,
+    "fit_loss_relative_to_gyr": 34.09086353583314,
+    "printed_loss_relative_to_gyr": 0.0033532822005251295
+   },
+   {
+    "k": 500.0,
+    "export_w_m2": 7.951111889419565,
+    "albedo": 0.21710392546667734,
+    "fixed_gyr_w_m2": 0.3640933187254741,
+    "atomic_gyr_w_m2": 2.125438262926589,
+    "fit_loss_relative_to_gyr": 100.47420899736656,
+    "printed_loss_relative_to_gyr": 0.013204561309195579
+   },
+   {
+    "k": 555.0,
+    "export_w_m2": 4.272554739274483,
+    "albedo": 0.20882293707500144,
+    "fixed_gyr_w_m2": 0.35380456086653495,
+    "atomic_gyr_w_m2": 2.1151495050676496,
+    "fit_loss_relative_to_gyr": 3135.2996540122385,
+    "printed_loss_relative_to_gyr": 1.0426937684609805
+   },
+   {
+    "k": 585.0,
+    "export_w_m2": 2.5577840384435717,
+    "albedo": 0.2051851201813245,
+    "fixed_gyr_w_m2": 0.3461254785019955,
+    "atomic_gyr_w_m2": 2.10747042270311,
+    "fit_loss_relative_to_gyr": 15441.788329230205,
+    "printed_loss_relative_to_gyr": 7.916828471819734,
+    "leiden": {
+     "eff_ratio": 0.08386628483760275,
+     "oxygen_drag": 0.8477430931129645,
+     "atomic_export": 0.16805136224459682,
+     "bulk_export": 0.029028257969599902
+    },
+    "cutoff": {
+     "eff_ratio": 0.19213544999221044,
+     "oxygen_drag": 0.9335405250722959,
+     "atomic_export": 0.39725292865955536,
+     "bulk_export": 0.06650297456575006
+    },
+    "reported": {
+     "eff_ratio": 0.42247450535777575,
+     "oxygen_drag": 0.9697751675910794,
+     "atomic_export": 0.8848716539073193,
+     "bulk_export": 0.146229190321854
+    },
+    "continued": {
+     "eff_ratio": 0.5128724777719293,
+     "oxygen_drag": 0.9751025417137732,
+     "atomic_export": 1.0762406078331495,
+     "bulk_export": 0.17751823177931308
+    },
+    "hot": {
+     "eff_ratio": 0.5797903467476285,
+     "oxygen_drag": 0.9779761405254327,
+     "atomic_export": 1.2179031058165695,
+     "bulk_export": 0.20068021119886081
+    }
+   },
+   {
+    "k": 600.0,
+    "export_w_m2": 1.7901963399161787,
+    "albedo": 0.20359966923949435,
+    "fixed_gyr_w_m2": 0.34133915719524055,
+    "atomic_gyr_w_m2": 2.1026841013963553,
+    "fit_loss_relative_to_gyr": 32246.321654502306,
+    "printed_loss_relative_to_gyr": 20.196340489030888,
+    "leiden": {
+     "eff_ratio": 0.08492265700624871,
+     "oxygen_drag": 0.8496370512695934,
+     "atomic_export": 0.16988119347544856,
+     "bulk_export": 0.028987428169293426
+    },
+    "cutoff": {
+     "eff_ratio": 0.19435503892685516,
+     "oxygen_drag": 0.9342995108746004,
+     "atomic_export": 0.40102146551505885,
+     "bulk_export": 0.06634098518394091
+    },
+    "reported": {
+     "eff_ratio": 0.4269968448039969,
+     "oxygen_drag": 0.9700952799139726,
+     "atomic_export": 0.892401524639068,
+     "bulk_export": 0.14575074313042324
+    },
+    "continued": {
+     "eff_ratio": 0.5242596431940064,
+     "oxygen_drag": 0.9756433261891283,
+     "atomic_export": 1.0978375142852668,
+     "bulk_export": 0.17895034475931967
+    },
+    "hot": {
+     "eff_ratio": 0.5869881673347422,
+     "oxygen_drag": 0.9782462035317341,
+     "atomic_export": 1.230331095070633,
+     "bulk_export": 0.20036204632161975
+    }
+   }
+  ],
+  "smallest_step": 0.9837360417056971,
+  "cubic_k": 0.16015465167618004,
+  "refinement_k": 0.09471748661405854
+ }
+}
