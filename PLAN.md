@@ -256,6 +256,14 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   own studies and runs no further work toward closure (Terluna's decision of 9 November 2026).
 - MITgcm stays out of the lab for now (9 November 2026). `lab/design/gap_series.md` keeps the assessment, which
   places it later, as the lab's ocean.
+- The Open Moon's seas now take priority in the full-light comparison (13 December 2026). Reopen the ocean
+  part of the November assessment. Distinguish fresh, brackish and saline water in the freezing and density
+  calculations. Compare the 50 m reference with 15 m and with mixing computed from the surface forcing and
+  water column. Exchange heat, water and momentum between the atmosphere and a circulating ocean on the
+  basin geometry, using Terluna's ocean calculations as comparisons. Measure changes through the lunar day
+  and across basins as well as the global mean, then reassess clouds, land reflectance and settling. Keep
+  full light, 400 ppm carbon dioxide and the two cloud ice factors at one. The CM1 thermodynamic precision
+  test can proceed alongside the ocean work.
 - The lab's work runs in the five blocks of "The sequence", in that order (11 November 2026).
 - The machinery of the lab's stages 3 to 7 is built as a thin path first, the least of each stage that runs one GCM
   run and one CM1 box under the lab's own bookkeeping, and widened afterwards (11 November 2026).
