@@ -73,8 +73,16 @@ at the fitted billion-year loss rate with solar heating. At 2.3 m/s²
 and 0.95679 astronomical units, lifting intact water from the ocean
 requires 0.301 W/m². Sunlight below 121 nm intercepted over a disk
 of the planet's radius supplies 0.00128 W/m² per unit planetary
-surface area at the 1954–2019 mean. The first proposed test for stage
-10 estimates the heat the rising gas would need from below.
+surface area at the 1954–2019 mean.
+
+The [first wind test](steam_wind.md) compared the pressure of a wind
+kept at ocean temperature with the pressure in the cooler saturated
+column. Over a 440 K ocean at 1,309 km altitude the wind gives
+12.29 Pa and the column gives 0.01 Pa. Starting at that lower pressure,
+an isothermal wind needs 585 K for the printed loss rate and 1,178 K
+for the fitted rate. These are required temperatures. Predicting the
+rate requires the heating profile and the altitude to which the water
+remains molecular and collisional.
 
 ## The worlds
 

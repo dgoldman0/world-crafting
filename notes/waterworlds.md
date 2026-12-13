@@ -514,6 +514,18 @@ the wind depends on the extent of the absorbing gas and the heat
 supplied by the lower atmosphere. Loss of hydrogen after water breaks
 apart requires a separate budget for hydrogen and oxygen.
 
+The [test at three ocean temperatures](../lab/design/steam_wind.md)
+found that the pressure of a wind kept at ocean temperature exceeded
+the pressure at the top of the saturated column by factors of 1,229
+to 3,415. Joining the wind at the column's 0.01 Pa pressure requires
+gas at 585 to 710 K for the printed rates and 1,178 to 1,841 K for the
+fitted rates. The latter require 0.216 to 6.553 W/m² from the cold
+boundary to the sonic point. Even full conversion of the sunlight
+below 121 nm incident on the sonic sphere supplies only 0.51% to
+37.6% of this power at 0.95679 astronomical units and mean solar
+activity. The available heat from other wavelengths and transport
+remains undetermined.
+
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below

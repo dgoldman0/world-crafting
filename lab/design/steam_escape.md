@@ -126,6 +126,11 @@ result. Wider tests of solar heating and cooling would follow.
 
 ## First steam test
 
+The [completed calculation](steam_wind.md) gives the pressure
+difference, the energy required above the saturated atmosphere
+and the sensitivity to the altitude where heating starts. The
+original test design follows.
+
 1. At 2.3 m/s² use the saved states at 440 and 445 K on either side
    of the fitted lifetime threshold, then 480 K near the hot ocean
    at 0.94 astronomical units. Reconstruct the printed and fitted

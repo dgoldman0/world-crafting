@@ -12,8 +12,9 @@ changed parameter makes stale. A fit also records the states it was fitted on, a
 each run that uses it.
 
 **State (2026-10-19): plan stages 1 and 2 passed; the waterworld study planned as stages 9 to 13, with stage 9
-under way. The [stage 10 escape review](design/steam_escape.md) of 13 December 2026 compares the power
-needed to lift steam with the solar power available to heat the wind. Since 2026-11-18 the thin path of stages 3, 4, 6 and 7 builds CM1, writes a forced site box's case, checks
+under way. The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
+of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
+Since 2026-11-18 the thin path of stages 3, 4, 6 and 7 builds CM1, writes a forced site box's case, checks
 it against the registry and runs it in segments under the lab's own bookkeeping ([design/plan.md](design/plan.md)).
 Since 3 December 2026 the same commands write and run an idealized case beside the thin path, dry air over a
 two-dimensional ridge at any gravity ([design/terrain.md](design/terrain.md)). Since 10 December 2026 they write and
@@ -139,6 +140,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_boundary.md](design/steam_boundary.md) | Radiation from steam over a low-gravity ocean on 13 December 2026. The effect of atmospheric expansion, the pressure at the top of the column and the comparison of two water line lists on PyRADS profiles. |
 | [design/steam_density.md](design/steam_density.md) | Steam density and atmospheric thickness on 13 December 2026. The four comparisons with published curves, the ocean temperature at fixed sunlight and the effect of the wind on hotter worlds. |
 | [design/steam_escape.md](design/steam_escape.md) | Heating a steam wind on 13 December 2026. The energy required to lift water, the variation in solar heating and the proposed tests of molecular escape. |
+| [design/steam_wind.md](design/steam_wind.md) | Joining a wind to the saturated atmosphere on 13 December 2026. The temperatures and heating needed to sustain two estimates of water loss above three oceans. |
 | [design/waterworlds.md](design/waterworlds.md) | The flagship study: low-gravity waterworlds after Arnscheidt, Wordsworth and Ding (2019), in steam, in Gaean air and with protection where needed |
 | [design/terluna_fixes.md](design/terluna_fixes.md) | Terluna's fixes of October and November weighed for the lab: each one's general form, the worlds where it holds and where it is untested, one component or several, and its cost |
 | [design/gap_series.md](design/gap_series.md) | The proposed comparison of ExoPlaSim and CM1 on Earth, the Moon and its all-ocean twin. The lab took responsibility for investigating their disagreement on 9 November 2026. Sections 41–50 cover clouds, transport and the coupled seas at full light. Section 51 distinguishes the completed ocean comparisons from the proposed atmospheric test on Earth. Sections 52 and 53 compare the earlier storms with a new simulation driven by the full-light climate. |
