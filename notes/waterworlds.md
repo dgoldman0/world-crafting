@@ -537,8 +537,21 @@ can remove about three neutral molecules per hundred supplied and
 supplies about 13% of the required heat before chemical costs.
 Heating from 1 Pa raises this share to about 50%.
 At 440 and 445 K the absorbed energy exceeds the required heat in
-both spectral comparisons. The conversion to heat and the chemical
-losses at these rates remain uncertain.
+both spectral comparisons before reaction costs and depletion of
+water along the flow.
+
+The [ultraviolet energy calculation](../lab/design/steam_heating.md)
+includes both effects. At 440 K in the fitted flow above 0.01 Pa,
+the energy left after the initial reactions is 0.141–0.152 W/m²
+with hot vapour absorption, against 0.222 W/m² for heating and
+expansion. Even complete recycling of the chemical energy would
+leave a much larger [radiative loss](../lab/design/steam_cooling.md)
+from the assumed 1,178 K gas. In the bending band alone, the net
+fluxes out of the hot layer are about 1,220 W/m² through the sonic
+sphere and 950 W/m² through the lower boundary. The latter can warm
+the underlying atmosphere. These results concern a prescribed layer
+of hot molecular water. Gas composition, temperature and the separate
+loss rates of hydrogen and oxygen remain coupled unknowns.
 
 ## Limits
 

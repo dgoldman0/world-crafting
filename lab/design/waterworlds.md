@@ -89,9 +89,23 @@ rates becomes rarefied before reaching sound speed. The gas at the
 fitted rates remains collisional in the intact steam approximation.
 At 480 K with heating from 0.01 Pa, direct ultraviolet absorption
 in the two main spectral comparisons supplies up to 0.86 W/m² before
-chemical costs, against a requirement of 6.55 W/m². The fate of the
-water depends on how much energy reaches the gas from other sources
-and how the products of dissociation escape.
+chemical costs, against a requirement of 6.55 W/m² at constant heat
+capacity.
+
+Using the heat capacity of steam at each temperature increases the
+480 K requirement to 7.14 W/m². With the hot absorption data and one water molecule destroyed
+per absorbed photon, the [initial reactions and water loss](steam_heating.md)
+leave 0.187–0.194 W/m² before any chemical recycling. At 440 K they leave
+0.141–0.152 W/m² against a requirement of 0.222 W/m².
+
+The larger obstacle is [infrared cooling](steam_cooling.md). In the
+440 K case the prescribed 1,178 K steam would lose about 2,170 W/m²
+in the bending band alone. The gas could absorb about 258 W/m² in
+a comparison that gives it direct sight of the ocean at the heated
+base and counts overlapping lines separately. The next estimate of
+escape needs to resolve where molecules split, where the remaining
+gas can heat up and whether hydrogen escapes separately from oxygen.
+The resulting ocean lifetime and temperature remain open.
 
 ## The worlds
 

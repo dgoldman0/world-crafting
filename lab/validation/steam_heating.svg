@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="560" viewBox="0 0 1160 560" role="img" aria-labelledby="title desc">
+<title id="title">Ultraviolet energy in the faster 440 K wind</title>
+<desc id="desc">Destruction of water and energy spent on the first reactions reduce the available energy below the requirement. Much of the heat arrives after half the expansion work.</desc>
+<rect width="1160" height="560" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36.00" y="45.00" text-anchor="start" font-size="27" fill="#132c3d" font-weight="700">Where the faster wind absorbs ultraviolet energy</text>
+<text x="36.00" y="77.00" text-anchor="start" font-size="18" fill="#405e70" font-weight="400">440 K ocean   ·   1,178 K prescribed steam   ·   0.01 Pa base   ·   Hot vapour absorption data</text>
+<line x1="36.00" y1="100.00" x2="1124.00" y2="100.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="142.00" text-anchor="start" font-size="20" fill="#132c3d" font-weight="700">Power per unit ocean area</text>
+<text x="36.00" y="170.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">W/m² over the full path to sound speed</text>
+<text x="36.00" y="214.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">Absorption if water stayed intact</text>
+<rect x="36.00" y="224.00" width="381.13" height="19.00" fill="#405e70"/>
+<text x="428.13" y="240.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="700">0.632</text>
+<text x="36.00" y="292.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">Absorption with water loss</text>
+<rect x="36.00" y="302.00" width="322.20" height="19.00" fill="#405e70"/>
+<text x="369.20" y="318.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="700">0.534</text>
+<text x="36.00" y="370.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">Excess after the initial reactions</text>
+<rect x="36.00" y="380.00" width="84.98" height="19.00" fill="#006a72"/>
+<text x="131.98" y="396.00" text-anchor="start" font-size="17" fill="#006a72" font-weight="700">0.141</text>
+<text x="36.00" y="448.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">Heating and expansion required</text>
+<rect x="36.00" y="458.00" width="133.91" height="19.00" fill="#ad4711"/>
+<text x="180.91" y="474.00" text-anchor="start" font-size="17" fill="#ad4711" font-weight="700">0.222</text>
+<line x1="545.00" y1="124.00" x2="545.00" y2="488.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="580.00" y="142.00" text-anchor="start" font-size="20" fill="#132c3d" font-weight="700">Cumulative power along the flow</text>
+<line x1="581.00" y1="168.00" x2="607.00" y2="168.00" stroke="#ad4711" stroke-width="4" stroke-dasharray="none"/>
+<text x="616.00" y="174.00" text-anchor="start" font-size="16" fill="#ad4711" font-weight="700">Required</text>
+<line x1="758.00" y1="168.00" x2="784.00" y2="168.00" stroke="#006a72" stroke-width="4" stroke-dasharray="none"/>
+<text x="793.00" y="174.00" text-anchor="start" font-size="16" fill="#006a72" font-weight="700">Excess after reactions</text>
+<line x1="651.00" y1="428.00" x2="1102.00" y2="428.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="638.00" y="433.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">0.00</text>
+<line x1="651.00" y1="381.75" x2="1102.00" y2="381.75" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="638.00" y="386.75" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">0.05</text>
+<line x1="651.00" y1="335.50" x2="1102.00" y2="335.50" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="638.00" y="340.50" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">0.10</text>
+<line x1="651.00" y1="289.25" x2="1102.00" y2="289.25" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="638.00" y="294.25" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">0.15</text>
+<line x1="651.00" y1="243.00" x2="1102.00" y2="243.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="638.00" y="248.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">0.20</text>
+<text x="638.00" y="205.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">W/m²</text>
+<line x1="695.52" y1="428.00" x2="695.52" y2="434.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="695.52" y="455.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">2</text>
+<line x1="763.82" y1="428.00" x2="763.82" y2="434.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="763.82" y="455.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">3</text>
+<line x1="832.11" y1="428.00" x2="832.11" y2="434.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="832.11" y="455.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">4</text>
+<line x1="900.41" y1="428.00" x2="900.41" y2="434.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="900.41" y="455.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">5</text>
+<line x1="968.71" y1="428.00" x2="968.71" y2="434.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="968.71" y="455.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">6</text>
+<line x1="1037.00" y1="428.00" x2="1037.00" y2="434.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="1037.00" y="455.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">7</text>
+<line x1="722.25" y1="207.00" x2="722.25" y2="428.00" stroke="#4f5098" stroke-width="1.5" stroke-dasharray="5,5"/>
+<text x="732.25" y="210.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="400">Half the work of expansion</text>
+<polyline points="651.00,372.44 654.47,366.21 658.07,360.21 661.80,354.42 665.67,348.84 669.70,343.46 673.87,338.28 678.20,333.29 682.69,328.48 687.35,323.84 692.19,319.37 697.21,315.07 702.41,310.91 707.82,306.91 713.43,303.05 719.25,299.33 725.28,295.74 731.55,292.28 738.05,288.93 744.80,285.71 751.80,282.59 759.06,279.58 766.60,276.67 774.42,273.85 782.54,271.12 790.96,268.48 799.70,265.92 808.77,263.43 818.18,261.01 827.94,258.66 838.08,256.38 848.59,254.15 859.50,251.98 870.82,249.86 882.57,247.79 894.76,245.76 907.41,243.78 920.53,241.84 934.15,239.94 948.28,238.07 962.95,236.24 978.16,234.44 993.96,232.67 1010.34,230.92 1027.34,229.21 1044.98,227.52 1063.29,225.85 1082.29,224.20 1102.00,222.58" fill="none" stroke="#ad4711" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1102.00" cy="222.58" fill="#ad4711" r="4.5"/>
+<circle cx="722.25" cy="297.51" fill="#ad4711" r="4.5"/>
+<polyline points="651.00,428.00 654.47,425.13 658.07,422.43 661.80,419.93 665.67,417.60 669.70,415.41 673.87,413.34 678.20,411.37 682.69,409.48 687.35,407.67 692.19,405.93 697.21,404.24 702.41,402.59 707.82,400.96 713.43,399.33 719.25,397.69 725.28,396.01 731.55,394.26 738.05,392.44 744.80,390.52 751.80,388.50 759.06,386.37 766.60,384.13 774.42,381.77 782.54,379.30 790.96,376.72 799.70,374.04 808.77,371.26 818.18,368.39 827.94,365.43 838.08,362.39 848.59,359.28 859.50,356.09 870.82,352.83 882.57,349.51 894.76,346.13 907.41,342.69 920.53,339.20 934.15,335.66 948.28,332.06 962.95,328.42 978.16,324.74 993.96,321.00 1010.34,317.23 1027.34,313.41 1044.98,309.54 1063.29,305.63 1082.29,301.66 1102.00,297.63" fill="none" stroke="#006a72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1102.00" cy="297.63" fill="#006a72" r="4.5"/>
+<circle cx="722.25" cy="396.85" fill="#006a72" r="4.5"/>
+<text x="873.00" y="483.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">Radius in units of the ocean radius</text>
+<rect x="36.00" y="503.00" width="1088.00" height="42.00" fill="#eff6f7"/>
+<text x="53.00" y="530.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">By 2.39 ocean radii, the gas needs 0.141 W/m². The initial reactions leave 0.034 W/m² available.</text>
+</g></svg>

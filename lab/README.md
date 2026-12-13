@@ -15,7 +15,9 @@ each run that uses it.
 under way. The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
 The [molecular study](design/steam_molecules.md) tests how far steam remains collisional and how much
-of the escaping water can absorb ultraviolet light.
+of the escaping water can absorb ultraviolet light. The [heating](design/steam_heating.md)
+and [cooling](design/steam_cooling.md) calculations compare the energy left after water splits
+with the infrared loss from the hot gas required for the faster flows.
 Since 2026-11-18 the thin path of stages 3, 4, 6 and 7 builds CM1, writes a forced site box's case, checks
 it against the registry and runs it in segments under the lab's own bookkeeping ([design/plan.md](design/plan.md)).
 Since 3 December 2026 the same commands write and run an idealized case beside the thin path, dry air over a
@@ -144,6 +146,8 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_escape.md](design/steam_escape.md) | Heating a steam wind on 13 December 2026. The energy required to lift water, the variation in solar heating and the proposed tests of molecular escape. |
 | [design/steam_wind.md](design/steam_wind.md) | Joining a wind to the saturated atmosphere on 13 December 2026. The temperatures and heating needed to sustain two estimates of water loss above three oceans. |
 | [design/steam_molecules.md](design/steam_molecules.md) | Molecular survival in a steam wind on 13 December 2026. Collisions, thermal dissociation, ultraviolet absorption and the energy available to the escaping gas. |
+| [design/steam_heating.md](design/steam_heating.md) | Ultraviolet energy after dissociation, ionisation and depletion of water in the prescribed flows. |
+| [design/steam_cooling.md](design/steam_cooling.md) | Infrared loss from hot molecular water and the stellar and thermal power it can absorb. |
 | [design/waterworlds.md](design/waterworlds.md) | The flagship study: low-gravity waterworlds after Arnscheidt, Wordsworth and Ding (2019), in steam, in Gaean air and with protection where needed |
 | [design/terluna_fixes.md](design/terluna_fixes.md) | Terluna's fixes of October and November weighed for the lab: each one's general form, the worlds where it holds and where it is untested, one component or several, and its cost |
 | [design/gap_series.md](design/gap_series.md) | The proposed comparison of ExoPlaSim and CM1 on Earth, the Moon and its all-ocean twin. The lab took responsibility for investigating their disagreement on 9 November 2026. Sections 41–50 cover clouds, transport and the coupled seas at full light. Section 51 distinguishes the completed ocean comparisons from the proposed atmospheric test on Earth. Sections 52 and 53 compare the earlier storms with a new simulation driven by the full-light climate. |

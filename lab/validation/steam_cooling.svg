@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="607" viewBox="0 0 1160 607" role="img" aria-labelledby="title desc">
+<title id="title">Thermal emission and incident power in prescribed steam winds</title>
+<desc id="desc">The net loss in the 6.3 micrometre band exceeds a generous allowance for stellar and thermal absorption at the three fitted wind temperatures.</desc>
+<rect width="1160" height="607" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36.00" y="46.00" text-anchor="start" font-size="27" fill="#132c3d" font-weight="700">Infrared cooling of the prescribed steam winds</text>
+<text x="36.00" y="79.00" text-anchor="start" font-size="18" fill="#405e70" font-weight="400">Heating from 0.01 Pa   ·   Fitted loss rates   ·   Power per unit ocean area in W/m²</text>
+<line x1="36.00" y1="101.00" x2="1124.00" y2="101.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<rect x="37.00" y="123.00" width="20.00" height="15.00" fill="#006a72"/>
+<text x="67.00" y="137.00" text-anchor="start" font-size="16" fill="#006a72" font-weight="700">Net to space</text>
+<rect x="230.00" y="123.00" width="20.00" height="15.00" fill="#4f5098"/>
+<text x="260.00" y="137.00" text-anchor="start" font-size="16" fill="#4f5098" font-weight="700">Net through the base</text>
+<rect x="517.00" y="123.00" width="20.00" height="15.00" fill="#ad4711"/>
+<text x="547.00" y="137.00" text-anchor="start" font-size="16" fill="#ad4711" font-weight="700">Generous estimate of incoming power absorbed</text>
+<line x1="234.00" y1="191.00" x2="234.00" y2="512.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="234.00" y="180.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">0</text>
+<line x1="435.25" y1="191.00" x2="435.25" y2="512.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="435.25" y="180.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">2,000</text>
+<line x1="636.50" y1="191.00" x2="636.50" y2="512.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="636.50" y="180.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">4,000</text>
+<line x1="837.75" y1="191.00" x2="837.75" y2="512.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="837.75" y="180.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">6,000</text>
+<line x1="1039.00" y1="191.00" x2="1039.00" y2="512.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="1039.00" y="180.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">8,000</text>
+<text x="36.00" y="226.00" text-anchor="start" font-size="19" fill="#132c3d" font-weight="700">440 K ocean</text>
+<text x="36.00" y="255.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">1,178 K steam</text>
+<rect x="234.00" y="206.00" width="122.57" height="26.00" fill="#006a72"/>
+<rect x="356.57" y="206.00" width="95.96" height="26.00" fill="#4f5098"/>
+<text x="462.54" y="226.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">2,172</text>
+<rect x="234.00" y="242.00" width="25.95" height="21.00" fill="#ad4711"/>
+<text x="269.95" y="259.00" text-anchor="start" font-size="17" fill="#ad4711" font-weight="700">258</text>
+<text x="36.00" y="336.00" text-anchor="start" font-size="19" fill="#132c3d" font-weight="700">445 K ocean</text>
+<text x="36.00" y="365.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">1,233 K steam</text>
+<rect x="234.00" y="316.00" width="145.80" height="26.00" fill="#006a72"/>
+<rect x="379.80" y="316.00" width="110.53" height="26.00" fill="#4f5098"/>
+<text x="500.33" y="336.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">2,547</text>
+<rect x="234.00" y="352.00" width="30.81" height="21.00" fill="#ad4711"/>
+<text x="274.81" y="369.00" text-anchor="start" font-size="17" fill="#ad4711" font-weight="700">306</text>
+<text x="36.00" y="446.00" text-anchor="start" font-size="19" fill="#132c3d" font-weight="700">480 K ocean</text>
+<text x="36.00" y="475.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">1,841 K steam</text>
+<rect x="234.00" y="426.00" width="495.31" height="26.00" fill="#006a72"/>
+<rect x="729.31" y="426.00" width="278.34" height="26.00" fill="#4f5098"/>
+<text x="1017.65" y="446.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">7,688</text>
+<rect x="234.00" y="462.00" width="114.45" height="21.00" fill="#ad4711"/>
+<text x="358.45" y="479.00" text-anchor="start" font-size="17" fill="#ad4711" font-weight="700">1,137</text>
+<rect x="36.00" y="524.00" width="1088.00" height="68.00" fill="#eff6f7"/>
+<text x="51.00" y="551.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">The two upper segments give the net loss from steam in one band near 6.3 µm. The lower bar counts</text>
+<text x="51.00" y="576.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">the Sun and an unobstructed ocean at the base across the whole high-temperature line list.</text>
+</g></svg>

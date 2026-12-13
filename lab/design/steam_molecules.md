@@ -120,11 +120,12 @@ available before chemical costs rises from about 13% to about 50%.
 Even at that deeper boundary, other wavelengths or energy transported
 from outside the heated region would have to supply the difference.
 
-The next calculation needs to follow how the absorbed energy divides
-between heating, chemical reactions and radiation, and how much
-hydrogen escapes separately from oxygen. Until those rates are known,
-the direction and magnitude of the change in ocean lifetime and
-temperature remain open.
+The [ultraviolet heating calculation](steam_heating.md) follows the
+energy spent on initial reactions as the water supply diminishes.
+The [infrared calculation](steam_cooling.md) tests how much power
+the prescribed hot steam would lose. The rates at which hydrogen
+and oxygen escape separately and the consequences for ocean lifetime
+and temperature remain open.
 
 ## Inputs, calculations and checks
 
