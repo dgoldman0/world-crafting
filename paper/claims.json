@@ -1,5 +1,5 @@
 {
- "about": "Every number the text cites, with its source and evidence state. Sources: terluna:<path> at commit 186b294, repo:<path> in this repository, drive:<path> on Terluna's research drive, calc:<text>. States: observation, calculation, conditional model, calibration, reproduction, identity, sensitivity, documented, finding.",
+ "about": "Every number the text cites, with its source and evidence state. Sources: terluna:<path> at commit 186b294, terluna@<commit>:<path> at a later commit (the version 2 numbers, at bdda5a07 and the later commits named), repo:<path> in this repository, drive:<path> on Terluna's research drive, calc:<text>. States: observation, calculation, conditional model, calibration, reproduction, identity, sensitivity, documented, finding.",
  "claims": [
   {
    "id": "S01",
@@ -13,7 +13,7 @@
   },
   {
    "id": "S02",
-   "text": "The lunar column holds 7.25 times Earth's air per square metre (74,861 against 10,332 kg/m2)",
+   "text": "The lunar column, reckoned as the codes count it, p_s/g_s, holds 7.25 times Earth's air per square metre (74,861 against 10,332 kg/m2)",
    "source": [
     "repo:paper/data/regime_calc.json#column_mass"
    ],
@@ -21,7 +21,7 @@
   },
   {
    "id": "S03",
-   "text": "Scale height about 52 km against a 1,737 km radius, H/R about 23 times Earth's; horizon air mass from 35 to about 7",
+   "text": "Scale height about 53 km at the 301.25 K design temperature against a 1,737 km radius, H/R about 23 times Earth's; horizon air mass from 35 to about 7",
    "source": [
     "repo:paper/data/regime_calc.json#scale_height",
     "repo:paper/data/regime_calc.json#horizon_air_mass_chapman",
@@ -39,41 +39,43 @@
   },
   {
    "id": "S05",
-   "text": "121,590 Pa at the water level; O2 21,227 Pa (17.5%); Earth's Ar/N2; 400 ppm CO2; global mean 1.16 atm, range 1.02-1.22 atm (A28_corrected_970, year 19)",
+   "text": "121,590 Pa at the water level; O2 21,227 Pa (17.5%); Earth's Ar/N2; 400 ppm CO2; on the turned design case's grid a global mean of 1.16 atm (1,174.8 hPa) and a range of 1.03-1.21 atm by cell (A28R_301k_design_l15_snow_s938_turned_refit_precession, year 19)",
    "source": [
     "terluna:climate/gcm/README.md#L161-163",
     "terluna:climate/gcm/boundary.py#L238",
     "repo:paper/data/regime_calc.json#air",
-    "drive:/media/projectspace/terluna-research/gcm-runs/A28_corrected_970"
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession"
    ],
    "state": "documented"
   },
   {
    "id": "S06",
-   "text": "Seas at 28% of the surface; with rain-fed lakes, 759 of the GCM's 2,048 cells, 40% of its surface, are water",
+   "text": "Seas at 28% of the surface; with the rebuilt rain-fed lakes on the turned surface, 667 of the GCM's 2,048 cells, 38% of its area (land share 0.6160), are water",
    "source": [
-    "terluna:climate/gcm/README.md#L512-517"
+    "terluna@bdda5a07:climate/gcm/README.md#L4433",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s924_turned_refit"
    ],
    "state": "documented"
   },
   {
    "id": "S07",
-   "text": "TSIS-1 through the titania shield: 1,235 W/m2 at the top of the air, dimmed to 1,198 W/m2 (scale 0.970) in the design case; no ozone behind the shield",
+   "text": "TSIS-1 through the titania shield: 1,235 W/m2 at the top of the air, dimmed to 1,159 W/m2 (scale 0.938) in the design case, the run with the night's twilight counted once and the equinox regressing, its scale chosen to hold the 301.25 K warm edge (years 10-19 at 301.04 K); no ozone behind the shield",
    "source": [
     "terluna:climate/gcm/README.md#L169-171",
-    "terluna:climate/gcm/README.md#L561",
     "terluna:climate/gcm/boundary.py#L241-242",
-    "terluna:research/decisions.md#L372"
+    "terluna@03da9585:research/decisions.md#L828",
+    "terluna@03da9585:research/decisions.md#L839",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession"
    ],
    "state": "documented"
   },
   {
    "id": "S08",
-   "text": "Column water vapour 170 kg/m2 in the design case and 348 kg/m2 in the longwave-and-ice test (years 15-19 of each); Earth about 25",
+   "text": "Column water vapour 296 kg/m2 in the design case (global mean of prw over years 15-19 of the corrected run) and 348 kg/m2 in the longwave-and-ice test (years 15-19); Earth about 25",
    "source": [
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession",
     "terluna:climate/gcm/README.md#L1155",
-    "drive:/media/projectspace/terluna-research/gcm-runs/A28_corrected_970_lw_ice",
-    "repo:notes/exoplasim.md#L218-221"
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28_corrected_970_lw_ice"
    ],
    "state": "conditional model"
   },
@@ -91,13 +93,15 @@
   },
   {
    "id": "S10",
-   "text": "Gravity at the 86 km tropopause 9% below the surface's; a constant-area column with falling gravity holds about 5% more air than p_s/g_s (5.3% on the design profile; 5.5% on the ledger's moist column), and the spherical shells 11.5% more per square metre of ground (84,876 against 76,096 kg/m2)",
+   "text": "Gravity at the 86 km tropopause 9% below the surface's; a constant-area column with falling gravity holds about 5% more air than p_s/g_s (5.3% on the design profile; 5.5% on the ledger's moist column), and the spherical shells 11.5% more per square metre of ground (84,876 against 76,096 kg/m2); p_s/g_s, 74.9 t/m2 at the water level, is the surface pressure expressed as mass: a straight column of unit cross-section holds 5.5% more on the ledger's 295 K column (80,278 against 76,096 kg/m2) and the air over a square metre of ground 11.5% more; an isothermal 250 K column integrated with g(r) and the shells' area to 1,000 km gives 5.5% and 11.8%, and 12.9-14.0% over the ground at 270-290 K, where the lab's pass of 9 November gives 5.5%, 11.6% and 12.7-13.8% (defect log B21)",
    "source": [
     "terluna:climate/gcm/README.md#L823",
     "repo:paper/data/regime_calc.json#shell",
     "repo:paper/data/regime_calc.json#column_with_falling_gravity",
     "terluna:atmosphere/radiative_convective/METHODS.md#L42-44",
-    "repo:python/climate/results/gcm/twilight.json#column.mass_kg_m2"
+    "repo:python/climate/results/gcm/twilight.json#column.mass_kg_m2",
+    "repo:notes/defect_log.md#B21",
+    "repo:paper/data/regime_calc.json#column_in_shells_isothermal"
    ],
    "state": "calculation"
   },
@@ -242,11 +246,13 @@
   },
   {
    "id": "H11",
-   "text": "Against the same air in flat layers (with a pseudo-spherical direct beam for the sunlight), the curved geometry takes in 10.3 W/m2 more sunlight and lets out 16.2 W/m2 more infrared, 5.8 net: shells' widening -6.5, curved light and escape +0.7; twilight 1.4 W/m2 on the ground",
+   "text": "Against the same air in flat layers (with a pseudo-spherical direct beam for the sunlight), the design case's 301 K clear column in curved shells takes in 11.85 W/m2 more sunlight and lets out 19.85 W/m2 more infrared, 8.00 net: the shells' widening -8.74 (4.95 - 13.69), curved light and escape +0.73 (1.53 + 5.36 - 6.16); the ground's twilight while the Sun is below the horizon 1.4 W/m2, unchanged from the 294.9 K column",
    "source": [
     "terluna:research/decisions.md#L369",
     "terluna:climate/gcm/README.md#L1007-1016",
-    "repo:python/climate/results/gcm/twilight.json"
+    "repo:python/climate/results/gcm/twilight.json",
+    "terluna@bdda5a07:climate/gcm/README.md#L1403-1430",
+    "terluna@bdda5a07:climate/results/gcm/twilight_301k.json"
    ],
    "state": "conditional model"
   },
@@ -319,7 +325,7 @@
   },
   {
    "id": "H19",
-   "text": "Liquid optics for all cloud; saturation over liquid sets the threshold, so high cloud at 180-204 K in the second layer from the top forms only at 136-149% of ice saturation",
+   "text": "Liquid optics for all cloud; saturation over liquid sets the threshold, so in the corrected-curved-air state (A28_corrected_970), on ten levels, high cloud at 180-204 K in the second layer from the top forms only at 136-149% of ice saturation",
    "source": [
     "repo:notes/defect_log.md#B19",
     "repo:notes/defect_log.md#B20",
@@ -412,15 +418,6 @@
    "state": "finding"
   },
   {
-   "id": "H28",
-   "text": "The runner's held infrared tail put 86% of sunlight in the near infrared and warmed the first run past 320 K",
-   "source": [
-    "repo:notes/defect_log.md#C1",
-    "drive:/media/projectspace/terluna-research/gcm-runs/A_invalid_ir_tail/model/MOST_DIAG.00000"
-   ],
-   "state": "finding"
-  },
-  {
    "id": "H29",
    "text": "First electrified build: field a median 3.2x breakdown at discharge, 150 C removed; uninitialised scaling and a privatised variable caught by thread-count changes; ventilation missed, rain evaporating 1.3-1.5x too fast",
    "source": [
@@ -444,41 +441,27 @@
    "state": "finding"
   },
   {
-   "id": "H31",
-   "text": "Terrain forcing by a corner column at 2.9 km; constant vapour above the GCM's top level near 130 km, the 45 N rings 6-15x ice-saturated at 140-150 km and holding 1.1 g/m2 of ice above 107 km in every column through both lunar days; the 45 N twilight pair on -O2 and -O3 builds, its 0.013-0.021 K effect below what the pair resolves",
-   "source": [
-    "repo:notes/defect_log.md#C5",
-    "repo:notes/defect_log.md#C4",
-    "repo:notes/defect_log.md#C8",
-    "terluna:climate/crm/README.md#L1248-1258",
-    "terluna:climate/crm/README.md#L1197-1209",
-    "drive:/media/projectspace/terluna-research/cm1/build/moon_omp/src/Makefile",
-    "terluna:climate/crm/README.md#L1197-1206",
-    "repo:notes/cm1.md#L13-22"
-   ],
-   "state": "finding"
-  },
-  {
    "id": "H32",
-   "text": "The first box rained in the mornings and was stopped at day 47; at 45 N the missing sideways transport is about a third of CM1's warm offset",
+   "text": "The first box, forced with the advection along the rings alone, rained in the mornings and was stopped at day 47",
    "source": [
     "repo:notes/defect_log.md#C6",
     "terluna:climate/crm/README.md#L830-832",
-    "terluna:climate/crm/README.md#L405-408",
-    "terluna:climate/crm/README.md#L1125-1128"
+    "terluna:climate/crm/README.md#L405-408"
    ],
    "state": "finding"
   },
   {
    "id": "R01",
-   "text": "Ten ExoPlaSim patches, each with a namelist switch written to reproduce the released code at its default (identity run for five); CM1 gravity, CO2 and O2 as preprocessor constants and var1-var20; the patch series generated from the runners' edit lists",
+   "text": "Eleven ExoPlaSim patches, each with a namelist switch written to reproduce the released code at its default (identity run for five); CM1 gravity, CO2 and O2 as preprocessor constants and var1-var20; the patch series, generated from the runners' edit lists, cover the ten-level states and the CM1 runs forced from them; the refined physics and the build of the boxes on the refined-physics state (moon_omp_rain_law_pbl_wind_gust_aloft_inflow, with the density fix and the gust over water compiled in and the drop limits behind brkup_gscale) are Terluna's runners' own",
    "source": [
     "repo:models/exoplasim/README.md",
     "repo:models/cm1/README.md",
     "repo:models/swan/README.md",
     "repo:models/check_patches.sh",
     "repo:PROVENANCE.md",
-    "repo:models/cm1/builds.json"
+    "repo:models/cm1/builds.json",
+    "terluna@bdda5a07:climate/crm/README.md#L1369",
+    "drive:/media/projectspace/terluna-research/crm-runs/box_near_side_sea_design_years/case.json"
    ],
    "state": "reproduction"
   },
@@ -516,7 +499,7 @@
   },
   {
    "id": "R05",
-   "text": "The curved-air table: one clear design column (1.2 atm, 205 kg/m2 water, 294.9 K surface, 100 shells); 10,697 channels bisected within bands until each absorbs a direct beam within 1% of its sunlight as its members do and above 1,250 nm keeps the beam's loss by layer; single channels below 500 nm; 282 scattering channels by successive orders (cap 100); beam channels with pseudo-spherical two-stream diffuse light; shell widening -6.5 W/m2 net, curved light and escape +0.7",
+   "text": "The curved-air table: the 295 K column on which the method was built (1.2 atm, 205 kg/m2 water, 294.9 K surface, 100 shells); 10,697 channels bisected within bands until each absorbs a direct beam within 1% of its sunlight as its members do and above 1,250 nm keeps the beam's loss by layer; single channels below 500 nm; 282 scattering channels by successive orders (cap 100); beam channels with pseudo-spherical two-stream diffuse light; shell widening -6.5 W/m2 net, curved light and escape +0.7",
    "source": [
     "terluna:climate/gcm/README.md#L975-1016",
     "repo:notes/reference_radiation.md#L290-410",
@@ -580,7 +563,7 @@
   },
   {
    "id": "R11",
-   "text": "The longwave correction, fitted on ~2,100 cloud-free 3-day means over land and sea and scaled with T^4, removes each layer's mean error, leaving 1-5 W/m2 column to column",
+   "text": "The longwave correction, fitted on ~2,100 cloud-free 3-day means over land and sea and scaled with T^4, removes each layer's mean error on its state, leaving 1-5 W/m2 column to column",
    "source": [
     "terluna:climate/gcm/README.md#L767-797",
     "repo:python/climate/results/gcm/longwave_A28_corrected_970_heating.json"
@@ -610,10 +593,16 @@
   },
   {
    "id": "R14",
-   "text": "Ring columns each with their own Sun (a box takes one) and Coriolis on tilted rings; nudging only above 8-16 km; the GCM's vertical wind through CM1's large-scale advection",
+   "text": "Ring columns each with their own Sun (a box takes one) and Coriolis on tilted rings; the GCM's vertical wind through CM1's large-scale advection; in the boxes on the refined-physics state the GCM's own heating and moistening through the whole column, temperature and vapour held only above the GCM's convection top (near 73 km), from 94.3 km, fully from 130.6 km (var14, var15), the wind pulled toward the GCM's by local time over 7,200 s from the GCM's lowest level, 313.8-316.1 m (var8, var10), and the GCM's air drawn in where the mean wind converges (var7 1); the rings and the boxes forced from the ten-level states nudged from 8 km, fully from 16 km; the wind target is the GCM's mean wind vector by local time (the wind's fit by local time), and a sea box's surface is held at the site's mean temperature (oceanmodel 1; reference.sea_surface_k 304.57 K in the turned sea box, 304.43 K in the sea boxes on the refined-physics state)",
    "source": [
     "repo:models/cm1/README.md",
-    "repo:notes/cm1.md#L101-108"
+    "repo:notes/cm1.md#L101-108",
+    "terluna@bdda5a07:climate/crm/README.md#L1570-1704",
+    "terluna@bdda5a07:climate/crm/gcm_site.py",
+    "drive:/media/projectspace/terluna-research/crm-runs/box_near_side_sea_design_years/namelist.input",
+    "drive:/media/projectspace/terluna-research/crm-runs/box_0e_design_years/case.json",
+    "drive:/media/projectspace/terluna-research/crm-runs/box_near_side_sea_turned/case.json",
+    "terluna@bdda5a07:climate/crm/cm1_run.py"
    ],
    "state": "documented"
   },
@@ -654,7 +643,7 @@
   },
   {
    "id": "V03",
-   "text": "The series rebuild byte for byte the deployed ExoPlaSim copy's two patched sources and the Fortran of eight lunar CM1 builds, and moon_omp's sources are byte-identical to moon_omp_o3's; the Earth-gravity benchmark builds came from earlier states; ExoPlaSim prefixes reproduce 32 of 34 hashed GCM runs; the uncalibrated and first calibrated runs predate hashing and the convective-cover run compiled a draft of patch 03 whose committed form repeats its first year",
+   "text": "The series rebuild byte for byte the deployed ExoPlaSim copy's two patched sources and the Fortran of eight lunar CM1 builds, and moon_omp's sources are byte-identical to moon_omp_o3's; the Earth-gravity benchmark builds came from earlier states; ExoPlaSim prefixes reproduce 32 of 34 hashed GCM runs; the uncalibrated and first calibrated runs predate hashing and the convective-cover run compiled a draft of patch 03 whose committed form repeats its first year (version 2: the scope is the ten-level states and the CM1 builds behind their results; the refined physics and the build of the boxes on the refined-physics state lie outside the series)",
    "source": [
     "repo:models/check_patches.sh",
     "repo:models/exoplasim/runs.json",
@@ -704,11 +693,11 @@
   },
   {
    "id": "V08",
-   "text": "RRTMG within 2.5 points at the crossing; on 990 cloud-free 45 N columns it cools 4.5, 8.5 and 10.2 W/m2 more than correlated-k at 0-1.8, 1.8-6.5 and 6.5-13.7 km",
+   "text": "RRTMG within 2.5 points at the crossing; on 990 cloud-free 45 N columns CM1's longwave, read at constant volume as CM1 stores it under eqtset = 2 (x cvm/cp against another code) and with the ground's temperature at the lowest level, comes within 0.013 K/day (0.2-1.3 W/m2) of the correlated-k model in every layer; read as rates at constant pressure it is 38-40% too large",
    "source": [
     "terluna:climate/crm/README.md#L911-919",
-    "terluna:climate/crm/README.md#L1173-1180",
-    "repo:notes/verification_record.md#L157"
+    "repo:notes/defect_log.md#C20",
+    "terluna@bdda5a07:climate/crm/cm1_output.py"
    ],
    "state": "calibration"
   },
@@ -797,7 +786,7 @@
   },
   {
    "id": "G03",
-   "text": "Curved air -0.65 K, clouds returning 3.5 of the clear sky's 5.4 W/m2 in the first year; gas bands -2.23 K, a cloud-free column moving only 0.57 K, the high deck 16.2% -> 11.6% and the top layer's cirrus 2.0% -> 0.05% as it warmed 7 K",
+   "text": "Curved air -0.65 K, clouds returning 3.5 of the clear sky's 5.4 W/m2 in the first year; gas bands -2.23 K, a cloud-free column moving only 0.57 K, the high deck 16.2% -> 11.6% and the top layer's cirrus 2.0% -> 0.05% as it warmed 7 K; the curved-air run counted the night's twilight twice (claim H40) and its baseline carried no twilight, so the terms' own cooling is larger than 0.65 K",
    "source": [
     "repo:paper/data/repairs.json",
     "terluna:climate/gcm/README.md#L1042-1063",
@@ -810,7 +799,7 @@
   },
   {
    "id": "G04",
-   "text": "With the curved air on the ledger's corrected terms and the gas bands, at a sunlight scale of 0.970 (3.0% dimming, eased from 5%), the design case settles at 295.02 K with 2.31 mm/day; the scale was chosen to hold the design temperature",
+   "text": "With the curved air on the ledger's corrected terms and the gas bands, at a sunlight scale of 0.970 (3.0% dimming, eased from 5%), the corrected-curved-air state settles at 295.02 K with 2.31 mm/day; the scale was chosen to hold that state's design temperature",
    "source": [
     "terluna:climate/gcm/README.md#L1148-1158",
     "terluna:research/decisions.md#L370-372",
@@ -829,41 +818,6 @@
     "terluna:climate/gcm/README.md#L422",
     "terluna:climate/gcm/README.md#L900",
     "terluna:climate/gcm/README.md#L870"
-   ],
-   "state": "sensitivity"
-  },
-  {
-   "id": "G06",
-   "text": "45 N ring: lowest 1.8 km 5.9 K above the GCM; the imposed transport (~15 W/m2 out of the air below 8 km) cuts it to 3.7 K",
-   "source": [
-    "repo:paper/data/gap45n.json",
-    "terluna:climate/crm/README.md#L1125-1196",
-    "repo:notes/cm1.md#L117-120"
-   ],
-   "state": "conditional model"
-  },
-  {
-   "id": "G07",
-   "text": "Against correlated-k, PlaSim's longwave cools its lowest layer 10.6 W/m2 too much on 151 cloud-free 3-day means at 47 N and RRTMG CM1's lowest 1.8 km 4.5 W/m2 too much: ~6 W/m2, ~1.5 K of the 3.7 K at the ring's estimated 4 W/m2 per K; at the 0 E crossing on A28_dim5 forcing (12% too little sunlight), a 3-D box ran warmer, land at most 0.3 C, Earth-speed rain +1.0 C, each a pair of realisations; the remainder, a degree or two, plausibly from boundary-layer transport, with the high ice and the 45 N dry-ground test open",
-   "source": [
-    "repo:notes/cm1.md#L120-124",
-    "terluna:climate/crm/README.md#L1147-1196",
-    "terluna:climate/crm/README.md#L960-990",
-    "terluna:climate/crm/README.md#L1171-1172",
-    "terluna:climate/crm/README.md#L1195-1196",
-    "terluna:climate/crm/README.md#L1190-1196",
-    "repo:notes/exoplasim.md#L264",
-    "terluna:climate/crm/README.md#L947-950",
-    "terluna:climate/crm/README.md#L1186-1192"
-   ],
-   "state": "conditional model"
-  },
-  {
-   "id": "G08",
-   "text": "The small box on pre-correction forcing: 34 mm per lunar day at the ground against the forcing GCM's 129 mm and the corrected GCM's 180 mm; 85% of falling water evaporated against 64% at Earth's fall speeds",
-   "source": [
-    "terluna:climate/crm/README.md#L960-978",
-    "terluna:climate/crm/README.md#L944-956"
    ],
    "state": "sensitivity"
   },
@@ -922,17 +876,21 @@
   },
   {
    "id": "W01",
-   "text": "General repairs (Sun clock, cover per Earth day, cloud water by pressure, CM1 gravity and fall speeds, CM1's Sun and soil, breakdown cap, sub-step, damping and mixing length, flash-reach logging, SWAN's knee, ice optics within range) built to apply unchanged; fixed orbit and whole model days are avoidances; leakage and the forcing methods read their inputs; the condition for ground strikes is a bound; the curved-air terms are a method with a per-world table; the calibrations (Rayleigh, water multiplier, continuum, longwave correction, gas fits) hold near their case",
+   "text": "General repairs (Sun clock, cover per Earth day, cloud water by pressure, CM1 gravity and fall speeds, CM1's Sun and soil, breakdown cap, sub-step, damping and mixing length, flash-reach logging, SWAN's knee, ice optics within range) built to apply unchanged; fixed orbit and whole model days are avoidances; leakage and the forcing methods read their inputs; the condition for ground strikes is a bound; the curved-air terms are a method with a per-world table; the calibrations (Rayleigh, water multiplier, continuum, longwave correction, gas fits) hold near their case; for another world the orientation is derived from its loads, a level set laid out for its scale height, and the rain's starting drop sizes, the cold cloud's factors and the snow's sublimation refitted at its gravity",
    "source": [
     "repo:models/exoplasim/README.md",
     "repo:models/cm1/README.md",
-    "repo:notes/exoplasim.md#L179-228"
+    "repo:notes/exoplasim.md#L179-228",
+    "terluna@bdda5a07:research/studies/moon_orientation/README.md",
+    "terluna@bdda5a07:climate/gcm/README.md#L2467-2480",
+    "terluna@bdda5a07:climate/gcm/rain_drops.py",
+    "terluna@bdda5a07:climate/gcm/README.md#L1560-1575"
    ],
    "state": "documented"
   },
   {
    "id": "W02",
-   "text": "Chapman factors 22 (Mars), 24.5 (Venus), 14 (Titan), 7.2 (Moon); columns 10x, 100x, 7.25x Earth's; Slingo bias 0.35 at 16 d and 0.60 at 117 d; Sun-clock skip 1/(N-1) turn with N rounded to a multiple of 12 and never below 12: ~1, 2, 10 deg and 33 deg for any rotation slower than 20 days",
+   "text": "Chapman factors 22 (Mars), 24.5 (Venus), 14 (Titan), 7.1 (Moon, at the 301.25 K design temperature); columns 10x, 100x, 7.25x Earth's; Slingo bias 0.35 at 16 d and 0.60 at 117 d; Sun-clock skip 1/(N-1) turn with N rounded to a multiple of 12 and never below 12: ~1, 2, 10 deg and 33 deg for any rotation slower than 20 days",
    "source": [
     "repo:paper/data/worlds.json",
     "repo:notes/exoplasim.md#L23-34",
@@ -994,13 +952,14 @@
   },
   {
    "id": "S14",
-   "text": "ExoPlaSim at T21 runs a lunar model year in about 3.3-4.7 minutes on 4 MPI ranks, 20 years in roughly 70-95 minutes; it was chosen for that speed, the fast first look among Terluna's candidate GCMs, whose plan takes ROCKE-3D or the LMD model to the cases that matter, and the author describes the ensemble as geared, for now, to limited computing resources",
+   "text": "ExoPlaSim at T21 runs a lunar model year in about 3.3-4.7 minutes on 4 MPI ranks, 20 years in roughly 70-95 minutes; it was chosen for that speed, the fast first look among Terluna's candidate GCMs, whose plan takes ROCKE-3D or the LMD model to the cases that matter, and the author describes the ensemble as geared, for now, to limited computing resources; on fifteen levels with the refined physics a model year takes 8.7 minutes on four ranks, decades in a few hours",
    "source": [
     "terluna:climate/gcm/README.md#L731",
     "terluna:climate/gcm/README.md#L888",
     "terluna:climate/gcm/README.md#L1044",
     "terluna:climate/gcm/README.md#L70-85",
-    "repo:paper/review/editorial_round21.md"
+    "repo:paper/review/editorial_round21.md",
+    "terluna@bdda5a07:research/decisions.md#L804"
    ],
    "state": "documented"
   },
@@ -1033,18 +992,19 @@
   },
   {
    "id": "N03",
-   "text": "Snow takes the drops' gravity exponent where its own laws give a larger one; 85% of falling water evaporates in the boxes and 57-73% in the rings",
+   "text": "Morrison's rain limits scaled to lunar gravity: the small box's rain at the ground 33 to 63 mm per lunar day and its evaporated share 86% to 48%; ice-crystal size limits stay Earth's; snow takes the drops' gravity exponent where its own laws give a larger one",
    "source": [
-    "repo:notes/cm1.md#L64-66",
-    "terluna:climate/crm/README.md#L939-940"
+    "repo:notes/defect_log.md#B28",
+    "repo:notes/cm1.md#L64-66"
    ],
    "state": "conditional model"
   },
   {
    "id": "H33",
-   "text": "PlaSim's ten sigma levels, set for Earth's air, put the top three layers above 107 km, at 81-107 km and at 63-81 km, each spanning about 25 K, ice saturation changing 55-fold across the 81-107 km layer, and leave two layers for the lowest 6.5 km",
+   "text": "PlaSim's ten sigma levels, set for Earth's air, put the top three layers above 107 km, at 81-107 km and at 63-81 km, each spanning about 25 K, ice saturation changing 55-fold across the 81-107 km layer, the lowest layer across 0-1.73 km, and two layers in the lowest 6.5 km",
    "source": [
-    "repo:notes/exoplasim.md#L262-264"
+    "repo:notes/exoplasim.md#L262-264",
+    "repo:notes/defect_log.md#B31"
    ],
    "state": "documented"
   },
@@ -1144,6 +1104,470 @@
     "terluna:climate/gcm/README.md#L93",
     "calc:lscpu, free -g and /sys/class/dmi/id/product_name on the machine, run 2026-10-18 (Intel Core i9-11980HK, 8 cores and 16 threads; 31 GiB; Gigabyte AERO 17 YD)",
     "repo:paper/review/slice_reason_2026-10-18.md"
+   ],
+   "state": "documented"
+  },
+  {
+   "id": "S17",
+   "text": "The seas and lakes, 1.47e19 kg (0.02% of the Moon's mass), add products of inertia 13% of C-A; elastic, within years: the pole moves 8.05 deg toward 167 W, the point beneath Earth to 8.0 N, 6.1 E, the tilt from 1.54 to 1.61 deg; the central case eases to 6.59 deg at 10 Myr; a shallow mantle as warm as the warmest published profile brings 1.89 deg within ~1,000 years, the least likely case by the measured heat flow; the design case runs on the elastic state, tilt 1.613 deg",
+   "source": [
+    "terluna@bdda5a07:research/studies/moon_orientation/README.md",
+    "terluna@bdda5a07:research/decisions.md#L708-709",
+    "terluna@bdda5a07:climate/gcm/README.md#L4433-4435",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s924_turned_refit"
+   ],
+   "state": "calculation"
+  },
+  {
+   "id": "H34",
+   "text": "CM1 r22.0's simple boundary layer (ipbl = 2) hands the solver tendencies multiplied by the air's density: the error is the factor rho/(1 kg/m3), by the code's arithmetic up to about +20% near Earth's sea level (untested on an Earth case) and +40% over the lunar seas (1.40 kg/m3); the boxes' boundary layer took 1.32-1.35 times the surface's evaporation and 1.46-1.51 times its sensible heat",
+   "source": [
+    "repo:notes/defect_log.md#A9",
+    "repo:notes/cm1.md#L197-212"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H35",
+   "text": "RRTMG's extrapolation in ln p beyond 1,053.63 hPa moves the lowest layers' cooling by 0.002-0.003 K/day against tables computed offline to 1.2 atm",
+   "source": [
+    "repo:notes/defect_log.md#B22",
+    "repo:notes/cm1.md#L219-230"
+   ],
+   "state": "calculation"
+  },
+  {
+   "id": "H36",
+   "text": "PlaSim evaporates falling rain by one constant (gamma 0.01 in rainmod.f90), with no drop size or fall speed: about a fifth of the rain formed in a lunar day evaporates, against about half with drops at lunar fall speeds",
+   "source": [
+    "repo:notes/defect_log.md#B30",
+    "terluna@bdda5a07:research/plan.md#L500-505",
+    "terluna@bdda5a07:climate/gcm/rain_drops.py"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H37",
+   "text": "PlaSim's Kuo-type scheme turns a column's moisture supply, surface evaporation included, into rain wherever an undiluted surface parcel is buoyant, so it rains under sinking air; its upper air within 1.3 K of the undiluted adiabat against CM1's 3.0-6.3 K below; shallow convection capped at 700 hPa, near 28 km; mixing lengths 160 m and 438 m; least wind 1 m/s",
+   "source": [
+    "repo:notes/defect_log.md#B29",
+    "repo:notes/defect_log.md#B32",
+    "repo:notes/defect_log.md#B34",
+    "terluna@bdda5a07:climate/gcm/README.md#L1723-1740"
+   ],
+   "state": "documented"
+  },
+  {
+   "id": "H38",
+   "text": "PlaSim's free-convection constant over water, 0.0016 m s-1 K-1/3, from a tank law scaling as (g/p_s)^(1/3), raises its transfer 1.7-2.1 times; CM1's MM5 gust over water, sqrt(dthv) m/s, omits gravity while the same surface layer takes Beljaars's gust from the build's gravity over land; it raised the sea box's surface wind 1.6-1.8 times where Beljaars's gust from the box's own fluxes raises it 1.1-1.2 times; MM5's surface layer as CM1 carries it (bryan2026cm1); Beljaars's form after Beljaars (1995)",
+   "source": [
+    "repo:notes/defect_log.md#B33",
+    "terluna@bdda5a07:research/decisions.md#L560",
+    "terluna@bdda5a07:climate/gcm/surface_gust.py"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H39",
+   "text": "The rings and the boxes forced from the states before the design case were nudged toward the GCM from 8 km, fully from 16 km; lunar convection reaches 55-80 km; in a box over the Near-side Sea the nudging supplied 89 of the 107 W/m2 its radiation removed, and the box rained 0.06 mm/day against the GCM's 2.72",
+   "source": [
+    "repo:notes/defect_log.md#C19",
+    "repo:notes/cm1.md#L123-196",
+    "terluna@bdda5a07:climate/crm/README.md#L1600-1660"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "R17",
+   "text": "The builds of the boxes on the refined-physics state divide the simple boundary layer's tendencies by the air's density before the solver applies them; the repair holds in every run with ipbl = 2 (in this repository, the lab branch's switch ipbl2_per_mass awaits integration)",
+   "source": [
+    "repo:notes/defect_log.md#A9",
+    "repo:notes/cm1.md#L197-212",
+    "terluna@bdda5a07:climate/crm/README.md#L123-137"
+   ],
+   "state": "implementation"
+  },
+  {
+   "id": "R18",
+   "text": "Morrison's rain limits scaled with gravity (brkup_gscale): the breakup lengths and the cap on rain's mean diameter by (9.81/g)^1/2, the fall-speed cap by (g/9.81)^1/4, with a refinement for the air's density computed for gravities from the Moon's to Earth's",
+   "source": [
+    "repo:notes/defect_log.md#B28",
+    "terluna@bdda5a07:climate/crm/README.md#L1369"
+   ],
+   "state": "implementation"
+  },
+  {
+   "id": "R19",
+   "text": "Beljaars's gust w* = (g h B/theta_v)^(1/3) at the run's gravity: in CM1 over water, as over land, and in PlaSim's surface transfer over every surface (ngust 1), in place of the free-convection term over water and the 1 m/s least wind, with CM1's 0.1 m/s; the 1 m/s stays as the least wind shear of PlaSim's vertical diffusion; PlaSim takes CM1's surface-layer similarity over ice-free water (nsimw 1) at its lowest level's height, with Earth air's viscosity in the smooth-flow roughness (0.11 x 1.5e-5/u*) and a 2.85 mm cap on the roughness",
+   "source": [
+    "terluna@bdda5a07:climate/gcm/surface_gust.py",
+    "terluna@bdda5a07:climate/gcm/surface_similarity.py",
+    "terluna@bdda5a07:research/decisions.md#L561",
+    "terluna@bdda5a07:research/decisions.md#L570"
+   ],
+   "state": "implementation"
+  },
+  {
+   "id": "R20",
+   "text": "Fifteen sigma levels (l15) for the lunar scale height: the lowest level at sigma 0.99415, 0.30 km, the next at 0.97745, 1.16 km; the released ten levels give the lowest layer 0-1.73 km",
+   "source": [
+    "terluna@bdda5a07:climate/gcm/README.md#L2467-2480",
+    "repo:notes/defect_log.md#B31"
+   ],
+   "state": "documented"
+  },
+  {
+   "id": "R21",
+   "text": "Simplified Betts-Miller convection (nprc 2): relaxation over 7,200 s toward a moist adiabat and 0.7 relative humidity; convection spanning more than 200 hPa deep, 16% of 1,216 hPa; the scheme and its closures under test, none passing the agreement test; the same 200 hPa above a shallow cloud's base caps its top in place of PlaSim's 700 hPa (nshcap_bm 1)",
+   "source": [
+    "terluna@bdda5a07:climate/gcm/exoplasim_run.py",
+    "terluna@bdda5a07:research/decisions.md#L711",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s924_turned_refit"
+   ],
+   "state": "documented"
+  },
+  {
+   "id": "R22",
+   "text": "Rain evaporated from drop sizes (nevapprec 2): new drops of mean diameter 0.439 mm for rain formed as rain (CM1's sea boxes) and 2.95 mm for rain melted from lunar snow, self-collection, breakup scaled with gravity, fall laws at the world's gravity and air; about half the rain formed evaporates in a first lunar day against a fifth with gamma",
+   "source": [
+    "terluna@bdda5a07:climate/gcm/rain_drops.py",
+    "terluna@bdda5a07:research/plan.md#L500-505"
+   ],
+   "state": "implementation"
+  },
+  {
+   "id": "R23",
+   "text": "The cold cloud's factors on the water and crystal radius of cloud below -38 C in the top three layers (water 6.1, 36.6, 42.1; radius 1.00, 1.68, 1.60), from slabs of rising air at lunar and Earth gravity; snow sublimed from McSnow's lunar flakes, fitted on two design boxes (nsnowsub 1)",
+   "source": [
+    "terluna@bdda5a07:climate/gcm/README.md#L1560-1575",
+    "terluna@bdda5a07:climate/gcm/snow_sublimation.py",
+    "terluna@bdda5a07:research/decisions.md#L576",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s924_turned_refit"
+   ],
+   "state": "calibration"
+  },
+  {
+   "id": "R24",
+   "text": "The design case takes the curved-air terms from a 301 K column with 331 kg/m2 of water, in 11,559 channels (267 by multiple scattering): net -8.00 W/m2, the widening -8.74 and the curved light +0.73, against -5.83 on the 294.9 K column; it keeps the 294.9 K column's slant factors, against which the shortwave calibration was refitted, and applies the terms in each layer's clear share (NTWLCLEAR 1), which cools the climate by about 1 K; the twilight's ground term is an absorbed flux at a ground albedo of 0.1 whatever the ground's own, 11% too much over the turned run's land and 3% too little over its sea",
+   "source": [
+    "terluna@bdda5a07:climate/gcm/README.md#L1390-1441",
+    "terluna@bdda5a07:climate/gcm/README.md#L1500-1506",
+    "terluna@bdda5a07:climate/results/gcm/twilight_301k.json",
+    "terluna@2762669e:climate/gcm/README.md#L1446"
+   ],
+   "state": "calculation"
+  },
+  {
+   "id": "R25",
+   "text": "A longwave correction fitted at 295 K leaves layers up to 6.8 W/m2 off at 301 K, and a refit on 301 K columns holds within 0.3 W/m2; the refined-physics state runs l15_design, refitted on its configuration's bridge near 300.9 K; the design case runs l15_turned, fitted on the turned run's year 19",
+   "source": [
+    "terluna@bdda5a07:climate/gcm/README.md#L1347-1380",
+    "terluna@bdda5a07:research/decisions.md#L741",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s924_turned_refit",
+    "terluna@bdda5a07:climate/gcm/exoplasim_run.py"
+   ],
+   "state": "calibration"
+  },
+  {
+   "id": "G18",
+   "text": "The refined state A28R_301k_design_l15_snow_s934 at sunlight 0.934 (6.6% dimming), years 10-19: 300.84 K and 2.00 mm/day, against the 301.25 K target",
+   "source": [
+    "terluna@bdda5a07:research/decisions.md#L615",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s934"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "G19",
+   "text": "Single changes: the cold cloud's factors settled 2.8 K cooler (298.5 against 301.25 K) with 19% less rain; the clear share cools the climate by about 1 K (twins settling near 301.0 and 301.9 K); Beljaars's gust in PlaSim's transfer would settle the Moon about 0.7 K warmer",
+   "source": [
+    "terluna@bdda5a07:climate/gcm/README.md#L1576-1619",
+    "terluna@bdda5a07:climate/gcm/README.md#L1500-1506",
+    "terluna@bdda5a07:climate/gcm/README.md#L3926-3932"
+   ],
+   "state": "sensitivity"
+  },
+  {
+   "id": "G20",
+   "text": "The agreement test, fixed on 1 November before the boxes forced from the refined-physics state ran: at each box the lunar-day rain within 10% of the GCM's, at most 15% in a different quarter of the lunar day, the evaporation, the low and upper air, the column's vapour, the share of falling rain evaporated and the radiation within the rules' tolerances, every change to either model justified on evidence apart from the comparison",
+   "source": [
+    "terluna@bdda5a07:research/decisions.md#L623"
+   ],
+   "state": "documented"
+  },
+  {
+   "id": "G21",
+   "text": "Boxes forced by the refined-physics state's years 10-19: sea 1.17 against 1.42 mm/day, 41% in another quarter, the evening rain missing, upper air 8-10 K colder; land at 0 E 17% short, timing agreeing, upper air 3.5-4.6 K colder; dry south-east 0.513 against 0.609 (16% short), 24% displaced by CM1's morning rain, 7.5-7.7 K colder; the sea box carrying the weather 22% displaced",
+   "source": [
+    "terluna@bdda5a07:research/plan.md#L500-510",
+    "terluna@bdda5a07:research/decisions.md#L657",
+    "terluna@bdda5a07:research/decisions.md#L688"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "G22",
+   "text": "Forced also with the GCM's weather (means every 5.5 hours), the sea box follows the GCM's lunar days (r 0.91) and rains 17.5% less, 1.078 against 1.305 mm/day with a standard error of 0.061: unresolved by the rule's margin; CM1 evaporates 0.69 of its falling rain against the GCM's 0.51; the water budget missed on one day and the night wind's budget at 1 km missed narrowly, so the box reads as observations only",
+   "source": [
+    "terluna@bdda5a07:research/decisions.md#L657",
+    "terluna@bdda5a07:research/plan.md#L500-510"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "G23",
+   "text": "The design-years boxes' band (sigma 0.38-0.73) cools 3.5-7.2 K from the GCM's air over their days and still cools 0.25-0.35 K a lunar day at days 3-4; at sea and the dry box radiation outruns CM1's weak net latent heating, on land the imposed ascent makes most of the cooling (the forcing makes most of the departure at sea and all of it on land)",
+   "source": [
+    "terluna@bdda5a07:climate/crm/README.md#L3103-3106",
+    "drive:/media/projectspace/terluna-research/session-tools/agents/gap_boxes/refinement/report_free_troposphere.md"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "G24",
+   "text": "The turned state at sunlight 0.934, years 10-19: 301.64 K against the refined state's 300.84 K (+0.80 K), mainly weaker cloud cooling; rain 2.02 mm/day and the drylands' share of land 57.5% hold, the near side's north wetter and the southern highlands drier; with the longwave refit l15_turned and sunlight 0.924 (7.6% dimming), the turned state at the target: 301.33 K over years 10-19, 301.20 K and 1.97 mm/day over years 10-49, its dimming set with the night twilight's double count present; the turned state ran the refined-physics state's longwave fit, which strays past its 2.5 W/m2 rule at sea to 3.56 W/m2 in the fourth layer from the ground by year 19; the turned state at the target cooled about 0.008 K a year, years 40-49 at 301.09 K",
+   "source": [
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s934_turned",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s924_turned_refit",
+    "terluna@bdda5a07:research/decisions.md#L738",
+    "terluna@bdda5a07:research/decisions.md#L741",
+    "terluna@bdda5a07:research/decisions.md#L757",
+    "terluna@bdda5a07:research/decisions.md#L804"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "W07",
+   "text": "Surface water turns a body beneath its spin axis as its products of inertia approach the differences among the body's moments; the Moon's largest and smallest moments differ by 2.5e-4 MR^2, so its seas and lakes (0.02% of its mass) turn it about 8 deg; the long-term turn needs an interior model",
+   "source": [
+    "terluna@bdda5a07:research/studies/moon_orientation/README.md"
+   ],
+   "state": "calculation"
+  },
+  {
+   "id": "N05",
+   "text": "None of the closures tried with the simplified Betts-Miller scheme passes; the second refinement (nclos_bm 3) forms 0.87-0.95 of the rain at the boxes' sites by convection, yet within 30 deg of the equator convection carries only 0.26-0.42 of the rain (58-74% left to the large-scale condensation), and it dries the land to about 40% of its soil water; PlaSim's single column convects unlike the GCM, so its results cannot choose a closure",
+   "source": [
+    "terluna@bdda5a07:research/decisions.md#L696",
+    "terluna@bdda5a07:research/decisions.md#L703",
+    "terluna@bdda5a07:research/decisions.md#L711",
+    "terluna@bdda5a07:climate/gcm/README.md#L4742-4746"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "N06",
+   "text": "The design years' free troposphere stands 4.6-7.0 K warmer than the centre of a target proposed (an integration reading, offered as a proposal) about 3.5 K below a finely integrated undiluted parcel at sigma 0.44-0.69 and about 4 K at 40-60 km, where CM1's raining-quarter air and Earth's translated rates lie; the dilution study's rules gave no verdict; the sampled 2.0e-4 per metre is the lowest cloud layer's rate, plumes diluted at 1.0-1.6e-4 in the band and 0.5-0.6e-4 at 60 km; a finer grid raised the sampled rate in one nudged pair; 3 or 2 km columns cost (6/3)^3 = 8 or (6/2)^3 = 27 times",
+   "source": [
+    "terluna@bdda5a07:research/decisions.md#L703",
+    "calc:(6/3)^3 = 8 and (6/2)^3 = 27 for a three-dimensional box at the same domain size"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "N07",
+   "text": "In raining windows PlaSim's anvils at sigma 0.12-0.21 cover 0.16-0.29 of the sky against CM1's 0.57-0.75, by the rules the convective formula's gap; a lunar intercept for the convective cover closed it on land, while at sea the anvils' missing reflection belongs to the rain's timing; over the lunar day the net cloud effects agree within 4-14 W/m2",
+   "source": [
+    "terluna@bdda5a07:research/decisions.md#L711"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "N08",
+   "text": "Read at constant volume, RRTMG's longwave is within 0.013 K/day of the reference's correlated-k emulation in every layer; its extrapolation to 1.2 atm moves the lowest layers' cooling by 0.002-0.003 K/day; RRTMG takes the Sun's unfiltered spectrum, about 5 W/m2 of difference in the air's absorbed sunlight",
+   "source": [
+    "repo:notes/defect_log.md#C20",
+    "repo:notes/defect_log.md#B22",
+    "repo:notes/cm1.md#L219-230"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H40",
+   "text": "With PlaSim's cloud-forcing diagnostic on (NDIAGCF 1), radstep zeroes the shortwave fluxes once (radmod.f90 lines 994-995 of the pinned ExoPlaSim 3.4.2) and calls swr twice (lines 1021-1046), swr writing the fluxes only where the Sun is up, while patch 07's twilight_term, called at the end of swr, adds the curved air's sunlight below the horizon in each pass: the night's twilight is counted twice. Over the turned state's years 10-49 (the target run) it adds 2.70 W/m2 at the top of the air in the global mean, 1.5% of the 178.2 W/m2 absorbed, from 1.7 W/m2 at the equator to 10.9 at 80 deg and 17.7 at 86 deg, all on the night side; without it the design temperature takes a sunlight scale near 0.938 in place of 0.924 at first order. Every run with the twilight also ran the diagnostic. Terluna's runner switch NTWLZERO 1 (2762669e), still to be ported into patch 07, sets the three fluxes to zero where the Sun is down before twilight_term adds, leaving sunlit columns bit for bit. The design case runs with the fix at sunlight 0.938.",
+   "source": [
+    "repo:notes/defect_log.md#C21",
+    "repo:models/exoplasim/patches/07-curved-air.patch",
+    "repo:upstream/exoplasim-3.4.2.tar.gz",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s924_turned_refit",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28_dim5_moon_geometry",
+    "terluna@2762669e:climate/gcm/README.md#L1446",
+    "terluna@2762669e:climate/gcm/exoplasim_run.py",
+    "terluna@03da9585:research/decisions.md#L828",
+    "terluna@03da9585:research/decisions.md#L839"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "G26",
+   "text": "Boxes that make their own large-scale ascent by a damped gravity wave (lid at the GCM's convection top near 73 km): land 6.66 against 6.01 mm/day (+10.8%, unresolved), in the right quarters, band within 0.15 K of the reference; sea 2.85 against 1.42 mm/day, missing the wind check narrowly (observations); dry box 0.01 against 0.61 mm/day under a mean descent, missing three validity checks",
+   "source": [
+    "terluna@bdda5a07:research/decisions.md#L740",
+    "terluna@bdda5a07:climate/crm/README.md#L3103-3130"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "G27",
+   "text": "The design case, A28R_301k_design_l15_snow_s938_turned_refit_precession: the twilight counted once (NTWLZERO) and the equinox regressing with the node, at sunlight 0.938 (6.2% dimming) from the target run's year 49; years 10-19 at 301.04 K (top of the air -0.23 W/m2), years 10-49 at 301.00 K with 1.95 mm/day, cooling about 0.04 K a decade; against the turned state at the target over years 10-49 the air poleward of 70 deg cools 0.7 K and the clouds' shortwave effect strengthens 3.5 W/m2 at unchanged cover, as the double count leaves the all-sky pass and the sunlight rises 1.5%; the run changes the twilight, the equinox and the sunlight together",
+   "source": [
+    "terluna@03da9585:research/decisions.md#L839",
+    "terluna@03da9585:research/decisions.md#L847",
+    "terluna@79d0fefa:climate/gcm/README.md#L4563",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession",
+    "drive:/media/projectspace/terluna-research/session-tools/precession"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "G28",
+   "text": "The sea box forced by the turned state at the target (years 10-49), read by the design years' rules unchanged: CM1 rains 1.06 against 1.41 mm/day (0.75), 8.5% of its rain at night against the GCM's 50%, evaporates 0.74 of the GCM's, runs 7.7 and 9.1 K colder at 40 and 60 km; its low air, column vapour, radiation and wettest tenth agree; it misses the night-wind check and its vapour still falls on day 5, so it reads as observations",
+   "source": [
+    "terluna@03da9585:research/decisions.md#L829"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "G29",
+   "text": "The two ways of tying a CM1 box to the large scale bracket the GCM: under its imposed motion the turned sea box rains 0.75 of its rain, 0.09 mm/day of it at night against the GCM's 0.70; making its own motion by the damped gravity wave the design-years sea box rains twice its rain, its night rain 0.66 against 0.72 mm/day and the excess in the afternoon; both read as observations, and the spread between the methods exceeds the gap, which is carried as a range",
+   "source": [
+    "terluna@03da9585:research/decisions.md#L840",
+    "terluna@03da9585:research/decisions.md#L846",
+    "terluna@bdda5a07:research/decisions.md#L740"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "H41",
+   "text": "PlaSim's orbit holds the equinox fixed (MVELP), as Earth's precesses too slowly to matter over a run; the Moon's spin axis precesses with its orbit's node in 6,798.38 days (18.6 years), so the tilt's seasons follow the 346.6-day eclipse year and the stronger summers alternate between the poles over 18.6 years, changing the polar light by about +/-3.4%",
+   "source": [
+    "terluna@03da9585:research/decisions.md#L826-827",
+    "terluna@79d0fefa:climate/gcm/README.md#L4547-4562",
+    "terluna@39ac7f0c:climate/gcm/precession.py"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "R26",
+   "text": "Terluna's precession patch adds to PlaSim's orbit the angle the equinox has regressed by, a turn in the nodal period of 6,798.38 days counted from the run's first step, so the Sun's distance keeps its year and the tilt seasons follow the eclipse year; its copy of the orbit reproduces the turned run's year 49 to 3e-6 in the cosine of the zenith angle",
+   "source": [
+    "terluna@03da9585:research/decisions.md#L827",
+    "terluna@39ac7f0c:climate/gcm/precession.py",
+    "terluna@79d0fefa:climate/gcm/README.md#L4547-4562"
+   ],
+   "state": "implementation"
+  },
+  {
+   "id": "H42",
+   "text": "In low-I/O mode (nlowio, default 1: plasimmod.f90 line 151) ExoPlaSim 3.4.2 adds each field of its mean output to an accumulator at every step (outmod.f90 lines 2544-2560; aasqout = aasqout + sqout at 2556), but with spectral humidity (nqspec, default 1: plasimmod.f90 line 213) it recomputes sqout only where mod(nstep,nafter)==0 (plasim.f90 line 3218), so each record of hus holds the humidity from the end of the interval before it, where temperature, surface pressure, the winds, cloud, precipitable water and the fluxes are means over the interval (the gridpoint diagnostics are single steps by design); sqout is absent from the restart, so each year file's first record holds about 2% of the vapour in the lunar runs (3 steps of 143; 0.021 of the next record in year 30 of the design case and of the turned state at the target, read here on 2026-11-11; NLOWIO 1, NQSPEC 1 and NSTPW 143 in the design run's namelist). The model's state is untouched. Read as means, the records place the humidity half an interval late. Terluna's evidence: the column's vapour from a record matches the average of that record's precipitable-water mean and the one before within 7.6 kg/m2 rms, against 10.4 for its own. Counted as the sixth defect in the released codes on the lunar runs' paths, with the author's confirmation of 2026-11-11.",
+   "source": [
+    "repo:notes/defect_log.md#A10",
+    "repo:upstream/exoplasim-3.4.2.tar.gz",
+    "terluna@39c5ee04:climate/gcm/README.md#L3542-3564",
+    "terluna@39c5ee04:climate/gcm/year_files.py",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s924_turned_refit",
+    "repo:paper/data/regime_calc.json#held_humidity_first_record"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H43",
+   "text": "PlaSim's horizontal diffusion damps divergence, vorticity, temperature and humidity at the truncation wavenumber over 0.2, 1.1, 5.6 and 0.1 days at T21 (plasimmod.f90 lines 588-591; nhdiff 15, ndel 2), days counted as 24 hours on any world (plasim.f90 lines 1598-1617, day_24hr); the design run's plasim_namelist sets none of the four. The smallest wave, 2 pi R/21, spans 1,906 km on Earth and 520 km on the Moon, a ratio of 3.67 (0.27 inverted). Zonal spectra of the design run's years 45-49 between 25 S and 25 N, from its 71.5-hour means, decline to the truncation in the wind, the temperature and the surface pressure, while the vertical motion at sigma 0.77 is level from wavenumber 3 to 18 (the lab's pass of 9 November; recomputed here on 11 November from ua, va, ta, ps and wap, with the same reading). An Earth control's spectra are yet to be computed, and the effect is unmeasured.",
+   "source": [
+    "repo:notes/defect_log.md#B36",
+    "repo:upstream/exoplasim-3.4.2.tar.gz",
+    "repo:paper/data/regime_calc.json#truncation_wave",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H44",
+   "text": "The GCM's sea is a slab 50 m deep without heat transport (MLDEPTH 50.0 in the oceanmod_namelist of each of the 141 GCM runs on the drive; the default of oceanmod.f90 line 48 and of ExoPlaSim's configure), a depth of Earth's seasonal mixed layer. In the turned state at the target (years 30-49, the Near-side Sea site's six cells binned by the Sun's hour angle) the slab's surface swings 0.63 K, from 304.19 K to 304.82 K in the afternoon (the lab's pass of 9 November, which places the minimum before dawn; recomputed here on 11 November at 0.62-0.65 K by bin width, the minimum of 304.18-304.21 K at or just after dawn in 71.5-hour means and the maximum of 304.83-304.84 K in the afternoon). CM1's sea boxes hold the site's mean through the lunar day (oceanmodel 1): 304.57 K in the turned sea box (reference.sea_surface_k, years 10-49) and 304.43 K in the sea boxes on the refined-physics state. Estimate: the swing implies a net heating near 100 W/m2 over half a lunar day; under a 2 m/s wind and 200 W/m2 the Monin-Obukhov depth in the water is 1.2-1.8 m at lunar gravity, so the heat would stay in the 10-20 m that visible light reaches, where the same heating swings 15 m by 2.1 K (1.6-3.2 K for 20-10 m, 2.5-5 times the slab's; the lab's log gives two to four times); the sea's convection at night is left out, and no ocean model ran. The effect on the sea's rain by time of day is unmeasured.",
+   "source": [
+    "repo:notes/defect_log.md#B37",
+    "repo:upstream/exoplasim-3.4.2.tar.gz",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s924_turned_refit",
+    "repo:paper/data/regime_calc.json#slab_sea",
+    "calc:paper/tools/regime_calc.py slab_sea",
+    "drive:/media/projectspace/terluna-research/crm-runs/box_near_side_sea_turned/case.json"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H45",
+   "text": "CM1 r22.0's Morrison scheme forms rain from cloud by the autoconversion 1350 qc^2.47 (Nc rho)^-1.79 and the accretion 67 (qc qr)^1.15 (morrison.F lines 2106-2107 and 2241 of the pinned source, IRAIN 0), which its comments attribute to Khairoutdinov and Kogan (2000, MWR; lines 2102 and 2236); neither contains gravity, and the gravity and rain patches leave both as they are. By the fall-speed scaling, droplets (Stokes, V as g) overtake one another 0.166 times as fast at lunar gravity (6.04 times more slowly) and rain (V as g^0.6) sweeps up cloud 0.340 times as fast (2.94 times more slowly), while air at the same updraught speed spends 6.04 times as long in a cloud deeper as 1/g; at Earth's rates the scheme forms rain about 6 and 3 times too readily in each passage, before any change of collision efficiency. The effect is unmeasured. The GCM's starting drop sizes (0.439 mm for rain formed in warm cloud) were fitted to boxes that ran with these rates. The paper names Khairoutdinov and Kogan through CM1's source (bryan2026cm1), their paper being outside the admitted sources.",
+   "source": [
+    "repo:notes/defect_log.md#B38",
+    "drive:/media/projectspace/terluna-research/cm1/cm1r22.0/src/morrison.F#L2102-2107",
+    "drive:/media/projectspace/terluna-research/cm1/cm1r22.0/src/morrison.F#L2236-2241",
+    "repo:paper/data/regime_calc.json#rain_formation_at_lunar_gravity",
+    "calc:paper/tools/regime_calc.py rain_formation_at_lunar_gravity",
+    "repo:paper/sources/manifest.json#bryan2026cm1"
+   ],
+   "state": "calculation"
+  },
+  {
+   "id": "H46",
+   "text": "The design case's simplified Betts-Miller scheme relaxes over TAU_BM 7,200 s (its rainmod_namelist; 68 of the 76 runs with the scheme on the drive), the control value of Frierson's (2007) aquaplanet Earth (tau_SBM = 2 h, Sect. 3a), in which relaxation times of 1, 2, 4 and 8 h left the equatorial precipitation within 5% and 16 h put over 67% of it into large-scale condensation (Sect. 4a). By the dry dynamics' stretch (9.81/g = 6.04) 2 h becomes 12.1 h and 1-8 h becomes 6-48 h. The closures tried with the scheme relaxed over 18 h (closure (c) and the first refinement, TAU_BM 64,800 s, three runs) or 12 h (the second refinement and its variants, 43,200 s, five runs), each with reference profiles of its own, so the effect of the time alone is unmeasured; the lab's log (B39) states the two hours for every lunar run with the scheme, which holds for the design scheme's own closure.",
+   "source": [
+    "repo:notes/defect_log.md#B39",
+    "repo:paper/sources/manifest.json#frierson2007dynamics",
+    "terluna@bdda5a07:climate/gcm/README.md#L4597",
+    "terluna@bdda5a07:climate/gcm/README.md#L4659-4665",
+    "repo:paper/data/regime_calc.json#convective_relaxation",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s934_redesign2"
+   ],
+   "state": "finding"
+  },
+  {
+   "id": "H47",
+   "text": "The set-up gives the GCM the orbit of the Earth-Moon barycentre about the Sun, 1 AU with Earth's orbital eccentricity (Terluna's climate/gcm/boundary.py line 197 on domain/climate at 39c5ee04), and CM1's cases take the GCM's sunlight; the Moon's own orbit, 379,700 km sunward of the barycentre at new Moon and as far beyond it at full Moon, is left out: a swing of +/-0.51% of the sunlight, +/-5.9 W/m2 of the design case's 1,159 W/m2, in step with the lunar day, the far side's noon (new Moon) receiving 1.0% more sunlight than the near side's (full Moon). The effect is unmeasured; a cosine of the subsolar longitude on each model's solar constant would add the swing. Stated in the paper with the scenario, as an idealisation of the set-up; the lab offers the swing as an option.",
+   "source": [
+    "repo:notes/defect_log.md#C22",
+    "terluna@39c5ee04:climate/gcm/boundary.py#L197",
+    "repo:paper/data/regime_calc.json#sunlight_monthly_swing",
+    "calc:paper/tools/regime_calc.py sunlight_monthly_swing"
+   ],
+   "state": "calculation"
+  },
+  {
+   "id": "R27",
+   "text": "The reading rule for the held humidity (Terluna's climate/gcm/year_files.py, 984606a5): each interval's mean as the average of a record and the next, each year file's first and last records left out. Read by the rule since 984606a5 (27 October): gcm_site, the forcing of the boxes on the refined-physics state and on the turned state at the target, and plasim_longwave's fitting columns, hence the longwave fits l15_design (651ed68a, 31 October) and l15_turned (121fe863, 5 November). With the records as they stand: the rings' readers and the cases set up before that date (the rings and the boxes on the ten-level states; cm1_run.py reads hus directly), the longwave fits and checks made before it, which keep the columns they were made on (the 295 K fit, b6171de0, and its check at 301 K, 6fb0958c), and the shortwave calibration's columns (plasim_shortwave.py line 186 and radiation_check.py lines 45 and 102 read hus directly at bdda5a07). For readers that take hus as it stands, long means are low by about 0.8% of the vapour and profiles by time of day lag by half an interval; on the Kuo run the record fix moved the boxes' forcing table by 0.004 g/kg/day against values near 0.15, its held profile's lowest level by 0.8% and the mean ascent by at most 2%; the size of the reading's effect on the radiation's fits is unrecorded. Terluna's runner can write the humidity's true mean as a further field, hus_mean, code 233, behind nhusmean (b93a046e, off by default); three diagnostic runs on the drive wrote it, and none of the paper's states.",
+   "source": [
+    "terluna@39c5ee04:climate/gcm/README.md#L3549-3564",
+    "terluna@39c5ee04:climate/gcm/year_files.py",
+    "terluna@bdda5a07:climate/gcm/plasim_longwave.py",
+    "repo:notes/defect_log.md#A10",
+    "terluna@bdda5a07:climate/gcm/plasim_shortwave.py",
+    "terluna@bdda5a07:climate/gcm/radiation_check.py",
+    "terluna@bdda5a07:climate/crm/cm1_run.py",
+    "terluna@bdda5a07:climate/gcm/exoplasim_run.py#L1034-1038"
+   ],
+   "state": "documented"
+  },
+  {
+   "id": "G30",
+   "text": "In the design case's year 10 written again every 6.5 hours (A28R_301k_design_l15_snow_s938_turned_refit_precession_eddies, ending on the design case's year-10 restart byte for byte), the mean of the 6.5-hour wind speeds at the GCM's lowest level, 313 m, stands 1.13 times the mean speed of the 3-day mean vectors over the water cells and 1.16 times over the land (1.16 and 1.18 in A28_corrected_970_eddies about 0.9 km up), and a window holds 0.95-1.57 m/s beyond its vector. The boxes forced by the GCM's mean circulation are pulled toward its mean wind vector by local time, so their target is weaker than the wind the GCM's own surface exchange met; a weather case follows the GCM's sequence in 100 windows of 7.08 hours a lunar day from means written every 5.5 hours (cm1_run.py, weather_windows). After midnight the turned sea box's domain-mean wind at 0.3 and 1 km averaged 0.72-0.81 of its target's, under the 0.85 its method check asks of every quarter the night-wind check it missed (0.72-0.82 in the same quarter of the sea box on the refined-physics state). The effect on the boxes' exchange and rain is unmeasured.",
+   "source": [
+    "terluna@39c5ee04:climate/gcm/README.md#L4588-4592",
+    "terluna@59dcda1c:research/decisions.md#L870",
+    "terluna@39c5ee04:climate/crm/README.md#L3140-3156",
+    "terluna@39c5ee04:climate/crm/README.md#L2677",
+    "terluna@bdda5a07:climate/crm/cm1_run.py",
+    "repo:notes/cm1.md",
+    "drive:/media/projectspace/terluna-research/gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession_eddies"
+   ],
+   "state": "conditional model"
+  },
+  {
+   "id": "C01",
+   "text": "The first version (tag paper-v1, 19 October 2026; PDF sha256 1ce697ac) stated: RRTMG cooling the 45 N ring's three lowest GCM layers by 4.5, 8.5 and 10.2 W/m2 more than the correlated-k model (its claim V08); CM1 nudged toward the GCM only above 8-16 km, so that its boundary layer and convection develop freely (R14); four defects in the released codes on the lunar runs' paths; the models differing on rain by a factor of about four, the box raining about a quarter of the GCM's rain; CM1's lowest 1.8 km at 45 N 3.7 K warmer than the GCM's, about 1.5 K of it the GCM's longwave over-cooling; a design case at 295.0 K with the dimming eased to 3.0% (the corrected-curved-air state), on ten levels with Kuo-type convection, the released exchange over water, the evaporation constant gamma and today's orientation; the extension of RRTMG's tables past 1,053.63 hPa as a test of the extra cooling; and radiation and cloud as the fits to replace first",
+   "source": [
+    "repo:paper/notes/corrections_after_v1.md",
+    "repo:README.md"
    ],
    "state": "documented"
   }

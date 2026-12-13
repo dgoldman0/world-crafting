@@ -423,6 +423,25 @@ in restarted segments (2026-11-18); the paper takes both in its next revision (`
   that the field changes there, and refuses a run that offers none; from the mean output it takes the renewal
   nearest a record's last step, within one step unless a caller widens it, and reads that renewal's field from the
   record after, which holds it at most of its steps (C30).
+- **Checked on the paper's branch (2026-11-11).** The lines stand in the pinned ExoPlaSim 3.4.2: the test at `plasim.f90` 3218, the
+  accumulation `aasqout = aasqout + sqout` at `outmod.f90` 2556, and the defaults `nlowio` 1 and `nqspec` 1 at
+  `plasimmod.f90` 151 and 213. In year 30 of the corrected design run and of the turned run at the target, the first
+  record's humidity is 0.021 of the second's, three steps of 143. The gridpoint diagnostics (codes 21–41) are single
+  steps by design, so the fields beside `hus` that are means are the temperature, the surface pressure, the winds, the
+  cloud, the precipitable water and the fluxes. Terluna's runner can write the humidity's true mean as a further
+  field, `hus_mean`, code 233, behind `nhusmean` (`domain/climate` b93a046e, off by default); three diagnostic runs on
+  the drive wrote it, and none of the paper's states. At `bdda5a07` the shortwave calibration's readers
+  (`plasim_shortwave.py`, `radiation_check.py`) and the rings' (`cm1_run.py`) still take `hus` as recorded. The paper
+  counts A10 as the sixth defect in the released codes, with the author's confirmation of that date.
+- **The paper's numbers on records taken as written.** Products made before the rule, or by readers that take `hus`
+  directly, rest on the records as they stand: the corrected-curved-air state's longwave fit and its residuals (the
+  paper's claims H17 and R11, and the inventory's 10–12 W/m²), its check at 301 K (the 6.8 W/m² of R25), the
+  longwave test that ran that fit (G05, G13), the forcing of the rings and of the boxes on the ten-level states
+  (G09–G11, G15, the sea box of H39 and the Kuo-forced sea box of G25), and the shortwave calibration's fit and
+  checks (H14, R09, V07). Terluna's README gives such readers long means 0.8% low in vapour and profiles by time
+  of day half an interval late, and gives no size for the radiation's fits. The paper states these numbers at their
+  values, with no condition for the reading in its text (the author's direction of 2026-11-11);
+  `paper/notes/v2_realignment.md` holds them for the release.
 
 ### A11. CM1 r22.0: the MM5 surface layer writes its roughness lengths over land from unset memory (L)
 
@@ -1492,6 +1511,9 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   over the ground, stands about 12% above it.
 - **Status.** The radiative side of the shells' widening enters the GCM through the twilight `full` terms (B14). The
   dynamics are unchanged, and the effect is not quantified.
+- **Checked on the paper's branch (2026-11-11).** `paper/tools/regime_calc.py` (`column_in_shells_isothermal`) sums the same
+  isothermal column to 1,000 km: 5.5% and 11.8% at 250 K, and 12.9–14.0% over the ground at 270–290 K. The paper keeps
+  the 295 K ledger column's 5.5% and 11.5%.
 
 ### B22. CM1 RRTMG: reference pressures stop at 1053.63 hPa (S; verified V)
 
@@ -1953,6 +1975,8 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   resolution on 2026-12-11, unsettled, and the Earth control's second resolution stays unread. By the decision of 30
   November 2026 the Open Moon's runs take the stated times under the fix (A15), which answers `PLAN.md`'s block 4,
   step 4, for the Open Moon.
+- **Checked on the paper's branch (2026-11-11).** The spectra were computed again from the run's years 45–49 (`ua`, `va`,
+  `ta`, `ps`, and `wap` at σ 0.77, between 25° S and 25° N), with the same reading.
 
 ### B37. PlaSim and the CM1 set-up: a slab sea 50 m deep (P; Terluna's column R; open)
 
@@ -1978,6 +2002,11 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
 - **Status.** Open. The sea's rain by time of day, the largest difference between the GCM and CM1, depends on the
   swing. One GCM run at 15 m would size it, and a box that follows the GCM's sea temperature by local time, as it
   follows the wind, would carry the swing into CM1.
+- **Checked on the paper's branch (2026-11-11).** Computed again from the same years and cells, binned by the Sun's hour
+  angle in each 71.5-hour mean, the swing is 0.62–0.65 K by bin width, with the minimum of 304.18–304.21 K at or just
+  after dawn and the maximum of 304.83–304.84 K in the afternoon. The same heating swings layers of 20–10 m by
+  1.6–3.2 K, 2.5 to 5 times the slab's 0.63 K, where the estimate above gives two to four times; both give 2.1 K for
+  15 m (`paper/tools/regime_calc.py`, `slab_sea`). The turned sea box holds 304.57 K (`reference.sea_surface_k`).
 
 ### B38. CM1 Morrison: cloud turned into rain at Earth's rates (V; sized P; a switch in the lab's series, measured in one box)
 
@@ -2013,6 +2042,10 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   in the forced boxes. A sea box of two lunar days with the factors at 0.166 and 0.340 would size it there
   (`PLAN.md`, block 4, step 2). The scaling omits the collision
   efficiency's own dependence on the closing speed and the collisions that turbulence drives.
+- **Checked on the paper's branch (2026-11-11).** In the pinned source the autoconversion stands at lines 2106–2107 and the
+  accretion at line 2241, under comments at 2102 and 2236 that name Khairoutdinov and Kogan (2000). With g at
+  1.6242 m/s² against CM1's 9.81 the two factors are 0.166 and 0.340 (`paper/tools/regime_calc.py`,
+  `rain_formation_at_lunar_gravity`).
 
 ### B39. PlaSim, Terluna's simplified Betts–Miller scheme: a relaxation time of 2 h (P; open)
 
@@ -2032,6 +2065,16 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   the scheme keeps 7,200 s off Earth's gravity.
 - **Status.** Open. One GCM run of the design scheme at 36,000 s, 10 h, inside the grid's bound of about 11 h at T21
   (`lab/design/gap_series.md`, section 3), would size it (`PLAN.md`, block 4, step 3).
+- **Checked on the paper's branch (2026-11-11).** Of the 76 GCM runs with the scheme on the research drive, 68 relax over
+  7,200 s. The closure variants ran longer times: 64,800 s for closure (c) and the first refinement (three runs) and
+  43,200 s for the second refinement and its variants (five runs), each with reference profiles of its own (Terluna
+  `climate/gcm/README.md` lines 4597 and 4659–4665 at `bdda5a07`). The two hours therefore hold for the design
+  scheme's own closure, and the effect of the time alone is unmeasured. In Frierson's (2007) aquaplanet Earth,
+  relaxation times of 1–8 h left the equatorial precipitation within 5%, and 16 h put over 67% of it into large-scale
+  condensation (his Sect. 4a).
+- **Frierson's range, stretched.** In Frierson's (2007) aquaplanet Earth the equatorial rain stays within 5% across
+  relaxation times of 1, 2, 4 and 8 h (Sect. 4a). By the dry dynamics' stretch that range becomes 6–48 h on the
+  Moon, above the two hours of the design case.
 
 ### B40. CM1 r22.0: the CAPE diagnostic's mixed layer of 500 m (L; open)
 
@@ -2333,6 +2376,9 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   ten levels with the sea held, beside one twin, and the map is the model's own broadband field in both bands, which
   leaves the bands' difference unread. The control keeps its uniform land (decided 6 December 2026).
 
+B35, the gust over water in CM1's MM5 surface layer, is recorded on the lab's branch and joins this log at the next
+integration.
+
 ## (c) Defects in Terluna's own work
 
 ### C1. GCM runner: the solar spectrum's tail (R; evidence V)
@@ -2630,8 +2676,11 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   step with the lunar day: the near side's noon falls at full Moon and the far side's at new Moon, so the far side's
   noon receives 1.0% more sunlight than the near side's in every lunar day.
 - **Effect.** Unmeasured: a steady contrast of a hundredth in sunlight between the two faces.
-- **Status.** A cosine of the subsolar longitude on the solar constant adds the swing to each model.
+- **Status.** Open. A cosine of the subsolar longitude on the solar constant adds the swing to each model.
   Earthshine and Earth's infrared at full Earth, about 0.07 W/m² each, stay out.
+- **Checked on the paper's branch (2026-11-11).** `paper/tools/regime_calc.py` (`sunlight_monthly_swing`) gives 379,729 km,
+  ±0.508%, ±5.88 W/m² and 1.02%. The paper first counted the omission among the adaptation's defects that remain in
+  reported runs.
 - **Classed as an idealisation (2026-11-11).** Terluna's set-up states the choice, so the omission is a known
   simplification of the scenario: by the author's decision the paper states it with the scenario, outside its count
   of defects, and the lab offers the swing as an option that a study switches on or off (`PLAN.md`, "Decisions").

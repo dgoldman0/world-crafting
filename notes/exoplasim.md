@@ -912,6 +912,15 @@ a run of the patch takes for a world from its air at 2 m: the namelist's entries
 `python/atmosphere/rain/fall_law.py`, the table. Reproduction: `mkrain` from the patched source, compiled alone,
 gives the copy's tendencies and precipitation to 10⁻¹⁰ ("Rain from its drops' sizes", above).
 
+## The closures tried with simplified Betts–Miller convection, and the convective cover
+
+None of the closures tried with the scheme passes the agreement test. The second refinement, the nearest, forms
+0.87–0.95 of the rain at the boxes' sites by convection, yet within 30° of the equator it leaves 58–74% of the rain
+to the large-scale condensation, and it dries the land to about 40% of its soil water. PlaSim run as a single
+column convects unlike the full GCM, so a closure is chosen in GCM runs (the paper's claim N05). In raining windows
+PlaSim's anvils cover 0.16–0.29 of the sky against CM1's 0.57–0.75; a lunar intercept for the convective cover
+closed that gap on land, while at sea it follows the rain's timing (claim N07).
+
 ## Improvements in order of value
 
 1. Constrain PlaSim's cloud amount and water with cloud-resolving runs forced from the same GCM state; by a

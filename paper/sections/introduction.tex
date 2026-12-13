@@ -56,18 +56,27 @@ and constructed worlds therefore requires identifying which changes follow from 
 
 Toward such an ensemble, the adaptations and couplings described here began with the Open Moon as their test
 world. Its air is close to Earth's in composition and surface pressure, while four ratios on which the models'
-Earth values depend are far from Earth's at once: the column over each square metre holds 7.25 times Earth's air,\claim{S02} the
-scale height of about 52~km is 23 times Earth's in proportion to the radius,\claim{S03} gravity is a sixth of
+Earth values depend are far from Earth's at once: the column over each square metre, reckoned from the surface pressure, holds 7.25 times Earth's air,\claim{S02} the
+scale height of about 53~km is 23 times Earth's in proportion to the radius,\claim{S03} gravity is a sixth of
 Earth's, and the solar day lasts 29.53 Earth days. In a run of a natural planet that departs from Earth along one of these ratios, a slow rotator or a smaller world, only the Earth values that depend on that ratio err, whereas
 on the test world the values of all four err together, by amounts large enough to measure. PlaSim, for example,
-fixes the horizon air mass at Earth's 35, where the Moon's well-mixed air has about 7.
+fixes the horizon air mass at Earth's 35, where the Moon's well-mixed air has about 7. The design's seas and lakes
+also set the test world's orientation: their uneven load turns the nearly spherical Moon about 8\textdegree\ beneath
+its spin axis while its crust responds elastically, a case of the true polar wander that mass loads drive
+\autocite{matsuyama2014planetary}, and the geography and tilt under which the models run follow from that
+turn.\claim{S17}
 
 The global climate is computed by ExoPlaSim~3.4.2 \autocite{paradise2022exoplasim,paradise2025exoplasim}, PlaSim
 \autocite{fraedrich2005planet} extended for other worlds (the appendix gives each code's configuration), which runs
-decades of the test world's climate in an hour or two on four processor cores, the speed for which it was chosen,\claim{S14} parameterizes its convection with a Kuo-type scheme, computes its radiation with broadband fits to Earth's columns and diagnoses its clouds from formulas fitted to Earth. Slices of that climate
-force CM1 release~22 \autocite{bryan2002benchmark,bryan2026cm1} on two-dimensional rings of columns around latitude
-circles or tilted great circles and in doubly periodic boxes, where it resolves the convection the GCM
-parameterizes and forms its own clouds and rain; with the electrification of WRF-ELEC grafted in
+decades of the test world's climate in a few hours on four processor cores, the speed for which it was
+chosen.\claim{S14} On fifteen levels laid out for the test world's scale height, the GCM parameterizes its convection
+with a simplified Betts--Miller scheme \autocite{frierson2007dynamics}, computes its radiation with broadband fits to
+Earth's columns and diagnoses its clouds from formulas fitted to Earth.\claim{R20}\claim{R21} Slices of the GCM's
+climate force CM1 release~22 \autocite{bryan2002benchmark,bryan2026cm1} on two-dimensional rings of columns around
+latitude circles or tilted great circles and in doubly periodic boxes, where it resolves the convection the GCM
+parameterizes and forms its own clouds and rain. In the boxes run to compare the two models, the GCM's heating
+and moistening enter through the whole column, and CM1's temperature and moisture are held to the GCM's only above
+the GCM's convection top, a height the forcing model computes on any world.\claim{R14} With the electrification of WRF-ELEC grafted in
 \autocite{mansell2010simulated,fierro2013implementation,mansell2026wrfelec}, it also separates charge and makes
 lightning. These rings and boxes were sized to fit the hardware at hand, one laptop with eight processor cores,
 and chosen on a best guess at which features would be of interest.\claim{S16} The GCM's surface stress drives
@@ -82,20 +91,35 @@ Adapting these codes to the test world meant finding two things in them: Earth v
 a model that agrees with Earth because it was set or fitted there, and defects, code that contradicts its own
 inputs, units or intent. In the four codes the Earth values have four forms: dimensional constants written into
 the code, units of time, geometry, and empirical fits and simplifications used beyond the range they were made
-for. On the paths the lunar runs take, the released codes also contain four defects, three of which produce
+for. On the paths the lunar runs take, the released codes also contain six defects. Three of them produce
 little or no error at Earth's values yet, by ExoPlaSim's own arithmetic, bias its runs that meet their
-conditions, runs of slowly rotating and tidally locked planets among them. Of the repairs made to these values
+conditions, runs of slowly rotating and tidally locked planets among them, while the other three err on Earth as well:
+CM1's simple boundary layer multiplies its mixing by the air's density in kilograms per cubic metre, ExoPlaSim
+writes into its mean output a humidity recomputed once in each output interval, the model's state being untouched,
+and SWAN reads a parameter it has left unset.\claim{H34}\claim{H42} Several of these values and defects leave a run plausible on its own; they
+were found by setting one model against another, against its own surface fluxes or against its own output, or by
+reading the code.\claim{H34}\claim{H38} Of the repairs made to these values
 and defects, most belong to three classes, which differ in the worlds they hold for. A general repair, which
 corrects a unit, applies a scaling law or a parameterization fitted over a wider range, or removes a defect,
 contains no coefficient fitted to the test world and is built to hold on another world within the limits of its
 laws; a general method holds wherever its table is computed from that world's own column, as for the curved
-geometry of a tall atmosphere; and a calibration, fitted to the reference model on columns of the test world,
-holds near those columns and must be refitted for another world. Settings, added capabilities, couplings, a
+geometry of a tall atmosphere; and a calibration, fitted to a reference on columns or states of the test world, holds near them and is refitted
+whenever the state or the world changes. Settings, added capabilities, couplings, a
 bound, a mitigation and avoidances by configuration make up the remaining changes. The class of a repair followed
 largely from the form of the Earth value it removed. Of the four forms, moreover, the fits had the largest effects on the test world's climate, effects of the order of the spreads measured among exoplanet GCMs, and every lunar climate number is therefore a conditional model result, holding given the
-scenario and the Earth values that remain. Replacing those fits
-comes first in the ensemble's further development, with a radiation scheme reduced with existing tools from the
-reference model's spectroscopy \autocite{hogan2022tool,hogan2020evaluating} and cloud calibrated against
-cloud-resolving runs of each world; runs on planets that other studies model, among them slowly rotating planets of
-\textcite{way2018climates} and the cases of the SAMOSA intercomparison \autocite{haqqmisra2022samosa}, would then
-test how far the general repairs hold.
+scenario and the Earth values that remain.
+
+Between the two atmospheric models, the rain and the upper air still differ. Forced through the whole column with
+the GCM's mean ascent, from its climate before and after the turn, CM1's boxes rain 75--84\% of the GCM's rain, little
+of it at night over the sea, when the GCM rains half of its own there, while boxes that make their own ascent rain
+about a tenth more than the GCM at a land site at 0\textdegree~E and twice its rain at sea.\claim{G21}\claim{G26}\claim{G28}
+At those two sites the two ways of forcing the boxes bracket the GCM's rain, their spread wider than the difference
+itself, whereas at a dry inland site both rain less; the boxes forced by the GCM's ascent also run 3.5--10~K colder
+at 40--60~km, where the land box making its own ascent holds within 0.15~K of the GCM's air, and no box passes the
+agreement test.\claim{G29} The ensemble's next
+steps start there. With the boxes' ascent settled, the GCM's convection would be closed toward the free troposphere
+such boxes support, PlaSim's cloud calibrated against the resolved cloud of each world, and the broadband fits
+replaced by a radiation scheme reduced with existing tools from the reference model's spectroscopy
+\autocite{hogan2022tool,hogan2020evaluating}, once that spectroscopy is checked against an independent code. Runs on planets that other studies model, among them slowly
+rotating planets of \textcite{way2018climates} and the cases of the SAMOSA intercomparison
+\autocite{haqqmisra2022samosa}, would then test how far the general repairs hold.
