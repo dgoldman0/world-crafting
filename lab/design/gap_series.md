@@ -5965,6 +5965,21 @@ the thickest cell grew by 0.660 m while ice volume across all basins declined by
 Because the ocean continued to warm at depth, the eventual thickness and extent with
 seawater in South Pole–Aitken remain open.
 
+## 50. Regional warmth during ocean adjustment, 13 December 2026
+
+In the [twenty-year freshwater control](open_moon_regional_warmth.md), low-latitude
+water exported heat in every year as the ocean gained heat at depth. Between years
+4–8 and 16–20, the highest five-year land air mean rose by 0.58 K and shifted to the
+Near-side Sea. The [regional map](../validation/open_moon_regional_warmth.svg)
+locates the largest local increase, 2.04 K, at 36° N.
+
+Across the shorter pairs with seawater, warming only the deep Near-side Sea at the
+start changed the second-year land air mean with currents by +0.002 K, compared with
++1.10 K from estimating cloud water from ascent at the warmer start. The
+[numerical record](../validation/open_moon_regional_warmth.json) separates these
+comparisons from the long freshwater adjustment. The thermal distribution after the
+coupled ocean settles remains open.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

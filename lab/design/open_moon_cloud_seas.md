@@ -145,6 +145,12 @@ The change between treatments in the circulation effect on land precipitation av
 +0.039 mm/day, while its absolute value averaged 0.505 mm/day across cells. A drainage
 calculation therefore needs a separate check on the regional precipitation field.
 
+The [regional air temperature comparison](open_moon_regional_warmth.md) uses the
+nominal 2 m diagnostic derived from the lowest layer at surface pressure. In year 62
+with currents, the ascent estimate raised this air temperature over land by 1.10 K,
+while the highest annual land air mean rose from 284.96 K to 286.09 K. The warmest
+water surface averaged 292.77 K in the ascent case, with air above it at 285.91 K.
+
 ## How the comparison was made
 
 The global surface averaged **284.032 K during year 60** in the 50 m slab calculation with

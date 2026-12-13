@@ -50,6 +50,13 @@ observation in eight of eleven cells of the northern Rozhdestvenskiy basin throu
 In the older twenty-year experiment with fresh water everywhere, total ice volume across
 the basins declined by 7.6% over the last four years while the thickest cell kept growing.
 
+In that earlier experiment, [air temperatures near the ground](open_moon_regional_warmth.md)
+rose by an average of 0.59 K over land between years 4–8 and 16–20. A land cell surrounded by the
+Near-side Sea warmed by 2.04 K while the highest five-year land mean rose by 0.58 K.
+In year 62 with southern seawater, currents and cloud water from ascent, the highest
+annual land air mean was 286.09 K. Even the warmest complete 715-hour model day over
+land averaged 286.66 K.
+
 [Rules fixed before the continuations](../validation/settled_climate_rules.json) ·
 [Numerical results and hashes](../validation/settled_climate.json) ·
 [Earlier clock test, section 34](gap_series.md)

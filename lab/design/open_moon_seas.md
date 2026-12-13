@@ -198,6 +198,12 @@ eight of eleven cells retained ice at every observation from year 2 through year
 Between the ends of years 16 and 20 the basin mean declined from 3.456 m to 3.295 m while
 the thickest cell grew from 6.552 m to 7.212 m.
 
+Throughout the twenty years with currents, [low-latitude waters](open_moon_regional_warmth.md#where-the-heat-went)
+exported heat horizontally, averaging 6.31 W/m² of water within 20° of the equator.
+Over the common years the land air mean rose by 0.53 K with currents and 0.02 K in
+isolation between years 4–8 and 14–18. The [regional map](../validation/open_moon_regional_warmth.svg)
+compares years 4–8 and 16–20 of the circulating run.
+
 ## What changed in the model
 
 Starting from the end of year 60 of the cloud phase and particle size run, the
