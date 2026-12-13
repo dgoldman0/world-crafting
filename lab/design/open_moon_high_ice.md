@@ -269,15 +269,15 @@ can preserve the integral while drying the lower atmosphere to offset an
 impossible demand aloft. In the isolated test the compensating removal below 20 km
 rose from 0.038 to 0.253 mm per 24 hours. An alternative is to limit the
 prescribed drying locally when vapour runs out and account for the unmet
-transport separately. Comparing the two on saved states would quantify
-where the water moves before testing the effects on clouds and rainfall.
+transport separately. The [comparison using reconstructed inputs](open_moon_ice_residence.md#where-the-water-correction-acts)
+quantifies the compensating removal under both treatments.
 
-The next cloud test would follow the afternoon input through deposition,
-export as snow, sedimentation and sublimation overnight in the layers near
-67 and 85 km. A measured residence time and the fraction of sky covered by
-the resulting crystals could constrain the global optical profile. The
-fraction of ice that persists remains uncertain. Both ice multipliers stay
-at one.
+The [subsequent ice budget](open_moon_ice_residence.md#how-long-suspended-ice-persists)
+estimated turnover times of 24 and 63 Earth hours near 67 and 85 km.
+Continued growth and transport sustained the cloud well beyond these
+times. Using those processes and cloud cover from one measurement day
+in the other day's radiation calculation reduced both differences, with
+the largest infrared effect near 85 km. Both ice multipliers remain at one.
 
 ## Sampling and verification
 

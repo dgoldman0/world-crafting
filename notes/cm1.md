@@ -529,9 +529,16 @@ The hourly storm statistics combine heights and simultaneous processes.
 Weighting the rescaling by thickness in double precision conserved the
 column integral in the isolated calculation, while increasing the mean
 compensating removal below 20 km from 0.038 to 0.253 mm per 24 hours.
-A test of any correction should also measure where it removes vapour and
-how much of the imposed transport the available vapour can supply.
-The lab's CM1 source remains unchanged.
+
+The [reconstruction of the actual steps](../lab/design/open_moon_ice_residence.md#where-the-water-correction-acts)
+used the logged durations and saved microphysical tendencies. Weighting by
+layer thickness conserved the original demand by removing 0.2312 of the
+0.2410 mm per 24 hours of compensation below 20 km. Limiting imposed
+drying where vapour ran out left 3.94% of the requested drying unmet.
+That approach requires reporting the unmet transport as a change in
+forcing before applying a thickness-weighted correction to residual
+deficits. The estimates describe the immediate redistribution of water
+at fixed weather. The lab's CM1 source remains unchanged.
 
 ## The simple boundary layer's density
 

@@ -10,7 +10,9 @@ on the grounds in section 2. On 13 December 2026 the lab used MITgcm as an ocean
 [Section 51](#51-ocean-models-and-the-atmospheric-comparison) relates those results to the proposed
 atmospheric tests in section 1. The [reassessment at the original sites](open_moon_agreement.md)
 follows in section 52. The [Near-side Sea comparison](open_moon_matched.md)
-in section 53 led to the [high ice study](open_moon_high_ice.md) in section 54.
+in section 53 led to the [high ice study](open_moon_high_ice.md) in section 54
+and the [water budget and ice turnover estimates](open_moon_ice_residence.md)
+in section 55.
 Further runs depend on the stages and ports named below and on the
 author's direction (`PLAN.md`, "Decisions").
 
@@ -6077,11 +6079,32 @@ its vapour in the morning and after midnight, with a possible influence on
 later weather. The [water budget](../../notes/cm1.md#water-conservation-on-unequal-layers)
 identifies a source of error on layers of unequal thickness.
 
-The next comparison should test how conserving water redistributes the
-prescribed drying, then measure the formation and loss of high ice [prop].
-The results concern one site with a prescribed sea temperature of 293.175 K.
-The response of the coupled climate and the independent Earth test in
-section 51 remain open.
+## 55. Vapour conservation and high ice turnover
+
+In the [reconstruction from saved fields](open_moon_ice_residence.md),
+weighting the vapour correction by layer thickness restored the original
+column budget by removing 95.9% of the compensating water below 20 km.
+Limiting the prescribed drying locally left 0.241 mm per 24 hours of
+unmet demand, which requires a separate entry in the forcing budget.
+The sampled air near 85 km had positive or zero vapour before correction
+throughout, and the immediate difference in ice growth between the two
+treatments was small. Changes to subsequent convection remain open.
+
+Above 58.79 km the estimated turnover time of suspended ice was 35 Earth
+hours. With continuing growth and transport the mass took 99–102 hours
+to fall to half its afternoon peak. Using the earlier measurement day's
+growth, transport and cover in the two layers near 67 and 85 km reduced
+the next day's differences in sunlight absorbed by the sea and infrared
+escape by 75% and 94%. With the same storm estimates of loss time, the
+prescribed vapour supply, estimated growth fractions and ExoPlaSim's own
+cloud cover, the reductions were 37% and 32%.
+
+The comparison favours more persistent upper ice in ExoPlaSim at this
+site, especially near 85 km. Both days used the same circulation and a
+prescribed sea temperature of 293.175 K. The local comparison can pause
+with both ice factors at one. Independent tests of cloud growth and area,
+the response of the coupled climate and the Earth comparison in section
+51 remain open.
 
 ## First steps, at the author's word [prop]
 
