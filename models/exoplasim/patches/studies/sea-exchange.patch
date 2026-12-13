@@ -1,0 +1,124 @@
+--- a/plasim/src/icemod.f90
++++ b/plasim/src/icemod.f90
+@@ -479,3 +479,4 @@
+       real :: zsnowold(NHOR),zcflux(NHOR)
+-      real :: zicedold(NHOR)
++      real :: zicedold(NHOR),zsw(NHOR)
++      logical, save :: exchange,ice_budget,first_ice_call=.true.
+ !
+@@ -513,2 +514,10 @@
+       xswfl(:)=pswfl(:)
++      if (first_ice_call) then
++       inquire(file='ocean.mode',exist=exchange)
++       inquire(file='thin_ice.fix',exist=ice_budget)
++       ice_budget=ice_budget.or.exchange
++       if (ice_budget.and.mypid==NROOT) write(nud,*) 'Sea ice heat correction active'
++       first_ice_call=.false.
++      end if
++      zsw=0.
+       xpme(:)=ppme(:)
+@@ -587,2 +596,3 @@
+       call mkcflux
++      if (ice_budget) call sea_ice_flux(zsw)
+ !
+@@ -882,2 +892,7 @@
+       end where
++      if (exchange) then
++       where (xls<0.5)
++        cpme=cpme-(xsnow-zsnowold+(xiced-zicedold)*CRHOI/1000.)/xdt
++       end where
++      end if
+       naccuo=naccuo+1
+@@ -895,3 +910,3 @@
+        call oceanstep(xicec,xiced,cheat,cpme,croff,ctaux,ctauy,cust3    &
+-     &               ,csnow,xsst,xmld,xoheat,xcliced2)
++     &               ,csnow,xsst,xmld,xoheat,xcliced2,zsw,ncpl_ice_ocean)
+        xoflux(:)=xoheat(:)
+@@ -954,2 +969,16 @@
+       end subroutine icestep
++
++      subroutine sea_ice_flux(psw)
++      use icemod
++      implicit none
++      real, intent(out) :: psw(NHOR)
++      if (nsnow/=1 .or. ntskin/=1 .or. nseaice/=1 .or. nice/=1 .or. nfluko/=0) error stop 'ice settings'
++!     On thin ice skintemp already sets xqmelt=xheat. Subsnow
++!     spends it on snow first, adding only the remainder to xcflux.
++      where (xiced>0. .and. xiced<xmind) xcflux=0.
++!     At freezing mkice consumes the incoming heat before the water
++!     step. Any melt surplus enters the uppermost water layer.
++      psw=0.
++      where (xiced<=0. .and. xsst>TFREEZE) psw=xswfl
++      end subroutine sea_ice_flux
+
+--- a/plasim/src/oceanmod.f90
++++ b/plasim/src/oceanmod.f90
+@@ -354,3 +354,3 @@
+       subroutine oceanstep(picec,piced,pheat,ppme,proff,ptaux,ptauy     &
+-     &                    ,pust3,psnow,psst,pmld,piflux,pcliced)
++     &                    ,pust3,psnow,psst,pmld,piflux,pcliced,psw,kinterval)
+       use oceanmod
+@@ -360,2 +360,5 @@
+       real :: psst(NHOR),pmld(NHOR),piflux(NHOR),pcliced(NHOR)
++      real :: psw(NHOR)
++      integer :: kinterval
++      logical, save :: external_sea, first_exchange=.true.
+       real :: psnow(NHOR)                        ! snow only used for lsg
+@@ -456,3 +459,12 @@
+ !
+-      call mksst
++      if (first_exchange) then
++       inquire(file='ocean.mode',exist=external_sea)
++       first_exchange=.false.
++      end if
++      if (external_sea) then
++       if (kinterval/=1) error stop 'sea coupling interval'
++       call sea_step(psw)
++      else
++       call mksst
++      end if
+ !
+@@ -1398 +1410,43 @@
+
++
++! An external ocean on one process uses the same water mask and step.
++! Heat and water are positive down, stresses east and north. The ice
++! model takes the opposite of the heat used to restore freezing water.
++      subroutine sea_step(psw)
++      use oceanmod
++      implicit none
++      real, intent(in) :: psw(NHOR)
++      real :: local(NHOR,8), fields(NLON*NLAT,8)
++      real :: reply(NLON*NLAT,2), returned(NHOR,2)
++      integer, save :: tick=0, sender, receiver
++      integer :: got
++
++      local(:,1)=yheat
++      local(:,2)=psw
++      local(:,3)=ypme+yroff
++      local(:,4)=ytaux
++      local(:,5)=ytauy
++      local(:,6)=yiced
++      local(:,7)=ysst(:,1)
++      local(:,8)=yls
++      call mpgagp(fields,local,8)
++      tick=tick+1
++      if (mypid==NROOT) then
++        if (tick==1) then
++          if (dtmix/=1800. .or. TFREEZE/=273.15 .or. nocean/=1 .or. nlsg/=0 .or. nfluko/=0 &
++              .or. NLON/=64 .or. NLAT/=32 .or. storage_size(dtmix)/=64) error stop 'invalid sea exchange'
++          open(newunit=sender,file='air.pipe',form='unformatted',access='stream',action='write',status='old')
++          open(newunit=receiver,file='sea.pipe',form='unformatted',access='stream',action='read',status='old')
++          write(nud,*) 'Sea exchange active',dtmix
++        end if
++        write(sender) tick,fields
++        flush(sender)
++        read(receiver) got,reply
++        if (got/=tick) error stop 'ocean tick'
++      end if
++      call mpscgp(reply,returned,2)
++      where (yls<0.5)
++        ysst(:,1)=returned(:,1)
++        yiflux=returned(:,2)
++      end where
++      end subroutine sea_step

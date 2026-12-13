@@ -1,0 +1,18 @@
+--- a/model/src/forward_step.F
++++ b/model/src/forward_step.F
+@@ -538,6 +538,7 @@
+ #endif
+       CALL TIMER_START('LOAD_FIELDS_DRIVER  [FORWARD_STEP]',myThid)
+       CALL LOAD_FIELDS_DRIVER( myTime, myIter, myThid )
++      CALL SEA_EXCHANGE( .TRUE., myIter, myThid )
+       CALL TIMER_STOP ('LOAD_FIELDS_DRIVER  [FORWARD_STEP]',myThid)
+
+ C--   Call Bulk-Formulae forcing package
+@@ -1177,6 +1178,7 @@
+       ENDIF
+ #endif /* HAVE_SIGREG */
+
++      CALL SEA_EXCHANGE( .FALSE., myIter, myThid )
+ C--   Do IO if needed.
+       CALL TIMER_START('DO_THE_MODEL_IO     [FORWARD_STEP]',myThid)
+       CALL DO_THE_MODEL_IO( modelEnd, myTime, myIter, myThid )

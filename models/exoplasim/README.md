@@ -2284,6 +2284,38 @@ evaluates the fitted fractions on fresh CM1 columns. These are diagnostic inputs
 calibrated for the Open Moon's level set and cloud population. Applying the tables
 to other pressure grids or cloud regimes requires a new assessment.
 
+<a id="sea-exchange"></a>
+## Sea exchange and thin ice (optional study following the cloud trials)
+
+Apply [the sea patch](patches/studies/sea-exchange.patch) at the same
+source root with `patch -p1 -F0`. With both activation files absent,
+the original ocean and ice routines operate as before. A file named
+`thin_ice.fix` activates only the heat correction. Between zero and
+the 0.10 m ice skin threshold the skin calculation assigns the full
+atmospheric heat flux to melt. The snow calculation already adds the
+unused balance to conduction. Clearing the duplicate conductive input
+before the snow calculation counts the flux once. This path requires
+interactive ice with skin temperature, snow and zero flux correction.
+
+A file named `ocean.mode` activates the same correction and exchanges
+fluxes with [MITgcm](../mitgcm/README.md). Its contents select open
+basins (0) or isolated water columns (1). The study uses the 64 by 32
+grid, 64-bit reals, a 1,800 s exchange interval, one ice calculation
+per step, fresh water freezing at 273.15 K, and zero flux correction.
+Shortwave penetrates only through open water above freezing. When
+the ice routine uses incoming heat to change phase, the remaining
+heat enters the top layer. Changes in snow and ice water equivalent
+enter the ocean's liquid water supply. The atmosphere's field 110
+retains the nominal slab depth. Use the ocean temperature profiles
+for the actual mixing diagnosis.
+
+The [native heat test](check_ice.f90) drives the patched routines at
+both signs of 20 W/m², with a separate snowmelt case and a check of
+solar penetration across the ice threshold. The incoming flux at
+5 cm of ice drove melting and freezing at 40 W/m² in the original
+routines and 20 W/m² with the correction. The maximum corrected
+residual was below 3 × 10⁻¹³ W/m² in the six test conditions.
+
 ## Level sets (no source change)
 
 PlaSim reads its half levels from the namelist under `NEQSIG` −1 (`SIGH`; `plasim.f90`, `initpm`), so a level

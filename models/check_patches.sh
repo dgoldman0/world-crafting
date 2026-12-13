@@ -5,7 +5,7 @@
 #
 #   models/check_patches.sh [UPSTREAM_DIR]      # default: ./upstream (ignored by Git)
 #
-# UPSTREAM_DIR holds the files named in models/pins.sha256: the ExoPlaSim, CM1, SWAN and SWASH archives
+# UPSTREAM_DIR holds the files named in models/pins.sha256: the MITgcm, ExoPlaSim, CM1, SWAN and SWASH archives
 # and WRF-ELEC's three files under wrf4-elec/. A missing file is reported as BLOCKED, never skipped silently.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -31,9 +31,20 @@ apply_series() {   # apply_series <patch-dir-root> <series-file>...
     done
 }
 
+echo "== MITgcm checkpoint69s"
+if [ -e "$UP/MITgcm-fef697a5-seas.tar.gz" ]; then
+    ( cd "$TMP" && tar -xzf "$UP/MITgcm-fef697a5-seas.tar.gz" model/src/forward_step.F pkg/ggl90/ggl90_calc.F \
+      && patch -p1 -F0 --quiet < "$HERE/mitgcm/forward_step.patch" \
+      && patch -p1 -F0 --quiet < "$HERE/mitgcm/wind.patch" \
+      && echo "0b963c53faf424076b19ba55b200846be86521bcc88278e2402847aa2fa1fb00  pkg/ggl90/ggl90_calc.F" | sha256sum -c --quiet - \
+      && echo "c6bd397a87bee5fb456a1ed315577d44582e17de1df801976ad1aaea34dd6cf3  model/src/forward_step.F" | sha256sum -c --quiet - ) \
+      && echo "ok  MITgcm sea exchange calls" || fail "MITgcm sea exchange"
+fi
+
 echo "== ExoPlaSim 3.4.2"
 if [ -e "$UP/exoplasim-3.4.2.tar.gz" ]; then
     mkdir -p "$TMP/exo" && tar -xzf "$UP/exoplasim-3.4.2.tar.gz" -C "$TMP/exo" \
+        exoplasim-3.4.2/exoplasim/plasim/src/oceanmod.f90 exoplasim-3.4.2/exoplasim/plasim/src/icemod.f90 \
         exoplasim-3.4.2/exoplasim/plasim/src/radmod.f90 exoplasim-3.4.2/exoplasim/plasim/src/rainmod.f90 \
         exoplasim-3.4.2/exoplasim/plasim/src/fluxmod.f90 exoplasim-3.4.2/exoplasim/plasim/src/plasimmod.f90 \
         exoplasim-3.4.2/exoplasim/plasim/src/outmod.f90 exoplasim-3.4.2/exoplasim/plasim/src/plasim.f90
@@ -45,8 +56,11 @@ if [ -e "$UP/exoplasim-3.4.2.tar.gz" ]; then
       && patch -p1 -F0 --quiet < "$HERE/exoplasim/patches/studies/cloud-phase.patch" \
       && echo "09a9438fa20a6d97961b4bdd1965e96ab6e568b8eeb90bf9d37e3e1c2a0edee9  plasim/src/radmod.f90" | sha256sum -c --quiet - \
       && patch -p1 -F0 --quiet < "$HERE/exoplasim/patches/studies/cloud-column.patch" \
-      && echo "97117e177db4bdb03640eb59a3a08693408ff62992e376f4ba80dfd5acbe54e2  plasim/src/radmod.f90" | sha256sum -c --quiet - ) \
-      && echo "ok  patches 01-10 give the deployed copy, and the series of $(wc -l < "$TMP/exo.series") and both optional cloud trials give their expected sources" \
+      && echo "97117e177db4bdb03640eb59a3a08693408ff62992e376f4ba80dfd5acbe54e2  plasim/src/radmod.f90" | sha256sum -c --quiet - \
+      && patch -p1 -F0 --quiet < "$HERE/exoplasim/patches/studies/sea-exchange.patch" \
+      && echo "04fe7b78550510246570d080e15dbf936062c5cc717d2614d41c8b72126b322f  plasim/src/oceanmod.f90" | sha256sum -c --quiet - \
+      && echo "8fa96d9e52c80c4d9735b0c09004070ae0050a3b57dfef2c99b7c6d96841f168  plasim/src/icemod.f90" | sha256sum -c --quiet - ) \
+      && echo "ok  patches 01-10 give the deployed copy, and the series of $(wc -l < "$TMP/exo.series") and the optional cloud and sea trials give their expected sources" \
       || fail "ExoPlaSim series"
 fi
 
