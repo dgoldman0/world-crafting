@@ -260,6 +260,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   one-year perturbations in year 62 for clouds and biological crust from the coupled year-61 state. Heat storage
   above and below 243 m is tracked separately, simulations run on the compute machine, the separate CM1 thermodynamic
   precision trial is suspended, and multidecadal cycle searches wait for a specific question and stopping criterion.
+- That paired sea comparison completed on 13 December 2026 (`lab/design/open_moon_seas.md`,
+  `lab/validation/open_moon_seas.json`, `lab/design/gap_series.md` section 46). In year 62, basin circulation
+  narrowed local water temperature range from 4.31 to 2.88 K while widening local land range from 16.83 to 18.53 K,
+  cooled the global surface from 10.94 to 8.66 °C, and sent +36.44 W/m² per unit wet area into water below 243 m
+  (64.3% in the large near-side basin and 20.7% in South Pole–Aitken) from the cold 4.50 °C initial deep profile,
+  leaving early cooling mixed with initial-profile adjustment. Seawater in South Pole–Aitken left that basin
+  0.82 °C warmer (12.01 against 11.19 °C) and raised the global mean by 0.12 °C relative to the circulating
+  freshwater control, while year-62 perturbations moved global surface temperature to 9.126 °C under the revised
+  cloud-water estimate, 8.730 °C under dark biological crust, and 8.486 °C under pale crust.
 - The lab's work runs in the five blocks of "The sequence", in that order (11 November 2026).
 - The machinery of the lab's stages 3 to 7 is built as a thin path first, the least of each stage that runs one GCM
   run and one CM1 box under the lab's own bookkeeping, and widened afterwards (11 November 2026).
@@ -2093,16 +2102,17 @@ each stage and a full editorial review to close, each recorded in `paper/review/
 | `next.tex` 3–32 | The open items in order: convection's closure, the upper air's temperature, cloud from CM1's resolved cloud, the reduced radiation scheme | Ready |
 | `next.tex` 71–85 (N03) | The tables' edge computed at 0.002–0.003 K/day, with the shield's spectrum for RRTMG a next step; the raindrop limits applied | Ready |
 | `reach.tex` | Surface water that turns a body, and the lab's orientation check | The orientation check (block 2) |
-| The section before `conclusions.tex`, "Changes from the first version" (`changes.tex`) | What the first version stated and what version 2 states, side by side (below) | Drafted (paper branch c7f0465); for the author's reading |
+| The section before `conclusions.tex`, "Changes from the first version" (`changes.tex`) | What the first version stated and what version 2 states, side by side (below) | Drafted (paper branch b272157, integrated on main); for the author's reading |
 | `availability.tex` | Terluna's commit for version 2 beside 186b294; the AI-use statement checked against version 2's work | Last |
 
 **The new section.** "Changes from the first version" tells a reader how the paper changed, whether the reader
 comes from the first version or reads the second first. A table sets the two versions' statements side by side:
 CM1's longwave against the reference model, its forcing from the GCM, the count of defects in the released codes,
 the two models as run, the design case, the rain in CM1 against the GCM, the air near the ground, RRTMG beyond its
-tables and the order of the next steps. Two paragraphs follow, on what version 2 adds and on what stands under a
-condition or is withdrawn. The section is the paper's summary of its own changes; an account of how the models were
-refined, which the section held until 11 November, belongs to the notes.
+tables and the order of the next steps. Six paragraphs follow, setting out what is understood differently across the
+GCM–CM1 tie, the GCM's lower-air Earth values, the audit of CM1, the turned 301 K scenario, the six-defect inventory,
+and the reordered work ahead. The section is the paper's summary of its own changes; an account of how the models
+were refined, which the section held until 11 November, belongs to the notes.
 
 **Realignment before release.** Version 2 waits on CM1 runs with the density fix, the gust at lunar gravity, the
 raindrop limits and the whole-column forcing on the turned design years: the 45° N ring for Figure `fig_gap`, and a
@@ -2242,3 +2252,10 @@ the root README's "Where current understanding differs from the paper" then list
 - `models/check_patches.sh` orders the files it hashes by the caller's locale, so its CM1 digests change under the C
   locale; the lab's builds pin en_US.UTF-8 meanwhile. The script and its digest files move to the C locale in a change
   of their own.
+- From the 11–13 December full-light cloud, surface, and basin-sea studies (`lab/design/open_moon_transport.md`,
+  `lab/design/open_moon_columns.md`, `lab/design/open_moon_seas.md`): separating initial deep-water temperature
+  profile sensitivity from circulation cooling in the large near-side basin (which accounted for 64.3% of year-62
+  deep uptake below 243 m); adding local salinity-dependent freezing points and a salt-ice budget before running saline
+  basins that cool to 0 °C; verifying full dynamical water budgets, cloud boundary fluxes, and grid/step sensitivity
+  for the optional CM1 NSSL joint-transport patches; and leaving multidecadal cycle searches until a specific
+  question and stopping criterion are stated.
