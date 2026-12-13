@@ -45,8 +45,16 @@ than its text and figures report, so that the 10⁹-year lifetime meets 273 K at
 the square of the sound speed taken as 4/3 kT/m, near water vapour's adiabatic value, the computed lifetimes fall
 within 6.4 K of Figure 3's ([../../notes/waterworlds.md](../../notes/waterworlds.md), 2026-10-19).
 
+In the [steam comparison of 13 December 2026](steam_boundary.md), the
+emitting area grew by 26.5% as the surface warmed from 350 to 598 K on a
+world of 0.12 Earth masses. Over the same interval the area absorbing
+starlight grew by 18.9%, so the stellar flux needed for radiative balance
+alone increased by 6.4%. The original and shorter columns both exceeded
+the 1.5% tolerance for the emitting area at 500, 550 and 598 K. The
+separate comparison of water line lists on PyRADS profiles met the 3% criterion.
+
 The authors published no code or data tables with the paper, so stage 9 compares with its stated numbers and the
-curves of its Figures 3 to 5. They set aside carbon dioxide's cycling, ocean chemistry and three-dimensional
+curves of its Figures 2 to 5. They set aside carbon dioxide's cycling, ocean chemistry and three-dimensional
 dynamics, treat clouds through the albedo alone and the stars as blackbodies, and name more detailed escape and
 three-dimensional cloud models as further work (Sections 2.1, 2.3, 4.1 and 4.3).
 

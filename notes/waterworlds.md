@@ -428,10 +428,13 @@ The paper's spectral grid gives the same emitting factors as well. `sampling.py`
 for Figure 2's world at Schaefer and colleagues' 5,000 points from 1 cm⁻¹ to five times the Wien peak, taken as the
 peak of the Planck curve in wavenumber, 1.96 cm⁻¹ per kelvin, and its emitting factors stayed within 0.0004 of those
 on the lab's bands at every temperature (`products/steam-sampling/f37063474887d1a3/
-sampling.json`). One candidate remains untested, the model's top: Schaefer and colleagues ran 30 layers up to 1 Pa,
-where the lab's column runs to 0.01 Pa, and a top at 1 Pa caps the heights of the strongest lines' cores, which would
-lower the emitting factor more than the absorbing one, and most at high temperatures, as Figure 2's differences run.
-The test takes a few minutes on one core from the cache and waits for machine time.
+sampling.json`). Schaefer and colleagues used 30 layers up to 1 Pa. The lab's column
+extends to 0.01 Pa. The [pressure test](../lab/design/steam_boundary.md#changing-the-upper-boundary)
+isolated the upper boundary by removing the highest 20 layers while
+preserving the grid at pressures of 1 Pa and above. At 598 K the lower
+top reduced the effective emission height by 12.5 m and the absorption
+height by 354 m. The maximum excess emitting area fell from 2.0910% to 2.0905%,
+leaving the same three temperatures outside the 1.5% limit.
 
 On this table the acceptance check (`products/steam-comparison/b57e618e9da365c7/comparison.json`) passes three of
 its four rows:
@@ -448,17 +451,29 @@ Figure 4's 273 K contours from 1.3 to 1.5 m/s², where the escape is weakest, an
 values the escape sets, to which the lab's figures give a number, fall outside the paper's, by up to 32%. Stage 9's
 check therefore fails on Figure 2's emitting factor alone.
 
-The check on the radiative–convective column's own columns passes (`products/hitemp-column-check/88a4ac0336d0d3aa/
-check.json`): with HITEMP2010's lines, the columns' outgoing longwave stands 0.08 to 0.23% above that with the
-column's own, HITRAN2020's, at every temperature and at both gravities, against 3%. The rebuilt columns themselves
-give 1.1 to 4.0% more outgoing longwave than the validation records on PyRADS's profiles, because PyRADS builds its
-columns otherwise. PyRADS (Koll and Cronin 2018, MIT licence), checked out at the validation's commit c0a8647 in
-`/media/projectspace/world-crafting-research/external/PyRADS`, saturates its air over liquid water at every
-temperature, by a Clausius–Clapeyron curve of constant latent heat, where the column saturates over ice below
-273.16 K, so that its stratosphere holds 2.2 to 2.8 times the water at 250 to 360 K, by the two columns' levels as
-`column_check` builds them; its dry air is Earth's; and its 60 levels stop at 10⁻⁴ of the surface's pressure, 10 to
-17 Pa. `column_check.py --pyrads` runs the check on PyRADS's own columns, built
-by its own code; that run, about two hours on six processes, waits for machine time.
+On the earlier 91-layer reconstruction, HITEMP2010 gave 0.08–0.23%
+more outgoing infrared radiation than HITRAN2020 at both gravities,
+within the 3% tolerance. The lab product
+`products/hitemp-column-check/88a4ac0336d0d3aa/check.json` also records
+a 1.1–4.0% excess over the archived HITRAN2020 results on PyRADS profiles.
+
+The two sets of profiles differ in the dry air, the saturation law and
+the pressure grid. PyRADS (Koll and Cronin 2018, MIT licence, version
+`c0a8647`) uses terrestrial dry air and saturation over liquid water with
+constant latent heat. The reconstruction uses nitrogen and saturation
+over ice below 273.16 K. At 250 K the two saturation pressures are
+98.05 and 76.01 Pa respectively. The 60 PyRADS levels extend to one
+ten-thousandth of surface pressure. Only the five profiles from 250 to
+340 K reach the 200 K stratosphere. At 360 K the grid ends at 214.26 K,
+so a comparison of water content in the 200 K stratosphere excludes
+that case.
+
+On 13 December 2026 the [calculation on PyRADS profiles](../lab/design/steam_boundary.md#water-absorption-on-matched-atmospheric-profiles)
+used `column_check.py --pyrads`. The lab's HITRAN2020 fluxes differed from
+the archived lab values by at most 0.0501 W/m². Replacing HITRAN2020 with
+HITEMP2010 on the same profiles changed the flux by at most 0.246%
+across six surface temperatures and two gravities. The independent PyRADS
+fluxes in the validation record use different absorption data.
 
 ## Limits
 
@@ -487,6 +502,9 @@ by its own code; that run, about two hours on six processes, waits for machine t
 ## Room for improvement
 
 - The sound speed of the authors' calculation, from their code or their word.
-- Figure 2's factors with the column's top at 1 Pa, and the check on PyRADS's own columns, both waiting for machine
-  time (above).
+- The conversion of pressure to altitude in Figure 2. One test would use
+  the saturated vapour densities available in `balance.py` to calculate
+  the thickness of the warm layers, keeping the pressure grid and optical
+  depths fixed. This would measure a sensitivity of the lab's calculation.
+  The original authors' treatment of density remains uncertain.
 - A real-gas density of saturated steam at the surface.
