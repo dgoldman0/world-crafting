@@ -178,6 +178,10 @@ to both reflectivity and atmospheric thickness. It leaves open
 whether the actual ocean finds an equilibrium within the table,
 and the table supplies no temperatures above 600 K.
 
+The [clear-sky calculation](steam_reflection.md) replaces the fixed
+20% with reflection by steam and a smooth ocean, then compares
+the resulting temperatures under the two stellar spectra.
+
 ## Spectra and numerical controls
 
 The [spectral inputs](steam_molecules.md) extend through 206.64 nm

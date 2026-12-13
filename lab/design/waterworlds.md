@@ -118,8 +118,17 @@ products may recombine, and some water could escape intact.
 Reducing escape cooling at fixed albedo warms the ocean. At 0.95
 astronomical units the temperature rises from 466 K at the fitted
 rate to 502 K at zero escape. An albedo increase from 0.2000 to
-0.2068 would offset the difference. The effect of reflection
-therefore deserves a separate test.
+0.2068 would offset the difference.
+
+In the [reflection calculation](steam_reflection.md), a smooth ocean
+under clear steam reflects 5.6% of the incident sunlight back to
+space at 310 K and 18.8% at 440 K, using the solar reference
+spectrum with free scattering from 200 to 333 nm. At one astronomical
+unit with the earlier radiative areas and zero escape cooling,
+the ocean balances at 378 K. This comparison replaces the assumed
+cloud contribution along with the rest of the prescribed albedo.
+The additional net cooling needed to keep this case at 310 K is
+50 W/m² per unit ocean area.
 
 ## The worlds
 

@@ -562,6 +562,15 @@ albedo 0.20, reducing escape cooling from its fitted value to zero
 warms the 0.95 astronomical unit ocean by 36 K, whereas a change
 in albedo of 0.0068 could offset that warming.
 
+With the same atmospheric areas and zero escape cooling, the
+[clear steam columns](../lab/design/steam_reflection.md) at one
+astronomical unit balance at 366 K under a 5,772 K blackbody and
+378 K under the solar reference spectrum, compared with 310 K
+at fixed albedo 0.20. Both clear cases use a smooth ocean, free
+scattering at 200–333 nm and absorption by water at longer
+wavelengths. The cloud contribution to the net energy budget is
+still unknown.
+
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below
