@@ -169,6 +169,12 @@ at initialization. Sensitivity to those choices, to unresolved mixing and to lon
 adjustment remains open. The [circulation model](open_moon_seas.md#where-the-salt-is)
 also omits tides, mobile ice and the effect of surface currents on the relative wind.
 
+The [paired change in cloud water](open_moon_cloud_seas.md) tested this comparison from
+the warmer deep profile. In year 62, estimating cloud water from ascent warmed both ocean
+modes by 1.03 K, while the upper 243 m in the circulating ocean lost 7.90 W/m² less heat.
+This difference in storage makes the time evolution of the heat budget a useful check
+alongside the annual surface temperature.
+
 ## Numerical checks and records
 
 The new pair reused the two original executables and the same year-60 atmospheric restart.

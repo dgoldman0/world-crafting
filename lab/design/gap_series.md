@@ -5934,6 +5934,23 @@ surface heating over 97.2% of water area, compared with 70.7% of land for precip
 by depth and local redistribution. The two years measure adjustment to circulation and the chosen profile,
 leaving coupled equilibrium and sensitivity to other initial states open.
 
+## 48. Cloud water and basin circulation, 13 December 2026
+
+With the same atmosphere and the warmer deep profile from section 47, the
+[paired comparison of cloud water estimates](open_moon_cloud_seas.md) changed only the
+water amount supplied to radiation. In year 62 the ascent estimate raised the global
+surface mean by 1.03 K in each ocean mode, to 285.16 K over isolated columns and 282.92 K
+with currents. The difference of 2.24 K between ocean modes includes 1.24 K from cooling
+on land, where daily lows declined more than highs. Over water, highs declined more and
+the daily range narrowed under both cloud treatments.
+
+With currents, the upper 243 m lost 8.57 W/m² under the reference treatment and 0.67 W/m²
+under the ascent estimate. Deeper water gained 32.22 and 30.21 W/m² respectively. The
+[numerical record](../validation/open_moon_cloud_seas.json) separates these two years of
+adjustment from an earlier all-freshwater pair in which the surface contrast narrowed
+from 3.24 K in year six to 2.16 K in year eighteen. The eventual contrast with seawater
+in South Pole–Aitken remains open.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

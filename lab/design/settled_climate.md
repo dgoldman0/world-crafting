@@ -36,6 +36,15 @@ temperature range over water from 4.31 to 2.88 K compared with isolated water co
 corresponding range fell from 4.33 to 2.83 K. Both circulating oceans continued to absorb heat at
 depth, so the longer temperature means above apply to the prescribed 50 m mixed layer.
 
+The [paired cloud water comparison](open_moon_cloud_seas.md) began with this same warmer
+deep profile and the atmosphere from the end of year 60, when the global surface had averaged
+284.03 K. In year 62 the surface averaged 284.13 K in isolated columns and 281.89 K with
+currents under reference cloud water. Estimating that water from ascent warmed both by 1.03 K,
+to 285.16 and 282.92 K respectively. The 2.24 K difference between ocean modes therefore
+persisted across the cloud treatments, even as the upper 243 m with currents lost 8.57 W/m²
+of water area under reference clouds and only 0.67 W/m² under the ascent estimate. The
+corresponding coupled equilibrium temperatures remain open.
+
 [Rules fixed before the continuations](../validation/settled_climate_rules.json) ·
 [Numerical results and hashes](../validation/settled_climate.json) ·
 [Earlier clock test, section 34](gap_series.md)
