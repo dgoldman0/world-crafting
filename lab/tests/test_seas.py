@@ -136,3 +136,78 @@ def test_native_ice_heat_and_penetration(tmp_path):
     subprocess.run(['gfortran', '-fdefault-real-8', '-fcheck=all', '-ffunction-sections', '-Wl,--gc-sections',
                     'resmod.f90', 'icemod.f90', src/'check_ice.f90', '-o', 'ice_test'], cwd=work, check=True)
     subprocess.run([work/'ice_test'], cwd=work, check=True)
+
+
+def test_salinity_dumps_and_freezing_guard(tmp_path):
+    b = np.zeros((32, 64), dtype=int)
+    b[0, 8] = 1
+    b[30, 5] = 2
+    h = (b > 0)*75.
+    t = np.ones_like(h)*8.
+    salt = (b == 2)*35.
+    with pytest.raises(ValueError, match='salinity'):
+        seas.grid_inputs(tmp_path, h, b, t, salinity=-salt)
+    with pytest.raises(ValueError, match='salinity'):
+        seas.grid_inputs(tmp_path, h, b, t, salinity=np.ones_like(h))
+    with pytest.raises(ValueError, match='freezing'):
+        seas.grid_inputs(tmp_path, h, b, t*0., salinity=salt)
+    seas.grid_inputs(tmp_path, h, b, t, salinity=salt)
+    raw = np.fromfile(tmp_path/'salt.bin', '>f8').reshape(15, 34, 64)
+    assert np.all(raw[:, 2, 5] == 35.)
+    assert np.count_nonzero(raw) == 15
+    with pytest.raises(ValueError, match='salinity'):
+        seas.configure(tmp_path, 0)
+    with pytest.raises(ValueError, match='intervals'):
+        seas.configure(tmp_path, 1, saline=True)
+    with pytest.raises(ValueError, match='intervals'):
+        seas.configure(tmp_path, 0, 144, saline=True)
+    seas.configure(tmp_path, 143, 143, saline=True)
+    data = (tmp_path/'data').read_text()
+    assert 'nIter0=143' in data and 'nTimeSteps=143' in data
+    assert "hydrogSaltFile='salt.bin'" in data and 'dumpFreq=257400.' in data
+    sea = Exchange(np.zeros((17, 32, 64)), np.zeros((1, 11, 32, 64)),
+                   np.zeros((1, 17, 32, 64)))
+    sea.mean[:, 9, 30, 5] = 5.
+    sea.state[:, 2:, b > 0] = 5.
+    sea.initial[2:, b > 0] = 5.
+    raw.tofile(tmp_path/'S.0000000143.data')
+    end = sea.salinity(tmp_path, 0, salt > 0)
+    assert np.all(end[0, :, 30, 5] == 35.) and end[0, 0, 0, 8] == 0.
+    raw.tofile(tmp_path/'S.0000000286.data')
+    np.testing.assert_array_equal(sea.salinity(tmp_path, 143, salt > 0), end)
+    with pytest.raises(ValueError, match='salt escaped'):
+        sea.salinity(tmp_path, 0, b == 1)
+    for field in (7, 10):
+        sea.mean[:, field, 30, 5] = 1.e-12
+        with pytest.raises(ValueError, match='freezing'):
+            sea.salinity(tmp_path, 0, salt > 0)
+        sea.mean[:, field, 30, 5] = 0.
+    sea.state[0, 2, 30, 5] = 0.
+    with pytest.raises(ValueError, match='freezing'):
+        sea.salinity(tmp_path, 0, salt > 0)
+
+
+def test_mixed_depth_uses_the_salt_gradient():
+    t = np.ones((2, 3, 1, 1))*10.
+    h = np.ones((3, 1, 1))*4.
+    salt = np.ones_like(t)*35.
+    salt[0, 0] -= .2
+    np.testing.assert_array_equal(mixed_depth(t, h, salinity=salt).ravel(), [4., 12.])
+    np.testing.assert_array_equal(mixed_depth(t, h).ravel(), [12., 12.])
+    with pytest.raises(ValueError, match='salinity'):
+        mixed_depth(t, h, salinity=salt[:1])
+
+
+def test_salt_inventory_accounts_for_storage_and_partial_bottom():
+    sea = Exchange(None, None, np.zeros((3, 4, 1, 2)))
+    h = np.array([[[4., 4.]], [[1., 6.]]])
+    weight = np.array([[2., 1.]])
+    sea.state[:, 1, 0] = [[5., 10.], [5.5, 9.], [5., 10.]]
+    sp = np.full((3, 2, 1, 2), 35.)
+    # In the first column a freshening of the upper layer offsets a
+    # salinity increase four times as large in the partial bottom cell.
+    sp[1, :, 0, 0] = [34., 39.]
+    sp[2] = 34.
+    np.testing.assert_allclose(sea.salt_inventory(sp, h, weight), [700., 700., 680.])
+    with pytest.raises(ValueError, match='wet'):
+        sea.salt_inventory(sp, h*0., weight)

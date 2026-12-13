@@ -98,7 +98,7 @@ def edges():
     return np.r_[-89.8, -89.4, interior, 89.4, 89.8]
 
 
-def grid_inputs(folder, depth, basin, temperature, columns=False):
+def grid_inputs(folder, depth, basin, temperature, columns=False, *, salinity=None):
     """Ocean binary files use the compiler's big-endian convention, longitude fastest."""
     wet = basin > 0
     if (depth.shape != (32, 64) or not np.array_equal(depth > 0, wet)
@@ -109,6 +109,14 @@ def grid_inputs(folder, depth, basin, temperature, columns=False):
     def field(name, values):
         np.pad(values[..., ::-1, :], [(0, 0)]*(values.ndim-2) + [(1, 1), (0, 0)]).astype('>f8').tofile(folder/name)
 
+    if salinity is not None:
+        salt = np.asarray(salinity, dtype=float)
+        if (salt.shape != wet.shape or not np.isfinite(salt).all()
+                or np.any(salt < 0) or np.any(salt[~wet] != 0)):
+            raise ValueError('invalid initial salinity')
+        if np.any(temperature[salt > 0] <= 0):
+            raise ValueError('salt basin starts at freshwater freezing')
+        field('salt.bin', np.broadcast_to(salt, (len(DZ), *wet.shape)))
     field('bottom.bin', -depth)
     field('groups.bin', basin)
     areas = np.polynomial.legendre.leggauss(32)[1][:, None] * np.pi/32 * RADIUS**2
@@ -129,9 +137,16 @@ def grid_inputs(folder, depth, basin, temperature, columns=False):
     (folder/'ocean.mode').write_text(f'{int(columns)}\n')
 
 
-def configure(folder: Path, start, steps=YEAR, columns=False):
+def configure(folder: Path, start, steps=YEAR, columns=False, *, saline=False):
     if int((folder/'ocean.mode').read_text()) != int(columns) or start < 0 or steps <= 0:
         raise ValueError('ocean mode or step mismatch')
+    if (folder/'salt.bin').is_file() != saline:
+        raise ValueError('salinity input and mode disagree')
+    if saline and (start % 143 or steps % 143):
+        raise ValueError('salinity snapshots require whole 143-step intervals')
+    # Pair salt profiles with the exchange record every 143 steps.
+    dumps = ' dumpFreq=257400., dumpInitAndLast=.FALSE.,\n' if saline else ''
+    tracer = " hydrogSaltFile='salt.bin',\n" if saline else ''
     switch = '.FALSE.' if columns else '.TRUE.'
     vectors = lambda a: ',\n '.join(', '.join(str(v) for v in a[i:i+3]) for i in range(0, len(a), 3))
     (folder/'data').write_text(f""" &PARM01
@@ -155,7 +170,7 @@ def configure(folder: Path, start, steps=YEAR, columns=False):
  &
  &PARM03
  nIter0={start}, nTimeSteps={steps}, deltaT={STEP}.,
- pChkPtFreq={steps*STEP}., monitorFreq=257400.,
+{dumps} pChkPtFreq={steps*STEP}., monitorFreq=257400.,
  &
  &PARM04
  usingSphericalPolarGrid=.TRUE., rSphere={RADIUS},
@@ -164,7 +179,7 @@ def configure(folder: Path, start, steps=YEAR, columns=False):
  delR={vectors(DZ)},
  &
  &PARM05
- checkIniTemp=.FALSE., bathyFile='bottom.bin', hydrogThetaFile='initial.bin',
+{tracer} checkIniTemp=.FALSE., bathyFile='bottom.bin', hydrogThetaFile='initial.bin',
  addWwallFile='west.bin', addSwallFile='south.bin',
  &
 """)

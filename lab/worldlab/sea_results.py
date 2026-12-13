@@ -23,7 +23,7 @@ def density(temperature_c, salinity=0.):
     return fresh + s*(linear + np.sqrt(s)*root + .00048314*s)
 
 
-def mixed_depth(temperature, layers, threshold=.03):
+def mixed_depth(temperature, layers, threshold=.03, *, salinity=None):
     """First interface above a jump from surface density in kg/m³, capped at the bed.
 
     Temperature has trailing dimensions level, latitude and longitude. Layer
@@ -32,7 +32,9 @@ def mixed_depth(temperature, layers, threshold=.03):
     h = np.asarray(layers)
     if h.ndim != 3 or h.shape != temperature.shape[-3:] or threshold <= 0 or np.any(h < 0):
         raise ValueError('layer mismatch')
-    rho = density(temperature)
+    if salinity is not None and np.shape(salinity) != temperature.shape:
+        raise ValueError('temperature and salinity mismatch')
+    rho = density(temperature, 0. if salinity is None else salinity)
     change = (rho - rho[..., :1, :, :]) >= threshold
     return np.sum(h * ~np.maximum.accumulate(change, axis=-3), axis=-3)
 
@@ -61,6 +63,52 @@ class Exchange:
             raise ValueError('incomplete or nonfinite sea series')
         blocks = raw[N_STATE:].reshape(records, N_MEAN + N_STATE, 32, 64)
         return cls(raw[:N_STATE], blocks[:, :N_MEAN], blocks[:, N_MEAN:])
+
+    def salinity(self, folder, start, saline):
+        """Read the model's practical salinity and check the warm salt basin.
+
+        The common ice code uses 0 °C. A salt cell with ice at any exchange,
+        latent adjustment in any layer or a freezing surface is outside this
+        comparison. In the absence of ice every adjustment is nonnegative,
+        so a zero mean then implies zero adjustment on every step.
+        """
+        if (saline.shape != (32, 64) or saline.dtype != bool
+                or not saline.any() or start < 0 or start % INTERVAL):
+            raise ValueError('salinity mask or clock')
+        if (np.any(self.initial[2, saline] <= 0) or np.any(self.state[:, 2, saline] <= 0)
+                or np.any(self.mean[:, 7, saline] != 0) or np.any(self.mean[:, 10, saline] != 0)):
+            raise ValueError('salt basin reached the freshwater freezing calculation')
+        salt = np.empty_like(self.state[:, 2:])
+        for i in range(len(salt)):
+            step = start + (i+1)*INTERVAL
+            raw = np.fromfile(folder/f'S.{step:010d}.data', '>f8')
+            salt[i] = raw.reshape(len(DZ), 34, 64)[:, -2:0:-1, :]
+        if not np.isfinite(salt).all() or np.any(salt < 0):
+            raise ValueError('invalid salinity')
+        if np.any(salt[:, :, ~saline] != 0):
+            raise ValueError('salt escaped the selected basin')
+        if np.any(salt[:, 0, saline] == 0):
+            raise ValueError('missing surface salinity in the selected basin')
+        return salt
+
+    def salt_inventory(self, profiles, layers, area):
+        """Area integral of practical salinity times volume at each record.
+
+        Area weights select one basin. Resting thickness includes partial cells.
+        Each rescaled layer takes its resting share of the current column volume
+        per unit atmospheric area. The result uses the units of the area weights.
+        """
+        h, a = np.asarray(layers), np.asarray(area)
+        if (profiles.shape != self.state[:, 2:].shape or h.shape != profiles.shape[1:]
+                or a.shape != h.shape[1:] or not np.isfinite(h).all() or np.any(h < 0)
+                or not np.isfinite(a).all() or np.any(a < 0) or not np.any(a > 0)):
+            raise ValueError('invalid salt integration grid')
+        wet = a > 0
+        depth = h.sum(axis=0)[wet]
+        volume = self.state[:, 1, wet]
+        if np.any(depth <= 0) or np.any(volume <= 0):
+            raise ValueError('salt inventory requires wet columns')
+        return np.einsum('tkn,kn,tn,n->t', profiles[:, :, wet], h[:, wet]/depth, volume, a[wet])
 
     def balances(self):
         """Column storage less imposed flux. The local remainder includes lateral transport."""

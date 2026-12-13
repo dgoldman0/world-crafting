@@ -138,6 +138,11 @@ C      surface supercools. Return the heat used, per unit air area.
          transfer=0.D0
          DO k=1,Nr
           temp=theta(i,j,k,1,1)
+C         Only freshwater ice is represented in this comparison.
+          IF (hFacC(i,j,k,1,1).GT.0.D0.AND.
+     &        salt(i,j,k,1,1).GT.0.D0.AND.
+     &        (temp.LE.0.D0.OR.air(i,l,6).GT.0.D0))
+     &      ERROR STOP 'salt basin reached fresh ice threshold'
           IF (temp.LT.0.D0.OR.
      &        (k.EQ.1.AND.air(i,l,6).GT.0.D0)) THEN
            transfer=transfer-temp*cpv*drF(k)*hFacC(i,j,k,1,1)

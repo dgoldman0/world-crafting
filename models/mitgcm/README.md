@@ -49,7 +49,7 @@ Disconnected pieces have individual water balances. Small channels can
 disappear in this projection and the coarse coastline determines which
 columns can exchange water.
 
-In a fresh run directory, call `grid_inputs` with depth, basin labels and the
+In a new run directory, call `grid_inputs` with depth, basin labels and the
 restart water temperature in degrees Celsius. Use `configure` with the
 starting ocean iteration and the same isolation flag. The flag defaults to
 false. With isolation enabled, internal faces close, tracer advection ceases
@@ -57,6 +57,44 @@ and the level of each water column is maintained locally. Both modes
 retain turbulence driven by surface stress and stratification. In the open
 basins, current shear also contributes. The difference between them includes
 the response of the atmosphere and mixing to the currents.
+
+### Salinity in warm basins
+
+To start a salt basin, pass a two-dimensional array of practical salinity to
+`grid_inputs(..., salinity=initial)`, with zero on land and in fresh water.
+The writer repeats each value through the column. Use
+`configure(..., saline=True)` at the start of each segment. This sets
+`hydrogSaltFile` and writes the model state every 143 steps. The ordinary
+pickups include salt. Freshwater exchange changes salinity locally in the
+circulating case. In isolation the external reservoir balances the water
+flux in each column, so the initial uniform salinity persists.
+
+Read the profiles with `Exchange.salinity(folder, start, saline)`, where
+`start` counts elapsed ocean steps and `saline` marks the chosen basin.
+Pass those profiles as `salinity` to `mixed_depth` to include both temperature
+and salinity in the density difference. The South Pole–Aitken comparison
+starts from practical salinity 35. Its initial temperature profile is
+identical to the freshwater control. The 155 cells of this basin occupy
+17.65% of the water area on the comparison grid.
+
+This option applies to a salt basin that stays above 0 °C. The common
+thermodynamic ice routine uses the freshwater threshold. Before the ice adjustment the native
+exchange stops on ice or a temperature at or below 0 °C in salt water.
+For saline runs, the starting step and duration must both be multiples of
+143. The reader independently rejects ice and any latent adjustment in the salt basin, checks positive
+surface temperatures at the sampled endpoints and checks for salt in
+fresh columns. Ice thickness entering the exchange is nonnegative. Where
+it stays zero the routine can only add heat to supercooled layers, so a
+zero mean heat adjustment checks every step in that interval. A salt
+basin that reaches freezing needs local freezing temperatures and a salt
+balance for ice growth and melt.
+
+Use `Exchange.salt_inventory` with the partial layer thicknesses at rest and
+the atmospheric area weights of the basin. The inventory at each sampled
+time uses the instantaneous column volume. Compare it with the volume at
+initialization times the initial uniform practical salinity.
+
+### Exchange and restart
 
 Create two named pipes with `mkfifo air.pipe sea.pipe` in that directory and
 launch `mitgcmuv` alongside the [patched atmosphere](../exoplasim/README.md#sea-exchange).
@@ -89,7 +127,8 @@ storage from precipitation plus runoff less evaporation. For a basin with a
 maintained mean level, an external reservoir supplies or takes the basin
 mean imbalance, uniformly per unit ocean area. Freshwater enters or leaves
 at local surface temperature. The adjustment represents managed water
-levels. It excludes the long-term evolution of basin volume and salinity.
+levels. Each connected basin retains its volume and salt inventory while
+currents and freshwater fluxes redistribute salt within it.
 
 [The reader](../../lab/worldlab/sea_results.py) converts the big-endian
 exchange record into an initial state, interval means and ending states.
@@ -113,7 +152,9 @@ solar input increased the heat content at 40 W/m² to within 0.000001 W/m².
 Uniform wind stress of +0.04 Pa east and −0.02 Pa north gave the same
 surface turbulent kinetic energy in the 667 wet cells in both modes.
 Both pickup files agreed byte for byte between 286 consecutive steps
-and two 143-step segments. The atmosphere also resumed from a paired
+and two 143-step segments. With practical salinity 35 in the southern sea,
+the final salinity dump also matched. In this short forced test the southern
+salt inventory changed by less than two parts in ten trillion. The atmosphere also resumed from a paired
 restart after one model day. These checks test the exchange and numerics.
 The turbulent constants, drag, background mixing and optical attenuation
 are Earth-based choices. The study omits tidal stirring, moving ice,
