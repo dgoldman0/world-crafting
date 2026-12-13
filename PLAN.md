@@ -262,8 +262,12 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   water column. Exchange heat, water and momentum between the atmosphere and a circulating ocean on the
   basin geometry, using Terluna's ocean calculations as comparisons. Measure changes through the lunar day
   and across basins as well as the global mean, then reassess clouds, land reflectance and settling. Keep
-  full light, 400 ppm carbon dioxide and the two cloud ice factors at one. The CM1 thermodynamic precision
-  test can proceed alongside the ocean work.
+  full light, 400 ppm carbon dioxide and the two cloud ice factors at one.
+- Limit the current sea comparison to the initial response (13 December 2026). Reuse the completed controls.
+  Compare two years with and without currents, both with seawater in South Pole–Aitken, then use the same
+  second year for three cloud and land comparisons. Track heat storage above and below 243 m separately.
+  The search for multidecadal cycles is deferred. A longer run needs a specific question and a stopping
+  criterion. Keep simulations on geekom. The separate CM1 thermodynamic precision trial is suspended.
 - The lab's work runs in the five blocks of "The sequence", in that order (11 November 2026).
 - The machinery of the lab's stages 3 to 7 is built as a thin path first, the least of each stage that runs one GCM
   run and one CM1 box under the lab's own bookkeeping, and widened afterwards (11 November 2026).
