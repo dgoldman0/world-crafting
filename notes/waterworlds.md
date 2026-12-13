@@ -526,6 +526,20 @@ below 121 nm incident on the sonic sphere supplies only 0.51% to
 activity. The available heat from other wavelengths and transport
 remains undetermined.
 
+The [molecular survival study](../lab/design/steam_molecules.md)
+checks the same winds against steam viscosity and water absorption
+spectra. At the sonic radius the ratio of mean free path to density
+scale height ranges from 4.74 to 314 at the printed rates and from
+0.000419 to 0.0122 at the fitted rates for heating from 0.01 Pa.
+The slower flows need a kinetic treatment. In the faster 480 K case
+direct ultraviolet light through 230 nm in the hot vapour comparison
+can remove about three neutral molecules per hundred supplied and
+supplies about 13% of the required heat before chemical costs.
+Heating from 1 Pa raises this share to about 50%.
+At 440 and 445 K the absorbed energy exceeds the required heat in
+both spectral comparisons. The conversion to heat and the chemical
+losses at these rates remain uncertain.
+
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below

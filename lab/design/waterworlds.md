@@ -84,6 +84,15 @@ for the fitted rate. These are required temperatures. Predicting the
 rate requires the heating profile and the altitude to which the water
 remains molecular and collisional.
 
+In the [molecular study](steam_molecules.md) the gas at the printed
+rates becomes rarefied before reaching sound speed. The gas at the
+fitted rates remains collisional in the intact steam approximation.
+At 480 K with heating from 0.01 Pa, direct ultraviolet absorption
+in the two main spectral comparisons supplies up to 0.86 W/m² before
+chemical costs, against a requirement of 6.55 W/m². The fate of the
+water depends on how much energy reaches the gas from other sources
+and how the products of dissociation escape.
+
 ## The worlds
 
 | Parameter | Values | Basis |

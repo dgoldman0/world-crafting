@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="553" viewBox="0 0 1160 553" role="img" aria-labelledby="title desc">
+<title id="title">Steam collisions and ultraviolet energy at the prescribed loss rates</title>
+<desc id="desc">At the sonic point collisions are infrequent at the printed rates and frequent at the fitted rates. At 480 kelvin even the hotter absorption data give the faster wind only thirteen percent of its heat requirement before chemical costs.</desc>
+<rect width="1160" height="553" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="33.00" y="43" font-weight="bold" text-anchor="start" font-size="29" fill="#16344a">Can intact steam reach the speed of sound?</text>
+<text x="33.00" y="76" font-weight="normal" text-anchor="start" font-size="18" fill="#476070">Three ocean temperatures at 2.3 m/s² surface gravity. The heated wind starts at 0.01 Pa.</text>
+<text x="33.00" y="131" font-weight="bold" text-anchor="start" font-size="20" fill="#16344a">Collisions at the sonic point</text>
+<text x="33.00" y="160" font-weight="normal" text-anchor="start" font-size="16" fill="#476070">Mean free path divided by density scale height</text>
+<text x="608.00" y="131" font-weight="bold" text-anchor="start" font-size="20" fill="#16344a">Ultraviolet energy at the fitted rate</text>
+<text x="608.00" y="160" font-weight="normal" text-anchor="start" font-size="16" fill="#476070">Energy intercepted as a percentage of heat needed</text>
+<line x1="577.000" y1="112" x2="577.000" y2="438" stroke="#cad9dd" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="43.000" cy="194" r="5.5" fill="#006975"/>
+<text x="59.00" y="200" font-weight="normal" text-anchor="start" font-size="16" fill="#006975">Fitted rate</text>
+<path d="M 207.000,194 m -6,0 6,-6 6,6 -6,6 Z" fill="#ae4815"/>
+<text x="223.00" y="200" font-weight="normal" text-anchor="start" font-size="16" fill="#ae4815">Printed rate</text>
+<circle cx="618.000" cy="194" r="5.5" fill="#16344a"/>
+<text x="635.00" y="200" font-weight="normal" text-anchor="start" font-size="16" fill="#16344a">Reference water data</text>
+<path d="M 857.000,194 m -6,0 6,-6 6,6 -6,6 Z" fill="#006975"/>
+<text x="874.00" y="200" font-weight="normal" text-anchor="start" font-size="16" fill="#006975">Hot vapour data</text>
+<line x1="129.000" y1="219" x2="129.000" y2="381" stroke="#cad9dd" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="129.00" y="405" font-weight="normal" text-anchor="middle" font-size="14" fill="#476070">0.0001</text>
+<line x1="237.000" y1="219" x2="237.000" y2="381" stroke="#cad9dd" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="237.00" y="405" font-weight="normal" text-anchor="middle" font-size="14" fill="#476070">0.01</text>
+<line x1="345.000" y1="219" x2="345.000" y2="381" stroke="#476070" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="345.00" y="405" font-weight="bold" text-anchor="middle" font-size="14" fill="#476070">1</text>
+<line x1="453.000" y1="219" x2="453.000" y2="381" stroke="#cad9dd" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="453.00" y="405" font-weight="normal" text-anchor="middle" font-size="14" fill="#476070">100</text>
+<line x1="561.000" y1="219" x2="561.000" y2="381" stroke="#cad9dd" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="561.00" y="405" font-weight="normal" text-anchor="middle" font-size="14" fill="#476070">10,000</text>
+<line x1="702.000" y1="219" x2="702.000" y2="381" stroke="#cad9dd" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="702.00" y="405" font-weight="normal" text-anchor="middle" font-size="14" fill="#476070">0%</text>
+<line x1="835.000" y1="219" x2="835.000" y2="381" stroke="#476070" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="835.00" y="405" font-weight="bold" text-anchor="middle" font-size="14" fill="#476070">100%</text>
+<line x1="968.000" y1="219" x2="968.000" y2="381" stroke="#cad9dd" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="968.00" y="405" font-weight="normal" text-anchor="middle" font-size="14" fill="#476070">200%</text>
+<line x1="1101.000" y1="219" x2="1101.000" y2="381" stroke="#cad9dd" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="1101.00" y="405" font-weight="normal" text-anchor="middle" font-size="14" fill="#476070">300%</text>
+<text x="33.00" y="250" font-weight="bold" text-anchor="start" font-size="17" fill="#16344a">440 K</text>
+<text x="608.00" y="250" font-weight="bold" text-anchor="start" font-size="17" fill="#16344a">440 K</text>
+<line x1="241.655" y1="244" x2="479.869" y2="244" stroke="#aec4ca" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="241.655" cy="244" r="5.5" fill="#006975"/>
+<path d="M 479.869,244 m -6,0 6,-6 6,6 -6,6 Z" fill="#ae4815"/>
+<line x1="924.711" y1="244" x2="1091.764" y2="244" stroke="#aec4ca" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="924.711" cy="244" r="5.5" fill="#16344a"/>
+<path d="M 1091.764,244 m -6,0 6,-6 6,6 -6,6 Z" fill="#006975"/>
+<text x="33.00" y="306" font-weight="bold" text-anchor="start" font-size="17" fill="#16344a">445 K</text>
+<text x="608.00" y="306" font-weight="bold" text-anchor="start" font-size="17" fill="#16344a">445 K</text>
+<line x1="231.035" y1="300" x2="466.553" y2="300" stroke="#aec4ca" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="231.035" cy="300" r="5.5" fill="#006975"/>
+<path d="M 466.553,300 m -6,0 6,-6 6,6 -6,6 Z" fill="#ae4815"/>
+<line x1="850.627" y1="300" x2="970.577" y2="300" stroke="#aec4ca" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="850.627" cy="300" r="5.5" fill="#16344a"/>
+<path d="M 970.577,300 m -6,0 6,-6 6,6 -6,6 Z" fill="#006975"/>
+<text x="33.00" y="362" font-weight="bold" text-anchor="start" font-size="17" fill="#16344a">480 K</text>
+<text x="608.00" y="362" font-weight="bold" text-anchor="start" font-size="17" fill="#16344a">480 K</text>
+<line x1="162.579" y1="356" x2="381.474" y2="356" stroke="#aec4ca" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="162.579" cy="356" r="5.5" fill="#006975"/>
+<path d="M 381.474,356 m -6,0 6,-6 6,6 -6,6 Z" fill="#ae4815"/>
+<line x1="708.177" y1="356" x2="719.457" y2="356" stroke="#aec4ca" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="708.177" cy="356" r="5.5" fill="#16344a"/>
+<path d="M 719.457,356 m -6,0 6,-6 6,6 -6,6 Z" fill="#006975"/>
+<text x="129.00" y="437" font-weight="normal" text-anchor="start" font-size="15" fill="#006975">Frequent collisions</text>
+<text x="545.00" y="437" font-weight="normal" text-anchor="end" font-size="15" fill="#ae4815">Rare collisions</text>
+<text x="835.00" y="437" font-weight="normal" text-anchor="middle" font-size="15" fill="#476070">Heat required</text>
+<line x1="33.000" y1="462" x2="1127.000" y2="462" stroke="#cad9dd" stroke-width="1" stroke-dasharray="none"/>
+<text x="33.00" y="493" font-weight="normal" text-anchor="start" font-size="16" fill="#476070">The left scale is logarithmic. The right panel counts photon energy before the cost of splitting or ionising water.</text>
+<text x="33.00" y="523" font-weight="normal" text-anchor="start" font-size="15" fill="#476070">At 0.95679 astronomical units, the spectrum uses the 1954–2019 mean below 175 nm and the quiet Sun at longer wavelengths.</text>
+</g>
+</svg>

@@ -169,4 +169,6 @@ If the water splits, hydrogen can escape separately from oxygen
 ([Johnstone 2020](https://arxiv.org/abs/1912.07027)). Resolving
 these possibilities requires collision and absorption data for
 steam, followed by heating and cooling rates as functions of height.
-The ocean's lifetime and equilibrium temperature remain open.
+The [molecular survival study](steam_molecules.md) tests collisions
+and direct photon losses in these flows. The ocean's lifetime and
+equilibrium temperature remain open.

@@ -1,0 +1,786 @@
+{
+ "date": "2026-12-13",
+ "title": "Molecular survival and collisions in the prescribed steam winds",
+ "status": "Fixed-flow integrals. Each mass rate is imposed. Neither escape nor the composition evolves.",
+ "parent": "30dbedaa996d983faeea8fbf90941499ef961832",
+ "archive": "steam_molecules_20261213_RiSZWzdE",
+ "archive_sha256": {
+  "inputs.py": "41ca2e7543f52f15d5b7dc2c2ed0d8f90c7f6f101a836a26d2c1e3ad4dad3f2d",
+  "sources.sha256": "5881e6feb34e945f58fc971b6397fd12df4d6402d952448b9816e52fd3504225",
+  "manifest.json": "34d440293fb9d82953ab5ae611d6327c15690fa0b4fccf1eebfc61c9f9862743",
+  "sun.csv": "b8d4c80c65ba6433190e3df511e836a125b91ada373b825ee45b6db83f53676b",
+  "run.sh": "8da8443af7f7bd96b45e7eef8c04457a2902fa57f5c3258bd935fb9f2a931132",
+  "send.sha256": "0bb703b6b9dee32e9953007b47fbc2f537ac0dbcccb12aa4f119cbce9685ac1b",
+  "study.py": "5aaef8174ab4d95dd6762897cd42f98cebfd035dbd24120d7cb51b1e44cbecc1",
+  "analysis.json": "96337fe905b8af637346c8ac25795d30c3f9121090f9e4fb918d3a17f1b82bc9",
+  "analysis.log": "35eeb9c7e0c71e0d22969545dcff4cc428635a6af9c234a606ccb5549d060258",
+  "status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "resource.log": "7b333e405f7fa2b555f881e8c480627c84312b3d3bb7d1c0780c12130debe352",
+  "extra.sh": "85672b01ec04690f6151517036ebe2a3ef63bca948e53714b6401969b4cf8228",
+  "light.py": "cff07e52e55c2183e1e7850931c1c0840a3fa5833e1d7c8d7da85e6f3bbd55e4",
+  "light.json": "956386ca512243b6efc0ec9bcf4ac461ce2a6f6c154ef649b8cf73e75f109a2e",
+  "light.log": "4ae4ae0f94e913a6a32428b4b7e073826e54724522a5df5cb22200895622dbdd",
+  "light.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "light.resource.log": "9c27729accdc11fe9dfae95cdd85e90f04f65c45435cb4cedc58c2957f5e4f53",
+  "reduce.py": "259971968e5c028c030480ec052f07bc30dc58517952fe67e3274f3b52fa46db",
+  "plot.py": "607a6ec2a4791a549d4f2e6ce72a358025250ab8c08420b650912076d32abbf9"
+ },
+ "lab_sha256": {
+  "lab/validation/steam_wind.json": "c7e469948e86de57f7aebbd63e0cbff20e9b53a51bbb44412f8bd1e6b61eea4b",
+  "lab/validation/steam_escape.json": "0abadda1c7d9a3874db9ba6da89c2b3de1f2b543b2fddbc529e194b96f434dce",
+  "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6"
+ },
+ "prior_archive": "steam_wind_20261213_ORt84bNq",
+ "prior_wind_sha256": "7cb8a7127f0c279740cad94c97d5be4769383908e7c7969de70dd43a2b8e6ed0",
+ "sources": {
+  "transport": "https://iapws.org/public/documents/FPpx6/visc.pdf",
+  "path": "https://srd.nist.gov/jpcrdreprint/1.556019.pdf",
+  "kinetics": "https://doi.org/10.1002/kin.20172",
+  "solar": "https://doi.org/10.1029/2008GL036373",
+  "solar_variation": "https://doi.org/10.1029/2020SW002588",
+  "exophoto": "https://doi.org/10.1093/rasti/rzaf020",
+  "leiden": "https://arxiv.org/abs/1701.04459",
+  "dtu_licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "dtu_credits": "Alexander Fateev and colleagues at DTU, distributed through ExoMol. Intervals integrated in 0.1 nm bins for diagnostics only.",
+  "leiden_credits": "Alan Heays, Leiden database, water file of 1 March 2017. The source references for individual measurements follow.",
+  "water_references": "smith1981 10.1086/159359, chan1993d 10.1016/0301-0104(93)85078-M, yoshino1996 10.1016/0301-0104(96)00210-8, yoshino1997 10.1016/S0301-0104(96)00381-3, parkinson2003 10.1016/S0301-0104(03)00361-6, fillion2003 http://stacks.iop.org/0953-4075/36/i=13/a=308, fillion2004 10.1063/1.1652566, mota2005 10.1016/j.cplett.2005.09.073, harrevelt2008 10.1021/jp711857w",
+  "files": [
+   {
+    "url": "https://www.exomol.com/db/H2O/1H2-16O/DTU/1H2-16O__DTU__108.81-200.01__1630__0__0.01.photo",
+    "sha256": "f40240243cc1cd085e0b07767b0c65c66294910dd8070da364987b52c97b8b79"
+   },
+   {
+    "url": "https://www.exomol.com/db/H2O/1H2-16O/DTU/1H2-16O__DTU__110.35-230.36__573.15__0__0.015.photo",
+    "sha256": "f2ef619b1e2f8761a5468e65ec02acffa97e7dcb075695f98b933bb5e406f678"
+   },
+   {
+    "url": "https://www.exomol.com/db/H2O/1H2-16O/DTU/1H2-16O__DTU__181.91-236.81__1773.15__0__0.01.photo",
+    "sha256": "a7dd2c24f6242936f8b310d4b4dcce4a5efd6f18305d410f7db6cfdfb9565287"
+   },
+   {
+    "url": "https://www.exomol.com/db/H2O/1H2-16O/DTU/1H2-16O__DTU__182.41-231.00__1630__0__0.01.photo",
+    "sha256": "afa9c354ae9a6060148dc66b6e23cf1411fb6930b88bb131ba7371444d33887f"
+   },
+   {
+    "url": "https://home.strw.leidenuniv.nl/~ewine/photo/data/photo_data/cross_sections/H2O/H2O_0.1nm.txt",
+    "sha256": "2235528e90ca8da07a2682fc6a191b07112560fe681329f2fdf13a43f195da29"
+   }
+  ],
+  "solar_file": {
+   "name": "whi2008_ref_solar_irradiance_ver2.dat",
+   "sha256": "270869df7761805c451c0be7927cb9d06f88745fa6beab55b1bf929f6f2110ed",
+   "url": "https://lasp.colorado.edu/lisird/resources/whi_ref_spectra/data/ref_solar_irradiance_whi-2008_ver2.dat"
+  }
+ },
+ "settings": {
+  "orbit_au": 0.9567855909501479,
+  "solar_periods": {
+   "quiet": [
+    "2008-04-10",
+    "2008-04-16"
+   ],
+   "long_mean": [
+    "1954-04-01",
+    "2019-11-30"
+   ],
+   "solar_maximum": [
+    "1979-06-01",
+    "1980-05-31"
+   ]
+  },
+  "solar_scaling_end_nm": 175,
+  "units": "Knudsen number is a ratio of distances. Radii use ocean radius R. Powers refer to the ocean area. Dose integrates the first-order loss coefficient along the assumed path.",
+  "limits": "The photon count assumes a steady intact spherical flow, an opaque base, an empty exterior and one primary neutral loss per counted photon. It can exceed one per water supplied. The column outside the sonic point in the extra exposure check is n_s times r_s.",
+  "zones": "The first 5 percent refers to a radius interval from b to 1.05 b, with b the base radius. Kn1 and Kn01 mark Knudsen numbers 1 and 0.1. A null value means the crossing is beyond the subsonic interval.",
+  "spectra": {
+   "leiden": "Dissociation plus ionisation from 6.2 to 206.64 nm.",
+   "dtu573_part": "Replace 125 to 190 nm by DTU at 573.15 K.",
+   "dtu1630": "Replace 118 to 183 nm by the short DTU table at 1630 K. Replace or extend 183 to 230 nm with the long DTU table at 1630 K.",
+   "dtu1773_tail": "As dtu1630 with 183 to 230 nm taken at 1773.15 K.",
+   "dtu1630_to206": "Use DTU at 1630 K only from 118 to 206 nm and keep Leiden elsewhere.",
+   "dtu1630_long": "Use DTU at 1630 K from 183 to 230 nm only."
+  }
+ },
+ "rates": {
+  "thin_s": {
+   "leiden": 1.471906935067483e-05,
+   "dtu573_part": 1.4468317231296947e-05,
+   "dtu1630": 1.255944730715277e-05,
+   "dtu1773_tail": 1.2767811263953075e-05,
+   "dtu1630_to206": 1.2311013038782157e-05,
+   "dtu1630_long": 1.6049190913725125e-05,
+   "leiden_abs": 1.4719065033092524e-05,
+   "leiden_quiet": 1.2633857259425323e-05,
+   "dtu1773_tail_quiet": 1.14050456204468e-05,
+   "leiden_solar_maximum": 1.714368099827024e-05,
+   "dtu1773_tail_solar_maximum": 1.4363190183688115e-05,
+   "leiden_no_fill": 1.4711127430638546e-05
+  },
+  "quiet_1au_diss_s": 1.1011532246945678e-05,
+  "quiet_1au_ion_s": 5.539892023203787e-07,
+  "quiet_1au_loss_s": 1.1565521449266055e-05,
+  "quiet_1au_abs_s": 1.156551826427624e-05,
+  "ly_fraction": 0.4885370042717259,
+  "above175_fraction": 0.13020656853678966
+ },
+ "checks": {
+  "quiet_1au_dissociation_time_h": 25.226078582735507,
+  "quiet_1au_total_time_h": 24.017747837509347,
+  "max_relative_shell_closure": 1.1926494092318052e-07,
+  "max_relative_refinement": 0.0003198915295981042,
+  "independent_angular_check": 0.000241423573693611,
+  "max_angular_difference_fitted": 2.0103693154638336e-09,
+  "absorption_vs_loss_thin_relative": 2.933325607967774e-07,
+  "max_relative_change_excluding_fills": 0.0007602093595784343
+ },
+ "flows": [
+  {
+   "ocean_k": 440,
+   "wind": "printed",
+   "base_pa": 0.01,
+   "wind_k": 584.9119141225441,
+   "sonic_R": 16.01714190718405,
+   "kn_sonic": 314.46887586165457,
+   "kn1_radius_R": 3.177904865572048,
+   "seconds": 16487294606.630589,
+   "thermal_dose": 3.401868863776441e-28,
+   "heat_required_w_m2": 7.163475538533662e-06,
+   "leiden": {
+    "photons_per_water": 1336.2488341233384,
+    "gross_uv_w_m2": 0.06043100148601639,
+    "thin_dose": 242677.63272000273,
+    "facing_star_dose": 3591.2544910689317,
+    "facing_star_extra_column_dose": 3591.2299422858778,
+    "min_subsolar_first_5pct_dose": 354.619389700192,
+    "power_below121_w_m2": 0.006005814790611939,
+    "power_above175_w_m2": 0.03026716492431054,
+    "power_above206_w_m2": 1.9116655990914385e-05,
+    "quiet_photons_per_water": 1264.2843662244657,
+    "high_photons_per_water": 1419.923415482035
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 5160.459220218417,
+    "gross_uv_w_m2": 0.1901848760205186,
+    "thin_dose": 210506.6657906508,
+    "facing_star_dose": 12282.631734177387,
+    "facing_star_extra_column_dose": 12282.612899597543,
+    "min_subsolar_first_5pct_dose": 3194.833147724547,
+    "power_below121_w_m2": 0.006004150714925443,
+    "power_above175_w_m2": 0.16143439023338568,
+    "power_above206_w_m2": 0.07197037509539088,
+    "quiet_photons_per_water": 5092.936157964798,
+    "high_photons_per_water": 5239.034030041731
+   },
+   "base_R": 1.34813485727828,
+   "mu_Pa_s": 2.081027805774486e-05,
+   "scale_sonic_m": 20074030.87510523,
+   "path_sonic_m": 6312657923.306487,
+   "sigma_eff_m2": 5.959284378870522e-19,
+   "kn01_radius_R": 2.4887244624458025,
+   "thermal_fixed_density_ceiling": 7.565439401763028e-28,
+   "j_kg_m2_s": 1.0599749754067944e-12,
+   "time_first_5pct_s": 9946185947.621893,
+   "kn_first_5pct": 1.7864531419430454e-05,
+   "response_checks": {
+    "dtu573_part": {
+     "photons_per_water": 1344.7216568982042,
+     "gross_uv_w_m2": 0.060723773813751984
+    },
+    "dtu1630": {
+     "photons_per_water": 5036.573646477102,
+     "gross_uv_w_m2": 0.18534799197559546
+    },
+    "dtu1630_to206": {
+     "photons_per_water": 2830.9459906361694,
+     "gross_uv_w_m2": 0.11342402619038937
+    },
+    "dtu1630_long": {
+     "photons_per_water": 5043.253258680479,
+     "gross_uv_w_m2": 0.18601484953955327
+    }
+   }
+  },
+  {
+   "ocean_k": 440,
+   "wind": "printed",
+   "base_pa": 0.1,
+   "wind_k": 546.4553793832932,
+   "sonic_R": 17.144340572283266,
+   "kn_sonic": 310.9745709078641,
+   "kn1_radius_R": 3.4062572858085347,
+   "seconds": 142536954097.0958,
+   "thermal_dose": 2.603592399789881e-29,
+   "heat_required_w_m2": 7.302895731804364e-06,
+   "leiden": {
+    "photons_per_water": 2282.7687903913616,
+    "gross_uv_w_m2": 0.09606783002697335
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 12467.633684617645,
+    "gross_uv_w_m2": 0.43080506458196466
+   }
+  },
+  {
+   "ocean_k": 440,
+   "wind": "printed",
+   "base_pa": 1.0,
+   "wind_k": 516.2987604779405,
+   "sonic_R": 18.14572849841991,
+   "kn_sonic": 307.9852932432407,
+   "kn1_radius_R": 3.6095362085923575,
+   "seconds": 1231286770323.6372,
+   "thermal_dose": 4.3028866521811315e-30,
+   "heat_required_w_m2": 7.464827580959095e-06,
+   "leiden": {
+    "photons_per_water": 3289.717737385851,
+    "gross_uv_w_m2": 0.13321490711606673
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 20219.52837762635,
+    "gross_uv_w_m2": 0.6797009069426913
+   }
+  },
+  {
+   "ocean_k": 440,
+   "wind": "fitted",
+   "base_pa": 0.01,
+   "wind_k": 1178.18824793394,
+   "sonic_R": 7.951714972655823,
+   "kn_sonic": 0.012195833769751495,
+   "kn1_radius_R": null,
+   "seconds": 853207.3648501226,
+   "thermal_dose": 5.090662812989474e-11,
+   "heat_required_w_m2": 0.21567623773919015,
+   "leiden": {
+    "photons_per_water": 0.2662406030649982,
+    "gross_uv_w_m2": 0.36115426869031997,
+    "thin_dose": 12.558418373735476,
+    "facing_star_dose": 0.5198687711075632,
+    "facing_star_extra_column_dose": 0.3608980561436267,
+    "min_subsolar_first_5pct_dose": 0.007764160349645097,
+    "power_below121_w_m2": 0.05096176067366119,
+    "power_above175_w_m2": 0.1061589063330626,
+    "power_above206_w_m2": 3.112030238414552e-05,
+    "quiet_photons_per_water": 0.24340319456568005,
+    "high_photons_per_water": 0.29278870654931527
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 0.5590261762131664,
+    "gross_uv_w_m2": 0.63205158059666,
+    "thin_dose": 10.893590603421115,
+    "facing_star_dose": 1.0089625920874978,
+    "facing_star_extra_column_dose": 0.8943850884495403,
+    "min_subsolar_first_5pct_dose": 0.07080375635179549,
+    "power_below121_w_m2": 0.050954016102862945,
+    "power_above175_w_m2": 0.39699014613992073,
+    "power_above206_w_m2": 0.12204880071856763,
+    "quiet_photons_per_water": 0.5384043940473188,
+    "high_photons_per_water": 0.5830295008827872
+   },
+   "base_R": 1.34813485727828,
+   "mu_Pa_s": 4.438074172178228e-05,
+   "scale_sonic_m": 9965758.734992227,
+   "path_sonic_m": 121540.73692141414,
+   "sigma_eff_m2": 3.9658797970235065e-19,
+   "kn01_radius_R": null,
+   "thermal_fixed_density_ceiling": 1.4359871777456722e-10,
+   "j_kg_m2_s": 2.8937048917472563e-08,
+   "time_first_5pct_s": 233223.44739211563,
+   "kn_first_5pct": 1.5184377677812309e-05,
+   "response_checks": {
+    "dtu573_part": {
+     "photons_per_water": 0.2661838492634854,
+     "gross_uv_w_m2": 0.36062737794697686
+    },
+    "dtu1630": {
+     "photons_per_water": 0.5413078405364394,
+     "gross_uv_w_m2": 0.6139890035999226
+    },
+    "dtu1630_to206": {
+     "photons_per_water": 0.40550296985806233,
+     "gross_uv_w_m2": 0.49302937049492707
+    },
+    "dtu1630_long": {
+     "photons_per_water": 0.5432909463374119,
+     "gross_uv_w_m2": 0.6215613426136549
+    }
+   }
+  },
+  {
+   "ocean_k": 440,
+   "wind": "fitted",
+   "base_pa": 0.1,
+   "wind_k": 985.6040881154864,
+   "sonic_R": 9.505456850951788,
+   "kn_sonic": 0.012170806396445761,
+   "kn1_radius_R": null,
+   "seconds": 6416480.091849956,
+   "thermal_dose": 3.509100466592565e-13,
+   "heat_required_w_m2": 0.21425664254062254,
+   "leiden": {
+    "photons_per_water": 0.4037716608883244,
+    "gross_uv_w_m2": 0.5352669947686629
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 1.0728963706931391,
+    "gross_uv_w_m2": 1.1401801195165537
+   }
+  },
+  {
+   "ocean_k": 440,
+   "wind": "fitted",
+   "base_pa": 1.0,
+   "wind_k": 861.6746132432955,
+   "sonic_R": 10.872569514889713,
+   "kn_sonic": 0.012078085710454196,
+   "kn1_radius_R": null,
+   "seconds": 51848868.30316003,
+   "thermal_dose": 7.009903996840584e-15,
+   "heat_required_w_m2": 0.21549795150653026,
+   "leiden": {
+    "photons_per_water": 0.547653142938501,
+    "gross_uv_w_m2": 0.7150142459215674
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 1.6383280841920687,
+    "gross_uv_w_m2": 1.6872118148983706
+   }
+  },
+  {
+   "ocean_k": 445,
+   "wind": "printed",
+   "base_pa": 0.01,
+   "wind_k": 598.6480131292541,
+   "sonic_R": 15.649625366217764,
+   "kn_sonic": 178.23239544061144,
+   "kn1_radius_R": 3.341983579509008,
+   "seconds": 9507572804.046734,
+   "thermal_dose": 1.934686348318841e-27,
+   "heat_required_w_m2": 1.2672155838989789e-05,
+   "leiden": {
+    "photons_per_water": 784.4433921652238,
+    "gross_uv_w_m2": 0.06299909817008613,
+    "thin_dose": 139942.62345935384,
+    "facing_star_dose": 2087.017795223083,
+    "facing_star_extra_column_dose": 2086.9919588335524,
+    "min_subsolar_first_5pct_dose": 199.21028121790383,
+    "power_below121_w_m2": 0.006344824368339653,
+    "power_above175_w_m2": 0.0311666883165407,
+    "power_above206_w_m2": 1.959195896330027e-05,
+    "quiet_photons_per_water": 741.4618804593911,
+    "high_photons_per_water": 834.4186110186731
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 2996.0620235621423,
+    "gross_uv_w_m2": 0.19584097890418556,
+    "thin_dose": 121390.89514036181,
+    "facing_star_dose": 7088.155939652591,
+    "facing_star_extra_column_dose": 7088.136217302597,
+    "min_subsolar_first_5pct_dose": 1796.5986370301457,
+    "power_below121_w_m2": 0.006342902440846098,
+    "power_above175_w_m2": 0.1656054482588651,
+    "power_above206_w_m2": 0.07372069499569374,
+    "quiet_photons_per_water": 2955.9212043138346,
+    "high_photons_per_water": 3042.7755090153855
+   },
+   "base_R": 1.35304695604017,
+   "mu_Pa_s": 2.1377510923510025e-05,
+   "scale_sonic_m": 19613428.20121869,
+   "path_sonic_m": 3495748291.10565,
+   "sigma_eff_m2": 5.868882242062682e-19,
+   "kn01_radius_R": 2.566323843483336,
+   "thermal_fixed_density_ceiling": 4.318873662157789e-27,
+   "j_kg_m2_s": 1.8770887745809883e-12,
+   "time_first_5pct_s": 5618859589.156426,
+   "kn_first_5pct": 1.7476425957578336e-05,
+   "response_checks": {
+    "dtu573_part": {
+     "photons_per_water": 789.2449971427872,
+     "gross_uv_w_m2": 0.06329011287174485
+    },
+    "dtu1630": {
+     "photons_per_water": 2924.3743020754123,
+     "gross_uv_w_m2": 0.1908824748248813
+    },
+    "dtu1630_to206": {
+     "photons_per_water": 1648.397153648346,
+     "gross_uv_w_m2": 0.11719901164654706
+    },
+    "dtu1630_long": {
+     "photons_per_water": 2929.1303025652387,
+     "gross_uv_w_m2": 0.19167014432654708
+    }
+   }
+  },
+  {
+   "ocean_k": 445,
+   "wind": "printed",
+   "base_pa": 0.1,
+   "wind_k": 557.7716700862337,
+   "sonic_R": 16.796509457454185,
+   "kn_sonic": 176.20647638653816,
+   "kn1_radius_R": 3.5924790708199628,
+   "seconds": 82039663872.4736,
+   "thermal_dose": 1.3149541566168548e-28,
+   "heat_required_w_m2": 1.2913730268921357e-05,
+   "leiden": {
+    "photons_per_water": 1334.4077034804916,
+    "gross_uv_w_m2": 0.09978573253598923
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 7208.75703276164,
+    "gross_uv_w_m2": 0.4416701139177583
+   }
+  },
+  {
+   "ocean_k": 445,
+   "wind": "printed",
+   "base_pa": 1.0,
+   "wind_k": 525.8590265087212,
+   "sonic_R": 17.815834015255923,
+   "kn_sonic": 174.46448898724438,
+   "kn1_radius_R": 3.8156525755466872,
+   "seconds": 707668956027.6958,
+   "thermal_dose": 1.9483332067546715e-29,
+   "heat_required_w_m2": 1.3196630048234463e-05,
+   "leiden": {
+    "photons_per_water": 1917.9888826609808,
+    "gross_uv_w_m2": 0.138015467850767
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 11671.661939948463,
+    "gross_uv_w_m2": 0.6957121701429984
+   }
+  },
+  {
+   "ocean_k": 445,
+   "wind": "fitted",
+   "base_pa": 0.01,
+   "wind_k": 1233.0293340089172,
+   "sonic_R": 7.598048864939401,
+   "kn_sonic": 0.007754331373989509,
+   "kn1_radius_R": null,
+   "seconds": 577848.7155428568,
+   "thermal_dose": 2.789875123623488e-10,
+   "heat_required_w_m2": 0.34073913053763777,
+   "leiden": {
+    "photons_per_water": 0.18040275449322418,
+    "gross_uv_w_m2": 0.38077361888501565,
+    "thin_dose": 8.505395318273683,
+    "facing_star_dose": 0.3674520344383382,
+    "facing_star_extra_column_dose": 0.216745504430031,
+    "min_subsolar_first_5pct_dose": 0.0047750064163987705,
+    "power_below121_w_m2": 0.05212180053174583,
+    "power_above175_w_m2": 0.11838883303445774,
+    "power_above206_w_m2": 3.3598094404331357e-05,
+    "quiet_photons_per_water": 0.1656337479948167,
+    "high_photons_per_water": 0.1975722192390838
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 0.38971113113112077,
+    "gross_uv_w_m2": 0.6880791550319537,
+    "thin_dose": 7.377863339168903,
+    "facing_star_dose": 0.7075675253674033,
+    "facing_star_extra_column_dose": 0.590177191858631,
+    "min_subsolar_first_5pct_dose": 0.04363372447870659,
+    "power_below121_w_m2": 0.05212548132217773,
+    "power_above175_w_m2": 0.4410687239822739,
+    "power_above206_w_m2": 0.13227862236796037,
+    "quiet_photons_per_water": 0.37600398745399277,
+    "high_photons_per_water": 0.40566070449921504
+   },
+   "base_R": 1.35304695604017,
+   "mu_Pa_s": 4.64007660555387e-05,
+   "scale_sonic_m": 9522514.590255428,
+   "path_sonic_m": 73840.73364649052,
+   "sigma_eff_m2": 3.880505591747849e-19,
+   "kn01_radius_R": null,
+   "thermal_fixed_density_ceiling": 8.15467828792225e-10,
+   "j_kg_m2_s": 4.546668081210295e-08,
+   "time_first_5pct_s": 145217.07174966618,
+   "kn_first_5pct": 1.4996661236529173e-05,
+   "response_checks": {
+    "dtu573_part": {
+     "photons_per_water": 0.18072290815174005,
+     "gross_uv_w_m2": 0.38083286148091894
+    },
+    "dtu1630": {
+     "photons_per_water": 0.3767201525759235,
+     "gross_uv_w_m2": 0.6673174793885902
+    },
+    "dtu1630_to206": {
+     "photons_per_water": 0.2831326066168424,
+     "gross_uv_w_m2": 0.5363376535655692
+    },
+    "dtu1630_long": {
+     "photons_per_water": 0.3752393312514951,
+     "gross_uv_w_m2": 0.6689361337743148
+    }
+   }
+  },
+  {
+   "ocean_k": 445,
+   "wind": "fitted",
+   "base_pa": 0.1,
+   "wind_k": 1019.7920983238928,
+   "sonic_R": 9.18679125588587,
+   "kn_sonic": 0.007754709776192081,
+   "kn1_radius_R": null,
+   "seconds": 4241637.467471322,
+   "thermal_dose": 1.5865408915961414e-12,
+   "heat_required_w_m2": 0.33740837699468634,
+   "leiden": {
+    "photons_per_water": 0.27897803453967684,
+    "gross_uv_w_m2": 0.5768025512487931
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 0.7467924826047989,
+    "gross_uv_w_m2": 1.2464268199502009
+   }
+  },
+  {
+   "ocean_k": 445,
+   "wind": "fitted",
+   "base_pa": 1.0,
+   "wind_k": 885.5443114112046,
+   "sonic_R": 10.579501229897346,
+   "kn_sonic": 0.007702169409856201,
+   "kn1_radius_R": null,
+   "seconds": 33896511.251768194,
+   "thermal_dose": 2.74228890995367e-14,
+   "heat_required_w_m2": 0.33880907002705957,
+   "leiden": {
+    "photons_per_water": 0.38225376155329005,
+    "gross_uv_w_m2": 0.779846500246463
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 1.1390200907856234,
+    "gross_uv_w_m2": 1.8472139518348312
+   }
+  },
+  {
+   "ocean_k": 480,
+   "wind": "printed",
+   "base_pa": 0.01,
+   "wind_k": 709.5499359038998,
+   "sonic_R": 13.203605070823803,
+   "kn_sonic": 4.736424267827881,
+   "kn1_radius_R": 6.202385405778019,
+   "seconds": 286915123.1234075,
+   "thermal_dose": 2.263975809785463e-22,
+   "heat_required_w_m2": 0.00048695937440340994,
+   "leiden": {
+    "photons_per_water": 29.609518098700917,
+    "gross_uv_w_m2": 0.09483418504580855,
+    "thin_dose": 4223.123595010842,
+    "facing_star_dose": 70.39205023270215,
+    "facing_star_extra_column_dose": 70.35081618537308,
+    "min_subsolar_first_5pct_dose": 4.897858300419567,
+    "power_below121_w_m2": 0.01104956386039688,
+    "power_above175_w_m2": 0.04013852725174256,
+    "power_above206_w_m2": 2.3452335471433475e-05,
+    "quiet_photons_per_water": 27.64363954822673,
+    "high_photons_per_water": 31.895166084206
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 98.32657380145724,
+    "gross_uv_w_m2": 0.25303468771241744,
+    "thin_dose": 3663.278140813525,
+    "facing_star_dose": 219.40211643191265,
+    "facing_star_extra_column_dose": 219.37241216609738,
+    "min_subsolar_first_5pct_dose": 44.48704075079998,
+    "power_below121_w_m2": 0.011041934939593163,
+    "power_above175_w_m2": 0.2033035155665434,
+    "power_above206_w_m2": 0.08807161488069307,
+    "quiet_photons_per_water": 96.59286239939335,
+    "high_photons_per_water": 100.34567506648439
+   },
+   "base_R": 1.3857961215215946,
+   "mu_Pa_s": 2.5955772324458654e-05,
+   "scale_sonic_m": 16547869.613088228,
+   "path_sonic_m": 78377731.21628265,
+   "sigma_eff_m2": 5.262405213914131e-19,
+   "kn01_radius_R": 3.4600390464521036,
+   "thermal_fixed_density_ceiling": 5.227697211364774e-22,
+   "j_kg_m2_s": 7.235795067096579e-11,
+   "time_first_5pct_s": 143722292.99748963,
+   "kn_first_5pct": 1.5301705263543873e-05,
+   "response_checks": {
+    "dtu573_part": {
+     "photons_per_water": 29.70782403096548,
+     "gross_uv_w_m2": 0.09501637419085578
+    },
+    "dtu1630": {
+     "photons_per_water": 95.98898927228139,
+     "gross_uv_w_m2": 0.24680971495288928
+    },
+    "dtu1630_to206": {
+     "photons_per_water": 56.41943579856249,
+     "gross_uv_w_m2": 0.15872991219146243
+    },
+    "dtu1630_long": {
+     "photons_per_water": 96.69065468109528,
+     "gross_uv_w_m2": 0.25012909606778966
+    }
+   }
+  },
+  {
+   "ocean_k": 480,
+   "wind": "printed",
+   "base_pa": 0.1,
+   "wind_k": 646.4894144097223,
+   "sonic_R": 14.491524413060134,
+   "kn_sonic": 4.677498453530589,
+   "kn1_radius_R": 6.83896413619915,
+   "seconds": 2432362561.768306,
+   "thermal_dose": 6.633255769951872e-24,
+   "heat_required_w_m2": 0.0004943907796305615,
+   "leiden": {
+    "photons_per_water": 47.903526930946605,
+    "gross_uv_w_m2": 0.14372850291469913
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 226.5824816291016,
+    "gross_uv_w_m2": 0.5439600630437758
+   }
+  },
+  {
+   "ocean_k": 480,
+   "wind": "printed",
+   "base_pa": 1.0,
+   "wind_k": 599.1291345474383,
+   "sonic_R": 15.637058175747327,
+   "kn_sonic": 4.624235059549682,
+   "kn1_radius_R": 7.411029825903038,
+   "seconds": 20726085920.476757,
+   "thermal_dose": 4.58698610954739e-25,
+   "heat_required_w_m2": 0.0005039863238410698,
+   "leiden": {
+    "photons_per_water": 66.99840893387113,
+    "gross_uv_w_m2": 0.19377927776126072
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 361.649077224075,
+    "gross_uv_w_m2": 0.8434508512870392
+   }
+  },
+  {
+   "ocean_k": 480,
+   "wind": "fitted",
+   "base_pa": 0.01,
+   "wind_k": 1840.6135838102982,
+   "sonic_R": 5.089942405134946,
+   "kn_sonic": 0.00041863711566550573,
+   "kn1_radius_R": null,
+   "seconds": 54168.37034985989,
+   "thermal_dose": 5.388998376148486e-05,
+   "heat_required_w_m2": 6.552686928250819,
+   "leiden": {
+    "photons_per_water": 0.008749777852579431,
+    "gross_uv_w_m2": 0.30435201476458956,
+    "thin_dose": 0.7973079997926259,
+    "facing_star_dose": 0.02392151120732167,
+    "facing_star_extra_column_dose": 0.004473971630256443,
+    "min_subsolar_first_5pct_dose": 0.0001849601299886972,
+    "power_below121_w_m2": 0.030133872740367613,
+    "power_above175_w_m2": 0.15086464088508078,
+    "power_above206_w_m2": 6.207029633942175e-05,
+    "quiet_photons_per_water": 0.008287430032502974,
+    "high_photons_per_water": 0.00928742187653377
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 0.029714022520680127,
+    "gross_uv_w_m2": 0.8600942850002826,
+    "thin_dose": 0.6916115291029229,
+    "facing_star_dose": 0.058861503044825195,
+    "facing_star_extra_column_dose": 0.031025007798729683,
+    "min_subsolar_first_5pct_dose": 0.0017204333824219521,
+    "power_below121_w_m2": 0.030134901996464493,
+    "power_above175_w_m2": 0.7067028827109085,
+    "power_above206_w_m2": 0.24735387204981082,
+    "quiet_photons_per_water": 0.029251940479123262,
+    "high_photons_per_water": 0.0302513590997527
+   },
+   "base_R": 1.3857961215215946,
+   "mu_Pa_s": 6.690554984310346e-05,
+   "scale_sonic_m": 6379144.393255214,
+   "path_sonic_m": 2670.5466092061456,
+   "sigma_eff_m2": 3.2881068895029667e-19,
+   "kn01_radius_R": null,
+   "thermal_fixed_density_ceiling": 0.0002070309077142512,
+   "j_kg_m2_s": 8.1348145515134e-07,
+   "time_first_5pct_s": 6382.001300421019,
+   "kn_first_5pct": 1.4054491258432083e-05,
+   "response_checks": {
+    "dtu573_part": {
+     "photons_per_water": 0.008862064047596905,
+     "gross_uv_w_m2": 0.3075309942574109
+    },
+    "dtu1630": {
+     "photons_per_water": 0.028531725833903166,
+     "gross_uv_w_m2": 0.8263915525495923
+    },
+    "dtu1630_to206": {
+     "photons_per_water": 0.018774858734680783,
+     "gross_uv_w_m2": 0.5820387442364273
+    },
+    "dtu1630_long": {
+     "photons_per_water": 0.02836620650144938,
+     "gross_uv_w_m2": 0.8214899733669137
+    }
+   }
+  },
+  {
+   "ocean_k": 480,
+   "wind": "fitted",
+   "base_pa": 0.1,
+   "wind_k": 1335.843113547366,
+   "sonic_R": 7.0132615399909,
+   "kn_sonic": 0.00043200543150030934,
+   "kn1_radius_R": null,
+   "seconds": 337301.5609384757,
+   "thermal_dose": 5.097182508459364e-08,
+   "heat_required_w_m2": 6.215224723329419,
+   "leiden": {
+    "photons_per_water": 0.01785016874434544,
+    "gross_uv_w_m2": 0.6110204615402614
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 0.06772333557770553,
+    "gross_uv_w_m2": 1.9094058395237234
+   }
+  },
+  {
+   "ocean_k": 480,
+   "wind": "fitted",
+   "base_pa": 1.0,
+   "wind_k": 1087.7458829439136,
+   "sonic_R": 8.612872986793464,
+   "kn_sonic": 0.0004339342891926259,
+   "kn1_radius_R": null,
+   "seconds": 2366765.644610616,
+   "thermal_dose": 2.802400403127217e-10,
+   "heat_required_w_m2": 6.131770441476712,
+   "leiden": {
+    "photons_per_water": 0.02769907608347061,
+    "gross_uv_w_m2": 0.941322860718916
+   },
+   "dtu1773_tail": {
+    "photons_per_water": 0.10948769994277967,
+    "gross_uv_w_m2": 3.0501499076639136
+   }
+  }
+ ],
+ "execution": {
+  "host": "GEEKOM",
+  "threads": 1,
+  "simulation_hours": 0,
+  "analysis": [
+   "Wall 0.96 s CPU user 0.80 s system 0.15 s MaxRSS 87572 kB",
+   "Wall 0.63 s CPU user 0.51 s system 0.12 s MaxRSS 93952 kB"
+  ],
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1"
+ }
+}
