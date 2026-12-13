@@ -108,6 +108,11 @@ with the ascent estimate. Meanwhile deeper layers gained 32.22 and 30.21 W/m² r
 Thus the warmer surface under the ascent estimate coincided with a **7.90 W/m² reduction
 in upper-ocean heat loss** while deep uptake remained substantial.
 
+In the northern basin of Rozhdestvenskiy, [freshwater ice](open_moon_freshwater_ice.md)
+persisted in the same eight of eleven cells at every observation in year 62 with currents.
+The ascent estimate reduced the year-end basin mean from 1.005 m to 0.777 m. With isolated
+columns, every cell cleared at some point under both cloud treatments.
+
 ## Ground temperature, snow and precipitation
 
 With the ascent estimate and currents, the mean fraction of land below 273.15 K was

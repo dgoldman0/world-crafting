@@ -5951,6 +5951,20 @@ adjustment from an earlier all-freshwater pair in which the surface contrast nar
 from 3.24 K in year six to 2.16 K in year eighteen. The eventual contrast with seawater
 in South Pole–Aitken remains open.
 
+## 49. Freshwater ice growth and melt, 13 December 2026
+
+Across both cloud treatments in section 48, [ice in Rozhdestvenskiy](open_moon_freshwater_ice.md)
+persisted through the second year of circulation in the same eight of eleven cells.
+The same cells retained ice at every observation from year 2 through year 20 in the
+earlier all-freshwater control. Over its final five years the northern basin lost an
+average of 0.028 m of ice per year as gains fell to 0.502 m against losses of 0.530 m.
+
+The [annual observations](../validation/open_moon_freshwater_ice.json) distinguish local
+thickening from an increase in total volume. From the end of year 16 to the end of year 20,
+the thickest cell grew by 0.660 m while ice volume across all basins declined by 7.6%.
+Because the ocean continued to warm at depth, the eventual thickness and extent with
+seawater in South Pole–Aitken remain open.
+
 ## First steps, at the author's word [prop]
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the

@@ -192,6 +192,12 @@ each of which can include shorter bare-ground periods. Although daylight snow ra
 reflectance and reinforces cooling, the paired change in circulation leaves the temperature
 effect of snow alone unmeasured.
 
+The [16-hour ice records](open_moon_freshwater_ice.md) distinguish survival through melt
+periods from continued growth. In the small northern basin of Rozhdestvenskiy with currents,
+eight of eleven cells retained ice at every observation from year 2 through year 20.
+Between the ends of years 16 and 20 the basin mean declined from 3.456 m to 3.295 m while
+the thickest cell grew from 6.552 m to 7.212 m.
+
 ## What changed in the model
 
 Starting from the end of year 60 of the cloud phase and particle size run, the

@@ -45,6 +45,11 @@ persisted across the cloud treatments, even as the upper 243 m with currents los
 of water area under reference clouds and only 0.67 W/m² under the ascent estimate. The
 corresponding coupled equilibrium temperatures remain open.
 
+In both circulating runs, [freshwater ice](open_moon_freshwater_ice.md) persisted at every
+observation in eight of eleven cells of the northern Rozhdestvenskiy basin through year 62.
+In the older twenty-year experiment with fresh water everywhere, total ice volume across
+the basins declined by 7.6% over the last four years while the thickest cell kept growing.
+
 [Rules fixed before the continuations](../validation/settled_climate_rules.json) ·
 [Numerical results and hashes](../validation/settled_climate.json) ·
 [Earlier clock test, section 34](gap_series.md)
