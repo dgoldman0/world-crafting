@@ -5,8 +5,10 @@ gap between its GCM and CM1 to this project, carrying the gap as a range in its 
 `research/decisions.md` at `03da9585`, line 846). The study asks whether ExoPlaSim and CM1, run on the Moon, a
 low-gravity waterworld and Earth, can separate the gap's causes without a third model, ROCKE-3D lying beyond the
 machine's present resources, and whether MITgcm belongs in the lab. The decision of 9 November 2026 deferred MITgcm
-on the grounds in section 2. The coupled sea comparisons in sections 46 and 47 reopened that work on
-13 December 2026. Further runs in the proposed series depend on the stages and ports named below and on
+on the grounds in section 2. On 13 December 2026 the lab used MITgcm as an ocean beneath ExoPlaSim
+(sections 46–50). The [guide to ocean models](ocean_models.md) develops the method for other worlds.
+[Section 51](#51-ocean-models-and-the-atmospheric-comparison) relates those results to the proposed
+atmospheric tests in section 1. Further runs depend on the stages and ports named below and on
 the author's direction (`PLAN.md`, "Decisions").
 
 Tags: [read] a named source; [calc] arithmetic here; [lit] published work, "to verify" marking a figure unchecked
@@ -108,6 +110,9 @@ to verify], so ERA5 and observed forcing give the sharp targets. Within the fami
 Sotin's relation, so g, H/R and the cell in scale heights change together [read: `waterworlds.md`; calc].
 
 ## 2. MITgcm, left out for now
+
+This assessment dates from 9 November 2026. The later basin experiments used MITgcm for
+the ocean while ExoPlaSim continued to compute the atmosphere.
 
 | Package | Physics | Earth values compiled in checkpoint69s [read: Terluna's checkout, `ocean/src/MITgcm` on the research drive] | Convection independent of simplified Betts–Miller |
 |---|---|---|---|
@@ -5980,7 +5985,36 @@ start changed the second-year land air mean with currents by +0.002 K, compared 
 comparisons from the long freshwater adjustment. The thermal distribution after the
 coupled ocean settles remains open.
 
+## 51. Ocean models and the atmospheric comparison
+
+On 13 December 2026 the lab concluded the Open Moon ocean series in sections 46–50.
+In the global model at full light, [reducing slab depth](ocean_models.md) from 50 m to
+15 m at the original freezing threshold more than tripled the mean local temperature
+range over water in years 71–80. The mean nighttime rain rate over water rose by only
+0.023 mm per 24 hours. Because these averages span the whole ocean, testing agreement
+with Cloud Model 1 (CM1) still requires sampling the same locations under comparable
+atmospheric forcing and sea temperatures.
+
+### Proposed Earth test
+
+The lab has examined dilution in published CM1 simulations (section 15) and compared
+the global model's convection schemes on Earth, including runs on fifteen levels
+(section 12) and runs with observed sea temperatures (section 19). The open question in
+step 3 of section 1 is how well CM1 reproduces rain and upper-air temperatures when
+observations constrain the large-scale atmospheric forcing.
+
+Before a run, check the available period and forcing fields from the Tropical Warm Pool
+International Cloud Experiment (TWP-ICE). Identify which rain and upper-air observations
+contributed to constructing the forcing, so that the comparison distinguishes independent
+measurements from quantities already constrained by the inputs. The proposed Earth
+boxes in step 4 would then compare prescribed ascent with ascent responding to the
+simulated atmosphere. The gravity pair and the rotating waterworld follow in steps 5 and 6.
+
 ## First steps, at the author's word [prop]
+
+The original November proposal below records the initial priorities. Sections 9, 12, 15
+and 19 report the subsequent Earth comparisons, and section 51 describes the remaining
+test under observed atmospheric forcing.
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
    dilution report's zero-buoyancy inversion: no runs, and it settles whether CM1 at the lunar grid's scaled spacing

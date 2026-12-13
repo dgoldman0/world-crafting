@@ -146,10 +146,21 @@ generates CM1's case families into explicit entries (architecture.md, "Specifica
   anchor near the transition: the Moon's 29.5-day solar day and the Open Moon's air at 1.2 atm, which make it the
   Moon's all-ocean twin in the comparison of ExoPlaSim with CM1 ([gap_series.md](gap_series.md)).
 
+## Ocean depth at the three-dimensional anchors
+
+Stage 12 uses a slab ocean. For the rotating twin, compare the local temperature range,
+the hour of maximum evaporation and the fraction of rain falling at night when assessing
+the choice of slab depth. On a locked world, the corresponding spatial comparison is
+between the illuminated and dark hemispheres. A slab can store heat locally while the
+atmosphere transports heat between them. Testing the contribution of ocean currents would
+require a separate [comparison with a circulating ocean](ocean_models.md). The Open Moon
+basin experiments supply a method for that comparison. Their cooling during adjustment
+applies to those basins and initial profiles.
+
 ## Possible later additions
 
 - A three-dimensional model of steam, an air whose main gas condenses, for which the registry refuses ExoPlaSim and
   CM1.
-- An ocean that carries heat sideways, beneath a locked world's day side.
+- Ocean heat transport between the illuminated and dark hemispheres of a locked world.
 - Water brought to a smaller rocky planet, with its changed mass, size and gravity.
 - The Moon at 1.0 atm, Mars at 1 bar and a slowly rotating Earth-like planet (architecture.md, "Decisions").

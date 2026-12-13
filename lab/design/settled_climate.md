@@ -57,6 +57,10 @@ In year 62 with southern seawater, currents and cloud water from ascent, the hig
 annual land air mean was 286.09 K. Even the warmest complete 715-hour model day over
 land averaged 286.66 K.
 
+The [guide to choosing an ocean model](ocean_models.md) compares the daily cycle, surface
+exchange and heat storage across these ocean treatments. It describes how to test whether
+a simpler ocean resolves the quantity of interest on another world.
+
 [Rules fixed before the continuations](../validation/settled_climate_rules.json) ·
 [Numerical results and hashes](../validation/settled_climate.json) ·
 [Earlier clock test, section 34](gap_series.md)

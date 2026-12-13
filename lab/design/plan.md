@@ -195,6 +195,15 @@ studies (Terluna's `research/decisions.md` at `03da9585`, line 846). [gap_series
 Earth, an all-ocean twin of the Moon and the Moon that separate the gap's causes, Earth first; `PLAN.md` step 4
 revises this section with the ports.
 
+## Ocean comparisons
+
+The [guide to ocean models](ocean_models.md) uses the Open Moon to compare the daily temperature
+range, heat exchange, mixing, ice and rainfall under different ocean treatments. The basin experiments
+completed on 13 December 2026 measured the first response to circulation. Further study of the
+Open Moon's regional climate and equilibrium belongs to Terluna. The lab retains the paired tests
+for evaluating ocean models on other worlds and resumes the [atmospheric comparison](gap_series.md#51-ocean-models-and-the-atmospheric-comparison)
+on Earth.
+
 ## Order and cost
 
 - **Stages 1, 2, 4 and 6** cost seconds to minutes of one core.
