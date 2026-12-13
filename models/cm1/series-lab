@@ -1,0 +1,15 @@
+patches/lab/01-the-simple-boundary-layers-tendencies-per-unit-mass.patch
+patches/lab/02-beljaars-gust-over-water.patch
+patches/lab/03-raindrop-limits-at-the-builds-gravity.patch
+patches/lab/04-rains-fall-law-and-self-collection-for-the-world.patch
+patches/lab/05-factors-on-autoconversion-and-accretion.patch
+patches/lab/06-gravity-co2-and-o2-from-the-namelist.patch
+patches/lab/07-the-soils-top-layer-from-the-namelist.patch
+patches/lab/08-the-suns-declination-from-the-namelist.patch
+patches/lab/09-the-winds-own-nudging-and-the-inflow-of-the-reference.patch
+patches/lab/10-the-boxs-own-large-scale-vertical-wind-by-the-damped-gravity-wave.patch
+patches/lab/11-the-boxs-own-large-scale-vertical-wind-by-the-weak-temperature-gradient.patch
+patches/lab/12-the-nudging-window-held-by-the-steps-time.patch
+patches/lab/13-each-threads-own-copies-in-three-threaded-loops.patch
+patches/lab/14-morrison-ice-microphysics-switches.patch
+patches/lab/15-nssl-gravity-and-ice-switches.patch

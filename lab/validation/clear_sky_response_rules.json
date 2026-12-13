@@ -1,0 +1,106 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules of one reading, fixed before any column is computed: the clear sky's outgoing infrared on the Open Moon runs' own columns, by the model's own records, by the off-line copy of PlaSim's longwave with the run's table, and by the reference radiation model, at the two ends of each run's ten years. It asks whether the weak fall of the clear-sky outgoing infrared in the run `nofactors_dyn` (lab/design/gap_series.md, section 34: 6.05 W/m2 over 6.07 K of surface cooling) belongs to the columns, as the model produced them, or to the scheme with its table, whose error against the reference would then move as the columns leave the state the table was fitted on. Arithmetic on stored output: no model run, and lab code changed by one module of this reading with its tests",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "rules, with no column computed. Whatever the reading gives is a calculation on clear-sky columns of one model at T21 on fifteen levels against a reference that is itself a calculation; it states nothing measured about the Moon",
+ "decision": "where the scheme's error moves materially across the cooling, the table is refitted or extended before a further Open Moon run of the GCM is read for the design temperature; where the columns own the weak response, the table stands and the next step is the attribution of the three settings",
+ "known_when_written": {
+  "tag": "[read] the committed records",
+  "the_runs": "section 34: `nofactors_dyn` cools from 300.76 K in year 1 to 294.69 K in year 10 while its clear-sky outgoing infrared falls 6.05 W/m2 and its vapour column from 269 to 161 kg/m2; its own line of net flux on surface temperature gives 0.38 W/m2 per kelvin. `fixed` cools from 300.72 to 298.55 K",
+  "the_table": "every run named here read the table of rows held fixed (lwcorr.dat, sha256 2552a2e0...95e5, NLWCEXP = 0), fitted on the held state at 300.2 K without a term for the ground. On own-step snapshots of a tenth year it leaves +0.09 W/m2 over land and +0.29 W/m2 over sea at the top of `fixed` (298.55 K; section 27) and -0.34 and -0.08 W/m2 at the top of `design` (291.06 K; section 29), with up to 1.9 and 6.9 W/m2 in a layer. No such test was made on `nofactors`, `nofactors_dyn` or a first year",
+  "earlier_states": "section 25, on three states that formed under tables scaled with T^4: between 305.2 and 300.2 K the reference's outgoing infrared changes by 0.20 W/m2 per kelvin of surface temperature and the scheme's own by 0.53; between 300.2 and 289.5 K by 0.85 and 0.85",
+  "the_known_column": "the reference on the fine column of lab/validation/lunar_longwave_layout.json, a moist adiabat under an isothermal layer at 170 K: 188.12, 215.03, 241.24, 258.71 and 280.56 W/m2 at 270, 285, 300, 308 and 316 K, 1.75 to 1.79 W/m2 per kelvin between 270 and 300 K; a column unlike the runs'",
+  "expected": "by the two tests of a tenth year the scheme's error under rows held fixed stood within 0.4 W/m2 of zero at the top 1.7 and 9.2 K below the fitted state, so the expected verdict is the columns'. The thresholds below can still fail: between 305.2 and 300.2 K the same error moved by 1.6 W/m2"
+ },
+ "runs": {
+  "tag": "[read]",
+  "nofactors_dyn": "agents/clock_test/runs/nofactors_dyn in the compute machine's store: the run in question, on which the verdict is read",
+  "fixed": "agents/form_runs/runs/fixed: the baseline at full sunlight under the same table",
+  "nofactors": "agents/design_without_factors/runs/nofactors: the three settings under PlaSim's own dynamics step; read beside the verdict",
+  "fixed_dyn": "the baseline on the physics' step, which another work is making: its folder is the one that agents/baseline_clock/DONE names once it exists. Where the file is absent when the rest is done, this reading waits on it once, for 60 minutes at most, and is then handed back without the run, which is said",
+  "years": "1 and 10 of each run for the reference; every year from 1 to 10 for the records and the copy",
+  "shared": "one start, one build of 27 patches, one table and one curved-air ledger (twilight.dat, a74f3d64...6646); each folder is read in place and unchanged"
+ },
+ "columns": {
+  "tag": "[code] the reader of the lab (python/climate/gcm/longwave_state.py, record_states)",
+  "state": "the state at a record's last step, to which its clear-sky codes belong (C29): the surface temperature from code 107 under the run's table and exponent; the air temperature and the surface pressure as the mean of the record and the next, the two intervals of 71.5 hours about the step; the humidity as the record's own held field, renewed 3 steps before the step: each yearly segment starts 4 steps after a renewal and a record's last step is the 143rd of its interval (NSTPW 143; `within = 3`). A year gives 119 such records of 2,048 columns",
+  "every_column": "the model's records and the copy are formed on every column of the 119 records of a year",
+  "the_sample": "the reference is passed on 2,048 columns of a year: the 17 records of index 3, 10, ..., 115 (from 0), and in the j-th of them the cells whose index in the reader's order leaves the remainder j on division by 17, so that each cell of the grid is taken once, in one of 17 records spread through the year. Year 1 and year 10 take the same cells in the same records, which pairs their columns",
+  "why_columns": "the outgoing infrared of a mean column differs from the mean over columns, so the reading takes the records' own columns and carries the reference's cost by the sample's size",
+  "means": "area-weighted on the Gaussian grid, each record with equal weight; over every column, over land and over sea by the land share that lw_correction reads"
+ },
+ "quantities": {
+  "tag": "[calc]",
+  "what": "the outgoing infrared at the top under a clear sky, W/m2, positive upward, for a run and a year",
+  "M": "the model's own: code 104 at each record's last step",
+  "C": "the off-line copy of lwr on the state, with the curved air's escape and the run's table as the run applies them (plasim_longwave.clear_sky)",
+  "S": "the scheme with its table: the copy with the table's rows and without the curved air's escape",
+  "A": "the curved air's escape, C less S: the ledger's term, each layer's share scaled with its temperature to the fourth power. The reference is plane-parallel and holds no such term, so A is stated as its own part of the model's fall and judged by nothing here",
+  "R": "the reference: the correlated-k model on the reference column under the power lay-out on eight sublayers a layer, read from the gas tables of the lab's store (the routine product, 22cc13ac...; the product of the whole grid, 76f4369a..., where the pass reports a column beyond the routine nodes). No bound's value is held: a column beyond the tables' range stops the pass and is reported",
+  "E": "the scheme's shortfall at the top, R less S on the same columns: what the table leaves, positive where the scheme with its table sends too little to space. By layer, the scheme's flux converging in the layer less the reference's, with the ground's joined to the lowest layer's, as the table holds no term for the ground",
+  "fall": "for each quantity X the fall across the cooling is X(year 1) less X(year 10); the falls of M and C are formed over every column, those of S and A over every column and on the sample, those of R and E on the sample",
+  "the_whole_year": "the reference's mean over every column of a year is estimated as S over every column plus E on the sample"
+ },
+ "closure": {
+  "tag": "[calc]",
+  "what": "C less M over every column of a year, and the fall of C less the fall of M: how closely the copy on the estimated states repeats the run's own figure. The root mean square by column is stated beside the mean",
+  "bound_w_m2": 0.3,
+  "rule": "the verdict is read where the mean of C less M lies within 0.3 W/m2 of zero in year 1 and in year 10 of `nofactors_dyn` and the two falls agree within 0.3 W/m2; otherwise the verdict is \"undecided\" and the closure is the finding"
+ },
+ "sampling": {
+  "tag": "[calc]",
+  "the_estimated_state": "on year 10 of `fixed` the table's test of section 27 stands on the 60 own-step snapshots of an hourly rerun, 122,880 columns, with a reference pass of its own. E on the sample of records is set beside that test's +0.166 W/m2 over every column: the difference sizes the estimate of the state and the sample together",
+  "the_sample": "S, C and M on the sample are set beside their means over every column for each run and year; the same is done for the reference on the stored pass of year 10 of `fixed`, of which a like sample is drawn (17 of the 60 snapshots, each cell once)",
+  "the_error_of_D": "the standard error of D (below) is formed from the 17 records' weighted means of the paired difference, their weighted standard deviation over the root of 17",
+  "bound_w_m2": 0.3,
+  "rule": "the verdict is read where that standard error lies at or below 0.3 W/m2; otherwise it is \"undecided\""
+ },
+ "reference_uncertainty": {
+  "tag": "[read] sections 25, 26 and 28 and notes/reference_radiation.md",
+  "level": "beside its line-by-line model on six columns of the 305.2 K lunar state the correlated-k scheme reads the outgoing infrared 0.8 to 1.5 W/m2 high and converges 3.2 to 4.5 W/m2 more in the layer at sigma 0.211; the power lay-out returns a finely layered lunar column within 0.12, 0.07, 0.24, 0.75 and 1.16 W/m2 at the top at 270, 285, 300, 308 and 316 K. On cooler lunar states the reference is unread against its line-by-line model",
+  "change": "for a change across 6 K near 295 to 301 K the uncertainty is taken as 0.5 W/m2, an estimate: the lay-out's error moves by 0.17 W/m2 between 285 and 300 K on the known column, and the six columns' offsets from the line-by-line model span 0.7 W/m2 at one state",
+  "use": "the lower threshold of the verdict is twice that estimate, and the upper one the lab's bound for a table at the top"
+ },
+ "verdict": {
+  "tag": "[calc] by the thresholds; [int] its reading",
+  "on": "`nofactors_dyn`, years 1 and 10, the sample, over every column",
+  "D": "E(year 10) less E(year 1), W/m2: the movement of the scheme's error across the cooling, equal to the fall of S less the fall of R. Positive where the scheme with its table falls more than the reference; negative where it falls less, so that the scheme weakens the response",
+  "the_columns": "|D| at or below 1.0 W/m2: the scheme's error stays within twice the reference's uncertainty of a change, 0.16 W/m2 per kelvin of the 6.07 K. The reference then falls as the scheme does on the run's columns, the weak response is the columns', and the table stands",
+  "the_schemes": "|D| at or above 2.5 W/m2, the lab's bound for a table at the top and 0.41 W/m2 per kelvin, as large as the run's own line of 0.38: the scheme's error moves materially, and the table is refitted or extended before a further run is read for the design temperature. The sign says which way: negative, the scheme with its table owns that much of the weakness; positive, the scheme adds that much to the fall and the columns' own response is weaker still",
+  "undecided": "|D| between 1.0 and 2.5 W/m2, or the closure or the sampling beyond its bound",
+  "beside_it": [
+   "D over land and over sea",
+   "E in each year over land and over sea against 2.5 W/m2, and the largest residual in a layer: the table's standing on each state by the lab's bound, here on estimated states of the records",
+   "the same quantities for `fixed`, `nofactors` and, where it is finished, `fixed_dyn`, each across its own cooling, and E between the runs in year 10",
+   "the falls per kelvin of the surface temperature of the same columns"
+  ]
+ },
+ "parts": {
+  "tag": "[calc]",
+  "of": "the fall of R, and of S beside it, between year 1 and year 10 of `nofactors_dyn`, on the paired columns of the sample; for S on every column as well",
+  "relative_humidity": "over liquid at every temperature, as mkclouds reckons it (B20): the humidity over PlaSim's saturation value at the layer's own temperature and pressure",
+  "how": "mixed columns that take named parts from the other year's column of the same cell and record, each passed like a state. A layer whose temperature or pressure is swapped keeps its relative humidity; a layer whose relative humidity is swapped keeps its temperature",
+  "the_two_sided_split": "the temperature at held relative humidity (the surface, every layer and the surface pressure) and the relative humidity of every layer, each formed from both ends and halved, so that the two sum to the fall: from year 1 with year 10's temperatures, and from year 1 with year 10's relative humidity, which is year 10 with year 1's temperatures",
+  "one_at_a_time": "from year 1's columns, each alone: the surface temperature; the temperature of the fourteen layers below the top one with the surface pressure, at held relative humidity; the top layer's temperature; and the relative humidity of the three layers above sigma 0.26, of the three from sigma 0.26 to 0.63 and of the nine below. What their sums leave of the two forward parts is stated as the interaction",
+  "above_the_tropopause": "the model's levels hold no temperature minimum. In the yearly means of section 34 the lapse d ln T / d ln p reads 0.11 between sigma 0.038 and 0.119 and 0.24 to 0.27 in the two intervals below, against 0.286 for a dry adiabat, so the air above the tropopause is taken as the top layer, above the half level at sigma 0.0766. The share of columns whose lapse first falls below half the dry adiabat at that interval is stated",
+  "the_scheme_by_level": "for S alone, on the sample, the same one-at-a-time parts for each of the fifteen layers",
+  "passes": "for the reference: 2 states and 8 mixed samples of `nofactors_dyn`, and 2 states each of `fixed`, `nofactors` and `fixed_dyn`: 16 passes of 2,048 columns"
+ },
+ "cost": {
+  "tag": "[prop] an estimate before the start, for the compute machine",
+  "estimate": "16 reference passes, 32,768 columns, at the recorded 0.058 to 0.079 s a column a process: 8 to 11 minutes on 4 processes at nice 10, more where the machine's other work slows them; the records and the copy on every column of forty years, about 3 minutes on up to 4 processes; under 1 GB written, into agents/clear_sky_response alone. In all 11 to 17 minutes on at most 4 threads",
+  "approved": "up to 30 minutes on at most 4 threads at nice 10",
+  "stop": "where the first two passes place the whole beyond 30 minutes, the passes stop and the reading returns to the coordinator with what it holds",
+  "the_machine": "load and memory are read before the start; the sum of all jobs stays at or below a load of 28; other works' processes and folders are left as they are"
+ },
+ "limits_known_beforehand": [
+  "the states are estimates at a record's step: the humidity is 3 steps old and the air temperature a mean of two intervals of 71.5 hours; the closure and the own-step test of `fixed` size what that costs in the mean",
+  "the clear-sky codes hold one step in 143 (C29), so a yearly mean of 119 steps stands for the year",
+  "the reference is a calculation, plane-parallel, unread against its line-by-line model on states cooler than 305 K, and it holds one temperature from the top full level up to 1 Pa",
+  "the curved air's escape lies outside the reference: its fall is a part of the model's response that this reading sizes and leaves unjudged",
+  "the mixed columns pair one year's weather with another's at the same cell and record, which loosens the tie between a column's temperature and its humidity; the two-sided split halves that bias and the one-at-a-time parts carry it",
+  "the runs are in adjustment: year 1 and year 10 are two states of a cooling run, each a year of 119 steps",
+  "the verdict concerns the top of the air in the global mean; a table can hold there while its layers stray"
+ ]
+}

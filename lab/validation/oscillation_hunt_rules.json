@@ -1,0 +1,183 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the plan for a reading of the fading swing of about ten model years in the Open Moon's run design_corrected (lab/design/gap_series.md, sections 31 and 32): which stores of the lab's GCM hold its memory, which couplings close its loop, and what sets its period and its decay. The reading takes the stored raw output and the model's code alone, with no model run. The plan is fixed here before any lag, phase or budget of the swing is computed",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or a run's stored output; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "a plan, with an inventory read from code and namelists. Whatever the reading gives is a statement about one model at T21 on fifteen levels in one realization of each run, and states nothing measured about the Moon",
+ "lab_decision_served": "whether the three settings of 30 November 2026 (NDAMPTIME = 1, the top friction at 546.4 and 2,732 days, NPBL = 1) stand in the Open Moon's design run: the swing appears with them and is absent from the runs without them, so the decision needs the swing's mechanism and the experiment that would isolate it",
+ "state_of_knowledge": {
+  "tag": "[read]",
+  "seen_before_this_plan": "the yearly values of sections 31 and 32 and of lab/validation/nofactors_circulation.json: in design_corrected the northern jet is weakest in years 9, 17 and 27; the northern cell peaks in years 3 and 13 and is weakest in years 7 to 9 and 17 to 19, the southern cell the reverse; the relative humidity at sigma 0.437 between 90 S and 60 S falls to 0.21 in year 9 and to 0.44 to 0.47 in years 16 to 19; the global net flux at the top peaks in years 7, 17 and 27; the surface warms from 301.7 to 304.5 K. In nofactors and design the northern jet collapses in years 7 to 9. The predictions below were written with these yearly values known; no index finer than a year, no sea temperature by hemisphere, no soil reading, no wind by level group and no budget had been computed",
+  "unchecked_inheritance": "the yearly cell strengths, jets and humidities are another reading's and are checked here on a sample before they are leaned on (`integrity`)"
+ },
+ "read_beforehand": [
+  "AGENTS.md of the lab's checkout: Commits, File and evidence practice, Writing",
+  "lab/design/gap_series.md, sections 31 and 32; notes/defect_log.md, A15; lab/validation/open_moon_corrected.json; lab/validation/nofactors_circulation.json and its rules",
+  "the source of the build that made design_corrected (the store's exoplasim-b1431e08c51460f7, 24 patches): oceanmod.f90, landmod.f90 and plasim.f90 in the parts named under `inventory`; the run folder's namelists and its two surface files",
+  "the scripts reduce_year.py (agents/design_without_factors) and spectral_circ.py (agents/nofactors_circulation), which this reading reuses"
+ ],
+ "inventory": {
+  "tag": "[code] the namelists of design_corrected and the build's source; [calc] the time constants",
+  "time_units": "a model year is 17,160 steps of 30 minutes, 357.5 days of 24 hours; a record of the output is the mean of 143 steps, a tenth of the model's solar day, and a year holds 120 records; a sixth of a year is 20 records, 59.6 days. The orbit's year of 365.256 days is 1.0217 model years, so the eccentricity's cycle (0.0167) slips through the model year once in 47 model years",
+  "stores_with_a_memory_beyond_half_a_year": [
+   {"store": "the sea's mixed layer", "state": "one temperature for each sea cell (ysst)", "governed_by": "MLDEPTH = 50 m, density 1,030 kg/m3, specific heat 4,180 J/kg/K (oceanmod.f90, mksst); no horizontal diffusion (nhdiff = 0), no flux correction (nfluko = 0), no deep ocean (one layer, NLSG = 0)", "capacity_j_m2_k": 2.1527e8, "time_constant_model_years": "capacity over feedback: 4.6 at 1.5 W/m2 per kelvin, 2.3 at 3, 0.7 at 10; at a period of ten years the layer takes 4.4 W/m2 for each kelvin of swing"},
+   {"store": "the air's heat", "state": "temperature on fifteen levels", "governed_by": "the column's mass, 121,590 Pa over 1.624 m/s2 = 74,860 kg/m2, 7.4 times Earth's", "capacity_j_m2_k": 7.56e7, "time_constant_model_years": "2.4 for each W/m2 per kelvin of feedback taken as 1; the dry column holds as much heat for each kelvin as 17.5 m of sea, and its vapour adds to that"},
+   {"store": "the wind of the top two levels", "state": "vorticity and divergence at sigma 0.038 and 0.119, which hold 7.7% and 8.5% of the air's mass", "governed_by": "TFRC = 47,208,960 and 236,044,800 s under NDAMPTIME = 1: a linear friction on the relative vorticity and the divergence of every wavenumber (plasim.f90, lines 3974 to 4005)", "time_constant_model_years": [1.528, 7.642], "note": "the baseline's friction of 20 and 100 days under PlaSim's conversion acts over the same 546.4 and 2,732 days, so this store and its rate are common to the runs with the swing and those without"},
+   {"store": "the wind of the levels below the friction", "state": "vorticity and divergence from sigma 0.211 down", "governed_by": "no linear damping of the zonal mean: the horizontal diffusion of order 8 leaves the largest scales alone, and the surface's drag acts on the lowest levels through the vertical mixing", "time_constant_model_years": "unstated by the code; read from the output"},
+   {"store": "the soil's heat", "state": "five temperatures under each land cell", "governed_by": "DSOILZ = 0.4, 0.8, 1.6, 3.2, 6.4 m, conductivity 1.8 W/m/K, capacity 2.4e6 J/m3/K, no flux through the bottom (landmod.f90, mktsoil)", "capacity_j_m2_k": 2.976e7, "time_constant_model_years": "with the surface held the slowest mode e-folds in 2.9, the next in 0.32; a ten-year swing of 1 K at the surface draws 0.32 W/m2 and reaches the deepest layer at 0.47 K, 2.1 years late"},
+   {"store": "the soil's water", "state": "one bucket for each land cell (dwatc)", "governed_by": "capacity dwmax, 0.5 m where no file gives it; rain less evaporation fills it, the excess runs off at once, and the wetness factor is the content over 0.4 of the capacity, held at 1 above that (landmod.f90, wandr and line 564)", "time_constant_model_years": "0.8 to 1.7: the capacity over 1.8 mm/day of evaporation or over 0.8 mm/day of rain less evaporation"},
+   {"store": "the air's vapour", "state": "specific humidity on fifteen levels", "governed_by": "the column over the rain: a third of a year in the global mean, longer over the poles, read by band from the output", "time_constant_model_years": "read from the output"}
+  ],
+  "stores_switched_off_or_empty": "vegetation (NVEG = 0), glaciers (NGLACIER = 0), carbon (NCARBON = 0); sea ice and snow are modelled and absent from every yearly mean of the earlier readings, which this reading checks by sixth",
+  "land_by_band": {"what": "the land's share of each band's area from the run's mask (N032_surf_0172.sra), bands by the Gaussian rows", "90S_60S": 0.739, "60S_30S": 0.686, "30S_0": 0.589, "0_30N": 0.494, "30N_60N": 0.579, "60N_90N": 0.939, "south": 0.647, "north": 0.585, "globe": 0.616, "relief": "the zonal mean height runs from 1,070 m near 64 S to 2,630 m at 3 S and 2,600 m at 86 S"}
+ },
+ "inputs": {
+  "tag": "[code]",
+  "primary": "design_corrected, model years 1 to 30: agents/open_moon_config/runs/design_corrected, the files MOST.00001 to MOST.00030, each held to the sha256 that lab/validation/nofactors_circulation_rules.json names",
+  "cross_checks": {
+   "nofactors": "agents/design_without_factors/runs/nofactors, years 1 to 10",
+   "design": "agents/design_at_bound/runs/design, years 1 to 10",
+   "fixed": "agents/form_runs/runs/fixed, years 1 to 10",
+   "base": "agents/twin_runs/runs/base, years 1 to 30",
+   "beyond_the_brief": "damp_diffusion (agents/twin_runs/runs, the corrected diffusion alone with the baseline's friction and boundary layer) and pbl_nonlocal (agents/nonlocal_gcm/runs, the nonlocal boundary layer alone), years 1 to 10 each, from the start of design_corrected: read for the reference index and the stores alone, to see whether one setting by itself gives the first swing"
+  },
+  "what_a_record_holds": "the fluxes, the rain, the evaporation, the cloud and the vapour column are means over the record's 143 steps; temperature, vorticity, divergence and surface pressure are means of spectral fields; the clear-sky codes 103 and 104 hold the record's last step (C29); the humidity (code 133) is a held field (A10), read by the lab's rule; the relative humidity is reckoned over liquid at every temperature (B20)"
+ },
+ "integrity": {
+  "tag": "[calc]",
+  "checks": [
+   "each file of design_corrected matches its sha256 and holds 120 records of finite fields",
+   "the global yearly means of the surface temperature, the net flux at the top, the rain and the vapour column match lab/validation/open_moon_corrected.json, /where_it_levels/yearly, within 1e-3 of each unit",
+   "the zonal wind synthesized through spectral_circ.py matches the wind that ExoPlaSim's own postprocessor gave for the same year in agents/open_moon_config/reduced, on one year, within 0.01 m/s in the yearly zonal mean",
+   "the cells' strengths, the rising branch and the jets of years 3, 9 and 13 match the values of lab/validation/nofactors_circulation.json within 1% and 0.1 degree; a mismatch is reported and this reading's own values stand",
+   "the sea's budget: the mixed layer's capacity times the change of the sea cells' mean temperature over a year equals the year's mean of the net surface flux (codes 176 + 177 + 146 + 147) over those cells within 0.2 W/m2 by hemisphere; a failure marks the sign or the code of a flux as misread and stops the sea's tests until it is found",
+   "sea ice and snow are zero in every sixth"
+  ]
+ },
+ "indices": {
+  "tag": "[prop] fixed here",
+  "resolution": "each index by sixth of a model year, 180 values over the thirty years, from zonal means stored for every record",
+  "bands": "90 S to 60 S, 60 S to 30 S, 30 S to 0, 0 to 30 N, 30 N to 60 N, 60 N to 90 N by the Gaussian rows, and the two hemispheres; land cells and sea cells apart for every surface field",
+  "list": [
+   "the sea's surface temperature and the net surface heat flux with its four terms, by band and hemisphere, over sea and over land",
+   "the soil's water (code 140) with rain, evaporation and run-off over land, and the soil's five temperatures or those the output holds (codes 183, 207, 208, 209, 170), by band",
+   "the zonal wind and the relative angular momentum by level group (the top two levels; sigma 0.211 to 0.437; sigma 0.567 and below) and hemisphere, with the surface's torque from the stress (code 180)",
+   "the two cells' strengths (the largest of the mass streamfunction in each hemisphere between sigma 0.26 and 0.74), their difference (north less the size of the south: the reference index) and the latitude where the streamfunction changes sign between them",
+   "the two jets: the largest westerly zonal-mean wind poleward of 30 degrees in each hemisphere, and the wind at sigma 0.211 near 64 degrees",
+   "relative humidity at sigma 0.317, 0.437 and 0.567, the vapour column, cloud cover in all and above sigma 0.4, and the vapour's residence time (column over rain), by band",
+   "the net flux at the top, the absorbed sunlight, the outgoing infrared, the clear sky's outgoing infrared and the cloud's longwave and shortwave effects, by band and hemisphere",
+   "the eddies: the convergence of their momentum flux at the jets (sigma 0.211 to 0.437, 50 to 75 degrees), their kinetic energy by hemisphere, split into the eddies standing through a sixth and those passing within it, and their heat flux across 30 and 60 degrees",
+   "rain by band, and the latitude of the tropical rain's centroid between 30 S and 30 N",
+   "the air's heat and vapour by hemisphere (the column's mean temperature weighted by mass, and the vapour column) for the hemisphere's energy budget, and the northward transport of energy across the equator implied by the hemispheres' budgets: the net flux at the top less the surface's uptake less the air's storage"
+  ],
+  "hemispheric_form": "each index by hemisphere is also carried as north less south (the seesaw) and as the sum or mean of the two (the common part)"
+ },
+ "fit": {
+  "tag": "[prop] fixed here",
+  "smoothing": "a centred running mean over six sixths, which takes out the solar day's alias and nearly all of the orbit's cycle (6.13 sixths); the unsmoothed sixths are kept for the order of events",
+  "form": "y(t) = a + b t + c t^2 + exp(-g t) (p cos(w t) + q sin(w t)) over years 1 to 30: the quadratic stands for the warming's trend, the last term for the swing",
+  "reference": "w and g are fitted on the reference index (the cells' difference) by least squares from a start at ten years and an e-folding of 14.4 years; each other index is then fitted with w and g held, which gives its amplitude at year 9, its phase and its lead (positive) or lag in years against the reference, within half a period",
+  "own_period_and_decay": "each index whose amplitude at year 9 exceeds twice the standard deviation of its residual is also fitted with w and g free, and its own period and e-folding are tabulated",
+  "swings": "an index swings where its amplitude at year 9 exceeds twice its residual's standard deviation; below that it is reported as showing no swing at this period",
+  "sensitivity": "the fit is repeated with a straight trend and over years 3 to 30; where an index's lead changes by more than a year between the three, the range is stated and the index decides nothing",
+  "uncertainty": "three cycles of a fading swing in one realization: a lead is quoted to half a year at best"
+ },
+ "what_phase_alone_can_decide": {
+  "tag": "[int] written beforehand",
+  "limit": "in a swing of one period every store's content lags its own net source by a quarter period, whichever store drives, and any index at that period is a sum of any two others that stand out of phase. Phases therefore order the events and exclude a store whose content fails to swing; they leave open which of two swinging stores is needed. The stores are separated by their budgets in conserved quantities (energy for the sea, the air and the soil; angular momentum for the winds), by the damping rates the code fixes, by the order of the first departure in three runs, and by the runs without the swing"
+ },
+ "candidates": {
+  "tag": "[prop] the signatures each candidate predicts, written before any of them is computed",
+  "sea": {
+   "role_tested": "the contrast of the sea's surface temperature between the hemispheres as one of the swing's memories",
+   "predicts": "the contrast swings (amplitude at year 9 above twice the residual); with the rising branch drawn toward the warmer hemisphere, the contrast (north less south) stands within an eighth of a period of the rising branch's latitude, or leads it; the sea's surface flux supplies at least half of the swing in the energy transport across the equator implied by the hemispheres' budgets; the common part of the sea's temperature lags the global net flux at the top by a quarter period",
+   "budget": "capacity times the contrast's tendency against the contrast of the net surface flux over sea, by sixth: an identity of the model that tests the reading; then the hemispheres' energy budget in complex amplitudes at the fitted period: the top's flux, the sea's uptake, the soil's uptake and the air's storage as shares of the implied transport",
+   "excluded_where": "the contrast's amplitude at year 9 stays under twice its residual, or the sea's uptake supplies under a fifth of the swing in the implied transport while the flux at the top supplies the rest"
+  },
+  "upper_winds": {
+   "role_tested": "the angular momentum of the top two levels, damped over 1.5 and 7.6 years, as one of the swing's memories",
+   "predicts": "the contrast between the hemispheres of the top two levels' angular momentum swings and holds at least a fifth of the swing in the whole column's contrast; it lags the jets at sigma 0.211 to 0.437 by 0.1 to 0.25 of a period (the lag of a store with these friction times under a ten-year forcing is 44 and 78 degrees); the swing's decay matches the friction's rates weighted by the shares of the swinging momentum on the two levels and below",
+   "budget": "for each hemisphere and for the top two levels together: the tendency of the relative angular momentum, the friction's torque (the momentum over the stated time, level by level), the flux across the equator at those levels from the stored product of the winds, and the remainder, which is the transport through sigma 0.1616 with the pressure's torque on the sloping levels; the remainder is then set against the cells and the jets below",
+   "excluded_where": "the top two levels hold under a tenth of the swing in the column's momentum contrast and their friction's torque stays under a tenth of the tendency of the levels below"
+  },
+  "middle_winds": {
+   "role_tested": "added here: the angular momentum from sigma 0.211 down, which no linear friction damps, as a memory in the jets themselves",
+   "predicts": "the jets' contrast swings with the largest share of the column's momentum; the global relative angular momentum (the common part) either holds, the hemispheres exchanging it, or swings with the surface's torque as its source; the surface's torque closes the global budget with the friction's",
+   "budget": "the global and the hemispheric relative angular momentum against the surface stress's torque and the top friction's; the remainder holds the relief's pressure torque and what records of 71.5 hours miss",
+   "excluded_where": "left open by construction: it is the store the jets are made of; the budget states its sources"
+  },
+  "soil_water": {
+   "role_tested": "the soil's water as a memory through the land's evaporation",
+   "predicts": "in the bands that swing, a tenth or more of the land cells hold a wetness between zero and the threshold of 0.4, their water swings, and the land's evaporation there follows the water in phase, at a size that matters beside the band's rain",
+   "budget": "the water's tendency against rain less evaporation less run-off by band, an identity that tests the reading",
+   "excluded_where": "under a tenth of the land cells of the swinging bands lie below the threshold in any sixth, or the water's amplitude stays under twice its residual"
+  },
+  "soil_heat": {
+   "role_tested": "the deep soil's temperature as a memory",
+   "predicts": "the soil's uptake over land reaches a fifth of the sea's in the hemispheres' energy contrast; by the code it draws 0.32 W/m2 for each kelvin of a ten-year swing",
+   "excluded_where": "the soil's uptake stays under a tenth of the swing in the hemispheres' surface energy contrast"
+  },
+  "polar_vapour_and_cloud": {
+   "role_tested": "the polar middle troposphere's vapour and cloud as a link through radiation, and as a memory where the vapour's residence passes half a year",
+   "predicts": "as a link: the relative humidity at sigma 0.437 between 90 S and 60 S follows the southern cell and the subsidence within a quarter of a year, and the contrast of the net flux at the top between the hemispheres, made mostly of the clear sky's infrared and the cloud's longwave effect, stands in phase with it and supplies the larger part of the swing in the implied energy transport. As a memory: the humidity's recovery lags the cell's by half a year or more, and the band's vapour column over its rain passes half a year",
+   "excluded_where": "as a memory, where the lag stays under a quarter of a year; as a link, where the top's flux contrast supplies under a fifth of the swing in the implied transport"
+  },
+  "eddies": {
+   "role_tested": "the eddies' momentum flux as the link between the cells and the jets",
+   "predicts": "the convergence of the eddies' momentum flux at each jet leads the jet's speed by an eighth to three eighths of a period and, with the mean circulation's advection, matches the jet's tendency within a factor of two; the eddies' kinetic energy by hemisphere swings with the jets",
+   "excluded_where": "left undecided where the budget's remainder from records of 71.5 hours exceeds the jet's tendency"
+  },
+  "geography": {
+   "role_tested": "the hemispheres' difference in land and relief as what fixes the swing's sign and its mean asymmetry; it holds no state",
+   "predicts": "the first excursion has one sign in design_corrected, nofactors and design (the south dries, the northern jet weakens), and the later extremes fall on both sides of the trend",
+   "excluded_where": "the first excursion's sign differs between the runs"
+  },
+  "air_heat_and_vapour": {
+   "role_tested": "added here: the air's own heat and vapour, a store as large as 17.5 m of sea before its vapour is counted",
+   "predicts": "the contrast of the air's energy between the hemispheres swings with a storage term that reaches a fifth of the sea's in the hemispheres' energy budget",
+   "excluded_where": "its storage stays under a tenth of the swing in the implied transport"
+  },
+  "drifting_base_state": {
+   "role_tested": "the warming of 2.8 K across the thirty years as what changes the swing's decay and period from cycle to cycle",
+   "predicts": "the three cycles differ in period or in decay beyond the fit's sensitivity; in nofactors and design, which cool, the first swing is larger",
+   "note": "stated as an observation; three cycles leave a dependence on the base state unresolved"
+  }
+ },
+ "linear_model": {
+  "tag": "[prop] fixed here",
+  "form": "dx/dt = A x on the smoothed sixths with the trend taken out, each index scaled by its standard deviation, the tendency by centred differences, A by least squares; its eigenvalues give a period and an e-folding to set beside the fit's",
+  "sets": ["the cells' difference and the sea's contrast", "the cells' difference and the top two levels' momentum contrast", "the sea's contrast and the top two levels' momentum contrast", "the sea's contrast, the top two levels' momentum contrast and the jets' contrast at sigma 0.211 to 0.437", "the cells' difference, the sea's contrast, the top two levels' momentum contrast and the southern polar humidity at sigma 0.437"],
+  "removal": "for a set of three or four, one index is removed by deleting its row and column from A; the swing is lost where the remaining matrix has no complex pair or its period leaves 7 to 14 years",
+  "limit": "two indices in quadrature always give a matrix with the swing's period, so a set of two measures period and decay and proves no cause; in a set of three or four the indices are close to collinear at one period, and the fit's spread over years 1 to 30, 3 to 30 and 5 to 30 is stated beside each removal",
+  "budget_constrained_model": "for the two stores that the budgets leave standing, a model whose damping rates are the code's where the code fixes them (the friction) and whose couplings are regressions of each store's measured source on the other's content; its eigen-period and decay are set beside the observed ten years and the halving in each cycle. Where the budgets leave more or fewer than two stores, this model is built as the data allow and labelled as made after the plan"
+ },
+ "cross_checks": {
+  "tag": "[prop] fixed here",
+  "order_of_events": "in design_corrected, nofactors and design, by sixth and unsmoothed: the first sixth in which each index leaves the course of its baseline twin (`base` for design_corrected, `fixed` for the other two) by more than twice the standard deviation of that twin's sixths over its last five years; the order of these first departures is compared between the three runs. The prediction of a common mechanism is one order in all three",
+  "the_runs_without_the_swing": "`base` over thirty years is fitted with the same form at the period of design_corrected: the amplitude of each store and of the reference index at year 9 is set beside that of design_corrected. `fixed` and `base` over years 1 to 10: the excursion of each store (the sea's contrast, the momentum by level group, the soil's water) beside that of the runs with the swing. The memory's excursion is missing where the baseline's stores move by under a third of the corrected runs'; the coupling is missing where the stores move as far and the cells stay",
+  "one_setting_alone": "damp_diffusion and pbl_nonlocal over years 1 to 10: whether the cells' difference and the northern jet make the first swing with one setting"
+ },
+ "what_is_reported": {
+  "tag": "[prop]",
+  "record": "lab/validation/oscillation_hunt.json, with every table of the note and this plan's file and commit; lab/design/oscillation.md, the note",
+  "undecided": "a candidate the stored output leaves undecided is reported as undecided, with the experiment that would isolate it described and its cost; every model run waits on the author's word and none is proposed as a next step",
+  "beyond_the_plan": "a reading made after the phases are seen and absent from this plan is labelled as beyond the plan"
+ },
+ "limits_known_beforehand": [
+  "one realization of each run, and three cycles of a fading swing on a warming base state",
+  "the yearly course of the cells, the jets, the southern humidity and the net flux was known when the predictions were written",
+  "records are means over 71.5 hours: covariances within a record are missed, the momentum budgets of single latitudes carry that loss, and the clear-sky fluxes are single steps",
+  "the three settings changed together between the baseline and the runs with the swing; the stored single-setting runs cover ten years under the earlier table alone",
+  "phases at one period leave the choice between two swinging stores to budgets and to runs",
+  "nothing here is measured about the Moon"
+ ],
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json, shared with another session's readings",
+  "bounds": "reading scripts alone; one or two processes at nice 10, the load read before each job and kept at or below 28; no file outside agents/oscillator_hunt/ is written, changed or removed",
+  "expected": "tens of minutes of one process and under 1 GB of reduced output"
+ },
+ "scripts": {
+  "where": "agents/oscillator_hunt/scripts on the compute machine's store and on the research drive",
+  "reused": "spectral_circ.py of agents/nofactors_circulation (sha256 7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0), copied unchanged for the synthesis of winds from vorticity and divergence; the lab's python of agents/design_without_factors/checkout for the reading of records, the humidity's rule and the Gaussian weights"
+ }
+}

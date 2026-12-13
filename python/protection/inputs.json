@@ -1,0 +1,93 @@
+{
+ "schema": "world-crafting.external-inputs/1",
+ "status": "outside inputs of the shield's film and ephemeris tools; the two refractiveindex.info files are committed under CC0, the other five are ignored by Git and restored by hash by fetch_inputs.py",
+ "input_directory": "sources",
+ "reviewed": "2026-11-29",
+ "review_note": "Each file's terms were read at its source on 2026-11-29 from public pages, as each entry's licence records. Each file came from Terluna's checkout by hash, where Terluna's protection/inputs.json and protection/dynamics/ephemeris.json record the same bytes and URLs; retrieved gives the date of Terluna's copy. Retrieval and hash checks are separate from reading the publications the credits name.",
+ "files": [
+  {
+   "name": "o.nff",
+   "url": "https://henke.lbl.gov/optical_constants/sf/o.nff",
+   "sha256": "adb1540b11008383aaef0b8c4f5fb1a2bc5df14f3717ac4d58fc54fff92ba6cb",
+   "bytes": 13625,
+   "retrieved": "2026-09-24",
+   "copied_from": "Terluna protection/sources/o.nff",
+   "committed": false,
+   "use": "Oxygen's atomic scattering factors f1 and f2: the silica's and titania's indices below 24.8 nm and titania's absorption from 24.8 to 120 nm (spectra/short_wave.py)",
+   "licence": "CXRO's pages (henke.lbl.gov/optical_constants/ and asf.html, read 2026-11-29) state 'Copyright (c) 2010 The Center for X-Ray Optics' and link Berkeley Lab's notice to users and disclaimers, which refused an automated read that day (HTTP 403); neither CXRO page states a licence or terms of redistribution. The lab keeps the file outside Git and cites the tables' authors and CXRO.",
+   "credit": "Henke, B. L., Gullikson, E. M. & Davis, J. C. (1993), X-ray interactions: photoabsorption, scattering, transmission, and reflection at E = 50-30,000 eV, Z = 1-92, Atomic Data and Nuclear Data Tables 54, 181-342, with the updates CXRO lists; served by the Center for X-Ray Optics, Lawrence Berkeley National Laboratory"
+  },
+  {
+   "name": "si.nff",
+   "url": "https://henke.lbl.gov/optical_constants/sf/si.nff",
+   "sha256": "2bbd2aef0292aa392a61942b1c401171b5bc30bb77ab1cab9c08b6264048019a",
+   "bytes": 19539,
+   "retrieved": "2026-09-24",
+   "copied_from": "Terluna protection/sources/si.nff",
+   "committed": false,
+   "use": "Silicon's atomic scattering factors: the silica's index below 24.8 nm (spectra/short_wave.py)",
+   "licence": "As o.nff: CXRO states its copyright and no licence or terms of redistribution (read 2026-11-29). Kept outside Git.",
+   "credit": "Henke, Gullikson & Davis (1993), as o.nff; served by CXRO, Lawrence Berkeley National Laboratory"
+  },
+  {
+   "name": "ti.nff",
+   "url": "https://henke.lbl.gov/optical_constants/sf/ti.nff",
+   "sha256": "f3e3c7c01ec8dfff224ac0b95b5e4b4997721e7147ec4fe601deaf0cc762fad3",
+   "bytes": 13636,
+   "retrieved": "2026-09-24",
+   "copied_from": "Terluna protection/sources/ti.nff",
+   "committed": false,
+   "use": "Titanium's atomic scattering factors: the titania's index below 120 nm (spectra/short_wave.py)",
+   "licence": "As o.nff: CXRO states its copyright and no licence or terms of redistribution (read 2026-11-29). Kept outside Git.",
+   "credit": "Henke, Gullikson & Davis (1993), as o.nff; served by CXRO, Lawrence Berkeley National Laboratory"
+  },
+  {
+   "name": "SiO2_Franta.yml",
+   "url": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database/data/main/SiO2/nk/Franta.yml",
+   "sha256": "89e3065c48040e9347fb8707371d5528ab45ff4e05be5fd6644658b588ce458e",
+   "bytes": 170309,
+   "retrieved": "2026-09-25",
+   "copied_from": "Terluna protection/sources/SiO2_Franta.yml",
+   "committed": true,
+   "use": "Fused silica's n and k from 24.8 nm to 125 um: the silica's index from 24.8 to 210 nm (spectra/short_wave.py)",
+   "licence": "CC0 1.0. The file's own header states that the refractiveindex.info database is in the public domain, its copyright and related rights waived via CC0 1.0, and the database's repository (github.com/polyanskiy/refractiveindex.info-database, its README and LICENSE read 2026-11-29) states that the database may be copied, modified and distributed without asking permission, and asks users to cite its data descriptor and each dataset's original publication. Committed.",
+   "credit": "Franta, D., Necas, D., Ohlidal, I. & Giglia, A. (2016), Optical characterization of SiO2 thin films using universal dispersion model over wide spectral range, Proc. SPIE 9890, 989014, doi:10.1117/12.2227580 (numerical data provided by D. Franta); via Polyanskiy, M. N. (2024), Refractiveindex.info database of optical constants, Scientific Data 11, 94, doi:10.1038/s41597-023-02898-2"
+  },
+  {
+   "name": "TiO2_Siefke.yml",
+   "url": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database/data/main/TiO2/nk/Siefke.yml",
+   "sha256": "9b03947949e54cd98f58a989bd031a5fddb1a36a9d9f7fd64d5ff2bd68c2885c",
+   "bytes": 52162,
+   "retrieved": "2026-09-24",
+   "copied_from": "Terluna protection/sources/TiO2_Siefke.yml",
+   "committed": true,
+   "use": "Titania's n and k from 120 nm: the titania's index above 120 nm in the short-wave and annulus-film tools, and in Terluna's protection/model.py, which reads it when imported",
+   "licence": "CC0 1.0, as SiO2_Franta.yml: the file's own header and the database's README and LICENSE (read 2026-11-29). Committed.",
+   "credit": "Siefke, T., Kroker, S., Pfeiffer, K., Puffky, O., Dietrich, K., Franta, D., Ohlidal, I., Szeghalmi, A., Kley, E.-B. & Tuennermann, A. (2016), Materials pushing the application limits of wire grid polarizers further into the deep ultraviolet spectral range, Adv. Opt. Mater. 4, 1780-1786, doi:10.1002/adom.201600250 (numerical data provided by T. Siefke); via Polyanskiy (2024), Scientific Data 11, 94"
+  },
+  {
+   "name": "TSIS1_HSRS_stride100.csv",
+   "url": "https://lasp.colorado.edu/lisird/latis/dap/tsis1_hsrs.csv?stride(100)",
+   "sha256": "0ae235c6912f26773c0e9b71ea3924aaf8856c74a511dc07e86b60b3c1b88172",
+   "bytes": 1248662,
+   "retrieved": "2026-09-24",
+   "copied_from": "Terluna protection/sources/TSIS1_HSRS_stride100.csv",
+   "committed": false,
+   "use": "The Sun's spectral irradiance above 202 nm that weights the annulus films (spectra/annulus_film.py); the same bytes as the lab's data manifest entry tsis1-hsrs-stride100",
+   "licence": "LASP states that 'TSIS data products are available for public access' (lasp.colorado.edu/tsis/data, read 2026-11-29). Neither that page, LISIRD's page for the dataset nor its metadata (tsis1_hsrs.das, read 2026-11-29) states a licence or terms of redistribution, as the lab's data manifest found on 2026-10-18. Kept outside Git.",
+   "credit": "Coddington, O. M., et al. (2021), The TSIS-1 Hybrid Solar Reference Spectrum, Geophys. Res. Lett. 48, e2020GL091709; distributed by LASP's Interactive Solar Irradiance Datacenter (LISIRD)"
+  },
+  {
+   "name": "de440s.bsp",
+   "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+   "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+   "bytes": 32726016,
+   "retrieved": "2026-10-06",
+   "copied_from": "Terluna research/runs/solar_shield_array/inputs/de440s.bsp",
+   "committed": false,
+   "use": "Geometric states of the Sun, Earth, Moon and planets, 1849-2150 (dynamics/ephemeris.py, whose manifest dynamics/ephemeris.json records the same hash and NAIF's published MD5)",
+   "licence": "NAIF's rules on the use of SPICE (naif.jpl.nasa.gov/naif/rules.html, read 2026-11-29): kernels on NAIF's server 'may be downloaded and used by anyone', and 'Redistribution of SPICE kernels distributed by NAIF is permitted as long as they have not been modified'; NAIF asks that publications and tools acknowledge their use of SPICE and NAIF. Redistribution is permitted, and the lab keeps the 32.7 MB binary outside Git, as Terluna does.",
+   "credit": "Park, R. S., Folkner, W. M., Williams, J. G. & Boggs, D. H. (2021), The JPL Planetary and Lunar Ephemerides DE440 and DE441, Astron. J. 161, 105, doi:10.3847/1538-3881/abd414; NASA/JPL Solar System Dynamics and the Navigation and Ancillary Information Facility (NAIF)"
+  }
+ ]
+}

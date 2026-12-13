@@ -1,0 +1,1588 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the terrain study's first reading: N h / U for lunar relief of 1, 3, 5 and 8 km, by day and by night, from the output of the GCM run that forces the lab's lunar boxes and from the Moon's heights; no model ran",
+ "made": "2026-12-03",
+ "made_by": "scripts kept on the research drive (agents/terrain/scripts: regimes.py for the readings, sha256 c6c5d522be39371cfc2766b43877d24f6f520fbff88d4f75ea065852c5f41de1, and make_regime_record.py for this record), run on the repository's machine at nice 10 on two threads",
+ "evidence": "calculations on existing output of one model run, the GCM at T21 on fifteen levels, and on LOLA's heights; the thresholds on N h / U come from published work cited from memory and marked to verify (lab/design/terrain.md); no model of flow over a barrier ran, and nothing here is a statement about the Moon's real climate",
+ "source": {
+  "run": "terluna-drive:gcm-runs/A28R_301k_design_l15_snow_s938_turned_refit_precession, the coupling study's forcing run, read in place",
+  "years": [
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "records": 600,
+  "record": "each record a mean over a tenth of a solar day, 70.9 hours: a wind that turns within a record enters below its speed",
+  "fields": "ta, ua, va on fifteen sigma levels; tas, uas, vas; czen; lsm; the surface geopotential of inputs/moon_topography.sra",
+  "constants": {
+   "gravity_m_s2": 1.6242188765608128,
+   "gas_constant_j_kg_k": 288.376720919906,
+   "kappa": 0.286
+  },
+  "heights": "LOLA LDEM_16 (lab/data/manifest.toml, lola-ldem16-grail-jggrx0420a), radii at 16 pixels a degree"
+ },
+ "method": {
+  "stability": "N^2 = (g / theta_mean) (theta(h) - theta(2 m)) / h, with dry potential temperature, the levels' heights above the ground from the hypsometric relation and theta(h) interpolated linearly in height; a layer with N^2 <= 0 counts as N h / U = 0",
+  "wind": "U = the speed of the vector-mean wind from the ground to h (trapezoids over the 10 m wind, the levels below h and the wind at h), with a floor of 0.1 m/s under the ratio; the wind's angle to a barrier is unknown, so N h / U is a lower bound for a wind that meets a ridge obliquely",
+  "climb_depth": "U / N, the depth of air under a crest that has the kinetic energy to rise to it",
+  "classes": "N h / U below 0.5, 0.5 to 1, 1 to 2 and above 2, as shares of columns and records weighted by area; day where the record's mean cosine of the solar zenith angle is above zero, night elsewhere, so that a column lit for part of a record counts as day; quarters of the solar day by the hour angle from each record's subsolar longitude",
+  "bands": "tropics below 30 degrees of latitude, middle 30 to 60, polar above 60"
+ },
+ "land": {
+  "day": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "median": 0.391,
+     "p75": 1.2,
+     "p90": 2.45
+    },
+    "n_per_s": 0.000761,
+    "u_m_s": 1.89,
+    "climb_depth_m": 2560.0,
+    "shares": {
+     "neutral_or_unstable": 0.414,
+     "below_half": 0.548,
+     "half_to_one": 0.159,
+     "one_to_two": 0.157,
+     "above_two": 0.136
+    },
+    "columns_and_records": 497124
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.44,
+     "median": 1.71,
+     "p75": 3.55,
+     "p90": 6.8
+    },
+    "n_per_s": 0.00131,
+    "u_m_s": 2.18,
+    "climb_depth_m": 1750.0,
+    "shares": {
+     "neutral_or_unstable": 0.217,
+     "below_half": 0.259,
+     "half_to_one": 0.091,
+     "one_to_two": 0.206,
+     "above_two": 0.444
+    },
+    "columns_and_records": 497124
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 1.77,
+     "median": 3.73,
+     "p75": 7.23,
+     "p90": 13.3
+    },
+    "n_per_s": 0.00152,
+    "u_m_s": 1.94,
+    "climb_depth_m": 1340.0,
+    "shares": {
+     "neutral_or_unstable": 0.103,
+     "below_half": 0.117,
+     "half_to_one": 0.0396,
+     "one_to_two": 0.123,
+     "above_two": 0.72
+    },
+    "columns_and_records": 497124
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 2.85,
+     "p25": 5.07,
+     "median": 8.94,
+     "p75": 16.3,
+     "p90": 29.3
+    },
+    "n_per_s": 0.00166,
+    "u_m_s": 1.45,
+    "climb_depth_m": 895.0,
+    "shares": {
+     "neutral_or_unstable": 0.0202,
+     "below_half": 0.0216,
+     "half_to_one": 0.00508,
+     "one_to_two": 0.0285,
+     "above_two": 0.945
+    },
+    "columns_and_records": 497124
+   }
+  },
+  "night": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.988,
+     "p25": 1.49,
+     "median": 2.24,
+     "p75": 3.49,
+     "p90": 5.7
+    },
+    "n_per_s": 0.00239,
+    "u_m_s": 1.04,
+    "climb_depth_m": 447.0,
+    "shares": {
+     "neutral_or_unstable": 0.00831,
+     "below_half": 0.0294,
+     "half_to_one": 0.0733,
+     "one_to_two": 0.325,
+     "above_two": 0.572
+    },
+    "columns_and_records": 331476
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 2.62,
+     "p25": 3.63,
+     "median": 5.46,
+     "p75": 8.73,
+     "p90": 14.6
+    },
+    "n_per_s": 0.00216,
+    "u_m_s": 1.17,
+    "climb_depth_m": 550.0,
+    "shares": {
+     "neutral_or_unstable": 4.96e-06,
+     "below_half": 1.9e-05,
+     "half_to_one": 0.000562,
+     "one_to_two": 0.0335,
+     "above_two": 0.966
+    },
+    "columns_and_records": 331476
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 4.81,
+     "p25": 6.47,
+     "median": 9.43,
+     "p75": 14.8,
+     "p90": 24.7
+    },
+    "n_per_s": 0.0021,
+    "u_m_s": 1.11,
+    "climb_depth_m": 530.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.000276,
+     "above_two": 1.0
+    },
+    "columns_and_records": 331476
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 8.77,
+     "p25": 11.2,
+     "median": 15.7,
+     "p75": 24.3,
+     "p90": 40.1
+    },
+    "n_per_s": 0.00205,
+    "u_m_s": 1.04,
+    "climb_depth_m": 510.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.0,
+     "above_two": 1.0
+    },
+    "columns_and_records": 331476
+   }
+  }
+ },
+ "land_by_quarter": {
+  "morning": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "median": 0.39,
+     "p75": 1.18,
+     "p90": 2.31
+    },
+    "n_per_s": 0.000743,
+    "u_m_s": 1.88,
+    "climb_depth_m": 2560.0,
+    "shares": {
+     "neutral_or_unstable": 0.427,
+     "below_half": 0.547,
+     "half_to_one": 0.162,
+     "one_to_two": 0.166,
+     "above_two": 0.125
+    },
+    "columns_and_records": 207153
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.433,
+     "median": 1.91,
+     "p75": 3.66,
+     "p90": 6.73
+    },
+    "n_per_s": 0.00138,
+    "u_m_s": 2.11,
+    "climb_depth_m": 1570.0,
+    "shares": {
+     "neutral_or_unstable": 0.228,
+     "below_half": 0.257,
+     "half_to_one": 0.0694,
+     "one_to_two": 0.191,
+     "above_two": 0.482
+    },
+    "columns_and_records": 207153
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 2.12,
+     "median": 4.26,
+     "p75": 7.66,
+     "p90": 13.8
+    },
+    "n_per_s": 0.00161,
+    "u_m_s": 1.82,
+    "climb_depth_m": 1170.0,
+    "shares": {
+     "neutral_or_unstable": 0.11,
+     "below_half": 0.12,
+     "half_to_one": 0.0268,
+     "one_to_two": 0.09,
+     "above_two": 0.763
+    },
+    "columns_and_records": 207153
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 3.48,
+     "p25": 6.35,
+     "median": 10.9,
+     "p75": 19.0,
+     "p90": 32.6
+    },
+    "n_per_s": 0.00171,
+    "u_m_s": 1.22,
+    "climb_depth_m": 734.0,
+    "shares": {
+     "neutral_or_unstable": 0.0223,
+     "below_half": 0.0234,
+     "half_to_one": 0.00355,
+     "one_to_two": 0.0183,
+     "above_two": 0.955
+    },
+    "columns_and_records": 207153
+   }
+  },
+  "afternoon": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "median": 0.0,
+     "p75": 0.593,
+     "p90": 1.18
+    },
+    "n_per_s": 0.0,
+    "u_m_s": 2.27,
+    "climb_depth_m": null,
+    "shares": {
+     "neutral_or_unstable": 0.55,
+     "below_half": 0.708,
+     "half_to_one": 0.162,
+     "one_to_two": 0.0906,
+     "above_two": 0.0392
+    },
+    "columns_and_records": 207090
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "median": 0.983,
+     "p75": 2.03,
+     "p90": 3.74
+    },
+    "n_per_s": 0.000918,
+    "u_m_s": 2.65,
+    "climb_depth_m": 3050.0,
+    "shares": {
+     "neutral_or_unstable": 0.294,
+     "below_half": 0.363,
+     "half_to_one": 0.142,
+     "one_to_two": 0.24,
+     "above_two": 0.255
+    },
+    "columns_and_records": 207090
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 1.12,
+     "median": 2.37,
+     "p75": 4.37,
+     "p90": 7.87
+    },
+    "n_per_s": 0.00122,
+    "u_m_s": 2.45,
+    "climb_depth_m": 2110.0,
+    "shares": {
+     "neutral_or_unstable": 0.138,
+     "below_half": 0.161,
+     "half_to_one": 0.0683,
+     "one_to_two": 0.2,
+     "above_two": 0.571
+    },
+    "columns_and_records": 207090
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 2.16,
+     "p25": 3.6,
+     "median": 5.95,
+     "p75": 10.2,
+     "p90": 17.9
+    },
+    "n_per_s": 0.00149,
+    "u_m_s": 1.92,
+    "climb_depth_m": 1340.0,
+    "shares": {
+     "neutral_or_unstable": 0.0261,
+     "below_half": 0.0285,
+     "half_to_one": 0.00865,
+     "one_to_two": 0.05,
+     "above_two": 0.913
+    },
+    "columns_and_records": 207090
+   }
+  },
+  "evening": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.55,
+     "p25": 1.05,
+     "median": 1.73,
+     "p75": 2.82,
+     "p90": 4.68
+    },
+    "n_per_s": 0.00205,
+    "u_m_s": 1.17,
+    "climb_depth_m": 579.0,
+    "shares": {
+     "neutral_or_unstable": 0.0236,
+     "below_half": 0.0888,
+     "half_to_one": 0.142,
+     "one_to_two": 0.351,
+     "above_two": 0.419
+    },
+    "columns_and_records": 207304
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 1.89,
+     "p25": 2.65,
+     "median": 4.01,
+     "p75": 6.52,
+     "p90": 10.9
+    },
+    "n_per_s": 0.00197,
+    "u_m_s": 1.45,
+    "climb_depth_m": 749.0,
+    "shares": {
+     "neutral_or_unstable": 0.000269,
+     "below_half": 0.000974,
+     "half_to_one": 0.00779,
+     "one_to_two": 0.109,
+     "above_two": 0.882
+    },
+    "columns_and_records": 207304
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 3.63,
+     "p25": 4.83,
+     "median": 6.96,
+     "p75": 10.9,
+     "p90": 18.1
+    },
+    "n_per_s": 0.00195,
+    "u_m_s": 1.4,
+    "climb_depth_m": 718.0,
+    "shares": {
+     "neutral_or_unstable": 4.31e-06,
+     "below_half": 8.61e-06,
+     "half_to_one": 5.12e-05,
+     "one_to_two": 0.0057,
+     "above_two": 0.994
+    },
+    "columns_and_records": 207304
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 7.16,
+     "p25": 9.06,
+     "median": 12.3,
+     "p75": 18.4,
+     "p90": 29.7
+    },
+    "n_per_s": 0.00194,
+    "u_m_s": 1.26,
+    "climb_depth_m": 648.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.0,
+     "above_two": 1.0
+    },
+    "columns_and_records": 207304
+   }
+  },
+  "late night": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 1.29,
+     "p25": 1.75,
+     "median": 2.5,
+     "p75": 3.85,
+     "p90": 6.27
+    },
+    "n_per_s": 0.00256,
+    "u_m_s": 0.983,
+    "climb_depth_m": 400.0,
+    "shares": {
+     "neutral_or_unstable": 0.00732,
+     "below_half": 0.0176,
+     "half_to_one": 0.0328,
+     "one_to_two": 0.29,
+     "above_two": 0.66
+    },
+    "columns_and_records": 207053
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 3.38,
+     "p25": 4.48,
+     "median": 6.46,
+     "p75": 10.1,
+     "p90": 16.7
+    },
+    "n_per_s": 0.00227,
+    "u_m_s": 1.03,
+    "climb_depth_m": 464.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 1.47e-05,
+     "one_to_two": 0.00784,
+     "above_two": 0.992
+    },
+    "columns_and_records": 207053
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 6.26,
+     "p25": 8.12,
+     "median": 11.5,
+     "p75": 17.7,
+     "p90": 29.2
+    },
+    "n_per_s": 0.00219,
+    "u_m_s": 0.945,
+    "climb_depth_m": 436.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.0,
+     "above_two": 1.0
+    },
+    "columns_and_records": 207053
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 10.6,
+     "p25": 13.5,
+     "median": 19.3,
+     "p75": 30.1,
+     "p90": 50.0
+    },
+    "n_per_s": 0.00212,
+    "u_m_s": 0.874,
+    "climb_depth_m": 415.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.0,
+     "above_two": 1.0
+    },
+    "columns_and_records": 207053
+   }
+  }
+ },
+ "by_band": {
+  "land tropics day": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.173,
+     "median": 0.73,
+     "p75": 1.57,
+     "p90": 2.92
+    },
+    "n_per_s": 0.00125,
+    "u_m_s": 1.58,
+    "climb_depth_m": 1370.0,
+    "shares": {
+     "neutral_or_unstable": 0.238,
+     "below_half": 0.38,
+     "half_to_one": 0.225,
+     "one_to_two": 0.215,
+     "above_two": 0.18
+    },
+    "columns_and_records": 124916
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 1.32,
+     "median": 2.59,
+     "p75": 4.77,
+     "p90": 8.65
+    },
+    "n_per_s": 0.00153,
+    "u_m_s": 1.66,
+    "climb_depth_m": 1160.0,
+    "shares": {
+     "neutral_or_unstable": 0.142,
+     "below_half": 0.158,
+     "half_to_one": 0.0448,
+     "one_to_two": 0.183,
+     "above_two": 0.614
+    },
+    "columns_and_records": 124916
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 1.22,
+     "p25": 3.11,
+     "median": 5.39,
+     "p75": 9.61,
+     "p90": 17.2
+    },
+    "n_per_s": 0.00166,
+    "u_m_s": 1.48,
+    "climb_depth_m": 927.0,
+    "shares": {
+     "neutral_or_unstable": 0.0678,
+     "below_half": 0.0737,
+     "half_to_one": 0.016,
+     "one_to_two": 0.0581,
+     "above_two": 0.852
+    },
+    "columns_and_records": 124916
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 4.89,
+     "p25": 7.61,
+     "median": 12.2,
+     "p75": 20.2,
+     "p90": 34.0
+    },
+    "n_per_s": 0.00177,
+    "u_m_s": 1.14,
+    "climb_depth_m": 658.0,
+    "shares": {
+     "neutral_or_unstable": 0.00838,
+     "below_half": 0.00878,
+     "half_to_one": 0.00145,
+     "one_to_two": 0.00842,
+     "above_two": 0.981
+    },
+    "columns_and_records": 124916
+   }
+  },
+  "land tropics night": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.954,
+     "p25": 1.44,
+     "median": 2.11,
+     "p75": 3.3,
+     "p90": 5.36
+    },
+    "n_per_s": 0.00245,
+    "u_m_s": 1.1,
+    "climb_depth_m": 473.0,
+    "shares": {
+     "neutral_or_unstable": 0.0155,
+     "below_half": 0.0403,
+     "half_to_one": 0.0697,
+     "one_to_two": 0.351,
+     "above_two": 0.539
+    },
+    "columns_and_records": 83284
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 2.74,
+     "p25": 3.89,
+     "median": 5.93,
+     "p75": 9.55,
+     "p90": 16.0
+    },
+    "n_per_s": 0.00214,
+    "u_m_s": 1.05,
+    "climb_depth_m": 506.0,
+    "shares": {
+     "neutral_or_unstable": 1.21e-05,
+     "below_half": 2.39e-05,
+     "half_to_one": 0.000473,
+     "one_to_two": 0.0299,
+     "above_two": 0.97
+    },
+    "columns_and_records": 83284
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 5.11,
+     "p25": 7.05,
+     "median": 10.5,
+     "p75": 16.5,
+     "p90": 27.6
+    },
+    "n_per_s": 0.00207,
+    "u_m_s": 0.977,
+    "climb_depth_m": 478.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 2.42e-05,
+     "above_two": 1.0
+    },
+    "columns_and_records": 83284
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 9.09,
+     "p25": 12.0,
+     "median": 17.2,
+     "p75": 26.9,
+     "p90": 44.6
+    },
+    "n_per_s": 0.00204,
+    "u_m_s": 0.941,
+    "climb_depth_m": 464.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.0,
+     "above_two": 1.0
+    },
+    "columns_and_records": 83284
+   }
+  },
+  "land middle day": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "median": 0.0,
+     "p75": 0.947,
+     "p90": 2.32
+    },
+    "n_per_s": 0.0,
+    "u_m_s": 2.01,
+    "climb_depth_m": null,
+    "shares": {
+     "neutral_or_unstable": 0.528,
+     "below_half": 0.645,
+     "half_to_one": 0.114,
+     "one_to_two": 0.118,
+     "above_two": 0.123
+    },
+    "columns_and_records": 177464
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "median": 1.11,
+     "p75": 2.91,
+     "p90": 6.06
+    },
+    "n_per_s": 0.000973,
+    "u_m_s": 2.35,
+    "climb_depth_m": 2700.0,
+    "shares": {
+     "neutral_or_unstable": 0.316,
+     "below_half": 0.369,
+     "half_to_one": 0.107,
+     "one_to_two": 0.178,
+     "above_two": 0.346
+    },
+    "columns_and_records": 177464
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 1.07,
+     "median": 2.77,
+     "p75": 5.97,
+     "p90": 11.4
+    },
+    "n_per_s": 0.00129,
+    "u_m_s": 2.12,
+    "climb_depth_m": 1800.0,
+    "shares": {
+     "neutral_or_unstable": 0.162,
+     "below_half": 0.183,
+     "half_to_one": 0.0571,
+     "one_to_two": 0.156,
+     "above_two": 0.604
+    },
+    "columns_and_records": 177464
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 2.02,
+     "p25": 3.75,
+     "median": 6.98,
+     "p75": 13.3,
+     "p90": 26.1
+    },
+    "n_per_s": 0.00152,
+    "u_m_s": 1.67,
+    "climb_depth_m": 1150.0,
+    "shares": {
+     "neutral_or_unstable": 0.0387,
+     "below_half": 0.0414,
+     "half_to_one": 0.00924,
+     "one_to_two": 0.0481,
+     "above_two": 0.901
+    },
+    "columns_and_records": 177464
+   }
+  },
+  "land middle night": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 1.13,
+     "p25": 1.68,
+     "median": 2.49,
+     "p75": 3.82,
+     "p90": 6.22
+    },
+    "n_per_s": 0.00242,
+    "u_m_s": 0.944,
+    "climb_depth_m": 402.0,
+    "shares": {
+     "neutral_or_unstable": 0.00411,
+     "below_half": 0.0194,
+     "half_to_one": 0.0559,
+     "one_to_two": 0.278,
+     "above_two": 0.647
+    },
+    "columns_and_records": 118336
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 2.94,
+     "p25": 4.03,
+     "median": 5.81,
+     "p75": 9.04,
+     "p90": 15.0
+    },
+    "n_per_s": 0.0022,
+    "u_m_s": 1.12,
+    "climb_depth_m": 517.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 2.19e-05,
+     "half_to_one": 0.000705,
+     "one_to_two": 0.0215,
+     "above_two": 0.978
+    },
+    "columns_and_records": 118336
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 5.16,
+     "p25": 6.82,
+     "median": 9.58,
+     "p75": 14.7,
+     "p90": 24.1
+    },
+    "n_per_s": 0.00213,
+    "u_m_s": 1.11,
+    "climb_depth_m": 522.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.000415,
+     "above_two": 1.0
+    },
+    "columns_and_records": 118336
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 8.49,
+     "p25": 10.5,
+     "median": 14.1,
+     "p75": 21.0,
+     "p90": 33.7
+    },
+    "n_per_s": 0.00207,
+    "u_m_s": 1.17,
+    "climb_depth_m": 568.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.0,
+     "above_two": 1.0
+    },
+    "columns_and_records": 118336
+   }
+  },
+  "land polar day": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "median": 0.0,
+     "p75": 0.646,
+     "p90": 1.58
+    },
+    "n_per_s": 0.0,
+    "u_m_s": 2.3,
+    "climb_depth_m": null,
+    "shares": {
+     "neutral_or_unstable": 0.554,
+     "below_half": 0.708,
+     "half_to_one": 0.114,
+     "one_to_two": 0.114,
+     "above_two": 0.0633
+    },
+    "columns_and_records": 194744
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.583,
+     "median": 1.3,
+     "p75": 2.16,
+     "p90": 3.58
+    },
+    "n_per_s": 0.00128,
+    "u_m_s": 2.89,
+    "climb_depth_m": 2310.0,
+    "shares": {
+     "neutral_or_unstable": 0.155,
+     "below_half": 0.227,
+     "half_to_one": 0.161,
+     "one_to_two": 0.33,
+     "above_two": 0.282
+    },
+    "columns_and_records": 194744
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 0.923,
+     "p25": 1.74,
+     "median": 2.79,
+     "p75": 4.42,
+     "p90": 7.56
+    },
+    "n_per_s": 0.00151,
+    "u_m_s": 2.65,
+    "climb_depth_m": 1790.0,
+    "shares": {
+     "neutral_or_unstable": 0.0421,
+     "below_half": 0.058,
+     "half_to_one": 0.053,
+     "one_to_two": 0.197,
+     "above_two": 0.692
+    },
+    "columns_and_records": 194744
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 3.0,
+     "p25": 4.46,
+     "median": 6.92,
+     "p75": 11.9,
+     "p90": 22.5
+    },
+    "n_per_s": 0.00162,
+    "u_m_s": 1.86,
+    "climb_depth_m": 1160.0,
+    "shares": {
+     "neutral_or_unstable": 0.00277,
+     "below_half": 0.00353,
+     "half_to_one": 0.00352,
+     "one_to_two": 0.028,
+     "above_two": 0.965
+    },
+    "columns_and_records": 194744
+   }
+  },
+  "land polar night": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.834,
+     "p25": 1.26,
+     "median": 1.91,
+     "p75": 3.05,
+     "p90": 5.12
+    },
+    "n_per_s": 0.00225,
+    "u_m_s": 1.16,
+    "climb_depth_m": 525.0,
+    "shares": {
+     "neutral_or_unstable": 0.0014,
+     "below_half": 0.0277,
+     "half_to_one": 0.125,
+     "one_to_two": 0.378,
+     "above_two": 0.47
+    },
+    "columns_and_records": 129856
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 2.14,
+     "p25": 2.74,
+     "median": 3.75,
+     "p75": 5.7,
+     "p90": 9.48
+    },
+    "n_per_s": 0.00211,
+    "u_m_s": 1.69,
+    "climb_depth_m": 800.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.000422,
+     "one_to_two": 0.0714,
+     "above_two": 0.928
+    },
+    "columns_and_records": 129856
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 3.97,
+     "p25": 5.05,
+     "median": 6.98,
+     "p75": 10.8,
+     "p90": 18.1
+    },
+    "n_per_s": 0.00209,
+    "u_m_s": 1.5,
+    "climb_depth_m": 716.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.000535,
+     "above_two": 0.999
+    },
+    "columns_and_records": 129856
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 8.97,
+     "p25": 11.6,
+     "median": 16.7,
+     "p75": 26.2,
+     "p90": 44.0
+    },
+    "n_per_s": 0.00203,
+    "u_m_s": 0.969,
+    "climb_depth_m": 478.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.0,
+     "above_two": 1.0
+    },
+    "columns_and_records": 129856
+   }
+  },
+  "sea tropics day": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "median": 0.144,
+     "p75": 0.393,
+     "p90": 0.762
+    },
+    "n_per_s": 0.000389,
+    "u_m_s": 2.44,
+    "climb_depth_m": 6950.0,
+    "shares": {
+     "neutral_or_unstable": 0.377,
+     "below_half": 0.812,
+     "half_to_one": 0.129,
+     "one_to_two": 0.0448,
+     "above_two": 0.0145
+    },
+    "columns_and_records": 105553
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 0.663,
+     "p25": 1.0,
+     "median": 1.58,
+     "p75": 2.62,
+     "p90": 4.46
+    },
+    "n_per_s": 0.00113,
+    "u_m_s": 2.11,
+    "climb_depth_m": 1900.0,
+    "shares": {
+     "neutral_or_unstable": 0.0137,
+     "below_half": 0.0499,
+     "half_to_one": 0.198,
+     "one_to_two": 0.38,
+     "above_two": 0.371
+    },
+    "columns_and_records": 105553
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 1.92,
+     "p25": 2.67,
+     "median": 4.11,
+     "p75": 6.98,
+     "p90": 12.1
+    },
+    "n_per_s": 0.00145,
+    "u_m_s": 1.74,
+    "climb_depth_m": 1220.0,
+    "shares": {
+     "neutral_or_unstable": 0.000585,
+     "below_half": 0.000951,
+     "half_to_one": 0.00517,
+     "one_to_two": 0.107,
+     "above_two": 0.887
+    },
+    "columns_and_records": 105553
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 4.81,
+     "p25": 6.69,
+     "median": 9.99,
+     "p75": 16.4,
+     "p90": 28.3
+    },
+    "n_per_s": 0.00168,
+    "u_m_s": 1.34,
+    "climb_depth_m": 801.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.000887,
+     "above_two": 0.999
+    },
+    "columns_and_records": 105553
+   }
+  },
+  "sea tropics night": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "median": 0.226,
+     "p75": 0.674,
+     "p90": 1.14
+    },
+    "n_per_s": 0.000426,
+    "u_m_s": 1.92,
+    "climb_depth_m": 4420.0,
+    "shares": {
+     "neutral_or_unstable": 0.394,
+     "below_half": 0.657,
+     "half_to_one": 0.215,
+     "one_to_two": 0.0926,
+     "above_two": 0.0358
+    },
+    "columns_and_records": 70247
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 0.812,
+     "p25": 1.37,
+     "median": 2.39,
+     "p75": 4.13,
+     "p90": 7.17
+    },
+    "n_per_s": 0.00114,
+    "u_m_s": 1.4,
+    "climb_depth_m": 1250.0,
+    "shares": {
+     "neutral_or_unstable": 0.0246,
+     "below_half": 0.0461,
+     "half_to_one": 0.0992,
+     "one_to_two": 0.269,
+     "above_two": 0.586
+    },
+    "columns_and_records": 70247
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 3.22,
+     "p25": 4.54,
+     "median": 6.96,
+     "p75": 11.4,
+     "p90": 19.4
+    },
+    "n_per_s": 0.00152,
+    "u_m_s": 1.08,
+    "climb_depth_m": 718.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 1.34e-05,
+     "one_to_two": 0.0148,
+     "above_two": 0.985
+    },
+    "columns_and_records": 70247
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 7.27,
+     "p25": 9.82,
+     "median": 14.5,
+     "p75": 23.2,
+     "p90": 39.1
+    },
+    "n_per_s": 0.00174,
+    "u_m_s": 0.96,
+    "climb_depth_m": 553.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.0,
+     "above_two": 1.0
+    },
+    "columns_and_records": 70247
+   }
+  },
+  "sea middle day": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0783,
+     "median": 0.242,
+     "p75": 0.464,
+     "p90": 0.856
+    },
+    "n_per_s": 0.000685,
+    "u_m_s": 2.78,
+    "climb_depth_m": 4120.0,
+    "shares": {
+     "neutral_or_unstable": 0.205,
+     "below_half": 0.774,
+     "half_to_one": 0.15,
+     "one_to_two": 0.0567,
+     "above_two": 0.0191
+    },
+    "columns_and_records": 99109
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 0.632,
+     "p25": 0.933,
+     "median": 1.39,
+     "p75": 2.2,
+     "p90": 3.69
+    },
+    "n_per_s": 0.00125,
+    "u_m_s": 2.65,
+    "climb_depth_m": 2160.0,
+    "shares": {
+     "neutral_or_unstable": 0.00758,
+     "below_half": 0.0547,
+     "half_to_one": 0.233,
+     "one_to_two": 0.421,
+     "above_two": 0.291
+    },
+    "columns_and_records": 99109
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 1.6,
+     "p25": 2.2,
+     "median": 3.14,
+     "p75": 4.86,
+     "p90": 8.24
+    },
+    "n_per_s": 0.00143,
+    "u_m_s": 2.27,
+    "climb_depth_m": 1590.0,
+    "shares": {
+     "neutral_or_unstable": 0.0017,
+     "below_half": 0.0029,
+     "half_to_one": 0.0107,
+     "one_to_two": 0.183,
+     "above_two": 0.803
+    },
+    "columns_and_records": 99109
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 3.8,
+     "p25": 5.24,
+     "median": 7.82,
+     "p75": 12.9,
+     "p90": 22.1
+    },
+    "n_per_s": 0.0016,
+    "u_m_s": 1.62,
+    "climb_depth_m": 1020.0,
+    "shares": {
+     "neutral_or_unstable": 0.000135,
+     "below_half": 0.000162,
+     "half_to_one": 0.00033,
+     "one_to_two": 0.00387,
+     "above_two": 0.996
+    },
+    "columns_and_records": 99109
+   }
+  },
+  "sea middle night": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "median": 0.319,
+     "p75": 0.803,
+     "p90": 1.39
+    },
+    "n_per_s": 0.000599,
+    "u_m_s": 1.87,
+    "climb_depth_m": 3130.0,
+    "shares": {
+     "neutral_or_unstable": 0.29,
+     "below_half": 0.609,
+     "half_to_one": 0.207,
+     "one_to_two": 0.133,
+     "above_two": 0.0509
+    },
+    "columns_and_records": 65891
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 0.902,
+     "p25": 1.45,
+     "median": 2.49,
+     "p75": 4.36,
+     "p90": 7.5
+    },
+    "n_per_s": 0.00126,
+    "u_m_s": 1.49,
+    "climb_depth_m": 1210.0,
+    "shares": {
+     "neutral_or_unstable": 0.00604,
+     "below_half": 0.0281,
+     "half_to_one": 0.0968,
+     "one_to_two": 0.268,
+     "above_two": 0.607
+    },
+    "columns_and_records": 65891
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 2.73,
+     "p25": 3.99,
+     "median": 6.21,
+     "p75": 10.1,
+     "p90": 16.9
+    },
+    "n_per_s": 0.0015,
+    "u_m_s": 1.22,
+    "climb_depth_m": 805.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.000295,
+     "one_to_two": 0.0359,
+     "above_two": 0.964
+    },
+    "columns_and_records": 65891
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 6.29,
+     "p25": 8.52,
+     "median": 12.4,
+     "p75": 19.3,
+     "p90": 31.5
+    },
+    "n_per_s": 0.00173,
+    "u_m_s": 1.13,
+    "climb_depth_m": 647.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.0,
+     "above_two": 1.0
+    },
+    "columns_and_records": 65891
+   }
+  },
+  "sea polar day": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.225,
+     "p25": 0.348,
+     "median": 0.523,
+     "p75": 0.786,
+     "p90": 1.25
+    },
+    "n_per_s": 0.00143,
+    "u_m_s": 2.73,
+    "climb_depth_m": 1910.0,
+    "shares": {
+     "neutral_or_unstable": 0.0136,
+     "below_half": 0.469,
+     "half_to_one": 0.376,
+     "one_to_two": 0.115,
+     "above_two": 0.0405
+    },
+    "columns_and_records": 35716
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 1.04,
+     "p25": 1.31,
+     "median": 1.73,
+     "p75": 2.31,
+     "p90": 3.42
+    },
+    "n_per_s": 0.00165,
+    "u_m_s": 2.87,
+    "climb_depth_m": 1740.0,
+    "shares": {
+     "neutral_or_unstable": 0.000931,
+     "below_half": 0.0112,
+     "half_to_one": 0.0725,
+     "one_to_two": 0.552,
+     "above_two": 0.364
+    },
+    "columns_and_records": 35716
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 2.04,
+     "p25": 2.55,
+     "median": 3.35,
+     "p75": 4.48,
+     "p90": 6.24
+    },
+    "n_per_s": 0.00164,
+    "u_m_s": 2.45,
+    "climb_depth_m": 1490.0,
+    "shares": {
+     "neutral_or_unstable": 4.56e-05,
+     "below_half": 0.00103,
+     "half_to_one": 0.00872,
+     "one_to_two": 0.0805,
+     "above_two": 0.91
+    },
+    "columns_and_records": 35716
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 4.63,
+     "p25": 5.84,
+     "median": 7.72,
+     "p75": 11.0,
+     "p90": 16.9
+    },
+    "n_per_s": 0.00171,
+    "u_m_s": 1.76,
+    "climb_depth_m": 1040.0,
+    "shares": {
+     "neutral_or_unstable": 4.56e-05,
+     "below_half": 4.56e-05,
+     "half_to_one": 0.000228,
+     "one_to_two": 0.00682,
+     "above_two": 0.993
+    },
+    "columns_and_records": 35716
+   }
+  },
+  "sea polar night": {
+   "1 km": {
+    "n_h_over_u": {
+     "p10": 0.647,
+     "p25": 0.878,
+     "median": 1.23,
+     "p75": 1.96,
+     "p90": 3.31
+    },
+    "n_per_s": 0.0018,
+    "u_m_s": 1.38,
+    "climb_depth_m": 813.0,
+    "shares": {
+     "neutral_or_unstable": 0.00189,
+     "below_half": 0.0484,
+     "half_to_one": 0.296,
+     "one_to_two": 0.414,
+     "above_two": 0.242
+    },
+    "columns_and_records": 23684
+   },
+   "3 km": {
+    "n_h_over_u": {
+     "p10": 2.18,
+     "p25": 2.97,
+     "median": 4.56,
+     "p75": 7.82,
+     "p90": 13.4
+    },
+    "n_per_s": 0.00189,
+    "u_m_s": 1.23,
+    "climb_depth_m": 658.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.000632,
+     "one_to_two": 0.068,
+     "above_two": 0.931
+    },
+    "columns_and_records": 23684
+   },
+   "5 km": {
+    "n_h_over_u": {
+     "p10": 4.17,
+     "p25": 5.49,
+     "median": 8.19,
+     "p75": 13.9,
+     "p90": 24.9
+    },
+    "n_per_s": 0.00187,
+    "u_m_s": 1.14,
+    "climb_depth_m": 611.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.000977,
+     "above_two": 0.999
+    },
+    "columns_and_records": 23684
+   },
+   "8 km": {
+    "n_h_over_u": {
+     "p10": 9.79,
+     "p25": 12.7,
+     "median": 17.9,
+     "p75": 27.8,
+     "p90": 46.0
+    },
+    "n_per_s": 0.00193,
+    "u_m_s": 0.863,
+    "climb_depth_m": 446.0,
+    "shares": {
+     "neutral_or_unstable": 0.0,
+     "below_half": 0.0,
+     "half_to_one": 0.0,
+     "one_to_two": 0.0,
+     "above_two": 1.0
+    },
+    "columns_and_records": 23684
+   }
+  }
+ },
+ "relief": {
+  "gcm_t21": {
+   "lowest_m": 0.0,
+   "highest_m": 8460.0,
+   "land_median_m": 1736.0,
+   "land_p90_m": 3749.0,
+   "land_share_of_cells": 0.6743,
+   "neighbour_step_m": {
+    "median": 306.6,
+    "p90": 1285.0,
+    "largest": 4498.0
+   },
+   "share_of_neighbour_pairs_stepping_over": {
+    "1 km": 0.162,
+    "3 km": 0.005456,
+    "5 km": 0.0,
+    "8 km": 0.0
+   },
+   "cell_width_km_at_equator": 170.6
+  },
+  "lola": {
+   "window_deg": 5.625,
+   "measure": "98th less 2nd percentile of the radii in a window",
+   "relief_m": {
+    "p10": 1036.0,
+    "p25": 2477.0,
+    "median": 3665.0,
+    "p75": 4632.0,
+    "p90": 5589.0
+   },
+   "largest_m": 10540.0,
+   "share_of_surface_with_relief_over": {
+    "1 km": 0.9049,
+    "3 km": 0.6631,
+    "5 km": 0.1813,
+    "8 km": 0.006856
+   },
+   "global_range_m": [
+    -8982.0,
+    10690.0
+   ]
+  },
+  "note": "the GCM's heights are cell means above its lowest cell, in the run's turned frame; LOLA's relief is taken inside windows of a T21 cell's width in LOLA's own frame, with the geoid's change inside a window left out and the floors of the Open Moon's seas included"
+ },
+ "beside": {
+  "lab_base_run_sea_site": {
+   "what": "the twin runs' base, the lab's own GCM on the Open Moon, at the sea site, years 6 to 10: the levels' temperature and wind at the site by record, the surface air taken as the lowest level's",
+   "n_h_over_u_median": {
+    "1 km": 0.0,
+    "3 km": 1.55,
+    "5 km": 5.87,
+    "8 km": 12.9
+   }
+  },
+  "lab_base_run_winds": {
+   "what": "the twin runs' base, year 10 (agents/twin_runs/reduced/base.00010.npz): the rms and the largest wind speed of its records' fields on the six lowest levels, sigma 0.855 to 0.994",
+   "rms_m_s": [
+    2.3,
+    2.8
+   ],
+   "largest_m_s": [
+    7.8,
+    9.7
+   ]
+  }
+ },
+ "rotation": {
+  "coriolis_at_30_deg_per_s": 2.66e-06,
+  "rossby_number_100_km_half_width": 4.4,
+  "deformation_radius_3_km_barrier_km": 2440.0,
+  "radius_km": 1740.0,
+  "basis": "the night medians over land for a 3 km barrier: U and N above, a half-width of 100 km"
+ }
+}

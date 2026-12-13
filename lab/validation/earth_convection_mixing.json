@@ -1,0 +1,1320 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the mixing of the simplified Betts-Miller parcel, read on Earth: the Betts-Miller Earth run of lab/validation/earth_convection.json (T21, ten levels, ten model years from a cold start, daily means) run four more times with rainmod_namelist's EPS_BM at 1.27, 2.1 and 3.29 per e-folding of pressure on four mixing steps a layer (NSUB_BM) and at 1.27 on one step, each read over years 6 to 10 by the dilution report's form of Palmer and Singh's (2025) zero-buoyancy diagnostic and set beside the undiluted run and the Kuo control, with the change of the model's Earth climate as the cost",
+ "made": "2026-12-01",
+ "made_by": "scripts kept on the research drive (agents/earth_mixing/scripts: prepare_mixing.py, run_mixing.sh, columns_mixing.py, climate.py and reading_mixing.py on the compute machine, the columns and readings through the first study's own columns.py, reading.py and zbp.py loaded as they stand; make_record_mixing.py on the repository's machine)",
+ "evidence": "four new model runs, one realization each, and calculations on their columns under rules fixed before any of their output was read; the undiluted run's and the Kuo control's column readings are the first study's, and one routine read the global means of all six runs; ERA5's values are literature values read from Terluna's dilution report, with no reanalysis data handled. A reading of one model's raining tropics on Earth in climates still warming from a cold start, with no validation of the model's physics and no statement about the Moon's real climate",
+ "rules": "# Earth's test of a mixing parcel in the GCM's convection: rules fixed 2026-12-01, 17:15 EST, before any output of the four runs was read\n\nAn addendum to `rules.md` of the Earth convection study (`agents/earth_convection/rules.md`), whose columns, layers,\nyears, diagnostic and statistics hold here unchanged. That study read an effective entrainment of −0.051 per km at\n850 to 500 hPa in the lab's Earth run under the simplified Betts–Miller scheme with an undiluted parcel\n(`earth_betts_miller`, `EPS_BM = 0`) and −0.007 per km under Kuo's scheme (`earth_control`), against ERA5's 0.15 to\n0.4 per km [read: `agents/earth_convection/readings.json`; the ERA5 values are literature values read from Terluna's\ndilution report]. The scheme can mix its parcel with each layer's air (`EPS_BM` above 0, in the share\n1 − exp(−ε Δln p) of the layer's air, crossed in `NSUB_BM` steps of log pressure), a setting no run has used. These\nrules were written while the four runs were computing, and no output of any of them had been read.\n\n**The question.** Does a mixing parcel at Earth's measured rate bring the model's raining Earth tropics into ERA5's\nrange, and what does it cost the model's Earth climate?\n\n## The runs\n\n| Run | `EPS_BM` (per e-folding of pressure) | `NSUB_BM` | The rate's source |\n|---|---|---|---|\n| `earth_mix_127_n4` | 1.27 | 4 | ERA5's fit, 0.154 per km over the 4.36 km of the layer from 850 to 500 hPa |\n| `earth_mix_210_n4` | 2.1 | 4 | The mode of ERA5's histogram |\n| `earth_mix_329_n4` | 3.29 | 4 | The upper end of ERA5's range, 0.4 per km |\n| `earth_mix_127_n1` | 1.27 | 1 | The fit again with each layer crossed in one step, to size the step's effect |\n\nEach run is `earth_betts_miller` again: `scripts/prepare_mixing.py` copies that run's 33 input files, holds each to\nthe sha256 its preparation recorded, and rewrites the two entries of `rainmod_namelist`; the executable is the same\nfile (sha256 `424e6163…`). T21 on ten levels, 4 processes, first-run calibrations, a cold start, ten model years in\nyearly segments, daily means. The four ran side by side on the compute machine. The comparison runs are\n`earth_betts_miller` (the undiluted parcel, the reference for every cost) and `earth_control` (Kuo), both taken from\nthe first study's `readings.json` and reduced columns as they stand.\n\nA run that aborts is a result: the year, the abort message and the log's last lines are recorded, its settings stay\nas stated, and the years it completed are read only where years 6 to 10 are whole.\n\n## The marks\n\nRead on each run at 850 to 500 hPa, in per km, over the columns of `rules.md` (sea points within 20° of the equator\nraining at least 5 mm/day, years 6 to 10, daily means).\n\n| Outcome | Condition |\n|---|---|\n| Inside the measured range | The median across columns and the mean column's value both lie from 0.15 to 0.4 per km |\n| Diluted below the range | Both lie from 0.075 up to 0.15 per km |\n| Near the undiluted reading | Both lie below 0.075 per km |\n| Beyond the range | Both lie above 0.4 per km |\n| Split | The median and the mean column fall in different rows; both are reported with their rows |\n\nThe question's first half is answered yes where `earth_mix_127_n4`, the run at ERA5's fit, lies inside the measured\nrange. The runs at 2.1 and 3.29 per e-folding give the reading's response to the setting: the three runs' medians and\nmean-column values are reported against `EPS_BM`, with the setting, if any, at which the reading enters the range.\n\n**The step's effect.** `earth_mix_127_n4` less `earth_mix_127_n1`: the difference of the medians and of the\nmean-column values per km, and of the air's temperature less the fine undiluted parcel at each level. The effect is\ncalled resolved where the medians differ by more than the larger of the two runs' interquartile ranges; below that it\nlies within the spread across columns. One realization of each run bounds this statement.\n\n## The reading in kelvin\n\nAt the six levels near 830, 705, 571, 440, 319 and 212 hPa, as in `rules.md`:\n\n1. the raining air less the fine undiluted parcel (the mean across columns, with the median);\n2. on the mean column, the air less the zero-buoyancy state at ERA5's fit (0.154 per km), and that state at 0.15 and\n   0.4 per km, each computed with the relative humidity held at that run's own mean column.\n\nBeside them, the mean relative humidity of the layer from 850 to 500 hPa across the columns and on the mean column,\nsince the zero-buoyancy state and the diagnostic's denominator both follow it.\n\n## The cost\n\nEach as the run's value over years 6 to 10 and its difference from `earth_betts_miller` over the same years, with no\nthreshold:\n\n- the rain within 20° of the equator (every point) and its convective share; the same at sea points;\n- the count of columns read, and the share of sea-point days that pass the rain threshold;\n- the global means, weighted by area, of the surface temperature (code 139, K), the rain (codes 142 and 143,\n  mm/day) with its convective share, the column vapour (code 230, kg/m²), the total cloud cover (code 164, as a\n  share) and the net flux at the top (codes 178 and 179 summed, W/m², positive toward the surface);\n- the global mean surface temperature by year, since every run is still warming from its cold start.\n\n`scripts/climate.py` reads these from the raw output of all six Earth runs by one routine, so that each difference is\ntaken between numbers of one origin.\n\n## Limits, stated with every result\n\nThose of `rules.md` hold: ten levels, with three in the layer from 850 to 500 hPa; cold starts still warming in years\n6 to 10; first-run calibrations; a T21 cell's daily mean as the column; a day's humidity from two instants; ERA5's\nvalues read from a report of the paper. In addition:\n\n- One realization of each run; a difference between two runs holds the scheme's effect and the two runs' own\n  variability together.\n- The zero-buoyancy state is taken at the model's own humidity, which the mixing itself may change; the state at\n  ERA5's humidity is outside this study.\n- `EPS_BM` is a rate per e-folding of pressure and ERA5's values are per km; 1.27, 2.1 and 3.29 per e-folding carry\n  ERA5's layer depth (8.22 km per e-folding), and the model's own layer may be deeper or shallower.\n- The scheme mixes from the lowest level upward, and the diagnostic's parcel mixes above the condensation level.\n- A change of climate between two runs changes the columns selected, so the columns read differ in place and count.\n- Nothing here is a statement about the Moon's real climate.\n\n## Machine\n\nFour runs side by side on the compute machine, each on 4 processes at nice 10 with `--bind-to none`, started detached\nat a load of 0.1 with 119 GB of memory available and 1184 GB of disk free; analysis with `OPENBLAS_NUM_THREADS=1`.\nRaw output stays on the compute machine. Scripts, these rules, the reduced readings and the report go to the laptop's\nresearch drive, and the record to `lab/validation/earth_convection_mixing.json`.\n",
+ "rules_sha256": "4435de34f6647f711162244de787c1ea4b342fd3a4db91f89b2ef00d994e1946",
+ "rules_of_the_first_study": "lab/validation/earth_convection.json holds the first study's rules (sha256 c71be60cb466220831a1e8af51edc9f961421af1b62dfc055cf39573c2d72c9f); their columns, layers, years, diagnostic and statistics hold here, and the rules of this record are an addendum to them",
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "code": {
+   "commit": "a0117bddd4b1d511716197822c35cb880d64564e",
+   "what": "the twin runs' copy of the lab's code, which wrote the Kuo control"
+  },
+  "build": {
+   "key": "3f9c2fe89d01ee5c",
+   "executable_sha256": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e",
+   "shared_with_the_undiluted_run": true
+  },
+  "side_by_side": "the four runs computed together, 16 processes on the machine's 32 threads at a load of 16: a model year took 121 to 125 s of wall time on one mixing step and 128 to 134 s on four, against 103 s for the undiluted run alone; all four ended within 22.1 minutes of their common start, with no abort"
+ },
+ "runs": {
+  "earth_mix_127_n1": {
+   "what": "new: earth_betts_miller again with EPS_BM = 1.27 and NSUB_BM = 1 in rainmod_namelist",
+   "rainmod_namelist": {
+    "NCLOUDS": "1",
+    "NSTORAIN": "0",
+    "CWGREF": "9.80665",
+    "CWSCALE": "1.0",
+    "CONVDAY": "86400.0",
+    "NEVAPPREC": "1",
+    "NPRC": "2",
+    "TAU_BM": "7200.0",
+    "RH_BM": "0.7",
+    "EPS_BM": "1.27",
+    "CIN_BM": "0.0",
+    "DSIGDEEP_BM": "0.19738465334320257",
+    "NSUB_BM": "1",
+    "NSHCAP_BM": "1"
+   },
+   "pair_with_the_undiluted_run": {
+    "input_files_differing": [
+     "rainmod_namelist"
+    ],
+    "rainmod_entries_differing": [
+     "EPS_BM"
+    ]
+   },
+   "processes": 4,
+   "nice": 10,
+   "start": "cold",
+   "model_years": 10,
+   "steps_a_year": 17520,
+   "started": "2026-12-01T22:14:12Z",
+   "ended": "2026-12-01T22:34:46Z",
+   "ended_as": "finished 10 years",
+   "wall_s_by_year": [
+    124.01,
+    123.26,
+    124.94,
+    123.22,
+    124.72,
+    121.48,
+    122.92,
+    122.94,
+    123.05,
+    122.63
+   ],
+   "wall_minutes": 20.6,
+   "aborts": 0,
+   "abort_lines": []
+  },
+  "earth_mix_127_n4": {
+   "what": "new: earth_betts_miller again with EPS_BM = 1.27 and NSUB_BM = 4 in rainmod_namelist",
+   "rainmod_namelist": {
+    "NCLOUDS": "1",
+    "NSTORAIN": "0",
+    "CWGREF": "9.80665",
+    "CWSCALE": "1.0",
+    "CONVDAY": "86400.0",
+    "NEVAPPREC": "1",
+    "NPRC": "2",
+    "TAU_BM": "7200.0",
+    "RH_BM": "0.7",
+    "EPS_BM": "1.27",
+    "CIN_BM": "0.0",
+    "DSIGDEEP_BM": "0.19738465334320257",
+    "NSUB_BM": "4",
+    "NSHCAP_BM": "1"
+   },
+   "pair_with_the_undiluted_run": {
+    "input_files_differing": [
+     "rainmod_namelist"
+    ],
+    "rainmod_entries_differing": [
+     "EPS_BM",
+     "NSUB_BM"
+    ]
+   },
+   "processes": 4,
+   "nice": 10,
+   "start": "cold",
+   "model_years": 10,
+   "steps_a_year": 17520,
+   "started": "2026-12-01T22:14:12Z",
+   "ended": "2026-12-01T22:36:15Z",
+   "ended_as": "finished 10 years",
+   "wall_s_by_year": [
+    132.34,
+    131.5,
+    133.65,
+    134.4,
+    131.78,
+    131.95,
+    131.39,
+    132.46,
+    131.15,
+    131.75
+   ],
+   "wall_minutes": 22.0,
+   "aborts": 0,
+   "abort_lines": []
+  },
+  "earth_mix_210_n4": {
+   "what": "new: earth_betts_miller again with EPS_BM = 2.1 and NSUB_BM = 4 in rainmod_namelist",
+   "rainmod_namelist": {
+    "NCLOUDS": "1",
+    "NSTORAIN": "0",
+    "CWGREF": "9.80665",
+    "CWSCALE": "1.0",
+    "CONVDAY": "86400.0",
+    "NEVAPPREC": "1",
+    "NPRC": "2",
+    "TAU_BM": "7200.0",
+    "RH_BM": "0.7",
+    "EPS_BM": "2.1",
+    "CIN_BM": "0.0",
+    "DSIGDEEP_BM": "0.19738465334320257",
+    "NSUB_BM": "4",
+    "NSHCAP_BM": "1"
+   },
+   "pair_with_the_undiluted_run": {
+    "input_files_differing": [
+     "rainmod_namelist"
+    ],
+    "rainmod_entries_differing": [
+     "EPS_BM",
+     "NSUB_BM"
+    ]
+   },
+   "processes": 4,
+   "nice": 10,
+   "start": "cold",
+   "model_years": 10,
+   "steps_a_year": 17520,
+   "started": "2026-12-01T22:14:12Z",
+   "ended": "2026-12-01T22:36:13Z",
+   "ended_as": "finished 10 years",
+   "wall_s_by_year": [
+    127.93,
+    132.73,
+    134.13,
+    132.86,
+    132.74,
+    133.55,
+    132.72,
+    131.47,
+    132.81,
+    129.96
+   ],
+   "wall_minutes": 22.0,
+   "aborts": 0,
+   "abort_lines": []
+  },
+  "earth_mix_329_n4": {
+   "what": "new: earth_betts_miller again with EPS_BM = 3.29 and NSUB_BM = 4 in rainmod_namelist",
+   "rainmod_namelist": {
+    "NCLOUDS": "1",
+    "NSTORAIN": "0",
+    "CWGREF": "9.80665",
+    "CWSCALE": "1.0",
+    "CONVDAY": "86400.0",
+    "NEVAPPREC": "1",
+    "NPRC": "2",
+    "TAU_BM": "7200.0",
+    "RH_BM": "0.7",
+    "EPS_BM": "3.29",
+    "CIN_BM": "0.0",
+    "DSIGDEEP_BM": "0.19738465334320257",
+    "NSUB_BM": "4",
+    "NSHCAP_BM": "1"
+   },
+   "pair_with_the_undiluted_run": {
+    "input_files_differing": [
+     "rainmod_namelist"
+    ],
+    "rainmod_entries_differing": [
+     "EPS_BM",
+     "NSUB_BM"
+    ]
+   },
+   "processes": 4,
+   "nice": 10,
+   "start": "cold",
+   "model_years": 10,
+   "steps_a_year": 17520,
+   "started": "2026-12-01T22:14:12Z",
+   "ended": "2026-12-01T22:36:14Z",
+   "ended_as": "finished 10 years",
+   "wall_s_by_year": [
+    128.85,
+    131.15,
+    134.04,
+    133.91,
+    132.11,
+    133.63,
+    134.36,
+    132.91,
+    132.46,
+    128.14
+   ],
+   "wall_minutes": 22.0,
+   "aborts": 0,
+   "abort_lines": []
+  },
+  "earth_betts_miller": "the first study's run with the undiluted parcel (EPS_BM = 0, NSUB_BM = 1), the reference of every cost: its column readings from that study's readings.json, its global means read here from its raw output (agents/earth_convection/runs/earth_betts_miller on the compute machine)",
+  "earth_control": "the twin runs' Earth control of 30 November 2026 with PlaSim's Kuo scheme, read in place (agents/twin_runs/runs/earth_control on the compute machine); its column readings from the first study's readings.json, its global means read here"
+ },
+ "era5": {
+  "per_km": {
+   "fit": 0.154,
+   "lo": 0.15,
+   "hi": 0.4
+  },
+  "per_efold": {
+   "fit": 1.27,
+   "lo": 1.23,
+   "hi": 3.29
+  },
+  "layer": "850 to 500 hPa, 4.36 km",
+  "columns": "daily means at ocean points raining at least 5 mm/day",
+  "evidence": "literature values of Palmer and Singh (2025) as Terluna's dilution report read them; no reanalysis data were handled"
+ },
+ "readings": {
+  "earth_control": {
+   "what": "Earth, Kuo (the first study's reading)",
+   "eps_bm_per_efold": null,
+   "nsub_bm": null,
+   "columns": 226425,
+   "share_of_sea_days_read": 0.32,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": -0.0073,
+     "p25": -0.0335,
+     "p75": 0.0273,
+     "mean_column": -0.0051
+    },
+    "per_efold": {
+     "median": -0.062,
+     "p25": -0.287,
+     "p75": 0.233,
+     "mean_column": -0.044
+    },
+    "principal_axis_per_km": -0.032,
+    "layer_depth_m": 4540
+   },
+   "mark": {
+    "median_row": "Near the undiluted reading",
+    "mean_column_row": "Near the undiluted reading",
+    "outcome": "Near the undiluted reading"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.734,
+    "columns_median": 0.757,
+    "mean_column": 0.734
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     213,
+     319,
+     440,
+     571,
+     705,
+     830
+    ],
+    "condensation_level_of_the_mean_column_hpa": 950,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      1.9,
+      0.5,
+      -0.53,
+      -0.84,
+      -0.92,
+      -0.79
+     ],
+     "columns_median": [
+      1.74,
+      0.5,
+      -0.5,
+      -0.79,
+      -0.81,
+      -0.68
+     ],
+     "mean_column": [
+      1.76,
+      0.41,
+      -0.59,
+      -0.88,
+      -0.96,
+      -0.82
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      10.38,
+      5.83,
+      2.88,
+      1.14,
+      0.01,
+      -0.54
+     ],
+     "lo": [
+      10.18,
+      5.69,
+      2.8,
+      1.08,
+      -0.01,
+      -0.55
+     ],
+     "hi": [
+      20.71,
+      13.31,
+      7.74,
+      4.21,
+      1.55,
+      -0.07
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -8.62,
+     -5.42,
+     -3.47,
+     -2.02,
+     -0.97,
+     -0.28
+    ],
+    "mean_column_temperature_k": [
+     250.13,
+     266.17,
+     276.8,
+     285.44,
+     292.24,
+     297.59
+    ],
+    "mean_column_relative_humidity": [
+     0.69,
+     0.66,
+     0.68,
+     0.7,
+     0.73,
+     0.8
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 5.49,
+    "convective_share": 0.95,
+    "sea_points_mm_day": 5.9,
+    "sea_points_convective_share": 0.96,
+    "columns_read_mm_day": 15.5,
+    "columns_read_convective_share": 0.97
+   },
+   "global_means_years_6_to_10": {
+    "surface_temperature_k": 295.852,
+    "rain_mm_day": 3.752,
+    "rain_convective_share": 0.793,
+    "column_vapour_kg_m2": 49.898,
+    "cloud_cover": 0.5,
+    "top_net_solar_w_m2": 250.152,
+    "top_net_thermal_w_m2": -248.286,
+    "top_net_w_m2": 1.866
+   },
+   "global_surface_temperature_k_by_year": [
+    288.87,
+    291.05,
+    292.67,
+    293.53,
+    294.36,
+    295.01,
+    295.48,
+    295.83,
+    296.3,
+    296.64
+   ]
+  },
+  "earth_betts_miller": {
+   "what": "Earth, simplified Betts-Miller, undiluted parcel (the first study's reading; the reference of every cost)",
+   "eps_bm_per_efold": 0.0,
+   "nsub_bm": 1,
+   "columns": 160673,
+   "share_of_sea_days_read": 0.227,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": -0.0512,
+     "p25": -0.0877,
+     "p75": -0.0138,
+     "mean_column": -0.0506
+    },
+    "per_efold": {
+     "median": -0.443,
+     "p25": -0.758,
+     "p75": -0.119,
+     "mean_column": -0.438
+    },
+    "principal_axis_per_km": -0.26,
+    "layer_depth_m": 4595
+   },
+   "mark": {
+    "median_row": "Near the undiluted reading",
+    "mean_column_row": "Near the undiluted reading",
+    "outcome": "Near the undiluted reading"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.697,
+    "columns_median": 0.711,
+    "mean_column": 0.698
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     212,
+     319,
+     440,
+     571,
+     705,
+     830
+    ],
+    "condensation_level_of_the_mean_column_hpa": 902,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      1.89,
+      2.29,
+      1.92,
+      1.08,
+      0.35,
+      -0.2
+     ],
+     "columns_median": [
+      2.09,
+      2.4,
+      2.05,
+      1.29,
+      0.81,
+      -0.26
+     ],
+     "mean_column": [
+      1.61,
+      2.12,
+      1.81,
+      1.0,
+      0.29,
+      -0.26
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      11.75,
+      8.39,
+      5.75,
+      3.14,
+      1.23,
+      -0.01
+     ],
+     "lo": [
+      11.5,
+      8.23,
+      5.65,
+      3.08,
+      1.2,
+      -0.02
+     ],
+     "hi": [
+      23.72,
+      16.94,
+      11.3,
+      6.4,
+      2.72,
+      0.4
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -10.14,
+     -6.28,
+     -3.95,
+     -2.14,
+     -0.94,
+     -0.25
+    ],
+    "mean_column_temperature_k": [
+     253.72,
+     270.45,
+     281.31,
+     289.11,
+     295.08,
+     299.63
+    ],
+    "mean_column_relative_humidity": [
+     0.68,
+     0.59,
+     0.6,
+     0.61,
+     0.74,
+     0.8
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 6.17,
+    "convective_share": 0.92,
+    "sea_points_mm_day": 6.54,
+    "sea_points_convective_share": 0.92,
+    "columns_read_mm_day": 26.6,
+    "columns_read_convective_share": 0.94
+   },
+   "global_means_years_6_to_10": {
+    "surface_temperature_k": 299.906,
+    "rain_mm_day": 4.428,
+    "rain_convective_share": 0.76,
+    "column_vapour_kg_m2": 66.527,
+    "cloud_cover": 0.455,
+    "top_net_solar_w_m2": 256.945,
+    "top_net_thermal_w_m2": -255.081,
+    "top_net_w_m2": 1.864
+   },
+   "global_surface_temperature_k_by_year": [
+    290.23,
+    293.65,
+    295.89,
+    297.3,
+    298.42,
+    299.09,
+    299.54,
+    299.95,
+    300.32,
+    300.63
+   ]
+  },
+  "earth_mix_127_n1": {
+   "what": "Earth, simplified Betts-Miller, EPS_BM 1.27 per e-folding, NSUB_BM 1",
+   "eps_bm_per_efold": 1.27,
+   "nsub_bm": 1,
+   "columns": 139711,
+   "share_of_sea_days_read": 0.197,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": 0.107,
+     "p25": 0.0606,
+     "p75": 0.1465,
+     "mean_column": 0.0875
+    },
+    "per_efold": {
+     "median": 0.929,
+     "p25": 0.526,
+     "p75": 1.273,
+     "mean_column": 0.759
+    },
+    "principal_axis_per_km": -0.174,
+    "layer_depth_m": 4609
+   },
+   "mark": {
+    "median_row": "Diluted below the range",
+    "mean_column_row": "Diluted below the range",
+    "outcome": "Diluted below the range"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.688,
+    "columns_median": 0.7,
+    "mean_column": 0.69
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     212,
+     319,
+     439,
+     570,
+     703,
+     828
+    ],
+    "condensation_level_of_the_mean_column_hpa": 886,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      -3.94,
+      -2.05,
+      -1.24,
+      -0.55,
+      -0.24,
+      -0.19
+     ],
+     "columns_median": [
+      -4.5,
+      -2.46,
+      -1.54,
+      -0.77,
+      -0.29,
+      -0.38
+     ],
+     "mean_column": [
+      -4.17,
+      -2.18,
+      -1.34,
+      -0.63,
+      -0.3,
+      -0.25
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      6.06,
+      4.12,
+      2.77,
+      1.73,
+      0.79,
+      0.01
+     ],
+     "lo": [
+      5.81,
+      3.96,
+      2.67,
+      1.67,
+      0.76,
+      0.0
+     ],
+     "hi": [
+      18.83,
+      12.96,
+      8.65,
+      5.31,
+      2.5,
+      0.44
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -10.24,
+     -6.3,
+     -4.12,
+     -2.36,
+     -1.09,
+     -0.26
+    ],
+    "mean_column_temperature_k": [
+     251.69,
+     268.75,
+     280.34,
+     289.35,
+     296.18,
+     301.21
+    ],
+    "mean_column_relative_humidity": [
+     0.7,
+     0.62,
+     0.64,
+     0.64,
+     0.7,
+     0.76
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 6.19,
+    "convective_share": 0.98,
+    "sea_points_mm_day": 6.66,
+    "sea_points_convective_share": 0.99,
+    "columns_read_mm_day": 32.12,
+    "columns_read_convective_share": 1.0
+   },
+   "global_means_years_6_to_10": {
+    "surface_temperature_k": 299.45,
+    "rain_mm_day": 4.414,
+    "rain_convective_share": 0.81,
+    "column_vapour_kg_m2": 61.071,
+    "cloud_cover": 0.438,
+    "top_net_solar_w_m2": 261.144,
+    "top_net_thermal_w_m2": -257.627,
+    "top_net_w_m2": 3.516
+   },
+   "global_surface_temperature_k_by_year": [
+    290.0,
+    292.52,
+    294.4,
+    295.81,
+    297.04,
+    297.9,
+    298.76,
+    299.52,
+    300.19,
+    300.89
+   ]
+  },
+  "earth_mix_127_n4": {
+   "what": "Earth, simplified Betts-Miller, EPS_BM 1.27 per e-folding, NSUB_BM 4",
+   "eps_bm_per_efold": 1.27,
+   "nsub_bm": 4,
+   "columns": 108103,
+   "share_of_sea_days_read": 0.153,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": 0.1695,
+     "p25": 0.0798,
+     "p75": 0.237,
+     "mean_column": 0.1348
+    },
+    "per_efold": {
+     "median": 1.461,
+     "p25": 0.686,
+     "p75": 2.044,
+     "mean_column": 1.16
+    },
+    "principal_axis_per_km": -0.286,
+    "layer_depth_m": 4571
+   },
+   "mark": {
+    "median_row": "Inside the measured range",
+    "mean_column_row": "Diluted below the range",
+    "outcome": "Split"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.69,
+    "columns_median": 0.706,
+    "mean_column": 0.692
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     212,
+     319,
+     439,
+     570,
+     703,
+     828
+    ],
+    "condensation_level_of_the_mean_column_hpa": 890,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      -6.06,
+      -4.0,
+      -2.67,
+      -1.23,
+      -0.75,
+      -0.36
+     ],
+     "columns_median": [
+      -6.87,
+      -4.59,
+      -3.1,
+      -1.5,
+      -0.69,
+      -0.53
+     ],
+     "mean_column": [
+      -6.35,
+      -4.18,
+      -2.8,
+      -1.33,
+      -0.83,
+      -0.43
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      3.61,
+      2.02,
+      1.21,
+      0.93,
+      0.17,
+      -0.19
+     ],
+     "lo": [
+      3.37,
+      1.86,
+      1.11,
+      0.87,
+      0.15,
+      -0.2
+     ],
+     "hi": [
+      15.66,
+      10.6,
+      6.85,
+      4.34,
+      1.77,
+      0.21
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -9.96,
+     -6.2,
+     -4.01,
+     -2.25,
+     -1.01,
+     -0.24
+    ],
+    "mean_column_temperature_k": [
+     246.15,
+     264.4,
+     276.92,
+     286.97,
+     294.12,
+     299.6
+    ],
+    "mean_column_relative_humidity": [
+     0.72,
+     0.63,
+     0.62,
+     0.63,
+     0.71,
+     0.78
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 5.84,
+    "convective_share": 0.97,
+    "sea_points_mm_day": 6.0,
+    "sea_points_convective_share": 0.97,
+    "columns_read_mm_day": 37.05,
+    "columns_read_convective_share": 0.99
+   },
+   "global_means_years_6_to_10": {
+    "surface_temperature_k": 297.366,
+    "rain_mm_day": 4.151,
+    "rain_convective_share": 0.778,
+    "column_vapour_kg_m2": 52.239,
+    "cloud_cover": 0.473,
+    "top_net_solar_w_m2": 255.424,
+    "top_net_thermal_w_m2": -253.115,
+    "top_net_w_m2": 2.308
+   },
+   "global_surface_temperature_k_by_year": [
+    289.69,
+    291.77,
+    293.39,
+    294.54,
+    295.54,
+    296.38,
+    296.77,
+    297.37,
+    297.97,
+    298.34
+   ]
+  },
+  "earth_mix_210_n4": {
+   "what": "Earth, simplified Betts-Miller, EPS_BM 2.1 per e-folding, NSUB_BM 4",
+   "eps_bm_per_efold": 2.1,
+   "nsub_bm": 4,
+   "columns": 95058,
+   "share_of_sea_days_read": 0.134,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": 0.2118,
+     "p25": 0.0913,
+     "p75": 0.3127,
+     "mean_column": 0.1729
+    },
+    "per_efold": {
+     "median": 1.809,
+     "p25": 0.779,
+     "p75": 2.676,
+     "mean_column": 1.476
+    },
+    "principal_axis_per_km": -0.304,
+    "layer_depth_m": 4533
+   },
+   "mark": {
+    "median_row": "Inside the measured range",
+    "mean_column_row": "Inside the measured range",
+    "outcome": "Inside the measured range"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.688,
+    "columns_median": 0.708,
+    "mean_column": 0.692
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     212,
+     319,
+     439,
+     570,
+     703,
+     828
+    ],
+    "condensation_level_of_the_mean_column_hpa": 896,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      -7.34,
+      -5.23,
+      -3.52,
+      -1.88,
+      -1.02,
+      -0.48
+     ],
+     "columns_median": [
+      -8.18,
+      -5.97,
+      -4.08,
+      -2.29,
+      -1.05,
+      -0.64
+     ],
+     "mean_column": [
+      -7.67,
+      -5.47,
+      -3.68,
+      -2.01,
+      -1.12,
+      -0.57
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      1.91,
+      0.61,
+      0.2,
+      0.17,
+      -0.16,
+      -0.34
+     ],
+     "lo": [
+      1.74,
+      0.49,
+      0.14,
+      0.11,
+      -0.19,
+      -0.34
+     ],
+     "hi": [
+      13.19,
+      8.93,
+      5.64,
+      3.46,
+      1.35,
+      0.06
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -9.58,
+     -6.08,
+     -3.89,
+     -2.18,
+     -0.96,
+     -0.24
+    ],
+    "mean_column_temperature_k": [
+     241.13,
+     260.58,
+     273.95,
+     284.51,
+     292.24,
+     297.99
+    ],
+    "mean_column_relative_humidity": [
+     0.72,
+     0.63,
+     0.61,
+     0.61,
+     0.71,
+     0.8
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 5.66,
+    "convective_share": 0.95,
+    "sea_points_mm_day": 5.51,
+    "sea_points_convective_share": 0.95,
+    "columns_read_mm_day": 38.18,
+    "columns_read_convective_share": 0.99
+   },
+   "global_means_years_6_to_10": {
+    "surface_temperature_k": 295.526,
+    "rain_mm_day": 4.036,
+    "rain_convective_share": 0.779,
+    "column_vapour_kg_m2": 46.056,
+    "cloud_cover": 0.493,
+    "top_net_solar_w_m2": 251.664,
+    "top_net_thermal_w_m2": -249.89,
+    "top_net_w_m2": 1.774
+   },
+   "global_surface_temperature_k_by_year": [
+    289.27,
+    290.96,
+    292.27,
+    293.15,
+    293.9,
+    294.68,
+    295.14,
+    295.52,
+    296.03,
+    296.26
+   ]
+  },
+  "earth_mix_329_n4": {
+   "what": "Earth, simplified Betts-Miller, EPS_BM 3.29 per e-folding, NSUB_BM 4",
+   "eps_bm_per_efold": 3.29,
+   "nsub_bm": 4,
+   "columns": 88414,
+   "share_of_sea_days_read": 0.125,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": 0.2729,
+     "p25": 0.1282,
+     "p75": 0.4077,
+     "mean_column": 0.2335
+    },
+    "per_efold": {
+     "median": 2.312,
+     "p25": 1.083,
+     "p75": 3.461,
+     "mean_column": 1.976
+    },
+    "principal_axis_per_km": -0.285,
+    "layer_depth_m": 4495
+   },
+   "mark": {
+    "median_row": "Inside the measured range",
+    "mean_column_row": "Inside the measured range",
+    "outcome": "Inside the measured range"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.695,
+    "columns_median": 0.715,
+    "mean_column": 0.7
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     212,
+     319,
+     439,
+     570,
+     703,
+     828
+    ],
+    "condensation_level_of_the_mean_column_hpa": 902,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      -7.92,
+      -6.27,
+      -4.45,
+      -2.69,
+      -1.23,
+      -0.48
+     ],
+     "columns_median": [
+      -8.58,
+      -6.9,
+      -4.99,
+      -3.13,
+      -1.45,
+      -0.64
+     ],
+     "mean_column": [
+      -8.3,
+      -6.58,
+      -4.61,
+      -2.83,
+      -1.35,
+      -0.58
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      0.6,
+      -0.76,
+      -0.98,
+      -0.73,
+      -0.41,
+      -0.33
+     ],
+     "lo": [
+      0.39,
+      -0.91,
+      -1.07,
+      -0.79,
+      -0.43,
+      -0.34
+     ],
+     "hi": [
+      10.82,
+      7.06,
+      4.2,
+      2.45,
+      1.09,
+      0.08
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -8.9,
+     -5.82,
+     -3.63,
+     -2.1,
+     -0.94,
+     -0.25
+    ],
+    "mean_column_temperature_k": [
+     236.56,
+     256.77,
+     270.79,
+     281.82,
+     290.36,
+     296.45
+    ],
+    "mean_column_relative_humidity": [
+     0.69,
+     0.66,
+     0.63,
+     0.63,
+     0.71,
+     0.79
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 5.39,
+    "convective_share": 0.93,
+    "sea_points_mm_day": 5.12,
+    "sea_points_convective_share": 0.92,
+    "columns_read_mm_day": 37.5,
+    "columns_read_convective_share": 0.98
+   },
+   "global_means_years_6_to_10": {
+    "surface_temperature_k": 293.704,
+    "rain_mm_day": 3.874,
+    "rain_convective_share": 0.778,
+    "column_vapour_kg_m2": 40.523,
+    "cloud_cover": 0.506,
+    "top_net_solar_w_m2": 248.179,
+    "top_net_thermal_w_m2": -246.952,
+    "top_net_w_m2": 1.227
+   },
+   "global_surface_temperature_k_by_year": [
+    289.07,
+    290.29,
+    291.15,
+    292.03,
+    292.55,
+    293.08,
+    293.43,
+    293.71,
+    294.01,
+    294.29
+   ]
+  }
+ },
+ "cost_against_the_undiluted_run": {
+  "earth_control": {
+   "tropical_rain_mm_day": -0.686,
+   "tropical_convective_share": 0.034,
+   "tropical_sea_rain_mm_day": -0.641,
+   "tropical_sea_convective_share": 0.048,
+   "columns": 65752,
+   "columns_ratio": 1.409,
+   "share_of_sea_days_read": 0.093,
+   "global_means": {
+    "surface_temperature_k": -4.054,
+    "rain_mm_day": -0.675,
+    "rain_convective_share": 0.034,
+    "column_vapour_kg_m2": -16.629,
+    "cloud_cover": 0.045,
+    "top_net_solar_w_m2": -6.793,
+    "top_net_thermal_w_m2": 6.795,
+    "top_net_w_m2": 0.002
+   }
+  },
+  "earth_mix_127_n1": {
+   "tropical_rain_mm_day": 0.019,
+   "tropical_convective_share": 0.065,
+   "tropical_sea_rain_mm_day": 0.116,
+   "tropical_sea_convective_share": 0.069,
+   "columns": -20962,
+   "columns_ratio": 0.87,
+   "share_of_sea_days_read": -0.03,
+   "global_means": {
+    "surface_temperature_k": -0.455,
+    "rain_mm_day": -0.014,
+    "rain_convective_share": 0.05,
+    "column_vapour_kg_m2": -5.456,
+    "cloud_cover": -0.017,
+    "top_net_solar_w_m2": 4.198,
+    "top_net_thermal_w_m2": -2.546,
+    "top_net_w_m2": 1.652
+   }
+  },
+  "earth_mix_127_n4": {
+   "tropical_rain_mm_day": -0.333,
+   "tropical_convective_share": 0.05,
+   "tropical_sea_rain_mm_day": -0.543,
+   "tropical_sea_convective_share": 0.051,
+   "columns": -52570,
+   "columns_ratio": 0.673,
+   "share_of_sea_days_read": -0.074,
+   "global_means": {
+    "surface_temperature_k": -2.54,
+    "rain_mm_day": -0.277,
+    "rain_convective_share": 0.018,
+    "column_vapour_kg_m2": -14.288,
+    "cloud_cover": 0.018,
+    "top_net_solar_w_m2": -1.521,
+    "top_net_thermal_w_m2": 1.966,
+    "top_net_w_m2": 0.444
+   }
+  },
+  "earth_mix_210_n4": {
+   "tropical_rain_mm_day": -0.517,
+   "tropical_convective_share": 0.031,
+   "tropical_sea_rain_mm_day": -1.038,
+   "tropical_sea_convective_share": 0.029,
+   "columns": -65615,
+   "columns_ratio": 0.592,
+   "share_of_sea_days_read": -0.093,
+   "global_means": {
+    "surface_temperature_k": -4.38,
+    "rain_mm_day": -0.392,
+    "rain_convective_share": 0.019,
+    "column_vapour_kg_m2": -20.471,
+    "cloud_cover": 0.038,
+    "top_net_solar_w_m2": -5.281,
+    "top_net_thermal_w_m2": 5.191,
+    "top_net_w_m2": -0.09
+   }
+  },
+  "earth_mix_329_n4": {
+   "tropical_rain_mm_day": -0.783,
+   "tropical_convective_share": 0.008,
+   "tropical_sea_rain_mm_day": -1.425,
+   "tropical_sea_convective_share": 0.003,
+   "columns": -72259,
+   "columns_ratio": 0.55,
+   "share_of_sea_days_read": -0.102,
+   "global_means": {
+    "surface_temperature_k": -6.202,
+    "rain_mm_day": -0.554,
+    "rain_convective_share": 0.019,
+    "column_vapour_kg_m2": -26.004,
+    "cloud_cover": 0.051,
+    "top_net_solar_w_m2": -8.766,
+    "top_net_thermal_w_m2": 8.129,
+    "top_net_w_m2": -0.637
+   }
+  }
+ },
+ "step": {
+  "what": "earth_mix_127_n4 less earth_mix_127_n1",
+  "median_per_km": 0.0625,
+  "mean_column_per_km": 0.0473,
+  "larger_iqr_per_km": 0.1572,
+  "resolved": false,
+  "pressure_hpa": [
+   211.9709,
+   318.5345,
+   439.1221,
+   569.8133,
+   703.0679,
+   827.7272
+  ],
+  "air_less_fine_parcel_k": [
+   -2.1177,
+   -1.951,
+   -1.4239,
+   -0.6727,
+   -0.5136,
+   -0.1681
+  ],
+  "mean_column_temperature_k": [
+   -5.5391,
+   -4.3435,
+   -3.4154,
+   -2.3827,
+   -2.0544,
+   -1.604
+  ],
+  "air_less_zero_buoyancy_fit_k": [
+   -2.4522,
+   -2.0974,
+   -1.5639,
+   -0.8068,
+   -0.6133,
+   -0.2014
+  ],
+  "global_surface_temperature_k": -2.0847,
+  "tropical_rain_mm_day": -0.3513
+ },
+ "summary": {
+  "outcome": "by the rules the run at ERA5's fit on four steps (EPS_BM 1.27 per e-folding) is split: its median of 0.170 per km lies inside the measured range of 0.15 to 0.4 per km and its mean column's 0.135 per km lies below 0.15 per km, so the rules draw no verdict for it. The runs at 2.1 and 3.29 per e-folding lie inside the range by both values (medians 0.212 and 0.273 per km, mean columns 0.173 and 0.233 per km), and the fit on one step reads 0.107 and 0.087 per km, diluted below the range",
+  "response": "the reading rises with the setting and by less than the setting: at 1.27, 2.1 and 3.29 per e-folding on four steps the medians are 1.46, 1.81 and 2.31 per e-folding and the mean columns' values 1.16, 1.48 and 1.98 per e-folding; a straight line between the runs at 1.27 and 2.1 puts the mean column at 0.15 per km near 1.6 per e-folding",
+  "kelvin": "on the mean column the raining air stands above the zero-buoyancy state at ERA5's fit (0.154 per km, at the run's own humidity) by 3.1, 5.8 and 8.4 K at 571, 440 and 319 hPa under the undiluted parcel, by 1.7, 2.8 and 4.1 K at the fit on one step, by 0.9, 1.2 and 2.0 K at the fit on four steps and by 0.2, 0.2 and 0.6 K at 2.1 per e-folding; at 3.29 per e-folding it lies 0.7, 1.0 and 0.8 K below that state and 2.4, 4.2 and 7.1 K above the state at 0.4 per km",
+  "step": "four steps a layer against one at the fit: the median rises by 0.063 per km and the mean column's value by 0.047 per km, within the larger interquartile range of 0.157 per km, so by the rules the step's effect lies within the spread across columns. The same step moves the mark from diluted below the range to split, cools the raining air against the fine undiluted parcel by a further 0.7, 1.4, 2.0 and 2.1 K at 570, 439, 319 and 212 hPa, and adds more to the median than the 0.042 per km gained between 1.27 and 2.1 per e-folding on four steps; with it the global mean surface is 2.1 K colder over years 6 to 10 and the rain within 20 degrees 0.35 mm/day lower",
+  "humidity": "the mean relative humidity of the layer from 850 to 500 hPa stays at 0.69 to 0.70 across the columns of every Betts-Miller run, mixing or undiluted, beside the scheme's reference humidity of 0.7, and 0.73 under Kuo; lab/design/gap_series.md, section 6, cites about 0.83 for ERA5's columns from the dilution report, so each zero-buoyancy state here is that of drier air than ERA5's",
+  "cost": "against the undiluted run over years 6 to 10, the fit on four steps is 2.5 K colder at the surface in the global mean (297.4 against 299.9 K), holds 14.3 kg/m2 less column vapour (52.2 against 66.5), rains 0.28 mm/day less (4.15 against 4.43), carries 0.018 more cloud cover (0.473 against 0.455) and gains 0.44 W/m2 more at the top (2.31 against 1.86 W/m2). At 2.1 and 3.29 per e-folding the differences are -4.4 and -6.2 K, -20.5 and -26.0 kg/m2, -0.39 and -0.55 mm/day, +0.038 and +0.051 of cloud cover and -0.09 and -0.64 W/m2; at the fit on one step they are -0.5 K, -5.5 kg/m2, -0.01 mm/day, -0.017 of cloud cover and +1.65 W/m2",
+  "tropics": "within 20 degrees of the equator the rain falls from the undiluted run's 6.17 mm/day to 5.84, 5.66 and 5.39 mm/day at 1.27, 2.1 and 3.29 per e-folding on four steps and reads 6.19 mm/day on one step, with convective shares of 0.92 undiluted and 0.97, 0.95, 0.93 and 0.98. The columns read fall from 160,673 to 108,103, 95,058 and 88,414 (139,711 on one step), 0.67, 0.59, 0.55 and 0.87 of the undiluted run's count, while their mean rain rises from 26.6 to 37.1, 38.2 and 37.5 mm/day (32.1 on one step)",
+  "kuo_beside": "the mixing moves the Betts-Miller run's global means toward the Kuo control's (295.9 K, 49.9 kg/m2, cloud cover 0.500, 3.75 mm/day): the run at 2.1 per e-folding stands 0.3 K and 3.8 kg/m2 below the Kuo control and rains 0.28 mm/day more",
+  "drift": "every run is still warming in years 6 to 10: by 1.5 K under the undiluted parcel (299.1 to 300.6 K), by 2.0, 1.6 and 1.2 K at 1.27, 2.1 and 3.29 per e-folding on four steps, and by 3.0 K at the fit on one step (297.9 to 300.9 K), which ends year 10 warmer than the undiluted run and gains 3.5 W/m2 at the top; each cost is a difference between two unsettled climates",
+  "principal_axis": "the principal axis across columns at 850 to 500 hPa stays negative in every run, -0.17 per km at the fit on one step and -0.29, -0.30 and -0.29 per km on four steps at 1.27, 2.1 and 3.29 per e-folding, beside -0.26 per km undiluted and ERA5's fit of +0.154 per km; the rules report it without a threshold"
+ },
+ "limits": [
+  "ten levels: three of them lie inside 850 to 500 hPa, and the layer's lower bound is reached by interpolation between the levels near 830 and 935 hPa",
+  "every run starts cold under first-run calibrations and is still warming in years 6 to 10, by 1.2 to 3.0 K across those years; each cost is a difference between unsettled climates",
+  "one realization of each run: a difference between two runs holds the scheme's effect together with the two runs' own variability",
+  "ERA5's values are literature values read from a report of the paper; the zero-buoyancy state above 500 hPa carries a constant rate beyond the layer the values were fitted on",
+  "the zero-buoyancy state is taken at each run's own humidity, 0.69 to 0.70 in the layer under the scheme's reference humidity of 0.7; the state at ERA5's humidity is outside this study",
+  "EPS_BM is a rate per e-folding of pressure applied from the lowest level upward; ERA5's values are per km, carried at 8.22 km per e-folding, and the diagnostic's parcel mixes above the condensation level",
+  "the runs differ in climate, so the columns selected differ in place and in count, from 88,414 to 160,673 among the Betts-Miller runs",
+  "the mixing steps were run at 1 and at 4 alone, and the reading's convergence in the step count is open",
+  "the humidity of a day is the mean of two instants (defect A10), and a column is a T21 cell's daily mean, 5.6 degrees wide",
+  "the first study's check of the array code against the dilution report's Python stands as it was made; the same code read these runs, and no second check ran",
+  "nothing here is a statement about the Moon's real climate"
+ ],
+ "raw_output": {
+  "where": "the compute machine, agents/earth_mixing/runs",
+  "gb": 19,
+  "only_copy": "the four runs' yearly output and restarts; the reduced columns and global means (agents/earth_mixing/reduced) are on the research drive as well"
+ },
+ "full_record": {
+  "where": "research drive, agents/earth_mixing/readings_mixing.json and summary_mixing.json",
+  "readings_sha256": "04f37d64defc3ea2c55669ffd7ccd5392ed193faf418eb3b875f76f95895d309",
+  "summary_sha256": "73acc61baab6de86eecaf686c657ce268d3b34ef39d94aa3897e8e76e8c0350d"
+ }
+}

@@ -94,10 +94,11 @@ class Column:
     surface_temperature_k: float
     stored: tuple                        # (middle-atmosphere case, weight): its solved upper air and trace gases
     stratospheric_h2o: float | None = None
+    co2_ppm: float = 400.0               # the lab's own field: a column of another world states its CO2
 
     def case(self):
-        return eq.Case(self.name, self.planet, self.dry_pressure_pa, surface_temperature_k=self.surface_temperature_k,
-                       stratospheric_h2o=self.stratospheric_h2o)
+        return eq.Case(self.name, self.planet, self.dry_pressure_pa, co2_ppm=self.co2_ppm,
+                       surface_temperature_k=self.surface_temperature_k, stratospheric_h2o=self.stratospheric_h2o)
 
 
 COLUMNS = {c.name: c for c in (
@@ -113,12 +114,35 @@ CASES = (('moon_1.2atm', 'design'), ('moon_1.2atm', 'unfiltered'), ('moon_1.0atm
          ('earth_control', 'unfiltered'))
 
 
+STORED_ELSEWHERE: dict = {}       # stored cases kept outside this tree: name -> (profile table, case summary)
+
+
+def in_the_tree(name) -> bool:
+    """Whether the middle atmosphere's results in this tree hold the case's profile table."""
+    return (MIDDLE / 'profiles' / f'{name}.csv').is_file()
+
+
+def register_stored_case(name, table, summary) -> None:
+    """Names the two files of a middle-atmosphere case that this tree lacks, so that `stored_case` reads it there;
+    a case the tree holds is refused, since the tree's own stands. The lab's addition (2026-12-10): the lab solves
+    the cases its tree lacks and keeps each with the ledger computed on it, in its store
+    (lab/worldlab/curved_air.py), where Terluna keeps every case in its own tree."""
+    if in_the_tree(name):
+        raise ValueError(f"the stored case {name} stands in this tree, whose own is read")
+    STORED_ELSEWHERE[name] = (Path(table), Path(summary))
+
+
 def stored_case(name):
-    """A middle-atmosphere case: its profile table, its summary and the table's hash."""
-    raw = (MIDDLE / 'profiles' / f'{name}.csv').read_bytes()
+    """A middle-atmosphere case: its profile table, its summary and the table's hash. The case is read from the
+    middle atmosphere's results in this tree or, where the tree lacks it, from the files `register_stored_case`
+    named for it."""
+    profile, case = MIDDLE / 'profiles' / f'{name}.csv', MIDDLE / 'cases' / f'{name}.json'
+    if not in_the_tree(name) and name in STORED_ELSEWHERE:
+        profile, case = STORED_ELSEWHERE[name]
+    raw = profile.read_bytes()
     rows = list(csv.DictReader(raw.decode().splitlines()))
     table = {k: np.array([float(r[k]) if r[k] else np.nan for r in rows]) for k in rows[0]}
-    summary = json.loads((MIDDLE / 'cases' / f'{name}.json').read_text())
+    summary = json.loads(case.read_text())
     return table, summary, hashlib.sha256(raw).hexdigest()[:16]
 
 

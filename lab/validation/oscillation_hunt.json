@@ -1,0 +1,5228 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the fading swing of about ten model years in the Open Moon's run design_corrected, read from the stored raw output and the model's code with no model run: its memory, its clock, its decay and the links to the cells, the jets, the humidity and the radiation",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or a run's stored output; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "a reading of stored output of one model at T21 on fifteen levels, one realization of each run, with records that are means over 71.5 hours; nothing here is measured about the Moon. The plan was committed alone before any lag, phase or budget was computed; the readings of the polar wave were made after the phases were seen and are labelled as beyond the plan",
+ "plan": {
+  "file": "lab/validation/oscillation_hunt_rules.json",
+  "commit": "d1812cf"
+ },
+ "note": "lab/design/oscillation.md",
+ "finding": {
+  "tag": "[calc; int]",
+  "in_one_sentence": "the swing is a beat between two winds of zonal wavenumber 1 over each polar cap, one that follows the Sun and one that keeps its place in the frame in which the dynamics count the planet's turn; under PlaSim's dynamics step the Sun passes through that frame once in 9.4 model years, where the orbit gives one year",
+  "memory": "the wind of zonal wavenumber 1 over the polar caps between sigma 0.12 and 0.32 that circles the ground once in 1,429 to 1,431 steps, within a step of the 1,430 steps in which the dynamics count one turn of the planet (delt = 2 pi / ntspd, NDYNSTEP = 0): a free wave, 11.7 m/s at 86 N and 16.3 m/s at 86 S at the start of design_corrected by the fit",
+  "clock": "the Sun circles the ground once in 1,417.47 steps (NSUNCLOCK = 2, the synodic rate over the physics' 1,800 s a step), so the free wave drifts against the Sun once in 9.43 model years where it stands still in the dynamics' frame; the fitted drift is one turn in 9.9 to 10.1 years, and the cells' difference swings with 10.0 to 10.2 years",
+  "decay": "the top friction of 1.53 and 7.64 model years takes the wave's wind on the two levels that hold a third of its kinetic energy, which gives an e-folding of 12 to 15 years; the free wave fits 15 to 16 years and the cells' swing 12.6 to 17.1",
+  "links": "the angle between the two winds sets, within a year, the eddies' fluxes of heat and momentum into each cap; the cell and the jet of a hemisphere weaken as its cap warms, the cap's middle troposphere moistens about 0.65 years behind the cell, and the clear sky's outgoing infrared follows the humidity; the cells carry the contrast of the top's flux across the equator, and the sea's contrast moves by 0.05 K",
+  "stores_excluded": "the sea's mixed layer, the soil's heat, the air's heat and the zonal-mean angular momentum under the top friction hold no memory of this swing; the soil's water follows the rain between 30 N and 60 N within half a year",
+  "what_the_three_settings_do": "the same beat stands in the baseline runs at a quarter of the size; with the corrected diffusion and the nonlocal boundary layer together the free wave of the first ten years is four times the baseline's and the cells' range 5.6 times"
+ },
+ "clocks": {
+  "tag": "[code] plasim.f90 and radmod.f90 of the build of design_corrected (24 patches); [calc]",
+  "model_day_steps": 1430,
+  "steps_a_model_year": 17160,
+  "physics_step_s": 1800.0,
+  "the_planets_turn_as_the_dynamics_count_it_steps": {
+   "NDYNSTEP_0": 1430.0,
+   "NDYNSTEP_1": 1311.44
+  },
+  "the_suns_circuit_over_the_ground_steps": 1417.468,
+  "the_suns_circuit_through_the_dynamics_frame_model_years": {
+   "NDYNSTEP_0": 9.426,
+   "NDYNSTEP_1": 1.022
+  },
+  "source": "plasim.f90: sidereal_day = day_24hr / rotspd, 2,360,591 s; solar_day = sidereal_day x 12 / 11; ntspd = nint(solar_day) / nint(mpstep x 60) = 1,430; delt = 2 pi / ntspd where NDYNSTEP is 0 and ww x deltsec where it is 1 (lines 570 and 594). radmod.f90, NSUNCLOCK = 2: zturns = nstep x mpstep x 60 x (1 / sidereal_day - 1 / sidereal_year) (lines 1479 to 1497)",
+  "reading": "under PlaSim's step the dynamics turn the planet once in 1,430 steps while the Sun circles the ground in 1,417.47, so the Sun moves westward through the frame in which the air's angular momentum is kept, once in 9.43 model years. Under the physics' step the planet turns in 1,311.44 steps and the Sun moves eastward through that frame once in 1.022 model years, the orbit's year. The defect is A14 of notes/defect_log.md; this consequence of it is new here"
+ },
+ "inputs": {
+  "tag": "[code]",
+  "runs": {
+   "design_corrected": "agents/open_moon_config/runs/design_corrected, years 1 to 30",
+   "base": "agents/twin_runs/runs/base, years 1 to 30",
+   "nofactors": "agents/design_without_factors/runs/nofactors, years 1 to 10",
+   "design": "agents/design_at_bound/runs/design, years 1 to 10",
+   "fixed": "agents/form_runs/runs/fixed, years 1 to 10",
+   "damp_diffusion": "agents/twin_runs/runs/damp_diffusion, years 1 to 10",
+   "pbl_nonlocal": "agents/nonlocal_gcm/runs/pbl_nonlocal, years 1 to 10",
+   "beyond_the_plan": "agents/twin_runs/runs: dyn (NDYNSTEP = 1 on the baseline), both, damp_friction and cand, years 1 to 10 each, and damp, years 1 to 30"
+  },
+  "files": "MOST.000yy of each year; 180 files read, each reduced once to zonal means by record and once to zonal Fourier coefficients"
+ },
+ "integrity": {
+  "tag": "[calc]",
+  "sha256": {
+   "files": 30,
+   "matching": 30,
+   "finite": true,
+   "note": "the thirty files of design_corrected against lab/validation/nofactors_circulation_rules.json"
+  },
+  "global_yearly_means_against_open_moon_corrected": {
+   "ts": 4.88e-07,
+   "ntr": 4.96e-09,
+   "rain": 4.92e-09,
+   "prw": 4.98e-07
+  },
+  "wind_against_the_models_postprocessor_year_9": {
+   "largest_difference_m_s": 6.2e-06,
+   "largest_difference_k": 0.00013,
+   "note": "check_sample.py on the compute machine"
+  },
+  "cells_jets_humidity_against_the_circulation_reading": [
+   {
+    "year": 3,
+    "psi_north": 64.248,
+    "psi_south": 41.461,
+    "theirs_north": 64.25,
+    "theirs_south": 41.46,
+    "rising_of_the_yearly_streamfunction": 1.456,
+    "theirs_rising": 1.46,
+    "jet_north": 21.599,
+    "jet_south": 16.326,
+    "theirs_jet_north": 21.6,
+    "theirs_jet_south": 16.33,
+    "rh_437_90s_60s": 0.494,
+    "theirs_rh": 0.495
+   },
+   {
+    "year": 9,
+    "psi_north": 26.129,
+    "psi_south": 69.521,
+    "theirs_north": 26.13,
+    "theirs_south": 69.52,
+    "rising_of_the_yearly_streamfunction": 4.876,
+    "theirs_rising": 4.88,
+    "jet_north": 13.504,
+    "jet_south": 23.958,
+    "theirs_jet_north": 13.5,
+    "theirs_jet_south": 23.96,
+    "rh_437_90s_60s": 0.206,
+    "theirs_rh": 0.206
+   },
+   {
+    "year": 13,
+    "psi_north": 62.915,
+    "psi_south": 32.494,
+    "theirs_north": 62.92,
+    "theirs_south": 32.49,
+    "rising_of_the_yearly_streamfunction": 0.218,
+    "theirs_rising": 0.22,
+    "jet_north": 22.553,
+    "jet_south": 17.279,
+    "theirs_jet_north": 22.55,
+    "theirs_jet_south": 17.28,
+    "rh_437_90s_60s": 0.517,
+    "theirs_rh": 0.517
+   }
+  ],
+  "rising_branch": "a first rule, the crossing between the two cells' peaks on the half levels 0.5 to 0.74 by sixth, gave -1.6, 8.6 and -2.7 degrees for years 3, 9 and 13 where the circulation reading gives 1.46, 4.88 and 0.22; the crossing moves by up to 17 degrees between half levels. The circulation reading's rule was then taken, which returns its values, and the index is read as a weak one",
+  "sea_budget": {
+   "north": {
+    "by_year": {
+     "largest_difference_w_m2": 0.067,
+     "rms_difference_w_m2": 0.032,
+     "flux_sd_w_m2": 0.636,
+     "correlation": 0.999
+    },
+    "by_sixth": {
+     "rms_difference_w_m2": 0.098,
+     "flux_sd_w_m2": 2.843,
+     "correlation": 0.999
+    },
+    "first_form_last_record_of_each_year": {
+     "largest_difference_w_m2": 0.152,
+     "rms_difference_w_m2": 0.087
+    },
+    "mean_flux_w_m2": 0.523,
+    "mean_storage_w_m2": 0.523
+   },
+   "south": {
+    "by_year": {
+     "largest_difference_w_m2": 0.122,
+     "rms_difference_w_m2": 0.042,
+     "flux_sd_w_m2": 0.619,
+     "correlation": 0.998
+    },
+    "by_sixth": {
+     "rms_difference_w_m2": 0.116,
+     "flux_sd_w_m2": 4.467,
+     "correlation": 1.0
+    },
+    "first_form_last_record_of_each_year": {
+     "largest_difference_w_m2": 0.203,
+     "rms_difference_w_m2": 0.094
+    },
+    "mean_flux_w_m2": 0.547,
+    "mean_storage_w_m2": 0.548
+   },
+   "note": "the plan's bound of 0.2 W/m2 by year holds with the temperature at each year's end taken between the two records that meet there; with the last record alone the south's largest difference was 0.203 W/m2"
+  },
+  "sea_ice_and_snow": {
+   "largest_sea_ice": 0.0,
+   "largest_snow_depth": 0.0
+  }
+ },
+ "fit": {
+  "tag": "[calc]",
+  "reference": "the cells' difference, north less the size of the south, by sixth, running mean over six sixths",
+  "period_years": 10.184,
+  "efold_years": 13.073,
+  "halving_time_years": 9.061,
+  "amplitude_kept_over_one_period": 0.459,
+  "sensitivity": {
+   "straight_trend": {
+    "period_years": 10.019,
+    "efold_years": 17.09
+   },
+   "years_3_to_30": {
+    "period_years": 10.032,
+    "efold_years": 12.648
+   }
+  },
+  "indices_fitted": 403,
+  "indices_that_swing": 161,
+  "full_table": "agents/oscillator_hunt/out/phases.design_corrected.json on the research drive"
+ },
+ "evidence_table": {
+  "tag": "[calc]",
+  "columns": "amplitude at year 9; amplitude over the residual's standard deviation (an index swings from 2); lead in years against the reference, positive where the index peaks first, with the lead of the index's negative beside it; the range of the lead over the three fits; the index's own period and e-folding where it swings",
+  "rows": [
+   {
+    "index": "the cells' difference, north less south (the reference)",
+    "key": "cell.diff",
+    "unit": "1e9 kg/s",
+    "amplitude_at_year_9": 30.565,
+    "amplitude_over_residual": 5.824,
+    "swings": true,
+    "lead_years": 0.0,
+    "lead_of_its_negative_years": -5.092,
+    "lead_range_over_the_three_fits_years": [
+     0.0,
+     0.0
+    ],
+    "decides": true,
+    "own_period_years": 10.184,
+    "own_efold_years": 13.073
+   },
+   {
+    "index": "the northern cell",
+    "key": "cell.north",
+    "unit": "1e9 kg/s",
+    "amplitude_at_year_9": 16.241,
+    "amplitude_over_residual": 4.754,
+    "swings": true,
+    "lead_years": -0.065,
+    "lead_of_its_negative_years": 5.027,
+    "lead_range_over_the_three_fits_years": [
+     -0.07,
+     0.041
+    ],
+    "decides": true,
+    "own_period_years": 10.092,
+    "own_efold_years": 14.419
+   },
+   {
+    "index": "the southern cell",
+    "key": "cell.south",
+    "unit": "1e9 kg/s",
+    "amplitude_at_year_9": 14.352,
+    "amplitude_over_residual": 4.234,
+    "swings": true,
+    "lead_years": -5.018,
+    "lead_of_its_negative_years": 0.074,
+    "lead_range_over_the_three_fits_years": [
+     -5.214,
+     -4.929
+    ],
+    "decides": true,
+    "own_period_years": 10.31,
+    "own_efold_years": 11.618
+   },
+   {
+    "index": "the latitude of the rising branch",
+    "key": "cell.rising",
+    "unit": "degrees north",
+    "amplitude_at_year_9": 1.7,
+    "amplitude_over_residual": 2.398,
+    "swings": true,
+    "lead_years": -4.156,
+    "lead_of_its_negative_years": 0.936,
+    "lead_range_over_the_three_fits_years": [
+     -4.156,
+     -3.975
+    ],
+    "decides": true,
+    "own_period_years": 10.204,
+    "own_efold_years": 12.341
+   },
+   {
+    "index": "the northern jet",
+    "key": "jet.north",
+    "unit": "m/s",
+    "amplitude_at_year_9": 3.303,
+    "amplitude_over_residual": 4.309,
+    "swings": true,
+    "lead_years": 0.353,
+    "lead_of_its_negative_years": -4.739,
+    "lead_range_over_the_three_fits_years": [
+     0.187,
+     0.357
+    ],
+    "decides": true,
+    "own_period_years": 10.217,
+    "own_efold_years": 14.32
+   },
+   {
+    "index": "the southern jet",
+    "key": "jet.south",
+    "unit": "m/s",
+    "amplitude_at_year_9": 3.429,
+    "amplitude_over_residual": 2.995,
+    "swings": true,
+    "lead_years": 4.626,
+    "lead_of_its_negative_years": -0.466,
+    "lead_range_over_the_three_fits_years": [
+     4.493,
+     4.635
+    ],
+    "decides": true,
+    "own_period_years": 10.014,
+    "own_efold_years": 15.514
+   },
+   {
+    "index": "the angle of the northern polar wave to the Sun (86 N, sigma 0.119)",
+    "key": "wave.phase.n",
+    "unit": "degrees",
+    "amplitude_at_year_9": 30.247,
+    "amplitude_over_residual": 3.724,
+    "swings": true,
+    "lead_years": -0.115,
+    "lead_of_its_negative_years": 4.977,
+    "lead_range_over_the_three_fits_years": [
+     -0.263,
+     -0.115
+    ],
+    "decides": true,
+    "own_period_years": 10.507,
+    "own_efold_years": 13.433
+   },
+   {
+    "index": "the size of the northern polar wave",
+    "key": "wave.amp.n",
+    "unit": "m/s",
+    "amplitude_at_year_9": 5.995,
+    "amplitude_over_residual": 4.814,
+    "swings": true,
+    "lead_years": -1.987,
+    "lead_of_its_negative_years": 3.105,
+    "lead_range_over_the_three_fits_years": [
+     -2.067,
+     -1.934
+    ],
+    "decides": true,
+    "own_period_years": 10.05,
+    "own_efold_years": 14.524
+   },
+   {
+    "index": "the southern polar wave in the Sun's frame, one component",
+    "key": "wave.im.s",
+    "unit": "m/s",
+    "amplitude_at_year_9": 10.085,
+    "amplitude_over_residual": 4.559,
+    "swings": true,
+    "lead_years": -4.238,
+    "lead_of_its_negative_years": 0.854,
+    "lead_range_over_the_three_fits_years": [
+     -4.238,
+     -4.09
+    ],
+    "decides": true,
+    "own_period_years": 9.909,
+    "own_efold_years": 12.806
+   },
+   {
+    "index": "the southern polar wave in the Sun's frame, the other component",
+    "key": "wave.re.s",
+    "unit": "m/s",
+    "amplitude_at_year_9": 8.456,
+    "amplitude_over_residual": 4.726,
+    "swings": true,
+    "lead_years": 3.716,
+    "lead_of_its_negative_years": -1.376,
+    "lead_range_over_the_three_fits_years": [
+     3.562,
+     3.716
+    ],
+    "decides": true,
+    "own_period_years": 10.335,
+    "own_efold_years": 13.414
+   },
+   {
+    "index": "the size of the southern polar wave",
+    "key": "wave.amp.s",
+    "unit": "m/s",
+    "amplitude_at_year_9": 0.921,
+    "amplitude_over_residual": 0.463,
+    "swings": false,
+    "lead_years": 3.578,
+    "lead_of_its_negative_years": -1.514,
+    "lead_range_over_the_three_fits_years": [
+     3.138,
+     3.578
+    ],
+    "decides": true,
+    "own_period_years": null,
+    "own_efold_years": null
+   },
+   {
+    "index": "the passing eddies' kinetic energy, north",
+    "key": "eke.passing.n",
+    "unit": "J/kg",
+    "amplitude_at_year_9": 1.71,
+    "amplitude_over_residual": 6.865,
+    "swings": true,
+    "lead_years": -2.181,
+    "lead_of_its_negative_years": 2.911,
+    "lead_range_over_the_three_fits_years": [
+     -2.191,
+     -2.097
+    ],
+    "decides": true,
+    "own_period_years": 10.064,
+    "own_efold_years": 12.053
+   },
+   {
+    "index": "the passing eddies' kinetic energy, south",
+    "key": "eke.passing.s",
+    "unit": "J/kg",
+    "amplitude_at_year_9": 0.297,
+    "amplitude_over_residual": 2.259,
+    "swings": true,
+    "lead_years": -3.865,
+    "lead_of_its_negative_years": 1.226,
+    "lead_range_over_the_three_fits_years": [
+     -3.938,
+     -3.686
+    ],
+    "decides": true,
+    "own_period_years": 9.647,
+    "own_efold_years": 5.822
+   },
+   {
+    "index": "the standing eddies' kinetic energy, north",
+    "key": "eke.standing.n",
+    "unit": "J/kg",
+    "amplitude_at_year_9": 0.00418,
+    "amplitude_over_residual": 0.073,
+    "swings": false,
+    "lead_years": -1.06,
+    "lead_of_its_negative_years": 4.032,
+    "lead_range_over_the_three_fits_years": [
+     -1.228,
+     0.1
+    ],
+    "decides": false,
+    "own_period_years": null,
+    "own_efold_years": null
+   },
+   {
+    "index": "the convergence of the eddies' momentum flux at the northern jet",
+    "key": "eddyconv.all.n",
+    "unit": "m/s per year",
+    "amplitude_at_year_9": 40.247,
+    "amplitude_over_residual": 6.174,
+    "swings": true,
+    "lead_years": 0.141,
+    "lead_of_its_negative_years": -4.951,
+    "lead_range_over_the_three_fits_years": [
+     0.071,
+     0.141
+    ],
+    "decides": true,
+    "own_period_years": 10.391,
+    "own_efold_years": 15.69
+   },
+   {
+    "index": "the convergence of the eddies' momentum flux at the southern jet",
+    "key": "eddyconv.all.s",
+    "unit": "m/s per year",
+    "amplitude_at_year_9": 37.117,
+    "amplitude_over_residual": 4.582,
+    "swings": true,
+    "lead_years": -5.035,
+    "lead_of_its_negative_years": 0.057,
+    "lead_range_over_the_three_fits_years": [
+     -5.278,
+     -4.961
+    ],
+    "decides": true,
+    "own_period_years": 10.716,
+    "own_efold_years": 11.768
+   },
+   {
+    "index": "the wave's heat flux toward the north pole at 80 N, sigma 0.119 to 0.437",
+    "key": "wave.heatflux1.80n",
+    "unit": "K m/s",
+    "amplitude_at_year_9": 0.162,
+    "amplitude_over_residual": 2.789,
+    "swings": true,
+    "lead_years": 4.287,
+    "lead_of_its_negative_years": -0.805,
+    "lead_range_over_the_three_fits_years": [
+     4.05,
+     4.287
+    ],
+    "decides": true,
+    "own_period_years": 11.138,
+    "own_efold_years": 12.186
+   },
+   {
+    "index": "the wave's momentum flux toward the north pole at 75 N, sigma 0.119 to 0.437",
+    "key": "wave.momflux1.75n",
+    "unit": "m2/s2",
+    "amplitude_at_year_9": 0.141,
+    "amplitude_over_residual": 2.07,
+    "swings": true,
+    "lead_years": 4.721,
+    "lead_of_its_negative_years": -0.371,
+    "lead_range_over_the_three_fits_years": [
+     4.438,
+     4.721
+    ],
+    "decides": true,
+    "own_period_years": 10.123,
+    "own_efold_years": 11.637
+   },
+   {
+    "index": "the caps' temperature at sigma 0.211 to 0.437, north less south",
+    "key": "cap.t_upper.diff",
+    "unit": "K",
+    "amplitude_at_year_9": 0.521,
+    "amplitude_over_residual": 4.544,
+    "swings": true,
+    "lead_years": 5.044,
+    "lead_of_its_negative_years": -0.048,
+    "lead_range_over_the_three_fits_years": [
+     4.895,
+     5.044
+    ],
+    "decides": true,
+    "own_period_years": 10.173,
+    "own_efold_years": 16.919
+   },
+   {
+    "index": "the column's relative angular momentum, north less south",
+    "key": "mom.column.diff",
+    "unit": "m/s",
+    "amplitude_at_year_9": 1.097,
+    "amplitude_over_residual": 4.994,
+    "swings": true,
+    "lead_years": -0.297,
+    "lead_of_its_negative_years": 4.795,
+    "lead_range_over_the_three_fits_years": [
+     -0.333,
+     -0.297
+    ],
+    "decides": true,
+    "own_period_years": 9.969,
+    "own_efold_years": 13.758
+   },
+   {
+    "index": "the same for sigma 0.211 to 0.437",
+    "key": "mom.mid.diff",
+    "unit": "m/s by mass share",
+    "amplitude_at_year_9": 0.66,
+    "amplitude_over_residual": 5.516,
+    "swings": true,
+    "lead_years": -0.235,
+    "lead_of_its_negative_years": 4.857,
+    "lead_range_over_the_three_fits_years": [
+     -0.275,
+     -0.235
+    ],
+    "decides": true,
+    "own_period_years": 10.066,
+    "own_efold_years": 14.138
+   },
+   {
+    "index": "the same for the top two levels",
+    "key": "mom.top2.diff",
+    "unit": "m/s by mass share",
+    "amplitude_at_year_9": 0.166,
+    "amplitude_over_residual": 3.236,
+    "swings": true,
+    "lead_years": -0.235,
+    "lead_of_its_negative_years": 4.857,
+    "lead_range_over_the_three_fits_years": [
+     -0.332,
+     -0.23
+    ],
+    "decides": true,
+    "own_period_years": 9.826,
+    "own_efold_years": 13.843
+   },
+   {
+    "index": "the column's relative angular momentum, mean of the hemispheres",
+    "key": "mom.column.mean",
+    "unit": "m/s",
+    "amplitude_at_year_9": 0.06,
+    "amplitude_over_residual": 0.635,
+    "swings": false,
+    "lead_years": 3.152,
+    "lead_of_its_negative_years": -1.94,
+    "lead_range_over_the_three_fits_years": [
+     2.014,
+     3.64
+    ],
+    "decides": false,
+    "own_period_years": null,
+    "own_efold_years": null
+   },
+   {
+    "index": "the sea's surface temperature, north less south",
+    "key": "sst.diff",
+    "unit": "K",
+    "amplitude_at_year_9": 0.053,
+    "amplitude_over_residual": 2.193,
+    "swings": true,
+    "lead_years": -4.696,
+    "lead_of_its_negative_years": 0.395,
+    "lead_range_over_the_three_fits_years": [
+     -4.696,
+     -4.435
+    ],
+    "decides": true,
+    "own_period_years": 10.045,
+    "own_efold_years": 67.385
+   },
+   {
+    "index": "the sea's surface temperature, mean of the hemispheres",
+    "key": "sst.mean",
+    "unit": "K",
+    "amplitude_at_year_9": 0.059,
+    "amplitude_over_residual": 0.649,
+    "swings": false,
+    "lead_years": 4.503,
+    "lead_of_its_negative_years": -0.589,
+    "lead_range_over_the_three_fits_years": [
+     3.447,
+     4.503
+    ],
+    "decides": false,
+    "own_period_years": null,
+    "own_efold_years": null
+   },
+   {
+    "index": "the land's surface temperature, north less south",
+    "key": "tland.diff",
+    "unit": "K",
+    "amplitude_at_year_9": 0.163,
+    "amplitude_over_residual": 3.008,
+    "swings": true,
+    "lead_years": 1.019,
+    "lead_of_its_negative_years": -4.073,
+    "lead_range_over_the_three_fits_years": [
+     0.968,
+     1.019
+    ],
+    "decides": true,
+    "own_period_years": 10.71,
+    "own_efold_years": 14.655
+   },
+   {
+    "index": "the deepest soil temperature, north less south",
+    "key": "tsod.diff",
+    "unit": "K",
+    "amplitude_at_year_9": 0.09,
+    "amplitude_over_residual": 2.35,
+    "swings": true,
+    "lead_years": -0.584,
+    "lead_of_its_negative_years": 4.508,
+    "lead_range_over_the_three_fits_years": [
+     -0.998,
+     -0.501
+    ],
+    "decides": true,
+    "own_period_years": 12.326,
+    "own_efold_years": 12.452
+   },
+   {
+    "index": "soil water, 30 N to 60 N",
+    "key": "soilw.30N_60N",
+    "unit": "m",
+    "amplitude_at_year_9": 0.02,
+    "amplitude_over_residual": 3.611,
+    "swings": true,
+    "lead_years": 4.827,
+    "lead_of_its_negative_years": -0.265,
+    "lead_range_over_the_three_fits_years": [
+     4.59,
+     4.827
+    ],
+    "decides": true,
+    "own_period_years": 10.433,
+    "own_efold_years": 16.519
+   },
+   {
+    "index": "evaporation over land, 30 N to 60 N",
+    "key": "evap.land.30N_60N",
+    "unit": "mm/day",
+    "amplitude_at_year_9": 0.164,
+    "amplitude_over_residual": 2.786,
+    "swings": true,
+    "lead_years": 4.855,
+    "lead_of_its_negative_years": -0.237,
+    "lead_range_over_the_three_fits_years": [
+     4.66,
+     4.855
+    ],
+    "decides": true,
+    "own_period_years": 10.982,
+    "own_efold_years": 17.074
+   },
+   {
+    "index": "rain over land, 30 N to 60 N",
+    "key": "rain.land.30N_60N",
+    "unit": "mm/day",
+    "amplitude_at_year_9": 0.25,
+    "amplitude_over_residual": 3.404,
+    "swings": true,
+    "lead_years": -4.876,
+    "lead_of_its_negative_years": 0.216,
+    "lead_range_over_the_three_fits_years": [
+     -4.876,
+     -4.804
+    ],
+    "decides": true,
+    "own_period_years": 10.623,
+    "own_efold_years": 14.69
+   },
+   {
+    "index": "relative humidity at sigma 0.437, 90 S to 60 S",
+    "key": "rh437.90S_60S",
+    "unit": "1",
+    "amplitude_at_year_9": 0.109,
+    "amplitude_over_residual": 3.371,
+    "swings": true,
+    "lead_years": -0.569,
+    "lead_of_its_negative_years": 4.523,
+    "lead_range_over_the_three_fits_years": [
+     -0.692,
+     -0.54
+    ],
+    "decides": true,
+    "own_period_years": 10.173,
+    "own_efold_years": 10.663
+   },
+   {
+    "index": "relative humidity at sigma 0.437, 60 N to 90 N",
+    "key": "rh437.60N_90N",
+    "unit": "1",
+    "amplitude_at_year_9": 0.12,
+    "amplitude_over_residual": 3.265,
+    "swings": true,
+    "lead_years": 4.347,
+    "lead_of_its_negative_years": -0.745,
+    "lead_range_over_the_three_fits_years": [
+     4.24,
+     4.448
+    ],
+    "decides": true,
+    "own_period_years": 9.484,
+    "own_efold_years": 11.883
+   },
+   {
+    "index": "the vapour column, north less south",
+    "key": "prw.diff",
+    "unit": "kg/m2",
+    "amplitude_at_year_9": 12.402,
+    "amplitude_over_residual": 5.068,
+    "swings": true,
+    "lead_years": 4.701,
+    "lead_of_its_negative_years": -0.391,
+    "lead_range_over_the_three_fits_years": [
+     4.624,
+     4.701
+    ],
+    "decides": true,
+    "own_period_years": 9.963,
+    "own_efold_years": 11.687
+   },
+   {
+    "index": "the net flux at the top, north less south",
+    "key": "toa.net.diff",
+    "unit": "W/m2",
+    "amplitude_at_year_9": 2.976,
+    "amplitude_over_residual": 3.945,
+    "swings": true,
+    "lead_years": 5.037,
+    "lead_of_its_negative_years": -0.055,
+    "lead_range_over_the_three_fits_years": [
+     4.986,
+     5.255
+    ],
+    "decides": true,
+    "own_period_years": 9.79,
+    "own_efold_years": 11.448
+   },
+   {
+    "index": "the clear sky's outgoing infrared, north less south",
+    "key": "toa.clear_olr.diff",
+    "unit": "W/m2",
+    "amplitude_at_year_9": 3.57,
+    "amplitude_over_residual": 5.021,
+    "swings": true,
+    "lead_years": -0.329,
+    "lead_of_its_negative_years": 4.763,
+    "lead_range_over_the_three_fits_years": [
+     -0.329,
+     -0.292
+    ],
+    "decides": true,
+    "own_period_years": 9.969,
+    "own_efold_years": 10.92
+   },
+   {
+    "index": "the cloud's longwave effect, north less south",
+    "key": "toa.cloud_lw.diff",
+    "unit": "W/m2",
+    "amplitude_at_year_9": 1.237,
+    "amplitude_over_residual": 1.7,
+    "swings": false,
+    "lead_years": -1.287,
+    "lead_of_its_negative_years": 3.805,
+    "lead_range_over_the_three_fits_years": [
+     -1.565,
+     -1.287
+    ],
+    "decides": true,
+    "own_period_years": null,
+    "own_efold_years": null
+   },
+   {
+    "index": "the cloud's shortwave effect, north less south",
+    "key": "toa.cloud_sw.diff",
+    "unit": "W/m2",
+    "amplitude_at_year_9": 0.393,
+    "amplitude_over_residual": 0.912,
+    "swings": false,
+    "lead_years": 3.91,
+    "lead_of_its_negative_years": -1.182,
+    "lead_range_over_the_three_fits_years": [
+     3.4,
+     3.91
+    ],
+    "decides": true,
+    "own_period_years": null,
+    "own_efold_years": null
+   },
+   {
+    "index": "the net flux at the top, globe",
+    "key": "toa.net.globe",
+    "unit": "W/m2",
+    "amplitude_at_year_9": 0.313,
+    "amplitude_over_residual": 0.484,
+    "swings": false,
+    "lead_years": 4.987,
+    "lead_of_its_negative_years": -0.105,
+    "lead_range_over_the_three_fits_years": [
+     4.987,
+     6.747
+    ],
+    "decides": false,
+    "own_period_years": null,
+    "own_efold_years": null
+   },
+   {
+    "index": "the surface temperature, globe",
+    "key": "ts.globe",
+    "unit": "K",
+    "amplitude_at_year_9": 0.08,
+    "amplitude_over_residual": 0.786,
+    "swings": false,
+    "lead_years": 4.763,
+    "lead_of_its_negative_years": -0.329,
+    "lead_range_over_the_three_fits_years": [
+     3.748,
+     4.763
+    ],
+    "decides": false,
+    "own_period_years": null,
+    "own_efold_years": null
+   },
+   {
+    "index": "the air's mean temperature by mass, north less south",
+    "key": "air.tmean.diff",
+    "unit": "K",
+    "amplitude_at_year_9": 0.03,
+    "amplitude_over_residual": 3.946,
+    "swings": true,
+    "lead_years": 4.79,
+    "lead_of_its_negative_years": -0.302,
+    "lead_range_over_the_three_fits_years": [
+     4.616,
+     4.79
+    ],
+    "decides": true,
+    "own_period_years": 9.909,
+    "own_efold_years": 19.815
+   },
+   {
+    "index": "rain, north less south",
+    "key": "rain.diff",
+    "unit": "mm/day",
+    "amplitude_at_year_9": 0.207,
+    "amplitude_over_residual": 3.229,
+    "swings": true,
+    "lead_years": -4.12,
+    "lead_of_its_negative_years": 0.972,
+    "lead_range_over_the_three_fits_years": [
+     -4.12,
+     -3.912
+    ],
+    "decides": true,
+    "own_period_years": 9.708,
+    "own_efold_years": 13.317
+   },
+   {
+    "index": "the centroid of the rain between 30 S and 30 N",
+    "key": "rain.centroid",
+    "unit": "degrees north",
+    "amplitude_at_year_9": 0.563,
+    "amplitude_over_residual": 2.734,
+    "swings": true,
+    "lead_years": -3.443,
+    "lead_of_its_negative_years": 1.649,
+    "lead_range_over_the_three_fits_years": [
+     -3.458,
+     -3.277
+    ],
+    "decides": true,
+    "own_period_years": 9.476,
+    "own_efold_years": 16.991
+   },
+   {
+    "index": "the eddies' heat flux across 60 N, column",
+    "key": "heatflux.eddy.60",
+    "unit": "1e6 W/m",
+    "amplitude_at_year_9": 2.342,
+    "amplitude_over_residual": 0.333,
+    "swings": false,
+    "lead_years": 0.821,
+    "lead_of_its_negative_years": -4.271,
+    "lead_range_over_the_three_fits_years": [
+     0.293,
+     0.821
+    ],
+    "decides": true,
+    "own_period_years": null,
+    "own_efold_years": null
+   },
+   {
+    "index": "the eddies' heat flux across 60 S, column",
+    "key": "heatflux.eddy.-60",
+    "unit": "1e6 W/m",
+    "amplitude_at_year_9": 4.159,
+    "amplitude_over_residual": 2.013,
+    "swings": true,
+    "lead_years": 4.827,
+    "lead_of_its_negative_years": -0.265,
+    "lead_range_over_the_three_fits_years": [
+     4.783,
+     5.422
+    ],
+    "decides": true,
+    "own_period_years": 9.026,
+    "own_efold_years": 15.016
+   }
+  ]
+ },
+ "polar_wave": {
+  "tag": "[calc] beyond the plan",
+  "what": "the meridional wind of zonal wavenumber 1 at 86 N and 86 S, on sigma 0.119 and 0.211, from the records' vorticity and divergence. A wind across the pole shows as this wavenumber; its coefficient turns westward once in the period of its circuit",
+  "lines_over_thirty_years": {
+   "design_corrected": {
+    "86N.level2": {
+     "line_at_the_suns_circuit_m_s": 12.909,
+     "peak_near_the_suns_circuit_steps": 1417.664,
+     "line_at_the_frames_turn_m_s": 5.159,
+     "peak_near_the_frames_turn_steps": 1429.744
+    },
+    "86N.level3": {
+     "line_at_the_suns_circuit_m_s": 11.045,
+     "peak_near_the_suns_circuit_steps": 1417.754,
+     "line_at_the_frames_turn_m_s": 5.078,
+     "peak_near_the_frames_turn_steps": 1429.414
+    },
+    "86S.level2": {
+     "line_at_the_suns_circuit_m_s": 1.773,
+     "peak_near_the_suns_circuit_steps": 1423.468,
+     "line_at_the_frames_turn_m_s": 6.834,
+     "peak_near_the_frames_turn_steps": 1429.083
+    },
+    "86S.level3": {
+     "line_at_the_suns_circuit_m_s": 0.932,
+     "peak_near_the_suns_circuit_steps": 1423.468,
+     "line_at_the_frames_turn_m_s": 5.792,
+     "peak_near_the_frames_turn_steps": 1429.083
+    }
+   },
+   "base": {
+    "86N.level2": {
+     "line_at_the_suns_circuit_m_s": 5.255,
+     "peak_near_the_suns_circuit_steps": 1417.273,
+     "line_at_the_frames_turn_m_s": 1.153,
+     "peak_near_the_frames_turn_steps": 1431.338
+    },
+    "86N.level3": {
+     "line_at_the_suns_circuit_m_s": 3.399,
+     "peak_near_the_suns_circuit_steps": 1417.243,
+     "line_at_the_frames_turn_m_s": 0.864,
+     "peak_near_the_frames_turn_steps": 1431.278
+    },
+    "86S.level2": {
+     "line_at_the_suns_circuit_m_s": 8.325,
+     "peak_near_the_suns_circuit_steps": 1417.513,
+     "line_at_the_frames_turn_m_s": 1.998,
+     "peak_near_the_frames_turn_steps": 1431.398
+    },
+    "86S.level3": {
+     "line_at_the_suns_circuit_m_s": 5.546,
+     "peak_near_the_suns_circuit_steps": 1417.513,
+     "line_at_the_frames_turn_m_s": 1.431,
+     "peak_near_the_frames_turn_steps": 1431.459
+    }
+   }
+  },
+  "two_parts_over_thirty_years": {
+   "form": "in the frame that follows the Sun the wave by sixth is fitted as S + F exp(-g t) exp(-2 pi i t / P): S the part that follows the Sun, F the free part, P the time of its drift against the Sun",
+   "design_corrected": {
+    "86N.level2": {
+     "sun_part_m_s": 12.563,
+     "sun_part_phase_deg": 127.306,
+     "free_part_at_start_m_s": 11.647,
+     "free_part_phase_deg": -41.494,
+     "free_part_decay_per_year": 0.062,
+     "free_part_efold_years": 16.047,
+     "beat_period_years": 9.893,
+     "residual_m_s": 2.229,
+     "free_period_steps": 1429.403
+    },
+    "86N.level3": {
+     "sun_part_m_s": 10.523,
+     "sun_part_phase_deg": 131.813,
+     "free_part_at_start_m_s": 11.8,
+     "free_part_phase_deg": -46.659,
+     "free_part_decay_per_year": 0.064,
+     "free_part_efold_years": 15.655,
+     "beat_period_years": 9.954,
+     "residual_m_s": 2.541,
+     "free_period_steps": 1429.33
+    },
+    "86S.level2": {
+     "sun_part_m_s": 1.197,
+     "sun_part_phase_deg": -120.193,
+     "free_part_at_start_m_s": 16.263,
+     "free_part_phase_deg": -26.986,
+     "free_part_decay_per_year": 0.064,
+     "free_part_efold_years": 15.518,
+     "beat_period_years": 10.054,
+     "residual_m_s": 2.595,
+     "free_period_steps": 1429.21
+    },
+    "86S.level3": {
+     "sun_part_m_s": 0.697,
+     "sun_part_phase_deg": 154.763,
+     "free_part_at_start_m_s": 14.161,
+     "free_part_phase_deg": -32.424,
+     "free_part_decay_per_year": 0.067,
+     "free_part_efold_years": 15.025,
+     "beat_period_years": 10.094,
+     "residual_m_s": 2.307,
+     "free_period_steps": 1429.163
+    }
+   },
+   "base": {
+    "86N.level2": {
+     "sun_part_m_s": 5.621,
+     "sun_part_phase_deg": 99.12,
+     "free_part_at_start_m_s": 1.734,
+     "free_part_phase_deg": -60.501,
+     "free_part_decay_per_year": 0.019,
+     "free_part_efold_years": 52.059,
+     "beat_period_years": 8.903,
+     "residual_m_s": 0.896,
+     "free_period_steps": 1430.743
+    },
+    "86N.level3": {
+     "sun_part_m_s": 3.714,
+     "sun_part_phase_deg": 101.09,
+     "free_part_at_start_m_s": 1.4,
+     "free_part_phase_deg": -72.136,
+     "free_part_decay_per_year": 0.024,
+     "free_part_efold_years": 42.147,
+     "beat_period_years": 9.033,
+     "residual_m_s": 0.765,
+     "free_period_steps": 1430.55
+    },
+    "86S.level2": {
+     "sun_part_m_s": 7.515,
+     "sun_part_phase_deg": -32.401,
+     "free_part_at_start_m_s": 2.54,
+     "free_part_phase_deg": -48.197,
+     "free_part_decay_per_year": 0.00467,
+     "free_part_efold_years": 213.974,
+     "beat_period_years": 8.721,
+     "residual_m_s": 1.406,
+     "free_period_steps": 1431.023
+    },
+    "86S.level3": {
+     "sun_part_m_s": 5.048,
+     "sun_part_phase_deg": -32.055,
+     "free_part_at_start_m_s": 2.131,
+     "free_part_phase_deg": -46.874,
+     "free_part_decay_per_year": 0.013,
+     "free_part_efold_years": 74.27,
+     "beat_period_years": 8.663,
+     "residual_m_s": 1.076,
+     "free_period_steps": 1431.114
+    }
+   },
+   "levels": "level2 is sigma 0.119 and level3 sigma 0.211"
+  },
+  "years_1_to_10_of_each_run": {
+   "what": "years 1 to 10 of each run: the running yearly mean of the wavenumber-1 meridional wind at 86 degrees and sigma 0.119 in the frame that follows the Sun, fitted by least squares as a steady part plus a part that drifts against the Sun once in 9.426 model years (the beat of the Sun's circuit of 1,417.47 steps with a turn of 1,430 steps), no decay",
+   "rows": {
+    "base": {
+     "86N": {
+      "sun_part_m_s": 6.242,
+      "slow_part_m_s": 1.933,
+      "residual_m_s": 0.618,
+      "amplitude_range_m_s": [
+       4.193,
+       8.288
+      ],
+      "phase_range_deg": [
+       77.102,
+       119.989
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 7.74,
+      "slow_part_m_s": 3.088,
+      "residual_m_s": 0.857,
+      "amplitude_range_m_s": [
+       4.701,
+       11.191
+      ],
+      "phase_range_deg": [
+       -61.776,
+       -12.669
+      ]
+     }
+    },
+    "dyn": {
+     "86N": {
+      "sun_part_m_s": 6.077,
+      "slow_part_m_s": 0.135,
+      "residual_m_s": 0.361,
+      "amplitude_range_m_s": [
+       5.283,
+       6.623
+      ],
+      "phase_range_deg": [
+       118.015,
+       122.963
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 7.904,
+      "slow_part_m_s": 0.199,
+      "residual_m_s": 0.507,
+      "amplitude_range_m_s": [
+       6.763,
+       8.964
+      ],
+      "phase_range_deg": [
+       -61.65,
+       -56.732
+      ]
+     }
+    },
+    "fixed": {
+     "86N": {
+      "sun_part_m_s": 6.257,
+      "slow_part_m_s": 1.224,
+      "residual_m_s": 0.487,
+      "amplitude_range_m_s": [
+       4.991,
+       7.639
+      ],
+      "phase_range_deg": [
+       78.846,
+       105.735
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 9.653,
+      "slow_part_m_s": 1.202,
+      "residual_m_s": 0.698,
+      "amplitude_range_m_s": [
+       8.025,
+       10.838
+      ],
+      "phase_range_deg": [
+       -52.696,
+       -29.448
+      ]
+     }
+    },
+    "pbl_nonlocal": {
+     "86N": {
+      "sun_part_m_s": 5.864,
+      "slow_part_m_s": 2.098,
+      "residual_m_s": 0.744,
+      "amplitude_range_m_s": [
+       4.311,
+       8.402
+      ],
+      "phase_range_deg": [
+       75.236,
+       125.085
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 7.908,
+      "slow_part_m_s": 3.508,
+      "residual_m_s": 0.936,
+      "amplitude_range_m_s": [
+       3.971,
+       11.524
+      ],
+      "phase_range_deg": [
+       -67.958,
+       -5.321
+      ]
+     }
+    },
+    "cand": {
+     "86N": {
+      "sun_part_m_s": 5.833,
+      "slow_part_m_s": 1.182,
+      "residual_m_s": 0.478,
+      "amplitude_range_m_s": [
+       4.665,
+       7.207
+      ],
+      "phase_range_deg": [
+       88.548,
+       120.609
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 8.653,
+      "slow_part_m_s": 1.775,
+      "residual_m_s": 0.787,
+      "amplitude_range_m_s": [
+       6.666,
+       11.339
+      ],
+      "phase_range_deg": [
+       -61.992,
+       -30.838
+      ]
+     }
+    },
+    "damp_diffusion": {
+     "86N": {
+      "sun_part_m_s": 11.329,
+      "slow_part_m_s": 3.153,
+      "residual_m_s": 1.323,
+      "amplitude_range_m_s": [
+       7.84,
+       14.925
+      ],
+      "phase_range_deg": [
+       87.051,
+       129.109
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 6.651,
+      "slow_part_m_s": 5.334,
+      "residual_m_s": 1.147,
+      "amplitude_range_m_s": [
+       1.462,
+       12.691
+      ],
+      "phase_range_deg": [
+       -73.348,
+       26.819
+      ]
+     }
+    },
+    "design_corrected": {
+     "86N": {
+      "sun_part_m_s": 13.93,
+      "slow_part_m_s": 8.471,
+      "residual_m_s": 1.794,
+      "amplitude_range_m_s": [
+       6.192,
+       22.322
+      ],
+      "phase_range_deg": [
+       86.417,
+       171.67
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 1.13,
+      "slow_part_m_s": 12.298,
+      "residual_m_s": 2.734,
+      "amplitude_range_m_s": [
+       10.173,
+       14.201
+      ],
+      "phase_range_deg": [
+       -376.389,
+       -66.872
+      ]
+     }
+    },
+    "nofactors": {
+     "86N": {
+      "sun_part_m_s": 11.172,
+      "slow_part_m_s": 5.997,
+      "residual_m_s": 3.496,
+      "amplitude_range_m_s": [
+       5.186,
+       20.096
+      ],
+      "phase_range_deg": [
+       96.248,
+       162.365
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 2.707,
+      "slow_part_m_s": 11.257,
+      "residual_m_s": 4.84,
+      "amplitude_range_m_s": [
+       6.55,
+       15.344
+      ],
+      "phase_range_deg": [
+       -292.586,
+       -65.899
+      ]
+     }
+    },
+    "design": {
+     "86N": {
+      "sun_part_m_s": 9.941,
+      "slow_part_m_s": 6.371,
+      "residual_m_s": 1.967,
+      "amplitude_range_m_s": [
+       3.704,
+       16.848
+      ],
+      "phase_range_deg": [
+       90.728,
+       172.814
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 1.039,
+      "slow_part_m_s": 7.6,
+      "residual_m_s": 2.707,
+      "amplitude_range_m_s": [
+       2.84,
+       10.998
+      ],
+      "phase_range_deg": [
+       -318.089,
+       -66.186
+      ]
+     }
+    },
+    "both": {
+     "86N": {
+      "sun_part_m_s": 4.684,
+      "slow_part_m_s": 1.526,
+      "residual_m_s": 1.98,
+      "amplitude_range_m_s": [
+       2.291,
+       11.043
+      ],
+      "phase_range_deg": [
+       109.325,
+       143.356
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 4.241,
+      "slow_part_m_s": 0.47,
+      "residual_m_s": 1.016,
+      "amplitude_range_m_s": [
+       2.908,
+       7.244
+      ],
+      "phase_range_deg": [
+       -67.005,
+       -45.809
+      ]
+     }
+    },
+    "damp_friction": {
+     "86N": {
+      "sun_part_m_s": 2.794,
+      "slow_part_m_s": 0.173,
+      "residual_m_s": 0.637,
+      "amplitude_range_m_s": [
+       1.876,
+       4.731
+      ],
+      "phase_range_deg": [
+       109.671,
+       137.611
+      ]
+     },
+     "86S": {
+      "sun_part_m_s": 2.973,
+      "slow_part_m_s": 0.383,
+      "residual_m_s": 0.755,
+      "amplitude_range_m_s": [
+       2.246,
+       5.866
+      ],
+      "phase_range_deg": [
+       -55.891,
+       -49.273
+      ]
+     }
+    }
+   }
+  },
+  "lines_over_ten_years": {
+   "what": "the amplitude (m/s) of the part of the wavenumber-1 meridional wind at 86 degrees and sigma 0.119 that circles westward once in the given number of steps, years 1 to 10, Hann window; the width of a line over ten years is about 12 steps",
+   "rows": {
+    "dyn": {
+     "86N": {
+      "1300.00": 0.46,
+      "1305.00": 0.68,
+      "1311.44": 1.06,
+      "1317.50": 1.27,
+      "1323.00": 1.12,
+      "1330.00": 0.6,
+      "1340.00": 0.05,
+      "1360.00": 0.27,
+      "1380.00": 0.05,
+      "1400.00": 0.95,
+      "1410.00": 4.64,
+      "1417.47": 6.08,
+      "1424.00": 4.93,
+      "1430.00": 2.7,
+      "1436.00": 0.75,
+      "1445.00": 0.29
+     },
+     "86S": {
+      "1300.00": 0.27,
+      "1305.00": 0.57,
+      "1311.44": 1.03,
+      "1317.50": 1.34,
+      "1323.00": 1.29,
+      "1330.00": 0.8,
+      "1340.00": 0.1,
+      "1360.00": 0.3,
+      "1380.00": 0.13,
+      "1400.00": 1.48,
+      "1410.00": 6.16,
+      "1417.47": 8.01,
+      "1424.00": 6.57,
+      "1430.00": 3.71,
+      "1436.00": 1.19,
+      "1445.00": 0.24
+     }
+    },
+    "base": {
+     "86N": {
+      "1300.00": 0.16,
+      "1305.00": 0.22,
+      "1311.44": 0.25,
+      "1317.50": 0.18,
+      "1323.00": 0.13,
+      "1330.00": 0.1,
+      "1340.00": 0.1,
+      "1360.00": 0.16,
+      "1380.00": 0.24,
+      "1400.00": 0.81,
+      "1410.00": 4.74,
+      "1417.47": 7.04,
+      "1424.00": 6.68,
+      "1430.00": 4.66,
+      "1436.00": 2.33,
+      "1445.00": 0.42
+     },
+     "86S": {
+      "1300.00": 0.15,
+      "1305.00": 0.29,
+      "1311.44": 0.42,
+      "1317.50": 0.39,
+      "1323.00": 0.29,
+      "1330.00": 0.18,
+      "1340.00": 0.03,
+      "1360.00": 0.04,
+      "1380.00": 0.13,
+      "1400.00": 1.62,
+      "1410.00": 6.09,
+      "1417.47": 7.02,
+      "1424.00": 4.98,
+      "1430.00": 2.76,
+      "1436.00": 2.09,
+      "1445.00": 1.25
+     }
+    },
+    "both": {
+     "86N": {
+      "1300.00": 0.4,
+      "1305.00": 0.62,
+      "1311.44": 0.83,
+      "1317.50": 0.66,
+      "1323.00": 0.33,
+      "1330.00": 0.15,
+      "1340.00": 0.29,
+      "1360.00": 0.26,
+      "1380.00": 0.2,
+      "1400.00": 0.67,
+      "1410.00": 3.22,
+      "1417.47": 4.05,
+      "1424.00": 3.06,
+      "1430.00": 1.51,
+      "1436.00": 0.42,
+      "1445.00": 0.16
+     },
+     "86S": {
+      "1300.00": 0.09,
+      "1305.00": 0.13,
+      "1311.44": 0.39,
+      "1317.50": 0.47,
+      "1323.00": 0.38,
+      "1330.00": 0.19,
+      "1340.00": 0.2,
+      "1360.00": 0.17,
+      "1380.00": 0.03,
+      "1400.00": 0.41,
+      "1410.00": 2.62,
+      "1417.47": 3.78,
+      "1424.00": 3.18,
+      "1430.00": 1.81,
+      "1436.00": 0.74,
+      "1445.00": 0.3
+     }
+    },
+    "design_corrected": {
+     "86N": {
+      "1300.00": 0.27,
+      "1305.00": 0.31,
+      "1311.44": 0.23,
+      "1317.50": 0.26,
+      "1323.00": 0.33,
+      "1330.00": 0.26,
+      "1340.00": 0.19,
+      "1360.00": 0.17,
+      "1380.00": 0.29,
+      "1400.00": 2.19,
+      "1410.00": 10.96,
+      "1417.47": 17.61,
+      "1424.00": 18.53,
+      "1430.00": 14.8,
+      "1436.00": 9.03,
+      "1445.00": 2.32
+     },
+     "86S": {
+      "1300.00": 0.14,
+      "1305.00": 0.44,
+      "1311.44": 1.03,
+      "1317.50": 1.25,
+      "1323.00": 1.05,
+      "1330.00": 0.54,
+      "1340.00": 0.13,
+      "1360.00": 0.22,
+      "1380.00": 0.23,
+      "1400.00": 1.45,
+      "1410.00": 0.2,
+      "1417.47": 5.49,
+      "1424.00": 10.64,
+      "1430.00": 12.26,
+      "1436.00": 9.93,
+      "1445.00": 3.52
+     }
+    },
+    "damp_diffusion": {
+     "86N": {
+      "1300.00": 0.03,
+      "1305.00": 0.03,
+      "1311.44": 0.03,
+      "1317.50": 0.11,
+      "1323.00": 0.19,
+      "1330.00": 0.2,
+      "1340.00": 0.13,
+      "1360.00": 0.36,
+      "1380.00": 0.27,
+      "1400.00": 1.33,
+      "1410.00": 8.41,
+      "1417.47": 12.53,
+      "1424.00": 11.74,
+      "1430.00": 7.96,
+      "1436.00": 3.7,
+      "1445.00": 0.46
+     },
+     "86S": {
+      "1300.00": 0.08,
+      "1305.00": 0.34,
+      "1311.44": 0.55,
+      "1317.50": 0.47,
+      "1323.00": 0.25,
+      "1330.00": 0.22,
+      "1340.00": 0.28,
+      "1360.00": 0.08,
+      "1380.00": 0.43,
+      "1400.00": 1.22,
+      "1410.00": 5.01,
+      "1417.47": 5.24,
+      "1424.00": 3.61,
+      "1430.00": 3.47,
+      "1436.00": 3.58,
+      "1445.00": 1.81
+     }
+    }
+   }
+  },
+  "correlations_in_design_corrected": {
+   "sixths": 174,
+   "north": {
+    "cell.north": {
+     "cell.north": 1.0,
+     "jet.north": 0.862,
+     "wave.phase.n": 0.93,
+     "wave.amp.n": 0.253
+    },
+    "jet.north": {
+     "cell.north": 0.862,
+     "jet.north": 1.0,
+     "wave.phase.n": 0.899,
+     "wave.amp.n": -0.026
+    },
+    "wave.phase.n": {
+     "cell.north": 0.93,
+     "jet.north": 0.899,
+     "wave.phase.n": 1.0,
+     "wave.amp.n": 0.264
+    },
+    "wave.amp.n": {
+     "cell.north": 0.253,
+     "jet.north": -0.026,
+     "wave.phase.n": 0.264,
+     "wave.amp.n": 1.0
+    },
+    "wave.heatflux1.80n": {
+     "cell.north": -0.753,
+     "jet.north": -0.58,
+     "wave.phase.n": -0.791,
+     "wave.amp.n": -0.629
+    },
+    "wave.heatflux1.75n": {
+     "cell.north": -0.63,
+     "jet.north": -0.531,
+     "wave.phase.n": -0.708,
+     "wave.amp.n": -0.6
+    },
+    "wave.momflux1.75n": {
+     "cell.north": -0.717,
+     "jet.north": -0.777,
+     "wave.phase.n": -0.792,
+     "wave.amp.n": -0.31
+    },
+    "eddy.heatflux_low.75n": {
+     "cell.north": 0.803,
+     "jet.north": 0.794,
+     "wave.phase.n": 0.85,
+     "wave.amp.n": 0.349
+    },
+    "cap.t_upper.n": {
+     "cell.north": -0.733,
+     "jet.north": -0.78,
+     "wave.phase.n": -0.794,
+     "wave.amp.n": -0.257
+    },
+    "rh437.60N_90N": {
+     "cell.north": -0.86,
+     "jet.north": -0.617,
+     "wave.phase.n": -0.79,
+     "wave.amp.n": -0.598
+    },
+    "eddyconv.all.n": {
+     "cell.north": 0.946,
+     "jet.north": 0.895,
+     "wave.phase.n": 0.924,
+     "wave.amp.n": 0.156
+    }
+   },
+   "south": {
+    "cell.south": {
+     "cell.south": 1.0,
+     "jet.south": 0.822,
+     "wave.re.s": 0.527,
+     "wave.im.s": 0.862
+    },
+    "jet.south": {
+     "cell.south": 0.822,
+     "jet.south": 1.0,
+     "wave.re.s": 0.66,
+     "wave.im.s": 0.655
+    },
+    "wave.re.s": {
+     "cell.south": 0.527,
+     "jet.south": 0.66,
+     "wave.re.s": 1.0,
+     "wave.im.s": 0.064
+    },
+    "wave.im.s": {
+     "cell.south": 0.862,
+     "jet.south": 0.655,
+     "wave.re.s": 0.064,
+     "wave.im.s": 1.0
+    },
+    "wave.amp.s": {
+     "cell.south": 0.131,
+     "jet.south": -0.145,
+     "wave.re.s": 0.341,
+     "wave.im.s": -0.133
+    },
+    "wave.heatflux1.69s": {
+     "cell.south": -0.523,
+     "jet.south": -0.805,
+     "wave.re.s": -0.691,
+     "wave.im.s": -0.315
+    },
+    "wave.momflux1.75s": {
+     "cell.south": -0.432,
+     "jet.south": -0.642,
+     "wave.re.s": -0.795,
+     "wave.im.s": -0.111
+    },
+    "cap.t_upper.s": {
+     "cell.south": -0.097,
+     "jet.south": -0.221,
+     "wave.re.s": 0.084,
+     "wave.im.s": -0.247
+    },
+    "rh437.90S_60S": {
+     "cell.south": -0.851,
+     "jet.south": -0.757,
+     "wave.re.s": -0.83,
+     "wave.im.s": -0.531
+    }
+   },
+   "line_near_one_year_in_the_waves_size_years_1_to_10": {
+    "dyn": {
+     "north": {
+      "period_years": 1.096,
+      "amplitude_m_s": 1.148
+     },
+     "south": {
+      "period_years": 1.113,
+      "amplitude_m_s": 1.125
+     }
+    },
+    "base": {
+     "north": {
+      "period_years": 1.1,
+      "amplitude_m_s": 0.274
+     },
+     "south": {
+      "period_years": 1.062,
+      "amplitude_m_s": 0.81
+     }
+    },
+    "fixed": {
+     "north": {
+      "period_years": 1.042,
+      "amplitude_m_s": 0.192
+     },
+     "south": {
+      "period_years": 1.05,
+      "amplitude_m_s": 0.414
+     }
+    },
+    "pbl_nonlocal": {
+     "north": {
+      "period_years": 1.062,
+      "amplitude_m_s": 0.266
+     },
+     "south": {
+      "period_years": 1.1,
+      "amplitude_m_s": 0.558
+     }
+    },
+    "both": {
+     "north": {
+      "period_years": 1.046,
+      "amplitude_m_s": 0.918
+     },
+     "south": {
+      "period_years": 1.079,
+      "amplitude_m_s": 0.566
+     }
+    }
+   },
+   "what": "running yearly means of the sixths with a quadratic trend taken out; fluxes counted toward the pole"
+  },
+  "reading": "at 86 N of design_corrected the part that follows the Sun (12.6 m/s) exceeds the free part, so their sum swings between 6 and 22 m/s and its angle to the Sun between 90 and 172 degrees; at 86 S the free part (16.3 m/s at the start) exceeds the part that follows the Sun (1.2 m/s), so the wind keeps its size and its angle to the Sun turns through 360 degrees in ten years. In `dyn`, the baseline under the physics' step, the part that drifts once in 9.43 years stands at 0.1 and 0.2 m/s where `base` holds 1.9 and 3.1 m/s; in damp_friction, where the top friction acts over 20 and 100 days, it stands at 0.2 and 0.4 m/s"
+ },
+ "budgets": {
+  "tag": "[calc]",
+  "energy_between_the_hemispheres": {
+   "what": "the northward transport of energy across the equator implied by the hemispheres' budgets, per square metre of a hemisphere: half of (the net flux at the top, south less north) plus half of (the surface's uptake, north less south) plus half of the tendency of (the air's energy, north less south)",
+   "rows": [
+    {
+     "index": "implied transport",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 1.447,
+     "ratio": 3.713,
+     "lead_years": -0.45,
+     "re": -0.539,
+     "im": -1.343
+    },
+    {
+     "index": "from the top's flux",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 1.488,
+     "ratio": 3.945,
+     "lead_years": -0.055,
+     "re": -0.205,
+     "im": -1.474
+    },
+    {
+     "index": "from the sea's uptake",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 0.102,
+     "ratio": 1.157,
+     "lead_years": -3.093,
+     "re": -0.092,
+     "im": 0.043
+    },
+    {
+     "index": "from the land's uptake",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 0.022,
+     "ratio": 2.238,
+     "lead_years": 2.752,
+     "re": 0.022,
+     "im": 0.000495
+    },
+    {
+     "index": "from the air's storage",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 0.278,
+     "ratio": 2.08,
+     "lead_years": -2.894,
+     "re": -0.264,
+     "im": 0.087
+    }
+   ],
+   "shares_of_the_transports_swing": {
+    "top": 0.998,
+    "sea": -0.0042,
+    "land": -0.00586,
+    "air": 0.012
+   },
+   "global_residual_w_m2": {
+    "mean": 0.496,
+    "note": "the global net flux at the top less the surface's uptake, whose mean is the air's gain plus what the model's energy bookkeeping leaves"
+   }
+  },
+  "sea": {
+   "contrast": {
+    "index": "sea surface temperature, north less south",
+    "unit": "K",
+    "amplitude_at_year_9": 0.053,
+    "ratio": 2.193,
+    "lead_years": -4.696,
+    "re": -0.00744,
+    "im": 0.053
+   },
+   "common": {
+    "index": "sea surface temperature, mean of the hemispheres",
+    "unit": "K",
+    "amplitude_at_year_9": 0.059,
+    "ratio": 0.649,
+    "lead_years": 4.503,
+    "re": 0.027,
+    "im": 0.053
+   },
+   "global_net_flux": {
+    "index": "net flux at the top, globe",
+    "unit": "W/m2",
+    "amplitude_at_year_9": 0.313,
+    "ratio": 0.484,
+    "lead_years": 4.987,
+    "re": 0.053,
+    "im": 0.309
+   },
+   "flux_contrast": {
+    "index": "net surface flux over sea, north less south",
+    "unit": "W/m2",
+    "amplitude_at_year_9": 0.564,
+    "ratio": 1.384,
+    "lead_years": -2.866,
+    "re": -0.539,
+    "im": 0.167
+   },
+   "capacity_times_omega_w_m2_per_k": 4.3
+  },
+  "angular_momentum": {
+   "top2.n": {
+    "rows": [
+     {
+      "index": "content",
+      "unit": "m/s by mass share",
+      "amplitude_at_year_9": 0.099,
+      "ratio": 1.877,
+      "lead_years": -0.089,
+      "re": -0.016,
+      "im": -0.098
+     },
+     {
+      "index": "tendency",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.041,
+      "ratio": 0.783,
+      "lead_years": 2.236,
+      "re": 0.039,
+      "im": -0.012
+     },
+     {
+      "index": "friction",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.035,
+      "ratio": 1.786,
+      "lead_years": 4.778,
+      "re": 0.01,
+      "im": 0.034
+     },
+     {
+      "index": "flux across the equator",
+      "unit": "per year",
+      "amplitude_at_year_9": 2.859,
+      "ratio": 5.933,
+      "lead_years": 4.936,
+      "re": 0.569,
+      "im": 2.802
+     },
+     {
+      "index": "Coriolis",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.15,
+      "ratio": 1.984,
+      "lead_years": 3.675,
+      "re": 0.124,
+      "im": 0.084
+     },
+     {
+      "index": "remainder",
+      "unit": "per year",
+      "amplitude_at_year_9": 3.006,
+      "ratio": 5.884,
+      "lead_years": -0.193,
+      "re": -0.665,
+      "im": -2.931
+     }
+    ],
+    "means": {
+     "content": 1.289,
+     "friction": -0.307,
+     "equator": -1.532,
+     "coriolis": 0.383,
+     "remainder": 1.471
+    }
+   },
+   "column.n": {
+    "rows": [
+     {
+      "index": "content",
+      "unit": "m/s",
+      "amplitude_at_year_9": 0.519,
+      "ratio": 5.121,
+      "lead_years": -0.137,
+      "re": -0.097,
+      "im": -0.51
+     },
+     {
+      "index": "tendency",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.272,
+      "ratio": 2.234,
+      "lead_years": 2.482,
+      "re": 0.269,
+      "im": -0.039
+     },
+     {
+      "index": "surface stress as written",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.317,
+      "ratio": 2.705,
+      "lead_years": -0.129,
+      "re": -0.058,
+      "im": -0.311
+     },
+     {
+      "index": "flux across the equator",
+      "unit": "per year",
+      "amplitude_at_year_9": 1.39,
+      "ratio": 4.167,
+      "lead_years": 0.368,
+      "re": 0.17,
+      "im": -1.379
+     },
+     {
+      "index": "friction",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.035,
+      "ratio": 1.786,
+      "lead_years": 4.778,
+      "re": 0.01,
+      "im": 0.034
+     }
+    ],
+    "means": {
+     "content": 4.438,
+     "surface": 0.127,
+     "equator": 0.088,
+     "friction": -0.307
+    }
+   },
+   "top2.s": {
+    "rows": [
+     {
+      "index": "content",
+      "unit": "m/s by mass share",
+      "amplitude_at_year_9": 0.068,
+      "ratio": 1.236,
+      "lead_years": 4.644,
+      "re": 0.025,
+      "im": 0.063
+     },
+     {
+      "index": "tendency",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.048,
+      "ratio": 1.11,
+      "lead_years": -2.523,
+      "re": -0.048,
+      "im": 0.00432
+     },
+     {
+      "index": "friction",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.012,
+      "ratio": 0.765,
+      "lead_years": -0.739,
+      "re": -0.00639,
+      "im": -0.01
+     },
+     {
+      "index": "flux across the equator",
+      "unit": "per year",
+      "amplitude_at_year_9": 2.842,
+      "ratio": 5.933,
+      "lead_years": -0.156,
+      "re": -0.566,
+      "im": -2.785
+     },
+     {
+      "index": "Coriolis",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.051,
+      "ratio": 1.079,
+      "lead_years": -5.03,
+      "re": 0.00338,
+      "im": 0.051
+     },
+     {
+      "index": "remainder",
+      "unit": "per year",
+      "amplitude_at_year_9": 2.797,
+      "ratio": 5.796,
+      "lead_years": 4.957,
+      "re": 0.521,
+      "im": 2.749
+     }
+    ],
+    "means": {
+     "content": 1.223,
+     "friction": -0.253,
+     "equator": 1.523,
+     "coriolis": 0.662,
+     "remainder": -1.913
+    }
+   },
+   "column.s": {
+    "rows": [
+     {
+      "index": "content",
+      "unit": "m/s",
+      "amplitude_at_year_9": 0.582,
+      "ratio": 3.262,
+      "lead_years": 4.652,
+      "re": 0.214,
+      "im": 0.542
+     },
+     {
+      "index": "tendency",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.324,
+      "ratio": 2.174,
+      "lead_years": -2.84,
+      "re": -0.311,
+      "im": 0.091
+     },
+     {
+      "index": "surface stress as written",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.235,
+      "ratio": 1.687,
+      "lead_years": -2.858,
+      "re": -0.225,
+      "im": 0.069
+     },
+     {
+      "index": "flux across the equator",
+      "unit": "per year",
+      "amplitude_at_year_9": 1.381,
+      "ratio": 4.167,
+      "lead_years": -4.724,
+      "re": -0.169,
+      "im": 1.371
+     },
+     {
+      "index": "friction",
+      "unit": "per year",
+      "amplitude_at_year_9": 0.012,
+      "ratio": 0.765,
+      "lead_years": -0.739,
+      "re": -0.00639,
+      "im": -0.01
+     }
+    ],
+    "means": {
+     "content": 4.26,
+     "surface": 0.308,
+     "equator": -0.087,
+     "friction": -0.253
+    }
+   },
+   "contrast_amplitudes": {
+    "lev1": 0.049,
+    "lev2": 0.118,
+    "top2": 0.166,
+    "mid": 0.66,
+    "low": 0.273,
+    "column": 1.097
+   },
+   "top2_share_of_the_columns_contrast": 0.151,
+   "lag_of_top2_behind_mid_years": -0.000109,
+   "decay_from_friction_on_the_momentum_shares_per_year": 0.043,
+   "turnover_years": {
+    "column_contrast": 0.394,
+    "top2_contrast": 0.029
+   },
+   "global": {
+    "content": {
+     "index": "relative angular momentum, mean of the hemispheres",
+     "unit": "m/s",
+     "amplitude_at_year_9": 0.06,
+     "ratio": 0.635,
+     "lead_years": 3.152,
+     "re": 0.058,
+     "im": 0.016
+    },
+    "mean": 4.349,
+    "first_year": 3.833,
+    "last_year": 5.237
+   }
+  },
+  "soil_water": {
+   "90S_60S": {
+    "water": {
+     "index": "soil water",
+     "unit": "m",
+     "amplitude_at_year_9": 0.000325,
+     "ratio": 0.551,
+     "lead_years": 0.347,
+     "re": 3.56e-05,
+     "im": -0.000323
+    },
+    "evaporation": {
+     "index": "evaporation over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.012,
+     "ratio": 0.56,
+     "lead_years": 1.076,
+     "re": 0.00611,
+     "im": -0.00975
+    },
+    "rain": {
+     "index": "rain over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.011,
+     "ratio": 0.507,
+     "lead_years": 1.107,
+     "re": 0.00581,
+     "im": -0.00889
+    },
+    "mean_water_m": 0.00147,
+    "mean_rain_mm_day": 0.139,
+    "mean_evaporation_mm_day": 0.139,
+    "mean_runoff_mm_day": 8.44e-06,
+    "share_of_land_cells": {
+     "below_the_threshold_and_wet": [
+      0.004,
+      0.244
+     ],
+     "dry": [
+      0.756,
+      0.996
+     ],
+     "at_or_above_the_threshold": [
+      0.0,
+      0.0
+     ]
+    },
+    "identity_rms_mm_day": 0.00215,
+    "identity_mean_source_mm_day": -0.000359,
+    "water_over_evaporation_years": 0.03
+   },
+   "60S_30S": {
+    "water": {
+     "index": "soil water",
+     "unit": "m",
+     "amplitude_at_year_9": 0.00949,
+     "ratio": 2.092,
+     "lead_years": -0.171,
+     "re": -0.00198,
+     "im": -0.00928
+    },
+    "evaporation": {
+     "index": "evaporation over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.037,
+     "ratio": 1.069,
+     "lead_years": 0.984,
+     "re": 0.018,
+     "im": -0.033
+    },
+    "rain": {
+     "index": "rain over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.07,
+     "ratio": 1.297,
+     "lead_years": 0.606,
+     "re": 0.019,
+     "im": -0.068
+    },
+    "mean_water_m": 0.06,
+    "mean_rain_mm_day": 1.217,
+    "mean_evaporation_mm_day": 1.073,
+    "mean_runoff_mm_day": 0.00347,
+    "share_of_land_cells": {
+     "below_the_threshold_and_wet": [
+      0.377,
+      0.619
+     ],
+     "dry": [
+      0.328,
+      0.506
+     ],
+     "at_or_above_the_threshold": [
+      0.042,
+      0.14
+     ]
+    },
+    "identity_rms_mm_day": 0.149,
+    "identity_mean_source_mm_day": 0.14,
+    "water_over_evaporation_years": 0.156
+   },
+   "30S_0": {
+    "water": {
+     "index": "soil water",
+     "unit": "m",
+     "amplitude_at_year_9": 0.015,
+     "ratio": 2.193,
+     "lead_years": 0.794,
+     "re": 0.00574,
+     "im": -0.014
+    },
+    "evaporation": {
+     "index": "evaporation over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.088,
+     "ratio": 1.698,
+     "lead_years": 1.008,
+     "re": 0.043,
+     "im": -0.076
+    },
+    "rain": {
+     "index": "rain over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.269,
+     "ratio": 2.86,
+     "lead_years": 1.196,
+     "re": 0.159,
+     "im": -0.217
+    },
+    "mean_water_m": 0.236,
+    "mean_rain_mm_day": 4.355,
+    "mean_evaporation_mm_day": 2.74,
+    "mean_runoff_mm_day": 0.00612,
+    "share_of_land_cells": {
+     "below_the_threshold_and_wet": [
+      0.286,
+      0.429
+     ],
+     "dry": [
+      0.074,
+      0.201
+     ],
+     "at_or_above_the_threshold": [
+      0.434,
+      0.64
+     ]
+    },
+    "identity_rms_mm_day": 1.619,
+    "identity_mean_source_mm_day": 1.609,
+    "water_over_evaporation_years": 0.241
+   },
+   "0_30N": {
+    "water": {
+     "index": "soil water",
+     "unit": "m",
+     "amplitude_at_year_9": 0.00601,
+     "ratio": 0.975,
+     "lead_years": -1.059,
+     "re": -0.00413,
+     "im": -0.00437
+    },
+    "evaporation": {
+     "index": "evaporation over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.02,
+     "ratio": 0.384,
+     "lead_years": -2.794,
+     "re": -0.02,
+     "im": 0.00518
+    },
+    "rain": {
+     "index": "rain over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.078,
+     "ratio": 0.929,
+     "lead_years": -3.816,
+     "re": -0.049,
+     "im": 0.06
+    },
+    "mean_water_m": 0.248,
+    "mean_rain_mm_day": 5.184,
+    "mean_evaporation_mm_day": 2.926,
+    "mean_runoff_mm_day": 0.00861,
+    "share_of_land_cells": {
+     "below_the_threshold_and_wet": [
+      0.266,
+      0.424
+     ],
+     "dry": [
+      0.076,
+      0.165
+     ],
+     "at_or_above_the_threshold": [
+      0.481,
+      0.582
+     ]
+    },
+    "identity_rms_mm_day": 2.255,
+    "identity_mean_source_mm_day": 2.25,
+    "water_over_evaporation_years": 0.237
+   },
+   "30N_60N": {
+    "water": {
+     "index": "soil water",
+     "unit": "m",
+     "amplitude_at_year_9": 0.02,
+     "ratio": 3.611,
+     "lead_years": 4.827,
+     "re": 0.00534,
+     "im": 0.019
+    },
+    "evaporation": {
+     "index": "evaporation over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.164,
+     "ratio": 2.786,
+     "lead_years": 4.855,
+     "re": 0.041,
+     "im": 0.159
+    },
+    "rain": {
+     "index": "rain over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.25,
+     "ratio": 3.404,
+     "lead_years": -4.876,
+     "re": -0.00728,
+     "im": 0.25
+    },
+    "mean_water_m": 0.076,
+    "mean_rain_mm_day": 1.381,
+    "mean_evaporation_mm_day": 1.151,
+    "mean_runoff_mm_day": 0.00135,
+    "share_of_land_cells": {
+     "below_the_threshold_and_wet": [
+      0.377,
+      0.496
+     ],
+     "dry": [
+      0.316,
+      0.518
+     ],
+     "at_or_above_the_threshold": [
+      0.079,
+      0.189
+     ]
+    },
+    "identity_rms_mm_day": 0.238,
+    "identity_mean_source_mm_day": 0.229,
+    "water_over_evaporation_years": 0.184
+   },
+   "60N_90N": {
+    "water": {
+     "index": "soil water",
+     "unit": "m",
+     "amplitude_at_year_9": 0.00642,
+     "ratio": 2.52,
+     "lead_years": -2.073,
+     "re": -0.0063,
+     "im": -0.0012
+    },
+    "evaporation": {
+     "index": "evaporation over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.056,
+     "ratio": 2.095,
+     "lead_years": -0.75,
+     "re": -0.03,
+     "im": -0.047
+    },
+    "rain": {
+     "index": "rain over land",
+     "unit": "mm/day",
+     "amplitude_at_year_9": 0.063,
+     "ratio": 2.024,
+     "lead_years": -0.587,
+     "re": -0.028,
+     "im": -0.056
+    },
+    "mean_water_m": 0.00793,
+    "mean_rain_mm_day": 0.332,
+    "mean_evaporation_mm_day": 0.331,
+    "mean_runoff_mm_day": 0.00127,
+    "share_of_land_cells": {
+     "below_the_threshold_and_wet": [
+      0.11,
+      0.426
+     ],
+     "dry": [
+      0.574,
+      0.883
+     ],
+     "at_or_above_the_threshold": [
+      0.0,
+      0.048
+     ]
+    },
+    "identity_rms_mm_day": 0.0047,
+    "identity_mean_source_mm_day": -0.000125,
+    "water_over_evaporation_years": 0.067
+   }
+  },
+  "soil_heat": {
+   "uptake_contrast": {
+    "index": "the land's surface uptake, its share of the hemisphere, north less south (half)",
+    "unit": "W/m2",
+    "amplitude_at_year_9": 0.022,
+    "ratio": 2.238,
+    "lead_years": 2.752,
+    "re": 0.022,
+    "im": 0.000495
+   },
+   "deep_soil_contrast": {
+    "index": "deepest soil temperature over land, north less south",
+    "unit": "K",
+    "amplitude_at_year_9": 0.09,
+    "ratio": 2.35,
+    "lead_years": -0.584,
+    "re": -0.04,
+    "im": -0.08
+   },
+   "land_surface_contrast": {
+    "index": "land surface temperature, north less south",
+    "unit": "K",
+    "amplitude_at_year_9": 0.163,
+    "ratio": 3.008,
+    "lead_years": 1.019,
+    "re": 0.082,
+    "im": -0.141
+   },
+   "mean_uptake_w_m2": {
+    "north": 0.109,
+    "south": 0.116
+   }
+  },
+  "vapour": {
+   "residence_years": {
+    "90S_60S": 7.518,
+    "60S_30S": 0.867,
+    "30S_0": 0.274,
+    "0_30N": 0.225,
+    "30N_60N": 0.695,
+    "60N_90N": 2.826
+   },
+   "humidity_90s_60s": {
+    "index": "relative humidity at sigma 0.437, 90 S to 60 S",
+    "unit": "1",
+    "amplitude_at_year_9": 0.109,
+    "ratio": 3.371,
+    "lead_years": -0.569,
+    "re": -0.048,
+    "im": -0.098
+   },
+   "humidity_60n_90n": {
+    "index": "relative humidity at sigma 0.437, 60 N to 90 N",
+    "unit": "1",
+    "amplitude_at_year_9": 0.12,
+    "ratio": 3.265,
+    "lead_years": 4.347,
+    "re": 0.064,
+    "im": 0.102
+   },
+   "cell_south": {
+    "index": "southern cell",
+    "unit": "1e9 kg/s",
+    "amplitude_at_year_9": 14.352,
+    "ratio": 4.234,
+    "lead_years": -5.018,
+    "re": 0.843,
+    "im": 14.327
+   },
+   "cell_north": {
+    "index": "northern cell",
+    "unit": "1e9 kg/s",
+    "amplitude_at_year_9": 16.241,
+    "ratio": 4.754,
+    "lead_years": -0.065,
+    "re": -2.339,
+    "im": -16.071
+   },
+   "lag_of_southern_dryness_behind_southern_cell_years": 0.643,
+   "lag_of_northern_dryness_behind_northern_cell_years": 0.68,
+   "top_flux_terms": {
+    "net": {
+     "index": "net",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 2.976,
+     "ratio": 3.945,
+     "lead_years": 5.037,
+     "re": 0.41,
+     "im": 2.948
+    },
+    "asr": {
+     "index": "asr",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 0.435,
+     "ratio": 0.956,
+     "lead_years": 4.034,
+     "re": 0.298,
+     "im": 0.316
+    },
+    "olr": {
+     "index": "olr",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 2.635,
+     "ratio": 3.083,
+     "lead_years": 0.1,
+     "re": -0.112,
+     "im": -2.632
+    },
+    "clear_olr": {
+     "index": "clear_olr",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 3.57,
+     "ratio": 5.021,
+     "lead_years": -0.329,
+     "re": -1.079,
+     "im": -3.403
+    },
+    "cloud_lw": {
+     "index": "cloud_lw",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 1.237,
+     "ratio": 1.7,
+     "lead_years": -1.287,
+     "re": -0.967,
+     "im": -0.77
+    },
+    "cloud_sw": {
+     "index": "cloud_sw",
+     "unit": "W/m2",
+     "amplitude_at_year_9": 0.393,
+     "ratio": 0.912,
+     "lead_years": 3.91,
+     "re": 0.291,
+     "im": 0.265
+    }
+   }
+  },
+  "friction_on_the_polar_eddies": {
+   "what": "the eddies' kinetic energy poleward of 68 degrees by level, weighted by mass; the top friction takes the wind of level k at 1/tau_k, so a wave that keeps its vertical shape loses amplitude at the energy-weighted mean of the rates",
+   "tau_years": [
+    1.528,
+    7.642
+   ],
+   "rows": {
+    "north.years_1_to_15": {
+     "share_of_energy_by_level": [
+      0.062,
+      0.281,
+      0.281,
+      0.155,
+      0.065,
+      0.055,
+      0.036,
+      0.022,
+      0.012,
+      0.0063,
+      0.0042,
+      0.0065,
+      0.007,
+      0.0049,
+      0.0011
+     ],
+     "amplitude_decay_per_year": 0.078,
+     "efold_years": 12.869
+    },
+    "north.years_1_to_30": {
+     "share_of_energy_by_level": [
+      0.111,
+      0.278,
+      0.256,
+      0.13,
+      0.057,
+      0.057,
+      0.04,
+      0.025,
+      0.014,
+      0.007,
+      0.0044,
+      0.0065,
+      0.0075,
+      0.0054,
+      0.0012
+     ],
+     "amplitude_decay_per_year": 0.109,
+     "efold_years": 9.195
+    },
+    "north.years_4_to_6": {
+     "share_of_energy_by_level": [
+      0.048,
+      0.284,
+      0.303,
+      0.178,
+      0.065,
+      0.053,
+      0.028,
+      0.015,
+      0.0075,
+      0.0037,
+      0.0026,
+      0.0041,
+      0.0041,
+      0.0028,
+      0.0006
+     ],
+     "amplitude_decay_per_year": 0.068,
+     "efold_years": 14.614
+    },
+    "south.years_1_to_15": {
+     "share_of_energy_by_level": [
+      0.077,
+      0.269,
+      0.263,
+      0.138,
+      0.094,
+      0.058,
+      0.029,
+      0.018,
+      0.014,
+      0.0071,
+      0.0047,
+      0.0082,
+      0.0099,
+      0.0085,
+      0.0022
+     ],
+     "amplitude_decay_per_year": 0.086,
+     "efold_years": 11.652
+    },
+    "south.years_1_to_30": {
+     "share_of_energy_by_level": [
+      0.105,
+      0.217,
+      0.216,
+      0.126,
+      0.107,
+      0.089,
+      0.046,
+      0.026,
+      0.019,
+      0.0097,
+      0.006,
+      0.0095,
+      0.011,
+      0.01,
+      0.0026
+     ],
+     "amplitude_decay_per_year": 0.097,
+     "efold_years": 10.321
+    },
+    "south.years_4_to_6": {
+     "share_of_energy_by_level": [
+      0.062,
+      0.246,
+      0.292,
+      0.15,
+      0.111,
+      0.05,
+      0.021,
+      0.014,
+      0.012,
+      0.0066,
+      0.0044,
+      0.008,
+      0.01,
+      0.009,
+      0.0023
+     ],
+     "amplitude_decay_per_year": 0.073,
+     "efold_years": 13.687
+    }
+   },
+   "tag": "[calc] beyond the plan"
+  },
+  "units_of_momentum": "the relative angular momentum over a hemisphere, per unit area and over the radius, divided by the column's mass: a wind in m/s, by level group times the group's share of the mass; tendencies in that unit per model year"
+ },
+ "linear_model": {
+  "tag": "[calc]",
+  "form": "dx/dt = A x on the smoothed sixths with a quadratic trend taken out, each index scaled by its standard deviation, tendencies by centred differences, least squares",
+  "sets": {
+   "cells_and_sea": {
+    "indices": [
+     "cell.diff",
+     "sst.diff"
+    ],
+    "fits": {
+     "years_1_to_30": {
+      "matrix_per_year": [
+       [
+        -0.259,
+        -0.357
+       ],
+       [
+        0.367,
+        0.274
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 25.614,
+         "efold_years": null,
+         "growth_per_year": 0.0078
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 2.495
+     },
+     "years_3_to_30": {
+      "matrix_per_year": [
+       [
+        -0.304,
+        -0.38
+       ],
+       [
+        0.416,
+        0.291
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 23.818,
+         "efold_years": 150.995,
+         "growth_per_year": -0.00662
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 2.486
+     },
+     "years_5_to_30": {
+      "matrix_per_year": [
+       [
+        -0.382,
+        -0.455
+       ],
+       [
+        0.567,
+        0.318
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 17.033,
+         "efold_years": 31.284,
+         "growth_per_year": -0.032
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 2.284
+     }
+    }
+   },
+   "cells_and_top_momentum": {
+    "indices": [
+     "cell.diff",
+     "mom.top2.diff"
+    ],
+    "fits": {
+     "years_1_to_30": {
+      "matrix_per_year": [
+       [
+        0.755,
+        -0.811
+       ],
+       [
+        0.812,
+        -0.756
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 21.229,
+         "efold_years": 1581.633,
+         "growth_per_year": -0.000632
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 5.306
+     },
+     "years_3_to_30": {
+      "matrix_per_year": [
+       [
+        0.704,
+        -0.788
+       ],
+       [
+        0.775,
+        -0.739
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 20.932,
+         "efold_years": 57.361,
+         "growth_per_year": -0.017
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 5.287
+     },
+     "years_5_to_30": {
+      "matrix_per_year": [
+       [
+        0.666,
+        -0.8
+       ],
+       [
+        0.724,
+        -0.739
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 21.477,
+         "efold_years": 27.544,
+         "growth_per_year": -0.036
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 5.086
+     }
+    }
+   },
+   "sea_and_top_momentum": {
+    "indices": [
+     "sst.diff",
+     "mom.top2.diff"
+    ],
+    "fits": {
+     "years_1_to_30": {
+      "matrix_per_year": [
+       [
+        0.224,
+        0.359
+       ],
+       [
+        -0.352,
+        -0.212
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 22.355,
+         "efold_years": null,
+         "growth_per_year": 0.0062
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 2.004
+     },
+     "years_3_to_30": {
+      "matrix_per_year": [
+       [
+        0.218,
+        0.38
+       ],
+       [
+        -0.352,
+        -0.228
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 21.665,
+         "efold_years": 193.363,
+         "growth_per_year": -0.00517
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 1.992
+     },
+     "years_5_to_30": {
+      "matrix_per_year": [
+       [
+        0.171,
+        0.445
+       ],
+       [
+        -0.343,
+        -0.252
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 19.134,
+         "efold_years": 24.719,
+         "growth_per_year": -0.04
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 1.819
+     }
+    }
+   },
+   "sea_top_momentum_and_jets": {
+    "indices": [
+     "sst.diff",
+     "mom.top2.diff",
+     "mom.mid.diff"
+    ],
+    "fits": {
+     "years_1_to_30": {
+      "matrix_per_year": [
+       [
+        0.365,
+        -0.424,
+        0.901
+       ],
+       [
+        -0.445,
+        0.3,
+        -0.589
+       ],
+       [
+        -0.496,
+        0.343,
+        -0.668
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 17.727,
+         "efold_years": null,
+         "growth_per_year": 0.00158
+        }
+       ],
+       "real_rates_per_year": [
+        -0.00511
+       ]
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 8.954,
+      "removal": {
+       "sst.diff": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          -0.00418,
+          -0.363
+         ]
+        },
+        "swing_kept": false
+       },
+       "mom.top2.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 14.81,
+           "efold_years": 6.615,
+           "growth_per_year": -0.151
+          }
+         ],
+         "real_rates_per_year": []
+        },
+        "swing_kept": false
+       },
+       "mom.mid.diff": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          0.768,
+          -0.102
+         ]
+        },
+        "swing_kept": false
+       }
+      }
+     },
+     "years_3_to_30": {
+      "matrix_per_year": [
+       [
+        0.352,
+        -0.362,
+        0.853
+       ],
+       [
+        -0.432,
+        0.214,
+        -0.508
+       ],
+       [
+        -0.48,
+        0.244,
+        -0.576
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 17.638,
+         "efold_years": 258.067,
+         "growth_per_year": -0.00387
+        }
+       ],
+       "real_rates_per_year": [
+        -0.00273
+       ]
+      },
+      "swing_within_7_to_14_years": false,
+      "condition_number": 9.017,
+      "removal": {
+       "sst.diff": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          -0.00269,
+          -0.36
+         ]
+        },
+        "swing_kept": false
+       },
+       "mom.top2.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 14.246,
+           "efold_years": 8.919,
+           "growth_per_year": -0.112
+          }
+         ],
+         "real_rates_per_year": []
+        },
+        "swing_kept": false
+       },
+       "mom.mid.diff": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          0.684,
+          -0.119
+         ]
+        },
+        "swing_kept": false
+       }
+      }
+     },
+     "years_5_to_30": {
+      "matrix_per_year": [
+       [
+        0.375,
+        -0.734,
+        1.345
+       ],
+       [
+        -0.447,
+        0.35,
+        -0.687
+       ],
+       [
+        -0.53,
+        0.414,
+        -0.808
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 13.645,
+         "efold_years": 25.517,
+         "growth_per_year": -0.039
+        }
+       ],
+       "real_rates_per_year": [
+        -0.0041
+       ]
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 8.501,
+      "removal": {
+       "sst.diff": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          -0.00328,
+          -0.454
+         ]
+        },
+        "swing_kept": false
+       },
+       "mom.top2.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 10.437,
+           "efold_years": 4.623,
+           "growth_per_year": -0.216
+          }
+         ],
+         "real_rates_per_year": []
+        },
+        "swing_kept": true
+       },
+       "mom.mid.diff": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          0.936,
+          -0.21
+         ]
+        },
+        "swing_kept": false
+       }
+      }
+     }
+    }
+   },
+   "cells_sea_top_momentum_and_southern_humidity": {
+    "indices": [
+     "cell.diff",
+     "sst.diff",
+     "mom.top2.diff",
+     "rh437.90S_60S"
+    ],
+    "fits": {
+     "years_1_to_30": {
+      "matrix_per_year": [
+       [
+        0.593,
+        -0.207,
+        -0.187,
+        -0.676
+       ],
+       [
+        -0.134,
+        0.184,
+        0.075,
+        0.436
+       ],
+       [
+        0.668,
+        -0.174,
+        -0.274,
+        -0.513
+       ],
+       [
+        0.911,
+        -0.149,
+        -0.421,
+        -0.473
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 13.029,
+         "efold_years": 460.402,
+         "growth_per_year": -0.00217
+        },
+        {
+         "period_years": 159.577,
+         "efold_years": null,
+         "growth_per_year": 0.017
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 7.965,
+      "removal": {
+       "cell.diff": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          -0.759,
+          0.18,
+          0.016
+         ]
+        },
+        "swing_kept": false
+       },
+       "sst.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 13.852,
+           "efold_years": 13.571,
+           "growth_per_year": -0.074
+          }
+         ],
+         "real_rates_per_year": [
+          -0.00713
+         ]
+        },
+        "swing_kept": true
+       },
+       "mom.top2.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 10.375,
+           "efold_years": null,
+           "growth_per_year": 0.128
+          }
+         ],
+         "real_rates_per_year": [
+          0.047
+         ]
+        },
+        "swing_kept": true
+       },
+       "rh437.90S_60S": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          0.458,
+          -0.097,
+          0.142
+         ]
+        },
+        "swing_kept": false
+       }
+      }
+     },
+     "years_3_to_30": {
+      "matrix_per_year": [
+       [
+        0.505,
+        -0.234,
+        -0.188,
+        -0.625
+       ],
+       [
+        -0.003,
+        0.211,
+        -0.0002,
+        0.428
+       ],
+       [
+        0.613,
+        -0.188,
+        -0.275,
+        -0.479
+       ],
+       [
+        0.826,
+        -0.177,
+        -0.43,
+        -0.414
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 13.139,
+         "efold_years": 72.12,
+         "growth_per_year": -0.014
+        }
+       ],
+       "real_rates_per_year": [
+        0.014,
+        0.041
+       ]
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 7.957,
+      "removal": {
+       "cell.diff": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          -0.715,
+          0.196,
+          0.042
+         ]
+        },
+        "swing_kept": false
+       },
+       "sst.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 14.62,
+           "efold_years": 10.038,
+           "growth_per_year": -0.1
+          }
+         ],
+         "real_rates_per_year": [
+          0.016
+         ]
+        },
+        "swing_kept": false
+       },
+       "mom.top2.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 10.287,
+           "efold_years": null,
+           "growth_per_year": 0.125
+          }
+         ],
+         "real_rates_per_year": [
+          0.052
+         ]
+        },
+        "swing_kept": true
+       },
+       "rh437.90S_60S": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          -0.075,
+          0.314,
+          0.203
+         ]
+        },
+        "swing_kept": false
+       }
+      }
+     },
+     "years_5_to_30": {
+      "matrix_per_year": [
+       [
+        0.321,
+        -0.311,
+        -0.069,
+        -0.666
+       ],
+       [
+        0.493,
+        0.285,
+        -0.362,
+        0.479
+       ],
+       [
+        0.505,
+        -0.2,
+        -0.226,
+        -0.482
+       ],
+       [
+        0.779,
+        -0.188,
+        -0.439,
+        -0.404
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 11.171,
+         "efold_years": 44.549,
+         "growth_per_year": -0.022
+        }
+       ],
+       "real_rates_per_year": [
+        -0.032,
+        0.052
+       ]
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 7.683,
+      "removal": {
+       "cell.diff": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          -0.75,
+          0.343,
+          0.063
+         ]
+        },
+        "swing_kept": false
+       },
+       "sst.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 13.685,
+           "efold_years": 6.154,
+           "growth_per_year": -0.162
+          }
+         ],
+         "real_rates_per_year": [
+          0.015
+         ]
+        },
+        "swing_kept": true
+       },
+       "mom.top2.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 8.139,
+           "efold_years": null,
+           "growth_per_year": 0.081
+          }
+         ],
+         "real_rates_per_year": [
+          0.04
+         ]
+        },
+        "swing_kept": true
+       },
+       "rh437.90S_60S": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 29.327,
+           "efold_years": null,
+           "growth_per_year": 0.216
+          }
+         ],
+         "real_rates_per_year": [
+          -0.053
+         ]
+        },
+        "swing_kept": false
+       }
+      }
+     }
+    }
+   },
+   "beyond_the_plan_northern_wave_in_the_suns_frame": {
+    "indices": [
+     "wave.re.n",
+     "wave.im.n"
+    ],
+    "fits": {
+     "years_1_to_30": {
+      "matrix_per_year": [
+       [
+        -0.07,
+        0.651
+       ],
+       [
+        -0.61,
+        0.017
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 9.998,
+         "efold_years": 37.658,
+         "growth_per_year": -0.027
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 1.041
+     },
+     "years_3_to_30": {
+      "matrix_per_year": [
+       [
+        -0.077,
+        0.617
+       ],
+       [
+        -0.615,
+        -0.011
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 10.219,
+         "efold_years": 22.773,
+         "growth_per_year": -0.044
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 1.135
+     },
+     "years_5_to_30": {
+      "matrix_per_year": [
+       [
+        -0.056,
+        0.585
+       ],
+       [
+        -0.64,
+        -0.0089
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 10.277,
+         "efold_years": 30.696,
+         "growth_per_year": -0.033
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 1.029
+     }
+    }
+   },
+   "beyond_the_plan_southern_wave_in_the_suns_frame": {
+    "indices": [
+     "wave.re.s",
+     "wave.im.s"
+    ],
+    "fits": {
+     "years_1_to_30": {
+      "matrix_per_year": [
+       [
+        -0.08,
+        0.634
+       ],
+       [
+        -0.589,
+        0.027
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 10.318,
+         "efold_years": 37.5,
+         "growth_per_year": -0.027
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 1.066
+     },
+     "years_3_to_30": {
+      "matrix_per_year": [
+       [
+        -0.09,
+        0.628
+       ],
+       [
+        -0.608,
+        0.038
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 10.222,
+         "efold_years": 38.493,
+         "growth_per_year": -0.026
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 1.157
+     },
+     "years_5_to_30": {
+      "matrix_per_year": [
+       [
+        -0.084,
+        0.586
+       ],
+       [
+        -0.686,
+        0.0092
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 9.935,
+         "efold_years": 26.777,
+         "growth_per_year": -0.037
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 1.074
+     }
+    }
+   },
+   "beyond_the_plan_cells_and_northern_wave": {
+    "indices": [
+     "cell.diff",
+     "wave.re.n",
+     "wave.im.n"
+    ],
+    "fits": {
+     "years_1_to_30": {
+      "matrix_per_year": [
+       [
+        0.284,
+        0.62,
+        -0.29
+       ],
+       [
+        -0.188,
+        -0.209,
+        0.536
+       ],
+       [
+        -0.353,
+        -0.872,
+        -0.199
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 9.912,
+         "efold_years": 28.896,
+         "growth_per_year": -0.035
+        }
+       ],
+       "real_rates_per_year": [
+        -0.054
+       ]
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 9.454,
+      "removal": {
+       "cell.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 9.191,
+           "efold_years": 4.903,
+           "growth_per_year": -0.204
+          }
+         ],
+         "real_rates_per_year": []
+        },
+        "swing_kept": true
+       },
+       "wave.re.n": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          0.444,
+          -0.359
+         ]
+        },
+        "swing_kept": false
+       },
+       "wave.im.n": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 26.668,
+           "efold_years": null,
+           "growth_per_year": 0.038
+          }
+         ],
+         "real_rates_per_year": []
+        },
+        "swing_kept": false
+       }
+      }
+     },
+     "years_3_to_30": {
+      "matrix_per_year": [
+       [
+        0.32,
+        0.646,
+        -0.28
+       ],
+       [
+        -0.268,
+        -0.276,
+        0.468
+       ],
+       [
+        -0.242,
+        -0.794,
+        -0.145
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 10.206,
+         "efold_years": 24.681,
+         "growth_per_year": -0.041
+        }
+       ],
+       "real_rates_per_year": [
+        -0.02
+       ]
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 9.889,
+      "removal": {
+       "cell.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 10.367,
+           "efold_years": 4.751,
+           "growth_per_year": -0.21
+          }
+         ],
+         "real_rates_per_year": []
+        },
+        "swing_kept": true
+       },
+       "wave.re.n": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          0.437,
+          -0.262
+         ]
+        },
+        "swing_kept": false
+       },
+       "wave.im.n": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 21.621,
+           "efold_years": null,
+           "growth_per_year": 0.022
+          }
+         ],
+         "real_rates_per_year": []
+        },
+        "swing_kept": false
+       }
+      }
+     },
+     "years_5_to_30": {
+      "matrix_per_year": [
+       [
+        0.37,
+        0.73,
+        -0.235
+       ],
+       [
+        -0.229,
+        -0.24,
+        0.455
+       ],
+       [
+        -0.336,
+        -0.911,
+        -0.2
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 10.121,
+         "efold_years": 32.956,
+         "growth_per_year": -0.03
+        }
+       ],
+       "real_rates_per_year": [
+        -0.00972
+       ]
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 8.826,
+      "removal": {
+       "cell.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 9.769,
+           "efold_years": 4.537,
+           "growth_per_year": -0.22
+          }
+         ],
+         "real_rates_per_year": []
+        },
+        "swing_kept": true
+       },
+       "wave.re.n": {
+        "modes": {
+         "swinging": [],
+         "real_rates_per_year": [
+          0.486,
+          -0.316
+         ]
+        },
+        "swing_kept": false
+       },
+       "wave.im.n": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 23.15,
+           "efold_years": null,
+           "growth_per_year": 0.065
+          }
+         ],
+         "real_rates_per_year": []
+        },
+        "swing_kept": false
+       }
+      }
+     }
+    }
+   },
+   "beyond_the_plan_cells_sea_and_northern_wave": {
+    "indices": [
+     "cell.diff",
+     "sst.diff",
+     "wave.re.n",
+     "wave.im.n"
+    ],
+    "fits": {
+     "years_1_to_30": {
+      "matrix_per_year": [
+       [
+        0.101,
+        -0.119,
+        0.53,
+        -0.335
+       ],
+       [
+        1.392,
+        0.192,
+        0.555,
+        1.027
+       ],
+       [
+        -0.073,
+        0.074,
+        -0.152,
+        0.564
+       ],
+       [
+        -0.564,
+        -0.137,
+        -0.975,
+        -0.251
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 14.781,
+         "efold_years": 45.857,
+         "growth_per_year": -0.022
+        },
+        {
+         "period_years": 9.709,
+         "efold_years": 30.03,
+         "growth_per_year": -0.033
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 11.623,
+      "removal": {
+       "cell.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 8.135,
+           "efold_years": 10.757,
+           "growth_per_year": -0.093
+          }
+         ],
+         "real_rates_per_year": [
+          -0.025
+         ]
+        },
+        "swing_kept": true
+       },
+       "sst.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 10.015,
+           "efold_years": 154.802,
+           "growth_per_year": -0.00646
+          }
+         ],
+         "real_rates_per_year": [
+          -0.29
+         ]
+        },
+        "swing_kept": true
+       },
+       "wave.re.n": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 16.094,
+           "efold_years": 6.286,
+           "growth_per_year": -0.159
+          }
+         ],
+         "real_rates_per_year": [
+          0.36
+         ]
+        },
+        "swing_kept": false
+       },
+       "wave.im.n": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 15.993,
+           "efold_years": 24.312,
+           "growth_per_year": -0.041
+          }
+         ],
+         "real_rates_per_year": [
+          0.223
+         ]
+        },
+        "swing_kept": false
+       }
+      }
+     },
+     "years_3_to_30": {
+      "matrix_per_year": [
+       [
+        0.127,
+        -0.11,
+        0.542,
+        -0.326
+       ],
+       [
+        1.445,
+        0.214,
+        0.583,
+        0.957
+       ],
+       [
+        -0.15,
+        0.067,
+        -0.212,
+        0.496
+       ],
+       [
+        -0.455,
+        -0.121,
+        -0.909,
+        -0.196
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 15.47,
+         "efold_years": null,
+         "growth_per_year": 0.00843
+        },
+        {
+         "period_years": 10.14,
+         "efold_years": 23.593,
+         "growth_per_year": -0.042
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 12.443,
+      "removal": {
+       "cell.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 9.15,
+           "efold_years": 10.852,
+           "growth_per_year": -0.092
+          }
+         ],
+         "real_rates_per_year": [
+          -0.01
+         ]
+        },
+        "swing_kept": true
+       },
+       "sst.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 10.412,
+           "efold_years": 53.758,
+           "growth_per_year": -0.019
+          }
+         ],
+         "real_rates_per_year": [
+          -0.244
+         ]
+        },
+        "swing_kept": true
+       },
+       "wave.re.n": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 16.623,
+           "efold_years": 10.322,
+           "growth_per_year": -0.097
+          }
+         ],
+         "real_rates_per_year": [
+          0.338
+         ]
+        },
+        "swing_kept": false
+       },
+       "wave.im.n": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 15.222,
+           "efold_years": 26.46,
+           "growth_per_year": -0.038
+          }
+         ],
+         "real_rates_per_year": [
+          0.204
+         ]
+        },
+        "swing_kept": false
+       }
+      }
+     },
+     "years_5_to_30": {
+      "matrix_per_year": [
+       [
+        0.157,
+        -0.14,
+        0.608,
+        -0.277
+       ],
+       [
+        1.405,
+        0.208,
+        0.56,
+        0.853
+       ],
+       [
+        -0.124,
+        0.068,
+        -0.181,
+        0.475
+       ],
+       [
+        -0.513,
+        -0.116,
+        -1.012,
+        -0.235
+       ]
+      ],
+      "modes": {
+       "swinging": [
+        {
+         "period_years": 13.492,
+         "efold_years": null,
+         "growth_per_year": 0.00907
+        },
+        {
+         "period_years": 10.212,
+         "efold_years": 29.093,
+         "growth_per_year": -0.034
+        }
+       ],
+       "real_rates_per_year": []
+      },
+      "swing_within_7_to_14_years": true,
+      "condition_number": 10.876,
+      "removal": {
+       "cell.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 8.987,
+           "efold_years": 8.783,
+           "growth_per_year": -0.114
+          }
+         ],
+         "real_rates_per_year": [
+          0.02
+         ]
+        },
+        "swing_kept": true
+       },
+       "sst.diff": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 10.098,
+           "efold_years": 107.633,
+           "growth_per_year": -0.00929
+          }
+         ],
+         "real_rates_per_year": [
+          -0.24
+         ]
+        },
+        "swing_kept": true
+       },
+       "wave.re.n": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 17.086,
+           "efold_years": 13.915,
+           "growth_per_year": -0.072
+          }
+         ],
+         "real_rates_per_year": [
+          0.274
+         ]
+        },
+        "swing_kept": false
+       },
+       "wave.im.n": {
+        "modes": {
+         "swinging": [
+          {
+           "period_years": 14.031,
+           "efold_years": null,
+           "growth_per_year": 0.00138
+          }
+         ],
+         "real_rates_per_year": [
+          0.181
+         ]
+        },
+        "swing_kept": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "reading": "none of the plan's five sets returns the swing: their periods fall between 11 and 26 years and their e-foldings from 25 years to growth, since the cells, the momentum, the sea's contrast and the humidity stand within a year of one phase. The northern wave's two components in the Sun's frame return 10.0 to 10.3 years, and the southern wave's 9.9 to 10.3; with the cells' difference and the sea's contrast beside them, the swing stays when the cells or the sea are removed and is lost when either component of the wave is removed. The e-foldings of these fits, 23 to 38 years, exceed the direct fits'. Two indices in quadrature return their period by construction, so these fits measure the period and prove no cause; the evidence for the cause is the lines at the two step counts and the run under the physics' step"
+ },
+ "cross_checks": {
+  "tag": "[calc]",
+  "order_of_first_departures": {
+   "rule": "the first of three successive sixths in which the index stands farther from its twin than twice the standard deviation of the twin's last thirty sixths about their own straight line; a departure held for three sixths, which the plan left unstated, keeps single sixths of noise out",
+   "runs": {
+    "design_corrected": {
+     "twin": "base",
+     "rows": {
+      "wave.amp.n": {
+       "first_sixth": 7,
+       "year": 1.083,
+       "yardstick": 1.265
+      },
+      "wave.phase.n": {
+       "first_sixth": 3,
+       "year": 0.417,
+       "yardstick": 12.182
+      },
+      "wave.amp.s": {
+       "first_sixth": 2,
+       "year": 0.25,
+       "yardstick": 1.794
+      },
+      "wave.re.s": {
+       "first_sixth": 8,
+       "year": 1.25,
+       "yardstick": 1.806
+      },
+      "wave.im.s": {
+       "first_sixth": 2,
+       "year": 0.25,
+       "yardstick": 2.204
+      },
+      "eke.passing.n": {
+       "first_sixth": 5,
+       "year": 0.75,
+       "yardstick": 0.314
+      },
+      "eke.passing.s": {
+       "first_sixth": 2,
+       "year": 0.25,
+       "yardstick": 0.281
+      },
+      "cell.diff": {
+       "first_sixth": 11,
+       "year": 1.75,
+       "yardstick": 12.433
+      },
+      "cell.north": {
+       "first_sixth": 6,
+       "year": 0.917,
+       "yardstick": 6.945
+      },
+      "cell.south": {
+       "first_sixth": 2,
+       "year": 0.25,
+       "yardstick": 7.251
+      },
+      "jet.north": {
+       "first_sixth": 1,
+       "year": 0.083,
+       "yardstick": 2.407
+      },
+      "jet.south": {
+       "first_sixth": 1,
+       "year": 0.083,
+       "yardstick": 2.045
+      },
+      "mom.top2.diff": {
+       "first_sixth": 20,
+       "year": 3.25,
+       "yardstick": 0.155
+      },
+      "mom.mid.diff": {
+       "first_sixth": 13,
+       "year": 2.083,
+       "yardstick": 0.418
+      },
+      "sst.diff": {
+       "first_sixth": null,
+       "year": null,
+       "yardstick": 0.13
+      },
+      "tland.diff": {
+       "first_sixth": 18,
+       "year": 2.917,
+       "yardstick": 0.14
+      },
+      "soilw.diff": {
+       "first_sixth": 11,
+       "year": 1.75,
+       "yardstick": 0.00861
+      },
+      "rh437.90S_60S": {
+       "first_sixth": 2,
+       "year": 0.25,
+       "yardstick": 0.024
+      },
+      "rh437.60N_90N": {
+       "first_sixth": 11,
+       "year": 1.75,
+       "yardstick": 0.04
+      },
+      "toa.net.diff": {
+       "first_sixth": null,
+       "year": null,
+       "yardstick": 16.251
+      },
+      "toa.clear_olr.diff": {
+       "first_sixth": 12,
+       "year": 1.917,
+       "yardstick": 1.206
+      },
+      "cap.t_upper.diff": {
+       "first_sixth": 26,
+       "year": 4.25,
+       "yardstick": 0.599
+      },
+      "air.tmean.diff": {
+       "first_sixth": 8,
+       "year": 1.25,
+       "yardstick": 0.024
+      },
+      "ts.globe": {
+       "first_sixth": 15,
+       "year": 2.417,
+       "yardstick": 0.244
+      }
+     },
+     "order": [
+      "jet.north (1)",
+      "jet.south (1)",
+      "cell.south (2)",
+      "eke.passing.s (2)",
+      "rh437.90S_60S (2)",
+      "wave.amp.s (2)",
+      "wave.im.s (2)",
+      "wave.phase.n (3)",
+      "eke.passing.n (5)",
+      "cell.north (6)",
+      "wave.amp.n (7)",
+      "air.tmean.diff (8)",
+      "wave.re.s (8)",
+      "cell.diff (11)",
+      "rh437.60N_90N (11)",
+      "soilw.diff (11)",
+      "toa.clear_olr.diff (12)",
+      "mom.mid.diff (13)",
+      "ts.globe (15)",
+      "tland.diff (18)",
+      "mom.top2.diff (20)",
+      "cap.t_upper.diff (26)"
+     ],
+     "none": [
+      "sst.diff",
+      "toa.net.diff"
+     ]
+    },
+    "nofactors": {
+     "twin": "fixed",
+     "rows": {
+      "wave.amp.n": {
+       "first_sixth": 4,
+       "year": 0.583,
+       "yardstick": 0.809
+      },
+      "wave.phase.n": {
+       "first_sixth": 4,
+       "year": 0.583,
+       "yardstick": 15.086
+      },
+      "wave.amp.s": {
+       "first_sixth": 3,
+       "year": 0.417,
+       "yardstick": 1.754
+      },
+      "wave.re.s": {
+       "first_sixth": 7,
+       "year": 1.083,
+       "yardstick": 1.43
+      },
+      "wave.im.s": {
+       "first_sixth": 1,
+       "year": 0.083,
+       "yardstick": 1.232
+      },
+      "eke.passing.n": {
+       "first_sixth": 9,
+       "year": 1.417,
+       "yardstick": 0.134
+      },
+      "eke.passing.s": {
+       "first_sixth": 2,
+       "year": 0.25,
+       "yardstick": 0.34
+      },
+      "cell.diff": {
+       "first_sixth": 11,
+       "year": 1.75,
+       "yardstick": 19.988
+      },
+      "cell.north": {
+       "first_sixth": 3,
+       "year": 0.417,
+       "yardstick": 11.889
+      },
+      "cell.south": {
+       "first_sixth": 22,
+       "year": 3.583,
+       "yardstick": 9.91
+      },
+      "jet.north": {
+       "first_sixth": 1,
+       "year": 0.083,
+       "yardstick": 1.27
+      },
+      "jet.south": {
+       "first_sixth": 1,
+       "year": 0.083,
+       "yardstick": 1.379
+      },
+      "mom.top2.diff": {
+       "first_sixth": 7,
+       "year": 1.083,
+       "yardstick": 0.071
+      },
+      "mom.mid.diff": {
+       "first_sixth": 8,
+       "year": 1.25,
+       "yardstick": 0.305
+      },
+      "sst.diff": {
+       "first_sixth": 40,
+       "year": 6.583,
+       "yardstick": 0.231
+      },
+      "tland.diff": {
+       "first_sixth": 27,
+       "year": 4.417,
+       "yardstick": 0.361
+      },
+      "soilw.diff": {
+       "first_sixth": 16,
+       "year": 2.583,
+       "yardstick": 0.01
+      },
+      "rh437.90S_60S": {
+       "first_sixth": 7,
+       "year": 1.083,
+       "yardstick": 0.037
+      },
+      "rh437.60N_90N": {
+       "first_sixth": 11,
+       "year": 1.75,
+       "yardstick": 0.047
+      },
+      "toa.net.diff": {
+       "first_sixth": null,
+       "year": null,
+       "yardstick": 17.722
+      },
+      "toa.clear_olr.diff": {
+       "first_sixth": 12,
+       "year": 1.917,
+       "yardstick": 1.56
+      },
+      "cap.t_upper.diff": {
+       "first_sixth": 8,
+       "year": 1.25,
+       "yardstick": 0.272
+      },
+      "air.tmean.diff": {
+       "first_sixth": 4,
+       "year": 0.583,
+       "yardstick": 0.011
+      },
+      "ts.globe": {
+       "first_sixth": 16,
+       "year": 2.583,
+       "yardstick": 0.215
+      }
+     },
+     "order": [
+      "jet.north (1)",
+      "jet.south (1)",
+      "wave.im.s (1)",
+      "eke.passing.s (2)",
+      "cell.north (3)",
+      "wave.amp.s (3)",
+      "air.tmean.diff (4)",
+      "wave.amp.n (4)",
+      "wave.phase.n (4)",
+      "mom.top2.diff (7)",
+      "rh437.90S_60S (7)",
+      "wave.re.s (7)",
+      "cap.t_upper.diff (8)",
+      "mom.mid.diff (8)",
+      "eke.passing.n (9)",
+      "cell.diff (11)",
+      "rh437.60N_90N (11)",
+      "toa.clear_olr.diff (12)",
+      "soilw.diff (16)",
+      "ts.globe (16)",
+      "cell.south (22)",
+      "tland.diff (27)",
+      "sst.diff (40)"
+     ],
+     "none": [
+      "toa.net.diff"
+     ]
+    },
+    "design": {
+     "twin": "fixed",
+     "rows": {
+      "wave.amp.n": {
+       "first_sixth": 4,
+       "year": 0.583,
+       "yardstick": 0.809
+      },
+      "wave.phase.n": {
+       "first_sixth": 4,
+       "year": 0.583,
+       "yardstick": 15.086
+      },
+      "wave.amp.s": {
+       "first_sixth": 11,
+       "year": 1.75,
+       "yardstick": 1.754
+      },
+      "wave.re.s": {
+       "first_sixth": 5,
+       "year": 0.75,
+       "yardstick": 1.43
+      },
+      "wave.im.s": {
+       "first_sixth": 6,
+       "year": 0.917,
+       "yardstick": 1.232
+      },
+      "eke.passing.n": {
+       "first_sixth": 1,
+       "year": 0.083,
+       "yardstick": 0.134
+      },
+      "eke.passing.s": {
+       "first_sixth": 38,
+       "year": 6.25,
+       "yardstick": 0.34
+      },
+      "cell.diff": {
+       "first_sixth": 28,
+       "year": 4.583,
+       "yardstick": 19.988
+      },
+      "cell.north": {
+       "first_sixth": 40,
+       "year": 6.583,
+       "yardstick": 11.889
+      },
+      "cell.south": {
+       "first_sixth": 28,
+       "year": 4.583,
+       "yardstick": 9.91
+      },
+      "jet.north": {
+       "first_sixth": 2,
+       "year": 0.25,
+       "yardstick": 1.27
+      },
+      "jet.south": {
+       "first_sixth": 10,
+       "year": 1.583,
+       "yardstick": 1.379
+      },
+      "mom.top2.diff": {
+       "first_sixth": 13,
+       "year": 2.083,
+       "yardstick": 0.071
+      },
+      "mom.mid.diff": {
+       "first_sixth": 8,
+       "year": 1.25,
+       "yardstick": 0.305
+      },
+      "sst.diff": {
+       "first_sixth": 52,
+       "year": 8.583,
+       "yardstick": 0.231
+      },
+      "tland.diff": {
+       "first_sixth": null,
+       "year": null,
+       "yardstick": 0.361
+      },
+      "soilw.diff": {
+       "first_sixth": 13,
+       "year": 2.083,
+       "yardstick": 0.01
+      },
+      "rh437.90S_60S": {
+       "first_sixth": 4,
+       "year": 0.583,
+       "yardstick": 0.037
+      },
+      "rh437.60N_90N": {
+       "first_sixth": 3,
+       "year": 0.417,
+       "yardstick": 0.047
+      },
+      "toa.net.diff": {
+       "first_sixth": null,
+       "year": null,
+       "yardstick": 17.722
+      },
+      "toa.clear_olr.diff": {
+       "first_sixth": 11,
+       "year": 1.75,
+       "yardstick": 1.56
+      },
+      "cap.t_upper.diff": {
+       "first_sixth": 8,
+       "year": 1.25,
+       "yardstick": 0.272
+      },
+      "air.tmean.diff": {
+       "first_sixth": 6,
+       "year": 0.917,
+       "yardstick": 0.011
+      },
+      "ts.globe": {
+       "first_sixth": 2,
+       "year": 0.25,
+       "yardstick": 0.215
+      }
+     },
+     "order": [
+      "eke.passing.n (1)",
+      "jet.north (2)",
+      "ts.globe (2)",
+      "rh437.60N_90N (3)",
+      "rh437.90S_60S (4)",
+      "wave.amp.n (4)",
+      "wave.phase.n (4)",
+      "wave.re.s (5)",
+      "air.tmean.diff (6)",
+      "wave.im.s (6)",
+      "cap.t_upper.diff (8)",
+      "mom.mid.diff (8)",
+      "jet.south (10)",
+      "toa.clear_olr.diff (11)",
+      "wave.amp.s (11)",
+      "mom.top2.diff (13)",
+      "soilw.diff (13)",
+      "cell.diff (28)",
+      "cell.south (28)",
+      "eke.passing.s (38)",
+      "cell.north (40)",
+      "sst.diff (52)"
+     ],
+     "none": [
+      "tland.diff",
+      "toa.net.diff"
+     ]
+    }
+   }
+  },
+  "base_at_the_period_of_design_corrected": {
+   "period_years": 10.184,
+   "efold_years": 13.073,
+   "rows": {
+    "cell.diff": {
+     "base_amplitude": 4.177,
+     "base_ratio": 1.646,
+     "design_corrected_amplitude": 30.565,
+     "design_corrected_ratio": 5.824,
+     "base_over_design_corrected": 0.137
+    },
+    "jet.north": {
+     "base_amplitude": 0.584,
+     "base_ratio": 0.901,
+     "design_corrected_amplitude": 3.303,
+     "design_corrected_ratio": 4.309,
+     "base_over_design_corrected": 0.177
+    },
+    "jet.south": {
+     "base_amplitude": 0.774,
+     "base_ratio": 1.602,
+     "design_corrected_amplitude": 3.429,
+     "design_corrected_ratio": 2.995,
+     "base_over_design_corrected": 0.226
+    },
+    "wave.amp.n": {
+     "base_amplitude": 1.281,
+     "base_ratio": 1.88,
+     "design_corrected_amplitude": 5.995,
+     "design_corrected_ratio": 4.814,
+     "base_over_design_corrected": 0.214
+    },
+    "wave.amp.s": {
+     "base_amplitude": 1.861,
+     "base_ratio": 1.27,
+     "design_corrected_amplitude": 0.921,
+     "design_corrected_ratio": 0.463,
+     "base_over_design_corrected": 2.022
+    },
+    "wave.phase.n": {
+     "base_amplitude": 10.048,
+     "base_ratio": 1.262,
+     "design_corrected_amplitude": 30.247,
+     "design_corrected_ratio": 3.724,
+     "base_over_design_corrected": 0.332
+    },
+    "eke.passing.n": {
+     "base_amplitude": 0.133,
+     "base_ratio": 1.246,
+     "design_corrected_amplitude": 1.71,
+     "design_corrected_ratio": 6.865,
+     "base_over_design_corrected": 0.078
+    },
+    "sst.diff": {
+     "base_amplitude": 0.0054,
+     "base_ratio": 0.26,
+     "design_corrected_amplitude": 0.053,
+     "design_corrected_ratio": 2.193,
+     "base_over_design_corrected": 0.101
+    },
+    "mom.top2.diff": {
+     "base_amplitude": 0.07,
+     "base_ratio": 2.488,
+     "design_corrected_amplitude": 0.166,
+     "design_corrected_ratio": 3.236,
+     "base_over_design_corrected": 0.423
+    },
+    "mom.mid.diff": {
+     "base_amplitude": 0.196,
+     "base_ratio": 1.69,
+     "design_corrected_amplitude": 0.66,
+     "design_corrected_ratio": 5.516,
+     "base_over_design_corrected": 0.297
+    },
+    "mom.column.diff": {
+     "base_amplitude": 0.32,
+     "base_ratio": 1.871,
+     "design_corrected_amplitude": 1.097,
+     "design_corrected_ratio": 4.994,
+     "base_over_design_corrected": 0.291
+    },
+    "soilw.diff": {
+     "base_amplitude": 0.00801,
+     "base_ratio": 1.674,
+     "design_corrected_amplitude": 0.016,
+     "design_corrected_ratio": 3.29,
+     "base_over_design_corrected": 0.496
+    },
+    "rh437.90S_60S": {
+     "base_amplitude": 0.00469,
+     "base_ratio": 0.586,
+     "design_corrected_amplitude": 0.109,
+     "design_corrected_ratio": 3.371,
+     "base_over_design_corrected": 0.043
+    },
+    "rh437.60N_90N": {
+     "base_amplitude": 0.0015,
+     "base_ratio": 0.231,
+     "design_corrected_amplitude": 0.12,
+     "design_corrected_ratio": 3.265,
+     "base_over_design_corrected": 0.012
+    },
+    "toa.net.diff": {
+     "base_amplitude": 0.18,
+     "base_ratio": 0.385,
+     "design_corrected_amplitude": 2.976,
+     "design_corrected_ratio": 3.945,
+     "base_over_design_corrected": 0.06
+    },
+    "cap.t_upper.diff": {
+     "base_amplitude": 0.193,
+     "base_ratio": 1.609,
+     "design_corrected_amplitude": 0.521,
+     "design_corrected_ratio": 4.544,
+     "base_over_design_corrected": 0.371
+    }
+   },
+   "base_free_fit": {
+    "period_years": 8.958,
+    "efold_years": 45.329,
+    "amplitude_at_year_9": 4.986,
+    "ratio": 2.591
+   }
+  },
+  "base_steady_swing": {
+   "rows": {
+    "wave.amp.n": {
+     "period_years": 8.722,
+     "amplitude": 1.093,
+     "residual_sd": 0.793,
+     "ratio": 1.379
+    },
+    "wave.amp.s": {
+     "period_years": 8.796,
+     "amplitude": 2.36,
+     "residual_sd": 1.281,
+     "ratio": 1.842
+    },
+    "wave.phase.n": {
+     "period_years": 8.786,
+     "amplitude": 13.728,
+     "residual_sd": 8.254,
+     "ratio": 1.663
+    },
+    "cell.diff": {
+     "period_years": 9.119,
+     "amplitude": 4.004,
+     "residual_sd": 2.309,
+     "ratio": 1.734
+    },
+    "jet.north": {
+     "period_years": 8.94,
+     "amplitude": 0.765,
+     "residual_sd": 0.696,
+     "ratio": 1.1
+    },
+    "jet.south": {
+     "period_years": 8.75,
+     "amplitude": 1.015,
+     "residual_sd": 0.821,
+     "ratio": 1.237
+    },
+    "eke.passing.n": {
+     "period_years": 8.703,
+     "amplitude": 0.149,
+     "residual_sd": 0.083,
+     "ratio": 1.784
+    },
+    "eke.passing.s": {
+     "period_years": 8.784,
+     "amplitude": 0.236,
+     "residual_sd": 0.1,
+     "ratio": 2.351
+    },
+    "toa.net.diff": {
+     "period_years": 9.567,
+     "amplitude": 0.272,
+     "residual_sd": 0.565,
+     "ratio": 0.482
+    },
+    "rh437.60N_90N": {
+     "period_years": 11.792,
+     "amplitude": 0.00777,
+     "residual_sd": 0.012,
+     "ratio": 0.624
+    },
+    "rh437.90S_60S": {
+     "period_years": 12.184,
+     "amplitude": 0.00985,
+     "residual_sd": 0.017,
+     "ratio": 0.589
+    }
+   },
+   "what": "a sinusoid of free period on a straight trend, running yearly means of `base` over thirty years"
+  },
+  "range_over_years_1_to_10": {
+   "what": "largest less smallest of the running yearly mean over years 1 to 10",
+   "rows": {
+    "cell.diff": {
+     "design_corrected": 72.282,
+     "nofactors": 139.72,
+     "design": 65.871,
+     "base": 12.791,
+     "fixed": 9.45,
+     "damp_diffusion": 22.555,
+     "pbl_nonlocal": 16.65,
+     "cand": 14.15,
+     "dyn": 7.134
+    },
+    "jet.north": {
+     "design_corrected": 8.71,
+     "nofactors": 18.298,
+     "design": 16.344,
+     "base": 3.08,
+     "fixed": 1.198,
+     "damp_diffusion": 2.811,
+     "pbl_nonlocal": 3.179,
+     "cand": 4.904,
+     "dyn": 3.304
+    },
+    "jet.south": {
+     "design_corrected": 8.944,
+     "nofactors": 7.96,
+     "design": 8.953,
+     "base": 6.13,
+     "fixed": 1.059,
+     "damp_diffusion": 4.313,
+     "pbl_nonlocal": 4.518,
+     "cand": 5.486,
+     "dyn": 3.111
+    },
+    "wave.amp.n": {
+     "design_corrected": 15.895,
+     "nofactors": 14.955,
+     "design": 13.209,
+     "base": 4.062,
+     "fixed": 2.635,
+     "damp_diffusion": 7.062,
+     "pbl_nonlocal": 4.079,
+     "cand": 2.533,
+     "dyn": 1.42
+    },
+    "wave.amp.s": {
+     "design_corrected": 4.04,
+     "nofactors": 9.011,
+     "design": 8.155,
+     "base": 6.478,
+     "fixed": 2.812,
+     "damp_diffusion": 10.686,
+     "pbl_nonlocal": 7.476,
+     "cand": 4.648,
+     "dyn": 2.273
+    },
+    "eke.passing.n": {
+     "design_corrected": 4.621,
+     "nofactors": 6.05,
+     "design": 4.724,
+     "base": 0.434,
+     "fixed": 0.401,
+     "damp_diffusion": 1.331,
+     "pbl_nonlocal": 0.591,
+     "cand": 0.382,
+     "dyn": 0.198
+    },
+    "sst.diff": {
+     "design_corrected": 0.129,
+     "nofactors": 0.78,
+     "design": 0.56,
+     "base": 0.103,
+     "fixed": 0.24,
+     "damp_diffusion": 0.157,
+     "pbl_nonlocal": 0.109,
+     "cand": 0.142,
+     "dyn": 0.132
+    },
+    "mom.top2.diff": {
+     "design_corrected": 0.372,
+     "nofactors": 0.626,
+     "design": 0.4,
+     "base": 0.213,
+     "fixed": 0.112,
+     "damp_diffusion": 0.175,
+     "pbl_nonlocal": 0.206,
+     "cand": 0.146,
+     "dyn": 0.099
+    },
+    "mom.mid.diff": {
+     "design_corrected": 1.567,
+     "nofactors": 1.77,
+     "design": 1.421,
+     "base": 0.6,
+     "fixed": 0.276,
+     "damp_diffusion": 0.541,
+     "pbl_nonlocal": 0.689,
+     "cand": 0.347,
+     "dyn": 0.197
+    },
+    "mom.column.diff": {
+     "design_corrected": 2.627,
+     "nofactors": 3.313,
+     "design": 2.876,
+     "base": 0.921,
+     "fixed": 0.441,
+     "damp_diffusion": 0.89,
+     "pbl_nonlocal": 1.026,
+     "cand": 0.415,
+     "dyn": 0.336
+    },
+    "soilw.diff": {
+     "design_corrected": 0.048,
+     "nofactors": 0.085,
+     "design": 0.042,
+     "base": 0.018,
+     "fixed": 0.01,
+     "damp_diffusion": 0.014,
+     "pbl_nonlocal": 0.032,
+     "cand": 0.013,
+     "dyn": 0.025
+    },
+    "rh437.90S_60S": {
+     "design_corrected": 0.298,
+     "nofactors": 0.4,
+     "design": 0.413,
+     "base": 0.105,
+     "fixed": 0.05,
+     "damp_diffusion": 0.064,
+     "pbl_nonlocal": 0.065,
+     "cand": 0.118,
+     "dyn": 0.07
+    },
+    "rh437.60N_90N": {
+     "design_corrected": 0.324,
+     "nofactors": 0.266,
+     "design": 0.253,
+     "base": 0.07,
+     "fixed": 0.044,
+     "damp_diffusion": 0.077,
+     "pbl_nonlocal": 0.051,
+     "cand": 0.101,
+     "dyn": 0.06
+    },
+    "toa.net.diff": {
+     "design_corrected": 9.058,
+     "nofactors": 17.887,
+     "design": 5.82,
+     "base": 2.167,
+     "fixed": 1.716,
+     "damp_diffusion": 2.418,
+     "pbl_nonlocal": 2.955,
+     "cand": 1.8,
+     "dyn": 1.2
+    },
+    "cap.t_upper.diff": {
+     "design_corrected": 1.216,
+     "nofactors": 0.752,
+     "design": 0.759,
+     "base": 0.737,
+     "fixed": 0.23,
+     "damp_diffusion": 0.678,
+     "pbl_nonlocal": 0.784,
+     "cand": 0.544,
+     "dyn": 0.203
+    },
+    "ts.globe": {
+     "design_corrected": 1.171,
+     "nofactors": 6.639,
+     "design": 8.995,
+     "base": 2.655,
+     "fixed": 2.129,
+     "damp_diffusion": 1.832,
+     "pbl_nonlocal": 2.436,
+     "cand": 2.718,
+     "dyn": 2.192
+    }
+   }
+  },
+  "the_run_under_the_physics_step": {
+   "tag": "[calc] beyond the plan",
+   "lines_of_dyn": {
+    "wave.amp.n": {
+     "period_years": 1.1,
+     "amplitude": 1.147,
+     "sd": 1.109
+    },
+    "wave.amp.s": {
+     "period_years": 1.11,
+     "amplitude": 1.125,
+     "sd": 1.15
+    },
+    "cell.diff": {
+     "period_years": 1.01,
+     "amplitude": 8.201,
+     "sd": 6.988
+    },
+    "jet.north": {
+     "period_years": 1.02,
+     "amplitude": 0.736,
+     "sd": 0.79
+    },
+    "jet.south": {
+     "period_years": 1.02,
+     "amplitude": 0.898,
+     "sd": 0.9
+    },
+    "eke.passing.n": {
+     "period_years": 1.08,
+     "amplitude": 0.163,
+     "sd": 0.148
+    },
+    "rh437.60N_90N": {
+     "period_years": 1.02,
+     "amplitude": 0.026,
+     "sd": 0.026
+    },
+    "toa.net.diff": {
+     "period_years": 1.02,
+     "amplitude": 11.21,
+     "sd": 7.91
+    }
+   },
+   "same_band_in_base": {
+    "wave.amp.n": {
+     "period_years": 2.76,
+     "amplitude": 0.463,
+     "sd": 0.69
+    },
+    "wave.amp.s": {
+     "period_years": 6.0,
+     "amplitude": 1.52,
+     "sd": 1.369
+    },
+    "cell.diff": {
+     "period_years": 1.02,
+     "amplitude": 10.867,
+     "sd": 8.543
+    },
+    "jet.north": {
+     "period_years": 1.02,
+     "amplitude": 1.363,
+     "sd": 1.17
+    },
+    "jet.south": {
+     "period_years": 1.02,
+     "amplitude": 1.157,
+     "sd": 0.966
+    },
+    "eke.passing.n": {
+     "period_years": 2.3,
+     "amplitude": 0.041,
+     "sd": 0.088
+    },
+    "rh437.60N_90N": {
+     "period_years": 1.03,
+     "amplitude": 0.028,
+     "sd": 0.023
+    },
+    "toa.net.diff": {
+     "period_years": 1.02,
+     "amplitude": 11.629,
+     "sd": 8.214
+    }
+   },
+   "what": "the largest line between 0.6 and 6 years in the unsmoothed sixths of years 1 to 10; ten years part 1.10 from 1.02 years by less than their resolution"
+  }
+ },
+ "candidates": {
+  "tag": "[calc; int]",
+  "sea": "excluded as the swing's memory. Its contrast swings by 0.053 K (2.2 times its residual) and its uptake supplies -0.4% of the swing in the energy transport across the equator, of which the top's flux supplies 99.8%; the common part of its temperature and the global net flux show no swing at this period",
+  "upper_winds_as_a_store": "the zonal-mean angular momentum of the top two levels holds no memory here: its contrast holds 15% of the column's and stands 0.00 years behind the levels below, where the plan predicted 1.0 to 2.5 years; the flux across the equator at those levels and the transport from below each swing by 2.9 a year and cancel, over 80 times the friction's torque, so the store turns over in 0.03 years. The exclusion as written took a share under a tenth with a friction under a tenth of the tendency below; the share is 15% and the friction 8%, so the exclusion rests on the failed lag and the budget",
+  "upper_winds_as_the_damping": "kept, in another form than the plan's: the friction acts on the free wave. The eddies' kinetic energy poleward of 68 degrees lies 6 to 8% on the top level and 27 to 28% on the second over years 1 to 15, which gives the wave an e-folding of 12.9 years in the north and 11.7 in the south (14.6 and 13.7 over years 4 to 6), beside 15 to 16 years fitted on the free wave and 12.6 to 17.1 on the cells. The plan's own estimate, the friction on the zonal-mean momentum's shares, gives 23 years",
+  "middle_winds": "followers: the column's contrast swings by 1.10 against a flux across the equator of 1.39 a year into each hemisphere, a turnover of 0.4 years; the mean of the two hemispheres shows no swing. The column's budget keeps a remainder as large as its terms (the relief's pressure torque and what records of 71.5 hours miss), so its sources stay unread",
+  "soil_water": "a follower between 30 N and 60 N, the one band where the water and the land's evaporation both swing (0.020 m on 0.076 m; 0.16 mm/day on 1.15), in phase with each other and 0.5 years behind the rain; the water over the evaporation is 0.18 years. Between 60 N and 90 N both swing, 1.3 years apart; in the other bands one of the two shows no swing, and between 90 S and 60 S 76 to 100% of the land cells are dry",
+  "soil_heat": "excluded: the land's uptake supplies -0.6% of the swing in the transport, 0.02 W/m2",
+  "polar_vapour_and_cloud": "a link with a delay: the dryness of each cap at sigma 0.437 follows its hemisphere's cell by 0.64 years in the south and 0.68 in the north, and the clear sky's infrared contrast (3.6 W/m2) makes the top's flux contrast (3.0 W/m2), which the cells carry across the equator; the cloud's two effects show no swing in the hemispheres' contrast. The vapour column over the local rain is 7.5 years between 90 S and 60 S and 2.8 between 60 N and 90 N, where the rain is 0.1 to 0.3 mm/day and the air's motion renews the vapour",
+  "eddies": "the carriers of the memory and of the link, in a form the plan left out: the plan predicted their kinetic energy in phase with the jets and their momentum flux a quarter period ahead; the northern passing eddies' energy stands 2.2 years behind the cells' difference, the strongest swing of the table, and the convergence of their momentum flux at the northern jet stands in phase with the jet at 40 m/s a year, about twenty times the jet's tendency, so the jet's budget is a balance of large terms that these records leave open",
+  "geography": "the first excursion has one sign in design_corrected, nofactors and design: the southern cap dries and the northern jet weakens in years 6 to 9. By the two-part fit this sign follows from the angles of the two winds at the start, common to the three runs; the Sun-following part differs between the poles (12.6 m/s at 86 N, 1.2 m/s at 86 S), which the geography may set and which is unread",
+  "air_heat_and_vapour": "excluded as a store: its storage supplies 1.2% of the swing in the transport",
+  "drifting_base_state": "the three cycles keep one period within the fit's sensitivity (10.0 to 10.2 years); in nofactors and design, which cool, the free wave of the first ten years is 6.0 to 11.3 m/s beside 8.5 and 12.3 m/s in design_corrected, while the cells' range is 140 and 66 beside 72: the wave is no larger there, and the cells' response to it in nofactors is twice as large"
+ },
+ "open": {
+  "tag": "[int]",
+  "items": [
+   "whether the wave's heat flux into the cap or its momentum flux on the jet carries the link to the cells: both follow the wave's angle to the Sun, and the records of 71.5 hours leave the jet's budget unclosed",
+   "what in the corrected diffusion with the nonlocal boundary layer changes the Sun-following wave from 6 to 13 m/s at the north pole and from 8 to 1 m/s at the south, and so leaves a free wave four times the baseline's; the diffusion alone gives 3.2 and 5.3 m/s of free wave, the boundary layer alone 2.1 and 3.5, the baseline 1.9 and 3.1",
+   "what keeps the free wave of `base` at 1.7 to 2.5 m/s through thirty years against a friction that would halve it in about ten",
+   "why the free wave circles in 1,429.2 to 1,429.4 steps in design_corrected and 1,430.5 to 1,431.1 in `base` where the frame turns in 1,430",
+   "how the cells respond to the same beat at the orbit's year under the physics' step with the three settings: `dyn` holds the baseline's damping and boundary layer alone",
+   "the column's angular momentum budget, whose remainder equals its terms"
+  ]
+ },
+ "experiments_described_and_waiting": {
+  "tag": "[prop] described alone; every model run waits on the author's word and none is proposed as a next step",
+  "the_clock_by_the_dynamics_step": "design_corrected's inputs with NDYNSTEP = 1 from the same start. Predicted: the part of the polar wave that drifts once in 9.4 years is absent, the ten-year swing with it, and the cells' difference keeps the orbit's year alone. Ten model years take about 45 minutes on 4 processes and 2.9 GB, thirty about 2.1 hours and 8.6 GB (the run's own record). The step also shortens the air's day by 8%, sized at 0.5 K on the baseline (A14)",
+  "the_clock_by_the_sun": "design_corrected's inputs with NSUNCLOCK = 1, one turn of the Sun a model day, which holds the Sun still in the dynamics' frame under PlaSim's step. Predicted: no swing; the free wave keeps one angle to the Sun and the cells one asymmetry while the friction takes the wave. Same cost. It isolates the beat without a change of the dynamics' step, and its Sun runs 0.9% slow",
+  "the_decay": "design_corrected with the top friction's two times halved or doubled. Predicted: the swing's e-folding moves from 13 years toward 6.5 or 26, with the period kept. Thirty years, 2.1 hours and 8.6 GB",
+  "the_link": "years 2 to 7 of design_corrected run again with records of 13 steps, so that the eddies' fluxes within 71.5 hours and the jet's budget close: about 30 minutes on 4 processes and about 8 GB",
+  "the_sea": "design_corrected over a sea held at its own monthly means. Predicted: the swing unchanged. Ten years, 45 minutes; the budget already excludes the sea, so this run would add little"
+ },
+ "departures_from_the_plan": [
+  "the readings of the polar wave (its Fourier coefficients, its two lines, its two parts, the friction on it) and of the runs dyn, both, damp, damp_friction and cand were made after the phases were seen; they are tagged as beyond the plan wherever they stand",
+  "the rising branch takes the circulation reading's rule in place of the first one written here (`integrity`)",
+  "the sea's yearly budget takes the temperature between the records at each year's end; the first form missed the bound by 0.003 W/m2 in the south",
+  "the first departure of an index counts where it holds for three successive sixths, a condition the plan left unstated",
+  "the budget-constrained model of two stores was left unbuilt: the budgets left no pair of stores standing, and the two-part fit of the wave takes its place",
+  "the eddies' momentum budget at the jets was left at its eddy term and the jet's tendency; the mean circulation's advection was left uncomputed, and the candidate is reported as undecided on that link",
+  "the reduced output takes 1.3 GB on each machine, above the plan's 1 GB"
+ ],
+ "limits": [
+  "one realization of each run; three cycles of a fading swing on a state that warms 2.8 K",
+  "records are means over 71.5 hours: waves that pass in less are missed, and each flux of the eddies is a lower bound",
+  "the two parts of the wave are fitted with a steady Sun-following part, while the jets that shape it change through the swing; the residual of the fit is 2.2 to 2.6 m/s on parts of 12 to 16 m/s",
+  "the run under the physics' step covers ten years on the baseline's settings; no stored run holds the three settings under that step",
+  "the clear sky's fluxes are single steps (C29), the humidity a held field read by the lab's rule (A10), the relative humidity reckoned over liquid (B20)",
+  "the statement on Terluna's runs rests on the two settings they share with these; their output is unread here"
+ ],
+ "what_follows": {
+  "tag": "[int; prop]",
+  "for_the_lab": "the ten-year period belongs to the pairing of PlaSim's dynamics step (A14, NDYNSTEP = 0) with the synodic clock of patch 04, both in force in the Open Moon's study and in every run read here but `dyn` and `both`. Terluna's design case carries the same clock (models/exoplasim/README.md) under PlaSim's own step, so the same beat is expected in its runs, whose output is unread here. Under the physics' step the same free wave meets the Sun once an orbit, the period nature gives. The three settings of 30 November 2026 raise the free wave and the cells' response to it; they set neither the clock nor the memory. The decision on those settings and on the dynamics' step for the design run is the author's; the stored output supports reading the swing, the southern drying of sections 31 and 32 and the jet's collapse in nofactors and design as responses to a beat that the physics' step would move to one year"
+ },
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json and the laptop",
+  "compute_machine": "three reading jobs of one process at nice 10 (zonal means, wave coefficients, the runs beyond the plan), each under a minute and about 2.5 minutes together, with the machine's load between 0.3 and 4.3 of 32 threads beside another session's readings; 1.3 GB written under agents/oscillator_hunt/ of its store; no file outside that folder written, changed or removed",
+  "laptop": "the fits and budgets, seconds each, on the reduced files copied to agents/oscillator_hunt/ of the research drive (1.3 GB)"
+ },
+ "scripts": {
+  "where": "agents/oscillator_hunt/scripts on the research drive and on the compute machine's store",
+  "sha256": {
+   "budgets.py": "909fedc96c684cf510cae89ff865d3a794b80db5d7e378101dc4734c8fd16879",
+   "build_indices.py": "4d1674669f5375162e25b3d26c649bae2ed2a43e076221bb37ef78434f8cecb9",
+   "check_sample.py": "96e81a19aad94380cfaae61c09daab956225875b4f5a7e357756a3d908855a5c",
+   "checks.py": "55f4cfaf5e4230a24ed282711e2968969d9be1ddca9457ac3a3e9c5238aa96fb",
+   "cross_checks.py": "ee34ffd960667516b40eb7f65cb18bbeb5031f3c852fbf57f2cfb4156ebe183e",
+   "linear_model.py": "d83bd4c316b7358dd7badf737d5c38e16fa065f19ed23790c7dd27648eaef3c5",
+   "list_codes.py": "308652f4eef9c4d3d405c64c100178ef043509d6e86155f3339f413b16eee919",
+   "make_record.py": "440783a390b39966587b1e821038bb0f8e5882f3b2f487d705503156df5a4bdb",
+   "osc.py": "cd426b56d9a5f51a3a64a6e96bcf58baba42aef597fdf64dcb241cba9326a5ec",
+   "phases.py": "1af301d8548e053ad929e01494897cad28e315da7ffeb0a323f701966ef5a5e0",
+   "reduce_records.py": "9e4f2df8c3499ed10969cbd79cfb2b74b6ca924bfa5e8ef1274999fa0b87dbc4",
+   "reduce_waves.py": "a20c85717f00ccc28774688bc1ac2b6c6d58a7e6cd608728a23e076d7036940b",
+   "spectral_circ.py": "7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0",
+   "wave_indices.py": "23ff42f9cd82bcd3e8c216bb06d911fc574ba190a12e890eac4b0a8e64c404f0",
+   "wave_link.py": "2d179efc8956e5c7f43353893d007a2b19a43642ae19c2595b89e2c2eeef7276",
+   "waves.py": "94cc8db9050964dfad74945f159028a13258e6bf5184a7e62aedfeec40b947d7",
+   "reduce_all.sh": "970c03927c3eac1a193fda8f1a9222f27ae0d95e8f79f2d0beed10c336a50a2a",
+   "reduce_more.sh": "0fcf72979d3a9cea90417a10dc7d5dcdb9df45516ae36613a551f5c01dce9c94",
+   "reduce_waves_all.sh": "377e7dcbe7efe86b2e4c252ea9cc47bca9afb11c9968f9c9435829ed28ee6a9f"
+  },
+  "reused": "spectral_circ.py of agents/nofactors_circulation, unchanged, for the synthesis; the lab's python at agents/design_without_factors/checkout for the records"
+ }
+}

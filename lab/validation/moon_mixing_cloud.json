@@ -1,0 +1,4215 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "why the lunar cloud cover falls with the parcel's mixing where Earth's rises: the lunar pair (the twin runs' base and its twin with EPS_BM 2.1 on four steps) and the Earth pair on the corrected control (undiluted and 2.1 on four steps), each read by level, latitude, hour of the lunar day and the scheme's activity, in the fast response and over years 6 to 10, beside the cloud rules of the patched source",
+ "made": "2026-12-02",
+ "made_by": "scripts kept on the research drive (agents/mixing_cloud/scripts: codes.py, reduce_cloud.py, read_cloud.py, digest.py, make_record.py), run on the compute machine on the four runs' raw output",
+ "evidence": "calculations on the output of four existing runs, one realization each, under rules fixed before any reading by level, latitude, hour or record, with three amendments made after the first readings and marked as such; a reading of the patched source; no model run",
+ "rules": "# The cloud's answer to the parcel's mixing on the Moon and on Earth: rules fixed 2026-12-02, before any reading by level, latitude, hour or record was computed\n\n**The question.** With `EPS_BM` at 2.1 per e-folding of pressure on four steps, cloud cover falls on the lunar run and\nrises on the Earth control. Which levels, latitudes and hours of the lunar day carry the lunar fall and the gain in\nabsorbed sunlight, which rule of the cloud code produces them, and does the lunar sign belong to the Moon's physics or\nto settings fitted with an undiluted parcel?\n\n**State of knowledge as these rules are written.** Read so far: sections 8 to 10 of `lab/design/gap_series.md` and\n`lab/validation/moon_parcel_mixing.json` (yearly and five-year global means, the raining columns' profiles), the four\nruns' namelists and lists of output codes, and the cloud routines of the build's patched source (`mkclouds`, the\nflags `icclev` and `icctot` of the two convection schemes, the cloud's optical path in `radmod.f90`). No reading of\ncloud by level, latitude or hour, no reading of a single record of year 1, and no clear-sky field of any of the four\nruns has been computed or seen. No model run is made here.\n\n## The runs (read in place on the compute machine)\n\n| Name here | Folder under `agents/` | World | Levels | Records a year | `EPS_BM`, `NSUB_BM` |\n|---|---|---|---|---|---|\n| `base` | `twin_runs/runs/base` | Moon | 15 | 120 means of 71.5 h | 0, 1 |\n| `twin` | `mixing_settled/runs/moon_bm_210_n4` | Moon | 15 | 120 means of 71.5 h | 2.1, 4 |\n| `earth_000` | `earth_corrected/runs/earth_corr_bm_000_n1` | Earth | 10 | 365 daily means | 0, 1 |\n| `earth_210` | `earth_corrected/runs/earth_corr_bm_210_n4` | Earth | 10 | 365 daily means | 2.1, 4 |\n\nEvery difference is the run with the mixing less its undiluted partner. Years read: 1 and 6 to 10.\n\n## Fields and their evidence state\n\nWith `NLOWIO = 1` the cloud by level (code 162), the cloud water (161), the total cover (164), the rain (142, 143), the\nfluxes at the top (178, 179, 203), the surface temperature (139), the vapour path (230), the cosine of the solar\nheight (318) and the spectral temperature and pressure (130, 152) are means over each output interval. The spectral\nhumidity (133) is held at each interval's start, so its interval mean is the average of a record and the next, for\nrecords 1 to n−2 (the lab's rule for defect A10). The clear-sky codes (101 to 107) are snapshots of each interval's\nlast step. Relative humidity is computed here from the interval means of temperature, humidity and surface pressure by\n`mkclouds`' own saturation formula; it is a calculation on means and differs from the mean of the model's own\nrelative humidity.\n\n## Windows\n\n- **Years 6 to 10:** the mean of the five years, with the base's standard deviation (n − 1) of its five yearly values\n  as the yardstick of the earlier readings: an effect stands above two of them.\n- **The fast response:** the twin less the base over the leading whole lunar days of year 1 (ten records each)\n  through the last lunar day in which every record's global-mean surface temperature differs by at most 0.5 K between\n  the two runs. If a record of the first lunar day already exceeds 0.5 K, the window is that first day and the\n  excess is stated. On Earth the window is the leading days of year 1 by the same 0.5 K, cut to whole days and to at\n  most 30.\n- **The slow response:** the difference over years 6 to 10 less the fast response, the part that arrives with the\n  warming (on Earth, cooling) surface.\n\n## Readings\n\n1. **Global means** for each window: surface temperature, cloud cover (164), absorbed sunlight (178), reflected\n   sunlight (203), outgoing infrared (179), net at the top, rain and its convective part, vapour path; the clear-sky\n   absorbed sunlight and outgoing infrared (103, 104) and the cloud's radiative effect in sunlight and in infrared,\n   all-sky interval mean less clear-sky snapshot. On the Moon the snapshots sample ten positions of the Sun in each\n   lunar day; on Earth each snapshot is taken at one hour of the day, so the Earth pair's clear-sky values are read\n   as differences between two runs sampled alike.\n2. **By level:** cloud fraction (162), relative humidity, temperature, at each level; and three groups by the code's\n   own thresholds in σ: high (σ < 0.4, where the convection scheme may flag a top layer as cirrus), middle\n   (0.4 ≤ σ < 0.8) and low (σ ≥ 0.8). A group's cover is the random overlap of its layers' interval means at each\n   cell and record, 1 − Π(1 − cl), averaged afterwards; the same overlap of all layers is set beside code 164 to\n   show what the interval means lose.\n3. **By latitude:** three bands of |latitude| (0–30°, 30–60°, 60–90°), the hemispheres apart on Earth, for the\n   quantities of readings 1 and 2.\n4. **By hour of the lunar day:** each record is turned to the longitude of its Sun (`gcm_site.subsolar_longitude` on\n   code 318; the clear-sky snapshots by the same routine on code 103's sunlit side); the day side is |hour angle| < 90°\n   and the night side the rest, with the lab's four quarters (`plasim_column.quarter_of`) beside them. Lunar pair\n   only.\n5. **By the scheme's activity:** each cell and record is counted as convecting where its interval's convective rain\n   is at least 0.1 mm/day and as quiet below. The cover and each group's cover are summed over each class and divided\n   by the whole count, so that the two classes' contributions add to the mean exactly. By the code a step without\n   flagged layers holds stratiform cloud alone, so the quiet class's contribution is a lower bound on the stratiform\n   part of a change.\n6. **Earth's ice:** the cells where the sea-ice cover (210) of years 6 to 10 is at least 0.1 larger with the mixing,\n   and the cells that touch them; the share of the global rise in cloud cover that lies over the first and over\n   both.\n\n## Marks\n\n- **A level group, a band, a side of the day or a class carries a change** where its part exceeds half of the global\n  change in cloud cover (or in absorbed sunlight) and has its sign. Parts by band, side and class are area-weighted\n  and add exactly. Parts by level group come from a substitution on the means in the Sun's frame (latitude by hour\n  angle; latitude by longitude on Earth): the total clear share is taken as the product of the three groups' clear\n  shares, one group's value is replaced by the other run's, and the two orders are averaged; the remainder against\n  the change in code 164 is stated, and a remainder above a quarter of the change leaves the groups unranked.\n- **Cloud carries the gain in absorbed sunlight** where the change in the cloud's effect in sunlight exceeds half of\n  the change in absorbed sunlight. **The share of the warming that comes through cloud** is given in two forms and\n  no single number is drawn from them where they disagree: in the fast response, the change in the cloud's net effect\n  (sunlight and infrared) over the change in the net flux at the top; over years 6 to 10, the same ratio in sunlight\n  alone and in the net.\n- **The fast response carries the cloud change** where it has the sign of the change of years 6 to 10 and more than\n  half its size.\n- **Physics or setting.** The sign counts as *following the mixing itself* where the fast responses of both worlds\n  have one sign in cloud cover and in the cloud's effect in sunlight; the two worlds then part in the slow response,\n  and the reading says through what (ice, the surface's warming, the infrared). It counts as *open to a setting*\n  where the rule of the code that produces more than half of the lunar change holds a value the lab set or fitted\n  for the Moon on runs with an undiluted parcel, and each such value is named with the run it was fitted on. Where\n  both hold, both are stated. These files can show which rule and which setting are involved; whether another value\n  of the setting reverses the sign takes a run, and the cheapest such runs are proposed and left unstarted.\n\n## Limits stated beforehand\n\nOne realization of each run; ten years with both lunar runs still warming and the Earth pair unsettled; means over\n71.5 hours on the Moon and over a day on Earth, so the hour of the lunar day is resolved in ten positions and Earth's\nhour of day is left out; clear-sky fields as snapshots; relative humidity from means; group covers by random overlap\nof means. The fast window holds one to a few lunar days of one realization, during which the land answers the Sun\nwithin the window while the sea holds its temperature. Nothing here is a statement about the Moon's real climate.\n\n## Amendments, 2026-12-02, after the first readings were seen\n\nWritten after `readings.json` was first computed and its digests of both worlds were read (the global, level, band,\nhour and class differences of the fast window and of years 6 to 10). The readings and marks above stay as they are;\neach amendment adds a reading.\n\n1. **A second, shorter fast window on the Moon.** The lunar surfaces part by more than 0.5 K inside the first lunar\n   day (the fifth of its ten records; 1.49 K at the tenth), so by the rule above the fast window is the first lunar\n   day, with that excess stated. Beside it the leading records whose global-mean surface temperatures agree within\n   0.5 K are read by the same routines (records 1 to 4, 286 hours), each turned to its Sun. The four records put four\n   of the ten positions of the Sun over the geography, and the first record's humidity mean is unknown, so the\n   window's relative humidity comes from three records. No reading of these four records had been made when this\n   was written.\n2. **The level groups' parts of the gain in absorbed sunlight,** by a fit: across the sunlit cells of the mean\n   fields (the Sun's frame on the Moon, the map on Earth; cells with a mean insolation of at least 50 W/m²) the\n   change in the planetary albedo, reflected over incoming sunlight, is fitted by least squares, weighted by\n   insolation, on the changes in the three groups' covers (on Earth also on the change in sea-ice cover). A group's\n   part of the change in absorbed sunlight is minus the sum of insolation times its coefficient times its change in\n   cover; the fit's remainder is stated. It is a statistical attribution on one pair of mean fields.\n3. **Each class's part split in two:** the change in a class's share of the cells and records times the mean cover\n   inside the class (the two runs' average), and the class's mean share times the change of the cover inside it. The\n   four terms add to the change in cover.\n",
+ "rules_sha256": "904767cf4b5068eb684e73d98ac443762029b9e79373deff9c0dddafb7149cb9",
+ "rules_sha256_before_the_amendments": "633626d1643d5685d9558e2325ad6292d3fdf4e8c511c378783e55bc7508c7d8",
+ "runs": {
+  "base": "the twin runs' base (agents/twin_runs/runs/base): the Moon, fifteen levels, EPS_BM 0, NSUB_BM 1, 120 means of 71.5 h a year",
+  "twin": "the lunar twin (agents/mixing_settled/runs/moon_bm_210_n4): the base with EPS_BM 2.1 and NSUB_BM 4",
+  "earth_000": "agents/earth_corrected/runs/earth_corr_bm_000_n1: the corrected Earth control under simplified Betts-Miller, ten levels, EPS_BM 0, NSUB_BM 1, daily means",
+  "earth_210": "agents/earth_corrected/runs/earth_corr_bm_210_n4: the same with EPS_BM 2.1 and NSUB_BM 4",
+  "build": "the lunar pair shares the executable of build 61b9513fa4fc3c43, patches 01 to 23 of the lab's series",
+  "years_read": [
+   1,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ "fields": "with NLOWIO 1 the cloud by level (162), the total cover (164), the rain (142, 143), the fluxes at the top (178, 179, 203), the surface temperature (139), the vapour path (230), the cosine of the solar height (318) and the spectral temperature and pressure are interval means; the spectral humidity is held at each interval's start and averaged with the next record (defect A10); the clear-sky codes (103, 104) are snapshots of each interval's last step; relative humidity is computed here from the means by mkclouds' saturation formula",
+ "code": {
+  "source": "rainmod.f90 and radmod.f90 of the build's patched source (ExoPlaSim 3.4.2 with patches 01 to 23)",
+  "stratiform": "mkclouds gives each layer the cover ((rh (1 - convective cover) - rcrit) / (1 - rcrit))^2, zero below rcrit, with rcrit = max(0.85, sigma, 1 - sigma) set in rainini: 0.96 and 0.88 in the two top layers of the fifteen, 0.85 from sigma 0.21 to 0.82, and 0.855, 0.889, 0.924, 0.954, 0.977 and 0.994 in the six lowest; RCRIT is a namelist entry, and the lab leaves PlaSim's profile (surface_cloud_rcrit 0)",
+  "convective": "the scheme flags a layer where it removes vapour (zdqr < 0) between the parcel's top and the lowest level, and the top layer as cirrus where sigma < 0.4; mkclouds takes a total convective cover of 0.245 + 0.125 ln(convective rain in mm per CONVDAY), held within 0.05 and 0.8, spreads it over the flagged layers by random overlap and adds 2 (cover - 0.3) to the cirrus layer where the cover reaches 0.3",
+  "water_and_optics": "the cloud water of a layer is CCM3's profile 0.00021 exp(-z/h) with h = 700 ln(1 + vapour path), heights and vapour path counted at CWGREF and the water scaled by CWSCALE; swr takes the optical depth 2 log10(water path + 1.5)^3.9 of each cloudy layer, Ebert and Curry's ice optics below TICEOPT, and lwr the transmissivity exp(-1.66 x 0.1 x water path); none of these reads the convection scheme, so the mixing reaches the water inside a cloud through the vapour path and the temperature; the output holds the mean cloud water of each level, which is zero where a layer is clear and so follows the cover as well",
+  "mixing": "the parcel mixes in the share 1 - exp(-EPS_BM x d ln p) of the surrounding air in each of NSUB_BM steps of a layer; the scheme relaxes temperature toward the parcel's and vapour toward RH_BM of the saturation at the parcel's temperature, from the lowest level to the last level through which the parcel stays buoyant, and hands a column to the shallow scheme where the parcel's cloud spans less than DSIGDEEP_BM of the surface pressure: a mixing parcel is colder aloft, tops out lower and passes the depth test in fewer columns"
+ },
+ "settings": [
+  {
+   "setting": "cloud_water = earth_path (patch 02)",
+   "value": "CWGREF 9.80665 m/s2, CWSCALE 0.1656",
+   "kind": "chosen by rule: Earth's in-cloud water path at each pressure",
+   "fitted_on": "no run",
+   "bears_on": "the cloud's water path and optics; the cover rules read neither"
+  },
+  {
+   "setting": "convective_day_s (patch 03)",
+   "value": "CONVDAY 86,400 s",
+   "kind": "chosen by rule",
+   "fitted_on": "no run",
+   "bears_on": "the convective cover, by a constant added to every raining column"
+  },
+  {
+   "setting": "surface_cloud_rcrit",
+   "value": "0: PlaSim's profile max(0.85, sigma, 1 - sigma)",
+   "kind": "PlaSim's constant, laid on Earth's sigma",
+   "fitted_on": "no lunar run",
+   "bears_on": "the stratiform cover of every layer; 0.954 to 0.994 in the lowest three lunar layers"
+  },
+  {
+   "setting": "ice_optics (patches 10, 11)",
+   "value": "NICEOPT 1, TICEOPT 235.15 K, ZICEW from the light at the top of the air",
+   "kind": "general repair",
+   "fitted_on": "no run",
+   "bears_on": "the optics of cloud colder than 235.15 K"
+  },
+  {
+   "setting": "cold_cloud (patch 26)",
+   "value": "absent: the base's build ends at patch 23, so ZICEWF and ZICERF are 1 by construction",
+   "kind": "calibration, Terluna's, from slabs of rising air at the temperatures of its run A28R_301k_s0897",
+   "fitted_on": "a run with an undiluted parcel; the base predates it",
+   "bears_on": "nothing in this pair"
+  },
+  {
+   "setting": "twilight_clear_share, twilight_counted_once (patches 15, 16)",
+   "value": "NTWLCLEAR 1, NTWLZERO 1",
+   "kind": "repairs of patch 07",
+   "fitted_on": "no run",
+   "bears_on": "the twilight under cloud"
+  },
+  {
+   "setting": "Betts-Miller reference and tests (patches 18 to 20)",
+   "value": "RH_BM 0.7, TAU_BM 7,200 s, DSIGDEEP_BM 0.1645, NSHCAP_BM 1",
+   "kind": "Frierson's Earth values and Terluna's 200 hPa as a share of 1,216 hPa",
+   "fitted_on": "chosen with an undiluted parcel",
+   "bears_on": "the humidity the scheme relaxes to and the count of deep columns, on both worlds alike (the Earth pair holds 0.7, 7,200 s and 0.1974)"
+  },
+  {
+   "setting": "shortwave, water continuum, gas bands, longwave correction, curved-air ledger",
+   "value": "RAYSCALE 2.237, SWH2OSCALE 1.292, TH2OC 0.004, ZGASQ and ZGASW, NLWCORR 1 with lwcorr.dat, twilight.dat",
+   "kind": "calibrations, Terluna's",
+   "fitted_on": "columns and states of Terluna's runs, which held an undiluted parcel; TH2OC by hand trials on cloud-free columns",
+   "bears_on": "the clear-sky fluxes, which change by +0.01 W/m2 in sunlight and carry the infrared's answer to the warmer surface"
+  },
+  {
+   "setting": "sunlight scale",
+   "value": "GSOL0 1,159.48 W/m2",
+   "kind": "calibration: the scale at which Terluna's design run holds 301 K",
+   "fitted_on": "Terluna's design run, an undiluted parcel",
+   "bears_on": "the climate in which the mixing acts"
+  },
+  {
+   "setting": "rain from drop sizes (patch 14)",
+   "value": "NEVAPPREC 2, RDROP_WARM 0.439 mm, RDROP_MELT 2.95 mm",
+   "kind": "calibration on Terluna's CM1 sea box and McSnow run",
+   "fitted_on": "boxes forced by runs with an undiluted parcel",
+   "bears_on": "the evaporation of rain into the air below cloud, and so the low air's humidity"
+  }
+ ],
+ "moon": {
+  "sigma": [
+   0.0383,
+   0.1191,
+   0.2109,
+   0.3169,
+   0.4368,
+   0.5668,
+   0.6858,
+   0.768,
+   0.8181,
+   0.8549,
+   0.8891,
+   0.9238,
+   0.9538,
+   0.9775,
+   0.9942
+  ],
+  "height_km_at_the_sea_site_in_the_base": [
+   132.5,
+   96.5,
+   74.8,
+   57.3,
+   42.3,
+   29.5,
+   19.9,
+   14.1,
+   10.8,
+   8.4,
+   6.4,
+   4.3,
+   2.6,
+   1.2,
+   0.3
+  ],
+  "level_groups": "high: sigma < 0.4 (four levels, 57 km and above); middle: 0.4 to 0.8 (four, 14 to 42 km); low: 0.8 and above (seven, 11 km and below)",
+  "fast_window": {
+   "surface_difference_k_by_record_of_year_1": [
+    0.07,
+    0.196,
+    0.356,
+    0.49,
+    0.647,
+    0.815,
+    0.933,
+    1.133,
+    1.345,
+    1.494,
+    1.379,
+    1.325,
+    1.427,
+    1.444,
+    1.358,
+    1.468,
+    1.386,
+    1.456,
+    1.503,
+    1.483,
+    1.412,
+    1.475,
+    1.5,
+    1.529,
+    1.518,
+    1.498,
+    1.351,
+    1.397,
+    1.483,
+    1.565,
+    1.509,
+    1.486,
+    1.532,
+    1.551,
+    1.585,
+    1.497,
+    1.455,
+    1.523,
+    1.615,
+    1.654
+   ],
+   "by_the_rule": "the first lunar day, ten records, in which the surfaces part by up to 1.49 K",
+   "leading_records_within_half_a_kelvin": 4,
+   "by_amendment_1": "records 1 to 4, 286 hours, the surfaces within 0.49 K"
+  },
+  "leading_four_records": {
+   "global_means": {
+    "surface_k": {
+     "undiluted": 301.0155,
+     "mixing": 301.2934,
+     "difference": 0.2779
+    },
+    "cloud_cover": {
+     "undiluted": 0.3891,
+     "mixing": 0.3834,
+     "difference": -0.0057
+    },
+    "high_cover": {
+     "undiluted": 0.3326,
+     "mixing": 0.3239,
+     "difference": -0.0087
+    },
+    "middle_cover": {
+     "undiluted": 0.0285,
+     "mixing": 0.0415,
+     "difference": 0.0131
+    },
+    "low_cover": {
+     "undiluted": 0.0999,
+     "mixing": 0.0803,
+     "difference": -0.0196
+    },
+    "absorbed_sunlight_w_m2": {
+     "undiluted": 198.8057,
+     "mixing": 200.607,
+     "difference": 1.8013
+    },
+    "outgoing_infrared_w_m2": {
+     "undiluted": 204.9805,
+     "mixing": 205.5376,
+     "difference": 0.5571
+    },
+    "net_top_w_m2": {
+     "undiluted": -6.1747,
+     "mixing": -4.9305,
+     "difference": 1.2442
+    },
+    "clear_sky_absorbed_sunlight_w_m2": {
+     "undiluted": 224.8205,
+     "mixing": 224.787,
+     "difference": -0.0335
+    },
+    "clear_sky_outgoing_infrared_w_m2": {
+     "undiluted": 226.1259,
+     "mixing": 226.346,
+     "difference": 0.22
+    },
+    "cloud_effect_sunlight_w_m2": {
+     "undiluted": -26.0148,
+     "mixing": -24.18,
+     "difference": 1.8348
+    },
+    "cloud_effect_infrared_w_m2": {
+     "undiluted": 21.1455,
+     "mixing": 20.8084,
+     "difference": -0.3371
+    },
+    "cloud_effect_net_w_m2": {
+     "undiluted": -4.8693,
+     "mixing": -3.3716,
+     "difference": 1.4977
+    },
+    "clear_sky_net_w_m2": {
+     "undiluted": -1.3055,
+     "mixing": -1.5589,
+     "difference": -0.2535
+    },
+    "rain_mm_day": {
+     "undiluted": 2.7116,
+     "mixing": 3.6014,
+     "difference": 0.8899
+    },
+    "convective_rain_mm_day": {
+     "undiluted": 2.2276,
+     "mixing": 3.1177,
+     "difference": 0.8901
+    },
+    "vapour_kg_m2": {
+     "undiluted": 292.581,
+     "mixing": 288.487,
+     "difference": -4.094
+    },
+    "convecting_share_of_cells_and_records": {
+     "undiluted": 0.1986,
+     "mixing": 0.0851,
+     "difference": -0.1136
+    }
+   },
+   "by_level": {
+    "cl": {
+     "undiluted": [
+      0.0597,
+      0.1545,
+      0.1236,
+      0.0566,
+      0.0151,
+      0.0014,
+      0.0027,
+      0.0106,
+      0.0311,
+      0.0396,
+      0.0289,
+      0.0195,
+      0.0082,
+      0.0029,
+      0.0022
+     ],
+     "difference": [
+      0.0003,
+      0.0001,
+      -0.0075,
+      -0.0117,
+      -0.0004,
+      0.0024,
+      0.0092,
+      0.0046,
+      -0.0085,
+      -0.0126,
+      -0.0072,
+      -0.0024,
+      0.0029,
+      0.0015,
+      0.0002
+     ]
+    },
+    "rh": {
+     "undiluted": [
+      0.369,
+      0.5029,
+      0.5086,
+      0.5378,
+      0.602,
+      0.623,
+      0.6394,
+      0.6473,
+      0.6619,
+      0.6605,
+      0.6648,
+      0.6865,
+      0.688,
+      0.6796,
+      0.6953
+     ],
+     "difference": [
+      -0.0056,
+      -0.0095,
+      -0.01,
+      0.0159,
+      0.0287,
+      -0.0087,
+      -0.0384,
+      -0.0642,
+      -0.0776,
+      -0.0821,
+      -0.0848,
+      -0.0529,
+      -0.0204,
+      0.0008,
+      0.0065
+     ]
+    },
+    "temperature_difference_k": [
+     0.0144,
+     -0.0011,
+     -0.2986,
+     -0.5974,
+     -0.5263,
+     0.0456,
+     0.7498,
+     0.9843,
+     0.9833,
+     0.9717,
+     0.9729,
+     0.7504,
+     0.5559,
+     0.4143,
+     0.3711
+    ]
+   },
+   "parts_of_the_global_difference": {
+    "lat_0_30": {
+     "area_share": 0.4648,
+     "cloud_cover": -0.0019,
+     "high_cover": -0.0096,
+     "low_cover": -0.0036,
+     "absorbed_sunlight_w_m2": 0.6488,
+     "cloud_effect_sunlight_w_m2": 0.6357,
+     "outgoing_infrared_w_m2": 0.5216
+    },
+    "lat_30_60": {
+     "area_share": 0.4094,
+     "cloud_cover": -0.0078,
+     "high_cover": -0.0036,
+     "low_cover": -0.0143,
+     "absorbed_sunlight_w_m2": 1.2154,
+     "cloud_effect_sunlight_w_m2": 1.2509,
+     "outgoing_infrared_w_m2": 0.3347
+    },
+    "lat_60_90": {
+     "area_share": 0.1258,
+     "cloud_cover": 0.004,
+     "high_cover": 0.0044,
+     "low_cover": -0.0017,
+     "absorbed_sunlight_w_m2": -0.0629,
+     "cloud_effect_sunlight_w_m2": -0.0518,
+     "outgoing_infrared_w_m2": -0.2992
+    },
+    "day": {
+     "area_share": 0.4844,
+     "cloud_cover": -0.0073,
+     "high_cover": -0.0083,
+     "low_cover": -0.0193,
+     "absorbed_sunlight_w_m2": 1.8455,
+     "cloud_effect_sunlight_w_m2": 1.8789,
+     "outgoing_infrared_w_m2": 0.3656
+    },
+    "night": {
+     "area_share": 0.5156,
+     "cloud_cover": 0.0017,
+     "high_cover": -0.0004,
+     "low_cover": -0.0002,
+     "absorbed_sunlight_w_m2": -0.0442,
+     "cloud_effect_sunlight_w_m2": -0.0441,
+     "outgoing_infrared_w_m2": 0.1916
+    },
+    "morning": {
+     "area_share": 0.25,
+     "cloud_cover": 0.0023,
+     "high_cover": 0.0058,
+     "low_cover": -0.0086,
+     "absorbed_sunlight_w_m2": 0.7071,
+     "cloud_effect_sunlight_w_m2": 0.7624,
+     "outgoing_infrared_w_m2": -0.4178
+    },
+    "afternoon": {
+     "area_share": 0.25,
+     "cloud_cover": -0.009,
+     "high_cover": -0.0134,
+     "low_cover": -0.0109,
+     "absorbed_sunlight_w_m2": 1.1127,
+     "cloud_effect_sunlight_w_m2": 1.0908,
+     "outgoing_infrared_w_m2": 0.7355
+    },
+    "evening": {
+     "area_share": 0.25,
+     "cloud_cover": -0.0019,
+     "high_cover": -0.0044,
+     "low_cover": -0.0,
+     "absorbed_sunlight_w_m2": 0.0454,
+     "cloud_effect_sunlight_w_m2": 0.0454,
+     "outgoing_infrared_w_m2": 0.3455
+    },
+    "after_midnight": {
+     "area_share": 0.25,
+     "cloud_cover": 0.003,
+     "high_cover": 0.0032,
+     "low_cover": -0.0001,
+     "absorbed_sunlight_w_m2": -0.0638,
+     "cloud_effect_sunlight_w_m2": -0.0638,
+     "outgoing_infrared_w_m2": -0.106
+    }
+   },
+   "by_level_difference_of_cover": {
+    "lat_0_30": [
+     0.0036,
+     0.0023,
+     -0.0157,
+     -0.0316,
+     -0.0043,
+     0.0035,
+     0.0159,
+     0.0116,
+     -0.0031,
+     -0.0077,
+     -0.0059,
+     -0.0021,
+     0.0044,
+     0.003,
+     0.0004
+    ],
+    "lat_30_60": [
+     -0.0047,
+     -0.0049,
+     -0.0058,
+     0.0013,
+     0.0027,
+     0.002,
+     0.0043,
+     -0.0019,
+     -0.016,
+     -0.0196,
+     -0.0102,
+     -0.0034,
+     0.0021,
+     0.0001,
+     0.0001
+    ],
+    "lat_60_90": [
+     0.004,
+     0.0083,
+     0.0169,
+     0.0197,
+     0.0042,
+     -0.0001,
+     0.0006,
+     0.0003,
+     -0.0041,
+     -0.0078,
+     -0.002,
+     -0.0001,
+     -0.0001,
+     -0.0,
+     -0.0
+    ],
+    "day": [
+     0.0028,
+     0.001,
+     -0.0185,
+     -0.0211,
+     -0.0023,
+     0.0047,
+     0.0174,
+     0.0089,
+     -0.0157,
+     -0.0224,
+     -0.0107,
+     -0.0055,
+     0.0004,
+     0.0017,
+     0.0003
+    ],
+    "night": [
+     -0.0021,
+     -0.0008,
+     0.0028,
+     -0.0029,
+     0.0014,
+     0.0003,
+     0.0015,
+     0.0006,
+     -0.0017,
+     -0.0034,
+     -0.0039,
+     0.0005,
+     0.0052,
+     0.0013,
+     0.0001
+    ],
+    "morning": [
+     0.003,
+     0.0105,
+     0.0051,
+     0.0082,
+     0.0017,
+     -0.0004,
+     0.0022,
+     -0.0014,
+     -0.0137,
+     -0.0182,
+     -0.0078,
+     -0.0042,
+     0.0038,
+     0.0017,
+     0.0003
+    ],
+    "afternoon": [
+     0.0029,
+     -0.0065,
+     -0.0405,
+     -0.0485,
+     -0.0061,
+     0.0094,
+     0.0316,
+     0.0188,
+     -0.0168,
+     -0.0252,
+     -0.013,
+     -0.007,
+     -0.0028,
+     0.0015,
+     0.0004
+    ],
+    "evening": [
+     -0.0029,
+     0.0044,
+     -0.0136,
+     -0.014,
+     0.0017,
+     0.0009,
+     0.0033,
+     0.0014,
+     -0.0034,
+     -0.0075,
+     -0.006,
+     0.0024,
+     0.0083,
+     0.003,
+     0.0006
+    ],
+    "after_midnight": [
+     -0.0019,
+     -0.0079,
+     0.0188,
+     0.0075,
+     0.0011,
+     -0.0002,
+     -0.0002,
+     -0.0002,
+     -0.0001,
+     0.0005,
+     -0.0019,
+     -0.0007,
+     0.0023,
+     -0.0003,
+     -0.0003
+    ]
+   },
+   "by_level_difference_of_relative_humidity": {
+    "lat_0_30": [
+     0.0142,
+     -0.0177,
+     -0.0154,
+     -0.0085,
+     0.0093,
+     -0.0117,
+     -0.0347,
+     -0.0565,
+     -0.0637,
+     -0.0661,
+     -0.0711,
+     -0.0386,
+     -0.0057,
+     0.0173,
+     0.0182
+    ],
+    "lat_30_60": [
+     -0.0232,
+     -0.0017,
+     -0.0251,
+     0.0344,
+     0.0405,
+     -0.0085,
+     -0.0423,
+     -0.0748,
+     -0.0818,
+     -0.0908,
+     -0.0904,
+     -0.0571,
+     -0.0309,
+     -0.0124,
+     -0.0032
+    ],
+    "lat_60_90": [
+     -0.0215,
+     -0.0045,
+     0.0585,
+     0.0459,
+     0.0618,
+     0.0019,
+     -0.0394,
+     -0.0585,
+     -0.1156,
+     -0.1131,
+     -0.1169,
+     -0.0923,
+     -0.0408,
+     -0.0173,
+     -0.005
+    ],
+    "day": [
+     0.0048,
+     -0.0142,
+     -0.0212,
+     0.0157,
+     0.0337,
+     0.0043,
+     -0.0198,
+     -0.0601,
+     -0.0794,
+     -0.086,
+     -0.0816,
+     -0.0621,
+     -0.0365,
+     -0.0155,
+     -0.0061
+    ],
+    "night": [
+     -0.0153,
+     -0.0051,
+     0.0004,
+     0.0161,
+     0.024,
+     -0.0208,
+     -0.0559,
+     -0.0681,
+     -0.076,
+     -0.0784,
+     -0.0878,
+     -0.0444,
+     -0.0053,
+     0.0161,
+     0.0183
+    ],
+    "morning": [
+     0.0022,
+     -0.0012,
+     -0.0025,
+     0.0525,
+     0.0512,
+     -0.0049,
+     -0.0548,
+     -0.0872,
+     -0.1047,
+     -0.1101,
+     -0.0998,
+     -0.0697,
+     -0.032,
+     -0.012,
+     -0.001
+    ],
+    "afternoon": [
+     0.0054,
+     -0.0202,
+     -0.0394,
+     -0.0196,
+     0.0172,
+     0.012,
+     0.0129,
+     -0.0341,
+     -0.0538,
+     -0.0612,
+     -0.0639,
+     -0.0558,
+     -0.04,
+     -0.0177,
+     -0.0098
+    ],
+    "evening": [
+     -0.0072,
+     -0.0116,
+     -0.0169,
+     -0.009,
+     0.0073,
+     -0.0136,
+     -0.0457,
+     -0.057,
+     -0.078,
+     -0.0863,
+     -0.0865,
+     -0.0388,
+     -0.0011,
+     0.0226,
+     0.0208
+    ],
+    "after_midnight": [
+     -0.0227,
+     -0.0051,
+     0.0186,
+     0.0397,
+     0.0389,
+     -0.0281,
+     -0.0661,
+     -0.0786,
+     -0.0741,
+     -0.0707,
+     -0.0889,
+     -0.0476,
+     -0.0087,
+     0.0103,
+     0.0161
+    ]
+   },
+   "level_groups_by_substitution": {
+    "parts": {
+     "c_high": -0.0024,
+     "c_mid": 0.0043,
+     "c_low": -0.0127
+    },
+    "sum_of_parts": -0.0108,
+    "change_of_the_product": -0.0108,
+    "change_of_code_164": -0.0057,
+    "remainder": 0.0051,
+    "remainder_over_change": -0.897
+   },
+   "level_groups_in_sunlight_by_fit": {
+    "cells": 1076,
+    "coefficients": {
+     "c_high": 0.0931,
+     "c_mid": 0.1271,
+     "c_low": 0.157,
+     "constant": 0.0005
+    },
+    "parts_w_m2": {
+     "c_high": 0.799,
+     "c_mid": -1.082,
+     "c_low": 2.295,
+     "constant": -0.133
+    },
+    "sum_of_parts_w_m2": 1.879,
+    "change_in_absorbed_w_m2": 1.801,
+    "outside_the_albedo_w_m2": -0.077,
+    "r_squared": 0.888,
+    "correlation_of_high_and_low_changes": -0.021
+   },
+   "classes": {
+    "clt": {
+     "cover_inside_convecting": [
+      0.6022,
+      0.7274
+     ],
+     "cover_inside_quiet": [
+      0.3363,
+      0.3514
+     ],
+     "convecting_share_change": -0.0755,
+     "convecting_inside_change": 0.0178,
+     "quiet_share_change": 0.039,
+     "quiet_inside_change": 0.013,
+     "change": -0.0057,
+     "from_the_shares": -0.0365,
+     "from_inside_the_classes": 0.0308
+    },
+    "c_high": {
+     "cover_inside_convecting": [
+      0.4778,
+      0.4935
+     ],
+     "cover_inside_quiet": [
+      0.2966,
+      0.3081
+     ],
+     "convecting_share_change": -0.0551,
+     "convecting_inside_change": 0.0022,
+     "quiet_share_change": 0.0343,
+     "quiet_inside_change": 0.0099,
+     "change": -0.0087,
+     "from_the_shares": -0.0208,
+     "from_inside_the_classes": 0.0121
+    },
+    "c_mid": {
+     "cover_inside_convecting": [
+      0.0921,
+      0.2479
+     ],
+     "cover_inside_quiet": [
+      0.0127,
+      0.0223
+     ],
+     "convecting_share_change": -0.0193,
+     "convecting_inside_change": 0.0221,
+     "quiet_share_change": 0.002,
+     "quiet_inside_change": 0.0082,
+     "change": 0.0131,
+     "from_the_shares": -0.0173,
+     "from_inside_the_classes": 0.0303
+    },
+    "c_low": {
+     "cover_inside_convecting": [
+      0.2749,
+      0.4148
+     ],
+     "cover_inside_quiet": [
+      0.0565,
+      0.0493
+     ],
+     "convecting_share_change": -0.0391,
+     "convecting_inside_change": 0.0198,
+     "quiet_share_change": 0.006,
+     "quiet_inside_change": -0.0062,
+     "change": -0.0196,
+     "from_the_shares": -0.0331,
+     "from_inside_the_classes": 0.0136
+    }
+   }
+  },
+  "first_lunar_day": {
+   "global_means": {
+    "surface_k": {
+     "undiluted": 301.1349,
+     "mixing": 301.8827,
+     "difference": 0.7478
+    },
+    "cloud_cover": {
+     "undiluted": 0.4083,
+     "mixing": 0.3798,
+     "difference": -0.0285
+    },
+    "high_cover": {
+     "undiluted": 0.3576,
+     "mixing": 0.3403,
+     "difference": -0.0174
+    },
+    "middle_cover": {
+     "undiluted": 0.0246,
+     "mixing": 0.0234,
+     "difference": -0.0012
+    },
+    "low_cover": {
+     "undiluted": 0.0913,
+     "mixing": 0.0503,
+     "difference": -0.041
+    },
+    "absorbed_sunlight_w_m2": {
+     "undiluted": 200.6895,
+     "mixing": 205.9792,
+     "difference": 5.2897
+    },
+    "outgoing_infrared_w_m2": {
+     "undiluted": 205.1423,
+     "mixing": 206.4402,
+     "difference": 1.2978
+    },
+    "net_top_w_m2": {
+     "undiluted": -4.4529,
+     "mixing": -0.461,
+     "difference": 3.9918
+    },
+    "clear_sky_absorbed_sunlight_w_m2": {
+     "undiluted": 224.2961,
+     "mixing": 224.2092,
+     "difference": -0.0869
+    },
+    "clear_sky_outgoing_infrared_w_m2": {
+     "undiluted": 226.5457,
+     "mixing": 226.7358,
+     "difference": 0.1901
+    },
+    "cloud_effect_sunlight_w_m2": {
+     "undiluted": -23.6066,
+     "mixing": -18.23,
+     "difference": 5.3766
+    },
+    "cloud_effect_infrared_w_m2": {
+     "undiluted": 21.4034,
+     "mixing": 20.2956,
+     "difference": -1.1078
+    },
+    "cloud_effect_net_w_m2": {
+     "undiluted": -2.2032,
+     "mixing": 2.0656,
+     "difference": 4.2688
+    },
+    "clear_sky_net_w_m2": {
+     "undiluted": -2.2496,
+     "mixing": -2.5266,
+     "difference": -0.277
+    },
+    "rain_mm_day": {
+     "undiluted": 2.3284,
+     "mixing": 2.264,
+     "difference": -0.0644
+    },
+    "convective_rain_mm_day": {
+     "undiluted": 1.9001,
+     "mixing": 1.9747,
+     "difference": 0.0746
+    },
+    "vapour_kg_m2": {
+     "undiluted": 291.0277,
+     "mixing": 284.6983,
+     "difference": -6.3293
+    },
+    "convecting_share_of_cells_and_records": {
+     "undiluted": 0.1894,
+     "mixing": 0.0863,
+     "difference": -0.1031
+    }
+   },
+   "by_level": {
+    "cl": {
+     "undiluted": [
+      0.0468,
+      0.2035,
+      0.1226,
+      0.0446,
+      0.0102,
+      0.0015,
+      0.0024,
+      0.0114,
+      0.0317,
+      0.0338,
+      0.0212,
+      0.0156,
+      0.0074,
+      0.0026,
+      0.002
+     ],
+     "difference": [
+      0.003,
+      -0.016,
+      -0.0043,
+      -0.0122,
+      -0.0025,
+      0.0007,
+      0.0035,
+      -0.0021,
+      -0.0171,
+      -0.019,
+      -0.0103,
+      -0.0061,
+      -0.0005,
+      0.0006,
+      0.0003
+     ]
+    },
+    "rh": {
+     "undiluted": [
+      0.3203,
+      0.5384,
+      0.5113,
+      0.499,
+      0.567,
+      0.6074,
+      0.6321,
+      0.6517,
+      0.6654,
+      0.6601,
+      0.657,
+      0.6734,
+      0.673,
+      0.6641,
+      0.6829
+     ],
+     "difference": [
+      0.0109,
+      -0.0324,
+      -0.0091,
+      0.006,
+      0.0207,
+      -0.0089,
+      -0.0438,
+      -0.0835,
+      -0.0997,
+      -0.1069,
+      -0.1012,
+      -0.0746,
+      -0.0459,
+      -0.0211,
+      -0.0036
+     ]
+    },
+    "temperature_difference_k": [
+     0.0056,
+     -0.0369,
+     -0.7368,
+     -0.9857,
+     -0.8831,
+     -0.1066,
+     0.8383,
+     1.3592,
+     1.5182,
+     1.6321,
+     1.7182,
+     1.5468,
+     1.3163,
+     1.1149,
+     0.9707
+    ]
+   },
+   "parts_of_the_global_difference": {
+    "lat_0_30": {
+     "area_share": 0.4648,
+     "cloud_cover": -0.0172,
+     "high_cover": -0.0161,
+     "low_cover": -0.0165,
+     "absorbed_sunlight_w_m2": 2.9878,
+     "cloud_effect_sunlight_w_m2": 3.0103,
+     "outgoing_infrared_w_m2": 1.2239
+    },
+    "lat_30_60": {
+     "area_share": 0.4094,
+     "cloud_cover": -0.0127,
+     "high_cover": -0.0045,
+     "low_cover": -0.0205,
+     "absorbed_sunlight_w_m2": 2.1487,
+     "cloud_effect_sunlight_w_m2": 2.2008,
+     "outgoing_infrared_w_m2": 0.2233
+    },
+    "lat_60_90": {
+     "area_share": 0.1258,
+     "cloud_cover": 0.0014,
+     "high_cover": 0.0032,
+     "low_cover": -0.004,
+     "absorbed_sunlight_w_m2": 0.1533,
+     "cloud_effect_sunlight_w_m2": 0.1655,
+     "outgoing_infrared_w_m2": -0.1494
+    },
+    "day": {
+     "area_share": 0.4844,
+     "cloud_cover": -0.0228,
+     "high_cover": -0.014,
+     "low_cover": -0.0346,
+     "absorbed_sunlight_w_m2": 5.2673,
+     "cloud_effect_sunlight_w_m2": 5.3541,
+     "outgoing_infrared_w_m2": 0.9637
+    },
+    "night": {
+     "area_share": 0.5156,
+     "cloud_cover": -0.0057,
+     "high_cover": -0.0034,
+     "low_cover": -0.0064,
+     "absorbed_sunlight_w_m2": 0.0224,
+     "cloud_effect_sunlight_w_m2": 0.0225,
+     "outgoing_infrared_w_m2": 0.3341
+    },
+    "morning": {
+     "area_share": 0.25,
+     "cloud_cover": 0.0013,
+     "high_cover": 0.0047,
+     "low_cover": -0.0087,
+     "absorbed_sunlight_w_m2": 0.8234,
+     "cloud_effect_sunlight_w_m2": 0.895,
+     "outgoing_infrared_w_m2": -0.2115
+    },
+    "afternoon": {
+     "area_share": 0.25,
+     "cloud_cover": -0.0236,
+     "high_cover": -0.0181,
+     "low_cover": -0.0259,
+     "absorbed_sunlight_w_m2": 4.4307,
+     "cloud_effect_sunlight_w_m2": 4.446,
+     "outgoing_infrared_w_m2": 1.1602
+    },
+    "evening": {
+     "area_share": 0.25,
+     "cloud_cover": -0.0054,
+     "high_cover": -0.0048,
+     "low_cover": -0.0033,
+     "absorbed_sunlight_w_m2": 0.0527,
+     "cloud_effect_sunlight_w_m2": 0.0527,
+     "outgoing_infrared_w_m2": 0.2524
+    },
+    "after_midnight": {
+     "area_share": 0.25,
+     "cloud_cover": -0.0008,
+     "high_cover": 0.0009,
+     "low_cover": -0.0031,
+     "absorbed_sunlight_w_m2": -0.0171,
+     "cloud_effect_sunlight_w_m2": -0.0171,
+     "outgoing_infrared_w_m2": 0.0968
+    }
+   },
+   "by_level_difference_of_cover": {
+    "lat_0_30": [
+     0.0049,
+     -0.0208,
+     -0.0124,
+     -0.0307,
+     -0.0062,
+     0.0008,
+     0.0062,
+     0.0006,
+     -0.0124,
+     -0.0148,
+     -0.0104,
+     -0.0092,
+     -0.0021,
+     0.0015,
+     0.0005
+    ],
+    "lat_30_60": [
+     0.0041,
+     -0.017,
+     -0.0022,
+     0.0001,
+     0.0002,
+     0.0008,
+     0.0015,
+     -0.0054,
+     -0.0229,
+     -0.0252,
+     -0.0119,
+     -0.0044,
+     0.0011,
+     -0.0003,
+     -0.0
+    ],
+    "lat_60_90": [
+     -0.0073,
+     0.0053,
+     0.019,
+     0.0162,
+     0.0027,
+     -0.0001,
+     0.0002,
+     -0.0015,
+     -0.0157,
+     -0.014,
+     -0.0048,
+     -0.0003,
+     -0.0002,
+     -0.0001,
+     0.0003
+    ],
+    "day": [
+     0.0081,
+     -0.0222,
+     -0.0149,
+     -0.0205,
+     -0.0053,
+     0.0013,
+     0.0064,
+     -0.0035,
+     -0.033,
+     -0.0347,
+     -0.015,
+     -0.0062,
+     -0.0014,
+     0.0006,
+     -0.0001
+    ],
+    "night": [
+     -0.0017,
+     -0.0101,
+     0.0056,
+     -0.0044,
+     0.0002,
+     0.0001,
+     0.0008,
+     -0.0008,
+     -0.0022,
+     -0.0042,
+     -0.0059,
+     -0.006,
+     0.0003,
+     0.0005,
+     0.0006
+    ],
+    "morning": [
+     0.0058,
+     0.0005,
+     0.0131,
+     0.0057,
+     0.0009,
+     -0.0002,
+     0.0008,
+     -0.0022,
+     -0.0134,
+     -0.0161,
+     -0.0084,
+     -0.0051,
+     0.0007,
+     0.0011,
+     0.0008
+    ],
+    "afternoon": [
+     0.0096,
+     -0.0424,
+     -0.0405,
+     -0.0452,
+     -0.0111,
+     0.0027,
+     0.0117,
+     -0.0047,
+     -0.0506,
+     -0.0511,
+     -0.0207,
+     -0.0071,
+     -0.0031,
+     0.0001,
+     -0.0008
+    ],
+    "evening": [
+     0.0009,
+     -0.0065,
+     -0.0082,
+     -0.0144,
+     0.0003,
+     0.0004,
+     0.0015,
+     -0.0012,
+     -0.0034,
+     -0.0052,
+     -0.0067,
+     -0.0055,
+     0.0013,
+     0.0013,
+     0.0
+    ],
+    "after_midnight": [
+     -0.0041,
+     -0.0154,
+     0.0185,
+     0.005,
+     0.0,
+     -0.0001,
+     0.0001,
+     -0.0004,
+     -0.0011,
+     -0.0034,
+     -0.0055,
+     -0.0066,
+     -0.0009,
+     -0.0002,
+     0.0011
+    ]
+   },
+   "by_level_difference_of_relative_humidity": {
+    "lat_0_30": [
+     0.0169,
+     -0.0386,
+     -0.0121,
+     -0.0243,
+     -0.0082,
+     -0.0212,
+     -0.0417,
+     -0.0735,
+     -0.0832,
+     -0.0907,
+     -0.086,
+     -0.0676,
+     -0.0415,
+     -0.0075,
+     0.0117
+    ],
+    "lat_30_60": [
+     0.0127,
+     -0.034,
+     -0.0208,
+     0.029,
+     0.0355,
+     0.0013,
+     -0.0502,
+     -0.0948,
+     -0.1081,
+     -0.1143,
+     -0.1054,
+     -0.0728,
+     -0.047,
+     -0.0317,
+     -0.0151
+    ],
+    "lat_60_90": [
+     -0.0171,
+     -0.0043,
+     0.0399,
+     0.0432,
+     0.0794,
+     0.0031,
+     -0.031,
+     -0.0835,
+     -0.1334,
+     -0.1427,
+     -0.1441,
+     -0.1066,
+     -0.0585,
+     -0.0372,
+     -0.0233
+    ],
+    "day": [
+     0.019,
+     -0.0463,
+     -0.0179,
+     0.0086,
+     0.0249,
+     -0.0078,
+     -0.042,
+     -0.0917,
+     -0.1176,
+     -0.1259,
+     -0.1183,
+     -0.0911,
+     -0.0625,
+     -0.0425,
+     -0.0167
+    ],
+    "night": [
+     0.0033,
+     -0.0193,
+     -0.0009,
+     0.0036,
+     0.0168,
+     -0.01,
+     -0.0455,
+     -0.0757,
+     -0.0829,
+     -0.089,
+     -0.0852,
+     -0.0592,
+     -0.0303,
+     -0.001,
+     0.0086
+    ],
+    "morning": [
+     0.004,
+     -0.0084,
+     0.0068,
+     0.0317,
+     0.0336,
+     -0.0076,
+     -0.0571,
+     -0.096,
+     -0.127,
+     -0.1376,
+     -0.1324,
+     -0.096,
+     -0.0523,
+     -0.0245,
+     -0.0026
+    ],
+    "afternoon": [
+     0.0323,
+     -0.0789,
+     -0.0444,
+     -0.014,
+     0.0164,
+     -0.0079,
+     -0.0281,
+     -0.0864,
+     -0.1062,
+     -0.1136,
+     -0.104,
+     -0.0854,
+     -0.0713,
+     -0.0578,
+     -0.0291
+    ],
+    "evening": [
+     0.0109,
+     -0.0164,
+     -0.0102,
+     -0.0192,
+     0.0099,
+     -0.008,
+     -0.0396,
+     -0.0719,
+     -0.0774,
+     -0.0775,
+     -0.0695,
+     -0.0458,
+     -0.0251,
+     -0.0012,
+     0.0047
+    ],
+    "after_midnight": [
+     -0.0036,
+     -0.0258,
+     0.0113,
+     0.0255,
+     0.023,
+     -0.0121,
+     -0.0504,
+     -0.0796,
+     -0.0882,
+     -0.0989,
+     -0.0991,
+     -0.0713,
+     -0.0349,
+     -0.001,
+     0.0124
+    ]
+   },
+   "level_groups_by_substitution": {
+    "parts": {
+     "c_high": -0.0113,
+     "c_mid": -0.0006,
+     "c_low": -0.0243
+    },
+    "sum_of_parts": -0.0362,
+    "change_of_the_product": -0.0362,
+    "change_of_code_164": -0.0285,
+    "remainder": 0.0078,
+    "remainder_over_change": -0.273
+   },
+   "level_groups_in_sunlight_by_fit": {
+    "cells": 1077,
+    "coefficients": {
+     "c_high": 0.0994,
+     "c_mid": 0.1585,
+     "c_low": 0.1391,
+     "constant": -0.0015
+    },
+    "parts_w_m2": {
+     "c_high": 1.125,
+     "c_mid": 0.159,
+     "c_low": 3.554,
+     "constant": 0.428
+    },
+    "sum_of_parts_w_m2": 5.265,
+    "change_in_absorbed_w_m2": 5.29,
+    "outside_the_albedo_w_m2": 0.024,
+    "r_squared": 0.891,
+    "correlation_of_high_and_low_changes": 0.173
+   },
+   "classes": {
+    "clt": {
+     "cover_inside_convecting": [
+      0.5887,
+      0.613
+     ],
+     "cover_inside_quiet": [
+      0.3661,
+      0.3578
+     ],
+     "convecting_share_change": -0.0619,
+     "convecting_inside_change": 0.0033,
+     "quiet_share_change": 0.0373,
+     "quiet_inside_change": -0.0072,
+     "change": -0.0285,
+     "from_the_shares": -0.0246,
+     "from_inside_the_classes": -0.0039
+    },
+    "c_high": {
+     "cover_inside_convecting": [
+      0.4905,
+      0.4786
+     ],
+     "cover_inside_quiet": [
+      0.3265,
+      0.3271
+     ],
+     "convecting_share_change": -0.05,
+     "convecting_inside_change": -0.0016,
+     "quiet_share_change": 0.0337,
+     "quiet_inside_change": 0.0005,
+     "change": -0.0174,
+     "from_the_shares": -0.0163,
+     "from_inside_the_classes": -0.0011
+    },
+    "c_mid": {
+     "cover_inside_convecting": [
+      0.0818,
+      0.1425
+     ],
+     "cover_inside_quiet": [
+      0.0112,
+      0.0121
+     ],
+     "convecting_share_change": -0.0116,
+     "convecting_inside_change": 0.0084,
+     "quiet_share_change": 0.0012,
+     "quiet_inside_change": 0.0008,
+     "change": -0.0012,
+     "from_the_shares": -0.0104,
+     "from_inside_the_classes": 0.0092
+    },
+    "c_low": {
+     "cover_inside_convecting": [
+      0.2265,
+      0.2445
+     ],
+     "cover_inside_quiet": [
+      0.0597,
+      0.0318
+     ],
+     "convecting_share_change": -0.0243,
+     "convecting_inside_change": 0.0025,
+     "quiet_share_change": 0.0047,
+     "quiet_inside_change": -0.024,
+     "change": -0.041,
+     "from_the_shares": -0.0196,
+     "from_inside_the_classes": -0.0215
+    }
+   }
+  },
+  "years_6_to_10": {
+   "global_means": {
+    "surface_k": {
+     "undiluted": 303.957,
+     "mixing": 307.2184,
+     "difference": 3.2614
+    },
+    "cloud_cover": {
+     "undiluted": 0.4731,
+     "mixing": 0.4305,
+     "difference": -0.0426
+    },
+    "high_cover": {
+     "undiluted": 0.4389,
+     "mixing": 0.4095,
+     "difference": -0.0294
+    },
+    "middle_cover": {
+     "undiluted": 0.0196,
+     "mixing": 0.0162,
+     "difference": -0.0034
+    },
+    "low_cover": {
+     "undiluted": 0.0799,
+     "mixing": 0.044,
+     "difference": -0.0359
+    },
+    "absorbed_sunlight_w_m2": {
+     "undiluted": 203.6242,
+     "mixing": 210.3402,
+     "difference": 6.7161
+    },
+    "outgoing_infrared_w_m2": {
+     "undiluted": 201.7316,
+     "mixing": 207.0765,
+     "difference": 5.3449
+    },
+    "net_top_w_m2": {
+     "undiluted": 1.8925,
+     "mixing": 3.2637,
+     "difference": 1.3712
+    },
+    "clear_sky_absorbed_sunlight_w_m2": {
+     "undiluted": 230.0753,
+     "mixing": 230.0834,
+     "difference": 0.0082
+    },
+    "clear_sky_outgoing_infrared_w_m2": {
+     "undiluted": 231.3185,
+     "mixing": 235.9543,
+     "difference": 4.6358
+    },
+    "cloud_effect_sunlight_w_m2": {
+     "undiluted": -26.4511,
+     "mixing": -19.7432,
+     "difference": 6.7079
+    },
+    "cloud_effect_infrared_w_m2": {
+     "undiluted": 29.5868,
+     "mixing": 28.8778,
+     "difference": -0.7091
+    },
+    "cloud_effect_net_w_m2": {
+     "undiluted": 3.1357,
+     "mixing": 9.1345,
+     "difference": 5.9988
+    },
+    "clear_sky_net_w_m2": {
+     "undiluted": -1.2432,
+     "mixing": -5.8708,
+     "difference": -4.6276
+    },
+    "rain_mm_day": {
+     "undiluted": 2.5308,
+     "mixing": 2.8808,
+     "difference": 0.35
+    },
+    "convective_rain_mm_day": {
+     "undiluted": 2.1228,
+     "mixing": 2.6039,
+     "difference": 0.4811
+    },
+    "vapour_kg_m2": {
+     "undiluted": 360.499,
+     "mixing": 360.1148,
+     "difference": -0.3841
+    },
+    "convecting_share_of_cells_and_records": {
+     "undiluted": 0.2079,
+     "mixing": 0.1653,
+     "difference": -0.0425
+    }
+   },
+   "by_level": {
+    "cl": {
+     "undiluted": [
+      0.0838,
+      0.3099,
+      0.0983,
+      0.0329,
+      0.0031,
+      0.0015,
+      0.0024,
+      0.0132,
+      0.0317,
+      0.0274,
+      0.0173,
+      0.0127,
+      0.0043,
+      0.0023,
+      0.0021
+     ],
+     "difference": [
+      -0.0022,
+      -0.0134,
+      -0.0191,
+      -0.0185,
+      -0.0016,
+      0.0003,
+      0.0012,
+      -0.0032,
+      -0.0171,
+      -0.0162,
+      -0.0086,
+      -0.0044,
+      -0.001,
+      -0.0004,
+      0.0001
+     ]
+    },
+    "rh": {
+     "undiluted": [
+      0.3714,
+      0.666,
+      0.5128,
+      0.5352,
+      0.5595,
+      0.6068,
+      0.6356,
+      0.6639,
+      0.678,
+      0.6619,
+      0.641,
+      0.6492,
+      0.6566,
+      0.6508,
+      0.6715
+     ],
+     "difference": [
+      -0.0125,
+      -0.021,
+      -0.0247,
+      -0.1108,
+      -0.1365,
+      -0.1155,
+      -0.092,
+      -0.1,
+      -0.105,
+      -0.1009,
+      -0.0903,
+      -0.0728,
+      -0.0567,
+      -0.0391,
+      -0.0147
+     ]
+    },
+    "temperature_difference_k": [
+     0.226,
+     -0.1663,
+     -1.4134,
+     -1.6783,
+     -0.9008,
+     0.7249,
+     2.1076,
+     2.8694,
+     3.3144,
+     3.5682,
+     3.7719,
+     3.9345,
+     3.9139,
+     3.7911,
+     3.6055
+    ]
+   },
+   "parts_of_the_global_difference": {
+    "lat_0_30": {
+     "area_share": 0.4648,
+     "cloud_cover": -0.0207,
+     "high_cover": -0.0156,
+     "low_cover": -0.0163,
+     "absorbed_sunlight_w_m2": 4.0636,
+     "cloud_effect_sunlight_w_m2": 4.0429,
+     "outgoing_infrared_w_m2": 2.5629
+    },
+    "lat_30_60": {
+     "area_share": 0.4094,
+     "cloud_cover": -0.0171,
+     "high_cover": -0.0104,
+     "low_cover": -0.0164,
+     "absorbed_sunlight_w_m2": 2.3879,
+     "cloud_effect_sunlight_w_m2": 2.3969,
+     "outgoing_infrared_w_m2": 1.9624
+    },
+    "lat_60_90": {
+     "area_share": 0.1258,
+     "cloud_cover": -0.0048,
+     "high_cover": -0.0034,
+     "low_cover": -0.0033,
+     "absorbed_sunlight_w_m2": 0.2646,
+     "cloud_effect_sunlight_w_m2": 0.268,
+     "outgoing_infrared_w_m2": 0.8195
+    },
+    "day": {
+     "area_share": 0.4844,
+     "cloud_cover": -0.0308,
+     "high_cover": -0.0196,
+     "low_cover": -0.0311,
+     "absorbed_sunlight_w_m2": 6.5973,
+     "cloud_effect_sunlight_w_m2": 6.5891,
+     "outgoing_infrared_w_m2": 3.1658
+    },
+    "night": {
+     "area_share": 0.5156,
+     "cloud_cover": -0.0119,
+     "high_cover": -0.0099,
+     "low_cover": -0.0048,
+     "absorbed_sunlight_w_m2": 0.1187,
+     "cloud_effect_sunlight_w_m2": 0.1188,
+     "outgoing_infrared_w_m2": 2.1791
+    },
+    "morning": {
+     "area_share": 0.25,
+     "cloud_cover": -0.0064,
+     "high_cover": 0.0004,
+     "low_cover": -0.0138,
+     "absorbed_sunlight_w_m2": 2.2391,
+     "cloud_effect_sunlight_w_m2": 2.2249,
+     "outgoing_infrared_w_m2": 1.0186
+    },
+    "afternoon": {
+     "area_share": 0.25,
+     "cloud_cover": -0.0244,
+     "high_cover": -0.02,
+     "low_cover": -0.0174,
+     "absorbed_sunlight_w_m2": 4.3595,
+     "cloud_effect_sunlight_w_m2": 4.3626,
+     "outgoing_infrared_w_m2": 2.1995
+    },
+    "evening": {
+     "area_share": 0.25,
+     "cloud_cover": -0.0082,
+     "high_cover": -0.0069,
+     "low_cover": -0.0028,
+     "absorbed_sunlight_w_m2": 0.1106,
+     "cloud_effect_sunlight_w_m2": 0.1165,
+     "outgoing_infrared_w_m2": 1.2226
+    },
+    "after_midnight": {
+     "area_share": 0.25,
+     "cloud_cover": -0.0036,
+     "high_cover": -0.0029,
+     "low_cover": -0.0019,
+     "absorbed_sunlight_w_m2": 0.0068,
+     "cloud_effect_sunlight_w_m2": 0.0039,
+     "outgoing_infrared_w_m2": 0.9042
+    }
+   },
+   "by_level_difference_of_cover": {
+    "lat_0_30": [
+     -0.0001,
+     -0.0107,
+     -0.0268,
+     -0.0311,
+     -0.0027,
+     0.0004,
+     0.002,
+     -0.0043,
+     -0.0154,
+     -0.0137,
+     -0.0102,
+     -0.0074,
+     -0.0023,
+     -0.0007,
+     -0.0
+    ],
+    "lat_30_60": [
+     -0.0004,
+     -0.0169,
+     -0.0141,
+     -0.0084,
+     -0.0005,
+     0.0002,
+     0.0007,
+     -0.0026,
+     -0.0205,
+     -0.0205,
+     -0.0084,
+     -0.0021,
+     0.0002,
+     -0.0001,
+     0.0003
+    ],
+    "lat_60_90": [
+     -0.0155,
+     -0.012,
+     -0.0073,
+     -0.005,
+     -0.0007,
+     -0.0001,
+     -0.0001,
+     -0.0015,
+     -0.0124,
+     -0.0117,
+     -0.0032,
+     -0.0008,
+     -0.0003,
+     -0.0002,
+     -0.0001
+    ],
+    "day": [
+     -0.0043,
+     -0.0152,
+     -0.0337,
+     -0.0257,
+     -0.0025,
+     0.0008,
+     0.0024,
+     -0.0061,
+     -0.0319,
+     -0.0299,
+     -0.0145,
+     -0.0062,
+     -0.0015,
+     -0.0005,
+     0.0003
+    ],
+    "night": [
+     -0.0001,
+     -0.0117,
+     -0.0054,
+     -0.0117,
+     -0.0007,
+     -0.0003,
+     0.0,
+     -0.0006,
+     -0.0031,
+     -0.0034,
+     -0.003,
+     -0.0027,
+     -0.0006,
+     -0.0002,
+     -0.0
+    ],
+    "morning": [
+     -0.0009,
+     0.0019,
+     0.0028,
+     -0.0034,
+     -0.0004,
+     -0.0001,
+     0.0004,
+     -0.0072,
+     -0.0269,
+     -0.0222,
+     -0.0129,
+     -0.0062,
+     -0.0014,
+     -0.0008,
+     0.0004
+    ],
+    "afternoon": [
+     -0.007,
+     -0.0318,
+     -0.0682,
+     -0.0467,
+     -0.0044,
+     0.0017,
+     0.0043,
+     -0.0046,
+     -0.035,
+     -0.0359,
+     -0.0153,
+     -0.006,
+     -0.0015,
+     -0.0003,
+     0.0001
+    ],
+    "evening": [
+     -0.0066,
+     -0.0094,
+     -0.0093,
+     -0.019,
+     -0.0012,
+     -0.0004,
+     0.0001,
+     -0.0003,
+     -0.0031,
+     -0.0037,
+     -0.0033,
+     -0.0032,
+     -0.0013,
+     -0.0003,
+     -0.0002
+    ],
+    "after_midnight": [
+     0.0059,
+     -0.0142,
+     -0.0018,
+     -0.005,
+     -0.0003,
+     -0.0002,
+     -0.0,
+     -0.0008,
+     -0.0033,
+     -0.0032,
+     -0.0027,
+     -0.0022,
+     0.0001,
+     -0.0001,
+     0.0001
+    ]
+   },
+   "by_level_difference_of_relative_humidity": {
+    "lat_0_30": [
+     -0.0231,
+     -0.012,
+     -0.0262,
+     -0.1538,
+     -0.1615,
+     -0.1143,
+     -0.0851,
+     -0.0997,
+     -0.1004,
+     -0.0898,
+     -0.0812,
+     -0.0664,
+     -0.0515,
+     -0.0341,
+     -0.0072
+    ],
+    "lat_30_60": [
+     -0.0004,
+     -0.0328,
+     -0.0245,
+     -0.0857,
+     -0.1198,
+     -0.1128,
+     -0.0943,
+     -0.0997,
+     -0.1055,
+     -0.1047,
+     -0.0939,
+     -0.0758,
+     -0.0597,
+     -0.0416,
+     -0.0126
+    ],
+    "lat_60_90": [
+     -0.0126,
+     -0.0158,
+     -0.0203,
+     -0.0336,
+     -0.0981,
+     -0.1293,
+     -0.1098,
+     -0.1023,
+     -0.1209,
+     -0.1299,
+     -0.1122,
+     -0.0866,
+     -0.0661,
+     -0.0498,
+     -0.0498
+    ],
+    "day": [
+     -0.0218,
+     -0.0295,
+     -0.0287,
+     -0.1084,
+     -0.1349,
+     -0.1151,
+     -0.0906,
+     -0.1084,
+     -0.1198,
+     -0.1153,
+     -0.1047,
+     -0.088,
+     -0.0711,
+     -0.0536,
+     -0.0225
+    ],
+    "night": [
+     -0.0037,
+     -0.013,
+     -0.0211,
+     -0.1131,
+     -0.138,
+     -0.116,
+     -0.0933,
+     -0.0922,
+     -0.0912,
+     -0.0874,
+     -0.0767,
+     -0.0585,
+     -0.0431,
+     -0.0256,
+     -0.0075
+    ],
+    "morning": [
+     -0.008,
+     -0.0173,
+     0.0109,
+     -0.0737,
+     -0.1221,
+     -0.1172,
+     -0.0987,
+     -0.1288,
+     -0.147,
+     -0.1338,
+     -0.1193,
+     -0.1001,
+     -0.0771,
+     -0.0525,
+     -0.0161
+    ],
+    "afternoon": [
+     -0.0331,
+     -0.0404,
+     -0.0659,
+     -0.1412,
+     -0.1468,
+     -0.1128,
+     -0.0835,
+     -0.0878,
+     -0.0921,
+     -0.0961,
+     -0.0895,
+     -0.0753,
+     -0.0645,
+     -0.0536,
+     -0.0282
+    ],
+    "evening": [
+     -0.0257,
+     0.0018,
+     -0.0249,
+     -0.133,
+     -0.1493,
+     -0.1155,
+     -0.0847,
+     -0.0838,
+     -0.0817,
+     -0.078,
+     -0.066,
+     -0.0498,
+     -0.0396,
+     -0.0266,
+     -0.0098
+    ],
+    "after_midnight": [
+     0.0169,
+     -0.028,
+     -0.019,
+     -0.0955,
+     -0.1277,
+     -0.1167,
+     -0.1012,
+     -0.0997,
+     -0.0994,
+     -0.096,
+     -0.0864,
+     -0.066,
+     -0.0455,
+     -0.0239,
+     -0.0049
+    ]
+   },
+   "level_groups_by_substitution": {
+    "parts": {
+     "c_high": -0.0245,
+     "c_mid": -0.0018,
+     "c_low": -0.02
+    },
+    "sum_of_parts": -0.0463,
+    "change_of_the_product": -0.0463,
+    "change_of_code_164": -0.0426,
+    "remainder": 0.0037,
+    "remainder_over_change": -0.087
+   },
+   "level_groups_in_sunlight_by_fit": {
+    "cells": 1076,
+    "coefficients": {
+     "c_high": 0.1308,
+     "c_mid": 0.1534,
+     "c_low": 0.121,
+     "constant": -0.004
+    },
+    "parts_w_m2": {
+     "c_high": 1.902,
+     "c_mid": 0.429,
+     "c_low": 3.048,
+     "constant": 1.186
+    },
+    "sum_of_parts_w_m2": 6.566,
+    "change_in_absorbed_w_m2": 6.716,
+    "outside_the_albedo_w_m2": 0.15,
+    "r_squared": 0.939,
+    "correlation_of_high_and_low_changes": 0.14
+   },
+   "classes": {
+    "clt": {
+     "cover_inside_convecting": [
+      0.5955,
+      0.5499
+     ],
+     "cover_inside_quiet": [
+      0.441,
+      0.4069
+     ],
+     "convecting_share_change": -0.0244,
+     "convecting_inside_change": -0.0085,
+     "quiet_share_change": 0.0181,
+     "quiet_inside_change": -0.0278,
+     "change": -0.0426,
+     "from_the_shares": -0.0063,
+     "from_inside_the_classes": -0.0363
+    },
+    "c_high": {
+     "cover_inside_convecting": [
+      0.5334,
+      0.4894
+     ],
+     "cover_inside_quiet": [
+      0.4141,
+      0.3936
+     ],
+     "convecting_share_change": -0.0218,
+     "convecting_inside_change": -0.0082,
+     "quiet_share_change": 0.0172,
+     "quiet_inside_change": -0.0167,
+     "change": -0.0294,
+     "from_the_shares": -0.0046,
+     "from_inside_the_classes": -0.0249
+    },
+    "c_mid": {
+     "cover_inside_convecting": [
+      0.0572,
+      0.0678
+     ],
+     "cover_inside_quiet": [
+      0.0097,
+      0.006
+     ],
+     "convecting_share_change": -0.0027,
+     "convecting_inside_change": 0.002,
+     "quiet_share_change": 0.0003,
+     "quiet_inside_change": -0.003,
+     "change": -0.0034,
+     "from_the_shares": -0.0024,
+     "from_inside_the_classes": -0.001
+    },
+    "c_low": {
+     "cover_inside_convecting": [
+      0.1842,
+      0.1579
+     ],
+     "cover_inside_quiet": [
+      0.0525,
+      0.0214
+     ],
+     "convecting_share_change": -0.0073,
+     "convecting_inside_change": -0.0049,
+     "quiet_share_change": 0.0016,
+     "quiet_inside_change": -0.0253,
+     "change": -0.0359,
+     "from_the_shares": -0.0057,
+     "from_inside_the_classes": -0.0302
+    }
+   }
+  },
+  "yearly": {
+   "ts": {
+    "undiluted": [
+     303.6099,
+     303.8222,
+     304.0071,
+     304.0981,
+     304.2477
+    ],
+    "mixing": [
+     306.5232,
+     306.9637,
+     307.2595,
+     307.5196,
+     307.8257
+    ],
+    "difference": 3.2614,
+    "undiluted_s": 0.2478,
+    "over_s": 13.16
+   },
+   "clt": {
+    "undiluted": [
+     0.4801,
+     0.475,
+     0.472,
+     0.4708,
+     0.4676
+    ],
+    "mixing": [
+     0.4355,
+     0.4334,
+     0.4284,
+     0.4269,
+     0.4281
+    ],
+    "difference": -0.0426,
+    "undiluted_s": 0.0047,
+    "over_s": -9.03
+   },
+   "asr": {
+    "undiluted": [
+     202.9919,
+     203.6696,
+     203.7235,
+     203.7315,
+     204.0043
+    ],
+    "mixing": [
+     210.0461,
+     210.0317,
+     210.5688,
+     210.6183,
+     210.4361
+    ],
+    "difference": 6.7161,
+    "undiluted_s": 0.3767,
+    "over_s": 17.83
+   },
+   "olr": {
+    "undiluted": [
+     200.4624,
+     201.3008,
+     201.8099,
+     202.2628,
+     202.8223
+    ],
+    "mixing": [
+     205.8474,
+     206.4552,
+     207.4661,
+     207.8162,
+     207.7977
+    ],
+    "difference": 5.3449,
+    "undiluted_s": 0.9048,
+    "over_s": 5.91
+   },
+   "net": {
+    "undiluted": [
+     2.5294,
+     2.3688,
+     1.9136,
+     1.4687,
+     1.1819
+    ],
+    "mixing": [
+     4.1987,
+     3.5765,
+     3.1028,
+     2.8021,
+     2.6384
+    ],
+    "difference": 1.3712,
+    "undiluted_s": 0.5739,
+    "over_s": 2.39
+   },
+   "cre_sw": {
+    "undiluted": [
+     -27.0519,
+     -26.3915,
+     -26.3537,
+     -26.3596,
+     -26.0989
+    ],
+    "mixing": [
+     -19.972,
+     -20.0245,
+     -19.511,
+     -19.4929,
+     -19.7155
+    ],
+    "difference": 6.7079,
+    "undiluted_s": 0.3558,
+    "over_s": 18.85
+   },
+   "cre_lw": {
+    "undiluted": [
+     29.9588,
+     29.6349,
+     29.6298,
+     29.4379,
+     29.2727
+    ],
+    "mixing": [
+     29.0147,
+     28.8967,
+     28.7551,
+     28.7997,
+     28.9226
+    ],
+    "difference": -0.7091,
+    "undiluted_s": 0.2566,
+    "over_s": -2.76
+   },
+   "cre_net": {
+    "undiluted": [
+     2.9069,
+     3.2434,
+     3.2761,
+     3.0784,
+     3.1738
+    ],
+    "mixing": [
+     9.0427,
+     8.8722,
+     9.244,
+     9.3068,
+     9.207
+    ],
+    "difference": 5.9988,
+    "undiluted_s": 0.1487,
+    "over_s": 40.35
+   },
+   "casr": {
+    "undiluted": [
+     230.0438,
+     230.0611,
+     230.0772,
+     230.091,
+     230.1032
+    ],
+    "mixing": [
+     230.0181,
+     230.0563,
+     230.0799,
+     230.1112,
+     230.1516
+    ],
+    "difference": 0.0082,
+    "undiluted_s": 0.0236,
+    "over_s": 0.35
+   },
+   "colr": {
+    "undiluted": [
+     230.4213,
+     230.9357,
+     231.4397,
+     231.7007,
+     232.095
+    ],
+    "mixing": [
+     234.8621,
+     235.3519,
+     236.2211,
+     236.6159,
+     236.7203
+    ],
+    "difference": 4.6358,
+    "undiluted_s": 0.6548,
+    "over_s": 7.08
+   },
+   "c_high": {
+    "undiluted": [
+     0.4449,
+     0.441,
+     0.4379,
+     0.4368,
+     0.4338
+    ],
+    "mixing": [
+     0.413,
+     0.4112,
+     0.4074,
+     0.407,
+     0.4087
+    ],
+    "difference": -0.0294,
+    "undiluted_s": 0.0042,
+    "over_s": -6.94
+   },
+   "c_mid": {
+    "undiluted": [
+     0.0213,
+     0.0196,
+     0.02,
+     0.0189,
+     0.0184
+    ],
+    "mixing": [
+     0.0158,
+     0.0168,
+     0.0162,
+     0.0159,
+     0.0163
+    ],
+    "difference": -0.0034,
+    "undiluted_s": 0.0011,
+    "over_s": -3.12
+   },
+   "c_low": {
+    "undiluted": [
+     0.0816,
+     0.0794,
+     0.0794,
+     0.0798,
+     0.0794
+    ],
+    "mixing": [
+     0.0467,
+     0.045,
+     0.0437,
+     0.0423,
+     0.0421
+    ],
+    "difference": -0.0359,
+    "undiluted_s": 0.0009,
+    "over_s": -38.25
+   }
+  },
+  "mean_cloud_water_ratio_by_level_years_6_to_10": [
+   0.969,
+   0.962,
+   0.818,
+   0.388,
+   0.373,
+   0.902,
+   1.152,
+   0.671,
+   0.487,
+   0.453,
+   0.547,
+   0.693,
+   0.764,
+   0.845,
+   0.89
+  ],
+  "fast_and_slow": {
+   "ts": {
+    "fast": 0.7478,
+    "years_6_to_10": 3.2614,
+    "slow": 2.5136,
+    "fast_over_years": 0.229
+   },
+   "clt": {
+    "fast": -0.0285,
+    "years_6_to_10": -0.0426,
+    "slow": -0.0141,
+    "fast_over_years": 0.669
+   },
+   "c_high": {
+    "fast": -0.0174,
+    "years_6_to_10": -0.0294,
+    "slow": -0.012,
+    "fast_over_years": 0.592
+   },
+   "c_mid": {
+    "fast": -0.0012,
+    "years_6_to_10": -0.0034,
+    "slow": -0.0022,
+    "fast_over_years": 0.353
+   },
+   "c_low": {
+    "fast": -0.041,
+    "years_6_to_10": -0.0359,
+    "slow": 0.0051,
+    "fast_over_years": 1.142
+   },
+   "asr": {
+    "fast": 5.2897,
+    "years_6_to_10": 6.7161,
+    "slow": 1.4264,
+    "fast_over_years": 0.788
+   },
+   "olr": {
+    "fast": 1.2978,
+    "years_6_to_10": 5.3449,
+    "slow": 4.0471,
+    "fast_over_years": 0.243
+   },
+   "net": {
+    "fast": 3.9918,
+    "years_6_to_10": 1.3712,
+    "slow": -2.6206,
+    "fast_over_years": 2.911
+   },
+   "cre_sw": {
+    "fast": 5.3766,
+    "years_6_to_10": 6.7079,
+    "slow": 1.3313,
+    "fast_over_years": 0.802
+   },
+   "cre_lw": {
+    "fast": -1.1078,
+    "years_6_to_10": -0.7091,
+    "slow": 0.3987,
+    "fast_over_years": 1.562
+   },
+   "cre_net": {
+    "fast": 4.2688,
+    "years_6_to_10": 5.9988,
+    "slow": 1.73,
+    "fast_over_years": 0.712
+   },
+   "casr": {
+    "fast": -0.0869,
+    "years_6_to_10": 0.0082,
+    "slow": 0.0951,
+    "fast_over_years": -10.598
+   },
+   "colr": {
+    "fast": 0.1901,
+    "years_6_to_10": 4.6358,
+    "slow": 4.4457,
+    "fast_over_years": 0.041
+   },
+   "clear_net": {
+    "fast": -0.277,
+    "years_6_to_10": -4.6276,
+    "slow": -4.3506,
+    "fast_over_years": 0.06
+   },
+   "rain": {
+    "fast": -0.0644,
+    "years_6_to_10": 0.35,
+    "slow": 0.4144,
+    "fast_over_years": -0.184
+   },
+   "rain_conv": {
+    "fast": 0.0746,
+    "years_6_to_10": 0.4811,
+    "slow": 0.4065,
+    "fast_over_years": 0.155
+   },
+   "prw": {
+    "fast": -6.3293,
+    "years_6_to_10": -0.3841,
+    "slow": 5.9452,
+    "fast_over_years": 16.478
+   }
+  },
+  "cloud_share": {
+   "fast_net_effect_over_net_flux": 1.069,
+   "fast_sunlight_effect_over_absorbed": 1.016,
+   "years_sunlight_effect_over_absorbed": 0.999,
+   "years_net_effect_over_net_flux": 4.375,
+   "years_infrared_effect_over_outgoing": 0.133
+  }
+ },
+ "earth": {
+  "sigma": [
+   0.0383,
+   0.1191,
+   0.2109,
+   0.3169,
+   0.4368,
+   0.5668,
+   0.6993,
+   0.8234,
+   0.9241,
+   0.9833
+  ],
+  "level_groups": "high: sigma < 0.4 (four levels); middle: 0.4 to 0.8 (three); low: 0.8 and above (three)",
+  "fast_window": {
+   "days": 30,
+   "largest_surface_difference_k": 0.17
+  },
+  "first_thirty_days": {
+   "global_means": {
+    "surface_k": {
+     "undiluted": 284.5076,
+     "mixing": 284.5111,
+     "difference": 0.0035
+    },
+    "cloud_cover": {
+     "undiluted": 0.3969,
+     "mixing": 0.4058,
+     "difference": 0.009
+    },
+    "high_cover": {
+     "undiluted": 0.1643,
+     "mixing": 0.1576,
+     "difference": -0.0067
+    },
+    "middle_cover": {
+     "undiluted": 0.1355,
+     "mixing": 0.1257,
+     "difference": -0.0099
+    },
+    "low_cover": {
+     "undiluted": 0.2512,
+     "mixing": 0.2719,
+     "difference": 0.0207
+    },
+    "absorbed_sunlight_w_m2": {
+     "undiluted": 259.191,
+     "mixing": 257.4402,
+     "difference": -1.7508
+    },
+    "outgoing_infrared_w_m2": {
+     "undiluted": 235.5724,
+     "mixing": 237.2996,
+     "difference": 1.7272
+    },
+    "net_top_w_m2": {
+     "undiluted": 23.6186,
+     "mixing": 20.1406,
+     "difference": -3.478
+    },
+    "clear_sky_absorbed_sunlight_w_m2": {
+     "undiluted": 304.5538,
+     "mixing": 304.5864,
+     "difference": 0.0326
+    },
+    "clear_sky_outgoing_infrared_w_m2": {
+     "undiluted": 252.7461,
+     "mixing": 253.9721,
+     "difference": 1.226
+    },
+    "cloud_effect_sunlight_w_m2": {
+     "undiluted": -45.3628,
+     "mixing": -47.1462,
+     "difference": -1.7834
+    },
+    "cloud_effect_infrared_w_m2": {
+     "undiluted": 17.1737,
+     "mixing": 16.6725,
+     "difference": -0.5012
+    },
+    "cloud_effect_net_w_m2": {
+     "undiluted": -28.1891,
+     "mixing": -30.4737,
+     "difference": -2.2846
+    },
+    "clear_sky_net_w_m2": {
+     "undiluted": 51.8077,
+     "mixing": 50.6143,
+     "difference": -1.1934
+    },
+    "rain_mm_day": {
+     "undiluted": 2.9741,
+     "mixing": 3.0104,
+     "difference": 0.0362
+    },
+    "convective_rain_mm_day": {
+     "undiluted": 2.4735,
+     "mixing": 2.5428,
+     "difference": 0.0693
+    },
+    "vapour_kg_m2": {
+     "undiluted": 19.7954,
+     "mixing": 19.385,
+     "difference": -0.4104
+    },
+    "convecting_share_of_cells_and_records": {
+     "undiluted": 0.2502,
+     "mixing": 0.2124,
+     "difference": -0.0378
+    }
+   },
+   "by_level": {
+    "cl": {
+     "undiluted": [
+      0.0,
+      0.0267,
+      0.1058,
+      0.0853,
+      0.0652,
+      0.0616,
+      0.067,
+      0.1294,
+      0.1014,
+      0.0759
+     ],
+     "difference": [
+      0.0,
+      0.0031,
+      -0.0067,
+      -0.0047,
+      -0.0056,
+      -0.0037,
+      -0.0053,
+      -0.0106,
+      0.0298,
+      0.0055
+     ]
+    },
+    "rh": {
+     "undiluted": [
+      0.0013,
+      0.1738,
+      0.3687,
+      0.3917,
+      0.412,
+      0.4444,
+      0.5275,
+      0.654,
+      0.7169,
+      0.6955
+     ],
+     "difference": [
+      -0.0001,
+      0.003,
+      -0.0175,
+      -0.0314,
+      -0.0187,
+      -0.0175,
+      -0.037,
+      -0.0176,
+      0.0164,
+      0.0172
+     ]
+    },
+    "temperature_difference_k": [
+     0.019,
+     -0.0506,
+     -0.1384,
+     -0.4283,
+     -0.7288,
+     -0.2764,
+     0.1682,
+     0.2151,
+     0.1553,
+     0.0083
+    ]
+   },
+   "parts_of_the_global_difference": {
+    "lat_0_30": {
+     "area_share": 0.4648,
+     "cloud_cover": 0.0028,
+     "high_cover": -0.0036,
+     "low_cover": 0.011,
+     "absorbed_sunlight_w_m2": -0.8492,
+     "cloud_effect_sunlight_w_m2": -0.8484,
+     "outgoing_infrared_w_m2": 1.2645
+    },
+    "lat_30_60": {
+     "area_share": 0.4094,
+     "cloud_cover": 0.0036,
+     "high_cover": -0.0032,
+     "low_cover": 0.008,
+     "absorbed_sunlight_w_m2": -0.7716,
+     "cloud_effect_sunlight_w_m2": -0.8005,
+     "outgoing_infrared_w_m2": 0.4474
+    },
+    "lat_60_90": {
+     "area_share": 0.1258,
+     "cloud_cover": 0.0026,
+     "high_cover": 0.0001,
+     "low_cover": 0.0017,
+     "absorbed_sunlight_w_m2": -0.13,
+     "cloud_effect_sunlight_w_m2": -0.1345,
+     "outgoing_infrared_w_m2": 0.0154
+    },
+    "90S_60S": {
+     "area_share": 0.0629,
+     "cloud_cover": 0.0016,
+     "high_cover": 0.0002,
+     "low_cover": 0.0015,
+     "absorbed_sunlight_w_m2": -0.1311,
+     "cloud_effect_sunlight_w_m2": -0.1372,
+     "outgoing_infrared_w_m2": 0.0031
+    },
+    "60S_30S": {
+     "area_share": 0.2047,
+     "cloud_cover": 0.0046,
+     "high_cover": -0.0018,
+     "low_cover": 0.0058,
+     "absorbed_sunlight_w_m2": -0.777,
+     "cloud_effect_sunlight_w_m2": -0.7779,
+     "outgoing_infrared_w_m2": 0.2259
+    },
+    "30S_0": {
+     "area_share": 0.2324,
+     "cloud_cover": -0.0007,
+     "high_cover": -0.0048,
+     "low_cover": 0.0037,
+     "absorbed_sunlight_w_m2": -0.05,
+     "cloud_effect_sunlight_w_m2": -0.0477,
+     "outgoing_infrared_w_m2": 1.0237
+    },
+    "0_30N": {
+     "area_share": 0.2324,
+     "cloud_cover": 0.0034,
+     "high_cover": 0.0013,
+     "low_cover": 0.0073,
+     "absorbed_sunlight_w_m2": -0.7991,
+     "cloud_effect_sunlight_w_m2": -0.8007,
+     "outgoing_infrared_w_m2": 0.2407
+    },
+    "30N_60N": {
+     "area_share": 0.2047,
+     "cloud_cover": -0.001,
+     "high_cover": -0.0014,
+     "low_cover": 0.0022,
+     "absorbed_sunlight_w_m2": 0.0054,
+     "cloud_effect_sunlight_w_m2": -0.0226,
+     "outgoing_infrared_w_m2": 0.2214
+    },
+    "60N_90N": {
+     "area_share": 0.0629,
+     "cloud_cover": 0.001,
+     "high_cover": -0.0001,
+     "low_cover": 0.0003,
+     "absorbed_sunlight_w_m2": 0.0011,
+     "cloud_effect_sunlight_w_m2": 0.0027,
+     "outgoing_infrared_w_m2": 0.0123
+    }
+   },
+   "by_level_difference_of_cover": {
+    "lat_0_30": [
+     0.0,
+     0.007,
+     -0.0101,
+     -0.0034,
+     -0.0006,
+     -0.0035,
+     -0.0119,
+     -0.025,
+     0.0495,
+     0.0002
+    ],
+    "lat_30_60": [
+     0.0,
+     -0.0003,
+     -0.0062,
+     -0.0071,
+     -0.0114,
+     -0.0056,
+     -0.0019,
+     0.0017,
+     0.0184,
+     0.0079
+    ],
+    "lat_60_90": [
+     0.0,
+     0.0,
+     0.0047,
+     -0.0021,
+     -0.0051,
+     0.0017,
+     0.0081,
+     0.0021,
+     -0.0056,
+     0.0173
+    ],
+    "90S_60S": [
+     0.0,
+     0.0,
+     0.0097,
+     -0.0023,
+     -0.0125,
+     0.0053,
+     0.0043,
+     0.0016,
+     -0.0049,
+     0.0309
+    ],
+    "60S_30S": [
+     0.0,
+     -0.0005,
+     -0.0058,
+     -0.008,
+     -0.0094,
+     -0.0046,
+     -0.0043,
+     -0.0022,
+     0.0213,
+     0.0152
+    ],
+    "30S_0": [
+     0.0,
+     0.0023,
+     -0.0227,
+     -0.0031,
+     -0.0021,
+     -0.0067,
+     -0.0136,
+     -0.0287,
+     0.0436,
+     0.0016
+    ],
+    "0_30N": [
+     0.0,
+     0.0117,
+     0.0024,
+     -0.0037,
+     0.0009,
+     -0.0003,
+     -0.0103,
+     -0.0213,
+     0.0553,
+     -0.0013
+    ],
+    "30N_60N": [
+     0.0,
+     -0.0002,
+     -0.0066,
+     -0.0061,
+     -0.0133,
+     -0.0066,
+     0.0005,
+     0.0056,
+     0.0156,
+     0.0005
+    ],
+    "60N_90N": [
+     0.0,
+     0.0,
+     -0.0004,
+     -0.0019,
+     0.0022,
+     -0.0019,
+     0.0118,
+     0.0027,
+     -0.0063,
+     0.0036
+    ]
+   },
+   "by_level_difference_of_relative_humidity": {
+    "lat_0_30": [
+     -0.0001,
+     0.0065,
+     -0.02,
+     -0.0454,
+     -0.0204,
+     -0.0299,
+     -0.0725,
+     -0.0353,
+     0.0324,
+     0.0259
+    ],
+    "lat_30_60": [
+     -0.0001,
+     -0.0001,
+     -0.0207,
+     -0.0229,
+     -0.0211,
+     -0.0093,
+     -0.0102,
+     -0.0028,
+     0.0046,
+     0.0063
+    ],
+    "lat_60_90": [
+     -0.0,
+     0.0004,
+     0.0023,
+     -0.0078,
+     -0.0045,
+     0.0016,
+     0.0069,
+     -0.001,
+     -0.004,
+     0.0201
+    ],
+    "90S_60S": [
+     0.0,
+     0.0052,
+     0.0171,
+     -0.0076,
+     -0.0082,
+     0.0001,
+     -0.0014,
+     -0.0094,
+     0.0038,
+     0.0114
+    ],
+    "60S_30S": [
+     0.0,
+     -0.0049,
+     -0.0215,
+     -0.0245,
+     -0.0226,
+     -0.0099,
+     -0.0131,
+     -0.0021,
+     0.0065,
+     0.0154
+    ],
+    "30S_0": [
+     -0.0002,
+     -0.0033,
+     -0.0437,
+     -0.0546,
+     -0.0243,
+     -0.053,
+     -0.0794,
+     -0.0386,
+     0.0383,
+     0.0291
+    ],
+    "0_30N": [
+     0.0,
+     0.0163,
+     0.0038,
+     -0.0362,
+     -0.0165,
+     -0.0068,
+     -0.0656,
+     -0.032,
+     0.0265,
+     0.0228
+    ],
+    "30N_60N": [
+     -0.0001,
+     0.0047,
+     -0.02,
+     -0.0213,
+     -0.0195,
+     -0.0087,
+     -0.0072,
+     -0.0034,
+     0.0027,
+     -0.0027
+    ],
+    "60N_90N": [
+     -0.0,
+     -0.0044,
+     -0.0125,
+     -0.008,
+     -0.0008,
+     0.0031,
+     0.0152,
+     0.0074,
+     -0.0118,
+     0.0287
+    ]
+   },
+   "level_groups_by_substitution": {
+    "parts": {
+     "c_high": -0.0044,
+     "c_mid": -0.0055,
+     "c_low": 0.0162
+    },
+    "sum_of_parts": 0.0062,
+    "change_of_the_product": 0.0063,
+    "change_of_code_164": 0.009,
+    "remainder": 0.0027,
+    "remainder_over_change": 0.304
+   },
+   "level_groups_in_sunlight_by_fit": {
+    "cells": 1728,
+    "coefficients": {
+     "c_high": 0.1077,
+     "c_mid": 0.1763,
+     "c_low": 0.2959,
+     "sic": -0.1117,
+     "constant": 0.0008
+    },
+    "parts_w_m2": {
+     "c_high": 0.304,
+     "c_mid": 0.709,
+     "c_low": -2.498,
+     "sic": 0.0,
+     "constant": -0.268
+    },
+    "sum_of_parts_w_m2": -1.752,
+    "change_in_absorbed_w_m2": -1.751,
+    "outside_the_albedo_w_m2": 0.001,
+    "r_squared": 0.853,
+    "correlation_of_high_and_low_changes": 0.1
+   },
+   "classes": {
+    "clt": {
+     "cover_inside_convecting": [
+      0.5288,
+      0.5325
+     ],
+     "cover_inside_quiet": [
+      0.3528,
+      0.3716
+     ],
+     "convecting_share_change": -0.0201,
+     "convecting_inside_change": 0.0009,
+     "quiet_share_change": 0.0137,
+     "quiet_inside_change": 0.0145,
+     "change": 0.009,
+     "from_the_shares": -0.0064,
+     "from_inside_the_classes": 0.0154
+    },
+    "c_high": {
+     "cover_inside_convecting": [
+      0.3289,
+      0.2994
+     ],
+     "cover_inside_quiet": [
+      0.1094,
+      0.1193
+     ],
+     "convecting_share_change": -0.0119,
+     "convecting_inside_change": -0.0068,
+     "quiet_share_change": 0.0043,
+     "quiet_inside_change": 0.0077,
+     "change": -0.0067,
+     "from_the_shares": -0.0076,
+     "from_inside_the_classes": 0.0009
+    },
+    "c_mid": {
+     "cover_inside_convecting": [
+      0.1954,
+      0.2043
+     ],
+     "cover_inside_quiet": [
+      0.1155,
+      0.1045
+     ],
+     "convecting_share_change": -0.0076,
+     "convecting_inside_change": 0.0021,
+     "quiet_share_change": 0.0042,
+     "quiet_inside_change": -0.0085,
+     "change": -0.0099,
+     "from_the_shares": -0.0034,
+     "from_inside_the_classes": -0.0064
+    },
+    "c_low": {
+     "cover_inside_convecting": [
+      0.243,
+      0.2684
+     ],
+     "cover_inside_quiet": [
+      0.2539,
+      0.2729
+     ],
+     "convecting_share_change": -0.0097,
+     "convecting_inside_change": 0.0059,
+     "quiet_share_change": 0.01,
+     "quiet_inside_change": 0.0145,
+     "change": 0.0207,
+     "from_the_shares": 0.0003,
+     "from_inside_the_classes": 0.0204
+    }
+   }
+  },
+  "years_6_to_10": {
+   "global_means": {
+    "surface_k": {
+     "undiluted": 295.7867,
+     "mixing": 289.7542,
+     "difference": -6.0325
+    },
+    "cloud_cover": {
+     "undiluted": 0.4604,
+     "mixing": 0.4927,
+     "difference": 0.0322
+    },
+    "high_cover": {
+     "undiluted": 0.2533,
+     "mixing": 0.2136,
+     "difference": -0.0397
+    },
+    "middle_cover": {
+     "undiluted": 0.1843,
+     "mixing": 0.1724,
+     "difference": -0.0119
+    },
+    "low_cover": {
+     "undiluted": 0.2717,
+     "mixing": 0.3449,
+     "difference": 0.0732
+    },
+    "absorbed_sunlight_w_m2": {
+     "undiluted": 248.6642,
+     "mixing": 239.3686,
+     "difference": -9.2956
+    },
+    "outgoing_infrared_w_m2": {
+     "undiluted": 247.1245,
+     "mixing": 239.2951,
+     "difference": -7.8294
+    },
+    "net_top_w_m2": {
+     "undiluted": 1.5397,
+     "mixing": 0.0735,
+     "difference": -1.4662
+    },
+    "clear_sky_absorbed_sunlight_w_m2": {
+     "undiluted": 294.0402,
+     "mixing": 290.0625,
+     "difference": -3.9778
+    },
+    "clear_sky_outgoing_infrared_w_m2": {
+     "undiluted": 268.3627,
+     "mixing": 259.4199,
+     "difference": -8.9428
+    },
+    "cloud_effect_sunlight_w_m2": {
+     "undiluted": -45.376,
+     "mixing": -50.6939,
+     "difference": -5.3179
+    },
+    "cloud_effect_infrared_w_m2": {
+     "undiluted": 21.2382,
+     "mixing": 20.1248,
+     "difference": -1.1134
+    },
+    "cloud_effect_net_w_m2": {
+     "undiluted": -24.1378,
+     "mixing": -30.569,
+     "difference": -6.4313
+    },
+    "clear_sky_net_w_m2": {
+     "undiluted": 25.6775,
+     "mixing": 30.6426,
+     "difference": 4.9651
+    },
+    "rain_mm_day": {
+     "undiluted": 3.9936,
+     "mixing": 3.4158,
+     "difference": -0.5778
+    },
+    "convective_rain_mm_day": {
+     "undiluted": 3.0332,
+     "mixing": 2.5385,
+     "difference": -0.4947
+    },
+    "vapour_kg_m2": {
+     "undiluted": 52.5785,
+     "mixing": 32.615,
+     "difference": -19.9634
+    },
+    "convecting_share_of_cells_and_records": {
+     "undiluted": 0.2201,
+     "mixing": 0.1552,
+     "difference": -0.0649
+    }
+   },
+   "by_level": {
+    "cl": {
+     "undiluted": [
+      0.0,
+      0.0948,
+      0.128,
+      0.1101,
+      0.0956,
+      0.091,
+      0.0895,
+      0.1445,
+      0.1344,
+      0.0805
+     ],
+     "difference": [
+      -0.0,
+      -0.0382,
+      -0.0158,
+      0.0032,
+      -0.0051,
+      -0.0033,
+      -0.0072,
+      0.0028,
+      0.0715,
+      0.0019
+     ]
+    },
+    "rh": {
+     "undiluted": [
+      0.0591,
+      0.4414,
+      0.5573,
+      0.5409,
+      0.5406,
+      0.5615,
+      0.6175,
+      0.7072,
+      0.7625,
+      0.7158
+     ],
+     "difference": [
+      -0.0466,
+      -0.0655,
+      -0.0803,
+      -0.0402,
+      -0.0359,
+      -0.053,
+      -0.0627,
+      -0.0204,
+      0.0255,
+      0.0314
+     ]
+    },
+    "temperature_difference_k": [
+     -0.7371,
+     -6.1451,
+     -9.9547,
+     -10.0812,
+     -8.8422,
+     -7.1477,
+     -5.9826,
+     -5.6333,
+     -5.7746,
+     -6.1885
+    ]
+   },
+   "parts_of_the_global_difference": {
+    "lat_0_30": {
+     "area_share": 0.4648,
+     "cloud_cover": 0.0339,
+     "high_cover": -0.0057,
+     "low_cover": 0.0501,
+     "absorbed_sunlight_w_m2": -5.7026,
+     "cloud_effect_sunlight_w_m2": -5.4525,
+     "outgoing_infrared_w_m2": -3.2587
+    },
+    "lat_30_60": {
+     "area_share": 0.4094,
+     "cloud_cover": 0.0082,
+     "high_cover": -0.0223,
+     "low_cover": 0.0285,
+     "absorbed_sunlight_w_m2": -2.9479,
+     "cloud_effect_sunlight_w_m2": -0.9439,
+     "outgoing_infrared_w_m2": -3.1192
+    },
+    "lat_60_90": {
+     "area_share": 0.1258,
+     "cloud_cover": -0.0098,
+     "high_cover": -0.0117,
+     "low_cover": -0.0054,
+     "absorbed_sunlight_w_m2": -0.6451,
+     "cloud_effect_sunlight_w_m2": 1.0785,
+     "outgoing_infrared_w_m2": -1.4515
+    },
+    "90S_60S": {
+     "area_share": 0.0629,
+     "cloud_cover": -0.0036,
+     "high_cover": -0.0048,
+     "low_cover": -0.002,
+     "absorbed_sunlight_w_m2": -0.2456,
+     "cloud_effect_sunlight_w_m2": 0.5911,
+     "outgoing_infrared_w_m2": -0.5893
+    },
+    "60S_30S": {
+     "area_share": 0.2047,
+     "cloud_cover": 0.009,
+     "high_cover": -0.0096,
+     "low_cover": 0.0187,
+     "absorbed_sunlight_w_m2": -1.4816,
+     "cloud_effect_sunlight_w_m2": -1.4181,
+     "outgoing_infrared_w_m2": -1.4497
+    },
+    "30S_0": {
+     "area_share": 0.2324,
+     "cloud_cover": 0.0178,
+     "high_cover": -0.0015,
+     "low_cover": 0.0255,
+     "absorbed_sunlight_w_m2": -2.7759,
+     "cloud_effect_sunlight_w_m2": -2.6533,
+     "outgoing_infrared_w_m2": -1.8187
+    },
+    "0_30N": {
+     "area_share": 0.2324,
+     "cloud_cover": 0.0161,
+     "high_cover": -0.0042,
+     "low_cover": 0.0246,
+     "absorbed_sunlight_w_m2": -2.9267,
+     "cloud_effect_sunlight_w_m2": -2.7992,
+     "outgoing_infrared_w_m2": -1.44
+    },
+    "30N_60N": {
+     "area_share": 0.2047,
+     "cloud_cover": -0.0008,
+     "high_cover": -0.0126,
+     "low_cover": 0.0098,
+     "absorbed_sunlight_w_m2": -1.4663,
+     "cloud_effect_sunlight_w_m2": 0.4742,
+     "outgoing_infrared_w_m2": -1.6695
+    },
+    "60N_90N": {
+     "area_share": 0.0629,
+     "cloud_cover": -0.0062,
+     "high_cover": -0.0069,
+     "low_cover": -0.0034,
+     "absorbed_sunlight_w_m2": -0.3995,
+     "cloud_effect_sunlight_w_m2": 0.4874,
+     "outgoing_infrared_w_m2": -0.8622
+    }
+   },
+   "by_level_difference_of_cover": {
+    "lat_0_30": [
+     -0.0,
+     -0.0499,
+     0.0233,
+     0.0264,
+     0.0043,
+     -0.003,
+     -0.0152,
+     -0.012,
+     0.1203,
+     0.003
+    ],
+    "lat_30_60": [
+     0.0,
+     -0.0288,
+     -0.0457,
+     -0.0088,
+     -0.0024,
+     0.0085,
+     0.0107,
+     0.0324,
+     0.049,
+     0.0074
+    ],
+    "lat_60_90": [
+     0.0,
+     -0.0253,
+     -0.0634,
+     -0.044,
+     -0.0488,
+     -0.0427,
+     -0.0359,
+     -0.0389,
+     -0.0354,
+     -0.02
+    ],
+    "90S_60S": [
+     0.0,
+     -0.0185,
+     -0.0554,
+     -0.0354,
+     -0.0358,
+     -0.0201,
+     -0.0159,
+     -0.0282,
+     -0.0247,
+     -0.0212
+    ],
+    "60S_30S": [
+     0.0,
+     -0.0268,
+     -0.0411,
+     -0.0055,
+     -0.0035,
+     0.0083,
+     0.0064,
+     0.04,
+     0.0634,
+     0.0074
+    ],
+    "30S_0": [
+     -0.0,
+     -0.0488,
+     0.0263,
+     0.0284,
+     0.0042,
+     -0.0038,
+     -0.0184,
+     -0.0043,
+     0.1158,
+     0.0032
+    ],
+    "0_30N": [
+     0.0,
+     -0.051,
+     0.0204,
+     0.0244,
+     0.0045,
+     -0.0021,
+     -0.012,
+     -0.0197,
+     0.1247,
+     0.0029
+    ],
+    "30N_60N": [
+     0.0,
+     -0.0309,
+     -0.0503,
+     -0.012,
+     -0.0012,
+     0.0087,
+     0.015,
+     0.0249,
+     0.0346,
+     0.0074
+    ],
+    "60N_90N": [
+     0.0,
+     -0.0321,
+     -0.0714,
+     -0.0525,
+     -0.0619,
+     -0.0653,
+     -0.0558,
+     -0.0497,
+     -0.0461,
+     -0.0188
+    ]
+   },
+   "by_level_difference_of_relative_humidity": {
+    "lat_0_30": [
+     -0.0808,
+     -0.0102,
+     -0.0827,
+     -0.0337,
+     -0.037,
+     -0.0942,
+     -0.1218,
+     -0.0402,
+     0.0614,
+     0.0562
+    ],
+    "lat_30_60": [
+     -0.0187,
+     -0.0982,
+     -0.0733,
+     -0.0408,
+     -0.0232,
+     -0.0002,
+     0.0043,
+     0.0132,
+     0.0111,
+     0.0084
+    ],
+    "lat_60_90": [
+     -0.0113,
+     -0.1638,
+     -0.0945,
+     -0.0625,
+     -0.0729,
+     -0.0725,
+     -0.0623,
+     -0.0566,
+     -0.0601,
+     0.0151
+    ],
+    "90S_60S": [
+     -0.0113,
+     -0.1071,
+     -0.0809,
+     -0.0466,
+     -0.0484,
+     -0.0425,
+     -0.034,
+     -0.0336,
+     -0.0318,
+     -0.0046
+    ],
+    "60S_30S": [
+     -0.0254,
+     -0.0557,
+     -0.0579,
+     -0.0329,
+     -0.0163,
+     0.0106,
+     0.0134,
+     0.0253,
+     0.0267,
+     0.0195
+    ],
+    "30S_0": [
+     -0.0926,
+     -0.0007,
+     -0.0751,
+     -0.0293,
+     -0.0391,
+     -0.0944,
+     -0.1129,
+     -0.0227,
+     0.0762,
+     0.0687
+    ],
+    "0_30N": [
+     -0.0691,
+     -0.0196,
+     -0.0902,
+     -0.038,
+     -0.035,
+     -0.0941,
+     -0.1306,
+     -0.0578,
+     0.0466,
+     0.0436
+    ],
+    "30N_60N": [
+     -0.012,
+     -0.1407,
+     -0.0887,
+     -0.0488,
+     -0.03,
+     -0.0109,
+     -0.0048,
+     0.0011,
+     -0.0045,
+     -0.0028
+    ],
+    "60N_90N": [
+     -0.0113,
+     -0.2205,
+     -0.1081,
+     -0.0783,
+     -0.0975,
+     -0.1024,
+     -0.0906,
+     -0.0797,
+     -0.0884,
+     0.0347
+    ]
+   },
+   "level_groups_by_substitution": {
+    "parts": {
+     "c_high": -0.0199,
+     "c_mid": -0.0059,
+     "c_low": 0.0512
+    },
+    "sum_of_parts": 0.0255,
+    "change_of_the_product": 0.0255,
+    "change_of_code_164": 0.0322,
+    "remainder": 0.0067,
+    "remainder_over_change": 0.209
+   },
+   "level_groups_in_sunlight_by_fit": {
+    "cells": 2048,
+    "coefficients": {
+     "c_high": 0.0975,
+     "c_mid": 0.1597,
+     "c_low": 0.2422,
+     "sic": 0.1737,
+     "constant": 0.0084
+    },
+    "parts_w_m2": {
+     "c_high": 1.129,
+     "c_mid": 0.518,
+     "c_low": -6.935,
+     "sic": -1.139,
+     "constant": -2.869
+    },
+    "sum_of_parts_w_m2": -9.296,
+    "change_in_absorbed_w_m2": -9.296,
+    "outside_the_albedo_w_m2": -0.0,
+    "r_squared": 0.727,
+    "correlation_of_high_and_low_changes": 0.3
+   },
+   "classes": {
+    "clt": {
+     "cover_inside_convecting": [
+      0.5166,
+      0.5928
+     ],
+     "cover_inside_quiet": [
+      0.4445,
+      0.4742
+     ],
+     "convecting_share_change": -0.036,
+     "convecting_inside_change": 0.0143,
+     "quiet_share_change": 0.0298,
+     "quiet_inside_change": 0.0241,
+     "change": 0.0322,
+     "from_the_shares": -0.0062,
+     "from_inside_the_classes": 0.0384
+    },
+    "c_high": {
+     "cover_inside_convecting": [
+      0.3489,
+      0.3421
+     ],
+     "cover_inside_quiet": [
+      0.2263,
+      0.19
+     ],
+     "convecting_share_change": -0.0224,
+     "convecting_inside_change": -0.0013,
+     "quiet_share_change": 0.0135,
+     "quiet_inside_change": -0.0295,
+     "change": -0.0397,
+     "from_the_shares": -0.0089,
+     "from_inside_the_classes": -0.0308
+    },
+    "c_mid": {
+     "cover_inside_convecting": [
+      0.189,
+      0.2558
+     ],
+     "cover_inside_quiet": [
+      0.183,
+      0.157
+     ],
+     "convecting_share_change": -0.0144,
+     "convecting_inside_change": 0.0125,
+     "quiet_share_change": 0.011,
+     "quiet_inside_change": -0.0211,
+     "change": -0.0119,
+     "from_the_shares": -0.0034,
+     "from_inside_the_classes": -0.0086
+    },
+    "c_low": {
+     "cover_inside_convecting": [
+      0.244,
+      0.3267
+     ],
+     "cover_inside_quiet": [
+      0.2795,
+      0.3482
+     ],
+     "convecting_share_change": -0.0185,
+     "convecting_inside_change": 0.0155,
+     "quiet_share_change": 0.0204,
+     "quiet_inside_change": 0.0558,
+     "change": 0.0732,
+     "from_the_shares": 0.0019,
+     "from_inside_the_classes": 0.0713
+    }
+   }
+  },
+  "yearly": {
+   "ts": {
+    "undiluted": [
+     294.9763,
+     295.4481,
+     295.8406,
+     296.2172,
+     296.4515
+    ],
+    "mixing": [
+     289.6649,
+     289.7512,
+     289.7684,
+     289.7974,
+     289.7892
+    ],
+    "difference": -6.0325,
+    "undiluted_s": 0.592,
+    "over_s": -10.19
+   },
+   "clt": {
+    "undiluted": [
+     0.4644,
+     0.4611,
+     0.4583,
+     0.46,
+     0.4582
+    ],
+    "mixing": [
+     0.4929,
+     0.4951,
+     0.4922,
+     0.4916,
+     0.4915
+    ],
+    "difference": 0.0322,
+    "undiluted_s": 0.0025,
+    "over_s": 12.74
+   },
+   "asr": {
+    "undiluted": [
+     248.0032,
+     248.5389,
+     249.0898,
+     248.683,
+     249.0061
+    ],
+    "mixing": [
+     239.4812,
+     239.0537,
+     239.4706,
+     239.3784,
+     239.459
+    ],
+    "difference": -9.2956,
+    "undiluted_s": 0.4333,
+    "over_s": -21.45
+   },
+   "olr": {
+    "undiluted": [
+     245.7619,
+     246.8065,
+     247.0777,
+     247.8603,
+     248.1161
+    ],
+    "mixing": [
+     238.8671,
+     239.114,
+     239.4431,
+     239.5088,
+     239.5424
+    ],
+    "difference": -7.8294,
+    "undiluted_s": 0.9334,
+    "over_s": -8.39
+   },
+   "net": {
+    "undiluted": [
+     2.2413,
+     1.7324,
+     2.0121,
+     0.8227,
+     0.89
+    ],
+    "mixing": [
+     0.6141,
+     -0.0603,
+     0.0275,
+     -0.1303,
+     -0.0834
+    ],
+    "difference": -1.4662,
+    "undiluted_s": 0.6498,
+    "over_s": -2.26
+   },
+   "cre_sw": {
+    "undiluted": [
+     -45.6852,
+     -45.4231,
+     -45.1499,
+     -45.3572,
+     -45.2645
+    ],
+    "mixing": [
+     -50.7847,
+     -51.1521,
+     -50.7552,
+     -50.4722,
+     -50.3052
+    ],
+    "difference": -5.3179,
+    "undiluted_s": 0.2011,
+    "over_s": -26.45
+   },
+   "cre_lw": {
+    "undiluted": [
+     21.3762,
+     21.1749,
+     21.2894,
+     21.1606,
+     21.19
+    ],
+    "mixing": [
+     20.2232,
+     20.2687,
+     20.0569,
+     20.0409,
+     20.0344
+    ],
+    "difference": -1.1134,
+    "undiluted_s": 0.0922,
+    "over_s": -12.07
+   },
+   "cre_net": {
+    "undiluted": [
+     -24.309,
+     -24.2482,
+     -23.8605,
+     -24.1966,
+     -24.0745
+    ],
+    "mixing": [
+     -30.5615,
+     -30.8833,
+     -30.6983,
+     -30.4313,
+     -30.2708
+    ],
+    "difference": -6.4313,
+    "undiluted_s": 0.1774,
+    "over_s": -36.26
+   },
+   "casr": {
+    "undiluted": [
+     293.6884,
+     293.962,
+     294.2398,
+     294.0402,
+     294.2706
+    ],
+    "mixing": [
+     290.2659,
+     290.2058,
+     290.2258,
+     289.8506,
+     289.7642
+    ],
+    "difference": -3.9778,
+    "undiluted_s": 0.236,
+    "over_s": -16.86
+   },
+   "colr": {
+    "undiluted": [
+     267.1381,
+     267.9814,
+     268.3671,
+     269.0209,
+     269.3061
+    ],
+    "mixing": [
+     259.0903,
+     259.3828,
+     259.5,
+     259.5497,
+     259.5768
+    ],
+    "difference": -8.9428,
+    "undiluted_s": 0.8614,
+    "over_s": -10.38
+   },
+   "c_high": {
+    "undiluted": [
+     0.2559,
+     0.2533,
+     0.2534,
+     0.2521,
+     0.2517
+    ],
+    "mixing": [
+     0.2158,
+     0.2143,
+     0.213,
+     0.2121,
+     0.213
+    ],
+    "difference": -0.0397,
+    "undiluted_s": 0.0016,
+    "over_s": -24.25
+   },
+   "c_mid": {
+    "undiluted": [
+     0.1861,
+     0.1841,
+     0.1837,
+     0.1834,
+     0.1841
+    ],
+    "mixing": [
+     0.1739,
+     0.1746,
+     0.1719,
+     0.1721,
+     0.1693
+    ],
+    "difference": -0.0119,
+    "undiluted_s": 0.001,
+    "over_s": -11.41
+   },
+   "c_low": {
+    "undiluted": [
+     0.2741,
+     0.2745,
+     0.2699,
+     0.2715,
+     0.2685
+    ],
+    "mixing": [
+     0.3433,
+     0.3458,
+     0.3453,
+     0.3456,
+     0.3444
+    ],
+    "difference": 0.0732,
+    "undiluted_s": 0.0026,
+    "over_s": 27.93
+   }
+  },
+  "mean_cloud_water_ratio_by_level_years_6_to_10": [
+   0.0,
+   0.452,
+   0.643,
+   0.759,
+   0.734,
+   0.745,
+   0.715,
+   0.853,
+   1.301,
+   0.983
+  ],
+  "ice": {
+   "change_of_cover": 0.0322,
+   "over_the_grown_ice": {
+    "area_share": 0.0821,
+    "part": -0.0061,
+    "share_of_change": -0.189,
+    "mean_difference": -0.0741,
+    "low_cover_difference": -0.0529,
+    "asr_part": -0.801,
+    "ts_difference": -10.587
+   },
+   "over_or_beside_it": {
+    "area_share": 0.1701,
+    "part": -0.009,
+    "share_of_change": -0.279,
+    "mean_difference": -0.053,
+    "low_cover_difference": -0.0282,
+    "asr_part": -1.153,
+    "ts_difference": -9.161
+   },
+   "elsewhere": {
+    "area_share": 0.8299,
+    "part": 0.0413,
+    "share_of_change": 1.279,
+    "mean_difference": 0.0497,
+    "low_cover_difference": 0.0939,
+    "asr_part": -8.143,
+    "ts_difference": -5.391
+   },
+   "asr_change": -9.296,
+   "grown_ice_area_share_north": 0.0548,
+   "grown_ice_area_share_south": 0.0273
+  },
+  "fast_and_slow": {
+   "ts": {
+    "fast": 0.0035,
+    "years_6_to_10": -6.0325,
+    "slow": -6.036,
+    "fast_over_years": -0.001
+   },
+   "clt": {
+    "fast": 0.009,
+    "years_6_to_10": 0.0322,
+    "slow": 0.0232,
+    "fast_over_years": 0.28
+   },
+   "c_high": {
+    "fast": -0.0067,
+    "years_6_to_10": -0.0397,
+    "slow": -0.033,
+    "fast_over_years": 0.169
+   },
+   "c_mid": {
+    "fast": -0.0099,
+    "years_6_to_10": -0.0119,
+    "slow": -0.002,
+    "fast_over_years": 0.832
+   },
+   "c_low": {
+    "fast": 0.0207,
+    "years_6_to_10": 0.0732,
+    "slow": 0.0525,
+    "fast_over_years": 0.283
+   },
+   "asr": {
+    "fast": -1.7508,
+    "years_6_to_10": -9.2956,
+    "slow": -7.5448,
+    "fast_over_years": 0.188
+   },
+   "olr": {
+    "fast": 1.7272,
+    "years_6_to_10": -7.8294,
+    "slow": -9.5566,
+    "fast_over_years": -0.221
+   },
+   "net": {
+    "fast": -3.478,
+    "years_6_to_10": -1.4662,
+    "slow": 2.0118,
+    "fast_over_years": 2.372
+   },
+   "cre_sw": {
+    "fast": -1.7834,
+    "years_6_to_10": -5.3179,
+    "slow": -3.5345,
+    "fast_over_years": 0.335
+   },
+   "cre_lw": {
+    "fast": -0.5012,
+    "years_6_to_10": -1.1134,
+    "slow": -0.6122,
+    "fast_over_years": 0.45
+   },
+   "cre_net": {
+    "fast": -2.2846,
+    "years_6_to_10": -6.4313,
+    "slow": -4.1467,
+    "fast_over_years": 0.355
+   },
+   "casr": {
+    "fast": 0.0326,
+    "years_6_to_10": -3.9778,
+    "slow": -4.0104,
+    "fast_over_years": -0.008
+   },
+   "colr": {
+    "fast": 1.226,
+    "years_6_to_10": -8.9428,
+    "slow": -10.1688,
+    "fast_over_years": -0.137
+   },
+   "clear_net": {
+    "fast": -1.1934,
+    "years_6_to_10": 4.9651,
+    "slow": 6.1585,
+    "fast_over_years": -0.24
+   },
+   "rain": {
+    "fast": 0.0362,
+    "years_6_to_10": -0.5778,
+    "slow": -0.614,
+    "fast_over_years": -0.063
+   },
+   "rain_conv": {
+    "fast": 0.0693,
+    "years_6_to_10": -0.4947,
+    "slow": -0.564,
+    "fast_over_years": -0.14
+   },
+   "prw": {
+    "fast": -0.4104,
+    "years_6_to_10": -19.9634,
+    "slow": -19.553,
+    "fast_over_years": 0.021
+   }
+  },
+  "cloud_share": {
+   "fast_net_effect_over_net_flux": 0.657,
+   "fast_sunlight_effect_over_absorbed": 1.019,
+   "years_sunlight_effect_over_absorbed": 0.572,
+   "years_net_effect_over_net_flux": 4.386,
+   "years_infrared_effect_over_outgoing": -0.142
+  }
+ },
+ "marks": {
+  "moon_cover": "years 6 to 10: the high group carries the fall by substitution (-0.0245 of -0.0426, the low group -0.0200, remainder +0.0037); the day side carries it (-0.031), and within it the afternoon quarter (-0.024); no band of latitude holds more than half (0 to 30 degrees -0.021, 30 to 60 degrees -0.017); the changes inside the two classes carry it (-0.036), the quiet class alone -0.028",
+  "moon_sunlight": "cloud carries the gain: the cloud's effect in sunlight changes by +6.71 of +6.72 W/m2; the afternoon quarter (+4.36) and the band within 30 degrees (+4.06) each hold more than half; by the fit no level group holds more than half over years 6 to 10 (low +3.05, high +1.90, middle +0.43, constant +1.19 W/m2) and the low group holds it in the first lunar day (+3.55 of +5.29)",
+  "moon_fast": "the fast response carries the cloud change: -0.0285 in the first lunar day, 0.67 of the change of years 6 to 10, and +5.29 W/m2 of absorbed sunlight, 0.79; in the leading four records -0.0057 and +1.80 W/m2; by the rule the first lunar day's level groups stay unranked, the remainder being 0.27 of the change",
+  "share_through_cloud": "first lunar day: the cloud's net effect gains 4.27 W/m2 against 3.99 W/m2 of net flux at the top (1.07); leading four records 1.50 against 1.24 (1.20); years 6 to 10: 6.71 of 6.72 W/m2 in sunlight (1.00) and 6.00 against 1.37 W/m2 in the net (4.4), the clear sky shedding 4.63 W/m2 more from the warmer surface; both forms give the whole gain to cloud",
+  "earth": "the low group carries the rise (+0.051 by substitution against -0.020 and -0.006, remainder +0.007 of +0.032); the band within 30 degrees holds +0.034; the cells whose sea ice grows hold -0.006 and with their neighbours -0.009, so none of the rise lies over or beside the ice; the first thirty days hold +0.009, 0.28 of the rise, with the surfaces within 0.17 K",
+  "physics_or_setting": "neither mark of the rules is met. The fast responses of the two worlds differ in sign, in cover (-0.029 and -0.006 on the Moon, +0.009 on Earth) and in the cloud's effect in sunlight (+5.38 and +1.83 against -1.78 W/m2), so the worlds part before their surfaces move. The rules that produce the lunar change, the stratiform cover against rcrit and the convective cover from the convective rain, hold PlaSim's constants and CONVDAY, a value chosen by rule; no value fitted on a run with an undiluted parcel enters them"
+ },
+ "verdict": {
+  "reading": "on both worlds the mixing dries the air above the lowest layers, thins out the convecting cells and lowers the high cover (-0.029 on the Moon, -0.040 on Earth). The worlds part in the low cloud. Earth's rises at sigma 0.924 (+0.071; +0.120 within 30 degrees), where its relative humidity rises with that of the lowest level (+0.025 and +0.031) and where rcrit is 0.924. The Moon's low cloud stands at sigma 0.82 to 0.89, 6 to 11 km up, in air that the mixing dries by 0.09 to 0.105, and the lunar levels whose humidity rises in the first records (sigma 0.977 and 0.994, within 1.2 km of the surface) carry thresholds of 0.977 and 0.994 and hold a cover of 0.002",
+  "interpretation": "the lunar sign follows from the scheme's drying of the free air, which both worlds share, acting on a column whose low cloud lies above its moist layer; Terluna's fitted calibrations act on the clear sky and on the base climate and stand outside the cover rules. Two Earth-shaped values stay in the path and are untested here: the critical humidity laid on sigma, which puts the lunar boundary layer under thresholds of 0.95 to 0.99, and the level sets, ten on Earth with one level between sigma 0.87 and 0.95 and fifteen on the Moon",
+  "confidence": "fair that no calibration fitted with an undiluted parcel sets the sign, since the cover rules hold none and the clear sky moves by 0.01 W/m2 in sunlight; low to fair that the sign holds under any threshold profile or level set, which one pair of runs each would test"
+ },
+ "proposed_runs": [
+  {
+   "run": "the lunar pair once more with the critical humidity laid by height",
+   "what": "base and twin from the same start with RCRIT of the seven lowest layers taken at each layer's height on Earth's scale height of 8 km in place of its sigma (0.96, 0.86 and 0.85 above), a namelist entry",
+   "cost": "two runs of ten lunar years side by side on 4 processes each: about 35 minutes of the compute machine",
+   "separates": "a low cover that rises with the mixing, or a fall in cover less than half of -0.043, gives the sign to the threshold's profile; a fall that persists gives it to the dry free air"
+  },
+  {
+   "run": "the Earth pair on the Moon's fifteen levels",
+   "what": "the corrected control under simplified Betts-Miller, undiluted and at 2.1 on four steps, from the cold start",
+   "cost": "two runs of ten years side by side: about 35 minutes, an estimate from the 22 minutes of the ten-level runs scaled by the level count",
+   "separates": "a rise in Earth's low cloud that persists on fifteen levels clears the level set; a rise that vanishes gives Earth's sign to its ten levels"
+  }
+ ],
+ "summary": {
+  "where": "the lunar cover falls by 0.043 over years 6 to 10: at sigma 0.12 to 0.32 (-0.013, -0.019, -0.018) and at sigma 0.82 to 0.89 (-0.017, -0.016, -0.009), on the day side (-0.031), most in the afternoon quarter (-0.024), between the equator and 60 degrees (-0.038); the gain of 6.72 W/m2 in absorbed sunlight is the cloud's (+6.71) and lies in the afternoon (+4.36) and the morning (+2.24), within 30 degrees (+4.06) and at 30 to 60 degrees (+2.39)",
+  "when": "two thirds of the fall in cover and four fifths of the gain in sunlight stand in the first lunar day, while the surface has warmed 0.75 K in the mean; the warming surface adds -0.014 in cover, in the high group, and +1.43 W/m2",
+  "why": "relative humidity falls by 0.09 to 0.14 from sigma 0.32 to 0.89 and the cover follows the stratiform rule's threshold of 0.85 to 0.89; the share of convecting cells falls from 0.208 to 0.165",
+  "earth": "Earth's rise is low cloud at sigma 0.924 in the quiet tropics, present in the first thirty days, and the cover falls over the grown ice",
+  "status": "a reading of four existing runs and of the code; the verdict between the worlds' physics and the threshold's profile waits on the two proposed pairs"
+ },
+ "limits": [
+  "one realization of each run; ten years, both lunar runs still warming and the Earth pair unsettled",
+  "means over 71.5 hours on the Moon, which resolve the lunar day in ten positions of the Sun, and over a day on Earth, whose hour of day is left out",
+  "the clear-sky fields are snapshots of each interval's last step, 120 a year on the Moon; on Earth every snapshot falls at one hour of the day, so the Earth pair's clear-sky values serve as differences alone",
+  "relative humidity is computed from interval means and differs from the mean of the model's own; the first and last record of each year lack a humidity mean",
+  "group covers are random overlaps of interval means, which give a total 0.012 above code 164 in the base; the groups' parts come from a substitution on mean fields, with remainders of 0.09 (Moon) and 0.21 (Earth) of the change",
+  "the fast window by the rule holds one lunar day in which the surfaces part by up to 1.49 K, the land answering the Sun inside it; the four leading records hold a burst of 0.89 mm/day more rain as the scheme adjusts",
+  "Earth's fast window is the first thirty days of a cold start, in one season",
+  "the classes divide cells and records by a mean convective rain of 0.1 mm/day over 71.5 hours or a day, so each class mixes steps with and without flagged layers",
+  "the fit of the albedo's change on the groups' covers is a statistical attribution on one pair of mean fields (r squared 0.94 on the Moon, 0.73 on Earth)",
+  "the mechanism is read from the code and from co-variation in the output; no run varies a threshold, a level set or a calibration",
+  "nothing here is a statement about the Moon's real climate"
+ ],
+ "full_record": {
+  "where": "research drive, agents/mixing_cloud: rules.md, readings.json, scripts, reduced",
+  "readings_sha256": "bf451ebddba14861a9996ff9f61748a9a92b92760675f4e40d0328743977cb1c"
+ }
+}

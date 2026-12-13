@@ -1,0 +1,414 @@
+--- a/src/module_mp_nssl_2mom.F
++++ b/src/module_mp_nssl_2mom.F
+@@ -302,6 +302,9 @@
+   real, public    :: graupelfallfac = 1.0 ! factor to adjust graupel fall speed
+   real, public    :: hailfallfac = 1.0 ! factor to adjust hail fall speed
+   integer, public :: icefallopt = 3 ! 1= default, 2 = Ferrier ice fall speed; 3 = adjusted Ferrier (slightly high Vt)
++  integer, public :: nssl_gscale = 0      ! Lab: 0 keeps stock Earth gr=9.8; 1 scales gr, fall speeds & ventilation
++  real,    public :: nssl_ice_gexp = 0.0  ! Lab: cloud-ice gravity exponent when nssl_gscale=1; 0 keeps spherical
++  real,    public :: nssl_snow_gexp = 0.0 ! Lab: snow gravity exponent when nssl_gscale=1; 0 keeps spherical
+   integer, public :: icdx = 6 ! (graupel) 0=Ferrier; 1=leave drag coef. cd fixed; 2=vary by density, 4=set by user with cdxmin,cdxmax,etc.
+                                ! 6= Milbrandt and Morrison (2013) density-based fall speed
+   integer, public :: icdxhl = 6 ! (hail) 0=Ferrier; 1=leave drag coef. cd fixed; 2=vary by density, 4=set by user with cdxmin,cdxmax,etc.
+@@ -372,7 +375,7 @@
+                              ! otherwise cnuc = cwccn*(1. - renufrac) + ccnc(1:ngscnt)*renucfrac
+   real   , private :: ssf2kmax = 10. ! max value for ssf**cck in irenuc=4 or 5
+   real   , private :: cck = 0.6       ! exponent in Twomey expression
+-  real   , private :: ciintmx = 1.0e6 ! limit on ice concentration from primary nucleation
++  real   , public  :: ciintmx = 1.0e6 ! Lab: public for &nssl2mom_params; primary ice nucleation ceiling (m-3)
+ 
+   real   , private :: cwccn ! , cwmasn,cwmasx
+   real   , private :: ccwmx
+@@ -932,7 +935,12 @@
+       real, parameter :: ds = 0.42              ! snow terminal velocity power law coefficient 
+       real, parameter :: cp608 = 0.608          ! constant used in conversion of T to Tv
+ 
+-      real, parameter :: gr = 9.8
++      real :: gr = 9.8   ! Lab: Earth 9.8 m/s2 when nssl_gscale = 0; world_g when nssl_gscale = 1
++      real, parameter :: lab_g_earth = 9.81   ! Lab: Earth reference gravity (m/s2) for nssl_gscale = 1
++      real :: lab_g = lab_g_earth, lab_gratio = 1.0
++      real :: lab_ice_gexp = 0.0, lab_snow_gexp = 0.0
++      real :: lab_gfac_r = 1.0, lab_gfac_i = 1.0, lab_gfac_s = 1.0
++      real :: lab_ar = ar, lab_axr = 1647.81, lab_cs_vent = cs, lab_zw_vent = 124.9
+ 
+       real, parameter :: pi = 3.141592653589793
+       real, parameter :: piinv = 1./pi
+@@ -1291,7 +1299,8 @@
+      & nssl_raintypes, &
+      & infileunit, &
+      & compute_dualpol, &
+-     & myrank, mpiroot &
++     & myrank, mpiroot, &
++     & grv_in, dowr_in &
+      )
+ 
+   implicit none
+@@ -1329,6 +1338,8 @@
+ 
+    integer, optional, intent(in) :: eqtset_tmp
+    integer, optional, intent(in) :: index_ccna, index_cina, outfile
++   real, intent(in), optional :: grv_in   ! Lab: run gravity (m/s2), CM1 g
++   logical, intent(in), optional :: dowr_in   ! Lab: write summary lines to outfile when true
+ 
+ 
+    integer, intent(in) :: ipctmp,mixphase
+@@ -1358,6 +1369,9 @@
+ 
+       real :: alpjj, alpii, xnuii, xnujj
+       integer :: ii, jj
++      real :: lab_bi, lab_bs
++      integer :: lab_out
++      logical :: lab_dowr
+ 
+      IF ( is_initialized ) RETURN
+      is_initialized = .true.
+@@ -1523,6 +1537,34 @@
+         icenucopt = nssl_icenucopt
+       ENDIF
+ 
++      ! Lab: validate &nssl2mom_params ice/gravity controls ahead of lookup-table initialization.
++      IF ( nssl_gscale /= 0 .and. nssl_gscale /= 1 ) &
++        STOP 'Lab nssl: nssl_gscale must be 0 or 1'
++      IF ( .not.(nssl_ice_gexp >= 0.0) ) &
++        STOP 'Lab nssl: nssl_ice_gexp must be zero or positive'
++      IF ( .not.(nssl_snow_gexp >= 0.0) ) &
++        STOP 'Lab nssl: nssl_snow_gexp must be zero or positive'
++      IF ( nssl_gscale == 0 .and. (nssl_ice_gexp > 0.0 .or. nssl_snow_gexp > 0.0) ) &
++        STOP 'Lab nssl: nssl_ice_gexp and nssl_snow_gexp require nssl_gscale = 1'
++      IF ( icefallopt < 1 .or. icefallopt > 3 ) &
++        STOP 'Lab nssl: icefallopt must be 1, 2 or 3'
++      IF ( isnowfall < 1 .or. isnowfall > 3 ) &
++        STOP 'Lab nssl: isnowfall must be 1, 2 or 3'
++      IF ( icenucopt < 1 .or. icenucopt > 4 ) &
++        STOP 'Lab nssl: icenucopt must be 1, 2, 3 or 4'
++      IF ( .not.(ciintmx > 0.0) ) &
++        STOP 'Lab nssl: ciintmx must be positive'
++      IF ( .not.(icefallfac > 0.0) ) &
++        STOP 'Lab nssl: icefallfac must be positive'
++      IF ( .not.(snowfallfac > 0.0) ) &
++        STOP 'Lab nssl: snowfallfac must be positive'
++      IF ( present(grv_in) ) THEN
++        IF ( .not.(grv_in > 0.0) ) STOP 'Lab nssl: grv_in must be positive'
++        lab_g = grv_in
++      ELSE
++        lab_g = lab_g_earth
++      ENDIF
++
+ 
+       IF ( present ( myrank ) .and. present ( mpiroot ) ) THEN
+         myrankcm1 = myrank
+@@ -2458,6 +2500,80 @@
+ !      IF ( icefallfac /= 1.0 ) write(0,*) 'icefallfac = ',icefallfac
+ !      IF ( snowfallfac /= 1.0 ) write(0,*) 'snowfallfac = ',snowfallfac
+ 
++      ! Lab: precompute gravity scaling factors (read-only under OpenMP).
++      lab_gratio = 1.0
++      lab_ice_gexp = 0.0
++      lab_snow_gexp = 0.0
++      lab_gfac_r = 1.0
++      lab_gfac_i = 1.0
++      lab_gfac_s = 1.0
++      lab_ar = ar
++      lab_axr = ax(lr)
++      lab_cs_vent = cs
++      lab_zw_vent = 124.9
++      IF ( nssl_gscale == 1 ) THEN
++        gr = lab_g
++        lab_gratio = lab_g / lab_g_earth
++        IF ( nssl_ice_gexp > 0.0 ) THEN
++          lab_ice_gexp = nssl_ice_gexp
++        ELSE
++          IF ( icefallopt == 1 ) THEN
++            IF ( ixtaltype == 2 ) THEN
++              lab_bi = 0.42
++            ELSE
++              lab_bi = 1.415
++            ENDIF
++          ELSEIF ( icefallopt == 2 ) THEN
++            lab_bi = 0.6635
++          ELSE
++            lab_bi = 0.55
++          ENDIF
++          lab_ice_gexp = (lab_bi + 1.0) / 3.0
++        ENDIF
++        IF ( nssl_snow_gexp > 0.0 ) THEN
++          lab_snow_gexp = nssl_snow_gexp
++        ELSE
++          IF ( ipconc < 4 ) THEN
++            lab_bs = ds
++          ELSEIF ( isnowfall == 1 ) THEN
++            lab_bs = 0.25
++          ELSEIF ( isnowfall == 2 ) THEN
++            lab_bs = 0.42
++          ELSE
++            IF ( isnowdens == 2 ) THEN
++              lab_bs = 2.0 * 0.2635
++            ELSE
++              lab_bs = 3.0 * 0.2635
++            ENDIF
++          ENDIF
++          lab_snow_gexp = (lab_bs + 1.0) / 3.0
++        ENDIF
++        IF ( lab_gratio /= 1.0 ) THEN
++          lab_gfac_r = lab_gratio**((1.0 + br) / 3.0)
++          lab_gfac_i = lab_gratio**lab_ice_gexp
++          lab_gfac_s = lab_gratio**lab_snow_gexp
++          lab_ar = ar * lab_gfac_r
++          lab_axr = ax(lr) * lab_gfac_r
++          lab_cs_vent = cs * lab_gfac_s
++          lab_zw_vent = 124.9 * Sqrt(lab_gfac_r)
++        ENDIF
++      ENDIF
++      lab_dowr = .false.
++      lab_out = 6
++      IF ( present(outfile) ) lab_out = outfile
++      IF ( present(dowr_in) ) THEN
++        lab_dowr = dowr_in
++      ELSEIF ( present(outfile) ) THEN
++        lab_dowr = .true.
++      ENDIF
++      IF ( lab_dowr ) THEN
++        write(lab_out,*) '  Lab nssl: gscale',nssl_gscale,' gr',gr,' icefallopt',icefallopt, &
++                         ' isnowfall',isnowfall,' icenucopt',icenucopt,' ciintmx',ciintmx
++        write(lab_out,*) '  Lab nssl fall: gfac_r',lab_gfac_r,' gfac_i',lab_gfac_i, &
++                         ' gfac_s',lab_gfac_s,' ice_gexp',lab_ice_gexp,' snow_gexp',lab_snow_gexp, &
++                         ' icefallfac',icefallfac,' snowfallfac',snowfallfac
++      ENDIF
++
+   RETURN
+ END SUBROUTINE nssl_2mom_init
+ 
+@@ -6813,7 +6929,7 @@
+       real ar,br,cs,ds
+ !      real gf4p5, gf4ds, gf4br, ifirst, gf1ds
+ !      real gfcinu1, gfcinu1p47, gfcinu2p47
+-      real gr
++      real :: lab_fac   ! Lab: uses module gr (9.8 when nssl_gscale = 0; world_g when 1)
+       real rwrad,rwdia
+       real mwfac
+       integer il
+@@ -6854,7 +6970,7 @@
+ 
+       ar = 841.99666  
+       br = 0.8
+-      gr = 9.8
++      ! Lab: module gr holds 9.8 when nssl_gscale = 0, world_g when 1
+ !  new values for  cs and ds
+       cs = 12.42
+       ds = 0.42
+@@ -8109,6 +8225,35 @@
+             axx(mgs,lhl) = hailfallfac*axx(mgs,lhl)
+           ENDDO
+         ENDIF
++
++      ! Lab: scale empirical power-law species fall speeds and graupel/hail axx when nssl_gscale = 1.
++      IF ( nssl_gscale == 1 .and. lab_gratio /= 1.0 ) THEN
++        DO mgs = 1,ngscnt
++          IF ( lr > 1 .and. ( ildo == 0 .or. ildo == lr ) ) THEN
++            IF ( qx(mgs,lr) > qxmin(lr) ) vtxbar(mgs,lr,:) = vtxbar(mgs,lr,:) * lab_gfac_r
++          ENDIF
++          IF ( ls > 1 .and. ( ildo == 0 .or. ildo == ls ) ) THEN
++            IF ( qx(mgs,ls) > qxmin(ls) ) vtxbar(mgs,ls,:) = vtxbar(mgs,ls,:) * lab_gfac_s
++          ENDIF
++          IF ( li > 1 .and. ( ildo == 0 .or. ildo == li ) ) THEN
++            IF ( qx(mgs,li) > qxmin(li) ) vtxbar(mgs,li,:) = vtxbar(mgs,li,:) * lab_gfac_i
++          ENDIF
++          IF ( lh > 1 .and. ( ildo == 0 .or. ildo == lh ) .and. ( icdx == 6 .or. icdx <= 0 ) ) THEN
++            IF ( qx(mgs,lh) > qxmin(lh) ) THEN
++              lab_fac = lab_gratio**((bxx(mgs,lh) + 1.0)/3.0)
++              vtxbar(mgs,lh,:) = vtxbar(mgs,lh,:) * lab_fac
++              axx(mgs,lh) = axx(mgs,lh) * lab_fac
++            ENDIF
++          ENDIF
++          IF ( lhl > 1 .and. ( ildo == 0 .or. ildo == lhl ) .and. ( icdxhl == 6 .or. icdxhl <= 0 ) ) THEN
++            IF ( qx(mgs,lhl) > qxmin(lhl) ) THEN
++              lab_fac = lab_gratio**((bxx(mgs,lhl) + 1.0)/3.0)
++              vtxbar(mgs,lhl,:) = vtxbar(mgs,lhl,:) * lab_fac
++              axx(mgs,lhl) = axx(mgs,lhl) * lab_fac
++            ENDIF
++          ENDIF
++        ENDDO
++      ENDIF
+       
+       if ( ndebug1 .gt. 0 ) write(0,*) 'SETVTZ: END OF ROUTINE'
+ 
+@@ -11603,12 +11748,12 @@
+        IF ( rcond .eq. 2 .and. qx(mgs,lr) .gt. qxmin(lr) .and. cx(mgs,lr) > Max(cxmin,1.e-9) ) THEN
+           IF ( imurain == 3 ) THEN
+            IF ( izwisventr == 1 ) THEN
+-            rwvent(mgs) = ventrx(mgs)*(1.6 + 124.9*(1.e-3*rho0(mgs)*qx(mgs,lr))**.2046)
++            rwvent(mgs) = ventrx(mgs)*(1.6 + lab_zw_vent*(1.e-3*rho0(mgs)*qx(mgs,lr))**.2046)
+            ELSE ! izwisventr = 2
+ !  Following Wisner et al. (1972) but using gamma of volume. Note that Ferrier rain fall speed does not integrate with gamma of volume, so using Vr = ar*d^br
+           rwvent(mgs) =   &
+      &  (0.78*ventrx(mgs) + 0.308*ventrxn(mgs)*fvent(mgs)   &
+-     &   *Sqrt((ar*rhovt(mgs)))   &
++     &   *Sqrt((lab_ar*rhovt(mgs)))   &
+      &    *(xdia(mgs,lr,1)**((1.0+br)/2.0)) )
+            ENDIF
+ 
+@@ -11638,7 +11783,7 @@
+         rwvent(mgs) =    &
+      &    0.78*x +    &
+      &    0.308*fvent(mgs)*y*   &
+-     &            Sqrt(ax(lr)*rhovt(mgs))*(vent1/vent2)
++     &            Sqrt(lab_axr*rhovt(mgs))*(vent1/vent2)
+ 
+            ELSEIF ( iferwisventr == 2 ) THEN
+           
+@@ -11647,7 +11792,7 @@
+ 
+             rwvent(mgs) =   &
+      &        (0.78*x + 0.308*ventrxn(mgs)*fvent(mgs)   &
+-     &         *Sqrt((ar*rhovt(mgs)))   &
++     &         *Sqrt((lab_ar*rhovt(mgs)))   &
+      &         *(xdia(mgs,lr,1)**((1.0+br)/2.0)) )
+ 
+           
+@@ -17217,7 +17362,7 @@
+       IF ( qx(mgs,lr) .gt. qxmin(lr) .and. erw(mgs) .gt. 0.0 ) THEN
+       IF ( ipconc .lt. 3 ) THEN
+        IF ( erw(mgs) .gt. 0.0 .and. qx(mgs,lr) .gt. 1.e-7 ) THEN
+-       vt = (ar*(xdia(mgs,lc,1)**br))*rhovt(mgs)
++       vt = (lab_ar*(xdia(mgs,lc,1)**br))*rhovt(mgs)
+        qracw(mgs) =    &
+      &   (0.25)*pi*erw(mgs)*(qx(mgs,lc)-qcwresv(mgs))*cx(mgs,lr) &
+ !     >  *abs(vtxbar(mgs,lr,1)-vtxbar(mgs,lc,1))   &
+@@ -19766,6 +19911,7 @@
+      &  +civentc*xdia(mgs,li,1)**civentd)   &
+      &  /   &
+      &  (civente*xdia(mgs,li,1)**civentf+civentg)
++      IF ( nssl_gscale == 1 .and. lab_gratio /= 1.0 ) cireyn = cireyn * lab_gfac_i
+       xcivent = (fschm(mgs)**(1./3.))*((cireyn/fakvisc(mgs))**0.5)
+       if ( xcivent .lt. 1.0 ) then
+       civent(mgs) = 1.0 + 0.14*xcivent**2
+@@ -19792,12 +19938,12 @@
+         IF ( ipconc .ge. 3 ) THEN
+           IF ( imurain == 3 ) THEN
+            IF ( izwisventr == 1 ) THEN
+-            rwvent(mgs) = ventrx(mgs)*(1.6 + 124.9*(1.e-3*rho0(mgs)*qx(mgs,lr))**.2046)
++            rwvent(mgs) = ventrx(mgs)*(1.6 + lab_zw_vent*(1.e-3*rho0(mgs)*qx(mgs,lr))**.2046)
+            ELSE ! izwisventr = 2
+ !  Following Wisner et al. (1972) but using gamma of volume. Note that Ferrier rain fall speed does not integrate with gamma of volume, so using Vr = ar*d^br
+           rwvent(mgs) =   &
+      &  (0.78*ventrx(mgs) + 0.308*ventrxn(mgs)*fvent(mgs)   &
+-     &   *Sqrt((ar*rhovt(mgs)))   &
++     &   *Sqrt((lab_ar*rhovt(mgs)))   &
+      &    *(xdia(mgs,lr,1)**((1.0+br)/2.0)) )
+            ENDIF
+ 
+@@ -19839,7 +19985,7 @@
+         rwvent(mgs) =    &
+      &    0.78*x +    &
+      &    0.308*fvent(mgs)*y*   &
+-     &            Sqrt(ax(lr)*rhovt(mgs))*(vent1/vent2)
++     &            Sqrt(lab_axr*rhovt(mgs))*(vent1/vent2)
+        
+         rwventz(mgs) = 0.0
+ 
+@@ -19856,7 +20002,7 @@
+ 
+            rwvent(mgs) =   &
+      &  (0.78*x + 0.308*ventrxn(mgs)*fvent(mgs)   &
+-     &   *Sqrt((ar*rhovt(mgs)))   &
++     &   *Sqrt((lab_ar*rhovt(mgs)))   &
+      &    *(xdia(mgs,lr,1)**((1.0+br)/2.0)) )
+ 
+ 
+@@ -19874,7 +20020,7 @@
+         rwventz(mgs) =    &
+      &    0.78*(4. + alpr)*(3. + alpr)*(2. + alpr)*(1. + alpr) +    &
+      &    0.308*fvent(mgs)*   &
+-     &            Sqrt(ax(lr)*rhovt(mgs))*(y/gf1palp(mgs))*(xdia(mgs,lr,1)**((1.0+br)/2.0))
++     &            Sqrt(lab_axr*rhovt(mgs))*(y/gf1palp(mgs))*(xdia(mgs,lr,1)**((1.0+br)/2.0))
+ 
+         ENDIF
+ 
+@@ -19885,7 +20031,7 @@
+         ELSE
+          rwvent(mgs) =   &
+      &  (rwventa + rwventb*fvent(mgs)   &
+-     &   *Sqrt((ar*rhovt(mgs)))   &
++     &   *Sqrt((lab_ar*rhovt(mgs)))   &
+      &    *(xdia(mgs,lr,1)**((1.0+br)/2.0)) )
+         ENDIF
+       ELSE
+@@ -19905,7 +20051,7 @@
+ ! 10-ice version:
+        swvent(mgs) =   &
+      &  (swventa + swventb*fvent(mgs)   &
+-     &   *Sqrt((cs*rhovt(mgs)))   &
++     &   *Sqrt((lab_cs_vent*rhovt(mgs)))   &
+      &   *(xdia(mgs,ls,1)**((1.0+ds)/2.0)) )
+       ENDIF
+       ELSE
+--- a/src/param.F
++++ b/src/param.F
+@@ -48,7 +48,9 @@
+       use module_mp_nssl_2mom, only: nssl_2mom_init, rho_qr, cnor, rho_qs,        &
+                         cnos, rho_qh, rho_qhl, cnoh, ccn, irenuc, infall, alphah, alphahl, &
+                         imurain, icdx, icdxhl, dfrz, hldnmn, iferwisventr,        &
+-                        iehw, iehlw,ehw0, ehlw0, dmrauto, inucopt, ioldlimiter, ihlcnh
++                        iehw, iehlw,ehw0, ehlw0, dmrauto, inucopt, ioldlimiter, ihlcnh, &
++                        icefallopt, isnowfall, icenucopt, ciintmx, icefallfac, snowfallfac, &
++                        nssl_gscale, nssl_ice_gexp, nssl_snow_gexp
+       use goddard_module, only : consat,consat2
+       use lfoice_module, only : lfoice_init
+       use ccpp_kind_types,only: kind_phys
+@@ -179,7 +181,16 @@
+                         ioldlimiter,    &
+                         ihlcnh,         &
+                         nssl_3moment,   &
+-                        nssl_density_on
++                        nssl_density_on, &
++                        icefallopt,     &
++                        isnowfall,      &
++                        icenucopt,      &
++                        ciintmx,        &
++                        icefallfac,     &
++                        snowfallfac,    &
++                        nssl_gscale,    &
++                        nssl_ice_gexp,  &
++                        nssl_snow_gexp
+ 
+ !--------------------------------------------------------------
+ 
+@@ -763,6 +774,15 @@
+       call MPI_BCAST(ihlcnh    ,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
+       call MPI_BCAST(nssl_3moment,1,MPI_LOGICAL,0,MPI_COMM_WORLD,ierr)
+       call MPI_BCAST(nssl_density_on,1,MPI_LOGICAL,0,MPI_COMM_WORLD,ierr)
++      call MPI_BCAST(icefallopt ,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)   ! Lab
++      call MPI_BCAST(isnowfall  ,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)   ! Lab
++      call MPI_BCAST(icenucopt  ,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)   ! Lab
++      call MPI_BCAST(ciintmx    ,1,MPI_REAL   ,0,MPI_COMM_WORLD,ierr)   ! Lab
++      call MPI_BCAST(icefallfac ,1,MPI_REAL   ,0,MPI_COMM_WORLD,ierr)   ! Lab
++      call MPI_BCAST(snowfallfac,1,MPI_REAL   ,0,MPI_COMM_WORLD,ierr)   ! Lab
++      call MPI_BCAST(nssl_gscale,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)   ! Lab
++      call MPI_BCAST(nssl_ice_gexp ,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)   ! Lab
++      call MPI_BCAST(nssl_snow_gexp,1,MPI_REAL,0,MPI_COMM_WORLD,ierr)   ! Lab
+       ENDIF
+ #endif
+ 
+@@ -4393,11 +4413,11 @@
+          IF ( nssl_3moment ) THEN
+ !           CALL nssl_2mom_init(ipctmp=8,mixphase=0,ihvol=-1,eqtset_tmp=eqtset,myrank=myid,mpiroot=0)
+            CALL nssl_2mom_init(ipctmp=8,mixphase=0,nssl_hail_on=nssl_hail_on,nssl_density_on=nssl_density_on, &
+-                     eqtset_tmp=eqtset,myrank=myid,mpiroot=0)
++                     eqtset_tmp=eqtset,myrank=myid,mpiroot=0,outfile=outfile,grv_in=g,dowr_in=dowr)
+          ELSE
+ !           CALL nssl_2mom_init(ipctmp=5,mixphase=0,ihvol=-1,eqtset_tmp=eqtset,myrank=myid,mpiroot=0)
+            CALL nssl_2mom_init(ipctmp=5,mixphase=0,nssl_hail_on=nssl_hail_on,nssl_density_on=nssl_density_on, &
+-                     eqtset_tmp=eqtset,myrank=myid,mpiroot=0)
++                     eqtset_tmp=eqtset,myrank=myid,mpiroot=0,outfile=outfile,grv_in=g,dowr_in=dowr)
+          ENDIF
+ 
+           if(dowr) write(outfile,*)
+@@ -4503,7 +4523,7 @@
+           if(dowr) write(outfile,*) 'Calling nssl_2mom_init '
+           if(dowr) write(outfile,*)
+ 
+-         CALL nssl_2mom_init(ipctmp=0,mixphase=0,ihvol=-1,eqtset_tmp=eqtset)
++         CALL nssl_2mom_init(ipctmp=0,mixphase=0,ihvol=-1,eqtset_tmp=eqtset,outfile=outfile,grv_in=g,dowr_in=dowr)
+ 
+ 
+           if(dowr) write(outfile,*)

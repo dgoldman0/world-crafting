@@ -1,0 +1,1888 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the coupling test: the five CM1 sea boxes of the study open-moon-couplings (the GCM's ascent imposed; the damped gravity wave against the GCM's column, against the imposed box's own mean and at the planet's scale; the weak temperature gradient), each four solar days under Terluna's present design climate, run by the lab's runner on the compute machine and read over solar days 2 to 4 under rules fixed before any box's output was read",
+ "made": "2026-11-30",
+ "made_by": "scripts kept on the research drive (agents/coupling_boxes/scripts: start_box.sh, wait_boxes.sh and temps.sh on the compute machine; reduce_boxes.py, budget_boxes.py and assemble.py on the repository's machine), with the measures' code of agents/b32_mixing and agents/gap_indirect",
+ "evidence": "five model runs of one realization each and calculations on their domain means; a test of how a box is tied to the GCM under one forcing climate, with no statement about the Moon's real climate. The reduction's measures return the B32 record's numbers for Terluna's turned box with no difference, and its target and trend readings the indirect study's",
+ "rules": "# The coupling test's five boxes: rules fixed before any box's output is read\n\nWritten on 30 November 2026 at 15:01 EST, before the lab's code was sent to the compute machine for these runs and\nbefore any box existed. Later changes are dated amendments at the end, each with its reason.\n\n## What the test asks\n\nA CM1 box meets the GCM through a coupling: the GCM's ascent imposed on it, or an ascent the box makes for itself\nagainst a reference column. On 17 November 2026 a reading of Terluna's boxes found that the couplings hand the sea\nbox air far apart by night (`lab/design/gap_series.md`, section 3), so the gap between the GCM and CM1 over the sea at\nnight rests in part on the coupling. The test asks whether the ways of coupling a box agree with themselves under one\nforcing climate, before either model's convection changes again. Its four questions:\n\n1. **Self-consistency** (Edman and Romps 2015). `sea_dgw_self` makes its own ascent by the damped gravity wave\n   against the imposed box's own domain mean by local time. Does it return the imposed box: its ascent, its rain\n   and its air?\n2. **The form of the box's own ascent.** `sea_dgw` (the damped gravity wave) and `sea_wtg` (the weak temperature\n   gradient) are measured against the same reference, the GCM's column by local time. Do the two forms agree?\n3. **The length.** `sea_dgw_planet` takes the Moon's radius as the length the box stands for, where `sea_dgw` takes\n   its site's footprint. How far does the length move the box?\n4. **The gap's measures.** Where do the five boxes stand, by night and by day, on the measures that part the GCM\n   from CM1, beside the GCM and beside Terluna's four sea boxes?\n\n## The runs\n\n- The study `open-moon-couplings` as lab `ee09958` writes it, on the CM1 build of the lab's series with patch 13,\n  run by `python -m worldlab run` on the compute machine. No setting is changed.\n- `sea_imposed`, `sea_dgw`, `sea_dgw_planet` and `sea_wtg` run side by side on 4 threads each, to their full four\n  solar days. `sea_dgw_self` is written and run when `sea_imposed` has finished, on 8 threads if it runs alone and\n  on 4 if another box still runs.\n- All five are forced by Terluna's present design climate, the turned run\n  `A28R_301k_design_l15_snow_s938_turned_refit_precession` over its years 10 to 49.\n\n## The periods\n\n- The read window is solar days 2.0 to 4.0 of each box, the study's own. Solar days 0 to 2 are spin-up and are\n  reported as context.\n- Solar day 3 (2.0 to 3.0) and solar day 4 (3.0 to 4.0) are also read apart. Their difference within one box is\n  that box's day-to-day spread, reported beside every comparison.\n- Quarters of the lunar day by hour angle at the site, as the B32 tests took them: morning −90° to 0°, afternoon 0°\n  to 90°, evening 90° to 180°, after midnight −180° to −90°. The night is the evening with the hours after\n  midnight.\n\n## The readings\n\nEvery reading comes from the box's domain means, written every 3 hours, and from the wave's own record.\n\n1. **Rain**, mm/day: the window's mean, each quarter's, and the night's share of the lunar day's rain\n   (`worldlab read` gives the first two).\n2. **The ascent.** For the boxes that make their own, the wave's large-scale vertical wind by level, the mean over\n   the window and by quarter (`lab_lsw_means.txt`). For `sea_imposed`, the ascent its case imposes, from the case's\n   own forcing files, by the same quarters. Each profile is also given as its mean between 0.5 and 10 km.\n3. **The gap's shared measures**, by quarter, with the hours after midnight first, read exactly as the B32 tests read\n   Terluna's four sea boxes (`agents/b32_mixing/scripts/mx_common.py`, `cm1_quarters` and `cm1_measures`):\n   - the vapour's fall, g/kg of mixing ratio, between 317 m and 6,260 m after midnight (the column's two heights in\n     that quarter; each quarter takes the column's heights of that quarter from the B32 record), interpolated on\n     CM1's own levels in the quarter's mean profile;\n   - the lowest level's excess, K: on the GCM's fifteen levels, the θe of the lowest level less θe_B, the mean over\n     σ 1.0 to 0.85, with θe_B itself and B_L (`plasim_column.measures`);\n   - the mixed layer's depth, km: the first height where θv has risen 0.5 K above its value at the column's lowest\n     full level, on the quarter's mean profile.\n4. **Beside them**, with each source named: Terluna's four sea boxes from the B32 record; the lab's GCM at the\n   turned sea site from the forcing run and from the twin runs' `base` over years 6 to 10; and Terluna's own years 45\n   to 49 of the forcing run where a reading of them exists.\n5. **The runs themselves:** each box's wall time, its seconds of wall time for a model day by segment (the first\n   day, the median, the largest), whether the budget held it back, and its disk.\n6. **The machine:** the processor's temperature (`k10temp`, Tctl), the SSD's and the load, once a minute beside the\n   runs: the peaks, and the mean while four boxes run.\n\n## What counts as agreeing\n\nTwo boxes agree on a reading where their window means differ by no more than its tolerance. The tolerances are the\nreplay check's where it has one, and are fixed here for the rest:\n\n| Reading | Tolerance |\n|---|---|\n| Rain, the window's mean and a quarter's | the larger of 25% of the reference box's value and 0.2 mm/day |\n| The vapour's fall | 1 g/kg |\n| The lowest level's excess | 1 K |\n| θe_B, B_L | 1.5 K |\n| The mixed depth | 0.5 km |\n| The ascent's profile | the root-mean-square difference over the levels between 0.5 and 10 km, pooled over the four quarters, at most half of the reference profile's own root mean square there, and the same sign of the pooled mean |\n\n- Question 1: `sea_dgw_self` against `sea_imposed` (the reference). The coupling is self-consistent where the ascent,\n  the rain of the window and of the hours after midnight, and the three shared measures after midnight all agree.\n  Each reading that parts is named.\n- Question 2: `sea_wtg` against `sea_dgw` (the reference), on the same readings.\n- Question 3: `sea_dgw_planet` against `sea_dgw` (the reference). A reading within its tolerance is insensitive to\n  the length.\n- A difference smaller than twice the larger of the two boxes' own day-to-day spreads is marked as within the\n  spread, whatever the tolerance says, and is counted as agreeing.\n- Question 4 takes no verdict: the boxes' measures are set beside the GCM's and Terluna's boxes', with the share of\n  the GCM's gap to each box stated where the two stand on one forcing climate.\n\n## Stop conditions\n\n- A box that aborts is recorded with its last output and its error, and the others run on. No setting is changed\n  and no box is restarted with another setting.\n- A box that the runner's budget holds back waits; its reason is read from its record. No budget is changed.\n- A box whose record stands unchanged for 30 minutes while its session lives is taken as stuck: it is stopped by\n  the lab's own `stop`, and reported.\n- A fault in the lab's runner is fixed on the sub-branch with a test. A fault in the model or its settings is\n  reported.\n- The machine's rules hold throughout: load at or below 28 in all, at least 100 GB of disk free.\n\n## Limits, stated once\n\nThe boxes test how a box is tied to the GCM under one forcing climate, Terluna's present design run. That run\nconverts its damping times by PlaSim's own arithmetic (defect A15), and the twin runs of 30 November 2026 found that\nthe lab's GCM, its climate and the timing of its rain at this site follow the friction on its top levels. Each box\nis one realization of 32 × 32 columns at 6 km; with patch 13 a box repeats to the byte, so a difference between two\nboxes belongs to their settings. Nothing here is a claim about the Moon's real climate.\n\n## Amendments\n\n**1. 30 November 2026, 15:07 EST, while the four boxes ran and before any box's output was read.** Three points of\nfact from the cases as written and from the reduction's check, none a change of a measure or a tolerance:\n\n- The imposed box's case holds one profile of ascent for the whole lunar day (`terluna_wls.txt`, the GCM's mean\n  vertical wind); the GCM's circulation by local time enters through the table of heating and moistening. The\n  ascent's comparison therefore sets each quarter's profile of a box that makes its own ascent against that one\n  profile, pooled over the four quarters as the rule says.\n- Each box runs 10,195,200 s, 118 model days of 86,400 s, where four solar days are 118.12; the last quarter of\n  solar day 4 is the shorter by about three hours of output.\n- The readings are reduced on the repository's machine by `scripts/reduce_boxes.py`, which gives the lab's boxes to\n  the B32 tests' own measures through the lab's reader. Run on Terluna's turned box as the B32 module reads it, the\n  script returns the B32 record's numbers in every quarter with no difference (mixed depth, vapour's fall, excess,\n  rain). Each box's domain means, the wave's record and the run's record come back to the research drive for it;\n  the fields in three dimensions and the restarts stay on the compute machine.\n\n**2. 30 November 2026, 15:11 EST, while the four boxes ran and before any box's output was read.** Two\nreadings join, at the lead's word, from the indirect studies of the gap merged the same day (`lab` 17f29f4,\n`lab/design/gap_series.md` section 4; `agents/gap_indirect/`). Those studies found, in Terluna's boxes, that the\nthree under imposed ascent stand 4 to 7 K below their own nudging target above the boundary layer and cool 1.4 to\n2.4 K more through each night, while the box under the damped gravity wave holds its target within 0.2 K and rains\n1.31 mm/day by night against about 0.2. The lab's five boxes can say whether that split belongs to the coupling,\nwhich bears on reading the imposed box as the reference of question 1. Both readings take that study's definitions\nand code (`agents/gap_indirect/scripts/budget.py`, `night_trend.py`, its rules' study B with their second\namendment), given the lab's boxes over the read window:\n\n7. **The night's and the day's budgets of each box**, W/m² of the column and mm/day, positive warming or moistening\n   the air: radiation (the net downward flux at the top less that at the surface), the surface's sensible heat, the\n   evaporation, the condensation as rain times L (2.501 MJ/kg), the storage of enthalpy and of vapour between\n   outputs, and the large-scale term as the residual, with CM1's own written terms beside it as Terluna's\n   `box_budget.py` reads them (the ascent's, the nudging's, the box's own transport) and what is left outside\n   CM1's budget. The night is the evening with the hours after midnight, the day the morning with the afternoon.\n   **The term that carries a difference** between two boxes is the term with the largest absolute difference over\n   the night, every term's difference being listed; the pairs are those of questions 1 to 3 and `sea_dgw` against\n   `sea_imposed`.\n8. **Each box against its nudging target aloft**: the box's domain-mean temperature less the target CM1 writes as\n   `lsnudge_th`, as a mass-weighted mean over each of that study's bands of pressure (σ 1.0–0.85, 0.85–0.5,\n   0.5–0.2), by night and by day and by quarter, with the profile by height after midnight; and the trend of each\n   band's temperature over the night, K per half lunar day. The reading's code is first run on Terluna's turned box\n   and must return that study's numbers for it (`out/box_less_target.json`, `out/night_trend.json`).\n\nNo verdict of agreement rests on readings 7 and 8. A box under imposed ascent **repeats the split** where, above\nthe boundary layer, it stands more than 2 K below its target by night in either upper band while each box that\nmakes its own ascent stands within 1 K of its target there; the numbers are given whichever way they fall.\n",
+ "rules_sha256": "ff8e8fbd2ae0641db758a07f840aa4c69628e767bf80bdd2b1343d51577fd253",
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "gfortran": "15.2.0",
+  "code": {
+   "commit": "ee099585e56cac80a13b62b1e3048ed907c8821f",
+   "sent": "2026-11-30T20:01:53Z"
+  },
+  "build": {
+   "key": "d7e0a5f7b2a742da",
+   "series": "the lab's CM1 series with patch 13",
+   "options": "-O3 -march=native, OpenMP",
+   "seconds": 114.8
+  },
+  "plan": "registry warnings B21, B22 and B38 on every box, no stop; 4.0 four-thread hours and 2.6 GB a box by the lab's estimate"
+ },
+ "runs": {
+  "four_side_by_side": {
+   "boxes": [
+    "sea_imposed",
+    "sea_dgw",
+    "sea_dgw_planet",
+    "sea_wtg"
+   ],
+   "threads_each": 4,
+   "started": "2026-11-30T20:04:51Z",
+   "last_ended": "2026-11-30T22:50:29Z"
+  },
+  "fifth": {
+   "box": "sea_dgw_self",
+   "threads": 8,
+   "started": "2026-11-30T22:51:43Z",
+   "ended": "2026-12-01T00:18:15Z"
+  },
+  "wall_hours": {
+   "sea_imposed": 2.76,
+   "sea_dgw_self": 1.44,
+   "sea_dgw": 2.65,
+   "sea_dgw_planet": 2.66,
+   "sea_wtg": 2.63
+  },
+  "elapsed_hours": 4.22,
+  "against_the_profiling_round": "a box's first model day took 65.5 to 70.5 s on 4 threads beside three others, where the box alone took 45.8 s; over the run the median was 80.5 to 89.5 s a model day, with other sessions' GCM runs on the machine from the second quarter hour. The fifth box's median was 43.2 s a model day on 8 threads, where the box alone took 29.9 s for its first day",
+  "disk_gb_a_box": 2.6,
+  "aborts": 0,
+  "held_back": 0
+ },
+ "temperatures": {
+  "what": "The compute machine beside the coupling boxes, once a minute: the processor (k10temp, Tctl), the SSD (nvme, Composite), the one-minute load",
+  "before_the_runs": {
+   "utc": "2026-11-30T20:04:44Z",
+   "tctl_c": 35.1,
+   "ssd_c": 29.9,
+   "load": 5.13
+  },
+  "first_quarter_hour": [
+   [
+    "20:04:44",
+    35.1,
+    5.13
+   ],
+   [
+    "20:05:44",
+    93.1,
+    10.62
+   ],
+   [
+    "20:06:44",
+    95.2,
+    13.98
+   ],
+   [
+    "20:07:44",
+    95.5,
+    15.46
+   ],
+   [
+    "20:08:44",
+    95.5,
+    15.85
+   ],
+   [
+    "20:09:44",
+    95.5,
+    16.12
+   ],
+   [
+    "20:10:44",
+    95.5,
+    16.07
+   ],
+   [
+    "20:11:44",
+    95.5,
+    16.17
+   ],
+   [
+    "20:12:44",
+    95.6,
+    16.12
+   ],
+   [
+    "20:13:44",
+    95.4,
+    16.22
+   ],
+   [
+    "20:14:44",
+    95.5,
+    16.08
+   ],
+   [
+    "20:15:44",
+    95.5,
+    16.17
+   ],
+   [
+    "20:16:44",
+    95.5,
+    16.18
+   ],
+   [
+    "20:17:44",
+    95.5,
+    16.92
+   ],
+   [
+    "20:18:44",
+    95.6,
+    20.35
+   ],
+   [
+    "20:19:44",
+    96.1,
+    22.64
+   ]
+  ],
+  "four_boxes_side_by_side": {
+   "minutes": 157,
+   "tctl_mean_c": 95.7,
+   "tctl_max_c": 96.2,
+   "tctl_min_c": 95.2,
+   "minutes_at_or_above_95": 157,
+   "minutes_at_or_above_90": 157,
+   "ssd_mean_c": 38.2,
+   "ssd_max_c": 39.9,
+   "load_mean": 20.6,
+   "load_max": 25.91
+  },
+  "fifth_box_on_eight_threads": {
+   "minutes": 86,
+   "tctl_mean_c": 94.7,
+   "tctl_max_c": 95.5,
+   "tctl_min_c": 86.2,
+   "minutes_at_or_above_95": 70,
+   "minutes_at_or_above_90": 85,
+   "ssd_mean_c": 37.3,
+   "ssd_max_c": 38.9,
+   "load_mean": 15.3,
+   "load_max": 20.64
+  },
+  "whole_log": {
+   "minutes": 253,
+   "tctl_mean_c": 95.4,
+   "tctl_max_c": 96.2,
+   "tctl_min_c": 86.2,
+   "minutes_at_or_above_95": 236,
+   "minutes_at_or_above_90": 252,
+   "ssd_mean_c": 37.8,
+   "ssd_max_c": 39.9,
+   "load_mean": 18.4,
+   "load_max": 25.91
+  },
+  "note": "other sessions ran GCM runs on the machine through both phases, so the load is the machine's, of which the boxes held 16 threads and then 8"
+ },
+ "boxes": {
+  "sea_imposed": {
+   "coupling": "the GCM's mean ascent imposed, its heating and moistening by local time from the table",
+   "key": "67cc0c6294e8822e",
+   "state": "complete",
+   "segments": 118,
+   "wall_hours": 2.76,
+   "wall_s_a_model_day": {
+    "first": 67.8,
+    "median": 89.5,
+    "largest": 126.3,
+    "smallest": 47.2,
+    "last": 54.8
+   },
+   "held_back": 0,
+   "failed": null,
+   "window": {
+    "solar_days": [
+     2.0,
+     4.0
+    ],
+    "outputs": 472,
+    "rain_mm_day": 1.155,
+    "night_rain_mm_day": 0.227,
+    "night_share_of_rain": 0.098,
+    "quarters": {
+     "morning": {
+      "outputs": 118,
+      "rain_mm_day": 0.0,
+      "mixed_depth_km": 1.856,
+      "vapour_fall_g_kg": 4.368,
+      "excess_k": 5.519,
+      "theta_e_b_k": 321.62,
+      "b_l_k": 0.21,
+      "lowest_level_vapour_g_kg": 14.42,
+      "vapour_fall_to_sigma_085_g_kg": 5.125
+     },
+     "afternoon": {
+      "outputs": 118,
+      "rain_mm_day": 4.166,
+      "mixed_depth_km": 1.664,
+      "vapour_fall_g_kg": 3.048,
+      "excess_k": 4.334,
+      "theta_e_b_k": 323.17,
+      "b_l_k": 1.12,
+      "lowest_level_vapour_g_kg": 14.55,
+      "vapour_fall_to_sigma_085_g_kg": 3.388
+     },
+     "evening": {
+      "outputs": 118,
+      "rain_mm_day": 0.284,
+      "mixed_depth_km": 3.714,
+      "vapour_fall_g_kg": 2.754,
+      "excess_k": 2.208,
+      "theta_e_b_k": 322.74,
+      "b_l_k": 2.02,
+      "lowest_level_vapour_g_kg": 13.65,
+      "vapour_fall_to_sigma_085_g_kg": 3.92
+     },
+     "after_midnight": {
+      "outputs": 118,
+      "rain_mm_day": 0.17,
+      "mixed_depth_km": 3.336,
+      "vapour_fall_g_kg": 3.932,
+      "excess_k": 3.162,
+      "theta_e_b_k": 322.95,
+      "b_l_k": 2.32,
+      "lowest_level_vapour_g_kg": 14.23,
+      "vapour_fall_to_sigma_085_g_kg": 5.226
+     }
+    }
+   },
+   "after_midnight_by_day": {
+    "day3": {
+     "outputs": 59,
+     "rain_mm_day": 0.17,
+     "mixed_depth_km": 3.083,
+     "vapour_fall_g_kg": 3.758,
+     "excess_k": 2.739,
+     "theta_e_b_k": 323.54,
+     "b_l_k": 2.4,
+     "lowest_level_vapour_g_kg": 14.27,
+     "vapour_fall_to_sigma_085_g_kg": 4.986
+    },
+    "day4": {
+     "outputs": 59,
+     "rain_mm_day": 0.17,
+     "mixed_depth_km": 3.719,
+     "vapour_fall_g_kg": 4.105,
+     "excess_k": 3.584,
+     "theta_e_b_k": 322.36,
+     "b_l_k": 2.24,
+     "lowest_level_vapour_g_kg": 14.19,
+     "vapour_fall_to_sigma_085_g_kg": 5.465
+    }
+   },
+   "spin_up_rain_mm_day": 0.543,
+   "by_solar_day": {
+    "rain_mm_day": [
+     0.294,
+     0.793,
+     1.129,
+     1.181
+    ],
+    "column_vapour_kg_m2": [
+     352.8,
+     348.0,
+     327.1,
+     309.7
+    ],
+    "column_vapour_first_and_last_kg_m2": [
+     330.4,
+     291.7
+    ],
+    "largest_rain_of_any_output_mm_day": 21.833
+   },
+   "against_its_nudging_target_k": {
+    "boundary_layer": {
+     "night": -0.22,
+     "day": 0.97,
+     "after_midnight": -0.31,
+     "mean_height_km": 4.4,
+     "trend_over_the_night_k": -0.03
+    },
+    "lower_troposphere": {
+     "night": -4.83,
+     "day": -4.13,
+     "after_midnight": -5.05,
+     "mean_height_km": 21.0,
+     "trend_over_the_night_k": -0.84
+    },
+    "upper_troposphere": {
+     "night": -6.32,
+     "day": -7.0,
+     "after_midnight": -6.94,
+     "mean_height_km": 51.8,
+     "trend_over_the_night_k": -1.87
+    }
+   },
+   "budget": {
+    "night": {
+     "radiation_w_m2": -168.04,
+     "sensible_w_m2": 4.35,
+     "condensation_w_m2": 6.57,
+     "storage_energy_w_m2": -51.14,
+     "large_scale_energy_residual_w_m2": 105.98,
+     "written_ascent_w_m2": -28.36,
+     "written_nudge_w_m2": -10.32,
+     "written_own_transport_w_m2": 5.63,
+     "outside_cm1s_budget_energy_w_m2": 139.03,
+     "written_against_residual_w_m2": -144.66,
+     "evaporation_mm_day": 2.02,
+     "rain_mm_day": 0.23,
+     "storage_vapour_mm_day": -1.99,
+     "large_scale_vapour_residual_mm_day": -3.78,
+     "written_ascent_mm_day": -0.48,
+     "written_nudge_mm_day": 0.0,
+     "surface_temperature_k": 304.48,
+     "column_vapour_kg_m2": 320.51
+    },
+    "day": {
+     "radiation_w_m2": 54.13,
+     "sensible_w_m2": 6.4,
+     "condensation_w_m2": 60.3,
+     "storage_energy_w_m2": 14.56,
+     "large_scale_energy_residual_w_m2": -106.27,
+     "written_ascent_w_m2": -33.68,
+     "written_nudge_w_m2": -3.45,
+     "written_own_transport_w_m2": 2.86,
+     "outside_cm1s_budget_energy_w_m2": -72.0,
+     "written_against_residual_w_m2": 69.14,
+     "evaporation_mm_day": 3.1,
+     "rain_mm_day": 2.08,
+     "storage_vapour_mm_day": 0.8,
+     "large_scale_vapour_residual_mm_day": -0.22,
+     "written_ascent_mm_day": 0.9,
+     "written_nudge_mm_day": 0.0,
+     "surface_temperature_k": 304.48,
+     "column_vapour_kg_m2": 316.28
+    }
+   }
+  },
+  "sea_dgw_self": {
+   "coupling": "the damped gravity wave against sea_imposed's own domain mean by local time over solar days 2 to 4",
+   "key": "4a5a3032a191ce13",
+   "state": "complete",
+   "segments": 118,
+   "wall_hours": 1.44,
+   "wall_s_a_model_day": {
+    "first": 57.1,
+    "median": 43.2,
+    "largest": 63.1,
+    "smallest": 29.9,
+    "last": 30.5
+   },
+   "held_back": 0,
+   "failed": null,
+   "window": {
+    "solar_days": [
+     2.0,
+     4.0
+    ],
+    "outputs": 472,
+    "rain_mm_day": 0.123,
+    "night_rain_mm_day": 0.003,
+    "night_share_of_rain": 0.013,
+    "quarters": {
+     "morning": {
+      "outputs": 118,
+      "rain_mm_day": 0.0,
+      "mixed_depth_km": 2.274,
+      "vapour_fall_g_kg": 6.023,
+      "excess_k": 8.105,
+      "theta_e_b_k": 313.44,
+      "b_l_k": -7.76,
+      "lowest_level_vapour_g_kg": 12.51,
+      "vapour_fall_to_sigma_085_g_kg": 5.967
+     },
+     "afternoon": {
+      "outputs": 118,
+      "rain_mm_day": 0.485,
+      "mixed_depth_km": 2.125,
+      "vapour_fall_g_kg": 4.187,
+      "excess_k": 6.113,
+      "theta_e_b_k": 320.05,
+      "b_l_k": -3.26,
+      "lowest_level_vapour_g_kg": 13.93,
+      "vapour_fall_to_sigma_085_g_kg": 4.03
+     },
+     "evening": {
+      "outputs": 118,
+      "rain_mm_day": 0.007,
+      "mixed_depth_km": 3.393,
+      "vapour_fall_g_kg": 1.953,
+      "excess_k": 2.167,
+      "theta_e_b_k": 321.25,
+      "b_l_k": -0.03,
+      "lowest_level_vapour_g_kg": 13.05,
+      "vapour_fall_to_sigma_085_g_kg": 2.796
+     },
+     "after_midnight": {
+      "outputs": 118,
+      "rain_mm_day": 0.0,
+      "mixed_depth_km": 2.684,
+      "vapour_fall_g_kg": 3.322,
+      "excess_k": 3.644,
+      "theta_e_b_k": 318.28,
+      "b_l_k": -2.44,
+      "lowest_level_vapour_g_kg": 12.64,
+      "vapour_fall_to_sigma_085_g_kg": 5.095
+     }
+    }
+   },
+   "after_midnight_by_day": {
+    "day3": {
+     "outputs": 59,
+     "rain_mm_day": 0.0,
+     "mixed_depth_km": 2.678,
+     "vapour_fall_g_kg": 3.224,
+     "excess_k": 3.477,
+     "theta_e_b_k": 318.59,
+     "b_l_k": -2.11,
+     "lowest_level_vapour_g_kg": 12.7,
+     "vapour_fall_to_sigma_085_g_kg": 5.025
+    },
+    "day4": {
+     "outputs": 59,
+     "rain_mm_day": 0.0,
+     "mixed_depth_km": 2.689,
+     "vapour_fall_g_kg": 3.42,
+     "excess_k": 3.812,
+     "theta_e_b_k": 317.96,
+     "b_l_k": -2.77,
+     "lowest_level_vapour_g_kg": 12.59,
+     "vapour_fall_to_sigma_085_g_kg": 5.165
+    }
+   },
+   "spin_up_rain_mm_day": 2.803,
+   "by_solar_day": {
+    "rain_mm_day": [
+     5.429,
+     0.176,
+     0.147,
+     0.099
+    ],
+    "column_vapour_kg_m2": [
+     303.8,
+     270.2,
+     260.6,
+     251.9
+    ],
+    "column_vapour_first_and_last_kg_m2": [
+     313.8,
+     228.1
+    ],
+    "largest_rain_of_any_output_mm_day": 68.372
+   },
+   "own_ascent_mm_s_mean_0p5_to_10_km": {
+    "window": -3.068,
+    "base_m": 2340.0,
+    "intervals": 471,
+    "morning": -6.672,
+    "afternoon": 4.591,
+    "evening": -4.391,
+    "after_midnight": -5.825
+   },
+   "against_its_nudging_target_k": {
+    "boundary_layer": {
+     "night": -0.04,
+     "day": -0.02,
+     "after_midnight": -0.01,
+     "mean_height_km": 4.4,
+     "trend_over_the_night_k": -0.06
+    },
+    "lower_troposphere": {
+     "night": 0.15,
+     "day": 0.4,
+     "after_midnight": 0.23,
+     "mean_height_km": 21.0,
+     "trend_over_the_night_k": -0.67
+    },
+    "upper_troposphere": {
+     "night": 0.04,
+     "day": -0.02,
+     "after_midnight": -0.09,
+     "mean_height_km": 51.8,
+     "trend_over_the_night_k": -2.32
+    }
+   },
+   "budget": {
+    "night": {
+     "radiation_w_m2": -166.54,
+     "sensible_w_m2": 3.71,
+     "condensation_w_m2": 0.09,
+     "storage_energy_w_m2": -75.37,
+     "large_scale_energy_residual_w_m2": 87.37,
+     "written_ascent_w_m2": 88.12,
+     "written_nudge_w_m2": 2.09,
+     "written_own_transport_w_m2": 10.05,
+     "outside_cm1s_budget_energy_w_m2": -12.89,
+     "written_against_residual_w_m2": 2.84,
+     "evaporation_mm_day": 2.19,
+     "rain_mm_day": 0.0,
+     "storage_vapour_mm_day": -4.58,
+     "large_scale_vapour_residual_mm_day": -6.78,
+     "written_ascent_mm_day": -6.11,
+     "written_nudge_mm_day": 0.0,
+     "surface_temperature_k": 304.48,
+     "column_vapour_kg_m2": 269.17
+    },
+    "day": {
+     "radiation_w_m2": 38.01,
+     "sensible_w_m2": 5.81,
+     "condensation_w_m2": 7.02,
+     "storage_energy_w_m2": 69.93,
+     "large_scale_energy_residual_w_m2": 19.09,
+     "written_ascent_w_m2": 47.68,
+     "written_nudge_w_m2": -7.49,
+     "written_own_transport_w_m2": -5.29,
+     "outside_cm1s_budget_energy_w_m2": -15.81,
+     "written_against_residual_w_m2": 21.1,
+     "evaporation_mm_day": 3.48,
+     "rain_mm_day": 0.24,
+     "storage_vapour_mm_day": 4.12,
+     "large_scale_vapour_residual_mm_day": 0.88,
+     "written_ascent_mm_day": -0.47,
+     "written_nudge_mm_day": 0.0,
+     "surface_temperature_k": 304.48,
+     "column_vapour_kg_m2": 243.35
+    }
+   }
+  },
+  "sea_dgw": {
+   "coupling": "the damped gravity wave against the GCM's column by local time, at the site's footprint",
+   "key": "14c27d89b5fb8fe3",
+   "state": "complete",
+   "segments": 118,
+   "wall_hours": 2.65,
+   "wall_s_a_model_day": {
+    "first": 68.6,
+    "median": 82.9,
+    "largest": 106.8,
+    "smallest": 52.6,
+    "last": 63.2
+   },
+   "held_back": 0,
+   "failed": null,
+   "window": {
+    "solar_days": [
+     2.0,
+     4.0
+    ],
+    "outputs": 472,
+    "rain_mm_day": 0.146,
+    "night_rain_mm_day": 0.174,
+    "night_share_of_rain": 0.597,
+    "quarters": {
+     "morning": {
+      "outputs": 118,
+      "rain_mm_day": 0.0,
+      "mixed_depth_km": 3.146,
+      "vapour_fall_g_kg": 5.055,
+      "excess_k": 5.054,
+      "theta_e_b_k": 321.45,
+      "b_l_k": -13.5,
+      "lowest_level_vapour_g_kg": 14.3,
+      "vapour_fall_to_sigma_085_g_kg": 6.35
+     },
+     "afternoon": {
+      "outputs": 118,
+      "rain_mm_day": 0.235,
+      "mixed_depth_km": 2.468,
+      "vapour_fall_g_kg": 2.603,
+      "excess_k": 3.084,
+      "theta_e_b_k": 327.19,
+      "b_l_k": -8.25,
+      "lowest_level_vapour_g_kg": 15.33,
+      "vapour_fall_to_sigma_085_g_kg": 3.887
+     },
+     "evening": {
+      "outputs": 118,
+      "rain_mm_day": 0.278,
+      "mixed_depth_km": 3.611,
+      "vapour_fall_g_kg": 0.329,
+      "excess_k": 0.773,
+      "theta_e_b_k": 326.24,
+      "b_l_k": -9.04,
+      "lowest_level_vapour_g_kg": 14.25,
+      "vapour_fall_to_sigma_085_g_kg": 2.49
+     },
+     "after_midnight": {
+      "outputs": 118,
+      "rain_mm_day": 0.07,
+      "mixed_depth_km": 4.342,
+      "vapour_fall_g_kg": 2.101,
+      "excess_k": 2.711,
+      "theta_e_b_k": 322.03,
+      "b_l_k": -13.34,
+      "lowest_level_vapour_g_kg": 13.68,
+      "vapour_fall_to_sigma_085_g_kg": 5.604
+     }
+    }
+   },
+   "after_midnight_by_day": {
+    "day3": {
+     "outputs": 59,
+     "rain_mm_day": 0.139,
+     "mixed_depth_km": 3.532,
+     "vapour_fall_g_kg": 1.74,
+     "excess_k": 1.743,
+     "theta_e_b_k": 324.45,
+     "b_l_k": -10.99,
+     "lowest_level_vapour_g_kg": 14.23,
+     "vapour_fall_to_sigma_085_g_kg": 4.946
+    },
+    "day4": {
+     "outputs": 59,
+     "rain_mm_day": 0.001,
+     "mixed_depth_km": 6.095,
+     "vapour_fall_g_kg": 2.463,
+     "excess_k": 3.679,
+     "theta_e_b_k": 319.62,
+     "b_l_k": -15.68,
+     "lowest_level_vapour_g_kg": 13.14,
+     "vapour_fall_to_sigma_085_g_kg": 6.262
+    }
+   },
+   "spin_up_rain_mm_day": 0.499,
+   "by_solar_day": {
+    "rain_mm_day": [
+     0.382,
+     0.615,
+     0.291,
+     0.001
+    ],
+    "column_vapour_kg_m2": [
+     350.6,
+     323.0,
+     283.9,
+     240.2
+    ],
+    "column_vapour_first_and_last_kg_m2": [
+     330.5,
+     195.3
+    ],
+    "largest_rain_of_any_output_mm_day": 23.202
+   },
+   "own_ascent_mm_s_mean_0p5_to_10_km": {
+    "window": -0.863,
+    "base_m": 2868.0,
+    "intervals": 471,
+    "morning": -2.641,
+    "afternoon": 4.074,
+    "evening": -1.052,
+    "after_midnight": -3.857
+   },
+   "against_its_nudging_target_k": {
+    "boundary_layer": {
+     "night": -0.03,
+     "day": -0.22,
+     "after_midnight": -0.14,
+     "mean_height_km": 4.4,
+     "trend_over_the_night_k": -0.93
+    },
+    "lower_troposphere": {
+     "night": 0.34,
+     "day": 0.36,
+     "after_midnight": 0.46,
+     "mean_height_km": 20.9,
+     "trend_over_the_night_k": 0.57
+    },
+    "upper_troposphere": {
+     "night": 0.1,
+     "day": 0.15,
+     "after_midnight": 0.01,
+     "mean_height_km": 52.5,
+     "trend_over_the_night_k": -0.18
+    }
+   },
+   "budget": {
+    "night": {
+     "radiation_w_m2": -195.44,
+     "sensible_w_m2": 3.65,
+     "condensation_w_m2": 5.04,
+     "storage_energy_w_m2": -14.32,
+     "large_scale_energy_residual_w_m2": 172.43,
+     "written_ascent_w_m2": 175.31,
+     "written_nudge_w_m2": -2.13,
+     "written_own_transport_w_m2": 7.34,
+     "outside_cm1s_budget_energy_w_m2": -8.09,
+     "written_against_residual_w_m2": 0.75,
+     "evaporation_mm_day": 1.96,
+     "rain_mm_day": 0.17,
+     "storage_vapour_mm_day": -5.11,
+     "large_scale_vapour_residual_mm_day": -6.9,
+     "written_ascent_mm_day": -6.74,
+     "written_nudge_mm_day": 0.0,
+     "surface_temperature_k": 304.48,
+     "column_vapour_kg_m2": 258.09
+    },
+    "day": {
+     "radiation_w_m2": 22.34,
+     "sensible_w_m2": 5.52,
+     "condensation_w_m2": 3.4,
+     "storage_energy_w_m2": 15.34,
+     "large_scale_energy_residual_w_m2": -15.92,
+     "written_ascent_w_m2": -2.06,
+     "written_nudge_w_m2": -3.53,
+     "written_own_transport_w_m2": -1.64,
+     "outside_cm1s_budget_energy_w_m2": -8.7,
+     "written_against_residual_w_m2": 10.33,
+     "evaporation_mm_day": 2.91,
+     "rain_mm_day": 0.12,
+     "storage_vapour_mm_day": 2.19,
+     "large_scale_vapour_residual_mm_day": -0.6,
+     "written_ascent_mm_day": 0.15,
+     "written_nudge_mm_day": 0.0,
+     "surface_temperature_k": 304.48,
+     "column_vapour_kg_m2": 266.01
+    }
+   }
+  },
+  "sea_dgw_planet": {
+   "coupling": "the damped gravity wave against the GCM's column, the Moon's radius as its length",
+   "key": "f746252356847d17",
+   "state": "complete",
+   "segments": 118,
+   "wall_hours": 2.66,
+   "wall_s_a_model_day": {
+    "first": 70.5,
+    "median": 83.5,
+    "largest": 105.4,
+    "smallest": 54.2,
+    "last": 64.1
+   },
+   "held_back": 0,
+   "failed": null,
+   "window": {
+    "solar_days": [
+     2.0,
+     4.0
+    ],
+    "outputs": 472,
+    "rain_mm_day": 0.142,
+    "night_rain_mm_day": 0.284,
+    "night_share_of_rain": 1.0,
+    "quarters": {
+     "morning": {
+      "outputs": 118,
+      "rain_mm_day": 0.0,
+      "mixed_depth_km": 3.384,
+      "vapour_fall_g_kg": 4.135,
+      "excess_k": 4.21,
+      "theta_e_b_k": 322.24,
+      "b_l_k": -12.65,
+      "lowest_level_vapour_g_kg": 14.27,
+      "vapour_fall_to_sigma_085_g_kg": 6.196
+     },
+     "afternoon": {
+      "outputs": 118,
+      "rain_mm_day": 0.0,
+      "mixed_depth_km": 2.221,
+      "vapour_fall_g_kg": 2.287,
+      "excess_k": 2.808,
+      "theta_e_b_k": 327.88,
+      "b_l_k": -8.34,
+      "lowest_level_vapour_g_kg": 15.45,
+      "vapour_fall_to_sigma_085_g_kg": 4.496
+     },
+     "evening": {
+      "outputs": 118,
+      "rain_mm_day": 0.511,
+      "mixed_depth_km": 2.985,
+      "vapour_fall_g_kg": 0.921,
+      "excess_k": 1.44,
+      "theta_e_b_k": 326.37,
+      "b_l_k": -8.71,
+      "lowest_level_vapour_g_kg": 14.49,
+      "vapour_fall_to_sigma_085_g_kg": 3.013
+     },
+     "after_midnight": {
+      "outputs": 118,
+      "rain_mm_day": 0.057,
+      "mixed_depth_km": 4.279,
+      "vapour_fall_g_kg": 1.588,
+      "excess_k": 2.428,
+      "theta_e_b_k": 322.27,
+      "b_l_k": -12.5,
+      "lowest_level_vapour_g_kg": 13.63,
+      "vapour_fall_to_sigma_085_g_kg": 4.579
+     }
+    }
+   },
+   "after_midnight_by_day": {
+    "day3": {
+     "outputs": 59,
+     "rain_mm_day": 0.062,
+     "mixed_depth_km": 3.258,
+     "vapour_fall_g_kg": 2.054,
+     "excess_k": 2.326,
+     "theta_e_b_k": 324.43,
+     "b_l_k": -10.42,
+     "lowest_level_vapour_g_kg": 14.38,
+     "vapour_fall_to_sigma_085_g_kg": 5.194
+    },
+    "day4": {
+     "outputs": 59,
+     "rain_mm_day": 0.051,
+     "mixed_depth_km": 7.513,
+     "vapour_fall_g_kg": 1.122,
+     "excess_k": 2.531,
+     "theta_e_b_k": 320.12,
+     "b_l_k": -14.58,
+     "lowest_level_vapour_g_kg": 12.87,
+     "vapour_fall_to_sigma_085_g_kg": 3.964
+    }
+   },
+   "spin_up_rain_mm_day": 0.289,
+   "by_solar_day": {
+    "rain_mm_day": [
+     0.107,
+     0.471,
+     0.242,
+     0.042
+    ],
+    "column_vapour_kg_m2": [
+     347.7,
+     318.8,
+     282.5,
+     241.7
+    ],
+    "column_vapour_first_and_last_kg_m2": [
+     330.7,
+     206.1
+    ],
+    "largest_rain_of_any_output_mm_day": 8.716
+   },
+   "own_ascent_mm_s_mean_0p5_to_10_km": {
+    "window": -1.233,
+    "base_m": 3018.0,
+    "intervals": 471,
+    "morning": -2.078,
+    "afternoon": 1.098,
+    "evening": -1.152,
+    "after_midnight": -2.812
+   },
+   "against_its_nudging_target_k": {
+    "boundary_layer": {
+     "night": -0.0,
+     "day": -0.52,
+     "after_midnight": -0.32,
+     "mean_height_km": 4.4,
+     "trend_over_the_night_k": -1.67
+    },
+    "lower_troposphere": {
+     "night": 0.16,
+     "day": 0.35,
+     "after_midnight": 0.25,
+     "mean_height_km": 20.9,
+     "trend_over_the_night_k": 0.59
+    },
+    "upper_troposphere": {
+     "night": -0.01,
+     "day": 0.07,
+     "after_midnight": -0.17,
+     "mean_height_km": 52.5,
+     "trend_over_the_night_k": -0.45
+    }
+   },
+   "budget": {
+    "night": {
+     "radiation_w_m2": -194.91,
+     "sensible_w_m2": 3.42,
+     "condensation_w_m2": 8.22,
+     "storage_energy_w_m2": -30.0,
+     "large_scale_energy_residual_w_m2": 153.27,
+     "written_ascent_w_m2": 156.41,
+     "written_nudge_w_m2": -2.32,
+     "written_own_transport_w_m2": 7.73,
+     "outside_cm1s_budget_energy_w_m2": -8.54,
+     "written_against_residual_w_m2": 0.81,
+     "evaporation_mm_day": 1.95,
+     "rain_mm_day": 0.28,
+     "storage_vapour_mm_day": -4.29,
+     "large_scale_vapour_residual_mm_day": -5.95,
+     "written_ascent_mm_day": -5.32,
+     "written_nudge_mm_day": 0.0,
+     "surface_temperature_k": 304.48,
+     "column_vapour_kg_m2": 257.53
+    },
+    "day": {
+     "radiation_w_m2": 24.31,
+     "sensible_w_m2": 5.35,
+     "condensation_w_m2": 0.0,
+     "storage_energy_w_m2": 27.43,
+     "large_scale_energy_residual_w_m2": -2.23,
+     "written_ascent_w_m2": 9.23,
+     "written_nudge_w_m2": -3.71,
+     "written_own_transport_w_m2": -1.9,
+     "outside_cm1s_budget_energy_w_m2": -5.86,
+     "written_against_residual_w_m2": 7.75,
+     "evaporation_mm_day": 2.88,
+     "rain_mm_day": 0.0,
+     "storage_vapour_mm_day": 1.63,
+     "large_scale_vapour_residual_mm_day": -1.25,
+     "written_ascent_mm_day": -0.71,
+     "written_nudge_mm_day": 0.0,
+     "surface_temperature_k": 304.48,
+     "column_vapour_kg_m2": 266.7
+    }
+   }
+  },
+  "sea_wtg": {
+   "coupling": "the weak temperature gradient against the GCM's column by local time",
+   "key": "fa45b24cd8dfba0c",
+   "state": "complete",
+   "segments": 118,
+   "wall_hours": 2.63,
+   "wall_s_a_model_day": {
+    "first": 65.5,
+    "median": 80.5,
+    "largest": 107.3,
+    "smallest": 57.9,
+    "last": 80.0
+   },
+   "held_back": 0,
+   "failed": null,
+   "window": {
+    "solar_days": [
+     2.0,
+     4.0
+    ],
+    "outputs": 472,
+    "rain_mm_day": 0.0,
+    "night_rain_mm_day": 0.0,
+    "night_share_of_rain": 0.0,
+    "quarters": {
+     "morning": {
+      "outputs": 118,
+      "rain_mm_day": 0.0,
+      "mixed_depth_km": 1.829,
+      "vapour_fall_g_kg": 5.533,
+      "excess_k": 6.833,
+      "theta_e_b_k": 317.4,
+      "b_l_k": -14.99,
+      "lowest_level_vapour_g_kg": 13.46,
+      "vapour_fall_to_sigma_085_g_kg": 6.317
+     },
+     "afternoon": {
+      "outputs": 118,
+      "rain_mm_day": 0.0,
+      "mixed_depth_km": 2.858,
+      "vapour_fall_g_kg": 2.037,
+      "excess_k": 3.015,
+      "theta_e_b_k": 324.97,
+      "b_l_k": -8.77,
+      "lowest_level_vapour_g_kg": 14.48,
+      "vapour_fall_to_sigma_085_g_kg": 2.009
+     },
+     "evening": {
+      "outputs": 118,
+      "rain_mm_day": 0.0,
+      "mixed_depth_km": 5.088,
+      "vapour_fall_g_kg": 1.034,
+      "excess_k": 1.632,
+      "theta_e_b_k": 323.43,
+      "b_l_k": -10.43,
+      "lowest_level_vapour_g_kg": 13.59,
+      "vapour_fall_to_sigma_085_g_kg": 3.181
+     },
+     "after_midnight": {
+      "outputs": 118,
+      "rain_mm_day": 0.0,
+      "mixed_depth_km": 4.154,
+      "vapour_fall_g_kg": 3.987,
+      "excess_k": 3.953,
+      "theta_e_b_k": 319.05,
+      "b_l_k": -14.23,
+      "lowest_level_vapour_g_kg": 13.16,
+      "vapour_fall_to_sigma_085_g_kg": 6.061
+     }
+    }
+   },
+   "after_midnight_by_day": {
+    "day3": {
+     "outputs": 59,
+     "rain_mm_day": 0.0,
+     "mixed_depth_km": 4.142,
+     "vapour_fall_g_kg": 3.826,
+     "excess_k": 3.781,
+     "theta_e_b_k": 319.31,
+     "b_l_k": -13.9,
+     "lowest_level_vapour_g_kg": 13.19,
+     "vapour_fall_to_sigma_085_g_kg": 5.982
+    },
+    "day4": {
+     "outputs": 59,
+     "rain_mm_day": 0.0,
+     "mixed_depth_km": 4.167,
+     "vapour_fall_g_kg": 4.148,
+     "excess_k": 4.126,
+     "theta_e_b_k": 318.8,
+     "b_l_k": -14.55,
+     "lowest_level_vapour_g_kg": 13.12,
+     "vapour_fall_to_sigma_085_g_kg": 6.141
+    }
+   },
+   "spin_up_rain_mm_day": 0.0,
+   "by_solar_day": {
+    "rain_mm_day": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "column_vapour_kg_m2": [
+     333.0,
+     292.1,
+     270.4,
+     260.5
+    ],
+    "column_vapour_first_and_last_kg_m2": [
+     330.5,
+     224.5
+    ],
+    "largest_rain_of_any_output_mm_day": 0.047
+   },
+   "own_ascent_mm_s_mean_0p5_to_10_km": {
+    "window": 1.154,
+    "base_m": 3039.0,
+    "intervals": 471,
+    "morning": -2.402,
+    "afternoon": 10.451,
+    "evening": 1.046,
+    "after_midnight": -4.528
+   },
+   "against_its_nudging_target_k": {
+    "boundary_layer": {
+     "night": 0.02,
+     "day": 0.02,
+     "after_midnight": 0.15,
+     "mean_height_km": 4.4,
+     "trend_over_the_night_k": 0.15
+    },
+    "lower_troposphere": {
+     "night": 0.36,
+     "day": 0.31,
+     "after_midnight": 0.41,
+     "mean_height_km": 20.9,
+     "trend_over_the_night_k": 0.41
+    },
+    "upper_troposphere": {
+     "night": 0.07,
+     "day": 0.11,
+     "after_midnight": 0.06,
+     "mean_height_km": 52.5,
+     "trend_over_the_night_k": 0.2
+    }
+   },
+   "budget": {
+    "night": {
+     "radiation_w_m2": -184.67,
+     "sensible_w_m2": 3.94,
+     "condensation_w_m2": 0.0,
+     "storage_energy_w_m2": 0.47,
+     "large_scale_energy_residual_w_m2": 181.2,
+     "written_ascent_w_m2": 184.85,
+     "written_nudge_w_m2": -1.83,
+     "written_own_transport_w_m2": 5.48,
+     "outside_cm1s_budget_energy_w_m2": -7.29,
+     "written_against_residual_w_m2": 1.81,
+     "evaporation_mm_day": 2.09,
+     "rain_mm_day": 0.0,
+     "storage_vapour_mm_day": -4.64,
+     "large_scale_vapour_residual_mm_day": -6.73,
+     "written_ascent_mm_day": -6.72,
+     "written_nudge_mm_day": 0.0,
+     "surface_temperature_k": 304.48,
+     "column_vapour_kg_m2": 262.44
+    },
+    "day": {
+     "radiation_w_m2": 29.41,
+     "sensible_w_m2": 5.12,
+     "condensation_w_m2": 0.0,
+     "storage_energy_w_m2": -0.11,
+     "large_scale_energy_residual_w_m2": -34.65,
+     "written_ascent_w_m2": -16.88,
+     "written_nudge_w_m2": -3.32,
+     "written_own_transport_w_m2": -1.56,
+     "outside_cm1s_budget_energy_w_m2": -12.88,
+     "written_against_residual_w_m2": 14.44,
+     "evaporation_mm_day": 3.14,
+     "rain_mm_day": 0.0,
+     "storage_vapour_mm_day": 3.9,
+     "large_scale_vapour_residual_mm_day": 0.76,
+     "written_ascent_mm_day": -0.01,
+     "written_nudge_mm_day": 0.0,
+     "surface_temperature_k": 304.48,
+     "column_vapour_kg_m2": 268.45
+    }
+   }
+  }
+ },
+ "comparisons": {
+  "1 self-consistency: sea_dgw_self against sea_imposed": {
+   "rain_window": {
+    "box": 0.123,
+    "reference": 1.155,
+    "difference": -1.032,
+    "tolerance": 0.289,
+    "day_to_day_spread": 0.052,
+    "within_tolerance": false,
+    "within_twice_the_spread": false,
+    "agrees": false
+   },
+   "rain_after_midnight": {
+    "box": 0.0,
+    "reference": 0.17,
+    "difference": -0.17,
+    "tolerance": 0.2,
+    "day_to_day_spread": 0.0,
+    "within_tolerance": true,
+    "within_twice_the_spread": false,
+    "agrees": true
+   },
+   "vapour_fall_g_kg_after_midnight": {
+    "box": 3.322,
+    "reference": 3.932,
+    "difference": -0.609,
+    "tolerance": 1.0,
+    "day_to_day_spread": 0.347,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "excess_k_after_midnight": {
+    "box": 3.644,
+    "reference": 3.162,
+    "difference": 0.483,
+    "tolerance": 1.0,
+    "day_to_day_spread": 0.845,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "mixed_depth_m_after_midnight": {
+    "box": 2684.016,
+    "reference": 3335.812,
+    "difference": -651.796,
+    "tolerance": 500.0,
+    "day_to_day_spread": 635.717,
+    "within_tolerance": false,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "theta_e_b_k_after_midnight": {
+    "box": 318.276,
+    "reference": 322.953,
+    "difference": -4.677,
+    "tolerance": 1.5,
+    "day_to_day_spread": 1.181,
+    "within_tolerance": false,
+    "within_twice_the_spread": false,
+    "agrees": false
+   },
+   "b_l_k_after_midnight": {
+    "box": -2.439,
+    "reference": 2.32,
+    "difference": -4.759,
+    "tolerance": 1.5,
+    "day_to_day_spread": 0.656,
+    "within_tolerance": false,
+    "within_twice_the_spread": false,
+    "agrees": false
+   },
+   "ascent": {
+    "rms_difference_mm_s": 4.44,
+    "rms_reference_mm_s": 1.892,
+    "ratio": 2.347,
+    "pooled_mean_box_mm_s": -3.074,
+    "pooled_mean_reference_mm_s": -1.098,
+    "same_sign": true,
+    "agrees": false
+   },
+   "parts_on": [
+    "ascent",
+    "rain_window"
+   ],
+   "agrees_on": [
+    "rain_after_midnight",
+    "vapour_fall_g_kg_after_midnight",
+    "excess_k_after_midnight",
+    "mixed_depth_m_after_midnight"
+   ],
+   "agree_in_all": false
+  },
+  "2 form: sea_wtg against sea_dgw": {
+   "rain_window": {
+    "box": 0.0,
+    "reference": 0.146,
+    "difference": -0.146,
+    "tolerance": 0.2,
+    "day_to_day_spread": 0.29,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "rain_after_midnight": {
+    "box": 0.0,
+    "reference": 0.07,
+    "difference": -0.07,
+    "tolerance": 0.2,
+    "day_to_day_spread": 0.137,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "vapour_fall_g_kg_after_midnight": {
+    "box": 3.987,
+    "reference": 2.101,
+    "difference": 1.886,
+    "tolerance": 1.0,
+    "day_to_day_spread": 0.723,
+    "within_tolerance": false,
+    "within_twice_the_spread": false,
+    "agrees": false
+   },
+   "excess_k_after_midnight": {
+    "box": 3.953,
+    "reference": 2.711,
+    "difference": 1.242,
+    "tolerance": 1.0,
+    "day_to_day_spread": 1.936,
+    "within_tolerance": false,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "mixed_depth_m_after_midnight": {
+    "box": 4154.485,
+    "reference": 4342.185,
+    "difference": -187.7,
+    "tolerance": 500.0,
+    "day_to_day_spread": 2562.584,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "theta_e_b_k_after_midnight": {
+    "box": 319.052,
+    "reference": 322.034,
+    "difference": -2.981,
+    "tolerance": 1.5,
+    "day_to_day_spread": 4.829,
+    "within_tolerance": false,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "b_l_k_after_midnight": {
+    "box": -14.227,
+    "reference": -13.337,
+    "difference": -0.89,
+    "tolerance": 1.5,
+    "day_to_day_spread": 4.692,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "ascent": {
+    "rms_difference_mm_s": 5.138,
+    "rms_reference_mm_s": 2.695,
+    "ratio": 1.907,
+    "pooled_mean_box_mm_s": 1.142,
+    "pooled_mean_reference_mm_s": -0.869,
+    "same_sign": false,
+    "agrees": false
+   },
+   "parts_on": [
+    "ascent",
+    "vapour_fall_g_kg_after_midnight"
+   ],
+   "agrees_on": [
+    "rain_window",
+    "rain_after_midnight",
+    "excess_k_after_midnight",
+    "mixed_depth_m_after_midnight"
+   ],
+   "agree_in_all": false
+  },
+  "3 length: sea_dgw_planet against sea_dgw": {
+   "rain_window": {
+    "box": 0.142,
+    "reference": 0.146,
+    "difference": -0.004,
+    "tolerance": 0.2,
+    "day_to_day_spread": 0.29,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "rain_after_midnight": {
+    "box": 0.057,
+    "reference": 0.07,
+    "difference": -0.013,
+    "tolerance": 0.2,
+    "day_to_day_spread": 0.137,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "vapour_fall_g_kg_after_midnight": {
+    "box": 1.588,
+    "reference": 2.101,
+    "difference": -0.513,
+    "tolerance": 1.0,
+    "day_to_day_spread": 0.932,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "excess_k_after_midnight": {
+    "box": 2.428,
+    "reference": 2.711,
+    "difference": -0.282,
+    "tolerance": 1.0,
+    "day_to_day_spread": 1.936,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "mixed_depth_m_after_midnight": {
+    "box": 4278.846,
+    "reference": 4342.185,
+    "difference": -63.338,
+    "tolerance": 500.0,
+    "day_to_day_spread": 4255.672,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "theta_e_b_k_after_midnight": {
+    "box": 322.274,
+    "reference": 322.034,
+    "difference": 0.24,
+    "tolerance": 1.5,
+    "day_to_day_spread": 4.829,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "b_l_k_after_midnight": {
+    "box": -12.502,
+    "reference": -13.337,
+    "difference": 0.835,
+    "tolerance": 1.5,
+    "day_to_day_spread": 4.692,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "ascent": {
+    "rms_difference_mm_s": 1.397,
+    "rms_reference_mm_s": 2.695,
+    "ratio": 0.518,
+    "pooled_mean_box_mm_s": -1.236,
+    "pooled_mean_reference_mm_s": -0.869,
+    "same_sign": true,
+    "agrees": false
+   },
+   "parts_on": [
+    "ascent"
+   ],
+   "agrees_on": [
+    "rain_window",
+    "rain_after_midnight",
+    "vapour_fall_g_kg_after_midnight",
+    "excess_k_after_midnight",
+    "mixed_depth_m_after_midnight"
+   ],
+   "agree_in_all": false
+  },
+  "context: sea_dgw against sea_imposed": {
+   "rain_window": {
+    "box": 0.146,
+    "reference": 1.155,
+    "difference": -1.009,
+    "tolerance": 0.289,
+    "day_to_day_spread": 0.29,
+    "within_tolerance": false,
+    "within_twice_the_spread": false,
+    "agrees": false
+   },
+   "rain_after_midnight": {
+    "box": 0.07,
+    "reference": 0.17,
+    "difference": -0.1,
+    "tolerance": 0.2,
+    "day_to_day_spread": 0.137,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "vapour_fall_g_kg_after_midnight": {
+    "box": 2.101,
+    "reference": 3.932,
+    "difference": -1.83,
+    "tolerance": 1.0,
+    "day_to_day_spread": 0.723,
+    "within_tolerance": false,
+    "within_twice_the_spread": false,
+    "agrees": false
+   },
+   "excess_k_after_midnight": {
+    "box": 2.711,
+    "reference": 3.162,
+    "difference": -0.451,
+    "tolerance": 1.0,
+    "day_to_day_spread": 1.936,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "mixed_depth_m_after_midnight": {
+    "box": 4342.185,
+    "reference": 3335.812,
+    "difference": 1006.373,
+    "tolerance": 500.0,
+    "day_to_day_spread": 2562.584,
+    "within_tolerance": false,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "theta_e_b_k_after_midnight": {
+    "box": 322.034,
+    "reference": 322.953,
+    "difference": -0.919,
+    "tolerance": 1.5,
+    "day_to_day_spread": 4.829,
+    "within_tolerance": true,
+    "within_twice_the_spread": true,
+    "agrees": true
+   },
+   "b_l_k_after_midnight": {
+    "box": -13.337,
+    "reference": 2.32,
+    "difference": -15.657,
+    "tolerance": 1.5,
+    "day_to_day_spread": 4.692,
+    "within_tolerance": false,
+    "within_twice_the_spread": false,
+    "agrees": false
+   },
+   "ascent": {
+    "rms_difference_mm_s": 3.025,
+    "rms_reference_mm_s": 1.892,
+    "ratio": 1.599,
+    "pooled_mean_box_mm_s": -0.869,
+    "pooled_mean_reference_mm_s": -1.098,
+    "same_sign": true,
+    "agrees": false
+   },
+   "parts_on": [
+    "ascent",
+    "rain_window",
+    "vapour_fall_g_kg_after_midnight"
+   ],
+   "agrees_on": [
+    "rain_after_midnight",
+    "excess_k_after_midnight",
+    "mixed_depth_m_after_midnight"
+   ],
+   "agree_in_all": false
+  }
+ },
+ "budget_pairs": {
+  "1 self-consistency: sea_dgw_self less sea_imposed": {
+   "night": {
+    "carries_energy": "storage_energy_w_m2",
+    "carries_water": "large_scale_vapour_residual_mm_day",
+    "differences": {
+     "radiation_w_m2": 1.5,
+     "sensible_w_m2": -0.63,
+     "condensation_w_m2": -6.48,
+     "storage_energy_w_m2": -24.22,
+     "large_scale_energy_residual_w_m2": -18.61,
+     "evaporation_mm_day": 0.17,
+     "rain_mm_day": -0.22,
+     "storage_vapour_mm_day": -2.6,
+     "large_scale_vapour_residual_mm_day": -2.99
+    }
+   },
+   "day": {
+    "carries_energy": "large_scale_energy_residual_w_m2",
+    "carries_water": "storage_vapour_mm_day",
+    "differences": {
+     "radiation_w_m2": -16.12,
+     "sensible_w_m2": -0.59,
+     "condensation_w_m2": -53.28,
+     "storage_energy_w_m2": 55.37,
+     "large_scale_energy_residual_w_m2": 125.36,
+     "evaporation_mm_day": 0.38,
+     "rain_mm_day": -1.84,
+     "storage_vapour_mm_day": 3.32,
+     "large_scale_vapour_residual_mm_day": 1.1
+    }
+   }
+  },
+  "2 form: sea_wtg less sea_dgw": {
+   "night": {
+    "carries_energy": "storage_energy_w_m2",
+    "carries_water": "storage_vapour_mm_day",
+    "differences": {
+     "radiation_w_m2": 10.76,
+     "sensible_w_m2": 0.3,
+     "condensation_w_m2": -5.04,
+     "storage_energy_w_m2": 14.8,
+     "large_scale_energy_residual_w_m2": 8.77,
+     "evaporation_mm_day": 0.13,
+     "rain_mm_day": -0.17,
+     "storage_vapour_mm_day": 0.47,
+     "large_scale_vapour_residual_mm_day": 0.16
+    }
+   },
+   "day": {
+    "carries_energy": "large_scale_energy_residual_w_m2",
+    "carries_water": "storage_vapour_mm_day",
+    "differences": {
+     "radiation_w_m2": 7.07,
+     "sensible_w_m2": -0.4,
+     "condensation_w_m2": -3.4,
+     "storage_energy_w_m2": -15.46,
+     "large_scale_energy_residual_w_m2": -18.73,
+     "evaporation_mm_day": 0.23,
+     "rain_mm_day": -0.12,
+     "storage_vapour_mm_day": 1.71,
+     "large_scale_vapour_residual_mm_day": 1.36
+    }
+   }
+  },
+  "3 length: sea_dgw_planet less sea_dgw": {
+   "night": {
+    "carries_energy": "large_scale_energy_residual_w_m2",
+    "carries_water": "large_scale_vapour_residual_mm_day",
+    "differences": {
+     "radiation_w_m2": 0.53,
+     "sensible_w_m2": -0.23,
+     "condensation_w_m2": 3.18,
+     "storage_energy_w_m2": -15.67,
+     "large_scale_energy_residual_w_m2": -19.16,
+     "evaporation_mm_day": -0.01,
+     "rain_mm_day": 0.11,
+     "storage_vapour_mm_day": 0.82,
+     "large_scale_vapour_residual_mm_day": 0.94
+    }
+   },
+   "day": {
+    "carries_energy": "large_scale_energy_residual_w_m2",
+    "carries_water": "large_scale_vapour_residual_mm_day",
+    "differences": {
+     "radiation_w_m2": 1.97,
+     "sensible_w_m2": -0.17,
+     "condensation_w_m2": -3.4,
+     "storage_energy_w_m2": 12.09,
+     "large_scale_energy_residual_w_m2": 13.69,
+     "evaporation_mm_day": -0.03,
+     "rain_mm_day": -0.12,
+     "storage_vapour_mm_day": -0.57,
+     "large_scale_vapour_residual_mm_day": -0.65
+    }
+   }
+  },
+  "context: sea_dgw less sea_imposed": {
+   "night": {
+    "carries_energy": "large_scale_energy_residual_w_m2",
+    "carries_water": "storage_vapour_mm_day",
+    "differences": {
+     "radiation_w_m2": -27.39,
+     "sensible_w_m2": -0.7,
+     "condensation_w_m2": -1.53,
+     "storage_energy_w_m2": 36.82,
+     "large_scale_energy_residual_w_m2": 66.45,
+     "evaporation_mm_day": -0.06,
+     "rain_mm_day": -0.05,
+     "storage_vapour_mm_day": -3.12,
+     "large_scale_vapour_residual_mm_day": -3.12
+    }
+   },
+   "day": {
+    "carries_energy": "large_scale_energy_residual_w_m2",
+    "carries_water": "rain_mm_day",
+    "differences": {
+     "radiation_w_m2": -31.79,
+     "sensible_w_m2": -0.88,
+     "condensation_w_m2": -56.9,
+     "storage_energy_w_m2": 0.78,
+     "large_scale_energy_residual_w_m2": 90.35,
+     "evaporation_mm_day": -0.19,
+     "rain_mm_day": -1.97,
+     "storage_vapour_mm_day": 1.4,
+     "large_scale_vapour_residual_mm_day": -0.38
+    }
+   }
+  }
+ },
+ "against_the_target": {
+  "imposed_below_target_by_night_k": {
+   "lower_troposphere": -4.83,
+   "upper_troposphere": -6.32
+  },
+  "largest_departure_of_a_box_that_makes_its_own_ascent_k": 0.36,
+  "repeats_the_split": true
+ },
+ "references": {
+  "Terluna's four sea boxes, by the B32 tests' reading (lab/validation/column_mixing.json)": {
+   "turned (the reference)": {
+    "forced_by": [
+     "A28R_301k_design_l15_snow_s924_turned_refit",
+     [
+      10,
+      49
+     ]
+    ],
+    "quarters": {
+     "morning": {
+      "mixed_depth_m": 1856.0,
+      "vapour_fall_to_6_km_g_kg": 4.295,
+      "theta_e_b_k": 321.207,
+      "excess_k": 5.382,
+      "vapour_fall_to_sigma_085_g_kg": 4.926,
+      "q_low_g_kg": 14.154,
+      "rain_mm_day": 0.002
+     },
+     "afternoon": {
+      "mixed_depth_m": 1576.0,
+      "vapour_fall_to_6_km_g_kg": 2.929,
+      "theta_e_b_k": 322.925,
+      "excess_k": 4.047,
+      "vapour_fall_to_sigma_085_g_kg": 3.191,
+      "q_low_g_kg": 14.356,
+      "rain_mm_day": 3.992
+     },
+     "evening": {
+      "mixed_depth_m": 3483.0,
+      "vapour_fall_to_6_km_g_kg": 2.56,
+      "theta_e_b_k": 322.502,
+      "excess_k": 1.99,
+      "vapour_fall_to_sigma_085_g_kg": 3.606,
+      "q_low_g_kg": 13.46,
+      "rain_mm_day": 0.222
+     },
+     "after_midnight": {
+      "mixed_depth_m": 3240.0,
+      "vapour_fall_to_6_km_g_kg": 3.643,
+      "theta_e_b_k": 322.277,
+      "excess_k": 2.773,
+      "vapour_fall_to_sigma_085_g_kg": 4.722,
+      "q_low_g_kg": 13.812,
+      "rain_mm_day": 0.115
+     }
+    }
+   },
+   "design years, imposed": {
+    "forced_by": [
+     "A28R_301k_design_l15_snow_s934",
+     [
+      10,
+      19
+     ]
+    ],
+    "quarters": {
+     "morning": {
+      "mixed_depth_m": 1914.0,
+      "vapour_fall_to_6_km_g_kg": 4.108,
+      "theta_e_b_k": 320.876,
+      "excess_k": 5.136,
+      "vapour_fall_to_sigma_085_g_kg": 4.745,
+      "q_low_g_kg": 13.973,
+      "rain_mm_day": 0.286
+     },
+     "afternoon": {
+      "mixed_depth_m": 2163.0,
+      "vapour_fall_to_6_km_g_kg": 1.869,
+      "theta_e_b_k": 321.651,
+      "excess_k": 2.639,
+      "vapour_fall_to_sigma_085_g_kg": 2.244,
+      "q_low_g_kg": 13.218,
+      "rain_mm_day": 4.078
+     },
+     "evening": {
+      "mixed_depth_m": 4518.0,
+      "vapour_fall_to_6_km_g_kg": 1.757,
+      "theta_e_b_k": 320.808,
+      "excess_k": 1.811,
+      "vapour_fall_to_sigma_085_g_kg": 3.093,
+      "q_low_g_kg": 12.81,
+      "rain_mm_day": 0.219
+     },
+     "after_midnight": {
+      "mixed_depth_m": 5018.0,
+      "vapour_fall_to_6_km_g_kg": 3.211,
+      "theta_e_b_k": 322.25,
+      "excess_k": 2.964,
+      "vapour_fall_to_sigma_085_g_kg": 4.774,
+      "q_low_g_kg": 14.057,
+      "rain_mm_day": 0.225
+     }
+    }
+   },
+   "dgw": {
+    "forced_by": [
+     "A28R_301k_design_l15_snow_s934",
+     [
+      10,
+      19
+     ]
+    ],
+    "quarters": {
+     "morning": {
+      "mixed_depth_m": 2911.0,
+      "vapour_fall_to_6_km_g_kg": 0.184,
+      "theta_e_b_k": 329.203,
+      "excess_k": -1.182,
+      "vapour_fall_to_sigma_085_g_kg": 1.963,
+      "q_low_g_kg": 14.817,
+      "rain_mm_day": 0.754
+     },
+     "afternoon": {
+      "mixed_depth_m": 2932.0,
+      "vapour_fall_to_6_km_g_kg": 1.186,
+      "theta_e_b_k": 329.145,
+      "excess_k": 0.389,
+      "vapour_fall_to_sigma_085_g_kg": 1.981,
+      "q_low_g_kg": 15.767,
+      "rain_mm_day": 8.012
+     },
+     "evening": {
+      "mixed_depth_m": 4077.0,
+      "vapour_fall_to_6_km_g_kg": 0.888,
+      "theta_e_b_k": 328.024,
+      "excess_k": 0.358,
+      "vapour_fall_to_sigma_085_g_kg": 2.241,
+      "q_low_g_kg": 15.193,
+      "rain_mm_day": 0.957
+     },
+     "after_midnight": {
+      "mixed_depth_m": 3526.0,
+      "vapour_fall_to_6_km_g_kg": 0.234,
+      "theta_e_b_k": 327.956,
+      "excess_k": -0.732,
+      "vapour_fall_to_sigma_085_g_kg": 1.407,
+      "q_low_g_kg": 14.856,
+      "rain_mm_day": 1.667
+     }
+    }
+   },
+   "october": {
+    "forced_by": [
+     "A28R_301k_cold_moist",
+     [
+      0,
+      5
+     ]
+    ],
+    "quarters": {
+     "morning": {
+      "mixed_depth_m": 3238.0,
+      "vapour_fall_to_6_km_g_kg": 0.635,
+      "theta_e_b_k": 314.192,
+      "excess_k": 0.481,
+      "vapour_fall_to_sigma_085_g_kg": 1.34,
+      "q_low_g_kg": 11.058,
+      "rain_mm_day": 0.001
+     },
+     "afternoon": {
+      "mixed_depth_m": 2639.0,
+      "vapour_fall_to_6_km_g_kg": 1.084,
+      "theta_e_b_k": 315.463,
+      "excess_k": 1.115,
+      "vapour_fall_to_sigma_085_g_kg": 1.337,
+      "q_low_g_kg": 11.133,
+      "rain_mm_day": 2.233
+     },
+     "evening": {
+      "mixed_depth_m": 5563.0,
+      "vapour_fall_to_6_km_g_kg": 2.181,
+      "theta_e_b_k": 315.422,
+      "excess_k": 2.879,
+      "vapour_fall_to_sigma_085_g_kg": 3.605,
+      "q_low_g_kg": 12.482,
+      "rain_mm_day": 2.972
+     },
+     "after_midnight": {
+      "mixed_depth_m": 6480.0,
+      "vapour_fall_to_6_km_g_kg": 0.37,
+      "theta_e_b_k": 314.464,
+      "excess_k": 0.577,
+      "vapour_fall_to_sigma_085_g_kg": 1.408,
+      "q_low_g_kg": 11.313,
+      "rain_mm_day": 0.145
+     }
+    }
+   }
+  },
+  "the forcing climate at the turned sea site, Terluna's years 45 to 49 (lab/validation/twin_runs_a14_a15.json; night is the half of the lunar day beyond 90 degrees from noon)": {
+   "rain.all": 0.879,
+   "rain.day": 1.631,
+   "rain.night": 0.124,
+   "rain.night_share": 0.086,
+   "b_l_k.night": -8.915,
+   "excess_k.night": 4.556,
+   "vapour_fall_g_kg.night": 5.092,
+   "theta_e_b_k.night": 321.671,
+   "q_low_g_kg.night": 14.187
+  },
+  "the lab's GCM, the twin runs' base over years 6 to 10, by the same reading": {
+   "rain.all": 1.287,
+   "rain.day": 2.15,
+   "rain.night": 0.414,
+   "rain.night_share": 0.165,
+   "b_l_k.night": -10.231,
+   "excess_k.night": 5.911,
+   "vapour_fall_g_kg.night": 6.296,
+   "theta_e_b_k.night": 331.649,
+   "q_low_g_kg.night": 16.947
+  },
+  "the lab's GCM after midnight, as lab/design/gap_series.md tables it": {
+   "the forcing run": {
+    "mixed_depth_km": 4.26,
+    "vapour_fall_g_kg": 5.73,
+    "excess_k": 5.52,
+    "night_rain_mm_day": 0.35
+   },
+   "the twin runs' base, years 6 to 10": {
+    "mixed_depth_km": 4.3,
+    "vapour_fall_g_kg": 6.7,
+    "excess_k": 6.96,
+    "b_l_k": -10.8,
+    "rain_mm_day": 1.29,
+    "night_share_of_rain": 0.17
+   }
+  }
+ },
+ "summary": {
+  "question_1": "self-consistency fails: against sea_imposed, sea_dgw_self parts on ascent, rain_window",
+  "question_2": "the two forms part on ascent, vapour_fall_g_kg_after_midnight",
+  "question_3": "the length: sea_dgw_planet parts from sea_dgw on ascent",
+  "question_4": "after midnight every box keeps a smaller vapour's fall and a smaller excess than the GCM, under every coupling; the mixed depth, B_L and the rain follow the coupling",
+  "drying": "each box that makes its own ascent loses column vapour through its four solar days and its rain falls toward nil; none had settled",
+  "target": "the imposed box stands below its nudging target aloft and cools through each night, and every box that makes its own ascent holds its target: the split of Terluna's boxes belongs to the coupling"
+ },
+ "limits": [
+  "one forcing climate, Terluna's present design run, whose damping times act by PlaSim's conversion (defect A15)",
+  "one realization of each box, 32 x 32 columns at 6 km; four solar days, of which two are read, and the boxes that make their own ascent were still drying in the last",
+  "domain means every 3 hours; the last quarter of solar day 4 is about three hours short",
+  "CM1 books the forcing of the boxes that make their own ascent within 3 W/m2 by night and within 8 to 21 W/m2 by day, beyond the indirect study's mark of 10 W/m2 for sea_dgw_self and sea_wtg by day",
+  "the temperature log gives the processor's temperature and the load, and no clock speed"
+ ],
+ "raw_output": {
+  "where": "the compute machine's store, store/runs/cm1-<key> for each box's key and store/cases/cm1-<key>",
+  "gb": 13.0,
+  "only_copy": "the fields in three dimensions and the restarts; the domain means, the wave's records and the run records are also on the research drive, agents/coupling_boxes/boxes"
+ },
+ "full_record": {
+  "where": "research drive, agents/coupling_boxes/record.json",
+  "sha256": "e52550c104cdf0c6c5d167b27609a2f9a0c235161738118ce1ecb2fc14c58e51"
+ }
+}

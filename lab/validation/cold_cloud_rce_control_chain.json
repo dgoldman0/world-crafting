@@ -1,0 +1,17 @@
+{
+ "schema": "worldlab.chain/0",
+ "study": "cold-cloud-rce-control",
+ "what": "the Earth-air control of cold-cloud Step 3 (lab/validation/cold_cloud_rce_control_rules.json), for lab/tools/rce_chain.py: one run of 42 segments, read over days 60 to 70 as the study's Earth sides are, its check against the intercomparison run reported with no gate. It is queued behind the study's chain and starts where that chain ends with code 0, 10, 11 or 12",
+ "threads": 8,
+ "more_segments": 6,
+ "load_ceiling": 20.0,
+ "free_gb": 100.0,
+ "runs": [
+  {
+   "name": "earth_air_morrison",
+   "planned_segments": 42,
+   "check": "report"
+  }
+ ],
+ "decisions": {}
+}

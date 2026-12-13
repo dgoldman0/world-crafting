@@ -1,0 +1,135 @@
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -277,5 +277,5 @@
+ sfcphys.o: constants.o input.o cm1libs.o
+ solve1.o: constants.o input.o bc.o diff2.o turbtend.o testcase_simple_phys.o eddy_recycle.o lsnudge.o
+-solve2.o: constants.o input.o bc.o comm.o adv.o sound.o sounde.o soundns.o soundcb.o anelp.o misclibs.o module_mp_nssl_2mom.o ib_module.o
++solve2.o: turb.o constants.o input.o bc.o comm.o adv.o sound.o sounde.o soundns.o soundcb.o anelp.o misclibs.o module_mp_nssl_2mom.o ib_module.o
+ solve3.o: constants.o input.o bc.o comm.o adv_routines.o misclibs.o parcel.o lsnudge.o eddy_recycle.o
+ sorad3d.o: radlib3d.o
+--- a/src/turb.F
++++ b/src/turb.F
+@@ -7,4 +7,8 @@
+
+   real :: turbfac,t2pfac
++  ! Coefficients from the last boundary layer call, including the call at restart.
++  integer, public, save :: mix_at=-1
++  real(8), public, allocatable, save :: mix_cell(:,:,:),mix_face(:,:,:)
++  real, public, allocatable, save :: mix_cloud(:,:,:),mix_ice(:,:,:)
+
+   CONTAINS
+@@ -2269,4 +2273,23 @@
+       enddo
+       ENDIF
++
++      if(ptype==26 .and. cm1setup==2)then
++        if(.not.allocated(mix_cell))then
++          allocate(mix_cell(ni,nj,nk),mix_face(ni,nj,nk),mix_cloud(ni,nj,nk),mix_ice(ni,nj,nk))
++        endif
++        mix_at=nstep
++        !$omp parallel do private(i,j,k)
++        do k=1,nk
++          do j=1,nj
++            do i=1,ni
++              mix_cell(i,j,k)=dble(rho(i,j,k))/mh(i,j,k)
++              mix_face(i,j,k)=0.d0
++              if(k>1)mix_face(i,j,k)=dble(khv(i,j,k))*rf(i,j,k)*mf(i,j,k)*rdz*rdz
++              mix_cloud(i,j,k)=qcpten(i,j,k)
++              mix_ice(i,j,k)=qipten(i,j,k)
++            enddo
++          enddo
++        enddo
++      endif
+
+       endif  dobr09
+--- a/src/solve2.F
++++ b/src/solve2.F
+@@ -192,4 +192,41 @@
+   end subroutine packet_apply
+
++  subroutine packet_mix(weight,face,dt,field)
++    ! Implicit vertical exchange for a passive cloud constituent, with closed top and bottom.
++    ! The lower face of layer k has conductance face(k). Use the same matrix for both moments.
++    implicit none
++    real(8), intent(in) :: weight(:,:,:),face(:,:,:)
++    real, intent(in) :: dt
++    real, intent(inout) :: field(:,:,:)
++    integer :: nx,ny,nz,i,j,k
++    real(8) :: above(size(field,3)),rhs(size(field,3)),left,right,divisor,b
++    nx=size(field,1)
++    ny=size(field,2)
++    nz=size(field,3)
++    !$omp parallel do private(i,j,k,above,rhs,left,right,divisor,b)
++    do j=1,ny
++      do i=1,nx
++        right=0.d0
++        do k=1,nz
++          left=right
++          right=0.d0
++          if(k<nz) right=dt*face(i,j,k+1)
++          divisor=weight(i,j,k)+right
++          b=weight(i,j,k)*field(i,j,k)
++          if(k>1)then
++            divisor=divisor+left*(1.d0-above(k-1))
++            b=b+left*rhs(k-1)
++          endif
++          above(k)=right/divisor
++          rhs(k)=b/divisor
++        enddo
++        do k=nz-1,1,-1
++          rhs(k)=rhs(k)+above(k)*rhs(k+1)
++        enddo
++        field(i,j,:)=real(rhs)
++      enddo
++    enddo
++  end subroutine packet_mix
++
+       subroutine solve2(nstep,                                       &
+                    dt,dtlast,mtime,dbldt,mass1,mass2,                &
+@@ -251,4 +288,5 @@
+       use adv_module, only : advs,advu,advv,advw
+       use adv_routines, only : hadv_weno5,vadv_weno5
++      use turb_module, only : mix_at,mix_cell,mix_face,mix_cloud,mix_ice
+       use index_module, only : j_c=>lc,j_r=>lr,j_i=>li,j_s=>ls,j_g=>lgh, &
+                               j_nc=>lnc,j_nr=>lnr,j_ni=>lni,j_ns=>lns,j_ng=>lnh,j_vol=>lvh
+@@ -1672,4 +1710,12 @@
+       if(j_c/=nqc .or. minval([water_ids,count_ids,j_vol])<2 .or. &
+          maxval([water_ids,count_ids,j_vol])>numq) error stop 'invalid NSSL indices'
++      if(ipbl/=2 .or. ipbl2_per_mass/=1 .or. cm1setup/=2 .or. cuparam/=0 .or. doimpl/=1 .or. &
++         j_i/=nqi .or. mix_at/=nstep-1) error stop 'joint mixing needs fresh simple PBL coefficients'
++      if(minval(mix_cell)<=0.d0 .or. minval(mix_face)<0.d0) error stop 'invalid mixing coefficients'
++      ! The final cloud update replaces precisely the two earlier PBL tendencies.
++      if(any(qten(1:ni,1:nj,1:nk,j_c)/=mix_cloud+qcten(1:ni,1:nj,1:nk)) .or. &
++         any(qten(1:ni,1:nj,1:nk,j_i)/=mix_ice) .or. &
++         any(qten(1:ni,1:nj,1:nk,j_nc)/=0.) .or. any(qten(1:ni,1:nj,1:nk,j_ni)/=0.)) &
++         error stop 'additional cloud sources in joint mixing'
+       block
+         integer :: species,tracer,member,bundle(3)
+@@ -1694,17 +1740,17 @@
+             call packet_apply(carrier,move,qa(1:ni,1:nj,1:nk,n),q3d(1:ni,1:nj,1:nk,n))
+             ! The temporary cloud tendency used in the pressure solve cancels here.
+-            !$omp parallel do private(i,j,k)
+-            do k=1,nk
+-              do j=1,nj
+-                do i=1,ni
+-                  if(n==nqc)then
+-                    q3d(i,j,k,n)=q3d(i,j,k,n)+dt*(qten(i,j,k,n)-qcten(i,j,k))
+-                  else
++            if(species==1 .or. species==3)then
++              call packet_mix(mix_cell,mix_face,dt,q3d(1:ni,1:nj,1:nk,n))
++            else
++              !$omp parallel do private(i,j,k)
++              do k=1,nk
++                do j=1,nj
++                  do i=1,ni
+                     q3d(i,j,k,n)=q3d(i,j,k,n)+dt*qten(i,j,k,n)
+-                  endif
+-                  if(abs(q3d(i,j,k,n))<smeps) q3d(i,j,k,n)=0.
++                    if(abs(q3d(i,j,k,n))<smeps) q3d(i,j,k,n)=0.
++                  enddo
+                 enddo
+               enddo
+-            enddo
++            endif
+           enddo
+         enddo

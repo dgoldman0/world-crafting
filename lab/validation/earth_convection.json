@@ -1,0 +1,873 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the first table's test of the GCM's closure in lab/design/gap_series.md, read on Earth: the twin runs' Earth control (T21, ten levels, ten model years from a cold start, daily means) run once more with the simplified Betts-Miller convection at the lab's defaults, and both Earth runs and the lunar base read over years 6 to 10 by the dilution report's form of Palmer and Singh's (2025) zero-buoyancy diagnostic",
+ "made": "2026-12-01",
+ "made_by": "scripts kept on the research drive (agents/earth_convection/scripts: prepare_earth_bm.py, run_earth.sh, columns.py and reading.py on the compute machine; zbp.py, the diagnostic and the parcels; check_parcel.py and make_record.py on the repository's machine)",
+ "evidence": "one new model run and two read in place, one realization each, and calculations on their columns under rules fixed before any output was read; ERA5's values are literature values read from Terluna's dilution report, with no reanalysis data handled. A reading of one model's raining tropics on Earth and on the Open Moon, with no statement about the Moon's real climate and no validation of the model's physics",
+ "rules": "# Earth's test of the GCM's convective closure: rules fixed 2026-12-01, 16:35 EST, before any output was read\n\nThe lab's GCM and CM1 differ by 5 to 9 K in the Open Moon's upper air where convection is active. Terluna's dilution\nreport read the lunar GCM's air by Palmer and Singh's (2025) zero-buoyancy diagnostic and found an effective\nentrainment of −0.24 to 0.08 per e-folding of pressure at σ 0.5 to 0.85, against ERA5's 0.15 to 0.4 per km over\nEarth's raining tropical oceans [read: the dilution report, `session-tools/agents/gap_boxes/dilution_question/report.md`\non Terluna's research drive; the ERA5 values are literature values read there]. `lab/design/gap_series.md` states the\ntest and its rule (first table, row \"The GCM's closure\"): the closure is implicated if ExoPlaSim's raining Earth\ntropics read near-zero effective entrainment against ERA5's range. These rules fix the runs, the columns, the layers,\nthe statistic and the meaning of each outcome. They were written while the new run was computing, and no output of\neither Earth run or of the lunar run had been read for this question.\n\n## The runs\n\n| Run | Convection | Source |\n|---|---|---|\n| `earth_control` | PlaSim's Kuo scheme (`NPRC = 1`) | The twin runs' Earth control of 30 November 2026 (`agents/twin_runs/runs/earth_control`), read in place |\n| `earth_betts_miller` | Simplified Betts–Miller (`NPRC = 2`) at the lab's defaults: `TAU_BM = 7200`, `RH_BM = 0.7`, `EPS_BM = 0`, `CIN_BM = 0`, the default depth share (20,000 Pa of the reference surface pressure), one mixing step, the shallow cap on | New, written by `scripts/prepare_earth_bm.py` |\n| `base` | Simplified Betts–Miller, the Open Moon | The twin runs' baseline (`agents/twin_runs/runs/base`), read in place, as the comparison |\n\nThe two Earth runs share the lab's code at `a0117bd`, the executable (sha256 `424e6163…`), the world `earth` with the\nscenario `earth/control`, T21 on ten levels, 4 processes, first-run calibrations, a cold start, ten model years in\nyearly segments and daily means. `prepare_earth_bm.py` stops unless every input file but `rainmod_namelist` holds the\nKuo control's bytes and `rainmod_namelist` differs in the convection's entries alone; it passed before the run began.\n\n## The diagnostic\n\nThe dilution report's form (`q1_effective_rate.py`, function `layer`), so that Earth's reading matches the Moon's:\n\n    eps_e = −ΔMSE* / (Δln p ⟨Lv (q* − q)⟩),    MSE* = cp T + g z + Lv q*\n\nwith Lv = 2.5008 MJ/kg and no fusion, q* PlaSim's saturation over liquid, g z from hydrostatics with the column's\nvirtual temperature, the layer sampled at 41 points equally spaced in ln p by linear interpolation of the model's\nlevels in ln p, and the angle brackets a mean weighted by height. The rate per km divides the same ΔMSE* by the\nlayer's own hydrostatic depth in place of Δln p. Each run takes its own planet's gravity and gas constant, with\nPlaSim's cp = R/0.286.\n\n**Layers.** (a) 850 to 500 hPa, the layer of ERA5's values, the primary reading on Earth. (b) σ 0.85 to 0.5, the\nlayer of the lunar reading, read in every run.\n\n**ERA5's values** [lit: Palmer and Singh 2025, as the dilution report read them; no reanalysis data are handled\nhere]: 0.154 per km from an ellipse fitted across columns and 0.15 to 0.4 per km bracketing the histogram, at\n850 to 500 hPa, from daily means at ocean points raining at least 5 mm/day. With the report's 4.36 km for that layer\nthey are 1.27 and 1.23 to 3.29 per e-folding.\n\n## The columns\n\n- Years 6 to 10 of each run.\n- Each column is one grid point's mean over one output interval: one day in the Earth runs, 143 steps (2.98 days,\n  a tenth of the lunar day) in `base`, the interval of the report's lunar columns.\n- Temperature, surface pressure and rain are the output's interval means. The humidity follows the lab's rule for\n  defect A10 (`climate.gcm.year_files.interval_means`): the mean of a record and the next, which keeps records 1 to\n  n − 2 of each yearly file.\n- Sea points (the run's own land mask, `N032_surf_0172.sra`, below 0.5) on the Gaussian rows within 20° of the\n  equator.\n- Rain, large-scale and convective together, of at least 5 mm/day in the interval.\n\n## The statistic\n\nFor each run and layer: the count of columns; the median and the interquartile range of eps_e across columns, per\ne-folding and per km; and the value from the mean column (the columns' mean temperature, humidity and surface\npressure, read once). Beside them, for comparison with the form of ERA5's fit: the principal axis of the columns'\n(Δz ⟨Lv (q* − q)⟩, ΔMSE*) pairs, as the report's `slope_form` takes it. The verdict takes the median and the mean\ncolumn; the principal axis is reported without a threshold.\n\nAlso for each run: the mean rain within 20° of the equator over years 6 to 10, at every point and at sea points; the\nconvective share of each; the share of sea-point intervals that pass the rain threshold; the convective share of the\nrain in the columns read; and the global mean surface temperature by year.\n\n## The reading in kelvin\n\nAt the model's levels with σ from 0.85 to 0.2 (in the Earth runs the six levels near 830, 705, 575, 440, 320 and\n215 hPa):\n\n1. For each column read, the air's temperature less the undiluted parcel's, the parcel lifted from the lowest level\n   by PlaSim's thermodynamics (the report's fine parcel: `sbm.diluted_parcel` at rate 0, each layer crossed in 16\n   steps of ln p, the latent heat of sublimation below the melting point); the mean, median and quartiles across\n   columns.\n2. On the mean column, the zero-buoyancy state at ERA5's fit and the two ends of its range, less the same parcel on\n   that column: the report's fixed point (`q5_leverage.py`, `fixed_point`), in which the temperature above the\n   lowest level's condensation level becomes the diluted parcel's on that state with the relative humidity held at\n   the mean column's own. On Earth the rates are 0.154, 0.15 and 0.4 per km. On the Moon they are the same rates\n   per e-folding carried to metres at 270 K with the Moon's gravity and gas constant, as the report carried them\n   (0.265, 0.257 and 0.687 × 10⁻⁴ per metre).\n\n## What each outcome means\n\nThe verdict is read on `earth_betts_miller` at 850 to 500 hPa, in per km.\n\n| Outcome | Condition | Meaning |\n|---|---|---|\n| Implicated | The median and the mean column's value both lie below 0.075 per km, half of ERA5's lower end | The scheme at the lab's defaults shows on Earth the fault read on the Moon: its raining tropics hold nearly the undiluted parcel's lapse rate where ERA5's are diluted. The error lies inside similarity, and the Earth control is the place to set the scheme's dilution, humidity and time against ERA5 before the lunar runs take them. |\n| Diluted below ERA5's range | Both lie from 0.075 up to 0.15 per km | The scheme dilutes on Earth, by less than ERA5's range; the closure is implicated in part, and the lunar reading near zero asks for a further cause off Earth. |\n| Inside ERA5's range | Both lie from 0.15 to 0.4 per km | On Earth the scheme at its defaults holds ERA5's lapse rate, and the lunar reading near zero belongs to what differs on the Moon: the 2 h relaxation against similarity's 12 h, the ascent a T21 cell resolves there, the fifteen levels or the radiation. |\n| Beyond ERA5's range | Both lie above 0.4 per km | The run's raining tropics are less stable than ERA5's; the closure is cleared of the lunar fault and the Earth control holds a different error. |\n| Split | The median and the mean column fall in different rows | Both values are reported with the rows they fall in, and no verdict is drawn. |\n\nThe Kuo control is the pair's other member: where the two runs' medians differ by less than the larger of their\ninterquartile ranges, the reading belongs to the model's tropics at this resolution under either scheme, and Kuo's\nvalue is reported by the same rows. The reading at σ 0.85 to 0.5 is set beside the report's lunar values and the\nlab's `base`, with no threshold of its own. The reading in kelvin is evidence beside the verdict: it agrees with\n\"Implicated\" where the air's mean deficit from the parcel, averaged over the levels at σ 0.43 to 0.70 (the three near 440, 575 and 705 hPa on Earth), is under half\nof the zero-buoyancy state's at 0.15 per km.\n\n## Limits, stated with every result\n\n- Ten levels: the layer from 850 to 500 hPa holds three of the model's levels and reaches its lower bound by\n  interpolation between the levels near 830 and 935 hPa.\n- Both Earth runs start cold and are still warming in years 6 to 10 (the Kuo control gains 0.3 K a year), under\n  first-run calibrations; the reading is of that unsettled climate.\n- The humidity of a day is the mean of two instants, its start and its end.\n- A column is a T21 cell's daily mean, 5.6° wide, so the rain threshold selects by a coarser mean than a reanalysis\n  grid's.\n- ERA5's values are read from a report of the paper; no reanalysis column is handled, and the comparison is of\n  one model's diagnostic with published numbers.\n- Nothing here is a statement about the Moon's real climate.\n\n## Machine\n\nOne run on the compute machine on 4 processes at nice 10 with `--bind-to none`, started detached with load 0.2 and\n119 GB of memory available; analysis with `OPENBLAS_NUM_THREADS=1`. Raw output stays on the compute machine; scripts,\nthese rules, the reduced readings and the report go to the laptop's research drive, and the record to\n`lab/validation/earth_convection.json`.\n\n## Amendment, 2026-12-01, 16:37 EST, before any output was read\n\nTwo additions to the readings, both descriptive and outside the verdict, and one check of the code.\n\n1. On each run's mean column, the scheme's own undiluted parcel, which crosses each layer in one step, less the fine\n   parcel. The scheme relaxes the air toward the one-step parcel, which the report found 0.9 to 1.4 K warmer than\n   the fine one in the lunar band on fifteen levels.\n2. The principal axis is taken in two forms: per e-folding from the pairs (Δln p ⟨Lv (q* − q)⟩, ΔMSE*), the report's\n   `slope_form`, and per km from the pairs (Δz ⟨Lv (q* − q)⟩, ΔMSE*) with Δz in km, the form of ERA5's fit. A\n   principal axis follows its axes' units, so the two forms differ by more than the layer's depth.\n3. `scripts/check_parcel.py` sets this study's array forms of the diagnostic, the parcel and the fixed point\n   (`scripts/zbp.py`) against the report's own Python on a sample of each run's columns; the readings stand where the\n   two agree within 10⁻⁶ in the rate and 10⁻⁶ K in the parcel.\n",
+ "rules_sha256": "c71be60cb466220831a1e8af51edc9f961421af1b62dfc055cf39573c2d72c9f",
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "code": {
+   "commit": "a0117bddd4b1d511716197822c35cb880d64564e",
+   "what": "the twin runs' copy of the lab's code, which wrote the Kuo control"
+  },
+  "build": {
+   "key": "3f9c2fe89d01ee5c",
+   "executable_sha256": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e",
+   "shared_with_the_kuo_control": true
+  }
+ },
+ "runs": {
+  "earth_betts_miller": {
+   "what": "new: the Earth control with switches.convection = \"betts_miller\" at the lab's defaults",
+   "rainmod_namelist": {
+    "NCLOUDS": "1",
+    "NSTORAIN": "0",
+    "CWGREF": "9.80665",
+    "CWSCALE": "1.0",
+    "CONVDAY": "86400.0",
+    "NEVAPPREC": "1",
+    "NPRC": "2",
+    "TAU_BM": "7200.0",
+    "RH_BM": "0.7",
+    "EPS_BM": "0.0",
+    "CIN_BM": "0.0",
+    "DSIGDEEP_BM": "0.19738465334320257",
+    "NSUB_BM": "1",
+    "NSHCAP_BM": "1"
+   },
+   "pair_with_the_kuo_control": {
+    "input_files_differing": [
+     "rainmod_namelist"
+    ],
+    "rainmod_entries_differing": [
+     "CIN_BM",
+     "DSIGDEEP_BM",
+     "EPS_BM",
+     "NPRC",
+     "NSHCAP_BM",
+     "NSUB_BM",
+     "RH_BM",
+     "TAU_BM"
+    ],
+    "switches_differing": [
+     "convection"
+    ],
+    "other_settings_differing": []
+   },
+   "processes": 4,
+   "nice": 10,
+   "start": "cold",
+   "model_years": 10,
+   "steps_a_year": 17520,
+   "started": "2026-12-01T21:31:50Z",
+   "finished": "2026-12-01T21:49:16Z",
+   "wall_s_by_year": [
+    102.16,
+    102.64,
+    102.78,
+    105.76,
+    112.79,
+    106.02,
+    103.1,
+    103.21,
+    103.08,
+    103.43
+   ],
+   "wall_minutes": 17.4,
+   "aborts": 0
+  },
+  "earth_control": "the twin runs' Earth control of 30 November 2026 with PlaSim's Kuo scheme, read in place (agents/twin_runs/runs/earth_control on the compute machine)",
+  "base": "the twin runs' baseline on the Open Moon, read in place (lab/validation/twin_runs_a14_a15.json)"
+ },
+ "era5": {
+  "per_km": {
+   "fit": 0.154,
+   "lo": 0.15,
+   "hi": 0.4
+  },
+  "per_efold": {
+   "fit": 1.27,
+   "lo": 1.23,
+   "hi": 3.29
+  },
+  "layer": "850 to 500 hPa, 4.36 km",
+  "columns": "daily means at ocean points raining at least 5 mm/day",
+  "evidence": "literature values of Palmer and Singh (2025) as Terluna's dilution report read them; no reanalysis data were handled"
+ },
+ "readings": {
+  "earth_control": {
+   "what": "Earth, Kuo",
+   "gravity_m_s2": 9.80665,
+   "levels": 10,
+   "years": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "interval_days": 1.0,
+   "columns": 226425,
+   "columns_by_year": [
+    45452,
+    45545,
+    44887,
+    45630,
+    44911
+   ],
+   "sea_points_within_20_degrees": 390,
+   "share_of_sea_intervals_read": 0.32,
+   "rain": {
+    "within_20_degrees_mm_day": 5.49,
+    "convective_share": 0.95,
+    "sea_points_mm_day": 5.9,
+    "sea_points_convective_share": 0.96,
+    "columns_read_mm_day": 15.5,
+    "columns_read_convective_share": 0.97
+   },
+   "global_surface_temperature_k_years_6_to_10": [
+    295.0,
+    295.5,
+    295.8,
+    296.3,
+    296.6
+   ],
+   "effective_rate": {
+    "sigma 0.85-0.5": {
+     "per_efold": {
+      "median": -0.02,
+      "p25": -0.239,
+      "p75": 0.29,
+      "mean": 0.011
+     },
+     "per_km": {
+      "median": -0.0024,
+      "p25": -0.028,
+      "p75": 0.0339,
+      "mean": 0.0013
+     },
+     "mean_column": {
+      "per_efold": -0.002,
+      "per_km": -0.0003,
+      "mse_change_kj_kg": 0.014,
+      "deficit_kj_kg": 11.932,
+      "depth_m": 4541.0,
+      "relative_humidity": 0.737
+     },
+     "principal_axis": {
+      "per_efold": -0.576,
+      "per_km": -0.0337
+     },
+     "relative_humidity_median": 0.759,
+     "km_per_efold": 8.56
+    },
+    "850-500 hPa": {
+     "per_efold": {
+      "median": -0.062,
+      "p25": -0.287,
+      "p75": 0.233,
+      "mean": 0.127
+     },
+     "per_km": {
+      "median": -0.0073,
+      "p25": -0.0335,
+      "p75": 0.0273,
+      "mean": 0.0148
+     },
+     "mean_column": {
+      "per_efold": -0.044,
+      "per_km": -0.0051,
+      "mse_change_kj_kg": 0.278,
+      "deficit_kj_kg": 11.946,
+      "depth_m": 4537.0,
+      "relative_humidity": 0.734
+     },
+     "principal_axis": {
+      "per_efold": -0.622,
+      "per_km": -0.032
+     },
+     "relative_humidity_median": 0.757,
+     "km_per_efold": 8.56
+    }
+   },
+   "kelvin": {
+    "sigma": [
+     0.211,
+     0.317,
+     0.437,
+     0.567,
+     0.699,
+     0.823
+    ],
+    "pressure_hpa": [
+     213.0,
+     319.0,
+     440.0,
+     571.0,
+     705.0,
+     830.0
+    ],
+    "band_sigma": [
+     0.437,
+     0.567,
+     0.699
+    ],
+    "condensation_level_of_the_mean_column_hpa": 950.0,
+    "air_less_fine_parcel": {
+     "mean": [
+      1.9,
+      0.5,
+      -0.53,
+      -0.84,
+      -0.92,
+      -0.79
+     ],
+     "median": [
+      1.74,
+      0.5,
+      -0.5,
+      -0.79,
+      -0.81,
+      -0.68
+     ],
+     "p25": [
+      0.58,
+      -0.48,
+      -1.47,
+      -1.53,
+      -1.55,
+      -1.3
+     ],
+     "p75": [
+      2.88,
+      1.32,
+      0.36,
+      -0.16,
+      -0.22,
+      -0.2
+     ],
+     "band_mean": -0.76
+    },
+    "mean_column": {
+     "air_less_fine_parcel": [
+      1.76,
+      0.41,
+      -0.59,
+      -0.88,
+      -0.96,
+      -0.82
+     ],
+     "one_step_parcel_less_fine": [
+      3.35,
+      3.56,
+      3.12,
+      1.96,
+      1.37,
+      0.86
+     ],
+     "one_step_parcel_less_fine_band": 2.15,
+     "relative_humidity": [
+      0.69,
+      0.66,
+      0.68,
+      0.7,
+      0.73,
+      0.8
+     ]
+    },
+    "zero_buoyancy_less_fine_parcel": {
+     "fit": {
+      "rate_per_km": 0.154,
+      "by_level": [
+       -8.62,
+       -5.42,
+       -3.47,
+       -2.02,
+       -0.97,
+       -0.28
+      ],
+      "band": -2.15,
+      "last_change_k": 0.0033
+     },
+     "lo": {
+      "rate_per_km": 0.15,
+      "by_level": [
+       -8.41,
+       -5.29,
+       -3.38,
+       -1.97,
+       -0.95,
+       -0.28
+      ],
+      "band": -2.1,
+      "last_change_k": 0.0027
+     },
+     "hi": {
+      "rate_per_km": 0.4,
+      "by_level": [
+       -18.95,
+       -12.9,
+       -8.33,
+       -5.1,
+       -2.51,
+       -0.75
+      ],
+      "band": -5.31,
+      "last_change_k": 0.0033
+     }
+    },
+    "check": {
+     "air_deficit_band_k": 0.76,
+     "zero_buoyancy_deficit_band_at_lo_k": 2.1,
+     "agrees_with_implicated": true
+    }
+   }
+  },
+  "earth_betts_miller": {
+   "what": "Earth, simplified Betts-Miller",
+   "gravity_m_s2": 9.80665,
+   "levels": 10,
+   "years": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "interval_days": 1.0,
+   "columns": 160673,
+   "columns_by_year": [
+    32619,
+    32284,
+    32583,
+    31509,
+    31678
+   ],
+   "sea_points_within_20_degrees": 390,
+   "share_of_sea_intervals_read": 0.227,
+   "rain": {
+    "within_20_degrees_mm_day": 6.17,
+    "convective_share": 0.92,
+    "sea_points_mm_day": 6.54,
+    "sea_points_convective_share": 0.92,
+    "columns_read_mm_day": 26.6,
+    "columns_read_convective_share": 0.94
+   },
+   "global_surface_temperature_k_years_6_to_10": [
+    299.1,
+    299.5,
+    300.0,
+    300.3,
+    300.6
+   ],
+   "effective_rate": {
+    "sigma 0.85-0.5": {
+     "per_efold": {
+      "median": -0.306,
+      "p25": -0.626,
+      "p75": -0.035,
+      "mean": -0.067
+     },
+     "per_km": {
+      "median": -0.0352,
+      "p25": -0.0723,
+      "p75": -0.0041,
+      "mean": -0.0079
+     },
+     "mean_column": {
+      "per_efold": -0.33,
+      "per_km": -0.038,
+      "mse_change_kj_kg": 2.854,
+      "deficit_kj_kg": 16.324,
+      "depth_m": 4596.0,
+      "relative_humidity": 0.701
+     },
+     "principal_axis": {
+      "per_efold": -4.397,
+      "per_km": -0.2617
+     },
+     "relative_humidity_median": 0.712,
+     "km_per_efold": 8.67
+    },
+    "850-500 hPa": {
+     "per_efold": {
+      "median": -0.443,
+      "p25": -0.758,
+      "p75": -0.119,
+      "mean": -1.137
+     },
+     "per_km": {
+      "median": -0.0512,
+      "p25": -0.0877,
+      "p75": -0.0138,
+      "mean": -0.1325
+     },
+     "mean_column": {
+      "per_efold": -0.438,
+      "per_km": -0.0506,
+      "mse_change_kj_kg": 3.807,
+      "deficit_kj_kg": 16.371,
+      "depth_m": 4592.0,
+      "relative_humidity": 0.698
+     },
+     "principal_axis": {
+      "per_efold": -4.577,
+      "per_km": -0.2604
+     },
+     "relative_humidity_median": 0.711,
+     "km_per_efold": 8.66
+    }
+   },
+   "kelvin": {
+    "sigma": [
+     0.211,
+     0.317,
+     0.437,
+     0.567,
+     0.699,
+     0.823
+    ],
+    "pressure_hpa": [
+     212.0,
+     319.0,
+     440.0,
+     571.0,
+     705.0,
+     830.0
+    ],
+    "band_sigma": [
+     0.437,
+     0.567,
+     0.699
+    ],
+    "condensation_level_of_the_mean_column_hpa": 902.0,
+    "air_less_fine_parcel": {
+     "mean": [
+      1.89,
+      2.29,
+      1.92,
+      1.08,
+      0.35,
+      -0.2
+     ],
+     "median": [
+      2.09,
+      2.4,
+      2.05,
+      1.29,
+      0.81,
+      -0.26
+     ],
+     "p25": [
+      0.88,
+      1.45,
+      1.12,
+      0.56,
+      0.06,
+      -0.72
+     ],
+     "p75": [
+      3.59,
+      3.49,
+      3.08,
+      2.16,
+      1.53,
+      0.26
+     ],
+     "band_mean": 1.12
+    },
+    "mean_column": {
+     "air_less_fine_parcel": [
+      1.61,
+      2.12,
+      1.81,
+      1.0,
+      0.29,
+      -0.26
+     ],
+     "one_step_parcel_less_fine": [
+      3.99,
+      4.0,
+      3.35,
+      2.02,
+      1.58,
+      0.47
+     ],
+     "one_step_parcel_less_fine_band": 2.32,
+     "relative_humidity": [
+      0.68,
+      0.59,
+      0.6,
+      0.61,
+      0.74,
+      0.8
+     ]
+    },
+    "zero_buoyancy_less_fine_parcel": {
+     "fit": {
+      "rate_per_km": 0.154,
+      "by_level": [
+       -10.14,
+       -6.28,
+       -3.95,
+       -2.14,
+       -0.94,
+       -0.25
+      ],
+      "band": -2.34,
+      "last_change_k": 0.0021
+     },
+     "lo": {
+      "rate_per_km": 0.15,
+      "by_level": [
+       -9.89,
+       -6.12,
+       -3.85,
+       -2.09,
+       -0.92,
+       -0.24
+      ],
+      "band": -2.28,
+      "last_change_k": 0.0017
+     },
+     "hi": {
+      "rate_per_km": 0.4,
+      "by_level": [
+       -22.11,
+       -14.83,
+       -9.49,
+       -5.4,
+       -2.44,
+       -0.66
+      ],
+      "band": -5.78,
+      "last_change_k": 0.0042
+     }
+    },
+    "check": {
+     "air_deficit_band_k": -1.12,
+     "zero_buoyancy_deficit_band_at_lo_k": 2.28,
+     "agrees_with_implicated": true
+    }
+   }
+  },
+  "base": {
+   "what": "Open Moon, simplified Betts-Miller (twin runs' base)",
+   "gravity_m_s2": 1.62421,
+   "levels": 15,
+   "years": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "interval_days": 2.98,
+   "columns": 21090,
+   "columns_by_year": [
+    4117,
+    4206,
+    4199,
+    4334,
+    4234
+   ],
+   "sea_points_within_20_degrees": 239,
+   "share_of_sea_intervals_read": 0.15,
+   "rain": {
+    "within_20_degrees_mm_day": 4.48,
+    "convective_share": 0.86,
+    "sea_points_mm_day": 2.89,
+    "sea_points_convective_share": 0.77,
+    "columns_read_mm_day": 15.57,
+    "columns_read_convective_share": 0.83
+   },
+   "global_surface_temperature_k_years_6_to_10": [
+    303.6,
+    303.8,
+    304.0,
+    304.1,
+    304.2
+   ],
+   "effective_rate": {
+    "sigma 0.85-0.5": {
+     "per_efold": {
+      "median": -0.597,
+      "p25": -1.171,
+      "p75": 0.157,
+      "mean": -0.547
+     },
+     "per_km": {
+      "median": -0.0118,
+      "p25": -0.0233,
+      "p75": 0.0031,
+      "mean": -0.0109
+     },
+     "mean_column": {
+      "per_efold": -0.467,
+      "per_km": -0.0092,
+      "mse_change_kj_kg": 1.796,
+      "deficit_kj_kg": 7.245,
+      "depth_m": 26804.0,
+      "relative_humidity": 0.721
+     },
+     "principal_axis": {
+      "per_efold": 4.757,
+      "per_km": 0.0453
+     },
+     "relative_humidity_median": 0.717,
+     "km_per_efold": 50.53
+    }
+   },
+   "kelvin": {
+    "sigma": [
+     0.211,
+     0.317,
+     0.437,
+     0.567,
+     0.686,
+     0.768,
+     0.818
+    ],
+    "pressure_hpa": [
+     241.0,
+     363.0,
+     500.0,
+     649.0,
+     785.0,
+     879.0,
+     936.0
+    ],
+    "band_sigma": [
+     0.437,
+     0.567,
+     0.686
+    ],
+    "condensation_level_of_the_mean_column_hpa": 1055.0,
+    "air_less_fine_parcel": {
+     "mean": [
+      2.32,
+      1.86,
+      2.27,
+      1.94,
+      0.95,
+      0.59,
+      0.61
+     ],
+     "median": [
+      2.37,
+      1.86,
+      2.27,
+      1.98,
+      0.97,
+      0.65,
+      0.59
+     ],
+     "p25": [
+      1.57,
+      1.14,
+      1.64,
+      1.5,
+      0.58,
+      0.22,
+      0.1
+     ],
+     "p75": [
+      3.19,
+      2.62,
+      2.91,
+      2.43,
+      1.37,
+      1.04,
+      1.12
+     ],
+     "band_mean": 1.72
+    },
+    "mean_column": {
+     "air_less_fine_parcel": [
+      2.29,
+      1.77,
+      2.19,
+      1.89,
+      0.9,
+      0.54,
+      0.56
+     ],
+     "one_step_parcel_less_fine": [
+      1.8,
+      1.76,
+      1.86,
+      1.51,
+      0.46,
+      0.16,
+      0.08
+     ],
+     "one_step_parcel_less_fine_band": 1.28,
+     "relative_humidity": [
+      0.66,
+      0.68,
+      0.68,
+      0.69,
+      0.71,
+      0.76,
+      0.77
+     ]
+    },
+    "zero_buoyancy_less_fine_parcel": {
+     "fit": {
+      "rate_per_km": 0.0265,
+      "by_level": [
+       -5.23,
+       -4.54,
+       -3.11,
+       -1.96,
+       -1.11,
+       -0.66,
+       -0.42
+      ],
+      "band": -2.06,
+      "last_change_k": 0.0041
+     },
+     "lo": {
+      "rate_per_km": 0.0257,
+      "by_level": [
+       -5.09,
+       -4.41,
+       -3.02,
+       -1.9,
+       -1.08,
+       -0.64,
+       -0.41
+      ],
+      "band": -2.0,
+      "last_change_k": 0.0034
+     },
+     "hi": {
+      "rate_per_km": 0.0687,
+      "by_level": [
+       -11.25,
+       -10.32,
+       -7.46,
+       -4.77,
+       -2.83,
+       -1.68,
+       -1.08
+      ],
+      "band": -5.02,
+      "last_change_k": 0.0029
+     }
+    },
+    "check": {
+     "air_deficit_band_k": -1.72,
+     "zero_buoyancy_deficit_band_at_lo_k": 2.0,
+     "agrees_with_implicated": true
+    }
+   }
+  }
+ },
+ "verdict": {
+  "earth_betts_miller": {
+   "median_per_km": -0.0512,
+   "mean_column_per_km": -0.0506,
+   "median_row": "Implicated",
+   "mean_column_row": "Implicated",
+   "outcome": "Implicated"
+  },
+  "earth_control": {
+   "median_per_km": -0.0073,
+   "mean_column_per_km": -0.0051,
+   "median_row": "Implicated",
+   "mean_column_row": "Implicated",
+   "outcome": "Implicated"
+  },
+  "pair": {
+   "median_difference_per_km": -0.0439,
+   "larger_iqr_per_km": 0.0739,
+   "within_the_larger_iqr": true
+  }
+ },
+ "lunar_values_of_the_dilution_report": {
+  "what": "Terluna's design years 10 to 11, columns of 3-day means raining at least 5 mm/day at the sea, land and dry boxes' cells, sigma 0.5 to 0.85, as the report gives them",
+  "per_efold": {
+   "sea": 0.08,
+   "land": -0.24,
+   "dry": -0.21
+  },
+  "evidence": "read: session-tools/agents/gap_boxes/dilution_question/report.md on Terluna's research drive"
+ },
+ "check_of_the_code": {
+  "what": "zbp.py's array forms against the dilution report's Python (its layer and fixed point, Terluna's climate/gcm/sbm.py at 33652197) on about 200 columns of each run: the largest differences in the rate and, in kelvin, in the parcels and the fixed point",
+  "base": {
+   "columns": 201,
+   "sigma 0.85-0.5": {
+    "rate_per_efold": 1.1e-13,
+    "rate_per_km": 2.1e-15
+   },
+   "fine_parcel_k": 8.2e-13,
+   "one_step_parcel_k": 1.1e-13,
+   "fixed_point_k": 8.5e-14,
+   "holds": true
+  },
+  "earth_betts_miller": {
+   "columns": 201,
+   "sigma 0.85-0.5": {
+    "rate_per_efold": 2.6e-13,
+    "rate_per_km": 2.9e-14
+   },
+   "850-500 hPa": {
+    "rate_per_efold": 3.3e-13,
+    "rate_per_km": 3.8e-14
+   },
+   "fine_parcel_k": 6.8e-13,
+   "one_step_parcel_k": 5.7e-14,
+   "fixed_point_k": 5.7e-14,
+   "holds": true
+  },
+  "earth_control": {
+   "columns": 201,
+   "sigma 0.85-0.5": {
+    "rate_per_efold": 2.7e-12,
+    "rate_per_km": 3.1e-13
+   },
+   "850-500 hPa": {
+    "rate_per_efold": 8.6e-13,
+    "rate_per_km": 1e-13
+   },
+   "fine_parcel_k": 3.4e-13,
+   "one_step_parcel_k": 5.7e-14,
+   "fixed_point_k": 8.5e-14,
+   "holds": true
+  }
+ },
+ "summary": {
+  "outcome": "Implicated, by the rules: at 850 to 500 hPa the Betts-Miller run's median and its mean column both read -0.051 per km, below 0.075 per km, half of ERA5's lower end of 0.15 per km",
+  "kuo": "the Kuo control reads -0.007 per km (mean column -0.005) and falls in the same row; the two medians differ by 0.044 per km, less than the larger interquartile range of 0.074, so by the rules the reading belongs to the model's raining tropics at this resolution under either scheme",
+  "sigma_layer": "at sigma 0.85 to 0.5 the Betts-Miller Earth run reads -0.31 per e-folding (quartiles -0.63 and -0.04), the Kuo control -0.02 (-0.24 and 0.29) and the lunar base -0.60 (-1.17 and 0.16), beside the dilution report's lunar -0.24 to 0.08 and ERA5's 1.23 to 3.29",
+  "kelvin": "on the Betts-Miller run's mean column the air stands 1.0, 1.8 and 2.1 K above the finely integrated undiluted parcel at 571, 440 and 319 hPa, where the zero-buoyancy state at the column's own humidity lies 2.1, 4.0 and 6.3 K below that parcel at ERA5's fit and 5.4, 9.5 and 14.8 K below it at 0.4 per km: the air is 3.1, 5.8 and 8.4 K warmer than the state at the fit. The lunar base stands 3.8, 5.3 and 6.3 K above its own zero-buoyancy state at sigma 0.567, 0.437 and 0.317, the fit carried per e-folding",
+  "one_step_parcel": "the scheme's own parcel, lifted one layer a step, is 2.0 to 4.0 K warmer than the finely integrated one between 571 and 212 hPa on Earth's ten levels (2.3 K over the band's three levels) and 1.3 K warmer over the band on the Moon's fifteen; the Betts-Miller air lies between the two parcels",
+  "principal_axis": "the principal axis across columns at 850 to 500 hPa is -0.26 per km under Betts-Miller and -0.03 per km under Kuo, against ERA5's fit of +0.154 per km; at sigma 0.85 to 0.5 the lunar base's is +4.8 per e-folding, of the other sign from its median",
+  "rain_and_climate": "within 20 degrees of the equator the Betts-Miller run rains 6.17 mm/day, 0.92 of it convective, and the Kuo control 5.49 mm/day, 0.95 convective; the global mean surface temperature rises from 299.1 to 300.6 K under Betts-Miller and from 295.0 to 296.6 K under Kuo across years 6 to 10",
+  "kelvin_check": "the rules' check agrees with the outcome: over the band the Betts-Miller air is 1.1 K warmer than the parcel in the columns' mean, where the zero-buoyancy state at 0.15 per km is 2.3 K colder",
+  "surface_pressure": "outside the rules: 0.1% of each Earth run's columns hold a surface pressure below 950 hPa, sea points under the spectral topography; with the columns at 1000 hPa or more alone the medians are -0.057 per km under Betts-Miller and -0.010 per km under Kuo"
+ },
+ "limits": [
+  "ten levels: three of them lie inside 850 to 500 hPa, and the layer's lower bound is reached by interpolation between the levels near 830 and 935 hPa",
+  "both Earth runs start cold under first-run calibrations and are still warming in years 6 to 10, by 0.4 K a year, the Betts-Miller run 4 K warmer than the Kuo control; one realization each",
+  "the humidity of an interval is the mean of two instants, its start and its end (defect A10)",
+  "a column is a T21 cell's mean over one day, 5.6 degrees wide, on Earth and over 2.98 days on the Moon",
+  "ERA5's values are literature values read from a report of the paper; the zero-buoyancy state above 500 hPa carries a constant rate beyond the layer the values were fitted on",
+  "the diagnostic counts no fusion, while PlaSim's parcel takes the latent heat of sublimation below 273.16 K, which the diagnostic reads as a negative rate",
+  "the test leaves unseparated which element of the scheme's reference errs: the absent mixing, the one-step lift, the reference humidity or the relaxation time",
+  "the lunar base carries the twin runs' open settings (defects A14 and A15), and its sea points' surface pressure in the columns read runs from 1043 to 1223 hPa"
+ ],
+ "raw_output": {
+  "where": "the compute machine, agents/earth_convection/runs/earth_betts_miller",
+  "gb": 4.6,
+  "only_copy": "the run's yearly output and restarts; the reduced columns (agents/earth_convection/reduced) are on the research drive as well"
+ },
+ "full_record": {
+  "where": "research drive, agents/earth_convection/readings.json",
+  "sha256": "c5f72188c10f499ebe2eaaf9bc8d28e196033eb7c6b7091b4ce6c63bdc42f23f"
+ }
+}

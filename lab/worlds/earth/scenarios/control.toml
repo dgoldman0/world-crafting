@@ -36,6 +36,12 @@ albedo = "model-default"
 [sunlight]
 filter = "none"                      # the Sun reaches Earth's air unfiltered
 scale = 1.0                          # the world's TSIS-1 total, 1361 W/m2 at 1 AU
+rayleigh_scale = 3.6522              # RAYSCALE (patch 01) in a first run: the reciprocal of the Rayleigh coefficient
+                                     # that solarini computes for this world's Sun file, 0.27380592547901383 where
+                                     # PlaSim's Earth value is 1.0, so that the product is 1.000 (defect log B16;
+                                     # lab/validation/earth_control_warmth.json). An Earth-like control states
+                                     # its scale by this rule, decided on 2 December 2026; at RAYSCALE 1 this
+                                     # control held 5.0 K more over years 6-10 of ten model years.
 
 [forcing]
 top_infrared_w_m2 = { day = 0.0, night = 0.0 }   # zero: the most Earth receives, from the full Moon, is about 0.03 W/m2

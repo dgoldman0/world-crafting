@@ -1,0 +1,643 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the sizing of the ridge study's stage (a): two segments of 1,250 steps each of the lunar ridge at N h / U = 2 and of its twin under 9.81 m/s2, run twice under the lab's wrapper, to show that each case starts, restarts and stays stable and what a whole case costs; the whole cases have yet to run",
+ "made": "2026-12-03",
+ "made_by": "scripts kept on the research drive (agents/terrain: sizing.py and sizing.sh for the segments, read_stats.py for CM1's statistics, scripts/make_sizing_record.py for this record), run on the compute machine at nice 10 on at most 4 threads, in a scratch store beside the lab's (agents/terrain/store), on the lab's builds",
+ "evidence": "timings and CM1's own statistics of four short runs, 10 of each case's 50 crossing times; they show a runnable set-up and its cost. The marks of lab/design/terrain.md, section 3, are unread, no field was compared with linear theory, and the account of what parts the pair is a reading of the source and an interpretation still to test",
+ "case": {
+  "lunar": "ridge-similarity:moon_nh20",
+  "twin": "ridge-similarity:earth_nh20",
+  "cells": "500 x 240",
+  "steps_per_segment": 1250,
+  "segments_per_case": 10,
+  "crossing_time_a_over_u_s": {
+   "lunar": 5000.0,
+   "twin": 827.83
+  }
+ },
+ "builds": {
+  "lunar": "cm1-d7e0a5f7b2a742da, the lunar build of the lab's boxes, found in the store",
+  "twin": "cm1-bb2a1ce4d7efc147, compiled for this study in 169.6 s on 4 jobs (TERLUNA_G = 9.81)"
+ },
+ "rounds": [
+  {
+   "commit": "09c6499",
+   "closure_ramp": "on: ramp_sgs = 1 over 1,800 s, as CM1's sample namelist has it",
+   "runs": [
+    {
+     "case": "moon_nh20",
+     "case_key": "fece082238c8f08e",
+     "segments": [
+      {
+       "end_s": 25000.0,
+       "wall_s": 174.9,
+       "threads": 1
+      },
+      {
+       "end_s": 50000.0,
+       "wall_s": 89.6,
+       "threads": 3
+      }
+     ]
+    },
+    {
+     "case": "earth_nh20",
+     "case_key": "523afa52a4b717ac",
+     "segments": [
+      {
+       "end_s": 4139.171,
+       "wall_s": 188.3,
+       "threads": 1
+      },
+      {
+       "end_s": 8278.342,
+       "wall_s": 164.8,
+       "threads": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "records": {
+     "moon": 101,
+     "earth": 101
+    },
+    "every_value_finite": {
+     "moon": true,
+     "earth": true
+    },
+    "course": {
+     "moon": {
+      "mtime_s": [
+       500.0,
+       5000.0,
+       12500.0,
+       25000.0,
+       37500.0,
+       50000.0,
+       50000.0
+      ],
+      "umax": [
+       3.255,
+       5.828,
+       6.873,
+       8.359,
+       9.401,
+       9.835,
+       9.835
+      ],
+      "umin": [
+       2.373,
+       1.542,
+       0.5617,
+       -1.028,
+       -2.689,
+       -2.505,
+       -2.505
+      ],
+      "sumin": [
+       2.382,
+       1.542,
+       0.5617,
+       0.0005739,
+       -0.1095,
+       -0.1369,
+       -0.1369
+      ],
+      "wmax": [
+       0.3897,
+       0.4138,
+       0.4765,
+       0.7244,
+       1.866,
+       2.066,
+       2.066
+      ],
+      "wmin": [
+       -0.3934,
+       -0.7948,
+       -0.8944,
+       -1.077,
+       -1.1,
+       -1.213,
+       -1.213
+      ],
+      "thpmax": [
+       0.1246,
+       0.9958,
+       1.098,
+       1.759,
+       2.193,
+       2.577,
+       2.577
+      ],
+      "tkemax": [
+       1.832e-07,
+       0.03042,
+       0.02344,
+       0.01656,
+       0.1581,
+       0.1837,
+       0.1837
+      ],
+      "kmvmax": [
+       2.047e-06,
+       2.119,
+       1.533,
+       1.53,
+       4.707,
+       5.324,
+       5.324
+      ],
+      "cflmax": [
+       0.08665,
+       0.1746,
+       0.1965,
+       0.2327,
+       0.318,
+       0.3427,
+       0.3427
+      ],
+      "largest": {
+       "umax": 9.865,
+       "umin": 3.219,
+       "sumin": 2.5,
+       "wmax": 2.281,
+       "wmin": 1.84,
+       "thpmax": 2.602,
+       "tkemax": 0.302,
+       "kmvmax": 6.533,
+       "cflmax": 0.3834
+      }
+     },
+     "earth": {
+      "mtime_s": [
+       82.7834,
+       827.834,
+       2069.59,
+       4139.17,
+       6208.76,
+       8278.34,
+       8278.34
+      ],
+      "umax": [
+       3.255,
+       5.829,
+       6.874,
+       8.359,
+       9.23,
+       10.06,
+       10.06
+      ],
+      "umin": [
+       2.373,
+       1.542,
+       0.5617,
+       -1.028,
+       -2.73,
+       -3.026,
+       -3.026
+      ],
+      "sumin": [
+       2.382,
+       1.542,
+       0.5617,
+       0.0002379,
+       -0.1102,
+       -0.1249,
+       -0.1249
+      ],
+      "wmax": [
+       0.3897,
+       0.4191,
+       0.4767,
+       0.7247,
+       1.75,
+       2.147,
+       2.147
+      ],
+      "wmin": [
+       -0.3934,
+       -0.7949,
+       -0.8945,
+       -1.077,
+       -1.148,
+       -1.574,
+       -1.574
+      ],
+      "thpmax": [
+       0.1246,
+       0.988,
+       1.098,
+       1.759,
+       2.126,
+       2.618,
+       2.618
+      ],
+      "tkemax": [
+       1.192e-08,
+       0.0088,
+       0.02344,
+       0.01653,
+       0.0622,
+       0.1162,
+       0.1162
+      ],
+      "kmvmax": [
+       9.627e-09,
+       0.04456,
+       0.2423,
+       0.2531,
+       0.4946,
+       0.6737,
+       0.6737
+      ],
+      "cflmax": [
+       0.08665,
+       0.1746,
+       0.1965,
+       0.2326,
+       0.2982,
+       0.3607,
+       0.3607
+      ],
+      "largest": {
+       "umax": 10.06,
+       "umin": 3.214,
+       "sumin": 2.5,
+       "wmax": 2.446,
+       "wmin": 2.119,
+       "thpmax": 2.618,
+       "tkemax": 0.1961,
+       "kmvmax": 0.8813,
+       "cflmax": 0.408
+      }
+     }
+    },
+    "pair": {
+     "wmax": {
+      "largest_difference_over_largest_value": 0.2515,
+      "first_record_apart_by_a_thousandth": 10
+     },
+     "wmin": {
+      "largest_difference_over_largest_value": 0.4277,
+      "first_record_apart_by_a_thousandth": 68
+     },
+     "umax": {
+      "largest_difference_over_largest_value": 0.03154,
+      "first_record_apart_by_a_thousandth": 66
+     },
+     "umin": {
+      "largest_difference_over_largest_value": 0.2852,
+      "first_record_apart_by_a_thousandth": 52
+     },
+     "sumin": {
+      "largest_difference_over_largest_value": 0.00482,
+      "first_record_apart_by_a_thousandth": 87
+     },
+     "thpmax": {
+      "largest_difference_over_largest_value": 0.07004,
+      "first_record_apart_by_a_thousandth": 10
+     },
+     "tkemax": {
+      "largest_difference_over_largest_value": 0.6779,
+      "first_record_apart_by_a_thousandth": 5
+     },
+     "cflmax": {
+      "largest_difference_over_largest_value": 0.2121,
+      "first_record_apart_by_a_thousandth": 67
+     }
+    },
+    "time_ratio": [
+     0.16556683,
+     0.165566847
+    ]
+   }
+  },
+  {
+   "commit": "20e85d1",
+   "closure_ramp": "off: ramp_sgs = 0",
+   "runs": [
+    {
+     "case": "moon_nh20",
+     "case_key": "24b61b335914a84c",
+     "segments": [
+      {
+       "end_s": 25000.0,
+       "wall_s": 172.0,
+       "threads": 1
+      },
+      {
+       "end_s": 50000.0,
+       "wall_s": 163.1,
+       "threads": 1
+      }
+     ]
+    },
+    {
+     "case": "earth_nh20",
+     "case_key": "2630cc063bf15bf0",
+     "segments": [
+      {
+       "end_s": 4139.171,
+       "wall_s": 173.3,
+       "threads": 1
+      },
+      {
+       "end_s": 8278.342,
+       "wall_s": 170.0,
+       "threads": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "records": {
+     "moon": 101,
+     "earth": 101
+    },
+    "every_value_finite": {
+     "moon": true,
+     "earth": true
+    },
+    "course": {
+     "moon": {
+      "mtime_s": [
+       500.0,
+       5000.0,
+       12500.0,
+       25000.0,
+       37500.0,
+       50000.0,
+       50000.0
+      ],
+      "umax": [
+       3.255,
+       5.828,
+       6.873,
+       8.359,
+       9.397,
+       9.861,
+       9.861
+      ],
+      "umin": [
+       2.373,
+       1.542,
+       0.5616,
+       -1.027,
+       -2.676,
+       -2.388,
+       -2.388
+      ],
+      "sumin": [
+       2.382,
+       1.542,
+       0.5616,
+       0.0008152,
+       -0.1099,
+       -0.1346,
+       -0.1346
+      ],
+      "wmax": [
+       0.3897,
+       0.4138,
+       0.4764,
+       0.7243,
+       1.864,
+       1.661,
+       1.661
+      ],
+      "wmin": [
+       -0.3934,
+       -0.7948,
+       -0.8944,
+       -1.077,
+       -1.1,
+       -1.162,
+       -1.162
+      ],
+      "thpmax": [
+       0.1246,
+       0.9958,
+       1.098,
+       1.759,
+       2.192,
+       2.57,
+       2.57
+      ],
+      "tkemax": [
+       8.254e-06,
+       0.03049,
+       0.02343,
+       0.01657,
+       0.1593,
+       0.1843,
+       0.1843
+      ],
+      "kmvmax": [
+       0.0003319,
+       2.121,
+       1.535,
+       1.531,
+       4.725,
+       5.332,
+       5.332
+      ],
+      "cflmax": [
+       0.08665,
+       0.1746,
+       0.1965,
+       0.2327,
+       0.3176,
+       0.2764,
+       0.2764
+      ],
+      "largest": {
+       "umax": 9.941,
+       "umin": 3.215,
+       "sumin": 2.5,
+       "wmax": 2.349,
+       "wmin": 1.828,
+       "thpmax": 2.584,
+       "tkemax": 0.3011,
+       "kmvmax": 6.524,
+       "cflmax": 0.3883
+      }
+     },
+     "earth": {
+      "mtime_s": [
+       82.7834,
+       827.834,
+       2069.59,
+       4139.17,
+       6208.76,
+       8278.34,
+       8278.34
+      ],
+      "umax": [
+       3.255,
+       5.828,
+       6.874,
+       8.359,
+       9.227,
+       9.711,
+       9.711
+      ],
+      "umin": [
+       2.373,
+       1.542,
+       0.5616,
+       -1.028,
+       -2.716,
+       -3.382,
+       -3.382
+      ],
+      "sumin": [
+       2.382,
+       1.542,
+       0.5616,
+       -7.985e-05,
+       -0.1104,
+       -0.1266,
+       -0.1266
+      ],
+      "wmax": [
+       0.3897,
+       0.414,
+       0.4765,
+       0.7245,
+       1.748,
+       1.963,
+       1.963
+      ],
+      "wmin": [
+       -0.3934,
+       -0.7949,
+       -0.8945,
+       -1.077,
+       -1.148,
+       -2.305,
+       -2.305
+      ],
+      "thpmax": [
+       0.1246,
+       0.9959,
+       1.098,
+       1.759,
+       2.123,
+       2.594,
+       2.594
+      ],
+      "tkemax": [
+       8.254e-06,
+       0.03053,
+       0.02345,
+       0.01653,
+       0.06329,
+       0.1059,
+       0.1059
+      ],
+      "kmvmax": [
+       5.496e-05,
+       0.3514,
+       0.2534,
+       0.2531,
+       0.499,
+       0.6496,
+       0.6496
+      ],
+      "cflmax": [
+       0.08665,
+       0.1746,
+       0.1965,
+       0.2326,
+       0.2979,
+       0.3814,
+       0.3814
+      ],
+      "largest": {
+       "umax": 10.05,
+       "umin": 3.529,
+       "sumin": 2.5,
+       "wmax": 2.757,
+       "wmin": 2.518,
+       "thpmax": 2.647,
+       "tkemax": 0.1778,
+       "kmvmax": 0.861,
+       "cflmax": 0.4578
+      }
+     }
+    },
+    "pair": {
+     "wmax": {
+      "largest_difference_over_largest_value": 0.3771,
+      "first_record_apart_by_a_thousandth": 59
+     },
+     "wmin": {
+      "largest_difference_over_largest_value": 0.7599,
+      "first_record_apart_by_a_thousandth": 68
+     },
+     "umax": {
+      "largest_difference_over_largest_value": 0.04818,
+      "first_record_apart_by_a_thousandth": 66
+     },
+     "umin": {
+      "largest_difference_over_largest_value": 0.3942,
+      "first_record_apart_by_a_thousandth": 52
+     },
+     "sumin": {
+      "largest_difference_over_largest_value": 0.003181,
+      "first_record_apart_by_a_thousandth": 89
+     },
+     "thpmax": {
+      "largest_difference_over_largest_value": 0.0743,
+      "first_record_apart_by_a_thousandth": 64
+     },
+     "tkemax": {
+      "largest_difference_over_largest_value": 0.6888,
+      "first_record_apart_by_a_thousandth": 63
+     },
+     "cflmax": {
+      "largest_difference_over_largest_value": 0.3781,
+      "first_record_apart_by_a_thousandth": 67
+     }
+    },
+    "time_ratio": [
+     0.16556683,
+     0.165566847
+    ]
+   }
+  }
+ ],
+ "statistics_note": "CM1's statistics every 500 s of the lunar case and every 82.78 s of the twin, 101 records each: the largest and least eastward wind (umax, umin), the least at the lowest level (sumin), the largest and least vertical wind, the largest potential temperature perturbation, subgrid TKE, vertical eddy viscosity and Courant number, at records 1, 10, 25, 50, 75 and 100. Under exact similarity each equals its twin's, the viscosity excepted, which takes the lengths' factor 0.1656 and is left out of the pair's comparison",
+ "readings": {
+  "starts_and_restarts": "each of the four runs ended both segments normally, the second from the restart of the first, the twin's at 4,139.17 s; every statistic is finite, and the largest Courant number is 0.39 in the lunar runs and 0.46 in the twin's",
+  "flow": "in 10 crossing times the largest wind, found at the lowest level, reaches 9.9 to 10.1 m/s, four times U, the least wind at the lowest level falls to -0.13 m/s, and the TKE scheme mixes from the first crossing time",
+  "pair_with_the_ramp": "the largest subgrid TKE of the pair stands apart from the fifth record, by 0.030 against 0.0088 m2/s2 at one crossing time",
+  "pair_without_the_ramp": "the pair's statistics agree within a thousandth of their largest values through record 51, 5.1 crossing times, the pressure perturbation aside; the least eastward wind parts at record 52, the largest vertical wind at 59 and the TKE at 63, and over 10 crossing times the lunar case's largest TKE is 0.30 m2/s2 against the twin's 0.18",
+  "candidates": "a breaking flow's sensitivity to rounding, which a second lunar run with a perturbation at the last digit would measure; and turb.F's nm_min = 1.0e-6 per second squared, the stability above which the TKE scheme shortens its length, a quarter of the lunar base state's N^2 of 4e-6 and 1/146 of the twin's 1.46e-4"
+ },
+ "cost": {
+  "one_thread_segment_wall_s": [
+   174.9,
+   188.3,
+   164.8,
+   172.0,
+   163.1,
+   173.3,
+   170.0
+  ],
+  "mean_s": 172.3,
+  "three_thread_segment_wall_s": 89.6,
+  "seconds_per_step": 0.1379,
+  "case_minutes_on_one_thread": 28.72,
+  "six_cases_thread_hours": 2.872,
+  "bytes_per_output": 9131920,
+  "bytes_per_restart_set": 6765736,
+  "case_gb": 0.4793,
+  "six_cases_gb": 2.876,
+  "sound_share_of_wall": 0.48,
+  "conditions": "beside two GCM runs of 4 processes and other sessions' work, the machine's load average 7 to 13",
+  "machine_time_of_the_sizing": "about 14.5 minutes: the build 171 s on 4 jobs, the first round 188 and 165 s on 2 and 4 threads, the second 173 and 170 s on 2 threads"
+ }
+}

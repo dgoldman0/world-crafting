@@ -1,0 +1,259 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules for finding the sunlight scale at which the lab's lunar GCM, in the twin runs' baseline configuration under the longwave table of the power lay-out, holds the design temperature of 300.31 K. They fix the reading of the first two model years of two runs at sunlight scales of 0.97 and 1.00 beside the refit run's at 0.938, the way the scale of zero net flux at the design temperature and its uncertainty follow from those years, the bound of 1.00 on the scale, a confirming run of at most ten model years whose scale is corrected at each year's end, and the test of the table on that run's last year. They are fixed here before any output of the new runs is opened for a physical quantity",
+ "made": "2026-12-06",
+ "evidence": "rules, with no reading of the new runs. The comparison of the two started runs' inputs was made before they started and is stated here with its result. The refit run and `base`, existing runs, were reduced again by this work's routine, which returns the refit work's reductions array for array; their numbers are calculations from one realization of one model at T21 on fifteen levels. The year-end rule's gain and band were tried on a toy energy balance, a calculation with assumed ranges. Whatever the new runs give is a sensitivity of that model to its sunlight and states nothing measured about the Moon",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "state_of_knowledge": "as these rules are written the two runs `s097` and `s100` stand paused on the compute machine with two model years each: their drivers were stopped by signal during year 2, whose segments then ran to their end, so year 1 lies in each folder under its kept names and year 2 under the model's own (plasim_output, plasim_diag, plasim_status, ice_output, ocean_output). Of their files the drivers' log lines, the PIDs, the two timing files and the listing of each folder with sizes and times alone were read; no file of model output was opened. The confirming run and the rerun with snapshots are unstarted. Read beforehand for a physical quantity: the thirty years of `base` and of the refit run, for the yardstick, the first years' series and the heat capacity; and the refit run's stored states and reference pass of its year 30, on which this work's scripts for the copy's test and the fit return that work's numbers and its fitted table byte for byte",
+ "the_plan_and_its_change": {
+  "tag": "[read] the direction for this work; [code] what ran",
+  "first_plan": "two runs of thirty model years side by side at scales 0.97 and 1.00, read over years 26 to 30, the scale for 300.31 K interpolated among three settled temperatures. Both were started at 2026-12-06T11:44:17Z from the refit run's start with GSOL0 alone changed",
+  "change": "the plan was changed on 2026-12-06 while the runs were in their second year: the runs end where they stand, the scale is found from the first two years of the three runs, and one short run confirms it. The drivers were paused by signal and are ended after these rules are committed; their folders stay as they are",
+  "why_two_years_serve": "the three runs start from one state, whose global surface temperature stands near 300.8 K (the first record of the refit run's first year), half a kelvin from the design temperature. In the first years each run's net flux at the top therefore states its imbalance close to 300.31 K at its own scale, and the scale of zero imbalance follows by interpolation in the scale, with a small correction for the distance of each year's temperature from 300.31 K. Thirty years give instead the temperature at which each scale balances, which the earlier estimates placed 2 to 7 K from the design temperature, at the end of a course along which the refit run's feedback changed between 0.2 and 1.5 W/m2 per kelvin"
+ },
+ "read_beforehand": [
+  "AGENTS.md of the lab's checkout: Commits, File and evidence practice, Writing, Software work",
+  "lab/design/gap_series.md, sections 21 to 23; lab/validation/lunar_refit_run_rules.json and lunar_refit_run.json; notes/defect_log.md, B18",
+  "python/climate/gcm/longwave_state.py (the snapshots' rule), longwave_fit.py; lab/worldlab/sunlight.py and exoplasim.py (the sunlight at the top)",
+  "plasim.f90 and plasimmod.f90 of the build of key 61b9513f: the time loop's calls of the snapshot and the planet module's reading of GSOL0",
+  "on the compute machine: agents/lunar_refit (scripts, logs, checkout.json, the run folder's listing and namelists) and agents/terrain_hourly/scripts (setup.sh, run.sh)"
+ ],
+ "runs": {
+  "tag": "[code]",
+  "configuration": "the refit run's (lab/validation/lunar_refit_run.json): the lab's GCM on the Open Moon, ExoPlaSim 3.4.2 under the lab's series of 23 patches (lab commit a0117bd), T21 on fifteen levels, steps of 30 minutes, yearly segments of 17,160 steps from Terluna's MOST_REST.00049 of A28R_301k_design_l15_snow_s938_turned_refit_precession, on 4 processes, with lwcorr.dat the fit tool's table without the ground's term (sha256 b91b1c396d69cd623d181ce070155e79138e481c04ea134b2ede6ace946a0fa5), the table in force",
+  "sunlight": "GSOL0 in planet_namelist is the Open Moon's filtered sunlight times the scale. The lab's routine (worldlab.sunlight.sunlight on the Moon and the Open Moon's scenario, `filtered_w_m2`) gives 1236.1201775833852 W/m2 unrounded, the Sun's 1,361 W/m2 through the shield, and its product with 0.938 is the refit run's 1159.4807265732152 to the last digit. Each run's value is that number times its scale in double precision, written with the digits Python's repr gives, as the lab's writer wrote the refit run's",
+  "s097": "scale 0.97, GSOL0 = 1199.0365722558836; agents/lunar_sweep/runs/s097 on the compute machine",
+  "s100": "scale 1.00, GSOL0 = 1236.1201775833852, the design's ceiling; agents/lunar_sweep/runs/s100",
+  "confirm": "the confirming run, agents/lunar_sweep/runs/confirm, at the scale that `scale_from_the_first_years` gives; unstarted",
+  "executable": "the one the refit run ran on, store/builds/exoplasim-61b9513fa4fc3c43/exoplasim/plasim/run/most_plasim_t21_l15_p4.x, sha256 0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08; no model is built",
+  "course_of_the_two_started_runs": "each driver repeated the refit run's loop without the snapshots of its year 30 (agents/lunar_sweep/scripts/run_sweep.sh): segments of 17,160 steps under `timeout -s TERM 1200 nice -n 10 mpirun --bind-to none -np 4`, both runs side by side. Year 1 ended with exit status 0 in both after 186.6 and 186.7 s; year 2's timing files state 188.8 and 188.4 s",
+  "a_failed_run": "a run that fails to start, aborts, or writes a field that is no number is a result: the year, the message and the log's last lines are recorded, the reading stops, the folder stays as it is and the work is handed back. No setting is changed and no further run is started"
+ },
+ "integrity": {
+  "tag": "[code; calc]",
+  "inputs": {
+   "rule": "before a run starts, the sha256 of each of its 24 input files is listed and set against the refit run's as its preparation hashed them (lab/validation/lunar_refit_run_rules.json, integrity.inputs.files_sha256): every file agrees but planet_namelist, whose difference from the refit run's is the line of GSOL0 alone; the start file has the hash of Terluna's restart; the executable has the hash recorded for the refit run. The main namelist is the one of the refit run's years 1 to 29, which its folder keeps beside the one of its year 30. A failure stops the work before the run",
+   "result_for_s097_and_s100": "made at 2026-12-06T11:44Z, before the runs started (agents/lunar_sweep/scripts/setup.sh; logs/inputs.compare.txt): in each folder 23 of 24 files agree by hash with the refit run's and planet_namelist alone differs, in the line of GSOL0 alone; the start file is 2754bb66...8c88, lwcorr.dat b91b1c39...0fa5 and the executable 0eb698a9...fe08; the refit run's folder still holds its 24 inputs at the hashes of its preparation",
+   "passed": true,
+   "planet_namelist_sha256": {
+    "refit": "b950609e6e05879013a51682e3398fa82baa0a29cec3eae05345ba6063999531",
+    "s097": "6122968118ad445a7f1fac280b071c17de6c41398e98974f617ba4ab25442f8b",
+    "s100": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289"
+   },
+   "every_other_file_sha256": {
+    "N032_surf_0129.sra": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626",
+    "N032_surf_0172.sra": "bd6cfcbcad70b4d42be9de599e6b7663a9cf75dcc762cb961dde65d0e8ee7e36",
+    "aero_namelist": "c9ff6f472cd2e70ba097f3f02f1ea93f8ed39d8bd3cd9a7813b5cc2e38743bb7",
+    "carbonmod_namelist": "4323fc5cc35f318ba2d1a39433433257e37553a18aafe9ec352f2770c3a03554",
+    "fluxmod_namelist": "e909b0c9c3d78fd327b65f01e5d7011bf841c7ec11a39273526d451ff602408a",
+    "glacier_namelist": "1616a8e27680fd7a30f1a411fb3befd71d58e0a2eb1d67a5677422a7e5abae6d",
+    "hurricane_namelist": "c8dec326b0906c7fc0f53049cab2625387f0e48dc4547ae502ec7376c4e5b839",
+    "icemod_namelist": "994727e267824b161cae161dd858db43ce6bfa26bc849fb1ce074a45d6f69f7b",
+    "lab_rain_law.txt": "37a5556a2abf611563352d3abd2fb34f9e55bbc62c15a53129164c7b6c28240e",
+    "landmod_namelist": "35307cb4e7653394ca47e2ad512006dfd55e174d198216b5b2e425136de56711",
+    "lwcorr.dat": "b91b1c396d69cd623d181ce070155e79138e481c04ea134b2ede6ace946a0fa5",
+    "miscmod_namelist": "0799eff28b38789263426dddf0eebbc71909ea3932f878dffd4a2b4271c26ecf",
+    "oceanmod_namelist": "1ec5afdeb201b549f3e30b4643d74e65b6b3dd580c28d58bc4849402455d6f30",
+    "plasim_namelist": "7a44d562624db878e98be31364a64a5c0033137256fcfcf9d768b6429320ca31",
+    "radmod_namelist": "9a40268cbbce8b50f6f60d217d7c8ad3b97f2e8806379f1c12810809ce577309",
+    "rainmod_namelist": "d04ff8af4cf3ec2532fd7528804ef235d50a191a5e900b099118717b7e511265",
+    "seamod_namelist": "28d0de42dfc453d1275ddf96b70ac892e708d9d789ab3534e3f19da740cf8f3a",
+    "sun.dat": "c84d2d6dc65ab2aca4f08a7422778e141aff81d6c30f6551550b134025947208",
+    "sun_hr.dat": "445acfc022def40547f1ab2b77ed181c1cff9ef8708e4a055e2ae109153cca52",
+    "surfmod_namelist": "798910a1d8016651331d452cb2a02027320e2bcba3d1f2bd4292a1df487e2b4f",
+    "twilight.dat": "a74f3d641620aa522e1c0e56d01c708dacd6ccabd63f9ce669db3df1964d6646",
+    "vegmod_namelist": "728b5e3075a76d0c160146eda29dc9d06ea37868a9b6ddd877d65bced6f41da5",
+    "MOST_REST.00000": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88"
+   },
+   "logs_sha256": {
+    "inputs.s097.sha256": "a4cf9cbf26225d44a0a516e32dde9961a43bd07894cd1a13457e3eab84c6acc6",
+    "inputs.s100.sha256": "3ffc1b1a0157730e070eb4c70aaff1033c9645b3bb9be61b35e57eaf03d603ab",
+    "inputs.compare.txt": "95d8fa65e077ea526592295fa9b1fc89da1d8c3de584099fcd7e559e8fe9a8b0",
+    "executables.sha256": "fa9e698ea7e7096cd6d34c23089a304c02f4569d90bcdd0b71b421cd35c24083",
+    "planet_namelist.s097.diff": "ff4deeaf82bb82161e8f178450b3c8a3d649b5709de2f079d4a23e9cd56bd09e",
+    "planet_namelist.s100.diff": "4ba7e3e2fcf6ca75afe2f837a1a18cc4ea69015ba49f5409c0cddb5f49a907a7"
+   },
+   "confirming_run": "the same rule at its preparation (confirm_setup.sh), with GSOL0 for the found scale; each later year's planet_namelist differs from the year before in the line of GSOL0 alone, and each is kept as planet_namelist.year_NN with its hash in the record"
+  },
+  "the_value_the_model_read": "each segment's diagnostic output opens with the model's echo of its namelists; the echoed GSOL0 of each year read equals the value written for that year's scale, digit for digit as a double",
+  "the_years_read_of_s097_and_s100": "year 1 counts where the driver's log states exit status 0 for it. Year 2 was left under the model's own file names by the paused driver and counts where its timing file states a wall time and no non-zero status, no Abort_Message lies in the folder, plasim_output holds 120 records in the 128,180,720 bytes of a year's file, and plasim_status holds a restart's 8,445,340 bytes. Every field read is finite. The year's files are read where they lie, through links kept in this work's own folder, and the run folders stay unchanged. Where year 2 of a run fails these marks, year 1 alone is read for all three runs and the spread among the years falls away, which the record then states",
+  "the_confirming_runs_years": "each segment ends with exit status 0 and without an Abort_Message, and every field read is finite; the record states whether any yearly mean holds snow or sea ice and the coldest surface of any output",
+  "the_rerun_with_snapshots": "the last year of the confirming run is run again from the restart of the year before, in a folder of its own, with NSNAPSHOT 0 to 1 and NSTPS 480 to 2 in plasim_namelist and no other change, which gives the namelist of the refit run's year 30 by hash (9e9b4813...e47b). Its mean output and its end restart are set by sha256 against the confirming run's own of that year; the record states whether each is equal byte for byte. A difference is stated with its size in the global surface temperature, and the table's test then stands on the copy's check below",
+  "the_model_applies_the_table_as_the_copy_does": {
+   "rule": "on the rerun's snapshots that hold their own step's humidity (longwave_state.snapshot_states; 60 snapshots of 2,048 columns), the tool's copy of lwr with the curved air's escape and the folder's own lwcorr.dat returns the run's clear-sky net infrared at the top (code 104) and at the ground (code 102) within 0.01 W/m2 in the mean: the plain and the area-weighted mean of records less copy, over every column, over land and over sea, twelve means, each within 0.01 W/m2 of zero. On the refit run's year 30 the largest of the twelve was 0.0054 W/m2",
+   "beside_it": "the copy is run once more on the same states with the table `base` read, and its distance from the records sizes what the test tells apart",
+   "a_failure": "a mean beyond 0.01 W/m2 stops the reading and the work is handed back with the numbers"
+  }
+ },
+ "first_years": {
+  "tag": "[prop] the reading is fixed here; [calc] the refit run's values",
+  "what_is_read": "for each of `s097` and `s100` and each of years 1 and 2, the year's area-weighted global mean of the surface temperature (code 139), of the net flux at the top (codes 178 + 179) and of the absorbed sunlight (code 178), beside the refit run's of the same years at 0.938. One routine reduces the three runs (agents/lunar_sweep/scripts/reduce_year.py, the refit work's with its folder changed; first_years.py). The outgoing infrared, the cloud's two effects by the single-step clear-sky codes (C29), the largest yearly snow depth and ice cover of a cell and the coldest surface of an output are stated beside them",
+  "refit_at_0_938": {
+   "year_1": {
+    "surface_temperature_k": 300.2724,
+    "net_flux_top_w_m2": -9.9335,
+    "absorbed_sunlight_w_m2": 202.1702
+   },
+   "year_2": {
+    "surface_temperature_k": 299.1846,
+    "net_flux_top_w_m2": -8.2342,
+    "absorbed_sunlight_w_m2": 200.4207
+   },
+   "first_record_of_year_1_surface_temperature_k": 300.801,
+   "heat_capacity_w_yr_m2_k": 8.35,
+   "sha256_of_first_years_refit_json": "985310895a96433d88c85562304f5ccdd78676d7d455cc874e5f9748cff003cc"
+  },
+  "what_a_year_is": "a segment of 17,160 steps of 30 minutes, 357.5 days, 7.75 days short of the orbit's period, during which the sunlight at the top varies by 3.3% either way with the distance to the Sun. Within each of the refit run's first years the net flux at the top swings once between about -17 and -4 W/m2, the size of that cycle [int], so a year's mean leaves out up to about 0.14 W/m2 of it, the same in every run of a given year since all share one start"
+ },
+ "scale_from_the_first_years": {
+  "tag": "[prop] the method, fixed before the output is opened",
+  "carried_net_flux": "each run's net flux N of a year, at that year's surface temperature T, is carried to the design temperature along a feedback f: N* = N + f (T - 300.31 K). The central f is 1.14 W/m2 per kelvin, the line of the refit run's yearly net flux on its yearly surface temperature over its years 1 to 5, between 300.3 and 296.6 K; its bounds are 0.80, the feedback the refit run's whole cooling implies, and 1.7, the upper end of the twin runs' range",
+  "zero_crossing": "the three values of N* against the scale (0.938, 0.97, 1.00) give the scale of zero N* by the straight line between the two runs whose N* enclose zero. Where zero lies outside the three, the line through the two runs nearest it is continued. The parabola through the three points is stated beside the line",
+  "year_sets": "the crossing is found for year 1 alone, for year 2 alone and for the mean of both years, each at the three feedbacks: nine values",
+  "central_value": "both years at 1.14 W/m2 per kelvin, by the straight line",
+  "uncertainty": "stated as the lowest and the highest of the nine values, with the three values of year 1, of year 2 and of both years at 1.14 named singly, and the difference between the line and the parabola at the central value. Year 1 includes the air's first adjustment from the start state and year 2 follows it, so the difference between the two sizes what that adjustment moves",
+  "net_flux_per_unit_of_scale": "G, the slope of the central line, W/m2 per unit of scale; the year-end rule of the confirming run takes it. With the absorbed sunlight proportional to the scale it would be the refit run's absorbed sunlight over 0.938, 214.6 W/m2 over both years; the found G states what the cloud and the clear sky add to that in the first years. A G outside 100 to 350 W/m2 stops the work for a decision",
+  "the_scale_found": "the central value rounded to four decimals, held at or below 1.00 (`bound`)",
+  "script": "agents/lunar_sweep/scripts/first_years.py, which writes out/first_years.json"
+ },
+ "bound": {
+  "tag": "[read] PLAN.md and lab/design/gap_series.md, section 23",
+  "rule": "a sunlight scale of 1.00 is the Sun's 1,361 W/m2 through the Open Moon's shield, 1,236.12 W/m2, and the array removes light, so no run of this work takes a scale above 1.00. Where the central crossing lies above 1.00, the confirming run goes at 1.00: the year-end rule then keeps it there whenever it asks for more, the run takes its ten years, and the record states where the world stands at the bound: each year's surface temperature and net flux, the tenth year's distance below 300.31 K and the level the run heads for, its last year's temperature plus its net flux over 0.80, 1.14 and 1.7 W/m2 per kelvin. A crossing above 1.00 is stated as a calculation outside the design"
+ },
+ "confirming_run": {
+  "tag": "[prop] fixed before the output is opened",
+  "what": "the refit run's start and inputs with GSOL0 for the scale found, 1236.1201775833852 W/m2 times the scale in double precision, written with the digits Python's repr gives; run year by year on 4 processes at nice 10, alone, each year from the restart of the year before",
+  "after_each_year": "the year is reduced by the routine of `first_years`, and its global mean surface temperature T and net flux at the top N are read (agents/lunar_sweep/scripts/run_confirm.sh and steer.py, which the driver calls at each year's end, so the script applies the rule with no reading by hand between the years)",
+  "holds_300_31_k": "a year lies inside the band where |T - 300.31 K| <= 0.15 K and |N| <= 0.5 W/m2. The run holds the design temperature where two successive years run at one scale both lie inside the band; the run then stops. The band on N is 2.4 times the standard deviation of `base`'s yearly net flux over its years 26 to 30 (0.21 W/m2) and exceeds the 0.14 W/m2 that a year's mean leaves out of the yearly cycle; at the heat capacity below it lets the temperature move by 0.06 K a year at most. The band on T is three times the standard deviation of `base`'s yearly surface temperature (0.05 K)",
+  "correction": {
+   "rule": "after a year inside the band the scale is kept. After a year outside it the scale for the next year is the year's scale plus the step -(N + k (T - 300.31 K)) / G",
+   "inputs": "N and T, the year's means; G, the net flux per unit of scale from the first years (`scale_from_the_first_years`); k = 1.14 + 8.1 / 2 = 5.19 W/m2 per kelvin, the sum of the feedback that carries N to the design temperature and of the heat capacity of 8.1 W yr/m2 per kelvin over two years, the flux that closes the remaining distance to 300.31 K in two years. The heat capacity is the mean of three values, each a pair of years' mean net flux over the change of the yearly surface temperature: 8.35 (the refit run's years 1 and 2), 8.07 (its years 2 and 3) and 7.88 (`base`'s years 1 and 2)",
+   "limits": "the step is held within 0.01 of scale either way, about 2 W/m2 of net flux; the new scale is rounded to four decimals and held at or below 1.00",
+   "why_the_temperature_enters": "the start's surface stands near 300.8 K, half a kelvin above the design temperature, and a scale that balances at 300.31 K would bring a run there with an e-folding time of five to ten years, the heat capacity over 1.7 to 0.80 W/m2 per kelvin, as long as the run or longer. The term in T lowers the scale while the run is warm and returns it as the run arrives, so that the run can show two years at the design temperature within ten"
+  },
+  "cap": "ten model years in all, about 29 minutes at the refit run's 172 s a year and about 3 GB. A run that has yet to hold by the end of year 10 stops there, and its state goes back for a decision: each year's scale, T and N, and the scale each year implies",
+  "the_scale_read_from_the_run": "beside the rule and for the record alone: each year implies a scale of zero net flux at the design temperature, the year's scale less (N + f (T - 300.31 K)) / G at f = 1.14, 0.80 and 1.7. Where the run holds, the scale for the design temperature is stated as the scale of its two held years with the mean of those two years' implied scales beside it, and the range of the implied scales over the three feedbacks as its firmness; its evidence is two years of one realization",
+  "the_rule_tried_on_a_toy": "[calc] on a toy energy balance (steer_toy.py: 400 draws with the feedback on 0.8 to 1.7 W/m2 per kelvin, the heat capacity on 6.5 to 10 W yr/m2 per kelvin, G within 15% of the rule's, the first scale within 0.006 of the balancing one, a first-year loss of up to 6 W/m2 and a yearly noise of 0.2 W/m2) the rule held in 99% of the draws, after six years in the median and within eight in nine of ten; the last scale stood 0.0011 from the balancing one in the root mean square, and the scale read from the last two years 0.0007. With the balancing scale at 1.012 the toy stays at 1.00 for ten years and ends 1.6 K below the design temperature. The toy sizes the rule's gain and band and states nothing about the GCM"
+ },
+ "readings": {
+  "tag": "[prop] the list is fixed here",
+  "window": "the confirming run's last two model years, the two held years where it holds, as area-weighted means over the globe, over land and over sea by the output's own mask (code 172), each beside `base`'s and the refit run's means of their years 26 to 30, with every year of the confirming run in the record. A two-year mean of a steered run stands beside five-year means of runs at fixed sunlight, which the record states at the table",
+  "yardstick": "s, the standard deviation (n - 1) of `base`'s five yearly values of years 26 to 30; a difference from the refit run or from `base` beyond 2 s counts as moved",
+  "list": [
+   "surface temperature, K: code 139",
+   "net flux at the top, W/m2: codes 178 + 179",
+   "absorbed sunlight, W/m2: code 178",
+   "outgoing infrared, W/m2: code 179 with the sign reversed",
+   "the clear sky's outgoing infrared, W/m2: code 104 with the sign reversed, each record's last step alone (C29)",
+   "the cloud's longwave effect, W/m2: code 179 less code 104 (C29)",
+   "the cloud's shortwave effect, W/m2: code 178 less code 103 (C29)",
+   "cloud cover: code 164",
+   "cloud cover above sigma 0.4: the random overlap of code 162 on the four levels above it, formed record by record",
+   "vapour column, kg/m2: code 230",
+   "rain, mm/day: codes 142 + 143",
+   "evaporation, mm/day: code 182 with the sign reversed",
+   "the ground's net infrared, W/m2, positive downward: code 177",
+   "the surface's net heat, W/m2, positive downward: codes 176 + 177 + 146 + 147; over sea it is the sea's net heat",
+   "temperature on each level, K: code 130, the global mean",
+   "specific humidity on each level, g/kg: code 133 by the rule of defect A10 (the mean of each record and the next, records 1 to n - 2 of a year), the global mean",
+   "cloud cover on each level: code 162, the global mean",
+   "relative humidity on each level, as mkclouds reckons it over liquid at every temperature (B20), from each record's temperature and surface pressure and the humidity by A10's rule, the global mean; the raw output holds no relative humidity of its own (code 157 belongs to the postprocessor)",
+   "the top three levels, sigma 0.038, 0.119 and 0.211, are named in the record's table with their temperature and specific humidity",
+   "relative humidity aloft is read on the four levels above sigma 0.4; the same quantity at the own-step snapshots of year 30, where temperature and humidity belong to one step, stands beside it for both runs",
+   "surface temperature by band of 30 degrees of latitude, by the Gaussian rows' centres"
+  ],
+  "script": "agents/lunar_sweep/scripts/readings.py, whose routines are the refit work's with the years as an argument; on `base` and the refit run it returns that work's readings of years 26 to 30 digit for digit (out/earlier_readings.json)",
+  "earlier_readings_sha256": "3961c942634fc1553927e1dde03da125a248303a341e4f8723291aabb2612deb"
+ },
+ "table_test": {
+  "tag": "[calc] a calibration against a reference calculation",
+  "which_state": "the last year of the confirming run, run again with snapshots (`integrity`, the_rerun_with_snapshots)",
+  "the_snapshots": "[code] the model writes a snapshot where its count of steps since the segment's start divides by NSTPS (plasim.f90, `mod(nhcstp,nstps)`), and renews the held humidity where its own step count divides by NSTPW, 143. Every yearly segment of these runs starts 4 steps past a multiple of 143, so the snapshots that hold their own step's humidity lie at steps 140 + 286 m of the segment, m from 0 to 59 (the header steps 139 + 286 m of the refit record), six days apart across the whole year. The largest NSTPS that writes all sixty is 2, the greatest common divisor of 140 and 286; NSTPS of 4, 10 or 20 would write 30, 12 or 6 of them in 7.8, 3.1 or 1.6 GB of the 1,826,184 bytes a snapshot takes, and a stretch of the year shorter than the whole holds its share of the sixty. The sample of the refit run's year 30 and of the table's own fit therefore takes the full year at NSTPS 2: about 3 minutes and 15.7 GB. A segment started 1 step past a multiple of 143 would hold a qualifying snapshot every 143 steps at NSTPS 143, 0.2 GB a year; these runs' restarts stand elsewhere, and a start moved inside the year is left untried here",
+  "sample": "every column of the 60 snapshots that hold their own step's humidity, weighted by area, 122,880 columns",
+  "reference": "the correlated-k model under the power lay-out on eight sublayers a layer through the lab's tool (climate.gcm.longwave_fit.reference_pass), on 16 processes at nice 10, about 8 minutes; the table of key 4d7f190b96de7e0a from this work's own copy of the refit work's copy of agents/longwave_fit_tool/cache_copied (1,789 nodes, equal file for file), as the refit run's pass took it. The table built in cache_built equals it within 1e-9 W/m2 on twelve columns (lab/validation/longwave_fit_tool.json). Nodes that the new state's columns ask for beyond the copied ones are computed into this work's copy and counted in the record",
+  "measure": "the errors that the table in force leaves on the state, in the form it was fitted in (longwave_fit.residual with the ground's error joined to the lowest layer's): the mean over land and over sea by layer and at the top, where the top's is the copy's net flux with the table less the reference's",
+  "verdict": "the table in force holds on the state where it leaves at most 2.5 W/m2 at the top over land and over sea, the bound of sections 22 and 23 and Terluna's bound for a table. The residual by layer over land and over sea is reported beside it, with the largest in a layer and the largest in a layer of a band of 30 degrees",
+  "fit": "as a calculation only, the tool's fit on the same columns with ground `lowest` gives the table of the state (out/confirm_lowest.json and .dat): its sha256, its terms beside the table in force, and how its sum at the top differs, what each adds to the outgoing infrared on the state. No run reads it in this work",
+  "scripts": "agents/lunar_sweep/scripts/copy_test.py, table_pass.py and table_fit.py, the refit work's three scripts with the run folder and a label as arguments; tried on the refit run's stored states and pass, they return its copy's test, its residuals and its fitted table (ffd1eb06...5b40) byte for byte"
+ },
+ "predictions": {
+  "tag": "[calc] written before the output is opened; the results test them",
+  "the_scale": {
+   "from": "the refit run alone, with the absorbed sunlight proportional to the scale: the scale of zero carried net flux is 0.938 less N* over the absorbed sunlight per unit of scale",
+   "values": {
+    "year 1": {
+     "1.14": 0.9843,
+     "0.8": 0.9842,
+     "1.7": 0.9844,
+     "absorbed_sunlight_per_unit_of_scale_w_m2": 215.53
+    },
+    "year 2": {
+     "1.14": 0.9825,
+     "0.8": 0.9808,
+     "1.7": 0.9855,
+     "absorbed_sunlight_per_unit_of_scale_w_m2": 213.67
+    },
+    "both years": {
+     "1.14": 0.9834,
+     "0.8": 0.9825,
+     "1.7": 0.9849,
+     "absorbed_sunlight_per_unit_of_scale_w_m2": 214.6
+    }
+   },
+   "range": [
+    0.9808,
+    0.9855
+   ],
+   "test": "the prediction holds where the central value from the three runs lies between 0.9808 and 0.9855; the found G beside the refit run's absorbed sunlight per unit of scale states what the proportionality missed",
+   "beside_it": "the refit record's other estimates for 300.31 K were 0.979 by that run's whole-course feedback of 0.80 W/m2 per kelvin and 1.010 to 1.025 by the twin runs' 1.4 to 1.7, each from the settled state at 289.5 K"
+  },
+  "the_confirming_run": "by the toy, the run holds the design temperature within its ten years, most likely by its fifth to eighth, at a scale within the range that the nine values of the first years span. The prediction holds where both are so",
+  "the_tables_residual": {
+   "from": "the two states on which the table in force has been read: 0 W/m2 at the top at 305.164 K, the mean surface temperature of the snapshots it was fitted on, and 10.436 W/m2 at 289.505 K, the refit run's. Taken as growing evenly between them the residual is 0.6665 W/m2 per kelvin below 305.164 K",
+   "at_300_31_k_w_m2": 3.23,
+   "test": "the predicted residual is formed at the mean surface temperature of the tested snapshots; the prediction holds where the residual found over every column lies within 1.0 W/m2 of it. At 300.31 K it is 3.2 W/m2, beyond the bound of 2.5, so the verdict predicted is that the table in force falls short on the design state"
+  }
+ },
+ "what_each_result_implies": {
+  "tag": "[int] fixed beforehand; every acceptance stays the author's",
+  "the_crossing_at_or_below_the_bound_and_the_run_holds": "the baseline configuration under the table in force holds 300.31 K at the confirmed scale, within the shield's light, and the array's dimming there is one less the scale",
+  "the_crossing_above_the_bound": "the configuration under the table in force stands below the design temperature with the array removing nothing; the confirming run at 1.00 states by how much after ten years and the level it heads for",
+  "the_run_short_of_holding_by_year_10": "the state goes back for a decision: the scale, T and N of each year and the scales they imply; no further year is run",
+  "the_table_within_the_bound": "the table in force serves a run at the design state",
+  "the_table_beyond_the_bound": "a table fitted on the confirmed state would send the residual R more to space there; with the cloud held, the scale that offsets it lies R / G higher, an estimate that no run has tested. Where the confirmed scale plus R / G passes 1.00, a table that holds on its own state puts the design temperature beyond the shield's light in this configuration, and which design quantity then moves is the author's decision. A second round, the fitted table with one more confirming run of at most ten years (29 minutes), stays a proposal"
+ },
+ "limits_known_beforehand": [
+  "one realization of each run at T21 on fifteen levels, in the twin runs' baseline configuration, with PlaSim's own conversion of the damping times and without the cold cloud's factors and the nonlocal boundary layer; the design configuration stays unread",
+  "the first years include the air's adjustment from the start state, which formed under the table `base` read, to the table in force; the scale they give is tested by the confirming run alone",
+  "a held state of two years inside the band is short of a settled climate by the twin runs' criterion, which takes five years, and may still drift at a rate below the band's",
+  "the table in force was fitted at 305.2 K against a calculation; the reference stands 3.2 to 4.5 W/m2 from its line-by-line model in the layer of the table's largest term",
+  "the clear-sky codes hold one step in 143 (C29), the humidity is a held field (A10) and the relative humidity is reckoned over liquid at every temperature (B20)",
+  "the yardstick has four degrees of freedom and comes from `base`, a run under another table"
+ ],
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "checkout": "the lab at be427552c9001f7ba30547fddb3b77d28c1f336b, sent by lab/tools/send_checkout.sh to agents/lunar_sweep/checkout; its python folder equals the refit work's checkout file for file",
+  "load_before_the_two_runs": "0.28 of 32 over one minute, 3 GB of 122 in use, 809 GB of disk free",
+  "bounds": "the load at or below 28 over all jobs, a run on 4 processes and the reference pass on 16 at most at nice 10, memory below 100 GB, 100 GB of disk left free; nothing on the machine is deleted",
+  "cost_expected": "the confirming run up to 29 minutes on 4 processes and about 3 GB; the rerun with snapshots about 3 minutes and 15.7 GB; the reference pass about 8 minutes on 16 processes. The two started runs took 6.3 minutes of wall time on 8 processes and hold 0.6 GB each"
+ },
+ "scripts": {
+  "where": "agents/lunar_sweep/scripts on the compute machine and on the research drive",
+  "sha256_as_these_rules_are_written": {
+   "confirm_setup.sh": "29147c5365a688077f839cf031c0ced3058fdb7a4bbddb0fd5c8b67c23ef83f1",
+   "copy_test.py": "682613ac8569866b7208c8113d910cc0a838403b36339a51372753ebb7f7b68c",
+   "first_years.py": "11689edb195b61d7de7695d048af8af3bf0262102a45b3034d3c3c8413ab0dab",
+   "hourly_run.sh": "3f25c1bf606f138f73de4bba7c40751ca8350dcd9d0e437b3147ce83197ea39a",
+   "hourly_setup.sh": "5320ba9ece21b4977d38ff03587cd4f3b164b0c4308a3cc866585b1c194f31d3",
+   "readings.py": "7ca0ebc144312ea5f348051b7d4def7e26dbab3c7901c3dd583e9523cd3acb07",
+   "reduce_year.py": "aa691345bb4c355531ca5265e4e7ca6eb04f81454e58f7f48eb19fbc64c0fe7c",
+   "run_confirm.sh": "2d3a8e88a2b51cdaeeedb30d3846a46d22e0d9862664d35f1eb7a77c7ff7de91",
+   "run_sweep.sh": "798c9488db00fbe621c643b8017f5ee8865e8f5faef199bb1261c5f6aaa32a42",
+   "setup.sh": "088941de04985f837928cd33c8539494906cda9996a2ab3d6485ff390a7624bb",
+   "steer.py": "5b4073b270d525b6900513432515f5d93fe2f0ee69edf2f9e8fe409fbe0a6fb0",
+   "steer_toy.py": "0fa3b450056971a1155afa9d456aa73aa4b27a6c98705c008f486053b6c8bdab",
+   "table_fit.py": "a0095d3655685572522b73ecbefb89165011dd17d41433587115ecce2edf19d1",
+   "table_pass.py": "ed0b789c499a92b077052197798ca28a295c5f773fa0ddf696a8b25fa8a8975c"
+  }
+ }
+}

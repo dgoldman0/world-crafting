@@ -294,8 +294,10 @@
   },
   {
    "path": "climate/gcm/plasim_longwave.py",
-   "sha256": "9bb918d46f947d89af751ee1ea294446c9ff0f344f349e5b5eb3b650e9fbb38c",
-   "bytes": 20397
+   "sha256": "c01bb9a60af20c8ae78d55d8cdc31213c4a31f07795678df35df740c93c43b3b",
+   "bytes": 24570,
+   "terluna_sha256": "9bb918d46f947d89af751ee1ea294446c9ff0f344f349e5b5eb3b650e9fbb38c",
+   "modified": "rewritten for the lab on 2026-12-05: lwr's arithmetic kept, for many columns at once and returning fluxes, with mko3's ozone, the pressure switch, the top's flux and TPOFMT added; escape, with_escape and correction_rows in place of the two escape loops inside lwr, the correction's rows mixed by the land share as lw_correction mixes them; Settings.from_run, namelist, table_rows and clear_sky added, reading a run folder's namelists and tables where Terluna's run_settings read its runner's record; half_sigma gives way to layers, which takes the half levels as PlaSim states them; Terluna's pexp, texp and TH2OE, its validate, cloud_free_columns, targets, misfit, layer_errors, fit_correction, fit and command line left in Terluna, the fit of the correction now in the lab's longwave_fit.py; on 2026-12-06 the exponent of patch 27 of the ExoPlaSim series added: escape takes the exponent of T / T_ref, 4 where unstated, exponent_of and table_exponent check and choose it, Settings holds the run's own as correction_exponent, read from NLWCEXP, and clear_sky applies the run's table under it and a given table under its own or 4"
   },
   {
    "path": "climate/gcm/plasim_shortwave.py",
@@ -309,8 +311,11 @@
   },
   {
    "path": "climate/gcm/twilight.py",
-   "sha256": "e59c31a0b2476e5ccec37c0c3c7ac3fccc6996df3ae2de6270334fe59012e3e4",
-   "bytes": 52116
+   "sha256": "897c4b69fab7e6e72c4d8886ba53cc62ae0c8c7601d81006e3d9ec07e10e45f4",
+   "bytes": 81007,
+   "terluna_sha256": "2bbb17cc4ed5396c583818629c4c13534280030aea51fc990ce8f7273388e59a",
+   "terluna_commit": "33652197",
+   "modified": "the file is Terluna's at 33652197, domain/climate, in the lab since 2026-12-10 where it had stood as at 186b294 (e59c31a0b2476e5ccec37c0c3c7ac3fccc6996df3ae2de6270334fe59012e3e4), with these changes: the caches lie in the folder $CURVED_AIR_CACHE names (cache_folder) where Terluna's RUNS and SKY_RUNS named its research drive; the design column's fine optics and the production channels' row of its reduction check take the sky product's folder and standard solution only where they stand; plasim_column takes its gravity and surface pressure from the column's planet and dry pressure where Terluna's read its runner's records (exoplasim_run.PRODUCTS and EXPERIMENTS), and the product's producer names the runner no more; world_of and planet_of are added and the product states its planet (column.planet) and names its world by world_of; terms_on_levels keeps Terluna's arithmetic with its infrared part apart as infrared_on_levels, which weights the shells with the product's own radius, the Moon's where a product states none; levels_ledger takes a set's half levels and a name where Terluna's named one of its three sets, finds the layers the set shares with the released ten within 1e-9, reports 0 for the shared layers of a set that shares none where Terluna's max raises, names the ledger by its file, adds the count of shared layers, keeps the set's half and full levels as given outside the six-figure rounding and rewords one clause each of its evidence and its reading rule; table_terms holds the arithmetic of exoplasim_run.py's twilight_table at the same commit (b7b0010f71016a30cd25f38a206a26d33c61b215a44fdd7e4c98813027b97e1b) and refuses a mode other than curved and full; infrared_terms under INFRARED_SCHEMA, with TABLE_MODES and SAME_HALF_LEVEL, is the lab's own; the command line's levels task takes --half and --name; the module's text gains the lab's paragraph"
   },
   {
    "path": "climate/results/gcm/ice_optics.json",
@@ -396,8 +401,10 @@
   },
   {
    "path": "climate/tests/test_plasim_longwave.py",
-   "sha256": "9678a661de003194eb01291fefa1aad7e68478fee91aa3d2eb3a0f6d83dae0cb",
-   "bytes": 1921
+   "sha256": "32ffd0f39f2e06b32f9562447e46fbe9aec8c0ec04fcb7ffb6db38a29ae38422",
+   "bytes": 16864,
+   "terluna_sha256": "9678a661de003194eb01291fefa1aad7e68478fee91aa3d2eb3a0f6d83dae0cb",
+   "modified": "Terluna's three tests kept in the copy's new terms (the level set, a layer's correction, the sea's row); tests added of the isothermal column, of columns alone and together, of the ground's term, of sea ice and a mixed share, of the reflected infrared, of mko3's ozone, of the continuum, the pressure switch and the top's flux, of a run folder's settings and of each refusal; on 2026-12-06 tests added of the exponent of patch 27: escape at 0 to 4 with its refusals, a run folder's NLWCEXP reaching the copy's correction, a given table's own exponent, and the default of 4"
   },
   {
    "path": "climate/tests/test_plasim_shortwave.py",
@@ -406,8 +413,9 @@
   },
   {
    "path": "climate/tests/test_twilight.py",
-   "sha256": "41cf1db7bf35a2db4cbd405f7ab939392fd3de00f8257eb02c0407430afeb5f3",
-   "bytes": 7503
+   "sha256": "8024e49ac275c81ee0e5a87b3c6182d6767ab563dbaa4db73e0d9a300af89628",
+   "bytes": 9668,
+   "terluna_commit": "33652197"
   },
   {
    "path": "geography/.gitignore",
@@ -537,8 +545,11 @@
   },
   {
    "path": "illumination/sky/solved_optics.py",
-   "sha256": "9927832942de3f82896a25e14b9aca2d395b2a114b4bfda9e4ed54ea9b1815b3",
-   "bytes": 13662
+   "sha256": "111f30047523284631364f15ca843e77fa958c7f36a2530c6c7f3d3d81400373",
+   "bytes": 14097,
+   "terluna_sha256": "9927832942de3f82896a25e14b9aca2d395b2a114b4bfda9e4ed54ea9b1815b3",
+   "terluna_commit": "186b294",
+   "modified": "on 2026-12-10 inputs() hashes the two files of a stored case registered outside the tree (surface_light/model.py, STORED_ELSEWHERE) under the case's name, where it hashed the tree's files alone; Terluna's file is the same at 33652197"
   },
   {
    "path": "illumination/sky/solved_reference.py",
@@ -572,8 +583,11 @@
   },
   {
    "path": "illumination/surface_light/model.py",
-   "sha256": "48749d6652dbd7f4d2b9744d8a28e3f2cb3b2e6c9ca01c5e75a310a62e1a34ca",
-   "bytes": 27021
+   "sha256": "1bd54a80ffc611f435a140cd3b54b9e8db7a6914ed71d6563cf745fd3ce7811c",
+   "bytes": 28376,
+   "terluna_sha256": "48749d6652dbd7f4d2b9744d8a28e3f2cb3b2e6c9ca01c5e75a310a62e1a34ca",
+   "terluna_commit": "186b294",
+   "modified": "on 2026-12-10 STORED_ELSEWHERE, in_the_tree and register_stored_case added, and stored_case reads a case this tree lacks from the files registered for it, the tree's own cases read first and a registration for one of them refused, so that a case the lab solves itself, kept with its ledger in the store, serves the column's builder; Column gains co2_ppm, 400 by default, which its case takes; Terluna's file is the same at 33652197"
   },
   {
    "path": "illumination/surface_light/results/surface_light.json",
@@ -619,7 +633,389 @@
    "path": "shared/provenance.py",
    "sha256": "c59d32186d453a80992eb02203b644fe759aca869dc892d91af9aa74fd65c7f8",
    "bytes": 3275
+  },
+  {
+   "path": "climate/crm/cm1_output.py",
+   "sha256": "2ce1d689ddb33f9dc3ed92fb3ce131d5b559de688885715bd6ad1da655c74d5e",
+   "bytes": 3190,
+   "terluna_commit": "bdda5a07"
+  },
+  {
+   "path": "climate/tests/test_cm1_output.py",
+   "sha256": "bd97a4abf13a5391a86132e1682d35064bee1eae4a905d837d8e7e2c80273001",
+   "bytes": 4098,
+   "terluna_sha256": "1e656ffdcd3327eb8f92cd085cf9ff976b5501bc54969786b7d2b94028b4a6ed",
+   "terluna_commit": "bdda5a07",
+   "modified": "test_the_conventions_are_the_lunar_builds renamed test_the_conventions_are_cm1s_own, which reads radiation_driver.F and constants.F from the pinned cm1r22.0 archive in place of Terluna's lunar build (rrtmg_edge.BUILD); the rrtmg_edge import dropped"
+  },
+  {
+   "path": "climate/gcm/surface_gust.py",
+   "sha256": "bf640d66724e13f60d7695b667464ef87e0c6d15ae5a26f2e76c85db103c4cf5",
+   "bytes": 11992,
+   "terluna_sha256": "fb163850a4aa62d04ac110ec84f1df39342f9d076befc76a3d5c112f04a45bba",
+   "terluna_commit": "39c5ee04",
+   "modified": "the Fortran edit lists and their helpers (GUST_MARKER, declarations, NAMELIST_NAMES, GUST_CODE, CFREE_LINE, SURFLX_EDITS, module_edits, GUST_EDITS, GUST_PATCHES) left out, the patch being models/exoplasim/patches/12-surface-gust.patch; in place of the imports of Terluna's pbl_scheme.py (sha256 aff7bda14c48b1ed) and pbl_fortran.py (66a8edb841195d7e), the parts the depth rule shares with the nonlocal scheme stand in the module: KARMAN, STABILITY (the literal 5.0), the five of PARAMETERS the depth reads, TINY, plasim_constants, full_sigma, heights and surface_from_plasim; the docstring names the lab's patch and notes"
+  },
+  {
+   "path": "climate/gcm/surface_similarity.py",
+   "sha256": "b775e15b6c3282b5a077049fe557de9abddc13547511690e3e142ed703e7b7e2",
+   "bytes": 9472,
+   "terluna_sha256": "b676096169aa7f2524eb12925d7c0325e7c2d3de85600e9b644fe2eea0d057b9",
+   "terluna_commit": "39c5ee04",
+   "modified": "the Fortran edit lists and their helpers (SIMW_MARKER, declarations, NAMELIST_NAMES, SIMW_CODE, GUST_LAST_DECLARATION, GUST_NAMELIST_END, SIMW_EDITS, SIMW_PATCHES) left out, the patch being models/exoplasim/patches/13-similarity-over-water.patch; similarity_column takes the air's kinematic viscosity where Terluna's took the air's temperature and held CM1's two values for Earth's sea-level air, and SMOOTH becomes the factor 0.11 on that viscosity over u*; kinematic_viscosity with Sutherland's constants and cm1_viscosity added; surface_transfer derives the viscosity from the column's surface pressure, gas constant and lowest level's temperature and returns it; plasim_constants taken from surface_gust in place of pbl_scheme; the docstring names the lab's patch and notes"
+  },
+  {
+   "path": "climate/tests/test_surface_gust.py",
+   "sha256": "7cd622c8f34f2127657274b8ac9af61c04734399a815a42085322cea368a830a",
+   "bytes": 21666,
+   "terluna_sha256": "6b5595ada01bcd800e72abfc686979356e8981e657ca84fe1da808f25d089fbb",
+   "terluna_commit": "39c5ee04",
+   "modified": "the Fortran taken from the lab's patch series applied to the pinned ExoPlaSim archive (series_sources, a fixture of the lab's own in climate/tests/conftest.py, and module_additions) in place of Terluna's shared source and edit lists; PlaSim's ten levels and Terluna's fifteen written out in place of climate.gcm.levels; the harness without cfree, which the lab's series leaves as PlaSim's literal 0.0016; the test against the nonlocal scheme's own depth replaced by the depth by hand arithmetic at the Moon's gravity and Earth's, a test that the depth goes as 1/g on a column in sigma, and numbers pinned from Terluna's module; the test of the patch's application rewritten for a unified patch; the runner's test left in Terluna"
+  },
+  {
+   "path": "climate/tests/test_surface_similarity.py",
+   "sha256": "785cdab8f4e9dfb16af579afdf8402aa10ccb945228a5bd1d78555c49afe07bb",
+   "bytes": 15251,
+   "terluna_sha256": "33916165f82fc4c47a4141b2f5f0bc2b6adb81f625eabb84d9d945168e9045f1",
+   "terluna_commit": "39c5ee04",
+   "modified": "the Fortran taken from the lab's patch series as in test_surface_gust.py; similarity_column called with a viscosity, and the neutral limit checked at the Moon's gravity and Earth's; tests of the world's viscosity and of Terluna's numbers at the viscosity CM1's two lines share added; the test of the patch's application rewritten for a unified patch; the runner's test left in Terluna"
+  },
+  {
+   "path": "climate/gcm/pbl_scheme.py",
+   "sha256": "6a1805a8aa16a2d001cc1b029ea59f8801b9fca0a299f137ad34aac1fa87cf29",
+   "bytes": 21309,
+   "terluna_sha256": "aff7bda14c48b1ed4f0d19a0377a3c02c19d04a9eb6ed87d5360799b29f54737",
+   "terluna_commit": "0800daaf",
+   "modified": "the constants written out with their sources in place of shared.constants (LAMBDA_EARTH_M, WIND_FLOOR, HEIGHT_TEMPERATURE, EARTH_GRAVITY), STABILITY and the parts the gust's depth shares (KARMAN, TINY, plasim_constants, full_sigma, heights, surface_from_plasim, bulk_depth in place of nonlocal_column's inner depth, and the five constants of the depth) taken from climate/gcm/surface_gust.py, where they came over on 2026-11-11; PARAMETERS built on surface_gust's five, with FORTRAN_NAMES, fluxmod's name for each constant; lunar_length renamed stretched_length; nonlocal_column and vdiff take the lab's two switches, countergradient and entrainment (fluxmod's npblcg and npblent), and nonlocal_column returns the sigma-form factor; info added, the twelve numbers pblcol leaves in the common block; dca, Terluna's copy of PlaSim's dry adjustment, left out; the docstring names the lab's patch and states where gravity enters"
+  },
+  {
+   "path": "climate/tests/test_pbl_scheme.py",
+   "sha256": "6dc95e93d62193843f603706107914363b864879553de92657c8967e12bc4e3b",
+   "bytes": 16907,
+   "terluna_sha256": "bc7f72a922cca1b826a14b72ac3212258be635d5999e05b754926feb080485e7",
+   "terluna_commit": "0800daaf",
+   "modified": "Terluna's fifteen levels and the gust's written-out column taken from test_surface_gust.py in place of climate.gcm.levels; the conservation test run on the scheme's four settings; the neutral limit given a column whose layer spans several interfaces, with the depth checked against the rule; tests added of the constants against surface_gust's five and Holtslag and Boville's d, of each switch, of the diffusivities above the depth, of the depth going as 1/g on one column in sigma, and of numbers pinned from Terluna's module at the Moon's gravity and Earth's; the dry adjustment's test left in Terluna with its copy"
+  },
+  {
+   "path": "climate/tests/test_pbl_fortran.py",
+   "sha256": "bf925583f70da2dcd9bac857907cdc1bc5b6ac2eb04b3500aae97c685378d062",
+   "bytes": 20277,
+   "terluna_sha256": "d76369802b6f571c8bc29f4a4282cfdd83e272176b701743c5a0cd6fc6bbad54",
+   "terluna_commit": "0800daaf",
+   "modified": "the Fortran taken from the lab's patch series applied to the pinned ExoPlaSim archive (series_sources in climate/tests/conftest.py, and module_additions of test_surface_gust.py) in place of Terluna's shared source and edit lists; Terluna's fifteen levels and PlaSim's ten taken from test_surface_gust.py in place of climate.gcm.levels; the harness reads the scheme's three switches and prints the common block's mark and record, which the first test holds to the Python copy's; the comparison run on five settings of the switches, the conservation on three, and a test added that each part moves the tendencies of temperature and vapour and leaves the wind's; the identity test compares with the vdiff of the series before patch 24, with the parts' switches either way; the test of the patch's application rewritten for a unified patch; the tests of Terluna's runner, of its diagnostic of the convection's vapour and of its dry adjustment left in Terluna"
+  },
+  {
+   "path": "atmosphere/rain/drops.py",
+   "sha256": "8e0d67ec86b357cca1ab83866c5714bbd261cd1075ea7ee3562679c66b3054aa",
+   "bytes": 24040,
+   "terluna_commit": "39c5ee04"
+  },
+  {
+   "path": "atmosphere/rain/sources.json",
+   "sha256": "92cece854def014727727f55d1392135a9b726182a5edf9f75634978c3173484",
+   "bytes": 12784,
+   "terluna_commit": "39c5ee04"
+  },
+  {
+   "path": "atmosphere/rain/vendor/rainprops/LICENSE",
+   "sha256": "ff9be83eeebc75391eccabec6f701a22c7fff9509dd45b33ddc5b5c438f61526",
+   "bytes": 1071,
+   "terluna_commit": "39c5ee04"
+  },
+  {
+   "path": "atmosphere/rain/vendor/rainprops/data/gunn1949_r_m_v_mpers.csv",
+   "sha256": "00a3c9c22f57225759a7b2d9e64ddf5c690bcf6846f7908ff11e471ba8439f94",
+   "bytes": 441,
+   "terluna_commit": "39c5ee04"
+  },
+  {
+   "path": "atmosphere/rain/breakup.py",
+   "sha256": "38ab0aea3e327b1515dc9d5eeba0dc4b715051274a798c26c7a22ce4619c7038",
+   "bytes": 19853,
+   "terluna_sha256": "39a2d73b11182e1186860191823255daa7d8cb7eda5b06d1ce06106db87187ea",
+   "terluna_commit": "39c5ee04",
+   "modified": "the product builder and its bindings to Terluna's target climates left out (SCHEMA, OUT, CODE, EVIDENCE, READING_RULE, ASSUMPTIONS, GENERAL, ADOPTED, general_column, fall_speed_cap, lunar_limits, build, main, and the imports of product.py, targets.py and shared.provenance); Morrison's constants taken from the lab's atmosphere/rain/morrison.py in place of shared.constants, whose pinned copy predates them; Speeds, collision, straub, low_list, rising_size, pair_scale, breakup_weights, scale, low_list_literal, comparison and mass_weighted_speed unchanged; earth_column and density_exponent added, for any world's air; limits added, Terluna's lunar_limits for any gravity joined with the mirror of the patch in its runner (climate/crm/cm1_run.py, rain_limits, sha256 ba507fc66d1ea4fd); the docstring rewritten for a world, with the evidence and the assumptions of Terluna's product"
+  },
+  {
+   "path": "atmosphere/rain/fall_law.py",
+   "sha256": "314420dd09dc01b021258724ee8cf859b42e23e0f516207cff5129b8a9e64893",
+   "bytes": 13008,
+   "terluna_sha256": "903e45fa545c61107579a9ae88bba5bd0e308498e6575646d71be19d649f6639",
+   "terluna_commit": "39c5ee04",
+   "modified": "the product builder and its bindings to Terluna's resort climate and breakup product left out (SCHEMA, OUT, BREAKUP, CODE, TARGET, COMPARISON_MM, KERNEL_MEAN_MM, VENTILATION, EVIDENCE, READING_RULE, ASSUMPTIONS, sha256, best_power_law, ratios, build, main, and the imports of scipy, shared.constants, shared.provenance, product.py and targets.py); Morrison's constants and density factor taken from the lab's atmosphere/rain/morrison.py; solved_speeds, speed_law, power_law, moments, closed_forms, table_lambda, interpolate and kernel_sum unchanged; table, self_collection and settings added, for any world's air, the kernels summed to the smaller of the two stability screens; table_text added, the table's text as Terluna's runner writes it (climate/crm/cm1_run.py, rain_law_settings); TABLE_FILE added; the docstring rewritten for a world, with the evidence and the assumptions of Terluna's product"
+  },
+  {
+   "path": "atmosphere/tests/test_rain_drops.py",
+   "sha256": "acaf4a83d328bee83a8cfa1dd4a4c5ea0d6287ba4dbc95576a6141fcd11e21a6",
+   "bytes": 13165,
+   "terluna_sha256": "10565a8025f1bf98fdbed1da4802d37b73780230c81f62485d6ed1466e70bf22",
+   "terluna_commit": "39c5ee04",
+   "modified": "the two tests that run the recovered solver's vapour diffusivity left out with the import of recovered.py (test_port_reproduces_the_recovered_representative_drops, test_recovered_diffusivity_stands_below_massmans); the test of the vendored rainprops names the two files the lab keeps; the docstring says so"
+  },
+  {
+   "path": "atmosphere/tests/test_rain_breakup.py",
+   "sha256": "a705f302234f5f49742208ad4774f9a9628fc0230ae86355844eed076129a425",
+   "bytes": 16608,
+   "terluna_sha256": "50398bdcf8dd4f53404ed6e1933d7bc2e4d1747080019d8b94d2da0056ad553d",
+   "terluna_commit": "39c5ee04",
+   "modified": "rewritten around the lab's module: the tests of Terluna's product and its bindings replaced by the same calculation run on the Open Moon's air and pinned to the product's numbers (scale.resort.surface, general, lunar_limits); test_earth_against_itself_is_scale_one and test_both_coalescence_laws_coalesce_more_in_gentler_lunar_collisions kept; tests added of Morrison's constants against the pinned CM1 source, of the limits by hand arithmetic at the Moon's gravity, Earth's and 3.7 m/s2, of the default's limits (after Terluna's climate/tests/test_cm1_rain_limits.py), and of the calculation below the Moon's gravity and above Earth's"
+  },
+  {
+   "path": "atmosphere/tests/test_rain_fall_law.py",
+   "sha256": "3c1c25420a7a4d2337fb2b292509222b70820aacf0d8c1e33211b8832abae00d",
+   "bytes": 15903,
+   "terluna_sha256": "e862b9604e633e5fe95e186abbfb859222e906e72c817cfa1164f7e3735bf1ae",
+   "terluna_commit": "39c5ee04",
+   "modified": "rewritten around the lab's module: the tests of Terluna's product and its bindings replaced by the same calculation run on the Open Moon's air and pinned to the product's numbers (air, table, checks, power_laws, lunar_equilibrium, self_collection, namelist); the quadrature's test kept, with Morrison's law by hand at Earth's gravity and the Moon's; the table's and the moments' tests run on the lab's table, for the Moon and for Earth; fortran_rain and the table text's test taken from Terluna's climate/tests/test_cm1_rain_law.py (sha256 9b918bed01e841db); tests added of Earth's own air, of the kernels on a heavier world, of the namelist's pressure ratio beside the density ratio of the exponent's fit and of the solver's bounds"
+  },
+  {
+   "path": "climate/gcm/rain_drops.py",
+   "sha256": "06db4e5c0a70cb7686a9e6d5a7b66f29bd4608553a81afe3dbb5cbec97a4ddec",
+   "bytes": 24608,
+   "terluna_sha256": "a5d32149f2a2c1e1c3c0b89cc349f4da2dab90530c0d45282cdc58023a3b40c5",
+   "terluna_commit": "39c5ee04",
+   "modified": "the Fortran edit lists and their helpers (MARKER, _fortran_list, declarations, ROUTINES, EVAPORATION_BLOCK, the anchor lines, edits, RAIN_DROP_EDITS, RAIN_DROP_PATCHES and setting) left out, the patch being models/exoplasim/patches/14-rain-from-drop-sizes.patch; the module's bindings to Terluna's lunar products (FALL_LAW, BREAKUP, products, PRODUCTS, PARAMETERS, BIRTH_RULES and the three size constants) left out: lookup, inverse, rates, rdropevap and mkrain take the fall law and the namelist's six settings as arguments, and limits, slope_of and number_per_flux are unchanged; Morrison's constants taken from the lab's atmosphere/rain/morrison.py in place of shared.constants, whose pinned copy predates them; the import and the calls of Terluna's snow_sublimation.py (sha256 e62ec4d3a143d22e) left out, so that mkrain sublimates the snow by gamma alone; rates reads the slope from log(n / f), without Terluna's max(n, 1e-300), which the function's first test makes idle; inverse raises a ValueError where Terluna's asserted; law_of, law_from_text, check and settings added, with RULES, NAMELIST_NAMES, STEP_M and TERLUNA_OPEN_MOON_BIRTHS, the record of Terluna's calibration of the births; the docstring rewritten for a world, with Terluna's record of its tests"
+  },
+  {
+   "path": "climate/tests/test_rain_drops.py",
+   "sha256": "2d04f8c861cd519dca590eeaa5a1486a080de51b5cc41907837f98a75448395d",
+   "bytes": 44088,
+   "terluna_sha256": "5a1cd1d6d26592dd5885cf9823b068e63f9ebdd0fd504b16708f39adc906403b",
+   "terluna_commit": "39c5ee04",
+   "modified": "rewritten around the lab's patch and module: the Fortran taken from the lab's patch series applied to the pinned ExoPlaSim archive (series_sources in climate/tests/conftest.py) in place of Terluna's shared source and edit lists, the harness reading the fall law from lab_rain_law.txt and calling rdropini, with stubs of PlaSim's broadcasts and abort; Terluna's fifteen levels and PlaSim's ten taken from test_surface_gust.py in place of climate.gcm.levels; Terluna's lunar columns kept draw for draw, and Earth-like columns on ten levels added; the warm column's humidity set against the saturation mkrain forms; tests added of the Open Moon's settings and of sums pinned from Terluna's module, of Earth's limits, of Morrison's closures on the pinned CM1 source and in the patch, of the rates, a layer's steps and the birth rules by hand arithmetic on a power law's closed forms, of the table's text as the model reads it, of the stops and of the identity under two sets of flags and with nevapprec 0; the test of the patch's application rewritten for a unified patch; the tests of Terluna's runner and of the snow's code left in Terluna"
+  },
+  {
+   "path": "climate/gcm/levels.py",
+   "sha256": "b2d94c09c523f54a22e2540e03aa1097361f37aebde9aa4fd6bedeb273ceb6ea",
+   "bytes": 23976,
+   "terluna_sha256": "d27c786c6ef9078a16e636c8bc9fe60587ac01c10ded67e7f942e8d31ca89944",
+   "terluna_commit": "39c5ee04",
+   "modified": "Terluna's three named sets and their constants (LEVEL_SETS, DEFAULT, _TEN, _L14, L14_TARGETS_KM, L15_LOWEST_KM, SCALE_HEIGHT_KM, half_levels) left out: generate returns a world's set from a scale height, a count of the released model's highest half levels and the heights stated below them, each at exp(-z/H) to four places, a height on a released half level taking that half level's own double; TERLUNA_OPEN_MOON_LEVELS records the values from which it returns Terluna's fifteen, and without the last height its fourteen, at the four places Terluna states; plasim_half multiplies the released formula's powers out as the compiled model does, where Terluna's takes numpy's powers, so that two of the fifteen doubles, 0.3736 and 0.9666, differ from Terluna's in the last bit; check, summary and heights_m (in metres, with no default scale height) added, in place of heights_km and describe; namelist_entries takes the half levels, returns values for the lab's writer in place of text, and refuses a set that changes the released model's two highest layers; full_levels and shared_layers unchanged; remap_matrix and remap check both grids and the values' count of levels, their arithmetic unchanged; read_records refuses a truncated file; carry_restart reads the horizontal sizes of an unknown field from the restart's own nrsp, nlat and nlon, where Terluna's holds T21's 506 and 2048, refuses an existing target, and returns whole sha256; the command line (main, argparse) left out; the docstring rewritten for a world, with Terluna's record of its sets and their tests"
+  },
+  {
+   "path": "climate/tests/test_levels.py",
+   "sha256": "47782adf6b8d8542b14d4d2aac62980b11b2845670589d93126dacc270af19f8",
+   "bytes": 21788,
+   "terluna_sha256": "56dfc24499f855222bde025b639ea4224d777422f8d22f20b508d1965870f408",
+   "terluna_commit": "39c5ee04",
+   "modified": "rewritten around the lab's rule: Terluna's tests of the fourteen and fifteen levels' placement, of a run's entries, of the remap's column integrals, linear profiles and shared layers and of a carried restart kept, on sets generated from TERLUNA_OPEN_MOON_LEVELS in place of Terluna's named sets, the synthetic restart stating nlat, nlon and nrsp; tests added of the released half levels' doubles, of the rule by hand arithmetic and at the released half levels' own heights, of its refusals, of Terluna's recorded half and full levels and its runs' SIGH with the two last bits pinned, of Earth's values, of the friction's refusal, of the remap by hand on two layers split into four, of a restart carried onto its own set byte for byte, of the fourteen months beside fourteen levels, and of the restarts the carrier refuses; the tests of Terluna's runner and of its twilight and longwave products on the two sets (the last two of Terluna's file) left in Terluna"
+  },
+  {
+   "path": "climate/crm/gcm_site.py",
+   "sha256": "4c1d322334299bd29a650b25c7d5362f17b78d11f5e4626bdde97af195e3609e",
+   "bytes": 91951,
+   "terluna_sha256": "70df7df9498d14d2d39ece66656205019d3dec65c47871eeec89c15e02be7038",
+   "terluna_commit": "39c5ee04",
+   "modified": "the GCM's weather at a site (record_seconds, site_sequence, redamped, gcm_time, sequence_state, sequence_tendency, and the series and index site_forcing returned for them, from af42e928) and the damped gravity wave's inputs (dgw_forcing, first_mode, from c3898a7c) left out for later ports, with the capped forcing of Terluna's first boxes (TOP_M, top_m), the table on the GCM's own levels (day_night, and to_cm1's path without the box's air), the budget's terms on that table and the command line (main, argparse); site_forcing reads a run's record (run_record, added, from the run's planet, plasim and landmod namelists and its surface geopotential) where Terluna's reads its planet record, a run folder under its own tree and CM1's constants: the run's gravity, radius, GASCON, heat capacity (GASCON / AKAP), PlaSim's RV and ALV, its half levels, its truncation (from the year file's spectral modes, where Terluna's holds T21) and a window of 360 times its output interval over the world's solar day (where Terluna's holds 36 degrees); the humidity's fit undoes the rule's own filter, cos(n w/2) (undamped's kind 'ends', with humidity_filter 'mean' for Terluna's treatment); the site, the harmonics, the bins and the convection's share are arguments, TERLUNA_OPEN_MOON_SITES recording Terluna's sites; reference_air, held_heights, held_share_above, the three files' writers (wls_text, lsadv_text, nudging_text) and case_inputs added from Terluna's cm1_run.py at 39c5ee04 (held_heights, held_share_above, write_vertical_wind, write_day_night, setup and case_settings), the vapour carried into CM1's mixing ratio (mixing_ratio) and the column's pressures by CM1's own virtual temperature (virtual_theta); damping_clearance_m and check_damping added for the proposed refusal; the refusals of check_site, edges, Spectral and site_forcing added; Spectral, omega, remap, convection_top, the fits and wind_windows keep Terluna's arithmetic; the docstring rewritten for a world, with Terluna's record of its findings; case_inputs gained, on 2026-11-16, the three entries of the lab's CM1 patch 09 in &param3 (wind_nudge_tau, wind_nudge_zmin, inflow_ref_air) at the values of Terluna's corrected_wind and corrected_inflow in cm1_run.py at 39c5ee04 (WIND_NUDGE_TAU_S and INFLOW, the pull from the GCM's lowest level to 0.1 m), as settings a case states, with their record and refusals; the inflow's reckoning against the nudging window in Terluna's box_budget (4f63c439) left for the lab's box budget; on 2026-11-17 the damped gravity wave's inputs joined from Terluna's dgw_forcing and first_mode (gcm_site.py at 39c5ee04, unchanged at 29af5c16, from c3898a7c) and footprint_m, dgw_settings and dgw_inputs (cm1_run.py, the same): first_mode and footprint_m keep Terluna's arithmetic on the run's own constants; site_forcing returns dgw_forcing's air, vertical wind and horizontal part by local time (air_by_hour, vertical_wind_by_hour, horizontal, with the lowest level's vapour swing and the column's split); reference_column (added) builds the reference by local time with Terluna's vapour rule or from a column series a case supplies; coupling_entries (added, from dgw_settings) writes the &param3 entries of the lab's CM1 patch 10; case_inputs takes the coupling, its length or time, lid, base, table's heating, reference and start as settings a case states, writes the nil vertical wind and the horizontal table laid on the box's starting air (where Terluna's took the GCM's mean air) and returns the starting air, with their record and refusals; on 2026-11-18 the weak temperature gradient joined, the lab's own: coupling_entries takes kind 'wtg' and writes the &param3 entries of the lab's CM1 patch 11 with no mode speed and a least stability, Edman and Romps's 0.01 K/km times the world's gravity over Earth's (WTG_FLOOR_K_M, WTG_FLOOR_GRAVITY_M_S2) unless a case states it, its time from a length over the mode's speed or a time stated without a mode; case_inputs takes coupling 'wtg' and coupling_stability_min_k_m, and records the first window's least stability between the lowest base and the lid; on 2026-11-18 case_inputs took patch 12's nudge_window_by_time, on for every forced case by default (NUDGE_WINDOW_BY_TIME, window_by_time), with its record (windows)"
+  },
+  {
+   "path": "climate/gcm/year_files.py",
+   "sha256": "65f3235a1e54d67c9e1ea46d019460c1019eb705db5a187545619e4d8f1183db",
+   "bytes": 4488,
+   "terluna_sha256": "b338b013a0079a8221ae57692884a2adaaa58831486fcf027f057d925325485d",
+   "terluna_commit": "39c5ee04",
+   "modified": "the rule and the four functions kept; interval_means and fields refuse a file of fewer than three records, where Terluna's return nothing; the docstring rewritten in the lab's words, with Terluna's measurements cited as Terluna's"
+  },
+  {
+   "path": "climate/tests/test_gcm_site.py",
+   "sha256": "66f0fcc60b81cd39c3cac49fce32018ff54846f646187c624e338af5d566d95f",
+   "bytes": 90830,
+   "terluna_sha256": "52a3a752bc9bf9947ce3f8f5d495a2a0685dd4c16609b760eb8686bd502cc5a5",
+   "terluna_commit": "39c5ee04",
+   "modified": "rewritten around the lab's module: Terluna's tests of the harmonics, the continuity, the fits, the cells, the remap, the column's pressure, the convection's top, the table on CM1's levels and the wind's windows kept, adapted to the lab's arguments and to the vapour in CM1's mixing ratio; tests added of a flow across a sloping surface pressure, of the remap's limiter, of a box whose top stands below the GCM's top level, of the held air's heights and the proposed refusal, of the whole extraction on synthetic year files written as PlaSim writes them, at the Moon's constants and at Earth's, of the humidity's filter, of the refusals, of the reference air, and of the case's files read back as CM1 reads them; Terluna's tests on its branch run A28R_301k_cold_moist and of site_sequence left in Terluna, and in their place two that read Terluna's design run and its recorded sea box from the research drive, with Terluna's choices and with the run's own constants; on 2026-11-16 the case's test gained the entries of the lab's CM1 patch 09, their defaults, stated values, record and refusals, and the sea box's test the values Terluna's set-up gave var10, var8 and var7; on 2026-11-17 tests added of the air, vertical wind and horizontal part by local time (the synthetic run given a spreading flow), of first_mode on an isothermal tropics, of footprint_m, of the coupled case's entries, files, start, stated settings, column-series reference and refusals, and, where Terluna's research drive is at hand, of first_mode, the footprints and the sea box's case against Terluna's three damped-gravity-wave boxes, with Terluna's vapour rule on its three sites; on 2026-11-18 tests added of the weak temperature gradient's case: its entries beside the wave's files, windows and start, its floor and source, the first window's stability and floored levels by hand, a time stated without a mode, a stated floor and Earth's gravity, and its refusals; on 2026-11-18 tests updated for patch 12's entry in every case's &param3, with Terluna's slots compared beside it, and a test added of the entry under each coupling, on and off"
+  },
+  {
+   "path": "climate/tests/test_year_files.py",
+   "sha256": "59ad463dc1b705f96f8c6e27637625a526a4a9420e05a1da75294d357b790b2b",
+   "bytes": 7027,
+   "terluna_sha256": "62c045394e8c21082d05b85c6eb3261289abeaccf5ec90d7ffa2f3ddbd01740e",
+   "terluna_commit": "39c5ee04",
+   "modified": "Terluna's three tests kept, the stand-in variable given a shape; tests added of the refusal of a short file and of netCDF files written to carry the held humidity's fault, with and without the true mean"
+  },
+  {
+   "path": "engineering/array_flexible.py",
+   "sha256": "2314d050b4b2a302d97a445c696e5ed0b8b1e54348ab0c229e7f8a6a6abadcc9",
+   "bytes": 18547,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/array_support.py",
+   "sha256": "f597fce290a1934cc9f8c07598c44a68d8db04e3172afbe8d2d653917357d2f6",
+   "bytes": 29720,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/array_tile.py",
+   "sha256": "2cbc0a36ffe0c84f01d2d51224017b3b82477c337e5d9fb2b23d9a0738f882f7",
+   "bytes": 26336,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/flexible_sources.json",
+   "sha256": "55bef95aae8a3c2e1b63dbbf284c4000d051d177afde54df1075b1d388a0e411",
+   "bytes": 4294,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/test_array_flexible.py",
+   "sha256": "53d20d127ba725c00799064142e06a5e1da5c72d9b926e5ecd9efcc84dbfe25f",
+   "bytes": 8866,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/test_array_support.py",
+   "sha256": "fbe84d754eec629ea943cc95993d68360c29df2daa0525726fcaca865ae14b5e",
+   "bytes": 15207,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "engineering/test_array_tile.py",
+   "sha256": "802d6d757a319b4cfeb30446898ecc2afb549b2eef48b923ddac4e304f44ee75",
+   "bytes": 8851,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/__init__.py",
+   "sha256": "ac1be5c23c2c7558c6e8d9e0fd5f1065cb2a5c72cbea664ac2407015349e1ecb",
+   "bytes": 74,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/flexible_environment.py",
+   "sha256": "ce79f33171ab39d1aecb461d2594ad1c3eb29425f3efdc55c96d1a6e2c33db7b",
+   "bytes": 9452,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/ephemeris.json",
+   "sha256": "905f5871e894f47eb5d292cf09de6c0ab90897bed36ce95911222077e9f4af9e",
+   "bytes": 844,
+   "terluna_commit": "0800daaf",
+   "terluna_sha256": "90fde7cb6142e5d4d8082270a978ba2f8f47baaefab0e8d1cf82ec6f07a27222",
+   "modified": "the storage field names protection/sources and the restorer protection/fetch_inputs.py, where Terluna's named research/runs/solar_shield_array/inputs; the kernel's name, URL, size, sha256, MD5, reference, credit and coverage unchanged"
+  },
+  {
+   "path": "protection/dynamics/ephemeris.py",
+   "sha256": "f02178bff24fb942b307b6f2d69ad758ea8ccff18d465297cb6847e0173608ad",
+   "bytes": 5753,
+   "terluna_commit": "0800daaf",
+   "terluna_sha256": "9a162c3acf63a844284eb61b444a7d34f1447b5182d254d3e87616516f8748d9",
+   "modified": "DEFAULT_KERNEL is ROOT / 'protection/sources/de440s.bsp', where Terluna's was ROOT / 'research/runs/solar_shield_array/inputs/de440s.bsp': ROOT, parents[2] of the file, is python/ here and Terluna's root there; nothing else changed"
+  },
+  {
+   "path": "protection/dynamics/flexible_fleet.py",
+   "sha256": "516bb895e63c89aecf2b72e9a3c4f648aeef22a11022f44665cd05e6d2594fe8",
+   "bytes": 26349,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/flexible_optics.py",
+   "sha256": "3eeec9a3ed09300322142f019b92130274a0be09d04788405fa0487a656438f3",
+   "bytes": 22643,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/model.py",
+   "sha256": "01c9191588037ab4f42bac38dc4d5bd99e57427d37fa75cd672120e32b53733a",
+   "bytes": 4879,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/optical.py",
+   "sha256": "06a13ae9f24834876edbc12b513deaa5e3735f02f8249eb57c8996d74ce00b56",
+   "bytes": 5085,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/test_dynamics.py",
+   "sha256": "9521ee63948d18a3ac6f71ca8c6f229128cfb631d53c72cec2e9945945e1bc34",
+   "bytes": 8277,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/test_flexible_environment.py",
+   "sha256": "92c175a2c681b514fbdb82d7a6ef2151c391b05b16bc1fe6b68415fc3a3113e9",
+   "bytes": 7515,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/test_flexible_fleet.py",
+   "sha256": "5f9ed9ac7f72f9608263de864c78f5e1b8e9f202b03e167e9cf82b8936a6b882",
+   "bytes": 12512,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/test_flexible_fleet_energy.py",
+   "sha256": "3aae8ef9e4385d51b081c8c68946fecfe2c948ec4d69ef581b99d885430c0434",
+   "bytes": 8297,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/dynamics/test_flexible_optics.py",
+   "sha256": "e2d55c5234b7884b50e35d8bda430a22f2740512951d51f39ea40c9497f3fb40",
+   "bytes": 13572,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/results/results.json",
+   "sha256": "121b68a0c309c5a0df926f770bc3112b61f9ec185cf6a24070525ce7e1713631",
+   "bytes": 4894,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/spectra/annulus_film.json",
+   "sha256": "328f6698a2f021cf81e55e1c4b7b2a3e64280f3b6d9ec8fac67f4d8008eba630",
+   "bytes": 131690,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/spectra/annulus_film.py",
+   "sha256": "b1875c48b858b227673e864e2f5172a195a23c9507b1b85c3c118f8a86781aa1",
+   "bytes": 11664,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/spectra/short_wave.py",
+   "sha256": "c0b72e9b92e20c85f1c7c97d29cd1b8aaa75e8af08030c1ccf48a9295449414c",
+   "bytes": 8328,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/spectra/stack_short_wave.json",
+   "sha256": "82b094f9724caf9fd68e9cde60fcae4f4eec2d5645b38d452eaa10fc7033e96f",
+   "bytes": 61967,
+   "terluna_commit": "0800daaf"
+  },
+  {
+   "path": "protection/sources/SiO2_Franta.yml",
+   "sha256": "89e3065c48040e9347fb8707371d5528ab45ff4e05be5fd6644658b588ce458e",
+   "bytes": 170309,
+   "source": "Terluna's protection/sources, which Terluna's Git ignores; the bytes its protection/inputs.json records from the refractiveindex.info database (CC0), recorded with their URL, terms and credit in protection/inputs.json"
+  },
+  {
+   "path": "protection/sources/TiO2_Siefke.yml",
+   "sha256": "9b03947949e54cd98f58a989bd031a5fddb1a36a9d9f7fd64d5ff2bd68c2885c",
+   "bytes": 52162,
+   "source": "Terluna's protection/sources, which Terluna's Git ignores; the bytes its protection/inputs.json records from the refractiveindex.info database (CC0), recorded with their URL, terms and credit in protection/inputs.json"
+  },
+  {
+   "path": "illumination/sky/solved_checks.py",
+   "sha256": "5afe8bf87653f7a2ce527b3496739888cf055d9266a969201cfb2e1fa7b4dfe2",
+   "bytes": 13207,
+   "terluna_commit": "33652197"
+  },
+  {
+   "path": "illumination/sky/solved_sky.py",
+   "sha256": "a5f6fb2b9960bf94de4c90f9b1af61310083b07db6f8722767b8655965bfe30f",
+   "bytes": 11393,
+   "terluna_commit": "33652197"
+  },
+  {
+   "path": "atmosphere/middle_atmosphere/run.py",
+   "sha256": "551829d244329d129d33b78eeffc61584f33311e7c5648a62f8e255295258acd",
+   "bytes": 16147,
+   "terluna_commit": "33652197"
   }
  ],
- "checked": "2026-10-17: every other file byte-identical to Terluna 186b294; 2026-10-18: the geography package brought from 186b294 byte for byte (82b4b59), then generalised, its modified files holding both hashes"
+ "checked": "2026-10-17: every other file byte-identical to Terluna 186b294; 2026-10-18: the geography package brought from 186b294 byte for byte (82b4b59), then generalised, its modified files holding both hashes; 2026-11-08: climate/crm/cm1_output.py brought from Terluna bdda5a07 byte for byte, and its test with one check adapted; 2026-11-11: climate/gcm/surface_gust.py and surface_similarity.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-11: atmosphere/rain/drops.py, sources.json and the licence and Gunn-Kinzer fall speeds of its vendored rainprops brought from Terluna 39c5ee04 byte for byte, and breakup.py, fall_law.py and three tests brought from it and changed as their entries record; 2026-11-11: climate/gcm/rain_drops.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-11: climate/gcm/levels.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-16: climate/gcm/year_files.py and climate/crm/gcm_site.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-29: the orbital shield array's core brought from Terluna 0800daaf, 23 files byte for byte (engineering/array_flexible.py, array_support.py, array_tile.py, flexible_sources.json and their three tests; protection/dynamics/__init__.py, flexible_fleet.py, flexible_optics.py, flexible_environment.py, model.py, optical.py and five tests; protection/spectra/annulus_film.py, short_wave.py, annulus_film.json and stack_short_wave.json; protection/results/results.json), protection/dynamics/ephemeris.py and ephemeris.json changed as their entries record, and the two CC0 optical-constant files of protection/sources from Terluna's input copy, byte for byte; 2026-11-30: climate/gcm/pbl_scheme.py and its two tests brought from Terluna 0800daaf and changed as their entries record, the copy returning every number of Terluna's module to the bit on Terluna's 24 test columns at both mixing lengths that day; 2026-12-05: climate/gcm/plasim_longwave.py and its test, from 186b294, changed as their entries record; 2026-12-06: the same two files changed again as their entries record, for the exponent of the longwave correction's rows; 2026-12-10: the curved-air ledger's chain brought from Terluna 33652197 (domain/climate): climate/gcm/twilight.py, illumination/surface_light/model.py and illumination/sky/solved_optics.py changed as their entries record, and illumination/sky/solved_checks.py, illumination/sky/solved_sky.py, atmosphere/middle_atmosphere/run.py and climate/tests/test_twilight.py byte for byte"
 }

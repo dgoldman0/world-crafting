@@ -1,0 +1,92 @@
+--- a/plasim/src/radmod.f90
++++ b/plasim/src/radmod.f90
+@@ -141,4 +141,9 @@
+       real :: lwct(NLEV+1) = 0.0 ! Terluna: the temperatures they are given at
+       integer :: nlwcexp = 4     ! Lab: its rows scale as (T/T_ref)**nlwcexp (radmod_nl); 0 holds them fixed
++! Offline mixed-phase study. The column driver selects the treatment.
++! 0 uses ticeopt, 1 diagnoses the phase, 2 takes the supplied frozen fraction.
++! A positive supplied radius (micrometres) replaces the table in mode 2 only.
++      integer :: phase_trial = 0
++      real :: supplied_ice(NHOR,NLEV) = 0., supplied_radius(NHOR,NLEV) = 0.
+       integer :: niceopt = 0     ! Terluna: ice optics for cold cloud, 1 for cloud colder than ticeopt
+       real :: ticeopt = 235.15   ! Terluna: the temperature below which cloud is ice
+@@ -2800,4 +2805,31 @@
+       end subroutine lw_correction
+
++      subroutine trial_optics(i,k,f,r)
++      use radmod
++      implicit none
++      integer, intent(in) :: i,k
++      real, intent(out) :: f,r
++      real, external :: ice_radius
++      select case (phase_trial)
++      case (0)
++       f=merge(1.,0.,dt(i,k)<ticeopt)
++      case (1)
++! IFS CY48R1, Part IV, eq. 7.6 applied to the whole cloud path in this trial.
++       f=1.-min(1.,max(0.,(dt(i,k)-250.16)/23.))**2
++      case (2)
++       f=supplied_ice(i,k)
++       if (.not.(f>=0. .and. f<=1.)) error stop "cloud ice fraction"
++      case default
++       error stop "cloud phase trial"
++      end select
++      r=0.
++      if (f<=0.) return
++      if (phase_trial==2 .and. supplied_radius(i,k)>0.) then
++       r=supplied_radius(i,k)
++      else
++       r=ice_radius(dt(i,k))*zicerf(k)
++      end if
++      end subroutine trial_optics
++
+       subroutine ice_cloud_sw(jlev,zmu0,zcs,losun,zr1,zr1s,zr2,zt2,zr2s,zt2s)
+       use radmod
+@@ -2820,11 +2852,14 @@
+       real, parameter :: zee(5) = (/7.661e-01, 7.730e-01, 7.865e-01, 8.172e-01, 9.595e-01/)   ! asymmetry: zee + zef r
+       real, parameter :: zef(5) = (/5.851e-04, 5.665e-04, 7.204e-04, 7.463e-04, 1.076e-04/)
+-      real, external :: ice_radius
++      real :: frac, liquid(6)
+       integer :: jhor, jb
+       real :: zre, zwp, ztau, zmu, zrd, ztd, zrf, ztf, zr, zt, zrs, zts
+       do jhor = 1, NHOR
+        if (.not. losun(jhor)) cycle
+-       if (dcc(jhor,jlev) <= 0. .or. dt(jhor,jlev) >= ticeopt) cycle
+-       zre = ice_radius(dt(jhor,jlev))*zicerf(jlev)
++       if (dcc(jhor,jlev) <= 0.) cycle
++       call trial_optics(jhor,jlev,frac,zre)
++       if (frac<=0.) cycle
++! Liquid and ice occupy complementary areas with the same in-cloud path.
++       liquid=(/zr1(jhor),zr1s(jhor),zr2(jhor),zt2(jhor),zr2s(jhor),zt2s(jhor)/)
+        zwp = min(1000.,1000.*dql(jhor,jlev)*dp(jhor)/ga*dsigma(jlev)*zicewf(jlev))
+        ztau = zwp*(zea+zeb/zre)
+@@ -2848,4 +2883,12 @@
+        zr2(jhor) = zcs(jhor)*zr+(1.-zcs(jhor))*zrs
+        zt2(jhor) = zcs(jhor)*zt+(1.-zcs(jhor))*zts
++       if (frac<1.) then
++        zr1(jhor)=(1.-frac)*liquid(1)+frac*zr1(jhor)
++        zr1s(jhor)=(1.-frac)*liquid(2)+frac*zr1s(jhor)
++        zr2(jhor)=(1.-frac)*liquid(3)+frac*zr2(jhor)
++        zt2(jhor)=(1.-frac)*liquid(4)+frac*zt2(jhor)
++        zr2s(jhor)=(1.-frac)*liquid(5)+frac*zr2s(jhor)
++        zt2s(jhor)=(1.-frac)*liquid(6)+frac*zt2s(jhor)
++       endif
+       enddo
+       return
+@@ -2862,11 +2905,12 @@
+       integer, intent(in) :: jlev
+       real, intent(inout) :: ztaucc(NHOR)
+-      real, external :: ice_radius
+       integer :: jhor
+-      real :: zwp
++      real :: zwp, frac, zre, ice_trans
+       do jhor = 1, NHOR
+-       if (dt(jhor,jlev) >= ticeopt) cycle
++       call trial_optics(jhor,jlev,frac,zre)
++       if (frac<=0.) cycle
+        zwp = 1000.*dql(jhor,jlev)*dp(jhor)/ga*dsigma(jlev)*zicewf(jlev)
+-       ztaucc(jhor) = 1.-dcc(jhor,jlev)*(1.-exp(-1.66*(0.005+1./(ice_radius(dt(jhor,jlev))*zicerf(jlev)))*zwp))
++       ice_trans = 1.-dcc(jhor,jlev)*(1.-exp(-1.66*(0.005+1./zre)*zwp))
++       ztaucc(jhor) = (1.-frac)*ztaucc(jhor)+frac*ice_trans
+       enddo
+       return

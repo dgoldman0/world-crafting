@@ -1,0 +1,23 @@
+--- a/src/module_mp_nssl_2mom.F
++++ b/src/module_mp_nssl_2mom.F
+@@ -8610,6 +8610,20 @@
+       DO il = l1,l2
+       IF ( lz(il) < 1 .and. ln(il) > 1 ) THEN
+       do mgs = 1,ngscnt
++! Lab study of two moments with graupel and no hail. A number cutoff cannot evaporate mass.
++        IF (ipconc0 == 5 .and. lhl == 0 .and. qx(mgs,il) > 0.0) THEN
++          IF (qx(mgs,il) < qxmin(il)) THEN
++! Exclude the trace from the fall-speed calculation. Keep it in the stored condensate.
++            qx(mgs,il) = 0.0
++            cx(mgs,il) = 0.0
++          ELSEIF (cx(mgs,il) <= cxmin) THEN
++! Lower bound in particles/m3 from dry air density, reference particle density and maximum volume.
++            cx(mgs,il) = MAX(NEAREST(cxmin,1.0), &
++     &           rho0(mgs)*qx(mgs,il)/(xdn0(il)*xvmx(il)))
++            an(igs(mgs),jgs,kgs(mgs),ln(il)) = cx(mgs,il)
++          ENDIF
++          CYCLE
++        ENDIF
+         IF ( cx(mgs,il) <= cxmin .or. qx(mgs,il) < qxmin(il) ) THEN
+           cx(mgs,il) = 0.0
+           an(igs(mgs),jgs,kgs(mgs),lv) = an(igs(mgs),jgs,kgs(mgs),lv) + an(igs(mgs),jgs,kgs(mgs),il)

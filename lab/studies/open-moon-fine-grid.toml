@@ -1,0 +1,24 @@
+# The fine-grid test: the coupling study's raining sea box repeated on a 2 km grid (lab/design/gap_series.md, sections
+# 12 and 13). At 6 km `sea_imposed` holds its lowest cloud at 9.3 km, while a parcel lifted dry-adiabatically from its
+# surface air saturates near 5 km under the Moon's gravity, and the fine box tests whether a 6 km grid lifts surface air
+# to that level. The study extends `open-moon-couplings` (lab/design/world_spec.md, rule 8): it inherits that study's
+# five boxes with their settings and hashes and adds one case, which changes the imposed box in its grid alone. Draft
+# schema 0; written and checked by the lab's commands, run at the author's word.
+
+schema = "worldlab.study/0"
+id = "open-moon-fine-grid"
+extends = "open-moon-couplings"
+
+[crm.sea_imposed_2km]
+extends = "sea_imposed"
+purpose = "the imposed sea box on a 2 km grid over the same 192 km square: 96 x 96 columns and a third of the time step, with every other setting the imposed box's"
+
+[crm.sea_imposed_2km.set]
+"columns" = { nx = 96, ny = 96 }                 # nine times the imposed box's columns
+"scaled_length.column_target_m" = 2000.0         # stated as it applies (rule 9), where the imposed box takes the
+                                                 # defaults' 6,000 m scaled to 6,000.03 m: the square's side is
+                                                 # 192.000 km here and 192.001 km there
+"scaled_time.time_step_s" = 13.333333333333334   # 40/3 s, a third of the defaults' 40 s. CM1 starts from this step,
+                                                 # adapts it up to twice this value within its Courant limit
+                                                 # (adapt_dt = 1) and shortens a step to end on each output, restart
+                                                 # and statistic, so the intervals need no whole number of steps

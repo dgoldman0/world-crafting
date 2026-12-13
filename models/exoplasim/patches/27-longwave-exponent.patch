@@ -1,0 +1,57 @@
+--- a/plasim/src/radmod.f90
++++ b/plasim/src/radmod.f90
+@@ -139,6 +139,7 @@
+       real :: lwcl(NLEV+1) = 0.0 ! Terluna: the longwave by height, extra escape of each layer over land
+       real :: lwcs(NLEV+1) = 0.0 ! Terluna: the same over sea
+       real :: lwct(NLEV+1) = 0.0 ! Terluna: the temperatures they are given at
++      integer :: nlwcexp = 4     ! Lab: its rows scale as (T/T_ref)**nlwcexp (radmod_nl); 0 holds them fixed
+       integer :: niceopt = 0     ! Terluna: ice optics for cold cloud, 1 for cloud colder than ticeopt
+       real :: ticeopt = 235.15   ! Terluna: the temperature below which cloud is ice
+       real :: zicew(4) = (/0.6164, 0.2283, 0.0811, 0.0742/) ! world-crafting: ice bands 2-5 in band 2, patch 10's
+@@ -656,6 +657,7 @@
+      &               ,ntwlclear,ntwlzero
+       namelist/radmod_nl/precyears,precstep0 ! Lab: the equinox's regression
+       namelist/radmod_nl/zicewf,zicerf ! Lab: the cold cloud's factors
++      namelist/radmod_nl/nlwcexp ! Lab: the exponent of the longwave by height
+      namelist/aero_nl/l_source,l_bulk,apart,rhop,fcoeff,l_aerorad,aerofile
+ !
+ !     namelist parameter:
+@@ -807,6 +809,9 @@
+          if (minval(zicewf) < 0.0 .or. minval(zicerf) <= 0.0) then   ! Lab
+             call mpabort('radmod_nl: ZICEWF is 0 or more, ZICERF more than 0')
+          endif
++         if (nlwcexp < 0 .or. nlwcexp > 4) then   ! Lab
++            call mpabort('radmod_nl: NLWCEXP is an integer from 0 to 4')
++         endif
+ 
+          if ((necham.eq.1).and.(necham6.eq.1)) necham=0 !necham6 overrides necham
+       endif ! (mypid==NROOT)
+@@ -870,6 +875,7 @@
+       call mpbcrn(zmlunar,3)
+       call mpbci(ntwilw)
+       call mpbci(nlwcorr)
++      call mpbci(nlwcexp) ! Lab: the exponent of the longwave by height
+       call mpbci(niceopt)
+       call mpbcr(ticeopt)
+       call mpbcrn(zicew,4)
+@@ -2774,15 +2780,18 @@
+ !     escape to space, fitted over land and over sea to the correlated-k model, scaled with its own
+ !     temperature to the fourth power and carried up to the top as upward flux (negative in PlaSim)
+ !
++!     Lab: the power is nlwcexp (radmod_nl), Terluna's 4 by default; with 0 each row's escape is the value
++!     lwcorr.dat states, whatever the layer's temperature. twilight_lw keeps its fourth power.
++!
+       integer :: jhor, jlev
+       real :: zsum, zland
+       do jhor = 1, NHOR
+        zland = dls(jhor)
+-       zsum = (zland*lwcl(NLEP) + (1.-zland)*lwcs(NLEP)) * (dt(jhor,NLEP) / lwct(NLEP))**4
++       zsum = (zland*lwcl(NLEP) + (1.-zland)*lwcs(NLEP)) * (dt(jhor,NLEP) / lwct(NLEP))**nlwcexp
+        dftu(jhor,NLEP) = dftu(jhor,NLEP) - zsum
+        dlwfl(jhor,NLEP) = dlwfl(jhor,NLEP) - zsum
+        do jlev = NLEV, 1, -1
+-        zsum = zsum + (zland*lwcl(jlev) + (1.-zland)*lwcs(jlev)) * (dt(jhor,jlev) / lwct(jlev))**4
++        zsum = zsum + (zland*lwcl(jlev) + (1.-zland)*lwcs(jlev)) * (dt(jhor,jlev) / lwct(jlev))**nlwcexp
+         dftu(jhor,jlev) = dftu(jhor,jlev) - zsum
+         dlwfl(jhor,jlev) = dlwfl(jhor,jlev) - zsum
+        enddo

@@ -1,0 +1,492 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "patch 22 of ExoPlaSim's series, the dynamics on the physics' step (defect log A14): its identity at the default, the air's and the ground's steps read from the model with it on and off, its stability over short runs, and the column's step-for-step replay with it on, by rules fixed before each ran",
+ "made": "2026-11-29",
+ "made_by": "scratch scripts on the research drive (/media/projectspace/world-crafting-research/tmp/lab-clocks/verify/) that wrote the runs with worldlab.exoplasim.write_run at first-run calibrations, ran the store's builds of the series of 21 and of 22 at T21, ten levels and two processes, and read plasim_column, plasim_output and plasim_diag with python/climate/gcm/plasim_column.py; the suite repeats V1 and V3 on Earth's control (lab/tests/test_dynamics_step.py) and the column's replay with the fix on (lab/tests/test_plasim_column.py)",
+ "evidence": "test runs from cold starts: code paths and the model clocks, no climate",
+ "rules": "Rules of patch 22's verification runs, fixed 2026-11-29 08:09 EST before any run. All runs: T21, ten levels, two\nMPI processes, OMP_NUM_THREADS=1, nice 10, the lab's writer and builds (lab/worldlab), Calibrations.identity() unless\nstated. \"Build 21\" is the series of 21 at 2 ranks, \"build 22\" the series of 22. Folder \"21\" is what the writer\nwrites for the series of 21 (no NDYNSTEP); folder \"22/0\" for the series of 22 at its default (NDYNSTEP 0); folder\n\"22/1\" for the series of 22 with dynamics_step \"physics\" (NDYNSTEP 1).\n\nV1  Identity at the default, Earth's control. Cold start, 144 steps (three model days, output every 48 steps). Runs:\n    folder 21 under build 21; folder 21 under build 22; folder 22/0 under build 22. PASS iff plasim_output and\n    plasim_status (the restart) are byte for byte the same in all three.\nV2  Identity at the default, the Open Moon over its own surface (geography from the store), design settings at\n    first-run calibrations. Cold start, 1,430 steps (one model day). Same three runs and same rule as V1.\nV3  The air's step and the ground's step read from the model, Earth's control and the Open Moon. Earth: 48 steps from\n    a cold start, then 3 steps from its restart with NCOLDUMP 3; Moon: 96 steps, then 3 with NCOLDUMP 3; each under\n    folder 22/0 and folder 22/1 (the spin under the same setting as its dump). From the dump:\n    - ww = median of dqdt*ps/(gqdt*psurf) over levels of columns the humidity fixer left alone (|dqdt| > 1e-9);\n    - the air's step = (q after - q before) / (2*(gqdt*ww*psurf/ps - dqdt)) over the levels where the fixer changed\n      q by more than 1e-12 kg/kg and the fixer's rate exceeds 1e-6 of |dqdt|; its median over them.\n    - the ground's step = (ts after - ts before) * 1030*4180*mld / (shfl + lhfl + net solar + net thermal at the\n      ground) over ice-free sea points whose ts stays above 272 K and whose net flux exceeds 1 W/m2; its median.\n    PASS iff, under 22/1, the air's median step lies within 1e-6 (relative) of 1,800 s and within 1e-6 of the ground's\n    median step; under 22/0, the air's median lies within 1e-6 of sidereal_day/ntspd as derive.calendar gives it\n    (1,795.068 s on Earth, 1,650.763 s on the Moon); the ground's median lies within 1e-4 of 1,800 s under both;\n    and plasim_diag prints the same dynamics and physics steps (to 0.001 s).\nV4  Stability with the dynamics on the physics' step. Earth's control: 30 model days (1,440 steps) from a cold start\n    under 22/1 and 22/0. The Open Moon: two model days (2,860 steps) from a cold start under 22/1 and 22/0. PASS iff\n    each 22/1 run completes without PlaSim's abort message or MPI_ABORT, every field of its last output is finite,\n    and its largest wind speed, sqrt(u^2 + v^2) over every level and grid point of codes 248 and 249 (the winds the\n    physics sees, written by patch 21's NCOLFORCE, which these runs switch on and which leaves the state as it was),\n    stays below the advective limit a/(N dt), derive.advective_limit_wind_m_s at the world radius, N 21 and dt 1,800 s,\n    at every output (about 169 m/s on Earth, 45.96 m/s on the Moon). The\n    difference from the 22/0 twin is reported, with no pass rule.\nV5  The column's replay step by step (part a) with the fix on, the Open Moon: the run of V3 (Moon, 22/1, its 96-step\n    restart and 3 dumped steps, first-run calibrations); the column built from the series of 22 and given each step's\n    state at rows 1, 17, 24 and 32. PASS iff every field of every part matches the GCM's dump bit for bit at every grid\n    point of those rows, and the column told the wrong clock (ndynclock 0) differs in gqdt at one row at least.\nBudget: at most 30 four-thread minutes in all (120 thread-minutes), each run's wall time and threads logged.\nAmended before any run, 2026-11-29 08:09 EST: V4's wind read from codes 248/249 in place of the spectral output.\nAmended before any run, 2026-11-29 08:10 EST: V4's limit named by its formula; Earth's about 169 m/s.\n\nV3b, fixed 2026-11-29 08:16 EST after V3's ground reading failed and before this reading was computed. V3 read the\n    sea's surface temperature as the slab sea's after the step; PlaSim's skin scheme (icemod, ntskin 1, skintemp) sets\n    an open-water point's surface temperature to the slab sea's temperature before oceanstep runs, so the surface\n    temperature written in a step's part 2 is the sea's after the step before. V3b reads the ground's step from the\n    same dumps as (ts in part 2 of step n+1 - ts in part 2 of step n) * 1030 * 4180 * mld / (the net heat flux into\n    the ground in part 2 of step n), over ice-free sea points (land mask 0, ts above 272 K at both steps, |net| above\n    1 W/m2). PASS iff its median lies within 1e-4 of 1,800 s under both settings and, under 22/1, within 1e-4 of the\n    air's median step. V3's air and diagnostic parts stand as V3 recorded them.\nV4 note, 2026-11-29 08:25 EST, after the runs: v4.py tested every output's fields where the rule names the last output; the Moon's last outputs are finite under both settings, and one record of code 52 at step 1,286 holds non-finite values under both. Verdict by the rule as written: PASS for the Moon and Earth.\n",
+ "runs": [
+  {
+   "run": "V1 earth folder 21 build 21",
+   "steps": 144,
+   "processes": 2,
+   "seconds": 6.4,
+   "at": "2026-11-29 08:11:31"
+  },
+  {
+   "run": "V1 earth folder 21 build 22",
+   "steps": 144,
+   "processes": 2,
+   "seconds": 3.9,
+   "at": "2026-11-29 08:11:35"
+  },
+  {
+   "run": "V1 earth folder 22-0 build 22",
+   "steps": 144,
+   "processes": 2,
+   "seconds": 3.6,
+   "at": "2026-11-29 08:11:39"
+  },
+  {
+   "run": "V1 moon folder 21 build 21",
+   "steps": 1430,
+   "processes": 2,
+   "seconds": 33.4,
+   "at": "2026-11-29 08:13:23"
+  },
+  {
+   "run": "V1 moon folder 21 build 22",
+   "steps": 1430,
+   "processes": 2,
+   "seconds": 47.2,
+   "at": "2026-11-29 08:14:10"
+  },
+  {
+   "run": "V1 moon folder 22-0 build 22",
+   "steps": 1430,
+   "processes": 2,
+   "seconds": 35.7,
+   "at": "2026-11-29 08:14:45"
+  },
+  {
+   "run": "V3 earth plasim spin",
+   "steps": 48,
+   "processes": 2,
+   "seconds": 3.7,
+   "at": "2026-11-29 08:15:04"
+  },
+  {
+   "run": "V3 earth plasim steps",
+   "steps": 3,
+   "processes": 2,
+   "seconds": 0.8,
+   "at": "2026-11-29 08:15:05"
+  },
+  {
+   "run": "V3 earth physics spin",
+   "steps": 48,
+   "processes": 2,
+   "seconds": 1.8,
+   "at": "2026-11-29 08:15:07"
+  },
+  {
+   "run": "V3 earth physics steps",
+   "steps": 3,
+   "processes": 2,
+   "seconds": 0.8,
+   "at": "2026-11-29 08:15:08"
+  },
+  {
+   "run": "V3 moon plasim spin",
+   "steps": 96,
+   "processes": 2,
+   "seconds": 4.5,
+   "at": "2026-11-29 08:17:47"
+  },
+  {
+   "run": "V3 moon plasim steps",
+   "steps": 3,
+   "processes": 2,
+   "seconds": 0.8,
+   "at": "2026-11-29 08:17:48"
+  },
+  {
+   "run": "V3 moon physics spin",
+   "steps": 96,
+   "processes": 2,
+   "seconds": 2.7,
+   "at": "2026-11-29 08:17:51"
+  },
+  {
+   "run": "V3 moon physics steps",
+   "steps": 3,
+   "processes": 2,
+   "seconds": 0.6,
+   "at": "2026-11-29 08:17:51"
+  },
+  {
+   "run": "V3 moon plasim spin",
+   "steps": 96,
+   "processes": 2,
+   "seconds": 4.8,
+   "at": "2026-11-29 08:19:20"
+  },
+  {
+   "run": "V3 moon plasim steps",
+   "steps": 3,
+   "processes": 2,
+   "seconds": 0.8,
+   "at": "2026-11-29 08:19:21"
+  },
+  {
+   "run": "V3 moon physics spin",
+   "steps": 96,
+   "processes": 2,
+   "seconds": 2.8,
+   "at": "2026-11-29 08:19:24"
+  },
+  {
+   "run": "V3 moon physics steps",
+   "steps": 3,
+   "processes": 2,
+   "seconds": 0.8,
+   "at": "2026-11-29 08:19:25"
+  },
+  {
+   "run": "V4 earth physics",
+   "steps": 1440,
+   "processes": 2,
+   "seconds": 32.7,
+   "at": "2026-11-29 08:20:34"
+  },
+  {
+   "run": "V4 earth plasim",
+   "steps": 1440,
+   "processes": 2,
+   "seconds": 34.3,
+   "at": "2026-11-29 08:21:08"
+  },
+  {
+   "run": "V4 moon physics",
+   "steps": 2860,
+   "processes": 2,
+   "seconds": 80.9,
+   "at": "2026-11-29 08:23:44"
+  },
+  {
+   "run": "V4 moon plasim",
+   "steps": 2860,
+   "processes": 2,
+   "seconds": 65.1,
+   "at": "2026-11-29 08:24:49"
+  },
+  {
+   "run": "V5 column row 1 ",
+   "steps": null,
+   "processes": 1,
+   "seconds": 0.0,
+   "at": "2026-11-29 08:26:18"
+  },
+  {
+   "run": "V5 column row 17 ",
+   "steps": null,
+   "processes": 1,
+   "seconds": 0.0,
+   "at": "2026-11-29 08:26:18"
+  },
+  {
+   "run": "V5 column row 24 ",
+   "steps": null,
+   "processes": 1,
+   "seconds": 0.0,
+   "at": "2026-11-29 08:26:18"
+  },
+  {
+   "run": "V5 column row 32 ",
+   "steps": null,
+   "processes": 1,
+   "seconds": 0.0,
+   "at": "2026-11-29 08:26:18"
+  },
+  {
+   "run": "V5 column row 1 wrong-",
+   "steps": null,
+   "processes": 1,
+   "seconds": 0.0,
+   "at": "2026-11-29 08:26:18"
+  },
+  {
+   "run": "V5 column row 17 wrong-",
+   "steps": null,
+   "processes": 1,
+   "seconds": 0.0,
+   "at": "2026-11-29 08:26:18"
+  },
+  {
+   "run": "V5 column row 24 wrong-",
+   "steps": null,
+   "processes": 1,
+   "seconds": 0.0,
+   "at": "2026-11-29 08:26:18"
+  },
+  {
+   "run": "V5 column row 32 wrong-",
+   "steps": null,
+   "processes": 1,
+   "seconds": 0.0,
+   "at": "2026-11-29 08:26:18"
+  }
+ ],
+ "cost": {
+  "thread_seconds": 736,
+  "four_thread_minutes": 3.1
+ },
+ "results": {
+  "V1": {
+   "verdict": "PASS",
+   "output_and_restart_sha256": [
+    "1f27a25c8d4a40b7e078e009f5c9864afb8a04e7ade8bde950c4c208f2b2a623",
+    "7c65fbf4d33c199b228b63e2d361e7e0f792a3298f009fd35dfcbca6ba0f0e46"
+   ],
+   "runs": [
+    "21-under-21",
+    "21-under-22",
+    "22-0-under-22"
+   ]
+  },
+  "V2": {
+   "verdict": "PASS",
+   "output_and_restart_sha256": [
+    "203c7fc9b2b5bff0aef15da7597a554e336d6a62beff962b9f33fa420ebbd89d",
+    "c5fe7fe89c56ac0fe366f6e1dbf16e0772119d792721f4f626699d47530775d3"
+   ],
+   "runs": [
+    "21-under-21",
+    "21-under-22",
+    "22-0-under-22"
+   ]
+  },
+  "V3 earth": {
+   "verdict": "FAIL",
+   "checks": {
+    "physics air = 1800": true,
+    "physics air = ground": false,
+    "plasim air = sidereal/ntspd": true,
+    "ground = 1800 (plasim)": false,
+    "ground = 1800 (physics)": false,
+    "diag": true
+   },
+   "expected_s": {
+    "plasim": 1795.0684931506848,
+    "physics": 1800.0
+   },
+   "by_setting": {
+    "plasim": {
+     "ww": [
+      7.292183802403529e-05,
+      7.292183802403529e-05,
+      7.292183802403529e-05
+     ],
+     "air_median": 1795.0684931506848,
+     "air_points": 36012,
+     "air_spread": 2.2662605125844948e-10,
+     "ground_median": 1779.676071898742,
+     "ground_points": 3495,
+     "diag": {
+      "dynamics_s": 1795.068,
+      "physics_s": 1800.0,
+      "sidereal_s": 86163.3,
+      "solar_s": 86400.0,
+      "steps": 48.0
+     },
+     "nstep": [
+      17616,
+      17617,
+      17618
+     ]
+    },
+    "physics": {
+     "ww": [
+      7.292183802403529e-05,
+      7.292183802403529e-05,
+      7.292183802403529e-05
+     ],
+     "air_median": 1800.0000000000002,
+     "air_points": 36393,
+     "air_spread": 2.188944581149599e-10,
+     "ground_median": 1781.6800739148791,
+     "ground_points": 3495,
+     "diag": {
+      "dynamics_s": 1800.0,
+      "physics_s": 1800.0,
+      "sidereal_s": 86163.3,
+      "solar_s": 86400.0,
+      "steps": 48.0
+     },
+     "nstep": [
+      17616,
+      17617,
+      17618
+     ]
+    }
+   },
+   "note": "the ground's reading of V3 took the sea's surface temperature after the step as the slab sea's; PlaSim's skin scheme writes the sea's temperature from before the step, and V3b reads it so"
+  },
+  "V3b earth": {
+   "verdict": "PASS",
+   "checks": {
+    "ground plasim = 1800": true,
+    "ground physics = 1800": true,
+    "physics air = ground": true
+   },
+   "by_setting": {
+    "plasim": {
+     "median": 1800.000000000208,
+     "points": 2329,
+     "q": [
+      0.0,
+      1799.9999999187899,
+      1800.0000000413838,
+      1800.0000002398597
+     ]
+    },
+    "physics": {
+     "median": 1799.999999999762,
+     "points": 2329,
+     "q": [
+      0.0,
+      1799.9999999232516,
+      1800.000000039949,
+      1800.0000003273337
+     ]
+    }
+   }
+  },
+  "V3 moon": {
+   "verdict": "FAIL",
+   "checks": {
+    "physics air = 1800": true,
+    "physics air = ground": false,
+    "plasim air = sidereal/ntspd": true,
+    "ground = 1800 (plasim)": false,
+    "ground = 1800 (physics)": false,
+    "diag": true
+   },
+   "expected_s": {
+    "plasim": 1650.7632939860137,
+    "physics": 1800.0
+   },
+   "by_setting": {
+    "plasim": {
+     "ww": [
+      2.661699527215245e-06,
+      2.661699527215245e-06,
+      2.661699527215245e-06
+     ],
+     "air_median": 1650.7632939860137,
+     "air_points": 26020,
+     "air_spread": 2.0609769446622295e-10,
+     "ground_median": 0.0,
+     "ground_points": 574,
+     "diag": {
+      "dynamics_s": 1650.763,
+      "physics_s": 1800.0,
+      "sidereal_s": 2360591.5,
+      "solar_s": 2575190.7,
+      "steps": 1430.0
+     },
+     "nstep": [
+      672,
+      673,
+      674
+     ]
+    },
+    "physics": {
+     "ww": [
+      2.661699527215245e-06,
+      2.661699527215245e-06,
+      2.661699527215245e-06
+     ],
+     "air_median": 1800.0,
+     "air_points": 30143,
+     "air_spread": 2.256734799033211e-10,
+     "ground_median": 0.0,
+     "ground_points": 536,
+     "diag": {
+      "dynamics_s": 1800.0,
+      "physics_s": 1800.0,
+      "sidereal_s": 2360591.5,
+      "solar_s": 2575190.7,
+      "steps": 1430.0
+     },
+     "nstep": [
+      672,
+      673,
+      674
+     ]
+    }
+   },
+   "note": "the ground's reading of V3 took the sea's surface temperature after the step as the slab sea's; PlaSim's skin scheme writes the sea's temperature from before the step, and V3b reads it so"
+  },
+  "V3b moon": {
+   "verdict": "FAIL",
+   "checks": {
+    "ground plasim = 1800": false,
+    "ground physics = 1800": false,
+    "physics air = ground": false
+   },
+   "by_setting": {
+    "plasim": {
+     "median": 0.0,
+     "points": 385,
+     "q": [
+      -3680519.8491495787,
+      -249884.70801563506,
+      0.0,
+      3375106.5316813113
+     ]
+    },
+    "physics": {
+     "median": 0.0,
+     "points": 362,
+     "q": [
+      -517412.40690212004,
+      0.0,
+      40013.40670798519,
+      5858053.174129982
+     ]
+    }
+   },
+   "note": "after 96 steps from a cold start every lunar sea point is ice-covered, its surface at 273.16 K or colder, so the reading finds no open water"
+  },
+  "V4 earth": {
+   "verdict": "PASS",
+   "advective_limit_m_s": 168.54497354497354,
+   "by_setting": {
+    "physics": {
+     "largest_wind_m_s": 73.92,
+     "outputs": 30,
+     "global_mean_ts_last_k": 285.12636471788136,
+     "seconds": 32.7
+    },
+    "plasim": {
+     "largest_wind_m_s": 75.78,
+     "outputs": 30,
+     "global_mean_ts_last_k": 284.93825977713044,
+     "seconds": 34.3
+    }
+   }
+  },
+  "V4 moon": {
+   "verdict": "PASS",
+   "advective_limit_m_s": 45.96296296296296,
+   "by_setting": {
+    "physics": {
+     "largest_wind_m_s": 27.74,
+     "outputs": 20,
+     "global_mean_ts_last_k": 249.03128712781694,
+     "seconds": 80.9
+    },
+    "plasim": {
+     "largest_wind_m_s": 27.4,
+     "outputs": 20,
+     "global_mean_ts_last_k": 248.55111501519102,
+     "seconds": 65.1
+    }
+   },
+   "note": "the scratch script tested every output's fields where the rule names the last output's; the last outputs are finite under both settings, and one record of the Sun's declination (code 52) at step 1,286 holds a NaN in one of its two values under both; by the rule as written, PASS"
+  },
+  "V5": {
+   "verdict": "PASS",
+   "rows_bit_for_bit": [
+    1,
+    17,
+    24,
+    32
+   ],
+   "wrong_clock_fields": [
+    "gqdt"
+   ]
+  }
+ }
+}

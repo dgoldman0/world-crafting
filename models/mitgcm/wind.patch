@@ -1,0 +1,24 @@
+--- a/pkg/ggl90/ggl90_calc.F
++++ b/pkg/ggl90/ggl90_calc.F
+@@ -102,4 +102,7 @@
+       _RL deltaTloc
+       _RL explDissFac, implDissFac
++      _RL wind2(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
++      COMMON /SEA_WIND/ wind2
++      SAVE /SEA_WIND/
+       _RL uStarSquare  (1-OLx:sNx+OLx,1-OLy:sNy+OLy)
+       _RL verticalShear(1-OLx:sNx+OLx,1-OLy:sNy+OLy)
+@@ -787,10 +790,7 @@
+        DO j=jMin,jMax
+         DO i=iMin,iMax
+-C     estimate friction velocity uStar from surface forcing
+-         uStarSquare(i,j) =
+-     &     ( .5 _d 0*( surfaceForcingU(i,  j,  bi,bj)
+-     &               + surfaceForcingU(i+1,j,  bi,bj) ) )**2
+-     &   + ( .5 _d 0*( surfaceForcingV(i,  j,  bi,bj)
+-     &               + surfaceForcingV(i,  j+1,bi,bj) ) )**2
++C     Cell-centred wind power before face interpolation or
++C     masking at land and basin walls. The square root follows.
++         uStarSquare(i,j) = wind2(i,j,bi,bj)
+         ENDDO
+        ENDDO

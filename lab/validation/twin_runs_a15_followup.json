@@ -1,0 +1,3731 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the follow-up to the twin runs for A14 and A15 (lab/validation/twin_runs_a14_a15.json): runs that give patch 23's fix to one part of the damping at a time, and the baseline and the run with the fix carried to year 30, read under rules fixed before the runs",
+ "made": "2026-11-30",
+ "made_by": "scripts kept on the research drive (agents/twin_runs/scripts: prepare_followup.py, run_twin.sh, reduce.py, reduce_ice.py, readings_followup.py, make_record_followup.py), run on the compute machine from the lab's checkout there at a0117bd on the first runs' build of the series of 23 patches",
+ "evidence": "sensitivity runs of the lab's GCM from one restart; no statement about the Moon's real climate",
+ "rules": "# The twin runs for A14 and A15: rules fixed 2026-11-30, 11:35 EST, before any run\n\nFour runs of the lab's GCM on the Open Moon size the fixes of two defects of ExoPlaSim from one baseline: A14, the\ndynamics stepping the sidereal day's share while the physics steps the solar day's (patch 22, `NDYNSTEP`), and A15,\nthe damping times converted with the 24-hour day into rates of a scaled time that runs on the sidereal day\n(patch 23, `NDAMPTIME`). The author's go-ahead of 30 November 2026 covers the runs. They are sensitivity runs of one\nmodel from one restart: each result is stated with its period and its noise, and none is a statement about the\nMoon's real climate. Whether a fix becomes a default, the registry's thresholds and whether the paper counts A15\nstay the author's decisions.\n\n## The runs\n\n| Run | NDYNSTEP | NDAMPTIME | Writer's switches |\n|---|---|---|---|\n| `base` | 0 | 0 | `dynamics_step = \"plasim\"`, `damping_times = \"plasim\"` |\n| `dyn` | 1 | 0 | `dynamics_step = \"physics\"` |\n| `damp` | 0 | 1 | `damping_times = \"stated\"` |\n| `both` | 1 | 1 | both |\n\n- **Model.** ExoPlaSim 3.4.2 with the lab's series of 23 patches at lab commit `a0117bd`, written by\n  `worldlab.exoplasim.write_run`, built by `worldlab.builds` at T21 on fifteen levels for 4 processes, on the\n  compute machine (gfortran 15.2.0, Open MPI 5.0.10). One build serves the four runs.\n- **Set-up.** The forcing run's recipe (`agents/column_forcing/rules.md` with its amendments, 29 November 2026):\n  the study open-moon's `design` run with Terluna's fifteen levels, the simplified Betts-Miller convection with the\n  depth share 20,000/121,590, the gust by similarity, the rain's evaporation from drop sizes, the twilight's clear\n  share, the longwave correction and the ice optics; Terluna's calibrations of\n  `A28R_301k_design_l15_snow_s938_turned_refit_precession`; Terluna's two turned surface files and `OBLIQ = 1.613`\n  in place of the lab's; the default output, written every 143 steps, ten times a lunar day; the column's forcing and\n  dump off.\n- **Start.** Terluna's `MOST_REST.00049` of that run (sha256 `2754bb66\u2026`), the same file for the four.\n- **Process count and machine.** Every run on 4 processes on the compute machine, at nice 10, since the GCM parts\n  between process counts (the profiling round of 30 November 2026).\n- **Length and segments.** Ten model years, 120 lunar days, in ten segments of 17,160 steps (`N_RUN_STEPS`), each\n  from the status file of the one before. Year y of a run keeps its raw output, restart and diagnostics under\n  `MOST.000yy`, `MOST_REST.000yy` and `MOST_DIAG.000yy`, with the sea's and the ice's output beside them. The\n  segmenting is the same in the four.\n- **Check of the set-up, before the first segment.** The four folders hold the same bytes in every input file but\n  `plasim_namelist`, and their `plasim_namelist` files differ in `NDYNSTEP` and `NDAMPTIME` alone. The recipe's two\n  checks hold: the level set equals Terluna's run's to 1e-12 and the land mask equals it at every grid point. A\n  failure of either stops the work before any run.\n- **Check of the code, before the first segment.** `make check` passes on the compute machine at `a0117bd`. A test\n  that fails because it holds to a compiler's choice is diagnosed and restated; a failure of the model's identity\n  at the default in substance stops the work.\n- **Postprocessing.** Each year's raw output is turned to grid fields on sigma levels by ExoPlaSim's `burn7.x` with\n  Terluna's namelist for that run (`example.nl`: `vtype=s`, `htype=g`, `mean=3`, `netcdf=1`), its code list cut to\n  the codes the lab's series writes, and the lab's gravity and radius.\n\n## Stop conditions\n\n- A run that aborts, or writes a non-finite field, is a finding: its year and message are recorded, the other runs\n  finish, and no setting changes. A time step, a filter or a damping time is changed by no one in this work.\n- A segment that passes 20 minutes of wall time is stopped by its process number and reported (a year took about\n  3 minutes alone on 4 processes).\n- The machine's total load stays at or below 28 with the other work there counted, and its free disk above\n  100 GB; runs start side by side as far as that allows and the rest follow as earlier ones finish.\n\n## Readings\n\nAll are fixed here. The state fields (temperature, vapour, winds, surface pressure) are the model's fields at each\noutput step, ten a lunar day; the rain, the evaporation and the fluxes are means over the 143 steps before it.\n\n1. **Global means**, area-weighted on the Gaussian grid, by lunar day and by model year: surface temperature (ts),\n   rain (pr), evaporation (evap), net radiation at the top (ntr), cloud cover (clt), column vapour (prw), and snow\n   depth (snd) and sea ice cover (sic) where the run holds any.\n2. **The comparison period** is years 6 to 10. The noise of a quantity is s, the standard deviation (n \u2212 1) of\n   `base`'s five yearly values in that period. A run's difference from `base` is the difference of the two\n   five-year means, \u0394.\n   - |\u0394| above 2 s: an effect.\n   - |\u0394| between 1.26 s and 2 s: marginal (1.26 s is two standard errors of a difference of two five-year means\n     whose years vary independently by s).\n   - |\u0394| below 1.26 s: within the noise.\n   Five years give s four degrees of freedom, which the record states beside every verdict.\n3. **Drift and settling.** Each run's yearly means of the global quantities over the ten years. A run counts as\n   settled in a quantity from the first year after which every yearly mean lies within 2 s of the run's own mean\n   over years 6 to 10; the record also gives the change of the least-squares line across years 6 to 10.\n4. **The gap's measures at the turned sea site**, the grid point of row 18, point 56 (`plasim_column.site_point`\n   for `near_side_sea_turned`, confirmed against the run's surface files), composited over the lunar days of the\n   comparison period by the ten outputs of local time, with each output's hour angle from the output's mean solar\n   height (`gcm_site.subsolar_longitude`):\n   - rain by local time (mm/day), the lunar day's mean rain, and the night's share of the rain, the night being\n     the outputs whose hour angle lies at or beyond 90\u00b0 from noon;\n   - surface temperature; the lowest level's temperature, vapour (g/kg) and \u03b8e; the boundary layer's \u03b8e over\n     \u03c3 1.0\u20130.85 (\u03b8e_B); the lower troposphere's saturation \u03b8e over \u03c3 0.85\u20130.50 (\u03b8e*_L); B_L; the excess of the\n     lowest level's \u03b8e over \u03b8e_B; the vapour's fall from the lowest level to the level nearest \u03c3 0.85\n     (`plasim_column.measures`, the gap readings' definitions);\n   - the wind speed at the lowest level and at 10 m.\n   The night means of \u03b8e*_L, \u03b8e_B, B_L and rain are set beside the row \"The GCM, written every 5.5 hours\" of\n   `lab/design/gap_series.md`, section 3, with the difference of cadence stated. Each measure's yearly value, from\n   that year's twelve lunar days, gives its s and its verdict by reading 2.\n5. **The circulation**, over the comparison period: the zonal-mean zonal wind by level and latitude and its\n   largest eastward and westward values; on each of the top two levels, where the Rayleigh friction acts, the\n   root-mean-square wind speed over the globe; and the kinetic energy by total wavenumber from the raw output's\n   spectral vorticity and divergence, on the top two levels and on the levels nearest \u03c3 0.5 and \u03c3 0.85, given as\n   each run's ratio to `base` over wavenumbers 15 to 21 and over all wavenumbers.\n6. **`base` beside Terluna's run**, as context with no verdict: the global means and the sea site's night measures\n   of Terluna's years 45 to 49 beside `base`'s years 6 to 10, and beside what the forcing run found (0.15\u20130.25 K\n   warmer and 15\u201322% more rain in its three lunar days). The lab's series lacks four parts of Terluna's physics\n   (the forcing run's rules, second amendment), so `base` adjusts from Terluna's state toward the lab's GCM.\n7. **Whether the fixes add.** For each quantity of readings 1, 4 and 5, the residual\n   (`both` \u2212 `base`) \u2212 [(`dyn` \u2212 `base`) + (`damp` \u2212 `base`)]. The fixes add in a quantity where the residual stays\n   within 2 s.\n8. **The wind watch.** Each run's largest wind speed over each year's outputs, every level and grid point, with\n   its share of the advective limit of the step, `radius/(truncation \u00d7 step)` = 45.96 m/s\n   (`worldlab.derive.advective_limit_wind_m_s`); the lab's guard warns above a share of 0.9. The winds read are\n   those of the output steps, ten a lunar day, so a peak between outputs stays unseen.\n9. **Cost.** Each segment's wall time, the load found before the runs started, and the output's size.\n\n## Records\n\nRaw output stays on the compute machine under `/media/projectspace/world-crafting-research/agents/twin_runs/`,\nthe only copy. The record, the scripts, the logs and the reduced readings are copied to this folder on the\nlaptop's drive.\n\n## Amendment, 2026-11-30, 11:39 EST, before any run\n\n**The launch.** Each segment starts as `mpirun --bind-to none -np 4`. Open MPI 5.0.10 on the compute machine binds\nthe four processes of a plain `mpirun -np 4` to the first four cores (`mpirun --report-bindings`), so four runs\nside by side would share those cores. Without a binding the system places the sixteen processes across the\nmachine's cores. The binding changes where a process runs and leaves its arithmetic as it is, so the four runs\nstay comparable; the profiling round's timing of a run alone was taken with the default binding.\n\n**Postprocessing.** `burn7.x` in the lab's environment lacks its netCDF C++ library on the compute machine and on\nthe laptop, and nothing is installed for this work. The grid fields of the spectral codes (temperature, vapour,\nwinds, surface pressure) are made in its place by ExoPlaSim's own Python postprocessor, `exoplasim.pyburn.dataset`,\nwith ExoPlaSim's transform routines (`pyfft.f90`, sha256 `9815ca45\u2026`) compiled by f2py into this work's own folder\non the compute machine, outside the environment. The codes PlaSim writes on its grid are read from the raw output\ndirectly (`plasim_column.read_output`). Before the readings are taken, the transform is checked on the forcing\nrun's segment B, whose raw output holds both the spectral codes and patch 21's grid fields of the state at the same\nsteps (codes 246 to 250): the largest differences of temperature, vapour, the winds and the surface pressure\nbetween the two are recorded, and the readings go ahead where they stay within 0.1 K, 0.1 g/kg, 0.5 m/s and 10 Pa\nat the sea site's row.\n\n## Second amendment, 2026-11-30, 11:52 EST, before any run\n\n**What the output's fields are.** The first amendment's check of the transform, run as written on the forcing\nrun's segment B, set fields of different times beside each other: in low-I/O mode the temperature, the winds and the\nsurface pressure of PlaSim's output are means over each interval's steps, and the humidity is the value held from\nthe end of the interval before, with a remnant in each file's first record (defect log A10;\n`python/climate/gcm/year_files.py`). Patch 21's grid fields are the state at each output's step. Read as written,\nthe two differed by 0.09 K, 0.35\u20130.43 m/s and 10 Pa in the root mean square, the size of the state's change within\nan interval, and the humidity by a whole record.\n\n**The check restated.** (a) The humidity's records k + 1 from the transform against patch 21's grid humidity at\nrecord k, the same instant by A10: within 0.2 g/kg at the largest and 0.02 g/kg in the root mean square on the sea\nsite's row, the room left for the truncation of the grid field at T21. (b) The lunar day's mean of the temperature,\nthe winds and the surface pressure from the transform against the mean of patch 21's grid fields over the same 286\nrecords: within 0.1 K, 0.5 m/s and 10 Pa at every point of the sea site's row. The readings go ahead where both\nhold.\n\n**The readings' fields, restated.** Reading 4's state at the sea site takes the temperature, the winds and the\nsurface pressure as the output's interval means, and the humidity by the lab's rule for A10\n(`year_files.interval_means`): each interval's humidity is the mean of its record and the next, and each yearly\nfile gives its records 1 to n \u2212 2, 118 of 120, for every measure that reads the humidity. Reading 8's winds are\ninterval means, so a wind's peak within an interval stands above what is read; the model's own check of each step\n(`stability_check`) aborts a run whose wind leaves its bounds, and an abort is recorded as a finding.\n\n## Third amendment, 2026-11-30, 12:01 EST, during the runs' second year\n\n**Local time at the sea site.** Reading 4 composited \"by the ten outputs of local time\", which took each output of\na lunar day to keep its local time. The runs' lunar day is 1,430 steps of 1,800 s, 29.79 days, where the Sun's\nclock turns once in the synodic 29.53 days, so each output's hour angle moves on 3.18\u00b0 a lunar day and 38\u00b0 a model\nyear (found in `base`'s first year, reduced to test the tools; the readings seen by then were that year's global\nmeans of surface temperature and rain and the hour angles). The composite therefore goes by each output's own hour\nangle, in ten bins of 36\u00b0 from \u2212180\u00b0, and the night, the day and the night's share of the rain are taken output by\noutput: the night's outputs are those whose hour angle lies at or beyond 90\u00b0 from noon. Each output is a mean over\n36.3\u00b0 of hour angle. Everything else in reading 4 stands.\n\n**Energy by wavenumber.** The raw output's vorticity is the relative vorticity (outmod.f90 subtracts the planet's\nown from the mean), so \"all wavenumbers\" in reading 5 runs from 1 to 21.\n\n## Fourth amendment, 2026-11-30, 12:44 EST: the follow-up, fixed before any of its runs\n\n**Why.** The four runs showed the fix of A15 carrying an effect of the first order, 7.5 K of cooling over years 6\nto 10 with the run still cooling, while its two parts, the horizontal diffusion and the top levels' friction, stayed\nunseparated and no run reached balance. The follow-up separates the two parts and extends two of the runs, by the\nlead's direction after the first report.\n\n**The separating runs.** Two more runs of ten model years, each the run `damp` (`NDAMPTIME` 1) but for stated\ntimes multiplied by `sidereal_day/day_24hr` = 1/`ROTSPD` = 27.321661, so that under the fix one part acts as it\ndoes in `base`:\n\n| Run | Stated in `plasim_namelist` | The diffusion acts over | The friction acts over |\n|---|---|---|---|\n| `damp_diffusion` | `TFRC` = 47,211,830.208 s and 236,059,151.04 s on the top two levels | its stated 0.2, 1.1, 5.6 and 0.1 days | 546 and 2,732 days, as in `base` |\n| `damp_friction` | `TDISSD`, `TDISSZ`, `TDISST`, `TDISSQ` = 472,118.30208, 2,596,650.66144, 13,219,312.45824 and 236,059.15104 s on every level | 5.46, 30.05, 153.0 and 2.73 days, as in `base` | its stated 20 and 100 days |\n\nThe same build, restart, process count and launch as the four (`mpirun --bind-to none -np 4`), the same yearly\nsegments. Each new folder holds the bytes of `damp`'s inputs in every file but `plasim_namelist`, and its\n`plasim_namelist` differs from `damp`'s in the entries of the table alone; a failure stops the work.\n\n**The check of the damping, before the runs.** A copy of each new folder runs two steps, and the model's own\nprint of the days each converted rate acts over (patch 23) must give the table's days to four digits. A run whose\nprint differs stays unrun.\n\n**The extensions.** `base` and `damp` run on from their year-10 restarts to year 30, by the same driver and\nsegments.\n\n**Side by side.** The four run together, 16 processes, under the stop conditions of the first rules.\n\n**Further separating runs.** Where one part alone carries four fifths or more of `damp`'s difference from\n`base` in the global surface temperature over years 6 to 10 and its cause inside it is unclear, up to two further\nruns split that part, each stated in an amendment of its own before it starts.\n\n**Readings of the separating runs**, over years 6 to 10, by reading 2's rule with s from `base`. For each quantity\nof readings 1, 4 and 5 and of the supplement: each part's difference from `base`; its share of `damp`'s difference\nfrom `base`, given where `damp`'s difference is an effect; and whether the two parts add, the residual\n(`damp` \u2212 `base`) \u2212 [(`damp_diffusion` \u2212 `base`) + (`damp_friction` \u2212 `base`)] staying within 2 s.\n\n**Readings of the extensions.** The yearly series to year 30 of the global means of reading 1, with the net\nradiation's two parts; of the share of the globe's area whose surface lies below 273.15 K, by output; of the share\nwith snow lying and the share with sea ice, by output; and of the coldest surface temperature of any output. Over\nyears 26 to 30: each quantity's mean, its standard deviation (n \u2212 1) and the change of its least-squares line\nacross the five years; `damp`'s difference from `base`; and the sea site's and the circulation's readings of the\nfirst rules for that period. A run counts as settled where the line of its global surface temperature changes by\nless than 0.1 K across years 26 to 30 and its mean net radiation at the top lies within 0.3 W/m\u00b2 of zero. Whether\n`damp` heads for an ice-covered state is read from the series of the frozen area, the snow and the sea ice: their\nsize in years 26 to 30 and their trend over years 21 to 30.\n\n**Records.** About 17 GB more raw output stays on the compute machine beside the first runs', the only copy; the\nrecord, readings and reduced files extend this folder's.\n\n## Fifth amendment, 2026-11-30, 13:12 EST: three additions to the follow-up, fixed before their runs and readings\n\n**Why.** The question behind the follow-up is which damping the Moon should have, since neither PlaSim's conversion\nnor the stated times is established as right (the author's word of 30 November, through the lead). When this was\nwritten the separating runs stood in their seventh year; their first five years had been seen as yearly global\nmeans (the friction alone carrying about three quarters of the cooling by year 5, the diffusion alone lowering the\ncloud cover and raising the largest winds, and the two differences summing to four fifths of `damp`'s).\n\n**1. Spectra, from output already held.** For `base`, `dyn`, `damp`, `both`, the two separating runs and the\nsweep's runs, over years 6 to 10: the kinetic energy by total wavenumber n from the raw output's vorticity and\ndivergence, its rotational and divergent parts apart, and the variance of temperature and of humidity by n, at the\nlevels nearest \u03c3 0.2, 0.5 and 0.85 (\u03c3 0.211, 0.437 and 0.855). Each spectrum is the mean over the period's outputs\nof the spectrum of the output's field, a mean over 143 steps (the humidity a held value, each file's first record\nleft out), so motion that passes within an interval is averaged out, alike in every run. Two numbers carry each\nspectrum: the slope of log E on log n over n = 8 to 21 by least squares, and the ratio of the mean energy at n = 18\nto 21 to that at n = 8 to 12. A spectrum piles up toward the truncation where its slope over n = 17 to 21 is\nflatter than its slope over n = 8 to 16 by 1 or more, falls off early where it is steeper by 1 or more, and keeps\none slope between.\n\n**2. The heat check.** A reading of the patched source: what becomes of the kinetic energy that the horizontal\ndiffusion and the Rayleigh friction remove (PlaSim's `ndheat` and the routines around it), these runs' setting,\nand which of the seven damping terms it covers. The sink is then sized in W/m\u00b2 of global mean for `base` and\n`damp`, from the model's own diagnostics where the output holds them and otherwise from the fields: the friction's\nas the sum over its levels of the layer's mass times the mean of u\u00b2 + v\u00b2 over the acting time, and the diffusion's\nfrom the spectra, each wavenumber's rotational and divergent energy times twice its damping rate. Both come from\ninterval means and so bound the sink from below; the years 1 and 6 to 10 are read. The check states, with its\narithmetic, whether energy dropped by the damping can account for a real share of the cooling or of the net loss at\nthe top.\n\n**3. A sweep between the two cases.** Four more runs of ten model years, `NDAMPTIME` 1 with every stated damping\ntime, the diffusion's four on every level and the friction's two, multiplied by 27.321661/2, /4, /8 and /16 (13.66,\n6.83, 3.415 and 1.708), so that with `base` (27.32) and `damp` (1) the series halves at each step but the last:\n`times_13p66`, `times_6p83`, `times_3p42` and `times_1p71`. The same build, restart, process count and launch;\nthe same check of each folder against `damp`'s and of the model's printed days before a run starts. All the times\nare swept together: the friction carries most of the cooling, while the diffusion moves the cloud and the winds and\nthe two parts' sum stands short of the pair's effect, so no part alone carries it. The runs start as the load rule\nfrees room, this work holding at most 24 processes.\n\n**Readings of the sweep**, over years 6 to 10 against the factor (27.32, 13.66, 6.83, 3.415, 1.708, 1): the global\nmeans of reading 1, the largest zonal-mean wind, the root-mean-square wind on the second level and the kinetic\nenergy at \u03c3 0.5; the sea site's night means of B_L, of the lowest level's \u03b8e excess, of \u03b8e_B and \u03b8e*_L, the night's\nrain and its share; and the spectra's two numbers. A step between neighbouring factors is flat where the reading\nchanges by 2 s or less, s from `base`. A reading levels off over a range of the factor where two or more steps in\na row are flat, and moves all the way through where no two neighbouring steps are flat.\n\n**Records.** About 11 GB more raw output stays on the compute machine with the rest.\n\n## Sixth amendment, 2026-11-30, 13:27 EST: two notes on the follow-up as it ran\n\n**No further separating run.** Over years 6 to 10 the friction alone carried 0.76 of `damp`'s difference from\n`base` in the global surface temperature and the diffusion alone 0.08, the two summing to 0.84 of it. No part\nreached the four fifths that the fourth amendment set for a further split, so none was run.\n\n**The heat check's second sizing.** The fifth amendment sized the kinetic energy that the friction and the\ndiffusion of vorticity and divergence remove; read from the first six runs these came to 0.03 W/m\u00b2 in `base` and\n0.13 to 0.17 W/m\u00b2 in `damp`. Of the seven damping terms two more act in these runs and remove no kinetic energy,\nthe diffusion of temperature and of humidity. PlaSim applies both on sigma surfaces and leaves each level's mean\nas it is, while a layer's mass follows the surface pressure, so over the relief they can change the column's\nmass-weighted heat. The check therefore also sizes, from the fields of year 1 and of years 6, 8 and 10, the area\nmean of the surface pressure times each diffusion's tendency, summed over the levels, as W/m\u00b2 of sensible and of\nlatent heat (`scripts/heat_terms.py`). This sizing was added after the kinetic sinks had been read, and its first\nnumbers, for the six runs then held, were computed a minute before this note was written.\n",
+ "rules_sha256": "3a203dde656a23f005f0620bdddcbe7c9f9db133198c9b1578b2c8c64a1f12e2",
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "launch": "nice -n 10 mpirun --bind-to none -np 4, four runs side by side"
+ },
+ "runs": {
+  "damp_diffusion": {
+   "like": "damp (NDAMPTIME 1)",
+   "stated": {
+    "TFRC": "47211830.20799999,236059151.03999996,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+   },
+   "acts_over_days": {
+    "tdissd": 0.2,
+    "tdissz": 1.1,
+    "tdisst": 5.6,
+    "tdissq": 0.1,
+    "tfrc": [546.4332199999999, 2732.1660999999995]
+   },
+   "same_as_damp_but": {
+    "files_differing_from_damp": [
+     "plasim_namelist"
+    ],
+    "plasim_namelist_entries_differing_from_damp": [
+     "TFRC"
+    ],
+    "holds": true
+   },
+   "damping_check": {
+    "printed": {
+     "converted_by": "sidereal",
+     "tdissd": [0.2, 0.2],
+     "tdissz": [1.1, 1.1],
+     "tdisst": [5.6, 5.6],
+     "tdissq": [0.1, 0.1],
+     "tfrc": [546.433, 2732.17]
+    },
+    "holds": true
+   },
+   "years_run": 10,
+   "wall_s": 2222.64,
+   "aborted_in_year": null,
+   "finished": true,
+   "folder_bytes": 2889233905,
+   "folder": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/damp_diffusion"
+  },
+  "damp_friction": {
+   "like": "damp (NDAMPTIME 1)",
+   "stated": {
+    "TDISSD": "472118.30207999994 s on every level",
+    "TDISSZ": "2596650.66144 s on every level",
+    "TDISST": "13219312.458239997 s on every level",
+    "TDISSQ": "236059.15103999997 s on every level"
+   },
+   "acts_over_days": {
+    "tdissd": 5.464332199999999,
+    "tdissz": 30.053827099999996,
+    "tdisst": 153.00130159999998,
+    "tdissq": 2.7321660999999997,
+    "tfrc": [20.0, 100.0]
+   },
+   "same_as_damp_but": {
+    "files_differing_from_damp": [
+     "plasim_namelist"
+    ],
+    "plasim_namelist_entries_differing_from_damp": [
+     "TDISSD",
+     "TDISSQ",
+     "TDISST",
+     "TDISSZ"
+    ],
+    "holds": true
+   },
+   "damping_check": {
+    "printed": {
+     "converted_by": "sidereal",
+     "tdissd": [5.46433, 5.46433],
+     "tdissz": [30.0538, 30.0538],
+     "tdisst": [153.001, 153.001],
+     "tdissq": [2.73217, 2.73217],
+     "tfrc": [20.0, 100.0]
+    },
+    "holds": true
+   },
+   "years_run": 10,
+   "wall_s": 2205.29,
+   "aborted_in_year": null,
+   "finished": true,
+   "folder_bytes": 2889229553,
+   "folder": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/damp_friction"
+  },
+  "times_13p66": {
+   "like": "damp (NDAMPTIME 1)",
+   "stated": {
+    "TDISSD": "236059.15103999997 s on every level",
+    "TDISSZ": "1298325.33072 s on every level",
+    "TDISST": "6609656.229119998 s on every level",
+    "TDISSQ": "118029.57551999998 s on every level",
+    "TFRC": "23605915.103999995,118029575.51999998,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+   },
+   "acts_over_days": {
+    "tdissd": 2.7321660999999997,
+    "tdissz": 15.026913549999998,
+    "tdisst": 76.50065079999999,
+    "tdissq": 1.3660830499999999,
+    "tfrc": [273.21660999999995, 1366.0830499999997]
+   },
+   "same_as_damp_but": {
+    "files_differing_from_damp": [
+     "plasim_namelist"
+    ],
+    "plasim_namelist_entries_differing_from_damp": [
+     "TDISSD",
+     "TDISSQ",
+     "TDISST",
+     "TDISSZ",
+     "TFRC"
+    ],
+    "holds": true
+   },
+   "damping_check": {
+    "printed": {
+     "converted_by": "sidereal",
+     "tdissd": [2.73217, 2.73217],
+     "tdissz": [15.0269, 15.0269],
+     "tdisst": [76.5007, 76.5007],
+     "tdissq": [1.36608, 1.36608],
+     "tfrc": [273.217, 1366.08]
+    },
+    "holds": true
+   },
+   "years_run": 10,
+   "wall_s": 3039.9,
+   "aborted_in_year": null,
+   "finished": true,
+   "folder_bytes": 2889229483,
+   "folder": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/times_13p66"
+  },
+  "times_1p71": {
+   "like": "damp (NDAMPTIME 1)",
+   "stated": {
+    "TDISSD": "29507.393879999996 s on every level",
+    "TDISSZ": "162290.66634 s on every level",
+    "TDISST": "826207.0286399998 s on every level",
+    "TDISSQ": "14753.696939999998 s on every level",
+    "TFRC": "2950739.3879999993,14753696.939999998,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+   },
+   "acts_over_days": {
+    "tdissd": 0.34152076249999996,
+    "tdissz": 1.8783641937499997,
+    "tdisst": 9.562581349999999,
+    "tdissq": 0.17076038124999998,
+    "tfrc": [34.15207624999999, 170.76038124999997]
+   },
+   "same_as_damp_but": {
+    "files_differing_from_damp": [
+     "plasim_namelist"
+    ],
+    "plasim_namelist_entries_differing_from_damp": [
+     "TDISSD",
+     "TDISSQ",
+     "TDISST",
+     "TDISSZ",
+     "TFRC"
+    ],
+    "holds": true
+   },
+   "damping_check": {
+    "printed": {
+     "converted_by": "sidereal",
+     "tdissd": [0.341521, 0.341521],
+     "tdissz": [1.87836, 1.87836],
+     "tdisst": [9.56258, 9.56258],
+     "tdissq": [0.17076, 0.17076],
+     "tfrc": [34.1521, 170.76]
+    },
+    "holds": true
+   },
+   "years_run": 10,
+   "wall_s": 3017.45,
+   "aborted_in_year": null,
+   "finished": true,
+   "folder_bytes": 2889229550,
+   "folder": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/times_1p71"
+  },
+  "times_3p42": {
+   "like": "damp (NDAMPTIME 1)",
+   "stated": {
+    "TDISSD": "59014.78775999999 s on every level",
+    "TDISSZ": "324581.33268 s on every level",
+    "TDISST": "1652414.0572799996 s on every level",
+    "TDISSQ": "29507.393879999996 s on every level",
+    "TFRC": "5901478.775999999,29507393.879999995,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+   },
+   "acts_over_days": {
+    "tdissd": 0.6830415249999999,
+    "tdissz": 3.7567283874999995,
+    "tdisst": 19.125162699999997,
+    "tdissq": 0.34152076249999996,
+    "tfrc": [68.30415249999999, 341.52076249999993]
+   },
+   "same_as_damp_but": {
+    "files_differing_from_damp": [
+     "plasim_namelist"
+    ],
+    "plasim_namelist_entries_differing_from_damp": [
+     "TDISSD",
+     "TDISSQ",
+     "TDISST",
+     "TDISSZ",
+     "TFRC"
+    ],
+    "holds": true
+   },
+   "damping_check": {
+    "printed": {
+     "converted_by": "sidereal",
+     "tdissd": [0.683042, 0.683042],
+     "tdissz": [3.75673, 3.75673],
+     "tdisst": [19.1252, 19.1252],
+     "tdissq": [0.341521, 0.341521],
+     "tfrc": [68.3042, 341.521]
+    },
+    "holds": true
+   },
+   "years_run": 10,
+   "wall_s": 3019.76,
+   "aborted_in_year": null,
+   "finished": true,
+   "folder_bytes": 2889229589,
+   "folder": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/times_3p42"
+  },
+  "times_6p83": {
+   "like": "damp (NDAMPTIME 1)",
+   "stated": {
+    "TDISSD": "118029.57551999998 s on every level",
+    "TDISSZ": "649162.66536 s on every level",
+    "TDISST": "3304828.114559999 s on every level",
+    "TDISSQ": "59014.78775999999 s on every level",
+    "TFRC": "11802957.551999997,59014787.75999999,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0"
+   },
+   "acts_over_days": {
+    "tdissd": 1.3660830499999999,
+    "tdissz": 7.513456774999999,
+    "tdisst": 38.250325399999994,
+    "tdissq": 0.6830415249999999,
+    "tfrc": [136.60830499999997, 683.0415249999999]
+   },
+   "same_as_damp_but": {
+    "files_differing_from_damp": [
+     "plasim_namelist"
+    ],
+    "plasim_namelist_entries_differing_from_damp": [
+     "TDISSD",
+     "TDISSQ",
+     "TDISST",
+     "TDISSZ",
+     "TFRC"
+    ],
+    "holds": true
+   },
+   "damping_check": {
+    "printed": {
+     "converted_by": "sidereal",
+     "tdissd": [1.36608, 1.36608],
+     "tdissz": [7.51346, 7.51346],
+     "tdisst": [38.2503, 38.2503],
+     "tdissq": [0.683042, 0.683042],
+     "tfrc": [136.608, 683.042]
+    },
+    "holds": true
+   },
+   "years_run": 10,
+   "wall_s": 3044.23,
+   "aborted_in_year": null,
+   "finished": true,
+   "folder_bytes": 2889229492,
+   "folder": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/times_6p83"
+  },
+  "base": {
+   "extended": "from its year-10 restart to year 30, by the same driver and segments",
+   "years_run": 30,
+   "wall_s_years_11_to_30": 5223.33,
+   "aborted_in_year": null,
+   "finished": true,
+   "folder_bytes": 8633510291,
+   "folder": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/base"
+  },
+  "damp": {
+   "extended": "from its year-10 restart to year 30, by the same driver and segments",
+   "years_run": 30,
+   "wall_s_years_11_to_30": 5217.59,
+   "aborted_in_year": null,
+   "finished": true,
+   "folder_bytes": 8633510293,
+   "folder": "/media/projectspace/world-crafting-research/agents/twin_runs/runs/damp"
+  }
+ },
+ "raw_output": {
+  "where": "the compute machine, /media/projectspace/world-crafting-research/agents/twin_runs/runs/<run>/, as the first runs' (MOST.000yy and its companions by year); the reduced yearly files in the folder reduced/ beside them",
+  "bytes_of_these_runs": 34602402156,
+  "copies": 1
+ },
+ "readings": {
+  "what": "The readings of the follow-up to the twin runs (rules.md, fourth amendment and after).",
+  "evidence": "sensitivity runs of the lab's GCM from one restart; no statement about the Moon's real climate",
+  "years_read": {
+   "base": [1, 30],
+   "damp": [1, 30],
+   "damp_diffusion": [1, 10],
+   "damp_friction": [1, 10]
+  },
+  "rule": "s: standard deviation (n - 1) of base's five yearly values in the period read; an effect above 2 s, marginal between 1.26 s and 2 s; a share is a part's difference from base over damp's",
+  "separating_runs_years_6_to_10": {
+   "global.ts": {
+    "noise_s": 0.2477589,
+    "base_mean": 303.957002,
+    "whole": "damp",
+    "damp": {
+     "mean": 296.501541,
+     "difference": -7.45546,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 303.374991,
+      "difference": -0.5820114,
+      "verdict": "an effect",
+      "share_of_damp": 0.0780651
+     },
+     "damp_friction": {
+      "mean": 298.300802,
+      "difference": -5.6562,
+      "verdict": "an effect",
+      "share_of_damp": 0.758665
+     }
+    },
+    "adding": {
+     "sum_of_parts": -6.238211,
+     "residual": -1.217249,
+     "over_s": 4.91304,
+     "adds": false
+    }
+   },
+   "global.rain": {
+    "noise_s": 0.02423028,
+    "base_mean": 2.53081664,
+    "whole": "damp",
+    "damp": {
+     "mean": 2.04299911,
+     "difference": -0.4878175,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 2.29925066,
+      "difference": -0.231566,
+      "verdict": "an effect",
+      "share_of_damp": 0.474698
+     },
+     "damp_friction": {
+      "mean": 2.30408706,
+      "difference": -0.2267296,
+      "verdict": "an effect",
+      "share_of_damp": 0.464784
+     }
+    },
+    "adding": {
+     "sum_of_parts": -0.4582956,
+     "residual": -0.02952196,
+     "over_s": 1.21839,
+     "adds": true
+    }
+   },
+   "global.evap": {
+    "noise_s": 0.02049116,
+    "base_mean": 2.54957104,
+    "whole": "damp",
+    "damp": {
+     "mean": 2.02011703,
+     "difference": -0.529454,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 2.30539783,
+      "difference": -0.2441732,
+      "verdict": "an effect",
+      "share_of_damp": 0.461179
+     },
+     "damp_friction": {
+      "mean": 2.28643829,
+      "difference": -0.2631328,
+      "verdict": "an effect",
+      "share_of_damp": 0.496989
+     }
+    },
+    "adding": {
+     "sum_of_parts": -0.507306,
+     "residual": -0.02214804,
+     "over_s": 1.08086,
+     "adds": true
+    }
+   },
+   "global.ntr": {
+    "noise_s": 0.5739195,
+    "base_mean": 1.89250342,
+    "whole": "damp",
+    "damp": {
+     "mean": -4.11794207,
+     "difference": -6.010445,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 0.82062827,
+      "difference": -1.071875,
+      "verdict": "marginal",
+      "share_of_damp": 0.178335
+     },
+     "damp_friction": {
+      "mean": -3.00629678,
+      "difference": -4.8988,
+      "verdict": "an effect",
+      "share_of_damp": 0.815048
+     }
+    },
+    "adding": {
+     "sum_of_parts": -5.970675,
+     "residual": -0.03977014,
+     "over_s": 0.0692957,
+     "adds": true
+    }
+   },
+   "global.clt": {
+    "noise_s": 0.004720489,
+    "base_mean": 0.473070137,
+    "whole": "damp",
+    "damp": {
+     "mean": 0.420832477,
+     "difference": -0.05223766,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 0.434734965,
+      "difference": -0.03833517,
+      "verdict": "an effect",
+      "share_of_damp": 0.733861
+     },
+     "damp_friction": {
+      "mean": 0.468290699,
+      "difference": -0.004779437,
+      "verdict": "within the noise",
+      "share_of_damp": 0.0914941
+     }
+    },
+    "adding": {
+     "sum_of_parts": -0.04311461,
+     "residual": -0.009123051,
+     "over_s": 1.93265,
+     "adds": true
+    }
+   },
+   "global.prw": {
+    "noise_s": 9.842446,
+    "base_mean": 360.49898,
+    "whole": "damp",
+    "damp": {
+     "mean": 179.298876,
+     "difference": -181.2001,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 321.311005,
+      "difference": -39.18797,
+      "verdict": "an effect",
+      "share_of_damp": 0.216269
+     },
+     "damp_friction": {
+      "mean": 212.795957,
+      "difference": -147.703,
+      "verdict": "an effect",
+      "share_of_damp": 0.815138
+     }
+    },
+    "adding": {
+     "sum_of_parts": -186.891,
+     "residual": 5.690895,
+     "over_s": 0.578199,
+     "adds": true
+    }
+   },
+   "global.snd": {
+    "noise_s": 0.0,
+    "base_mean": 0.0,
+    "whole": "damp",
+    "damp": {
+     "mean": 0.0,
+     "difference": 0.0,
+     "verdict": "within the noise"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 0.0,
+      "difference": 0.0,
+      "verdict": "within the noise",
+      "share_of_damp": null
+     },
+     "damp_friction": {
+      "mean": 0.0,
+      "difference": 0.0,
+      "verdict": "within the noise",
+      "share_of_damp": null
+     }
+    },
+    "adding": {
+     "sum_of_parts": 0.0,
+     "residual": 0.0,
+     "over_s": null,
+     "adds": true
+    }
+   },
+   "global.sic": {
+    "noise_s": 0.0,
+    "base_mean": 0.0,
+    "whole": "damp",
+    "damp": {
+     "mean": 0.0,
+     "difference": 0.0,
+     "verdict": "within the noise"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 0.0,
+      "difference": 0.0,
+      "verdict": "within the noise",
+      "share_of_damp": null
+     },
+     "damp_friction": {
+      "mean": 0.0,
+      "difference": 0.0,
+      "verdict": "within the noise",
+      "share_of_damp": null
+     }
+    },
+    "adding": {
+     "sum_of_parts": 0.0,
+     "residual": 0.0,
+     "over_s": null,
+     "adds": true
+    }
+   },
+   "global.top_net_shortwave": {
+    "noise_s": 0.3767377,
+    "base_mean": 203.624151,
+    "whole": "damp",
+    "damp": {
+     "mean": 199.246619,
+     "difference": -4.377532,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 202.96914,
+      "difference": -0.6550104,
+      "verdict": "marginal",
+      "share_of_damp": 0.14963
+     },
+     "damp_friction": {
+      "mean": 198.343253,
+      "difference": -5.280898,
+      "verdict": "an effect",
+      "share_of_damp": 1.20636
+     }
+    },
+    "adding": {
+     "sum_of_parts": -5.935908,
+     "residual": 1.558376,
+     "over_s": 4.1365,
+     "adds": false
+    }
+   },
+   "global.top_net_longwave": {
+    "noise_s": 0.9047589,
+    "base_mean": -201.731647,
+    "whole": "damp",
+    "damp": {
+     "mean": -203.364561,
+     "difference": -1.632913,
+     "verdict": "marginal"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": -202.148512,
+      "difference": -0.4168648,
+      "verdict": "within the noise",
+      "share_of_damp": null
+     },
+     "damp_friction": {
+      "mean": -201.349549,
+      "difference": 0.3820979,
+      "verdict": "within the noise",
+      "share_of_damp": null
+     }
+    },
+    "adding": {
+     "sum_of_parts": -0.03476688,
+     "residual": -1.598147,
+     "over_s": 1.76638,
+     "adds": true
+    }
+   },
+   "site.rain.night": {
+    "noise_s": 0.2718995,
+    "base_mean": 0.414087682,
+    "whole": "damp",
+    "damp": {
+     "mean": 1.14264647,
+     "difference": 0.7285588,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 0.105202694,
+      "difference": -0.308885,
+      "verdict": "within the noise",
+      "share_of_damp": -0.423967
+     },
+     "damp_friction": {
+      "mean": 1.86007803,
+      "difference": 1.44599,
+      "verdict": "an effect",
+      "share_of_damp": 1.98473
+     }
+    },
+    "adding": {
+     "sum_of_parts": 1.137105,
+     "residual": -0.4085466,
+     "over_s": 1.50256,
+     "adds": true
+    }
+   },
+   "site.rain.day": {
+    "noise_s": 0.9446882,
+    "base_mean": 2.14995963,
+    "whole": "damp",
+    "damp": {
+     "mean": 0.306222456,
+     "difference": -1.843737,
+     "verdict": "marginal"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 0.833530526,
+      "difference": -1.316429,
+      "verdict": "marginal",
+      "share_of_damp": null
+     },
+     "damp_friction": {
+      "mean": 0.607843733,
+      "difference": -1.542116,
+      "verdict": "marginal",
+      "share_of_damp": null
+     }
+    },
+    "adding": {
+     "sum_of_parts": -2.858545,
+     "residual": 1.014808,
+     "over_s": 1.07423,
+     "adds": true
+    }
+   },
+   "site.rain.all": {
+    "noise_s": 0.4743611,
+    "base_mean": 1.2874442,
+    "whole": "damp",
+    "damp": {
+     "mean": 0.722002876,
+     "difference": -0.5654413,
+     "verdict": "within the noise"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 0.470747515,
+      "difference": -0.8166967,
+      "verdict": "marginal",
+      "share_of_damp": null
+     },
+     "damp_friction": {
+      "mean": 1.23044068,
+      "difference": -0.05700352,
+      "verdict": "within the noise",
+      "share_of_damp": null
+     }
+    },
+    "adding": {
+     "sum_of_parts": -0.8737002,
+     "residual": 0.3082589,
+     "over_s": 0.64984,
+     "adds": true
+    }
+   },
+   "site.ts.all": {
+    "noise_s": 0.2037238,
+    "base_mean": 308.231335,
+    "whole": "damp",
+    "damp": {
+     "mean": 302.204646,
+     "difference": -6.026689,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 307.369223,
+      "difference": -0.8621119,
+      "verdict": "an effect",
+      "share_of_damp": 0.143049
+     },
+     "damp_friction": {
+      "mean": 303.27776,
+      "difference": -4.953575,
+      "verdict": "an effect",
+      "share_of_damp": 0.82194
+     }
+    },
+    "adding": {
+     "sum_of_parts": -5.815687,
+     "residual": -0.2110021,
+     "over_s": 1.03573,
+     "adds": true
+    }
+   },
+   "site.wind_10m.all": {
+    "noise_s": 0.08056175,
+    "base_mean": 1.9145941,
+    "whole": "damp",
+    "damp": {
+     "mean": 2.68575694,
+     "difference": 0.7711628,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 2.27461296,
+      "difference": 0.3600189,
+      "verdict": "an effect",
+      "share_of_damp": 0.466852
+     },
+     "damp_friction": {
+      "mean": 2.73541444,
+      "difference": 0.8208203,
+      "verdict": "an effect",
+      "share_of_damp": 1.06439
+     }
+    },
+    "adding": {
+     "sum_of_parts": 1.180839,
+     "residual": -0.4096764,
+     "over_s": 5.08525,
+     "adds": false
+    }
+   },
+   "site.q_low_g_kg.all": {
+    "noise_s": 0.2975469,
+    "base_mean": 16.9771333,
+    "whole": "damp",
+    "damp": {
+     "mean": 11.6057447,
+     "difference": -5.371389,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 15.7771328,
+      "difference": -1.2,
+      "verdict": "an effect",
+      "share_of_damp": 0.223406
+     },
+     "damp_friction": {
+      "mean": 12.5948471,
+      "difference": -4.382286,
+      "verdict": "an effect",
+      "share_of_damp": 0.815857
+     }
+    },
+    "adding": {
+     "sum_of_parts": -5.582287,
+     "residual": 0.210898,
+     "over_s": 0.708789,
+     "adds": true
+    }
+   },
+   "site.theta_e_b_k.night": {
+    "noise_s": 1.101115,
+    "base_mean": 331.648509,
+    "whole": "damp",
+    "damp": {
+     "mean": 311.836402,
+     "difference": -19.81211,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 327.301323,
+      "difference": -4.347186,
+      "verdict": "an effect",
+      "share_of_damp": 0.219421
+     },
+     "damp_friction": {
+      "mean": 317.19684,
+      "difference": -14.45167,
+      "verdict": "an effect",
+      "share_of_damp": 0.729436
+     }
+    },
+    "adding": {
+     "sum_of_parts": -18.79885,
+     "residual": -1.013253,
+     "over_s": 0.920207,
+     "adds": true
+    }
+   },
+   "site.theta_e_sat_l_k.night": {
+    "noise_s": 1.20525,
+    "base_mean": 340.342192,
+    "whole": "damp",
+    "damp": {
+     "mean": 315.68351,
+     "difference": -24.65868,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 335.516311,
+      "difference": -4.825881,
+      "verdict": "an effect",
+      "share_of_damp": 0.195707
+     },
+     "damp_friction": {
+      "mean": 321.695106,
+      "difference": -18.64709,
+      "verdict": "an effect",
+      "share_of_damp": 0.756208
+     }
+    },
+    "adding": {
+     "sum_of_parts": -23.47297,
+     "residual": -1.185715,
+     "over_s": 0.983792,
+     "adds": true
+    }
+   },
+   "site.b_l_k.night": {
+    "noise_s": 0.2374756,
+    "base_mean": -10.2309828,
+    "whole": "damp",
+    "damp": {
+     "mean": -6.51734581,
+     "difference": 3.713637,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": -9.72315638,
+      "difference": 0.5078264,
+      "verdict": "an effect",
+      "share_of_damp": 0.136746
+     },
+     "damp_friction": {
+      "mean": -7.19646795,
+      "difference": 3.034515,
+      "verdict": "an effect",
+      "share_of_damp": 0.817127
+     }
+    },
+    "adding": {
+     "sum_of_parts": 3.542341,
+     "residual": 0.1712957,
+     "over_s": 0.721319,
+     "adds": true
+    }
+   },
+   "site.excess_k.night": {
+    "noise_s": 0.1341367,
+    "base_mean": 5.91089339,
+    "whole": "damp",
+    "damp": {
+     "mean": 2.71818439,
+     "difference": -3.192709,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 5.43945444,
+      "difference": -0.4714389,
+      "verdict": "an effect",
+      "share_of_damp": 0.147661
+     },
+     "damp_friction": {
+      "mean": 2.17414584,
+      "difference": -3.736748,
+      "verdict": "an effect",
+      "share_of_damp": 1.1704
+     }
+    },
+    "adding": {
+     "sum_of_parts": -4.208187,
+     "residual": 1.015478,
+     "over_s": 7.57047,
+     "adds": false
+    }
+   },
+   "site.vapour_fall_g_kg.all": {
+    "noise_s": 0.1579419,
+    "base_mean": 6.02915808,
+    "whole": "damp",
+    "damp": {
+     "mean": 5.29930176,
+     "difference": -0.7298563,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 5.67444535,
+      "difference": -0.3547127,
+      "verdict": "an effect",
+      "share_of_damp": 0.486004
+     },
+     "damp_friction": {
+      "mean": 4.8412606,
+      "difference": -1.187897,
+      "verdict": "an effect",
+      "share_of_damp": 1.62758
+     }
+    },
+    "adding": {
+     "sum_of_parts": -1.54261,
+     "residual": 0.8127539,
+     "over_s": 5.1459,
+     "adds": false
+    }
+   },
+   "site.rain.night_share": {
+    "noise_s": 0.1065962,
+    "base_mean": 0.16543126,
+    "whole": "damp",
+    "damp": {
+     "mean": 0.787042323,
+     "difference": 0.6216111,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 0.129980888,
+      "difference": -0.03545037,
+      "verdict": "within the noise",
+      "share_of_damp": -0.0570298
+     },
+     "damp_friction": {
+      "mean": 0.747410442,
+      "difference": 0.5819792,
+      "verdict": "an effect",
+      "share_of_damp": 0.936243
+     }
+    },
+    "adding": {
+     "sum_of_parts": 0.5465288,
+     "residual": 0.07508225,
+     "over_s": 0.704362,
+     "adds": true
+    }
+   },
+   "wind.zonal_mean_largest_eastward": {
+    "noise_s": 0.1603076,
+    "base_mean": 22.8607845,
+    "whole": "damp",
+    "damp": {
+     "mean": 7.04983554,
+     "difference": -15.81095,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 24.4881105,
+      "difference": 1.627326,
+      "verdict": "an effect",
+      "share_of_damp": -0.102924
+     },
+     "damp_friction": {
+      "mean": 4.53299658,
+      "difference": -18.32779,
+      "verdict": "an effect",
+      "share_of_damp": 1.15918
+     }
+    },
+    "adding": {
+     "sum_of_parts": -16.70046,
+     "residual": 0.889513,
+     "over_s": 5.54879,
+     "adds": false
+    }
+   },
+   "wind.zonal_mean_largest_westward": {
+    "noise_s": 0.1010291,
+    "base_mean": -2.21903846,
+    "whole": "damp",
+    "damp": {
+     "mean": -2.10476013,
+     "difference": 0.1142783,
+     "verdict": "within the noise"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": -2.4449549,
+      "difference": -0.2259164,
+      "verdict": "an effect",
+      "share_of_damp": null
+     },
+     "damp_friction": {
+      "mean": -2.25831995,
+      "difference": -0.03928149,
+      "verdict": "within the noise",
+      "share_of_damp": null
+     }
+    },
+    "adding": {
+     "sum_of_parts": -0.2651979,
+     "residual": 0.3794763,
+     "over_s": 3.75611,
+     "adds": false
+    }
+   },
+   "wind.rms_top_level": {
+    "noise_s": 0.2814087,
+    "base_mean": 5.77596861,
+    "whole": "damp",
+    "damp": {
+     "mean": 0.769655433,
+     "difference": -5.006313,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 5.59958044,
+      "difference": -0.1763882,
+      "verdict": "within the noise",
+      "share_of_damp": 0.0352331
+     },
+     "damp_friction": {
+      "mean": 0.745825999,
+      "difference": -5.030143,
+      "verdict": "an effect",
+      "share_of_damp": 1.00476
+     }
+    },
+    "adding": {
+     "sum_of_parts": -5.206531,
+     "residual": 0.2002176,
+     "over_s": 0.711483,
+     "adds": true
+    }
+   },
+   "wind.rms_second_level": {
+    "noise_s": 0.3139825,
+    "base_mean": 18.8991261,
+    "whole": "damp",
+    "damp": {
+     "mean": 4.08989079,
+     "difference": -14.80924,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 17.1278193,
+      "difference": -1.771307,
+      "verdict": "an effect",
+      "share_of_damp": 0.119608
+     },
+     "damp_friction": {
+      "mean": 3.84396217,
+      "difference": -15.05516,
+      "verdict": "an effect",
+      "share_of_damp": 1.01661
+     }
+    },
+    "adding": {
+     "sum_of_parts": -16.82647,
+     "residual": 2.017235,
+     "over_s": 6.42467,
+     "adds": false
+    }
+   },
+   "energy.all_wavenumbers.top": {
+    "noise_s": 1.103419e-12,
+    "base_mean": 1.10732205e-11,
+    "whole": "damp",
+    "damp": {
+     "mean": 1.96595473e-13,
+     "difference": -1.087662e-11,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 1.04104367e-11,
+      "difference": -6.627838e-13,
+      "verdict": "within the noise",
+      "share_of_damp": 0.0609365
+     },
+     "damp_friction": {
+      "mean": 1.8433645e-13,
+      "difference": -1.088888e-11,
+      "verdict": "an effect",
+      "share_of_damp": 1.00113
+     }
+    },
+    "adding": {
+     "sum_of_parts": -1.155167e-11,
+     "residual": 6.750428e-13,
+     "over_s": 0.611774,
+     "adds": true
+    }
+   },
+   "energy.all_wavenumbers.second": {
+    "noise_s": 3.91484e-12,
+    "base_mean": 1.1835312e-10,
+    "whole": "damp",
+    "damp": {
+     "mean": 5.5443717e-12,
+     "difference": -1.128087e-10,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 9.72044365e-11,
+      "difference": -2.114868e-11,
+      "verdict": "an effect",
+      "share_of_damp": 0.187474
+     },
+     "damp_friction": {
+      "mean": 4.89578829e-12,
+      "difference": -1.134573e-10,
+      "verdict": "an effect",
+      "share_of_damp": 1.00575
+     }
+    },
+    "adding": {
+     "sum_of_parts": -1.34606e-10,
+     "residual": 2.179727e-11,
+     "over_s": 5.56786,
+     "adds": false
+    }
+   },
+   "energy.wavenumbers_15_to_21.sigma_050": {
+    "noise_s": 9.727551e-15,
+    "base_mean": 1.98994858e-13,
+    "whole": "damp",
+    "damp": {
+     "mean": 9.64825676e-14,
+     "difference": -1.025123e-13,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 9.3222471e-14,
+      "difference": -1.057724e-13,
+      "verdict": "an effect",
+      "share_of_damp": 1.0318
+     },
+     "damp_friction": {
+      "mean": 5.27625516e-13,
+      "difference": 3.286307e-13,
+      "verdict": "an effect",
+      "share_of_damp": -3.20577
+     }
+    },
+    "adding": {
+     "sum_of_parts": 2.228583e-13,
+     "residual": -3.253706e-13,
+     "over_s": 33.4484,
+     "adds": false
+    }
+   },
+   "energy.all_wavenumbers.sigma_050": {
+    "noise_s": 5.040406e-13,
+    "base_mean": 1.1078251e-11,
+    "whole": "damp",
+    "damp": {
+     "mean": 1.79406082e-12,
+     "difference": -9.28419e-12,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 1.19547889e-11,
+      "difference": 8.765379e-13,
+      "verdict": "marginal",
+      "share_of_damp": -0.0944119
+     },
+     "damp_friction": {
+      "mean": 1.51571522e-12,
+      "difference": -9.562536e-12,
+      "verdict": "an effect",
+      "share_of_damp": 1.02998
+     }
+    },
+    "adding": {
+     "sum_of_parts": -8.685998e-12,
+     "residual": -5.981923e-13,
+     "over_s": 1.18679,
+     "adds": true
+    }
+   },
+   "energy.all_wavenumbers.sigma_085": {
+    "noise_s": 4.485711e-14,
+    "base_mean": 2.20760101e-12,
+    "whole": "damp",
+    "damp": {
+     "mean": 1.99513351e-12,
+     "difference": -2.124675e-13,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 2.34211249e-12,
+      "difference": 1.345115e-13,
+      "verdict": "an effect",
+      "share_of_damp": -0.633092
+     },
+     "damp_friction": {
+      "mean": 2.20109587e-12,
+      "difference": -6.50514e-15,
+      "verdict": "within the noise",
+      "share_of_damp": 0.0306171
+     }
+    },
+    "adding": {
+     "sum_of_parts": 1.280063e-13,
+     "residual": -3.404738e-13,
+     "over_s": 7.59019,
+     "adds": false
+    }
+   },
+   "temperature.sigma_0.038": {
+    "noise_s": 0.5016541,
+    "base_mean": 166.277836,
+    "whole": "damp",
+    "damp": {
+     "mean": 153.20074,
+     "difference": -13.0771,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 164.18239,
+      "difference": -2.095445,
+      "verdict": "an effect",
+      "share_of_damp": 0.160238
+     },
+     "damp_friction": {
+      "mean": 155.196049,
+      "difference": -11.08179,
+      "verdict": "an effect",
+      "share_of_damp": 0.84742
+     }
+    },
+    "adding": {
+     "sum_of_parts": -13.17723,
+     "residual": 0.1001364,
+     "over_s": 0.199612,
+     "adds": true
+    }
+   },
+   "temperature.sigma_0.119": {
+    "noise_s": 0.6526774,
+    "base_mean": 197.167494,
+    "whole": "damp",
+    "damp": {
+     "mean": 182.386323,
+     "difference": -14.78117,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 193.718035,
+      "difference": -3.449459,
+      "verdict": "an effect",
+      "share_of_damp": 0.233368
+     },
+     "damp_friction": {
+      "mean": 186.090463,
+      "difference": -11.07703,
+      "verdict": "an effect",
+      "share_of_damp": 0.749401
+     }
+    },
+    "adding": {
+     "sum_of_parts": -14.52649,
+     "residual": -0.2546817,
+     "over_s": 0.390211,
+     "adds": true
+    }
+   },
+   "temperature.sigma_0.211": {
+    "noise_s": 0.7094617,
+    "base_mean": 228.45818,
+    "whole": "damp",
+    "damp": {
+     "mean": 212.308492,
+     "difference": -16.14969,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 225.174194,
+      "difference": -3.283986,
+      "verdict": "an effect",
+      "share_of_damp": 0.203347
+     },
+     "damp_friction": {
+      "mean": 216.353275,
+      "difference": -12.10491,
+      "verdict": "an effect",
+      "share_of_damp": 0.749544
+     }
+    },
+    "adding": {
+     "sum_of_parts": -15.38889,
+     "residual": -0.7607971,
+     "over_s": 1.07236,
+     "adds": true
+    }
+   },
+   "temperature.sigma_0.437": {
+    "noise_s": 0.5132476,
+    "base_mean": 268.52822,
+    "whole": "damp",
+    "damp": {
+     "mean": 256.12916,
+     "difference": -12.39906,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 266.376156,
+      "difference": -2.152065,
+      "verdict": "an effect",
+      "share_of_damp": 0.173567
+     },
+     "damp_friction": {
+      "mean": 259.556962,
+      "difference": -8.971258,
+      "verdict": "an effect",
+      "share_of_damp": 0.723543
+     }
+    },
+    "adding": {
+     "sum_of_parts": -11.12332,
+     "residual": -1.275737,
+     "over_s": 2.48562,
+     "adds": false
+    }
+   },
+   "temperature.sigma_0.855": {
+    "noise_s": 0.306441,
+    "base_mean": 294.921563,
+    "whole": "damp",
+    "damp": {
+     "mean": 288.002863,
+     "difference": -6.918699,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 293.84397,
+      "difference": -1.077593,
+      "verdict": "an effect",
+      "share_of_damp": 0.155751
+     },
+     "damp_friction": {
+      "mean": 289.857631,
+      "difference": -5.063931,
+      "verdict": "an effect",
+      "share_of_damp": 0.73192
+     }
+    },
+    "adding": {
+     "sum_of_parts": -6.141524,
+     "residual": -0.7771752,
+     "over_s": 2.53613,
+     "adds": false
+    }
+   },
+   "temperature.sigma_0.994": {
+    "noise_s": 0.2565476,
+    "base_mean": 302.95324,
+    "whole": "damp",
+    "damp": {
+     "mean": 295.022145,
+     "difference": -7.931094,
+     "verdict": "an effect"
+    },
+    "parts": {
+     "damp_diffusion": {
+      "mean": 302.236624,
+      "difference": -0.7166159,
+      "verdict": "an effect",
+      "share_of_damp": 0.0903552
+     },
+     "damp_friction": {
+      "mean": 296.905844,
+      "difference": -6.047396,
+      "verdict": "an effect",
+      "share_of_damp": 0.762492
+     }
+    },
+    "adding": {
+     "sum_of_parts": -6.764011,
+     "residual": -1.167083,
+     "over_s": 4.54919,
+     "adds": false
+    }
+   }
+  },
+  "extensions": {
+   "base": {
+    "years": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+    "yearly": {
+     "ts": [301.518037, 302.145822, 302.615472, 303.008821, 303.32476, 303.609947, 303.822164, 304.007115, 304.098121, 304.247662, 304.37324, 304.477647, 304.591549, 304.652538, 304.743585, 304.779757, 304.809749, 304.851793, 304.966062, 305.003816, 305.021986, 305.037021, 305.055331, 305.100825, 305.057482, 305.078989, 305.072811, 305.062909, 305.175429, 305.155257],
+     "ntr": [4.86433263, 5.02651133, 4.30335172, 3.53235223, 3.45384513, 2.52943154, 2.36882647, 1.91363993, 1.46867783, 1.18194136, 1.19841167, 0.871157752, 0.816563223, 1.02803189, 0.672165539, 0.355861686, 0.557809613, 0.831732593, 0.458220403, 0.0775242603, -0.0324005463, 0.132079199, 0.216300963, -0.0277396252, 0.0595929908, 0.0438151515, 0.193013214, 0.479472654, -0.01654479, 0.0111664105],
+     "top_net_shortwave": [201.808305, 201.539504, 201.935362, 202.282299, 202.888995, 202.99187, 203.669609, 203.723527, 203.731489, 204.004259, 204.134733, 204.162091, 204.506768, 204.666413, 204.709886, 204.916955, 204.986127, 205.322927, 205.18467, 205.029148, 205.10366, 205.246114, 205.572541, 205.601686, 205.691396, 205.553889, 205.810347, 205.752776, 205.506381, 205.523513],
+     "top_net_longwave": [-196.943973, -196.512993, -197.632011, -198.749947, -199.43515, -200.462438, -201.300782, -201.809887, -202.262811, -202.822318, -202.936322, -203.290934, -203.690205, -203.638381, -204.03772, -204.561094, -204.428318, -204.491194, -204.72645, -204.951624, -205.136061, -205.114035, -205.35624, -205.629426, -205.631803, -205.510074, -205.617334, -205.273303, -205.522925, -205.512346],
+     "rain": [2.31742532, 2.37566352, 2.40750733, 2.44961836, 2.47725924, 2.49969311, 2.52094244, 2.52315538, 2.55069044, 2.55960185, 2.56358139, 2.5560057, 2.55802959, 2.56401704, 2.5699165, 2.57105473, 2.58155697, 2.57793803, 2.58449985, 2.57575073, 2.56653371, 2.58099904, 2.58543899, 2.57738494, 2.58004505, 2.5675198, 2.57483238, 2.58001599, 2.55099624, 2.54382972],
+     "evap": [2.32848703, 2.41582951, 2.44857592, 2.4779021, 2.5065985, 2.51945287, 2.54510887, 2.54590182, 2.57063968, 2.56675198, 2.57270402, 2.56927458, 2.56132422, 2.57701637, 2.5676924, 2.57631519, 2.5916431, 2.59217306, 2.58829855, 2.56965538, 2.57230436, 2.57701841, 2.58679953, 2.57348526, 2.58036325, 2.5639863, 2.5894751, 2.58458605, 2.54990518, 2.54475677],
+     "prw": [289.868064, 302.66379, 315.903721, 327.691584, 338.443038, 347.055552, 354.650043, 361.748018, 367.493547, 371.547739, 376.295041, 379.313799, 382.640004, 386.485683, 389.242814, 390.497809, 393.029557, 396.547039, 398.672704, 399.812684, 399.655031, 399.688126, 399.879227, 400.671085, 401.125616, 401.020291, 400.811648, 403.144193, 402.7611, 402.79346],
+     "clt": [0.487994183, 0.496675648, 0.492172655, 0.487622819, 0.482999839, 0.480076195, 0.474953625, 0.471957776, 0.470765849, 0.467597239, 0.466257118, 0.465443273, 0.461514427, 0.461695787, 0.460693178, 0.458365, 0.459012032, 0.456792283, 0.456085972, 0.454482811, 0.455140201, 0.454093181, 0.45373879, 0.451728352, 0.45177917, 0.45214124, 0.451594569, 0.451499363, 0.452909128, 0.452041511],
+     "snow_mean_m": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "ice_mean": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "frozen_share": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "snow_share": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "ice_share": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "coldest_output_k": [291.674774, 292.580536, 293.230957, 294.145416, 293.486267, 294.608856, 294.709656, 294.988831, 295.236267, 295.658844, 295.677704, 295.761597, 296.030853, 296.015625, 296.372772, 296.134888, 295.994873, 296.490265, 296.385559, 296.568665, 296.636871, 295.725647, 296.505402, 296.310699, 296.500793, 296.30954, 296.668488, 296.452972, 296.325348, 296.146423],
+     "coldest_yearly_mean_k": [294.515832, 295.217156, 295.690444, 296.038117, 296.39205, 296.646088, 296.897647, 297.084241, 297.169636, 297.345556, 297.490259, 297.601649, 297.763058, 297.729931, 297.827807, 297.894151, 297.860213, 297.976635, 298.068336, 298.138521, 298.20517, 298.208217, 298.242722, 298.267585, 298.250865, 298.227156, 298.316014, 298.300508, 298.330896, 298.312989],
+     "largest_frozen_share_of_an_output": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    "last_five": {
+     "ts": {
+      "mean": 305.109079,
+      "sd": 0.05217081,
+      "change_of_line": 0.1020617
+     },
+     "ntr": {
+      "mean": 0.142184528,
+      "sd": 0.2051732,
+      "change_of_line": -0.1099422
+     },
+     "top_net_shortwave": {
+      "mean": 205.629381,
+      "sd": 0.1414312,
+      "change_of_line": -0.1458876
+     },
+     "top_net_longwave": {
+      "mean": -205.487197,
+      "sd": 0.1275915,
+      "change_of_line": 0.0359454
+     },
+     "rain": {
+      "mean": 2.56343882,
+      "sd": 0.01549681,
+      "change_of_line": -0.02848652
+     },
+     "evap": {
+      "mean": 2.56654188,
+      "sd": 0.02005883,
+      "change_of_line": -0.03121159
+     },
+     "prw": {
+      "mean": 402.106138,
+      "sd": 1.099285,
+      "change_of_line": 2.198316
+     },
+     "clt": {
+      "mean": 0.452037162,
+      "sd": 0.0005604223,
+      "change_of_line": 0.0004460406
+     },
+     "snow_mean_m": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "change_of_line": 0.0
+     },
+     "ice_mean": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "change_of_line": 0.0
+     },
+     "frozen_share": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "change_of_line": 0.0
+     },
+     "snow_share": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "change_of_line": 0.0
+     },
+     "ice_share": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "change_of_line": 0.0
+     }
+    },
+    "trend_years_21_to_30": {
+     "ts": 0.1169262,
+     "ntr": 0.07167675,
+     "top_net_shortwave": 0.3812831,
+     "top_net_longwave": -0.3096064,
+     "rain": -0.0251811,
+     "evap": -0.02275613,
+     "prw": 3.621702,
+     "clt": -0.002586163,
+     "snow_mean_m": 0.0,
+     "ice_mean": 0.0,
+     "frozen_share": 0.0,
+     "snow_share": 0.0,
+     "ice_share": 0.0
+    },
+    "surface_temperature_by_latitude_k_years_26_to_30": [304.20065, 304.49622, 304.48329, 304.56784, 304.94883, 305.40119, 305.42618, 305.11777, 305.06637, 305.6455, 305.48357, 304.57807, 304.62617, 305.56301, 305.29483, 304.62589, 304.76975, 304.81499, 304.80345, 304.66244, 304.93603, 305.09466, 305.27924, 305.66861, 305.82307, 305.76462, 305.8013, 305.77665, 305.38501, 304.63977, 304.18237, 303.88759],
+    "settled": false,
+    "largest_wind_m_s_by_year": [25.09488, 26.22778, 27.67335, 27.26759, 29.10828, 30.25674, 29.75034, 30.23384, 29.56447, 29.92261, 30.15702, 31.60479, 30.52048, 31.18394, 31.76549, 32.87767, 31.42784, 30.95512, 30.69081, 32.73216, 31.39727, 32.06095, 31.44835, 32.43442, 32.61042, 31.4085, 32.09044, 31.08659, 32.33648, 31.70304]
+   },
+   "damp": {
+    "years": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+    "yearly": {
+     "ts": [301.477567, 301.097286, 300.256705, 299.340302, 298.433924, 297.682204, 296.970986, 296.422128, 295.934722, 295.497667, 295.187211, 294.949223, 294.846325, 294.785914, 294.736661, 294.58709, 294.424455, 294.260647, 294.224104, 294.219611, 294.219631, 294.175311, 294.156498, 294.195683, 294.242365, 294.338547, 294.491971, 294.605401, 294.677485, 294.702519],
+     "ntr": [-1.5448099, -5.91890525, -7.20127897, -7.0487526, -6.26019017, -5.57741501, -4.8265124, -4.0879499, -3.16541129, -2.93242177, -2.15799592, -1.58017046, -0.807233153, -0.591981961, -0.811153084, -1.32915491, -1.5595061, -0.860700213, 0.0247190084, -0.331442882, -0.411034086, -0.550311647, -0.232427048, 0.0869563511, 0.270828139, 1.06346238, 0.747550296, 0.728993484, 0.422050223, -0.0368909122],
+     "top_net_shortwave": [203.477558, 201.672649, 200.811807, 200.10669, 199.788811, 199.558121, 199.294141, 199.016656, 199.044404, 199.319771, 199.395655, 199.516059, 199.58039, 199.690079, 199.777256, 199.372859, 199.533926, 199.71503, 199.649794, 199.432351, 199.689129, 199.808393, 199.965499, 200.051915, 199.992192, 200.369505, 200.222951, 200.481402, 200.199713, 200.082569],
+     "top_net_longwave": [-205.022368, -207.591554, -208.013086, -207.155443, -206.049002, -205.135536, -204.120653, -203.104606, -202.209815, -202.252193, -201.553651, -201.09623, -200.387624, -200.282061, -200.588409, -200.702014, -201.093432, -200.575731, -199.625075, -199.763794, -200.100164, -200.358705, -200.197926, -199.964958, -199.721364, -199.306043, -199.4754, -199.752409, -199.777662, -200.11946],
+     "rain": [2.30783217, 2.39042805, 2.34784827, 2.30195277, 2.23882808, 2.16051923, 2.08258178, 2.02641078, 1.97741103, 1.96807274, 1.92430705, 1.89384891, 1.87176426, 1.8418204, 1.84520018, 1.83402101, 1.85202023, 1.81638423, 1.81579688, 1.82930929, 1.82035152, 1.82349297, 1.82431861, 1.79252802, 1.80640935, 1.80611546, 1.80551094, 1.79149737, 1.83115283, 1.84717568],
+     "evap": [2.25447964, 2.32590324, 2.28506333, 2.24060009, 2.19676613, 2.12524514, 2.058624, 2.00787567, 1.9630997, 1.94574064, 1.90949774, 1.88198958, 1.87067244, 1.84756631, 1.84002802, 1.82940892, 1.83771121, 1.82043469, 1.81972465, 1.81943339, 1.81807694, 1.82019051, 1.82185573, 1.79602611, 1.80665068, 1.8135956, 1.81443982, 1.80518635, 1.82807747, 1.83890952],
+     "prw": [281.416331, 264.550851, 243.34891, 224.544773, 209.524482, 195.93301, 185.005352, 178.033232, 171.576773, 165.946014, 161.862371, 159.611724, 158.797095, 158.519906, 157.515885, 155.195647, 152.723639, 150.390037, 151.334433, 151.451045, 150.484222, 149.613206, 149.661946, 149.878646, 150.770341, 152.394634, 154.260637, 154.940335, 156.405221, 157.144433],
+     "clt": [0.393960127, 0.383257164, 0.385903139, 0.393773292, 0.397579743, 0.407457445, 0.41425477, 0.42105201, 0.430689624, 0.430708537, 0.436940071, 0.440133994, 0.4421808, 0.442497652, 0.440304161, 0.441034122, 0.442333932, 0.446582525, 0.450875217, 0.451597902, 0.451692637, 0.449780291, 0.44797888, 0.450476751, 0.451745923, 0.453173553, 0.451990045, 0.449562233, 0.449222135, 0.443242151],
+     "snow_mean_m": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "ice_mean": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "frozen_share": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "snow_share": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "ice_share": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "coldest_output_k": [291.860016, 291.030792, 289.069, 286.946533, 285.937469, 284.944, 283.087555, 283.053436, 282.19693, 281.238617, 281.183624, 280.175842, 281.02475, 280.045441, 280.705475, 280.542053, 280.377838, 279.786011, 279.610474, 278.274628, 280.038544, 279.532776, 280.416046, 279.309631, 279.79306, 279.229065, 280.981812, 278.962158, 279.696228, 280.321655],
+     "coldest_yearly_mean_k": [294.2619, 293.86747, 293.127427, 292.337789, 291.358106, 290.391203, 289.585145, 289.18099, 288.720353, 288.190267, 287.725574, 287.43594, 287.592394, 287.374032, 287.364682, 287.260292, 287.035382, 286.923124, 286.663334, 286.698858, 286.709967, 286.276003, 286.676045, 286.787687, 286.710695, 286.789181, 287.001387, 287.029511, 287.188498, 287.406985],
+     "largest_frozen_share_of_an_output": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    "last_five": {
+     "ts": {
+      "mean": 294.563185,
+      "sd": 0.1498287,
+      "change_of_line": 0.3653838
+     },
+     "ntr": {
+      "mean": 0.585033094,
+      "sd": 0.4151457,
+      "change_of_line": -1.010483
+     },
+     "top_net_shortwave": {
+      "mean": 200.271228,
+      "sd": 0.155619,
+      "change_of_line": -0.2388443
+     },
+     "top_net_longwave": {
+      "mean": -199.686195,
+      "sd": 0.3120172,
+      "change_of_line": -0.7716384
+     },
+     "rain": {
+      "mean": 1.81629046,
+      "sd": 0.02241212,
+      "change_of_line": 0.04310493
+     },
+     "evap": {
+      "mean": 1.82004175,
+      "sd": 0.0133621,
+      "change_of_line": 0.0257062
+     },
+     "prw": {
+      "mean": 155.029052,
+      "sd": 1.864616,
+      "change_of_line": 4.657674
+     },
+     "clt": {
+      "mean": 0.449438023,
+      "sd": 0.003837899,
+      "change_of_line": -0.009052285
+     },
+     "snow_mean_m": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "change_of_line": 0.0
+     },
+     "ice_mean": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "change_of_line": 0.0
+     },
+     "frozen_share": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "change_of_line": 0.0
+     },
+     "snow_share": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "change_of_line": 0.0
+     },
+     "ice_share": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "change_of_line": 0.0
+     }
+    },
+    "trend_years_21_to_30": {
+     "ts": 0.6049511,
+     "ntr": 0.9684731,
+     "top_net_shortwave": 0.5318254,
+     "top_net_longwave": 0.4366477,
+     "rain": 0.009250096,
+     "evap": 0.01208406,
+     "prw": 8.108085,
+     "clt": -0.00360421,
+     "snow_mean_m": 0.0,
+     "ice_mean": 0.0,
+     "frozen_share": 0.0,
+     "snow_share": 0.0,
+     "ice_share": 0.0
+    },
+    "surface_temperature_by_latitude_k_years_26_to_30": [289.30152, 290.13365, 290.89569, 291.47277, 292.28791, 293.4923, 294.15969, 294.16688, 294.59156, 295.71882, 295.71273, 295.82525, 295.46424, 295.99977, 295.70989, 295.28173, 295.38606, 294.85889, 295.07042, 294.88358, 295.5078, 295.53619, 294.58713, 294.43774, 294.29714, 293.81959, 293.19912, 292.60469, 291.78483, 290.83795, 289.67611, 288.55856],
+    "settled": false,
+    "largest_wind_m_s_by_year": [26.7054, 20.18173, 15.03752, 15.80353, 13.93096, 14.98989, 15.65523, 16.1894, 15.54499, 15.22361, 15.69213, 16.8444, 16.28771, 17.62837, 17.94943, 17.01005, 15.82165, 16.20086, 17.89204, 16.59546, 16.72499, 16.15441, 16.19201, 16.40737, 16.58218, 17.01974, 18.37137, 16.96432, 16.56227, 18.55808]
+   },
+   "damp_against_base_years_26_to_30": {
+    "global.ts": {
+     "base_mean": 305.109079,
+     "base_sd": 0.05217081,
+     "damp_mean": 294.563185,
+     "damp_sd": 0.1498287,
+     "difference": -10.54589,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -7.45546
+    },
+    "global.rain": {
+     "base_mean": 2.56343882,
+     "base_sd": 0.01549681,
+     "damp_mean": 1.81629046,
+     "damp_sd": 0.02241212,
+     "difference": -0.7471484,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -0.4878175
+    },
+    "global.evap": {
+     "base_mean": 2.56654188,
+     "base_sd": 0.02005883,
+     "damp_mean": 1.82004175,
+     "damp_sd": 0.0133621,
+     "difference": -0.7465001,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -0.529454
+    },
+    "global.ntr": {
+     "base_mean": 0.142184528,
+     "base_sd": 0.2051732,
+     "damp_mean": 0.585033094,
+     "damp_sd": 0.4151457,
+     "difference": 0.4428486,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -6.010445
+    },
+    "global.clt": {
+     "base_mean": 0.452037162,
+     "base_sd": 0.0005604223,
+     "damp_mean": 0.449438023,
+     "damp_sd": 0.003837899,
+     "difference": -0.002599139,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -0.05223766
+    },
+    "global.prw": {
+     "base_mean": 402.106138,
+     "base_sd": 1.099285,
+     "damp_mean": 155.029052,
+     "damp_sd": 1.864616,
+     "difference": -247.0771,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -181.2001
+    },
+    "global.snd": {
+     "base_mean": 0.0,
+     "base_sd": 0.0,
+     "damp_mean": 0.0,
+     "damp_sd": 0.0,
+     "difference": 0.0,
+     "verdict": "within the noise",
+     "difference_in_years_6_to_10": 0.0
+    },
+    "global.sic": {
+     "base_mean": 0.0,
+     "base_sd": 0.0,
+     "damp_mean": 0.0,
+     "damp_sd": 0.0,
+     "difference": 0.0,
+     "verdict": "within the noise",
+     "difference_in_years_6_to_10": 0.0
+    },
+    "global.top_net_shortwave": {
+     "base_mean": 205.629381,
+     "base_sd": 0.1414312,
+     "damp_mean": 200.271228,
+     "damp_sd": 0.155619,
+     "difference": -5.358153,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -4.377532
+    },
+    "global.top_net_longwave": {
+     "base_mean": -205.487197,
+     "base_sd": 0.1275915,
+     "damp_mean": -199.686195,
+     "damp_sd": 0.3120172,
+     "difference": 5.801002,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -1.632913
+    },
+    "site.rain.night": {
+     "base_mean": 0.250268659,
+     "base_sd": 0.1054602,
+     "damp_mean": 1.33330504,
+     "damp_sd": 0.213416,
+     "difference": 1.083036,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": 0.7285588
+    },
+    "site.rain.day": {
+     "base_mean": 1.07034853,
+     "base_sd": 0.2581605,
+     "damp_mean": 1.14765255,
+     "damp_sd": 0.7014464,
+     "difference": 0.07730402,
+     "verdict": "within the noise",
+     "difference_in_years_6_to_10": -1.843737
+    },
+    "site.rain.all": {
+     "base_mean": 0.661917699,
+     "base_sd": 0.1647299,
+     "damp_mean": 1.24167957,
+     "damp_sd": 0.4148348,
+     "difference": 0.5797619,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -0.5654413
+    },
+    "site.ts.all": {
+     "base_mean": 308.983337,
+     "base_sd": 0.1258876,
+     "damp_mean": 301.121658,
+     "damp_sd": 0.1502085,
+     "difference": -7.861679,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -6.026689
+    },
+    "site.wind_10m.all": {
+     "base_mean": 1.92836236,
+     "base_sd": 0.105569,
+     "damp_mean": 2.53422971,
+     "damp_sd": 0.05834273,
+     "difference": 0.6058673,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": 0.7711628
+    },
+    "site.q_low_g_kg.all": {
+     "base_mean": 17.7400351,
+     "base_sd": 0.05785335,
+     "damp_mean": 10.7798769,
+     "damp_sd": 0.06493003,
+     "difference": -6.960158,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -5.371389
+    },
+    "site.theta_e_b_k.night": {
+     "base_mean": 335.127524,
+     "base_sd": 0.1976011,
+     "damp_mean": 307.326216,
+     "damp_sd": 0.4949676,
+     "difference": -27.80131,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -19.81211
+    },
+    "site.theta_e_sat_l_k.night": {
+     "base_mean": 345.533773,
+     "base_sd": 0.1122059,
+     "damp_mean": 311.015703,
+     "damp_sd": 0.3686911,
+     "difference": -34.51807,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -24.65868
+    },
+    "site.b_l_k.night": {
+     "base_mean": -11.638392,
+     "base_sd": 0.1357707,
+     "damp_mean": -5.70644373,
+     "damp_sd": 0.09586535,
+     "difference": 5.931948,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": 3.713637
+    },
+    "site.excess_k.night": {
+     "base_mean": 6.37940955,
+     "base_sd": 0.1053884,
+     "damp_mean": 2.78916143,
+     "damp_sd": 0.1397463,
+     "difference": -3.590248,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -3.192709
+    },
+    "site.vapour_fall_g_kg.all": {
+     "base_mean": 5.85446115,
+     "base_sd": 0.1822457,
+     "damp_mean": 5.13381866,
+     "damp_sd": 0.1486264,
+     "difference": -0.7206425,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -0.7298563
+    },
+    "site.rain.night_share": {
+     "base_mean": 0.185336598,
+     "base_sd": 0.05687022,
+     "damp_mean": 0.56743319,
+     "damp_sd": 0.1359291,
+     "difference": 0.3820966,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": 0.6216111
+    },
+    "wind.zonal_mean_largest_eastward": {
+     "base_mean": 24.9565342,
+     "base_sd": 0.2909408,
+     "damp_mean": 8.68736358,
+     "damp_sd": 0.4597645,
+     "difference": -16.26917,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -15.81095
+    },
+    "wind.zonal_mean_largest_westward": {
+     "base_mean": -1.94447347,
+     "base_sd": 0.04632785,
+     "damp_mean": -1.94429597,
+     "damp_sd": 0.1313425,
+     "difference": 0.0001775004,
+     "verdict": "within the noise",
+     "difference_in_years_6_to_10": 0.1142783
+    },
+    "wind.rms_top_level": {
+     "base_mean": 6.05801151,
+     "base_sd": 0.1509473,
+     "damp_mean": 0.71455429,
+     "damp_sd": 0.007245829,
+     "difference": -5.343457,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -5.006313
+    },
+    "wind.rms_second_level": {
+     "base_mean": 20.6977643,
+     "base_sd": 0.1960468,
+     "damp_mean": 4.45987649,
+     "damp_sd": 0.05627084,
+     "difference": -16.23789,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -14.80924
+    },
+    "energy.all_wavenumbers.top": {
+     "base_mean": 1.21639945e-11,
+     "base_sd": 6.090567e-13,
+     "damp_mean": 1.69163459e-13,
+     "damp_sd": 3.437683e-15,
+     "difference": -1.199483e-11,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -1.087662e-11
+    },
+    "energy.all_wavenumbers.second": {
+     "base_mean": 1.4193138e-10,
+     "base_sd": 2.691568e-12,
+     "damp_mean": 6.59024172e-12,
+     "damp_sd": 1.660441e-13,
+     "difference": -1.353411e-10,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -1.128087e-10
+    },
+    "energy.wavenumbers_15_to_21.sigma_050": {
+     "base_mean": 1.47876768e-13,
+     "base_sd": 5.90276e-15,
+     "damp_mean": 1.18826241e-13,
+     "damp_sd": 3.951562e-15,
+     "difference": -2.905053e-14,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -1.025123e-13
+    },
+    "energy.all_wavenumbers.sigma_050": {
+     "base_mean": 1.44188308e-11,
+     "base_sd": 4.897844e-13,
+     "damp_mean": 2.55736169e-12,
+     "damp_sd": 1.248774e-13,
+     "difference": -1.186147e-11,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -9.28419e-12
+    },
+    "energy.all_wavenumbers.sigma_085": {
+     "base_mean": 2.10571089e-12,
+     "base_sd": 1.8465e-14,
+     "damp_mean": 1.83373584e-12,
+     "damp_sd": 2.45858e-14,
+     "difference": -2.719751e-13,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -2.124675e-13
+    },
+    "temperature.sigma_0.038": {
+     "base_mean": 168.454337,
+     "base_sd": 0.09781334,
+     "damp_mean": 151.381404,
+     "damp_sd": 0.1488931,
+     "difference": -17.07293,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -13.0771
+    },
+    "temperature.sigma_0.119": {
+     "base_mean": 199.905442,
+     "base_sd": 0.05586461,
+     "damp_mean": 180.01761,
+     "damp_sd": 0.1869072,
+     "difference": -19.88783,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -14.78117
+    },
+    "temperature.sigma_0.211": {
+     "base_mean": 231.372139,
+     "base_sd": 0.0510325,
+     "damp_mean": 209.329378,
+     "damp_sd": 0.2314084,
+     "difference": -22.04276,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -16.14969
+    },
+    "temperature.sigma_0.437": {
+     "base_mean": 270.572215,
+     "base_sd": 0.03220143,
+     "damp_mean": 253.41728,
+     "damp_sd": 0.2039759,
+     "difference": -17.15493,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -12.39906
+    },
+    "temperature.sigma_0.855": {
+     "base_mean": 296.310413,
+     "base_sd": 0.04358567,
+     "damp_mean": 286.447255,
+     "damp_sd": 0.1232447,
+     "difference": -9.863159,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -6.918699
+    },
+    "temperature.sigma_0.994": {
+     "base_mean": 304.131387,
+     "base_sd": 0.05261459,
+     "damp_mean": 293.21466,
+     "damp_sd": 0.1330748,
+     "difference": -10.91673,
+     "verdict": "an effect",
+     "difference_in_years_6_to_10": -7.931094
+    }
+   },
+   "latitudes_deg": [85.76059, 80.26878, 74.74454, 69.21298, 63.67864, 58.14295, 52.60653, 47.06964, 41.53246, 35.99508, 30.45755, 24.91993, 19.38223, 13.84448, 8.306703, 2.768903, -2.768903, -8.306703, -13.84448, -19.38223, -24.91993, -30.45755, -35.99508, -41.53246, -47.06964, -52.60653, -58.14295, -63.67864, -69.21298, -74.74454, -80.26878, -85.76059]
+  },
+  "wind_watch": {
+   "damp_diffusion": {
+    "1": {
+     "m_s": 30.38405,
+     "share_of_limit": 0.661055,
+     "finite": true
+    },
+    "2": {
+     "m_s": 30.89689,
+     "share_of_limit": 0.672213,
+     "finite": true
+    },
+    "3": {
+     "m_s": 31.15284,
+     "share_of_limit": 0.677781,
+     "finite": true
+    },
+    "4": {
+     "m_s": 31.80036,
+     "share_of_limit": 0.691869,
+     "finite": true
+    },
+    "5": {
+     "m_s": 33.03255,
+     "share_of_limit": 0.718678,
+     "finite": true
+    },
+    "6": {
+     "m_s": 32.55868,
+     "share_of_limit": 0.708368,
+     "finite": true
+    },
+    "7": {
+     "m_s": 33.33413,
+     "share_of_limit": 0.725239,
+     "finite": true
+    },
+    "8": {
+     "m_s": 34.69909,
+     "share_of_limit": 0.754936,
+     "finite": true
+    },
+    "9": {
+     "m_s": 34.45237,
+     "share_of_limit": 0.749568,
+     "finite": true
+    },
+    "10": {
+     "m_s": 33.76036,
+     "share_of_limit": 0.734512,
+     "finite": true
+    }
+   },
+   "damp_friction": {
+    "1": {
+     "m_s": 22.40692,
+     "share_of_limit": 0.487499,
+     "finite": true
+    },
+    "2": {
+     "m_s": 16.61118,
+     "share_of_limit": 0.361404,
+     "finite": true
+    },
+    "3": {
+     "m_s": 14.16904,
+     "share_of_limit": 0.308271,
+     "finite": true
+    },
+    "4": {
+     "m_s": 13.40568,
+     "share_of_limit": 0.291663,
+     "finite": true
+    },
+    "5": {
+     "m_s": 13.36973,
+     "share_of_limit": 0.29088,
+     "finite": true
+    },
+    "6": {
+     "m_s": 13.0422,
+     "share_of_limit": 0.283755,
+     "finite": true
+    },
+    "7": {
+     "m_s": 13.30939,
+     "share_of_limit": 0.289568,
+     "finite": true
+    },
+    "8": {
+     "m_s": 12.49745,
+     "share_of_limit": 0.271903,
+     "finite": true
+    },
+    "9": {
+     "m_s": 13.38451,
+     "share_of_limit": 0.291202,
+     "finite": true
+    },
+    "10": {
+     "m_s": 14.14301,
+     "share_of_limit": 0.307704,
+     "finite": true
+    }
+   }
+  },
+  "cost": {
+   "base": {
+    "years_run": 30,
+    "wall_s_follow_up": 5223.33,
+    "folder_bytes": 8633510291,
+    "aborted": null,
+    "finished": true
+   },
+   "damp": {
+    "years_run": 30,
+    "wall_s_follow_up": 5217.59,
+    "folder_bytes": 8633510293,
+    "aborted": null,
+    "finished": true
+   },
+   "damp_diffusion": {
+    "years_run": 10,
+    "wall_s_follow_up": 2222.64,
+    "folder_bytes": 2889233905,
+    "aborted": null,
+    "finished": true
+   },
+   "damp_friction": {
+    "years_run": 10,
+    "wall_s_follow_up": 2205.29,
+    "folder_bytes": 2889229553,
+    "aborted": null,
+    "finished": true
+   }
+  }
+ },
+ "readings_of_the_additions": {
+  "what": "The readings of the follow-up's three additions (rules.md, fifth amendment).",
+  "evidence": "sensitivity runs of the lab's GCM from one restart; spectra and sinks from fields that are means over 143 steps; no statement about the Moon's real climate",
+  "levels": {
+   "sigma_0211": 2,
+   "sigma_0437": 4,
+   "sigma_0855": 9
+  },
+  "diffusion": {
+   "order": "(n - 15)/6 squared from n = 16 to 21, PlaSim's NHDIFF 15 and NDEL 2",
+   "stated_days_at_n_21": {
+    "d": 0.2,
+    "z": 1.1,
+    "t": 5.6,
+    "q": 0.1
+   },
+   "friction_stated_days": [20.0, 100.0]
+  },
+  "acts_longer_than_stated_by": {
+   "base": {
+    "diffusion": 27.321661,
+    "friction": 27.321661
+   },
+   "dyn": {
+    "diffusion": 27.321661,
+    "friction": 27.321661
+   },
+   "damp": {
+    "diffusion": 1.0,
+    "friction": 1.0
+   },
+   "both": {
+    "diffusion": 1.0,
+    "friction": 1.0
+   },
+   "damp_diffusion": {
+    "diffusion": 1.0,
+    "friction": 27.321661
+   },
+   "damp_friction": {
+    "diffusion": 27.321661,
+    "friction": 1.0
+   },
+   "times_13p66": {
+    "diffusion": 13.66083,
+    "friction": 13.66083
+   },
+   "times_6p83": {
+    "diffusion": 6.8304152,
+    "friction": 6.8304152
+   },
+   "times_3p42": {
+    "diffusion": 3.4152076,
+    "friction": 3.4152076
+   },
+   "times_1p71": {
+    "diffusion": 1.7076038,
+    "friction": 1.7076038
+   }
+  },
+  "spectra_years_6_to_10": {
+   "base": {
+    "sigma_0211": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [121.0873, 1.957848, 14.93001, 0.5280255, 1.40859, 0.1824572, 0.201782, 0.09890528, 0.07826924, 0.06630269, 0.05255336, 0.0494025, 0.04625275, 0.04426721, 0.04077346, 0.0385026, 0.038222, 0.03562444, 0.03351424, 0.03631726, 0.03530481],
+      "slope_8_to_21": -1.026138,
+      "slope_8_to_16": -1.32006,
+      "slope_17_to_21": -0.2755078,
+      "tail_ratio": 0.5093633,
+      "verdict": "piles up toward the truncation"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.488812,
+      "slope_8_to_16": -2.07761,
+      "slope_17_to_21": -2.136306,
+      "tail_ratio": 0.3432426,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": 0.5835531,
+      "slope_8_to_16": 0.4584523,
+      "slope_17_to_21": 0.7790908,
+      "tail_ratio": 1.515857,
+      "verdict": "keeps one slope"
+     }
+    },
+    "sigma_0437": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [13.0912, 0.8397448, 1.562683, 0.1881532, 0.1434356, 0.09595882, 0.07817855, 0.0713152, 0.06707145, 0.06181934, 0.05782883, 0.05775098, 0.05389718, 0.05079918, 0.04898782, 0.04730044, 0.04505746, 0.04315595, 0.04261928, 0.03802622, 0.03519167],
+      "slope_8_to_21": -0.6712584,
+      "slope_8_to_16": -0.59208,
+      "slope_17_to_21": -1.166156,
+      "tail_ratio": 0.6293551,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.397517,
+      "slope_8_to_16": -1.91692,
+      "slope_17_to_21": -2.199938,
+      "tail_ratio": 0.3739345,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": 0.1534262,
+      "slope_8_to_16": 0.3332749,
+      "slope_17_to_21": -0.5658257,
+      "tail_ratio": 1.081881,
+      "verdict": "keeps one slope"
+     }
+    },
+    "sigma_0855": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [1.105722, 0.2780958, 0.5710678, 0.1937612, 0.1258761, 0.1119957, 0.09016078, 0.07489092, 0.07090534, 0.06615055, 0.06415301, 0.06292025, 0.06191455, 0.05969296, 0.05802228, 0.05669058, 0.05691444, 0.05614754, 0.05474081, 0.05488706, 0.05717734],
+      "slope_8_to_21": -0.3052238,
+      "slope_8_to_16": -0.3831113,
+      "slope_17_to_21": -0.03225426,
+      "tail_ratio": 0.8220485,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.31954,
+      "slope_8_to_16": -1.836315,
+      "slope_17_to_21": -2.062206,
+      "tail_ratio": 0.3915227,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -0.1498024,
+      "slope_8_to_16": -0.03271503,
+      "slope_17_to_21": -0.8388896,
+      "tail_ratio": 0.8933366,
+      "verdict": "keeps one slope"
+     }
+    }
+   },
+   "times_13p66": {
+    "sigma_0211": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [90.36664, 1.971514, 12.94938, 0.5125205, 1.523858, 0.2159574, 0.2480748, 0.1177774, 0.09886726, 0.07681254, 0.06510959, 0.06165143, 0.05663314, 0.05380867, 0.0515936, 0.04802177, 0.04597018, 0.04236114, 0.03861962, 0.04011651, 0.03761593],
+      "slope_8_to_21": -1.112619,
+      "slope_8_to_16": -1.267372,
+      "slope_17_to_21": -0.8704627,
+      "tail_ratio": 0.4721154,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.469057,
+      "slope_8_to_16": -2.026725,
+      "slope_17_to_21": -2.191745,
+      "tail_ratio": 0.3497301,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": 0.2369197,
+      "slope_8_to_16": 0.3134439,
+      "slope_17_to_21": -0.2192745,
+      "tail_ratio": 1.166932,
+      "verdict": "keeps one slope"
+     }
+    },
+    "sigma_0437": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [7.026501, 0.5777163, 0.9629939, 0.1631711, 0.1302415, 0.1067057, 0.09734557, 0.08913108, 0.08446474, 0.08037034, 0.07561032, 0.07166332, 0.06912971, 0.06652552, 0.06477273, 0.06105771, 0.05783298, 0.05611859, 0.05368949, 0.04680337, 0.0426378],
+      "slope_8_to_21": -0.6867302,
+      "slope_8_to_16": -0.538679,
+      "slope_17_to_21": -1.485916,
+      "tail_ratio": 0.62073,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.409907,
+      "slope_8_to_16": -1.934905,
+      "slope_17_to_21": -2.197678,
+      "tail_ratio": 0.3712877,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -0.2437148,
+      "slope_8_to_16": 0.2105816,
+      "slope_17_to_21": -2.103559,
+      "tail_ratio": 0.8008894,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0855": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [1.276422, 0.2635132, 0.6607406, 0.2043087, 0.1388219, 0.1166124, 0.09132471, 0.07965462, 0.07159073, 0.06705146, 0.06634194, 0.06349586, 0.05971182, 0.05823621, 0.05643462, 0.05516496, 0.05470756, 0.05266198, 0.05074014, 0.04862543, 0.04887513],
+      "slope_8_to_21": -0.4797757,
+      "slope_8_to_16": -0.5034989,
+      "slope_17_to_21": -0.581467,
+      "tail_ratio": 0.7213542,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.32535,
+      "slope_8_to_16": -1.821336,
+      "slope_17_to_21": -2.062104,
+      "tail_ratio": 0.3907897,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -0.5300155,
+      "slope_8_to_16": -0.2054997,
+      "slope_17_to_21": -2.106824,
+      "tail_ratio": 0.6731262,
+      "verdict": "falls off early"
+     }
+    }
+   },
+   "times_6p83": {
+    "sigma_0211": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [52.44432, 2.170575, 9.028112, 0.5155775, 1.182241, 0.2363499, 0.2528261, 0.1399915, 0.1233865, 0.1001085, 0.08838774, 0.0816132, 0.07715709, 0.07185854, 0.06809752, 0.06506359, 0.05905583, 0.05395199, 0.04720895, 0.04690029, 0.04050693],
+      "slope_8_to_21": -1.18282,
+      "slope_8_to_16": -1.113455,
+      "slope_17_to_21": -1.692694,
+      "tail_ratio": 0.4418289,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.456403,
+      "slope_8_to_16": -1.983875,
+      "slope_17_to_21": -2.33919,
+      "tail_ratio": 0.3545076,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -0.06549913,
+      "slope_8_to_16": 0.3825884,
+      "slope_17_to_21": -1.783088,
+      "tail_ratio": 0.902265,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0437": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [3.01395, 0.3730605, 0.5264904, 0.1288597, 0.1199664, 0.1122518, 0.1029006, 0.09983496, 0.09027157, 0.08843464, 0.08278145, 0.08035394, 0.07674651, 0.07216747, 0.06849815, 0.06461656, 0.06169071, 0.05687097, 0.0531602, 0.04606787, 0.04077292],
+      "slope_8_to_21": -0.8236549,
+      "slope_8_to_16": -0.5878734,
+      "slope_17_to_21": -1.95791,
+      "tail_ratio": 0.5571723,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.383951,
+      "slope_8_to_16": -1.921455,
+      "slope_17_to_21": -2.102006,
+      "tail_ratio": 0.379595,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -0.961362,
+      "slope_8_to_16": 0.03833849,
+      "slope_17_to_21": -5.007124,
+      "tail_ratio": 0.4693177,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0855": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [1.332111, 0.2557008, 0.6940759, 0.225701, 0.1533921, 0.1228439, 0.0954595, 0.08224298, 0.07869971, 0.06858651, 0.06735094, 0.0644707, 0.06090619, 0.0581746, 0.0573116, 0.05383686, 0.05192772, 0.04892993, 0.0466744, 0.04286813, 0.0409336],
+      "slope_8_to_21": -0.6852889,
+      "slope_8_to_16": -0.6005105,
+      "slope_17_to_21": -1.14994,
+      "tail_ratio": 0.620609,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.319886,
+      "slope_8_to_16": -1.8302,
+      "slope_17_to_21": -2.011484,
+      "tail_ratio": 0.3947835,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -1.106696,
+      "slope_8_to_16": -0.2962748,
+      "slope_17_to_21": -4.401469,
+      "tail_ratio": 0.4362964,
+      "verdict": "falls off early"
+     }
+    }
+   },
+   "times_3p42": {
+    "sigma_0211": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [22.97229, 2.598061, 3.830805, 0.5972257, 0.5017534, 0.232992, 0.1891208, 0.1502719, 0.1383203, 0.1250686, 0.1162146, 0.1065203, 0.1011219, 0.09694139, 0.09214549, 0.08558044, 0.07759852, 0.06768662, 0.05689065, 0.05083079, 0.0411109],
+      "slope_8_to_21": -1.194434,
+      "slope_8_to_16": -0.8019945,
+      "slope_17_to_21": -2.941615,
+      "tail_ratio": 0.4252837,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.447179,
+      "slope_8_to_16": -1.933658,
+      "slope_17_to_21": -2.365281,
+      "tail_ratio": 0.3593838,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -0.5675019,
+      "slope_8_to_16": 0.4026017,
+      "slope_17_to_21": -4.497118,
+      "tail_ratio": 0.6113813,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0437": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [0.8983417, 0.2672312, 0.5693853, 0.1629556, 0.1388568, 0.1173984, 0.1017417, 0.0966331, 0.08786379, 0.08304618, 0.07719837, 0.07023434, 0.0659424, 0.0604711, 0.05618918, 0.05281232, 0.04648364, 0.04149928, 0.03664295, 0.03227432, 0.02847231],
+      "slope_8_to_21": -1.217082,
+      "slope_8_to_16": -0.8765788,
+      "slope_17_to_21": -2.329318,
+      "tail_ratio": 0.4183644,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.408907,
+      "slope_8_to_16": -1.9242,
+      "slope_17_to_21": -2.223214,
+      "tail_ratio": 0.3715528,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -2.012363,
+      "slope_8_to_16": -0.2002558,
+      "slope_17_to_21": -8.404564,
+      "tail_ratio": 0.2220829,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0855": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [1.284664, 0.2314017, 0.4883202, 0.2215332, 0.1419428, 0.1077073, 0.08822914, 0.08149394, 0.07362571, 0.06645515, 0.06281553, 0.06021125, 0.05668176, 0.05351255, 0.05195145, 0.05017013, 0.04644791, 0.04164788, 0.0362637, 0.03194908, 0.02989247],
+      "slope_8_to_21": -0.9491369,
+      "slope_8_to_16": -0.6900673,
+      "slope_17_to_21": -2.174127,
+      "tail_ratio": 0.5069374,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.349605,
+      "slope_8_to_16": -1.798347,
+      "slope_17_to_21": -2.050874,
+      "tail_ratio": 0.3849635,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -2.052674,
+      "slope_8_to_16": -0.4595038,
+      "slope_17_to_21": -7.52474,
+      "tail_ratio": 0.2156518,
+      "verdict": "falls off early"
+     }
+    }
+   },
+   "times_1p71": {
+    "sigma_0211": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [13.86545, 2.695185, 1.817832, 0.5270581, 0.3308221, 0.2453573, 0.1990058, 0.1705235, 0.1576368, 0.146711, 0.1408838, 0.1304556, 0.1231608, 0.1173375, 0.1144371, 0.1013551, 0.08328618, 0.06477669, 0.0499919, 0.0396162, 0.03147892],
+      "slope_8_to_21": -1.576229,
+      "slope_8_to_16": -0.6991034,
+      "slope_17_to_21": -4.615856,
+      "tail_ratio": 0.3113459,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.440395,
+      "slope_8_to_16": -1.919384,
+      "slope_17_to_21": -2.463565,
+      "tail_ratio": 0.3604268,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -1.372199,
+      "slope_8_to_16": 0.3966384,
+      "slope_17_to_21": -7.640175,
+      "tail_ratio": 0.337996,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0437": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [0.4965062, 0.3633252, 0.5632191, 0.1866456, 0.1359522, 0.1147868, 0.1003076, 0.08650904, 0.07930239, 0.06971383, 0.06509717, 0.05788346, 0.05289016, 0.04911826, 0.04433457, 0.03916442, 0.03280021, 0.02625622, 0.02048927, 0.01682319, 0.01399968],
+      "slope_8_to_21": -1.802793,
+      "slope_8_to_16": -1.121192,
+      "slope_17_to_21": -4.070604,
+      "tail_ratio": 0.270457,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.437032,
+      "slope_8_to_16": -1.946832,
+      "slope_17_to_21": -2.318474,
+      "tail_ratio": 0.3634593,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -3.095478,
+      "slope_8_to_16": -0.3841132,
+      "slope_17_to_21": -11.62599,
+      "tail_ratio": 0.1019466,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0855": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [1.114649, 0.2466065, 0.4171371, 0.2285597, 0.1364592, 0.1067552, 0.08441404, 0.07843186, 0.07065824, 0.06609624, 0.06110157, 0.05705729, 0.05422939, 0.05187077, 0.04976795, 0.04647479, 0.04052438, 0.03415753, 0.02765206, 0.02262278, 0.01952125],
+      "slope_8_to_21": -1.294245,
+      "slope_8_to_16": -0.7302605,
+      "slope_17_to_21": -3.546374,
+      "tail_ratio": 0.3898122,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.386256,
+      "slope_8_to_16": -1.80807,
+      "slope_17_to_21": -2.120346,
+      "tail_ratio": 0.3758746,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -3.124762,
+      "slope_8_to_16": -0.6092109,
+      "slope_17_to_21": -10.55937,
+      "tail_ratio": 0.09899479,
+      "verdict": "falls off early"
+     }
+    }
+   },
+   "damp": {
+    "sigma_0211": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [12.68997, 2.747342, 1.67059, 0.5046047, 0.3397773, 0.2568768, 0.2049329, 0.1753767, 0.1643957, 0.1530956, 0.1428843, 0.131214, 0.1237058, 0.1142728, 0.1098911, 0.09422953, 0.06912625, 0.04857501, 0.0348695, 0.0257099, 0.02070837],
+      "slope_8_to_21": -2.085262,
+      "slope_8_to_16": -0.847861,
+      "slope_17_to_21": -5.780314,
+      "tail_ratio": 0.2116501,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.456912,
+      "slope_8_to_16": -1.912943,
+      "slope_17_to_21": -2.495932,
+      "tail_ratio": 0.3562332,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -2.134148,
+      "slope_8_to_16": 0.3129434,
+      "slope_17_to_21": -9.896767,
+      "tail_ratio": 0.1907466,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0437": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [0.4518793, 0.4379782, 0.6521867, 0.2107459, 0.1459588, 0.1240899, 0.1028762, 0.08697236, 0.07648741, 0.06736543, 0.06085334, 0.05341353, 0.04811998, 0.04319277, 0.03893077, 0.03286659, 0.02556988, 0.01857496, 0.01301044, 0.009565169, 0.007101337],
+      "slope_8_to_21": -2.413222,
+      "slope_8_to_16": -1.355532,
+      "slope_17_to_21": -6.108532,
+      "tail_ratio": 0.1747791,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.463553,
+      "slope_8_to_16": -1.965458,
+      "slope_17_to_21": -2.394789,
+      "tail_ratio": 0.3561208,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -4.027691,
+      "slope_8_to_16": -0.5144204,
+      "slope_17_to_21": -13.7843,
+      "tail_ratio": 0.05124226,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0855": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [1.121174, 0.2334344, 0.4382517, 0.241221, 0.1372034, 0.1115618, 0.08400554, 0.07872106, 0.07175242, 0.06776684, 0.06288123, 0.05680026, 0.05196614, 0.05115996, 0.04927186, 0.04468916, 0.03588943, 0.02721134, 0.01970023, 0.01497907, 0.01157354],
+      "slope_8_to_21": -1.771278,
+      "slope_8_to_16": -0.8041467,
+      "slope_17_to_21": -5.416597,
+      "tail_ratio": 0.2717499,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.404387,
+      "slope_8_to_16": -1.828832,
+      "slope_17_to_21": -2.235997,
+      "tail_ratio": 0.3727367,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -4.062381,
+      "slope_8_to_16": -0.7487497,
+      "slope_17_to_21": -12.52557,
+      "tail_ratio": 0.04874435,
+      "verdict": "falls off early"
+     }
+    }
+   },
+   "dyn": {
+    "sigma_0211": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [106.6183, 1.658233, 12.73162, 0.380011, 1.342603, 0.1565455, 0.2168988, 0.09448159, 0.08504363, 0.06446993, 0.05568443, 0.05123898, 0.0472611, 0.04518995, 0.04198979, 0.04032394, 0.03833885, 0.03700573, 0.03440415, 0.03651026, 0.03519206],
+      "slope_8_to_21": -1.021175,
+      "slope_8_to_16": -1.26425,
+      "slope_17_to_21": -0.3561923,
+      "tail_ratio": 0.5097771,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.45685,
+      "slope_8_to_16": -2.029616,
+      "slope_17_to_21": -2.149824,
+      "tail_ratio": 0.3516247,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": 0.7340251,
+      "slope_8_to_16": 0.560395,
+      "slope_17_to_21": 0.9991253,
+      "tail_ratio": 1.682485,
+      "verdict": "keeps one slope"
+     }
+    },
+    "sigma_0437": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [9.873957, 0.3346072, 1.11921, 0.1384131, 0.1129883, 0.09439738, 0.08321702, 0.07546185, 0.06869451, 0.06491292, 0.06216867, 0.06071924, 0.05674165, 0.05397176, 0.05274791, 0.05078729, 0.04901713, 0.04742511, 0.04551788, 0.04099807, 0.03895889],
+      "slope_8_to_21": -0.620863,
+      "slope_8_to_16": -0.5523002,
+      "slope_17_to_21": -1.139575,
+      "tail_ratio": 0.6510627,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.392791,
+      "slope_8_to_16": -1.923874,
+      "slope_17_to_21": -2.197937,
+      "tail_ratio": 0.3757197,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": 0.1795893,
+      "slope_8_to_16": 0.364709,
+      "slope_17_to_21": -0.7037566,
+      "tail_ratio": 1.10087,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0855": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [1.069236, 0.2617926, 0.5811287, 0.1937288, 0.1299989, 0.1099749, 0.0849759, 0.07380629, 0.06834935, 0.06449771, 0.06312195, 0.06015972, 0.05839245, 0.05692026, 0.05548703, 0.05396297, 0.05497991, 0.05238504, 0.05155216, 0.05101205, 0.05296532],
+      "slope_8_to_21": -0.359049,
+      "slope_8_to_16": -0.4321334,
+      "slope_17_to_21": -0.2003504,
+      "tail_ratio": 0.7877103,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.297029,
+      "slope_8_to_16": -1.814598,
+      "slope_17_to_21": -2.144355,
+      "tail_ratio": 0.3996576,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -0.1684892,
+      "slope_8_to_16": -0.01368383,
+      "slope_17_to_21": -1.019266,
+      "tail_ratio": 0.8771658,
+      "verdict": "falls off early"
+     }
+    }
+   },
+   "both": {
+    "sigma_0211": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [14.55306, 2.941775, 2.106443, 0.5902191, 0.3654319, 0.2484628, 0.189716, 0.1654114, 0.147414, 0.1387674, 0.1310293, 0.1201881, 0.1120082, 0.1056956, 0.09927808, 0.08596848, 0.06249759, 0.04290501, 0.03032988, 0.02210142, 0.01766322],
+      "slope_8_to_21": -2.155155,
+      "slope_8_to_16": -0.8660271,
+      "slope_17_to_21": -6.053782,
+      "tail_ratio": 0.200978,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.447761,
+      "slope_8_to_16": -1.916341,
+      "slope_17_to_21": -2.358579,
+      "tail_ratio": 0.358838,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -2.024049,
+      "slope_8_to_16": 0.434137,
+      "slope_17_to_21": -9.651324,
+      "tail_ratio": 0.2028243,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0437": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [0.7506673, 0.3068504, 0.4762529, 0.195402, 0.1438225, 0.1245817, 0.1025787, 0.08833069, 0.0769826, 0.06921643, 0.06228527, 0.05463182, 0.04855953, 0.04451039, 0.0402612, 0.03432651, 0.02652242, 0.01914912, 0.01368006, 0.009976355, 0.007248829],
+      "slope_8_to_21": -2.385518,
+      "slope_8_to_16": -1.32106,
+      "slope_17_to_21": -6.144268,
+      "tail_ratio": 0.1780297,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.441331,
+      "slope_8_to_16": -1.94317,
+      "slope_17_to_21": -2.307371,
+      "tail_ratio": 0.3621197,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -3.878087,
+      "slope_8_to_16": -0.4175059,
+      "slope_17_to_21": -13.34864,
+      "tail_ratio": 0.05596805,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0855": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [0.680557, 0.3292677, 0.4298519, 0.2361298, 0.1427523, 0.1163105, 0.08832787, 0.08309447, 0.07251906, 0.06730862, 0.06186476, 0.05794269, 0.05250279, 0.05089973, 0.04826332, 0.04209462, 0.0341769, 0.02619036, 0.01921135, 0.01493293, 0.01137368],
+      "slope_8_to_21": -1.835291,
+      "slope_8_to_16": -0.9039198,
+      "slope_17_to_21": -5.229002,
+      "tail_ratio": 0.2615339,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.40346,
+      "slope_8_to_16": -1.869355,
+      "slope_17_to_21": -2.19502,
+      "tail_ratio": 0.3729071,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -3.947913,
+      "slope_8_to_16": -0.6813568,
+      "slope_17_to_21": -12.11315,
+      "tail_ratio": 0.05223376,
+      "verdict": "falls off early"
+     }
+    }
+   },
+   "damp_diffusion": {
+    "sigma_0211": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [97.14266, 1.855195, 20.044, 0.8746345, 3.635747, 0.5169319, 0.7965671, 0.2641494, 0.2315063, 0.1205896, 0.09981467, 0.07305707, 0.06213795, 0.05408088, 0.04600731, 0.03771562, 0.03061589, 0.02207786, 0.01555217, 0.01260968, 0.008732022],
+      "slope_8_to_21": -3.32785,
+      "slope_8_to_16": -2.882366,
+      "slope_17_to_21": -5.810605,
+      "tail_ratio": 0.09341411,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.632073,
+      "slope_8_to_16": -2.200877,
+      "slope_17_to_21": -2.375446,
+      "tail_ratio": 0.3057881,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -2.087713,
+      "slope_8_to_16": -0.3301913,
+      "slope_17_to_21": -8.251569,
+      "tail_ratio": 0.2132991,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0437": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [11.35746, 1.297157, 3.646202, 0.3546371, 0.5015551, 0.1678692, 0.1536684, 0.09422312, 0.08410463, 0.06141441, 0.0537994, 0.04918419, 0.04272697, 0.03841936, 0.03477945, 0.03017795, 0.02428903, 0.01909136, 0.01496358, 0.0101796, 0.007217786],
+      "slope_8_to_21": -2.378315,
+      "slope_8_to_16": -1.63153,
+      "slope_17_to_21": -5.76464,
+      "tail_ratio": 0.1876585,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.517901,
+      "slope_8_to_16": -2.067768,
+      "slope_17_to_21": -2.288769,
+      "tail_ratio": 0.3403674,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -3.373205,
+      "slope_8_to_16": -0.5958574,
+      "slope_17_to_21": -12.36111,
+      "tail_ratio": 0.08574311,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0855": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [0.7748235, 0.3516104, 0.8660874, 0.2899243, 0.2000926, 0.148659, 0.119319, 0.1042395, 0.09189078, 0.08219449, 0.07562533, 0.06863065, 0.0645287, 0.06060825, 0.05739418, 0.05017051, 0.04090281, 0.03109046, 0.02379985, 0.01918452, 0.01412603],
+      "slope_8_to_21": -1.846939,
+      "slope_8_to_16": -0.9909451,
+      "slope_17_to_21": -4.936568,
+      "tail_ratio": 0.2608994,
+      "verdict": "falls off early"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.384627,
+      "slope_8_to_16": -1.859741,
+      "slope_17_to_21": -2.274081,
+      "tail_ratio": 0.3755269,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -3.385055,
+      "slope_8_to_16": -0.5585014,
+      "slope_17_to_21": -11.24341,
+      "tail_ratio": 0.08037489,
+      "verdict": "falls off early"
+     }
+    }
+   },
+   "damp_friction": {
+    "sigma_0211": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [7.547532, 2.024249, 0.5581245, 0.2426632, 0.198354, 0.1896492, 0.1836469, 0.1762041, 0.171194, 0.1749645, 0.1729093, 0.1696411, 0.1742497, 0.172149, 0.1748473, 0.1720136, 0.1719933, 0.1699051, 0.1659885, 0.1612594, 0.1599006],
+      "slope_8_to_21": -0.06863389,
+      "slope_8_to_16": -0.01289583,
+      "slope_17_to_21": -0.3747409,
+      "tail_ratio": 0.9495949,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.280965,
+      "slope_8_to_16": -1.830426,
+      "slope_17_to_21": -1.942514,
+      "tail_ratio": 0.4080865,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": 0.9792106,
+      "slope_8_to_16": 1.095194,
+      "slope_17_to_21": 0.2433003,
+      "tail_ratio": 1.897337,
+      "verdict": "keeps one slope"
+     }
+    },
+    "sigma_0437": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [0.2580637, 0.1254039, 0.1101361, 0.07348258, 0.07179468, 0.07851641, 0.08534506, 0.08743427, 0.09326383, 0.09637646, 0.09908693, 0.1014527, 0.1050582, 0.1058886, 0.1085146, 0.1097601, 0.1092972, 0.1134152, 0.1114674, 0.1144947, 0.129385],
+      "slope_8_to_21": 0.306203,
+      "slope_8_to_16": 0.316395,
+      "slope_17_to_21": 0.64602,
+      "tail_ratio": 1.226833,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.355831,
+      "slope_8_to_16": -1.898124,
+      "slope_17_to_21": -2.052274,
+      "tail_ratio": 0.3856008,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": 0.1699933,
+      "slope_8_to_16": 0.4320634,
+      "slope_17_to_21": -0.8554007,
+      "tail_ratio": 1.079095,
+      "verdict": "falls off early"
+     }
+    },
+    "sigma_0855": {
+     "kinetic": {
+      "by_wavenumber_1_to_21": [1.638184, 0.1742157, 0.3234032, 0.177633, 0.0997658, 0.08314553, 0.0704677, 0.06683585, 0.06034138, 0.06059913, 0.05839932, 0.05428787, 0.0539537, 0.05273456, 0.05139095, 0.05066143, 0.0510019, 0.04987909, 0.04873879, 0.04716463, 0.04926526],
+      "slope_8_to_21": -0.3181719,
+      "slope_8_to_16": -0.3817991,
+      "slope_17_to_21": -0.2429163,
+      "tail_ratio": 0.8114452,
+      "verdict": "keeps one slope"
+     },
+     "temperature": {
+      "slope_8_to_21": -1.25444,
+      "slope_8_to_16": -1.75601,
+      "slope_17_to_21": -1.925765,
+      "tail_ratio": 0.4144046,
+      "verdict": "keeps one slope"
+     },
+     "humidity": {
+      "slope_8_to_21": -0.4020022,
+      "slope_8_to_16": -0.1223072,
+      "slope_17_to_21": -1.781128,
+      "tail_ratio": 0.7372641,
+      "verdict": "falls off early"
+     }
+    }
+   }
+  },
+  "heat_check_sinks": {
+   "base": {
+    "year_1": {
+     "friction_w_m2": 0.009427094,
+     "diffusion_of_vorticity_w_m2": 0.004644171,
+     "diffusion_of_divergence_w_m2": 0.01135039,
+     "all_w_m2": 0.02542166,
+     "kinetic_energy_of_the_column_j_m2": 2267752.0
+    },
+    "years_6_to_10": {
+     "friction_w_m2": 0.01368997,
+     "diffusion_of_vorticity_w_m2": 0.004251861,
+     "diffusion_of_divergence_w_m2": 0.0094778,
+     "all_w_m2": 0.02741963,
+     "kinetic_energy_of_the_column_j_m2": 3128351.0
+    }
+   },
+   "times_13p66": {
+    "year_1": {
+     "friction_w_m2": 0.01678739,
+     "diffusion_of_vorticity_w_m2": 0.008398314,
+     "diffusion_of_divergence_w_m2": 0.01966399,
+     "all_w_m2": 0.0448497,
+     "kinetic_energy_of_the_column_j_m2": 2182152.0
+    },
+    "years_6_to_10": {
+     "friction_w_m2": 0.01914086,
+     "diffusion_of_vorticity_w_m2": 0.008821393,
+     "diffusion_of_divergence_w_m2": 0.01813352,
+     "all_w_m2": 0.04609577,
+     "kinetic_energy_of_the_column_j_m2": 2300397.0
+    }
+   },
+   "times_6p83": {
+    "year_1": {
+     "friction_w_m2": 0.02887408,
+     "diffusion_of_vorticity_w_m2": 0.01343614,
+     "diffusion_of_divergence_w_m2": 0.03040209,
+     "all_w_m2": 0.07271231,
+     "kinetic_energy_of_the_column_j_m2": 2068114.0
+    },
+    "years_6_to_10": {
+     "friction_w_m2": 0.02038818,
+     "diffusion_of_vorticity_w_m2": 0.01617156,
+     "diffusion_of_divergence_w_m2": 0.03022045,
+     "all_w_m2": 0.06678019,
+     "kinetic_energy_of_the_column_j_m2": 1372005.0
+    }
+   },
+   "times_3p42": {
+    "year_1": {
+     "friction_w_m2": 0.04462107,
+     "diffusion_of_vorticity_w_m2": 0.01979629,
+     "diffusion_of_divergence_w_m2": 0.04353186,
+     "all_w_m2": 0.1079492,
+     "kinetic_energy_of_the_column_j_m2": 1886648.0
+    },
+    "years_6_to_10": {
+     "friction_w_m2": 0.01294444,
+     "diffusion_of_vorticity_w_m2": 0.0282473,
+     "diffusion_of_divergence_w_m2": 0.04546729,
+     "all_w_m2": 0.08665902,
+     "kinetic_energy_of_the_column_j_m2": 624227.2
+    }
+   },
+   "times_1p71": {
+    "year_1": {
+     "friction_w_m2": 0.05987415,
+     "diffusion_of_vorticity_w_m2": 0.02570154,
+     "diffusion_of_divergence_w_m2": 0.05567215,
+     "all_w_m2": 0.1412478,
+     "kinetic_energy_of_the_column_j_m2": 1603465.0
+    },
+    "years_6_to_10": {
+     "friction_w_m2": 0.01153961,
+     "diffusion_of_vorticity_w_m2": 0.04361549,
+     "diffusion_of_divergence_w_m2": 0.056103,
+     "all_w_m2": 0.1112581,
+     "kinetic_energy_of_the_column_j_m2": 411709.3
+    }
+   },
+   "damp": {
+    "year_1": {
+     "friction_w_m2": 0.07253506,
+     "diffusion_of_vorticity_w_m2": 0.03076964,
+     "diffusion_of_divergence_w_m2": 0.06300003,
+     "all_w_m2": 0.1663047,
+     "kinetic_energy_of_the_column_j_m2": 1357714.0
+    },
+    "years_6_to_10": {
+     "friction_w_m2": 0.01429504,
+     "diffusion_of_vorticity_w_m2": 0.05128647,
+     "diffusion_of_divergence_w_m2": 0.0589925,
+     "all_w_m2": 0.124574,
+     "kinetic_energy_of_the_column_j_m2": 385808.9
+    }
+   },
+   "dyn": {
+    "year_1": {
+     "friction_w_m2": 0.009152307,
+     "diffusion_of_vorticity_w_m2": 0.004320019,
+     "diffusion_of_divergence_w_m2": 0.01027315,
+     "all_w_m2": 0.02374547,
+     "kinetic_energy_of_the_column_j_m2": 2209512.0
+    },
+    "years_6_to_10": {
+     "friction_w_m2": 0.01199163,
+     "diffusion_of_vorticity_w_m2": 0.004334171,
+     "diffusion_of_divergence_w_m2": 0.009347743,
+     "all_w_m2": 0.02567354,
+     "kinetic_energy_of_the_column_j_m2": 2699721.0
+    }
+   },
+   "both": {
+    "year_1": {
+     "friction_w_m2": 0.06852991,
+     "diffusion_of_vorticity_w_m2": 0.028977,
+     "diffusion_of_divergence_w_m2": 0.05942181,
+     "all_w_m2": 0.1569287,
+     "kinetic_energy_of_the_column_j_m2": 1295654.0
+    },
+    "years_6_to_10": {
+     "friction_w_m2": 0.0151551,
+     "diffusion_of_vorticity_w_m2": 0.04697764,
+     "diffusion_of_divergence_w_m2": 0.05690212,
+     "all_w_m2": 0.1190349,
+     "kinetic_energy_of_the_column_j_m2": 418320.2
+    }
+   },
+   "damp_diffusion": {
+    "year_1": {
+     "friction_w_m2": 0.009497676,
+     "diffusion_of_vorticity_w_m2": 0.03138276,
+     "diffusion_of_divergence_w_m2": 0.07203096,
+     "all_w_m2": 0.1129114,
+     "kinetic_energy_of_the_column_j_m2": 2481946.0
+    },
+    "years_6_to_10": {
+     "friction_w_m2": 0.01172615,
+     "diffusion_of_vorticity_w_m2": 0.0330428,
+     "diffusion_of_divergence_w_m2": 0.07618181,
+     "all_w_m2": 0.1209508,
+     "kinetic_energy_of_the_column_j_m2": 2848110.0
+    }
+   },
+   "damp_friction": {
+    "year_1": {
+     "friction_w_m2": 0.07491783,
+     "diffusion_of_vorticity_w_m2": 0.005299582,
+     "diffusion_of_divergence_w_m2": 0.01033927,
+     "all_w_m2": 0.09055668,
+     "kinetic_energy_of_the_column_j_m2": 1234161.0
+    },
+    "years_6_to_10": {
+     "friction_w_m2": 0.01273037,
+     "diffusion_of_vorticity_w_m2": 0.01174517,
+     "diffusion_of_divergence_w_m2": 0.01082169,
+     "all_w_m2": 0.03529723,
+     "kinetic_energy_of_the_column_j_m2": 307836.1
+    }
+   }
+  },
+  "sweep_years_6_to_10": {
+   "runs": [
+    "base",
+    "times_13p66",
+    "times_6p83",
+    "times_3p42",
+    "times_1p71",
+    "damp"
+   ],
+   "factors": [27.321661, 13.66083, 6.8304152, 3.4152076, 1.7076038, 1.0],
+   "readings": {
+    "global.ts": {
+     "noise_s": 0.2477589,
+     "means": [303.957002, 303.540529, 302.508707, 300.154845, 297.907163, 296.501541],
+     "steps": [-0.4164731, -1.031821, -2.353862, -2.247683, -1.405621],
+     "flat_steps": [true, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -7.45546,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.0558615, 0.138398, 0.315723, 0.301481, 0.188536]
+    },
+    "global.rain": {
+     "noise_s": 0.02423028,
+     "means": [2.53081664, 2.48553198, 2.39823498, 2.2943666, 2.1440643, 2.04299911],
+     "steps": [-0.04528466, -0.087297, -0.1038684, -0.1503023, -0.1010652],
+     "flat_steps": [true, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -0.4878175,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.0928311, 0.178954, 0.212925, 0.308112, 0.207178]
+    },
+    "global.evap": {
+     "noise_s": 0.02049116,
+     "means": [2.54957104, 2.49729559, 2.39343076, 2.27013121, 2.11952534, 2.02011703],
+     "steps": [-0.05227545, -0.1038648, -0.1232996, -0.1506059, -0.09940831],
+     "flat_steps": [false, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -0.529454,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.0987346, 0.196173, 0.232881, 0.284455, 0.187756]
+    },
+    "global.ntr": {
+     "noise_s": 0.5739195,
+     "means": [1.89250342, 1.2250462, -0.569738549, -2.95334587, -3.91462214, -4.11794207],
+     "steps": [-0.6674572, -1.794785, -2.383607, -0.9612763, -0.2033199],
+     "flat_steps": [true, false, false, true, true],
+     "levels_off_over_factors": [[
+       3.415208,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": -6.010445,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.11105, 0.298611, 0.396577, 0.159934, 0.0338278]
+    },
+    "global.clt": {
+     "noise_s": 0.004720489,
+     "means": [0.473070137, 0.466017107, 0.447488559, 0.423757169, 0.417188579, 0.420832477],
+     "steps": [-0.00705303, -0.01852855, -0.02373139, -0.00656859, 0.003643898],
+     "flat_steps": [true, false, false, true, true],
+     "levels_off_over_factors": [[
+       3.415208,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": -0.05223766,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.135018, 0.354697, 0.454297, 0.125744, -0.0697561]
+    },
+    "global.prw": {
+     "noise_s": 9.842446,
+     "means": [360.49898, 341.445628, 304.448443, 245.549386, 201.467917, 179.298876],
+     "steps": [-19.05335, -36.99718, -58.89906, -44.08147, -22.16904],
+     "flat_steps": [true, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -181.2001,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.105151, 0.204179, 0.32505, 0.243275, 0.122346]
+    },
+    "global.snd": {
+     "noise_s": 0.0,
+     "means": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "steps": [0.0, 0.0, 0.0, 0.0, 0.0],
+     "flat_steps": [true, true, true, true, true],
+     "levels_off_over_factors": [[
+       27.32166,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": 0.0,
+     "whole_is": "within the noise",
+     "share_of_whole_by_step": null
+    },
+    "global.sic": {
+     "noise_s": 0.0,
+     "means": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "steps": [0.0, 0.0, 0.0, 0.0, 0.0],
+     "flat_steps": [true, true, true, true, true],
+     "levels_off_over_factors": [[
+       27.32166,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": 0.0,
+     "whole_is": "within the noise",
+     "share_of_whole_by_step": null
+    },
+    "global.top_net_shortwave": {
+     "noise_s": 0.3767377,
+     "means": [203.624151, 202.661481, 201.567534, 200.538417, 199.855567, 199.246619],
+     "steps": [-0.9626699, -1.093947, -1.029117, -0.6828497, -0.6089486],
+     "flat_steps": [false, false, false, true, true],
+     "levels_off_over_factors": [[
+       3.415208,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": -4.377532,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.219912, 0.2499, 0.235091, 0.15599, 0.139108]
+    },
+    "global.top_net_longwave": {
+     "noise_s": 0.9047589,
+     "means": [-201.731647, -201.436435, -202.137273, -203.491763, -203.770189, -203.364561],
+     "steps": [0.2952127, -0.700838, -1.35449, -0.2784265, 0.4056286],
+     "flat_steps": [true, true, true, true, true],
+     "levels_off_over_factors": [[
+       27.32166,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": -1.632913,
+     "whole_is": "marginal",
+     "share_of_whole_by_step": null
+    },
+    "site.rain.night": {
+     "noise_s": 0.2718995,
+     "means": [0.414087682, 0.148274487, 0.201627028, 0.967500739, 1.05684162, 1.14264647],
+     "steps": [-0.2658132, 0.05335254, 0.7658737, 0.08934088, 0.08580485],
+     "flat_steps": [true, true, false, true, true],
+     "levels_off_over_factors": [[
+       27.32166,
+       6.830415
+      ], [
+       3.415208,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": 0.7285588,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [-0.364848, 0.0732302, 1.05122, 0.122627, 0.117773]
+    },
+    "site.rain.day": {
+     "noise_s": 0.9446882,
+     "means": [2.14995963, 1.39770932, 0.754975436, 0.329580815, 0.198896776, 0.306222456],
+     "steps": [-0.7522503, -0.6427339, -0.4253946, -0.130684, 0.1073257],
+     "flat_steps": [true, true, true, true, true],
+     "levels_off_over_factors": [[
+       27.32166,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": -1.843737,
+     "whole_is": "marginal",
+     "share_of_whole_by_step": null
+    },
+    "site.ts.all": {
+     "noise_s": 0.2037238,
+     "means": [308.231335, 307.542682, 306.745445, 304.905651, 303.105286, 302.204646],
+     "steps": [-0.6886529, -0.7972371, -1.839795, -1.800364, -0.9006401],
+     "flat_steps": [false, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -6.026689,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.114267, 0.132284, 0.305275, 0.298732, 0.149442]
+    },
+    "site.q_low_g_kg.all": {
+     "noise_s": 0.2975469,
+     "means": [16.9771333, 16.3036702, 15.3052225, 13.5788096, 12.2948932, 11.6057447],
+     "steps": [-0.673463, -0.9984477, -1.726413, -1.283916, -0.6891485],
+     "flat_steps": [false, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -5.371389,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.12538, 0.185883, 0.321409, 0.239029, 0.1283]
+    },
+    "site.theta_e_b_k.night": {
+     "noise_s": 1.101115,
+     "means": [331.648509, 329.735441, 326.665195, 321.445051, 315.378238, 311.836402],
+     "steps": [-1.913068, -3.070246, -5.220144, -6.066813, -3.541836],
+     "flat_steps": [true, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -19.81211,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.0965605, 0.154968, 0.263483, 0.306217, 0.178771]
+    },
+    "site.theta_e_sat_l_k.night": {
+     "noise_s": 1.20525,
+     "means": [340.342192, 338.090908, 333.552019, 325.745245, 319.257079, 315.68351],
+     "steps": [-2.251284, -4.538888, -7.806775, -6.488166, -3.573569],
+     "flat_steps": [true, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -24.65868,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.0912978, 0.184069, 0.316593, 0.263119, 0.144921]
+    },
+    "site.b_l_k.night": {
+     "noise_s": 0.2374756,
+     "means": [-10.2309828, -9.94701334, -8.74897173, -6.9532565, -6.70853791, -6.51734581],
+     "steps": [0.2839695, 1.198042, 1.795715, 0.2447186, 0.1911921],
+     "flat_steps": [true, false, false, true, true],
+     "levels_off_over_factors": [[
+       3.415208,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": 3.713637,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.0764667, 0.322606, 0.483546, 0.0658973, 0.0514838]
+    },
+    "site.excess_k.night": {
+     "noise_s": 0.1341367,
+     "means": [5.91089339, 5.51066685, 4.73882117, 2.45527436, 2.2455921, 2.71818439],
+     "steps": [-0.4002265, -0.7718457, -2.283547, -0.2096823, 0.4725923],
+     "flat_steps": [false, false, false, true, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -3.192709,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.125356, 0.241753, 0.715238, 0.0656753, -0.148022]
+    },
+    "site.rain.night_share": {
+     "noise_s": 0.1065962,
+     "means": [0.16543126, 0.120075934, 0.218315239, 0.735433556, 0.841708268, 0.787042323],
+     "steps": [-0.04535533, 0.09823931, 0.5171183, 0.1062747, -0.05466594],
+     "flat_steps": [true, true, false, true, true],
+     "levels_off_over_factors": [[
+       27.32166,
+       6.830415
+      ], [
+       3.415208,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": 0.6216111,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [-0.0729642, 0.15804, 0.8319, 0.170967, -0.0879424]
+    },
+    "wind.zonal_mean_largest_eastward": {
+     "noise_s": 0.1603076,
+     "means": [22.8607845, 19.6017725, 14.6411285, 9.40367154, 7.23462838, 7.04983554],
+     "steps": [-3.259012, -4.960644, -5.237457, -2.169043, -0.1847928],
+     "flat_steps": [false, false, false, false, true],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -15.81095,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.206124, 0.313747, 0.331255, 0.137186, 0.0116877]
+    },
+    "wind.rms_top_level": {
+     "noise_s": 0.2814087,
+     "means": [5.77596861, 4.66512578, 3.14969284, 1.60327103, 1.04680773, 0.769655433],
+     "steps": [-1.110843, -1.515433, -1.546422, -0.5564633, -0.2771523],
+     "flat_steps": [false, false, false, true, true],
+     "levels_off_over_factors": [[
+       3.415208,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": -5.006313,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.221888, 0.302704, 0.308894, 0.111152, 0.0553606]
+    },
+    "wind.rms_second_level": {
+     "noise_s": 0.3139825,
+     "means": [18.8991261, 16.0260375, 12.0007598, 6.94864835, 4.66856405, 4.08989079],
+     "steps": [-2.873089, -4.025278, -5.052111, -2.280084, -0.5786733],
+     "flat_steps": [false, false, false, false, true],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -14.80924,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.194007, 0.271809, 0.341146, 0.153964, 0.0390752]
+    },
+    "energy.wavenumbers_15_to_21.sigma_050": {
+     "noise_s": 9.727551e-15,
+     "means": [1.98994858e-13, 2.53705631e-13, 2.5951285e-13, 1.95042756e-13, 1.28450407e-13, 9.64825676e-14],
+     "steps": [5.471077e-14, 5.807219e-15, -6.447009e-14, -6.659235e-14, -3.196784e-14],
+     "flat_steps": [false, true, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -1.025123e-13,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [-0.5337, -0.056649, 0.628901, 0.649604, 0.311844]
+    },
+    "energy.all_wavenumbers.sigma_050": {
+     "noise_s": 5.040406e-13,
+     "means": [1.1078251e-11, 6.61539745e-12, 3.55119663e-12, 2.04844388e-12, 1.73269738e-12, 1.79406082e-12],
+     "steps": [-4.462854e-12, -3.064201e-12, -1.502753e-12, -3.157465e-13, 6.136344e-14],
+     "flat_steps": [false, false, false, true, true],
+     "levels_off_over_factors": [[
+       3.415208,
+       1.0
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": -9.28419e-12,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.480694, 0.330045, 0.161861, 0.0340091, -0.00660946]
+    },
+    "energy.all_wavenumbers.sigma_085": {
+     "noise_s": 4.485711e-14,
+     "means": [2.20760101e-12, 2.37532973e-12, 2.45295751e-12, 2.19105702e-12, 1.99747425e-12, 1.99513351e-12],
+     "steps": [1.677287e-13, 7.762779e-14, -2.619005e-13, -1.935828e-13, -2.34074e-15],
+     "flat_steps": [false, true, false, false, true],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -2.124675e-13,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [-0.789432, -0.365363, 1.23266, 0.911117, 0.0110169]
+    },
+    "temperature.sigma_0.211": {
+     "noise_s": 0.7094617,
+     "means": [228.45818, 227.027135, 224.105107, 218.927443, 214.631439, 212.308492],
+     "steps": [-1.431045, -2.922028, -5.177664, -4.296004, -2.322948],
+     "flat_steps": [false, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -16.14969,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.0886113, 0.180934, 0.320605, 0.266012, 0.143839]
+    },
+    "spectrum.kinetic.sigma_0211.slope_8_to_21": {
+     "noise_s": 0.05171721,
+     "means": [-1.02634822, -1.1122692, -1.1837562, -1.1961554, -1.5764222, -2.086343],
+     "steps": [-0.08592098, -0.071487, -0.0123992, -0.3802668, -0.5099208],
+     "flat_steps": [true, true, true, false, false],
+     "levels_off_over_factors": [[
+       27.32166,
+       3.415208
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": -1.059995,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.0810579, 0.0674409, 0.0116974, 0.358744, 0.48106]
+    },
+    "spectrum.kinetic.sigma_0211.tail_ratio": {
+     "noise_s": 0.0171748,
+     "means": [0.50929402, 0.47229924, 0.44160886, 0.42500294, 0.3113465, 0.21158048],
+     "steps": [-0.03699478, -0.03069038, -0.01660592, -0.1136564, -0.09976602],
+     "flat_steps": [false, true, true, false, false],
+     "levels_off_over_factors": [[
+       13.66083,
+       3.415208
+      ]],
+     "moves_all_the_way_through": false,
+     "whole_change": -0.2977135,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.124263, 0.103087, 0.0557782, 0.381764, 0.335107]
+    },
+    "spectrum.kinetic.sigma_0437.slope_8_to_21": {
+     "noise_s": 0.03790021,
+     "means": [-0.67242842, -0.68690294, -0.82286116, -1.2183744, -1.8034142, -2.413498],
+     "steps": [-0.01447452, -0.1359582, -0.3955132, -0.5850398, -0.6100838],
+     "flat_steps": [true, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -1.74107,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.00831358, 0.0780889, 0.227167, 0.336023, 0.350407]
+    },
+    "spectrum.kinetic.sigma_0437.tail_ratio": {
+     "noise_s": 0.02005651,
+     "means": [0.62916884, 0.62104042, 0.5578423, 0.41814616, 0.2703993, 0.17474784],
+     "steps": [-0.00812842, -0.06319812, -0.1396961, -0.1477469, -0.09565146],
+     "flat_steps": [true, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -0.454421,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.0178874, 0.139074, 0.307416, 0.325132, 0.210491]
+    },
+    "spectrum.kinetic.sigma_0855.slope_8_to_21": {
+     "noise_s": 0.02597662,
+     "means": [-0.30504868, -0.47971016, -0.68511524, -0.94857332, -1.294265, -1.7713508],
+     "steps": [-0.1746615, -0.2054051, -0.2634581, -0.3456917, -0.4770858],
+     "flat_steps": [false, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -1.466302,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.119117, 0.140084, 0.179675, 0.235757, 0.325367]
+    },
+    "spectrum.kinetic.sigma_0855.tail_ratio": {
+     "noise_s": 0.02099613,
+     "means": [0.82236194, 0.72142542, 0.62067712, 0.50704012, 0.3898298, 0.2717511],
+     "steps": [-0.1009365, -0.1007483, -0.113637, -0.1172103, -0.1180787],
+     "flat_steps": [false, false, false, false, false],
+     "levels_off_over_factors": [],
+     "moves_all_the_way_through": true,
+     "whole_change": -0.5506108,
+     "whole_is": "an effect",
+     "share_of_whole_by_step": [0.183317, 0.182976, 0.206384, 0.212873, 0.21445]
+    }
+   }
+  },
+  "cost": {
+   "times_13p66": {
+    "years_run": 10,
+    "wall_s_by_year": {
+     "1": 228.74,
+     "2": 253.96,
+     "3": 265.42,
+     "4": 331.19,
+     "5": 325.99,
+     "6": 321.07,
+     "7": 333.26,
+     "8": 329.85,
+     "9": 326.2,
+     "10": 324.22
+    },
+    "wall_s_follow_up": 3039.9,
+    "folder_bytes": 2889229483,
+    "aborted": null,
+    "finished": true
+   },
+   "times_6p83": {
+    "years_run": 10,
+    "wall_s_by_year": {
+     "1": 247.56,
+     "2": 243.2,
+     "3": 287.66,
+     "4": 328.2,
+     "5": 328.71,
+     "6": 315.09,
+     "7": 321.75,
+     "8": 326.07,
+     "9": 321.45,
+     "10": 324.54
+    },
+    "wall_s_follow_up": 3044.23,
+    "folder_bytes": 2889229492,
+    "aborted": null,
+    "finished": true
+   },
+   "times_3p42": {
+    "years_run": 10,
+    "wall_s_by_year": {
+     "1": 329.27,
+     "2": 327.81,
+     "3": 328.6,
+     "4": 325.99,
+     "5": 332.21,
+     "6": 330.67,
+     "7": 325.33,
+     "8": 258.7,
+     "9": 217.94,
+     "10": 243.24
+    },
+    "wall_s_follow_up": 3019.76,
+    "folder_bytes": 2889229589,
+    "aborted": null,
+    "finished": true
+   },
+   "times_1p71": {
+    "years_run": 10,
+    "wall_s_by_year": {
+     "1": 330.91,
+     "2": 333.66,
+     "3": 324.71,
+     "4": 325.81,
+     "5": 326.02,
+     "6": 317.18,
+     "7": 322.5,
+     "8": 272.69,
+     "9": 212.58,
+     "10": 251.39
+    },
+    "wall_s_follow_up": 3017.45,
+    "folder_bytes": 2889229550,
+    "aborted": null,
+    "finished": true
+   }
+  }
+ },
+ "heat_terms": {
+  "what": "The mass-weighted heat that the diffusion of temperature and humidity on sigma surfaces adds to the column (negative: removes), W/m2 of global mean, from the output's fields",
+  "sample": {
+   "year_1": [1],
+   "years_6_to_10": [6, 8, 10]
+  },
+  "cp": 1008.3102130066642,
+  "latent": 2500000.0,
+  "runs": {
+   "base": {
+    "year_1": {
+     "sensible_w_m2": -0.002602378770730522,
+     "latent_w_m2": -0.041220212631889686,
+     "surface_pressure_mean_pa": 117481.90328977728
+    },
+    "years_6_to_10": {
+     "sensible_w_m2": -0.0024814377555166457,
+     "latent_w_m2": -0.049007892405830006,
+     "surface_pressure_mean_pa": 117480.68257263505
+    }
+   },
+   "dyn": {
+    "year_1": {
+     "sensible_w_m2": -0.002600355694773114,
+     "latent_w_m2": -0.04181285976153071,
+     "surface_pressure_mean_pa": 117481.96540886928
+    },
+    "years_6_to_10": {
+     "sensible_w_m2": -0.002518508831144254,
+     "latent_w_m2": -0.04419850513473881,
+     "surface_pressure_mean_pa": 117480.94529512699
+    }
+   },
+   "damp": {
+    "year_1": {
+     "sensible_w_m2": -0.07364220190385162,
+     "latent_w_m2": 0.3733232281840817,
+     "surface_pressure_mean_pa": 117482.02553606866
+    },
+    "years_6_to_10": {
+     "sensible_w_m2": -0.07876497029224827,
+     "latent_w_m2": 0.2710453499977615,
+     "surface_pressure_mean_pa": 117484.36360584777
+    }
+   },
+   "both": {
+    "year_1": {
+     "sensible_w_m2": -0.07371039758648633,
+     "latent_w_m2": 0.36256501462832097,
+     "surface_pressure_mean_pa": 117482.07172692342
+    },
+    "years_6_to_10": {
+     "sensible_w_m2": -0.078910178377233,
+     "latent_w_m2": 0.25299216928304685,
+     "surface_pressure_mean_pa": 117484.48292811941
+    }
+   },
+   "damp_diffusion": {
+    "year_1": {
+     "sensible_w_m2": -0.07327699443966344,
+     "latent_w_m2": 0.3460432249650774,
+     "surface_pressure_mean_pa": 117481.91929274276
+    },
+    "years_6_to_10": {
+     "sensible_w_m2": -0.07251251957725058,
+     "latent_w_m2": 0.351817065547615,
+     "surface_pressure_mean_pa": 117481.07239151471
+    }
+   },
+   "damp_friction": {
+    "year_1": {
+     "sensible_w_m2": -0.002612511388239494,
+     "latent_w_m2": -0.040985150280567706,
+     "surface_pressure_mean_pa": 117481.96551314456
+    },
+    "years_6_to_10": {
+     "sensible_w_m2": -0.002729759670479529,
+     "latent_w_m2": -0.03587324323978231,
+     "surface_pressure_mean_pa": 117483.46675915337
+    }
+   },
+   "times_13p66": {
+    "year_1": {
+     "sensible_w_m2": -0.005234762185714189,
+     "latent_w_m2": -0.06569297787106625,
+     "surface_pressure_mean_pa": 117481.88759072302
+    },
+    "years_6_to_10": {
+     "sensible_w_m2": -0.005076612726584612,
+     "latent_w_m2": -0.0705438156507795,
+     "surface_pressure_mean_pa": 117480.90812425927
+    }
+   },
+   "times_6p83": {
+    "year_1": {
+     "sensible_w_m2": -0.010563619925998469,
+     "latent_w_m2": -0.0762941232695167,
+     "surface_pressure_mean_pa": 117481.9018795783
+    },
+    "years_6_to_10": {
+     "sensible_w_m2": -0.01050831279978945,
+     "latent_w_m2": -0.06437579575970406,
+     "surface_pressure_mean_pa": 117481.47615438484
+    }
+   },
+   "times_3p42": {
+    "year_1": {
+     "sensible_w_m2": -0.021344680301096004,
+     "latent_w_m2": -0.03635385758261918,
+     "surface_pressure_mean_pa": 117481.91996361579
+    },
+    "years_6_to_10": {
+     "sensible_w_m2": -0.021938783274274787,
+     "latent_w_m2": -0.0028431147089352615,
+     "surface_pressure_mean_pa": 117482.66566434356
+    }
+   },
+   "times_1p71": {
+    "year_1": {
+     "sensible_w_m2": -0.04302076305571843,
+     "latent_w_m2": 0.12232455253052087,
+     "surface_pressure_mean_pa": 117481.96490922835
+    },
+    "years_6_to_10": {
+     "sensible_w_m2": -0.04538524787988526,
+     "latent_w_m2": 0.12071851975138947,
+     "surface_pressure_mean_pa": 117483.73748024918
+    }
+   }
+  }
+ },
+ "summary": {
+  "completion": "the two separating runs and the four sweep runs each ran ten model years and the two extensions twenty more, with no abort and every field of the output finite",
+  "parts": "over years 6 to 10 the top levels' friction alone carried 0.76 of the fix's cooling of the global surface (5.66 of 7.46 K), about four fifths of the change in the net radiation at the top, the column vapour and the sea site's buoyancy, and all of the fall of the winds aloft; the diffusion alone carried 0.08 of the cooling (0.58 K), 0.73 of the fall in cloud cover and about half of the fall in rain; the two add in the rain, the vapour, the cloud and the net radiation and fall 1.2 K short of the pair in the surface temperature",
+  "settling": "base levelled at 305.11 K over years 26 to 30 (sd 0.05 K, net radiation +0.14 W/m2, the line rising 0.10 K across the five years, 0.002 K over the rule's mark for settled); damp reached its lowest yearly mean, 294.16 K, in year 23 and rose to 294.70 K in year 30 (years 26 to 30: 294.56 K, sd 0.15 K, net radiation +0.59 W/m2, the line rising 0.37 K), so it stands 10.5 K below base and counts as unsettled by the rule; no output of either run held a frozen surface, snow or sea ice, and damp's coldest surface of any output was 278.3 K",
+  "spectra": "at PlaSim's conversion (27.3 times the stated times) the kinetic energy at wavenumbers 18 to 21 stands at 0.51 to 0.82 of that at 8 to 12 and the humidity's variance at 0.89 to 1.52, rising toward the truncation aloft; at the stated times the kinetic spectrum falls with a slope of -5.4 to -6.1 over wavenumbers 17 to 21 against -0.8 to -1.4 over 8 to 16; by the rule fixed beforehand the kinetic spectrum keeps one slope to the truncation at 13.7 times the stated times at all three levels and at 6.8 times at two of the three",
+  "heat": "PlaSim returns the kinetic energy its friction and its diffusion of vorticity and divergence remove as heat (NDHEAT 1, the default, in every run); sized from interval-mean fields the three remove 0.03 W/m2 in base and 0.12 to 0.17 W/m2 in damp, and the diffusion of temperature and humidity on sigma surfaces changes the column's mass-weighted heat by -0.08 and +0.27 to +0.37 W/m2 in damp; against a change of 6.0 W/m2 in the net radiation and a feedback of 1.4 to 1.7 W/m2 per kelvin, energy dropped by the damping accounts for no real share of the cooling",
+  "sweep": "every halving of the times from 27.3 to 1 times their statement moved the global surface temperature, by 0.42, 1.03, 2.36, 2.25 and 1.40 K, and the temperature, the rain, the vapour and the winds levelled off over no range of the factor; the cloud cover, the net radiation at the top and the sea site's buoyancy levelled off from 3.4 times down, and the sea site's rain changed between 6.8 and 3.4 times from an afternoon rain (night share 0.12 to 0.22) to a night rain (0.74 to 0.84)",
+  "wall": "the separating runs took 37 minutes each, the extensions 87 minutes each for twenty model years and the sweep's runs 50 minutes each, four to six runs side by side on 4 processes each",
+  "raw_output_added_gb": 28.8
+ },
+ "limits": [
+  "The separating runs, the sweep and the spectra read years 6 to 10, in which no run had reached balance; the extension shows the fix's difference from base growing from 7.5 K there to 10.5 K over years 26 to 30, so the shares and the sweep's steps are those of runs still adjusting.",
+  "The sweep multiplies the diffusion's and the friction's times together, and the separating runs split them at the sweep's two ends alone; the friction carries most of the sweep's climate response and the diffusion most of its spectra's.",
+  "Each spectrum is that of fields averaged over 143 steps, 2.98 days, so motion that passes within an interval is left out, alike in every run; the kinetic sinks of the heat check are bounded from below for the same reason.",
+  "The rule that sorts a spectrum by its slopes over wavenumbers 8 to 16 and 17 to 21 was fixed before the sweep ran; it has no reference from theory or from an Earth control, whose spectra the lab still lacks (defect log B36), and on a spectrum near flat it turns on small differences.",
+  "PlaSim's diffusion at T21 acts on wavenumbers 16 to 21 alone (NHDIFF 15, NDEL 2), so no stated time reaches the middle wavenumbers directly.",
+  "The friction is the 20 and 100 days that the lab's writer states on the top two levels of a generated level set after PlaSim's preset for ten levels; on the fifteen levels the second lies at sigma 0.12, where the baseline's zonal-mean wind peaks.",
+  "The baseline is the lab's GCM under Terluna's calibrations, 4.2 K above Terluna's years 45 to 49 once level; one realization of each run, on 4 processes.",
+  "The first attempt to write damp_friction stopped at its check: the script had left the namelist without its final newline and the model read no entry; the folder was written again and the check then passed (runs/damp_friction.prepare.first.json)."
+ ],
+ "reduced": "the separating runs' and the last years' tables keep the global means, the main readings of the sea site, the winds, the energy and six levels' temperature; every quantity stays in the full record",
+ "full_record": {
+  "where": "the research drive, agents/twin_runs/record_followup.json, with the rules, scripts, logs and readings_followup.json beside it",
+  "sha256": "9523dff6f9c1db239825a66bed9c163fb0abae96b39f9bfceb2267fc81054db7"
+ }
+}

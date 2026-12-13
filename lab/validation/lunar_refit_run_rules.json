@@ -1,0 +1,602 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules for reading one lunar run of the lab's GCM: the twin runs' `base` repeated from its own start with the table of the longwave correction by height (patch 09, NLWCORR, lwcorr.dat) replaced by the table that the lab's fit tool fitted on `base`'s own columns under the power lay-out, without a term for the ground. The run and its one difference from `base`, the two integrity checks, the criterion for a settled run, a prediction of the cooling, the list of readings with its yardstick, the test of the table on the new state and the estimate of the sunlight scale are fixed here before any output of the new run is opened for a physical quantity",
+ "made": "2026-12-05",
+ "evidence": "rules, with no reading of the new run. The comparison of the two folders' inputs was made before the run started and is stated here with its result. `base`, an existing run, was reduced by this work's routine for the yardstick, and its numbers are calculations from one realization of one model at T21 on fifteen levels. Whatever the new run gives is a sensitivity of that model to one table and states nothing measured about the Moon",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "state_of_knowledge": "as these rules are written the run is under way on the compute machine (started 2026-12-06T03:58:26Z). Of its files the driver's first two log lines (the start, and year 1's start with the machine's load) and its PID alone were read. Read beforehand for a physical quantity: the thirty years of `base`'s mean output, for the yardstick and the feedback line, and `base`'s hourly rerun with the fit tool's reference pass on it, on which this work's scripts for the copy's test and for the fit were tried in a scratch folder; there they return the fit tool's own numbers, -0.0024 W/m2 at the top for the copy and the table's file byte for byte",
+ "read_beforehand": [
+  "AGENTS.md of the lab's checkout: Commits, File and evidence practice, Writing, Software work",
+  "lab/design/gap_series.md, sections 21 and 22; lab/validation/longwave_fit_tool.json and lunar_longwave_layout.json; lab/validation/twin_runs_a14_a15.json, twin_runs_a15_followup.json, twin_runs_a15_candidate.json, terrain_regimes_hourly.json and open_moon_corrected.json (the feedback and the sunlight estimate)",
+  "notes/defect_log.md: A10, A16, B18, B20 and C29",
+  "python/climate/gcm: longwave_fit.py, longwave_state.py, longwave_reference.py and plasim_longwave.py, with plasim_column.py's readers and year_files.py",
+  "on the compute machine: agents/twin_runs (rules.md, scripts/prepare.py, run_twin.sh, reduce.py, digest.py, runs/prepare.json, runs/base.prepare.json, code/checkout.json, logs/base.log), agents/terrain_hourly/scripts (setup.sh, run.sh), agents/longwave_fit_tool (scripts/lunar_pass.py, lunar_fit.py, accept_lunar_copy.py, rules.txt, out/accept_lunar_copy.json), and the reductions of the lab's cloud readings (agents/cloud_threshold/scripts/reduce_cloud.py, agents/earth_longwave_fit/scripts/reduce_lwc.py and read_lwc.py) for their definitions"
+ ],
+ "run": {
+  "tag": "[code]",
+  "name": "refit, in agents/lunar_refit/runs on the compute machine",
+  "repeats": "agents/twin_runs/runs/base: the lab's GCM on the Open Moon, ExoPlaSim 3.4.2 under the lab's series of 23 patches (lab commit a0117bd), T21 on fifteen levels, steps of 30 minutes, thirty model years in yearly segments of 17,160 steps from Terluna's MOST_REST.00049 of A28R_301k_design_l15_snow_s938_turned_refit_precession, on 4 processes; 305.11 K over years 26 to 30",
+  "one_difference": "lwcorr.dat. The new folder takes `base`'s 24 input files, each copied from `base`'s folder, with lwcorr.dat replaced by agents/longwave_fit_tool/out/lunar_base_lowest.dat (sha256 b91b1c396d69cd623d181ce070155e79138e481c04ea134b2ede6ace946a0fa5), the table whose ground term is zero and whose lowest layer holds the ground's error. At a fixed state it adds 1.65 W/m2 to the outgoing infrared over land and 1.72 W/m2 over sea where the table in `base` takes 10.5 and 11.2 W/m2 from it, 12.461 W/m2 more to space over the globe (lab/validation/longwave_fit_tool.json, lunar_tables.at_the_fixed_state)",
+  "executable": "the one `base` ran on, store/builds/exoplasim-61b9513fa4fc3c43/exoplasim/plasim/run/most_plasim_t21_l15_p4.x, build key 61b9513fa4fc3c4377b8f0fa62594d5a7f46688864e881456331ad0c0f37ae98; no model is built",
+  "course": "the same start file, thirty yearly segments and process count as `base`: each segment 17,160 steps under `timeout -s TERM 1200 nice -n 10 mpirun --bind-to none -np 4`, from the status file of the segment before, by a driver that repeats the loop of the twin runs' run_twin.sh (agents/lunar_refit/scripts/run_refit.sh); `base` ran its years beside three to five other runs, and this run runs alone",
+  "snapshots_in_year_30": "year 30 is written with hourly snapshots inside the run, as the hourly rerun of `base` wrote them (agents/terrain_hourly/scripts/setup.sh): NSNAPSHOT 0 to 1 and NSTPS 480 to 2 in plasim_namelist, set by the driver before the thirtieth segment and checked there to change those two entries alone; the namelist of years 1 to 29 is kept beside it. That rerun returned `base`'s mean output of year 30 byte for byte (lab/validation/terrain_regimes_hourly.json, `evidence`), so the snapshots leave the mean output as it is, and year 30 serves both the readings and the table's test",
+  "a_failed_run": "a run that fails to start, aborts, or writes a field that is no number is a result: the year, the message and the log's last lines are recorded, the reading stops, the folder stays as it is and the work is handed back. No setting is changed and no second run is started",
+  "cost_expected": "1.4 to 2.1 hours of wall time on 4 processes; about 8 GB of yearly output and 15.7 GB of snapshots, with 0.4 GB for this work's own copy of the correlated-k table's cache"
+ },
+ "integrity": {
+  "tag": "[code; calc]",
+  "inputs": {
+   "rule": "before the run starts, the sha256 of every input file of both folders and of both executables is listed; the two folders agree in every file but lwcorr.dat, the new folder's lwcorr.dat has the hash fixed above, the start file has the hash of Terluna's restart, the two runs name one executable whose hash equals the one recorded at `base`'s preparation, and `base`'s own inputs equal the hashes of its preparation (agents/twin_runs/runs/prepare.json, input_hashes.base). A failure stops the work before the run",
+   "result": "made at 2026-12-06T03:58Z, before the run started (agents/lunar_refit/scripts/setup.sh; logs/inputs.compare.txt): 23 of 24 files agree by hash and lwcorr.dat alone differs, with the hash fixed for this run; the start file is 2754bb66...8c88; both runs name the executable of sha256 0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08, the hash of `base`'s preparation; `base`'s 24 input files equal the hashes of its preparation",
+   "passed": true,
+   "files_sha256": {
+    "N032_surf_0129.sra": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626",
+    "N032_surf_0172.sra": "bd6cfcbcad70b4d42be9de599e6b7663a9cf75dcc762cb961dde65d0e8ee7e36",
+    "aero_namelist": "c9ff6f472cd2e70ba097f3f02f1ea93f8ed39d8bd3cd9a7813b5cc2e38743bb7",
+    "carbonmod_namelist": "4323fc5cc35f318ba2d1a39433433257e37553a18aafe9ec352f2770c3a03554",
+    "fluxmod_namelist": "e909b0c9c3d78fd327b65f01e5d7011bf841c7ec11a39273526d451ff602408a",
+    "glacier_namelist": "1616a8e27680fd7a30f1a411fb3befd71d58e0a2eb1d67a5677422a7e5abae6d",
+    "hurricane_namelist": "c8dec326b0906c7fc0f53049cab2625387f0e48dc4547ae502ec7376c4e5b839",
+    "icemod_namelist": "994727e267824b161cae161dd858db43ce6bfa26bc849fb1ce074a45d6f69f7b",
+    "lab_rain_law.txt": "37a5556a2abf611563352d3abd2fb34f9e55bbc62c15a53129164c7b6c28240e",
+    "landmod_namelist": "35307cb4e7653394ca47e2ad512006dfd55e174d198216b5b2e425136de56711",
+    "lwcorr.dat": {
+     "base": "94148e6be7cf4dd73ff836f81b7c114fcdd808fb99194910f8903fa22eb1808b",
+     "refit": "b91b1c396d69cd623d181ce070155e79138e481c04ea134b2ede6ace946a0fa5"
+    },
+    "miscmod_namelist": "0799eff28b38789263426dddf0eebbc71909ea3932f878dffd4a2b4271c26ecf",
+    "oceanmod_namelist": "1ec5afdeb201b549f3e30b4643d74e65b6b3dd580c28d58bc4849402455d6f30",
+    "planet_namelist": "b950609e6e05879013a51682e3398fa82baa0a29cec3eae05345ba6063999531",
+    "plasim_namelist": "7a44d562624db878e98be31364a64a5c0033137256fcfcf9d768b6429320ca31",
+    "radmod_namelist": "9a40268cbbce8b50f6f60d217d7c8ad3b97f2e8806379f1c12810809ce577309",
+    "rainmod_namelist": "d04ff8af4cf3ec2532fd7528804ef235d50a191a5e900b099118717b7e511265",
+    "seamod_namelist": "28d0de42dfc453d1275ddf96b70ac892e708d9d789ab3534e3f19da740cf8f3a",
+    "sun.dat": "c84d2d6dc65ab2aca4f08a7422778e141aff81d6c30f6551550b134025947208",
+    "sun_hr.dat": "445acfc022def40547f1ab2b77ed181c1cff9ef8708e4a055e2ae109153cca52",
+    "surfmod_namelist": "798910a1d8016651331d452cb2a02027320e2bcba3d1f2bd4292a1df487e2b4f",
+    "twilight.dat": "a74f3d641620aa522e1c0e56d01c708dacd6ccabd63f9ce669db3df1964d6646",
+    "vegmod_namelist": "728b5e3075a76d0c160146eda29dc9d06ea37868a9b6ddd877d65bced6f41da5",
+    "MOST_REST.00000": "2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88"
+   },
+   "start_file": "MOST_REST.00000 in both folders is the start file, which the driver copies to plasim_restart before the first segment",
+   "executable_sha256": "0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08",
+   "year_30": "the driver changes plasim_namelist before the thirtieth segment in the two snapshot entries; the record states both hashes and the difference",
+   "logs_sha256": {
+    "inputs.base.sha256": "2abfea50b27c4d47dcf291380ce9fd55735c9b1f386b1cf79b343381ca1e757f",
+    "inputs.refit.sha256": "9fcdd8a2b7f492e41efc0547b2affed4824d08e30e966d5ec6e61900ce45144e",
+    "inputs.compare.txt": "08925ffa498cd71b5e2020d74a1679c421acba0e7712175134bf5b4de37a4b41",
+    "executables.sha256": "bc1596983e4484ab82069ef48a2d422cc41a9bcb7aeae7d1ba4f192de6d3e494"
+   }
+  },
+  "the_model_applies_the_table_as_the_copy_does": {
+   "rule": "on the snapshots of year 30 that hold their own step's humidity (the tool's rule, longwave_state.snapshot_states; 60 snapshots of 2,048 columns where the segment starts at the step `base`'s did), the tool's copy of lwr with the curved air's escape and the run folder's own lwcorr.dat returns the run's clear-sky net infrared at the top (code 104) and at the ground (code 102) within 0.01 W/m2 in the mean (longwave_state.against_the_records): the plain and the area-weighted mean of records less copy, over every column, over land and over sea, twelve means at the top and at the ground, each within 0.01 W/m2 of zero. On `base`'s hourly rerun the same test read -0.0024 W/m2 at the top and -0.0003 W/m2 at the ground",
+   "beside_it": "the folder's lwcorr.dat is hashed again after the run and its rows are set against the fit's product; the copy is run once more on the same states with the table `base` read, and its distance from the records, near 12 W/m2 at the top if the model read the new table, sizes what the test tells apart",
+   "a_failure": "a mean beyond 0.01 W/m2 stops the reading: the model then applied another table than the copy's, or the state read differs from the one the radiation met, and the work is handed back with the numbers"
+  },
+  "completion": "thirty segments with exit status 0, no Abort_Message, and every field read finite; the record states whether any record of years 26 to 30 holds snow or sea ice, as the twin runs' readings did"
+ },
+ "settled": {
+  "tag": "[read] agents/twin_runs/rules.md, fourth amendment (sha256 dcee3b34...0530), as applied to `base`",
+  "criterion": "a run counts as settled where the least-squares line of its yearly global surface temperature changes by less than 0.1 K across years 26 to 30 and its mean net flux at the top over those years lies within 0.3 W/m2 of zero",
+  "base_by_this_works_reduction": "the line rises 0.102 K across years 26 to 30 and the net flux is +0.142 W/m2 at 305.109 K, so `base` stands 0.002 K over the first mark, as the twin runs' record states",
+  "drift": "each reading of the new run is given with the change of its own least-squares line across years 26 to 30. Where the run is short of settled, the readings stand as its state in those years, the level it heads for is stated as the mean plus the net flux over the feedback, and each comparison that takes a settled run is marked provisional"
+ },
+ "prediction": {
+  "tag": "[calc] written before the run's output is opened; the result tests it",
+  "forcing_w_m2": 12.461,
+  "feedback_w_m2_per_k": "1.4 to 1.7, the twin runs' range (lab/validation/twin_runs_a15_followup.json, summary.heat; open_moon_corrected.json): the slope of the least-squares line of the yearly net flux at the top on the yearly global surface temperature, years 3 to 30. By this work's reduction `base`'s own line gives 1.70 W/m2 per kelvin with balance at 305.13 K (correlation -0.988), and the candidate run's gave 1.60",
+  "arithmetic": "the change of the global surface temperature at balance is the forcing over the feedback with the sign reversed: -12.461/1.4 = -8.90 K, -12.461/1.6 = -7.79 K, -12.461/1.7 = -7.33 K. Beside `base`'s 305.11 K the new run would level between 296.2 and 297.8 K, 297.3 K at 1.6",
+  "predicted_change_k": {
+   "1.4": -8.9,
+   "1.6": -7.79,
+   "1.7": -7.33
+  },
+  "time_to_level": "`base` closed its distance to balance with an e-folding time of five to six and a half years (3.6 K in year 1, 0.9 K in year 10, 0.13 K in year 20). From the start state near 301.5 K the new run has about 4 K to fall, of which under 0.1 K would remain over years 26 to 30 at that pace",
+  "test": "the result is the new run's mean global surface temperature over years 26 to 30 less `base`'s. The prediction holds where it lies between -7.33 and -8.90 K; the feedback the result implies, the forcing over the cooling, is stated beside it. Where the new run is short of settled the difference of the two levels headed for is tested in its place, as provisional",
+  "premises": "the line comes from one run warming under the table in force; the forcing is the table's change at the top at `base`'s fixed state, while the new table also moves the cooling between layers, on `base`'s state by up to 7.7 W/m2 in a layer over land and by 11.3 W/m2 in the top layer over sea, and the estimate lets the cloud answer the surface temperature alone. On Earth the corrected table moved the cloud's two effects by 6.8 and 4.4 W/m2 (section 21), so a result outside the range would be looked for first in the cloud's readings"
+ },
+ "readings": {
+  "tag": "[prop] the list is fixed here; [calc] `base`'s values",
+  "window": "means over model years 26 to 30, area-weighted on the Gaussian grid, over the globe, over land and over sea by the output's own mask (code 172; land holds 0.616 of the area), each beside `base`'s of the same years, with the five yearly means of both runs in the record",
+  "yardstick": "s, the standard deviation (n - 1) of `base`'s five yearly values of years 26 to 30, four degrees of freedom. A reading has moved where the difference of the two five-year means passes 2 s; a difference within 2 s is stated with s beside it. Each level and each band takes its own s",
+  "one_reduction": "both runs are read by one routine (agents/lunar_refit/scripts/reduce_year.py and readings.py), which returns the twin runs' own global means of `base` by record to the last digit (surface temperature and net flux at the top, year 30)",
+  "list": [
+   "surface temperature, K: code 139",
+   "net flux at the top, W/m2: codes 178 + 179",
+   "absorbed sunlight, W/m2: code 178",
+   "outgoing infrared, W/m2: code 179 with the sign reversed",
+   "the clear sky's outgoing infrared, W/m2: code 104 with the sign reversed, each record's last step alone (C29)",
+   "the cloud's longwave effect, W/m2: code 179 less code 104 (C29)",
+   "the cloud's shortwave effect, W/m2: code 178 less code 103 (C29)",
+   "cloud cover: code 164",
+   "cloud cover above sigma 0.4: the random overlap of code 162 on the four levels above it, formed record by record",
+   "vapour column, kg/m2: code 230",
+   "rain, mm/day: codes 142 + 143",
+   "evaporation, mm/day: code 182 with the sign reversed",
+   "the ground's net infrared, W/m2, positive downward: code 177",
+   "the surface's net heat, W/m2, positive downward: codes 176 + 177 + 146 + 147; over sea it is the sea's net heat",
+   "temperature on each level, K: code 130, the global mean",
+   "specific humidity on each level, g/kg: code 133 by the rule of defect A10 (the mean of each record and the next, records 1 to n - 2 of a year), the global mean",
+   "cloud cover on each level: code 162, the global mean",
+   "relative humidity on each level, as mkclouds reckons it over liquid at every temperature (B20), from each record's temperature and surface pressure and the humidity by A10's rule, the global mean; the raw output holds no relative humidity of its own (code 157 belongs to the postprocessor)",
+   "the top three levels, sigma 0.038, 0.119 and 0.211, are named in the record's table with their temperature and specific humidity",
+   "relative humidity aloft is read on the four levels above sigma 0.4; the same quantity at the own-step snapshots of year 30, where temperature and humidity belong to one step, stands beside it for both runs",
+   "surface temperature by band of 30 degrees of latitude, by the Gaussian rows' centres"
+  ],
+  "what_the_records_hold": "the fluxes, the rain, the evaporation, the cover and the vapour column are means over each record's 143 steps, ten records a lunar day; the temperature and the surface pressure are means of spectral fields; codes 103 and 104 are single steps, each record's last (C29), so the clear sky and the cloud's two effects are sampled that way in both runs alike; the humidity is a held field (A10)",
+  "base_years_26_to_30": {
+   "surface_temperature_k": {
+    "globe": {
+     "mean": 305.1091,
+     "s": 0.0522,
+     "line_change": 0.1021
+    },
+    "land": {
+     "mean": 303.9277,
+     "s": 0.0745,
+     "line_change": 0.1347
+    },
+    "sea": {
+     "mean": 307.0041,
+     "s": 0.0222,
+     "line_change": 0.0496
+    }
+   },
+   "net_flux_top_w_m2": {
+    "globe": {
+     "mean": 0.1422,
+     "s": 0.2052,
+     "line_change": -0.1099
+    },
+    "land": {
+     "mean": -15.0767,
+     "s": 0.2513,
+     "line_change": 0.176
+    },
+    "sea": {
+     "mean": 24.5556,
+     "s": 0.2699,
+     "line_change": -0.5686
+    }
+   },
+   "absorbed_sunlight_w_m2": {
+    "globe": {
+     "mean": 205.6294,
+     "s": 0.1414,
+     "line_change": -0.1459
+    },
+    "land": {
+     "mean": 191.5912,
+     "s": 0.1178,
+     "line_change": 0.1487
+    },
+    "sea": {
+     "mean": 228.1489,
+     "s": 0.3073,
+     "line_change": -0.6184
+    }
+   },
+   "outgoing_infrared_w_m2": {
+    "globe": {
+     "mean": 205.4872,
+     "s": 0.1276,
+     "line_change": -0.0359
+    },
+    "land": {
+     "mean": 206.6679,
+     "s": 0.1606,
+     "line_change": -0.0273
+    },
+    "sea": {
+     "mean": 203.5932,
+     "s": 0.1048,
+     "line_change": -0.0498
+    }
+   },
+   "clear_sky_outgoing_infrared_w_m2": {
+    "globe": {
+     "mean": 234.0983,
+     "s": 0.0823,
+     "line_change": 0.0309
+    },
+    "land": {
+     "mean": 234.5565,
+     "s": 0.0711,
+     "line_change": 0.0241
+    },
+    "sea": {
+     "mean": 233.3633,
+     "s": 0.1043,
+     "line_change": 0.0418
+    }
+   },
+   "cloud_longwave_effect_w_m2": {
+    "globe": {
+     "mean": 28.6111,
+     "s": 0.073,
+     "line_change": 0.0668
+    },
+    "land": {
+     "mean": 27.8886,
+     "s": 0.1,
+     "line_change": 0.0514
+    },
+    "sea": {
+     "mean": 29.7701,
+     "s": 0.0899,
+     "line_change": 0.0916
+    }
+   },
+   "cloud_shortwave_effect_w_m2": {
+    "globe": {
+     "mean": -24.722,
+     "s": 0.1648,
+     "line_change": -0.2534
+    },
+    "land": {
+     "mean": -23.9778,
+     "s": 0.0926,
+     "line_change": -0.0216
+    },
+    "sea": {
+     "mean": -25.9157,
+     "s": 0.3477,
+     "line_change": -0.6253
+    }
+   },
+   "cloud_cover": {
+    "globe": {
+     "mean": 0.452,
+     "s": 0.0006,
+     "line_change": 0.0004
+    },
+    "land": {
+     "mean": 0.4483,
+     "s": 0.0005,
+     "line_change": -0.0008
+    },
+    "sea": {
+     "mean": 0.458,
+     "s": 0.0014,
+     "line_change": 0.0025
+    }
+   },
+   "cloud_cover_above_sigma_04": {
+    "globe": {
+     "mean": 0.4225,
+     "s": 0.0005,
+     "line_change": 0.0008
+    },
+    "land": {
+     "mean": 0.4193,
+     "s": 0.0003,
+     "line_change": -0.0002
+    },
+    "sea": {
+     "mean": 0.4277,
+     "s": 0.0014,
+     "line_change": 0.0025
+    }
+   },
+   "vapour_column_kg_m2": {
+    "globe": {
+     "mean": 402.1061,
+     "s": 1.0993,
+     "line_change": 2.1983
+    },
+    "land": {
+     "mean": 392.9731,
+     "s": 1.1395,
+     "line_change": 2.2287
+    },
+    "sea": {
+     "mean": 416.757,
+     "s": 1.0413,
+     "line_change": 2.1496
+    }
+   },
+   "rain_mm_day": {
+    "globe": {
+     "mean": 2.5634,
+     "s": 0.0155,
+     "line_change": -0.0285
+    },
+    "land": {
+     "mean": 2.8923,
+     "s": 0.0384,
+     "line_change": -0.0678
+    },
+    "sea": {
+     "mean": 2.0359,
+     "s": 0.0352,
+     "line_change": 0.0345
+    }
+   },
+   "evaporation_mm_day": {
+    "globe": {
+     "mean": 2.5665,
+     "s": 0.0201,
+     "line_change": -0.0312
+    },
+    "land": {
+     "mean": 1.954,
+     "s": 0.0334,
+     "line_change": -0.051
+    },
+    "sea": {
+     "mean": 3.5492,
+     "s": 0.0099,
+     "line_change": 0.0005
+    }
+   },
+   "ground_net_infrared_w_m2": {
+    "globe": {
+     "mean": -8.6851,
+     "s": 0.0475,
+     "line_change": -0.0048
+    },
+    "land": {
+     "mean": -8.1295,
+     "s": 0.1427,
+     "line_change": -0.2094
+    },
+    "sea": {
+     "mean": -9.5764,
+     "s": 0.1963,
+     "line_change": 0.3233
+    }
+   },
+   "surface_net_heat_w_m2": {
+    "globe": {
+     "mean": 0.0591,
+     "s": 0.0409,
+     "line_change": -0.0515
+    },
+    "land": {
+     "mean": 0.0112,
+     "s": 0.028,
+     "line_change": 0.0208
+    },
+    "sea": {
+     "mean": 0.1358,
+     "s": 0.1349,
+     "line_change": -0.1675
+    }
+   },
+   "temperature_by_level_k": {
+    "mean": [
+     168.4543,
+     199.9054,
+     231.3721,
+     254.3345,
+     270.5722,
+     280.888,
+     287.4571,
+     291.2424,
+     293.8894,
+     296.3104,
+     298.4572,
+     300.2745,
+     301.8946,
+     303.3357,
+     304.1314
+    ],
+    "s": [
+     0.0978,
+     0.0559,
+     0.051,
+     0.0404,
+     0.0322,
+     0.029,
+     0.0204,
+     0.0195,
+     0.0337,
+     0.0436,
+     0.049,
+     0.0524,
+     0.0553,
+     0.0537,
+     0.0526
+    ]
+   },
+   "specific_humidity_by_level_g_kg": {
+    "mean": [
+     4e-05,
+     0.007944,
+     0.202458,
+     1.31065,
+     3.636896,
+     6.284721,
+     8.258376,
+     9.783072,
+     10.943202,
+     11.690962,
+     12.434591,
+     13.637001,
+     14.703751,
+     15.399404,
+     16.284861
+    ],
+    "s": [
+     1e-06,
+     6.3e-05,
+     0.000857,
+     0.013227,
+     0.022524,
+     0.02802,
+     0.021186,
+     0.022439,
+     0.013282,
+     0.019661,
+     0.028375,
+     0.030929,
+     0.024206,
+     0.015687,
+     0.015523
+    ]
+   },
+   "cloud_cover_by_level": {
+    "mean": [
+     0.09,
+     0.2951,
+     0.088,
+     0.0283,
+     0.0019,
+     0.0016,
+     0.0025,
+     0.0111,
+     0.0272,
+     0.0247,
+     0.0163,
+     0.0102,
+     0.0042,
+     0.0022,
+     0.0021
+    ],
+    "s": [
+     0.0004,
+     0.0005,
+     0.0005,
+     0.0002,
+     0.0001,
+     0.0,
+     0.0,
+     0.0006,
+     0.0006,
+     0.0002,
+     0.0003,
+     0.0002,
+     0.0001,
+     0.0001,
+     0.0
+    ]
+   },
+   "relative_humidity_by_level": {
+    "mean": [
+     0.3907,
+     0.6413,
+     0.5171,
+     0.5611,
+     0.5877,
+     0.6315,
+     0.6482,
+     0.6752,
+     0.6828,
+     0.6587,
+     0.6404,
+     0.6535,
+     0.661,
+     0.6523,
+     0.6712
+    ],
+    "s": [
+     0.0032,
+     0.0008,
+     0.0012,
+     0.004,
+     0.0024,
+     0.0024,
+     0.0011,
+     0.001,
+     0.0008,
+     0.0018,
+     0.0022,
+     0.0024,
+     0.0025,
+     0.0022,
+     0.0022
+    ]
+   },
+   "surface_temperature_by_band_k": {
+    "90S-60S": {
+     "mean": 305.1288,
+     "s": 0.0391
+    },
+    "60S-30S": {
+     "mean": 305.5326,
+     "s": 0.068
+    },
+    "30S-0": {
+     "mean": 304.7962,
+     "s": 0.0418
+    },
+    "0-30N": {
+     "mean": 304.9437,
+     "s": 0.0845
+    },
+    "30N-60N": {
+     "mean": 305.3635,
+     "s": 0.0394
+    },
+    "60N-90N": {
+     "mean": 304.6508,
+     "s": 0.0909
+    }
+   }
+  },
+  "base_sigma": [
+   0.0383,
+   0.1191,
+   0.2109,
+   0.3169,
+   0.4368,
+   0.5668,
+   0.6857,
+   0.768,
+   0.8182,
+   0.8549,
+   0.8891,
+   0.9238,
+   0.9538,
+   0.9775,
+   0.9941
+  ],
+  "base_readings_sha256": "b4bd6a69770708d106fffcd826eae1bff92a0eae88c114b3ebb2c82dcf920a55"
+ },
+ "table_on_the_new_state": {
+  "tag": "[calc] a calibration against a reference calculation",
+  "sample": "every column of the snapshots of year 30 of the new run that hold their own step's humidity, weighted by area, 122,880 columns where 60 snapshots qualify",
+  "reference": "the correlated-k model under the power lay-out on eight sublayers a layer through the lab's tool (climate.gcm.longwave_fit.reference_pass), on 16 processes at nice 10, about 6 minutes; the table of key 4d7f190b96de7e0a from this work's own copy of agents/longwave_fit_tool/cache_copied, which stays as it is. Nodes that the new state's columns ask for beyond the copied ones are computed into the copy and counted in the record",
+  "measure": "the errors that the table in force leaves on the new state, in the form it was fitted in (longwave_fit.residual with the ground's error joined to the lowest layer's): the mean over land and over sea by layer and at the top, where the top's is the copy's net flux with the table less the reference's",
+  "verdict": "the table in force holds on the new state where it leaves at most 2.5 W/m2 at the top over land and over sea, the bound of section 22 and Terluna's bound for a table. The largest residual in a layer over land and over sea is stated beside it, with the largest in a layer of a band of 30 degrees",
+  "refit": "the tool's fit on the same columns with ground `lowest` gives the table of the new state (out/refit_lowest.json and .dat), set term by term beside the table in force, with what each adds to the outgoing infrared on the new state",
+  "beyond_the_bound": "a second round of the fixpoint loop is then called for and stays a proposal with its cost: one more run of thirty model years under the new state's table (1.4 to 2.1 hours on 4 processes, about 24 GB) and one more reference pass (about 6 minutes on 16 processes). No second run is started in this work"
+ },
+ "sunlight_scale_for_301_k": {
+  "tag": "[calc] an estimate; the search stays unstarted",
+  "method": "the twin runs' feedback as lab/validation/open_moon_corrected.json applied it (where_it_levels.sunlight_scale_by_the_twin_runs_feedback_an_estimate): the level the run heads for is its mean global surface temperature of years 26 to 30 plus its mean net flux at the top over the feedback; the absorbed sunlight changes by the feedback times the distance from that level to 301.0 K; the absorbed sunlight is taken as proportional to the scale, 0.938 in both runs. Given for 1.4, 1.6 and 1.7 W/m2 per kelvin, and for the feedback that the run's own cooling implies",
+  "standing": "an estimate from a feedback borrowed from other runs of the same model and from one realization; runs to balance at trial scales replace it, and each waits on the author's word"
+ },
+ "what_each_result_implies": {
+  "tag": "[int] fixed beforehand; every acceptance stays the author's",
+  "prediction_holds_and_the_table_holds": "the twin runs' feedback predicts what a change of the table does to the surface temperature, and the table fitted on `base` holds on a state several kelvin cooler; the sunlight search can then be sized from the estimate with this table",
+  "prediction_fails": "the climate answers the table's lay-out by height as well as its sum at the top; the cloud's two effects, the cover by level and the upper levels' temperature and humidity say where, and the estimate of the sunlight scale stands on the run's own implied feedback",
+  "table_beyond_the_bound": "the table and the state it is read on stand apart by more than the bound, so a table for a design run comes from a further round, fitted on the state that the sunlight search settles"
+ },
+ "limits_known_beforehand": [
+  "one realization at T21 on fifteen levels; `base` is the twin runs' baseline, with PlaSim's own conversion of the damping times and without the cold cloud's factors and the nonlocal boundary layer, so the run sizes the table's effect on that configuration and the design configuration stays unread",
+  "the table was fitted on one year of `base` near 305 K against a calculation; the reference stands 3.2 to 4.5 W/m2 from its line-by-line model in the layer of the table's largest term and 1.3 to 1.8 W/m2 at the ground",
+  "the table's terms act under cloud as under clear sky, while they were fitted on clear-sky fluxes",
+  "the clear-sky codes hold one step in 143 (C29), the humidity is a held field (A10) and the relative humidity is reckoned over liquid at every temperature (B20)",
+  "the snapshots' effect on the mean output was checked on `base`'s year 30 alone",
+  "the yardstick has four degrees of freedom"
+ ],
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "checkout": "the lab at bfb6556, sent by lab/tools/send_checkout.sh to agents/lunar_refit/checkout",
+  "load_before_the_run": "0.16 of 32 over one minute, 3 GB of 122 in use, 836 GB of disk free",
+  "bounds": "the load at or below 28 over all jobs, the reference pass on 16 processes at most at nice 10, memory below 100 GB, 100 GB of disk left free"
+ },
+ "scripts": {
+  "where": "agents/lunar_refit/scripts on the compute machine and on the research drive",
+  "sha256_as_these_rules_are_written": {
+   "copy_test.py": "c0257479987da510eacbdaa922de671447d0979096b17152da5099b84d429bd1",
+   "readings.py": "ffc8f8a24a3a216276ad435987473afccb4e6ccc9fb0a558667ef6ea873635c0",
+   "reduce_year.py": "f8e87bdaf2229cbf8a9cf662ebd48abc2e879dc3fb2fd6533bd40ff7064a8d22",
+   "refit_fit.py": "8765b312f357c428b3c5e7fa6eb47a86699bbe6cabc78f42ec5cf6742e0a3ce1",
+   "refit_pass.py": "a52d809fad49154056261cbe206dd2d4c5dae3117e23c989c0780ee79ce7490a",
+   "run_refit.sh": "59ee51b50c2b9529b4534f24d32ec3ec075d5bf16d60792f2bd8dafa2aaf15d0",
+   "setup.sh": "a37f6b361c4be5a31f8545329dd0db04005a95469037829a40dbca1cf6344f45"
+  }
+ }
+}

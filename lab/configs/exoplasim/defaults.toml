@@ -6,11 +6,44 @@
 schema = "worldlab.defaults.exoplasim/0"
 id = "exoplasim/defaults"
 upstream = "exoplasim-3.4.2"                   # models/pins.sha256
-patches = "models/exoplasim/patches/series"    # all eleven applied, Terluna's ten and the lab's patch 11; each
-                                               # switch below, at its default when omitted
+patches = "models/exoplasim/patches/series"    # all twenty-seven applied: Terluna's ten, the lab's patch 11,
+                                               # patches 12 to 20, written here from Terluna's gust, similarity, rain
+                                               # from its drops, two corrections of the twilight, its wind at 10 m and
+                                               # its simplified Betts-Miller convection, the lab's forcing of a
+                                               # column, patch 21, dynamics on the physics' step, patch 22, damping
+                                               # times at their stated lengths, patch 23, Terluna's nonlocal boundary
+                                               # layer, patch 24, its regressing equinox, patch 25, its cold
+                                               # cloud's factors, patch 26, and the lab's exponent for the longwave
+                                               # correction's rows, patch 27; each switch below, at its default
+                                               # when omitted
 
 resolution = "T21"
-levels = 10
+levels = 10                                    # the released model's own ten sigma levels, which PlaSim computes from
+                                               # its formula (NEQSIG 0). A study generates a set for its world by
+                                               # setting a table in its place (python/climate/gcm/levels.py):
+                                               #   "levels" = { scale_height_m = "scenario", upper = 6,
+                                               #                interfaces_m = [15500.0, ..., 600.0] }
+                                               # keeps the released model's `upper` highest half levels and puts one
+                                               # at each stated height above the ground, the highest first, counted at
+                                               # the scenario's scale height or at a stated number of metres; the run
+                                               # then states NEQSIG -1, SIGH and TFRC, and its build compiles for the
+                                               # set's count. Open Moon, Terluna's fifteen levels: 51,000 m, upper 6
+                                               # and heights of 15,500, 11,500, 9,000, 7,000, 5,000, 3,100, 1,730 and
+                                               # 600 m (TERLUNA_OPEN_MOON_LEVELS). The released levels are the
+                                               # default, and the Earth control's test of a generated set is ahead
+                                               # (PLAN.md)
+top_friction_days = "plasim"                   # TFRC, the Rayleigh friction on the highest levels. "plasim" keeps
+                                               # PlaSim's preset, 20 and 100 days on the top two of its ten levels,
+                                               # which a generated set carries in TFRC. A study states its own times
+                                               # in its place, in days of 24 hours from the top level down, 0 for a
+                                               # level without friction, and none below those stated:
+                                               #   "top_friction_days" = [546.4, 2732.0]
+                                               # The times act over their stated lengths under switches.damping_times
+                                               # "stated"; under PlaSim's conversion each acts over the sidereal day's
+                                               # share of 86,400 s times its length (defect log A15). The Open Moon's
+                                               # study states the two times above with the stated conversion, so that
+                                               # the friction acts as it did under PlaSim's (PLAN.md, 30 November
+                                               # 2026); the preset is the default
 timestep_min = 30.0                            # checked against the advective limit at the world's radius and the
                                                # truncation (architecture.md, ExoPlaSim's guards)
 ranks = 4                                      # Terluna's design case ran on 4 MPI ranks
@@ -40,12 +73,190 @@ convective_day_s = 86400.0                     # 03: CONVDAY
 cloud_water = "earth_path"                     # 02: CWGREF = standard gravity, CWSCALE = g / standard gravity
 surface_cloud_rcrit = 0.0                      # PlaSim's own RCRIT in the lowest layer
 twilight = "full"                              # 07: NTWILIGHT, NTWILW, ZMLUNAR, from the curved-air ledger
+twilight_clear_share = false                   # 15: NTWLCLEAR. false keeps patch 07's terms, each layer's sunlight
+                                               # and escape in full whatever the cloud above it; true takes each
+                                               # layer's sunlight in the clear sky above it, by PlaSim's random
+                                               # overlap of cover, and its escape and the ground's through the cloud
+                                               # above at PlaSim's longwave transmissivity of each layer
+twilight_counted_once = true                   # 16: NTWLZERO. true starts each pass of swr from zero where the Sun
+                                               # is down, so that the clear-sky diagnostic (clear_sky) leaves the run's
+                                               # state as it was; false keeps patch 07's passes, in which that
+                                               # diagnostic adds its pass's twilight below the horizon to the run's
+                                               # (defect log C21). Both qualify the twilight and resolve off where it is
+                                               # "none". The clear share keeps patch 07's terms by default, since each
+                                               # fix enters opt-in; the single count is on by default, since it
+                                               # restores the released model's diagnostic, and a run on a build before
+                                               # patch 16 keeps patch 07's passes (PLAN.md, "Decisions", 2026-11-16)
 gas_bands = true                               # 08: NGASBANDS, ZGASQ, ZGASW, ZMAIRLUNAR
 longwave_correction = false                    # 09: NLWCORR
 ice_optics = false                             # 10: NICEOPT, TICEOPT
+cold_cloud = false                             # 26: ZICEWF, ZICERF. false leaves what the ice optics take for cloud
+                                               # colder than TICEOPT as it is: PlaSim's cloud water, Earth's in-cloud
+                                               # path at each pressure, and Kristjansson and Mitchell's radii, measured
+                                               # in Earth's cirrus. true scales that water path and that radius on the
+                                               # model's top layers by the factors of the calibration cold_cloud, the
+                                               # world's cloud over Earth's on those layers; it is read with ice_optics
+                                               # on, refused in a first run, on a series before patch 26 and on a run
+                                               # whose top half levels are other than the factors'. Off stays the
+                                               # default under the opt-in rule for each port (PLAN.md); the registry's
+                                               # exoplasim-cold-cloud-earth warns where a run off Earth's gravity
+                                               # takes the ice optics without the factors
 ice_weights = "from-spectrum"                  # 11: ZICEW, the near-infrared weights from the spectrum at the top of the
                                                # air; a build without patch 11 keeps patch 10's, from the unfiltered Sun
 top_infrared = "from-scenario"                 # 06: IRTOPDAY, IRTOPNIGHT
+surface_gust = "none"                          # 12, 13: NGUST, NSIMW. "none" keeps the released model's surface transfer,
+                                               # with its free-convection term over water and its least wind of 1 m/s;
+                                               # "beljaars" puts Beljaars's convective gust in their place, and
+                                               # "beljaars_similarity" takes CM1's surface-layer similarity over
+                                               # ice-free water with it. The released model's transfer stays the
+                                               # default until the Earth control's test (PLAN.md, "Porting:
+                                               # confidence, form and cost")
+rain_evaporation = "gamma"                     # 14: NEVAPPREC. "gamma" keeps the released model's evaporation of falling
+                                               # rain, a share gamma of each layer's saturation deficit (NEVAPPREC 1);
+                                               # "drop_sizes" evaporates the rain from its drops' sizes and fall speeds
+                                               # (NEVAPPREC 2, with NRDROP_JOIN, RDROP_WARM, RDROP_MELT, RDROP_KSC,
+                                               # RDROP_RHOEXP and RDROP_STEP), reading the fall law of the scenario's
+                                               # air from lab_rain_law.txt in the run's folder. The released model's
+                                               # evaporation stays the default until the Earth control's test (PLAN.md)
+level_presets = "released"                     # rainmod's presets by level count (rainini). "released" refuses a
+                                               # generated level set that would run on another preset than the
+                                               # released ten's at its truncation; "by_count" lets it run on the
+                                               # preset of its own count: at T42 the gamma of 0.01 that every count
+                                               # but ten keeps, as every count keeps it at T21. Under patch 14 gamma
+                                               # still sets the falling snow's sublimation (design/gcm_finer_grid.md)
+wind_10m = true                                # 17: NWIND10. true writes the wind at 10 m, codes 165 and 166 (uas and
+                                               # vas to ExoPlaSim's postprocessor), each a mean since the last output:
+                                               # the lowest level's wind brought down Geleyn's profile through the
+                                               # lowest layer from the surface transfer's own drag, a diagnostic that
+                                               # leaves the model's state as it was; false writes neither, as the
+                                               # released model does. On by default, since a diagnostic that changes no
+                                               # state leaves the Earth control's test nothing to gate; a run on a
+                                               # build before patch 17 writes none (PLAN.md, "Decisions", 2026-11-16)
+column_forcing = false                         # 21: NCOLFORCE. true writes, at each output, the dynamics' tendencies
+                                               # of temperature, vapour, the two winds and the surface pressure's log
+                                               # over the window since the last output, as the storage of the state the
+                                               # physics sees less the physics' tendencies, with that state at the
+                                               # output's step (codes 241-250): the forcing of a column of PlaSim's
+                                               # physics (python/climate/gcm/plasim_column.py). A diagnostic that
+                                               # leaves the model's state as it was; off by default, since it adds
+                                               # eight fields on every level to each output, 0.68 MB at T21 on ten
+                                               # levels, and refused on a series before patch 21
+column_dump_steps = 0                          # 21: NCOLDUMP. The count of a run's first steps whose physics inputs
+                                               # and outputs at every grid point go to plasim_column, in double
+                                               # precision: the state a column starts from, and the steps on which the
+                                               # column's physics is set beside the GCM's. 0 writes none
+dynamics_step = "plasim"                       # 22: NDYNSTEP. "plasim" keeps PlaSim's step for the dynamics, 2 pi/ntspd
+                                               # of the rotation, with which the air advances sidereal_day/ntspd seconds
+                                               # a step while the physics, the ground, the slab sea and the Sun advance
+                                               # the physics' step: 0.27% less on Earth's control, 8.3% less on the
+                                               # Moon (defect log A14). "physics" steps the dynamics by the physics'
+                                               # step, so that every part of the model advances the same seconds.
+                                               # PlaSim's step stays the model's default under the opt-in rule for each
+                                               # fix (PLAN.md), and the Earth control keeps it. The Open Moon's own
+                                               # configuration states "physics" since 10 December 2026
+                                               # (lab/studies/open-moon.toml, design_corrected): there the fix was
+                                               # sized at 0.53 K on the baseline (twin_runs_a14_a15.json) and removed
+                                               # a ten-year swing clocked by PlaSim's step (clock_test.json). The
+                                               # registry's A14 warns where PlaSim's step departs more than 1% from the
+                                               # physics',
+                                               # and the switch is refused on a series before patch 22
+damping_times = "plasim"                       # 23: NDAMPTIME. "plasim" keeps PlaSim's conversion of the times of the
+                                               # horizontal diffusion, the Rayleigh friction, the Newtonian cooling and
+                                               # the top sponge, by the 24-hour day into rates of a scaled time that
+                                               # runs on the sidereal day, under which a stated time acts over that
+                                               # time times sidereal_day/86,400 s: 0.27% short on Earth's control, 2.6%
+                                               # long on Mars, 27.3 times its length on the Moon (defect log A15).
+                                               # "stated" converts with the sidereal day, so that each time acts over
+                                               # its stated length. PlaSim's conversion stays the default under the
+                                               # opt-in rule for each fix (PLAN.md). The Open Moon's study takes the
+                                               # stated conversion, with the diffusion at its stated times and the top
+                                               # friction stated at the lengths it acted over (top_friction_days;
+                                               # PLAN.md, 30 November 2026). The registry's A15 warns where a time
+                                               # acts over a length more than 10% from its statement, and the switch
+                                               # is refused on a series before patch 23
+boundary_layer = "plasim"                      # 24: NPBL. "plasim" keeps PlaSim's local vertical diffusion alone, whose
+                                               # mixing lengths and wind floor are Earth's (defect log B32). "nonlocal"
+                                               # runs beneath it Holtslag and Boville's (1993) boundary layer with the
+                                               # explicit entrainment of Hong, Noh and Dudhia (2006), by the settings
+                                               # of [nonlocal_boundary_layer]. PlaSim's stays the default under the
+                                               # opt-in rule for each port (PLAN.md): in the column of PlaSim's physics
+                                               # and in a GCM run of ten model years the scheme met its mark at the
+                                               # Open Moon's sea site by night, and in the GCM it left the global
+                                               # climate within the baseline's noise with a boundary layer deeper
+                                               # than CM1's (lab/validation/column_nonlocal.json, gcm_nonlocal.json).
+                                               # The Open Moon's study takes the scheme (PLAN.md, 30 November 2026);
+                                               # the registry's exoplasim-nonlocal-layer-constants warns of its
+                                               # constants off Earth's gravity, and the switch is refused on a series
+                                               # before patch 24
+equinox = "held"                               # 25: PRECYEARS, PRECSTEP0. "held" keeps PlaSim's equinox at one place
+                                               # in the orbit, so that the tilt's seasons meet the same distance from
+                                               # the star every year. "regressing" turns the equinox once around the
+                                               # orbit in the period the world states, rotation.equinox_regression_days,
+                                               # as a precessing spin axis carries it: the Moon's with its orbit's node,
+                                               # once in 6,798.38 days, so that its tilt's seasons follow the eclipse
+                                               # year, near 346.6 days, and each pole has the summers nearer the Sun
+                                               # for half of every 18.6 years (defect log B45), by the settings of
+                                               # [equinox_regression]. PlaSim's stays the default under the opt-in rule
+                                               # for each port (PLAN.md); the registry's B45 warns where a world states
+                                               # a regression of under 100,000 days and the run holds its equinox, and
+                                               # the switch is refused on a series before patch 25 and for a world that
+                                               # states no period
+convection = "kuo"                             # 18-20: NPRC. "kuo" keeps PlaSim's own deep convection, Kuo's scheme
+                                               # (NPRC 1); "betts_miller" takes Frierson's (2007) simplified
+                                               # Betts-Miller scheme in its place (NPRC 2), by the settings of
+                                               # [betts_miller]. Kuo's stays the default under the opt-in rule for each
+                                               # port (PLAN.md); which scheme the Open Moon's runs take is block 3's
+                                               # decision
+
+[equinox_regression]                           # 25: read with switches.equinox = "regressing"
+count_from = "state"                           # PRECSTEP0, the step the regression is counted from. "state" leaves it
+                                               # to the model: a run from rest counts from its first step, and a
+                                               # restarted run takes the count its restart carries, which the patched
+                                               # model writes into each restart of a run whose equinox regresses, so a
+                                               # restart and a branch keep the equinox where the state left it. A step,
+                                               # from 0 up, states the count: a first branch from a state that carries
+                                               # none gives the state's own step, from which the equinox regresses
+                                               # unbroken, and a run that follows another model's count gives that
+                                               # count. A restarted run left at "state" stops where its restart carries
+                                               # no count
+
+[nonlocal_boundary_layer]                      # 24: read with switches.boundary_layer = "nonlocal". The scheme whole
+                                               # is the default; each part can be taken off for a test of what it does
+countergradient = true                         # NPBLCG. true carries heat and vapour by the countergradient flux K
+                                               # gamma inside the layer; false leaves the profile's diffusivity alone
+entrainment = true                             # NPBLENT. true carries heat and vapour across the layer's top by the
+                                               # entrainment flux, -0.15 of the surface buoyancy flux in free
+                                               # convection; false leaves the top to the diffusivities
+
+[betts_miller]                                 # 18-20: read with switches.convection = "betts_miller". The defaults
+                                               # are the design scheme of Terluna's design runs, the depth test carried
+                                               # as a share of the surface pressure (models/exoplasim/README.md)
+relaxation_s = 7200.0                          # 18: TAU_BM, the time over which the column relaxes toward the
+                                               # references: Frierson's 2 h, set for Earth (registry B39). "similarity"
+                                               # takes the reference's time below times (H/c)/(H/c)_ref at the
+                                               # scenario's reference temperature (world_spec.md, rule 9): 12.25 h for
+                                               # the Open Moon at 295 K, and 2 h for the Earth control
+reference_humidity = 0.7                       # 18: RH_BM, the reference vapour's share of saturation: Frierson's
+parcel_mixing = 0.0                            # 18: EPS_BM, the parcel's mixing per e-folding of pressure; 0 undiluted
+inhibition_limit_j_kg = 0.0                    # 18: CIN_BM, the parcel's largest inhibition for deep convection; 0 none
+depth_share = 0.19738465334320257              # 19: DSIGDEEP_BM, the least depth of a deep cloud, from the condensation
+                                               # level to the top, as a share of the column's surface pressure: the
+                                               # IFS's 200 hPa over Earth's 1013.25 hPa. 0 takes no test, the patch's
+                                               # default. Terluna's runs state 200 hPa itself, 16% of the Open Moon's
+                                               # 1,216 hPa (lab/design/terluna_fixes.md, row 12)
+mixing_steps = 1                               # 19: NSUB_BM, the parcel's mixing steps within each layer, more than one
+                                               # with parcel_mixing above 0
+shallow_cap = true                             # 20: NSHCAP_BM. true holds the tops of the clouds the scheme hands the
+                                               # shallow scheme within depth_share of their base, in place of PlaSim's
+                                               # 700 hPa (defect log B34); it needs the depth test
+
+[betts_miller.reference]                       # the state at which the reference's time holds, from which
+                                               # "similarity" scales it: Earth's gravity and the Earth control's air at
+                                               # 288 K, so that the Earth control keeps 7,200 s
+relaxation_s = 7200.0                          # Frierson's 2 h (J. Atmos. Sci. 64, 1959-1976)
+gravity_m_s2 = 9.80665
+temperature_k = 288.0
+air = { surface_pressure_pa = 101325.0, o2_mole_fraction = 0.2095, co2_ppm = 400.0, ar_mole_fraction = 0.00934, balance = "N2" }
 
 [calibration]                                  # the stages whose products, fitted to the study's scenario, a run reads
                                                # where its switches use them
@@ -56,3 +267,24 @@ ledger = "ledger:curved-air"                   # Open Moon: climate/results/gcm/
 gas_bands = "calibration:plasim-gas-bands"     # Open Moon: climate/results/gcm/shortwave_gases.json
 longwave = "calibration:plasim-longwave"       # read with longwave_correction on. Open Moon:
                                                # climate/results/gcm/longwave_A28_corrected_970_heating.json
+                                               # The calibration states the exponent of T/T_ref its rows were fitted
+                                               # with, 4 where it states none (patch 09's fourth power); another, 0
+                                               # for rows held fixed, is written as NLWCEXP on a series with patch 27
+cold_cloud = "calibration:plasim-cold-cloud"   # read with cold_cloud on: for each of the model's top layers a factor
+                                               # on the cold cloud's water path and one on its crystals' radius, with
+                                               # the half levels that bound those layers. Open Moon, Terluna's for the
+                                               # top three layers of its ten and of its fifteen levels, sigma 0 to
+                                               # 0.0766, 0.1616 and 0.2601: 6.088986, 36.612346 and 42.066985 on the
+                                               # water and 1.000651, 1.680425 and 1.604935 on the radius
+                                               # (climate/results/gcm/cold_cloud_A28R_301k_s0897.json, from slabs of
+                                               # rising air on the Moon and on Earth by climate/gcm/cold_cloud.py)
+rain_law = "rain-law:scenario-air"             # read with rain_evaporation = "drop_sizes": the fall law's table, the
+                                               # rate of rain's self-collection and the breakup's density exponent,
+                                               # computed from the scenario's air at 2 m (python/climate/gcm/
+                                               # rain_drops.py). Open Moon: 2.919 m3/kg/s and 0.687
+rain_births = "calibration:plasim-rain-births" # read with it: the rule by which rain formed as rain makes its drops and
+                                               # the mean diameters of new rain and of rain melted from snow, fitted on
+                                               # cloud-resolving boxes of the scenario, on the run's level set. Open
+                                               # Moon, Terluna's on its fifteen levels: the share rule, 0.439 mm from
+                                               # its CM1 sea box and 2.95 mm from its McSnow run at 1 mm/h
+                                               # (climate/gcm/rain_drops.py at 39c5ee04)

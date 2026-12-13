@@ -65,12 +65,14 @@ scenario, and the waterworlds' anchors are illustrative worlds under illustrativ
    - **Molar masses.** ExoPlaSim computes the gas constant from its own molar masses: CO2 at 44.01 g/mol,
      against the 44.0095 g/mol of the lab's derivations.
    - **CM1's Earth gravity** is 9.81 m/s².
-   - **Planned settings.** A setting whose planned patch the build lacks resolves to what the build does:
-     `capillary` to `breakup-only`, the scaled `brkup_db` under Morrison's own 2.8 mm cap; `from-season` to
-     the equinox; the day's soil depth to patch 08's 5 cm top layer; and `from-spectrum` to patch 10's
-     weights in a build whose series stops before patch 11. The registry tests the resolved settings, so
-     their entries warn wherever their conditions hold until the patches land. On the Moon the soil and equinox entries stay silent, since patch 08's 5 cm lies
-     within 10% of the day's 5.4 cm and the obliquity is 1.54°.
+   - **Settings beyond a build's series.** A setting whose patch the build lacks resolves to what the build does:
+     `capillary` to `breakup-only`, the scaled `brkup_db` under Morrison's own 2.8 mm cap, in a build without
+     patch 03 of the lab's CM1 series; `from-season` to the equinox in a build without that series' patch 08; the
+     day's soil depth to core patch 08's 5 cm top layer in a build without its patch 07; and `from-spectrum` to
+     patch 10's weights in a build whose series stops before patch 11. The registry tests the resolved settings,
+     so their entries warn wherever their conditions hold in such a build. On the Moon the soil and equinox
+     entries stay silent in either build, since patch 08's 5 cm lies within 10% of the day's 5.4 cm and the
+     obliquity is 1.54°.
 8. **Studies extending studies.** A study may extend another: it inherits that study's runs and cases, adds
    its own and redefines none. An inherited item keeps its settings and their hash, and its product key
    differs from the parent study's where the scenario or an upstream key differs. A study extending
@@ -103,6 +105,7 @@ scenario, and the waterworlds' anchors are illustrative worlds under illustrativ
 | `rotation.locked_to`, `rotation.substellar_longitude_deg` | –, ° | `star` for a world that keeps one face to its star, and the east longitude of the point beneath it |
 | `rotation.obliquity_deg` | ° | The equator's tilt to the orbit |
 | `rotation.solar_day_days` | d | Optional, stated with its basis; otherwise 1/(1/P_rot − 1/P_year); none for a world locked to its star |
+| `rotation.equinox_regression_days` | d | Optional: the period in which a precessing spin axis carries the equinox once backward around the orbit, negative for an equinox that advances; for a moon in a Cassini state, its orbit's nodal period. The tilt's seasons then take 1/(1/P_year + 1/P_regression) |
 | `orbit.star`, `semi_major_axis_au`, `sidereal_year_days`, `eccentricity` | –, AU, d, – | The orbit about the star; the year follows Kepler's third law where the star states its GM, which a stated year must match to 10⁻⁴ |
 | `orbit.perihelion_longitude_deg` | ° | The longitude of perihelion from the vernal equinox, which an eccentric orbit states (PlaSim's MVELP) |
 | `orbit.from_host` | – | For a moon, the host planet whose orbit it follows, in place of the four fields above |
@@ -124,23 +127,26 @@ scenario, and the waterworlds' anchors are illustrative worlds under illustrativ
 | `air.reference_temperature_k` | K | The surface temperature the scenario is stated at, observed for a found scenario and designed or supposed otherwise, with its basis, or `settled`, the GCM's settled global mean, which the fixpoint finds: the design column, the ledger and the gas fits are computed at it, and the scale height and horizon factor take it as their reference |
 | `air.cloud_droplets_per_cm3` | cm⁻³ | The cloud droplets the air's aerosol supports, which CM1's two-moment schemes take |
 | `air.ozone`, `air.water_vapour` | – | `none`, `model-default` or a pinned profile; `prognostic` |
+| `air.condensable` | – | The air's principal condensable by name, `H2O` where a scenario leaves the field out, as every seed scenario does; for another, such as `CH4`, registry entry `air-condensable` refuses ExoPlaSim and CM1, each as its writer evaluates the entry |
 | `water.seas_share`, `water.seas`, `water.lakes` | –, pinned names | The standing water: the seas `from-heights`, the world's heights flooded to the share, and the lakes `from-runoff`, a GCM run's runoff routed over the heights; either may be pinned instead. `water.lakes_start` pins the first link of the runoff chain, a climatology whose runoff the lab routes over the world's heights, and a study's GCM run names `lakes_from`, an earlier run whose runoff fills its lakes; a run derived from another keeps its parent's lakes unless its delta sets `lakes_from` |
 | `water.ocean` | – | `kind` (`slab`), `mixed_layer_m`, `sea_ice` |
 | `land.albedo` | – | One value marked as a placeholder until a surface map exists |
-| `sunlight.filter`, `sunlight.scale` | pinned name, – | A transmission spectrum or `none`; a multiplier the same at every wavelength, stated or `to-reference-temperature`, which the target stage finds from the GCM's global-mean surface temperature |
+| `sunlight.filter`, `sunlight.scale` | pinned name, – | A transmission spectrum or `none`; a multiplier the same at every wavelength, stated or `to-reference-temperature`, which the target stage finds from the GCM's global-mean surface temperature within bounds that the scenario declares with their basis (target_stage.md; the Open Moon's are 0.80 and 1.00, and the bounds' keys enter the schema with the stage's code) |
+| `sunlight.rayleigh_scale` | – | Where stated, the multiplier a first GCM run writes in `RAYSCALE` (patch 01). An Earth-like control states the reciprocal of the Rayleigh coefficient that `solarini` computes for its star file, which restores PlaSim's Earth value of 1.0: 3.6522 in `earth/control`, for the lab's Sun (defect log B16). A scenario that leaves it out keeps 1 |
 | `forcing.top_infrared_w_m2` | W m⁻² | Infrared from space at the top of the air, by day and by night (patch 06), stated or `from-glow`, computed from a pinned design of lit structures in space |
 
 ## The first derived quantities
 
 | Quantity | Derivation | The Moon (Open Moon design) | Used by |
 |---|---|---|---|
-| Surface gravity | GM/R² − (2/3)Ω²R, the area mean with the spin term | 1.6242107 m/s², against Terluna's GM/R² of 1.6242188765608128 m/s² | ExoPlaSim `gravity`; CM1's gravity, compiled in as `TERLUNA_G` until the namelist patches (architecture.md, "Model adapters"); the surface geopotential; every hydrostatic height in the GCM-to-CRM extraction |
+| Surface gravity | GM/R² − (2/3)Ω²R, the area mean with the spin term | 1.6242107 m/s², against Terluna's GM/R² of 1.6242188765608128 m/s² | ExoPlaSim `gravity`; CM1's gravity, compiled in as `TERLUNA_G` or stated in the namelist as `world_g` (patch 06 of the lab's CM1 series; architecture.md, "Model adapters"); the surface geopotential; every hydrostatic height in the GCM-to-CRM extraction |
 | Rotation rate | 2π/P_rot | 2.6616995 × 10⁻⁶ s⁻¹ | CM1's Coriolis parameter (`cm1_run.py:2038-2040`) |
 | Solar day | 1/(1/P_rot − 1/P_year), or stated; none for a world locked to its star | 29.53059 d stated; 29.5305882 d derived | CM1 `var19` (`cm1_run.py:2016`; 2,551,443.0 s). PlaSim's synodic clock derives its own from the rotation and the year (patch 04), 0.2 s a lunar day shorter than CM1's |
 | Partial pressures | x_i·p, from the mole fractions | N2 0.99128639, O2 0.21227, Ar 0.01185725, CO2 0.00048636 bar | ExoPlaSim `configure` |
-| Mole fractions | CO2 as ppm of the total; O2 as p_O2/p or as given; the rest N2 and Ar, split by Ar/N2 or with Ar as given | CO2 4.0 × 10⁻⁴, O2 0.17457850 | CM1's CO2 and O2, compiled in as `TERLUNA_CO2` and `TERLUNA_O2` (written as 0.174579) until the namelist patches |
+| Mole fractions | CO2 as ppm of the total; O2 as p_O2/p or as given; the rest N2 and Ar, split by Ar/N2 or with Ar as given | CO2 4.0 × 10⁻⁴, O2 0.17457850 | CM1's CO2 and O2, compiled in as `TERLUNA_CO2` and `TERLUNA_O2` (written as 0.174579) or stated in the namelist as `world_co2` and `world_o2` (patch 06 of the lab's CM1 series) |
 | Mass fractions | x_i M_i / Σ x_j M_j, from the mole fractions | CO2 6.1057 × 10⁻⁴, O2 0.19375 | PlaSim `ZGASW` (patch 08) |
 | Molar mass and gas constant | Σ x_i M_i; 8314.46/M | 28.8319 g/mol; 288.38 J kg⁻¹ K⁻¹ | ExoPlaSim `GASCON`, computed inside ExoPlaSim |
+| Majority gas, share of nitrogen and oxygen, and condensable | The dry gas of the largest mole fraction among N2, O2, Ar and CO2; the sum of the mole fractions of N2 and O2 in the dry air; `air.condensable`, or `H2O` where the scenario states none | N2; 0.9898; H2O | Registry entries `air-majority-gas`, `air-minor-gases` and `air-condensable`, which refuse ExoPlaSim and CM1 for an air outside nitrogen–oxygen air with water as its condensable; the second holds below a share of 0.95, a proposed bound (`air_majority_gas`, `air_n2_o2_share`, `air_condensable`) |
 | ExoPlaSim's rotation period | 1 for a stated one-day solar day, otherwise P_rot (rule 7) | 27.321661 d | `rotationperiod` |
 | ExoPlaSim's days per year | The year in whole days when `rotationperiod` is 1 (`exoplasim/__init__.py:2609-2610`); otherwise N = 12 · max(1, ⌊360/(12 P_rot) + 0.5⌋) (`:2618-2619`) | 12 | `N_DAYS_PER_YEAR` |
 | PlaSim's model day | P_rot · N/(N − 1) (`plasim.f90:1292-1300`); exactly one day when `rotationperiod` is 1 (`:1287`) | 29.8054 d | PlaSim's `solar_day`, which registry entry B11 tests |
@@ -151,17 +157,20 @@ scenario, and the waterworlds' anchors are illustrative worlds under illustrativ
 | The lowest point's pressure | The pressure at the reference level times exp(M g Δz/(R T)), with M the dry air's molar mass and Δz from the reference level down to the lowest exposed surface (sea, lake or dry ground) on the heights' grid, isothermal at `air.reference_temperature_k` | 1,215.9 hPa: the lowest exposed surface is the seas' own, the reference level | Registry entry B22, against RRTMG's 1,053.63 hPa (`lowest_level_pressure_hpa`) |
 | Ring length and columns | 2πR cos(latitude); the column count a multiple of the ranks | At 45° N: 7,719 km, 1,288 columns of 5,993 m | CM1 `nx`, `dx`, `var16` (`cm1_run.py:2051-2056`) |
 | CM1 lengths, times and rates | Lengths × H/H_ref, times × (H/c)/(H/c)_ref, rates × (c/H)/(c/H)_ref (rule 9) | A factor of 1 at the reference state, and 1 + 5.05 × 10⁻⁶ on the Moon with the spin term: 6 km columns, a 150 km top, nudging from 8 to 16 km (replaced in plan stage 3 by a hold above the forcing GCM's convection top), a 40 s step | CM1's grid, top, nudging heights, `dtl`, `l_inf` and `rdalpha` (`cm1_run.py:1979-2035`) |
-| CM1's raindrop limits | Morrison's 0.3 mm breakup and 2.8 mm cap on rain's mean diameter × (9.81/g)^½ | × 2.4576: 0.737 mm and 6.88 mm | `brkup_db`; the cap through a planned patch (registry B28), which plan stage 3 takes from Terluna's patch, whose density refinement gives 0.84 mm and adds a 5.80 m/s cap on the fall speed |
-| CM1's soil layers | CM1's 1 cm top layer × (solar day/1 d)^½, the four below doubling | × 5.4342: a 5.4 cm top layer, 5.4 to 86.9 cm | `slab_dzs`, through a planned patch after core 17 (registry `cm1-soil-day`) |
-| CM1's Sun | Declination asin(sin ε · sin L_s), from the obliquity ε and the case's solar longitude L_s | 0 at the equinox the study's cases take | A planned patch after core 17 (registry `cm1-equinox-sun`); the case's sunrise, −acos(−tan φ tan δ) |
+| CM1's raindrop limits | Morrison's 0.3 mm breakup and 2.8 mm cap on rain's mean diameter × (9.81/g)^½ | × 2.4576: 0.737 mm and 6.88 mm | `brkup_db`; the cap through patch 03 of the lab's CM1 series (`brkup_gscale`, registry B28), which scales Morrison's own values inside CM1, refines the breakup's lengths by the air's density to 0.84 mm and sets a 5.80 m/s cap on the fall speed; with it the case writer hands CM1 the unscaled `brkup_db` (plan stage 3) |
+| CM1's soil layers | CM1's 1 cm top layer × (solar day/1 d)^½, the four below doubling | × 5.4342: a 5.4 cm top layer, 5.4 to 86.9 cm | `slab_dzs`, through `soil_dz1` of patch 07 of the lab's CM1 series (registry `cm1-soil-day`) |
+| CM1's Sun | Declination asin(sin ε · sin L_s), from the obliquity ε and the case's solar longitude L_s | 0 at the equinox the study's cases take | `sun_decl` of patch 08 of the lab's CM1 series (registry `cm1-equinox-sun`); the case's sunrise, −acos(−tan φ tan δ) |
 | Ice-optics weights | The shares of Ebert and Curry's four near-infrared bands within PlaSim's band 2, from the spectrum at the top of the air, the filter included | 0.6295, 0.2276, 0.0752 and 0.0677 through the shield, the fourth 0.0581 were the shield opaque past 5 µm. From the unfiltered TSIS-1, 0.6202, 0.2297, 0.0816 and 0.0685; patch 10's 0.6164, 0.2283, 0.0811 and 0.0742 came from a tail 11% brighter than the rest of the constant, with the whole spectrum scaled to it | ExoPlaSim's `ZICEW`, through patch 11; a build without it keeps patch 10's constants, of which registry entry `exoplasim-ice-weights` warns |
 | ExoPlaSim's output steps | `mean_interval_days`: below a model day, the divisor of the steps per model day whose mean lies nearest it; from a model day up, the divisor of the year's model days nearest it, the shorter at a tie, so that whole means fill each year | 10 means of 143 steps, 2.98 d; on Earth, 3 days give daily means | `NSTPW` |
 | ExoPlaSim's time-step limit | The advective limit set by the radius a, the truncation N and the run's largest wind u: u·Δt·N/a below 1 | Checked in stage 1 against the largest winds of Terluna's runs, which ran stable at 30 minutes | The guard on `timestep_min` |
+| ExoPlaSim's levels | The released model's own for a count, from PlaSim's formula in the compiled model's doubles; for a generated set, the released model's `upper` highest half levels, one at each stated height at σ = exp(−z/H) to four places, and the ground's 1 (`python/climate/gcm/levels.py`) | Ten by default. From Terluna's values, heights of 15.5, 11.5, 9.0, 7.0, 5.0, 3.1, 1.73 and 0.60 km at 51 km under six released half levels, its fifteen: σ 0.7379, 0.7981, 0.8382, 0.8717, 0.9066, 0.9410, 0.9666 and 0.9883 below the six | `NEQSIG`, `SIGH` and `TFRC`; the build's count of levels; the layers of `twilight.dat` and `lwcorr.dat`. A run's `top_friction_days` states the friction's times in `TFRC` itself |
+| The lowest level's height | −H ln σ of the run's lowest full level, at the scenario's scale height | 882 m on the released ten, 307 m on Terluna's fifteen; 142 m for the Earth control | Registry entry B31, against a proposed 350 m (`exoplasim_lowest_level_m`) |
 
 The registry's tests (`q`) name these quantities in snake case with their units: `gravity_m_s2`,
 `exoplasim_rotationperiod_days`, `model_day_days`, `scale_height_over_radius`, `chapman_horizon`,
-`lowest_level_pressure_hpa`, the air's pressure at the lowest point of the surface, and `soil_layer_ratio`,
-a case's top soil layer against 1 cm × (solar day/1 d)^½.
+`lowest_level_pressure_hpa`, the air's pressure at the lowest point of the surface, `exoplasim_lowest_level_m`,
+the height of a GCM run's lowest full level, and `soil_layer_ratio`, a case's top soil layer against
+1 cm × (solar day/1 d)^½.
 
 ## Settled in code
 
@@ -311,10 +320,90 @@ on them (`notes/geography.md`):
   defaults name, and `resolve` gives the switches as the build, the calibrations and the world make them, which the
   run's record carries and the registry tests (rule 7): `from-spectrum` ice weights become `ZICEW`, the shares of the
   light at the top of the air, through patch 11, and patch 10's constants in a build whose series stops before it,
-  as registry entry `exoplasim-ice-weights` warns. A first run
+  as registry entry `exoplasim-ice-weights` warns. `surface_gust` becomes `NGUST` and `NSIMW` in fluxmod's namelist
+  through patches 12 and 13, each written where the run's series holds its patch, and a gust whose patches the
+  series lacks is refused. `rain_evaporation` becomes PlaSim's `NEVAPPREC` in rainmod's namelist through patch 14,
+  1 for the constant `gamma` and 2 for the rain's drops, whose six entries and table, `lab_rain_law.txt`, come from
+  the run's calibrations (`RainDrops`); the drops' sizes are refused on a series without the patch, in a first run
+  and without that record. `twilight_clear_share` and `twilight_counted_once` become `NTWLCLEAR` and `NTWLZERO` in
+  radmod's namelist through patches 15 and 16, each written where the run's series holds its patch: the curved air's
+  terms in the clear sky above each layer, and each pass of the shortwave started from zero where the Sun is down
+  (defect log C21). Both qualify the twilight, so they resolve off where `twilight` is `none`, a first run's among
+  them, and either is refused on a series without its patch. `wind_10m` becomes `NWIND10` in fluxmod's namelist
+  through patch 17, written where the run's series holds it: the wind at 10 m, codes 165 and 166, brought down from
+  the lowest level on the drag of the run's own surface transfer. A diagnostic on by default, it holds in a first
+  run, and a series without the patch writes none. `convection` becomes PlaSim's `NPRC` in rainmod's namelist
+  through patch 18, written where the run's series holds it: `kuo`, the default, 1, and `betts_miller` 2, the
+  simplified Betts–Miller scheme, whose settings come from the run's `[betts_miller]` table through patches 18 to
+  20, each entry where the series holds the patch that reads it: the relaxation time (`TAU_BM`) in seconds, or
+  "similarity" for the table's reference time scaled by rule 9 from the reference state it states, the reference
+  humidity, the parcel's mixing, its inhibition limit, the depth test as a share of each column's surface pressure
+  (`DSIGDEEP_BM`), the mixing steps within each layer and the shallow cap. The scheme is refused on a series without
+  patch 18, and a setting away from its patch's default on a series without that patch. `dynamics_step` becomes
+  `NDYNSTEP` in plasim's namelist through patch 22, written where the run's series holds it: `plasim`, the default,
+  0, PlaSim's step of the dynamics, 2π/`ntspd` of the rotation, which advances the air `sidereal_day/ntspd` seconds
+  in each step of the physics' `deltsec`, and `physics` 1, the physics' step (defect log A14). `physics` is refused
+  on a series without the patch, and registry entry A14 warns where PlaSim's step departs more than 1% from the
+  physics'. The Open Moon's own configuration, `design_corrected` of the study `open-moon`, states `physics` since 10
+  December 2026; the default and the Earth control keep `plasim`. `damping_times` becomes `NDAMPTIME` in plasim's
+  namelist through patch 23, written where the run's series holds it: `plasim`, the default, 0, PlaSim's conversion of
+  the diffusion's, the friction's, the cooling's and the sponge's times by the 24-hour day, under which a stated time
+  acts over that time times `sidereal_day`/86,400 s, and `stated` 1, the conversion by the sidereal day, under which
+  each acts over its stated length (defect log A15). `stated` is refused on a series without the patch, and registry
+  entry A15 warns where PlaSim's conversion makes a time act more than 10% from its statement. `boundary_layer` becomes
+  `NPBL` in fluxmod's namelist through patch 24, written where the run's series holds it: `plasim`, the default, 0,
+  PlaSim's local vertical diffusion alone, and `nonlocal` 1, Holtslag and Boville's boundary layer with explicit
+  entrainment beneath it, whose two explicit fluxes `[nonlocal_boundary_layer]` states (`countergradient`,
+  `entrainment`; `NPBLCG`, `NPBLENT`) (defect log B32). `nonlocal` is refused on a series without the patch, and the
+  registry's `exoplasim-nonlocal-layer-constants` warns where a run takes the scheme more than 10% from Earth's gravity.
+  `equinox` becomes `PRECYEARS` in radmod's namelist through patch 25, written where the run's series holds it: `held`,
+  the default, 0, PlaSim's equinox at one place in the orbit, and `regressing`, the world's
+  `rotation.equinox_regression_days` in the orbit's years, 18.61 for the Moon, under which the equinox turns once around
+  the orbit in that period while the star's distance keeps the orbit's year (defect log B45). `[equinox_regression]`
+  states `count_from`: `state`, under which a run from rest counts from its first step and a restarted run from the
+  count its restart carries, or a step, written as `PRECSTEP0`. `regressing` is refused on a series without the patch
+  and for a world that states no period, and registry entry B45 warns where a world states a regression of under 100,000
+  days and the run holds its equinox. `cold_cloud` becomes `ZICEWF` and `ZICERF` in radmod's namelist through patch 26:
+  false, the default, writes neither, and the ice optics take PlaSim's cloud water and Kristjánsson and Mitchell's radii
+  for cloud colder than `TICEOPT`; true writes, for each layer the run's calibration holds (`ColdCloud`), a factor on
+  that water path and one on that radius, the world's cold cloud over Earth's on the layer, and leaves the levels below
+  at 1. The calibration states the half levels that bound its layers, and the writer lays the factors on a run whose
+  first half levels equal them within 10⁻⁵ in sigma. True is read with `ice_optics` on and is refused on a series
+  without the patch, in a first run, without the calibration and on other top layers. The registry's
+  `exoplasim-cold-cloud-earth` warns where a run takes the ice optics more than 10% from Earth's gravity without the
+  factors, and `exoplasim-cold-cloud-factors` asks for a refit where a run takes the factors outside the envelope they
+  were made in.
+- **The levels.** A run's `levels` is the released model's count, 10 by default, or the table of a set generated
+  for the world: `scale_height_m`, a number of metres or "scenario" for the scenario's own at its reference
+  temperature, `upper`, the count of the released model's highest half levels kept, and `interfaces_m`, the heights
+  of the half levels below them (`derive.levels`; `python/climate/gcm/levels.py`). With a count the lab writes
+  configure's `NEQSIG` 0 and PlaSim computes its own levels. With a table it writes `NEQSIG` −1, the half levels in
+  `SIGH` and PlaSim's friction on its top two levels in `TFRC`, and the build compiles for the set's count
+  (`derive.level_count`). A run that states `top_friction_days`, a list of days of 24 hours from its top level
+  down, has those times in `TFRC` in place of PlaSim's preset of 20 and 100 days, on the released levels as on a
+  generated set (`exoplasim.top_friction`); the Open Moon's `design_corrected` states 546.4 and 2,732 days with
+  patch 23's conversion, the lengths over which the preset acted on the Moon under PlaSim's (`PLAN.md`,
+  30 November 2026). The ledger and the longwave correction state the half levels their rows are laid on,
+  which the writer takes on those half levels alone, and a run on a generated set refuses one that states none. The
+  longwave correction also states the exponent of T/T_ref its rows were fitted with, 4 where it states none: the
+  writer adds `NLWCEXP` to `radmod_namelist` for an exponent from 0 to 3, on a series with patch 27 alone, and
+  writes no entry at 4, patch 09's form, so that a run at 4 holds the files it held before the patch. A
+  generated set is refused where rainmod's presets by truncation and count would differ from the released ten's:
+  at T42 with another count than ten, and at T21 with five levels, unless the run states
+  `switches.level_presets = "by_count"` and so takes the preset of its own count. The run's record holds the set.
+- **A first run.** A first run
   (`Calibrations.identity()`) takes each calibration at its identity default: RAYSCALE and SWH2OSCALE 1, TH2OC
   PlaSim's 0.024, the curved air's terms and the gas bands off, and a sunlight scale of 1 where the scenario's
-  follows its reference temperature; a first run that switches the longwave correction on is refused. A later run is
+  follows its reference temperature; a first run that switches the longwave correction on is refused. Since the
+  writer gives every run a star file (`NSTARFILE` 1), RAYSCALE 1 leaves the Rayleigh coefficient at the value
+  `solarini` computes from the file, 0.2738 for the unfiltered Sun where PlaSim's Earth value is 1.0, and the Earth
+  control held 5.0 K more over years 6–10 of a ten-year run at RAYSCALE 1 than at 3.6522, which restores 1.000
+  (defect log B16; `lab/validation/earth_control_warmth.json`). An Earth-like control therefore states RAYSCALE as
+  the reciprocal of the coefficient `solarini` computes for its star file (the rule of 2 December 2026): the Earth
+  control's scenario states `sunlight.rayleigh_scale = 3.6522`, the reciprocal of 0.27380592547901383, and a first
+  run writes the scale its scenario states, 1 where it states none, with the scale and its basis (`scenario`,
+  `identity` or `calibration`) in the run's record (`exoplasim.rayleigh_scale`). A later run takes its
+  calibration's scale, as the Open Moon's fitted 2.237. A later run is
   refused where a calibration its switches use is missing, and GSOL0's scale must agree with the scenario and the
   calibrations.
 - **Against Terluna.** At Terluna's calibrations and sunlight scale, the design run's namelists are the seven of
@@ -348,11 +437,35 @@ on them (`notes/geography.md`):
   removes it; on Earth's control they are configure's files by sha256.
 - **The tables.** Where the switches read them, `twilight.dat` holds the ledger's terms and `lwcorr.dat` the longwave
   correction, in patches 07 and 09's layout, the ledger at 2 to 400 elevations as patch 07 reads them; from Terluna's
-  products they are the design runs' files byte for byte.
+  products they are the design runs' files byte for byte. `lwcorr.dat` holds the same three rows under every
+  exponent of the correction.
 - **The folder.** `write_run` makes every file before it writes any, into a new or empty folder, and moves them there
   together, so that a refused run leaves no files and an earlier run's files never mix with a later run's.
 - **The record.** `write_run` returns each file's sha256, the switches as resolved, the sunlight at the top with its
-  scale and basis, and the surface's kind and land shares, for stage 4's product headers to record.
+  scale and basis, the Rayleigh scale with its basis, and the surface's kind and land shares, for stage 4's product
+  headers to record.
+
+`lab/worldlab/cm1.py` writes a CM1 site box's case (plan.md, stage 3, its thin path of 18 November 2026):
+
+- **The case's fields.** A box states its `site` (the GCM's cells within half widths of latitude and longitude, its
+  surface `sea`), its `columns` (`nx`, `ny`), its `solar_longitude_deg`, its `reference_model_years`, and the GCM run
+  that forces it: `forcing_run`, a pin of a run's folder read in place, or `forced_by`, a run of its study, which
+  waits for the lab's own runs. `read_solar_days` names the days its analysis reads. The run's length is
+  `unscaled.run_solar_days` of the world's solar day, cut to the last whole restart interval.
+- **The world.** The world's gravity, CO2 and O2 reach CM1 compiled into the build or through the namelist, as
+  `world_constants` states; the soil's top layer is the scaled `diurnal.soil_top_layer_m`, and the Sun's declination
+  that of the case's season (`physics.sun_declination`). The box starts at sunrise at its site's latitude.
+- **The forcing run's own values.** The box takes the forcing run's sunlight at the top (its GSOL0), so that it sees
+  the GCM's Sun, and its sea's mean temperature over the site's cells. The rain's entries come from the site's air at
+  2 m: the GCM's 2 m temperature and its lowest level's vapour at the surface pressure, in the scenario's dry air.
+- **The coupling.** `coupling.coupling_length` is `footprint`, metres, or `radius`, the world's radius; a coupled
+  reference is `gcm-by-hour`, `gcm-mean` or `{ from_case, solar_days }`, another case's own domain mean by local time.
+- **The season.** `coupling.reference_season` is `year`, the whole years' mean of the forcing, with its reason in
+  `coupling.reference_season_reason`; `window`, the solar longitudes about the case's season, is refused until the lab
+  reads each record's season.
+- **The intervals.** Each segment holds a whole number of restart intervals, and the outputs, domain means and
+  statistics each divide the segment, as the wrapper's resumption needs.
+- **The key's read set** holds the scaled values and the paths the study sets, which rule 9 leaves unscaled.
 
 Still to settle, each with the stage whose code first reads it, where stage 1 left them on 2026-10-18: the field
 tables of the defaults, studies, runs and cases, with optional fields and their defaults, as stage 2's and 3's
@@ -383,7 +496,7 @@ GCM run's `progress.json`.
   sunlight (`cm1_run.py:2445-2449`).
 
 The lab replaces both sources with one specification, which the case's namelist reads, and the build too
-while builds compile the air in.
+while builds compile the air in (`world_constants = "build"`); with the air in the namelist, a build holds none.
 
 ## Fields still to add
 
@@ -394,7 +507,8 @@ stage 2 (World fields):
 - **The water's share of the body's mass** (`body.water_mass_fraction`), from which the steam column takes the
   water's lifetime (stage 9).
 - **Air of steam alone** (`air.kind = "steam"`), whose pressure follows the vapour curve at the surface
-  temperature, and for which the registry refuses ExoPlaSim and CM1 (stage 9).
+  temperature, and for which the registry refuses ExoPlaSim and CM1 (stage 9), through `air-majority-gas` once the
+  field's derivation gives the majority gas as H2O.
 
 CM1 under a star fixed in the sky comes with stage 12.
 
@@ -405,6 +519,8 @@ Later:
   one star.
 - Surface geometry beyond a height image over a gravity field and a global ocean: heights measured from an
   equipotential already, as MOLA's MEGDR topography is, idealized continents and designed height fields.
-- Vertical grids chosen for the world, where today PlaSim's σ levels are Earth's and the ledger's GCM terms
-  are computed on them.
+- A rule that places a world's level heights from its boundary layer's depth, where today a study states them
+  ("The levels", above), and the ledger's sunlight as an input of the reference tools, where the lab computes a
+  ledger for a world under the Sun and the titania stack and lays it on a generated set
+  (`lab/worldlab/curved_air.py`, since 10 December 2026; `lab/design/curved_air.md`, "Another world").
 - Scenarios that change in time, such as a shield dimming over years.

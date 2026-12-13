@@ -1,0 +1,1420 @@
+{
+ "schema": "worldlab.validation.cold-cloud-factors/0",
+ "what": "Port 8 of the lab's ExoPlaSim series, the cold cloud's factors (patch 26): one model year with the factors off and twenty with Terluna's factors on the top three levels, on the Open Moon from Terluna's year-49 state, beside the twin runs' base; rules fixed before any run, with one amendment",
+ "evidence": "sensitivity runs of the lab's GCM from one restart on the compute machine; the factors are Terluna's product for one climate, taken as given; no claim about the Moon's real climate",
+ "date": "2026-11-30",
+ "full_record": {
+  "path": "research drive, agents/port8/record.json",
+  "sha256": "97efe2c0d3b97e9cd903d07df848fc573cfcb4e6245abfb9158b3bb9897fc319"
+ },
+ "rules_sha256": "044f916ceb3adb21e451dfc3718363d11194d1f8b04df69d76591e6336a2cdbc",
+ "rules_before_the_runs_sha256": "efb9f0d9c5e35cf6ed46ab221f0b20ea0f63e42566d5c9dbe0faf4068b510736",
+ "lab_commit": "42b31b59944b65fa06c76d10397c32849e9b5598",
+ "build": {
+  "key": "555697030fd0e536dc6a876159c585175db52dcc8395ed162d0db4415ed62458",
+  "compile_seconds": 19.3,
+  "executable_sha256": "caf2958c37d1e9cfd38a091bc5a13d35134210653c3f300f264dbae303f00402",
+  "patches": 26
+ },
+ "factors": {
+  "product": {
+   "path": "Terluna, climate/results/gcm/cold_cloud_A28R_301k_s0897.json",
+   "sha256": "db8132c9a5448faeb6b44f40f066498b3411ef594abf7de367cae0e901a8e6f3"
+  },
+  "entries": {
+   "entries": {
+    "ZICEWF(1)": "6.088986",
+    "ZICEWF(2)": "36.612346",
+    "ZICEWF(3)": "42.066985",
+    "ZICERF(1)": "1.000651",
+    "ZICERF(2)": "1.680425",
+    "ZICERF(3)": "1.604935"
+   },
+   "terlunas": {
+    "ZICEWF(1)": "6.088986",
+    "ZICEWF(2)": "36.612346",
+    "ZICEWF(3)": "42.066985",
+    "ZICERF(1)": "1.000651",
+    "ZICERF(2)": "1.680425",
+    "ZICERF(3)": "1.604935"
+   },
+   "holds": true
+  }
+ },
+ "set_up": {
+  "checks": {
+   "p8_plain": {
+    "sigh": {
+     "holds": true
+    },
+    "land_mask": {
+     "points_differing": 0,
+     "holds": true
+    },
+    "cold_cloud": {
+     "entries": {
+      "ZICEWF(1)": null,
+      "ZICEWF(2)": null,
+      "ZICEWF(3)": null,
+      "ZICERF(1)": null,
+      "ZICERF(2)": null,
+      "ZICERF(3)": null
+     },
+     "terlunas": {
+      "ZICEWF(1)": "6.088986",
+      "ZICEWF(2)": "36.612346",
+      "ZICEWF(3)": "42.066985",
+      "ZICERF(1)": "1.000651",
+      "ZICERF(2)": "1.680425",
+      "ZICERF(3)": "1.604935"
+     },
+     "holds": true
+    }
+   },
+   "p8_factors": {
+    "sigh": {
+     "holds": true
+    },
+    "land_mask": {
+     "points_differing": 0,
+     "holds": true
+    },
+    "cold_cloud": {
+     "entries": {
+      "ZICEWF(1)": "6.088986",
+      "ZICEWF(2)": "36.612346",
+      "ZICEWF(3)": "42.066985",
+      "ZICERF(1)": "1.000651",
+      "ZICERF(2)": "1.680425",
+      "ZICERF(3)": "1.604935"
+     },
+     "terlunas": {
+      "ZICEWF(1)": "6.088986",
+      "ZICEWF(2)": "36.612346",
+      "ZICEWF(3)": "42.066985",
+      "ZICERF(1)": "1.000651",
+      "ZICERF(2)": "1.680425",
+      "ZICERF(3)": "1.604935"
+     },
+     "holds": true
+    }
+   }
+  },
+  "plain_against_base": {
+   "files_differing": [
+    "fluxmod_namelist",
+    "radmod_namelist"
+   ],
+   "entries": {
+    "fluxmod_namelist": {
+     "NPBL": [
+      "0",
+      null
+     ]
+    },
+    "radmod_namelist": {
+     "PRECYEARS": [
+      "0.0",
+      null
+     ]
+    }
+   }
+  },
+  "factors_against_plain": {
+   "files_differing": [
+    "radmod_namelist"
+   ],
+   "entries": {
+    "radmod_namelist": {
+     "ZICERF(1)": [
+      "1.000651",
+      null
+     ],
+     "ZICERF(2)": [
+      "1.680425",
+      null
+     ],
+     "ZICERF(3)": [
+      "1.604935",
+      null
+     ],
+     "ZICEWF(1)": [
+      "6.088986",
+      null
+     ],
+     "ZICEWF(2)": [
+      "36.612346",
+      null
+     ],
+     "ZICEWF(3)": [
+      "42.066985",
+      null
+     ]
+    }
+   }
+  }
+ },
+ "committed_code": {
+  "what": "the runs' build is the series at lab_commit; the committed patch differs from it in the text of one abort message, and one model year of the later code's folder on the later code's build stands beside p8_factors's first",
+  "commit": "d23846dae6dd017e14de536a452e9738e5f99dd4",
+  "build_key": "1a0389f611b25e2218168c16e3b5b1835d889d807394891614be9051beaee17a",
+  "executable_sha256": "8be877af51a1af1008ae62d90ca88d63570590c65428662ac56eeb0009705ee0",
+  "inputs_differing": [],
+  "year_1": {
+   "files": {
+    "raw output": {
+     "file": "MOST.00001",
+     "bytes": 128180720,
+     "sha256": "01f4e8d90e1ab4a0fb461664dbd394ad9d3ca14f354ef8de84a574cff82439f6",
+     "equal": true
+    },
+    "restart": {
+     "file": "MOST_REST.00001",
+     "bytes": 8445340,
+     "sha256": "2ca33ae2e33dcdf1231b66758773f660ebde23850f576c78adf0d0d9083ac1f8",
+     "equal": true
+    },
+    "ice output": {
+     "file": "MOST_ICE.00001",
+     "bytes": 105999360,
+     "sha256": "d2dba76e11451bb405009e326b88e5ba30db1bbdd6ff91d10e2e98d9c90504df",
+     "equal": true
+    },
+    "sea output": {
+     "file": "MOST_OCEAN.00001",
+     "bytes": 44166400,
+     "sha256": "709df2b0ce5be3dfe907970f3094197fab62c6ff60956e96e39302ed65c477b5",
+     "equal": true
+    }
+   },
+   "holds": true
+  }
+ },
+ "wall_times": {
+  "p8_plain": [
+   {
+    "year": 1,
+    "exit": 0,
+    "wall_s": 243.43,
+    "user_s": 969.2,
+    "max_rss_kb": 38100
+   }
+  ],
+  "p8_factors": [
+   {
+    "year": 1,
+    "exit": 0,
+    "wall_s": 259.56,
+    "user_s": 1033.9,
+    "max_rss_kb": 39272
+   },
+   {
+    "year": 2,
+    "exit": 0,
+    "wall_s": 236.05,
+    "user_s": 940.74,
+    "max_rss_kb": 37812
+   },
+   {
+    "year": 3,
+    "exit": 0,
+    "wall_s": 223.11,
+    "user_s": 889.68,
+    "max_rss_kb": 38868
+   },
+   {
+    "year": 4,
+    "exit": 0,
+    "wall_s": 198.43,
+    "user_s": 789.86,
+    "max_rss_kb": 38452
+   },
+   {
+    "year": 5,
+    "exit": 0,
+    "wall_s": 210.28,
+    "user_s": 837.07,
+    "max_rss_kb": 39512
+   },
+   {
+    "year": 6,
+    "exit": 0,
+    "wall_s": 226.12,
+    "user_s": 900.25,
+    "max_rss_kb": 38672
+   },
+   {
+    "year": 7,
+    "exit": 0,
+    "wall_s": 229.62,
+    "user_s": 915.17,
+    "max_rss_kb": 38576
+   },
+   {
+    "year": 8,
+    "exit": 0,
+    "wall_s": 231.64,
+    "user_s": 923.0,
+    "max_rss_kb": 37972
+   },
+   {
+    "year": 9,
+    "exit": 0,
+    "wall_s": 251.64,
+    "user_s": 1002.33,
+    "max_rss_kb": 38384
+   },
+   {
+    "year": 10,
+    "exit": 0,
+    "wall_s": 199.73,
+    "user_s": 795.66,
+    "max_rss_kb": 38872
+   },
+   {
+    "year": 11,
+    "exit": 0,
+    "wall_s": 195.18,
+    "user_s": 776.89,
+    "max_rss_kb": 38920
+   },
+   {
+    "year": 12,
+    "exit": 0,
+    "wall_s": 198.93,
+    "user_s": 791.66,
+    "max_rss_kb": 38128
+   },
+   {
+    "year": 13,
+    "exit": 0,
+    "wall_s": 197.13,
+    "user_s": 784.63,
+    "max_rss_kb": 38376
+   },
+   {
+    "year": 14,
+    "exit": 0,
+    "wall_s": 198.95,
+    "user_s": 791.86,
+    "max_rss_kb": 37744
+   },
+   {
+    "year": 15,
+    "exit": 0,
+    "wall_s": 197.57,
+    "user_s": 786.39,
+    "max_rss_kb": 38152
+   },
+   {
+    "year": 16,
+    "exit": 0,
+    "wall_s": 197.31,
+    "user_s": 785.48,
+    "max_rss_kb": 37520
+   },
+   {
+    "year": 17,
+    "exit": 0,
+    "wall_s": 196.24,
+    "user_s": 780.98,
+    "max_rss_kb": 38896
+   },
+   {
+    "year": 18,
+    "exit": 0,
+    "wall_s": 194.6,
+    "user_s": 774.35,
+    "max_rss_kb": 38976
+   },
+   {
+    "year": 19,
+    "exit": 0,
+    "wall_s": 186.54,
+    "user_s": 742.39,
+    "max_rss_kb": 38200
+   },
+   {
+    "year": 20,
+    "exit": 0,
+    "wall_s": 187.89,
+    "user_s": 747.79,
+    "max_rss_kb": 37496
+   }
+  ],
+  "p8_final": [
+   {
+    "year": 1,
+    "exit": 0,
+    "wall_s": 275.21,
+    "user_s": 1096.36,
+    "max_rss_kb": 38780
+   }
+  ]
+ },
+ "default_over_a_year": {
+  "files": {
+   "raw output": {
+    "file": "MOST.00001",
+    "bytes": 128180720,
+    "sha256": "0412e81f4fb962187c1771bff4849fd1719028e9e94a13d48af18068e805f47a",
+    "equal": true
+   },
+   "restart": {
+    "file": "MOST_REST.00001",
+    "bytes": 8445340,
+    "sha256": "32f07b869f7e90239b26bb56b2db1384fcc8f47dd04bf9e4f34b1e90e0342054",
+    "equal": true
+   },
+   "ice output": {
+    "file": "MOST_ICE.00001",
+    "bytes": 105999360,
+    "sha256": "4e9e6e12db2773d5de8ee3fb11679bb7d9493c6f00f71a5e631d7da6979b0f5c",
+    "equal": true
+   },
+   "sea output": {
+    "file": "MOST_OCEAN.00001",
+    "bytes": 44166400,
+    "sha256": "5f51ced34aa570f2030e675db8ab4e26fe391f03ae62e59c39504884a180a30b",
+    "equal": true
+   }
+  },
+  "holds": true
+ },
+ "terluna_years_45_to_49": {
+  "surface_temperature_k": 300.901139,
+  "rain_mm_day": 1.94428788,
+  "cloud_cover": 0.378399042,
+  "column_vapour_kg_m2": 292.151485,
+  "net_radiation_top_w_m2": -0.0877211479
+ },
+ "by_year": {
+  "base": {
+   "1": {
+    "surface_temperature_k": 301.51803696061944,
+    "net_radiation_top_w_m2": 4.864332629594514,
+    "absorbed_sunlight_w_m2": 201.80830548100977,
+    "outgoing_longwave_w_m2": 196.94397285141525,
+    "rain_mm_day": 2.3174253219996466,
+    "cloud_cover": 0.487994183304946,
+    "column_vapour_kg_m2": 289.868063682598,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.06545040758395722,
+     0.3140950603557237,
+     0.11952682678558041
+    ]
+   },
+   "2": {
+    "surface_temperature_k": 302.14582239490835,
+    "net_radiation_top_w_m2": 5.026511331637579,
+    "absorbed_sunlight_w_m2": 201.53950402032777,
+    "outgoing_longwave_w_m2": 196.5129926886902,
+    "rain_mm_day": 2.3756635239789854,
+    "cloud_cover": 0.49667564841811246,
+    "column_vapour_kg_m2": 302.6637896534487,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07615179415457508,
+     0.3261677027144307,
+     0.11477717479455084
+    ]
+   },
+   "3": {
+    "surface_temperature_k": 302.6154722281181,
+    "net_radiation_top_w_m2": 4.303351717838979,
+    "absorbed_sunlight_w_m2": 201.93536233872206,
+    "outgoing_longwave_w_m2": 197.63201062088308,
+    "rain_mm_day": 2.4075073257044854,
+    "cloud_cover": 0.49217265451065895,
+    "column_vapour_kg_m2": 315.9037206064346,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.0782199344603655,
+     0.3228422065679134,
+     0.11089562924416851
+    ]
+   },
+   "4": {
+    "surface_temperature_k": 303.0088210843005,
+    "net_radiation_top_w_m2": 3.532352226119201,
+    "absorbed_sunlight_w_m2": 202.28229887656954,
+    "outgoing_longwave_w_m2": 198.74994665045034,
+    "rain_mm_day": 2.44961835928558,
+    "cloud_cover": 0.48762281891073533,
+    "column_vapour_kg_m2": 327.69158371189104,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07876810647502684,
+     0.3203782871770768,
+     0.10817152356659596
+    ]
+   },
+   "5": {
+    "surface_temperature_k": 303.32475985090895,
+    "net_radiation_top_w_m2": 3.4538451257319878,
+    "absorbed_sunlight_w_m2": 202.88899467742618,
+    "outgoing_longwave_w_m2": 199.4351495516942,
+    "rain_mm_day": 2.4772592448009916,
+    "cloud_cover": 0.48299983901955845,
+    "column_vapour_kg_m2": 338.4430376920652,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.0809515931819628,
+     0.31734764864447906,
+     0.10486943927125818
+    ]
+   },
+   "6": {
+    "surface_temperature_k": 303.6099472442042,
+    "net_radiation_top_w_m2": 2.5294315369660865,
+    "absorbed_sunlight_w_m2": 202.9918696558984,
+    "outgoing_longwave_w_m2": 200.4624381189323,
+    "rain_mm_day": 2.4996931054961484,
+    "cloud_cover": 0.4800761953749854,
+    "column_vapour_kg_m2": 347.05555194116664,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08241594266983163,
+     0.3150523655424626,
+     0.10173882254080314
+    ]
+   },
+   "7": {
+    "surface_temperature_k": 303.8221638114577,
+    "net_radiation_top_w_m2": 2.368826472370529,
+    "absorbed_sunlight_w_m2": 203.6696087738267,
+    "outgoing_longwave_w_m2": 201.30078230145617,
+    "rain_mm_day": 2.520942444964679,
+    "cloud_cover": 0.4749536246049549,
+    "column_vapour_kg_m2": 354.65004328466966,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08278797422606135,
+     0.31171015731908114,
+     0.10069154406006581
+    ]
+   },
+   "8": {
+    "surface_temperature_k": 304.00711451135027,
+    "net_radiation_top_w_m2": 1.9136399291402881,
+    "absorbed_sunlight_w_m2": 203.72352730727877,
+    "outgoing_longwave_w_m2": 201.80988737813848,
+    "rain_mm_day": 2.523155382159481,
+    "cloud_cover": 0.471957776358337,
+    "column_vapour_kg_m2": 361.7480183681912,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08501465780924303,
+     0.3086646813434174,
+     0.09718709393153761
+    ]
+   },
+   "9": {
+    "surface_temperature_k": 304.0981214300739,
+    "net_radiation_top_w_m2": 1.4686778272471201,
+    "absorbed_sunlight_w_m2": 203.73148921868832,
+    "outgoing_longwave_w_m2": 202.2628113914412,
+    "rain_mm_day": 2.550690436356292,
+    "cloud_cover": 0.4707658487028293,
+    "column_vapour_kg_m2": 367.4935469858699,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08391304707983029,
+     0.3084527385882679,
+     0.0970299659842903
+    ]
+   },
+   "10": {
+    "surface_temperature_k": 304.24766247251426,
+    "net_radiation_top_w_m2": 1.181941358063824,
+    "absorbed_sunlight_w_m2": 204.00425888382094,
+    "outgoing_longwave_w_m2": 202.82231752575711,
+    "rain_mm_day": 2.5596018488116346,
+    "cloud_cover": 0.4675972391974254,
+    "column_vapour_kg_m2": 371.54773876570863,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08494081906408504,
+     0.30584985783850555,
+     0.09491146256030106
+    ]
+   },
+   "11": {
+    "surface_temperature_k": 304.37323967712143,
+    "net_radiation_top_w_m2": 1.19841166645881,
+    "absorbed_sunlight_w_m2": 204.13473328445477,
+    "outgoing_longwave_w_m2": 202.93632161799596,
+    "rain_mm_day": 2.563581385916187,
+    "cloud_cover": 0.4662571181542574,
+    "column_vapour_kg_m2": 376.2950407605788,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08573592054469897,
+     0.3044346001413743,
+     0.09408018216753096
+    ]
+   },
+   "12": {
+    "surface_temperature_k": 304.4776473252036,
+    "net_radiation_top_w_m2": 0.8711577523629046,
+    "absorbed_sunlight_w_m2": 204.16209144098218,
+    "outgoing_longwave_w_m2": 203.29093368861928,
+    "rain_mm_day": 2.556005701069466,
+    "cloud_cover": 0.4654432728060766,
+    "column_vapour_kg_m2": 379.3137985667517,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08614879907679736,
+     0.3038932663326881,
+     0.0939198533130583
+    ]
+   },
+   "13": {
+    "surface_temperature_k": 304.5915492117257,
+    "net_radiation_top_w_m2": 0.8165632227782282,
+    "absorbed_sunlight_w_m2": 204.50676801427463,
+    "outgoing_longwave_w_m2": 203.6902047914964,
+    "rain_mm_day": 2.5580295885290893,
+    "cloud_cover": 0.46151442702741846,
+    "column_vapour_kg_m2": 382.6400038360719,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08607292819021663,
+     0.30262673581275673,
+     0.09188290138082911
+    ]
+   },
+   "14": {
+    "surface_temperature_k": 304.65253800909744,
+    "net_radiation_top_w_m2": 1.028031891113642,
+    "absorbed_sunlight_w_m2": 204.66641285060845,
+    "outgoing_longwave_w_m2": 203.6383809594948,
+    "rain_mm_day": 2.56401703537218,
+    "cloud_cover": 0.4616957866108076,
+    "column_vapour_kg_m2": 386.48568289775056,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.0873416862050495,
+     0.3021033264929647,
+     0.09230001747337893
+    ]
+   },
+   "15": {
+    "surface_temperature_k": 304.74358522861087,
+    "net_radiation_top_w_m2": 0.6721655385522638,
+    "absorbed_sunlight_w_m2": 204.70988601495998,
+    "outgoing_longwave_w_m2": 204.0377204764077,
+    "rain_mm_day": 2.56991650465263,
+    "cloud_cover": 0.460693177550167,
+    "column_vapour_kg_m2": 389.2428139584448,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08846401379233691,
+     0.30068555037069533,
+     0.09158096397748812
+    ]
+   },
+   "16": {
+    "surface_temperature_k": 304.77975690922835,
+    "net_radiation_top_w_m2": 0.35586168616717373,
+    "absorbed_sunlight_w_m2": 204.91695526207792,
+    "outgoing_longwave_w_m2": 204.56109357591075,
+    "rain_mm_day": 2.5710547287110734,
+    "cloud_cover": 0.45836499958466387,
+    "column_vapour_kg_m2": 390.49780894192156,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08625989078049896,
+     0.2992394596843306,
+     0.09134014481499034
+    ]
+   },
+   "17": {
+    "surface_temperature_k": 304.80974887856013,
+    "net_radiation_top_w_m2": 0.5578096129259791,
+    "absorbed_sunlight_w_m2": 204.98612744549203,
+    "outgoing_longwave_w_m2": 204.42831783256605,
+    "rain_mm_day": 2.5815569661395403,
+    "cloud_cover": 0.45901203186312795,
+    "column_vapour_kg_m2": 393.02955692457493,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08826227548095743,
+     0.29810233087656807,
+     0.09189302608631994
+    ]
+   },
+   "18": {
+    "surface_temperature_k": 304.8517926188767,
+    "net_radiation_top_w_m2": 0.8317325933249151,
+    "absorbed_sunlight_w_m2": 205.32292676078296,
+    "outgoing_longwave_w_m2": 204.49119416745805,
+    "rain_mm_day": 2.5779380348496104,
+    "cloud_cover": 0.4567922834733359,
+    "column_vapour_kg_m2": 396.5470386403219,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08881394546146335,
+     0.2980143248699933,
+     0.09030265607290282
+    ]
+   },
+   "19": {
+    "surface_temperature_k": 304.96606158027424,
+    "net_radiation_top_w_m2": 0.4582204031007109,
+    "absorbed_sunlight_w_m2": 205.18467012505974,
+    "outgoing_longwave_w_m2": 204.72644972195903,
+    "rain_mm_day": 2.5844998450431045,
+    "cloud_cover": 0.456085972391403,
+    "column_vapour_kg_m2": 398.6727044982439,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08955466957412352,
+     0.2977797440810909,
+     0.08978346658758941
+    ]
+   },
+   "20": {
+    "surface_temperature_k": 305.0038162982224,
+    "net_radiation_top_w_m2": 0.07752426032732274,
+    "absorbed_sunlight_w_m2": 205.02914821061714,
+    "outgoing_longwave_w_m2": 204.95162395028981,
+    "rain_mm_day": 2.575750725138041,
+    "cloud_cover": 0.4544828108674899,
+    "column_vapour_kg_m2": 399.8126843449402,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.08962234346714987,
+     0.2970887205569518,
+     0.08859004887042309
+    ]
+   }
+  },
+  "p8_factors": {
+   "1": {
+    "surface_temperature_k": 300.9063989427831,
+    "net_radiation_top_w_m2": 0.07979177963790107,
+    "absorbed_sunlight_w_m2": 179.6389736615738,
+    "outgoing_longwave_w_m2": 179.5591818819359,
+    "rain_mm_day": 2.0059641828802572,
+    "cloud_cover": 0.3657418617152919,
+    "column_vapour_kg_m2": 288.65808255152564,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07312232566918658,
+     0.13755141488191328,
+     0.11070655474775017
+    ]
+   },
+   "2": {
+    "surface_temperature_k": 300.9489445312818,
+    "net_radiation_top_w_m2": 0.24086226869385996,
+    "absorbed_sunlight_w_m2": 179.65327474338787,
+    "outgoing_longwave_w_m2": 179.412412474694,
+    "rain_mm_day": 1.9932341058961933,
+    "cloud_cover": 0.3671842655726529,
+    "column_vapour_kg_m2": 288.8593964720778,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07305632996971191,
+     0.1378745631468955,
+     0.1115513045304179
+    ]
+   },
+   "3": {
+    "surface_temperature_k": 300.9917816622878,
+    "net_radiation_top_w_m2": 0.46532979278092057,
+    "absorbed_sunlight_w_m2": 179.85371587616072,
+    "outgoing_longwave_w_m2": 179.3883860833798,
+    "rain_mm_day": 2.0018546414278835,
+    "cloud_cover": 0.36596892187058944,
+    "column_vapour_kg_m2": 290.4301987558021,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07315674237053266,
+     0.13894384289773007,
+     0.11088883635479153
+    ]
+   },
+   "4": {
+    "surface_temperature_k": 301.04906887116863,
+    "net_radiation_top_w_m2": 0.1995541367771807,
+    "absorbed_sunlight_w_m2": 179.7954054796725,
+    "outgoing_longwave_w_m2": 179.59585134289532,
+    "rain_mm_day": 1.9953683902482724,
+    "cloud_cover": 0.3660127896347976,
+    "column_vapour_kg_m2": 290.86942564978415,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07299831286959678,
+     0.13922929982455076,
+     0.11048487210082183
+    ]
+   },
+   "5": {
+    "surface_temperature_k": 301.0869146985067,
+    "net_radiation_top_w_m2": 0.026475226315227474,
+    "absorbed_sunlight_w_m2": 179.63410720211607,
+    "outgoing_longwave_w_m2": 179.60763197580084,
+    "rain_mm_day": 1.9805007066811051,
+    "cloud_cover": 0.3653408449940209,
+    "column_vapour_kg_m2": 291.42436923254064,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.0730408408532631,
+     0.13880111048064528,
+     0.11062305486348994
+    ]
+   },
+   "6": {
+    "surface_temperature_k": 301.0954974684721,
+    "net_radiation_top_w_m2": 0.16913994475714844,
+    "absorbed_sunlight_w_m2": 179.66222741706756,
+    "outgoing_longwave_w_m2": 179.4930874723104,
+    "rain_mm_day": 1.9861389696582497,
+    "cloud_cover": 0.3647959882161743,
+    "column_vapour_kg_m2": 291.81028094883766,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07298122928169706,
+     0.13934363159765203,
+     0.11069097473527618
+    ]
+   },
+   "7": {
+    "surface_temperature_k": 301.1298769987223,
+    "net_radiation_top_w_m2": 0.4974262376633476,
+    "absorbed_sunlight_w_m2": 179.88644107487846,
+    "outgoing_longwave_w_m2": 179.38901483721511,
+    "rain_mm_day": 2.0038477120056584,
+    "cloud_cover": 0.3660346372920077,
+    "column_vapour_kg_m2": 292.6139135672574,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07353994566431528,
+     0.141001647426344,
+     0.11035347052432783
+    ]
+   },
+   "8": {
+    "surface_temperature_k": 301.1596152047241,
+    "net_radiation_top_w_m2": 0.10670652943937853,
+    "absorbed_sunlight_w_m2": 179.69254338031251,
+    "outgoing_longwave_w_m2": 179.58583685087314,
+    "rain_mm_day": 2.0002752480024624,
+    "cloud_cover": 0.36604893112152814,
+    "column_vapour_kg_m2": 294.195892380823,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07357895160705709,
+     0.14092277015127308,
+     0.1097489489663208
+    ]
+   },
+   "9": {
+    "surface_temperature_k": 301.22445862312026,
+    "net_radiation_top_w_m2": 0.2483052523182323,
+    "absorbed_sunlight_w_m2": 179.98377577046662,
+    "outgoing_longwave_w_m2": 179.7354705181484,
+    "rain_mm_day": 1.9950555027367534,
+    "cloud_cover": 0.3644239104800848,
+    "column_vapour_kg_m2": 295.0308520160498,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.0731403258288396,
+     0.1415220068248593,
+     0.1089485089245175
+    ]
+   },
+   "10": {
+    "surface_temperature_k": 301.28290338004786,
+    "net_radiation_top_w_m2": 0.30213001904897396,
+    "absorbed_sunlight_w_m2": 180.1190448218187,
+    "outgoing_longwave_w_m2": 179.81691480276973,
+    "rain_mm_day": 2.0069064772166243,
+    "cloud_cover": 0.3633543713770846,
+    "column_vapour_kg_m2": 296.095879488843,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.0737814503614402,
+     0.1419222052090463,
+     0.10908361327152084
+    ]
+   },
+   "11": {
+    "surface_temperature_k": 301.3520242606691,
+    "net_radiation_top_w_m2": 0.15088089699781904,
+    "absorbed_sunlight_w_m2": 180.22403599595964,
+    "outgoing_longwave_w_m2": 180.07315509896182,
+    "rain_mm_day": 2.021698781033968,
+    "cloud_cover": 0.36352431906305055,
+    "column_vapour_kg_m2": 296.9192203897041,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07315266013160009,
+     0.1423811892762873,
+     0.10830134537080484
+    ]
+   },
+   "12": {
+    "surface_temperature_k": 301.36158078853686,
+    "net_radiation_top_w_m2": -0.10304383381844673,
+    "absorbed_sunlight_w_m2": 180.11774877072685,
+    "outgoing_longwave_w_m2": 180.2207926045453,
+    "rain_mm_day": 2.013424035440708,
+    "cloud_cover": 0.36302645858896837,
+    "column_vapour_kg_m2": 297.2595310105245,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07242210261182629,
+     0.14216783805814057,
+     0.10791606882516934
+    ]
+   },
+   "13": {
+    "surface_temperature_k": 301.34433738023415,
+    "net_radiation_top_w_m2": -0.29223098621864096,
+    "absorbed_sunlight_w_m2": 179.75637681840973,
+    "outgoing_longwave_w_m2": 180.04860780462838,
+    "rain_mm_day": 2.0112209153089644,
+    "cloud_cover": 0.36424687195937866,
+    "column_vapour_kg_m2": 297.8888624715783,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07248563859447875,
+     0.14136945509918766,
+     0.10855237849901882
+    ]
+   },
+   "14": {
+    "surface_temperature_k": 301.32249214968067,
+    "net_radiation_top_w_m2": -0.31081205272019474,
+    "absorbed_sunlight_w_m2": 180.0046275231537,
+    "outgoing_longwave_w_m2": 180.31543957587388,
+    "rain_mm_day": 2.025327129993858,
+    "cloud_cover": 0.3629021424275386,
+    "column_vapour_kg_m2": 296.96172666862805,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07214661305098462,
+     0.14103504360643104,
+     0.10817176477185689
+    ]
+   },
+   "15": {
+    "surface_temperature_k": 301.2829541172409,
+    "net_radiation_top_w_m2": -0.4291723132620575,
+    "absorbed_sunlight_w_m2": 179.7478081867225,
+    "outgoing_longwave_w_m2": 180.17698049998455,
+    "rain_mm_day": 2.0299805428723756,
+    "cloud_cover": 0.36319054946198626,
+    "column_vapour_kg_m2": 297.02552360681545,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07254401899035753,
+     0.1403652548696832,
+     0.10838323345166684
+    ]
+   },
+   "16": {
+    "surface_temperature_k": 301.25544042001496,
+    "net_radiation_top_w_m2": -0.4871542122507435,
+    "absorbed_sunlight_w_m2": 179.53404349712798,
+    "outgoing_longwave_w_m2": 180.02119770937873,
+    "rain_mm_day": 2.0176438667327887,
+    "cloud_cover": 0.36489536333541367,
+    "column_vapour_kg_m2": 295.78932735304625,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07274425689488152,
+     0.14015943843202533,
+     0.10948444567933659
+    ]
+   },
+   "17": {
+    "surface_temperature_k": 301.2103762178914,
+    "net_radiation_top_w_m2": -0.3038974483947925,
+    "absorbed_sunlight_w_m2": 179.71383655127423,
+    "outgoing_longwave_w_m2": 180.01773399966902,
+    "rain_mm_day": 2.0196851756287324,
+    "cloud_cover": 0.36322027881188035,
+    "column_vapour_kg_m2": 295.1063237872605,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07332697816939482,
+     0.14019047234219745,
+     0.10883178720284271
+    ]
+   },
+   "18": {
+    "surface_temperature_k": 301.25932984115383,
+    "net_radiation_top_w_m2": 0.12840483771734057,
+    "absorbed_sunlight_w_m2": 180.04545226079367,
+    "outgoing_longwave_w_m2": 179.91704742307633,
+    "rain_mm_day": 2.008302946735269,
+    "cloud_cover": 0.3625146269834507,
+    "column_vapour_kg_m2": 295.7396093004542,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07223990550047246,
+     0.14151604095999412,
+     0.10888373229435899
+    ]
+   },
+   "19": {
+    "surface_temperature_k": 301.3019461484979,
+    "net_radiation_top_w_m2": -0.1211239388306069,
+    "absorbed_sunlight_w_m2": 180.06122262664434,
+    "outgoing_longwave_w_m2": 180.18234656547494,
+    "rain_mm_day": 2.012712512486745,
+    "cloud_cover": 0.36171687651889795,
+    "column_vapour_kg_m2": 296.32726451251676,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07213660540329346,
+     0.14129653405686535,
+     0.10803449483276083
+    ]
+   },
+   "20": {
+    "surface_temperature_k": 301.28934845167464,
+    "net_radiation_top_w_m2": -0.22920261200192726,
+    "absorbed_sunlight_w_m2": 179.96459135206914,
+    "outgoing_longwave_w_m2": 180.19379396407106,
+    "rain_mm_day": 2.0275523907492357,
+    "cloud_cover": 0.3620724471909267,
+    "column_vapour_kg_m2": 296.53633215928886,
+    "records": 120,
+    "finite": true,
+    "cover_by_level_top_three": [
+     0.07246393584943829,
+     0.14071590693547645,
+     0.10870413007545947
+    ]
+   }
+  }
+ },
+ "difference_by_year": {
+  "surface_temperature_k": {
+   "1": -0.6116380178363556,
+   "2": -1.1968778636265256,
+   "3": -1.6236905658303158,
+   "4": -1.9597522131318783,
+   "5": -2.237845152402258,
+   "6": -2.514449775732089,
+   "7": -2.6922868127354036,
+   "8": -2.847499306626162,
+   "9": -2.8736628069536323,
+   "10": -2.9647590924664087,
+   "11": -3.0212154164523213,
+   "12": -3.1160665366667217,
+   "13": -3.2472118314915406,
+   "14": -3.330045859416771,
+   "15": -3.4606311113699917,
+   "16": -3.5243164892133905,
+   "17": -3.5993726606687346,
+   "18": -3.592462777722858,
+   "19": -3.664115431776338,
+   "20": -3.714467846547734
+  },
+  "net_radiation_top_w_m2": {
+   "1": -4.784540849956613,
+   "2": -4.785649062943719,
+   "3": -3.838021925058058,
+   "4": -3.3327980893420204,
+   "5": -3.4273698994167603,
+   "6": -2.360291592208938,
+   "7": -1.8714002347071812,
+   "8": -1.8069333997009096,
+   "9": -1.2203725749288878,
+   "10": -0.8798113390148501,
+   "11": -1.047530769460991,
+   "12": -0.9742015861813513,
+   "13": -1.1087942089968692,
+   "14": -1.3388439438338366,
+   "15": -1.1013378518143213,
+   "16": -0.8430158984179172,
+   "17": -0.8617070613207716,
+   "18": -0.7033277556075745,
+   "19": -0.5793443419313178,
+   "20": -0.30672687232925
+  },
+  "absorbed_sunlight_w_m2": {
+   "1": -22.169331819435968,
+   "2": -21.8862292769399,
+   "3": -22.081646462561338,
+   "4": -22.486893396897045,
+   "5": -23.254887475310113,
+   "6": -23.329642238830843,
+   "7": -23.783167698948233,
+   "8": -24.030983926966258,
+   "9": -23.747713448221702,
+   "10": -23.885214062002234,
+   "11": -23.91069728849513,
+   "12": -24.044342670255332,
+   "13": -24.750391195864893,
+   "14": -24.661785327454766,
+   "15": -24.962077828237483,
+   "16": -25.382911764949938,
+   "17": -25.272290894217804,
+   "18": -25.277474499989296,
+   "19": -25.123447498415402,
+   "20": -25.064556858548002
+  },
+  "outgoing_longwave_w_m2": {
+   "1": -17.384790969479354,
+   "2": -17.10058021399618,
+   "3": -18.24362453750328,
+   "4": -19.154095307555025,
+   "5": -19.827517575893353,
+   "6": -20.969350646621905,
+   "7": -21.911767464241052,
+   "8": -22.224050527265348,
+   "9": -22.527340873292815,
+   "10": -23.005402722987384,
+   "11": -22.863166519034138,
+   "12": -23.07014108407398,
+   "13": -23.641596986868024,
+   "14": -23.32294138362093,
+   "15": -23.86073997642316,
+   "16": -24.53989586653202,
+   "17": -24.410583832897032,
+   "18": -24.57414674438172,
+   "19": -24.544103156484084,
+   "20": -24.757829986218752
+  },
+  "rain_mm_day": {
+   "1": -0.31146113911938933,
+   "2": -0.38242941808279207,
+   "3": -0.40565268427660195,
+   "4": -0.45424996903730763,
+   "5": -0.49675853811988646,
+   "6": -0.5135541358378988,
+   "7": -0.5170947329590208,
+   "8": -0.5228801341570186,
+   "9": -0.5556349336195385,
+   "10": -0.5526953715950103,
+   "11": -0.5418826048822192,
+   "12": -0.5425816656287581,
+   "13": -0.5468086732201249,
+   "14": -0.5386899053783218,
+   "15": -0.5399359617802544,
+   "16": -0.5534108619782847,
+   "17": -0.5618717905108079,
+   "18": -0.5696350881143415,
+   "19": -0.5717873325563594,
+   "20": -0.5481983343888053
+  },
+  "cloud_cover": {
+   "1": -0.1222523215896541,
+   "2": -0.12949138284545958,
+   "3": -0.1262037326400695,
+   "4": -0.12161002927593773,
+   "5": -0.11765899402553753,
+   "6": -0.1152802071588111,
+   "7": -0.10891898731294719,
+   "8": -0.10590884523680888,
+   "9": -0.10634193822274446,
+   "10": -0.10424286782034081,
+   "11": -0.10273279909120686,
+   "12": -0.10241681421710824,
+   "13": -0.0972675550680398,
+   "14": -0.09879364418326902,
+   "15": -0.09750262808818072,
+   "16": -0.0934696362492502,
+   "17": -0.0957917530512476,
+   "18": -0.09427765648988518,
+   "19": -0.09436909587250508,
+   "20": -0.09241036367656319
+  },
+  "column_vapour_kg_m2": {
+   "1": -1.209981131072368,
+   "2": -13.804393181370926,
+   "3": -25.473521850632494,
+   "4": -36.822158062106894,
+   "5": -47.01866845952458,
+   "6": -55.24527099232898,
+   "7": -62.03612971741228,
+   "8": -67.55212598736819,
+   "9": -72.46269496982012,
+   "10": -75.4518592768656,
+   "11": -79.37582037087469,
+   "12": -82.05426755622722,
+   "13": -84.7511413644936,
+   "14": -89.52395622912252,
+   "15": -92.21729035162934,
+   "16": -94.70848158887532,
+   "17": -97.92323313731441,
+   "18": -100.80742933986767,
+   "19": -102.34543998572713,
+   "20": -103.27635218565132
+  }
+ },
+ "last_five_years": {
+  "years": [
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "readings": {
+   "surface_temperature_k": {
+    "base": 304.8822352570324,
+    "factors": 301.2632882158465,
+    "difference": -3.6189470411858906,
+    "noise": 0.09809643609178229,
+    "noise_years_6_to_10": 0.24775885868633699,
+    "effect": true,
+    "share_of_base_percent": -1.1869983300715834
+   },
+   "net_radiation_top_w_m2": {
+    "base": 0.4562297111692203,
+    "factors": -0.20259467475214593,
+    "difference": -0.6588243859213663,
+    "noise": 0.27605090687348266,
+    "noise_years_6_to_10": 0.5739195077176545,
+    "effect": true,
+    "share_of_base_percent": -144.4062869629728
+   },
+   "absorbed_sunlight_w_m2": {
+    "base": 205.08796556080597,
+    "factors": 179.8638292575819,
+    "difference": -25.22413630322407,
+    "noise": 0.16403775703106255,
+    "noise_years_6_to_10": 0.37673772517572396,
+    "effect": true,
+    "share_of_base_percent": -12.299179151857858
+   },
+   "outgoing_longwave_w_m2": {
+    "base": 204.63173584963675,
+    "factors": 180.066423932334,
+    "difference": -24.56531191730275,
+    "noise": 0.210606445464924,
+    "noise_years_6_to_10": 0.9047589368850455,
+    "effect": true,
+    "share_of_base_percent": -12.004644252909687
+   },
+   "rain_mm_day": {
+    "base": 2.578160059976274,
+    "factors": 2.017179378466554,
+    "difference": -0.56098068150972,
+    "noise": 0.005197878607746478,
+    "noise_years_6_to_10": 0.024230275623935905,
+    "effect": true,
+    "share_of_base_percent": -21.758954776255532
+   },
+   "cloud_cover": {
+    "base": 0.4569476196360041,
+    "factors": 0.36288391856811386,
+    "difference": -0.09406370106789025,
+    "noise": 0.0018105669916677297,
+    "noise_years_6_to_10": 0.004720489397900033,
+    "effect": true,
+    "share_of_base_percent": -20.585226189124178
+   },
+   "column_vapour_kg_m2": {
+    "base": 395.71195867000046,
+    "factors": 295.8997714225133,
+    "difference": -99.81218724748715,
+    "noise": 3.8942894726795116,
+    "noise_years_6_to_10": 9.842445746622449,
+    "effect": true,
+    "share_of_base_percent": -25.22344474575872
+   }
+  }
+ },
+ "heading": {
+  "temperature_change_years_16_to_20_k": 0.03390803165967782,
+  "base_temperature_change_years_16_to_20_k": 0.22405938899402145,
+  "net_radiation_years_16_to_20": [
+   -0.4871542122507435,
+   -0.3038974483947925,
+   0.12840483771734057,
+   -0.1211239388306069,
+   -0.22920261200192726
+  ],
+  "net_radiation_mean": -0.20259467475214593,
+  "within_half_a_watt": true,
+  "base_net_radiation_mean": 0.4562297111692203
+ },
+ "against_terluna": {
+  "surface_temperature_k": {
+   "terluna_years_45_to_49": 300.901139,
+   "base": 304.8822352570324,
+   "factors": 301.2632882158465,
+   "base_less_terluna": 3.981096257032391,
+   "factors_less_terluna": 0.3621492158465003,
+   "share_removed": 0.9090327908533276
+  },
+  "rain_mm_day": {
+   "terluna_years_45_to_49": 1.94428788,
+   "base": 2.578160059976274,
+   "factors": 2.017179378466554,
+   "base_less_terluna": 0.6338721799762741,
+   "factors_less_terluna": 0.07289149846655407,
+   "share_removed": 0.8850059984186679
+  },
+  "cloud_cover": {
+   "terluna_years_45_to_49": 0.378399042,
+   "base": 0.4569476196360041,
+   "factors": 0.36288391856811386,
+   "base_less_terluna": 0.07854857763600409,
+   "factors_less_terluna": -0.015515123431886158,
+   "share_removed": 1.1975226528452698
+  },
+  "column_vapour_kg_m2": {
+   "terluna_years_45_to_49": 292.151485,
+   "base": 395.71195867000046,
+   "factors": 295.8997714225133,
+   "base_less_terluna": 103.56047367000048,
+   "factors_less_terluna": 3.748286422513331,
+   "share_removed": 0.9638058200230196
+  },
+  "net_radiation_top_w_m2": {
+   "terluna_years_45_to_49": -0.0877211479,
+   "base": 0.4562297111692203,
+   "factors": -0.20259467475214593,
+   "base_less_terluna": 0.5439508590692202,
+   "factors_less_terluna": -0.11487352685214593,
+   "share_removed": 1.2111836481859988
+  }
+ },
+ "cover_by_level": {
+  "base": [
+   0.08850262495283862,
+   0.2980449160137869,
+   0.09038186848644511,
+   0.029736129264635473,
+   0.002123194635210577,
+   0.0016188012480393206,
+   0.0024431215879029355,
+   0.010767638766311035,
+   0.02812272210357783,
+   0.025823307529489452,
+   0.016927336739803837,
+   0.011026939337765211,
+   0.004372410386733127,
+   0.002180127673905691,
+   0.002058894748518476
+  ],
+  "factors": [
+   0.0725823363634961,
+   0.14077567854531176,
+   0.10878771801695171,
+   0.03882313150603826,
+   0.007225672672015959,
+   0.0012928635891933983,
+   0.0019034873161425298,
+   0.009091067363009329,
+   0.028680004035970312,
+   0.031048451893365664,
+   0.021419749736947553,
+   0.015921967689967297,
+   0.006522592592175707,
+   0.0021335402735682086,
+   0.0018717532275110617
+  ]
+ },
+ "supplementary_reading": {
+  "what": "made after the rules' readings: base over its years 26 to 30, the level the twin runs' follow-up reports as 4.2 K above Terluna's years 45 to 49, beside the run with the factors over its years 16 to 20",
+  "base_years_26_to_30": {
+   "surface_temperature_k": 305.1090788637642,
+   "net_radiation_top_w_m2": 0.142184527936638,
+   "absorbed_sunlight_w_m2": 205.6293811573647,
+   "outgoing_longwave_w_m2": 205.48719662942807,
+   "rain_mm_day": 2.5634388247470374,
+   "cloud_cover": 0.4520371621936817,
+   "column_vapour_kg_m2": 402.1061384879048
+  },
+  "base_temperature_change_years_26_to_30_k": 0.07626854777663539,
+  "against_terluna": {
+   "surface_temperature_k": {
+    "terluna_years_45_to_49": 300.901139,
+    "base_years_26_to_30": 305.1090788637642,
+    "factors_years_16_to_20": 301.2632882158465,
+    "base_less_terluna": 4.207939863764182,
+    "factors_less_terluna": 0.3621492158465003,
+    "share_removed": 0.9139366940661213
+   },
+   "rain_mm_day": {
+    "terluna_years_45_to_49": 1.94428788,
+    "base_years_26_to_30": 2.5634388247470374,
+    "factors_years_16_to_20": 2.017179378466554,
+    "base_less_terluna": 0.6191509447470374,
+    "factors_less_terluna": 0.07289149846655407,
+    "share_removed": 0.8822718448789012
+   },
+   "cloud_cover": {
+    "terluna_years_45_to_49": 0.378399042,
+    "base_years_26_to_30": 0.4520371621936817,
+    "factors_years_16_to_20": 0.36288391856811386,
+    "base_less_terluna": 0.07363812019368166,
+    "factors_less_terluna": -0.015515123431886158,
+    "share_removed": 1.2106941810991176
+   },
+   "column_vapour_kg_m2": {
+    "terluna_years_45_to_49": 292.151485,
+    "base_years_26_to_30": 402.1061384879048,
+    "factors_years_16_to_20": 295.8997714225133,
+    "base_less_terluna": 109.9546534879048,
+    "factors_less_terluna": 3.748286422513331,
+    "share_removed": 0.9659106158437792
+   },
+   "net_radiation_top_w_m2": {
+    "terluna_years_45_to_49": -0.0877211479,
+    "base_years_26_to_30": 0.142184527936638,
+    "factors_years_16_to_20": -0.20259467475214593,
+    "base_less_terluna": 0.229905675836638,
+    "factors_less_terluna": -0.11487352685214593,
+    "share_removed": 1.4996550278026652
+   }
+  }
+ },
+ "limits": [
+  "one restart, one model and one set of factors; the factors are Terluna's central values for the mean column of one ten-level run near 301 K, taken as given",
+  "the start is Terluna's state, which was made with the factors on: p8_factors continues Terluna's cloud and base left it",
+  "the noise is the standard deviation of base's five yearly values over years 16 to 20; base's over years 6 to 10 stands beside it",
+  "PlaSim's cover comes from its humidity; the cover's response to the thicker ice is the model's and is the part Terluna judged least certain"
+ ]
+}

@@ -47,7 +47,12 @@ def inputs(column):
         'atmosphere/middle_atmosphere/results/middle_atmosphere.json',
         'protection/transmission/results/uv_transmission.json',
     ]
+    elsewhere = {}                       # the lab's own: a stored case kept outside this tree, by its files' hashes
     for name, _ in column.stored:
+        if not surface.in_the_tree(name) and name in surface.STORED_ELSEWHERE:
+            elsewhere.update({f'stored case {name}, {part}': digest(path)
+                              for part, path in zip(('profiles', 'summary'), surface.STORED_ELSEWHERE[name])})
+            continue
         files += [f'atmosphere/middle_atmosphere/results/{folder}/{name}.{ext}'
                   for folder, ext in (('profiles', 'csv'), ('cases', 'json'))]
     external = {}
@@ -62,7 +67,8 @@ def inputs(column):
                 if sha != record['sha256'] or p.stat().st_size != record['bytes']:
                     raise ValueError(f'Spectral input checksum differs: {p}')
                 external[str(p.relative_to(ROOT))] = sha
-    return dict(files={f: digest(ROOT / f) for f in files}, constants=constants_used(files), external_inputs=external,
+    return dict(files={**{f: digest(ROOT / f) for f in files}, **elsewhere}, constants=constants_used(files),
+                external_inputs=external,
                 software=dict(python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__))
 
 

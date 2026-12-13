@@ -18,6 +18,7 @@ R_GAS = 8.314462618                      # J mol-1 K-1, CODATA 2018
 MOLAR_MASS = {'N2': 28.0134, 'O2': 31.9988, 'Ar': 39.948, 'CO2': 44.0095}             # g/mol
 CM1_EARTH_G = 9.81                       # CM1's and Morrison's Earth gravity
 STANDARD_G = 9.80665
+WATER = 'H2O'                            # the condensable of a scenario that states none: the one the models hold
 # A stated value must lie this close to its derivation (world_spec.md, rule 2), relatively; a breach refuses.
 TOLERANCE = {'gravity_m_s2': 2e-3, 'solar_day_days': 1e-5, 'sidereal_year_days': 1e-4, 'sidereal_period_days': 1e-6}
 
@@ -26,9 +27,10 @@ TOLERANCE = {'gravity_m_s2': 2e-3, 'solar_day_days': 1e-5, 'sidereal_year_days':
 
 def planet(world: dict, scenario: dict, *, exoplasim: dict | None = None) -> dict:
     """The planet record: the quantities of world_spec.md's table that the world and scenario fix, under the
-    registry's names, and ExoPlaSim's calendar where its defaults are given. `stated` holds each stated value
-    beside its derivation. The sunlight at the top and the ice-optics weights come from `worldlab.sunlight`, and
-    the pressure at the surface's lowest point from stage 2's geography producer."""
+    registry's names, and ExoPlaSim's calendar where its defaults are given, with the height of the run's lowest
+    full level where the scenario states a reference temperature. `stated` holds each stated value beside its
+    derivation. The sunlight at the top and the ice-optics weights come from `worldlab.sunlight`, and the pressure
+    at the surface's lowest point from stage 2's geography producer."""
     g = gravity(world)
     stated = {}
     if world['body'].get('gravity_m_s2') is not None:
@@ -41,6 +43,8 @@ def planet(world: dict, scenario: dict, *, exoplasim: dict | None = None) -> dic
     record = dict(gravity_m_s2=g, rotation_rate_rad_s=rotation_rate(world), solar_day_days=day,
                   exoplasim_rotationperiod_days=exoplasim_rotationperiod_days(world),
                   partial_pressures_bar=pressures, mole_fractions=fractions, molar_mass_g_mol=molar_mass,
+                  air_majority_gas=majority_gas(scenario), air_n2_o2_share=n2_o2_share(scenario),
+                  air_condensable=condensable(scenario),
                   zgasw=zgasw(fractions), specific_gas_constant=specific_gas_constant(molar_mass),
                   capillary_factor=capillary_factor(g), soil_factor=None if day is None else soil_factor(day),
                   stated=stated)
@@ -51,7 +55,12 @@ def planet(world: dict, scenario: dict, *, exoplasim: dict | None = None) -> dic
                       column_mass_kg_m2=column_mass_kg_m2(scenario['air']['surface_pressure_pa'], g))
     if exoplasim is not None:
         cal = calendar(world, exoplasim)
-        record.update(calendar=cal, model_day_days=cal['model_day_s'] / DAY_S)
+        record.update(calendar=cal, model_day_days=cal['model_day_s'] / DAY_S,
+                      exoplasim_dynamics_step_departure=cal['dynamics_step_departure'],
+                      exoplasim_damping_time_departure=cal['damping_time_departure'])
+        if 'scale_height_m' in record:
+            half = levels(exoplasim, world, scenario)['half_levels']
+            record['exoplasim_lowest_level_m'] = lowest_level_m(half, record['scale_height_m'])
     return record
 
 
@@ -188,6 +197,30 @@ def mole_fractions(scenario: dict) -> dict:
     return fractions
 
 
+def majority_gas(scenario: dict) -> str:
+    """The dry air's majority gas: the one of N2, O2, Ar and CO2 with the largest mole fraction (registry entry
+    air-majority-gas)."""
+    fractions = mole_fractions(scenario)
+    return max(fractions, key=fractions.get)
+
+
+def n2_o2_share(scenario: dict) -> float:
+    """The share of nitrogen and oxygen together in the dry air's mole fractions, the rest being its minor gases,
+    argon and CO2 (registry entry air-minor-gases)."""
+    fractions = mole_fractions(scenario)
+    return fractions['N2'] + fractions['O2']
+
+
+def condensable(scenario: dict) -> str:
+    """The air's principal condensable: `air.condensable` where the scenario states it, and water, 'H2O', where it
+    leaves the field out, water being the one condensable the lab's models hold (registry entry air-condensable)."""
+    value = scenario['air'].get('condensable', WATER)
+    if not isinstance(value, str) or not value or value == 'unchosen':
+        raise SpecError(f'{scenario["id"]}: the air\'s condensable is a substance by name, such as "H2O", where the '
+                        f'scenario states {value!r}')
+    return value
+
+
 def partial_pressures_bar(scenario: dict) -> dict:
     """The dry air's partial pressures, bar: each gas's mole fraction of the total."""
     fractions = mole_fractions(scenario)
@@ -266,6 +299,49 @@ def model_day_days(rotationperiod: float, n_days: int) -> float:
     return rotationperiod * n_days / (n_days - 1) if n_days != 1 else rotationperiod
 
 
+def plasim_sidereal_day_s(rotationperiod: float, n_days: int) -> float:
+    """PlaSim's sidereal day, s, the day whose share `ww` scales the dynamics' time: the rotation period in days of
+    86,400 s, or at a rotation period of 1 the 24-hour day times (N − 1)/N (plasim.f90, readnl)."""
+    if rotationperiod == 1.0:
+        return DAY_S * (n_days - 1) / n_days
+    return DAY_S / (1.0 / rotationperiod)
+
+
+def dynamics_step_departure(sidereal_day_s: float, steps_per_model_day: int, step_s: float) -> float:
+    """The share by which PlaSim's own step of the dynamics departs from the physics' step (defect log A14): the
+    dynamics advance 2π/ntspd of the rotation, sidereal_day/ntspd seconds, in each step of the physics' `step_s`, so
+    the share is sidereal_day/(ntspd·step_s) − 1. The sidereal day's shortfall from the solar day makes it negative,
+    and ntspd's rounding down of the solar day's steps adds a positive part, which can cancel it or outweigh it.
+    Patch 22's NDYNSTEP 1 steps the dynamics by the physics' step, a share of 0."""
+    return sidereal_day_s / (steps_per_model_day * step_s) - 1.0
+
+
+def damping_time_factor(sidereal_day_s: float) -> float:
+    """The factor that turns PlaSim's rate of a damping time into the rate of the time as stated (defect log A15):
+    PlaSim converts a time τ with the 24-hour day, day_24hr/(2π τ), into a rate of its scaled time, whose unit is
+    sidereal_day/2π seconds, so the time acts over τ·sidereal_day/day_24hr; the stated time takes the sidereal day,
+    sidereal_day/(2π τ). The factor is day_24hr/sidereal_day, by which a study that keeps PlaSim's conversion
+    multiplies a time for it to act as stated, and whose inverse multiplies each rate under patch 23's NDAMPTIME 1."""
+    return DAY_S / sidereal_day_s
+
+
+def damping_time_departure(sidereal_day_s: float) -> float:
+    """The share by which a damping time's length as it acts departs from its stated length under PlaSim's conversion
+    (defect log A15): sidereal_day/day_24hr − 1, −0.27% on Earth's control, +2.6% on Mars and +26.3, 27.3 times the
+    stated length, on the Moon. Patch 23's NDAMPTIME 1 converts with the sidereal day, a share of 0."""
+    return sidereal_day_s / DAY_S - 1.0
+
+
+def tilt_year_days(equinox_regression_days: float, year_days: float) -> float:
+    """The year of the tilt's seasons, from one passage of the star north through the equator to the next, on a world
+    whose equinox regresses once around the orbit in equinox_regression_days: 1/(1/year + 1/period), shorter than the
+    orbit's year for a regressing equinox and longer for one that advances (a negative period). For the Moon, whose
+    spin axis precesses with its orbit's node, it is the eclipse year: 346.633 days by the stated 6,798.38 days and
+    the sidereal year, where the eclipse year is 346.620 days, which the node's period against the stars, 6,793.48
+    days, returns (defect log B45)."""
+    return 1.0 / (1.0 / year_days + 1.0 / equinox_regression_days)
+
+
 def plasim_step_s(timestep_min: float) -> float:
     """The time step PlaSim runs: it rounds the steps of a 24-hour day to an even count and divides the day by
     them (plasim.f90:1343-1347)."""
@@ -315,10 +391,71 @@ def calendar(world: dict, defaults: dict) -> dict:
         raise SpecError(f'{world["id"]}: the lab runs a one-day rotation in whole model days')
     # In whole model days the output rule makes the means fill the year; configure's 360-day year slips
     # against them, as the paper's calendar records, and its means then fall short of a whole count.
+    sidereal_s = plasim_sidereal_day_s(rotationperiod, n_days)
     return dict(rotationperiod=rotationperiod, n_days_per_year=n_days, model_day_s=day_s, step_s=step_s,
                 steps_per_model_day=steps, stepped_model_day_s=steps * step_s, steps_per_mean=per_mean,
                 run_steps_per_year=run_steps, means_per_year=run_steps / per_mean,
-                whole_means=run_steps % per_mean == 0)
+                whole_means=run_steps % per_mean == 0, sidereal_day_s=sidereal_s,
+                dynamics_step_s=sidereal_s / steps,
+                dynamics_step_departure=dynamics_step_departure(sidereal_s, steps, step_s),
+                damping_time_factor=damping_time_factor(sidereal_s),
+                damping_time_departure=damping_time_departure(sidereal_s))
+
+
+# ExoPlaSim's levels (python/climate/gcm/levels.py; plasim.f90, initpm).
+
+LEVEL_FIELDS = ('scale_height_m', 'upper', 'interfaces_m')     # a generated set's table, a run's `levels`
+SCENARIO_SCALE_HEIGHT = 'scenario'       # a generated set whose heights are counted at the scenario's own scale height
+
+
+def level_count(run: dict) -> int:
+    """The count of sigma levels a run's build compiles for. A run's `levels` is that count where the run keeps the
+    released model's own levels, or a table of `scale_height_m`, `upper` and `interfaces_m` where its set is
+    generated: the released half levels it keeps, one for each stated height, and the ground's."""
+    stated = run['levels']
+    if isinstance(stated, dict):
+        upper, heights = stated.get('upper'), stated.get('interfaces_m')
+        if set(stated) != set(LEVEL_FIELDS) or isinstance(upper, bool) or not isinstance(upper, int) or upper < 1 \
+                or not isinstance(heights, (list, tuple)) or not heights:
+            raise SpecError(f'a generated level set states {", ".join(LEVEL_FIELDS[:2])} and {LEVEL_FIELDS[2]}: a '
+                            f'scale height, a whole number from 1 up and a list of heights, where the run states '
+                            f'{stated!r}')
+        return upper + len(heights) + 1
+    if isinstance(stated, bool) or not isinstance(stated, int) or stated < 1:
+        raise SpecError("levels is the released model's count of levels, a whole number from 1 up, or the table of a "
+                        f'generated set, where the run states {stated!r}')
+    return stated
+
+
+def levels(run: dict, world: dict | None = None, scenario: dict | None = None) -> dict:
+    """A run's level set: its count, its half levels, the top first and the ground's 1 last, and its basis. An
+    integer keeps the released model's own levels of that count, which PlaSim computes from its formula. A table
+    generates the set from the heights it states (python/climate/gcm/levels.py, `generate`), counted at the scale
+    height it states in metres, or with "scenario" at the scenario's own, at its reference temperature."""
+    from climate.gcm import levels as sets                 # the level tools load with the first set resolved
+    count, stated = level_count(run), run['levels']
+    if not isinstance(stated, dict):
+        return dict(count=count, half_levels=tuple(float(x) for x in sets.plasim_half(count)), basis='released')
+    height, basis = stated['scale_height_m'], 'stated'
+    if height == SCENARIO_SCALE_HEIGHT:
+        if world is None or scenario is None:
+            raise SpecError("a level set counted at the scenario's scale height takes the world and its scenario")
+        height, basis = scale_height_m(reference_temperature_k(scenario), molar_mass_g_mol(mole_fractions(scenario)),
+                                       gravity(world)), SCENARIO_SCALE_HEIGHT
+    try:
+        half = sets.generate(height, stated['interfaces_m'], stated['upper'])
+    except ValueError as error:
+        raise SpecError(f'levels: {error}') from None
+    return dict(count=count, half_levels=tuple(float(x) for x in half), basis='generated',
+                scale_height_m=float(height), scale_height_basis=basis, upper=stated['upper'],
+                interfaces_m=tuple(float(z) for z in stated['interfaces_m']))
+
+
+def lowest_level_m(half_levels, scale_height: float) -> float:
+    """The height of a set's lowest full level at a scale height, m: the height at which PlaSim takes its surface
+    fluxes, which registry entry B31 tests."""
+    from climate.gcm import levels as sets
+    return sets.summary(half_levels, scale_height)['lowest_level_m']
 
 
 def sun_clock_sweep_deg(stepped_model_day_days: float, rotationperiod: float) -> float:
@@ -368,26 +505,33 @@ SCALED_TABLES = {'scaled_length': 'length', 'scaled_time': 'time', 'scaled_rate'
                  'capillary': 'capillary', 'diurnal': 'soil'}
 
 
-def cm1_factors(world: dict, scenario: dict, defaults: dict, *, temperature_k: float | None = None) -> dict:
-    """The factors on CM1's scaled values (world_spec.md, rule 9): lengths by H/H_ref, times by (H/c)/(H/c)_ref
-    and rates by its inverse, with H = RT/(Mg) and c = (RT/M)^½ at the scenario's reference temperature, or at
-    `temperature_k`, the fixpoint's, where given; raindrop limits by the capillary factor, soil layers by the
-    soil factor. The reference state is derived from the defaults' [reference] as a scenario's is, so that a
-    case at that state scales by 1."""
-    ref = defaults['reference']
-    m_ref = molar_mass_g_mol(mole_fractions({'id': 'cm1/defaults [reference]', 'air': ref['air']}))
-    h_ref = scale_height_m(ref['temperature_k'], m_ref, ref['gravity_m_s2'])
-    c_ref = math.sqrt(R_GAS * ref['temperature_k'] / (m_ref / 1000))
-    g = gravity(world)
+def similarity(world: dict, scenario: dict, reference: dict, *, temperature_k: float | None = None,
+               label: str = 'the reference state') -> dict:
+    """The factors of rule 9 (world_spec.md) from a reference state to the world and scenario: lengths by H/H_ref,
+    times by (H/c)/(H/c)_ref and rates by its inverse, with H = RT/(Mg) and c = (RT/M)^½ at the scenario's reference
+    temperature, or at `temperature_k`, the fixpoint's, where given. The reference states its gravity, temperature
+    and air, from which H_ref and c_ref are derived as a scenario's are, so that a world at that state scales by 1."""
+    m_ref = molar_mass_g_mol(mole_fractions({'id': label, 'air': reference['air']}))
+    h_ref = scale_height_m(reference['temperature_k'], m_ref, reference['gravity_m_s2'])
+    c_ref = math.sqrt(R_GAS * reference['temperature_k'] / (m_ref / 1000))
     t = reference_temperature_k(scenario) if temperature_k is None else temperature_k
     m = molar_mass_g_mol(mole_fractions(scenario))
-    h, c = scale_height_m(t, m, g), math.sqrt(R_GAS * t / (m / 1000))
+    h, c = scale_height_m(t, m, gravity(world)), math.sqrt(R_GAS * t / (m / 1000))
     time = (h / c) / (h_ref / c_ref)
+    return dict(length=h / h_ref, time=time, rate=1.0 / time)
+
+
+def cm1_factors(world: dict, scenario: dict, defaults: dict, *, temperature_k: float | None = None) -> dict:
+    """The factors on CM1's scaled values (world_spec.md, rule 9): lengths, times and rates by `similarity` from the
+    defaults' [reference], the state at which they were given, so that a case at that state scales by 1; raindrop
+    limits by the capillary factor, soil layers by the soil factor."""
+    factors = similarity(world, scenario, defaults['reference'], temperature_k=temperature_k,
+                         label='cm1/defaults [reference]')
     day = solar_day_days(world)
     if day is None:
         raise SpecError(f'{world["id"]}: a world locked to its star has no solar day for CM1\'s soil layers; its '
                         'fixed-star patch comes with plan stage 12')
-    return dict(length=h / h_ref, time=time, rate=1.0 / time, capillary=capillary_factor(g), soil=soil_factor(day))
+    return dict(**factors, capillary=capillary_factor(gravity(world)), soil=soil_factor(day))
 
 
 def cm1_values(settings: dict, factors: dict, *, set_paths: frozenset = frozenset()) -> dict:

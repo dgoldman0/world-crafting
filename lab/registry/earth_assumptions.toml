@@ -1,16 +1,57 @@
-# The registry of Earth assumptions: a seed of fourteen entries in draft schema 0 (lab/design/architecture.md,
+# The registry of Earth assumptions: a seed of thirty-five entries in draft schema 0 (lab/design/architecture.md,
 # "The registry of Earth assumptions and the reach report"). Ids are the defect log's (notes/defect_log.md) where
-# it has one; the rest are named by model. Conditions are all-of lists of tests on derived quantities (q),
+# it has one; the rest are named by model, and the three on the class of air the models are adapted for, which come
+# first, by the air. Conditions are all-of lists of tests on derived quantities (q),
 # specification fields (field), the run's settings (config: its model's defaults with the study's changes) or a
 # calibration's envelope (calibration). Tolerances are relative (rel_tolerance).
 # Thresholds marked "proposed" come from the design and await the author's decision before the reach report uses
-# them. A field a world leaves out holds no value, so that `ne` holds for it: A1 tests every world but one locked to
+# them. worldlab.registry evaluates the entries for a run; an entry of action refuse or require-* whose test reads a
+# quantity the run's context lacks, or a NaN, stops the run as one that holds would, unless overridden. A field a world leaves out holds no value, so that `ne` holds for it: A1 tests every world but one locked to
 # its star (rotation.locked_to), whose star ExoPlaSim's synchronous mode holds still.
 #
 # action: require-switch | require-build | require-refit | warn | refuse
 # state:  repaired | calibrated | bounded | open
 
 schema = "worldlab.registry/0"
+
+[[entry]]
+id = "air-majority-gas"
+model = "exoplasim, cm1"
+where = "plasim/src/p_earth.f90 (akap = 0.286, from which plasim.f90 takes the dry air's heat capacity as gascon/akap) and radmod.f90 (swr and lwr: water vapour, CO2 and ozone as the absorbers of an air otherwise transparent); CM1's constants.F (rd = 287.04 and cp = 1005.7 J/kg/K for the dry air whatever its composition) and RRTMG's tables, which take CO2 and O2 as mole fractions of an air of nitrogen and oxygen (the lab's patch 06)"
+form = "fit beyond its range"
+assumes = "a dry air of nitrogen and oxygen, in which argon, CO2 and other gases are minor; the entry tests that nitrogen or oxygen holds the largest mole fraction"
+when = [{ q = "air_majority_gas", ne = "N2" }, { q = "air_majority_gas", ne = "O2" }]
+effect = "unmeasured, since the lab holds no run of such an air: both models would compute an air of CO2 or of argon with the ratio of gas constant to heat capacity of Earth's diatomic air, CM1 with Earth air's gas constant as well, and each radiation scheme would read as a minor absorber, on lines broadened by nitrogen and oxygen, a gas that makes up most of the column"
+state = "open"
+action = "refuse"
+note = "with air-minor-gases and air-condensable the entry states the class of air the three-dimensional models are adapted for, nitrogen-oxygen air with water as its condensable (lab/design/architecture.md, What the lab is for), and refuses a scenario outside it until a model that handles it is adapted (the decision of 6 December 2026, lab/design/real_world_checks.md, section 8); the quantity is the gas of the largest mole fraction among the dry air's N2, O2, Ar and CO2 (worldlab.derive, majority_gas), so that an air of CO2, stated in ppm of the total, or of argon is refused and an air mostly of oxygen passes; the test draws no line on the second gas's share, so that an air of 40% nitrogen and 39% CO2 passes it, and air-minor-gases bounds that share; CM1's case writer and job wrapper evaluate the entry with the registry's others, and ExoPlaSim's run writer evaluates the three entries on the class of air as it writes a run (worldlab.exoplasim, air_class), its other entries waiting for plan stage 6; the scenario's schema balances its air with N2 and holds no field for methane or another dry gas, and worldlab.derive refuses another balance before the registry is read; an air of steam alone, whose main gas condenses, takes its field with plan stage 9 (lab/design/world_spec.md, Fields still to add), whose derivation is to give H2O here; the reference radiation shares the bound, its gas tables holding CO2 broadened by air alone (notes/reference_radiation.md, section 1.5, item 2)"
+evidence = ["lab/design/architecture.md, What the lab is for", "lab/design/real_world_checks.md, sections 2 and 8", "notes/cm1.md, What a build still holds of a world", "notes/reference_radiation.md, section 1.5, item 2", "lab/tests/test_registry.py"]
+
+[[entry]]
+id = "air-minor-gases"
+model = "exoplasim, cm1"
+where = "the constants and schemes of air-majority-gas: PlaSim's akap = 0.286, from which it takes the dry air's heat capacity (p_earth.f90, plasim.f90), and its radiation's absorbers in an air otherwise transparent (radmod.f90); CM1's rd and cp of Earth's air (constants.F) and RRTMG's tables, which take CO2 and O2 as mole fractions of an air of nitrogen and oxygen"
+form = "fit beyond its range"
+assumes = "argon, CO2 and every other dry gas as minor parts of an air of nitrogen and oxygen, which together hold at least 0.95 of the dry air's mole fractions"
+when = [{ q = "air_n2_o2_share", lt = 0.95 }]   # proposed: Earth's air and the Open Moon's stand near 0.99
+effect = "unmeasured, since the lab holds no run of such an air: the models take a minor gas's heat capacity as air's and its broadening of the other gases' lines as air's, so that an air of 40% nitrogen and 39% CO2, whose largest gas passes air-majority-gas, would be computed with the ratio of gas constant to heat capacity of Earth's diatomic air and with lines as nitrogen and oxygen broaden them"
+state = "open"
+action = "refuse"
+note = "the quantity is the sum of the dry air's mole fractions of N2 and O2 (worldlab.derive, n2_o2_share), 0.9903 in Earth's control and 0.9898 in the Open Moon's air; the entry holds below the bound, so that an air at 0.95 itself passes; the bound is a proposed value, kept here as data, and the share of a minor gas at which either model's error grows past a stated size is unmeasured; the reference radiation shares the assumption, its gas tables holding CO2 broadened by air alone and its foreign continuum Earth air as the broadener (notes/reference_radiation.md, section 1.5, item 2); CM1's case writer and job wrapper evaluate the entry with the registry's others, and ExoPlaSim's run writer with the two other entries on the class of air (worldlab.exoplasim, air_class)"
+evidence = ["lab/design/architecture.md, What the lab is for", "notes/cm1.md, What a build still holds of a world", "notes/reference_radiation.md, section 1.5, item 2", "lab/tests/test_registry.py"]
+
+[[entry]]
+id = "air-condensable"
+model = "exoplasim, cm1"
+where = "PlaSim's one condensing tracer, water, with its vapour's gas constant (plasimmod.f90, RV = 461.51) and its saturation, cloud, convection and rain (rainmod.f90); CM1's vapour constant (constants.F, rv = 461.5) and its microphysics, each scheme written for water"
+form = "constant"
+assumes = "water as the air's condensable, and a minor part of the air"
+when = [{ q = "air_condensable", ne = "H2O" }]
+effect = "unmeasured, since the lab holds no run of such an air: a methane or CO2 that condenses would stay a dry gas in both models, which hold water's saturation curve, latent heats, cloud and rain alone"
+state = "open"
+action = "refuse"
+note = "the quantity is the scenario's air.condensable, and H2O where the scenario leaves the field out, water being the one condensable the models hold (worldlab.derive, condensable); every seed scenario leaves it out. A world such as Titan, whose nitrogen air rains methane, states it and is refused here while its majority gas passes air-majority-gas (lab/design/real_world_checks.md, section 2); a run of such a world that takes no condensation, as the dry-dynamics check held ready for Titan, goes ahead on an override that says so. Water as the air's main gas is air-majority-gas's case"
+evidence = ["lab/design/architecture.md, What the lab is for", "lab/design/real_world_checks.md, sections 2 and 8", "lab/design/waterworlds.md, What the lab adds", "lab/tests/test_registry.py"]
 
 [[entry]]
 id = "A1"
@@ -39,31 +80,154 @@ action = "require-switch"
 evidence = ["notes/defect_log.md A2"]
 
 [[entry]]
+id = "A9"
+model = "cm1"
+where = "turb.F, the ipbl = 2 block: turbsz, turbuz and turbvz return the air's density times each change per second (turbtend.F:686, 697, 1541, 2333), which solve1.F adds as a change per second (:1208, 1500)"
+form = "latent defect"
+assumes = "the simple boundary layer's tendencies per unit volume, handed to a solver that adds them per unit mass"
+when = [{ config = "cm1.physics.pbl", eq = "cm1-simple" }, { config = "cm1.physics.pbl_per_mass", ne = true }]
+effect = "under air near 1.4 kg/m3 Terluna's boxes' boundary layer took 1.32-1.35 times the surface's evaporation and 1.46-1.51 times its sensible heat, the drag inflated alike; on Earth's 1.0-1.2 kg/m3, by the code, up to about 20%, untested on an Earth case"
+state = "repaired"
+repair = { patch = "lab/01-the-simple-boundary-layers-tendencies-per-unit-mass", switch = "ipbl2_per_mass", value = 1, default = 0, setting = "cm1.physics.pbl_per_mass" }
+action = "require-switch"
+note = "a coding defect of CM1's own, whose fix PLAN.md's porting table has the registry require in every run with ipbl = 2, so cm1/defaults takes it on (physics.pbl_per_mass = true) and a case that turns it off is refused unless overridden; Terluna's build moon_omp_rain_law_pbl made the same fix, with which its boxes' boundary layer passed on 0.995-1.000 of the evaporation; the lab's runs have yet to measure its effect (plan stage 3)"
+evidence = ["notes/defect_log.md A9", "notes/cm1.md, The simple boundary layer's density", "PLAN.md, Porting: confidence, form and cost"]
+
+[[entry]]
+id = "A14"
+model = "exoplasim"
+where = "plasim/src/plasim.f90, master (delt = 2 pi/ntspd, the dynamics' step in units of the rotation) and readnl (ww = 2 pi/sidereal_day, ntspd the whole physics steps of the solar day)"
+form = "latent defect"
+assumes = "a sidereal day of ntspd physics steps, so that 2 pi/ntspd of the rotation spans the physics' step"
+when = [{ q = "exoplasim_dynamics_step_departure", outside = [-0.01, 0.01] },   # proposed: 1%, about four times the Earth control's 0.27%
+        { config = "exoplasim.switches.dynamics_step", ne = "physics" }]
+effect = "the air's dynamics, and the physics' tendencies they carry, advance sidereal_day/ntspd seconds in each step in which the physics, the ground, the slab sea and the Sun advance the physics' step: 0.27% less on the Earth control, which the entry leaves silent, 8.3% less on the Moon, whose air then lives 27.3 days of its own time in each 29.5-day day of the Sun, and 0.50% more on a 1.026-day Mars, where ntspd rounds 49.4 steps of the solar day down to 49; on the Open Moon the repair cooled the lab's GCM by 0.53 K over years 6 to 10 of ten, its rain within the noise (lab/validation/twin_runs_a14_a15.json)"
+state = "repaired"
+repair = { patch = "22-dynamics-step-from-physics", switch = "NDYNSTEP", value = 1, default = 0, setting = "exoplasim.switches.dynamics_step" }
+action = "warn"
+note = "the quantity is sidereal_day/(ntspd deltsec) - 1 by PlaSim's own calendar (worldlab.derive, dynamics_step_departure): the sidereal day's shortfall from the solar day, 1/N of ExoPlaSim's N days a year, makes it negative, and ntspd's integer division of the solar day by the step adds a positive part of up to one step's share, which cancels the shortfall at rotations of 1.5 and 2 days under 30-minute steps; at 30-minute steps the departure exceeds 1% at every rotation slower than about 4.9 days, worlds locked to their star among them, and at faster rotations it follows ntspd's rounding, reaching 1.7% between 1 and 2 days and 6% below a day, so that there the warning comes and goes with the period; the repair sets delt = ww deltsec, so that the dynamics advance the physics' step; the action is a warning, since each fix enters the lab opt-in (PLAN.md) and the default is the author's decision now that the twin runs of 30 November 2026 have sized the fix on the Open Moon; patch 22 at its default runs PlaSim's step byte for byte"
+evidence = ["notes/defect_log.md A14", "models/exoplasim/README.md, The dynamics on the physics' step (patch 22)", "lab/tests/test_dynamics_step.py", "lab/validation/dynamics_step.json", "lab/validation/twin_runs_a14_a15.json"]
+
+[[entry]]
+id = "A15"
+model = "exoplasim"
+where = "plasim/src/plasim.f90, initpm (the horizontal diffusion's tdissd, tdissz, tdisst and tdissq, the Rayleigh friction tfrc and the Newtonian cooling restim, each day_24hr/(2 pi tau)) and readnl (the top sponge dampsp, and ww = 2 pi/sidereal_day)"
+form = "latent defect"
+assumes = "a sidereal day of 24 hours, so that day_24hr/(2 pi tau) is the rate, per unit of a scaled time that runs on the sidereal day, of a damping over tau"
+when = [{ q = "exoplasim_damping_time_departure", outside = [-0.1, 0.1] },   # proposed: 10%, about four times Mars's 2.6%
+        { config = "exoplasim.switches.damping_times", ne = "stated" }]
+effect = "each damping time acts over its stated length times sidereal_day/86,400 s: 0.27% short on the Earth control and 2.6% long on a 1.026-day Mars, both of which the entry leaves silent, and 27.3 times its stated length on the Moon, where the horizontal diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21's smallest scale act over 5.5, 30, 153 and 2.7 days and the friction PlaSim presets on its top two levels, 20 and 100 days, over 546 and 2,732; on the Open Moon the repair cooled the lab's GCM by 7.5 K over years 6 to 10 and by 10.5 K once near level at year 30, three quarters of it through the top levels' friction, and nearly stopped the flow aloft (lab/validation/twin_runs_a14_a15.json, twin_runs_a15_followup.json)"
+state = "repaired"
+repair = { patch = "23-damping-times-by-sidereal-day", switch = "NDAMPTIME", value = 1, default = 0, setting = "exoplasim.switches.damping_times" }
+action = "warn"
+note = "the quantity is sidereal_day/86,400 s - 1 by PlaSim's own calendar (worldlab.derive, damping_time_departure), the share by which a time's length as it acts departs from its statement; it equals the rotation period in days less 1 wherever that period differs from one day, so it passes 10% at every rotation slower than 1.1 days or faster than 0.9, the seed waterworld's among them, locked to its star; the repair converts with the sidereal day, so that a time acts over its stated length by the air's own clock, which under PlaSim's step of the dynamics runs the departure of A14 from the ground's and the Sun's, and under patch 22's physics' step runs with them; the times themselves keep the values PlaSim's developers chose for Earth (B36), which the repair leaves to a study; the action is a warning, since each fix enters the lab opt-in (PLAN.md) and the default, with the stated times, is the author's decision now that the twin runs of 30 November 2026 have sized the fix on the Open Moon; patch 23 at its default converts as PlaSim does, byte for byte"
+evidence = ["notes/defect_log.md A15", "models/exoplasim/README.md, The damping times at their stated lengths (patch 23)", "lab/tests/test_damping_times.py", "lab/validation/damping_times.json", "lab/validation/twin_runs_a14_a15.json", "lab/validation/twin_runs_a15_followup.json", "lab/validation/twin_runs_a15_candidate.json"]
+
+[[entry]]
+id = "exoplasim-nonlocal-layer-constants"
+model = "exoplasim"
+where = "plasim/src/fluxmod.f90, pblcol (the lab's patch 24), with the five constants of gustcol's depth (patch 12): pbl_b, pbl_a, pbl_eps, pbl_betam, pbl_betah, pbl_betas, pbl_ricrs, pbl_ricru, pbl_bu, pbl_ent and pbl_entu"
+form = "fit beyond its range"
+assumes = "the constants of Earth's boundary layers at the world's gravity: eleven pure numbers fitted to Earth's observations and large-eddy simulations, the thermals' excess 8.5 and the countergradient's 7.2 (Holtslag and Boville 1993, after Troen and Mahrt 1986), the surface layer's share 0.1, Dyer's 15 and the stable 5, the critical bulk Richardson numbers 0.3 and 0, Vogelezang and Holtslag's 100 u*^2, and the entrainment ratio 0.15 with its 5 u*^3 (Hong, Noh and Dudhia 2006, after Noh and others 2003)"
+when = [{ q = "gravity_m_s2", outside = [8.83, 10.79] },   # proposed: more than 10% from Earth's 9.81 m/s2
+        { config = "exoplasim.switches.boundary_layer", eq = "nonlocal" }]
+effect = "unmeasured off Earth. Gravity enters the scheme by its physics, in the heights, the surface buoyancy flux, the bulk Richardson number and the entrainment flux, so that on one column in sigma the depth goes as 1/g and the velocity scales keep their values, while each constant keeps a value that no boundary layer at another gravity has tested. In the column of PlaSim's physics under the Open Moon's forcing the scheme brought the sea night's vapour fall and lowest-level excess 85% and 90% of the way to Terluna's CM1 box, and by day it mixed the lowest levels past that box's"
+state = "open"
+action = "warn"
+note = "the threshold is a proposal: the scheme's forms are similarity laws in which gravity has its place, so the warning marks constants beyond their tested ground and stops no run; the scheme is off by default (exoplasim.switches.boundary_layer = \"plasim\"), under which the entry is silent, and PlaSim's own mixing lengths and wind floor, Earth's too, stay in the local diffusion above the layer (defect log B32); the five constants of the depth also set the gust's depth where a run takes Beljaars's gust (patch 12)"
+evidence = ["notes/defect_log.md B32", "models/exoplasim/README.md, The nonlocal boundary layer (patch 24)", "python/climate/tests/test_pbl_scheme.py", "lab/validation/column_nonlocal.json"]
+
+[[entry]]
+id = "B45"
+model = "exoplasim"
+where = "plasim/src/radmod.f90, solang: orb_decl and gen_orb_decl place the Sun from the mean longitude at the equinox, lambm0, and the perihelion's longitude from the equinox, mvelpp, two constants of a run"
+form = "geometry"
+assumes = "an equinox held at one place in the orbit, as Earth's is through a run of decades, its precession taking about 26,000 years"
+when = [{ field = "rotation.equinox_regression_days", lt = 100000.0 },   # proposed: a regression within 274 years, of which a run of decades sees a tenth of a turn or more; an advancing equinox, stated below 0, among them
+        { config = "exoplasim.switches.equinox", ne = "regressing" }]
+effect = "the tilt's seasons meet the same distance from the star in every year of a run: on the Moon, whose spin axis precesses with its orbit's node once in 18.6 years, a run with a held equinox gives one pole the summers at perihelion throughout, where each pole has them for half of every 18.6 years; with the orbit's eccentricity of 0.0167 the sunlight at the top of the air differs by 6.9% between perihelion and aphelion, a difference the held equinox leaves on one pole's summers; on the Open Moon five model years with the equinox regressing left the global surface temperature and the rain within the noise beside a run that held it (lab/validation/equinox_regression.json), and the poles' seasons are unread"
+state = "repaired"
+repair = { patch = "25-equinox-regression", namelist = ["PRECYEARS", "PRECSTEP0"], default = 0.0, scaling = "the world's rotation.equinox_regression_days over the orbit's sidereal year, positive for a regression", setting = "exoplasim.switches.equinox" }
+action = "warn"
+note = "patch 25 of the lab's series, after Terluna's patch of 8 November 2026, adds to both constants the angle the equinox has regressed by since a step, a whole turn in PRECYEARS orbital years, so that the Sun's distance keeps the orbit's year while its declination gains a turn each period; the count's step enters each restart of a run whose equinox regresses, and a restarted run reads it there. The Moon's stated period, 6,798.38 days, is Terluna's and is the node's against the moving equinox, under which the sidereal year gives a tilt's year of 346.633 days where the eclipse year is 346.620 days; PlaSim's sidereal year would call for the node's period against the stars, 6,793.48 days, and the difference of 0.26 days of the seasons' phase across a regression was accepted on 2026-11-30. A world that states no period is left silent, its equinox held as PlaSim holds it. The synthetic ozone's season follows the regressing equinox; fields prescribed by calendar month keep the orbit's year."
+evidence = ["notes/defect_log.md B45", "models/exoplasim/README.md, The equinox's regression (patch 25)", "notes/exoplasim.md, The equinox's regression", "python/climate/tests/test_equinox_regression.py", "lab/tests/test_equinox_regression.py", "lab/validation/equinox_regression.json"]
+
+[[entry]]
+id = "exoplasim-cold-cloud-earth"
+model = "exoplasim"
+where = "patches 10 and 11, ice_cloud_sw and ice_cloud_lw: for cloud colder than TICEOPT the ice optics take the water path of PlaSim's cloud water, Earth's in-cloud path at each pressure under cloud_water earth_path, and the radius of ice_radius, Kristjansson and Mitchell's table for Earth's cirrus"
+form = "fit beyond its range"
+assumes = "Earth's gravity in the cold cloud's water and in its crystals' size: at equal ascent in pressure a layer of air holds its ice path and grows its crystals as it does on Earth"
+when = [{ q = "gravity_m_s2", outside = [8.83, 10.79] },   # proposed: 10% either side of Earth's 9.81 m/s2
+        { config = "exoplasim.switches.ice_optics", eq = true },
+        { config = "exoplasim.switches.cold_cloud", ne = true }]
+effect = "the cold cloud's sunlight and infrared are those of Earth's ice path and crystals: Terluna's slabs of rising air give the Moon's top three layers 6, 37 and 42 times Earth's in-cloud ice path with crystals 1.0, 1.7 and 1.6 times as large, and its run with those factors settled 2.8 K cooler with 19% less rain; in the lab, from Terluna's year-49 state, twenty model years with them levelled 3.6 K below the same run without them, with 22% less rain; halving or doubling the top three layers' water or crystal size moves the top of the air by 8-11 W/m2 to first order"
+state = "calibrated"
+repair = { patch = "26-cold-cloud-factors", namelist = ["ZICEWF", "ZICERF"], default = 1.0, scaling = "the calibration cold_cloud's factors on the layers they were made for", setting = "exoplasim.switches.cold_cloud" }
+action = "warn"
+note = "patch 26 of the lab's series, after Terluna's edit of 20 October 2026, scales the water path and the radius that the two routines take, level by level, and leaves PlaSim's cloud water, its cover and its rain as they are: the factors touch how the radiation sees the cloud. A world near Earth's gravity is left silent, and so is a run that takes the factors or leaves the ice optics off, where PlaSim gives every cloud liquid water's optics (defect log B19)"
+evidence = ["notes/defect_log.md B12", "notes/defect_log.md B19", "notes/exoplasim.md, The cold cloud's factors", "models/exoplasim/README.md, The cold cloud's factors (patch 26)", "lab/validation/cold_cloud_factors.json"]
+
+[[entry]]
+id = "exoplasim-cold-cloud-factors"
+model = "exoplasim"
+where = "patch 26, ZICEWF and ZICERF: the factors on the cold cloud's water path and on its crystals' radius, by level"
+form = "fit beyond its range"
+assumes = "the world, the top layers and the state the factors were made for: a slab model of cirrus run at one gravity and one air, through layers whose pressures and bottom temperatures come from one run's mean column, set against Earth's slab at the same ascent in pressure"
+when = [{ config = "exoplasim.switches.cold_cloud", eq = true },
+        { calibration = "calibration:plasim-cold-cloud", outside_envelope = true }]
+effect = "factors made for another gravity, another air, other top layers or a climate whose cold layers stand at other temperatures scale the cloud by what another world's slabs gave: Terluna's range over slab depths of 2-8 kPa, ascents within a factor of three, the deposition coefficient and the haze's number is 6.1-6.5, 13-53 and 36-55 on the water and 1.0, 1.0-3.1 and 1.4-1.8 on the radius for the Open Moon's top three layers at a surface of 117.5 kPa and bottom temperatures of 180, 208 and 234 K"
+state = "calibrated"
+repair = { patch = "26-cold-cloud-factors", namelist = ["ZICEWF", "ZICERF"], setting = "exoplasim.switches.cold_cloud" }
+action = "require-refit"
+note = "the envelope of this calibration holds the world's gravity and air, the top layers' bounds and the run's mean column there; the adapter refuses factors whose layers' bounds are other than the run's top half levels, within 1e-5 in sigma, and the levels below those layers keep PlaSim's 1. The slab model's own choices, homogeneous freezing on a haze of fixed number, growth limited by a deposition coefficient of 0.5, fall-out, and no aggregation, heterogeneous nuclei, waves or ice from above, are Terluna's (its atmosphere/snow/cirrus.py), and stage 5 fits the lab's own. Terluna's factors were made on its ten levels' top three layers, which its fifteen levels keep"
+evidence = ["notes/exoplasim.md, The cold cloud's factors", "models/exoplasim/README.md, The cold cloud's factors (patch 26)", "lab/tests/test_cold_cloud_factors.py", "lab/validation/cold_cloud_factors.json"]
+
+[[entry]]
 id = "B1"
 model = "cm1"
 where = "constants.F, module_ra_etc.F, getcape.F, morrison.F (g = 9.81)"
 form = "constant"
 assumes = "g = 9.81 m/s2"
-when = [{ q = "gravity_m_s2", ne = 9.81, rel_tolerance = 1e-6 }]
+when = [{ q = "gravity_m_s2", ne = 9.81, rel_tolerance = 1e-6 },
+        { q = "cm1_build_gravity_departure", gt = 1e-6 }]   # the build's compiled gravity, TERLUNA_G or 9.81, against
+                                                             # the world's, a share of it: nil where the build compiles
+                                                             # the world's gravity in
 effect = "dynamics, RRTMG's layer masses, CAPE and fall speeds at Earth's gravity"
 state = "repaired"
-repair = { patches = ["core/01-04"], build_constant = "TERLUNA_G" }
+repair = { patches = ["core/01-04", "lab/06-gravity-co2-and-o2-from-the-namelist"], build_constant = "TERLUNA_G", namelist = ["world_g"], default = "the build's TERLUNA_G: 9.81 in a build without the macro", setting = "cm1.world_constants" }
 action = "require-build"
-note = "a planned core patch reads g from the namelist (architecture.md, Model adapters); once it passes, the action becomes require-switch"
-evidence = ["notes/defect_log.md B1", "notes/cm1.md, Gravity"]
+note = "since 11 November 2026 patch 06 of the lab's CM1 series reads g from the namelist as world_g, whose default is the build's TERLUNA_G, with RRTMG's CO2 and O2 beside it as world_co2 and world_o2 (defect log B8); the action stays require-build, and cm1/defaults keeps world_constants = \"build\", until the one-day ring segments and the timing of plan stage 3 pass, when it becomes require-switch; in the suite the constants, the CAPE diagnostic, one column of RRTMG and one of Morrison's scheme told the Moon's gravity return the bits of the same code with it compiled in, and in single scratch runs of 11 November 2026 three hours of Terluna's 45 N ring, output and restart files alike, agreed byte for byte between a build with the Moon compiled in and one build told the Moon by the namelist, under both flag sets (models/cm1/README.md); the electrified series' NSSL still reads TERLUNA_G for its fall speeds, so an electrified build compiles the gravity in until its companion patch, and the model stops on the MYNN and MYJ schemes, which hold the build's gravity, where world_g differs from it; since 18 November 2026 the entry tests the build's compiled gravity against the world's (cm1_build_gravity_departure, worldlab.cm1), so that a case whose build compiles the world's gravity in passes, and a case told its world by the namelist runs only on an override until the action becomes require-switch; one model day of the coupling study's imposed sea box gave the same 47 files byte for byte from the two builds (notes/cm1.md, What a build still holds of a world)"
+evidence = ["notes/defect_log.md B1", "notes/cm1.md, Gravity", "models/cm1/README.md, the lab's patches 06 to 08"]
 
 [[entry]]
 id = "cm1-earth-g-schemes"
 model = "cm1"
-where = "module_sf_mynn.F, module_gfs_physcons.F, module_sf_gfdl.F, module_sf_exchcoef.F, module_mp_p3.F, mp_wsm6.F, module_mp_jensen_ishmael.F, lfoice.F, radtrns3d.F"
+where = "module_sf_mynn.F, module_gfs_physcons.F, module_sf_gfdl.F, module_sf_exchcoef.F, module_mp_p3.F, mp_wsm6.F, module_mp_jensen_ishmael.F, lfoice.F, goddard.F, radtrns3d.F (Earth's gravity as a number); module_bl_mynn_common.F, module_bl_myjpbl.F, module_sf_myjsfc.F (the build's gravity as a compile-time constant, 9.81 in a build that takes its world from the namelist)"
 form = "constant"
 assumes = "Earth's gravity in schemes the lunar cases do not select"
 when = [{ q = "gravity_m_s2", ne = 9.81, rel_tolerance = 0.005 },   # proposed; the Earth control's 9.80665 passes
-        { config = "cm1.physics", any_in = ["mynn", "gfs-edmf", "gfdl", "hurricane-exchange", "p3", "wsm6", "jensen-ishmael", "lfo", "goddard"] }]
+        { config = "cm1.physics", any_in = ["mynn", "myj", "gfs-edmf", "gfdl", "hurricane-exchange", "p3", "wsm6", "jensen-ishmael", "lfo", "gsfc-lfo", "goddard"] }]
 effect = "the scheme brings Earth's gravity back"
 state = "open"
 action = "refuse"
-evidence = ["notes/cm1.md, Earth's gravity left in CM1 outside the lunar cases' paths"]
+note = "the files with a number are those in which the suite finds an unaccounted gravity literal in the patched source (python/climate/tests/test_cm1_world.py); gsfc-lfo is the NASA-GSFC version of the LFO microphysics (ptype 2, goddard.F, 981 cm/s2 in its hail's drag) and goddard names the Goddard radiation (radopt 1). Stock non-electrified NSSL (ptype 26 to 28, module_mp_nssl_2mom.F) keeps gr = 9.8 m/s2 and stock Earth fall-speed and ventilation laws at its default nssl_gscale = 0; since 10 December 2026 lab patch 15 (15-nssl-gravity-and-ice-switches.patch) wires gr, hydrometeor fall speeds and ventilation to world_g behind opt-in nssl_gscale = 1 (with optional nonspherical exponents nssl_ice_gexp and nssl_snow_gexp in &nssl2mom_params). Since the same day the writer of the boxes in radiative-convective equilibrium hands CM1 stock NSSL with nssl_gscale by physics.nssl_gravity (lab/worldlab/cm1_rce.py), so stock NSSL has left this entry's list for an entry of its own, cm1-nssl-gravity, which requires the switch off Earth's gravity. The electrified variant's WRF-ELEC module, nssl-2mom-elec, takes the build's gravity (series-elec, patch 03). The MYNN and MYJ boundary layers and the MYJ surface layer take g of module_model_constants when they compile, so they follow a gravity compiled in as TERLUNA_G and keep 9.81 in a build told its gravity by the namelist, where the model itself stops on them unless world_g equals the build's value (the lab's patch 06). The entry names schemes by a literal or compiled gravity alone: Earth's fall-speed fits in the microphysics other than Morrison's and scaled NSSL, which hold no such number, stand outside it"
+evidence = ["notes/cm1.md, Earth's gravity left in CM1 outside the lunar cases' paths", "models/cm1/README.md, the lab's patch 06", "models/cm1/README.md, the lab's patch 15", "python/climate/tests/test_cm1_nssl_ice.py"]
+
+[[entry]]
+id = "cm1-nssl-gravity"
+model = "cm1"
+where = "module_mp_nssl_2mom.F, stock NSSL (ptype 26 to 28): gr = 9.8 m/s2 at two sites, and Earth's fall-speed and ventilation laws of droplets, rain, cloud ice, snow, graupel and hail"
+form = "constant"
+assumes = "Earth's gravity in stock NSSL's fall speeds and ventilation"
+when = [{ q = "gravity_m_s2", ne = 9.81, rel_tolerance = 0.005 }, { config = "cm1.physics.microphysics", eq = "nssl" },
+        { config = "cm1.physics.nssl_gravity", ne = "world" }]
+effect = "NSSL's hydrometeors fall and ventilate as on Earth; by the scaling of patch 15 its cloud ice falls 2.5 times and its snow 2.3 times faster than at lunar gravity, its rain 2.9 times"
+state = "repaired"
+repair = { patch = "lab/15-nssl-gravity-and-ice-switches", switch = "nssl_gscale", value = 1, default = 0, namelist = ["nssl_ice_gexp", "nssl_snow_gexp"], scaling = "(g/9.81)^((B + 1)/3) on each power-law fall speed, or (g/9.81)^p where a case states an exponent; g on Stokes droplets; g^(1/2) on the drag laws", setting = "cm1.physics.nssl_gravity" }
+action = "require-switch"
+note = "since 10 December 2026 patch 15 of the lab's CM1 series wires stock NSSL's gr, fall speeds and ventilation to world_g behind nssl_gscale, 0 by default, and the writer of the boxes in radiative-convective equilibrium sets it from physics.nssl_gravity (lab/worldlab/cm1_rce.py); cm1/defaults keeps \"earth\", CM1's own, so a case that runs stock NSSL off Earth's gravity states \"world\" or is refused unless overridden. The forced boxes of the thin path run Morrison alone. The scaling is the sphere's similarity law, which no low-gravity measurement in the sources tests, and the exponents a case may state (ice.fall_exponent_ice, ice.fall_exponent_snow) come from Earth's crystal habits (lab/design/cold_cloud_step1.md, section 2.3). At 9.81 m/s2 the switch moves gr from 9.8 to 9.81 on Stokes droplets and the drag laws (models/cm1/README.md, patch 15's limits). In the suite one column of the patched scheme keeps its bits at the default and scales each species by its factor; the effect in a climate awaits the runs of lab/design/cold_cloud_step3.md"
+evidence = ["models/cm1/README.md, the lab's patch 15", "notes/cm1.md, Fall speeds and microphysics", "lab/design/cold_cloud_step1.md, sections 2.2 and 2.3", "python/climate/tests/test_cm1_nssl_ice.py", "lab/tests/test_cm1_rce.py"]
 
 [[entry]]
 id = "B11"
@@ -119,6 +283,94 @@ action = "require-refit"
 evidence = ["notes/defect_log.md B17"]
 
 [[entry]]
+id = "B30"
+model = "exoplasim"
+where = "plasim/src/rainmod.f90, mkrain (gamma = 0.01; 0.007 at T42 on ten levels)"
+form = "constant"
+assumes = "Earth's rain: a share of each layer's saturation deficit evaporated in each step, set for Earth's drops, their fall speeds and Earth's layer depths"
+when = [{ q = "gravity_m_s2", ne = 9.80665, rel_tolerance = 1e-3 }, { config = "exoplasim.switches.rain_evaporation", ne = "drop_sizes" }]
+effect = "falling rain evaporates by Earth's tuning whatever its drops: 29% of PlaSim's rain on the Open Moon, where Terluna's CM1 boxes with lunar drops evaporated 61%"
+state = "repaired"
+repair = { patch = "14-rain-from-drop-sizes", switch = "NEVAPPREC", value = 2, default = 1, namelist = ["NRDROP_JOIN", "RDROP_WARM", "RDROP_MELT", "RDROP_KSC", "RDROP_RHOEXP", "RDROP_STEP"], table = "lab_rain_law.txt", setting = "exoplasim.switches.rain_evaporation" }
+action = "warn"
+note = "the repair evaporates the rain from its drops' sizes and fall speeds, with the fall law, the self-collection rate and the breakup's density exponent computed for the world's air at 2 m by python/climate/gcm/rain_drops.py; the rule and the sizes of the rain's births are a calibration (exoplasim-rain-births); the action is a warning, since each fix enters the lab opt-in (PLAN.md) and the Earth control's test of the scheme is still to be run; the patch at its default runs Earth's control byte for byte as the build before it, and no lab run has measured the scheme's effect on a climate; the snow's sublimation keeps gamma"
+evidence = ["notes/defect_log.md B30", "notes/exoplasim.md, Rain from its drops' sizes", "models/exoplasim/README.md, Rain from drop sizes (patch 14)"]
+
+[[entry]]
+id = "exoplasim-rain-births"
+model = "exoplasim"
+where = "patch 14, NRDROP_JOIN, RDROP_WARM and RDROP_MELT: the rule by which rain formed as rain makes its drops, and the mean diameters of new rain and of rain melted from snow"
+form = "fit beyond its range"
+assumes = "the gravity, the surface pressure and the level set of the cloud-resolving boxes on which the births were fitted"
+when = [{ config = "exoplasim.switches.rain_evaporation", eq = "drop_sizes" },
+        { calibration = "calibration:plasim-rain-births", outside_envelope = true }]    # proposed (lab/design/terluna_fixes.md, row 8)
+effect = "the share of new drops follows the layers' thickness: on CM1's own levels Terluna's rule made 42-47% of the rain formed as rain into new drops, against 65-69% on PlaSim's fifteen layers, and its column evaporated 0.04-0.06 less of CM1's rain"
+state = "calibrated"
+repair = { patch = "14-rain-from-drop-sizes", switch = "NRDROP_JOIN, RDROP_WARM, RDROP_MELT" }
+action = "require-refit"
+note = "the lab has one calibration, Terluna's for the Open Moon on its fifteen levels: the share rule, 0.439 mm from its CM1 sea box and 2.95 mm from its McSnow run at 1 mm/h (python/climate/gcm/rain_drops.py, TERLUNA_OPEN_MOON_BIRTHS); the boxes behind it ran Earth's warm-rain rates (B38) and ice sized by Earth's limits; the design proposes gamma for a run outside the envelope, and the adapter refuses the drops' sizes in a run that states no births"
+evidence = ["lab/design/terluna_fixes.md, row 8", "models/exoplasim/README.md, Rain from drop sizes (patch 14)"]
+
+[[entry]]
+id = "B39"
+model = "exoplasim"
+where = "plasim/src/rainmod.f90, mksbm (patch 18): tau_bm, 7200 s by default"
+form = "constant"
+assumes = "Frierson's relaxation time of 2 h, set for Earth's convection"
+when = [{ q = "gravity_m_s2", ne = 9.80665, rel_tolerance = 1e-3 }, { config = "exoplasim.switches.convection", eq = "betts_miller" },
+        { config = "exoplasim.betts_miller.relaxation_s", eq = 7200.0 }]
+effect = "unmeasured: the column relaxes toward its references in 2 h whatever the world; by the similarity of rule 9 the time is 12.25 h for the Open Moon at 295 K, inside the 11-27 h over which Terluna's CM1 boxes remove lunar instability, where Terluna's design runs kept 2 h"
+state = "open"
+repair = { patch = "18-betts-miller-convection", namelist = ["TAU_BM"], default = 7200.0, value = "similarity", scaling = "(H/c)/(H/c)_ref at the scenario's reference temperature, from Earth's gravity and air at 288 K (exoplasim/defaults, [betts_miller.reference])", setting = "exoplasim.betts_miller.relaxation_s" }
+action = "warn"
+note = "the scaling is the similarity under which CM1's times follow the scale height (lab/design/world_spec.md, rule 9), untested on the scheme: Terluna's closures ran 12 h and 18 h only with reference profiles of their own, and one GCM run of the design scheme at 10 h, inside the grid's bound of about 11 h at T21 (lab/design/gap_series.md, section 3), would size the time's effect (PLAN.md, block 4, step 3); the action is a warning, since each fix enters the lab opt-in (PLAN.md), and the writer keeps 7,200 s by default; a run that states another number of seconds draws no warning; Kuo's scheme, the default, takes no relaxation time"
+evidence = ["notes/defect_log.md B39", "models/exoplasim/README.md, Simplified Betts-Miller convection (patches 18 to 20)", "lab/design/gap_series.md"]
+
+[[entry]]
+id = "B34"
+model = "exoplasim"
+where = "plasim/src/rainmod.f90, mkshallow (pdeepth = 70000 Pa)"
+form = "constant"
+assumes = "Earth's surface pressure: the shallow clouds' tops held at the lowest level above 700 hPa, Earth's lower troposphere"
+when = [{ field = "air.surface_pressure_pa", outside = [91192.5, 111457.5] },   # proposed: 10% either side of 1013.25 hPa
+        { config = "exoplasim.switches.convection", eq = "betts_miller" }, { config = "exoplasim.betts_miller.shallow_cap", eq = false }]
+effect = "the top stands at another share of the column: near 28 km in the Open Moon's air at 1,216 hPa, sigma 0.58 against Earth's 0.69, so that a column too dry to rain mixes as shallow convection up to 28 km; below 700 hPa of surface pressure, as at 0.5 bar, every shallow top is held at the second-lowest level. In Terluna's two fourteen-level years with the cap and without it, the global ground differed by under 0.05 K, and in year 1 the cap took the Near-side Sea's evening rain from 1.15 to 0.52 mm/day and the land's afternoon at 0 deg E from 16.9 to 13.1 mm/day"
+state = "repaired"
+repair = { patch = "20-betts-miller-shallow-cap", switch = "NSHCAP_BM", value = 1, default = 0, setting = "exoplasim.betts_miller.shallow_cap" }
+action = "warn"
+note = "the repair serves the simplified Betts-Miller scheme alone: with its depth test, a column the scheme hands to the shallow scheme takes a top within the test's share of its surface pressure above its condensation level, and mkshallow keeps it; the writer turns the cap on with the scheme by default, and refuses it without the depth test; Kuo's scheme, the default, keeps PlaSim's 700 hPa, which the entry for Kuo's convection (B29) will cover when stage 6 takes it in; the threshold of 10% is proposed"
+evidence = ["notes/defect_log.md B34", "models/exoplasim/README.md, Simplified Betts-Miller convection (patches 18 to 20)", "python/climate/tests/test_betts_miller.py"]
+
+[[entry]]
+id = "B31"
+model = "exoplasim"
+where = "plasim/src/plasim.f90, initpm (the ten half levels of its formula, NEQSIG 0)"
+form = "geometry"
+assumes = "Earth's scale height: the levels are fractions of the surface pressure chosen for Earth's air, the lowest full level at 0.0168 scale heights and the lowest layer 0.034 deep"
+when = [{ q = "exoplasim_lowest_level_m", gt = 345.0 }]      # provisional and of low confidence (PLAN.md, Decisions, 11 November 2026): the tested range, 10% over the highest lowest-level height run so far, the 313 m at which the Open Moon's fifteen levels stand in Terluna's design runs at 301 K (307 m at the scenario's 295 K); to be revisited when the automatic rule for the heights is designed
+effect = "the levels stand higher where the scale height is larger: the lowest full level at 0.14 km in Earth's air and at 0.88 km in the Open Moon's, where the lowest layer averages away the 1.4-2.3 kJ/kg of moist static energy that CM1's updraughts draw from the surface layer, and CM1's 6 km night boundary layer with its clouds' 7-8 km tops falls inside one layer"
+state = "repaired"
+repair = { setting = "exoplasim.levels", namelist = ["NEQSIG", "SIGH", "TFRC"], default = 10, tool = "python/climate/gcm/levels.py, generate" }
+action = "warn"
+note = "the repair is a level set generated for the world: the released model's upper half levels kept, and half levels at the heights the study states near the ground, counted at a scale height (python/climate/gcm/levels.py); the quantity is the height of the run's lowest full level at the scenario's scale height, 142 m for the Earth control and 882 m for the Open Moon on the released ten, and 307 m for the Open Moon on Terluna's fifteen, 299 m at the 51 km Terluna counts with; the action is a warning, since each fix enters the lab opt-in (PLAN.md), the heights are the study's to state, and the Earth control's test of a generated set is still to be run; no lab run has measured a set's effect on a climate; a run on a generated set takes calibrations by layer laid on its own half levels (the adapter refuses others) and a longwave correction fitted on its own columns (exoplasim-longwave-fit)"
+evidence = ["notes/defect_log.md B31", "notes/exoplasim.md, Levels for a world", "models/exoplasim/README.md, Level sets", "lab/tests/test_builds.py, the level set's tests"]
+
+[[entry]]
+id = "exoplasim-longwave-fit"
+model = "exoplasim"
+where = "patch 09, lwcorr.dat: the extra escape to space of each layer and of the ground, over land and over sea"
+form = "fit beyond its range"
+assumes = "the level set, the state and the convection scheme of the columns on which the correction was fitted"
+when = [{ config = "exoplasim.switches.longwave_correction", eq = true },
+        { calibration = "calibration:plasim-longwave", outside_envelope = true }]
+effect = "PlaSim's cooling of a layer depends on the layers around it: Terluna's correction fitted on ten levels, carried onto its fourteen and fifteen by the restart's remap, left 6.4-8.8 W/m2 by layer, where its provisional refit on the fifteen levels' own columns, over one month, left 1.9-2.1 W/m2 (Terluna's climate/gcm/README.md at 39c5ee04)"
+state = "calibrated"
+repair = { patch = "09-longwave-by-height", switch = "NLWCORR", exponent = { patch = "27-longwave-exponent", namelist = ["NLWCEXP"], default = 4 } }
+action = "require-refit"
+note = "the envelope of a calibration holds the GCM's level set among its dimensions (lab/design/architecture.md, Calibrations, envelopes and loops), so a calibration fitted on one set and read on another lies outside it; the adapter also refuses a table by layer whose stated half levels differ from the run's, the correction's and the curved-air ledger's alike, and the rain's births hold their level set in their own entry (exoplasim-rain-births); Terluna's fits are its own, and stage 5 fits the lab's; a table is applied under the exponent of T/T_ref it was fitted with, a field of the calibration that the adapter writes as NLWCEXP where it differs from patch 09's 4 (patch 27; 0 holds the rows fixed), and on three lunar states of one configuration a table of either form left more than 2.5 W/m2 in a layer of another state (lab/validation/longwave_correction_form.json)"
+evidence = ["notes/defect_log.md B18", "notes/defect_log.md B31", "lab/design/terluna_fixes.md, row 9"]
+
+[[entry]]
 id = "B21"
 model = "exoplasim, cm1"
 where = "both dynamical cores"
@@ -145,17 +397,61 @@ evidence = ["notes/defect_log.md B22", "notes/cm1.md, Radiation inputs and range
 [[entry]]
 id = "B28"
 model = "cm1"
-where = "morrison.F (slope bounds, LAMMINR; brkup_db)"
+where = "morrison.F (slope bounds, LAMMINR; brkup_db; the breakup law's 2300 /m; VCAPR)"
 form = "fit beyond its range"
 assumes = "Earth's largest raindrops and breakup, (sigma / (delta-rho g))^(1/2)"
 when = [{ q = "gravity_m_s2", ne = 9.81, rel_tolerance = 0.005 }, { config = "cm1.physics.microphysics", eq = "morrison" },
         { config = "cm1.physics.rain_size_limits", ne = "capillary" }]
 effect = "rain's mean diameter capped at 2.8 mm, breakup from 0.3 mm; at lunar gravity the stable drop is about 2.5 times larger"
+state = "repaired"
+repair = { patch = "lab/03-raindrop-limits-at-the-builds-gravity", switch = "brkup_gscale", value = 1, default = 0, namelist = ["brkup_rhor", "brkup_rhoexp"], scaling = "(9.81/g)^(1/2) on the cap; (9.81/g)^(1/2) brkup_rhor^brkup_rhoexp on the breakup's lengths; 9.1 (g/9.81)^(1/4) m/s on the fall speeds", setting = "cm1.physics.rain_size_limits" }
+action = "warn"
+note = "the repair scales Earth's breakup by the drops' Weber number, a similarity that no low-gravity measurement in the sources tests; with the switch on, brkup_db stays Morrison's 300 um, which the patch scales, and python/atmosphere/rain computes brkup_rhor and brkup_rhoexp for the world; one column of the patched scheme keeps its bits at the default in the suite, CM1's released supercell case kept its output there in a single scratch run on 11 November 2026, and stage 3 tests a lunar case on the lab's builds; the action stays warn, since each fix enters the lab opt-in (PLAN.md), where row 5 of lab/design/terluna_fixes.md proposed that B28 require the scaling off 9.81 m/s2; NSSL's two-moment rain has its explicit breakup off (irainbreak), and any other size limit stage 3 finds in it joins this entry; snow's and graupel's 2 mm caps stay Earth's, since surface tension limits liquid drops alone"
+evidence = ["notes/defect_log.md B28", "notes/cm1.md, Fall speeds", "models/cm1/README.md, the lab's patches 03 and 04"]
+
+[[entry]]
+id = "cm1-rain-limits-range"
+model = "cm1"
+where = "morrison.F, the lab's patch 03: brkup_rhor**brkup_rhoexp on the breakup's lengths, and the scaling of the limits by (9.81/g)^(1/2)"
+form = "fit beyond its range"
+assumes = "a gravity from the Moon's to Earth's, the range over which Terluna computed the breakup's scale and its exponent on the air's density; the entry tests the lower side alone"
+when = [{ q = "gravity_m_s2", lt = 1.62 }, { config = "cm1.physics.microphysics", eq = "morrison" },
+        { config = "cm1.physics.rain_size_limits", eq = "capillary" }]
+effect = "the run's scaled limits, fall-law table and self-collection rate are computed below the gravities for which Terluna computed the scale; within them the scale lay within 0.2% of the capillary ratio at Earth's air density and the exponent between 0.69 and 0.71 at 1.2 times that density"
 state = "open"
 action = "warn"
-planned = { namelist = "brkup_db", patch = "core, after 17: rain's mean-diameter cap from the namelist, identity default 2.8 mm", scaling = "(9.81/g)^(1/2)", setting = "cm1.physics.rain_size_limits" }
-note = "the repair is a scaling law, which no low-gravity measurement in the sources tests; NSSL's two-moment rain has its explicit breakup off (irainbreak), and any other size limit stage 3 finds in it joins this entry; snow's and graupel's 2 mm caps stay Earth's, since surface tension limits liquid drops alone"
-evidence = ["notes/defect_log.md B28", "notes/cm1.md, Fall speeds"]
+note = "the threshold is PLAN.md's, which sets a warning on the lower side; above Earth's 9.81 m/s2, where Terluna computed no scale either, the entry is silent. Outside the range the lab's own calculation gives an exponent of 0.692 at 1.21 m/s2 and 1.2 times Earth's density, a scale 0.4% above the capillary ratio at 1.3 m/s2 and Earth's density, and a scale 0.3% above it at 15 m/s2 (python/atmosphere/tests/test_rain_breakup.py), each a runnable calculation, as the values within the range are; the single-drop solver stops below about 0.48 m/s2, where the largest stable drop exceeds its 30 mm"
+evidence = ["PLAN.md, Porting: confidence, form and cost", "models/cm1/README.md, the lab's patches 03 and 04", "notes/cm1.md, Fall speeds"]
+
+[[entry]]
+id = "B38"
+model = "cm1"
+where = "morrison.F (Khairoutdinov and Kogan's autoconversion 1350 qc^2.47 N^-1.79 and accretion 67 (qc qr)^1.15, above freezing and below)"
+form = "fit beyond its range"
+assumes = "Earth's gravity in the collisions that turn cloud into rain: droplets overtaking one another at Stokes speeds, and rain sweeping up cloud at its fall speed"
+when = [{ q = "gravity_m_s2", ne = 9.81, rel_tolerance = 0.005 }, { config = "cm1.physics.microphysics", eq = "morrison" },
+        { config = "cm1.physics.warm_rain_rates", ne = "gravity" }]
+effect = "unmeasured; by scaling, Earth's rates are 9.81/g times the autoconversion's and (9.81/g)^0.6 times the accretion's at the world's gravity: 6.0 and 2.9 times at lunar gravity"
+state = "open"
+repair = { patch = "lab/05-factors-on-autoconversion-and-accretion", namelist = ["rain_autoconv_fac", "rain_accr_fac"], default = 1.0, scaling = "g/9.81 on the autoconversion; (g/9.81)^0.6 on the accretion", setting = "cm1.physics.warm_rain_rates" }
+action = "warn"
+note = "the factors are a scaling law from the scheme's two fall-speed exponents, which python/atmosphere/rain/warm_rain.py computes for a world; the law omits the collision efficiency's own dependence on the closing speed and collisions driven by turbulence, and the fits were made on Earth's drop spectra, so the state stays open until a sea box sizes the effect (PLAN.md, block 4, step 2); the action is a warning, since each fix enters the lab opt-in (PLAN.md) and no run has taken the factors; in the suite one column of the patched scheme keeps its bits at the defaults and scales each rate by its factor; the factors multiply the formulas that IRAIN = 0 selects, the only ones CM1's copy of the scheme takes; NSSL's rain, which the electrified build runs, keeps its own rates"
+evidence = ["notes/defect_log.md B38", "notes/cm1.md, Fall speeds", "models/cm1/README.md, the lab's patch 05"]
+
+[[entry]]
+id = "B35"
+model = "cm1"
+where = "sfclay.F (sfcmodel = 2): the convective gust in the bulk formulas, Beljaars's vconvc (g/T_s h B)^(1/3) over land and the old MM5 formula sqrt(dthv) m/s over water"
+form = "fit beyond its range"
+assumes = "a gust over water fitted on Earth, whose formula holds no gravity"
+when = [{ q = "gravity_m_s2", ne = 9.81, rel_tolerance = 0.005 }, { config = "cm1.physics.surface_layer", eq = "mm5" },
+        { config = "cm1.physics.gust_over_water", ne = "beljaars" }]
+effect = "over the lunar sea, with the air 3-4 K below the sea in virtual temperature, the formula gave a gust of 1.6-2.1 m/s and raised the wind in the bulk formulas 1.6-1.8 times, where Beljaars's form from the box's own fluxes raises it 1.1-1.2 times"
+state = "repaired"
+repair = { patch = "lab/02-beljaars-gust-over-water", switch = "gust_over_water", value = 1, default = 0, setting = "cm1.physics.gust_over_water" }
+action = "warn"
+note = "the fix enters opt-in and waits on the Earth control's test (PLAN.md, Porting: confidence, form and cost), so cm1/defaults keeps CM1's formula (physics.gust_over_water = \"mm5\") and the entry warns off Earth's gravity; Terluna's site boxes took Beljaars's gust from 28 October 2026, and a case compared with them sets it; a stable surface layer takes no gust"
+evidence = ["notes/defect_log.md B35", "models/cm1/README.md, the lab's patch 02"]
 
 [[entry]]
 id = "cm1-soil-day"
@@ -165,10 +461,11 @@ form = "unit of time"
 assumes = "layers sized for one solar day: CM1's for Earth's, patch 08's for the Moon's"
 when = [{ q = "soil_layer_ratio", outside = [0.9, 1.1] }]    # proposed; the case's top layer against 1 cm x (solar day / 1 d)^(1/2)
 effect = "the day's heat wave is resolved in too few layers or too many: patch 08's 5 cm top layer is five times CM1's own on Earth"
-state = "open"
+state = "repaired"
+repair = { patch = "lab/07-the-soils-top-layer-from-the-namelist", namelist = ["soil_dz1"], default = 0.05, scaling = "0.01 m x (solar day / 1 d)^(1/2)", setting = "cm1.diurnal.soil_top_layer_m" }
 action = "warn"
-planned = { patch = "core, after 17: the top layer from the namelist, identity default patch 08's 5 cm", setting = "cm1.diurnal.soil_top_layer_m" }
-evidence = ["models/cm1/README.md, patch 08"]
+note = "since 11 November 2026 patch 07 of the lab's CM1 series reads the top layer from the namelist as soil_dz1, whose default keeps core patch 08's 0.05 m; a case told the day's depth, 0.054 m on the Open Moon and 0.01 m on Earth, silences the entry, and one that keeps the default draws it wherever 0.05 m lies beyond a tenth of that depth; in the suite the lines that lay out the layers keep their bits at the default and double from the top layer they are told, and the entry's effect in a run is unmeasured; the layers are laid out at each start and stay out of the restart files, so a case keeps one soil_dz1 over its segments"
+evidence = ["models/cm1/README.md, patch 08 and the lab's patch 07"]
 
 [[entry]]
 id = "cm1-equinox-sun"
@@ -178,10 +475,11 @@ form = "geometry"
 assumes = "the Sun at the equinox, its declination zero"
 when = [{ field = "rotation.obliquity_deg", gt = 5.0 }, { config = "cm1.physics.sun_declination", eq = "equinox" }]   # proposed
 effect = "a case's Sun misses its season's declination, up to the obliquity: 25.19 deg on Mars"
-state = "open"
+state = "repaired"
+repair = { patch = "lab/08-the-suns-declination-from-the-namelist", namelist = ["sun_decl"], default = 0.0, scaling = "asin(sin(obliquity) sin(solar longitude)), in degrees north", setting = "cm1.physics.sun_declination" }
 action = "warn"
-planned = { patch = "core, after 17: the declination from the namelist, identity default the equinox", setting = "cm1.physics.sun_declination" }
-evidence = ["models/cm1/patches/core/05-a-solar-day-of-var19-s.patch:43", "lab/design/regeneration.md, example (c)"]
+note = "since 11 November 2026 patch 08 of the lab's CM1 series reads the declination from the namelist as sun_decl, 0 by default, and gives the Sun of core patch 05 the zenith cosine sin(lat) sin(decl) + cos(lat) cos(decl) cos(hour angle); a case that takes its season's declination (from-season, the default of cm1/defaults) silences the entry; in the suite the block that sets the Sun keeps its bits at the equinox, follows the formula to 2 parts in 10^6 and puts the Sun on the horizon at the lab's sunrise hour angle; the entry acts on RRTMG's Sun under a solar day of var19 seconds, and the model stops on a declination without it"
+evidence = ["models/cm1/patches/core/05-a-solar-day-of-var19-s.patch:43", "models/cm1/README.md, the lab's patch 08", "lab/design/regeneration.md, example (c)"]
 
 [[entry]]
 id = "exoplasim-ice-weights"
@@ -195,3 +493,16 @@ state = "repaired"
 repair = { patch = "11-ice-weights", switch = "ZICEW", default = "patch 10's constants", setting = "exoplasim.switches.ice_weights" }
 action = "warn"
 evidence = ["lab/design/regeneration.md, cross-dependency 13", "lab/tests/test_builds.py, patch 11's identity test"]
+
+[[entry]]
+id = "cm1-damping-below-convection"
+model = "cm1"
+where = "the case's Rayleigh layer, from zd = damping_base_fraction x ztop (cm1/defaults; param3 zd), beside the forcing GCM's convection at the site (python/climate/crm/gcm_site.py, convection_top and check_damping)"
+form = "geometry"
+assumes = "a damping layer that begins above the convection the forcing GCM resolves at the site, as CM1's cases on Earth begin it above the tropopause"
+when = [{ q = "cm1_damping_clearance_m", lt = 0.0 }]          # proposed (PLAN.md, Porting: confidence, form and cost; lab/design/terluna_fixes.md, row 6): the height of the Rayleigh layer's base above the GCM's first level over its convection's top, the level from which the box holds its air; -inf where the convection reaches the GCM's top level
+effect = "unmeasured: the box would relax toward its base state air that the GCM's convection reaches, beside the forcing the GCM's circulation brings there; Terluna's boxes ran clear of it, their damping from 115.5 km above the GCM's convection top at 72-73 km and its next level at 93-95 km"
+state = "bounded"
+action = "refuse"
+note = "the threshold is proposed and awaits the author's decision; python/climate/crm/gcm_site.py refuses such a case as it writes the forcing (case_inputs) and states the clearance in the case's record; on Terluna's design run at the Near-side Sea the clearance is 20.8 km, the convection's top at 73.4 km and its next level at 94.7 km in the run's own gas constant; on Earth's defaults the damping begins at 18.6 km (lab/design/terluna_fixes.md, row 6), close above a tropical tropopause of 16-17 km, so an Earth box's clearance depends on the forcing GCM's levels there; the forcing reaches the box's top whatever the clearance, and the rule bounds where the box's own damping meets it; an override of this entry lets no case through, since gcm_site.case_inputs refuses such a case as it writes the forcing, whatever the registry's checks allow"
+evidence = ["lab/design/terluna_fixes.md, row 6", "notes/cm1.md, The nudging and the convection", "python/climate/tests/test_gcm_site.py"]

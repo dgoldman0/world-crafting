@@ -1,0 +1,513 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the verification of patch 27 of the lab's ExoPlaSim series, which reads the exponent of the longwave correction's rows from the namelist (NLWCEXP, an integer from 0 to 4, 4 by default), with the exponent in the lab's off-line copy, fit tool and writer: the build of 27 patches at the default beside the stored first years of two runs with the correction on, one lunar and one of Earth; one lunar year at NLWCEXP = 0 with the off-line copy beside the model's clear-sky records; the fit tool at the exponents 0 to 4 beside the reading of the correction's form; and the tests on the repository's machine",
+ "made": "2026-12-06",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "code checks of one patch and three tools. Byte identity states that two builds computed the same numbers on two runs of one model year each; the copy test states that the model applies a table under the exponent 0 as the off-line copy does, on one lunar year. The year under rows held fixed is read for that test alone: no reading of its climate was made, and none of these runs is a statement about the Moon's or Earth's climate. Whether rows held fixed are the better form is outside this record",
+ "summary": "At the default the build of 27 patches returns both stored first years byte for byte: the lunar year of the refit run in its mean output, end restart, ice output and sea output (4 of 4 files equal, 128,180,720 bytes of output), and the year of Earth's control under its table (4 of 4 files equal, 329,626,600 bytes). Each stored year ran on a build of the first 23 patches, so the identity holds across patches 24 to 27 at their defaults. With NLWCEXP = 0 a lunar year from the same start ran to its end, and on its 60 snapshots that hold their own step's humidity (122,880 columns) the off-line copy under the exponent 0 stands 0.0024 W/m2 from the run's clear-sky net infrared at the top and 0.0010 W/m2 at the ground in the area-weighted mean, and 0.0038 W/m2 at the most among the plain and the area-weighted means over every column, land and sea, within the bound of 0.01 W/m2; the same copy under the exponent 4 stands 4.61 W/m2 from the records at the top, so the test tells the two forms apart. The fit tool at the exponents 0 to 4 returns the residuals of the form reading's record on its 30 pairs to the record's third decimal, among them 1.509 and 1.752 W/m2 at the top over land and over sea for the rows fitted on the 305.2 K state and held fixed on the 300.2 K state, and 5.962 and 6.280 W/m2 for the rows fitted on the same state under the fourth power, the table in force. The touched tests pass on the repository's machine, the run test of the patch among them",
+ "code": {
+  "tag": "[code]",
+  "commit": "e9ab8097eddaf90599613b6e9d1f6d9e88f6f333",
+  "what": "the lab at this commit of the branch lab-longwave-exponent, sent to the compute machine as branches/lab-longwave-exponent and tested on the laptop in its worktree; the commit that adds this record changes documents and the wording of one test's description beside it",
+  "patch": {
+   "name": "27-longwave-exponent.patch",
+   "sha256": "8eaba4426d573e60513638c18d1bc47f6dc453ed4ad3dd3eff7dd35a4ffc9841"
+  },
+  "radmod_f90_of_the_series_sha256": "0c57ca8d8bb3f81e76e70b55a5bc50b53c54f454ade5fcfb4ade48386d8b09a2",
+  "series_sources_equal_expected_series": true
+ },
+ "builds": {
+  "tag": "[code]",
+  "of_this_work": {
+   "moon_l15": {
+    "key": "95cf55a571f4e73a408dd85b307f6b44e776e914388c1c36f7d9e8260716db18",
+    "folder": "store/builds/exoplasim-95cf55a571f4e73a",
+    "patches": 27,
+    "grid": {
+     "levels": 15,
+     "precision": 8,
+     "ranks": 4,
+     "resolution": "T21"
+    },
+    "compile_seconds": 16.0,
+    "executable_sha256": "a2d22233ee55c5d22e73d5c4e889d83bab39536c72cf32c5ed9c09153d787c9c",
+    "gfortran": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+   },
+   "earth_l10": {
+    "key": "aa4c0d9504c05caa15da575ac69d9bacfcf5a2cb2dca91b25c33cc5308322dad",
+    "folder": "store/builds/exoplasim-aa4c0d9504c05caa",
+    "patches": 27,
+    "grid": {
+     "levels": 10,
+     "precision": 8,
+     "ranks": 4,
+     "resolution": "T21"
+    },
+    "compile_seconds": 15.8,
+    "executable_sha256": "30e1bb2a685e83dc2bd68720a946a67edbdf3c799b55135a7b96e29ad6103afd",
+    "gfortran": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+   }
+  },
+  "of_the_stored_runs": {
+   "moon": {
+    "key": "61b9513fa4fc3c4377b8f0fa62594d5a7f46688864e881456331ad0c0f37ae98",
+    "folder": "store/builds/exoplasim-61b9513fa4fc3c43",
+    "patches": 23,
+    "last_patch": "23-damping-times-by-sidereal-day.patch",
+    "grid": {
+     "levels": 15,
+     "precision": 8,
+     "ranks": 4,
+     "resolution": "T21"
+    },
+    "made": "2026-11-30T16:38:46+00:00",
+    "executable_sha256": "0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08",
+    "executable_sha256_of_the_record": "0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08",
+    "gfortran": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+   },
+   "earth": {
+    "key": "3f9c2fe89d01ee5c6859d08bfa4468be3de64e7f5d6240501524d0a8a1b8aa13",
+    "folder": "store/builds/exoplasim-3f9c2fe89d01ee5c",
+    "patches": 23,
+    "last_patch": "23-damping-times-by-sidereal-day.patch",
+    "grid": {
+     "levels": 10,
+     "precision": 8,
+     "ranks": 4,
+     "resolution": "T21"
+    },
+    "made": "2026-11-30T16:37:35+00:00",
+    "executable_sha256": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e",
+    "executable_sha256_of_the_record": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e",
+    "gfortran": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+   }
+  },
+  "note": "each stored run ran on a build of the first 23 patches of the series, so each identity below holds between that build and the build of 27 patches: patches 24 to 27 at their defaults. No build of 26 patches ran these years; the builds of 26 and of 27 patches are set side by side in lab/tests/test_longwave_exponent.py, on two days of Earth's control"
+ },
+ "default_byte_for_byte": {
+  "tag": "[code]",
+  "what": "one model year on 4 processes from the stored run's own start, its input files copied and held to the hashes of that run's preparation, radmod_namelist stating no NLWCEXP; the mean output, the end restart, the ice output and the sea output by sha256 beside the stored first year",
+  "moon": {
+   "run": "year 1 of the refit run again (lab/validation/lunar_refit_run.json): the lunar baseline configuration at T21 on fifteen levels from Terluna's year-49 state, 17,160 steps, under the table of the power lay-out (lwcorr.dat b91b1c39...0fa5), NLWCORR = 1",
+   "stored": "agents/lunar_refit/runs/refit",
+   "folder": "agents/longwave_exponent/runs/moon_default",
+   "input_files": 24,
+   "wall_s": 171.73,
+   "stored_wall_s": 172.17,
+   "files": {
+    "plasim_output": {
+     "bytes": 128180720,
+     "sha256": "c346b971863bfa629e7d91bc99bc73f59beae73e0ae0cabb2a3046fdb83381fc",
+     "stored_file": "MOST.00001",
+     "stored_bytes": 128180720,
+     "stored_sha256": "c346b971863bfa629e7d91bc99bc73f59beae73e0ae0cabb2a3046fdb83381fc",
+     "equal": true
+    },
+    "plasim_status": {
+     "bytes": 8445340,
+     "sha256": "ae783e7ab9d6297741b1c920331ebfbba82f2d2baf11ca1121dca58ee8658acd",
+     "stored_file": "MOST_REST.00001",
+     "stored_bytes": 8445340,
+     "stored_sha256": "ae783e7ab9d6297741b1c920331ebfbba82f2d2baf11ca1121dca58ee8658acd",
+     "equal": true
+    },
+    "ice_output": {
+     "bytes": 105999360,
+     "sha256": "cd27bb9c56ab80dc22dafe5373ea616cf439b49c1009229858a989fe1a9a2189",
+     "stored_file": "MOST_ICE.00001",
+     "stored_bytes": 105999360,
+     "stored_sha256": "cd27bb9c56ab80dc22dafe5373ea616cf439b49c1009229858a989fe1a9a2189",
+     "equal": true
+    },
+    "ocean_output": {
+     "bytes": 44166400,
+     "sha256": "6afc9c95ca61e27072342b2691312b046c2729cb9bd14d7811b26f10e00906ae",
+     "stored_file": "MOST_OCEAN.00001",
+     "stored_bytes": 44166400,
+     "stored_sha256": "6afc9c95ca61e27072342b2691312b046c2729cb9bd14d7811b26f10e00906ae",
+     "equal": true
+    }
+   },
+   "byte_for_byte": true
+  },
+  "earth": {
+   "run": "year 1 of the fixed-sea Kuo run under the Earth table again (lab/validation/earth_longwave_fit.json): Earth's control at T21 on ten levels from a cold start, 17,520 steps, lwcorr.dat 82f54a27...1887, NLWCORR = 1",
+   "stored": "agents/earth_longwave_fit/runs/earth_fixed_kuo_lwcorr",
+   "folder": "agents/longwave_exponent/runs/earth_default",
+   "input_files": 34,
+   "wall_s": 98.02,
+   "stored_wall_s": 98.48,
+   "files": {
+    "plasim_output": {
+     "bytes": 329626600,
+     "sha256": "115fbf7d5d239988fbbf21da2fdace29750b098ec4e630d38d731295528e7f55",
+     "stored_file": "MOST.00001",
+     "stored_bytes": 329626600,
+     "stored_sha256": "115fbf7d5d239988fbbf21da2fdace29750b098ec4e630d38d731295528e7f55",
+     "equal": true
+    },
+    "plasim_status": {
+     "bytes": 7116300,
+     "sha256": "755e54fc6751f5c261fecb552154d1308058298ef93d1e43b7ec7e2ae754f39b",
+     "stored_file": "MOST_REST.00001",
+     "stored_bytes": 7116300,
+     "stored_sha256": "755e54fc6751f5c261fecb552154d1308058298ef93d1e43b7ec7e2ae754f39b",
+     "equal": true
+    },
+    "ice_output": {
+     "bytes": 108372480,
+     "sha256": "c1d86befe3a6a77a3faf51c0287eb7dad3bb2895be4c3d499e5feab3e80b5d00",
+     "stored_file": "MOST_ICE.00001",
+     "stored_bytes": 108372480,
+     "stored_sha256": "c1d86befe3a6a77a3faf51c0287eb7dad3bb2895be4c3d499e5feab3e80b5d00",
+     "equal": true
+    },
+    "ocean_output": {
+     "bytes": 45155200,
+     "sha256": "c35c0c28a5db418bf6f4825d9af3bbdfe002a47a5fa0c11a6c8ec30348dcec00",
+     "stored_file": "MOST_OCEAN.00001",
+     "stored_bytes": 45155200,
+     "stored_sha256": "c35c0c28a5db418bf6f4825d9af3bbdfe002a47a5fa0c11a6c8ec30348dcec00",
+     "equal": true
+    }
+   },
+   "byte_for_byte": true
+  },
+  "holds": true
+ },
+ "model_against_the_copy_at_0": {
+  "tag": "[code; calc]",
+  "run": {
+   "what": "the lunar year above once more with two changes: NLWCEXP = 0 in radmod_namelist, and hourly snapshots as the refit run's year 30 wrote them (NSNAPSHOT 1, NSTPS 2)",
+   "folder": "agents/longwave_exponent/runs/moon_fixed_hourly",
+   "changes": {
+    "radmod_namelist": {
+     "only_in_the_source": [],
+     "only_in_the_copy": [
+      " NLWCEXP = 0"
+     ]
+    },
+    "plasim_namelist": {
+     "only_in_the_source": [
+      " NSNAPSHOT = 0",
+      " NSTPS = 480"
+     ],
+     "only_in_the_copy": [
+      " NSNAPSHOT = 1",
+      " NSTPS = 2"
+     ]
+    }
+   },
+   "wall_s": 181.83,
+   "files": {
+    "plasim_output": {
+     "bytes": 128180720,
+     "sha256": "e45fd0459851951613faa64a7dfbbdd53c621889c749871e534f2fa63e6a080b"
+    },
+    "plasim_status": {
+     "bytes": 8445340,
+     "sha256": "707208a9955e7c5e2e8da4aa136ac313a9517f007df1869354ed4a3030238374"
+    },
+    "ice_output": {
+     "bytes": 105999360,
+     "sha256": "9326a133e6616bfc3689b1afd5b06ce3cfdbc6cbc861deb2a7b683a56430e759"
+    },
+    "ocean_output": {
+     "bytes": 44166400,
+     "sha256": "11e03315ab55818b1fac324ced559317109d9a16618dcc56a0c3575c80794730"
+    },
+    "plasim_snapshot": {
+     "bytes": 15668666960,
+     "sha256": "2a83f707514d07fdff50141996b14c52064c5092b3e928b80cb0607d2347dd96"
+    }
+   }
+  },
+  "copy": {
+   "what": "plasim_longwave.clear_sky with the run's own table and the run's exponent, read from its namelist, on the snapshots that hold their own step's humidity, less the run's clear-sky net infrared at the top (code 104) and at the ground (code 102); area-weighted means and root mean squares by column, W/m2",
+   "exponent_of_the_run": 0,
+   "snapshots": 60,
+   "columns": 122880,
+   "snapshots_in_file": 8580,
+   "start_step": 3792936,
+   "surface_temperature_k": {
+    "mean": 300.037,
+    "lowest": 289.853,
+    "highest": 310.536
+   },
+   "records_less_copy": {
+    "all": {
+     "top": -0.0024,
+     "ground": -0.001,
+     "top_rms": 0.083,
+     "ground_rms": 0.024,
+     "top_largest": 4.641
+    },
+    "land": {
+     "top": -0.0033,
+     "ground": -0.0011,
+     "top_rms": 0.081,
+     "ground_rms": 0.023,
+     "top_largest": 4.641
+    },
+    "sea": {
+     "top": -0.0009,
+     "ground": -0.0009,
+     "top_rms": 0.087,
+     "ground_rms": 0.026,
+     "top_largest": 2.214
+    }
+   },
+   "bound_w_m2": 0.01,
+   "largest_mean_w_m2": 0.0038,
+   "within_the_bound": true,
+   "seconds": 2.7
+  },
+  "what_the_test_tells_apart": {
+   "the_tables_sum_w_m2": {
+    "fixed": 1.672,
+    "fourth_power": -2.931
+   },
+   "with_the_exponent_4": {
+    "all": {
+     "top": -4.606,
+     "ground": -0.001,
+     "top_rms": 4.697,
+     "ground_rms": 0.024
+    },
+    "land": {
+     "top": -4.656,
+     "ground": -0.001,
+     "top_rms": 4.758,
+     "ground_rms": 0.023
+    },
+    "sea": {
+     "top": -4.524,
+     "ground": -0.001,
+     "top_rms": 4.569,
+     "ground_rms": 0.026
+    }
+   },
+   "without_the_table": {
+    "all": {
+     "top": -1.675,
+     "ground": -0.001,
+     "top_rms": 1.686,
+     "ground_rms": 0.024
+    },
+    "land": {
+     "top": -1.727,
+     "ground": -0.001,
+     "top_rms": 1.729,
+     "ground_rms": 0.023
+    },
+    "sea": {
+     "top": -1.591,
+     "ground": -0.001,
+     "top_rms": 1.592,
+     "ground_rms": 0.026
+    }
+   }
+  },
+  "table_ground_terms": {
+   "land": 0.0,
+   "sea": 0.0
+  }
+ },
+ "tool_against_the_form_reading": {
+  "tag": "[calc]",
+  "where": "the laptop",
+  "what": "longwave_fit.fit and residual at the exponents 0 to 4 on the stored columns of three lunar states, the ground's error joined to the lowest layer's, beside the record's residuals; W/m2",
+  "record": {
+   "path": "lab/validation/longwave_correction_form.json",
+   "sha256": "7083cb9f551b3934719dc314087070c3a1b5515a0334998e82b73457c4afe593"
+  },
+  "columns": {
+   "base": {
+    "file": "agents/correction_form/out/columns_base.npz",
+    "sha256": "c729b0718eb5c6cd521335b4106c47b8e590099656ca521f969e48637ef61ec3",
+    "columns": 122880
+   },
+   "held": {
+    "file": "agents/correction_form/out/columns_held.npz",
+    "sha256": "7378e59b0b2eb8df072af63eb91903d3a96862123889e11aa9bdcdf7c1be3792",
+    "columns": 122880
+   },
+   "refit": {
+    "file": "agents/correction_form/out/columns_refit.npz",
+    "sha256": "52aba20ee1ea1b81ccfe855d7c8437156abca2cbd835751cb39bb5e62302522e",
+    "columns": 122880
+   }
+  },
+  "pinned": {
+   "what": "the rows fitted on the 305.2 K state, applied to the 300.2 K state: the mean residual at the top over land and over sea",
+   "rows_held_fixed": {
+    "land": {
+     "tool": 1.509,
+     "record": 1.509,
+     "difference": 0.0
+    },
+    "sea": {
+     "tool": 1.752,
+     "record": 1.752,
+     "difference": 0.0
+    }
+   },
+   "rows_scaled_with_the_fourth_power": {
+    "land": {
+     "tool": 5.962,
+     "record": 5.962,
+     "difference": 0.0
+    },
+    "sea": {
+     "tool": 6.28,
+     "record": 6.28,
+     "difference": 0.0
+    }
+   }
+  },
+  "pairs_compared": 30,
+  "largest_difference_from_the_record_w_m2": {
+   "at_the_top": 0.0,
+   "by_layer": 0.0
+  },
+  "modules_sha256": {
+   "plasim_longwave.py": "c01bb9a60af20c8ae78d55d8cdc31213c4a31f07795678df35df740c93c43b3b",
+   "longwave_fit.py": "5dfbf8fb11ffbb9ba2f09113f4d990b2b90f1478091311b3c89b676d86434eed"
+  },
+  "seconds": 11.5
+ },
+ "tests_on_the_laptop": {
+  "tag": "[code]",
+  "what": "the tests the change touches, run on the repository's machine at the commit of this record's code with the lab's environment; the whole suite was left for the compute machine, where it had yet to run when this record was made",
+  "commit": "e9ab8097eddaf90599613b6e9d1f6d9e88f6f333",
+  "compilers": "gfortran 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1), Open MPI 4.1.6",
+  "calls": [
+   {
+    "files": [
+     "python/climate/tests/test_longwave_exponent.py"
+    ],
+    "passed": 5,
+    "skipped": 0,
+    "seconds": 1.1,
+    "holds": "the patch from its sources; lw_correction compiled alone under ExoPlaSim's flags, in double and in single precision, digit for digit at the default beside the routine before the patch, and within 1e-11 W/m2 of the off-line copy at each exponent from 0 to 4"
+   },
+   {
+    "files": [
+     "python/climate/tests/test_plasim_longwave.py",
+     "python/climate/tests/test_longwave_state.py",
+     "python/climate/tests/test_longwave_fit.py",
+     "python/climate/tests/test_longwave_fixture.py"
+    ],
+    "passed": 82,
+    "skipped": 1,
+    "seconds": 1.2,
+    "holds": "the copy, the reader of a run's state and the fit tool at the exponents 0 to 4; skipped: the reference pass, which runs where the correlated-k table stands in the tool's cache, with the fit at 0 that this change adds to it"
+   },
+   {
+    "files": [
+     "python/climate/tests/test_cold_cloud_factors.py"
+    ],
+    "passed": 3,
+    "skipped": 0,
+    "seconds": 0.3,
+    "holds": "patch 26's sources as they were, read at its own point of the series"
+   },
+   {
+    "files": [
+     "lab/tests/test_longwave_calibration.py",
+     "lab/tests/test_exoplasim_files.py",
+     "lab/tests/test_spec.py",
+     "lab/tests/test_registry.py"
+    ],
+    "passed": 196,
+    "skipped": 0,
+    "seconds": 4.4,
+    "holds": "the writer's entry at 0 to 3, its absence at 4 and with the correction off, the refusal before patch 27, the files of a run at 4 equal to those of the series of 26, the calibration's exponent, the registry's entry, and the fit under rows held fixed beside the form reading's record"
+   },
+   {
+    "files": [
+     "lab/tests/test_longwave_exponent.py"
+    ],
+    "passed": 1,
+    "skipped": 0,
+    "seconds": 31.1,
+    "holds": "Earth's control on two processes with the correction on, two days from a state spun up for ten: the builds of 26 and of 27 patches byte for byte in output and restart, the exponent unstated and stated as 4; under rows held fixed the first step's net infrared at the top below the uncorrected step's by each column's rows' sum within 0.001 W/m2; an exponent of 5 or of -1 stopping the run with the patch's message. Both builds stood in the laptop's store: the build of 26 patches since 2026-11-30, and the build of 27 (key 9a057ed6db193ebb, compiled in 24.9 s) from this test's first run of the day, which took 57 s"
+   },
+   {
+    "files": [
+     "models/check_patches.sh"
+    ],
+    "passed": 23,
+    "skipped": 0,
+    "seconds": null,
+    "holds": "exit 0, 23 lines of ok: the pins, the series of 27 on the pinned ExoPlaSim archive with its expected sources, and the CM1 and SWAN series as before"
+   }
+  ]
+ },
+ "costs": {
+  "tag": "[code]",
+  "jobs": {
+   "two builds": "16.0 and 15.8 s of compiling",
+   "the lunar year at the default": "171.73 s on 4 processes (the stored year: 172.17 s)",
+   "the year of Earth's control at the default": "98.02 s on 4 processes (the stored year: 98.48 s)",
+   "the lunar year at NLWCEXP = 0 with hourly snapshots": "181.83 s on 4 processes",
+   "the copy test": "2.7 s on one process",
+   "the fit tool beside the form record, on the laptop": "11.5 s on one process"
+  },
+  "machine_time": "8.1 minutes of wall time on the compute machine in the builds and the three runs, 0.51 process-hours, besides the hashing of the outputs and the copy test; the approval was for about 9 minutes",
+  "disk": "16 GB written: the run folders of the two years at the default hold 291 MB and 471 MB, and the folder of the year with snapshots 15 GB, of which the snapshot file 15.67 GB; 771 GB stood free after the last run, of 787 GB before the first; the approval was for 15 GB, the size the sizing gave the snapshots",
+  "load": "0.43, 0.25, 0.14 of 32 before the runs, 4.27, 3.33, 1.71 after the last"
+ },
+ "limits": [
+  "each identity at the default is one model year of one configuration, set beside a year stored from a build of 23 patches: it holds for patches 24 to 27 together at their defaults on these two runs; the builds of 26 and of 27 patches are compared directly on two days of Earth's control on the laptop alone",
+  "the copy test reads the mean over land and over sea at the top and at the ground on 60 snapshots of one lunar year at T21 on fifteen levels; by column the copy stands 0.083 W/m2 root mean square from code 104 and 0.024 W/m2 from code 102, beside 0.098 and 0.006 W/m2 on the snapshots of `base` (lab/validation/longwave_fit_tool.json)",
+  "the table of that year gives the ground no term (0.0 and 0.0 W/m2), so in the model the ground's term under the exponent 0 is tested by the laptop's run test and the routine compiled alone, and the reader's inversion of code 107 under an exponent other than 4 by its unit tests",
+  "the exponents 1 to 3 ran in the routine compiled alone and in the tools; the model ran at 0 and 4",
+  "the year under rows held fixed is one year from a state that formed under the fourth power; its climate was left unread, and what rows held fixed do to the upper air, the cloud and the surface takes the runs that section 25 of lab/design/gap_series.md proposes",
+  "the whole check suite had yet to run on the compute machine when this record was made"
+ ],
+ "noticed": [
+  "the stored runs' executables are builds of the first 23 patches (keys 61b9513fa4fc3c43 on fifteen levels and 3f9c2fe89d01ee5c on ten), where the sizing in section 25 of lab/design/gap_series.md set the build of 27 beside the build of 26: the identity is stated against the builds the stored years ran on",
+  "the lunar run's folder now holds the main namelist of its year 30, with snapshots, so year 1 was repeated with the namelist it kept for its years 1 to 29, whose hash its preparation logged",
+  "a table whose reference temperature is 0 K stops the model on the division at every exponent, as before the patch, since the routine forms each ratio before its power; the writer's table accepts such a row",
+  "the reader of a run's state read the correction's ground term in code 107 as a fourth power whatever the run's exponent; it now inverts the term under the run's own, which a test at 0 to 3 showed failing beforehand"
+ ],
+ "raw_output": {
+  "where": "agents/longwave_exponent/runs on the compute machine: moon_default, earth_default and moon_fixed_hourly, each with its inputs, its output files under the model's own names, run.log, run.err and time.txt; nothing was deleted there, and the stored runs were read in place",
+  "snapshot": "runs/moon_fixed_hourly/plasim_snapshot, 15,668,666,960 bytes, sha256 2a83f707514d07fdff50141996b14c52064c5092b3e928b80cb0607d2347dd96"
+ },
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "checkout": "the lab at e9ab8097eddaf90599613b6e9d1f6d9e88f6f333, sent to branches/lab-longwave-exponent at 2026-12-06T15:48:56Z",
+  "load_before": "10:51:37 up 6 days,  2:08,  1 user,  load average: 0.43, 0.25, 0.14",
+  "driver": [
+   "2026-12-06T15:51:37Z driver started, pid 1285093; load 0.43 0.25 0.14",
+   "2026-12-06T15:51:37Z moon_default: starts on store/builds/exoplasim-95cf55a571f4e73a/exoplasim/plasim/run/most_plasim_t21_l15_p4.x; load 0.43 0.25 0.14",
+   "2026-12-06T15:54:29Z moon_default: exit 0; wall 171.73 s, user 682.81 s, sys 1.04 s, max 38264 KB; load 3.89 1.93 0.81; 291M in the folder, 786 GB free",
+   "2026-12-06T15:54:29Z earth_default: starts on store/builds/exoplasim-aa4c0d9504c05caa/exoplasim/plasim/run/most_plasim_t21_l10_p4.x; load 3.89 1.93 0.81",
+   "2026-12-06T15:56:07Z earth_default: exit 0; wall 98.02 s, user 388.45 s, sys 0.88 s, max 35388 KB; load 4.02 2.55 1.15; 471M in the folder, 786 GB free",
+   "2026-12-06T15:56:08Z moon_fixed_hourly: starts on store/builds/exoplasim-95cf55a571f4e73a/exoplasim/plasim/run/most_plasim_t21_l15_p4.x; load 4.02 2.55 1.15",
+   "2026-12-06T15:59:10Z moon_fixed_hourly: exit 0; wall 181.83 s, user 716.95 s, sys 8.74 s, max 37984 KB; load 4.27 3.33 1.71; 15G in the folder, 771 GB free",
+   "2026-12-06T15:59:17Z finished; 771 GB free"
+  ],
+  "scripts_sha256": {
+   "build.py": "8c07fd306dfad4983a440709fb41be39a992994cd5e82d8575c66e88b519162c",
+   "copy_test.py": "485e7c9027e1fa66000c5d0d0052246d658834d650d9b8eb33464aedcee0a29b",
+   "make_record.py": "23ed58324b88773b218244ce59c1f2f25ae7794f9598e6b297434b04e57f37b4",
+   "prepare.py": "fe04a5f622e889d8f4edfc093b7608df96ea837d150097543e5720dafcb66c13",
+   "run_all.sh": "4d51fb0672ff4186721284c274696ce9cf402d7fb52d38c4c5b6b6d9a43f039f",
+   "stored_builds.py": "bbe329da908f9c15e03b63c963421966d96c826193cf264c8f3aaed5af4f4239",
+   "tool_against_the_form_record.py": "5d7a300da47817069250b676e06a3d0d6132d22aab7e2b7d3ddb9d832725356c"
+  }
+ },
+ "full_record": {
+  "where": "agents/longwave_exponent/ on the research drive, on the compute machine and, but for the run folders, on the laptop: scripts/, logs/ and out/ (builds.json, prepare.json, moon_fixed_copy_test.json, tool_against_the_form_record.json, stored_builds.json)",
+  "sha256": {
+   "builds.json": "53db1cbeeaa30767b7a81f832cf287c0baf83ed972110c1f5a21ebca696824a0",
+   "prepare.json": "94b1806727ec301f56608b1efb9ceb5ba456c4712295ff779e7ebb2b7888029d",
+   "moon_fixed_copy_test.json": "71043d9591475c4148c8ac61bfcab2778233f8e7e233dd9259597aecc265f7da",
+   "tool_against_the_form_record.json": "c2bd1532ecf87e599f1e45f739e48af56a695e9fd72472b448d9d1ee4b9b9ddb",
+   "stored_builds.json": "f21fd24a09be9a5878f46529e76074eaae2c0777b49866a33946a82f187881d3"
+  }
+ }
+}

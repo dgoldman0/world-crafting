@@ -12,13 +12,113 @@ changed parameter makes stale. A fit also records the states it was fitted on, a
 each run that uses it.
 
 **State (2026-10-19): plan stages 1 and 2 passed; the waterworld study planned as stages 9 to 13, with stage 9
-under way.**
+under way. Since 2026-11-18 the thin path of stages 3, 4, 6 and 7 builds CM1, writes a forced site box's case, checks
+it against the registry and runs it in segments under the lab's own bookkeeping ([design/plan.md](design/plan.md)).
+Since 3 December 2026 the same commands write and run an idealized case beside the thin path, dry air over a
+two-dimensional ridge at any gravity ([design/terrain.md](design/terrain.md)). Since 10 December 2026 they write and
+run a second idealized kind, a periodic box in radiative-convective equilibrium over a sea of fixed temperature
+under a fixed Sun, with Morrison's or stock NSSL's microphysics and the ice switches of patches 14 and 15
+(`worldlab/cm1_rce.py`), and `worldlab/cm1_rce_read.py` reads such a run's window, its equilibrium and its cold cloud; `tools/rce_chain.py` runs a study's boxes one at a time under their rules' gates, from a plan that holds the decisions on record.**
+
+The commands, from the repository's root, with the lab's Python environment (`lab/local.toml`, `[roots] env`):
+
+```sh
+PYTHONPATH=lab:python <env>/bin/python -m worldlab plan open-moon-couplings              # boxes, keys, cost, checks
+PYTHONPATH=lab:python <env>/bin/python -m worldlab build open-moon-couplings sea_imposed  # its CM1 build
+PYTHONPATH=lab:python <env>/bin/python -m worldlab case open-moon-couplings sea_imposed   # its case
+PYTHONPATH=lab:python <env>/bin/python -m worldlab run open-moon-couplings sea_imposed --segments 1   # a model day
+PYTHONPATH=lab:python <env>/bin/python -m worldlab status open-moon-couplings sea_imposed
+```
+
+`plan ridge-similarity` lists the ridge study's seven cases in the same way, and its `build`, `case` and `run` take a
+case's name as above. `run` resumes from the run's last recorded segment and takes `--override ID=justification` for a registry entry that
+stops it; `stop` ends a run after the segment under way, and `read` gives a box's rain and ascent over solar days.
+
+The gas tables of the reference radiation, on which every fitted longwave correction rests, are a standing product
+of the toolkit since 6 December 2026 ([design/architecture.md](design/architecture.md), "Calibrations, envelopes and
+loops"):
+
+```sh
+PYTHONPATH=lab:python <env>/bin/python -m worldlab tables                  # the key, the range, the cost of a build
+PYTHONPATH=lab:python <env>/bin/python -m worldlab tables build            # the routine nodes, filed in the store
+PYTHONPATH=lab:python <env>/bin/python -m worldlab tables build --nodes every [--adopt FOLDER]
+```
+
+The curved-air table that patch 07 reads is a product of the toolkit too, since 10 December 2026
+([design/curved_air.md](design/curved_air.md)): the lab solves a scenario's upper air, computes its ledger and
+files it in the store, and the case writer's caller takes its terms on a run's levels
+(`worldlab.curved_air.ledger`):
+
+```sh
+PYTHONPATH=lab:python <env>/bin/python -m worldlab.curved_air show moon/open-moon --ts 301    # the plan and the key
+PYTHONPATH=lab:python <env>/bin/python -m worldlab.curved_air build moon/open-moon --ts 301 --processes 6
+```
+
+A fit names the product it reads (`python -m climate.gcm.longwave_fit ... --tables STORE/products/gas-tables/KEY`)
+and states its key; a column beyond the tables' range, 0.1 Pa to 3.2 × 10⁵ Pa, 100 to 375 K and water fractions up
+to 0.5, is refused unless the fit is told to hold the bound's value, with a justification that its product keeps.
 
 Following Terluna's comparison of CM1 boxes with the GCM, stage 3 forces CM1 through the whole column, holding the
 air to the GCM's only above the GCM's convection, and the ExoPlaSim runs of stages 8 and 12 gain level sets and a
 convection setting ([design/plan.md](design/plan.md), stage 3 and "The GCM's convection, boundary layer and
 levels"). The repository's root README lists the findings beside the paper's passages they change ("Where current
 understanding differs from the paper").
+
+## A compute machine
+
+The heavy runs can go to a second machine that holds no version control. It keeps a copy of the lab's code at one
+commit, which `lab/tools/send_checkout.sh <destination> [commit]` sends from the repository: the commit's tracked
+files, made equal to the commit at each sending, with `checkout.json` beside them naming it. The rest is the
+machine's own, and a sending leaves it as it is: the pinned archives in `upstream/` (`models/pins.sha256`), the
+tools' inputs, the Python environment built from [requirements.txt](requirements.txt), in which ExoPlaSim's first
+`Model` call writes the compile files for that machine's compilers, its store, and its `lab/local.toml`, whose roots
+name those folders and whose budget states its threads, disk and load. Its `terluna` and `terluna-drive` roots name
+read-only copies of the Terluna files that the tests and runs read.
+
+A build's key holds its toolchain, so each machine compiles its own builds, a case's key follows its build's, and
+the runs of one comparison share one machine. A finished run's record and reduced readings come back to the
+repository's machine, and its raw output stays where it ran.
+
+The builds and checks of a branch under work run there too, which leaves the repository's machine Git, the editing
+and the records. `lab/tools/check_there.sh <destination> [commit] [name]` sends a commit to a code folder of its
+own, `branches/<name>/` beside the main copy, hard-links the machine's own files into it from the main copy, runs
+`make check` there with the machine's Python environment and a temporary folder on its drive, and returns the
+checks' status with the end of their log. One code folder serves a branch across its commits, and several branches
+keep several folders, each at the commit last sent; their checks run one at a time, since they share the store.
+
+**State (2026-11-30):** the first such machine, a Ryzen AI Max+ 395 with gfortran 15.2.0 and Open MPI 5.0.10, holds
+the lab at `c514b4c`. `make check` passes there, 19 patch checks and 1,090 tests in under seven minutes, with four
+skipped, two for want of mpmath and PyRADS as on the laptop and two that then passed once CM1 was built there
+(111 s). The same suite passes on the laptop under gfortran 13.3.0. The second compiler found two identity tests
+that held to the vectoriser's choice of `exp` and to the sign of a zero, and both now state what they hold
+(`models/exoplasim/README.md`, patch 14; `models/cm1/README.md`, patch 04's limits).
+
+A profiling round of the same day timed single runs there, each alone on the machine
+([validation/compute_machine_profile.json](validation/compute_machine_profile.json)). One lunar day of the GCM,
+1,430 steps from Terluna's restart of the turned design run, took 26.7 s on 2 processes, 14.8 s on 4, 8.6 s on 8 and
+6.2 s on 16, where the laptop took 51.9 s on 2, so that a model year of 12 lunar days passes in 3.0 minutes on 4
+processes and in 1.2 on 16. The first model day of the coupling study's sea box took 45.8 s on 4 threads, 29.9 s on
+8 and 40.6 s on 16, against the 122 s of the laptop's estimate on 4, and a box of 118 model days then takes about
+1.5 hours on 4 threads and 1.0 on 8. From these timings a box alone runs on 8 threads, boxes side by side on 4 each,
+and a single GCM run on 16 processes. Four GCM runs of 4 processes each, side by side, then took 199–222 s a model
+year against 177 s for one alone (the twin runs for A14 and A15,
+[validation/twin_runs_a14_a15.json](validation/twin_runs_a14_a15.json)). Four CM1 boxes side by side on 4 threads
+each took 65 to 71 s for their first model day, against the 45.8 s of a box alone, and 2.6 to 2.8 hours for their
+118 days beside other sessions' GCM runs, and a fifth on 8 threads took 1.4 hours (the coupling test,
+[validation/coupling_boxes.json](validation/coupling_boxes.json)). Through those runs the processor stood at 95 to
+96 °C, from the second minute to the last, with the SSD below 40 °C. The raining box on a 2 km grid, 96 × 96
+columns at a third of the step, later took 545 s for its first model day on 16 threads and 510 to 894 s a day over
+its first 15 (the fine-grid test, [validation/fine_grid_box.json](validation/fine_grid_box.json)).
+
+Two findings on repetition came with the timings. The GCM repeats bit for bit at one process count and parts between
+counts: its surface temperature agrees for about nine Earth days and then differs by 4–6 K at single points, while
+the lunar day's global means stay within 0.02 K and 1.6% of rain, so the runs of one comparison share one process
+count as they share one machine. CM1 wrote the same bytes on 4 threads, on 8 and on 16 with each thread bound to a
+core, whereas two runs on 16 unbound threads parted from those and from each other within the first six model hours,
+and a second run on 8 threads kept the state and differed in one clear-sky diagnostic of the radiation
+(`notes/defect_log.md`, A6). The cause was found the same day in CM1's longwave driver, whose threaded loop shares
+three variables that each column sets for itself, and patch 13 of the lab's CM1 series removes it: with the patch
+the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models/cm1/README.md`, patch 13).
 
 ## Reading order
 
@@ -31,12 +131,30 @@ understanding differs from the paper").
 | [design/plan.md](design/plan.md) | The stages that build the lab, each with its acceptance check and its state |
 | [design/waterworlds.md](design/waterworlds.md) | The flagship study: low-gravity waterworlds after Arnscheidt, Wordsworth and Ding (2019), in steam, in Gaean air and with protection where needed |
 | [design/terluna_fixes.md](design/terluna_fixes.md) | Terluna's fixes of October and November weighed for the lab: each one's general form, the worlds where it holds and where it is untested, one component or several, and its cost |
+| [design/gap_series.md](design/gap_series.md) | The gap between ExoPlaSim and CM1, whose closing moved here from Terluna on 9 November 2026: a proposed series on Earth, an all-ocean twin of the Moon and the Moon that separates its causes, Earth first; sections 41–46 follow the full-light Open Moon climate, cloud phase and transport trials, and reopen MITgcm for the basin-resolved sea comparison |
+| [design/array.md](design/array.md) | The orbital shield array: a handoff proposing an NPU-assisted search of its designs, checked against Terluna's records and the vendor's pages; Terluna's array as it stands; and the lab's line of work in four steps, the core's port, its generalisation to any world, its coupling to the climate and the search, with the state the first leaves (its benchmark in [validation/flexible_benchmark.json](validation/flexible_benchmark.json)) |
+| [design/terrain.md](design/terrain.md) | The terrain study, proposed on 3 December 2026: how air that meets a ridge, a scarp or a rise in the land moves under low gravity; the similarity argument and what breaks it; a first reading of N h / U for lunar relief of 1 to 8 km from the forcing GCM run's winds and stability ([validation/terrain_regimes.json](validation/terrain_regimes.json)), and an hourly reading from one repeated year of the lab's own lunar run, whose 71-hour means hid an eighth to a fifth of the median wind ([validation/terrain_regimes_hourly.json](validation/terrain_regimes_hourly.json)); the study in three stages, a dry ridge beside its scaled Earth twin, the same ridge with moisture, and real lunar relief, each with its marks; the first stage's software; and its sizing, 29 minutes a case on one thread ([validation/terrain_ridge_sizing.json](validation/terrain_ridge_sizing.json)) |
+| [design/target_stage.md](design/target_stage.md) | The target stage, as accepted on 6 December 2026 and still unbuilt: a lock found within one run whose knob the stage corrects after each model year from that year's energy balance, with the store's yearly series and restart states as its history, bounds on the knob, a calibration fitted on a world held at the target, and its cost stated before the start; [design/architecture.md](design/architecture.md) keeps the accepted secant search until then |
+| [design/real_world_checks.md](design/real_world_checks.md) | Real-world checks beyond Earth, a reading study of 6 December 2026 with its decisions open: Titan and Mars weighed as checks against measured climate, by component, by the data and their terms of access, and by candidate checks with their cost; neither tests the ensemble's climate as the Earth control does, Titan's measured winds could test the GCM's dry dynamics and damping at 17 to 29 hours a run, and Mars stays the illustration its seed was written for |
+| [design/settled_climate.md](design/settled_climate.md) | The two full-light continuations and their [numerical record](validation/settled_climate.json), where the design run averaged 288.59 K over years 31–160 while missing the settling criterion, followed by circulation and energy budgets, tropical cloud radiative effects, and ground-cover reflectance maps |
+| [design/open_moon_budgets.md](design/open_moon_budgets.md) | Polar transport in years 71 and 118, radiation on individual cloud columns, the energy of particle settling in lunar NSSL, and 40-year land experiments, with checks on water, heat, and changing maps in [validation/open_moon_budgets.json](validation/open_moon_budgets.json) |
+| [design/open_moon_trials.md](design/open_moon_trials.md) | The 60-day CM1 energy budget with condensate retained, cloud phase and size comparisons, and four ten-year continuations with fixed ground cover, with land spectra, particle replays, and equilibrium tests in [validation/open_moon_trials.json](validation/open_moon_trials.json) |
+| [design/open_moon_transport.md](design/open_moon_transport.md) | Joint transport and mixing of particle mass and number in CM1 and separate optical predictions for cloud ice and snow on fresh columns, with equilibrium checks and paired radiation errors in [validation/open_moon_transport.json](validation/open_moon_transport.json) |
+| [design/open_moon_columns.md](design/open_moon_columns.md) | Full-light climate with an adjusting 50 m sea, [cloud water prediction](worldlab/cloud_water.py), [study input](validation/open_moon_cloud_column.dat), and [numerical record](validation/open_moon_columns.json), averaging 10.91 °C over years 31–160 with revised phase and size and 12.71 °C with the new water estimate as well |
+| [design/open_moon_seas.md](design/open_moon_seas.md) | Paired two-year full-light runs coupling ExoPlaSim to MITgcm on the Open Moon basin geometry with seawater (practical salinity 35) in South Pole–Aitken and fresh water elsewhere, tracking deep heat uptake below 243 m beside isolated columns, slab-depth and freezing-threshold controls, the thin-ice heat fix, and year-2 cloud and crust perturbations ([validation/open_moon_seas.json](validation/open_moon_seas.json)) |
+| [design/land_albedo.md](design/land_albedo.md) | A map of the land's albedo for the Open Moon, a reading study of 6 December 2026 with decisions in section 8 and a comparison on the later climate in section 9: what the true-colour ground of Terluna's globe holds and lacks for the GCM, the two band fields PlaSim's shortwave reads under a star file, class albedos from a published table, the effect of the land's mean on the absorbed sunlight and the surface from the lab's held state (0.16 to 0.24 K for each 0.01, with the sign open), and a bracket of three runs, a smallest map and a fuller one with their cost |
+| [design/curved_air.md](design/curved_air.md) | The curved-air table as a product of the lab, a design note of 10 December 2026: how a study gets its table at case set-up, what the lab's description of a world supplies to it, what stays written into the reference tools, and what a world other than the Open Moon would need, with costs |
+| [design/cold_cloud.md](design/cold_cloud.md) | The cold cloud's factors, a reading study of 6 December 2026 with its decisions open: what `ZICEWF` and `ZICERF` multiply and under which conditions, how Terluna made the six numbers from slabs of rising air at the Moon's gravity and at Earth's, why the design configuration cooled under them at the shield's full light, what in their form is tied to three layers and one mean column, and what a bracket by namelist, a remake and a changed form each take |
+| [design/cold_cloud_step1.md](design/cold_cloud_step1.md) | Cold-cloud Step 1 zero-compute audit of 10 December 2026 ([validation/cold_cloud_step1_audit.json](validation/cold_cloud_step1_audit.json)): RCEMIP CM1 300 K Earth cirrus radiative profiles (with the `cvm/cp` archive heating-rate correction), 43-model anvil rankings and satellite benchmarks; Morrison, stock NSSL (`ptype=26/27`), WRF-ELEC and RRTMG microphysics audit with nonspherical gravity fall-speed exponents; PlaSim `mkclouds` and `mklsp` cold-cloud cover audit across yearly states and 122,880 own-step columns showing how the `σ 0.119` cover collapse reverses Terluna's factors from warming to cooling; and costed Step 2 specifications for CM1 patches 14 and 15 |
+| [design/cold_cloud_step3.md](design/cold_cloud_step3.md) | Cold-cloud Step 3, specified on 10 December 2026 before any of its runs ([validation/cold_cloud_rce_rules.json](validation/cold_cloud_rce_rules.json); the study `cold-cloud-rce`): the Open Moon's air in radiative-convective equilibrium over a sea at 300 K under the Moon's gravity and under CM1's Earth gravity, with Morrison's microphysics and stock NSSL's and three lunar sensitivities; the equilibrium criterion, the Earth side's check against CM1's intercomparison run, the readings, the verdict's rule and the predictions; 7.5 hours on 8 threads and 8.4 GB by the timing tests of [validation/cold_cloud_rce_timing.json](validation/cold_cloud_rce_timing.json). Read on 11 December 2026 (section 12; [validation/cold_cloud_rce.json](validation/cold_cloud_rce.json)): the seven runs and the Earth-air control took 17.7 hours and 11.9 GB; the lunar cold layers hold 13.0 and 25.1 times the twin's ice path, nearly all of it snow; the cloud's net effect at the top fell by 3.0 ± 1.0 W/m² under Morrison and 6.8 ± 3.0 W/m² under NSSL, undecided by the rule, 0.06 W/m² short of cooling; section 13 links the Step 4 calculations on stored columns |
+| [design/gcm_finer_grid.md](design/gcm_finer_grid.md) | A finer-grid test of the Open Moon's damping, sized on 10 December 2026 as a proposal with no machine time and run on 10 and 11 December ([validation/finer_grid_rules.json](validation/finer_grid_rules.json), [validation/finer_grid.json](validation/finer_grid.json); [design/gap_series.md](design/gap_series.md), section 40): what a T42 run needs that the T21 runs had ready, its measured cost (31.8, 21.6 and 16.1 minutes a model year on 4, 8 and 16 processes, 1.79 GB a model year, 12.9 hours and 90 GB for the whole chain), four options with their hours and disk, a sketch of the rules, the risks with how each showed, and a recommendation |
+| [design/oscillation.md](design/oscillation.md) | The ten-year swing of the run `design_corrected`, read on 10 December 2026 from stored output and code with no model run ([validation/oscillation_hunt.json](validation/oscillation_hunt.json), its plan in [validation/oscillation_hunt_rules.json](validation/oscillation_hunt_rules.json)): a beat of two polar winds of zonal wavenumber 1, one following the Sun and one free in the frame of the dynamics' rotation count, whose period of 9.4 model years comes from PlaSim's dynamics step (A14) beside the synodic clock and whose decay comes from the top friction; the sea, the soil and the zonal-mean momentum excluded as its memory; what stays open, and five experiments described and waiting |
 | [worlds/](worlds/) | Seed worlds and scenarios: the Moon with the Open Moon at 1.2 and 1.0 atm, Earth as the control, and Mars with an illustrative 1 bar of Earth-like air; the 1.0 atm scenario and Mars wait as later additions |
 | [configs/](configs/) | Each model's shared defaults, stated for any world: ExoPlaSim's, and CM1's with its variants and its lengths, times and rates given at a reference state |
-| [studies/](studies/) | The Open Moon study: the design case's two GCM runs and three CM1 cases forced from the first, each extending its model's defaults; the subjects of plan stages 2 and 3 |
+| [studies/](studies/) | The Open Moon study: the design case's two GCM runs and three CM1 cases forced from the first, each extending its model's defaults, the subjects of plan stages 2 and 3; and a third GCM run, `design_corrected`, which states the Open Moon's damping and boundary layer as decided on 30 November 2026 and, since 10 December 2026, the dynamics on the physics' step. The coupling test's study: five sea boxes over the Near-side Sea that test the couplings of a CM1 box to the GCM, run on 30 November 2026 ([validation/coupling_boxes.json](validation/coupling_boxes.json); [design/gap_series.md](design/gap_series.md), section 5). The fine-grid test's study: the coupling study extended by its raining box on a 2 km grid over the same 192 km square, with a third of the time step, run through its first lunar daytime on 2 December 2026 ([validation/fine_grid_box.json](validation/fine_grid_box.json); [design/gap_series.md](design/gap_series.md), section 13) The ridge study, `ridge-similarity`: three dry two-dimensional ridges under the Moon's gravity at N h / U = 0.5, 1 and 2, each beside its twin under 9.81 m/s² with every length and time scaled by the ratio of the gravities, with a control for the pairs whose waves break, written on 3 December 2026 and run at the author's word ([design/terrain.md](design/terrain.md), section 4). The cold-cloud study, `cold-cloud-rce`: four boxes in radiative-convective equilibrium, the Open Moon's air under the Moon's gravity and under 9.81 m/s² with Morrison's microphysics and with stock NSSL's, and three lunar sensitivities, written on 10 December 2026 and run at the author's word ([design/cold_cloud_step3.md](design/cold_cloud_step3.md)), with its Earth-air control, `cold-cloud-rce-control`: the Earth side's box under Earth's air at 1,014.8 hPa, queued behind the study's chain ([validation/cold_cloud_rce_control_rules.json](validation/cold_cloud_rce_control_rules.json)) |
 | [requirements.txt](requirements.txt) | The lab's Python environment, which holds ExoPlaSim and netCDF4, and how to build it; [local.example.toml](local.example.toml) names its folder and the other roots on a machine |
 | [data/manifest.toml](data/manifest.toml) | The data the lab's stages read, each file with its source, size, hash, licence and credit; the lab's copies sit in the store |
-| [registry/](registry/) | A seed of the registry of Earth assumptions: fourteen entries, eleven converted from the defect log and three from the models' patches, with the thresholds awaiting the author's decision marked "proposed" |
+| [registry/](registry/) | A seed of the registry of Earth assumptions: thirty-five entries, twenty under the defect log's ids, twelve named by model and three on the class of air the models are adapted for, nitrogen–oxygen air with water as its condensable, with the thresholds awaiting the author's decision marked "proposed"; `worldlab.registry` evaluates a CM1 case's entries before it is written and before each run |
 
 ## What the lab is built from
 

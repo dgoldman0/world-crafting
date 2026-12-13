@@ -1,0 +1,100 @@
+--- a/plasim/src/radmod.f90
++++ b/plasim/src/radmod.f90
+@@ -161,6 +161,13 @@
+       real :: orbnu=0. ! Earth true anomaly in radians.
+       real :: lambm=0. ! Solar ecliptic longitude in radians
+       real :: rasc=0.  ! Solar right ascension in radians
++!     Lab: the equinox's regression (solang), after Terluna's patch of 8 November 2026
++      real :: precyears = 0.0  ! (radmod_nl) the equinox regresses once around the orbit in precyears orbital years,
++                               ! as a spin axis does that precesses with its orbit's node; below 0 it advances; 0
++                               ! holds the equinox, PlaSim's orbit
++      real :: precstep0 = -1.0 ! (radmod_nl) the step the regression is counted from; below 0, the present step for
++                               ! a run from rest and the count its restart carries for a restarted run
++      real :: precang = 0.0    ! the angle the equinox has regressed by at the present step, radians
+       real :: zcdayf=0. ! Fractional day
+       real :: zdeclf=0. !Declination angle
+       integer :: iyrad ! Year AD to calculate orbit for
+@@ -642,6 +649,7 @@
+      &               ,nsimplealbedo,nstarfile,starfile,starfilehr,minwavel,rayscale,nsunclock,swh2oscale,irtopday,irtopnight  &
+      &               ,ntwilight,zmlunar,ntwilw,ngasbands,zgasq,zgasw,zmairlunar,nlwcorr,niceopt,ticeopt,zicew  &
+      &               ,ntwlclear,ntwlzero
++      namelist/radmod_nl/precyears,precstep0 ! Lab: the equinox's regression
+      namelist/aero_nl/l_source,l_bulk,apart,rhop,fcoeff,l_aerorad,aerofile
+ !
+ !     namelist parameter:
+@@ -773,6 +781,22 @@
+          oldfixedlon = fixedlon
+          if (nrestart > 0.) call get_restart_real('fixedlon',fixedlon)
+          if ((fixedlon .ne. oldfixedlon) .and. (desync .eq. 0.0)) fixedlon=oldfixedlon
++
++!        Lab: the step the equinox's regression is counted from. A stated step stands. Left below 0, a run from
++!        rest counts from its first step, and a restarted run takes the count its restart carries (radstop), so
++!        that a restart and a branch keep the equinox regressing where the state left it. A restart that
++!        carries none stops the run in get_restart_real: such a run states the step it counts from.
++         if (precyears /= 0.0) then
++            if (precstep0 < 0.0) then
++               precstep0 = real(nstep)
++               if (nrestart > 0) then
++                  write(nud,'(" * The equinox''s count is read from the restart; a restart without one takes PRECSTEP0 *")')
++                  call get_restart_real('precstep0',precstep0)
++               endif
++            endif
++            write(nud,'(" * The equinox regresses once in",g16.8," orbital years, counted from step",f14.1," *")')   &
++               precyears, precstep0
++         endif
+          
+          if ((necham.eq.1).and.(necham6.eq.1)) necham=0 !necham6 overrides necham
+       endif ! (mypid==NROOT)
+@@ -826,6 +850,8 @@
+       call mpbci(nstarfile)
+       call mpbcr(minwavel)
+       call mpbcr(rayscale)
++      call mpbcr(precyears) ! Lab: the equinox's regression
++      call mpbcr(precstep0) ! Lab: the step it is counted from, as the root resolved it
+       call mpbci(nsunclock)
+       call mpbcr(swh2oscale)
+       call mpbcr(irtopday)
+@@ -1396,6 +1422,8 @@
+ !     no PUMA variables are used
+ !
+       if (mypid==NROOT) call put_restart_real('fixedlon',fixedlon)
++!     Lab: the step the equinox's regression is counted from, for the run that restarts or branches from this state
++      if (mypid==NROOT .and. precyears /= 0.0) call put_restart_real('precstep0',precstep0)
+       call mpputgp('zsolars',zsolars,2,1)
+       
+ 
+@@ -1458,11 +1486,24 @@
+ !
+ !**   2) compute declination [radians]
+ !
++!     Lab: the equinox's regression. The Sun's mean longitude at the equinox and the perihelion's longitude from
++!     the equinox both gain the angle the equinox has regressed by since step precstep0, a whole turn in precyears
++!     orbital years of n_steps_per_year steps. The mean anomaly, and with it the Sun's distance, keeps the orbit's
++!     year, while the Sun's longitude from the equinox, and so its declination, gains a turn each period. With
++!     precyears 0 the orbit's own two constants pass on as they are.
++      zmvelpp = mvelpp
++      zlambm0 = lambm0
++      precang = 0.0
++      if (precyears /= 0.0) then
++         precang = TWOPI * (real(nstep) - precstep0) / (precyears * real(n_steps_per_year))
++         zmvelpp = mvelpp + precang
++         zlambm0 = lambm0 + precang
++      endif
+       if (ngenkeplerian == 0) then
+-          call orb_decl(zcday, eccen, mvelpp, lambm0, obliqr, orbnu, lambm, rasc, zdecl, eccf)
++          call orb_decl(zcday, eccen, zmvelpp, zlambm0, obliqr, orbnu, lambm, rasc, zdecl, eccf)
+       else
+ !           write(6,*) meananom0r
+-          call gen_orb_decl(zcday, eccen, obliqr, mvelpp, orbnu, lambm, rasc, zdecl, eccf)
++          call gen_orb_decl(zcday, eccen, obliqr, zmvelpp, orbnu, lambm, rasc, zdecl, eccf)
+       endif
+       zcdayf = zcday
+       zdeclf = zdecl
+@@ -1584,6 +1625,7 @@
+       if (no3 == 1) then ! compute synthetic ozone distribution
+ !          zcday = ndayofyear(nstep) ! see calmod
+          zcday = mod(nstep,n_steps_per_year) / real(n_steps_per_year)
++         if (precyears /= 0.0) zcday = zcday + precang / TWOPI ! Lab: its season follows the regressing equinox
+          do jlat = 1 , NLPP
+             jh2 = jlat * NLON     ! horizonatl index for end   of latitude
+             jh1 = jh2  - NLON + 1 ! horizontal index for start of latitude

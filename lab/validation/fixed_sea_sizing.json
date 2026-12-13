@@ -1,0 +1,311 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the sizing of Earth runs of the ten-level GCM with the sea surface temperature and the sea ice held at the control's climatology files, so that the convection scheme is fitted and judged apart from the sea: what the records and the source hold, one test of one model year, and a proposal of the runs, their marks and their cost. The runs wait on the author's word",
+ "made": "2026-12-03",
+ "made_by": "scripts kept on the research drive (agents/fixed_sea/scripts: prepare_test.py, run_test.sh, check_test.py, land_course.py, make_record.py), the test run on the compute machine on 4 processes at nice 10",
+ "evidence": "one model run of one year, a calculation at T21 that shows a runnable set-up, its cost and its agreement with its own input files; readings of source code and of existing records; one reading of ten existing years of the slab control. The runs, the marks, the bands and the flux correction are proposals [prop]; no mark has been judged. The test's first-year vapour, rain, cloud cover and net flux were read for the settling before the marks were written. Observed values are literature values in the states given beside them, and no outside data were handled",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [lit] published work, 'to verify' where the source is unread; [int] interpretation; [prop] proposal",
+ "records_read": {
+  "terluna": "at 0800daaf, searched in climate/gcm/ and research/decisions.md for sea ice, prescribed, climatolog, flux correction, NFLUKO, NOCEAN and slab [read]. Its GCM runs carry a 50 m slab sea with sea ice and no ocean heat transport (climate/gcm/README.md, lines 102 and 174); its lunar runs lose their sea ice within four years (lines 1276 to 1299). NFLUKO, NOCEAN and a flux correction appear in neither place, and the search found no PlaSim run on Earth with a prescribed sea and no record of sea ice on an Earth control. A fixed sea surface temperature is named in its notes on the cloud-resolving model (climate/crm/README.md, line 201) and in research/status.json (line 484), in neither place as a GCM run on Earth",
+  "lab": "at cc57a1c [read]. The writer accepts a slab sea alone and raises an error for any other kind (lab/worldlab/exoplasim.py, lines 787 and 788); it sets MLDEPTH (line 909) and hands the wrapper the mixed layer's depth and the sea-ice switch (line 1088). models/exoplasim/README.md states that the lab's runs carry a slab sea and prescribe none (line 1874) and that the column tool never prescribes the sea's temperature (line 927). notes/exoplasim.md and the registry of Earth values hold the 50 m slab (notes line 814) and no entry on a prescribed sea, a flux correction or the ice thickness built from cover. The search found no fixed-sea run in the lab",
+  "gap_series": "sections 16 and 17 and defect entries B47 and B48 [read]: across nine slab runs the sea ice follows the settled surface at -3.1 million km2 per K, which places 34.6 million km2 at 288.0 K"
+ },
+ "source_read": {
+  "archive": "upstream/exoplasim-3.4.2.tar.gz, sha256 fae502a92f5997ffd18b0bb85b9f0f0677857c62c5d1293f605c9799026f64c2; the lab's patch series changes none of oceanmod.f90, icemod.f90, seamod.f90, calmod.f90, surfmod.f90 and landmod.f90, so these lines are the build's [code]",
+  "switches": [
+   "NOCEAN = 0 (oceanmod.f90, oceanstep, lines 467 to 487): mksst still steps the slab with the heat it receives; the routine then stores the heat that returns the slab to the file's temperature, yfsst2 = rho cp (yclsst2 - ysst) mld / dt, as the flux-correction diagnostic and sets ysst to yclsst2 on every sea point",
+   "NICE = 0 (icemod.f90, icestep, lines 607 to 620): wherever ice exists or the file holds ice, the thickness and the cover take the file's interpolated values xcliced2 and xclicec2, and the heat that this takes is stored as xflxice2; lines 731 to 735 then turn the cover into a mask, 1 at a cover of 0.5 (thicec) or more and 0 below",
+   "the files (surfmod.f90, lines 218 to 228; get_surf_array, lines 92 to 173): code 169 is the sea temperature (yclsst, xclsst), 210 the ice cover (xclicec), 211 the ice thickness (xcliced), 903 the slab's flux correction (yfsst) and 709 the ice's (xflxice); a file of twelve months is expanded to fourteen, months 0 and 13 repeating December and January. oceanini raises the sea temperature to TFREEZE at least (line 264); read_ice_surface converts a cover given in percent (lines 207 to 212) and zeroes the ice on land (lines 236 to 241)",
+   "the year's cycle (calmod.f90, momint, lines 427 to 500; oceanget, lines 724 and 725; iceget, lines 1845 to 1860): a straight line in time between the mid-month values of the current month and its nearer neighbour, evaluated at step nstep + 1, on the calendar of 365 days",
+   "the ice thickness (icemod.f90, make_ice_thickness, lines 1891 to 1942): the control's folder holds no file of code 211, so the model builds the thickness from the cover with constants keyed to Earth's hemispheres and months, after the CCM3 report as the code's comment has it: 0.25 to 3.0 m times a monthly factor of 0.876 to 1.175 in the north, 0.25 to 0.5 m in the south. The registry of Earth values holds no entry for these constants",
+   "the surface albedo (seamod.f90, lines 146 to 151 and 258 to 263): albsea (0.069) times the open share plus the ice mask times min(albice, 0.5 + 0.025 (273 - ts)), with ExoPlaSim's two-band form beside it; the ice's skin temperature (skintemp, ntskin = 1) and the snow on the ice (nsnow = 1) stay computed (icemod.f90, lines 565 to 595), so the ice's albedo still answers its skin temperature",
+   "the flux correction (oceanmod.f90): nfluko defaults to 0 (line 30; icemod.f90, line 43); with nfluko = 1 oceanini reads yfsst (line 303), getflxco interpolates it by month (lines 735 to 766) and addfc adds it to the slab, with separate cases under ice (lines 1025 to 1153); the ice module reads xflxice (icemod.f90, line 423) and applies it in addfci (lines 1573 to 1695). nfluko = 2 computes the correction during the run (mkfc, lines 1201 to 1217)",
+   "what ExoPlaSim changed: icemod.f90 differs from icemod_template.f90 of the same archive in the switch nseaice (default 1; 0 removes the ice) and in the tests on the sign of nice; the Python wrapper (exoplasim/__init__.py) sets none of NOCEAN, NICE and NFLUKO, so these paths are reached through the namelists alone"
+  ]
+ },
+ "test": {
+  "what": "the ten-level Kuo control (agents/earth_rayleigh/runs/earth_rayleigh) with two entries rewritten, one model year of 17,520 steps from a cold start",
+  "entries_differing": {
+   "icemod_namelist": {
+    "NICE": [
+     "1",
+     "0"
+    ]
+   },
+   "oceanmod_namelist": {
+    "NOCEAN": [
+     "1",
+     "0"
+    ]
+   }
+  },
+  "input_files": 33,
+  "files_identical_to_control": 31,
+  "namelist_sha256": {
+   "oceanmod_namelist": {
+    "test": "7e4f87f5d5f5b51b29aa096363340081afe0052765af29fb5f017c626e3d43ee",
+    "control": "1ec5afdeb201b549f3e30b4643d74e65b6b3dd580c28d58bc4849402455d6f30"
+   },
+   "icemod_namelist": {
+    "test": "36e9c5ddd9995928f6727eb056489a6184e8b3b6fae3ebc666871b50b5775174",
+    "control": "994727e267824b161cae161dd858db43ce6bfa26bc849fb1ce074a45d6f69f7b"
+   }
+  },
+  "executable": "the control's build, exoplasim-3f9c2fe89d01ee5c, most_plasim_t21_l10_p4.x",
+  "executable_sha256": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e",
+  "climatology_sha256": {
+   "N032_surf_0169.sra": "4396e6a70fc58cbca72ebe479ac51ef4b90fcc97623ba963951892799f1e1d90",
+   "N032_surf_0210.sra": "9a44fa9c6f89294acd3f2990200cbbba2d9333479ac8cf5a12f8d73ec1b65c2e",
+   "N032_surf_0172.sra": "5e27d81c5491b3b9a26a1d9ced3a3c755018182a475bcaca636c96aef0dc719d"
+  },
+  "output_sha256": {
+   "MOST.00001": "e25b330beaaf5ba19270b6e46bbb346097cd4898be03f2ddf52c124571d93f65",
+   "MOST_OCEAN.00001": "c25f89091e88647faef2585fc0a20af316162285747975223eb6748fa9a0c36a",
+   "MOST_ICE.00001": "3102b17df23633cc984aca33236abcef187e65316db49afe967b59f393872a1a",
+   "MOST_REST.00001": "8f6e668a934430a1eb15d2900b6f877c3cf97ab519153ebe8dded55dfdacab79",
+   "MOST_DIAG.00001": "bdd1acaac874e0bae5b94a333393fdfcd327a1e5c1b97805f281253114d012c8"
+  },
+  "cost": {
+   "exit_status": 0,
+   "processes": 4,
+   "nice": 10,
+   "wall_s": 103.97,
+   "user_s": 412.04,
+   "max_resident_kb": 35996,
+   "disk_mb": 471,
+   "control_year_1_wall_s": 105.35,
+   "load_average_before": 0.98,
+   "load_average_at_the_end": 5.19
+  },
+  "check_against_the_files": {
+   "method": "check_test.py repeats the model's preparation of the two files and its interpolation, and compares every record of the sea's and the ice's own output (548 records, one each 32 steps) with the file's fields at that record's step plus one [calc]",
+   "sea_temperature": {
+    "largest_difference_k_over_1375_sea_cells_and_548_records": 1.5258122061823087e-05,
+    "monthly_sea_mean_output_k": [291.4245, 291.5749, 291.6028, 291.5204, 291.3909, 291.3108, 291.3711, 291.4394, 291.3665, 291.2052, 291.1498, 291.2382],
+    "monthly_sea_mean_file_k": [291.4266, 291.589, 291.6184, 291.5272, 291.3868, 291.2892, 291.3686, 291.4611, 291.383, 291.1898, 291.1313, 291.2224],
+    "monthly_rms_of_output_less_file_k": [0.0683, 0.0807, 0.0817, 0.0764, 0.0883, 0.0817, 0.0805, 0.151, 0.1091, 0.0765, 0.0656, 0.0512],
+    "annual_sea_mean_k": {
+     "output": 291.3829,
+     "file": 291.3828
+    },
+    "reading": "the monthly means differ from the file's months by 0.05 to 0.15 K rms because the model draws straight lines between mid-month values, so a month's mean mixes in its neighbours"
+   },
+   "sea_ice": {
+    "mask_cells_differing_over_all_records": 0,
+    "largest_thickness_difference_m": 1.1920407816390366e-07,
+    "monthly_area_mkm2": {
+     "output_mask": [16.638, 16.81, 17.499, 18.937, 21.596, 23.896, 23.417, 23.5, 23.584, 25.49, 23.995, 19.994],
+     "file_cover_at_or_above_half": [16.21, 16.711, 17.419, 18.83, 21.804, 23.962, 23.182, 23.479, 23.279, 26.068, 24.062, 20.41],
+     "file_cover_weighted": [17.321, 17.607, 18.403, 19.965, 21.708, 22.825, 22.683, 22.576, 22.633, 24.382, 24.012, 20.494]
+    },
+    "annual_area_mkm2": {
+     "output_mask": 21.28,
+     "file_cover_weighted_twelve_months": 21.22,
+     "north_output_mask": 9.85,
+     "south_output_mask": 11.43
+    },
+    "thickness_m": {
+     "largest": 3.48,
+     "mean_over_ice_north": 2.9,
+     "mean_over_ice_south": 0.5
+    }
+   },
+   "verdict": "the sea's temperature and the ice follow the files through the year, to single precision at every record; the set-up needed no change to lab code or to the model"
+  },
+  "settling": {
+   "air": {
+    "vapour_kg_m2": {
+     "day_1": 3.01,
+     "days_21_to_30": 23.47,
+     "by_30_days": [18.76, 24.54, 25.69, 26.24, 26.9, 28.02, 28.41, 28.7, 27.68, 26.55, 25.96, 25.6]
+    },
+    "cloud_cover_by_30_days": [0.418, 0.511, 0.505, 0.51, 0.502, 0.493, 0.489, 0.488, 0.484, 0.496, 0.506, 0.509],
+    "net_top_w_m2_year_1": 7.09,
+    "reading": "the air fills with vapour within about sixty days of the cold start, after which the thirty-day means follow the season [calc; int]"
+   },
+   "land": {
+    "cold_start": "landmod.f90 sets every soil layer to the melting point (line 166), and the test's first day holds 273.16 K in the three deeper layers [code]",
+    "soil_layers_m": [0.4, 0.8, 1.6, 3.2, 6.4],
+    "soil_temperature_days_336_to_365_k": [277.46, 279.14, 280.76, 279.99, 275.1],
+    "soil_water_m": {
+     "first_day": 0.055,
+     "last_day": 0.135,
+     "last_three_30_day_means": [0.118, 0.123, 0.13]
+    },
+    "heat_taken_by_the_land_year_1_w_m2": {
+     "of_land": 4.82,
+     "of_the_globe": 1.39
+    },
+    "slab_control_years_1_to_10": {
+     "soil_water_m": [0.086, 0.154, 0.189, 0.199, 0.203, 0.21, 0.212, 0.213, 0.211, 0.215],
+     "top_layer_less_deepest_layer_k": [9.05, 7.71, 5.75, 4.49, 3.56, 2.56, 1.9, 1.52, 1.15, 0.97],
+     "what": "land means of the existing slab-sea Kuo control, which starts cold in the same way while its sea still warms [calc]"
+    },
+    "reading": "the soil water stands within 0.012 m of its tenth year from year 5; the deepest layer closes on the top layer with an e-folding time near 3.8 years, from 2.6 K in year 6 toward about 0.25 K by year 15 at that rate [calc; int]"
+   }
+  }
+ },
+ "proposed_runs": {
+  "tag": "[prop]",
+  "configurations": [
+   {
+    "run": "Kuo",
+    "entries": "NPRC = 1",
+    "inputs": "the test's folder"
+   },
+   {
+    "run": "undiluted Betts-Miller at RH_BM 0.70, 0.74, 0.78 and 0.83",
+    "entries": "NPRC = 2, EPS_BM 0",
+    "inputs": "the input files of section 17's slab run at the same setting"
+   },
+   {
+    "run": "mixing 2.1 per e-folding on four steps at RH_BM 0.70, 0.74 and 0.78",
+    "entries": "NPRC = 2, EPS_BM = 2.1, NSUB_BM = 4",
+    "inputs": "the same"
+   },
+   {
+    "run": "mixing 2.1 at RH_BM 0.83",
+    "entries": "the same with RH_BM = 0.83",
+    "inputs": "the mixing run's files at 0.78 with RH_BM rewritten; 0.83 pairs with the undiluted run and lies beyond the slab fit's extrapolated 0.806"
+   }
+  ],
+  "change_from_each_slab_partner": "NOCEAN = 0 and NICE = 0 alone, checked by hash and by entry as in the test",
+  "years": {
+   "each": 15,
+   "start": "cold",
+   "read": "years 6 to 15",
+   "why": "the air settles within the first year; the land's water and its deep soil take about five years, and ten read years keep the earlier rules' yearly spread (ten yearly means about their line). The heat the land still takes in the read years is read from each run and stated beside its net flux"
+  },
+  "side_by_side": "two batches, each run on 4 processes at nice 10: Kuo with the four undiluted runs (20 processes), then the four mixing runs (16 processes), started when the machine's load leaves room under the ceiling of 28",
+  "cost": {
+   "model_years": 135,
+   "wall_time": "about 1.5 hours: 15 years at 160 to 170 s a year for four Betts-Miller runs side by side (section 17's 80 to 85 minutes for thirty years) is 40 to 43 minutes, and the batch of five is estimated at up to 50 minutes, a figure unmeasured",
+   "process_time": "about 16 to 20 process-hours, from the test's 412 s of process time a year under Kuo's scheme and section 16's 68 minutes for thirty years alone under the Betts-Miller scheme [calc]",
+   "disk_gb": 63.6,
+   "disk_free_at_the_test_gb": 914,
+   "disk_basis": "471 MB a year, the test's folder"
+  },
+  "option_left_out": "a start from a settled slab run's restart would shorten the land's settling; the restart path with NOCEAN = 0 and NICE = 0 is untested, and each Betts-Miller run would start from another scheme's land"
+ },
+ "proposed_marks": {
+  "tag": "[prop], written before any of the nine runs exists",
+  "window": "means over years 6 to 15; sigma is the yearly spread of the fixed-sea Kuo run about its least-squares line, as in the earlier rules",
+  "quantities": [
+   {
+    "quantity": "net flux at the top, W/m2 (codes 178 + 179)",
+    "observed": 0.71,
+    "source": "CERES EBAF Ed4.0, July 2005 to June 2015, anchored to an in-situ value (Loeb et al. 2018, J. Climate 31, 895)",
+    "state": "[lit, to verify] the figure as one web search's summary of the product's description returned it on 2026-12-03; the paper is unread",
+    "band": 1.0
+   },
+   {
+    "quantity": "the sea's heat uptake, W/m2 of the globe (codes 901 and 709 over the sea)",
+    "observed": 0.71,
+    "source": "the same in-situ value, taken as the sea's [int]",
+    "state": "[lit, to verify]",
+    "band": 1.0
+   },
+   {
+    "quantity": "absorbed sunlight; outgoing infrared, W/m2",
+    "observed": [240.9, 240.1],
+    "source": "the same product, as the lab's earlier records recalled it",
+    "state": "[lit, to verify] recalled",
+    "band": 2.5
+   },
+   {
+    "quantity": "the cloud's shortwave effect; longwave effect, W/m2 (all-sky less clear-sky, codes 178 and 179 less 103 and 104)",
+    "observed": [-45.8, 28.0],
+    "source": "the same product (Loeb et al. 2018)",
+    "state": "[lit, to verify] recalled here; their sum, -17.8, agrees with the net effect of -18 W/m2 in the paper's abstract as the same search returned it. Ed4.0 takes its clear-sky fluxes from cloud-free scenes and the model computes one in every column; Ed2.8's net effect of -21 W/m2 marks the spread that the clear-sky fluxes alone make",
+    "band": 3.0
+   },
+   {
+    "quantity": "column vapour, kg/m2",
+    "observed": 25.0,
+    "source": "a standard value, as the earlier records hold it",
+    "state": "[lit, to verify] recalled",
+    "band": 1.5
+   },
+   {
+    "quantity": "rain, mm/day",
+    "observed": 2.7,
+    "source": "GPCP's global mean, as the earlier records hold it",
+    "state": "[lit, to verify] recalled",
+    "band": 0.15
+   },
+   {
+    "quantity": "cloud cover",
+    "observed": 0.68,
+    "source": "after Rossow and Schiffer (1999), as the earlier records hold it",
+    "state": "[lit, to verify] recalled",
+    "band": 0.03
+   },
+   {
+    "quantity": "the land's surface temperature, K (code 139 over land)",
+    "observed": 281.8,
+    "source": "Berkeley Earth's land average for 1951 to 1980, 8.6 C",
+    "state": "[lit, to verify] recalled here, the weakest of the values: the source averages air temperature at 2 m over its own land, and the model's land covers 0.288 of the globe at T21. The control's file of code 169 holds 289.16 K over land in the annual mean [calc], 7.4 K above that figure, so its land points serve as no observation. A gridded land climatology read onto the model's mask would firm the mark and needs a rights review",
+    "band": 2.0
+   },
+   {
+    "quantity": "the diagnostic's entrainment, per km, with the raining layer's humidity (years 11 to 15)",
+    "observed": [
+     "0.15 to 0.4",
+     0.83
+    ],
+    "source": "ERA5 through the zero-buoyancy diagnostic, as section 6 and the earlier records hold it from the dilution report",
+    "state": "[read] in those records; unread again here",
+    "band": "inside the range; humidity within 0.05"
+   }
+  ],
+  "passing": "a setting passes the air's test where the sea's heat uptake lies inside its band and every other quantity lies inside its band or stands nearer the observed value than the fixed-sea Kuo run's; each quantity that moves away is named, and the acceptance is then the author's, as under the plan's gate. The bands are proposals whose widths are the author's to set",
+  "fitted_value": {
+   "undiluted": "the RH_BM at which the sea's heat uptake crosses 0.71 W/m2, on a straight line between the two of the four runs that bracket it, with the parabola through the three nearest runs as a check; the record states whether the value is bracketed or extrapolated and the slopes of adjacent intervals, which agree where they differ by a factor of 2 at most",
+   "mixing_2.1": "the same reading on the four mixing runs",
+   "beside_it": "the RH_BM at which the cloud's shortwave effect equals the observed -45.8 W/m2 and the one at which it equals Kuo's; a fit holds firmly where the balance's value and the cloud's value lie within 0.02 of each other, and where they part the record gives each quantity at the balance's value",
+   "against_the_slab_fit": "the slab runs gave 0.785 undiluted and 0.806 with the mixing (section 17); the distance from those to the fixed-sea values measures what the slab's excess ice put into that fit [int]"
+  }
+ },
+ "sea_heat": {
+  "what_the_output_holds": "MOST_OCEAN holds code 903, the heat that returns the slab to the file's temperature (W/m2, averaged over each 32 steps), and code 901, the heat the air and the ice hand the sea; MOST_ICE holds code 709, the ice's own correction [code]",
+  "test_year_1": {
+   "code_901_mean_over_sea_w_m2": 3.39,
+   "code_903_mean_over_sea_w_m2": -3.42,
+   "code_709_mean_over_sea_w_m2": -0.72,
+   "correlation_of_901_and_903_over_open_sea": -0.99998,
+   "rms_of_their_sum_w_m2": 0.23,
+   "rms_of_903_w_m2": 39.32,
+   "implied_northward_transport_pw": {
+    "largest": 2.335,
+    "at_latitude": 11.08,
+    "left_at_the_north_pole": 1.503
+   },
+   "reading": "code 903 is code 901 with its sign reversed, so the output holds the sea's heat at each cell. In this first year the sea and its ice take a net 4.14 W/m2 of sea, which the integral from the south pole leaves as 1.5 PW at the north pole; a comparison of transports takes settled years with the global mean removed [calc]"
+  },
+  "comparison_with_published_transport": "the annual mean of codes 903 and 709 over the read years, summed over the sea's area from the south pole northward with its global mean removed, gives the northward heat transport that a real sea would carry at each latitude; published estimates from ocean sections and from the atmosphere's budget (Ganachaud and Wunsch 2000; Trenberth and Caron 2001) place its largest northward value near 2 PW in the northern tropics [lit, to verify, recalled], and the comparison reads the size and latitude of each hemisphere's largest value",
+  "flux_correction": {
+   "what_it_takes": "a script of about 80 lines that averages codes 903 and 709 by calendar month over the read years and writes them as N032_surf_0903.sra and N032_surf_0709.sra in the surface files' layout; NFLUKO = 1 in oceanmod_namelist and icemod_namelist of a slab run (NOCEAN = 1, NICE = 1); one slab run of thirty years (about 70 to 85 minutes, 14 GB) to see whether the free sea then holds the files' temperature and ice",
+   "open": "the correction's sign was read from the source and is untested, the surface files' names follow the existing files' pattern (code_surf_file is unread), and addfc's and addfci's cases under ice are unread in detail; the lab's writer would need an entry for the switch with its tests, and a writer entry for the fixed sea itself is about 20 lines with tests",
+   "tag": "[prop], design only"
+  }
+ },
+ "limits": [
+  "a fixed sea holds the surface temperature of 0.71 of the globe, so these runs leave the settled surface temperature and its response to the scheme unread",
+  "the ice's cover and thickness are the file's, so the ice's feedback is absent; its albedo still answers the skin temperature and the snow",
+  "the ice thickness comes from Earth constants in make_ice_thickness, and the mask counts a cell as ice from a cover of 0.5",
+  "the files' epoch and origin are unread, while the fluxes are those of 2005 to 2015",
+  "each run is one realization at T21 on the released ten levels, whose single low layer (B47) still answers the mixing; the fit still calibrates one Earth value (B42) against another (B46)",
+  "the cloud's effects compare a model's clear-sky flux in every column with a satellite's cloud-free scenes"
+ ],
+ "what_follows": [
+  "the nine runs, read under rules fixed before their output, at the author's word",
+  "a slab run under the flux correction at each fitted value, which returns the surface's response and the ice's feedback and shows whether the free sea holds 288.0 K and the files' ice",
+  "the fit's pair on a level set with more low layers (B47)",
+  "the Open Moon's sea is a slab that takes no correction, so a fitted value enters its design run as a calibration from Earth, on the author's acceptance"
+ ],
+ "noticed": [
+  "the earlier records' observed sea ice of 20.9 million km2 equals the mean of the ice file's fourteen fields, 20.89, which counts December and January twice; the twelve months give 21.22 [calc; that the earlier figure was made so is an inference]",
+  "a cold start leaves the land's deep soil at 273.16 K, 9.05 K below the top layer in the slab control's first year and 0.97 K below it in the tenth, so each cold-started run's land warms through its first decade",
+  "the test's first-year net flux at the top is 7.09 W/m2 under Kuo's scheme, of which the land takes 1.39 and the sea and its ice 2.93 W/m2 of the globe [calc]; the settled figure waits on the runs"
+ ]
+}

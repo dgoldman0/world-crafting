@@ -1,0 +1,80 @@
+--- a/plasim/src/radmod.f90
++++ b/plasim/src/radmod.f90
+@@ -142,6 +142,11 @@
+       integer :: niceopt = 0     ! Terluna: ice optics for cold cloud, 1 for cloud colder than ticeopt
+       real :: ticeopt = 235.15   ! Terluna: the temperature below which cloud is ice
+       real :: zicew(4) = (/0.6164, 0.2283, 0.0811, 0.0742/) ! world-crafting: ice bands 2-5 in band 2, patch 10's
++!     Lab: the cold cloud's factors by level, after Terluna's of 20 October 2026 (radmod_nl). They scale what the
++!     ice optics take for cloud colder than ticeopt, in sunlight and in the infrared alike: the water path that
++!     PlaSim's cloud water gives, and the crystals' radius that ice_radius gives. 1 leaves both as they are.
++      real :: zicewf(NLEV) = 1.0 ! the factor on the cold cloud's water path
++      real :: zicerf(NLEV) = 1.0 ! the factor on its crystals' radius
+       integer :: ngasbands = 0   ! Terluna: 1 adds CO2 and O2 to the sunlight's absorbers
+       real :: zgasq(5,3) = 0.0   ! Terluna: their fits (a, b, c, d, n): CO2 and O2 near infrared, O2 visible
+       real :: zgasw(2) = 0.0     ! Terluna: the mass fractions of CO2 and O2
+@@ -650,6 +655,7 @@
+      &               ,ntwilight,zmlunar,ntwilw,ngasbands,zgasq,zgasw,zmairlunar,nlwcorr,niceopt,ticeopt,zicew  &
+      &               ,ntwlclear,ntwlzero
+       namelist/radmod_nl/precyears,precstep0 ! Lab: the equinox's regression
++      namelist/radmod_nl/zicewf,zicerf ! Lab: the cold cloud's factors
+      namelist/aero_nl/l_source,l_bulk,apart,rhop,fcoeff,l_aerorad,aerofile
+ !
+ !     namelist parameter:
+@@ -798,6 +804,10 @@
+                precyears, precstep0
+          endif
+          
++         if (minval(zicewf) < 0.0 .or. minval(zicerf) <= 0.0) then   ! Lab
++            call mpabort('radmod_nl: ZICEWF is 0 or more, ZICERF more than 0')
++         endif
++
+          if ((necham.eq.1).and.(necham6.eq.1)) necham=0 !necham6 overrides necham
+       endif ! (mypid==NROOT)
+ !
+@@ -863,6 +873,8 @@
+       call mpbci(niceopt)
+       call mpbcr(ticeopt)
+       call mpbcrn(zicew,4)
++      call mpbcrn(zicewf,NLEV) ! Lab: the cold cloud's factors
++      call mpbcrn(zicerf,NLEV)
+       call mpbci(ntwlclear)
+       call mpbci(ntwlzero)
+       if (nlwcorr == 1) then   ! Terluna: the longwave by height
+@@ -2787,6 +2799,7 @@
+ !     carry them, at the radius ice_radius gives, through the atmosphere domain's delta-scaled PIFM two-stream:
+ !     band 1 from their visible band, band 2 as the sunlight-weighted sum of their four near-infrared bands. As in
+ !     PlaSim, light under cloud higher up (1 - zcs) counts as diffuse.
++!     Lab: the level's factors zicerf and zicewf scale the radius and the water path, the path before its cap.
+ !
+       integer, intent(in) :: jlev
+       real, intent(in) :: zmu0(NHOR), zcs(NHOR)
+@@ -2803,8 +2816,8 @@
+       do jhor = 1, NHOR
+        if (.not. losun(jhor)) cycle
+        if (dcc(jhor,jlev) <= 0. .or. dt(jhor,jlev) >= ticeopt) cycle
+-       zre = ice_radius(dt(jhor,jlev))
+-       zwp = min(1000.,1000.*dql(jhor,jlev)*dp(jhor)/ga*dsigma(jlev))
++       zre = ice_radius(dt(jhor,jlev))*zicerf(jlev)
++       zwp = min(1000.,1000.*dql(jhor,jlev)*dp(jhor)/ga*dsigma(jlev)*zicewf(jlev))
+        ztau = zwp*(zea+zeb/zre)
+        zmu = max(zmu0(jhor),1e-04)
+        call ice_pifm(ztau,1.-zec(1)-zed(1)*zre,min(zee(1)+zef(1)*zre,0.9999),zmu,zrd,ztd,zrf,ztf)
+@@ -2835,6 +2848,7 @@
+ !
+ !     Terluna: ice optics for cold cloud in the infrared: Ebert and Curry's grey absorption, 0.005 + 1/r m2/g, in
+ !     place of acllwr where the layer is colder than ticeopt, with PlaSim's diffusivity factor
++!     Lab: the level's factors zicerf and zicewf scale the radius and the water path.
+ !
+       integer, intent(in) :: jlev
+       real, intent(inout) :: ztaucc(NHOR)
+@@ -2843,8 +2857,8 @@
+       real :: zwp
+       do jhor = 1, NHOR
+        if (dt(jhor,jlev) >= ticeopt) cycle
+-       zwp = 1000.*dql(jhor,jlev)*dp(jhor)/ga*dsigma(jlev)
+-       ztaucc(jhor) = 1.-dcc(jhor,jlev)*(1.-exp(-1.66*(0.005+1./ice_radius(dt(jhor,jlev)))*zwp))
++       zwp = 1000.*dql(jhor,jlev)*dp(jhor)/ga*dsigma(jlev)*zicewf(jlev)
++       ztaucc(jhor) = 1.-dcc(jhor,jlev)*(1.-exp(-1.66*(0.005+1./(ice_radius(dt(jhor,jlev))*zicerf(jlev)))*zwp))
+       enddo
+       return
+       end subroutine ice_cloud_lw

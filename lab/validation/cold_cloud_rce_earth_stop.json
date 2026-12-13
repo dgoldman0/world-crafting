@@ -1,0 +1,913 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the reading of the stop of cold-cloud Step 3's chain after its first run, earth_morrison (lab/design/cold_cloud_step3.md; lab/validation/cold_cloud_rce_rules.json): the chain ended with its code for a missed check against the intercomparison run once the run stood at its longest, day 70, short of equilibrium by the rules through the energy residual alone. Two questions are read from the output in hand: what the temperature at the cold cloud's peak did, and which terms make up the energy residual",
+ "made": "2026-12-10",
+ "tags": "[read] a named source; [code] source code or a run's output; [calc] arithmetic here; [int] interpretation; [prop] a proposal, uncommitted in the reader, the rules and the specification until it is answered",
+ "evidence": "readings of one finished run and of the published run's file, with one calculation of two pseudo-adiabats; no run and no restart was made for it. The run is one realization on 32 x 32 columns; the attribution of the budget's last term to CM1's handling of falling water is an interpretation whose size the output supports and which no run with that term switched on has tested",
+ "inputs": {
+  "run": "runs/cm1-20994edc46b561fd of the store, earth_morrison of the study at the lab's f4d82df: 42 segments, 70 days, 1.68 wall hours on 8 threads, 2.05 GB; 3,361 records of domain means and 211 files of fields",
+  "chain": "agents/cold_cloud_step3/chain/status.json: three gates, windows ending at days 50, 60 and 70",
+  "published": "CM1_RCE_small300_1D_allvars_alltimes.nc, sha256 ca2a9d22...1ec31, days 75 to 100 (600 records)",
+  "scripts": "agents/cold_cloud_step3/stop_reading on the store's drive and the research drive: read_stop.py, read_stop2.py (run in place on one thread), read_published.py, adiabat.py; their output earth_morrison_stop.json, earth_morrison_stop2.json, published_small300.json, adiabat.json",
+  "sha256": {
+   "adiabat.py": "df13a4cb92f92050456b6d8aedf844eaddbcfa0303a13c45bd9a938fcaa81891",
+   "read_published.py": "e4371bfd47d8cea11569a4ffd9d59ad120ecae237e22db03b77db61ed9d124b9",
+   "read_stop.py": "854cb5e3201ec243451ab451accff4882bcaf827cbbdb3f3b2cb9205a829ec45",
+   "read_stop2.py": "1ffea9e313c665725f83be2fc8cb3e57928eb02109e8247e3a95fef10c8fa107",
+   "adiabat.json": "c949a443fe2ea3f8c64ece06623cf652cfea90a5d7b88f40e41c9b6ef9d9419f",
+   "earth_morrison_stop.json": "575d0f9d2a6d6dcd20500e4e50859f4f3d1e9acff52cc57716fba922468311d6",
+   "earth_morrison_stop2.json": "632ae9cc3d5b83562e6c84781ea74e224a40e88478584a133d9e677465ee4495",
+   "published_small300.json": "6b9c1d0e764e14eae70cfcc529a112a5c2ce126f2ebc5288444cb7adbe93b0f6",
+   "chain/status.json": "8b5f70c76f24253bf739b4d775d4a3393c97f5ad4c3b27fc73fc345fdfadc8ab",
+   "chain/chain.py": "3b46598b551e1c4fb633227c7ced0efcaf43d908f106e5317d1911e7abb40c68"
+  }
+ },
+ "the_peak": {
+  "tag": "[code] the run's fields and domain means; [calc] the forms, the standard errors and the adiabats",
+  "by_level": "the intercomparison's cloudy share, from 30 files of fields a window, with the window-mean temperature; the standard error is the spread of the 30 fields over the root of 30",
+  "levels": [
+   {
+    "level": 31,
+    "height_km": 9.98,
+    "pressure_hpa": 321.5,
+    "temperature_k": {
+     "50": 219.42,
+     "60": 219.43,
+     "70": 219.41
+    },
+    "share_intercomparison": {
+     "40": 0.534,
+     "50": 0.528,
+     "60": 0.549,
+     "70": 0.537
+    },
+    "share_standard_error": {
+     "50": 0.013,
+     "60": 0.01,
+     "70": 0.013
+    },
+    "humidity_over_ice_day_70": 0.85,
+    "clear_sky_heating_k_day_day_70": -1.491
+   },
+   {
+    "level": 32,
+    "height_km": 10.48,
+    "pressure_hpa": 297.3,
+    "temperature_k": {
+     "50": 214.88,
+     "60": 214.88,
+     "70": 214.86
+    },
+    "share_intercomparison": {
+     "40": 0.58,
+     "50": 0.575,
+     "60": 0.593,
+     "70": 0.579
+    },
+    "share_standard_error": {
+     "50": 0.013,
+     "60": 0.01,
+     "70": 0.014
+    },
+    "humidity_over_ice_day_70": 0.87,
+    "clear_sky_heating_k_day_day_70": -1.226
+   },
+   {
+    "level": 33,
+    "height_km": 10.97,
+    "pressure_hpa": 274.5,
+    "temperature_k": {
+     "50": 210.34,
+     "60": 210.32,
+     "70": 210.31
+    },
+    "share_intercomparison": {
+     "40": 0.608,
+     "50": 0.607,
+     "60": 0.623,
+     "70": 0.619
+    },
+    "share_standard_error": {
+     "50": 0.014,
+     "60": 0.012,
+     "70": 0.015
+    },
+    "humidity_over_ice_day_70": 0.9,
+    "clear_sky_heating_k_day_day_70": -0.948
+   },
+   {
+    "level": 34,
+    "height_km": 11.47,
+    "pressure_hpa": 253.0,
+    "temperature_k": {
+     "50": 205.85,
+     "60": 205.79,
+     "70": 205.78
+    },
+    "share_intercomparison": {
+     "40": 0.607,
+     "50": 0.631,
+     "60": 0.649,
+     "70": 0.648
+    },
+    "share_standard_error": {
+     "50": 0.014,
+     "60": 0.014,
+     "70": 0.016
+    },
+    "humidity_over_ice_day_70": 0.94,
+    "clear_sky_heating_k_day_day_70": -0.716
+   },
+   {
+    "level": 35,
+    "height_km": 11.97,
+    "pressure_hpa": 232.8,
+    "temperature_k": {
+     "50": 201.67,
+     "60": 201.46,
+     "70": 201.42
+    },
+    "share_intercomparison": {
+     "40": 0.555,
+     "50": 0.615,
+     "60": 0.655,
+     "70": 0.652
+    },
+    "share_standard_error": {
+     "50": 0.016,
+     "60": 0.014,
+     "70": 0.018
+    },
+    "humidity_over_ice_day_70": 0.98,
+    "clear_sky_heating_k_day_day_70": -0.449
+   },
+   {
+    "level": 36,
+    "height_km": 12.46,
+    "pressure_hpa": 213.8,
+    "temperature_k": {
+     "50": 198.17,
+     "60": 197.7,
+     "70": 197.52
+    },
+    "share_intercomparison": {
+     "40": 0.443,
+     "50": 0.521,
+     "60": 0.587,
+     "70": 0.598
+    },
+    "share_standard_error": {
+     "50": 0.019,
+     "60": 0.017,
+     "70": 0.02
+    },
+    "humidity_over_ice_day_70": 1.0,
+    "clear_sky_heating_k_day_day_70": -0.215
+   },
+   {
+    "level": 37,
+    "height_km": 12.96,
+    "pressure_hpa": 196.0,
+    "temperature_k": {
+     "50": 195.6,
+     "60": 194.81,
+     "70": 194.39
+    },
+    "share_intercomparison": {
+     "40": 0.296,
+     "50": 0.37,
+     "60": 0.438,
+     "70": 0.471
+    },
+    "share_standard_error": {
+     "50": 0.016,
+     "60": 0.02,
+     "70": 0.021
+    },
+    "humidity_over_ice_day_70": 1.01,
+    "clear_sky_heating_k_day_day_70": -0.083
+   },
+   {
+    "level": 38,
+    "height_km": 13.46,
+    "pressure_hpa": 179.6,
+    "temperature_k": {
+     "50": 193.82,
+     "60": 192.79,
+     "70": 192.1
+    },
+    "share_intercomparison": {
+     "40": 0.172,
+     "50": 0.22,
+     "60": 0.285,
+     "70": 0.314
+    },
+    "share_standard_error": {
+     "50": 0.012,
+     "60": 0.018,
+     "70": 0.017
+    },
+    "humidity_over_ice_day_70": 1.01,
+    "clear_sky_heating_k_day_day_70": -0.038
+   },
+   {
+    "level": 39,
+    "height_km": 13.95,
+    "pressure_hpa": 164.3,
+    "temperature_k": {
+     "50": 192.48,
+     "60": 191.35,
+     "70": 190.47
+    },
+    "share_intercomparison": {
+     "40": 0.1,
+     "50": 0.127,
+     "60": 0.161,
+     "70": 0.181
+    },
+    "share_standard_error": {
+     "50": 0.009,
+     "60": 0.013,
+     "70": 0.011
+    },
+    "humidity_over_ice_day_70": 1.02,
+    "clear_sky_heating_k_day_day_70": -0.044
+   },
+   {
+    "level": 40,
+    "height_km": 14.45,
+    "pressure_hpa": 150.3,
+    "temperature_k": {
+     "50": 191.31,
+     "60": 190.17,
+     "70": 189.23
+    },
+    "share_intercomparison": {
+     "40": 0.056,
+     "50": 0.076,
+     "60": 0.09,
+     "70": 0.095
+    },
+    "share_standard_error": {},
+    "humidity_over_ice_day_70": 1.02,
+    "clear_sky_heating_k_day_day_70": -0.068
+   }
+  ],
+  "between_neighbours": {
+   "50": {
+    "level_35_less_34": {
+     "mean": -0.0150390625,
+     "standard_error": 0.007117895850523584
+    },
+    "level_34_less_33": {
+     "mean": 0.023209635416666666,
+     "standard_error": 0.005325579701753225
+    },
+    "fields_by_level_of_largest_share": {
+     "31": 1,
+     "32": 1,
+     "33": 3,
+     "34": 14,
+     "35": 10,
+     "36": 1,
+     "37": 0
+    }
+   },
+   "60": {
+    "level_35_less_34": {
+     "mean": 0.005501302083333334,
+     "standard_error": 0.004693128536513551
+    },
+    "level_34_less_33": {
+     "mean": 0.026432291666666666,
+     "standard_error": 0.003951985461078463
+    },
+    "fields_by_level_of_largest_share": {
+     "31": 0,
+     "32": 3,
+     "33": 1,
+     "34": 9,
+     "35": 16,
+     "36": 1,
+     "37": 0
+    }
+   },
+   "70": {
+    "level_35_less_34": {
+     "mean": 0.0038736979166666668,
+     "standard_error": 0.005855535464754423
+    },
+    "level_34_less_33": {
+     "mean": 0.0294921875,
+     "standard_error": 0.004933821210293122
+    },
+    "fields_by_level_of_largest_share": {
+     "31": 1,
+     "32": 0,
+     "33": 5,
+     "34": 10,
+     "35": 13,
+     "36": 1,
+     "37": 0
+    }
+   }
+  },
+  "reading": [
+   "the share is a plateau: from 10.5 to 12.0 km, four levels 4.5 K apart, it lies within 0.08 of its largest value in each window, and the levels at 11.5 and 12.0 km differ by 0.015 +/- 0.007 at day 50 (the lower leads), by 0.006 +/- 0.005 at day 60 and by 0.004 +/- 0.006 at day 70 (the upper leads within one standard error)",
+   "the reading as the rules define it, the temperature at the single level of the largest share, therefore stepped from 205.85 K to 201.46 K as the largest share passed from 11.5 km to 12.0 km, while the temperature of each of those levels stayed within 0.25 K from day 50 to day 70; 13 to 16 of a window's 30 fields hold their largest share at the level the window names and 9 to 10 at its neighbour",
+   "the cloud's upper flank rose meanwhile: the share at 12.5 km went from 0.52 to 0.60 and at 13.0 km from 0.37 to 0.47 between the windows of days 50 and 70, and the highest level with a share of 0.01 went from 15.0 km to 15.4 km between days 40 and 70",
+   "the air above 13 km holds no ozone and cools through the run, by 0.03 K/day at 13 km, 0.09 at 14.4 km and 0.15 at 16.9 km over the last ten days, and stands at a relative humidity over ice of 1.00 to 1.07 from 12.5 to 15.9 km; at 12.0 km the air cooled 0.25 K in 20 days"
+  ],
+  "temperature_by_5_day_block_k": {
+   "10.5 km": {
+    "40": 215.0,
+    "50": 214.9,
+    "60": 214.9,
+    "70": 214.9
+   },
+   "12.0 km": {
+    "40": 202.0,
+    "50": 201.6,
+    "60": 201.4,
+    "70": 201.4
+   },
+   "13.0 km": {
+    "40": 196.5,
+    "50": 195.3,
+    "60": 194.6,
+    "70": 194.3
+   },
+   "14.4 km": {
+    "40": 192.3,
+    "50": 191.0,
+    "60": 189.9,
+    "70": 189.0
+   },
+   "16.9 km": {
+    "40": 190.7,
+    "50": 188.4,
+    "60": 186.4,
+    "70": 184.9
+   },
+   "19.4 km": {
+    "40": 189.6,
+    "50": 187.7,
+    "60": 185.9,
+    "70": 184.3
+   },
+   "21.9 km": {
+    "40": 185.7,
+    "50": 183.7,
+    "60": 182.1,
+    "70": 180.8
+   },
+   "24.5 km": {
+    "40": 186.2,
+    "50": 184.7,
+    "60": 183.7,
+    "70": 182.9
+   }
+  },
+  "forms": {
+   "note": "four forms of the cold cloud's temperature on the intercomparison's share: at the single level of the largest share (the rule's); at the vertex of the parabola through that level and its neighbours; the mean of the levels within a tenth of the largest share; and the share-weighted mean over the cold layers",
+   "windows": {
+    "40": {
+     "level": 33,
+     "largest_share": 0.61,
+     "at_the_level_k": 210.55,
+     "parabola_vertex_k": 208.57,
+     "plateau_levels": [
+      32,
+      33,
+      34,
+      35
+     ],
+     "plateau_mean_k": 208.51,
+     "share_weighted_k": 211.57
+    },
+    "50": {
+     "level": 34,
+     "largest_share": 0.63,
+     "at_the_level_k": 205.85,
+     "parabola_vertex_k": 205.41,
+     "plateau_levels": [
+      32,
+      33,
+      34,
+      35
+     ],
+     "plateau_mean_k": 208.19,
+     "share_weighted_k": 210.02
+    },
+    "60": {
+     "level": 35,
+     "largest_share": 0.65,
+     "at_the_level_k": 201.46,
+     "parabola_vertex_k": 203.3,
+     "plateau_levels": [
+      32,
+      33,
+      34,
+      35
+     ],
+     "plateau_mean_k": 208.11,
+     "share_weighted_k": 209.2
+    },
+    "70": {
+     "level": 35,
+     "largest_share": 0.65,
+     "at_the_level_k": 201.42,
+     "parabola_vertex_k": 203.31,
+     "plateau_levels": [
+      33,
+      34,
+      35,
+      36
+     ],
+     "plateau_mean_k": 203.76,
+     "share_weighted_k": 208.64
+    }
+   },
+   "published": {
+    "height_m": 12000.0,
+    "largest_share": 0.57,
+    "at_the_level_k": 209.86,
+    "parabola_vertex_k": 209.42,
+    "plateau_heights_km": [
+     11.5,
+     12.0,
+     12.5
+    ],
+    "plateau_mean_k": 209.95,
+    "share_weighted_k": 211.4
+   }
+  },
+  "clear_sky_convergence": {
+   "note": "the level where the clear sky's radiative subsidence, its heating over the static stability, changes most with pressure",
+   "windows": {
+    "40": {
+     "level": 33,
+     "pressure_hpa": 275.08,
+     "temperature_k": 210.55
+    },
+    "50": {
+     "level": 33,
+     "pressure_hpa": 274.72,
+     "temperature_k": 210.34
+    },
+    "60": {
+     "level": 33,
+     "pressure_hpa": 274.63,
+     "temperature_k": 210.32
+    },
+    "70": {
+     "level": 33,
+     "pressure_hpa": 274.52,
+     "temperature_k": 210.31
+    }
+   },
+   "published": {
+    "height_m": 11500.0,
+    "pressure_hpa": 220.34,
+    "temperature_k": 214.19
+   }
+  },
+  "against_the_published_run": {
+   "heights": "the published run's largest share, 0.568, stands at 12.0 km with 0.546 at 11.5 km and 0.554 at 12.5 km; the lab's, 0.652, stands at 12.0 km with 0.648 at 11.5 km and 0.598 at 12.5 km: the peak is at one height in the two runs",
+   "temperatures_at_equal_height": {
+    "9 km": [
+     228.42,
+     236.1
+    ],
+    "10 km": [
+     219.41,
+     227.48
+    ],
+    "11 km": [
+     210.31,
+     218.62
+    ],
+    "12 km": [
+     201.42,
+     209.86
+    ],
+    "13 km": [
+     194.39,
+     202.23
+    ],
+    "order": "the lab's run at day 70, the published run"
+   },
+   "adiabats": "[calc] a pseudo-adiabat from air at a relative humidity of 0.8 at each run's lowest level, 37 m: from 296.1 K at 1,211 hPa it is 10.2 K colder at 12 km than from 297.6 K at 1,011 hPa, of which 6.1 K comes from the surface pressure at one starting temperature and 4.5 K from the 1.5 K by which the lab's lowest air is colder; the runs differ by 8.4 K there, and by 7.7 to 8.4 K from 9 to 13 km",
+   "accounts": [
+    "the thicker air, a known difference: a steeper moist adiabat makes the lab's troposphere 7.7 to 8.4 K colder than the published run's at equal height from 9 km up, in air that is steady from day 50, and the cloud's peak stands at the published height; the pseudo-adiabat gives 6.1 K of it to the surface pressure [calc]",
+    "the colder air under the cloud base, 296.1 K against 297.6 K at 37 m over the same sea, gives 4.5 K by the same calculation; the surface layer differs between the runs (the MM5 layer with Beljaars's gust against the revised MM5 layer) and the output in hand leaves its share against the thicker air's unseparated",
+    "the form of the reading: one level is 4.4 K, and the two top levels of the plateau tie within a standard error, so the single-level temperature is determined to one level at best"
+   ],
+   "partly": [
+    "the ozone-free air above the cloud: its cooling raised the upper flank and moved the largest share up one level between days 50 and 60, the 4.4 K step; it leaves the 8 K at the peak's height, present from 9 km in steady air, to the adiabat"
+   ],
+   "untested": [
+    "the square of 31.8 km against about 100 km, CM1 r22.0 with the lab's series against r19.6, and the window of 10 days against 25: the output in hand holds no second case that varies any of them",
+    "the top and the Rayleigh layer stand clear: the cloud's highest share of 0.01 is at 15.4 km, 3.7 km under the layer's base at 19.1 km"
+   ]
+  },
+  "steadiness": "the single-level form reads 210.55, 205.85, 201.46 and 201.42 K in the windows of days 40 to 70 and moves a whole level on share differences of 0.004 to 0.016; the share-weighted mean reads 211.57, 210.02, 209.20 and 208.64 K, against 211.40 K in the published run, and still falls 0.6 K in ten days as the upper flank rises"
+ },
+ "the_energy_residual": {
+  "tag": "[code] the run's domain means; [calc] the terms; [int] the attribution of the model's own source",
+  "terms": "W/m2, for the windows ending at days 40 to 70; the identity holds exactly, and the last term is estimated apart from it",
+  "windows": {
+   "40": {
+    "residual_by_the_rule": -8.25,
+    "fluxes_top_less_surface": {
+     "longwave": -154.23,
+     "shortwave": 74.58,
+     "net": -79.65
+    },
+    "heating_of_the_models_levels": {
+     "longwave": -151.23,
+     "shortwave": 73.5,
+     "net": -77.73
+    },
+    "layers_above_the_models_top": {
+     "longwave": -3.0,
+     "shortwave": 1.08,
+     "net": -1.92
+    },
+    "sensible_heat": 8.81,
+    "rain_sampled_mm_day": 2.162,
+    "rain_accumulated_mm_day": 2.132,
+    "evaporation_mm_day": 2.038,
+    "latent_heat_of_sampled_rain_at_0c": 62.59,
+    "latent_heat_of_accumulated_rain_at_0c": 61.72,
+    "water_enthalpy_input": 56.57,
+    "latent_term_less_water_enthalpy": 6.02,
+    "storage": {
+     "column_enthalpy": -8.82,
+     "of_which_vapour": -1.58,
+     "air_below_the_cloud_top_at_fixed_mass": -3.0,
+     "air_above_the_cloud_top_at_fixed_mass": -4.05,
+     "below_the_cloud_top_with_vapour": -4.58,
+     "temperature_trend_k_day": {
+      "below_the_cloud_top": -0.0247,
+      "cloud_top_to_the_rayleigh_base": -0.2025,
+      "above_the_rayleigh_base": -0.2184
+     },
+     "dry_mass_kg_m2": {
+      "below_the_cloud_top": 10356.0,
+      "cloud_top_to_the_rayleigh_base": 1256.0,
+      "above_the_rayleigh_base": 429.0
+     }
+    },
+    "models_own_source": 3.54,
+    "estimate_of_that_source": null,
+    "water_residual_by_the_rule": -3.59,
+    "water_residual_with_accumulated_rain": -2.72,
+    "identity": "residual by the rule = layers above the top + column storage + (latent term less water enthalpy) - the model's own source",
+    "closes_within": null,
+    "offset_at_zero_storage": 0.57
+   },
+   "50": {
+    "residual_by_the_rule": -5.36,
+    "fluxes_top_less_surface": {
+     "longwave": -152.69,
+     "shortwave": 74.42,
+     "net": -78.27
+    },
+    "heating_of_the_models_levels": {
+     "longwave": -149.85,
+     "shortwave": 73.35,
+     "net": -76.49
+    },
+    "layers_above_the_models_top": {
+     "longwave": -2.84,
+     "shortwave": 1.06,
+     "net": -1.77
+    },
+    "sensible_heat": 9.05,
+    "rain_sampled_mm_day": 2.206,
+    "rain_accumulated_mm_day": 2.147,
+    "evaporation_mm_day": 2.091,
+    "latent_heat_of_sampled_rain_at_0c": 63.86,
+    "latent_heat_of_accumulated_rain_at_0c": 62.14,
+    "water_enthalpy_input": 58.62,
+    "latent_term_less_water_enthalpy": 5.24,
+    "storage": {
+     "column_enthalpy": -5.12,
+     "of_which_vapour": -0.71,
+     "air_below_the_cloud_top_at_fixed_mass": -1.18,
+     "air_above_the_cloud_top_at_fixed_mass": -3.07,
+     "below_the_cloud_top_with_vapour": -1.88,
+     "temperature_trend_k_day": {
+      "below_the_cloud_top": -0.0095,
+      "cloud_top_to_the_rayleigh_base": -0.1689,
+      "above_the_rayleigh_base": -0.1828
+     },
+     "dry_mass_kg_m2": {
+      "below_the_cloud_top": 10516.0,
+      "cloud_top_to_the_rayleigh_base": 1099.0,
+      "above_the_rayleigh_base": 426.0
+     }
+    },
+    "models_own_source": 3.7,
+    "estimate_of_that_source": {
+     "falling_water_warmed_without_cost": 5.93,
+     "its_potential_energy_unreturned": -2.9,
+     "condensation_of_water_the_budget_lacks": 1.05,
+     "water_the_budget_lacks_mm_day": 0.036,
+     "sum": 4.08
+    },
+    "water_residual_by_the_rule": -3.33,
+    "water_residual_with_accumulated_rain": -1.61,
+    "identity": "residual by the rule = layers above the top + column storage + (latent term less water enthalpy) - the model's own source",
+    "closes_within": -0.38,
+    "offset_at_zero_storage": -0.24
+   },
+   "60": {
+    "residual_by_the_rule": -5.77,
+    "fluxes_top_less_surface": {
+     "longwave": -150.9,
+     "shortwave": 74.3,
+     "net": -76.6
+    },
+    "heating_of_the_models_levels": {
+     "longwave": -148.18,
+     "shortwave": 73.25,
+     "net": -74.93
+    },
+    "layers_above_the_models_top": {
+     "longwave": -2.73,
+     "shortwave": 1.05,
+     "net": -1.68
+    },
+    "sensible_heat": 9.1,
+    "rain_sampled_mm_day": 2.133,
+    "rain_accumulated_mm_day": 2.169,
+    "evaporation_mm_day": 2.104,
+    "latent_heat_of_sampled_rain_at_0c": 61.73,
+    "latent_heat_of_accumulated_rain_at_0c": 62.79,
+    "water_enthalpy_input": 58.87,
+    "latent_term_less_water_enthalpy": 2.86,
+    "storage": {
+     "column_enthalpy": -3.21,
+     "of_which_vapour": -0.25,
+     "air_below_the_cloud_top_at_fixed_mass": -0.22,
+     "air_above_the_cloud_top_at_fixed_mass": -2.55,
+     "below_the_cloud_top_with_vapour": -0.46,
+     "temperature_trend_k_day": {
+      "below_the_cloud_top": -0.0018,
+      "cloud_top_to_the_rayleigh_base": -0.1389,
+      "above_the_rayleigh_base": -0.1543
+     },
+     "dry_mass_kg_m2": {
+      "below_the_cloud_top": 10514.0,
+      "cloud_top_to_the_rayleigh_base": 1103.0,
+      "above_the_rayleigh_base": 423.0
+     }
+    },
+    "models_own_source": 3.75,
+    "estimate_of_that_source": {
+     "falling_water_warmed_without_cost": 6.03,
+     "its_potential_energy_unreturned": -2.96,
+     "condensation_of_water_the_budget_lacks": 1.68,
+     "water_the_budget_lacks_mm_day": 0.058,
+     "sum": 4.75
+    },
+    "water_residual_by_the_rule": -0.82,
+    "water_residual_with_accumulated_rain": -1.87,
+    "identity": "residual by the rule = layers above the top + column storage + (latent term less water enthalpy) - the model's own source",
+    "closes_within": -1.0,
+    "offset_at_zero_storage": -2.56
+   },
+   "70": {
+    "residual_by_the_rule": -5.85,
+    "fluxes_top_less_surface": {
+     "longwave": -151.11,
+     "shortwave": 74.33,
+     "net": -76.78
+    },
+    "heating_of_the_models_levels": {
+     "longwave": -148.47,
+     "shortwave": 73.29,
+     "net": -75.18
+    },
+    "layers_above_the_models_top": {
+     "longwave": -2.64,
+     "shortwave": 1.04,
+     "net": -1.6
+    },
+    "sensible_heat": 9.08,
+    "rain_sampled_mm_day": 2.137,
+    "rain_accumulated_mm_day": 2.147,
+    "evaporation_mm_day": 2.101,
+    "latent_heat_of_sampled_rain_at_0c": 61.85,
+    "latent_heat_of_accumulated_rain_at_0c": 62.14,
+    "water_enthalpy_input": 59.03,
+    "latent_term_less_water_enthalpy": 2.82,
+    "storage": {
+     "column_enthalpy": -2.42,
+     "of_which_vapour": -0.19,
+     "air_below_the_cloud_top_at_fixed_mass": 0.06,
+     "air_above_the_cloud_top_at_fixed_mass": -2.09,
+     "below_the_cloud_top_with_vapour": -0.13,
+     "temperature_trend_k_day": {
+      "below_the_cloud_top": 0.0005,
+      "cloud_top_to_the_rayleigh_base": -0.1142,
+      "above_the_rayleigh_base": -0.1264
+     },
+     "dry_mass_kg_m2": {
+      "below_the_cloud_top": 10512.0,
+      "cloud_top_to_the_rayleigh_base": 1107.0,
+      "above_the_rayleigh_base": 422.0
+     }
+    },
+    "models_own_source": 4.64,
+    "estimate_of_that_source": {
+     "falling_water_warmed_without_cost": 6.04,
+     "its_potential_energy_unreturned": -2.95,
+     "condensation_of_water_the_budget_lacks": 1.18,
+     "water_the_budget_lacks_mm_day": 0.041,
+     "sum": 4.28
+    },
+    "water_residual_by_the_rule": -1.04,
+    "water_residual_with_accumulated_rain": -1.33,
+    "identity": "residual by the rule = layers above the top + column storage + (latent term less water enthalpy) - the model's own source",
+    "closes_within": 0.36,
+    "offset_at_zero_storage": -3.43
+   }
+  },
+  "reading": [
+   "the layers RRTMG adds above the model's top take 1.6 to 1.8 W/m2 from the fluxes' difference that the model's levels never lose (2.6 to 2.8 of infrared lost, 1.0 of sunlight gained): the candidate named beforehand is real and a quarter of the residual",
+   "the column stores energy at -5.1, -3.2 and -2.4 W/m2 in the windows of days 50, 60 and 70. The air above the cloud's top, 13% of the mass, cooling at 0.11 to 0.18 K/day, accounts for -3.1, -2.6 and -2.1 of it; the air below the cloud's top with its vapour for -1.9, -0.5 and -0.1",
+   "the rule's latent term, the rain sampled every 30 minutes at the latent heat of 0 C, exceeds the enthalpy the water brings (evaporation at the sea's temperature less the rain's heat on leaving) by 2.8 to 5.2 W/m2; the sampling alone moves it by -1.7 to +1.1 W/m2 against CM1's accumulated rain",
+   "what then remains, 3.7 to 4.6 W/m2 of heat that the model's air gains beyond those inputs, matches within 1.0 W/m2 the sum of three terms computed from the output: the falling water warmed on its way down at no cost to the air (6.0, from the precipitation fluxes and the temperature by level; the namelist holds efall = 0, CM1's energy fallout term off), less the potential energy of that water, which no friction returns (2.9 to 3.0), plus the condensation of 0.04 to 0.06 mm/day by which the rain exceeds the evaporation at a steady precipitable water (1.1 to 1.7)",
+   "the Rayleigh layer relaxes the air toward its horizontal mean and holds 0.5 to 0.6 W/m2 of the levels' radiative cooling above its base; it adds no term to the domain's mean",
+   "at zero storage the rule's residual would therefore stand near -2 to -3 W/m2 in this box (-2.0, -1.5 and -3.1 with the rain taken from its accumulation), at its bound of 3: as defined it reads the budget's bookkeeping with the storage, and a settled run of this configuration sits at the bound's edge",
+   "the published run shows the same sign by the Step 1 audit's values of its files: its rain at 2.501e6 J/kg exceeds its evaporation's heat by 4.6 W/m2 (79.7 against 75.1), and the rule's residual on its 25 days reads -0.9 W/m2 under a top at 33 km and an air above the cloud that ozone holds steady"
+  ]
+ },
+ "by_the_rules_as_written": {
+  "tag": "[int]",
+  "check": "the miss is read against the known differences as the rule asks: the temperature at the peak follows from the thicker air's adiabat and from the form's resolution of one level, the peak stands at the published height, the five other quantities pass in all three windows, and all six passed at day 50. The reading's statement is that the pair goes on",
+  "equilibrium": "earth_morrison stands short of equilibrium at its longest, through the energy residual alone; every drift holds in the windows of days 60 and 70. The rules let a lunar run start from a run declared short of equilibrium, with each reading's drift carried into the comparison's uncertainty; the declaration and the study's days, [40, 50] to [60, 70], are a decision and a commit",
+  "as_a_start": "the window of days 60 to 70 is the most settled state the run holds: the air below the cloud's top keeps its temperature within 0.0005 K/day and its vapour within 0.005 mm/day, and the cloud's effects drift within 1.2 W/m2; the air above the cloud's top still cools at 0.11 to 0.13 K/day, which the lunar run inherits and continues"
+ },
+ "proposals": {
+  "tag": "[prop] none is applied; the reader, the rules and the specification stand as committed at f4d82df",
+  "energy_part": "the criterion's energy part reads the storage it was meant to bound: the trend over the window of the mass-weighted mean temperature of the air below the cloud's top times that air's heat capacity, plus the latent heat of the precipitable water's trend, within the same 3 W/m2. The residual by the fluxes stays a reported value with its four terms. The rules already keep the air above the cloud outside the criterion, and the residual by the fluxes counts that air, RRTMG's layers above the top and the latent heat's bookkeeping. Read both ways: the rule's residual -8.25, -5.36, -5.77, -5.85 in the windows of days 40 to 70; the proposed form -4.58, -1.88, -0.46, -0.13; the whole column's storage -8.82, -5.12, -3.21, -2.42",
+  "rain": "the reader takes the window's rain from CM1's accumulated rain in the domain means in place of the mean of 480 sampled rates: 2.147, 2.169 and 2.147 mm/day against 2.206, 2.133 and 2.137; the water residual then reads -1.61, -1.87 and -1.33 W/m2 where the rule's reads -3.33, -0.82 and -1.04",
+  "check_form": "the check's temperature keeps its rule and its range, and the results state the single-level value with its resolution of one level beside the share-weighted mean; the alternative, a pass mark on the share-weighted mean (211.4 K in the published run) within the same distances as now, 204.5 to 221.5 K, would pass the three windows at 210.0, 209.2 and 208.6 K and is a range set after the reading",
+  "study": "both Earth sides run to day 70 and are read over days 60 to 70, and each lunar side starts from those days, so that the two schemes' Earth sides are read at one age of the air above the cloud",
+  "in_the_verdicts_terms": "none of these touches D, the lunar side's net cloud effect less the Earth side's, or its standard errors. They decide whether a run counts as in equilibrium: under the rule's residual every run of this configuration is likely to stand short at its longest, each comparison then carries both sides' drifts in u, and each run that others start from stops the chain for a declaration"
+ },
+ "options": {
+  "tag": "[calc] hours on 8 threads and GB at the measured rates; 1.68 hours and 2.05 GB are spent",
+  "as_specified": "declare earth_morrison short of equilibrium, move moon_morrison's start to days 60 to 70 by a commit, and restart: the six runs left take 6.3 hours planned and 8.7 with each at its longest, which the rule's residual makes likely; the chain stops again after moon_morrison and after earth_nssl; about 12 GB in all",
+  "with_the_two_reader_proposals": "the same restart with the energy part and the rain amended and both Earth sides to day 70: 6.9 hours planned for the six runs left (earth_nssl 2.15, moon_morrison 1.15, moon_nssl 1.53, the three sensitivities 2.07), 8.7 with the lunar runs at their longest; about 9.7 to 11.7 GB in all",
+  "earth_air_control": "an Earth-air control at 1,014.8 hPa, the specification's answer to a missed check: 1.2 hours to day 50 or 1.7 to day 70, 1.5 to 2.1 GB, with a scenario of Earth's air and a line in the store's test before it. It would separate the thicker air's part of the colder peak and of the rain (2.14 against 2.75 mm/day) from the surface layer's and the domain's, which the adiabats leave joined",
+  "longer_earth_run": "a continuation of 30 days from days 60 to 70, a case of its own: 0.7 hours, 0.9 GB. The air above the cloud would cool on at a rate that fell a quarter every ten days; the air below is steady already",
+  "recommendation": "restart with the two reader proposals and the Earth sides at day 70, the check's rule kept and this reading standing as its answer; hold the Earth-air control for the results, where it would bear on how far the Earth side resembles the published run"
+ },
+ "chain": {
+  "tag": "[code] agents/cold_cloud_step3/chain/chain.py, sha256 3b46598b...0c68",
+  "resumes_from": "earth_morrison complete at 42 segments; no other case is written. A restart of the driver as it stands reads the gate at day 70 again and ends with code 10 at once",
+  "needs": [
+   "a record of the decisions the driver honours: the check's reading for earth_morrison, and for each run that others start from whether a declared shortfall lets its dependents start",
+   "in place of the stop on any run that went past its planned end, a comparison of each dependent's start days in the study with the last gate's window: the chain goes on where they agree and stops with code 11 where they differ",
+   "the planned segments of the two Earth sides at 42 where the study's proposal is taken",
+   "an amended reader is a new commit sent to the code folder; the finished run keeps its key, since the reader stands outside the case writer's producer and the study's change touches the lunar cases alone"
+  ],
+  "codes_11_and_12": "under the rule's residual each run that others start from is likely to end with code 12; under the proposed energy part earth_morrison counts as in equilibrium in each of its three windows and the codes keep their meaning"
+ },
+ "limits": [
+  "one run of one scheme; earth_nssl is unrun, and the lunar side's residual holds terms of other sizes: RRTMG's layers above its top lost 8.9 W/m2 of infrared in a lunar timing test",
+  "the falling water's terms are computed from domain means of the precipitation fluxes and of temperature, which leaves out their covariance within the domain; the estimate closes the budget within 1.0 W/m2 and no run with efall = 1 tests the attribution",
+  "the storage is a linear trend over 480 records; between windows it differs from the halves' difference by up to 0.5 W/m2",
+  "the adiabats are pseudo-adiabats over liquid water from one level's air; each run stands 6.5 to 8.2 K below its own at 12 km, so the calculation speaks of their difference alone",
+  "the published run's cloud fraction is CM1 r19.6's own variable, read as the intercomparison's threshold on 600 records; the lab's is computed from 30 files of fields a window"
+ ],
+ "amendment_taken": {
+  "tag": "[read] the project's decision of 10 December 2026; [code] the amended reader on the run's four windows",
+  "decision": "of this record's proposals the energy part, the rain and the Earth sides' length are taken (lab/validation/cold_cloud_rce_rules.json, `amendments`; lab/design/cold_cloud_step3.md, section 11); the check's rule stands as written with this record as the reading of its miss, the pair goes on, and the share-weighted mean temperature is reported beside the single-level value with no mark of its own",
+  "windows_read_both_ways": {
+   "40": {
+    "by_the_first_rule": {
+     "energy_residual_by_the_fluxes": -8.25,
+     "water_residual_on_sampled_rain": -3.59
+    },
+    "as_amended": {
+     "storage_under_the_cloud_top": -4.26,
+     "water_residual_on_accumulated_rain": -2.72,
+     "counts_as_in_equilibrium": false,
+     "failing": [
+      "energy_w_m2",
+      "mean_temperature_k"
+     ]
+    },
+    "reported": {
+     "column_storage": -8.26,
+     "layers_above_the_top": -1.92,
+     "rain_accumulated_mm_day": 2.132,
+     "rain_sampled_mm_day": 2.162
+    },
+    "check": {
+     "passes": true,
+     "missing": [],
+     "peak_temperature_k": 210.55,
+     "share_weighted_temperature_k": 211.57
+    }
+   },
+   "50": {
+    "by_the_first_rule": {
+     "energy_residual_by_the_fluxes": -5.36,
+     "water_residual_on_sampled_rain": -3.33
+    },
+    "as_amended": {
+     "storage_under_the_cloud_top": -1.74,
+     "water_residual_on_accumulated_rain": -1.61,
+     "counts_as_in_equilibrium": true,
+     "failing": []
+    },
+    "reported": {
+     "column_storage": -4.88,
+     "layers_above_the_top": -1.77,
+     "rain_accumulated_mm_day": 2.147,
+     "rain_sampled_mm_day": 2.206
+    },
+    "check": {
+     "passes": true,
+     "missing": [],
+     "peak_temperature_k": 205.85,
+     "share_weighted_temperature_k": 210.02
+    }
+   },
+   "60": {
+    "by_the_first_rule": {
+     "energy_residual_by_the_fluxes": -5.77,
+     "water_residual_on_sampled_rain": -0.82
+    },
+    "as_amended": {
+     "storage_under_the_cloud_top": -0.41,
+     "water_residual_on_accumulated_rain": -1.87,
+     "counts_as_in_equilibrium": true,
+     "failing": []
+    },
+    "reported": {
+     "column_storage": -3.12,
+     "layers_above_the_top": -1.68,
+     "rain_accumulated_mm_day": 2.169,
+     "rain_sampled_mm_day": 2.133
+    },
+    "check": {
+     "passes": false,
+     "missing": [
+      "peak_temperature_k"
+     ],
+     "peak_temperature_k": 201.46,
+     "share_weighted_temperature_k": 209.2
+    }
+   },
+   "70": {
+    "by_the_first_rule": {
+     "energy_residual_by_the_fluxes": -5.85,
+     "water_residual_on_sampled_rain": -1.04
+    },
+    "as_amended": {
+     "storage_under_the_cloud_top": -0.09,
+     "water_residual_on_accumulated_rain": -1.33,
+     "counts_as_in_equilibrium": true,
+     "failing": []
+    },
+    "reported": {
+     "column_storage": -2.36,
+     "layers_above_the_top": -1.6,
+     "rain_accumulated_mm_day": 2.147,
+     "rain_sampled_mm_day": 2.137
+    },
+    "check": {
+     "passes": false,
+     "missing": [
+      "peak_temperature_k"
+     ],
+     "peak_temperature_k": 201.42,
+     "share_weighted_temperature_k": 208.64
+    }
+   }
+  },
+  "first_rule_failing": {
+   "note": "the criterion's parts that failed under the first rule, from the chain's three gates",
+   "50": [
+    "energy_w_m2",
+    "water_w_m2"
+   ],
+   "60": [
+    "energy_w_m2"
+   ],
+   "70": [
+    "energy_w_m2"
+   ]
+  },
+  "form": "the amended reader weighs the vapour's trend by the latent heat of 2.501e6 J/kg that it takes for the rain and the evaporation; this record's proposal weighed it by CM1's enthalpy constant, 3.135e6 J/kg, and held the air's heat capacity at 1,011 J/kg/K, which gave -4.58, -1.88, -0.46 and -0.13 W/m2 where the reader gives -4.26, -1.74, -0.41 and -0.09",
+  "scripts": "agents/cold_cloud_step3/stop_reading/amended_gate_40.json to amended_gate_70.json, the reader's gate with --check --end-day on the run in place"
+ }
+}

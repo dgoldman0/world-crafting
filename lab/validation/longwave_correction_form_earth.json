@@ -1,0 +1,6307 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the reading of lab/validation/longwave_correction_form.json made on the Earth control: what the longwave correction's table (patch 09, NLWCORR, lwcorr.dat) leaves on the fixed-sea runs that hold a reference pass where each row is scaled with its layer's temperature as (T / T_ref)^n, n = 0 holding the rows fixed and n = 4 being the form the model applies. Under each form a table is fitted on each state and applied to the others. Arithmetic on stored columns and stored reference fluxes: no model run, no reference pass, and lab code and model code unchanged",
+ "made": "2026-12-06",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [int] interpretation; [prop] proposal",
+ "evidence": "a calculation on two states of one configuration of one model at T21 on ten levels, the fixed-sea Kuo run before and after its own longwave table, against a reference that is itself a calculation, the correlated-k model, read beside its line-by-line model on six columns of the first state alone; a third state under another convection scheme enters under the even lay-out alone. The sea stands at its files in each run, so the states differ by the upper air that the table cooled and by under 1 K at the surface. No run has read a table of another form than T^4",
+ "summary": "On the Earth control rows held fixed pass the criterion and the form in the model fails it, as on the Moon, by a smaller margin. Under the power lay-out, the tables' own, the table fitted on the Kuo run without a table leaves 0.02 W/m2 over land and -0.55 W/m2 over sea at the top of the run under the Earth table with its rows held fixed, 0.90 and 0.28 at n = 1, 2.49 and 1.81 at n = 3, and 3.22 and 2.52 at n = 4; the reverse pair gives -3.23 and -2.45 at n = 4. Forms n = 0 to 3 pass and n = 4 fails. The largest residual at the top is smallest at n = 0.32 (0.31 W/m2), and the bound holds from n = 0 to 3.00. By layer both forms hold within 2.5 W/m2 on the other state, fixed rows within 1.9 and scaled rows within 2.3 W/m2; fixed rows do worse in the top two layers, by up to 1.0 W/m2 at sigma 0.119, and scaled rows at sigma 0.211 and 0.317 and at the top. Under the even lay-out, with the Betts-Miller run as a third state, n = 0 to 3 pass on six pairs and n = 4 fails on the two pairs of the Kuo runs over land (2.77 W/m2) while it passes on the four pairs with the Betts-Miller run (at most 1.7 W/m2). Within a state the scaling does work on Earth: on its own sample a table of fixed rows leaves 7.2 and 7.7 W/m2 in the lowest layer of the southern polar band where rows scaled with T^4 leave 3.7 and 4.3, and at the top 2.6 and 2.9 W/m2 by column where scaled rows leave 4.1 and 3.4; on the Moon's own samples the two forms stand within 0.35 W/m2 of one another by band. Beside the Moon, in the two top layers the scheme's error falls as the layer cools on both worlds, at sigma 0.119 to 0.66 of its size for 10.2 K on Earth and to 0.65 for 9.8 K on the Moon, where T^4 gives 0.82 on both; at sigma 0.317 and 0.437 it grows on both; at sigma 0.211 it grows on Earth and falls on the Moon. Below sigma 0.63 Earth's two states differ by 0.7 to 1.8 K and their errors by 0.65 W/m2 at most in a layer, so the Moon's changes there, up to 6.7 W/m2 in a layer, find no counterpart; at the top the scheme's shortfall falls on Earth, 3.32 to 2.93 W/m2, and grows on the Moon, 1.68 to 3.28 W/m2",
+ "criterion": {
+  "text": "a form passes where a table fitted on one state leaves at most 2.5 W/m2 in the mean at the top, over land and over sea, on the other",
+  "bound_at_the_top_w_m2": 2.5,
+  "fixed": "the lunar reading's criterion (lab/validation/longwave_correction_form.json), named for this work in its brief, approved by the author on 2026-12-06, before any number of this record was computed. The brief belongs to the session and no rules file was committed beforehand",
+  "where_the_verdict_is_read": "on the two states that hold a pass under the power lay-out, the lay-out of the Earth table and of the lunar tables: two pairs. The six pairs under the even lay-out are read beside it",
+  "what_it_leaves_out": "the criterion reads the mean at the top over land and over sea; the residuals by layer, at the ground and by band of latitude are stated beside it and enter no verdict"
+ },
+ "states": {
+  "tag": "[read] the stored reductions and reference passes of sections 20 and 21; [calc] the means",
+  "which": "the three fixed-sea runs of the Earth control that hold a reference pass. A and B hold the power lay-out on eight sublayers and the even lay-out on two; C holds the even lay-out alone. A pair \"a on b\" is the table fitted on a and applied to b",
+  "layers": [
+   "sigma 0.038",
+   "sigma 0.119",
+   "sigma 0.211",
+   "sigma 0.317",
+   "sigma 0.437",
+   "sigma 0.567",
+   "sigma 0.699",
+   "sigma 0.823",
+   "sigma 0.924",
+   "sigma 0.983",
+   "ground",
+   "top (sum)"
+  ],
+  "by_state": {
+   "kuo": {
+    "what": "A: the fixed-sea Kuo run without a table (agents/fixed_sea_runs/runs/earth_fixed_kuo), years 6 to 15: the 60 records on which the Earth table was fitted, in year y the records y-5, y+55, y+115, y+175, y+235 and y+295",
+    "formed_under": "no table (NLWCORR 0)",
+    "records": 60,
+    "columns": 122880,
+    "levels": 10,
+    "reference_passes": {
+     "power": "eight sublayers a layer",
+     "even": "two sublayers a layer"
+    },
+    "surface_temperature_k": {
+     "all": 287.534,
+     "land": 281.526,
+     "sea": 289.969
+    },
+    "layer_temperature_k": [
+     215.258,
+     209.4,
+     223.366,
+     238.758,
+     252.971,
+     263.698,
+     271.857,
+     278.075,
+     282.751,
+     285.712
+    ],
+    "vapour_column_kg_m2": {
+     "all": 26.963,
+     "land": 22.003,
+     "sea": 28.973
+    },
+    "land_share_by_area": 0.2884,
+    "outgoing_infrared_of_the_copy_without_a_table_w_m2": 253.579,
+    "outgoing_infrared_of_the_reference_w_m2": {
+     "power": 256.897,
+     "even": 255.723
+    },
+    "error_of_the_scheme_w_m2": {
+     "what": "the copy without a table less the reference, by layer from the top, at the ground and at the top; the rows that a table fitted here holds fixed",
+     "power": {
+      "all": [
+       1.845,
+       5.158,
+       8.906,
+       7.02,
+       3.095,
+       -0.833,
+       -3.179,
+       -4.237,
+       -7.542,
+       -11.234,
+       4.319,
+       3.317
+      ],
+      "land": [
+       1.718,
+       4.129,
+       8.141,
+       6.795,
+       3.734,
+       0.544,
+       -1.806,
+       -4.577,
+       -8.623,
+       -4.557,
+       -3.041,
+       2.455
+      ],
+      "sea": [
+       1.896,
+       5.575,
+       9.216,
+       7.111,
+       2.837,
+       -1.391,
+       -3.736,
+       -4.099,
+       -7.104,
+       -13.94,
+       7.302,
+       3.667
+      ]
+     },
+     "even": {
+      "all": [
+       1.844,
+       4.879,
+       8.306,
+       6.468,
+       2.894,
+       -0.839,
+       -3.147,
+       -4.382,
+       -7.595,
+       -11.064,
+       4.78,
+       2.143
+      ],
+      "land": [
+       1.723,
+       3.907,
+       7.627,
+       6.327,
+       3.518,
+       0.449,
+       -1.868,
+       -4.633,
+       -8.558,
+       -4.443,
+       -2.646,
+       1.402
+      ],
+      "sea": [
+       1.892,
+       5.273,
+       8.581,
+       6.525,
+       2.641,
+       -1.361,
+       -3.666,
+       -4.28,
+       -7.205,
+       -13.747,
+       7.79,
+       2.443
+      ]
+     }
+    },
+    "switches": {
+     "NO3": 1,
+     "NPBROADEN": 1,
+     "NTWILW": 0,
+     "NTWLCLEAR": 0,
+     "NGASBANDS": 0,
+     "NLWCORR": 0
+    },
+    "read_sha256": {
+     "earth_fixed_kuo.00006.npz": "4d2e5b66759bffcf9fb947418ad708503f04c9f15adc87ee7a69ff4f6bde0d27",
+     "earth_fixed_kuo.00007.npz": "414eff85fcdcb3e529b1e597ad512f79746c2b1b8b1103c791e1f3027614506b",
+     "earth_fixed_kuo.00008.npz": "28007b5058aa456b08596ecccd3e9b9b74924dcfd18287b442a1f31257b98f15",
+     "earth_fixed_kuo.00009.npz": "30af7dd7ddc537612aef240d15ff25aa155ffd8f047d930a5d3c1aca29580c33",
+     "earth_fixed_kuo.00010.npz": "09ab923b309b8a6b71409a6fc224e8b66eb8bca8bc37cc397259cc672056da44",
+     "earth_fixed_kuo.00011.npz": "4377d7a3831e47ba96c2a02f782adc87d8cb177cad536f8153fa1aeae6d33404",
+     "earth_fixed_kuo.00012.npz": "8b57791a3352d0780693e2ee6622ba1f1505866ec1c8e35cf88911592b18a4e4",
+     "earth_fixed_kuo.00013.npz": "b8a7ae684107fe58cc4c292efe3525273e0f779635296de06066ad84a1891ddd",
+     "earth_fixed_kuo.00014.npz": "8f309436f057e5c205f9fa3e06fdf0a8164837148ae70cf845eae9b403de05b1",
+     "earth_fixed_kuo.00015.npz": "7351b34f0740951742aa4a120d5d68506ef07b3f88b5eb3d6d78fcd2b912f30b",
+     "earth_fixed_kuo.reference.npz": "a3c93b69720cf5cdb8245436090574f4356b14a5fc9268bc253a5721d790f20d"
+    },
+    "run_inputs_sha256": {
+     "planet_namelist": "40a0035ef4b86646310b082fe5403cb16cf37063add60ef6f1df90859417b4bd",
+     "radmod_namelist": "cd705a2c6fafcc2a112edd554df15ee6748497d387b0387b12145e8dc0e302b0",
+     "plasim_namelist": "cc561749bd12d85dde13572b75123f6b64212d8aebfc825a448b6269ccdb5495"
+    }
+   },
+   "kuo_table": {
+    "what": "B: the same run under the Earth table (agents/earth_longwave_fit/runs/earth_fixed_kuo_lwcorr, NLWCORR 1), years 6 to 15: 60 records, the same record numbers",
+    "formed_under": "the Earth table of section 21 (lwcorr.dat, sha256 82f54a27...1887), fitted on A under the power lay-out with a term for the ground and applied by the model with rows scaled as T^4",
+    "records": 60,
+    "columns": 122880,
+    "levels": 10,
+    "reference_passes": {
+     "power": "eight sublayers a layer",
+     "even": "two sublayers a layer"
+    },
+    "surface_temperature_k": {
+     "all": 288.44,
+     "land": 284.024,
+     "sea": 290.23
+    },
+    "layer_temperature_k": [
+     207.333,
+     199.236,
+     216.007,
+     235.971,
+     251.738,
+     263.671,
+     272.508,
+     279.371,
+     284.402,
+     287.518
+    ],
+    "vapour_column_kg_m2": {
+     "all": 25.918,
+     "land": 21.403,
+     "sea": 27.748
+    },
+    "land_share_by_area": 0.2884,
+    "outgoing_infrared_of_the_copy_without_a_table_w_m2": 255.331,
+    "outgoing_infrared_of_the_reference_w_m2": {
+     "power": 258.264,
+     "even": 256.771
+    },
+    "error_of_the_scheme_w_m2": {
+     "what": "the copy without a table less the reference, by layer from the top, at the ground and at the top; the rows that a table fitted here holds fixed",
+     "power": {
+      "all": [
+       0.183,
+       3.389,
+       9.772,
+       8.58,
+       3.996,
+       0.081,
+       -2.931,
+       -4.408,
+       -8.19,
+       -11.464,
+       3.923,
+       2.932
+      ],
+      "land": [
+       0.103,
+       2.739,
+       8.52,
+       8.33,
+       4.838,
+       1.546,
+       -1.516,
+       -4.856,
+       -9.439,
+       -4.702,
+       -3.085,
+       2.478
+      ],
+      "sea": [
+       0.216,
+       3.652,
+       10.28,
+       8.682,
+       3.654,
+       -0.512,
+       -3.504,
+       -4.226,
+       -7.683,
+       -14.205,
+       6.764,
+       3.116
+      ]
+     },
+     "even": {
+      "all": [
+       0.236,
+       3.22,
+       8.927,
+       7.933,
+       3.722,
+       -0.009,
+       -2.912,
+       -4.577,
+       -8.255,
+       -11.27,
+       4.426,
+       1.44
+      ],
+      "land": [
+       0.161,
+       2.607,
+       7.833,
+       7.74,
+       4.52,
+       1.381,
+       -1.592,
+       -4.912,
+       -9.359,
+       -4.578,
+       -2.666,
+       1.135
+      ],
+      "sea": [
+       0.266,
+       3.468,
+       9.37,
+       8.011,
+       3.399,
+       -0.572,
+       -3.447,
+       -4.442,
+       -7.807,
+       -13.983,
+       7.3,
+       1.563
+      ]
+     }
+    },
+    "switches": {
+     "NO3": 1,
+     "NPBROADEN": 1,
+     "NTWILW": 0,
+     "NTWLCLEAR": 0,
+     "NGASBANDS": 0,
+     "NLWCORR": 1
+    },
+    "read_sha256": {
+     "earth_fixed_kuo_lwcorr.00006.npz": "94e1ee3755c604bacdae3813c0c0c5316f0854cd081e80aeaea0b668045eb788",
+     "earth_fixed_kuo_lwcorr.00007.npz": "b890fdb68c78f2adc8f7f1690eaa7a357260eb13e7fc413481ba56b75a394d17",
+     "earth_fixed_kuo_lwcorr.00008.npz": "d86909274482eb40e74f2f3722845b136a177c9822d2bf5e73d2c6e6e2b2222a",
+     "earth_fixed_kuo_lwcorr.00009.npz": "090883b158f63fbedc82718684bd2a7dd2f73b7701f9a098b359e992e9e3eb68",
+     "earth_fixed_kuo_lwcorr.00010.npz": "ab0fc4af4284575afa9dbb4e2bd2a027b03a92922d14f713d3342f13494b90e4",
+     "earth_fixed_kuo_lwcorr.00011.npz": "ada9ef0b539018e51a37addb3bd97353f29206e2eeeecfdf1dd15d9651bc74f9",
+     "earth_fixed_kuo_lwcorr.00012.npz": "d4d6880b9d368924e9b77e0fffa0568d37e42ceb7759ebd142def6f9ee97d387",
+     "earth_fixed_kuo_lwcorr.00013.npz": "e1e1356f4cb30d4b7fcf2002aba289a75cb2e5e539da02398129fdc4399e17ed",
+     "earth_fixed_kuo_lwcorr.00014.npz": "ff0ba559f918f3abae734c33acb6627521c63c1839cda53c7043f9eb5ff56ac4",
+     "earth_fixed_kuo_lwcorr.00015.npz": "9c4670fca3e64ae4e2a638aa8a0e8974a138eb08c621eec2d95b3981f99a90be",
+     "earth_fixed_kuo_lwcorr.reference.npz": "41846baf020cb79b9ff8310332a55f433173f392dbc8f9495e6232b3d3b7c567"
+    },
+    "run_inputs_sha256": {
+     "planet_namelist": "40a0035ef4b86646310b082fe5403cb16cf37063add60ef6f1df90859417b4bd",
+     "radmod_namelist": "e56a916f507e3c21eae2587365bd6ee337dfc46300c3526bc90a91fe29d426c2",
+     "plasim_namelist": "cc561749bd12d85dde13572b75123f6b64212d8aebfc825a448b6269ccdb5495",
+     "lwcorr.dat": "82f54a274bce18f32de7b7ebcd564d8f1dc3a28ea5b7930031ba489da2fc1887"
+    }
+   },
+   "bm": {
+    "what": "C: the fixed-sea Betts-Miller run with mixing 2.1 per e-folding and RH_BM 0.83 (agents/fixed_sea_runs/runs/earth_fixed_bm_210_n4_rh083), years 6 to 15: 120 records, in year y the records y-5, y+25, ..., twelve a year",
+    "formed_under": "no table (NLWCORR 0)",
+    "records": 120,
+    "columns": 245760,
+    "levels": 10,
+    "reference_passes": {
+     "power": "none",
+     "even": "two sublayers a layer"
+    },
+    "surface_temperature_k": {
+     "all": 287.905,
+     "land": 282.722,
+     "sea": 290.006
+    },
+    "layer_temperature_k": [
+     215.254,
+     208.711,
+     221.952,
+     237.945,
+     252.343,
+     264.219,
+     272.203,
+     278.061,
+     283.416,
+     286.554
+    ],
+    "vapour_column_kg_m2": {
+     "all": 28.412,
+     "land": 21.846,
+     "sea": 31.073
+    },
+    "land_share_by_area": 0.2884,
+    "outgoing_infrared_of_the_copy_without_a_table_w_m2": 253.891,
+    "outgoing_infrared_of_the_reference_w_m2": {
+     "power": null,
+     "even": 255.902
+    },
+    "error_of_the_scheme_w_m2": {
+     "what": "the copy without a table less the reference, by layer from the top, at the ground and at the top; the rows that a table fitted here holds fixed",
+     "power": null,
+     "even": {
+      "all": [
+       1.647,
+       4.549,
+       7.899,
+       7.287,
+       3.347,
+       -0.808,
+       -3.085,
+       -4.116,
+       -8.343,
+       -11.806,
+       5.439,
+       2.012
+      ],
+      "land": [
+       1.524,
+       3.599,
+       7.107,
+       6.85,
+       4.227,
+       1.103,
+       -1.611,
+       -4.781,
+       -9.197,
+       -4.89,
+       -2.244,
+       1.689
+      ],
+      "sea": [
+       1.697,
+       4.935,
+       8.22,
+       7.464,
+       2.991,
+       -1.583,
+       -3.682,
+       -3.846,
+       -7.997,
+       -14.609,
+       8.553,
+       2.143
+      ]
+     }
+    },
+    "switches": {
+     "NO3": 1,
+     "NPBROADEN": 1,
+     "NTWILW": 0,
+     "NTWLCLEAR": 0,
+     "NGASBANDS": 0,
+     "NLWCORR": 0
+    },
+    "read_sha256": {
+     "earth_fixed_bm_210_n4_rh083.00006.npz": "0810a3ffc3698cfea0a369a67fcc9670ea7b974d0811cc2ac64e09463078cded",
+     "earth_fixed_bm_210_n4_rh083.00007.npz": "dff28c6ab5f28954bbd53dcd4c2499968f829a79581c72a40f635a2a3e0a82a3",
+     "earth_fixed_bm_210_n4_rh083.00008.npz": "9aeb309f772eff8958c74ca70873ebcd06a2ad9332aa921c698bbcfddbb2bcaf",
+     "earth_fixed_bm_210_n4_rh083.00009.npz": "3cf875dabf502a82b17e49f37468cf13f64facde6e0c625caa1dede18285c8d7",
+     "earth_fixed_bm_210_n4_rh083.00010.npz": "4cef57ec97e5231621b1b68ee713ee11cf3743075cdd6dd6bfb535c553bcb3ff",
+     "earth_fixed_bm_210_n4_rh083.00011.npz": "6c07624bef044bc02be888a4a06d14903df5bab565480a02922b08792edafae6",
+     "earth_fixed_bm_210_n4_rh083.00012.npz": "e24596ea4d91138ac25f2cdf1ee299f1c9b5c49b47736e61ce1f228ad47768a4",
+     "earth_fixed_bm_210_n4_rh083.00013.npz": "be147d29898f04b128a21f6bc6f217247aaef3b13cf2e31ae592bea187d4cc0e",
+     "earth_fixed_bm_210_n4_rh083.00014.npz": "1e726aa2790c886583a604bcd7561fa9402bfed3ff0fbb53f3fbd05fd79a1ea4",
+     "earth_fixed_bm_210_n4_rh083.00015.npz": "0c17e70ef9adfdb3bce6b3460ce4e87b6577b619bff8fa35d7f0e7fae0f69b2c",
+     "earth_fixed_bm_210_n4_rh083.reference.npz": "55017916056fe3af33ed03768498dcee0f7291a9dff63b2ca6f367761a784e76"
+    },
+    "run_inputs_sha256": {
+     "planet_namelist": "40a0035ef4b86646310b082fe5403cb16cf37063add60ef6f1df90859417b4bd",
+     "radmod_namelist": "cd705a2c6fafcc2a112edd554df15ee6748497d387b0387b12145e8dc0e302b0",
+     "plasim_namelist": "cc561749bd12d85dde13572b75123f6b64212d8aebfc825a448b6269ccdb5495"
+    }
+   }
+  },
+  "the_two_layouts_on_the_same_columns": {
+   "what": "the scheme's error under the power lay-out less its error under the even lay-out, by layer, at the ground and at the top, W/m2, over every column of each Kuo run",
+   "kuo": [
+    0.001,
+    0.279,
+    0.599,
+    0.552,
+    0.202,
+    0.006,
+    -0.032,
+    0.144,
+    0.053,
+    -0.17,
+    -0.461,
+    1.174
+   ],
+   "kuo_table": [
+    -0.052,
+    0.169,
+    0.846,
+    0.647,
+    0.273,
+    0.09,
+    -0.018,
+    0.169,
+    0.065,
+    -0.194,
+    -0.502,
+    1.492
+   ],
+   "reading": "the even lay-out reads the outgoing infrared 1.17 and 1.49 W/m2 lower than the power lay-out on A and on B, and moves a layer's error by up to 0.85 W/m2, at sigma 0.211"
+  }
+ },
+ "conventions": {
+  "tag": "[read; calc]",
+  "columns": "every column of each sampled record, 2,048 a record, weighted by area on the Gaussian grid, the records with equal weight, as lab/validation/earth_longwave_fit.json took them",
+  "state": "the state at a record's step as sections 20 and 21 estimated it: the surface temperature from code 107, the humidity from the next record, the air temperature from the 48 hours about the step",
+  "error": "the off-line copy of lwr without a table, as those readings stored it, less the correlated-k model on the reference column, as flux converging in each of the ten layers, and at the ground the copy's net flux less the reference's; the ground takes its own term, as the Earth table gives it one (ground 'own'), where the lunar tables hold none",
+  "fit": "T_ref the weighted mean temperature of each layer and of the surface on the fitted state, rounded to three places; each term the weighted mean error over land or over sea divided by the weighted mean of (T / T_ref)^n, rounded to four places, as climate.gcm.longwave_fit.fit forms it at n = 4",
+  "residual": "the error of the state applied to, less what the table adds there; means over land and over sea by the land share, by band of 30 degrees of latitude, and their sum over the layers and the ground, the net flux at the top",
+  "modules": "python/climate/gcm/plasim_longwave.py and longwave_fit.py of the lab at 98e676e; the four modules of the fit carry the hashes of the checkout with which the columns were extracted on the compute machine",
+  "modules_sha256": {
+   "plasim_longwave.py": "4714b951312bf1f6cb55ecc41b0fa73b4afa349517908493fb8298baaad2ee29",
+   "longwave_state.py": "6e72d2cab63f543781a0ceaea2299fc2f0ec1f2e84b02581d263949b90de097b",
+   "longwave_reference.py": "e0d2546207931c4ec3c3bf534c384b16400cbfc97429c57f2c069937cecd74c8",
+   "longwave_fit.py": "a35d40ca69bc441957ea9db1edc8d8bee2fec0486d2f3308a5827bcdf70a5508"
+  }
+ },
+ "integrity": {
+  "tag": "[calc]",
+  "passed": true,
+  "the_routine_against_the_lab_module_at_n_4": {
+   "what": "the largest difference on any column of the three states, under either lay-out, between this routine at n = 4 and longwave_fit.fit, applied and residual (ground own), W/m2 and K",
+   "largest_difference": {
+    "rows": 0.0,
+    "temperature": 0.0,
+    "applied": 0.0,
+    "residual": 0.0
+   }
+  },
+  "the_stored_earth_table": {
+   "what": "the sha256 of lwcorr.dat as longwave_fit.table_text writes this routine's rows at n = 4 on the Kuo run without a table, beside the file the corrected run read and the record's; and the rows beside the record's and the fit tool's table of the same sample",
+   "routine": "82f54a274bce18f32de7b7ebcd564d8f1dc3a28ea5b7930031ba489da2fc1887",
+   "stored_file": "82f54a274bce18f32de7b7ebcd564d8f1dc3a28ea5b7930031ba489da2fc1887",
+   "record": "82f54a274bce18f32de7b7ebcd564d8f1dc3a28ea5b7930031ba489da2fc1887",
+   "record_states": "82f54a274bce18f32de7b7ebcd564d8f1dc3a28ea5b7930031ba489da2fc1887",
+   "equal": true,
+   "largest_difference_from_the_records_rows": 0.0,
+   "the_fit_tools_table": {
+    "file_sha256": "5f9d0194f162b199c4a3e821ebbee9d6f50c5be8f358dab85cd05c90f2596c46",
+    "record": "5f9d0194f162b199c4a3e821ebbee9d6f50c5be8f358dab85cd05c90f2596c46",
+    "largest_term_difference_w_m2": 0.0004,
+    "largest_temperature_difference_k": 0.0
+   }
+  },
+  "the_records_errors_on_the_fitted_sample": {
+   "record": "lab/validation/earth_longwave_fit.json, fit.error_copy_less_reference.whole",
+   "decimals": 3,
+   "largest_difference_w_m2": 0.0005,
+   "at_the_top": {
+    "globe": {
+     "routine": 3.3171,
+     "record": 3.317
+    },
+    "land": {
+     "routine": 2.455,
+     "record": 2.455
+    },
+    "sea": {
+     "routine": 3.6665,
+     "record": 3.667
+    }
+   }
+  },
+  "the_records_residual_on_the_fitted_sample": {
+   "record": "lab/validation/earth_longwave_fit.json, fit.residual_on_the_sample",
+   "decimals": 3,
+   "largest_difference_of_a_band_mean_w_m2": 0.0,
+   "largest_difference_of_the_rms_by_column_w_m2": 0.0
+  },
+  "the_records_residuals_on_the_corrected_state": {
+   "power": {
+    "record": "lab/validation/earth_longwave_fit.json, clear_sky.corrected.sixty_records.layers.power",
+    "decimals": 2,
+    "residual_of_the_table_in_force": {
+     "largest_difference_w_m2": 0.0049,
+     "by_group": {
+      "globe": 0.0033,
+      "land": 0.0044,
+      "sea": 0.0047,
+      "within_30_degrees": 0.0045,
+      "beyond_30_degrees": 0.0046,
+      "90S-60S": 0.0045,
+      "60S-30S": 0.0049,
+      "30S-0": 0.0048,
+      "0-30N": 0.0049,
+      "30N-60N": 0.0046,
+      "60N-90N": 0.0049
+     },
+     "at_the_top": {
+      "globe": {
+       "routine": 2.7186,
+       "record": 2.72
+      },
+      "land": {
+       "routine": 3.2156,
+       "record": 3.22
+      },
+      "sea": {
+       "routine": 2.5172,
+       "record": 2.52
+      }
+     }
+    },
+    "error_without_the_table": {
+     "largest_difference_w_m2": 0.0049,
+     "by_group": {
+      "globe": 0.0045,
+      "land": 0.0049,
+      "sea": 0.0049
+     }
+    },
+    "the_stored_copy_with_the_table": {
+     "what": "the residual from the corrected run's own stored copy with the table, less this routine's, W/m2",
+     "largest_on_a_column": 8.47e-06,
+     "largest_in_a_mean": 5.28e-09
+    }
+   },
+   "even": {
+    "record": "lab/validation/earth_longwave_fit.json, clear_sky.corrected.sixty_records.layers.even",
+    "decimals": 2,
+    "residual_of_the_table_in_force": {
+     "largest_difference_w_m2": 0.0049,
+     "by_group": {
+      "globe": 0.0049,
+      "land": 0.0048,
+      "sea": 0.0042,
+      "within_30_degrees": 0.0045,
+      "beyond_30_degrees": 0.0047,
+      "90S-60S": 0.0044,
+      "60S-30S": 0.0046,
+      "30S-0": 0.0048,
+      "0-30N": 0.0048,
+      "30N-60N": 0.0041,
+      "60N-90N": 0.0044
+     },
+     "at_the_top": {
+      "globe": {
+       "routine": 1.2262,
+       "record": 1.23
+      },
+      "land": {
+       "routine": 1.8728,
+       "record": 1.87
+      },
+      "sea": {
+       "routine": 0.9641,
+       "record": 0.96
+      }
+     }
+    },
+    "error_without_the_table": {
+     "largest_difference_w_m2": 0.0048,
+     "by_group": {
+      "globe": 0.0047,
+      "land": 0.0048,
+      "sea": 0.0044
+     }
+    },
+    "the_stored_copy_with_the_table": {
+     "what": "the residual from the corrected run's own stored copy with the table, less this routine's, W/m2",
+     "largest_on_a_column": 8.47e-06,
+     "largest_in_a_mean": 5.28e-09
+    }
+   }
+  },
+  "the_runs_table_less_the_routines_rows": 0.0,
+  "the_labs_copy_beside_the_stored_copy": {
+   "what": "the lab's copy of lwr (plasim_longwave.lwr) run on the stored states, less the copy's fluxes that sections 20 and 21 stored and this record takes, W/m2",
+   "kuo": {
+    "lab_copy_less_stored_copy": {
+     "largest": 0.6940782972933732,
+     "columns_beyond_0p001_w_m2": 1,
+     "largest_in_the_other_columns": 8.699339684881124e-05,
+     "mean_at_the_top": 7.839841612538584e-08,
+     "mean_at_the_ground": -1.3992038089982078e-07
+    }
+   },
+   "kuo_table": {
+    "lab_copy_less_stored_copy": {
+     "largest": 0.7607879788401135,
+     "columns_beyond_0p001_w_m2": 1,
+     "largest_in_the_other_columns": 8.785725378857023e-05,
+     "mean_at_the_top": 2.410315478434004e-06,
+     "mean_at_the_ground": -2.0760504645286926e-07
+    },
+    "lab_copy_with_the_table_less_stored": {
+     "largest": 0.7607895857979088,
+     "mean_at_the_top": 2.4090341433867116e-06
+    }
+   },
+   "bm": {
+    "lab_copy_less_stored_copy": {
+     "largest": 8.553118539111892e-05,
+     "columns_beyond_0p001_w_m2": 0,
+     "largest_in_the_other_columns": 8.553118539111892e-05,
+     "mean_at_the_top": 2.663438345658558e-08,
+     "mean_at_the_ground": 3.6675566304060824e-08
+    }
+   }
+  },
+  "reading": "at n = 4 the routine returns the lab module's rows, applied terms and residuals on every column of the three states with a difference of zero. Fitted on A under the power lay-out it returns the Earth table that the corrected run read, by sha256 (82f54a27...1887), and stands 0.0004 W/m2 at most from the fit tool's table of the same sample (5f9d0194...6c46). The record's errors on A return within 0.0005 W/m2, and the residual of its own table there returns by band and by column to the record's three decimals. On B the table in force leaves 3.2156 and 2.5172 W/m2 at the top over land and over sea where the record states 3.22 and 2.52; by layer, at the ground, at the top and in each band the largest difference from the record is 0.0049 W/m2 under the power lay-out and 0.0049 W/m2 under the even one, inside the half unit of the record's second decimal, and the residual from the run's own stored copy with the table stands 8.5e-06 W/m2 at most from the routine's on a column. The lab's copy of lwr on the stored states returns the stored copy within 2.4e-06 W/m2 in the mean at the top and within 8.8e-05 W/m2 in every column but one of each Kuo sample, where it stands 0.69 and 0.76 W/m2 away; the stored temperatures are single precision, which can change a branch of lwr's effective emission in a column [int]"
+ },
+ "forms": {
+  "tag": "[calc]",
+  "what": "for each lay-out, exponent and pair: the mean residual at the top over every column, land and sea; whether land and sea both lie within the bound; the largest mean residual in a layer over land and over sea with its level; the residual at the ground; the largest in a layer of a band of 30 degrees and the largest at the top of a band; and the residual by layer over land and over sea in the order of `states.layers`, W/m2, positive where the scheme with its table sends too little to space",
+  "verdict": "read under the power lay-out: n = 0, 1, 2 and 3 pass and n = 4 fails",
+  "power": {
+   "0": {
+    "exponent": 0,
+    "passes": true,
+    "pairs_within_the_bound": 2,
+    "of_pairs": 2,
+    "largest_at_the_top_w_m2": 0.55,
+    "largest_in_a_layer_w_m2": 1.923,
+    "by_pair": {
+     "kuo on kuo_table": {
+      "fitted_on": "kuo",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": -0.385,
+       "land": 0.023,
+       "sea": -0.55
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.615,
+       "at_land": "sigma 0.038",
+       "sea": -1.923,
+       "at_sea": "sigma 0.119"
+      },
+      "at_the_ground": {
+       "land": -0.044,
+       "sea": -0.538
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 7.476,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.984,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -1.615,
+        -1.39,
+        0.379,
+        1.536,
+        1.104,
+        1.003,
+        0.29,
+        -0.279,
+        -0.816,
+        -0.144,
+        -0.044,
+        0.023
+       ],
+       "sea": [
+        -1.68,
+        -1.923,
+        1.064,
+        1.57,
+        0.817,
+        0.879,
+        0.232,
+        -0.127,
+        -0.579,
+        -0.265,
+        -0.538,
+        -0.55
+       ]
+      }
+     },
+     "kuo_table on kuo": {
+      "fitted_on": "kuo_table",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": 0.385,
+       "land": -0.023,
+       "sea": 0.55
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.615,
+       "at_land": "sigma 0.038",
+       "sea": 1.923,
+       "at_sea": "sigma 0.119"
+      },
+      "at_the_ground": {
+       "land": 0.044,
+       "sea": 0.538
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 7.465,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.241,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.615,
+        1.39,
+        -0.379,
+        -1.536,
+        -1.104,
+        -1.003,
+        -0.29,
+        0.279,
+        0.816,
+        0.144,
+        0.044,
+        -0.023
+       ],
+       "sea": [
+        1.68,
+        1.923,
+        -1.064,
+        -1.57,
+        -0.817,
+        -0.879,
+        -0.232,
+        0.127,
+        0.579,
+        0.265,
+        0.538,
+        0.55
+       ]
+      }
+     }
+    }
+   },
+   "1": {
+    "exponent": 1,
+    "passes": true,
+    "pairs_within_the_bound": 2,
+    "of_pairs": 2,
+    "largest_at_the_top_w_m2": 0.904,
+    "largest_in_a_layer_w_m2": 1.741,
+    "by_pair": {
+     "kuo on kuo_table": {
+      "fitted_on": "kuo",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 0.46,
+       "land": 0.904,
+       "sea": 0.281
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.635,
+       "at_land": "sigma 0.317",
+       "sea": -1.658,
+       "at_sea": "sigma 0.119"
+      },
+      "at_the_ground": {
+       "land": -0.017,
+       "sea": -0.544
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 6.568,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.221,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -1.552,
+        -1.179,
+        0.69,
+        1.635,
+        1.125,
+        1.003,
+        0.297,
+        -0.249,
+        -0.745,
+        -0.104,
+        -0.017,
+        0.904
+       ],
+       "sea": [
+        -1.611,
+        -1.658,
+        1.348,
+        1.645,
+        0.83,
+        0.878,
+        0.239,
+        -0.111,
+        -0.545,
+        -0.192,
+        -0.544,
+        0.281
+       ]
+      }
+     },
+     "kuo_table on kuo": {
+      "fitted_on": "kuo_table",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -0.39,
+       "land": -0.846,
+       "sea": -0.205
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.659,
+       "at_land": "sigma 0.317",
+       "sea": 1.741,
+       "at_sea": "sigma 0.119"
+      },
+      "at_the_ground": {
+       "land": 0.017,
+       "sea": 0.544
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 6.37,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -4.423,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.612,
+        1.242,
+        -0.717,
+        -1.659,
+        -1.131,
+        -1.002,
+        -0.296,
+        0.247,
+        0.738,
+        0.103,
+        0.017,
+        -0.846
+       ],
+       "sea": [
+        1.672,
+        1.741,
+        -1.391,
+        -1.662,
+        -0.834,
+        -0.879,
+        -0.239,
+        0.11,
+        0.542,
+        0.191,
+        0.544,
+        -0.205
+       ]
+      }
+     }
+    }
+   },
+   "2": {
+    "exponent": 2,
+    "passes": true,
+    "pairs_within_the_bound": 2,
+    "of_pairs": 2,
+    "largest_at_the_top_w_m2": 1.725,
+    "largest_in_a_layer_w_m2": 1.777,
+    "by_pair": {
+     "kuo on kuo_table": {
+      "fitted_on": "kuo",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 1.256,
+       "land": 1.725,
+       "sea": 1.066
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.727,
+       "at_land": "sigma 0.317",
+       "sea": 1.716,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": 0.007,
+       "sea": -0.549
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 5.736,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 2.781,
+       "band": "0-30N"
+      },
+      "by_layer": {
+       "land": [
+        -1.492,
+        -0.979,
+        0.975,
+        1.727,
+        1.145,
+        1.002,
+        0.303,
+        -0.221,
+        -0.677,
+        -0.066,
+        0.007,
+        1.725
+       ],
+       "sea": [
+        -1.544,
+        -1.406,
+        1.612,
+        1.716,
+        0.843,
+        0.878,
+        0.245,
+        -0.096,
+        -0.512,
+        -0.122,
+        -0.549,
+        1.066
+       ]
+      }
+     },
+     "kuo_table on kuo": {
+      "fitted_on": "kuo_table",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -1.157,
+       "land": -1.652,
+       "sea": -0.956
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.777,
+       "at_land": "sigma 0.317",
+       "sea": -1.753,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": -0.007,
+       "sea": 0.548
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 5.392,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -5.418,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.607,
+        1.087,
+        -1.052,
+        -1.777,
+        -1.158,
+        -1.001,
+        -0.301,
+        0.218,
+        0.666,
+        0.065,
+        -0.007,
+        -1.652
+       ],
+       "sea": [
+        1.664,
+        1.549,
+        -1.714,
+        -1.753,
+        -0.851,
+        -0.878,
+        -0.244,
+        0.095,
+        0.507,
+        0.121,
+        0.548,
+        -0.956
+       ]
+      }
+     }
+    }
+   },
+   "3": {
+    "exponent": 3,
+    "passes": true,
+    "pairs_within_the_bound": 2,
+    "of_pairs": 2,
+    "largest_at_the_top_w_m2": 2.494,
+    "largest_in_a_layer_w_m2": 2.031,
+    "by_pair": {
+     "kuo on kuo_table": {
+      "fitted_on": "kuo",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 2.008,
+       "land": 2.494,
+       "sea": 1.811
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.813,
+       "at_land": "sigma 0.317",
+       "sea": 1.857,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": 0.03,
+       "sea": -0.552
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 5.228,
+       "band": "0-30N",
+       "layer": "sigma 0.211"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 3.614,
+       "band": "0-30N"
+      },
+      "by_layer": {
+       "land": [
+        -1.434,
+        -0.79,
+        1.237,
+        1.813,
+        1.165,
+        1.002,
+        0.309,
+        -0.194,
+        -0.613,
+        -0.031,
+        0.03,
+        2.494
+       ],
+       "sea": [
+        -1.48,
+        -1.165,
+        1.857,
+        1.785,
+        0.856,
+        0.877,
+        0.251,
+        -0.081,
+        -0.48,
+        -0.055,
+        -0.552,
+        1.811
+       ]
+      }
+     },
+     "kuo_table on kuo": {
+      "fitted_on": "kuo_table",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -1.918,
+       "land": -2.446,
+       "sea": -1.704
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.891,
+       "at_land": "sigma 0.317",
+       "sea": -2.031,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": -0.029,
+       "sea": 0.551
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": -4.942,
+       "band": "90S-60S",
+       "layer": "sigma 0.211"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -6.255,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.603,
+        0.924,
+        -1.383,
+        -1.891,
+        -1.184,
+        -1.001,
+        -0.306,
+        0.19,
+        0.599,
+        0.03,
+        -0.029,
+        -2.446
+       ],
+       "sea": [
+        1.655,
+        1.348,
+        -2.031,
+        -1.841,
+        -0.868,
+        -0.878,
+        -0.249,
+        0.08,
+        0.474,
+        0.054,
+        0.551,
+        -1.704
+       ]
+      }
+     }
+    }
+   },
+   "4": {
+    "exponent": 4,
+    "passes": false,
+    "pairs_within_the_bound": 0,
+    "of_pairs": 2,
+    "largest_at_the_top_w_m2": 3.229,
+    "largest_in_a_layer_w_m2": 2.343,
+    "by_pair": {
+     "kuo on kuo_table": {
+      "fitted_on": "kuo",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 2.719,
+       "land": 3.216,
+       "sea": 2.517
+      },
+      "within_the_bound": false,
+      "largest_in_a_layer": {
+       "land": 1.894,
+       "at_land": "sigma 0.317",
+       "sea": 2.084,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": 0.051,
+       "sea": -0.555
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 5.182,
+       "band": "0-30N",
+       "layer": "sigma 0.211"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 4.435,
+       "band": "0-30N"
+      },
+      "by_layer": {
+       "land": [
+        -1.379,
+        -0.61,
+        1.479,
+        1.894,
+        1.184,
+        1.002,
+        0.314,
+        -0.168,
+        -0.552,
+        0.002,
+        0.051,
+        3.216
+       ],
+       "sea": [
+        -1.419,
+        -0.936,
+        2.084,
+        1.851,
+        0.869,
+        0.876,
+        0.255,
+        -0.068,
+        -0.45,
+        0.009,
+        -0.555,
+        2.517
+       ]
+      }
+     },
+     "kuo_table on kuo": {
+      "fitted_on": "kuo_table",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -2.675,
+       "land": -3.229,
+       "sea": -2.451
+      },
+      "within_the_bound": false,
+      "largest_in_a_layer": {
+       "land": -1.999,
+       "at_land": "sigma 0.317",
+       "sea": -2.343,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": -0.049,
+       "sea": 0.553
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": -4.688,
+       "band": "90S-60S",
+       "layer": "sigma 0.211"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -6.962,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.599,
+        0.752,
+        -1.71,
+        -1.999,
+        -1.21,
+        -1.001,
+        -0.31,
+        0.165,
+        0.536,
+        -0.002,
+        -0.049,
+        -3.229
+       ],
+       "sea": [
+        1.646,
+        1.137,
+        -2.343,
+        -1.927,
+        -0.885,
+        -0.878,
+        -0.254,
+        0.067,
+        0.442,
+        -0.009,
+        0.553,
+        -2.451
+       ]
+      }
+     }
+    }
+   }
+  },
+  "even": {
+   "0": {
+    "exponent": 0,
+    "passes": true,
+    "pairs_within_the_bound": 6,
+    "of_pairs": 6,
+    "largest_at_the_top_w_m2": 0.88,
+    "largest_in_a_layer_w_m2": 1.804,
+    "by_pair": {
+     "kuo on kuo_table": {
+      "fitted_on": "kuo",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": -0.703,
+       "land": -0.267,
+       "sea": -0.88
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.562,
+       "at_land": "sigma 0.038",
+       "sea": -1.804,
+       "at_sea": "sigma 0.119"
+      },
+      "at_the_ground": {
+       "land": -0.02,
+       "sea": -0.49
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 7.348,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.519,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -1.562,
+        -1.3,
+        0.206,
+        1.414,
+        1.002,
+        0.932,
+        0.276,
+        -0.279,
+        -0.802,
+        -0.135,
+        -0.02,
+        -0.267
+       ],
+       "sea": [
+        -1.627,
+        -1.804,
+        0.789,
+        1.486,
+        0.758,
+        0.789,
+        0.218,
+        -0.162,
+        -0.602,
+        -0.236,
+        -0.49,
+        -0.88
+       ]
+      }
+     },
+     "kuo on bm": {
+      "fitted_on": "kuo",
+      "applied_to": "bm",
+      "at_the_top": {
+       "all": -0.131,
+       "land": 0.287,
+       "sea": -0.301
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 0.709,
+       "at_land": "sigma 0.437",
+       "sea": 0.939,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": 0.402,
+       "sea": 0.764
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 7.017,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -2.836,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -0.199,
+        -0.308,
+        -0.52,
+        0.524,
+        0.709,
+        0.655,
+        0.258,
+        -0.148,
+        -0.639,
+        -0.447,
+        0.402,
+        0.287
+       ],
+       "sea": [
+        -0.195,
+        -0.338,
+        -0.362,
+        0.939,
+        0.35,
+        -0.222,
+        -0.016,
+        0.434,
+        -0.792,
+        -0.862,
+        0.764,
+        -0.301
+       ]
+      }
+     },
+     "kuo_table on kuo": {
+      "fitted_on": "kuo_table",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": 0.703,
+       "land": 0.267,
+       "sea": 0.88
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.562,
+       "at_land": "sigma 0.038",
+       "sea": 1.804,
+       "at_sea": "sigma 0.119"
+      },
+      "at_the_ground": {
+       "land": 0.02,
+       "sea": 0.49
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 7.312,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -2.122,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.562,
+        1.3,
+        -0.206,
+        -1.414,
+        -1.002,
+        -0.932,
+        -0.276,
+        0.279,
+        0.802,
+        0.135,
+        0.02,
+        0.267
+       ],
+       "sea": [
+        1.627,
+        1.804,
+        -0.788,
+        -1.486,
+        -0.758,
+        -0.789,
+        -0.218,
+        0.162,
+        0.602,
+        0.236,
+        0.49,
+        0.88
+       ]
+      }
+     },
+     "kuo_table on bm": {
+      "fitted_on": "kuo_table",
+      "applied_to": "bm",
+      "at_the_top": {
+       "all": 0.572,
+       "land": 0.553,
+       "sea": 0.579
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.363,
+       "at_land": "sigma 0.038",
+       "sea": 1.466,
+       "at_sea": "sigma 0.119"
+      },
+      "at_the_ground": {
+       "land": 0.422,
+       "sea": 1.253
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 7.215,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -2.185,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.363,
+        0.992,
+        -0.726,
+        -0.89,
+        -0.293,
+        -0.277,
+        -0.019,
+        0.131,
+        0.162,
+        -0.312,
+        0.422,
+        0.553
+       ],
+       "sea": [
+        1.432,
+        1.466,
+        -1.15,
+        -0.547,
+        -0.408,
+        -1.011,
+        -0.234,
+        0.596,
+        -0.19,
+        -0.627,
+        1.253,
+        0.579
+       ]
+      }
+     },
+     "bm on kuo": {
+      "fitted_on": "bm",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": 0.131,
+       "land": -0.287,
+       "sea": 0.301
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -0.709,
+       "at_land": "sigma 0.437",
+       "sea": -0.939,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": -0.402,
+       "sea": -0.764
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 7.821,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -2.692,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        0.199,
+        0.308,
+        0.52,
+        -0.524,
+        -0.709,
+        -0.655,
+        -0.258,
+        0.148,
+        0.639,
+        0.447,
+        -0.402,
+        -0.287
+       ],
+       "sea": [
+        0.195,
+        0.338,
+        0.362,
+        -0.939,
+        -0.35,
+        0.222,
+        0.016,
+        -0.434,
+        0.792,
+        0.862,
+        -0.764,
+        0.301
+       ]
+      }
+     },
+     "bm on kuo_table": {
+      "fitted_on": "bm",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": -0.572,
+       "land": -0.553,
+       "sea": -0.579
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.363,
+       "at_land": "sigma 0.038",
+       "sea": -1.466,
+       "at_sea": "sigma 0.119"
+      },
+      "at_the_ground": {
+       "land": -0.422,
+       "sea": -1.253
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 8.056,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.437,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -1.363,
+        -0.992,
+        0.726,
+        0.89,
+        0.293,
+        0.277,
+        0.018,
+        -0.131,
+        -0.162,
+        0.312,
+        -0.422,
+        -0.553
+       ],
+       "sea": [
+        -1.432,
+        -1.466,
+        1.15,
+        0.547,
+        0.408,
+        1.011,
+        0.235,
+        -0.596,
+        0.19,
+        0.627,
+        -1.253,
+        -0.579
+       ]
+      }
+     }
+    }
+   },
+   "1": {
+    "exponent": 1,
+    "passes": true,
+    "pairs_within_the_bound": 6,
+    "of_pairs": 6,
+    "largest_at_the_top_w_m2": 0.57,
+    "largest_in_a_layer_w_m2": 1.631,
+    "by_pair": {
+     "kuo on kuo_table": {
+      "fitted_on": "kuo",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 0.1,
+       "land": 0.57,
+       "sea": -0.091
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.506,
+       "at_land": "sigma 0.317",
+       "sea": -1.557,
+       "at_sea": "sigma 0.038"
+      },
+      "at_the_ground": {
+       "land": 0.003,
+       "sea": -0.497
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 6.455,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -2.876,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -1.498,
+        -1.101,
+        0.497,
+        1.506,
+        1.022,
+        0.932,
+        0.283,
+        -0.249,
+        -0.73,
+        -0.096,
+        0.003,
+        0.57
+       ],
+       "sea": [
+        -1.557,
+        -1.554,
+        1.053,
+        1.555,
+        0.77,
+        0.788,
+        0.225,
+        -0.145,
+        -0.567,
+        -0.163,
+        -0.497,
+        -0.091
+       ]
+      }
+     },
+     "kuo on bm": {
+      "fitted_on": "kuo",
+      "applied_to": "bm",
+      "at_the_top": {
+       "all": 0.025,
+       "land": 0.449,
+       "sea": -0.147
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 0.722,
+       "at_land": "sigma 0.437",
+       "sea": 0.959,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": 0.413,
+       "sea": 0.763
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 6.03,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.588,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -0.201,
+        -0.299,
+        -0.472,
+        0.55,
+        0.722,
+        0.655,
+        0.26,
+        -0.14,
+        -0.61,
+        -0.429,
+        0.413,
+        0.449
+       ],
+       "sea": [
+        -0.194,
+        -0.318,
+        -0.307,
+        0.959,
+        0.356,
+        -0.218,
+        -0.011,
+        0.431,
+        -0.778,
+        -0.828,
+        0.763,
+        -0.147
+       ]
+      }
+     },
+     "kuo_table on kuo": {
+      "fitted_on": "kuo_table",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -0.026,
+       "land": -0.509,
+       "sea": 0.17
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.555,
+       "at_land": "sigma 0.038",
+       "sea": 1.631,
+       "at_sea": "sigma 0.119"
+      },
+      "at_the_ground": {
+       "land": -0.003,
+       "sea": 0.496
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 6.236,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.338,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.555,
+        1.16,
+        -0.517,
+        -1.529,
+        -1.028,
+        -0.931,
+        -0.282,
+        0.247,
+        0.725,
+        0.095,
+        -0.003,
+        -0.509
+       ],
+       "sea": [
+        1.617,
+        1.631,
+        -1.087,
+        -1.571,
+        -0.774,
+        -0.789,
+        -0.225,
+        0.144,
+        0.564,
+        0.162,
+        0.496,
+        0.17
+       ]
+      }
+     },
+     "kuo_table on bm": {
+      "fitted_on": "kuo_table",
+      "applied_to": "bm",
+      "at_the_top": {
+       "all": 0.007,
+       "land": -0.043,
+       "sea": 0.028
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.356,
+       "at_land": "sigma 0.038",
+       "sea": 1.422,
+       "at_sea": "sigma 0.038"
+      },
+      "at_the_ground": {
+       "land": 0.41,
+       "sea": 1.259
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 6.153,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.42,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.356,
+        0.858,
+        -0.986,
+        -0.972,
+        -0.301,
+        -0.276,
+        -0.023,
+        0.108,
+        0.117,
+        -0.334,
+        0.41,
+        -0.043
+       ],
+       "sea": [
+        1.422,
+        1.307,
+        -1.387,
+        -0.607,
+        -0.417,
+        -1.009,
+        -0.236,
+        0.575,
+        -0.213,
+        -0.666,
+        1.259,
+        0.028
+       ]
+      }
+     },
+     "bm on kuo": {
+      "fitted_on": "bm",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -0.029,
+       "land": -0.453,
+       "sea": 0.142
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -0.725,
+       "at_land": "sigma 0.437",
+       "sea": -0.962,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": -0.412,
+       "sea": -0.763
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 6.722,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.515,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        0.201,
+        0.3,
+        0.475,
+        -0.552,
+        -0.725,
+        -0.655,
+        -0.26,
+        0.14,
+        0.608,
+        0.427,
+        -0.412,
+        -0.453
+       ],
+       "sea": [
+        0.194,
+        0.319,
+        0.309,
+        -0.962,
+        -0.356,
+        0.217,
+        0.011,
+        -0.431,
+        0.777,
+        0.826,
+        -0.763,
+        0.142
+       ]
+      }
+     },
+     "bm on kuo_table": {
+      "fitted_on": "bm",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 0.053,
+       "land": 0.094,
+       "sea": 0.037
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.304,
+       "at_land": "sigma 0.038",
+       "sea": -1.37,
+       "at_sea": "sigma 0.038"
+      },
+      "at_the_ground": {
+       "land": -0.412,
+       "sea": -1.26
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 7.072,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -2.902,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -1.304,
+        -0.816,
+        0.954,
+        0.962,
+        0.301,
+        0.276,
+        0.023,
+        -0.108,
+        -0.118,
+        0.335,
+        -0.412,
+        0.094
+       ],
+       "sea": [
+        -1.37,
+        -1.249,
+        1.353,
+        0.602,
+        0.416,
+        1.006,
+        0.236,
+        -0.578,
+        0.214,
+        0.667,
+        -1.26,
+        0.037
+       ]
+      }
+     }
+    }
+   },
+   "2": {
+    "exponent": 2,
+    "passes": true,
+    "pairs_within_the_bound": 6,
+    "of_pairs": 6,
+    "largest_at_the_top_w_m2": 1.352,
+    "largest_in_a_layer_w_m2": 1.654,
+    "by_pair": {
+     "kuo on kuo_table": {
+      "fitted_on": "kuo",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 0.857,
+       "land": 1.352,
+       "sea": 0.656
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.592,
+       "at_land": "sigma 0.317",
+       "sea": 1.62,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": 0.025,
+       "sea": -0.502
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 5.638,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -2.353,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -1.437,
+        -0.912,
+        0.764,
+        1.592,
+        1.041,
+        0.932,
+        0.29,
+        -0.22,
+        -0.663,
+        -0.059,
+        0.025,
+        1.352
+       ],
+       "sea": [
+        -1.491,
+        -1.315,
+        1.299,
+        1.62,
+        0.782,
+        0.788,
+        0.231,
+        -0.129,
+        -0.533,
+        -0.094,
+        -0.502,
+        0.656
+       ]
+      }
+     },
+     "kuo on bm": {
+      "fitted_on": "kuo",
+      "applied_to": "bm",
+      "at_the_top": {
+       "all": 0.187,
+       "land": 0.618,
+       "sea": 0.012
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 0.737,
+       "at_land": "sigma 0.437",
+       "sea": 0.982,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": 0.425,
+       "sea": 0.762
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 5.137,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -4.243,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -0.204,
+        -0.291,
+        -0.423,
+        0.578,
+        0.737,
+        0.655,
+        0.262,
+        -0.132,
+        -0.58,
+        -0.409,
+        0.425,
+        0.618
+       ],
+       "sea": [
+        -0.193,
+        -0.299,
+        -0.251,
+        0.982,
+        0.362,
+        -0.214,
+        -0.007,
+        0.427,
+        -0.764,
+        -0.793,
+        0.762,
+        0.012
+       ]
+      }
+     },
+     "kuo_table on kuo": {
+      "fitted_on": "kuo_table",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -0.748,
+       "land": -1.269,
+       "sea": -0.537
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.638,
+       "at_land": "sigma 0.317",
+       "sea": -1.654,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": -0.024,
+       "sea": 0.501
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 5.276,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -4.373,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.549,
+        1.013,
+        -0.825,
+        -1.638,
+        -1.052,
+        -0.931,
+        -0.288,
+        0.217,
+        0.653,
+        0.058,
+        -0.024,
+        -1.269
+       ],
+       "sea": [
+        1.606,
+        1.449,
+        -1.381,
+        -1.654,
+        -0.79,
+        -0.788,
+        -0.23,
+        0.128,
+        0.528,
+        0.093,
+        0.501,
+        -0.537
+       ]
+      }
+     },
+     "kuo_table on bm": {
+      "fitted_on": "kuo_table",
+      "applied_to": "bm",
+      "at_the_top": {
+       "all": -0.538,
+       "land": -0.611,
+       "sea": -0.509
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.35,
+       "at_land": "sigma 0.038",
+       "sea": -1.614,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": 0.401,
+       "sea": 1.263
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 5.202,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -4.482,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.35,
+        0.717,
+        -1.237,
+        -1.046,
+        -0.307,
+        -0.274,
+        -0.027,
+        0.086,
+        0.077,
+        -0.351,
+        0.401,
+        -0.611
+       ],
+       "sea": [
+        1.411,
+        1.139,
+        -1.614,
+        -0.662,
+        -0.424,
+        -1.007,
+        -0.238,
+        0.555,
+        -0.234,
+        -0.699,
+        1.263,
+        -0.509
+       ]
+      }
+     },
+     "bm on kuo": {
+      "fitted_on": "bm",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -0.197,
+       "land": -0.628,
+       "sea": -0.022
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -0.743,
+       "at_land": "sigma 0.437",
+       "sea": -0.988,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": -0.422,
+       "sea": -0.762
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 5.734,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -4.227,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        0.203,
+        0.292,
+        0.428,
+        -0.583,
+        -0.743,
+        -0.656,
+        -0.261,
+        0.132,
+        0.576,
+        0.406,
+        -0.422,
+        -0.628
+       ],
+       "sea": [
+        0.193,
+        0.301,
+        0.255,
+        -0.988,
+        -0.363,
+        0.213,
+        0.007,
+        -0.428,
+        0.761,
+        0.789,
+        -0.762,
+        -0.022
+       ]
+      }
+     },
+     "bm on kuo_table": {
+      "fitted_on": "bm",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 0.631,
+       "land": 0.682,
+       "sea": 0.611
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.249,
+       "at_land": "sigma 0.038",
+       "sea": 1.538,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": -0.404,
+       "sea": -1.265
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 6.172,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -2.467,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -1.249,
+        -0.649,
+        1.161,
+        1.026,
+        0.306,
+        0.275,
+        0.027,
+        -0.087,
+        -0.078,
+        0.354,
+        -0.404,
+        0.682
+       ],
+       "sea": [
+        -1.312,
+        -1.041,
+        1.538,
+        0.652,
+        0.422,
+        1.0,
+        0.238,
+        -0.56,
+        0.235,
+        0.703,
+        -1.265,
+        0.611
+       ]
+      }
+     }
+    }
+   },
+   "3": {
+    "exponent": 3,
+    "passes": true,
+    "pairs_within_the_bound": 6,
+    "of_pairs": 6,
+    "largest_at_the_top_w_m2": 2.083,
+    "largest_in_a_layer_w_m2": 1.831,
+    "by_pair": {
+     "kuo on kuo_table": {
+      "fitted_on": "kuo",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 1.571,
+       "land": 2.083,
+       "sea": 1.364
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.672,
+       "at_land": "sigma 0.317",
+       "sea": 1.683,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": 0.044,
+       "sea": -0.505
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 4.891,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 2.73,
+       "band": "0-30N"
+      },
+      "by_layer": {
+       "land": [
+        -1.379,
+        -0.733,
+        1.01,
+        1.672,
+        1.059,
+        0.932,
+        0.296,
+        -0.193,
+        -0.6,
+        -0.025,
+        0.044,
+        2.083
+       ],
+       "sea": [
+        -1.427,
+        -1.087,
+        1.526,
+        1.683,
+        0.794,
+        0.787,
+        0.236,
+        -0.114,
+        -0.501,
+        -0.028,
+        -0.505,
+        1.364
+       ]
+      }
+     },
+     "kuo on bm": {
+      "fitted_on": "kuo",
+      "applied_to": "bm",
+      "at_the_top": {
+       "all": 0.354,
+       "land": 0.795,
+       "sea": 0.175
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 0.753,
+       "at_land": "sigma 0.437",
+       "sea": 1.006,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": 0.438,
+       "sea": 0.761
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 4.332,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -4.815,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -0.206,
+        -0.283,
+        -0.372,
+        0.608,
+        0.753,
+        0.656,
+        0.263,
+        -0.124,
+        -0.549,
+        -0.388,
+        0.438,
+        0.795
+       ],
+       "sea": [
+        -0.191,
+        -0.281,
+        -0.194,
+        1.006,
+        0.369,
+        -0.21,
+        -0.003,
+        0.423,
+        -0.75,
+        -0.756,
+        0.761,
+        0.175
+       ]
+      }
+     },
+     "kuo_table on kuo": {
+      "fitted_on": "kuo_table",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -1.465,
+       "land": -2.016,
+       "sea": -1.241
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.744,
+       "at_land": "sigma 0.317",
+       "sea": -1.736,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": -0.043,
+       "sea": 0.504
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 4.419,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -5.254,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.542,
+        0.857,
+        -1.129,
+        -1.744,
+        -1.077,
+        -0.93,
+        -0.293,
+        0.189,
+        0.586,
+        0.024,
+        -0.043,
+        -2.016
+       ],
+       "sea": [
+        1.596,
+        1.258,
+        -1.67,
+        -1.736,
+        -0.805,
+        -0.788,
+        -0.235,
+        0.113,
+        0.494,
+        0.028,
+        0.504,
+        -1.241
+       ]
+      }
+     },
+     "kuo_table on bm": {
+      "fitted_on": "kuo_table",
+      "applied_to": "bm",
+      "at_the_top": {
+       "all": -1.067,
+       "land": -1.153,
+       "sea": -1.031
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.479,
+       "at_land": "sigma 0.211",
+       "sea": -1.831,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": 0.394,
+       "sea": 1.266
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 4.351,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -5.396,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.343,
+        0.569,
+        -1.479,
+        -1.112,
+        -0.31,
+        -0.272,
+        -0.03,
+        0.066,
+        0.044,
+        -0.364,
+        0.394,
+        -1.153
+       ],
+       "sea": [
+        1.401,
+        0.964,
+        -1.831,
+        -0.712,
+        -0.431,
+        -1.005,
+        -0.239,
+        0.536,
+        -0.253,
+        -0.727,
+        1.266,
+        -1.031
+       ]
+      }
+     },
+     "bm on kuo": {
+      "fitted_on": "bm",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -0.372,
+       "land": -0.811,
+       "sea": -0.194
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -0.763,
+       "at_land": "sigma 0.437",
+       "sea": -1.017,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": -0.432,
+       "sea": -0.761
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 4.846,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -4.841,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        0.205,
+        0.285,
+        0.38,
+        -0.616,
+        -0.763,
+        -0.657,
+        -0.262,
+        0.124,
+        0.543,
+        0.383,
+        -0.432,
+        -0.811
+       ],
+       "sea": [
+        0.192,
+        0.284,
+        0.198,
+        -1.017,
+        -0.371,
+        0.209,
+        0.003,
+        -0.424,
+        0.746,
+        0.75,
+        -0.761,
+        -0.194
+       ]
+      }
+     },
+     "bm on kuo_table": {
+      "fitted_on": "bm",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 1.166,
+       "land": 1.218,
+       "sea": 1.145
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.35,
+       "at_land": "sigma 0.211",
+       "sea": 1.707,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": -0.398,
+       "sea": -1.268
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 5.352,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 2.198,
+       "band": "0-30N"
+      },
+      "by_layer": {
+       "land": [
+        -1.196,
+        -0.489,
+        1.35,
+        1.081,
+        0.309,
+        0.273,
+        0.031,
+        -0.067,
+        -0.044,
+        0.368,
+        -0.398,
+        1.218
+       ],
+       "sea": [
+        -1.256,
+        -0.842,
+        1.707,
+        0.697,
+        0.428,
+        0.995,
+        0.239,
+        -0.543,
+        0.255,
+        0.733,
+        -1.268,
+        1.145
+       ]
+      }
+     }
+    }
+   },
+   "4": {
+    "exponent": 4,
+    "passes": false,
+    "pairs_within_the_bound": 4,
+    "of_pairs": 6,
+    "largest_at_the_top_w_m2": 2.77,
+    "largest_in_a_layer_w_m2": 2.038,
+    "by_pair": {
+     "kuo on kuo_table": {
+      "fitted_on": "kuo",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 2.247,
+       "land": 2.77,
+       "sea": 2.035
+      },
+      "within_the_bound": false,
+      "largest_in_a_layer": {
+       "land": 1.747,
+       "at_land": "sigma 0.317",
+       "sea": 1.744,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": 0.063,
+       "sea": -0.508
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 4.294,
+       "band": "0-30N",
+       "layer": "sigma 0.211"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 3.547,
+       "band": "0-30N"
+      },
+      "by_layer": {
+       "land": [
+        -1.324,
+        -0.562,
+        1.236,
+        1.747,
+        1.077,
+        0.931,
+        0.301,
+        -0.167,
+        -0.54,
+        0.007,
+        0.063,
+        2.77
+       ],
+       "sea": [
+        -1.366,
+        -0.87,
+        1.738,
+        1.744,
+        0.806,
+        0.786,
+        0.241,
+        -0.1,
+        -0.47,
+        0.035,
+        -0.508,
+        2.035
+       ]
+      }
+     },
+     "kuo on bm": {
+      "fitted_on": "kuo",
+      "applied_to": "bm",
+      "at_the_top": {
+       "all": 0.526,
+       "land": 0.978,
+       "sea": 0.343
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 0.77,
+       "at_land": "sigma 0.437",
+       "sea": 1.032,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": 0.451,
+       "sea": 0.761
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 3.605,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -5.317,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        -0.209,
+        -0.275,
+        -0.321,
+        0.64,
+        0.77,
+        0.656,
+        0.264,
+        -0.116,
+        -0.517,
+        -0.366,
+        0.451,
+        0.978
+       ],
+       "sea": [
+        -0.19,
+        -0.263,
+        -0.135,
+        1.032,
+        0.377,
+        -0.207,
+        0.001,
+        0.419,
+        -0.736,
+        -0.717,
+        0.761,
+        0.343
+       ]
+      }
+     },
+     "kuo_table on kuo": {
+      "fitted_on": "kuo_table",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -2.177,
+       "land": -2.754,
+       "sea": -1.943
+      },
+      "within_the_bound": false,
+      "largest_in_a_layer": {
+       "land": -1.844,
+       "at_land": "sigma 0.317",
+       "sea": -1.954,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": -0.061,
+       "sea": 0.506
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": -3.91,
+       "band": "90S-60S",
+       "layer": "sigma 0.211"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -6.007,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.536,
+        0.693,
+        -1.429,
+        -1.844,
+        -1.101,
+        -0.93,
+        -0.297,
+        0.163,
+        0.524,
+        -0.007,
+        -0.061,
+        -2.754
+       ],
+       "sea": [
+        1.584,
+        1.058,
+        -1.954,
+        -1.815,
+        -0.821,
+        -0.788,
+        -0.24,
+        0.099,
+        0.462,
+        -0.034,
+        0.506,
+        -1.943
+       ]
+      }
+     },
+     "kuo_table on bm": {
+      "fitted_on": "kuo_table",
+      "applied_to": "bm",
+      "at_the_top": {
+       "all": -1.579,
+       "land": -1.673,
+       "sea": -1.542
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -1.713,
+       "at_land": "sigma 0.211",
+       "sea": -2.038,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": 0.389,
+       "sea": 1.268
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": -3.836,
+       "band": "90S-60S",
+       "layer": "sigma 0.211"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -6.185,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        1.336,
+        0.413,
+        -1.713,
+        -1.171,
+        -0.311,
+        -0.27,
+        -0.034,
+        0.048,
+        0.014,
+        -0.374,
+        0.389,
+        -1.673
+       ],
+       "sea": [
+        1.39,
+        0.78,
+        -2.038,
+        -0.757,
+        -0.436,
+        -1.003,
+        -0.239,
+        0.517,
+        -0.27,
+        -0.752,
+        1.268,
+        -1.542
+       ]
+      }
+     },
+     "bm on kuo": {
+      "fitted_on": "bm",
+      "applied_to": "kuo",
+      "at_the_top": {
+       "all": -0.553,
+       "land": -1.002,
+       "sea": -0.37
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": -0.784,
+       "at_land": "sigma 0.437",
+       "sea": -1.047,
+       "at_sea": "sigma 0.317"
+      },
+      "at_the_ground": {
+       "land": -0.443,
+       "sea": -0.761
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 4.049,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -5.371,
+       "band": "90S-60S"
+      },
+      "by_layer": {
+       "land": [
+        0.208,
+        0.277,
+        0.329,
+        -0.652,
+        -0.784,
+        -0.659,
+        -0.263,
+        0.115,
+        0.509,
+        0.36,
+        -0.443,
+        -1.002
+       ],
+       "sea": [
+        0.19,
+        0.267,
+        0.139,
+        -1.047,
+        -0.38,
+        0.204,
+        -0.001,
+        -0.42,
+        0.73,
+        0.71,
+        -0.761,
+        -0.37
+       ]
+      }
+     },
+     "bm on kuo_table": {
+      "fitted_on": "bm",
+      "applied_to": "kuo_table",
+      "at_the_top": {
+       "all": 1.661,
+       "land": 1.705,
+       "sea": 1.643
+      },
+      "within_the_bound": true,
+      "largest_in_a_layer": {
+       "land": 1.521,
+       "at_land": "sigma 0.211",
+       "sea": 1.862,
+       "at_sea": "sigma 0.211"
+      },
+      "at_the_ground": {
+       "land": -0.394,
+       "sea": -1.27
+      },
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 4.606,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 2.77,
+       "band": "0-30N"
+      },
+      "by_layer": {
+       "land": [
+        -1.145,
+        -0.337,
+        1.521,
+        1.13,
+        0.31,
+        0.272,
+        0.034,
+        -0.049,
+        -0.015,
+        0.379,
+        -0.394,
+        1.705
+       ],
+       "sea": [
+        -1.202,
+        -0.651,
+        1.862,
+        0.738,
+        0.433,
+        0.99,
+        0.24,
+        -0.526,
+        0.273,
+        0.759,
+        -1.27,
+        1.643
+       ]
+      }
+     }
+    }
+   }
+  },
+  "reading": "under the power lay-out rows held fixed leave 0.02 and -0.55 W/m2 at the top of B over land and over sea, and the reverse pair the same with the other sign, since at n = 0 a pair's residual is the difference of the scheme's shortfall between its states. The residual grows by 0.80 and 0.77 W/m2 per unit of exponent: 0.90 and 0.28 at n = 1, 1.725 and 1.066 at n = 2, 2.494 and 1.811 at n = 3, where land passes by 0.006 W/m2, and 3.216 and 2.517 at n = 4, where both fail; the reverse pair fails over land at n = 4 (-3.229 W/m2) and passes over sea (-2.451). Under the even lay-out the two Kuo pairs give 0.27 to 0.88 W/m2 at n = 0 and 1.94 to 2.77 at n = 4, failing over land alone; the four pairs with the Betts-Miller run stay within 1.7 W/m2 under every form, the pairs of A and C within 1.00 W/m2 at the top and 1.05 W/m2 in a layer"
+ },
+ "best_exponent": {
+  "tag": "[calc] a description",
+  "what": "for each lay-out, the exponent between 0 and 4, in steps of 0.01, at which the largest mean residual at the top over its pairs, over land and over sea, is smallest; a description. The rows are left unrounded",
+  "power": {
+   "exponent": 0.32,
+   "largest_at_the_top_w_m2": 0.312,
+   "within_the_bound": true,
+   "exponents_within_the_bound": {
+    "lowest": 0.0,
+    "highest": 3.0,
+    "one_stretch": true
+   },
+   "largest_at_the_top_by_exponent": {
+    "0": 0.55,
+    "0.25": 0.361,
+    "0.5": 0.471,
+    "0.75": 0.689,
+    "1": 0.903,
+    "1.5": 1.321,
+    "2": 1.725,
+    "3": 2.494,
+    "4": 3.229
+   },
+   "by_pair": {
+    "kuo on kuo_table": {
+     "land": {
+      "at_0": 0.023,
+      "at_4": 3.216,
+      "per_unit_of_exponent": 0.798,
+      "smallest_at": 0.0,
+      "smallest_w_m2": 0.023,
+      "zero_at": null,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 3.0
+      }
+     },
+     "sea": {
+      "at_0": -0.55,
+      "at_4": 2.517,
+      "per_unit_of_exponent": 0.767,
+      "smallest_at": 0.66,
+      "smallest_w_m2": 0.003,
+      "zero_at": 0.66,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 3.97
+      }
+     }
+    },
+    "kuo_table on kuo": {
+     "land": {
+      "at_0": -0.023,
+      "at_4": -3.229,
+      "per_unit_of_exponent": -0.801,
+      "smallest_at": 0.0,
+      "smallest_w_m2": 0.023,
+      "zero_at": null,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 3.06
+      }
+     },
+     "sea": {
+      "at_0": 0.55,
+      "at_4": -2.451,
+      "per_unit_of_exponent": -0.75,
+      "smallest_at": 0.73,
+      "smallest_w_m2": 0.001,
+      "zero_at": 0.73,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     }
+    }
+   },
+   "scan_against_the_forms_w_m2": 0.0005,
+   "below_the_range": {
+    "exponent": -0.0,
+    "largest_at_the_top_w_m2": 0.55,
+    "largest_at_the_top_by_exponent": {
+     "-4": 4.405,
+     "-3": 3.353,
+     "-2": 2.363,
+     "-1": 1.43,
+     "-0.5": 0.984,
+     "0": 0.55
+    }
+   }
+  },
+  "even": {
+   "exponent": 0.68,
+   "largest_at_the_top_w_m2": 0.399,
+   "within_the_bound": true,
+   "exponents_within_the_bound": {
+    "lowest": 0.0,
+    "highest": 3.59,
+    "one_stretch": true
+   },
+   "largest_at_the_top_by_exponent": {
+    "0": 0.88,
+    "0.25": 0.702,
+    "0.5": 0.525,
+    "0.75": 0.411,
+    "1": 0.57,
+    "1.5": 0.968,
+    "2": 1.352,
+    "3": 2.083,
+    "4": 2.77
+   },
+   "by_pair": {
+    "kuo on kuo_table": {
+     "land": {
+      "at_0": -0.267,
+      "at_4": 2.77,
+      "per_unit_of_exponent": 0.759,
+      "smallest_at": 0.31,
+      "smallest_w_m2": 0.001,
+      "zero_at": 0.31,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 3.59
+      }
+     },
+     "sea": {
+      "at_0": -0.88,
+      "at_4": 2.035,
+      "per_unit_of_exponent": 0.729,
+      "smallest_at": 1.12,
+      "smallest_w_m2": 0.001,
+      "zero_at": 1.12,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     }
+    },
+    "kuo on bm": {
+     "land": {
+      "at_0": 0.287,
+      "at_4": 0.978,
+      "per_unit_of_exponent": 0.173,
+      "smallest_at": 0.0,
+      "smallest_w_m2": 0.287,
+      "zero_at": null,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     },
+     "sea": {
+      "at_0": -0.301,
+      "at_4": 0.343,
+      "per_unit_of_exponent": 0.161,
+      "smallest_at": 1.93,
+      "smallest_w_m2": 0.0,
+      "zero_at": 1.93,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     }
+    },
+    "kuo_table on kuo": {
+     "land": {
+      "at_0": 0.267,
+      "at_4": -2.754,
+      "per_unit_of_exponent": -0.755,
+      "smallest_at": 0.34,
+      "smallest_w_m2": 0.001,
+      "zero_at": 0.34,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 3.65
+      }
+     },
+     "sea": {
+      "at_0": 0.88,
+      "at_4": -1.943,
+      "per_unit_of_exponent": -0.706,
+      "smallest_at": 1.24,
+      "smallest_w_m2": 0.0,
+      "zero_at": 1.24,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     }
+    },
+    "kuo_table on bm": {
+     "land": {
+      "at_0": 0.553,
+      "at_4": -1.673,
+      "per_unit_of_exponent": -0.557,
+      "smallest_at": 0.93,
+      "smallest_w_m2": 0.002,
+      "zero_at": 0.93,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     },
+     "sea": {
+      "at_0": 0.579,
+      "at_4": -1.542,
+      "per_unit_of_exponent": -0.53,
+      "smallest_at": 1.05,
+      "smallest_w_m2": 0.001,
+      "zero_at": 1.05,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     }
+    },
+    "bm on kuo": {
+     "land": {
+      "at_0": -0.287,
+      "at_4": -1.002,
+      "per_unit_of_exponent": -0.179,
+      "smallest_at": 0.0,
+      "smallest_w_m2": 0.287,
+      "zero_at": null,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     },
+     "sea": {
+      "at_0": 0.301,
+      "at_4": -0.37,
+      "per_unit_of_exponent": -0.168,
+      "smallest_at": 1.87,
+      "smallest_w_m2": 0.001,
+      "zero_at": 1.87,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     }
+    },
+    "bm on kuo_table": {
+     "land": {
+      "at_0": -0.553,
+      "at_4": 1.705,
+      "per_unit_of_exponent": 0.565,
+      "smallest_at": 0.85,
+      "smallest_w_m2": 0.0,
+      "zero_at": 0.85,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     },
+     "sea": {
+      "at_0": -0.579,
+      "at_4": 1.644,
+      "per_unit_of_exponent": 0.556,
+      "smallest_at": 0.94,
+      "smallest_w_m2": 0.001,
+      "zero_at": 0.94,
+      "within_the_bound": {
+       "lowest": 0.0,
+       "highest": 4.0
+      }
+     }
+    }
+   },
+   "scan_against_the_forms_w_m2": 0.0007,
+   "below_the_range": {
+    "exponent": -0.0,
+    "largest_at_the_top_w_m2": 0.88,
+    "largest_at_the_top_by_exponent": {
+     "-4": 4.538,
+     "-3": 3.54,
+     "-2": 2.601,
+     "-1": 1.716,
+     "-0.5": 1.292,
+     "0": 0.88
+    }
+   }
+  },
+  "reading": "under the power lay-out the largest of the four residuals at the top is smallest at n = 0.32, 0.31 W/m2, and the bound holds from n = 0 to 3.00; over sea the residual crosses zero at n = 0.66 and 0.73, and over land it is smallest at n = 0. Under the even lay-out, on six pairs, the largest is smallest at n = 0.68, 0.40 W/m2, and the bound holds from 0 to 3.59. On Earth any exponent up to 3.00 serves both pairs, where on the Moon the bound held up to 0.19 alone"
+ },
+ "change_between_the_states": {
+  "tag": "[calc]",
+  "what": "the change from the first state named to the second, W/m2, K and kg/m2, of the snapshots' mean surface temperature, each layer's mean temperature, the vapour column, the clear sky's outgoing infrared by the reference and by the copy without a table, their difference (what a table that held on both states would add), and what a table fitted on one state adds under each form. The sea stands at its files in every run, so the states differ by under 1 K at the surface, and no response per kelvin of surface temperature is formed",
+  "power": {
+   "surface_temperature_k": {
+    "kuo to kuo_table": {
+     "all": 0.906,
+     "land": 2.497,
+     "sea": 0.261
+    }
+   },
+   "layer_temperature_k": {
+    "kuo to kuo_table": [
+     -7.925,
+     -10.164,
+     -7.359,
+     -2.787,
+     -1.233,
+     -0.027,
+     0.651,
+     1.296,
+     1.651,
+     1.806
+    ]
+   },
+   "vapour_column_kg_m2": {
+    "kuo to kuo_table": -1.045
+   },
+   "outgoing_reference_w_m2": {
+    "kuo to kuo_table": 1.367
+   },
+   "outgoing_copy_without_a_table_w_m2": {
+    "kuo to kuo_table": 1.752
+   },
+   "a_table_that_held_on_both_w_m2": {
+    "kuo to kuo_table": -0.385
+   },
+   "the_tables_sum_by_form": {
+    "0": {
+     "fitted on kuo": {
+      "sum_w_m2": {
+       "kuo": 3.317,
+       "kuo_table": 3.317
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": 0.0
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 1.752
+      }
+     },
+     "fitted on kuo_table": {
+      "sum_w_m2": {
+       "kuo": 2.932,
+       "kuo_table": 2.932
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": 0.0
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 1.752
+      }
+     }
+    },
+    "1": {
+     "fitted on kuo": {
+      "sum_w_m2": {
+       "kuo": 3.317,
+       "kuo_table": 2.472
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -0.845
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 0.907
+      }
+     },
+     "fitted on kuo_table": {
+      "sum_w_m2": {
+       "kuo": 3.707,
+       "kuo_table": 2.932
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -0.775
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 0.977
+      }
+     }
+    },
+    "2": {
+     "fitted on kuo": {
+      "sum_w_m2": {
+       "kuo": 3.317,
+       "kuo_table": 1.676
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -1.641
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 0.111
+      }
+     },
+     "fitted on kuo_table": {
+      "sum_w_m2": {
+       "kuo": 4.474,
+       "kuo_table": 2.932
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -1.542
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 0.21
+      }
+     }
+    },
+    "3": {
+     "fitted on kuo": {
+      "sum_w_m2": {
+       "kuo": 3.317,
+       "kuo_table": 0.924
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -2.393
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": -0.641
+      }
+     },
+     "fitted on kuo_table": {
+      "sum_w_m2": {
+       "kuo": 5.235,
+       "kuo_table": 2.932
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -2.303
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": -0.551
+      }
+     }
+    },
+    "4": {
+     "fitted on kuo": {
+      "sum_w_m2": {
+       "kuo": 3.317,
+       "kuo_table": 0.214
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -3.104
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": -1.352
+      }
+     },
+     "fitted on kuo_table": {
+      "sum_w_m2": {
+       "kuo": 5.993,
+       "kuo_table": 2.932
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -3.06
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": -1.308
+      }
+     }
+    }
+   }
+  },
+  "even": {
+   "surface_temperature_k": {
+    "kuo to kuo_table": {
+     "all": 0.906,
+     "land": 2.497,
+     "sea": 0.261
+    },
+    "kuo to bm": {
+     "all": 0.371,
+     "land": 1.196,
+     "sea": 0.037
+    },
+    "kuo_table to bm": {
+     "all": -0.535,
+     "land": -1.301,
+     "sea": -0.225
+    }
+   },
+   "layer_temperature_k": {
+    "kuo to kuo_table": [
+     -7.925,
+     -10.164,
+     -7.359,
+     -2.787,
+     -1.233,
+     -0.027,
+     0.651,
+     1.296,
+     1.651,
+     1.806
+    ],
+    "kuo to bm": [
+     -0.003,
+     -0.689,
+     -1.414,
+     -0.813,
+     -0.629,
+     0.521,
+     0.346,
+     -0.013,
+     0.665,
+     0.842
+    ],
+    "kuo_table to bm": [
+     7.922,
+     9.475,
+     5.945,
+     1.974,
+     0.604,
+     0.549,
+     -0.306,
+     -1.309,
+     -0.986,
+     -0.964
+    ]
+   },
+   "vapour_column_kg_m2": {
+    "kuo to kuo_table": -1.045,
+    "kuo to bm": 1.449,
+    "kuo_table to bm": 2.494
+   },
+   "outgoing_reference_w_m2": {
+    "kuo to kuo_table": 1.049,
+    "kuo to bm": 0.18,
+    "kuo_table to bm": -0.869
+   },
+   "outgoing_copy_without_a_table_w_m2": {
+    "kuo to kuo_table": 1.752,
+    "kuo to bm": 0.311,
+    "kuo_table to bm": -1.441
+   },
+   "a_table_that_held_on_both_w_m2": {
+    "kuo to kuo_table": -0.703,
+    "kuo to bm": -0.131,
+    "kuo_table to bm": 0.572
+   },
+   "the_tables_sum_by_form": {
+    "0": {
+     "fitted on kuo": {
+      "sum_w_m2": {
+       "kuo": 2.143,
+       "kuo_table": 2.143,
+       "bm": 2.143
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": 0.0,
+       "kuo to bm": 0.0,
+       "kuo_table to bm": 0.0
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 1.752,
+       "kuo to bm": 0.311,
+       "kuo_table to bm": -1.441
+      }
+     },
+     "fitted on kuo_table": {
+      "sum_w_m2": {
+       "kuo": 1.44,
+       "kuo_table": 1.44,
+       "bm": 1.44
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": 0.0,
+       "kuo to bm": 0.0,
+       "kuo_table to bm": 0.0
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 1.752,
+       "kuo to bm": 0.311,
+       "kuo_table to bm": -1.441
+      }
+     },
+     "fitted on bm": {
+      "sum_w_m2": {
+       "kuo": 2.012,
+       "kuo_table": 2.012,
+       "bm": 2.012
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": 0.0,
+       "kuo to bm": 0.0,
+       "kuo_table to bm": 0.0
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 1.752,
+       "kuo to bm": 0.311,
+       "kuo_table to bm": -1.441
+      }
+     }
+    },
+    "1": {
+     "fitted on kuo": {
+      "sum_w_m2": {
+       "kuo": 2.143,
+       "kuo_table": 1.34,
+       "bm": 1.987
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -0.803,
+       "kuo to bm": -0.156,
+       "kuo_table to bm": 0.647
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 0.949,
+       "kuo to bm": 0.155,
+       "kuo_table to bm": -0.794
+      }
+     },
+     "fitted on kuo_table": {
+      "sum_w_m2": {
+       "kuo": 2.169,
+       "kuo_table": 1.44,
+       "bm": 2.004
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -0.729,
+       "kuo to bm": -0.165,
+       "kuo_table to bm": 0.565
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 1.023,
+       "kuo to bm": 0.147,
+       "kuo_table to bm": -0.876
+      }
+     },
+     "fitted on bm": {
+      "sum_w_m2": {
+       "kuo": 2.172,
+       "kuo_table": 1.386,
+       "bm": 2.012
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -0.786,
+       "kuo to bm": -0.161,
+       "kuo_table to bm": 0.625
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 0.966,
+       "kuo to bm": 0.15,
+       "kuo_table to bm": -0.816
+      }
+     }
+    },
+    "2": {
+     "fitted on kuo": {
+      "sum_w_m2": {
+       "kuo": 2.143,
+       "kuo_table": 0.583,
+       "bm": 1.825
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -1.56,
+       "kuo to bm": -0.318,
+       "kuo_table to bm": 1.242
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 0.192,
+       "kuo to bm": -0.007,
+       "kuo_table to bm": -0.199
+      }
+     },
+     "fitted on kuo_table": {
+      "sum_w_m2": {
+       "kuo": 2.891,
+       "kuo_table": 1.44,
+       "bm": 2.55
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -1.451,
+       "kuo to bm": -0.341,
+       "kuo_table to bm": 1.11
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 0.301,
+       "kuo to bm": -0.03,
+       "kuo_table to bm": -0.331
+      }
+     },
+     "fitted on bm": {
+      "sum_w_m2": {
+       "kuo": 2.34,
+       "kuo_table": 0.808,
+       "bm": 2.012
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -1.532,
+       "kuo to bm": -0.329,
+       "kuo_table to bm": 1.203
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": 0.22,
+       "kuo to bm": -0.017,
+       "kuo_table to bm": -0.238
+      }
+     }
+    },
+    "3": {
+     "fitted on kuo": {
+      "sum_w_m2": {
+       "kuo": 2.143,
+       "kuo_table": -0.132,
+       "bm": 1.658
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -2.275,
+       "kuo to bm": -0.485,
+       "kuo_table to bm": 1.79
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": -0.523,
+       "kuo to bm": -0.174,
+       "kuo_table to bm": 0.349
+      }
+     },
+     "fitted on kuo_table": {
+      "sum_w_m2": {
+       "kuo": 3.608,
+       "kuo_table": 1.44,
+       "bm": 3.078
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -2.168,
+       "kuo to bm": -0.529,
+       "kuo_table to bm": 1.638
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": -0.416,
+       "kuo to bm": -0.218,
+       "kuo_table to bm": 0.198
+      }
+     },
+     "fitted on bm": {
+      "sum_w_m2": {
+       "kuo": 2.515,
+       "kuo_table": 0.274,
+       "bm": 2.012
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -2.241,
+       "kuo to bm": -0.503,
+       "kuo_table to bm": 1.738
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": -0.489,
+       "kuo to bm": -0.192,
+       "kuo_table to bm": 0.297
+      }
+     }
+    },
+    "4": {
+     "fitted on kuo": {
+      "sum_w_m2": {
+       "kuo": 2.143,
+       "kuo_table": -0.808,
+       "bm": 1.486
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -2.951,
+       "kuo to bm": -0.657,
+       "kuo_table to bm": 2.293
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": -1.199,
+       "kuo to bm": -0.346,
+       "kuo_table to bm": 0.852
+      }
+     },
+     "fitted on kuo_table": {
+      "sum_w_m2": {
+       "kuo": 4.32,
+       "kuo_table": 1.44,
+       "bm": 3.591
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -2.881,
+       "kuo to bm": -0.729,
+       "kuo_table to bm": 2.151
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": -1.129,
+       "kuo to bm": -0.418,
+       "kuo_table to bm": 0.71
+      }
+     },
+     "fitted on bm": {
+      "sum_w_m2": {
+       "kuo": 2.696,
+       "kuo_table": -0.222,
+       "bm": 2.012
+      },
+      "change_w_m2": {
+       "kuo to kuo_table": -2.917,
+       "kuo to bm": -0.684,
+       "kuo_table to bm": 2.233
+      },
+      "scheme_with_the_table_w_m2": {
+       "kuo to kuo_table": -1.165,
+       "kuo to bm": -0.373,
+       "kuo_table to bm": 0.792
+      }
+     }
+    }
+   }
+  },
+  "reading": "from A to B the surface warms by 0.91 K in the mean (2.50 K over land, 0.26 K over the sea and its ice), while the three top layers cool by 7.9, 10.2 and 7.4 K and the four layers below sigma 0.63 warm by 0.7 to 1.8 K. A response per kelvin of surface temperature, as the lunar record forms it, would divide by 0.91 K a change that the upper air's cooling makes, so the changes are stated in W/m2. The reference's outgoing infrared rises by 1.37 W/m2 and the scheme's own by 1.75, so a table that held on both states would add 0.385 W/m2 less on B than on A. The table fitted on A adds the same on both with its rows held fixed and 0.845 W/m2 less at n = 1, 1.641 W/m2 less at n = 2, 2.393 W/m2 less at n = 3, 3.104 W/m2 less at n = 4: at n = 4 its sum falls from 3.32 to 0.21 W/m2, 8 times the fall that the reference and the scheme ask for"
+ },
+ "fixed_against_scaled_by_layer": {
+  "tag": "[calc]; [int] the reading of its cause",
+  "what": "for each pair, over land and over sea, the layers and the ground in which rows held fixed (n = 0) leave a larger mean residual than rows scaled with T^4 (n = 4), W/m2, with the largest residual in a layer and the root mean square over the ten layers under each form",
+  "power": {
+   "kuo on kuo_table": {
+    "land": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": -1.615,
+       "scaled": -1.379,
+       "worse_by": 0.236
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": -1.39,
+       "scaled": -0.61,
+       "worse_by": 0.78
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": 1.003,
+       "scaled": 1.002,
+       "worse_by": 0.001
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": -0.279,
+       "scaled": -0.168,
+       "worse_by": 0.111
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": -0.816,
+       "scaled": -0.552,
+       "worse_by": 0.264
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": -0.144,
+       "scaled": 0.002,
+       "worse_by": 0.142
+      }
+     ],
+     "count": 6,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": -1.39,
+      "scaled": -0.61,
+      "worse_by": 0.78
+     },
+     "fixed_better_in": 4,
+     "largest_in_a_layer": {
+      "fixed": 1.615,
+      "scaled": 1.894
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 1.006,
+      "scaled": 1.043
+     }
+    },
+    "sea": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": -1.68,
+       "scaled": -1.419,
+       "worse_by": 0.261
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": -1.923,
+       "scaled": -0.936,
+       "worse_by": 0.987
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": 0.879,
+       "scaled": 0.876,
+       "worse_by": 0.003
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": -0.127,
+       "scaled": -0.068,
+       "worse_by": 0.059
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": -0.579,
+       "scaled": -0.45,
+       "worse_by": 0.129
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": -0.265,
+       "scaled": 0.009,
+       "worse_by": 0.256
+      }
+     ],
+     "count": 6,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": -1.923,
+      "scaled": -0.936,
+      "worse_by": 0.987
+     },
+     "fixed_better_in": 4,
+     "largest_in_a_layer": {
+      "fixed": 1.923,
+      "scaled": 2.084
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 1.097,
+      "scaled": 1.116
+     }
+    }
+   },
+   "kuo_table on kuo": {
+    "land": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": 1.615,
+       "scaled": 1.599,
+       "worse_by": 0.016
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": 1.39,
+       "scaled": 0.752,
+       "worse_by": 0.638
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": -1.003,
+       "scaled": -1.001,
+       "worse_by": 0.002
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": 0.279,
+       "scaled": 0.165,
+       "worse_by": 0.114
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": 0.816,
+       "scaled": 0.536,
+       "worse_by": 0.28
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": 0.144,
+       "scaled": -0.002,
+       "worse_by": 0.142
+      }
+     ],
+     "count": 6,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": 1.39,
+      "scaled": 0.752,
+      "worse_by": 0.638
+     },
+     "fixed_better_in": 4,
+     "largest_in_a_layer": {
+      "fixed": 1.615,
+      "scaled": 1.999
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 1.006,
+      "scaled": 1.137
+     }
+    },
+    "sea": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": 1.68,
+       "scaled": 1.646,
+       "worse_by": 0.034
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": 1.923,
+       "scaled": 1.137,
+       "worse_by": 0.786
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": -0.879,
+       "scaled": -0.878,
+       "worse_by": 0.001
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": 0.127,
+       "scaled": 0.067,
+       "worse_by": 0.06
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": 0.579,
+       "scaled": 0.442,
+       "worse_by": 0.137
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": 0.265,
+       "scaled": -0.009,
+       "worse_by": 0.256
+      }
+     ],
+     "count": 6,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": 1.923,
+      "scaled": 1.137,
+      "worse_by": 0.786
+     },
+     "fixed_better_in": 4,
+     "largest_in_a_layer": {
+      "fixed": 1.923,
+      "scaled": 2.343
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 1.097,
+      "scaled": 1.226
+     }
+    }
+   }
+  },
+  "even": {
+   "kuo on kuo_table": {
+    "land": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": -1.562,
+       "scaled": -1.324,
+       "worse_by": 0.238
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": -1.3,
+       "scaled": -0.562,
+       "worse_by": 0.738
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": 0.932,
+       "scaled": 0.931,
+       "worse_by": 0.001
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": -0.279,
+       "scaled": -0.167,
+       "worse_by": 0.112
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": -0.802,
+       "scaled": -0.54,
+       "worse_by": 0.262
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": -0.135,
+       "scaled": 0.007,
+       "worse_by": 0.128
+      }
+     ],
+     "count": 6,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": -1.3,
+      "scaled": -0.562,
+      "worse_by": 0.738
+     },
+     "fixed_better_in": 4,
+     "largest_in_a_layer": {
+      "fixed": 1.562,
+      "scaled": 1.747
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 0.941,
+      "scaled": 0.953
+     }
+    },
+    "sea": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": -1.627,
+       "scaled": -1.366,
+       "worse_by": 0.261
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": -1.804,
+       "scaled": -0.87,
+       "worse_by": 0.934
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": 0.789,
+       "scaled": 0.786,
+       "worse_by": 0.003
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": -0.162,
+       "scaled": -0.1,
+       "worse_by": 0.062
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": -0.602,
+       "scaled": -0.47,
+       "worse_by": 0.132
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": -0.236,
+       "scaled": 0.035,
+       "worse_by": 0.201
+      }
+     ],
+     "count": 6,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": -1.804,
+      "scaled": -0.87,
+      "worse_by": 0.934
+     },
+     "fixed_better_in": 4,
+     "largest_in_a_layer": {
+      "fixed": 1.804,
+      "scaled": 1.744
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 1.021,
+      "scaled": 1.012
+     }
+    }
+   },
+   "kuo on bm": {
+    "land": {
+     "layers": [
+      {
+       "layer": "sigma 0.119",
+       "fixed": -0.308,
+       "scaled": -0.275,
+       "worse_by": 0.033
+      },
+      {
+       "layer": "sigma 0.211",
+       "fixed": -0.52,
+       "scaled": -0.321,
+       "worse_by": 0.199
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": -0.148,
+       "scaled": -0.116,
+       "worse_by": 0.032
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": -0.639,
+       "scaled": -0.517,
+       "worse_by": 0.122
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": -0.447,
+       "scaled": -0.366,
+       "worse_by": 0.081
+      }
+     ],
+     "count": 5,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.211",
+      "fixed": -0.52,
+      "scaled": -0.321,
+      "worse_by": 0.199
+     },
+     "fixed_better_in": 5,
+     "largest_in_a_layer": {
+      "fixed": 0.709,
+      "scaled": 0.77
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 0.48,
+      "scaled": 0.463
+     }
+    },
+    "sea": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": -0.195,
+       "scaled": -0.19,
+       "worse_by": 0.005
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": -0.338,
+       "scaled": -0.263,
+       "worse_by": 0.075
+      },
+      {
+       "layer": "sigma 0.211",
+       "fixed": -0.362,
+       "scaled": -0.135,
+       "worse_by": 0.227
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": -0.222,
+       "scaled": -0.207,
+       "worse_by": 0.015
+      },
+      {
+       "layer": "sigma 0.699",
+       "fixed": -0.016,
+       "scaled": 0.001,
+       "worse_by": 0.015
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": 0.434,
+       "scaled": 0.419,
+       "worse_by": 0.015
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": -0.792,
+       "scaled": -0.736,
+       "worse_by": 0.056
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": -0.862,
+       "scaled": -0.717,
+       "worse_by": 0.145
+      },
+      {
+       "layer": "ground",
+       "fixed": 0.764,
+       "scaled": 0.761,
+       "worse_by": 0.003
+      }
+     ],
+     "count": 8,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.211",
+      "fixed": -0.362,
+      "scaled": -0.135,
+      "worse_by": 0.227
+     },
+     "fixed_better_in": 2,
+     "largest_in_a_layer": {
+      "fixed": 0.939,
+      "scaled": 1.032
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 0.538,
+      "scaled": 0.51
+     }
+    }
+   },
+   "kuo_table on kuo": {
+    "land": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": 1.562,
+       "scaled": 1.536,
+       "worse_by": 0.026
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": 1.3,
+       "scaled": 0.693,
+       "worse_by": 0.607
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": -0.932,
+       "scaled": -0.93,
+       "worse_by": 0.002
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": 0.279,
+       "scaled": 0.163,
+       "worse_by": 0.116
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": 0.802,
+       "scaled": 0.524,
+       "worse_by": 0.278
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": 0.135,
+       "scaled": -0.007,
+       "worse_by": 0.128
+      }
+     ],
+     "count": 6,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": 1.3,
+      "scaled": 0.693,
+      "worse_by": 0.607
+     },
+     "fixed_better_in": 4,
+     "largest_in_a_layer": {
+      "fixed": 1.562,
+      "scaled": 1.844
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 0.941,
+      "scaled": 1.037
+     }
+    },
+    "sea": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": 1.627,
+       "scaled": 1.584,
+       "worse_by": 0.043
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": 1.804,
+       "scaled": 1.058,
+       "worse_by": 0.746
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": -0.789,
+       "scaled": -0.788,
+       "worse_by": 0.001
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": 0.162,
+       "scaled": 0.099,
+       "worse_by": 0.063
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": 0.602,
+       "scaled": 0.462,
+       "worse_by": 0.14
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": 0.236,
+       "scaled": -0.034,
+       "worse_by": 0.202
+      }
+     ],
+     "count": 6,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": 1.804,
+      "scaled": 1.058,
+      "worse_by": 0.746
+     },
+     "fixed_better_in": 4,
+     "largest_in_a_layer": {
+      "fixed": 1.804,
+      "scaled": 1.954
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 1.021,
+      "scaled": 1.11
+     }
+    }
+   },
+   "kuo_table on bm": {
+    "land": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": 1.363,
+       "scaled": 1.336,
+       "worse_by": 0.027
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": 0.992,
+       "scaled": 0.413,
+       "worse_by": 0.579
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": -0.277,
+       "scaled": -0.27,
+       "worse_by": 0.007
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": 0.131,
+       "scaled": 0.048,
+       "worse_by": 0.083
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": 0.162,
+       "scaled": 0.014,
+       "worse_by": 0.148
+      },
+      {
+       "layer": "ground",
+       "fixed": 0.422,
+       "scaled": 0.389,
+       "worse_by": 0.033
+      }
+     ],
+     "count": 5,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": 0.992,
+      "scaled": 0.413,
+      "worse_by": 0.579
+     },
+     "fixed_better_in": 5,
+     "largest_in_a_layer": {
+      "fixed": 1.363,
+      "scaled": 1.713
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 0.668,
+      "scaled": 0.811
+     }
+    },
+    "sea": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": 1.432,
+       "scaled": 1.39,
+       "worse_by": 0.042
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": 1.466,
+       "scaled": 0.78,
+       "worse_by": 0.686
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": -1.011,
+       "scaled": -1.003,
+       "worse_by": 0.008
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": 0.596,
+       "scaled": 0.517,
+       "worse_by": 0.079
+      }
+     ],
+     "count": 4,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": 1.466,
+      "scaled": 0.78,
+      "worse_by": 0.686
+     },
+     "fixed_better_in": 6,
+     "largest_in_a_layer": {
+      "fixed": 1.466,
+      "scaled": 2.038
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 0.886,
+      "scaled": 0.971
+     }
+    }
+   },
+   "bm on kuo": {
+    "land": {
+     "layers": [
+      {
+       "layer": "sigma 0.119",
+       "fixed": 0.308,
+       "scaled": 0.277,
+       "worse_by": 0.031
+      },
+      {
+       "layer": "sigma 0.211",
+       "fixed": 0.52,
+       "scaled": 0.329,
+       "worse_by": 0.191
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": 0.148,
+       "scaled": 0.115,
+       "worse_by": 0.033
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": 0.639,
+       "scaled": 0.509,
+       "worse_by": 0.13
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": 0.447,
+       "scaled": 0.36,
+       "worse_by": 0.087
+      }
+     ],
+     "count": 5,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.211",
+      "fixed": 0.52,
+      "scaled": 0.329,
+      "worse_by": 0.191
+     },
+     "fixed_better_in": 5,
+     "largest_in_a_layer": {
+      "fixed": 0.709,
+      "scaled": 0.784
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 0.48,
+      "scaled": 0.466
+     }
+    },
+    "sea": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": 0.195,
+       "scaled": 0.19,
+       "worse_by": 0.005
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": 0.338,
+       "scaled": 0.267,
+       "worse_by": 0.071
+      },
+      {
+       "layer": "sigma 0.211",
+       "fixed": 0.362,
+       "scaled": 0.139,
+       "worse_by": 0.223
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": 0.222,
+       "scaled": 0.204,
+       "worse_by": 0.018
+      },
+      {
+       "layer": "sigma 0.699",
+       "fixed": 0.016,
+       "scaled": -0.001,
+       "worse_by": 0.015
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": -0.434,
+       "scaled": -0.42,
+       "worse_by": 0.014
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": 0.792,
+       "scaled": 0.73,
+       "worse_by": 0.062
+      },
+      {
+       "layer": "sigma 0.983",
+       "fixed": 0.862,
+       "scaled": 0.71,
+       "worse_by": 0.152
+      },
+      {
+       "layer": "ground",
+       "fixed": -0.764,
+       "scaled": -0.761,
+       "worse_by": 0.003
+      }
+     ],
+     "count": 8,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.211",
+      "fixed": 0.362,
+      "scaled": 0.139,
+      "worse_by": 0.223
+     },
+     "fixed_better_in": 2,
+     "largest_in_a_layer": {
+      "fixed": 0.939,
+      "scaled": 1.047
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 0.538,
+      "scaled": 0.512
+     }
+    }
+   },
+   "bm on kuo_table": {
+    "land": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": -1.363,
+       "scaled": -1.145,
+       "worse_by": 0.218
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": -0.992,
+       "scaled": -0.337,
+       "worse_by": 0.655
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": 0.277,
+       "scaled": 0.272,
+       "worse_by": 0.005
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": -0.131,
+       "scaled": -0.049,
+       "worse_by": 0.082
+      },
+      {
+       "layer": "sigma 0.924",
+       "fixed": -0.162,
+       "scaled": -0.015,
+       "worse_by": 0.147
+      },
+      {
+       "layer": "ground",
+       "fixed": -0.422,
+       "scaled": -0.394,
+       "worse_by": 0.028
+      }
+     ],
+     "count": 5,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": -0.992,
+      "scaled": -0.337,
+      "worse_by": 0.655
+     },
+     "fixed_better_in": 5,
+     "largest_in_a_layer": {
+      "fixed": 1.363,
+      "scaled": 1.521
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 0.668,
+      "scaled": 0.73
+     }
+    },
+    "sea": {
+     "layers": [
+      {
+       "layer": "sigma 0.038",
+       "fixed": -1.432,
+       "scaled": -1.202,
+       "worse_by": 0.23
+      },
+      {
+       "layer": "sigma 0.119",
+       "fixed": -1.466,
+       "scaled": -0.651,
+       "worse_by": 0.815
+      },
+      {
+       "layer": "sigma 0.567",
+       "fixed": 1.011,
+       "scaled": 0.99,
+       "worse_by": 0.021
+      },
+      {
+       "layer": "sigma 0.823",
+       "fixed": -0.596,
+       "scaled": -0.526,
+       "worse_by": 0.07
+      }
+     ],
+     "count": 4,
+     "of": 10,
+     "largest": {
+      "layer": "sigma 0.119",
+      "fixed": -1.466,
+      "scaled": -0.651,
+      "worse_by": 0.815
+     },
+     "fixed_better_in": 6,
+     "largest_in_a_layer": {
+      "fixed": 1.466,
+      "scaled": 1.862
+     },
+     "root_mean_square_over_layers": {
+      "fixed": 0.886,
+      "scaled": 0.896
+     }
+    }
+   }
+  },
+  "reading": "under the power lay-out both forms hold within 2.5 W/m2 in every layer of the other state over land and over sea: fixed rows leave at most 1.92 W/m2 and scaled rows 2.34, with root mean squares over the ten layers of 1.0 to 1.1 and 1.0 to 1.2 W/m2. Fixed rows do worse in the top two layers, whose error falls as they cool: on B the rows of A held fixed leave -1.6 and -1.7 W/m2 at sigma 0.038 where scaled rows leave -1.4 and -1.4, and -1.4 and -1.9 W/m2 at sigma 0.119 against -0.6 and -0.9, worse by 0.78 and 0.99 W/m2, the largest; in the three layers below sigma 0.77 they are worse by 0.28 W/m2 at most. Scaled rows do worse at sigma 0.211, where the error grows as the layer cools (1.5 and 2.1 W/m2 against 0.4 and 1.1), at sigma 0.317 (1.9 and 1.9 against 1.5 and 1.6) and at the top. At the ground the two forms leave the same, -0.04 and -0.54 W/m2 over land and over sea"
+ },
+ "own_sample": {
+  "tag": "[calc]; [int] the reading",
+  "what": "each table on the sample it was fitted on, under each form: the largest mean residual in a layer of a band of 30 degrees, the mean at the top by band, and the root mean square by column over every column, W/m2. A fit removes the mean error over land and over sea, so these are what two rows leave by latitude and from column to column",
+  "power": {
+   "kuo": {
+    "0": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 7.245,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -3.578,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -3.578,
+      "60S-30S": -0.351,
+      "30S-0": 0.807,
+      "0-30N": 1.484,
+      "30N-60N": -0.321,
+      "60N-90N": -2.706
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.55,
+      "at_the_top": 2.578
+     }
+    },
+    "1": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 6.228,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -4.275,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -4.275,
+      "60S-30S": -0.427,
+      "30S-0": 1.031,
+      "0-30N": 1.8,
+      "30N-60N": -0.444,
+      "60N-90N": -3.351
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.082,
+      "at_the_top": 2.95
+     }
+    },
+    "2": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 5.312,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -4.87,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -4.87,
+      "60S-30S": -0.519,
+      "30S-0": 1.242,
+      "0-30N": 2.107,
+      "30N-60N": -0.581,
+      "60N-90N": -3.929
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 3.904,
+      "at_the_top": 3.34
+     }
+    },
+    "3": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 4.487,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -5.376,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -5.376,
+      "60S-30S": -0.626,
+      "30S-0": 1.441,
+      "0-30N": 2.407,
+      "30N-60N": -0.725,
+      "60N-90N": -4.445
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 3.762,
+      "at_the_top": 3.73
+     }
+    },
+    "4": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 3.744,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -5.81,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -5.81,
+      "60S-30S": -0.746,
+      "30S-0": 1.629,
+      "0-30N": 2.699,
+      "30N-60N": -0.876,
+      "60N-90N": -4.906
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 3.635,
+      "at_the_top": 4.116
+     }
+    }
+   },
+   "kuo_table": {
+    "0": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 7.696,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -3.647,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -3.647,
+      "60S-30S": -0.251,
+      "30S-0": 0.583,
+      "0-30N": 1.472,
+      "30N-60N": -0.169,
+      "60N-90N": -2.582
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 5.513,
+      "at_the_top": 2.894
+     }
+    },
+    "1": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 6.711,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -3.416,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -3.416,
+      "60S-30S": -0.006,
+      "30S-0": 0.346,
+      "0-30N": 1.297,
+      "30N-60N": -0.061,
+      "60N-90N": -2.438
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 5.132,
+      "at_the_top": 2.941
+     }
+    },
+    "2": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 5.819,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -3.178,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -3.178,
+      "60S-30S": 0.229,
+      "30S-0": 0.107,
+      "0-30N": 1.123,
+      "30N-60N": 0.054,
+      "60N-90N": -2.286
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.778,
+      "at_the_top": 3.04
+     }
+    },
+    "3": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 5.011,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -2.942,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -2.942,
+      "60S-30S": 0.45,
+      "30S-0": -0.131,
+      "0-30N": 0.953,
+      "30N-60N": 0.176,
+      "60N-90N": -2.13
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.454,
+      "at_the_top": 3.184
+     }
+    },
+    "4": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 4.28,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -2.715,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -2.715,
+      "60S-30S": 0.658,
+      "30S-0": -0.366,
+      "0-30N": 0.788,
+      "30N-60N": 0.304,
+      "60N-90N": -1.974
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.161,
+      "at_the_top": 3.366
+     }
+    }
+   }
+  },
+  "even": {
+   "kuo": {
+    "0": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 7.113,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -2.774,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -2.774,
+      "60S-30S": 0.1,
+      "30S-0": 0.373,
+      "0-30N": 0.89,
+      "30N-60N": -0.049,
+      "60N-90N": -2.06
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.501,
+      "at_the_top": 2.172
+     }
+    },
+    "1": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 6.113,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -3.516,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -3.516,
+      "60S-30S": 0.002,
+      "30S-0": 0.618,
+      "0-30N": 1.227,
+      "30N-60N": -0.178,
+      "60N-90N": -2.728
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.042,
+      "at_the_top": 2.519
+     }
+    },
+    "2": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 5.212,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -4.156,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -4.156,
+      "60S-30S": -0.111,
+      "30S-0": 0.85,
+      "0-30N": 1.555,
+      "30N-60N": -0.319,
+      "60N-90N": -3.331
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 3.637,
+      "at_the_top": 2.9
+     }
+    },
+    "3": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 4.4,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -4.709,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -4.709,
+      "60S-30S": -0.239,
+      "30S-0": 1.07,
+      "0-30N": 1.875,
+      "30N-60N": -0.468,
+      "60N-90N": -3.875
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 3.283,
+      "at_the_top": 3.291
+     }
+    },
+    "4": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 3.67,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -5.188,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -5.188,
+      "60S-30S": -0.378,
+      "30S-0": 1.279,
+      "0-30N": 2.188,
+      "30N-60N": -0.623,
+      "60N-90N": -4.364
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 3.051,
+      "at_the_top": 3.68
+     }
+    }
+   },
+   "kuo_table": {
+    "0": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 7.547,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -2.868,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -2.868,
+      "60S-30S": 0.147,
+      "30S-0": 0.239,
+      "0-30N": 0.919,
+      "30N-60N": 0.073,
+      "60N-90N": -2.13
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.952,
+      "at_the_top": 2.437
+     }
+    },
+    "1": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 6.58,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -2.757,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -2.757,
+      "60S-30S": 0.342,
+      "30S-0": 0.058,
+      "0-30N": 0.804,
+      "30N-60N": 0.161,
+      "60N-90N": -2.063
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.538,
+      "at_the_top": 2.529
+     }
+    },
+    "2": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 5.704,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -2.635,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -2.635,
+      "60S-30S": 0.527,
+      "30S-0": -0.125,
+      "0-30N": 0.689,
+      "30N-60N": 0.254,
+      "60N-90N": -1.986
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.169,
+      "at_the_top": 2.669
+     }
+    },
+    "3": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 4.91,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -2.508,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -2.508,
+      "60S-30S": 0.699,
+      "30S-0": -0.309,
+      "0-30N": 0.576,
+      "30N-60N": 0.353,
+      "60N-90N": -1.904
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 3.854,
+      "at_the_top": 2.847
+     }
+    },
+    "4": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 4.192,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -2.384,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -2.384,
+      "60S-30S": 0.859,
+      "30S-0": -0.49,
+      "0-30N": 0.468,
+      "30N-60N": 0.458,
+      "60N-90N": -1.82
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 3.592,
+      "at_the_top": 3.054
+     }
+    }
+   },
+   "bm": {
+    "0": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 7.724,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -2.754,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -2.754,
+      "60S-30S": 0.156,
+      "30S-0": 0.426,
+      "0-30N": 0.833,
+      "30N-60N": -0.081,
+      "60N-90N": -2.141
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 5.005,
+      "at_the_top": 2.155
+     }
+    },
+    "1": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 6.64,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -3.591,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -3.591,
+      "60S-30S": 0.021,
+      "30S-0": 0.735,
+      "0-30N": 1.257,
+      "30N-60N": -0.266,
+      "60N-90N": -2.976
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.497,
+      "at_the_top": 2.562
+     }
+    },
+    "2": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 5.661,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -4.321,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -4.321,
+      "60S-30S": -0.13,
+      "30S-0": 1.031,
+      "0-30N": 1.674,
+      "30N-60N": -0.466,
+      "60N-90N": -3.735
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 4.045,
+      "at_the_top": 3.015
+     }
+    },
+    "3": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 4.779,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -4.959,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -4.959,
+      "60S-30S": -0.296,
+      "30S-0": 1.314,
+      "0-30N": 2.083,
+      "30N-60N": -0.679,
+      "60N-90N": -4.422
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 3.647,
+      "at_the_top": 3.48
+     }
+    },
+    "4": {
+     "largest_in_a_layer_of_a_band": {
+      "w_m2": 3.986,
+      "band": "90S-60S",
+      "layer": "sigma 0.983"
+     },
+     "largest_at_the_top_of_a_band": {
+      "w_m2": -5.515,
+      "band": "90S-60S"
+     },
+     "at_the_top_by_band": {
+      "90S-60S": -5.515,
+      "60S-30S": -0.474,
+      "30S-0": 1.584,
+      "0-30N": 2.484,
+      "30N-60N": -0.901,
+      "60N-90N": -5.044
+     },
+     "root_mean_square_by_column": {
+      "largest_in_a_layer": 3.301,
+      "at_the_top": 3.946
+     }
+    }
+   }
+  },
+  "reading": "on the sample it was fitted on, a table leaves what two rows miss by latitude and from column to column, and on Earth, whose surface runs from about 250 K to 300 K between the bands, the form changes that pattern. With rows held fixed the tables of A and of B leave 7.245 and 7.696 W/m2 in the lowest layer between 90 S and 60 S, where rows scaled with T^4 leave 3.744 and 4.280: the lowest layer's error runs from -14.7 W/m2 within 30 degrees of the equator to -3.2 and -3.0 W/m2 in the two polar bands on A (lab/validation/earth_longwave_fit.json), and the scaling follows about half of that. By column the largest root mean square in a layer is 4.550 and 5.513 W/m2 under fixed rows against 3.635 and 4.161. At the top the order turns: fixed rows leave 2.578 and 2.894 W/m2 by column where scaled rows leave 4.116 and 3.366, and -3.578 W/m2 in the southern polar band of A where scaled rows leave -5.810. The residuals by band of the pairs carry this pattern: 7.476 W/m2 in a layer of a band and -3.984 W/m2 at the top of one with fixed rows, 5.182 and 4.435 with scaled rows, for the table of A on B"
+ },
+ "beside_the_moon": {
+  "tag": "[calc]; [int] the reading",
+  "what": "the scheme's mean error by layer over every column on the two worlds, in the layers whose sigma both level sets share, with the change from one state to the next as the upper air cools: on Earth from the Kuo run without a table to the Kuo run under it (power lay-out), on the Moon from 305.2 to 300.2 K and from 300.2 to 289.5 K (lab/validation/longwave_correction_form.json). Below the shared layers, the sum of the layers' errors and the ground's",
+  "shared_layers": [
+   "sigma 0.038",
+   "sigma 0.119",
+   "sigma 0.211",
+   "sigma 0.317",
+   "sigma 0.437",
+   "sigma 0.567"
+  ],
+  "shared_half_levels": [
+   0.0766,
+   0.1616,
+   0.2601,
+   0.3736,
+   0.5,
+   0.6336
+  ],
+  "by_layer": [
+   {
+    "layer": "sigma 0.038",
+    "earth": {
+     "temperature_k": [
+      215.258,
+      207.333
+     ],
+     "error_w_m2": [
+      1.845,
+      0.183
+     ],
+     "change_of_temperature_k": -7.925,
+     "change_of_error_w_m2": -1.662,
+     "error_ratio": 0.1,
+     "fourth_power_of_the_temperature_ratio": 0.86,
+     "exponent_the_error_follows": 61.6
+    },
+    "moon": {
+     "base to held": {
+      "temperature_k": [
+       168.507,
+       164.099
+      ],
+      "error_w_m2": [
+       4.619,
+       3.174
+      ],
+      "change_of_temperature_k": -4.408,
+      "change_of_error_w_m2": -1.445,
+      "error_ratio": 0.69,
+      "fourth_power_of_the_temperature_ratio": 0.9,
+      "exponent_the_error_follows": 14.2
+     },
+     "held to refit": {
+      "temperature_k": [
+       164.099,
+       152.594
+      ],
+      "error_w_m2": [
+       3.174,
+       1.829
+      ],
+      "change_of_temperature_k": -11.505,
+      "change_of_error_w_m2": -1.345,
+      "error_ratio": 0.58,
+      "fourth_power_of_the_temperature_ratio": 0.75,
+      "exponent_the_error_follows": 7.6
+     },
+     "base to refit": {
+      "temperature_k": [
+       168.507,
+       152.594
+      ],
+      "error_w_m2": [
+       4.619,
+       1.829
+      ],
+      "change_of_temperature_k": -15.913,
+      "change_of_error_w_m2": -2.79,
+      "error_ratio": 0.4,
+      "fourth_power_of_the_temperature_ratio": 0.67,
+      "exponent_the_error_follows": 9.3
+     }
+    },
+    "same_direction_as_the_moons_two_steps": [
+     true,
+     true
+    ]
+   },
+   {
+    "layer": "sigma 0.119",
+    "earth": {
+     "temperature_k": [
+      209.4,
+      199.236
+     ],
+     "error_w_m2": [
+      5.158,
+      3.389
+     ],
+     "change_of_temperature_k": -10.164,
+     "change_of_error_w_m2": -1.769,
+     "error_ratio": 0.66,
+     "fourth_power_of_the_temperature_ratio": 0.82,
+     "exponent_the_error_follows": 8.4
+    },
+    "moon": {
+     "base to held": {
+      "temperature_k": [
+       199.977,
+       190.199
+      ],
+      "error_w_m2": [
+       12.674,
+       8.23
+      ],
+      "change_of_temperature_k": -9.778,
+      "change_of_error_w_m2": -4.444,
+      "error_ratio": 0.65,
+      "fourth_power_of_the_temperature_ratio": 0.82,
+      "exponent_the_error_follows": 8.6
+     },
+     "held to refit": {
+      "temperature_k": [
+       190.199,
+       175.595
+      ],
+      "error_w_m2": [
+       8.23,
+       4.174
+      ],
+      "change_of_temperature_k": -14.604,
+      "change_of_error_w_m2": -4.056,
+      "error_ratio": 0.51,
+      "fourth_power_of_the_temperature_ratio": 0.73,
+      "exponent_the_error_follows": 8.5
+     },
+     "base to refit": {
+      "temperature_k": [
+       199.977,
+       175.595
+      ],
+      "error_w_m2": [
+       12.674,
+       4.174
+      ],
+      "change_of_temperature_k": -24.382,
+      "change_of_error_w_m2": -8.5,
+      "error_ratio": 0.33,
+      "fourth_power_of_the_temperature_ratio": 0.59,
+      "exponent_the_error_follows": 8.5
+     }
+    },
+    "same_direction_as_the_moons_two_steps": [
+     true,
+     true
+    ]
+   },
+   {
+    "layer": "sigma 0.211",
+    "earth": {
+     "temperature_k": [
+      223.366,
+      216.007
+     ],
+     "error_w_m2": [
+      8.906,
+      9.772
+     ],
+     "change_of_temperature_k": -7.359,
+     "change_of_error_w_m2": 0.867,
+     "error_ratio": 1.1,
+     "fourth_power_of_the_temperature_ratio": 0.87,
+     "exponent_the_error_follows": -2.8
+    },
+    "moon": {
+     "base to held": {
+      "temperature_k": [
+       231.424,
+       219.922
+      ],
+      "error_w_m2": [
+       19.049,
+       16.959
+      ],
+      "change_of_temperature_k": -11.502,
+      "change_of_error_w_m2": -2.09,
+      "error_ratio": 0.89,
+      "fourth_power_of_the_temperature_ratio": 0.82,
+      "exponent_the_error_follows": 2.3
+     },
+     "held to refit": {
+      "temperature_k": [
+       219.922,
+       202.507
+      ],
+      "error_w_m2": [
+       16.959,
+       11.477
+      ],
+      "change_of_temperature_k": -17.415,
+      "change_of_error_w_m2": -5.482,
+      "error_ratio": 0.68,
+      "fourth_power_of_the_temperature_ratio": 0.72,
+      "exponent_the_error_follows": 4.7
+     },
+     "base to refit": {
+      "temperature_k": [
+       231.424,
+       202.507
+      ],
+      "error_w_m2": [
+       19.049,
+       11.477
+      ],
+      "change_of_temperature_k": -28.917,
+      "change_of_error_w_m2": -7.572,
+      "error_ratio": 0.6,
+      "fourth_power_of_the_temperature_ratio": 0.59,
+      "exponent_the_error_follows": 3.8
+     }
+    },
+    "same_direction_as_the_moons_two_steps": [
+     false,
+     false
+    ]
+   },
+   {
+    "layer": "sigma 0.317",
+    "earth": {
+     "temperature_k": [
+      238.758,
+      235.971
+     ],
+     "error_w_m2": [
+      7.02,
+      8.58
+     ],
+     "change_of_temperature_k": -2.787,
+     "change_of_error_w_m2": 1.56,
+     "error_ratio": 1.22,
+     "fourth_power_of_the_temperature_ratio": 0.95,
+     "exponent_the_error_follows": -17.1
+    },
+    "moon": {
+     "base to held": {
+      "temperature_k": [
+       254.352,
+       244.044
+      ],
+      "error_w_m2": [
+       7.219,
+       10.385
+      ],
+      "change_of_temperature_k": -10.308,
+      "change_of_error_w_m2": 3.166,
+      "error_ratio": 1.44,
+      "fourth_power_of_the_temperature_ratio": 0.85,
+      "exponent_the_error_follows": -8.8
+     },
+     "held to refit": {
+      "temperature_k": [
+       244.044,
+       226.297
+      ],
+      "error_w_m2": [
+       10.385,
+       11.416
+      ],
+      "change_of_temperature_k": -17.747,
+      "change_of_error_w_m2": 1.031,
+      "error_ratio": 1.1,
+      "fourth_power_of_the_temperature_ratio": 0.74,
+      "exponent_the_error_follows": -1.3
+     },
+     "base to refit": {
+      "temperature_k": [
+       254.352,
+       226.297
+      ],
+      "error_w_m2": [
+       7.219,
+       11.416
+      ],
+      "change_of_temperature_k": -28.055,
+      "change_of_error_w_m2": 4.197,
+      "error_ratio": 1.58,
+      "fourth_power_of_the_temperature_ratio": 0.63,
+      "exponent_the_error_follows": -3.9
+     }
+    },
+    "same_direction_as_the_moons_two_steps": [
+     true,
+     true
+    ]
+   },
+   {
+    "layer": "sigma 0.437",
+    "earth": {
+     "temperature_k": [
+      252.971,
+      251.738
+     ],
+     "error_w_m2": [
+      3.095,
+      3.996
+     ],
+     "change_of_temperature_k": -1.233,
+     "change_of_error_w_m2": 0.9,
+     "error_ratio": 1.29,
+     "fourth_power_of_the_temperature_ratio": 0.98,
+     "exponent_the_error_follows": null
+    },
+    "moon": {
+     "base to held": {
+      "temperature_k": [
+       270.592,
+       262.059
+      ],
+      "error_w_m2": [
+       -0.584,
+       0.134
+      ],
+      "change_of_temperature_k": -8.533,
+      "change_of_error_w_m2": 0.718,
+      "error_ratio": -0.23,
+      "fourth_power_of_the_temperature_ratio": 0.88,
+      "exponent_the_error_follows": null
+     },
+     "held to refit": {
+      "temperature_k": [
+       262.059,
+       245.984
+      ],
+      "error_w_m2": [
+       0.134,
+       5.509
+      ],
+      "change_of_temperature_k": -16.075,
+      "change_of_error_w_m2": 5.375,
+      "error_ratio": 41.11,
+      "fourth_power_of_the_temperature_ratio": 0.78,
+      "exponent_the_error_follows": -58.7
+     },
+     "base to refit": {
+      "temperature_k": [
+       270.592,
+       245.984
+      ],
+      "error_w_m2": [
+       -0.584,
+       5.509
+      ],
+      "change_of_temperature_k": -24.608,
+      "change_of_error_w_m2": 6.093,
+      "error_ratio": -9.43,
+      "fourth_power_of_the_temperature_ratio": 0.68,
+      "exponent_the_error_follows": null
+     }
+    },
+    "same_direction_as_the_moons_two_steps": [
+     true,
+     true
+    ]
+   },
+   {
+    "layer": "sigma 0.567",
+    "earth": {
+     "temperature_k": [
+      263.698,
+      263.671
+     ],
+     "error_w_m2": [
+      -0.833,
+      0.081
+     ],
+     "change_of_temperature_k": -0.027,
+     "change_of_error_w_m2": 0.915,
+     "error_ratio": -0.1,
+     "fourth_power_of_the_temperature_ratio": 1.0,
+     "exponent_the_error_follows": null
+    },
+    "moon": {
+     "base to held": {
+      "temperature_k": [
+       280.899,
+       274.397
+      ],
+      "error_w_m2": [
+       -4.232,
+       -4.547
+      ],
+      "change_of_temperature_k": -6.502,
+      "change_of_error_w_m2": -0.315,
+      "error_ratio": 1.07,
+      "fourth_power_of_the_temperature_ratio": 0.91,
+      "exponent_the_error_follows": -3.1
+     },
+     "held to refit": {
+      "temperature_k": [
+       274.397,
+       261.012
+      ],
+      "error_w_m2": [
+       -4.547,
+       -3.808
+      ],
+      "change_of_temperature_k": -13.385,
+      "change_of_error_w_m2": 0.739,
+      "error_ratio": 0.84,
+      "fourth_power_of_the_temperature_ratio": 0.82,
+      "exponent_the_error_follows": 3.5
+     },
+     "base to refit": {
+      "temperature_k": [
+       280.899,
+       261.012
+      ],
+      "error_w_m2": [
+       -4.232,
+       -3.808
+      ],
+      "change_of_temperature_k": -19.887,
+      "change_of_error_w_m2": 0.424,
+      "error_ratio": 0.9,
+      "fourth_power_of_the_temperature_ratio": 0.75,
+      "exponent_the_error_follows": 1.4
+     }
+    },
+    "same_direction_as_the_moons_two_steps": [
+     false,
+     true
+    ]
+   }
+  ],
+  "own_samples": {
+   "what": "each table on its own sample with rows held fixed (n = 0) and with rows scaled with T^4 (n = 4): the largest mean residual in a layer of a band of 30 degrees, the largest at the top of a band and the root mean square by column, W/m2; Earth under the power lay-out, the Moon from the columns of the lunar calculation",
+   "earth": {
+    "kuo": {
+     "0": {
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 7.245,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.578,
+       "band": "90S-60S"
+      },
+      "root_mean_square_by_column": {
+       "largest_in_a_layer": 4.55,
+       "at_the_top": 2.578
+      }
+     },
+     "4": {
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 3.744,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -5.81,
+       "band": "90S-60S"
+      },
+      "root_mean_square_by_column": {
+       "largest_in_a_layer": 3.635,
+       "at_the_top": 4.116
+      }
+     }
+    },
+    "kuo_table": {
+     "0": {
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 7.696,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -3.647,
+       "band": "90S-60S"
+      },
+      "root_mean_square_by_column": {
+       "largest_in_a_layer": 5.513,
+       "at_the_top": 2.894
+      }
+     },
+     "4": {
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 4.28,
+       "band": "90S-60S",
+       "layer": "sigma 0.983"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -2.715,
+       "band": "90S-60S"
+      },
+      "root_mean_square_by_column": {
+       "largest_in_a_layer": 4.161,
+       "at_the_top": 3.366
+      }
+     }
+    }
+   },
+   "moon": {
+    "base": {
+     "0": {
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": -2.922,
+       "band": "90S-60S",
+       "layer": "sigma 0.855"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 0.759,
+       "band": "90S-60S"
+      },
+      "root_mean_square_by_column": {
+       "largest_in_a_layer": 5.239,
+       "at_the_top": 2.012
+      }
+     },
+     "4": {
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": -2.921,
+       "band": "90S-60S",
+       "layer": "sigma 0.855"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 1.111,
+       "band": "60N-90N"
+      },
+      "root_mean_square_by_column": {
+       "largest_in_a_layer": 5.206,
+       "at_the_top": 2.086
+      }
+     }
+    },
+    "held": {
+     "0": {
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": -1.856,
+       "band": "90S-60S",
+       "layer": "sigma 0.924"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 1.038,
+       "band": "60N-90N"
+      },
+      "root_mean_square_by_column": {
+       "largest_in_a_layer": 4.174,
+       "at_the_top": 1.907
+      }
+     },
+     "4": {
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": -1.831,
+       "band": "90S-60S",
+       "layer": "sigma 0.924"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": 1.251,
+       "band": "60N-90N"
+      },
+      "root_mean_square_by_column": {
+       "largest_in_a_layer": 4.182,
+       "at_the_top": 1.953
+      }
+     }
+    },
+    "refit": {
+     "0": {
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 1.654,
+       "band": "60N-90N",
+       "layer": "sigma 0.994"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -0.285,
+       "band": "90S-60S"
+      },
+      "root_mean_square_by_column": {
+       "largest_in_a_layer": 3.417,
+       "at_the_top": 1.672
+      }
+     },
+     "4": {
+      "largest_in_a_layer_of_a_band": {
+       "w_m2": 1.54,
+       "band": "60N-90N",
+       "layer": "sigma 0.994"
+      },
+      "largest_at_the_top_of_a_band": {
+       "w_m2": -0.493,
+       "band": "90S-60S"
+      },
+      "root_mean_square_by_column": {
+       "largest_in_a_layer": 3.374,
+       "at_the_top": 1.736
+      }
+     }
+    }
+   }
+  },
+  "below_the_shared_layers": {
+   "earth": {
+    "layers": [
+     "sigma 0.699",
+     "sigma 0.823",
+     "sigma 0.924",
+     "sigma 0.983",
+     "ground"
+    ],
+    "sum_w_m2": {
+     "kuo": -21.87,
+     "kuo_table": -23.07
+    },
+    "by_layer_and_ground": {
+     "kuo": [
+      -3.179,
+      -4.237,
+      -7.542,
+      -11.234,
+      4.319
+     ],
+     "kuo_table": [
+      -2.931,
+      -4.408,
+      -8.19,
+      -11.464,
+      3.923
+     ]
+    },
+    "change_of_temperature_k": [
+     0.651,
+     1.296,
+     1.651,
+     1.806
+    ]
+   },
+   "moon": {
+    "layers": [
+     "sigma 0.686",
+     "sigma 0.768",
+     "sigma 0.818",
+     "sigma 0.855",
+     "sigma 0.889",
+     "sigma 0.924",
+     "sigma 0.954",
+     "sigma 0.977",
+     "sigma 0.994"
+    ],
+    "sum_w_m2": {
+     "base": -37.06,
+     "held": -31.05,
+     "refit": -27.24
+    },
+    "by_layer": {
+     "base": [
+      -13.175,
+      -12.762,
+      -7.651,
+      -1.289,
+      1.315,
+      0.492,
+      -0.713,
+      -2.068,
+      -1.213
+     ],
+     "held": [
+      -7.57,
+      -6.459,
+      -4.039,
+      -3.307,
+      -4.37,
+      -4.009,
+      -1.583,
+      -1.827,
+      2.111
+     ],
+     "refit": [
+      -9.016,
+      -6.704,
+      -2.677,
+      -0.494,
+      0.346,
+      -0.402,
+      -1.489,
+      -2.269,
+      -4.54
+     ]
+    },
+    "change_of_temperature_k": {
+     "base to held": [
+      -5.37,
+      -4.587,
+      -4.672,
+      -5.428,
+      -5.95,
+      -5.889,
+      -5.709,
+      -5.618,
+      -5.584
+     ],
+     "held to refit": [
+      -11.153,
+      -10.171,
+      -9.607,
+      -9.314,
+      -9.134,
+      -9.192,
+      -9.507,
+      -9.888,
+      -10.406
+     ]
+    }
+   }
+  },
+  "at_the_top": {
+   "earth": {
+    "kuo": 3.32,
+    "kuo_table": 2.93
+   },
+   "moon": {
+    "base": 1.679,
+    "held": 3.282,
+    "refit": 3.353
+   }
+  },
+  "upper_air": {
+   "earth": {
+    "surface_temperature_k": [
+     287.53,
+     288.44
+    ],
+    "vapour_column_kg_m2": [
+     26.963,
+     25.918
+    ]
+   },
+   "moon": {
+    "surface_temperature_k": [
+     305.164,
+     300.243,
+     289.505
+    ]
+   }
+  },
+  "reading": "the six upper layers of the two level sets share their bounds, down to sigma 0.6336. In the top layer and at sigma 0.119 the scheme's error falls as the layer cools on both worlds, and faster than the fourth power of the layer's temperature: at sigma 0.119 to 0.66 of its size for 10.2 K of cooling on Earth and to 0.65 and 0.51 for 9.8 and 14.6 K on the Moon, where T^4 gives 0.82, 0.82 and 0.73; the three steps give exponents of 8.4, 8.6 and 8.5 on the layer's temperature. In the top layer the error falls to 0.10 of its size on Earth and to 0.69 and 0.58 on the Moon. At sigma 0.317 and 0.437 the error grows on both worlds as the upper air cools, by 1.56 and 0.90 W/m2 on Earth and by 3.17 and 0.72 W/m2 over the Moon's first step. At sigma 0.211 the worlds differ: the error grows by 0.87 W/m2 on Earth while the layer cools 7.4 K, and falls by 2.09 and 5.48 W/m2 on the Moon. Below sigma 0.63 no comparison is made: Earth's two states differ there by 0.7 to 1.8 K and by 0.65 W/m2 at most in a layer's error, where the Moon's states differ by 4.6 to 11.2 K and by up to 6.7 W/m2 in a layer, with no common trend. At the top the two worlds move apart: the scheme's shortfall falls from 3.32 to 2.93 W/m2 on Earth, where the upper air alone changed, and grows from 1.68 to 3.28 and 3.35 W/m2 on the Moon, where the low air's errors shrink by 6.0 and 3.8 W/m2 in their sum as the whole column cools. Within a state the forms differ on Earth and agree on the Moon: on the Moon's own samples fixed and scaled rows stand within 0.35 W/m2 of one another in the largest residual of a band and within 0.07 W/m2 by column, where on Earth they differ by 3.5 W/m2 in a layer of a band. On the Moon the exponent thus acts between states, on Earth chiefly between latitudes [int]"
+ },
+ "limits": [
+  "Under the power lay-out two states of one configuration, the fixed-sea Kuo run at T21 on ten levels before and after its own table, 60 records each. With the sea at its files they differ by the upper air that the table cooled and by under 1 K at the surface, so the pair tests a form against the change the table itself makes, where the lunar states differ by 5 and 16 K of climate.",
+  "State B formed under the table in the T^4 form. The state the model reaches under rows held fixed is unread.",
+  "At n = 3 the table of A passes over land by 0.006 W/m2.",
+  "The Betts-Miller run holds the even lay-out alone, which reads the outgoing infrared 1.2 and 1.5 W/m2 lower than the power lay-out on the two Kuo runs; its pairs are read beside the verdict.",
+  "The reference is a calculation. On six columns of A it stands within 1.24 W/m2 of its line-by-line model at the top (lab/validation/earth_clear_sky_infrared.json) and is unread against it on B and C; it holds no methane or nitrous oxide, as the scheme holds none.",
+  "The states are estimates at a record's step, on which the copy returns the clear-sky record within 0.01 W/m2 in the global mean and 1.26 W/m2 root mean square by column (the same record).",
+  "The criterion reads the mean at the top over land and over sea. By band the residuals carry the pattern that two rows leave on their own sample, up to 7.7 W/m2 in a layer of a band under the power lay-out.",
+  "The Earth table holds a term for the ground and the lunar tables hold none; the comparison by layer takes the layers' own errors on Earth and joins the ground's to the lowest layer's on the Moon, below the shared layers alone.",
+  "The comparison with the Moon sets one step on Earth, made by the table, beside two steps of climate on the Moon, at different gravity, level sets below sigma 0.63 and vapour columns (27 against 114 to 402 kg/m2)."
+ ],
+ "noticed": [
+  "At sigma 0.119 the error follows the layer's temperature with an exponent of 8.4 on Earth and 8.6 and 8.5 on the Moon's two steps: three steps on two worlds, a description.",
+  "The lunar tables on their own samples under n = 4 return the two lunar records' figures by band (1.831 and 1.251 W/m2 on the 300.2 K state, 1.54 and 0.493 W/m2 on the 289.5 K state).",
+  "The corrected run cooled its upper air under a table whose upper rows shrank with that cooling: on B the table in force adds 0.21 W/m2 where it added 3.32 on A, and rows held fixed would have kept adding 3.32 while the reference asks for 2.93.",
+  "One column of 122,880 in each Kuo sample differs by 0.7 W/m2 between the lab's copy and the stored copy; the means are unmoved.",
+  "Under the even lay-out the table of the Kuo run without a table holds on the Betts-Miller run's state under every form, within 1.0 W/m2 at the top and 1.1 W/m2 in a layer: the two schemes' upper air stands within 1.4 K."
+ ],
+ "what_follows": {
+  "tag": "[int] the reading; [prop] each step waits on the author's word; costs for the compute machine",
+  "the_reading": "the Earth control agrees with the Moon at the top: rows held fixed pass and the form in the model fails. It adds two things. On Earth exponents up to 3 pass as well, so the Earth control alone would leave the exponent open between 0 and 3, and it is the Moon that narrows it to 0. And on Earth the scaling does work inside a state, halving the lowest layer's residual at the poles, which rows held fixed give up; on the Moon it does none. The form is the author's decision",
+  "the_earth_control_under_fixed_rows": "section 25's third step keeps its place and gains a reading: the fixed-sea Kuo run under the Earth table with its rows held fixed, fifteen model years, 26 minutes on 4 processes, with a reference pass of 6 minutes on 16 processes. Beside the top it would be read in the lowest layer by latitude, where this calculation places 7 W/m2 at the southern pole under fixed rows. It settles whether the Earth control can run the form chosen for the Moon",
+  "a_form_that_follows_the_state": "the errors by layer set against each column's own layer temperature and vapour path, within and across the five states that hold a pass under the power lay-out, three lunar and two of Earth: arithmetic on the stored states and columns, under ten minutes, no run. It settles which quantity a correction that follows the state would take in each layer, where this record finds the layer's temperature alike on both worlds at sigma 0.119 and unlike at sigma 0.211; the lab decision behind it is whether such a form is designed before the design run or after it"
+ },
+ "what_stays_open": [
+  "What rows held fixed do in the Earth control: its upper air, its cloud, the sea's uptake and the lowest layer by latitude.",
+  "Whether the error at sigma 0.211 follows the upper levels' vapour, which fell by a quarter to two thirds on Earth under the table (section 21), where the two top layers follow their temperature.",
+  "The reference against its line-by-line model on B.",
+  "A pass under the power lay-out on the Betts-Miller run, 120 records, about 15 minutes on 16 processes at the recorded rate of 0.054 to 0.058 s a column a process, which would give the verdict's lay-out a third state."
+ ],
+ "costs": {
+  "tag": "[code]",
+  "on_the_compute_machine": "the extract of the three states' columns: 10.0 s on one process at nice 10, twice, with a load of 0.1 to 0.2 of 32 before each; it read the stored reductions and reference fluxes of sections 20 and 21 and three or four small files of each run folder, and wrote 112 MB into agents/correction_form/out alone",
+  "on_the_laptop": "the arithmetic: about 45 s on one process for each of its runs; 112 MB of columns copied to the research drive",
+  "runs": "none; no reference pass, no build",
+  "against_the_brief": "the brief held 5 minutes of machine time; the extract took 20 s of it"
+ },
+ "full_record": {
+  "what": "agents/correction_form on the research drive: scripts/extract_columns_earth.py, correction_form_earth.py, make_record_earth.py and section_tables_earth.py beside the lunar calculation's; out/correction_form_earth.json (every lay-out, form and pair with its residual by layer and by band, the fitted tables, the scan, each table on its own sample and the comparison with the Moon), out/earth_extract.json, out/earth_columns_kuo.npz, earth_columns_kuo_table.npz and earth_columns_bm.npz, out/section_tables_earth.md, logs/. The compute machine's store holds the extract's script, its outputs and its log under the same name",
+  "correction_form_earth_json_sha256": "1d3ce4b0496cdb2dde61a02077ae034b7ef5333513ce87575a5b6a41900ef816"
+ },
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json for the extract; the laptop for the arithmetic",
+  "worktree": "the lab at 98e676e on the branch lab-correction-form-earth",
+  "scripts_sha256": {
+   "extract_columns_earth.py": "3d0f9dd7a4d295a389af2507cd3bd5ac086eed76c7ada748557dfaf2844bfe9d",
+   "correction_form_earth.py": "5b7c3d9b843b63f678aabd100ab7902b049c10666324ba37bf102e2a7694b396",
+   "make_record_earth.py": "a9b80c9622e18ae32f986fb552345736180472ce9480723e1c2d2f296cddbbcf",
+   "section_tables_earth.py": "e8b9d2a6e5e7f7b922a05adb62375117adb0412c987a8866b9873a4ed469b6de"
+  },
+  "outputs_sha256": {
+   "earth_extract.json": "a9fff5c0e950dca9535bc021ecaaf4c654b226943a58a5b225f002a125362e3c",
+   "earth_columns_kuo.npz": "d8c964545a033daf8a0fa7e216bce9000ecde2030dd29dd1a5da1a75dfbdff98",
+   "earth_columns_kuo_table.npz": "0f4626dd13558729bc60006375d6daba5ea4bd843e354877811770586659e887",
+   "earth_columns_bm.npz": "19493ba75bfac0012092e721c420dc8895dc9ed4a5fa1acaf17d3009faad8676",
+   "correction_form_earth.json": "1d3ce4b0496cdb2dde61a02077ae034b7ef5333513ce87575a5b6a41900ef816",
+   "section_tables_earth.md": "595e69e2f47a0139ca09c9351184bc23eb26d04fe9a420b764bf001a332f4682"
+  },
+  "logs_sha256": {
+   "earth_extract.log": "a9fff5c0e950dca9535bc021ecaaf4c654b226943a58a5b225f002a125362e3c",
+   "earth_extract.load_before.txt": "0f76c624f085e3fdb862ae3235ade900fc35396106e52efb776f1348af3c7802",
+   "correction_form_earth.log": "f360695149ea7a68b7b84b511b26fd3c44c64d018db631962d1ae5b3c4b582da"
+  }
+ }
+}

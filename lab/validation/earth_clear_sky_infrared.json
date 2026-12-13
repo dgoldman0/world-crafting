@@ -1,0 +1,3288 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the clear sky's outgoing infrared of the fixed-sea Earth runs (ten levels, T21) read by latitude and set against the in-house correlated-k reference model on the model's own columns, so that the shortfall against CERES divides into the longwave scheme's share and the state's share; one Kuo run in full and one Betts-Miller run as a check; existing output alone, with no GCM run",
+ "made": "2026-12-03",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [lit] published work, with the state of the reading beside it; [int] interpretation; [prop] proposal",
+ "made_by": "scripts kept on the research drive and on the compute machine (agents/clear_sky_infrared/scripts: rules_text.py, lwcopy.py, refmodel.py, reduce_lw.py, reduce_all.sh, ref_pass.py, ref_all.sh, mapping_test.py, lbl_check.py, copy_test.py, read_lw.py, record_prose.py, make_record.py), with the twin runs' reader set-up loaded as it stands (agents/twin_runs/scripts/twin_common.py: the lab's plasim_column.read_output and exoplasim.pyburn with ExoPlaSim's own transform) and the reference tool of the lab's checkout at 42565d6 (python/atmosphere/radiative_convective)",
+ "evidence": "a reading of two existing model runs, one realization each, against a reference radiation calculation on the model's own columns; no GCM ran. PlaSim's values are the runs' records and an off-line copy of its longwave routine that reproduces those records; the reference's values are calculations from HITRAN lines and MT_CKD 4.3, set here beside the tool's line-by-line model on six of the run's columns; the observed value is a literature value for cloud-free scenes. Each share is a difference of calculations under a stated lay-out of the ten-level state and states nothing measured. One test and two checks were added after the first record was read and carry that state",
+ "rules": {
+  "fixed": "written and committed before any output of the two runs was opened for this record. Read beforehand: the build's source (radmod.f90, outmod.f90, plasim.f90 of build 3f9c2fe89d01ee5c), the layout of the raw output, the earlier record lab/validation/earth_fixed_sea.json with its global means, the reference tool's methods and validation records, and the time of one synthetic column in the reference model",
+  "runs": {
+   "main": "earth_fixed_kuo: Kuo's scheme, sea surface temperature and sea ice at the control's files, years 6 to 15",
+   "check": "earth_fixed_bm_210_n4_rh083: the simplified Betts-Miller scheme with mixing 2.1 per e-folding on four steps at RH_BM 0.83, years 6 to 15, on a smaller sample",
+   "where": "agents/fixed_sea_runs/runs/<name> on the compute machine, one MOST file a year of 365 daily records",
+   "settings_read": "radmod_namelist: CO2 400 ppm, NO3 1, TH2OC 0.024, NPBROADEN 1, NLWCORR 0, NTWILW 0; MPSTEP 30 minutes, NSTPW 48"
+  },
+  "what_the_output_holds": {
+   "tag": "[code]",
+   "clear_sky": "codes 101 to 107 are the values at the record's step (dclforc, radmod.f90 lines 1103 to 1150, written by outmod.f90 line 1174 on): code 104 the net infrared at the top, code 102 the net infrared at the surface, code 107 the surface's upward infrared, which lwr sets to the emissivity times sigma T^4 of the surface (lines 2491 and 2659), so that code 107 returns the surface temperature of the record's step",
+   "means": "codes 179 (outgoing infrared), 230 (vapour column) and 139 (surface temperature), the temperature (130) and the surface pressure (152) are means over the 48 steps that end at the record's step (low-I/O mode, outmod.f90 lines 339 to 400 and 463 to 518)",
+   "humidity": "code 133 holds in record k+1 the humidity the physics met at the first step after record k's (defect A10; plasim.f90 line 3268: recomputed where the step count divides by 48, one step after each write in these runs)",
+   "consequence": "the temperature of the air at a record's step is absent from the output: the reading takes the mean of records k and k+1, the 48 hours centred on the step, and measures the mismatch"
+  },
+  "state_at_a_records_step": {
+   "surface_temperature": "from code 107 of record k with lwr's emissivity, 1 on land and 0.98 on sea and sea ice (the mask of N032_surf_0172.sra)",
+   "humidity": "code 133 of record k+1, floored at zero; one step, 30 minutes, after the clear-sky flux",
+   "air_temperature_and_surface_pressure": "the mean of records k and k+1",
+   "ozone": "mko3's synthetic profile (radmod.f90 lines 1584 to 1604) from the column's own temperatures, its latitude and the record's share of the year",
+   "carbon_dioxide": "400 ppm"
+  },
+  "sample": {
+   "main": "every column of every tenth record: in year y the records y-5, y+5, ..., 36 a year, so that the ten years hold each of the year's first 360 days once; 360 records of 2,048 columns, 737,280 columns, area-weighted by the Gaussian weights. Sized from one synthetic column of 32 layers, 0.01 s on one thread: the reference's pass is to stay within 20 minutes on 16 threads, and takes every twentieth record otherwise",
+   "variants": "the checks below run on every sixth sampled record, 60 records, 122,880 columns",
+   "check_run": "every thirtieth record of years 6 to 15 with the same yearly offsets, 120 records, 245,760 columns",
+   "beside_it": "the lunar comparison behind B18 read about 2,100 cloud-free 3-day means"
+  },
+  "plasim_offline": {
+   "what": "a copy of lwr (radmod.f90 lines 2338 to 2681) with mko3, vectorised over columns, clear sky, with the run's settings; written for this reading from the build's source, after the lab's python/climate/gcm/plasim_longwave.py, which lacks ozone",
+   "test": "on the sample's states the copy's outgoing infrared is set against code 104 and its net surface infrared against code 102, column by column: mean and root mean square, by band and by longitude over land. The difference measures the copy and the state's mismatch together",
+   "use": "the copy gives PlaSim's scheme on the same state the reference receives, its heating by layer, and the day's sampling"
+  },
+  "reference": {
+   "model": "atmosphere/radiative_convective/ck.py, the correlated-k scheme (16 bands of 16 points; water lines with MT_CKD 4.3, CO2, O3, collision-induced absorption of N2 and O2), with the table of key 4d7f190b96de7e0a",
+   "column": "each model layer in two sublayers that meet at the full level; the temperature at full levels the model's, at half levels a straight line in the logarithm of pressure between the adjoining full levels, at the ground the same line continued; each layer's sublayers hold the layer's specific humidity and its ozone by mass, so that each layer's absorbers equal the model's; dry air of N2, O2, Ar and 400 ppm of CO2; gravity 9.80665 m/s2 at every height; four Gauss angles",
+   "above_the_top": "the model's top layer reaches from sigma 0.076 to zero pressure with one temperature. The reference holds that temperature from the top full level up to 1 Pa in six sublayers spaced evenly in the logarithm of pressure, with the layer's humidity and ozone mixed evenly by mass; the 1 Pa above is left out",
+   "surface": "the model's surface temperature and emissivity, the reflected downward flux returned at each angle",
+   "missing_gases": "the reference and PlaSim both hold water, CO2 and ozone and lack methane, nitrous oxide and the halocarbons that the observed air holds; the tool's line-by-line record gives their size on its Earth column at 290 K (results/reduced_gases.json)",
+   "tested_range": "stated in the record from validation.json, results/ck_validation.json and notes/reference_radiation.md"
+  },
+  "definitions": {
+   "observed": "CERES EBAF Ed4.0, July 2005 to June 2015: 268.1 W/m2 of clear-sky outgoing infrared in the global mean (Loeb et al. 2018, Table 5), a value for cloud-free scenes; in every column a model reads 1.25 W/m2 less (the same paper, after Kato et al. 2013), so the every-column value is 266.85 W/m2",
+   "shortfall": "P_all - 266.85, P_all the global mean of code 104 over every record of years 6 to 15 with its sign reversed",
+   "scheme_share": "P_S - R_S: PlaSim's clear-sky outgoing infrared (code 104) less the reference's on the same columns at the same steps, area-weighted over the sample. It divides into P_S - C_S, the records less the copy on the estimated state (the mismatch), and C_S - R_S, the scheme on the state the reference receives",
+   "state_share": "R_S - 266.85: the reference on the model's columns against the every-column observed value. Inside it the record sizes: the day's sampling (below); the vapour's excess; the top; the gases the reference lacks, which enter with a positive sign; the remainder belongs to the model's temperature and to the vapour's distribution",
+   "closure": "P_all - 268.1 = -1.25 + (P_all - P_S) + (P_S - R_S) + (R_S - 266.85)",
+   "the_days_sampling": "the surface's part: the copy and the reference with the record step's surface temperature less the same with the mean of codes 139 of records k and k+1, by column and in the global mean; the air's part: the mismatch P - C over land by longitude, since the record's clock time sets the local hour by longitude"
+  },
+  "verdict": {
+   "band": 2.5,
+   "band_from": "the outgoing infrared's band in lab/validation/earth_fixed_sea_rules.json",
+   "scheme": "the shortfall is the scheme's where the scheme's share has the shortfall's sign and exceeds 2.5 W/m2 while the state's share lies within 2.5 W/m2",
+   "state": "the shortfall is the state's where the state's share has the shortfall's sign and exceeds 2.5 W/m2 while the scheme's share lies within 2.5 W/m2",
+   "both": "it belongs to both where each share has the shortfall's sign and exceeds 2.5 W/m2",
+   "offset": "a share beyond 2.5 W/m2 with the opposite sign is stated as an offset of the other",
+   "provisional": "the split is provisional where the mismatch P_S - C_S exceeds 1.0 W/m2 in the global mean, or 2.5 W/m2 in a band"
+  },
+  "by_latitude": {
+   "bands": "90S-60S, 60S-30S, 30S-0, 0-30N, 30N-60N, 60N-90N by the Gaussian rows' centres, with land and sea apart for the globe",
+   "zonal_means": "years 6 to 15, each of the 32 rows and each band: codes 104 (records) and 179, the vapour column (230) and the surface temperature (139)",
+   "observation": "a zonal mean of CERES's clear-sky infrared enters only from a table or text that can be cited exactly. Loeb et al. (2018) gives none; without one the state's share is formed for the globe, and each band shows the scheme's share with the reference's own value"
+  },
+  "checks": {
+   "vapour": "the reference and the copy with each layer's humidity scaled by 24.9 over the run's mean vapour column of years 6 to 15",
+   "top": "the reference with a standard stratosphere above the model's top half level: the U.S. Standard Atmosphere 1976's temperature rise above that pressure added to the model's temperature there, and the top layer's ozone laid out by mko3's own profile in height, in sublayers up to 1 Pa",
+   "layers": "the reference with eight sublayers a layer in place of two",
+   "line_by_line": "the tool's line-by-line model (water, CO2, continuum, collision-induced absorption; its whole-spectrum form lacks ozone) against the correlated-k scheme without ozone on six of the run's columns: tropical sea, subtropical land, mid-latitude sea, mid-latitude land, polar winter land and the Antarctic plateau",
+   "second_run": "the global numbers on the Betts-Miller run: the shares hold where each stays within 2.5 W/m2 of the Kuo run's"
+  },
+  "b18": {
+   "on_the_moon": "against the same reference PlaSim's lowest two layers cooled 9.7 and 11.9 W/m2 too much, its upper layers up to 12 W/m2 too little, and its outgoing infrared stood 3.7 W/m2 high, with TH2OC 0.004 fitted there (notes/defect_log.md, B18)",
+   "on_earth": "from the output: the clear sky's outgoing infrared (104) and net surface infrared (102) against the reference's, which give the whole column's cooling; by layer: the copy's flux divergence in each model layer less the reference's, in W/m2, negative where PlaSim cools more",
+   "signature": "B18's sign holds on Earth where the lowest two layers read negative and the layers above sigma 0.4 read positive in the global mean"
+  },
+  "limits_known_beforehand": [
+   "one realization of each run at T21 on ten levels; the sea's surface is the files'",
+   "the air temperature at a record's step is a 48-hour mean, so the scheme's share by code 104 carries the mismatch term",
+   "the reference stands on HITRAN lines and MT_CKD 4.3 and was compared with one other code; it is a calculation",
+   "the observed value is a global mean of cloud-free scenes for 2005 to 2015 beside a model at 400 ppm of CO2"
+  ],
+  "standing": {
+   "commit": "0dada7f3d0f4c9865ca5d746ce9193d675e743e8, committed 2026-12-03T22:56:53Z, before any output of the two runs was opened for this record",
+   "stand": "the definitions, the sample, the thresholds and the checks stand as committed",
+   "added_after_the_first_record_was_read": [
+    "the first record read (1 January of year 6) gave code 104 249.76, the copy 249.72 and the reference 251.57 W/m2, and raised the question of what the lay-out of a layer's humidity puts into the reference",
+    "mapping_test.py: the reference on the tool's own Earth column on 320 layers against the same column's ten-level state, laid out three ways and by the lunar comparison's routine",
+    "the check `within`: the humidity inside each layer as a power of pressure that keeps the layer's mean, on eight sublayers; the shares are given under both lay-outs, the rules' first",
+    "the check `upper`: the humidity of the three layers between sigma 0.076 and 0.374 halved, a sensitivity"
+   ],
+   "departures": [
+    "the line-by-line check ran twice, the second time to keep its differences by layer; its six columns and its values are the same"
+   ]
+  }
+ },
+ "read_beforehand": [
+  "AGENTS.md of the lab's checkout: Commits, File and evidence practice, Writing, Software work",
+  "lab/design/gap_series.md, sections 16 to 19, and lab/validation/earth_fixed_sea.json: its layout, clear_sky_years_6_to_15, cloud_effects_two_ways, noticed, proposed_next, raw_output and machine; the earlier reading scripts in agents/fixed_sea_runs/scripts and the reductions they load (reduce_cloud.py, columns.py)",
+  "notes/defect_log.md: B16 (the lunar comparison of 25 September with the line-by-line model, and its size on Earth), B18, B19, B31 (the correction's refit on each level set), A10 (the held humidity) and C20",
+  "python/atmosphere/radiative_convective: README.md, METHODS.md, validation.json, results/ck_validation.json and results/reduced_gases.json; ck.py, longwave.py and validate_ck.py in full, thermodynamics.py and optics.py in the parts the reading calls; notes/reference_radiation.md on the correlated-k check and the node ranges",
+  "python/climate/gcm/plasim_longwave.py, the lunar copy of lwr and its fit of the correction",
+  "the build's source on the compute machine (build 3f9c2fe89d01ee5c): radmod.f90 (radstep, mko3, lwr; sha256 3a90be4f...a87f), outmod.f90 (outsp, outgp, outdiag, writesp; fb3881f8...e0bc) and plasim.f90 (master, gridpointd, epilog; 33d12dc9...6277)",
+  "Terluna, read-only at its main branch (0800daaf): climate/gcm/README.md, the passages on the radiation against line-by-line (lines 230 to 300) and on the longwave by height (lines 781 to 814), with a search of the file for the correction's later passages (near 301 K, on fourteen and fifteen levels) and for an Earth control; research/decisions.md, searched for longwave, Sasamori, clear-sky, outgoing and Earth control (the rows of 17, 19 and 20 October); climate/crm/gcm_heating.py, gcm_column_levels",
+  "Loeb et al. (2018) in the copy the fixed-sea record read (sha256 cf098f1b...6a105): Table 5, the last paragraph of section 2b(2) on cloud-free scenes, and a search for zonal means of the clear-sky longwave"
+ ],
+ "earlier_comparisons": {
+  "terluna": "each comparison of PlaSim's longwave with a reference stands on the Moon: the global-mean column against the line-by-line model (25 September: +3.4 W/m2 cold and dry, -11.8 W/m2 warm and moist, before TH2OC was lowered to 0.004), the heating by layer against the correlated-k model on about 2,100 cloud-free 3-day means (17 October, B18), and its checks near 301 K and on fourteen and fifteen levels. The decisions register holds no comparison on Earth, and the radiative-convective tool's Earth column stands beside no PlaSim run [read]",
+  "the_lab": "lab/validation/earth_control_warmth.json (2 December) set the slab control's clear-sky outgoing infrared beside CERES's as a budget term: 12.5 W/m2 below in year 1, and 255.0 to 257.6 W/m2 at 288 K by a fit on the surface temperature; section 19 gave 253.1 to 255.0 W/m2 under the files' sea. Neither set PlaSim against the reference model on Earth's columns, and notes/reference_radiation.md records that the tool's Earth column stands beside no clear-sky observation [read]",
+  "built_on": "the lunar copy of lwr (plasim_longwave.py), extended here with ozone and vectorised; the lunar comparison's terms, layers from the ground in W/m2 with negative for more cooling; the fixed-sea record's readers and its finding that the clear-sky codes hold one step"
+ },
+ "reference_tool": {
+  "range_of_the_table": "pressures 0.1 Pa to 3.2e5 Pa, temperatures 100 to 375 K, water vapour mole fractions 0 to 0.5 (ck.py)",
+  "earths_columns": "inside the table: the sample's air temperatures run from 182.3 to 319.5 K, its surface temperatures from 166.2 to 321.8 K, its surface pressures from 579 to 1,086 hPa, its specific humidity up to 25.4 g/kg (a mole fraction of 0.040), and the reference's column ends at 1 Pa",
+  "checked_states_before": "the tool's records set the correlated-k scheme against its line-by-line model on one Earth column at 288 K (outgoing 273.98 against 273.99 W/m2, the surface's downward flux within 0.8 W/m2, the net flux within 3.2 W/m2 at any level) and on lunar columns, with tests at 270 and 300 K within 1 W/m2; the line-by-line model against PyRADS for water alone from 250 to 360 K, and against SOCRATES on its Earth column, 0.5 W/m2 apart at the top. Columns with inversions, polar columns and columns over high ground lay outside the states checked",
+  "checked_here": "six of the Kuo run's columns, without ozone on either side (`checks.line_by_line`): the correlated-k scheme reads the outgoing flux 1.24 W/m2 above line-by-line on the tropical sea column and within 0.51 W/m2 on the five others, the polar winter column and the Antarctic plateau among them; it reads the surface's downward flux 2.6 to 5.4 W/m2 low on the four moist columns"
+ },
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "build": {
+   "key": "3f9c2fe89d01ee5c6859d08bfa4468be3de64e7f5d6240501524d0a8a1b8aa13",
+   "note": "the nine fixed-sea runs' build; its source was read, and no model code ran"
+  },
+  "reference_tool": {
+   "code": "python/atmosphere/radiative_convective of the lab at 42565d6, sent by lab/tools/send_checkout.sh",
+   "inputs": "the 51 files of inputs.json and the added CH4 and N2O lines, each matching its recorded size and sha256 (fetch_inputs: PASS)",
+   "table": "the correlated-k table of key 4d7f190b96de7e0a, 1,789 node files (7.1 MB). The lab's own cache holds no such table; the files are the ones Terluna built on 24 September 2026, copied from its research drive, and the lab's code computes the same key from the lab's inputs, the key being a hash of the line lists and the table's settings"
+  },
+  "scripts_sha256": {
+   "rules_text.py": "1acab963ab3daf3ecfb2ddf32b05c92d9489790f290819831737afb3b6130090",
+   "lwcopy.py": "04c83a75de8cac627cac99589962a43e0a7aaa6158d85d24cddb3c665711f062",
+   "refmodel.py": "e00e4084a86a7b01187c86ca4f7d181aae20e927dfb7837e9e996d756bbd7f78",
+   "reduce_lw.py": "e59c39ac2a4380856bfc1e5b1f1e692e97b112b36ddc0a31539476403d47471b",
+   "reduce_all.sh": "dc1961927406fb7c2928573c72b47ffe8709d731758f82ae31ad9080acdfe218",
+   "ref_pass.py": "3dd503fa1f6f0adb6c88012a84fb208727ab8cc2b4d0bbcbe3b969e3067a9be0",
+   "ref_all.sh": "811ffb51ca7aeda1e9c6122a765fd2ca8654a46e4b32433e0001ed8991d252d8",
+   "mapping_test.py": "38da5381f9c1ad38001776a8d4b1c5effa651ec54ffab02187aeba37fd41fc94",
+   "lbl_check.py": "74d1300f0c6cc4f8b3ed9ba650de0019a1b48344f7d8bafb9ad931de8ae45482",
+   "copy_test.py": "e07f5542668255ab84afa88bf35aedad00c837c4ec19b1bbd8fdd0632d5117c4",
+   "read_lw.py": "3a41174b958dc5b28786c5c88c174c73955d752083508a525bcc1a06aad2b76b",
+   "record_prose.py": "fa2f72af6209067d1324205ba3c6605d151156ba052b5867cc80511d3c301d3f",
+   "make_record.py": "c88e847395014b303b238b84e48129b5fc4d5542dbecb7645ddbf309c20397a8"
+  }
+ },
+ "costs": {
+  "reductions": "20 yearly reductions of the two runs on 16 processes at most, 23:04:30Z to 23:09:16Z, 4.8 minutes; each exit status 0",
+  "reference_passes": "ref_all.sh, 23:16:37Z to 23:54:25Z, 37.8 minutes on 16 processes at nice 10: the Kuo run's 360 records with 360 more record-passes of the six checks, 1,996 s (0.014 s a column on one thread, 0.054 s on eight sublayers a layer); the Betts-Miller run's 120 records, 229 s; the line-by-line check, 38 s",
+  "tests": "one reduced year (40 s), one record with its checks (95 s on 5 processes), the mapping test (2 s, twice), the reading (11 s, three times), the second line-by-line pass (13 s)",
+  "machine_time": "about 46 minutes in all, near 11 process-hours; 362 MB written",
+  "load": "before the first job the load stood at 2.9 of 32 with 115 GB of memory free and 848 GB of disk free; during the passes the load read at most 17.2 and the memory in use at most 11 GB; 847 GB of disk free afterwards",
+  "against_the_brief": "the brief held about one hour of machine time"
+ },
+ "by_latitude_years_6_to_15": {
+  "what": "the Kuo run, every record of years 6 to 15: the clear sky's outgoing infrared by the records (code 104), the all-sky outgoing infrared (179), W/m2; the vapour column (230), kg/m2; the surface temperature (139), K; by band and by the 32 Gaussian rows from the north",
+  "latitudes_of_the_rows": [
+   85.76,
+   80.27,
+   74.74,
+   69.21,
+   63.68,
+   58.14,
+   52.61,
+   47.07,
+   41.53,
+   36.0,
+   30.46,
+   24.92,
+   19.38,
+   13.84,
+   8.31,
+   2.77,
+   -2.77,
+   -8.31,
+   -13.84,
+   -19.38,
+   -24.92,
+   -30.46,
+   -36.0,
+   -41.53,
+   -47.07,
+   -52.61,
+   -58.14,
+   -63.68,
+   -69.21,
+   -74.74,
+   -80.27,
+   -85.76
+  ],
+  "clear_outgoing": {
+   "globe": 253.46,
+   "land": 246.63,
+   "sea": 256.23,
+   "90S-60S": 189.63,
+   "60S-30S": 247.6,
+   "30S-0": 273.32,
+   "0-30N": 272.51,
+   "30N-60N": 250.28,
+   "60N-90N": 202.97
+  },
+  "outgoing": {
+   "globe": 232.19,
+   "land": 229.46,
+   "sea": 233.3,
+   "90S-60S": 178.11,
+   "60S-30S": 223.47,
+   "30S-0": 252.67,
+   "0-30N": 246.92,
+   "30N-60N": 231.27,
+   "60N-90N": 187.56
+  },
+  "cloud_longwave_effect": {
+   "globe": 21.27,
+   "land": 17.18,
+   "sea": 22.93,
+   "90S-60S": 11.52,
+   "60S-30S": 24.13,
+   "30S-0": 20.65,
+   "0-30N": 25.59,
+   "30N-60N": 19.01,
+   "60N-90N": 15.41
+  },
+  "vapour_column": {
+   "globe": 26.97,
+   "land": 22.05,
+   "sea": 28.96,
+   "90S-60S": 4.68,
+   "60S-30S": 16.82,
+   "30S-0": 38.4,
+   "0-30N": 42.99,
+   "30N-60N": 18.48,
+   "60N-90N": 8.48
+  },
+  "surface_temperature": {
+   "globe": 287.86,
+   "land": 282.63,
+   "sea": 289.98,
+   "90S-60S": 251.64,
+   "60S-30S": 285.03,
+   "30S-0": 298.5,
+   "0-30N": 300.01,
+   "30N-60N": 284.8,
+   "60N-90N": 259.08
+  },
+  "clear_net_surface": {
+   "globe": -85.24,
+   "land": -89.91,
+   "sea": -83.35,
+   "90S-60S": -82.38,
+   "60S-30S": -96.56,
+   "30S-0": -78.22,
+   "0-30N": -73.81,
+   "30N-60N": -97.8,
+   "60N-90N": -78.63
+  },
+  "clear_outgoing_by_year": [
+   253.3,
+   253.55,
+   253.46,
+   253.6,
+   253.61,
+   253.48,
+   253.61,
+   253.15,
+   253.41,
+   253.44
+  ],
+  "clear_outgoing_yearly_spread": 0.148,
+  "by_row": {
+   "clear_outgoing": [
+    185.2,
+    190.32,
+    196.24,
+    204.36,
+    213.58,
+    224.13,
+    232.71,
+    242.07,
+    252.57,
+    263.11,
+    271.09,
+    277.5,
+    277.81,
+    272.89,
+    268.42,
+    266.64,
+    267.68,
+    271.67,
+    275.47,
+    277.3,
+    274.88,
+    267.45,
+    258.06,
+    248.91,
+    240.01,
+    232.17,
+    224.8,
+    214.32,
+    197.47,
+    172.73,
+    152.03,
+    149.0
+   ],
+   "outgoing": [
+    176.55,
+    181.52,
+    185.91,
+    188.34,
+    192.03,
+    198.93,
+    208.46,
+    221.38,
+    234.59,
+    247.94,
+    256.42,
+    263.82,
+    261.48,
+    246.92,
+    234.59,
+    230.04,
+    232.77,
+    245.86,
+    257.81,
+    264.24,
+    264.46,
+    255.76,
+    238.9,
+    221.63,
+    208.67,
+    198.85,
+    197.12,
+    193.82,
+    184.08,
+    168.62,
+    151.77,
+    148.45
+   ],
+   "vapour_column": [
+    6.11,
+    6.26,
+    7.03,
+    8.57,
+    10.49,
+    12.37,
+    14.14,
+    15.99,
+    18.18,
+    21.08,
+    25.06,
+    30.32,
+    36.89,
+    44.12,
+    50.01,
+    52.18,
+    49.85,
+    44.35,
+    37.79,
+    31.75,
+    26.9,
+    23.15,
+    20.04,
+    17.12,
+    14.31,
+    11.92,
+    9.97,
+    7.74,
+    4.94,
+    2.46,
+    1.18,
+    0.86
+   ],
+   "surface_temperature": [
+    248.21,
+    251.22,
+    254.71,
+    259.84,
+    265.83,
+    272.11,
+    276.59,
+    281.01,
+    286.02,
+    290.61,
+    294.82,
+    298.55,
+    300.32,
+    300.61,
+    300.36,
+    300.09,
+    299.69,
+    299.68,
+    298.87,
+    297.78,
+    296.28,
+    293.68,
+    290.32,
+    286.3,
+    281.61,
+    277.76,
+    273.74,
+    267.04,
+    256.51,
+    240.97,
+    228.14,
+    226.93
+   ],
+   "land_share": [
+    0.0,
+    0.203,
+    0.219,
+    0.719,
+    0.734,
+    0.516,
+    0.594,
+    0.562,
+    0.5,
+    0.422,
+    0.453,
+    0.391,
+    0.328,
+    0.234,
+    0.219,
+    0.219,
+    0.234,
+    0.219,
+    0.219,
+    0.234,
+    0.234,
+    0.188,
+    0.062,
+    0.031,
+    0.031,
+    0.016,
+    0.0,
+    0.0,
+    0.312,
+    0.656,
+    0.766,
+    1.0
+   ]
+  },
+  "observed_by_latitude": "no zonal mean entered: Loeb et al. (2018) gives the clear-sky longwave as global means (Table 5) and states a regional uncertainty; a zonal mean would need the gridded product, a dataset outside this reading's terms. The state's share therefore stands for the globe alone"
+ },
+ "copy_against_the_records": {
+  "what": "PlaSim's longwave off-line (lwcopy.py) on the state estimated at every record's step but each year's last, 364 a year, against the records: the clear sky's outgoing infrared (code 104) and net surface infrared (code 102), W/m2. Beside it the same with the humidity of the record itself, a day earlier by defect A10, and with the mean of the two records' humidity",
+  "records_a_year": 364,
+  "code_104": {
+   "globe": 253.47,
+   "land": 246.67,
+   "sea": 256.23,
+   "90S-60S": 189.54,
+   "60S-30S": 247.59,
+   "30S-0": 273.32,
+   "0-30N": 272.51,
+   "30N-60N": 250.33,
+   "60N-90N": 203.06
+  },
+  "copy": {
+   "globe": 253.48,
+   "land": 246.73,
+   "sea": 256.21,
+   "90S-60S": 189.61,
+   "60S-30S": 247.59,
+   "30S-0": 273.34,
+   "0-30N": 272.6,
+   "30N-60N": 250.23,
+   "60N-90N": 202.98
+  },
+  "mismatch_records_less_copy": {
+   "globe": -0.01,
+   "land": -0.07,
+   "sea": 0.02,
+   "90S-60S": -0.07,
+   "60S-30S": -0.01,
+   "30S-0": -0.02,
+   "0-30N": -0.09,
+   "30N-60N": 0.09,
+   "60N-90N": 0.09
+  },
+  "mismatch_rms_by_column_record": 1.26,
+  "with_the_same_records_humidity": {
+   "copy": 253.49,
+   "rms": 6.76
+  },
+  "with_the_two_records_mean_humidity": 252.98,
+  "net_surface": {
+   "code_102": {
+    "globe": -85.24,
+    "land": -89.91,
+    "sea": -83.35,
+    "90S-60S": -82.35,
+    "60S-30S": -96.58,
+    "30S-0": -78.23,
+    "0-30N": -73.79,
+    "30N-60N": -97.78,
+    "60N-90N": -78.65
+   },
+   "copy": {
+    "globe": -84.83,
+    "land": -88.75,
+    "sea": -83.25,
+    "90S-60S": -81.76,
+    "60S-30S": -96.35,
+    "30S-0": -77.85,
+    "0-30N": -73.32,
+    "30N-60N": -97.25,
+    "60N-90N": -78.43
+   },
+   "rms_by_column_record": 3.78
+  },
+  "mismatch_over_land_by_longitude": {
+   "longitude": [
+    0.0,
+    5.62,
+    11.25,
+    16.88,
+    22.5,
+    28.12,
+    33.75,
+    39.38,
+    45.0,
+    50.62,
+    56.25,
+    61.88,
+    67.5,
+    73.12,
+    78.75,
+    84.38,
+    90.0,
+    95.62,
+    101.25,
+    106.88,
+    112.5,
+    118.12,
+    123.75,
+    129.38,
+    135.0,
+    140.62,
+    146.25,
+    151.88,
+    157.5,
+    163.12,
+    168.75,
+    174.38,
+    180.0,
+    185.62,
+    191.25,
+    196.88,
+    202.5,
+    208.12,
+    213.75,
+    219.38,
+    225.0,
+    230.62,
+    236.25,
+    241.88,
+    247.5,
+    253.12,
+    258.75,
+    264.38,
+    270.0,
+    275.62,
+    281.25,
+    286.88,
+    292.5,
+    298.12,
+    303.75,
+    309.38,
+    315.0,
+    320.62,
+    326.25,
+    331.88,
+    337.5,
+    343.12,
+    348.75,
+    354.38
+   ],
+   "w_m2": [
+    0.19,
+    0.22,
+    -0.04,
+    -0.22,
+    -0.29,
+    -0.43,
+    -0.51,
+    -0.53,
+    -0.52,
+    -0.5,
+    -0.4,
+    -0.2,
+    -0.44,
+    -0.5,
+    -0.38,
+    -0.24,
+    -0.46,
+    -0.33,
+    -0.66,
+    -0.82,
+    -0.8,
+    -0.76,
+    -0.64,
+    -0.64,
+    -0.6,
+    -0.57,
+    -0.55,
+    -0.24,
+    0.06,
+    0.04,
+    -0.02,
+    -0.05,
+    -0.02,
+    -0.02,
+    -0.02,
+    0.24,
+    0.23,
+    0.27,
+    0.29,
+    0.27,
+    0.36,
+    0.44,
+    0.35,
+    0.52,
+    0.94,
+    0.99,
+    0.65,
+    0.72,
+    0.76,
+    0.52,
+    0.47,
+    0.77,
+    0.87,
+    0.69,
+    0.92,
+    0.69,
+    0.41,
+    0.31,
+    0.43,
+    0.17,
+    -0.08,
+    0.01,
+    0.4,
+    0.27
+   ]
+  },
+  "mismatch_by_year": [
+   -0.0,
+   0.001,
+   -0.002,
+   0.0,
+   -0.004,
+   -0.01,
+   -0.01,
+   -0.014,
+   -0.016,
+   -0.014
+  ]
+ },
+ "the_days_sampling": {
+  "what": "the copy with the record step's surface temperature less the copy with the mean surface temperature of the 48 hours about the step, every record but each year's last, W/m2; and the surface temperatures, K",
+  "code_104_effect": {
+   "globe": -0.45,
+   "land": -1.55,
+   "sea": 0.0,
+   "90S-60S": -0.31,
+   "60S-30S": -0.11,
+   "30S-0": -0.24,
+   "0-30N": -0.62,
+   "30N-60N": -1.01,
+   "60N-90N": -0.01
+  },
+  "by_year": [
+   -0.425,
+   -0.447,
+   -0.455,
+   -0.449,
+   -0.461,
+   -0.455,
+   -0.449,
+   -0.432,
+   -0.444,
+   -0.447
+  ],
+  "by_column": {
+   "least": -13.01,
+   "greatest": 7.49,
+   "land_least": -13.01,
+   "land_greatest": 7.49,
+   "sea_least": -3.16,
+   "sea_greatest": 2.29,
+   "share_of_columns_beyond_1_w_m2": 0.279
+  },
+  "over_land_by_longitude": {
+   "longitude": [
+    0.0,
+    5.62,
+    11.25,
+    16.88,
+    22.5,
+    28.12,
+    33.75,
+    39.38,
+    45.0,
+    50.62,
+    56.25,
+    61.88,
+    67.5,
+    73.12,
+    78.75,
+    84.38,
+    90.0,
+    95.62,
+    101.25,
+    106.88,
+    112.5,
+    118.12,
+    123.75,
+    129.38,
+    135.0,
+    140.62,
+    146.25,
+    151.88,
+    157.5,
+    163.12,
+    168.75,
+    174.38,
+    180.0,
+    185.62,
+    191.25,
+    196.88,
+    202.5,
+    208.12,
+    213.75,
+    219.38,
+    225.0,
+    230.62,
+    236.25,
+    241.88,
+    247.5,
+    253.12,
+    258.75,
+    264.38,
+    270.0,
+    275.62,
+    281.25,
+    286.88,
+    292.5,
+    298.12,
+    303.75,
+    309.38,
+    315.0,
+    320.62,
+    326.25,
+    331.88,
+    337.5,
+    343.12,
+    348.75,
+    354.38
+   ],
+   "w_m2": [
+    -2.8,
+    -2.87,
+    -2.39,
+    -2.69,
+    -2.89,
+    -2.64,
+    -2.55,
+    -2.62,
+    -3.16,
+    -4.17,
+    -4.07,
+    -4.72,
+    -4.57,
+    -4.81,
+    -4.09,
+    -4.3,
+    -4.84,
+    -4.26,
+    -2.79,
+    -2.1,
+    -1.44,
+    -1.68,
+    -2.1,
+    -1.53,
+    -0.95,
+    -0.19,
+    0.36,
+    0.88,
+    0.42,
+    0.54,
+    0.72,
+    0.92,
+    0.87,
+    0.23,
+    0.26,
+    1.58,
+    1.6,
+    1.43,
+    1.5,
+    1.63,
+    1.61,
+    1.59,
+    2.13,
+    3.18,
+    4.42,
+    3.59,
+    2.15,
+    1.57,
+    1.07,
+    0.75,
+    0.5,
+    0.3,
+    0.17,
+    0.0,
+    -0.21,
+    -0.14,
+    -0.29,
+    -0.45,
+    0.1,
+    -0.08,
+    -0.16,
+    -0.34,
+    -2.23,
+    -2.77
+   ],
+   "surface_temperature_step_less_mean_k": [
+    -2.14,
+    -2.16,
+    -1.9,
+    -2.23,
+    -2.45,
+    -2.34,
+    -2.23,
+    -2.2,
+    -2.58,
+    -3.16,
+    -3.17,
+    -3.24,
+    -3.24,
+    -3.49,
+    -2.99,
+    -2.94,
+    -2.92,
+    -2.89,
+    -2.23,
+    -1.73,
+    -1.24,
+    -1.35,
+    -1.64,
+    -1.19,
+    -0.7,
+    0.07,
+    0.42,
+    0.9,
+    0.34,
+    0.43,
+    0.57,
+    0.73,
+    0.69,
+    0.14,
+    0.16,
+    1.27,
+    1.33,
+    1.12,
+    1.18,
+    1.28,
+    1.29,
+    1.28,
+    1.7,
+    2.31,
+    3.01,
+    2.67,
+    1.87,
+    1.55,
+    1.16,
+    0.78,
+    0.5,
+    0.31,
+    0.15,
+    -0.04,
+    -0.36,
+    -0.25,
+    -0.46,
+    -0.66,
+    0.04,
+    -0.08,
+    -0.14,
+    -0.28,
+    -1.92,
+    -2.14
+   ]
+  },
+  "surface_temperature_step_less_mean": {
+   "globe": -0.34,
+   "land": -1.19,
+   "sea": 0.0,
+   "90S-60S": -0.22,
+   "60S-30S": -0.08,
+   "30S-0": -0.23,
+   "0-30N": -0.56,
+   "30N-60N": -0.62,
+   "60N-90N": -0.0
+  },
+  "by_row": [
+   0.01,
+   -0.09,
+   0.06,
+   0.14,
+   -0.14,
+   -0.21,
+   -0.5,
+   -0.86,
+   -1.14,
+   -1.46,
+   -1.43,
+   -1.35,
+   -0.98,
+   -0.49,
+   -0.2,
+   -0.16,
+   -0.12,
+   -0.15,
+   -0.24,
+   -0.32,
+   -0.37,
+   -0.26,
+   0.01,
+   0.0,
+   -0.0,
+   -0.11,
+   -0.33,
+   -0.22,
+   -0.43,
+   -0.45,
+   -0.21,
+   -0.03
+  ]
+ },
+ "sample": {
+  "records": 360,
+  "columns": 737280,
+  "seconds_a_column": 0.014,
+  "wall_s": 1995.78,
+  "processes": 16,
+  "what": "every column of every tenth record: in year y the records y-5, y+5, ..., 36 a year; the checks on every sixth of them"
+ },
+ "shares": {
+  "what": "the Kuo run's sample of 360 records, every column, area-weighted, W/m2: PlaSim's records, the copy and the reference on the same columns at the same steps under the rules' lay-out, the humidity even inside each layer; the scheme's share, PlaSim less the reference; the state's share, the reference less the every-column observed value; the closure of the shortfall against CERES",
+  "code_104_all_records": 253.46,
+  "code_104_on_the_sample": {
+   "globe": 253.53,
+   "land": 246.8,
+   "sea": 256.25,
+   "90S-60S": 189.16,
+   "60S-30S": 247.57,
+   "30S-0": 273.35,
+   "0-30N": 272.51,
+   "30N-60N": 250.58,
+   "60N-90N": 203.45
+  },
+  "copy_on_the_sample": {
+   "globe": 253.53,
+   "land": 246.87,
+   "sea": 256.23,
+   "90S-60S": 189.23,
+   "60S-30S": 247.58,
+   "30S-0": 273.36,
+   "0-30N": 272.6,
+   "30N-60N": 250.49,
+   "60N-90N": 203.36
+  },
+  "reference_on_the_sample": {
+   "globe": 255.69,
+   "land": 248.27,
+   "sea": 258.69,
+   "90S-60S": 188.5,
+   "60S-30S": 250.07,
+   "30S-0": 275.95,
+   "0-30N": 275.67,
+   "30N-60N": 252.38,
+   "60N-90N": 203.2
+  },
+  "scheme_share": {
+   "globe": -2.16,
+   "land": -1.47,
+   "sea": -2.44,
+   "90S-60S": 0.66,
+   "60S-30S": -2.5,
+   "30S-0": -2.6,
+   "0-30N": -3.16,
+   "30N-60N": -1.8,
+   "60N-90N": 0.25
+  },
+  "scheme_share_parts": {
+   "records_less_copy": {
+    "globe": -0.01,
+    "land": -0.07,
+    "sea": 0.02,
+    "90S-60S": -0.07,
+    "60S-30S": -0.01,
+    "30S-0": -0.02,
+    "0-30N": -0.09,
+    "30N-60N": 0.09,
+    "60N-90N": 0.08
+   },
+   "copy_less_reference": {
+    "globe": -2.16,
+    "land": -1.4,
+    "sea": -2.46,
+    "90S-60S": 0.73,
+    "60S-30S": -2.49,
+    "30S-0": -2.58,
+    "0-30N": -3.07,
+    "30N-60N": -1.9,
+    "60N-90N": 0.16
+   }
+  },
+  "scheme_share_by_year": [
+   -2.15,
+   -2.19,
+   -2.17,
+   -2.16,
+   -2.14,
+   -2.15,
+   -2.15,
+   -2.17,
+   -2.15,
+   -2.18
+  ],
+  "scheme_share_yearly_spread": 0.016,
+  "copy_less_reference_by_year": [
+   -2.15,
+   -2.19,
+   -2.17,
+   -2.16,
+   -2.14,
+   -2.15,
+   -2.14,
+   -2.16,
+   -2.14,
+   -2.17
+  ],
+  "scheme_share_by_column": {
+   "root_mean_square_about_the_mean": 2.52,
+   "fifth_and_ninety_fifth_percentile": [
+    -5.31,
+    3.33
+   ]
+  },
+  "scheme_share_by_row": [
+   0.81,
+   1.34,
+   1.07,
+   0.02,
+   -0.56,
+   -1.27,
+   -1.66,
+   -1.72,
+   -2.14,
+   -1.65,
+   -2.15,
+   -2.39,
+   -2.78,
+   -3.35,
+   -3.59,
+   -3.6,
+   -3.35,
+   -3.03,
+   -2.5,
+   -2.02,
+   -2.02,
+   -2.57,
+   -3.06,
+   -3.06,
+   -2.65,
+   -2.03,
+   -1.08,
+   0.2,
+   1.28,
+   0.97,
+   0.3,
+   0.15
+  ],
+  "reference_by_row": [
+   185.18,
+   189.47,
+   195.51,
+   204.74,
+   214.69,
+   225.86,
+   234.71,
+   244.04,
+   254.99,
+   265.03,
+   273.52,
+   280.06,
+   280.58,
+   276.16,
+   271.95,
+   270.26,
+   271.1,
+   274.75,
+   277.98,
+   279.33,
+   276.9,
+   269.97,
+   261.12,
+   252.05,
+   242.63,
+   234.09,
+   225.8,
+   213.89,
+   195.79,
+   171.17,
+   150.91,
+   147.85
+  ],
+  "observed": {
+   "cloud_free_scenes": 268.1,
+   "every_column": 266.85
+  },
+  "shortfall_against_cloud_free": -14.64,
+  "shortfall_against_every_column": -13.39,
+  "sample_less_all_records": 0.06,
+  "state_share": -11.16,
+  "closure": {
+   "terms": {
+    "cloud_free_sampling": -1.25,
+    "all_records_less_sample": -0.06,
+    "scheme_share": -2.16,
+    "state_share": -11.16
+   },
+   "sum": -14.64,
+   "shortfall": -14.64
+  }
+ },
+ "shares_with_the_power_layout": {
+  "what": "the reference with the humidity inside each layer as a power of pressure: the sample's reference plus the mean difference of the two lay-outs on the checks' records",
+  "reference": {
+   "globe": 256.86,
+   "land": 249.32,
+   "sea": 259.91,
+   "90S-60S": 188.86,
+   "60S-30S": 250.83,
+   "30S-0": 277.57,
+   "0-30N": 277.44,
+   "30N-60N": 253.25,
+   "60N-90N": 203.69
+  },
+  "scheme_share": {
+   "globe": -3.33,
+   "land": -2.52,
+   "sea": -3.66,
+   "90S-60S": 0.3,
+   "60S-30S": -3.26,
+   "30S-0": -4.22,
+   "0-30N": -4.93,
+   "30N-60N": -2.67,
+   "60N-90N": -0.24
+  },
+  "copy_less_reference": {
+   "globe": -3.33,
+   "land": -2.45,
+   "sea": -3.68,
+   "90S-60S": 0.37,
+   "60S-30S": -3.25,
+   "30S-0": -4.2,
+   "0-30N": -4.84,
+   "30N-60N": -2.77,
+   "60N-90N": -0.33
+  },
+  "state_share": -9.99
+ },
+ "column_and_layers": {
+  "what": "on the sample: the net infrared at the surface and the flux converging in the whole air column by PlaSim's records, the copy and the reference; and, by model layer from the top, the flux converging in the layer by the copy less the reference, W/m2, negative where PlaSim cools more. The by-layer terms rest on the copy, which the records check at the top and at the surface",
+  "net_surface": {
+   "code_102": {
+    "globe": -85.26,
+    "land": -89.94,
+    "sea": -83.36,
+    "90S-60S": -82.22,
+    "60S-30S": -96.71,
+    "30S-0": -78.29,
+    "0-30N": -73.72,
+    "30N-60N": -97.75,
+    "60N-90N": -78.79
+   },
+   "copy": {
+    "globe": -84.85,
+    "land": -88.77,
+    "sea": -83.25,
+    "90S-60S": -81.62,
+    "60S-30S": -96.47,
+    "30S-0": -77.9,
+    "0-30N": -73.24,
+    "30N-60N": -97.21,
+    "60N-90N": -78.55
+   },
+   "reference": {
+    "globe": -89.66,
+    "land": -86.18,
+    "sea": -91.07,
+    "90S-60S": -77.24,
+    "60S-30S": -100.27,
+    "30S-0": -86.53,
+    "0-30N": -83.26,
+    "30N-60N": -97.97,
+    "60N-90N": -75.75
+   }
+  },
+  "surface_downward": {
+   "copy": 309.7,
+   "reference": 304.69
+  },
+  "air_column_convergence": {
+   "what": "net flux at the top less net flux at the surface, W/m2; negative cools the air",
+   "plasim_by_codes_104_and_102": {
+    "globe": -168.27,
+    "land": -156.86,
+    "sea": -172.89,
+    "90S-60S": -106.94,
+    "60S-30S": -150.86,
+    "30S-0": -195.06,
+    "0-30N": -198.79,
+    "30N-60N": -152.83,
+    "60N-90N": -124.66
+   },
+   "copy": {
+    "globe": -168.69,
+    "land": -158.09,
+    "sea": -172.98,
+    "90S-60S": -107.61,
+    "60S-30S": -151.11,
+    "30S-0": -195.46,
+    "0-30N": -199.36,
+    "30N-60N": -153.27,
+    "60N-90N": -124.81
+   },
+   "reference": {
+    "globe": -166.03,
+    "land": -162.09,
+    "sea": -167.62,
+    "90S-60S": -111.26,
+    "60S-30S": -149.8,
+    "30S-0": -189.42,
+    "0-30N": -192.41,
+    "30N-60N": -154.41,
+    "60N-90N": -127.45
+   }
+  },
+  "layers_from_the_top": {
+   "sigma": [
+    0.038,
+    0.119,
+    0.211,
+    0.317,
+    0.437,
+    0.567,
+    0.699,
+    0.823,
+    0.924,
+    0.983
+   ],
+   "copy_convergence": [
+    -9.05,
+    -2.24,
+    -5.79,
+    -14.81,
+    -22.06,
+    -25.58,
+    -24.72,
+    -23.49,
+    -25.58,
+    -15.36
+   ],
+   "reference_convergence": [
+    -10.89,
+    -7.11,
+    -14.08,
+    -21.3,
+    -24.96,
+    -24.74,
+    -21.57,
+    -19.1,
+    -17.98,
+    -4.29
+   ],
+   "copy_less_reference": {
+    "globe": [
+     1.84,
+     4.88,
+     8.29,
+     6.49,
+     2.9,
+     -0.84,
+     -3.15,
+     -4.39,
+     -7.6,
+     -11.07
+    ],
+    "land": [
+     1.72,
+     3.89,
+     7.65,
+     6.35,
+     3.53,
+     0.42,
+     -1.89,
+     -4.67,
+     -8.55,
+     -4.44
+    ],
+    "sea": [
+     1.89,
+     5.28,
+     8.55,
+     6.55,
+     2.65,
+     -1.35,
+     -3.66,
+     -4.28,
+     -7.22,
+     -13.76
+    ],
+    "within_30_degrees": [
+     2.08,
+     5.47,
+     10.78,
+     7.62,
+     1.66,
+     -1.98,
+     -4.0,
+     -4.51,
+     -9.13,
+     -14.49
+    ],
+    "beyond_30_degrees": [
+     1.63,
+     4.36,
+     6.12,
+     5.51,
+     3.99,
+     0.15,
+     -2.41,
+     -4.29,
+     -6.28,
+     -8.11
+    ]
+   }
+  },
+  "b18_signature": {
+   "lowest_two_layers": [
+    -11.07,
+    -7.6
+   ],
+   "layers_above_sigma_0_4": [
+    1.84,
+    4.88,
+    8.29,
+    6.49
+   ],
+   "holds": true
+  }
+ },
+ "checks": {
+  "records": 60,
+  "columns": 122880,
+  "on_these_records": {
+   "code_104": 253.57,
+   "copy": 253.58,
+   "reference": 255.72,
+   "scheme_share": -2.15
+  },
+  "the_days_sampling": {
+   "reference_step_less_mean_surface": {
+    "globe": -0.55,
+    "land": -1.91,
+    "sea": 0.01,
+    "90S-60S": -0.24,
+    "60S-30S": -0.13,
+    "30S-0": -0.3,
+    "0-30N": -0.83,
+    "30N-60N": -1.19,
+    "60N-90N": 0.06
+   },
+   "copy_step_less_mean_surface": {
+    "globe": -0.45,
+    "land": -1.56,
+    "sea": 0.0,
+    "90S-60S": -0.3,
+    "60S-30S": -0.11,
+    "30S-0": -0.23,
+    "0-30N": -0.63,
+    "30N-60N": -1.03,
+    "60N-90N": 0.03
+   }
+  },
+  "vapour": {
+   "scale": 0.923,
+   "run_mean_vapour_column": 26.97,
+   "sample_vapour_column": 26.96,
+   "reference_as_run_less_scaled": {
+    "globe": -1.54,
+    "land": -1.37,
+    "sea": -1.61,
+    "90S-60S": -0.45,
+    "60S-30S": -1.25,
+    "30S-0": -1.98,
+    "0-30N": -2.12,
+    "30N-60N": -1.29,
+    "60N-90N": -0.62
+   },
+   "copy_as_run_less_scaled": {
+    "globe": -1.62,
+    "land": -1.41,
+    "sea": -1.7,
+    "90S-60S": -0.53,
+    "60S-30S": -1.39,
+    "30S-0": -2.03,
+    "0-30N": -2.14,
+    "30N-60N": -1.39,
+    "60N-90N": -0.71
+   },
+   "scheme_share_at_the_scaled_vapour": -2.06
+  },
+  "top": {
+   "reference_standard_less_as_the_model": {
+    "globe": 2.15,
+    "land": 2.11,
+    "sea": 2.17,
+    "90S-60S": 1.4,
+    "60S-30S": 1.9,
+    "30S-0": 2.35,
+    "0-30N": 2.26,
+    "30N-60N": 2.32,
+    "60N-90N": 2.05
+   }
+  },
+  "layers": {
+   "reference_eight_sublayers_less_two": {
+    "globe": 0.08,
+    "land": 0.06,
+    "sea": 0.08,
+    "90S-60S": -0.04,
+    "60S-30S": 0.02,
+    "30S-0": 0.14,
+    "0-30N": 0.15,
+    "30N-60N": 0.05,
+    "60N-90N": -0.0
+   },
+   "root_mean_square_by_column": 0.113
+  },
+  "seconds_a_column": {
+   "ts_mean": 0.014,
+   "vapour": 0.015,
+   "top": 0.018,
+   "layers": 0.053,
+   "within": 0.054,
+   "upper": 0.014
+  },
+  "within": {
+   "reference_power_less_even": {
+    "globe": 1.17,
+    "land": 1.05,
+    "sea": 1.22,
+    "90S-60S": 0.36,
+    "60S-30S": 0.76,
+    "30S-0": 1.62,
+    "0-30N": 1.77,
+    "30N-60N": 0.87,
+    "60N-90N": 0.49
+   },
+   "reference_power_less_even_on_eight_sublayers": {
+    "globe": 1.1,
+    "land": 0.99,
+    "sea": 1.14,
+    "90S-60S": 0.4,
+    "60S-30S": 0.74,
+    "30S-0": 1.48,
+    "0-30N": 1.62,
+    "30N-60N": 0.82,
+    "60N-90N": 0.49
+   },
+   "root_mean_square_by_column": 0.67,
+   "net_surface_power_less_even": 0.46,
+   "layers_from_the_top_copy_less_reference": {
+    "globe": [
+     1.84,
+     5.16,
+     8.91,
+     7.02,
+     3.1,
+     -0.83,
+     -3.18,
+     -4.24,
+     -7.54,
+     -11.23
+    ],
+    "land": [
+     1.72,
+     4.13,
+     8.14,
+     6.79,
+     3.73,
+     0.54,
+     -1.81,
+     -4.58,
+     -8.62,
+     -4.56
+    ],
+    "sea": [
+     1.9,
+     5.58,
+     9.22,
+     7.11,
+     2.84,
+     -1.39,
+     -3.74,
+     -4.1,
+     -7.1,
+     -13.94
+    ],
+    "within_30_degrees": [
+     2.09,
+     5.79,
+     11.94,
+     8.42,
+     1.66,
+     -2.05,
+     -4.04,
+     -4.33,
+     -8.98,
+     -14.7
+    ],
+    "beyond_30_degrees": [
+     1.63,
+     4.61,
+     6.27,
+     5.8,
+     4.35,
+     0.22,
+     -2.44,
+     -4.15,
+     -6.29,
+     -8.22
+    ]
+   },
+   "reference_convergence": [
+    -10.89,
+    -7.4,
+    -14.73,
+    -21.83,
+    -25.04,
+    -24.69,
+    -21.57,
+    -19.31,
+    -18.11,
+    -4.17
+   ],
+   "b18_signature": {
+    "lowest_two_layers": [
+     -11.23,
+     -7.54
+    ],
+    "layers_above_sigma_0_4": [
+     1.84,
+     5.16,
+     8.91,
+     7.02
+    ],
+    "holds": true
+   }
+  },
+  "upper_humidity_halved": {
+   "layers_sigma": [
+    0.119,
+    0.211,
+    0.317
+   ],
+   "reference_halved_less_as_run": {
+    "globe": 3.54,
+    "land": 3.07,
+    "sea": 3.73,
+    "90S-60S": 1.05,
+    "60S-30S": 2.71,
+    "30S-0": 4.79,
+    "0-30N": 4.93,
+    "30N-60N": 2.8,
+    "60N-90N": 1.46
+   },
+   "copy_halved_less_as_run": {
+    "globe": 4.17,
+    "land": 3.57,
+    "sea": 4.41,
+    "90S-60S": 1.22,
+    "60S-30S": 3.25,
+    "30S-0": 5.58,
+    "0-30N": 5.76,
+    "30N-60N": 3.31,
+    "60N-90N": 1.76
+   }
+  },
+  "ten_levels_on_a_known_column": {
+   "what": "added after the first record was read. The tool's Earth column (moist adiabat, Manabe and Wetherald's humidity, 200 K stratosphere, no ozone, black surface) on 320 layers through the reference, against its ten-level state laid out four ways; W/m2, each less the fine column. The power lay-out returns the fine column's outgoing flux within 0.64 W/m2 and its net flux at every half level within 0.64 W/m2; the even lay-out reads 0.7 to 4.0 W/m2 low; the lunar comparison's lay-out (Terluna's gcm_column_levels) reads 3.2 to 12.5 W/m2 low and holds 3 to 10 % more vapour than the state; PlaSim's copy on the ten-level state reads from 1.2 W/m2 high at 260 K to 3.4 W/m2 low at 300 K",
+   "schema": "worldlab.agents.clear-sky-infrared.mapping-test/1",
+   "sigma": [
+    0.0383,
+    0.1191,
+    0.2109,
+    0.3169,
+    0.4368,
+    0.5668,
+    0.6993,
+    0.8234,
+    0.9241,
+    0.9833
+   ],
+   "columns": [
+    {
+     "surface_temperature_k": 260.0,
+     "surface_pressure_hpa": 1014.8,
+     "vapour_column_kg_m2": 1.36,
+     "fine_outgoing": 203.513,
+     "fine_layers": 321,
+     "even_two_sublayers": {
+      "outgoing": 202.821,
+      "less_fine": -0.693,
+      "net_flux_at_half_levels_less_fine": [
+       0.69,
+       0.5,
+       0.6,
+       0.61,
+       0.8,
+       0.77,
+       0.07,
+       -0.34,
+       -0.51,
+       -0.44,
+       -0.28
+      ],
+      "surface_down_less_fine": -0.278
+     },
+     "even_eight_sublayers": {
+      "outgoing": 202.855,
+      "less_fine": -0.658,
+      "net_flux_at_half_levels_less_fine": [
+       0.66,
+       0.54,
+       0.62,
+       0.61,
+       0.79,
+       0.78,
+       0.1,
+       -0.29,
+       -0.46,
+       -0.4,
+       -0.25
+      ],
+      "surface_down_less_fine": -0.246
+     },
+     "power_eight_sublayers": {
+      "outgoing": 203.588,
+      "less_fine": 0.075,
+      "net_flux_at_half_levels_less_fine": [
+       -0.08,
+       -0.2,
+       -0.14,
+       -0.17,
+       -0.04,
+       0.11,
+       0.06,
+       0.01,
+       -0.03,
+       -0.03,
+       0.01
+      ],
+      "surface_down_less_fine": 0.013
+     },
+     "the_lunar_comparisons_layout": {
+      "outgoing": 200.308,
+      "less_fine": -3.206,
+      "net_flux_at_half_levels_less_fine": [
+       3.06,
+       3.06,
+       3.06,
+       4.36,
+       7.13,
+       5.69,
+       3.64,
+       2.12,
+       1.15,
+       0.74
+      ],
+      "surface_down_less_fine": 0.741,
+      "vapour_column_kg_m2": 1.5
+     },
+     "plasim_copy": {
+      "outgoing": 204.728,
+      "less_fine": 1.215,
+      "net_flux_at_half_levels_less_fine": [
+       -1.21,
+       -3.35,
+       -3.76,
+       -5.1,
+       -7.28,
+       -11.89,
+       -19.52,
+       -22.53,
+       -22.09,
+       -17.98,
+       -14.36
+      ]
+     }
+    },
+    {
+     "surface_temperature_k": 275.0,
+     "surface_pressure_hpa": 1018.6,
+     "vapour_column_kg_m2": 6.26,
+     "fine_outgoing": 239.43,
+     "fine_layers": 321,
+     "even_two_sublayers": {
+      "outgoing": 237.93,
+      "less_fine": -1.5,
+      "net_flux_at_half_levels_less_fine": [
+       1.5,
+       1.31,
+       1.4,
+       1.5,
+       1.51,
+       0.35,
+       -0.4,
+       -0.7,
+       -0.68,
+       -0.49,
+       -0.4
+      ],
+      "surface_down_less_fine": -0.405
+     },
+     "even_eight_sublayers": {
+      "outgoing": 238.014,
+      "less_fine": -1.416,
+      "net_flux_at_half_levels_less_fine": [
+       1.42,
+       1.3,
+       1.36,
+       1.45,
+       1.48,
+       0.37,
+       -0.34,
+       -0.63,
+       -0.62,
+       -0.45,
+       -0.37
+      ],
+      "surface_down_less_fine": -0.372
+     },
+     "power_eight_sublayers": {
+      "outgoing": 239.408,
+      "less_fine": -0.022,
+      "net_flux_at_half_levels_less_fine": [
+       0.02,
+       -0.1,
+       -0.07,
+       -0.03,
+       0.18,
+       0.13,
+       0.03,
+       -0.04,
+       -0.07,
+       -0.02,
+       -0.06
+      ],
+      "surface_down_less_fine": -0.06
+     },
+     "the_lunar_comparisons_layout": {
+      "outgoing": 233.511,
+      "less_fine": -5.919,
+      "net_flux_at_half_levels_less_fine": [
+       5.79,
+       5.75,
+       6.84,
+       11.16,
+       8.87,
+       5.48,
+       2.89,
+       1.18,
+       0.53,
+       0.21
+      ],
+      "surface_down_less_fine": 0.208,
+      "vapour_column_kg_m2": 6.72
+     },
+     "plasim_copy": {
+      "outgoing": 238.297,
+      "less_fine": -1.133,
+      "net_flux_at_half_levels_less_fine": [
+       1.13,
+       -1.0,
+       -1.7,
+       -3.74,
+       -8.67,
+       -19.93,
+       -25.68,
+       -25.53,
+       -21.15,
+       -14.22,
+       -9.24
+      ]
+     }
+    },
+    {
+     "surface_temperature_k": 288.0,
+     "surface_pressure_hpa": 1026.3,
+     "vapour_column_kg_m2": 19.82,
+     "fine_outgoing": 271.91,
+     "fine_layers": 321,
+     "even_two_sublayers": {
+      "outgoing": 269.344,
+      "less_fine": -2.566,
+      "net_flux_at_half_levels_less_fine": [
+       2.57,
+       2.39,
+       2.53,
+       2.48,
+       0.6,
+       -0.55,
+       -0.92,
+       -0.79,
+       -0.81,
+       -0.48,
+       -0.33
+      ],
+      "surface_down_less_fine": -0.334
+     },
+     "even_eight_sublayers": {
+      "outgoing": 269.505,
+      "less_fine": -2.406,
+      "net_flux_at_half_levels_less_fine": [
+       2.41,
+       2.29,
+       2.41,
+       2.38,
+       0.61,
+       -0.47,
+       -0.83,
+       -0.72,
+       -0.75,
+       -0.43,
+       -0.3
+      ],
+      "surface_down_less_fine": -0.303
+     },
+     "power_eight_sublayers": {
+      "outgoing": 271.671,
+      "less_fine": -0.239,
+      "net_flux_at_half_levels_less_fine": [
+       0.24,
+       0.11,
+       0.19,
+       0.3,
+       0.22,
+       0.03,
+       -0.07,
+       -0.03,
+       -0.04,
+       -0.03,
+       0.01
+      ],
+      "surface_down_less_fine": 0.011
+     },
+     "the_lunar_comparisons_layout": {
+      "outgoing": 262.937,
+      "less_fine": -8.973,
+      "net_flux_at_half_levels_less_fine": [
+       8.83,
+       9.44,
+       15.32,
+       11.97,
+       6.46,
+       2.87,
+       1.26,
+       0.4,
+       0.32,
+       0.18
+      ],
+      "surface_down_less_fine": 0.18,
+      "vapour_column_kg_m2": 20.73
+     },
+     "plasim_copy": {
+      "outgoing": 268.782,
+      "less_fine": -3.128,
+      "net_flux_at_half_levels_less_fine": [
+       3.13,
+       0.89,
+       -0.63,
+       -4.97,
+       -20.01,
+       -28.33,
+       -28.87,
+       -24.68,
+       -18.4,
+       -11.64,
+       -6.39
+      ]
+     }
+    },
+    {
+     "surface_temperature_k": 300.0,
+     "surface_pressure_hpa": 1040.5,
+     "vapour_column_kg_m2": 52.57,
+     "fine_outgoing": 303.413,
+     "fine_layers": 321,
+     "even_two_sublayers": {
+      "outgoing": 299.445,
+      "less_fine": -3.967,
+      "net_flux_at_half_levels_less_fine": [
+       3.97,
+       3.88,
+       3.54,
+       0.17,
+       -0.98,
+       -0.93,
+       -1.07,
+       -0.9,
+       -0.83,
+       -0.68,
+       -0.53
+      ],
+      "surface_down_less_fine": -0.526
+     },
+     "even_eight_sublayers": {
+      "outgoing": 299.737,
+      "less_fine": -3.676,
+      "net_flux_at_half_levels_less_fine": [
+       3.68,
+       3.64,
+       3.33,
+       0.2,
+       -0.87,
+       -0.82,
+       -0.98,
+       -0.83,
+       -0.77,
+       -0.64,
+       -0.5
+      ],
+      "surface_down_less_fine": -0.495
+     },
+     "power_eight_sublayers": {
+      "outgoing": 302.773,
+      "less_fine": -0.639,
+      "net_flux_at_half_levels_less_fine": [
+       0.64,
+       0.57,
+       0.43,
+       0.12,
+       -0.11,
+       0.04,
+       0.01,
+       -0.02,
+       -0.02,
+       -0.01,
+       0.01
+      ],
+      "surface_down_less_fine": 0.012
+     },
+     "the_lunar_comparisons_layout": {
+      "outgoing": 290.886,
+      "less_fine": -12.526,
+      "net_flux_at_half_levels_less_fine": [
+       12.56,
+       20.14,
+       13.2,
+       5.48,
+       2.67,
+       1.13,
+       0.54,
+       0.24,
+       0.09,
+       -0.08
+      ],
+      "surface_down_less_fine": -0.08,
+      "vapour_column_kg_m2": 54.12
+     },
+     "plasim_copy": {
+      "outgoing": 299.988,
+      "less_fine": -3.425,
+      "net_flux_at_half_levels_less_fine": [
+       3.42,
+       0.43,
+       -3.16,
+       -23.52,
+       -33.32,
+       -33.17,
+       -29.97,
+       -24.83,
+       -16.66,
+       -4.15,
+       4.23
+      ]
+     }
+    }
+   ]
+  },
+  "line_by_line": {
+   "what": "the correlated-k scheme against the tool's line-by-line model (1 to 3000 cm-1 at 0.01 cm-1) on six columns of the Kuo run at record 5 of year 10, on the reference's 25 layers, without ozone, W/m2. Outgoing flux, correlated-k less line-by-line: +1.24, +0.21, +0.51, +0.09, -0.29, -0.44; the surface's downward flux: -5.44, -2.61, -3.21, -2.63, -0.23, +1.53; a layer's converging flux within 2.5 W/m2 save one layer of one column at 4.9, and within 0.3 W/m2 in the lowest layer",
+   "schema": "worldlab.agents.clear-sky-infrared.lbl-check/1",
+   "run": "earth_fixed_kuo",
+   "year": 10,
+   "record": 5,
+   "without_ozone": true,
+   "columns": [
+    {
+     "place": "tropical sea",
+     "latitude": 2.77,
+     "longitude": 180.0,
+     "surface_pressure_hpa": 1010.6,
+     "surface_temperature_k": 301.86,
+     "temperature_k_top_to_ground": [
+      210.71,
+      204.31,
+      227.9,
+      250.74,
+      265.44,
+      275.54,
+      283.35,
+      289.2,
+      293.9,
+      298.87
+     ],
+     "vapour_column_kg_m2": 62.71,
+     "outgoing_ck": 274.147,
+     "outgoing_line_by_line": 272.907,
+     "surface_down_ck": 400.653,
+     "surface_down_line_by_line": 406.093,
+     "largest_net_flux_difference_at_a_half_level": 5.331,
+     "net_flux_ck_less_line_by_line_at_half_levels_from_the_top": [
+      -1.24,
+      -0.7,
+      0.38,
+      -1.03,
+      -3.49,
+      -3.64,
+      -2.0,
+      -2.33,
+      -4.02,
+      -5.11,
+      -5.33
+     ],
+     "layer_convergence_ck_less_line_by_line_from_the_top": [
+      -0.54,
+      -1.08,
+      1.41,
+      2.46,
+      0.15,
+      -1.64,
+      0.33,
+      1.69,
+      1.1,
+      0.22
+     ],
+     "layers": 25,
+     "seconds_line_by_line": 2.4
+    },
+    {
+     "place": "subtropical land",
+     "latitude": 24.92,
+     "longitude": 22.5,
+     "surface_pressure_hpa": 966.0,
+     "surface_temperature_k": 286.0,
+     "temperature_k_top_to_ground": [
+      209.92,
+      210.59,
+      225.63,
+      240.37,
+      253.47,
+      264.01,
+      276.84,
+      278.17,
+      284.46,
+      287.24
+     ],
+     "vapour_column_kg_m2": 6.1,
+     "outgoing_ck": 276.246,
+     "outgoing_line_by_line": 276.036,
+     "surface_down_ck": 247.508,
+     "surface_down_line_by_line": 250.115,
+     "largest_net_flux_difference_at_a_half_level": 2.99,
+     "net_flux_ck_less_line_by_line_at_half_levels_from_the_top": [
+      -0.21,
+      0.09,
+      0.93,
+      1.07,
+      0.09,
+      -2.26,
+      -2.99,
+      -2.85,
+      -2.96,
+      -2.71,
+      -2.61
+     ],
+     "layer_convergence_ck_less_line_by_line_from_the_top": [
+      -0.3,
+      -0.83,
+      -0.14,
+      0.98,
+      2.35,
+      0.73,
+      -0.14,
+      0.11,
+      -0.25,
+      -0.1
+     ],
+     "layers": 25,
+     "seconds_line_by_line": 2.1
+    },
+    {
+     "place": "mid-latitude sea",
+     "latitude": 41.53,
+     "longitude": 180.0,
+     "surface_pressure_hpa": 1016.2,
+     "surface_temperature_k": 283.71,
+     "temperature_k_top_to_ground": [
+      224.33,
+      226.64,
+      230.18,
+      235.7,
+      244.0,
+      251.03,
+      255.42,
+      263.75,
+      271.44,
+      275.95
+     ],
+     "vapour_column_kg_m2": 5.32,
+     "outgoing_ck": 272.654,
+     "outgoing_line_by_line": 272.144,
+     "surface_down_ck": 218.728,
+     "surface_down_line_by_line": 221.933,
+     "largest_net_flux_difference_at_a_half_level": 3.695,
+     "net_flux_ck_less_line_by_line_at_half_levels_from_the_top": [
+      -0.51,
+      -0.25,
+      0.68,
+      1.29,
+      1.15,
+      1.93,
+      1.53,
+      -3.38,
+      -3.7,
+      -3.3,
+      -3.14
+     ],
+     "layer_convergence_ck_less_line_by_line_from_the_top": [
+      -0.26,
+      -0.93,
+      -0.61,
+      0.14,
+      -0.78,
+      0.4,
+      4.91,
+      0.31,
+      -0.39,
+      -0.16
+     ],
+     "layers": 25,
+     "seconds_line_by_line": 2.1
+    },
+    {
+     "place": "mid-latitude land",
+     "latitude": 47.07,
+     "longitude": 258.75,
+     "surface_pressure_hpa": 926.3,
+     "surface_temperature_k": 262.74,
+     "temperature_k_top_to_ground": [
+      216.45,
+      215.45,
+      215.98,
+      223.85,
+      236.07,
+      250.34,
+      258.55,
+      264.69,
+      264.06,
+      262.79
+     ],
+     "vapour_column_kg_m2": 5.37,
+     "outgoing_ck": 212.864,
+     "outgoing_line_by_line": 212.775,
+     "surface_down_ck": 180.734,
+     "surface_down_line_by_line": 183.368,
+     "largest_net_flux_difference_at_a_half_level": 2.634,
+     "net_flux_ck_less_line_by_line_at_half_levels_from_the_top": [
+      -0.09,
+      0.18,
+      1.31,
+      1.71,
+      0.49,
+      -1.28,
+      -2.14,
+      -2.44,
+      -2.44,
+      -2.57,
+      -2.63
+     ],
+     "layer_convergence_ck_less_line_by_line_from_the_top": [
+      -0.27,
+      -1.13,
+      -0.4,
+      1.22,
+      1.76,
+      0.87,
+      0.3,
+      -0.0,
+      0.14,
+      0.06
+     ],
+     "layers": 25,
+     "seconds_line_by_line": 2.1
+    },
+    {
+     "place": "polar winter land",
+     "latitude": 63.68,
+     "longitude": 135.0,
+     "surface_pressure_hpa": 930.7,
+     "surface_temperature_k": 219.45,
+     "temperature_k_top_to_ground": [
+      208.14,
+      208.42,
+      206.58,
+      211.75,
+      221.19,
+      232.4,
+      237.36,
+      242.16,
+      240.97,
+      227.21
+     ],
+     "vapour_column_kg_m2": 0.17,
+     "outgoing_ck": 135.668,
+     "outgoing_line_by_line": 135.954,
+     "surface_down_ck": 76.67,
+     "surface_down_line_by_line": 76.903,
+     "largest_net_flux_difference_at_a_half_level": 1.734,
+     "net_flux_ck_less_line_by_line_at_half_levels_from_the_top": [
+      0.29,
+      0.41,
+      0.7,
+      0.88,
+      1.19,
+      1.73,
+      0.88,
+      0.75,
+      0.83,
+      0.06,
+      -0.23
+     ],
+     "layer_convergence_ck_less_line_by_line_from_the_top": [
+      -0.12,
+      -0.3,
+      -0.18,
+      -0.31,
+      -0.54,
+      0.85,
+      0.13,
+      -0.07,
+      0.77,
+      0.29
+     ],
+     "layers": 25,
+     "seconds_line_by_line": 1.8
+    },
+    {
+     "place": "Antarctic plateau",
+     "latitude": -80.27,
+     "longitude": 90.0,
+     "surface_pressure_hpa": 634.9,
+     "surface_temperature_k": 224.92,
+     "temperature_k_top_to_ground": [
+      256.14,
+      217.02,
+      215.2,
+      213.73,
+      220.5,
+      228.47,
+      232.22,
+      241.89,
+      243.75,
+      245.17
+     ],
+     "vapour_column_kg_m2": 0.07,
+     "outgoing_ck": 147.963,
+     "outgoing_line_by_line": 148.405,
+     "surface_down_ck": 61.221,
+     "surface_down_line_by_line": 59.69,
+     "largest_net_flux_difference_at_a_half_level": 1.833,
+     "net_flux_ck_less_line_by_line_at_half_levels_from_the_top": [
+      0.44,
+      0.28,
+      0.32,
+      1.4,
+      1.83,
+      1.53,
+      1.45,
+      1.38,
+      1.44,
+      1.53,
+      1.53
+     ],
+     "layer_convergence_ck_less_line_by_line_from_the_top": [
+      0.17,
+      -0.05,
+      -1.08,
+      -0.43,
+      0.3,
+      0.08,
+      0.07,
+      -0.06,
+      -0.09,
+      -0.0
+     ],
+     "layers": 25,
+     "seconds_line_by_line": 1.7
+    }
+   ]
+  },
+  "gases_the_reference_lacks": {
+   "what": "methane and nitrous oxide, which the observed air holds and both the reference and PlaSim lack: the tool's line-by-line record on its Earth column at 290 K (results/reduced_gases.json)",
+   "outgoing_infrared_lowered_w_m2": {
+    "methane_1_87_ppm": 2.62,
+    "nitrous_oxide_0_33_ppm": 2.79,
+    "both": 4.88
+   },
+   "state": "[calc from the tool's record] one column at 290 K, clear sky, no ozone; the halocarbons are left out"
+  }
+ },
+ "state_on_the_sample": {
+  "sigma": [
+   0.038,
+   0.119,
+   0.211,
+   0.317,
+   0.437,
+   0.567,
+   0.699,
+   0.823,
+   0.924,
+   0.983
+  ],
+  "pressure_hpa": [
+   37.8,
+   117.7,
+   208.3,
+   313.0,
+   431.6,
+   560.0,
+   690.9,
+   813.5,
+   913.0,
+   971.5
+  ],
+  "temperature_k": {
+   "globe": [
+    215.26,
+    209.37,
+    223.33,
+    238.74,
+    252.94,
+    263.69,
+    271.86,
+    278.08,
+    282.76,
+    285.71
+   ],
+   "within_30_degrees": [
+    211.61,
+    207.29,
+    228.11,
+    248.27,
+    262.88,
+    273.21,
+    281.07,
+    287.31,
+    292.06,
+    296.24
+   ],
+   "band_30N_60N": [
+    217.64,
+    212.13,
+    222.0,
+    234.84,
+    248.8,
+    259.79,
+    268.14,
+    274.68,
+    279.79,
+    282.84
+   ]
+  },
+  "specific_humidity_g_kg": {
+   "globe": [
+    0.0027,
+    0.0194,
+    0.1072,
+    0.5095,
+    1.2317,
+    2.281,
+    3.5711,
+    5.3194,
+    8.4778,
+    9.4359
+   ],
+   "within_30_degrees": [
+    0.0036,
+    0.0195,
+    0.1584,
+    0.8412,
+    1.9268,
+    3.4594,
+    5.4073,
+    7.9976,
+    12.5789,
+    14.0272
+   ],
+   "band_30N_60N": [
+    0.0022,
+    0.0195,
+    0.0761,
+    0.2951,
+    0.8076,
+    1.5969,
+    2.5522,
+    3.8162,
+    5.8765,
+    6.5372
+   ]
+  },
+  "surface_pressure_hpa": {
+   "globe": 987.98,
+   "within_30_degrees": 997.51,
+   "band_30N_60N": 970.22
+  },
+  "vapour_column_kg_m2": {
+   "globe": 26.99,
+   "land": 22.09,
+   "sea": 28.98,
+   "90S-60S": 4.63,
+   "60S-30S": 16.77,
+   "30S-0": 38.36,
+   "0-30N": 43.07,
+   "30N-60N": 18.58,
+   "60N-90N": 8.55
+  },
+  "surface_temperature_k": {
+   "globe": 287.55,
+   "land": 281.52,
+   "sea": 289.99,
+   "90S-60S": 251.19,
+   "60S-30S": 284.92,
+   "30S-0": 298.27,
+   "0-30N": 299.47,
+   "30N-60N": 284.31,
+   "60N-90N": 259.34
+  },
+  "ranges": {
+   "air_temperature_k": [
+    182.34,
+    319.53
+   ],
+   "surface_temperature_k": [
+    166.24,
+    321.75
+   ],
+   "surface_pressure_hpa": [
+    579.42,
+    1085.76
+   ],
+   "greatest_specific_humidity_g_kg": 25.36,
+   "top_level_temperature_k": [
+    182.34,
+    258.93
+   ]
+  }
+ },
+ "second_run": {
+  "what": "the Betts-Miller run with mixing 2.1 per e-folding at RH_BM 0.83 on 120 records, 245,760 columns, without the checks: the shares hold where each stands within 2.5 W/m2 of the Kuo run's",
+  "both": {
+   "scheme_share": [
+    -2.16,
+    -2.01
+   ],
+   "state_share": [
+    -11.16,
+    -10.95
+   ],
+   "copy_less_reference": [
+    -2.16,
+    -2.01
+   ],
+   "holds": true
+  },
+  "all_records": {
+   "clear_outgoing": {
+    "globe": 253.89,
+    "land": 248.27,
+    "sea": 256.16,
+    "90S-60S": 191.86,
+    "60S-30S": 247.07,
+    "30S-0": 274.05,
+    "0-30N": 274.76,
+    "30N-60N": 248.47,
+    "60N-90N": 204.05
+   },
+   "outgoing": {
+    "globe": 231.09,
+    "land": 230.41,
+    "sea": 231.36,
+    "90S-60S": 178.97,
+    "60S-30S": 221.12,
+    "30S-0": 251.5,
+    "0-30N": 249.49,
+    "30N-60N": 226.48,
+    "60N-90N": 187.22
+   },
+   "cloud_longwave_effect": {
+    "globe": 22.8,
+    "land": 17.87,
+    "sea": 24.8,
+    "90S-60S": 12.89,
+    "60S-30S": 25.95,
+    "30S-0": 22.54,
+    "0-30N": 25.28,
+    "30N-60N": 21.99,
+    "60N-90N": 16.83
+   },
+   "vapour_column": {
+    "globe": 28.39,
+    "land": 21.81,
+    "sea": 31.05,
+    "90S-60S": 5.21,
+    "60S-30S": 19.7,
+    "30S-0": 40.26,
+    "0-30N": 43.09,
+    "30N-60N": 20.09,
+    "60N-90N": 8.64
+   },
+   "surface_temperature": {
+    "globe": 288.26,
+    "land": 283.91,
+    "sea": 290.03,
+    "90S-60S": 252.49,
+    "60S-30S": 285.1,
+    "30S-0": 299.33,
+    "0-30N": 300.79,
+    "30N-60N": 284.52,
+    "60N-90N": 259.25
+   },
+   "clear_net_surface": {
+    "globe": -81.39,
+    "land": -92.03,
+    "sea": -77.08,
+    "90S-60S": -81.66,
+    "60S-30S": -89.87,
+    "30S-0": -74.33,
+    "0-30N": -71.4,
+    "30N-60N": -93.24,
+    "60N-90N": -78.0
+   },
+   "clear_outgoing_by_year": [
+    253.73,
+    253.82,
+    254.19,
+    253.88,
+    253.74,
+    253.8,
+    253.99,
+    253.88,
+    253.87,
+    253.93
+   ],
+   "clear_outgoing_yearly_spread": 0.134
+  },
+  "copy_against_the_records": {
+   "code_104": {
+    "globe": 253.89,
+    "land": 248.3,
+    "sea": 256.16,
+    "90S-60S": 191.77,
+    "60S-30S": 247.06,
+    "30S-0": 274.05,
+    "0-30N": 274.77,
+    "30N-60N": 248.52,
+    "60N-90N": 204.14
+   },
+   "copy": {
+    "globe": 253.89,
+    "land": 248.36,
+    "sea": 256.13,
+    "90S-60S": 191.82,
+    "60S-30S": 247.03,
+    "30S-0": 274.08,
+    "0-30N": 274.83,
+    "30N-60N": 248.42,
+    "60N-90N": 204.04
+   },
+   "mismatch_records_less_copy": {
+    "globe": 0.01,
+    "land": -0.06,
+    "sea": 0.03,
+    "90S-60S": -0.05,
+    "60S-30S": 0.03,
+    "30S-0": -0.03,
+    "0-30N": -0.07,
+    "30N-60N": 0.1,
+    "60N-90N": 0.1
+   },
+   "mismatch_rms_by_column_record": 1.23
+  },
+  "the_days_sampling": {
+   "globe": -0.47,
+   "land": -1.62,
+   "sea": 0.0,
+   "90S-60S": -0.29,
+   "60S-30S": -0.09,
+   "30S-0": -0.27,
+   "0-30N": -0.76,
+   "30N-60N": -0.92,
+   "60N-90N": -0.03
+  },
+  "sample": {
+   "records": 120,
+   "columns": 245760,
+   "seconds_a_column": 0.014,
+   "wall_s": 228.97,
+   "processes": 16,
+   "what": "every column of every thirtieth record: in year y the records y-5, y+25, ..., 12 a year"
+  },
+  "shares": {
+   "code_104_all_records": 253.89,
+   "code_104_on_the_sample": {
+    "globe": 253.9,
+    "land": 248.41,
+    "sea": 256.12,
+    "90S-60S": 191.48,
+    "60S-30S": 246.96,
+    "30S-0": 274.1,
+    "0-30N": 274.8,
+    "30N-60N": 248.64,
+    "60N-90N": 204.08
+   },
+   "copy_on_the_sample": {
+    "globe": 253.89,
+    "land": 248.47,
+    "sea": 256.09,
+    "90S-60S": 191.52,
+    "60S-30S": 246.95,
+    "30S-0": 274.12,
+    "0-30N": 274.86,
+    "30N-60N": 248.55,
+    "60N-90N": 203.98
+   },
+   "reference_on_the_sample": {
+    "globe": 255.9,
+    "land": 250.16,
+    "sea": 258.23,
+    "90S-60S": 190.74,
+    "60S-30S": 249.22,
+    "30S-0": 276.58,
+    "0-30N": 277.71,
+    "30N-60N": 250.39,
+    "60N-90N": 203.75
+   },
+   "scheme_share": {
+    "globe": -2.01,
+    "land": -1.75,
+    "sea": -2.11,
+    "90S-60S": 0.73,
+    "60S-30S": -2.25,
+    "30S-0": -2.48,
+    "0-30N": -2.91,
+    "30N-60N": -1.75,
+    "60N-90N": 0.33
+   },
+   "scheme_share_parts": {
+    "records_less_copy": {
+     "globe": 0.01,
+     "land": -0.06,
+     "sea": 0.03,
+     "90S-60S": -0.05,
+     "60S-30S": 0.02,
+     "30S-0": -0.02,
+     "0-30N": -0.06,
+     "30N-60N": 0.09,
+     "60N-90N": 0.1
+    },
+    "copy_less_reference": {
+     "globe": -2.01,
+     "land": -1.69,
+     "sea": -2.14,
+     "90S-60S": 0.78,
+     "60S-30S": -2.27,
+     "30S-0": -2.46,
+     "0-30N": -2.85,
+     "30N-60N": -1.83,
+     "60N-90N": 0.23
+    }
+   },
+   "scheme_share_by_year": [
+    -1.97,
+    -2.0,
+    -2.02,
+    -1.98,
+    -2.06,
+    -2.04,
+    -1.99,
+    -1.99,
+    -2.0,
+    -2.0
+   ],
+   "scheme_share_yearly_spread": 0.027,
+   "copy_less_reference_by_year": [
+    -1.99,
+    -2.0,
+    -2.02,
+    -2.0,
+    -2.06,
+    -2.04,
+    -2.01,
+    -2.0,
+    -2.0,
+    -2.0
+   ],
+   "scheme_share_by_column": {
+    "root_mean_square_about_the_mean": 2.45,
+    "fifth_and_ninety_fifth_percentile": [
+     -5.22,
+     3.4
+    ]
+   },
+   "scheme_share_by_row": [
+    1.32,
+    1.29,
+    1.15,
+    0.13,
+    -0.51,
+    -1.2,
+    -1.55,
+    -1.5,
+    -1.94,
+    -1.86,
+    -2.14,
+    -2.55,
+    -2.82,
+    -3.01,
+    -3.08,
+    -3.07,
+    -2.98,
+    -2.73,
+    -2.32,
+    -2.15,
+    -2.2,
+    -2.47,
+    -2.78,
+    -2.71,
+    -2.3,
+    -1.78,
+    -0.92,
+    0.32,
+    1.33,
+    1.02,
+    0.17,
+    0.69
+   ],
+   "reference_by_row": [
+    187.08,
+    189.43,
+    195.92,
+    205.27,
+    215.34,
+    225.89,
+    234.5,
+    242.91,
+    252.53,
+    261.27,
+    270.39,
+    278.72,
+    281.52,
+    279.05,
+    275.48,
+    274.11,
+    274.87,
+    277.03,
+    278.11,
+    277.88,
+    275.01,
+    268.08,
+    259.58,
+    251.11,
+    242.15,
+    233.97,
+    226.5,
+    215.54,
+    197.9,
+    173.11,
+    153.16,
+    155.31
+   ],
+   "observed": {
+    "cloud_free_scenes": 268.1,
+    "every_column": 266.85
+   },
+   "shortfall_against_cloud_free": -14.21,
+   "shortfall_against_every_column": -12.96,
+   "sample_less_all_records": 0.01,
+   "state_share": -10.95,
+   "closure": {
+    "terms": {
+     "cloud_free_sampling": -1.25,
+     "all_records_less_sample": -0.01,
+     "scheme_share": -2.01,
+     "state_share": -10.95
+    },
+    "sum": -14.21,
+    "shortfall": -14.21
+   }
+  },
+  "column_and_layers": {
+   "net_surface": {
+    "code_102": {
+     "globe": -81.32,
+     "land": -92.02,
+     "sea": -76.98,
+     "90S-60S": -81.47,
+     "60S-30S": -89.94,
+     "30S-0": -74.37,
+     "0-30N": -71.35,
+     "30N-60N": -92.93,
+     "60N-90N": -77.83
+    },
+    "copy": {
+     "globe": -80.87,
+     "land": -90.97,
+     "sea": -76.77,
+     "90S-60S": -80.89,
+     "60S-30S": -89.67,
+     "30S-0": -73.97,
+     "0-30N": -70.69,
+     "30N-60N": -92.47,
+     "60N-90N": -77.56
+    },
+    "reference": {
+     "globe": -86.31,
+     "land": -88.73,
+     "sea": -85.33,
+     "90S-60S": -77.08,
+     "60S-30S": -94.34,
+     "30S-0": -83.55,
+     "0-30N": -81.12,
+     "30N-60N": -93.59,
+     "60N-90N": -75.07
+    }
+   },
+   "surface_downward": {
+    "copy": 315.79,
+    "reference": 310.15
+   },
+   "air_column_convergence": {
+    "what": "net flux at the top less net flux at the surface, W/m2; negative cools the air",
+    "plasim_by_codes_104_and_102": {
+     "globe": -172.58,
+     "land": -156.39,
+     "sea": -179.14,
+     "90S-60S": -110.01,
+     "60S-30S": -157.03,
+     "30S-0": -199.73,
+     "0-30N": -203.45,
+     "30N-60N": -155.71,
+     "60N-90N": -126.25
+    },
+    "copy": {
+     "globe": -173.02,
+     "land": -157.5,
+     "sea": -179.31,
+     "90S-60S": -110.63,
+     "60S-30S": -157.27,
+     "30S-0": -200.15,
+     "0-30N": -204.18,
+     "30N-60N": -156.08,
+     "60N-90N": -126.42
+    },
+    "reference": {
+     "globe": -169.59,
+     "land": -161.43,
+     "sea": -172.9,
+     "90S-60S": -113.66,
+     "60S-30S": -154.87,
+     "30S-0": -193.04,
+     "0-30N": -196.59,
+     "30N-60N": -156.79,
+     "60N-90N": -128.68
+    }
+   },
+   "layers_from_the_top": {
+    "sigma": [
+     0.038,
+     0.119,
+     0.211,
+     0.317,
+     0.437,
+     0.567,
+     0.699,
+     0.823,
+     0.924,
+     0.983
+    ],
+    "copy_convergence": [
+     -9.11,
+     -1.98,
+     -4.62,
+     -13.47,
+     -22.84,
+     -27.68,
+     -28.05,
+     -23.54,
+     -24.07,
+     -17.66
+    ],
+    "reference_convergence": [
+     -10.76,
+     -6.53,
+     -12.52,
+     -20.76,
+     -26.19,
+     -26.87,
+     -24.97,
+     -19.42,
+     -15.72,
+     -5.86
+    ],
+    "copy_less_reference": {
+     "globe": [
+      1.65,
+      4.55,
+      7.9,
+      7.29,
+      3.35,
+      -0.81,
+      -3.08,
+      -4.12,
+      -8.34,
+      -11.81
+     ],
+     "land": [
+      1.52,
+      3.6,
+      7.11,
+      6.85,
+      4.23,
+      1.1,
+      -1.61,
+      -4.78,
+      -9.2,
+      -4.89
+     ],
+     "sea": [
+      1.7,
+      4.93,
+      8.22,
+      7.46,
+      2.99,
+      -1.58,
+      -3.68,
+      -3.85,
+      -8.0,
+      -14.61
+     ],
+     "within_30_degrees": [
+      1.7,
+      4.96,
+      9.97,
+      8.8,
+      2.48,
+      -1.63,
+      -3.5,
+      -4.04,
+      -10.33,
+      -15.75
+     ],
+     "beyond_30_degrees": [
+      1.6,
+      4.19,
+      6.1,
+      5.97,
+      4.1,
+      -0.09,
+      -2.72,
+      -4.18,
+      -6.62,
+      -8.38
+     ]
+    }
+   },
+   "b18_signature": {
+    "lowest_two_layers": [
+     -11.81,
+     -8.34
+    ],
+    "layers_above_sigma_0_4": [
+     1.65,
+     4.55,
+     7.9,
+     7.29
+    ],
+    "holds": true
+   }
+  },
+  "state_on_the_sample": {
+   "sigma": [
+    0.038,
+    0.119,
+    0.211,
+    0.317,
+    0.437,
+    0.567,
+    0.699,
+    0.823,
+    0.924,
+    0.983
+   ],
+   "pressure_hpa": [
+    37.8,
+    117.7,
+    208.3,
+    313.0,
+    431.6,
+    560.0,
+    690.9,
+    813.5,
+    913.0,
+    971.5
+   ],
+   "temperature_k": {
+    "globe": [
+     215.25,
+     208.71,
+     221.95,
+     237.94,
+     252.34,
+     264.22,
+     272.2,
+     278.06,
+     283.42,
+     286.55
+    ],
+    "within_30_degrees": [
+     211.73,
+     206.07,
+     225.67,
+     246.64,
+     261.29,
+     273.3,
+     281.14,
+     287.18,
+     293.1,
+     297.67
+    ],
+    "band_30N_60N": [
+     217.48,
+     211.57,
+     220.96,
+     234.11,
+     248.2,
+     259.97,
+     268.11,
+     274.25,
+     279.76,
+     282.98
+    ]
+   },
+   "specific_humidity_g_kg": {
+    "globe": [
+     0.0023,
+     0.0167,
+     0.0817,
+     0.4101,
+     1.1858,
+     2.2844,
+     4.1122,
+     6.2031,
+     8.3726,
+     9.2018
+    ],
+    "within_30_degrees": [
+     0.003,
+     0.0159,
+     0.1134,
+     0.6454,
+     1.7787,
+     3.2493,
+     6.0064,
+     9.0673,
+     12.2764,
+     13.5678
+    ],
+    "band_30N_60N": [
+     0.0021,
+     0.0174,
+     0.0649,
+     0.2692,
+     0.8525,
+     1.784,
+     3.0398,
+     4.4919,
+     5.9021,
+     6.4565
+    ]
+   },
+   "surface_pressure_hpa": {
+    "globe": 987.98,
+    "within_30_degrees": 997.73,
+    "band_30N_60N": 969.64
+   },
+   "vapour_column_kg_m2": {
+    "globe": 28.41,
+    "land": 21.85,
+    "sea": 31.07,
+    "90S-60S": 5.16,
+    "60S-30S": 19.68,
+    "30S-0": 40.2,
+    "0-30N": 43.13,
+    "30N-60N": 20.26,
+    "60N-90N": 8.67
+   },
+   "surface_temperature_k": {
+    "globe": 287.91,
+    "land": 282.72,
+    "sea": 290.01,
+    "90S-60S": 252.1,
+    "60S-30S": 285.0,
+    "30S-0": 299.05,
+    "0-30N": 300.16,
+    "30N-60N": 284.06,
+    "60N-90N": 259.19
+   },
+   "ranges": {
+    "air_temperature_k": [
+     181.5,
+     320.93
+    ],
+    "surface_temperature_k": [
+     171.39,
+     322.67
+    ],
+    "surface_pressure_hpa": [
+     576.82,
+     1086.6
+    ],
+    "greatest_specific_humidity_g_kg": 22.21,
+    "top_level_temperature_k": [
+     188.58,
+     256.84
+    ]
+   }
+  }
+ },
+ "verdict": {
+  "kuo": {
+   "shortfall": -13.39,
+   "scheme_share": -2.16,
+   "state_share": -11.16,
+   "band": 2.5,
+   "assigned_to": "the state",
+   "provisional": false,
+   "mismatch_globe": -0.01,
+   "mismatch_largest_band": 0.09
+  },
+  "betts_miller": {
+   "shortfall": -12.96,
+   "scheme_share": -2.01,
+   "state_share": -10.95,
+   "band": 2.5,
+   "assigned_to": "the state",
+   "provisional": false,
+   "mismatch_globe": 0.01,
+   "mismatch_largest_band": 0.1
+  },
+  "kuo_with_the_power_layout": {
+   "shortfall": -13.39,
+   "scheme_share": -3.33,
+   "state_share": -9.99,
+   "band": 2.5,
+   "assigned_to": "both",
+   "provisional": false,
+   "mismatch_globe": -0.01,
+   "mismatch_largest_band": 0.09
+  },
+  "reading": "by the rules' lay-out the scheme's share, -2.16 W/m2, lies within the band and the state's share, -11.16 W/m2, beyond it: the shortfall is the state's. Under the power lay-out, which the mapping test supports, the scheme's share is -3.33 W/m2 and the state's -9.99 W/m2: both, the state holding three quarters. The mismatch is -0.01 W/m2 in the global mean and 0.09 W/m2 at most in a band, so neither verdict is provisional by the rules; the Betts-Miller run gives -2.01 and -10.95 W/m2"
+ },
+ "summary": {
+  "by_latitude": "Kuo, years 6 to 15, every record. The clear sky sends 253.46 W/m2 to space in the global mean, with 0.15 W/m2 of yearly spread: 189.63, 247.60, 273.32, 272.51, 250.28 and 202.97 W/m2 in the six bands from 90S-60S to 60N-90N, 246.63 over land and 256.23 over sea. The all-sky values are 232.19 in the mean and 178.11, 223.47, 252.67, 246.92, 231.27 and 187.56 W/m2; the vapour column 26.97 in the mean and 4.68, 16.82, 38.40, 42.99, 18.48 and 8.48 kg/m2; the surface 287.86 in the mean and 251.64, 285.03, 298.50, 300.01, 284.80 and 259.08 K. No published zonal mean of CERES's clear sky entered.",
+  "the_copy": "The off-line copy of lwr with ozone reproduces code 104 on every record but each year's last within 0.01 W/m2 in the global mean, within 0.09 W/m2 in each band, and with a root mean square of 1.26 W/m2 by column and record; with the same record's humidity the root mean square is 6.76 W/m2, which confirms that record k+1 holds the humidity of record k's step. Its net surface infrared stands 0.41 W/m2 from code 102 (-84.83 against -85.24 W/m2, root mean square 3.78), the mark of the lowest layers' temperature at the step. Without ozone the vectorised copy returns the lab's single-column copy within 7e-13 W/m2 on 200 random columns.",
+  "the_days_sampling": "The records' one step a day lowers code 104 by 0.45 W/m2 in the global mean through the surface: -1.55 W/m2 over land, where the step's surface stands 1.19 K below the mean of the 48 hours about it, and 0.00 over the files' sea; by band -0.31, -0.11, -0.24, -0.62, -1.01 and -0.01 W/m2; by column from -13.0 to +7.5 W/m2, 28 % of the columns beyond 1 W/m2. Over land the effect follows the local hour: -2.4 to -4.8 W/m2 between 0 and 100 E, in night and early morning, and +1.4 to +4.4 W/m2 between 200 and 265 E, in the afternoon. The reference gives -0.55 W/m2 on the checks' records. The air's part, read from the records less the copy over land by longitude, runs from -0.8 to +1.0 W/m2 and comes to -0.01 W/m2 in the global mean.",
+  "shares": "On 737,280 columns the reference reads 255.69 W/m2 where PlaSim reads 253.53 W/m2: the scheme's share is -2.16 W/m2, with a yearly spread of 0.02 W/m2 and a root mean square of 2.52 W/m2 by column (5th and 95th percentiles -5.31 and +3.33). By band it is +0.66, -2.50, -2.60, -3.16, -1.80 and +0.25 W/m2, -1.47 over land and -2.44 over sea. The state's share is -11.16 W/m2, and the shortfall closes: 253.46 - 268.1 = -14.64 = -1.25 (cloud-free scenes) - 0.06 (the sample) - 2.16 - 11.16 W/m2. With the humidity inside each layer as a power of pressure the reference reads 1.17 W/m2 higher, 256.86 W/m2, so the scheme's share becomes -3.33 W/m2 (+0.30, -3.26, -4.22, -4.93, -2.67, -0.24 by band) and the state's -9.99 W/m2. The scheme therefore holds 16 to 25 % of the 13.39 W/m2 against the every-column value.",
+  "inside_the_states_share": "On the checks' 60 records: the day's sampling -0.55 W/m2; the vapour's excess, the whole column scaled by 24.9/26.97, -1.54 W/m2 (the copy -1.62); the top, the model's single layer above sigma 0.076 against a standard stratosphere with the same ozone, -2.15 W/m2; the gases the reference lacks, +4.88 W/m2 on the tool's Earth column. These sum to +0.64 W/m2, so -10.6 W/m2 under the power lay-out, -11.8 W/m2 under the even one, remain for the model's temperature, the vapour's distribution by height and place, and the errors of the reference and of the observed value, undivided here. As a sensitivity, half the humidity of the three layers between sigma 0.076 and 0.374 raises the reference by 3.54 W/m2 and the copy by 4.17 W/m2.",
+  "layers": "By layer the copy and the reference part as B18 found on the Moon. From the ground upward PlaSim cools its layers 11.2, 7.5, 4.2, 3.2 and 0.8 W/m2 more than the reference and then 3.1, 7.0, 8.9, 5.2 and 1.8 W/m2 less (power lay-out, the checks' records; the even lay-out on the whole sample gives 11.1, 7.6, 4.4, 3.2 and 0.8 more, then 2.9, 6.5, 8.3, 4.9 and 1.8 less): 27 W/m2 of cooling too much below sigma 0.5 and 24 to 26 W/m2 too little above. The lowest layer cools 13.9 W/m2 too much over sea and 4.6 W/m2 over land, where the Moon gave 16 and 6. By the records themselves the whole air column loses 168.27 W/m2 where the reference loses 166.03 W/m2, and the net surface infrared reads -85.26 against -89.66 W/m2, a surface term inside the reference's own 2.6 to 5.4 W/m2 against line-by-line.",
+  "second_run": "The Betts-Miller run with mixing 2.1 at RH_BM 0.83 reads 253.89 W/m2 by its records; its shares are -2.01 and -10.95 W/m2, 0.15 and 0.21 W/m2 from the Kuo run's, its layers read -11.8 and -8.3 W/m2 at the ground and +7.9 W/m2 at sigma 0.21, and the day's sampling is -0.47 W/m2."
+ },
+ "limits": [
+  "one realization of each run at T21 on ten levels, with the sea's surface at the files'",
+  "the air temperature at a record's step is a 48-hour mean; the records less the copy measure the mismatch, -0.01 W/m2 in the global mean, 0.09 W/m2 at most in a band and 1.26 W/m2 root mean square by column and record, and the lowest layers' daily cycle over land stays in it",
+  "the reference lays a ten-level state out inside each layer by a rule. The two rules read differ by 1.17 W/m2 in the global mean; the tool's own Earth column, a moist adiabat with a smooth humidity, picks the power rule, and the model's true distribution inside a layer is unknown",
+  "the reference is a calculation from HITRAN lines and MT_CKD 4.3. Its correlated-k scheme stood within 1.24 W/m2 of its own line-by-line at the top on six columns without ozone and 2.6 to 5.4 W/m2 low at the surface of the moist ones; its ozone band was checked in the tool's record alone",
+  "the observed value is a global mean for cloud-free scenes of July 2005 to June 2015 beside a model at 400 ppm of CO2; the paper's Table 5 gives 266.3 W/m2 before its net-flux constraint and 265.4 W/m2 for the earlier edition, so the value itself spans 2.7 W/m2 between editions; the 1.25 W/m2 for every column is a global figure the paper takes from Kato et al. (2013), unread here",
+  "the gases' term comes from one column at 290 K, and the standard stratosphere's base values in the top's check are recalled from the U.S. Standard Atmosphere 1976, unread here",
+  "the state's share stays undivided between temperature and humidity, since no observed profile was read",
+  "the by-layer terms rest on the copy; the runs wrote no heating by process, and the records check the copy at the top and at the surface",
+  "the second run was read on a third of the sample without the checks; no zonal mean of the observed clear sky entered"
+ ],
+ "noticed": [
+  "code 133 of record k+1 holds the humidity of the step after record k's in these runs, whose yearly segments start on a multiple of 48 steps: the copy with it returns code 104 with a root mean square of 1.26 W/m2 against 6.76 W/m2 with the record's own humidity [code; calc]",
+  "the lunar comparison behind B18 laid its reference column out by Terluna's gcm_column_levels, which carries the humidity to the half levels along straight lines in ln p, after which each reference layer takes the mean of its two levels. On the tool's Earth column that lay-out holds 3 to 10 % more vapour than the ten-level state and reads the outgoing infrared 3.2, 5.9, 9.0 and 12.5 W/m2 low at 260, 275, 288 and 300 K, with errors of the net flux up to 20 W/m2 in the upper air and under 0.8 W/m2 at the ground. B18's lunar numbers by layer and the corrections fitted from them stand on that lay-out; what it moves on the Moon is unread [code; calc; int]",
+  "the lab's python/climate/gcm/plasim_longwave.py imports that routine and a second one from Terluna's climate/crm package (gcm_heating, ring_radiation), which the lab lacks, so the fit that lab/design/regeneration.md names cannot run in the lab as it stands; the copy in it lacks ozone [code]",
+  "the lab's cache of the reference tool holds no correlated-k table; this reading took the table Terluna built, whose key the lab's code computes from the lab's inputs [code]",
+  "mko3 counts the year as 17,532 steps (the sidereal year over the step, plasim.f90 line 1369) while each yearly segment runs 17,520, so the synthetic ozone's season moves six hours a year against the segments [code]",
+  "the correlated-k scheme reads the surface's downward flux 2.6 to 5.4 W/m2 below its line-by-line on the moist columns laid on 25 layers, beyond the 0.8 to 2.9 W/m2 of the tool's record [calc]",
+  "on the sample the model's layer at sigma 0.21 (208 hPa) holds 0.107 g/kg of vapour in the global mean and 0.158 g/kg within 30 degrees of the equator at 228.1 K, and the layer at sigma 0.32 holds 0.51 and 0.84 g/kg; the Betts-Miller run holds 0.082 and 0.41 g/kg in the global mean. No observed profile stands beside them here [calc]",
+  "the sample's coldest surface reads 166.2 K at a record's step, from code 107 [calc]"
+ ],
+ "what_follows": [
+  "The clear sky's infrared deficit that the fitted cloud offsets (section 19) is the state's for three quarters or more: of 13.4 W/m2 against the every-column value the longwave scheme holds 2.2 to 3.3 W/m2 at the top, on either convection scheme. A repair of the scheme's outgoing flux alone would leave 10 to 11 W/m2 [calc; int]",
+  "B18's sign and vertical signature hold on Earth with the Moon's sizes: Sasamori's scheme with TH2OC 0.024 cools the lowest two layers 11.2 and 7.5 W/m2 too much and the layers above sigma 0.4 by 1.8 to 8.9 W/m2 too little, 26 to 27 W/m2 of cooling moved downward, eight to twelve times the scheme's share at the top. The state that holds the deficit, the temperature and the vapour aloft, forms under that cooling, and each convection setting was fitted under it [calc; int]",
+  "NLWCORR's lunar table belongs to lunar columns and to a reference lay-out that reads low on a known column; a correction for Earth takes its own fit, for which this record's sample holds the terms by layer over land and over sea [int]",
+  "The order of the two repairs can be tested by one run: whether the corrected cooling moves the state's share. Until it is read, a reference humidity fitted on Earth calibrates the cloud against a clear sky whose deficit lies mostly in the model's upper air [int; prop]"
+ ],
+ "proposed_next": [
+  {
+   "step": "a correction by height fitted on Earth's ten levels from this record's sample, the copy less the reference by layer over land and over sea under the power lay-out, written as lwcorr.dat; a two-step copy to set the patch beside the off-line copy; then the fixed-sea Kuo run of fifteen years with NLWCORR 1",
+   "cost": "the fit: a reference pass of the sample on eight sublayers, about 42 minutes on 16 processes, or the checks' 60 records as they stand; the run: 26 minutes alone at the sizing's 104 s a year, 47 minutes inside a batch, 7.4 GB",
+   "why": "it shows how far the corrected cooling moves the upper air's temperature and vapour, the clear sky's 253.5 W/m2, the cloud's effects and the sea's 7.0 W/m2 of uptake, and so whether a convection setting fitted before the repair would stand after it. On the Moon the correction cooled the top two levels by 7 to 11 K and raised the high cloud from 20 to 46 % of the sky (B18); the Earth run reads whether PlaSim's cloud answers alike under an observed sea"
+  },
+  {
+   "step": "the state's share divided: a reanalysis's monthly zonal means of temperature and humidity on pressure levels, laid on the model's ten levels and passed through the same reference and lay-out",
+   "cost": "a download of a gridded dataset after a rights review, at the author's word; no model run; minutes of reference passes",
+   "why": "it tells how much of the 10.6 W/m2 belongs to the model's upper-air vapour, to its temperature and to the reference against the observed sky, and it tests the reference against CERES on an observed state"
+  },
+  {
+   "step": "the lunar comparison behind B18 read again under the power lay-out",
+   "cost": "a reference pass of about 2,100 columns, under a minute, once lunar columns with their heating are at hand: Terluna's run stays in Terluna, and the lab holds lunar runs of its own",
+   "why": "it tells whether B18's lunar numbers by layer and the tables fitted from them move with the lay-out"
+  },
+  {
+   "step": "the clear-sky codes as interval means, as section 19 proposed",
+   "cost": "as section 19 sized it",
+   "why": "this reading sizes the longwave part of the one-step sampling at -0.45 W/m2 in the global mean and up to 13 W/m2 by column"
+  }
+ ],
+ "proposed_defect_text": {
+  "note": "notes/defect_log.md is unchanged; these are proposed texts for the lead session, numbers left open",
+  "entries": [
+   {
+    "where": "B18, as evidence on Earth",
+    "title": "PlaSim on Earth: Sasamori's longwave by height against the correlated-k model",
+    "text": "On the fixed-sea Earth control (ten levels, T21, 400 ppm of CO2, TH2OC 0.024, NLWCORR 0) an off-line copy of lwr with ozone, which returns the run's clear-sky outgoing infrared within 0.01 W/m2 in the global mean, was set against the correlated-k model on 737,280 columns of years 6 to 15, the reference holding each layer's vapour and ozone and the model's surface emissivity. PlaSim cools the lowest two layers 11.2 and 7.5 W/m2 too much and the layers above sigma 0.4 by 1.8 to 8.9 W/m2 too little, 26 to 27 W/m2 of cooling placed too low; the lowest layer reads -13.9 W/m2 over sea and -4.6 W/m2 over land. The outgoing infrared stands 2.2 W/m2 below the reference with the humidity even inside each layer and 3.3 W/m2 below with the humidity as a power of pressure, the lay-out that returns a finely layered column within 0.64 W/m2. A Betts-Miller run reads alike. B18's sign and vertical signature therefore hold on Earth; the lunar table of NLWCORR belongs to lunar columns. Evidence: lab/validation/earth_clear_sky_infrared.json."
+   },
+   {
+    "where": "part (b), beside B18, in place of the text the fixed-sea record proposed",
+    "title": "PlaSim on Earth: the clear sky's outgoing infrared under an observed sea",
+    "text": "With the sea surface temperature and the sea ice at the control's files the model's clear sky sends 253.1 to 255.0 W/m2 to space across nine runs against 268.1 W/m2 in CERES EBAF Ed4.0, whose cloud-free scenes read 1.25 W/m2 above an every-column value. Read against the correlated-k model on the Kuo run's own columns, the 13.4 W/m2 against the every-column value divide into 2.2 to 3.3 W/m2 for the longwave scheme at the top and 10.0 to 11.2 W/m2 for the state as the reference reads it. Inside the state's share the one step a day of the clear-sky records holds -0.55 W/m2, the vapour column's excess of 2.1 kg/m2 -1.54 W/m2, the single layer above sigma 0.076 -2.15 W/m2 and the methane and nitrous oxide that both codes lack +4.88 W/m2; about 10.6 W/m2 remain for the model's temperature and the vapour's distribution, undivided. Candidates named, unread: the vapour of the layers above sigma 0.4, which the model holds at saturation over liquid (B20), and the scheme's misplaced cooling (B18). Evidence: lab/validation/earth_clear_sky_infrared.json."
+   },
+   {
+    "where": "part (c), the analyses, beside C20",
+    "title": "Longwave comparisons: the reference column's lay-out of a GCM layer's humidity",
+    "text": "The lunar comparison behind B18 built its reference column with gcm_column_levels (Terluna, climate/crm/gcm_heating.py), which carries temperature and humidity to the half levels along straight lines in ln p; the reference then gives each layer the mean of its two levels, so the layers' vapour departs from the model's. On the reference tool's Earth column that lay-out holds 3 to 10 % more vapour than the ten-level state and reads the outgoing infrared 3.2 to 12.5 W/m2 low between 260 and 300 K, with net-flux errors up to 20 W/m2 in the upper air; a lay-out that keeps each layer's mean and lets the humidity follow a power of pressure inside it returns the fine column within 0.64 W/m2. The effect on the Moon's columns, on B18's numbers by layer and on the fitted tables is unread. The lab's plasim_longwave.py imports the routine from a package the lab lacks. Repair proposed: the power lay-out in the lab's fit, and the lunar comparison read again. Evidence: lab/validation/earth_clear_sky_infrared.json, `checks.ten_levels_on_a_known_column`."
+   }
+  ]
+ },
+ "raw_output": {
+  "where": "agents/fixed_sea_runs/runs/<name> on the compute machine, read in place and unchanged; this reading's reductions, reference passes and logs in agents/clear_sky_infrared/out and logs there (about 1 GB)",
+  "only_copy": true
+ },
+ "full_record": {
+  "where": "agents/clear_sky_infrared/ on the research drive: scripts/, summary.json, the mapping test and the line-by-line check, logs/ and state.txt; source_read/ holds the build's three source files as read, outside Git",
+  "summary_sha256": "6b96e2857c689ff1639af3577dfef25ad440883253c1b96aca6eff56e2182bc0"
+ }
+}

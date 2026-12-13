@@ -1,6 +1,7 @@
 """The derived quantities: world_spec.md's table, the paper's data, and comparisons with Terluna's records where its
 research drive is at hand."""
 import json
+import math
 import re
 import warnings
 
@@ -48,10 +49,85 @@ def test_the_moons_planet_record():
 
 def test_exoplasims_calendar_on_the_moon():
     cal = derive.calendar(MOON, EXOPLASIM)
-    assert {k: v for k, v in cal.items() if k not in ('model_day_s', 'stepped_model_day_s')} == dict(
+    clocks = ('sidereal_day_s', 'dynamics_step_s', 'dynamics_step_departure', 'damping_time_factor',
+              'damping_time_departure')
+    assert {k: v for k, v in cal.items() if k not in ('model_day_s', 'stepped_model_day_s') + clocks} == dict(
         rotationperiod=27.321661, n_days_per_year=12, step_s=1800.0, steps_per_model_day=1430, steps_per_mean=143,
         run_steps_per_year=17160, means_per_year=120, whole_means=True)
     assert cal['stepped_model_day_s'] == 1430 * 1800.0
+    # PlaSim's own step of the dynamics, 2 pi/1430 of a rotation of 27.32 days (defect log A14)
+    assert cal['sidereal_day_s'] == 86400.0 / (1.0 / 27.321661) and cal['sidereal_day_s'] == pytest.approx(2360591.51)
+    assert cal['dynamics_step_s'] == pytest.approx(1650.763, abs=5e-4)
+    assert cal['dynamics_step_departure'] == pytest.approx(1650.763 / 1800.0 - 1.0, abs=1e-6)
+
+
+def test_plasims_own_step_of_the_dynamics_departs_from_the_physics_step_by_the_world():
+    """PlaSim's dynamics advance sidereal_day/ntspd seconds a step (defect log A14): on Earth's 24-hour path the
+    sidereal day is 364/365 of 86,400 s over 48 steps, 0.274% short of the physics' 1,800 s; on the Moon 8.29% short,
+    nearly the sidereal day's 1/12 shortfall from the solar day; and on Mars 0.50% long, where ntspd rounds the 49.39
+    steps of the 1.0289-day solar day down to 49. At rotations of 1.5 and 2 days the rounding cancels the shortfall.
+    The planet record carries the share for the registry's A14."""
+    earth, moon, mars = (derive.calendar(w, EXOPLASIM) for w in (EARTH, MOON, MARS))
+    assert earth['sidereal_day_s'] == 86400.0 * 364 / 365 and earth['steps_per_model_day'] == 48
+    assert earth['dynamics_step_departure'] == pytest.approx(-1.0 / 365, rel=1e-12)
+    assert moon['dynamics_step_departure'] == pytest.approx(-0.082909, abs=1e-6)
+    assert (mars['steps_per_model_day'], round(mars['model_day_s'] / 1800.0, 2)) == (49, 49.39)
+    assert mars['dynamics_step_departure'] == pytest.approx(0.005016, abs=1e-6)
+    for period in (1.5, 2.0):
+        n = derive.days_per_year(period, 365.25)
+        steps = derive.steps_per_model_day(derive.model_day_days(period, n) * derive.DAY_S, 30.0)
+        assert derive.dynamics_step_departure(derive.plasim_sidereal_day_s(period, n), steps, 1800.0) == \
+            pytest.approx(0.0, abs=1e-12)
+    record = derive.planet(MOON, OPEN_MOON, exoplasim=EXOPLASIM)
+    assert record['exoplasim_dynamics_step_departure'] == moon['dynamics_step_departure']
+    assert 'exoplasim_dynamics_step_departure' not in derive.planet(MOON, OPEN_MOON)
+
+
+def test_a_damping_time_acts_over_its_stated_length_times_the_sidereal_day_in_24_hour_days():
+    """PlaSim turns a damping time into a rate of its scaled time with the 24-hour day, while that time runs on the
+    sidereal day (defect log A15), so a stated time acts over sidereal_day/86,400 s of its length: 364/365 on Earth's
+    24-hour path, 0.27% short; the rotation period in days elsewhere, 1.0260 on Mars, 2.6% long, and 27.32 on the
+    Moon. The factor day_24hr/sidereal_day, 0.0366 on the Moon, turns PlaSim's rate into the stated time's, and the
+    planet record carries the departure for the registry's A15."""
+    earth, moon, mars = (derive.calendar(w, EXOPLASIM) for w in (EARTH, MOON, MARS))
+    assert earth['damping_time_factor'] == pytest.approx(365 / 364, rel=1e-15)
+    assert earth['damping_time_departure'] == pytest.approx(-1 / 365, rel=1e-12)
+    assert moon['damping_time_factor'] == pytest.approx(0.0366010, abs=5e-8)
+    assert moon['damping_time_departure'] == pytest.approx(27.321661 - 1.0, rel=1e-12)
+    assert mars['damping_time_factor'] == pytest.approx(0.974702, abs=5e-7)
+    assert mars['damping_time_departure'] == pytest.approx(0.025954, abs=5e-7)
+    for cal in (earth, moon, mars):
+        assert cal['damping_time_factor'] == 86400.0 / cal['sidereal_day_s']
+        assert (1.0 + cal['damping_time_departure']) * cal['damping_time_factor'] == pytest.approx(1.0, rel=1e-15)
+    # The diffusion's and the friction's stated days on the Moon, as PlaSim's conversion makes them act
+    acting = [round(days * (1.0 + moon['damping_time_departure']), 1) for days in (0.2, 1.1, 5.6, 0.1, 20.0, 100.0)]
+    assert acting == [5.5, 30.1, 153.0, 2.7, 546.4, 2732.2]
+    record = derive.planet(MOON, OPEN_MOON, exoplasim=EXOPLASIM)
+    assert record['exoplasim_damping_time_departure'] == moon['damping_time_departure']
+    assert 'exoplasim_damping_time_departure' not in derive.planet(MOON, OPEN_MOON)
+
+
+def test_the_lowest_levels_height_follows_the_scale_height_and_the_runs_level_set():
+    """The released ten put their lowest full level, sigma 0.9833, at 0.0168 scale heights: 142 m in Earth's air at
+    288 K and 882 m in the Open Moon's at 295 K (registry B31). On Terluna's values for the Open Moon's fifteen
+    levels it stands at sigma 0.99415, 307 m at the scenario's 52.4 km and 299 m at Terluna's 51 km."""
+    earth = derive.planet(EARTH, CONTROL, exoplasim=EXOPLASIM)
+    moon = derive.planet(MOON, OPEN_MOON, exoplasim=EXOPLASIM)
+    assert earth['scale_height_m'] == pytest.approx(8430.0, abs=0.5)
+    assert moon['scale_height_m'] == pytest.approx(52377.0, abs=0.5)
+    assert earth['exoplasim_lowest_level_m'] == pytest.approx(142.0, abs=0.5)
+    assert moon['exoplasim_lowest_level_m'] == pytest.approx(882.1, abs=0.5)
+    assert earth['exoplasim_lowest_level_m'] / earth['scale_height_m'] == pytest.approx(-math.log(0.9833), rel=1e-12)
+    fifteen = {**EXOPLASIM, 'levels': dict(scale_height_m=51000.0, upper=6, interfaces_m=[
+        15500.0, 11500.0, 9000.0, 7000.0, 5000.0, 3100.0, 1730.0, 600.0])}
+    on_fifteen = derive.planet(MOON, OPEN_MOON, exoplasim=fifteen)
+    assert on_fifteen['exoplasim_lowest_level_m'] == pytest.approx(307.3, abs=0.5)
+    assert derive.lowest_level_m(derive.levels(fifteen)['half_levels'], 51000.0) == pytest.approx(299.2, abs=0.5)
+    # A scenario whose temperature the fixpoint is to find states no scale height, and its record holds no height;
+    # neither does a record made without a run's settings.
+    settled = derive.planet(MARS, LIB.scenario('mars/breathable-1bar'), exoplasim=EXOPLASIM)
+    assert 'exoplasim_lowest_level_m' not in settled
+    assert 'exoplasim_lowest_level_m' not in derive.planet(MOON, OPEN_MOON)
 
 
 @pytest.mark.parametrize('timestep_min, steps', [(30.0, 1430), (50.0, 834), (25.0, 1728)])
@@ -176,6 +252,33 @@ def test_the_air_takes_each_gas_in_either_form():
     mixed = {k: v for k, v in OPEN_MOON['air'].items() if k != 'ar_per_n2'} | {'ar_mole_fraction': 0.00975}
     pressures = derive.partial_pressures_bar({**OPEN_MOON, 'air': mixed})
     assert pressures['pAr'] == pytest.approx(0.00975 * 1.2159) and sum(pressures.values()) == pytest.approx(1.2159)
+
+
+def test_the_airs_majority_gas_and_condensable_enter_the_planet_record():
+    """The majority gas is the dry gas of the largest mole fraction, and the condensable the scenario's own or
+    water where it states none: the Open Moon's air is nitrogen's with water, an air of 60% oxygen is oxygen's,
+    one of 95% CO2 is CO2's, and a scenario that states methane keeps it. The share of nitrogen and oxygen is
+    the sum of their mole fractions in the dry air: 0.9898 on the Open Moon, 0.9903 in Earth's control, and 0.60
+    in an air of 40% nitrogen, 20% oxygen and 39% CO2."""
+    record = derive.planet(MOON, OPEN_MOON)
+    assert (record['air_majority_gas'], record['air_condensable']) == ('N2', 'H2O') == \
+        (derive.majority_gas(OPEN_MOON), derive.condensable(OPEN_MOON))
+    fractions = derive.mole_fractions(OPEN_MOON)
+    assert record['air_n2_o2_share'] == derive.n2_o2_share(OPEN_MOON) == fractions['N2'] + fractions['O2']
+    assert record['air_n2_o2_share'] == pytest.approx(0.98985, abs=1e-5)
+    assert derive.n2_o2_share(CONTROL) == pytest.approx(0.99026, abs=1e-6)
+    forms = {k: v for k, v in OPEN_MOON['air'].items() if k not in ('o2_partial_pressure_pa', 'ar_per_n2')}
+    air = lambda **stated: {**OPEN_MOON, 'air': {**forms, 'o2_mole_fraction': 0.2, 'ar_mole_fraction': 0.01, **stated}}   # noqa: E731
+    assert derive.majority_gas(air(o2_mole_fraction=0.6)) == 'O2'
+    assert derive.majority_gas(air(co2_ppm=950000.0, o2_mole_fraction=0.001)) == 'CO2'
+    assert derive.majority_gas(air(ar_mole_fraction=0.7)) == 'Ar'
+    mixed = air(co2_ppm=390000.0)                               # 40% N2, 20% O2, 39% CO2 and 1% Ar
+    assert derive.majority_gas(mixed) == 'N2' and derive.n2_o2_share(mixed) == pytest.approx(0.60)
+    assert derive.n2_o2_share(air(ar_mole_fraction=0.06)) == pytest.approx(0.9396)
+    assert derive.condensable(air(condensable='CH4')) == 'CH4'
+    for stated in ('unchosen', '', 2):
+        with pytest.raises(SpecError, match='a substance by name'):
+            derive.condensable(air(condensable=stated))
 
 
 def test_the_advective_limit_of_exoplasims_step():

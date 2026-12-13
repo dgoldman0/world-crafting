@@ -1,0 +1,576 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "patch 23 of ExoPlaSim's series, the damping times at their stated lengths (defect log A15): its identity at the default, the days each of the seven damping times acts over, read from the lines the model prints of its converted rates with it on and off, and its stability over short runs, alone and with patch 22's physics' step, by rules fixed before the runs",
+ "made": "2026-11-30",
+ "made_by": "scratch scripts on the research drive (/media/projectspace/world-crafting-research/tmp/lab-damping/verify/) that wrote the runs with worldlab.exoplasim.write_run at first-run calibrations, ran the store's builds of the series of 22 and of 23 at T21, ten levels and two processes, on the laptop under gfortran 13.3.0 and Open MPI 4.1.6, and read plasim_diag and plasim_output with python/climate/gcm/plasim_column.py; the suite repeats V1 on Earth's control and V3 on Earth's control and the Open Moon over two steps (lab/tests/test_damping_times.py)",
+ "evidence": "test runs from cold starts: code paths and the rates as converted, no climate",
+ "rules": "Rules of patch 23's verification runs, fixed 2026-11-30 10:43 EST before any of them ran; a four-step run of Earth's control\nunder each setting had shown that the build compiles and prints its lines. All runs: T21, two MPI processes,\nOMP_NUM_THREADS=1, nice 10, the lab's writer and builds (lab/worldlab), Calibrations.identity() unless stated;\nEarth's control on the released ten levels and the Open Moon on its study's design settings over its own surface\n(geography from the store). \"Build 22\" is the series of 22 at 2 ranks, \"build 23\" the series of 23. Folder \"22\" is\nwhat the writer writes for the series of 22 (no NDAMPTIME); folder \"23/0\" for the series of 23 at its default\n(NDAMPTIME 0); folder \"23/1\" for the series of 23 with damping_times \"stated\" (NDAMPTIME 1).\n\nV1  Identity at the default, Earth's control. Cold start, 144 steps (three model days, output every 48 steps). Runs:\n    folder 22 under build 22; folder 22 under build 23; folder 23/0 under build 23. PASS iff plasim_output and\n    plasim_status (the restart) are byte for byte the same in all three. A fourth run, folder 23/1 under build 23, is\n    reported: the switch reaches the run iff its output and restart differ from the three.\nV2  Identity at the default, the Open Moon. Cold start, 1,430 steps (one model day). Same runs and same rule as V1.\nV3  The days each damping acts over, read from the lines the model prints of its converted rates, Earth's control and\n    the Open Moon: four steps from a cold start under folder 23/0 and folder 23/1, each folder's plasim_namelist given\n    RESTIM = 15.0 on every level and DAMPSP = 2.0 besides, so that all seven conversions run (NSPONGE stays 0, so the\n    sponge itself stays off). The stated times are the namelist's where it states them and PlaSim's presets otherwise:\n    the diffusion's 0.2, 1.1, 5.6 and 0.1 days at T21 (tdissd, tdissz, tdisst, tdissq), the friction's 20 and 100 days\n    on the top two levels, the cooling's 15 days on every level and the sponge's 2 days. PASS iff, for each of the\n    seven and at every level printed, the printed days lie within 1e-5 (relative; the lines hold six digits) of the\n    stated days under 23/1 and of the stated days times sidereal_day/86,400 s, as derive.calendar gives the sidereal\n    day, under 23/0; PlaSim's own line prints 5.6 days for the smallest scale under both; and PlaSim's own printed\n    diffusion coefficient under 23/0 over that under 23/1 lies within 1e-3 (the line holds four digits) of\n    86,400 s/sidereal_day, the rates' ratio.\nV4  Stability with the times at their stated lengths. Earth's control: 30 model days (1,440 steps) from a cold start\n    under 23/1 and 23/0. The Open Moon: two model days (2,860 steps) from a cold start under 23/1, under 23/0, and\n    under 23/1 with NDYNSTEP 1 besides (dynamics_step \"physics\"), the pair of fixes together. PASS iff each run with\n    NDAMPTIME 1 completes without PlaSim's abort message or MPI_ABORT, every field of its last output is finite, and\n    its largest wind speed, sqrt(u^2 + v^2) over every level and grid point of codes 248 and 249 (the winds the\n    physics sees, written by patch 21's NCOLFORCE, which these runs switch on and which leaves the state as it was),\n    stays below the advective limit a/(N dt), derive.advective_limit_wind_m_s at the world radius, N 21 and dt\n    1,800 s, at every output. The differences from the 23/0 twin in the largest wind and the last output's global\n    mean surface temperature are reported, with no pass rule. A record of the Sun's declination (code 52) holding a\n    non-finite value outside the last output is reported and leaves the verdict as it is, as in patch 22's V4.\nBudget: at most 30 four-thread minutes in all (120 thread-minutes), each run's wall time and threads logged.\n",
+ "runs": [
+  {
+   "run": "before the rules: Earth four steps earth plasim",
+   "steps": 4,
+   "processes": 2,
+   "seconds": 2.7,
+   "at": "2026-11-30 10:43:11"
+  },
+  {
+   "run": "before the rules: Earth four steps earth stated",
+   "steps": 4,
+   "processes": 2,
+   "seconds": 0.9,
+   "at": "2026-11-30 10:43:12"
+  },
+  {
+   "run": "V1 earth folder 22 build 22",
+   "steps": 144,
+   "processes": 2,
+   "seconds": 6.1,
+   "at": "2026-11-30 10:44:27"
+  },
+  {
+   "run": "V1 earth folder 22 build 23",
+   "steps": 144,
+   "processes": 2,
+   "seconds": 3.6,
+   "at": "2026-11-30 10:44:30"
+  },
+  {
+   "run": "V1 earth folder 23-0 build 23",
+   "steps": 144,
+   "processes": 2,
+   "seconds": 3.6,
+   "at": "2026-11-30 10:44:34"
+  },
+  {
+   "run": "V1 earth folder 23-1 build 23",
+   "steps": 144,
+   "processes": 2,
+   "seconds": 3.6,
+   "at": "2026-11-30 10:44:38"
+  },
+  {
+   "run": "V3 earth 23-0",
+   "steps": 4,
+   "processes": 2,
+   "seconds": 1.0,
+   "at": "2026-11-30 10:44:40"
+  },
+  {
+   "run": "V3 earth 23-1",
+   "steps": 4,
+   "processes": 2,
+   "seconds": 1.1,
+   "at": "2026-11-30 10:44:41"
+  },
+  {
+   "run": "V3 moon 23-0",
+   "steps": 4,
+   "processes": 2,
+   "seconds": 2.6,
+   "at": "2026-11-30 10:45:20"
+  },
+  {
+   "run": "V3 moon 23-1",
+   "steps": 4,
+   "processes": 2,
+   "seconds": 1.0,
+   "at": "2026-11-30 10:45:21"
+  },
+  {
+   "run": "V2 moon folder 22 build 22",
+   "steps": 1430,
+   "processes": 2,
+   "seconds": 29.7,
+   "at": "2026-11-30 10:46:20"
+  },
+  {
+   "run": "V2 moon folder 22 build 23",
+   "steps": 1430,
+   "processes": 2,
+   "seconds": 27.1,
+   "at": "2026-11-30 10:46:48"
+  },
+  {
+   "run": "V2 moon folder 23-0 build 23",
+   "steps": 1430,
+   "processes": 2,
+   "seconds": 26.7,
+   "at": "2026-11-30 10:47:14"
+  },
+  {
+   "run": "V2 moon folder 23-1 build 23",
+   "steps": 1430,
+   "processes": 2,
+   "seconds": 31.4,
+   "at": "2026-11-30 10:47:46"
+  },
+  {
+   "run": "V4 earth stated",
+   "steps": 1440,
+   "processes": 2,
+   "seconds": 29.3,
+   "at": "2026-11-30 10:48:20"
+  },
+  {
+   "run": "V4 earth plasim",
+   "steps": 1440,
+   "processes": 2,
+   "seconds": 27.7,
+   "at": "2026-11-30 10:48:48"
+  },
+  {
+   "run": "V4 moon stated",
+   "steps": 2860,
+   "processes": 2,
+   "seconds": 55.6,
+   "at": "2026-11-30 10:50:13"
+  },
+  {
+   "run": "V4 moon plasim",
+   "steps": 2860,
+   "processes": 2,
+   "seconds": 55.2,
+   "at": "2026-11-30 10:51:08"
+  },
+  {
+   "run": "V4 moon stated-physics",
+   "steps": 2860,
+   "processes": 2,
+   "seconds": 51.9,
+   "at": "2026-11-30 10:52:00"
+  }
+ ],
+ "cost": {
+  "thread_seconds": 722,
+  "four_thread_minutes": 3.0
+ },
+ "results": {
+  "V1": {
+   "verdict": "PASS",
+   "output_and_restart_sha256": [
+    "1f27a25c8d4a40b7e078e009f5c9864afb8a04e7ade8bde950c4c208f2b2a623",
+    "7c65fbf4d33c199b228b63e2d361e7e0f792a3298f009fd35dfcbca6ba0f0e46"
+   ],
+   "runs": [
+    "22-under-22",
+    "22-under-23",
+    "23-0-under-23"
+   ],
+   "with_the_switch": {
+    "run": "23-1-under-23",
+    "output_and_restart_sha256": [
+     "709fc53b99b92393104e94738858e214a5eeea0da0c8f6e4d523dcf006f65824",
+     "bf115adb6906501d1906550c7adf6c8edabf48315954980ece86bc24e3a05a89"
+    ],
+    "differs": true
+   }
+  },
+  "V2": {
+   "verdict": "PASS",
+   "output_and_restart_sha256": [
+    "203c7fc9b2b5bff0aef15da7597a554e336d6a62beff962b9f33fa420ebbd89d",
+    "c5fe7fe89c56ac0fe366f6e1dbf16e0772119d792721f4f626699d47530775d3"
+   ],
+   "runs": [
+    "22-under-22",
+    "22-under-23",
+    "23-0-under-23"
+   ],
+   "with_the_switch": {
+    "run": "23-1-under-23",
+    "output_and_restart_sha256": [
+     "feb4b66aa6b40ad8780017f22087ba6a3bb88771ebe92e2bfa040e4cd454f873",
+     "768e1d5b088be23974a12c8e864b9afd81f9d0dfedcbd17dbe14bb1fce90cc1b"
+    ],
+    "differs": true
+   }
+  },
+  "V3 earth": {
+   "verdict": "PASS",
+   "checks": {
+    "23-1 acting days": true,
+    "23-1 stated line 5.6": true,
+    "23-0 acting days": true,
+    "23-0 stated line 5.6": true,
+    "coefficient ratio": true,
+    "conversions named": true
+   },
+   "sidereal_day_s": 86163.28767123287,
+   "sidereal_day_over_86400_s": 0.9972602739726026,
+   "stated_days": {
+    "tdissd": 0.2,
+    "tdissz": 1.1,
+    "tdisst": 5.6,
+    "tdissq": 0.1,
+    "dampsp": 2.0,
+    "tfrc": {
+     "1": 20.0,
+     "2": 100.0
+    },
+    "restim": 15.0
+   },
+   "by_folder": {
+    "23-0": {
+     "conversion_by": "24-hour",
+     "acting_days": {
+      "tdissd": [
+       0.199452,
+       0.199452
+      ],
+      "tdissz": [
+       1.09699,
+       1.09699
+      ],
+      "tdisst": [
+       5.58466,
+       5.58466
+      ],
+      "tdissq": [
+       0.099726,
+       0.099726
+      ],
+      "tfrc": {
+       "1": 19.9452,
+       "2": 99.726
+      },
+      "restim_every_level": [
+       14.9589
+      ],
+      "restim_levels": 10,
+      "dampsp": 1.99452
+     },
+     "plasims_stated_days": 5.6,
+     "diffusion_coefficient_m2_s": 2337000.0
+    },
+    "23-1": {
+     "conversion_by": "sidereal",
+     "acting_days": {
+      "tdissd": [
+       0.2,
+       0.2
+      ],
+      "tdissz": [
+       1.1,
+       1.1
+      ],
+      "tdisst": [
+       5.6,
+       5.6
+      ],
+      "tdissq": [
+       0.1,
+       0.1
+      ],
+      "tfrc": {
+       "1": 20.0,
+       "2": 100.0
+      },
+      "restim_every_level": [
+       15.0
+      ],
+      "restim_levels": 10,
+      "dampsp": 2.0
+     },
+     "plasims_stated_days": 5.6,
+     "diffusion_coefficient_m2_s": 2330000.0
+    }
+   },
+   "coefficient_23_0_over_23_1": 1.0030042918454936
+  },
+  "V3 moon": {
+   "verdict": "PASS",
+   "checks": {
+    "23-1 acting days": true,
+    "23-1 stated line 5.6": true,
+    "23-0 acting days": true,
+    "23-0 stated line 5.6": true,
+    "coefficient ratio": true,
+    "conversions named": true
+   },
+   "sidereal_day_s": 2360591.5103999996,
+   "sidereal_day_over_86400_s": 27.321660999999995,
+   "stated_days": {
+    "tdissd": 0.2,
+    "tdissz": 1.1,
+    "tdisst": 5.6,
+    "tdissq": 0.1,
+    "dampsp": 2.0,
+    "tfrc": {
+     "1": 20.0,
+     "2": 100.0
+    },
+    "restim": 15.0
+   },
+   "by_folder": {
+    "23-0": {
+     "conversion_by": "24-hour",
+     "acting_days": {
+      "tdissd": [
+       5.46433,
+       5.46433
+      ],
+      "tdissz": [
+       30.0538,
+       30.0538
+      ],
+      "tdisst": [
+       153.001,
+       153.001
+      ],
+      "tdissq": [
+       2.73217,
+       2.73217
+      ],
+      "tfrc": {
+       "1": 546.433,
+       "2": 2732.17
+      },
+      "restim_every_level": [
+       409.825
+      ],
+      "restim_levels": 10,
+      "dampsp": 54.6433
+     },
+     "plasims_stated_days": 5.6,
+     "diffusion_coefficient_m2_s": 6343.0
+    },
+    "23-1": {
+     "conversion_by": "sidereal",
+     "acting_days": {
+      "tdissd": [
+       0.2,
+       0.2
+      ],
+      "tdissz": [
+       1.1,
+       1.1
+      ],
+      "tdisst": [
+       5.6,
+       5.6
+      ],
+      "tdissq": [
+       0.1,
+       0.1
+      ],
+      "tfrc": {
+       "1": 20.0,
+       "2": 100.0
+      },
+      "restim_every_level": [
+       15.0
+      ],
+      "restim_levels": 10,
+      "dampsp": 2.0
+     },
+     "plasims_stated_days": 5.6,
+     "diffusion_coefficient_m2_s": 173300.0
+    }
+   },
+   "coefficient_23_0_over_23_1": 0.03660126947489902
+  },
+  "V4 earth": {
+   "verdict": "PASS",
+   "advective_limit_m_s": 168.54497354497354,
+   "by_setting": {
+    "stated": {
+     "largest_wind_m_s": 72.02,
+     "largest_wind_by_output_m_s": [
+      37.07,
+      26.64,
+      23.64,
+      30.14,
+      32.22,
+      33.31,
+      34.93,
+      38.42,
+      40.03,
+      42.49,
+      45.79,
+      50.5,
+      56.68,
+      61.32,
+      63.04,
+      57.77,
+      56.45,
+      58.0,
+      60.03,
+      66.88,
+      65.39,
+      62.97,
+      67.8,
+      66.94,
+      70.1,
+      72.02,
+      69.87,
+      70.44,
+      71.26,
+      71.43
+     ],
+     "outputs": 30,
+     "last_output_finite": true,
+     "non_finite_records_code_and_output": [],
+     "global_mean_ts_last_k": 285.14807033051966,
+     "global_mean_tas_last_k": 284.24891265282207,
+     "seconds": 29.3
+    },
+    "plasim": {
+     "largest_wind_m_s": 75.78,
+     "largest_wind_by_output_m_s": [
+      37.07,
+      26.63,
+      23.61,
+      30.21,
+      32.22,
+      33.2,
+      34.89,
+      37.78,
+      39.89,
+      42.55,
+      45.16,
+      51.61,
+      56.69,
+      60.83,
+      62.91,
+      57.14,
+      60.06,
+      61.28,
+      58.8,
+      66.17,
+      64.2,
+      63.44,
+      69.24,
+      67.56,
+      68.84,
+      73.77,
+      75.78,
+      75.19,
+      73.97,
+      71.23
+     ],
+     "outputs": 30,
+     "last_output_finite": true,
+     "non_finite_records_code_and_output": [],
+     "global_mean_ts_last_k": 284.93825977713044,
+     "global_mean_tas_last_k": 284.1524617057243,
+     "seconds": 27.7
+    }
+   }
+  },
+  "V4 moon": {
+   "verdict": "PASS",
+   "advective_limit_m_s": 45.96296296296296,
+   "by_setting": {
+    "stated": {
+     "largest_wind_m_s": 27.08,
+     "largest_wind_by_output_m_s": [
+      18.61,
+      23.11,
+      22.81,
+      23.88,
+      24.85,
+      23.65,
+      20.03,
+      21.46,
+      18.17,
+      16.08,
+      18.17,
+      15.34,
+      19.71,
+      27.08,
+      22.17,
+      18.4,
+      24.06,
+      17.03,
+      15.1,
+      15.45
+     ],
+     "outputs": 20,
+     "last_output_finite": true,
+     "non_finite_records_code_and_output": [
+      [
+       52,
+       8
+      ]
+     ],
+     "global_mean_ts_last_k": 248.61620501502802,
+     "global_mean_tas_last_k": 253.31869332359102,
+     "seconds": 55.6
+    },
+    "plasim": {
+     "largest_wind_m_s": 27.4,
+     "largest_wind_by_output_m_s": [
+      22.38,
+      23.34,
+      23.25,
+      27.4,
+      22.35,
+      25.71,
+      22.67,
+      21.15,
+      17.93,
+      20.74,
+      20.92,
+      17.04,
+      23.37,
+      24.73,
+      22.09,
+      22.98,
+      22.28,
+      18.61,
+      17.5,
+      16.38
+     ],
+     "outputs": 20,
+     "last_output_finite": true,
+     "non_finite_records_code_and_output": [
+      [
+       52,
+       8
+      ]
+     ],
+     "global_mean_ts_last_k": 248.55111501519102,
+     "global_mean_tas_last_k": 252.95713140231896,
+     "seconds": 55.2
+    },
+    "stated-physics": {
+     "largest_wind_m_s": 33.73,
+     "largest_wind_by_output_m_s": [
+      17.72,
+      23.78,
+      24.53,
+      24.21,
+      21.77,
+      22.9,
+      26.57,
+      21.12,
+      19.83,
+      15.8,
+      17.88,
+      14.77,
+      22.86,
+      33.73,
+      19.16,
+      21.65,
+      22.97,
+      16.5,
+      13.83,
+      13.92
+     ],
+     "outputs": 20,
+     "last_output_finite": true,
+     "non_finite_records_code_and_output": [
+      [
+       52,
+       8
+      ]
+     ],
+     "global_mean_ts_last_k": 248.87520208588086,
+     "global_mean_tas_last_k": 253.90060753814285,
+     "seconds": 51.9
+    }
+   },
+   "note": "one record of the Sun's declination (code 52) in the ninth output, step 1,286, holds a non-finite value under all three settings, as in patch 22's test runs; the last outputs are finite; by the rule as written, PASS. With both fixes the largest wind of one output, the fourteenth, reached 33.73 m/s, 73% of the limit, where the same output reached 27.08 m/s with the damping's fix alone and 24.73 m/s with neither: test runs from cold starts, which size nothing"
+  }
+ }
+}

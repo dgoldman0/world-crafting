@@ -13,14 +13,20 @@
 schema = "worldlab.defaults.cm1/0"
 id = "cm1/defaults"
 upstream = "cm1r22.0"
-patches = ["series-core"]                      # every build; a variant adds its own series
+patches = ["series-core", "series-lab"]        # every build: the core series, then the lab's; a variant adds its
+                                               # own series after them (the thin path builds these two alone)
 parallel = "omp"
 optimization = "-O3 -march=native"             # Terluna's OpenMP default since 2026-09-30
 threads = 6
 ranks_multiple = 8                             # a ring's column count is rounded to a multiple of 8
                                                # (cm1_run.py:2051-2056); a box states its own
-world_constants = "build"                      # gravity, CO2 and O2 compiled in, as Terluna's builds have them;
-                                               # "namelist" once the namelist patches pass plan stage 3
+world_constants = "build"                      # gravity, CO2 and O2 compiled in, as Terluna's builds have them. With
+                                               # "namelist" one build without the macros serves every world, and the
+                                               # case writer hands CM1 world_g, world_co2 and world_o2 (patch 06 of the
+                                               # lab's CM1 series, whose defaults are the build's values; registry B1).
+                                               # The default turns to "namelist" once plan stage 3's one-day segments
+                                               # and timing pass; the electrified variant compiles its gravity in until
+                                               # its series reads it too (models/cm1/README.md)
 
 [reference]                                    # the state at which Terluna's rings ran, stated by its inputs, from which
                                                # the lab derives H_ref and c_ref as it does a scenario's, so that a case at
@@ -56,38 +62,129 @@ rayleigh_rate_per_s = 0.0005518922448388763    # rdalpha, (g/9.81)/300 at the re
                                                # length (sigma/(rho_w g))^(1/2). Given at CM1's Earth gravity, where
                                                # Morrison set them; 2.46 times larger on the Moon (registry B28)
 breakup_diameter_m = 3.0e-4                    # brkup_db, read from the namelist (cm1.F:404; morrison.F:494-498)
-rain_max_mean_diameter_m = 2.8e-3              # 1/LAMMINR (morrison.F:486-503); a planned patch reads it from the namelist
+rain_max_mean_diameter_m = 2.8e-3              # 1/LAMMINR (morrison.F:486-503). Patch 03 of the lab's CM1 series scales
+                                               # both inside CM1 where the namelist sets brkup_gscale = 1; with it
+                                               # the case writer hands CM1 Morrison's own brkup_db (plan stage 3)
 
 [diurnal]                                      # times (solar day / 1 d)^(1/2), the depth the day's heat reaches
 soil_top_layer_m = 0.01                        # CM1's slab soil: five layers doubling from this one (init_surface.F,
-                                               # slab_dzs); Terluna's patch 08 sets 0.05 m on every world
+                                               # slab_dzs). The case writer hands CM1 the scaled layer as soil_dz1
+                                               # (patch 07 of the lab's CM1 series), whose default keeps the 0.05 m
+                                               # that Terluna's patch 08 sets on every world (registry cm1-soil-day)
 
 [unscaled]
 z_stretch = 1.08                               # the grid's growth per level, a ratio
 start = "sunrise"                              # the hour angle -acos(-tan(latitude) tan(declination)), -90 deg at the equinox
 run_solar_days = 2.0                           # in the world's solar days
-output_s = 10800.0                             # seconds on every world
+output_s = 10800.0                             # seconds on every world: the fields in three dimensions (tapfrq)
+diagnostics_s = 10800.0                        # the domain means (diagfrq), which the coupling test reads
 restart_s = 43200.0
 segment_s = 86400.0
 nudge_tau_s = 259200.0
-nudge_ramp_s = 86400.0
+wind_nudge_tau_s = 7200.0                      # a forced box's wind relaxes on its own time (wind_nudge_tau, patch 09
+                                               # of the lab's CM1 series), Terluna's 2 hours, a tenth of the Moon's
+                                               # window of local time; the held air keeps nudge_tau_s. A world whose
+                                               # windows are shorter states its own (gcm_site.case_inputs records the
+                                               # time's share of a window)
 radiation_s = 1800.0
+stats_s = 3600.0                               # CM1's statistics, statfrq
 damping_base_fraction = 0.77                   # the Rayleigh layer from this fraction of the top: zd = 0.77 ztop (cm1_run.py:2004)
 
 [coupling]
 reference_season = "window"                    # the GCM reference averages solar longitudes about the case's season
-season_window_deg = 15.0                       # proposed: +-15 deg, a twelfth of the year
+season_window_deg = 15.0                       # proposed: +-15 deg, a twelfth of the year. The case writer refuses
+                                               # "window" until it reads each record's solar longitude, since
+                                               # gcm_site.site_forcing averages every record of the years; a case
+                                               # states "year", the whole years' mean, with its reason below
+reference_season_reason = ""                   # why a case takes "year": the season's weight on its site
+wind_pulled_from = "gcm-lowest-level"          # a forced box's wind is nudged from the forcing GCM's lowest level up
+                                               # (wind_nudge_zmin, patch 09), the levels below left to its surface
+                                               # layer and turbulence; "ground" nudges every level, CM1's own
+inflow = "gcm-air"                             # where the mean vertical wind converges it draws in the GCM's mean air
+                                               # (inflow_ref_air = 1, patch 09); "box-air" keeps CM1's advection of the
+                                               # box's own air, the patch's default
+nudge_window = "by-time"                       # the window a forced box nudges toward is the one that holds the step's
+                                               # time, after a restart too (nudge_window_by_time = 1, patch 12; defect
+                                               # log A12); "count" keeps CM1's count, one window a step from the first
+vertical_wind = "imposed"                      # a forced box's large-scale vertical wind: the GCM's mean, imposed
+                                               # (lsw_coupling = 0, the default of patches 10 and 11); "dgw" makes it
+                                               # the box's own by the damped gravity wave (lsw_coupling = 1), on the
+                                               # time L/c from first_mode's speed c; "wtg" by the weak temperature
+                                               # gradient (lsw_coupling = 2), on the same time, lid and base
+                                               # (gcm_site.case_inputs, coupling)
+coupling_length = "footprint"                  # the length L a coupled box stands for: its site's footprint, Terluna's;
+                                               # a study states metres, the planet's radius among them, or the time
+coupled_reference = "gcm-by-hour"              # the air a coupled box is measured against and holds above the GCM's
+                                               # convection: the GCM's at the site by local time; "gcm-mean", or a
+                                               # column series a study supplies, such as a box's own domain mean
+coupled_vapour = "auto"                        # that reference's vapour by local time where the GCM's lowest level swings
+                                               # by more than a tenth of its mean through the day, its mean otherwise
+coupled_start = "reference"                    # a coupled box starts from its first window's air, so that the wave
+                                               # starts from rest; "mean" starts it from the GCM's mean air
+coupled_table_heat = "below-base"              # the table heats a coupled box below its boundary layer's top alone
+                                               # (lsw_table_heat = 1); "every-level" keeps the table whole
+coupled_stability_floor = "gravity-scaled"     # the weak temperature gradient's least static stability
+                                               # (lsw_stab_min): Edman and Romps's 0.01 K/km times the world's gravity
+                                               # over 9.81 m/s2, 1.66e-6 K/m on the Moon (defect log B44); a study
+                                               # states K/m
 
 [physics]
 microphysics = "morrison"                      # ptype 5; its cloud droplets per cm3 come from the scenario's air
 radiation = "rrtmg"                            # radopt 2
 surface_layer = "mm5"                          # sfcmodel 2, oceanmodel 1
 pbl = "cm1-simple"                             # ipbl 2
+pbl_per_mass = true                            # the simple boundary layer's tendencies divided by the air's density
+                                               # (ipbl2_per_mass = 1, patch 01 of the lab's CM1 series), the fix of
+                                               # defect A9, which the registry requires wherever pbl is cm1-simple;
+                                               # false keeps CM1's own code (PLAN.md, Porting)
+gust_over_water = "mm5"                        # the MM5 surface layer's gust over water: CM1's own formula, or
+                                               # "beljaars", its form over land at the run's gravity
+                                               # (gust_over_water = 1, patch 02; registry B35), opt-in until the
+                                               # Earth control's test
 twilight = "none"                              # the curved air's twilight in RRTMG, var20; the twilight variant sets it
 rain_size_limits = "capillary"                 # the [capillary] values; "earth" keeps Morrison's own, the identity
-                                               # default of the planned patch (registry B28)
-sun_declination = "from-season"                # from the world's obliquity and the case's solar longitude, through a
-                                               # planned patch after core 17; patch 05's Sun stands at the equinox
+                                               # default of the lab's patch 03 (registry B28)
+rain_fall_law = "morrison"                     # rain's fall law and self-collection: Morrison's power law at the
+                                               # run's gravity and Earth's 5.78 m3/kg/s, or "world", the single-drop
+                                               # solver's table (lab_rain_law.txt) and the world's rate from the
+                                               # site's air at 2 m (patch 04; python/atmosphere/rain/fall_law.py),
+                                               # which takes the capillary limits with it
+warm_rain_rates = "earth"                      # Khairoutdinov and Kogan's rates as Morrison has them, the identity
+                                               # default of the lab's patch 05; with "gravity" the case writer hands
+                                               # CM1 rain_autoconv_fac = g/9.81 and rain_accr_fac = (g/9.81)^0.6
+                                               # (registry B38; plan stage 3)
+sun_declination = "from-season"                # from the world's obliquity and the case's solar longitude, which the
+                                               # case writer hands CM1 as sun_decl, in degrees north (patch 08 of the
+                                               # lab's CM1 series); at its default, 0, patch 05's Sun stands at the
+                                               # equinox, which "equinox" keeps (registry cm1-equinox-sun)
+nssl_gravity = "earth"                         # the gravity of stock NSSL's fall speeds and ventilation, where a case
+                                               # runs physics.microphysics = "nssl" (ptype 26 or 27): CM1's own 9.8
+                                               # m/s2, the identity default of the lab's patch 15, or "world", the
+                                               # run's gravity (nssl_gscale = 1), which the registry requires off
+                                               # Earth's gravity (cm1-nssl-gravity)
+
+[ice]                                          # the ice of Morrison's scheme (patch 14 of the lab's CM1 series) and of
+                                               # stock NSSL (patch 15). Each value is CM1's own, the patches' identity
+                                               # default, and the case writers hand CM1 an entry only where a case
+                                               # changes it (models/cm1/README.md; lab/design/cold_cloud_step1.md)
+morrison_number_cap_per_cm3 = 0.3              # Morrison's ceiling on the cloud ice's number (ice_nmax_cm3)
+morrison_snow_diameter_um = 125.0              # Morrison's DCS, the diameter from which cloud ice turns to snow
+                                               # (ice_dcs_um)
+morrison_instant_snow = true                   # Morrison's transfer of all cloud ice to snow at a mean diameter of
+                                               # 2 DCS (ice_instant_snow_dump = 1); false leaves the gradual one
+fall_exponent_ice = 0.0                        # the power p of (g/9.81)^p on the cloud ice's fall speed: 0 keeps
+                                               # the sphere's (B + 1)/3, 0.667 in Morrison and 0.517 in NSSL; a
+                                               # positive p replaces it (ice_fall_gexp, or nssl_ice_gexp under NSSL)
+fall_exponent_snow = 0.0                       # the same for snow: 0 keeps 0.470 in Morrison and 0.473 in NSSL
+                                               # (snow_fall_gexp, or nssl_snow_gexp under NSSL)
+nssl_hail = false                              # NSSL with graupel alone (ptype 26); true adds hail (ptype 27)
+nssl_ice_fall_law = 3                          # NSSL's fall law of cloud ice (icefallopt, 1 to 3)
+nssl_snow_fall_law = 2                         # NSSL's fall law of snow (isnowfall, 1 to 3)
+nssl_nucleation = 1                            # NSSL's ice nucleation (icenucopt): 1 Meyers and Ferrier, 2 Thompson
+                                               # and Cooper, 3 Phillips, 4 DeMott
+nssl_initiation_cap_per_m3 = 1.0e6             # NSSL's ceiling on the crystals that nucleation starts (ciintmx)
+nssl_ice_fall_factor = 1.0                     # a factor on NSSL's cloud ice fall speed (icefallfac)
+nssl_snow_fall_factor = 1.0                    # a factor on NSSL's snow fall speed (snowfallfac)
 
 # Variants: the named changes a case may declare. Each adds its patch series and sets what it needs, by dotted
 # path as a study's [set] does, and the lab's pair check accepts a pair that differs by its declared variants alone.

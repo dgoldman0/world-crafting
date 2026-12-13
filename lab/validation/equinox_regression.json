@@ -1,0 +1,460 @@
+{
+ "schema": "worldlab.validation.equinox-regression/0",
+ "what": "Port 7 of the lab's ExoPlaSim series, the equinox's regression (patch 25): one model year with the equinox held and five with it regressing, on the Open Moon from Terluna's year-49 state, beside the twin runs' base; rules fixed before any run",
+ "evidence": "sensitivity runs of the lab's GCM from one restart on the compute machine; differences between runs still adjusting from Terluna's state, with no claim about the Moon's real climate",
+ "date": "2026-11-30",
+ "full_record": {
+  "path": "research drive, agents/port7/record.json",
+  "sha256": "9a2dae97596adc7bda0963384731fa057f4d04fe94e5714ccd42b417caf90da2"
+ },
+ "rules_sha256": "1ffef0d772967bf165affbdb64117a82a19a1bf9cc9c62475171cb40cf10818e",
+ "lab_commit": "10c948d1d0f2200d0ebceb3be8e077cc63e41cd3",
+ "build": {
+  "key": "93284273f6aed149b6942b7dd6fd9b226d5271f2337fdc27d758ec013716b104",
+  "compile_seconds": 29.4,
+  "executable_sha256": "7ae5c8760a05e3ba6c9814ebf57113f05c239487ff0a667627de47fefee0684d"
+ },
+ "set_up": {
+  "checks": {
+   "p7_held": {
+    "sigh": {
+     "holds": true
+    },
+    "land_mask": {
+     "points_differing": 0,
+     "holds": true
+    },
+    "equinox": {
+     "PRECYEARS": "0.0",
+     "PRECSTEP0": null,
+     "holds": true
+    }
+   },
+   "p7_regressing": {
+    "sigh": {
+     "holds": true
+    },
+    "land_mask": {
+     "points_differing": 0,
+     "holds": true
+    },
+    "equinox": {
+     "PRECYEARS": "18.612625937574368",
+     "PRECSTEP0": "2934936.0",
+     "holds": true
+    }
+   }
+  },
+  "held_against_base": {
+   "files_differing": [
+    "fluxmod_namelist",
+    "radmod_namelist"
+   ],
+   "entries": {
+    "fluxmod_namelist": {
+     "NPBL": [
+      "0",
+      null
+     ]
+    },
+    "radmod_namelist": {
+     "PRECYEARS": [
+      "0.0",
+      null
+     ]
+    }
+   }
+  },
+  "regressing_against_held": {
+   "files_differing": [
+    "radmod_namelist"
+   ],
+   "entries": {
+    "radmod_namelist": {
+     "PRECSTEP0": [
+      "2934936.0",
+      null
+     ],
+     "PRECYEARS": [
+      "18.612625937574368",
+      "0.0"
+     ]
+    }
+   }
+  }
+ },
+ "wall_times": {
+  "p7_held": [
+   {
+    "year": 1,
+    "exit": 0,
+    "wall_s": 328.65,
+    "user_s": 1309.64,
+    "max_rss_kb": 39168
+   }
+  ],
+  "p7_regressing": [
+   {
+    "year": 1,
+    "exit": 0,
+    "wall_s": 306.38,
+    "user_s": 1220.91,
+    "max_rss_kb": 38864
+   },
+   {
+    "year": 2,
+    "exit": 0,
+    "wall_s": 293.05,
+    "user_s": 1167.7,
+    "max_rss_kb": 38744
+   },
+   {
+    "year": 3,
+    "exit": 0,
+    "wall_s": 311.96,
+    "user_s": 1243.16,
+    "max_rss_kb": 38520
+   },
+   {
+    "year": 4,
+    "exit": 0,
+    "wall_s": 310.4,
+    "user_s": 1237.91,
+    "max_rss_kb": 38272
+   },
+   {
+    "year": 5,
+    "exit": 0,
+    "wall_s": 294.25,
+    "user_s": 1172.24,
+    "max_rss_kb": 38052
+   }
+  ]
+ },
+ "default_over_a_year": {
+  "files": {
+   "raw output": {
+    "file": "MOST.00001",
+    "bytes": 128180720,
+    "sha256": "0412e81f4fb962187c1771bff4849fd1719028e9e94a13d48af18068e805f47a",
+    "equal": true
+   },
+   "restart": {
+    "file": "MOST_REST.00001",
+    "bytes": 8445340,
+    "sha256": "32f07b869f7e90239b26bb56b2db1384fcc8f47dd04bf9e4f34b1e90e0342054",
+    "equal": true
+   },
+   "ice output": {
+    "file": "MOST_ICE.00001",
+    "bytes": 105999360,
+    "sha256": "4e9e6e12db2773d5de8ee3fb11679bb7d9493c6f00f71a5e631d7da6979b0f5c",
+    "equal": true
+   },
+   "sea output": {
+    "file": "MOST_OCEAN.00001",
+    "bytes": 44166400,
+    "sha256": "5f51ced34aa570f2030e675db8ab4e26fe391f03ae62e59c39504884a180a30b",
+    "equal": true
+   }
+  },
+  "holds": true
+ },
+ "models_line": {
+  "period_years": 18.612626,
+  "count": 2934936.0
+ },
+ "restart_count": {
+  "file": "MOST_REST.00005",
+  "count": 2934936.0,
+  "base": null
+ },
+ "sun": {
+  "year_1": {
+   "first_step": 3792936,
+   "orbit": {
+    "steps_per_year": 17532,
+    "eccen": 0.0167,
+    "mvelp_deg": 102.7,
+    "obliq_deg": 1.613
+   },
+   "outputs": 120,
+   "header_steps": [
+    142,
+    17159
+   ],
+   "records_not_finite": 0,
+   "mean_of_interval_offset_-1_regressing_max_abs_deg": 0.0006277982088124289,
+   "mean_of_interval_offset_-1_held_max_abs_deg": 2.949236771326307,
+   "mean_of_interval_offset_0_regressing_max_abs_deg": 1.7832540999407342e-12,
+   "mean_of_interval_offset_0_held_max_abs_deg": 2.949469333720889,
+   "at_the_write_offset_-1_regressing_max_abs_deg": 0.04394061986265565,
+   "at_the_write_offset_-1_held_max_abs_deg": 2.965453772562198,
+   "at_the_write_offset_0_regressing_max_abs_deg": 0.04456801969750158,
+   "at_the_write_offset_0_held_max_abs_deg": 2.965673471072561
+  },
+  "year_5": {
+   "first_step": 3861576,
+   "orbit": {
+    "steps_per_year": 17532,
+    "eccen": 0.0167,
+    "mvelp_deg": 102.7,
+    "obliq_deg": 1.613
+   },
+   "outputs": 120,
+   "header_steps": [
+    142,
+    17159
+   ],
+   "records_not_finite": 0,
+   "mean_of_interval_offset_-1_regressing_max_abs_deg": 0.0006198931442762366,
+   "mean_of_interval_offset_-1_held_max_abs_deg": 1.5379019042853725,
+   "mean_of_interval_offset_0_regressing_max_abs_deg": 1.9195062206378566e-12,
+   "mean_of_interval_offset_0_held_max_abs_deg": 1.5384131740754918,
+   "at_the_write_offset_-1_regressing_max_abs_deg": 0.04340249577996369,
+   "at_the_write_offset_-1_held_max_abs_deg": 1.5746041110947888,
+   "at_the_write_offset_0_regressing_max_abs_deg": 0.044022660808522934,
+   "at_the_write_offset_0_held_max_abs_deg": 1.5751223474620546
+  }
+ },
+ "by_year": {
+  "base": {
+   "1": {
+    "surface_temperature_k": 301.51803696061944,
+    "rain_mm_day": 2.3174253219996475,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.612764826284066,
+     "max": 1.6124440003505092,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "2": {
+    "surface_temperature_k": 302.14582239490835,
+    "rain_mm_day": 2.375663523978986,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6126644783459303,
+     "max": 1.6127850563260813,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "3": {
+    "surface_temperature_k": 302.6154722281181,
+    "rain_mm_day": 2.4075073257044854,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6125400531477594,
+     "max": 1.6127194698721605,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "4": {
+    "surface_temperature_k": 303.0088210843005,
+    "rain_mm_day": 2.44961835928558,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6128053522333945,
+     "max": 1.6125762460392936,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "5": {
+    "surface_temperature_k": 303.32475985090895,
+    "rain_mm_day": 2.477259244800991,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6123518969627966,
+     "max": 1.612831677049677,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "6": {
+    "surface_temperature_k": 303.6099472442042,
+    "rain_mm_day": 2.4996931054961484,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6127601715763755,
+     "max": 1.6124562164781047,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "7": {
+    "surface_temperature_k": 303.8221638114577,
+    "rain_mm_day": 2.5209424449646796,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6126724336283,
+     "max": 1.6127805752209419,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "8": {
+    "surface_temperature_k": 304.00711451135027,
+    "rain_mm_day": 2.523155382159481,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6125289855444374,
+     "max": 1.6127260571971282,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "9": {
+    "surface_temperature_k": 304.0981214300739,
+    "rain_mm_day": 2.550690436356292,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6128068912877414,
+     "max": 1.6125661320949631,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "10": {
+    "surface_temperature_k": 304.24766247251426,
+    "rain_mm_day": 2.5596018488116346,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6123660476650037,
+     "max": 1.6128326337239323,
+     "records": 120,
+     "not_finite": 0
+    }
+   }
+  },
+  "p7_regressing": {
+   "1": {
+    "surface_temperature_k": 301.52068315201615,
+    "rain_mm_day": 2.3166880625329735,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.612378712456925,
+     "max": 1.6123615665399493,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "2": {
+    "surface_temperature_k": 302.1620765766892,
+    "rain_mm_day": 2.3601770351216538,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6127842463734978,
+     "max": 1.6128007561497393,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "3": {
+    "surface_temperature_k": 302.6687408760038,
+    "rain_mm_day": 2.3914113942622897,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.612557342338988,
+     "max": 1.612599132457904,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "4": {
+    "surface_temperature_k": 302.9749149897572,
+    "rain_mm_day": 2.427888314564119,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.6126720471426867,
+     "max": 1.612390202138302,
+     "records": 120,
+     "not_finite": 0
+    }
+   },
+   "5": {
+    "surface_temperature_k": 303.26533332975333,
+    "rain_mm_day": 2.4605081205110166,
+    "records": 120,
+    "finite": true,
+    "declination_deg": {
+     "min": -1.61259620401649,
+     "max": 1.6127114407743464,
+     "records": 120,
+     "not_finite": 0
+    }
+   }
+  }
+ },
+ "difference": {
+  "noise": {
+   "surface_temperature_k": 0.24775885868633699,
+   "rain_mm_day": 0.02423027562393586
+  },
+  "by_year": {
+   "surface_temperature_k": {
+    "1": 0.002646191396706854,
+    "2": 0.016254181780823274,
+    "3": 0.053268647885715836,
+    "4": -0.033906094543283416,
+    "5": -0.059426521155614864
+   },
+   "rain_mm_day": {
+    "1": -0.0007372594666739118,
+    "2": -0.01548648885733206,
+    "3": -0.016095931442195788,
+    "4": -0.021730044721461006,
+    "5": -0.016751124289974495
+   }
+  },
+  "years_2_on": {
+   "surface_temperature_k": {
+    "years": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "mean": -0.005952446508089793,
+    "effect": false
+   },
+   "rain_mm_day": {
+    "years": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "mean": -0.017515897327740837,
+    "effect": false
+   }
+  }
+ },
+ "limits": [
+  "one restart; five model years, during which both runs still adjust from Terluna's state",
+  "the noise is the standard deviation of base's five yearly values over its years 6 to 10",
+  "the build of 23 patches is the baseline's; the held run on the build of 25 gives its first year byte for byte"
+ ],
+ "code": {
+  "note": "the runs were prepared and built from the branch lab-port7 at its work-in-progress commit 10c948d; the patch series, the writer, the model's defaults, the worlds and the copy of the orbit are unchanged between that commit and the commit that holds this record",
+  "patch_25_sha256": "4b0b4c88ce7d4c5191a05d02ecdbabe366adc86c739b051825f14d6159d33c20"
+ },
+ "raw_output": "on the compute machine, agents/port7/runs/p7_held (291 MB) and p7_regressing (1.4 GB), the only copy; the baseline read in place from agents/twin_runs/runs/base"
+}

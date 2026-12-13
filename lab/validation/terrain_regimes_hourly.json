@@ -1,0 +1,429 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the terrain study's hourly reading: N h / U for lunar relief of 1, 3, 5 and 8 km from hourly instantaneous fields of one year of the lab's own lunar GCM run, beside the same reading on 143-step means of the same fields; one year of an existing run was repeated with hourly snapshots, and no other model ran",
+ "made": "2026-12-03",
+ "made_by": "scripts kept on the research drive (agents/terrain_hourly/scripts: setup.sh and run.sh for the rerun; split.py, reduce_day.py and readings.py for the readings, with hourly_common.py, which holds the first reading's functions; make_record.py for this record), run on the compute machine at nice 10: the rerun on 4 processes, the reduction on three",
+ "scripts_sha256": {
+  "hourly_common.py": "89bb1ae4a6d3290ef1ad6b3bcb15e14374124dc7ed18886a7b4a8189cdcc3b75",
+  "split.py": "27d91c10bdd0b42ef706941bf06bbdb7afb8b8a7710b81c05c1ca4a67c79ac33",
+  "reduce_day.py": "aa10a1ae3b021ace9d393d64d1d26cf3ad8336c2c972df199c9debda940bbca2",
+  "readings.py": "7df3ff2b2c368b811bfe75d404fc0773cad9f0247cca2c905fbef4b20c5740fe",
+  "setup.sh": "2c762c61b3a792c88a3ad99aa95505cfe27f04dd1c78ad26559b5578d98444eb",
+  "run.sh": "4d7452bbf89fa1e4da421cc8ac87f45f178f1e787d228ae665d5b6d5ac7b0354"
+ },
+ "evidence": "calculations on the output of one model run, the GCM at T21 on fifteen levels, whose cells 171 km wide over cell-mean heights hold no slope wind and no barrier narrower than a cell. The rerun returns the original year's mean output byte for byte, which checks the rerun; the model's physics stays unvalidated by it. The thresholds on N h / U come from published work marked to verify (lab/design/terrain.md). No model of flow over a barrier ran, and nothing here is a statement about the Moon's real climate",
+ "source": {
+  "run": "the twin runs' base, the lab's own GCM on the Open Moon (agents/twin_runs/runs/base on the compute machine's research drive): ExoPlaSim 3.4.2 under the lab's patch series at T21 on fifteen levels, steps of 30 minutes, 4 processes; 30 years in yearly segments of 17,160 steps, begun from the restart of year 49 of the run that forces the lab's lunar boxes (sha256 2754bb6669dd0ab4e591b0793895e85422a56561b7f8311ced39d8cede918c88)",
+  "state": "the run warmed through its first twenty years and stands settled in the year repeated: its global mean surface temperature is 301.52 K in year 1, 304.25 K in year 10, 305.00 K in year 20 and 305.16 K in year 30, between 305.06 and 305.18 K over years 25 to 30, and its net flux at the top falls from 4.86 W/m2 in year 1 to 1.18 in year 10 and 0.01 in year 30 (agents/twin_runs/reduced, base). The year read here therefore stands 3.6 K above the year that followed the forcing run's restart",
+  "repeated": "year 30, from the restart the run kept at the end of year 29",
+  "restart": {"file": "MOST_REST.00029", "sha256": "e6e81a87cfcf5afd7224104fde263dea1f7a9ff11b06a311648503a0f496ffd0"},
+  "executable": {"build": "exoplasim-61b9513fa4fc3c43, the build the twin runs share", "file": "most_plasim_t21_l15_p4.x", "sha256": "0eb698a9252395cac179d2ece38d892f29c4adefc2ea63851a64346b8a87fe08"},
+  "inputs_sha256": {
+   "plasim_namelist (the original run's)": "7a44d562624db878e98be31364a64a5c0033137256fcfcf9d768b6429320ca31",
+   "planet_namelist": "b950609e6e05879013a51682e3398fa82baa0a29cec3eae05345ba6063999531",
+   "radmod_namelist": "9a40268cbbce8b50f6f60d217d7c8ad3b97f2e8806379f1c12810809ce577309",
+   "rainmod_namelist": "d04ff8af4cf3ec2532fd7528804ef235d50a191a5e900b099118717b7e511265",
+   "landmod_namelist": "35307cb4e7653394ca47e2ad512006dfd55e174d198216b5b2e425136de56711",
+   "oceanmod_namelist": "1ec5afdeb201b549f3e30b4643d74e65b6b3dd580c28d58bc4849402455d6f30",
+   "icemod_namelist": "994727e267824b161cae161dd858db43ce6bfa26bc849fb1ce074a45d6f69f7b",
+   "seamod_namelist": "28d0de42dfc453d1275ddf96b70ac892e708d9d789ab3534e3f19da740cf8f3a",
+   "surfmod_namelist": "798910a1d8016651331d452cb2a02027320e2bcba3d1f2bd4292a1df487e2b4f",
+   "vegmod_namelist": "728b5e3075a76d0c160146eda29dc9d06ea37868a9b6ddd877d65bced6f41da5",
+   "carbonmod_namelist": "4323fc5cc35f318ba2d1a39433433257e37553a18aafe9ec352f2770c3a03554",
+   "glacier_namelist": "1616a8e27680fd7a30f1a411fb3befd71d58e0a2eb1d67a5677422a7e5abae6d",
+   "hurricane_namelist": "c8dec326b0906c7fc0f53049cab2625387f0e48dc4547ae502ec7376c4e5b839",
+   "fluxmod_namelist": "e909b0c9c3d78fd327b65f01e5d7011bf841c7ec11a39273526d451ff602408a",
+   "miscmod_namelist": "0799eff28b38789263426dddf0eebbc71909ea3932f878dffd4a2b4271c26ecf",
+   "aero_namelist": "c9ff6f472cd2e70ba097f3f02f1ea93f8ed39d8bd3cd9a7813b5cc2e38743bb7",
+   "sun.dat": "c84d2d6dc65ab2aca4f08a7422778e141aff81d6c30f6551550b134025947208",
+   "sun_hr.dat": "445acfc022def40547f1ab2b77ed181c1cff9ef8708e4a055e2ae109153cca52",
+   "twilight.dat": "a74f3d641620aa522e1c0e56d01c708dacd6ccabd63f9ce669db3df1964d6646",
+   "lwcorr.dat": "94148e6be7cf4dd73ff836f81b7c114fcdd808fb99194910f8903fa22eb1808b",
+   "lab_rain_law.txt": "37a5556a2abf611563352d3abd2fb34f9e55bbc62c15a53129164c7b6c28240e",
+   "N032_surf_0172.sra": "bd6cfcbcad70b4d42be9de599e6b7663a9cf75dcc762cb961dde65d0e8ee7e36",
+   "N032_surf_0129.sra": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626"
+  },
+  "inputs_note": "each input was copied from the original run's folder, which stayed read only, and matches it by sha256. These are the files as the run took them: the twin runs' preparation replaced the two surface files and edited planet_namelist and the run length of plasim_namelist after the lab wrote them, so its write record (agents/twin_runs/runs/base.prepare.json) holds other hashes for those four files",
+  "output_entries_changed": {
+   "file": "plasim_namelist",
+   "entries": {"NSNAPSHOT": [0, 1], "NSTPS": [480, 2]},
+   "sha256_rerun": "9e9b48139183b7d65d0688e50973428d2be1538bde27e753ffa5edd89411e47b",
+   "meaning": "the model's own snapshot file: every second step, an hour of 30-minute steps, it writes the instantaneous spectral state and surface fields to plasim_snapshot. The diff of the two namelists holds these two lines alone; the mean output keeps its interval of 143 steps (NSTPW), and the lab's code and the model stay as they were"
+  },
+  "rerun": {
+   "processes": 4,
+   "nice": 10,
+   "steps": 17160,
+   "wall_s": 310.43,
+   "user_s": 1223.99,
+   "exit": 0,
+   "original_year_wall_s": 334.46,
+   "snapshots": 8580,
+   "snapshot_file_gb": 15.67,
+   "snapshot_sha256": "a8b2c5a10add3a41a26dc93fe5bdbf8472cecf6633df0a726bac20b92941aae8",
+   "folder_gb_after_reduction": 17,
+   "reduction": "14 minutes of wall time: the split, the twelve days on three processes side by side, and the readings, which ran once more on one process for the halves of the day"
+  },
+  "same_as_original": {
+   "identical_bytes": ["plasim_output against MOST.00030, the year's 120 mean records", "ice_output against MOST_ICE.00030", "ocean_output against MOST_OCEAN.00030", "plasim_status against MOST_REST.00030, the restart at the year's end"],
+   "mean_output_sha256": "beb1697726d9e077d391a55d0d83ca192ff3ee538c3edeb6c87b04dd90d40999",
+   "differing": "plasim_diag, the text diagnostics: 20 lines, the echo of the two entries and the timing block",
+   "meaning": "with snapshots on, the model steps through the same states to the last bit, so every mean record of the original year, the first model day's included, is the rerun's own"
+  }
+ },
+ "method": {
+  "fields": "the snapshot's temperature, vorticity and divergence on fifteen sigma levels, brought to the Gaussian grid as temperature and winds by exoplasim.pyburn as the twin runs' reduction calls it; the 2 m air temperature (code 167) and the cosine of the solar zenith angle (code 318); land where the run's mask (N032_surf_0172.sra) is 0.5 or more; constants GA 1.62421067065339 m/s2, GASCON 288.37672091990595 J/kg/K, kappa 0.286",
+  "hours": "8580 snapshots, steps 1, 3, ... 17,159 of the year: 715 to a model solar day of 1,430 steps, twelve days",
+  "stability": "as the first reading: N^2 = (g / theta_mean)(theta(h) - theta(2 m)) / h with dry potential temperature, the levels' heights from the hypsometric relation and theta(h) interpolated linearly in height; a layer with N^2 <= 0 counts as N h / U = 0",
+  "wind": "U = the speed, at each hour, of the vector-mean wind from the ground to h (trapezoids over the levels below h and the wind at h), with a floor of 0.1 m/s under the ratio. The snapshots hold no 10 m wind, so the lowest level's wind (sigma 0.994, about 0.3 km) stands for the surface value, where the first reading took the 10 m wind. The wind's angle to a barrier is unknown, so N h / U is a lower bound for a ridge met obliquely",
+  "averaged": "the same reading on the means of the hourly fields over each of the original run's 120 records: 143 steps, a tenth of the model day, 71 or 72 snapshots, the interval the first reading calls 70.9 hours and the run's 30-minute steps make 71.5",
+  "times": "quarters of the solar day by the hour angle from the subsolar longitude (morning -90 to 0 degrees, afternoon 0 to 90, evening 90 to 180, late night -180 to -90); \"day half\" and \"night half\" join the quarters in pairs and name the same columns in an hourly field and in a mean; \"day\" and \"night\" split by the cosine of the solar zenith angle, above zero or zero, which in a mean counts a column lit for part of a record as day (60% of the land's columns and records), the first reading's rule",
+  "steadiness": "by column and record, the speed of the vector mean of the hourly layer-mean wind over the mean of its hourly speed: 1 for a wind of one direction, 0 for a wind that turns through the compass",
+  "conditional": "wind and stability vary together, so a case at a stated wind takes the stability found with it: the medians of N and of N h / U over the columns and hours whose U lies between its 45th and 55th percentile, and between its 85th and 95th",
+  "weights": "shares and quantiles weigh each column by the cosine of its latitude"
+ },
+ "cell": {
+  "n": "N in 10^-3 per second: 10th percentile, median, 90th percentile",
+  "u": "U in m/s: 10th percentile, median, 90th percentile",
+  "nh_u": "N h / U: 10th, 25th, 50th, 75th, 90th percentile",
+  "shares": "percent of columns and hours (or records) with N h / U below 0.5, from 0.5 to 2, above 2",
+  "neutral": "percent with a neutral or unstable layer, counted as N h / U = 0",
+  "climb_m": "median of U / N in metres, null where the median layer is neutral",
+  "at_median_wind": "U (m/s), N (10^-3 per second) and N h / U, each a median over the columns and hours whose wind lies near its median",
+  "at_p90_wind": "the same near the wind's 90th percentile"
+ },
+ "hourly": {
+  "land day": {
+   "1 km": {"n": [0.0, 0.22, 2.4], "u": [1.14, 2.9, 5.21], "nh_u": [0.0, 0.0, 0.0772, 0.61, 1.33], "shares": [70.5, 24.3, 5.2], "neutral": 49.5, "climb_m": 13000.0, "at_median_wind": [2.9, 0.136, 0.047], "at_p90_wind": [5.21, 0.0, 0.0]},
+   "3 km": {"n": [0.0, 1.23, 2.42], "u": [1.15, 3.01, 5.3], "nh_u": [0.0, 0.0, 1.14, 2.33, 4.36], "shares": [33.7, 36.1, 30.2], "neutral": 28.0, "climb_m": 2630.0, "at_median_wind": [3.01, 1.25, 1.24], "at_p90_wind": [5.3, 0.608, 0.341]},
+   "5 km": {"n": [0.0, 1.51, 2.31], "u": [0.969, 2.62, 4.69], "nh_u": [0.0, 1.22, 2.7, 5.0, 9.13], "shares": [16.4, 21.8, 61.9], "neutral": 14.5, "climb_m": 1850.0, "at_median_wind": [2.62, 1.54, 2.93], "at_p90_wind": [4.69, 1.09, 1.15]},
+   "8 km": {"n": [0.779, 1.62, 2.12], "u": [0.711, 1.95, 3.7], "nh_u": [2.02, 3.7, 6.41, 11.4, 20.1], "shares": [4.0, 5.9, 90.1], "neutral": 3.7, "climb_m": 1250.0, "at_median_wind": [1.95, 1.64, 6.73], "at_p90_wind": [3.7, 1.3, 2.79]}
+  },
+  "land night": {
+   "1 km": {"n": [1.18, 2.43, 3.29], "u": [0.588, 1.51, 2.76], "nh_u": [0.601, 1.01, 1.55, 2.48, 4.14], "shares": [7.7, 57.0, 35.3], "neutral": 2.2, "climb_m": 643.0, "at_median_wind": [1.51, 2.43, 1.62], "at_p90_wind": [2.76, 2.44, 0.875]},
+   "3 km": {"n": [1.57, 2.27, 2.75], "u": [0.599, 1.57, 2.98], "nh_u": [1.97, 2.81, 4.23, 6.8, 11.4], "shares": [0.3, 10.2, 89.6], "neutral": 0.1, "climb_m": 709.0, "at_median_wind": [1.57, 2.28, 4.35], "at_p90_wind": [2.98, 2.22, 2.21]},
+   "5 km": {"n": [1.75, 2.23, 2.55], "u": [0.544, 1.43, 2.71], "nh_u": [3.8, 5.19, 7.67, 12.2, 20.5], "shares": [0.0, 0.6, 99.4], "neutral": 0.0, "climb_m": 652.0, "at_median_wind": [1.43, 2.24, 7.82], "at_p90_wind": [2.71, 2.19, 4.0]},
+   "8 km": {"n": [1.79, 2.08, 2.3], "u": [0.498, 1.27, 2.31], "nh_u": [6.89, 9.04, 13.0, 20.3, 33.6], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 618.0, "at_median_wind": [1.27, 2.08, 13.1], "at_p90_wind": [2.31, 2.04, 7.01]}
+  },
+  "land day half": {
+   "1 km": {"n": [0.0, 0.223, 2.4], "u": [1.14, 2.9, 5.21], "nh_u": [0.0, 0.0, 0.0782, 0.609, 1.33], "shares": [70.5, 24.3, 5.2], "neutral": 49.5, "climb_m": 12800.0, "at_median_wind": [2.9, 0.146, 0.0504], "at_p90_wind": [5.21, 0.0, 0.0]},
+   "3 km": {"n": [0.0, 1.23, 2.42], "u": [1.15, 3.01, 5.3], "nh_u": [0.0, 0.0, 1.14, 2.33, 4.36], "shares": [33.7, 36.1, 30.2], "neutral": 28.0, "climb_m": 2630.0, "at_median_wind": [3.01, 1.25, 1.24], "at_p90_wind": [5.3, 0.608, 0.341]},
+   "5 km": {"n": [0.0, 1.51, 2.31], "u": [0.969, 2.62, 4.69], "nh_u": [0.0, 1.22, 2.7, 5.0, 9.14], "shares": [16.4, 21.8, 61.9], "neutral": 14.5, "climb_m": 1850.0, "at_median_wind": [2.62, 1.54, 2.93], "at_p90_wind": [4.69, 1.09, 1.15]},
+   "8 km": {"n": [0.779, 1.62, 2.12], "u": [0.71, 1.95, 3.7], "nh_u": [2.02, 3.7, 6.4, 11.4, 20.1], "shares": [4.0, 5.9, 90.1], "neutral": 3.7, "climb_m": 1250.0, "at_median_wind": [1.95, 1.64, 6.73], "at_p90_wind": [3.7, 1.3, 2.79]}
+  },
+  "land night half": {
+   "1 km": {"n": [1.18, 2.43, 3.29], "u": [0.588, 1.51, 2.76], "nh_u": [0.601, 1.01, 1.55, 2.48, 4.14], "shares": [7.7, 57.0, 35.3], "neutral": 2.2, "climb_m": 643.0, "at_median_wind": [1.51, 2.43, 1.62], "at_p90_wind": [2.76, 2.44, 0.875]},
+   "3 km": {"n": [1.57, 2.27, 2.75], "u": [0.598, 1.57, 2.98], "nh_u": [1.97, 2.81, 4.23, 6.8, 11.4], "shares": [0.3, 10.1, 89.6], "neutral": 0.1, "climb_m": 710.0, "at_median_wind": [1.57, 2.28, 4.35], "at_p90_wind": [2.98, 2.22, 2.21]},
+   "5 km": {"n": [1.75, 2.23, 2.55], "u": [0.544, 1.43, 2.71], "nh_u": [3.8, 5.19, 7.67, 12.2, 20.5], "shares": [0.0, 0.6, 99.4], "neutral": 0.0, "climb_m": 652.0, "at_median_wind": [1.43, 2.24, 7.82], "at_p90_wind": [2.71, 2.19, 4.0]},
+   "8 km": {"n": [1.79, 2.08, 2.3], "u": [0.498, 1.27, 2.31], "nh_u": [6.89, 9.04, 12.9, 20.3, 33.6], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 618.0, "at_median_wind": [1.27, 2.08, 13.1], "at_p90_wind": [2.31, 2.04, 7.01]}
+  },
+  "land morning": {
+   "1 km": {"n": [0.0, 0.724, 2.65], "u": [0.992, 2.61, 4.78], "nh_u": [0.0, 0.0, 0.245, 0.886, 1.79], "shares": [61.8, 29.8, 8.3], "neutral": 44.7, "climb_m": 4080.0, "at_median_wind": [2.61, 0.714, 0.273], "at_p90_wind": [4.78, 0.0, 0.0]},
+   "3 km": {"n": [0.0, 1.56, 2.56], "u": [1.01, 2.74, 4.87], "nh_u": [0.0, 0.325, 1.61, 3.08, 5.69], "shares": [27.1, 31.5, 41.4], "neutral": 23.3, "climb_m": 1870.0, "at_median_wind": [2.74, 1.59, 1.75], "at_p90_wind": [4.87, 0.774, 0.474]},
+   "5 km": {"n": [0.0, 1.75, 2.42], "u": [0.842, 2.34, 4.29], "nh_u": [0.0, 1.77, 3.55, 6.45, 11.6], "shares": [12.8, 15.2, 71.9], "neutral": 11.6, "climb_m": 1410.0, "at_median_wind": [2.34, 1.79, 3.83], "at_p90_wind": [4.29, 1.26, 1.46]},
+   "8 km": {"n": [0.855, 1.73, 2.19], "u": [0.592, 1.63, 3.27], "nh_u": [2.42, 4.63, 8.29, 14.5, 25.3], "shares": [3.8, 4.1, 92.1], "neutral": 3.5, "climb_m": 965.0, "at_median_wind": [1.63, 1.78, 8.73], "at_p90_wind": [3.27, 1.34, 3.24]}
+  },
+  "land afternoon": {
+   "1 km": {"n": [0.0, 0.0, 2.04], "u": [1.36, 3.21, 5.56], "nh_u": [0.0, 0.0, 0.0, 0.424, 0.842], "shares": [79.2, 18.8, 2.1], "neutral": 54.2, "climb_m": null, "at_median_wind": [3.21, 0.0, 0.0], "at_p90_wind": [5.56, 0.0, 0.0]},
+   "3 km": {"n": [0.0, 0.948, 2.13], "u": [1.34, 3.31, 5.66], "nh_u": [0.0, 0.0, 0.815, 1.66, 2.93], "shares": [40.2, 40.8, 19.0], "neutral": 32.7, "climb_m": 3680.0, "at_median_wind": [3.31, 0.977, 0.885], "at_p90_wind": [5.66, 0.585, 0.308]},
+   "5 km": {"n": [0.0, 1.3, 2.08], "u": [1.15, 2.93, 5.02], "nh_u": [0.0, 0.87, 2.08, 3.67, 6.35], "shares": [19.9, 28.3, 51.8], "neutral": 17.3, "climb_m": 2400.0, "at_median_wind": [2.93, 1.33, 2.27], "at_p90_wind": [5.02, 1.02, 1.01]},
+   "8 km": {"n": [0.721, 1.53, 2.01], "u": [0.919, 2.3, 4.0], "nh_u": [1.78, 3.18, 5.15, 8.4, 14.1], "shares": [4.3, 7.6, 88.1], "neutral": 3.9, "climb_m": 1550.0, "at_median_wind": [2.3, 1.55, 5.39], "at_p90_wind": [4.0, 1.3, 2.58]}
+  },
+  "land evening": {
+   "1 km": {"n": [0.889, 2.18, 3.17], "u": [0.635, 1.62, 2.94], "nh_u": [0.423, 0.809, 1.31, 2.13, 3.56], "shares": [12.4, 59.9, 27.7], "neutral": 3.5, "climb_m": 761.0, "at_median_wind": [1.62, 2.18, 1.35], "at_p90_wind": [2.94, 2.11, 0.715]},
+   "3 km": {"n": [1.37, 2.11, 2.63], "u": [0.675, 1.75, 3.24], "nh_u": [1.64, 2.33, 3.5, 5.62, 9.46], "shares": [0.5, 17.0, 82.5], "neutral": 0.2, "climb_m": 858.0, "at_median_wind": [1.75, 2.11, 3.6], "at_p90_wind": [3.24, 2.05, 1.88]},
+   "5 km": {"n": [1.62, 2.11, 2.45], "u": [0.617, 1.6, 2.95], "nh_u": [3.29, 4.42, 6.45, 10.2, 17.0], "shares": [0.0, 1.2, 98.8], "neutral": 0.0, "climb_m": 775.0, "at_median_wind": [1.6, 2.12, 6.58], "at_p90_wind": [2.95, 2.08, 3.5]},
+   "8 km": {"n": [1.72, 2.0, 2.24], "u": [0.584, 1.44, 2.5], "nh_u": [6.2, 7.98, 11.1, 16.8, 27.3], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 722.0, "at_median_wind": [1.44, 2.01, 11.2], "at_p90_wind": [2.5, 2.0, 6.34]}
+  },
+  "land late night": {
+   "1 km": {"n": [1.6, 2.63, 3.36], "u": [0.548, 1.41, 2.57], "nh_u": [0.873, 1.23, 1.79, 2.81, 4.65], "shares": [2.9, 54.1, 42.9], "neutral": 1.0, "climb_m": 558.0, "at_median_wind": [1.41, 2.62, 1.86], "at_p90_wind": [2.57, 2.75, 1.06]},
+   "3 km": {"n": [1.86, 2.41, 2.81], "u": [0.542, 1.41, 2.66], "nh_u": [2.57, 3.44, 4.99, 7.88, 13.1], "shares": [0.0, 3.3, 96.6], "neutral": 0.0, "climb_m": 601.0, "at_median_wind": [1.41, 2.41, 5.1], "at_p90_wind": [2.66, 2.45, 2.73]},
+   "5 km": {"n": [1.98, 2.34, 2.6], "u": [0.491, 1.28, 2.41], "nh_u": [4.7, 6.22, 8.98, 14.1, 23.5], "shares": [0.0, 0.1, 99.9], "neutral": 0.0, "climb_m": 557.0, "at_median_wind": [1.28, 2.33, 9.08], "at_p90_wind": [2.41, 2.35, 4.83]},
+   "8 km": {"n": [1.9, 2.15, 2.34], "u": [0.439, 1.13, 2.07], "nh_u": [8.08, 10.6, 15.1, 23.7, 39.3], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 530.0, "at_median_wind": [1.13, 2.15, 15.2], "at_p90_wind": [2.07, 2.13, 8.16]}
+  },
+  "sea day": {
+   "1 km": {"n": [0.0, 0.5, 1.69], "u": [1.39, 3.31, 5.86], "nh_u": [0.0, 0.0, 0.14, 0.356, 0.669], "shares": [84.1, 14.7, 1.2], "neutral": 36.2, "climb_m": 7160.0, "at_median_wind": [3.31, 0.467, 0.141], "at_p90_wind": [5.86, 0.577, 0.0973]},
+   "3 km": {"n": [0.406, 1.23, 1.96], "u": [1.22, 3.02, 5.44], "nh_u": [0.334, 0.69, 1.17, 1.93, 3.25], "shares": [15.9, 60.5, 23.6], "neutral": 5.9, "climb_m": 2560.0, "at_median_wind": [3.02, 1.22, 1.21], "at_p90_wind": [5.44, 1.25, 0.684]},
+   "5 km": {"n": [0.872, 1.5, 1.98], "u": [1.02, 2.57, 4.69], "nh_u": [1.21, 1.84, 2.83, 4.51, 7.58], "shares": [2.0, 27.2, 70.8], "neutral": 1.2, "climb_m": 1760.0, "at_median_wind": [2.57, 1.51, 2.94], "at_p90_wind": [4.69, 1.42, 1.5]},
+   "8 km": {"n": [1.3, 1.69, 2.0], "u": [0.765, 1.98, 3.72], "nh_u": [3.21, 4.5, 6.77, 10.9, 18.2], "shares": [0.1, 1.4, 98.5], "neutral": 0.1, "climb_m": 1180.0, "at_median_wind": [1.98, 1.7, 6.89], "at_p90_wind": [3.72, 1.6, 3.39]}
+  },
+  "sea night": {
+   "1 km": {"n": [0.0, 0.599, 2.0], "u": [0.852, 2.13, 3.74], "nh_u": [0.0, 0.0, 0.281, 0.709, 1.27], "shares": [63.9, 31.8, 4.3], "neutral": 33.5, "climb_m": 3560.0, "at_median_wind": [2.13, 0.593, 0.278], "at_p90_wind": [3.74, 0.562, 0.149]},
+   "3 km": {"n": [0.449, 1.26, 2.01], "u": [0.669, 1.72, 3.21], "nh_u": [0.594, 1.18, 2.12, 3.65, 6.28], "shares": [8.4, 38.9, 52.7], "neutral": 4.8, "climb_m": 1420.0, "at_median_wind": [1.72, 1.28, 2.22], "at_p90_wind": [3.21, 1.17, 1.08]},
+   "5 km": {"n": [1.05, 1.59, 2.08], "u": [0.559, 1.45, 2.77], "nh_u": [2.4, 3.48, 5.38, 8.76, 14.8], "shares": [0.2, 5.6, 94.2], "neutral": 0.1, "climb_m": 930.0, "at_median_wind": [1.45, 1.6, 5.5], "at_p90_wind": [2.77, 1.52, 2.71]},
+   "8 km": {"n": [1.54, 1.8, 2.05], "u": [0.482, 1.25, 2.38], "nh_u": [5.78, 7.82, 11.5, 18.3, 30.6], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 695.0, "at_median_wind": [1.25, 1.81, 11.6], "at_p90_wind": [2.38, 1.76, 5.87]}
+  },
+  "sea day half": {
+   "1 km": {"n": [0.0, 0.501, 1.69], "u": [1.39, 3.31, 5.86], "nh_u": [0.0, 0.0, 0.14, 0.356, 0.669], "shares": [84.1, 14.7, 1.2], "neutral": 36.2, "climb_m": 7150.0, "at_median_wind": [3.31, 0.467, 0.141], "at_p90_wind": [5.86, 0.577, 0.0973]},
+   "3 km": {"n": [0.406, 1.23, 1.96], "u": [1.22, 3.02, 5.44], "nh_u": [0.334, 0.69, 1.17, 1.93, 3.25], "shares": [15.9, 60.5, 23.6], "neutral": 5.9, "climb_m": 2560.0, "at_median_wind": [3.02, 1.22, 1.21], "at_p90_wind": [5.44, 1.25, 0.684]},
+   "5 km": {"n": [0.872, 1.5, 1.98], "u": [1.02, 2.57, 4.69], "nh_u": [1.21, 1.84, 2.83, 4.51, 7.58], "shares": [2.0, 27.2, 70.8], "neutral": 1.2, "climb_m": 1760.0, "at_median_wind": [2.57, 1.51, 2.94], "at_p90_wind": [4.69, 1.42, 1.5]},
+   "8 km": {"n": [1.3, 1.69, 2.0], "u": [0.765, 1.98, 3.72], "nh_u": [3.21, 4.5, 6.77, 10.9, 18.2], "shares": [0.1, 1.4, 98.5], "neutral": 0.1, "climb_m": 1180.0, "at_median_wind": [1.98, 1.7, 6.89], "at_p90_wind": [3.72, 1.6, 3.39]}
+  },
+  "sea night half": {
+   "1 km": {"n": [0.0, 0.599, 2.0], "u": [0.852, 2.13, 3.74], "nh_u": [0.0, 0.0, 0.281, 0.709, 1.27], "shares": [63.9, 31.7, 4.3], "neutral": 33.5, "climb_m": 3560.0, "at_median_wind": [2.13, 0.593, 0.278], "at_p90_wind": [3.74, 0.561, 0.149]},
+   "3 km": {"n": [0.449, 1.26, 2.01], "u": [0.669, 1.72, 3.21], "nh_u": [0.594, 1.18, 2.12, 3.65, 6.28], "shares": [8.4, 38.9, 52.7], "neutral": 4.8, "climb_m": 1420.0, "at_median_wind": [1.72, 1.27, 2.22], "at_p90_wind": [3.21, 1.17, 1.08]},
+   "5 km": {"n": [1.05, 1.59, 2.08], "u": [0.559, 1.45, 2.77], "nh_u": [2.4, 3.48, 5.38, 8.75, 14.8], "shares": [0.2, 5.6, 94.2], "neutral": 0.1, "climb_m": 930.0, "at_median_wind": [1.45, 1.6, 5.5], "at_p90_wind": [2.77, 1.52, 2.71]},
+   "8 km": {"n": [1.54, 1.8, 2.05], "u": [0.482, 1.25, 2.38], "nh_u": [5.78, 7.82, 11.5, 18.3, 30.6], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 695.0, "at_median_wind": [1.25, 1.81, 11.6], "at_p90_wind": [2.38, 1.76, 5.87]}
+  },
+  "sea morning": {
+   "1 km": {"n": [0.0, 0.637, 1.86], "u": [1.3, 3.01, 5.13], "nh_u": [0.0, 0.0, 0.201, 0.457, 0.818], "shares": [77.8, 20.5, 1.7], "neutral": 31.2, "climb_m": 4960.0, "at_median_wind": [3.01, 0.589, 0.195], "at_p90_wind": [5.13, 0.73, 0.141]},
+   "3 km": {"n": [0.589, 1.38, 2.07], "u": [1.12, 2.72, 4.7], "nh_u": [0.546, 0.926, 1.45, 2.33, 3.89], "shares": [8.7, 59.3, 32.0], "neutral": 3.2, "climb_m": 2060.0, "at_median_wind": [2.72, 1.35, 1.48], "at_p90_wind": [4.7, 1.43, 0.906]},
+   "5 km": {"n": [1.09, 1.64, 2.07], "u": [0.924, 2.32, 4.03], "nh_u": [1.74, 2.4, 3.45, 5.38, 9.05], "shares": [0.5, 14.8, 84.6], "neutral": 0.3, "climb_m": 1450.0, "at_median_wind": [2.32, 1.63, 3.53], "at_p90_wind": [4.03, 1.63, 2.01]},
+   "8 km": {"n": [1.43, 1.81, 2.05], "u": [0.661, 1.68, 3.07], "nh_u": [4.29, 5.83, 8.47, 13.3, 22.0], "shares": [0.0, 0.4, 99.5], "neutral": 0.0, "climb_m": 945.0, "at_median_wind": [1.68, 1.82, 8.64], "at_p90_wind": [3.07, 1.74, 4.49]}
+  },
+  "sea afternoon": {
+   "1 km": {"n": [0.0, 0.375, 1.47], "u": [1.51, 3.69, 6.39], "nh_u": [0.0, 0.0, 0.0932, 0.266, 0.49], "shares": [90.3, 8.9, 0.7], "neutral": 41.1, "climb_m": 10700.0, "at_median_wind": [3.69, 0.337, 0.091], "at_p90_wind": [6.39, 0.505, 0.0783]},
+   "3 km": {"n": [0.209, 1.09, 1.81], "u": [1.35, 3.4, 5.97], "nh_u": [0.169, 0.534, 0.925, 1.51, 2.51], "shares": [23.0, 61.7, 15.3], "neutral": 8.6, "climb_m": 3240.0, "at_median_wind": [3.4, 1.08, 0.951], "at_p90_wind": [5.97, 1.17, 0.586]},
+   "5 km": {"n": [0.721, 1.35, 1.83], "u": [1.14, 2.91, 5.2], "nh_u": [0.962, 1.46, 2.24, 3.57, 5.93], "shares": [3.4, 39.5, 57.1], "neutral": 2.1, "climb_m": 2230.0, "at_median_wind": [2.91, 1.36, 2.33], "at_p90_wind": [5.2, 1.34, 1.28]},
+   "8 km": {"n": [1.22, 1.59, 1.86], "u": [0.93, 2.34, 4.19], "nh_u": [2.76, 3.71, 5.33, 8.25, 13.6], "shares": [0.2, 2.4, 97.4], "neutral": 0.1, "climb_m": 1500.0, "at_median_wind": [2.34, 1.59, 5.43], "at_p90_wind": [4.19, 1.57, 2.96]}
+  },
+  "sea evening": {
+   "1 km": {"n": [0.0, 0.507, 1.84], "u": [0.903, 2.24, 3.95], "nh_u": [0.0, 0.0, 0.22, 0.605, 1.11], "shares": [69.3, 27.2, 3.4], "neutral": 36.0, "climb_m": 4540.0, "at_median_wind": [2.24, 0.489, 0.219], "at_p90_wind": [3.95, 0.456, 0.115]},
+   "3 km": {"n": [0.397, 1.18, 1.9], "u": [0.725, 1.87, 3.49], "nh_u": [0.496, 1.02, 1.8, 3.12, 5.39], "shares": [10.1, 45.1, 44.9], "neutral": 5.7, "climb_m": 1660.0, "at_median_wind": [1.87, 1.18, 1.89], "at_p90_wind": [3.49, 1.15, 0.976]},
+   "5 km": {"n": [0.976, 1.51, 1.97], "u": [0.619, 1.6, 3.03], "nh_u": [2.11, 3.03, 4.61, 7.43, 12.4], "shares": [0.3, 8.2, 91.4], "neutral": 0.2, "climb_m": 1090.0, "at_median_wind": [1.6, 1.51, 4.73], "at_p90_wind": [3.03, 1.49, 2.43]},
+   "8 km": {"n": [1.5, 1.74, 1.98], "u": [0.574, 1.44, 2.63], "nh_u": [5.18, 6.82, 9.67, 14.9, 24.4], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 828.0, "at_median_wind": [1.44, 1.75, 9.7], "at_p90_wind": [2.63, 1.74, 5.26]}
+  },
+  "sea late night": {
+   "1 km": {"n": [0.0, 0.713, 2.13], "u": [0.807, 2.03, 3.54], "nh_u": [0.0, 0.0, 0.359, 0.807, 1.41], "shares": [58.5, 36.3, 5.2], "neutral": 31.1, "climb_m": 2780.0, "at_median_wind": [2.03, 0.697, 0.343], "at_p90_wind": [3.54, 0.74, 0.207]},
+   "3 km": {"n": [0.504, 1.35, 2.1], "u": [0.625, 1.6, 2.9], "nh_u": [0.726, 1.41, 2.47, 4.15, 7.07], "shares": [6.7, 32.7, 60.7], "neutral": 3.9, "climb_m": 1220.0, "at_median_wind": [1.6, 1.36, 2.55], "at_p90_wind": [2.9, 1.24, 1.27]},
+   "5 km": {"n": [1.13, 1.67, 2.16], "u": [0.512, 1.33, 2.48], "nh_u": [2.87, 4.11, 6.23, 10.0, 16.9], "shares": [0.0, 2.9, 97.0], "neutral": 0.0, "climb_m": 802.0, "at_median_wind": [1.33, 1.68, 6.35], "at_p90_wind": [2.48, 1.59, 3.17]},
+   "8 km": {"n": [1.6, 1.87, 2.11], "u": [0.421, 1.09, 2.06], "nh_u": [6.88, 9.35, 13.7, 21.6, 36.0], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 585.0, "at_median_wind": [1.09, 1.88, 13.7], "at_p90_wind": [2.06, 1.82, 7.0]}
+  }
+ },
+ "averaged_from_the_same_rerun": {
+  "land day": {
+   "1 km": {"n": [0.0, 0.969, 2.61], "u": [0.838, 2.26, 4.16], "nh_u": [0.0, 0.0, 0.404, 1.09, 2.2], "shares": [54.8, 33.6, 11.6], "neutral": 39.3, "climb_m": 2480.0},
+   "3 km": {"n": [0.0, 1.48, 2.47], "u": [0.859, 2.43, 4.31], "nh_u": [0.0, 0.504, 1.73, 3.37, 6.35], "shares": [24.9, 30.7, 44.4], "neutral": 21.5, "climb_m": 1730.0},
+   "5 km": {"n": [0.136, 1.66, 2.36], "u": [0.754, 2.15, 3.87], "nh_u": [0.22, 1.87, 3.69, 6.76, 12.4], "shares": [11.1, 15.8, 73.2], "neutral": 9.7, "climb_m": 1350.0},
+   "8 km": {"n": [0.947, 1.71, 2.15], "u": [0.585, 1.63, 3.08], "nh_u": [2.85, 4.79, 8.16, 14.5, 25.7], "shares": [1.5, 3.4, 95.0], "neutral": 1.4, "climb_m": 981.0}
+  },
+  "land night": {
+   "1 km": {"n": [1.42, 2.47, 3.26], "u": [0.432, 1.13, 2.12], "nh_u": [0.953, 1.4, 2.11, 3.35, 5.6], "shares": [2.7, 44.0, 53.3], "neutral": 0.7, "climb_m": 474.0},
+   "3 km": {"n": [1.71, 2.29, 2.71], "u": [0.46, 1.23, 2.36], "nh_u": [2.67, 3.66, 5.49, 8.84, 14.8], "shares": [0.0, 3.0, 97.0], "neutral": 0.0, "climb_m": 546.0},
+   "5 km": {"n": [1.85, 2.25, 2.52], "u": [0.436, 1.16, 2.2], "nh_u": [4.88, 6.51, 9.54, 15.2, 25.6], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 524.0},
+   "8 km": {"n": [1.84, 2.08, 2.29], "u": [0.437, 1.12, 1.94], "nh_u": [8.37, 10.7, 14.8, 23.0, 38.3], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 540.0}
+  },
+  "land day half": {
+   "1 km": {"n": [0.0, 0.592, 2.32], "u": [0.972, 2.48, 4.32], "nh_u": [0.0, 0.0, 0.24, 0.781, 1.57], "shares": [63.1, 30.1, 6.8], "neutral": 46.5, "climb_m": 4170.0},
+   "3 km": {"n": [0.0, 1.31, 2.35], "u": [0.985, 2.63, 4.46], "nh_u": [0.0, 0.0, 1.42, 2.72, 4.96], "shares": [29.9, 33.5, 36.6], "neutral": 25.8, "climb_m": 2110.0},
+   "5 km": {"n": [0.0, 1.54, 2.26], "u": [0.843, 2.31, 3.99], "nh_u": [0.0, 1.54, 3.15, 5.68, 10.2], "shares": [13.3, 18.8, 67.9], "neutral": 11.7, "climb_m": 1590.0},
+   "8 km": {"n": [0.878, 1.63, 2.09], "u": [0.629, 1.73, 3.19], "nh_u": [2.61, 4.3, 7.3, 13.0, 22.8], "shares": [1.8, 4.1, 94.0], "neutral": 1.7, "climb_m": 1100.0}
+  },
+  "land night half": {
+   "1 km": {"n": [1.25, 2.42, 3.24], "u": [0.446, 1.18, 2.23], "nh_u": [0.793, 1.29, 1.99, 3.2, 5.39], "shares": [4.8, 45.5, 49.7], "neutral": 1.3, "climb_m": 503.0},
+   "3 km": {"n": [1.61, 2.27, 2.71], "u": [0.477, 1.29, 2.51], "nh_u": [2.38, 3.39, 5.16, 8.44, 14.2], "shares": [0.0, 5.7, 94.3], "neutral": 0.0, "climb_m": 581.0},
+   "5 km": {"n": [1.77, 2.23, 2.52], "u": [0.453, 1.21, 2.33], "nh_u": [4.45, 6.07, 9.08, 14.6, 24.6], "shares": [0.0, 0.1, 99.9], "neutral": 0.0, "climb_m": 551.0},
+   "8 km": {"n": [1.8, 2.07, 2.29], "u": [0.438, 1.14, 2.0], "nh_u": [7.89, 10.3, 14.5, 22.9, 38.2], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 552.0}
+  },
+  "land morning": {
+   "1 km": {"n": [0.0, 0.951, 2.55], "u": [0.858, 2.24, 3.98], "nh_u": [0.0, 0.0, 0.41, 1.07, 2.09], "shares": [54.0, 35.4, 10.7], "neutral": 40.8, "climb_m": 2440.0},
+   "3 km": {"n": [0.0, 1.6, 2.49], "u": [0.866, 2.4, 4.11], "nh_u": [0.0, 0.594, 1.92, 3.47, 6.41], "shares": [23.9, 27.9, 48.2], "neutral": 21.2, "climb_m": 1560.0},
+   "5 km": {"n": [0.26, 1.76, 2.38], "u": [0.729, 2.07, 3.65], "nh_u": [0.438, 2.18, 4.08, 7.12, 13.0], "shares": [10.3, 12.8, 76.9], "neutral": 9.3, "climb_m": 1230.0},
+   "8 km": {"n": [0.939, 1.73, 2.16], "u": [0.526, 1.44, 2.81], "nh_u": [3.07, 5.39, 9.47, 16.6, 28.5], "shares": [1.6, 2.9, 95.5], "neutral": 1.5, "climb_m": 845.0}
+  },
+  "land afternoon": {
+   "1 km": {"n": [0.0, 0.0, 2.01], "u": [1.14, 2.74, 4.62], "nh_u": [0.0, 0.0, 0.0, 0.55, 1.04], "shares": [72.2, 24.8, 3.0], "neutral": 52.1, "climb_m": null},
+   "3 km": {"n": [0.0, 1.04, 2.07], "u": [1.13, 2.88, 4.77], "nh_u": [0.0, 0.0, 1.05, 2.0, 3.5], "shares": [35.9, 39.2, 24.9], "neutral": 30.3, "climb_m": 2870.0},
+   "5 km": {"n": [0.0, 1.33, 2.02], "u": [0.99, 2.58, 4.26], "nh_u": [0.0, 1.16, 2.45, 4.25, 7.47], "shares": [16.3, 24.8, 58.9], "neutral": 14.0, "climb_m": 2040.0},
+   "8 km": {"n": [0.827, 1.54, 1.97], "u": [0.813, 2.04, 3.44], "nh_u": [2.31, 3.69, 5.82, 9.48, 16.1], "shares": [2.1, 5.3, 92.6], "neutral": 1.9, "climb_m": 1370.0}
+  },
+  "land evening": {
+   "1 km": {"n": [1.01, 2.17, 3.13], "u": [0.509, 1.3, 2.38], "nh_u": [0.577, 1.02, 1.65, 2.69, 4.5], "shares": [8.1, 52.8, 39.1], "neutral": 2.0, "climb_m": 607.0},
+   "3 km": {"n": [1.42, 2.1, 2.59], "u": [0.56, 1.48, 2.77], "nh_u": [1.97, 2.74, 4.12, 6.68, 11.4], "shares": [0.1, 10.4, 89.5], "neutral": 0.0, "climb_m": 727.0},
+   "5 km": {"n": [1.65, 2.1, 2.42], "u": [0.534, 1.4, 2.54], "nh_u": [3.83, 5.09, 7.39, 11.8, 19.5], "shares": [0.0, 0.3, 99.7], "neutral": 0.0, "climb_m": 677.0},
+   "8 km": {"n": [1.73, 2.0, 2.23], "u": [0.552, 1.31, 2.18], "nh_u": [7.13, 8.98, 12.2, 18.0, 28.8], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 658.0}
+  },
+  "land late night": {
+   "1 km": {"n": [1.65, 2.62, 3.32], "u": [0.401, 1.08, 2.04], "nh_u": [1.16, 1.59, 2.33, 3.68, 6.18], "shares": [1.6, 38.2, 60.3], "neutral": 0.6, "climb_m": 429.0},
+   "3 km": {"n": [1.9, 2.41, 2.77], "u": [0.426, 1.12, 2.18], "nh_u": [3.19, 4.29, 6.29, 10.0, 16.5], "shares": [0.0, 0.9, 99.1], "neutral": 0.0, "climb_m": 477.0},
+   "5 km": {"n": [2.0, 2.33, 2.57], "u": [0.399, 1.06, 2.02], "nh_u": [5.63, 7.53, 10.9, 17.2, 28.8], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 460.0},
+   "8 km": {"n": [1.91, 2.14, 2.33], "u": [0.371, 0.972, 1.77], "nh_u": [9.42, 12.2, 17.5, 27.9, 46.4], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 457.0}
+  },
+  "sea day": {
+   "1 km": {"n": [0.0, 0.608, 1.65], "u": [1.11, 2.67, 4.61], "nh_u": [0.0, 0.0, 0.215, 0.463, 0.844], "shares": [77.2, 21.1, 1.7], "neutral": 29.8, "climb_m": 4650.0},
+   "3 km": {"n": [0.636, 1.25, 1.9], "u": [0.956, 2.41, 4.35], "nh_u": [0.637, 0.973, 1.51, 2.45, 4.14], "shares": [5.7, 60.1, 34.3], "neutral": 1.6, "climb_m": 1990.0},
+   "5 km": {"n": [1.03, 1.51, 1.94], "u": [0.806, 2.09, 3.82], "nh_u": [1.68, 2.39, 3.57, 5.68, 9.66], "shares": [0.3, 16.0, 83.7], "neutral": 0.2, "climb_m": 1400.0},
+   "8 km": {"n": [1.4, 1.69, 1.99], "u": [0.625, 1.64, 3.12], "nh_u": [3.95, 5.52, 8.24, 13.4, 22.6], "shares": [0.0, 0.2, 99.8], "neutral": 0.0, "climb_m": 970.0}
+  },
+  "sea night": {
+   "1 km": {"n": [0.0, 0.663, 1.96], "u": [0.703, 1.8, 3.07], "nh_u": [0.0, 0.0, 0.376, 0.832, 1.43], "shares": [57.2, 37.2, 5.6], "neutral": 30.5, "climb_m": 2660.0},
+   "3 km": {"n": [0.571, 1.27, 1.96], "u": [0.531, 1.37, 2.51], "nh_u": [0.956, 1.59, 2.71, 4.6, 7.91], "shares": [3.3, 31.5, 65.1], "neutral": 1.7, "climb_m": 1110.0},
+   "5 km": {"n": [1.14, 1.58, 2.04], "u": [0.447, 1.16, 2.18], "nh_u": [3.21, 4.49, 6.8, 11.1, 18.6], "shares": [0.0, 1.1, 98.9], "neutral": 0.0, "climb_m": 736.0},
+   "8 km": {"n": [1.59, 1.8, 2.03], "u": [0.41, 1.06, 1.97], "nh_u": [7.1, 9.33, 13.6, 21.5, 35.7], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 588.0}
+  },
+  "sea day half": {
+   "1 km": {"n": [0.0, 0.608, 1.6], "u": [1.19, 2.82, 4.77], "nh_u": [0.0, 0.0, 0.206, 0.425, 0.758], "shares": [79.9, 18.7, 1.4], "neutral": 29.6, "climb_m": 4860.0},
+   "3 km": {"n": [0.639, 1.25, 1.88], "u": [1.06, 2.58, 4.5], "nh_u": [0.614, 0.934, 1.43, 2.24, 3.71], "shares": [6.2, 63.5, 30.3], "neutral": 1.7, "climb_m": 2100.0},
+   "5 km": {"n": [1.02, 1.5, 1.91], "u": [0.899, 2.24, 3.95], "nh_u": [1.61, 2.27, 3.34, 5.14, 8.42], "shares": [0.4, 18.2, 81.5], "neutral": 0.2, "climb_m": 1500.0},
+   "8 km": {"n": [1.38, 1.68, 1.97], "u": [0.689, 1.74, 3.21], "nh_u": [3.78, 5.26, 7.73, 12.2, 20.1], "shares": [0.0, 0.3, 99.7], "neutral": 0.0, "climb_m": 1040.0}
+  },
+  "sea night half": {
+   "1 km": {"n": [0.0, 0.652, 1.95], "u": [0.727, 1.85, 3.15], "nh_u": [0.0, 0.0, 0.359, 0.809, 1.4], "shares": [58.4, 36.4, 5.2], "neutral": 30.5, "climb_m": 2780.0},
+   "3 km": {"n": [0.58, 1.26, 1.97], "u": [0.553, 1.44, 2.63], "nh_u": [0.92, 1.51, 2.59, 4.41, 7.63], "shares": [3.3, 33.8, 62.9], "neutral": 1.6, "climb_m": 1160.0},
+   "5 km": {"n": [1.13, 1.57, 2.05], "u": [0.462, 1.21, 2.3], "nh_u": [3.01, 4.25, 6.51, 10.6, 17.9], "shares": [0.0, 1.9, 98.1], "neutral": 0.0, "climb_m": 769.0},
+   "8 km": {"n": [1.58, 1.8, 2.04], "u": [0.414, 1.09, 2.05], "nh_u": [6.72, 8.99, 13.3, 21.3, 35.6], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 600.0}
+  },
+  "sea morning": {
+   "1 km": {"n": [0.0, 0.74, 1.77], "u": [1.18, 2.66, 4.26], "nh_u": [0.0, 0.0171, 0.268, 0.529, 0.883], "shares": [73.0, 25.4, 1.6], "neutral": 24.8, "climb_m": 3730.0},
+   "3 km": {"n": [0.745, 1.38, 2.0], "u": [1.03, 2.41, 3.91], "nh_u": [0.801, 1.16, 1.68, 2.59, 4.22], "shares": [2.9, 58.3, 38.8], "neutral": 0.6, "climb_m": 1790.0},
+   "5 km": {"n": [1.19, 1.63, 2.02], "u": [0.843, 2.06, 3.4], "nh_u": [2.18, 2.83, 3.92, 5.89, 9.76], "shares": [0.0, 6.9, 93.0], "neutral": 0.0, "climb_m": 1280.0},
+   "8 km": {"n": [1.49, 1.79, 2.03], "u": [0.604, 1.48, 2.63], "nh_u": [5.11, 6.75, 9.63, 14.7, 23.9], "shares": [0.0, 0.1, 99.9], "neutral": 0.0, "climb_m": 831.0}
+  },
+  "sea afternoon": {
+   "1 km": {"n": [0.0, 0.5, 1.41], "u": [1.21, 3.06, 5.14], "nh_u": [0.0, 0.0, 0.154, 0.333, 0.583], "shares": [86.8, 12.1, 1.1], "neutral": 34.4, "climb_m": 6500.0},
+   "3 km": {"n": [0.553, 1.13, 1.72], "u": [1.09, 2.84, 4.89], "nh_u": [0.512, 0.779, 1.18, 1.86, 3.07], "shares": [9.5, 68.6, 21.9], "neutral": 2.7, "climb_m": 2540.0},
+   "5 km": {"n": [0.918, 1.36, 1.75], "u": [0.963, 2.49, 4.37], "nh_u": [1.37, 1.84, 2.73, 4.25, 7.04], "shares": [0.7, 29.3, 70.0], "neutral": 0.3, "climb_m": 1830.0},
+   "8 km": {"n": [1.33, 1.59, 1.8], "u": [0.825, 2.06, 3.64], "nh_u": [3.3, 4.3, 6.11, 9.36, 15.4], "shares": [0.0, 0.5, 99.5], "neutral": 0.0, "climb_m": 1310.0}
+  },
+  "sea evening": {
+   "1 km": {"n": [0.0, 0.568, 1.79], "u": [0.777, 1.9, 3.27], "nh_u": [0.0, 0.0, 0.295, 0.694, 1.22], "shares": [63.9, 32.0, 4.1], "neutral": 32.5, "climb_m": 3390.0},
+   "3 km": {"n": [0.553, 1.18, 1.85], "u": [0.595, 1.56, 2.89], "nh_u": [0.832, 1.33, 2.22, 3.75, 6.41], "shares": [3.9, 40.9, 55.3], "neutral": 1.9, "climb_m": 1350.0},
+   "5 km": {"n": [1.07, 1.5, 1.93], "u": [0.525, 1.36, 2.53], "nh_u": [2.69, 3.7, 5.46, 8.68, 14.6], "shares": [0.0, 3.0, 97.0], "neutral": 0.0, "climb_m": 916.0},
+   "8 km": {"n": [1.55, 1.74, 1.95], "u": [0.543, 1.3, 2.25], "nh_u": [6.07, 7.83, 10.7, 16.3, 25.9], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 745.0}
+  },
+  "sea late night": {
+   "1 km": {"n": [0.0, 0.752, 2.09], "u": [0.684, 1.79, 3.03], "nh_u": [0.0, 0.0, 0.445, 0.915, 1.55], "shares": [52.9, 40.8, 6.3], "neutral": 28.5, "climb_m": 2250.0},
+   "3 km": {"n": [0.607, 1.35, 2.06], "u": [0.515, 1.32, 2.38], "nh_u": [1.05, 1.79, 3.04, 5.02, 8.64], "shares": [2.7, 26.7, 70.6], "neutral": 1.2, "climb_m": 988.0},
+   "5 km": {"n": [1.2, 1.66, 2.13], "u": [0.413, 1.07, 2.04], "nh_u": [3.57, 5.07, 7.7, 12.4, 20.9], "shares": [0.0, 0.7, 99.3], "neutral": 0.0, "climb_m": 649.0},
+   "8 km": {"n": [1.63, 1.86, 2.1], "u": [0.344, 0.906, 1.76], "nh_u": [8.0, 11.2, 16.6, 26.3, 44.3], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 483.0}
+  }
+ },
+ "own_mean_records": {
+  "what": "the first reading's script logic on the run's own 120 mean records of the year, land alone, \"day\" and \"night\" by its rule: with the 10 m wind under the layer mean, as the first reading, and with the lowest level's wind in its place, as the hourly reading",
+  "surface_10_m_wind": {
+   "land day": {
+    "1 km": {"n": [0.0, 1.03, 2.6], "u": [0.731, 1.98, 3.58], "nh_u": [0.0, 0.0, 0.495, 1.25, 2.53], "shares": [50.2, 35.8, 14.0], "neutral": 38.1, "climb_m": 2020.0},
+    "3 km": {"n": [0.0, 1.48, 2.46], "u": [0.826, 2.32, 4.07], "nh_u": [0.0, 0.56, 1.81, 3.49, 6.54], "shares": [24.3, 29.8, 45.9], "neutral": 21.0, "climb_m": 1660.0},
+    "5 km": {"n": [0.225, 1.65, 2.35], "u": [0.735, 2.09, 3.74], "nh_u": [0.371, 1.94, 3.78, 6.89, 12.6], "shares": [10.6, 15.3, 74.2], "neutral": 9.3, "climb_m": 1320.0},
+    "8 km": {"n": [0.955, 1.71, 2.15], "u": [0.575, 1.61, 3.02], "nh_u": [2.94, 4.9, 8.29, 14.7, 26.1], "shares": [1.4, 3.2, 95.4], "neutral": 1.3, "climb_m": 965.0}
+   },
+   "land night": {
+    "1 km": {"n": [1.42, 2.46, 3.24], "u": [0.382, 0.993, 1.85], "nh_u": [1.08, 1.6, 2.4, 3.8, 6.38], "shares": [2.2, 36.1, 61.8], "neutral": 0.6, "climb_m": 416.0},
+    "3 km": {"n": [1.71, 2.29, 2.71], "u": [0.45, 1.2, 2.31], "nh_u": [2.73, 3.75, 5.61, 9.02, 15.2], "shares": [0.0, 2.7, 97.3], "neutral": 0.0, "climb_m": 535.0},
+    "5 km": {"n": [1.85, 2.25, 2.52], "u": [0.431, 1.15, 2.18], "nh_u": [4.93, 6.57, 9.63, 15.3, 25.8], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 519.0},
+    "8 km": {"n": [1.84, 2.08, 2.29], "u": [0.436, 1.12, 1.93], "nh_u": [8.42, 10.7, 14.9, 23.0, 38.3], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 538.0}
+   }
+  },
+  "surface_lowest_level_wind": {
+   "land day": {
+    "1 km": {"n": [0.0, 1.03, 2.6], "u": [0.797, 2.15, 3.89], "nh_u": [0.0, 0.0, 0.453, 1.14, 2.31], "shares": [52.4, 35.3, 12.3], "neutral": 38.1, "climb_m": 2210.0},
+    "3 km": {"n": [0.0, 1.48, 2.46], "u": [0.844, 2.37, 4.17], "nh_u": [0.0, 0.548, 1.76, 3.41, 6.41], "shares": [24.4, 30.6, 45.0], "neutral": 21.0, "climb_m": 1700.0},
+    "5 km": {"n": [0.225, 1.65, 2.35], "u": [0.744, 2.12, 3.79], "nh_u": [0.366, 1.92, 3.73, 6.81, 12.5], "shares": [10.6, 15.6, 73.8], "neutral": 9.3, "climb_m": 1340.0},
+    "8 km": {"n": [0.955, 1.71, 2.15], "u": [0.581, 1.62, 3.05], "nh_u": [2.91, 4.86, 8.22, 14.6, 25.9], "shares": [1.4, 3.2, 95.3], "neutral": 1.3, "climb_m": 973.0}
+   },
+   "land night": {
+    "1 km": {"n": [1.42, 2.46, 3.24], "u": [0.415, 1.09, 2.04], "nh_u": [0.986, 1.45, 2.19, 3.47, 5.83], "shares": [2.5, 41.9, 55.6], "neutral": 0.6, "climb_m": 457.0},
+    "3 km": {"n": [1.71, 2.29, 2.71], "u": [0.458, 1.22, 2.34], "nh_u": [2.69, 3.69, 5.52, 8.88, 14.9], "shares": [0.0, 2.9, 97.1], "neutral": 0.0, "climb_m": 544.0},
+    "5 km": {"n": [1.85, 2.25, 2.52], "u": [0.435, 1.16, 2.19], "nh_u": [4.9, 6.53, 9.56, 15.2, 25.6], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 523.0},
+    "8 km": {"n": [1.84, 2.08, 2.29], "u": [0.437, 1.12, 1.93], "nh_u": [8.38, 10.7, 14.8, 23.0, 38.2], "shares": [0.0, 0.0, 100.0], "neutral": 0.0, "climb_m": 540.0}
+   }
+  }
+ },
+ "steadiness": {
+  "cell": "for each barrier height: the ratio of the area-weighted sums, the median over columns and records, and the percent of columns and records below 0.5",
+  "land day": {"1 km": [0.842, 0.893, 9.7], "3 km": [0.857, 0.905, 8.6], "5 km": [0.867, 0.908, 7.4], "8 km": [0.875, 0.906, 6.7]},
+  "land night": {"1 km": [0.781, 0.802, 15.2], "3 km": [0.814, 0.835, 12.3], "5 km": [0.837, 0.858, 10.1], "8 km": [0.875, 0.903, 6.9]},
+  "land day half": {"1 km": [0.846, 0.903, 9.1], "3 km": [0.858, 0.911, 8.4], "5 km": [0.867, 0.912, 7.4], "8 km": [0.875, 0.908, 6.6]},
+  "land night half": {"1 km": [0.788, 0.809, 14.7], "3 km": [0.822, 0.843, 11.7], "5 km": [0.843, 0.865, 9.6], "8 km": [0.875, 0.902, 7.0]},
+  "land morning": {"1 km": [0.846, 0.904, 9.3], "3 km": [0.86, 0.917, 8.7], "5 km": [0.869, 0.914, 7.6], "8 km": [0.869, 0.897, 7.2]},
+  "land afternoon": {"1 km": [0.847, 0.902, 8.9], "3 km": [0.856, 0.905, 8.2], "5 km": [0.866, 0.91, 7.1], "8 km": [0.879, 0.918, 6.1]},
+  "land evening": {"1 km": [0.801, 0.826, 13.0], "3 km": [0.842, 0.868, 9.6], "5 km": [0.86, 0.885, 7.8], "8 km": [0.892, 0.917, 4.9]},
+  "land late night": {"1 km": [0.773, 0.791, 16.5], "3 km": [0.798, 0.815, 13.8], "5 km": [0.823, 0.843, 11.4], "8 km": [0.855, 0.883, 9.0]},
+  "sea day": {"1 km": [0.836, 0.899, 9.4], "3 km": [0.842, 0.897, 9.0], "5 km": [0.857, 0.901, 7.8], "8 km": [0.874, 0.907, 6.7]},
+  "sea night": {"1 km": [0.851, 0.888, 8.7], "3 km": [0.817, 0.847, 11.4], "5 km": [0.82, 0.844, 11.2], "8 km": [0.86, 0.886, 8.3]},
+  "sea day half": {"1 km": [0.836, 0.902, 9.5], "3 km": [0.844, 0.902, 8.9], "5 km": [0.859, 0.906, 7.6], "8 km": [0.876, 0.91, 6.3]},
+  "sea night half": {"1 km": [0.848, 0.888, 8.8], "3 km": [0.821, 0.851, 11.1], "5 km": [0.826, 0.85, 10.8], "8 km": [0.861, 0.886, 8.4]},
+  "sea morning": {"1 km": [0.858, 0.917, 7.5], "3 km": [0.86, 0.914, 7.3], "5 km": [0.867, 0.915, 6.6], "8 km": [0.869, 0.903, 6.5]},
+  "sea afternoon": {"1 km": [0.817, 0.881, 11.5], "3 km": [0.831, 0.886, 10.5], "5 km": [0.852, 0.896, 8.5], "8 km": [0.881, 0.917, 6.1]},
+  "sea evening": {"1 km": [0.836, 0.879, 9.5], "3 km": [0.822, 0.857, 11.2], "5 km": [0.836, 0.864, 9.6], "8 km": [0.88, 0.906, 5.8]},
+  "sea late night": {"1 km": [0.862, 0.895, 8.1], "3 km": [0.82, 0.845, 11.0], "5 km": [0.815, 0.836, 11.9], "8 km": [0.836, 0.86, 10.9]}
+ },
+ "low_level_winds": {
+  "cell": "wind speed in m/s: median, 90th percentile, 99th percentile, largest, rms; one row for each of the six lowest levels, from the sixth above the ground down to the lowest",
+  "sigma": [0.8549, 0.8891, 0.9238, 0.9538, 0.9775, 0.9942],
+  "approximate_height_km": [8.3, 6.2, 4.2, 2.5, 1.2, 0.3],
+  "hourly": {
+   "all": [[2.53, 4.57, 6.8, 15.1, 3.05], [2.33, 4.39, 6.63, 14.0, 2.88], [2.28, 4.42, 6.71, 13.9, 2.88], [2.46, 4.94, 7.4, 15.9, 3.16], [2.6, 5.18, 8.0, 16.7, 3.35], [2.23, 4.56, 7.12, 15.5, 2.93]],
+   "land": [[2.59, 4.69, 7.01, 15.1, 3.13], [2.4, 4.46, 6.75, 14.0, 2.95], [2.29, 4.48, 6.8, 13.9, 2.9], [2.55, 5.09, 7.54, 15.9, 3.27], [2.59, 5.15, 7.92, 15.6, 3.33], [1.97, 4.21, 6.62, 13.0, 2.67]],
+   "sea": [[2.43, 4.37, 6.41, 13.1, 2.91], [2.21, 4.27, 6.41, 12.5, 2.78], [2.27, 4.33, 6.55, 12.6, 2.83], [2.31, 4.65, 7.13, 14.2, 2.99], [2.62, 5.22, 8.11, 16.7, 3.38], [2.68, 5.01, 7.68, 15.5, 3.31]]
+  },
+  "mean_wind_of_a_record": {
+   "all": [[2.2, 3.72, 5.13, 8.17, 2.53], [2.02, 3.61, 5.13, 8.24, 2.4], [1.97, 3.69, 5.33, 8.33, 2.41], [2.11, 4.18, 5.99, 9.13, 2.67], [2.22, 4.35, 6.44, 10.3, 2.81], [1.88, 3.79, 5.7, 8.86, 2.43]],
+   "land": [[2.26, 3.83, 5.28, 8.17, 2.6], [2.1, 3.68, 5.23, 8.24, 2.47], [1.98, 3.74, 5.37, 8.33, 2.43], [2.21, 4.35, 6.12, 9.13, 2.78], [2.22, 4.37, 6.42, 10.3, 2.82], [1.61, 3.52, 5.43, 8.35, 2.2]],
+   "sea": [[2.1, 3.52, 4.84, 7.78, 2.4], [1.88, 3.49, 4.97, 7.82, 2.29], [1.96, 3.6, 5.28, 7.9, 2.37], [1.96, 3.85, 5.75, 8.36, 2.48], [2.22, 4.31, 6.48, 9.64, 2.8], [2.32, 4.13, 6.0, 8.86, 2.75]]
+  },
+  "mean_hourly_speed_of_a_record": {"all": [[2.58, 4.09, 5.57, 8.98, 2.89], [2.38, 3.95, 5.51, 8.48, 2.73], [2.32, 4.04, 5.68, 8.9, 2.73], [2.49, 4.55, 6.34, 10.1, 3.01], [2.64, 4.77, 6.78, 10.4, 3.19], [2.28, 4.19, 6.03, 9.01, 2.78]]}
+ },
+ "snapshots_against_own_means": {
+  "what": "the means of the hourly snapshots over each record against the run's own mean of the record's 143 steps: rms difference, then the rms of the run's own mean, over every record, level and column",
+  "ua_m_s": [0.0356, 8.19],
+  "va_m_s": [0.036, 1.89],
+  "ta_k": [0.02744, 275.1],
+  "tas_k": [0.004137, 304.8],
+  "czen": [0.000149, 0.351],
+  "wind_by_level_m_s": {
+   "what": "the six lowest levels, from the sixth above the ground down to the lowest: the rms of the vector difference, and the rms speed of the run's own mean",
+   "difference": [0.021, 0.02, 0.023, 0.032, 0.082, 0.15],
+   "own": [2.52, 2.35, 2.46, 2.85, 2.89, 2.23]
+  },
+  "meaning": "the snapshots are read as the means are. The lowest level differs most, by 0.15 m/s of 2.23: the model writes a snapshot's vorticity and divergence before the step's diabatic tendencies, surface friction and vertical mixing among them, enter the spectral state (plasim.f90: snapshotsp ahead of spectrald) and accumulates its means after them (outaccu), so a snapshot's lowest winds stand a few percent above the state the means hold"
+ },
+ "against_first_reading": {
+  "what": "land, by the first reading's day and night: for each height the median N h / U by day and by night, then the percent below 0.5 and above 2 by day and by night",
+  "first_reading": {"1 km": [0.391, 2.24, [54.8, 13.6], [2.9, 57.2]], "3 km": [1.71, 5.46, [25.9, 44.4], [0.0, 96.6]], "5 km": [3.73, 9.43, [11.7, 72.0], [0.0, 100.0]], "8 km": [8.94, 15.7, [2.2, 94.5], [0.0, 100.0]]},
+  "this_run_means": {"1 km": [0.404, 2.11, [54.8, 11.6], [2.7, 53.3]], "3 km": [1.73, 5.49, [24.9, 44.4], [0.0, 97.0]], "5 km": [3.69, 9.54, [11.1, 73.2], [0.0, 100.0]], "8 km": [8.16, 14.8, [1.5, 95.0], [0.0, 100.0]]},
+  "this_run_hourly": {"1 km": [0.0772, 1.55, [70.5, 5.2], [7.7, 35.3]], "3 km": [1.14, 4.23, [33.7, 30.2], [0.3, 89.6]], "5 km": [2.7, 7.67, [16.4, 61.9], [0.0, 99.4]], "8 km": [6.41, 13.0, [4.0, 90.1], [0.0, 100.0]]},
+  "meaning": "the means of this run return the first reading: medians of 0.40 and 2.1 against 0.39 and 2.2 at 1 km, 1.7 and 5.5 at 3 km in both, 3.7 and 9.5 against 3.7 and 9.4 at 5 km, 8.2 and 14.8 against 8.9 and 15.7 at 8 km, and shares within 4 points. The other run, its year 30 and its 3.6 K of warmth therefore leave the classes where the first reading found them, and the difference between the hourly columns and the means is the averaging's"
+ },
+ "what_the_averaging_hid": {
+  "what": "land, by half of the solar day: each pair gives the hourly value, then the value of the 143-step means",
+  "by_height": {
+   "1 km": {
+    "day half": {"u_median_m_s": [2.9, 2.48], "u_ratio": 1.17, "n_h_over_u_median": [0.0782, 0.24], "percent_above_two": [5.2, 6.8]},
+    "night half": {"u_median_m_s": [1.51, 1.18], "u_ratio": 1.27, "n_h_over_u_median": [1.55, 1.99], "percent_above_two": [35.3, 49.7]}
+   },
+   "3 km": {
+    "day half": {"u_median_m_s": [3.01, 2.63], "u_ratio": 1.14, "n_h_over_u_median": [1.14, 1.42], "percent_above_two": [30.2, 36.6]},
+    "night half": {"u_median_m_s": [1.57, 1.29], "u_ratio": 1.22, "n_h_over_u_median": [4.23, 5.16], "percent_above_two": [89.6, 94.3]}
+   },
+   "5 km": {
+    "day half": {"u_median_m_s": [2.62, 2.31], "u_ratio": 1.13, "n_h_over_u_median": [2.7, 3.15], "percent_above_two": [61.9, 67.9]},
+    "night half": {"u_median_m_s": [1.43, 1.21], "u_ratio": 1.18, "n_h_over_u_median": [7.67, 9.08], "percent_above_two": [99.4, 99.9]}
+   },
+   "8 km": {
+    "day half": {"u_median_m_s": [1.95, 1.73], "u_ratio": 1.13, "n_h_over_u_median": [6.4, 7.3], "percent_above_two": [90.1, 94.0]},
+    "night half": {"u_median_m_s": [1.27, 1.14], "u_ratio": 1.12, "n_h_over_u_median": [12.9, 14.5], "percent_above_two": [100.0, 100.0]}
+   }
+  },
+  "wind": "the hourly median U stands 1.13 to 1.17 times the means' by day and 1.12 to 1.27 times at night, the most in the night's first kilometre: a mean over 71.5 hours hides an eighth of the day's wind and up to a fifth of the night's. N keeps its night median within 0.01 x 10^-3 per second, so N h / U falls with the wind: its medians stand 11% to 22% lower at night and 12% to 20% lower by day before 3 km and more",
+  "steadiness": "the vector-mean wind of a record holds 0.85 to 0.87 of the mean hourly speed over land by day and 0.79 to 0.88 at night, from the 1 km layer to the 8 km layer; the late night's first kilometre is the least steady, 0.77, with 17% of its columns and records below 0.5",
+  "level_winds": "on the six lowest levels the hourly speed has medians of 2.2 to 2.6 m/s, 90th percentiles of 4.4 to 5.2 m/s, an rms of 2.9 to 3.4 m/s and largest values of 13.9 to 16.7 m/s; the mean winds of the records have 1.9 to 2.2, 3.6 to 4.4, 2.4 to 2.8 and 8.2 to 10.3 m/s. The hourly median, 90th percentile and rms stand 1.15 to 1.23 times the means', and the largest hourly wind 1.6 to 1.9 times the largest mean"
+ },
+ "results_of_the_first_reading": {
+  "first": "stands for relief of 1 km by day, which the air crosses in 70% of the day half's columns and hours (N h / U below 0.5; 63% in the means), and for relief of 5 and 8 km, before which it stands blocked (above 2) in 62% and 90% by day and in 99% and 100% at night. It changes at night before 1 km: the median falls from 2.0 in the means to 1.55 and the share above 2 from 50% to 35%, so that the largest class, 57%, lies between 0.5 and 2, where the published thresholds place breaking waves and a flow that splits in part. It changes by day before 3 km: the median falls from 1.4 to 1.1 and the share above 2 from 37% to 30%, beside 34% below 0.5 and 36% between; the afternoon's median is 0.82 with 40% below 0.5, the morning's 1.6 with 41% above 2. At night before 3 km the share above 2 is 90%, from 94%",
+  "second": "stands: the weak stability and the weak wind offset each other. The hourly layer-mean wind over land has medians of 2.6 to 3.0 m/s by day and 1.4 to 1.6 m/s at night in the layers of 1 to 5 km, with 90th percentiles of 4.7 to 5.3 and 2.7 to 3.0 m/s, where the means gave medians of 2.3 to 2.6 and 1.2 to 1.3 m/s. U / N has medians of 0.62 to 0.71 km at night, from 0.50 to 0.58 km in the means, and of 2.6, 1.9 and 1.2 km by day for 3, 5 and 8 km, so a lunar barrier acts at night as an Earth barrier 1.4 to 1.6 times its height at 10 m/s and 0.01 per second",
+  "third": "narrows to the night and to the higher relief. At night this air meets relief of 3 km and more blocked, as the means said. By day it meets relief of 3 km, near the 3.7 km median of a cell-wide window, with N h / U below 2 in 70% of the columns and hours, and at night it meets relief of 1 km with N h / U between 0.5 and 2 in 57%: mountain waves, breaking waves and partial splitting belong to relief up to about 3 km by day and near 1 km at night, and flow around barriers to the night and to relief of 5 km and more"
+ },
+ "limits": [
+  "one year, twelve solar days, of one run at T21: cells 171 km wide over cell-mean heights hold no slope wind, no channel and no barrier narrower than a cell, and steps of 30 minutes hold no gust shorter than an hour",
+  "the run stands 3.6 K above the year that followed the forcing run's restart; its means return the first reading within 6% in the medians at 1 to 5 km and within 9% at 8 km, which bounds what the warmth changes here",
+  "a snapshot holds its lowest winds ahead of the step's friction and mixing: U of the 1 km layer has medians of 2.26 and 1.13 m/s by day and night in the snapshots' means and 2.15 and 1.09 m/s in the run's own means by the same method, 4% to 5% apart, and 1% to 3% apart at 3 km",
+  "the lowest level's wind stands for the surface value: on the run's own means the 10 m wind raises the 1 km medians of N h / U from 0.45 and 2.2 to 0.50 and 2.4, by 9%, and the 3 km medians from 1.76 and 5.5 to 1.81 and 5.6, by 2% to 3%",
+  "the wind's angle to a barrier is unknown, so the whole speed stands for the component across it and N h / U is a lower bound for a ridge met obliquely; N is the dry stability, as in the first reading",
+  "the thresholds 0.5 and 2 follow published work cited from memory and marked to verify (lab/design/terrain.md)"
+ ],
+ "proposed_ridge_cases": {
+  "status": "a proposal; each case is sized as lab/design/terrain.md section 5 sizes stage (a) and starts at the author's word",
+  "basis": "land, hourly: for each time of day, the wind of the layer a ridge of 1 km or of 3 km fills at its median and at its 90th percentile, with the median stability of the columns and hours whose wind lies near that value, and N h / U from the pair; night is the night half",
+  "cases": [
+   {"time": "morning", "wind": "median", "ridge_1_km": {"u_m_s": 2.61, "n_per_s": 0.000714, "n_h_over_u": 0.27}, "ridge_3_km": {"u_m_s": 2.74, "n_per_s": 0.00159, "n_h_over_u": 1.7}},
+   {"time": "morning", "wind": "90th percentile", "ridge_1_km": {"u_m_s": 4.78, "n_per_s": 0.0, "n_h_over_u": 0.0}, "ridge_3_km": {"u_m_s": 4.87, "n_per_s": 0.000774, "n_h_over_u": 0.48}},
+   {"time": "afternoon", "wind": "median", "ridge_1_km": {"u_m_s": 3.21, "n_per_s": 0.0, "n_h_over_u": 0.0}, "ridge_3_km": {"u_m_s": 3.31, "n_per_s": 0.000977, "n_h_over_u": 0.89}},
+   {"time": "afternoon", "wind": "90th percentile", "ridge_1_km": {"u_m_s": 5.56, "n_per_s": 0.0, "n_h_over_u": 0.0}, "ridge_3_km": {"u_m_s": 5.66, "n_per_s": 0.000585, "n_h_over_u": 0.31}},
+   {"time": "night", "wind": "median", "ridge_1_km": {"u_m_s": 1.51, "n_per_s": 0.00243, "n_h_over_u": 1.6}, "ridge_3_km": {"u_m_s": 1.57, "n_per_s": 0.00228, "n_h_over_u": 4.4}},
+   {"time": "night", "wind": "90th percentile", "ridge_1_km": {"u_m_s": 2.76, "n_per_s": 0.00244, "n_h_over_u": 0.88}, "ridge_3_km": {"u_m_s": 2.98, "n_per_s": 0.00222, "n_h_over_u": 2.2}}
+  ],
+  "reading": "nine pairs hold stable air and span N h / U from 0.27 to 4.4: for a 1 km ridge the morning's median wind (0.27) and the night's 90th-percentile and median winds (0.88 and 1.6); for a 3 km ridge the afternoon's and the morning's 90th-percentile winds (0.31 and 0.48), their median winds (0.89 and 1.7) and the night's two (2.2 and 4.4). The three other pairs are neutral: by day the first kilometre is neutral or unstable in 49% of the land's columns and hours, 54% in the afternoon, and the faster winds blow in such layers, so a 1 km ridge then stands inside a mixed layer; the case that fits it is a neutral layer of stated depth under stable air, which belongs to the soundings of stage (c)",
+  "against_stage_a": "stage (a) runs 2.5 m/s and 0.002 per second, a wind between the night's median and its 90th percentile at 0.8 of the night's stability, at N h / U of 0.5, 1 and 2: its three values span the 1 km ridge and the 3 km ridge by day, and the 3 km ridge at the night's median wind, 4.4, lies beyond them"
+ }
+}

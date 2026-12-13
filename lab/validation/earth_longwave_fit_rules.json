@@ -1,0 +1,153 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the rules for reading one Earth run of the ten-level GCM with the sea surface temperature and the sea ice held at the control's climatology files and the longwave correction by height (patch 09, NLWCORR) switched on with a table fitted on Earth's columns: the run and its one difference from the fixed-sea Kuo run of section 19 of lab/design/gap_series.md, the window, the quantities with section 19's definitions, marks and bands, the central measure after section 20, and the result that counts as the state's share having moved, fixed before any output of the fifteen-year run is read for a physical quantity",
+ "made": "2026-12-05",
+ "evidence": "rules, with no reading of the fifteen-year run. The fit of the table and the check of the patch beside the off-line copy were made beforehand and are stated here as the state of knowledge; each is a calculation or a reading of test copies of four steps and ten days. The marks, bands and definitions are those of lab/validation/earth_fixed_sea_rules.json and lab/validation/earth_clear_sky_infrared.json, unchanged; the verdict's threshold and the readings beside it are set here",
+ "tags": "[read] a named source; [code] source code or a run; [calc] arithmetic here; [lit] published work, with the state of the reading in the rules it comes from; [int] interpretation; [prop] proposal",
+ "state_of_knowledge": "as these rules are written the fifteen-year run is under way on the compute machine (started 2026-12-06T01:02:38Z). Of its files the driver's first two log lines (the start and year 1's start with the machine's load) and its PID alone were read. Read beforehand for a physical quantity: the uncorrected fixed-sea Kuo run's sample and reference pass of the clear-sky reading (for the fit), the two four-step test copies and the ten-day test copy of the corrected configuration, and the uncorrected run's first ten days (for the patch check). The ten-day copy starts cold, and its fluxes state nothing of the settled run",
+ "read_beforehand": [
+  "AGENTS.md of the lab's checkout: Commits, File and evidence practice, Writing, Software work",
+  "lab/design/gap_series.md, sections 19 and 20; lab/validation/earth_fixed_sea.json (the Kuo run's folder, hashes, readings and definitions), lab/validation/earth_fixed_sea_rules.json and lab/validation/earth_clear_sky_infrared.json (rules, sample, column_and_layers, checks, shares_with_the_power_layout, proposed_next, noticed, raw_output, machine)",
+  "notes/defect_log.md, B18 and B50",
+  "models/exoplasim/patches/09-longwave-by-height.patch and models/exoplasim/README.md on patch 09 and lwcorr.dat; lab/worldlab/exoplasim.py, Longwave and longwave_table; python/climate/gcm/plasim_longwave.py in full",
+  "the build's source on the compute machine (build 3f9c2fe89d01ee5c): radmod.f90, lw_correction (lines 2715 to 2737), its call at the end of lwr (line 2678) and the clear-sky codes' filling (lines 1141 to 1150); landmod.f90, lines 337 to 343, which set the land share dls to 1 or 0 at 0.5 of the mask; plasim.f90 on NSTPW in low-I/O mode (line 1371)",
+  "Terluna, read-only at its main branch (0800daaf): climate/gcm/README.md, 'The longwave by height' (lines 781 to 819) and 'The longwave correction near 301 K' (lines 1349 to 1392), with a search of the file for the later refits",
+  "the scripts of the clear-sky reading and of the fixed-sea runs on the research drive, with the earlier studies' reductions they load: lwcopy.py, refmodel.py, ref_pass.py, reduce_lw.py; prepare_run.py, run_fixed.sh, reduce_batch.sh, budget_run.py, check_run.py, cloud_run.py, read_fixed.py; reduce_earth15.py, budget.py, reduce_cloud.py, read_bands.py"
+ ],
+ "fit": {
+  "tag": "[calc] made before these rules; a calibration of one scheme against a reference calculation on one run's columns",
+  "sample": "the 60 records of the clear-sky reading's checks, every column, 122,880 columns of years 6 to 15 of the fixed-sea Kuo run, on which the reference was passed with the humidity inside each layer as a power of pressure on eight sublayers. Section 20 offered a pass of the whole sample of 360 records as the other choice; the 60 serve where the mean errors by layer over land and over sea agree between two halves of 30 records within about 0.5 W/m2. They agree within 0.11 W/m2 (0.11 over land, 0.04 over sea), and under the even lay-out the 60 records' mean errors stand within 0.05 W/m2 of the 360 records', so no further reference pass was made",
+  "error": "for each column, PlaSim's flux converging in each of the ten layers by the off-line copy less the reference's, and the copy's net flux at the ground less the reference's, W/m2; the eleven errors sum to the copy's net flux at the top less the reference's",
+  "method": "Terluna's fit_correction (climate/gcm/plasim_longwave.py): one row of temperatures, the sample's mean temperature of each layer and of the surface; over land and over sea apart, each term scaled with its own temperature as (T / tref)^4; a mean outgoing infrared equal to the reference's",
+  "departures_from_terlunas_method": [
+   "each term is the mean error over the mean of (T / tref)^4, the form Terluna's routine gives its top layer, which removes each layer's mean error over land and over sea exactly; Terluna's routine fits the nine lower layers by least squares on (T / tref)^4, which on Earth's range of temperatures leaves mean errors of up to 0.53 W/m2 in a layer and 1.30 W/m2 at the ground. The least-squares table is kept beside the fit, unused",
+   "the ground takes a term of its own, fitted as the layers' are; in Terluna's routine the ground's term stays zero and the top layer's term carries the ground's error with the top's. With eleven terms the mean outgoing infrared equals the reference's of itself",
+   "the columns are every column of each sampled record, both codes without cloud, weighted by area; Terluna's were cloud-free 3-day means with equal weights",
+   "the errors are differences of the flux converging in each layer; Terluna's were differences of heating rates times each layer's heat capacity",
+   "the reference column is laid out by the clear-sky reading's rule with the power lay-out; Terluna's was laid out by gcm_column_levels"
+  ],
+  "land_and_sea": "as lw_correction tells them apart: the land share dls, 1 on land and 0 elsewhere, so that sea ice takes the sea's row; 673 of 2,048 columns are land, 0.2884 of the area",
+  "table": {
+   "order": "the ten layers from the top (sigma 0.038, 0.119, 0.211, 0.317, 0.437, 0.567, 0.699, 0.823, 0.924, 0.983), then the ground",
+   "half_levels": [0.0, 0.0766, 0.1616, 0.2601, 0.3736, 0.5, 0.6336, 0.7651, 0.8816, 0.9666, 1.0],
+   "land_w_m2": [1.7135, 4.1782, 8.3757, 7.0665, 3.8937, 0.5666, -1.8698, -4.6747, -8.706, -4.6226, -3.1849],
+   "sea_w_m2": [1.8791, 5.5302, 9.0426, 6.8665, 2.7354, -1.3449, -3.6273, -3.9999, -6.9521, -13.5363, 6.9681],
+   "temperature_k": [215.258, 209.4, 223.366, 238.758, 252.971, 263.698, 271.857, 278.075, 282.751, 285.712, 287.534],
+   "sign": "a positive term is an extra escape to space: the layer cools more, or the ground loses more infrared, and the outgoing infrared rises by the sum of the eleven terms, 2.46 W/m2 over land and 3.67 W/m2 over sea on the sample, 3.32 W/m2 in the global mean",
+   "lwcorr_dat_sha256": "82f54a274bce18f32de7b7ebcd564d8f1dc3a28ea5b7930031ba489da2fc1887",
+   "format": "three rows of eleven values as lab/worldlab/exoplasim.py's longwave_table writes them; that function returns the same text from these values, byte for byte"
+  },
+  "residual_w_m2": {
+   "on_the_sample": "zero in the mean of each layer and of the ground over land and over sea, by the form of the fit. By column the root mean square of a layer's error falls from 2.0 to 12.8 W/m2 before to 0.8 to 3.6 W/m2 after, and of the ground's from 8.9 to 5.7 W/m2, while the top's stays at 4.1 (4.2 before). Within 30 degrees of the equator the layers keep +2.3 to -1.9 W/m2 and beyond it -2.0 to +1.6 W/m2; the largest layer residuals of a band of 30 degrees are 3.7 W/m2 in the lowest layer and 3.0 W/m2 at sigma 0.211, both between 90 S and 60 S. At the top the corrected copy stands 1.6 and 2.7 W/m2 below the reference in the two tropical bands and 5.8 and 4.9 W/m2 above it in the two polar bands; at the ground the bands keep -7.1 to +4.4 W/m2",
+   "held_out": "a table fitted on one half of the records leaves on the other half at most 0.12 W/m2 in a layer over land and 0.04 W/m2 over sea, 0.11 and 0.05 W/m2 at the top",
+   "beside_terlunas_rule": "Terluna's fit left each layer within 2.5 W/m2 in every band of latitude and takes a refit where a layer strays further. On Earth the two rows scaled with temperature leave six layer residuals of a band beyond 2.5 W/m2: 2.5, 3.0, 3.0 and 3.7 W/m2 between 90 S and 60 S, 3.2 W/m2 between 60 N and 90 N and 2.7 W/m2 between the equator and 30 N. The table therefore removes the mean and leaves a pattern by latitude"
+  },
+  "patch_beside_the_copy": {
+   "tag": "[code; calc]",
+   "ground": "two cold starts of four steps with a record at every step, without and with the correction: the net flux at the ground moves by the ground's term at the surface temperature that code 107 holds, within 0.011 W/m2 in the global mean and 0.023 W/m2 root mean square at the first record, in the clear-sky code 102 and in the all-sky code 177 alike, and within 0.001 W/m2 over the 221 cells of sea ice, which take the sea's row; with the two rows exchanged the difference is 5.3 W/m2 in the mean and 10.2 W/m2 root mean square. With a record at every step the output's air temperature holds the start's 250 K, so the terms at the top are read on the ten-day copy",
+   "top": "ten days of the corrected configuration with a record a day, nine record steps: the records' clear-sky outgoing infrared less the copy's with the table is -0.011 W/m2 in the global mean (-0.005 over land, -0.013 over sea), where the uncorrected run's first ten days give -0.030 W/m2 for the copy alone; the table adds 1.493 W/m2 in the model and 1.504 W/m2 in the copy (2.320 and 2.325 over land, 1.158 and 1.171 over sea). By band of 30 degrees the records less the copy read +0.16, +0.36, -0.25, -0.30, +0.22 and -0.20 W/m2 beside the uncorrected run's +0.12, +0.31, -0.25, -0.32, +0.18 and -0.07 W/m2. At the ground the same difference is -0.72 W/m2 beside the uncorrected run's -0.61 W/m2, the mismatch of the lowest layer's temperature at a record's step",
+   "outcome": "the patch applies the table as the fit assumed: rows by the land share, sea ice with the sea, each term times (T / tref)^4 with the layer's own temperature and the surface's, summed from the ground upward and taken from the net flux at each layer's top, in the clear-sky pass and in the all-sky pass. No change to the fit followed",
+   "code_107": "in a corrected run the surface's upward clear-sky flux holds the ground's term, so the surface temperature of a record's step is taken from code 107 over the emissivity times sigma plus the ground's term over tref^4"
+  }
+ },
+ "run": {
+  "name": "earth_fixed_kuo_lwcorr, in agents/earth_longwave_fit/runs on the compute machine",
+  "one_difference": "the fixed-sea Kuo run of section 19 (earth_fixed_kuo) with NLWCORR = 1 in radmod_namelist and the fitted table as lwcorr.dat. The folder takes that run's 33 input files, each held to the sha256 of its preparation record; 32 agree with it by hash, radmod_namelist differs from it in the entry NLWCORR alone (sha256 e56a916f507e3c21eae2587365bd6ee337dfc46300c3526bc90a91fe29d426c2, the uncorrected run's cd705a2c6fafcc2a112edd554df15ee6748497d387b0387b12145e8dc0e302b0), and lwcorr.dat is the one file beside the inputs",
+  "executable_sha256": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e",
+  "build": "exoplasim-3f9c2fe89d01ee5c, most_plasim_t21_l10_p4.x, the nine fixed-sea runs' executable, which holds patch 09; no model was built",
+  "course": "fifteen model years from a cold start in yearly segments of 17,520 steps on 4 processes at nice 10, by the fixed-sea runs' driver with this work's folder",
+  "a_failed_run": "a run that aborts, or whose sea or ice departs from the files, is a result: the year, the message and the log's last lines are recorded, the reading stops and the work is handed back"
+ },
+ "window": {
+  "read": "means over model years 6 to 15, with the ten yearly means beside them, set beside the uncorrected fixed-sea Kuo run's of the same years",
+  "spread": "the standard deviation of each run's ten yearly means about their least-squares line; a difference between the two runs smaller than twice the larger spread carries the note that it lies within the spread",
+  "trend": "the least-squares slope over years 6 to 15 with its standard error; a slope larger in size than twice its standard error is named a trend"
+ },
+ "quantities": {
+  "tag": "[prop] section 19's marks and bands, from lab/validation/earth_fixed_sea_rules.json (sha256 1b7227f1c6e9752734b8547e43e5d3fdfac69ff8b4a6ac66f26fb6e3bf3877ba), unchanged; observed value and band in brackets",
+  "marks": [
+   "net flux at the top, W/m2: codes 178 + 179, global mean (0.71; 1.0)",
+   "the sea's heat uptake, W/m2 of the globe: the mean over the sea of code 901 less code 709, times the sea's share of the globe (0.71; 1.0)",
+   "absorbed sunlight, W/m2: code 178 (240.9; 2.5)",
+   "outgoing infrared, W/m2: code 179 with the sign reversed (240.1; 2.5)",
+   "the cloud's shortwave effect, W/m2: code 178 less code 103 (-45.8; 3.0)",
+   "the cloud's longwave effect, W/m2: code 179 less code 104 (27.9; 3.0)",
+   "column vapour, kg/m2: code 230 (24.9; 1.5)",
+   "rain, mm/day: codes 142 + 143 (2.69; 0.15)",
+   "cloud cover: code 164 (0.68; 0.03)",
+   "the land's surface temperature, K: code 139 over land (281.74; 2.0)"
+  ],
+  "beside_the_marks": [
+   "the clear sky's outgoing infrared: code 104 with the sign reversed, the value at each record's step, beside CERES's 268.1 W/m2 for cloud-free scenes and 266.85 W/m2 for every column",
+   "the land's heat uptake and the residual of the net flux at the top, as section 19 read them",
+   "cloud cover by level: the mean of code 162 on each of the ten levels, and the cover of the levels above sigma 0.4, between 0.4 and 0.8 and below 0.8 under random overlap, by the cloud reduction of section 19",
+   "the temperature and the specific humidity on each of the ten levels, means of years 6 to 15 from the same reduction (the humidity as interval means under defect A10's rule): the global mean, the mean within 30 degrees of the equator and the mean beyond it, by the Gaussian rows' centres",
+   "the cloud's two effects carry the one-step sampling of the clear-sky codes in both runs alike (section 19), so their differences between the two runs hold and their distances from CERES carry the bias"
+  ],
+  "reading": "each quantity is read by the reductions that read the uncorrected run (budget_run.py, check_run.py and cloud_run.py of agents/fixed_sea_runs/scripts, copied unchanged), so that the two runs are read alike. A quantity lies inside its band where its distance from the observed value is at most the band; outside its band it stands nearer the observed value than the uncorrected run's or has moved away"
+ },
+ "sea_and_ice_against_the_files": "every record of the sea's temperature (MOST_OCEAN, code 939), the ice mask (MOST_ICE, code 710) and the ice thickness (code 711) of years 1 to 15 is compared with the file's field at that record's step plus one on the model's own calendar, by section 19's routine (check_run.py). The sea follows the file where the largest difference stays below 1e-4 K, the mask where no cell differs, and the thickness where the largest difference stays below 1e-6 m. A run that departs ends the reading",
+ "central_measure": {
+  "tag": "[calc] section 20's definitions on the corrected run's own columns",
+  "observed": "CERES EBAF Ed4.0, July 2005 to June 2015: 268.1 W/m2 of clear-sky outgoing infrared for cloud-free scenes (Loeb et al. 2018, Table 5), 266.85 W/m2 in every column [lit, as lab/validation/earth_clear_sky_infrared.json holds it]",
+  "sample": "the size of section 20's check sample: in year y the records y-5, y+55, y+115, y+175, y+235 and y+295, six a year, 60 records of 2,048 columns, 122,880 columns, the same record numbers as the fit's sample in the uncorrected run",
+  "state_at_a_records_step": "as section 20: the surface temperature from code 107 (with the ground's term, see `fit.patch_beside_the_copy.code_107`), the humidity from the next record, the air temperature and the surface pressure from the mean of the two records about the step, mko3's ozone, 400 ppm of CO2",
+  "reference": "the correlated-k model with the table of key 4d7f190b96de7e0a through the clear-sky reading's refmodel.py, unchanged: the humidity inside each layer as a power of pressure on eight sublayers, the fit's lay-out, first; the even lay-out on two sublayers beside it",
+  "shortfall": "P_all - 266.85, P_all the global mean of code 104 over every record of years 6 to 15 with its sign reversed",
+  "scheme_share": "P_S - R_S: the corrected run's clear-sky outgoing infrared by its records less the reference's on the same columns at the same steps. It divides into P_S - C_S, the records less the copy with the table on the estimated state, and C_S - R_S. By layer: the copy's flux converging in each layer with the table less the reference's, and at the ground the net flux, over land and over sea",
+  "state_share": "R_S - 266.85: the reference on the corrected run's columns against the every-column observed value",
+  "closure": "P_all - 268.1 = -1.25 + (P_all - P_S) + (P_S - R_S) + (R_S - 266.85)",
+  "the_days_sampling": "the copy with the table at the record step's surface temperature less the same at the mean surface temperature of the 48 hours about the step, as section 20 sized it",
+  "uncorrected_run": {
+   "section_20": "on 737,280 columns the state's share reads -11.16 W/m2 under the even lay-out and -9.99 W/m2 under the power lay-out, and the scheme's share -2.16 and -3.33 W/m2",
+   "on_the_same_60_records": "code 104 253.57 W/m2, the reference 255.72 W/m2 under the even lay-out and 256.90 W/m2 under the power lay-out: the state's share -11.13 and -9.95 W/m2, the scheme's share -2.15 and -3.33 W/m2"
+  }
+ },
+ "verdict": {
+  "threshold_w_m2": 2.5,
+  "threshold_from": "the outgoing infrared's band in lab/validation/earth_fixed_sea_rules.json, the band of section 20's verdict",
+  "measure": "the state's share of the corrected run less the uncorrected run's on the same 60 records, which equals the reference's outgoing infrared on the corrected run's columns less the same on the uncorrected run's; the power lay-out gives the verdict and the even lay-out stands beside it",
+  "moved": "the state's share has moved where it is smaller in size by 2.5 W/m2 or more: the reference reads 2.5 W/m2 or more of outgoing infrared above its value on the uncorrected run's columns",
+  "unmoved": "the share is unmoved where the difference is smaller in size than 2.5 W/m2; the record then states the difference with the yearly spread of the clear sky's outgoing infrared beside it",
+  "moved_the_wrong_way": "the share has moved the wrong way where it is larger in size by 2.5 W/m2 or more",
+  "the_fit_on_the_runs_own_columns": "the fit holds on the corrected run's columns where the scheme's share at the top lies within 1.0 W/m2 and each layer's mean residual over land and over sea lies within 2.5 W/m2, Terluna's rule for a refit. Where it fails the verdict stands as provisional, the state having left the columns the table was fitted on, and the record sizes a refit",
+  "provisional": "the verdict is provisional as well where the records less the copy with the table, P_S - C_S, exceed 1.0 W/m2 in the global mean or 2.5 W/m2 in a band of 30 degrees, section 20's rule"
+ },
+ "what_each_result_implies": {
+  "tag": "[int] fixed beforehand; the acceptance of any setting stays the author's",
+  "moved": "the corrected cooling changes the upper air's temperature and vapour enough to change the deficit that a fitted cloud offsets, so the longwave repair comes before a convection setting is accepted: a reference humidity fitted under the uncorrected scheme (sections 17 and 19) is refitted under the correction, and the moved part of B50's undivided share belongs to B18",
+  "unmoved": "the state's share forms apart from the scheme's misplaced cooling, so the order of the two repairs is free as far as the clear sky's deficit goes: a convection setting can be fitted before or after the longwave repair, and B50's undivided share stays with the model's temperature, its vapour's distribution and both sides' errors. The readings beside the verdict then tell whether the correction moves the quantity the fits rest on",
+  "moved_the_wrong_way": "the corrected cooling deepens the deficit that the fitted cloud offsets, so the correction alone would widen the offset: the two repairs are then fitted together, a reference humidity being fitted under the correction, and the correction stays out of a design run until that fit is read"
+ },
+ "readings_beside_the_verdict": {
+  "tag": "[calc] stated beforehand, with no verdict of their own",
+  "the_fits_own_quantity": "the fits of sections 17 and 19 set the reference humidity where the sea's heat uptake crosses 0.71 W/m2. Where the corrected run's uptake differs from the uncorrected run's 7.01 W/m2 by more than the mark's band of 1.0 W/m2, a reference humidity fitted before the correction would change after it, whatever the state's share reads; the record gives the change beside section 19's slopes of the uptake against RH_BM",
+  "the_grounds_term": "the table's ground term changes the net infrared at the sea's surface directly, by +6.97 W/m2 of loss at 287.5 K over sea. The record gives the mean of that term over the sea at the records' steps times the sea's share, the part of the uptake's change that the term places at the surface with no change of the air. The reference's own distance from its line-by-line model at the ground, 2.6 to 5.4 W/m2 low in the downward flux on four moist columns (lab/validation/earth_clear_sky_infrared.json), is of the term's size, and the record states it beside the uptake",
+  "upper_air": "the change of temperature and of specific humidity on the levels above sigma 0.5 and the change of the cover above sigma 0.4, beside the Moon's response in B18 (the top two levels 7 to 11 K colder, high cloud from 20 to 46 % of the sky in one year under a slab sea)"
+ },
+ "limits_known_beforehand": [
+  "one realization of each run at T21 on ten levels, with the surface of 0.71 of the globe held at the files, so the settled surface temperature under the correction stays unread",
+  "the table removes the scheme's mean error by layer over land and over sea on the uncorrected run's columns and leaves a pattern by latitude, 5 to 6 W/m2 at the top of the polar bands; it applies in cloudy columns the terms fitted without cloud",
+  "the reference is a calculation from HITRAN lines and MT_CKD 4.3 whose correlated-k scheme stood within 1.24 W/m2 of its line-by-line model at the top on six columns and 2.6 to 5.4 W/m2 low at the surface of the moist ones, so the ground's term and the lowest layers' terms carry the reference's own error; by layer the two stood within 2.5 W/m2 save one layer of one column",
+  "the by-layer terms rest on the off-line copy, which the records check at the top and at the ground; the runs write no heating by process",
+  "the air temperature at a record's step is a 48-hour mean and the clear-sky codes hold one step a day",
+  "the observed value is a global mean for cloud-free scenes of 2005 to 2015 beside a model at 400 ppm of CO2, and spans 2.7 W/m2 between the product's editions"
+ ],
+ "scripts": {
+  "where": "agents/earth_longwave_fit/scripts on the compute machine and on the research drive",
+  "sha256_as_these_rules_are_written": {
+   "lwfit_common.py": "4555c77460435f006f10dd614a7663d1f191538f88ec1f3b3e08e3815d90de2e",
+   "fit_lwcorr.py": "36e71c6cf9a6d4e4f75d4bd2b6bae66ccb1ca45f55a1cd6d88fb44efd400ad79",
+   "prepare_lw.py": "ed5a84b354bf1cf36751ac6af2deb6ef092dc128079503ffe1c29878af1fcce0",
+   "reduce_lwc.py": "d093c53e95e4c79ab0c7b7bac781011c339620edae88734e945edb82ab9d0365",
+   "patch_check.py": "9882e3d464854ec811ff6bc39dda53e9c170257b56396c79a811b9bf46fb1f77",
+   "run_lw.sh": "a72c9748a06c409fa660f37af2901e21ca155955a519d98c9545642a627f22e0"
+  },
+  "outputs_sha256": {
+   "out/fit.json": "5534716e7bde4e970e2845ab7b2042c57b903818794c3d9b5f601c8910814630",
+   "out/patch_check.json": "f8716ff52258c1a4832e4a03c4c8bab5031f8d9728bbc082594b10eb71508cc2",
+   "runs/earth_fixed_kuo_lwcorr.prepare.json": "stated in the readings' record"
+  },
+  "reused_unchanged": "agents/clear_sky_infrared/scripts: lwcopy.py (04c83a75...f062) and refmodel.py (e00e4084...7f78), with that reading's sample and reference pass read in place; agents/fixed_sea_runs/scripts: budget_run.py, check_run.py and cloud_run.py, copied"
+ }
+}

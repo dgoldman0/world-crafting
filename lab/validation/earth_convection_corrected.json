@@ -1,0 +1,2102 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "the simplified Betts-Miller scheme and its parcel mixing, read on the corrected Earth control: the control with RAYSCALE 3.6522 (lab/validation/earth_control_warmth.json; T21, ten levels, ten model years from a cold start, daily means) run four more times under the scheme at the lab's defaults, with EPS_BM 0 on one mixing step and EPS_BM 1.27, 2.1 and 3.29 per e-folding of pressure on four; the four runs and the corrected Kuo run read by Palmer and Singh's zero-buoyancy diagnostic on their raining tropical sea points and set against the observed Earth, with the corrected Kuo run as the yardstick",
+ "made": "2026-12-02",
+ "made_by": "scripts kept on the research drive (agents/earth_corrected/scripts: prepare_corrected.py, run_corrected.sh, analyse.sh, columns_corrected.py, reduce_corrected.py and read_corrected.py on the compute machine, the columns and readings through the first convection study's own columns.py, reading.py and zbp.py and the global means through the Rayleigh study's reduce_runs.py and read_runs.py; make_record.py on the laptop)",
+ "evidence": "four new model runs, one realization each, and calculations on their output and on the corrected Kuo run's under rules fixed before any output of the new runs was read; observed and ERA5 values are literature values, and no outside data were handled",
+ "rules": "# The convection runs on the corrected Earth control: rules fixed 2026-12-02, 07:11 EST, before any output of the four new runs was read\n\nAn addendum to three earlier rule files, whose terms hold here unchanged wherever these rules are silent:\n`agents/earth_convection/rules.md` (the columns, layers, years, diagnostic and statistics), `agents/earth_mixing/rules_mixing.md`\n(the marks at 850 to 500 hPa and the reading in kelvin) and `agents/earth_rayleigh/rules.md` (the global quantities, the\nobserved values with their sources, the trend and the settled temperature).\n\nThe earlier convection runs stood on a control that ran about 8 K too warm, since `solarini` computes a Rayleigh\ncoefficient of 0.2738 for the lab's Sun file where PlaSim's Earth value is 1.0 (defect log B16). The project's rule of\n2 December 2026 has an Earth-like control state `RAYSCALE` as the reciprocal of that coefficient, 3.6522 for the lab's\nSun, and the control so corrected holds 290.81 K over years 6–10 under Kuo's scheme `[read: agents/earth_rayleigh/readings.json]`.\n\n**The questions.** On the corrected control, which settings of the simplified Betts–Miller scheme's parcel mixing bring\nthe raining tropics into ERA5's range of effective entrainment, and does each run lie nearer the observed Earth than\nthe corrected Kuo run does?\n\n**State of knowledge as these rules are written.** The four new runs were computing. Of them, the preparation's\ntwo-step copies had printed a Rayleigh coefficient of 0.999994 each, and the drivers' logs had recorded the start of\nyear 1; no other output of theirs had been read. The corrected Kuo run's global means are known from the Rayleigh\nstudy; its columns had been read by no diagnostic.\n\n## The runs\n\n| Run | Convection | `EPS_BM`, per e-folding of pressure | `NSUB_BM` | Source |\n|---|---|---|---|---|\n| `earth_rayleigh` (the corrected Kuo run) | Kuo, `NPRC = 1` | | | The Rayleigh study's run, read in place |\n| `earth_corr_bm_000_n1` | simplified Betts–Miller, `NPRC = 2` | 0 | 1 | new |\n| `earth_corr_bm_127_n4` | the same | 1.27, ERA5's fit | 4 | new |\n| `earth_corr_bm_210_n4` | the same | 2.1, the mode of ERA5's histogram | 4 | new |\n| `earth_corr_bm_329_n4` | the same | 3.29, the upper end of ERA5's range | 4 | new |\n\nEach new run is the corrected Kuo run again: `scripts/prepare_corrected.py` copies that run's 33 input files, holds\neach to the sha256 its preparation recorded, and replaces `rainmod_namelist` with the first convection study's\n(`earth_betts_miller`: `TAU_BM = 7200`, `RH_BM = 0.7`, `CIN_BM = 0`, the default depth share, the shallow cap on),\nrewriting `EPS_BM` and `NSUB_BM`. It stops unless the folder differs from the corrected Kuo run's in\n`rainmod_namelist` alone, and from the uncorrected Betts–Miller run's in `RAYSCALE` (1.0 to 3.6522) and those two\nentries alone; it passed for all four. The executable is the control's own file (sha256 `424e6163…`). T21 on ten levels,\n4 processes at nice 10, a cold start, ten model years in yearly segments of 17,520 steps, daily means, the four side\nby side.\n\nA run that aborts is a result: the year, the abort message and the log's last lines are recorded, its settings stay\nas stated, and the years it completed are read only where years 6 to 10 are whole.\n\n## Reading 1: the effective entrainment (unchanged rules)\n\nThe columns of `earth_convection/rules.md`: sea points within 20° of the equator whose daily mean rains at least\n5 mm/day, years 6 to 10, the humidity as the mean of a record and the next. The diagnostic of that file, read by its\nown `columns.py` and `reading.py` at 850 to 500 hPa (per km, and per e-folding of pressure) and at σ 0.85 to 0.5:\nthe count of columns, the median, the quartiles, the mean column's value and the principal axis across columns.\n\nThe marks of `rules_mixing.md`, on the median across columns and the mean column's value at 850 to 500 hPa:\n\n| Outcome | Condition |\n|---|---|\n| Inside the measured range | Both lie from 0.15 to 0.4 per km |\n| Diluted below the range | Both lie from 0.075 up to 0.15 per km |\n| Near the undiluted reading | Both lie below 0.075 per km |\n| Beyond the range | Both lie above 0.4 per km |\n| Split | The two fall in different rows; both are reported with their rows |\n\nIn kelvin, at the six levels near 830, 705, 571, 440, 319 and 212 hPa: the raining air less the fine undiluted\nparcel (the mean across columns), and on the mean column the air less the zero-buoyancy state at ERA5's fit of 0.154\nper km, with that state at 0.15 and 0.4 per km, each at the run's own humidity. Beside them, the layer's relative\nhumidity. ERA5's values are the literature values of the earlier files (Palmer and Singh 2025, as Terluna's dilution\nreport read them: 0.154 per km by the fit, 0.15 to 0.4 per km around the histogram, about 0.83 for the layer's\nrelative humidity).\n\n**What the correction changed.** Each corrected run less its twin on the uncorrected control (`earth_control`,\n`earth_betts_miller`, `earth_mix_127_n4`, `earth_mix_210_n4`, `earth_mix_329_n4`, from the earlier readings as they\nstand): the median, the mean column and the layer's relative humidity, with no threshold.\n\n## Reading 2: against the observed Earth, with the corrected Kuo run as the yardstick\n\nKuo's scheme is the released model's own, so the corrected Kuo run is the yardstick. For each run, over years 6 to 10,\nby the Rayleigh study's routines (`agents/earth_warmth/scripts/budget.py` through `earth_rayleigh/scripts/reduce_runs.py`\nand `read_runs.py`, so that the five runs' numbers have one origin):\n\n| Quantity | Observed | Source |\n|---|---|---|\n| Surface temperature, global mean | 288 K | `[lit: standard value]` |\n| Column vapour | 25 kg/m² | `[lit: standard value]` |\n| Rain | 2.7 mm/day | `[lit: GPCP's global mean, as the earlier reading recalled it]` |\n| Cloud cover | 0.68 | `[lit: Rossow and Schiffer 1999, as the earlier reading recalled it]` |\n| Absorbed sunlight | 240.9 W/m² | `[lit: CERES EBAF Ed4.0, July 2005–June 2015, Loeb et al. 2018, J. Climate 31, 895; the fluxes as the earlier reading recalled them]` |\n| Outgoing infrared | 240.1 W/m² | `[lit: the same]` |\n| Net at the top | +0.71 W/m² | `[lit: the same]` |\n| Sea ice, both hemispheres | 20.9 million km² | `[read: PlaSim's climatology file N032_surf_0210.sra, the earlier reading's value]` |\n| Surface temperature of the sea points between 30° S and 30° N | 299.63 K | `[read: the same mean of PlaSim's sea-temperature file N032_surf_0169.sra, from the Rayleigh study's reduction]` |\n\nThe surface temperature of every point between 30° S and 30° N is reported beside the last row with no observed\nvalue, since no outside data are downloaded and the earlier files hold no observed value for it.\n\n**The mark for each quantity and run.** With d(run) the absolute difference of the run's mean over years 6 to 10 from\nthe observed value, a Betts–Miller run lies *nearer* the observed Earth than the corrected Kuo run where\nd(run) < d(Kuo), and *farther* where d(run) > d(Kuo). Both distances are reported. Where the two distances differ by\nless than the larger of the two runs' ranges of yearly values across years 6 to 10, the mark carries the note\n\"within the years' range\", since one realization of each run on a warming climate separates no smaller difference.\nThe marks are counted per run, with no weights among the quantities and no overall verdict drawn from the count.\n\n**The trend and the settled temperature** (marks 3 and 4 of `earth_rayleigh/rules.md`): the least-squares slope of the\nyearly surface temperature over years 6 to 10, and the crossing of zero of the line fitted to the yearly net at the top\non the yearly surface temperature over years 2–10 and over years 5–10, given as a range; a fit whose slope is zero or\npositive, or whose years span less than 0.3 K, gives no estimate. The distance of each run's estimated settled\ntemperature from 288 K is given beside the distance of its mean over years 6 to 10.\n\n## Reading 3: the plan's gate, as far as ten warming years allow\n\nThe plan's gate (`PLAN.md`, the decisions on fixes): a fix serves every world as one component when the Earth control\nstays within 2σ of the released model's yearly means with it on; otherwise it becomes a switch that stays off for\nEarth. Here the fix is the simplified Betts–Miller scheme at each of the four settings, the released model's means are\nthe corrected Kuo run's, and the test is applied to the nine quantities of reading 2.\n\n- σ for each quantity is the standard deviation of the corrected Kuo run's five yearly means of years 6 to 10 about\n  their least-squares line (three degrees of freedom), so that the warming is kept out of the spread.\n- A run passes on a quantity where its mean over years 6 to 10 lies within 2σ of the corrected Kuo run's mean over\n  the same years. The difference is also given in units of σ.\n- A run that passes on all nine quantities stays inside the gate as far as these years show; a run that leaves it on\n  any quantity is, by the gate, a setting that stays a switch off for Earth, as far as these years show.\n\nWhat ten years from a cold start leave undecided is stated with the result: the gate's σ is the year-to-year spread\nof a settled released model, estimated here from five detrended years of one realization; each difference of means\nholds a difference in the pace of warming together with a difference of climate; and the gate's verdict on settled\nclimates waits for runs long enough to end the warming.\n\n## A published mean tropical sounding\n\nOne search of the open web in generic terms and one retrieval were made for a published mean tropical sounding with\nits values (the mean hurricane-season sounding of the West Indies, Jordan 1958, and its later revision). Neither\nreturned the table's values in a form that can be cited with them, so the runs' tropical temperature profile is set\nbeside no sounding here, and the comparison is left out.\n\n## Limits, stated with every result\n\nT21 on ten levels, with three levels inside 850 to 500 hPa; ten model years from a cold start on a 50 m slab sea\nwithout heat transport, still gaining heat; one realization of each run; a T21 cell's daily mean as the column, and a\nday's humidity from two instants; observed and ERA5 values as literature values, the fluxes as recalled by the earlier\nreading, the sea ice and the tropical sea temperature from PlaSim's own climatology files; the zero-buoyancy state at\nthe model's own humidity, with ERA5's rate applied above the layer it was fitted on; `EPS_BM` per e-folding of pressure\ncarried from ERA5's values per km at the 8.22 km per e-folding of ERA5's layer; a change of climate between two runs\nchanges the columns selected. Nothing here is a statement about the Moon's real climate.\n\n## Machine\n\nFour runs side by side on the compute machine, each on 4 processes at nice 10 with `--bind-to none`, started detached\nat a load of 0.3 with 119 GB of memory available and 1153 GB of disk free; analysis with `OPENBLAS_NUM_THREADS=1`.\nRaw output stays on the compute machine. Scripts, these rules and the reduced readings go to the laptop's research\ndrive, and the record to `lab/validation/earth_convection_corrected.json`.\n",
+ "rules_sha256": "b479f6c5dfd21a893093115fe1102dbb1d561fc61aa2081a4b05d019e798c72c",
+ "rules_of_the_earlier_studies": "the rules of this record are an addendum to three earlier files, whose terms hold where these are silent: the first convection study's (lab/validation/earth_convection.json, sha256 c71be60cb466220831a1e8af51edc9f961421af1b62dfc055cf39573c2d72c9f: columns, layers, years, diagnostic), the mixing study's (lab/validation/earth_convection_mixing.json, sha256 4435de34f6647f711162244de787c1ea4b342fd3a4db91f89b2ef00d994e1946: the marks and the reading in kelvin) and the Rayleigh study's (lab/validation/earth_control_warmth.json, sha256 8398d50813bc6c9a0652f46aa4c535762c8f65f8bc3118de37b583747365a936: the global quantities, the observed values, the trend and the settled temperature)",
+ "machine": {
+  "what": "the compute machine of lab/validation/compute_machine_profile.json",
+  "code": {
+   "commit": "a0117bddd4b1d511716197822c35cb880d64564e",
+   "what": "the twin runs' copy of the lab's code, which wrote the Kuo control"
+  },
+  "build": {
+   "key": "3f9c2fe89d01ee5c",
+   "executable_sha256": "424e6163bf13c348b7a4559155072bb8e51740efd7e5c3166c6dd29c91dd2e6e",
+   "shared_with_the_corrected_kuo_run": true
+  },
+  "side_by_side": "the four runs computed together, 16 processes on the machine's 32 threads at a load of 16: a model year took 121 to 124 s of wall time on one mixing step and 128 to 134 s on four, and the four finished all ten years 22.0 minutes after their start; the five column reductions and four budget reductions then ran side by side in 7 minutes"
+ },
+ "runs": {
+  "earth_corr_bm_000_n1": {
+   "what": "new: the corrected Kuo run again under the simplified Betts-Miller scheme at the lab's defaults, with EPS_BM = 0.0 and NSUB_BM = 1",
+   "rainmod_namelist": {
+    "NCLOUDS": "1",
+    "NSTORAIN": "0",
+    "CWGREF": "9.80665",
+    "CWSCALE": "1.0",
+    "CONVDAY": "86400.0",
+    "NEVAPPREC": "1",
+    "NPRC": "2",
+    "TAU_BM": "7200.0",
+    "RH_BM": "0.7",
+    "EPS_BM": "0.0",
+    "CIN_BM": "0.0",
+    "DSIGDEEP_BM": "0.19738465334320257",
+    "NSUB_BM": "1",
+    "NSHCAP_BM": "1"
+   },
+   "rayscale": "3.6522",
+   "rayleigh_coefficient_printed_by_the_two_step_copy": 0.9999940010344543,
+   "pair_with_the_corrected_kuo_run": {
+    "input_files_differing": [
+     "rainmod_namelist"
+    ]
+   },
+   "pair_with_the_uncorrected_betts_miller_run": {
+    "input_files_differing": [
+     "radmod_namelist"
+    ],
+    "rainmod_entries_differing": [],
+    "radmod_entries_differing": {
+     "RAYSCALE": [
+      "1.0",
+      "3.6522"
+     ]
+    }
+   },
+   "processes": 4,
+   "nice": 10,
+   "start": "cold",
+   "model_years": 10,
+   "steps_a_year": 17520,
+   "started": "2026-12-02T12:03:46Z",
+   "ended": "2026-12-02T12:24:13Z",
+   "ended_as": "finished 10 years",
+   "wall_s_by_year": [
+    122.66,
+    122.44,
+    121.98,
+    123.64,
+    124.27,
+    120.96,
+    123.67,
+    122.08,
+    122.53,
+    122.54
+   ],
+   "wall_minutes": 20.4,
+   "aborts": 0,
+   "abort_lines": []
+  },
+  "earth_corr_bm_127_n4": {
+   "what": "new: the corrected Kuo run again under the simplified Betts-Miller scheme at the lab's defaults, with EPS_BM = 1.27 and NSUB_BM = 4",
+   "rainmod_namelist": {
+    "NCLOUDS": "1",
+    "NSTORAIN": "0",
+    "CWGREF": "9.80665",
+    "CWSCALE": "1.0",
+    "CONVDAY": "86400.0",
+    "NEVAPPREC": "1",
+    "NPRC": "2",
+    "TAU_BM": "7200.0",
+    "RH_BM": "0.7",
+    "EPS_BM": "1.27",
+    "CIN_BM": "0.0",
+    "DSIGDEEP_BM": "0.19738465334320257",
+    "NSUB_BM": "4",
+    "NSHCAP_BM": "1"
+   },
+   "rayscale": "3.6522",
+   "rayleigh_coefficient_printed_by_the_two_step_copy": 0.9999940010344543,
+   "pair_with_the_corrected_kuo_run": {
+    "input_files_differing": [
+     "rainmod_namelist"
+    ]
+   },
+   "pair_with_the_uncorrected_betts_miller_run": {
+    "input_files_differing": [
+     "radmod_namelist",
+     "rainmod_namelist"
+    ],
+    "rainmod_entries_differing": [
+     "EPS_BM",
+     "NSUB_BM"
+    ],
+    "radmod_entries_differing": {
+     "RAYSCALE": [
+      "1.0",
+      "3.6522"
+     ]
+    }
+   },
+   "processes": 4,
+   "nice": 10,
+   "start": "cold",
+   "model_years": 10,
+   "steps_a_year": 17520,
+   "started": "2026-12-02T12:03:46Z",
+   "ended": "2026-12-02T12:25:40Z",
+   "ended_as": "finished 10 years",
+   "wall_s_by_year": [
+    129.05,
+    129.62,
+    132.68,
+    132.69,
+    132.89,
+    133.21,
+    128.94,
+    132.87,
+    131.11,
+    129.97
+   ],
+   "wall_minutes": 21.9,
+   "aborts": 0,
+   "abort_lines": []
+  },
+  "earth_corr_bm_210_n4": {
+   "what": "new: the corrected Kuo run again under the simplified Betts-Miller scheme at the lab's defaults, with EPS_BM = 2.1 and NSUB_BM = 4",
+   "rainmod_namelist": {
+    "NCLOUDS": "1",
+    "NSTORAIN": "0",
+    "CWGREF": "9.80665",
+    "CWSCALE": "1.0",
+    "CONVDAY": "86400.0",
+    "NEVAPPREC": "1",
+    "NPRC": "2",
+    "TAU_BM": "7200.0",
+    "RH_BM": "0.7",
+    "EPS_BM": "2.1",
+    "CIN_BM": "0.0",
+    "DSIGDEEP_BM": "0.19738465334320257",
+    "NSUB_BM": "4",
+    "NSHCAP_BM": "1"
+   },
+   "rayscale": "3.6522",
+   "rayleigh_coefficient_printed_by_the_two_step_copy": 0.9999940010344543,
+   "pair_with_the_corrected_kuo_run": {
+    "input_files_differing": [
+     "rainmod_namelist"
+    ]
+   },
+   "pair_with_the_uncorrected_betts_miller_run": {
+    "input_files_differing": [
+     "radmod_namelist",
+     "rainmod_namelist"
+    ],
+    "rainmod_entries_differing": [
+     "EPS_BM",
+     "NSUB_BM"
+    ],
+    "radmod_entries_differing": {
+     "RAYSCALE": [
+      "1.0",
+      "3.6522"
+     ]
+    }
+   },
+   "processes": 4,
+   "nice": 10,
+   "start": "cold",
+   "model_years": 10,
+   "steps_a_year": 17520,
+   "started": "2026-12-02T12:03:46Z",
+   "ended": "2026-12-02T12:25:44Z",
+   "ended_as": "finished 10 years",
+   "wall_s_by_year": [
+    129.05,
+    132.17,
+    131.47,
+    132.69,
+    133.07,
+    131.56,
+    132.56,
+    132.85,
+    133.73,
+    128.49
+   ],
+   "wall_minutes": 22.0,
+   "aborts": 0,
+   "abort_lines": []
+  },
+  "earth_corr_bm_329_n4": {
+   "what": "new: the corrected Kuo run again under the simplified Betts-Miller scheme at the lab's defaults, with EPS_BM = 3.29 and NSUB_BM = 4",
+   "rainmod_namelist": {
+    "NCLOUDS": "1",
+    "NSTORAIN": "0",
+    "CWGREF": "9.80665",
+    "CWSCALE": "1.0",
+    "CONVDAY": "86400.0",
+    "NEVAPPREC": "1",
+    "NPRC": "2",
+    "TAU_BM": "7200.0",
+    "RH_BM": "0.7",
+    "EPS_BM": "3.29",
+    "CIN_BM": "0.0",
+    "DSIGDEEP_BM": "0.19738465334320257",
+    "NSUB_BM": "4",
+    "NSHCAP_BM": "1"
+   },
+   "rayscale": "3.6522",
+   "rayleigh_coefficient_printed_by_the_two_step_copy": 0.9999940010344543,
+   "pair_with_the_corrected_kuo_run": {
+    "input_files_differing": [
+     "rainmod_namelist"
+    ]
+   },
+   "pair_with_the_uncorrected_betts_miller_run": {
+    "input_files_differing": [
+     "radmod_namelist",
+     "rainmod_namelist"
+    ],
+    "rainmod_entries_differing": [
+     "EPS_BM",
+     "NSUB_BM"
+    ],
+    "radmod_entries_differing": {
+     "RAYSCALE": [
+      "1.0",
+      "3.6522"
+     ]
+    }
+   },
+   "processes": 4,
+   "nice": 10,
+   "start": "cold",
+   "model_years": 10,
+   "steps_a_year": 17520,
+   "started": "2026-12-02T12:03:46Z",
+   "ended": "2026-12-02T12:25:36Z",
+   "ended_as": "finished 10 years",
+   "wall_s_by_year": [
+    129.36,
+    129.79,
+    131.24,
+    131.96,
+    130.71,
+    130.84,
+    131.8,
+    131.23,
+    132.61,
+    129.88
+   ],
+   "wall_minutes": 21.8,
+   "aborts": 0,
+   "abort_lines": []
+  },
+  "earth_rayleigh": {
+   "what": "the Rayleigh study's run earth_rayleigh, read in place (agents/earth_rayleigh/runs on the compute machine): the twin runs' Earth control with RAYSCALE 3.6522, Kuo's scheme; its global means are that study's, and its columns were read here for the first time",
+   "record": "lab/validation/earth_control_warmth.json"
+  }
+ },
+ "era5": {
+  "per_km": {
+   "fit": 0.154,
+   "lo": 0.15,
+   "hi": 0.4
+  },
+  "per_efold": {
+   "fit": 1.27,
+   "lo": 1.23,
+   "hi": 3.29
+  },
+  "layer": "850 to 500 hPa, 4.36 km",
+  "columns": "daily means at ocean points raining at least 5 mm/day",
+  "evidence": "literature values of Palmer and Singh (2025) as Terluna's dilution report read them; no reanalysis data were handled"
+ },
+ "observed": {
+  "values": {
+   "surface_k": 288.0,
+   "vapour_kg_m2": 25.0,
+   "rain_mm_day": 2.7,
+   "cloud_cover": 0.68,
+   "absorbed_sunlight": 240.9,
+   "outgoing_infrared": 240.1,
+   "net_top": 0.71,
+   "sea_ice_mkm2": 20.9,
+   "surface_k_sea_30S_30N": 299.63
+  },
+  "evidence": "literature values, as the Rayleigh study's rules hold them: 288 K and 25 kg/m2 as standard values; the fluxes of CERES EBAF Ed4.0, July 2005 to June 2015 (Loeb et al. 2018, J. Climate 31, 895), as the earlier reading recalled them; rain as GPCP's global mean and cloud cover after Rossow and Schiffer (1999), both as recalled; the sea ice is the annual mean of PlaSim's own climatology file (N032_surf_0210.sra) and the tropical sea temperature the sea-point mean between 30 S and 30 N of PlaSim's sea-temperature file (N032_surf_0169.sra), both read; no outside data were handled"
+ },
+ "readings": {
+  "earth_rayleigh": {
+   "what": "Earth, corrected control, Kuo (the Rayleigh study's run, its columns read here)",
+   "eps_bm_per_efold": null,
+   "nsub_bm": null,
+   "columns": 214044,
+   "share_of_sea_days_read": 0.302,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": -0.0455,
+     "p25": -0.0949,
+     "p75": -0.0075,
+     "mean_column": -0.0414
+    },
+    "per_efold": {
+     "median": -0.383,
+     "p25": -0.798,
+     "p75": -0.063,
+     "mean_column": -0.348
+    },
+    "principal_axis_per_km": -0.029,
+    "layer_depth_m": 4466
+   },
+   "effective_rate_sigma_085_05_per_efold": {
+    "median": -0.334,
+    "p25": -0.719,
+    "p75": -0.011,
+    "mean_column": -0.292
+   },
+   "mark": {
+    "median_row": "Near the undiluted reading",
+    "mean_column_row": "Near the undiluted reading",
+    "outcome": "Near the undiluted reading"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.757,
+    "columns_median": 0.782,
+    "mean_column": 0.759
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     213,
+     320,
+     440,
+     572,
+     705,
+     830
+    ],
+    "condensation_level_of_the_mean_column_hpa": 951,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      3.23,
+      1.2,
+      0.47,
+      -0.7,
+      -0.68,
+      -0.61
+     ],
+     "columns_median": [
+      3.01,
+      1.22,
+      0.49,
+      -0.58,
+      -0.59,
+      -0.5
+     ],
+     "mean_column": [
+      3.16,
+      1.12,
+      0.41,
+      -0.74,
+      -0.71,
+      -0.64
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      9.68,
+      5.66,
+      3.22,
+      0.95,
+      0.11,
+      -0.4
+     ],
+     "lo": [
+      9.53,
+      5.54,
+      3.15,
+      0.91,
+      0.09,
+      -0.41
+     ],
+     "hi": [
+      17.48,
+      11.89,
+      7.36,
+      3.53,
+      1.4,
+      -0.02
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -6.53,
+     -4.54,
+     -2.81,
+     -1.69,
+     -0.82,
+     -0.24
+    ],
+    "mean_column_temperature_k": [
+     241.23,
+     259.76,
+     272.22,
+     280.85,
+     288.31,
+     293.93
+    ],
+    "mean_column_relative_humidity": [
+     0.73,
+     0.72,
+     0.69,
+     0.73,
+     0.75,
+     0.82
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 4.8,
+    "convective_share": 0.94,
+    "sea_points_mm_day": 5.22,
+    "sea_points_convective_share": 0.95,
+    "columns_read_mm_day": 14.01,
+    "columns_read_convective_share": 0.96
+   }
+  },
+  "earth_corr_bm_000_n1": {
+   "what": "Earth, corrected control, simplified Betts-Miller, undiluted parcel (EPS_BM 0, NSUB_BM 1)",
+   "eps_bm_per_efold": 0.0,
+   "nsub_bm": 1,
+   "columns": 173202,
+   "share_of_sea_days_read": 0.245,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": -0.0582,
+     "p25": -0.0948,
+     "p75": -0.0301,
+     "mean_column": -0.0696
+    },
+    "per_efold": {
+     "median": -0.499,
+     "p25": -0.813,
+     "p75": -0.259,
+     "mean_column": -0.597
+    },
+    "principal_axis_per_km": -0.239,
+    "layer_depth_m": 4554
+   },
+   "effective_rate_sigma_085_05_per_efold": {
+    "median": -0.352,
+    "p25": -0.687,
+    "p75": -0.149,
+    "mean_column": -0.492
+   },
+   "mark": {
+    "median_row": "Near the undiluted reading",
+    "mean_column_row": "Near the undiluted reading",
+    "outcome": "Near the undiluted reading"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.69,
+    "columns_median": 0.71,
+    "mean_column": 0.691
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     212,
+     319,
+     440,
+     571,
+     705,
+     830
+    ],
+    "condensation_level_of_the_mean_column_hpa": 897,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      2.74,
+      2.65,
+      2.53,
+      1.67,
+      0.99,
+      -0.0
+     ],
+     "columns_median": [
+      2.15,
+      2.32,
+      2.29,
+      1.52,
+      1.04,
+      -0.12
+     ],
+     "mean_column": [
+      2.58,
+      2.53,
+      2.47,
+      1.61,
+      0.95,
+      -0.04
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      11.71,
+      8.45,
+      6.18,
+      3.77,
+      1.95,
+      0.22
+     ],
+     "lo": [
+      11.5,
+      8.3,
+      6.08,
+      3.72,
+      1.93,
+      0.21
+     ],
+     "hi": [
+      22.29,
+      16.49,
+      11.49,
+      7.04,
+      3.53,
+      0.65
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -9.13,
+     -5.92,
+     -3.71,
+     -2.16,
+     -1.0,
+     -0.26
+    ],
+    "mean_column_temperature_k": [
+     248.35,
+     266.52,
+     278.41,
+     286.72,
+     293.07,
+     297.37
+    ],
+    "mean_column_relative_humidity": [
+     0.71,
+     0.64,
+     0.62,
+     0.64,
+     0.71,
+     0.77
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 5.85,
+    "convective_share": 0.97,
+    "sea_points_mm_day": 6.45,
+    "sea_points_convective_share": 0.98,
+    "columns_read_mm_day": 24.54,
+    "columns_read_convective_share": 0.99
+   }
+  },
+  "earth_corr_bm_127_n4": {
+   "what": "Earth, corrected control, simplified Betts-Miller, EPS_BM 1.27 per e-folding, NSUB_BM 4",
+   "eps_bm_per_efold": 1.27,
+   "nsub_bm": 4,
+   "columns": 108370,
+   "share_of_sea_days_read": 0.153,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": 0.1679,
+     "p25": 0.0772,
+     "p75": 0.2276,
+     "mean_column": 0.1246
+    },
+    "per_efold": {
+     "median": 1.419,
+     "p25": 0.651,
+     "p75": 1.925,
+     "mean_column": 1.052
+    },
+    "principal_axis_per_km": -0.312,
+    "layer_depth_m": 4483
+   },
+   "effective_rate_sigma_085_05_per_efold": {
+    "median": 1.503,
+    "p25": 0.754,
+    "p75": 2.017,
+    "mean_column": 1.141
+   },
+   "mark": {
+    "median_row": "Inside the measured range",
+    "mean_column_row": "Diluted below the range",
+    "outcome": "Split"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.691,
+    "columns_median": 0.711,
+    "mean_column": 0.695
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     212,
+     319,
+     440,
+     570,
+     704,
+     828
+    ],
+    "condensation_level_of_the_mean_column_hpa": 900,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      -4.09,
+      -3.03,
+      -1.99,
+      -1.17,
+      -0.57,
+      -0.24
+     ],
+     "columns_median": [
+      -5.14,
+      -3.84,
+      -2.52,
+      -1.5,
+      -0.56,
+      -0.34
+     ],
+     "mean_column": [
+      -4.27,
+      -3.22,
+      -2.11,
+      -1.26,
+      -0.65,
+      -0.3
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      3.98,
+      2.4,
+      1.39,
+      0.83,
+      0.33,
+      -0.05
+     ],
+     "lo": [
+      3.79,
+      2.26,
+      1.3,
+      0.77,
+      0.3,
+      -0.05
+     ],
+     "hi": [
+      13.39,
+      9.94,
+      6.47,
+      3.98,
+      1.86,
+      0.38
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -8.25,
+     -5.62,
+     -3.51,
+     -2.09,
+     -0.97,
+     -0.25
+    ],
+    "mean_column_temperature_k": [
+     236.44,
+     257.27,
+     271.08,
+     281.51,
+     289.4,
+     295.2
+    ],
+    "mean_column_relative_humidity": [
+     0.74,
+     0.65,
+     0.64,
+     0.64,
+     0.7,
+     0.77
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 5.08,
+    "convective_share": 0.96,
+    "sea_points_mm_day": 5.32,
+    "sea_points_convective_share": 0.96,
+    "columns_read_mm_day": 32.24,
+    "columns_read_convective_share": 0.99
+   }
+  },
+  "earth_corr_bm_210_n4": {
+   "what": "Earth, corrected control, simplified Betts-Miller, EPS_BM 2.1 per e-folding, NSUB_BM 4",
+   "eps_bm_per_efold": 2.1,
+   "nsub_bm": 4,
+   "columns": 98016,
+   "share_of_sea_days_read": 0.138,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": 0.2274,
+     "p25": 0.1077,
+     "p75": 0.3128,
+     "mean_column": 0.1759
+    },
+    "per_efold": {
+     "median": 1.907,
+     "p25": 0.901,
+     "p75": 2.626,
+     "mean_column": 1.473
+    },
+    "principal_axis_per_km": -0.354,
+    "layer_depth_m": 4449
+   },
+   "effective_rate_sigma_085_05_per_efold": {
+    "median": 1.991,
+    "p25": 1.005,
+    "p75": 2.717,
+    "mean_column": 1.569
+   },
+   "mark": {
+    "median_row": "Inside the measured range",
+    "mean_column_row": "Inside the measured range",
+    "outcome": "Inside the measured range"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.693,
+    "columns_median": 0.716,
+    "mean_column": 0.698
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     212,
+     319,
+     440,
+     570,
+     704,
+     829
+    ],
+    "condensation_level_of_the_mean_column_hpa": 903,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      -5.06,
+      -4.29,
+      -3.12,
+      -1.86,
+      -0.98,
+      -0.39
+     ],
+     "columns_median": [
+      -6.15,
+      -5.21,
+      -3.78,
+      -2.33,
+      -1.02,
+      -0.48
+     ],
+     "mean_column": [
+      -5.24,
+      -4.53,
+      -3.29,
+      -1.98,
+      -1.07,
+      -0.47
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      2.32,
+      0.84,
+      0.09,
+      0.02,
+      -0.15,
+      -0.23
+     ],
+     "lo": [
+      2.15,
+      0.7,
+      -0.0,
+      -0.03,
+      -0.17,
+      -0.23
+     ],
+     "hi": [
+      10.99,
+      8.04,
+      5.0,
+      3.03,
+      1.3,
+      0.18
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -7.56,
+     -5.37,
+     -3.37,
+     -2.0,
+     -0.92,
+     -0.25
+    ],
+    "mean_column_temperature_k": [
+     232.0,
+     253.51,
+     268.06,
+     279.19,
+     287.58,
+     293.75
+    ],
+    "mean_column_relative_humidity": [
+     0.7,
+     0.67,
+     0.64,
+     0.63,
+     0.71,
+     0.78
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 4.92,
+    "convective_share": 0.94,
+    "sea_points_mm_day": 4.93,
+    "sea_points_convective_share": 0.94,
+    "columns_read_mm_day": 32.65,
+    "columns_read_convective_share": 0.99
+   }
+  },
+  "earth_corr_bm_329_n4": {
+   "what": "Earth, corrected control, simplified Betts-Miller, EPS_BM 3.29 per e-folding, NSUB_BM 4",
+   "eps_bm_per_efold": 3.29,
+   "nsub_bm": 4,
+   "columns": 91159,
+   "share_of_sea_days_read": 0.129,
+   "effective_rate_850_500_hpa": {
+    "per_km": {
+     "median": 0.2945,
+     "p25": 0.1392,
+     "p75": 0.4212,
+     "mean_column": 0.2401
+    },
+    "per_efold": {
+     "median": 2.449,
+     "p25": 1.154,
+     "p75": 3.511,
+     "mean_column": 1.994
+    },
+    "principal_axis_per_km": -0.393,
+    "layer_depth_m": 4413
+   },
+   "effective_rate_sigma_085_05_per_efold": {
+    "median": 2.541,
+    "p25": 1.276,
+    "p75": 3.598,
+    "mean_column": 2.098
+   },
+   "mark": {
+    "median_row": "Inside the measured range",
+    "mean_column_row": "Inside the measured range",
+    "outcome": "Inside the measured range"
+   },
+   "layer_relative_humidity": {
+    "columns_mean": 0.703,
+    "columns_median": 0.727,
+    "mean_column": 0.709
+   },
+   "kelvin": {
+    "pressure_hpa": [
+     212,
+     319,
+     440,
+     570,
+     704,
+     828
+    ],
+    "condensation_level_of_the_mean_column_hpa": 906,
+    "air_less_fine_parcel": {
+     "columns_mean": [
+      -5.19,
+      -5.12,
+      -4.13,
+      -2.61,
+      -1.39,
+      -0.52
+     ],
+     "columns_median": [
+      -6.14,
+      -5.9,
+      -4.8,
+      -3.13,
+      -1.55,
+      -0.61
+     ],
+     "mean_column": [
+      -5.34,
+      -5.38,
+      -4.32,
+      -2.74,
+      -1.5,
+      -0.61
+     ]
+    },
+    "mean_column_air_less_zero_buoyancy": {
+     "fit": [
+      1.37,
+      -0.38,
+      -1.14,
+      -0.87,
+      -0.64,
+      -0.38
+     ],
+     "lo": [
+      1.21,
+      -0.51,
+      -1.23,
+      -0.92,
+      -0.66,
+      -0.38
+     ],
+     "hi": [
+      9.1,
+      6.27,
+      3.46,
+      1.95,
+      0.71,
+      0.01
+     ]
+    },
+    "zero_buoyancy_at_the_fit_less_fine_parcel": [
+     -6.71,
+     -5.0,
+     -3.18,
+     -1.87,
+     -0.86,
+     -0.23
+    ],
+    "mean_column_temperature_k": [
+     228.25,
+     250.0,
+     265.02,
+     276.71,
+     285.66,
+     292.26
+    ],
+    "mean_column_relative_humidity": [
+     0.66,
+     0.68,
+     0.65,
+     0.63,
+     0.72,
+     0.79
+    ]
+   },
+   "rain_within_20_degrees": {
+    "mm_day": 4.77,
+    "convective_share": 0.92,
+    "sea_points_mm_day": 4.57,
+    "sea_points_convective_share": 0.92,
+    "columns_read_mm_day": 31.98,
+    "columns_read_convective_share": 0.98
+   }
+  }
+ },
+ "change_from_the_uncorrected_twin": {
+  "earth_rayleigh": {
+   "twin": "earth_control",
+   "median_per_km": -0.0383,
+   "mean_column_per_km": -0.0363,
+   "layer_relative_humidity": 0.0232,
+   "twin_median_per_km": -0.0073,
+   "twin_mean_column_per_km": -0.0051,
+   "twin_mark": "Near the undiluted reading",
+   "twin_surface_temperature_k": 295.852
+  },
+  "earth_corr_bm_000_n1": {
+   "twin": "earth_betts_miller",
+   "median_per_km": -0.007,
+   "mean_column_per_km": -0.019,
+   "layer_relative_humidity": -0.007,
+   "twin_median_per_km": -0.0512,
+   "twin_mean_column_per_km": -0.0506,
+   "twin_mark": "Near the undiluted reading",
+   "twin_surface_temperature_k": 299.9055
+  },
+  "earth_corr_bm_127_n4": {
+   "twin": "earth_mix_127_n4",
+   "median_per_km": -0.0016,
+   "mean_column_per_km": -0.0101,
+   "layer_relative_humidity": 0.0018,
+   "twin_median_per_km": 0.1695,
+   "twin_mean_column_per_km": 0.1348,
+   "twin_mark": "Split",
+   "twin_surface_temperature_k": 297.3657
+  },
+  "earth_corr_bm_210_n4": {
+   "twin": "earth_mix_210_n4",
+   "median_per_km": 0.0156,
+   "mean_column_per_km": 0.003,
+   "layer_relative_humidity": 0.0048,
+   "twin_median_per_km": 0.2118,
+   "twin_mean_column_per_km": 0.1729,
+   "twin_mark": "Inside the measured range",
+   "twin_surface_temperature_k": 295.5258
+  },
+  "earth_corr_bm_329_n4": {
+   "twin": "earth_mix_329_n4",
+   "median_per_km": 0.0217,
+   "mean_column_per_km": 0.0066,
+   "layer_relative_humidity": 0.0073,
+   "twin_median_per_km": 0.2729,
+   "twin_mean_column_per_km": 0.2335,
+   "twin_mark": "Inside the measured range",
+   "twin_surface_temperature_k": 293.7035
+  }
+ },
+ "against_the_observed_earth": {
+  "earth_rayleigh": {
+   "quantities": {
+    "surface_k": {
+     "unit": "K",
+     "value": 290.812,
+     "observed": 288.0,
+     "distance": 2.812,
+     "kuo_value": 290.812,
+     "kuo_distance": 2.812,
+     "mark": null,
+     "within_the_years_range": null,
+     "years_range": 0.74
+    },
+    "vapour_kg_m2": {
+     "unit": "kg/m2",
+     "value": 36.265,
+     "observed": 25.0,
+     "distance": 11.265,
+     "kuo_value": 36.265,
+     "kuo_distance": 11.265,
+     "mark": null,
+     "within_the_years_range": null,
+     "years_range": 1.709
+    },
+    "rain_mm_day": {
+     "unit": "mm/day",
+     "value": 3.23,
+     "observed": 2.7,
+     "distance": 0.53,
+     "kuo_value": 3.23,
+     "kuo_distance": 0.53,
+     "mark": null,
+     "within_the_years_range": null,
+     "years_range": 0.056
+    },
+    "cloud_cover": {
+     "unit": "share",
+     "value": 0.506,
+     "observed": 0.68,
+     "distance": 0.174,
+     "kuo_value": 0.506,
+     "kuo_distance": 0.174,
+     "mark": null,
+     "within_the_years_range": null,
+     "years_range": 0.002
+    },
+    "absorbed_sunlight": {
+     "unit": "W/m2",
+     "value": 239.448,
+     "observed": 240.9,
+     "distance": 1.452,
+     "kuo_value": 239.448,
+     "kuo_distance": 1.452,
+     "mark": null,
+     "within_the_years_range": null,
+     "years_range": 0.743
+    },
+    "outgoing_infrared": {
+     "unit": "W/m2",
+     "value": 238.871,
+     "observed": 240.1,
+     "distance": 1.229,
+     "kuo_value": 238.871,
+     "kuo_distance": 1.229,
+     "mark": null,
+     "within_the_years_range": null,
+     "years_range": 1.051
+    },
+    "net_top": {
+     "unit": "W/m2",
+     "value": 0.577,
+     "observed": 0.71,
+     "distance": 0.133,
+     "kuo_value": 0.577,
+     "kuo_distance": 0.133,
+     "mark": null,
+     "within_the_years_range": null,
+     "years_range": 0.559
+    },
+    "sea_ice_mkm2": {
+     "unit": "million km2",
+     "value": 24.829,
+     "observed": 20.9,
+     "distance": 3.929,
+     "kuo_value": 24.829,
+     "kuo_distance": 3.929,
+     "mark": null,
+     "within_the_years_range": null,
+     "years_range": 2.305
+    },
+    "surface_k_sea": {
+     "unit": "K",
+     "value": 303.779,
+     "observed": 299.628,
+     "distance": 4.15,
+     "kuo_value": 303.779,
+     "kuo_distance": 4.15,
+     "mark": null,
+     "within_the_years_range": null,
+     "years_range": 0.54
+    }
+   },
+   "nearer": [],
+   "farther": [],
+   "surface_k_30S_30N_every_point": 304.05,
+   "trend_k_per_year_years_6_to_10": 0.184,
+   "settled_k_from_years_2_to_10_and_5_to_10": [
+    291.25,
+    291.39
+   ],
+   "settled_distance_from_288_k": [
+    3.25,
+    3.39
+   ],
+   "surface_k_by_year": [
+    287.96,
+    288.79,
+    289.23,
+    289.8,
+    290.23,
+    290.43,
+    290.62,
+    290.86,
+    290.98,
+    291.17
+   ],
+   "net_top_w_m2_by_year": [
+    6.84,
+    3.85,
+    2.52,
+    2.2,
+    1.6,
+    0.7,
+    0.79,
+    0.75,
+    0.23,
+    0.42
+   ]
+  },
+  "earth_corr_bm_000_n1": {
+   "quantities": {
+    "surface_k": {
+     "unit": "K",
+     "value": 295.787,
+     "observed": 288.0,
+     "distance": 7.787,
+     "kuo_value": 290.812,
+     "kuo_distance": 2.812,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 1.475
+    },
+    "vapour_kg_m2": {
+     "unit": "kg/m2",
+     "value": 52.578,
+     "observed": 25.0,
+     "distance": 27.578,
+     "kuo_value": 36.265,
+     "kuo_distance": 11.265,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 3.9
+    },
+    "rain_mm_day": {
+     "unit": "mm/day",
+     "value": 3.994,
+     "observed": 2.7,
+     "distance": 1.294,
+     "kuo_value": 3.23,
+     "kuo_distance": 0.53,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.14
+    },
+    "cloud_cover": {
+     "unit": "share",
+     "value": 0.46,
+     "observed": 0.68,
+     "distance": 0.22,
+     "kuo_value": 0.506,
+     "kuo_distance": 0.174,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.006
+    },
+    "absorbed_sunlight": {
+     "unit": "W/m2",
+     "value": 248.664,
+     "observed": 240.9,
+     "distance": 7.764,
+     "kuo_value": 239.448,
+     "kuo_distance": 1.452,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 1.087
+    },
+    "outgoing_infrared": {
+     "unit": "W/m2",
+     "value": 247.124,
+     "observed": 240.1,
+     "distance": 7.024,
+     "kuo_value": 238.871,
+     "kuo_distance": 1.229,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 2.354
+    },
+    "net_top": {
+     "unit": "W/m2",
+     "value": 1.54,
+     "observed": 0.71,
+     "distance": 0.83,
+     "kuo_value": 0.577,
+     "kuo_distance": 0.133,
+     "mark": "farther",
+     "within_the_years_range": true,
+     "years_range": 1.419
+    },
+    "sea_ice_mkm2": {
+     "unit": "million km2",
+     "value": 12.355,
+     "observed": 20.9,
+     "distance": 8.545,
+     "kuo_value": 24.829,
+     "kuo_distance": 3.929,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 4.313
+    },
+    "surface_k_sea": {
+     "unit": "K",
+     "value": 307.252,
+     "observed": 299.628,
+     "distance": 7.623,
+     "kuo_value": 303.779,
+     "kuo_distance": 4.15,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.887
+    }
+   },
+   "nearer": [],
+   "farther": [
+    "surface_k",
+    "vapour_kg_m2",
+    "rain_mm_day",
+    "cloud_cover",
+    "absorbed_sunlight",
+    "outgoing_infrared",
+    "net_top",
+    "sea_ice_mkm2",
+    "surface_k_sea"
+   ],
+   "surface_k_30S_30N_every_point": 308.79,
+   "trend_k_per_year_years_6_to_10": 0.372,
+   "settled_k_from_years_2_to_10_and_5_to_10": [
+    296.8,
+    297.23
+   ],
+   "settled_distance_from_288_k": [
+    8.8,
+    9.23
+   ],
+   "surface_k_by_year": [
+    289.15,
+    291.18,
+    292.68,
+    293.57,
+    294.45,
+    294.98,
+    295.45,
+    295.84,
+    296.22,
+    296.45
+   ],
+   "net_top_w_m2_by_year": [
+    13.94,
+    8.77,
+    5.6,
+    4.03,
+    3.14,
+    2.24,
+    1.73,
+    2.01,
+    0.82,
+    0.89
+   ]
+  },
+  "earth_corr_bm_127_n4": {
+   "quantities": {
+    "surface_k": {
+     "unit": "K",
+     "value": 291.525,
+     "observed": 288.0,
+     "distance": 3.525,
+     "kuo_value": 290.812,
+     "kuo_distance": 2.812,
+     "mark": "farther",
+     "within_the_years_range": true,
+     "years_range": 0.742
+    },
+    "vapour_kg_m2": {
+     "unit": "kg/m2",
+     "value": 36.963,
+     "observed": 25.0,
+     "distance": 11.963,
+     "kuo_value": 36.265,
+     "kuo_distance": 11.265,
+     "mark": "farther",
+     "within_the_years_range": true,
+     "years_range": 1.874
+    },
+    "rain_mm_day": {
+     "unit": "mm/day",
+     "value": 3.521,
+     "observed": 2.7,
+     "distance": 0.821,
+     "kuo_value": 3.23,
+     "kuo_distance": 0.53,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.071
+    },
+    "cloud_cover": {
+     "unit": "share",
+     "value": 0.484,
+     "observed": 0.68,
+     "distance": 0.196,
+     "kuo_value": 0.506,
+     "kuo_distance": 0.174,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.004
+    },
+    "absorbed_sunlight": {
+     "unit": "W/m2",
+     "value": 242.292,
+     "observed": 240.9,
+     "distance": 1.392,
+     "kuo_value": 239.448,
+     "kuo_distance": 1.452,
+     "mark": "nearer",
+     "within_the_years_range": true,
+     "years_range": 0.456
+    },
+    "outgoing_infrared": {
+     "unit": "W/m2",
+     "value": 241.691,
+     "observed": 240.1,
+     "distance": 1.591,
+     "kuo_value": 238.871,
+     "kuo_distance": 1.229,
+     "mark": "farther",
+     "within_the_years_range": true,
+     "years_range": 1.503
+    },
+    "net_top": {
+     "unit": "W/m2",
+     "value": 0.601,
+     "observed": 0.71,
+     "distance": 0.109,
+     "kuo_value": 0.577,
+     "kuo_distance": 0.133,
+     "mark": "nearer",
+     "within_the_years_range": true,
+     "years_range": 1.189
+    },
+    "sea_ice_mkm2": {
+     "unit": "million km2",
+     "value": 23.818,
+     "observed": 20.9,
+     "distance": 2.918,
+     "kuo_value": 24.829,
+     "kuo_distance": 3.929,
+     "mark": "nearer",
+     "within_the_years_range": true,
+     "years_range": 1.292
+    },
+    "surface_k_sea": {
+     "unit": "K",
+     "value": 303.576,
+     "observed": 299.628,
+     "distance": 3.948,
+     "kuo_value": 303.779,
+     "kuo_distance": 4.15,
+     "mark": "nearer",
+     "within_the_years_range": true,
+     "years_range": 0.326
+    }
+   },
+   "nearer": [
+    "absorbed_sunlight",
+    "net_top",
+    "sea_ice_mkm2",
+    "surface_k_sea"
+   ],
+   "farther": [
+    "surface_k",
+    "vapour_kg_m2",
+    "rain_mm_day",
+    "cloud_cover",
+    "outgoing_infrared"
+   ],
+   "surface_k_30S_30N_every_point": 304.59,
+   "trend_k_per_year_years_6_to_10": 0.19,
+   "settled_k_from_years_2_to_10_and_5_to_10": [
+    291.84,
+    292.1
+   ],
+   "settled_distance_from_288_k": [
+    3.84,
+    4.1
+   ],
+   "surface_k_by_year": [
+    288.62,
+    289.62,
+    290.14,
+    290.58,
+    290.83,
+    291.16,
+    291.34,
+    291.47,
+    291.75,
+    291.9
+   ],
+   "net_top_w_m2_by_year": [
+    8.88,
+    4.08,
+    2.49,
+    1.81,
+    1.03,
+    1.22,
+    0.61,
+    0.76,
+    0.39,
+    0.03
+   ]
+  },
+  "earth_corr_bm_210_n4": {
+   "quantities": {
+    "surface_k": {
+     "unit": "K",
+     "value": 289.754,
+     "observed": 288.0,
+     "distance": 1.754,
+     "kuo_value": 290.812,
+     "kuo_distance": 2.812,
+     "mark": "nearer",
+     "within_the_years_range": false,
+     "years_range": 0.133
+    },
+    "vapour_kg_m2": {
+     "unit": "kg/m2",
+     "value": 32.615,
+     "observed": 25.0,
+     "distance": 7.615,
+     "kuo_value": 36.265,
+     "kuo_distance": 11.265,
+     "mark": "nearer",
+     "within_the_years_range": false,
+     "years_range": 0.368
+    },
+    "rain_mm_day": {
+     "unit": "mm/day",
+     "value": 3.416,
+     "observed": 2.7,
+     "distance": 0.716,
+     "kuo_value": 3.23,
+     "kuo_distance": 0.53,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.054
+    },
+    "cloud_cover": {
+     "unit": "share",
+     "value": 0.493,
+     "observed": 0.68,
+     "distance": 0.187,
+     "kuo_value": 0.506,
+     "kuo_distance": 0.174,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.004
+    },
+    "absorbed_sunlight": {
+     "unit": "W/m2",
+     "value": 239.369,
+     "observed": 240.9,
+     "distance": 1.531,
+     "kuo_value": 239.448,
+     "kuo_distance": 1.452,
+     "mark": "farther",
+     "within_the_years_range": true,
+     "years_range": 0.427
+    },
+    "outgoing_infrared": {
+     "unit": "W/m2",
+     "value": 239.295,
+     "observed": 240.1,
+     "distance": 0.805,
+     "kuo_value": 238.871,
+     "kuo_distance": 1.229,
+     "mark": "nearer",
+     "within_the_years_range": true,
+     "years_range": 0.675
+    },
+    "net_top": {
+     "unit": "W/m2",
+     "value": 0.074,
+     "observed": 0.71,
+     "distance": 0.636,
+     "kuo_value": 0.577,
+     "kuo_distance": 0.133,
+     "mark": "farther",
+     "within_the_years_range": true,
+     "years_range": 0.744
+    },
+    "sea_ice_mkm2": {
+     "unit": "million km2",
+     "value": 27.882,
+     "observed": 20.9,
+     "distance": 6.982,
+     "kuo_value": 24.829,
+     "kuo_distance": 3.929,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 1.329
+    },
+    "surface_k_sea": {
+     "unit": "K",
+     "value": 302.255,
+     "observed": 299.628,
+     "distance": 2.626,
+     "kuo_value": 303.779,
+     "kuo_distance": 4.15,
+     "mark": "nearer",
+     "within_the_years_range": false,
+     "years_range": 0.094
+    }
+   },
+   "nearer": [
+    "surface_k",
+    "vapour_kg_m2",
+    "outgoing_infrared",
+    "surface_k_sea"
+   ],
+   "farther": [
+    "rain_mm_day",
+    "cloud_cover",
+    "absorbed_sunlight",
+    "net_top",
+    "sea_ice_mkm2"
+   ],
+   "surface_k_30S_30N_every_point": 302.86,
+   "trend_k_per_year_years_6_to_10": 0.029,
+   "settled_k_from_years_2_to_10_and_5_to_10": [
+    289.78,
+    289.77
+   ],
+   "settled_distance_from_288_k": [
+    1.78,
+    1.77
+   ],
+   "surface_k_by_year": [
+    288.4,
+    288.69,
+    289.14,
+    289.25,
+    289.46,
+    289.66,
+    289.75,
+    289.77,
+    289.8,
+    289.79
+   ],
+   "net_top_w_m2_by_year": [
+    6.97,
+    2.37,
+    1.5,
+    0.71,
+    0.85,
+    0.61,
+    -0.06,
+    0.03,
+    -0.13,
+    -0.08
+   ]
+  },
+  "earth_corr_bm_329_n4": {
+   "quantities": {
+    "surface_k": {
+     "unit": "K",
+     "value": 288.138,
+     "observed": 288.0,
+     "distance": 0.138,
+     "kuo_value": 290.812,
+     "kuo_distance": 2.812,
+     "mark": "nearer",
+     "within_the_years_range": false,
+     "years_range": 0.171
+    },
+    "vapour_kg_m2": {
+     "unit": "kg/m2",
+     "value": 29.39,
+     "observed": 25.0,
+     "distance": 4.39,
+     "kuo_value": 36.265,
+     "kuo_distance": 11.265,
+     "mark": "nearer",
+     "within_the_years_range": false,
+     "years_range": 0.327
+    },
+    "rain_mm_day": {
+     "unit": "mm/day",
+     "value": 3.314,
+     "observed": 2.7,
+     "distance": 0.614,
+     "kuo_value": 3.23,
+     "kuo_distance": 0.53,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.036
+    },
+    "cloud_cover": {
+     "unit": "share",
+     "value": 0.508,
+     "observed": 0.68,
+     "distance": 0.172,
+     "kuo_value": 0.506,
+     "kuo_distance": 0.174,
+     "mark": "nearer",
+     "within_the_years_range": true,
+     "years_range": 0.004
+    },
+    "absorbed_sunlight": {
+     "unit": "W/m2",
+     "value": 236.005,
+     "observed": 240.9,
+     "distance": 4.895,
+     "kuo_value": 239.448,
+     "kuo_distance": 1.452,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.769
+    },
+    "outgoing_infrared": {
+     "unit": "W/m2",
+     "value": 236.336,
+     "observed": 240.1,
+     "distance": 3.764,
+     "kuo_value": 238.871,
+     "kuo_distance": 1.229,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.345
+    },
+    "net_top": {
+     "unit": "W/m2",
+     "value": -0.331,
+     "observed": 0.71,
+     "distance": 1.041,
+     "kuo_value": 0.577,
+     "kuo_distance": 0.133,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 0.589
+    },
+    "sea_ice_mkm2": {
+     "unit": "million km2",
+     "value": 32.929,
+     "observed": 20.9,
+     "distance": 12.029,
+     "kuo_value": 24.829,
+     "kuo_distance": 3.929,
+     "mark": "farther",
+     "within_the_years_range": false,
+     "years_range": 1.05
+    },
+    "surface_k_sea": {
+     "unit": "K",
+     "value": 300.967,
+     "observed": 299.628,
+     "distance": 1.339,
+     "kuo_value": 303.779,
+     "kuo_distance": 4.15,
+     "mark": "nearer",
+     "within_the_years_range": false,
+     "years_range": 0.184
+    }
+   },
+   "nearer": [
+    "surface_k",
+    "vapour_kg_m2",
+    "cloud_cover",
+    "surface_k_sea"
+   ],
+   "farther": [
+    "rain_mm_day",
+    "absorbed_sunlight",
+    "outgoing_infrared",
+    "net_top",
+    "sea_ice_mkm2"
+   ],
+   "surface_k_30S_30N_every_point": 301.19,
+   "trend_k_per_year_years_6_to_10": -0.042,
+   "settled_k_from_years_2_to_10_and_5_to_10": [
+    null,
+    null
+   ],
+   "settled_distance_from_288_k": [
+    null,
+    null
+   ],
+   "surface_k_by_year": [
+    287.99,
+    288.22,
+    288.35,
+    288.21,
+    288.14,
+    288.19,
+    288.21,
+    288.17,
+    288.08,
+    288.04
+   ],
+   "net_top_w_m2_by_year": [
+    5.17,
+    1.5,
+    0.35,
+    -0.11,
+    -0.03,
+    -0.34,
+    0.05,
+    -0.38,
+    -0.45,
+    -0.53
+   ]
+  }
+ },
+ "gate": {
+  "what": "the plan's gate, applied as the rules state: sigma is the standard deviation of the corrected Kuo run's five yearly means of years 6 to 10 about their least-squares line, and a run passes on a quantity where its mean over those years lies within 2 sigma of the corrected Kuo run's",
+  "sigma_of_the_corrected_kuo_run": {
+   "surface_k": 0.0323,
+   "vapour_kg_m2": 0.1093,
+   "rain_mm_day": 0.0077,
+   "cloud_cover": 0.0009,
+   "absorbed_sunlight": 0.1457,
+   "outgoing_infrared": 0.1456,
+   "net_top": 0.191,
+   "sea_ice_mkm2": 0.3374,
+   "surface_k_sea": 0.0721
+  },
+  "runs": {
+   "earth_corr_bm_000_n1": {
+    "quantities": {
+     "surface_k": {
+      "difference_from_kuo": 4.975,
+      "sigma": 0.032,
+      "in_sigma": 153.837,
+      "within_2_sigma": false
+     },
+     "vapour_kg_m2": {
+      "difference_from_kuo": 16.313,
+      "sigma": 0.109,
+      "in_sigma": 149.193,
+      "within_2_sigma": false
+     },
+     "rain_mm_day": {
+      "difference_from_kuo": 0.764,
+      "sigma": 0.008,
+      "in_sigma": 99.216,
+      "within_2_sigma": false
+     },
+     "cloud_cover": {
+      "difference_from_kuo": -0.046,
+      "sigma": 0.001,
+      "in_sigma": -48.339,
+      "within_2_sigma": false
+     },
+     "absorbed_sunlight": {
+      "difference_from_kuo": 9.216,
+      "sigma": 0.146,
+      "in_sigma": 63.234,
+      "within_2_sigma": false
+     },
+     "outgoing_infrared": {
+      "difference_from_kuo": 8.253,
+      "sigma": 0.146,
+      "in_sigma": 56.688,
+      "within_2_sigma": false
+     },
+     "net_top": {
+      "difference_from_kuo": 0.963,
+      "sigma": 0.191,
+      "in_sigma": 5.04,
+      "within_2_sigma": false
+     },
+     "sea_ice_mkm2": {
+      "difference_from_kuo": -12.474,
+      "sigma": 0.337,
+      "in_sigma": -36.965,
+      "within_2_sigma": false
+     },
+     "surface_k_sea": {
+      "difference_from_kuo": 3.473,
+      "sigma": 0.072,
+      "in_sigma": 48.197,
+      "within_2_sigma": false
+     }
+    },
+    "leaves_on": [
+     "surface_k",
+     "vapour_kg_m2",
+     "rain_mm_day",
+     "cloud_cover",
+     "absorbed_sunlight",
+     "outgoing_infrared",
+     "net_top",
+     "sea_ice_mkm2",
+     "surface_k_sea"
+    ],
+    "inside": false
+   },
+   "earth_corr_bm_127_n4": {
+    "quantities": {
+     "surface_k": {
+      "difference_from_kuo": 0.713,
+      "sigma": 0.032,
+      "in_sigma": 22.049,
+      "within_2_sigma": false
+     },
+     "vapour_kg_m2": {
+      "difference_from_kuo": 0.698,
+      "sigma": 0.109,
+      "in_sigma": 6.381,
+      "within_2_sigma": false
+     },
+     "rain_mm_day": {
+      "difference_from_kuo": 0.292,
+      "sigma": 0.008,
+      "in_sigma": 37.88,
+      "within_2_sigma": false
+     },
+     "cloud_cover": {
+      "difference_from_kuo": -0.022,
+      "sigma": 0.001,
+      "in_sigma": -23.184,
+      "within_2_sigma": false
+     },
+     "absorbed_sunlight": {
+      "difference_from_kuo": 2.844,
+      "sigma": 0.146,
+      "in_sigma": 19.515,
+      "within_2_sigma": false
+     },
+     "outgoing_infrared": {
+      "difference_from_kuo": 2.82,
+      "sigma": 0.146,
+      "in_sigma": 19.368,
+      "within_2_sigma": false
+     },
+     "net_top": {
+      "difference_from_kuo": 0.025,
+      "sigma": 0.191,
+      "in_sigma": 0.129,
+      "within_2_sigma": true
+     },
+     "sea_ice_mkm2": {
+      "difference_from_kuo": -1.011,
+      "sigma": 0.337,
+      "in_sigma": -2.996,
+      "within_2_sigma": false
+     },
+     "surface_k_sea": {
+      "difference_from_kuo": -0.203,
+      "sigma": 0.072,
+      "in_sigma": -2.812,
+      "within_2_sigma": false
+     }
+    },
+    "leaves_on": [
+     "surface_k",
+     "vapour_kg_m2",
+     "rain_mm_day",
+     "cloud_cover",
+     "absorbed_sunlight",
+     "outgoing_infrared",
+     "sea_ice_mkm2",
+     "surface_k_sea"
+    ],
+    "inside": false
+   },
+   "earth_corr_bm_210_n4": {
+    "quantities": {
+     "surface_k": {
+      "difference_from_kuo": -1.058,
+      "sigma": 0.032,
+      "in_sigma": -32.708,
+      "within_2_sigma": false
+     },
+     "vapour_kg_m2": {
+      "difference_from_kuo": -3.65,
+      "sigma": 0.109,
+      "in_sigma": -33.383,
+      "within_2_sigma": false
+     },
+     "rain_mm_day": {
+      "difference_from_kuo": 0.186,
+      "sigma": 0.008,
+      "in_sigma": 24.161,
+      "within_2_sigma": false
+     },
+     "cloud_cover": {
+      "difference_from_kuo": -0.014,
+      "sigma": 0.001,
+      "in_sigma": -14.312,
+      "within_2_sigma": false
+     },
+     "absorbed_sunlight": {
+      "difference_from_kuo": -0.08,
+      "sigma": 0.146,
+      "in_sigma": -0.546,
+      "within_2_sigma": true
+     },
+     "outgoing_infrared": {
+      "difference_from_kuo": 0.424,
+      "sigma": 0.146,
+      "in_sigma": 2.911,
+      "within_2_sigma": false
+     },
+     "net_top": {
+      "difference_from_kuo": -0.503,
+      "sigma": 0.191,
+      "in_sigma": -2.635,
+      "within_2_sigma": false
+     },
+     "sea_ice_mkm2": {
+      "difference_from_kuo": 3.054,
+      "sigma": 0.337,
+      "in_sigma": 9.05,
+      "within_2_sigma": false
+     },
+     "surface_k_sea": {
+      "difference_from_kuo": -1.524,
+      "sigma": 0.072,
+      "in_sigma": -21.152,
+      "within_2_sigma": false
+     }
+    },
+    "leaves_on": [
+     "surface_k",
+     "vapour_kg_m2",
+     "rain_mm_day",
+     "cloud_cover",
+     "outgoing_infrared",
+     "net_top",
+     "sea_ice_mkm2",
+     "surface_k_sea"
+    ],
+    "inside": false
+   },
+   "earth_corr_bm_329_n4": {
+    "quantities": {
+     "surface_k": {
+      "difference_from_kuo": -2.674,
+      "sigma": 0.032,
+      "in_sigma": -82.7,
+      "within_2_sigma": false
+     },
+     "vapour_kg_m2": {
+      "difference_from_kuo": -6.875,
+      "sigma": 0.109,
+      "in_sigma": -62.876,
+      "within_2_sigma": false
+     },
+     "rain_mm_day": {
+      "difference_from_kuo": 0.084,
+      "sigma": 0.008,
+      "in_sigma": 10.906,
+      "within_2_sigma": false
+     },
+     "cloud_cover": {
+      "difference_from_kuo": 0.001,
+      "sigma": 0.001,
+      "in_sigma": 1.524,
+      "within_2_sigma": true
+     },
+     "absorbed_sunlight": {
+      "difference_from_kuo": -3.443,
+      "sigma": 0.146,
+      "in_sigma": -23.621,
+      "within_2_sigma": false
+     },
+     "outgoing_infrared": {
+      "difference_from_kuo": -2.535,
+      "sigma": 0.146,
+      "in_sigma": -17.411,
+      "within_2_sigma": false
+     },
+     "net_top": {
+      "difference_from_kuo": -0.908,
+      "sigma": 0.191,
+      "in_sigma": -4.752,
+      "within_2_sigma": false
+     },
+     "sea_ice_mkm2": {
+      "difference_from_kuo": 8.101,
+      "sigma": 0.337,
+      "in_sigma": 24.006,
+      "within_2_sigma": false
+     },
+     "surface_k_sea": {
+      "difference_from_kuo": -2.812,
+      "sigma": 0.072,
+      "in_sigma": -39.017,
+      "within_2_sigma": false
+     }
+    },
+    "leaves_on": [
+     "surface_k",
+     "vapour_kg_m2",
+     "rain_mm_day",
+     "absorbed_sunlight",
+     "outgoing_infrared",
+     "net_top",
+     "sea_ice_mkm2",
+     "surface_k_sea"
+    ],
+    "inside": false
+   }
+  }
+ },
+ "published_sounding": "left out: one search of the open web in generic terms and one retrieval, made for the mean hurricane-season sounding of the West Indies (Jordan 1958) and its later revision, returned no table of values in a citable form, so the runs' tropical temperature profile stands beside no sounding",
+ "summary": {
+  "outcome": "by the rules the runs at 2.1 and 3.29 per e-folding on four steps lie inside the measured range of 0.15 to 0.4 per km on the corrected control, with medians of 0.227 and 0.295 per km and mean columns of 0.176 and 0.240 per km; the run at ERA5's fit of 1.27 per e-folding is split, its median of 0.168 per km inside the range and its mean column's 0.125 per km below 0.15; the undiluted Betts-Miller run (-0.058 and -0.070 per km) and the corrected Kuo run (-0.046 and -0.041 per km) read near the undiluted reading. Each Betts-Miller run keeps the mark of its twin on the uncorrected control, the medians moving by -0.007 to +0.022 per km, while the Kuo run's median falls by 0.038 per km with the correction",
+  "kelvin": "between 571 and 319 hPa the mean column of the undiluted Betts-Miller run stands 3.8 to 8.5 K above the zero-buoyancy state at ERA5's fit and the corrected Kuo run's 1.0 to 5.7 K above it; with 1.27 per e-folding on four steps the excess is 0.8 to 2.4 K, with 2.1 it is 0.0 to 0.8 K, and with 3.29 the air lies 0.4 to 1.1 K below that state while it stays 2.0 to 6.3 K above the state at 0.4 per km; the layer's relative humidity holds at 0.69 to 0.70 in the Betts-Miller runs and 0.76 under Kuo, against about 0.83 derived for ERA5's columns",
+  "against_the_observed_earth": "over years 6 to 10 the corrected Kuo run holds 290.81 K, 36.3 kg/m2 of vapour, 3.23 mm/day of rain and 303.78 K over the tropical sea points, against 288 K, 25 kg/m2, 2.7 mm/day and 299.63 K. The undiluted Betts-Miller run (295.79 K, 52.6 kg/m2, 3.99 mm/day, 307.25 K) lies farther from the observed Earth than the Kuo run on all nine quantities. At 1.27 per e-folding (291.52 K, 37.0 kg/m2, 3.52 mm/day, 303.58 K) the run lies nearer on absorbed sunlight, the net at the top, sea ice and the tropical sea temperature and farther on the five others, with seven of the nine differences inside the years' range. At 2.1 (289.75 K, 32.6 kg/m2, 3.42 mm/day, 302.25 K) it lies nearer on surface temperature, vapour, outgoing infrared and the tropical sea temperature and farther on rain, cloud cover, absorbed sunlight, the net at the top and sea ice. At 3.29 (288.14 K, 29.4 kg/m2, 3.31 mm/day, 300.97 K) it lies nearer on surface temperature, vapour, cloud cover and the tropical sea temperature and farther on rain, absorbed sunlight, outgoing infrared, the net at the top and sea ice. Every Betts-Miller run rains more than the Kuo run and so lies farther from the observed rain",
+  "trend_and_settled_temperature": "the corrected Kuo run warms by 0.18 K a year across years 6 to 10 toward an estimated 291.2 to 291.4 K; the undiluted Betts-Miller run by 0.37 K a year toward 296.8 to 297.2 K; the run at 1.27 by 0.19 K a year toward 291.8 to 292.1 K; the run at 2.1 by 0.03 K a year, with both fits at 289.8 K. The run at 3.29 cools by 0.04 K a year with a mean net of -0.33 W/m2 at the top while its sea ice grows from 32.4 to 33.5 million km2 against the 20.9 of PlaSim's climatology; its net flux rises with its temperature in both fits, so the rules give no settled estimate, and year 10 holds 288.04 K",
+  "gate": "as far as these years show, each of the four Betts-Miller settings leaves the 2 sigma range of the corrected Kuo run, on eight or nine of the nine quantities, so by the gate the scheme stays a switch that is off for Earth; the detrended yearly spread of the Kuo run is 0.03 K in surface temperature, so that a difference of 0.7 K counts 22 sigma. The gate measures the distance from the released model, and it holds no clause for a setting that leaves the released model's range toward the observed Earth, as the runs at 2.1 and 3.29 do in surface temperature, vapour and the tropical sea temperature; that case waits for the author's decision. Settled climates, a sigma from a long settled run of the released model and more than one realization stay undecided",
+  "what_stands_out": "the correction leaves every Betts-Miller mark as it was; the corrected Kuo run reads a more negative rate than the uncorrected one (-0.046 against -0.007 per km); and the setting whose surface temperature comes nearest 288 K, 3.29 per e-folding, is the one that loses heat and gains ice through years 6 to 10",
+  "status": "readings by rules fixed beforehand, on unsettled climates of one realization each; no setting of the scheme, no default and no calibration is changed by this record"
+ },
+ "limits": [
+  "ten levels: three of them lie inside 850 to 500 hPa, and the layer's lower bound is reached by interpolation between the levels near 830 and 935 hPa",
+  "ten model years from a cold start on a 50 m slab sea without heat transport: over years 6 to 10 four of the five runs still warm, by 0.03 to 0.37 K a year, and the run at 3.29 per e-folding cools by 0.04 K a year while its sea ice grows, so each comparison is one between unsettled climates",
+  "one realization of each run: a difference between two runs holds the scheme's effect together with the two runs' own variability",
+  "observed values are literature values, the fluxes as recalled by the earlier reading; the sea ice and the tropical sea temperature come from PlaSim's own climatology files, and the model's surface temperature over sea points is compared with a sea temperature",
+  "ERA5's values are literature values read from a report; carried to EPS_BM at the 8.22 km per e-folding of ERA5's layer; each zero-buoyancy state is taken at the model's own humidity, with ERA5's rate applied above the layer it was fitted on",
+  "a column is a T21 cell's daily mean and a day's humidity the mean of two instants (defect A10); as the runs differ in climate, the columns read differ in place and in count, from 214,044 under Kuo to 91,159 at 3.29 per e-folding",
+  "the gate's sigma is estimated from five detrended years of one realization of the corrected Kuo run",
+  "the runs took one and four mixing steps alone, as in the mixing study; the count at which the reading settles stays open",
+  "nothing here is a statement about the Moon's real climate"
+ ],
+ "raw_output": {
+  "where": "the compute machine, agents/earth_corrected/runs",
+  "gb": 19,
+  "only_copy": "the four runs' yearly output and restarts; the reduced columns and budgets (agents/earth_corrected/reduced) are on the research drive as well"
+ },
+ "full_record": {
+  "where": "research drive, agents/earth_corrected/readings.json and summary.json",
+  "readings_sha256": "db90f6779cd8ba3dce5fbf2611d0a3eebb6c59a7d1ab814308492261ff170b8c",
+  "summary_sha256": "adfb353593976b35731e0f2860e0126fb720826c520706993457c1cb3772452f"
+ }
+}

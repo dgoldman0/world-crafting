@@ -1,0 +1,4793 @@
+{
+ "schema": "worldlab.validation/0",
+ "check": "Terluna's fixed-case benchmark of the array's flexible core (flexible_benchmark.json at 0800daaf), stated as a lab case and run on the ported core",
+ "made": "2026-11-29",
+ "made_by": "lab/worldlab/array_benchmark.py: python -m worldlab.array_benchmark --products lab and --products recorded in the lab's environment (/media/projectspace/world-crafting-research/venv: Python 3.13.7, NumPy 2.5.3, SciPy 1.18.1) and, as the control the rules name, in Terluna's research-drive environment optics (Python 3.13.7, NumPy 2.3.3, SciPy 1.16.2), each on one numerical thread, two runs at a time; then --compare with the two controls and these notes, which were written after the results were read. The runs read Terluna's records in place from its checkout at 0800daaf through the root 'terluna' of lab/local.toml.",
+ "evidence": "Reproduction of a runnable calculation: the ported core and the lab's statement of the cases return the numbers of Terluna's record. The structure, the photon loading and the dynamics keep the record's evidence state, a reduced model checked against analytic identities with no empirical structural or flight validation (notes/array.md).",
+ "findings": {
+  "terlunas_library_versions": "In the optics environment the lab rebuilt the support and all ten structural products bit for bit, each model's hash Terluna's, and every case returned every terminal observable, sampled coverage, residual and count of right-hand sides of the record to the bit, on its own products and on Terluna's; the derived comparisons differ from the record's by 0 m.",
+  "the_labs_library_versions": "In the lab's environment the support is Terluna's to the bit, and the ten products meet rule 2: nodes, masses, triangles and metadata to the bit, squared frequencies within 1.7e-13 of themselves and, where the cut lies in a gap, spaces within a principal-angle sine of 6.4e-7 of Terluna's, the measure's own rounding floor. Their modes differ from Terluna's in the last bits, so no product's hash is Terluna's: the eigensolver of NumPy 2.5.3 and SciPy 1.18.1 returns other last bits than that of NumPy 2.3.3 and SciPy 1.16.2, which returns Terluna's bits here.",
+  "step_sequences": "On the lab's products nine cases (mesh12, mesh16, modes12, modes170, full_mesh8, full_mesh16, source7, solver_radau, bounded_photon_trim) took another count of right-hand sides than the record's, 9 to 24 more or fewer, a step or two of the integrator added or removed, with terminal positions within 7.5e-9 m, two units in the last place of a coordinate near 2e7 m, and shape probes within 5.6e-12 m: rule 4.",
+  "degenerate_cut": "The products of 20 and 40 modes on the 12-division mesh end inside a degenerate pair of squared frequencies (relative gaps 2.0e-14 and 1.7e-15), and the lab's eigensolver returned another vector of each pair than Terluna's: principal-angle sines of 0.26 and 0.95 between the lab's last retained vector's space and Terluna's. Their terminal shape probes differ by 12.4 and 17.4 micrometres, their largest sampled slopes by 0.028% and 0.11%. In the resolution assessment the 40-mode error against the complete 170-mode basis comes out 3.444 mm against the record's 3.461 mm, the 20-mode error 18.212 mm on both, and no verdict of the probe criterion changes. On Terluna's products both cases reproduce the record to the bit. The fault is logged in notes/defect_log.md (C27).",
+  "trim_on_terlunas_products": "On Terluna's products 23 cases reproduce the record to the bit in the lab's environment. The bounded trim case took 242 right-hand sides against 230, its largest sampled residuals 3.2133541439 N and 23,332.4667093 N m against the record's 3.2133541399 N and 23,332.4666573 N m (1.2e-9 and 2.2e-9 of themselves), its positions within 1.1e-11 m. The library versions cause it, since Terluna's versions reproduce the case to the bit; the two environments leave NumPy's share and SciPy's unseparated, and the trim's bounded least squares (scipy.optimize.lsq_linear at a tolerance of 1e-10), the one iterative solve in the cases, is the likeliest part [interpretation].",
+  "derived": "On Terluna's products in the lab's environment every derived difference equals the record's (0 m) and the counts of the cost and tolerance cases are the record's, so rule 6 holds. On the lab's products the largest departure is 1.74e-5 m, from the 40-mode case's probes, with every verdict the record's, reported as rule 6 provides.",
+  "sensitivity_to_the_initial_state": "The step sequences turn on the last bits of the initial modal coordinates. The lab's first runs formed the initial bump as masses times amplitude times the Gaussian, where Terluna's initial_modal_bump scales the Gaussian first, and in Terluna's library versions seven cases then took counts of right-hand sides 12 to 48 away from the record's (mesh12 167 against 182, modes170 263 against 239, tolerance_scalar 443 against 491). Terluna's own runner, flexible_benchmark.py at 0800daaf run from a scratch copy of its files in the optics environment with tile_design.py replaced by a stub of its digest function, returned the record to the bit, all 24 cases and all ten products' hashes; the lab's order was then set to Terluna's and every run repeated. Those first runs are kept with this record's scratch files on the research drive (tmp/lab-array/first_runs/).",
+  "timing": "The lab's runs built the products and ran the 24 cases in 82.2-87.0 s of wall time in the lab's environment and 94.6-99.1 s in Terluna's, two runs at a time, with the machine's one-minute load average between 6.0 and 8.5 on its 16 threads from other work. Terluna's record took 80.73 s on the same model of processor. flexible_coupling.md's 125.25 s, and its table of integration costs, belong to the run of 14 October 2026 (Terluna 764b2a36), which the record of 17 October (8e60aea9) replaced; the record's own timings are the comparison here (notes/defect_log.md, section d)."
+ },
+ "history": [
+  "2026-11-29 08:12 EST: rules fixed, before any case ran in the lab.",
+  "08:13-08:17: first runs, in both environments on both product sets, with the lab's bump in its own order of products; every case passed rule 5, seven taking other counts of right-hand sides in Terluna's versions, and two of them kept those counts when run alone.",
+  "08:18-08:19: Terluna's own runner, from a scratch copy, reproduced the record to the bit.",
+  "08:20: the bump took Terluna's order of products, and three of the seven cases, run alone, returned the record's counts.",
+  "08:20-08:23: all four runs repeated; this record holds them."
+ ],
+ "rules": "# The flexible benchmark's comparison: rules fixed 2026-11-29 08:12 EST, before any case ran in the lab\n\nThe lab states Terluna's 24 fixed cases and ten structural products from the declared inputs of Terluna's record\n(research/studies/solar_shield_array/results/flexible_benchmark.json at 0800daaf, sha256 c9569810...cb70), rebuilds the\nsupport and the products with the ported engineering/array_support.py and array_flexible.py, runs the cases with the\nported protection/dynamics core on the annulus film's coefficients from protection/spectra/annulus_film.json, and\ncompares each result with the record by these rules.\n\n1. The support. Each number of the rebuilt support equals the same number of the row loaded_10000_0.05_0.01 of\nTerluna's support_comparison.json within 1e-12 of its magnitude, the numbers of an array within 1e-12 of the array's\nlargest magnitude; strings, booleans and integers are equal.\n\n2. The structural products. Nodes and nodal masses agree with Terluna's flexible_models.json within 1e-12 of each\narray's largest magnitude, the subtracted mass centre within 1e-12 of the tile's side, triangles and corner indices\nare equal, each squared frequency agrees within 1e-9 of itself, and the metadata's areas, masses, tension,\ncompliances, inertias and inertia error within 1e-9 of themselves; the eigen-residual checks are rounding values and\nare reported. The retained modes span Terluna's retained space when\nthe sine of the largest principal angle between the two spaces, in the mass inner product, is at most 1e-6. Where the\nlast retained squared frequency and the next lie within 1e-8 of each other, the product keeps one vector of a\ndegenerate pair, the one the eigensolver returns, and its space is reported and judged under rule 5.\n\n3. A case reproduces the record when it reaches its requested end with the record's stop reason, its pressure agrees\nwith the record's within 1e-15 of itself, its source count, count of samples and count of right-hand sides equal the\nrecord's, and its terminal observables\ndiffer from the record's by at most: 1e-6 m in the centre's and the corners' positions, 1e-9 m/s in the centre's\nvelocity, 1e-10 m in the shape probes, 1e-9 of the total photon force's magnitude, 1e-8 of the largest sampled slope\nand of the largest sampled deformation, 1e-12 in each sampled receiver coverage and transmission, and 1e-6 of the\nbounded trim's largest sampled residuals.\n\n4. A case lies within the integrator's tolerances when its count of right-hand sides differs or an observable exceeds\nrule 3 and each terminal observable differs by at most ten times the integrator's own tolerance for it: 4 m in\npositions, 1e-4 m/s in velocity, 1e-6 m in the shape probes, 1e-6 of the photon force and of the sampled slope and\ndeformation, with rule 3's tolerances on coverage and the trim's residuals. Beyond rule 4 a case differs from the\nrecord.\n\n5. Each case runs twice, on the lab's rebuilt product and on Terluna's recorded product from flexible_models.json\n(sha256 dbeda412...30f7), read in place. A case passes when both runs meet rule 3 or rule 4. A case on a product\nwhose cut keeps one vector of a degenerate pair (rule 2) passes when its run on the recorded product meets rule 3 or\nrule 4, and its run on the lab's product is reported with its differences and that cause.\n\n6. The record's derived comparisons, the mesh, mode, step, source and solver sequences, the resolution assessment\nagainst the complete bases, the tolerance pilot's differences and the counts of the one- and three-tile costs, are\nrecomputed from the lab's runs on the recorded products and match when each recomputed difference lies within 1e-9 m\nof the record's, photon forces within 1e-9 of their magnitude, and each verdict of the declared probe criterion is the\nrecord's; the same comparisons on the lab's products are reported.\n\n7. In each run the drift of energy less work and of angular momentum less impulse stays within 1e-14 of the initial\ntotals, five times the largest drift fraction the record holds (2.0e-15).\n\n8. Timings are reported beside the record's, with the machine's load, and carry no tolerance.\n\nEach difference past rule 3 is given a cause, tested where a test is cheap: the library versions by a run in Terluna's\nresearch-drive environment optics (Python 3.13.7, NumPy 2.3.3, SciPy 1.16.2, the versions of the record's run), the\nproduct by the run on the recorded product, and the step sequence by the count of right-hand sides.\n",
+ "results": {
+  "support": {
+   "largest_relative_difference": 0.0,
+   "mismatches": [],
+   "holds": true
+  },
+  "products": {
+   "mesh12_modes12": {
+    "nodes": 0.0,
+    "nodal_masses": 0.0,
+    "squared_frequencies": 2.105401322586399e-15,
+    "metadata": 0.0,
+    "mass_centre": 0.0,
+    "largest_principal_angle_sine": 2.9802322387695312e-08,
+    "relative_gap_at_cut": 0.12455467991237906,
+    "cut_splits_degenerate_pair": false,
+    "triangles_and_corners_equal": true,
+    "model_sha256_equal": false,
+    "eigen_checks": {
+     "lab": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       1.7409531194679727e-17,
+       1.7409531194679727e-17,
+       1.7409531194679727e-17
+      ],
+      "generalized_eigen_residual_relative": 3.2271039524335453e-14,
+      "mass_orthonormal_residual": 3.573519708334705e-15,
+      "rigid_mass_orthogonality_residual": 5.402407362839073e-16
+     },
+     "record": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -8.323643984924823e-18,
+       -8.323643984924823e-18,
+       -8.323643984924823e-18
+      ],
+      "generalized_eigen_residual_relative": 3.4609837210718715e-14,
+      "mass_orthonormal_residual": 3.659559978571534e-15,
+      "rigid_mass_orthogonality_residual": 5.759296622895976e-16
+     }
+    },
+    "holds": true
+   },
+   "mesh12_modes170": {
+    "nodes": 0.0,
+    "nodal_masses": 0.0,
+    "squared_frequencies": 1.217528902610715e-13,
+    "metadata": 0.0,
+    "mass_centre": 0.0,
+    "largest_principal_angle_sine": 5.72095925225391e-07,
+    "relative_gap_at_cut": null,
+    "cut_splits_degenerate_pair": false,
+    "triangles_and_corners_equal": true,
+    "model_sha256_equal": false,
+    "eigen_checks": {
+     "lab": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       5.332617691597412e-19,
+       1.663590102907584e-18,
+       6.129042047951308e-18
+      ],
+      "generalized_eigen_residual_relative": 2.6436821234037538e-15,
+      "mass_orthonormal_residual": 5.625888297034355e-13,
+      "rigid_mass_orthogonality_residual": 1.411718488616829e-15
+     },
+     "record": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -2.832412410435757e-18,
+       -1.1971089263482853e-18,
+       3.7365876971137735e-18
+      ],
+      "generalized_eigen_residual_relative": 3.3152939730817218e-15,
+      "mass_orthonormal_residual": 4.597388856472669e-13,
+      "rigid_mass_orthogonality_residual": 1.4834791397186724e-15
+     }
+    },
+    "holds": true
+   },
+   "mesh12_modes20": {
+    "nodes": 0.0,
+    "nodal_masses": 0.0,
+    "squared_frequencies": 3.6248671356186955e-15,
+    "metadata": 0.0,
+    "mass_centre": 0.0,
+    "largest_principal_angle_sine": 0.2593781352287475,
+    "relative_gap_at_cut": 1.975616222893308e-14,
+    "cut_splits_degenerate_pair": true,
+    "triangles_and_corners_equal": true,
+    "model_sha256_equal": false,
+    "eigen_checks": {
+     "lab": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       8.93531717457805e-18,
+       8.93531717457805e-18,
+       8.93531717457805e-18
+      ],
+      "generalized_eigen_residual_relative": 2.7738716967156844e-14,
+      "mass_orthonormal_residual": 4.993986802620689e-15,
+      "rigid_mass_orthogonality_residual": 1.009272616936654e-15
+     },
+     "record": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       4.690470718492387e-18,
+       4.690470718492387e-18,
+       4.690470718492387e-18
+      ],
+      "generalized_eigen_residual_relative": 3.0563290536753076e-14,
+      "mass_orthonormal_residual": 1.0362386509875462e-14,
+      "rigid_mass_orthogonality_residual": 8.414667736973666e-16
+     }
+    },
+    "holds": true
+   },
+   "mesh12_modes40": {
+    "nodes": 0.0,
+    "nodal_masses": 0.0,
+    "squared_frequencies": 2.607419157861771e-15,
+    "metadata": 0.0,
+    "mass_centre": 0.0,
+    "largest_principal_angle_sine": 0.9509339573721731,
+    "relative_gap_at_cut": 1.6996897982772178e-15,
+    "cut_splits_degenerate_pair": true,
+    "triangles_and_corners_equal": true,
+    "model_sha256_equal": false,
+    "eigen_checks": {
+     "lab": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       8.695279269348223e-18,
+       8.695279269348223e-18,
+       8.695279269348223e-18
+      ],
+      "generalized_eigen_residual_relative": 1.8727189983823174e-14,
+      "mass_orthonormal_residual": 5.797674906124385e-14,
+      "rigid_mass_orthogonality_residual": 5.642131807160764e-16
+     },
+     "record": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -2.3918775400003562e-17,
+       1.7573823496244068e-17,
+       1.7573823496244068e-17
+      ],
+      "generalized_eigen_residual_relative": 2.0159913764415402e-14,
+      "mass_orthonormal_residual": 4.817219447848304e-14,
+      "rigid_mass_orthogonality_residual": 9.151285751777554e-16
+     }
+    },
+    "holds": true
+   },
+   "mesh12_modes6": {
+    "nodes": 0.0,
+    "nodal_masses": 0.0,
+    "squared_frequencies": 1.716802156124548e-15,
+    "metadata": 0.0,
+    "mass_centre": 0.0,
+    "largest_principal_angle_sine": 2.9802322387695312e-08,
+    "relative_gap_at_cut": 0.08500821285362892,
+    "cut_splits_degenerate_pair": false,
+    "triangles_and_corners_equal": true,
+    "model_sha256_equal": false,
+    "eigen_checks": {
+     "lab": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -3.699633421514552e-18,
+       -3.699633421514552e-18,
+       -3.699633421514552e-18
+      ],
+      "generalized_eigen_residual_relative": 4.594610505682747e-14,
+      "mass_orthonormal_residual": 1.6306660630575022e-15,
+      "rigid_mass_orthogonality_residual": 5.787765218191045e-16
+     },
+     "record": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -2.3439609899487532e-17,
+       1.6742889585412742e-17,
+       1.6742889585412742e-17
+      ],
+      "generalized_eigen_residual_relative": 4.8715006984587465e-14,
+      "mass_orthonormal_residual": 1.2397553098516177e-15,
+      "rigid_mass_orthogonality_residual": 4.649382847828494e-16
+     }
+    },
+    "holds": true
+   },
+   "mesh12_modes80": {
+    "nodes": 0.0,
+    "nodal_masses": 0.0,
+    "squared_frequencies": 9.808464014026943e-15,
+    "metadata": 0.0,
+    "mass_centre": 0.0,
+    "largest_principal_angle_sine": 6.407499313354492e-07,
+    "relative_gap_at_cut": 0.003388789909398725,
+    "cut_splits_degenerate_pair": false,
+    "triangles_and_corners_equal": true,
+    "model_sha256_equal": false,
+    "eigen_checks": {
+     "lab": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -3.722354440002447e-18,
+       -3.722354440002447e-18,
+       -3.722354440002447e-18
+      ],
+      "generalized_eigen_residual_relative": 1.2753096842468658e-14,
+      "mass_orthonormal_residual": 4.72156241725714e-13,
+      "rigid_mass_orthogonality_residual": 7.74987745270108e-16
+     },
+     "record": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       4.195690586331402e-18,
+       4.195690586331402e-18,
+       4.195690586331402e-18
+      ],
+      "generalized_eigen_residual_relative": 1.243963590158929e-14,
+      "mass_orthonormal_residual": 3.091175200304268e-13,
+      "rigid_mass_orthogonality_residual": 9.081574673437912e-16
+     }
+    },
+    "holds": true
+   },
+   "mesh16_modes290": {
+    "nodes": 0.0,
+    "nodal_masses": 0.0,
+    "squared_frequencies": 1.7228308038404892e-13,
+    "metadata": 0.0,
+    "mass_centre": 0.0,
+    "largest_principal_angle_sine": 5.609253115868184e-07,
+    "relative_gap_at_cut": null,
+    "cut_splits_degenerate_pair": false,
+    "triangles_and_corners_equal": true,
+    "model_sha256_equal": false,
+    "eigen_checks": {
+     "lab": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -5.6510408455238195e-18,
+       6.709260353436483e-19,
+       1.418666649448022e-17
+      ],
+      "generalized_eigen_residual_relative": 3.529473274900379e-15,
+      "mass_orthonormal_residual": 8.461235019341666e-13,
+      "rigid_mass_orthogonality_residual": 1.7032306756020817e-15
+     },
+     "record": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -6.756154200828343e-18,
+       -1.8923901859901835e-18,
+       1.2749124171325511e-17
+      ],
+      "generalized_eigen_residual_relative": 3.1652599641787635e-15,
+      "mass_orthonormal_residual": 6.081158298836577e-13,
+      "rigid_mass_orthogonality_residual": 1.7749887722277754e-15
+     }
+    },
+    "holds": true
+   },
+   "mesh16_modes6": {
+    "nodes": 0.0,
+    "nodal_masses": 0.0,
+    "squared_frequencies": 1.9760066567348307e-15,
+    "metadata": 0.0,
+    "mass_centre": 0.0,
+    "largest_principal_angle_sine": 3.942476676500724e-08,
+    "relative_gap_at_cut": 0.07943541975596508,
+    "cut_splits_degenerate_pair": false,
+    "triangles_and_corners_equal": true,
+    "model_sha256_equal": false,
+    "eigen_checks": {
+     "lab": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       2.4249868841055193e-18,
+       2.4249868841055193e-18,
+       2.4249868841055193e-18
+      ],
+      "generalized_eigen_residual_relative": 9.685701162275138e-14,
+      "mass_orthonormal_residual": 1.7374307529538386e-15,
+      "rigid_mass_orthogonality_residual": 5.248458604265109e-16
+     },
+     "record": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -1.897612837113019e-17,
+       -1.897612837113019e-17,
+       -1.897612837113019e-17
+      ],
+      "generalized_eigen_residual_relative": 9.725020409648861e-14,
+      "mass_orthonormal_residual": 1.7275870809157909e-15,
+      "rigid_mass_orthogonality_residual": 1.0673437853442228e-15
+     }
+    },
+    "holds": true
+   },
+   "mesh8_modes6": {
+    "nodes": 0.0,
+    "nodal_masses": 0.0,
+    "squared_frequencies": 4.522763730802066e-15,
+    "metadata": 0.0,
+    "mass_centre": 0.0,
+    "largest_principal_angle_sine": 2.5809568279517847e-08,
+    "relative_gap_at_cut": 0.09992580116623444,
+    "cut_splits_degenerate_pair": false,
+    "triangles_and_corners_equal": true,
+    "model_sha256_equal": false,
+    "eigen_checks": {
+     "lab": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       1.1191889221497233e-18,
+       1.1191889221497233e-18,
+       1.1191889221497233e-18
+      ],
+      "generalized_eigen_residual_relative": 2.822221546696383e-14,
+      "mass_orthonormal_residual": 2.3842965271666356e-15,
+      "rigid_mass_orthogonality_residual": 3.1963155978557365e-16
+     },
+     "record": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -7.186400839324255e-18,
+       3.7275678066146236e-18,
+       3.7275678066146236e-18
+      ],
+      "generalized_eigen_residual_relative": 3.371359392978192e-14,
+      "mass_orthonormal_residual": 9.842428894406935e-16,
+      "rigid_mass_orthogonality_residual": 3.758987107376919e-16
+     }
+    },
+    "holds": true
+   },
+   "mesh8_modes82": {
+    "nodes": 0.0,
+    "nodal_masses": 0.0,
+    "squared_frequencies": 4.918505557247172e-14,
+    "metadata": 0.0,
+    "mass_centre": 0.0,
+    "largest_principal_angle_sine": 2.908590629092326e-07,
+    "relative_gap_at_cut": null,
+    "cut_splits_degenerate_pair": false,
+    "triangles_and_corners_equal": true,
+    "model_sha256_equal": false,
+    "eigen_checks": {
+     "lab": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -1.400656741635139e-18,
+       7.586410420384022e-19,
+       2.5028360257108932e-18
+      ],
+      "generalized_eigen_residual_relative": 1.6200972261641074e-15,
+      "mass_orthonormal_residual": 1.826499483109342e-13,
+      "rigid_mass_orthogonality_residual": 1.059469401125887e-15
+     },
+     "record": {
+      "removed_rigid_normal_modes": 3,
+      "raw_null_eigenvalues_s2": [
+       -2.40379959676695e-18,
+       -1.002564824668513e-18,
+       8.853223282055745e-19
+      ],
+      "generalized_eigen_residual_relative": 1.6201176038573147e-15,
+      "mass_orthonormal_residual": 1.2972923666927868e-13,
+      "rigid_mass_orthogonality_residual": 1.1401773266311957e-15
+     }
+    },
+    "holds": true
+   }
+  },
+  "cases": {
+   "reference": {
+    "lab_products": {
+     "id": "reference",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 182,
+      "record": 182
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 7.45058148510245e-09,
+       "scale": 19999999.999260668,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 3.380614699544087e-16,
+       "scale": 495.1161542689537,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 7.450584150124551e-09,
+       "scale": 20005005.69921899,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 1.0653283810668768e-13,
+       "scale": 0.07511027889366112,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 1.4217944729894025e-14,
+       "scale": 54.639517917625966,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 3.63207727782644e-18,
+       "scale": 3.127878927358153e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 4.188316360398403e-14,
+       "scale": 0.07511027889366112,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 9.169608783689891e-16,
+      "momentum": 4.463022736932986e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.5279299579560757,
+      "record": 0.45514115603873506
+     }
+    },
+    "recorded_products": {
+     "id": "reference",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 182,
+      "record": 182
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999260668,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542689537,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.69921899,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.07511027889366112,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.639517917625966,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 3.127878927358153e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.07511027889366112,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 7.335687026951913e-16,
+      "momentum": 2.975348491305548e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.4135054359212518,
+      "record": 0.45514115603873506
+     }
+    },
+    "verdict": "PASS"
+   },
+   "mesh12": {
+    "lab_products": {
+     "id": "mesh12",
+     "verdict": "within_integrator_tolerance",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 170,
+      "record": 182
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 3.6379899046953206e-12,
+       "scale": 19999999.99926166,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 5.686497746246878e-14,
+       "scale": 495.1161542685186,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 7.27630455060721e-12,
+       "scale": 20005005.6992294,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 5.5441762292218755e-14,
+       "scale": 0.0778107392813083,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 1.423861747656121e-14,
+       "scale": 54.5659814670711,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 5.183841637196318e-18,
+       "scale": 3.311271762964063e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 3.069766663088558e-14,
+       "scale": 0.0778107392813083,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.50176527076777e-16,
+      "momentum": 2.9753484920089484e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 2.035123344976455,
+      "record": 1.4985768949845806
+     }
+    },
+    "recorded_products": {
+     "id": "mesh12",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 182,
+      "record": 182
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.99926166,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542685186,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.6992294,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.0778107392813083,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.5659814670711,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 3.311271762964063e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.0778107392813083,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 1.2837452298458133e-15,
+      "momentum": 4.463022737793323e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.6740286760032177,
+      "record": 1.4985768949845806
+     }
+    },
+    "verdict": "PASS"
+   },
+   "mesh16": {
+    "lab_products": {
+     "id": "mesh16",
+     "verdict": "within_integrator_tolerance",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 182
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 7.450612571280538e-09,
+       "scale": 19999999.999262013,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 3.4594477182612197e-16,
+       "scale": 495.1161542683664,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 7.450612571766217e-09,
+       "scale": 20005005.69923292,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 5.331846075762314e-14,
+       "scale": 0.07863762482519149,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 7.105570504727154e-15,
+       "scale": 54.54024115097308,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 2.3513634615779377e-18,
+       "scale": 3.3952534217974046e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 5.331846075762314e-14,
+       "scale": 0.07863762482519149,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 1.2837452298908643e-15,
+      "momentum": 7.438371228464294e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 4.883595792111009,
+      "record": 3.9654572239960544
+     }
+    },
+    "recorded_products": {
+     "id": "mesh16",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 182,
+      "record": 182
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999262013,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542683664,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.69923292,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.07863762482519149,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.54024115097308,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 3.3952534217974046e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.07863762482519149,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 7.335687027947796e-16,
+      "momentum": 2.975348491556829e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 4.519995692186058,
+      "record": 3.9654572239960544
+     }
+    },
+    "verdict": "PASS"
+   },
+   "modes12": {
+    "lab_products": {
+     "id": "modes12",
+     "verdict": "within_integrator_tolerance",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 182
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 3.725318720097111e-09,
+       "scale": 19999999.999261666,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 2.273751229716091e-13,
+       "scale": 495.1161542685347,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 3.7253187210387e-09,
+       "scale": 20005005.699510034,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 1.0889900092792004e-13,
+       "scale": 0.07506586736536507,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 8.326672684688674e-17,
+       "scale": 54.56598144767159,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 8.086792954026256e-17,
+       "scale": 5.1088253324464734e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 8.465450562766819e-15,
+       "scale": 0.08184045806833881,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270767777e-16,
+      "momentum": 2.975348492011031e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.7105473913252354,
+      "record": 1.658719856000971
+     }
+    },
+    "recorded_products": {
+     "id": "modes12",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 182,
+      "record": 182
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999261666,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542685347,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.699510034,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.07506586736536507,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.56598144767159,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 5.1088253324464734e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.08184045806833881,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 1.1003530541535555e-15,
+      "momentum": 5.950696982744623e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.5671333130449057,
+      "record": 1.658719856000971
+     }
+    },
+    "verdict": "PASS"
+   },
+   "modes20": {
+    "lab_products": {
+     "id": "modes20",
+     "verdict": "differs",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 3.725290320927619e-09,
+       "scale": 19999999.99926166,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.115397526606339e-13,
+       "scale": 495.1161542685341,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 6.760095093901577e-07,
+       "scale": 20005005.699629452,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 1.236473580688846e-05,
+       "scale": 0.07721655696205043,
+       "reproduced": false,
+       "within_integrator": false
+      },
+      "last_total_photon_force_N": {
+       "difference": 7.695754099595091e-09,
+       "scale": 54.56598143645226,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 1.9124600210155478e-08,
+       "scale": 6.751836353188693e-05,
+       "reproduced": false,
+       "within_integrator": false
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 8.521516825510389e-13,
+       "scale": 0.07721655696205043,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270767781e-16,
+      "momentum": 2.975348491664002e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.6868620500899851,
+      "record": 1.450604123994708
+     }
+    },
+    "recorded_products": {
+     "id": "modes20",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.99926166,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542685341,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.699629452,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.07721655696205043,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.56598143645226,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 6.751836353188693e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.07721655696205043,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 1.1003530541535563e-15,
+      "momentum": 1.487674245950336e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.319439441896975,
+      "record": 1.450604123994708
+     }
+    },
+    "verdict": "PASS",
+    "note": "the product keeps one vector of a degenerate pair at its cut (rule 2); judged on the recorded product, the lab product reported"
+   },
+   "modes40": {
+    "lab_products": {
+     "id": "modes40",
+     "verdict": "differs",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 1.4595521927255536e-11,
+       "scale": 19999999.999261662,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.9129644812118578e-13,
+       "scale": 495.116154268533,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 2.5316658346967085e-06,
+       "scale": 20005005.699682184,
+       "reproduced": false,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 1.7380783543866074e-05,
+       "scale": 0.06026147894729485,
+       "reproduced": false,
+       "within_integrator": false
+      },
+      "last_total_photon_force_N": {
+       "difference": 4.554541926654079e-08,
+       "scale": 54.56598143063814,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 7.74926540372681e-08,
+       "scale": 7.099351219840063e-05,
+       "reproduced": false,
+       "within_integrator": false
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 3.1129756430936517e-07,
+       "scale": 0.0670165970732499,
+       "reproduced": false,
+       "within_integrator": false
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 9.169608784612969e-16,
+      "momentum": 2.975348491408209e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.827013853006065,
+      "record": 1.5691328419488855
+     }
+    },
+    "recorded_products": {
+     "id": "modes40",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999261662,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.116154268533,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.699682184,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.06026147894729485,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.56598143063814,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 7.099351219840063e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.0670165970732499,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 9.169608784612969e-16,
+      "momentum": 2.975348491555859e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.3330211020074785,
+      "record": 1.5691328419488855
+     }
+    },
+    "verdict": "PASS",
+    "note": "the product keeps one vector of a degenerate pair at its cut (rule 2); judged on the recorded product, the lab product reported"
+   },
+   "modes80": {
+    "lab_products": {
+     "id": "modes80",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 170,
+      "record": 170
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 3.7252974038825525e-09,
+       "scale": 19999999.999261666,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.7053168894441537e-13,
+       "scale": 495.1161542685322,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 3.7252974043161754e-09,
+       "scale": 20005005.69970173,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 2.2391810627908626e-13,
+       "scale": 0.06375398230363345,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 4.594889227755668e-16,
+       "scale": 54.56598145666703,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 6.919920365888732e-17,
+       "scale": 6.870340395450623e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 3.7719827261639693e-14,
+       "scale": 0.0645786146156245,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 9.169608784612965e-16,
+      "momentum": 1.4876742458137232e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.7727643251419067,
+      "record": 1.591970552050043
+     }
+    },
+    "recorded_products": {
+     "id": "modes80",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 170,
+      "record": 170
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999261666,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542685322,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.69970173,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.06375398230363345,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.56598145666703,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 6.870340395450623e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.0645786146156245,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 9.169608784612965e-16,
+      "momentum": 4.463022737241929e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.4488334287889302,
+      "record": 1.591970552050043
+     }
+    },
+    "verdict": "PASS"
+   },
+   "modes170": {
+    "lab_products": {
+     "id": "modes170",
+     "verdict": "within_integrator_tolerance",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 263,
+      "record": 239
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 7.450594807765171e-09,
+       "scale": 19999999.99926166,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.1368692306346215e-13,
+       "scale": 495.1161542685313,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 7.458219279205399e-09,
+       "scale": 20005005.699717958,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 2.2735285876152034e-13,
+       "scale": 0.06186325280620354,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 2.9145060752822637e-12,
+       "scale": 54.565981514670746,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 3.7554080505042275e-11,
+       "scale": 6.45914047170915e-05,
+       "reproduced": false,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 3.013561622466909e-14,
+       "scale": 0.06208725193056518,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 7.335687027691415e-16,
+      "momentum": 2.9753484913793447e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 2.980531185399741,
+      "record": 2.63112411898328
+     }
+    },
+    "recorded_products": {
+     "id": "modes170",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 239,
+      "record": 239
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.99926166,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542685313,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.699717958,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.06186325280620354,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.565981514670746,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 6.45914047170915e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.06208725193056518,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 1.1003530541537125e-15,
+      "momentum": 4.463022737248415e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 2.0750183961354196,
+      "record": 2.63112411898328
+     }
+    },
+    "verdict": "PASS"
+   },
+   "full_mesh8": {
+    "lab_products": {
+     "id": "full_mesh8",
+     "verdict": "within_integrator_tolerance",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 182,
+      "record": 206
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 3.725297403885431e-09,
+       "scale": 19999999.99926066,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.136878516891512e-13,
+       "scale": 495.1161542689651,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 3.73234632859108e-09,
+       "scale": 20005005.69968213,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 2.9558230862924972e-12,
+       "scale": 0.06158740597252366,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 9.528908732903108e-14,
+       "scale": 54.63951797951811,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 9.143153966687141e-13,
+       "scale": 4.5827447552116536e-05,
+       "reproduced": false,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 6.265821195228227e-15,
+       "scale": 0.06209743960380055,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 3.667843513476483e-16,
+      "momentum": 2.975348491417117e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.47267270600423217,
+      "record": 0.5945539149688557
+     }
+    },
+    "recorded_products": {
+     "id": "full_mesh8",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 206,
+      "record": 206
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.99926066,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542689651,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.69968213,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.06158740597252366,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.63951797951811,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 4.5827447552116536e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.06209743960380055,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270214724e-16,
+      "momentum": 4.463022736931793e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.5399080412462354,
+      "record": 0.5945539149688557
+     }
+    },
+    "verdict": "PASS"
+   },
+   "full_mesh16": {
+    "lab_products": {
+     "id": "full_mesh16",
+     "verdict": "within_integrator_tolerance",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 305,
+      "record": 317
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 7.45058059693103e-09,
+       "scale": 19999999.999262,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 6.826351786325139e-16,
+       "scale": 495.11615426837966,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 7.450585378741765e-09,
+       "scale": 20005005.69973648,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 1.212363542890671e-13,
+       "scale": 0.06202228746915188,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 1.4743492850141561e-12,
+       "scale": 54.54024116864975,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 3.1385163429742055e-12,
+       "scale": 8.096554792194474e-05,
+       "reproduced": false,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 2.133987431207629e-13,
+       "scale": 0.06216372596371641,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270961636e-16,
+      "momentum": 2.97534849153047e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 7.682218702975661,
+      "record": 8.311788738996256
+     }
+    },
+    "recorded_products": {
+     "id": "full_mesh16",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 317,
+      "record": 317
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999262,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.11615426837966,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.69973648,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.06202228746915188,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.54024116864975,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 8.096554792194474e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.06216372596371641,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 9.16960878493606e-16,
+      "momentum": 5.950696982866306e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 7.905673488043249,
+      "record": 8.311788738996256
+     }
+    },
+    "verdict": "PASS"
+   },
+   "full_mesh16_step": {
+    "lab_products": {
+     "id": "full_mesh16_step",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 1529,
+      "record": 1529
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 1.1175876224455005e-08,
+       "scale": 19999999.999262,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.7053040296589482e-13,
+       "scale": 495.1161542683798,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 1.117588036961013e-08,
+       "scale": 20005005.699736476,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 9.582612481295882e-14,
+       "scale": 0.06202228746922465,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 1.4217826203921562e-14,
+       "scale": 54.54024116864968,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 9.48405850381695e-17,
+       "scale": 8.096547264715813e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 2.9851121574608896e-14,
+       "scale": 0.06216372596387914,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270961636e-16,
+      "momentum": 2.9753484913861807e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 38.63425406301394,
+      "record": 34.633826667035464
+     }
+    },
+    "recorded_products": {
+     "id": "full_mesh16_step",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 1529,
+      "record": 1529
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999262,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542683798,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.699736476,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.06202228746922465,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.54024116864968,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 8.096547264715813e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.06216372596387914,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 1.2837452298910485e-15,
+      "momentum": 4.463022737112742e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 36.58553091296926,
+      "record": 34.633826667035464
+     }
+    },
+    "verdict": "PASS"
+   },
+   "step5": {
+    "lab_products": {
+     "id": "step5",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 257,
+      "record": 257
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 3.725292074820625e-09,
+       "scale": 19999999.999260664,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 6.661479318412932e-16,
+       "scale": 495.1161542689537,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 3.725297403990916e-09,
+       "scale": 20005005.699218985,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 5.1111892496180644e-14,
+       "scale": 0.07511027889364458,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 1.4212660898180152e-14,
+       "scale": 54.63951791762597,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 3.8990620628009953e-17,
+       "scale": 3.127878927357775e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 9.46465128492946e-15,
+       "scale": 0.07511027889364458,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 7.335687026951913e-16,
+      "momentum": 4.463022736983866e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.6001960514113307,
+      "record": 0.6823128259857185
+     }
+    },
+    "recorded_products": {
+     "id": "step5",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 257,
+      "record": 257
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999260664,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542689537,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.699218985,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.07511027889364458,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.63951791762597,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 3.127878927357775e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.07511027889364458,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270213935e-16,
+      "momentum": 1.487674245823956e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.5941234203055501,
+      "record": 0.6823128259857185
+     }
+    },
+    "verdict": "PASS"
+   },
+   "step2_5": {
+    "lab_products": {
+     "id": "step2_5",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 389,
+      "record": 389
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 7.450588590525612e-09,
+       "scale": 19999999.999260664,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.136922604694749e-13,
+       "scale": 495.1161542689536,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 7.45059480776499e-09,
+       "scale": 20005005.699218985,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 7.32400251557408e-14,
+       "scale": 0.07511027889363696,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 4.489550152768946e-16,
+       "scale": 54.63951791762597,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 9.873016033196125e-18,
+       "scale": 3.1278789273571814e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 6.938893903907228e-17,
+       "scale": 0.07511027889363696,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 1.2837452297165848e-15,
+      "momentum": 7.438371228217072e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.9006536398082972,
+      "record": 1.0555763900047168
+     }
+    },
+    "recorded_products": {
+     "id": "step2_5",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 389,
+      "record": 389
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999260664,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542689536,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.699218985,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.07511027889363696,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.63951791762597,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 3.1278789273571814e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.07511027889363696,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 9.169608783689891e-16,
+      "momentum": 4.463022736944459e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.2238922528922558,
+      "record": 1.0555763900047168
+     }
+    },
+    "verdict": "PASS"
+   },
+   "source7": {
+    "lab_products": {
+     "id": "source7",
+     "verdict": "within_integrator_tolerance",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 182,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 3.725292074819709e-09,
+       "scale": 19999999.999260668,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 5.684459728979824e-14,
+       "scale": 495.1161542689525,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 3.72529740412644e-09,
+       "scale": 20005005.69921899,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 1.4530043834781736e-13,
+       "scale": 0.07510987009868186,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 2.8422645386399726e-14,
+       "scale": 54.63922870997478,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 1.582257545471033e-17,
+       "scale": 3.127862865037457e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 3.4458547126803296e-14,
+       "scale": 0.07510987009868186,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270213935e-16,
+      "momentum": 2.975348491290284e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.9248545109294355,
+      "record": 1.8089340750011615
+     }
+    },
+    "recorded_products": {
+     "id": "source7",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999260668,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542689525,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.69921899,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.07510987009868186,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.63922870997478,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 3.127862865037457e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.07510987009868186,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 7.335687026951913e-16,
+      "momentum": 2.9753484913221025e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 2.8564909999258816,
+      "record": 1.8089340750011615
+     }
+    },
+    "verdict": "PASS"
+   },
+   "source19": {
+    "lab_products": {
+     "id": "source19",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 3.725292074818808e-09,
+       "scale": 19999999.999260664,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.5277635887115304e-16,
+       "scale": 495.1161542689524,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 3.725297403990916e-09,
+       "scale": 20005005.699218985,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 2.0337898032352086e-13,
+       "scale": 0.07510986273827099,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 1.421269773938313e-14,
+       "scale": 54.63922350276182,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 4.083376432123531e-17,
+       "scale": 3.1278625758290976e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 3.24462678946702e-14,
+       "scale": 0.07510986273827099,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270213935e-16,
+      "momentum": 2.9753484915258697e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 4.26529888715595,
+      "record": 4.893533789028879
+     }
+    },
+    "recorded_products": {
+     "id": "source19",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999260664,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161542689524,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005005.699218985,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.07510986273827099,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.63922350276182,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 3.1278625758290976e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.07510986273827099,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270213935e-16,
+      "momentum": 2.9753484913374715e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 4.390702280215919,
+      "record": 4.893533789028879
+     }
+    },
+    "verdict": "PASS"
+   },
+   "cost1": {
+    "lab_products": {
+     "id": "cost1",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 7.45058081896891e-09,
+       "scale": 19999999.999814816,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 6.730709010907999e-16,
+       "scale": 495.11615402806945,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 7.450581485319035e-09,
+       "scale": 20005002.306965947,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 1.4079015731027766e-14,
+       "scale": 0.01706805315369759,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 2.220717083251841e-16,
+       "scale": 54.63911691367402,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 2.597003016281685e-18,
+       "scale": 9.116662648113949e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 7.719519468096792e-15,
+       "scale": 0.01853935550493076,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270213935e-16,
+      "momentum": 2.9753484913055477e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.36152654280886054,
+      "record": 0.47601327404845506
+     }
+    },
+    "recorded_products": {
+     "id": "cost1",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999814816,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.11615402806945,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005002.306965947,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.01706805315369759,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.63911691367402,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 9.116662648113949e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.01853935550493076,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 3.6678435134759567e-16,
+      "momentum": 1.4876742456623317e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.369746551848948,
+      "record": 0.47601327404845506
+     }
+    },
+    "verdict": "PASS"
+   },
+   "cost3": {
+    "lab_products": {
+     "id": "cost3",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 7.450580818968772e-09,
+       "scale": 20008499.999814805,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.1368793745705725e-13,
+       "scale": 495.221399758381,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 7.450581485156405e-09,
+       "scale": 20013502.304336887,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 4.5548634308723024e-14,
+       "scale": 0.01721271396780728,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 8.886119947416683e-16,
+       "scale": 163.00593893658024,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 3.918374413998393e-18,
+       "scale": 9.202078757547707e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 2.723515857283587e-15,
+       "scale": 0.018689994228774993,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 4.890457429075176e-16,
+      "momentum": 1.983565690726816e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.5457737976685166,
+      "record": 1.9746622099773958
+     }
+    },
+    "recorded_products": {
+     "id": "cost3",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 167,
+      "record": 167
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 20008499.999814805,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.221399758381,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20013502.304336887,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.01721271396780728,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 163.00593893658024,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 9.202078757547707e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.018689994228774993,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 2.445228714537588e-16,
+      "momentum": 1.178602604824613e-21,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.5163054540753365,
+      "record": 1.9746622099773958
+     }
+    },
+    "verdict": "PASS"
+   },
+   "solver_rk45": {
+    "lab_products": {
+     "id": "solver_rk45",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 62,
+      "record": 62
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 1.8189894035590914e-12,
+       "scale": 19999999.999814805,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.3010426069826053e-18,
+       "scale": 495.1161540280696,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 3.638089827700161e-12,
+       "scale": 20005002.30696594,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 3.1051550219984847e-16,
+       "scale": 0.01706805315641033,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 7.105430745731983e-15,
+       "scale": 54.63911691367403,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 1.2197274440461925e-19,
+       "scale": 9.116662650392964e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 1.5612511283791264e-16,
+       "scale": 0.01853935550074887,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270213935e-16,
+      "momentum": 2.97534849128697e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.14184713503345847,
+      "record": 0.14794795599300414
+     }
+    },
+    "recorded_products": {
+     "id": "solver_rk45",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 62,
+      "record": 62
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999814805,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161540280696,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005002.30696594,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.01706805315641033,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.63911691367403,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 9.116662650392964e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.01853935550074887,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270213935e-16,
+      "momentum": 2.97534849128697e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.13937340304255486,
+      "record": 0.14794795599300414
+     }
+    },
+    "verdict": "PASS"
+   },
+   "solver_radau": {
+    "lab_products": {
+     "id": "solver_radau",
+     "verdict": "within_integrator_tolerance",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 72,
+      "record": 81
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999814812,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.11615402806945,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005002.306965943,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 3.209238430557093e-16,
+       "scale": 0.01706805315519153,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 6.938893903907228e-18,
+       "scale": 54.63911691367402,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 1.2027867851011065e-19,
+       "scale": 9.116662649288425e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 1.3877787807814457e-16,
+       "scale": 0.018539355503264184,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 9.169608783689891e-16,
+      "momentum": 2.9753484912960977e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.26763527607545257,
+      "record": 0.3505492379772477
+     }
+    },
+    "recorded_products": {
+     "id": "solver_radau",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 81,
+      "record": 81
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999814812,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.11615402806945,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005002.306965943,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.01706805315519153,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.63911691367402,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 9.116662649288425e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.018539355503264184,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 9.169608783689891e-16,
+      "momentum": 2.9753484912961347e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.3507161056622863,
+      "record": 0.3505492379772477
+     }
+    },
+    "verdict": "PASS"
+   },
+   "tolerance_scalar": {
+    "lab_products": {
+     "id": "tolerance_scalar",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 491,
+      "record": 491
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 7.450580604730084e-09,
+       "scale": 19999999.999999173,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.32541654283602e-17,
+       "scale": 495.1161539480954,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 7.45058065243498e-09,
+       "scale": 20004999.138280038,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 1.4137996329210978e-16,
+       "scale": 0.004422317926005577,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 2.220462989844635e-16,
+       "scale": 54.63873180599896,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 6.860966872759833e-20,
+       "scale": 3.1699839290371697e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 5.724587470723463e-17,
+       "scale": 0.005397694470070966,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 9.169608783689891e-16,
+      "momentum": 2.975348491285854e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.1986248376779258,
+      "record": 1.091043830034323
+     }
+    },
+    "recorded_products": {
+     "id": "tolerance_scalar",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 491,
+      "record": 491
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999999173,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161539480954,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20004999.138280038,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.004422317926005577,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.63873180599896,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 3.1699839290371697e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.005397694470070966,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 1.8339217567379784e-16,
+      "momentum": 1.487674245647182e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.1263895398005843,
+      "record": 1.091043830034323
+     }
+    },
+    "verdict": "PASS"
+   },
+   "tolerance_dimensioned": {
+    "lab_products": {
+     "id": "tolerance_dimensioned",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 95,
+      "record": 95
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 3.72529032621749e-09,
+       "scale": 19999999.999999177,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 1.7581347219692962e-17,
+       "scale": 495.1161539480953,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 3.725290298570334e-09,
+       "scale": 20004999.138280045,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 2.5500435096859064e-16,
+       "scale": 0.004422317926005689,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 1.4210857918044976e-14,
+       "scale": 54.63873180599896,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 6.860966872759833e-20,
+       "scale": 3.1699839290371697e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 5.724587470723463e-17,
+       "scale": 0.005397694470070966,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 3.6678435134759567e-16,
+      "momentum": 2.975348491285801e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.22516050608828664,
+      "record": 0.20988405897514895
+     }
+    },
+    "recorded_products": {
+     "id": "tolerance_dimensioned",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 95,
+      "record": 95
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.999999177,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.1161539480953,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20004999.138280045,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.004422317926005689,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.63873180599896,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 3.1699839290371697e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.005397694470070966,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 3.6678435134759567e-16,
+      "momentum": 1.8844166636740895e-22,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.25938559602946043,
+      "record": 0.20988405897514895
+     }
+    },
+    "verdict": "PASS"
+   },
+   "unforced_energy": {
+    "lab_products": {
+     "id": "unforced_energy",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 119,
+      "record": 119
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 20000000.0,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 0.0,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20004999.62233987,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 4.8138576458356397e-17,
+       "scale": 0.002125763612059805,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 0.0,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 6.945670167485263e-20,
+       "scale": 3.169983929037169e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 5.898059818321144e-17,
+       "scale": 0.005397694470070965,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 2.3881869745681094e-16,
+      "momentum": 8.334834076805486e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.2787588885985315,
+      "record": 0.26132473297184333
+     }
+    },
+    "recorded_products": {
+     "id": "unforced_energy",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 119,
+      "record": 119
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 20000000.0,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 0.0,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20004999.62233987,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.002125763612059805,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 0.0,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 3.169983929037169e-06,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 0.005397694470070965,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 2.3881869745681094e-16,
+      "momentum": 8.334834076805486e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 0.2577746878378093,
+      "record": 0.26132473297184333
+     }
+    },
+    "verdict": "PASS"
+   },
+   "bounded_photon_trim": {
+    "lab_products": {
+     "id": "bounded_photon_trim",
+     "verdict": "within_integrator_tolerance",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 242,
+      "record": 230
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 3.7253189249271525e-09,
+       "scale": 19999999.99920057,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 2.719612148440172e-13,
+       "scale": 495.1161542938596,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 3.725334129570547e-09,
+       "scale": 20005005.698849436,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 5.568566441294109e-12,
+       "scale": 0.0691875536877091,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 7.425908242503287e-09,
+       "scale": 57.74565474936301,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 1.2128698653052217e-15,
+       "scale": 3.435455797355463e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 4.215475191138296e-12,
+       "scale": 0.0725662263595323,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 8.846225711955924e-07,
+      "trim_torque_difference": 2.5187917344737798e-05,
+      "trim_force_N": [
+       3.2133532552977764,
+       3.2133541399203476
+      ],
+      "trim_torque_N_m": [
+       23332.466632156542,
+       23332.46665734446
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270213935e-16,
+      "momentum": 4.463022736941944e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.8538767909631133,
+      "record": 1.3597174159949645
+     }
+    },
+    "recorded_products": {
+     "id": "bounded_photon_trim",
+     "verdict": "within_integrator_tolerance",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 242,
+      "record": 230
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 1.0939092932616339e-11,
+       "scale": 19999999.99920057,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 4.371445044481413e-13,
+       "scale": 495.1161542938596,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 1.9261449307544436e-11,
+       "scale": 20005005.698849436,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 1.0822204243865485e-11,
+       "scale": 0.0691875536877091,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 1.5561378384146843e-08,
+       "scale": 57.74565474936301,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 3.916605809204526e-15,
+       "scale": 3.435455797355463e-05,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 6.678504971269206e-12,
+       "scale": 0.0725662263595323,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 3.976196705224311e-09,
+      "trim_torque_difference": 5.1910767069784924e-05,
+      "trim_force_N": [
+       3.2133541438965443,
+       3.2133541399203476
+      ],
+      "trim_torque_N_m": [
+       23332.466709255226,
+       23332.46665734446
+      ]
+     },
+     "drift": {
+      "energy": 5.501765270213935e-16,
+      "momentum": 2.975348491293793e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 1.6394678819924593,
+      "record": 1.3597174159949645
+     }
+    },
+    "verdict": "PASS"
+   },
+   "lowest_mode_period": {
+    "lab_products": {
+     "id": "lowest_mode_period",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 1577,
+      "record": 1577
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 7.45626277933945e-09,
+       "scale": 19999999.923556574,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 5.819867696522996e-14,
+       "scale": 495.11618823915734,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 7.456262867612106e-09,
+       "scale": 20005068.67309437,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 7.476796959338117e-13,
+       "scale": 0.07858223674311643,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 5.10732759540454e-15,
+       "scale": 54.64480563109843,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 4.981908982570893e-17,
+       "scale": 0.00037571636898537053,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 9.037215420448774e-14,
+       "scale": 1.14358114412249,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 2.200706108085574e-15,
+      "momentum": 8.926045475526436e-16,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 4.343075713142753,
+      "record": 3.4940165979787707
+     }
+    },
+    "recorded_products": {
+     "id": "lowest_mode_period",
+     "verdict": "reproduced",
+     "exact": {
+      "completed": true,
+      "stop_reason": true,
+      "pressure": true,
+      "source_count": true,
+      "samples": true
+     },
+     "rhs_evaluations": {
+      "lab": 1577,
+      "record": 1577
+     },
+     "observables": {
+      "last_position_m": {
+       "difference": 0.0,
+       "scale": 19999999.923556574,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_velocity_m_s": {
+       "difference": 0.0,
+       "scale": 495.11618823915734,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_corner_positions_m": {
+       "difference": 0.0,
+       "scale": 20005068.67309437,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_shape_probe_displacements_m": {
+       "difference": 0.0,
+       "scale": 0.07858223674311643,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "last_total_photon_force_N": {
+       "difference": 0.0,
+       "scale": 54.64480563109843,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_slope": {
+       "difference": 0.0,
+       "scale": 0.00037571636898537053,
+       "reproduced": true,
+       "within_integrator": true
+      },
+      "maximum_sampled_deformation_m": {
+       "difference": 0.0,
+       "scale": 1.14358114412249,
+       "reproduced": true,
+       "within_integrator": true
+      }
+     },
+     "sampled": {
+      "coverage_difference": 0.0,
+      "trim_force_difference": 0.0,
+      "trim_torque_difference": 0.0,
+      "trim_force_N": [
+       0.0,
+       0.0
+      ],
+      "trim_torque_N_m": [
+       0.0,
+       0.0
+      ]
+     },
+     "drift": {
+      "energy": 2.0173139324117763e-15,
+      "momentum": 1.1901393965267633e-15,
+      "within": true
+     },
+     "wall_s": {
+      "lab": 3.845014770049602,
+      "record": 3.4940165979787707
+     }
+    },
+    "verdict": "PASS"
+   }
+  },
+  "derived": {
+   "recorded_products": {
+    "largest_difference_m": 0.0,
+    "largest_force_difference": 0.0,
+    "verdicts_differ": [],
+    "rhs": {
+     "cost1": [
+      167,
+      167
+     ],
+     "cost3": [
+      167,
+      167
+     ],
+     "tolerance_scalar": [
+      491,
+      491
+     ],
+     "tolerance_dimensioned": [
+      95,
+      95
+     ]
+    },
+    "holds": true
+   },
+   "lab_products": {
+    "largest_difference_m": 1.7380783484184648e-05,
+    "largest_force_difference": 8.329302316004152e-10,
+    "verdicts_differ": [],
+    "rhs": {
+     "cost1": [
+      167,
+      167
+     ],
+     "cost3": [
+      167,
+      167
+     ],
+     "tolerance_scalar": [
+      491,
+      491
+     ],
+     "tolerance_dimensioned": [
+      95,
+      95
+     ]
+    },
+    "holds": false
+   },
+   "lab_products_resolution": {
+    "mesh12-modes170": {
+     "difference": 0.018805794407264376,
+     "scale": 0.06186325280626322,
+     "criterion_m": 0.0007186325280626323,
+     "meets": false
+    },
+    "modes12-modes170": {
+     "difference": 0.028217310687681237,
+     "scale": 0.06186325280626322,
+     "criterion_m": 0.0007186325280626323,
+     "meets": false
+    },
+    "modes20-modes170": {
+     "difference": 0.018211612087123658,
+     "scale": 0.06186325280626322,
+     "criterion_m": 0.0007186325280626323,
+     "meets": false
+    },
+    "modes40-modes170": {
+     "difference": 0.003443999939509383,
+     "scale": 0.06186325280626322,
+     "criterion_m": 0.0007186325280626323,
+     "meets": false
+    },
+    "modes80-modes170": {
+     "difference": 0.002043074877415278,
+     "scale": 0.06186325280626322,
+     "criterion_m": 0.0007186325280626323,
+     "meets": false
+    },
+    "modes170-modes170": {
+     "difference": 0.0,
+     "scale": 0.06186325280626322,
+     "criterion_m": 0.0007186325280626323,
+     "meets": true
+    },
+    "full_mesh8-modes170": {
+     "difference": 0.0007405242126781869,
+     "scale": 0.06186325280626322,
+     "criterion_m": 0.0007186325280626323,
+     "meets": false
+    },
+    "modes170-full_mesh16": {
+     "difference": 0.0001756466711054852,
+     "scale": 0.062022287469273116,
+     "criterion_m": 0.0007202228746927312,
+     "meets": true
+    },
+    "full_mesh16-full_mesh16_step": {
+     "difference": 2.0461410343841635e-13,
+     "scale": 0.062022287469245305,
+     "criterion_m": 0.0007202228746924531,
+     "meets": true
+    }
+   },
+   "record_resolution": {
+    "mesh12-modes170": {
+     "difference": 0.018805794407105517,
+     "scale": 0.06186325280620354,
+     "criterion_m": 0.0007186325280620355,
+     "meets": false
+    },
+    "modes12-modes170": {
+     "difference": 0.028217310687757246,
+     "scale": 0.06186325280620354,
+     "criterion_m": 0.0007186325280620355,
+     "meets": false
+    },
+    "modes20-modes170": {
+     "difference": 0.018211612087847648,
+     "scale": 0.06186325280620354,
+     "criterion_m": 0.0007186325280620355,
+     "meets": false
+    },
+    "modes40-modes170": {
+     "difference": 0.003461380722993568,
+     "scale": 0.06186325280620354,
+     "criterion_m": 0.0007186325280620355,
+     "meets": false
+    },
+    "modes80-modes170": {
+     "difference": 0.002043074877340789,
+     "scale": 0.06186325280620354,
+     "criterion_m": 0.0007186325280620355,
+     "meets": false
+    },
+    "modes170-modes170": {
+     "difference": 0.0,
+     "scale": 0.06186325280620354,
+     "criterion_m": 0.0007186325280620355,
+     "meets": true
+    },
+    "full_mesh8-modes170": {
+     "difference": 0.0007405242102705781,
+     "scale": 0.06186325280620354,
+     "criterion_m": 0.0007186325280620355,
+     "meets": false
+    },
+    "modes170-full_mesh16": {
+     "difference": 0.00017564667098855097,
+     "scale": 0.06202228746915188,
+     "criterion_m": 0.0007202228746915188,
+     "meets": true
+    },
+    "full_mesh16-full_mesh16_step": {
+     "difference": 1.2110451530489286e-13,
+     "scale": 0.06202228746922465,
+     "criterion_m": 0.0007202228746922465,
+     "meets": true
+    }
+   }
+  },
+  "timing": {
+   "record_total_wall_s": 80.7297163719777,
+   "lab_products_total_wall_s": 87.02281705942005,
+   "recorded_products_total_wall_s": 82.1791456239298,
+   "load_average": {
+    "lab_products": [
+     6.1240234375,
+     6.01708984375,
+     4.78369140625
+    ],
+    "recorded_products": [
+     5.96044921875,
+     5.9833984375,
+     4.76611328125
+    ]
+   }
+  },
+  "controls": [
+   {
+    "environment": {
+     "python": "3.13.7",
+     "numpy": "2.3.3",
+     "scipy": "1.16.2",
+     "executable": "/media/projectspace/terluna-research/venvs/optics/bin/python",
+     "machine": "x86_64"
+    },
+    "products": "lab",
+    "products_bit_identical": {
+     "mesh8_modes6": true,
+     "mesh12_modes6": true,
+     "mesh16_modes6": true,
+     "mesh12_modes12": true,
+     "mesh12_modes20": true,
+     "mesh12_modes40": true,
+     "mesh12_modes80": true,
+     "mesh12_modes170": true,
+     "mesh8_modes82": true,
+     "mesh16_modes290": true
+    },
+    "cases": {
+     "reference": "reproduced",
+     "mesh12": "reproduced",
+     "mesh16": "reproduced",
+     "modes12": "reproduced",
+     "modes20": "reproduced",
+     "modes40": "reproduced",
+     "modes80": "reproduced",
+     "modes170": "reproduced",
+     "full_mesh8": "reproduced",
+     "full_mesh16": "reproduced",
+     "full_mesh16_step": "reproduced",
+     "step5": "reproduced",
+     "step2_5": "reproduced",
+     "source7": "reproduced",
+     "source19": "reproduced",
+     "cost1": "reproduced",
+     "cost3": "reproduced",
+     "solver_rk45": "reproduced",
+     "solver_radau": "reproduced",
+     "tolerance_scalar": "reproduced",
+     "tolerance_dimensioned": "reproduced",
+     "unforced_energy": "reproduced",
+     "bounded_photon_trim": "reproduced",
+     "lowest_mode_period": "reproduced"
+    },
+    "derived": {
+     "largest_difference_m": 0.0,
+     "largest_force_difference": 0.0,
+     "verdicts_differ": [],
+     "rhs": {
+      "cost1": [
+       167,
+       167
+      ],
+      "cost3": [
+       167,
+       167
+      ],
+      "tolerance_scalar": [
+       491,
+       491
+      ],
+      "tolerance_dimensioned": [
+       95,
+       95
+      ]
+     },
+     "holds": true
+    }
+   },
+   {
+    "environment": {
+     "python": "3.13.7",
+     "numpy": "2.3.3",
+     "scipy": "1.16.2",
+     "executable": "/media/projectspace/terluna-research/venvs/optics/bin/python",
+     "machine": "x86_64"
+    },
+    "products": "recorded",
+    "products_bit_identical": {
+     "mesh8_modes6": true,
+     "mesh12_modes6": true,
+     "mesh16_modes6": true,
+     "mesh12_modes12": true,
+     "mesh12_modes20": true,
+     "mesh12_modes40": true,
+     "mesh12_modes80": true,
+     "mesh12_modes170": true,
+     "mesh8_modes82": true,
+     "mesh16_modes290": true
+    },
+    "cases": {
+     "reference": "reproduced",
+     "mesh12": "reproduced",
+     "mesh16": "reproduced",
+     "modes12": "reproduced",
+     "modes20": "reproduced",
+     "modes40": "reproduced",
+     "modes80": "reproduced",
+     "modes170": "reproduced",
+     "full_mesh8": "reproduced",
+     "full_mesh16": "reproduced",
+     "full_mesh16_step": "reproduced",
+     "step5": "reproduced",
+     "step2_5": "reproduced",
+     "source7": "reproduced",
+     "source19": "reproduced",
+     "cost1": "reproduced",
+     "cost3": "reproduced",
+     "solver_rk45": "reproduced",
+     "solver_radau": "reproduced",
+     "tolerance_scalar": "reproduced",
+     "tolerance_dimensioned": "reproduced",
+     "unforced_energy": "reproduced",
+     "bounded_photon_trim": "reproduced",
+     "lowest_mode_period": "reproduced"
+    },
+    "derived": {
+     "largest_difference_m": 0.0,
+     "largest_force_difference": 0.0,
+     "verdicts_differ": [],
+     "rhs": {
+      "cost1": [
+       167,
+       167
+      ],
+      "cost3": [
+       167,
+       167
+      ],
+      "tolerance_scalar": [
+       491,
+       491
+      ],
+      "tolerance_dimensioned": [
+       95,
+       95
+      ]
+     },
+     "holds": true
+    }
+   }
+  ]
+ },
+ "runs": {
+  "lab_products": {
+   "environment": {
+    "python": "3.13.7",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "executable": "/media/projectspace/world-crafting-research/venv/bin/python",
+    "machine": "x86_64"
+   },
+   "products": "lab",
+   "products_bit_identical": {
+    "mesh8_modes6": false,
+    "mesh12_modes6": false,
+    "mesh16_modes6": false,
+    "mesh12_modes12": false,
+    "mesh12_modes20": false,
+    "mesh12_modes40": false,
+    "mesh12_modes80": false,
+    "mesh12_modes170": false,
+    "mesh8_modes82": false,
+    "mesh16_modes290": false
+   },
+   "total_wall_s": 87.02281705942005,
+   "total_process_cpu_s": 86.10099704,
+   "peak_process_rss_MiB": 118.9375,
+   "load_average": [
+    6.1240234375,
+    6.01708984375,
+    4.78369140625
+   ]
+  },
+  "recorded_products": {
+   "environment": {
+    "python": "3.13.7",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "executable": "/media/projectspace/world-crafting-research/venv/bin/python",
+    "machine": "x86_64"
+   },
+   "products": "recorded",
+   "products_bit_identical": null,
+   "total_wall_s": 82.1791456239298,
+   "total_process_cpu_s": 81.614650054,
+   "peak_process_rss_MiB": 112.33203125,
+   "load_average": [
+    5.96044921875,
+    5.9833984375,
+    4.76611328125
+   ]
+  },
+  "control_lab_products": {
+   "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2",
+    "executable": "/media/projectspace/terluna-research/venvs/optics/bin/python",
+    "machine": "x86_64"
+   },
+   "products": "lab",
+   "products_bit_identical": {
+    "mesh8_modes6": true,
+    "mesh12_modes6": true,
+    "mesh16_modes6": true,
+    "mesh12_modes12": true,
+    "mesh12_modes20": true,
+    "mesh12_modes40": true,
+    "mesh12_modes80": true,
+    "mesh12_modes170": true,
+    "mesh8_modes82": true,
+    "mesh16_modes290": true
+   },
+   "total_wall_s": 99.1041122879833,
+   "total_process_cpu_s": 98.852796758,
+   "peak_process_rss_MiB": 118.921875,
+   "load_average": [
+    8.4189453125,
+    6.83251953125,
+    5.2041015625
+   ]
+  },
+  "control_recorded_products": {
+   "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2",
+    "executable": "/media/projectspace/terluna-research/venvs/optics/bin/python",
+    "machine": "x86_64"
+   },
+   "products": "recorded",
+   "products_bit_identical": null,
+   "total_wall_s": 94.616502544377,
+   "total_process_cpu_s": 94.513829102,
+   "peak_process_rss_MiB": 114.359375,
+   "load_average": [
+    8.54248046875,
+    6.82958984375,
+    5.1943359375
+   ]
+  }
+ }
+}
