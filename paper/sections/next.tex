@@ -31,9 +31,10 @@ condensate during cool-water adjustment, separating cloud occurrence from in-clo
 fitting and test samples.\claim{G31}
 
 \textbf{Two-moment scalar transport and thermodynamic precision.} Jointly advecting and vertically mixing mass and
-particle number cut stock NSSL's settling vaporization fault from 11.7~W\,m$^{-2}$ to \SI{7.08e-7}{W\,m^{-2}} in a
-periodic box, yet left a +0.343 to +1.068~W\,m$^{-2}$ single-precision increment rounding residual growing as time
-steps shorten from 120 to 30~s.\claim{H51} Promoting NSSL's potential-temperature, vapour and pressure updates to
+particle number cut stock NSSL's settling vaporisation fault over days 410--470 from 11.7~W\,m$^{-2}$ to
+\SI{7.08e-7}{W\,m^{-2}} in a periodic box, yet left a total microphysical heating excess rising from $+$0.343 to
+$+$1.068~W\,m$^{-2}$ as time steps shortened from 120 to 30~s (of which offline accounting attributes $+$0.235 to
+$+$0.991~W\,m$^{-2}$ to single-precision potential-temperature, vapour and pressure-update rounding).\claim{H51} Promoting NSSL's potential-temperature, vapour and pressure updates to
 double precision in paired restarts from day 830 will test whether that residual vanishes, while verifying full
 dynamical water budgets, cloud-edge fluxes and grid/step convergence across adjusted weather will determine whether
 joint transport advances from optional study patches into the standard CM1 series.\claim{H51}
@@ -55,17 +56,17 @@ humidity and pressure changes, as ROCKE-3D and the LMD generic model already do
 lunar columns against an independent line-by-line code such as LBLRTM \autocite{clough2005atmospheric} and a DISORT
 solar solver \autocite{stamnes1988numerically} will close the remaining 2.0~W\,m$^{-2}$ self-continuum gap noted
 against SOCRATES.\claim{V18} Generating custom MT\_CKD~4.3 and collision-induced-absorption spectral files for
-SOCRATES will then enable a clean ROCKE-3D~2.0 (or LMD generic) benchmark on the Open Moon, testing whether an
-independent dynamical core and convection scheme side with PlaSim or CM1 in upper-troposphere temperature and
-nocturnal marine rainfall.\claim{V18}
+SOCRATES will then enable a clean ROCKE-3D~2.0 (or LMD generic) benchmark on the Open Moon, testing whether an independent dynamical core and convection scheme agree more closely with PlaSim or CM1 in
+upper-troposphere temperature and nocturnal marine rainfall.\claim{V18}
 
 \textbf{Cross-world reach tests and dry dynamics.} Running released and repaired ExoPlaSim on ozone-free 1~bar
 slow rotators (16- and 64-day periods, \citeauthor{way2018climates}~\citeyear{way2018climates}) and on the sixteen
 synchronous cases of SAMOSA \autocite{haqqmisra2022samosa} will quantify the climate impact of removing the
 timekeeping and orbit defects on standard exoplanet benchmarks and verify the reach bounds of
 Table~\ref{tab:reach}. Should horizontal damping aloft reopen as a dominant uncertainty, a dry-dynamics benchmark
-comparing PlaSim's spectral core against Huygens descent winds on Titan (17--29~hours per 20-Titan-year run)
-provides the sole observational check on slow-rotator damping outside Earth.\claim{W08} For tall atmospheres where
+comparing PlaSim's spectral core against Huygens descent winds on Titan (17--29~hours per 20-Titan-year run on
+four processes, or 7--12~hours on sixteen) provides the sole observational check on slow-rotator damping outside
+Earth.\claim{W08} For tall atmospheres where
 gravity falls 5--15\% across the column and spherical shells hold 11.5\% more air over ground than $p_s/g_s$,
 testing column-mass adjustments and deep-atmosphere dynamical equations
 \autocite{white2005consistent,mayne2014unified} will establish when shallow-shell cores cease to suffice.\claim{S10}
@@ -79,6 +80,6 @@ measurements on riming hail (4--8~m\,s$^{-1}$) and graupel (1--4~m\,s$^{-1}$) in
 water between $-5$ and $-16$\,\textdegree C are required to decide storm polarity between Saunders--Peck and
 Takahashi,\claim{N01} paired with a leader-propagation model across the 27--34~km descent below $-7$\,\textdegree C
 to replace the current ground-strike bound.\claim{G10} Finally, testing wave source-term packages (Komen against
-Janssen and ST6, which treats swell decay across fetches where swell carries a third to two thirds of wave energy)
-with spatially varying air density will measure how sensitive lunar wave heights remain to terrestrial drag and
-breaking fits.\claim{N04}
+Janssen and ST6, which treats swell decay across fetches where swell accounts for a third to two thirds of wave
+energy) with spatially varying air density will measure how sensitive lunar wave heights remain to terrestrial drag
+and breaking fits.\claim{N04}

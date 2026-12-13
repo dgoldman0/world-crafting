@@ -2937,7 +2937,7 @@ reader checks every wet node's depth against the atlas (`climate/waves/audit.md:
   [replays of days 410–420](../lab/design/open_moon_budgets.md#2-cloud-radiation-and-heat) yielded a ten-day heat
   excess beyond vapor conversion and fusion of 9.08 W/m² at the 120 s limit (with 0.05 W/m² from pressure updates)
   and 0.64 W/m² at a 60 s limit (0.10 W/m² from pressure updates). At 120 s, the mass-or-number check at line 8615
-  of `module_mp_nssl_2mom.F` inside `sediment1d` returned 0.321 mm/day of condensate to vapor at unchanged
+  of `module_mp_nssl_2mom.F` inside `ziegfall1d` (called from `sediment1d`) returned 0.321 mm/day of condensate to vapor at unchanged
   temperature—adding 8.79 W/m² of vaporization energy, 99.3% of it from rain and droplets whose mass stayed above
   threshold while their count triggered the cutoff—whereas shortening the step to 60 s cut that return to
   0.00953 mm/day (0.260 W/m² including frozen species) while altering cloud and rain.

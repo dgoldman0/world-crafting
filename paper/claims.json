@@ -1198,12 +1198,12 @@
   },
   {
    "id": "R19",
-   "text": "Beljaars's gust w* = (g h B/theta_v)^(1/3) at the run's gravity: in CM1 over water, as over land, and in PlaSim's surface transfer over every surface (ngust 1), in place of the free-convection term over water and the 1 m/s least wind, with CM1's 0.1 m/s; the 1 m/s stays as the least wind shear of PlaSim's vertical diffusion; PlaSim takes CM1's surface-layer similarity over ice-free water (nsimw 1) at its lowest level's height, with Earth air's viscosity in the smooth-flow roughness (0.11 x 1.5e-5/u*) and a 2.85 mm cap on the roughness",
+   "text": "Beljaars's gust w* = (g h B/theta_v)^(1/3) at the run's gravity: in CM1 over water, as over land, and in PlaSim's surface transfer over every surface (ngust 1), in place of the free-convection term over water and the 1 m/s least wind, with CM1's 0.1 m/s; the 1 m/s stays as the least wind shear of PlaSim's vertical diffusion; PlaSim takes CM1's surface-layer similarity over ice-free water (nsimw 1, lab patch 13) at its lowest level's height, computing column kinematic viscosity from Sutherland's dynamic viscosity (configurable defaults SIMW_MUB, SIMW_MUS for Earth dry air) divided by column air density while retaining Charnock's constant, Fairall's scalar roughness and a 2.85 mm roughness cap",
    "source": [
+    "repo:models/exoplasim/patches/13-similarity-over-water.patch",
+    "repo:models/exoplasim/README.md#L68",
     "terluna@bdda5a07:climate/gcm/surface_gust.py",
-    "terluna@bdda5a07:climate/gcm/surface_similarity.py",
-    "terluna@bdda5a07:research/decisions.md#L561",
-    "terluna@bdda5a07:research/decisions.md#L570"
+    "terluna@bdda5a07:climate/gcm/surface_similarity.py"
    ],
    "state": "implementation"
   },
@@ -1609,7 +1609,7 @@
   },
   {
    "id": "H51",
-   "text": "CM1 stock NSSL (ptype = 26) at lunar gravity (C32): uncoupled scalar advection and boundary-layer mixing drive particle counts negative before pdefq zeroes them and sediment1d returns 0.321-0.426 mm/day of condensate to vapor at fixed temperature, leaving +16.6 W/m2 column heat residual over days 360-420 and +8.79 to +11.67 W/m2 microphysical vaporization heating; optional joint advection and cloud mixing patches cut settling vaporization to 7.08e-7 W/m2 (2.43e-8 mm/day), keep positive counts across 439,711,103 sampled cell-species pairs at >= 1e-8 kg/kg, pass all 9 RCE equilibrium criteria at day 830, and isolate a single-precision increment-rounding residual (+0.343 to +1.068 W/m2 as step ceiling drops 120 to 30 s)",
+   "text": "CM1 stock NSSL (ptype = 26) at lunar gravity (C32): uncoupled scalar advection and boundary-layer mixing drive particle counts negative before pdefq zeroes them and ziegfall1d (called from sediment1d) returns 0.321-0.426 mm/day of condensate to vapor at fixed temperature, leaving +16.6 W/m2 column heat residual over days 360-420 and +8.79 to +11.67 W/m2 microphysical vaporization heating; optional joint advection and cloud mixing patches cut settling vaporization over days 410-470 of the 430-day run to 7.08e-7 W/m2 (2.43e-8 mm/day) and close the column residual to +0.75 W/m2 over days 770-830 (passing all 9 RCE equilibrium criteria at day 830), while 18 ten-day sensitivity boxes across 280,916 steps keep positive counts across 439,711,103 sampled cell-species pairs at >= 1e-8 kg/kg with cutoff heating <= 3.41e-6 W/m2 and total microphysical heating excess rising from +0.343 to +1.068 W/m2 as step ceiling drops 120 to 30 s (+0.235 to +0.991 W/m2 attributed arithmetically to single-precision potential-temperature, vapor and pressure-update rounding)",
    "source": [
     "repo:notes/defect_log.md#C32",
     "repo:lab/design/open_moon_trials.md",
@@ -1669,7 +1669,7 @@
   },
   {
    "id": "V18",
-   "text": "Independent radiation and Earth-control benchmarks: SOCRATES (ROCKE-3D 2.0 trial) agrees with line-by-line within 0.15-0.73 W/m2 in lunar OLR (default and 12-band files) and differs by +4.9 to +8.1 W/m2 in lunar downward surface longwave, traced to MT_CKD 3.0 against 4.3 in the 780-1250 cm-1 window and absent N2/O2 collision-induced absorption (worth -2.6 W/m2 OLR on the Moon, 6x Earth's); Earth control clear-sky OLR stands at 253.1-255.0 against CERES 268.1 W/m2 and land albedo map shifts regional bands 3.7-7.4 W/m2 within 0.02 K global mean; T21 and T42 kinetic-energy spectra leave clean tails only at stated diffusion times",
+   "text": "Independent radiation and Earth-control benchmarks: SOCRATES (ROCKE-3D 2.0 trial) agrees with line-by-line within 0.73 W/m2 (-0.45 to +0.73 W/m2 across default 9-band and 12-band files on Earth and three lunar columns) in OLR and differs by +4.9 to +8.1 W/m2 in lunar downward surface longwave, traced to MT_CKD 3.0 against 4.3 in the 780-1250 cm-1 window and absent N2/O2 collision-induced absorption (worth -2.6 W/m2 OLR on the Moon, 6x Earth's); Earth control clear-sky OLR stands at 253.1-255.0 against CERES 268.1 W/m2 and land albedo map shifts regional bands 3.7-7.4 W/m2 within 0.02 K global mean; T21 and T42 kinetic-energy spectra leave clean tails only at stated diffusion times",
    "source": [
     "repo:models/rocke3d/README.md",
     "repo:lab/validation/rocke3d_radiation.json",

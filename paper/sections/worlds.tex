@@ -32,9 +32,9 @@ world's origin. Passing the TSIS-1 solar spectrum \autocite{coddington2021tsis} 
 delivers 1,236.12~W\,m$^{-2}$ at the top of the atmosphere under full light, while dimming by the shield array
 spans scales from 0.80 to 1.00 and blocks the ultraviolet wavelengths that generate ozone, leaving the air
 ozone-free.\claim{S07}\claim{G31} Under the lab's corrected dynamics, damping and cloud physics, full-light runs
-fix incident sunlight at that unattenuated shield ceiling of 1,236.12~W\,m$^{-2}$, whereas earlier dimmed runs
-lowered the scale to 0.938 (1,159~W\,m$^{-2}$) to balance the older model near a 301~K warm-edge target; each
-sensitivity test reported below retains the insolation of its starting state.\claim{S07}\claim{G31} Beneath the
+fix incident sunlight at that unattenuated shield ceiling of 1,236.12~W\,m$^{-2}$, whereas archived dimmed-shield
+runs lowered the scale to 0.938 (1,159~W\,m$^{-2}$) to balance the earlier configuration near a 301~K warm-edge
+target; each sensitivity test reported below retains the insolation of its starting state.\claim{S07}\claim{G31} Beneath the
 shield, air pressure stands at 1,216~hPa at sea level, combining Earth's partial pressure of oxygen (212~hPa,
 17.5\% of the air) with Earth's argon-to-nitrogen ratio, 400~ppm of carbon dioxide and nitrogen for the balance;
 topography above sea level lowers the global-mean surface pressure to 1.16~atm, spanning 1.03--1.21~atm across GCM
@@ -44,9 +44,9 @@ placing water in 667 of the GCM's 2,048 cells (38.40\% of surface area) at a mea
 enough to reorient the body beneath its spin axis: as the basins fill and the crust responds elastically, the pole
 shifts 8.05\textdegree\ toward 167\textdegree~W and the sub-Earth point moves to 8.0\textdegree~N,
 6.1\textdegree~E, tilting the equator to 1.61\textdegree.\claim{S17} The lab runs on this reoriented Moon using two
-ocean representations---a 50~m slab with sea ice alongside a basin-resolved hydrostatic ocean carrying practical
-salinity 35 in the South Pole--Aitken basin (155 cells, 17.65\% of water area) and fresh water in the remaining
-basins---paired with uniform 0.20 bare-land reflectance and mapped soil-and-crust alternatives.\claim{R29}\claim{G33}
+ocean representations---a 50~m slab with sea ice alongside a basin-resolved hydrostatic ocean initialised at
+practical salinity 35 in the South Pole--Aitken basin (155 cells, 17.65\% of water area) and fresh water in the
+remaining basins---paired with uniform 0.20 bare-land reflectance and mapped soil-and-crust alternatives.\claim{R29}\claim{G33}
 Sunlight follows the Earth--Moon barycentre's orbit, an idealisation that omits the Moon's monthly excursion about
 that point, a $\pm$0.51\% flux swing locked to the lunar day.\claim{H47}
 
@@ -89,7 +89,7 @@ sea level, where a spherical shell spans 5.7\% more area than the ground beneath
 shells produce horizon air masses of 7.1 for well-mixed air and 13.5 for water vapour against PlaSim's Earth value
 of 35.\claim{S09}\claim{W02} Because the column rises so high, sunlight illuminates air far beyond the geometric
 terminator: one Earth day after sunset, nearly half the mass above a site still clears the Moon's geometric shadow
-before refraction adds further reach.\claim{S04} Gravity weakens across that same depth, dropping 9\% by the 86~km
+before refraction extends illumination further past the terminator.\claim{S04} Gravity weakens across that same depth, dropping 9\% by the 86~km
 tropopause, so integrating $g = GM/r^2$ places 5.5\% more air inside a straight unit column than $p_s/g_s$
 (74.9~t\,m$^{-2}$) and 11.5\% more over each square metre of ground once shell widening is included; at a given surface
 pressure, spherical lunar air therefore holds roughly a tenth more mass than thin-shell codes
@@ -102,17 +102,16 @@ raindrops nearly threefold and graupel 2.3-fold, following the planetary drop sc
 \textcite{loftus2021physics}. Over water, the same low gravity amplifies Charnock roughness sixfold at fixed
 friction velocity \autocite{charnock1955wind} and slows deep-water waves of a given wavelength to 0.41 of their
 Earth phase speed.\claim{S11} Dry convective dynamics stretch sixfold in both space and time at matched wind speeds,
-making a 6~km cloud-resolving column correspond dynamically to roughly 1~km on Earth; because radiation and
-microphysics keep their own scales, dry similarity alone justifies that 6~km grid while the departure of moist
-lunar convection from stretched Earth convection stays measured through explicit gravity-pair
-runs.\claim{S12}\claim{G32}
+making a 6~km cloud-resolving column correspond dynamically to roughly 1~km on Earth; because radiative absorption depends on absolute column mass and microphysics depends on gravity-specific fall
+speeds, dry similarity alone justifies that 6~km grid while the departure of moist lunar convection from stretched
+Earth convection is measured directly through explicit gravity-pair runs.\claim{S12}\claim{G32}
 
 Time scales separate just as sharply under slow rotation. A 29.53-day solar day extends the diurnal soil thermal
 wave to about 0.6~m, $\sqrt{29.53}\approx 5.4$ times Earth's depth, and magnifies any rate erroneously converted by
 the model day by nearly thirtyfold. Almost equally slow sidereal rotation (27.32~days) lowers the Coriolis
 parameter at 80\textdegree\ latitude to \SI{5.2e-6}{s^{-1}}, yielding a 14-day inertial period.\claim{S13}
-Obliquity stays small, 1.61\textdegree\ on the reoriented Moon against 1.54\textdegree\ today, keeping the polar Sun
-close to the horizon all year whenever the model respects the configured orbit.\claim{H24} Because the lunar spin
+Obliquity is small, 1.61\textdegree\ on the reoriented Moon against 1.54\textdegree\ today, so the polar Sun
+remains near the horizon all year whenever the configuration applies the specified orbit.\claim{H24} Because the lunar spin
 axis precesses with its orbital node every 18.6~years in a Cassini state \autocite{peale1969generalized}, the subtle
 axial seasons track the 346.6-day eclipse year while solar distance tracks the 365-day year, alternating the warmer
 summer between poles.\claim{H41}

@@ -13,34 +13,35 @@ a structured workflow enforced by its world specification and assumption registr
   builder;
 \item calibrate shortwave multipliers, gas bands and per-layer infrared corrections against the lab's standing
   correlated-$k$ gas tables (0.1~Pa to 3.2~bar, 100--375~K);
-\item configure optional basin bathymetry and salinity for MITgcm, and refit starting raindrop sizes, mixed-phase
-  ice/snow optical radii and snow sublimation against CM1 columns at the world's gravity.
+\item configure optional basin bathymetry and salinity for MITgcm, and refit starting raindrop sizes and
+  mixed-phase ice/snow optical radii against CM1 columns at the world's gravity (alongside crystal-growth models
+  for melted-snow drop sizes).
 \end{enumerate}
 Ion leakage and GCM-to-CM1 forcing read that world's conductivity profile and global fields directly, while the
 ground-strike bound remains valid between WRF-ELEC's two limits.\claim{W01}\claim{W08} Two diagnostic gates guard
 every new world. First, modellers close each model's heat, water and salt budgets internally and against a second
 model, because CM1's density-weighted boundary layer, PlaSim's thin-ice double count and stock NSSL's settling
-vaporization all produced superficially plausible climates while violating local conservation.\claim{H34}\claim{H50}\claim{H51}
+vaporisation all produced superficially plausible climates while violating local conservation.\claim{H34}\claim{H50}\claim{H51}
 Second, after any parameter tuning, modellers audit regional energy fluxes alongside global mean temperature, since
 tuning insolation or cloud parameters absorbs hidden imbalances---just as dimming once masked double-counted night
 twilight \autocite{hourdin2017art}.\claim{H40}
 
 \textbf{How the fourteen defects affect other configurations.} All fourteen confirmed defects remain active in the
-unpatched upstream releases whenever a configuration crosses their triggers. In ExoPlaSim~3.4.2, the Sun clock
-skips backward in any non-synchronous run whose rotation departs from exactly one Earth day; Slingo's
-convective-cover unit biases synchronous planets as well because synchronous mode fixes the subsolar longitude
-while retaining model day length from rotation period, inflating cover by $+0.23$ for TRAPPIST-1e (6.1~days,
-\citeauthor{yang2023cloud}~\citeyear{yang2023cloud}) and $+0.31$ for Proxima Centauri~b (11.2~days,
-\citeauthor{boutle2017exploring}~\citeyear{boutle2017exploring}); the \code{fixedorbit} default overrides any
-configured obliquity or eccentricity with Earth's 1~AD orbit;\claim{W06} split dynamics and physics clocks misalign
-air and surface by 0.27\% on Earth, 0.50\% on Mars and 8.3\% on the Moon, exciting spurious polar beats on slow
-rotators;\claim{H49} sidereal damping conversion stretches horizontal diffusion and Rayleigh friction 15.9-fold on
-Titan and 27.3-fold on the Moon while shifting Mars by 2.6\%;\claim{H49} low-I/O spectral humidity lags half an
-output interval on every world;\claim{H42} omitted reflected infrared leaves roughly 6~W\,m$^{-2}$ with Earth's sea
-and 9.7~W\,m$^{-2}$ with lunar sea; and thin sea ice below 0.10~m counts atmospheric heating twice in any
-interactive-ice simulation.\claim{H50} In CM1~r22.0, density-weighted \code{ipbl = 2} mixing errs by 20\% near
-Earth sea level and scales linearly with air density on denser worlds;\claim{H34} unprivatised RRTMG loops corrupt
-multithreaded runs across any multi-column simulation; MM5 land roughness outputs unset memory over land; and
+unpatched upstream releases whenever a configuration crosses their triggers. In ExoPlaSim~3.4.2, four timekeeping
+defects affect slow and synchronous rotators alike: the Sun clock skips backward in any non-synchronous run whose
+rotation departs from one Earth day; Slingo's convective-cover unit biases synchronous planets too, inflating cover
+by $+0.23$ for TRAPPIST-1e (6.1~days, \citeauthor{yang2023cloud}~\citeyear{yang2023cloud}) and $+0.31$ for Proxima
+Centauri~b (11.2~days, \citeauthor{boutle2017exploring}~\citeyear{boutle2017exploring}); split dynamics and physics
+clocks misalign air and surface by 0.27\% on Earth, 0.50\% on Mars and 8.3\% on the Moon, exciting spurious polar
+beats on slow rotators; and PlaSim's 24-hour damping conversion stretches horizontal diffusion and Rayleigh
+friction 15.9-fold on Titan and 27.3-fold on the Moon while shifting Mars by 2.6\%.\claim{W06}\claim{H49} Four
+further ExoPlaSim defects act across broader configurations: the \code{fixedorbit} default overrides any configured
+obliquity or eccentricity with Earth's 1~AD orbit, low-I/O spectral humidity lags half an output interval on every
+world, omitted reflected infrared leaves roughly 6~W\,m$^{-2}$ with Earth's sea and 9.7~W\,m$^{-2}$ with lunar sea,
+and thin sea ice below 0.10~m counts atmospheric heating twice in any interactive-ice
+simulation.\claim{W06}\claim{H42}\claim{H50} In CM1~r22.0, density-weighted \code{ipbl = 2} mixing errs by 20\%
+near Earth sea level and scales linearly with air density on denser worlds;\claim{H34} unprivatised RRTMG loops
+corrupt multithreaded runs across multi-column simulations, MM5 land roughness outputs unset memory over land, and
 restarted runs reset nudging windows and drop pre-call radiation diagnostics on every world.\claim{H48} SWAN's
 uninitialised \code{KTETA} affects any run disabling depth breaking.\claim{H25}
 
@@ -51,8 +52,8 @@ and 7.1 on the Moon); broadband radiation fits err across columns ten times Eart
 Venus and seven times on the Moon; height-scaled CCM3 cloud water dries high clouds under weak gravity and wets
 them under high gravity; horizontal diffusion damps shorter truncation waves on smaller bodies; and a 50~m slab
 misses diurnal stratification on slow rotators while omitting basin heat transport.\claim{W02}\claim{H43}\claim{H44}
-Once patched, CM1 handles gravity as a namelist parameter across Morrison and NSSL paths (tested at 1.62 and
-9.81~m\,s$^{-2}$), scales raindrop breakup and warm-rain rates via switches, adapts soil depth from a few Earth
+Once patched, CM1 handles gravity as a namelist parameter across Morrison and stock NSSL paths (tested at 1.62 and
+9.81~m\,s$^{-2}$, while WRF-ELEC's electrified NSSL build retains compile-time \code{TERLUNA\_G}), scales raindrop breakup and warm-rain rates via switches, adapts soil depth from a few Earth
 days to a lunar month, and pairs cleanly with RRTMG up to 1.2~atm. Patched SWAN and SWASH represent water seas at
 arbitrary gravity as similarity images of Earth seas under Earth's drag and breaking fits, while MITgcm resolves
 arbitrary basin bathymetry and freshwater or ice-free saline circulation using Earth turbulence and drag constants.
@@ -83,11 +84,12 @@ benchmark.\claim{W08} Present Mars has a column 0.017 of Earth's dominated by ca
 radiatively active dust, testing zero Gaean moist physics while exercising rotation already covered by the Earth
 control; its seed in the lab therefore serves only as an illustrative crafted 1~bar world.\claim{W08} Titan shares
 the Open Moon's slow rotation (15.9~days), low gravity (1.35~m\,s$^{-2}$) and deep column (10.5$\times$ Earth),
-yet its 93.7~K methane cycle, stratospheric haze and collision-induced CH$_4$/H$_2$ pairs lie below the gas tables'
-100~K floor and outside water microphysics.\claim{W05}\claim{W08} Titan therefore offers strictly an optional
-dry-dynamics benchmark: comparing PlaSim's spectral core against the Huygens Doppler Wind Experiment descent
-profile can test slow-rotator damping aloft (where defect~A15 stretches damping 15.9-fold) at 17--29~hours per
-20-Titan-year run, while leaving moist Gaean radiation and clouds untested.\claim{W08} Inside the Gaean class,
+yet its 93.7~K temperatures fall below the gas tables' 100~K floor, while methane condensation, stratospheric haze
+and CH$_4$/H$_2$ collision-induced absorption fall outside the gas tables and water microphysics.\claim{W05}\claim{W08}
+Titan therefore offers strictly an optional dry-dynamics benchmark: comparing PlaSim's spectral core against the
+Huygens Doppler Wind Experiment descent profile can test slow-rotator damping aloft (where PlaSim's 24-hour
+damping conversion stretches damping 15.9-fold) at 17--29~hours per 20-Titan-year run on four processes (7--12~hours
+on sixteen), while leaving moist Gaean radiation and clouds untested.\claim{W08} Inside the Gaean class,
 four implementation boundaries persist: nitrogen--oxygen dominance ($\mathrm{N}_2 + \mathrm{O}_2 \ge 0.95$) with
 modest carbon dioxide and water as sole condensable; surface pressures near RRTMG's 1.05~bar ceiling (tested to
 1.2~atm) and the gas tables' 3.2~bar ceiling; scale heights up to a few percent of radius before thin-shell,
@@ -111,7 +113,7 @@ Property & Errs in released models & Represented by adapted ensemble & Beyond cu
 \endhead
 \bottomrule
 \endlastfoot
-Gravity other than Earth's & CM1 throughout; PlaSim cloud water in metres; SWAN 1~Hz knee & Namelist gravity on CM1 Morrison and NSSL paths (tested at 1.62 and 9.81); scaled drop limits, warm-rain and ice switches; Beljaars gust in both codes; pressure-scaled cloud water; SWAN/SWASH similarity & Unselected CM1 schemes at 9.81; drop-limit density fit below 1.62~m\,s$^{-2}$; Bett--Miller relaxation time calibration \\
+Gravity other than Earth's & CM1 throughout; PlaSim cloud water in metres; SWAN 1~Hz knee & Namelist gravity on CM1 Morrison and stock NSSL paths (tested at 1.62 and 9.81); scaled drop limits, warm-rain and ice switches; Beljaars gust in both codes; pressure-scaled cloud water; SWAN/SWASH similarity & Unselected CM1 schemes at 9.81; drop-limit density fit below 1.62~m\,s$^{-2}$; Betts--Miller relaxation time calibration \\
 Solar day other than Earth's & ExoPlaSim Sun clock, convective-day unit, split dynamics clock, sidereal damping conversion, calendar; CM1 24~h Sun and shallow soil; WRF-ELEC missing conduction & Synodic clock; 86,400~s cover; common dynamics step; sidereal damping; whole model days; CM1 configurable Sun and 1.55~m soil; ion leakage & CM1 seasonal orbits; soils for days much longer than 30~d; ExoPlaSim model day for slow rotators; Slingo cover fit \\
 Tilt and orbit & ExoPlaSim \code{fixedorbit} default; fixed equinox & Configured fixed orbit; regressing equinox & CM1 seasonal obliquity; moon barycentre insolation swing \\
 Radius other than Earth's & PlaSim horizontal diffusion on shorter smallest waves & Stated T21/T42 diffusion verified spectrally; spherical waves & Deep-atmosphere dynamical cores; damping anchor from Titan winds \\

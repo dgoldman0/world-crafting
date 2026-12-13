@@ -9,7 +9,7 @@ act unconditionally in every build or match the release under stated conditions,
 Table~\ref{tab:repairs}.
 
 \textbf{Switches, builds and standing products.} The integrated patch series in the code repository build every
-current component from twelve checksum-pinned upstream archives.\claim{R01}\claim{R28} ExoPlaSim~3.4.2 takes
+current component from twelve checksum-pinned upstream archives and source files.\claim{R01}\claim{R28} ExoPlaSim~3.4.2 takes
 twenty-seven ordered patches covering radiation, cloud, timekeeping, boundary-layer mixing, convection and
 horizontal damping, each adding an identity-default namelist switch, supplemented by three optional study patches
 for mixed-phase cloud optics, diagnostic cloud water and interactive ocean exchange. CM1~r22.0 takes a core lunar
@@ -31,8 +31,8 @@ similarity laws, physics valid over a stated domain or the code's own design (Ta
 methods evaluate properties of a world's clear column offline---such as spherical versus flat radiative flux
 differences---and pass the resulting table directly to the dynamical models. Calibrations, by contrast, tune model
 coefficients until broadband or bulk outputs match a reference on target columns or states: the line-by-line
-reference for PlaSim's radiation, CM1 boxes for starting raindrop diameters, and McSnow crystal growth for snow
-sublimation. The shortwave gas-band update combines both structures, fitting transmission curves to line-by-line
+reference for PlaSim's radiation, CM1 boxes for warm-rain starting drop diameters, and McSnow crystal growth for
+melted-snow drop diameters (plus snow sublimation in archived dimmed runs). The shortwave gas-band update combines both structures, fitting transmission curves to line-by-line
 absorption above each level before refitting Rayleigh and water multipliers, so the tables classify it as a
 calibration with general structure. Separate conventions mark scenario settings (entering lunar gravity or gas
 fractions into a general switch), capabilities added where released codes omit a process (ion leakage,
@@ -40,14 +40,14 @@ electrification, top-of-atmosphere infrared from a host planet, basin ocean coup
 between models, configuration avoidances, bounds bracketing unsettled physics, and mitigations capping out-of-range
 inputs.
 
-\textbf{Removing and avoiding the fourteen defects.} Nine of the fourteen confirmed released-code defects are
-removed directly in the lab's patch series. In ExoPlaSim, four timekeeping patches turn the Sun continuously at the
-synodic rate for steady non-synchronous rotation (\code{NSUNCLOCK}, reported upstream in
-\citeauthor{goldman2026solang}~\citeyear{goldman2026solang}), convert convective rain per 86,400~s
-(\code{CONVDAY}), step dynamics on the physics interval $\code{delt} = \omega\times\code{deltsec}$
-(\code{NDYNSTEP}), and convert all seven damping times with the sidereal day (\code{NDAMPTIME}); an optional study
-patch zeroes the duplicated conductive flux on sea ice thinner than 0.10~m ahead of snow melt so thin ice counts
-incoming atmospheric heating once.\claim{N02}\claim{H49}\claim{H50}\claim{R28} Three more ExoPlaSim and SWAN defects
+\textbf{Removing and avoiding the fourteen defects.} Eight of the fourteen confirmed released-code defects are
+patched directly (seven in the standard lab patch series and one in an optional study patch). In ExoPlaSim, four
+timekeeping patches turn the Sun continuously at the synodic rate for steady non-synchronous rotation
+(\code{NSUNCLOCK}, reported upstream in \citeauthor{goldman2026solang}~\citeyear{goldman2026solang}), convert
+convective rain per 86,400~s (\code{CONVDAY}), step dynamics on the physics interval
+$\code{delt} = \omega\times\code{deltsec}$ (\code{NDYNSTEP}), and convert all seven damping times with the sidereal
+day (\code{NDAMPTIME}); an optional study patch zeroes the duplicated conductive flux on sea ice thinner than
+0.10~m ahead of snow melt so thin ice counts incoming atmospheric heating once.\claim{N02}\claim{H49}\claim{H50}\claim{R28} Three more ExoPlaSim and SWAN defects
 stay cleared by configuration or reader discipline: setting \code{fixedorbit} enforces the configured orbit, keeping
 depth breaking active initialises SWAN's \code{KTETA} parameter, and a dedicated output reader averages adjacent
 records while excluding each year file's first and last entries to correct ExoPlaSim's held low-I/O humidity
@@ -77,7 +77,7 @@ $(9.81/g)^{1/2}$ and fall-speed cap by $(g/9.81)^{1/4}$ with an air-density refi
 gravities---a repair that nearly doubled surface rainfall (33 to 63~mm per lunar day) and reduced rain evaporation
 from 86 to 48\% in a lunar test box.\claim{R18}\claim{N03} Warm-rain autoconversion and accretion accept gravity
 scaling factors ($0.166$ and $0.340$ on the Moon) through an opt-in switch.\claim{R28} Outside microphysics, CM1
-scales Rayleigh damping by $g/g_\mathrm{E}$ and boundary-layer mixing length by $g_\mathrm{E}/g$, WRF-ELEC stretches
+scales the Rayleigh damping rate by $g/g_\mathrm{E}$ and boundary-layer mixing length by $g_\mathrm{E}/g$, WRF-ELEC stretches
 its electrification sub-step from 0.75 to 6.8~s (running one 8~s sub-step per model step in the lunar boxes) to keep
 graupel settling near 1\% of a 2~km layer,\claim{R03} and SWAN evaluates its wind-input knee at $f\,g_\mathrm{E}/g$,
 restoring gravity similarity while matching stock SWAN at standard gravity.\claim{R04}
@@ -94,7 +94,9 @@ models adopt Beljaars's gravity-dependent convective gust $w_* = (g\,h\,B/\theta
 \autocite{beljaars1995parametrization} over water---replacing CM1's gravity-free marine gust and PlaSim's
 free-convection constant and 1~m\,s$^{-1}$ surface floor (retaining 0.1~m\,s$^{-1}$ for surface transfer while
 leaving 1~m\,s$^{-1}$ in vertical wind shear)---and PlaSim adopts CM1's surface-layer similarity over ice-free water,
-keeping Earth air viscosity in smooth-flow roughness and a 2.85~mm roughness cap.\claim{R19} An opt-in nonlocal
+computing column kinematic viscosity from Sutherland's dynamic-viscosity law (with configurable Earth-air default
+constants) divided by column air density while retaining Charnock's constant, Fairall's scalar roughness and a
+2.85~mm roughness cap.\claim{R19} An opt-in nonlocal
 boundary-layer scheme (\code{NPBL}) supplements PlaSim's local vertical diffusion in unstable layers.\claim{R28}
 
 \textbf{Curved air and radiative calibration.} Both atmospheric codes incorporate spherical geometry from a
@@ -152,13 +154,15 @@ convection, relaxing toward a moist adiabat and reference relative humidity (def
 relaxation time (2~h default, 12~h by lunar dry-dynamics stretch) with a pressure-scaled shallow top 200~hPa above
 cloud base; because closure tests remain open on both Earth and the Moon, Kuo-type convection stays the universal
 default while Betts--Miller runs in the lunar design configuration.\claim{H46}\claim{R21} Falling rain evaporates
-from evolving drop diameters (starting at 0.44~mm for warm rain and 2.95~mm for melted snow) using gravity-scaled
-breakup and fall laws, paired with lunar snow sublimation fitted from McSnow particles
-\autocite{brdar2018mcsnow}.\claim{R22}\claim{R23} For cloud radiation, the standard series provides Ebert--Curry
+from evolving drop diameters (starting at 0.44~mm for warm rain from CM1 boxes and 2.95~mm for melted lunar snow
+grown with McSnow \autocite{brdar2018mcsnow}) using gravity-scaled breakup and fall laws; falling snow sublimates
+by PlaSim's constant \code{gamma} in the lab series while archived dimmed runs also ran a McSnow-fitted snow
+sublimation option.\claim{R22}\claim{R23} For cloud radiation, the standard series provides Ebert--Curry
 ice optics \autocite{ebert1992parameterization} below $-38$\,\textdegree C using Kristj\'ansson--Mitchell radii
 \autocite{kristjansson2000impact} (extrapolated below 190~K where radii drop below 10~\textmu m) alongside opt-in
-cold-cloud path and radius multipliers (\code{ZICEWF}, \code{ZICERF}, held at unity in current full-light runs once
-radiative--convective comparisons showed Earth-fitted cover retreat reversing their sign).\claim{R12}\claim{G31}\claim{G32}
+cold-cloud path and radius multipliers (\code{ZICEWF}, \code{ZICERF}, held at unity in current full-light runs
+because radiative--convective gravity pairs and PlaSim cover diagnostics leave zero basis for larger ice
+multipliers).\claim{R12}\claim{G31}\claim{G32}
 To address mixed-phase snow above $-38$\,\textdegree C, an optional study patch introduces the ECMWF Integrated
 Forecasting System quadratic liquid fraction between 250.16 and 273.16~K \autocite{ecmwf2023ifs}, combining
 separate liquid and frozen radiative patches per layer with separate cloud-ice and snow optical radii calibrated
