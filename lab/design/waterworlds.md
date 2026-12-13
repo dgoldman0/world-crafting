@@ -130,6 +130,18 @@ cloud contribution along with the rest of the prescribed albedo.
 The additional net cooling needed to keep this case at 310 K is
 50 W/m² per unit ocean area.
 
+Tracing [rays through the spherical atmosphere](steam_shell.md)
+replaces both effective areas. When each layer's mass also follows
+from local gravity, the clear solar case at one astronomical unit
+gains energy at all 17 temperatures tested from 275 to 600 K.
+At 480 K, the smallest mean surplus is 3.90 W/m² with zero escape
+cooling. At 310 K, the need for about 50 W/m² of net cooling persists.
+Cloud reflection and thermal emission could change both balances.
+Between 440 and 600 K the expanded atmosphere and ocean absorb
+15.7% more sunlight and emit 15.8% more heat. The near cancellation
+leaves little change in the stellar flux needed for balance, even
+as the thermal emission increases.
+
 ## The worlds
 
 | Parameter | Values | Basis |

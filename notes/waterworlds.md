@@ -571,6 +571,16 @@ scattering at 200–333 nm and absorption by water at longer
 wavelengths. The cloud contribution to the net energy budget is
 still unknown.
 
+At 380 K and one astronomical unit the earlier area approximation
+gives net cooling of 1.51 W/m² under the solar reference spectrum.
+With [spherical transfer](../lab/design/steam_shell.md) at the same
+surface gravity for optical mass the net changes to heating of
+9.58 W/m². Using the local gravity of each shell raises heating to
+15.42 W/m² in that paired test. At 440 K the same change in optical
+mass turns 5.21 W/m² of cooling into 4.95 W/m² of heating. Between
+440 and 600 K the absorbed sunlight and the outgoing heat increase
+by nearly equal proportions, 15.7% and 15.8% respectively.
+
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below

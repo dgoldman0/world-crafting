@@ -131,8 +131,11 @@ and keeping the original thermal emission would raise the solar
 balance from 378 to 413 K at one astronomical unit. This is a test
 of the area approximation. It omits grazing rays, changes to the
 thermal calculation and horizontal propagation through curved layers.
-A consistent treatment needs both stellar and thermal transfer in
-the same spherical atmosphere.
+The [spherical calculation](steam_shell.md) traces both stellar and
+thermal rays through the same atmosphere. With local gravity for
+optical depths, the clear solar case at one astronomical unit gains
+energy at the 17 temperatures tested from 275 to 600 K with zero
+cooling by escape.
 
 ## Calculation and checks
 

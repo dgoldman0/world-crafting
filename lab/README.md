@@ -22,6 +22,8 @@ The [hydrogen study](design/steam_hydrogen.md) tests direct water destruction, o
 and the sensitivity of ocean temperature to heat lost through escape.
 The [reflection calculation](design/steam_reflection.md) compares clear steam under a blackbody
 and the solar reference spectrum, including multiple scattering and reflection at the ocean.
+The [spherical calculation](design/steam_shell.md) traces both sunlight and thermal
+radiation through those layers and tests the effect of gravity on optical depths.
 Since 2026-11-18 the thin path of stages 3, 4, 6 and 7 builds CM1, writes a forced site box's case, checks
 it against the registry and runs it in segments under the lab's own bookkeeping ([design/plan.md](design/plan.md)).
 Since 3 December 2026 the same commands write and run an idealized case beside the thin path, dry air over a
@@ -154,6 +156,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_cooling.md](design/steam_cooling.md) | Infrared loss from hot molecular water and the stellar and thermal power it can absorb. |
 | [design/steam_hydrogen.md](design/steam_hydrogen.md) | Hydrogen supply and oxygen drag at a specified loss rate, and how removing escape cooling changes the ocean energy balance. |
 | [design/steam_reflection.md](design/steam_reflection.md) | Cloud-free reflection by steam and the ocean, and its effect on the stellar flux needed for thermal balance. |
+| [design/steam_shell.md](design/steam_shell.md) | Radiation through spherical steam layers, including grazing rays and the effect of gravity on the mass above each level. |
 | [design/waterworlds.md](design/waterworlds.md) | The flagship study: low-gravity waterworlds after Arnscheidt, Wordsworth and Ding (2019), in steam, in Gaean air and with protection where needed |
 | [design/terluna_fixes.md](design/terluna_fixes.md) | Terluna's fixes of October and November weighed for the lab: each one's general form, the worlds where it holds and where it is untested, one component or several, and its cost |
 | [design/gap_series.md](design/gap_series.md) | The proposed comparison of ExoPlaSim and CM1 on Earth, the Moon and its all-ocean twin. The lab took responsibility for investigating their disagreement on 9 November 2026. Sections 41–50 cover clouds, transport and the coupled seas at full light. Section 51 distinguishes the completed ocean comparisons from the proposed atmospheric test on Earth. Sections 52 and 53 compare the earlier storms with a new simulation driven by the full-light climate. |
