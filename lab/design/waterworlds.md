@@ -53,6 +53,16 @@ alone increased by 6.4%. The original and shorter columns both exceeded
 the 1.5% tolerance for the emitting area at 500, 550 and 598 K. The
 separate comparison of water line lists on PyRADS profiles met the 3% criterion.
 
+The [steam density experiment](steam_density.md) reduced the largest
+area difference from 2.09% to 0.95% by using saturated vapour density
+in the calculation of height above the ocean. The experimental variant
+met all four comparison criteria with the existing allowances for the
+wind. The ideal gas baseline retains its original result. At 2.3 m/s²
+and one astronomical unit from the Sun, the new heights raised the
+calculated ocean temperature by 0.06 K to 310.25 K, still about 9 K
+below the published curve. Closer to the Sun, at 0.94 astronomical
+units, the fitted wind gives 481 K and the printed wind gives 584 K.
+
 The authors published no code or data tables with the paper, so stage 9 compares with its stated numbers and the
 curves of its Figures 2 to 5. They set aside carbon dioxide's cycling, ocean chemistry and three-dimensional
 dynamics, treat clouds through the albedo alone and the stars as blackbodies, and name more detailed escape and

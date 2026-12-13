@@ -475,13 +475,39 @@ HITEMP2010 on the same profiles changed the flux by at most 0.246%
 across six surface temperatures and two gravities. The independent PyRADS
 fluxes in the validation record use different absorption data.
 
+## Saturated vapour density in the calculation of height
+
+The [experiment of 13 December 2026](../lab/design/steam_density.md)
+changed the hydrostatic thickness above liquid water while keeping
+the optical depths and the escape law fixed. With the saturated vapour
+densities in `balance.py`, the emitting surface of Figure 2 fell by
+20.20 km at 500 K and 69.71 km at 598 K. The maximum area difference
+fell from 2.09% to 0.95%. The variant met all four criteria under the
+existing treatment of the wind. The 37 comparable values for the
+printed wind alone still differ from the paper outside the unmodified
+interval, and the coldest snowball thaws beyond the temperature grid
+in that calculation.
+
+For Figure 3 at 2.3 m/s², the flux needed at the ocean temperature
+read from Figure 5 at one astronomical unit exceeded the published
+flux by 15.58 W/m². The difference with fixed radiating areas was
+8.04 W/m², and the response to expansion accounted for the other
+7.54 W/m². With the fitted wind and the revised heights the steady
+ocean at one astronomical unit was 8.63 K cooler than Figure 5.
+
+In Figure 3 the reader took lettering for the expanding curve in 26
+image columns between 302.7 and 323.2 K. Tracking the curve and
+excluding the lettering from the image gave identical readings and
+preserved the comparison at every sampled temperature on the 5 K grid.
+
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below
   3,500 cm⁻¹ and up to 10.3 above, are extrapolated over the column's 184 to 600 K. The continuum sets about
   100 W/m² of the outgoing longwave at 2.3 m/s².
-- Steam is an ideal gas at every height; by the real densities below, a rough estimate of the change's reviewer puts
-  the emitting height 1 to 2% too high at 500 K, and more at 600 K.
+- The lab’s steam column uses ideal gas density at every height.
+  Replacing it in the warm layers reduced the emission height of the
+  0.12 Earth mass world by 3.09% at 500 K and 8.19% at 598 K.
 - The columns are capped at the wind's critical radius where their grid's top lies beyond it, so at low gravity and
   high temperature the gas above the cap, which the paper's hydrostatic heights would include, is left out; the
   share of each mean reaching the top layer reports where that matters.
@@ -502,9 +528,7 @@ fluxes in the validation record use different absorption data.
 ## Room for improvement
 
 - The sound speed of the authors' calculation, from their code or their word.
-- The conversion of pressure to altitude in Figure 2. One test would use
-  the saturated vapour densities available in `balance.py` to calculate
-  the thickness of the warm layers, keeping the pressure grid and optical
-  depths fixed. This would measure a sensitivity of the lab's calculation.
-  The original authors' treatment of density remains uncertain.
-- A real-gas density of saturated steam at the surface.
+- An explicit choice of density for hydrostatic heights, with the
+  original ideal gas calculation available as a control.
+- Tracking the expanding curve in Figure 3 between sampled temperatures.
+- A separate test of real gas density at the base of the escaping wind.

@@ -115,13 +115,13 @@ The stellar flux, orbital distance and escape comparisons in the
 their previous results, including the separate treatment of the
 discrepancy between the published escape equations and figures.
 
-The next proposed test would calculate the thickness of the warm layers
-with the saturated vapour densities already used for the heat of
-vaporisation. Keeping pressures, temperatures and absorption fixed would
-isolate the effect of assuming ideal gas density on the two effective
-heights. Agreement after such a change would measure the sensitivity of
-the geometry. The density convention behind the published curves would
-still require independent confirmation.
+The subsequent [steam density experiment](steam_density.md) kept
+pressures, temperatures and absorption fixed while calculating the
+thickness of the warm layers with the saturated vapour densities
+already used for the heat of vaporisation. At 598 K the emission
+height fell by 69.71 km, taking it 17.46 km below the reference.
+All 14 area comparisons then met the 1.5% criterion. The density
+convention behind the published curves remains uncertain.
 
 ## Scope and verification
 
