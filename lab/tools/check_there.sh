@@ -15,6 +15,8 @@
 #   3. runs `make check` there, detached from the connection, at nice 10, with the environment's Python
 #      (CHECK_PYTHON names another) and the temporary folder <destination>/tmp/check-<name>, emptied first, on the
 #      machine's drive, since the job wrapper holds a test's run back where the temporary folder's disk is short;
+#      the detached runner removes that temporary folder (including read-only test cases) before writing check.exit
+#      when `make check` passes, and leaves it in place after a failure for inspection;
 #   4. waits for it, prints the end of branches/<name>/check.log and exits with the checks' status.
 #
 # The checks of two code folders share the machine's store, whose builds go by key, so run one at a time until the
@@ -91,7 +93,12 @@ cd "$new"
 # the tests that stop a run by that signal.
 export TMPDIR="$tmp" LC_ALL=en_US.UTF-8 CHECK_THERE_PYTHON="$python" CHECK_THERE_FOLDER="$folder"
 setsid -f sh -c 'nice -n 10 make check PYTHON="$CHECK_THERE_PYTHON" > "$CHECK_THERE_FOLDER/check.log" 2>&1
-                 echo $? > "$CHECK_THERE_FOLDER/check.exit"' > /dev/null 2>&1 < /dev/null
+                 rc=$?
+                 if [ "$rc" -eq 0 ] && [ -d "$TMPDIR" ]; then
+                     chmod -R u+w "$TMPDIR" >> "$CHECK_THERE_FOLDER/check.log" 2>&1
+                     rm -rf "$TMPDIR" >> "$CHECK_THERE_FOLDER/check.log" 2>&1
+                 fi
+                 printf "%s\n" "$rc" > "$CHECK_THERE_FOLDER/check.exit"' > /dev/null 2>&1 < /dev/null
 EOF
 
 there "$root" "$name" "$poll" <<'EOF'
