@@ -14,7 +14,15 @@ The first world is Terluna's Open Moon (github.com/dgoldman0/Terluna): 1.2 atm o
 at the water level, seas over 28% of the surface with rain-fed lakes above them, sunlight filtered by a
 shield, lunar gravity and the 29.53-day solar day. The machinery came from Terluna at commit 186b294 (2026-10-17).
 
-## Where current understanding differs from the paper
+## Current studies and manuscript
+
+The [version 3 manuscript](paper/main.tex) describes the ensemble and its Open Moon tests.
+The [review record](paper/review/v3_closing_review.md) distinguishes completed revisions from
+the remaining release checks. The lab's [low-gravity waterworld study](lab/design/waterworlds.md)
+extends the comparison to steam atmospheres. Its [first results](lab/design/waterworld_limits.md)
+separate the loss of water near freezing from the difficulty of cooling an ocean close to its star.
+
+## Changes since the first version of the paper
 
 The paper's first released draft (tag `paper-v1`) reports the models as they stood at Terluna's commit 186b294.
 Terluna, comparing CM1 boxes with the GCM at two sites budget against budget, explains the two models' differences

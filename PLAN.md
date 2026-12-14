@@ -5,7 +5,25 @@ branch `lab`) and the paper (`paper/`, on `paper/conclusion-development`). It is
 in each integration round ([integration/](integration/)). Each line keeps its detailed plan with it: the lab's stages
 in [lab/design/plan.md](lab/design/plan.md), the paper's drafts and readings in `paper/review/`.
 
-## The work in hand: the ensemble brought to the Open Moon's later findings
+## Current work after the fourth integration
+
+The lab uses the Open Moon to test which processes its models resolve. The
+[ocean comparisons](lab/design/ocean_models.md) distinguish questions that require basin circulation
+from those a column can answer. Over the Near-side Sea, the [comparison of high ice](lab/design/open_moon_ice_residence.md)
+identified the persistence of ice from the previous day as a possible cause of the difference in radiation.
+How long the ice persists remains a physical question.
+
+With the [waterworld reproduction](lab/design/waterworlds.md#the-completed-comparison) closed, the
+[comparison of heat balance and water loss](lab/design/waterworld_limits.md) sets the next test.
+On a world with surface gravity 1.5 m/s², two fits to the published figures put the billion-year lifetime
+on opposite sides of freezing. Testing the supply of heat and escaping molecules there precedes any
+revision of the minimum mass.
+
+The [fourth integration](integration/waterworlds-and-v3.md) joins these studies with the version 3
+ensemble manuscript. Its [closing review](paper/review/v3_closing_review.md) records the revisions
+and the release checks still due. A separate waterworld paper remains conditional.
+
+## The Open Moon findings behind the programme
 
 The Open Moon's work in Terluna up to 8 November 2026 (Terluna `main` at `bdda5a07`) established two things about
 the models.
@@ -1871,9 +1889,8 @@ offsets most of that over a day and night. Columns of 3 or 2 km in place of 6 wo
 ## The sequence
 
 The lab's work runs in five blocks, each resting on the one before: the ports, the machinery that runs the models,
-the first simulations, the gap between the GCM and CM1, and the flagship waterworlds. The paper's version 2 moves
-beside them and takes its CM1 results from the third, and the orbital shield array is a line of its own beside them
-(after block 5, below). Each change is small and tested and gets one review
+the first simulations, the gap between the GCM and CM1, and the flagship waterworlds. The ensemble manuscript develops
+alongside the lab. The orbital shield array has its own programme (after block 5, below). Each change is small and tested and gets one review
 (AGENTS.md, "Software work"), each patch keeps an identity default, and compute runs at the author's word, once a
 task's cost and checks are reported.
 
@@ -2075,9 +2092,8 @@ are restored by hash. The port logged two faults, C27 and C28, unfixed. Each lat
   `models/cm1/upstream-ipbl2-density.md`. ExoPlaSim's held humidity (A10) needs no report: upstream's pending pull
   requests 53 and 54 already state and fix it, and the lab's issue 71 of 11 November 2026 was closed by the
   maintainer as redundant the same day. Before any further report, the open pull requests are read with the issues.
-- **Integration.** A joint integration brings the lab's and the paper's work to main at the author's word. The next
-  one follows this version's draft of the paper and the first ports (11 November 2026), and it joins the defect
-  log's entries that the two branches added: A10, B35–B39, C21 and C22.
+- **Integration.** Each authorised round joins the lab and manuscript branches on main after the checks
+  and independent review described in [the integration records](integration/README.md).
 - **The machines.** Half the laptop's cores are the lab's budget (`lab/design/architecture.md`), and Terluna's runs
   share the laptop, so its long runs go overnight. The machine for heavy runs was set up on 30 November 2026 and
   read that day: a Ryzen AI Max+ 395 of 16 cores and 32 threads with AVX-512, 122 GiB of memory visible of the
@@ -2111,9 +2127,10 @@ are restored by hash. The port logged two faults, C27 and C28, unfixed. Each lat
   GCM runs, four to six side by side, at 37 to 51 minutes for ten model years, and left 28.8 GB more raw output,
   40.4 GB in all. The candidate and the Earth control ran ten model years in 48 and 30 minutes beside four CM1
   boxes, and 48.2 GB of raw GCM output now sits there.
-- **The paper's version 2**, on the paper's branch, below.
+- **The ensemble paper.** The [version 3 review record](paper/review/README.md) follows the version 2
+  revision plan below.
 
-## The paper's version 2
+## The paper's version 2 revision plan
 
 Version 2 states the current understanding in every section; earlier readings, corrections and dates stay in the
 repository's records. Since it describes the ensemble in this repository, it follows the ports. Terluna enters as
