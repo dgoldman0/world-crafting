@@ -288,6 +288,15 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   draws on the paired runs, freshwater ice budgets and regional heat transport in sections 46–50 of
   `lab/design/gap_series.md`. Further work on the world's settled climate, individual seas, regional climates,
   hydrology and atlas belongs to Terluna. The lab resumes the broader comparison across worlds in block 4.
+- On 14 December 2026 the lab closed its comparison with Arnscheidt, Wordsworth and Ding (2019) as a
+  qualified reproduction. The saturated vapour density experiment passed the four numerical comparisons
+  with the agreed allowances for escape. The printed wind equations and the published figures still imply
+  different loss rates. The ideal gas baseline and the lab's defaults remain unchanged.
+- If a separate paper on low-gravity waterworlds follows from the study, its first part will compare the
+  published calculations with the lab's reproduction and account for the discrepancies. Its second part
+  will explain what can be inferred about the worlds themselves, which processes set the limits on liquid
+  oceans and atmospheric survival, and where the evidence still permits different outcomes. This prospective
+  paper has a narrower subject than the ensemble paper (14 December 2026).
 - The lab's work runs in the five blocks of "The sequence", in that order (11 November 2026).
 - The machinery of the lab's stages 3 to 7 is built as a thin path first, the least of each stage that runs one GCM
   run and one CM1 box under the lab's own bookkeeping, and widened afterwards (11 November 2026).
@@ -2028,11 +2037,12 @@ solar day and the Open Moon's air at 1.2 atm.
 
 ### 5. The waterworlds
 
-The flagship study takes stages 9 to 13 of `lab/design/plan.md`. Its one-dimensional stages need stage 1 alone and
-move beside the other blocks: the steam column and the reproduction (stage 9, under way), escape and the upper air
-for any world (stage 10) and the survey (stage 11). The anchors in three dimensions (stage 12) follow block 3 and
-the survey, and they take the settings that the Moon's comparison supports. Protection (stage 13) follows where the
-survey and the anchors call for it.
+The one-dimensional work on low-gravity waterworlds builds on stage 1. On 14 December 2026 the lab
+closed the reproduction in stage 9 with the qualifications recorded above. The next question is how rapidly
+water can escape from an ocean just warm enough to stay liquid. The upper atmosphere calculations in
+stage 10 inform the survey in stage 11. The three-dimensional cases in stage 12 follow block 3 and the
+survey, using the settings supported by the Open Moon comparison. Stage 13 examines protection where the
+atmosphere would otherwise escape too quickly.
 
 ### The orbital shield array, beside the blocks
 
