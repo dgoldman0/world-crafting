@@ -10,6 +10,25 @@ lines; `balance.py`, `steam_table.py` and `maps.py` compute the energy balance, 
 surface temperature, and the contours over gravity and distance; `figures.py` reads the paper's figures from the
 images in its source and `comparison.py` sets the lab's results beside them.
 
+## Limits on water retention and thermal balance
+
+The [synthesis of 14 December 2026](../lab/design/waterworld_limits.md)
+compares the saved freezing and water lifetime contours at the same
+gravity. At 1.5 m/s² the printed equations give a liquid interval
+0.08171 AU wide around the Sun. Fitting the wind to the published
+minimum mass narrows the interval to 0.00949 AU, while the fit to
+Figure 3 puts the lifetime limit below freezing. The updated
+radiation and wind tests concern a different world at 2.3 m/s².
+
+On that world, atmospheric expansion increases absorption nearly
+as fast as emission from 440 to 600 K under clear steam. In the
+[comparison of energy costs](../lab/validation/waterworld_limits.json)
+the smallest sampled heat surplus at one astronomical unit exceeds
+the cooling by intact water loss over a billion years by a factor
+of 10.6. Testing the escape rate near freezing on smaller worlds
+and the net cloud cooling on hotter ones would distinguish the two
+limits.
+
 ## What the tools compute
 
 - **Bodies.** `Waterworld` follows the relation R/R⊕ = 1.258 (M/M⊕)^0.302 of Sotin, Grasset and Mocquet (2007), for

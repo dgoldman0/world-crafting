@@ -14,6 +14,25 @@ lab's test case ([plan.md](plan.md)). The author set three aims, in order:
 The lab maps the family in one dimension first, then runs ExoPlaSim, CM1 and the wave model at a few worlds chosen
 from the maps.
 
+## What limits a liquid ocean
+
+The [comparison of water lifetime and heat balance](waterworld_limits.md)
+of 14 December 2026 separates the lower mass limit from the
+inner orbital limit. At 1.5 m/s², two fits to the published figures
+put the billion-year limit at 277 K and 270 K, on opposite sides
+of freezing. The minimum mass therefore depends on how rapidly
+water escapes near 273 K. A first test would compare the physically
+available loss with the 2.10 million kg/s that would consume this
+world’s water in a billion years.
+
+At 2.3 m/s² and one astronomical unit, the smallest sampled heat
+gain under clear steam is 3.90 W/m². Evaporating and lifting intact
+water at the billion-year rate would remove only 0.37 W/m² at
+the same temperature, 480 K. Cloud reflection could close the
+difference, depending on how much ice overlies the liquid cloud
+in sunlight. The orbital range under realistic escape, the survival
+of nitrogen and oxygen and any need for shielding remain open.
+
 ## The reference study
 
 Arnscheidt and colleagues modelled a world whose water makes up 40% of its mass, under an atmosphere of water vapour

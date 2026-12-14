@@ -6,6 +6,9 @@ calibrated and analysed from that description. The lab's test case is the Open M
 gravity, rotation, sunlight, column mass and scale height far from Earth's, compared with Terluna's results, with
 Earth beside it as the Earth control. Its flagship study is a family of low-gravity waterworlds, in steam and in
 Gaean air ([design/waterworlds.md](design/waterworlds.md)).
+The [waterworld synthesis](design/waterworld_limits.md) compares
+the mass needed to retain water with the cooling needed to keep
+an ocean in balance closer to the star.
 
 Every product records its producer, its inputs and the values it read, from which the lab works out what a
 changed parameter makes stale. A fit also records the states it was fitted on, against which the lab checks
@@ -170,6 +173,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_growth.md](design/steam_growth.md) | Ice replenishment, droplet growth and settling through a day in steam, with a separate steady estimate for falling rain and ice. |
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
+| [design/waterworld_limits.md](design/waterworld_limits.md) | Minimum mass, orbital range, cooling by escape and the prospects for a liquid ocean after thaw. |
 | [design/waterworlds.md](design/waterworlds.md) | The flagship study: low-gravity waterworlds after Arnscheidt, Wordsworth and Ding (2019), in steam, in Gaean air and with protection where needed |
 | [design/terluna_fixes.md](design/terluna_fixes.md) | Terluna's fixes of October and November weighed for the lab: each one's general form, the worlds where it holds and where it is untested, one component or several, and its cost |
 | [design/gap_series.md](design/gap_series.md) | The proposed comparison of ExoPlaSim and CM1 on Earth, the Moon and its all-ocean twin. The lab took responsibility for investigating their disagreement on 9 November 2026. Sections 41–50 cover clouds, transport and the coupled seas at full light. Section 51 distinguishes the completed ocean comparisons from the proposed atmospheric test on Earth. Sections 52 and 53 compare the earlier storms with a new simulation driven by the full-light climate. |

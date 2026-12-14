@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="733" viewBox="0 0 1160 733" role="img" aria-labelledby="title desc">
+<title id="title">Two limits on a billion years of liquid water</title>
+<desc id="desc">At 1.5 metres per second squared the choice of wind formula moves the lifetime limit across freezing. On a separate world with stronger gravity, at one astronomical unit clear heating exceeds the cooling from losing one water inventory in a billion years by a factor of eleven.</desc>
+<rect width="1160" height="733" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="40.00" y="50.00" text-anchor="start" font-size="33" fill="#132c3d" font-weight="700">Two limits on a billion years of liquid water</text>
+<text x="40.00" y="85.00" text-anchor="start" font-size="18" fill="#405e70" font-weight="400">Steam atmospheres over worlds with 40% water by mass. Each panel uses a different world and radiation model.</text>
+<line x1="40.00" y1="107.00" x2="1120.00" y2="107.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="145.00" text-anchor="start" font-size="23" fill="#132c3d" font-weight="700">At 1.5 m/s² the ocean can freeze before water loss slows enough</text>
+<text x="40.00" y="177.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">Ocean temperature at which a steady wind would consume the water in a billion years, in K</text>
+<rect x="306.00" y="221.00" width="230.00" height="128.00" fill="#ecf2f7"/>
+<rect x="536.00" y="221.00" width="570.00" height="128.00" fill="#f0f8f5"/>
+<text x="536.00" y="211.00" text-anchor="middle" font-size="15" fill="#132c3d" font-weight="700">Freezing at 273 K</text>
+<line x1="536.00" y1="215.00" x2="536.00" y2="350.00" stroke="#132c3d" stroke-width="1.7" stroke-dasharray="none"/>
+<line x1="306.00" y1="221.00" x2="306.00" y2="354.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="306.00" y="374.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">250</text>
+<line x1="406.00" y1="221.00" x2="406.00" y2="354.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="406.00" y="374.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">260</text>
+<line x1="506.00" y1="221.00" x2="506.00" y2="354.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="506.00" y="374.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">270</text>
+<line x1="606.00" y1="221.00" x2="606.00" y2="354.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="606.00" y="374.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">280</text>
+<line x1="706.00" y1="221.00" x2="706.00" y2="354.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="706.00" y="374.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">290</text>
+<line x1="806.00" y1="221.00" x2="806.00" y2="354.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="806.00" y="374.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">300</text>
+<line x1="906.00" y1="221.00" x2="906.00" y2="354.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="906.00" y="374.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">310</text>
+<line x1="1006.00" y1="221.00" x2="1006.00" y2="354.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="1006.00" y="374.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">320</text>
+<line x1="1106.00" y1="221.00" x2="1106.00" y2="354.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="1106.00" y="374.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">330</text>
+<text x="40.00" y="250.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">Printed equations</text>
+<line x1="536.00" y1="244.00" x2="998.52" y2="244.00" stroke="#006a72" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="998.52" cy="244.00" fill="#006a72" r="4.5"/>
+<text x="1011.52" y="250.00" text-anchor="start" font-size="17" fill="#006a72" font-weight="700">319.3 K</text>
+<text x="40.00" y="292.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">Fit to the mass threshold</text>
+<line x1="536.00" y1="286.00" x2="572.19" y2="286.00" stroke="#006a72" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="572.19" cy="286.00" fill="#006a72" r="4.5"/>
+<text x="585.19" y="292.00" text-anchor="start" font-size="17" fill="#006a72" font-weight="700">276.6 K</text>
+<text x="40.00" y="334.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">Fit to Figure 3</text>
+<line x1="536.00" y1="328.00" x2="503.47" y2="328.00" stroke="#ad4711" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="503.47" cy="328.00" fill="#ad4711" r="4.5"/>
+<text x="490.47" y="334.00" text-anchor="end" font-size="17" fill="#ad4711" font-weight="700">269.7 K</text>
+<text x="40.00" y="409.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">The teal intervals meet both conditions. In the third case the wind removes water too quickly even at freezing.</text>
+<line x1="40.00" y1="434.00" x2="1120.00" y2="434.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="471.00" text-anchor="start" font-size="22" fill="#132c3d" font-weight="700">At 2.3 m/s² escape alone cools too little to balance the clear solar cases below</text>
+<text x="40.00" y="503.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">Smallest clear solar surplus among 17 temperatures, in W/m² of ocean. The tick marks cooling by steam loss over a billion years.</text>
+<line x1="306.00" y1="528.00" x2="306.00" y2="652.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="306.00" y="673.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0</text>
+<line x1="470.50" y1="528.00" x2="470.50" y2="652.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="470.50" y="673.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">10</text>
+<line x1="635.00" y1="528.00" x2="635.00" y2="652.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="635.00" y="673.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">20</text>
+<line x1="799.50" y1="528.00" x2="799.50" y2="652.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="799.50" y="673.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">30</text>
+<line x1="964.00" y1="528.00" x2="964.00" y2="652.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="964.00" y="673.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">40</text>
+<text x="40.00" y="555.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="400">1 AU   ·   480 K</text>
+<rect x="306.00" y="540.00" width="64.07" height="18.00" fill="#edba91"/>
+<line x1="312.04" y1="536.00" x2="312.04" y2="562.00" stroke="#132c3d" stroke-width="4" stroke-dasharray="none"/>
+<text x="382.07" y="555.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="700">3.90  /  0.37 W/m²</text>
+<text x="40.00" y="596.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="400">0.98 AU   ·   480 K</text>
+<rect x="306.00" y="581.00" width="316.38" height="18.00" fill="#edba91"/>
+<line x1="312.04" y1="577.00" x2="312.04" y2="603.00" stroke="#132c3d" stroke-width="4" stroke-dasharray="none"/>
+<text x="634.38" y="596.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="700">19.23  /  0.37 W/m²</text>
+<text x="40.00" y="637.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="400">0.95679 AU   ·   440 K</text>
+<rect x="306.00" y="622.00" width="617.59" height="18.00" fill="#edba91"/>
+<line x1="312.12" y1="618.00" x2="312.12" y2="644.00" stroke="#132c3d" stroke-width="4" stroke-dasharray="none"/>
+<text x="935.59" y="637.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="700">37.54  /  0.37 W/m²</text>
+<text x="40.00" y="711.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Each pair compares heating with escape cooling at the same temperature. One astronomical unit (AU) is Earth’s orbital scale.</text>
+</g></svg>

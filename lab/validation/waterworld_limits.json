@@ -1,0 +1,1439 @@
+{
+  "title": "Water retention and thermal balance on low-gravity waterworlds",
+  "date": "2026-12-14",
+  "parent": "97a76ce4049ba4ee994a3be5ce123275d3cdf3b2",
+  "archive": "agents/waterworld_limits_20261214_EnA3DHrc",
+  "lab_sha256": {
+    "lab/validation/steam_density.json": "1ef64dc663aea34142bf56b871c80fd525b22295529ebb51ed06632a6afb685d",
+    "lab/validation/steam_shell.json": "2b907a5a9bc1121689471dfba6298e9cd75906734b10b65a87484bcba57fec62",
+    "lab/validation/steam_clouds.json": "cd226d1f7b2e61b681e124e3f8673e132538b5c2fea35fa89c6ba3a353262c0f",
+    "lab/validation/steam_hydrogen.json": "a1911fbb7dd42fff4390bcc47f1e178dec91c0f186f0b817b8ce64582c7e056c",
+    "lab/validation/steam_escape.json": "0abadda1c7d9a3874db9ba6da89c2b3de1f2b543b2fddbc529e194b96f434dce",
+    "lab/validation/steam_wind.json": "c7e469948e86de57f7aebbd63e0cbff20e9b53a51bbb44412f8bd1e6b61eea4b",
+    "lab/validation/steam_molecules.json": "be2f555f71abd4831f5f17c6fe0d05d97eef252359e9f0ff1b6df8fe69c72915",
+    "lab/validation/steam_heating.json": "7d89c905dcc7239c416d924d7d4695a43a99bdf5cf19427f597ec52a6ee1ad2b",
+    "lab/validation/steam_cooling.json": "d863fb4b2b5efcd3638be74a475d4fef2a029f3d4f59d9ffff9865dfcaead43a",
+    "lab/validation/steam_transport.json": "e7d1295b75152b5a721760394cd270563e3db0a7b04de603548ad80dffe1f5d1",
+    "lab/validation/steam_capture.json": "9eeba3b92b2404b440d099257cf1f1c6eea51874243cbfb63333cfa7e0b77733",
+    "lab/validation/steam_reflection.json": "49a6ea9c1f121a62992a07b42bc17bb4718c3dca947f8a3c47b44e6686c0c1be",
+    "lab/design/steam_density.md": "ba366b90837608f0a079a06073b4bd2f0224aedb473976b566b5074f55a7e826",
+    "lab/design/steam_shell.md": "009fd230e3a914f2ac7f85d6ae1f9bc54fdc0d9a24e4e17631e4046d0b03f7f6",
+    "lab/design/steam_clouds.md": "8ff33759ade2d616cadef1a9f56473fa0bae417dab586b3c375bc01b16b9504e",
+    "lab/design/steam_hydrogen.md": "7e4f82cb58f89cc065b029709f8b07fde8e12186481dc3e09a79985cab0f0388",
+    "lab/design/steam_escape.md": "e89d77c2dd6157fc00557616c019023ac47604b160d876a8626d8216c7b1f6b0",
+    "lab/design/steam_wind.md": "9f6a054c7f500e6d68ff351ed2a375e1f07b1fd7daf8b013a161cd94d10c2f2b",
+    "lab/design/steam_molecules.md": "f8f55817ae5278bd3a7a1c33b73fdeb78481f2d054f4d6dfcf482f31caac7a31",
+    "lab/design/steam_heating.md": "3a5d135ed03b5fa61f4b8bdfa909fdeb2a1e5a075f21b7e9c1d44f27601d3938",
+    "lab/design/steam_cooling.md": "b5bea3f4e6d6df766e23811f268d6558ff8767d7c3805cff7bd9886d0506178a",
+    "lab/design/steam_transport.md": "4d786efa7a62e6f17096453443b5a73f75f6831558162d6edb9e11a1ccab7877",
+    "lab/design/steam_capture.md": "9d3a555db13553c24cc861e2304adfa055cc52aa80f8a575ba2f5fa025e56fdc",
+    "lab/design/steam_reflection.md": "be2f716f2f834ef4e5c8e57d2fa4b51d783db4b759cc20ca301c17ffe2a9e038",
+    "lab/design/waterworlds.md": "0713286f2a9e9f90c3e1470571870490a0f88c6adb9bd6b816ca624959151460",
+    "notes/waterworlds.md": "64e4038a7512d3f345199ce1a990c14a5fe63b94fecb053321678a4ce40ea859",
+    "python/atmosphere/waterworlds/body.py": "c6ded8aaaf425be9f572d2c7d4b50da754029ffeb2a955ea7af28130a225619c",
+    "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6"
+  },
+  "prior_drive_sha256": {
+    "agents/steam_density_20261213_0GnmWWED/suite.json": "2e64d408bead439fea073962a5ca9c2d405680c4cb9e289d73b12b893c586b30",
+    "agents/steam_density_20261213_0GnmWWED/balance.json": "364f7910b41271312b44afc4fb5b2cbb028aad282f4dfb099a10762268a520ed"
+  },
+  "arithmetic_sha256": {
+    "reduce.py": "082366eb141a9c47f079e5dc4790359397b6ee5479e0093a6599a58d928bc268",
+    "plot.py": "8560bb7b8973a57578e1e41510dce7323067f881bbe8f665750e491c8b0414b5"
+  },
+  "status": "Arithmetic on saved columns and contours. Zero additional simulation hours. Conditional energy and mass comparisons only.",
+  "definitions": {
+    "units": "Powers in W/m2 of ocean. Temperatures in K. Distances in AU. Positive residual is heating.",
+    "reference": "Corrected saturated density, albedo 0.20 over liquid, effective areas, blackbodies. Factors multiply squared sound speed.",
+    "limits": "Lifetime is the initial inventory divided by a fixed rate. Signed difference is freezing distance minus lifetime distance. Negative values mean no overlap.",
+    "thaw": "At 273 K for ice. Margin is the billion-year temperature minus the open water temperature. Null indicates no saved balance through 600 K.",
+    "spherical": "Separate clear solar shell calculation at 2.3 m/s2. Exports are none, evaporation plus lifting for intact water, or the atomic case with chemistry and oxygen drag. One billion years for both loss cases.",
+    "spending": "The hypothetical intact loss rate scales with net absorbed energy at fixed specific cost. Each row uses the temperature of minimum clear gain at this distance.",
+    "cloud": "440 K fixed ocean. 50 g/m2 of 10 micron droplets, optionally under 50 g/m2 of 30 micron ice. Same solar and thermal coverage. Fractions over one are impossible."
+  },
+  "reference": {
+    "factors": {
+      "printed": 1.0,
+      "transition_fit": 1.2722,
+      "figure3_fit": 1.3333333333333333,
+      "fast_test": 1.42
+    },
+    "transition": {
+      "printed": {
+        "gravity_m_s2": 1.2915501930762194,
+        "earth_masses": 0.018995976761660375,
+        "target_water_kg_s": 1437969.6039008717
+      },
+      "transition_fit": {
+        "gravity_m_s2": 1.4799886982353223,
+        "earth_masses": 0.02679310334632376,
+        "target_water_kg_s": 2028201.4812709596
+      },
+      "figure3_fit": {
+        "gravity_m_s2": 1.5198098933038229,
+        "earth_masses": 0.028651104818439202,
+        "target_water_kg_s": 2168849.6655905717
+      },
+      "fast_test": {
+        "gravity_m_s2": 1.574928876895934,
+        "earth_masses": 0.031348103312159516,
+        "target_water_kg_s": 2373008.7833024673
+      }
+    },
+    "paper_gravity": 1.4811893190776786,
+    "figure3_k": 445.21531100478455,
+    "figure5_k": 427.0514186122879,
+    "widest_au": {
+      "sun": {
+        "paper": 0.08511950940943125,
+        "lab_1.0000": 0.10679250363885728,
+        "lab_1.2722": 0.08617270385026099,
+        "lab_1.3333": 0.0826358207912834,
+        "lab_1.4200": 0.07847846027335292
+      },
+      "ad_leonis": {
+        "paper": 0.008553370786516856,
+        "lab_1.0000": 0.01037445381182825,
+        "lab_1.2722": 0.00852077272337562,
+        "lab_1.3333": 0.00821395819134682,
+        "lab_1.4200": 0.007823095727531731
+      }
+    },
+    "worlds": [
+      {
+        "gravity_m_s2": 1.3,
+        "earth_masses": 0.01931137980837348,
+        "target_water_kg_s": 1461845.1855485893,
+        "cases": {
+          "printed": {
+            "lifetime_k": 274.7407100198882,
+            "span_above_273_k": 1.7407100198881835,
+            "sun": {
+              "freeze_au": 1.0254599298911073,
+              "lifetime_au": 1.0196902079707508,
+              "signed_difference_au": 0.005769721920356519
+            },
+            "ad_leonis": {
+              "freeze_au": 0.1610948468933126,
+              "lifetime_au": 0.16031928127125297,
+              "signed_difference_au": 0.0007755656220596319
+            }
+          },
+          "transition_fit": {
+            "lifetime_k": 244.00901078345615,
+            "span_above_273_k": -28.990989216543852,
+            "sun": {
+              "freeze_au": 1.0003419031598328,
+              "lifetime_au": 1.180995879523112,
+              "signed_difference_au": -0.18065397636327907
+            },
+            "ad_leonis": {
+              "freeze_au": 0.15715135564962798,
+              "lifetime_au": 0.18396610649060446,
+              "signed_difference_au": -0.02681475084097648
+            }
+          },
+          "figure3_fit": {
+            "lifetime_k": 238.87232356322016,
+            "span_above_273_k": -34.127676436779836,
+            "sun": {
+              "freeze_au": 0.9701306263820082,
+              "lifetime_au": 1.2253559346772132,
+              "signed_difference_au": -0.25522530829520496
+            },
+            "ad_leonis": {
+              "freeze_au": 0.1524078733119839,
+              "lifetime_au": 0.1907809176851069,
+              "signed_difference_au": -0.038373044373123
+            }
+          },
+          "fast_test": {
+            "lifetime_k": 232.35977108539677,
+            "span_above_273_k": -40.64022891460323,
+            "sun": {
+              "freeze_au": 0.8869981158023464,
+              "lifetime_au": 1.2890702405556962,
+              "signed_difference_au": -0.40207212475334975
+            },
+            "ad_leonis": {
+              "freeze_au": 0.13935377245609937,
+              "lifetime_au": 0.20061418837826425,
+              "signed_difference_au": -0.061260415922164885
+            }
+          }
+        }
+      },
+      {
+        "gravity_m_s2": 1.4,
+        "earth_masses": 0.02328561745452828,
+        "target_water_kg_s": 1762689.5698912474,
+        "cases": {
+          "printed": {
+            "lifetime_k": 296.2595929250423,
+            "span_above_273_k": 23.259592925042284,
+            "sun": {
+              "freeze_au": 1.0302109725023223,
+              "lifetime_au": 0.9765751846954157,
+              "signed_difference_au": 0.05363578780690659
+            },
+            "ad_leonis": {
+              "freeze_au": 0.16157853994960525,
+              "lifetime_au": 0.15494658870880473,
+              "signed_difference_au": 0.0066319512408005155
+            }
+          },
+          "transition_fit": {
+            "lifetime_k": 259.73746856459235,
+            "span_above_273_k": -13.262531435407652,
+            "sun": {
+              "freeze_au": 1.0278326793677517,
+              "lifetime_au": 1.0801475782789907,
+              "signed_difference_au": -0.05231489891123897
+            },
+            "ad_leonis": {
+              "freeze_au": 0.16120574616777897,
+              "lifetime_au": 0.16864979341376715,
+              "signed_difference_au": -0.0074440472459881835
+            }
+          },
+          "figure3_fit": {
+            "lifetime_k": 253.8587613675342,
+            "span_above_273_k": -19.141238632465786,
+            "sun": {
+              "freeze_au": 1.024034523924285,
+              "lifetime_au": 1.1120749801609213,
+              "signed_difference_au": -0.08804045623663637
+            },
+            "ad_leonis": {
+              "freeze_au": 0.160610374393207,
+              "lifetime_au": 0.17341729469844422,
+              "signed_difference_au": -0.012806920305237224
+            }
+          },
+          "fast_test": {
+            "lifetime_k": 246.40492099994233,
+            "span_above_273_k": -26.595079000057666,
+            "sun": {
+              "freeze_au": 1.0098745372407305,
+              "lifetime_au": 1.1624142521595988,
+              "signed_difference_au": -0.1525397149188683
+            },
+            "ad_leonis": {
+              "freeze_au": 0.15839068577307533,
+              "lifetime_au": 0.18106479391619168,
+              "signed_difference_au": -0.02267410814311635
+            }
+          }
+        }
+      },
+      {
+        "gravity_m_s2": 1.5,
+        "earth_masses": 0.027717398377597704,
+        "target_water_kg_s": 2098169.357978994,
+        "cases": {
+          "printed": {
+            "lifetime_k": 319.251999786041,
+            "span_above_273_k": 46.25199978604098,
+            "sun": {
+              "freeze_au": 1.0334210442410774,
+              "lifetime_au": 0.9517142645846809,
+              "signed_difference_au": 0.0817067796563965
+            },
+            "ad_leonis": {
+              "freeze_au": 0.161877246204069,
+              "lifetime_au": 0.1526129140296665,
+              "signed_difference_au": 0.009264332174402479
+            }
+          },
+          "transition_fit": {
+            "lifetime_k": 276.61868609971435,
+            "span_above_273_k": 3.6186860997143526,
+            "sun": {
+              "freeze_au": 1.0332385579135577,
+              "lifetime_au": 1.0237505353730743,
+              "signed_difference_au": 0.00948802254048342
+            },
+            "ad_leonis": {
+              "freeze_au": 0.1618486766883579,
+              "lifetime_au": 0.16056896950487135,
+              "signed_difference_au": 0.0012797071834865503
+            }
+          },
+          "figure3_fit": {
+            "lifetime_k": 269.7466378818521,
+            "span_above_273_k": -3.2533621181478907,
+            "sun": {
+              "freeze_au": 1.0328776632318506,
+              "lifetime_au": 1.0423879922794308,
+              "signed_difference_au": -0.009510329047580202
+            },
+            "ad_leonis": {
+              "freeze_au": 0.16179217492427225,
+              "lifetime_au": 0.1630979731081412,
+              "signed_difference_au": -0.0013057981838689448
+            }
+          },
+          "fast_test": {
+            "lifetime_k": 261.29544889103175,
+            "span_above_273_k": -11.704551108968246,
+            "sun": {
+              "freeze_au": 1.031264624148044,
+              "lifetime_au": 1.0740680961242115,
+              "signed_difference_au": -0.042803471976167407
+            },
+            "ad_leonis": {
+              "freeze_au": 0.16153963260197188,
+              "lifetime_au": 0.16765941185521435,
+              "signed_difference_au": -0.006119779253242474
+            }
+          }
+        }
+      },
+      {
+        "gravity_m_s2": 1.6,
+        "earth_masses": 0.032623613927968864,
+        "target_water_kg_s": 2469563.2020617374,
+        "cases": {
+          "printed": {
+            "lifetime_k": 343.7138063859503,
+            "span_above_273_k": 70.7138063859503,
+            "sun": {
+              "freeze_au": 1.035631004490106,
+              "lifetime_au": 0.9384812168751212,
+              "signed_difference_au": 0.09714978761498483
+            },
+            "ad_leonis": {
+              "freeze_au": 0.16206048077822333,
+              "lifetime_au": 0.15183431394000355,
+              "signed_difference_au": 0.01022616683821978
+            }
+          },
+          "transition_fit": {
+            "lifetime_k": 295.4256209147347,
+            "span_above_273_k": 22.42562091473468,
+            "sun": {
+              "freeze_au": 1.0356192522391703,
+              "lifetime_au": 0.9928899753698404,
+              "signed_difference_au": 0.042729276869329924
+            },
+            "ad_leonis": {
+              "freeze_au": 0.16205864266007186,
+              "lifetime_au": 0.15666175188500384,
+              "signed_difference_au": 0.005396890775068025
+            }
+          },
+          "figure3_fit": {
+            "lifetime_k": 287.4037656554724,
+            "span_above_273_k": 14.403765655472398,
+            "sun": {
+              "freeze_au": 1.0355907677457687,
+              "lifetime_au": 1.0058616610982072,
+              "signed_difference_au": 0.029729106647561565
+            },
+            "ad_leonis": {
+              "freeze_au": 0.1620541874448252,
+              "lifetime_au": 0.15817942194118453,
+              "signed_difference_au": 0.003874765503640659
+            }
+          },
+          "fast_test": {
+            "lifetime_k": 277.2661969141873,
+            "span_above_273_k": 4.266196914187276,
+            "sun": {
+              "freeze_au": 1.0354399687700249,
+              "lifetime_au": 1.0251856600974654,
+              "signed_difference_au": 0.010254308672559498
+            },
+            "ad_leonis": {
+              "freeze_au": 0.16203060084178042,
+              "lifetime_au": 0.16063899011401161,
+              "signed_difference_au": 0.001391610727768805
+            }
+          }
+        }
+      },
+      {
+        "gravity_m_s2": 2.3,
+        "earth_masses": 0.08157023221612941,
+        "target_water_kg_s": 6174755.632817342,
+        "cases": {
+          "printed": {
+            "lifetime_k": 554.414366130742,
+            "span_above_273_k": 281.414366130742,
+            "sun": {
+              "freeze_au": 1.0383282866580836,
+              "lifetime_au": 0.9448343604472208,
+              "signed_difference_au": 0.09349392621086283
+            },
+            "ad_leonis": {
+              "freeze_au": 0.16190979049860654,
+              "lifetime_au": 0.15376325741087143,
+              "signed_difference_au": 0.008146533087735108
+            }
+          },
+          "transition_fit": {
+            "lifetime_k": 458.11015211376866,
+            "span_above_273_k": 185.11015211376866,
+            "sun": {
+              "freeze_au": 1.038328286658083,
+              "lifetime_au": 0.9545746113508061,
+              "signed_difference_au": 0.08375367530727684
+            },
+            "ad_leonis": {
+              "freeze_au": 0.16190979049860643,
+              "lifetime_au": 0.1541962930988158,
+              "signed_difference_au": 0.007713497399790631
+            }
+          },
+          "figure3_fit": {
+            "lifetime_k": 442.0140449283563,
+            "span_above_273_k": 169.01404492835633,
+            "sun": {
+              "freeze_au": 1.0383282866580767,
+              "lifetime_au": 0.9567855909501479,
+              "signed_difference_au": 0.08154269570792883
+            },
+            "ad_leonis": {
+              "freeze_au": 0.16190979049860546,
+              "lifetime_au": 0.1542897242148056,
+              "signed_difference_au": 0.007620066283799853
+            }
+          },
+          "fast_test": {
+            "lifetime_k": 421.6476099836139,
+            "span_above_273_k": 148.6476099836139,
+            "sun": {
+              "freeze_au": 1.0383282866579402,
+              "lifetime_au": 0.9600388739397812,
+              "signed_difference_au": 0.07828941271815903
+            },
+            "ad_leonis": {
+              "freeze_au": 0.1619097904985842,
+              "lifetime_au": 0.1544277987134824,
+              "signed_difference_au": 0.00748199178510181
+            }
+          }
+        }
+      }
+    ],
+    "thaw_at_g_2_3": {
+      "printed": {
+        "0.25": {
+          "thaw_au": 1.0053570405307097,
+          "ocean_k": 302.6556991695188,
+          "margin_k": 251.75866696122318
+        },
+        "0.32": {
+          "thaw_au": 0.9572913800108954,
+          "ocean_k": 442.21036079979217,
+          "margin_k": 112.20400533094983
+        },
+        "0.4": {
+          "thaw_au": 0.8992186737138712,
+          "ocean_k": null,
+          "margin_k": null
+        }
+      },
+      "transition_fit": {
+        "0.25": {
+          "thaw_au": 1.005357040530709,
+          "ocean_k": 302.6556991687726,
+          "margin_k": 155.45445294499604
+        },
+        "0.32": {
+          "thaw_au": 0.9572913800108949,
+          "ocean_k": 441.40867438994246,
+          "margin_k": 16.7014777238262
+        },
+        "0.4": {
+          "thaw_au": 0.8992186737138707,
+          "ocean_k": 520.3405536431497,
+          "margin_k": -62.23040152938108
+        }
+      },
+      "figure3_fit": {
+        "0.25": {
+          "thaw_au": 1.0053570405307029,
+          "ocean_k": 302.655699163099,
+          "margin_k": 139.35834576525735
+        },
+        "0.32": {
+          "thaw_au": 0.9572913800108891,
+          "ocean_k": 439.3927279016477,
+          "margin_k": 2.6213170267086525
+        },
+        "0.4": {
+          "thaw_au": 0.8992186737138652,
+          "ocean_k": 501.9353695887002,
+          "margin_k": -59.921324660343885
+        }
+      },
+      "fast_test": {
+        "0.25": {
+          "thaw_au": 1.0053570405305707,
+          "ocean_k": 302.6556990712078,
+          "margin_k": 118.99191091240613
+        },
+        "0.32": {
+          "thaw_au": 0.9572913800107632,
+          "ocean_k": 432.50852003110947,
+          "margin_k": -10.860910047495565
+        },
+        "0.4": {
+          "thaw_au": 0.899218673713747,
+          "ocean_k": 478.86955458157854,
+          "margin_k": -57.22194459796464
+        }
+      }
+    }
+  },
+  "spherical": {
+    "world": {
+      "g_m_s2": 2.2999999999999994,
+      "gravity_j_kg": 8647660.977274653,
+      "gravity_w_m2": 0.30058473938730645,
+      "mass_flux_for_gyr_kg_m2_s": 3.4759079961300355e-08,
+      "mass_for_gyr_kg_s": 6174755.632817338,
+      "mass_kg": 4.8715117089549105e+23,
+      "radius_m": 3759852.5988150677,
+      "seconds_in_gyr": 3.15576e+16,
+      "water_mass_fraction": 0.4,
+      "whole_water_mass_kg": 1.9486046835819645e+23
+    },
+    "rows": [
+      {
+        "ocean_k": 275,
+        "absorbed_at_one_au": 329.0293776658466,
+        "emitted": 268.7659141925544,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.38735371987250905,
+          "gyr_atoms": 2.148698664073595
+        },
+        "balance_au": {
+          "none": 1.106446051854706,
+          "gyr": 1.1056495905874761,
+          "gyr_atoms": 1.1020495523310656
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 90.65672056047248,
+            "gyr": 90.26936684059997,
+            "gyr_atoms": 88.50802189639889
+          },
+          "0.98": {
+            "none": 73.83027246492856,
+            "gyr": 73.44291874505605,
+            "gyr_atoms": 71.68157380085496
+          },
+          "1.0": {
+            "none": 60.26346347329218,
+            "gyr": 59.87610975341967,
+            "gyr_atoms": 58.114764809218585
+          },
+          "1.01": {
+            "none": 53.78028487209275,
+            "gyr": 53.39293115222024,
+            "gyr_atoms": 51.63158620801916
+          },
+          "1.02": {
+            "none": 47.48685173002019,
+            "gyr": 47.099498010147684,
+            "gyr_atoms": 45.3381530659466
+          }
+        }
+      },
+      {
+        "ocean_k": 310,
+        "absorbed_at_one_au": 340.7339899228122,
+        "emitted": 290.3236420670729,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.38448029877436135,
+          "gyr_atoms": 2.145825242975461
+        },
+        "balance_au": {
+          "none": 1.0833443625196448,
+          "gyr": 1.082627728990275,
+          "gyr_atoms": 1.079362840292405
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 81.88478891486568,
+            "gyr": 81.50030861609132,
+            "gyr_atoms": 79.73896367189022
+          },
+          "0.98": {
+            "none": 64.4597710137395,
+            "gyr": 64.07529071496513,
+            "gyr_atoms": 62.313945770764036
+          },
+          "1.0": {
+            "none": 50.4103478557393,
+            "gyr": 50.02586755696494,
+            "gyr_atoms": 48.26452261276384
+          },
+          "1.01": {
+            "none": 43.696542152917516,
+            "gyr": 43.31206185414315,
+            "gyr_atoms": 41.550716909942054
+          },
+          "1.02": {
+            "none": 37.179231753392514,
+            "gyr": 36.79475145461815,
+            "gyr_atoms": 35.03340651041705
+          }
+        }
+      },
+      {
+        "ocean_k": 345,
+        "absorbed_at_one_au": 343.0139682938486,
+        "emitted": 308.05063636844557,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.38152145260066256,
+          "gyr_atoms": 2.1428663968018045
+        },
+        "balance_au": {
+          "none": 1.0552244556667445,
+          "gyr": 1.0545716130039249,
+          "gyr_atoms": 1.0515733092921022
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 66.64838022354166,
+            "gyr": 66.266858770941,
+            "gyr_atoms": 64.50551382673986
+          },
+          "0.98": {
+            "none": 49.10676502040144,
+            "gyr": 48.725243567800774,
+            "gyr_atoms": 46.96389862359963
+          },
+          "1.0": {
+            "none": 34.963331925403054,
+            "gyr": 34.58181047280239,
+            "gyr_atoms": 32.82046552860125
+          },
+          "1.01": {
+            "none": 28.204601641405077,
+            "gyr": 27.823080188804415,
+            "gyr_atoms": 26.061735244603273
+          },
+          "1.02": {
+            "none": 21.643681484157867,
+            "gyr": 21.262160031557205,
+            "gyr_atoms": 19.500815087356063
+          }
+        }
+      },
+      {
+        "ocean_k": 380,
+        "absorbed_at_one_au": 340.6192145659414,
+        "emitted": 324.94205060536274,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.37838825888539046,
+          "gyr_atoms": 2.139733203086478
+        },
+        "balance_au": {
+          "none": 1.0238388692169482,
+          "gyr": 1.0232432698055607,
+          "gyr_atoms": 1.0204844532911894
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 47.14100293622727,
+            "gyr": 46.76261467734188,
+            "gyr_atoms": 45.00126973314079
+          },
+          "0.98": {
+            "none": 29.721854606987733,
+            "gyr": 29.343466348102343,
+            "gyr_atoms": 27.582121403901255
+          },
+          "1.0": {
+            "none": 15.677163960578639,
+            "gyr": 15.298775701693248,
+            "gyr_atoms": 13.53743075749216
+          },
+          "1.01": {
+            "none": 8.965619785717934,
+            "gyr": 8.587231526832543,
+            "gyr_atoms": 6.825886582631456
+          },
+          "1.02": {
+            "none": 2.45050472522297,
+            "gyr": 2.0721164663375795,
+            "gyr_atoms": 0.3107715221364922
+          }
+        }
+      },
+      {
+        "ocean_k": 390,
+        "absorbed_at_one_au": 341.58938896305386,
+        "emitted": 329.6023988662415,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.37744053711606784,
+          "gyr_atoms": 2.138785481317191
+        },
+        "balance_au": {
+          "none": 1.0180216257555545,
+          "gyr": 1.0174392377984982,
+          "gyr_atoms": 1.014734649751534
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 43.54044648012234,
+            "gyr": 43.163005943006276,
+            "gyr_atoms": 41.40166099880515
+          },
+          "0.98": {
+            "none": 26.071683769174854,
+            "gyr": 25.694243232058785,
+            "gyr_atoms": 23.93289828785766
+          },
+          "1.0": {
+            "none": 11.986990096812349,
+            "gyr": 11.609549559696282,
+            "gyr_atoms": 9.848204615495158
+          },
+          "1.01": {
+            "none": 5.256329653564251,
+            "gyr": 4.878889116448183,
+            "gyr_atoms": 3.11754417224706
+          },
+          "1.02": {
+            "none": -1.2773421927948903,
+            "gyr": -1.654782729910958,
+            "gyr_atoms": -3.416127674112081
+          }
+        }
+      },
+      {
+        "ocean_k": 395,
+        "absorbed_at_one_au": 342.21182524959517,
+        "emitted": 331.8915834585457,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.3769556115670859,
+          "gyr_atoms": 2.138300555768189
+        },
+        "balance_au": {
+          "none": 1.0154285892969563,
+          "gyr": 1.014852428625427,
+          "gyr_atoms": 1.0121732255076688
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 41.93119415302078,
+            "gyr": 41.5542385414537,
+            "gyr_atoms": 39.79289359725259
+          },
+          "0.98": {
+            "none": 24.43060026656383,
+            "gyr": 24.05364465499674,
+            "gyr_atoms": 22.29229971079564
+          },
+          "1.0": {
+            "none": 10.320241791049455,
+            "gyr": 9.943286179482369,
+            "gyr_atoms": 8.181941235281265
+          },
+          "1.01": {
+            "none": 3.577316893963996,
+            "gyr": 3.20036128239691,
+            "gyr_atoms": 1.439016338195807
+          },
+          "1.02": {
+            "none": -2.9682604581659007,
+            "gyr": -3.3452160697329867,
+            "gyr_atoms": -5.10656101393409
+          }
+        }
+      },
+      {
+        "ocean_k": 405,
+        "absorbed_at_one_au": 344.5642108646654,
+        "emitted": 336.4514281881581,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.37596124999763986,
+          "gyr_atoms": 2.137306194198739
+        },
+        "balance_au": {
+          "none": 1.011984579985788,
+          "gyr": 1.0114196419393866,
+          "gyr_atoms": 1.0087854997885346
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 39.94103071363759,
+            "gyr": 39.56506946363995,
+            "gyr_atoms": 37.80372451943885
+          },
+          "0.98": {
+            "none": 22.32013664385505,
+            "gyr": 21.94417539385741,
+            "gyr_atoms": 20.18283044965631
+          },
+          "1.0": {
+            "none": 8.112782676507322,
+            "gyr": 7.736821426509683,
+            "gyr_atoms": 5.975476482308583
+          },
+          "1.01": {
+            "none": 1.3235064894866468,
+            "gyr": 0.9475452394890069,
+            "gyr_atoms": -0.8137997047120922
+          },
+          "1.02": {
+            "none": -5.267065573139405,
+            "gyr": -5.643026823137045,
+            "gyr_atoms": -7.404371767338144
+          }
+        }
+      },
+      {
+        "ocean_k": 415,
+        "absorbed_at_one_au": 347.43031975821606,
+        "emitted": 340.92276064947123,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.3749309692508214,
+          "gyr_atoms": 2.1362759134519225
+        },
+        "balance_au": {
+          "none": 1.009498922565305,
+          "gyr": 1.008944280058646,
+          "gyr_atoms": 1.0063508695937573
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 38.60055671036537,
+            "gyr": 38.22562574111455,
+            "gyr_atoms": 36.46428079691344
+          },
+          "0.98": {
+            "none": 20.833090827221895,
+            "gyr": 20.458159857971072,
+            "gyr_atoms": 18.696814913769973
+          },
+          "1.0": {
+            "none": 6.507559108744829,
+            "gyr": 6.132628139494007,
+            "gyr_atoms": 4.371283195292906
+          },
+          "1.01": {
+            "none": -0.3381907463087259,
+            "gyr": -0.7131217155595473,
+            "gyr_atoms": -2.4744666597606484
+          },
+          "1.02": {
+            "none": -6.983583642343149,
+            "gyr": -7.358514611593971,
+            "gyr_atoms": -9.11985955579507
+          }
+        }
+      },
+      {
+        "ocean_k": 425,
+        "absorbed_at_one_au": 351.05798843587155,
+        "emitted": 345.3163490221524,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.37386078270527284,
+          "gyr_atoms": 2.1352057269064013
+        },
+        "balance_au": {
+          "none": 1.0082793197934128,
+          "gyr": 1.007733949894619,
+          "gyr_atoms": 1.0051764389774527
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 38.16973373992175,
+            "gyr": 37.79587295721648,
+            "gyr_atoms": 36.034528013015354
+          },
+          "0.98": {
+            "none": 20.21675014056268,
+            "gyr": 19.84288935785741,
+            "gyr_atoms": 18.081544413656278
+          },
+          "1.0": {
+            "none": 5.741639413719156,
+            "gyr": 5.367778631013883,
+            "gyr_atoms": 3.6064336868127547
+          },
+          "1.01": {
+            "none": -1.1755898457270177,
+            "gyr": -1.5494506284322906,
+            "gyr_atoms": -3.310795572633419
+          },
+          "1.02": {
+            "none": -7.890370133386966,
+            "gyr": -8.26423091609224,
+            "gyr_atoms": -10.025575860293367
+          }
+        }
+      },
+      {
+        "ocean_k": 440,
+        "absorbed_at_one_au": 356.38249445467346,
+        "emitted": 351.75876363298653,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.37217156362983866,
+          "gyr_atoms": 2.1335165078309424
+        },
+        "balance_au": {
+          "none": 1.0065508468660271,
+          "gyr": 1.006018788191502,
+          "gyr_atoms": 1.0035121548421702
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 37.5436629328305,
+            "gyr": 37.17149136920066,
+            "gyr_atoms": 35.41014642499956
+          },
+          "0.98": {
+            "none": 19.31838594497418,
+            "gyr": 18.946214381344344,
+            "gyr_atoms": 17.184869437143238
+          },
+          "1.0": {
+            "none": 4.623730821686934,
+            "gyr": 4.251559258057095,
+            "gyr_atoms": 2.4902143138559913
+          },
+          "1.01": {
+            "none": -2.3984122412862234,
+            "gyr": -2.770583804916062,
+            "gyr_atoms": -4.531928749117165
+          },
+          "1.02": {
+            "none": -9.215035783434928,
+            "gyr": -9.587207347064767,
+            "gyr_atoms": -11.34855229126587
+          }
+        }
+      },
+      {
+        "ocean_k": 460,
+        "absorbed_at_one_au": 364.4254307166857,
+        "emitted": 360.0637820074161,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.36973894430846516,
+          "gyr_atoms": 2.131083888509624
+        },
+        "balance_au": {
+          "none": 1.0060385403528056,
+          "gyr": 1.0055224020791589,
+          "gyr_atoms": 1.003074506778257
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 38.02452672780083,
+            "gyr": 37.65478778349237,
+            "gyr_atoms": 35.89344283929121
+          },
+          "0.98": {
+            "none": 19.387936772973035,
+            "gyr": 19.01819782866457,
+            "gyr_atoms": 17.25685288446341
+          },
+          "1.0": {
+            "none": 4.361648709269616,
+            "gyr": 3.991909764961151,
+            "gyr_atoms": 2.230564820759992
+          },
+          "1.01": {
+            "none": -2.8189719724335305,
+            "gyr": -3.1887109167419956,
+            "gyr_atoms": -4.950055860943154
+          },
+          "1.02": {
+            "none": -9.789434913331377,
+            "gyr": -10.159173857639843,
+            "gyr_atoms": -11.920518801841
+          }
+        }
+      },
+      {
+        "ocean_k": 480,
+        "absorbed_at_one_au": 371.97215506003823,
+        "emitted": 368.0770665238311,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.3670627303091104,
+          "gyr_atoms": 2.128407674510195
+        },
+        "balance_au": {
+          "none": 1.0052772073320648,
+          "gyr": 1.0047763284782276,
+          "gyr_atoms": 1.0023832415734941
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 38.25507614039526,
+            "gyr": 37.88801341008615,
+            "gyr_atoms": 36.12666846588507
+          },
+          "0.98": {
+            "none": 19.232549323772275,
+            "gyr": 18.865486593463164,
+            "gyr_atoms": 17.10414164926208
+          },
+          "1.0": {
+            "none": 3.8950885362071404,
+            "gyr": 3.52802580589803,
+            "gyr_atoms": 1.7666808616969454
+          },
+          "1.01": {
+            "none": -3.434232429096994,
+            "gyr": -3.8012951594061044,
+            "gyr_atoms": -5.562640103607189
+          },
+          "1.02": {
+            "none": -10.549043590307235,
+            "gyr": -10.916106320616345,
+            "gyr_atoms": -12.67745126481743
+          }
+        }
+      },
+      {
+        "ocean_k": 500,
+        "absorbed_at_one_au": 379.9021420855373,
+        "emitted": 375.6617023938955,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.3640933187255029,
+          "gyr_atoms": 2.1254382629266377
+        },
+        "balance_au": {
+          "none": 1.0056281227135826,
+          "gyr": 1.005141146608989,
+          "gyr_atoms": 1.0027952903970667
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 39.33293980299209,
+            "gyr": 38.968846484266585,
+            "gyr_atoms": 37.20750154006545
+          },
+          "0.98": {
+            "none": 19.90487620412341,
+            "gyr": 19.54078288539791,
+            "gyr_atoms": 17.779437941196775
+          },
+          "1.0": {
+            "none": 4.240439691641825,
+            "gyr": 3.876346372916322,
+            "gyr_atoms": 2.1150014287151873
+          },
+          "1.01": {
+            "none": -3.2451333462165053,
+            "gyr": -3.609226664942008,
+            "gyr_atoms": -5.370571609143143
+          },
+          "1.02": {
+            "none": -10.511623495839615,
+            "gyr": -10.875716814565118,
+            "gyr_atoms": -12.637061758766253
+          }
+        }
+      },
+      {
+        "ocean_k": 520,
+        "absorbed_at_one_au": 387.1739664145272,
+        "emitted": 382.8858750413576,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.36076674930567143,
+          "gyr_atoms": 2.1221116935067927
+        },
+        "balance_au": {
+          "none": 1.0055841079605576,
+          "gyr": 1.0051106964731733,
+          "gyr_atoms": 1.002808957149805
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 40.052307876204,
+            "gyr": 39.69154112689833,
+            "gyr_atoms": 37.9301961826972
+          },
+          "0.98": {
+            "none": 20.252365706796468,
+            "gyr": 19.891598957490796,
+            "gyr_atoms": 18.130254013289676
+          },
+          "1.0": {
+            "none": 4.28809137316955,
+            "gyr": 3.9273246238638784,
+            "gyr_atoms": 2.1659796796627573
+          },
+          "1.01": {
+            "none": -3.3407653319887913,
+            "gyr": -3.701532081294463,
+            "gyr_atoms": -5.462877025495584
+          },
+          "1.02": {
+            "none": -10.74634561562982,
+            "gyr": -11.107112364935492,
+            "gyr_atoms": -12.868457309136613
+          }
+        }
+      },
+      {
+        "ocean_k": 540,
+        "absorbed_at_one_au": 394.39012139304043,
+        "emitted": 389.714282929516,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.3569963601704554,
+          "gyr_atoms": 2.1183413043715444
+        },
+        "balance_au": {
+          "none": 1.0059811724432624,
+          "gyr": 1.0055207260534735,
+          "gyr_atoms": 1.0032581992412746
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 41.10662904270606,
+            "gyr": 40.749632682535605,
+            "gyr_atoms": 38.98828773833451
+          },
+          "0.98": {
+            "none": 20.937655214008032,
+            "gyr": 20.580658853837576,
+            "gyr_atoms": 18.819313909636488
+          },
+          "1.0": {
+            "none": 4.675838463524428,
+            "gyr": 4.318842103353973,
+            "gyr_atoms": 2.557497159152884
+          },
+          "1.01": {
+            "none": -3.0952050028025155,
+            "gyr": -3.452201362972971,
+            "gyr_atoms": -5.2135463071740595
+          },
+          "1.02": {
+            "none": -10.638810617866227,
+            "gyr": -10.995806978036683,
+            "gyr_atoms": -12.757151922237771
+          }
+        }
+      },
+      {
+        "ocean_k": 570,
+        "absorbed_at_one_au": 403.9806222701181,
+        "emitted": 399.041058769383,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.350218597180659,
+          "gyr_atoms": 2.1115635413818334
+        },
+        "balance_au": {
+          "none": 1.0061702562636639,
+          "gyr": 1.0057290137550525,
+          "gyr_atoms": 1.0035186524601516
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 42.256252356902394,
+            "gyr": 41.90603375972174,
+            "gyr_atoms": 40.14468881552056
+          },
+          "0.98": {
+            "none": 21.596823644317624,
+            "gyr": 21.246605047136963,
+            "gyr_atoms": 19.48526010293579
+          },
+          "1.0": {
+            "none": 4.939563500735062,
+            "gyr": 4.589344903554403,
+            "gyr_atoms": 2.8279999593532286
+          },
+          "1.01": {
+            "none": -3.0204507210366955,
+            "gyr": -3.3706693182173546,
+            "gyr_atoms": -5.132014262418529
+          },
+          "1.02": {
+            "none": -10.747496418250705,
+            "gyr": -11.097715015431364,
+            "gyr_atoms": -12.859059959632539
+          }
+        }
+      },
+      {
+        "ocean_k": 600,
+        "absorbed_at_one_au": 412.36902790610907,
+        "emitted": 407.21705455448875,
+        "export": {
+          "none": 0.0,
+          "gyr": 0.34133915719523866,
+          "gyr_atoms": 2.102684101396312
+        },
+        "balance_au": {
+          "none": 1.0063059495032884,
+          "gyr": 1.0058844595026235,
+          "gyr_atoms": 1.00371791411817
+        },
+        "residual": {
+          "0.9567855909501479": {
+            "none": 43.24351997536712,
+            "gyr": 42.902180818171885,
+            "gyr_atoms": 41.14083587397081
+          },
+          "0.98": {
+            "none": 22.155111112013856,
+            "gyr": 21.813771954818616,
+            "gyr_atoms": 20.052427010617542
+          },
+          "1.0": {
+            "none": 5.151973351620313,
+            "gyr": 4.810634194425075,
+            "gyr_atoms": 3.0492892502240014
+          },
+          "1.01": {
+            "none": -2.9733256003577253,
+            "gyr": -3.314664757552964,
+            "gyr_atoms": -5.076009701754037
+          },
+          "1.02": {
+            "none": -10.860818581681087,
+            "gyr": -11.202157738876327,
+            "gyr_atoms": -12.9635026830774
+          }
+        }
+      }
+    ],
+    "orbit_summary": {
+      "0.9567855909501479": {
+        "none": {
+          "crossings_k": [],
+          "lowest_net": 37.5436629328305,
+          "at_k": 440
+        },
+        "gyr": {
+          "crossings_k": [],
+          "lowest_net": 37.17149136920066,
+          "at_k": 440
+        },
+        "gyr_atoms": {
+          "crossings_k": [],
+          "lowest_net": 35.41014642499956,
+          "at_k": 440
+        }
+      },
+      "0.98": {
+        "none": {
+          "crossings_k": [],
+          "lowest_net": 19.232549323772275,
+          "at_k": 480
+        },
+        "gyr": {
+          "crossings_k": [],
+          "lowest_net": 18.865486593463164,
+          "at_k": 480
+        },
+        "gyr_atoms": {
+          "crossings_k": [],
+          "lowest_net": 17.10414164926208,
+          "at_k": 480
+        }
+      },
+      "1.0": {
+        "none": {
+          "crossings_k": [],
+          "lowest_net": 3.8950885362071404,
+          "at_k": 480
+        },
+        "gyr": {
+          "crossings_k": [],
+          "lowest_net": 3.52802580589803,
+          "at_k": 480
+        },
+        "gyr_atoms": {
+          "crossings_k": [],
+          "lowest_net": 1.7666808616969454,
+          "at_k": 480
+        }
+      },
+      "1.01": {
+        "none": {
+          "crossings_k": [
+            [
+              405,
+              415
+            ]
+          ],
+          "lowest_net": -3.434232429096994,
+          "at_k": 480
+        },
+        "gyr": {
+          "crossings_k": [
+            [
+              405,
+              415
+            ]
+          ],
+          "lowest_net": -3.8012951594061044,
+          "at_k": 480
+        },
+        "gyr_atoms": {
+          "crossings_k": [
+            [
+              395,
+              405
+            ]
+          ],
+          "lowest_net": -5.562640103607189,
+          "at_k": 480
+        }
+      },
+      "1.02": {
+        "none": {
+          "crossings_k": [
+            [
+              380,
+              390
+            ]
+          ],
+          "lowest_net": -10.860818581681087,
+          "at_k": 600
+        },
+        "gyr": {
+          "crossings_k": [
+            [
+              380,
+              390
+            ]
+          ],
+          "lowest_net": -11.202157738876327,
+          "at_k": 600
+        },
+        "gyr_atoms": {
+          "crossings_k": [
+            [
+              380,
+              390
+            ]
+          ],
+          "lowest_net": -12.9635026830774,
+          "at_k": 600
+        }
+      }
+    },
+    "smallest_balance_au": {
+      "none": 1.0052772073320648,
+      "gyr": 1.0047763284782276,
+      "gyr_atoms": 1.0023832415734941
+    },
+    "spending": [
+      {
+        "au": 0.9567855909501479,
+        "k": 440,
+        "net": 37.5436629328305,
+        "water_cost": 0.37217156362983866,
+        "ratio": 100.87730122812762,
+        "implied_myr": 9.913032841139984,
+        "other_cooling": 37.17149136920066,
+        "other_share": 0.09548230073237496
+      },
+      {
+        "au": 0.98,
+        "k": 480,
+        "net": 19.232549323772275,
+        "water_cost": 0.3670627303091104,
+        "ratio": 52.39581067676412,
+        "implied_myr": 19.08549533032549,
+        "other_cooling": 18.865486593463164,
+        "other_share": 0.048709058132154044
+      },
+      {
+        "au": 1.0,
+        "k": 480,
+        "net": 3.8950885362071404,
+        "water_cost": 0.3670627303091104,
+        "ratio": 10.611506466284423,
+        "implied_myr": 94.2373265452239,
+        "other_cooling": 3.52802580589803,
+        "other_share": 0.009484650283375615
+      }
+    ],
+    "cloud_at_440_k": {
+      "liquid": {
+        "liquid_k": 278.46578637999255,
+        "ice_k": null,
+        "solar_at_one_au": 98.38759526978457,
+        "infrared": 1.8085052862880246,
+        "sd_cooling_at_one_au": 1.1690810952276833,
+        "by_au": {
+          "0.9567855909501479": {
+            "full_cooling": 105.66739540606247,
+            "fraction_at_one_gyr": 0.35177824934888113,
+            "fraction_at_zero_loss": 0.3553003534208103,
+            "net_at_full_cover_one_gyr": -68.49590403686182
+          },
+          "1.0": {
+            "full_cooling": 96.57908998349654,
+            "fraction_at_one_gyr": 0.04402152949239429,
+            "fraction_at_zero_loss": 0.047875071327313584,
+            "net_at_full_cover_one_gyr": -92.32753072543944
+          }
+        }
+      },
+      "ice_230": {
+        "liquid_k": 278.46578637999255,
+        "ice_k": 229.97069193567836,
+        "solar_at_one_au": 116.41525106381627,
+        "infrared": 106.04973883205238,
+        "sd_cooling_at_one_au": 1.312655118310531,
+        "by_au": {
+          "0.9567855909501479": {
+            "full_cooling": 21.119076790502305,
+            "fraction_at_one_gyr": 1.7600907339812062,
+            "fraction_at_zero_loss": 1.7777132639488615,
+            "net_at_full_cover_one_gyr": 16.052414578698354
+          },
+          "1.0": {
+            "full_cooling": 10.365512231763887,
+            "fraction_at_one_gyr": 0.410163932374581,
+            "fraction_at_zero_loss": 0.4460687246615809,
+            "net_at_full_cover_one_gyr": -6.113952973706792
+          }
+        }
+      },
+      "ice_250": {
+        "liquid_k": 278.46578637999255,
+        "ice_k": 249.28491018680222,
+        "solar_at_one_au": 117.57460613288859,
+        "infrared": 45.172380887619326,
+        "sd_cooling_at_one_au": 1.247653111066878,
+        "by_au": {
+          "0.9567855909501479": {
+            "full_cooling": 83.26288229805674,
+            "fraction_at_one_gyr": 0.4464353183947873,
+            "fraction_at_zero_loss": 0.4509051560145994,
+            "net_at_full_cover_one_gyr": -46.09139092885608
+          },
+          "1.0": {
+            "full_cooling": 72.40222524526926,
+            "fraction_at_one_gyr": 0.05872138934479629,
+            "fraction_at_zero_loss": 0.06386172256479157,
+            "net_at_full_cover_one_gyr": -68.15066598721216
+          }
+        }
+      }
+    }
+  }
+}
