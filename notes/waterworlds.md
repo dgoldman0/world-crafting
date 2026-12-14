@@ -590,6 +590,15 @@ column contains 50 g/m² of droplets with an effective radius of
 layer could drive condensation in both. How much liquid and ice
 persist together in sunlight remains uncertain.
 
+In the [two-layer calculation with growth](../lab/design/steam_growth.md),
+ice persists through the afternoon for a range of assumed production
+rates. At 310 K under complete cover, one 24-hour cycle gives a mean
+gain of 2.8 W/m², while constant illumination of equal mean strength
+gives a loss of 26.6 W/m² with the same particle production laws.
+The vapour profile is restored externally. The separate steady
+calculation for precipitation suggests that ice falling between
+the clouds can also change the sign, depending on its size.
+
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below

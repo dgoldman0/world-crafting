@@ -152,6 +152,19 @@ complete cover from 106.51 to 33.83 W/m² at 310 K, leaving a net
 gain of 16.58 W/m². An estimate of the climate requires the sunlit
 cloud fraction, particle sizes and overlap of the layers.
 
+When [cloud mass and particle number evolve](steam_growth.md) in
+these two layers, fresh ice can replace the ice lost to settling.
+In one 24-hour cycle at 310 K under complete cover, the upper layer
+retains 24 g/m² at its afternoon minimum. Cooling relative to clear
+steam falls from 115.9 W/m² with liquid alone to 47.6 W/m² with
+both layers. Net radiative heating is then 2.8 W/m². Increasing
+the number of new droplets per kilogram of condensate or shortening
+the cycle reverses the sign.
+The gas profile and heights remain fixed. The upper layer would
+need 1.13 kg/m² of fresh vapour per day to replace settling losses.
+Estimating how much vapour arrives and what happens to falling ice
+would constrain how frequently both layers persist in sunlight.
+
 ## The worlds
 
 | Parameter | Values | Basis |

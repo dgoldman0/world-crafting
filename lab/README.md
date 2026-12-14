@@ -26,6 +26,9 @@ The [spherical calculation](design/steam_shell.md) traces both sunlight and ther
 radiation through those layers and tests the effect of gravity on optical depths.
 The [cloud comparison](design/steam_clouds.md) measures how the size, height and
 overlap of liquid droplets and ice affect the heat balance of the same world.
+The [cloud growth study](design/steam_growth.md) follows droplets and high ice
+through daylight and darkness and estimates how falling precipitation affects
+the radiation.
 Since 2026-11-18 the thin path of stages 3, 4, 6 and 7 builds CM1, writes a forced site box's case, checks
 it against the registry and runs it in segments under the lab's own bookkeeping ([design/plan.md](design/plan.md)).
 Since 3 December 2026 the same commands write and run an idealized case beside the thin path, dry air over a
@@ -160,6 +163,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_reflection.md](design/steam_reflection.md) | Cloud-free reflection by steam and the ocean, and its effect on the stellar flux needed for thermal balance. |
 | [design/steam_shell.md](design/steam_shell.md) | Radiation through spherical steam layers, including grazing rays and the effect of gravity on the mass above each level. |
 | [design/steam_clouds.md](design/steam_clouds.md) | Prescribed liquid and ice clouds, the temperatures at fixed coverage and radiative cooling within the clouds. |
+| [design/steam_growth.md](design/steam_growth.md) | Ice replenishment, droplet growth and settling through a day in steam, with a separate steady estimate for falling rain and ice. |
 | [design/waterworlds.md](design/waterworlds.md) | The flagship study: low-gravity waterworlds after Arnscheidt, Wordsworth and Ding (2019), in steam, in Gaean air and with protection where needed |
 | [design/terluna_fixes.md](design/terluna_fixes.md) | Terluna's fixes of October and November weighed for the lab: each one's general form, the worlds where it holds and where it is untested, one component or several, and its cost |
 | [design/gap_series.md](design/gap_series.md) | The proposed comparison of ExoPlaSim and CM1 on Earth, the Moon and its all-ocean twin. The lab took responsibility for investigating their disagreement on 9 November 2026. Sections 41–50 cover clouds, transport and the coupled seas at full light. Section 51 distinguishes the completed ocean comparisons from the proposed atmospheric test on Earth. Sections 52 and 53 compare the earlier storms with a new simulation driven by the full-light climate. |

@@ -17,7 +17,9 @@ an assumed planetary albedo of 0.20. The new calculation prescribes the cloud
 particles and computes both reflected sunlight and thermal emission.
 The agreement in temperature depends on the chosen coverage. The
 calculation leaves open how often droplets form in sunlight and how
-much ice develops above them.
+much ice develops above them. A [follow-up at 310 K](steam_growth.md)
+estimates how condensation, growth and settling change the two cloud
+masses over a day at prescribed heights.
 
 ![At fixed liquid cloud cover, heating decreases as the ocean warms. Ice at 230 K above the liquid reduces cooling at a 310 K ocean below the amount needed for balance.](../validation/steam_clouds.svg)
 
