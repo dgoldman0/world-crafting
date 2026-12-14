@@ -39,9 +39,17 @@ of 14 December 2026 separates the lower mass limit from the
 inner orbital limit. At 1.5 m/s², two fits to the published figures
 put the billion-year limit at 277 K and 270 K, on opposite sides
 of freezing. The minimum mass therefore depends on how rapidly
-water escapes near 273 K. A first test would compare the physically
-available loss with the 2.10 million kg/s that would consume this
-world’s water in a billion years.
+water escapes near 273 K.
+
+The [first physical test near freezing](steam_freezing.md) prescribes
+the 2.10 million kg/s that would consume this world’s water in a
+billion years. Over a 275 K ocean the ultraviolet heat available up
+to sound speed exceeds the cost of warming and expansion before
+radiative losses. By the radius where half the expansion work is
+complete, however, the gas has received only 20–38% of the energy
+needed there. A physical escape rate requires the distribution of
+heating and cooling with altitude and the fate of the hydrogen
+and oxygen released as the water splits.
 
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact

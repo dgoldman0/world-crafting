@@ -66,6 +66,16 @@ and 5 correspond to about 445 and 427 K. The lab’s fits measure
 how much the conclusions change across these readings. The physical
 escape rate and the minimum mass remain open.
 
+The [near-freezing calculation](steam_freezing.md) tests the rate
+that would consume the initial water in a billion years. For a
+275 K ocean at 1.5 m/s², the proposed wind absorbs enough ultraviolet
+energy in total before radiative losses. By the time the gas has
+done half its expansion work, the energy left after splitting and
+ionisation supplies only 20–38% of the cost up to that point.
+The shortfall persists for both choices of reaction products and
+at the neighbouring gravities. The wind would need an additional
+source of heat at low altitude or a different temperature profile.
+
 At **2.3 m/s²**, the ×4/3 calculation permits a much wider interval
 of 0.08154 AU around the Sun and 0.00762 AU around the red dwarf
 AD Leonis. The widest intervals across the sampled gravities are
@@ -180,13 +190,12 @@ changing stellar spectrum remains open.
 
 ## What to resolve first
 
-1. **Minimum mass.** Test whether near-freezing steam can escape
-   at the rate needed to consume the water in a billion years.
-   Start at 1.5 m/s² and 273–280 K, with 1.4 and 1.6 m/s² on
-   either side. Compare the available heat, molecular collisions
-   and supply of escaping material at the same temperatures and
-   orbits. An energy shortfall can exclude a proposed flow.
-   Sufficient energy alone leaves the actual rate open.
+1. **Minimum mass.** At 1.5 m/s² and 275 K, calculate the net
+   radiation absorbed by the lower wind and the energy transported
+   from higher layers. Compare the result with the [peak energy
+   deficit](steam_freezing.md#where-the-energy-is-needed) of
+   0.031–0.036 W/m². Follow the loss of hydrogen and oxygen as
+   the composition changes before estimating the minimum mass.
 2. **Inner orbits.** At 2.3 m/s², determine whether the sunlit
    cloud and overlapping ice can supply the required net cooling
    at the orbits above. Compare the two stars with their own

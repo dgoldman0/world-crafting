@@ -17,6 +17,10 @@ each run that uses it.
 **State on 14 December 2026.** Stages 1 and 2 passed. The lab closed
 [stage 9](design/waterworlds.md#the-completed-comparison) as a qualified
 reproduction and is testing physical limits on escape in stage 10.
+In the [near-freezing calculation](design/steam_freezing.md), direct
+ultraviolet heating supplies 20–38% of the energy needed by the time
+the proposed steam wind has done half its expansion work over a 275 K
+ocean at 1.5 m/s².
 The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
 The [molecular study](design/steam_molecules.md) tests how far steam remains collisional and how much
@@ -179,6 +183,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_growth.md](design/steam_growth.md) | Ice replenishment, droplet growth and settling through a day in steam, with a separate steady estimate for falling rain and ice. |
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
+| [design/steam_freezing.md](design/steam_freezing.md) | Ultraviolet heating, molecular collisions and water destruction along prescribed winds near freezing. |
 | [design/waterworld_limits.md](design/waterworld_limits.md) | Minimum mass, orbital range, cooling by escape and the prospects for a liquid ocean after thaw. |
 | [design/waterworlds.md](design/waterworlds.md) | The flagship study: low-gravity waterworlds after Arnscheidt, Wordsworth and Ding (2019), in steam, in Gaean air and with protection where needed |
 | [design/terluna_fixes.md](design/terluna_fixes.md) | Terluna's fixes of October and November weighed for the lab: each one's general form, the worlds where it holds and where it is untested, one component or several, and its cost |

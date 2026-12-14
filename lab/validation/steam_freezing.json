@@ -1,0 +1,3899 @@
+{
+ "date": "2026-12-14",
+ "title": "Power, collisions and photolysis at the billion-year water-loss rate near freezing",
+ "status": "Stationary pure-steam test at a prescribed mass flux. Composition, radiative cooling and lifetime evolution remain open.",
+ "parent": "bb1abdd504cf90405ac5af26298a3d868326288b",
+ "numerical_checkout": "ad5d5371d8f7d4b3db4fa2bdfe6e0e28462f9164",
+ "archive": "steam_freezing_20261214_QmoozQyu",
+ "lab_sha256": {
+  "python/atmosphere/waterworlds/body.py": "c6ded8aaaf425be9f572d2c7d4b50da754029ffeb2a955ea7af28130a225619c",
+  "python/atmosphere/waterworlds/steam.py": "b3fdfa418aa525923946da63e340778b26041cd5a63ce28f1b453284afdecc44",
+  "python/atmosphere/waterworlds/escape.py": "bdc1d0ac906466201eab9fe558cbf1bdb9f20418017769bf5c6d535008cd96d9",
+  "python/atmosphere/waterworlds/balance.py": "07850bef1857435830437d6aba393c5a9239fadd9669ca67f04d036da35f94c6",
+  "python/atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+  "python/shared/constants.py": "0368e82a587d94ac1828a36f1a4c7f97d72f3803c531174c14f3fa1d2875d2c5",
+  "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6",
+  "lab/validation/steam_hydrogen.json": "a1911fbb7dd42fff4390bcc47f1e178dec91c0f186f0b817b8ce64582c7e056c",
+  "lab/validation/waterworld_limits.json": "fba0e6bbbb0f3d4a2eac98662b523dbdabce6665616218086268d35d9c344261",
+  "lab/validation/steam_density.json": "1ef64dc663aea34142bf56b871c80fd525b22295529ebb51ed06632a6afb685d",
+  "lab/validation/steam_wind.json": "c7e469948e86de57f7aebbd63e0cbff20e9b53a51bbb44412f8bd1e6b61eea4b",
+  "lab/validation/steam_molecules.json": "be2f555f71abd4831f5f17c6fe0d05d97eef252359e9f0ff1b6df8fe69c72915",
+  "lab/validation/steam_heating.json": "7d89c905dcc7239c416d924d7d4695a43a99bdf5cf19427f597ec52a6ee1ad2b"
+ },
+ "table": "store/products/steam-table/4cfc4b1d6e241978/table.json",
+ "table_sha256": "ddc82de0390048a6dbfec4e705db40eaead1542e05bbef7c898a6fbcbba8ef6e",
+ "previous": {
+  "density": {
+   "folder": "steam_density_20261213_0GnmWWED",
+   "files": {
+    "geometry.py": "fb357b72a9ecb603d1aa9fc84e7956455c8c874a4745d910a55c02c612698133",
+    "contours.json": "d126a781376c66f2bb9f4e931d6faa64b2120f168025d66c923be5d4eb8dbd24"
+   }
+  },
+  "wind": {
+   "folder": "steam_wind_20261213_ORt84bNq",
+   "files": {
+    "input.json": "ec830c4a291c9a7a2aef3d92617334b64dd06d729394c9827279cb752b2fe0ae",
+    "wind.json": "7cb8a7127f0c279740cad94c97d5be4769383908e7c7969de70dd43a2b8e6ed0"
+   }
+  },
+  "molecules": {
+   "folder": "steam_molecules_20261213_RiSZWzdE",
+   "files": {
+    "manifest.json": "34d440293fb9d82953ab5ae611d6327c15690fa0b4fccf1eebfc61c9f9862743",
+    "sun.csv": "b8d4c80c65ba6433190e3df511e836a125b91ada373b825ee45b6db83f53676b",
+    "analysis.json": "96337fe905b8af637346c8ac25795d30c3f9121090f9e4fb918d3a17f1b82bc9",
+    "light.json": "956386ca512243b6efc0ec9bcf4ac461ce2a6f6c154ef649b8cf73e75f109a2e"
+   }
+  },
+  "heating": {
+   "folder": "steam_heating_20261213_z544r7Yp",
+   "files": {
+    "setup.json": "43e5910f3bbac05c08d8b4c2ae6243ca6b23d25c8f32596aec640024b6ed978a",
+    "base.py": "acb84ebe202070dd9ca32bfd376c9f2c6a0fc357064f909bf87cfb08cc032af8",
+    "transfer.py": "49034ddc9ea652b8dc979251ca5ca7c935b5e90b3316f7eaba6804a12de6a8b2",
+    "primary.json": "66ba0d8f89a852493cb9bcec71ffcc9a54257fedb33a24ef0c85f1cfe88ae523",
+    "balance.json": "200dbf0c13e76f778ea49c86f8853da7467295d78137c8311a4c83eff48be42b",
+    "oxygen.csv": "6ed9adf9c09b35ce0d82fac49536640bc4b998326b67c2f636a56ad448587e12"
+   }
+  }
+ },
+ "archive_sha256": {
+  "pin.py": "d3336513f70e33a357ece8311bd8137df151463b3715a9983da50d8c80bed01e",
+  "trial.py": "778783f31d98f75508febf33c9cb36b86264fd1fef0e9293ae7359b048258ec8",
+  "inputs.json": "500e3d232fd01e7267a6a7f68083db079b171c6187dfbb6155cd7485f5b1a4f4",
+  "run.sh": "e7a8d43e50ca1c614732bc4262ad95105c276056fd9ab3d8bf2236717e53cbcd",
+  "trial.sent": "d6c71070b21d1e75beca37327a2c8f1865021ee82607b7d705a85fade5aac6df",
+  "trial.json": "0bc5b5a0ab63dbbdb4c7b245be772e30daf30dfd72e5e6efb2aa0a43ed40b1ba",
+  "trial.resource": "e40f23ed20ba6371d0e35abe013cfe5ce0ac3f4b9804aebae0ccd811a4645a10",
+  "trial.out": "87c5ddca4d509c88f70f66898520f4b5d3a9ca09f74d79e318498cd30a77d5f2",
+  "trial.log": "3330c6943a0e579f809679378d74ea9e863c348dca5b157262c6630c8baaea73",
+  "trial.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "trial.start": "51ba48e4c052309957c3284c8cb9d445cb218235b31afc2a2b3046c5f7ccfb89",
+  "trial.end": "a900ef57a15902287ad98c14f0a7d618d3955343de1622a2154b3d1746cdd9d2",
+  "reduce.py": "a3f32ff2f0a1fb473803de8df9e7a41a8a3c0ebef4f49b96043ff429643f4281",
+  "draw.py": "e98e6e33f2c3cd4d0c0194b0804216c79e59076809bedb03d632183c7429b49d",
+  "v1/trial.py": "ce7db757146142f2ea3cdaff0e01ca5fccc96dd51ca76885d97e5987250ec4e3",
+  "v1/trial.status": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "v1/trial.log": "6535c5a3f1f075e02ea37702c30da2ec4b5b188c8315c1f227f71c61c3965d57",
+  "v1/trial.resource": "1d027201b481e2b9ff893a41c4b27aa36e9ecd5602a72987f05c4814b37cc99a",
+  "products.py": "74b63e2d729478289133d1a0c698a6fb8d29b50a5c899452e480328fd8645daa",
+  "products.sh": "e5428324460cd8db6584cc0876779cf81a4a0305dcc8d824af5b26bf465d7f24",
+  "products.sent": "fc3f0578e350276f7f2f99be6f63cee59a1ad08df289d746762108bd2998aee5",
+  "products.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "products.start": "557f1fe62ceb096e7bf4bc9c80030ca8a0a5fd856ed2c87d1a118b43c4af17d5",
+  "products.end": "836e01bd70f0d7ed11b611f9c5507358ae8b32a0ee2a01b30aee1857cae63310",
+  "products.out": "30487f9a36acda903ffa5dae4e58803c2af06679a93fc3a68af4ffe74b959fc2",
+  "products.json": "1af1f335305d74b18ffb8e9201773aa18d01921b9774b8b0fb086db99bb6aa85",
+  "products.log": "76c3c0611b274d3673674b0d289cc51915ed11fdf6113f840491b6d0bda6dc7e",
+  "products.resource": "4429920caed4f7ac889d4f3b6188c456c6bb1bb52a72ad0836bff570ef774582"
+ },
+ "execution": {
+  "host": "geekom",
+  "products_resource": "Wall 7.05 s CPU user 6.79 s system 0.25 s MaxRSS 106604 kB",
+  "remote_subdir": "v2",
+  "initial_attempt": "Subsonic endpoint rejected in path two. Repeated with the exact solver radius and a separate comparison to GM/(2 c²) at relative tolerance 2e-15.",
+  "resource": "Wall 5.68 s CPU user 5.52 s system 0.16 s MaxRSS 141580 kB",
+  "control": {
+   "g": 2.3,
+   "k": 440,
+   "base_pa": 0.01,
+   "key": "leiden",
+   "max_relative_difference": 0.0
+  },
+  "short_1au": 0.0046941873415353805,
+  "rv": 461.52280831345604,
+  "m": 2.991507624607566e-26,
+  "year_s": 31557600.0,
+  "python": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ]",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "seconds": 5.432651435025036,
+  "trial_sha256": "778783f31d98f75508febf33c9cb36b86264fd1fef0e9293ae7359b048258ec8",
+  "inputs_sha256": "500e3d232fd01e7267a6a7f68083db079b171c6187dfbb6155cd7485f5b1a4f4"
+ },
+ "settings": {
+  "water_mass_fraction": 0.4,
+  "years": 1000000000.0,
+  "star_K": 5772,
+  "at_1au_W_m2": 1361.0,
+  "albedo": 0.2,
+  "temperature_K": [
+   273,
+   273.16,
+   275,
+   280
+  ],
+  "orbit": "Interpolate the earlier ideal-column emitted power and shortwave area separately. Include latent heat and binding at the target flux. Reference irradiation only. The earth entry repeats the same prescribed wind and surface state at 1 AU.",
+  "wind": "Isothermal upper steam at fixed base pressure over a saturated lower column. Real saturated vapour density for the liquid branch of the height integral. Radius in surface radii.",
+  "rates": "Surface flux from the printed prescription divided by the billion-year target, at multipliers 1, 1.2722, 4/3 and 1.42 for printed, transition, figure and fast.",
+  "transfer": "96 radial shells, 3 limb nodes. Leiden water cross sections and mean solar activity. One primary reaction removes a parent. Products follow the imposed flow, transparent, with no recombination. Fine uses 192 shells and 4 nodes.",
+  "sensitivity": "Screen includes exterior steam. Quiet and maximum rescale solar bins through 175 nm. Hot uses the 573 K absorption patch at 125 to 190 nm. Earth changes the distance to 1 AU.",
+  "opaque_disk": "Through each upper wavelength, one incident photon per lost molecule. The relative supply under the 0.01 Pa radius assumes unit absorption, independent of the wind calculation."
+ },
+ "units": {
+  "g": "m/s²",
+  "gm": "m³/s²",
+  "k": "K",
+  "base_v": "m/s",
+  "sonic_v": "m/s",
+  "energy": "W/m² of surface",
+  "kn_sonic": "mean free path divided by density scale height at sound speed",
+  "uv": "Cumulative W/m² from the base to the stated radius. Gross is absorbed energy. On the oxygen branch, atoms subtracts the threshold for O + 2H where permitted, while h2 uses O + H₂ throughout. Thermal uses enthalpies at wind temperature. Survival is the intact fraction at the sonic radius unless a smaller radius is specified.",
+  "half_absorbed_r_R": "Radius in ocean radii where half the total excess energy in the atoms calculation has accumulated.",
+  "half_expansion": "At half of expansion work, including all base heating. The h2_fraction_of_expansion omits base heating from the demand. The rise_5pct record is at 1.05 times the base radius.",
+  "gap": "Maximum cumulative shortfall in W/m² over radius. The h2 gap assumes molecular hydrogen on the oxygen branch. The uv heat_gap_max uses the atoms prescription.",
+  "fine": "Absolute differences in W/m² or survival fraction between the two resolutions for 1.5 m/s² and 275 K.",
+  "closure": "Residual of absorbed plus surviving molecules per molecule supplied. Curve check is maximum fractional error against direct spectral integration."
+ },
+ "verification": {
+  "density_flux_fraction": 4.193745178016073e-06,
+  "height_grid_K": 0.0054259716472415676,
+  "volume_quadrature_fraction": 4.51139177104487e-06,
+  "spectral_fraction": 7.139422386615024e-11,
+  "photon_closure_fraction": 1.3694206879577564e-10,
+  "product_choice_fraction": 0.00031476172748512443,
+  "fine_half_share_fraction": 0.00027015143946185205,
+  "seed_difference": 1.4302403705812594e-10,
+  "fine_survival_absolute": 0.00010604147305870448,
+  "fine_atoms_absolute": 2.443677605129535e-05,
+  "fine_gross_absolute": 9.31533633046211e-05,
+  "fine_heat_gap_max_absolute": 1.5167339566753146e-05,
+  "fine_half_atoms_absolute": 1.1599453167168011e-05,
+  "fine_half_gross_absolute": 5.854044683464843e-05
+ },
+ "cases": [
+  {
+   "g": 1.4,
+   "k": 273.0,
+   "over": "ice",
+   "surface_pa": 603.6457391433715,
+   "radius_m": 2574831.1185896615,
+   "earth_masses": 0.023285617454528274,
+   "gm": 9281657404960.762,
+   "limit_kg_s": 1762689.569891247,
+   "j_kg_m2_s": 2.1157700846008914e-08,
+   "wind_over_limit": {
+    "printed": 0.027688873210955575,
+    "transition": 8.789829126767312,
+    "figure": 22.972629820860266,
+    "fast": 77.43689599876154
+   },
+   "reference": {
+    "au": 1.0299352901414005,
+    "emitted_w_m2": 260.1151226938053,
+    "sw_factor": 1.0142028420626876,
+    "escape_w_m2": 0.13627200075105897
+   },
+   "paths": [
+    {
+     "base_R": 1.4561627500666323,
+     "sonic_R": 9.449549521295012,
+     "wind_k": 413.27821715993997,
+     "seconds": 2403706.7884322093,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.19031995297524754,
+     "sonic_v": 436.73484335284473,
+     "sonic_pa": 1.0348183077644528e-07,
+     "kn_base": 2.6275512761357225e-06,
+     "kn_sonic": 0.009044319783903836,
+     "path_sonic_m": 73352.43062675922,
+     "grid_difference_k": 0.00277152312509088,
+     "energy": {
+      "heat": 0.009096817931759113,
+      "expansion": 0.04632301802520759,
+      "required": 0.0554198359569667
+     },
+     "short_ideal_w_m2": 0.09878767375135264,
+     "uv": {
+      "gross": 0.35984351403043235,
+      "atoms": 0.12603946586347042,
+      "h2": 0.14087327786899984,
+      "thermal": 0.12279870630588907,
+      "survival": 0.6361648040684796,
+      "half_expansion": {
+       "r_R": 2.6103238878611856,
+       "need": 0.032258326944362904,
+       "gross": 0.04222317153058753,
+       "atoms": 0.00969054439276135,
+       "h2": 0.009699520270638468,
+       "thermal": 0.009203304750253539,
+       "h2_fraction_of_expansion": 0.4187775617452335
+      },
+      "rise_5pct": {
+       "survival": 0.9925741489431024,
+       "need": 0.011586198495543928,
+       "gross": 0.005357846889175707,
+       "atoms": 0.0010651752608041199
+      },
+      "heat_gap_max": 0.022947956844849175,
+      "gap_r_R": 2.8239987794456023,
+      "half_absorbed_r_R": 5.914819895551801,
+      "closure": 3.461309017183112e-11,
+      "curve_check": 8.171796572753465e-12
+     },
+     "earth": {
+      "gross": 0.3789852749728593,
+      "atoms": 0.13270994582236306,
+      "h2": 0.14832972379068743,
+      "thermal": 0.1292962450963965,
+      "survival": 0.616744354546533,
+      "half_expansion": {
+       "r_R": 2.6103238878611856,
+       "need": 0.032258326944362904,
+       "gross": 0.04481304319142049,
+       "atoms": 0.010289189785871077,
+       "h2": 0.010298816123737007,
+       "thermal": 0.009772132204018754,
+       "h2_fraction_of_expansion": 0.44465220802896316
+      },
+      "rise_5pct": {
+       "survival": 0.9921208497786795,
+       "need": 0.011586198495543928,
+       "gross": 0.005684981341583923,
+       "atoms": 0.001130270459081408
+      },
+      "heat_gap_max": 0.022228532870322105,
+      "gap_r_R": 2.8239987794456023,
+      "half_absorbed_r_R": 5.884812308954556,
+      "closure": 6.525724405292976e-11,
+      "curve_check": 8.364198222921004e-12
+     },
+     "gap_h2_w_m2": 0.022926511498432244,
+     "gap_h2_r_R": 2.8239987794456023
+    },
+    {
+     "base_R": 1.3463793059743592,
+     "sonic_R": 10.457829092696253,
+     "wind_k": 373.4324728879749,
+     "seconds": 15645514.573273739,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.020115872102302316,
+     "sonic_v": 415.1476889044388,
+     "sonic_pa": 8.031340090020414e-08,
+     "kn_base": 2.8789376098756815e-07,
+     "kn_sonic": 0.008912248149497202,
+     "path_sonic_m": 79993.79577712741,
+     "grid_difference_k": 0.0019464918134985965,
+     "energy": {
+      "heat": 0.006965092492385235,
+      "expansion": 0.0511774007245064,
+      "required": 0.05814249321689163
+     },
+     "short_ideal_w_m2": 0.12099394255240617,
+     "uv": {
+      "gross": 0.4453083953906753,
+      "atoms": 0.15045170064964086,
+      "h2": 0.16753522202460921,
+      "thermal": 0.14669867308404,
+      "survival": 0.5367129061870586,
+      "half_expansion": {
+       "r_R": 2.4557470663586587,
+       "need": 0.032553792854638434,
+       "gross": 0.07190296441499283,
+       "atoms": 0.014625012430112777,
+       "h2": 0.014626817949482587,
+       "thermal": 0.013841776663202245,
+       "h2_fraction_of_expansion": 0.5716123813407549
+      },
+      "rise_5pct": {
+       "survival": 0.9862122031896478,
+       "need": 0.009657585770293265,
+       "gross": 0.009719996073440314,
+       "atoms": 0.001749666267478139
+      },
+      "heat_gap_max": 0.01906591355320791,
+      "gap_r_R": 2.904157863495244,
+      "half_absorbed_r_R": 6.140926680460817,
+      "closure": 4.4992121139841856e-11,
+      "curve_check": 1.4005241411041425e-11
+     },
+     "earth": {
+      "gross": 0.4675718606473984,
+      "atoms": 0.15785985751896475,
+      "h2": 0.1757749259562429,
+      "thermal": 0.15391730201415027,
+      "survival": 0.5132944912075267,
+      "half_expansion": {
+       "r_R": 2.4557470663586587,
+       "need": 0.032553792854638434,
+       "gross": 0.07625336036827168,
+       "atoms": 0.01551453068613562,
+       "h2": 0.015516475274140412,
+       "thermal": 0.014683971369244122,
+       "h2_fraction_of_expansion": 0.6063799667227069
+      },
+      "rise_5pct": {
+       "survival": 0.9853573809976928,
+       "need": 0.009657585770293265,
+       "gross": 0.010322819372278216,
+       "atoms": 0.0018583413794047536
+      },
+      "heat_gap_max": 0.017967114099712193,
+      "gap_r_R": 2.8428014695454014,
+      "half_absorbed_r_R": 6.091791625923586,
+      "closure": 9.032308234679931e-11,
+      "curve_check": 6.7399419378944e-12
+     },
+     "gap_h2_w_m2": 0.01905123400049415,
+     "gap_h2_r_R": 2.904157863495244
+    },
+    {
+     "base_R": 1.245285988345781,
+     "sonic_R": 11.215112631163624,
+     "wind_k": 348.21700927672043,
+     "seconds": 107242113.13121745,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.0021926707283662496,
+     "sonic_v": 400.8866323836513,
+     "sonic_pa": 6.743459727076643e-08,
+     "kn_base": 3.2237705497297274e-08,
+     "kn_sonic": 0.008841043726984741,
+     "path_sonic_m": 85101.00179224576,
+     "grid_difference_k": 0.001340304421091787,
+     "energy": {
+      "heat": 0.005344719239259272,
+      "expansion": 0.05614539389432829,
+      "required": 0.06149011313358756
+     },
+     "short_ideal_w_m2": 0.13915147913303405,
+     "uv": {
+      "gross": 0.5058489389513187,
+      "atoms": 0.1673454973591995,
+      "h2": 0.18600643810510137,
+      "thermal": 0.16329112166482626,
+      "survival": 0.46553401046210924,
+      "half_expansion": {
+       "r_R": 2.299308372211314,
+       "need": 0.03341741618642342,
+       "gross": 0.08992299971247467,
+       "atoms": 0.017229668682292365,
+       "h2": 0.017230033031494386,
+       "thermal": 0.016297255824387655,
+       "h2_fraction_of_expansion": 0.6137647930273025
+      },
+      "rise_5pct": {
+       "survival": 0.995021983330358,
+       "need": 0.008257732109198244,
+       "gross": 0.003421968939232658,
+       "atoms": 0.0005443203067234777
+      },
+      "heat_gap_max": 0.01809668406173792,
+      "gap_r_R": 2.9051102680686705,
+      "half_absorbed_r_R": 6.286736115704987,
+      "closure": 3.592431907506466e-11,
+      "curve_check": 6.333600310881593e-12
+     },
+     "earth": {
+      "gross": 0.5297435849963309,
+      "atoms": 0.17503668349201426,
+      "h2": 0.19453043491375083,
+      "thermal": 0.17078734904013443,
+      "survival": 0.43978856107071446,
+      "half_expansion": {
+       "r_R": 2.299308372211314,
+       "need": 0.03341741618642342,
+       "gross": 0.0953670292749695,
+       "atoms": 0.018276477774681412,
+       "h2": 0.01827687106861889,
+       "thermal": 0.01728766368069799,
+       "h2_fraction_of_expansion": 0.6510550483631102
+      },
+      "rise_5pct": {
+       "survival": 0.994710460003083,
+       "need": 0.008257732109198244,
+       "gross": 0.0036361578937623125,
+       "atoms": 0.0005784265624156435
+      },
+      "heat_gap_max": 0.016744663098743832,
+      "gap_r_R": 2.839354072990575,
+      "half_absorbed_r_R": 6.219213324075364,
+      "closure": 7.685202474405628e-11,
+      "curve_check": 8.24973422908215e-12
+     },
+     "gap_h2_w_m2": 0.01808800922921692,
+     "gap_h2_r_R": 2.9051102680686705
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.4233952724998133e+17,
+     "required_R": 4.4581678455269484,
+     "max_under_base": 0.10668589478525634
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0270564036875575e+18,
+     "required_R": 1.6596710836200557,
+     "max_under_base": 0.7697962297563335
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.6470785052805304e+18,
+     "required_R": 1.3105754395933913,
+     "max_under_base": 1.2345133323986008
+    }
+   ]
+  },
+  {
+   "g": 1.4,
+   "k": 273.16,
+   "over": "liquid",
+   "surface_pa": 611.6570697405126,
+   "radius_m": 2574831.1185896615,
+   "earth_masses": 0.023285617454528274,
+   "gm": 9281657404960.762,
+   "limit_kg_s": 1762689.569891247,
+   "j_kg_m2_s": 2.1157700846008914e-08,
+   "wind_over_limit": {
+    "printed": 0.028488719897235615,
+    "transition": 9.011371573379877,
+    "figure": 23.53742143180859,
+    "fast": 79.27987564594014
+   },
+   "reference": {
+    "au": 1.0294681023947234,
+    "emitted_w_m2": 260.3868189577572,
+    "sw_factor": 1.0143131559507659,
+    "escape_w_m2": 0.12917414395461188
+   },
+   "paths": [
+    {
+     "base_R": 1.4571408295232715,
+     "sonic_R": 9.457411386383942,
+     "wind_k": 412.9346625174739,
+     "seconds": 2409869.2446225365,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.1899065420390284,
+     "sonic_v": 436.55327864423805,
+     "sonic_pa": 1.0326690594115733e-07,
+     "kn_base": 2.6225899806334533e-06,
+     "kn_sonic": 0.009043132945945465,
+     "path_sonic_m": 73403.82494863677,
+     "grid_difference_k": 0.002783556271879206,
+     "energy": {
+      "heat": 0.009082946739858391,
+      "expansion": 0.04629289343301135,
+      "required": 0.05537584017286974
+     },
+     "short_ideal_w_m2": 0.09904195370460404,
+     "uv": {
+      "gross": 0.36062335762968967,
+      "atoms": 0.12630909706302207,
+      "h2": 0.14117473766259647,
+      "thermal": 0.12306369455276686,
+      "survival": 0.6353693754313465,
+      "half_expansion": {
+       "r_R": 2.612122606932311,
+       "need": 0.03222939345636407,
+       "gross": 0.04233852848051584,
+       "atoms": 0.009716394961287787,
+       "h2": 0.00972539071472558,
+       "thermal": 0.009228178969289319,
+       "h2_fraction_of_expansion": 0.42016776198268163
+      },
+      "rise_5pct": {
+       "survival": 0.9925518197724909,
+       "need": 0.011570655523212054,
+       "gross": 0.005373870130658681,
+       "atoms": 0.0010682906500752711
+      },
+      "heat_gap_max": 0.022887104727100864,
+      "gap_r_R": 2.8260559294428607,
+      "half_absorbed_r_R": 5.917981354069219,
+      "closure": 3.550648663974698e-11,
+      "curve_check": 7.176370608874549e-12
+     },
+     "earth": {
+      "gross": 0.37949706783734904,
+      "atoms": 0.13288585145170662,
+      "h2": 0.14852639427970987,
+      "thermal": 0.12947005191015618,
+      "survival": 0.6162201825466319,
+      "half_expansion": {
+       "r_R": 2.612122606932311,
+       "need": 0.03222939345636407,
+       "gross": 0.04489437911420124,
+       "atoms": 0.010307145412988552,
+       "h2": 0.010316782934389156,
+       "thermal": 0.009789524651584534,
+       "h2_fraction_of_expansion": 0.44571778384594485
+      },
+      "rise_5pct": {
+       "survival": 0.9921043526115022,
+       "need": 0.011570655523212054,
+       "gross": 0.005696790634943185,
+       "atoms": 0.0011325432143334954
+      },
+      "heat_gap_max": 0.02217710719571402,
+      "gap_r_R": 2.8260559294428607,
+      "half_absorbed_r_R": 5.888337132161365,
+      "closure": 6.628830817589915e-11,
+      "curve_check": 7.603362384145385e-12
+     },
+     "gap_h2_w_m2": 0.022865599227019542,
+     "gap_h2_r_R": 2.8260559294428607
+    },
+    {
+     "base_R": 1.3472154231915827,
+     "sonic_R": 10.465569499217843,
+     "wind_k": 373.15627968618764,
+     "seconds": 15683444.705217551,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.020076051600423125,
+     "sonic_v": 414.99413747735133,
+     "sonic_pa": 8.016498241767904e-08,
+     "kn_base": 2.874026834267294e-07,
+     "kn_sonic": 0.008911395839780664,
+     "path_sonic_m": 80045.34777306633,
+     "grid_difference_k": 0.001956331704036529,
+     "energy": {
+      "heat": 0.006954047673261976,
+      "expansion": 0.051146289478059215,
+      "required": 0.058100337151321194
+     },
+     "short_ideal_w_m2": 0.12128312243129089,
+     "uv": {
+      "gross": 0.4461554201643432,
+      "atoms": 0.15073077655687794,
+      "h2": 0.1678456322938534,
+      "thermal": 0.1469730464712883,
+      "survival": 0.5358162978729695,
+      "half_expansion": {
+       "r_R": 2.4572970317860157,
+       "need": 0.032527192412291586,
+       "gross": 0.07208154528691857,
+       "atoms": 0.014660836778504572,
+       "h2": 0.014662646273924235,
+       "thermal": 0.013876178968519979,
+       "h2_fraction_of_expansion": 0.5733610951470578
+      },
+      "rise_5pct": {
+       "survival": 0.9861805795641673,
+       "need": 0.00964487075323549,
+       "gross": 0.009742171702295181,
+       "atoms": 0.0017535611856287295
+      },
+      "heat_gap_max": 0.018991601246396286,
+      "gap_r_R": 2.906091127842436,
+      "half_absorbed_r_R": 6.143052445260105,
+      "closure": 4.6186721114338525e-11,
+      "curve_check": 1.4481749133210542e-11
+     },
+     "earth": {
+      "gross": 0.4680982202959335,
+      "atoms": 0.1580314799499642,
+      "h2": 0.175965722572141,
+      "thermal": 0.1540870653576384,
+      "survival": 0.5127333937942125,
+      "half_expansion": {
+       "r_R": 2.4572970317860157,
+       "need": 0.032527192412291586,
+       "gross": 0.07637367030343364,
+       "atoms": 0.015538417654658403,
+       "h2": 0.015540364366958954,
+       "thermal": 0.014707101374100395,
+       "h2_fraction_of_expansion": 0.6076829629498529
+      },
+      "rise_5pct": {
+       "survival": 0.9853373242303088,
+       "need": 0.00964487075323549,
+       "gross": 0.0103368311365436,
+       "atoms": 0.0018607589018134214
+      },
+      "heat_gap_max": 0.017909210826902538,
+      "gap_r_R": 2.8446903615924164,
+      "half_absorbed_r_R": 6.094532148549404,
+      "closure": 9.1729401852092e-11,
+      "curve_check": 6.669442775830703e-12
+     },
+     "gap_h2_w_m2": 0.018976876922309115,
+     "gap_h2_r_R": 2.906091127842436
+    },
+    {
+     "base_R": 1.246001225824643,
+     "sonic_R": 11.222592524121355,
+     "wind_k": 347.98492155279627,
+     "seconds": 107484963.10996729,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.0021886944049361733,
+     "sonic_v": 400.7530140195882,
+     "sonic_pa": 6.732229000837471e-08,
+     "kn_base": 3.218786675557361e-08,
+     "kn_sonic": 0.008840465293640121,
+     "path_sonic_m": 85152.18818092634,
+     "grid_difference_k": 0.0013486611946404992,
+     "energy": {
+      "heat": 0.00533548646534829,
+      "expansion": 0.05611363662865529,
+      "required": 0.06144912309400358
+     },
+     "short_ideal_w_m2": 0.13946364972395445,
+     "uv": {
+      "gross": 0.5066976764689322,
+      "atoms": 0.16761801554956735,
+      "h2": 0.18630871466257895,
+      "thermal": 0.16355921377135535,
+      "survival": 0.46461883545648075,
+      "half_expansion": {
+       "r_R": 2.3006459361259943,
+       "need": 0.03339230477967593,
+       "gross": 0.09011800209195654,
+       "atoms": 0.017266879488156143,
+       "h2": 0.017267244640202305,
+       "thermal": 0.016333016475244655,
+       "h2_fraction_of_expansion": 0.6154384451848028
+      },
+      "rise_5pct": {
+       "survival": 0.9950156172462634,
+       "need": 0.008246828913291988,
+       "gross": 0.003426310655738673,
+       "atoms": 0.0005449819726381321
+      },
+      "heat_gap_max": 0.01801901759805089,
+      "gap_r_R": 2.9068825054535883,
+      "half_absorbed_r_R": 6.288092052939226,
+      "closure": 3.689837324571954e-11,
+      "curve_check": 8.27837798311748e-12
+     },
+     "earth": {
+      "gross": 0.5302402326156016,
+      "atoms": 0.17519478213250889,
+      "h2": 0.19470572433523453,
+      "thermal": 0.17094399450504208,
+      "survival": 0.43925007324767623,
+      "half_expansion": {
+       "r_R": 2.3006459361259943,
+       "need": 0.03339230477967593,
+       "gross": 0.09548743743129372,
+       "atoms": 0.01829934132849367,
+       "h2": 0.018299735039382425,
+       "thermal": 0.017309884000122504,
+       "h2_fraction_of_expansion": 0.6522384268367801
+      },
+      "rise_5pct": {
+       "survival": 0.9947086260171164,
+       "need": 0.008246828913291988,
+       "gross": 0.0036373814310541263,
+       "atoms": 0.0005785899250316185
+      },
+      "heat_gap_max": 0.01668689706076931,
+      "gap_r_R": 2.8410834578614383,
+      "half_absorbed_r_R": 6.221410721238422,
+      "closure": 7.801465029544374e-11,
+      "curve_check": 7.2623018709805365e-12
+     },
+     "gap_h2_w_m2": 0.018010315796025803,
+     "gap_h2_r_R": 2.9068825054535883
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.4246874810105965e+17,
+     "required_R": 4.456145581206076,
+     "max_under_base": 0.1069262444530779
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0279888017722924e+18,
+     "required_R": 1.6589182421539912,
+     "max_under_base": 0.771530482147286
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.6485737813317947e+18,
+     "required_R": 1.3099809509955787,
+     "max_under_base": 1.2372945329496254
+    }
+   ]
+  },
+  {
+   "g": 1.4,
+   "k": 275.0,
+   "over": "liquid",
+   "surface_pa": 698.4358600895754,
+   "radius_m": 2574831.1185896615,
+   "earth_masses": 0.023285617454528274,
+   "gm": 9281657404960.762,
+   "limit_kg_s": 1762689.569891247,
+   "j_kg_m2_s": 2.1157700846008914e-08,
+   "wind_over_limit": {
+    "printed": 0.038733794162493666,
+    "transition": 11.760629944330336,
+    "figure": 30.507323050812087,
+    "fast": 101.86028207986939
+   },
+   "reference": {
+    "au": 1.023989535057669,
+    "emitted_w_m2": 263.5113259932036,
+    "sw_factor": 1.015581765663666,
+    "escape_w_m2": 0.12908441031545573,
+    "real_density_au": 1.0239916822400101,
+    "delta_flux_fraction": -4.193745178016073e-06
+   },
+   "paths": [
+    {
+     "base_R": 1.4670878013439734,
+     "sonic_R": 9.537420112134944,
+     "wind_k": 409.4705835759992,
+     "seconds": 2473214.1619081125,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.18576852647497438,
+     "sonic_v": 434.7183152959453,
+     "sonic_pa": 1.0111476662227523e-07,
+     "kn_base": 2.572871146875718e-06,
+     "kn_sonic": 0.009031191064803903,
+     "path_sonic_m": 73927.06050549023,
+     "grid_difference_k": 0.0051140554490416434,
+     "energy": {
+      "heat": 0.008943152513108071,
+      "expansion": 0.04598875476868923,
+      "required": 0.0549319072817973
+     },
+     "short_ideal_w_m2": 0.1018054942167302,
+     "uv": {
+      "gross": 0.369079122763065,
+      "atoms": 0.12923294457456141,
+      "h2": 0.14444361008995737,
+      "thermal": 0.1259360204803518,
+      "survival": 0.6267448734360003,
+      "half_expansion": {
+       "r_R": 2.63041597507265,
+       "need": 0.03193752989745269,
+       "gross": 0.04359030221908197,
+       "atoms": 0.009997283738097724,
+       "h2": 0.010006500123526045,
+       "thermal": 0.009498324405039303,
+       "h2_fraction_of_expansion": 0.4351716054872973
+      },
+      "rise_5pct": {
+       "survival": 0.9923103873618753,
+       "need": 0.011413986196980077,
+       "gross": 0.005547151687420447,
+       "atoms": 0.0011020070635415207
+      },
+      "heat_gap_max": 0.02224879616634197,
+      "gap_r_R": 2.8469817523517307,
+      "half_absorbed_r_R": 5.949093480577166,
+      "closure": 4.6692871791265134e-11,
+      "curve_check": 1.0188294652380137e-11
+     },
+     "earth": {
+      "gross": 0.3847115749620989,
+      "atoms": 0.13467749335088927,
+      "h2": 0.15052947236379643,
+      "thermal": 0.1312404566653723,
+      "survival": 0.6108781481653006,
+      "half_expansion": {
+       "r_R": 2.63041597507265,
+       "need": 0.03193752989745269,
+       "gross": 0.045726900871888965,
+       "atoms": 0.010490874500673377,
+       "h2": 0.010500626317108287,
+       "thermal": 0.00996751525594782,
+       "h2_fraction_of_expansion": 0.4566606062687953
+      },
+      "rise_5pct": {
+       "survival": 0.9919352866730032,
+       "need": 0.011413986196980077,
+       "gross": 0.005817804512219825,
+       "atoms": 0.0011558249322660753
+      },
+      "heat_gap_max": 0.02166671679480548,
+      "gap_r_R": 2.792005027542535,
+      "half_absorbed_r_R": 5.92404394811916,
+      "closure": 7.7694739530898e-11,
+      "curve_check": 8.169465104401752e-12
+     },
+     "gap_h2_w_m2": 0.02222662959767408,
+     "gap_h2_r_R": 2.8469817523517307
+    },
+    {
+     "base_R": 1.355713845955867,
+     "sonic_R": 10.544286335633023,
+     "wind_k": 370.37053574009514,
+     "seconds": 16072886.942774545,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.019677141446729413,
+     "sonic_v": 413.4421964087942,
+     "sonic_pa": 7.867719890404519e-08,
+     "kn_base": 2.8247894283757217e-07,
+     "kn_sonic": 0.008902871993753123,
+     "path_sonic_m": 80570.26916534522,
+     "grid_difference_k": 0.003832694004415771,
+     "energy": {
+      "heat": 0.006842684504885521,
+      "expansion": 0.05083221512827687,
+      "required": 0.05767489963316239
+     },
+     "short_ideal_w_m2": 0.12443534949688288,
+     "uv": {
+      "gross": 0.45535208025658913,
+      "atoms": 0.1537605830510954,
+      "h2": 0.17121533688036247,
+      "thermal": 0.14995043410594827,
+      "survival": 0.5260799611751191,
+      "half_expansion": {
+       "r_R": 2.4730514650317916,
+       "need": 0.032258792069023955,
+       "gross": 0.07402393428752582,
+       "atoms": 0.015050864048582975,
+       "h2": 0.015052717913818415,
+       "thermal": 0.014250489047060515,
+       "h2_fraction_of_expansion": 0.5922511098850348
+      },
+      "rise_5pct": {
+       "survival": 0.9858351374533298,
+       "need": 0.009516648344463835,
+       "gross": 0.00998447385139203,
+       "atoms": 0.001796173160137679
+      },
+      "heat_gap_max": 0.018220231978345984,
+      "gap_r_R": 2.863892997445367,
+      "half_absorbed_r_R": 6.1630959777156304,
+      "closure": 6.128719753917267e-11,
+      "curve_check": 1.2617906719469829e-11
+     },
+     "earth": {
+      "gross": 0.47344914928314247,
+      "atoms": 0.1597751518963687,
+      "h2": 0.17790405943399806,
+      "thermal": 0.1558119777973305,
+      "survival": 0.5070268570517366,
+      "half_expansion": {
+       "r_R": 2.4730514650317916,
+       "need": 0.032258792069023955,
+       "gross": 0.07760235797782453,
+       "atoms": 0.015782335157098145,
+       "h2": 0.01578430357172655,
+       "thermal": 0.01494332294098985,
+       "h2_fraction_of_expansion": 0.6210354410837423
+      },
+      "rise_5pct": {
+       "survival": 0.985133070686234,
+       "need": 0.009516648344463835,
+       "gross": 0.010479510056102493,
+       "atoms": 0.0018853647069577892
+      },
+      "heat_gap_max": 0.017321238549027104,
+      "gap_r_R": 2.863892997445367,
+      "half_absorbed_r_R": 6.122196430535005,
+      "closure": 1.0726142196659794e-10,
+      "curve_check": 9.657719068911774e-12
+     },
+     "gap_h2_w_m2": 0.01820837657903419,
+     "gap_h2_r_R": 2.863892997445367
+    },
+    {
+     "base_R": 1.2532672260404965,
+     "sonic_R": 11.298612579750062,
+     "wind_k": 345.64358690593826,
+     "seconds": 109975429.91742004,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.0021488335638524788,
+     "sonic_v": 399.40255245098865,
+     "sonic_pa": 6.619559247749698e-08,
+     "kn_base": 3.168792863521557e-08,
+     "kn_sonic": 0.008834727680658854,
+     "path_sonic_m": 85673.35596881647,
+     "grid_difference_k": 0.002926857857971754,
+     "energy": {
+      "heat": 0.00524236813115495,
+      "expansion": 0.055793052952475976,
+      "required": 0.06103542108363093
+     },
+     "short_ideal_w_m2": 0.1428761123880931,
+     "uv": {
+      "gross": 0.5159327196346226,
+      "atoms": 0.17058100819498,
+      "h2": 0.18959463899916584,
+      "thermal": 0.16647255796855073,
+      "survival": 0.45465468133946485,
+      "half_expansion": {
+       "r_R": 2.3142343548363327,
+       "need": 0.03313889460739294,
+       "gross": 0.09225252636648328,
+       "atoms": 0.017674392917268016,
+       "h2": 0.0176747670481441,
+       "thermal": 0.016724322924469036,
+       "h2_fraction_of_expansion": 0.6335830757710753
+      },
+      "rise_5pct": {
+       "survival": 0.9949430253230047,
+       "need": 0.00813684902723067,
+       "gross": 0.003475859846826791,
+       "atoms": 0.0005525678553326767
+      },
+      "heat_gap_max": 0.017193005804836584,
+      "gap_r_R": 2.924889368663138,
+      "half_absorbed_r_R": 6.299674739739885,
+      "closure": 4.930844621497954e-11,
+      "curve_check": 1.1659673226915857e-11
+     },
+     "earth": {
+      "gross": 0.5352803079609945,
+      "atoms": 0.17679804996222798,
+      "h2": 0.19648312534709225,
+      "thermal": 0.17253264498580184,
+      "survival": 0.43378255019719164,
+      "half_expansion": {
+       "r_R": 2.3142343548363327,
+       "need": 0.03313889460739294,
+       "gross": 0.0967150169515257,
+       "atoms": 0.018532436993386577,
+       "h2": 0.018532834962188653,
+       "thermal": 0.017536449386135626,
+       "h2_fraction_of_expansion": 0.6643420275988394
+      },
+      "rise_5pct": {
+       "survival": 0.9946900840845924,
+       "need": 0.00813684902723067,
+       "gross": 0.0036497511816970373,
+       "atoms": 0.0005802411163942389
+      },
+      "heat_gap_max": 0.016100725171446853,
+      "gap_r_R": 2.858654838389386,
+      "half_absorbed_r_R": 6.24352348476909,
+      "closure": 9.082051777298261e-11,
+      "curve_check": 9.454659277707833e-12
+     },
+     "gap_h2_w_m2": 0.017184005568926936,
+     "gap_h2_r_R": 2.924889368663138
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.4399730399270104e+17,
+     "required_R": 4.432431108097522,
+     "max_under_base": 0.1095539961048642
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0390181563531004e+18,
+     "required_R": 1.6500899013096593,
+     "max_under_base": 0.7904911265544285
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.6662614300256174e+18,
+     "required_R": 1.3030095656427025,
+     "max_under_base": 1.2677014996333875
+    }
+   ]
+  },
+  {
+   "g": 1.4,
+   "k": 280.0,
+   "over": "liquid",
+   "surface_pa": 991.7589280820345,
+   "radius_m": 2574831.1185896615,
+   "earth_masses": 0.023285617454528274,
+   "gm": 9281657404960.762,
+   "limit_kg_s": 1762689.569891247,
+   "j_kg_m2_s": 2.1157700846008914e-08,
+   "wind_over_limit": {
+    "printed": 0.08731164182745768,
+    "transition": 23.783983714691647,
+    "figure": 60.57867196077756,
+    "fast": 197.6232008840855
+   },
+   "reference": {
+    "au": 1.0110635144474611,
+    "emitted_w_m2": 271.3068029457714,
+    "sw_factor": 1.0193788761875702,
+    "escape_w_m2": 0.12883877549846354
+   },
+   "paths": [
+    {
+     "base_R": 1.4943808495979285,
+     "sonic_R": 9.757456136948708,
+     "wind_k": 400.2367957706861,
+     "seconds": 2653425.720290973,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.17500726063452984,
+     "sonic_v": 429.7887969392248,
+     "sonic_pa": 9.551033046448127e-08,
+     "kn_base": 2.4430651986459593e-06,
+     "kn_sonic": 0.008999642940492178,
+     "path_sonic_m": 75368.41486831108,
+     "grid_difference_k": 0.0035753846427724056,
+     "energy": {
+      "heat": 0.008571134103165047,
+      "expansion": 0.045174536356854464,
+      "required": 0.05374567046001951
+     },
+     "short_ideal_w_m2": 0.10929914503281261,
+     "uv": {
+      "gross": 0.3915735731871214,
+      "atoms": 0.1369977244803186,
+      "h2": 0.15312380836443718,
+      "thermal": 0.1335696280118143,
+      "survival": 0.6037719287081891,
+      "half_expansion": {
+       "r_R": 2.6806156038361784,
+       "need": 0.03115840228159228,
+       "gross": 0.04700547036793237,
+       "atoms": 0.010761934609411473,
+       "h2": 0.010771742081939305,
+       "thermal": 0.010234548206393216,
+       "h2_fraction_of_expansion": 0.4768944166620042
+      },
+      "rise_5pct": {
+       "survival": 0.9916460089723851,
+       "need": 0.01099682002623974,
+       "gross": 0.006023750621798336,
+       "atoms": 0.001194547929023771
+      },
+      "heat_gap_max": 0.020558368216514702,
+      "gap_r_R": 2.8482275487080493,
+      "half_absorbed_r_R": 6.033425400324279,
+      "closure": 9.429734770804998e-11,
+      "curve_check": 1.0256462346092121e-11
+     },
+     "earth": {
+      "gross": 0.39910475503887755,
+      "atoms": 0.1396169605187911,
+      "h2": 0.15605126645922396,
+      "thermal": 0.13612267749356352,
+      "survival": 0.5961194354048271,
+      "half_expansion": {
+       "r_R": 2.6806156038361784,
+       "need": 0.03115840228159228,
+       "gross": 0.04806149547893042,
+       "atoms": 0.011005556319354608,
+       "h2": 0.01101562709029047,
+       "thermal": 0.010466350394572227,
+       "h2_fraction_of_expansion": 0.4876918715124361
+      },
+      "rise_5pct": {
+       "survival": 0.9914592290634331,
+       "need": 0.01099682002623974,
+       "gross": 0.006158462814114727,
+       "atoms": 0.0012212880107553843
+      },
+      "heat_gap_max": 0.020281620005759414,
+      "gap_r_R": 2.793099442927093,
+      "half_absorbed_r_R": 6.020672153815623,
+      "closure": 1.1937417720986332e-10,
+      "curve_check": 6.298073174093588e-12
+     },
+     "gap_h2_w_m2": 0.02053898200674506,
+     "gap_h2_r_R": 2.8482275487080493
+    },
+    {
+     "base_R": 1.3789874144315921,
+     "sonic_R": 10.760248144023493,
+     "wind_k": 362.93707420627317,
+     "seconds": 17176464.289260074,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.01863684398634142,
+     "sonic_v": 409.27220493059184,
+     "sonic_pa": 7.478872852478436e-08,
+     "kn_base": 2.696019000149698e-07,
+     "kn_sonic": 0.0088808408725742,
+     "path_sonic_m": 82016.99811289183,
+     "grid_difference_k": 0.0026004903109537736,
+     "energy": {
+      "heat": 0.006545850031841471,
+      "expansion": 0.0499916270407653,
+      "required": 0.05653747707260677
+     },
+     "short_ideal_w_m2": 0.13291932374819687,
+     "uv": {
+      "gross": 0.47948898321708133,
+      "atoms": 0.16168649086333922,
+      "h2": 0.18002736130615404,
+      "thermal": 0.15774489637258884,
+      "survival": 0.5004659269713331,
+      "half_expansion": {
+       "r_R": 2.5161993673088685,
+       "need": 0.03154166355222412,
+       "gross": 0.07926602185735218,
+       "atoms": 0.01610219760882318,
+       "h2": 0.016104170095673147,
+       "thermal": 0.015260702171728195,
+       "h2_fraction_of_expansion": 0.6442746935418254
+      },
+      "rise_5pct": {
+       "survival": 0.9849132592367811,
+       "need": 0.00917470751336761,
+       "gross": 0.010630749337705157,
+       "atoms": 0.0019095372953559211
+      },
+      "heat_gap_max": 0.01617395117311422,
+      "gap_r_R": 2.8547610015035634,
+      "half_absorbed_r_R": 6.216865220341786,
+      "closure": 1.263366078418926e-10,
+      "curve_check": 1.0225265079100154e-11
+     },
+     "earth": {
+      "gross": 0.48810585872758405,
+      "atoms": 0.16454140178438284,
+      "h2": 0.18320101120749005,
+      "thermal": 0.1605281376578091,
+      "survival": 0.491372409514178,
+      "half_expansion": {
+       "r_R": 2.5161993673088685,
+       "need": 0.03154166355222412,
+       "gross": 0.08102163686080996,
+       "atoms": 0.016460825533846195,
+       "h2": 0.016462854435104906,
+       "thermal": 0.015600719472542497,
+       "h2_fraction_of_expansion": 0.6586244701209822
+      },
+      "rise_5pct": {
+       "survival": 0.9845701629305366,
+       "need": 0.00917470751336761,
+       "gross": 0.010872594329033147,
+       "atoms": 0.0019530481544371785
+      },
+      "heat_gap_max": 0.015746833737401458,
+      "gap_r_R": 2.8547610015035634,
+      "half_absorbed_r_R": 6.196133295655337,
+      "closure": 2.1776080938451514e-11,
+      "curve_check": 7.352674025185024e-12
+     },
+     "gap_h2_w_m2": 0.016163981877574517,
+     "gap_h2_r_R": 2.8547610015035634
+    },
+    {
+     "base_R": 1.2731305193378635,
+     "sonic_R": 11.506733882700773,
+     "wind_k": 339.3919611712396,
+     "seconds": 117004191.35571136,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.002044642265501667,
+     "sonic_v": 395.77409091394793,
+     "sonic_pa": 6.324288798520592e-08,
+     "kn_base": 3.037835104704792e-08,
+     "kn_sonic": 0.008820343151232065,
+     "path_sonic_m": 87109.40458477974,
+     "grid_difference_k": 0.0018939684322276662,
+     "energy": {
+      "heat": 0.004993935627468388,
+      "expansion": 0.054935154347460366,
+      "required": 0.059929089974928754
+     },
+     "short_ideal_w_m2": 0.15200143498397117,
+     "uv": {
+      "gross": 0.539879946928543,
+      "atoms": 0.17823369000191913,
+      "h2": 0.19807677502229548,
+      "thermal": 0.17400266434123313,
+      "survival": 0.4287426816377204,
+      "half_expansion": {
+       "r_R": 2.351384097256013,
+       "need": 0.03246151280119857,
+       "gross": 0.09794073582195374,
+       "atoms": 0.01875999432762956,
+       "h2": 0.01876039241305866,
+       "thermal": 0.017768156052604723,
+       "h2_fraction_of_expansion": 0.6830013544478536
+      },
+      "rise_5pct": {
+       "survival": 0.9947603930148162,
+       "need": 0.00784330353579979,
+       "gross": 0.0036004188221877044,
+       "atoms": 0.0005715523324972081
+      },
+      "heat_gap_max": 0.015035120113361642,
+      "gap_r_R": 2.9067160365697626,
+      "half_absorbed_r_R": 6.330384042447134,
+      "closure": 1.0318784715579454e-10,
+      "curve_check": 1.0146661288956693e-11
+     },
+     "earth": {
+      "gross": 0.5490038323136903,
+      "atoms": 0.18115259707841438,
+      "h2": 0.20130870970794496,
+      "thermal": 0.17684858440464568,
+      "survival": 0.41886787888768023,
+      "half_expansion": {
+       "r_R": 2.351384097256013,
+       "need": 0.03246151280119857,
+       "gross": 0.10011150560684737,
+       "atoms": 0.019177356490993835,
+       "h2": 0.019177766309900375,
+       "thermal": 0.0181635547596246,
+       "h2_fraction_of_expansion": 0.6981965023199014
+      },
+      "rise_5pct": {
+       "survival": 0.9946402107918668,
+       "need": 0.00784330353579979,
+       "gross": 0.0036830190858678983,
+       "atoms": 0.0005846787007540652
+      },
+      "heat_gap_max": 0.014517083365951054,
+      "gap_r_R": 2.8408182477651884,
+      "half_absorbed_r_R": 6.302371056922423,
+      "closure": 1.3694206879577564e-10,
+      "curve_check": 9.59043955361949e-12
+     },
+     "gap_h2_w_m2": 0.015027790261493243,
+     "gap_h2_r_R": 2.9067160365697626
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.477027292952058e+17,
+     "required_R": 4.3764796614322306,
+     "max_under_base": 0.11659307538042578
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0657547969676202e+18,
+     "required_R": 1.629260493056162,
+     "max_under_base": 0.8412818772735395
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.7091386721142444e+18,
+     "required_R": 1.2865614204965246,
+     "max_under_base": 1.3491540405806506
+    }
+   ]
+  },
+  {
+   "g": 1.5,
+   "k": 273.0,
+   "over": "ice",
+   "surface_pa": 603.6457391433715,
+   "radius_m": 2713935.3024537438,
+   "earth_masses": 0.027717398377597686,
+   "gm": 11048167238857.041,
+   "limit_kg_s": 2098169.357978992,
+   "j_kg_m2_s": 2.266896519215241e-08,
+   "wind_over_limit": {
+    "printed": 0.0008151449262218183,
+    "transition": 0.5710671061121781,
+    "figure": 1.7053913313656617,
+    "fast": 6.809402550284843
+   },
+   "reference": {
+    "au": 1.0330970138518134,
+    "emitted_w_m2": 257.958868065822,
+    "sw_factor": 1.0120642327137996,
+    "escape_w_m2": 0.1565726126438648
+   },
+   "paths": [
+    {
+     "base_R": 1.3838786340300355,
+     "sonic_R": 8.75948692636312,
+     "wind_k": 503.4877590563988,
+     "seconds": 1742604.2875471206,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.2750538777550827,
+     "sonic_v": 482.04884037943486,
+     "sonic_pa": 1.4241816984183082e-07,
+     "kn_base": 3.5572209073400568e-06,
+     "kn_sonic": 0.009351370123932452,
+     "path_sonic_m": 74102.3790022492,
+     "grid_difference_k": 0.0028586497043647796,
+     "energy": {
+      "heat": 0.013697964348759663,
+      "expansion": 0.05878301071127641,
+      "required": 0.07248097506003608
+     },
+     "short_ideal_w_m2": 0.08436757218367141,
+     "uv": {
+      "gross": 0.32367652302666644,
+      "atoms": 0.11366234703154894,
+      "h2": 0.12698154315214527,
+      "thermal": 0.11019363708270816,
+      "survival": 0.6949624732821601,
+      "half_expansion": {
+       "r_R": 2.474317887310985,
+       "need": 0.043089469704397865,
+       "gross": 0.035594520411290055,
+       "atoms": 0.008230574991339746,
+       "h2": 0.008238527954119371,
+       "thermal": 0.007742905031873673,
+       "h2_fraction_of_expansion": 0.28030302818562386
+      },
+      "rise_5pct": {
+       "survival": 0.9943680164800571,
+       "need": 0.01686757905678177,
+       "gross": 0.004362984320676514,
+       "atoms": 0.0008747467332556756
+      },
+      "heat_gap_max": 0.03674827417667205,
+      "gap_r_R": 2.985428087655994,
+      "half_absorbed_r_R": 5.672169011171911,
+      "closure": 6.30185903460756e-11,
+      "curve_check": 3.1723512705639223e-12
+     },
+     "earth": {
+      "gross": 0.343349834095453,
+      "atoms": 0.12054901770791639,
+      "h2": 0.13467870729696546,
+      "thermal": 0.11686911768588759,
+      "survival": 0.6763898407982529,
+      "half_expansion": {
+       "r_R": 2.474317887310985,
+       "need": 0.043089469704397865,
+       "gross": 0.03800981918429914,
+       "atoms": 0.008792303740053863,
+       "h2": 0.008800873834117222,
+       "thermal": 0.00827160431415977,
+       "h2_fraction_of_expansion": 0.29943596721659377
+      },
+      "rise_5pct": {
+       "survival": 0.9939876522799193,
+       "need": 0.01686757905678177,
+       "gross": 0.004657698389747587,
+       "atoms": 0.0009338776002085938
+      },
+      "heat_gap_max": 0.03588601137706236,
+      "gap_r_R": 2.928592185523258,
+      "half_absorbed_r_R": 5.648103016544136,
+      "closure": 1.193860565962268e-10,
+      "curve_check": 6.327494084246155e-12
+     },
+     "gap_h2_w_m2": 0.03669100188243839,
+     "gap_h2_r_R": 2.985428087655994
+    },
+    {
+     "base_R": 1.2950160961530879,
+     "sonic_R": 9.883371176477764,
+     "wind_k": 446.23381681088824,
+     "seconds": 11774681.28116615,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.027837934622386075,
+     "sonic_v": 453.8139313628367,
+     "sonic_pa": 1.0531720084076828e-07,
+     "kn_base": 3.74552738069257e-07,
+     "kn_sonic": 0.009158936482671472,
+     "path_sonic_m": 81889.53191144066,
+     "grid_difference_k": 0.001987826151889749,
+     "energy": {
+      "heat": 0.010609837985285397,
+      "expansion": 0.06425732870936461,
+      "required": 0.07486716669465
+     },
+     "short_ideal_w_m2": 0.10740597106965202,
+     "uv": {
+      "gross": 0.4167442960283164,
+      "atoms": 0.14138269343601184,
+      "h2": 0.1574124177937366,
+      "thermal": 0.13726667630220876,
+      "survival": 0.5963807525578864,
+      "half_expansion": {
+       "r_R": 2.358460720996085,
+       "need": 0.042738502339967704,
+       "gross": 0.06344708468737884,
+       "atoms": 0.012955152685402007,
+       "h2": 0.012956774499922144,
+       "thermal": 0.012144803308069121,
+       "h2_fraction_of_expansion": 0.4032777197609796
+      },
+      "rise_5pct": {
+       "survival": 0.9884240603032055,
+       "need": 0.01399676570276887,
+       "gross": 0.008756179769374674,
+       "atoms": 0.0015864812049911309
+      },
+      "heat_gap_max": 0.03293676714038421,
+      "gap_r_R": 3.020213477221876,
+      "half_absorbed_r_R": 6.031446565897196,
+      "closure": 7.94878607379701e-11,
+      "curve_check": 8.779421634130813e-12
+     },
+     "earth": {
+      "gross": 0.44078235864458293,
+      "atoms": 0.14945316166855938,
+      "h2": 0.16639521633612897,
+      "thermal": 0.145098163556667,
+      "survival": 0.5729333156132252,
+      "half_expansion": {
+       "r_R": 2.358460720996085,
+       "need": 0.042738502339967704,
+       "gross": 0.06770072867929249,
+       "atoms": 0.013827517592851639,
+       "h2": 0.013829272359566776,
+       "thermal": 0.012962903218244948,
+       "h2_fraction_of_expansion": 0.43043408860385296
+      },
+      "rise_5pct": {
+       "survival": 0.9876330378497024,
+       "need": 0.01399676570276887,
+       "gross": 0.00935468050594277,
+       "atoms": 0.0016950525969162942
+      },
+      "heat_gap_max": 0.03169024304694451,
+      "gap_r_R": 2.9569472654375906,
+      "half_absorbed_r_R": 5.989725687649513,
+      "closure": 1.7766677018471455e-11,
+      "curve_check": 8.288147945734181e-12
+     },
+     "gap_h2_w_m2": 0.03290687462252599,
+     "gap_h2_r_R": 3.020213477221876
+    },
+    {
+     "base_R": 1.2112657593262783,
+     "sonic_R": 10.768601702102238,
+     "wind_k": 409.55126441136883,
+     "seconds": 84035192.97224644,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.002920480119350567,
+     "sonic_v": 434.7611409722145,
+     "sonic_pa": 8.498920902942927e-08,
+     "kn_base": 4.044554144420506e-08,
+     "kn_sonic": 0.009031468641906487,
+     "path_sonic_m": 87982.42499642089,
+     "grid_difference_k": 0.0013605980566921971,
+     "energy": {
+      "heat": 0.008358109190716102,
+      "expansion": 0.06976013576784294,
+      "required": 0.07811824495855904
+     },
+     "short_ideal_w_m2": 0.12750782633106741,
+     "uv": {
+      "gross": 0.48916043675816334,
+      "atoms": 0.162384117940481,
+      "h2": 0.18047600942592087,
+      "thermal": 0.15784496922569735,
+      "survival": 0.518641052506164,
+      "half_expansion": {
+       "r_R": 2.234165394348273,
+       "need": 0.04323817707463758,
+       "gross": 0.08350631054106855,
+       "atoms": 0.016013693116190827,
+       "h2": 0.016014025398098014,
+       "thermal": 0.01501013288693018,
+       "h2_fraction_of_expansion": 0.45911680709428715
+      },
+      "rise_5pct": {
+       "survival": 0.9952608663155614,
+       "need": 0.011981492278932186,
+       "gross": 0.003494411267184378,
+       "atoms": 0.0005591713761930616
+      },
+      "heat_gap_max": 0.031580008065492104,
+      "gap_r_R": 3.0796921297150774,
+      "half_absorbed_r_R": 6.2736096173073905,
+      "closure": 6.718892109347507e-11,
+      "curve_check": 8.492651026870135e-12
+     },
+     "earth": {
+      "gross": 0.515939603746028,
+      "atoms": 0.17109605517051726,
+      "h2": 0.19014375679038376,
+      "thermal": 0.16630519459233406,
+      "survival": 0.4919161013349127,
+      "half_expansion": {
+       "r_R": 2.234165394348273,
+       "need": 0.04323817707463758,
+       "gross": 0.08910648687037007,
+       "atoms": 0.01709090485958341,
+       "h2": 0.0170912653678436,
+       "thermal": 0.016020092256465366,
+       "h2_fraction_of_expansion": 0.4900009204317545
+      },
+      "rise_5pct": {
+       "survival": 0.9949333571364242,
+       "need": 0.011981492278932186,
+       "gross": 0.0037359487315331255,
+       "atoms": 0.0005978620606701846
+      },
+      "heat_gap_max": 0.03004413854570476,
+      "gap_r_R": 3.010389712301512,
+      "half_absorbed_r_R": 6.212861017295666,
+      "closure": 1.8939738666290395e-11,
+      "curve_check": 6.941225372258941e-12
+     },
+     "gap_h2_w_m2": 0.03155921755446867,
+     "gap_h2_r_R": 3.0796921297150774
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.4146961939748123e+17,
+     "required_R": 4.6288082874179635,
+     "max_under_base": 0.0893835544044879
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0207795496907109e+18,
+     "required_R": 1.7231965086187615,
+     "max_under_base": 0.6449505187287783
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.6370123869428513e+18,
+     "required_R": 1.3607389103043719,
+     "max_under_base": 1.0342997059885501
+    }
+   ]
+  },
+  {
+   "g": 1.5,
+   "k": 273.16,
+   "over": "liquid",
+   "surface_pa": 611.6570697405126,
+   "radius_m": 2713935.3024537438,
+   "earth_masses": 0.027717398377597686,
+   "gm": 11048167238857.041,
+   "limit_kg_s": 2098169.357978992,
+   "j_kg_m2_s": 2.266896519215241e-08,
+   "wind_over_limit": {
+    "printed": 0.0008405113975781445,
+    "transition": 0.5864586171170171,
+    "figure": 1.7501612481902584,
+    "fast": 6.982111772912815
+   },
+   "reference": {
+    "au": 1.0326683387214506,
+    "emitted_w_m2": 258.2047866757193,
+    "sw_factor": 1.0121581585136146,
+    "escape_w_m2": 0.14896776607624293
+   },
+   "paths": [
+    {
+     "base_R": 1.3846607841653504,
+     "sonic_R": 8.765656273286877,
+     "wind_k": 503.1333998891396,
+     "seconds": 1746347.2747859822,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.27454986069279363,
+     "sonic_v": 481.87917538853327,
+     "sonic_pa": 1.4216771416120353e-07,
+     "kn_base": 3.5515203148605995e-06,
+     "kn_sonic": 0.009350231731646497,
+     "path_sonic_m": 74145.54241628907,
+     "grid_difference_k": 0.0028711333474689127,
+     "energy": {
+      "heat": 0.013682242289515478,
+      "expansion": 0.058750903923222596,
+      "required": 0.07243314621273808
+     },
+     "short_ideal_w_m2": 0.08455661255858542,
+     "uv": {
+      "gross": 0.32430742165279647,
+      "atoms": 0.11388176791878481,
+      "h2": 0.12722687932226845,
+      "thermal": 0.11040838653994736,
+      "survival": 0.6943643510905839,
+      "half_expansion": {
+       "r_R": 2.4757526252852653,
+       "need": 0.04305769425112678,
+       "gross": 0.035678569792702494,
+       "atoms": 0.008249532698325129,
+       "h2": 0.008257500091923888,
+       "thermal": 0.00776099924858271,
+       "h2_fraction_of_expansion": 0.2811020610922014
+      },
+      "rise_5pct": {
+       "survival": 0.9943533426432603,
+       "need": 0.016850065379165564,
+       "gross": 0.004374289800840797,
+       "atoms": 0.0008769637958419505
+      },
+      "heat_gap_max": 0.036683954102074534,
+      "gap_r_R": 2.9872884580125207,
+      "half_absorbed_r_R": 5.674983604236686,
+      "closure": 6.431100096904174e-11,
+      "curve_check": 3.0982993948214244e-12
+     },
+     "earth": {
+      "gross": 0.34375595332969633,
+      "atoms": 0.12068955554066735,
+      "h2": 0.13483587928767565,
+      "thermal": 0.11700752100470085,
+      "survival": 0.6760035509907035,
+      "half_expansion": {
+       "r_R": 2.4757526252852653,
+       "need": 0.04305769425112678,
+       "gross": 0.03806772435226736,
+       "atoms": 0.008805153169471534,
+       "h2": 0.00881373079841059,
+       "thermal": 0.008283967106172406,
+       "h2_fraction_of_expansion": 0.3000372831685665
+      },
+      "rise_5pct": {
+       "survival": 0.9939770041727607,
+       "need": 0.016850065379165564,
+       "gross": 0.004665880589021929,
+       "atoms": 0.000935464766748475
+      },
+      "heat_gap_max": 0.035832560049260886,
+      "gap_r_R": 2.930412894676911,
+      "half_absorbed_r_R": 5.651157351649866,
+      "closure": 1.2084222511532516e-10,
+      "curve_check": 6.565081811515938e-12
+     },
+     "gap_h2_w_m2": 0.036626530180081565,
+     "gap_h2_r_R": 2.9872884580125207
+    },
+    {
+     "base_R": 1.295700998553,
+     "sonic_R": 9.889622326523233,
+     "wind_k": 445.95175603524405,
+     "seconds": 11798948.977137202,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.027790934822338586,
+     "sonic_v": 453.6704826387794,
+     "sonic_pa": 1.0515085435882202e-07,
+     "kn_base": 3.739986177849121e-07,
+     "kn_sonic": 0.00915795747613984,
+     "path_sonic_m": 81932.56758084701,
+     "grid_difference_k": 0.0019979110729764216,
+     "energy": {
+      "heat": 0.010597527338553889,
+      "expansion": 0.0642240873130281,
+      "required": 0.07482161465158199
+     },
+     "short_ideal_w_m2": 0.10763118362494475,
+     "uv": {
+      "gross": 0.41747006679586035,
+      "atoms": 0.14162421153428575,
+      "h2": 0.15768127659565423,
+      "thermal": 0.13750326206461036,
+      "survival": 0.5956687985264235,
+      "half_expansion": {
+       "r_R": 2.3597296063637856,
+       "need": 0.04270957099506794,
+       "gross": 0.06358595064550722,
+       "atoms": 0.012983097423863884,
+       "h2": 0.012984722273920486,
+       "thermal": 0.012171422101779608,
+       "h2_fraction_of_expansion": 0.404356770712302
+      },
+      "rise_5pct": {
+       "survival": 0.9884001907833093,
+       "need": 0.013982665492470996,
+       "gross": 0.008774145277875487,
+       "atoms": 0.0015896628370192878
+      },
+      "heat_gap_max": 0.03286377100468076,
+      "gap_r_R": 3.0219411832627125,
+      "half_absorbed_r_R": 6.033570173605641,
+      "closure": 8.118739014406628e-11,
+      "curve_check": 8.08109135164159e-12
+     },
+     "earth": {
+      "gross": 0.4412262158910126,
+      "atoms": 0.14959951695024482,
+      "h2": 0.16655810960317385,
+      "thermal": 0.1452425121248937,
+      "survival": 0.5724952626007607,
+      "half_expansion": {
+       "r_R": 2.3597296063637856,
+       "need": 0.04270957099506794,
+       "gross": 0.06779278337459313,
+       "atoms": 0.013845839519023852,
+       "h2": 0.013847595850503549,
+       "thermal": 0.012980526043746918,
+       "h2_fraction_of_expansion": 0.4312274858188451
+      },
+      "rise_5pct": {
+       "survival": 0.987617945202274,
+       "need": 0.013982665492470996,
+       "gross": 0.009365999465144543,
+       "atoms": 0.0016970237419937839
+      },
+      "heat_gap_max": 0.031632442590777125,
+      "gap_r_R": 2.9586355886849325,
+      "half_absorbed_r_R": 5.992270017308861,
+      "closure": 1.8003598611926463e-11,
+      "curve_check": 8.237632798113736e-12
+     },
+     "gap_h2_w_m2": 0.03283379678925971,
+     "gap_h2_r_R": 3.0219411832627125
+    },
+    {
+     "base_R": 1.2118649187332624,
+     "sonic_R": 10.774800141939835,
+     "wind_k": 409.3156610740054,
+     "seconds": 84198958.75010307,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.0029159145886633615,
+     "sonic_v": 434.6360700466009,
+     "sonic_pa": 8.48670319997571e-08,
+     "kn_base": 4.039030910792358e-08,
+     "kn_sonic": 0.009030658143855959,
+     "path_sonic_m": 88025.16772288636,
+     "grid_difference_k": 0.0013690995793922411,
+     "energy": {
+      "heat": 0.008347926905130072,
+      "expansion": 0.06972616529786149,
+      "required": 0.07807409220299157
+     },
+     "short_ideal_w_m2": 0.1277606608395422,
+     "uv": {
+      "gross": 0.48992067776595843,
+      "atoms": 0.16263089519651763,
+      "h2": 0.18075009197163172,
+      "thermal": 0.15808695897805425,
+      "survival": 0.517881883397163,
+      "half_expansion": {
+       "r_R": 2.235285274428066,
+       "need": 0.04321100955406082,
+       "gross": 0.08366681793126815,
+       "atoms": 0.01604432853317746,
+       "h2": 0.01604466144228705,
+       "thermal": 0.015039357080254686,
+       "h2_fraction_of_expansion": 0.46021924119148827
+      },
+      "rise_5pct": {
+       "survival": 0.9952553188973994,
+       "need": 0.011969520331148578,
+       "gross": 0.003498468920072132,
+       "atoms": 0.000559793168401315
+      },
+      "heat_gap_max": 0.03150235299538871,
+      "gap_r_R": 3.081321983192705,
+      "half_absorbed_r_R": 6.275125866224785,
+      "closure": 6.867417745581861e-11,
+      "curve_check": 8.045009103341272e-12
+     },
+     "earth": {
+      "gross": 0.5163784270175287,
+      "atoms": 0.17123748411798273,
+      "h2": 0.19030083102876053,
+      "thermal": 0.166444971732561,
+      "survival": 0.4914759680692295,
+      "half_expansion": {
+       "r_R": 2.235285274428066,
+       "need": 0.04321100955406082,
+       "gross": 0.08920390339381765,
+       "atoms": 0.017109398853321533,
+       "h2": 0.017109759676958512,
+       "thermal": 0.0160379669786221,
+       "h2_fraction_of_expansion": 0.4907701320979793
+      },
+      "rise_5pct": {
+       "survival": 0.9949317344771654,
+       "need": 0.011969520331148578,
+       "gross": 0.0037371096529100183,
+       "atoms": 0.000598017968366775
+      },
+      "heat_gap_max": 0.02998546139139509,
+      "gap_r_R": 3.0119803507789813,
+      "half_absorbed_r_R": 6.215007730705731,
+      "closure": 1.918704084502565e-11,
+      "curve_check": 7.888911746078975e-12
+     },
+     "gap_h2_w_m2": 0.03148187468318861,
+     "gap_h2_r_R": 3.0119803507789813
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.415870958271471e+17,
+     "required_R": 4.626887601393873,
+     "max_under_base": 0.08955892785744533
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0216272054452419e+18,
+     "required_R": 1.7224814823646262,
+     "max_under_base": 0.6462159327102392
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.6383717626968532e+18,
+     "required_R": 1.3601742828570524,
+     "max_under_base": 1.036329035791337
+    }
+   ]
+  },
+  {
+   "g": 1.5,
+   "k": 275.0,
+   "over": "liquid",
+   "surface_pa": 698.4358600895754,
+   "radius_m": 2713935.3024537438,
+   "earth_masses": 0.027717398377597686,
+   "gm": 11048167238857.041,
+   "limit_kg_s": 2098169.357978992,
+   "j_kg_m2_s": 2.266896519215241e-08,
+   "wind_over_limit": {
+    "printed": 0.0011713992292980192,
+    "transition": 0.7804093186714696,
+    "figure": 2.3109015695567896,
+    "fast": 9.12840845651841
+   },
+   "reference": {
+    "au": 1.0276103496231834,
+    "emitted_w_m2": 261.03285068953784,
+    "sw_factor": 1.0132383052114846,
+    "escape_w_m2": 0.14887162289143277,
+    "real_density_au": 1.0276122164205421,
+    "delta_flux_fraction": -3.633268723768346e-06
+   },
+   "paths": [
+    {
+     "base_R": 1.392605728514665,
+     "sonic_R": 8.828359992721701,
+     "wind_k": 499.5598782417501,
+     "seconds": 1784709.5151665166,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.2694983190206036,
+     "sonic_v": 480.16484453452097,
+     "sonic_pa": 1.39656768080026e-07,
+     "kn_base": 3.494309376083245e-06,
+     "kn_sonic": 0.009338708007054183,
+     "path_sonic_m": 74583.89608658079,
+     "grid_difference_k": 0.005276302550328182,
+     "energy": {
+      "heat": 0.013523783007604356,
+      "expansion": 0.05842675860664035,
+      "required": 0.0719505416142447
+     },
+     "short_ideal_w_m2": 0.0866170832968017,
+     "uv": {
+      "gross": 0.3311794840364415,
+      "atoms": 0.11627225777521263,
+      "h2": 0.129899633141926,
+      "thermal": 0.11274681386094447,
+      "survival": 0.6878500063392293,
+      "half_expansion": {
+       "r_R": 2.49032673840317,
+       "need": 0.04273716231092453,
+       "gross": 0.03659313672757511,
+       "atoms": 0.008456123230862717,
+       "h2": 0.008464251685065748,
+       "thermal": 0.007958052477549092,
+       "h2_fraction_of_expansion": 0.28973887605340354
+      },
+      "rise_5pct": {
+       "survival": 0.9941943603231342,
+       "need": 0.016673521339442575,
+       "gross": 0.004496804542431548,
+       "atoms": 0.0009010109209853342
+      },
+      "heat_gap_max": 0.03601516768663411,
+      "gap_r_R": 2.948911533946517,
+      "half_absorbed_r_R": 5.7029013835309135,
+      "closure": 8.008427254679873e-11,
+      "curve_check": 7.65831842386433e-12
+     },
+     "earth": {
+      "gross": 0.34789020015445227,
+      "atoms": 0.12211991077255573,
+      "h2": 0.13643551824297726,
+      "thermal": 0.11841626064556329,
+      "survival": 0.6720705512666468,
+      "half_expansion": {
+       "r_R": 2.49032673840317,
+       "need": 0.04273716231092453,
+       "gross": 0.03865911008615723,
+       "atoms": 0.008936345823368115,
+       "h2": 0.008945000204621701,
+       "thermal": 0.008410208288673959,
+       "h2_fraction_of_expansion": 0.30619532618073664
+      },
+      "rise_5pct": {
+       "survival": 0.993868130792981,
+       "need": 0.016673521339442575,
+       "gross": 0.004749534890335042,
+       "atoms": 0.0009516870355566795
+      },
+      "heat_gap_max": 0.035290849002826696,
+      "gap_r_R": 2.948911533946517,
+      "half_absorbed_r_R": 5.682112046855277,
+      "closure": 1.216871048370649e-11,
+      "curve_check": 9.586331728428377e-12
+     },
+     "seed_error": 1.0601053368475277e-10,
+     "sensitivity": {
+      "fine": {
+       "gross": 0.33114158879881805,
+       "atoms": 0.11625976777799371,
+       "h2": 0.12988573165098422,
+       "thermal": 0.11273474475764537,
+       "survival": 0.6878874164791245,
+       "half_expansion": {
+        "r_R": 2.4902296439494913,
+        "need": 0.04273716231092453,
+        "gross": 0.03657520876400622,
+        "atoms": 0.008451381166864811,
+        "h2": 0.008459481711736256,
+        "thermal": 0.007953542569734073,
+        "h2_fraction_of_expansion": 0.28957559561672536
+       },
+       "rise_5pct": {
+        "survival": 0.9941816166157381,
+        "need": 0.01667894313808672,
+        "gross": 0.004506273777089132,
+        "atoms": 0.000902587223496688
+       },
+       "heat_gap_max": 0.03602327057900104,
+       "gap_r_R": 2.977413118376637,
+       "half_absorbed_r_R": 5.703214129855386,
+       "closure": 7.993128381400538e-11,
+       "curve_check": 7.2664096961716496e-12
+      },
+      "screen": {
+       "gross": 0.2564095822498317,
+       "atoms": 0.0872515707634193,
+       "h2": 0.095165435581848,
+       "thermal": 0.08441921862995981,
+       "survival": 0.7471498519059588,
+       "half_expansion": {
+        "r_R": 2.49032673840317,
+        "need": 0.04273716231092453,
+        "gross": 0.036253522549743636,
+        "atoms": 0.008354182878171917,
+        "h2": 0.008361636627725688,
+        "thermal": 0.007860287507857278,
+        "h2_fraction_of_expansion": 0.28622627122002847
+       },
+       "rise_5pct": {
+        "survival": 0.9941962893376445,
+        "need": 0.016673521339442575,
+        "gross": 0.0044952664918983904,
+        "atoms": 0.000900667631100941
+       },
+       "heat_gap_max": 0.03653682912772159,
+       "gap_r_R": 3.0645813746867647,
+       "half_absorbed_r_R": 5.457155600521718,
+       "closure": 8.343858937109871e-11,
+       "curve_check": 7.139422386615024e-11
+      },
+      "quiet": {
+       "gross": 0.2928769631830341,
+       "atoms": 0.09834500680743202,
+       "h2": 0.10930807767705217,
+       "thermal": 0.09510499204007167,
+       "survival": 0.712826767056598,
+       "half_expansion": {
+        "r_R": 2.49032673840317,
+        "need": 0.04273716231092453,
+        "gross": 0.03634168947548208,
+        "atoms": 0.008292296422957032,
+        "h2": 0.008298938722559305,
+        "thermal": 0.007795528149958407,
+        "h2_fraction_of_expansion": 0.28408006606808783
+       },
+       "rise_5pct": {
+        "survival": 0.9941944354454779,
+        "need": 0.016673521339442575,
+        "gross": 0.004496744514843823,
+        "atoms": 0.0009009974791249256
+       },
+       "heat_gap_max": 0.03663137616289189,
+       "gap_r_R": 3.0645813746867647,
+       "half_absorbed_r_R": 5.638404691125242,
+       "closure": 2.541944432721266e-11,
+       "curve_check": 5.8479887599105496e-12
+      },
+      "maximum": {
+       "gross": 0.37567892527200797,
+       "atoms": 0.13732696172405673,
+       "h2": 0.1539865374279487,
+       "thermal": 0.1334780797931503,
+       "survival": 0.6593335571662421,
+       "half_expansion": {
+        "r_R": 2.49032673840317,
+        "need": 0.04273716231092453,
+        "gross": 0.036902246782121145,
+        "atoms": 0.008661586015554428,
+        "h2": 0.008671460626870148,
+        "thermal": 0.0081619987878648,
+        "h2_fraction_of_expansion": 0.2968318227355715
+       },
+       "rise_5pct": {
+        "survival": 0.9941942721315963,
+        "need": 0.016673521339442575,
+        "gross": 0.004496875013020178,
+        "atoms": 0.0009010267015579199
+       },
+       "heat_gap_max": 0.03539077824252304,
+       "gap_r_R": 2.892724256143275,
+       "half_absorbed_r_R": 5.741471364545563,
+       "closure": 2.5227153699347582e-11,
+       "curve_check": 6.167177879490282e-12
+      },
+      "hot": {
+       "gross": 0.33031654089856355,
+       "atoms": 0.11573233700635445,
+       "h2": 0.12935773285968544,
+       "thermal": 0.11221257210799727,
+       "survival": 0.688368074443464,
+       "half_expansion": {
+        "r_R": 2.49032673840317,
+        "need": 0.04273716231092453,
+        "gross": 0.03696973057827864,
+        "atoms": 0.008576820170794731,
+        "h2": 0.008584967091839825,
+        "thermal": 0.00807421668283284,
+        "h2_fraction_of_expansion": 0.2938710719736597
+       },
+       "rise_5pct": {
+        "survival": 0.994276543119217,
+        "need": 0.016673521339442575,
+        "gross": 0.004430300442761936,
+        "atoms": 0.0008854077370376475
+       },
+       "heat_gap_max": 0.03572595254814007,
+       "gap_r_R": 2.948911533946517,
+       "half_absorbed_r_R": 5.680986362567588,
+       "closure": 7.146583325123856e-11,
+       "curve_check": 8.650635763274295e-12
+      }
+     },
+     "gap_h2_w_m2": 0.03596679800289097,
+     "gap_h2_r_R": 2.948911533946517
+    },
+    {
+     "base_R": 1.3026553013192563,
+     "sonic_R": 9.953124134060841,
+     "wind_k": 443.10654460199174,
+     "seconds": 12047480.269994048,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.027319579237554594,
+     "sonic_v": 452.22093808976035,
+     "sonic_pa": 1.034816919796165e-07,
+     "kn_base": 3.6843572720124163e-07,
+     "kn_sonic": 0.009148073705864406,
+     "path_sonic_m": 82369.66718020021,
+     "grid_difference_k": 0.003914870620747024,
+     "energy": {
+      "heat": 0.010473400539314885,
+      "expansion": 0.0638885123263168,
+      "required": 0.07436191286563168
+     },
+     "short_ideal_w_m2": 0.11009366473753385,
+     "uv": {
+      "gross": 0.4253906299447658,
+      "atoms": 0.14426039898253934,
+      "h2": 0.16061576039863754,
+      "thermal": 0.1400842256000132,
+      "survival": 0.587899531769308,
+      "half_expansion": {
+       "r_R": 2.372613763515556,
+       "need": 0.042417656702473286,
+       "gross": 0.06510043650662917,
+       "atoms": 0.013288178113782625,
+       "h2": 0.013289836936288857,
+       "thermal": 0.01246179996169418,
+       "h2_fraction_of_expansion": 0.41603213010845264
+      },
+      "rise_5pct": {
+       "survival": 0.9881389256187062,
+       "need": 0.013840474561553955,
+       "gross": 0.008970842369840205,
+       "atoms": 0.001624542182464674
+      },
+      "heat_gap_max": 0.03209334272747989,
+      "gap_r_R": 3.0394871158774746,
+      "half_absorbed_r_R": 6.053991494283338,
+      "closure": 1.021289719460583e-10,
+      "curve_check": 8.434808407287164e-12
+     },
+     "earth": {
+      "gross": 0.44573710410337397,
+      "atoms": 0.15108636469320014,
+      "h2": 0.1682129128924514,
+      "thermal": 0.14670907548762613,
+      "survival": 0.5680421789523381,
+      "half_expansion": {
+       "r_R": 2.372613763515556,
+       "need": 0.042417656702473286,
+       "gross": 0.06873138683655165,
+       "atoms": 0.014032627724767675,
+       "h2": 0.014034400004526519,
+       "thermal": 0.013160212651309643,
+       "h2_fraction_of_expansion": 0.43934032875407875
+      },
+      "rise_5pct": {
+       "survival": 0.9874643778373254,
+       "need": 0.013840474561553955,
+       "gross": 0.009481160799303097,
+       "atoms": 0.0017170712672653875
+      },
+      "heat_gap_max": 0.031046406400509555,
+      "gap_r_R": 2.9757814821843804,
+      "half_absorbed_r_R": 6.0179981298631775,
+      "closure": 2.0585311233389803e-11,
+      "curve_check": 8.003153695312903e-12
+     },
+     "seed_error": 1.3820444788592567e-10,
+     "sensitivity": {
+      "fine": {
+       "gross": 0.42532928086789745,
+       "atoms": 0.14424187609846706,
+       "h2": 0.1605954019119925,
+       "thermal": 0.1400663511613784,
+       "survival": 0.5879639790803505,
+       "half_expansion": {
+        "r_R": 2.3724523550311902,
+        "need": 0.042417656702473286,
+        "gross": 0.06506863507430562,
+        "atoms": 0.013280824532418084,
+        "h2": 0.013282471036074061,
+        "thermal": 0.012454835761162469,
+        "h2_fraction_of_expansion": 0.41580154404699693
+       },
+       "rise_5pct": {
+        "survival": 0.98813357904252,
+        "need": 0.013845037768432572,
+        "gross": 0.008974117999979832,
+        "atoms": 0.0016245063458369862
+       },
+       "heat_gap_max": 0.03210711657571555,
+       "gap_r_R": 3.0074656232060604,
+       "half_absorbed_r_R": 6.054488281986044,
+       "closure": 1.0185641219351282e-10,
+       "curve_check": 8.118394845268995e-12
+      },
+      "screen": {
+       "gross": 0.35133627648110066,
+       "atoms": 0.1154745373647651,
+       "h2": 0.12604460755183344,
+       "thermal": 0.11191137441897069,
+       "survival": 0.6461881164965317,
+       "half_expansion": {
+        "r_R": 2.372613763515556,
+        "need": 0.042417656702473286,
+        "gross": 0.0649997520612618,
+        "atoms": 0.013261031198893096,
+        "h2": 0.01326263925206744,
+        "thermal": 0.012435823139434898,
+        "h2_fraction_of_expansion": 0.4151807193232867
+       },
+       "rise_5pct": {
+        "survival": 0.9881397072011263,
+        "need": 0.013840474561553955,
+        "gross": 0.00897024250766357,
+        "atoms": 0.0016244264028336013
+       },
+       "heat_gap_max": 0.03236455768125544,
+       "gap_r_R": 3.0394871158774746,
+       "half_absorbed_r_R": 5.808225171504575,
+       "closure": 2.166511414714023e-11,
+       "curve_check": 3.3792524334330665e-11
+      },
+      "quiet": {
+       "gross": 0.3805173718781198,
+       "atoms": 0.12319802196673887,
+       "h2": 0.13639621312665584,
+       "thermal": 0.11932033323258581,
+       "survival": 0.6169526182014436,
+       "half_expansion": {
+        "r_R": 2.372613763515556,
+        "need": 0.042417656702473286,
+        "gross": 0.06502164934605925,
+        "atoms": 0.013233979993988676,
+        "h2": 0.013235335424284558,
+        "thermal": 0.012407933599135636,
+        "h2_fraction_of_expansion": 0.41432598576356866
+       },
+       "rise_5pct": {
+        "survival": 0.9881389720112487,
+        "need": 0.013840474561553955,
+        "gross": 0.008970806765870212,
+        "atoms": 0.001624535312278254
+       },
+       "heat_gap_max": 0.03253947066821648,
+       "gap_r_R": 3.104556561997165,
+       "half_absorbed_r_R": 5.9617995804854,
+       "closure": 3.040634410922394e-11,
+       "curve_check": 7.585154726541532e-12
+      },
+      "maximum": {
+       "gross": 0.47712356469193146,
+       "atoms": 0.16881579712401862,
+       "h2": 0.18873572444393338,
+       "thermal": 0.1643043463386934,
+       "survival": 0.5550094584732913,
+       "half_expansion": {
+        "r_R": 2.372613763515556,
+        "need": 0.042417656702473286,
+        "gross": 0.06519803783597834,
+        "atoms": 0.013356708815934853,
+        "h2": 0.013358723162493662,
+        "thermal": 0.012529945086220743,
+        "h2_fraction_of_expansion": 0.41818858120416647
+       },
+       "rise_5pct": {
+        "survival": 0.9881388710483817,
+        "need": 0.013840474561553955,
+        "gross": 0.008970884249844708,
+        "atoms": 0.001624550263677334
+       },
+       "heat_gap_max": 0.03163182982678465,
+       "gap_r_R": 2.9134110763141114,
+       "half_absorbed_r_R": 6.108667428100454,
+       "closure": 4.318323476582009e-11,
+       "curve_check": 1.3019252342871823e-11
+      },
+      "hot": {
+       "gross": 0.4241398870895795,
+       "atoms": 0.14357006212945161,
+       "h2": 0.1599245000112322,
+       "thermal": 0.13940280161035207,
+       "survival": 0.5888038149189687,
+       "half_expansion": {
+        "r_R": 2.372613763515556,
+        "need": 0.042417656702473286,
+        "gross": 0.06491646195462226,
+        "atoms": 0.013268496147666965,
+        "h2": 0.0132701563645962,
+        "thermal": 0.012444739530719253,
+        "h2_fraction_of_expansion": 0.41541603901551455
+       },
+       "rise_5pct": {
+        "survival": 0.9881595231424395,
+        "need": 0.013840474561553955,
+        "gross": 0.008954479107962052,
+        "atoms": 0.0016209362465755138
+       },
+       "heat_gap_max": 0.03188644133953814,
+       "gap_r_R": 2.9757814821843804,
+       "half_absorbed_r_R": 6.029170736081348,
+       "closure": 9.036205117496365e-11,
+       "curve_check": 8.55071569105803e-12
+      }
+     },
+     "gap_h2_w_m2": 0.032065357667030295,
+     "gap_h2_r_R": 2.9757814821843804
+    },
+    {
+     "base_R": 1.217946291722297,
+     "sonic_R": 10.837737015111802,
+     "wind_k": 406.9386844217399,
+     "seconds": 85874698.68647167,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.0028701035511465413,
+     "sonic_v": 433.37222389731517,
+     "sonic_pa": 8.36402941627528e-08,
+     "kn_base": 3.983564920510436e-08,
+     "kn_sonic": 0.009022495309711451,
+     "path_sonic_m": 88459.30214517217,
+     "grid_difference_k": 0.0029716144254621213,
+     "energy": {
+      "heat": 0.008245233871537028,
+      "expansion": 0.06938324213073176,
+      "required": 0.07762847600226878
+     },
+     "short_ideal_w_m2": 0.13053311563344602,
+     "uv": {
+      "gross": 0.4982377734319882,
+      "atoms": 0.16532957827705702,
+      "h2": 0.18374700720321369,
+      "thermal": 0.1607317033449319,
+      "survival": 0.5095735596420191,
+      "half_expansion": {
+       "r_R": 2.246652096522122,
+       "need": 0.042936854936902906,
+       "gross": 0.08542935805282827,
+       "atoms": 0.016380911309407047,
+       "h2": 0.016381251254033193,
+       "thermal": 0.015360108599713724,
+       "h2_fraction_of_expansion": 0.4721961889058939
+      },
+      "rise_5pct": {
+       "survival": 0.9951918462708951,
+       "need": 0.011848762120464575,
+       "gross": 0.0035449364135384407,
+       "atoms": 0.0005669481212838637
+      },
+      "heat_gap_max": 0.030694000001644888,
+      "gap_r_R": 3.028127567763238,
+      "half_absorbed_r_R": 6.288889041819931,
+      "closure": 8.714018395750145e-11,
+      "curve_check": 9.672262990534364e-12
+     },
+     "earth": {
+      "gross": 0.520831759070527,
+      "atoms": 0.17267211371113383,
+      "h2": 0.1918940726894246,
+      "thermal": 0.16786294329066,
+      "survival": 0.48700790509384645,
+      "half_expansion": {
+       "r_R": 2.246652096522122,
+       "need": 0.042936854936902906,
+       "gross": 0.09019571941349612,
+       "atoms": 0.017297686903032534,
+       "h2": 0.017298050940447462,
+       "thermal": 0.016219972812496354,
+       "h2_fraction_of_expansion": 0.4986233104487828
+      },
+      "rise_5pct": {
+       "survival": 0.9949153320205367,
+       "need": 0.011848762120464575,
+       "gross": 0.0037488441482854996,
+       "atoms": 0.0005995934034134088
+      },
+      "heat_gap_max": 0.02939073324586562,
+      "gap_r_R": 3.028127567763238,
+      "half_absorbed_r_R": 6.236674493089903,
+      "closure": 2.1881552125790904e-11,
+      "curve_check": 7.712053218256187e-12
+     },
+     "seed_error": 1.4302403705812594e-10,
+     "sensitivity": {
+      "fine": {
+       "gross": 0.4981446200686836,
+       "atoms": 0.16530514150100573,
+       "h2": 0.1837206574167728,
+       "thermal": 0.16070824861141014,
+       "survival": 0.5096796011150778,
+       "half_expansion": {
+        "r_R": 2.2465877138026493,
+        "need": 0.042936854936902906,
+        "gross": 0.08537081760599362,
+        "atoms": 0.01636931185623988,
+        "h2": 0.016369650312956608,
+        "thermal": 0.015349203015227061,
+        "h2_fraction_of_expansion": 0.47186178709011456
+       },
+       "rise_5pct": {
+        "survival": 0.9952306709029491,
+        "need": 0.011851400768281343,
+        "gross": 0.0035157726655815416,
+        "atoms": 0.0005618308797870637
+       },
+       "heat_gap_max": 0.03070916734121164,
+       "gap_r_R": 3.0627989699847658,
+       "half_absorbed_r_R": 6.289757450607111,
+       "closure": 8.678824325869527e-11,
+       "curve_check": 7.60536078558971e-12
+      },
+      "screen": {
+       "gross": 0.4283052673812583,
+       "atoms": 0.13811111504740517,
+       "h2": 0.15096627764035164,
+       "thermal": 0.13404625236475692,
+       "survival": 0.5642656493043278,
+       "half_expansion": {
+        "r_R": 2.246652096522122,
+        "need": 0.042936854936902906,
+        "gross": 0.08539367159951294,
+        "atoms": 0.016372224961592654,
+        "h2": 0.016372561280043104,
+        "thermal": 0.0153518211630207,
+        "h2_fraction_of_expansion": 0.47194569689303245
+       },
+       "rise_5pct": {
+        "survival": 0.9951919299119634,
+        "need": 0.011848762120464575,
+        "gross": 0.0035448742618845834,
+        "atoms": 0.0005669377737394727
+       },
+       "heat_gap_max": 0.03085616986315136,
+       "gap_r_R": 3.097867352222863,
+       "half_absorbed_r_R": 6.0678478204419894,
+       "closure": 2.7640889577185135e-11,
+       "curve_check": 1.6755707932247788e-11
+      },
+      "quiet": {
+       "gross": 0.44883717421986646,
+       "atoms": 0.14206464610338024,
+       "h2": 0.1569733103891493,
+       "thermal": 0.13776880277637749,
+       "survival": 0.5413215905567419,
+       "half_expansion": {
+        "r_R": 2.246652096522122,
+        "need": 0.042936854936902906,
+        "gross": 0.08541507411635864,
+        "atoms": 0.0163715521640809,
+        "h2": 0.016371830077969034,
+        "thermal": 0.015350813352627144,
+        "h2_fraction_of_expansion": 0.4719246196976863
+       },
+       "rise_5pct": {
+        "survival": 0.9951918532022442,
+        "need": 0.011848762120464575,
+        "gross": 0.0035449312631598,
+        "atoms": 0.0005669472639203673
+       },
+       "heat_gap_max": 0.031035212606047975,
+       "gap_r_R": 3.097867352222863,
+       "half_absorbed_r_R": 6.182589421556316,
+       "closure": 2.4349411376078933e-11,
+       "curve_check": 6.870171098682931e-12
+      },
+      "maximum": {
+       "gross": 0.554739459982907,
+       "atoms": 0.19225101971198805,
+       "h2": 0.21459713163957567,
+       "thermal": 0.18731699646122196,
+       "survival": 0.4739513863940733,
+       "half_expansion": {
+        "r_R": 2.246652096522122,
+        "need": 0.042936854936902906,
+        "gross": 0.08544706326226748,
+        "atoms": 0.016392784362344426,
+        "h2": 0.016393196851439754,
+        "thermal": 0.015371906974831177,
+        "h2_fraction_of_expansion": 0.4725405255796991
+       },
+       "rise_5pct": {
+        "survival": 0.9951918381044694,
+        "need": 0.011848762120464575,
+        "gross": 0.0035449424816468883,
+        "atoms": 0.000566949131417579
+       },
+       "heat_gap_max": 0.030331044583029293,
+       "gap_r_R": 2.9599577787177056,
+       "half_absorbed_r_R": 6.348956491318427,
+       "closure": 4.6473602743901665e-11,
+       "curve_check": 7.76112507594462e-12
+      },
+      "hot": {
+       "gross": 0.4967890043907982,
+       "atoms": 0.16454693138766063,
+       "h2": 0.18296399185846512,
+       "thermal": 0.15995888350879656,
+       "survival": 0.5106500928895431,
+       "half_expansion": {
+        "r_R": 2.246652096522122,
+        "need": 0.042936854936902906,
+        "gross": 0.08496400185719077,
+        "atoms": 0.01628021059588574,
+        "h2": 0.016280550476967807,
+        "thermal": 0.015264799423814876,
+        "h2_fraction_of_expansion": 0.4692934483024598
+       },
+       "rise_5pct": {
+        "survival": 0.9951919917756136,
+        "need": 0.011848762120464575,
+        "gross": 0.003544828329828063,
+        "atoms": 0.0005669301576845172
+       },
+       "heat_gap_max": 0.03053168181393512,
+       "gap_r_R": 3.028127567763238,
+       "half_absorbed_r_R": 6.261323136768666,
+       "closure": 7.665490464603408e-11,
+       "curve_check": 9.348410934251206e-12
+      }
+     },
+     "gap_h2_w_m2": 0.030677403991622016,
+     "gap_h2_r_R": 3.028127567763238
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.429843344874641e+17,
+     "required_R": 4.604225197435858,
+     "max_under_base": 0.09148359868842555
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0317090354279854e+18,
+     "required_R": 1.7140448021323709,
+     "max_under_base": 0.6601034700664459
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.6545398771245018e+18,
+     "required_R": 1.3535121761220361,
+     "max_under_base": 1.0586003192267566
+    }
+   ]
+  },
+  {
+   "g": 1.5,
+   "k": 280.0,
+   "over": "liquid",
+   "surface_pa": 991.7589280820345,
+   "radius_m": 2713935.3024537438,
+   "earth_masses": 0.027717398377597686,
+   "gm": 11048167238857.041,
+   "limit_kg_s": 2098169.357978992,
+   "j_kg_m2_s": 2.266896519215241e-08,
+   "wind_over_limit": {
+    "printed": 0.0028194868984860156,
+    "transition": 1.6617483695337931,
+    "figure": 4.820136855822727,
+    "fast": 18.547551807466803
+   },
+   "reference": {
+    "au": 1.0158704548501016,
+    "emitted_w_m2": 267.957037605564,
+    "sw_factor": 1.0164698430462724,
+    "escape_w_m2": 0.1486084427303697
+   },
+   "paths": [
+    {
+     "base_R": 1.4143175260036955,
+     "sonic_R": 9.000052679177525,
+     "wind_k": 490.0298476298951,
+     "seconds": 1892761.6697219815,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.25630291857057014,
+     "sonic_v": 475.5627733912361,
+     "sonic_pa": 1.3309123155383956e-07,
+     "kn_base": 3.3442001248895706e-06,
+     "kn_sonic": 0.009307600001302804,
+     "path_sonic_m": 75781.11623657466,
+     "grid_difference_k": 0.0036913825924216326,
+     "energy": {
+      "heat": 0.013102009867162626,
+      "expansion": 0.0575590308184527,
+      "required": 0.07066104068561532
+     },
+     "short_ideal_w_m2": 0.09211150329992951,
+     "uv": {
+      "gross": 0.3492542217635811,
+      "atoms": 0.1225522990783896,
+      "h2": 0.136921237068642,
+      "thermal": 0.11889530814580879,
+      "survival": 0.67070212922824,
+      "half_expansion": {
+       "r_R": 2.5301573165687095,
+       "need": 0.04188152527638898,
+       "gross": 0.03904510518163719,
+       "atoms": 0.009008646557889608,
+       "h2": 0.009017194855781674,
+       "thermal": 0.008485745318297027,
+       "h2_fraction_of_expansion": 0.31331989880868094
+      },
+      "rise_5pct": {
+       "survival": 0.9937642238990146,
+       "need": 0.01620336407926898,
+       "gross": 0.004828106290341961,
+       "atoms": 0.0009659024894977072
+      },
+      "heat_gap_max": 0.034272394435415104,
+      "gap_r_R": 2.9422355069687796,
+      "half_absorbed_r_R": 5.779026521147153,
+      "closure": 1.2474798971595646e-11,
+      "curve_check": 2.6121327323380683e-12
+     },
+     "earth": {
+      "gross": 0.35926943604433015,
+      "atoms": 0.1260539828106446,
+      "h2": 0.14083504612322342,
+      "thermal": 0.12229191194682343,
+      "survival": 0.6612393761453392,
+      "half_expansion": {
+       "r_R": 2.5301573165687095,
+       "need": 0.04188152527638898,
+       "gross": 0.04030506348729891,
+       "atoms": 0.009301122357697766,
+       "h2": 0.009309988504311403,
+       "thermal": 0.008761380535221026,
+       "h2_fraction_of_expansion": 0.32349358117846344
+      },
+      "rise_5pct": {
+       "survival": 0.9935639500777044,
+       "need": 0.01620336407926898,
+       "gross": 0.004983199865471584,
+       "atoms": 0.0009969540356211922
+      },
+      "heat_gap_max": 0.033851407318259544,
+      "gap_r_R": 2.9422355069687796,
+      "half_absorbed_r_R": 5.766036786791321,
+      "closure": 1.752598066673272e-11,
+      "curve_check": 6.686873277317318e-12
+     },
+     "gap_h2_w_m2": 0.034229890486543416,
+     "gap_h2_r_R": 2.9422355069687796
+    },
+    {
+     "base_R": 1.3216337766477109,
+     "sonic_R": 10.126692915934013,
+     "wind_k": 435.51181808810856,
+     "seconds": 12745667.447600089,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.026085703296678284,
+     "sonic_v": 448.32871571841446,
+     "sonic_pa": 9.910440788661021e-08,
+     "kn_base": 3.5382412553855536e-07,
+     "kn_sonic": 0.009121635337285583,
+     "path_sonic_m": 83563.87720916956,
+     "grid_difference_k": 0.002657573094666077,
+     "energy": {
+      "heat": 0.010142542503798917,
+      "expansion": 0.06299041302332,
+      "required": 0.0731329555271189
+     },
+     "short_ideal_w_m2": 0.11661624371082435,
+     "uv": {
+      "gross": 0.44599423978425184,
+      "atoms": 0.1511026040885673,
+      "h2": 0.16823110706543715,
+      "thermal": 0.14678862103384277,
+      "survival": 0.5676578207944176,
+      "half_expansion": {
+       "r_R": 2.4077773363265265,
+       "need": 0.041637749015458914,
+       "gross": 0.0691260438208435,
+       "atoms": 0.01409797969882427,
+       "h2": 0.014099727271539597,
+       "thermal": 0.01323366899106718,
+       "h2_fraction_of_expansion": 0.44767851470729897
+      },
+      "rise_5pct": {
+       "survival": 0.9874505875982126,
+       "need": 0.013461286558608935,
+       "gross": 0.009488797799631018,
+       "atoms": 0.0017161671158457791
+      },
+      "heat_gap_max": 0.030088702551435177,
+      "gap_r_R": 3.02260197629643,
+      "half_absorbed_r_R": 6.109630691154854,
+      "closure": 2.0355162000385008e-11,
+      "curve_check": 8.519962513275914e-12
+     },
+     "earth": {
+      "gross": 0.4580824746450625,
+      "atoms": 0.15515035402224722,
+      "h2": 0.17273542253522395,
+      "thermal": 0.15071856565603722,
+      "survival": 0.5558437693201932,
+      "half_expansion": {
+       "r_R": 2.4077773363265265,
+       "need": 0.041637749015458914,
+       "gross": 0.07132905975685859,
+       "atoms": 0.014549352106148526,
+       "h2": 0.014551168474854388,
+       "thermal": 0.013657529579816953,
+       "h2_fraction_of_expansion": 0.4620121626910853
+      },
+      "rise_5pct": {
+       "survival": 0.9870423799645855,
+       "need": 0.013461286558608935,
+       "gross": 0.00979753787195678,
+       "atoms": 0.001772078842357294
+      },
+      "heat_gap_max": 0.029468455971149315,
+      "gap_r_R": 2.959163182977691,
+      "half_absorbed_r_R": 6.087206152360568,
+      "closure": 2.955735656229308e-11,
+      "curve_check": 1.582722841675377e-11
+     },
+     "gap_h2_w_m2": 0.030062208261319032,
+     "gap_h2_r_R": 3.02260197629643
+    },
+    {
+     "base_R": 1.2345210543581313,
+     "sonic_R": 11.00948883707763,
+     "wind_k": 400.59030063098413,
+     "seconds": 90568673.75305918,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.0027499721253039827,
+     "sonic_v": 429.9785582216204,
+     "sonic_pa": 8.041631791496943e-08,
+     "kn_base": 3.837720540866331e-08,
+     "kn_sonic": 0.009000841480039668,
+     "path_sonic_m": 89645.50212278462,
+     "grid_difference_k": 0.0019236369676605136,
+     "energy": {
+      "heat": 0.007971273251673069,
+      "expansion": 0.06846558351358839,
+      "required": 0.07643685676526146
+     },
+     "short_ideal_w_m2": 0.13783454539888615,
+     "uv": {
+      "gross": 0.5196424382614409,
+      "atoms": 0.17225698363117709,
+      "h2": 0.19143806137318525,
+      "thermal": 0.16752641834328658,
+      "survival": 0.48815300601950085,
+      "half_expansion": {
+       "r_R": 2.277634318931847,
+       "need": 0.04220406500846727,
+       "gross": 0.09005598132807147,
+       "atoms": 0.017264024503382953,
+       "h2": 0.017264382804754935,
+       "thermal": 0.016203020209332848,
+       "h2_fraction_of_expansion": 0.5043229581568809
+      },
+      "rise_5pct": {
+       "survival": 0.995034528364629,
+       "need": 0.011526468290290238,
+       "gross": 0.0036600011638695594,
+       "atoms": 0.0005845761195023057
+      },
+      "heat_gap_max": 0.028566828438939706,
+      "gap_r_R": 3.0029295384758585,
+      "half_absorbed_r_R": 6.32688741508358,
+      "closure": 2.0773049946853916e-11,
+      "curve_check": 5.271894032432556e-12
+     },
+     "earth": {
+      "gross": 0.5329602872770212,
+      "atoms": 0.17657322140586137,
+      "h2": 0.19622560740070716,
+      "thermal": 0.17171965213327267,
+      "survival": 0.474825614265437,
+      "half_expansion": {
+       "r_R": 2.277634318931847,
+       "need": 0.04220406500846727,
+       "gross": 0.09292714495920194,
+       "atoms": 0.017816200896959546,
+       "h2": 0.01781657381324434,
+       "thermal": 0.01672139562746537,
+       "h2_fraction_of_expansion": 0.5204534278075137
+      },
+      "rise_5pct": {
+       "survival": 0.9948712397806705,
+       "need": 0.011526468290290238,
+       "gross": 0.0037803835238586505,
+       "atoms": 0.0006038237157787326
+      },
+      "heat_gap_max": 0.027805200627740764,
+      "gap_r_R": 3.0029295384758585,
+      "half_absorbed_r_R": 6.294577125156103,
+      "closure": 3.119149383223885e-11,
+      "curve_check": 1.1526779530868225e-11
+     },
+     "gap_h2_w_m2": 0.02855309236104632,
+     "gap_h2_r_R": 3.0029295384758585
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.463082238968337e+17,
+     "required_R": 4.551624404392767,
+     "max_under_base": 0.09655194160454758
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0556926889429142e+18,
+     "required_R": 1.694462763453254,
+     "max_under_base": 0.6966742958142763
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.693002185563165e+18,
+     "required_R": 1.3380490285120645,
+     "max_under_base": 1.1172485305551147
+    }
+   ]
+  },
+  {
+   "g": 1.6,
+   "k": 273.0,
+   "over": "ice",
+   "surface_pa": 603.6457391433715,
+   "radius_m": 2850853.7016130164,
+   "earth_masses": 0.032623613927968864,
+   "gm": 13003786924801.023,
+   "limit_kg_s": 2469563.2020617374,
+   "j_kg_m2_s": 2.4180229538295906e-08,
+   "wind_over_limit": {
+    "printed": 1.9563130880194424e-05,
+    "transition": 0.031521469070303516,
+    "figure": 0.10831075930331507,
+    "fast": 0.5168232977781668
+   },
+   "reference": {
+    "au": 1.0352611928685564,
+    "emitted_w_m2": 256.4298630125489,
+    "sw_factor": 1.0103763713845013,
+    "escape_w_m2": 0.17887029398816365
+   },
+   "paths": [
+    {
+     "base_R": 1.329020997542143,
+     "sonic_R": 8.227482600730939,
+     "wind_k": 600.6268972940542,
+     "seconds": 1327377.356917971,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.37948505727090304,
+     "sonic_v": 526.5007240144591,
+     "sonic_pa": 1.8807256466775601e-07,
+     "kn_base": 4.627349173935356e-06,
+     "kn_sonic": 0.009630029888288484,
+     "path_sonic_m": 75291.90469955547,
+     "grid_difference_k": 0.002939092592214365,
+     "energy": {
+      "heat": 0.019276476246747963,
+      "expansion": 0.0729353149736079,
+      "required": 0.09221179122035586
+     },
+     "short_ideal_w_m2": 0.07411984500000457,
+     "uv": {
+      "gross": 0.2963343231975615,
+      "atoms": 0.10423582812659885,
+      "h2": 0.11638875072235033,
+      "thermal": 0.10054766570169132,
+      "survival": 0.7383551384705356,
+      "half_expansion": {
+       "r_R": 2.370560745437608,
+       "need": 0.055744133733551915,
+       "gross": 0.030977026472718352,
+       "atoms": 0.007208617267098115,
+       "h2": 0.007215836222988308,
+       "thermal": 0.006717057264616907,
+       "h2_fraction_of_expansion": 0.197869474495295
+      },
+      "rise_5pct": {
+       "survival": 0.9955510492793576,
+       "need": 0.0232213651452827,
+       "gross": 0.0036830632225293746,
+       "atoms": 0.0007438503248462525
+      },
+      "heat_gap_max": 0.053027064228885035,
+      "gap_r_R": 3.1236163307151306,
+      "half_absorbed_r_R": 5.467489546873033,
+      "closure": 1.4562573369403253e-11,
+      "curve_check": 5.011435710855494e-12
+     },
+     "earth": {
+      "gross": 0.31594210405682366,
+      "atoms": 0.11111866285505004,
+      "h2": 0.12407865992940194,
+      "thermal": 0.10718624284375436,
+      "survival": 0.7210284345364352,
+      "half_expansion": {
+       "r_R": 2.370560745437608,
+       "need": 0.055744133733551915,
+       "gross": 0.03321716203336275,
+       "atoms": 0.007732447174419125,
+       "h2": 0.007740249734719152,
+       "thermal": 0.007205395651318965,
+       "h2_fraction_of_expansion": 0.21224971024036873
+      },
+      "rise_5pct": {
+       "survival": 0.9952307792596989,
+       "need": 0.0232213651452827,
+       "gross": 0.0039482391225062865,
+       "atoms": 0.0007974388540836867
+      },
+      "heat_gap_max": 0.05200328320110047,
+      "gap_r_R": 3.0648586072544717,
+      "half_absorbed_r_R": 5.447942988044357,
+      "closure": 2.8835600573984266e-11,
+      "curve_check": 5.666134228476949e-12
+     },
+     "gap_h2_w_m2": 0.05290740407544503,
+     "gap_h2_r_R": 3.1236163307151306
+    },
+    {
+     "base_R": 1.255198998084705,
+     "sonic_R": 9.429538463176007,
+     "wind_k": 524.0603626906911,
+     "seconds": 9213407.659557214,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.03712015090114944,
+     "sonic_v": 491.7985464748509,
+     "sonic_pa": 1.3374168402396696e-07,
+     "kn_base": 4.73805736061556e-07,
+     "kn_sonic": 0.009416056999993979,
+     "path_sonic_m": 84374.88452815196,
+     "grid_difference_k": 0.0020257477596032913,
+     "energy": {
+      "heat": 0.014981063155790774,
+      "expansion": 0.07909787322439649,
+      "required": 0.09407893638018726
+     },
+     "short_ideal_w_m2": 0.09736019388112442,
+     "uv": {
+      "gross": 0.3940399576477871,
+      "atoms": 0.1340820413755382,
+      "h2": 0.1492415451589409,
+      "thermal": 0.12960835462842518,
+      "survival": 0.64283992469283,
+      "half_expansion": {
+       "r_R": 2.2827186642183506,
+       "need": 0.054529999767989015,
+       "gross": 0.05717153996120592,
+       "atoms": 0.011714877071835689,
+       "h2": 0.01171636427832178,
+       "thermal": 0.010875732748309793,
+       "h2_fraction_of_expansion": 0.29624979283786995
+      },
+      "rise_5pct": {
+       "survival": 0.9900992080890887,
+       "need": 0.01915732854517851,
+       "gross": 0.007998181359080937,
+       "atoms": 0.001457194181955009
+      },
+      "heat_gap_max": 0.0488894220766662,
+      "gap_r_R": 3.163084298107773,
+      "half_absorbed_r_R": 5.927845319545759,
+      "closure": 2.095279505454073e-11,
+      "curve_check": 5.462852392668083e-12
+     },
+     "earth": {
+      "gross": 0.41896547825002617,
+      "atoms": 0.14249995399173487,
+      "h2": 0.15861273644833174,
+      "thermal": 0.13774199714608337,
+      "survival": 0.6201382315280163,
+      "half_expansion": {
+       "r_R": 2.2827186642183506,
+       "need": 0.054529999767989015,
+       "gross": 0.061261659929293576,
+       "atoms": 0.0125561408996163,
+       "h2": 0.01255775440827912,
+       "thermal": 0.01165702302554587,
+       "h2_fraction_of_expansion": 0.31752445157794407
+      },
+      "rise_5pct": {
+       "survival": 0.9893799499210313,
+       "need": 0.01915732854517851,
+       "gross": 0.008579354217668278,
+       "atoms": 0.0015631870249799816
+      },
+      "heat_gap_max": 0.04750068229672538,
+      "gap_r_R": 3.097334288355805,
+      "half_absorbed_r_R": 5.892416464214691,
+      "closure": 4.4554249178929695e-11,
+      "curve_check": 6.9934058544163236e-12
+     },
+     "gap_h2_w_m2": 0.0488304635882373,
+     "gap_h2_r_R": 3.163084298107773
+    },
+    {
+     "base_R": 1.184361278004413,
+     "sonic_R": 10.406934359271263,
+     "wind_k": 474.84179071576995,
+     "seconds": 67821844.95043927,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.00377775789648099,
+     "sonic_v": 468.1349343466395,
+     "sonic_pa": 1.045167363572407e-07,
+     "kn_base": 4.980137032183427e-08,
+     "kn_sonic": 0.009256983320591886,
+     "path_sonic_m": 91547.39119206645,
+     "grid_difference_k": 0.0013792662949185797,
+     "energy": {
+      "heat": 0.011951924451202052,
+      "expansion": 0.08517738193650068,
+      "required": 0.09712930638770273
+     },
+     "short_ideal_w_m2": 0.11858948634674756,
+     "uv": {
+      "gross": 0.47546543905315336,
+      "atoms": 0.15822896842077452,
+      "h2": 0.1758174796691992,
+      "thermal": 0.15320104088105718,
+      "survival": 0.5619596566818784,
+      "half_expansion": {
+       "r_R": 2.1824369996657733,
+       "need": 0.05454061541945239,
+       "gross": 0.07858338007503257,
+       "atoms": 0.015082246689980804,
+       "h2": 0.015082555022394554,
+       "thermal": 0.01400569310454243,
+       "h2_fraction_of_expansion": 0.35414460222875893
+      },
+      "rise_5pct": {
+       "survival": 0.9954677025122333,
+       "need": 0.01638058408354391,
+       "gross": 0.003568503098317911,
+       "atoms": 0.000574227487118517
+      },
+      "heat_gap_max": 0.04708308139419653,
+      "gap_r_R": 3.206837095047236,
+      "half_absorbed_r_R": 6.2502892266726775,
+      "closure": 2.0616730544986694e-11,
+      "curve_check": 7.154388192986971e-12
+     },
+     "earth": {
+      "gross": 0.5041423886702301,
+      "atoms": 0.16762475421799383,
+      "h2": 0.18625023374034408,
+      "thermal": 0.16229063076049696,
+      "survival": 0.5352612480836502,
+      "half_expansion": {
+       "r_R": 2.1824369996657733,
+       "need": 0.05454061541945239,
+       "gross": 0.08420557713072539,
+       "atoms": 0.01616420089178624,
+       "h2": 0.016164536414936558,
+       "thermal": 0.015010675633330325,
+       "h2_fraction_of_expansion": 0.3795499708358526
+      },
+      "rise_5pct": {
+       "survival": 0.9951344120758991,
+       "need": 0.01638058408354391,
+       "gross": 0.0038309702970881925,
+       "atoms": 0.0006165053828576357
+      },
+      "heat_gap_max": 0.045377742886828124,
+      "gap_r_R": 3.135055592698935,
+      "half_absorbed_r_R": 6.196274450967171,
+      "closure": 4.713884838025706e-11,
+      "curve_check": 5.855538276478001e-12
+     },
+     "gap_h2_w_m2": 0.0470468669433623,
+     "gap_h2_r_R": 3.206837095047236
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.4087876257904429e+17,
+     "required_R": 4.790627289323995,
+     "max_under_base": 0.076962455751181
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0165161993005388e+18,
+     "required_R": 1.7834379188907332,
+     "max_under_base": 0.5553255975337736
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.6301753011090844e+18,
+     "required_R": 1.4083091267937187,
+     "max_under_base": 0.890569253885103
+    }
+   ]
+  },
+  {
+   "g": 1.6,
+   "k": 273.16,
+   "over": "liquid",
+   "surface_pa": 611.6570697405126,
+   "radius_m": 2850853.7016130164,
+   "earth_masses": 0.032623613927968864,
+   "gm": 13003786924801.023,
+   "limit_kg_s": 2469563.2020617374,
+   "j_kg_m2_s": 2.4180229538295906e-08,
+   "wind_over_limit": {
+    "printed": 2.021796177854902e-05,
+    "transition": 0.03242911072458888,
+    "figure": 0.11134437657025852,
+    "fast": 0.5307832609605971
+   },
+   "reference": {
+    "au": 1.0348625345216813,
+    "emitted_w_m2": 256.6563051207219,
+    "sw_factor": 1.010457365851579,
+    "escape_w_m2": 0.170758457649367
+   },
+   "paths": [
+    {
+     "base_R": 1.329664749498253,
+     "sonic_R": 8.232476341160256,
+     "wind_k": 600.2625628343296,
+     "seconds": 1329811.0240140434,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.37888772470499665,
+     "sonic_v": 526.3410146708427,
+     "sonic_pa": 1.8778748691639976e-07,
+     "kn_base": 4.621028759762093e-06,
+     "kn_sonic": 0.009629116031701187,
+     "path_sonic_m": 75330.4544819818,
+     "grid_difference_k": 0.0029519857835111907,
+     "energy": {
+      "heat": 0.019258710330619554,
+      "expansion": 0.07290123471746252,
+      "required": 0.09215994504808207
+     },
+     "short_ideal_w_m2": 0.07426703412571929,
+     "uv": {
+      "gross": 0.2968575046890872,
+      "atoms": 0.10441847389590872,
+      "h2": 0.11659291513282874,
+      "thermal": 0.10072564071801096,
+      "survival": 0.7378912418954363,
+      "half_expansion": {
+       "r_R": 2.3717409118524735,
+       "need": 0.055709327689350815,
+       "gross": 0.03104150866396384,
+       "atoms": 0.007223256709070277,
+       "h2": 0.0072304871557602535,
+       "thermal": 0.006730911959454816,
+       "h2_fraction_of_expansion": 0.19836391478917673
+      },
+      "rise_5pct": {
+       "survival": 0.995540831645876,
+       "need": 0.02320168772021725,
+       "gross": 0.003691475823879741,
+       "atoms": 0.0007455126180708836
+      },
+      "heat_gap_max": 0.05295892277154872,
+      "gap_r_R": 3.125308821941987,
+      "half_absorbed_r_R": 5.46996437355491,
+      "closure": 1.4828804850708366e-11,
+      "curve_check": 5.4393156645460294e-12
+     },
+     "earth": {
+      "gross": 0.31627154426565485,
+      "atoms": 0.11123316890761542,
+      "h2": 0.12420670637586809,
+      "thermal": 0.10729861111075595,
+      "survival": 0.720735533002827,
+      "half_expansion": {
+       "r_R": 2.3717409118524735,
+       "need": 0.055709327689350815,
+       "gross": 0.03326050285966077,
+       "atoms": 0.007742119453622779,
+       "h2": 0.007749927793608108,
+       "thermal": 0.007214635215103841,
+       "h2_fraction_of_expansion": 0.21261444538337063
+      },
+      "rise_5pct": {
+       "survival": 0.9952235163667016,
+       "need": 0.02320168772021725,
+       "gross": 0.003954202038533054,
+       "atoms": 0.0007986035205457345
+      },
+      "heat_gap_max": 0.051946213263755106,
+      "gap_r_R": 3.0665153480092924,
+      "half_absorbed_r_R": 5.450588312011277,
+      "closure": 2.9140023727336484e-11,
+      "curve_check": 5.8729687779646156e-12
+     },
+     "gap_h2_w_m2": 0.05283897118792398,
+     "gap_h2_r_R": 3.125308821941987
+    },
+    {
+     "base_R": 1.2557732049223291,
+     "sonic_R": 9.434713341577892,
+     "wind_k": 523.7729190181611,
+     "seconds": 9229805.141156392,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.03706587047177555,
+     "sonic_v": 491.6636538364394,
+     "sonic_pa": 1.3355836836691167e-07,
+     "kn_base": 4.7319826029453767e-07,
+     "kn_sonic": 0.009415172834386821,
+     "path_sonic_m": 84413.2618663299,
+     "grid_difference_k": 0.0020360542515618363,
+     "energy": {
+      "heat": 0.014967377775591607,
+      "expansion": 0.07906250584248109,
+      "required": 0.0940298836180727
+     },
+     "short_ideal_w_m2": 0.09754219329740439,
+     "uv": {
+      "gross": 0.3946698950004666,
+      "atoms": 0.13429307284504838,
+      "h2": 0.14947652770497055,
+      "thermal": 0.12981428442892426,
+      "survival": 0.6422632402961262,
+      "half_expansion": {
+       "r_R": 2.2837818735903475,
+       "need": 0.054498630696832154,
+       "gross": 0.05728343598199047,
+       "atoms": 0.011737464404532862,
+       "h2": 0.011738954043453643,
+       "thermal": 0.010897065370361392,
+       "h2_fraction_of_expansion": 0.29695375623033143
+      },
+      "rise_5pct": {
+       "survival": 0.9900806609348946,
+       "need": 0.019141734215312414,
+       "gross": 0.008013093875662054,
+       "atoms": 0.0014598534667898335
+      },
+      "heat_gap_max": 0.04881521895889383,
+      "gap_r_R": 3.164663696006445,
+      "half_absorbed_r_R": 5.929849731358828,
+      "closure": 2.1353696588732873e-11,
+      "curve_check": 5.029088256947034e-12
+     },
+     "earth": {
+      "gross": 0.4193432559184044,
+      "atoms": 0.1426254603075424,
+      "h2": 0.15875249177663003,
+      "thermal": 0.13786540268131686,
+      "survival": 0.6197905211441617,
+      "half_expansion": {
+       "r_R": 2.2837818735903475,
+       "need": 0.054498630696832154,
+       "gross": 0.06133441885947503,
+       "atoms": 0.012570657609488105,
+       "h2": 0.012572272325892794,
+       "thermal": 0.011670886341935206,
+       "h2_fraction_of_expansion": 0.3180337428449576
+      },
+      "rise_5pct": {
+       "survival": 0.9893683271362124,
+       "need": 0.019141734215312414,
+       "gross": 0.008588666823953475,
+       "atoms": 0.0015648210044293541
+      },
+      "heat_gap_max": 0.047441246470912184,
+      "gap_r_R": 3.0988779091185688,
+      "half_absorbed_r_R": 5.894733495158209,
+      "closure": 4.502676009821016e-11,
+      "curve_check": 6.836087251826939e-12
+     },
+     "gap_h2_w_m2": 0.04875611144347933,
+     "gap_h2_r_R": 3.164663696006445
+    },
+    {
+     "base_R": 1.1848724892274933,
+     "sonic_R": 10.412171501931857,
+     "wind_k": 474.6029534858291,
+     "seconds": 67937093.77256732,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.003772600277464428,
+     "sonic_v": 468.01718764019813,
+     "sonic_pa": 1.0438536064276171e-07,
+     "kn_base": 4.9741563395756305e-08,
+     "kn_sonic": 0.009256178058551542,
+     "path_sonic_m": 91585.49343696293,
+     "grid_difference_k": 0.001387899318615382,
+     "energy": {
+      "heat": 0.011940715291237117,
+      "expansion": 0.08514120090256021,
+      "required": 0.09708191619379733
+     },
+     "short_ideal_w_m2": 0.11880035099983084,
+     "uv": {
+      "gross": 0.476150742421354,
+      "atoms": 0.1584530402091413,
+      "h2": 0.17606649261646873,
+      "thermal": 0.15342002214048633,
+      "survival": 0.5613213020296677,
+      "half_expansion": {
+       "r_R": 2.1833913714466275,
+       "need": 0.05451131574251722,
+       "gross": 0.07871917981230973,
+       "atoms": 0.015108174465770657,
+       "h2": 0.01510848329967146,
+       "thermal": 0.014030232861849554,
+       "h2_fraction_of_expansion": 0.35490416248561857
+      },
+      "rise_5pct": {
+       "survival": 0.995462784828416,
+       "need": 0.016367466014210307,
+       "gross": 0.0035723439733711254,
+       "atoms": 0.0005748194799530434
+      },
+      "heat_gap_max": 0.04700522698543971,
+      "gap_r_R": 3.2083265143016786,
+      "half_absorbed_r_R": 6.251833193747989,
+      "closure": 2.1027179997190615e-11,
+      "curve_check": 6.736944335727912e-12
+     },
+     "earth": {
+      "gross": 0.504531066935928,
+      "atoms": 0.16775106471161816,
+      "h2": 0.18639064041644862,
+      "thermal": 0.16241514024845252,
+      "survival": 0.534897907203016,
+      "half_expansion": {
+       "r_R": 2.1833913714466275,
+       "need": 0.05451131574251722,
+       "gross": 0.08428631683002252,
+       "atoms": 0.016179526015757652,
+       "h2": 0.016179861776662204,
+       "thermal": 0.015025399982389973,
+       "h2_fraction_of_expansion": 0.3800712605681763
+      },
+      "rise_5pct": {
+       "survival": 0.99513296369909,
+       "need": 0.016367466014210307,
+       "gross": 0.0038320768328168244,
+       "atoms": 0.0006166550442046689
+      },
+      "heat_gap_max": 0.04531807447672463,
+      "gap_r_R": 3.1365093346854493,
+      "half_absorbed_r_R": 6.198299720602314,
+      "closure": 4.7635229094566967e-11,
+      "curve_check": 6.102562899457098e-12
+     },
+     "gap_h2_w_m2": 0.04696892059822239,
+     "gap_h2_r_R": 3.2083265143016786
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.4098732446125994e+17,
+     "required_R": 4.788782514721399,
+     "max_under_base": 0.0770963971696606
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0172995317906779e+18,
+     "required_R": 1.7827511526742488,
+     "max_under_base": 0.5562920570564813
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.6314315223860887e+18,
+     "required_R": 1.407766815160438,
+     "max_under_base": 0.8921191538714722
+    }
+   ]
+  },
+  {
+   "g": 1.6,
+   "k": 275.0,
+   "over": "liquid",
+   "surface_pa": 698.4358600895754,
+   "radius_m": 2850853.7016130164,
+   "earth_masses": 0.032623613927968864,
+   "gm": 13003786924801.023,
+   "limit_kg_s": 2469563.2020617374,
+   "j_kg_m2_s": 2.4180229538295906e-08,
+   "wind_over_limit": {
+    "printed": 2.892035125569207e-05,
+    "transition": 0.0440459711155942,
+    "figure": 0.14991680599621401,
+    "fast": 0.7067839173566453
+   },
+   "reference": {
+    "au": 1.030130291901876,
+    "emitted_w_m2": 259.260389364712,
+    "sw_factor": 1.0113888022229722,
+    "escape_w_m2": 0.1706559049189028,
+    "real_density_au": 1.0301319294713611,
+    "delta_flux_fraction": -3.1793368142629674e-06
+   },
+   "paths": [
+    {
+     "base_R": 1.3361979816735134,
+     "sonic_R": 8.283182020672719,
+     "wind_k": 596.5880424557549,
+     "seconds": 1354698.6870423781,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.3728949564773454,
+     "sonic_v": 524.7275376425439,
+     "sonic_pa": 1.8492680475721053e-07,
+     "kn_base": 4.557530367053152e-06,
+     "kn_sonic": 0.00961984320030829,
+     "path_sonic_m": 75721.4417701294,
+     "grid_difference_k": 0.0054259716472415676,
+     "energy": {
+      "heat": 0.019079649038711285,
+      "expansion": 0.07255717041181824,
+      "required": 0.09163681945052952
+     },
+     "short_ideal_w_m2": 0.07587706441142658,
+     "uv": {
+      "gross": 0.3025822780305248,
+      "atoms": 0.10641748141096471,
+      "h2": 0.11882737483090063,
+      "thermal": 0.10267237774682841,
+      "survival": 0.7328158606533508,
+      "half_expansion": {
+       "r_R": 2.383718263836851,
+       "need": 0.0553582342446204,
+       "gross": 0.031745590374015316,
+       "atoms": 0.0073833599791807356,
+       "h2": 0.007390719206242629,
+       "thermal": 0.00688231304377467,
+       "h2_fraction_of_expansion": 0.20372126322717835
+      },
+      "rise_5pct": {
+       "survival": 0.9954298142710378,
+       "need": 0.02300333147985903,
+       "gross": 0.0037829038433370423,
+       "atoms": 0.0007635966965355064
+      },
+      "heat_gap_max": 0.05224652737261529,
+      "gap_r_R": 3.1424893056523495,
+      "half_absorbed_r_R": 5.494610975739487,
+      "closure": 1.8053669670337058e-11,
+      "curve_check": 5.084821452783217e-12
+     },
+     "earth": {
+      "gross": 0.31962231352385717,
+      "atoms": 0.11239765329325935,
+      "h2": 0.1255088915499581,
+      "thermal": 0.108441442484475,
+      "survival": 0.717756101475184,
+      "half_expansion": {
+       "r_R": 2.383718263836851,
+       "need": 0.0553582342446204,
+       "gross": 0.03370240472427292,
+       "atoms": 0.007840711769115745,
+       "h2": 0.007848578890051383,
+       "thermal": 0.007308829397227482,
+       "h2_fraction_of_expansion": 0.21634192307954153
+      },
+      "rise_5pct": {
+       "survival": 0.9951493871901277,
+       "need": 0.02300333147985903,
+       "gross": 0.004015059071720179,
+       "atoms": 0.0008104869157647442
+      },
+      "heat_gap_max": 0.0513684557028046,
+      "gap_r_R": 3.0833328394904504,
+      "half_absorbed_r_R": 5.47739690091538,
+      "closure": 3.2405411687363994e-11,
+      "curve_check": 5.991207530087195e-12
+     },
+     "gap_h2_w_m2": 0.05213589711567446,
+     "gap_h2_r_R": 3.0833328394904504
+    },
+    {
+     "base_R": 1.2615988985124984,
+     "sonic_R": 9.487237117164486,
+     "wind_k": 520.873177932627,
+     "seconds": 9397405.057210177,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.036521026835810134,
+     "sonic_v": 490.3007769263888,
+     "sonic_pa": 1.3171750337353447e-07,
+     "kn_base": 4.670940545576023e-07,
+     "kn_sonic": 0.009406221425887422,
+     "path_sonic_m": 84802.49489959222,
+     "grid_difference_k": 0.003990191503021379,
+     "energy": {
+      "heat": 0.014829384254215998,
+      "expansion": 0.07870547199424516,
+      "required": 0.09353485624846115
+     },
+     "short_ideal_w_m2": 0.09953953798320807,
+     "uv": {
+      "gross": 0.40157858710503724,
+      "atoms": 0.13660819115136624,
+      "h2": 0.15205432499637997,
+      "thermal": 0.1320720417509588,
+      "survival": 0.6359396409532293,
+      "half_expansion": {
+       "r_R": 2.2945690064785857,
+       "need": 0.054182120251338575,
+       "gross": 0.05850785380265618,
+       "atoms": 0.011984897336858265,
+       "h2": 0.0119864143057243,
+       "thermal": 0.011130535660896848,
+       "h2_fraction_of_expansion": 0.3045890965904056
+      },
+      "rise_5pct": {
+       "survival": 0.9898771022511863,
+       "need": 0.018984471463180788,
+       "gross": 0.00817680848452698,
+       "atoms": 0.001489086435003322
+      },
+      "heat_gap_max": 0.04803337954070171,
+      "gap_r_R": 3.1806906037019957,
+      "half_absorbed_r_R": 5.949346749207951,
+      "closure": 2.6258106800014502e-11,
+      "curve_check": 8.761102954224498e-12
+     },
+     "earth": {
+      "gross": 0.42318076449201625,
+      "atoms": 0.14390004491339486,
+      "h2": 0.16017176050860593,
+      "thermal": 0.13911873991331355,
+      "survival": 0.6162578133231894,
+      "half_expansion": {
+       "r_R": 2.2945690064785857,
+       "need": 0.054182120251338575,
+       "gross": 0.06207533586335652,
+       "atoms": 0.012718464897471029,
+       "h2": 0.012720091902829762,
+       "thermal": 0.011812061547616663,
+       "h2_fraction_of_expansion": 0.3232327201788419
+      },
+      "rise_5pct": {
+       "survival": 0.9892501543245417,
+       "need": 0.018984471463180788,
+       "gross": 0.008683345291992621,
+       "atoms": 0.0015814282582890268
+      },
+      "heat_gap_max": 0.04683925695025851,
+      "gap_r_R": 3.1145417028955302,
+      "half_absorbed_r_R": 5.918179359095158,
+      "closure": 5.009803683009295e-11,
+      "curve_check": 6.290079568316287e-12
+     },
+     "gap_h2_w_m2": 0.047977992078540005,
+     "gap_h2_r_R": 3.1145417028955302
+    },
+    {
+     "base_R": 1.1900575602450703,
+     "sonic_R": 10.46530800054525,
+     "wind_k": 472.19320699977266,
+     "seconds": 69114326.81738503,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.003720809089479698,
+     "sonic_v": 466.82752164056495,
+     "sonic_pa": 1.0306538791188235e-07,
+     "kn_base": 4.914047021982846e-08,
+     "kn_sonic": 0.009248038546996778,
+     "path_sonic_m": 91971.93463592614,
+     "grid_difference_k": 0.0030127460410085405,
+     "energy": {
+      "heat": 0.01182766356264352,
+      "expansion": 0.08477596474457681,
+      "required": 0.09660362830722033
+     },
+     "short_ideal_w_m2": 0.1211211928098733,
+     "uv": {
+      "gross": 0.4836869848893178,
+      "atoms": 0.1609166436815226,
+      "h2": 0.1788040580970689,
+      "thermal": 0.15582602213375385,
+      "survival": 0.5542998668793714,
+      "half_expansion": {
+       "r_R": 2.193078014941255,
+       "need": 0.05421564593493193,
+       "gross": 0.08021603759238714,
+       "atoms": 0.015394141798122502,
+       "h2": 0.015394456384602885,
+       "thermal": 0.014300565627586574,
+       "h2_fraction_of_expansion": 0.3631797392335233
+      },
+      "rise_5pct": {
+       "survival": 0.9954063059670711,
+       "need": 0.016235145411937095,
+       "gross": 0.0036164958224841667,
+       "atoms": 0.0005816584038819837
+      },
+      "heat_gap_max": 0.046179961893500474,
+      "gap_r_R": 3.2234355339834315,
+      "half_absorbed_r_R": 6.266236961122854,
+      "closure": 2.608857574415424e-11,
+      "curve_check": 8.441580767737378e-12
+     },
+     "earth": {
+      "gross": 0.5084746548228161,
+      "atoms": 0.16903224747628962,
+      "h2": 0.18781475998687974,
+      "thermal": 0.1636781369207205,
+      "survival": 0.531210619573444,
+      "half_expansion": {
+       "r_R": 2.193078014941255,
+       "need": 0.05421564593493193,
+       "gross": 0.08510747935792906,
+       "atoms": 0.016335407123261075,
+       "h2": 0.016335745406864593,
+       "thermal": 0.015175189961849715,
+       "h2_fraction_of_expansion": 0.38538624611546174
+      },
+      "rise_5pct": {
+       "survival": 0.9951183251953747,
+       "need": 0.016235145411937095,
+       "gross": 0.0038432597997097896,
+       "atoms": 0.0006181670407393685
+      },
+      "heat_gap_max": 0.04471383363228229,
+      "gap_r_R": 3.1512563848409694,
+      "half_absorbed_r_R": 6.218762274563365,
+      "closure": 5.296396654586033e-11,
+      "curve_check": 8.362532888384067e-12
+     },
+     "gap_h2_w_m2": 0.04614867649321183,
+     "gap_h2_r_R": 3.1512563848409694
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.4228564313164398e+17,
+     "required_R": 4.7668842625795165,
+     "max_under_base": 0.07857283216325671
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0266676007326465e+18,
+     "required_R": 1.7745989481990025,
+     "max_under_base": 0.5669453312670818
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.6464549864674214e+18,
+     "required_R": 1.401329347478289,
+     "max_under_base": 0.9092036868144918
+    }
+   ]
+  },
+  {
+   "g": 1.6,
+   "k": 280.0,
+   "over": "liquid",
+   "surface_pa": 991.7589280820345,
+   "radius_m": 2850853.7016130164,
+   "earth_masses": 0.032623613927968864,
+   "gm": 13003786924801.023,
+   "limit_kg_s": 2469563.2020617374,
+   "j_kg_m2_s": 2.4180229538295906e-08,
+   "wind_over_limit": {
+    "printed": 7.458268490193717e-05,
+    "transition": 0.0990161585592579,
+    "figure": 0.3293102281794841,
+    "fast": 1.5075902843225308
+   },
+   "reference": {
+    "au": 1.0193549799008257,
+    "emitted_w_m2": 265.5041300660435,
+    "sw_factor": 1.0141744319773196,
+    "escape_w_m2": 0.1703751794137689
+   },
+   "paths": [
+    {
+     "base_R": 1.3539973728615227,
+     "sonic_R": 8.421563428259388,
+     "wind_k": 586.7850297767341,
+     "seconds": 1424271.3895415813,
+     "base_pa": 0.01,
+     "base_k": 183.32697606187654,
+     "base_v": 0.35718809036927307,
+     "sonic_v": 520.398573036911,
+     "sonic_pa": 1.7742346981289998e-07,
+     "kn_base": 4.39032714956055e-06,
+     "kn_sonic": 0.009594604952259354,
+     "path_sonic_m": 76784.48894388562,
+     "grid_difference_k": 0.003798157111191358,
+     "energy": {
+      "heat": 0.018602991012322535,
+      "expansion": 0.07163616376737536,
+      "required": 0.09023915477969789
+     },
+     "short_ideal_w_m2": 0.08010045382550501,
+     "uv": {
+      "gross": 0.31743777317291794,
+      "atoms": 0.11160016356219868,
+      "h2": 0.12462080316065569,
+      "thermal": 0.10772446204434616,
+      "survival": 0.7196378935128119,
+      "half_expansion": {
+       "r_R": 2.4163518510707993,
+       "need": 0.05442107289601021,
+       "gross": 0.03360175107147548,
+       "atoms": 0.007804342806557724,
+       "h2": 0.007812030857286834,
+       "thermal": 0.007280998282596406,
+       "h2_fraction_of_expansion": 0.21810299285860418
+      },
+      "rise_5pct": {
+       "survival": 0.9951343089591956,
+       "need": 0.02247505154030397,
+       "gross": 0.004026137361066749,
+       "atoms": 0.0008116038005852902
+      },
+      "heat_gap_max": 0.05039600828139945,
+      "gap_r_R": 3.1291855678358416,
+      "half_absorbed_r_R": 5.56195792924749,
+      "closure": 2.9588886896192435e-11,
+      "curve_check": 4.512279438984024e-12
+     },
+     "earth": {
+      "gross": 0.328818606259045,
+      "atoms": 0.11559203543561772,
+      "h2": 0.1290810054363966,
+      "thermal": 0.11157723270457576,
+      "survival": 0.7095761143997994,
+      "half_expansion": {
+       "r_R": 2.4163518510707993,
+       "need": 0.05442107289601021,
+       "gross": 0.03492535813416578,
+       "atoms": 0.00811332238327974,
+       "h2": 0.008121350813308614,
+       "thermal": 0.007569396680798899,
+       "h2_fraction_of_expansion": 0.22673885328871424
+      },
+      "rise_5pct": {
+       "survival": 0.9949435202999708,
+       "need": 0.02247505154030397,
+       "gross": 0.004184031456965998,
+       "atoms": 0.000843452787878023
+      },
+      "heat_gap_max": 0.049828930163990294,
+      "gap_r_R": 3.07017287231035,
+      "half_absorbed_r_R": 5.55007816780405,
+      "closure": 4.315414692257491e-11,
+      "curve_check": 4.8586690226670726e-12
+     },
+     "gap_h2_w_m2": 0.050299000548927914,
+     "gap_h2_r_R": 3.07017287231035
+    },
+    {
+     "base_R": 1.277454519765694,
+     "sonic_R": 9.630385166648828,
+     "wind_k": 513.130810606761,
+     "seconds": 9865093.06116847,
+     "base_pa": 0.1,
+     "base_k": 196.88109084586944,
+     "base_v": 0.035090599322610966,
+     "sonic_v": 486.6431677763415,
+     "sonic_pa": 1.268772437570177e-07,
+     "kn_base": 4.5101003165342273e-07,
+     "kn_sonic": 0.009382040507277391,
+     "path_sonic_m": 85860.7419523969,
+     "grid_difference_k": 0.002709773255901382,
+     "energy": {
+      "heat": 0.014461514844143987,
+      "expansion": 0.07774997085165529,
+      "required": 0.09221148569579928
+     },
+     "short_ideal_w_m2": 0.10474585422571299,
+     "uv": {
+      "gross": 0.41933606194252826,
+      "atoms": 0.14254858411047305,
+      "h2": 0.15866842928907604,
+      "thermal": 0.1378707476921885,
+      "survival": 0.6196671943518318,
+      "half_expansion": {
+       "r_R": 2.3239298371321375,
+       "need": 0.05333650026997163,
+       "gross": 0.06171294746680906,
+       "atoms": 0.012631579730983397,
+       "h2": 0.01263316657868928,
+       "thermal": 0.011741728860145061,
+       "h2_fraction_of_expansion": 0.32496903703778873
+      },
+      "rise_5pct": {
+       "survival": 0.9893480221169331,
+       "need": 0.018565047909437495,
+       "gross": 0.008602109805187946,
+       "atoms": 0.0015648494151999698
+      },
+      "heat_gap_max": 0.04601148304128888,
+      "gap_r_R": 3.1571988580144352,
+      "half_absorbed_r_R": 6.002863830806246,
+      "closure": 4.4035330937219896e-11,
+      "curve_check": 6.288747300686737e-12
+     },
+     "earth": {
+      "gross": 0.43366718921748315,
+      "atoms": 0.1473799619633126,
+      "h2": 0.16404648219383458,
+      "thermal": 0.1425414465125025,
+      "survival": 0.6065983981658345,
+      "half_expansion": {
+       "r_R": 2.3239298371321375,
+       "need": 0.05333650026997163,
+       "gross": 0.0641170646732059,
+       "atoms": 0.013125600071811967,
+       "h2": 0.013127260856366724,
+       "thermal": 0.012201119737988417,
+       "h2_fraction_of_expansion": 0.33767886245033224
+      },
+      "rise_5pct": {
+       "survival": 0.9889262357562653,
+       "need": 0.018565047909437495,
+       "gross": 0.008942809098077178,
+       "atoms": 0.0016268943134266725
+      },
+      "heat_gap_max": 0.045225401411815434,
+      "gap_r_R": 3.091458451297292,
+      "half_absorbed_r_R": 5.981411210783752,
+      "closure": 6.68032296147203e-11,
+      "curve_check": 7.295386517114366e-12
+     },
+     "gap_h2_w_m2": 0.0459593012491496,
+     "gap_h2_r_R": 3.1571988580144352
+    },
+    {
+     "base_R": 1.2041558746427803,
+     "sonic_R": 10.609948688459461,
+     "wind_k": 465.75600807503577,
+     "seconds": 72392448.51296651,
+     "base_pa": 1.0,
+     "base_k": 212.57335683415775,
+     "base_v": 0.0035846489921584346,
+     "sonic_v": 463.6345768335826,
+     "sonic_pa": 9.958860965211643e-08,
+     "kn_base": 4.755552624133347e-08,
+     "kn_sonic": 0.0092261695630712,
+     "path_sonic_m": 93022.5824243482,
+     "grid_difference_k": 0.0019508376029762076,
+     "energy": {
+      "heat": 0.011526048275625204,
+      "expansion": 0.08379861561532637,
+      "required": 0.09532466389095157
+     },
+     "short_ideal_w_m2": 0.1271382109684166,
+     "uv": {
+      "gross": 0.5028695894931,
+      "atoms": 0.16717608364278083,
+      "h2": 0.18575891117136523,
+      "thermal": 0.16194505205970827,
+      "survival": 0.5364059521075886,
+      "half_expansion": {
+       "r_R": 2.2194177228110057,
+       "need": 0.05342535608328838,
+       "gross": 0.08408461866277414,
+       "atoms": 0.016132788152248556,
+       "h2": 0.016133117432958602,
+       "thermal": 0.015000130022828911,
+       "h2_fraction_of_expansion": 0.38504496320122816
+      },
+      "rise_5pct": {
+       "survival": 0.9952686142591565,
+       "need": 0.015881976491669687,
+       "gross": 0.0037240239161571587,
+       "atoms": 0.0005982200673976227
+      },
+      "heat_gap_max": 0.04406283295798108,
+      "gap_r_R": 3.191373641433546,
+      "half_absorbed_r_R": 6.30626299732356,
+      "closure": 4.463829306189382e-11,
+      "curve_check": 8.419820396454725e-12
+     },
+     "earth": {
+      "gross": 0.519207934545397,
+      "atoms": 0.17251565312089273,
+      "h2": 0.19168638675394783,
+      "thermal": 0.1671128402857184,
+      "survival": 0.5211675890494126,
+      "half_expansion": {
+       "r_R": 2.2194177228110057,
+       "need": 0.05342535608328838,
+       "gross": 0.08736063538845233,
+       "atoms": 0.01676309699412963,
+       "h2": 0.01676344221043801,
+       "thermal": 0.01558633901049775,
+       "h2_fraction_of_expansion": 0.4000887625015146
+      },
+      "rise_5pct": {
+       "survival": 0.9950789949489232,
+       "need": 0.015881976491669687,
+       "gross": 0.0038733005040437166,
+       "atoms": 0.0006222241025498084
+      },
+      "heat_gap_max": 0.04309138202128643,
+      "gap_r_R": 3.1198490753230987,
+      "half_absorbed_r_R": 6.273764891409273,
+      "closure": 7.048461814207485e-11,
+      "curve_check": 5.536238134595806e-12
+     },
+     "gap_h2_w_m2": 0.04403150000058635,
+     "gap_h2_r_R": 3.191373641433546
+    }
+   ],
+   "opaque_disk": [
+    {
+     "limit_nm": 206.64,
+     "photons_m2_s": 1.4530966438498534e+17,
+     "required_R": 4.717021963018013,
+     "max_under_base": 0.08239480810818743
+    },
+    {
+     "limit_nm": 230.413,
+     "photons_m2_s": 1.0484875438864335e+18,
+     "required_R": 1.7560363862649426,
+     "max_under_base": 0.5945229475822394
+    },
+    {
+     "limit_nm": 243.03771456865715,
+     "photons_m2_s": 1.6814473775629924e+18,
+     "required_R": 1.3866712396117309,
+     "max_under_base": 0.9534295919317612
+    }
+   ]
+  }
+ ]
+}

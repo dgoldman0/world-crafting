@@ -17,17 +17,22 @@ compares the saved freezing and water lifetime contours at the same
 gravity. At 1.5 m/s² the printed equations give a liquid interval
 0.08171 AU wide around the Sun. Fitting the wind to the published
 minimum mass narrows the interval to 0.00949 AU, while the fit to
-Figure 3 puts the lifetime limit below freezing. The updated
-radiation and wind tests concern a different world at 2.3 m/s².
+Figure 3 puts the lifetime limit below freezing. At the rate
+needed to consume the water in a billion years, the
+[near-freezing test](../lab/design/steam_freezing.md) finds frequent
+collisions in an intact steam flow. At 275 K the excess ultraviolet
+energy after the primary reactions exceeds the demand integrated to
+sound speed, before cooling. Halfway through the expansion work it
+supplies only 20–38% of the energy required up to that radius. The
+transport of energy and the changing mixture remain open.
 
-On that world, atmospheric expansion increases absorption nearly
+On the larger world at 2.3 m/s², atmospheric expansion increases absorption nearly
 as fast as emission from 440 to 600 K under clear steam. In the
 [comparison of energy costs](../lab/validation/waterworld_limits.json)
 the smallest sampled heat surplus at one astronomical unit exceeds
 the cooling by intact water loss over a billion years by a factor
-of 10.6. Testing the escape rate near freezing on smaller worlds
-and the net cloud cooling on hotter ones would distinguish the two
-limits.
+of 10.6. The cooling from sunlit clouds on hotter worlds requires
+a separate test.
 
 ## What the tools compute
 
