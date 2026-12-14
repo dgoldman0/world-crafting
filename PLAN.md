@@ -10,8 +10,9 @@ in [lab/design/plan.md](lab/design/plan.md), the paper's drafts and readings in 
 The lab uses the Open Moon to test which processes its models resolve. The
 [ocean comparisons](lab/design/ocean_models.md) distinguish questions that require basin circulation
 from those a column can answer. Over the Near-side Sea, the [comparison of high ice](lab/design/open_moon_ice_residence.md)
-identified the persistence of ice from the previous day as a possible cause of the difference in radiation.
-How long the ice persists remains a physical question.
+linked part of the difference in radiation to the amount of suspended ice near 85 km. Reconstructing
+its growth and transport from the previous lunar day improved the estimate in the same storm.
+Predicting how much ice persists in another climate remains an open problem.
 
 With the [waterworld reproduction](lab/design/waterworlds.md#the-completed-comparison) closed, the
 [comparison of heat balance and water loss](lab/design/waterworld_limits.md) sets the next test.
@@ -2131,6 +2132,11 @@ are restored by hash. The port logged two faults, C27 and C28, unfixed. Each lat
   revision plan below.
 
 ## The paper's version 2 revision plan
+
+**Historical plan.** The following schedule, including its proposed defect counts,
+release conditions and earlier README heading, predates the tag `paper-v2` at
+`b272157`. The [review record](paper/review/README.md) describes the version 3
+draft awaiting the author’s reading before the full visual review.
 
 Version 2 states the current understanding in every section; earlier readings, corrections and dates stay in the
 repository's records. Since it describes the ensemble in this repository, it follows the ports. Terluna enters as
