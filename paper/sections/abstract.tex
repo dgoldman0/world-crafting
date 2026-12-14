@@ -3,31 +3,36 @@
 broadly terrestrial surface pressures and temperatures that permit liquid water can differ substantially from
 Earth in gravity, size, day or starlight. Even though these \emph{Gaean} worlds share many features with Earth,
 Earth-tuned models and their descendants can still produce errors that go unnoticed until a world departs far
-enough from Earth for them to grow large. Moreover, the models joined in an ensemble for a world's climate,
-storms and seas were built separately and tuned differently from one another, so they have to be adapted to one
-another before they describe one world. Constructed worlds can depart from Earth further than natural ones: in
-one design, the Open Moon, a shield in space that blocks the ultraviolet heating the upper air would let the Moon
-keep breathable air, according to calculations of atmospheric escape made for that design.\claim{S15} That world
-departs from Earth in gravity, column mass, day and scale height over radius at once, which makes it a test of
-the Earth values that depend on them. As a start toward such an ensemble, ExoPlaSim, an Earth model extended to
-other worlds, was adapted to the Open Moon with CM1 and WRF-ELEC's electrification for its storms and lightning,
-and with SWAN and SWASH for its waves from the open sea to the shore. On the paths the lunar runs take, the released codes contain six defects; three of them produce little or no
-error at Earth's values, yet by ExoPlaSim's own arithmetic they bias its runs that meet their conditions, runs of
-slowly rotating and tidally locked planets among them, while one of the other three, in CM1's boundary layer, errs in
-Earth's own air.\claim{H23}\claim{W06}\claim{H34}\claim{H42}
-Beyond the defects, the constants, units of time and geometry that the codes set for Earth were mostly given repairs
-that hold on other worlds within the limits of their laws, or tables recomputed from each world's own column. The
-codes' empirical fits, by contrast, hold near the columns they were fitted on, and in the lunar runs their effects on the climate were the largest, of the order of the spreads measured among exoplanet GCMs. Calibrating the radiation's
-fits changed the global-mean surface temperature by at least 20~K, and varying the cloud's settings changed it by
-up to about 6~K, against 0.7--2.5~K for the general repairs measured singly.\claim{G14}\claim{G05}\claim{G01}\claim{G19}
-Between the models the rain and the upper air still differ: forced through the whole column with the GCM's ascent,
-the cloud-resolving runs rain 75--84\% of the GCM's rain, part of it at other hours of the day, and runs that make
-their own ascent rain more than the GCM at a land site and twice its rain at sea, so at those sites the two ways of
-forcing them bracket the GCM's rain, and no run passes the agreement test set for
-them.\claim{G21}\claim{G26}\claim{G28}\claim{G29} With the boxes' ascent settled and the GCM's convection closed against such runs, a
-radiation scheme reduced with existing tools from line-by-line spectroscopy and cloud calibrated against
-cloud-resolving runs of each world would replace the codes' fits, the spectroscopy first checked against an
-independent code. A modeller running the ensemble could then follow the consequences of a world's gravity, day and starlight from its global climate into
-the rain in its basins and the waves on its shores, whether that world was found around another star or designed.
-With radiation and cloud built for other gases and condensables, the same could be done beyond the Gaean class.
+enough from Earth for them to grow large. Moreover, models joined across global climate, oceans, storms and
+coastal waves were built and tuned separately, so modellers have to adapt them together before those codes
+describe one world. Constructed worlds can depart further still: in the Open Moon design, a space shield blocking
+ultraviolet upper-air heating would let the Moon retain breathable air according to atmospheric-escape
+calculations.\claim{S15} Departing from Earth in gravity, column mass, solar day and scale height over radius at
+once, it lets modellers test Earth assumptions tied to all four. Toward a standalone lab ensemble, ExoPlaSim---an
+Earth model extended to other worlds---couples synchronously to fifteen-level MITgcm ocean basins and drives CM1
+with WRF-ELEC (storms and lightning) and SWAN (sea waves forcing unmodified SWASH ashore), paired with standing
+correlated-$k$ gas tables and a spherical-shell radiative builder.\claim{R28}\claim{R29} On lunar paths, released
+codes contain fourteen confirmed defects (eight in ExoPlaSim, five in CM1, one in SWAN): several benign on Earth
+yet biasing slow-rotating and tidally locked planets (exciting a spurious 9.4-year polar oscillation and
+stretching damping), while CM1's density-scaled boundary layer and shared threaded radiation variables err even on
+Earth; beside them, an uncoupled scalar-transport fault under study in stock NSSL microphysics zeroes counts under
+low gravity so settling vaporises condensate
+isothermally.\claim{H07}\claim{H23}\claim{H24}\claim{H25}\claim{H34}\claim{H42}\claim{H48}\claim{H49}\claim{H50}\claim{H51}\claim{W06}
+Modellers correct constants, time units and geometry with general repairs or per-world tables, whereas refitting
+empirical schemes moves climate by inter-GCM spreads: calibrating radiation cooled an uncalibrated baseline at
+least 20~K, and mixed-phase optics with separate ice and snow radii cool the 50~m slab at full shield light from
+15.44 to 10.91\,\textdegree C.\claim{G14}\claim{G31} In gravity-paired radiative--convective boxes (Morrison and
+stock NSSL), lunar cold layers accumulate 13 and 25 times the Earth twin's ice path---mostly snow---yet lower net
+cloud radiative effect against the twin by only $3.0 \pm 1.0$ and $6.8 \pm 3.0$~W\,m$^{-2}$ (leaving Morrison's
+cooling verdict undecided by 0.06~W\,m$^{-2}$ beside NSSL's count-loss fault), because large snow loses optical depth
+per unit mass above an opaque deep sky.\claim{G32} In coupled basins, currents narrow water diurnal range from
+4.31 to 2.88~K against isolated columns in year~2 while water below 243~m absorbs $+$36.44~W\,m$^{-2}$ per unit
+wet area ($+$11.09~W\,m$^{-2}$ in year~20 of a freshwater control), leaving ocean equilibrium open.\claim{G34}
+Between CM1 and the GCM, imposed-ascent boxes rain 75--84\% of GCM rainfall, whereas self-ascent boxes exceed GCM
+rain over land and sea yet fail self-consistency.\claim{G21}\claim{G26}\claim{G28}\claim{G29}\claim{G35} Closing
+ocean equilibrium and sea-box coupling, replacing broadband fits with a reduced correlated-$k$ scheme from an
+independently verified line-by-line reference, and calibrating clouds against resolved convection will let a
+modeller follow the consequences of gravity, day and starlight from climate through basin currents and storms to
+rain and coastal waves, whether a world was found around another star or designed. With radiation and microphysics
+for other gases and condensables, modellers could apply the same ensemble beyond Gaean worlds.
 \end{abstract}

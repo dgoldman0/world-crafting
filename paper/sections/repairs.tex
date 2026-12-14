@@ -1,144 +1,124 @@
 \section{Repairs}
 
-Most repairs follow one rule: an Earth value or a defect becomes a parameter whose default is written to
-reproduce the released code, so that a repair can be switched on for the world that needs it and its effect
-measured against the original code. The changes that depart from the rule act in every build that includes
-them or reproduce the released code only under a stated condition, and Table~\ref{tab:repairs} gives each
-one's condition.
+Most repairs follow one rule: every Earth value or upstream defect becomes an opt-in parameter whose default
+reproduces the released model, allowing each change to activate for the world that requires it while its climate
+effect stays measurable against the original code. A fix advances to a universal component across worlds only when
+an Earth control remains within $2\sigma$ of the released model's annual means or moves closer to Earth
+observations; otherwise it remains a switch defaulting to the released behaviour. Changes departing from that rule
+act unconditionally in every build or match the release under stated conditions, as listed in
+Table~\ref{tab:repairs}.
 
-\textbf{Switches and builds.} The patch series in the code
-repository record the changes behind the ten-level states and the CM1 runs forced from them, each against a pinned
-upstream archive with its switch or condition, its default and the checks made on it; the changes of the refined
-physics, and the builds of the boxes forced from it, are recorded with the runs. In PlaSim, eleven patches change the radiation, cloud and Sun code, each adding a namelist switch written
-to reproduce the released code at its default; runs confirm that identity for five of them
-(Table~\ref{tab:verification}), while the near-infrared water scaling reproduces the released code at its default
-only for spectra like the design case's. In CM1 the switches have two other forms: gravity and the air's carbon
-dioxide and oxygen become preprocessor constants that default to 9.81~m\,s$^{-2}$, 400~ppm and Earth's oxygen, and
-CM1's twenty spare namelist reals hold the settings of the lunar Sun, the forcing, the electrification and the
-curved-air terms.\claim{R01}
+\textbf{Switches, builds and standing products.} The integrated patch series and verification checks in the code
+repository cover every current component and offline radiation benchmark across twelve checksum-pinned upstream
+archives and source files.\claim{R01}\claim{R28} ExoPlaSim~3.4.2 takes
+twenty-seven ordered patches covering radiation, cloud, timekeeping, boundary-layer mixing, convection and
+horizontal damping, each adding an identity-default namelist switch, supplemented by three optional study patches
+for mixed-phase cloud optics, diagnostic cloud water and interactive ocean exchange. CM1~r22.0 takes a core lunar
+series plus fifteen lab patches that move surface gravity, carbon dioxide, oxygen, top soil thickness and solar
+declination into namelist parameters, repair density-weighted boundary-layer mixing, add Beljaars gusts over water,
+scale raindrop limits and warm-rain rates, add damped-gravity-wave and weak-temperature-gradient couplings, restore
+post-restart nudging window counts, privatise threaded RRTMG variables and add Morrison and NSSL ice switches;
+four optional study patches further isolate two-moment scalar transport and condensate retention.\claim{R28}
+MITgcm~checkpoint69s \autocite{mitgcm2026checkpoint69s,marshall1997finite} adds two source patches and a native
+exchange module for basin-resolved seas, while SWAN~41.51 scales its wind-input knee and air density and
+SWASH~12.01 runs unmodified.\claim{R01}\claim{R29} Beside the compiled codes, the lab maintains two standing
+radiative products generated from pinned spectroscopy and stored by parameter hash: correlated-$k$ gas tables for
+water vapour, carbon dioxide and ozone in nitrogen--oxygen air spanning 0.1~Pa to 3.2~bar, 100--375~K and water
+mixing fractions up to 0.5, and a per-world curved-air table builder.\claim{R28}
 
-Whatever their switches, most repairs belong to three classes, which differ in what was fitted to the test
-world. A general repair contains no coefficient fitted to the test world or chosen for it, since its values
-follow from a unit, a scaling law, a parameterization fitted over a stated range or the code's own intent, and
-its limits are therefore those of its laws (Table~\ref{tab:reach}). One step nearer the world, a general method
-computes a quantity of the world's own column offline, and the patched codes apply it as computed, as they apply the curved-air terms, differences between spherical and flat solutions of a clear column of the test world's air. In a calibration, by contrast, a code's
-own coefficients are adjusted until its output matches a reference on chosen columns or states of the test world:
-the reference model for PlaSim's radiation, and CM1's boxes, air lifted at both gravities and a particle model's
-snowflakes for its rain and cold cloud.
-The gas-band change has a part of each of these last two kinds: its coefficients were fitted to the reference
-beam's loss above every level of the 295~K column on which the curved-air table was built, a quantity computed for that column, and the Rayleigh and
-water multipliers were then refitted with them until PlaSim's layers matched the reference, so the tables list it as a calibration. A second convention separates a repair from its setting: the code change that turns an
-Earth value into a parameter is counted as the repair and the lunar value entered in it as a setting, so CM1's
-gravity, Sun, carbon dioxide and oxygen are general repairs with lunar settings, while CM1's zeroed trace gases
-and ozone and SWAN's air density, entered as fixed values in the code, are settings alone. Beyond the three
-classes and the settings, the remaining kinds of change are a capability, a process the released codes lack; a
-coupling, the use of one model's fields to force another; an avoidance, a configuration of a released code
-chosen to keep the runs clear of a defect or an Earth default; a bound, a value chosen between two rules that
-bracket an unsettled process; and a mitigation, a cap on what one scheme passes to another.
+Across all components, repairs fall into three physical classes distinguished by how tightly they bind to the test
+world. General repairs introduce zero coefficients tuned to the Open Moon, deriving their action from units,
+similarity laws, physics valid over a stated domain or the code's own design (Table~\ref{tab:reach}). General
+methods evaluate properties of a world's clear column offline---such as spherical versus flat radiative flux
+differences---and pass the resulting table directly to the dynamical models. Calibrations, by contrast, tune model
+coefficients until broadband or bulk outputs match a reference on target columns or states: the line-by-line
+reference for PlaSim's radiation, CM1 boxes for warm-rain starting drop diameters, and McSnow crystal growth for
+melted-snow drop diameters (plus snow sublimation in archived dimmed runs). The shortwave gas-band update combines both structures, fitting transmission curves to line-by-line
+absorption above each level before refitting Rayleigh and water multipliers, so the tables classify it as a
+calibration with general structure. Separate conventions mark scenario settings (entering lunar gravity or gas
+fractions into a general switch), capabilities added where released codes omit a process (ion leakage,
+electrification, top-of-atmosphere infrared from a host planet, basin ocean coupling), couplings transferring fields
+between models, configuration avoidances, bounds bracketing unsettled physics, and mitigations capping out-of-range
+inputs.
 
-\textbf{Defects and Earth defaults removed or avoided.} Two of ExoPlaSim's four defects are removed in the code: the
-patched PlaSim turns the Sun at the synodic rate continuously from the first step, a mode that assumes a
-steady, non-synchronous rotation, and converts convective rain per 86,400~s. A third is avoided with
-ExoPlaSim's own \code{fixedorbit} switch, whose documentation describes only the freezing of Milankovitch
-variations; set, it makes PlaSim use the configured orbit. These three ExoPlaSim repairs are built for other
-configurations of the released code as well, the synodic clock for any steady, non-synchronous rotation, the
-unit for any model day, a synchronous one included, and the switch for any configured orbit, and the Sun clock
-has been reported to ExoPlaSim's developers \autocite{goldman2026solang}.\claim{N02} The calendar's slip is avoided by
-configuration in the same way: with a year of 17,160 half-hour steps, twelve whole model days, the ten output
-means of each model day are written at the same places in every year, although the synodic Sun still shifts
-3.2\textdegree\ a model day against those means, so analyses sort the output by the Sun's position. SWAN's
-defect and its Earth default are likewise avoided by configuration, the uninitialised read of its breaker
-parameter by keeping depth-induced breaking on in every run, and its default initial state, whose 2~s peak
-period has Earth's dimensions, by starting from rest or from hotstart files. CM1's density fault, by contrast, is removed in the builds of
-the boxes on the refined-physics state, whose simple boundary layer divides its tendencies by the air's density
-before the solver applies them, a repair that holds in every run with $\code{ipbl} = 2$.\claim{R17} ExoPlaSim's
-fourth defect, the humidity held in its mean output, stays in the model, and the analyses correct for it as they
-read the output: each interval's mean humidity is taken as the average of a record and the next, and the first and
-last records of each year's file are left out.\claim{R27} Two faults of uncertain cause stay open as well, the
-parting of CM1's threaded runs and PlaSim's cold lowest level, so CM1 runs that must repeat use one thread, and analyses of the
-lowest level screen the cold windows.
+\textbf{Removing and avoiding the fourteen defects.} Eight of the fourteen confirmed released-code defects are
+patched directly (seven in the standard lab patch series and one in an optional study patch). In ExoPlaSim, four
+timekeeping patches turn the Sun continuously at the synodic rate for steady non-synchronous rotation
+(\code{NSUNCLOCK}, reported upstream in \citeauthor{goldman2026solang}~\citeyear{goldman2026solang}), convert
+convective rain per 86,400~s (\code{CONVDAY}), step dynamics on the physics interval
+$\code{delt} = \omega\times\code{deltsec}$ (\code{NDYNSTEP}), and convert all seven damping times with the sidereal
+day (\code{NDAMPTIME}); an optional study patch zeroes the duplicated conductive flux on sea ice thinner than
+0.10~m ahead of snow melt so thin ice counts incoming atmospheric heating once.\claim{N02}\claim{H49}\claim{H50}\claim{R28} Three more ExoPlaSim and SWAN defects
+stay cleared by configuration or reader discipline: setting \code{fixedorbit} enforces the configured orbit, keeping
+depth breaking active initialises SWAN's \code{KTETA} parameter, and a dedicated output reader averages adjacent
+records while excluding each year file's first and last entries to correct ExoPlaSim's held low-I/O humidity
+(\code{hus}).\claim{R27} PlaSim's omitted surface-reflected infrared in \code{lwr} stays open in the radiation
+routine, absorbed into the ground row when a longwave table includes one.\claim{H50} In CM1~r22.0, three lab patches
+divide \code{ipbl = 2} tendencies by air density (\code{ipbl2\_per\_mass}), advance the large-scale nudging window
+index by elapsed simulation time after every restart (\code{nudge\_window\_by\_time}), and declare per-column
+radiation variables private in RRTMG's longwave, shortwave and \code{calcksquick} OpenMP loops, eliminating
+multithread divergence.\claim{R17}\claim{H48} The two remaining CM1 defects affect diagnostics alone: readers
+restrict MM5 \code{z0t} and \code{z0q} to wet cells, and post-restart diagnostics discard fields written ahead of
+the first radiation call.\claim{H48} Outside those fourteen upstream defects, ExoPlaSim's calendar slip is avoided
+by configuring 17,160 half-hour steps (twelve whole lunar model days per year) and sorting outputs by solar hour
+angle, PlaSim's cold lowest-level windows are screened during analysis, and CM1's stock NSSL count-loss heating
+fault is mitigated in optional study patches that advect and vertically mix condensate mass and particle number
+jointly under identical transport weights.\claim{H51}
 
-\textbf{Scaling laws.} Because the fall-speed laws depend on gravity through the balance of weight and drag, their
-repair follows from a similarity argument. A particle falling in the regime $V = aD^b$ has a Reynolds number
-that grows as the Best number to the power $(b+1)/3$ \autocite{mitchell1996use}, and the Best number of a
-particle of fixed size is proportional to $g$, so $V \propto g^{(b+1)/3}$: at lunar gravity cloud droplets
-fall 6.04 times slower, raindrops 2.94 times and graupel 2.27 times.\claim{R02} The scaling is exact for
-particles whose mass grows as $D^3$ and area as $D^2$, as for drops, graupel and hail, within their fitted
-regimes, whereas snow and ice crystals, whose mass and area follow other powers, have a larger gravity exponent than the patch gives them. The Morrison and NSSL schemes pass the scaled speeds through their
-fall-speed laws and caps into collection and ventilation, although in NSSL the ventilation had to be scaled separately at eleven sites. Rain's own limits in Morrison's
-scheme follow from a balance of surface tension against weight: the largest drop that survives its fall scales with
-the capillary length \autocite{loftus2021physics}, so the patched scheme stretches the breakup lengths and the cap on rain's mean diameter by
-$(9.81/g)^{1/2}$ and shifts the cap on its fall speed by $(g/9.81)^{1/4}$, with a refinement for the air's density
-computed for gravities from the Moon's to Earth's; in a lunar box the scaled limits
-nearly doubled the rain at the ground and cut the share of falling rain that evaporated from 86 to
-48\%.\claim{R18}\claim{N03} Beyond the microphysics, CM1's Rayleigh damping rate and its boundary-layer length
-are scaled with the sixfold stretch of the dry dynamics, by $g/g_\mathrm{E}$ and $g_\mathrm{E}/g$, and
-WRF-ELEC's sub-step lengthens from 0.75 to 6.8~s, so that graupel settles through about 1\% of a layer per
-sub-step in the 2~km layers of the lunar charging zone, at 0.44 of Earth's fall speed, though, with the graft's driver rounding each model step to whole sub-steps, the boxes run one 8~s sub-step per model step.\claim{R03} SWAN's repair is a similarity
-scaling as well: the reduction above the knee takes $f\,g_\mathrm{E}/g$ in place of $f$, which moves the knee
-to $g/g_\mathrm{E}$~Hz, reproduces stock SWAN at standard gravity and restores the model's gravity
-similarity.\claim{R04}
+\textbf{Scaling laws and general repairs.} Hydrometeor fall speeds follow a Best-number similarity balance between
+weight and drag \autocite{mitchell1996use}: in any power-law regime $V = aD^b$, terminal velocity scales as
+$g^{(b+1)/3}$ for fixed drop geometry, slowing cloud droplets 6.04-fold, raindrops 2.94-fold and graupel 2.27-fold
+at lunar gravity.\claim{R02} That exponent is exact where mass varies as $D^3$ and cross-section as $D^2$ (drops,
+graupel and hail), while nonspherical snow and cloud ice take steeper habit-dependent exponents configurable via
+namelist switches alongside lifted Morrison anvil-ice ceilings (0.3~cm$^{-3}$ crystal cap and 250~\textmu m instant
+snow conversion).\claim{R28} Both Morrison and NSSL propagate scaled fall speeds into collection and ventilation
+(with NSSL ventilation patched at eleven sites). Raindrop breakup and mean-diameter caps scale with the capillary
+length $\sqrt{\sigma/\rho_w g}$ \autocite{loftus2021physics}, stretching Morrison's diameter limits by
+$(9.81/g)^{1/2}$ and fall-speed cap by $(g/9.81)^{1/4}$ with an air-density refinement across lunar-to-Earth
+gravities---a repair that nearly doubled surface rainfall (33 to 63~mm per lunar day) and reduced rain evaporation
+from 86 to 48\% in a lunar test box.\claim{R18}\claim{N03} Warm-rain autoconversion and accretion accept gravity
+scaling factors ($0.166$ and $0.340$ on the Moon) through an opt-in switch.\claim{R28} Outside microphysics, CM1
+scales the Rayleigh damping rate by $g/g_\mathrm{E}$ and boundary-layer mixing length by $g_\mathrm{E}/g$, WRF-ELEC stretches
+its electrification sub-step from 0.75 to 6.8~s (running one 8~s sub-step per model step in the lunar boxes) to keep
+graupel settling near 1\% of a 2~km layer,\claim{R03} and SWAN evaluates its wind-input knee at $f\,g_\mathrm{E}/g$,
+restoring gravity similarity while matching stock SWAN at standard gravity.\claim{R04}
 
-Other general repairs remove an Earth value directly. CM1's gravity becomes one build constant for its
-dynamics, its radiation, its CAPE diagnostic and both microphysics schemes, and its Sun is computed from a solar day, a flux and a starting hour angle read from spare namelist reals, with each column of a ring at its own longitude;
-to match that Sun, CM1's five soil layers are thickened to 5--80~cm, 1.55~m in all, so that they reach below
-the thermal wave of any solar day from a few Earth days to the Moon's. PlaSim's orbit regresses the equinox with the
-orbit's node, a turn in 6,798 days counted from the run's first step, so that the Sun's distance keeps its year
-while the tilt's seasons follow the eclipse year.\claim{R26} In the electrification grafted into CM1,
-two limits set at Earth's values are removed: lifting WRF-ELEC's 180~kV\,m$^{-1}$ cap lets the breakdown field's
-scaling with the air's density act wherever flashes start, however dense the air there, and in the patched
-graft the flash log records each channel's reach from the charge the flash adds to the ions, where the
-released code recorded it only above a charge threshold set for Earth's storms. Two more concern PlaSim's cloud.
-The patched CCM3 formula counts heights and precipitable water at Earth's gravity and scales the mixing ratio by
-$g/g_\mathrm{E}$, which gives each cloud the water path it would hold at the same pressures on
-Earth,\claim{R16} while cloud colder than $-38$\,\textdegree C is given Ebert and Curry's parameterized ice
-optics \autocite{ebert1992parameterization} through a delta-scaled two-stream, with an effective radius from
-Kristjánsson and Mitchell's table \autocite{kristjansson2000impact}, in place of liquid water's. The
-parameterization was, however, fitted to crystals of 10~\textmu m and larger, sizes the table gives only above
-190~K, so in the coldest lunar cloud the optics are extrapolated in size.\claim{R12} Both codes take the convective
-gust in Beljaars's form \autocite{beljaars1995parametrization}, $w_* = (g\,h\,B/\theta_v)^{1/3}$, from the boundary
-layer's depth $h$ and the surface's buoyancy flux $B$ at the run's gravity: CM1's surface layer over water, as it
-already computes it over land, and PlaSim's surface transfer over every surface, in place of the free-convection
-term over water and the least wind of 1~m\,s$^{-1}$, with CM1's least wind of 0.1~m\,s$^{-1}$; the 1~m\,s$^{-1}$
-stays as the least wind shear of PlaSim's vertical diffusion.
-Over that water PlaSim also takes the similarity theory of CM1's surface layer, carried to the height of its lowest
-level, two of whose constants stay those of Earth's air: the viscosity in the roughness of smooth flow and a cap of
-2.85~mm on the roughness.\claim{R19}
+Direct general repairs eliminate remaining hardcoded Earth parameters. CM1 reads gravity, carbon dioxide, oxygen,
+top soil depth (defaulting to five layers from 5 to 80~cm, 1.55~m total), solar day, solar constant and declination
+from namelists, giving each column of a ring its local hour angle.\claim{R28} PlaSim precesses the equinox through
+a complete turn every 6,798.38~days (\code{PRECYEARS}) while preserving the count across restarts so axial seasons
+follow the eclipse year.\claim{R26} In WRF-ELEC, lifting the 180~kV\,m$^{-1}$ cap lets density-scaled breakdown
+operate throughout dense lower air, and flash logging records channel reach directly from charge transferred to
+ions.\claim{R16} PlaSim's patched CCM3 cloud water evaluates heights and precipitable water at Earth gravity while
+scaling mixing ratio by $g/g_\mathrm{E}$, preserving equal water path at equal pressure.\claim{R16} Both atmospheric
+models adopt Beljaars's gravity-dependent convective gust $w_* = (g\,h\,B/\theta_v)^{1/3}$
+\autocite{beljaars1995parametrization} over water---replacing CM1's gravity-free marine gust and PlaSim's
+free-convection constant and 1~m\,s$^{-1}$ surface floor (retaining 0.1~m\,s$^{-1}$ for surface transfer while
+leaving 1~m\,s$^{-1}$ in vertical wind shear)---and PlaSim adopts CM1's surface-layer similarity over ice-free water,
+computing column kinematic viscosity from Sutherland's dynamic-viscosity law (with configurable Earth-air default
+constants) divided by column air density while retaining Charnock's constant, Fairall's scalar roughness and a
+2.85~mm roughness cap.\claim{R19} An opt-in nonlocal
+boundary-layer scheme (\code{NPBL}) supplements PlaSim's local vertical diffusion in unstable layers.\claim{R28}
 
-\textbf{Curved air.} Both atmospheric models, PlaSim and CM1, take the curved geometry from the general method,
-a table of curved-air terms computed for one clear column of the test world's air. For the 295~K column on which
-the method was built, 1.2~atm of air with 205~kg\,m$^{-2}$ of water over a 294.9~K surface, the radiation of the
-same air was traced once, offline, through 100 spherical shells
-and through the same layers taken flat, at solar elevations from $-90$ to 90\textdegree, with the differences
-tabulated. Sunlight from 360~nm to 5~\textmu m was traced in 10,697 spectral channels, whose construction the
-appendix gives, the 282 weakly absorbing channels by spherical successive orders of scattering from an in-house
-sky solver, and the rest by the pseudo-spherical approximation \autocite{dahlback1991new,kylling1995reliable}, a
-direct beam through the shells with the diffuse light of a two-stream, which the code runs only with the Sun above
-the horizon, so that their twilight lacks scattered light. The infrared escape, for its part, was traced through
-the same shells by impact parameter. The differences are summed in two terms: the widening of the shells above
-each square metre of ground, $-6.5$~W\,m$^{-2}$ net, and the curved light and escape, the twilight and the low
-Sun's side light, $+0.7$~W\,m$^{-2}$.\claim{R05} Tabulated at 167 solar elevations from $-40$ to 90\textdegree,
-the terms are applied in the patched codes to every column and hour, below the horizon as well as above: each
-PlaSim layer and each CM1 level gains its tabulated sunlight, the ground gains its share scaled by the column's
-clear-sky fraction, and each layer loses to space its extra infrared escape, scaled with temperature to the
-fourth power. Fitted to straight rays through the same shells, PlaSim's slant factor becomes the Moon's,
-$(\mu+a)/(\mu^2+b\mu+c)$, within 0.30\% for water vapour and 0.08\% for well-mixed air
-(Figure~\ref{fig:slant}).\claim{R06} The daytime terms, however, include a difference of solvers as well as of
-geometry: with the Sun overhead, where curvature leaves the beam's path unchanged, the spherical solver's ground
-still receives 1.3\% less sunlight than the two-stream's, so by day the terms also shift PlaSim's sunlight from the two-stream reference that PlaSim was calibrated against toward the successive-orders solver's.\claim{R07} The design case takes the terms the same method computes on a 301~K column with 331~kg\,m$^{-2}$ of
-water, in 11,559 channels, where they sum to a net loss of 8.0~W\,m$^{-2}$, the shells' widening losing 8.7 and the
-curved light gaining 0.7; it keeps the 295~K column's slant factors, against which the shortwave calibration was
-fitted, and applies each layer's terms in the share of its column clear of cloud above it, a refinement that cools
-the climate by about 1~K, while the ground's twilight is taken at a ground albedo of 0.1, whatever the ground's own, 11\% too strong
-over the turned run's land and 3\% too weak over its sea, and 1.5--4.5 times too strong over snow or sea ice, which
-that run never holds.\claim{R24} Since the table
-is computed for one column, for another world it is recomputed from that world's own column and starlight, and how close to
-the horizon a flat treatment holds there depends on the height of the scattering layer against the radius: the
-plane-parallel codes that separate surface and aerosol in remote sensing hold typically to about
-80\textdegree\ from the zenith on Mars, and to about 65\textdegree\ on Titan, whose haze has a scale height of
-about 80~km, 3\% of its radius \autocite{vincendon2010spherical}. Even on Earth, a spherical atmosphere intercepts
-2.5~W\,m$^{-2}$ more sunlight than flat layers in the global mean and absorbs 1.5~W\,m$^{-2}$ more of it
-\autocite{prather2019round}.
+\textbf{Curved air and radiative calibration.} Both atmospheric codes incorporate spherical geometry from a
+per-world curved-air table generated offline by the lab's builder.\claim{R28} Tracing radiation through 100
+spherical shells against flat layers across solar elevations from $-90$ to 90\textdegree\ partitions sunlight
+between 360~nm and 5~\textmu m into roughly $1.1\times 10^4$ spectral channels (10,697 at 295~K; 11,559 at 301~K;
+Appendix), solving weakly absorbing channels by spherical successive orders of scattering and stronger channels by
+pseudo-spherical two-stream transfer \autocite{dahlback1991new,kylling1995reliable}, while integrating thermal
+escape by impact parameter.\claim{R05}\claim{R24} On the 301~K column (331~kg\,m$^{-2}$ water vapour), spherical
+shells yield a net clear-sky change of $-8.00$~W\,m$^{-2}$ ($-8.74$ from shell widening and $+0.73$ from twilight
+and side illumination, against $-5.83$~W\,m$^{-2}$ on the 295~K column), tabulated across 167 elevations from $-40$
+to 90\textdegree\ and applied to each layer's clear sky above (\code{NTWLCLEAR}) with night fluxes zeroed ahead of
+each radiation pass (\code{NTWLZERO}) so diagnostic cloud-forcing passes count twilight once.\claim{R06}\claim{R24}\claim{H40}
+Straight-ray fits through those shells replace PlaSim's Earth slant factor of 35 with $(\mu+a)/(\mu^2+b\mu+c)$,
+accurate within 0.30\% for water vapour and 0.08\% for air (Figure~\ref{fig:slant}).\claim{R06} Because the spherical
+solver transmits 1.3\% less overhead sunlight to the surface than the two-stream solver, daytime curved-air terms
+shift PlaSim slightly toward the successive-orders reference.\claim{R07} Across planets, curvature errors scale
+with the scattering-layer height over radius: plane-parallel remote-sensing codes hold to roughly 80\textdegree\
+zenith angle on Mars and 65\textdegree\ on Titan (whose haze scale height reaches 3\% of radius,
+\citeauthor{vincendon2010spherical}~\citeyear{vincendon2010spherical}), and spherical Earth intercepts 2.5~W\,m$^{-2}$
+more global-mean sunlight than flat layers \autocite{prather2019round}.
 
 \begin{figure}[tbp]
 \centering
@@ -150,49 +130,45 @@ horizon.}
 \label{fig:slant}
 \end{figure}
 
-\textbf{Calibration against the reference.} PlaSim was calibrated against the reference model and its
-correlated-$k$ emulation \autocite{lacis1991description}. The reference is clear-sky and line-by-line, built on
-HITRAN lines of water, carbon dioxide and oxygen, a re-implementation of MT\_CKD \autocite{mlawer2023inclusion} at version~4.3,
-HITRAN's collision-induced absorption \autocite{karman2019update}, in its files of 2018--2024, and Rayleigh
-scattering,
-with gravity falling as $GM/r^2$ and a pseudo-spherical direct beam; its emulation reproduces the outgoing
-longwave within 0.4~W\,m$^{-2}$ at 288--290~K and within 1.4~W\,m$^{-2}$ for a saturated 330~K lunar
-column.\claim{R08} Each calibration was fitted to the residual of the one before. The first fitted a Rayleigh
-multiplier and a weaker water continuum to two totals on global-mean columns, bringing the clear-sky albedo
-within 0.007 and the outgoing longwave within about 2~W\,m$^{-2}$. The second refitted the Rayleigh multiplier with a multiplier on the near-infrared water
-absorptivity on eleven columns and brought the share of arriving sunlight absorbed in the air from 7.7--8.2
-percentage points short to within 0.3 points rms.\claim{R09} By layer the fit still placed sunlight low: on the
-295~K column, PlaSim put almost nothing above 85~km, where the reference absorbs
-4.2~W\,m$^{-2}$. In a third step, three carbon dioxide and oxygen bands, each fitted to the reference beam's loss
-above every level within 0.13\% of its energy, and a refit of both multipliers brought the layers within
-0.97~W\,m$^{-2}$ rms of the reference, from 1.71 (Figure~\ref{fig:layers}).\claim{R10} In the longwave, the
-first calibration had fitted PlaSim's water continuum to the outgoing flux, which a scheme can match while
-misplacing its cooling by 10~W\,m$^{-2}$ in a layer. To place that cooling by layer, an extra escape to space
-for each layer and for the ground, fitted over land and over sea on about 2,100 cloud-free three-day means of
-the corrected-curved-air state and scaled with temperature to the fourth power, removes each layer's mean error on that state
-and leaves 1--5~W\,m$^{-2}$ from column to column.\claim{R11} A correction fitted on one state errs on another,
-by up to 6.8~W\,m$^{-2}$ in a layer when the 295~K fit is run at 301~K, so the correction is refitted for each state, level
-set and convection scheme.\claim{R25}
+PlaSim's broadband radiation calibrates sequentially against the lab's clear-sky line-by-line reference and its
+standing correlated-$k$ gas tables \autocite{lacis1991description}, built from HITRAN lines of water, carbon
+dioxide and oxygen, MT\_CKD~4.3 continuum \autocite{mlawer2023inclusion}, HITRAN collision-induced absorption
+\autocite{karman2019update}, Rayleigh scattering and $g = GM/r^2$ (matching line-by-line outgoing longwave within
+0.4~W\,m$^{-2}$ at 288--290~K and 1.4~W\,m$^{-2}$ on a saturated 330~K lunar column).\claim{R08}\claim{R28} Fitting
+Rayleigh scaling and a weaker water continuum brought clear-sky albedo within 0.007 and outgoing longwave within
+2~W\,m$^{-2}$; adding a near-infrared water multiplier cut air solar-absorption bias from 7.7--8.2 percentage points
+to 0.3 points rms across eleven columns; and adding three carbon dioxide and oxygen bands (each within 0.13\% of
+band energy) with refitted multipliers reduced layer rms error from 1.71 to 0.97~W\,m$^{-2}$
+(Figure~\ref{fig:layers}).\claim{R09}\claim{R10} In the infrared, a per-layer correction table fitted on cloud-free
+columns removes mean layer biases while leaving 1--5~W\,m$^{-2}$ column scatter.\claim{R11} Because scaling those
+rows with $T^4$ drifts by 5.7--15.4~W\,m$^{-2}$ at the top across a 15.7~K lunar temperature swing, the lab added a
+temperature-exponent switch (\code{NLWCEXP}, patch 27): fixed rows (\code{NLWCEXP = 0}) maintain top-of-atmosphere
+agreement within 0.3~W\,m$^{-2}$ on the fitted lunar state and within 1.9~W\,m$^{-2}$ across 15.7~K, whereas the
+Earth control retains $T^4$ scaling because fixed rows leave a 7.5~W\,m$^{-2}$ bias in the lowest south-polar layer
+against 4.3~W\,m$^{-2}$ when scaled.\claim{R25}\claim{R28}
 
-\textbf{Levels, convection and rain in the GCM.} The design case runs PlaSim on fifteen $\sigma$ levels laid out for
-the test world's scale height, which put the lowest level near 0.3~km and the next near 1.2~km, where the released
-ten levels give the lowest layer the first 1.73~km.\claim{R20} On these levels a simplified Betts--Miller scheme
-\autocite{frierson2007dynamics} replaces the Kuo-type one: it relaxes a convecting column toward a moist adiabat, and its humidity toward 0.7 of
-saturation, over two hours, and treats convection spanning more than 200~hPa as deep, a depth test set in pressure
-that spans 16\% of the lunar surface pressure and would need scaling for a world at another pressure; the same
-200~hPa above a shallow cloud's base caps its top in place of the released 700~hPa. The two hours are the control
-value of Frierson's Earth aquaplanet; stretched sixfold with the dry dynamics, as CM1's damping time and mixing
-length are, they become 12~h, and the effect of the relaxation time alone is unmeasured.\claim{H46} The scheme and
-the closures tried with it remain under test, since at every box the GCM's rain departs from CM1's beyond the
-tolerances of the test set out under Results.\claim{R21} Falling rain evaporates from drop sizes at the world's fall speeds in place of
-PlaSim's constant: its drops start at mean diameters fitted to the lunar CM1 boxes and to lunar snow, 0.44~mm for
-rain formed in warm cloud and 2.95~mm for rain melted from snow, grow by self-collection, break up at a size scaled
-with the capillary length and fall by laws computed at the world's gravity and air, so that the scheme's structure
-is general and its starting sizes a calibration.\claim{R22} Two further calibrations fit PlaSim's cold cloud to the
-lunar column: factors on the water and crystal size of cloud colder than $-38$\,\textdegree C in its top three
-layers, computed from slabs of air lifted through those layers at lunar and at Earth gravity, and a sublimation of
-falling snow taken from the snowflakes that McSnow, a particle model of ice growth \autocite{brdar2018mcsnow},
-grows at lunar gravity, fitted on two CM1 boxes.\claim{R23}
+\textbf{Levels, convection, cloud phase and precipitation.} Level sets are generated automatically from each world's
+scale height: worlds near Earth's scale height retain ten $\sigma$ levels, while the Open Moon uses fifteen levels
+placing the lowest level near 0.30~km and the second near 1.16~km (replacing a 1.73~km bottom layer).\claim{R20}\claim{R28}
+Simplified Betts--Miller convection \autocite{frierson2007dynamics} offers an opt-in alternative to Kuo-type
+convection, relaxing toward a moist adiabat and reference relative humidity (default 0.7) over an adjustable
+relaxation time (2~h default, 12~h by lunar dry-dynamics stretch) with a pressure-scaled shallow top 200~hPa above
+cloud base; because closure tests remain open on both Earth and the Moon, Kuo-type convection stays the universal
+default while Betts--Miller runs in the lunar design configuration.\claim{H46}\claim{R21} Falling rain evaporates
+from evolving drop diameters (starting at 0.44~mm for warm rain from CM1 boxes and 2.95~mm for melted lunar snow
+grown with McSnow \autocite{brdar2018mcsnow}) using gravity-scaled breakup and fall laws; falling snow sublimates
+by PlaSim's constant \code{gamma} in the lab series while archived dimmed runs also ran a McSnow-fitted snow
+sublimation option.\claim{R22}\claim{R23} For cloud radiation, the standard series provides Ebert--Curry
+ice optics \autocite{ebert1992parameterization} below $-38$\,\textdegree C using Kristj\'ansson--Mitchell radii
+\autocite{kristjansson2000impact} (extrapolated below 190~K where radii drop below 10~\textmu m) alongside opt-in
+cold-cloud path and radius multipliers (\code{ZICEWF}, \code{ZICERF}, held at unity in current full-light runs
+because radiative--convective gravity pairs and PlaSim cover diagnostics leave zero basis for larger ice
+multipliers).\claim{R12}\claim{G31}\claim{G32}
+To represent mixed-phase snow above $-38$\,\textdegree C, an optional study patch introduces the ECMWF Integrated
+Forecasting System quadratic liquid fraction between 250.16 and 273.16~K \autocite{ecmwf2023ifs}, combining
+separate liquid and frozen radiative patches per layer with separate cloud-ice and snow optical radii calibrated
+from CM1 columns; a second study patch tests a local dilute saturated-ascent condensate diagnosis against CM1
+profiles.\claim{R28}\claim{G31}
 
 \begin{figure}[tbp]
 \centering
@@ -206,42 +182,42 @@ the lowest 7~km.}
 \label{fig:layers}
 \end{figure}
 
-\textbf{Processes and capabilities added.} WRF-ELEC's charge separation, discharge and screening, which CM1
-lacks, were grafted into it: the NSSL scheme with charge on every hydrometeor; a Poisson solver by Fourier
-transform across the periodic domain and a tridiagonal solve on CM1's stretched levels; WRF-ELEC's cylindrical
-discharge \autocite{ziegler1994observed} and its three-dimensional discharge adapted from
-\textcite{macgorman2001lightning}, on a domain that wraps round; and its screening layers, available and off in
-the lunar runs.\claim{R12} For runs that last weeks, the graft was given leakage of charge through a
-conductivity column computed for the lunar air. Ground strikes had to be bounded, because WRF-ELEC's two Earth
-rules bracket them widely on the Moon: under its stopping field every lunar channel stops 15--25~km up, while
-its $-7$\,\textdegree C rule alone counts every channel that reaches that level. Between them, the bound counts a
-downward channel that reaches the $-7$\,\textdegree C level as a strike only if its potential can drive a leader the rest of the way down, at an internal field of 1~kV\,m$^{-1}$ at sea-level density, scaled with the
-air's density. Point discharge from the ground was added to the graft as well, as an option that stays off in the lunar runs.\claim{R13} For the graft's ice a mitigation was added: where the ice outgrows RRTMG's optics, CM1's radiation reads sizes capped at 140~\textmu m and logs the excess. PlaSim, too, is given a
-capability, a broadband downward infrared flux at the model top, by day and by night, for a source above the
-air, such as a giant host planet's glow on a moon.
+\textbf{Basin-resolved seas.} Replacing ExoPlaSim's 50~m slab with circulating seas couples MITgcm~checkpoint69s
+\autocite{mitgcm2026checkpoint69s,marshall1997finite} onto the atmosphere's horizontal cells using its hydrostatic
+solver, the JMD95Z equation of state \autocite{jackett1995minimal}, the Gaspar--Gr\'egoris--Lefevre vertical
+turbulence closure \autocite{gaspar1990simple}, rescaled vertical coordinates ($z^*$) and fifteen levels starting
+with a 4~m surface layer over partial bottom cells (mean wet depth 1,027~m across 667 wet cells partitioned into
+167 connected basins).\claim{R29} Every 1,800~s step, ExoPlaSim and MITgcm exchange double-precision fields over
+named pipes: the atmosphere supplies net heating, penetrating shortwave (restricted to ice-free water above
+freezing), liquid water flux adjusted for snow and sea-ice storage, wind stress and land/ice masks, and the ocean
+returns updated water temperature plus supercooling heat adjustment.\claim{R29} Because coarse cells frequently
+border land or adjacent closed basins, \code{wind.patch} feeds cell-centred stress magnitude to vertical turbulence
+while keeping momentum stresses on velocity faces. An external level-management reservoir balances each connected
+basin's mean liquid imbalance while allowing currents and local precipitation-minus-evaporation to redistribute
+heat and salinity internally; closing internal cell faces yields a paired isolated-column mode sharing identical
+bathymetry, stress and vertical mixing.\claim{R29} South Pole--Aitken (155 cells, 17.65\% of water area) runs at
+seawater strength (practical salinity 35) while other basins run fresh; because TEOS-10 places the crossover where
+maximum liquid density coincides with freezing at 23.82~g\,kg$^{-1}$, seawater continues sinking to freezing whereas fresh
+basins stratify below 3.98\,\textdegree C. Because the shared ice module uses the freshwater 0\,\textdegree C
+freezing threshold, the native coupler halts automatically whenever any saline cell cools to or below
+0\,\textdegree C.\claim{R29}
 
-\textbf{Forcing from the GCM.} Running CM1 inside the GCM's climate adds structural limits to the Earth values
-in the code: a ring of columns along a latitude circle lacks the transport across the circle, and a box lacks
-any day--night circulation larger than itself; stock CM1 also lacks a lunar Sun, forcing above its boundary
-layer and nudging that follows terrain; a box forced with the advection along the rings alone rained in the mornings and
-stayed clear and hot in the afternoons.\claim{H32} CM1 receives what the slice lacks from the GCM's fields, which the GCM computed with the Earth values that remain in it. For the two structural absences, a
-heating and moistening by local time and height, taken from the GCM, imposes the effect of the day--night
-circulation a box lacks and, as a single local-time bin, of the transport across the circle a ring lacks. The
-absences of stock CM1 are filled in turn: each ring column has its own Sun, a box one Sun for all its columns,
-and on tilted rings each column has its own Coriolis parameter, acting on departures from the base-state wind;
-CM1's own large-scale advection uses the GCM's mean vertical wind; and over terrain each column is
-nudged and forced at its own height above sea level. In the boxes forced from the refined-physics state, the heating and
-moistening are the GCM's own, the storage of its column less its physics, taken through the whole column, and
-CM1's temperature and vapour are held to the GCM's only above the top of the GCM's convection, the lowest level
-above which it forms less than 1\% of its convective rain: that top stands near 73~km at the boxes' sites, and the
-hold begins near 94~km and is full near 131~km, so that CM1's temperature, moisture and convection develop freely
-through the column in which the GCM convects. Their wind is pulled toward the GCM's mean vector by local time over two hours from
-the GCM's lowest level, near 0.3~km, up, the GCM's air is drawn in where the mean wind converges, and a sea box's
-surface is held at the site's mean temperature.\claim{R14} Beyond the storms, the GCM forces the seas as well: SWAN is driven by the GCM's surface stress, converted through Wu's drag law inverted to an
-equivalent wind, so that its friction velocity is within $-2.5$ to $+1.2$\% of the GCM's, on spherical
-coordinates at the lunar radius and with its frequency band scaled by $g/g_\mathrm{E}$, and SWASH, run
-unmodified, takes lunar gravity as an input and SWAN's spectra at its boundary.\claim{R15} Over Titan's polar
-lakes, a Titan GCM's winds likewise force a wave model, PlanetWaves \autocite{detelich2026modeling}, adapted from an
-Earth model to other planets' gravity, air and liquids \autocite{schneck2026modeling}. Since the methods that force CM1
-impose only the GCM's fields and the slice's geometry, they are built for a slice of any world's GCM whose
-convection top is known.
+\textbf{Electrification, GCM forcing and waves.} Electrification grafts WRF-ELEC into CM1: charged NSSL
+hydrometeors, an FFT/tridiagonal Poisson field solver, cylindrical and three-dimensional wrapped discharges
+\autocite{ziegler1994observed,macgorman2001lightning}, optional screening layers and clear-air ion leakage through
+a lunar conductivity column.\claim{R12}\claim{R13} Ground strikes take a physical bound between WRF-ELEC's stopping
+field (halting channels 15--25~km aloft) and its $-7$\,\textdegree C rule: a downward channel reaching
+$-7$\,\textdegree C counts as a ground strike when its potential sustains a density-scaled 1~kV\,m$^{-1}$ leader to
+the ground; point discharge stays available as an off switch, and RRTMG caps incoming ice radii at 140~\textmu m
+while logging every cap event.\claim{R13} PlaSim likewise gains broadband downward infrared inputs at model top for
+host-planet glow on exomoons. To run CM1 inside a global climate, local-time heating and moistening impose the
+large-scale circulation that a 192--385~km box lacks (and cross-circle transport a 2-D ring lacks; a ring-only
+advection box rained in mornings and stayed hot in afternoons).\claim{H32} Whole-column site forcing injects the
+GCM's dynamical tendencies throughout the convecting troposphere while nudging temperature and vapour only above
+the GCM's convection top (starting near 94~km, full near 131~km), nudges winds toward local-time GCM means over
+2~h from 0.3~km upward, draws in reference air under mean convergence, and supports self-generated large-scale
+ascent via damped gravity waves \autocite{kuang2008modeling} or weak temperature gradient relaxation
+\autocite{sobel2000modeling} (lab patches 10--11).\claim{R14}\claim{R28} At sea, SWAN receives GCM wind stress
+converted through inverted Wu drag (matching friction velocity within $-2.5$ to $+1.2\%$) on lunar spherical
+coordinates with frequencies scaled by $g/g_\mathrm{E}$, feeding spectra into unmodified SWASH---mirroring the
+GCM-to-wave coupling applied to Titan's hydrocarbon lakes \autocite{detelich2026modeling,schneck2026modeling}.\claim{R15}

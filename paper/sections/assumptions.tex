@@ -1,167 +1,162 @@
 \section{Earth values and defects in the released codes}
 
-ExoPlaSim's default orbit is one of the Earth values and defects found on the paths the lunar runs take through
-the four codes (Table~\ref{tab:inventory}). For each entry, the defect log in the code repository records its
-discovery and evidence, with its repair and measured effect where these exist, and the log also lists the entries found off the lunar runs' paths and the adaptation's own defects. Each Earth value in the table is right at Earth's
-ratios and errs as a world departs from them along the ratio it depends on, some steadily and some past a
-threshold, so the inventory is also a list of what to check on another world. How an Earth value is repaired, however, follows from its form: a dimensional constant is repaired with the world's own value or a law that gives it, a unit of time with the world's own unit, a geometry with a method computed for the world's own air, and a fit or simplification with a refit or a scheme that holds over the world's range.
+Auditing the code paths that lunar simulations execute across five community models---ExoPlaSim~3.4.2, CM1~r22.0
+with WRF-ELEC, MITgcm~checkpoint69s, SWAN~41.51 and SWASH~12.01---uncovered both Earth assumptions built into the
+physics and fourteen confirmed defects in the released codes (Table~\ref{tab:inventory}). CM1, MITgcm, SWAN and
+SWASH were designed by their developers for terrestrial weather, oceans and waves, where those constants and
+closures are well suited, while ExoPlaSim extends the terrestrial Planet Simulator toward exoplanets; running all
+five at the Moon's gravity, radius, column mass and slow rotation identifies where Earth assumptions depart from
+the physics. The repository's defect log documents each item's discovery, source lines, repair and measured effect,
+together with issues off the lunar paths and errors made during adaptation. Each Earth value performs accurately at
+Earth's ratios and departs along the ratio it depends on, some smoothly and some across a threshold, turning the
+inventory into a checklist for any new world. Repair method follows directly from form: modellers substitute the
+world's value or a scaling law for dimensional constants, convert time units to the world's clock, replace flat
+columns with spherical column calculations, and refit or replace empirical schemes outside their domain.
 
-Gravity, the commonest constant, is written into the codes as a number, a length and a frequency. As a number it is
-9.81~m\,s$^{-2}$ in four places on the lunar paths of CM1 release 22, its dynamics, the conversion of pressure to
-layer mass in RRTMG \autocite{iacono2008radiative}, its CAPE diagnostic and the Morrison microphysics, as well as
-in schemes off those paths, and 9.8, set twice, in WRF-ELEC's NSSL scheme, which also computes the ventilation of evaporating rain and depositing ice from Earth's fall speeds.\claim{H01}\claim{H02} As a length it
-sets the decay of CCM3's profile of cloud water \autocite{kiehl1996description}, from which PlaSim diagnoses its
-clouds' water, on a geometric height scale of $700\ln(1+\mathrm{PW})$~m written for Earth's gravity: with every
-pressure level six times higher, clouds above about 20~km, most of the lunar cover, were left nearly dry, and under
-a gravity stronger than Earth's the same profile leaves cloud too wet aloft.\claim{H18}\claim{W02} As a frequency
-it is written into SWAN as the 1~Hz knee above which the code reduces its linear wind input, a value its source
-comments call mostly arbitrary, and because the knee stays at 1~Hz while gravity changes, stock SWAN misses a
-sixfold gravity-similarity test by up to 5.44\% in significant wave height; with that linear input switched on, SWAN's
-sea at any gravity other than Earth's departs through that constant from the
-scaled image of an Earth sea wherever its frequency band includes frequencies above the lower of two knees, the code's 1~Hz and
-the $g/g_\mathrm{E}$~Hz that similarity would give, which is $g/g_\mathrm{E}$~Hz under weaker gravity and 1~Hz
-under stronger.\claim{H04}
+Gravity appears in the released codes as a bare number, a length and a frequency. Numerically, CM1~r22.0 writes
+9.81~m\,s$^{-2}$ into four routines on lunar paths---its dynamics, RRTMG's pressure-to-mass conversion
+\autocite{iacono2008radiative}, its CAPE diagnostic and Morrison microphysics---as well as unused schemes, while both CM1's stock NSSL scheme and WRF-ELEC's NSSL scheme set $g = 9.8$ twice and evaluate rain and ice
+ventilation from Earth fall speeds.\claim{H01}\claim{H02} As a length, Earth's gravity fixes the geometric decay scale of CCM3's cloud-water
+profile \autocite{kiehl1996description} at $700\ln(1+\mathrm{PW})$~m inside PlaSim: lifting pressure levels sixfold
+drained clouds above roughly 20~km of liquid and ice on the Moon, whereas stronger gravity makes high clouds
+excessively wet.\claim{H18}\claim{W02} As a frequency, SWAN pins the knee above which it tapers linear wind input at
+1~Hz, a value its own comments describe as mostly arbitrary; leaving that frequency fixed as gravity drops makes
+stock SWAN miss a sixfold gravity-similarity test by 5.44\% in significant wave height whenever the simulated band
+crosses the lower of 1~Hz and $g/g_\mathrm{E}$~Hz.\claim{H04}
 
-The other constants have the scale of Earth's air, storms, composition and rotation. SWAN fixes the air's density
-at 1.28~kg\,m$^{-3}$, against a mean of about 1.40 in CM1's air over the equatorial seas.\claim{H05} In the
-storms, WRF-ELEC caps at 180~kV\,m$^{-1}$ a breakdown field scaled with the air's density
-\autocite{dwyer2003fundamental}, a cap that binds on Earth only below about 4.5~km, beneath where flashes start,
-but in lunar air below about 36~km, where it lowers the field by 44\% at the ground. Its rule for ground strikes was
-drawn from Earth's storms: the code declares a ground strike when a channel reaches air warmer than
-$-7$\,\textdegree C, about 5~km above Earth's ground but 27--34~km above the Moon's.\claim{H03} Composition and rotation, finally, stay Earth's in CM1:
-RRTMG computes carbon dioxide from the calendar year and uses Earth's trace gases and ozone, while CM1's beta plane
-derives its gradient from Earth's rotation and radius.\claim{H06}
+Other constants encode Earth's air density, storm dimensions, composition and rotation. SWAN hardcodes air density
+at 1.28~kg\,m$^{-3}$ against roughly 1.40~kg\,m$^{-3}$ over the lunar equatorial seas.\claim{H05} In electrified
+storms, WRF-ELEC caps its density-scaled breakdown field \autocite{dwyer2003fundamental} at 180~kV\,m$^{-1}$, a
+ceiling active only below 4.5~km on Earth but binding below 36~km in lunar air (lowering surface breakdown by
+44\%), and triggers ground strikes whenever a channel reaches air warmer than $-7$\,\textdegree C---5~km above
+Earth's surface, yet 27--34~km above the Moon's.\claim{H03} CM1's RRTMG assigns carbon dioxide by calendar year
+alongside Earth's trace gases and ozone, its beta plane computes planetary vorticity gradients from Earth's rotation
+and radius, its CAPE diagnostic mixes parcels over a fixed 500~m depth (a hundredth of a lunar scale height), and
+its boundary-layer depth relies on an Earth-fitted critical bulk Richardson number of
+0.125.\claim{H06}\claim{H52}
 
-Earth's day is the unit of time in the calendars of ExoPlaSim and CM1. ExoPlaSim's year of 360 days in 17,280 half-hour steps
-holds 12.08 lunar model days of 1,430 steps, so output kept by model time slips 120 steps a year against the
-model day, and with it against the released code's Sun.\claim{H08} PlaSim's orbit also holds the equinox fixed, as
-Earth's moves too slowly to matter over a run, whereas the Moon's regresses with its orbit's node in 18.6 years, so
-with the equinox held fixed the model's seasons drift from the eclipse year.\claim{H41} In CM1, the solar routine computes the Sun's position from Earth's 24-hour day, Earth's calendar and an obliquity of 23.5\textdegree, and the five soil layers, 1--16~cm thick, are sized for Earth's diurnal thermal wave, whereas under the month-long day the wave reaches about 0.6~m, below the deepest of them.\claim{H09}
+Earth's day and calendar govern timekeeping in both atmospheric models. ExoPlaSim's default 360-day year of 17,280
+half-hour steps divides into 12.08 lunar model days of 1,430 steps, causing model-time output to drift 120 steps
+per year against the Sun.\claim{H08} PlaSim's orbital code fixes the equinox in longitude, appropriate for Earth's
+26,000-year precession yet misaligned with the Moon's 18.6-year nodal regression.\claim{H41} CM1 computes solar
+angles from a 24-hour day, Earth's calendar and 23.5\textdegree\ obliquity, while its five soil layers span only
+1--16~cm, far shallower than the 0.6~m lunar thermal wave.\claim{H09}
 
-PlaSim and RRTMG treat each column as a stack of flat layers lit only while the Sun stands above that column's
-horizon, a geometry made for air a tenth of a percent of the radius tall. The test world's air is far taller.
-Against the same air in flat layers, with a pseudo-spherical direct beam for the sunlight, the design case's
-301~K column in curved shells absorbs 11.9~W\,m$^{-2}$ more sunlight and sends 19.9~W\,m$^{-2}$ more infrared to
-space, a net loss of 8.0~W\,m$^{-2}$, the sum of an 8.7~W\,m$^{-2}$ loss through the widening of the shells and a
-0.7~W\,m$^{-2}$ gain from the twilight and the low Sun's side light, and its ground receives 1.4~W\,m$^{-2}$ of
-twilight while the Sun is below the horizon.\claim{H11} Where PlaSim does allow for curvature, it uses Earth's: it stretches the low Sun's water path
-by Earth's horizon magnification,
-$35/\sqrt{1+1224\mu^2}$ with $\mu$ the cosine of the solar zenith angle
-\autocite{lacis1974parameterization,rodgers1967use}, where the Moon's factor is 13.5 for water vapour and 7.1
-for well-mixed air (Figure~\ref{fig:slant}).\claim{H12} The dynamical cores use the same flat or thin geometry,
-PlaSim's a thin shell and CM1's a flat slab, both with gravity constant with height, while the reference models
-compute with $g = GM/r^2$, by which lunar gravity is 5.4\% lower at the air's mass-mean height and 15.3\% lower
-at CM1's 150~km top.\claim{H13} PlaSim's vertical grid was laid out for Earth: its ten $\sigma$ levels are set at
-fractions of the surface pressure chosen for Earth's air, so that on the Moon the top three layers lie above 107~km, at 81--107~km and at 63--81~km, each spanning about 25~K, with ice saturation changing 55-fold across the second, while the lowest layer spans the first 1.73~km and the lowest 6.5~km holds two layers, too few to resolve the boundary layer's day--night shape.\claim{H33}
+Flat, sunlit-only radiation columns and Earth-spaced vertical grids distort a deep atmosphere. Against flat layers
+sharing a pseudo-spherical direct solar beam, the 301~K clear lunar column in spherical shells absorbs
+11.9~W\,m$^{-2}$ more sunlight and emits 19.9~W\,m$^{-2}$ more infrared---a net loss of 8.0~W\,m$^{-2}$, combining
+$-8.7$~W\,m$^{-2}$ from shell widening with $+0.7$~W\,m$^{-2}$ from twilight and low-Sun side illumination---while
+delivering 1.4~W\,m$^{-2}$ of twilight to the surface below the geometric horizon.\claim{H11} Where PlaSim includes
+curvature, it fixes Earth's horizon slant magnification at $35/\sqrt{1+1224\mu^2}$
+\autocite{lacis1974parameterization,rodgers1967use} against the Moon's 13.5 for water vapour and 7.1 for
+well-mixed air (Figure~\ref{fig:slant}).\claim{H12} Both dynamical cores also treat gravity as constant in a thin
+shell (PlaSim) or flat slab (CM1), omitting the 5.4\% gravity drop by 48.6~km and 15.3\% drop by 150~km.\claim{H13}
+PlaSim's default ten $\sigma$ levels leave the lowest lunar layer spanning 0--1.73~km (two layers in the bottom
+6.5~km) while stretching the top three layers across 63--81~km, 81--107~km and above 107~km, each spanning roughly
+25~K with ice saturation varying 55-fold across a single layer.\claim{H33}
 
-The radiation schemes were fitted to Earth's columns and Earth's Sun, and the test world's columns and filtered
-sunlight are far from both. PlaSim's fits err in the column's totals, in its split of sunlight and in the
-heights at which it absorbs and cools. In the totals, ExoPlaSim normalises its Rayleigh coefficient to the
-ultraviolet of a 5772~K blackbody, which for the shield-filtered Sun gives a coefficient too low, and PlaSim's
-water continuum over-absorbs at long paths, so that the uncalibrated run, with 25\% seas under the
-undimmed shield, passed 310~K and was still warming at 315.5~K in model year 12.\claim{H15} In the split, Lacis
-and Hansen's near-infrared water absorptivity, fitted to Earth's water paths over a stated range that ends at
-10~cm of precipitable water \autocite{lacis1974parameterization}, levels off toward half the sunlight, so over the
-test world's paths, from 17~cm upward, it left the air absorbing 7.7--8.2 percentage points too little of the
-arriving sunlight on eleven columns.\claim{H14}\claim{S08} By height, PlaSim's two shortwave bands omit carbon
-dioxide and oxygen, whose lines absorb sunlight high in a column 7.25 times Earth's, so once a water multiplier
-was calibrated on the column's total, the water absorbed their share lower down. PlaSim's longwave errs by height as well: with Sasamori's broadband absorptivities \autocite{sasamori1968radiative} and a water continuum that the first calibration fitted to the outgoing flux, it cools the lowest two layers 9.7--11.9~W\,m$^{-2}$ too much against the
-reference model's correlated-$k$ emulation and the air aloft up to 12~W\,m$^{-2}$ too little.\claim{H16}\claim{H17}
-Beyond the gases, PlaSim treats all cloud as liquid, giving it liquid water's optics and reckoning saturation over
-liquid at every temperature, so, on ten levels, the high cloud
-in its second layer from the top, at 180--204~K, forms only at 136--149\% of ice saturation. Moreover, the relative-humidity threshold above which it
-forms cloud in each layer was set for Earth, 0.983 in the lowest layer.\claim{H19}\claim{G16}
+Broadband radiation schemes fitted to Earth's columns and unfiltered solar spectrum break down in total fluxes,
+spectral partitioning and vertical heating. Inside ExoPlaSim's \code{solarini}, the Rayleigh routine normalises against a 5,772~K blackbody integrated on
+PlaSim's wavelength grid while integrating the star file over its own grid (where PlaSim's Earth default is
+1.0), yielding 0.274 for the unfiltered Sun (warming an uncorrected Earth control by 5.0~K) and 0.214 for the
+filtered lunar Sun; coupled with PlaSim's water continuum over-absorbing long paths, an uncalibrated lunar run
+climbed past 310~K to 315.5~K by year 12.\claim{H15}\claim{H52} Lacis and Hansen's near-infrared water absorptivity,
+fitted up to 10~cm of precipitable water \autocite{lacis1974parameterization}, saturates too low across lunar paths
+above 17~cm, leaving the air 7.7--8.2 percentage points short of reference solar absorption across eleven
+columns.\claim{H14}\claim{S08} PlaSim's two solar bands omit carbon dioxide and oxygen absorption altogether, so
+calibrating a water multiplier shifts upper-air absorption downward. In the infrared, Sasamori's broadband
+absorptivities \autocite{sasamori1968radiative} with a continuum tuned to outgoing flux overcool the lowest two
+lunar layers by 9.7--11.9~W\,m$^{-2}$ while undercooling air aloft by up to 12~W\,m$^{-2}$---and even on an Earth
+control over observed sea temperatures, PlaSim's clear-sky outgoing infrared falls 13--15~W\,m$^{-2}$ short of
+CERES measurements (253.1--255.0 against 268.1~W\,m$^{-2}$).\claim{H16}\claim{H17}\claim{H52} PlaSim further assigns
+liquid-water optics and liquid-water saturation thresholds to every cloud regardless of temperature, delaying high
+lunar clouds at 180--204~K until 136--149\% of ice saturation, while fixing Earth relative-humidity cloud
+thresholds (0.983 in the lowest layer) and overriding Earth's land-albedo map with uniform snow-free reflectance
+whenever a star file is active.\claim{H19}\claim{G16}\claim{H52} In CM1, RRTMG's reference pressures end at
+1,053.63~hPa, extrapolating the lowest 7.5~km of lunar sea air in $\ln p$ (shifting cooling by only
+0.002--0.003~K\,day$^{-1}$ against offline tables to 1.2~atm), while its ice-optics tables stop at 140~\textmu m,
+halting any run whose slowly settling ice exceeds that radius.\claim{H35}\claim{H20}
 
-In CM1, RRTMG computes the radiation of the same columns at the edges of its tables: its reference pressures begin at 1,053.63~hPa, and
-the lowest 7.5~km of air over the lunar sea, at up to 1,216~hPa, lie beyond them and are extrapolated in
-$\ln p$, a step that moves their cooling by 0.002--0.003~K a day against tables computed offline out to
-1.2~atm;\claim{H35} its ice optics end at 140~\textmu m, a size that slowly falling lunar ice outgrows, and a run whose
-microphysics passes a larger size to the radiation stops, as one electrified box did.\claim{H20}
+Microphysical, surface-exchange, ocean and wave closures likewise retain Earth fits. Morrison and NSSL fall-speed
+laws $V = aD^b$ and terminal caps assume Earth gravity.\claim{H01} CM1's Morrison scheme \autocite{morrison2005new}
+caps mean raindrop diameter at 2.8~mm and starts self-collection breakup at 0.3~mm \autocite{verlinde1993fitting},
+even though the capillary length $\sqrt{\sigma/\rho_w g}$ lengthens 2.46-fold on the Moon, and evaluates
+Khairoutdinov--Kogan autoconversion and accretion \autocite{bryan2026cm1} with zero gravity dependence, forming
+warm rain roughly six and three times too readily per cloud transit by fall-speed scaling.\claim{H21}\claim{H45}
+PlaSim evaporates falling rain through a single constant lacking drop size or fall speed, evaporating a fifth of
+lunar rainfall where lunar drops evaporate half.\claim{H36} Its Kuo-type convection rains the column's moisture
+supply whenever an undiluted surface parcel is buoyant---even under subsidence---leaving upper air within 1.3~K of an
+undiluted adiabat where CM1's entraining updrafts stay 3.0--6.3~K cooler; shallow convection caps at 700~hPa (28~km
+on the Moon), vertical diffusion retains Earth mixing lengths (160~m and 438~m) and a 1~m\,s$^{-1}$ wind floor,
+horizontal diffusion applies Earth T21 damping times (0.1--5.6~days) to a 520~km smallest wave, and sea-ice
+thickness keys to Earth's hemispheres and months.\claim{H37}\claim{H43}\claim{H52} Over water, PlaSim's
+free-convection constant ($0.0016$~m\,s$^{-1}$\,K$^{-1/3}$) scales as $(g/p_s)^{1/3}$ and inflates lunar transfer
+1.7--2.1-fold, while CM1's MM5 surface layer adds a gravity-free gust $\sqrt{\Delta\theta_v}$~m\,s$^{-1}$ over
+water (inflating sea-box winds 1.6--1.8-fold against Beljaars's 1.1--1.2-fold) despite computing Beljaars's
+gravity-dependent gust over land \autocite{bryan2026cm1,beljaars1995parametrization}.\claim{H38} Beneath the air,
+ExoPlaSim defaults to a 50~m slab sea---Earth's seasonal mixed layer---limiting lunar diurnal sea swings to
+0.63--0.96~K, whereas coupling MITgcm \autocite{marshall1997finite} introduces Earth-fitted vertical turbulence
+constants \autocite{gaspar1990simple}, wind drag, optical attenuation and a freshwater 0\,\textdegree C ice
+threshold.\claim{H44}\claim{R29} Wave and storm modules retain Earth calibrations---Wu drag, Komen growth and
+whitecapping, the AGROW coefficient, breaker index 0.73, SWASH breaking thresholds 0.6 and 0.3, and laboratory
+charging laws between which lunar storm polarity reverses \autocite{wu1982wind,komen1984existence,cavaleri1981wind,
+battjes1985calibration,saunders1998laboratory,takahashi1978riming}---while WRF-ELEC omits clear-air conduction,
+letting residual ion charge persist for weeks at roughly 20~kV\,m$^{-1}$ near the ground.\claim{H22}\claim{H10}
 
-Beyond radiation and cloud, the laws of particles, seas and charge were fitted to Earth's data. The fall-speed laws $V =
-aD^b$ of the Morrison and NSSL schemes, and their caps, were fitted at Earth's gravity; since gravity's part in
-each fall speed follows from the balance of weight and drag, they can be extended to another gravity by a scaling law.\claim{H01} Morrison's scheme as implemented in CM1 \autocite{morrison2005new} also bounds the mean
-diameter of rain at 2.8~mm and begins breakup in rain's self-collection above a mean of 0.3~mm, after
-\textcite{verlinde1993fitting}, values set for Earth's rain, while the largest drop that survives its own fall
-scales with the capillary length $\sqrt{\sigma/\rho_w g}$, 2.46 times longer at lunar gravity.\claim{H21} The
-same scheme turns cloud into rain by Khairoutdinov and Kogan's autoconversion and accretion fits, as implemented in
-CM1 \autocite{bryan2026cm1}, which contain no gravity, so the gravity repair leaves them at Earth's rates. By the
-fall-speed scaling, droplets overtake one another six times more slowly at lunar gravity and rain sweeps up cloud
-three times more slowly, so in each passage of air through a cloud, six times as long as on Earth at the same
-updraught speed, the scheme forms rain about six times too readily by autoconversion and three times by accretion;
-the effect on the boxes' rain is unmeasured, and the GCM's starting drop sizes were fitted to boxes that ran with
-these rates.\claim{H45} PlaSim,
-for its part, evaporates falling rain by one constant, with no drop size or fall speed, so that on the Moon about a
-fifth of the rain it forms in a lunar day evaporates where drops falling at lunar speeds evaporate about
-half.\claim{H36} The wave and storm laws were calibrated on Earth: Wu's drag \autocite{wu1982wind}, Komen's growth and whitecapping
-\autocite{komen1984existence}, the AGROW coefficient \autocite{cavaleri1981wind}, a breaker index of 0.73
-\autocite{battjes1985calibration}, SWASH's breaking thresholds of 0.6 and 0.3, and WRF-ELEC's laboratory charging
-laws \autocite{saunders1998laboratory,takahashi1978riming}, between which the lunar storms' arrangement of charge
-turns over (Results).\claim{H22} One simplification holds for storms of a few hours:
-WRF-ELEC conducts no charge through clear air, its screening option acting only at cloud edges, but in a month-long
-lunar run the charge that evaporating cloud transferred to the small ions persisted for weeks and held the field at the
-ground near 20~kV\,m$^{-1}$ across the whole domain.\claim{H10}
+Fourteen confirmed defects in the released codes violate their own inputs, units or numerical design along the
+lunar execution paths. Eight arise in ExoPlaSim~3.4.2, four of them in timekeeping. First, on non-synchronous
+default solar geometry, \code{solang} turns the Sun at the sidereal rate while restarting its clock each model day,
+skipping the Sun backward by $1/(N-1)$ of a turn every day---zero at Earth's exact one-day period, 10\textdegree\ at
+a ten-day rotation and 32.5\textdegree\ on the Moon, creating an $-8.3\%$ to $+17\%$ equatorial insolation bias
+(Figure~\ref{fig:sunclock}).\claim{H23} Second, Slingo's convective-cover formula $0.245 + 0.125\ln P$
+\autocite{slingo1991response,lunkeit2012plasim} converts rain using the planet's model solar day---a unit conversion
+left behind when ExoPlaSim replaced solar days with 86,400~s elsewhere \autocite{paradise2022exoplasim}---adding $0.125\ln(\text{day}/1\,\text{d})$ ($+$0.42 on the Moon) up to the 0.8 cap.\claim{H07} Third, PlaSim steps its
+dynamical core and advected physics tendencies by $\text{sidereal\_day}/\code{ntspd}$ (1,651~s on the Moon) while
+stepping physics, surface, sea and Sun by $\code{deltsec} = 1,800$~s, splitting air and surface clocks by 8.3\% on
+the Moon (0.27\% on Earth) and exciting a spurious 9.4-year beat between two polar wavenumber-1 waves.\claim{H49}
+Fourth, PlaSim converts its seven damping times---four horizontal diffusion times, Rayleigh friction, Newtonian
+cooling and top sponge---by a 24-hour day while its dimensionless time runs on the sidereal day, stretching every
+stated damping time by $\text{sidereal\_day}/24\,\text{h}$ (27.3-fold on the Moon and 15.9-fold on
+Titan).\claim{H49} The remaining four ExoPlaSim defects corrupt configuration, output or surface energy budgets.
+Fifth, the default \code{fixedorbit} setting silently replaces configured orbital parameters with Earth's 1~AD
+orbit (23.7\textdegree\ obliquity) from Berger's series \autocite{berger1978long}, pushing polar sunlight from 29
+to 149~W\,m$^{-2}$ at 86\textdegree\ and extending summer rain poleward to 60\textdegree.\claim{H24} Sixth, in default
+low-I/O mode with spectral humidity, the mean output accumulates specific humidity recomputed only once per output
+interval, lagging recorded humidity half an interval behind co-recorded temperatures and fluxes while leaving each
+year file's first record at roughly 2\% of column vapour because the buffer stays absent from restarts.\claim{H42}
+Seventh, PlaSim's \code{lwr} routine adds surface-reflected infrared $(1-\varepsilon)F_\downarrow$ to upward fluxes
+above the ground while omitting it from the ground's net flux, leaving 9.7~W\,m$^{-2}$ over lunar sea
+($\varepsilon = 0.98$) and about 6~W\,m$^{-2}$ over Earth's sea with the ground while removing it from the lowest
+layer.\claim{H50} Eighth, below the 0.10~m skin-thickness threshold in \code{icemod.f90}, \code{skintemp} assigns
+the full incoming atmospheric heat flux to melt while \code{mkcflux} copies the same flux into conduction, and
+\code{subsnow} sums both, applying atmospheric heating twice on thin bare sea ice (40 against 20~W\,m$^{-2}$ on
+5~cm ice).\claim{H50}
 
-PlaSim's convection, mixing and slab sea, and the exchange at the sea surface in both codes, were set for Earth.
-PlaSim's Kuo-type scheme treats convection as driven by the moisture supply, a view
-\textcite{emanuel1994large} argued against: it turns a column's moisture supply into rain wherever a parcel lifted
-undiluted from the surface is buoyant, the surface's evaporation included, so it rains under sinking air, and its
-upper air
-stays within 1.3~K of the undiluted adiabat, where CM1's mixing updrafts hold theirs 3.0--6.3~K below. Its shallow
-convection stops at 700~hPa, near 28~km in the lunar air, and its vertical diffusion mixes over Earth's lengths,
-160~m for momentum and 438~m for heat and vapour, with a least surface wind of 1~m\,s$^{-1}$.\claim{H37} Its
-horizontal diffusion keeps Earth's times as well: at T21 it damps the smallest resolved wave over 0.2 days in
-divergence, 1.1 in vorticity, 5.6 in temperature and 0.1 in humidity, days of 24 hours on any world, while that
-wave spans 520~km on the Moon against 1,906~km on Earth, so a given wind crosses it 3.7 times faster under the same
-damping.\claim{H43} Over
-water, both codes size the convective gust that drives evaporation in light wind for Earth's gravity. PlaSim adds a
-free-convection transfer whose constant, 0.0016~m\,s$^{-1}$\,K$^{-1/3}$, comes from a tank law that scales as
-$(g/p_s)^{1/3}$, and CM1's surface layer, MM5's as CM1 carries it \autocite{bryan2026cm1}, adds a gust of
-$\sqrt{\Delta\theta_v}$~m\,s$^{-1}$, a formula that omits gravity, although the same layer computes its gust over
-land from the build's gravity in Beljaars's form \autocite{beljaars1995parametrization}. On the Moon the first raised
-PlaSim's transfer over the sea 1.7--2.1 times above its value without the term, and the second made the surface wind of CM1's sea box 1.6--1.8 times stronger,
-where Beljaars's form, computed from the box's own fluxes, makes it 1.1--1.2 times stronger.\claim{H38} The sea
-beneath that exchange is, in the GCM, a slab 50~m deep, ExoPlaSim's default and a depth of Earth's seasonal mixed
-layer, heated here through a day of 29.53 Earth days: at a site on the Near-side Sea the slab's surface swings 0.63~K through
-the lunar day.\claim{H44}
+Five released-code defects occur in CM1~r22.0 and one in SWAN~41.51. Ninth overall, CM1's simple boundary layer
+(\code{ipbl = 2}) multiplies its tendencies by air density where the solver expects per-mass tendencies, inflating
+mixing by $\rho/(1\,\text{kg\,m}^{-3})$---roughly 20\% near Earth's sea level and 40\% over lunar seas, where boxes
+absorbed 1.32--1.35 times surface evaporation and 1.46--1.51 times sensible heat.\claim{H34} Tenth, RRTMG's
+longwave driver, shortwave driver and \code{calcksquick} share per-column module variables inside OpenMP loops,
+causing threads to overwrite neighbouring columns' top-layer spacing and making multithreaded runs diverge within
+3,000--7,400~s.\claim{H26}\claim{H48} Eleventh, CM1's MM5 surface layer (\code{sfcmodel = 2}) computes heat and
+moisture roughness lengths over water alone while copying unset memory into land outputs (\code{NaN} or
+\SI{9.5e22}{m}), affecting diagnostics alone.\claim{H48} Twelfth, CM1's large-scale nudging resets its window index
+to one after every restart because restart files omit that counter, nudging restarted segments toward early windows
+for as many steps as windows elapsed (35 steps, or 47~minutes of model time, at segment 30).\claim{H48} Thirteenth,
+CM1 restart files omit radiation diagnostics, leaving top-of-atmosphere and surface fluxes, cloud forcing and solar
+angles unset between a restart and the next radiation call.\claim{H48} Fourteenth, SWAN reads its breaker parameter
+\code{KTETA} uninitialised whenever depth-induced breaking is off, creating a 2.5\% repeat spread in Earth wave
+heights hidden whenever breaking stays active.\claim{H25}
 
-Six defects in the released codes contradict their own inputs, units or intent. Three of them, all in
-ExoPlaSim, produce little or no error at Earth's values and an error that grows as a world departs from them,
-two through units of time and one through a constant. The first is the Sun clock: in a non-synchronous run on
-its default solar geometry, PlaSim's solar-position routine turns the Sun at the planet's rotation rate and restarts its clock every model
-day, so each day ends with the Sun skipped back by the excess of the model day over the rotation period: none at
-ExoPlaSim's default rotation of one day, about 1\textdegree\ for a rotation near Earth's set away from exactly one
-day, 10\textdegree\ for a ten-day rotation, 16\textdegree\ from 12 to 20 days and 33\textdegree\ for any slower
-rotation, for which ExoPlaSim's wrapper sets twelve model days to the year. On the Moon the skip of
-32.5\textdegree\ left sunlight along the equator 8.3\% short from 270\textdegree\ to 57\textdegree~E and up to
-17\% over near 164\textdegree~E (Figure~\ref{fig:sunclock}).\claim{H23} The second is in Slingo's convective cover, $0.245 + 0.125\ln P$ in the form PlaSim's manual gives it \autocite{slingo1991response,lunkeit2012plasim},
-with $P$ the convective rain in millimetres per day, which converts the rain with the model's solar day, a
-conversion ExoPlaSim's developers left in place when they replaced the solar day by 86,400~s in its unit
-conversions \autocite{paradise2022exoplasim}. With a model day of 29.8 Earth days, the formula therefore reads
-lunar rain as about 30 times heavier than it is and adds $0.125\ln 29.8 = 0.42$ to the cover, up to its cap of
-0.8; on any world it adds $0.125\ln(\text{day}/1\,\text{d})$.\claim{H07} The third
-puts an Earth constant in place of a configured value: under ExoPlaSim's default orbit setting, PlaSim silently replaces the configured obliquity with that of Earth's orbit for the model's starting year from Berger's series
-\autocite{berger1978long}, 23.7\textdegree, which on the Moon put 149~W\,m$^{-2}$ of sunlight at 86\textdegree\
-latitude against the Moon's 29 and brought Earth's seasons and summer rain to 60\textdegree, while on Earth it
-moves the tilt by a fraction of a degree.\claim{H24} The Moon's slow rotation and small tilt made all three
-large, whereas the other three err on Earth as well. CM1's simple boundary layer ($\code{ipbl} = 2$) hands its solver
-tendencies multiplied by the air's density, where the solver expects them per unit mass, so its mixing errs by the
-factor of the density's value in kilograms per cubic metre, by the code's arithmetic up to about 20\% too strong in
-Earth's air near sea level and 40\% in the lunar air over the seas, where the boxes' boundary layer took up 1.32--1.35 times the surface's
-evaporation and 1.46--1.51 times its sensible heat.\claim{H34} The errors of the last two are independent of the
-world. In its low-I/O mode with spectral humidity, both of them defaults of the code, ExoPlaSim sums the fields it
-writes as means at every step, but it recomputes the humidity it adds only once in each output
-interval, so each record holds the specific humidity from the end of the interval before it, where the
-temperature, pressure, winds and fluxes written beside it are means over the interval; and since the held field
-is absent from the restart, the first record of each year's file holds, in the lunar runs, about 2\% of the vapour. The fault is in
-what the output holds, and the model's state is untouched: taken as means, the recorded humidity lags by half an
-interval.\claim{H42} SWAN, for its part, reads its breaker parameter
-uninitialised whenever depth-induced breaking is off, and divides by its square root in the fraction that sets the
-spectrum's limiter, so repeated Earth runs differed by about 2.5\% in wave height, although SWAN, in its usual configuration, with breaking on, assigns the parameter before the read.\claim{H25} Two further faults have uncertain causes. In the lunar
-boxes, runs of CM1 on several threads part from one another after 3,000--7,400~s, most likely through CM1's own
-threaded loops, where the fault remains unlocated.\claim{H26} PlaSim's lowest model level, for its part, reads up
-to 20~K too cold in 0.8\% of three-day windows, most likely through the spectral
-transform over steep terrain.\claim{H27}
+Two further faults remain separate from the fourteen confirmed upstream defects. In CM1's stock two-moment NSSL
+scheme (\code{ptype = 26}) under lunar gravity, uncoupled scalar advection and boundary-layer mixing drive particle
+counts negative before positivity adjustment zeroes them and \code{ziegfall1d} (called from \code{sediment1d})
+returns 0.321--0.426~mm\,day$^{-1}$ of condensate to vapour at unchanged temperature, injecting
+8.8--11.7~W\,m$^{-2}$ of spurious vaporisation heating (a $+$16.6~W\,m$^{-2}$ column heat residual in a 420-day
+radiative--convective box); because its full upstream scope and general transport repair remain under study, the
+defect log tracks it alongside the adaptation studies apart from the fourteen confirmed upstream
+defects.\claim{H51} Finally, the cause of one fault remains unestablished: PlaSim's lowest model level reads up to
+20~K cold in 0.8\% of three-day windows, most likely through spectral transform ringing over steep relief.\claim{H27}
 
 \begin{figure}[tbp]
 \centering
@@ -179,13 +174,12 @@ lunar days in a model year.}
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.06}
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}LL>{\raggedright\arraybackslash}p{0.083\textwidth}>{\centering\arraybackslash}p{0.04\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
-\caption{Earth values and defects in the codes the lunar runs use, on their paths, with the options they leave
-unselected gathered in one row. Form: a constant, a unit of time, geometry, or a fit or simplification used
-beyond its range (Fit); --- for none. Kind: a limitation (L), a defect (D), or of uncertain cause (?). Repair:
-general; a general method with a lunar table; a calibration to the lunar design case; a setting of the
-scenario or the grid; a capability added; a bound; a mitigation; avoided by configuration; bypassed, on a path the lunar
-runs leave unused; or open. The switches and lunar settings are in
-Table~\ref{tab:repairs}.}\label{tab:inventory}\\
+\caption{Earth values and defects along lunar execution paths across the five ensemble models, with unused options
+gathered in one row. Form: a constant, a unit of time, geometry, or a fit or simplification used beyond its range
+(Fit); --- for none. Kind: limitation (L), one of the fourteen confirmed released-code defects (D), fault under
+study (S), or uncertain cause (?). Repair: general; general method with a per-world table; calibration; setting;
+capability added; bound; mitigation; avoided by configuration; bypassed; optional study patch; or open. Switches
+and settings appear in Table~\ref{tab:repairs}.}\label{tab:inventory}\\
 \toprule
 Part & Earth in the code & On the Moon & Form & Kind & Repair \\
 \midrule
@@ -200,65 +194,70 @@ Part & Earth in the code & On the Moon & Form & Kind & Repair \\
 \multicolumn{6}{@{}l}{\textit{ExoPlaSim 3.4.2 (PlaSim)}} \\
 Sun clock & Restarts each model day & Skips back 32.5\textdegree\ a day & Time & D & General \\
 Convective cover, unit & Rain converted per model day & Cover $+0.42$ & Time & D & General \\
-Orbit default & Earth's orbit for 1~AD in place of the configured one & Tilt 23.7\textdegree\ for 1.61\textdegree & Constant & D & Avoided \\
-Humidity records & Mean output adds a humidity recomputed once an interval; the field absent from the restart & Each record half an interval late; each year's first at 2\% & --- & D & Open; read by a rule \\
+Dynamics step & Steps $\text{sidereal\_day}/\code{ntspd}$ against physics \code{deltsec} & 1,651 vs 1,800~s (8.3\%); 9.4~yr polar beat & Time & D & General \\
+Damping conversion & Converts damping times by 24~h on sidereal scaled time & Diffusion and friction 27.3$\times$ too slow & Time & D & General \\
+Orbit default & Earth's 1~AD orbit replaces configured orbit & Tilt 23.7\textdegree\ for 1.61\textdegree & Constant & D & Avoided \\
+Humidity records & Low-I/O mean accumulates once-per-interval \code{hus} & Half-interval lag; year's first record at 2\% & --- & D & Open; reader rule \\
+Reflected infrared & Ground net flux omits $(1-\varepsilon)F_\downarrow$ & 9.7~W\,m$^{-2}$ left with lunar sea & --- & D & Open \\
+Thin sea ice heat & \code{skintemp} and \code{mkcflux} both apply \code{xheat} below 0.10~m & 40 vs 20~W\,m$^{-2}$ on 5~cm bare ice & --- & D & Study patch \\
 Calendar & 360-day year of 17,280 steps & Output slips 120 steps a year & Time & L & Avoided \\
-Equinox & Held fixed, as Earth's over a run & Seasons out of step with the eclipse year & Time & L & General \\
+Equinox & Held fixed in longitude & Seasons drift from eclipse year & Time & L & General \\
 Cloud water & CCM3 height scale in metres & Cloud above 20~km nearly dry & Constant & L & General \\
-Vertical grid & Earth's $\sigma$ levels & Lowest layer 0--1.73~km; top three above 63~km & Geometry & L & Setting near the ground; open aloft \\
-Slant path & Horizon factor 35 & 13.5 for water, 7.1 for air & Geometry & L & Method, lunar table \\
-Columns & Flat, lit with the Sun up & Omit a net 8.0~W\,m$^{-2}$ loss & Geometry & L & Method, lunar table \\
-Dynamics & Thin shell, constant $g$ & $g$ 5.4\% lower at 48.6~km; air over the ground 11.5\% above $p_s/g_s$ & Geometry & L & Open \\
-Horizontal diffusion & Truncation scale damped over 0.1--5.6 days of 24~h & Smallest wave 520~km for Earth's 1,906 & Constant & L & Open \\
+Vertical grid & Earth's ten $\sigma$ levels & Lowest layer 0--1.73~km; top three above 63~km & Geometry & L & Level generator \\
+Slant path & Horizon factor 35 & 13.5 for water, 7.1 for air & Geometry & L & Method, table \\
+Columns & Flat, sunlit-only columns & Omit net 8.0~W\,m$^{-2}$ loss & Geometry & L & Method, table \\
+Dynamics & Thin shell, constant $g$ & $g$ 5.4\% lower at 48.6~km; mass $+11.5\%$ & Geometry & L & Open \\
+Horizontal diffusion & Earth T21 times (0.1--5.6~d) & Smallest wave 520 vs 1,906~km & Constant & L & Tested at T21/T42; open \\
 Shortwave gases & Omit CO$_2$ and O$_2$ & Their share absorbed by water & Fit & L & Calibration \\
-Rayleigh, continuum & 5772~K normalisation; continuum 0.024 & First design run past 310~K & Fit & L & Calibration \\
+Rayleigh, continuum & 5,772~K star-file normalisation (0.274 Sun); continuum 0.024 & Uncalibrated run past 310~K; $+5.0$~K on Earth control & Fit & L & Calibration \\
 Water absorptivity & Lacis--Hansen, Earth's paths & Air 7.7--8.2 points short & Fit & L & Calibration \\
-Longwave by height & Sasamori's absorptivities & Lowest layers overcooled 10--12~W\,m$^{-2}$ & Fit & L & Calibration \\
-Cloud phase & Liquid optics for all cloud & High cloud at 180--204~K reflects as liquid & Fit & L & General \\
-Cloud thresholds & Relative humidity, 0.983 in the lowest layer & Up to about 6~K in the global mean in tests & Fit & L & Open \\
-Convective cover, fit & Slingo's fit to Earth's convection & Near its floor in a test, $+2.2$~K & Fit & L & Open \\
-Saturation & Over liquid at every temperature & Cloud at 136--149\% of ice saturation & Fit & L & Open \\
-Deep convection & Kuo-type: an undiluted surface parcel's buoyancy rains the column's supply & Upper air within 1.3~K of the undiluted adiabat & Fit & L & Open; a replacement under test \\
-Relaxation time of that replacement & 2~h, the value set for Earth & 12~h by the dry dynamics' stretch & Constant & L & Open \\
+Longwave by height & Sasamori absorptivities & Low air overcooled 10--12~W\,m$^{-2}$; Earth OLR 13--15~W\,m$^{-2}$ low & Fit & L & Calibration \\
+Cloud phase and radii & Liquid optics, single $-38$\,\textdegree C switch & Mixed-phase snow over-reflects and traps heat & Fit & L & General; study patch \\
+Cloud thresholds & Relative humidity, 0.983 in lowest layer & Up to about 6~K in global mean & Fit & L & Open \\
+Convective cover, fit & Slingo fit to Earth convection & Near floor in test, $+2.2$~K & Fit & L & Open \\
+Saturation & Over liquid at every temperature & High cloud starts at 136--149\% ice saturation & Fit & L & Open \\
+Deep convection & Kuo-type moisture-supply closure & Upper air within 1.3~K of undiluted adiabat & Fit & L & Option under test \\
+Relaxation, humidity & Betts--Miller 2~h, RH 0.7, 200~hPa depth & 12~h by stretch; 15.3~K Earth swing over 0.70--0.83 & Constant & L & Options; open \\
 Shallow convection & Tops capped at 700~hPa & Cap near 28~km & Constant & L & Setting \\
-Vertical diffusion & Mixing lengths 160 and 438~m; least wind 1~m\,s$^{-1}$ & Earth's lengths in a deeper boundary layer & Constant & L & Least wind of the transfer general; lengths open \\
-Free convection over water & 0.0016~m\,s$^{-1}$\,K$^{-1/3}$, a tank law in $(g/p_s)^{1/3}$ & Transfer raised 1.7--2.1 times & Constant & L & General \\
-Rain evaporation & One constant; no drop size or fall speed & A fifth of new rain evaporated, drops' half & Constant & L & General; lunar calibration \\
-Slab sea & 50~m deep, ExoPlaSim's default & Surface swings 0.63~K through the lunar day at a sea site & Constant & L & Open \\
-Lowest level & Cause uncertain, probably the spectral transform & Up to 20~K cold in 0.8\% of windows & --- & ? & Open, screened \\
+Vertical diffusion & Mixing lengths 160, 438~m; 1~m\,s$^{-1}$ floor & Too weak aloft; nonlocal layer tested & Constant & L & Gust general; PBL option \\
+Free convection & 0.0016~m\,s$^{-1}$\,K$^{-1/3}$ over water & Transfer raised 1.7--2.1$\times$ & Constant & L & General \\
+Rain evaporation & Single constant lacking drop size & A fifth evaporated vs drops' half & Constant & L & General; calibration \\
+Land albedo, sea ice & Uniform land under star files; hemisphere-keyed ice & Ignores mapped crusts; Earth ice thickness & Constant & L & Mapped input; open \\
+Slab sea & 50~m mixed layer & Local diurnal swing 0.63--0.96~K & Constant & L & Replaced by MITgcm \\
+Lowest level & Cause uncertain, probably spectral ringing & Up to 20~K cold in 0.8\% of windows & --- & ? & Open, screened \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{CM1 release 22}} \\
-Gravity & 9.81 in four routines on the lunar paths & Dynamics and radiation at Earth's $g$ & Constant & L & General \\
-Fall speeds & $V=aD^b$ fitted at Earth's $g$, with caps & 2.3--6 times too fast & Fit & L & General \\
-Rain size & Mean under 2.8~mm; breakup from 0.3~mm & Stable drops 2.46 times larger & Fit & L & General \\
-Rain formation & Autoconversion and accretion fits without $g$ & Rain formed about 6 and 3 times too readily, by scaling & Fit & L & Open \\
-RRTMG gases & CO$_2$ by year; Earth's trace gases and ozone & Earth's air & Constant & L & General; setting \\
-RRTMG pressures & Tables from 1,053.63~hPa & Lowest 7.5~km extrapolated; 0.002--0.003~K a day & Fit & L & Open \\
-RRTMG ice & Optics to 140~\textmu m & A run stops above that size & Fit & L & Mitigation \\
-RRTMG Sun & Unfiltered spectrum & About 5~W\,m$^{-2}$ of difference in the air's absorbed sunlight at 0\textdegree~E & Constant & L & Open \\
-Sun and soil & Earth's day, calendar and tilt; soil 1--16~cm & Thermal wave 0.6~m deep & Time & L & General \\
-Damping, mixing length & 300~s; 75~m & Each a sixth of its lunar equivalent & Constant & L & General \\
-Dynamics & Flat slab, constant $g$ & $g$ 15.3\% lower at the 150~km top & Geometry & L & Open \\
-Beta plane & Earth's rotation and radius & Earth's $\beta$ & Constant & L & Bypassed \\
-Boundary layer, $\code{ipbl} = 2$ & Tendencies multiplied by the air's density & Mixing 40\% too strong over the seas & --- & D & General \\
-Gust over water & MM5's $\sqrt{\Delta\theta_v}$~m\,s$^{-1}$, without $g$ & Sea box's wind $\times$1.6--1.8, Beljaars's $\times$1.1--1.2 & Constant & L & General \\
-Threads & Cause uncertain, most likely CM1's own threaded loops & Runs on several threads part & --- & ? & Open \\
+Boundary layer, \code{ipbl = 2} & Tendencies multiplied by air density & Mixing 40\% too strong over lunar seas & --- & D & General \\
+RRTMG OpenMP loops & Shared module variables in LW, SW, \code{calcksquick} & Multithread runs diverge after 3,000--7,400~s & --- & D & General \\
+MM5 land roughness & Copies unset \code{z0t}, \code{z0q} over land & \code{NaN} or \SI{9.5e22}{m} in output alone & --- & D & Open; reader rule \\
+Nudging after restart & Window counter resets to 1 on restart & 35 stale steps (47~min) at segment 30 & --- & D & General \\
+Restart diagnostics & Radiation diagnostics unset until next call & Unset outputs between restart and call & --- & D & Open \\
+NSSL scalar transport & Uncoupled advection/mixing drives counts negative; \code{pdefq} zeroes them before \code{ziegfall1d} & 0.32--0.43~mm\,day$^{-1}$ vaporised; $+16.6$~W\,m$^{-2}$ residual & --- & S & Study patches \\
+Gravity & 9.81 in four routines on lunar paths & Dynamics and radiation at Earth's $g$ & Constant & L & General (namelist) \\
+Fall speeds & $V=aD^b$ fitted at Earth's $g$, with caps & 2.3--6$\times$ too fast & Fit & L & General \\
+Rain size and breakup & Mean under 2.8~mm; breakup from 0.3~mm & Stable drops 2.46$\times$ larger & Fit & L & General \\
+Rain formation & Autoconversion and accretion omit $g$ & 6$\times$ and 3$\times$ too fast by scaling & Fit & L & General switch \\
+Ice limits & Morrison 0.3~cm$^{-3}$ cap; 250~\textmu m snow dump & Suppresses anvil ice populations & Fit & L & General switches \\
+RRTMG gases, Sun & Calendar CO$_2$, Earth traces, unfiltered Sun & Earth air; about 5~W\,m$^{-2}$ solar difference & Constant & L & General; Sun open \\
+RRTMG pressures, ice & Tables from 1,053.63~hPa; ice optics to 140~\textmu m & 0.002--0.003~K\,day$^{-1}$ extrapolation; run halts above 140~\textmu m & Fit & L & Open; mitigation \\
+Sun, soil, CAPE, PBL & Earth day/tilt; 1--16~cm soil; 500~m CAPE; $Ri_c=0.125$ & 0.6~m thermal wave; shallow parcel & Time/Const & L & Sun/soil general; rest open \\
+Damping, mixing length & 300~s; 75~m & Each a sixth of lunar equivalent & Constant & L & General \\
+Dynamics, beta plane & Flat slab, constant $g$; Earth $\beta$ & $g$ 15.3\% lower at 150~km; Earth $\beta$ & Geometry & L & Open; bypassed \\
+Gust over water & MM5 $\sqrt{\Delta\theta_v}$~m\,s$^{-1}$ omits $g$ & Sea wind 1.6--1.8$\times$ vs Beljaars 1.1--1.2$\times$ & Constant & L & General \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{WRF-ELEC, grafted into CM1}} \\
-Gravity, ventilation & 9.8 twice; ventilation from Earth's fall speeds & Fall speeds and ventilation at Earth's $g$ & Constant & L & General \\
-Breakdown cap & 180~kV\,m$^{-1}$ & Binds below 36~km & Constant & L & General \\
-Ground-strike rule & $-7$\,\textdegree C level; stopping field 0.15 & Level 27--34~km up & Constant & L & Bound \\
-Other thresholds & 50~MV; 10~kV\,m$^{-1}$ & Set for Earth's storms & Constant & L & Open \\
-Sub-step & 0.75~s for 500~m layers & 2~km layers, slow graupel & Constant & L & General \\
-Flash reach & Logged above a charge threshold & No reach logged for weak flashes high in thin air & Constant & L & General \\
-Conduction & None in clear air & Charge persists for weeks & Fit & L & Capability \\
-Charging laws & Laboratory laws & Arrangement of charge turns with the law & Fit & L & Open \\
+Gravity, ventilation & 9.8 twice; ventilation from Earth fall speeds & Fall speeds and ventilation at Earth's $g$ & Constant & L & General \\
+Breakdown, ground rule & 180~kV\,m$^{-1}$ cap; $-7$\,\textdegree C ground strike & Cap binds below 36~km; $-7$\,\textdegree C at 27--34~km & Constant & L & General; bound \\
+Sub-step, reach, thresholds & 0.75~s; reach threshold; 50~MV, 10~kV\,m$^{-1}$ & 2~km layers; missed thin-air flashes & Constant & L & Sub-step/log general; rest open \\
+Conduction, charging & Zero clear-air conduction; lab charging laws & 20~kV\,m$^{-1}$ persistent field; polarity flips & Fit & L & Capability; open \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{MITgcm checkpoint69s}} \\
+Turbulence, optics, drag & Earth GGL90 constants, water optics, wind drag & Uncalibrated at lunar $g$ and low stress & Fit & L & Open \\
+Saline freezing & Shared ice routine fixes 0\,\textdegree C threshold & Guards abort at or below 0\,\textdegree C in salt basins & Constant & L & Guarded; open \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{SWAN 41.51 and SWASH 12.01}} \\
-Wind-input knee & 1~Hz & Similarity off by 5.44\% & Constant & L & General \\
-Air density & 1.28~kg\,m$^{-3}$ & About 1.40~kg\,m$^{-3}$ & Constant & L & Setting \\
-Breaker parameter & Read uninitialised with breaking off & Repeats differ by 2.5\% & --- & D & Avoided \\
-Unselected options & 2~s initial period; $g$ in ST6 and exact transfer; SWASH's rotation & Unused in the lunar runs & Constant & L & Avoided \\
-Empirical laws & Wu, Komen, AGROW, breaker 0.73, breaking 0.6 and 0.3 & Uncalibrated & Fit & L & Open \\
+Breaker parameter & \code{KTETA} read uninitialised with breaking off & Repeat wave height differs 2.5\% & --- & D & Avoided \\
+Wind-input knee, density & 1~Hz knee; air density 1.28~kg\,m$^{-3}$ & Similarity off 5.44\%; lunar air 1.40~kg\,m$^{-3}$ & Constant & L & General; setting \\
+Unselected options, laws & 2~s init; ST6, XNL, SWASH rotation; Earth wave fits & Unused options; uncalibrated drag/breaking & Fit & L & Avoided; open \\
 \end{xltabular}
 }
