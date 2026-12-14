@@ -599,6 +599,16 @@ The vapour profile is restored externally. The separate steady
 calculation for precipitation suggests that ice falling between
 the clouds can also change the sign, depending on its size.
 
+In the [water budget with vertical transport](../lab/design/steam_transport.md),
+the rising vapour comes from the ocean and evaporation of
+precipitation. At complete cover with a 0.5 mm precipitation
+radius, the planet loses 13.4 W/m² at 310 K with collection by
+precipitation switched off. At a collection efficiency of 0.10
+the planet gains 7.0 W/m² as the liquid cloud thins. The two
+cloud layers occupy prescribed pressure intervals. Equal upward and downward
+water fluxes conserve the total mass there, leaving the pressure
+response of a freely circulating atmosphere to be tested.
+
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below

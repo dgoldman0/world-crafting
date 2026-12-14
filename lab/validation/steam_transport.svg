@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="820" viewBox="0 0 1160 820" role="img" aria-labelledby="title desc">
+<title id="title">Water transport and high ice in a pure steam atmosphere</title>
+<desc id="desc">The mass of steam moving upward increases below the liquid cloud as rain evaporates. In simulations with three precipitation sizes high ice persists into the afternoon. Cooling varies with particle size.</desc>
+<rect width="1160" height="820" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="40.00" y="49.00" text-anchor="start" font-size="31" fill="#132c3d" font-weight="700">Rain supplies part of the vapour rising toward the clouds</text>
+<text x="41.00" y="83.00" text-anchor="start" font-size="18" fill="#405e70" font-weight="400">310 K ocean   ·   Complete cover   ·   Six sampled days   ·   Falling particles pass through the clouds with collection off</text>
+<text x="42.00" y="138.00" text-anchor="start" font-size="22" fill="#132c3d" font-weight="700">Upward vapour flow</text>
+<text x="43.00" y="166.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">0.5 mm precipitation radius</text>
+<text x="604.00" y="138.00" text-anchor="start" font-size="22" fill="#132c3d" font-weight="700">Ice suspended in the upper cloud</text>
+<text x="605.00" y="166.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">Grams per square metre of cloud</text>
+<line x1="124.00" y1="506.00" x2="124.00" y2="210.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="124.00" y="531.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0</text>
+<line x1="221.00" y1="506.00" x2="221.00" y2="210.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="221.00" y="531.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">1</text>
+<line x1="318.00" y1="506.00" x2="318.00" y2="210.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="318.00" y="531.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">2</text>
+<line x1="415.00" y1="506.00" x2="415.00" y2="210.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="415.00" y="531.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">3</text>
+<line x1="512.00" y1="506.00" x2="512.00" y2="210.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="512.00" y="531.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">4</text>
+<line x1="124.00" y1="506.00" x2="512.00" y2="506.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="112.00" y="511.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">0 km</text>
+<line x1="124.00" y1="432.00" x2="512.00" y2="432.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="112.00" y="437.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">100 km</text>
+<line x1="124.00" y1="358.00" x2="512.00" y2="358.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="112.00" y="363.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">200 km</text>
+<line x1="124.00" y1="284.00" x2="512.00" y2="284.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="112.00" y="289.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">300 km</text>
+<line x1="124.00" y1="210.00" x2="512.00" y2="210.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="112.00" y="215.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">400 km</text>
+<rect x="124.00" y="403.55" width="388.00" height="10.07" fill="#d9eced"/>
+<text x="129.00" y="434.63" text-anchor="start" font-size="16" fill="#006a72" font-weight="700">Liquid</text>
+<rect x="124.00" y="217.77" width="388.00" height="9.55" fill="#e1e5fa"/>
+<text x="129.00" y="248.31" text-anchor="start" font-size="16" fill="#4f5098" font-weight="700">Ice</text>
+<polyline points="400.29,506.00 404.93,496.03 411.02,485.54 415.86,475.11 419.51,464.73 421.81,454.41 422.78,444.14 422.85,433.92 425.19,423.75 439.34,413.63 436.64,403.55 386.64,393.52 375.52,383.51 363.96,373.54 352.58,363.59 341.30,353.68 331.28,343.80 322.83,333.94 315.94,324.12 311.16,314.32 308.23,304.55 307.38,294.81 308.45,285.09 311.29,275.40 315.35,265.73 320.97,256.09 328.05,246.48 336.02,236.88 344.81,227.31 156.53,217.77" fill="none" stroke="#132c3d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="400.29" cy="506.00" fill="#132c3d" r="4.5"/>
+<text x="387.29" y="497.00" text-anchor="end" font-size="16" fill="#132c3d" font-weight="700">2.85</text>
+<circle cx="439.34" cy="413.63" fill="#132c3d" r="4.5"/>
+<text x="449.34" y="431.63" text-anchor="start" font-size="16" fill="#132c3d" font-weight="700">3.25</text>
+<circle cx="344.81" cy="227.31" fill="#132c3d" r="4.5"/>
+<text x="354.81" y="242.31" text-anchor="start" font-size="16" fill="#132c3d" font-weight="700">2.28</text>
+<circle cx="156.53" cy="217.77" fill="#132c3d" r="4.5"/>
+<text x="156.53" y="203.77" text-anchor="middle" font-size="16" fill="#132c3d" font-weight="700">0.34</text>
+<text x="318.00" y="561.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">kg per m² of ocean per day</text>
+<rect x="647.00" y="210.00" width="224.40" height="296.00" fill="#eef3f8"/>
+<rect x="871.40" y="210.00" width="224.40" height="296.00" fill="#fff6e4"/>
+<line x1="647.00" y1="506.00" x2="647.00" y2="210.00" stroke="#cfdae2" stroke-width="1.4" stroke-dasharray="4,5"/>
+<text x="647.00" y="530.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Dusk</text>
+<line x1="759.20" y1="506.00" x2="759.20" y2="210.00" stroke="#cfdae2" stroke-width="1.4" stroke-dasharray="4,5"/>
+<text x="759.20" y="530.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Midnight</text>
+<line x1="871.40" y1="506.00" x2="871.40" y2="210.00" stroke="#cfdae2" stroke-width="1.4" stroke-dasharray="4,5"/>
+<text x="871.40" y="530.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Dawn</text>
+<line x1="983.60" y1="506.00" x2="983.60" y2="210.00" stroke="#cfdae2" stroke-width="1.4" stroke-dasharray="4,5"/>
+<text x="983.60" y="530.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Noon</text>
+<line x1="1095.80" y1="506.00" x2="1095.80" y2="210.00" stroke="#cfdae2" stroke-width="1.4" stroke-dasharray="4,5"/>
+<text x="1095.80" y="530.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Dusk</text>
+<line x1="647.00" y1="506.00" x2="1095.80" y2="506.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="635.00" y="511.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">0</text>
+<line x1="647.00" y1="432.00" x2="1095.80" y2="432.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="635.00" y="437.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">100</text>
+<line x1="647.00" y1="358.00" x2="1095.80" y2="358.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="635.00" y="363.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">200</text>
+<line x1="647.00" y1="284.00" x2="1095.80" y2="284.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="635.00" y="289.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">300</text>
+<line x1="647.00" y1="210.00" x2="1095.80" y2="210.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="635.00" y="215.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">400</text>
+<polyline points="647.00,352.57 656.35,333.74 665.70,318.04 675.05,304.76 684.40,293.50 693.75,283.71 703.10,275.24 712.45,268.15 721.80,261.94 731.15,256.68 740.50,251.94 749.85,248.23 759.20,244.96 768.55,242.16 777.90,239.87 787.25,238.03 796.60,236.54 805.95,235.36 815.30,234.42 824.65,233.34 834.00,232.63 843.35,232.17 852.70,231.76 862.05,231.58 871.40,231.29 880.75,234.37 890.10,243.29 899.45,256.45 908.80,273.29 918.15,292.35 927.50,312.98 936.85,334.58 946.20,354.76 955.55,373.89 964.90,390.64 974.25,404.33 983.60,414.64 992.95,421.93 1002.30,427.16 1011.65,429.93 1021.00,430.88 1030.35,428.22 1039.70,423.84 1049.05,417.70 1058.40,410.08 1067.75,399.67 1077.10,386.78 1086.45,371.04 1095.80,352.10" fill="none" stroke="#4f5098" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="658.00" y1="192.00" x2="688.00" y2="192.00" stroke="#4f5098" stroke-width="4" stroke-dasharray="none"/>
+<text x="698.00" y="198.00" text-anchor="start" font-size="16" fill="#4f5098" font-weight="700">0.3 mm</text>
+<polyline points="647.00,398.60 656.35,381.69 665.70,367.26 675.05,354.94 684.40,343.85 693.75,333.50 703.10,323.82 712.45,315.07 721.80,306.83 731.15,299.65 740.50,293.23 749.85,287.44 759.20,282.24 768.55,277.44 777.90,273.39 787.25,269.93 796.60,266.89 805.95,264.32 815.30,262.13 824.65,259.97 834.00,258.24 843.35,256.87 852.70,255.69 862.05,254.90 871.40,254.01 880.75,256.95 890.10,266.87 899.45,282.18 908.80,301.91 918.15,325.19 927.50,349.96 936.85,374.63 946.20,397.69 955.55,418.69 964.90,435.08 974.25,448.07 983.60,457.41 992.95,463.61 1002.30,467.60 1011.65,469.87 1021.00,470.17 1030.35,467.92 1039.70,463.82 1049.05,458.40 1058.40,450.96 1067.75,441.42 1077.10,429.68 1086.45,415.96 1095.80,399.24" fill="none" stroke="#006a72" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="820.00" y1="192.00" x2="850.00" y2="192.00" stroke="#006a72" stroke-width="4" stroke-dasharray="none"/>
+<text x="860.00" y="198.00" text-anchor="start" font-size="16" fill="#006a72" font-weight="700">0.5 mm</text>
+<polyline points="647.00,406.15 656.35,390.92 665.70,378.31 675.05,367.81 684.40,358.60 693.75,350.29 703.10,343.03 712.45,336.89 721.80,331.47 731.15,326.88 740.50,323.04 749.85,319.88 759.20,317.11 768.55,314.76 777.90,312.66 787.25,311.05 796.60,309.73 805.95,308.57 815.30,307.96 824.65,307.22 834.00,306.63 843.35,306.18 852.70,305.92 862.05,305.79 871.40,305.58 880.75,309.12 890.10,319.33 899.45,334.72 908.80,354.26 918.15,376.45 927.50,399.41 936.85,421.58 946.20,440.74 955.55,455.81 964.90,466.97 974.25,474.28 983.60,478.57 992.95,480.29 1002.30,481.24 1011.65,480.51 1021.00,478.76 1030.35,475.02 1039.70,470.11 1049.05,463.94 1058.40,455.90 1067.75,446.62 1077.10,435.72 1086.45,422.57 1095.80,407.11" fill="none" stroke="#ad4711" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="982.00" y1="192.00" x2="1012.00" y2="192.00" stroke="#ad4711" stroke-width="4" stroke-dasharray="none"/>
+<text x="1022.00" y="198.00" text-anchor="start" font-size="16" fill="#ad4711" font-weight="700">1.0 mm</text>
+<text x="870.00" y="561.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">Precipitation radius indicated by colour</text>
+<line x1="40.00" y1="590.00" x2="1120.00" y2="590.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="43.00" y="622.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">Radius</text>
+<text x="43.00" y="645.00" text-anchor="start" font-size="15" fill="#405e70" font-weight="400">mm</text>
+<text x="43.00" y="678.00" text-anchor="start" font-size="18" fill="#4f5098" font-weight="700">0.3</text>
+<text x="43.00" y="710.00" text-anchor="start" font-size="18" fill="#006a72" font-weight="700">0.5</text>
+<text x="43.00" y="742.00" text-anchor="start" font-size="18" fill="#ad4711" font-weight="700">1.0</text>
+<text x="293.00" y="622.00" text-anchor="middle" font-size="17" fill="#132c3d" font-weight="700">Ocean evaporation</text>
+<text x="293.00" y="645.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">kg/m² per day</text>
+<text x="293.00" y="678.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">2.87</text>
+<text x="293.00" y="710.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">2.85</text>
+<text x="293.00" y="742.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">2.94</text>
+<text x="560.00" y="622.00" text-anchor="middle" font-size="17" fill="#132c3d" font-weight="700">Below liquid cloud</text>
+<text x="560.00" y="645.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">kg/m² per day</text>
+<text x="560.00" y="678.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">3.15</text>
+<text x="560.00" y="710.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">3.25</text>
+<text x="560.00" y="742.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">3.36</text>
+<text x="813.00" y="622.00" text-anchor="middle" font-size="17" fill="#132c3d" font-weight="700">Below ice cloud</text>
+<text x="813.00" y="645.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">kg/m² per day</text>
+<text x="813.00" y="678.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">3.10</text>
+<text x="813.00" y="710.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">2.28</text>
+<text x="813.00" y="742.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">1.80</text>
+<text x="1014.00" y="622.00" text-anchor="middle" font-size="17" fill="#132c3d" font-weight="700">Net heating</text>
+<text x="1014.00" y="645.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">W/m²</text>
+<text x="1014.00" y="678.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">−26.9</text>
+<text x="1014.00" y="710.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">−13.4</text>
+<text x="1014.00" y="742.00" text-anchor="middle" font-size="18" fill="#132c3d" font-weight="400">−6.8</text>
+<text x="42.00" y="778.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">Downward precipitation balances upward vapour flow at each level. Both fluxes refer to a square metre of ocean.</text>
+<text x="42.00" y="804.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Heights refer to the initial atmosphere. Negative heating means the ocean and atmosphere lose energy together.</text>
+</g></svg>

@@ -348,3 +348,8 @@ have to follow falling ice through the 238 km gap, including growth,
 melting and evaporation. Those two rates, vapour delivery and ice
 loss in transit, determine how much of the assumed supply and
 overlap the atmosphere can sustain.
+
+The [water budget at 310 K](steam_transport.md) follows vapour and
+falling particles between pressure levels. It includes melting
+and evaporation, with a prescribed radius for precipitation and
+a fixed total mass in each pressure interval.

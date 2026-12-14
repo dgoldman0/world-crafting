@@ -160,10 +160,24 @@ steam falls from 115.9 W/m² with liquid alone to 47.6 W/m² with
 both layers. Net radiative heating is then 2.8 W/m². Increasing
 the number of new droplets per kilogram of condensate or shortening
 the cycle reverses the sign.
-The gas profile and heights remain fixed. The upper layer would
-need 1.13 kg/m² of fresh vapour per day to replace settling losses.
-Estimating how much vapour arrives and what happens to falling ice
-would constrain how frequently both layers persist in sunlight.
+The upper layer would need 1.13 kg/m² of fresh vapour per day
+to replace settling losses in that fixed profile.
+
+In a [column conserving water](steam_transport.md), the vapour
+rising through each pressure level balances the water falling
+across it. With a precipitation radius of 0.5 mm, 2.85 kg/m² per
+day evaporates from the ocean. Below the liquid cloud the net
+evaporation of falling water supplies another 0.40 kg/m² per day.
+The upper layer gains 1.60 kg/m² of vapour per day over its own
+area and retains ice through the afternoon. With collection by
+precipitation switched off, the planet loses 13.4 W/m² at 310 K
+under complete cover. For radii from 0.3 to 1 mm, a linear mixture
+with clear columns would balance at about 65–88% cloud cover.
+
+When 0.5 mm particles collect 10% of the cloud particles in
+their geometric paths, the liquid thins enough for the planet
+to gain 7.0 W/m² under complete cover. The collection efficiency,
+precipitation sizes and sunlit coverage remain open.
 
 ## The worlds
 

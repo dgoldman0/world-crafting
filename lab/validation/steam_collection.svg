@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="570" viewBox="0 0 1160 570" role="img" aria-labelledby="title desc">
+<title id="title">Collection of liquid droplets by precipitation</title>
+<desc id="desc">With 0.5 mm precipitation, liquid cloud mass decreases with increasing collection. At ten percent collection the planet gains energy under complete cloud cover.</desc>
+<rect width="1160" height="570" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="42.00" y="52.00" text-anchor="start" font-size="32" fill="#132c3d" font-weight="700">How much liquid cloud survives the rain</text>
+<text x="43.00" y="87.00" text-anchor="start" font-size="18" fill="#405e70" font-weight="400">310 K ocean   ·   0.5 mm precipitation radius   ·   Complete cover   ·   Three-day means from the first sample set</text>
+<text x="45.00" y="146.00" text-anchor="start" font-size="21" fill="#132c3d" font-weight="700">Suspended droplets (g/m²)</text>
+<text x="663.00" y="146.00" text-anchor="start" font-size="21" fill="#132c3d" font-weight="700">Net planetary heating (W/m²)</text>
+<rect x="101.00" y="183.00" width="242.40" height="237.00" fill="#eef3f8"/>
+<rect x="343.40" y="183.00" width="242.40" height="237.00" fill="#fff6e4"/>
+<line x1="101.00" y1="420.00" x2="585.80" y2="420.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="91.00" y="425.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">0</text>
+<line x1="101.00" y1="341.00" x2="585.80" y2="341.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="91.00" y="346.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">100</text>
+<line x1="101.00" y1="262.00" x2="585.80" y2="262.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="91.00" y="267.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">200</text>
+<line x1="101.00" y1="183.00" x2="585.80" y2="183.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="91.00" y="188.00" text-anchor="end" font-size="15" fill="#405e70" font-weight="400">300</text>
+<line x1="101.00" y1="420.00" x2="101.00" y2="183.00" stroke="#cfdae2" stroke-width="1.4" stroke-dasharray="4,5"/>
+<text x="101.00" y="445.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Dusk</text>
+<line x1="222.20" y1="420.00" x2="222.20" y2="183.00" stroke="#cfdae2" stroke-width="1.4" stroke-dasharray="4,5"/>
+<text x="222.20" y="445.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Midnight</text>
+<line x1="343.40" y1="420.00" x2="343.40" y2="183.00" stroke="#cfdae2" stroke-width="1.4" stroke-dasharray="4,5"/>
+<text x="343.40" y="445.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Dawn</text>
+<line x1="464.60" y1="420.00" x2="464.60" y2="183.00" stroke="#cfdae2" stroke-width="1.4" stroke-dasharray="4,5"/>
+<text x="464.60" y="445.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Noon</text>
+<line x1="585.80" y1="420.00" x2="585.80" y2="183.00" stroke="#cfdae2" stroke-width="1.4" stroke-dasharray="4,5"/>
+<text x="585.80" y="445.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">Dusk</text>
+<line x1="765.00" y1="247.00" x2="765.00" y2="420.00" stroke="#d4e1e7" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="765.00" y="445.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">−20</text>
+<line x1="865.00" y1="182.00" x2="865.00" y2="420.00" stroke="#132c3d" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="865.00" y="445.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0</text>
+<line x1="965.00" y1="182.00" x2="965.00" y2="420.00" stroke="#d4e1e7" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="965.00" y="445.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">20</text>
+<line x1="1065.00" y1="182.00" x2="1065.00" y2="420.00" stroke="#d4e1e7" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="1065.00" y="445.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">40</text>
+<polyline points="101.00,304.70 111.10,298.63 121.20,292.79 131.30,287.40 141.40,281.94 151.50,276.73 161.60,271.68 171.70,267.09 181.80,262.84 191.90,258.52 202.00,254.31 212.10,250.29 222.20,246.57 232.30,242.85 242.40,239.38 252.50,235.96 262.60,232.60 272.70,229.36 282.80,226.05 292.90,222.97 303.00,219.81 313.10,216.83 323.20,213.87 333.30,211.05 343.40,208.13 353.50,205.62 363.60,204.03 373.70,203.22 383.80,203.40 393.90,204.60 404.00,206.54 414.10,209.40 424.20,213.24 434.30,218.98 444.40,225.78 454.50,234.12 464.60,243.91 474.70,254.61 484.80,266.63 494.90,278.72 505.00,289.97 515.10,300.12 525.20,308.11 535.30,313.23 545.40,315.50 555.50,315.36 565.60,313.18 575.70,308.78 585.80,303.03" fill="none" stroke="#006a72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="700.00" y="230.00" text-anchor="end" font-size="17" fill="#006a72" font-weight="700">0%</text>
+<rect x="790.22" y="207.00" width="74.78" height="34.00" fill="#006a72"/>
+<text x="782.22" y="230.00" text-anchor="end" font-size="16" fill="#132c3d" font-weight="700">−15.0</text>
+<polyline points="101.00,355.12 111.10,349.17 121.20,343.48 131.30,338.15 141.40,332.95 151.50,328.06 161.60,323.46 171.70,319.35 181.80,315.69 191.90,312.05 202.00,308.62 212.10,305.48 222.20,302.74 232.30,300.14 242.40,297.84 252.50,295.72 262.60,293.75 272.70,291.95 282.80,290.26 292.90,288.91 303.00,287.50 313.10,286.30 323.20,285.28 333.30,284.38 343.40,283.43 353.50,282.89 363.60,283.30 373.70,284.28 383.80,286.30 393.90,289.23 404.00,292.62 414.10,296.48 424.20,300.80 434.30,306.50 444.40,312.17 454.50,318.82 464.60,325.97 474.70,333.02 484.80,342.12 494.90,350.59 505.00,357.30 515.10,362.99 525.20,367.04 535.30,368.66 545.40,369.21 555.50,367.83 565.60,364.82 575.70,360.09 585.80,354.32" fill="none" stroke="#4f5098" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="700.00" y="310.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">10%</text>
+<rect x="865.00" y="287.00" width="29.15" height="34.00" fill="#4f5098"/>
+<text x="903.15" y="310.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="700">+5.8</text>
+<polyline points="101.00,397.50 111.10,392.16 121.20,386.97 131.30,382.40 141.40,377.76 151.50,373.76 161.60,370.23 171.70,367.36 181.80,365.05 191.90,362.90 202.00,361.12 212.10,359.89 222.20,359.04 232.30,358.57 242.40,358.46 252.50,358.65 262.60,358.98 272.70,359.66 282.80,360.41 292.90,361.41 303.00,362.44 313.10,363.64 323.20,364.91 333.30,366.20 343.40,367.31 353.50,368.81 363.60,370.70 373.70,373.16 383.80,375.85 393.90,379.05 404.00,382.74 414.10,385.73 424.20,389.03 434.30,392.29 444.40,395.53 454.50,398.55 464.60,401.08 474.70,403.52 484.80,405.99 494.90,408.18 505.00,409.96 515.10,411.30 525.20,412.17 535.30,411.99 545.40,411.62 555.50,409.38 565.60,406.44 575.70,402.24 585.80,397.11" fill="none" stroke="#ad4711" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="700.00" y="390.00" text-anchor="end" font-size="17" fill="#ad4711" font-weight="700">50%</text>
+<rect x="865.00" y="367.00" width="199.47" height="34.00" fill="#ad4711"/>
+<text x="1073.47" y="390.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="700">+39.9</text>
+<line x1="43.00" y1="474.00" x2="1115.00" y2="474.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="44.00" y="511.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">Collection efficiency</text>
+<line x1="295.00" y1="505.00" x2="330.00" y2="505.00" stroke="#006a72" stroke-width="4" stroke-dasharray="none"/>
+<text x="343.00" y="511.00" text-anchor="start" font-size="17" fill="#006a72" font-weight="700">0%</text>
+<line x1="432.00" y1="505.00" x2="467.00" y2="505.00" stroke="#4f5098" stroke-width="4" stroke-dasharray="none"/>
+<text x="480.00" y="511.00" text-anchor="start" font-size="17" fill="#4f5098" font-weight="700">10%</text>
+<line x1="569.00" y1="505.00" x2="604.00" y2="505.00" stroke="#ad4711" stroke-width="4" stroke-dasharray="none"/>
+<text x="617.00" y="511.00" text-anchor="start" font-size="17" fill="#ad4711" font-weight="700">50%</text>
+<text x="44.00" y="547.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">The percentage is the fraction of geometric encounters in which a falling particle collects a cloud particle.</text>
+</g></svg>
