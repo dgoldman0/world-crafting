@@ -1,10 +1,10 @@
 \section{Worlds beyond Earth's range and the test world}
 
 Four ratios between a world and Earth determine where Earth-calibrated parameterizations depart from the physics
-(Table~\ref{tab:regime}). Two govern radiative transfer: column mass ($p_s/g_s$) sets absorber paths beyond PlaSim's
-broadband fits and surface pressures past RRTMG's 1,053.63~hPa table ceiling, while scale height over planetary
-radius ($H/R$) measures departure from flat layers. Two set dynamical and temporal scales: surface gravity lifts
-pressure levels and alters hydrometeor fall speeds, and the solar day rescales every rate written per day. Natural
+(Table~\ref{tab:regime}). Two govern radiative transfer: column mass ($p_s/g_s$) sets absorber paths beyond PlaSim's broadband fits, alongside
+surface pressures past RRTMG's 1,053.63~hPa table ceiling, while scale height over planetary radius ($H/R$) measures
+departure from flat layers. Two set dynamical and temporal scales: surface gravity sets pressure-level altitudes and
+alters hydrometeor fall speeds, and the solar day rescales every rate written per day. Natural
 and constructed worlds depart from Earth along different axes (Figure~\ref{fig:regimes}): Titan moves along all four
 with ten times Earth's column mass, weaker gravity than the Moon's and a 15.9-day solar day; Venus combines a
 hundredfold column with a 117-day solar day; present Mars holds a sixtieth of Earth's column; and slow-rotating
@@ -40,7 +40,7 @@ shifting the pole 8.05\textdegree\ toward 167\textdegree~W, moving the sub-Earth
 6.1\textdegree~E and tilting the equator to 1.61\textdegree.\claim{S17} On this reoriented geography, the lab runs
 either a 50~m slab sea or basin-resolved oceans initialised at practical salinity 35 in South Pole--Aitken (155
 cells, 17.65\% of wet area) and fresh water elsewhere, paired with uniform 0.20 land or mapped biological crusts,
-while tracking sunlight on the Earth--Moon barycentre's orbit (omitting the Moon's monthly $\pm$0.51\% distance
+while tracking sunlight on the Earth--Moon barycentre's orbit (omitting the Moon's monthly $\pm$0.51\% flux
 swing).\claim{R29}\claim{G33}\claim{H47}
 
 \begin{table}[tbp]
@@ -78,8 +78,8 @@ mass per square metre, the column retains 64--99~kg\,m$^{-2}$ of water vapour in
 \autocite{trenberth2005trends}.\claim{S08}\claim{G31} Over a 1,737~km radius, the 295~K column's 52~km scale height
 yields four times Titan's height-to-radius ratio (0.008): air mass centres near 48.6~km, where a spherical shell spans
 5.7\% more area than the ground beneath, while straight rays reduce horizon air mass from PlaSim's Earth value of 35
-to 7.1 for well-mixed air and 13.5 for water vapour.\claim{S09}\claim{W02} That vertical depth keeps nearly half the
-air column sunlit one Earth day past geometric sunset before refraction extends twilight further.\claim{S04} Gravity
+to 7.1 for well-mixed air and 13.5 for water vapour.\claim{S09}\claim{W02} Because the column rises so high, nearly half its air mass still clears the Moon's geometric shadow one Earth day
+past sunset before refraction extends twilight further.\claim{S04} Gravity
 weakens 9\% by the 86~km tropopause, so integrating $g = GM/r^2$ places 5.5\% more air in a straight unit column than
 $p_s/g_s$ (74.9~t\,m$^{-2}$) and 11.5\% more over each square metre of ground once shell widening is
 included.\claim{S10}
@@ -95,7 +95,7 @@ break exact similarity, moist departures are measured directly through gravity-p
 Slow rotation separates temporal scales with equal sharpness. A 29.53-day solar day extends the diurnal soil thermal
 wave to roughly 0.6~m ($\sqrt{29.53}\approx 5.4$ times Earth's depth) and magnifies rates erroneously converted by
 model day nearly thirtyfold, while 27.32-day sidereal rotation lowers the Coriolis parameter at 80\textdegree\
-latitude to \SI{5.2e-6}{s^{-1}} (a 14-day inertial period).\claim{S13} Small obliquity (1.61\textdegree\ reoriented,
-1.54\textdegree\ today) holds the polar Sun near the horizon year-round whenever the configured orbit applies, while
-18.6-year Cassini-state nodal precession \autocite{peale1969generalized} ties subtle axial seasons to the 346.6-day
-eclipse year against the 365-day distance year.\claim{H24}\claim{H41}
+latitude to \SI{5.2e-6}{s^{-1}} (a 14-day inertial period).\claim{S13} With small obliquity (1.61\textdegree\ reoriented, 1.54\textdegree\ today), the polar Sun stays near the horizon
+year-round whenever the configured orbit applies, while 18.6-year Cassini-state nodal precession
+\autocite{peale1969generalized} aligns subtle axial seasons with the 346.6-day eclipse year against the 365-day
+orbital-distance year.\claim{H24}\claim{H41}

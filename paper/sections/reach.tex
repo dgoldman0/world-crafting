@@ -17,8 +17,8 @@ Ion leakage and GCM-to-CM1 forcing read that world's conductivity profile and gl
 ground-strike bound holds between WRF-ELEC's two limits.\claim{W01}\claim{W08} Two diagnostic gates guard every new
 world: closing internal heat, water and salt budgets (since density-weighted boundary layers, thin-ice double heating
 and NSSL settling vaporisation all produced plausible climates while breaking conservation),\claim{H34}\claim{H50}\claim{H51}
-and auditing regional energy fluxes after tuning to expose hidden imbalances that global temperature targets can
-obscure, as shield dimming once obscured double-counted twilight \autocite{hourdin2017art}.\claim{H40}
+and modellers audit regional energy fluxes after tuning to detect hidden imbalances that global temperature targets
+can obscure, as shield dimming once obscured double-counted twilight \autocite{hourdin2017art}.\claim{H40}
 
 \subsection{How the fourteen defects scale across configurations}
 
@@ -28,13 +28,14 @@ even on synchronous planets ($+$0.23 on TRAPPIST-1e at 6.1~days,
 \citeauthor{yang2023cloud}~\citeyear{yang2023cloud}; $+$0.31 on Proxima Centauri~b at 11.2~days,
 \citeauthor{boutle2017exploring}~\citeyear{boutle2017exploring}); split dynamics and physics clocks misalign air and
 surface by 0.27\% on Earth, 0.50\% on Mars and 8.3\% on the Moon; and 24-hour damping conversion stretches diffusion
-and friction 15.9-fold on Titan, 27.3-fold on the Moon and 2.6\% on Mars.\claim{W06}\claim{H49} The remaining four
+and friction 15.9-fold on Titan, 27.3-fold on the Moon and by 2.6\% on Mars.\claim{W06}\claim{H49} The remaining four
 ExoPlaSim defects---the 1~AD \code{fixedorbit} default, lagging low-I/O spectral humidity, omitted reflected infrared
 ($\approx 6$~W\,m$^{-2}$ over Earth sea, 9.7~W\,m$^{-2}$ over lunar sea) and thin-ice double heating below
-0.10~m---operate across any interactive configuration.\claim{W06}\claim{H42}\claim{H50} In CM1~r22.0, density-weighted
-\code{ipbl = 2} mixing errs by 20\% at Earth sea level and scales linearly with density on heavier worlds,\claim{H34}
-while unprivatised RRTMG loops, unset MM5 land roughness, post-restart nudging resets, missing restart radiation
-diagnostics and SWAN's uninitialised \code{KTETA} (with breaking off) act on every world.\claim{H48}\claim{H25}
+0.10~m---act across broad configurations wherever their modules run.\claim{W06}\claim{H42}\claim{H50} In CM1~r22.0,
+density-weighted \code{ipbl = 2} mixing errs by 20\% at Earth sea level and scales linearly with density on heavier
+worlds,\claim{H34} while unprivatised RRTMG loops in multithreaded runs, unset MM5 roughness over land, post-restart
+nudging resets, missing restart radiation diagnostics and SWAN's uninitialised \code{KTETA} with depth breaking off
+act across worlds whenever those paths execute.\claim{H48}\claim{H25}
 
 \subsection{Regime scaling and worlds near existing calibrations}
 
@@ -71,8 +72,8 @@ Titan shares slow rotation (15.9~days), weak gravity (1.35~m\,s$^{-2}$) and deep
 93.7~K surface falls below the gas tables' 100~K floor while methane condensation, haze and CH$_4$/H$_2$ CIA fall
 outside water microphysics and Gaean tables.\claim{W05}\claim{W08} Titan therefore offers strictly an optional
 dry-dynamics benchmark: comparing PlaSim against Huygens Doppler winds tests slow-rotator damping aloft (where
-24-hour conversion stretches damping 15.9-fold) at 17--29~hours per 20-Titan-year run on four cores (7--12~hours on
-sixteen).\claim{W08} Inside the Gaean class, four boundaries persist: $\mathrm{N}_2 + \mathrm{O}_2 \ge 0.95$ dry air
+24-hour conversion stretches damping 15.9-fold) at 17--29~hours per 20-Titan-year run on four processes (7--12~hours
+on sixteen).\claim{W08} Inside the Gaean class, four boundaries persist: $\mathrm{N}_2 + \mathrm{O}_2 \ge 0.95$ dry air
 with water as sole condensable; pressures near RRTMG's 1.05~bar ceiling (tested to 1.2~atm) and the gas tables'
 3.2~bar ceiling; scale heights up to a few percent of radius before deep-atmosphere dynamics become necessary; and
 terrestrial empirical convection, cloud, ocean-mixing, wave and charging laws (Table~\ref{tab:reach}).\claim{S10}\claim{W08}

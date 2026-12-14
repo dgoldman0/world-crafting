@@ -1,9 +1,9 @@
 \section{Changes from earlier versions}
 
 Two prior tagged versions document earlier stages of this ensemble: Version~1 (\code{paper-v1}, 19 October 2026)
-adapted four Earth-built models to the Open Moon, and Version~2 (\code{paper-v2}, 11 November 2026) added
-whole-column GCM-to-CM1 forcing, 8\textdegree\ lunar reorientation, fifteen vertical levels and six confirmed
-released-code defects.\claim{C01}\claim{C02} Subsequent lab work added a fifth model with basin-resolved oceans,
+reported the initial adaptation of four Earth-built models to the Open Moon, and Version~2 (\code{paper-v2},
+11 November 2026) documented whole-column GCM-to-CM1 forcing, 8\textdegree\ lunar reorientation, fifteen vertical
+levels and six confirmed released-code defects.\claim{C01}\claim{C02} Subsequent lab work added a fifth model with basin-resolved oceans,
 expanded confirmed upstream defects to fourteen, ran active radiative--convective gravity pairs for cold clouds and
 NSSL transport, mapped biological crusts and benchmarked independent radiation and planetary validation gates
 (Table~\ref{tab:changes}).
@@ -36,15 +36,15 @@ Next steps & Radiation and cloud fits (v1); convection closure and upper-air tem
 \end{xltabular}
 }
 
-Two structural shifts separate Version~3 from Versions~1 and~2. First, auditing ExoPlaSim's timekeeping, horizontal
-diffusion and surface energy budgets removed Version~2's dimmed 301~K climate state: synchronizing dynamics and
+Two structural shifts separate Version~3 from Versions~1 and~2. First, revising ExoPlaSim's timekeeping, horizontal
+diffusion and surface energy budgets superseded Version~2's dimmed 301~K climate state: synchronizing dynamics and
 physics steps eliminated the spurious 9.4-year polar beat, restoring stated diffusion times cooled and dried the
 mid-troposphere (verified spectrally at T21 and T42), and mixed-phase ice/snow optics shifted the full-light 50~m
 slab 12--17~K cooler even with shield dimming removed.\claim{H49}\claim{G31} Simultaneously, active
 radiative--convective gravity pairs overturned earlier slab-derived cold-cloud multipliers by isolating optical-depth
 loss on large lunar snow above an opaque clear sky, pinpointed PlaSim's 148--150\% cold-cloud threshold delay, and
 uncovered stock NSSL's uncoupled scalar-transport heating fault, which optional joint-transport patches reduced by
-seven orders of magnitude (closing the 770--830-day column residual to $+$0.75~W\,m$^{-2}$).\claim{G32}\claim{H51}
+seven orders of magnitude (closing the days 770--830 column residual to $+$0.75~W\,m$^{-2}$).\claim{G32}\claim{H51}
 
 Second, replacing the 50~m slab with coupled MITgcm basins and replacing uniform land with mapped biological crusts
 moved the surface boundary from fixed placeholders to interactive physics while opening deep-ocean equilibration as

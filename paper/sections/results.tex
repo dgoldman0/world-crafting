@@ -12,8 +12,8 @@ benchmarks and full-light lab climates.
 \caption{GCM states behind the results, each building on the row above unless seas, ocean model or sunlight change.
 Sunlight is top-of-atmosphere flux; surface temperatures are global means over listed years (year 12 alone for the
 warming uncalibrated run). Early states ran ten levels with Kuo convection; full-light lab states run fifteen levels,
-common 1,800~s dynamics steps, stated damping times, nonlocal PBL, fixed-row longwave tables and unit ice
-factors.}\label{tab:states}\\
+common 1,800~s dynamics steps, stated damping times, nonlocal boundary-layer mixing (PBL), fixed-row longwave tables
+and unit ice factors.}\label{tab:states}\\
 \toprule
 State & Seas; sunlight & What it adds & Years; surface & Forced or tested \\
 \midrule
@@ -54,11 +54,12 @@ settled), and adding the 295~K per-layer longwave correction and ice optics warm
 doubled (170 to 348~kg\,m$^{-2}$) and cloud cover rose from 20 to 38\%.\claim{H15}\claim{G14}\claim{G05} Extreme
 cloud-setting tests likewise moved settled temperature by $+2.2$~K (convective cover near floor; $+1.71$~K window
 mean), $-5.9$~K (lowest-layer RH threshold lowered from 0.983 to 0.6; $-4.98$~K window mean) and $-3.5$~K
-(full-column cloud water; $-3.21$~K window mean).\claim{G05}\claim{G16} General repairs moved global temperature by
-smaller increments---pressure-scaled cloud water $+2.3$~K ($+2.5$~K settled), 86,400~s convective cover $+1.8$~K
-($+1.6$~K settled), curved air $-0.65$~K ($-1$~K applied above clear sky), CO$_2$/O$_2$ bands $-2.2$~K (warming the
-top layer 7~K and trimming high cloud from 16 to 12\%), Beljaars gusts $+0.7$~K and 8\textdegree\ lunar reorientation
-$+0.80$~K---though correcting the orbit and Sun clock reshaped hydrology sharply, warming by only 0.6~K while cutting
+(full-column cloud water; $-3.21$~K window mean).\claim{G05}\claim{G16} General repairs, geometry tables, solar gas bands and reorientation each moved global temperature by smaller
+increments: pressure-scaled cloud water ($+$2.3~K; $+$2.5~K settled), 86,400~s convective cover ($+$1.8~K; $+$1.6~K
+settled) and Beljaars gusts ($+$0.7~K) among general repairs; curved-air tables ($-$0.65~K with initial channels and
+double-counted night twilight; $-$1~K when applied in each layer's clear sky above); calibrated CO$_2$/O$_2$ bands
+($-$2.2~K, warming the top layer 7~K and trimming high cloud from 16 to 12\%); and 8\textdegree\ lunar reorientation
+($+$0.80~K). Correcting the orbit and Sun clock reshaped hydrology sharply despite warming by only 0.6~K, cutting
 rain from 2.91 to 2.24~mm\,day$^{-1}$ and expanding dry land ($<0.5$~mm\,day$^{-1}$) from 9 to 42\% once Earth's
 23.7\textdegree\ summer rain at 60\textdegree\ vanished.\claim{G01}\claim{G02}\claim{G03}\claim{G17}\claim{G19}\claim{G24}
 
@@ -71,8 +72,8 @@ bars show radiation calibration (off scale), pressure-scaled cloud water, convec
 gas bands, longwave-plus-ice (extrapolating toward 306.8--307.1~K) and three cloud-setting bounds. Full-light
 fifteen-level bars show mixed phase with separate ice/snow radii (years 31--160), dilute-ascent cloud water (years
 31--160), dark minus pale crust across two 50~m slab restarts (years 6--10, whisker $+$1.21 to $+$1.54~K), circulating
-MITgcm basins against isolated columns in year~62 (hatched transient bar; deep uptake $+$36.44~W\,m$^{-2}$ below
-243~m) and $S=35$ salinity in South Pole--Aitken against an all-fresh control in
+MITgcm basins against isolated columns in year~62 (hatched transient bar; deep uptake $+$36.44~W\,m$^{-2}$ per unit
+wet area below 243~m) and $S=35$ salinity in South Pole--Aitken against an all-fresh control in
 year~62.\claim{G13}\claim{G31}\claim{G33}\claim{G34}}
 \label{fig:repairs}
 \end{figure}
@@ -86,7 +87,7 @@ pile-up.\claim{H49}\claim{G31}\claim{V18} Under full shield light (1,236.12~W\,m
 50~m slab) with common 1,800~s steps, stated diffusion, nonlocal PBL, fixed-row longwave tables and unit ice factors,
 original clouds averaged 15.44\,\textdegree C (288.59~K) over years 31--160---roughly 12~K below the earlier dimmed
 301~K warm-edge state---with persistent multidecadal swings (0.472~K annual standard deviation; zero 20-year windows
-meeting both 0.005~K\,yr$^{-1}$ and 0.02~W\,m$^{-2}$\,yr$^{-1}$ settling limits).\claim{G31} Restoring the six
+satisfying both 0.005~K\,yr$^{-1}$ and 0.02~W\,m$^{-2}$\,yr$^{-1}$ settling limits).\claim{G31} Restoring the six
 slab-derived cold-cloud multipliers moved years 49--68 by only $-0.65$~K (288.42 vs 289.07~K) yet cut global rain
 16\% (1.417 vs 1.692~mm\,day$^{-1}$) and shifted solar and infrared fluxes roughly 18~W\,m$^{-2}$, confirming that
 surface temperature alone obscures large hydrological shifts.\claim{G31}
@@ -100,8 +101,8 @@ sub-freezing lowest-level air over only 0.095\% of land against 15.23\% for grou
 Adding dilute-ascent cloud water warmed the 130-year mean by 1.80~K to 12.71\,\textdegree C (75.06~kg\,m$^{-2}$
 vapour, 1.751~mm\,day$^{-1}$ rain), yet on 15,360 paired CM1 300~K columns (days 770--830) phase and size alone cut
 mean absolute net cloud-effect error from 24.49 to 10.84~W\,m$^{-2}$ against 12.58~W\,m$^{-2}$ with ascent water
-(outperforming it in 11 of 12 cloudy adjustment intervals), establishing mixed phase and separate radii as the
-working cloud baseline.\claim{G31} These multi-kelvin radiative and cloud spreads parallel exoplanet intercomparisons:
+outperforming it in 11 of 12 cloudy adjustment intervals because diagnostic ascent overpredicted condensate during
+cool-water adjustment, establishing mixed phase and separate radii as the working cloud baseline.\claim{G31} These multi-kelvin radiative and cloud spreads parallel exoplanet intercomparisons:
 clear-sky codes diverge by up to 60~W\,m$^{-2}$ shortwave and 10--20~W\,m$^{-2}$ longwave across moist adiabats
 \autocite{yang2016differences}, four GCMs spread 6--7~K dry and 14--24~K moist on TRAPPIST-1e
 \autocite{turbet2022thai,sergeev2022thai}, tidally locked M-star climates spread 20--30~K across GCMs against 8~K or
@@ -114,7 +115,7 @@ Eight radiative--convective equilibrium boxes \autocite{wing2018radiative} paire
 gravity-scaled Earth twins over a 300~K sea at 409.6~W\,m$^{-2}$ steady insolation across Morrison and stock NSSL
 microphysics, three lunar sensitivities and an Earth-air control.\claim{G32} Below 235.15~K, lunar columns held 13.0
 (Morrison) and 25.1 (NSSL) times the twin's ice water path---almost wholly snow with 2.9- and 1.8-fold larger
-effective radii---yet lowered top-of-atmosphere net cloud radiative effect by only $3.0 \pm 1.0$~W\,m$^{-2}$
+effective radii---yet lowered top-of-atmosphere net cloud radiative effect by $3.0 \pm 1.0$~W\,m$^{-2}$
 (Morrison, leaving the predeclared $-2$~W\,m$^{-2}$ cooling verdict undecided by 0.06~W\,m$^{-2}$ at its
 $-1.94$~W\,m$^{-2}$ upper bound) and $6.8 \pm 3.0$~W\,m$^{-2}$ (NSSL).\claim{G32} Two factors reverse naive
 high-cloud warming expectations: RRTMG weights snow optical depth by $(130\,\text{\textmu m}/r_e)^2$ above
@@ -150,12 +151,12 @@ sharing bathymetry, stress and vertical mixing.\claim{G34} In year~2 of coupling
 (0.153~m\,s$^{-1}$ global mean; 0.204~m\,s$^{-1}$ near-side basin; 0.258~m\,s$^{-1}$ South Pole--Aitken) narrowed
 mean water diurnal range from 4.31 to 2.88~K while widening land range from 16.83 to 18.53~K, deepened day/night
 mixed layers from 22/46~m to 42/75~m, lowered global rain from 1.734 to 1.430~mm\,day$^{-1}$ (1.56 to
-0.96~mm\,day$^{-1}$ over the near-side basin; shifting rain $>0.5$~mm\,day$^{-1}$ across 35\% of land), expanded
+0.96~mm\,day$^{-1}$ over the near-side basin; shifting annual rain by $>0.5$~mm\,day$^{-1}$ across 35\% of land), expanded
 snow-covered land from 5.06 to 12.14\% (sea ice 0.050 to 0.128\%, peak 1.44~m) and cooled the global surface from
 10.94 to 8.66\,\textdegree C (land 5.57, water 13.62\,\textdegree C; top-of-atmosphere gain
 $+$6.31~W\,m$^{-2}$).\claim{G34} Salinity warmed circulating South Pole--Aitken by 0.82\,\textdegree C over an
-all-fresh control (12.01 vs 11.19\,\textdegree C; shallower 45/68~m vs 69/91~m mixing), raising the global mean by
-$+$0.12\,\textdegree C while staying ice-free; year-62 coupled perturbations from year~61 gave 9.126\,\textdegree C
+all-fresh control (12.01 vs 11.19\,\textdegree C; shallower 45/68~m vs 69/91~m mixing), leaving that basin ice-free
+and raising the global mean by $+$0.12\,\textdegree C; year-62 coupled perturbations from year~61 gave 9.126\,\textdegree C
 with ascent cloud water, 8.730\,\textdegree C with dark crust and 8.486\,\textdegree C with pale crust.\claim{G34}
 
 That 2.28~K year-62 cooling relative to isolated columns remains transient (Figure~\ref{fig:coupled_seas}). Deep
@@ -193,10 +194,10 @@ profile failed self-consistency (0.123 vs 1.155~mm\,day$^{-1}$), weak temperatur
 diverged in ascent and post-midnight humidity, and every self-ascent box lost vapour over four solar days while
 tracking upper nudging---tracing the cool upper troposphere to imposed ascent while leaving sea-box coupling
 open.\claim{G35} A 2~km fine-grid repeat (96$\times$96 columns, 13.33--26.67~s step across first daytime) produced
-cloud below 12~km in 0 of 118 outputs on either 2~km or 6~km grids, attributing clear low air to the forcing column
-itself.\claim{G35} In archived 2-D rings, slice orientation shifted local rain severalfold within 1~K and
-0.3~m\,s$^{-1}$,\claim{G15} echoing 2-D storm-resolving versus GCM contrasts on tidally locked aquaplanets
-\autocite{song2022idealized}.
+cloud below 12~km in 0 of 118 outputs, matching the 6~km box and pointing to the forcing column itself as the source
+of clear low air.\claim{G35} In archived 2-D rings, slice orientation shifted local rain severalfold while
+temperature and wind agreed within 1~K and 0.3~m\,s$^{-1}$,\claim{G15} echoing 2-D storm-resolving versus GCM
+contrasts on tidally locked aquaplanets \autocite{song2022idealized}.
 
 \subsection{Storms, lightning and surface waves}
 

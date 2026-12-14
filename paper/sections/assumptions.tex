@@ -2,12 +2,12 @@
 
 Auditing lunar execution paths across ExoPlaSim~3.4.2, CM1~r22.0 with WRF-ELEC, MITgcm~checkpoint69s, SWAN~41.51 and
 SWASH~12.01 separated Earth assumptions embedded in the physics from fourteen confirmed defects in the released codes
-(Table~\ref{tab:inventory}). CM1, MITgcm, SWAN and SWASH were written for terrestrial weather, oceans and waves,
-where their constants and closures hold accurately, while ExoPlaSim extends the Planet Simulator toward exoplanets;
-running all five across the Moon's four departure ratios isolates where each terrestrial assumption fails. Repair
-method follows form directly: dimensional constants take world values or scaling laws, time units convert to physical
-seconds or the world's clock, flat columns become spherical column tables, and empirical closures require refitting
-or replacement outside their terrestrial domain. The repository's defect log records source lines, discovery paths
+(Table~\ref{tab:inventory}). CM1, MITgcm, SWAN and SWASH were written by their developers for terrestrial weather, oceans and waves, where their
+constants and closures hold accurately, while ExoPlaSim extends the Planet Simulator toward exoplanets; running all
+five across the Moon's four departure ratios isolates where Earth assumptions depart from the physics. Repair method
+follows form directly: modellers substitute world values or scaling laws for dimensional constants, convert time
+units to physical seconds or the world's clock, replace flat columns with spherical column tables, and refit or
+replace empirical closures outside their terrestrial domain. The repository's defect log records source lines, discovery paths
 and issues off the lunar execution paths.
 
 \subsection{Constants, timekeeping and deep geometry}
@@ -19,12 +19,13 @@ twice and evaluate ventilation from Earth fall speeds.\claim{H01}\claim{H02} As 
 cloud-water scale $700\ln(1+\mathrm{PW})$~m \autocite{kiehl1996description} inside PlaSim drains lunar clouds above
 roughly 20~km while over-wetting high clouds on higher-gravity worlds.\claim{H18}\claim{W02} As a frequency, SWAN
 fixes its wind-input taper knee at 1~Hz, causing stock SWAN to miss a sixfold gravity-similarity test by 5.44\% in
-significant wave height whenever the wave band spans $g/g_\mathrm{E}$~Hz.\claim{H04} Other hardcoded constants encode
-terrestrial air density (SWAN's 1.28 against 1.40~kg\,m$^{-3}$ over lunar seas),\claim{H05} storm breakdown and
-ground-strike altitude (WRF-ELEC's 180~kV\,m$^{-1}$ cap \autocite{dwyer2003fundamental} binds below 36~km against
-4.5~km on Earth, cutting surface breakdown by 44\%, while its $-7$\,\textdegree C ground-strike rule triggers at
-27--34~km against 5~km on Earth),\claim{H03} and CM1's calendar-year CO$_2$, terrestrial trace gases and ozone, Earth beta plane,
-500~m CAPE parcel depth and critical Richardson number of 0.125.\claim{H06}\claim{H52}
+significant wave height whenever the wave band crosses the lower of 1~Hz and $g/g_\mathrm{E}$~Hz.\claim{H04} Other
+hardcoded constants encode terrestrial air density (SWAN's 1.28 against 1.40~kg\,m$^{-3}$ over lunar
+seas)\claim{H05} and electrified storm limits: WRF-ELEC's 180~kV\,m$^{-1}$ cap \autocite{dwyer2003fundamental} binds
+below 36~km against 4.5~km on Earth, cutting surface breakdown by 44\%, while its $-7$\,\textdegree C ground-strike
+rule triggers at 27--34~km against 5~km on Earth.\claim{H03} In CM1, RRTMG assigns calendar-year CO$_2$ alongside
+terrestrial trace gases and ozone, the beta plane uses Earth's rotation and radius, CAPE mixes parcels over a 500~m
+depth and boundary-layer depth relies on a critical Richardson number of 0.125.\claim{H06}\claim{H52}
 
 Earth's day and calendar similarly distort slow-rotator timekeeping: ExoPlaSim's default 360-day year (17,280
 half-hour steps) splits into 12.08 lunar days and drifts 120 steps per year against the Sun, PlaSim's fixed-longitude
@@ -66,10 +67,11 @@ Microphysical, convective, surface, ocean and wave closures retain comparable te
 even though the capillary length $\sqrt{\sigma/\rho_w g}$ stretches 2.46-fold on the Moon, while gravity-free
 Khairoutdinov--Kogan warm-rain rates \autocite{bryan2026cm1} form rain roughly six and three times too rapidly per
 cloud transit.\claim{H01}\claim{H21}\claim{H45} PlaSim evaporates falling rain via a single constant (evaporating a
-fifth of lunar rain against drops' half),\claim{H36} uses Kuo-type convection that keeps upper air within 1.3~K of an
-undiluted adiabat against CM1's 3.0--6.3~K cooler entraining updrafts, caps shallow convection at 700~hPa (28~km),
-applies Earth mixing lengths (160 and 438~m), a 1~m\,s$^{-1}$ wind floor, Earth T21 diffusion times (0.1--5.6~days on
-a 520~km smallest wave) and hemisphere-keyed sea ice.\claim{H37}\claim{H43}\claim{H52} Over water, PlaSim's
+fifth of lunar rain against drops' half),\claim{H36} and its Kuo-type convection leaves upper air within 1.3~K of an
+undiluted adiabat against CM1's 3.0--6.3~K cooler entraining updrafts. PlaSim also caps shallow convection at
+700~hPa (28~km), applies Earth mixing lengths (160 and 438~m) with a 1~m\,s$^{-1}$ wind floor, applies Earth T21
+diffusion times (0.1--5.6~days) to a 520~km smallest wave and keys sea-ice thickness to terrestrial hemispheres and
+months.\claim{H37}\claim{H43}\claim{H52} Over water, PlaSim's
 free-convection constant inflates transfer 1.7--2.1-fold and CM1's MM5 surface layer adds a gravity-free gust
 $\sqrt{\Delta\theta_v}$~m\,s$^{-1}$ (inflating sea winds 1.6--1.8-fold against Beljaars's
 1.1--1.2-fold \autocite{bryan2026cm1,beljaars1995parametrization}).\claim{H38} Beneath the air, ExoPlaSim defaults to
@@ -86,7 +88,8 @@ near 20~kV\,m$^{-1}$ for weeks.\claim{H22}\claim{H10}
 Fourteen confirmed defects in the released codes violate their own inputs, units or numerical design along lunar
 execution paths (Table~\ref{tab:inventory}). Eight occur in ExoPlaSim~3.4.2, four of them in timekeeping:
 (1)~\code{solang} turns the Sun at the sidereal rate while restarting its clock each model day, skipping backward by
-$1/(N-1)$ of a turn daily (32.5\textdegree\ on the Moon, biasing equatorial insolation by $-8.3\%$ to $+17\%$;
+$1/(N-1)$ of a turn daily for $N$ model days per year (zero on Earth, 10\textdegree\ at a ten-day rotation and
+32.5\textdegree\ on the Moon, biasing equatorial insolation by $-8.3\%$ to $+17\%$;
 Figure~\ref{fig:sunclock});\claim{H23} (2)~Slingo's convective cover $0.245 + 0.125\ln P$
 \autocite{slingo1991response,lunkeit2012plasim} converts rain by model solar day where 86,400~s belongs
 \autocite{paradise2022exoplasim}, adding $0.125\ln(\text{day}/1\,\text{d})$ ($+$0.42 on the Moon);\claim{H07}
@@ -117,7 +120,7 @@ Two further faults remain separate from those fourteen upstream defects. In CM1'
 (\code{ptype = 26}) under lunar gravity, uncoupled advection and boundary-layer mixing drive particle counts negative
 before positivity adjustment zeroes them and \code{ziegfall1d} (called from \code{sediment1d}) vaporises
 0.321--0.426~mm\,day$^{-1}$ of condensate isothermally, injecting 8.8--11.7~W\,m$^{-2}$ of spurious heating (a
-$+$16.6~W\,m$^{-2}$ column residual in a 420-day RCE box); because its full upstream scope remains under study, the
+$+$16.6~W\,m$^{-2}$ column residual in a 420-day radiative--convective equilibrium (RCE) box); because its full upstream scope remains under study, the
 defect log tracks it separately.\claim{H51} Finally, PlaSim's lowest level reads up to 20~K cold in 0.8\% of
 three-day windows from an unestablished cause, most likely spectral ringing over steep relief.\claim{H27}
 
@@ -127,7 +130,7 @@ three-day windows from an unestablished cause, most likely spectral ringing over
 \caption{Sunlight at the top of the air along the equator, by longitude, over its row mean. Under PlaSim's own
 Sun clock (the Earth-orbit state of Table~\ref{tab:states}, years 15--24) the Sun sweeps 392.5\textdegree\ each
 model day and skips back 32.5\textdegree, leaving 270--57\textdegree~E 8.3\% short and the far side up to 17\%
-over; the circles rebuild that pattern from solar-position arithmetic alone. Under the synodic clock, the row varies
+over; the circles plot that pattern rebuilt from solar-position arithmetic alone. Under the synodic clock, the row varies
 between 0.991 and 1.017, matching 12.1 lunar days per year.}
 \label{fig:sunclock}
 \end{figure}

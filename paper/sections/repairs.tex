@@ -9,8 +9,8 @@ otherwise it remains an opt-in switch. Exceptions act unconditionally or under s
 
 \subsection{Patch architecture and repair classes}
 
-The repository's ordered patch series and checks rebuild every component from twelve checksum-pinned upstream
-archives and source files (Table~\ref{tab:repairs}).\claim{R01}\claim{R28} ExoPlaSim~3.4.2 takes twenty-seven
+The repository's ordered patch series and checks cover every component and offline benchmark across twelve
+checksum-pinned upstream archives and source files (Table~\ref{tab:repairs}).\claim{R01}\claim{R28} ExoPlaSim~3.4.2 takes twenty-seven
 standard patches plus three optional study patches (mixed-phase cloud optics, diagnostic cloud water and interactive
 sea exchange); CM1~r22.0 takes a core lunar series, fifteen lab patches and four optional study patches for
 two-moment scalar transport; MITgcm~checkpoint69s \autocite{mitgcm2026checkpoint69s,marshall1997finite} adds two
@@ -26,7 +26,7 @@ across a stated domain or the code's own design (Table~\ref{tab:reach}). General
 properties offline---such as spherical-minus-flat radiative flux tables---and supply them directly to the dynamical
 models. Calibrations tune broadband or bulk coefficients against a reference on target states: line-by-line radiation
 for PlaSim, CM1 boxes for warm-rain drop diameters and McSnow crystal growth for melted-snow drop diameters (plus
-snow sublimation in archived dimmed runs). Shortwave gas bands pair both approaches, fitting transmission curves to
+snow sublimation in archived dimmed runs). Shortwave gas bands combine general structure with calibration, fitting transmission curves to
 line-by-line absorption above each level before refitting Rayleigh and water multipliers. Separate labels mark
 scenario settings, newly added capabilities (ion leakage, electrification, host-planet top infrared, basin oceans),
 inter-model couplings, configuration avoidances, physical bounds and out-of-range mitigations.
@@ -93,14 +93,16 @@ Appendix), combining spherical successive orders of scattering for weakly absorb
 two-stream transfer \autocite{dahlback1991new,kylling1995reliable} and impact-parameter thermal
 escape.\claim{R05}\claim{R24} On the 301~K column (331~kg\,m$^{-2}$ vapour), spherical shells shift clear-sky net
 radiation by $-8.00$~W\,m$^{-2}$ ($-8.74$ from shell widening, $+0.73$ from twilight and side illumination;
-$-5.83$~W\,m$^{-2}$ at 295~K), tabulated across 167 elevations from $-40$ to 90\textdegree, applied above each
-layer's clear sky (\code{NTWLCLEAR}) and zeroed at night ahead of each pass (\code{NTWLZERO}) so cloud-forcing
-diagnostics count twilight once.\claim{R06}\claim{R24}\claim{H40} Straight-ray fits $(\mu+a)/(\mu^2+b\mu+c)$ replace
-PlaSim's Earth slant factor of 35 within 0.30\% for water vapour and 0.08\% for air (Figure~\ref{fig:slant}), while
-the spherical solver transmits 1.3\% less overhead sunlight to the surface than the two-stream solver.\claim{R06}\claim{R07}
-Across planets, curvature errors grow with $H/R$: plane-parallel retrievals hold to roughly 80\textdegree\ zenith
-angle on Mars and 65\textdegree\ on Titan \autocite{vincendon2010spherical}, and spherical Earth intercepts
-2.5~W\,m$^{-2}$ more global-mean sunlight than flat layers \autocite{prather2019round}.
+$-5.83$~W\,m$^{-2}$ at 295~K). These flux differences are tabulated across 167 elevations from $-40$ to
+90\textdegree, applied in each layer's clear sky above (\code{NTWLCLEAR}) and zeroed at night ahead of each pass
+(\code{NTWLZERO}) so cloud-forcing diagnostics count twilight once.\claim{R06}\claim{R24}\claim{H40} Straight-ray
+fits $(\mu+a)/(\mu^2+b\mu+c)$ replace PlaSim's Earth slant factor of 35 within 0.30\% for water vapour and 0.08\%
+for air (Figure~\ref{fig:slant}), while the spherical solver transmits 1.3\% less overhead sunlight to the surface
+than the two-stream solver so daytime curved-air terms shift PlaSim slightly toward the successive-orders
+reference.\claim{R06}\claim{R07} Across planets, curvature errors grow with scattering-layer height over radius:
+plane-parallel retrievals hold to roughly 80\textdegree\ zenith angle on Mars and 65\textdegree\ on Titan (whose
+haze scale height reaches 3\% of radius, \citeauthor{vincendon2010spherical}~\citeyear{vincendon2010spherical}), and
+spherical Earth intercepts 2.5~W\,m$^{-2}$ more global-mean sunlight than flat layers \autocite{prather2019round}.
 
 \begin{figure}[tbp]
 \centering
@@ -117,7 +119,8 @@ MT\_CKD~4.3 continuum \autocite{mlawer2023inclusion}, HITRAN collision-induced a
 Rayleigh scattering and $g = GM/r^2$ (matching line-by-line outgoing infrared within 0.4~W\,m$^{-2}$ at 288--290~K
 and 1.4~W\,m$^{-2}$ on a saturated 330~K lunar column).\claim{R08}\claim{R28} Fitting Rayleigh scaling and water
 continuum brought clear-sky albedo within 0.007 and outgoing longwave within 2~W\,m$^{-2}$; a near-infrared water
-multiplier cut solar absorption bias from 7.7--8.2 points to 0.3 points rms across eleven columns; and three CO$_2$
+multiplier cut solar absorption bias from 7.7--8.2 percentage points to 0.3 percentage points rms across eleven
+columns; and three CO$_2$
 and O$_2$ bands (each within 0.13\% of band energy) with refitted multipliers cut layer rms error from 1.71 to
 0.97~W\,m$^{-2}$ (Figure~\ref{fig:layers}).\claim{R09}\claim{R10} In the infrared, a per-layer correction table
 removes mean biases while leaving 1--5~W\,m$^{-2}$ column scatter.\claim{R11} Because $T^4$ row scaling drifts by
@@ -168,7 +171,7 @@ currents and local precipitation-minus-evaporation redistribute heat and salt, a
 a paired isolated-column mode.\claim{R29} South Pole--Aitken (155 cells, 17.65\% of wet area) runs at practical
 salinity 35 while other basins run fresh: above TEOS-10's 23.82~g\,kg$^{-1}$ crossover, seawater sinks to freezing
 whereas fresh water stratifies below 3.98\,\textdegree C. Because the shared ice module uses the freshwater
-0\,\textdegree C freezing point, the native coupler halts automatically if any saline cell reaches
+0\,\textdegree C freezing point, the native coupler halts automatically if any saline cell cools to or below
 0\,\textdegree C.\claim{R29}
 
 \subsection{Electrification, GCM forcing and waves}
@@ -178,8 +181,8 @@ cylindrical and 3-D wrapped discharges \autocite{ziegler1994observed,macgorman20
 layers and clear-air ion leakage across a lunar conductivity column.\claim{R12}\claim{R13} A physical ground-strike
 bound brackets WRF-ELEC's stopping field (halting channels 15--25~km aloft) and its $-7$\,\textdegree C rule: a
 channel reaching $-7$\,\textdegree C counts as a ground strike when its potential sustains a density-scaled
-1~kV\,m$^{-1}$ leader to ground; RRTMG caps incoming ice radii at 140~\textmu m with logging, and PlaSim gains
-top-of-atmosphere infrared input for host-planet glow on exomoons.\claim{R13} To run CM1 inside global climates,
+1~kV\,m$^{-1}$ leader to ground.\claim{R13} Separately, RRTMG caps incoming ice radii at 140~\textmu m with logging,
+and PlaSim accepts top-of-atmosphere infrared input for host-planet glow on exomoons. To run CM1 inside global climates,
 whole-column site forcing injects local-time GCM dynamical tendencies through the convecting troposphere while
 confining temperature and vapour nudging above the GCM's convection top (starting near 94~km, full near 131~km),
 nudges winds over 2~h above 0.3~km, supplies reference inflow under convergence and supports self-generated ascent
@@ -187,5 +190,5 @@ via damped gravity waves \autocite{kuang2008modeling} or weak temperature gradie
 \autocite{sobel2000modeling} (lab patches 10--11; 2-D ring boxes lacking cross-circle transport rained mornings and
 stayed hot afternoons).\claim{H32}\claim{R14}\claim{R28} Over water, SWAN reads GCM wind stress converted via
 inverted Wu drag (matching friction velocity within $-2.5$ to $+1.2\%$) on spherical lunar coordinates with
-$g/g_\mathrm{E}$-scaled frequencies and drives unmodified SWASH ashore, paralleling GCM-to-wave studies of Titan's
-lakes \autocite{detelich2026modeling,schneck2026modeling}.\claim{R15}
+$g/g_\mathrm{E}$-scaled frequencies and passes boundary spectra to unmodified SWASH, paralleling GCM-to-wave studies
+of Titan's lakes \autocite{detelich2026modeling,schneck2026modeling}.\claim{R15}
