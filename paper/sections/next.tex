@@ -1,87 +1,67 @@
 \section{Next steps}
 
-Advancing the ensemble across Gaean worlds requires closing the remaining physical discrepancies inside its coupled
-ocean, cloud, transport and radiative modules before extending testing to other planetary parameters. Whereas the
-LMD planetary hierarchy executes shared radiation and cloud routines inside both global and mesoscale cores
-\autocite{spiga2009new,lefevre2021convection}, assembling independent community codes requires targeted closure
-studies in which every change passes internal conservation checks and an Earth control. Ordered by impact on
-current open uncertainties, the work ahead begins with deep-ocean equilibration and cold-cloud diagnosis, resolves
-microphysical transport conservation and convective closure, replaces PlaSim's broadband fits with a reduced
-correlated-$k$ radiation scheme, and closes remaining land, dynamical, storm and wave limits.
+Whereas the LMD planetary hierarchy executes shared radiation and cloud physics across global and mesoscale cores
+\autocite{spiga2009new,lefevre2021convection}, coupling independent community models requires targeted closure
+studies in which every change passes internal conservation checks and an Earth control. Ordered by impact on open
+uncertainties, the work ahead closes deep-ocean equilibration and cold-cloud diagnosis first, resolves two-moment
+transport precision and convective coupling next, replaces broadband radiation with a reduced correlated-$k$ scheme,
+and narrows remaining land, dynamical, storm and wave bounds.
 
-\textbf{Ocean equilibration and saline sea ice.} Because the large near-side basin absorbed 64.3\% of year-62 deep
-ocean heat uptake into 4.50\,\textdegree C initial water---and an all-fresh circulating control still gained
-$+$11.09~W\,m$^{-2}$ per unit wet area below 243~m in year~20 after coupling---separating equilibrium ocean
-circulation from initial-profile adjustment comes first.\claim{G34} A short paired perturbation varying only the
-near-side basin's initial deep temperature profile at fixed surface temperature, atmospheric state and salinity
-will isolate how strongly cold deep water drives early cooling and diurnal-range shifts; continuing from a warmer
-deep start will then determine equilibrium temperature and test whether multidecadal circulation cycles persist
-once deep uptake closes.\claim{G34} Adding salinity-dependent freezing points (TEOS-10 places seawater freezing at
-$-1.91$\,\textdegree C) together with a salt budget for ice formation and melt will lift the 0\,\textdegree C halt
-on saline basins and permit global seawater studies.\claim{R29}
+\subsection{Ocean equilibration, cold clouds and two-moment transport}
 
-\textbf{Cloud cover, condensate retention and mixed phase.} Radiative--convective equilibrium pairs confirmed that
-PlaSim forms upper-level clouds only above 148--150\% of ice saturation where CM1 sustains cloud near 95--102\% of
-ice saturation.\claim{G32} Introducing ice-aware saturation thresholds across PlaSim's cloud-cover and large-scale
-precipitation routines (\code{mkclouds} and \code{mklsp})---validated first against the Earth control---will test
-whether correcting cold-cloud onset aligns PlaSim's upper-level cloud cover and radiative response with CM1's
-radiative--convective columns.
-In parallel, measuring layer condensation, detrainment, export and fallout across equilibrated CM1 columns at
-several sea temperatures (288--306~K) will determine why the dilute saturated-ascent water diagnosis overpredicts
-condensate during cool-water adjustment, separating cloud occurrence from in-cloud water path on independent
-fitting and test samples.\claim{G31}
+Because the near-side basin absorbed 64.3\% of year-62 deep heat uptake into 4.50\,\textdegree C water and an
+all-fresh control still gained $+$11.09~W\,m$^{-2}$ below 243~m at year~20, separating equilibrium circulation from
+initial-profile adjustment comes first.\claim{G34} A paired perturbation varying only the near-side basin's initial
+deep temperature at fixed surface state and salinity will measure how strongly cold deep water drives early cooling
+and diurnal-range shifts; continuing from a warmer deep start will establish equilibrium temperature and test
+whether multidecadal cycles persist.\claim{G34} Adding salinity-dependent freezing (TEOS-10 seawater freezing at
+$-1.91$\,\textdegree C) and an ice salt budget will remove the 0\,\textdegree C halt on saline basins.\claim{R29}
 
-\textbf{Two-moment scalar transport and thermodynamic precision.} Jointly advecting and vertically mixing mass and
-particle number cut stock NSSL's settling vaporisation fault over days 410--470 from 11.7~W\,m$^{-2}$ to
-\SI{7.08e-7}{W\,m^{-2}} in a periodic box, yet left a total microphysical heating excess rising from $+$0.343 to
-$+$1.068~W\,m$^{-2}$ as time steps shortened from 120 to 30~s (of which offline accounting attributes $+$0.235 to
-$+$0.991~W\,m$^{-2}$ to single-precision potential-temperature, vapour and pressure-update rounding).\claim{H51} Promoting NSSL's potential-temperature, vapour and pressure updates to
-double precision in paired restarts from day 830 will test whether that residual vanishes, while verifying full
-dynamical water budgets, cloud-edge fluxes and grid/step convergence across adjusted weather will determine whether
-joint transport advances from optional study patches into the standard CM1 series.\claim{H51}
+In PlaSim's cloud routines (\code{mkclouds} and \code{mklsp}), introducing ice-aware saturation thresholds---validated
+first on the Earth control---will test whether fixing the 148--150\% cold-cloud delay aligns upper-level cover with
+CM1's RCE columns.\claim{G32} In parallel, sampling layer condensation, detrainment, export and fallout across
+equilibrated CM1 columns (288--306~K) on independent fitting and test sets will resolve why dilute saturated ascent
+overpredicted cloud water during cool-water adjustment.\claim{G31} Inside CM1's joint-transport NSSL study patches,
+promoting potential-temperature, vapour and pressure updates to double precision in paired restarts from day~830 will
+test whether single-precision rounding ($+$0.235 to $+$0.991~W\,m$^{-2}$) accounts for the remaining step-dependent
+heating excess ($+$0.343 to $+$1.068~W\,m$^{-2}$), ahead of full water-budget and grid-convergence checks required
+for promotion into the standard CM1 patch series.\claim{H51}
 
-\textbf{Convective closure and Earth-control calibration.} Neither Kuo-type convection nor any simplified
-Betts--Miller closure tested so far matches CM1 across both land and sea sites while maintaining soil moisture, and
-on ten-level Earth controls Betts--Miller surface temperature swings 15.3~K across reference humidities from 0.70
-to 0.83 beside PlaSim's 13--15~W\,m$^{-2}$ clear-sky outgoing infrared deficit.\claim{H52}\claim{N05} Closing
-convection therefore pairs settled Earth-control runs testing entraining plumes and reference humidity against
-self-consistent CM1 boxes---and measures the 12-hour gravity-stretched relaxation time directly---after resolving why
-self-ascent couplings drift dry across multiple lunar days.\claim{H46}\claim{G35}
+\subsection{Convective closure and native correlated-$k$ radiation}
 
-\textbf{A reduced correlated-$k$ GCM radiation scheme and independent GCM.} Replacing per-state longwave tables and
-broadband shortwave fits with a fast correlated-$k$ solver generated directly from the lab's standing gas tables
-(0.1~Pa to 3.2~bar, 100--375~K) through open reduction tools such as ecCKD and CKDMIP
-\autocite{hogan2022tool,hogan2020evaluating} will let PlaSim compute gas optics natively across temperature,
-humidity and pressure changes, as ROCKE-3D and the LMD generic model already do
-\autocite{tsigaridis2025rocke3d,wordsworth2011gliese}. First, comparing the lab's line-by-line reference on full
-lunar columns against an independent line-by-line code such as LBLRTM \autocite{clough2005atmospheric} and a DISORT
-solar solver \autocite{stamnes1988numerically} will close the remaining 2.0~W\,m$^{-2}$ self-continuum gap noted
-against SOCRATES.\claim{V18} Generating custom MT\_CKD~4.3 and collision-induced-absorption spectral files for
-SOCRATES will then permit a clean ROCKE-3D~2.0 (or LMD generic) benchmark on the Open Moon, testing whether an
-independent dynamical core and convection scheme agree more closely with PlaSim or CM1 in upper-troposphere
-temperature and nocturnal marine rainfall.\claim{V18}
+Neither Kuo convection nor tested Betts--Miller settings match CM1 across land and sea while maintaining soil
+moisture, and ten-level Earth controls swing 15.3~K across Betts--Miller reference humidities (0.70--0.83) beside
+PlaSim's 13--15~W\,m$^{-2}$ clear-sky outgoing infrared deficit.\claim{H52}\claim{N05} Closing convection therefore
+pairs settled Earth-control tests of entraining plumes and reference humidity against self-consistent CM1 boxes once
+the multi-day moisture drift of self-ascent sea boxes is resolved, allowing direct measurement of the 12-hour
+gravity-stretched relaxation time.\claim{H46}\claim{G35}
 
-\textbf{Cross-world reach tests and dry dynamics.} Running released and repaired ExoPlaSim on ozone-free 1~bar
-slow rotators (16- and 64-day periods, \citeauthor{way2018climates}~\citeyear{way2018climates}) and on the sixteen
-synchronous cases of SAMOSA \autocite{haqqmisra2022samosa} will quantify the climate impact of removing the
-timekeeping and orbit defects on standard exoplanet benchmarks and verify the reach bounds of
-Table~\ref{tab:reach}. Should horizontal damping aloft reopen as a dominant uncertainty, a dry-dynamics benchmark
-comparing PlaSim's spectral core against Huygens descent winds on Titan (17--29~hours per 20-Titan-year run on
-four processes, or 7--12~hours on sixteen) offers the sole observational check on slow-rotator damping outside
-Earth.\claim{W08} For tall atmospheres where
-gravity falls 5--15\% across the column and spherical shells enclose 11.5\% more air over ground than $p_s/g_s$,
-testing column-mass adjustments and deep-atmosphere dynamical equations
-\autocite{white2005consistent,mayne2014unified} will determine when shallow-shell cores cease to suffice.\claim{S10}
+Replacing per-state longwave tables and broadband shortwave fits with a fast correlated-$k$ solver generated from the
+standing gas tables (0.1~Pa--3.2~bar, 100--375~K) through open reduction tools such as ecCKD and CKDMIP
+\autocite{hogan2022tool,hogan2020evaluating} will give PlaSim native gas optics across shifting temperature, pressure
+and humidity, as in ROCKE-3D and the LMD generic model \autocite{tsigaridis2025rocke3d,wordsworth2011gliese}. First,
+benchmarking the lab's line-by-line reference on lunar columns against LBLRTM \autocite{clough2005atmospheric} and a
+DISORT solar solver \autocite{stamnes1988numerically} will resolve the remaining 2.0~W\,m$^{-2}$ self-continuum gap
+against SOCRATES; building matching MT\_CKD~4.3 and CIA spectral files for SOCRATES will then enable a clean
+ROCKE-3D~2.0 (or LMD generic) benchmark testing upper-troposphere temperature and nocturnal marine rain.\claim{V18}
 
-\textbf{Land reflectance, CM1 solar spectrum, lightning and waves.} On land, specifying measured mixtures of
-mineral sediment, organic soil and basalt alongside daylight wetness and biological-crust occupancy across the 608
-arid cells will narrow the 1.2--1.5~K slab crust spread before closing the climate--vegetation loop from both dark
-and bright starts.\claim{G33} Inside CM1, supplying the titania-filtered solar spectrum to RRTMG will remove the
-remaining 5~W\,m$^{-2}$ solar absorption bias.\claim{N08} For lunar lightning, laboratory charge-transfer
-measurements on riming hail (4--8~m\,s$^{-1}$) and graupel (1--4~m\,s$^{-1}$) in 0.02--0.2~g\,m$^{-3}$ of cloud
-water between $-5$ and $-16$\,\textdegree C are required to decide storm polarity between Saunders--Peck and
-Takahashi,\claim{N01} paired with a leader-propagation model across the 27--34~km descent below $-7$\,\textdegree C
-to replace the current ground-strike bound.\claim{G10} Finally, testing wave source-term packages (Komen against
-Janssen and ST6, which treats swell decay across fetches where swell accounts for a third to two thirds of wave
-energy) with spatially varying air density will measure how sensitive lunar wave heights remain to terrestrial drag
-and breaking fits.\claim{N04}
+\subsection{Cross-world tests, land maps, storms and waves}
+
+Running released and repaired ExoPlaSim on ozone-free 1~bar slow rotators (16- and 64-day periods,
+\citeauthor{way2018climates}~\citeyear{way2018climates}) and the sixteen synchronous SAMOSA cases
+\autocite{haqqmisra2022samosa} will quantify the climate impact of the timekeeping and orbit repairs across standard
+exoplanet benchmarks and verify Table~\ref{tab:reach}. Should aloft damping reopen as a dominant uncertainty,
+comparing PlaSim's spectral core against Huygens Titan winds (17--29~h per 20-Titan-year run on four cores, 7--12~h
+on sixteen) supplies the sole extra-terrestrial observational check.\claim{W08} For tall atmospheres where gravity
+drops 5--15\% and shells enclose 11.5\% more air than $p_s/g_s$, testing column-mass adjustments and deep-atmosphere
+dynamics \autocite{white2005consistent,mayne2014unified} will define where shallow-shell cores stop
+sufficing.\claim{S10}
+
+Four component refinements close the remaining surface, storm and wave bounds: specifying measured mineral, organic
+soil, basalt and biological-crust mixtures across the 608 arid cells to narrow the 1.2--1.5~K slab crust spread
+before closing climate--vegetation coupling;\claim{G33} supplying the titania-filtered solar spectrum to CM1's RRTMG
+to remove its 5~W\,m$^{-2}$ solar bias;\claim{N08} laboratory riming charge-transfer measurements (hail 4--8~m\,s$^{-1}$,
+graupel 1--4~m\,s$^{-1}$, 0.02--0.2~g\,m$^{-3}$ liquid water, $-5$ to $-16$\,\textdegree C) paired with a
+leader-propagation model across the 27--34~km descent below $-7$\,\textdegree C to resolve lunar storm polarity and
+ground strikes;\claim{N01}\claim{G10} and testing SWAN wave source terms (Komen, Janssen and ST6 swell decay) with
+spatially varying air density.\claim{N04}
