@@ -6,87 +6,91 @@ Some exoplanet climate studies configure nitrogen-dominated air close to Earth's
 exoplanet atmospheres adapt codes built for Earth or Solar System planets \autocite{deitrick2020thor}: ROCKE-3D
 derives from GISS ModelE2 \autocite{way2017resolving}, ExoCAM from NCAR's Community Atmosphere Model
 \autocite{wolf2022exocam} and ExoPlaSim from the Planet Simulator, PlaSim \autocite{paradise2022exoplasim}.
-Terrestrial convection and wave models have moved off Earth as well---SAM to tidally locked planets
-\autocite{yang2023cloud}, CM1 to pure-steam air \autocite{tan2021convection} and SWAN to ancient Martian seas
-\autocite{banfield2015winds}---and several groups couple them to GCMs, linking GCM profiles to cloud-resolving runs
-and lake waves on Titan \autocite{rafkin2022interaction,battalio2022interaction,detelich2026modeling} or running
-LMD's GCM physics directly on WRF's core for Mars and Proxima~b \autocite{spiga2009new,lefevre2021convection}.
+Convection and wave codes built for Earth have been run off Earth as well---SAM on tidally locked planets
+\autocite{yang2023cloud}, CM1 in pure-steam air \autocite{tan2021convection} and SWAN on ancient Martian seas
+\autocite{banfield2015winds}---and several groups couple Earth-built convection, mesoscale and wave models to GCMs,
+linking GCM profiles to cloud-resolving runs and GCM winds to polar-lake waves on Titan
+\autocite{rafkin2022interaction,battalio2022interaction,detelich2026modeling}, or running LMD's GCM physics directly
+on WRF's core for Mars and Proxima~b \autocite{spiga2009new,lefevre2021convection}.
 
 Constructed worlds extend that parameter space further. Natural bodies retain atmospheres only where escape velocity
-outweighs stellar heating---limiting early lunar volcanic air to roughly 1~kPa over 70 million years or more
-\autocite{needham2017lunar}, confining dense small-body air to cold worlds like Titan, and shaping the observed
-exoplanet cosmic shoreline \autocite{zahnle2017cosmic}. Engineered worlds can bypass that escape bound:
-\textcite{mckay1991making} analysed planetary-scale habitability on Mars, and the Open Moon designed in the Terluna
-project \autocite{goldman2026terluna} maintains 1.2~atm of nitrogen--oxygen air at one-sixth Earth gravity behind an
-orbital shield that removes ultraviolet upper-air heating. According to atmospheric-escape calculations for that
-design, the exobase stays below 200~K and escape averages 0.6--1.4~kg\,s$^{-1}$ over a solar cycle, giving a
-60--150-billion-year lifetime.\claim{S15} Such designs pair terrestrial air with gravity, radius and day length
-absent among known natural planets.
+is large against stellar heating---limiting early lunar volcanic air to roughly 1~kPa over 70 million years or more
+\autocite{needham2017lunar}, confining dense small-body air to cold worlds like Titan, and shaping the cosmic
+shoreline seen across Solar System bodies and extended to exoplanets \autocite{zahnle2017cosmic}. Engineered worlds
+can bypass that escape bound: \textcite{mckay1991making} analysed planetary-scale habitability on Mars, and the Open
+Moon designed in the Terluna project \autocite{goldman2026terluna} is built to maintain 1.2~atm of nitrogen--oxygen
+air at one-sixth Earth gravity behind an orbital shield that blocks ultraviolet radiation heating its upper air.
+According to atmospheric-escape calculations for that design, the exobase stays below 200~K and the atmosphere loses
+0.6--1.4~kg\,s$^{-1}$ over a solar cycle, giving a 60--150-billion-year lifetime.\claim{S15} Such worlds pair
+nitrogen--oxygen air with combinations of gravity, radius and day length absent among known natural planets.
 
 Earlier porting teams repeatedly uncovered Earth settings embedded in adapted codes. PlanetWRF's developers redefined
-WRF's second around the planetary day and stripped terrestrial defaults to build TitanWRF
+WRF's second around the planetary day, stripped terrestrial defaults and later built TitanWRF on the result
 \autocite{richardson2007planetwrf,newman2011stratospheric}; ROCKE-3D's developers generalised Earth-centric day, year
 and physics options across its first two releases, noting that early departures lacked systematic study
 \autocite{way2017resolving,tsigaridis2025rocke3d}; ExoPlaSim's developers removed PlaSim's solar day from unit
 conversions while noting its solar-spectrum water absorptivity \autocite{paradise2022exoplasim}; and THOR's
 developers, building from scratch for other worlds, observed that planet-specific tunings often remain hidden in
 adapted codes \autocite{deitrick2020thor}. On a Gaean world, a simulation can produce plausible water cycles while
-still applying Earth gravity or per-Earth-day rain formulas, and even plausible moist GCM runs on TRAPPIST-1e spread
-by 14--24~K from parameterization choices alone \autocite{sergeev2022thai}. When independently built atmosphere,
-ocean, storm and wave codes exchange forcing, retained Earth assumptions perturb both single components and coupled
-fields. Building an ensemble for Gaean exoplanets and constructed worlds therefore requires separating general
-physical repairs from per-world calibrations.
+its code still applies Earth gravity or formulas tied to Earth's 24-hour day, and even plausible moist GCM runs on
+TRAPPIST-1e spread by 14--24~K from parameterization choices alone \autocite{sergeev2022thai}. When independently
+built atmosphere, ocean, storm and wave codes exchange forcing, retained Earth assumptions perturb both single
+components and coupled fields. Building an ensemble for Gaean exoplanets and constructed worlds therefore requires
+separating general physical repairs from per-world calibrations.
 
-The standalone lab uses the Open Moon to isolate those assumptions because its breathable air moves four governing
-ratios far from Earth simultaneously: column mass ($p_s/g_s$) is 7.25 times Earth's,\claim{S02} the 50--53~km
-surface scale height raises height over radius ($H/R$) roughly 23-fold,\claim{S03} surface gravity drops to a sixth
-of Earth's, and the solar day lengthens to 29.53~Earth days. Where a single-axis exoplanet triggers only the Earth
-values tied to that axis, the Open Moon triggers all four together at amplitudes large enough to measure---lowering
-horizon air mass from PlaSim's fixed 35 to 7.1, for instance---while asymmetric basin water loads turn the low-oblateness
-Moon roughly 8\textdegree\ beneath its spin axis through elastic true polar wander \autocite{matsuyama2014planetary},
-setting its 1.61\textdegree\ obliquity and geography.\claim{S17}
+The standalone lab uses the Open Moon to isolate those assumptions because its air stays close to Earth's in
+composition and surface pressure while four governing ratios depart far from Earth simultaneously: column mass
+($p_s/g_s$) is 7.25 times Earth's,\claim{S02} the 50--53~km surface scale height over the 1,737~km radius raises
+height over radius ($H/R$) roughly 23-fold,\claim{S03} surface gravity is a sixth of Earth's, and the solar day spans
+29.53~Earth days. Where an exoplanet departing along one ratio errs only in the Earth values tied to that ratio, the
+Open Moon causes Earth values across all four ratios to err together at measurable amplitudes---curved lunar rays
+yield a horizon air mass of 7.1 where PlaSim fixes Earth's 35, for instance. In addition, asymmetric basin water
+loads turn the low-oblateness Moon roughly 8\textdegree\ beneath its spin axis through elastic true polar wander
+\autocite{matsuyama2014planetary}, setting its 1.61\textdegree\ obliquity and geography.\claim{S17}
 
 Five community models---four adapted and one unmodified---plus an in-house radiative reference compose the lab
 ensemble (configurations appear in the Appendix). ExoPlaSim~3.4.2
-\autocite{fraedrich2005planet,paradise2022exoplasim,paradise2025exoplasim}---PlaSim extended for other worlds---was
-chosen for its speed, computing global climate across fifteen scale-height levels in hours per decade on four
-processor cores.\claim{S14} On a common
-1,800~s dynamics and physics step, it pairs simplified Betts--Miller convection \autocite{frierson2007dynamics},
-nonlocal boundary-layer mixing, calibrated broadband radiation, optional ECMWF mixed-phase cloud optics
-\autocite{ecmwf2023ifs} and mapped biological-crust reflectance.\claim{R20}\claim{R21} For basin ocean circulation,
-MITgcm~checkpoint69s \autocite{marshall1997finite,mitgcm2026checkpoint69s} couples synchronously across fifteen
-hydrostatic levels using GGL90 turbulent mixing \autocite{gaspar1990simple} and the JMD95Z equation of state
-\autocite{jackett1995minimal}, replacing the 50~m slab.\claim{R29} Cloud-resolving boxes and rings run in CM1~r22.0
-\autocite{bryan2002benchmark,bryan2026cm1}---covering gravity-paired radiative--convective equilibrium boxes
-\autocite{wing2018radiative} and whole-column forced domains nudged only above the GCM's convection top---with
-WRF-ELEC electrification grafted in \autocite{mansell2010simulated,fierro2013implementation,mansell2026wrfelec};
-archived domains were sized to eight-core hardware limits and features of interest, stopping short of global storm
+\autocite{paradise2022exoplasim,paradise2025exoplasim}---PlaSim \autocite{fraedrich2005planet} extended for other
+worlds---was chosen for its speed, computing global climate across fifteen scale-height levels in hours per decade on
+four processor cores.\claim{S14} On a common 1,800~s dynamics and physics step, it pairs simplified Betts--Miller
+convection \autocite{frierson2007dynamics}, nonlocal boundary-layer mixing, calibrated broadband radiation, optional
+ECMWF mixed-phase cloud optics \autocite{ecmwf2023ifs} and two-band soil, plant and biological-crust reflectance
+maps.\claim{R20}\claim{R21} For basin ocean circulation, MITgcm~checkpoint69s
+\autocite{marshall1997finite,mitgcm2026checkpoint69s} couples synchronously across fifteen hydrostatic levels using
+GGL90 turbulent mixing \autocite{gaspar1990simple} and the JMD95Z equation of state \autocite{jackett1995minimal},
+replacing the 50~m slab.\claim{R29} Cloud-resolving domains run in CM1~r22.0 \autocite{bryan2002benchmark,bryan2026cm1}---spanning
+gravity-paired radiative--convective equilibrium boxes \autocite{wing2018radiative}, whole-column forced domains
+nudged only above the GCM's convection top and archived two-dimensional rings---with WRF-ELEC electrification grafted
+in \autocite{mansell2010simulated,fierro2013implementation,mansell2026wrfelec}; archived domains were sized to
+eight-core hardware limits and features of interest, and all current CM1 domains stop short of global storm
 resolution.\claim{R14}\claim{S16} GCM wind stress forces SWAN~41.51 \autocite{booij1999third,swan4151user}, which
 passes coastal spectra to unmodified SWASH~12.01 \autocite{zijlema2011swash,swash1201user}. An in-house clear-sky
 line-by-line reference and standing correlated-$k$ gas tables---built on HITRAN~2020 \autocite{gordon2022hitran2020},
 MT\_CKD~4.3 \autocite{mlawer2023inclusion} and collision-induced absorption \autocite{karman2019update}---calibrate
-ExoPlaSim and verify CM1's RRTMG band scheme.
+ExoPlaSim's radiation and check CM1's RRTMG band scheme.
 
-Auditing these five codes separated terrestrial assumptions (dimensional constants, time units, planar geometry and
-empirical fits) from fourteen confirmed released-code defects---eight in ExoPlaSim, five in CM1 and one in
-SWAN---that violate a code's own inputs, units or conservation equations, alongside an uncoupled two-moment
-scalar-transport fault under study in stock NSSL microphysics and an unestablished cold-lowest-level fault in
-PlaSim.\claim{H07}\claim{H23}\claim{H24}\claim{H25}\claim{H27}\claim{H34}\claim{H42}\claim{H48}\claim{H49}\claim{H50}\claim{H51}
-Several defects left single simulations visually plausible and emerged only through closed energy, water and salt
-budgets, cross-model tests and source inspection. Repairs separate into general repairs free of lunar tuning, general
-offline methods such as per-world curved-air tables, and state-specific calibrations.
+Auditing these five codes separated terrestrial assumptions valid on Earth (dimensional constants, time units, flat
+or terrestrial-radius geometry and empirical fits) from fourteen confirmed released-code defects---eight in
+ExoPlaSim, five in CM1 and one in SWAN---that violate a code's own inputs, units or conservation equations, alongside
+an uncoupled two-moment scalar-transport fault under study in stock NSSL microphysics and a cold-lowest-level fault
+of unestablished cause in PlaSim.\claim{H07}\claim{H23}\claim{H24}\claim{H25}\claim{H27}\claim{H34}\claim{H42}\claim{H48}\claim{H49}\claim{H50}\claim{H51}
+Several defects left single simulations visually plausible and surfaced only through closed energy and water budgets,
+cross-model tests and source inspection. Most repairs fall into three classes: general fixes free of lunar tuning,
+general offline methods such as per-world curved-air tables, and state-specific calibrations.
 
-On the Open Moon, empirical radiation and cloud fits shift climate by inter-GCM spreads far larger than general
-scaling repairs, making every simulated lunar temperature conditional on remaining Earth closures.\claim{G31}\claim{G33}
-Synchronizing ExoPlaSim's dynamics step, restoring stated horizontal diffusion and replacing its $-38$\,\textdegree C
-phase switch with mixed-phase ice and snow optics cooled the full-light 50~m slab markedly below earlier dimmed
-states, while gravity-paired cloud-resolving boxes traced why massive lunar snow paths shift net cloud forcing
-weakly and why PlaSim's liquid-saturation cover scheme delays high clouds.\claim{G31}\claim{G32} Coupling
-fifteen-level MITgcm basins reshaped diurnal temperature ranges, precipitation and snow cover against isolated
-columns while heavy deep heat uptake left ocean equilibrium open,\claim{G34} and whole-column CM1 forcing quantified
-unresolved rain, upper-air temperature and self-consistency divergences against the GCM
-\autocite{edman2015self}.\claim{G21}\claim{G26}\claim{G28}\claim{G29}\claim{G35} With Earth supplying the sole
+On the Open Moon, empirical radiation and cloud fits shift simulated temperature by multi-kelvin amounts matching
+exoplanet inter-GCM spreads---far larger than general scaling repairs---making every lunar climate number conditional
+on remaining Earth closures.\claim{G31} Synchronising ExoPlaSim's dynamics step, restoring stated horizontal
+diffusion and replacing its $-38$\,\textdegree C phase switch with mixed-phase ice and snow optics cooled the
+full-light 50~m slab markedly below earlier dimmed states, while mapping arid biological-crust reflectance shifted
+global warmth by over a kelvin on slab restarts.\claim{G31}\claim{G33} Gravity-paired cloud-resolving runs showed
+that coarse lunar snow optics and a deep clear column leave net cold-cloud radiative shifts modest despite an
+order-of-magnitude larger snow path, while confirming that PlaSim's liquid-saturation cover scheme delays high
+clouds.\claim{G32} Coupling fifteen-level MITgcm basins reshaped diurnal temperature ranges, precipitation and snow
+cover against isolated columns while heavy deep heat uptake left ocean equilibrium open,\claim{G34} and whole-column
+forced CM1 runs quantified unreconciled divergences in rainfall, upper-air temperature and self-consistency against
+the GCM \autocite{edman2015self}.\claim{G21}\claim{G26}\claim{G28}\claim{G29}\claim{G35} With Earth supplying the sole
 full-climate observational benchmark---and Titan's Huygens winds offering only an optional dry-dynamics damping
-check---the work ahead targets deep-ocean equilibration, sea-box coupling, reduced correlated-$k$ GCM radiation
+check---next studies target deep-ocean equilibration, sea-box coupling, reduced correlated-$k$ GCM radiation
 \autocite{hogan2022tool,hogan2020evaluating} and slow-rotator and exoplanet intercomparison benchmarks
 \autocite{way2018climates,haqqmisra2022samosa}.
