@@ -25,14 +25,41 @@ which sample adjustment from two states of one simulation.
 
 Restarting from the same year 10 state, the
 [subsequent full-light cloud study](open_moon_columns.md#climate-with-an-adjusting-sea) found that revising
-cloud phase and particle size lowered the mean surface temperature over years 31–160 to 10.91 °C, whereas
-adding a new cloud water prediction yielded 12.71 °C. Both treatments satisfied the original trend limits
+cloud phase and particle size lowered the mean surface temperature over years 31–160 to 284.06 K, whereas
+adding a new cloud water prediction yielded 285.86 K. Both treatments satisfied the original trend limits
 with the two ice multipliers at one and bare land reflectance at 0.20.
 
 Retaining that cloud phase and size treatment while placing seawater in South Pole–Aitken, the
 [circulation experiment](open_moon_seas.md) found that currents in its second year reduced the mean local
-temperature range over water from 4.31 to 2.88 K compared with isolated water columns. Because the deep
-ocean was still absorbing heat, the longer temperature means above apply to the prescribed 50 m mixed layer.
+temperature range over water from 4.31 to 2.88 K compared with isolated water columns. With a
+[warmer initial profile](open_moon_deep_water.md) below 243 m in the large near-side basin, the
+corresponding range fell from 4.33 to 2.83 K. Both circulating oceans continued to absorb heat at
+depth, so the longer temperature means above apply to the prescribed 50 m mixed layer.
+
+The [paired cloud water comparison](open_moon_cloud_seas.md) began with this same warmer
+deep profile and the atmosphere from the end of year 60, when the global surface had averaged
+284.03 K. In year 62 the surface averaged 284.13 K in isolated columns and 281.89 K with
+currents under reference cloud water. Estimating that water from ascent warmed both by 1.03 K,
+to 285.16 and 282.92 K respectively. The 2.24 K difference between ocean modes therefore
+persisted across the cloud treatments, even as the upper 243 m with currents lost 8.57 W/m²
+of water area under reference clouds and only 0.67 W/m² under the ascent estimate. The
+corresponding coupled equilibrium temperatures remain open.
+
+In both circulating runs, [freshwater ice](open_moon_freshwater_ice.md) persisted at every
+observation in eight of eleven cells of the northern Rozhdestvenskiy basin through year 62.
+In the older twenty-year experiment with fresh water everywhere, total ice volume across
+the basins declined by 7.6% over the last four years while the thickest cell kept growing.
+
+In that earlier experiment, [air temperatures near the ground](open_moon_regional_warmth.md)
+rose by an average of 0.59 K over land between years 4–8 and 16–20. A land cell surrounded by the
+Near-side Sea warmed by 2.04 K while the highest five-year land mean rose by 0.58 K.
+In year 62 with southern seawater, currents and cloud water from ascent, the highest
+annual land air mean was 286.09 K. Even the warmest complete 715-hour model day over
+land averaged 286.66 K.
+
+The [guide to choosing an ocean model](ocean_models.md) compares the daily cycle, surface
+exchange and heat storage across these ocean treatments. It describes how to test whether
+a simpler ocean resolves the quantity of interest on another world.
 
 [Rules fixed before the continuations](../validation/settled_climate_rules.json) ·
 [Numerical results and hashes](../validation/settled_climate.json) ·

@@ -10,6 +10,25 @@ lines; `balance.py`, `steam_table.py` and `maps.py` compute the energy balance, 
 surface temperature, and the contours over gravity and distance; `figures.py` reads the paper's figures from the
 images in its source and `comparison.py` sets the lab's results beside them.
 
+## Limits on water retention and thermal balance
+
+The [synthesis of 14 December 2026](../lab/design/waterworld_limits.md)
+compares the saved freezing and water lifetime contours at the same
+gravity. At 1.5 m/s² the printed equations give a liquid interval
+0.08171 AU wide around the Sun. Fitting the wind to the published
+minimum mass narrows the interval to 0.00949 AU, while the fit to
+Figure 3 puts the lifetime limit below freezing. The updated
+radiation and wind tests concern a different world at 2.3 m/s².
+
+On that world, atmospheric expansion increases absorption nearly
+as fast as emission from 440 to 600 K under clear steam. In the
+[comparison of energy costs](../lab/validation/waterworld_limits.json)
+the smallest sampled heat surplus at one astronomical unit exceeds
+the cooling by intact water loss over a billion years by a factor
+of 10.6. Testing the escape rate near freezing on smaller worlds
+and the net cloud cooling on hotter ones would distinguish the two
+limits.
+
 ## What the tools compute
 
 - **Bodies.** `Waterworld` follows the relation R/R⊕ = 1.258 (M/M⊕)^0.302 of Sotin, Grasset and Mocquet (2007), for
@@ -428,10 +447,13 @@ The paper's spectral grid gives the same emitting factors as well. `sampling.py`
 for Figure 2's world at Schaefer and colleagues' 5,000 points from 1 cm⁻¹ to five times the Wien peak, taken as the
 peak of the Planck curve in wavenumber, 1.96 cm⁻¹ per kelvin, and its emitting factors stayed within 0.0004 of those
 on the lab's bands at every temperature (`products/steam-sampling/f37063474887d1a3/
-sampling.json`). One candidate remains untested, the model's top: Schaefer and colleagues ran 30 layers up to 1 Pa,
-where the lab's column runs to 0.01 Pa, and a top at 1 Pa caps the heights of the strongest lines' cores, which would
-lower the emitting factor more than the absorbing one, and most at high temperatures, as Figure 2's differences run.
-The test takes a few minutes on one core from the cache and waits for machine time.
+sampling.json`). Schaefer and colleagues used 30 layers up to 1 Pa. The lab's column
+extends to 0.01 Pa. The [pressure test](../lab/design/steam_boundary.md#changing-the-upper-boundary)
+isolated the upper boundary by removing the highest 20 layers while
+preserving the grid at pressures of 1 Pa and above. At 598 K the lower
+top reduced the effective emission height by 12.5 m and the absorption
+height by 354 m. The maximum excess emitting area fell from 2.0910% to 2.0905%,
+leaving the same three temperatures outside the 1.5% limit.
 
 On this table the acceptance check (`products/steam-comparison/b57e618e9da365c7/comparison.json`) passes three of
 its four rows:
@@ -445,28 +467,184 @@ its four rows:
 
 The plain bracket leaves 13 of the escape row's 38 values outside, by up to 1.2%: Figure 3's curves at 455 to 470 K,
 Figure 4's 273 K contours from 1.3 to 1.5 m/s², where the escape is weakest, and AD Leonis's widest zone. By the printed equations all 37 of the
-values the escape sets, to which the lab's figures give a number, fall outside the paper's, by up to 32%. Stage 9's
-check therefore fails on Figure 2's emitting factor alone.
+values the escape sets, to which the lab's figures give a number, fall outside the paper's, by up to 32%. The ideal gas baseline
+therefore exceeds the tolerance for Figure 2’s emitting factor alone. The [qualified reproduction](../lab/design/waterworlds.md#the-completed-comparison)
+uses saturated vapour density to calculate heights and retains the original baseline for comparison.
 
-The check on the radiative–convective column's own columns passes (`products/hitemp-column-check/88a4ac0336d0d3aa/
-check.json`): with HITEMP2010's lines, the columns' outgoing longwave stands 0.08 to 0.23% above that with the
-column's own, HITRAN2020's, at every temperature and at both gravities, against 3%. The rebuilt columns themselves
-give 1.1 to 4.0% more outgoing longwave than the validation records on PyRADS's profiles, because PyRADS builds its
-columns otherwise. PyRADS (Koll and Cronin 2018, MIT licence), checked out at the validation's commit c0a8647 in
-`/media/projectspace/world-crafting-research/external/PyRADS`, saturates its air over liquid water at every
-temperature, by a Clausius–Clapeyron curve of constant latent heat, where the column saturates over ice below
-273.16 K, so that its stratosphere holds 2.2 to 2.8 times the water at 250 to 360 K, by the two columns' levels as
-`column_check` builds them; its dry air is Earth's; and its 60 levels stop at 10⁻⁴ of the surface's pressure, 10 to
-17 Pa. `column_check.py --pyrads` runs the check on PyRADS's own columns, built
-by its own code; that run, about two hours on six processes, waits for machine time.
+On the earlier 91-layer reconstruction, HITEMP2010 gave 0.08–0.23%
+more outgoing infrared radiation than HITRAN2020 at both gravities,
+within the 3% tolerance. The lab product
+`products/hitemp-column-check/88a4ac0336d0d3aa/check.json` also records
+a 1.1–4.0% excess over the archived HITRAN2020 results on PyRADS profiles.
+
+The two sets of profiles differ in the dry air, the saturation law and
+the pressure grid. PyRADS (Koll and Cronin 2018, MIT licence, version
+`c0a8647`) uses terrestrial dry air and saturation over liquid water with
+constant latent heat. The reconstruction uses nitrogen and saturation
+over ice below 273.16 K. At 250 K the two saturation pressures are
+98.05 and 76.01 Pa respectively. The 60 PyRADS levels extend to one
+ten-thousandth of surface pressure. Only the five profiles from 250 to
+340 K reach the 200 K stratosphere. At 360 K the grid ends at 214.26 K,
+so a comparison of water content in the 200 K stratosphere excludes
+that case.
+
+On 13 December 2026 the [calculation on PyRADS profiles](../lab/design/steam_boundary.md#water-absorption-on-matched-atmospheric-profiles)
+used `column_check.py --pyrads`. The lab's HITRAN2020 fluxes differed from
+the archived lab values by at most 0.0501 W/m². Replacing HITRAN2020 with
+HITEMP2010 on the same profiles changed the flux by at most 0.246%
+across six surface temperatures and two gravities. The independent PyRADS
+fluxes in the validation record use different absorption data.
+
+## Saturated vapour density in the calculation of height
+
+The [experiment of 13 December 2026](../lab/design/steam_density.md)
+changed the hydrostatic thickness above liquid water while keeping
+the optical depths and the escape law fixed. With the saturated vapour
+densities in `balance.py`, the emitting surface of Figure 2 fell by
+20.20 km at 500 K and 69.71 km at 598 K. The maximum area difference
+fell from 2.09% to 0.95%. The variant met all four criteria under the
+existing treatment of the wind. The 37 comparable values for the
+printed wind alone still differ from the paper outside the unmodified
+interval, and the coldest snowball thaws beyond the temperature grid
+in that calculation.
+
+For Figure 3 at 2.3 m/s², the flux needed at the ocean temperature
+read from Figure 5 at one astronomical unit exceeded the published
+flux by 15.58 W/m². The difference with fixed radiating areas was
+8.04 W/m², and the response to expansion accounted for the other
+7.54 W/m². With the fitted wind and the revised heights the steady
+ocean at one astronomical unit was 8.63 K cooler than Figure 5.
+
+In Figure 3 the reader took lettering for the expanding curve in 26
+image columns between 302.7 and 323.2 K. Tracking the curve and
+excluding the lettering from the image gave identical readings and
+preserved the comparison at every sampled temperature on the 5 K grid.
+
+## Heating the steam wind
+
+At 440 K and 2.3 m/s² the fit to the published curves increases the
+escape rate by a factor of 27,300 relative to equation 9 as printed.
+In the [review of atmospheric escape](../lab/design/steam_escape.md),
+lifting intact water at the rate that exhausts the inventory in a
+billion years costs 0.301 W/m² against gravity. At the fitted orbit,
+0.95679 astronomical units from the Sun, a disk of the planet's radius
+intercepts an average of 0.00128 W/m² below 121 nm per unit planetary
+surface area over April 1954 to November 2019. The power available to
+the wind depends on the extent of the absorbing gas and the heat
+supplied by the lower atmosphere. Loss of hydrogen after water breaks
+apart requires a separate budget for hydrogen and oxygen.
+
+The [test at three ocean temperatures](../lab/design/steam_wind.md)
+found that the pressure of a wind kept at ocean temperature exceeded
+the pressure at the top of the saturated column by factors of 1,229
+to 3,415. Joining the wind at the column's 0.01 Pa pressure requires
+gas at 585 to 710 K for the printed rates and 1,178 to 1,841 K for the
+fitted rates. The latter require 0.216 to 6.553 W/m² from the cold
+boundary to the sonic point. Even full conversion of the sunlight
+below 121 nm incident on the sonic sphere supplies only 0.51% to
+37.6% of this power at 0.95679 astronomical units and mean solar
+activity. The available heat from other wavelengths and transport
+remains undetermined.
+
+The [molecular survival study](../lab/design/steam_molecules.md)
+checks the same winds against steam viscosity and water absorption
+spectra. At the sonic radius the ratio of mean free path to density
+scale height ranges from 4.74 to 314 at the printed rates and from
+0.000419 to 0.0122 at the fitted rates for heating from 0.01 Pa.
+The slower flows need a kinetic treatment. In the faster 480 K case
+direct ultraviolet light through 230 nm in the hot vapour comparison
+can remove about three neutral molecules per hundred supplied and
+supplies about 13% of the required heat before chemical costs.
+Heating from 1 Pa raises this share to about 50%.
+At 440 and 445 K the absorbed energy exceeds the required heat in
+both spectral comparisons before reaction costs and depletion of
+water along the flow.
+
+The [ultraviolet energy calculation](../lab/design/steam_heating.md)
+includes both effects. At 440 K in the fitted flow above 0.01 Pa,
+the energy left after the initial reactions is 0.141–0.152 W/m²
+with hot vapour absorption, against 0.222 W/m² for heating and
+expansion. Even complete recycling of the chemical energy would
+leave a much larger [radiative loss](../lab/design/steam_cooling.md)
+from the assumed 1,178 K gas. In the bending band alone, the net
+fluxes out of the hot layer are about 1,220 W/m² through the sonic
+sphere and 950 W/m² through the lower boundary. The latter can warm
+the underlying atmosphere. These results concern a prescribed layer
+of hot molecular water. Gas composition, temperature and the separate
+loss rates of hydrogen and oxygen remain coupled unknowns.
+
+The [hydrogen and oxygen calculation](../lab/design/steam_hydrogen.md)
+compares the direct photon supply with the hydrogen flux needed
+to destroy the water inventory in a billion years. At 400 K a
+well-mixed neutral atomic flow at that rate would drag 98.7% of
+the oxygen along. Slower escape also removes less heat. At fixed
+albedo 0.20, reducing escape cooling from its fitted value to zero
+warms the 0.95 astronomical unit ocean by 36 K, whereas a change
+in albedo of 0.0068 could offset that warming.
+
+With the same atmospheric areas and zero escape cooling, the
+[clear steam columns](../lab/design/steam_reflection.md) at one
+astronomical unit balance at 366 K under a 5,772 K blackbody and
+378 K under the solar reference spectrum, compared with 310 K
+at fixed albedo 0.20. Both clear cases use a smooth ocean, free
+scattering at 200–333 nm and absorption by water at longer
+wavelengths.
+
+At 380 K and one astronomical unit the earlier area approximation
+gives net cooling of 1.51 W/m² under the solar reference spectrum.
+With [spherical transfer](../lab/design/steam_shell.md) at the same
+surface gravity for optical mass the net changes to heating of
+9.58 W/m². Using the local gravity of each shell raises heating to
+15.42 W/m² in that paired test. At 440 K the same change in optical
+mass turns 5.21 W/m² of cooling into 4.95 W/m² of heating. Between
+440 and 600 K the absorbed sunlight and the outgoing heat increase
+by nearly equal proportions, 15.7% and 15.8% respectively.
+
+With [liquid clouds in the spherical calculation](../lab/design/steam_clouds.md)
+at one astronomical unit, changing coverage from 40% to 50% lowers
+the balance temperature from about 333 K to 298 K. Each cloudy
+column contains 50 g/m² of droplets with an effective radius of
+10 µm at 275.2 K. Adding 50 g/m² of ice with an effective radius of
+30 µm at 230 K above the liquid leaves the planet gaining heat at
+310 K even with complete coverage. The loss of heat by each cloud
+layer could drive condensation in both. How much liquid and ice
+persist together in sunlight remains uncertain.
+
+In the [two-layer calculation with growth](../lab/design/steam_growth.md),
+ice persists through the afternoon for a range of assumed production
+rates. At 310 K under complete cover, one 24-hour cycle gives a mean
+gain of 2.8 W/m², while constant illumination of equal mean strength
+gives a loss of 26.6 W/m² with the same particle production laws.
+The vapour profile is restored externally. The separate steady
+calculation for precipitation suggests that ice falling between
+the clouds can also change the sign, depending on its size.
+
+In the [water budget with vertical transport](../lab/design/steam_transport.md),
+the rising vapour comes from the ocean and evaporation of
+precipitation. At complete cover with a 0.5 mm precipitation
+radius, the planet loses 13.4 W/m² at 310 K with collection by
+precipitation switched off. At a collection efficiency of 0.10
+the planet gains 7.0 W/m² as the liquid cloud thins. The two
+cloud layers occupy prescribed pressure intervals. Equal upward and downward
+water fluxes conserve the total mass there, leaving the pressure
+response of a freely circulating atmosphere to be tested.
+
+A [comparison of collection laws](../lab/design/steam_capture.md)
+uses the saved speeds and particle sizes. For 0.5 mm rain at
+708 Pa, most of the droplet mass in the geometric path should
+strike the rain. The net loss of suspended droplets depends
+on merger and the return of fragments at impact speeds near
+9 m/s. Applying the same efficiency to falling ice at 8.9 Pa
+would neglect the change in phase, speed and gas density.
 
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below
   3,500 cm⁻¹ and up to 10.3 above, are extrapolated over the column's 184 to 600 K. The continuum sets about
   100 W/m² of the outgoing longwave at 2.3 m/s².
-- Steam is an ideal gas at every height; by the real densities below, a rough estimate of the change's reviewer puts
-  the emitting height 1 to 2% too high at 500 K, and more at 600 K.
+- The lab’s steam column uses ideal gas density at every height.
+  Replacing it in the warm layers reduced the emission height of the
+  0.12 Earth mass world by 3.09% at 500 K and 8.19% at 598 K.
 - The columns are capped at the wind's critical radius where their grid's top lies beyond it, so at low gravity and
   high temperature the gas above the cap, which the paper's hydrostatic heights would include, is left out; the
   share of each mean reaching the top layer reports where that matters.
@@ -487,6 +665,7 @@ by its own code; that run, about two hours on six processes, waits for machine t
 ## Room for improvement
 
 - The sound speed of the authors' calculation, from their code or their word.
-- Figure 2's factors with the column's top at 1 Pa, and the check on PyRADS's own columns, both waiting for machine
-  time (above).
-- A real-gas density of saturated steam at the surface.
+- An explicit choice of density for hydrostatic heights, with the
+  original ideal gas calculation available as a control.
+- Tracking the expanding curve in Figure 3 between sampled temperatures.
+- A separate test of real gas density at the base of the escaping wind.

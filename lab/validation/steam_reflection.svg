@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="742" viewBox="0 0 1160 742" role="img" aria-labelledby="title desc">
+<title id="title">Steam reflection and the ocean energy balance</title>
+<desc id="desc">The Sun and a blackbody give different reflected fractions. At one astronomical unit a clear sky with the reference Sun gives 378 K, versus 310 K for a fixed reflected fraction of 20 percent. The calculation keeps the original atmospheric areas and omits escape cooling.</desc>
+<rect width="1160" height="742" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="42.00" y="46.00" text-anchor="start" font-size="28" fill="#132c3d" font-weight="700">How the steam above the ocean changes the energy balance</text>
+<text x="42.00" y="80.00" text-anchor="start" font-size="18" fill="#405e70" font-weight="400">Saturated water vapour at 2.3 m/s²   ·   Equal total sunlight   ·   Fixed atmospheric areas at each temperature</text>
+<text x="42.00" y="129.00" text-anchor="start" font-size="20" fill="#132c3d" font-weight="700">Share of sunlight reflected to space</text>
+<text x="607.00" y="129.00" text-anchor="start" font-size="20" fill="#132c3d" font-weight="700">Ocean temperature at energy balance, K</text>
+<line x1="96.00" y1="474.00" x2="528.00" y2="474.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="84.00" y="480.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">0%</text>
+<line x1="96.00" y1="412.80" x2="528.00" y2="412.80" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="84.00" y="418.80" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">5%</text>
+<line x1="96.00" y1="351.60" x2="528.00" y2="351.60" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="84.00" y="357.60" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">10%</text>
+<line x1="96.00" y1="290.40" x2="528.00" y2="290.40" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="84.00" y="296.40" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">15%</text>
+<line x1="96.00" y1="229.20" x2="528.00" y2="229.20" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="84.00" y="235.20" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">20%</text>
+<line x1="96.00" y1="168.00" x2="528.00" y2="168.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="84.00" y="174.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">25%</text>
+<line x1="663.00" y1="450.46" x2="1104.00" y2="450.46" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="650.00" y="456.46" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">300</text>
+<line x1="129.23" y1="474.00" x2="129.23" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="129.23" y="502.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">300</text>
+<line x1="663.00" y1="403.38" x2="1104.00" y2="403.38" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="650.00" y="409.38" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">350</text>
+<line x1="195.69" y1="474.00" x2="195.69" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="195.69" y="502.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">350</text>
+<line x1="663.00" y1="356.31" x2="1104.00" y2="356.31" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="650.00" y="362.31" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">400</text>
+<line x1="262.15" y1="474.00" x2="262.15" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="262.15" y="502.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">400</text>
+<line x1="663.00" y1="309.23" x2="1104.00" y2="309.23" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="650.00" y="315.23" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">450</text>
+<line x1="328.62" y1="474.00" x2="328.62" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="328.62" y="502.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">450</text>
+<line x1="663.00" y1="262.15" x2="1104.00" y2="262.15" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="650.00" y="268.15" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">500</text>
+<line x1="395.08" y1="474.00" x2="395.08" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="395.08" y="502.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">500</text>
+<line x1="663.00" y1="215.08" x2="1104.00" y2="215.08" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="650.00" y="221.08" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">550</text>
+<line x1="461.54" y1="474.00" x2="461.54" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="461.54" y="502.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">550</text>
+<line x1="663.00" y1="168.00" x2="1104.00" y2="168.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="650.00" y="174.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">600</text>
+<line x1="528.00" y1="474.00" x2="528.00" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="528.00" y="502.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">600</text>
+<line x1="663.00" y1="474.00" x2="663.00" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="663.00" y="502.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">1.02</text>
+<line x1="773.25" y1="474.00" x2="773.25" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="773.25" y="502.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">1.00</text>
+<line x1="883.50" y1="474.00" x2="883.50" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="883.50" y="502.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">0.98</text>
+<line x1="993.75" y1="474.00" x2="993.75" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="993.75" y="502.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">0.96</text>
+<line x1="1104.00" y1="474.00" x2="1104.00" y2="480.00" stroke="#405e70" stroke-width="1" stroke-dasharray="none"/>
+<text x="1104.00" y="502.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">0.94</text>
+<line x1="663.00" y1="474.00" x2="1104.00" y2="474.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<line x1="773.25" y1="474.00" x2="773.25" y2="168.00" stroke="#d4e1e7" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="312.00" y="534.00" text-anchor="middle" font-size="17" fill="#405e70" font-weight="700">Ocean temperature, K</text>
+<text x="881.00" y="534.00" text-anchor="middle" font-size="17" fill="#405e70" font-weight="700">Distance from the Sun, astronomical units</text>
+<line x1="96.00" y1="229.20" x2="528.00" y2="229.20" stroke="#405e70" stroke-width="3" stroke-dasharray="9 5"/>
+<polyline stroke-dasharray="9 5" points="663.00,463.85 686.03,459.88 710.34,455.17 732.72,450.46 753.38,445.75 772.38,441.05 790.09,436.34 806.70,431.63 822.27,426.92 836.84,422.22 850.43,417.51 863.06,412.80 874.92,408.09 886.09,403.38 896.61,398.68 906.48,393.97 915.69,389.26 924.27,384.55 932.30,379.85 939.91,375.14 947.17,370.43 954.09,365.72 960.69,361.02 966.96,356.31 972.92,351.60 978.57,346.89 983.89,342.18 988.90,337.48 993.69,332.77 998.28,328.06 1002.68,323.35 1006.89,318.65 1010.94,313.94 1014.82,309.23 1018.55,304.52 1022.17,299.82 1025.67,295.11 1029.07,290.40 1032.39,285.69 1035.61,280.98 1038.76,276.28 1041.82,271.57 1044.80,266.86 1047.70,262.15 1050.53,257.45 1053.28,252.74 1055.97,248.03 1058.58,243.32 1061.14,238.62 1063.64,233.91 1066.07,229.20 1068.44,224.49 1070.74,219.78 1072.99,215.08 1075.19,210.37 1077.32,205.66 1079.40,200.95 1081.42,196.25 1083.38,191.54 1085.28,186.83 1087.13,182.12 1088.91,177.42 1090.64,172.71 1092.30,168.00" fill="none" stroke="#405e70" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="773.25" cy="440.82" fill="#405e70" r="4.5"/>
+<text x="783.25" y="461.82" text-anchor="start" font-size="16" fill="#405e70" font-weight="700">310 K</text>
+<polyline points="96.00,405.30 102.65,405.95 109.29,406.04 115.94,405.47 122.58,404.03 129.23,401.58 135.88,398.03 142.52,393.24 149.17,387.17 155.82,379.88 162.46,371.42 169.11,361.92 175.75,351.56 182.40,340.54 189.05,329.07 195.69,317.40 202.34,305.73 208.98,294.31 215.63,283.32 222.28,272.95 228.92,263.35 235.57,254.60 242.22,246.76 248.86,239.86 255.51,233.88 262.15,228.76 268.80,224.43 275.45,220.84 282.09,217.86 288.74,215.43 295.38,213.44 302.03,211.83 308.68,210.52 315.32,209.45 321.97,208.58 328.62,207.86 335.26,207.27 341.91,206.77 348.55,206.36 355.20,206.02 361.85,205.73 368.49,205.48 375.14,205.27 381.78,205.09 388.43,204.94 395.08,204.80 401.72,204.69 408.37,204.58 415.02,204.49 421.66,204.42 428.31,204.35 434.95,204.29 441.60,204.23 448.25,204.18 454.89,204.14 461.54,204.10 468.18,204.06 474.83,204.03 481.48,204.00 488.12,203.97 494.77,203.95 501.42,203.92 508.06,203.90 514.71,203.89 521.35,203.87 528.00,203.85" fill="none" stroke="#4f5098" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="663.00,401.71 689.96,398.68 730.52,393.97 769.29,389.26 805.80,384.55 839.74,379.85 871.02,375.14 899.50,370.43 925.14,365.72 947.97,361.02 968.16,356.31 985.86,351.60 1001.28,346.89 1014.69,342.18 1026.27,337.48 1036.45,332.77 1045.39,328.06 1053.32,323.35 1060.40,318.65 1066.77,313.94 1072.57,309.23 1077.87,304.52 1082.79,299.82 1087.38,295.11 1091.68,290.40 1095.74,285.69 1099.60,280.98 1103.27,276.28 1104.00,275.30" fill="none" stroke="#4f5098" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="773.25" cy="388.76" fill="#4f5098" r="4.5"/>
+<polyline points="96.00,407.91 102.65,409.30 109.29,410.32 115.94,410.87 122.58,410.75 129.23,409.81 135.88,407.94 142.52,404.94 149.17,400.78 155.82,395.42 162.46,388.91 169.11,381.31 175.75,372.76 182.40,363.44 189.05,353.55 195.69,343.31 202.34,332.93 208.98,322.64 215.63,312.65 222.28,303.14 228.92,294.29 235.57,286.18 242.22,278.89 248.86,272.46 255.51,266.88 262.15,262.10 268.80,258.07 275.45,254.74 282.09,251.98 288.74,249.75 295.38,247.93 302.03,246.47 308.68,245.29 315.32,244.33 321.97,243.56 328.62,242.93 335.26,242.41 341.91,241.98 348.55,241.63 355.20,241.33 361.85,241.08 368.49,240.88 375.14,240.70 381.78,240.55 388.43,240.43 395.08,240.32 401.72,240.23 408.37,240.15 415.02,240.08 421.66,240.01 428.31,239.96 434.95,239.91 441.60,239.87 448.25,239.83 454.89,239.80 461.54,239.77 468.18,239.74 474.83,239.71 481.48,239.69 488.12,239.67 494.77,239.65 501.42,239.64 508.06,239.62 514.71,239.61 521.35,239.59 528.00,239.58" fill="none" stroke="#ad4711" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="663.00,393.01 691.55,389.26 725.52,384.55 757.22,379.85 786.57,375.14 813.39,370.43 837.60,365.72 859.20,361.02 878.35,356.31 895.16,351.60 909.81,346.89 922.57,342.18 933.60,337.48 943.31,332.77 951.86,328.06 959.45,323.35 966.25,318.65 972.40,313.94 978.00,309.23 983.14,304.52 987.93,299.82 992.40,295.11 996.61,290.40 1000.60,285.69 1004.40,280.98 1008.03,276.28 1011.50,271.57 1014.84,266.86 1018.04,262.15 1021.13,257.45 1024.11,252.74 1027.00,248.03 1029.80,243.32 1032.52,238.62 1035.15,233.91 1037.71,229.20 1040.19,224.49 1042.60,219.78 1044.95,215.08 1047.22,210.37 1049.43,205.66 1051.58,200.95 1053.67,196.25 1055.69,191.54 1057.64,186.83 1059.54,182.12 1061.37,177.42 1063.14,172.71 1064.84,168.00" fill="none" stroke="#ad4711" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="773.25" cy="377.28" fill="#ad4711" r="4.5"/>
+<text x="760.25" y="367.28" text-anchor="end" font-size="16" fill="#ad4711" font-weight="700">378 K</text>
+<line x1="63.00" y1="581.00" x2="106.00" y2="581.00" stroke="#405e70" stroke-width="4" stroke-dasharray="9 5"/>
+<text x="117.00" y="587.00" text-anchor="start" font-size="18" fill="#405e70" font-weight="700">Prescribed 20%</text>
+<line x1="367.00" y1="581.00" x2="410.00" y2="581.00" stroke="#4f5098" stroke-width="4" stroke-dasharray="none"/>
+<text x="421.00" y="587.00" text-anchor="start" font-size="18" fill="#4f5098" font-weight="700">5,772 K blackbody, clear sky</text>
+<line x1="748.00" y1="581.00" x2="791.00" y2="581.00" stroke="#ad4711" stroke-width="4" stroke-dasharray="none"/>
+<text x="802.00" y="587.00" text-anchor="start" font-size="18" fill="#ad4711" font-weight="700">Solar reference, clear sky</text>
+<rect x="42.00" y="616.00" width="1076.00" height="104.00" fill="#eff6f7"/>
+<text x="61.00" y="648.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">With zero escape cooling, the solar case still gains 6.0 W/m² at 600 K and 0.94 astronomical units.</text>
+<text x="61.00" y="679.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">The curves end at 600 K or the plotted distance limit. The clear cases use a smooth ocean and let steam</text>
+<text x="61.00" y="702.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">scatter light from 200 to 333 nm with zero absorption. Ultraviolet absorption would add heat.</text>
+</g></svg>

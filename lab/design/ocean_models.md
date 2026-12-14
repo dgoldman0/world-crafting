@@ -1,0 +1,110 @@
+# Choosing an ocean model for a climate study
+
+Choose the simplest ocean that resolves the quantity of interest at the study's
+spatial and temporal scales. A small change in global temperature can accompany a large
+change in the daily cycle. In the [Open Moon slab runs](open_moon_seas.md#fixed-depths-and-the-ice-calculation),
+reducing the depth from 50 to 15 m at the original 271.25 K freezing threshold raised the
+global surface mean by 0.198 K over years 71–80. The mean local temperature range over
+water more than tripled, from 0.957 to 3.150 K. Yet the [mean nighttime rain rate over
+water](../validation/open_moon_seas.json) rose from 0.439 to 0.462 mm per 24 hours.
+The two runs (`split` and `salt15`) began at the same restart. Each rate averages the
+half of the model day centred on local midnight. Locating a shift in peak rain requires
+shorter intervals.
+
+## Which processes does the comparison need?
+
+| Question | Ocean representation | What the comparison can resolve |
+|---|---|---|
+| How do two atmospheres respond to the same sea temperature? | Prescribe the surface temperature field and its evolution. | Compare surface fluxes, clouds and rain at a common temperature. The net surface flux measures the energy imbalance under the imposed temperature history. |
+| How does heat capacity affect the daily cycle? | Let the temperature of a fixed-depth, well-mixed slab evolve. | Vary depth at fixed volumetric heat capacity, freezing law and optical properties. Test the resulting temperature range and phase against the study's tolerance. |
+| How much water mixes by day and by night? | Couple the atmosphere to vertically resolved columns with closed sides. | Diagnose the depth of mixing and heat stored below it when neighbouring columns exchange no water. |
+| How does circulation change surface exchange or redistribute heat? | Open the connections within each basin and compare with the same columns in isolation. | Measure horizontal heat transfer from the heat budget and the surface response to the combined changes in transport, shear and mixing. |
+
+Before choosing a more expensive ocean, specify how large a change in the target quantity
+would affect the conclusion. In a paired test, match the atmospheric restart, forcing,
+grid, coastlines, time step, sampling and exchange interval. Match the water and ice state
+where the two representations permit it. Record differences in heat content, salinity, depth,
+solar penetration and water balance. In the [lab's MITgcm ocean configuration](../../models/mitgcm/README.md),
+a reservoir compensates for water gains and losses in each isolated column, or across
+each connected basin with currents. Account for the heat exchanged with that water
+when estimating horizontal transport.
+
+## Surface exchange and the daily cycle
+
+Measure the temperature range in each cell before taking the area mean. Compare local
+solar times of peak temperature, evaporation and rainfall over water and adjacent land.
+Report the averaging interval, since averaging suppresses brief extremes. Track absorbed
+sunlight, net infrared exchange, evaporation and sensible heat alongside the heat supplied
+to liquid water. Ice can store or release part of the energy exchanged with the air.
+
+In the [second year from a warmer deep profile](open_moon_deep_water.md#day-and-night-mixing-and-rain)
+with reference clouds, daytime mixing reached 22.3 m in isolation and 43.1 m with currents.
+The mixed depth was measured to a potential density increase of 0.03 kg/m³ from the surface or to
+the bed. A threshold of 0.10 kg/m³ gave the same ordering. Across ten 71.5-hour intervals
+per model day, the local surface range narrowed from 4.33 to 2.83 K over water and widened
+from 16.92 to 18.40 K on land. Evaporation over water fell from 2.189 to 1.756 mm per
+24 hours. Of the additional 22.94 W/m² per unit water area supplied to liquid water
+with currents, 12.55 W/m² came from reduced evaporative heat loss over water and ice.
+
+## Where the heat goes
+
+For a region, express rates per unit water area over the same interval, positive for
+heat gain. Subtract the heat supplied to liquid water, the heat exchanged with water
+added or removed and the freezing correction from the full-depth storage rate. The
+remainder estimates horizontal heat convergence. Check for a residual in each closed
+basin and each isolated column. When mass crosses a regional boundary, state the heat
+reference temperature and check how much the result changes with that choice.
+
+In the [belt within 20° of the equator](open_moon_regional_warmth.md#where-the-heat-went)
+the water column gained heat while currents moved heat away from the equator. In year two
+with seawater in South Pole–Aitken and cloud water estimated from ascent, local sources
+supplied 31.85 W/m². Currents exported 8.77 W/m², leaving a gain of 23.08 W/m², of which
+21.85 W/m² accumulated below 243 m.
+
+## How long does the comparison need?
+
+An initial response can be measured from paired starts. Repeat the contrast from a
+plausible alternative deep profile when initial storage could affect the result.
+For example, [raising the initial mean temperature below 243 m](open_moon_deep_water.md#one-change-below-243-m)
+by 2.14 K in the Near-side Sea reduced second-year heat uptake at those depths from
+57.58 to 46.29 W/m² of basin area with currents. The global cooling relative to isolated
+columns changed from 2.28 to 2.24 K. A small change in that contrast can coexist with
+substantial uncertainty in the deep heat budget.
+
+For an equilibrium estimate, compare successive windows of surface temperature,
+net radiation at the top of the atmosphere and heat storage above and below the
+seasonally mixed water. Choose the depth boundary, averaging window and tolerable drift
+for the question and grid. Compare the remaining drift and variability across windows
+with the precision the study needs. Check regional quantities separately. For a cycle
+search, specify the periods of interest and a stopping criterion before extending a run.
+
+In the [paired cloud tests](open_moon_cloud_seas.md#mixing-and-surface-heat-exchange),
+the global surface with currents averaged 2.24 K cooler than with isolated columns in
+year two under either cloud treatment. Yet under the reference treatment the upper
+243 m lost 8.57 W/m² with currents, compared with 0.67 W/m² under the ascent estimate.
+Deeper water gained 32.22 and 30.21 W/m² respectively. The 243 m boundary follows a layer
+interface on this grid. Because the deeper water was still gaining heat, the 2.24 K
+difference describes adjustment. The equilibrium difference remains open.
+
+## Salinity, ice and limits of transfer
+
+Use salinity in the density calculation and check which basins connect on the model
+grid. The coupled Open Moon runs approximate fresh water as pure water. In the runs with
+seawater in South Pole–Aitken, that basin began at practical salinity 35. The coupler
+stops if saline surface water reaches 273.15 K or ice appears there. Extending the
+calculation to freezing seas requires local freezing temperatures and a salt budget
+through freezing and melt.
+
+Report ice thickness, volume, fractional cover and persistence at a stated sampling
+interval. In the [freshwater ice study](open_moon_freshwater_ice.md#where-the-ice-persisted-with-seawater-in-the-south),
+eight of eleven cells in Rozhdestvenskiy retained ice at every 16-hour check in year two
+with currents and the ascent estimate. Only five stayed at or above half cover throughout
+those checks. Sum thickness times cell area across the basin to distinguish growth at
+one location from growth in total volume.
+
+The [numerical checks](../../models/mitgcm/README.md#verification-and-limits) test
+conservation and restarts. The 64 × 32 Open Moon grid can close narrow passages. The
+calculations omit tides, ice drift and the effect of currents on the wind relative to the water.
+For another world, reassess those processes, drag, turbulent mixing and light penetration
+before applying the comparison. The direction and size of the response depend on the
+world and its initial state.

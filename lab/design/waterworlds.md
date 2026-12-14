@@ -14,6 +14,43 @@ lab's test case ([plan.md](plan.md)). The author set three aims, in order:
 The lab maps the family in one dimension first, then runs ExoPlaSim, CM1 and the wave model at a few worlds chosen
 from the maps.
 
+## The completed comparison
+
+The lab closed stage 9 on 14 December 2026 as a **qualified reproduction**.
+In the [saturated vapour density experiment](steam_density.md), the largest
+difference in radiating area fell from 2.09% to 0.95%, within the 1.5%
+tolerance. With the agreed allowances for escape, that variant passed
+[all four numerical comparisons](../validation/steam_density.json).
+The ideal gas baseline still exceeds the tolerance for emitting area.
+The lab retains its existing defaults.
+
+The fitted wind approximates the published lifetimes, while the printed
+equations imply much longer water lifetimes. The cause of the discrepancy
+remains open. Even with the fitted wind and revised heights, the ocean
+at 2.3 m/s² and one astronomical unit balances at 310 K against about
+319 K in the paper. Stage 10 examines which loss rates the available
+energy and molecular collisions permit. The [physical limits](waterworld_limits.md)
+on the worlds themselves require that independent test.
+
+## What limits a liquid ocean
+
+The [comparison of water lifetime and heat balance](waterworld_limits.md)
+of 14 December 2026 separates the lower mass limit from the
+inner orbital limit. At 1.5 m/s², two fits to the published figures
+put the billion-year limit at 277 K and 270 K, on opposite sides
+of freezing. The minimum mass therefore depends on how rapidly
+water escapes near 273 K. A first test would compare the physically
+available loss with the 2.10 million kg/s that would consume this
+world’s water in a billion years.
+
+At 2.3 m/s² and one astronomical unit, the smallest sampled heat
+gain under clear steam is 3.90 W/m². Evaporating and lifting intact
+water at the billion-year rate would remove only 0.37 W/m² at
+the same temperature, 480 K. Cloud reflection could close the
+difference, depending on how much ice overlies the liquid cloud
+in sunlight. The orbital range under realistic escape, the survival
+of nitrogen and oxygen and any need for shielding remain open.
+
 ## The reference study
 
 Arnscheidt and colleagues modelled a world whose water makes up 40% of its mass, under an atmosphere of water vapour
@@ -28,7 +65,7 @@ alone in equilibrium with its ocean, the temperature following the vapour curve 
 | Escape | An isothermal, transonic wind at the surface temperature, an upper bound on the loss; the water lasts M_water/(4π r_s² Φ) (eqs. 5–11) |
 | Stars | The Sun, a blackbody at 5,772 K, and AD Leonis, a blackbody whose temperature, luminosity and mass the paper leaves unstated |
 
-Their findings are stage 9's comparisons:
+The lab compared four findings from the paper.
 
 - as the surface warms, the emitting surface gains area on the absorbing one, so the outgoing radiation keeps rising
   and these worlds meet no runaway greenhouse (Figure 3, at g = 2.3 m/s², about 0.08 Earth masses);
@@ -45,10 +82,148 @@ than its text and figures report, so that the 10⁹-year lifetime meets 273 K at
 the square of the sound speed taken as 4/3 kT/m, near water vapour's adiabatic value, the computed lifetimes fall
 within 6.4 K of Figure 3's ([../../notes/waterworlds.md](../../notes/waterworlds.md), 2026-10-19).
 
+In the [steam comparison of 13 December 2026](steam_boundary.md), the
+emitting area grew by 26.5% as the surface warmed from 350 to 598 K on a
+world of 0.12 Earth masses. Over the same interval the area absorbing
+starlight grew by 18.9%, so the stellar flux needed for radiative balance
+alone increased by 6.4%. The original and shorter columns both exceeded
+the 1.5% tolerance for the emitting area at 500, 550 and 598 K. The
+separate comparison of water line lists on PyRADS profiles met the 3% criterion.
+
+The [steam density experiment](steam_density.md) reduced the largest
+area difference from 2.09% to 0.95% by using saturated vapour density
+in the calculation of height above the ocean. The experimental variant
+met all four comparison criteria with the existing allowances for the
+wind. The ideal gas baseline retains its original result. At 2.3 m/s²
+and one astronomical unit from the Sun, the new heights raised the
+calculated ocean temperature by 0.06 K to 310.25 K, still about 9 K
+below the published curve. Closer to the Sun, at 0.94 astronomical
+units, the fitted wind gives 481 K and the printed wind gives 584 K.
+
 The authors published no code or data tables with the paper, so stage 9 compares with its stated numbers and the
-curves of its Figures 3 to 5. They set aside carbon dioxide's cycling, ocean chemistry and three-dimensional
+curves of its Figures 2 to 5. They set aside carbon dioxide's cycling, ocean chemistry and three-dimensional
 dynamics, treat clouds through the albedo alone and the stars as blackbodies, and name more detailed escape and
 three-dimensional cloud models as further work (Sections 2.1, 2.3, 4.1 and 4.3).
+
+The [escape review](steam_escape.md) compared the gravitational work
+at the fitted billion-year loss rate with solar heating. At 2.3 m/s²
+and 0.95679 astronomical units, lifting intact water from the ocean
+requires 0.301 W/m². Sunlight below 121 nm intercepted over a disk
+of the planet's radius supplies 0.00128 W/m² per unit planetary
+surface area at the 1954–2019 mean.
+
+The [first wind test](steam_wind.md) compared the pressure of a wind
+kept at ocean temperature with the pressure in the cooler saturated
+column. Over a 440 K ocean at 1,309 km altitude the wind gives
+12.29 Pa and the column gives 0.01 Pa. Starting at that lower pressure,
+an isothermal wind needs 585 K for the printed loss rate and 1,178 K
+for the fitted rate. These are required temperatures. Predicting the
+rate requires the heating profile and the altitude to which the water
+remains molecular and collisional.
+
+In the [molecular study](steam_molecules.md) the gas at the printed
+rates becomes rarefied before reaching sound speed. The gas at the
+fitted rates remains collisional in the intact steam approximation.
+At 480 K with heating from 0.01 Pa, direct ultraviolet absorption
+in the two main spectral comparisons supplies up to 0.86 W/m² before
+chemical costs, against a requirement of 6.55 W/m² at constant heat
+capacity.
+
+Using the heat capacity of steam at each temperature increases the
+480 K requirement to 7.14 W/m². With the hot absorption data and one water molecule destroyed
+per absorbed photon, the [initial reactions and water loss](steam_heating.md)
+leave 0.187–0.194 W/m² before any chemical recycling. At 440 K they leave
+0.141–0.152 W/m² against a requirement of 0.222 W/m².
+
+The larger obstacle is [infrared cooling](steam_cooling.md). In the
+440 K case the prescribed 1,178 K steam would lose about 2,170 W/m²
+in the bending band alone. The gas could absorb about 258 W/m² in
+a comparison that gives it direct sight of the ocean at the heated
+base and counts overlapping lines separately. The next estimate of
+escape needs to resolve where molecules split, where the remaining
+gas can heat up and whether hydrogen escapes separately from oxygen.
+The resulting ocean lifetime and temperature remain open.
+
+The [hydrogen study](steam_hydrogen.md) tests destruction of the
+ocean through loss of its hydrogen. In a well-mixed neutral atomic
+gas at 400 K, the flux needed to empty the ocean in a billion years
+would remove 98.7% of the oxygen as well. The two published 292 K
+absorption prescriptions give direct photon counts equivalent to
+16–33% of that water loss rate in the saturated 440 K case. The
+products may recombine, and some water could escape intact.
+
+Reducing escape cooling at fixed albedo warms the ocean. At 0.95
+astronomical units the temperature rises from 466 K at the fitted
+rate to 502 K at zero escape. An albedo increase from 0.2000 to
+0.2068 would offset the difference.
+
+In the [reflection calculation](steam_reflection.md), a smooth ocean
+under clear steam reflects 5.6% of the incident sunlight back to
+space at 310 K and 18.8% at 440 K, using the solar reference
+spectrum with free scattering from 200 to 333 nm. At one astronomical
+unit with the earlier radiative areas and zero escape cooling,
+the ocean balances at 378 K. This comparison replaces the assumed
+cloud contribution along with the rest of the prescribed albedo.
+The additional net cooling needed to keep this case at 310 K is
+50 W/m² per unit ocean area.
+
+Tracing [rays through the spherical atmosphere](steam_shell.md)
+replaces both effective areas. When each layer's mass also follows
+from local gravity, the clear solar case at one astronomical unit
+gains energy at all 17 temperatures tested from 275 to 600 K.
+At 480 K, the smallest mean surplus is 3.90 W/m² with zero escape
+cooling. At 310 K, the need for about 50 W/m² of net cooling persists.
+Between 440 and 600 K the expanded atmosphere and ocean absorb
+15.7% more sunlight and emit 15.8% more heat. The near cancellation
+leaves little change in the stellar flux needed for balance, even
+as the thermal emission increases.
+
+[Prescribed liquid clouds](steam_clouds.md) at 275.2 K can offset
+that heat gain. With 50 g/m² of droplets of effective radius 10 µm,
+the ocean balances near 298 K at 50% coverage, 320 K at 45% and
+333 K at 40%. The middle case comes close to the published 319 K
+by a different treatment of radiation. The cloud fractions assume
+equal weighting for sunlight and thermal emission. Adding 50 g/m²
+of 30 µm ice at 230 K above the droplets cuts the cooling under
+complete cover from 106.51 to 33.83 W/m² at 310 K, leaving a net
+gain of 16.58 W/m². An estimate of the climate requires the sunlit
+cloud fraction, particle sizes and overlap of the layers.
+
+When [cloud mass and particle number evolve](steam_growth.md) in
+these two layers, fresh ice can replace the ice lost to settling.
+In one 24-hour cycle at 310 K under complete cover, the upper layer
+retains 24 g/m² at its afternoon minimum. Cooling relative to clear
+steam falls from 115.9 W/m² with liquid alone to 47.6 W/m² with
+both layers. Net radiative heating is then 2.8 W/m². Increasing
+the number of new droplets per kilogram of condensate or shortening
+the cycle reverses the sign.
+The upper layer would need 1.13 kg/m² of fresh vapour per day
+to replace settling losses in that fixed profile.
+
+In a [column conserving water](steam_transport.md), the vapour
+rising through each pressure level balances the water falling
+across it. With a precipitation radius of 0.5 mm, 2.85 kg/m² per
+day evaporates from the ocean. Below the liquid cloud the net
+evaporation of falling water supplies another 0.40 kg/m² per day.
+The upper layer gains 1.60 kg/m² of vapour per day over its own
+area and retains ice through the afternoon. With collection by
+precipitation switched off, the planet loses 13.4 W/m² at 310 K
+under complete cover. For radii from 0.3 to 1 mm, a linear mixture
+with clear columns would balance at about 65–88% cloud cover.
+
+When 0.5 mm particles collect 10% of the cloud particles in
+their geometric paths, the liquid thins enough for the planet
+to gain 7.0 W/m² under complete cover. With the saved sizes
+and speeds, [collision estimates](steam_capture.md) favour enough
+collection by rain to thin the liquid cloud. At 0.5 mm radius,
+applying the merger fraction inferred from measurements in air
+at a similar size ratio gives about 60% gross collection in steam.
+Faster impacts could return fragments to the cloud. At the
+same radius, even complete capture of the ice in the paths of
+falling particles would remove only about 9% of the new ice at
+the original encounter rate. The two layers therefore warrant
+separate tests. Precipitation sizes, the return of fragments
+and sunlit coverage remain open.
 
 ## The worlds
 
@@ -146,10 +321,21 @@ generates CM1's case families into explicit entries (architecture.md, "Specifica
   anchor near the transition: the Moon's 29.5-day solar day and the Open Moon's air at 1.2 atm, which make it the
   Moon's all-ocean twin in the comparison of ExoPlaSim with CM1 ([gap_series.md](gap_series.md)).
 
+## Ocean depth at the three-dimensional anchors
+
+Stage 12 uses a slab ocean. For the rotating twin, compare the local temperature range,
+the hour of maximum evaporation and the fraction of rain falling at night when assessing
+the choice of slab depth. On a locked world, the corresponding spatial comparison is
+between the illuminated and dark hemispheres. A slab can store heat locally while the
+atmosphere transports heat between them. Testing the contribution of ocean currents would
+require a separate [comparison with a circulating ocean](ocean_models.md). The Open Moon
+basin experiments supply a method for that comparison. Their cooling during adjustment
+applies to those basins and initial profiles.
+
 ## Possible later additions
 
 - A three-dimensional model of steam, an air whose main gas condenses, for which the registry refuses ExoPlaSim and
   CM1.
-- An ocean that carries heat sideways, beneath a locked world's day side.
+- Ocean heat transport between the illuminated and dark hemispheres of a locked world.
 - Water brought to a smaller rocky planet, with its changed mass, size and gravity.
 - The Moon at 1.0 atm, Mars at 1 bar and a slowly rotating Earth-like planet (architecture.md, "Decisions").

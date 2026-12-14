@@ -506,6 +506,40 @@ GCM's top vapour held constant above its top level, 6–15 times ice-saturated a
 stayed through both lunar days. The runner now keeps the top level's share of ice saturation above it
 (`held_share_above`), for new cases only.
 
+## Water conservation on unequal layers
+
+Before Morrison microphysics (`ptype = 5`), the driver in `mp_driver.F` calls
+`pdefq` in `misclibs.F` with a threshold of zero for vapour. For the column
+correction selected in `param.F` (`pdscheme = 1`), the routine sets negative
+vapour mixing ratios to zero. When the original column sum is positive it
+then rescales the remaining vapour by the ratio of the sums of density
+times mixing ratio before and after clipping. The recorded water budget
+weights both sums by cell volume, including the layer thickness
+`dz * rmh`. The rescaling omits this thickness, so a deficit removed from a
+thick layer can outweigh the vapour taken from thinner layers below.
+
+In the [Near-side Sea study](../lab/design/open_moon_high_ice.md#water-conservation-on-unequal-layers)
+the numerical vapour correction added 0.208 mm of water per 24 hours. Applying
+only the prescribed vapour tendency for 78 seconds to 60,416 saved columns,
+then calling the original routine, added the equivalent of 0.2248 mm per
+24 hours. Accounting for equal layer thickness gave −0.0004 mm per 24 hours.
+These isolated calculations measure sensitivity to the prescribed tendency.
+The hourly storm statistics combine heights and simultaneous processes.
+
+Weighting the rescaling by thickness in double precision conserved the
+column integral in the isolated calculation, while increasing the mean
+compensating removal below 20 km from 0.038 to 0.253 mm per 24 hours.
+
+The [reconstruction of the actual steps](../lab/design/open_moon_ice_residence.md#where-the-water-correction-acts)
+used the logged durations and saved microphysical tendencies. Weighting by
+layer thickness conserved the original demand by removing 0.2312 of the
+0.2410 mm per 24 hours of compensation below 20 km. Limiting imposed
+drying where vapour ran out left 3.94% of the requested drying unmet.
+That approach requires reporting the unmet transport as a change in
+forcing before applying a thickness-weighted correction to residual
+deficits. The estimates describe the immediate redistribution of water
+at fixed weather. The lab's CM1 source remains unchanged.
+
 ## The simple boundary layer's density
 
 With `ipbl = 2`, CM1's simple boundary-layer scheme hands the solver its tendencies of θ, the mixing ratios and the

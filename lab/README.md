@@ -6,19 +6,46 @@ calibrated and analysed from that description. The lab's test case is the Open M
 gravity, rotation, sunlight, column mass and scale height far from Earth's, compared with Terluna's results, with
 Earth beside it as the Earth control. Its flagship study is a family of low-gravity waterworlds, in steam and in
 Gaean air ([design/waterworlds.md](design/waterworlds.md)).
+The [waterworld synthesis](design/waterworld_limits.md) compares
+the mass needed to retain water with the cooling needed to keep
+an ocean in balance closer to the star.
 
 Every product records its producer, its inputs and the values it read, from which the lab works out what a
 changed parameter makes stale. A fit also records the states it was fitted on, against which the lab checks
 each run that uses it.
 
-**State (2026-10-19): plan stages 1 and 2 passed; the waterworld study planned as stages 9 to 13, with stage 9
-under way. Since 2026-11-18 the thin path of stages 3, 4, 6 and 7 builds CM1, writes a forced site box's case, checks
+**State on 14 December 2026.** Stages 1 and 2 passed. The lab closed
+[stage 9](design/waterworlds.md#the-completed-comparison) as a qualified
+reproduction and is testing physical limits on escape in stage 10.
+The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
+of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
+The [molecular study](design/steam_molecules.md) tests how far steam remains collisional and how much
+of the escaping water can absorb ultraviolet light. The [heating](design/steam_heating.md)
+and [cooling](design/steam_cooling.md) calculations compare the energy left after water splits
+with the infrared loss from the hot gas required for the faster flows.
+The [hydrogen study](design/steam_hydrogen.md) tests direct water destruction, oxygen drag
+and the sensitivity of ocean temperature to heat lost through escape.
+The [reflection calculation](design/steam_reflection.md) compares clear steam under a blackbody
+and the solar reference spectrum, including multiple scattering and reflection at the ocean.
+The [spherical calculation](design/steam_shell.md) traces both sunlight and thermal
+radiation through those layers and tests the effect of gravity on optical depths.
+The [cloud comparison](design/steam_clouds.md) measures how the size, height and
+overlap of liquid droplets and ice affect the heat balance of the same world.
+The [cloud growth study](design/steam_growth.md) follows droplets and high ice
+through daylight and darkness and estimates how falling precipitation affects
+the radiation. The [water budget](design/steam_transport.md) connects the
+vapour rising from the ocean with cloud formation and the descent, melting
+and evaporation of precipitation. The [collection study](design/steam_capture.md)
+compares the particle sizes and speeds in these columns with measurements
+in air and estimates how much water rain and falling ice can collect.
+Since 2026-11-18 the thin path of stages 3, 4, 6 and 7 builds CM1, writes a forced site box's case, checks
 it against the registry and runs it in segments under the lab's own bookkeeping ([design/plan.md](design/plan.md)).
 Since 3 December 2026 the same commands write and run an idealized case beside the thin path, dry air over a
 two-dimensional ridge at any gravity ([design/terrain.md](design/terrain.md)). Since 10 December 2026 they write and
 run a second idealized kind, a periodic box in radiative-convective equilibrium over a sea of fixed temperature
 under a fixed Sun, with Morrison's or stock NSSL's microphysics and the ice switches of patches 14 and 15
-(`worldlab/cm1_rce.py`), and `worldlab/cm1_rce_read.py` reads such a run's window, its equilibrium and its cold cloud; `tools/rce_chain.py` runs a study's boxes one at a time under their rules' gates, from a plan that holds the decisions on record.**
+(`worldlab/cm1_rce.py`), and `worldlab/cm1_rce_read.py` reads the selected interval, equilibrium and cold cloud.
+The study runner (`tools/rce_chain.py`) runs each box in turn and checks the stopping rules in the study plan.
 
 The commands, from the repository's root, with the lab's Python environment (`lab/local.toml`, `[roots] env`):
 
@@ -82,9 +109,12 @@ repository's machine, and its raw output stays where it ran.
 The builds and checks of a branch under work run there too, which leaves the repository's machine Git, the editing
 and the records. `lab/tools/check_there.sh <destination> [commit] [name]` sends a commit to a code folder of its
 own, `branches/<name>/` beside the main copy, hard-links the machine's own files into it from the main copy, runs
-`make check` there with the machine's Python environment and a temporary folder on its drive, and returns the
-checks' status with the end of their log. One code folder serves a branch across its commits, and several branches
-keep several folders, each at the commit last sent; their checks run one at a time, since they share the store.
+`make check` there with the machine's Python environment and a temporary folder on its drive (`tmp/check-<name>`),
+and returns the checks' status with the end of their log. When the checks pass, the script clears that temporary
+folder automatically, or logs an explicit warning to `check.log` and still exits 0 if removal fails; after a
+failure, it leaves the folder in place for inspection. One code folder serves a branch across its commits, and
+several branches keep several folders, each at the commit last sent; their checks run one at a time, since they
+share the store.
 
 **State (2026-11-30):** the first such machine, a Ryzen AI Max+ 395 with gfortran 15.2.0 and Open MPI 5.0.10, holds
 the lab at `c514b4c`. `make check` passes there, 19 patch checks and 1,090 tests in under seven minutes, with four
@@ -122,6 +152,12 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 
 ## Reading order
 
+Primary climate reports use kelvin (K) for temperatures, ranges and differences.
+The atmosphere records absolute temperature in kelvin. The ocean's native temperature fields
+and the earlier [sea](validation/open_moon_seas.json) and [deep water](validation/open_moon_deep_water.json)
+summaries use Celsius for absolute values. Add 273.15 to those values when reporting them
+in kelvin. Temperature differences and ranges keep their numerical values.
+
 | Document | Holds |
 |---|---|
 | [design/inventory.md](design/inventory.md) | The ExoPlaSim and CM1 machinery as it stands: runners, builds, cases, calibration and reference tools, analyses, records, and the Moon's values within them |
@@ -129,9 +165,24 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 | [design/architecture.md](design/architecture.md) | The lab: principles, concepts, components, the stage graph, adapters, calibration envelopes, the registry of Earth assumptions, storage, jobs, decisions |
 | [design/world_spec.md](design/world_spec.md) | The draft specification schema, with the Open Moon worked through value by value |
 | [design/plan.md](design/plan.md) | The stages that build the lab, each with its acceptance check and its state |
+| [design/steam_boundary.md](design/steam_boundary.md) | Radiation from steam over a low-gravity ocean on 13 December 2026. The effect of atmospheric expansion, the pressure at the top of the column and the comparison of two water line lists on PyRADS profiles. |
+| [design/steam_density.md](design/steam_density.md) | Steam density and atmospheric thickness on 13 December 2026. The four comparisons with published curves, the ocean temperature at fixed sunlight and the effect of the wind on hotter worlds. |
+| [design/steam_escape.md](design/steam_escape.md) | Heating a steam wind on 13 December 2026. The energy required to lift water, the variation in solar heating and the proposed tests of molecular escape. |
+| [design/steam_wind.md](design/steam_wind.md) | Joining a wind to the saturated atmosphere on 13 December 2026. The temperatures and heating needed to sustain two estimates of water loss above three oceans. |
+| [design/steam_molecules.md](design/steam_molecules.md) | Molecular survival in a steam wind on 13 December 2026. Collisions, thermal dissociation, ultraviolet absorption and the energy available to the escaping gas. |
+| [design/steam_heating.md](design/steam_heating.md) | Ultraviolet energy after dissociation, ionisation and depletion of water in the prescribed flows. |
+| [design/steam_cooling.md](design/steam_cooling.md) | Infrared loss from hot molecular water and the stellar and thermal power it can absorb. |
+| [design/steam_hydrogen.md](design/steam_hydrogen.md) | Hydrogen supply and oxygen drag at a specified loss rate, and how removing escape cooling changes the ocean energy balance. |
+| [design/steam_reflection.md](design/steam_reflection.md) | Cloud-free reflection by steam and the ocean, and its effect on the stellar flux needed for thermal balance. |
+| [design/steam_shell.md](design/steam_shell.md) | Radiation through spherical steam layers, including grazing rays and the effect of gravity on the mass above each level. |
+| [design/steam_clouds.md](design/steam_clouds.md) | Prescribed liquid and ice clouds, the temperatures at fixed coverage and radiative cooling within the clouds. |
+| [design/steam_growth.md](design/steam_growth.md) | Ice replenishment, droplet growth and settling through a day in steam, with a separate steady estimate for falling rain and ice. |
+| [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
+| [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
+| [design/waterworld_limits.md](design/waterworld_limits.md) | Minimum mass, orbital range, cooling by escape and the prospects for a liquid ocean after thaw. |
 | [design/waterworlds.md](design/waterworlds.md) | The flagship study: low-gravity waterworlds after Arnscheidt, Wordsworth and Ding (2019), in steam, in Gaean air and with protection where needed |
 | [design/terluna_fixes.md](design/terluna_fixes.md) | Terluna's fixes of October and November weighed for the lab: each one's general form, the worlds where it holds and where it is untested, one component or several, and its cost |
-| [design/gap_series.md](design/gap_series.md) | The gap between ExoPlaSim and CM1, whose closing moved here from Terluna on 9 November 2026: a proposed series on Earth, an all-ocean twin of the Moon and the Moon that separates its causes, Earth first; sections 41–46 follow the full-light Open Moon climate, cloud phase and transport trials, and reopen MITgcm for the basin-resolved sea comparison |
+| [design/gap_series.md](design/gap_series.md) | The proposed comparison of ExoPlaSim and CM1 on Earth, the Moon and its all-ocean twin. The lab took responsibility for investigating their disagreement on 9 November 2026. Sections 41–50 cover clouds, transport and the coupled seas at full light. Section 51 distinguishes the completed ocean comparisons from the proposed atmospheric test on Earth. Sections 52 and 53 compare the earlier storms with a new simulation driven by the full-light climate. |
 | [design/array.md](design/array.md) | The orbital shield array: a handoff proposing an NPU-assisted search of its designs, checked against Terluna's records and the vendor's pages; Terluna's array as it stands; and the lab's line of work in four steps, the core's port, its generalisation to any world, its coupling to the climate and the search, with the state the first leaves (its benchmark in [validation/flexible_benchmark.json](validation/flexible_benchmark.json)) |
 | [design/terrain.md](design/terrain.md) | The terrain study, proposed on 3 December 2026: how air that meets a ridge, a scarp or a rise in the land moves under low gravity; the similarity argument and what breaks it; a first reading of N h / U for lunar relief of 1 to 8 km from the forcing GCM run's winds and stability ([validation/terrain_regimes.json](validation/terrain_regimes.json)), and an hourly reading from one repeated year of the lab's own lunar run, whose 71-hour means hid an eighth to a fifth of the median wind ([validation/terrain_regimes_hourly.json](validation/terrain_regimes_hourly.json)); the study in three stages, a dry ridge beside its scaled Earth twin, the same ridge with moisture, and real lunar relief, each with its marks; the first stage's software; and its sizing, 29 minutes a case on one thread ([validation/terrain_ridge_sizing.json](validation/terrain_ridge_sizing.json)) |
 | [design/target_stage.md](design/target_stage.md) | The target stage, as accepted on 6 December 2026 and still unbuilt: a lock found within one run whose knob the stage corrects after each model year from that year's energy balance, with the store's yearly series and restart states as its history, bounds on the knob, a calibration fitted on a world held at the target, and its cost stated before the start; [design/architecture.md](design/architecture.md) keeps the accepted secant search until then |
@@ -140,8 +191,17 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 | [design/open_moon_budgets.md](design/open_moon_budgets.md) | Polar transport in years 71 and 118, radiation on individual cloud columns, the energy of particle settling in lunar NSSL, and 40-year land experiments, with checks on water, heat, and changing maps in [validation/open_moon_budgets.json](validation/open_moon_budgets.json) |
 | [design/open_moon_trials.md](design/open_moon_trials.md) | The 60-day CM1 energy budget with condensate retained, cloud phase and size comparisons, and four ten-year continuations with fixed ground cover, with land spectra, particle replays, and equilibrium tests in [validation/open_moon_trials.json](validation/open_moon_trials.json) |
 | [design/open_moon_transport.md](design/open_moon_transport.md) | Joint transport and mixing of particle mass and number in CM1 and separate optical predictions for cloud ice and snow on fresh columns, with equilibrium checks and paired radiation errors in [validation/open_moon_transport.json](validation/open_moon_transport.json) |
-| [design/open_moon_columns.md](design/open_moon_columns.md) | Full-light climate with an adjusting 50 m sea, [cloud water prediction](worldlab/cloud_water.py), [study input](validation/open_moon_cloud_column.dat), and [numerical record](validation/open_moon_columns.json), averaging 10.91 °C over years 31–160 with revised phase and size and 12.71 °C with the new water estimate as well |
+| [design/open_moon_columns.md](design/open_moon_columns.md) | Full-light climate with an adjusting 50 m sea, [cloud water prediction](worldlab/cloud_water.py), [study input](validation/open_moon_cloud_column.dat), and [numerical record](validation/open_moon_columns.json), averaging 284.06 K over years 31–160 with revised phase and size and 285.86 K with the new water estimate as well |
+| [design/ocean_models.md](design/ocean_models.md) | Choosing between prescribed sea temperatures, a slab, isolated columns and basin circulation. Worked comparisons distinguish surface exchange, horizontal heat transport and heat storage at depth. |
 | [design/open_moon_seas.md](design/open_moon_seas.md) | Paired two-year full-light runs coupling ExoPlaSim to MITgcm on the Open Moon basin geometry with seawater (practical salinity 35) in South Pole–Aitken and fresh water elsewhere, tracking deep heat uptake below 243 m beside isolated columns, slab-depth and freezing-threshold controls, the thin-ice heat fix, and year-2 cloud and crust perturbations ([validation/open_moon_seas.json](validation/open_moon_seas.json)) |
+| [design/open_moon_deep_water.md](design/open_moon_deep_water.md) | How a warmer deep start in the Near-side Sea changes the surface heat budget, mixing, daily temperatures and rain in the first two years with currents and in isolated columns ([numerical record](validation/open_moon_deep_water.json)) |
+| [design/open_moon_cloud_seas.md](design/open_moon_cloud_seas.md) | [Paired full-light results in kelvin](validation/open_moon_cloud_seas.json) for both cloud water estimates at the same initial temperatures. In year 62, the ascent estimate warmed each ocean mode by 1.03 K, leaving 2.24 K of global cooling with currents while changing upper-ocean heat loss and snow cover. |
+| [design/open_moon_freshwater_ice.md](design/open_moon_freshwater_ice.md) | [Growth and melt at full light](validation/open_moon_freshwater_ice.json) in the twenty-year freshwater control and the first two years with southern seawater. The [annual series](validation/open_moon_freshwater_ice.svg) compares local growth with ice volume across the basins. |
+| [design/open_moon_regional_warmth.md](design/open_moon_regional_warmth.md) | [Regional temperatures and low-latitude heat export](validation/open_moon_regional_warmth.json) across eight full-light runs, with a [map and three coastal histories](validation/open_moon_regional_warmth.svg) from the twenty-year freshwater control. |
+| [design/open_moon_agreement.md](design/open_moon_agreement.md) | Rain timing, amounts and upper-air temperatures after revising the clouds. The [five-year means](validation/open_moon_agreement.svg) compare the full-light simulations with the historical Near-side Sea storm pattern. The [numerical record](validation/open_moon_agreement.json) includes comparisons near 300 K. |
+| [design/open_moon_ice_residence.md](design/open_moon_ice_residence.md) | Vapour conservation and high ice over the Near-side Sea on 13 December 2026. Two ways to limit negative vapour, the time to replace suspended ice and the effect of growth, transport and cover on radiation at fixed weather. |
+| [design/open_moon_high_ice.md](design/open_moon_high_ice.md) | High ice over the Near-side Sea on 13 December 2026. The effect of ice above 59 km on sunlight and infrared escape, the afternoon supply of vapour and a numerical water source on unequal layers, calculated from saved columns. |
+| [design/open_moon_matched.md](design/open_moon_matched.md) | [Rain and radiation over the Near-side Sea](validation/open_moon_matched.svg) with CM1 driven by the full-light global climate. The [numerical record](validation/open_moon_matched.json) includes the high ice layers, surface heat exchange and the trial limit on negative gas absorption. |
 | [design/land_albedo.md](design/land_albedo.md) | A map of the land's albedo for the Open Moon, a reading study of 6 December 2026 with decisions in section 8 and a comparison on the later climate in section 9: what the true-colour ground of Terluna's globe holds and lacks for the GCM, the two band fields PlaSim's shortwave reads under a star file, class albedos from a published table, the effect of the land's mean on the absorbed sunlight and the surface from the lab's held state (0.16 to 0.24 K for each 0.01, with the sign open), and a bracket of three runs, a smallest map and a fuller one with their cost |
 | [design/curved_air.md](design/curved_air.md) | The curved-air table as a product of the lab, a design note of 10 December 2026: how a study gets its table at case set-up, what the lab's description of a world supplies to it, what stays written into the reference tools, and what a world other than the Open Moon would need, with costs |
 | [design/cold_cloud.md](design/cold_cloud.md) | The cold cloud's factors, a reading study of 6 December 2026 with its decisions open: what `ZICEWF` and `ZICERF` multiply and under which conditions, how Terluna made the six numbers from slabs of rising air at the Moon's gravity and at Earth's, why the design configuration cooled under them at the shield's full light, what in their form is tied to three layers and one mean column, and what a bracket by namelist, a remake and a changed form each take |

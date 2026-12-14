@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 648" width="1140" height="648" role="img" aria-labelledby="title description">
+<title id="title">Heating required to sustain the mass loss fitted to the published figures</title>
+<desc id="description">Three oceans at 440, 445 and 480 kelvin. Starting the heating deeper, at one pascal, reduces the temperature needed to sustain the same rate of water loss. The direct solar energy below 121 nanometres intercepted within the sonic radius falls short at every plotted point.</desc>
+<rect width="1140" height="648" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="35" y="46" font-size="29" fill="#183447" font-weight="bold" text-anchor="start">Heating needed to sustain the fitted loss of steam</text>
+<text x="35" y="79" font-size="18" fill="#465e70" font-weight="normal" text-anchor="start">A higher starting pressure places the base of the heated wind deeper in the atmosphere.</text>
+<text x="35" y="123" font-size="16" fill="#183447" font-weight="bold" text-anchor="start">Ocean</text>
+<text x="211" y="123" font-size="16" fill="#183447" font-weight="bold" text-anchor="end">Pressure</text>
+<text x="255" y="123" font-size="16" fill="#006e78" font-weight="bold" text-anchor="start">Upper gas temperature</text>
+<text x="701" y="123" font-size="16" fill="#183447" font-weight="bold" text-anchor="end">Heat needed</text>
+<text x="752" y="123" font-size="16" fill="#aa4b12" font-weight="bold" text-anchor="start">Solar limit below 121 nm</text>
+<text x="35" y="148" font-size="14" fill="#607989" font-weight="normal" text-anchor="start">K</text>
+<text x="211" y="148" font-size="14" fill="#607989" font-weight="normal" text-anchor="end">Pa</text>
+<text x="255" y="148" font-size="14" fill="#607989" font-weight="normal" text-anchor="start">0</text>
+<text x="485" y="148" font-size="14" fill="#607989" font-weight="normal" text-anchor="end">2,000 K</text>
+<text x="701" y="148" font-size="14" fill="#607989" font-weight="normal" text-anchor="end">W/m²</text>
+<text x="752" y="148" font-size="14" fill="#607989" font-weight="normal" text-anchor="start">0</text>
+<text x="1010" y="148" font-size="14" fill="#607989" font-weight="normal" text-anchor="end">100%</text>
+<rect x="35" y="160" width="1070.000" height="1.5" fill="#dce6e8"/>
+<text x="35" y="230" font-size="21" fill="#183447" font-weight="bold" text-anchor="start">440</text>
+<text x="211" y="198" font-size="17" fill="#465e70" font-weight="normal" text-anchor="end">1</text>
+<rect x="255" y="186" width="230.000" height="12" fill="#dfe9eb"/>
+<rect x="255" y="186" width="99.093" height="12" fill="#006e78"/>
+<rect x="752" y="186" width="258.000" height="12" fill="#dfe9eb"/>
+<rect x="752" y="186" width="181.431" height="12" fill="#aa4b12"/>
+<text x="565" y="198" font-size="17" fill="#006e78" font-weight="bold" text-anchor="end">862</text>
+<text x="701" y="198" font-size="17" fill="#183447" font-weight="normal" text-anchor="end">0.215</text>
+<text x="1100" y="198" font-size="17" fill="#aa4b12" font-weight="bold" text-anchor="end">70.3%</text>
+<text x="211" y="230" font-size="17" fill="#465e70" font-weight="normal" text-anchor="end">0.1</text>
+<rect x="255" y="218" width="230.000" height="12" fill="#dfe9eb"/>
+<rect x="255" y="218" width="113.344" height="12" fill="#006e78"/>
+<rect x="752" y="218" width="258.000" height="12" fill="#dfe9eb"/>
+<rect x="752" y="218" width="139.477" height="12" fill="#aa4b12"/>
+<text x="565" y="230" font-size="17" fill="#006e78" font-weight="bold" text-anchor="end">986</text>
+<text x="701" y="230" font-size="17" fill="#183447" font-weight="normal" text-anchor="end">0.214</text>
+<text x="1100" y="230" font-size="17" fill="#aa4b12" font-weight="bold" text-anchor="end">54.1%</text>
+<text x="211" y="262" font-size="17" fill="#465e70" font-weight="normal" text-anchor="end">0.01</text>
+<rect x="255" y="250" width="230.000" height="12" fill="#dfe9eb"/>
+<rect x="255" y="250" width="135.492" height="12" fill="#006e78"/>
+<rect x="752" y="250" width="258.000" height="12" fill="#dfe9eb"/>
+<rect x="752" y="250" width="96.964" height="12" fill="#aa4b12"/>
+<text x="565" y="262" font-size="17" fill="#006e78" font-weight="bold" text-anchor="end">1,178</text>
+<text x="701" y="262" font-size="17" fill="#183447" font-weight="normal" text-anchor="end">0.216</text>
+<text x="1100" y="262" font-size="17" fill="#aa4b12" font-weight="bold" text-anchor="end">37.6%</text>
+<rect x="35" y="285" width="1070.000" height="1" fill="#dce6e8"/>
+<rect x="21" y="286" width="1098.000" height="125" fill="#f5f9fa"/>
+<text x="35" y="355" font-size="21" fill="#183447" font-weight="bold" text-anchor="start">445</text>
+<text x="211" y="323" font-size="17" fill="#465e70" font-weight="normal" text-anchor="end">1</text>
+<rect x="255" y="311" width="230.000" height="12" fill="#dfe9eb"/>
+<rect x="255" y="311" width="101.838" height="12" fill="#006e78"/>
+<rect x="752" y="311" width="258.000" height="12" fill="#dfe9eb"/>
+<rect x="752" y="311" width="109.261" height="12" fill="#aa4b12"/>
+<text x="565" y="323" font-size="17" fill="#006e78" font-weight="bold" text-anchor="end">886</text>
+<text x="701" y="323" font-size="17" fill="#183447" font-weight="normal" text-anchor="end">0.339</text>
+<text x="1100" y="323" font-size="17" fill="#aa4b12" font-weight="bold" text-anchor="end">42.3%</text>
+<text x="211" y="355" font-size="17" fill="#465e70" font-weight="normal" text-anchor="end">0.1</text>
+<rect x="255" y="343" width="230.000" height="12" fill="#dfe9eb"/>
+<rect x="255" y="343" width="117.276" height="12" fill="#006e78"/>
+<rect x="752" y="343" width="258.000" height="12" fill="#dfe9eb"/>
+<rect x="752" y="343" width="82.730" height="12" fill="#aa4b12"/>
+<text x="565" y="355" font-size="17" fill="#006e78" font-weight="bold" text-anchor="end">1,020</text>
+<text x="701" y="355" font-size="17" fill="#183447" font-weight="normal" text-anchor="end">0.337</text>
+<text x="1100" y="355" font-size="17" fill="#aa4b12" font-weight="bold" text-anchor="end">32.1%</text>
+<text x="211" y="387" font-size="17" fill="#465e70" font-weight="normal" text-anchor="end">0.01</text>
+<rect x="255" y="375" width="230.000" height="12" fill="#dfe9eb"/>
+<rect x="255" y="375" width="141.798" height="12" fill="#006e78"/>
+<rect x="752" y="375" width="258.000" height="12" fill="#dfe9eb"/>
+<rect x="752" y="375" width="56.037" height="12" fill="#aa4b12"/>
+<text x="565" y="387" font-size="17" fill="#006e78" font-weight="bold" text-anchor="end">1,233</text>
+<text x="701" y="387" font-size="17" fill="#183447" font-weight="normal" text-anchor="end">0.341</text>
+<text x="1100" y="387" font-size="17" fill="#aa4b12" font-weight="bold" text-anchor="end">21.7%</text>
+<rect x="35" y="410" width="1070.000" height="1" fill="#dce6e8"/>
+<text x="35" y="480" font-size="21" fill="#183447" font-weight="bold" text-anchor="start">480</text>
+<text x="211" y="448" font-size="17" fill="#465e70" font-weight="normal" text-anchor="end">1</text>
+<rect x="255" y="436" width="230.000" height="12" fill="#dfe9eb"/>
+<rect x="255" y="436" width="125.091" height="12" fill="#006e78"/>
+<rect x="752" y="436" width="258.000" height="12" fill="#dfe9eb"/>
+<rect x="752" y="436" width="4.001" height="12" fill="#aa4b12"/>
+<text x="565" y="448" font-size="17" fill="#006e78" font-weight="bold" text-anchor="end">1,088</text>
+<text x="701" y="448" font-size="17" fill="#183447" font-weight="normal" text-anchor="end">6.132</text>
+<text x="1100" y="448" font-size="17" fill="#aa4b12" font-weight="bold" text-anchor="end">1.55%</text>
+<text x="211" y="480" font-size="17" fill="#465e70" font-weight="normal" text-anchor="end">0.1</text>
+<rect x="255" y="468" width="230.000" height="12" fill="#dfe9eb"/>
+<rect x="255" y="468" width="153.622" height="12" fill="#006e78"/>
+<rect x="752" y="468" width="258.000" height="12" fill="#dfe9eb"/>
+<rect x="752" y="468" width="2.617" height="12" fill="#aa4b12"/>
+<text x="565" y="480" font-size="17" fill="#006e78" font-weight="bold" text-anchor="end">1,336</text>
+<text x="701" y="480" font-size="17" fill="#183447" font-weight="normal" text-anchor="end">6.215</text>
+<text x="1100" y="480" font-size="17" fill="#aa4b12" font-weight="bold" text-anchor="end">1.01%</text>
+<text x="211" y="512" font-size="17" fill="#465e70" font-weight="normal" text-anchor="end">0.01</text>
+<rect x="255" y="500" width="230.000" height="12" fill="#dfe9eb"/>
+<rect x="255" y="500" width="211.671" height="12" fill="#006e78"/>
+<rect x="752" y="500" width="258.000" height="12" fill="#dfe9eb"/>
+<rect x="752" y="500" width="1.308" height="12" fill="#aa4b12"/>
+<text x="565" y="512" font-size="17" fill="#006e78" font-weight="bold" text-anchor="end">1,841</text>
+<text x="701" y="512" font-size="17" fill="#183447" font-weight="normal" text-anchor="end">6.553</text>
+<text x="1100" y="512" font-size="17" fill="#aa4b12" font-weight="bold" text-anchor="end">0.51%</text>
+<rect x="35" y="535" width="1070.000" height="1" fill="#dce6e8"/>
+<text x="35" y="572" font-size="16" fill="#465e70" font-weight="normal" text-anchor="start">The gas stays at the listed temperature from the heated base to the radius where the flow reaches sound speed.</text>
+<text x="35" y="599" font-size="16" fill="#465e70" font-weight="normal" text-anchor="start">The solar limit assumes all direct sunlight below 121 nm incident on that sphere heats the wind.</text>
+<text x="35" y="626" font-size="15" fill="#465e70" font-weight="normal" text-anchor="start">The calculation uses mean solar activity from 1954 to 2019, a distance of 0.95679 astronomical units and gravity of 2.3 m/s².</text>
+</g>
+</svg>

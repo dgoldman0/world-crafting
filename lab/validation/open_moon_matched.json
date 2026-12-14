@@ -1,0 +1,4417 @@
+{
+ "schema": 1,
+ "date": "2026-12-13",
+ "scope": "Single-site atmospheric comparisons. One prescribed CM1 sea temperature and one atmospheric forcing per simulation. The full-light experiment uses a 50 m slab ocean in ExoPlaSim.",
+ "definitions": {
+  "before": "Lab 30 November, 0.938 sunlight, 40 years of weather",
+  "after": "Lab full light, updated phase and sizes, four years of weather. A separate trial bounds negative shortwave gas absorption at zero from segment 60 onward.",
+  "units": "K for temperature, m for heights unless specified, g/kg for q_low, kg/m2 for pw, m/s for wind, W/m2 for net and sw, mm per 24 h for water rates and terms. Shares, ratios, relative errors and cloud cover are fractions.",
+  "comparison": "CM1 minus ExoPlaSim. Relative errors divide by ExoPlaSim. Timing is half the sum of absolute quarter share differences.",
+  "sample": "Global weather averages the 118 interior 71.5 h intervals in each reference year at the six cells weighted by cosine of latitude. CM1 samples are recorded every 3 h. The combined measurements cover 59 to 118 periods of 24 h, excluding the left endpoint. Water balance uses both endpoints.",
+  "clock": "Morning, afternoon, evening, after midnight from sunrise. Late covers the latter half of evening. Tenths indexed from zero at midnight. Each CM1 rate is averaged over the surrounding 36 degrees of the solar day before binning. Day means use raw rates.",
+  "temperatures": "ts surface, tas air at 2 m, low at the height of the lowest global level, t40 and t60 at 40 and 60 km with historical height convention, lab40 and lab60 with lab gas constants. Band is the mass mean between 16 and 60 km.",
+  "water": "Storage changes include condensate. External transport combines prescribed, ascent, inflow and nudging. Closure after clipping is the storage change less the total sampled water source with artificial mass included. Step statistics and accumulated rain are separate checks. The rain budget decomposes the sampled CM1 rain difference as an accounting identity.",
+  "rules": "The water balance and wind tests apply to each measurement day, drift to day four and inflow to initial rates. Additional day flags follow the November rules. No fifth day was simulated in this pair. The rain-only global evaporation diagnostic is unavailable."
+ },
+ "provenance": {
+  "lab_parent": "68be568e6c3364bc0d88a8218b248544f696a3b1",
+  "archive_relative_to_agents": "matched_sea_20261213_ZfZNzPAy",
+  "control_relative_to_agents": "coupling_boxes/boxes",
+  "global_parent_relative_to_agents": "cloud_budget_20261212_wzHOJZwb/runs/split",
+  "global_parent": {
+   "case": "split",
+   "mode": 1,
+   "inputs": {
+    "aero_namelist": "c9ff6f472cd2e70ba097f3f02f1ea93f8ed39d8bd3cd9a7813b5cc2e38743bb7",
+    "twilight.dat": "a74f3d641620aa522e1c0e56d01c708dacd6ccabd63f9ce669db3df1964d6646",
+    "N032_surf_0129.sra": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626",
+    "lwcorr.dat": "2552a2e0e8c177b328cbfca0b4c58c4df89b427dfc1d0a573fcda517eb7d95e5",
+    "lab_rain_law.txt": "37a5556a2abf611563352d3abd2fb34f9e55bbc62c15a53129164c7b6c28240e",
+    "plasim_namelist": "cd7646b96ff47cf51b352c329cf992bffab33856c23ec9824d5ef1e1c1ad413b",
+    "radmod_namelist": "33f6ece31aebac03c43d2d6f4253f0fa9482764b0b1808f878450b32b2a39239",
+    "N032_surf_0172.sra": "bd6cfcbcad70b4d42be9de599e6b7663a9cf75dcc762cb961dde65d0e8ee7e36",
+    "landmod_namelist": "35307cb4e7653394ca47e2ad512006dfd55e174d198216b5b2e425136de56711",
+    "MOST_REST.00010": "00e623f65a41c2dd0e1c2a562fb26b9113eb82267a878a7f8da64449888a70c5",
+    "planet_namelist": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289",
+    "icemod_namelist": "994727e267824b161cae161dd858db43ce6bfa26bc849fb1ce074a45d6f69f7b",
+    "rainmod_namelist": "d04ff8af4cf3ec2532fd7528804ef235d50a191a5e900b099118717b7e511265",
+    "fluxmod_namelist": "0f4e5760c371b0bde4c7cce3895e897e50cca4298986e231938729af8ce0795f",
+    "seamod_namelist": "28d0de42dfc453d1275ddf96b70ac892e708d9d789ab3534e3f19da740cf8f3a",
+    "sun.dat": "c84d2d6dc65ab2aca4f08a7422778e141aff81d6c30f6551550b134025947208",
+    "vegmod_namelist": "728b5e3075a76d0c160146eda29dc9d06ea37868a9b6ddd877d65bced6f41da5",
+    "carbonmod_namelist": "4323fc5cc35f318ba2d1a39433433257e37553a18aafe9ec352f2770c3a03554",
+    "sun_hr.dat": "445acfc022def40547f1ab2b77ed181c1cff9ef8708e4a055e2ae109153cca52",
+    "miscmod_namelist": "0799eff28b38789263426dddf0eebbc71909ea3932f878dffd4a2b4271c26ecf",
+    "glacier_namelist": "1616a8e27680fd7a30f1a411fb3befd71d58e0a2eb1d67a5677422a7e5abae6d",
+    "hurricane_namelist": "c8dec326b0906c7fc0f53049cab2625387f0e48dc4547ae502ec7376c4e5b839",
+    "cloud_column.dat": "17531410c00451e016b0c0fe779238d0713fa0824552a8cb3e03822ceb863f37",
+    "surfmod_namelist": "798910a1d8016651331d452cb2a02027320e2bcba3d1f2bd4292a1df487e2b4f",
+    "oceanmod_namelist": "1ec5afdeb201b549f3e30b4643d74e65b6b3dd580c28d58bc4849402455d6f30"
+   },
+   "exe": "d108c0963ac7542b8877c6fbd336fa6376da39e48dbfd072fff19fc7f67ea936",
+   "protocol": "d403dde7b4df09bcec1e6f6b7ca941c56fba634edbe98d006ee16cf4b7290445",
+   "driver": "b6e1c929fafa4e7af1adeefb6db0437ad0edb1c556c55433364e2df7914b2c50",
+   "build": "e4dffa570c010b535a64c917e7965618e3eb35ed58c96bd5bae8be445bb9eba5"
+  },
+  "cloud_water_scale": 0.1656233954,
+  "CM1_cloud_threshold_source_sha256": "38047572acd35cf0ea31b601806f5a7d1c07ee478538f54057bae2f367c7857e",
+  "November_reference": "A28R_301k_design_l15_snow_s938_turned_refit_precession",
+  "lab_source": "ee099585e56cac80a13b62b1e3048ed907c8821f",
+  "older_comparison_sha256": "0635e28b357a32c55b5a5aeff165a5416c7a019148f336564a9f08f0b96c413a",
+  "scripts_and_sources_sha256": {
+   "protocol.md": "d40f3a521c3042adac9876706ad83203a588d9b55aa76a76631f6cd61fa3ab14",
+   "replay.py": "d63731c23eb5e137760f5ec205a2d438c238b731f87fbd449d2f86a0cddbb324",
+   "weather.py": "40eafedb6a9bbba14bca7138a579400c12964bc04b2e90f5040c6703a0dcac87",
+   "match.py": "ca8ca1c20376f374bf5547d7d0fa68335368aa1ec73278485b41c19e336c5f46",
+   "background.py": "7d37c4280884728dfb45184bfcf035fa7385aa4b2734e276e2c6a440371fdde9",
+   "paired.py": "92f2fdece888b35dc9a76474e4d908ab01e1a891863ca1a4362b54c8ff2ec4af",
+   "verify_pair.py": "1b39d39117bf22f5ce9208e7095cff419c12bd2975e134f4d7a2bc6ae030646c",
+   "synthesis.py": "14731e6c51e33e8589bd8d4d7faf75b08742cf153eb7d255d3306953b4e2372d",
+   "optical_check.py": "d717fabadc5b825dba6c7c2c569922d22b63fa96bb00416ac6e8b966c0e16c27",
+   "chart.py": "9cf81d749479e527a1e00c4eeafe4ab305f9baf20ffeff1ab4e8f5775fd61942",
+   "flux_check.py": "e615805874fd613fde16ade7269e597d2d02cee4848fece818dc08efc64b564c",
+   "old_flux.py": "d1327846862910dd57ea09c8f731a5ce2733382ce3a7391be38a4fdded6c937a",
+   "before.npz": "0811bbe45fc4b8fab7893dbaa35acbb6588cf51723fd352530d940e52b671b6a",
+   "reference.npz": "2e090ae5487ad6d90627960094893b39f9c21e290d2df66fad1c5877063504d0",
+   "cm1_read.py": "99eaf63b370bded9306aa66412b2a9c7fdcf71886e2c50f85f2c8397d5ec7038",
+   "rules.txt": "e38502dadbca1c6d6c18e00f78106c5be581c64c5eda8cf5ae9e1dd4b42c084f",
+   "read_rules.py": "51b954ce26b14be7b2f1f598586fd12c687371127ad1ea0904e808887b59fc35"
+  },
+  "replay": [
+   {
+    "year": 157,
+    "seconds": 104.8569851,
+    "raw": "4260e6b7d48b980f4684bc46902970a6e685aa58ceea662bdea9aa285ebf6cb2",
+    "initial": "2c76294b3418d78bc82f1ccc38abbaa14f93fe414f9897ed884c9ca5c5e90bcf",
+    "restart": "8d707216047d381ffcb8fc761ad28ad489ab20be70627c303a1fcbb015ff6529",
+    "reference": "e04366c9bf591306eb5daf58bbad6b998dfe54091858a9905fd34eb1998bd45c",
+    "fields_match": true,
+    "diagnostic_max_abs": {
+     "21": 0.0005895859213,
+     "27": 0.0005195565755,
+     "28": 0.0005581856822,
+     "40": 9.726077224e-07
+    },
+    "namelist": "a006506f137ea758aad2060884e8df000a65e5b77c88271586cb0fa69cbc2b91",
+    "driver": "d63731c23eb5e137760f5ec205a2d438c238b731f87fbd449d2f86a0cddbb324",
+    "original_codes_count": 83,
+    "readback": {
+     "year": 157,
+     "weather": "4260e6b7d48b980f4684bc46902970a6e685aa58ceea662bdea9aa285ebf6cb2",
+     "sha256": "d436bb13ec6813d5666001af0851f891210ed507e9983c7cabd949629b695904",
+     "checks": {
+      "divergence": 3.167903223e-18,
+      "vorticity": 6.965998958e-18,
+      "ts": 293.1782106,
+      "tas": 287.4530554,
+      "ps": 121649.4681,
+      "rain": 4.086173025,
+      "evap": 3.004659918,
+      "pw": 84.83738329,
+      "t_low": 286.8886761
+     },
+     "source": "40eafedb6a9bbba14bca7138a579400c12964bc04b2e90f5040c6703a0dcac87",
+     "wind": "7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0",
+     "forcing": "4c1d322334299bd29a650b25c7d5362f17b78d11f5e4626bdde97af195e3609e"
+    }
+   },
+   {
+    "year": 158,
+    "seconds": 106.860526,
+    "raw": "3e178f0a62cce4a4fd2bd5852723bc599bef1a9402cd9ba668e1b39e77f2339e",
+    "initial": "8d707216047d381ffcb8fc761ad28ad489ab20be70627c303a1fcbb015ff6529",
+    "restart": "0b6e9e0f75037105468772df15c73f9aa925fe3aed03723b5a3229c91b4db9b6",
+    "reference": "e81bd8cc1b0c151441169ee62e2a530a164aa93e492a6f10ff8698f79659b8a9",
+    "fields_match": true,
+    "diagnostic_max_abs": {
+     "21": 0.0005868166918,
+     "27": 0.0003737499064,
+     "28": 0.0005097270478,
+     "40": 8.920487176e-07
+    },
+    "namelist": "a006506f137ea758aad2060884e8df000a65e5b77c88271586cb0fa69cbc2b91",
+    "driver": "d63731c23eb5e137760f5ec205a2d438c238b731f87fbd449d2f86a0cddbb324",
+    "original_codes_count": 83,
+    "readback": {
+     "year": 158,
+     "weather": "3e178f0a62cce4a4fd2bd5852723bc599bef1a9402cd9ba668e1b39e77f2339e",
+     "sha256": "f0e1914360cb606eaa2099f2c2fbd1cb931eba6e895ffec66d2f7045d234ddae",
+     "checks": {
+      "divergence": 3.205172672e-18,
+      "vorticity": 6.633962043e-18,
+      "ts": 293.2309444,
+      "tas": 287.4418853,
+      "ps": 121648.8303,
+      "rain": 3.451789633,
+      "evap": 3.001723992,
+      "pw": 85.49634597,
+      "t_low": 286.878229
+     },
+     "source": "40eafedb6a9bbba14bca7138a579400c12964bc04b2e90f5040c6703a0dcac87",
+     "wind": "7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0",
+     "forcing": "4c1d322334299bd29a650b25c7d5362f17b78d11f5e4626bdde97af195e3609e"
+    }
+   },
+   {
+    "year": 159,
+    "seconds": 107.1812241,
+    "raw": "d2c3480780d4120c4734b0b60457b068872381116cb48411d1172a3cc979e5da",
+    "initial": "0b6e9e0f75037105468772df15c73f9aa925fe3aed03723b5a3229c91b4db9b6",
+    "restart": "e939cbb6f286bea82de787566436a8df5fbe2eff5e64a4ce7e65358c461a4588",
+    "reference": "ec8d25cc6beada713eab87498d18e60f49e5136b7b4931f0c6c4cd31647476eb",
+    "fields_match": true,
+    "diagnostic_max_abs": {
+     "21": 0.000627558562,
+     "27": 0.0003832585935,
+     "28": 0.0006208589766,
+     "40": 1.011581048e-06
+    },
+    "namelist": "a006506f137ea758aad2060884e8df000a65e5b77c88271586cb0fa69cbc2b91",
+    "driver": "d63731c23eb5e137760f5ec205a2d438c238b731f87fbd449d2f86a0cddbb324",
+    "original_codes_count": 83,
+    "readback": {
+     "year": 159,
+     "weather": "d2c3480780d4120c4734b0b60457b068872381116cb48411d1172a3cc979e5da",
+     "sha256": "0b08a0e40ea2aa94981d0875d8b946d2c7d2826f44e6c860f858e5965c00b39e",
+     "checks": {
+      "divergence": 2.984944106e-18,
+      "vorticity": 6.593304461e-18,
+      "ts": 293.1532756,
+      "tas": 287.3671192,
+      "ps": 121648.2505,
+      "rain": 3.312211024,
+      "evap": 3.029853876,
+      "pw": 83.259779,
+      "t_low": 286.8012988
+     },
+     "source": "40eafedb6a9bbba14bca7138a579400c12964bc04b2e90f5040c6703a0dcac87",
+     "wind": "7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0",
+     "forcing": "4c1d322334299bd29a650b25c7d5362f17b78d11f5e4626bdde97af195e3609e"
+    }
+   },
+   {
+    "year": 160,
+    "seconds": 108.149408,
+    "raw": "ce7422848f01362616971df04deebaae5793fcee1a9e55e3c9752ee2b4cc578f",
+    "initial": "e939cbb6f286bea82de787566436a8df5fbe2eff5e64a4ce7e65358c461a4588",
+    "restart": "2c4ba8f712b5889ea81dcf7583b606f768a5ea4168952452a8f9efae1acd79d7",
+    "reference": "3e9f94b4a54502257479a58f49e4af08a89f1345c268e5a44f2cd866236b70eb",
+    "fields_match": true,
+    "diagnostic_max_abs": {
+     "21": 0.0008693117998,
+     "27": 0.000477309135,
+     "28": 0.0004841875925,
+     "40": 8.711267583e-07
+    },
+    "namelist": "a006506f137ea758aad2060884e8df000a65e5b77c88271586cb0fa69cbc2b91",
+    "driver": "d63731c23eb5e137760f5ec205a2d438c238b731f87fbd449d2f86a0cddbb324",
+    "original_codes_count": 83,
+    "readback": {
+     "year": 160,
+     "weather": "ce7422848f01362616971df04deebaae5793fcee1a9e55e3c9752ee2b4cc578f",
+     "sha256": "4793b9b14ab20d1b1e2ca19ea233109b32ac5aa53db27b0db618fb00020d688e",
+     "checks": {
+      "divergence": 3.06498872e-18,
+      "vorticity": 6.369687763e-18,
+      "ts": 293.1357862,
+      "tas": 287.4128381,
+      "ps": 121649.3154,
+      "rain": 3.596768027,
+      "evap": 2.95959226,
+      "pw": 83.75702575,
+      "t_low": 286.8503061
+     },
+     "source": "40eafedb6a9bbba14bca7138a579400c12964bc04b2e90f5040c6703a0dcac87",
+     "wind": "7e6bc2ccc4661bd2d9c44c02141860c075dd9cc293ea154b44bd3a1102891fd0",
+     "forcing": "4c1d322334299bd29a650b25c7d5362f17b78d11f5e4626bdde97af195e3609e"
+    }
+   }
+  ],
+  "verification": {
+   "case": "cm1-7662e7fed339e972",
+   "state": "complete",
+   "segments": 118,
+   "end_s": 10195200.0,
+   "wall_s": 3706.5,
+   "run_sha256": "73ad82423fc6f1e5db22e43a90f1887f9799cb46430aad84b540afc6e083022d",
+   "series_sha256": "5a495a372e1ccf33320477e9c3a20d6005dc4a5b7191d23696aaa4deb3adcb1b",
+   "verified_output_sizes": 2006,
+   "final_restart_sets_checked": 1,
+   "stats_sha256": "460c8e879a9709c68cb23cfbbc22b8aa726d02481dfc9549b3ed68e8b51d6af6",
+   "gas_counts_sha256": "4e0efebb45b33488a5bb3e0b12c453578ded359abe44db466201ddbbe78b2e44",
+   "groups_of_1024": 1418
+  },
+  "branch": {
+   "case": "cm1-7662e7fed339e972",
+   "case_sha256": "df05ab7e5c3f236b6014865bf663c6b694d6b9aed5fc2047b67356cc8655b4b0",
+   "continuation": "432b0ede48a83a6a8620daff88038b045462b7ea52686a13ccfbaca799f3c6d2",
+   "fork_at_s": 5097600.0,
+   "key": "7662e7fed339e972f2548a36af67a33fcf9fb81d965b27c928a891657df8b379",
+   "parent_build": "d7e0a5f7b2a742da3fe5f8916ab4e6fc840e5316ef3a80ddd477091395c85aa4",
+   "parent_case": "cm1-90e82196a7b0291a",
+   "parent_case_sha256": "f2468e06ee900fdd15f16afc341fb5d6632c51c8fbe29d3240b8f99aacf0117c",
+   "parent_exe": "1bcca8853fea396abd077edad650ca280c10fe49033fa4cf2719ff30cef382cf",
+   "parent_key": "90e82196a7b0291a2c706d838161e16b32858939f3f1211510ef14503b50ebed",
+   "parent_run_sha256": "e8be63ed74304ca54547eff5fbfa54306734b28c71b0efdf7ed5de209a919086",
+   "restart": {
+    "cm1rst_t000118_i.dat": {
+     "bytes": 1560,
+     "sha256": "120ae2ba80dc0bf1a747b6f7bfcdc53383e6a6de3c256729b0fee1924ade91f3"
+    },
+    "cm1rst_t000118_s.dat": {
+     "bytes": 13774848,
+     "sha256": "2df600efe13813d5352b490824011874af281304cbc80303f839e284cf78c8fc"
+    },
+    "cm1rst_t000118_u.dat": {
+     "bytes": 920832,
+     "sha256": "ef0ae906f8f8cc0cf4bc076e5b2cb08d7ca64f1545b33f12f998dab3a2584df8"
+    },
+    "cm1rst_t000118_v.dat": {
+     "bytes": 920832,
+     "sha256": "3d7d8ffc8db119a6563e527ec332cd6b4ada7d9b74f8b80247f4babb5424fcfb"
+    },
+    "cm1rst_t000118_w.dat": {
+     "bytes": 450560,
+     "sha256": "29f71d418b78acb998d3d83f8e49ec8a476d9a829effcf4af0780f4b85522166"
+    },
+    "cm1rst_t000118_x.dat": {
+     "bytes": 4120,
+     "sha256": "a1fda3c477ce94e8c0e541de8793a41fd284cb51ba5b2689ccad1d1dae42cad7"
+    }
+   },
+   "trial": {
+    "build_driver": "db66761a1ac99cbd396d42b7127cf30812f741b892bee8cc06c7f6e3a9cac713",
+    "inputs": "07bfca0f8dc0d7c2eed6fbc42d419cd7ea095dfd237f8e7e2e3c732ea98c4034",
+    "key": "70a86413c4b4a237af3eacce94fd73b5e280091a48ed2b88be8a16ed8522fb18",
+    "parent": "d7e0a5f7b2a742da3fe5f8916ab4e6fc840e5316ef3a80ddd477091395c85aa4",
+    "patch": {
+     "name": "study-gas-lower-limit.patch",
+     "sha256": "3287db5d3a0c6702e814524a9f1dae1a0c50229051d4c2cb3d83264cbfd999aa"
+    },
+    "seconds": 101.6,
+    "sha256": "949caeeab0c4d8df86ac3fcde9d5d63fb970c283992e82f13bc843522182f730",
+    "source": "b5af1d62cbcf10c7d7a7b51e1d846acf329dd9e3b4b83b22364fb40588a066e9"
+   }
+  },
+  "namelist_changes": {
+   "param0.nz": [
+    111,
+    109
+   ],
+   "param1.dz": [
+    1351.4,
+    1346.7
+   ],
+   "param12.tmn0": [
+    304.475,
+    293.175
+   ],
+   "param12.tsk0": [
+    304.475,
+    293.175
+   ],
+   "param3.brkup_rhor": [
+    1.1982,
+    1.2006
+   ],
+   "param3.brkup_rhoexp": [
+    0.681,
+    0.723
+   ],
+   "param3.zd": [
+    115500.5835,
+    116794.7122
+   ],
+   "param3.rain_selfcoll": [
+    2.9168,
+    2.9395
+   ],
+   "param3.wind_nudge_zmin": [
+    317.5,
+    299.8
+   ],
+   "param6.ztop": [
+    150000.7578,
+    146794.8637
+   ],
+   "param8.var14": [
+    94878.15612,
+    115901.7157
+   ],
+   "param8.var17": [
+    1158.665,
+    1236.12
+   ],
+   "param8.var15": [
+    131473.547,
+    146794.8637
+   ]
+  },
+  "forcing_sha256": "0bd9055efeac683dcc13f6d53b7435ce00f190cee2a84f4ad1dac125c36d3dae",
+  "study_sha256": "e1fe6d4494cfca2f17dd186ab110dd56d3a8a85a9112384493d257771ec3d8b7"
+ },
+ "energy": {
+  "global_sample": {
+   "interior": {
+    "top_solar_in": 384.749563,
+    "top_solar_reflected": 103.2451533,
+    "top_IR_out": 218.8013865,
+    "surface_solar_down": 189.092073,
+    "surface_solar_net": 178.0223918,
+    "surface_IR_net": -61.61166824,
+    "surface_reflected_fraction": 0.05854122277,
+    "clear_top_solar_in": 390.7597041,
+    "clear_top_solar_reflected": 84.03651509,
+    "clear_top_IR_out": 229.517858,
+    "clear_surface_solar_net": 196.8408212,
+    "clear_surface_IR_net": -73.40375108,
+    "total_cover": 0.7972063043,
+    "sensible_up": 31.61360914,
+    "latent_up": 86.80315907,
+    "surface_radiation": 116.4107236,
+    "residual_heat": -2.006044611,
+    "ice_fraction": 0.0
+   },
+   "complete": {
+    "top_solar_in": 393.5181864,
+    "top_solar_reflected": 105.5738004,
+    "top_IR_out": 218.7368635,
+    "surface_solar_down": 193.446506,
+    "surface_solar_net": 182.1421006,
+    "surface_IR_net": -61.67751668,
+    "surface_reflected_fraction": 0.05843685529,
+    "clear_top_solar_in": 399.8317341,
+    "clear_top_solar_reflected": 85.98354271,
+    "clear_top_IR_out": 229.4663244,
+    "clear_surface_solar_net": 201.5056855,
+    "clear_surface_IR_net": -73.30989562,
+    "total_cover": 0.7971410527,
+    "sensible_up": 31.618471,
+    "latent_up": 87.07255886,
+    "surface_radiation": 120.4645839,
+    "residual_heat": 1.773554025,
+    "ice_fraction": 0.0
+   },
+   "annual": [
+    {
+     "top_solar_in": 387.9534218,
+     "top_solar_reflected": 104.0775532,
+     "top_IR_out": 218.1614376,
+     "surface_solar_down": 190.9418122,
+     "surface_solar_net": 179.8177295,
+     "surface_IR_net": -61.21426751,
+     "surface_reflected_fraction": 0.05825901891,
+     "clear_top_solar_in": 391.3854474,
+     "clear_top_solar_reflected": 84.03747273,
+     "clear_top_IR_out": 228.8411161,
+     "clear_surface_solar_net": 197.1257091,
+     "clear_surface_IR_net": -73.32529316,
+     "total_cover": 0.8004987013,
+     "sensible_up": 31.49730559,
+     "latent_up": 86.96821212,
+     "surface_radiation": 118.603462,
+     "residual_heat": 0.1379442811,
+     "ice_fraction": 0.0
+    },
+    {
+     "top_solar_in": 383.3861088,
+     "top_solar_reflected": 102.7762214,
+     "top_IR_out": 218.3761344,
+     "surface_solar_down": 188.3769194,
+     "surface_solar_net": 177.3353926,
+     "surface_IR_net": -61.33210059,
+     "surface_reflected_fraction": 0.05861401112,
+     "clear_top_solar_in": 388.2332465,
+     "clear_top_solar_reflected": 83.6297832,
+     "clear_top_IR_out": 228.8036731,
+     "clear_surface_solar_net": 194.9114369,
+     "clear_surface_IR_net": -73.23802677,
+     "total_cover": 0.7955244704,
+     "sensible_up": 31.58478902,
+     "latent_up": 86.88323327,
+     "surface_radiation": 116.003292,
+     "residual_heat": -2.464730282,
+     "ice_fraction": 0.0
+    },
+    {
+     "top_solar_in": 382.1816037,
+     "top_solar_reflected": 102.1437826,
+     "top_IR_out": 219.2195241,
+     "surface_solar_down": 188.4346236,
+     "surface_solar_net": 177.3445735,
+     "surface_IR_net": -61.91073764,
+     "surface_reflected_fraction": 0.05885356855,
+     "clear_top_solar_in": 389.3128079,
+     "clear_top_solar_reflected": 83.83071432,
+     "clear_top_IR_out": 230.2899657,
+     "clear_surface_solar_net": 196.1297783,
+     "clear_surface_IR_net": -73.67463655,
+     "total_cover": 0.8053241493,
+     "sensible_up": 32.30180982,
+     "latent_up": 87.6974371,
+     "surface_radiation": 115.4338359,
+     "residual_heat": -4.565411016,
+     "ice_fraction": 0.0
+    },
+    {
+     "top_solar_in": 385.4771178,
+     "top_solar_reflected": 103.983056,
+     "top_IR_out": 219.4484501,
+     "surface_solar_down": 188.6149369,
+     "surface_solar_net": 177.5918717,
+     "surface_IR_net": -61.98956721,
+     "surface_reflected_fraction": 0.0584421644,
+     "clear_top_solar_in": 394.1073145,
+     "clear_top_solar_reflected": 84.64809009,
+     "clear_top_IR_out": 230.136677,
+     "clear_surface_solar_net": 199.1963606,
+     "clear_surface_IR_net": -73.37704785,
+     "total_cover": 0.7874778959,
+     "sensible_up": 31.07053212,
+     "latent_up": 85.66375381,
+     "surface_radiation": 115.6023045,
+     "residual_heat": -1.131981429,
+     "ice_fraction": 0.0
+    }
+   ],
+   "source": {
+    "files": {
+     "157": "4260e6b7d48b980f4684bc46902970a6e685aa58ceea662bdea9aa285ebf6cb2",
+     "158": "3e178f0a62cce4a4fd2bd5852723bc599bef1a9402cd9ba668e1b39e77f2339e",
+     "159": "d2c3480780d4120c4734b0b60457b068872381116cb48411d1172a3cc979e5da",
+     "160": "ce7422848f01362616971df04deebaae5793fcee1a9e55e3c9752ee2b4cc578f"
+    },
+    "sha256": "0360d468171d5ac09758b452f58bcf5ea080274d678866f2f0961a367a97e95f",
+    "reader": "eb018dc3c931fbd8cc6171a04693d1d763d71c796f63433edca3f28cb7e57e33",
+    "sources": {
+     "radmod.f90": "97117e177db4bdb03640eb59a3a08693408ff62992e376f4ba80dfd5acbe54e2",
+     "outmod.f90": "fb3881f805444df4631a0b659ee36ac4ba1b1114f7ec8f9a5c48192bbe36e0bc"
+    },
+    "pc": "3ceb39caa1986a1fe62ece7fc93fc3ab1485f137895843942f8578c4471c07ee",
+    "weights": [
+     0.1682445382,
+     0.1682445382,
+     0.1682445382,
+     0.1650887952,
+     0.1650887952,
+     0.1650887952
+    ],
+    "rows": [
+     17,
+     18
+    ],
+    "columns": [
+     54,
+     55,
+     56
+    ],
+    "years": [
+     157,
+     158,
+     159,
+     160
+    ],
+    "codes": [
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     146,
+     147,
+     164,
+     175,
+     176,
+     177,
+     178,
+     179,
+     182,
+     203,
+     204,
+     205,
+     210
+    ]
+   },
+   "layer_reader": "2d2c490d8e8f76ed162ec737792ff10315b28d065c5600b53606b8d632663cc8",
+   "layer_source": {
+    "outmod.f90": "fb3881f805444df4631a0b659ee36ac4ba1b1114f7ec8f9a5c48192bbe36e0bc",
+    "rainmod.f90": "f8462e2938c40275ccbb9f2fc84fe542c747587dd8727f53242abddfbcc48f6e",
+    "radmod.f90": "97117e177db4bdb03640eb59a3a08693408ff62992e376f4ba80dfd5acbe54e2"
+   },
+   "layer": {
+    "pressure_edges": [
+     0.0,
+     0.0766,
+     0.1616,
+     0.2601,
+     0.3736,
+     0.5,
+     0.6336,
+     0.7379,
+     0.7981,
+     0.8382,
+     0.8717,
+     0.9066,
+     0.941,
+     0.9666,
+     0.9883,
+     1.0
+    ],
+    "height_m": [
+     115901.7157,
+     85143.08067,
+     66798.89045,
+     51834.97779,
+     38784.16815,
+     27351.00226,
+     18536.81104,
+     13122.33854,
+     10041.43568,
+     7873.747525,
+     5925.560779,
+     4013.880577,
+     2404.860795,
+     1163.393688,
+     299.8158808
+    ],
+    "cover": [
+     0.2138471488,
+     0.4548026207,
+     0.2357130592,
+     0.09243177052,
+     0.06048102659,
+     0.03338663449,
+     0.02699519871,
+     0.01003520907,
+     0.01914105532,
+     0.02693224017,
+     0.1052374074,
+     0.1917031891,
+     0.02782969941,
+     0.001018627212,
+     0.0005765143645
+    ],
+    "nominal_full_cloud_g_m2": [
+     0.04057778283,
+     0.1967768158,
+     0.5149770378,
+     0.8366023263,
+     1.763661297,
+     3.037308454,
+     3.911974275,
+     1.695545067,
+     1.882828557,
+     2.574740535,
+     9.482001299,
+     13.91771851,
+     3.894818544,
+     0.2617051887,
+     0.0887108747
+    ],
+    "product_of_interval_means_g_m2": [
+     0.0110012082,
+     0.1082418332,
+     0.205942039,
+     0.2914922225,
+     0.5553590505,
+     0.7152853977,
+     0.8099843473,
+     0.1808975563,
+     0.3023323888,
+     0.3905812468,
+     2.842186443,
+     7.254709586,
+     0.6643010785,
+     0.004284020285,
+     0.00125974949
+    ],
+    "top_three_full_g_m2": 0.7523316364,
+    "top_three_product_g_m2": 0.3251850804,
+    "column_full_g_m2": 44.09994656,
+    "column_product_g_m2": 14.33785817
+   }
+  },
+  "cm1_reference": {
+   "day1": {
+    "top_solar_in": 364.3821613,
+    "top_solar_reflected": 129.9863941,
+    "top_IR_out": 177.5873798,
+    "surface_solar_down": 147.2478208,
+    "surface_solar_net": 135.4679955,
+    "surface_IR_net": -12.14909596,
+    "surface_reflected_fraction": 0.0799999979,
+    "clear_top_solar_in": 364.3821613,
+    "clear_top_solar_reflected": 89.74632893,
+    "clear_top_IR_out": 212.582947,
+    "clear_surface_solar_net": 162.0868386,
+    "clear_surface_IR_net": -12.22605392,
+    "ice_columns": 0.3305291645,
+    "liquid_columns": 0.2222134865,
+    "sensible_up": 4.052288625,
+    "latent_up": 69.54522207,
+    "surface_radiation": 123.3188995,
+    "residual_heat": 49.72138883,
+    "cloud_ice_path_g_m2": 17.3496597,
+    "cloud_liquid_path_g_m2": 23.78132954,
+    "nominal_top_three_ice_g_m2": 17.21729935,
+    "top_three_liquid_g_m2": 0.0,
+    "alternative_ice_path_g_m2": 17.35002266
+   },
+   "day2": {
+    "top_solar_in": 364.4073492,
+    "top_solar_reflected": 142.0791966,
+    "top_IR_out": 167.2587768,
+    "surface_solar_down": 137.9735096,
+    "surface_solar_net": 126.935629,
+    "surface_IR_net": -12.40127563,
+    "surface_reflected_fraction": 0.07999999875,
+    "clear_top_solar_in": 364.4073492,
+    "clear_top_solar_reflected": 89.81156245,
+    "clear_top_IR_out": 211.5209203,
+    "clear_surface_solar_net": 161.7714544,
+    "clear_surface_IR_net": -12.46497306,
+    "ice_columns": 0.3975354211,
+    "liquid_columns": 0.1813592426,
+    "sensible_up": 4.508396864,
+    "latent_up": 70.18335827,
+    "surface_radiation": 114.5343534,
+    "residual_heat": 39.84259827,
+    "cloud_ice_path_g_m2": 35.96784265,
+    "cloud_liquid_path_g_m2": 24.09301759,
+    "nominal_top_three_ice_g_m2": 33.60470723,
+    "top_three_liquid_g_m2": 0.0,
+    "alternative_ice_path_g_m2": 35.9705543
+   },
+   "day3": {
+    "top_solar_in": 364.4171151,
+    "top_solar_reflected": 152.364038,
+    "top_IR_out": 162.76085,
+    "surface_solar_down": 131.3339494,
+    "surface_solar_net": 120.8272336,
+    "surface_IR_net": -13.84598696,
+    "surface_reflected_fraction": 0.07999999838,
+    "clear_top_solar_in": 364.4171151,
+    "clear_top_solar_reflected": 90.00670754,
+    "clear_top_IR_out": 212.5654243,
+    "clear_surface_solar_net": 162.6024648,
+    "clear_surface_IR_net": -13.95113011,
+    "ice_columns": 0.3558328919,
+    "liquid_columns": 0.2001953125,
+    "sensible_up": 5.162395081,
+    "latent_up": 72.20772399,
+    "surface_radiation": 106.9812467,
+    "residual_heat": 29.61112758,
+    "cloud_ice_path_g_m2": 53.82368858,
+    "cloud_liquid_path_g_m2": 32.39448086,
+    "nominal_top_three_ice_g_m2": 49.2806707,
+    "top_three_liquid_g_m2": 0.0,
+    "alternative_ice_path_g_m2": 53.82853369
+   },
+   "day4": {
+    "top_solar_in": 364.4114982,
+    "top_solar_reflected": 155.3418727,
+    "top_IR_out": 160.6195197,
+    "surface_solar_down": 130.3178566,
+    "surface_solar_net": 119.8924284,
+    "surface_IR_net": -15.21515319,
+    "surface_reflected_fraction": 0.07999999759,
+    "clear_top_solar_in": 364.4114982,
+    "clear_top_solar_reflected": 90.15482029,
+    "clear_top_IR_out": 212.7264318,
+    "clear_surface_solar_net": 163.7229669,
+    "clear_surface_IR_net": -15.34521213,
+    "ice_columns": 0.3691240731,
+    "liquid_columns": 0.175425384,
+    "sensible_up": 5.588519738,
+    "latent_up": 76.01930392,
+    "surface_radiation": 104.6772752,
+    "residual_heat": 23.06945153,
+    "cloud_ice_path_g_m2": 59.7628082,
+    "cloud_liquid_path_g_m2": 32.49950084,
+    "nominal_top_three_ice_g_m2": 54.5394151,
+    "top_three_liquid_g_m2": 0.0,
+    "alternative_ice_path_g_m2": 59.76750724
+   },
+   "combined": {
+    "top_solar_in": 364.4143066,
+    "top_solar_reflected": 153.8529554,
+    "top_IR_out": 161.6901849,
+    "surface_solar_down": 130.825903,
+    "surface_solar_net": 120.359831,
+    "surface_IR_net": -14.53057008,
+    "surface_reflected_fraction": 0.07999999798,
+    "clear_top_solar_in": 364.4143066,
+    "clear_top_solar_reflected": 90.08076392,
+    "clear_top_IR_out": 212.6459281,
+    "clear_surface_solar_net": 163.1627158,
+    "clear_surface_IR_net": -14.64817112,
+    "ice_columns": 0.3624784825,
+    "liquid_columns": 0.1878103483,
+    "sensible_up": 5.37545741,
+    "latent_up": 74.11351395,
+    "surface_radiation": 105.8292609,
+    "residual_heat": 26.34028956,
+    "cloud_ice_path_g_m2": 56.79324839,
+    "cloud_liquid_path_g_m2": 32.44699085,
+    "nominal_top_three_ice_g_m2": 51.9100429,
+    "top_three_liquid_g_m2": 0.0,
+    "alternative_ice_path_g_m2": 56.79802047,
+    "ice_by_pressure_g_m2": [
+     1.19127347,
+     13.27561036,
+     37.44315907,
+     3.943608745,
+     0.7968921559,
+     0.1427040082,
+     5.812387747e-07,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "liquid_by_pressure_g_m2": [
+     0.0,
+     0.0,
+     0.0,
+     0.01185556133,
+     1.523350989,
+     23.09951497,
+     3.74913218,
+     3.359937768,
+     0.7026511751,
+     0.0005124889363,
+     1.454296379e-05,
+     1.039871773e-05,
+     5.736807105e-06,
+     3.511339914e-06,
+     1.530086007e-06
+    ],
+    "cover_interpolated_to_layer_centres": [
+     0.9820300021,
+     0.1764429706,
+     0.2807482952,
+     0.2578408926,
+     0.5767634033,
+     0.4016677689,
+     0.003626331049,
+     0.00467115914,
+     0.001364071801,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "height_at_cut_km": 63.22114635,
+    "height_60_100_ice_g_m2": 52.00699654
+   }
+  },
+  "cm1_updated": {
+   "day1": {
+    "top_solar_in": 388.7405053,
+    "top_solar_reflected": 214.5411521,
+    "top_IR_out": 56.24491645,
+    "surface_solar_down": 111.6056111,
+    "surface_solar_net": 102.6771624,
+    "surface_IR_net": -53.67703363,
+    "surface_reflected_fraction": 0.07999999808,
+    "clear_top_solar_in": 388.7405053,
+    "clear_top_solar_reflected": 99.21803903,
+    "clear_top_IR_out": 211.1184072,
+    "clear_surface_solar_net": 194.9819048,
+    "clear_surface_IR_net": -59.8351809,
+    "ice_columns": 0.9947902873,
+    "liquid_columns": 0.1924241923,
+    "sensible_up": 25.85976204,
+    "latent_up": 72.38210981,
+    "surface_radiation": 49.00012881,
+    "residual_heat": -49.24174303,
+    "cloud_ice_path_g_m2": 144.841649,
+    "cloud_liquid_path_g_m2": 49.30403804,
+    "nominal_top_three_ice_g_m2": 118.2303349,
+    "top_three_liquid_g_m2": 0.0,
+    "alternative_ice_path_g_m2": 144.8483287
+   },
+   "day2": {
+    "top_solar_in": 388.7674086,
+    "top_solar_reflected": 224.9093744,
+    "top_IR_out": 65.48629067,
+    "surface_solar_down": 102.6830959,
+    "surface_solar_net": 94.46844844,
+    "surface_IR_net": -54.90176107,
+    "surface_reflected_fraction": 0.07999999795,
+    "clear_top_solar_in": 388.7674086,
+    "clear_top_solar_reflected": 99.50752647,
+    "clear_top_IR_out": 215.3003102,
+    "clear_surface_solar_net": 195.9674769,
+    "clear_surface_IR_net": -61.38031678,
+    "ice_columns": 1.0,
+    "liquid_columns": 0.2073291843,
+    "sensible_up": 26.55106744,
+    "latent_up": 76.12207671,
+    "surface_radiation": 39.56668737,
+    "residual_heat": -63.10645678,
+    "cloud_ice_path_g_m2": 126.5157087,
+    "cloud_liquid_path_g_m2": 57.40813676,
+    "nominal_top_three_ice_g_m2": 101.9282438,
+    "top_three_liquid_g_m2": 0.0,
+    "alternative_ice_path_g_m2": 126.5214006
+   },
+   "day3": {
+    "top_solar_in": 388.7778158,
+    "top_solar_reflected": 211.3607734,
+    "top_IR_out": 75.5352108,
+    "surface_solar_down": 115.0545479,
+    "surface_solar_net": 105.8501842,
+    "surface_IR_net": -55.21451064,
+    "surface_reflected_fraction": 0.07999999876,
+    "clear_top_solar_in": 388.7778158,
+    "clear_top_solar_reflected": 99.55209682,
+    "clear_top_IR_out": 215.418878,
+    "clear_surface_solar_net": 196.1538832,
+    "clear_surface_IR_net": -61.65911309,
+    "ice_columns": 0.9381662142,
+    "liquid_columns": 0.203658799,
+    "sensible_up": 26.42272684,
+    "latent_up": 75.68755267,
+    "surface_radiation": 50.6356736,
+    "residual_heat": -51.47460591,
+    "cloud_ice_path_g_m2": 135.3869716,
+    "cloud_liquid_path_g_m2": 55.68655085,
+    "nominal_top_three_ice_g_m2": 108.0466584,
+    "top_three_liquid_g_m2": 0.0,
+    "alternative_ice_path_g_m2": 135.392926
+   },
+   "day4": {
+    "top_solar_in": 388.7718217,
+    "top_solar_reflected": 214.6901412,
+    "top_IR_out": 73.75705182,
+    "surface_solar_down": 111.8503428,
+    "surface_solar_net": 102.9023156,
+    "surface_IR_net": -55.21759499,
+    "surface_reflected_fraction": 0.07999999803,
+    "clear_top_solar_in": 388.7718217,
+    "clear_top_solar_reflected": 99.5496661,
+    "clear_top_IR_out": 215.4628094,
+    "clear_surface_solar_net": 196.1524467,
+    "clear_surface_IR_net": -61.64401271,
+    "ice_columns": 0.9999462063,
+    "liquid_columns": 0.2037498345,
+    "sensible_up": 26.50841971,
+    "latent_up": 75.88809722,
+    "surface_radiation": 47.68472063,
+    "residual_heat": -54.7117963,
+    "cloud_ice_path_g_m2": 131.5670542,
+    "cloud_liquid_path_g_m2": 57.46838142,
+    "nominal_top_three_ice_g_m2": 104.186936,
+    "top_three_liquid_g_m2": 0.0,
+    "alternative_ice_path_g_m2": 131.5718568
+   },
+   "combined": {
+    "top_solar_in": 388.7748187,
+    "top_solar_reflected": 213.0254573,
+    "top_IR_out": 74.64613131,
+    "surface_solar_down": 113.4524454,
+    "surface_solar_net": 104.3762499,
+    "surface_IR_net": -55.21605282,
+    "surface_reflected_fraction": 0.0799999984,
+    "clear_top_solar_in": 388.7748187,
+    "clear_top_solar_reflected": 99.55088146,
+    "clear_top_IR_out": 215.4408437,
+    "clear_surface_solar_net": 196.153165,
+    "clear_surface_IR_net": -61.6515629,
+    "ice_columns": 0.9690562103,
+    "liquid_columns": 0.2037043167,
+    "sensible_up": 26.46557327,
+    "latent_up": 75.78782494,
+    "surface_radiation": 49.16019711,
+    "residual_heat": -53.0932011,
+    "cloud_ice_path_g_m2": 133.4770129,
+    "cloud_liquid_path_g_m2": 56.57746613,
+    "nominal_top_three_ice_g_m2": 106.1167972,
+    "top_three_liquid_g_m2": 0.0,
+    "alternative_ice_path_g_m2": 133.4823914,
+    "ice_by_pressure_g_m2": [
+     0.8381059289,
+     37.25068609,
+     68.02800518,
+     24.19003251,
+     2.412590562,
+     0.6662547062,
+     0.08450808717,
+     0.006733628183,
+     9.623096291e-05,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "liquid_by_pressure_g_m2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1103825461,
+     4.551148674,
+     9.45182459,
+     10.055669,
+     10.61279352,
+     7.095640825,
+     12.22778722,
+     2.461705984,
+     0.01035134769,
+     0.0001330851649,
+     2.933793059e-05
+    ],
+    "cover_interpolated_to_layer_centres": [
+     0.7613998399,
+     0.9465277869,
+     0.6334256841,
+     0.3360003884,
+     0.2078699832,
+     0.1774437592,
+     0.1508186683,
+     0.1438754319,
+     0.1269990193,
+     0.02577049951,
+     0.05250737347,
+     0.01446172167,
+     2.996783711e-05,
+     0.0,
+     0.0
+    ],
+    "height_at_cut_km": 58.84307918,
+    "height_60_100_ice_g_m2": 97.24269288
+   }
+  },
+  "diagnostic": {
+   "global": {
+    "surface_cloud_SW": -18.8184294,
+    "surface_cloud_IR": 11.79208285,
+    "atmosphere_absorption_SW": 103.4820179,
+    "cloud_effect_outgoing_IR": -10.71647143,
+    "surface_SW_per_incident": 0.4626968006,
+    "clear_surface_SW_per_incident": 0.5037387919,
+    "difference_per_incident": -0.04104199125
+   },
+   "global_120": {
+    "surface_cloud_SW": -19.36358498,
+    "surface_cloud_IR": 11.63237895,
+    "atmosphere_absorption_SW": 105.8022855,
+    "cloud_effect_outgoing_IR": -10.72946088,
+    "surface_SW_per_incident": 0.4628556109,
+    "clear_surface_SW_per_incident": 0.5039762189,
+    "difference_per_incident": -0.04112060809
+   },
+   "storm": {
+    "surface_cloud_SW": -91.77691502,
+    "surface_cloud_IR": 6.435510086,
+    "atmosphere_absorption_SW": 71.37311146,
+    "cloud_effect_outgoing_IR": -140.7947124,
+    "surface_SW_per_incident": 0.2684748212,
+    "clear_surface_SW_per_incident": 0.5045418466,
+    "difference_per_incident": -0.2360670254
+   },
+   "old_storm": {
+    "surface_cloud_SW": -42.80288484,
+    "surface_cloud_IR": 0.117601039,
+    "atmosphere_absorption_SW": 90.20152027,
+    "cloud_effect_outgoing_IR": -50.95574322,
+    "surface_SW_per_incident": 0.3302829467,
+    "clear_surface_SW_per_incident": 0.4477395999,
+    "difference_per_incident": -0.1174566532
+   }
+  },
+  "definitions": "Fluxes in W/m2. Solar and infrared surface net fluxes are positive down. Residual heat subtracts sensible and latent losses from net radiation, with 2500800 J/kg for the CM1 latent conversion. Global clear-sky diagnostics are snapshots and all-sky fluxes are interval means. Layer paths use 15 global sigma layers, surface pressure fixed to its site mean in the global estimate, CM1 domain means with fractional layers. Ordinary cloud only, excluding precipitating particles.",
+  "previous_global": {
+   "top_solar_in": 367.2180512,
+   "top_solar_reflected": 145.1907578,
+   "top_IR_out": 159.980028,
+   "surface_solar_net": 117.5259447,
+   "surface_IR_net": -12.06032194,
+   "surface_radiation": 105.4656228,
+   "clear_surface_solar_net": 164.9599908,
+   "clear_surface_IR_net": -12.15337956,
+   "clear_top_IR_out": 225.0570941,
+   "surface_cloud_SW": -47.43404609,
+   "total_cover": 0.4344254271,
+   "sensible_up": 7.236638384,
+   "latent_up": 98.32123269,
+   "residual_heat": -0.09224827162
+  }
+ },
+ "numerical_trial": {
+  "trace": {
+   "step": 66380,
+   "layer": 109,
+   "height_km": 145.794861,
+   "point": 11,
+   "band": 17,
+   "zenith_cosine": 0.180818692,
+   "gas": -1.04868877e-05,
+   "rayleigh": 1.24784901e-06,
+   "cloud_depth": 1.88819795e-05,
+   "cloud_albedo": 0.481908143,
+   "cloud_asymmetry": 0.570476115,
+   "total_depth": 9.64294122e-06,
+   "albedo": 1.07303655,
+   "asymmetry": 0.501678169,
+   "radicand": -0.09582442841,
+   "bounded_depth": 2.012982851e-05,
+   "bounded_albedo": 0.5140246814,
+   "bounded_radicand": 1.318135367
+  },
+  "overlap": {
+   "hours": [
+    1419,
+    1437
+   ],
+   "interval_h": 3,
+   "n": 7,
+   "values": {
+    "surface_solar_down": {
+     "before": 30.80156517,
+     "bounded": 30.79746417,
+     "delta": -0.004101003919,
+     "max_abs": 0.04133224487
+    },
+    "surface_solar_net": {
+     "before": 28.33744004,
+     "bounded": 28.33366707,
+     "delta": -0.003772961242,
+     "max_abs": 0.03802585602
+    },
+    "top_K": {
+     "before": 111.1210262,
+     "bounded": 111.1210927,
+     "delta": 6.648472377e-05,
+     "max_abs": 0.0001220703125
+    },
+    "t40_K": {
+     "before": 237.2100444,
+     "bounded": 237.2100468,
+     "delta": 2.403995463e-06,
+     "max_abs": 1.368960983e-05
+    },
+    "t60_K": {
+     "before": 206.2909878,
+     "bounded": 206.2909828,
+     "delta": -5.031823954e-06,
+     "max_abs": 1.525878906e-05
+    },
+    "rain_rate": {
+     "before": 9.575113149e-07,
+     "bounded": 9.499789375e-07,
+     "delta": -7.5323774e-09,
+     "max_abs": 3.662792569e-08
+    },
+    "evaporation": {
+     "before": 2.445065179,
+     "bounded": 2.445239426,
+     "delta": 0.000174246296,
+     "max_abs": 0.0004406785592
+    }
+   }
+  },
+  "sha256": {
+   "first_failure": "940b2b31e691e3917aef5c6d61aa81751604d56ffc2ff9090f81acc65aa70590",
+   "pre_failure_hour_1437": "366af186fb5da76cb96d47a0ee559dde8014f919c48acb3a50377e79a1ebe041",
+   "backtrace": "5d4a4364ff5f4ff6cb0c66e43e09ac18b13893e0fc8b19381be3e72f09a08c19",
+   "optics": "224819a69b7a6995843456175273cc934c45fea5eb28e863626fb3ccdb8c0c2e",
+   "first_recovered_segment": "42154aad0aa1835986d49f1ae9cae12187472d575dcd83ad82032b9bc7917718"
+  },
+  "counts": {
+   "groups": 1418,
+   "calls": 1452032,
+   "calls_negative": 1452032,
+   "segments_with_calls": 31,
+   "layer_point_samples": 17889034240,
+   "lower_limits": 23759429,
+   "min_tau": -0.00207975996,
+   "first_layer": 101,
+   "lowest_km": 129.794785,
+   "sampled_top_K": [
+    110.385147,
+    112.047012
+   ],
+   "layer109_fraction_outside_temperature_weights": 1.0,
+   "first_sample_weights": [
+    2.2942698,
+    -1.96667933,
+    4.83830166,
+    -4.16589212
+   ],
+   "first_sample_indices": [
+    1,
+    1
+   ]
+  }
+ },
+ "full_light_settings": {
+  "model": "ExoPlaSim T21, 64 x 32, 15 layers, eight ranks, 1800 s step, 120 records of 143 steps per model year",
+  "incident_W_m2": 1236.120178,
+  "sunlight_scale": 1,
+  "co2_ppm": 400,
+  "ice_path_factor": 1,
+  "ice_radius_factor": 1,
+  "bare_land_reflectance": 0.2,
+  "mixed_ocean_m": 50,
+  "lowest_pressure_ratio": 0.9941500127,
+  "baseline": "nofactors_dyn",
+  "phase_size": "split",
+  "phase_size_and_amount": "revised",
+  "control_equal_arrays": 34,
+  "control_year": 11,
+  "year10_restart_sha256": "00e623f65a41c2dd0e1c2a562fb26b9113eb82267a878a7f8da64449888a70c5",
+  "window_years": 20,
+  "limits_per_year": {
+   "absolute_surface_K": 0.005,
+   "absolute_net_W_m2": 0.02
+  },
+  "common_years": [
+   31,
+   160
+  ]
+ },
+ "before": {
+  "record": {
+   "case": "cm1-67cc0c6294e8822e",
+   "adjustment_executable": "1bcca8853fea396abd077edad650ca280c10fe49033fa4cf2719ff30cef382cf",
+   "day_length_s": 2551443.0,
+   "reference_low_m": 317.5,
+   "records": 945,
+   "diagnostics_sha256_series": "b131a8e120c01cb5144e8c828f9ffdf977d104f04cb4d0acde74232aa7acb733",
+   "weather_files": {
+    "inputs/moon_topography.sra": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626",
+    "model/MOST.00010.nc": "6674af8732dac51324e9257139e9883d2a3b6f75b53b29ff4ab94cbcedded9ef",
+    "model/MOST.00011.nc": "47b1c5f345430efdc7c4b86b480440637a4b7c3771d40ebb699320ce413ca835",
+    "model/MOST.00012.nc": "54c34f87e9ba1111ad5aa0cf328af2e01b9a4c96773079715f4f7c7d9fb7b78b",
+    "model/MOST.00013.nc": "c6d46d4d0c6b54a66c7c1c4f15be582d7deea17b77e9d3caecec0dca9d2244ea",
+    "model/MOST.00014.nc": "fd55e3a17fdc98a3cf43ce0dfd19183c94c70fa2d08156821f6d801a5e3ce25d",
+    "model/MOST.00015.nc": "562548550eb1a86b54c96a97e57b0e572f9cb0b70978e0e445768df1133a5b32",
+    "model/MOST.00016.nc": "223c01f9f3a8a2b2ed27fd91c21b7f904b1ef7ca9601d92526c423c7be56a088",
+    "model/MOST.00017.nc": "0fc88bae0aa65d600e0034751c0975fd189ed1c8d34030ae4bff79b557b358f5",
+    "model/MOST.00018.nc": "daf02b5f67fdc5b096043f8c624188ff74700233c708ceb9f0eab2df297e6843",
+    "model/MOST.00019.nc": "13dfa27dfad64e2f79e81b6200be366e22f1c546e9d32ed42043520c7b567998",
+    "model/MOST.00020.nc": "84cb8cff47560c27d812d774a0e29bd72d0e9597e41f40fb2edbcbd926729c5d",
+    "model/MOST.00021.nc": "8bfe56dd5170751ea004a1470108560eb9194c3767c2d1b3efb3292092b89d81",
+    "model/MOST.00022.nc": "72c3bfd97d6ea6a68770e098a045a2d8b6f56b362622371fdaa7d5b353106625",
+    "model/MOST.00023.nc": "0a4cf293a2e972dad098e2c1ddca8638c91a7e6400cfc90873d4430c24984f9e",
+    "model/MOST.00024.nc": "a41e4418c16581f1f78f23c39be63307078f330f4f9b50883ff9e3a6db6c2c1c",
+    "model/MOST.00025.nc": "68f776575209c18221bde8e2b84b7654cc6304fe7ea3ce7897c54a479d10a2e2",
+    "model/MOST.00026.nc": "61c1eb146c7d212c902f3269d15ca756557ea2b69da59354a4a43dc90d078235",
+    "model/MOST.00027.nc": "0b7839f68358b055032f0504229c06f3923bb9ffb58817785335439e2bc43b93",
+    "model/MOST.00028.nc": "eb295c0b9a1f9d77ea2fb79c2bbba6a4abcb2159df38dbd500ff591a83086adc",
+    "model/MOST.00029.nc": "1e92fff35f137a19fde513337a60a4d3f7fffecc9ea6888c9dda2911fcfa92b3",
+    "model/MOST.00030.nc": "6ab6abc63a2dfd2dc4b630a0a02c19b01f437990ae057f1959d34b3ba6dfb1a8",
+    "model/MOST.00031.nc": "e601af192377688d77b255d079e0fb58f782cbcf40daf4879ee0f24d83e23dcc",
+    "model/MOST.00032.nc": "96111b879ea161bebeeaaf4269a607e9d682f2f39d761f80de96fa0959a9fd49",
+    "model/MOST.00033.nc": "1031bc37d7b83fee9868b34abb168540a56fb0679bf401213964293bc6d18629",
+    "model/MOST.00034.nc": "9db44ef0e8e6eb3f819558d92c0ec476a9a331a90f6b6901101a9d07a1d12fde",
+    "model/MOST.00035.nc": "d4a231123087ab3c8ca78cf0fe4adca1e923ba810f8da6d6661a4770c28cda66",
+    "model/MOST.00036.nc": "4cd23fbbc34e3cea6a023878aec6cef5fdc25ca305f558d4c959291298ba858e",
+    "model/MOST.00037.nc": "2d15a2a882113b2f9ec1dd98c264374168485a5dde0d1b55cd1312d8478a4482",
+    "model/MOST.00038.nc": "e569a39c603cba1a6884e9fec066b841c582d11622cb1278ef2ad7dd2812c3ab",
+    "model/MOST.00039.nc": "3a87dd7e6cb0878fa494abbfba3f885e0a9f3365e2446f7ba2884479c46060f5",
+    "model/MOST.00040.nc": "ac8ed9bbfca22bba7b852de4180612021e94f8cd194128b204cfac56dba809a1",
+    "model/MOST.00041.nc": "da0c29f8003874aae382efe75777569fa22a224333f864fd39ec66bfbf38d674",
+    "model/MOST.00042.nc": "40dc563c0ba96e4067c8355f322a5693db918ab6d88cd25d3e845dcef022e54d",
+    "model/MOST.00043.nc": "455100d1d63610698e11590e2999e9ee2d171bd4497decab0c2284c3637b302e",
+    "model/MOST.00044.nc": "f6c90b8fa287ddb091a7035829a89d43c2faec054994ba88173f0e7600f2bdc2",
+    "model/MOST.00045.nc": "9e21be6501c1a8c612e6988bfcebbd5f5495ee84a10dbdd78e350053a6c43f33",
+    "model/MOST.00046.nc": "39dffbcd978ead7eea383f00bcbf9fe2881f8d71489efb721ff14a59a2004037",
+    "model/MOST.00047.nc": "694cf2a43efb7b736ebe9745e29aeacfdd01a8ebd076e3d9ce0098df99f0fabd",
+    "model/MOST.00048.nc": "fe869676592b7f538e389bb93f92b5c3a89b2a9a3f0ab0224a3c143a986fdfb4",
+    "model/MOST.00049.nc": "7fbce72f0310ca51f08b946debd2bd2e2f6885b29f0a34956deb0ef26bfe995b",
+    "model/landmod_namelist": "2351e42beaa53ae3da8b5c66a4ef27c35f0b0696b20a70a960a05ca79edfb22b",
+    "model/planet_namelist": "74df1698aa457fdcfb26f20b96fa52bb9ee26495b927c92f360d623c61f5a3fc",
+    "model/plasim_namelist": "c7384989a4c49ef4c34061c6f59d73850aef4ab877e859f5301b8ff24462c7b0"
+   },
+   "build": "d7e0a5f7b2a742da3fe5f8916ab4e6fc840e5316ef3a80ddd477091395c85aa4",
+   "executable": "1bcca8853fea396abd077edad650ca280c10fe49033fa4cf2719ff30cef382cf",
+   "inputs": {
+    "run.json": "47500617425f27315e7a07e2fbcb9a388ace5182dd9417bc13c130a4fe0c3e50",
+    "cm1out_stats.ctl": "ce4e30eefbf60d611842bca6538866daeb243cc5f56b7ed523cff900e52039a8",
+    "cm1out_stats.dat": "eab3f082ae1a11e3d15f3ec85bc65746a28ac88daef4dab4a7b7330faee8e279",
+    "lab_inflow_rate.txt": "adab9e3dd22dad5de4249a5eed1ee6ebfdee37353cda7f7c859836b251031c03",
+    "input_grid_z": "1d72c954b0688f83a04b8756a3a34a0ed6851d4b6f4a776a57ce0ee1bcc27723",
+    "terluna_lsadv.txt": "6572411962572a6d3b0c4bac223c76c2b9b28f056cfa40c425ece17255243e16",
+    "terluna_wls.txt": "d289f28b7530e7da33bb04ce077ed559b5d03ebb543ef43c030f93947c8fc5b9",
+    "namelist.template": "0e6844624153720a85e977d886cc8744b3e2e123a9391d09339ff30eb71501f5",
+    "namelist.input": "519081ce9c52c359d8649c6a35edaaba90ef9b2c8e35dfb5f3ab4261e66644cc"
+   },
+   "case_sha256": "6eac9e9ae282f6be8eee6c59b68c824f40f2ee6ccf58846066192ffda6657e21",
+   "driver_sha256": "92f2fdece888b35dc9a76474e4d908ab01e1a891863ca1a4362b54c8ff2ec4af",
+   "start": "2026-11-30T20:04:52+00:00",
+   "end": "2026-11-30T22:50:29+00:00",
+   "seconds": 9931.8,
+   "threads": [
+    4
+   ],
+   "physics": {
+    "gust_over_water": "beljaars",
+    "microphysics": "morrison",
+    "pbl": "cm1-simple",
+    "pbl_per_mass": true,
+    "radiation": "rrtmg",
+    "rain_fall_law": "world",
+    "rain_size_limits": "capillary",
+    "sun_declination": "from-season",
+    "surface_layer": "mm5",
+    "twilight": "none",
+    "warm_rain_rates": "earth"
+   },
+   "global_settings": {
+    "gas_constant_j_kg_k": 288.3767209,
+    "gravity_m_s2": 1.624218877,
+    "heat_capacity_j_kg_k": 1008.310213,
+    "latent_heat_j_kg": 2500800.0,
+    "radius_m": 1737459.995,
+    "record_s": 257400.0,
+    "solar_day_s": 2551442.976,
+    "vapour_gas_constant_j_kg_k": 461.51
+   },
+   "site": {
+    "half_lat_deg": 5.6,
+    "half_lon_deg": 8.5,
+    "lat_deg": -9.24,
+    "lon_deg": -52.01,
+    "surface": "sea"
+   },
+   "cells": [
+    [
+     -8.306702614,
+     303.75
+    ],
+    [
+     -8.306702614,
+     309.375
+    ],
+    [
+     -8.306702614,
+     315.0
+    ],
+    [
+     -13.84448338,
+     303.75
+    ],
+    [
+     -13.84448338,
+     309.375
+    ],
+    [
+     -13.84448338,
+     315.0
+    ]
+   ],
+   "years": [
+    10,
+    49
+   ],
+   "forcing_summary": {
+    "circulation_heating_theta_k_day": [
+     -0.2919993828,
+     -0.05248536827,
+     -0.05269117698,
+     -0.0475153112,
+     -0.05965272098,
+     -0.1012084718,
+     -0.008849314612,
+     0.06981648215,
+     0.142085728,
+     0.2725579747,
+     0.3009487221,
+     0.1753757625,
+     0.1841174137,
+     -0.1351608026,
+     -0.6675767158
+    ],
+    "circulation_moistening_g_kg_day": [
+     1.135537576e-05,
+     -0.001836963683,
+     0.02184562702,
+     0.02194822456,
+     0.004141150365,
+     0.00836905371,
+     -0.004237492272,
+     -0.008575505009,
+     0.0330703997,
+     0.03641289278,
+     0.04615331455,
+     0.09736223709,
+     -0.3014865672,
+     -1.218599171,
+     -0.3711470328
+    ],
+    "column_heating_w_m2": {
+     "physics": 8.05469022,
+     "rain_latent": 42.43860161
+    },
+    "column_vapour_mm_day": {
+     "exact": -1.930557661,
+     "exact_by_hour": [
+      -1.894932085,
+      -2.605761392,
+      -3.486947733,
+      -4.421852269,
+      -5.266442807,
+      -5.913380734,
+      -6.343762401,
+      -6.63365501,
+      -6.904162014,
+      -7.233880414,
+      -7.576160498,
+      -7.727785964,
+      -7.376602447,
+      -6.220498194,
+      -4.114552933,
+      -1.183989225,
+      2.151954494,
+      5.267413825,
+      7.505839078,
+      8.383753956,
+      7.747191037,
+      5.821728925,
+      3.137372931,
+      0.3573839798,
+      -1.924334673,
+      -3.343948845,
+      -3.83392357,
+      -3.582559956,
+      -2.916739701,
+      -2.163899093,
+      -1.549553439,
+      -1.163236482,
+      -0.990950755,
+      -0.982793029,
+      -1.113330386,
+      -1.403077981
+     ],
+     "from_snapshots": -1.857479729,
+     "from_snapshots_by_hour": [
+      -2.118731947,
+      -2.679310124,
+      -3.279185123,
+      -3.927117422,
+      -4.607658927,
+      -5.289735619,
+      -5.946214871,
+      -6.56547078,
+      -7.140814111,
+      -7.63853695,
+      -7.962028765,
+      -7.93817986,
+      -7.346880096,
+      -5.995685048,
+      -3.817659564,
+      -0.9526886887,
+      2.229020588,
+      5.184941974,
+      7.332505353,
+      8.216661037,
+      7.655075147,
+      5.806759452,
+      3.135450737,
+      0.2770614655,
+      -2.144123388,
+      -3.687443883,
+      -4.198923009,
+      -3.815728976,
+      -2.879833113,
+      -1.800741574,
+      -0.9214334235,
+      -0.4336295752,
+      -0.3633717129,
+      -0.6175657883,
+      -1.059828893,
+      -1.578224761
+     ],
+     "held_by_hour": [
+      -1.894932085,
+      -2.605761392,
+      -3.486947733,
+      -4.421852269,
+      -5.266442807,
+      -5.913380734,
+      -6.343762401,
+      -6.63365501,
+      -6.904162014,
+      -7.233880414,
+      -7.576160498,
+      -7.727785964,
+      -7.376602447,
+      -6.220498194,
+      -4.114552933,
+      -1.183989225,
+      2.151954494,
+      5.267413825,
+      7.505839078,
+      8.383753956,
+      7.747191037,
+      5.821728925,
+      3.137372931,
+      0.3573839798,
+      -1.924334673,
+      -3.343948845,
+      -3.83392357,
+      -3.582559956,
+      -2.916739701,
+      -2.163899093,
+      -1.549553439,
+      -1.163236482,
+      -0.990950755,
+      -0.982793029,
+      -1.113330386,
+      -1.403077981
+     ]
+    },
+    "evaporation_mm_day": 3.396894795,
+    "physics_heating_theta_k_day": [
+     0.2919993828,
+     0.05248536827,
+     0.05269117698,
+     0.0475153112,
+     0.05965272098,
+     0.1012084718,
+     0.008849314612,
+     -0.06981648215,
+     -0.142085728,
+     -0.2725579747,
+     -0.3009487221,
+     -0.1753757625,
+     -0.1841174137,
+     0.1351608026,
+     0.6675767158
+    ],
+    "physics_moistening_g_kg_day": [
+     -1.136591816e-05,
+     0.001836253888,
+     -0.0218578122,
+     -0.02211532269,
+     -0.004729050584,
+     -0.009448871761,
+     0.002787935559,
+     0.006901763875,
+     -0.03484781249,
+     -0.03832355254,
+     -0.04829040527,
+     -0.100153891,
+     0.2984500019,
+     1.215522723,
+     0.3680274858
+    ],
+    "rain_mm_day": 1.466208885
+   },
+   "held": {
+    "damping_base_m": 115500.5835,
+    "damping_clearance_m": 20622.42742,
+    "rule": "the damping begins at or above the GCM's first level over its convection's top (proposed)",
+    "var14": 94878.15612,
+    "var15": 131473.547
+   },
+   "convection_top_m": 73536.18146,
+   "sunlight": 1158.665277,
+   "sea": 304.4747145,
+   "grid_top_m": 150000.7578,
+   "levels": 111,
+   "mass_above_top_share": 0.01916858705
+  },
+  "global_weather": {
+   "n": 4720,
+   "means": {
+    "ts": 304.4747145,
+    "tas": 302.7525311,
+    "rain": 1.466208885,
+    "evap": 3.396894795,
+    "t_low": 302.2425077,
+    "q_low": 14.32231957,
+    "t40": 266.7540021,
+    "t60": 243.0248009,
+    "pw": 331.4733042,
+    "sw": 117.5259447,
+    "net": 105.4656228,
+    "lab40": 266.9224168,
+    "lab60": 243.4085029
+   },
+   "quarter_means": {
+    "rain": [
+     0.03962787872,
+     2.751109499,
+     1.893934867,
+     1.177627442
+    ],
+    "evap": [
+     3.749715454,
+     4.223287312,
+     2.798230728,
+     2.817941667
+    ],
+    "t_low": [
+     302.0782111,
+     303.0270168,
+     302.3653591,
+     301.4996907
+    ],
+    "q_low": [
+     14.37249943,
+     14.14598867,
+     14.20916224,
+     14.5616061
+    ],
+    "tas": [
+     302.5693327,
+     303.5364681,
+     302.8908903,
+     302.0136316
+    ],
+    "t40": [
+     266.9756461,
+     266.7281588,
+     266.5931453,
+     266.7195993
+    ],
+    "t60": [
+     243.0995794,
+     242.913715,
+     242.8953013,
+     243.1907036
+    ],
+    "pw": [
+     308.8140445,
+     342.5094979,
+     343.7148119,
+     330.806648
+    ]
+   },
+   "shares": [
+    0.006759783847,
+    0.4692884441,
+    0.3230702913,
+    0.2008814807
+   ],
+   "night": 0.523951772,
+   "late": 1.90810021,
+   "after_midnight": 1.177627442,
+   "tenths": [
+    1.81328156,
+    1.019164819,
+    0.1665915466,
+    0.01345743059,
+    0.03332295125,
+    1.751067448,
+    4.030163722,
+    2.164419421,
+    1.722353647,
+    1.944560254
+   ],
+   "peak": 6,
+   "rain_less_evap": -1.93068591
+  },
+  "day_difference": {
+   "timing": 0.02682459888,
+   "rain_relative": 0.04526731351,
+   "temperatures_K": {
+    "t40": -1.092813187,
+    "t60": -0.02236234076
+   },
+   "timing_fifth": false,
+   "amount_fifth": false,
+   "vapour_fifth": true,
+   "upper_fifth": false
+  },
+  "rain_check": {
+   "integrated": 1.176118828,
+   "sampled": 1.155161406,
+   "sampled_less_clipping": 1.084146806,
+   "clipping_adjusted_within": false
+  },
+  "inflow": {
+   "count": 36,
+   "ratio_min": 0.999641295,
+   "ratio_max": 1.000543749,
+   "zero_in_divergence": true,
+   "within": true
+  },
+  "additional_day_by_measure": {
+   "rain": false,
+   "quarters": false,
+   "night_rates": false,
+   "peak": false,
+   "evaporation": false,
+   "low_air": false,
+   "vapour": true,
+   "upper_air": false,
+   "evaporation_in_fall": false,
+   "radiation": false
+  },
+  "runs": {
+   "day1": {
+    "means": {
+     "ts": 304.4750061,
+     "tas": 303.2809583,
+     "rain": 0.2939532705,
+     "evap": 2.402714006,
+     "t_low": 302.5172905,
+     "q_low": 14.59310697,
+     "t40": 264.4872662,
+     "t60": 240.4160171,
+     "pw": 352.7957112,
+     "sw": 135.4679955,
+     "net": 123.3188995,
+     "pwat": 352.7945158,
+     "band": 267.6964935,
+     "cloud_overlap_max": 0.9199586788,
+     "cloud_overlap_random": 0.9299263112,
+     "cloud_columns": 0.6683618578
+    },
+    "drift": {
+     "pw": 9.933158153,
+     "band": -4.840798799,
+     "t40": -4.987161277,
+     "t60": -7.87274348,
+     "within": false
+    },
+    "night": 0.5991872962
+   },
+   "day2": {
+    "means": {
+     "ts": 304.4750061,
+     "tas": 303.1584808,
+     "rain": 0.7927339182,
+     "evap": 2.424760938,
+     "t_low": 302.373917,
+     "q_low": 14.6871524,
+     "t40": 260.7323037,
+     "t60": 235.4501398,
+     "pw": 348.0287119,
+     "sw": 126.935629,
+     "net": 114.5343534,
+     "pwat": 348.025463,
+     "band": 264.4027353,
+     "cloud_overlap_max": 0.9899906531,
+     "cloud_overlap_random": 0.9980742528,
+     "cloud_columns": 0.717500331
+    },
+    "drift": {
+     "pw": -13.7478327,
+     "band": -2.598571853,
+     "t40": -2.967147262,
+     "t60": -2.260563712,
+     "within": false
+    },
+    "night": 0.1822644689
+   },
+   "day3": {
+    "storm": {
+     "n": 236,
+     "means": {
+      "ts": 304.4750061,
+      "tas": 302.9885198,
+      "rain": 1.129015879,
+      "evap": 2.494700637,
+      "t_low": 302.1747319,
+      "q_low": 14.60059347,
+      "t40": 259.0101294,
+      "t60": 234.2123095,
+      "pw": 327.0968297,
+      "sw": 120.8272336,
+      "net": 106.9812467,
+      "pwat": 327.0943087,
+      "band": 262.786043,
+      "cloud_overlap_max": 0.988526415,
+      "cloud_overlap_random": 0.9966036335,
+      "cloud_columns": 0.6371946173
+     },
+     "quarter_means": {
+      "rain": [
+       7.277515079e-06,
+       3.999113916,
+       0.3430435429,
+       0.1738987799
+      ],
+      "evap": [
+       3.109416519,
+       2.877403688,
+       1.919933966,
+       2.072048374
+      ],
+      "t_low": [
+       302.2563695,
+       302.30197,
+       302.2760015,
+       301.8645864
+      ],
+      "q_low": [
+       14.85654561,
+       15.03550953,
+       14.03498398,
+       14.47533475
+      ],
+      "tas": [
+       303.108439,
+       303.1070337,
+       303.0425798,
+       302.6960268
+      ],
+      "t40": [
+       258.5827825,
+       259.6279031,
+       259.6858175,
+       258.1440147
+      ],
+      "t60": [
+       231.5835542,
+       234.3215385,
+       235.7531241,
+       235.1910213
+      ],
+      "pw": [
+       315.7876434,
+       335.0434506,
+       335.3768695,
+       322.1793553
+      ]
+     },
+     "shares": [
+      1.611473145e-06,
+      0.8855309279,
+      0.07596074361,
+      0.03850671703
+     ],
+     "night": 0.1144674606,
+     "late": 0.4608494008,
+     "after_midnight": 0.1738987799,
+     "tenths": [
+      0.2966820094,
+      0.1281202744,
+      0.008037231293,
+      0.0,
+      1.788744624e-05,
+      1.769257572,
+      7.63552773,
+      0.9123151537,
+      0.2246790415,
+      0.4704395591
+     ],
+     "peak": 6,
+     "rain_less_evap": -1.365684758
+    },
+    "comparison": {
+     "rain": {
+      "relative": -0.2299761032,
+      "limit": 0.1,
+      "within": false
+     },
+     "timing": {
+      "displaced": 0.4162424838,
+      "limit": 0.15,
+      "within": false
+     },
+     "late": {
+      "ratio": 0.2415226403,
+      "within": false
+     },
+     "after_midnight": {
+      "ratio": 0.1476687565,
+      "within": false
+     },
+     "peak": {
+      "tenths": 0,
+      "within": true
+     },
+     "evap": {
+      "relative": -0.2655937885,
+      "limit": 0.1,
+      "within": false
+     },
+     "t_low_each_quarter": {
+      "error": [
+       0.1781584628,
+       -0.7250467298,
+       -0.08935754034,
+       0.3648956749
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "q_low_each_quarter": {
+      "error": [
+       0.4840461721,
+       0.8895208625,
+       -0.1741782561,
+       -0.08627134444
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "tas_each_quarter": {
+      "error": [
+       0.539106298,
+       -0.4294343337,
+       0.1516895159,
+       0.6823951309
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "evap_each_quarter": {
+      "error": [
+       -0.1707593395,
+       -0.318681521,
+       -0.3138757476,
+       -0.2646943696
+      ],
+      "limit": 0.2,
+      "within": false
+     },
+     "t_low": {
+      "delta": -0.06777580167,
+      "limit": 0.5,
+      "within": true
+     },
+     "q_low": {
+      "delta": 0.2782738989,
+      "limit": 0.5,
+      "within": true
+     },
+     "pw": {
+      "relative": -0.01320309805,
+      "limit": 0.05,
+      "within": true
+     },
+     "t40": {
+      "delta": -7.743872645,
+      "limit": 3.0,
+      "within": false,
+      "using_global_gas_constants": -7.912287317
+     },
+     "t60": {
+      "delta": -8.812491332,
+      "limit": 3.0,
+      "within": false,
+      "using_global_gas_constants": -9.196193402
+     },
+     "sw": {
+      "relative": 0.02808987312,
+      "limit": 0.1,
+      "within": true
+     },
+     "net": {
+      "relative": 0.01437078561,
+      "limit": 0.1,
+      "within": true
+     }
+    },
+    "drift": {
+     "pw": -21.41213173,
+     "band": -0.9872913659,
+     "t40": -1.056786811,
+     "t60": 1.540623669,
+     "within": false
+    },
+    "winds": [
+     {
+      "height_m": 500,
+      "start_deg": -90,
+      "measured": 2.890865427,
+      "target": 3.108052859,
+      "ratio": 0.9301210621,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -90,
+      "measured": 2.90198876,
+      "target": 3.017374596,
+      "ratio": 0.9617595255,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 0,
+      "measured": 2.472846726,
+      "target": 2.57968568,
+      "ratio": 0.958584507,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 0,
+      "measured": 2.525568768,
+      "target": 2.601957687,
+      "ratio": 0.970641752,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 90,
+      "measured": 1.096279445,
+      "target": 1.074049303,
+      "ratio": 1.020697506,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 90,
+      "measured": 1.111463144,
+      "target": 1.089226449,
+      "ratio": 1.020415125,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": -180,
+      "measured": 1.387763395,
+      "target": 1.771879255,
+      "ratio": 0.7832155551,
+      "applies": true,
+      "within": false
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -180,
+      "measured": 1.211669998,
+      "target": 1.497785998,
+      "ratio": 0.8089740453,
+      "applies": true,
+      "within": false
+     }
+    ],
+    "water": {
+     "rain_from_accumulated_mm_day": 1.15799621,
+     "step_statistics": {
+      "integrated_rain": 1.158046121,
+      "evaporated_in_fall": 2.808043099,
+      "share_evaporated": 0.7080130937,
+      "cloud_evap": 0.589136887,
+      "condensed": 4.330524317,
+      "clipping": 0.06500551435,
+      "artificial": {
+       "asqv": 0.06426417173,
+       "asqc": 0.0002974038922,
+       "asqr": 0.0004534540898,
+       "asqi": 5.983483295e-08,
+       "asqs": -1.520528771e-06,
+       "asqg": -8.054676716e-06
+      }
+     },
+     "column_water_change": -0.7258312243,
+     "terms": {
+      "boundary": 2.488675814,
+      "microphysics": -1.018187585,
+      "ascent": 0.313788292,
+      "nudging": 0.0002489246823,
+      "resolved": -0.006787987124,
+      "prescribed": -2.063943822,
+      "inflow": -0.3932238433
+     },
+     "evaporation": 2.494096204,
+     "rain": 1.124252099,
+     "external_transport": -2.143130449,
+     "residual": 0.05966349698,
+     "after_clipping": -0.005342017367,
+     "boundary_over_evaporation": 0.9978267118,
+     "within": true,
+     "inflow_heating_16_60_km_W_m2": 5.858653156
+    }
+   },
+   "day4": {
+    "storm": {
+     "n": 236,
+     "means": {
+      "ts": 304.4750061,
+      "tas": 302.8706752,
+      "rain": 1.181306933,
+      "evap": 2.6263867,
+      "t_low": 302.0419985,
+      "q_low": 14.23288437,
+      "t40": 257.9173163,
+      "t60": 234.1899472,
+      "pw": 309.7001618,
+      "sw": 119.8924284,
+      "net": 104.6772752,
+      "pwat": 309.6979609,
+      "band": 261.8867395,
+      "cloud_overlap_max": 0.9821192203,
+      "cloud_overlap_random": 0.9955616725,
+      "cloud_columns": 0.6648859574
+     },
+     "quarter_means": {
+      "rain": [
+       0.003456624963,
+       4.307638625,
+       0.2435554046,
+       0.1705770761
+      ],
+      "evap": [
+       3.263976816,
+       3.069006853,
+       2.079491823,
+       2.093071307
+      ],
+      "t_low": [
+       302.1594192,
+       302.1748631,
+       302.1032949,
+       301.7304169
+      ],
+      "q_low": [
+       14.43015836,
+       14.45854143,
+       13.66190967,
+       14.38092801
+      ],
+      "tas": [
+       303.0237523,
+       302.9885188,
+       302.8940264,
+       302.5764032
+      ],
+      "t40": [
+       257.4490386,
+       258.4227427,
+       258.6815885,
+       257.1158953
+      ],
+      "t60": [
+       233.2322751,
+       233.6979588,
+       234.7882395,
+       235.0413154
+      ],
+      "pw": [
+       295.868122,
+       317.2084725,
+       318.6494362,
+       307.0746164
+      ]
+     },
+     "shares": [
+      0.0007315255814,
+      0.9116256127,
+      0.05154363313,
+      0.03609922862
+     ],
+     "night": 0.08764286175,
+     "late": 0.370302836,
+     "after_midnight": 0.1705770761,
+     "tenths": [
+      0.2339269948,
+      0.1853852138,
+      2.647536903e-05,
+      1.959231095e-05,
+      0.008844183024,
+      2.00919518,
+      7.510437001,
+      1.200343475,
+      0.1478999644,
+      0.3865989695
+     ],
+     "peak": 6,
+     "rain_less_evap": -1.445079767
+    },
+    "comparison": {
+     "rain": {
+      "relative": -0.1943119805,
+      "limit": 0.1,
+      "within": false
+     },
+     "timing": {
+      "displaced": 0.4423371685,
+      "limit": 0.15,
+      "within": false
+     },
+     "late": {
+      "ratio": 0.1940688618,
+      "within": false
+     },
+     "after_midnight": {
+      "ratio": 0.1448480819,
+      "within": false
+     },
+     "peak": {
+      "tenths": 0,
+      "within": true
+     },
+     "evap": {
+      "relative": -0.2268271883,
+      "limit": 0.1,
+      "within": false
+     },
+     "t_low_each_quarter": {
+      "error": [
+       0.08120809023,
+       -0.852153708,
+       -0.2620641273,
+       0.2307261715
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "q_low_each_quarter": {
+      "error": [
+       0.05765892064,
+       0.3125527646,
+       -0.5472525677,
+       -0.1806780914
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "tas_each_quarter": {
+      "error": [
+       0.4544195914,
+       -0.5479492697,
+       0.00313610753,
+       0.5627715321
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "evap_each_quarter": {
+      "error": [
+       -0.1295401328,
+       -0.2733132685,
+       -0.2568547681,
+       -0.2572339836
+      ],
+      "limit": 0.2,
+      "within": false
+     },
+     "t_low": {
+      "delta": -0.200509162,
+      "limit": 0.5,
+      "within": true
+     },
+     "q_low": {
+      "delta": -0.08943520308,
+      "limit": 0.5,
+      "within": true
+     },
+     "pw": {
+      "relative": -0.06568596077,
+      "limit": 0.05,
+      "within": false
+     },
+     "t40": {
+      "delta": -8.836685831,
+      "limit": 3.0,
+      "within": false,
+      "using_global_gas_constants": -9.005100504
+     },
+     "t60": {
+      "delta": -8.834853672,
+      "limit": 3.0,
+      "within": false,
+      "using_global_gas_constants": -9.218555743
+     },
+     "sw": {
+      "relative": 0.02013584012,
+      "limit": 0.1,
+      "within": true
+     },
+     "net": {
+      "relative": -0.00747492497,
+      "limit": 0.1,
+      "within": true
+     }
+    },
+    "drift": {
+     "pw": -14.13115454,
+     "band": -0.7581341703,
+     "t40": -1.033314277,
+     "t60": 0.6430815261,
+     "within": false
+    },
+    "winds": [
+     {
+      "height_m": 500,
+      "start_deg": -90,
+      "measured": 2.861574725,
+      "target": 3.110312882,
+      "ratio": 0.9200279309,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -90,
+      "measured": 2.859195921,
+      "target": 3.021496086,
+      "ratio": 0.9462848338,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 0,
+      "measured": 2.480206462,
+      "target": 2.562482723,
+      "ratio": 0.9678919745,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 0,
+      "measured": 2.517878654,
+      "target": 2.586508954,
+      "ratio": 0.9734660497,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 90,
+      "measured": 1.104536325,
+      "target": 1.082842598,
+      "ratio": 1.020034053,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 90,
+      "measured": 1.124703459,
+      "target": 1.098821021,
+      "ratio": 1.023554735,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": -180,
+      "measured": 1.330939453,
+      "target": 1.759176409,
+      "ratio": 0.7565696347,
+      "applies": true,
+      "within": false
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -180,
+      "measured": 1.150476621,
+      "target": 1.485039605,
+      "ratio": 0.7747110698,
+      "applies": true,
+      "within": false
+     }
+    ],
+    "water": {
+     "rain_from_accumulated_mm_day": 1.194142487,
+     "step_statistics": {
+      "integrated_rain": 1.194191534,
+      "evaporated_in_fall": 2.698618668,
+      "share_evaporated": 0.6932315032,
+      "cloud_evap": 0.5658258758,
+      "condensed": 4.288678865,
+      "clipping": 0.07702368443,
+      "artificial": {
+       "asqv": 0.07639003791,
+       "asqc": 0.000286735715,
+       "asqr": 0.0003642824538,
+       "asqi": 6.093657966e-08,
+       "asqs": -2.807406634e-06,
+       "asqg": -1.46251759e-05
+      }
+     },
+     "column_water_change": -0.4790219565,
+     "terms": {
+      "boundary": 2.619359762,
+      "microphysics": -1.360780031,
+      "ascent": 0.09991056905,
+      "nudging": 0.0002536824676,
+      "resolved": 0.008096448643,
+      "prescribed": -2.062600944,
+      "inflow": -0.04621283716
+     },
+     "evaporation": 2.625324284,
+     "rain": 1.176322515,
+     "external_transport": -2.008649529,
+     "residual": 0.07849387766,
+     "after_clipping": 0.001470193224,
+     "boundary_over_evaporation": 0.9977280817,
+     "within": true,
+     "inflow_heating_16_60_km_W_m2": 6.812799228
+    }
+   },
+   "combined": {
+    "storm": {
+     "n": 472,
+     "means": {
+      "ts": 304.4750061,
+      "tas": 302.9295975,
+      "rain": 1.155161406,
+      "evap": 2.560543668,
+      "t_low": 302.1083652,
+      "q_low": 14.41673892,
+      "t40": 258.4637229,
+      "t60": 234.2011284,
+      "pw": 318.3984957,
+      "sw": 120.359831,
+      "net": 105.8292609,
+      "pwat": 318.3961348,
+      "band": 262.3363913,
+      "cloud_overlap_max": 0.9853228177,
+      "cloud_overlap_random": 0.996082653,
+      "cloud_columns": 0.6510402873
+     },
+     "quarter_means": {
+      "rain": [
+       0.002410642875,
+       4.15151684,
+       0.2942677753,
+       0.1724678777
+      ],
+      "evap": [
+       3.187361143,
+       2.97221101,
+       2.000673556,
+       2.082220916
+      ],
+      "t_low": [
+       302.2083927,
+       302.2382102,
+       302.1891209,
+       301.7978647
+      ],
+      "q_low": [
+       14.64320258,
+       14.74604072,
+       13.84987138,
+       14.42801218
+      ],
+      "tas": [
+       303.0665425,
+       303.0475716,
+       302.9678794,
+       302.6365403
+      ],
+      "t40": [
+       258.0152297,
+       259.0252512,
+       259.1832841,
+       257.6311607
+      ],
+      "t60": [
+       232.407128,
+       234.0052219,
+       235.27181,
+       235.1189977
+      ],
+      "pw": [
+       305.8335194,
+       326.1092885,
+       327.0145458,
+       314.6441314
+      ]
+     },
+     "shares": [
+      0.0005217092881,
+      0.8984677563,
+      0.06368518254,
+      0.03732535192
+     ],
+     "night": 0.1010105345,
+     "late": 0.4146523166,
+     "after_midnight": 0.1724678777,
+     "tenths": [
+      0.2660707158,
+      0.1571921509,
+      0.004081885666,
+      9.791720817e-06,
+      0.006041087987,
+      1.903083437,
+      7.517707808,
+      1.090279113,
+      0.1884815108,
+      0.4267843885
+     ],
+     "peak": 6,
+     "rain_less_evap": -1.405382263
+    },
+    "comparison": {
+     "rain": {
+      "relative": -0.2121440418,
+      "limit": 0.1,
+      "within": false
+     },
+     "timing": {
+      "displaced": 0.4291793121,
+      "limit": 0.15,
+      "within": false
+     },
+     "late": {
+      "ratio": 0.2173116036,
+      "within": false
+     },
+     "after_midnight": {
+      "ratio": 0.1464536844,
+      "within": false
+     },
+     "peak": {
+      "tenths": 0,
+      "within": true
+     },
+     "evap": {
+      "relative": -0.2462104884,
+      "limit": 0.1,
+      "within": false
+     },
+     "t_low_each_quarter": {
+      "error": [
+       0.1301816543,
+       -0.7888065345,
+       -0.1762381679,
+       0.2981739757
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "q_low_each_quarter": {
+      "error": [
+       0.2707031472,
+       0.6000520541,
+       -0.3592908599,
+       -0.1335939228
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "tas_each_quarter": {
+      "error": [
+       0.4972097736,
+       -0.4888964437,
+       0.07698905379,
+       0.6229086979
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "evap_each_quarter": {
+      "error": [
+       -0.1499725292,
+       -0.2962328182,
+       -0.2850219477,
+       -0.2610844501
+      ],
+      "limit": 0.2,
+      "within": false
+     },
+     "t_low": {
+      "delta": -0.1341424818,
+      "limit": 0.5,
+      "within": true
+     },
+     "q_low": {
+      "delta": 0.0944193479,
+      "limit": 0.5,
+      "within": true
+     },
+     "pw": {
+      "relative": -0.03944452941,
+      "limit": 0.05,
+      "within": true
+     },
+     "t40": {
+      "delta": -8.290279238,
+      "limit": 3.0,
+      "within": false,
+      "using_global_gas_constants": -8.458693911
+     },
+     "t60": {
+      "delta": -8.823672502,
+      "limit": 3.0,
+      "within": false,
+      "using_global_gas_constants": -9.207374573
+     },
+     "sw": {
+      "relative": 0.02411285662,
+      "limit": 0.1,
+      "within": true
+     },
+     "net": {
+      "relative": 0.003447930317,
+      "limit": 0.1,
+      "within": true
+     }
+    },
+    "drift": {
+     "pw": -35.54328627,
+     "band": -1.745425536,
+     "t40": -2.090101088,
+     "t60": 2.183705195,
+     "within": false
+    },
+    "winds": [
+     {
+      "height_m": 500,
+      "start_deg": -90,
+      "measured": 2.876220076,
+      "target": 3.10918287,
+      "ratio": 0.9250726624,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -90,
+      "measured": 2.880592341,
+      "target": 3.019435341,
+      "ratio": 0.9540168989,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 0,
+      "measured": 2.476526594,
+      "target": 2.571084201,
+      "ratio": 0.9632226718,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 0,
+      "measured": 2.521723711,
+      "target": 2.59423332,
+      "ratio": 0.9720496962,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 90,
+      "measured": 1.100407885,
+      "target": 1.078445951,
+      "ratio": 1.020364427,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 90,
+      "measured": 1.118083301,
+      "target": 1.094023735,
+      "ratio": 1.021991813,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": -180,
+      "measured": 1.359351424,
+      "target": 1.765527832,
+      "ratio": 0.7699405238,
+      "applies": true,
+      "within": false
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -180,
+      "measured": 1.18107331,
+      "target": 1.491412802,
+      "ratio": 0.7919157649,
+      "applies": true,
+      "within": false
+     }
+    ],
+    "water": {
+     "rain_from_accumulated_mm_day": 1.176069349,
+     "step_statistics": {
+      "integrated_rain": 1.176118828,
+      "evaporated_in_fall": 2.753330883,
+      "share_evaporated": 0.7006912127,
+      "cloud_evap": 0.5774813814,
+      "condensed": 4.309601591,
+      "clipping": 0.07101459939,
+      "artificial": {
+       "asqv": 0.07032710482,
+       "asqc": 0.0002920698036,
+       "asqr": 0.0004088682718,
+       "asqi": 6.038570631e-08,
+       "asqs": -2.163967702e-06,
+       "asqg": -1.133992631e-05
+      }
+     },
+     "column_water_change": -0.6024265904,
+     "terms": {
+      "boundary": 2.554406006,
+      "microphysics": -1.192382679,
+      "ascent": 0.2082892995,
+      "nudging": 0.0002512620729,
+      "resolved": 0.0008204201603,
+      "prescribed": -2.052477069,
+      "inflow": -0.2202680367
+     },
+     "evaporation": 2.56010161,
+     "rain": 1.152719204,
+     "external_transport": -2.064204545,
+     "residual": 0.05927073202,
+     "after_clipping": -0.01174386736,
+     "boundary_over_evaporation": 0.9977752431,
+     "within": true,
+     "inflow_heating_16_60_km_W_m2": 6.335726192
+    }
+   }
+  },
+  "unsmoothed": {
+   "day3": {
+    "unsmoothed_rain_shares": [
+     0.0,
+     0.8884425699,
+     0.07388047368,
+     0.03767695642
+    ],
+    "unsmoothed_night": 0.1115574301,
+    "unfiltered_distance": 0.4191541258
+   },
+   "day4": {
+    "unsmoothed_rain_shares": [
+     1.885782859e-06,
+     0.9143708079,
+     0.04970111061,
+     0.03592619568
+    ],
+    "unsmoothed_night": 0.08562730629,
+    "unfiltered_distance": 0.4450823638
+   },
+   "combined": {
+    "unsmoothed_rain_shares": [
+     9.642325107e-07,
+     0.9017001143,
+     0.06151715844,
+     0.03678176299
+    ],
+    "unsmoothed_night": 0.09829892143,
+    "unfiltered_distance": 0.4324116702
+   }
+  },
+  "rain_budget": {
+   "day3": {
+    "components_mm_day": {
+     "surface_exchange": -0.908218981,
+     "transport": -0.212444539,
+     "depletion": 0.7258312243,
+     "clipping": 0.06500551435,
+     "internal_resolved": -0.006787987124,
+     "closure": -0.005342017367,
+     "sampling": 0.00476378
+    },
+    "rain_difference_mm_day": -0.337193006,
+    "residual_integrated_mm_day": 0.02845200463
+   },
+   "day4": {
+    "components_mm_day": {
+     "surface_exchange": -0.777535033,
+     "transport": -0.077963619,
+     "depletion": 0.4790219565,
+     "clipping": 0.07702368443,
+     "internal_resolved": 0.008096448643,
+     "closure": 0.001470193224,
+     "sampling": 0.004984418
+    },
+    "rain_difference_mm_day": -0.284901952,
+    "residual_integrated_mm_day": 0.01933921222
+   },
+   "combined": {
+    "components_mm_day": {
+     "surface_exchange": -0.842488789,
+     "transport": -0.133518635,
+     "depletion": 0.6024265904,
+     "clipping": 0.07101459939,
+     "internal_resolved": 0.0008204201603,
+     "closure": -0.01174386736,
+     "sampling": 0.002442202
+    },
+    "rain_difference_mm_day": -0.311047479,
+    "residual_integrated_mm_day": 0.01165575664
+   }
+  },
+  "method": {
+   "water": true,
+   "wind": false,
+   "drift": false,
+   "inflow": true
+  }
+ },
+ "after": {
+  "record": {
+   "case": "cm1-7662e7fed339e972",
+   "adjustment_executable": "1bcca8853fea396abd077edad650ca280c10fe49033fa4cf2719ff30cef382cf",
+   "day_length_s": 2551443.0,
+   "reference_low_m": 299.8,
+   "records": 945,
+   "diagnostics_sha256_series": "5a495a372e1ccf33320477e9c3a20d6005dc4a5b7191d23696aaa4deb3adcb1b",
+   "weather_files": {
+    "inputs/moon_topography.sra": "290ba8fa48ca72c5c28e680be3a3165e2e72fe047d4b932cb9175a36c60c1626",
+    "model/MOST.00157.nc": "d436bb13ec6813d5666001af0851f891210ed507e9983c7cabd949629b695904",
+    "model/MOST.00158.nc": "f0e1914360cb606eaa2099f2c2fbd1cb931eba6e895ffec66d2f7045d234ddae",
+    "model/MOST.00159.nc": "0b08a0e40ea2aa94981d0875d8b946d2c7d2826f44e6c860f858e5965c00b39e",
+    "model/MOST.00160.nc": "4793b9b14ab20d1b1e2ca19ea233109b32ac5aa53db27b0db618fb00020d688e",
+    "model/landmod_namelist": "35307cb4e7653394ca47e2ad512006dfd55e174d198216b5b2e425136de56711",
+    "model/planet_namelist": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289",
+    "model/plasim_namelist": "a006506f137ea758aad2060884e8df000a65e5b77c88271586cb0fa69cbc2b91"
+   },
+   "build": "70a86413c4b4a237af3eacce94fd73b5e280091a48ed2b88be8a16ed8522fb18",
+   "executable": "949caeeab0c4d8df86ac3fcde9d5d63fb970c283992e82f13bc843522182f730",
+   "inputs": {
+    "run.json": "73ad82423fc6f1e5db22e43a90f1887f9799cb46430aad84b540afc6e083022d",
+    "cm1out_stats.ctl": "ce4e30eefbf60d611842bca6538866daeb243cc5f56b7ed523cff900e52039a8",
+    "cm1out_stats.dat": "460c8e879a9709c68cb23cfbbc22b8aa726d02481dfc9549b3ed68e8b51d6af6",
+    "lab_inflow_rate.txt": "c2eb52211797f2e07fdfc9a14c79d4680dff93240121ff772d6d30d22f52cd3e",
+    "input_grid_z": "003fd98a5d6db21fd83bfe8608aedc243098c80034769d207bad70de6f9b40bd",
+    "terluna_lsadv.txt": "9fffbbb3872f501ab587e497b9143805f9deab53e0a209eeef0b7fdf00619959",
+    "terluna_wls.txt": "f3d786d1b563c3c2576565c7a9d5747f38146a9d98492103da29c10a92d6a613",
+    "namelist.template": "578b4f293681955fcd5e32bce189cfcefa216126625074ad8bdab3374a5a693c",
+    "namelist.input": "a238df9676b410f3db9109c170cdbc17abf63237b2f5d5a8150e71609d5adc38"
+   },
+   "case_sha256": "df05ab7e5c3f236b6014865bf663c6b694d6b9aed5fc2047b67356cc8655b4b0",
+   "driver_sha256": "92f2fdece888b35dc9a76474e4d908ab01e1a891863ca1a4362b54c8ff2ec4af",
+   "start": "2026-12-13T16:16:16+00:00",
+   "end": "2026-12-13T17:29:53+00:00",
+   "seconds": 3706.5,
+   "threads": [
+    8
+   ],
+   "physics": {
+    "gust_over_water": "beljaars",
+    "microphysics": "morrison",
+    "pbl": "cm1-simple",
+    "pbl_per_mass": true,
+    "radiation": "rrtmg",
+    "rain_fall_law": "world",
+    "rain_size_limits": "capillary",
+    "sun_declination": "from-season",
+    "surface_layer": "mm5",
+    "twilight": "none",
+    "warm_rain_rates": "earth"
+   },
+   "global_settings": {
+    "gas_constant_j_kg_k": 288.3767209,
+    "gravity_m_s2": 1.624210671,
+    "heat_capacity_j_kg_k": 1008.310213,
+    "latent_heat_j_kg": 2500800.0,
+    "radius_m": 1737400.0,
+    "record_s": 257400.0,
+    "solar_day_s": 2551442.976,
+    "vapour_gas_constant_j_kg_k": 461.51
+   },
+   "site": {
+    "half_lat_deg": 5.6,
+    "half_lon_deg": 8.5,
+    "lat_deg": -9.24,
+    "lon_deg": -52.01,
+    "surface": "sea"
+   },
+   "cells": [
+    [
+     -8.306702857,
+     303.75
+    ],
+    [
+     -8.306702857,
+     309.375
+    ],
+    [
+     -8.306702857,
+     315.0
+    ],
+    [
+     -13.84448373,
+     303.75
+    ],
+    [
+     -13.84448373,
+     309.375
+    ],
+    [
+     -13.84448373,
+     315.0
+    ]
+   ],
+   "years": [
+    157,
+    160
+   ],
+   "forcing_summary": {
+    "circulation_heating_theta_k_day": [
+     -0.0246569664,
+     -0.2904372157,
+     0.1992800336,
+     -0.1466285242,
+     -0.2983850102,
+     -0.3455168989,
+     -0.1766449773,
+     0.09593756618,
+     0.2635416658,
+     0.2699611742,
+     0.248342448,
+     -0.01282390638,
+     -0.3067874033,
+     -0.9549168459,
+     -1.037132816
+    ],
+    "circulation_moistening_g_kg_day": [
+     -1.522009346e-07,
+     0.0005024288044,
+     0.0106417191,
+     0.04873676364,
+     0.06830664512,
+     0.06953704665,
+     0.04262763996,
+     0.03074303699,
+     0.06911031909,
+     -0.06903699489,
+     -0.03783508473,
+     -0.1604132343,
+     -0.3510267619,
+     -0.22515775,
+     -0.1782289751
+    ],
+    "column_heating_w_m2": {
+     "physics": 99.5385761,
+     "rain_latent": 104.5396754
+    },
+    "column_vapour_mm_day": {
+     "exact": 0.6370663499,
+     "exact_by_hour": [
+      -3.132520341,
+      -2.277670671,
+      -2.258382438,
+      -3.153093321,
+      -4.498050752,
+      -5.541513828,
+      -5.662477833,
+      -4.731763434,
+      -3.217191441,
+      -1.960522936,
+      -1.7214214,
+      -2.710669532,
+      -4.35677016,
+      -5.451696511,
+      -4.64552264,
+      -1.087378275,
+      5.075892468,
+      12.58732305,
+      19.4375844,
+      23.57090645,
+      23.65787029,
+      19.61443743,
+      12.6473222,
+      4.803774593,
+      -1.787865395,
+      -5.673583003,
+      -6.521425478,
+      -5.097828606,
+      -2.814817327,
+      -1.069960192,
+      -0.6755525745,
+      -1.613794727,
+      -3.19295019,
+      -4.493216192,
+      -4.866527086,
+      -4.246555994
+     ],
+     "from_snapshots": 1.137001198,
+     "from_snapshots_by_hour": [
+      -3.232081631,
+      -1.883432081,
+      -1.608138422,
+      -2.627198794,
+      -4.413695497,
+      -5.979137789,
+      -6.414124164,
+      -5.400661126,
+      -3.421849131,
+      -1.542189592,
+      -0.8480367449,
+      -1.817370392,
+      -3.941260708,
+      -5.81541346,
+      -5.703409693,
+      -2.343625069,
+      4.361465875,
+      13.10484864,
+      21.52902352,
+      27.05950775,
+      27.88424734,
+      23.66951387,
+      15.70667763,
+      6.423820485,
+      -1.534120307,
+      -6.272608283,
+      -7.266281458,
+      -5.393288141,
+      -2.407133713,
+      -0.107365441,
+      0.4145704802,
+      -0.8653856135,
+      -3.06256145,
+      -4.941205084,
+      -5.577270366,
+      -4.802788319
+     ],
+     "held_by_hour": [
+      -3.132520341,
+      -2.277670671,
+      -2.258382438,
+      -3.153093321,
+      -4.498050752,
+      -5.541513828,
+      -5.662477833,
+      -4.731763434,
+      -3.217191441,
+      -1.960522936,
+      -1.7214214,
+      -2.710669532,
+      -4.35677016,
+      -5.451696511,
+      -4.64552264,
+      -1.087378275,
+      5.075892468,
+      12.58732305,
+      19.4375844,
+      23.57090645,
+      23.65787029,
+      19.61443743,
+      12.6473222,
+      4.803774593,
+      -1.787865395,
+      -5.673583003,
+      -6.521425478,
+      -5.097828606,
+      -2.814817327,
+      -1.069960192,
+      -0.6755525745,
+      -1.613794727,
+      -3.19295019,
+      -4.493216192,
+      -4.866527086,
+      -4.246555994
+     ]
+    },
+    "evaporation_mm_day": 2.998957512,
+    "physics_heating_theta_k_day": [
+     0.0246569664,
+     0.2904372157,
+     -0.1992800336,
+     0.1466285242,
+     0.2983850102,
+     0.3455168989,
+     0.1766449773,
+     -0.09593756618,
+     -0.2635416658,
+     -0.2699611742,
+     -0.248342448,
+     0.01282390638,
+     0.3067874033,
+     0.9549168459,
+     1.037132816
+    ],
+    "physics_moistening_g_kg_day": [
+     1.521675737e-07,
+     -0.0005031784893,
+     -0.01066660568,
+     -0.04898848611,
+     -0.06955165506,
+     -0.07347117177,
+     -0.05202705246,
+     -0.04320583145,
+     -0.08457608158,
+     0.05076945058,
+     0.01641895708,
+     0.1369107512,
+     0.3269707652,
+     0.2005305548,
+     0.1532738384
+    ],
+    "rain_mm_day": 3.611735428
+   },
+   "held": {
+    "damping_base_m": 116794.7122,
+    "damping_clearance_m": 892.9964451,
+    "rule": "the damping begins at or above the GCM's first level over its convection's top (proposed)",
+    "var14": 115901.7157,
+    "var15": 146794.8637
+   },
+   "convection_top_m": 85143.08067,
+   "sunlight": 1236.120178,
+   "sea": 293.1745542,
+   "grid_top_m": 146794.8637,
+   "levels": 109,
+   "mass_above_top_share": 0.008667939253
+  },
+  "global_weather": {
+   "n": 472,
+   "means": {
+    "ts": 293.1745542,
+    "tas": 287.4187245,
+    "rain": 3.611735428,
+    "evap": 2.998957512,
+    "t_low": 286.8546275,
+    "q_low": 5.585275865,
+    "t40": 236.9245756,
+    "t60": 205.4091883,
+    "pw": 84.3376335,
+    "sw": 178.0223918,
+    "net": 116.4107236,
+    "lab40": 237.21387,
+    "lab60": 205.8509193
+   },
+   "quarter_means": {
+    "rain": [
+     0.06349544574,
+     11.59311501,
+     1.286041432,
+     1.478671333
+    ],
+    "evap": [
+     3.286697862,
+     3.474763007,
+     2.362071167,
+     2.874930844
+    ],
+    "t_low": [
+     286.7762257,
+     288.195543,
+     287.1306741,
+     285.3551988
+    ],
+    "q_low": [
+     5.587683175,
+     5.455263955,
+     5.454744208,
+     5.835973066
+    ],
+    "tas": [
+     287.3169401,
+     288.7710765,
+     287.6957386,
+     285.9296238
+    ],
+    "t40": [
+     236.830753,
+     236.9143,
+     236.9444483,
+     237.0053261
+    ],
+    "t60": [
+     205.2470671,
+     205.558219,
+     205.4638005,
+     205.3664679
+    ],
+    "pw": [
+     67.44277123,
+     103.4933926,
+     91.90065922,
+     74.54052965
+    ]
+   },
+   "shares": [
+    0.004402886252,
+    0.803887052,
+    0.08917638226,
+    0.1025336795
+   ],
+   "night": 0.1917100617,
+   "late": 1.540718403,
+   "after_midnight": 1.478671333,
+   "tenths": [
+    2.080014867,
+    1.364998909,
+    0.4026590393,
+    0.03983027418,
+    0.02317837961,
+    17.59693694,
+    10.9556554,
+    1.699500823,
+    0.7378496924,
+    1.676301947
+   ],
+   "peak": 5,
+   "rain_less_evap": 0.6127779159
+  },
+  "day_difference": {
+   "timing": 0.002172343471,
+   "rain_relative": 0.00543586686,
+   "temperatures_K": {
+    "t40": -0.07032445655,
+    "t60": -0.1278275446
+   },
+   "timing_fifth": false,
+   "amount_fifth": false,
+   "vapour_fifth": false,
+   "upper_fifth": false
+  },
+  "rain_check": {
+   "integrated": 3.239538068,
+   "sampled": 3.238379878,
+   "sampled_less_clipping": 3.029513671,
+   "clipping_adjusted_within": false
+  },
+  "inflow": {
+   "count": 43,
+   "ratio_min": 0.9996492591,
+   "ratio_max": 1.000904319,
+   "zero_in_divergence": true,
+   "within": true
+  },
+  "additional_day_by_measure": {
+   "rain": false,
+   "quarters": false,
+   "night_rates": false,
+   "peak": false,
+   "evaporation": false,
+   "low_air": false,
+   "vapour": false,
+   "upper_air": false,
+   "evaporation_in_fall": false,
+   "radiation": false
+  },
+  "runs": {
+   "day1": {
+    "means": {
+     "ts": 293.1749878,
+     "tas": 287.9069814,
+     "rain": 3.254558611,
+     "evap": 2.500725483,
+     "t_low": 286.4864675,
+     "q_low": 5.662731112,
+     "t40": 236.3941709,
+     "t60": 206.9217577,
+     "pw": 95.16077691,
+     "sw": 102.6771624,
+     "net": 49.00012881,
+     "pwat": 95.16041034,
+     "band": 242.4612932,
+     "cloud_overlap_max": 0.9971256989,
+     "cloud_overlap_random": 0.9999999988,
+     "cloud_columns": 0.9949227026
+    },
+    "drift": {
+     "pw": -8.842276066,
+     "band": 0.2537265567,
+     "t40": 0.6066477682,
+     "t60": 1.451183267,
+     "within": false
+    },
+    "night": 0.07462295403
+   },
+   "day2": {
+    "means": {
+     "ts": 293.1749878,
+     "tas": 287.8339341,
+     "rain": 3.267643146,
+     "evap": 2.629937391,
+     "t_low": 286.4072704,
+     "q_low": 5.456322359,
+     "t40": 236.2259748,
+     "t60": 206.9393839,
+     "pw": 91.00160963,
+     "sw": 94.46844844,
+     "net": 39.56668737,
+     "pwat": 91.00106172,
+     "band": 242.1619324,
+     "cloud_overlap_max": 0.9984199703,
+     "cloud_overlap_random": 1.0,
+     "cloud_columns": 1.0
+    },
+    "drift": {
+     "pw": -1.348667046,
+     "band": -0.3556865022,
+     "t40": -0.2038361974,
+     "t60": -0.4484534601,
+     "within": true
+    },
+    "night": 0.07302299852
+   },
+   "day3": {
+    "storm": {
+     "n": 236,
+     "means": {
+      "ts": 293.1749878,
+      "tas": 287.812239,
+      "rain": 3.247181579,
+      "evap": 2.614925044,
+      "t_low": 286.3832667,
+      "q_low": 5.440206054,
+      "t40": 236.0829948,
+      "t60": 206.8474266,
+      "pw": 90.34047611,
+      "sw": 105.8501842,
+      "net": 50.6356736,
+      "pwat": 90.33996037,
+      "band": 241.9937817,
+      "cloud_overlap_max": 0.9945965174,
+      "cloud_overlap_random": 1.0,
+      "cloud_columns": 0.9381662142
+     },
+     "quarter_means": {
+      "rain": [
+       0.005392291037,
+       12.02004405,
+       0.720327559,
+       0.2429624161
+      ],
+      "evap": [
+       3.168349109,
+       2.363687047,
+       2.202092193,
+       2.725571827
+      ],
+      "t_low": [
+       286.9387382,
+       286.4125612,
+       286.4902164,
+       285.691551
+      ],
+      "q_low": [
+       5.484171284,
+       5.576996081,
+       5.34849081,
+       5.35116604
+      ],
+      "tas": [
+       288.3996376,
+       287.8724246,
+       287.8297106,
+       287.1471834
+      ],
+      "t40": [
+       236.615958,
+       235.5253354,
+       235.4999859,
+       236.6906999
+      ],
+      "t60": [
+       207.1716927,
+       207.8105326,
+       206.230916,
+       206.1765652
+      ],
+      "pw": [
+       79.2418825,
+       109.3271365,
+       93.67960027,
+       79.11328513
+      ]
+     },
+     "shares": [
+      0.0004151516404,
+      0.9254213044,
+      0.05545790568,
+      0.01870563828
+     ],
+     "night": 0.07416354396,
+     "late": 0.6933820521,
+     "after_midnight": 0.2429624161,
+     "tenths": [
+      0.5713546982,
+      0.02705305145,
+      2.454510349e-06,
+      1.271053286e-08,
+      0.01325564927,
+      12.15146022,
+      16.02855136,
+      2.596023422,
+      0.4752201133,
+      0.7687110276
+     ],
+     "peak": 6,
+     "rain_less_evap": 0.6322565351
+    },
+    "comparison": {
+     "rain": {
+      "relative": -0.1009359228,
+      "limit": 0.1,
+      "within": false
+     },
+     "timing": {
+      "displaced": 0.1215342524,
+      "limit": 0.15,
+      "within": true
+     },
+     "late": {
+      "ratio": 0.4500381451,
+      "within": false
+     },
+     "after_midnight": {
+      "ratio": 0.1643113049,
+      "within": false
+     },
+     "peak": {
+      "tenths": 1,
+      "within": true
+     },
+     "evap": {
+      "relative": -0.1280553212,
+      "limit": 0.1,
+      "within": false
+     },
+     "t_low_each_quarter": {
+      "error": [
+       0.1625125117,
+       -1.782981853,
+       -0.6404576994,
+       0.3363522539
+      ],
+      "limit": 1.0,
+      "within": false
+     },
+     "q_low_each_quarter": {
+      "error": [
+       -0.1035118908,
+       0.1217321262,
+       -0.1062533984,
+       -0.4848070259
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "tas_each_quarter": {
+      "error": [
+       1.082697474,
+       -0.8986519475,
+       0.1339720254,
+       1.217559626
+      ],
+      "limit": 1.0,
+      "within": false
+     },
+     "evap_each_quarter": {
+      "error": [
+       -0.0360084066,
+       -0.3197558964,
+       -0.0677282616,
+       -0.05195221194
+      ],
+      "limit": 0.2,
+      "within": false
+     },
+     "t_low": {
+      "delta": -0.4713607957,
+      "limit": 0.5,
+      "within": true
+     },
+     "q_low": {
+      "delta": -0.1450698113,
+      "limit": 0.5,
+      "within": true
+     },
+     "pw": {
+      "relative": 0.07117632261,
+      "limit": 0.05,
+      "within": false
+     },
+     "t40": {
+      "delta": -0.8415807886,
+      "limit": 3.0,
+      "within": true,
+      "using_global_gas_constants": -1.130875214
+     },
+     "t60": {
+      "delta": 1.438238298,
+      "limit": 3.0,
+      "within": true,
+      "using_global_gas_constants": 0.9965072994
+     },
+     "sw": {
+      "relative": -0.405410841,
+      "limit": 0.1,
+      "within": false
+     },
+     "net": {
+      "relative": -0.5650256949,
+      "limit": 0.1,
+      "within": false
+     }
+    },
+    "drift": {
+     "pw": -0.08037940075,
+     "band": -0.05176813826,
+     "t40": -0.04817697843,
+     "t60": -0.02530845439,
+     "within": true
+    },
+    "winds": [
+     {
+      "height_m": 500,
+      "start_deg": -90,
+      "measured": 3.455642014,
+      "target": 3.76366756,
+      "ratio": 0.9181581419,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -90,
+      "measured": 3.457339413,
+      "target": 3.706278178,
+      "ratio": 0.9328332217,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 0,
+      "measured": 1.805724465,
+      "target": 1.818781564,
+      "ratio": 0.9928209639,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 0,
+      "measured": 1.847919265,
+      "target": 1.874304902,
+      "ratio": 0.9859224415,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 90,
+      "measured": 1.503346761,
+      "target": 1.584556704,
+      "ratio": 0.9487491094,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 90,
+      "measured": 1.523899704,
+      "target": 1.5857532,
+      "ratio": 0.9609942484,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": -180,
+      "measured": 2.285015528,
+      "target": 2.713656142,
+      "ratio": 0.8420431361,
+      "applies": true,
+      "within": false
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -180,
+      "measured": 2.287784636,
+      "target": 2.627591478,
+      "ratio": 0.8706774457,
+      "applies": true,
+      "within": true
+     }
+    ],
+    "water": {
+     "rain_from_accumulated_mm_day": 3.240315712,
+     "step_statistics": {
+      "integrated_rain": 3.240517945,
+      "evaporated_in_fall": 1.933891721,
+      "share_evaporated": 0.3737415175,
+      "cloud_evap": 1.558535875,
+      "condensed": 4.994910644,
+      "clipping": 0.2082172445,
+      "artificial": {
+       "asqv": 0.2075295339,
+       "asqc": 0.0006870254261,
+       "asqr": 3.468337571e-05,
+       "asqi": 4.874224002e-08,
+       "asqs": -2.062359987e-05,
+       "asqg": -1.342337248e-05
+      }
+     },
+     "column_water_change": -0.00251881832,
+     "terms": {
+      "boundary": 2.611164958,
+      "microphysics": -2.866886972,
+      "ascent": 1.863170864,
+      "nudging": 2.488676719e-09,
+      "resolved": -0.0352858404,
+      "prescribed": -1.310286231,
+      "inflow": -0.1621935476
+     },
+     "evaporation": 2.614012402,
+     "rain": 3.233480401,
+     "external_transport": 0.390691088,
+     "residual": 0.2643913772,
+     "after_clipping": 0.05617413274,
+     "boundary_over_evaporation": 0.9989107,
+     "within": true,
+     "inflow_heating_16_60_km_W_m2": 8.455304611
+    }
+   },
+   "day4": {
+    "storm": {
+     "n": 236,
+     "means": {
+      "ts": 293.1749878,
+      "tas": 287.8130225,
+      "rain": 3.229578177,
+      "evap": 2.621853647,
+      "t_low": 286.3810339,
+      "q_low": 5.446070978,
+      "t40": 236.0126703,
+      "t60": 206.7195991,
+      "pw": 90.37428515,
+      "sw": 102.9023156,
+      "net": 47.68472063,
+      "pwat": 90.37371308,
+      "band": 241.9464669,
+      "cloud_overlap_max": 0.998175596,
+      "cloud_overlap_random": 1.0,
+      "cloud_columns": 0.9999462063
+     },
+     "quarter_means": {
+      "rain": [
+       0.008243685163,
+       11.97443228,
+       0.6883595556,
+       0.2472771908
+      ],
+      "evap": [
+       3.166421898,
+       2.38845114,
+       2.201996216,
+       2.730545333
+      ],
+      "t_low": [
+       286.9224968,
+       286.4243652,
+       286.4952806,
+       285.681993
+      ],
+      "q_low": [
+       5.477262647,
+       5.599864785,
+       5.353997252,
+       5.353159229
+      ],
+      "tas": [
+       288.38416,
+       287.8791117,
+       287.8347603,
+       287.1540582
+      ],
+      "t40": [
+       236.5901524,
+       235.3998575,
+       235.3991589,
+       236.6615125
+      ],
+      "t60": [
+       207.0915021,
+       207.6431759,
+       206.0658834,
+       206.077835
+      ],
+      "pw": [
+       79.04075503,
+       109.4678693,
+       93.7216863,
+       79.26682997
+      ]
+     },
+     "shares": [
+      0.0006381394651,
+      0.9269346971,
+      0.05328556221,
+      0.01914160126
+     ],
+     "night": 0.07242716347,
+     "late": 0.6140511601,
+     "after_midnight": 0.2472771908,
+     "tenths": [
+      0.5714697791,
+      0.03583838587,
+      0.0006461044957,
+      1.094966645e-09,
+      0.02110762137,
+      12.03393916,
+      15.60998455,
+      2.453751023,
+      0.4787685188,
+      0.6836448277
+     ],
+     "peak": 6,
+     "rain_less_evap": 0.6077245306
+    },
+    "comparison": {
+     "rain": {
+      "relative": -0.1058098684,
+      "limit": 0.1,
+      "within": false
+     },
+     "timing": {
+      "displaced": 0.123047645,
+      "limit": 0.15,
+      "within": true
+     },
+     "late": {
+      "ratio": 0.3985485985,
+      "within": false
+     },
+     "after_midnight": {
+      "ratio": 0.1672293128,
+      "within": false
+     },
+     "peak": {
+      "tenths": 1,
+      "within": true
+     },
+     "evap": {
+      "relative": -0.1257449842,
+      "limit": 0.1,
+      "within": false
+     },
+     "t_low_each_quarter": {
+      "error": [
+       0.1462711317,
+       -1.771177843,
+       -0.6353934599,
+       0.326794269
+      ],
+      "limit": 1.0,
+      "within": false
+     },
+     "q_low_each_quarter": {
+      "error": [
+       -0.110420528,
+       0.1446008299,
+       -0.100746956,
+       -0.4828138366
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "tas_each_quarter": {
+      "error": [
+       1.067219866,
+       -0.8919648647,
+       0.1390217063,
+       1.22443447
+      ],
+      "limit": 1.0,
+      "within": false
+     },
+     "evap_each_quarter": {
+      "error": [
+       -0.03659477357,
+       -0.3126290526,
+       -0.06776889431,
+       -0.05022225529
+      ],
+      "limit": 0.2,
+      "within": false
+     },
+     "t_low": {
+      "delta": -0.4735935747,
+      "limit": 0.5,
+      "within": true
+     },
+     "q_low": {
+      "delta": -0.1392048868,
+      "limit": 0.5,
+      "within": true
+     },
+     "pw": {
+      "relative": 0.07157719989,
+      "limit": 0.05,
+      "within": false
+     },
+     "t40": {
+      "delta": -0.9119052452,
+      "limit": 3.0,
+      "within": true,
+      "using_global_gas_constants": -1.201199671
+     },
+     "t60": {
+      "delta": 1.310410753,
+      "limit": 3.0,
+      "within": true,
+      "using_global_gas_constants": 0.8686797548
+     },
+     "sw": {
+      "relative": -0.4219698177,
+      "limit": 0.1,
+      "within": false
+     },
+     "net": {
+      "relative": -0.5903751892,
+      "limit": 0.1,
+      "within": false
+     }
+    },
+    "drift": {
+     "pw": 0.3233390208,
+     "band": -0.03116771915,
+     "t40": 0.01792711584,
+     "t60": -0.08481799635,
+     "within": true
+    },
+    "winds": [
+     {
+      "height_m": 500,
+      "start_deg": -90,
+      "measured": 3.444656079,
+      "target": 3.760986906,
+      "ratio": 0.9158915373,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -90,
+      "measured": 3.445080007,
+      "target": 3.702805866,
+      "ratio": 0.930397145,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 0,
+      "measured": 1.829389467,
+      "target": 1.825153227,
+      "ratio": 1.002321032,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 0,
+      "measured": 1.880806053,
+      "target": 1.881570764,
+      "ratio": 0.9995935782,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 90,
+      "measured": 1.50099624,
+      "target": 1.571301935,
+      "ratio": 0.9552564061,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 90,
+      "measured": 1.521122791,
+      "target": 1.572514426,
+      "ratio": 0.9673188146,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": -180,
+      "measured": 2.308605166,
+      "target": 2.705916441,
+      "ratio": 0.8531694222,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -180,
+      "measured": 2.310869597,
+      "target": 2.620305276,
+      "ratio": 0.8819085389,
+      "applies": true,
+      "within": true
+     }
+    ],
+    "water": {
+     "rain_from_accumulated_mm_day": 3.238204697,
+     "step_statistics": {
+      "integrated_rain": 3.238558191,
+      "evaporated_in_fall": 1.939762305,
+      "share_evaporated": 0.3745929412,
+      "cloud_evap": 1.576185716,
+      "condensed": 4.887051364,
+      "clipping": 0.2095151706,
+      "artificial": {
+       "asqv": 0.2088361572,
+       "asqc": 0.0006762257471,
+       "asqr": 3.200406103e-05,
+       "asqi": 1.343080272e-08,
+       "asqs": -1.80833382e-05,
+       "asqg": -1.114655933e-05
+      }
+     },
+     "column_water_change": 0.01092307652,
+     "terms": {
+      "boundary": 2.617857783,
+      "microphysics": -2.94492991,
+      "ascent": 1.866598437,
+      "nudging": 2.818777749e-09,
+      "resolved": -0.03698270161,
+      "prescribed": -1.309650804,
+      "inflow": -0.1624183167
+     },
+     "evaporation": 2.620931039,
+     "rain": 3.215951275,
+     "external_transport": 0.3945293194,
+     "residual": 0.2514699509,
+     "after_clipping": 0.04195478028,
+     "boundary_over_evaporation": 0.9988274182,
+     "within": true,
+     "inflow_heating_16_60_km_W_m2": 9.006372403
+    }
+   },
+   "combined": {
+    "storm": {
+     "n": 472,
+     "means": {
+      "ts": 293.1749878,
+      "tas": 287.8126308,
+      "rain": 3.238379878,
+      "evap": 2.618389345,
+      "t_low": 286.3821503,
+      "q_low": 5.443138516,
+      "t40": 236.0478326,
+      "t60": 206.7835129,
+      "pw": 90.35738063,
+      "sw": 104.3762499,
+      "net": 49.16019711,
+      "pwat": 90.35683673,
+      "band": 241.9701243,
+      "cloud_overlap_max": 0.9963860567,
+      "cloud_overlap_random": 1.0,
+      "cloud_columns": 0.9690562103
+     },
+     "quarter_means": {
+      "rain": [
+       0.008356580908,
+       11.99303451,
+       0.7067799626,
+       0.2453501058
+      ],
+      "evap": [
+       3.167131865,
+       2.376229215,
+       2.2023257,
+       2.728217455
+      ],
+      "t_low": [
+       286.9310039,
+       286.4190938,
+       286.4912954,
+       285.6872819
+      ],
+      "q_low": [
+       5.481038364,
+       5.588109323,
+       5.351275621,
+       5.352098088
+      ],
+      "tas": [
+       288.392208,
+       287.8764149,
+       287.8309469,
+       287.1511516
+      ],
+      "t40": [
+       236.6016228,
+       235.4641846,
+       235.449786,
+       236.6754424
+      ],
+      "t60": [
+       207.1321271,
+       207.7249699,
+       206.1492703,
+       206.1280385
+      ],
+      "pw": [
+       79.16602849,
+       109.3643547,
+       93.70418528,
+       79.19662736
+      ]
+     },
+     "shares": [
+      0.0006451204122,
+      0.9258513081,
+      0.05456276745,
+      0.01894080403
+     ],
+     "night": 0.07350357148,
+     "late": 0.6532174062,
+     "after_midnight": 0.2453501058,
+     "tenths": [
+      0.5709707047,
+      0.03253570194,
+      0.0003498376509,
+      9.645287237e-09,
+      0.02096115716,
+      12.074039,
+      15.79737707,
+      2.557409893,
+      0.4789177898,
+      0.7252433624
+     ],
+     "peak": 6,
+     "rain_less_evap": 0.6199905328
+    },
+    "comparison": {
+     "rain": {
+      "relative": -0.1033728956,
+      "limit": 0.1,
+      "within": false
+     },
+     "timing": {
+      "displaced": 0.1219642561,
+      "limit": 0.15,
+      "within": true
+     },
+     "late": {
+      "ratio": 0.4239693672,
+      "within": false
+     },
+     "after_midnight": {
+      "ratio": 0.1659260583,
+      "within": false
+     },
+     "peak": {
+      "tenths": 1,
+      "within": true
+     },
+     "evap": {
+      "relative": -0.1269001527,
+      "limit": 0.1,
+      "within": false
+     },
+     "t_low_each_quarter": {
+      "error": [
+       0.1547781724,
+       -1.776449261,
+       -0.6393787004,
+       0.3320831363
+      ],
+      "limit": 1.0,
+      "within": false
+     },
+     "q_low_each_quarter": {
+      "error": [
+       -0.1066448113,
+       0.1328453676,
+       -0.103468587,
+       -0.4838749778
+      ],
+      "limit": 1.0,
+      "within": true
+     },
+     "tas_each_quarter": {
+      "error": [
+       1.075267821,
+       -0.8946616164,
+       0.1352083393,
+       1.221527802
+      ],
+      "limit": 1.0,
+      "within": false
+     },
+     "evap_each_quarter": {
+      "error": [
+       -0.0363787612,
+       -0.3161463933,
+       -0.06762940502,
+       -0.05103197138
+      ],
+      "limit": 0.2,
+      "within": false
+     },
+     "t_low": {
+      "delta": -0.4724771852,
+      "limit": 0.5,
+      "within": true
+     },
+     "q_low": {
+      "delta": -0.142137349,
+      "limit": 0.5,
+      "within": true
+     },
+     "pw": {
+      "relative": 0.07137676125,
+      "limit": 0.05,
+      "within": false
+     },
+     "t40": {
+      "delta": -0.8767430169,
+      "limit": 3.0,
+      "within": true,
+      "using_global_gas_constants": -1.166037442
+     },
+     "t60": {
+      "delta": 1.374324525,
+      "limit": 3.0,
+      "within": true,
+      "using_global_gas_constants": 0.9325935271
+     },
+     "sw": {
+      "relative": -0.4136903293,
+      "limit": 0.1,
+      "within": false
+     },
+     "net": {
+      "relative": -0.5777004421,
+      "limit": 0.1,
+      "within": false
+     }
+    },
+    "drift": {
+     "pw": 0.24295962,
+     "band": -0.08293585741,
+     "t40": -0.03024986259,
+     "t60": -0.1101264507,
+     "within": true
+    },
+    "winds": [
+     {
+      "height_m": 500,
+      "start_deg": -90,
+      "measured": 3.450149047,
+      "target": 3.762327233,
+      "ratio": 0.9170252434,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -90,
+      "measured": 3.45120971,
+      "target": 3.704542022,
+      "ratio": 0.9316157542,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 0,
+      "measured": 1.817556966,
+      "target": 1.821967396,
+      "ratio": 0.9975793038,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 0,
+      "measured": 1.864362659,
+      "target": 1.877937833,
+      "ratio": 0.9927712335,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": 90,
+      "measured": 1.502171501,
+      "target": 1.57792932,
+      "ratio": 0.9519890923,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 1000,
+      "start_deg": 90,
+      "measured": 1.522511247,
+      "target": 1.579133813,
+      "ratio": 0.9641432759,
+      "applies": true,
+      "within": true
+     },
+     {
+      "height_m": 500,
+      "start_deg": -180,
+      "measured": 2.296810347,
+      "target": 2.709786292,
+      "ratio": 0.8475983344,
+      "applies": true,
+      "within": false
+     },
+     {
+      "height_m": 1000,
+      "start_deg": -180,
+      "measured": 2.299327117,
+      "target": 2.623948377,
+      "ratio": 0.8762851957,
+      "applies": true,
+      "within": true
+     }
+    ],
+    "water": {
+     "rain_from_accumulated_mm_day": 3.239260205,
+     "step_statistics": {
+      "integrated_rain": 3.239538068,
+      "evaporated_in_fall": 1.936827013,
+      "share_evaporated": 0.3741673902,
+      "cloud_evap": 1.567360795,
+      "condensed": 4.940981004,
+      "clipping": 0.2088662075,
+      "artificial": {
+       "asqv": 0.2081828456,
+       "asqc": 0.0006816255866,
+       "asqr": 3.334371837e-05,
+       "asqi": 3.108652137e-08,
+       "asqs": -1.935346903e-05,
+       "asqg": -1.228496591e-05
+      }
+     },
+     "column_water_change": 0.004202129099,
+     "terms": {
+      "boundary": 2.614962749,
+      "microphysics": -2.913422477,
+      "ascent": 1.865557812,
+      "nudging": 2.653720497e-09,
+      "resolved": -0.0361197048,
+      "prescribed": -1.302845113,
+      "inflow": -0.1635925033
+     },
+     "evaporation": 2.617924735,
+     "rain": 3.231533414,
+     "external_transport": 0.3991201978,
+     "residual": 0.2577723015,
+     "after_clipping": 0.04890609398,
+     "boundary_over_evaporation": 0.9988685746,
+     "within": true,
+     "inflow_heating_16_60_km_W_m2": 8.730838507
+    }
+   }
+  },
+  "unsmoothed": {
+   "day3": {
+    "unsmoothed_rain_shares": [
+     8.677476353e-09,
+     0.9285422574,
+     0.05307071002,
+     0.01838702386
+    ],
+    "unsmoothed_night": 0.07145773387,
+    "unfiltered_distance": 0.1246552054
+   },
+   "day4": {
+    "unsmoothed_rain_shares": [
+     1.662027943e-09,
+     0.9310918042,
+     0.0499118393,
+     0.01899635482
+    ],
+    "unsmoothed_night": 0.06890819412,
+    "unfiltered_distance": 0.1272047522
+   },
+   "combined": {
+    "unsmoothed_rain_shares": [
+     5.179285909e-09,
+     0.9298135661,
+     0.05149556746,
+     0.01869086128
+    ],
+    "unsmoothed_night": 0.07018642874,
+    "unfiltered_distance": 0.1259265141
+   }
+  },
+  "rain_budget": {
+   "day3": {
+    "components_mm_day": {
+     "surface_exchange": -0.387792554,
+     "transport": -0.222086828,
+     "depletion": 0.00251881832,
+     "clipping": 0.2082172445,
+     "internal_resolved": -0.0352858404,
+     "closure": 0.05617413274,
+     "sampling": 0.013701178
+    },
+    "rain_difference_mm_day": -0.364553849,
+    "residual_integrated_mm_day": 0.06321167674
+   },
+   "day4": {
+    "components_mm_day": {
+     "surface_exchange": -0.381099729,
+     "transport": -0.2182485966,
+     "depletion": -0.01092307652,
+     "clipping": 0.2095151706,
+     "internal_resolved": -0.03698270161,
+     "closure": 0.04195478028,
+     "sampling": 0.013626902
+    },
+    "rain_difference_mm_day": -0.382157251,
+    "residual_integrated_mm_day": 0.06456169628
+   },
+   "combined": {
+    "components_mm_day": {
+     "surface_exchange": -0.383994763,
+     "transport": -0.2136577182,
+     "depletion": -0.004202129099,
+     "clipping": 0.2088662075,
+     "internal_resolved": -0.0361197048,
+     "closure": 0.04890609398,
+     "sampling": 0.006846464
+    },
+    "rain_difference_mm_day": -0.37335555,
+    "residual_integrated_mm_day": 0.05691074798
+   }
+  },
+  "method": {
+   "water": true,
+   "wind": false,
+   "drift": true,
+   "inflow": true
+  },
+  "forcing_years": [
+   {
+    "year": 157,
+    "ts": 293.1782106,
+    "rain": 4.086173025,
+    "evap": 3.004659918,
+    "shares": [
+     0.003885461609,
+     0.8251824533,
+     0.07362886203,
+     0.09730322302
+    ],
+    "night": 0.1709320851,
+    "t40": 236.9453887,
+    "t60": 205.4160431,
+    "displaced": 0.1006688548,
+    "relative_rain": -0.2074785237
+   },
+   {
+    "year": 158,
+    "ts": 293.2309444,
+    "rain": 3.451789633,
+    "evap": 3.001723992,
+    "shares": [
+     0.004818420379,
+     0.8051604918,
+     0.08051423563,
+     0.1095068522
+    ],
+    "night": 0.1900210878,
+    "t40": 236.9449209,
+    "t60": 205.4437031,
+    "displaced": 0.1206908163,
+    "relative_rain": -0.06182582883
+   },
+   {
+    "year": 159,
+    "ts": 293.1532756,
+    "rain": 3.312211024,
+    "evap": 3.029853876,
+    "shares": [
+     0.00357864864,
+     0.7883006019,
+     0.1022879468,
+     0.1058328027
+    ],
+    "night": 0.2081207495,
+    "t40": 236.9159361,
+    "t60": 205.3977405,
+    "displaced": 0.1375507062,
+    "relative_rain": -0.02229059244
+   },
+   {
+    "year": 160,
+    "ts": 293.1357862,
+    "rain": 3.596768027,
+    "evap": 2.95959226,
+    "shares": [
+     0.005399173165,
+     0.7925283717,
+     0.1030198445,
+     0.09905261058
+    ],
+    "night": 0.2020724551,
+    "t40": 236.8920567,
+    "t60": 205.3792665,
+    "displaced": 0.1333229364,
+    "relative_rain": -0.09964171898
+   }
+  ],
+  "site_cloud_fraction": 0.7972063043,
+  "sea_K_by_quarter": [
+   292.7840002,
+   293.5633832,
+   293.4174293,
+   292.9349349
+  ],
+  "site_sea_interval_range_K": [
+   292.358871,
+   293.9247586
+  ]
+ },
+ "longer_global_sample": {
+  "years": [
+   31,
+   160
+  ],
+  "reference": {
+   "ts": 293.1259514,
+   "tas": 287.4192228,
+   "pw": 84.09835898,
+   "sw": 180.9676155,
+   "cover": 0.7952495041,
+   "rain": 3.526019566,
+   "conv": 1.467947174,
+   "evap": 3.027988154,
+   "net": 119.3550047,
+   "t_low": 286.8563721,
+   "q_low": 5.577728679,
+   "ps": 121649.041,
+   "t40": 236.953514,
+   "t60": 205.427162,
+   "lab40": 237.2429816,
+   "lab60": 205.8688999,
+   "excess": 1.39719199,
+   "b_l": -3.364573191,
+   "q_fall": 3.122989674,
+   "wind": 2.395530441
+  },
+  "timing": {
+   "by_quarter_mm_day": [
+    0.1330942966,
+    11.35572868,
+    1.189969011,
+    1.427999132
+   ],
+   "shares": [
+    0.009434767659,
+    0.8049831165,
+    0.08435433693,
+    0.1012277789
+   ],
+   "night": 0.1855821158,
+   "evening_late_mm_day": 1.544958636,
+   "after_midnight_mm_day": 1.427999132
+  },
+  "displaced": 0.1208681916,
+  "relative_rain": -0.08157631647,
+  "t40": -0.9056814,
+  "t60": 1.3563509
+ }
+}

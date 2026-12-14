@@ -4,9 +4,17 @@ A study of 9 November 2026, by reading and arithmetic; no model ran. That day Te
 gap between its GCM and CM1 to this project, carrying the gap as a range in its own studies meanwhile (Terluna's
 `research/decisions.md` at `03da9585`, line 846). The study asks whether ExoPlaSim and CM1, run on the Moon, a
 low-gravity waterworld and Earth, can separate the gap's causes without a third model, ROCKE-3D lying beyond the
-machine's present resources, and whether MITgcm belongs in the lab. By the author's decision of 9 November 2026,
-MITgcm stays out of the lab for now, and section 2 keeps the assessment behind that decision. The series is a
-proposal: its runs wait on the stages and ports named below, and on the author's word (`PLAN.md`, "Decisions").
+machine's present resources, and whether MITgcm belongs in the lab. The decision of 9 November 2026 deferred MITgcm
+on the grounds in section 2. On 13 December 2026 the lab used MITgcm as an ocean beneath ExoPlaSim
+(sections 46–50). The [guide to ocean models](ocean_models.md) develops the method for other worlds.
+[Section 51](#51-ocean-models-and-the-atmospheric-comparison) relates those results to the proposed
+atmospheric tests in section 1. The [reassessment at the original sites](open_moon_agreement.md)
+follows in section 52. The [Near-side Sea comparison](open_moon_matched.md)
+in section 53 led to the [high ice study](open_moon_high_ice.md) in section 54
+and the [water budget and ice turnover estimates](open_moon_ice_residence.md)
+in section 55.
+Further runs depend on the stages and ports named below and on the
+author's direction (`PLAN.md`, "Decisions").
 
 Tags: [read] a named source; [calc] arithmetic here; [lit] published work, "to verify" marking a figure unchecked
 against its source; [int] interpretation; [prop] proposal. The paper is cited from its version 2 draft on
@@ -107,6 +115,9 @@ to verify], so ERA5 and observed forcing give the sharp targets. Within the fami
 Sotin's relation, so g, H/R and the cell in scale heights change together [read: `waterworlds.md`; calc].
 
 ## 2. MITgcm, left out for now
+
+This assessment dates from 9 November 2026. The later basin experiments used MITgcm for
+the ocean while ExoPlaSim continued to compute the atmosphere.
 
 | Package | Physics | Earth values compiled in checkpoint69s [read: Terluna's checkout, `ocean/src/MITgcm` on the research drive] | Convection independent of simplified Betts–Miller |
 |---|---|---|---|
@@ -452,7 +463,11 @@ while the boxes ran: each box's budgets, and each box against its nudging target
 
 **The imposed box repeats Terluna's.** With the lab's writer, extraction and build, `sea_imposed` stands within
 0.1 km, 0.3 g/kg and 0.4 K of Terluna's turned box in the three measures after midnight and within 0.2 mm/day in the
-afternoon's rain, and it holds the forcing climate's own split of the rain, a tenth of it by night [calc].
+afternoon's rain [calc]. Its nighttime share approached the single global grid
+point's share over years 45 to 49.
+The atmospheric forcing for the imposed box used six sea cells over years 10 to 49.
+Across those cells and years the nighttime share averaged 52.40% against 10.10% in CM1
+on days three and four by the [original quarter test](open_moon_matched.md#rain-timing-amount-and-upper-air).
 
 **The couplings part.** By the rules' three questions [calc]:
 
@@ -5895,8 +5910,8 @@ updates accounted for 0.991 W/m² of the 1.068 W/m² microphysical heat excess.
 
 In the [global continuations](open_moon_columns.md#climate-with-an-adjusting-sea) at full shield light, unit ice
 factors, 400 ppm carbon dioxide, and 0.20 bare land reflectance, revised phase and size first satisfied both trend
-bounds in years 28–47 at 10.93 °C (years 31–160 mean 10.91 °C), while adding the cloud-water estimate satisfied them
-in years 31–50 at 12.70 °C (years 31–160 mean 12.71 °C), against 15.44 °C in the original run whose two bounds
+bounds in years 28–47 at 284.08 K (years 31–160 mean 284.06 K), while adding the cloud-water estimate satisfied them
+in years 31–50 at 285.85 K (years 31–160 mean 285.86 K), against 288.59 K in the original run whose two bounds
 passed only in separate windows; local temperatures, snow distributions, and residual net fluxes are archived in
 [validation/open_moon_columns.json](../validation/open_moon_columns.json).
 
@@ -5907,17 +5922,195 @@ and its [numerical record](../validation/open_moon_seas.json) coupled ExoPlaSim 
 layer, JMD95Z equation of state, GGL90 turbulence closure, thin-ice heat fix) from year 60 of the revised-phase
 full-light run with practical salinity 35 in South Pole–Aitken and fresh water elsewhere. In year 62, circulation
 narrowed the local water temperature range from 4.31 to 2.88 K while widening the local land range from 16.83 to
-18.53 K and cooling the global surface from 10.94 to 8.66 °C. At the same time, water below 243 m gained
+18.53 K and cooling the global surface from 284.09 to 281.81 K. At the same time, water below 243 m gained
 +36.44 W/m² per unit wet area (64.3% in the large near-side basin and 20.7% in South Pole–Aitken) from cold initial
-deep water (4.50 °C mean), showing that early cooling blends circulation effects with deep-profile adjustment.
+deep water (277.65 K mean), showing that early cooling blends circulation effects with deep-profile adjustment.
 
-Seawater in South Pole–Aitken left that basin 0.82 °C warmer (12.01 against 11.19 °C) and raised the global mean by
-0.12 °C relative to the circulating freshwater control. Three one-year perturbations run in year 62 from the coupled
-year-61 state moved global surface temperature to 9.126 °C under the revised cloud-water estimate, 8.730 °C under
-dark biological crust, and 8.486 °C under pale crust, leaving equilibrium temperature and multidecadal cycles open
-until initial deep-profile sensitivity is separated.
+Seawater in South Pole–Aitken left that basin 0.82 K warmer (285.16 against 284.34 K) and raised the global mean by
+0.12 K relative to the circulating freshwater control. Three one-year perturbations run in year 62 from the coupled
+year-61 state moved global surface temperature to 282.276 K under the revised cloud-water estimate, 281.880 K under
+dark biological crust, and 281.636 K under pale crust, leaving equilibrium temperature and multidecadal cycles open.
+Section 47 tests the sensitivity to the deep initial temperature.
+
+## 47. Initial deep temperature and surface heat exchange, 13 December 2026
+
+In the [paired test of the initial profile](open_moon_deep_water.md), halving the initial temperature
+contrast below 243 m with the layer centred at 198 m in the large near-side basin reduced its second-year
+deep heat uptake with currents from 57.58 to 46.29 W/m² of basin area. Relative to isolated columns,
+currents cooled the global surface by 2.28 K at the original start and 2.24 K at the warmer start.
+Over the whole water area the extra net heat supplied to liquid water fell from 24.98 to 22.94 W/m²,
+with lower evaporative heat loss and greater absorption of sunlight contributing most at both starts.
+
+Currents deepened the mixed layer by day and night and narrowed the local temperature range over water
+in both comparisons. In year 62 the two starts agreed on the sign of the circulation effect on net
+surface heating over 97.2% of water area, compared with 70.7% of land for precipitation. The
+[numerical record](../validation/open_moon_deep_water.json) separates surface heat exchange from storage
+by depth and local redistribution. The two years measure adjustment to circulation and the chosen profile,
+leaving coupled equilibrium and sensitivity to other initial states open.
+
+## 48. Cloud water and basin circulation, 13 December 2026
+
+With the same atmosphere and the warmer deep profile from section 47, the
+[paired comparison of cloud water estimates](open_moon_cloud_seas.md) changed only the
+water amount supplied to radiation. In year 62 the ascent estimate raised the global
+surface mean by 1.03 K in each ocean mode, to 285.16 K over isolated columns and 282.92 K
+with currents. The difference of 2.24 K between ocean modes includes 1.24 K from cooling
+on land, where daily lows declined more than highs. Over water, highs declined more and
+the daily range narrowed under both cloud treatments.
+
+With currents, the upper 243 m lost 8.57 W/m² under the reference treatment and 0.67 W/m²
+under the ascent estimate. Deeper water gained 32.22 and 30.21 W/m² respectively. The
+[numerical record](../validation/open_moon_cloud_seas.json) separates these two years of
+adjustment from an earlier all-freshwater pair in which the surface contrast narrowed
+from 3.24 K in year six to 2.16 K in year eighteen. The eventual contrast with seawater
+in South Pole–Aitken remains open.
+
+## 49. Freshwater ice growth and melt, 13 December 2026
+
+Across both cloud treatments in section 48, [ice in Rozhdestvenskiy](open_moon_freshwater_ice.md)
+persisted through the second year of circulation in the same eight of eleven cells.
+The same cells retained ice at every observation from year 2 through year 20 in the
+earlier all-freshwater control. Over its final five years the northern basin lost an
+average of 0.028 m of ice per year as gains fell to 0.502 m against losses of 0.530 m.
+
+The [annual observations](../validation/open_moon_freshwater_ice.json) distinguish local
+thickening from an increase in total volume. From the end of year 16 to the end of year 20,
+the thickest cell grew by 0.660 m while ice volume across all basins declined by 7.6%.
+Because the ocean continued to warm at depth, the eventual thickness and extent with
+seawater in South Pole–Aitken remain open.
+
+## 50. Regional warmth during ocean adjustment, 13 December 2026
+
+In the [twenty-year freshwater control](open_moon_regional_warmth.md), low-latitude
+water exported heat in every year as the ocean gained heat at depth. Between years
+4–8 and 16–20, the highest five-year land air mean rose by 0.58 K and shifted to the
+Near-side Sea. The [regional map](../validation/open_moon_regional_warmth.svg)
+locates the largest local increase, 2.04 K, at 36° N.
+
+Across the shorter pairs with seawater, warming only the deep Near-side Sea at the
+start changed the second-year land air mean with currents by +0.002 K, compared with
++1.10 K from estimating cloud water from ascent at the warmer start. The
+[numerical record](../validation/open_moon_regional_warmth.json) separates these
+comparisons from the long freshwater adjustment. The thermal distribution after the
+coupled ocean settles remains open.
+
+## 51. Ocean models and the atmospheric comparison
+
+On 13 December 2026 the lab concluded the Open Moon ocean series in sections 46–50.
+In the global model at full light, [reducing slab depth](ocean_models.md) from 50 m to
+15 m at the original freezing threshold more than tripled the mean local temperature
+range over water in years 71–80. The mean nighttime rain rate over water rose by only
+0.023 mm per 24 hours. Because these averages span the whole ocean, testing agreement
+with Cloud Model 1 (CM1) still requires sampling the same locations under comparable
+atmospheric forcing and sea temperatures.
+
+### Proposed Earth test
+
+The lab has examined dilution in published CM1 simulations (section 15) and compared
+the global model's convection schemes on Earth, including runs on fifteen levels
+(section 12) and runs with observed sea temperatures (section 19). The open question in
+step 3 of section 1 is how well CM1 reproduces rain and upper-air temperatures when
+observations constrain the large-scale atmospheric forcing.
+
+Before a run, check the available period and forcing fields from the Tropical Warm Pool
+International Cloud Experiment (TWP-ICE). Identify which rain and upper-air observations
+contributed to constructing the forcing, so that the comparison distinguishes independent
+measurements from quantities already constrained by the inputs. The proposed Earth
+boxes in step 4 would then compare prescribed ascent with ascent responding to the
+simulated atmosphere. The gravity pair and the rotating waterworld follow in steps 5 and 6.
+
+## 52. Rain and upper air at the original sites
+
+The [comparison of saved weather at the November sites](open_moon_agreement.md) on
+13 December 2026 used the historical Near-side Sea storm as a fixed reference. In
+years 31–160 at full light with a 50 m slab, revising cloud phase and particle sizes
+reduced the share of rain that would need to change quarters to match that storm
+from 23.19% to 10.91%. The revised run met the original 15% timing tolerance in all
+thirteen decades, even as the mean rain rate rose from 3.331 to 3.526 mm per 24 hours.
+After midnight the revised rate still exceeded the historical storm rate elevenfold.
+
+During the early intervals when all three slab runs shared sea temperatures near
+300 K, the nighttime share changed from 40.8% to 41.5%. The later shift toward
+afternoon rain developed as the climates adjusted. Against a separate 300 K storm
+experiment with steady sunlight, both original and revised upper-air temperatures
+differed by less than 3 K at 40 and 60 km. The revised global model had about a
+third less column vapour than that storm experiment.
+
+The [numerical record](../validation/open_moon_agreement.json) identifies four
+atmospheric fields missing from the 458 full-light year files. Replaying years
+157–160 with the fields saved supplied the daily forcing for the following test.
+
+## 53. Storms under the updated climate
+
+The [comparison over the same six sea cells](open_moon_matched.md) used the
+lab's imposed ascent and Morrison microphysics with a 293.175 K sea under full
+sunlight. Compared with the 30 November lab pair, the fraction of rain that would
+need to change quarters declined from 42.92% to 12.20% and the absolute temperature
+differences at 40 and 60 km fell from over 8 K to under 1.4 K. CM1 produced 3.238
+against 3.612 mm of rain per 24 hours, with only 7.35% falling at night against
+19.17% in ExoPlaSim. After midnight on day three the low wind reached 84.2% of
+its target against an 85% minimum.
+
+The sea absorbed 196–197 W/m² of sunlight in both clear-sky calculations. With
+clouds included it absorbed 104 W/m² in CM1 and 178 W/m² in ExoPlaSim. CM1
+produced far more suspended ice in the upper air. The [numerical
+record](../validation/open_moon_matched.json) distinguishes adjustment under
+the original executable from measurement after a negative gas absorption
+calculation interrupted CM1. A separate trial limited absorption to zero
+where it became negative. The large solar difference preceded that change.
+
+## 54. High ice and radiation at the Near-side Sea
+
+In the [radiation calculations on saved columns](open_moon_high_ice.md),
+omitting suspended ice above about 59 km in CM1 increased sunlight absorbed
+by the sea by 37.35 W/m² and infrared escape by 112.27 W/m². These changes
+closed 51% and 78% of the differences in section 53. Giving the upper three
+layers of ExoPlaSim the storm's ice mass per cloudy area, cover and particle
+sizes reduced solar absorption from 178.95 to 107.29 W/m². The lower clouds
+already shaded the water more strongly in CM1, reducing the effect of
+additional ice on the sunlight reaching the water.
+
+The prescribed circulation supplied vapour to CM1's upper air in the
+afternoon, largely because condensation removed water there in ExoPlaSim.
+ExoPlaSim assigns radiation an ice amount from a separate height profile.
+Determining how much ice remains aloft therefore requires tracing the fate
+of that afternoon condensate. The numerical correction in CM1 added most of
+its vapour in the morning and after midnight, with a possible influence on
+later weather. The [water budget](../../notes/cm1.md#water-conservation-on-unequal-layers)
+identifies a source of error on layers of unequal thickness.
+
+## 55. Vapour conservation and high ice turnover
+
+In the [reconstruction from saved fields](open_moon_ice_residence.md),
+weighting the vapour correction by layer thickness restored the original
+column budget by removing 95.9% of the compensating water below 20 km.
+Limiting the prescribed drying locally left 0.241 mm per 24 hours of
+unmet demand, which requires a separate entry in the forcing budget.
+The sampled air near 85 km had positive or zero vapour before correction
+throughout, and the immediate difference in ice growth between the two
+treatments was small. Changes to subsequent convection remain open.
+
+Above 58.79 km the estimated turnover time of suspended ice was 35 Earth
+hours. With continuing growth and transport the mass took 99–102 hours
+to fall to half its afternoon peak. Using the earlier measurement day's
+growth, transport and cover in the two layers near 67 and 85 km reduced
+the next day's differences in sunlight absorbed by the sea and infrared
+escape by 75% and 94%. With the same storm estimates of loss time, the
+prescribed vapour supply, estimated growth fractions and ExoPlaSim's own
+cloud cover, the reductions were 37% and 32%.
+
+The comparison favours more persistent upper ice in ExoPlaSim at this
+site, especially near 85 km. Both days used the same circulation and a
+prescribed sea temperature of 293.175 K. The local comparison can pause
+with both ice factors at one. Independent tests of cloud growth and area,
+the response of the coupled climate and the Earth comparison in section
+51 remain open.
 
 ## First steps, at the author's word [prop]
+
+The original November proposal below records the initial priorities. Sections 9, 12, 15
+and 19 report the subsequent Earth comparisons, and section 51 describes the remaining
+test under observed atmospheric forcing.
 
 1. After a rights review, read CM1's RCEMIP output at 300 K, at 1 km and, if CM1 ran it, at 200 m, through the
    dilution report's zero-buoyancy inversion: no runs, and it settles whether CM1 at the lunar grid's scaled spacing

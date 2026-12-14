@@ -1,0 +1,2199 @@
+{
+ "archive": "steam_collection_20261214_UrQrdnqh",
+ "prior": "steam_transport_20261214_woq0yX2J",
+ "parent": "6fedf5e0b723255f04f1b0f969f23f082cc3fd12",
+ "scope": "Saved states only. Spectral arithmetic, no time integration. 310 K pure steam, complete cloud cover, prescribed falling radii and counterflow. All temperatures in K.",
+ "configuration": {
+  "escape_cooling_w_m2": 0.0,
+  "gas_constant": 461.5228083,
+  "gravity_m_s2": 2.3,
+  "insolation_w_m2": 1361,
+  "layers": [
+   {
+    "altitude_km": 131.632868,
+    "area": 1.071245936,
+    "bottom_pa": 794.3282347,
+    "k": 9,
+    "latent_j_kg": 2495835.315,
+    "layer_mass": 76.09147924,
+    "mid_k": 275.1997332,
+    "thickness_km": 13.61350446,
+    "top_k": 273.5883732,
+    "top_pa": 630.9573445
+   },
+   {
+    "altitude_km": 383.053999,
+    "area": 1.214139661,
+    "bottom_pa": 10.0,
+    "k": 28,
+    "latent_j_kg": 2838534.103,
+    "layer_mass": 1.085714119,
+    "mid_k": 229.9706919,
+    "thickness_km": 12.9009326,
+    "top_k": 228.9807223,
+    "top_pa": 7.943282347
+   }
+  ],
+  "ocean_radius_km": 3759.852599,
+  "profile_sha256": "6a5759ccc72fd1152c47a5fe93774c2a8c650f5dc6f44ff717807becb31f7aa3",
+  "star": "Sun, TSIS-1"
+ },
+ "inputs": {
+  "steam_transport_20261214_woq0yX2J/steam_transport.json": "e7d1295b75152b5a721760394cd270563e3db0a7b04de603548ad80dffe1f5d1",
+  "steam_transport_20261214_woq0yX2J/transport.py": "ce0780b363c64cf52a21ba0ecce4e6a954fabf4f65d94e53b7382bd5cd891d04",
+  "steam_transport_20261214_woq0yX2J/flow.py": "6ea5d3ece7254c84eade390dd22678f2fabdce423fcf48eb4e9e34c581b3ad2d",
+  "steam_transport_20261214_woq0yX2J/bank.py": "e4ed208761b01d6bca89137f82a47edf6009ece1fae25974f8408b3aaead4dc8",
+  "steam_transport_20261214_woq0yX2J/variants.py": "3ee701edf859435ca31eb761fb9886e73d013605923f331a6834acf02e8bcf79",
+  "steam_transport_20261214_woq0yX2J/repeat_capture.py": "6b95421472bc1dd45418e7b4fa8e4c7b6f68f073b45b2aab27bc22a2b5609b71",
+  "steam_transport_20261214_woq0yX2J/coupled.json": "71577376a0343fcc83e20502eef97fdfc575824c1ea7e997b8565bc961766901",
+  "steam_transport_20261214_woq0yX2J/confirm.json": "3946113fd86e5918d88fe0098c0e1c8713deef71ed8d5f93ca4818e3979169e8",
+  "steam_transport_20261214_woq0yX2J/variants.json": "4b757772e32dc75634c5f6595b74580fd1881b8c34d023ed550b95211d1e508b",
+  "steam_transport_20261214_woq0yX2J/repeat_capture.json": "faa1eabcb0a79e82a9960e2ea02436f8a8cb8638103f27c4d4adbfeed3fed040",
+  "steam_growth_20261214_uMCr7dzg/growth.py": "a6accc26854a57d094f5dc59320a6883b9adde252eb253afc23e202fe3b6a887",
+  "steam_growth_20261214_uMCr7dzg/moments.py": "0e9b41bd38894379cd87dbbf4b3805414d97471c1510303c1ca196c150668c60",
+  "steam_growth_20261214_uMCr7dzg/motion.py": "cd20e0df975a91500fb48fa26ea7d32a432dee90888253df0d914532b343f6d3",
+  "lab/python/atmosphere/rain/breakup.py": "38ab0aea3e327b1515dc9d5eeba0dc4b715051274a798c26c7a22ce4619c7038",
+  "lab/python/atmosphere/rain/sources.json": "92cece854def014727727f55d1392135a9b726182a5edf9f75634978c3173484",
+  "lab/lab/validation/steam_transport.json": "e7d1295b75152b5a721760394cd270563e3db0a7b04de603548ad80dffe1f5d1",
+  "lab/python/atmosphere/rain/vendor/rainprops/data/gunn1949_r_m_v_mpers.csv": "00a3c9c22f57225759a7b2d9e64ddf5c690bcf6846f7908ff11e471ba8439f94",
+  "lab/python/atmosphere/rain/vendor/rainprops/PROVENANCE.json": "254f1a418a6adc23d19fd442d606ed62ae09323c21e5f79398c7871a5dd831af",
+  "lab/python/atmosphere/rain/drops.py": "8e0d67ec86b357cca1ab83866c5714bbd261cd1075ea7ee3562679c66b3054aa",
+  "lab/python/atmosphere/tests/test_rain_drops.py": "acaf4a83d328bee83a8cfa1dd4a4c5ea0d6287ba4dbc95576a6141fcd11e21a6",
+  "lab/python/atmosphere/tests/test_rain_breakup.py": "a705f302234f5f49742208ad4774f9a9628fc0230ae86355844eed076129a425"
+ },
+ "sources": {
+  "ohno": {
+   "credit": "Ohno & Okuzumi (2017), eqs. 9-10, section 2.6",
+   "url": "https://arxiv.org/pdf/1701.00917",
+   "use": "Impact probability in flow around a sphere and rarefied limit.",
+   "archive_file": "sources/ohno.pdf",
+   "sha256": "9d2eaa427e3582cab2b5b8ff740847bbf429931c133903d83c9c1dd9d917cf11"
+  },
+  "ochs": {
+   "credit": "Ochs & Beard, Drop rebound in clouds and precipitation, N82-23451",
+   "url": "https://ntrs.nasa.gov/api/citations/19820015577/downloads/19820015577.pdf",
+   "use": "Measured cloud-drop collection in air at lower speeds.",
+   "archive_file": "sources/ochs.pdf",
+   "sha256": "fad5b091ba4ca9c77535e688a12b600edc74b873a05b62a0c0adbaa7709ce78b"
+  },
+  "jacobson": {
+   "credit": "Jacobson (2011), p. 336, eqs. 6-15",
+   "url": "https://web.stanford.edu/group/efmh/jacobson/Articles/IX/JASBreakupMZJ2010.pdf",
+   "use": "Beard-Ochs combined prescription and Low-List energies. Solve the implicit polynomial directly.",
+   "archive_file": "sources/jacobson.pdf",
+   "sha256": "460a86ae7aaa3dc6b0d72ae1a0280bc24968e912de9f21c70b0600ce44387a23"
+  },
+  "cleo": {
+   "credit": "Bayley et al. (2026), section 3, eqs. 10-14",
+   "url": "https://gmd.copernicus.org/articles/19/6121/2026/gmd-19-6121-2026.pdf",
+   "use": "Testik regimes and Straub merged-surface energy scaling.",
+   "archive_file": "sources/cleo.pdf",
+   "sha256": "b2f765ea1314e8585361625cddee5cbcac5f028fb45f100789bf642b24f1c31b"
+  },
+  "tension": {
+   "credit": "IAPWS (2014), p. 3",
+   "url": "https://iapws.org/public/documents/CH-L9/Surf-H2O-2014.pdf",
+   "use": "Surface tension of liquid water at saturation.",
+   "archive_file": "sources/tension.pdf",
+   "sha256": "77d07ae4c6d473806b73f982d4c031b927db02a5718bd3c25cd7a03c3321587d"
+  },
+  "viscosity": {
+   "credit": "IAPWS (2008), eqs. 10-12 and Tables 1, 2 and 4",
+   "url": "https://iapws.org/public/documents/FPpx6/visc.pdf",
+   "use": "Liquid water viscosity and gas dilute limit.",
+   "archive_file": "sources/viscosity.pdf",
+   "sha256": "6e89cafb61618f38aeca88a5740181948db7300d2b4beafbb4228bb164657bef"
+  },
+  "gielen": {
+   "credit": "Gielen et al., section III.2, eq. 4",
+   "url": "https://arxiv.org/pdf/1611.05670",
+   "use": "High-speed impact of small drops on a deep pool.",
+   "archive_file": "sources/gielen.pdf",
+   "sha256": "5b44b0cd3d52ae11982ed48f3b10783d0392c006d49c37a2283c5eef56c91651"
+  },
+  "ice": {
+   "credit": "Kienast-Sjögren et al. (2013), eq. 20",
+   "url": "https://acp.copernicus.org/articles/13/9021/2013/acp-13-9021-2013.pdf",
+   "use": "Temperature-dependent aggregate efficiency in cirrus.",
+   "archive_file": "sources/ice.pdf",
+   "sha256": "aecca071fc2198595e301eeb23eafb252cf3564d447a56b2da7d1283d53de35b"
+  },
+  "scale": {
+   "credit": "Nishizawa, Tomita & Team SCALE (2016), eqs. 8.324 and 8.325",
+   "url": "https://scale.riken.jp/archives/scale_rm_description-5.0.0.pdf",
+   "use": "Ice sticking from ambient or particle temperature.",
+   "archive_file": "sources/scale-equations.txt",
+   "sha256": "9c12e02b211e4fb493da2c9e6469783bad9394fc9b27664bc51f7a9c8d2dd78f",
+   "status": "Equations verified twice in indexed text at PDF page 91. Direct PDF transfer timed out, hash identifies the archived equation note."
+  },
+  "gundlach": {
+   "credit": "Gundlach & Blum (2015), figure 9 and section on sticking and erosion",
+   "url": "https://arxiv.org/pdf/1410.7199",
+   "use": "Velocity and temperature dependence for much smaller ice grains.",
+   "archive_file": "sources/gundlach.pdf",
+   "sha256": "7949bd3ecacd740d443eb24067469d02b5b7a1d8b88e3a6c04c471d1693b3775"
+  },
+  "seifert": {
+   "credit": "Seifert et al. (2005), eqs. 1-3",
+   "url": "https://doi.org/10.1175/JAS3432.1",
+   "access": "Author text via ResearchGate publication 249610160, checked the implicit equation and the maximum convention."
+  },
+  "straub": {
+   "credit": "Straub et al. (2010)",
+   "url": "https://doi.org/10.1175/2009JAS3175.1",
+   "access": "Publisher indexed description of the 32 pairs, including small-drop diameter 0.35 to 1.8 mm. The energy law was read in Bayley et al."
+  }
+ },
+ "cases": {
+  "300": {
+   "runs": [
+    "coupled_300",
+    "confirm_300"
+   ],
+   "radius_um": 300,
+   "capture": 0,
+   "original_heat_W_m2": [
+    -27.82070974,
+    -26.06784082
+   ],
+   "days": 6,
+   "mean_heat_W_m2": -26.94427528,
+   "liquid": {
+    "geometric_mass_kg_per_m2_day": 1.07363975,
+    "geometric_number_per_m2_day": 33135476650.0,
+    "mass": {
+     "hit": 0.9923300292,
+     "stokes": 266.1058619,
+     "radius_um": 24.2610052,
+     "velocity": 0.042744864,
+     "speed_difference": 4.022681948,
+     "kn": 0.2623179641,
+     "ratio": 0.08087001733,
+     "over_1": 1.0,
+     "over_10": 0.9999998766,
+     "BO": 0.7668361414,
+     "size_fit": 0.3926175302,
+     "LL": 0.6669313832,
+     "Straub": 0.9917628302,
+     "K_upper": 11.28011635,
+     "pool_possible": 0.0,
+     "small_d_We": 10.38363692,
+     "merged_We": 0.007219067397,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.2647065058,
+     "cubic_controls": 0.0006103927092,
+     "joint_BO": 0.7609500359,
+     "joint_LL": 0.661726516,
+     "joint_Straub": 0.9841379703,
+     "joint_size_fit": 0.3892504675
+    },
+    "number": {
+     "hit": 0.9879973423,
+     "stokes": 156.5910664,
+     "radius_um": 17.65642087,
+     "velocity": 0.02502340921,
+     "speed_difference": 4.040403403,
+     "kn": 0.3744865299,
+     "ratio": 0.05885473623,
+     "over_1": 1.0,
+     "over_10": 0.999937087,
+     "BO": 0.7714107662,
+     "size_fit": 0.5145660308,
+     "LL": 0.6947043346,
+     "Straub": 0.9964809733,
+     "K_upper": 8.91230517,
+     "pool_possible": 0.0,
+     "small_d_We": 7.629384189,
+     "merged_We": 0.003072562458,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.0584713264,
+     "cubic_controls": 0.01931499812,
+     "joint_BO": 0.7620476234,
+     "joint_LL": 0.6862253004,
+     "joint_Straub": 0.9845054568,
+     "joint_size_fit": 0.5076073165
+    },
+    "quantiles": {
+     "radius_um": [
+      13.45317401,
+      23.60752097,
+      37.42054825
+     ],
+     "velocity": [
+      0.01458795797,
+      0.0380128719,
+      0.0875494001
+     ],
+     "speed_difference": [
+      3.977877412,
+      4.02741394,
+      4.050838854
+     ],
+     "ratio": [
+      0.04484391336,
+      0.07869173656,
+      0.1247351608
+     ],
+     "stokes": [
+      91.74440046,
+      237.6824129,
+      540.6854296
+     ],
+     "kn": [
+      0.1546445071,
+      0.2451287558,
+      0.4301499585
+     ],
+     "small_d_We": [
+      5.858730074,
+      10.16229313,
+      15.71454216
+     ],
+     "K_upper": [
+      7.385718613,
+      11.17927407,
+      15.55033798
+     ],
+     "merged_We": [
+      0.0009816665244,
+      0.005239816818,
+      0.02030929642
+     ]
+    },
+    "max_radius_um": 69.50497651,
+    "max_K_upper": 23.24845601,
+    "rain_water_for_offset": {
+     "BO": 2.856556551,
+     "LL": 1.699094212,
+     "Straub": 107.9262217,
+     "size_fit": 0.4796224013
+    },
+    "archived": {
+     "formed": 0.06896922977,
+     "evaporated": 0.03899888706,
+     "captured": 0.0,
+     "settled": 0.02934193974,
+     "fraction": 0.0,
+     "mean_g": 128.6456011
+    },
+    "checks": {
+     "right": {
+      "geometry": 1.073678044,
+      "hit": 0.9923300777,
+      "joint_BO": 0.7609500663,
+      "joint_LL": 0.6617260713,
+      "joint_Straub": 0.9841379017,
+      "joint_size_fit": 0.3892487735
+     },
+     "left": {
+      "geometry": 1.073601456,
+      "hit": 0.9923299808,
+      "joint_BO": 0.7609500055,
+      "joint_LL": 0.6617269607,
+      "joint_Straub": 0.9841380389,
+      "joint_size_fit": 0.3892521617
+     },
+     "double": {
+      "geometry": 1.073639748,
+      "hit": 0.9923300292,
+      "joint_BO": 0.7609064339,
+      "joint_LL": 0.6617265176,
+      "joint_Straub": 0.9841379714,
+      "joint_size_fit": 0.3892071855
+     },
+     "cloud_noslip": {
+      "geometry": 1.075976296,
+      "hit": 0.9903741669,
+      "joint_BO": 0.7594448703,
+      "joint_LL": 0.6603618458,
+      "joint_Straub": 0.9821412481,
+      "joint_size_fit": 0.3882414933
+     }
+    },
+    "transfer_air_conditional": 0.6251679184,
+    "mass_at_fixed_loading": 0.6712051275,
+    "offset_air_fraction_to_10": 0.8400429756,
+    "rain_mass_per_nonmerging_mass_to_10": 1.430343445
+   },
+   "ice": {
+    "geometric_mass_kg_per_m2_day": 0.6835011391,
+    "geometric_number_per_m2_day": 5020773811.0,
+    "mass": {
+     "hit": 0.9997577474,
+     "stokes": 22321.98987,
+     "radius_um": 40.33888047,
+     "velocity": 1.244742108,
+     "speed_difference": 10.31422585,
+     "kn": 10.06260714,
+     "ratio": 0.1344629349,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "number": {
+     "hit": 0.999689966,
+     "stokes": 16613.92015,
+     "radius_um": 29.30889011,
+     "velocity": 0.895422818,
+     "speed_difference": 10.66354514,
+     "kn": 14.39048386,
+     "ratio": 0.09769630036,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "quantiles": {
+     "radius_um": [
+      22.68436347,
+      39.07947745,
+      62.25217526
+     ],
+     "velocity": [
+      0.6866445291,
+      1.200337783,
+      1.952939524
+     ],
+     "speed_difference": [
+      9.606028435,
+      10.35863018,
+      10.87232343
+     ],
+     "ratio": [
+      0.07561454491,
+      0.1302649248,
+      0.2075072509
+     ],
+     "stokes": [
+      13136.32494,
+      21878.89379,
+      33010.50877
+     ],
+     "kn": [
+      5.925989559,
+      9.439884171,
+      16.26255641
+     ]
+    },
+    "max_radius_um": 119.0604289,
+    "max_K_upper": null,
+    "archived": {
+     "formed": 1.951155262,
+     "evaporated": 0.0,
+     "captured": 0.0,
+     "settled": 1.950522069,
+     "fraction": 0.0,
+     "mean_g": 263.0360347
+    },
+    "checks": {
+     "right": {
+      "geometry": 0.6834972279,
+      "hit": 0.9997577475
+     },
+     "left": {
+      "geometry": 0.6835050503,
+      "hit": 0.9997577473
+     },
+     "double": {
+      "geometry": 0.6835011383,
+      "hit": 0.9997577474
+     },
+     "cloud_noslip": {
+      "geometry": 0.7612326366,
+      "hit": 0.9980437657
+     }
+    },
+    "fixed_geometric_sweep_over_production": 0.3503058688,
+    "ice_fraction_at_fixed_loading": {
+     "SCALE_Lin": 0.007189840287,
+     "SCALE_Cotton": 0.002153632672,
+     "Kienast": 0.1189941083
+    }
+   }
+  },
+  "500": {
+   "runs": [
+    "coupled_500",
+    "confirm_500"
+   ],
+   "radius_um": 500,
+   "capture": 0,
+   "original_heat_W_m2": [
+    -14.956901,
+    -11.87748409
+   ],
+   "days": 6,
+   "mean_heat_W_m2": -13.41719255,
+   "liquid": {
+    "geometric_mass_kg_per_m2_day": 1.142812573,
+    "geometric_number_per_m2_day": 33275423710.0,
+    "mass": {
+     "hit": 0.9939847803,
+     "stokes": 369.5442306,
+     "radius_um": 24.74334157,
+     "velocity": 0.044284267,
+     "speed_difference": 8.971655368,
+     "kn": 0.257240195,
+     "ratio": 0.04948668315,
+     "over_1": 1.0,
+     "over_10": 0.999999994,
+     "BO": 0.766967425,
+     "size_fit": 0.2221904755,
+     "LL": 0.7067674737,
+     "Straub": 0.9843427088,
+     "K_upper": 31.22736986,
+     "pool_possible": 0.0,
+     "small_d_We": 52.77133872,
+     "merged_We": 0.01382337165,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.9999491735,
+     "cubic_controls": 0.000265013479,
+     "joint_BO": 0.7623523205,
+     "joint_LL": 0.7024688541,
+     "joint_Straub": 0.9783944175,
+     "joint_size_fit": 0.2206170958
+    },
+    "number": {
+     "hit": 0.9905537012,
+     "stokes": 216.4397932,
+     "radius_um": 17.99992843,
+     "velocity": 0.02587446341,
+     "speed_difference": 8.990065172,
+     "kn": 0.3673913701,
+     "ratio": 0.03599985687,
+     "over_1": 1.0,
+     "over_10": 0.9999921521,
+     "BO": 0.7695935241,
+     "size_fit": 0.3310239922,
+     "LL": 0.7251909725,
+     "Straub": 0.9933403463,
+     "K_upper": 24.58774731,
+     "pool_possible": 0.0,
+     "small_d_We": 38.56079952,
+     "merged_We": 0.005836685105,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.9963560686,
+     "cubic_controls": 0.01124937916,
+     "joint_BO": 0.7622683776,
+     "joint_LL": 0.7182678784,
+     "joint_Straub": 0.9839342782,
+     "joint_size_fit": 0.3272693738
+    },
+    "quantiles": {
+     "radius_um": [
+      13.77714591,
+      24.11151425,
+      38.21721795
+     ],
+     "velocity": [
+      0.01516478718,
+      0.0394630389,
+      0.09102496261
+     ],
+     "speed_difference": [
+      8.924914673,
+      8.976476597,
+      9.000774848
+     ],
+     "ratio": [
+      0.02755429182,
+      0.04822302849,
+      0.0764344359
+     ],
+     "stokes": [
+      127.1474238,
+      329.9801195,
+      756.7560975
+     ],
+     "kn": [
+      0.1514208138,
+      0.240004928,
+      0.4200349099
+     ],
+     "small_d_We": [
+      29.62155479,
+      51.56144592,
+      80.78970281
+     ],
+     "K_upper": [
+      20.39681211,
+      30.93098299,
+      43.38028211
+     ],
+     "merged_We": [
+      0.001874087953,
+      0.009990141479,
+      0.03930336591
+     ]
+    },
+    "max_radius_um": 71.81736349,
+    "max_K_upper": 67.60496186,
+    "rain_water_for_offset": {
+     "BO": 2.859496985,
+     "LL": 2.066675608,
+     "Straub": 56.34214089,
+     "size_fit": 0.1559634546
+    },
+    "archived": {
+     "formed": 0.1755929813,
+     "evaporated": 0.1254518143,
+     "captured": 0.0,
+     "settled": 0.04862854523,
+     "fraction": 0.0,
+     "mean_g": 207.8845188
+    },
+    "checks": {
+     "right": {
+      "geometry": 1.142835312,
+      "hit": 0.9939847974,
+      "joint_BO": 0.7623523327,
+      "joint_LL": 0.7024687215,
+      "joint_Straub": 0.9783943331,
+      "joint_size_fit": 0.2206164808
+     },
+     "left": {
+      "geometry": 1.142789833,
+      "hit": 0.9939847633,
+      "joint_BO": 0.7623523084,
+      "joint_LL": 0.7024689866,
+      "joint_Straub": 0.978394502,
+      "joint_size_fit": 0.2206177108
+     },
+     "double": {
+      "geometry": 1.142812571,
+      "hit": 0.9939847803,
+      "joint_BO": 0.7623885359,
+      "joint_LL": 0.7024688552,
+      "joint_Straub": 0.9783944196,
+      "joint_size_fit": 0.2206725548
+     },
+     "cloud_noslip": {
+      "geometry": 1.143948221,
+      "hit": 0.9924725146,
+      "joint_BO": 0.7611906733,
+      "joint_LL": 0.7013729352,
+      "joint_Straub": 0.9768522154,
+      "joint_size_fit": 0.2201399206
+     }
+    },
+    "transfer_air_conditional": 0.6262104116,
+    "mass_at_fixed_loading": 0.7156411315,
+    "offset_air_fraction_to_10": 0.8403092664,
+    "rain_mass_per_nonmerging_mass_to_10": 1.430796859
+   },
+   "ice": {
+    "geometric_mass_kg_per_m2_day": 0.1510566813,
+    "geometric_number_per_m2_day": 1259916615.0,
+    "mass": {
+     "hit": 0.9997867735,
+     "stokes": 26738.66358,
+     "radius_um": 38.69773644,
+     "velocity": 1.192175126,
+     "speed_difference": 21.36148932,
+     "kn": 10.49369121,
+     "ratio": 0.07739547289,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "number": {
+     "hit": 0.9997233012,
+     "stokes": 19525.82551,
+     "radius_um": 28.08268979,
+     "velocity": 0.8569060275,
+     "speed_difference": 21.69675842,
+     "kn": 15.0244562,
+     "ratio": 0.05616537958,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "quantiles": {
+     "radius_um": [
+      21.69173627,
+      37.54960518,
+      59.77710468
+     ],
+     "velocity": [
+      0.6560237662,
+      1.151760513,
+      1.871019649
+     ],
+     "speed_difference": [
+      20.6826448,
+      21.40190394,
+      21.89764068
+     ],
+     "ratio": [
+      0.04338347254,
+      0.07509921037,
+      0.1195542094
+     ],
+     "stokes": [
+      15166.58153,
+      26024.68017,
+      40855.94193
+     ],
+     "kn": [
+      6.171355113,
+      9.824490531,
+      17.006741
+     ]
+    },
+    "max_radius_um": 115.7091755,
+    "max_K_upper": null,
+    "archived": {
+     "formed": 1.615254071,
+     "evaporated": 0.01747125052,
+     "captured": 0.0,
+     "settled": 1.598642714,
+     "fraction": 0.0,
+     "mean_g": 212.0331332
+    },
+    "checks": {
+     "right": {
+      "geometry": 0.1510598498,
+      "hit": 0.9997867733
+     },
+     "left": {
+      "geometry": 0.1510535127,
+      "hit": 0.9997867738
+     },
+     "double": {
+      "geometry": 0.1510566811,
+      "hit": 0.9997867735
+     },
+     "cloud_noslip": {
+      "geometry": 0.1589661931,
+      "hit": 0.9981377641
+     }
+    },
+    "fixed_geometric_sweep_over_production": 0.0935188364,
+    "ice_fraction_at_fixed_loading": {
+     "SCALE_Lin": 0.001919424016,
+     "SCALE_Cotton": 0.0005749410429,
+     "Kienast": 0.03176706856
+    }
+   }
+  },
+  "1000": {
+   "runs": [
+    "coupled_1000",
+    "confirm_1000"
+   ],
+   "radius_um": 1000,
+   "capture": 0,
+   "original_heat_W_m2": [
+    -7.948131028,
+    -5.702567947
+   ],
+   "days": 6,
+   "mean_heat_W_m2": -6.825349487,
+   "liquid": {
+    "geometric_mass_kg_per_m2_day": 0.616005665,
+    "geometric_number_per_m2_day": 18340372150.0,
+    "mass": {
+     "hit": 0.9947457755,
+     "stokes": 443.0973159,
+     "radius_um": 24.56330049,
+     "velocity": 0.04371044175,
+     "speed_difference": 21.777868,
+     "kn": 0.2591416044,
+     "ratio": 0.02456330049,
+     "over_1": 1.0,
+     "over_10": 0.9999999999,
+     "BO": 0.7670503428,
+     "size_fit": 0.06329799695,
+     "LL": 0.7411482834,
+     "Straub": 0.9775069124,
+     "K_upper": 94.14007931,
+     "pool_possible": 0.05351738939,
+     "small_d_We": 308.9747877,
+     "merged_We": 0.01999535249,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 1.0,
+     "cubic_controls": 0.0002739629642,
+     "joint_BO": 0.7630187991,
+     "joint_LL": 0.7372318418,
+     "joint_Straub": 0.9723366048,
+     "joint_size_fit": 0.06282981082
+    },
+    "number": {
+     "hit": 0.9917450034,
+     "stokes": 259.1796274,
+     "radius_um": 17.86566479,
+     "velocity": 0.02554233041,
+     "speed_difference": 21.79603611,
+     "kn": 0.3701751439,
+     "ratio": 0.01786566479,
+     "over_1": 1.0,
+     "over_10": 0.9999996963,
+     "BO": 0.7696762186,
+     "size_fit": 0.1408133846,
+     "LL": 0.7509905083,
+     "Straub": 0.9904374674,
+     "K_upper": 73.99361914,
+     "pool_possible": 0.006091972545,
+     "small_d_We": 225.1350589,
+     "merged_We": 0.008410328398,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.9999999998,
+     "cubic_controls": 0.01150288331,
+     "joint_BO": 0.7632735175,
+     "joint_LL": 0.7447577408,
+     "joint_Straub": 0.9822329214,
+     "joint_size_fit": 0.1391779827
+    },
+    "quantiles": {
+     "radius_um": [
+      13.71032244,
+      24.01708984,
+      38.04279754
+     ],
+     "velocity": [
+      0.01504489098,
+      0.03918928088,
+      0.09025827525
+     ],
+     "speed_difference": [
+      21.73132017,
+      21.78238916,
+      21.80653355
+     ],
+     "ratio": [
+      0.01371032244,
+      0.02401708984,
+      0.03804279754
+     ],
+     "stokes": [
+      152.8048118,
+      397.5888151,
+      913.5545647
+     ],
+     "kn": [
+      0.1521150551,
+      0.2409485196,
+      0.4220821404
+     ],
+     "small_d_We": [
+      173.0253485,
+      302.4267514,
+      476.7969435
+     ],
+     "K_upper": [
+      61.4273844,
+      93.40393164,
+      131.4937018
+     ],
+     "merged_We": [
+      0.002710328667,
+      0.01453682948,
+      0.0574985983
+     ]
+    },
+    "max_radius_um": 71.76354042,
+    "max_K_upper": 209.1235674,
+    "rain_water_for_offset": {
+     "BO": 2.861206794,
+     "LL": 2.474552864,
+     "Straub": 38.92766119
+    },
+    "archived": {
+     "formed": 0.2628127467,
+     "evaporated": 0.2101982248,
+     "captured": 0.0,
+     "settled": 0.05103220193,
+     "fraction": 0.0,
+     "mean_g": 221.5099728
+    },
+    "checks": {
+     "right": {
+      "geometry": 0.6160314905,
+      "hit": 0.9947457888,
+      "joint_BO": 0.7630188092,
+      "joint_LL": 0.7372317809,
+      "joint_Straub": 0.9723364868,
+      "joint_size_fit": 0.06282947667
+     },
+     "left": {
+      "geometry": 0.6159798395,
+      "hit": 0.9947457621,
+      "joint_BO": 0.763018789,
+      "joint_LL": 0.7372319028,
+      "joint_Straub": 0.9723367227,
+      "joint_size_fit": 0.06283014499
+     },
+     "double": {
+      "geometry": 0.6160056646,
+      "hit": 0.9947457754,
+      "joint_BO": 0.7630562902,
+      "joint_LL": 0.7372318425,
+      "joint_Straub": 0.9723366076,
+      "joint_size_fit": 0.06292559078
+     },
+     "cloud_noslip": {
+      "geometry": 0.6162559422,
+      "hit": 0.9934115625,
+      "joint_BO": 0.7619940065,
+      "joint_LL": 0.7362314122,
+      "joint_Straub": 0.9709935998,
+      "joint_size_fit": 0.06266924275
+     }
+    },
+    "transfer_air_conditional": 0.6266898385,
+    "mass_at_fixed_loading": 0.3860444907,
+    "offset_air_fraction_to_10": 0.8404314322,
+    "rain_mass_per_nonmerging_mass_to_10": 1.431004871
+   },
+   "ice": {
+    "geometric_mass_kg_per_m2_day": 0.04513276991,
+    "geometric_number_per_m2_day": 412587808.1,
+    "mass": {
+     "hit": 0.9998274922,
+     "stokes": 35665.58368,
+     "radius_um": 37.50706591,
+     "velocity": 1.154114363,
+     "speed_difference": 58.6543066,
+     "kn": 10.82317328,
+     "ratio": 0.03750706591,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "number": {
+     "hit": 0.9997746891,
+     "stokes": 25814.21368,
+     "radius_um": 27.24696389,
+     "velocity": 0.830694052,
+     "speed_difference": 58.97772691,
+     "kn": 15.47961799,
+     "ratio": 0.02724696389,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "quantiles": {
+     "radius_um": [
+      21.12020754,
+      36.32892135,
+      57.9246639
+     ],
+     "velocity": [
+      0.638417548,
+      1.113096991,
+      1.809951659
+     ],
+     "speed_difference": [
+      57.99846931,
+      58.69532397,
+      59.17000342
+     ],
+     "ratio": [
+      0.02112020754,
+      0.03632892135,
+      0.0579246639
+     ],
+     "stokes": [
+      19941.01316,
+      34488.73958,
+      55414.61464
+     ],
+     "kn": [
+      6.368716118,
+      10.15460209,
+      17.46695622
+     ]
+    },
+    "max_radius_um": 110.782825,
+    "max_K_upper": null,
+    "archived": {
+     "formed": 1.308935971,
+     "evaporated": 0.03963403561,
+     "captured": 0.0,
+     "settled": 1.270588803,
+     "fraction": 0.0,
+     "mean_g": 172.0913169
+    },
+    "checks": {
+     "right": {
+      "geometry": 0.045143441,
+      "hit": 0.9998274905
+     },
+     "left": {
+      "geometry": 0.04512209883,
+      "hit": 0.9998274939
+     },
+     "double": {
+      "geometry": 0.04513276987,
+      "hit": 0.9998274922
+     },
+     "cloud_noslip": {
+      "geometry": 0.04596469706,
+      "hit": 0.9984164026
+     }
+    },
+    "fixed_geometric_sweep_over_production": 0.03448050241,
+    "ice_fraction_at_fixed_loading": {
+     "SCALE_Lin": 0.0007076938398,
+     "SCALE_Cotton": 0.000211981423,
+     "Kienast": 0.01171255467
+    }
+   }
+  },
+  "capture10": {
+   "runs": [
+    "variants_collection",
+    "repeat_capture_again"
+   ],
+   "radius_um": 500,
+   "capture": 0.1,
+   "original_heat_W_m2": [
+    5.829622541,
+    8.125452893
+   ],
+   "days": 6,
+   "mean_heat_W_m2": 6.977537717,
+   "liquid": {
+    "geometric_mass_kg_per_m2_day": 0.748007696,
+    "geometric_number_per_m2_day": 23271934810.0,
+    "mass": {
+     "hit": 0.9938105021,
+     "stokes": 355.2861234,
+     "radius_um": 24.20240179,
+     "velocity": 0.04256472106,
+     "speed_difference": 8.973374914,
+     "kn": 0.2629874776,
+     "ratio": 0.04840480359,
+     "over_1": 1.0,
+     "over_10": 0.999999994,
+     "BO": 0.7670624405,
+     "size_fit": 0.2286280459,
+     "LL": 0.7082112156,
+     "Straub": 0.9853245197,
+     "K_upper": 30.72226415,
+     "pool_possible": 0.0,
+     "small_d_We": 51.64083083,
+     "merged_We": 0.01294424847,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.9999033899,
+     "cubic_controls": 0.0006341540911,
+     "joint_BO": 0.7623115077,
+     "joint_LL": 0.703780175,
+     "joint_Straub": 0.9791996095,
+     "joint_size_fit": 0.2269650835
+    },
+    "number": {
+     "hit": 0.9902960543,
+     "stokes": 208.3596992,
+     "radius_um": 17.6068549,
+     "velocity": 0.02490461142,
+     "speed_difference": 8.991035024,
+     "kn": 0.3755902836,
+     "ratio": 0.03521370979,
+     "over_1": 1.0,
+     "over_10": 0.9999921423,
+     "BO": 0.7715926383,
+     "size_fit": 0.341273962,
+     "LL": 0.726279718,
+     "Straub": 0.9937617571,
+     "K_upper": 24.18778112,
+     "pool_possible": 0.0,
+     "small_d_We": 37.72876044,
+     "merged_We": 0.005464643292,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.9942079673,
+     "cubic_controls": 0.01981797873,
+     "joint_BO": 0.7640194928,
+     "joint_LL": 0.7191589732,
+     "joint_Straub": 0.984096579,
+     "joint_size_fit": 0.3372743129
+    },
+    "quantiles": {
+     "radius_um": [
+      13.47369664,
+      23.64170743,
+      37.4636766
+     ],
+     "velocity": [
+      0.01462416588,
+      0.03811038053,
+      0.08773582808
+     ],
+     "speed_difference": [
+      8.928203807,
+      8.977829255,
+      9.00131547
+     ],
+     "ratio": [
+      0.02694739329,
+      0.04728341486,
+      0.07492735321
+     ],
+     "stokes": [
+      122.622011,
+      318.7175466,
+      729.6799651
+     ],
+     "kn": [
+      0.1544664797,
+      0.2447742938,
+      0.42949477
+     ],
+     "small_d_We": [
+      28.97260374,
+      50.57202193,
+      79.25513004
+     ],
+     "K_upper": [
+      20.06044356,
+      30.48360216,
+      42.75686903
+     ],
+     "merged_We": [
+      0.001753176491,
+      0.009420419154,
+      0.03705292583
+     ]
+    },
+    "max_radius_um": 69.59835825,
+    "max_K_upper": 66.19713624,
+    "rain_water_for_offset": {
+     "BO": 2.860969264,
+     "LL": 2.081782899,
+     "Straub": 60.17425742,
+     "size_fit": 0.1655680276
+    },
+    "archived": {
+     "formed": 0.1795182514,
+     "evaporated": 0.07616525378,
+     "captured": 0.0747768927,
+     "settled": 0.0284495112,
+     "fraction": 0.4165420069,
+     "mean_g": 129.1581047
+    },
+    "checks": {
+     "right": {
+      "geometry": 0.7480028974,
+      "hit": 0.993810499,
+      "joint_BO": 0.7623115055,
+      "joint_LL": 0.7037801972,
+      "joint_Straub": 0.9791996227,
+      "joint_size_fit": 0.2269651909
+     },
+     "left": {
+      "geometry": 0.7480124946,
+      "hit": 0.9938105051,
+      "joint_BO": 0.7623115099,
+      "joint_LL": 0.7037801528,
+      "joint_Straub": 0.9791995964,
+      "joint_size_fit": 0.226964976
+     },
+     "double": {
+      "geometry": 0.748007695,
+      "hit": 0.993810502,
+      "joint_BO": 0.7622639131,
+      "joint_LL": 0.7037801761,
+      "joint_Straub": 0.9791996115,
+      "joint_size_fit": 0.2268910596
+     },
+     "cloud_noslip": {
+      "geometry": 0.7487350476,
+      "hit": 0.9922195938,
+      "joint_BO": 0.7610878772,
+      "joint_LL": 0.7026259853,
+      "joint_Straub": 0.9775820893,
+      "joint_size_fit": 0.2264512578
+     }
+    },
+    "ratio_diagnostic_to_archived": 1.000319309,
+    "transfer_air_conditional": 0.6261006163,
+    "mass_at_fixed_loading": 0.4683280795,
+    "offset_air_fraction_to_10": 0.8402812625,
+    "rain_mass_per_nonmerging_mass_to_10": 1.430749177
+   },
+   "ice": {
+    "geometric_mass_kg_per_m2_day": 0.1593329707,
+    "geometric_number_per_m2_day": 1334951310.0,
+    "mass": {
+     "hit": 0.9997865323,
+     "stokes": 26697.86106,
+     "radius_um": 38.6370725,
+     "velocity": 1.190233007,
+     "speed_difference": 21.36343144,
+     "kn": 10.50982668,
+     "ratio": 0.077274145,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "number": {
+     "hit": 0.9997230068,
+     "stokes": 19497.70115,
+     "radius_um": 28.04147417,
+     "velocity": 0.8556118336,
+     "speed_difference": 21.69805261,
+     "kn": 15.04600896,
+     "ratio": 0.05608294835,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "quantiles": {
+     "radius_um": [
+      21.67247768,
+      37.48528103,
+      59.6699079
+     ],
+     "velocity": [
+      0.655430206,
+      1.149721003,
+      1.867480091
+     ],
+     "speed_difference": [
+      20.68618436,
+      21.40394345,
+      21.89823424
+     ],
+     "ratio": [
+      0.04334495537,
+      0.07497056206,
+      0.1193398158
+     ],
+     "stokes": [
+      15153.26977,
+      25981.07194,
+      40785.63019
+     ],
+     "kn": [
+      6.182441931,
+      9.841349203,
+      17.02185352
+     ]
+    },
+    "max_radius_um": 115.4272828,
+    "max_K_upper": null,
+    "archived": {
+     "formed": 1.615175018,
+     "evaporated": 0.01728888192,
+     "captured": 0.0159185997,
+     "settled": 1.581994378,
+     "fraction": 0.009855650025,
+     "mean_g": 210.8001304
+    },
+    "checks": {
+     "right": {
+      "geometry": 0.1593461068,
+      "hit": 0.9997865313
+     },
+     "left": {
+      "geometry": 0.1593198346,
+      "hit": 0.9997865333
+     },
+     "double": {
+      "geometry": 0.1593329705,
+      "hit": 0.9997865323
+     },
+     "cloud_noslip": {
+      "geometry": 0.1676623069,
+      "hit": 0.9981334772
+     }
+    },
+    "ratio_diagnostic_to_archived": 1.000923282,
+    "fixed_geometric_sweep_over_production": 0.09864749574,
+    "ice_fraction_at_fixed_loading": {
+     "SCALE_Lin": 0.002024687001,
+     "SCALE_Cotton": 0.0006064713405,
+     "Kienast": 0.03350920393
+    }
+   }
+  },
+  "capture50": {
+   "runs": [
+    "variants_efficient"
+   ],
+   "radius_um": 500,
+   "capture": 0.5,
+   "original_heat_W_m2": [
+    39.8933359
+   ],
+   "days": 3,
+   "mean_heat_W_m2": 39.8933359,
+   "liquid": {
+    "geometric_mass_kg_per_m2_day": 0.2996026464,
+    "geometric_number_per_m2_day": 9563973826.0,
+    "mass": {
+     "hit": 0.9937417901,
+     "stokes": 349.9373474,
+     "radius_um": 23.99655472,
+     "velocity": 0.04191989743,
+     "speed_difference": 8.974019738,
+     "kn": 0.2652472457,
+     "ratio": 0.04799310945,
+     "over_1": 1.0,
+     "over_10": 0.999999994,
+     "BO": 0.7670657473,
+     "size_fit": 0.2310875463,
+     "LL": 0.7087619016,
+     "Straub": 0.9856868428,
+     "K_upper": 30.52912778,
+     "pool_possible": 0.0,
+     "small_d_We": 51.21021568,
+     "merged_We": 0.01262026556,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.999903338,
+     "cubic_controls": 0.0006344692188,
+     "joint_BO": 0.7622620674,
+     "joint_LL": 0.7042786247,
+     "joint_Straub": 0.9794923366,
+     "joint_size_fit": 0.2293900356
+    },
+    "number": {
+     "hit": 0.9901940289,
+     "stokes": 205.3087692,
+     "radius_um": 17.45634755,
+     "velocity": 0.02453849468,
+     "speed_difference": 8.991401141,
+     "kn": 0.3788341387,
+     "ratio": 0.0349126951,
+     "over_1": 1.0,
+     "over_10": 0.9999921386,
+     "BO": 0.7715951338,
+     "size_fit": 0.3440678152,
+     "LL": 0.7266973581,
+     "Straub": 0.9939180859,
+     "K_upper": 24.03394256,
+     "pool_possible": 0.0,
+     "small_d_We": 37.4099935,
+     "merged_We": 0.005326727507,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.9942058101,
+     "cubic_controls": 0.01982461277,
+     "joint_BO": 0.7639425497,
+     "joint_LL": 0.7194983181,
+     "joint_Straub": 0.9841503273,
+     "joint_size_fit": 0.3399997561
+    },
+    "quantiles": {
+     "radius_um": [
+      13.37585051,
+      23.43027891,
+      37.13082779
+     ],
+     "velocity": [
+      0.0144519406,
+      0.03750933383,
+      0.08630216214
+     ],
+     "speed_difference": [
+      8.929637473,
+      8.978430302,
+      9.001487695
+     ],
+     "ratio": [
+      0.02675170102,
+      0.04686055782,
+      0.07426165558
+     ],
+     "stokes": [
+      121.1802397,
+      313.7119871,
+      717.87173
+     ],
+     "kn": [
+      0.1558511508,
+      0.2469830711,
+      0.4326365816
+     ],
+     "small_d_We": [
+      28.76330502,
+      50.12646583,
+      78.57621098
+     ],
+     "K_upper": [
+      19.95156187,
+      30.2814448,
+      42.48016916
+     ],
+     "merged_We": [
+      0.001715325277,
+      0.009171202207,
+      0.03608633018
+     ]
+    },
+    "max_radius_um": 69.21345024,
+    "max_K_upper": 65.95037216,
+    "rain_water_for_offset": {
+     "BO": 2.860993868,
+     "LL": 2.087583834,
+     "Straub": 61.72112754,
+     "size_fit": 0.1692807465
+    },
+    "archived": {
+     "formed": 0.1786682449,
+     "evaporated": 0.01796566854,
+     "captured": 0.1497380187,
+     "settled": 0.01047633825,
+     "fraction": 0.8380785222,
+     "mean_g": 49.00605708
+    },
+    "checks": {
+     "right": {
+      "geometry": 0.2996071551,
+      "hit": 0.9937417917,
+      "joint_BO": 0.7622620685,
+      "joint_LL": 0.7042786133,
+      "joint_Straub": 0.97949233,
+      "joint_size_fit": 0.2293899798
+     },
+     "left": {
+      "geometry": 0.2995981376,
+      "hit": 0.9937417886,
+      "joint_BO": 0.7622620662,
+      "joint_LL": 0.7042786361,
+      "joint_Straub": 0.9794923433,
+      "joint_size_fit": 0.2293900915
+     },
+     "double": {
+      "geometry": 0.299602646,
+      "hit": 0.9937417901,
+      "joint_BO": 0.7622193328,
+      "joint_LL": 0.7042786258,
+      "joint_Straub": 0.9794923386,
+      "joint_size_fit": 0.2293240689
+     },
+     "cloud_noslip": {
+      "geometry": 0.2998915448,
+      "hit": 0.9921193311,
+      "joint_BO": 0.7610141857,
+      "joint_LL": 0.703101032,
+      "joint_Straub": 0.9778444693,
+      "joint_size_fit": 0.228862268
+     }
+    },
+    "ratio_diagnostic_to_archived": 1.000422768,
+    "transfer_air_conditional": 0.6260573278,
+    "mass_at_fixed_loading": 0.1875684322,
+    "offset_air_fraction_to_10": 0.8402702188,
+    "rain_mass_per_nonmerging_mass_to_10": 1.430730373
+   },
+   "ice": {
+    "geometric_mass_kg_per_m2_day": 0.1957661237,
+    "geometric_number_per_m2_day": 1654562157.0,
+    "mass": {
+     "hit": 0.9997860226,
+     "stokes": 26606.9046,
+     "radius_um": 38.50160511,
+     "velocity": 1.185886484,
+     "speed_difference": 21.36777796,
+     "kn": 10.54365284,
+     "ratio": 0.07700321023,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "number": {
+     "hit": 0.9997225318,
+     "stokes": 19448.18639,
+     "radius_um": 27.96877498,
+     "velocity": 0.8533230304,
+     "speed_difference": 21.70034142,
+     "kn": 15.08032573,
+     "ratio": 0.05593754996,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "quantiles": {
+     "radius_um": [
+      21.63953713,
+      37.29127703,
+      59.4403961
+     ],
+     "velocity": [
+      0.654415007,
+      1.143571202,
+      1.859904134
+     ],
+     "speed_difference": [
+      20.69376031,
+      21.41009325,
+      21.89924944
+     ],
+     "ratio": [
+      0.04327907426,
+      0.07458255406,
+      0.1188807922
+     ],
+     "stokes": [
+      15130.50021,
+      25849.52544,
+      40635.04826
+     ],
+     "kn": [
+      6.206313632,
+      9.892547802,
+      17.04776486
+     ]
+    },
+    "max_radius_um": 114.0212781,
+    "max_K_upper": null,
+    "archived": {
+     "formed": 1.636826611,
+     "evaporated": 0.01656645328,
+     "captured": 0.09779725285,
+     "settled": 1.524927971,
+     "fraction": 0.05974808339,
+     "mean_g": 207.2325099
+    },
+    "checks": {
+     "right": {
+      "geometry": 0.1957661237,
+      "hit": 0.9997860226
+     },
+     "left": {
+      "geometry": 0.1957661237,
+      "hit": 0.9997860226
+     },
+     "double": {
+      "geometry": 0.1957661235,
+      "hit": 0.9997860226
+     },
+     "cloud_noslip": {
+      "geometry": 0.2059628377,
+      "hit": 0.9981246128
+     }
+    },
+    "ratio_diagnostic_to_archived": 1.000877417,
+    "fixed_geometric_sweep_over_production": 0.1196010148,
+    "ice_fraction_at_fixed_loading": {
+     "SCALE_Lin": 0.002454746754,
+     "SCALE_Cotton": 0.0007352907159,
+     "Kienast": 0.04062682752
+    }
+   }
+  }
+ },
+ "comparisons": {
+  "coupled_500": {
+   "liquid": {
+    "mass": {
+     "hit": 0.9939941284,
+     "stokes": 370.3356981,
+     "radius_um": 24.77307667,
+     "velocity": 0.04437974438,
+     "speed_difference": 8.971559891,
+     "kn": 0.2569313209,
+     "ratio": 0.04954615333,
+     "over_1": 1.0,
+     "over_10": 0.999999994,
+     "BO": 0.7669669054,
+     "size_fit": 0.2218497794,
+     "LL": 0.706688241,
+     "Straub": 0.9842875982,
+     "K_upper": 31.25504342,
+     "pool_possible": 0.0,
+     "small_d_We": 52.83343981,
+     "merged_We": 0.01387276573,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.9999599423,
+     "cubic_controls": 0.0002649937996,
+     "joint_BO": 0.7623589745,
+     "joint_LL": 0.7023967218,
+     "joint_Straub": 0.9783487844,
+     "joint_size_fit": 0.2202809871
+    },
+    "saved": {
+     "formed": 0.1769034663,
+     "evaporated": 0.1248525405,
+     "captured": 0.0,
+     "settled": 0.04994864299,
+     "fraction": 0.0,
+     "mean_g": 212.8762446
+    },
+    "geometric_mass": 1.16773209
+   },
+   "ice": {
+    "mass": {
+     "hit": 0.9997872248,
+     "stokes": 26810.59994,
+     "radius_um": 38.80446618,
+     "velocity": 1.195582941,
+     "speed_difference": 21.35808151,
+     "kn": 10.46325497,
+     "ratio": 0.07760893235,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "saved": {
+     "formed": 1.638973794,
+     "evaporated": 0.01519336745,
+     "captured": 0.0,
+     "settled": 1.625152191,
+     "fraction": 0.0,
+     "mean_g": 215.1132612
+    },
+    "geometric_mass": 0.1483204549
+   }
+  },
+  "coupled_300": {
+   "liquid": {
+    "mass": {
+     "hit": 0.9923317043,
+     "stokes": 266.1855485,
+     "radius_um": 24.26512453,
+     "velocity": 0.04275784877,
+     "speed_difference": 4.022668963,
+     "kn": 0.2622733892,
+     "ratio": 0.08088374843,
+     "over_1": 1.0,
+     "over_10": 0.9999998766,
+     "BO": 0.766835904,
+     "size_fit": 0.3925577729,
+     "LL": 0.6669147456,
+     "Straub": 0.9917587606,
+     "K_upper": 11.28150164,
+     "pool_possible": 0.0,
+     "small_d_We": 10.38532165,
+     "merged_We": 0.007222661436,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.2647082168,
+     "cubic_controls": 0.0006103835448,
+     "joint_BO": 0.7609510849,
+     "joint_LL": 0.6617111291,
+     "joint_Straub": 0.984135588,
+     "joint_size_fit": 0.3891919015
+    },
+    "saved": {
+     "formed": 0.06934233502,
+     "evaporated": 0.03970909313,
+     "captured": 0.0,
+     "settled": 0.02936472369,
+     "fraction": 0.0,
+     "mean_g": 128.779412
+    },
+    "geometric_mass": 1.079001712
+   },
+   "ice": {
+    "mass": {
+     "hit": 0.9997584484,
+     "stokes": 22404.14254,
+     "radius_um": 40.5031859,
+     "velocity": 1.250007935,
+     "speed_difference": 10.30896002,
+     "kn": 10.0200857,
+     "ratio": 0.1350106197,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "saved": {
+     "formed": 1.994287095,
+     "evaporated": 0.0,
+     "captured": 0.0,
+     "settled": 1.993588953,
+     "fraction": 0.0,
+     "mean_g": 267.1654562
+    },
+    "geometric_mass": 0.6613185559
+   }
+  },
+  "coupled_1000": {
+   "liquid": {
+    "mass": {
+     "hit": 0.9947503019,
+     "stokes": 443.6239191,
+     "radius_um": 24.5796318,
+     "velocity": 0.0437625298,
+     "speed_difference": 21.77781591,
+     "kn": 0.258969369,
+     "ratio": 0.0245796318,
+     "over_1": 1.0,
+     "over_10": 0.9999999999,
+     "BO": 0.7670503008,
+     "size_fit": 0.06318386344,
+     "LL": 0.7411243741,
+     "Straub": 0.977463173,
+     "K_upper": 94.18670265,
+     "pool_possible": 0.05402878851,
+     "small_d_We": 309.1784821,
+     "merged_We": 0.02003509738,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 1.0,
+     "cubic_controls": 0.0002739570229,
+     "joint_BO": 0.7630222301,
+     "joint_LL": 0.7372114155,
+     "joint_Straub": 0.9722974812,
+     "joint_size_fit": 0.06271675498
+    },
+    "saved": {
+     "formed": 0.2642766036,
+     "evaporated": 0.2108804207,
+     "captured": 0.0,
+     "settled": 0.05187555799,
+     "fraction": 0.0,
+     "mean_g": 224.7764428
+    },
+    "geometric_mass": 0.6246888044
+   },
+   "ice": {
+    "mass": {
+     "hit": 0.9998277626,
+     "stokes": 35737.9249,
+     "radius_um": 37.58208735,
+     "velocity": 1.15650542,
+     "speed_difference": 58.65191554,
+     "kn": 10.80072725,
+     "ratio": 0.03758208735,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "saved": {
+     "formed": 1.32541753,
+     "evaporated": 0.03622394029,
+     "captured": 0.0,
+     "settled": 1.291190548,
+     "fraction": 0.0,
+     "mean_g": 174.6071107
+    },
+    "geometric_mass": 0.04444487897
+   }
+  },
+  "confirm_500": {
+   "liquid": {
+    "mass": {
+     "hit": 0.9939750155,
+     "stokes": 368.7174771,
+     "radius_um": 24.7122808,
+     "velocity": 0.04418453295,
+     "speed_difference": 8.971755103,
+     "kn": 0.2575628396,
+     "ratio": 0.0494245616,
+     "over_1": 1.0,
+     "over_10": 0.999999994,
+     "BO": 0.7669679677,
+     "size_fit": 0.222546361,
+     "LL": 0.7068502388,
+     "Straub": 0.9844002763,
+     "K_upper": 31.19846254,
+     "pool_possible": 0.0,
+     "small_d_We": 52.70646898,
+     "merged_We": 0.01377177544,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.9999379246,
+     "cubic_controls": 0.0002650340357,
+     "joint_BO": 0.7623453699,
+     "joint_LL": 0.7025442023,
+     "joint_Straub": 0.9784420852,
+     "joint_size_fit": 0.2209681891
+    },
+    "saved": {
+     "formed": 0.1742824963,
+     "evaporated": 0.1260510881,
+     "captured": 0.0,
+     "settled": 0.04730844747,
+     "fraction": 0.0,
+     "mean_g": 202.8927929
+    },
+    "geometric_mass": 1.117893055
+   },
+   "ice": {
+    "mass": {
+     "hit": 0.9997863384,
+     "stokes": 26669.28695,
+     "radius_um": 38.5948045,
+     "velocity": 1.188888573,
+     "speed_difference": 21.36477588,
+     "kn": 10.52304443,
+     "ratio": 0.077189609,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "saved": {
+     "formed": 1.591534349,
+     "evaporated": 0.01974913359,
+     "captured": 0.0,
+     "settled": 1.572133237,
+     "fraction": 0.0,
+     "mean_g": 208.9530052
+    },
+    "geometric_mass": 0.1537929076
+   }
+  },
+  "confirm_300": {
+   "liquid": {
+    "mass": {
+     "hit": 0.9923283374,
+     "stokes": 266.0253753,
+     "radius_um": 24.25684452,
+     "velocity": 0.04273174889,
+     "speed_difference": 4.022695063,
+     "kn": 0.2623629863,
+     "ratio": 0.08085614839,
+     "over_1": 1.0,
+     "over_10": 0.9999998766,
+     "BO": 0.7668363811,
+     "size_fit": 0.3926778873,
+     "LL": 0.6669481878,
+     "Straub": 0.9917669407,
+     "K_upper": 11.27871715,
+     "pool_possible": 0.0,
+     "small_d_We": 10.38193527,
+     "merged_We": 0.007215437279,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.2647047777,
+     "cubic_controls": 0.0006104019656,
+     "joint_BO": 0.7609489763,
+     "joint_LL": 0.6617420573,
+     "joint_Straub": 0.9841403765,
+     "joint_size_fit": 0.3893096216
+    },
+    "saved": {
+     "formed": 0.06859612453,
+     "evaporated": 0.03828868099,
+     "captured": 0.0,
+     "settled": 0.0293191558,
+     "fraction": 0.0,
+     "mean_g": 128.5117901
+    },
+    "geometric_mass": 1.068277787
+   },
+   "ice": {
+    "mass": {
+     "hit": 0.9997570906,
+     "stokes": 22245.002,
+     "radius_um": 40.18490466,
+     "velocity": 1.239807334,
+     "speed_difference": 10.31916062,
+     "kn": 10.10245532,
+     "ratio": 0.1339496822,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "saved": {
+     "formed": 1.908023428,
+     "evaporated": 0.0,
+     "captured": 0.0,
+     "settled": 1.907455185,
+     "fraction": 0.0,
+     "mean_g": 258.9066132
+    },
+    "geometric_mass": 0.7056837223
+   }
+  },
+  "confirm_1000": {
+   "liquid": {
+    "mass": {
+     "hit": 0.9947411196,
+     "stokes": 442.5556546,
+     "radius_um": 24.5465022,
+     "velocity": 0.04365686426,
+     "speed_difference": 21.77792158,
+     "kn": 0.2593187648,
+     "ratio": 0.0245465022,
+     "over_1": 1.0,
+     "over_10": 0.9999999999,
+     "BO": 0.767050386,
+     "size_fit": 0.0634153941,
+     "LL": 0.7411728765,
+     "Straub": 0.9775519026,
+     "K_upper": 94.09212277,
+     "pool_possible": 0.05299136689,
+     "small_d_We": 308.7652686,
+     "merged_We": 0.0199544711,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 1.0,
+     "cubic_controls": 0.0002739690754,
+     "joint_BO": 0.76301527,
+     "joint_LL": 0.7372528523,
+     "joint_Straub": 0.972376847,
+     "joint_size_fit": 0.06294609946
+    },
+    "saved": {
+     "formed": 0.2613488899,
+     "evaporated": 0.2095160288,
+     "captured": 0.0,
+     "settled": 0.05018884587,
+     "fraction": 0.0,
+     "mean_g": 218.2435029
+    },
+    "geometric_mass": 0.6073225256
+   },
+   "ice": {
+    "mass": {
+     "hit": 0.9998272299,
+     "stokes": 35595.41453,
+     "radius_um": 37.434297,
+     "velocity": 1.151795099,
+     "speed_difference": 58.65662587,
+     "kn": 10.84494537,
+     "ratio": 0.037434297,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "saved": {
+     "formed": 1.292454412,
+     "evaporated": 0.04304413094,
+     "captured": 0.0,
+     "settled": 1.249987057,
+     "fraction": 0.0,
+     "mean_g": 169.5755232
+    },
+    "geometric_mass": 0.04582066085
+   }
+  },
+  "variants_collection": {
+   "liquid": {
+    "mass": {
+     "hit": 0.9938107201,
+     "stokes": 355.3033961,
+     "radius_um": 24.20306323,
+     "velocity": 0.04256680365,
+     "speed_difference": 8.973372832,
+     "kn": 0.2629802992,
+     "ratio": 0.04840612646,
+     "over_1": 1.0,
+     "over_10": 0.999999994,
+     "BO": 0.7670624297,
+     "size_fit": 0.2286202118,
+     "LL": 0.7082094476,
+     "Straub": 0.9853233429,
+     "K_upper": 30.72288371,
+     "pool_possible": 0.0,
+     "small_d_We": 51.64221404,
+     "merged_We": 0.01294530118,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.9999033901,
+     "cubic_controls": 0.00063415308,
+     "joint_BO": 0.7623116642,
+     "joint_LL": 0.7037785727,
+     "joint_Straub": 0.9791986537,
+     "joint_size_fit": 0.2269573585
+    },
+    "saved": {
+     "formed": 0.1799908233,
+     "evaporated": 0.07533302883,
+     "captured": 0.07508043422,
+     "settled": 0.02856712438,
+     "fraction": 0.4171347896,
+     "mean_g": 129.6934027
+    },
+    "geometric_mass": 0.7510404319
+   },
+   "ice": {
+    "mass": {
+     "hit": 0.9997868609,
+     "stokes": 26749.86737,
+     "radius_um": 38.71421237,
+     "velocity": 1.192695209,
+     "speed_difference": 21.36096924,
+     "kn": 10.48763851,
+     "ratio": 0.07742842474,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "saved": {
+     "formed": 1.635188194,
+     "evaporated": 0.01637116251,
+     "captured": 0.01566660977,
+     "settled": 1.602608687,
+     "fraction": 0.009580921528,
+     "mean_g": 213.2142106
+    },
+    "geometric_mass": 0.1567962905
+   }
+  },
+  "variants_efficient": {
+   "liquid": {
+    "mass": {
+     "hit": 0.9937417901,
+     "stokes": 349.9373474,
+     "radius_um": 23.99655472,
+     "velocity": 0.04191989743,
+     "speed_difference": 8.974019738,
+     "kn": 0.2652472457,
+     "ratio": 0.04799310945,
+     "over_1": 1.0,
+     "over_10": 0.999999994,
+     "BO": 0.7670657473,
+     "size_fit": 0.2310875463,
+     "LL": 0.7087619016,
+     "Straub": 0.9856868428,
+     "K_upper": 30.52912778,
+     "pool_possible": 0.0,
+     "small_d_We": 51.21021568,
+     "merged_We": 0.01262026556,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.999903338,
+     "cubic_controls": 0.0006344692188,
+     "joint_BO": 0.7622620674,
+     "joint_LL": 0.7042786247,
+     "joint_Straub": 0.9794923366,
+     "joint_size_fit": 0.2293900356
+    },
+    "saved": {
+     "formed": 0.1786682449,
+     "evaporated": 0.01796566854,
+     "captured": 0.1497380187,
+     "settled": 0.01047633825,
+     "fraction": 0.8380785222,
+     "mean_g": 49.00605708
+    },
+    "geometric_mass": 0.2996026464
+   },
+   "ice": {
+    "mass": {
+     "hit": 0.9997860226,
+     "stokes": 26606.9046,
+     "radius_um": 38.50160511,
+     "velocity": 1.185886484,
+     "speed_difference": 21.36777796,
+     "kn": 10.54365284,
+     "ratio": 0.07700321023,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "saved": {
+     "formed": 1.636826611,
+     "evaporated": 0.01656645328,
+     "captured": 0.09779725285,
+     "settled": 1.524927971,
+     "fraction": 0.05974808339,
+     "mean_g": 207.2325099
+    },
+    "geometric_mass": 0.1957661237
+   }
+  },
+  "repeat_capture_again": {
+   "liquid": {
+    "mass": {
+     "hit": 0.9938102822,
+     "stokes": 355.2687101,
+     "radius_um": 24.20173497,
+     "velocity": 0.04256262152,
+     "speed_difference": 8.973377014,
+     "kn": 0.2629947144,
+     "ratio": 0.04840346994,
+     "over_1": 1.0,
+     "over_10": 0.999999994,
+     "BO": 0.7670624514,
+     "size_fit": 0.2286359437,
+     "LL": 0.7082129981,
+     "Straub": 0.985325706,
+     "K_upper": 30.72163955,
+     "pool_possible": 0.0,
+     "small_d_We": 51.63943635,
+     "merged_We": 0.01294318719,
+     "above_collector_energy": 0.0,
+     "above_cloud_energy": 0.9999033897,
+     "cubic_controls": 0.0006341551104,
+     "joint_BO": 0.7623113498,
+     "joint_LL": 0.7037817903,
+     "joint_Straub": 0.9792005731,
+     "joint_size_fit": 0.2269728713
+    },
+    "saved": {
+     "formed": 0.1790456794,
+     "evaporated": 0.07699747872,
+     "captured": 0.07447335117,
+     "settled": 0.02833189801,
+     "fraction": 0.415946095,
+     "mean_g": 128.6228066
+    },
+    "geometric_mass": 0.7449749601
+   },
+   "ice": {
+    "mass": {
+     "hit": 0.999786214,
+     "stokes": 26647.48475,
+     "radius_um": 38.56235037,
+     "velocity": 1.187847977,
+     "speed_difference": 21.36581647,
+     "kn": 10.53131942,
+     "ratio": 0.07712470074,
+     "over_1": 1.0,
+     "over_10": 1.0
+    },
+    "saved": {
+     "formed": 1.595161842,
+     "evaporated": 0.01820660133,
+     "captured": 0.01617058964,
+     "settled": 1.56138007,
+     "fraction": 0.0101372721,
+     "mean_g": 208.3860503
+    },
+    "geometric_mass": 0.1618696508
+   }
+  }
+ },
+ "method": {
+  "trajectories": "Last three days per realization. Coupled and confirm at 300, 500, 1000 micrometres. Variants collection and repeat_capture again at 500. Variants efficient at 500, first set alone. Daily trapezoidal integral from 49 half-hourly states. The matching runs share their first eight days.",
+  "samples": "Reconstruct 96 cloud radii in each layer in each saved state. Weight local mass or number per bin by the geometric kernel, collector concentration and duration. Aggregated efficiencies are ratios of integrated amounts.",
+  "gas": "Velocities in m/s. Layer indices from zero. H reference thickness in metres. W total kg per m² of ocean. Area relative to ocean. Mean free path and particle radius in micrometres.",
+  "means": "Each mass or number statistic has geometric encounters as denominator. Over_1 and over_10 refer to Stokes number. Fields starting joint_ include flow diversion and the named conditional sticking model. BO uses the combined prescription, size_fit uses its small-drop term alone. LL is Low and List. Straub uses the merged surface energy. Quantiles are 5th, 50th and 95th percentiles by mass swept.",
+  "phase": "Water mass per m² of the respective cloud layer, per day. Fresh formation includes condensation or deposition before evaporation and settling. Ice temperature relations are distinct alternatives at unit contact in the rarefied limit.",
+  "sensitivity": "The alternative size_fit in isolation, half-hour endpoints, removal of molecular slip from cloud speeds alone and 192 size bins keep the precipitation speed and all saved states fixed. No new heating or cloud response was calculated.",
+  "rain_water_for_offset": "Extra collector water per nonmerging projectile mass required to leave net collection 0.10 if those droplets all return to the cloud. Excludes cases below 0.10. No size or residence model for fragments.",
+  "pressure": "The pressure used for gas density is the geometric mean of the bounding pressures. Stokes number uses the smaller terminal speed divided by local gravity and the relative crossing time. The pool diagnostic maximizes the positive splash criterion over approach angle."
+ },
+ "physics": {
+  "surface_N_m": 0.07536005376,
+  "liquid_mu_Pa_s": 0.001670529281,
+  "ice": {
+   "SCALE_Lin": 0.02052446427,
+   "SCALE_Cotton": 0.006147863522,
+   "Kienast": 0.3396863112
+  },
+  "layers": {
+   "liquid": {
+    "300": {
+     "layer": 9,
+     "T_K": 275.1997332,
+     "p_Pa": 707.9457844,
+     "gas_density": 0.005573895508,
+     "kg_m3": 1000.0,
+     "gravity": 2.147032649,
+     "viscosity_Pa_s": 9.006905488e-06,
+     "mean_path_um": 5.786882242,
+     "collector_Kn": 0.01928960747,
+     "collector_Re": 1.509526059,
+     "collector_v": 4.065426812,
+     "collector_radius_um": 300,
+     "area": 1.071245936,
+     "W": 81.5126879,
+     "H": 13613.50446
+    },
+    "500": {
+     "layer": 9,
+     "T_K": 275.1997332,
+     "p_Pa": 707.9457844,
+     "gas_density": 0.005573895508,
+     "kg_m3": 1000.0,
+     "gravity": 2.147032649,
+     "viscosity_Pa_s": 9.006905488e-06,
+     "mean_path_um": 5.786882242,
+     "collector_Kn": 0.01157376448,
+     "collector_Re": 5.579486262,
+     "collector_v": 9.015939636,
+     "collector_radius_um": 500,
+     "area": 1.071245936,
+     "W": 81.5126879,
+     "H": 13613.50446
+    },
+    "1000": {
+     "layer": 9,
+     "T_K": 275.1997332,
+     "p_Pa": 707.9457844,
+     "gas_density": 0.005573895508,
+     "kg_m3": 1000.0,
+     "gravity": 2.147032649,
+     "viscosity_Pa_s": 9.006905488e-06,
+     "mean_path_um": 5.786882242,
+     "collector_Kn": 0.005786882242,
+     "collector_Re": 27.00843219,
+     "collector_v": 21.82157844,
+     "collector_radius_um": 1000,
+     "area": 1.071245936,
+     "W": 81.5126879,
+     "H": 13613.50446
+    }
+   },
+   "ice": {
+    "300": {
+     "layer": 28,
+     "T_K": 229.9706919,
+     "p_Pa": 8.912509381,
+     "gas_density": 8.397196952e-05,
+     "kg_m3": 917.0,
+     "gravity": 1.894345497,
+     "viscosity_Pa_s": 7.907407721e-06,
+     "mean_path_um": 368.9057406,
+     "collector_Kn": 1.229685802,
+     "collector_Re": 0.07364962118,
+     "collector_v": 11.55896796,
+     "collector_radius_um": 300,
+     "area": 1.214139661,
+     "W": 1.318208573,
+     "H": 12900.9326
+    },
+    "500": {
+     "layer": 28,
+     "T_K": 229.9706919,
+     "p_Pa": 8.912509381,
+     "gas_density": 8.397196952e-05,
+     "kg_m3": 917.0,
+     "gravity": 1.894345497,
+     "viscosity_Pa_s": 7.907407721e-06,
+     "mean_path_um": 368.9057406,
+     "collector_Kn": 0.7378114812,
+     "collector_Re": 0.2395065097,
+     "collector_v": 22.55366445,
+     "collector_radius_um": 500,
+     "area": 1.214139661,
+     "W": 1.318208573,
+     "H": 12900.9326
+    },
+    "1000": {
+     "layer": 28,
+     "T_K": 229.9706919,
+     "p_Pa": 8.912509381,
+     "gas_density": 8.397196952e-05,
+     "kg_m3": 917.0,
+     "gravity": 1.894345497,
+     "viscosity_Pa_s": 7.907407721e-06,
+     "mean_path_um": 368.9057406,
+     "collector_Kn": 0.3689057406,
+     "collector_Re": 1.270259756,
+     "collector_v": 59.80842096,
+     "collector_radius_um": 1000,
+     "area": 1.214139661,
+     "W": 1.318208573,
+     "H": 12900.9326
+    }
+   }
+  }
+ },
+ "checks": {
+  "days": 27,
+  "intervals": 1296,
+  "reference_viscosities": [
+   889.7351001,
+   307.8836223
+  ],
+  "numpy": "2.3.3",
+  "global_run_hours": 0,
+  "simulation_hours": 0,
+  "python_tests": "8 passed, 19 deselected in 7.43s"
+ },
+ "air": {
+  "R_um": 326,
+  "small_um": 17,
+  "ratio": 0.05214723926,
+  "measured": 0.59,
+  "uncertainty": "10 percent as reported",
+  "contact": 0.94,
+  "inferred": 0.63,
+  "n": 12,
+  "approximate_large_m_s": 2.678,
+  "conditions": "Ochs and Beard PDF page 4. Use Gunn and Kinzer interpolation at 293.15 K as an approximate upper speed for two falling drops in ordinary air. Also evaluate at 2 m/s for sensitivity. These speeds were chosen to check scale, independent of the reported yield.",
+  "laws": [
+   {
+    "delta_v": 2.0,
+    "D_We": 1.869772017,
+    "joint": {
+     "BO": 0.7209692712,
+     "LL": 0.6606239832,
+     "Straub": 0.9395421878,
+     "size_fit": 0.4465219962
+    }
+   },
+   {
+    "delta_v": 2.678,
+    "D_We": 3.352353515,
+    "joint": {
+     "BO": 0.7209656342,
+     "LL": 0.6606239569,
+     "Straub": 0.9391793374,
+     "size_fit": 0.4465219962
+    }
+   }
+  ]
+ },
+ "private_files": {
+  "geometry.py": "772ae72c7c6eea2239f496c6a9581459db31446284c8298ae47681dbda423eab",
+  "diagnose.py": "5a203d9dcd02f579f163e6249e910ce71d85d6711cac5d44240c8d148d2bb0c7",
+  "references.json": "5e85c4f48e38c27aeb5c7785178fca99b300aa342fab717afa1eccf3e81c2c92",
+  "verify.py": "5a3a85ee8fc61d5ede51127d75e34af89e3e7cac7ec3d2d17b1e0cd3f1ac6b54",
+  "REPLAY.md": "65663e235d725348e8e3c306b7cbc00c1e9388ffd23b17cc7b22c6d96fe9b0d9",
+  "tests.log": "e8f949f28ef6153963f8005559ae8d722a5e852a0334e61cdf7febcf15007cf5",
+  "tests.sh": "7b74f5b8a395d60287ac9c59c32dc47ecfc538b8e6c2041d89fdf26770dee52b",
+  "plot.py": "aad8eece1c4c7043234a6fc38d9a0df228f9f25460c7f5deb34b76a42fe9b426"
+ }
+}
