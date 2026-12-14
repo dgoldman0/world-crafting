@@ -1,6 +1,6 @@
 \section{Verification}
 
-Six verification categories test the ensemble at three distances from source code (Table~\ref{tab:verification}).
+Four groups of verification checks test the ensemble at three distances from source code (Table~\ref{tab:verification}).
 Identity, conservation and reproduction checks verify software mechanics alone: bit-exact defaults, clean rebuilds
 from pinned archives, reproducible restarts and multithreading, and machine-precision flux conservation. Similarity
 and arithmetic checks test implementations against closed formulas, direct solvers and dimensionless gravity scaling
@@ -22,7 +22,7 @@ across 4, 8 and 16 unbound threads.\claim{V02}\claim{H48}\claim{V17}
 
 Coupled ocean, thin-ice and two-moment transport budgets likewise close to numerical limits
 (Table~\ref{tab:verification}). Inactive-exchange ExoPlaSim builds match slab runs byte for byte; standalone MITgcm
-conserves 40~W\,m$^{-2}$ forcing within \SI{1e-6}{W\,m^{-2}}, reproduces uniform-stress surface turbulence across all
+conserves 40~W\,m$^{-2}$ forcing within \SI{1e-6}{W\,m^{-2}}, reproduces uniform-stress surface turbulent kinetic energy (TKE) across all
 667 wet cells and matches split 143-step saline pickups byte for byte against an unsplit 286-step run; and over seven coupled years, annual basin
 heat residuals stay at or below 0.00122~W\,m$^{-2}$, volume residuals under \SI{9e-20}{m\,s^{-1}} and South
 Pole--Aitken salt drift below five parts in a trillion.\claim{V17} In PlaSim's thin-ice harness
@@ -70,7 +70,7 @@ downward-longwave self-continuum gap against SOCRATES's 350-band MT\_CKD~3.0 fil
 agrees within 0.013~K\,day$^{-1}$ (0.2--1.3~W\,m$^{-2}$) per layer across 990 cloud-free columns once tendencies are
 read at constant volume (\code{eqtset = 2}).\claim{V08}
 
-An Earth control provides the sole full-climate observational benchmark.\claim{W08} Over observed sea temperatures,
+An Earth control supplies the sole full-climate observational benchmark.\claim{W08} Over observed sea temperatures,
 PlaSim emits 253.1--255.0~W\,m$^{-2}$ clear-sky outgoing longwave against CERES's 268.1~W\,m$^{-2}$---a
 13--15~W\,m$^{-2}$ deficit split between 2.2--3.3~W\,m$^{-2}$ radiation bias and 8.6--11.2~W\,m$^{-2}$ model
 state---yielding 7.0~W\,m$^{-2}$ excess ocean

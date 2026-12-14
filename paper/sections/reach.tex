@@ -14,11 +14,11 @@ enforced by its world specification and assumption registry:
   ice/snow optical radii against CM1 columns at the target gravity.
 \end{enumerate}
 Ion leakage and GCM-to-CM1 forcing read that world's conductivity profile and global fields directly, while the
-ground-strike bound holds between WRF-ELEC's two limits.\claim{W01}\claim{W08} Two diagnostic gates guard every new
-world: closing internal heat, water and salt budgets (since density-weighted boundary layers, thin-ice double heating
-and NSSL settling vaporisation all produced plausible climates while breaking conservation),\claim{H34}\claim{H50}\claim{H51}
-and modellers audit regional energy fluxes after tuning to detect hidden imbalances that global temperature targets
-can obscure, as shield dimming once obscured double-counted twilight \autocite{hourdin2017art}.\claim{H40}
+ground-strike bound holds between WRF-ELEC's two limits.\claim{W01}\claim{W08} Modellers apply two diagnostic gates on every new world: closing internal heat, water and salt budgets (since
+density-weighted boundary layers, thin-ice double heating and NSSL settling vaporisation all produced plausible
+climates while breaking conservation),\claim{H34}\claim{H50}\claim{H51} and auditing regional energy fluxes after
+tuning to detect hidden imbalances that global temperature targets can obscure, as shield dimming once obscured
+double-counted twilight \autocite{hourdin2017art}.\claim{H40}
 
 \subsection{How the fourteen defects scale across configurations}
 
@@ -95,7 +95,7 @@ Property & Errs in released models & Represented by adapted ensemble & Beyond cu
 \endhead
 \bottomrule
 \endlastfoot
-Gravity other than Earth's & CM1 throughout; PlaSim cloud water in metres; SWAN 1~Hz knee & Namelist gravity on CM1 Morrison and stock NSSL paths (tested at 1.62 and 9.81); scaled drop limits, warm-rain and ice switches; Beljaars gust in both codes; pressure-scaled cloud water; SWAN/SWASH similarity & Unselected CM1 schemes at 9.81; drop-limit density fit below 1.62~m\,s$^{-2}$; Betts--Miller relaxation time calibration \\
+Gravity other than Earth's & CM1 throughout; PlaSim cloud water in metres; SWAN 1~Hz knee & Namelist gravity on CM1 Morrison and stock NSSL paths (tested at 1.62 and 9.81~m\,s$^{-2}$); scaled drop limits, warm-rain and ice switches; Beljaars gust in both codes; pressure-scaled cloud water; SWAN/SWASH similarity & Unselected CM1 schemes at 9.81; drop-limit density fit below 1.62~m\,s$^{-2}$; Betts--Miller relaxation time calibration \\
 Solar day other than Earth's & ExoPlaSim Sun clock, convective-day unit, split dynamics clock, sidereal damping conversion, calendar; CM1 24~h Sun and shallow soil; WRF-ELEC missing conduction & Synodic clock; 86,400~s cover; common dynamics step; sidereal damping; whole model days; CM1 configurable Sun and 1.55~m soil; ion leakage & CM1 seasonal orbits; soils for days much longer than 30~d; ExoPlaSim model day for slow rotators; Slingo cover fit \\
 Tilt and orbit & ExoPlaSim \code{fixedorbit} default; fixed equinox & Configured fixed orbit; regressing equinox & CM1 seasonal obliquity; moon barycentre insolation swing \\
 Radius other than Earth's & PlaSim horizontal diffusion on shorter smallest waves & Stated T21/T42 diffusion verified spectrally; spherical waves & Deep-atmosphere dynamical cores; damping anchor from Titan winds \\

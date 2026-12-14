@@ -12,8 +12,8 @@ benchmarks and full-light lab climates.
 \caption{GCM states behind the results, each building on the row above unless seas, ocean model or sunlight change.
 Sunlight is top-of-atmosphere flux; surface temperatures are global means over listed years (year 12 alone for the
 warming uncalibrated run). Early states ran ten levels with Kuo convection; full-light lab states run fifteen levels,
-common 1,800~s dynamics steps, stated damping times, nonlocal boundary-layer mixing (PBL), fixed-row longwave tables
-and unit ice factors.}\label{tab:states}\\
+common 1,800~s dynamics steps, stated damping times, nonlocal planetary boundary-layer (PBL) mixing, fixed-row
+longwave tables and unit ice factors.}\label{tab:states}\\
 \toprule
 State & Seas; sunlight & What it adds & Years; surface & Forced or tested \\
 \midrule
@@ -100,11 +100,12 @@ from 1.678 to 1.701~mm\,day$^{-1}$ (1.747 land, 1.627 sea), with 4.70\% mean lan
 sub-freezing lowest-level air over only 0.095\% of land against 15.23\% for ground skin temperature.\claim{G31}
 Adding dilute-ascent cloud water warmed the 130-year mean by 1.80~K to 12.71\,\textdegree C (75.06~kg\,m$^{-2}$
 vapour, 1.751~mm\,day$^{-1}$ rain), yet on 15,360 paired CM1 300~K columns (days 770--830) phase and size alone cut
-mean absolute net cloud-effect error from 24.49 to 10.84~W\,m$^{-2}$ against 12.58~W\,m$^{-2}$ with ascent water
-outperforming it in 11 of 12 cloudy adjustment intervals because diagnostic ascent overpredicted condensate during
-cool-water adjustment, establishing mixed phase and separate radii as the working cloud baseline.\claim{G31} These multi-kelvin radiative and cloud spreads parallel exoplanet intercomparisons:
+mean absolute net cloud-effect error from 24.49 to 10.84~W\,m$^{-2}$ (against 12.58~W\,m$^{-2}$ with ascent water)
+and outperformed the ascent-water addition in 11 of 12 cloudy adjustment intervals because diagnostic ascent
+overpredicted condensate during cool-water adjustment, establishing mixed phase and separate radii as the working
+cloud baseline.\claim{G31} These multi-kelvin radiative and cloud spreads parallel exoplanet intercomparisons:
 clear-sky codes diverge by up to 60~W\,m$^{-2}$ shortwave and 10--20~W\,m$^{-2}$ longwave across moist adiabats
-\autocite{yang2016differences}, four GCMs spread 6--7~K dry and 14--24~K moist on TRAPPIST-1e
+between 250 and 360~K \autocite{yang2016differences}, four GCMs spread 6--7~K dry and 14--24~K moist on TRAPPIST-1e
 \autocite{turbet2022thai,sergeev2022thai}, tidally locked M-star climates spread 20--30~K across GCMs against 8~K or
 less on fast-rotating G-star worlds \autocite{yang2019simulations}, and GCM cloud covers (82--97\%) diverge sharply
 from resolved simulations (27--41\%) at closer albedos \autocite{yang2023cloud}.
@@ -125,9 +126,9 @@ deeper clear column already absorbs and emits strongly.\claim{G32} CM1 also sust
 thresholds.\claim{G32} Scaling Morrison's warm-rain autoconversion (0.166) and accretion (0.340) raised equilibrium
 rain 9\% (1.45 vs 1.33~mm\,day$^{-1}$), warm condensate 1.36-fold and cold-layer ice path $1.40 \pm 0.07$-fold while
 shifting net cloud effect by only $-0.5 \pm 0.5$~W\,m$^{-2}$.\claim{G32} In the lunar stock-NSSL box, the uncoupled
-scalar-transport fault warmed the column 1.5--4.3~K above its twin with a $+$16.6~W\,m$^{-2}$ residual; applying the
-optional joint-transport patches cut settling heating to \SI{7.08e-7}{W\,m^{-2}} over days 410--470 and satisfied all
-nine equilibrium criteria by day~830.\claim{H51}
+scalar-transport fault warmed the column 1.5--4.3~K above its twin with a $+$16.6~W\,m$^{-2}$ residual; applying the optional joint-transport patches cut settling heating to \SI{7.08e-7}{W\,m^{-2}} over days 410--470,
+closed the days 770--830 column residual to $+$0.75~W\,m$^{-2}$ and satisfied all nine equilibrium criteria by
+day~830.\claim{H51}
 
 \subsection{Land cover and biological crust reflectance}
 
