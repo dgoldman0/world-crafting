@@ -16,7 +16,8 @@
 #      (CHECK_PYTHON names another) and the temporary folder <destination>/tmp/check-<name>, emptied first, on the
 #      machine's drive, since the job wrapper holds a test's run back where the temporary folder's disk is short;
 #      the detached runner removes that temporary folder (including read-only test cases) before writing check.exit
-#      when `make check` passes, and leaves it in place after a failure for inspection;
+#      when `make check` passes, logs an explicit warning to check.log if removal fails while keeping the checks'
+#      zero exit status, and leaves the folder in place after a failure for inspection;
 #   4. waits for it, prints the end of branches/<name>/check.log and exits with the checks' status.
 #
 # The checks of two code folders share the machine's store, whose builds go by key, so run one at a time until the
@@ -96,7 +97,9 @@ setsid -f sh -c 'nice -n 10 make check PYTHON="$CHECK_THERE_PYTHON" > "$CHECK_TH
                  rc=$?
                  if [ "$rc" -eq 0 ] && [ -d "$TMPDIR" ]; then
                      chmod -R u+w "$TMPDIR" >> "$CHECK_THERE_FOLDER/check.log" 2>&1
-                     rm -rf "$TMPDIR" >> "$CHECK_THERE_FOLDER/check.log" 2>&1
+                     if ! rm -rf "$TMPDIR" >> "$CHECK_THERE_FOLDER/check.log" 2>&1 || [ -e "$TMPDIR" ]; then
+                         printf "check_there.sh: warning: checks passed; failed to remove %s\n" "$TMPDIR" >> "$CHECK_THERE_FOLDER/check.log"
+                     fi
                  fi
                  printf "%s\n" "$rc" > "$CHECK_THERE_FOLDER/check.exit"' > /dev/null 2>&1 < /dev/null
 EOF

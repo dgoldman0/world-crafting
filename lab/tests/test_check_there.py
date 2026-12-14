@@ -116,6 +116,7 @@ def test_the_checks_run_in_the_commits_own_folder_with_the_machines_files(repo, 
     assert f'sigint {ours}' in log
     assert (folder / 'check.exit').read_text().strip() == '0'
     assert not (machine / 'tmp' / 'check-work').exists()
+    assert 'check_there.sh: warning:' not in log
     assert (machine / 'checkout' / 'upstream' / 'model.tar.gz').stat().st_mode & 0o777 == 0o444
     assert f'sigint {ours}' in done.stdout
 
@@ -152,3 +153,29 @@ def test_the_folder_takes_the_commits_short_hash_and_refuses_a_name_that_leaves_
         refused = _check(repo, machine, 'HEAD~1', name)
         assert refused.returncode == 2 and 'takes letters' in refused.stderr
     assert sorted(p.name for p in (machine / 'branches').iterdir()) == [short]
+
+
+@pytest.mark.skipif(getattr(os, 'geteuid', lambda: -1)() == 0, reason='root bypasses directory write permissions')
+def test_a_cleanup_failure_after_passing_checks_warns_and_exits_zero(repo, machine):
+    """When `make check` passes yet removing its temporary folder fails, the detached runner logs an explicit warning
+    to `check.log` after the removal error and writes 0 to `check.exit`, and the script exits 0 with both the error
+    and the final warning line in the log tail."""
+    (repo / 'Makefile').write_text(MAKEFILE.replace('\t@exit $$(cat status)\n',
+                                                    '\t@chmod a-w "$$(dirname "$$TMPDIR")"\n\t@exit 0\n'))
+    _git(repo, 'add', 'Makefile')
+    _git(repo, 'commit', '-q', '-m', 'make the temporary folder parent read-only during a passing run')
+    tmp_parent = machine / 'tmp'
+    try:
+        done = _check(repo, machine, 'HEAD', 'cleanup-warn')
+    finally:
+        if tmp_parent.exists():
+            os.chmod(tmp_parent, 0o755)
+    folder = machine / 'branches' / 'cleanup-warn'
+    log = (folder / 'check.log').read_text()
+    expected_tmp = f'{tmp_parent}/check-cleanup-warn'
+    warning = f'check_there.sh: warning: checks passed; failed to remove {expected_tmp}'
+    assert done.returncode == 0, done.stderr
+    assert (folder / 'check.exit').read_text().strip() == '0'
+    assert (tmp_parent / 'check-cleanup-warn').is_dir()
+    assert 'Permission denied' in log and 'Permission denied' in done.stdout
+    assert log.splitlines()[-1] == warning and warning in done.stdout
