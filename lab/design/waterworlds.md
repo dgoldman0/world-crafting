@@ -47,9 +47,15 @@ billion years. Over a 275 K ocean the ultraviolet heat available up
 to sound speed exceeds the cost of warming and expansion before
 radiative losses. By the radius where half the expansion work is
 complete, however, the gas has received only 20–38% of the energy
-needed there. A physical escape rate requires the distribution of
-heating and cooling with altitude and the fate of the hydrogen
-and oxygen released as the water splits.
+needed there.
+
+The [infrared calculation](steam_heat_balance.md) gives a much
+larger loss. In the band near 6.3 µm alone the wind cools by
+50–86 W/m², and radiation transfers heat outwards from the lower
+wind. Under the reference assumptions, even a generous allowance
+for absorption across the water spectrum falls short. This weighs
+against loss at the prescribed rate as hot molecular steam. Loss
+of hydrogen from a cooler atmosphere remains possible.
 
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact

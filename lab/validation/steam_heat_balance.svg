@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="750" viewBox="0 0 1160 750" role="img" aria-labelledby="title desc">
+<title id="title">Radiation in a steam wind over a 275 K ocean</title>
+<desc id="desc">Power leaving the three prescribed winds in two sets of infrared lines exceeds the estimated power available from the Sun and a warm lower boundary over the retained spectrum. A strong opacity and weak excitation test at 1 Pa is marginal.</desc>
+<rect width="1160" height="750" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="42.00" y="51.00" text-anchor="start" font-size="30" fill="#132c3d" font-weight="700">Can radiation sustain a steam wind over a 275 K ocean?</text>
+<text x="42.00" y="89.00" text-anchor="start" font-size="19" fill="#405e70" font-weight="400">Water loss of 2.10 million kg/s at 1.5 m/s². Each pair compares power per square metre of ocean.</text>
+<rect x="42.00" y="120.00" width="23.00" height="18.00" fill="#aa461c"/>
+<text x="76.00" y="136.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">Bending emission</text>
+<rect x="313.00" y="120.00" width="23.00" height="18.00" fill="#ed9f71"/>
+<text x="347.00" y="136.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">Rotational emission</text>
+<rect x="595.00" y="120.00" width="23.00" height="18.00" fill="#166673"/>
+<text x="629.00" y="136.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">Sunlight absorbed</text>
+<rect x="870.00" y="120.00" width="23.00" height="18.00" fill="#6dbbc2"/>
+<text x="904.00" y="136.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">Heating from below</text>
+<line x1="239.00" y1="192.00" x2="239.00" y2="546.00" stroke="#d4e1e7" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="239.00" y="181.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">0</text>
+<line x1="383.80" y1="192.00" x2="383.80" y2="546.00" stroke="#d4e1e7" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="383.80" y="181.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">20</text>
+<line x1="528.60" y1="192.00" x2="528.60" y2="546.00" stroke="#d4e1e7" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="528.60" y="181.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">40</text>
+<line x1="673.40" y1="192.00" x2="673.40" y2="546.00" stroke="#d4e1e7" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="673.40" y="181.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">60</text>
+<line x1="818.20" y1="192.00" x2="818.20" y2="546.00" stroke="#d4e1e7" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="818.20" y="181.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">80</text>
+<line x1="963.00" y1="192.00" x2="963.00" y2="546.00" stroke="#d4e1e7" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="963.00" y="181.00" text-anchor="middle" font-size="16" fill="#405e70" font-weight="400">100</text>
+<text x="1116.00" y="181.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">W/m²</text>
+<text x="44.00" y="231.00" text-anchor="start" font-size="23" fill="#132c3d" font-weight="700">0.01 Pa</text>
+<text x="44.00" y="270.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">500 K wind</text>
+<text x="219.00" y="229.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">Loss</text>
+<rect x="239.00" y="207.00" width="624.79" height="29.00" fill="#aa461c"/>
+<rect x="863.79" y="207.00" width="142.23" height="29.00" fill="#ed9f71"/>
+<text x="1016.02" y="229.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">105.9</text>
+<text x="219.00" y="269.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">Supply</text>
+<rect x="239.00" y="247.00" width="44.85" height="29.00" fill="#166673"/>
+<rect x="283.85" y="247.00" width="47.45" height="29.00" fill="#6dbbc2"/>
+<text x="341.30" y="269.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">12.7</text>
+<line x1="42.00" y1="301.00" x2="1118.00" y2="301.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="44.00" y="351.00" text-anchor="start" font-size="23" fill="#132c3d" font-weight="700">0.1 Pa</text>
+<text x="44.00" y="390.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">443 K wind</text>
+<text x="219.00" y="349.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">Loss</text>
+<rect x="239.00" y="327.00" width="470.37" height="29.00" fill="#aa461c"/>
+<rect x="709.37" y="327.00" width="145.99" height="29.00" fill="#ed9f71"/>
+<text x="865.36" y="349.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">85.1</text>
+<text x="219.00" y="389.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">Supply</text>
+<rect x="239.00" y="367.00" width="85.87" height="29.00" fill="#166673"/>
+<rect x="324.87" y="367.00" width="65.04" height="29.00" fill="#6dbbc2"/>
+<text x="399.90" y="389.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">20.8</text>
+<line x1="42.00" y1="421.00" x2="1118.00" y2="421.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="44.00" y="471.00" text-anchor="start" font-size="23" fill="#132c3d" font-weight="700">1 Pa</text>
+<text x="44.00" y="510.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">407 K wind</text>
+<text x="219.00" y="469.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">Loss</text>
+<rect x="239.00" y="447.00" width="365.45" height="29.00" fill="#aa461c"/>
+<rect x="604.45" y="447.00" width="144.67" height="29.00" fill="#ed9f71"/>
+<text x="759.12" y="469.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">70.5</text>
+<text x="219.00" y="509.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="400">Supply</text>
+<rect x="239.00" y="487.00" width="159.19" height="29.00" fill="#166673"/>
+<rect x="398.19" y="487.00" width="136.82" height="29.00" fill="#6dbbc2"/>
+<text x="545.02" y="509.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">40.9</text>
+<text x="42.00" y="573.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">The supply assumes every absorbed photon in the retained water lines heats the gas, with 275 K radiation from below.</text>
+<text x="42.00" y="601.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Input covers the whole wind. Only the estimate of escaping rotational emission excludes the thinner outer gas.</text>
+<rect x="39.00" y="625.00" width="1082.00" height="101.00" fill="#eff6f7"/>
+<text x="62.00" y="659.00" text-anchor="start" font-size="21" fill="#132c3d" font-weight="700">Combined sensitivity test at 1 Pa</text>
+<text x="62.00" y="690.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">Intact steam, tripled strengths and ignoring stimulated emission for input give 72.0 W/m² in and 82.5 W/m² out.</text>
+<text x="62.00" y="714.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">Tenfold slower relaxation and limiting rotational emission to gas above 10¹⁸ molecules/m³ cut losses to 70.9 W/m².</text>
+</g></svg>

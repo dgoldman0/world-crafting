@@ -105,11 +105,12 @@ threshold for hydrogen and hydroxyl. The actual opacity and
 transport from deeper layers determine how many molecules split
 and stay split.
 
-The next calculation should determine how much heat the denser
-gas gains from radiation arriving from below, how much it emits
-and what inward energy transport the temperature gradients permit.
-Following hydrogen, oxygen and water separately would then test
-which loss rates the atmosphere can sustain.
+The [infrared and conduction test](steam_heat_balance.md) on the
+275 K ocean at 1.5 m/s² finds a net transfer of radiation outwards
+from the lower gas in the bending band. Molecular conduction also
+falls short of supplying the missing heat. These winds would cool
+under the reference assumptions. The loss of hydrogen from a
+cooler molecular layer remains open.
 
 ## How the comparison works
 

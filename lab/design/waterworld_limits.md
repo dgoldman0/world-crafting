@@ -73,8 +73,19 @@ energy in total before radiative losses. By the time the gas has
 done half its expansion work, the energy left after splitting and
 ionisation supplies only 20–38% of the cost up to that point.
 The shortfall persists for both choices of reaction products and
-at the neighbouring gravities. The wind would need an additional
-source of heat at low altitude or a different temperature profile.
+at the neighbouring gravities.
+
+In the [infrared test](steam_heat_balance.md) at 1.5 m/s² and 275 K,
+the isothermal winds need a further 29–93 W/m² even with the
+brightness of a 275 K ocean from below. Molecular conduction vanishes
+at uniform temperature and supplies little heat even in a separate test
+with a large temperature gradient. The deepest wind approaches balance
+when several assumptions change together. The calculation keeps the
+steam intact, triples the line strengths, omits the stimulated emission
+correction for incoming radiation, slows collisional relaxation and
+restricts rotational emission to the densest gas.
+A cooler atmosphere could still lose water if sunlight splits
+the molecules and the hydrogen escapes.
 
 At **2.3 m/s²**, the ×4/3 calculation permits a much wider interval
 of 0.08154 AU around the Sun and 0.00762 AU around the red dwarf
@@ -190,12 +201,11 @@ changing stellar spectrum remains open.
 
 ## What to resolve first
 
-1. **Minimum mass.** At 1.5 m/s² and 275 K, calculate the net
-   radiation absorbed by the lower wind and the energy transported
-   from higher layers. Compare the result with the [peak energy
-   deficit](steam_freezing.md#where-the-energy-is-needed) of
-   0.031–0.036 W/m². Follow the loss of hydrogen and oxygen as
-   the composition changes before estimating the minimum mass.
+1. **Minimum mass.** At 1.5 m/s² and 275 K, test whether sunlight
+   and transport through a cooler molecular layer can supply the
+   hydrogen in 2.10 million kg/s of water to the escaping gas.
+   Determine how much oxygen escapes with it or accumulates below
+   before estimating the minimum mass.
 2. **Inner orbits.** At 2.3 m/s², determine whether the sunlit
    cloud and overlapping ice can supply the required net cooling
    at the orbits above. Compare the two stars with their own

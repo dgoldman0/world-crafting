@@ -23,8 +23,15 @@ needed to consume the water in a billion years, the
 collisions in an intact steam flow. At 275 K the excess ultraviolet
 energy after the primary reactions exceeds the demand integrated to
 sound speed, before cooling. Halfway through the expansion work it
-supplies only 20–38% of the energy required up to that radius. The
-transport of energy and the changing mixture remain open.
+supplies only 20–38% of the energy required up to that radius.
+
+The [radiative balance](../lab/design/steam_heat_balance.md) of those
+three winds gives a net loss of 50–86 W/m² in the water bending band.
+Radiation in that band transfers heat outwards between the inner
+and outer wind. With the reference line strengths, even absorption
+across the retained water spectrum leaves too little heat to sustain
+the flow. A cooler atmosphere could still lose water through the
+escape of hydrogen.
 
 On the larger world at 2.3 m/s², atmospheric expansion increases absorption nearly
 as fast as emission from 440 to 600 K under clear steam. In the
