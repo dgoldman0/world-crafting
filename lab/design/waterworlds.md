@@ -136,11 +136,21 @@ from local gravity, the clear solar case at one astronomical unit
 gains energy at all 17 temperatures tested from 275 to 600 K.
 At 480 K, the smallest mean surplus is 3.90 W/m² with zero escape
 cooling. At 310 K, the need for about 50 W/m² of net cooling persists.
-Cloud reflection and thermal emission could change both balances.
 Between 440 and 600 K the expanded atmosphere and ocean absorb
 15.7% more sunlight and emit 15.8% more heat. The near cancellation
 leaves little change in the stellar flux needed for balance, even
 as the thermal emission increases.
+
+[Prescribed liquid clouds](steam_clouds.md) at 275.2 K can offset
+that heat gain. With 50 g/m² of droplets of effective radius 10 µm,
+the ocean balances near 298 K at 50% coverage, 320 K at 45% and
+333 K at 40%. The middle case comes close to the published 319 K
+by a different treatment of radiation. The cloud fractions assume
+equal weighting for sunlight and thermal emission. Adding 50 g/m²
+of 30 µm ice at 230 K above the droplets cuts the cooling under
+complete cover from 106.51 to 33.83 W/m² at 310 K, leaving a net
+gain of 16.58 W/m². An estimate of the climate requires the sunlit
+cloud fraction, particle sizes and overlap of the layers.
 
 ## The worlds
 

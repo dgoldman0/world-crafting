@@ -135,8 +135,11 @@ Keeping a 310 K ocean at one astronomical unit requires a further
 3.90 W/m², equivalent to removing about 1.05% of the absorbed
 sunlight if thermal emission stays fixed. Cloud reflection could
 reduce absorption while cloud opacity in the infrared could reduce
-emission. The difference between the two effects determines the
-sign of the response.
+emission. In the [cloud comparison](steam_clouds.md), complete
+coverage by liquid droplets at 275.2 K with an effective radius of
+10 µm and a mass of 50 g/m² reduces net heating by 106.51 W/m² at
+310 K. Adding the same mass of ice with an effective radius of 30 µm
+at 230 K above that layer reduces the combined cooling to 33.83 W/m².
 
 The [hydrogen and oxygen calculation](steam_hydrogen.md) assigns
 a rate that would consume the water in a billion years. At 480 K

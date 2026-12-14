@@ -568,8 +568,7 @@ astronomical unit balance at 366 K under a 5,772 K blackbody and
 378 K under the solar reference spectrum, compared with 310 K
 at fixed albedo 0.20. Both clear cases use a smooth ocean, free
 scattering at 200–333 nm and absorption by water at longer
-wavelengths. The cloud contribution to the net energy budget is
-still unknown.
+wavelengths.
 
 At 380 K and one astronomical unit the earlier area approximation
 gives net cooling of 1.51 W/m² under the solar reference spectrum.
@@ -580,6 +579,16 @@ surface gravity for optical mass the net changes to heating of
 mass turns 5.21 W/m² of cooling into 4.95 W/m² of heating. Between
 440 and 600 K the absorbed sunlight and the outgoing heat increase
 by nearly equal proportions, 15.7% and 15.8% respectively.
+
+With [liquid clouds in the spherical calculation](../lab/design/steam_clouds.md)
+at one astronomical unit, changing coverage from 40% to 50% lowers
+the balance temperature from about 333 K to 298 K. Each cloudy
+column contains 50 g/m² of droplets with an effective radius of
+10 µm at 275.2 K. Adding 50 g/m² of ice with an effective radius of
+30 µm at 230 K above the liquid leaves the planet gaining heat at
+310 K even with complete coverage. The loss of heat by each cloud
+layer could drive condensation in both. How much liquid and ice
+persist together in sunlight remains uncertain.
 
 ## Limits
 
