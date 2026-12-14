@@ -390,3 +390,8 @@ ice actually capture, given their sizes and relative speeds.
 The vertical water budget can sustain high ice in these columns.
 To infer a temperature for the planet also requires the fraction
 of the sunlit area where the liquid cloud survives.
+
+The [collection study](steam_capture.md) estimates the fraction
+of cloud droplets that collide with rain and the fraction that
+merge. It compares the original rates of ice production with
+the amount of ice falling particles could intercept.

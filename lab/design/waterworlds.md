@@ -176,8 +176,17 @@ with clear columns would balance at about 65–88% cloud cover.
 
 When 0.5 mm particles collect 10% of the cloud particles in
 their geometric paths, the liquid thins enough for the planet
-to gain 7.0 W/m² under complete cover. The collection efficiency,
-precipitation sizes and sunlit coverage remain open.
+to gain 7.0 W/m² under complete cover. With the saved sizes
+and speeds, [collision estimates](steam_capture.md) favour enough
+collection by rain to thin the liquid cloud. At 0.5 mm radius,
+applying the merger fraction inferred from measurements in air
+at a similar size ratio gives about 60% gross collection in steam.
+Faster impacts could return fragments to the cloud. At the
+same radius, even complete capture of the ice in the paths of
+falling particles would remove only about 9% of the new ice at
+the original encounter rate. The two layers therefore warrant
+separate tests. Precipitation sizes, the return of fragments
+and sunlit coverage remain open.
 
 ## The worlds
 

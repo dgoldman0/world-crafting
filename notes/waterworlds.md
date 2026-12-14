@@ -609,6 +609,14 @@ cloud layers occupy prescribed pressure intervals. Equal upward and downward
 water fluxes conserve the total mass there, leaving the pressure
 response of a freely circulating atmosphere to be tested.
 
+A [comparison of collection laws](../lab/design/steam_capture.md)
+uses the saved speeds and particle sizes. For 0.5 mm rain at
+708 Pa, most of the droplet mass in the geometric path should
+strike the rain. The net loss of suspended droplets depends
+on merger and the return of fragments at impact speeds near
+9 m/s. Applying the same efficiency to falling ice at 8.9 Pa
+would neglect the change in phase, speed and gas density.
+
 ## Limits
 
 - MT_CKD's self continuum is fitted near Earth's temperatures, and its temperature exponents, from 1.4 to 6.4 below
