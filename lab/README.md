@@ -14,8 +14,10 @@ Every product records its producer, its inputs and the values it read, from whic
 changed parameter makes stale. A fit also records the states it was fitted on, against which the lab checks
 each run that uses it.
 
-**State (2026-10-19): plan stages 1 and 2 passed; the waterworld study planned as stages 9 to 13, with stage 9
-under way. The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
+**State on 14 December 2026.** Stages 1 and 2 passed. The lab closed
+[stage 9](design/waterworlds.md#the-completed-comparison) as a qualified
+reproduction and is testing physical limits on escape in stage 10.
+The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
 The [molecular study](design/steam_molecules.md) tests how far steam remains collisional and how much
 of the escaping water can absorb ultraviolet light. The [heating](design/steam_heating.md)
@@ -42,7 +44,8 @@ Since 3 December 2026 the same commands write and run an idealized case beside t
 two-dimensional ridge at any gravity ([design/terrain.md](design/terrain.md)). Since 10 December 2026 they write and
 run a second idealized kind, a periodic box in radiative-convective equilibrium over a sea of fixed temperature
 under a fixed Sun, with Morrison's or stock NSSL's microphysics and the ice switches of patches 14 and 15
-(`worldlab/cm1_rce.py`), and `worldlab/cm1_rce_read.py` reads such a run's window, its equilibrium and its cold cloud; `tools/rce_chain.py` runs a study's boxes one at a time under their rules' gates, from a plan that holds the decisions on record.**
+(`worldlab/cm1_rce.py`), and `worldlab/cm1_rce_read.py` reads the selected interval, equilibrium and cold cloud.
+The study runner (`tools/rce_chain.py`) runs each box in turn and checks the stopping rules in the study plan.
 
 The commands, from the repository's root, with the lab's Python environment (`lab/local.toml`, `[roots] env`):
 

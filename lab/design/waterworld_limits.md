@@ -23,6 +23,14 @@ need for protection remain separate questions.
 
 ![At 1.5 m/s² two fits put the lifetime limit on opposite sides of freezing. At 2.3 m/s² the smallest clear heat gains at three orbits exceed the cooling from steam loss over a billion years.](../validation/waterworld_limits.svg)
 
+## Scope of the results
+
+The [comparison with the published study](waterworlds.md#the-completed-comparison)
+closed on 14 December 2026. The following estimates distinguish what the
+lab could reproduce under the published assumptions from the physical
+limits still under investigation. The [project plan](../../PLAN.md#decisions)
+records this division for a possible separate paper on waterworlds.
+
 ## How small can the world be?
 
 The paper uses 273 K as the threshold for liquid water. Water makes

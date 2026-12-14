@@ -14,6 +14,24 @@ lab's test case ([plan.md](plan.md)). The author set three aims, in order:
 The lab maps the family in one dimension first, then runs ExoPlaSim, CM1 and the wave model at a few worlds chosen
 from the maps.
 
+## The completed comparison
+
+The lab closed stage 9 on 14 December 2026 as a **qualified reproduction**.
+In the [saturated vapour density experiment](steam_density.md), the largest
+difference in radiating area fell from 2.09% to 0.95%, within the 1.5%
+tolerance. With the agreed allowances for escape, that variant passed
+[all four numerical comparisons](../validation/steam_density.json).
+The ideal gas baseline still exceeds the tolerance for emitting area.
+The lab retains its existing defaults.
+
+The fitted wind approximates the published lifetimes, while the printed
+equations imply much longer water lifetimes. The cause of the discrepancy
+remains open. Even with the fitted wind and revised heights, the ocean
+at 2.3 m/s² and one astronomical unit balances at 310 K against about
+319 K in the paper. Stage 10 examines which loss rates the available
+energy and molecular collisions permit. The [physical limits](waterworld_limits.md)
+on the worlds themselves require that independent test.
+
 ## What limits a liquid ocean
 
 The [comparison of water lifetime and heat balance](waterworld_limits.md)
@@ -47,7 +65,7 @@ alone in equilibrium with its ocean, the temperature following the vapour curve 
 | Escape | An isothermal, transonic wind at the surface temperature, an upper bound on the loss; the water lasts M_water/(4π r_s² Φ) (eqs. 5–11) |
 | Stars | The Sun, a blackbody at 5,772 K, and AD Leonis, a blackbody whose temperature, luminosity and mass the paper leaves unstated |
 
-Their findings are stage 9's comparisons:
+The lab compared four findings from the paper.
 
 - as the surface warms, the emitting surface gains area on the absorbing one, so the outgoing radiation keeps rising
   and these worlds meet no runaway greenhouse (Figure 3, at g = 2.3 m/s², about 0.08 Earth masses);

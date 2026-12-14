@@ -467,8 +467,9 @@ its four rows:
 
 The plain bracket leaves 13 of the escape row's 38 values outside, by up to 1.2%: Figure 3's curves at 455 to 470 K,
 Figure 4's 273 K contours from 1.3 to 1.5 m/s², where the escape is weakest, and AD Leonis's widest zone. By the printed equations all 37 of the
-values the escape sets, to which the lab's figures give a number, fall outside the paper's, by up to 32%. Stage 9's
-check therefore fails on Figure 2's emitting factor alone.
+values the escape sets, to which the lab's figures give a number, fall outside the paper's, by up to 32%. The ideal gas baseline
+therefore exceeds the tolerance for Figure 2’s emitting factor alone. The [qualified reproduction](../lab/design/waterworlds.md#the-completed-comparison)
+uses saturated vapour density to calculate heights and retains the original baseline for comparison.
 
 On the earlier 91-layer reconstruction, HITEMP2010 gave 0.08–0.23%
 more outgoing infrared radiation than HITRAN2020 at both gravities,
