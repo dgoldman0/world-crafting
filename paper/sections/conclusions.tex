@@ -1,83 +1,88 @@
 \section{Conclusion}
 
 With an ensemble for Gaean exoplanets and constructed worlds, a modeller can follow the consequences of gravity,
-size, rotation and starlight from global climate into circulating seas, storms and shores. The standalone lab built
-on the Open Moon provides a working start: a global atmosphere and hydrostatic ocean coupled synchronously across the
-sea surface, driving storm-resolving and coastal-wave models through explicit forcing interfaces beside standing
-correlated-$k$ gas tables and a reusable curved-air builder.
+size, rotation and starlight from global climate into circulating seas, storms and shores. The standalone lab
+developed for the Open Moon forms a working start: a global atmosphere and hydrostatic ocean coupled synchronously
+across the sea surface, driving storm-resolving and coastal-wave models through explicit forcing interfaces beside
+standing correlated-$k$ gas tables and a reusable curved-air builder.
 
 ExoPlaSim's developers extended PlaSim to other planets while preserving the speed needed to explore broad climate
 spaces. Linking that fast atmosphere to MITgcm's hydrostatic basins, CM1's storm-resolving domains and the
 SWAN--SWASH wave chain lets a modeller sweep illumination, rotation or surface reflectance globally and concentrate
-basin currents and resolved weather on regimes where clouds, rain or coastlines shift. Because fluxes pass
-synchronously across the sea surface and forcing flows downward to storm and coastal grids, a change in top-of-atmosphere
-energy balance can be followed directly into basin heat storage, surface currents and waves breaking on a headland.
+coupled basin and storm-resolving runs on regimes where clouds, rain or coastlines shift. Because fluxes pass
+synchronously across the sea surface and forcing passes from global fields to storm and coastal grids, a change in
+top-of-atmosphere energy balance can be followed directly into basin heat storage, surface currents and waves
+breaking on a headland.
 
 Describing one world across independently built codes requires consistent parameters and closed budgets across every
 component. Gravity governs dynamical scale height, cloud-water mass, hydrometeor fall speeds, wind-wave frequencies
-and light-wind marine gusts simultaneously; as rotation slows, dynamics steps, horizontal damping and convective-cover
-units have to advance in consistent physical seconds. Where global and resolved calculations share one physics
-package, as in LMD's hierarchy \autocite{spiga2009new}, parameters match by construction; across separate community
-codes, systematic repair and budget audits supply that consistency. Auditing heat and water conservation
+and light-wind marine gusts simultaneously; as rotation slows, dynamics stepping, horizontal damping and
+convective-cover conversions have to use consistent physical seconds. Where global and resolved calculations share
+one physics package, as in LMD's hierarchy \autocite{spiga2009new}, parameters match by construction; across separate
+community codes, systematic repair and budget audits supply that consistency. Auditing heat and water conservation
 alongside timekeeping and spectral tails caught faults---from split dynamics clocks and thin-ice double heating to
-density-weighted mixing and NSSL count loss---that left global temperature maps visually plausible. Where an Earth
+density-weighted mixing and NSSL count loss---that left single simulations visually plausible. Where an Earth
 parameter encodes an empirical closure, modellers move from general repair to recalibration, because scaling fall
 speeds still leaves drop-size distributions open just as fixing a time unit leaves convective cover's rainfall fit
 uncalibrated.
 
-Standing correlated-$k$ gas tables and a per-world curved-air builder turn that distinction into a repeatable
-radiative workflow for any Gaean world, allowing layer-by-layer clear-sky alignment ahead of resolved convection
-so convective comparisons rest on matched radiative heating. Generating a fast reduced correlated-$k$
-solver directly from those standing tables through open reduction tools \autocite{hogan2022tool,hogan2020evaluating},
-once an independent line-by-line code and solar scattering solver verify the reference, will let PlaSim compute gas
-optics natively across pressures to 3.2~bar, temperatures from 100 to 375~K and varied stellar spectra while matching
-CM1's RRTMG within RRTMG's bounds. Because the storm and coastal chain reads stresses, profiles and large-scale
-tendencies through a defined forcing interface, another GCM computing native gas radiation---such as ROCKE-3D with
-SOCRATES or the LMD generic model \autocite{tsigaridis2025rocke3d,wordsworth2011gliese}---can drive the same resolved
-weather and wave chain alongside its own ocean or a matching MITgcm coupler.
+Using standing correlated-$k$ gas tables and a per-world curved-air builder, a modeller applies that separation as a
+repeatable radiative workflow across Gaean worlds within the tables' pressure and temperature range, aligning
+clear-sky heating layer by layer so convective comparisons start from matched radiative heating. Generating a fast
+reduced correlated-$k$ solver directly from those standing tables through open reduction tools
+\autocite{hogan2022tool,hogan2020evaluating}, once an independent line-by-line code and solar scattering solver
+verify the reference and layer-by-layer checks validate the reduction, will let PlaSim compute gas optics natively
+across pressures to 3.2~bar, temperatures from 100 to 375~K and varied stellar spectra, while CM1's RRTMG stays
+checked against the same reference within RRTMG's pressure, gas and solar-spectrum bounds. Because the resolved
+weather and coastal modules read stresses, profiles and large-scale tendencies through a defined forcing interface,
+another GCM computing native gas radiation---such as ROCKE-3D with SOCRATES or the LMD generic model
+\autocite{tsigaridis2025rocke3d,wordsworth2011gliese}---can drive the same storm and wave suite alongside its own
+ocean or a matching MITgcm coupler.
 
 Closing global convection and clouds requires a tighter loop with resolved convection. Whole-column forced CM1 boxes
-allow budget-by-budget audits against the GCM, while gravity-paired radiative--convective runs demonstrate why
+can be audited budget by budget against the GCM, while gravity-paired radiative--convective runs isolate why
 cold-layer ice mass alone misleads under weak gravity: coarse snow optics above an opaque clear sky yield modest
-radiative shifts even when lunar cold layers hold an order of magnitude more snow than an Earth twin, and confirm
-that PlaSim's liquid-saturation cover scheme delays upper clouds. Once self-ascent sea boxes close their
-moisture drift, conservative two-moment scalar transport clears full precision and water-budget tests, and convective
-statistics converge across grids, CM1 can supply calibrated cloud and convection targets for the GCM across gravities
-and day lengths within its radiative and shallow-atmosphere bounds---much as \textcite{battalio2022interaction} tuned
-a Titan GCM with resolved storms \autocite{rafkin2022interaction} and observations. Iterating between global and
-resolved runs anchors cloud closures to weather simulated for the target world itself, bounded by CM1's microphysics.
+radiative shifts even when lunar cold layers hold an order of magnitude more snow than an Earth twin. Those pairs
+also confirm that PlaSim's liquid-saturation cover scheme delays upper clouds. Once the moisture drift in self-ascent
+sea boxes is resolved, conservative two-moment scalar transport clears full precision and water-budget tests, and
+convective statistics converge across grids, CM1 can supply calibrated cloud and convection targets for the GCM
+across gravities and day lengths within its soil, radiative and shallow-atmosphere bounds---much as
+\textcite{battalio2022interaction} tuned a Titan GCM with resolved storms \autocite{rafkin2022interaction} and
+observations. Iterating between global and resolved runs anchors cloud closures to weather simulated for the target
+world itself, bounded by CM1's microphysics.
 
-The ensemble's cloud, ocean and wave behaviours separate regimes governed by similarity laws from regimes shaped by
-competing timescales. Weak gravity stretches dry convection in height and time while slowing cloud droplets, rain and
-graupel by different powers of gravity, shifting ascent, settling and evaporation so rainfall departs from a
-geometrically stretched terrestrial storm. Coupled hydrostatic basins introduce a second timescale split: horizontal
-currents narrow local water diurnal swings relative to isolated columns and redistribute coastal rain while deep
-water equilibrates across decades---leaving coupled equilibrium open---and salinity shifts mixing depth in enclosed
-seas. Gravity-scaled wave runs form a complementary baseline where Cartesian sea states follow similarity closely
-under Earth's retained drag and breaking fits, leaving physical departures from terrestrial wave laws to separate
-tests.
+Across clouds, oceans and waves, a modeller using the ensemble distinguishes regimes governed by similarity laws from
+regimes shaped by competing timescales. Weak gravity stretches dry convection in height and time while slowing cloud
+droplets, rain and graupel by different powers of gravity, shifting ascent, settling and evaporation so rainfall
+departs from that of a geometrically stretched terrestrial storm. Coupled hydrostatic basins introduce a second
+timescale split: horizontal currents narrow local water diurnal swings relative to isolated columns and redistribute
+rainfall across basins and land while deep water equilibrates across decades---leaving coupled equilibrium open---and
+salinity shifts mixing depth in enclosed seas. Gravity-scaled wave runs form a complementary baseline where tested
+sea states follow dimensionless similarity closely under Earth's retained drag and breaking fits, reserving physical
+departures from terrestrial wave laws for separate tests.
 
-Constructed worlds test those competing rates across parameter combinations that atmospheric escape excludes from
-natural temperate planets, decoupling weak gravity from thin air and varying column mass at fixed gravity. Because
-Earth remains the sole full-climate observational benchmark for Gaean physics---with Titan's Huygens winds offering
-only an optional dry-dynamics damping check---combining constructed worlds with slow-rotator benchmarks
-\autocite{way2018climates} and synchronous exoplanet intercomparisons \autocite{sergeev2022thai,haqqmisra2022samosa}
-probes the ensemble along independent physical axes, mapping where deep-atmosphere dynamics, saline sea-ice budgets
-or new calibrations become necessary. Simulated planetary storms can also guide terrestrial laboratory work: where
-competing riming-charge fits invert lunar storm polarity at comparable total charge, model comparisons pinpoint the
-collision speeds, liquid-water contents and temperatures where laboratory measurements separate the physics. With
-radiation and microphysics extended to other gases and condensables, modellers could apply the same modular couplings
-and conservation gates beyond Gaean worlds.
+With constructed worlds, modellers can test those competing rates across parameter combinations that atmospheric
+escape excludes from natural temperate planets, decoupling weak gravity from thin air and varying column mass at
+fixed gravity. Because Earth remains the sole full-climate observational benchmark for Gaean physics---with Titan's
+Huygens winds offering only an optional dry-dynamics damping check---combining constructed worlds with slow-rotator
+benchmarks \autocite{way2018climates} and synchronous exoplanet intercomparisons
+\autocite{sergeev2022thai,haqqmisra2022samosa} probes the ensemble along independent physical axes, mapping when
+deep-atmosphere dynamics, saline sea-ice budgets or new calibrations become necessary. With radiation and
+microphysics extended to other gases and condensables, modellers could apply the same modular couplings and
+conservation gates beyond Gaean worlds. Moreover, simulated planetary storms can guide terrestrial laboratory
+experiments: when competing riming-charge fits invert lunar storm polarity at comparable total charge, model
+comparisons pinpoint the collision speeds, liquid-water contents and temperatures at which laboratory measurements
+separate the physics.
 
-For a natural exoplanet, this chain maps environments consistent with observed starlight and bulk properties; for a
+For a natural exoplanet, the ensemble maps environments consistent with observed starlight and bulk properties; for a
 constructed world, it links illumination, land reflectance and basin choices directly to weather and coastlines.
 Adjusting starlight or arid biological-crust reflectance to hold a climate target reorganises circulation, cloud and
 rain, driving new basin currents and coastal swell so candidate worlds sharing one global temperature can be judged
-by rain on their continents, mixing in their basins and waves on their shores. Uneven basin water loads in turn
-reorient a nearly spherical body beneath its spin axis whenever runoff reshapes its seas, while currents and waves
-mix lakes and oceans from surface to depth, governing heat and oxygen exchange between water and air. By tracing
-boundary choices through connected atmosphere, ocean, storm and coastal codes, a modeller turns a global temperature
-estimate into a geographically specific world.
+by rain on their continents, mixing in their basins and waves on their shores. Where runoff reshapes those seas,
+uneven basin water loads reorient a low-oblateness body beneath its spin axis, while currents and waves mix lakes and
+oceans from surface to depth, governing heat and oxygen exchange between water and air. By tracing planetary
+properties or boundary choices through connected atmosphere, ocean, storm and coastal codes, a modeller turns a
+global temperature estimate into a geographically specific world.
 
 \needspace{3\baselineskip}
 Across that range, familiar air and water could form landscapes with different rhythms. A slowly moving Sun could
