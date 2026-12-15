@@ -11,8 +11,9 @@ atmospheric-escape calculations,\claim{S15} so modellers can test Earth assumpti
 solar day and scale height over radius at once. Toward a standalone ensemble, ExoPlaSim---extended from PlaSim for
 other worlds---couples synchronously to MITgcm ocean basins and drives CM1/WRF-ELEC storm domains and SWAN--SWASH
 waves, paired with standing correlated-$k$ gas tables and a curved-air builder.\claim{R28}\claim{R29} Auditing lunar
-execution paths uncovered fourteen confirmed released-code defects affecting slow-rotating, tidally locked and
-terrestrial runs, diagnostics and thread
+execution paths identified fourteen released-code defects (verified in source code and tests, including one already
+patched in open ExoPlaSim pull requests) affecting slow-rotating, tidally locked and terrestrial runs, diagnostics
+and thread
 reproducibility.\claim{H07}\claim{H23}\claim{H24}\claim{H25}\claim{H34}\claim{H42}\claim{H48}\claim{H49}\claim{H50}\claim{W06}
 Empirical radiation and cloud fits move simulated temperature by multi-kelvin amounts matching exoplanet inter-model
 spreads---far more than general scaling fixes---while gravity-paired cold-cloud and forced storm boxes isolate

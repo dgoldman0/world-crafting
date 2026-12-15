@@ -20,8 +20,8 @@ shoreline seen across Solar System bodies and extended to exoplanets \autocite{z
 can bypass that escape bound: \textcite{mckay1991making} analysed planetary-scale habitability on Mars, and the Open
 Moon designed in the Terluna project \autocite{goldman2026terluna} is built to maintain 1.2~atm of nitrogen--oxygen
 air at one-sixth Earth gravity behind an orbital shield that blocks ultraviolet radiation heating its upper air.
-According to atmospheric-escape calculations for that design, the exobase stays below 200~K and the atmosphere loses
-0.6--1.4~kg\,s$^{-1}$ over a solar cycle, giving a 60--150-billion-year lifetime.\claim{S15} Such worlds pair
+According to atmospheric-escape calculations for that design (adopted here as fixed boundary conditions), the exobase
+stays below 200~K and the atmosphere loses 0.6--1.4~kg\,s$^{-1}$ over a solar cycle.\claim{S15} Such worlds pair
 nitrogen--oxygen air with combinations of gravity, radius and day length absent among known natural planets.
 
 Earlier porting teams repeatedly uncovered Earth settings embedded in adapted codes. PlanetWRF's developers redefined
@@ -70,8 +70,9 @@ MT\_CKD~4.3 \autocite{mlawer2023inclusion} and collision-induced absorption \aut
 ExoPlaSim's radiation and check CM1's RRTMG band scheme.
 
 Auditing these five codes separated terrestrial assumptions valid on Earth (dimensional constants, time units, flat
-or terrestrial-radius geometry and empirical fits) from fourteen confirmed released-code defects---eight in
-ExoPlaSim, five in CM1 and one in SWAN---that violate a code's own inputs, units or conservation equations, alongside
+or terrestrial-radius geometry and empirical fits) from fourteen released-code defects verified in source code and tests---eight in
+ExoPlaSim (including low-I/O humidity already patched in open upstream pull requests~\#53 and~\#54), five in CM1 and
+one in SWAN---that violate a code's own inputs, units or conservation equations, alongside
 an uncoupled two-moment scalar-transport fault under study in stock NSSL microphysics and a cold-lowest-level fault
 of unestablished cause in PlaSim.\claim{H07}\claim{H23}\claim{H24}\claim{H25}\claim{H27}\claim{H34}\claim{H42}\claim{H48}\claim{H49}\claim{H50}\claim{H51}
 Several defects left single simulations visually plausible and surfaced only through closed energy and water budgets,
@@ -84,10 +85,11 @@ on remaining Earth closures.\claim{G31} Synchronising ExoPlaSim's dynamics step,
 diffusion and replacing its $-38$\,\textdegree C phase switch with mixed-phase ice and snow optics cooled the
 full-light 50~m slab markedly below earlier dimmed states, while mapping arid biological-crust reflectance shifted
 global warmth by over a kelvin on slab restarts.\claim{G31}\claim{G33} Gravity-paired cloud-resolving runs showed
-that coarse lunar snow optics and a deep clear column leave net cold-cloud radiative shifts modest despite an
-order-of-magnitude larger snow path, while confirming that PlaSim's liquid-saturation cover scheme delays high
+that coarse lunar snow optics and a deep clear column leave whole-column net cloud radiative shifts modest despite an
+order-of-magnitude larger snow path, while indicating that PlaSim's liquid-saturation cover scheme delays high
 clouds.\claim{G32} Coupling fifteen-level MITgcm basins reshaped diurnal temperature ranges, precipitation and snow
-cover against isolated columns while heavy deep heat uptake left ocean equilibrium open,\claim{G34} and whole-column forced CM1 runs measured unreconciled rainfall and upper-air temperature divergences against the
+cover against isolated columns during the cold-deep-water transient while heavy deep heat uptake left ocean
+equilibrium open,\claim{G34} and whole-column forced CM1 runs measured unreconciled rainfall and upper-air temperature divergences against the
 GCM while self-ascent boxes failed self-consistency against the imposed box's own mean profile
 \autocite{edman2015self}.\claim{G21}\claim{G26}\claim{G28}\claim{G29}\claim{G35} With Earth supplying the sole
 full-climate observational benchmark---and Titan's Huygens winds offering only an optional dry-dynamics damping

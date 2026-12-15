@@ -81,9 +81,10 @@ year~62.\claim{G13}\claim{G31}\claim{G33}\claim{G34}}
 Correcting ExoPlaSim's split dynamics step (\code{NDYNSTEP}) and sidereal damping conversion (\code{NDAMPTIME})
 reshaped the global climate fundamentally. Stepping dynamics at the physics interval of 1,800~s removed the spurious
 9.4-year polar oscillation (leaving at most 0.21~m\,s$^{-1}$ at that period), while restoring stated horizontal
-diffusion times cooled and dried the middle troposphere and strengthened both Hadley cells---behaviour confirmed on a
-T42 grid where every damping variant ran colder and drier than T21 while stated diffusion alone cleared spectral-tail
-pile-up.\claim{H49}\claim{G31}\claim{V18} Under full shield light (1,236.12~W\,m$^{-2}$, 400~ppm CO$_2$, 0.20 land,
+diffusion times cooled and dried the middle troposphere and strengthened both Hadley cells at T21; a T42 test
+likewise ran colder and drier than T21 across every damping variant (weakening the northern cell 6.3\%,
+strengthening the southern cell 21.9\% and leaving stated and PlaSim-converted variants 1.06~K apart in year~10),
+with stated diffusion alone clearing spectral-tail pile-up.\claim{H49}\claim{G31}\claim{V18} Under full shield light (1,236.12~W\,m$^{-2}$, 400~ppm CO$_2$, 0.20 land,
 50~m slab) with common 1,800~s steps, stated diffusion, nonlocal PBL, fixed-row longwave tables and unit ice factors,
 original clouds averaged 15.44\,\textdegree C (288.59~K) over years 31--160---roughly 12~K below the earlier dimmed
 301~K warm-edge state---with persistent multidecadal swings (0.472~K annual standard deviation; zero 20-year windows
@@ -93,8 +94,9 @@ slab-derived cold-cloud multipliers moved years 49--68 by only $-0.65$~K (288.42
 surface temperature alone obscures large hydrological shifts.\claim{G31}
 
 Replacing PlaSim's $-38$\,\textdegree C phase switch with the ECMWF mixed-phase law and separate ice/snow optical
-radii cooled the 130-year full-light slab mean by 4.52~K to 10.91\,\textdegree C (284.06~K; settled window years
-28--47 at 10.93\,\textdegree C, 0.034~K standard deviation; land 7.41\,\textdegree C, sea 16.52\,\textdegree C),
+radii cooled the 130-year full-light slab mean by 4.52~K to 10.91\,\textdegree C (284.06~K, 0.034~K annual
+standard deviation; settled window years 28--47 at 10.93\,\textdegree C; land 7.41\,\textdegree C, sea
+16.52\,\textdegree C),
 dropped precipitable water from 98.56 to 64.36~kg\,m$^{-2}$, lifted cloud cover from 55.6 to 74.8\% and nudged rain
 from 1.678 to 1.701~mm\,day$^{-1}$ (1.747 land, 1.627 sea), with 4.70\% mean land snow cover, zero sea ice and
 sub-freezing lowest-level air over only 0.095\% of land against 15.23\% for ground skin temperature.\claim{G31}
@@ -114,14 +116,15 @@ from resolved simulations (27--41\%) at closer albedos \autocite{yang2023cloud}.
 
 Eight radiative--convective equilibrium boxes \autocite{wing2018radiative} paired lunar gravity against
 gravity-scaled Earth twins over a 300~K sea at 409.6~W\,m$^{-2}$ steady insolation across Morrison and stock NSSL
-microphysics, three lunar sensitivities and an Earth-air control.\claim{G32} Below 235.15~K, lunar columns held 13.0
-(Morrison) and 25.1 (NSSL) times the twin's ice water path---almost wholly snow with 2.9- and 1.8-fold larger
-effective radii---yet lowered top-of-atmosphere net cloud radiative effect by $3.0 \pm 1.0$~W\,m$^{-2}$
+microphysics, three lunar sensitivities and an Earth-air control.\claim{G32} Below 235.15~K, lunar columns held 13.0 (Morrison) and 25.1 (unpatched stock NSSL, affected by the $+$16.6~W\,m$^{-2}$
+scalar-transport fault below) times the twin's ice water path---almost wholly snow with 2.9- and 1.8-fold larger
+effective radii---yet lowered whole-column top-of-atmosphere net cloud radiative effect by $2.98 \pm 1.04$~W\,m$^{-2}$
 (Morrison, leaving the predeclared $-2$~W\,m$^{-2}$ cooling verdict undecided by 0.06~W\,m$^{-2}$ at its
-$-1.94$~W\,m$^{-2}$ upper bound) and $6.8 \pm 3.0$~W\,m$^{-2}$ (NSSL).\claim{G32} Two factors reverse naive
-high-cloud warming expectations: RRTMG weights snow optical depth by $(130\,\text{\textmu m}/r_e)^2$ above
-130~\textmu m (leaving 9--17\% of lunar snow mass optically active against 53--79\% in the twin), and the sixfold
-deeper clear column already absorbs and emits strongly.\claim{G32} CM1 also sustained upper-level cold clouds at
+$-1.94$~W\,m$^{-2}$ upper bound) and $6.8 \pm 3.0$~W\,m$^{-2}$ (unpatched NSSL).\claim{G32} Two factors reverse naive
+high-cloud warming expectations: CM1's RRTMG clamps snow effective radius at 130~\textmu m and scales snow water path
+by $(130\,\text{\textmu m}/r_e)^2$ (an optics-table clamp leaving roughly 9--17\% of lunar snow mass optically active
+by domain-mean radii against 53--79\% in the twin), and the sixfold deeper clear column already absorbs and emits
+strongly.\claim{G32} CM1 also sustained upper-level cold clouds at
 0.95--1.02 of ice saturation where PlaSim required 148--150\%, showing that PlaSim's cover scheme needs ice-aware
 thresholds.\claim{G32} Scaling Morrison's warm-rain autoconversion (0.166) and accretion (0.340) raised equilibrium
 rain 9\% (1.45 vs 1.33~mm\,day$^{-1}$), warm condensate 1.36-fold and cold-layer ice path $1.40 \pm 0.07$-fold while
@@ -139,28 +142,32 @@ slab restarts (years 70 and 117 of the original full-light run), raising local a
 1.83~K and land rain by 0.064--0.101~mm\,day$^{-1}$; against uniform 0.20 land, dark crust warmed 0.79 and 0.50~K
 while pale crust cooled 0.42 and 1.04~K.\claim{G33} In year~62 with circulating seas, the same dark-minus-pale
 contrast raised solar absorption 2.11~W\,m$^{-2}$ and global surface temperature 0.24\,\textdegree C
-(0.37\,\textdegree C over land).\claim{G33}\claim{G34}
+(0.37\,\textdegree C over land) in a transient single-year diagnostic unseparated from interannual
+variability.\claim{G33}\claim{G34}
 
 \subsection{Coupled basin seas, salinity and deep heat uptake}
 
 Ahead of full ocean coupling, slab tests isolated thermal-inertia scaling: thinning the slab from 50 to 15~m more
 than tripled local diurnal sea range (0.96 to 3.15~K) while moving global temperature only 0.15--0.20~K, and shifting
-the freezing threshold from $-1.90$ to 0\,\textdegree C moved the mean by at most 0.043~K (0.157\% ice
-area).\claim{G34} Coupling MITgcm's 15-level hydrostatic basins from year~60 of the mixed-phase slab (practical
-salinity 35 in South Pole--Aitken, fresh elsewhere) directly contrasts circulating basins against isolated columns
-sharing bathymetry, stress and vertical mixing.\claim{G34} In year~2 of coupling (model year~62), currents
-(0.153~m\,s$^{-1}$ global mean; 0.204~m\,s$^{-1}$ near-side basin; 0.258~m\,s$^{-1}$ South Pole--Aitken) narrowed
-mean water diurnal range from 4.31 to 2.88~K while widening land range from 16.83 to 18.53~K, deepened day/night
-mixed layers from 22/46~m to 42/75~m, lowered global rain from 1.734 to 1.430~mm\,day$^{-1}$ (1.56 to
-0.96~mm\,day$^{-1}$ over the near-side basin; shifting annual rain by $>0.5$~mm\,day$^{-1}$ across 35\% of land), expanded
-snow-covered land from 5.06 to 12.14\% (sea ice 0.050 to 0.128\%, peak 1.44~m) and cooled the global surface from
-10.94 to 8.66\,\textdegree C (land 5.57, water 13.62\,\textdegree C; top-of-atmosphere gain
-$+$6.31~W\,m$^{-2}$).\claim{G34} Salinity warmed circulating South Pole--Aitken by 0.82\,\textdegree C over an
-all-fresh control (12.01 vs 11.19\,\textdegree C; shallower 45/68~m vs 69/91~m mixing), leaving that basin ice-free
-and raising the global mean by $+$0.12\,\textdegree C; year-62 coupled perturbations from year~61 gave 9.126\,\textdegree C
-with ascent cloud water, 8.730\,\textdegree C with dark crust and 8.486\,\textdegree C with pale crust.\claim{G34}
+the freezing threshold from $-1.90$ to 0\,\textdegree C moved the mean by at most 0.043~K (0.157\% of water area
+under the albedo-mask threshold, ice $\ge 0.10$~m).\claim{G34} Coupling MITgcm's 15-level hydrostatic basins from
+year~60 of the mixed-phase slab (practical salinity 35 in South Pole--Aitken, fresh elsewhere) directly contrasts
+circulating basins against isolated columns sharing bathymetry, stress and vertical mixing.\claim{G34} In year~2 of
+coupling (model year~62), circulating basins with currents (0.153~m\,s$^{-1}$ global mean; 0.204~m\,s$^{-1}$
+near-side basin; 0.258~m\,s$^{-1}$ South Pole--Aitken) narrowed mean water diurnal range from 4.31 to 2.88~K while
+widening land range from 16.83 to 18.53~K, deepened day/night mixed layers from 22/46~m to 42/75~m, lowered global
+rain from 1.734 to 1.430~mm\,day$^{-1}$ (1.56 to 0.96~mm\,day$^{-1}$ over the near-side basin; shifting annual rain
+by $>0.5$~mm\,day$^{-1}$ across 35\% of land), expanded snow-covered land from 5.06 to 12.14\% (sea ice 0.050 to
+0.128\% of water area at $\ge 0.10$~m, peak 1.44~m) and cooled the global surface from 10.94 to 8.66\,\textdegree C
+(land 5.57, water 13.62\,\textdegree C; top-of-atmosphere gain $+$6.31~W\,m$^{-2}$ per unit global area).\claim{G34}
+Salinity warmed circulating South Pole--Aitken by 0.82\,\textdegree C over an all-fresh control (12.01 vs
+11.19\,\textdegree C; shallower 45/68~m vs 69/91~m mixing), leaving that basin ice-free and raising the global mean
+by $+$0.12\,\textdegree C; transient single-year coupled perturbations from year~61 (unseparated from interannual
+weather noise) gave 9.13\,\textdegree C with ascent cloud water, 8.73\,\textdegree C with dark crust and
+8.49\,\textdegree C with pale crust.\claim{G34}
 
-That 2.28~K year-62 cooling relative to isolated columns remains transient (Figure~\ref{fig:coupled_seas}). Deep
+All year-62 coupled shifts---in temperature, rainfall, snow cover and mixed layers, beyond the 2.28~K cooling
+alone---include the spin-up transient of a cold deep ocean (Figure~\ref{fig:coupled_seas}). Deep
 water initialised toward 4\,\textdegree C below 50~m started at a 4.50\,\textdegree C mean below 243~m and absorbed
 $+$36.44~W\,m$^{-2}$ per unit wet area in year~62 under circulation (64.3\% in the near-side basin, 20.7\% in South
 Pole--Aitken) while the upper 243~m lost 10.81~W\,m$^{-2}$ (whole-ocean gain $+$25.63 vs $+$0.65~W\,m$^{-2}$ in
@@ -197,13 +204,13 @@ tracking upper nudging---tracing the cool upper troposphere to imposed ascent wh
 open.\claim{G35} A 2~km fine-grid repeat (96$\times$96 columns, 13.33--26.67~s step across first daytime) produced
 cloud below 12~km in 0 of 118 outputs, matching the 6~km box and pointing to the forcing column itself as the source
 of clear low air.\claim{G35} In archived 2-D rings, slice orientation shifted local rain severalfold while
-temperature and wind agreed within 1~K and 0.3~m\,s$^{-1}$,\claim{G15} echoing 2-D storm-resolving versus GCM
+temperature and wind agreed within 1~K and 0.3~m\,s$^{-1}$,\claim{G15} alongside 2-D storm-resolving versus GCM
 contrasts on tidally locked aquaplanets \autocite{song2022idealized}.
 
 \subsection{Storms, lightning and surface waves}
 
-In archived Morrison and electrified boxes forced from ten-level states (retaining earlier boundary-layer and
-8--16~km nudging conditions), the 0\,\textdegree C and $-40$\,\textdegree C levels occur near 25 and 60~km with cloud
+In archived Morrison and electrified boxes forced from ten-level states (retaining earlier unpatched boundary-layer
+mixing and 8--16~km nudging), the 0\,\textdegree C and $-40$\,\textdegree C levels occur near 25 and 60~km with cloud
 tops reaching 55--80~km.\claim{G09} Across two lunar days at 0\textdegree~E, the main electrified run produced 530
 flashes (0.022~km$^{-2}$\,yr$^{-1}$, roughly a hundredth of Earth's 2.7~km$^{-2}$\,yr$^{-1}$,
 \citeauthor{christian2003global}~\citeyear{christian2003global}), initiating at a median 35.8~km with main negative

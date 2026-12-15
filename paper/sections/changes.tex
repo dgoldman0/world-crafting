@@ -1,11 +1,12 @@
 \section{Changes from earlier versions}
 
 Two prior tagged versions document earlier stages of this ensemble: Version~1 (\code{paper-v1}, 19 October 2026)
-reported the initial adaptation of four Earth-built models to the Open Moon, and Version~2 (\code{paper-v2},
-11 November 2026) documented whole-column GCM-to-CM1 forcing, 8\textdegree\ lunar reorientation, fifteen vertical
-levels and six confirmed released-code defects.\claim{C01}\claim{C02} Subsequent lab work added a fifth model with basin-resolved oceans,
-expanded confirmed upstream defects to fourteen, ran active radiative--convective gravity pairs for cold clouds and
-NSSL transport, mapped biological crusts and benchmarked independent radiation and planetary validation gates
+reported the initial adaptation of three Earth-built models and ExoPlaSim to the Open Moon, and Version~2
+(\code{paper-v2}, 11 November 2026) documented whole-column GCM-to-CM1 forcing, 8\textdegree\ lunar reorientation,
+fifteen vertical levels and six released-code defects.\claim{C01}\claim{C02} Subsequent lab work added a fifth model
+with basin-resolved oceans, expanded verified released-code defects to fourteen (crediting open ExoPlaSim pull
+requests~\#53 and~\#54 on low-I/O humidity), ran active radiative--convective gravity pairs for cold clouds and NSSL
+transport, mapped biological crusts and benchmarked independent radiation and planetary validation gates
 (Table~\ref{tab:changes}).
 
 {\footnotesize
@@ -25,12 +26,12 @@ Subject & Earlier versions (v1 / v2) & Version~3 \\
 \endhead
 \bottomrule
 \endlastfoot
-Defects in released codes & Four in v1; six in v2 (adding CM1 \code{ipbl = 2} density weighting and ExoPlaSim held low-I/O humidity); CM1 thread divergence of uncertain cause & Fourteen confirmed on the lunar path, adding split ExoPlaSim dynamics/physics clocks, sidereal damping conversion, omitted reflected infrared, thin-ice double heating, located CM1 RRTMG OpenMP races, unset MM5 land roughness, post-restart nudging reset and restart radiation diagnostics; NSSL scalar transport tracked separately under study\claim{H48}\claim{H49}\claim{H50}\claim{H51} \\
+Defects in released codes & Four in v1; six in v2 (adding CM1 \code{ipbl = 2} density weighting and ExoPlaSim held low-I/O humidity); CM1 thread divergence of uncertain cause & Fourteen verified in source code and tests on the lunar path (including low-I/O humidity already patched in open ExoPlaSim PRs \#53/\#54), adding split ExoPlaSim dynamics/physics clocks, sidereal damping conversion, omitted reflected infrared, thin-ice double heating, located CM1 RRTMG and \code{calcksquick} OpenMP races, unset MM5 land roughness, post-restart nudging reset and restart radiation diagnostics; NSSL scalar transport tracked separately under study\claim{H48}\claim{H49}\claim{H50}\claim{H51} \\
 Ensemble and infrastructure & Four models (ExoPlaSim, CM1/WRF-ELEC, SWAN, SWASH); eleven ExoPlaSim patches with refined physics outside the series & Five models adding MITgcm~checkpoint69s basin oceans; twenty-seven ExoPlaSim and fifteen CM1 lab patches plus optional study patches across twelve pinned upstream sources; standing correlated-$k$ gas tables and curved-air builder; 1,575 automated tests\claim{R28}\claim{R29}\claim{V17} \\
 Global lunar slab climate & 295~K at 3.0\% dimming on ten levels (v1); 301.0~K at 6.2\% dimming on fifteen levels with six cold-cloud factors and PlaSim's old clocks/damping (v2) & Full shield light (1,236.12~W\,m$^{-2}$) with common 1,800~s step, stated damping, nonlocal PBL, fixed-row longwave and unit ice factors: 15.44\,\textdegree C original clouds, 10.91\,\textdegree C mixed phase and separate ice/snow radii, 12.71\,\textdegree C with ascent condensate\claim{G31} \\
 Ocean representation & 50~m slab sea throughout & Coupled 15-level MITgcm hydrostatic basins ($S=35$ in South Pole--Aitken, fresh elsewhere; coupled from model year~60): year-2 (model year~62) surface 8.66 vs 10.94\,\textdegree C isolated columns, water diurnal range narrowed 4.31 to 2.88~K, with $+$36.44~W\,m$^{-2}$ per unit wet area transient uptake below 243~m leaving equilibrium open\claim{R29}\claim{G34} \\
-Cold clouds, warm rain and NSSL & Slab-derived ice multipliers; radiation-free gravity pair failed to convect; warm-rain scaling unmeasured & Eight radiative--convective gravity pairs show 13--25$\times$ cold-layer ice path (mostly snow) yet $-3.0$ and $-6.8$~W\,m$^{-2}$ net cloud effect; warm-rain scaling raises rain 9\%; optional joint transport cuts stock NSSL settling heating from 11.7 to \SI{7.08e-7}{W\,m^{-2}}\claim{G32}\claim{H51} \\
-GCM--CM1 tie, grid and RRTMG & 8--16~km nudging hold and constant-pressure RRTMG reading (v1); whole-column forcing and constant-volume RRTMG within 0.013~K\,day$^{-1}$ (v2) & CM1 patch~13 restores 4/8/16-thread bit-identity; five-box coupling test fails self-consistency while attributing cool aloft air to imposed ascent; 2~km fine grid confirms clear lower air below 12~km stems from the forcing column\claim{V08}\claim{G35} \\
+Cold clouds, warm rain and NSSL & Slab-derived ice multipliers; radiation-free gravity pair failed to convect; warm-rain scaling unmeasured & Eight radiative--convective gravity pairs show 13$\times$ (Morrison) and 25$\times$ (unpatched stock NSSL) cold-layer ice path (mostly snow) yet $-2.98$ and $-6.8$~W\,m$^{-2}$ whole-column net cloud effect (unpatched NSSL affected by its transport fault); warm-rain scaling raises rain 9\%; optional joint transport cuts stock NSSL settling heating from 11.7 to \SI{7.08e-7}{W\,m^{-2}}\claim{G32}\claim{H51} \\
+GCM--CM1 tie, grid and RRTMG & 8--16~km nudging hold and constant-pressure RRTMG reading (v1); whole-column forcing and constant-volume RRTMG within 0.013~K\,day$^{-1}$ (v2) & CM1 patch~13 restores 4/8/16-thread bit-identity; five-box coupling test fails self-consistency while attributing cool aloft air to imposed ascent; 2~km daytime-only repeat rules out 6~km grid coarseness and points to the forcing column for clear low air below 12~km\claim{V08}\claim{G35} \\
 Land surface, radiation and planets & Uniform 0.20 land; full lunar column unchecked against an independent radiation code; non-terrestrial validation unassessed & Mapped dark vs pale crusts warm 1.21--1.54~K on slab restarts (0.24\,\textdegree C in year~62 with seas); SOCRATES check isolates MT\_CKD~4.3 window and N$_2$--N$_2$/O$_2$ CIA; Mars/Titan audit confirms Earth as the sole full-climate observational gate\claim{G33}\claim{V18}\claim{W08} \\
 Next steps & Radiation and cloud fits (v1); convection closure and upper-air temperature (v2) & Deep-ocean equilibration and saline freezing, ice-aware PlaSim cloud cover and ascent water, double-precision NSSL transport closure, Earth-anchored convection, and reduced correlated-$k$ radiation with ROCKE-3D\claim{G34}\claim{G32}\claim{H51} \\
 \end{xltabular}
@@ -38,9 +39,10 @@ Next steps & Radiation and cloud fits (v1); convection closure and upper-air tem
 
 Two structural shifts separate Version~3 from Versions~1 and~2. First, revising ExoPlaSim's timekeeping, horizontal
 diffusion and surface energy budgets superseded Version~2's dimmed 301~K climate state: synchronising dynamics and
-physics steps eliminated the spurious 9.4-year polar beat, restoring stated diffusion times cooled and dried the
-mid-troposphere (verified spectrally at T21 and T42), and mixed-phase ice/snow optics shifted the full-light 50~m
-slab 12--17~K cooler even with shield dimming removed.\claim{H49}\claim{G31} Simultaneously, active
+physics steps eliminated the spurious 9.4-year polar beat, restoring stated diffusion times alongside nonlocal
+boundary-layer mixing, fixed-row longwave tables and unit ice factors cooled original clouds by 12.4~K even with
+shield dimming removed (with T21/T42 spectral tails verifying stated diffusion), and mixed-phase ice/snow optics
+added 4.52~K more (12--17~K below Version~2 overall).\claim{H49}\claim{G31} Simultaneously, active
 radiative--convective gravity pairs overturned earlier slab-derived cold-cloud multipliers by isolating optical-depth
 loss on large lunar snow above an opaque clear sky, pinpointed PlaSim's 148--150\% cold-cloud threshold delay, and
 uncovered stock NSSL's uncoupled scalar-transport heating fault, which optional joint-transport patches reduced by

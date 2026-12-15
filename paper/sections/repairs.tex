@@ -33,7 +33,7 @@ inter-model couplings, configuration avoidances, physical bounds and out-of-rang
 
 \subsection{Removing and avoiding the fourteen defects}
 
-Eight of the fourteen confirmed released-code defects receive direct source patches (seven standard, one optional
+Eight of the fourteen verified released-code defects receive direct source patches (seven standard, one optional
 study patch; Table~\ref{tab:repairs}). In ExoPlaSim, four timekeeping patches run a continuous synodic Sun clock
 (\code{NSUNCLOCK}, reported upstream in \citeauthor{goldman2026solang}~\citeyear{goldman2026solang}), convert
 convective rain per 86,400~s (\code{CONVDAY}), step dynamics on the physics interval
@@ -46,9 +46,10 @@ entries.\claim{R27} PlaSim's omitted surface-reflected infrared in \code{lwr} re
 routine, absorbed into the ground row when a longwave table includes one.\claim{H50} In CM1~r22.0, three lab patches
 divide \code{ipbl = 2} tendencies by air density (\code{ipbl2\_per\_mass}), advance large-scale nudging windows by
 elapsed time after restarts (\code{nudge\_window\_by\_time}) and privatise per-column module variables in RRTMG's
-longwave, shortwave and \code{calcksquick} OpenMP loops.\claim{R17}\claim{H48} Two CM1 defects affect diagnostics
+longwave and shortwave loops plus scratch scalar \code{tem4} in \code{calcksquick}
+(\code{misclibs.F}).\claim{R17}\claim{H48} Two CM1 defects affect diagnostics
 alone: readers restrict MM5 roughness outputs to wet cells and discard post-restart radiation fields written ahead
-of the first call.\claim{H48} Outside the fourteen confirmed defects, 17,160 half-hour steps (twelve whole lunar
+of the first call.\claim{H48} Outside the fourteen verified defects, 17,160 half-hour steps (twelve whole lunar
 days) plus solar-hour-angle sorting avoid ExoPlaSim's calendar slip, screening flags PlaSim's cold lowest-level
 windows, and optional CM1 study patches mitigate NSSL count loss by advecting and vertically mixing condensate mass
 and particle number jointly under shared weights.\claim{H51}
@@ -151,7 +152,8 @@ diameters (0.44~mm warm rain from CM1; 2.95~mm melted snow from McSnow \autocite
 gravity-scaled breakup and fall laws, while snow sublimates by PlaSim's \code{gamma} constant (archived dimmed runs
 also tested a McSnow snow-sublimation option).\claim{R22}\claim{R23} Standard cloud radiation applies Ebert--Curry
 ice optics \autocite{ebert1992parameterization} below $-38$\,\textdegree C with Kristj\'ansson--Mitchell radii
-\autocite{kristjansson2000impact} (extrapolated below 190~K) alongside opt-in cold-cloud multipliers (\code{ZICEWF},
+\autocite{kristjansson2000impact} (radii extrapolated below 180~K, with Ebert--Curry optics running below their
+10~\textmu m fit limit under 190~K) alongside opt-in cold-cloud multipliers (\code{ZICEWF},
 \code{ZICERF}, held at unity in full-light runs because RCE gravity pairs and cover diagnostics leave zero basis for
 larger multipliers).\claim{R12}\claim{G31}\claim{G32} Optional study patches add the ECMWF quadratic mixed-phase
 liquid fraction between 250.16 and 273.16~K \autocite{ecmwf2023ifs} with separate CM1-calibrated cloud-ice and snow

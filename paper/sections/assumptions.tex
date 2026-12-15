@@ -1,8 +1,8 @@
 \section{Earth values and defects in the released codes}
 
 Auditing lunar execution paths across ExoPlaSim~3.4.2, CM1~r22.0 with WRF-ELEC, MITgcm~checkpoint69s, SWAN~41.51 and
-SWASH~12.01 separated Earth assumptions embedded in the physics from fourteen confirmed defects in the released codes
-(Table~\ref{tab:inventory}). CM1, MITgcm, SWAN and SWASH were written by their developers for terrestrial weather, oceans and waves, where their
+SWASH~12.01 separated Earth assumptions embedded in the physics from fourteen defects in the released codes verified
+in source code and tests (Table~\ref{tab:inventory}). CM1, MITgcm, SWAN and SWASH were written by their developers for terrestrial weather, oceans and waves, where their
 constants and closures hold accurately, while ExoPlaSim extends the Planet Simulator toward exoplanets; running all
 five across the Moon's four departure ratios isolates where Earth assumptions depart from the physics. Repair method
 follows form directly: modellers substitute world values or scaling laws for dimensional constants, convert time
@@ -36,7 +36,7 @@ Deep-atmosphere geometry further alters radiation and vertical spacing. Against 
 direct beam, the 301~K clear lunar column in spherical shells absorbs 11.9~W\,m$^{-2}$ more sunlight and emits
 19.9~W\,m$^{-2}$ more infrared---a net loss of 8.0~W\,m$^{-2}$ ($-8.7$ from shell widening, $+0.7$ from twilight and
 side illumination) alongside 1.4~W\,m$^{-2}$ of surface twilight.\claim{H11} Where PlaSim represents curvature, its
-slant formula $35/\sqrt{1+1224\mu^2}$ \autocite{lacis1974parameterization,rodgers1967use} pins horizon air mass to
+slant formula $35/\sqrt{1+1224\mu^2}$ \autocite{lacis1974parameterization} pins horizon air mass to
 Earth's 35 (Figure~\ref{fig:slant}).\claim{H12} Both dynamical cores omit $g(r)$ variation (5.4\% lower at 48.6~km,
 15.3\% at 150~km),\claim{H13} and PlaSim's default ten $\sigma$ levels stretch the lowest lunar layer across
 0--1.73~km and the top three across 63--81~km, 81--107~km and above 107~km, where ice saturation varies 55-fold
@@ -46,15 +46,17 @@ within one layer.\claim{H33}
 
 Empirical radiation schemes fitted to Earth's columns and unfiltered Sun fail in both fluxes and vertical heating.
 Inside ExoPlaSim's \code{solarini}, Rayleigh scattering normalises against a 5,772~K blackbody on PlaSim's wavelength
-grid while integrating the star file on its own grid, yielding 0.274 for the unfiltered Sun ($+$5.0~K on an
-uncorrected Earth control) and 0.214 for the filtered lunar Sun; combined with an over-absorbing water continuum, an
+grid while integrating the star file on its own grid, yielding 0.274 for the unfiltered Sun against PlaSim's 1.0
+default ($+$5.0~K on an uncorrected Earth control) and 0.214 for the filtered lunar Sun; combined with an over-absorbing water continuum, an
 uncalibrated lunar run climbed past 310~K to 315.5~K by year~12.\claim{H15}\claim{H52} Lacis--Hansen near-infrared
 water absorptivity \autocite{lacis1974parameterization}, fitted to 10~cm of precipitable water, leaves lunar paths
 above 17~cm 7.7--8.2 percentage points short of reference solar absorption while PlaSim's two bands omit CO$_2$ and
 O$_2$ altogether.\claim{H14}\claim{S08} In the infrared, Sasamori's absorptivities \autocite{sasamori1968radiative}
-overcool the lowest two lunar layers by 9.7--11.9~W\,m$^{-2}$ while undercooling air aloft by up to 12~W\,m$^{-2}$;
-even on an Earth control over observed sea temperatures, PlaSim's clear-sky outgoing infrared falls
-13--15~W\,m$^{-2}$ short of CERES (253.1--255.0 against 268.1~W\,m$^{-2}$).\claim{H16}\claim{H17}\claim{H52} PlaSim
+overcool the lowest two lunar layers by 9.7--11.9~W\,m$^{-2}$ (including the 9.7~W\,m$^{-2}$ surface-reflection
+defect noted below) while undercooling air aloft by up to 12~W\,m$^{-2}$. Separately, on an Earth control over
+observed sea temperatures, PlaSim's clear-sky outgoing infrared falls 13--15~W\,m$^{-2}$ short of CERES
+(253.1--255.0 against 268.1~W\,m$^{-2}$), chiefly from model state beside a 2.2--3.3~W\,m$^{-2}$ radiation
+bias.\claim{H16}\claim{H17}\claim{H52} PlaSim
 also applies liquid-water optics and liquid-water saturation thresholds to every cloud (delaying high lunar clouds at
 180--204~K until 136--149\% of ice saturation), pins Earth relative-humidity thresholds (0.983 in the lowest layer)
 and replaces land-albedo maps with uniform ground reflectance under star files.\claim{H19}\claim{G16}\claim{H52} In
@@ -62,8 +64,8 @@ CM1, RRTMG extrapolates pressures above 1,053.63~hPa (a minor 0.002--0.003~K\,da
 but halts whenever slowly settling ice exceeds its 140~\textmu m optics ceiling.\claim{H35}\claim{H20}
 
 Microphysical, convective, surface, ocean and wave closures retain comparable terrestrial calibrations
-(Table~\ref{tab:inventory}). Morrison and NSSL power-law fall speeds $V = aD^b$ assume Earth gravity; Morrison
-\autocite{morrison2005new} caps mean raindrops at 2.8~mm and starts breakup at 0.3~mm \autocite{verlinde1993fitting}
+(Table~\ref{tab:inventory}). Morrison and NSSL power-law fall speeds $V = aD^b$ assume Earth gravity; Morrison \autocite{morrison2005new,bryan2026cm1} caps mean raindrops at 2.8~mm and starts breakup at 0.3~mm
+\autocite{verlinde1993fitting}
 even though the capillary length $\sqrt{\sigma/\rho_w g}$ stretches 2.46-fold on the Moon, while gravity-free
 Khairoutdinov--Kogan warm-rain rates \autocite{bryan2026cm1} form rain roughly six and three times too rapidly per
 cloud transit.\claim{H01}\claim{H21}\claim{H45} PlaSim evaporates falling rain via a single constant (evaporating a
@@ -75,21 +77,23 @@ months.\claim{H37}\claim{H43}\claim{H52} Over water, PlaSim's
 free-convection constant inflates transfer 1.7--2.1-fold and CM1's MM5 surface layer adds a gravity-free gust
 $\sqrt{\Delta\theta_v}$~m\,s$^{-1}$ (inflating sea winds 1.6--1.8-fold against Beljaars's
 1.1--1.2-fold \autocite{bryan2026cm1,beljaars1995parametrization}).\claim{H38} Beneath the air, ExoPlaSim defaults to
-a 50~m slab (limiting lunar diurnal sea swings to 0.63--0.96~K), while coupling MITgcm \autocite{marshall1997finite}
-introduces terrestrial GGL90 turbulence constants \autocite{gaspar1990simple}, drag, water optics and a 0\,\textdegree C
-ice threshold.\claim{H44}\claim{R29} Wave and lightning codes retain Earth empirical fits---Wu drag, Komen growth,
+a 50~m slab (limiting lunar diurnal sea swings to 0.63--0.96~K); coupling MITgcm \autocite{marshall1997finite}
+introduces terrestrial GGL90 turbulence constants \autocite{gaspar1990simple}, drag and water optics, while
+PlaSim's shared ice routine (\code{icemod.f90}) and the lab's sea coupler retain a freshwater 0\,\textdegree C
+freezing threshold.\claim{H44}\claim{R29} Wave and lightning codes retain Earth empirical fits---Wu drag, Komen growth,
 breaker index 0.73, SWASH breaking thresholds 0.6 and 0.3, and laboratory charging laws between which lunar storm
 polarity inverts \autocite{wu1982wind,komen1984existence,cavaleri1981wind,battjes1985calibration,
 saunders1998laboratory,takahashi1978riming}---while WRF-ELEC omits clear-air conduction, leaving residual ion fields
 near 20~kV\,m$^{-1}$ for weeks.\claim{H22}\claim{H10}
 
-\subsection{Fourteen confirmed defects and two separate faults}
+\subsection{Fourteen released-code defects and two separate faults}
 
-Fourteen confirmed defects in the released codes violate their own inputs, units or numerical design along lunar
-execution paths (Table~\ref{tab:inventory}). Eight occur in ExoPlaSim~3.4.2, four of them in timekeeping:
+Fourteen defects verified in source code and tests violate the released codes' own inputs, units or numerical design
+along lunar execution paths (Table~\ref{tab:inventory}). Eight occur in ExoPlaSim~3.4.2, four of them in timekeeping:
 (1)~\code{solang} turns the Sun at the sidereal rate while restarting its clock each model day, skipping backward by
-$1/(N-1)$ of a turn daily for $N$ model days per year (zero on Earth, 10\textdegree\ at a ten-day rotation and
-32.5\textdegree\ on the Moon, biasing equatorial insolation by $-8.3\%$ to $+17\%$;
+$1/(N-1)$ of a turn daily for $N$ sidereal rotations per 360-day year (bypassed at ExoPlaSim's default
+\code{rotationperiod = 1}, roughly 1\textdegree\ near Earth when set away from 1, 10\textdegree\ at a ten-day
+rotation and 32.5\textdegree\ on the Moon after step rounding, biasing equatorial insolation by $-8.3\%$ to $+17\%$;
 Figure~\ref{fig:sunclock});\claim{H23} (2)~Slingo's convective cover $0.245 + 0.125\ln P$
 \autocite{slingo1991response,lunkeit2012plasim} converts rain by model solar day where 86,400~s belongs
 \autocite{paradise2022exoplasim}, adding $0.125\ln(\text{day}/1\,\text{d})$ ($+$0.42 on the Moon);\claim{H07}
@@ -98,23 +102,26 @@ $\code{deltsec} = 1,800$~s, splitting air and surface clocks by 8.3\% (0.27\% on
 9.4-year polar wavenumber-1 beat;\claim{H49} and (4)~seven damping times convert by a 24-hour day on sidereal scaled
 time, stretching damping by $\text{sidereal\_day}/24\,\text{h}$ (27.3-fold on the Moon, 15.9-fold on
 Titan).\claim{H49} Four more ExoPlaSim defects alter orbit, records or surface budgets: (5)~default \code{fixedorbit}
-substitutes Earth's 1~AD orbit (23.7\textdegree\ tilt) from Berger's series \autocite{berger1978long},
-raising 86\textdegree\ sunlight from 29 to 149~W\,m$^{-2}$;\claim{H24} (6)~low-I/O spectral humidity accumulates
-recomputed values only once per output interval, lagging half an interval and dropping each year's first record near
-2\% of column vapour;\claim{H42} (7)~\code{lwr} omits surface-reflected infrared $(1-\varepsilon)F_\downarrow$ from
-ground net flux (leaving 9.7~W\,m$^{-2}$ over lunar sea and about 6~W\,m$^{-2}$ over Earth sea);\claim{H50} and
-(8)~below 0.10~m in \code{icemod.f90}, \code{skintemp} and \code{mkcflux} both apply incoming atmospheric heat before
-\code{subsnow} sums them, doubling heating on thin bare sea ice (40 against 20~W\,m$^{-2}$ on 5~cm ice).\claim{H50}
+silently discards configured obliquity and eccentricity and substitutes Earth's 1~AD orbit (23.7\textdegree\ tilt)
+from Berger's series \autocite{berger1978long}, raising 86\textdegree\ sunlight from 29 to 149~W\,m$^{-2}$;\claim{H24}
+(6)~low-I/O spectral humidity accumulates recomputed values only once per output interval---already identified and
+patched in open ExoPlaSim pull requests~\#53 and~\#54---lagging half an interval and dropping each year's first
+record near 2\% of column vapour;\claim{H42} (7)~\code{lwr} omits surface-reflected infrared
+$(1-\varepsilon)F_\downarrow$ from ground net flux (leaving 9.7~W\,m$^{-2}$ over lunar sea and about 6~W\,m$^{-2}$
+over Earth sea);\claim{H50} and (8)~below 0.10~m in \code{icemod.f90}, \code{skintemp} and \code{mkcflux} both apply
+incoming atmospheric heat before \code{subsnow} sums them, doubling heating on thin bare sea ice (40 against
+20~W\,m$^{-2}$ on 5~cm ice).\claim{H50}
 
 Five defects arise in CM1~r22.0 and one in SWAN~41.51: (9)~CM1's simple boundary layer (\code{ipbl = 2}) multiplies
 per-mass tendencies by air density, inflating mixing roughly 20\% near Earth sea level and 40\% over lunar seas
-(1.32--1.35$\times$ evaporation, 1.46--1.51$\times$ sensible heat);\claim{H34} (10)~RRTMG's longwave, shortwave and
-\code{calcksquick} OpenMP loops share per-column module variables, causing multithread divergence within
+(1.32--1.35$\times$ evaporation, 1.46--1.51$\times$ sensible heat);\claim{H34} (10)~RRTMG's longwave and shortwave
+OpenMP loops share per-column module variables and CM1's adaptive diffusion-stability routine \code{calcksquick} in
+\code{misclibs.F} shares scratch scalar \code{tem4}, causing multithread divergence within
 3,000--7,400~s;\claim{H26}\claim{H48} (11)~MM5 surface diagnostics (\code{sfcmodel = 2}) copy unset memory into land
 roughness lengths (\code{NaN} or \SI{9.5e22}{m});\claim{H48} (12)~large-scale nudging resets its window index to one
-on restart (35 stale steps, or 47~minutes, at segment 30);\claim{H48} (13)~restarts omit radiation diagnostics until
-the next radiation call;\claim{H48} and (14)~SWAN reads \code{KTETA} uninitialised with depth breaking off, yielding
-a 2.5\% repeat spread in Earth wave heights.\claim{H25}
+on restart (35 stale steps, or 47~minutes, after 30 one-day restarts);\claim{H48} (13)~restarts omit radiation
+diagnostics until the next radiation call;\claim{H48} and (14)~SWAN reads \code{KTETA} uninitialised with depth
+breaking off, yielding a 2.5\% repeat spread in Earth wave heights.\claim{H25}
 
 Two further faults remain separate from those fourteen upstream defects. In CM1's stock two-moment NSSL scheme
 (\code{ptype = 26}) under lunar gravity, uncoupled advection and boundary-layer mixing drive particle counts negative
@@ -141,7 +148,7 @@ between 0.991 and 1.017, matching 12.1 lunar days per year.}
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}LL>{\raggedright\arraybackslash}p{0.083\textwidth}>{\centering\arraybackslash}p{0.04\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
 \caption{Earth values and defects along lunar execution paths across the five ensemble models, with unused options
 gathered in one row. Form: constant, unit of time, geometry, or empirical fit used beyond range (Fit); --- for none.
-Kind: limitation (L), confirmed released-code defect (D), fault under study (S), or uncertain cause (?). Repair
+Kind: limitation (L), released-code defect verified in source code and tests (D), fault under study (S), or uncertain cause (?). Repair
 classes follow the Repairs section; switches appear in Table~\ref{tab:repairs}.}\label{tab:inventory}\\
 \toprule
 Part & Earth in the code & On the Moon & Form & Kind & Repair \\
@@ -160,7 +167,7 @@ Convective cover, unit & Rain converted per model day & Cover $+0.42$ & Time & D
 Dynamics step & Steps $\text{sidereal\_day}/\code{ntspd}$ against physics \code{deltsec} & 1,651 vs 1,800~s (8.3\%); 9.4~yr polar beat & Time & D & General \\
 Damping conversion & Converts damping times by 24~h on sidereal scaled time & Diffusion and friction 27.3$\times$ too slow & Time & D & General \\
 Orbit default & Earth's 1~AD orbit replaces configured orbit & Tilt 23.7\textdegree\ for 1.61\textdegree & Constant & D & Avoided \\
-Humidity records & Low-I/O mean accumulates once-per-interval \code{hus} & Half-interval lag; year's first record at 2\% & --- & D & Open; reader rule \\
+Humidity records & Low-I/O mean accumulates once-per-interval \code{hus} (open upstream PRs \#53/\#54) & Half-interval lag; year's first record at 2\% & --- & D & Open; reader rule \\
 Reflected infrared & Ground net flux omits $(1-\varepsilon)F_\downarrow$ & 9.7~W\,m$^{-2}$ left with lunar sea & --- & D & Open \\
 Thin sea ice heat & \code{skintemp} and \code{mkcflux} both apply \code{xheat} below 0.10~m & 40 vs 20~W\,m$^{-2}$ on 5~cm bare ice & --- & D & Study patch \\
 Calendar & 360-day year of 17,280 steps & Output slips 120 steps a year & Time & L & Avoided \\
@@ -185,15 +192,15 @@ Shallow convection & Tops capped at 700~hPa & Cap near 28~km & Constant & L & Se
 Vertical diffusion & Mixing lengths 160, 438~m; 1~m\,s$^{-1}$ floor & Too weak aloft; nonlocal layer tested & Constant & L & Gust general; PBL option \\
 Free convection & 0.0016~m\,s$^{-1}$\,K$^{-1/3}$ over water & Transfer raised 1.7--2.1$\times$ & Constant & L & General \\
 Rain evaporation & Single constant lacking drop size & A fifth evaporated vs drops' half & Constant & L & General; calibration \\
-Land albedo, sea ice & Uniform land under star files; hemisphere-keyed ice & Ignores mapped crusts; Earth ice thickness & Constant & L & Mapped input; open \\
+Land albedo, sea ice & Uniform land under star files; hemisphere-keyed ice; 0\,\textdegree C shared ice & Ignores mapped crusts; Earth ice thickness; salt basins halt at $\le 0$\,\textdegree C & Constant & L & Mapped input; guarded; open \\
 Slab sea & 50~m mixed layer & Local diurnal swing 0.63--0.96~K & Constant & L & Replaced by MITgcm \\
 Lowest level & Cause uncertain, probably spectral ringing & Up to 20~K cold in 0.8\% of windows & --- & ? & Open, screened \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{CM1 release 22}} \\
 Boundary layer, \code{ipbl = 2} & Tendencies multiplied by air density & Mixing 40\% too strong over lunar seas & --- & D & General \\
-RRTMG OpenMP loops & Shared module variables in LW, SW, \code{calcksquick} & Multithread runs diverge after 3,000--7,400~s & --- & D & General \\
+OpenMP loops (RRTMG, \code{calcksquick}) & Shared module variables in LW/SW and scalar \code{tem4} in \code{misclibs.F} & Multithread runs diverge after 3,000--7,400~s & --- & D & General \\
 MM5 land roughness & Copies unset \code{z0t}, \code{z0q} over land & \code{NaN} or \SI{9.5e22}{m} in output alone & --- & D & Open; reader rule \\
-Nudging after restart & Window counter resets to 1 on restart & 35 stale steps (47~min) at segment 30 & --- & D & General \\
+Nudging after restart & Window counter resets to 1 on restart & 35 stale steps (47~min) after 30 restarts & --- & D & General \\
 Restart diagnostics & Radiation diagnostics unset until next call & Unset outputs between restart and call & --- & D & Open \\
 NSSL scalar transport & Uncoupled advection/mixing drives counts negative; \code{pdefq} zeroes them before \code{ziegfall1d} & 0.32--0.43~mm\,day$^{-1}$ vaporised; $+16.6$~W\,m$^{-2}$ residual & --- & S & Study patches \\
 Gravity & 9.81 in four routines on lunar paths & Dynamics and radiation at Earth's $g$ & Constant & L & General (namelist) \\
@@ -216,7 +223,6 @@ Conduction, charging & Zero clear-air conduction; lab charging laws & 20~kV\,m$^
 \midrule
 \multicolumn{6}{@{}l}{\textit{MITgcm checkpoint69s}} \\
 Turbulence, optics, drag & Earth GGL90 constants, water optics, wind drag & Uncalibrated at lunar $g$ and low stress & Fit & L & Open \\
-Saline freezing & Shared ice routine fixes 0\,\textdegree C threshold & Guards abort at or below 0\,\textdegree C in salt basins & Constant & L & Guarded; open \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{SWAN 41.51 and SWASH 12.01}} \\
 Breaker parameter & \code{KTETA} read uninitialised with breaking off & Repeat wave height differs 2.5\% & --- & D & Avoided \\

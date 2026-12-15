@@ -17,20 +17,20 @@ ice-optics patches (closing the chain directly to released ExoPlaSim~3.4.2 for p
 reproduces all 39 output variables identically aside from 12 header bytes.\claim{V01} ExoPlaSim repeats bit for bit
 at any fixed MPI rank count, whereas changing rank count diverges locally by 4--6~K after roughly nine Earth days
 while holding global-mean temperature within 0.02~K and rain within 1.6\%, so paired GCM comparisons share one
-machine and rank count.\claim{V17} In CM1, lab patch~13 removes the RRTMG OpenMP race, so a patched lunar box writes identical bytes
-across 4, 8 and 16 unbound threads.\claim{V02}\claim{H48}\claim{V17}
+machine and rank count.\claim{V17} In CM1, lab patch~13 removes the OpenMP races in RRTMG and \code{calcksquick}, so a patched lunar box writes identical
+bytes across 4, 8 and 16 unbound threads.\claim{V02}\claim{H48}\claim{V17}
 
 Coupled ocean, thin-ice and two-moment transport budgets likewise close to numerical limits
 (Table~\ref{tab:verification}). Inactive-exchange ExoPlaSim builds match slab runs byte for byte; standalone MITgcm
 conserves 40~W\,m$^{-2}$ forcing within \SI{1e-6}{W\,m^{-2}}, reproduces uniform-stress surface turbulent kinetic energy (TKE) across all
-667 wet cells and matches split 143-step saline pickups byte for byte against an unsplit 286-step run; and over seven coupled years, annual basin
+667 wet cells and matches split 143-step saline pickups byte for byte against an unsplit 286-step run; and over the seven saline-South-Pole--Aitken coupled years, annual basin
 heat residuals stay at or below 0.00122~W\,m$^{-2}$, volume residuals under \SI{9e-20}{m\,s^{-1}} and South
 Pole--Aitken salt drift below five parts in a trillion.\claim{V17} In PlaSim's thin-ice harness
 (\code{check\_ice.f90}), the thin-ice fix lowers residuals across six pulse tests to
 \SI{2.9e-13}{W\,m^{-2}}.\claim{H50} In CM1's optional joint-transport NSSL study patches, eighteen ten-day boxes
 (280,916 steps) conserved eleven fields within \SI{5.73e-8}{} relative error with strictly positive counts across
-439,711,103 sampled cell-species combinations ($\ge\SI{1e-8}{kg\,kg^{-1}}$) and cutoff heating $\le\SI{3.41e-6}{W\,m^{-2}}$, while in a 430-day continuation joint mixing cut settling vaporisation
-over days 410--470 from 11.7 to \SI{7.08e-7}{W\,m^{-2}}.\claim{H51}
+439,711,103 sampled cell-species combinations ($\ge\SI{1e-8}{kg\,kg^{-1}}$) and cutoff heating $\le\SI{3.41e-6}{W\,m^{-2}}$, while in a 430-day continuation (days 410--840) joint mixing cut settling
+vaporisation over days 410--470 from 11.7 to \SI{7.08e-7}{W\,m^{-2}}.\claim{H51}
 
 \subsection{Similarity and arithmetic}
 
@@ -72,8 +72,9 @@ read at constant volume (\code{eqtset = 2}).\claim{V08}
 
 An Earth control supplies the sole full-climate observational benchmark.\claim{W08} Over observed sea temperatures,
 PlaSim emits 253.1--255.0~W\,m$^{-2}$ clear-sky outgoing longwave against CERES's 268.1~W\,m$^{-2}$---a
-13--15~W\,m$^{-2}$ deficit split between 2.2--3.3~W\,m$^{-2}$ radiation bias and 8.6--11.2~W\,m$^{-2}$ model
-state---yielding 7.0~W\,m$^{-2}$ excess ocean
+13--15~W\,m$^{-2}$ deficit split on the uncorrected run between 2.2--3.3~W\,m$^{-2}$ radiation bias and
+10.0--11.2~W\,m$^{-2}$ model state (8.6--10.1~W\,m$^{-2}$ after longwave correction)---yielding 7.0~W\,m$^{-2}$
+excess ocean
 uptake under Kuo convection and a 15.3~K ten-level Betts--Miller swing across reference humidities from 0.70 to
 0.83.\claim{H52}\claim{V18} Enabling Earth's land-albedo map shifts regional absorption by 3.7--7.4~W\,m$^{-2}$
 while keeping global land temperature within 0.02~K, and T21/T42 kinetic-energy and humidity spectra confirm that

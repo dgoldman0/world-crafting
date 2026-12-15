@@ -174,8 +174,10 @@ tightening (`v3_optionA_stage2_introduction.md`, 7 blocking findings folded), St
 (`v3_optionA_stage3_conclusion.md`, 6 blocking findings folded, author-approved closing paragraph preserved
 verbatim), Stage~4 Abstract tightening (`v3_optionA_stage4_abstract.md`, 4 blocking findings folded, author-approved
 opening three sentences preserved verbatim), and a closing whole-paper review (`v3_optionA_closing_review.md`,
-6 blocking findings folded). The author's reading comes next ahead of full G7 page-by-page review, tagging
-`paper-v3`, pushing, and Zenodo upload.
+6 blocking findings folded). Before posting Version~3 publicly, two independent pre-posting challenger audits
+(`v3_preposting_audit.md`, 14–15 December 2026) verified physics math, pinned Fortran sources, licences, upstream
+credit, and concurrence-vs-validation boundaries; all nine must-fix items and minor precision refinements were folded
+ahead of the reproducible double PDF build and `paper-v3` release tag.
 
 ## Reviewers
 
@@ -210,6 +212,7 @@ author, or by a journal, remains pending; the records identify the reviewer and 
 | `final_reader_review_2026-10-19.md` | The subsequent whole-paper reading, three unresolved inference claims, and checks of the revised declarations |
 | `v3_stage1_body.md`, `v3_stage2_introduction.md`, `v3_stage3_conclusion.md`, `v3_stage4_abstract.md`, `v3_closing_review.md` | Version 3 synthesis-order light reviews and closing whole-paper review with full dispositions (13 December 2026) |
 | `v3_optionA_stage1_body.md`, `v3_optionA_stage2_introduction.md`, `v3_optionA_stage3_conclusion.md`, `v3_optionA_stage4_abstract.md`, `v3_optionA_closing_review.md` | Version 3 Option~A tightening synthesis-order light reviews and closing whole-paper review with full dispositions (14 December 2026) |
+| `v3_preposting_audit.md` | Dual independent pre-posting factual, source-code, upstream-credit, and concurrence-vs-validation audit with dispositions ahead of `paper-v3` release (14–15 December 2026) |
 | `g7_visual_review.md` | The exact-build page review: renderers, the PDF hash and page-by-page observations |
 | `release_register.md` | PASS / BLOCKED / DEFERRED by gate, with the exact PDF and source hashes |
 
