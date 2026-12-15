@@ -204,13 +204,23 @@ Open Moon's regional climate and equilibrium belongs to Terluna. The lab retains
 for evaluating ocean models on other worlds and resumes the [atmospheric comparison](gap_series.md#51-ocean-models-and-the-atmospheric-comparison)
 on Earth.
 
-For [waterworld oceans](waterworld_oxygen_depth.md), the 15 December
-comparisons separate gas exchange, wind mixing and transport by
-prescribed currents. Deep oxygen concentrations depend on whether
-the currents exchange water through the upper few kilometres.
-Determining that exchange requires a circulation driven by surface
-stress, heat loss and heat from below. The stage 12 climate
-comparisons in nitrogen–oxygen air remain separate.
+The 15 December [waterworld ocean comparisons](waterworld_rotation.md)
+vary the solar day from 12 hours to 29.5 days and include steady
+light, with flow speed independent of the period. They also estimate
+how the surface current responds to spin at fixed wind stress and
+how much water must circulate to transport oxygen to the ice.
+Three questions guide the [next tests](waterworld_rotation.md#how-to-distinguish-the-circulation-patterns).
+
+1. How much heat crosses the high-pressure ice under different
+   cooling histories and tidal forcing?
+2. How do spin and daylight separately affect clouds, winds and
+   surface heat exchange, and how do they act together on the
+   rotating and synchronously locked worlds?
+3. How much water do the resulting currents bring through the
+   upper few kilometres into contact with air, and how much
+   oxygen reaches the ice?
+
+The stage 12 comparisons in nitrogen–oxygen air remain separate.
 
 ## Order and cost
 

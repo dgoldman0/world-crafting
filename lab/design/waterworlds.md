@@ -102,6 +102,17 @@ ocean mass through the surface layer over that time. At that
 turnover rate, matching final oxygen pressure across all 15 sizes
 at 8,000 Pa narrowed the range at the ice to 2.88–2.94 mg/kg.
 
+In the [day-length comparison](waterworld_rotation.md), the wind
+and the imposed current speed stay the same when the illumination
+period changes. The influence of initial stratification on oxygen
+transport persists over 12-hour to 29.5-day cycles. A separate
+rotating water layer responds strongly to spin under the same
+stress. For a full-depth current, moving about 0.9 ocean masses
+in a million years gives bottom water half the surface concentration
+under the reference mixing and supply assumptions. Whether such
+a current develops depends on surface forcing and heat transfer
+through the ice.
+
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact
 water at the billion-year rate would remove only 0.37 W/m² at

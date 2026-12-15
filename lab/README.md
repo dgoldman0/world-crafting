@@ -48,6 +48,11 @@ of radius 2,714 km, vertical mixing alone dissolved 3.4% of a
 prescribed million-year supply. A current connecting the surface
 with the ice 551 km below dissolved 21.1% at one ocean mass per
 million years. The circulation rate remains an input.
+The [day length and circulation study](design/waterworld_rotation.md)
+separates illumination from spin. At a fixed wind, the contrast
+between stable and uniform water persisted from 12 hours to 29.5 days.
+Heating deep water and exchanging it through the upper layers place
+separate constraints on oxygen at the ice.
 
 The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
@@ -212,6 +217,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
 | [design/steam_freezing.md](design/steam_freezing.md) | Ultraviolet heating, molecular collisions and water destruction along prescribed winds near freezing. |
+| [design/waterworld_rotation.md](design/waterworld_rotation.md) | Day length, response to wind under rotation, heat through ice and the flow required to renew deep water. |
 | [design/waterworld_oxygen_depth.md](design/waterworld_oxygen_depth.md) | Dissolved oxygen at depth across 15 sizes, surface heating and wind tests, and heat required for imposed circulation. |
 | [design/waterworld_ventilation.md](design/waterworld_ventilation.md) | Oxygen uptake, heat exchange and transport to depth. Checks on the existing ocean diagnostics and proposed comparison. |
 | [design/steam_oxygen.md](design/steam_oxygen.md) | Free oxygen in the atmosphere and liquid ocean across fifteen sizes and five mixing depths at 275 K. |

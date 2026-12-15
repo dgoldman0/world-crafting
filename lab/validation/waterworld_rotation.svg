@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="746" viewBox="0 0 1160 746" role="img" aria-labelledby="title desc">
+<title id="title">Day length and dissolved oxygen in a waterworld ocean</title>
+<desc id="desc">Average and range across starting phases for a stable layer and an initially uniform water column, then oxygen at the ice with different throughflows.</desc>
+<rect width="1160" height="746" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34.00" y="46.00" text-anchor="start" font-size="31" fill="#132c3d" font-weight="700">Oxygen in the upper ocean and at the ice</text>
+<text x="34.00" y="80.00" text-anchor="start" font-size="20" fill="#132c3d" font-weight="700">After 60 days with the same total sunlight and a 5 m/s wind</text>
+<text x="34.00" y="107.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Oxygen below 40 m (g/m²). Dots mark means and lines span the sampled starting times. Scales differ.</text>
+<text x="195.00" y="148.00" text-anchor="start" font-size="17" fill="#006a72" font-weight="700">Stable surface layer</text>
+<line x1="195.00" y1="181.00" x2="195.00" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="195.00" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">0.2</text>
+<line x1="263.60" y1="181.00" x2="263.60" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="263.60" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">0.3</text>
+<line x1="332.20" y1="181.00" x2="332.20" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="332.20" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">0.4</text>
+<line x1="400.80" y1="181.00" x2="400.80" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="400.80" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">0.5</text>
+<line x1="469.40" y1="181.00" x2="469.40" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="469.40" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">0.6</text>
+<line x1="538.00" y1="181.00" x2="538.00" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="538.00" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">0.7</text>
+<text x="34.00" y="207.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">Steady light</text>
+<line x1="261.65" y1="202.00" x2="261.65" y2="202.00" stroke="#006a72" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="261.65" cy="202.00" fill="#006a72" r="4.5"/>
+<text x="567.00" y="207.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">0.297</text>
+<text x="34.00" y="239.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">12 hours</text>
+<line x1="260.52" y1="234.00" x2="262.86" y2="234.00" stroke="#006a72" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="261.69" cy="234.00" fill="#006a72" r="4.5"/>
+<text x="567.00" y="239.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">0.297</text>
+<text x="34.00" y="271.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">1 day</text>
+<line x1="259.39" y1="266.00" x2="264.07" y2="266.00" stroke="#006a72" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="261.71" cy="266.00" fill="#006a72" r="4.5"/>
+<text x="567.00" y="271.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">0.297</text>
+<text x="34.00" y="303.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">4 days</text>
+<line x1="253.04" y1="298.00" x2="271.96" y2="298.00" stroke="#006a72" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="262.29" cy="298.00" fill="#006a72" r="4.5"/>
+<text x="567.00" y="303.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">0.298</text>
+<text x="34.00" y="335.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">10 days</text>
+<line x1="242.37" y1="330.00" x2="292.29" y2="330.00" stroke="#006a72" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="265.96" cy="330.00" fill="#006a72" r="4.5"/>
+<text x="567.00" y="335.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">0.303</text>
+<text x="34.00" y="367.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">29.5 days</text>
+<line x1="217.51" y1="362.00" x2="478.60" y2="362.00" stroke="#006a72" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="324.58" cy="362.00" fill="#006a72" r="4.5"/>
+<text x="567.00" y="367.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">0.389</text>
+<text x="673.00" y="148.00" text-anchor="start" font-size="17" fill="#4f5098" font-weight="700">Initially uniform water</text>
+<line x1="673.00" y1="181.00" x2="673.00" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="673.00" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">47</text>
+<line x1="741.60" y1="181.00" x2="741.60" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="741.60" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">50</text>
+<line x1="810.20" y1="181.00" x2="810.20" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="810.20" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">53</text>
+<line x1="878.80" y1="181.00" x2="878.80" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="878.80" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">56</text>
+<line x1="947.40" y1="181.00" x2="947.40" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="947.40" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">59</text>
+<line x1="1016.00" y1="181.00" x2="1016.00" y2="376.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="1016.00" y="175.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">62</text>
+<line x1="920.73" y1="202.00" x2="920.73" y2="202.00" stroke="#4f5098" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="920.73" cy="202.00" fill="#4f5098" r="4.5"/>
+<text x="1045.00" y="207.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">57.8</text>
+<line x1="913.15" y1="234.00" x2="917.48" y2="234.00" stroke="#4f5098" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="915.60" cy="234.00" fill="#4f5098" r="4.5"/>
+<text x="1045.00" y="239.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">57.6</text>
+<line x1="906.94" y1="266.00" x2="914.23" y2="266.00" stroke="#4f5098" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="911.21" cy="266.00" fill="#4f5098" r="4.5"/>
+<text x="1045.00" y="271.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">57.4</text>
+<line x1="903.31" y1="298.00" x2="922.97" y2="298.00" stroke="#4f5098" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="912.50" cy="298.00" fill="#4f5098" r="4.5"/>
+<text x="1045.00" y="303.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">57.5</text>
+<line x1="897.85" y1="330.00" x2="973.52" y2="330.00" stroke="#4f5098" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="939.86" cy="330.00" fill="#4f5098" r="4.5"/>
+<text x="1045.00" y="335.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">58.7</text>
+<line x1="693.13" y1="362.00" x2="942.60" y2="362.00" stroke="#4f5098" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="853.90" cy="362.00" fill="#4f5098" r="4.5"/>
+<text x="1045.00" y="367.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">54.9</text>
+<line x1="32.00" y1="395.00" x2="1126.00" y2="395.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="34.00" y="432.00" text-anchor="start" font-size="20" fill="#132c3d" font-weight="700">After a million years of oxygen supply in a separate 551 km ocean experiment</text>
+<text x="34.00" y="461.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Oxygen at the ice (mg/kg). The current moves 0.97 ocean masses. The two profiles differ in mixing above 6 km.</text>
+<text x="260.00" y="500.00" text-anchor="start" font-size="17" fill="#006a72" font-weight="700">Reference mixing</text>
+<text x="34.00" y="536.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">Deep current only</text>
+<rect x="260.00" y="521.00" width="331.00" height="18.00" fill="#eff6f7"/>
+<rect x="260.00" y="521.00" width="115.49" height="18.00" fill="#006a72"/>
+<text x="607.00" y="536.00" text-anchor="start" font-size="16" fill="#006a72" font-weight="700">1.221</text>
+<text x="34.00" y="576.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">10% reaches top layer</text>
+<rect x="260.00" y="561.00" width="331.00" height="18.00" fill="#eff6f7"/>
+<rect x="260.00" y="561.00" width="121.96" height="18.00" fill="#006a72"/>
+<text x="607.00" y="576.00" text-anchor="start" font-size="16" fill="#006a72" font-weight="700">1.290</text>
+<text x="34.00" y="616.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="400">All reach top layer</text>
+<rect x="260.00" y="601.00" width="331.00" height="18.00" fill="#eff6f7"/>
+<rect x="260.00" y="601.00" width="323.07" height="18.00" fill="#006a72"/>
+<text x="607.00" y="616.00" text-anchor="start" font-size="16" fill="#006a72" font-weight="700">3.416</text>
+<text x="711.00" y="500.00" text-anchor="start" font-size="17" fill="#ad4711" font-weight="700">Weak upper mixing</text>
+<rect x="711.00" y="521.00" width="331.00" height="18.00" fill="#eff6f7"/>
+<rect x="711.00" y="521.00" width="2.35" height="18.00" fill="#ad4711"/>
+<text x="1058.00" y="536.00" text-anchor="start" font-size="16" fill="#ad4711" font-weight="700">0.025</text>
+<rect x="711.00" y="561.00" width="331.00" height="18.00" fill="#eff6f7"/>
+<rect x="711.00" y="561.00" width="32.29" height="18.00" fill="#ad4711"/>
+<text x="1058.00" y="576.00" text-anchor="start" font-size="16" fill="#ad4711" font-weight="700">0.341</text>
+<rect x="711.00" y="601.00" width="331.00" height="18.00" fill="#eff6f7"/>
+<rect x="711.00" y="601.00" width="322.92" height="18.00" fill="#ad4711"/>
+<text x="1058.00" y="616.00" text-anchor="start" font-size="16" fill="#ad4711" font-weight="700">3.415</text>
+<text x="34.00" y="658.00" text-anchor="start" font-size="15" fill="#405e70" font-weight="400">Lower bars run from 0 to 3.5 mg/kg. The flow assumes a 0.05 K return contrast and full delivery of radioactive heat.</text>
+<text x="34.00" y="688.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">The light cycles above vary independently of spin. The deep currents below are prescribed.</text>
+<text x="34.00" y="718.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Fresh surface water at 275 K initially. Both experiments begin with zero dissolved oxygen.</text>
+</g></svg>

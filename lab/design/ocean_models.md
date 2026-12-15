@@ -63,6 +63,11 @@ than an initially uniform column under the same wind and heating,
 even at nearly equal rates of gas transfer per unit concentration
 difference. The longer experiments isolate the contribution of
 prescribed currents to oxygen transport through the full depth.
+At fixed wind the contrast persists [across illumination periods](waterworld_rotation.md).
+Changing spin affects the response to wind even at constant
+stress. Assess the two effects independently before pairing the
+orbital and rotation periods, and measure the fraction of deep
+flow that exchanges water with the surface.
 
 ## Where the heat goes
 

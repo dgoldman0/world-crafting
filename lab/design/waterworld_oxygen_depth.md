@@ -15,6 +15,17 @@ The comparison measures the effect of circulation under that supply.
 The rate of water loss, the fraction of residual oxygen that becomes
 free O₂ and the circulation that would develop remain open.
 
+The [day-length and spin comparison](waterworld_rotation.md)
+repeats the surface experiment at equal elapsed time with
+illumination period and current speed varied independently. It
+also estimates the heat required for an ideal return path. At
+the pressure where the descending water meets the ice, a stationary
+melting surface is already at the temperature of that water.
+Warming the return flow requires a hotter source.
+The 29.5 days below refer to sunlight in the 59-day tests.
+The long oxygen experiments prescribe currents independently of
+planetary rotation.
+
 ![Oxygen concentrations at five depths and the share of the supply dissolved in each of four circulation cases.](../validation/waterworld_oxygen_depth.svg)
 
 ## Where the oxygen goes
