@@ -11,8 +11,11 @@ supply. What matters for the deep sea is how quickly mixing and
 currents move oxygen away from the surface.
 
 The figures below follow from the saved equilibrium estimates and
-two checks of the lab's mixing diagnostic. The proposed experiment
-would measure how the oxygen concentration at each depth changes with time.
+two checks of the lab's mixing diagnostic. The [subsequent
+experiments](waterworld_oxygen_depth.md) measure oxygen by depth
+under prescribed forcing and compare isolated columns with
+currents confined to the upper ocean, confined to deep water or
+connecting the surface to the ice.
 
 ## What the ocean could absorb
 

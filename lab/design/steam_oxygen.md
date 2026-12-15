@@ -16,9 +16,12 @@ material or escape later. Dissolution alone is reversible, so an
 ocean can also release oxygen as the pressure above it falls.
 
 A [comparison of surface exchange and transport to depth](waterworld_ventilation.md)
-relates each inventory to the net uptake it would require. The
-proposed tests track O₂ concentration in each layer separately
-from the total dissolved mass.
+relates each inventory to the net uptake it would require. In the
+[time-dependent calculation](waterworld_oxygen_depth.md), the
+ocean on the world of radius 2,714 km absorbs 3.4% of the comparison
+supply by vertical mixing alone. A current through the upper layer
+and down to the ice raises that share to 21.1% at one ocean mass
+per million years and 32.0% at ten times that rate.
 
 ![Oxygen in the air and water at six sizes, followed by the effect of limiting the depth of mixing on a world of radius 2,714 km.](../validation/steam_oxygen.svg)
 

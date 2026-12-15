@@ -57,6 +57,13 @@ the amount crossing each layer boundary and the concentration by
 depth, so that a shallow oxygenated layer can be distinguished
 from renewal throughout the ocean.
 
+In the [upper-ocean tests](waterworld_oxygen_depth.md), water
+beneath a stable surface layer took up far less O₂ below 40 m
+than an initially uniform column under the same wind and heating,
+even at nearly equal rates of gas transfer per unit concentration
+difference. The longer experiments isolate the contribution of
+prescribed currents to oxygen transport through the full depth.
+
 ## Where the heat goes
 
 For a region, express rates per unit water area over the same interval, positive for

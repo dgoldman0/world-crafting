@@ -112,9 +112,10 @@ abundance.
 
 At 275 K and an oxygen partial pressure equal to the original
 vapour pressure, equilibrium at the surface gives just 0.46 mg of
-O₂ per kilogram of water. [Transport into the ocean](waterworld_ventilation.md)
-determines how much of the liquid can approach that concentration
-as the pressure changes.
+O₂ per kilogram of water. With [vertical mixing alone](waterworld_oxygen_depth.md)
+on the 2,714 km world, oxygen pressure reached that value after
+about 57,700 years of the prescribed supply. At 10 km depth the
+water then contained only 0.10 mg/kg.
 
 If [steam and its fragments flow together](steam_mixed_escape.md),
 the extra particles supply pressure at lower temperature and the

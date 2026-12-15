@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="735" viewBox="0 0 1160 735" role="img" aria-labelledby="title desc">
+<title id="title">Dissolved oxygen by depth on a 2,714 km waterworld</title>
+<desc id="desc">Profiles of the two-column means at five sampled depths. Near the ocean bed, concentrations increase from effectively zero to 5.15 mg/kg as transport connects the surface with deep water.</desc>
+<rect width="1160" height="735" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36.00" y="45.00" text-anchor="start" font-size="30" fill="#132c3d" font-weight="700">Dissolved oxygen by depth and circulation</text>
+<text x="36.00" y="78.00" text-anchor="start" font-size="18" fill="#405e70" font-weight="400">The ocean is 551 km deep. Its surface stays at 275 K in all four cases.</text>
+<text x="36.00" y="106.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Each case starts with zero free oxygen and receives 23,800 kg/s for one million years, with no chemical sinks.</text>
+<rect x="36.00" y="136.00" width="16.00" height="16.00" fill="#4f5098"/>
+<text x="60.00" y="151.00" text-anchor="start" font-size="16" fill="#4f5098" font-weight="700">Vertical mixing alone</text>
+<rect x="305.00" y="136.00" width="16.00" height="16.00" fill="#ad4711"/>
+<text x="329.00" y="151.00" text-anchor="start" font-size="16" fill="#ad4711" font-weight="700">Deep current below 6 km</text>
+<rect x="613.00" y="136.00" width="16.00" height="16.00" fill="#006a72"/>
+<text x="637.00" y="151.00" text-anchor="start" font-size="16" fill="#006a72" font-weight="700">Full-depth current</text>
+<rect x="859.00" y="136.00" width="16.00" height="16.00" fill="#714164"/>
+<text x="883.00" y="151.00" text-anchor="start" font-size="16" fill="#714164" font-weight="700">Full-depth current, 10× flow</text>
+<text x="38.00" y="209.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="700">Depth</text>
+<text x="172.00" y="209.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="700">Dissolved oxygen in mg per kg of water</text>
+<text x="763.00" y="209.00" text-anchor="start" font-size="18" fill="#132c3d" font-weight="700">Oxygen stored in the ocean</text>
+<line x1="174.00" y1="232.00" x2="174.00" y2="613.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="174.00" y="228.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">0</text>
+<line x1="235.00" y1="232.00" x2="235.00" y2="613.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="235.00" y="228.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">1</text>
+<line x1="296.00" y1="232.00" x2="296.00" y2="613.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="296.00" y="228.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">2</text>
+<line x1="357.00" y1="232.00" x2="357.00" y2="613.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="357.00" y="228.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">3</text>
+<line x1="418.00" y1="232.00" x2="418.00" y2="613.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="418.00" y="228.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">4</text>
+<line x1="479.00" y1="232.00" x2="479.00" y2="613.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="479.00" y="228.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">5</text>
+<line x1="540.00" y1="232.00" x2="540.00" y2="613.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="540.00" y="228.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">6</text>
+<line x1="601.00" y1="232.00" x2="601.00" y2="613.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="601.00" y="228.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">7</text>
+<line x1="662.00" y1="232.00" x2="662.00" y2="613.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="662.00" y="228.00" text-anchor="middle" font-size="14" fill="#405e70" font-weight="400">8</text>
+<text x="37.00" y="274.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">Top 100 m</text>
+<rect x="174.00" y="242.00" width="471.72" height="11.00" fill="#4f5098"/>
+<text x="653.72" y="253.00" text-anchor="start" font-size="13" fill="#4f5098" font-weight="700">7.73</text>
+<rect x="174.00" y="257.00" width="448.72" height="11.00" fill="#ad4711"/>
+<text x="630.72" y="268.00" text-anchor="start" font-size="13" fill="#ad4711" font-weight="700">7.36</text>
+<rect x="174.00" y="272.00" width="380.64" height="11.00" fill="#006a72"/>
+<text x="562.64" y="283.00" text-anchor="start" font-size="13" fill="#006a72" font-weight="700">6.24</text>
+<rect x="174.00" y="287.00" width="327.86" height="11.00" fill="#714164"/>
+<text x="509.86" y="298.00" text-anchor="start" font-size="13" fill="#714164" font-weight="700">5.37</text>
+<line x1="38.00" y1="309.00" x2="720.00" y2="309.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="37.00" y="350.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">1 km</text>
+<rect x="174.00" y="318.00" width="397.95" height="11.00" fill="#4f5098"/>
+<text x="579.95" y="329.00" text-anchor="start" font-size="13" fill="#4f5098" font-weight="700">6.52</text>
+<rect x="174.00" y="333.00" width="240.07" height="11.00" fill="#ad4711"/>
+<text x="422.07" y="344.00" text-anchor="start" font-size="13" fill="#ad4711" font-weight="700">3.94</text>
+<rect x="174.00" y="348.00" width="213.51" height="11.00" fill="#006a72"/>
+<text x="395.51" y="359.00" text-anchor="start" font-size="13" fill="#006a72" font-weight="700">3.50</text>
+<rect x="174.00" y="363.00" width="314.45" height="11.00" fill="#714164"/>
+<text x="496.45" y="374.00" text-anchor="start" font-size="13" fill="#714164" font-weight="700">5.15</text>
+<line x1="38.00" y1="385.00" x2="720.00" y2="385.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="37.00" y="426.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">10 km</text>
+<rect x="174.00" y="394.00" width="328.93" height="11.00" fill="#4f5098"/>
+<text x="510.93" y="405.00" text-anchor="start" font-size="13" fill="#4f5098" font-weight="700">5.39</text>
+<rect x="174.00" y="409.00" width="90.48" height="11.00" fill="#ad4711"/>
+<text x="272.48" y="420.00" text-anchor="start" font-size="13" fill="#ad4711" font-weight="700">1.48</text>
+<rect x="174.00" y="424.00" width="202.59" height="11.00" fill="#006a72"/>
+<text x="384.59" y="435.00" text-anchor="start" font-size="13" fill="#006a72" font-weight="700">3.32</text>
+<rect x="174.00" y="439.00" width="314.44" height="11.00" fill="#714164"/>
+<text x="496.44" y="450.00" text-anchor="start" font-size="13" fill="#714164" font-weight="700">5.15</text>
+<line x1="38.00" y1="461.00" x2="720.00" y2="461.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="37.00" y="502.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">100 km</text>
+<rect x="174.00" y="470.00" width="32.15" height="11.00" fill="#4f5098"/>
+<text x="214.15" y="481.00" text-anchor="start" font-size="13" fill="#4f5098" font-weight="700">0.53</text>
+<rect x="174.00" y="485.00" width="75.10" height="11.00" fill="#ad4711"/>
+<text x="257.10" y="496.00" text-anchor="start" font-size="13" fill="#ad4711" font-weight="700">1.23</text>
+<rect x="174.00" y="500.00" width="201.69" height="11.00" fill="#006a72"/>
+<text x="383.69" y="511.00" text-anchor="start" font-size="13" fill="#006a72" font-weight="700">3.31</text>
+<rect x="174.00" y="515.00" width="314.40" height="11.00" fill="#714164"/>
+<text x="496.40" y="526.00" text-anchor="start" font-size="13" fill="#714164" font-weight="700">5.15</text>
+<line x1="38.00" y1="537.00" x2="720.00" y2="537.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="37.00" y="578.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">551 km</text>
+<rect x="174.00" y="546.00" width="0.00" height="11.00" fill="#4f5098"/>
+<text x="182.00" y="557.00" text-anchor="start" font-size="13" fill="#4f5098" font-weight="700">&lt;0.001</text>
+<rect x="174.00" y="561.00" width="75.05" height="11.00" fill="#ad4711"/>
+<text x="257.05" y="572.00" text-anchor="start" font-size="13" fill="#ad4711" font-weight="700">1.23</text>
+<rect x="174.00" y="576.00" width="213.11" height="11.00" fill="#006a72"/>
+<text x="395.11" y="587.00" text-anchor="start" font-size="13" fill="#006a72" font-weight="700">3.49</text>
+<rect x="174.00" y="591.00" width="314.25" height="11.00" fill="#714164"/>
+<text x="496.25" y="602.00" text-anchor="start" font-size="13" fill="#714164" font-weight="700">5.15</text>
+<rect x="748.00" y="228.00" width="377.00" height="390.00" fill="#eff6f7"/>
+<text x="768.00" y="256.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Share of supplied O₂ (scale 0–35%)</text>
+<text x="768.00" y="293.00" text-anchor="start" font-size="15" fill="#4f5098" font-weight="700">Vertical mixing alone</text>
+<rect x="768.00" y="305.00" width="249.00" height="15.00" fill="#dce7eb"/>
+<rect x="768.00" y="305.00" width="24.21" height="15.00" fill="#4f5098"/>
+<text x="1103.00" y="319.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">3.4%</text>
+<text x="768.00" y="360.00" text-anchor="start" font-size="15" fill="#ad4711" font-weight="700">Deep current below 6 km</text>
+<rect x="768.00" y="372.00" width="249.00" height="15.00" fill="#dce7eb"/>
+<rect x="768.00" y="372.00" width="55.78" height="15.00" fill="#ad4711"/>
+<text x="1103.00" y="386.00" text-anchor="end" font-size="17" fill="#ad4711" font-weight="700">7.8%</text>
+<text x="768.00" y="427.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">Full-depth current</text>
+<rect x="768.00" y="439.00" width="249.00" height="15.00" fill="#dce7eb"/>
+<rect x="768.00" y="439.00" width="150.41" height="15.00" fill="#006a72"/>
+<text x="1103.00" y="453.00" text-anchor="end" font-size="17" fill="#006a72" font-weight="700">21.1%</text>
+<text x="768.00" y="494.00" text-anchor="start" font-size="15" fill="#714164" font-weight="700">Full-depth current, 10× flow</text>
+<rect x="768.00" y="506.00" width="249.00" height="15.00" fill="#dce7eb"/>
+<rect x="768.00" y="506.00" width="227.95" height="15.00" fill="#714164"/>
+<text x="1103.00" y="520.00" text-anchor="end" font-size="17" fill="#714164" font-weight="700">32.0%</text>
+<text x="768.00" y="563.00" text-anchor="start" font-size="15" fill="#405e70" font-weight="400">Both slower currents move one ocean</text>
+<text x="768.00" y="585.00" text-anchor="start" font-size="15" fill="#405e70" font-weight="400">mass in a million years. Only one</text>
+<text x="768.00" y="607.00" text-anchor="start" font-size="15" fill="#405e70" font-weight="400">connects surface water to the bottom.</text>
+<line x1="35.00" y1="640.00" x2="1125.00" y2="640.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="674.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">The bars show the mean of two water columns at each sampled depth. Vertical mixing acts in every case.</text>
+<text x="36.00" y="702.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">The currents and the supply rate are prescribed. Which flow develops on a real world remains open.</text>
+</g></svg>

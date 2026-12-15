@@ -94,10 +94,13 @@ escaping gas and the reactions that consume oxygen.
 On the 2,714 km world the upper 100 m in isolation could contain
 8.02 mg of O₂ per kilogram under a million years of the assumed supply.
 At that supply, mixing all the liquid gives 5.35 mg/kg
-and more than 3,300 times the dissolved mass. The proposed
-[comparison of surface exchange and mixing](waterworld_ventilation.md)
-would track how rapidly oxygen crosses the surface and how much
-reaches deeper water under different heating and wind stresses.
+and more than 3,300 times the dissolved mass. In [tests with finite
+exchange](waterworld_oxygen_depth.md), the concentration just above
+the ice after a million years rose from below 0.001 mg/kg with
+vertical mixing alone to 3.49 mg/kg when a current exchanged one
+ocean mass through the surface layer over that time. At that
+turnover rate, matching final oxygen pressure across all 15 sizes
+at 8,000 Pa narrowed the range at the ice to 2.88–2.94 mg/kg.
 
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact
