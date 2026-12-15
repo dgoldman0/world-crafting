@@ -73,8 +73,15 @@ oxygen remains in water at the original sonic radius. The wind
 needs 22.57 W/m² after crediting ultraviolet absorption. Estimated
 absorption from the Sun and lower gas rises from 18.57 to 25.38 W/m²
 when the lower boundary radiates at 275 K in place of 213 K.
-The actual spectrum from below and survival of the fragments remain
-uncertain.
+When [saturated steam absorbs radiation from below](steam_size.md),
+the generous heating estimate falls to 20.68 W/m². At the published
+gravity of 1.48 m/s², equivalent to a radius of 2,686 km, the
+same calculation approaches balance if every fragment from below
+reaches the wind. Along the mean upward flow the median trip
+takes 72–98 years.
+If all the products formed below return to water there, a shortfall
+appears even at 2,547 km radius. The minimum size thus depends on
+how rapidly the products mix upwards and how soon they recombine.
 
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact

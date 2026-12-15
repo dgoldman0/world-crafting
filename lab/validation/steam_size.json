@@ -1,0 +1,3457 @@
+{
+ "date": "2026-12-15",
+ "title": "Power for steady loss of a 40% water inventory in a billion years",
+ "archive": "steam_size_20261215_Nz8y0HbC",
+ "parent": "8ec03658491f67f60e7d7b93c54ef783a2925807",
+ "prior_sha256": {
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/core.py": "f6871e1b9f3b22337cc3ebafa1bec98046c9eaabe85cee89803dd393daa9391f",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/extended.py": "35e8804f50c058e9aa54c53832b677491a47b2e327b6004c833b21de2a8824f9",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/inputs.json": "441260dd0ffa988b66159a57d8eb4c757b7fb457ea86e596cc48938ca75be1df",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/extended.json": "5a9081aa0b3d259bd9ea88613cf26e8d8d92dcc14401854b97bef4b0d43a9625",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/drag.json": "990eeb0ed7240dbd7cea3a7542b2f7eff14b0101231e8905299fd3c3b3353068",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/source.json": "1b8a0b25da5ba723ec5e731727f5f2ee34ba5f912503214c1e3b76d135e50e0f",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/light.json": "92f83c1d18ca46fd9ff05c6f3e29f3e239c672d3531c128a7c8f89b5ac892e43",
+  "agents/steam_heat_balance_20261214_sWiWKf32/profiles.py": "69102262eca901191dd99aba6eb7adfde75e5702d597cb18ecb60e88d2f31589",
+  "agents/steam_heat_balance_20261214_sWiWKf32/infra.py": "700360a2384f3e6eaea22ef86d1218352a29dd6770a35cd90ab0c50c796e4869",
+  "agents/steam_heat_balance_20261214_sWiWKf32/together.py": "afbc12b357d0cab4f05a2b386a401e0756aadf28e45495aef9a812b2b23f413e",
+  "agents/steam_heat_balance_20261214_sWiWKf32/inputs.json": "8bf75ffc0d6f817c4f0f7e06e8ef41fdd953053f739111fb1efac60da43bac12",
+  "agents/steam_heat_balance_20261214_sWiWKf32/quality.json": "65182054e61d20834e0ce13994bcf5d009c23cd32596a296257f7c4d5b2ec2d0",
+  "agents/steam_hydrogen_20261213_kMajXY7c/chem.py": "c6db20a7b99713667d736bc8073cd3cd66c6c38150d05416a056233b21303261",
+  "agents/steam_hydrogen_20261213_kMajXY7c/absorbers.py": "54f961f58127a9161f7a55c38146a0fb2993cc25a7ab155dccaf179267c7e1af",
+  "agents/steam_hydrogen_20261213_kMajXY7c/photons.json": "ffed8779e6ed05b1b398a6b73a6a280d45573a539054343a5a44a5f2d5af8893",
+  "agents/steam_hydrogen_20261213_kMajXY7c/drag.json": "58daa4384fff216ef71b65d8a458c289ef7031eee01966c86e9cb00aeffd649e",
+  "agents/steam_hydrogen_20261213_kMajXY7c/context.json": "bd198546d6733f46a0aa0b1c44dd62d604ebc6996d57622c7967a8981ea2746b",
+  "agents/steam_hydrogen_20261213_kMajXY7c/solar.csv": "f19365593172ee2907ebff87cb8716969bed9bc8541f4e2ea837885c8ba7a114",
+  "agents/steam_hydrogen_20261213_kMajXY7c/OH_0.1nm.txt": "ed5307281ba13325423107536fbf6cbfc8189c864a0ea311137c3a3effd5b90d",
+  "agents/steam_hydrogen_20261213_kMajXY7c/oh_solar.csv": "287d07ff3e84730cabacdeeacfa8a0427707c909ea19ccbf9699646d9366528e",
+  "agents/steam_hydrogen_20261213_kMajXY7c/secondary.json": "278ee15275c5672e031455138cf46f9f3a5d22fccbd362684fe2ba775c938746",
+  "agents/steam_hydrogen_20261213_kMajXY7c/secondary.py": "9abe02ba99a1fe56ab440d26cc60dd94f1ccfb850d325e4ca8e26fa3b0559b56",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/inputs.json": "500e3d232fd01e7267a6a7f68083db079b171c6187dfbb6155cd7485f5b1a4f4",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/trial.json": "0bc5b5a0ab63dbbdb4c7b245be772e30daf30dfd72e5e6efb2aa0a43ed40b1ba",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/trial.py": "778783f31d98f75508febf33c9cb36b86264fd1fef0e9293ae7359b048258ec8",
+  "agents/steam_hydrogen_20261213_kMajXY7c/repo/H2O_prescriptions.txt": "d4dedbfc2e759ca97a0c91cae5d4d7aed40a2f1b3c7870f2d9c1efed7e0cb859",
+  "agents/steam_density_20261213_0GnmWWED/balance.json": "364f7910b41271312b44afc4fb5b2cbb028aad282f4dfb099a10762268a520ed",
+  "agents/steam_density_20261213_0GnmWWED/profiles3.json": "6a5759ccc72fd1152c47a5fe93774c2a8c650f5dc6f44ff717807becb31f7aa3",
+  "agents/steam_heating_20261213_z544r7Yp/balance.json": "200dbf0c13e76f778ea49c86f8853da7467295d78137c8311a4c83eff48be42b",
+  "agents/steam_heating_20261213_z544r7Yp/base.py": "acb84ebe202070dd9ca32bfd376c9f2c6a0fc357064f909bf87cfb08cc032af8",
+  "agents/steam_heating_20261213_z544r7Yp/oxygen.csv": "6ed9adf9c09b35ce0d82fac49536640bc4b998326b67c2f636a56ad448587e12",
+  "agents/steam_heating_20261213_z544r7Yp/primary.json": "66ba0d8f89a852493cb9bcec71ffcc9a54257fedb33a24ef0c85f1cfe88ae523",
+  "agents/steam_heating_20261213_z544r7Yp/setup.json": "43e5910f3bbac05c08d8b4c2ae6243ca6b23d25c8f32596aec640024b6ed978a",
+  "agents/steam_heating_20261213_z544r7Yp/transfer.py": "49034ddc9ea652b8dc979251ca5ca7c935b5e90b3316f7eaba6804a12de6a8b2",
+  "agents/steam_molecules_20261213_RiSZWzdE/analysis.json": "96337fe905b8af637346c8ac25795d30c3f9121090f9e4fb918d3a17f1b82bc9",
+  "agents/steam_molecules_20261213_RiSZWzdE/manifest.json": "34d440293fb9d82953ab5ae611d6327c15690fa0b4fccf1eebfc61c9f9862743",
+  "agents/steam_molecules_20261213_RiSZWzdE/sun.csv": "b8d4c80c65ba6433190e3df511e836a125b91ada373b825ee45b6db83f53676b",
+  "agents/steam_wind_20261213_ORt84bNq/input.json": "ec830c4a291c9a7a2aef3d92617334b64dd06d729394c9827279cb752b2fe0ae",
+  "agents/steam_wind_20261213_ORt84bNq/wind.json": "7cb8a7127f0c279740cad94c97d5be4769383908e7c7969de70dd43a2b8e6ed0",
+  "agents/steam_density_20261213_0GnmWWED/geometry.py": "fb357b72a9ecb603d1aa9fc84e7956455c8c874a4745d910a55c02c612698133",
+  "agents/steam_density_20261213_0GnmWWED/contours.json": "d126a781376c66f2bb9f4e931d6faa64b2120f168025d66c923be5d4eb8dbd24",
+  "agents/steam_molecules_20261213_RiSZWzdE/light.json": "956386ca512243b6efc0ec9bcf4ac461ce2a6f6c154ef649b8cf73e75f109a2e",
+  "agents/steam_heating_20261213_z544r7Yp/spectrum.py": "d5ae32173c41cfc8abfb9c957ad5869a21e6d5e4dc47923adcea84036dc48264",
+  "agents/steam_heating_20261213_z544r7Yp/thermal_ir.py": "6b0cdae4e4f509060b01f03d0918766436dafa05614f1731e24bba9e5846b9ab",
+  "agents/steam_heating_20261213_z544r7Yp/wings.py": "c69446e736544ea9cdc106191c2b58f976f148e9a559a1d69a8fea953ba33730",
+  "agents/steam_heating_20261213_z544r7Yp/wings.json": "c447b7e01a34f4ef0685d5005bda9b2b327fd38b31003cb79b077b98c3065949",
+  "agents/steam_heating_20261213_z544r7Yp/infrared.json": "26cc07f542a060a50a64a7522982972a535dccdcd83c4e03e1e9089cd4b0039b",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/products.json": "1af1f335305d74b18ffb8e9201773aa18d01921b9774b8b0fb086db99bb6aa85",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/core.py": "fb7eecc48977d716a46d6cec37109a27ccf3f11bf1222eaff34d448230f406ae",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/mixture.py": "7d38a5673f9a2421e2dd740889be45f90932abc7368570f03cdc59845d86d3a5",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/thermal.py": "fe30c96cbb1e5aa849a364c3e5c7d1f9fb159ea1a443b24fd597560cd941fb51",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/series.py": "531810520af119b6b6f145a2ff776198c2da8d59b6462dedece53fa981ade347",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/wingtest.py": "89384982e9c7649ea82bd99d305e065ecacf1c83dfc602d62ed632e99866e5a7",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/pressure.py": "12442fa3805049946bc12806d486b389781d9be101cd2af6d2744cff34c72567",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/sieve.py": "2940ef8a471f9da6bf99b458cca22ee6839e9e5efccf9d0f427df18842f78339",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/inputs.json": "90bde7558cf4459a5c6caa7d742a1acc396081b4178c55e3521b7c65a6d96203",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/refine.json": "646067e047865a1061088690eb510122c4fd76c8e885274f3b689f0d534ff16e",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/depth.json": "91a40ea5d3aa7b5ebcbfb5e41cd0ab9af63c00b741128d4f99faea6fb2d12895",
+  "agents/steam_mixed_escape_20261214_Dqc4qIMo/pressure.json": "cd56cf8e9598d6c5d74399976d1573d39f70141cd8a12d9f7086f26c245c5dfb"
+ },
+ "lab_sha256": {
+  "lab/validation/steam_cold_hydrogen.json": "e9e3c6f95610bd09ceecf0e878d0b3e3700dd4109f483b139975c90e8119233c",
+  "lab/validation/steam_heat_balance.json": "c6ef5bc57708dfb19929e5f29cd774b80c3064f5ec281184fb27c8d2bde931ec",
+  "lab/validation/steam_hydrogen.json": "a1911fbb7dd42fff4390bcc47f1e178dec91c0f186f0b817b8ce64582c7e056c",
+  "lab/validation/steam_freezing.json": "f7685474abc5849452abb19960fd52f20f72280f1c8da3d7caea33d59b20b248",
+  "python/atmosphere/waterworlds/body.py": "c6ded8aaaf425be9f572d2c7d4b50da754029ffeb2a955ea7af28130a225619c",
+  "python/atmosphere/waterworlds/steam.py": "b3fdfa418aa525923946da63e340778b26041cd5a63ce28f1b453284afdecc44",
+  "python/atmosphere/waterworlds/escape.py": "bdc1d0ac906466201eab9fe558cbf1bdb9f20418017769bf5c6d535008cd96d9",
+  "python/atmosphere/waterworlds/balance.py": "07850bef1857435830437d6aba393c5a9239fadd9669ca67f04d036da35f94c6",
+  "python/atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+  "python/shared/constants.py": "0368e82a587d94ac1828a36f1a4c7f97d72f3803c531174c14f3fa1d2875d2c5",
+  "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6",
+  "lab/validation/steam_cooling.json": "d863fb4b2b5efcd3638be74a475d4fef2a029f3d4f59d9ffff9865dfcaead43a",
+  "lab/validation/steam_heating.json": "7d89c905dcc7239c416d924d7d4695a43a99bdf5cf19427f597ec52a6ee1ad2b",
+  "lab/validation/steam_mixed_escape.json": "7ba2e57f4dd81a3034e450d6d4ab21e61c83d97815735f20776ba1f5273795be"
+ },
+ "checkout": "ad5d5371d8f7d4b3db4fa2bdfe6e0e28462f9164",
+ "folders": {
+  "density": "steam_density_20261213_0GnmWWED",
+  "wind": "steam_wind_20261213_ORt84bNq",
+  "molecules": "steam_molecules_20261213_RiSZWzdE",
+  "heating": "steam_heating_20261213_z544r7Yp",
+  "hydrogen": "steam_hydrogen_20261213_kMajXY7c",
+  "freezing": "steam_freezing_20261214_QmoozQyu/v2",
+  "cold": "steam_cold_hydrogen_20261214_m1ALX8B4",
+  "infra": "steam_heat_balance_20261214_sWiWKf32",
+  "mixed": "steam_mixed_escape_20261214_Dqc4qIMo"
+ },
+ "radiation": {
+  "HITRAN": "3242a9e09b6a35c4487347a463cc2fbec138bbffdba0903ab68c30e49b202d84",
+  "HITEMP": "fe9083bfba0e94a7ea5059fbb46b90c60848f8eb8a8672b3746d120280b36419",
+  "TIPS": {
+   "1": "3d6812b28d411597564006e8c51dd3e3b0bf4f5a47c8c055d1ed25cbff9375a2",
+   "2": "08efeff76e4b1d8adab23f1c6a38331aeb3462d6cac806383dbd42979a7383d5",
+   "3": "99c9f4d901ca95a5510fd5f21e3b4e294d14aeabe51dcb6c4bd9f4991234c9ad",
+   "4": "1de5c3a00b51323f6d101dc70c92543be5e205a2a08991b051c7e8e4225d7a04",
+   "5": "14c3947f11224894a1155027555e79a3e491e24e95d3641da25351cee1d0ba7d",
+   "6": "6b395529aa081598de1ec582b1f4bfd259aab5d2027e82912ea14c3deae90444",
+   "129": "e1a8849f275ee060581749b76abbd84c0b6709fb7e84d9f67f83fc733fc06fb7"
+  },
+  "HITEMP_lines": 6617956,
+  "bending_collision_m3_s": 5.49e-17,
+  "rate_reference": "https://arxiv.org/abs/2404.02604"
+ },
+ "spectra": {
+  "water": {
+   "article": "https://arxiv.org/abs/2004.04185",
+   "blobs": {
+    "H2O_prescriptions.txt": "0ac036c3c715520be4b02ff741fcabb1a2a85e92",
+    "LICENSE": "b9d3ea7409e98a7316c3a984a1b8c03069da385d",
+    "README.md": "7db6c659615eb869175e0ec59614eaaa7d073e3b"
+   },
+   "licence": "MIT, copyright 2020 sukritranjan. Credit to Ranjan, Schwieterman, Harman et al. 2020. Original download and licence in the external archive.",
+   "sha256": {
+    "H2O_prescriptions.txt": "d4dedbfc2e759ca97a0c91cae5d4d7aed40a2f1b3c7870f2d9c1efed7e0cb859",
+    "LICENSE": "31397dbcf11aa4f9334e075c83695675c2ffb3e1795a96869da9b97a5b05e537",
+    "README.md": "b08c24094c84dd85d1fd3592667d76a525337311f6a52f3ca06f530c0c4bd70b"
+   },
+   "url": "https://github.com/sukritranjan/ranjanschwietermanharman2020/tree/8b3b2d706fff4279a5a467e413b68eb311167c7f"
+  },
+  "sun": {
+   "bytes": 1183716,
+   "credit": "Whole Heliosphere Interval 2008 reference solar spectral irradiance, 0.1-2400 nm, version 2 (Woods et al. 2009, Geophys. Res. Lett. 36, L01101), from TIMED SEE, SORCE and a rocket prototype of SDO EVE, as served by LASP LISIRD. Near solar minimum; cite the data paper for any use.",
+   "name": "whi2008_ref_solar_irradiance_ver2.dat",
+   "sha256": "270869df7761805c451c0be7927cb9d06f88745fa6beab55b1bf929f6f2110ed",
+   "url": "https://lasp.colorado.edu/lisird/resources/whi_ref_spectra/data/ref_solar_irradiance_whi-2008_ver2.dat"
+  },
+  "sun_file": "f19365593172ee2907ebff87cb8716969bed9bc8541f4e2ea837885c8ba7a114",
+  "references": {
+   "chemistry": "https://atct.anl.gov/Thermochemical%20Data/version%201.228/index.php",
+   "fractionation": "https://arxiv.org/abs/1411.7412",
+   "limits": "https://arxiv.org/abs/2402.06933",
+   "water_atmospheres": "https://arxiv.org/abs/1912.07027"
+  },
+  "mass_unit": "Atomic masses from ATcT v1.228 using H 1.007940 and O 15.99940 in the 18.01528 molecular mass, normalized to the lab molecule."
+ },
+ "pressure_cut_Pa": 0.01,
+ "world_reference": {
+  "g": 1.5,
+  "k": 275.0,
+  "earth_masses": 0.027717398377597686,
+  "radius_m": 2713935.3024537438,
+  "gm": 11048167238857.041,
+  "limit_kg_s": 2098169.357978992,
+  "j_kg_m2_s": 2.266896519215241e-08,
+  "reference": {
+   "au": 1.0276103496231834,
+   "emitted_w_m2": 261.03285068953784,
+   "sw_factor": 1.0132383052114846,
+   "escape_w_m2": 0.14887162289143277,
+   "real_density_au": 1.0276122164205421,
+   "delta_flux_fraction": -3.633268723768346e-06
+  }
+ },
+ "status": "Conditional integrated budgets for imposed 1 Pa winds. A positive gap indicates insufficient heating in this account. An allowance above demand leaves the flow unverified.",
+ "definitions": {
+  "units": "W/m² of ocean for energies per unit time and area. Radius in metres, g in m/s², temperature in kelvin, masses in Earth masses, rate in kg/s. Positive gap means missing heat.",
+  "size": "Fixed stellar flux. Grid comparisons use the 66-shell grid with 288 chemistry shells, 32 lower layers and 275 K. Brackets give adjacent samples with opposite signs in that calculation only.",
+  "wind": "Same profile, chemistry, formation energies and spectrum definitions as steam_mixed_escape.json. Delivery scales the products and energy reaching the base from below. Cutoff and reported denote two published water absorption prescriptions.",
+  "sources": "Low, upper and OH are primary counts below, primary counts above and secondary counts per supplied molecule. Low energy is before multiplying by delivery. Required includes emission in both directions plus the UV budget once.",
+  "tests": "Depth counts saturated layers. Screen credits emerging thermal power using warmer slab faces and optimistic line absorption. Cooler_faces changes the emitting edge. Base and ocean give uniform brightness controls. Available adds solar line absorption and omitted allowance to screen. Transmitted_extra is the share of the difference between the controls.",
+  "transit": "For each reaction profile, vectors are 10th, 50th and 90th percentiles by primary reaction count or the e-folding times for those delivery fractions. Assumes transport at the net spherical mass flux."
+ },
+ "sources": [
+  "https://arxiv.org/pdf/1906.10561",
+  "https://hitran.org/docs/definitions-and-units/",
+  "https://arxiv.org/abs/2004.04185"
+ ],
+ "prior_paths": "Near-freezing inputs under v2/ on GEEKOM are at the study root locally.",
+ "execution": {
+  "machine": "geekom",
+  "workers": 1,
+  "versions": {
+   "python": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ]",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1"
+  },
+  "jobs": {
+   "reference": {
+    "stage": "first",
+    "command": [
+     "wind.py",
+     "1.5",
+     "275",
+     "1",
+     "96",
+     "1",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 100,
+    "status": 0,
+    "wall_s": 35.61,
+    "peak_KiB": 1715348
+   },
+   "atPaper": {
+    "stage": "first",
+    "command": [
+     "wind.py",
+     "1.48",
+     "275",
+     "1",
+     "48",
+     "1",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 80,
+    "status": 0,
+    "wall_s": 11.41,
+    "peak_KiB": 872660
+   },
+   "below": {
+    "stage": "first",
+    "command": [
+     "wind.py",
+     "1.4",
+     "275",
+     "1",
+     "48",
+     "1",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 80,
+    "status": 0,
+    "wall_s": 11.83,
+    "peak_KiB": 969848
+   },
+   "above": {
+    "stage": "first",
+    "command": [
+     "wind.py",
+     "1.6",
+     "275",
+     "1",
+     "48",
+     "1",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 80,
+    "status": 0,
+    "wall_s": 10.61,
+    "peak_KiB": 784912
+   },
+   "screen": {
+    "stage": "second",
+    "command": [
+     "passage.py",
+     "1.5",
+     "275",
+     "1",
+     "reference,32,1,1e-6",
+     "atPaper,32,1,1e-6",
+     "below,32,1,1e-6",
+     "above,32,1,1e-6",
+     "reference,64,2,1e-7"
+    ],
+    "limit_s": 95,
+    "status": 0,
+    "wall_s": 21.42,
+    "peak_KiB": 521096
+   },
+   "exact": {
+    "stage": "second",
+    "command": [
+     "wind.py",
+     "1.48",
+     "275",
+     "1",
+     "96",
+     "1",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 100,
+    "status": 0,
+    "wall_s": 32.0,
+    "peak_KiB": 1749580
+   },
+   "near": {
+    "stage": "second",
+    "command": [
+     "wind.py",
+     "1.49",
+     "275",
+     "1",
+     "96",
+     "1",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 100,
+    "status": 0,
+    "wall_s": 32.34,
+    "peak_KiB": 1738032
+   },
+   "tight": {
+    "stage": "third",
+    "command": [
+     "focus.py",
+     "1.48",
+     "275",
+     "1",
+     "66",
+     "1",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 17.72,
+    "peak_KiB": 1163240
+   },
+   "dense": {
+    "stage": "third",
+    "command": [
+     "focus.py",
+     "1.48",
+     "275",
+     "1",
+     "98",
+     "1",
+     "576",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 145,
+    "status": 0,
+    "wall_s": 42.95,
+    "peak_KiB": 1829940
+   },
+   "half": {
+    "stage": "third",
+    "command": [
+     "focus.py",
+     "1.4",
+     "275",
+     "1",
+     "66",
+     "0.5",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 15.98,
+    "peak_KiB": 1241796
+   },
+   "none": {
+    "stage": "third",
+    "command": [
+     "focus.py",
+     "1.4",
+     "275",
+     "1",
+     "66",
+     "0",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 17.15,
+    "peak_KiB": 1218344
+   },
+   "modest": {
+    "stage": "third",
+    "command": [
+     "focus.py",
+     "1.48",
+     "275",
+     "1",
+     "66",
+     "0.5",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 16.33,
+    "peak_KiB": 1112628
+   },
+   "cut": {
+    "stage": "third",
+    "command": [
+     "passage.py",
+     "1.5",
+     "275",
+     "1",
+     "near,32,1,1e-6",
+     "exact,32,1,1e-6",
+     "tight,32,1,1e-6",
+     "half,32,1,1e-6",
+     "none,32,1,1e-6",
+     "modest,32,1,1e-6",
+     "dense,64,2,1e-7"
+    ],
+    "limit_s": 95,
+    "status": 0,
+    "wall_s": 25.36,
+    "peak_KiB": 525168
+   },
+   "small": {
+    "stage": "fourth",
+    "command": [
+     "focus.py",
+     "1.36",
+     "275",
+     "1",
+     "66",
+     "0",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 16.78,
+    "peak_KiB": 1333576
+   },
+   "low": {
+    "stage": "fourth",
+    "command": [
+     "focus.py",
+     "1.38",
+     "275",
+     "1",
+     "66",
+     "0",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 16.7,
+    "peak_KiB": 1285660
+   },
+   "mid": {
+    "stage": "fourth",
+    "command": [
+     "focus.py",
+     "1.43",
+     "275",
+     "1",
+     "66",
+     "0.5",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 16.37,
+    "peak_KiB": 1173760
+   },
+   "high": {
+    "stage": "fourth",
+    "command": [
+     "focus.py",
+     "1.45",
+     "275",
+     "1",
+     "66",
+     "0.5",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 15.87,
+    "peak_KiB": 1160304
+   },
+   "light": {
+    "stage": "fourth",
+    "command": [
+     "focus.py",
+     "1.47",
+     "275",
+     "1",
+     "66",
+     "1",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 17.1,
+    "peak_KiB": 1187348
+   },
+   "heavy": {
+    "stage": "fourth",
+    "command": [
+     "focus.py",
+     "1.49",
+     "275",
+     "1",
+     "66",
+     "1",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 17.15,
+    "peak_KiB": 1165172
+   },
+   "triple": {
+    "stage": "fourth",
+    "command": [
+     "focus.py",
+     "1.48",
+     "273.16",
+     "1",
+     "66",
+     "1",
+     "288",
+     "quick",
+     "cutoff"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 17.35,
+    "peak_KiB": 1164448
+   },
+   "other": {
+    "stage": "fourth",
+    "command": [
+     "focus.py",
+     "1.48",
+     "275",
+     "1",
+     "66",
+     "1",
+     "288",
+     "quick",
+     "reported"
+    ],
+    "limit_s": 88,
+    "status": 0,
+    "wall_s": 16.77,
+    "peak_KiB": 1155296
+   },
+   "cross": {
+    "stage": "fourth",
+    "command": [
+     "passage.py",
+     "1.5",
+     "275",
+     "1",
+     "small,32,1,1e-6",
+     "low,32,1,1e-6",
+     "mid,32,1,1e-6",
+     "high,32,1,1e-6",
+     "light,32,1,1e-6",
+     "heavy,32,1,1e-6",
+     "triple,32,1,1e-6",
+     "other,32,1,1e-6",
+     "dense,32,1,1e-6",
+     "tight,64,2,1e-7"
+    ],
+    "limit_s": 130,
+    "status": 0,
+    "wall_s": 31.28,
+    "peak_KiB": 524980
+   },
+   "times": {
+    "stage": "fifth",
+    "command": [
+     "transit.py",
+     "1.48",
+     "275",
+     "1"
+    ],
+    "limit_s": 45,
+    "status": 0,
+    "wall_s": 0.95,
+    "peak_KiB": 186304
+   }
+  },
+  "wall_s": 457.03
+ },
+ "archive_sha256": {
+  "above.end": "9578754779fdb0c543e3c8a74b373a32cb8899ce8d7af7c4d1a7801c1438799c",
+  "above.json": "4d698686643eaf14cf1b0f6e1f86e33a9ce173d5d6c4e95a353f0f99b69e8054",
+  "above.log": "eafba756faa456f406cbe123e8af1be4807dfac8dca77cf37e541c902a7a0172",
+  "above.npz": "7bcd0b084eaff907712183821a746209a5dccc3fc16226e1a4582d20907d8f4f",
+  "above.out": "3f7aef5a94a4d5ffdf87f232fc9e01e180918f8f83ed537f12a5d0db394baf20",
+  "above.resource": "f47d5f2edf4af538fd89cbd8550821e6a98ed8d2923ac7da441e9480ccc55673",
+  "above.sent": "e7cb675d215efbbc987726618b8107bcac4a35c9170004fddb4b983b7fffb75d",
+  "above.start": "2d1506eea57467ca0e4c0ca1f2df4ee55b55cfa0beaf01dbc6916a5f96ffbbb0",
+  "above.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "atPaper.end": "5c15e009e3aa451f4776da0996ba3c46145b6db9e5956abe581ea0b4b784eda6",
+  "atPaper.json": "e1fdc5da3a66390a30e384cda184a63c3ab7f371e04b6186d8aba197275f85e7",
+  "atPaper.log": "c7c8dcb89c6ae0f9ade36714d111ca1f41eff5b1c0570b3ec8811518dba60e08",
+  "atPaper.npz": "1a4fae8950767a46d65335727c772579406a900d4e3cd200a43ee13aaf97ac4a",
+  "atPaper.out": "a6e0a3e02fa2e7239667a72f6c8c18a763bd50f4e52ad80272e279c08412cc75",
+  "atPaper.resource": "542fd37ac2985852b1e8215e6d5b7da78666f36404e02118854b4c4460e587d3",
+  "atPaper.sent": "e7cb675d215efbbc987726618b8107bcac4a35c9170004fddb4b983b7fffb75d",
+  "atPaper.start": "743be1a74aaf4f118197b5ccd3d2a3e1f6c181db5ec61e2ae06fb1b56c8ca369",
+  "atPaper.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "below.end": "a300bc0bb421d59c4b7654875d014ce05eab0a32cd1a23dfdfee9dbbbbe38ce1",
+  "below.json": "bbe7e4c0d7e973d05c8103ff9e5e7d1ee64ad890a3ac89e8458eccecd07606f1",
+  "below.log": "d5ab722645b864febc331e47930922e5753545a80c3e529beb5b8192a10e849f",
+  "below.npz": "3818bf2dff336033824638084d79043168b5b2fb43df4e0dc0bf09c92b7a3312",
+  "below.out": "df050979084d476b55193b97ce05a373c92de1077239f523e88841078671ef3f",
+  "below.resource": "a80263f397a0ff7af40260336336125197d7c7e41df26d401337f6c4fa77b982",
+  "below.sent": "e7cb675d215efbbc987726618b8107bcac4a35c9170004fddb4b983b7fffb75d",
+  "below.start": "1141aca1a70945dd8dc0e83a46d41e4068b9f7f58d57be59b5a6f217153f4de2",
+  "below.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "core.py": "be97f6a6e125a4481d5103b0b0a14c8e3a15da1f8279c576c2c80c59ed9bcf67",
+  "cross.end": "308807dabcda6a89e7082f47f915b2292723f3011b5a457546557d77b53bed24",
+  "cross.json": "2d97e427e5403b9172740a4a13753bbe75671b0f76f27c4511542ea7b7fba2ae",
+  "cross.log": "999f04405c637b9f382d637bbc479339c33139ca693bb965a50320e90bfba6bd",
+  "cross.out": "3cd8fd2c0ede7cfbd35a90f1352bf8282abc0f3767ae32cc07bb61b1dfa6f208",
+  "cross.resource": "3b7e62b460d3bdca3e2ce0c46227c1ebd523b1aa37eec9fabd69a2fec79ef1c9",
+  "cross.sent": "82a7a9290252c5eed9894c9a126ef6c5d58c8297c09b4058436fc8fd47c411b5",
+  "cross.start": "6e502c81ed7bc7a72ee7443fe7395de61d666ad5cc524c6512863be950e1d6b5",
+  "cross.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "cut.end": "bb72be732ed61bda0fc67fe560b898c6b8d179003baf7683b26dfc1409cdf00d",
+  "cut.json": "879c77d76cdd7055986b9e6532826a75b06eb53783c56ec216d92f783ae58aeb",
+  "cut.log": "61543e559d4bc9944c3fae9a03904edb44263f6d9dcfe6329a90c2a8cd597166",
+  "cut.out": "7fd57c47b1a472b26e612c6a30efc41963c83ac145222e52a1ce387519e7d7c7",
+  "cut.resource": "b30a49f8ef0a5a3cba08c12f135699a54749050070907e85eac2c3efea2015d0",
+  "cut.sent": "84d81726072c089001340566151a26ebe1c37e6f69bc4c4064b4d834c859f2b5",
+  "cut.start": "6236c7de1cbebe6f1985d6ff006f1c1c0b376be33cb0527ca9b42d49e664516e",
+  "cut.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "dense.end": "2e68a5fbc9b7dcb93432943d71b129f944f0dd3d13ad897138b5e3fe0e4de46e",
+  "dense.json": "63b7f8bcbee44c4b65cbe974edc5930e29cb251265db16c5d182828c168ea613",
+  "dense.log": "6d496dcedd26ce12b2b3dd752c360e8d64048387bb89ba96b30aa08ba096b1b3",
+  "dense.npz": "2c7e3cbb27546322d636244b97b11f425e96ce10dd932b3292e72534574587c5",
+  "dense.out": "c0f927606e80ad2b9382a5379aa0465b6fd0f30800897b0e6f4206fa165b9bec",
+  "dense.resource": "3f1abcf75d2cf9a19823d13196774bad271c04c3983ae5c1fb3a6ef8c8e8a032",
+  "dense.sent": "84d81726072c089001340566151a26ebe1c37e6f69bc4c4064b4d834c859f2b5",
+  "dense.start": "a1695db93064fc38aa35c13ee4213622d99cd5bbd374ed405070fa10c33f0415",
+  "dense.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "draw.py": "7185efa6c9e59510195b30d6e111e529140a140f7a9756ce0726830bedc819c9",
+  "exact.end": "1e67d5a5f9df303bd351ef59aa7e723cc05530c5cdceeffd6466815bc1257b9b",
+  "exact.json": "34955091a3e2b0b3a969009cb990bc43ed25188a83c6df5662f4f03ca29dd36c",
+  "exact.log": "d33cb40b6d9423e99ff88899593f88c39b10794552627c1dc88951c24e2bfe10",
+  "exact.npz": "bf38b06402ec99b117fb50f64328d9e5eb42a4d179828ca2f968de3c42b9e0f8",
+  "exact.out": "bed2fe19f75da8de215adf1194d811a901afa140279c5cd670fec1cc68737e84",
+  "exact.resource": "ef5286b903b8780ba91224bcd91b63dc54645ac2ea8f3867bf3f9fe840b80d95",
+  "exact.sent": "e62ab0efa1a377d1077186d5226e024fc030afc0f370568b674e21424ae0626d",
+  "exact.start": "52acbef014a21bb146a38178a6a38ce9a60bc09629c4f1dbc92650f62c999341",
+  "exact.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "fifth.sh": "f126e7e1d68a910665a6893e8b63ef8ce93becc8d0b74da1a9ac0f97b5781aa6",
+  "first.sh": "145976de6ce0f2df7dc4d172ba7129b59a5c9ffa7120868a294f738ed3f6658e",
+  "focus.py": "56aeb642678d0cfd5e14f8a76f122af4dad2a1ee5f75a28b95d655791458cab6",
+  "fourth.sh": "2a22ed770fec4eea813d89b2aca8ede5277c38366d0f837426405a364f0cac09",
+  "half.end": "76929e1b8aa85ebc59da6ea7420fe5226af878cb01a00ac6b565aff176215291",
+  "half.json": "9b928903bf2987d1609bd4fefb62172b6109c4c0569a08bc8c28b30fc345d9fe",
+  "half.log": "24aa30320fc7137cacb88b4196fc7e5adff150051019203b3db0ef3b68e1602e",
+  "half.npz": "2bae91c8f4672540d3f5c3277784438767c8f950159f005938fa05f01393ddd7",
+  "half.out": "576cec8e4fdb1fbf6666ecf128b9d6f452baa6d253b19025ef5be2492ff67dcf",
+  "half.resource": "3b4985a9073ccdafd6bfb65bbb642ad7aaf88a986e3a8e2eb60c05f24cd17f65",
+  "half.sent": "84d81726072c089001340566151a26ebe1c37e6f69bc4c4064b4d834c859f2b5",
+  "half.start": "11afd8c4f66415877a6fe434118bdcac0a682db32bea667c0faba989199a7729",
+  "half.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "heavy.end": "16d6a5d3a1dede2db8ae341f9b5b560307857362390f53a20a42fdc942fae6cd",
+  "heavy.json": "17f74e8e5aadc8fddef89f9f86c5124680327cee89a6610d01f4871a434adb17",
+  "heavy.log": "32f48f5d73587564211841fab0430d7667cda5e5c28528a45c90955a310b5df6",
+  "heavy.npz": "526074e047b4e6a9a5d1e35bb4f44663efb6599f39a3de820336bf5d61b1a785",
+  "heavy.out": "05fdbc6d961952fedf84425a23b15d26f8bdcf01954a88d513483f54393c85f0",
+  "heavy.resource": "9587d8af2e4383ed3f60b397f29bb9d681f349e76029ad36e586828cb0e2ad72",
+  "heavy.sent": "82a7a9290252c5eed9894c9a126ef6c5d58c8297c09b4058436fc8fd47c411b5",
+  "heavy.start": "5e5491a5a1cf525aad1edb246480fd8316a9ef3267e6cb191e1239fb7c17ef23",
+  "heavy.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "high.end": "e037c4a9d6a1d248b39715d1a58e11464744035a01df50de8ea66c968f993ad0",
+  "high.json": "2190cd829c05b0aa8e25448ff3031218b3a8ff4e4a605390d8e7c99dfa74f051",
+  "high.log": "84df00c3707f9ba007f96a2eeca333664c1ae42fa73dcae570ea1d1b095a6513",
+  "high.npz": "7494b9d5c2a3f4a4c1518886bdbb0d5c9e497aa7a010bc2e41e5fad9f66622e5",
+  "high.out": "794f741f6ac20f2518b60ed397d55bc6e7d210c1611a127a5895bb3fdc55ccbb",
+  "high.resource": "2748444f52ee066be0f302e343f517cf109f2fa315a0fe3d40ec4c7a4abf0f90",
+  "high.sent": "82a7a9290252c5eed9894c9a126ef6c5d58c8297c09b4058436fc8fd47c411b5",
+  "high.start": "81b7e44ef4af23f53ffda46fc10ea2a1010280f57076ca1d535d1f88f766c6ec",
+  "high.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "inputs.json": "ae91b4ba30c9bff326d9464e960f62c51b07ebb9d7e77db3f1d42364617540e2",
+  "light.end": "3ddedd4c8aca6d88f32ae78556f71e41d0f70f6c06d599d0725ce2ad80cf3dc0",
+  "light.json": "f926557ae67c63ce4a94ddcf7f59358424126d35f0e3a913742093743e345cf1",
+  "light.log": "33b7f4c0482ddcaafadb68f08dfee66133160a8d01c4880d9f87d4fc0397463a",
+  "light.npz": "9241581628cfbc19669856eacb5bd161db62d7c7cf534741f7d78381495792a0",
+  "light.out": "3a5bb426700b35fd7b4d7a6b06cc82ee933a33336718e2c48b92ef7b2041f0ad",
+  "light.resource": "e0bcf223707f21d7fc5f1dcb8a3f0be1c08a8ba8dd0fa002beaad331885fe47e",
+  "light.sent": "82a7a9290252c5eed9894c9a126ef6c5d58c8297c09b4058436fc8fd47c411b5",
+  "light.start": "c6e03cd9dd78e986f47d917a658b90a1abba8a96aa5cad83ab4253cd79604ccb",
+  "light.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "low.end": "706e80c49a6c4b76af61e462b794b09c684f28aabf8d734a065023cb3bc28588",
+  "low.json": "3177cec2f431ee6b354c8efc4eb43a8b67c28736ef682a3550e591f01d9b2955",
+  "low.log": "4dce5ed4748a526466f22b5d09ae653dea9fdf502b29df3f00f2602a4c5d2425",
+  "low.npz": "cdbfa1896a9a10d9457363e7668ea4c13a546f2d0811a3394d62f35b6cb9f3da",
+  "low.out": "fb034fa127d0ced935c236834197d70c805ae02c7c8051ff31c9b02b68002e6b",
+  "low.resource": "c86b9a29a05feab954ff61cbb169caa824efd7c7e5998842fc9c777d4bae3cf5",
+  "low.sent": "82a7a9290252c5eed9894c9a126ef6c5d58c8297c09b4058436fc8fd47c411b5",
+  "low.start": "1b39882b83a6968946de56dac344c12a367a8dcd68ebefcbc86ae5a8348c5ae0",
+  "low.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "mid.end": "2f64df525ed9c3b29f34295e824dbd6a1e0bbe5619a804c1b71f61a9472b8afd",
+  "mid.json": "c1d95f4a8f2f1bd225d87f582c1d111e2f1a9931b458e642b72a885c489426a0",
+  "mid.log": "a93c5862a0e943ad723c5a7e2e89b47b3df865bc94e9b9ae35ce621e3e14f2af",
+  "mid.npz": "3b9f95ce747624cee048dbb049dfb7a5aa716318eed9686eab4b88bb486dbe18",
+  "mid.out": "e78a64de7f311422328ccf28817cf3cb2e0b0d8e8edc54af44811c821947e675",
+  "mid.resource": "c62c035f8cc375dd8125fa48eb50a29686942294e0f550dd586dd3adb1391bf9",
+  "mid.sent": "82a7a9290252c5eed9894c9a126ef6c5d58c8297c09b4058436fc8fd47c411b5",
+  "mid.start": "365067587c3cebe38c6497d2923f81d4e146d8a480f770fa55c65646d4e72b77",
+  "mid.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "mixture.py": "e6d9fab4c5ec7e57e7dd6f687bf2fc6b549edb8c65d7d0b33092a9e4b85b6cfb",
+  "modest.end": "2998ec11a516b079a866f3fdcb9d7a97f1b89dc80dc4439103cf7a4c2bcf0fdf",
+  "modest.json": "9f57f25c373d5ec4d18f5ba8cb9b72bc16ff21cf1ffae6a84deeb12e5f69ad70",
+  "modest.log": "ebc6353f94a89d95bec53a86661d94a7015d96da200097ed826769d9322a22cd",
+  "modest.npz": "5b79c032853d077979bc619fac55112a7c510efe1375e6f34ba9a30a5d61fc73",
+  "modest.out": "dffcf9af72d10f5c7a90c35a0b084a03bb8392264f460f544aa0bced86ef14d0",
+  "modest.resource": "a87e0c35730b76236937f4dd426502e687f17408ff28bda12f6f034a6cd0607d",
+  "modest.sent": "84d81726072c089001340566151a26ebe1c37e6f69bc4c4064b4d834c859f2b5",
+  "modest.start": "3930f9ec1aa1aafd485e05b1e33bcdabfaf6417762b2d863925320c79897378c",
+  "modest.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "near.end": "5fca391d39d15a4cc789577e484816c906874994b362f061c98bf3a1c5547a53",
+  "near.json": "ce1eeeb8d7388f316d73f85e6dc6210c523ff198ac8b2d906ede1d962deb2da1",
+  "near.log": "f6f1b3c9fe336f1159d3f4c35643164860ba0c1eff89f70723932a026c4193ef",
+  "near.npz": "0332a67855fb3b981394111d108343cb55d84c99140682dcca671149cea5da14",
+  "near.out": "0b3592ff840340f3421b359b51ca3a9140d2dab2676611203c9f8e3da5b91078",
+  "near.resource": "8393a4cf533d4c33e15a30b4d1fcd1703246bf42ca2a7abb9016910b5161f36f",
+  "near.sent": "e62ab0efa1a377d1077186d5226e024fc030afc0f370568b674e21424ae0626d",
+  "near.start": "0c80bd47511542790a9f42d53e2d8b225eb0f6eb588bbf3cd1d9327274249e0b",
+  "near.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "none.end": "0605226a21b721cbbb18e0161e5d3c6ca434a6d4985b036280362a6ac726fe19",
+  "none.json": "81c53fe8ee0dbb06a38b4df9da56684db1e9280db8307c8d7e387a3d5b86d61e",
+  "none.log": "1be7d639c9017054e4d546622afd3134f922809a89bb31fd0ad0035c7344e56d",
+  "none.npz": "ca65b06329d42961f7c78cb88af4f545b85dd36aaf28c52be9f90ec5bc6c74a3",
+  "none.out": "74a44056fada5dfcda06aa75ae27af1ebf5b2b4a45ee90c7fd311cb1fbd615bd",
+  "none.resource": "6c78ecbcd9af8943b7690006407dcb6b04acb5d3c71f2ea1060f910b460cb7b1",
+  "none.sent": "84d81726072c089001340566151a26ebe1c37e6f69bc4c4064b4d834c859f2b5",
+  "none.start": "aa63d87a887b858ef0766e84c2a57576b75cd818134d2c7c6eeb8d833508316f",
+  "none.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "other.end": "52605f2e99b6699efc45ffbdfac5da80ce2d9cb8c9d0bbffdc16d7c62fdab090",
+  "other.json": "6b33579182d28b75e470c192c5377a5b8c64ac31007417c747c8c42e35b707ea",
+  "other.log": "1cb8b8abd4238ff20046ba9fe77c0bf66b6044e80ce81f36862a33dc72f73ef2",
+  "other.npz": "6b7631594e65dea3e1d7ff5911efe55b44f07908bec617dc4de2e02f5b637e26",
+  "other.out": "843dc5cbafacc335eb6a04136354e7e3a6fd4d9b5e9f6d9d64dc38593f9d38e8",
+  "other.resource": "307353812d343e9e7d2eda67fe2c7b74d45f019e3c1d8c9531bf28536ab835d9",
+  "other.sent": "82a7a9290252c5eed9894c9a126ef6c5d58c8297c09b4058436fc8fd47c411b5",
+  "other.start": "776e97afb493eb8a6491bff3758770bff7e40a4c984c839d72a5d4a9b7ea04a1",
+  "other.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "passage.py": "951bb9e63b90cfd68293dead32d5127cf40f3b3b4aac6f57a1ab6191af622905",
+  "prepare.py": "4a22f6bb3d23b38c5e97b8f4a74b47e8925f2a5c1703c8b44d645dbd74558eb7",
+  "pressure.py": "39659b4a334f9eeeb54fe3722f449d498b3121077fa359bea02d0f9c44aacf2b",
+  "reduce.py": "9a1537c7a52ca6619a5338f71714f70f35f7485548e3134a0d940bff4cd507c4",
+  "reference.end": "7bdd8596e0fed64e0f1c68a4abefac09faf863ca73f40f4d345e81caffc0c5c8",
+  "reference.json": "20ad90d42f636b93d17fd2c8fc4fe3abb963fc23328d6fff1dd9937979afe0ca",
+  "reference.log": "d159577cbaca705ea1dc4b936236154ff2b9eaf458be8a68b72d9d2e14e093f4",
+  "reference.npz": "ed93fee66dbde5199cc766f533e224477af59db414793bafbfaad93b1232ddcd",
+  "reference.out": "5837361c7257e7cbe419b94fab7527c39fa753492b39a4e4f3b610238a907adf",
+  "reference.resource": "10ecbb78b01fa70fd061c2100148d5ef45361c8d2a0d4c832fc75895379641ed",
+  "reference.sent": "e7cb675d215efbbc987726618b8107bcac4a35c9170004fddb4b983b7fffb75d",
+  "reference.start": "f047168d1c191f473c944afd481844e1e50b771b5ba03be9c5e512a1b7286b1b",
+  "reference.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "run.sh": "86a80b1c2e900eee35549dc561d551f818b095f966b842456b599ee5c1d6cd10",
+  "screen.end": "518cf974f74738d28ae7b2015b823cede4a0d447e3e7156261ce83161e4054ae",
+  "screen.json": "4e0cbbe5177aac07a5ad608146d611695c5dc8c69015134df687d343034de61e",
+  "screen.log": "ad849e668c22f3ed3ecd8d888f145bebb5d8c6644b466c413d52b561db22f578",
+  "screen.out": "9b777e6301c8bfd2f0ddfce6545d302db3b03cb03063e27d6238288ac68a74bf",
+  "screen.resource": "09464a122ea7c4a78b8d273e3777a64075f9cbd4ad31731bf3338c9d6f1190e2",
+  "screen.sent": "e62ab0efa1a377d1077186d5226e024fc030afc0f370568b674e21424ae0626d",
+  "screen.start": "266bd588c2ffe7efeb8fab74f8a3a178c383f27fb5bb16902ab2f5984fc75763",
+  "screen.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "second.sh": "b88df5c4ba7ee04402bf1e289a0691b40113acddc0b0d0e037fb313483e2382f",
+  "series.py": "531810520af119b6b6f145a2ff776198c2da8d59b6462dedece53fa981ade347",
+  "sieve.py": "ae899e5535332369f69a2cea29bbcfb52df0f270523ad63bcde856f7bb60c39f",
+  "small.end": "27e2274a2757dc6d2d07bf9e6ab1e836dd9ce92c40f5bc3db1d95752c044b600",
+  "small.json": "a204b573afaf698335792e4b88d5ea8a48983d95cae18aec8f430a5a8cf059f0",
+  "small.log": "d0b19444993ec533d4e9e13c4ce34427216a2560eb340b7e2f10970bef4f3250",
+  "small.npz": "08b15326c152c64b536de638d1690dddeaea66aadef1208d652f57f7729428e3",
+  "small.out": "1f9b0b49c723e971adc986746a9f633f687ee447331e799ff62937606ca5f7ad",
+  "small.resource": "a148a507fb14e45270fbb74e090d44dec44b9884f22fc6d624fd8de46d4c38b3",
+  "small.sent": "82a7a9290252c5eed9894c9a126ef6c5d58c8297c09b4058436fc8fd47c411b5",
+  "small.start": "1818ebe0f476a1f498e995e312f8f26568b4094b4ce0ac573557233b43df2b22",
+  "small.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "thermal.py": "ab2fb641a642ea1c5e1f034e3c68a41d2900a068319d83210487b51acfa982b8",
+  "third.sh": "fd166ed42dcf4249ca4b944b7a9a09a75dfbec5f51731078e6b0d6aadb0f15df",
+  "tight.end": "455a4c793dcbf2a3293ed1204a91581f1f12304ab67c746d5172ce5cb569f6af",
+  "tight.json": "6b90b39a2c342ff89ba1d78325abdd39444c359342b908337bd34691823df873",
+  "tight.log": "4480ba44e94228263f8a36863be601706cbeb733e4444fe8568d753566de4982",
+  "tight.npz": "11acd8ac0eda64aee345c894053f97e51707e0151f79dcb06ff3b0f6276448b2",
+  "tight.out": "b63a65cb69d0d787449d190157397b47aac1f9ed66d8135e6142bbdd4bc36c2b",
+  "tight.resource": "dc33d30aaefa27e5ac2646bbeee5f2631730594be0fb9060cb5fbcea4aaf1b93",
+  "tight.sent": "84d81726072c089001340566151a26ebe1c37e6f69bc4c4064b4d834c859f2b5",
+  "tight.start": "4f4caa727af93e43017fe4b5f0abd621263b4bc64a11c955b94eef24aa478dca",
+  "tight.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "times.end": "b6783e41f64b54f5260449d99816b9b1dc73de921536539b9a4015630a15b996",
+  "times.json": "3f5d73034e46f53a2effccffa8c2fbf8784bb2a1e00cb03fd45b84b7cf6c3927",
+  "times.log": "fb4033bc873fd3d9ebc3eccddf0c35c8347ad3ed54ba652ed8568cfa8c5e7781",
+  "times.out": "ed9a3775fa2bd2a73e06b741744c917b968c6640d510edf02aeb7323423eafcc",
+  "times.resource": "6bc6401695f7c73ccd5d9a1a21bf8afdb119c883931b0c7aa06f681cde02db53",
+  "times.sent": "14abf36aaa1671403daf41872f86913841b3a1e0432a113192c14e9e47856422",
+  "times.start": "2b26aebd0059706bb27e59203f278cc01e82b70e457069f4264388b2caf74936",
+  "times.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "transit.py": "664713f0835bedecd127fc03e75ec405abd9a3e05b2998755acafeb0e7aaf20a",
+  "triple.end": "c503e031d1047bc999f49591a8b1ad05760653efaecb8c904c82164af6008ad0",
+  "triple.json": "2741bfa5347226abaa06d48040e96241fead6393f17bc4959d18b27c2d29177b",
+  "triple.log": "22efe02ec14558b9da723935b8c671ead4eb9206922a68987a8502407a441a54",
+  "triple.npz": "e8cea182a29e9c9ae042f7ed09c07983036553c30ebbcbea6838faba113f07a2",
+  "triple.out": "67eecfd797d456ac4178c357bc8c116b336b4090cbc94cd3d45003a94411d1bb",
+  "triple.resource": "43bf56af50823012c6fbac3ed0072a4dd85481b22ac9fe1e795588dfff11d878",
+  "triple.sent": "82a7a9290252c5eed9894c9a126ef6c5d58c8297c09b4058436fc8fd47c411b5",
+  "triple.start": "6f2526d5460998611281eb687a922818c0ea95934de548914020c35c9aa26950",
+  "triple.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "wind.py": "c4904b8101f1f50775661a8142f39a32b9b5db9128fbe96c8b4fae043153f295",
+  "wingtest.py": "89384982e9c7649ea82bd99d305e065ecacf1c83dfc602d62ed632e99866e5a7",
+  "world.inc": "8953ec7fc6214be82e02bbf1e395a6847e8c5e9481e6f9b0fffa71154c252a2c"
+ },
+ "checks": {
+  "mass_kg_s": 2.3283064365386963e-10,
+  "pressure_K": 1.1368683772161603e-13,
+  "water": 7.24104364793407e-12,
+  "OH": 5.770759083805789e-10,
+  "direct": 1.925459791607409e-11,
+  "ring_integration": 1.6653345369377348e-16,
+  "monotonicity": 0.0,
+  "reference_W_m2": 1.2517276104517805e-10
+ },
+ "tests": {
+  "reference": {
+   "world": {
+    "g": 1.5,
+    "k": 275.0,
+    "radius_m": 2713935.3024537438,
+    "gm": 11048167238857.041,
+    "earth_masses": 0.027717398377597686,
+    "limit_kg_s": 2098169.3579789926,
+    "j_kg_m2_s": 2.2668965192152413e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2668965192152413e-08,
+      "base_R": 1.217946291722297,
+      "sonic_R": 10.837737015111802,
+      "wind_k": 406.93868442173994,
+      "seconds": 85874698.68647167,
+      "exterior_max_m2": 4.378661683477037e+20,
+      "energy": {
+       "heat": 0.008245233871537031,
+       "expansion": 0.06938324213073177,
+       "required": 0.0776284760022688
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 433.37222389731517
+     }
+    ],
+    "prior_au": 1.0276103496231834
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 96,
+   "absorption_shells": 96,
+   "spacing": "uniform in log radius",
+   "temperature_start_K": 362.3960122340992,
+   "end": {
+    "T": 226.74343166825201,
+    "intact": 0.45655703986273666,
+    "OH": 0.29217600771956737,
+    "H": 0.7947099125549593,
+    "O": 0.251266952417696,
+    "free_H_share": 0.39735495627747963,
+    "steam": 957933.9912095875,
+    "hydroxyl": 578735.9600358511,
+    "atomic_H": 93291.6628962636,
+    "atomic_O": 468207.7438372905
+   },
+   "source": {
+    "low": 0.12291159583419269,
+    "upper": 0.42053136430841154,
+    "OH": 0.2512669525741415,
+    "water_energy": 0.4409960923505518,
+    "OH_energy": 0.14443939332503564,
+    "low_energy": 0.08823624671714528
+   },
+   "energy": {
+    "warm": 0.004374438981441251,
+    "dissociation": 0.4711490778317538,
+    "mechanical": 0.06938324213079966,
+    "cost": 0.5449067589439947,
+    "absorbed": 0.6736717323927328,
+    "missing": -0.12876497344873816,
+    "base_missing": -0.004764817580293956,
+    "peak_missing": 0.01515519251252273,
+    "peak_R": 2.9825087960747574,
+    "initial_heat": 0.08823624671714528,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 16.44470299842535,
+   "wing": 6.249454617942015,
+   "required": 22.565392642918624,
+   "absorption": {
+    "solar": 12.790535709491165,
+    "from_base": 5.777041958312182,
+    "from_ocean": 12.59257131619474,
+    "cold": 18.56757766780335,
+    "warm": 25.383107025685902
+   },
+   "weak": 0.0024718488524382,
+   "peak_saturation": 3.379467052404938e-05,
+   "retained_lines": 150963,
+   "reaction_errors": {
+    "water": 5.345107494635071e-12,
+    "OH": 1.7456875897083057e-10,
+    "direct": 1.3486156635877933e-11,
+    "iterations": [
+     13,
+     136
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 17060,
+     "total": 150963,
+     "skipped_extra": 0.003325993384642835,
+     "omitted_allowance": 0.0024718488524382,
+     "solar": 12.790535709491165,
+     "base": 5.777041958312182,
+     "ocean": 12.59257131619474,
+     "screen": 7.988737827224557,
+     "cooler_faces": 7.7990710408682755,
+     "opaque": 5.89488046139083,
+     "innermost": 6.3169206975129555,
+     "outside": 9.84154438102905e-05,
+     "required": 22.565392642918624,
+     "transmitted_extra": 0.3245083034312543,
+     "available": 20.781745385568158,
+     "gap": 1.7836472573504665,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    },
+    {
+     "depth": 64,
+     "frequency_nodes": 111,
+     "resolution": 2,
+     "tolerance": 1e-07,
+     "filtered": 24978,
+     "total": 150963,
+     "skipped_extra": 0.00039461090334604184,
+     "omitted_allowance": 0.0024718488524382,
+     "solar": 12.790535709491165,
+     "base": 5.777041958312182,
+     "ocean": 12.59257131619474,
+     "screen": 7.88435502342839,
+     "cooler_faces": 7.7903753005715,
+     "opaque": 5.834274984747763,
+     "innermost": 6.259771639164185,
+     "outside": 0.00010583834030923561,
+     "required": 22.565392642918624,
+     "transmitted_extra": 0.3091928674152034,
+     "available": 20.67736258177199,
+     "gap": 1.8880300611466332,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "atPaper": {
+   "world": {
+    "g": 1.48,
+    "k": 275.0,
+    "radius_m": 2686295.1451677657,
+    "gm": 10679948778288.82,
+    "earth_masses": 0.0267936200222466,
+    "limit_kg_s": 2028240.592935573,
+    "j_kg_m2_s": 2.2366712322923706e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2366712322923706e-08,
+      "base_R": 1.224334925452832,
+      "sonic_R": 10.921880653614478,
+      "wind_k": 394.3618104941666,
+      "seconds": 89990096.08284785,
+      "exterior_max_m2": 4.310467037134346e+20,
+      "energy": {
+       "heat": 0.007600206628621171,
+       "expansion": 0.06652387309935756,
+       "required": 0.07412407972797873
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 426.6227493592515
+     }
+    ]
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 48,
+   "absorption_shells": 48,
+   "spacing": "uniform in log radius",
+   "temperature_start_K": 350.34600909665477,
+   "end": {
+    "T": 217.62482261005934,
+    "intact": 0.4463327698599092,
+    "OH": 0.29521667994413486,
+    "H": 0.8121177803360466,
+    "O": 0.2584505501959559,
+    "free_H_share": 0.4060588901680233,
+    "steam": 905270.241787239,
+    "hydroxyl": 565269.7428347686,
+    "atomic_H": 92157.81159626627,
+    "atomic_O": 465542.79671729926
+   },
+   "source": {
+    "low": 0.12563522990030296,
+    "upper": 0.4280320002470227,
+    "OH": 0.25845055019097235,
+    "water_energy": 0.44272972955702755,
+    "OH_energy": 0.14658795416966908,
+    "low_energy": 0.08898295102468588
+   },
+   "energy": {
+    "warm": 0.003867443388549988,
+    "dissociation": 0.47491092325166,
+    "mechanical": 0.06652387309941608,
+    "cost": 0.5453022397396261,
+    "absorbed": 0.6783006347513829,
+    "missing": -0.1329983950117568,
+    "base_missing": -0.005476737535740447,
+    "peak_missing": 0.012327523749785685,
+    "peak_R": 2.9559637635657046,
+    "initial_heat": 0.08898295102468588,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 12.514081127214197,
+   "wing": 5.607311232452329,
+   "required": 17.98839396465477,
+   "absorption": {
+    "solar": 12.569016280648663,
+    "from_base": 5.6750327041928035,
+    "from_ocean": 12.268120700194741,
+    "cold": 18.244048984841466,
+    "warm": 24.837136980843404
+   },
+   "weak": 0.002308406754216941,
+   "peak_saturation": 6.115577911401361e-05,
+   "retained_lines": 144410,
+   "reaction_errors": {
+    "water": 7.238712016952031e-12,
+    "OH": 1.7102384883716654e-11,
+    "direct": 1.4175494111867692e-11,
+    "iterations": [
+     13,
+     142
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16220,
+     "total": 144410,
+     "skipped_extra": 0.003046025730882353,
+     "omitted_allowance": 0.002308406754216941,
+     "solar": 12.569016280648663,
+     "base": 5.6750327041928035,
+     "ocean": 12.268120700194741,
+     "screen": 7.672816219353825,
+     "cooler_faces": 7.492533969527499,
+     "opaque": 5.789169916806159,
+     "innermost": 6.118470049298074,
+     "outside": 0.0001121131104097225,
+     "required": 17.98839396465477,
+     "transmitted_extra": 0.30301180818039763,
+     "available": 20.244140906756705,
+     "gap": -2.2557469421019363,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "below": {
+   "world": {
+    "g": 1.4,
+    "k": 275.0,
+    "radius_m": 2574831.1185896615,
+    "gm": 9281657404960.762,
+    "earth_masses": 0.023285617454528274,
+    "limit_kg_s": 1762689.569891247,
+    "j_kg_m2_s": 2.1157700846008914e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.1157700846008914e-08,
+      "base_R": 1.2532672260404965,
+      "sonic_R": 11.298612579750062,
+      "wind_k": 345.64358690593826,
+      "seconds": 109975429.91742004,
+      "exterior_max_m2": 4.0354424124663117e+20,
+      "energy": {
+       "heat": 0.00524236813115495,
+       "expansion": 0.055793052952475976,
+       "required": 0.06103542108363093
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 399.40255245098865
+     }
+    ],
+    "prior_au": 1.023989535057669
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 48,
+   "absorption_shells": 48,
+   "spacing": "uniform in log radius",
+   "temperature_start_K": 303.7686935723041,
+   "end": {
+    "T": 182.88665550055367,
+    "intact": 0.4014883982623071,
+    "OH": 0.3070898676618723,
+    "H": 0.8899333358135135,
+    "O": 0.2914217340758206,
+    "free_H_share": 0.44496666790675676,
+    "steam": 707699.4120493118,
+    "hydroxyl": 511018.590154593,
+    "atomic_H": 87766.13508288322,
+    "atomic_O": 456205.4326044589
+   },
+   "source": {
+    "low": 0.1378512474119291,
+    "upper": 0.4606603543296186,
+    "OH": 0.2914217340206999,
+    "water_energy": 0.4499491695744514,
+    "OH_energy": 0.15635405969508429,
+    "low_energy": 0.0923325790224934
+   },
+   "energy": {
+    "warm": 0.002020128752158112,
+    "dissociation": 0.491643240733655,
+    "mechanical": 0.05579305295250635,
+    "cost": 0.5494564224383195,
+    "absorbed": 0.698635808292029,
+    "missing": -0.1491793858537095,
+    "base_missing": -0.008160957251751172,
+    "peak_missing": 0.001716255857374449,
+    "peak_R": 2.836911663887388,
+    "initial_heat": 0.0923325790224934,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 4.905839750663928,
+   "wing": 4.102249861831381,
+   "required": 8.858910226641598,
+   "absorption": {
+    "solar": 11.498566158312265,
+    "from_base": 5.4584291462957575,
+    "from_ocean": 11.431330525991497,
+    "cold": 16.95699530460802,
+    "warm": 22.929896684303763
+   },
+   "weak": 0.001633817175346955,
+   "peak_saturation": 0.0010123888211108672,
+   "retained_lines": 116957,
+   "reaction_errors": {
+    "water": 3.858447198898385e-12,
+    "OH": 1.1062559006867756e-10,
+    "direct": 1.5805967645832197e-11,
+    "iterations": [
+     14,
+     138
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 13501,
+     "total": 116957,
+     "skipped_extra": 0.0026533921682447654,
+     "omitted_allowance": 0.001633817175346955,
+     "solar": 11.498566158312265,
+     "base": 5.4584291462957575,
+     "ocean": 11.431330525991497,
+     "screen": 6.874792888165179,
+     "cooler_faces": 6.724617271795912,
+     "opaque": 5.562824184175789,
+     "innermost": 5.6911765256969336,
+     "outside": 0.0002093495979750581,
+     "required": 8.858910226641598,
+     "transmitted_extra": 0.23713161357128776,
+     "available": 18.37499286365279,
+     "gap": -9.516082637011191,
+     "ring_error": 5.551115123125783e-17,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "above": {
+   "world": {
+    "g": 1.6,
+    "k": 275.0,
+    "radius_m": 2850853.7016130164,
+    "gm": 13003786924801.023,
+    "earth_masses": 0.032623613927968864,
+    "limit_kg_s": 2469563.2020617374,
+    "j_kg_m2_s": 2.4180229538295906e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.4180229538295906e-08,
+      "base_R": 1.1900575602450703,
+      "sonic_R": 10.46530800054525,
+      "wind_k": 472.19320699977266,
+      "seconds": 69114326.81738503,
+      "exterior_max_m2": 4.716683878393694e+20,
+      "energy": {
+       "heat": 0.01182766356264352,
+       "expansion": 0.08477596474457681,
+       "required": 0.09660362830722033
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 466.82752164056495
+     }
+    ],
+    "prior_au": 1.030130291901876
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 48,
+   "absorption_shells": 48,
+   "spacing": "uniform in log radius",
+   "temperature_start_K": 425.0627398701441,
+   "end": {
+    "T": 274.9028364671788,
+    "intact": 0.5026236083571161,
+    "OH": 0.2770796844265327,
+    "H": 0.7176730988592352,
+    "O": 0.22029670721635125,
+    "free_H_share": 0.3588365494296176,
+    "steam": 1241260.767686224,
+    "hydroxyl": 645981.6881444725,
+    "atomic_H": 99160.90387250372,
+    "atomic_O": 483159.84235853696
+   },
+   "source": {
+    "low": 0.11087884848252459,
+    "upper": 0.3864975431616748,
+    "OH": 0.22029670721422306,
+    "water_energy": 0.432863050817881,
+    "OH_energy": 0.13507853872499337,
+    "low_energy": 0.08493309415523295
+   },
+   "energy": {
+    "warm": 0.007196950726994376,
+    "dissociation": 0.4544337943825,
+    "mechanical": 0.08477596474471027,
+    "cost": 0.5464067098542047,
+    "absorbed": 0.6528746836981072,
+    "missing": -0.1064679738439025,
+    "base_missing": -0.000922703821309101,
+    "peak_missing": 0.03043428902233908,
+    "peak_R": 3.1040371113005576,
+    "initial_heat": 0.08493309415523295,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 43.80126568022601,
+   "wing": 8.34804581371706,
+   "required": 52.04284352009917,
+   "absorption": {
+    "solar": 14.291428904526484,
+    "from_base": 6.1707574799490414,
+    "from_ocean": 13.99797646588038,
+    "cold": 20.462186384475526,
+    "warm": 28.28940537040686
+   },
+   "weak": 0.003843029845842136,
+   "peak_saturation": 2.8850430521416512e-06,
+   "retained_lines": 204432,
+   "reaction_errors": {
+    "water": 1.3203061690822415e-12,
+    "OH": 6.79777769989863e-12,
+    "direct": 1.1574907698985726e-11,
+    "iterations": [
+     13,
+     129
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 21197,
+     "total": 204432,
+     "skipped_extra": 0.0044531776254047185,
+     "omitted_allowance": 0.003843029845842136,
+     "solar": 14.291428904526484,
+     "base": 6.1707574799490414,
+     "ocean": 13.99797646588038,
+     "screen": 9.4958088771021,
+     "cooler_faces": 9.273696866040984,
+     "opaque": 6.304742419569631,
+     "innermost": 7.328466954693028,
+     "outside": 4.706870496939582e-05,
+     "required": 52.04284352009917,
+     "transmitted_extra": 0.4248062310674473,
+     "available": 23.791080811474426,
+     "gap": 28.251762708624742,
+     "ring_error": 1.6653345369377348e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "exact": {
+   "world": {
+    "g": 1.48,
+    "k": 275.0,
+    "radius_m": 2686295.1451677657,
+    "gm": 10679948778288.82,
+    "earth_masses": 0.0267936200222466,
+    "limit_kg_s": 2028240.592935573,
+    "j_kg_m2_s": 2.2366712322923706e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2366712322923706e-08,
+      "base_R": 1.224334925452832,
+      "sonic_R": 10.921880653614478,
+      "wind_k": 394.3618104941666,
+      "seconds": 89990096.08284785,
+      "exterior_max_m2": 4.310467037134346e+20,
+      "energy": {
+       "heat": 0.007600206628621171,
+       "expansion": 0.06652387309935756,
+       "required": 0.07412407972797873
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 426.6227493592515
+     }
+    ]
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 96,
+   "absorption_shells": 96,
+   "spacing": "uniform in log radius",
+   "temperature_start_K": 350.34600909665477,
+   "end": {
+    "T": 217.62482261005934,
+    "intact": 0.4463327698599092,
+    "OH": 0.29521667994413486,
+    "H": 0.8121177803360466,
+    "O": 0.2584505501959559,
+    "free_H_share": 0.4060588901680233,
+    "steam": 905270.241787239,
+    "hydroxyl": 565269.7428347686,
+    "atomic_H": 92157.81159626627,
+    "atomic_O": 465542.79671729926
+   },
+   "source": {
+    "low": 0.12563522990030296,
+    "upper": 0.4280320002470227,
+    "OH": 0.25845055019097235,
+    "water_energy": 0.44272972955702755,
+    "OH_energy": 0.14658795416966908,
+    "low_energy": 0.08898295102468588
+   },
+   "energy": {
+    "warm": 0.003867443388549988,
+    "dissociation": 0.47491092325166,
+    "mechanical": 0.06652387309941608,
+    "cost": 0.5453022397396261,
+    "absorbed": 0.6783006347513829,
+    "missing": -0.1329983950117568,
+    "base_missing": -0.005476737535740447,
+    "peak_missing": 0.012327523749785685,
+    "peak_R": 2.9559637635657046,
+    "initial_heat": 0.08898295102468588,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 13.139380527314259,
+   "wing": 5.812775451426241,
+   "required": 18.819157583728742,
+   "absorption": {
+    "solar": 12.535989580060978,
+    "from_base": 5.718087594096365,
+    "from_ocean": 12.364971421386745,
+    "cold": 18.25407717415734,
+    "warm": 24.900961001447723
+   },
+   "weak": 0.002307766525903421,
+   "peak_saturation": 6.115577911401361e-05,
+   "retained_lines": 144287,
+   "reaction_errors": {
+    "water": 7.238712016952031e-12,
+    "OH": 1.7102384883716654e-11,
+    "direct": 1.4175494111867692e-11,
+    "iterations": [
+     13,
+     142
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16374,
+     "total": 144287,
+     "skipped_extra": 0.0030980265881448378,
+     "omitted_allowance": 0.002307766525903421,
+     "solar": 12.535989580060978,
+     "base": 5.718087594096365,
+     "ocean": 12.364971421386745,
+     "screen": 7.7493420209569175,
+     "cooler_faces": 7.567253519922539,
+     "opaque": 5.833189340426454,
+     "innermost": 6.175247794641108,
+     "outside": 0.00011341679037179365,
+     "required": 18.819157583728742,
+     "transmitted_extra": 0.3055949945327387,
+     "available": 20.287639367543797,
+     "gap": -1.4684817838150543,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "near": {
+   "world": {
+    "g": 1.49,
+    "k": 275.0,
+    "radius_m": 2700126.232369732,
+    "gm": 10863115689389.438,
+    "earth_masses": 0.027253145130330957,
+    "limit_kg_s": 2063026.018604667,
+    "j_kg_m2_s": 2.2517838757538065e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2517838757538065e-08,
+      "base_R": 1.2211026408838603,
+      "sonic_R": 10.879357122173404,
+      "wind_k": 400.630435650584,
+      "seconds": 87894790.84976138,
+      "exterior_max_m2": 4.344590738673508e+20,
+      "energy": {
+       "heat": 0.00791985048588891,
+       "expansion": 0.06794458916851863,
+       "required": 0.07586443965440753
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 430.0000973921993
+     }
+    ]
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 96,
+   "absorption_shells": 96,
+   "spacing": "uniform in log radius",
+   "temperature_start_K": 356.35079540311796,
+   "end": {
+    "T": 222.1625722296078,
+    "intact": 0.4514908016417116,
+    "OH": 0.2936973799049448,
+    "H": 0.8033210168116319,
+    "O": 0.25481181845334355,
+    "free_H_share": 0.40166050840581596,
+    "steam": 931437.2709475297,
+    "hydroxyl": 572005.4344393972,
+    "atomic_H": 92723.00513323188,
+    "atomic_O": 466860.3080845078
+   },
+   "source": {
+    "low": 0.12425856997842573,
+    "upper": 0.42425062838607225,
+    "OH": 0.25481181845292394,
+    "water_energy": 0.44185876610871466,
+    "OH_energy": 0.14550064125336537,
+    "low_energy": 0.08860554602274555
+   },
+   "energy": {
+    "warm": 0.004118620983696019,
+    "dissociation": 0.4730107287842967,
+    "mechanical": 0.06794458916858169,
+    "cost": 0.5450739389365744,
+    "absorbed": 0.6759649533848258,
+    "missing": -0.13089101444825135,
+    "base_missing": -0.00512296687880523,
+    "peak_missing": 0.013732310154340288,
+    "peak_R": 2.9691296686270205,
+    "initial_heat": 0.08860554602274555,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 14.70764080961995,
+   "wing": 6.029138600515084,
+   "required": 20.605888395686783,
+   "absorption": {
+    "solar": 12.662806149588983,
+    "from_base": 5.74123838349331,
+    "from_ocean": 12.468583657125304,
+    "cold": 18.404044533082292,
+    "warm": 25.13138980671429
+   },
+   "weak": 0.002393605895042158,
+   "peak_saturation": 4.529359181792783e-05,
+   "retained_lines": 147535,
+   "reaction_errors": {
+    "water": 6.213341906952108e-12,
+    "OH": 1.9088921524197666e-12,
+    "direct": 1.3841039425699364e-11,
+    "iterations": [
+     13,
+     136
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16713,
+     "total": 147535,
+     "skipped_extra": 0.0032062461515733856,
+     "omitted_allowance": 0.002393605895042158,
+     "solar": 12.662806149588983,
+     "base": 5.74123838349331,
+     "ocean": 12.468583657125304,
+     "screen": 7.860668401710976,
+     "cooler_faces": 7.674844179759217,
+     "opaque": 5.85761270634568,
+     "innermost": 6.2380300940071,
+     "outside": 0.00010562391401013172,
+     "required": 20.605888395686783,
+     "transmitted_extra": 0.31504701067222274,
+     "available": 20.525868157195,
+     "gap": 0.08002023849178386,
+     "ring_error": 8.326672684688674e-17,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "tight": {
+   "world": {
+    "g": 1.48,
+    "k": 275.0,
+    "radius_m": 2686295.1451677657,
+    "gm": 10679948778288.82,
+    "earth_masses": 0.0267936200222466,
+    "limit_kg_s": 2028240.592935573,
+    "j_kg_m2_s": 2.2366712322923706e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2366712322923706e-08,
+      "base_R": 1.224334925452832,
+      "sonic_R": 10.921880653614478,
+      "wind_k": 394.3618104941666,
+      "seconds": 89990096.08284785,
+      "exterior_max_m2": 4.310467037134346e+20,
+      "energy": {
+       "heat": 0.007600206628621171,
+       "expansion": 0.06652387309935756,
+       "required": 0.07412407972797873
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 426.6227493592515
+     }
+    ]
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 350.34600909665477,
+   "end": {
+    "T": 217.62482261005934,
+    "intact": 0.4463327698599092,
+    "OH": 0.29521667994413486,
+    "H": 0.8121177803360466,
+    "O": 0.2584505501959559,
+    "free_H_share": 0.4060588901680233,
+    "steam": 905270.241787239,
+    "hydroxyl": 565269.7428347686,
+    "atomic_H": 92157.81159626627,
+    "atomic_O": 465542.79671729926
+   },
+   "source": {
+    "low": 0.12563522990030296,
+    "upper": 0.4280320002470227,
+    "OH": 0.25845055019097235,
+    "water_energy": 0.44272972955702755,
+    "OH_energy": 0.14658795416966908,
+    "low_energy": 0.08898295102468588
+   },
+   "energy": {
+    "warm": 0.003867443388549988,
+    "dissociation": 0.47491092325166,
+    "mechanical": 0.06652387309941608,
+    "cost": 0.5453022397396261,
+    "absorbed": 0.6783006347513829,
+    "missing": -0.1329983950117568,
+    "base_missing": -0.005476737535740447,
+    "peak_missing": 0.012327523749785685,
+    "peak_R": 2.9559637635657046,
+    "initial_heat": 0.08898295102468588,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 14.121733930891239,
+   "wing": 5.908137887434907,
+   "required": 19.89687342331439,
+   "absorption": {
+    "solar": 12.537014714228622,
+    "from_base": 5.731840181452836,
+    "from_ocean": 12.401925689677105,
+    "cold": 18.268854895681457,
+    "warm": 24.938940403905725
+   },
+   "weak": 0.0023072294743939244,
+   "peak_saturation": 6.115577911401361e-05,
+   "retained_lines": 144255,
+   "reaction_errors": {
+    "water": 7.238712016952031e-12,
+    "OH": 1.7102384883716654e-11,
+    "direct": 1.4175494111867692e-11,
+    "iterations": [
+     13,
+     142
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16488,
+     "total": 144255,
+     "skipped_extra": 0.0031558948574831637,
+     "omitted_allowance": 0.0023072294743939244,
+     "solar": 12.537014714228622,
+     "base": 5.731840181452836,
+     "ocean": 12.401925689677105,
+     "screen": 7.782082075525458,
+     "cooler_faces": 7.599186682024742,
+     "opaque": 5.847367724903408,
+     "innermost": 6.199066677066875,
+     "outside": 0.00011341070830005056,
+     "required": 19.89687342331439,
+     "transmitted_extra": 0.30737865227434596,
+     "available": 20.321404019228474,
+     "gap": -0.42453059591408504,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    },
+    {
+     "depth": 64,
+     "frequency_nodes": 111,
+     "resolution": 2,
+     "tolerance": 1e-07,
+     "filtered": 24023,
+     "total": 144255,
+     "skipped_extra": 0.00037413949950851116,
+     "omitted_allowance": 0.0023072294743939244,
+     "solar": 12.537014714228622,
+     "base": 5.731840181452836,
+     "ocean": 12.401925689677105,
+     "screen": 7.68004952710944,
+     "cooler_faces": 7.58948924495671,
+     "opaque": 5.787992172948922,
+     "innermost": 6.143213616851529,
+     "outside": 0.00012181271955999357,
+     "required": 19.89687342331439,
+     "transmitted_extra": 0.29208161473409094,
+     "available": 20.219371470812455,
+     "gap": -0.32249804749806543,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "dense": {
+   "world": {
+    "g": 1.48,
+    "k": 275.0,
+    "radius_m": 2686295.1451677657,
+    "gm": 10679948778288.82,
+    "earth_masses": 0.0267936200222466,
+    "limit_kg_s": 2028240.592935573,
+    "j_kg_m2_s": 2.2366712322923706e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2366712322923706e-08,
+      "base_R": 1.224334925452832,
+      "sonic_R": 10.921880653614478,
+      "wind_k": 394.3618104941666,
+      "seconds": 89990096.08284785,
+      "exterior_max_m2": 4.310467037134346e+20,
+      "energy": {
+       "heat": 0.007600206628621171,
+       "expansion": 0.06652387309935756,
+       "required": 0.07412407972797873
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 426.6227493592515
+     }
+    ]
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    576,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 98,
+   "absorption_shells": 98,
+   "spacing": "focused",
+   "temperature_start_K": 350.3466382272688,
+   "end": {
+    "T": 217.62713543960805,
+    "intact": 0.44634305073417874,
+    "OH": 0.29521537645371526,
+    "H": 0.8120985220779271,
+    "O": 0.25844157281210595,
+    "free_H_share": 0.40604926103896355,
+    "steam": 905291.0938737632,
+    "hydroxyl": 565267.2469605706,
+    "atomic_H": 92155.62620029734,
+    "atomic_O": 465526.6259009417
+   },
+   "source": {
+    "low": 0.12563320855485213,
+    "upper": 0.428023740718201,
+    "OH": 0.25844157282416474,
+    "water_energy": 0.44272213376621483,
+    "OH_energy": 0.1465829705331812,
+    "low_energy": 0.08898145271066216
+   },
+   "energy": {
+    "warm": 0.003867495186500531,
+    "dissociation": 0.4748998970088186,
+    "mechanical": 0.06652387309941608,
+    "cost": 0.5452912652947352,
+    "absorbed": 0.678286557010058,
+    "missing": -0.13299529171532287,
+    "base_missing": -0.005476462301475138,
+    "peak_missing": 0.012329896804271379,
+    "peak_R": 2.944754612620727,
+    "initial_heat": 0.08898145271066216,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 14.296193998676129,
+   "wing": 5.933980255852375,
+   "required": 20.09717896281318,
+   "absorption": {
+    "solar": 12.535353456615454,
+    "from_base": 5.7434518955016065,
+    "from_ocean": 12.426966700564686,
+    "cold": 18.27880535211706,
+    "warm": 24.962320157180137
+   },
+   "weak": 0.0023070927709869724,
+   "peak_saturation": 6.190068336925737e-05,
+   "retained_lines": 144250,
+   "reaction_errors": {
+    "water": 7.24104364793407e-12,
+    "OH": 6.098456340072021e-11,
+    "direct": 1.3844703161680627e-11,
+    "iterations": [
+     13,
+     201
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16524,
+     "total": 144250,
+     "skipped_extra": 0.003167256930157121,
+     "omitted_allowance": 0.0023070927709869724,
+     "solar": 12.535353456615454,
+     "base": 5.7434518955016065,
+     "ocean": 12.426966700564686,
+     "screen": 7.801643822243296,
+     "cooler_faces": 7.6183071353108005,
+     "opaque": 5.859227515059757,
+     "innermost": 6.2142076523408605,
+     "outside": 0.00011352475016384316,
+     "required": 20.09717896281318,
+     "transmitted_extra": 0.307950530038852,
+     "available": 20.339304371629737,
+     "gap": -0.24212540881655542,
+     "ring_error": 1.6653345369377348e-16,
+     "monotonic_error": 0.0
+    },
+    {
+     "depth": 64,
+     "frequency_nodes": 111,
+     "resolution": 2,
+     "tolerance": 1e-07,
+     "filtered": 24091,
+     "total": 144250,
+     "skipped_extra": 0.00037501998377540964,
+     "omitted_allowance": 0.0023070927709869724,
+     "solar": 12.535353456615454,
+     "base": 5.7434518955016065,
+     "ocean": 12.426966700564686,
+     "screen": 7.6993941451704995,
+     "cooler_faces": 7.608612835311451,
+     "opaque": 5.799722329152613,
+     "innermost": 6.158227132515031,
+     "outside": 0.00012193565320643423,
+     "required": 20.09717896281318,
+     "transmitted_extra": 0.2926517418929295,
+     "available": 20.237054694556942,
+     "gap": -0.13987573174376067,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "half": {
+   "world": {
+    "g": 1.4,
+    "k": 275.0,
+    "radius_m": 2574831.1185896615,
+    "gm": 9281657404960.762,
+    "earth_masses": 0.023285617454528274,
+    "limit_kg_s": 1762689.569891247,
+    "j_kg_m2_s": 2.1157700846008914e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.1157700846008914e-08,
+      "base_R": 1.2532672260404965,
+      "sonic_R": 11.298612579750062,
+      "wind_k": 345.64358690593826,
+      "seconds": 109975429.91742004,
+      "exterior_max_m2": 4.0354424124663117e+20,
+      "energy": {
+       "heat": 0.00524236813115495,
+       "expansion": 0.055793052952475976,
+       "required": 0.06103542108363093
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 399.40255245098865
+     }
+    ],
+    "prior_au": 1.023989535057669
+   },
+   "delivery": 0.5,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 323.45974229943596,
+   "end": {
+    "T": 194.92123840050695,
+    "intact": 0.4513722709471173,
+    "OH": 0.3240080185643628,
+    "H": 0.7732474395414026,
+    "O": 0.22461971048851992,
+    "free_H_share": 0.3866237197707013,
+    "steam": 795629.1941366096,
+    "hydroxyl": 539171.5529600368,
+    "atomic_H": 76258.45274044828,
+    "atomic_O": 351630.37005415215
+   },
+   "source": {
+    "low": 0.1371660315364135,
+    "upper": 0.4800447132865696,
+    "OH": 0.224619710487069,
+    "water_energy": 0.4688489589957183,
+    "OH_energy": 0.12051066151383902,
+    "low_energy": 0.09185242255295648
+   },
+   "energy": {
+    "warm": 0.0022952456471534767,
+    "dissociation": 0.4294172577183264,
+    "mechanical": 0.05579305295250635,
+    "cost": 0.48750555631798625,
+    "absorbed": 0.6352858317860357,
+    "missing": -0.14778027546804945,
+    "base_missing": -0.0014433022651231045,
+    "peak_missing": 0.011058764131320509,
+    "peak_R": 2.858654838389386,
+    "initial_heat": 0.04592621127647824,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 9.205652047326758,
+   "wing": 5.934130836653319,
+   "required": 14.992002608512028,
+   "absorption": {
+    "solar": 12.995848457679521,
+    "from_base": 6.1486039412187425,
+    "from_ocean": 13.05252932147733,
+    "cold": 19.144452398898263,
+    "warm": 26.04837777915685
+   },
+   "weak": 0.0018973813318505553,
+   "peak_saturation": 0.00016679029646170511,
+   "retained_lines": 128553,
+   "reaction_errors": {
+    "water": 1.898743640614542e-12,
+    "OH": 5.846318221203184e-12,
+    "direct": 1.925459791607409e-11,
+    "iterations": [
+     14,
+     39
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 15442,
+     "total": 128553,
+     "skipped_extra": 0.0028467318659706397,
+     "omitted_allowance": 0.0018973813318505553,
+     "solar": 12.995848457679521,
+     "base": 6.1486039412187425,
+     "ocean": 13.05252932147733,
+     "screen": 8.046795716596488,
+     "cooler_faces": 7.864092332146121,
+     "opaque": 6.268794243784768,
+     "innermost": 6.51768829432812,
+     "outside": 0.00018625280008015342,
+     "required": 14.992002608512028,
+     "transmitted_extra": 0.27494384293398155,
+     "available": 21.04454155560786,
+     "gap": -6.052538947095833,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "none": {
+   "world": {
+    "g": 1.4,
+    "k": 275.0,
+    "radius_m": 2574831.1185896615,
+    "gm": 9281657404960.762,
+    "earth_masses": 0.023285617454528274,
+    "limit_kg_s": 1762689.569891247,
+    "j_kg_m2_s": 2.1157700846008914e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.1157700846008914e-08,
+      "base_R": 1.2532672260404965,
+      "sonic_R": 11.298612579750062,
+      "wind_k": 345.64358690593826,
+      "seconds": 109975429.91742004,
+      "exterior_max_m2": 4.0354424124663117e+20,
+      "energy": {
+       "heat": 0.00524236813115495,
+       "expansion": 0.055793052952475976,
+       "required": 0.06103542108363093
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 399.40255245098865
+     }
+    ],
+    "prior_au": 1.023989535057669
+   },
+   "delivery": 0.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 345.64358690593826,
+   "end": {
+    "T": 208.63466143269358,
+    "intact": 0.5018217619261424,
+    "OH": 0.3396634581592142,
+    "H": 0.6566930179885011,
+    "O": 0.1585147799146434,
+    "free_H_share": 0.32834650899425055,
+    "steam": 884555.9856916596,
+    "hydroxyl": 565223.277593362,
+    "atomic_H": 64763.736569187924,
+    "atomic_O": 248146.5700370373
+   },
+   "source": {
+    "low": 0.13652547003027185,
+    "upper": 0.49817823808047706,
+    "OH": 0.15851477999251656,
+    "water_energy": 0.4864624460117777,
+    "OH_energy": 0.08504610000294432,
+    "low_energy": 0.0914040146043874
+   },
+   "energy": {
+    "warm": 0.0026062427380445616,
+    "dissociation": 0.3672127338646273,
+    "mechanical": 0.05579305295250635,
+    "cost": 0.42561202955517824,
+    "absorbed": 0.571508546014722,
+    "missing": -0.14589651645954377,
+    "base_missing": 0.005242368131154949,
+    "peak_missing": 0.02039960093266205,
+    "peak_R": 2.858654838389386,
+    "initial_heat": 0.0,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 20.134298467248577,
+   "wing": 9.29595567574487,
+   "required": 29.284357626533904,
+   "absorption": {
+    "solar": 15.026266634448813,
+    "from_base": 7.095201634173785,
+    "from_ocean": 15.36396066524573,
+    "cold": 22.1214682686226,
+    "warm": 30.390227299694544
+   },
+   "weak": 0.002288285789414504,
+   "peak_saturation": 2.879834995665637e-05,
+   "retained_lines": 146352,
+   "reaction_errors": {
+    "water": 6.622023784354225e-12,
+    "OH": 7.998760237059449e-11,
+    "direct": 1.3233497631048863e-11,
+    "iterations": [
+     13,
+     11
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 18271,
+     "total": 146352,
+     "skipped_extra": 0.0034968424959300427,
+     "omitted_allowance": 0.002288285789414504,
+     "solar": 15.026266634448813,
+     "base": 7.095201634173785,
+     "ocean": 15.36396066524573,
+     "screen": 9.859876278799781,
+     "cooler_faces": 9.629039605794512,
+     "opaque": 7.238605562401713,
+     "innermost": 7.798119387197393,
+     "outside": 0.00015343728266434451,
+     "required": 29.284357626533904,
+     "transmitted_extra": 0.33435182162607896,
+     "available": 24.88843119903801,
+     "gap": 4.395926427495894,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "modest": {
+   "world": {
+    "g": 1.48,
+    "k": 275.0,
+    "radius_m": 2686295.1451677657,
+    "gm": 10679948778288.82,
+    "earth_masses": 0.0267936200222466,
+    "limit_kg_s": 2028240.592935573,
+    "j_kg_m2_s": 2.2366712322923706e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2366712322923706e-08,
+      "base_R": 1.224334925452832,
+      "sonic_R": 10.921880653614478,
+      "wind_k": 394.3618104941666,
+      "seconds": 89990096.08284785,
+      "exterior_max_m2": 4.310467037134346e+20,
+      "energy": {
+       "heat": 0.007600206628621171,
+       "expansion": 0.06652387309935756,
+       "required": 0.07412407972797873
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 426.6227493592515
+     }
+    ]
+   },
+   "delivery": 0.5,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 371.14869491543675,
+   "end": {
+    "T": 231.5239309667258,
+    "intact": 0.49387127559074645,
+    "OH": 0.3089267872859699,
+    "H": 0.7033306615325373,
+    "O": 0.1972019371232837,
+    "free_H_share": 0.35166533076626866,
+    "steam": 1001689.7688380234,
+    "hydroxyl": 591521.3382826366,
+    "atomic_H": 79812.82538669706,
+    "atomic_O": 355216.6604282161
+   },
+   "source": {
+    "low": 0.1250879547563482,
+    "upper": 0.4435847470349058,
+    "OH": 0.1972019371856057,
+    "water_energy": 0.45868636532739954,
+    "OH_energy": 0.11184649808385416,
+    "low_energy": 0.0885770838055161
+   },
+   "energy": {
+    "warm": 0.004196943010202459,
+    "dissociation": 0.41349679940195,
+    "mechanical": 0.06652387309941608,
+    "cost": 0.48421761551156856,
+    "absorbed": 0.6148214053140117,
+    "missing": -0.1306037898024432,
+    "base_missing": 0.0010688993339411507,
+    "peak_missing": 0.02149652312456382,
+    "peak_R": 2.9559637635657046,
+    "initial_heat": 0.04428854190275805,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 22.151505702355607,
+   "wing": 7.8257000103110865,
+   "required": 29.846601922864252,
+   "absorption": {
+    "solar": 14.072698855079523,
+    "from_base": 6.336446600420867,
+    "from_ocean": 13.888545339976798,
+    "cold": 20.40914545550039,
+    "warm": 27.96124419505632
+   },
+   "weak": 0.0026991582794411717,
+   "peak_saturation": 1.7532815125695468e-05,
+   "retained_lines": 160866,
+   "reaction_errors": {
+    "water": 3.831255625252883e-12,
+    "OH": 6.879360904717136e-11,
+    "direct": 1.732819443489575e-11,
+    "iterations": [
+     13,
+     39
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 18229,
+     "total": 160866,
+     "skipped_extra": 0.0035481536156367886,
+     "omitted_allowance": 0.0026991582794411717,
+     "solar": 14.072698855079523,
+     "base": 6.336446600420867,
+     "ocean": 13.888545339976798,
+     "screen": 8.961756056539539,
+     "cooler_faces": 8.748592118384497,
+     "opaque": 6.4668277162277485,
+     "innermost": 7.033678971212143,
+     "outside": 9.964533712506781e-05,
+     "required": 29.846601922864252,
+     "transmitted_extra": 0.3476264739982785,
+     "available": 23.037154069898502,
+     "gap": 6.80944785296575,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "small": {
+   "world": {
+    "g": 1.36,
+    "k": 275.0,
+    "radius_m": 2518534.7652090397,
+    "gm": 8626503614450.513,
+    "earth_masses": 0.02164198206980139,
+    "limit_kg_s": 1638268.6068216653,
+    "j_kg_m2_s": 2.055319510755152e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.055319510755152e-08,
+      "base_R": 1.2701304683906147,
+      "sonic_R": 11.515454888788005,
+      "wind_k": 322.24233505618156,
+      "seconds": 122680923.16703413,
+      "exterior_max_m2": 3.896441860018943e+20,
+      "energy": {
+       "heat": 0.004190627933934427,
+       "expansion": 0.05084147864023996,
+       "required": 0.055032106574174386
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 385.6451574084842
+     }
+    ]
+   },
+   "delivery": 0.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 322.24233505618156,
+   "end": {
+    "T": 190.36904765369675,
+    "intact": 0.47912690323833573,
+    "OH": 0.349021777302171,
+    "H": 0.6927244162211575,
+    "O": 0.17185131945949328,
+    "free_H_share": 0.3463622081105788,
+    "steam": 784938.5642590472,
+    "hydroxyl": 539800.1642772293,
+    "atomic_H": 63494.96213593808,
+    "atomic_O": 250034.91614945073
+   },
+   "source": {
+    "low": 0.1434041637584502,
+    "upper": 0.5208730967635082,
+    "OH": 0.171851319661395,
+    "water_energy": 0.4936505882971163,
+    "OH_energy": 0.0895670625725149,
+    "low_energy": 0.09325102661307151
+   },
+   "energy": {
+    "warm": 0.001733714665641251,
+    "dissociation": 0.3759408769648301,
+    "mechanical": 0.050841478640260805,
+    "cost": 0.42851607027073213,
+    "absorbed": 0.583217650869631,
+    "missing": -0.15470158059889882,
+    "base_missing": 0.004190627933934427,
+    "peak_missing": 0.015705176512611316,
+    "peak_R": 2.794238834043894,
+    "initial_heat": 0.0,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 13.090316090207669,
+   "wing": 8.143435216392737,
+   "required": 21.079049726001504,
+   "absorption": {
+    "solar": 14.50769066832492,
+    "from_base": 7.067587646185082,
+    "from_ocean": 15.052383906023017,
+    "cold": 21.57527831451,
+    "warm": 29.560074574347937
+   },
+   "weak": 0.0019227801303784093,
+   "peak_saturation": 8.469739681580343e-05,
+   "retained_lines": 131759,
+   "reaction_errors": {
+    "water": 1.8474982828309283e-12,
+    "OH": 2.0244120100968224e-10,
+    "direct": 1.4367035339191148e-11,
+    "iterations": [
+     14,
+     11
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16821,
+     "total": 131759,
+     "skipped_extra": 0.00311686048647495,
+     "omitted_allowance": 0.0019227801303784093,
+     "solar": 14.50769066832492,
+     "base": 7.067587646185082,
+     "ocean": 15.052383906023017,
+     "screen": 9.443389941291748,
+     "cooler_faces": 9.22708190987836,
+     "opaque": 7.206711994723071,
+     "innermost": 7.583405050999847,
+     "outside": 0.00021356488970599173,
+     "required": 21.079049726001504,
+     "transmitted_extra": 0.29754075342617287,
+     "available": 23.953003389747046,
+     "gap": -2.8739536637455423,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "low": {
+   "world": {
+    "g": 1.38,
+    "k": 275.0,
+    "radius_m": 2546731.361413826,
+    "gm": 8950460065548.03,
+    "earth_masses": 0.02245471687168619,
+    "limit_kg_s": 1699791.5259011153,
+    "j_kg_m2_s": 2.0855447976780214e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.0855447976780214e-08,
+      "base_R": 1.261473746483822,
+      "sonic_R": 11.404360528415381,
+      "wind_k": 333.8628683438391,
+      "seconds": 116058789.0512055,
+      "exterior_max_m2": 3.966075364722096e+20,
+      "energy": {
+       "heat": 0.004706250176898097,
+       "expansion": 0.05328338744262409,
+       "required": 0.05798963761952219
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 392.53704104152297
+     }
+    ]
+   },
+   "delivery": 0.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 333.8628683438391,
+   "end": {
+    "T": 199.4124118213797,
+    "intact": 0.4907228425243365,
+    "OH": 0.34432117522634764,
+    "H": 0.6742331397249793,
+    "O": 0.16495598224931585,
+    "free_H_share": 0.33711656986248967,
+    "steam": 834126.5292889747,
+    "hydroxyl": 552528.6080477934,
+    "atomic_H": 64120.87185204277,
+    "atomic_O": 249015.51671230452
+   },
+   "source": {
+    "low": 0.1398800969864492,
+    "upper": 0.5092771574769401,
+    "OH": 0.16495598241770873,
+    "water_energy": 0.489987948642764,
+    "OH_energy": 0.08723760532938855,
+    "low_energy": 0.09230461929432887
+   },
+   "energy": {
+    "warm": 0.002161169877184304,
+    "dissociation": 0.3714646508405765,
+    "mechanical": 0.05328338744264937,
+    "cost": 0.42690920816041017,
+    "absorbed": 0.5772255539721526,
+    "missing": -0.1503163458117424,
+    "base_missing": 0.004706250176898098,
+    "peak_missing": 0.018014688179682797,
+    "peak_R": 2.8150761433573313,
+    "initial_heat": 0.0,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 16.25500974183852,
+   "wing": 8.706513479035547,
+   "required": 24.811206875062325,
+   "absorption": {
+    "solar": 14.736578897196157,
+    "from_base": 7.0724404623612,
+    "from_ocean": 15.184049729505867,
+    "cold": 21.809019359557357,
+    "warm": 29.920628626702026
+   },
+   "weak": 0.002048959999175085,
+   "peak_saturation": 4.8508863884617416e-05,
+   "retained_lines": 136540,
+   "reaction_errors": {
+    "water": 1.2800274078531015e-12,
+    "OH": 1.7241974167858665e-10,
+    "direct": 1.3834516865429691e-11,
+    "iterations": [
+     14,
+     11
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 17508,
+     "total": 136540,
+     "skipped_extra": 0.003306857501451931,
+     "omitted_allowance": 0.002048959999175085,
+     "solar": 14.736578897196157,
+     "base": 7.0724404623612,
+     "ocean": 15.184049729505867,
+     "screen": 9.629436748238241,
+     "cooler_faces": 9.406106185901201,
+     "opaque": 7.2134920791998205,
+     "innermost": 7.673713284999561,
+     "outside": 0.00018232742231260758,
+     "required": 24.811206875062325,
+     "transmitted_extra": 0.3152267573136099,
+     "available": 24.368064605433574,
+     "gap": 0.44314226962875125,
+     "ring_error": 1.6653345369377348e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "mid": {
+   "world": {
+    "g": 1.43,
+    "k": 275.0,
+    "radius_m": 2616802.904882908,
+    "gm": 9792150143495.18,
+    "earth_masses": 0.02456633038156151,
+    "limit_kg_s": 1859637.7965343574,
+    "j_kg_m2_s": 2.1611080149851957e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.1611080149851957e-08,
+      "base_R": 1.2417311521150376,
+      "sonic_R": 11.149180632484368,
+      "wind_k": 363.61428340527635,
+      "seconds": 101737545.10314457,
+      "exterior_max_m2": 4.1390185214149014e+20,
+      "energy": {
+       "heat": 0.006085877299980077,
+       "expansion": 0.0596861946220678,
+       "required": 0.06577207192204787
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 409.65386025288234
+     }
+    ]
+   },
+   "delivery": 0.5,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 341.0418455343324,
+   "end": {
+    "T": 208.31833383870503,
+    "intact": 0.468099931292663,
+    "OH": 0.31832590715891285,
+    "H": 0.7454742302557611,
+    "O": 0.21357416154842412,
+    "free_H_share": 0.37273711512788055,
+    "steam": 870496.3247869719,
+    "hydroxyl": 558850.6074838534,
+    "atomic_H": 77563.01165688693,
+    "atomic_O": 352727.85260664514
+   },
+   "source": {
+    "low": 0.1323734208368375,
+    "upper": 0.4657133582900349,
+    "OH": 0.2135741615499417,
+    "water_energy": 0.4648938637841692,
+    "OH_energy": 0.1170399940045299,
+    "low_energy": 0.09055266460803271
+   },
+   "energy": {
+    "warm": 0.00297440316208998,
+    "dissociation": 0.42310288255440237,
+    "mechanical": 0.059686194622107155,
+    "cost": 0.4857634803385995,
+    "absorbed": 0.6272101900927156,
+    "missing": -0.1414467097541161,
+    "base_missing": -0.0005361931763969222,
+    "peak_missing": 0.01483905982362177,
+    "peak_R": 2.8934279285750755,
+    "initial_heat": 0.045276332304016356,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 12.917562482193166,
+   "wing": 6.609813607909208,
+   "required": 19.385929380348255,
+   "absorption": {
+    "solar": 13.404010027785793,
+    "from_base": 6.2134915943075555,
+    "from_ocean": 13.347919633280956,
+    "cold": 19.61750162209335,
+    "warm": 26.751929661066747
+   },
+   "weak": 0.002181197909162775,
+   "peak_saturation": 6.664852598158769e-05,
+   "retained_lines": 140238,
+   "reaction_errors": {
+    "water": 1.121648455539026e-12,
+    "OH": 3.043158715472505e-12,
+    "direct": 1.835190333032699e-11,
+    "iterations": [
+     14,
+     39
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16432,
+     "total": 140238,
+     "skipped_extra": 0.003051154209416077,
+     "omitted_allowance": 0.002181197909162775,
+     "solar": 13.404010027785793,
+     "base": 6.2134915943075555,
+     "ocean": 13.347919633280956,
+     "screen": 8.35796484284246,
+     "cooler_faces": 8.16353694019115,
+     "opaque": 6.337284387808024,
+     "innermost": 6.681852091406036,
+     "outside": 0.00014594273890775086,
+     "required": 19.385929380348255,
+     "transmitted_extra": 0.300580962737341,
+     "available": 21.764156068537414,
+     "gap": -2.3782266881891587,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "high": {
+   "world": {
+    "g": 1.45,
+    "k": 275.0,
+    "radius_m": 2644667.92448484,
+    "gm": 10141689224658.479,
+    "earth_masses": 0.02544324632170661,
+    "limit_kg_s": 1926019.1404855584,
+    "j_kg_m2_s": 2.1913333019080654e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.1913333019080654e-08,
+      "base_R": 1.2345141272205844,
+      "sonic_R": 11.05518744572142,
+      "wind_k": 375.79402900902517,
+      "seconds": 96766742.99204051,
+      "exterior_max_m2": 4.2077685192994973e+20,
+      "energy": {
+       "heat": 0.006675060210287171,
+       "expansion": 0.06236844661283774,
+       "required": 0.0690435068231249
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 416.45829997212644
+     }
+    ]
+   },
+   "delivery": 0.5,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 352.96428723198636,
+   "end": {
+    "T": 217.46964139618768,
+    "intact": 0.47871085513097156,
+    "OH": 0.31454845257839087,
+    "H": 0.7280298371596661,
+    "O": 0.20674069229063757,
+    "free_H_share": 0.36401491857983304,
+    "steam": 922006.2697404606,
+    "hydroxyl": 571930.8581399367,
+    "atomic_H": 78451.89552756,
+    "atomic_O": 353630.11707760126
+   },
+   "source": {
+    "low": 0.1293600661759523,
+    "upper": 0.4566091117871024,
+    "OH": 0.20674069174898435,
+    "water_energy": 0.46235357796469434,
+    "OH_energy": 0.11487975280161576,
+    "low_energy": 0.0897355803647462
+   },
+   "energy": {
+    "warm": 0.003449623105009444,
+    "dissociation": 0.419129921680127,
+    "mechanical": 0.06236844661288408,
+    "cost": 0.4849479913980206,
+    "absorbed": 0.6221011209486833,
+    "missing": -0.13715312955066272,
+    "base_missing": 9.147171495695744e-05,
+    "peak_missing": 0.01744747540869898,
+    "peak_R": 2.9177718194808278,
+    "initial_heat": 0.0448677901823731,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 16.069827935983845,
+   "wing": 7.0804681637742775,
+   "required": 23.01314297020746,
+   "absorption": {
+    "solar": 13.648925254121915,
+    "from_base": 6.255155098546343,
+    "from_ocean": 13.54257727678398,
+    "cold": 19.90408035266826,
+    "warm": 27.191502530905893
+   },
+   "weak": 0.002334844735349495,
+   "peak_saturation": 3.802981943089831e-05,
+   "retained_lines": 146738,
+   "reaction_errors": {
+    "water": 6.0532264964385796e-12,
+    "OH": 5.770759083805789e-10,
+    "direct": 1.7250811890079376e-11,
+    "iterations": [
+     13,
+     38
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 17085,
+     "total": 146738,
+     "skipped_extra": 0.0032639993990441654,
+     "omitted_allowance": 0.002334844735349495,
+     "solar": 13.648925254121915,
+     "base": 6.255155098546343,
+     "ocean": 13.54257727678398,
+     "screen": 8.5764668956939,
+     "cooler_faces": 8.374617348571999,
+     "opaque": 6.381398500120658,
+     "innermost": 6.803996072122596,
+     "outside": 0.00012589439333556977,
+     "required": 23.01314297020746,
+     "transmitted_extra": 0.3185367528286846,
+     "available": 22.227726994551162,
+     "gap": 0.7854159756562993,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "light": {
+   "world": {
+    "g": 1.47,
+    "k": 275.0,
+    "radius_m": 2672441.856620298,
+    "gm": 10498659851213.732,
+    "earth_masses": 0.026338806359079488,
+    "limit_kg_s": 1993811.817238548,
+    "j_kg_m2_s": 2.2215585888309368e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2215585888309368e-08,
+      "base_R": 1.227645758983611,
+      "sonic_R": 10.965338460358375,
+      "wind_k": 388.13284386349756,
+      "seconds": 92164435.0180344,
+      "exterior_max_m2": 4.2762895082213704e+20,
+      "energy": {
+       "heat": 0.007286232447298325,
+       "expansion": 0.0651210040388705,
+       "required": 0.07240723648616883
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 423.2400738334799
+     }
+    ]
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 344.3816973558889,
+   "end": {
+    "T": 213.13027933146506,
+    "intact": 0.44108072803446574,
+    "OH": 0.2967324810995901,
+    "H": 0.8211060628314784,
+    "O": 0.26218679086594415,
+    "free_H_share": 0.4105530314157392,
+    "steam": 879431.9679112999,
+    "hydroxyl": 558527.589925432,
+    "atomic_H": 91596.12235788615,
+    "atomic_O": 464256.1370439298
+   },
+   "source": {
+    "low": 0.12704260082206287,
+    "upper": 0.43187667114459194,
+    "OH": 0.26218679083959445,
+    "water_energy": 0.4436086906285176,
+    "OH_energy": 0.14770230543560386,
+    "low_energy": 0.08936875609326131
+   },
+   "energy": {
+    "warm": 0.003620865139426667,
+    "dissociation": 0.4768507761895699,
+    "mechanical": 0.06512100403892472,
+    "cost": 0.5455926453679213,
+    "absorbed": 0.6806797521573823,
+    "missing": -0.135087106789461,
+    "base_missing": -0.005826229139780106,
+    "peak_missing": 0.010940594668010228,
+    "peak_R": 2.943013647303902,
+    "initial_heat": 0.08936875609326131,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 12.639453756897186,
+   "wing": 5.696712794399805,
+   "required": 18.20107944450753,
+   "absorption": {
+    "solar": 12.367106972402208,
+    "from_base": 5.687925096620819,
+    "from_ocean": 12.256018571218151,
+    "cold": 18.055032069023028,
+    "warm": 24.62312554362036
+   },
+   "weak": 0.0021459165939158088,
+   "peak_saturation": 8.324327288224243e-05,
+   "retained_lines": 137613,
+   "reaction_errors": {
+    "water": 1.1253848330658456e-12,
+    "OH": 3.7926142315656414e-11,
+    "direct": 1.4234891043685138e-11,
+    "iterations": [
+     14,
+     147
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16144,
+     "total": 137613,
+     "skipped_extra": 0.003062539306575276,
+     "omitted_allowance": 0.0021459165939158088,
+     "solar": 12.367106972402208,
+     "base": 5.687925096620819,
+     "ocean": 12.256018571218151,
+     "screen": 7.644631297881535,
+     "cooler_faces": 7.466232799478196,
+     "opaque": 5.801809468300083,
+     "innermost": 6.11689887504925,
+     "outside": 0.00012395287477505497,
+     "required": 18.20107944450753,
+     "transmitted_extra": 0.29791083346003616,
+     "available": 20.013884186877657,
+     "gap": -1.8128047423701261,
+     "ring_error": 5.551115123125783e-17,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "heavy": {
+   "world": {
+    "g": 1.49,
+    "k": 275.0,
+    "radius_m": 2700126.232369732,
+    "gm": 10863115689389.438,
+    "earth_masses": 0.027253145130330957,
+    "limit_kg_s": 2063026.018604667,
+    "j_kg_m2_s": 2.2517838757538065e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2517838757538065e-08,
+      "base_R": 1.2211026408838603,
+      "sonic_R": 10.879357122173404,
+      "wind_k": 400.630435650584,
+      "seconds": 87894790.84976138,
+      "exterior_max_m2": 4.344590738673508e+20,
+      "energy": {
+       "heat": 0.00791985048588891,
+       "expansion": 0.06794458916851863,
+       "required": 0.07586443965440753
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 430.0000973921993
+     }
+    ]
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 356.35079540311796,
+   "end": {
+    "T": 222.1625722296078,
+    "intact": 0.4514908016417116,
+    "OH": 0.2936973799049448,
+    "H": 0.8033210168116319,
+    "O": 0.25481181845334355,
+    "free_H_share": 0.40166050840581596,
+    "steam": 931437.2709475297,
+    "hydroxyl": 572005.4344393972,
+    "atomic_H": 92723.00513323188,
+    "atomic_O": 466860.3080845078
+   },
+   "source": {
+    "low": 0.12425856997842573,
+    "upper": 0.42425062838607225,
+    "OH": 0.25481181845292394,
+    "water_energy": 0.44185876610871466,
+    "OH_energy": 0.14550064125336537,
+    "low_energy": 0.08860554602274555
+   },
+   "energy": {
+    "warm": 0.004118620983696019,
+    "dissociation": 0.4730107287842967,
+    "mechanical": 0.06794458916858169,
+    "cost": 0.5450739389365744,
+    "absorbed": 0.6759649533848258,
+    "missing": -0.13089101444825135,
+    "base_missing": -0.00512296687880523,
+    "peak_missing": 0.013732310154340288,
+    "peak_R": 2.9691296686270205,
+    "initial_heat": 0.08860554602274555,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 15.753326744112869,
+   "wing": 6.123559971733193,
+   "required": 21.74599570139781,
+   "absorption": {
+    "solar": 12.663642514898417,
+    "from_base": 5.756875959904596,
+    "from_ocean": 12.507738991867436,
+    "cold": 18.42051847480301,
+    "warm": 25.171381506765854
+   },
+   "weak": 0.002393245753227343,
+   "peak_saturation": 4.529359181792783e-05,
+   "retained_lines": 147500,
+   "reaction_errors": {
+    "water": 6.213341906952108e-12,
+    "OH": 1.9088921524197666e-12,
+    "direct": 1.3841039425699364e-11,
+    "iterations": [
+     13,
+     136
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16833,
+     "total": 147500,
+     "skipped_extra": 0.0032583462673591544,
+     "omitted_allowance": 0.002393245753227343,
+     "solar": 12.663642514898417,
+     "base": 5.756875959904596,
+     "ocean": 12.507738991867436,
+     "screen": 7.895422400505711,
+     "cooler_faces": 7.7088180367294745,
+     "opaque": 5.873686732986599,
+     "innermost": 6.264156851580738,
+     "outside": 0.00010561727784278532,
+     "required": 21.74599570139781,
+     "transmitted_extra": 0.31678119234176266,
+     "available": 20.561458161157358,
+     "gap": 1.184537540240452,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "triple": {
+   "world": {
+    "g": 1.48,
+    "k": 273.16,
+    "radius_m": 2686295.1451677657,
+    "gm": 10679948778288.82,
+    "earth_masses": 0.0267936200222466,
+    "limit_kg_s": 2028240.592935573,
+    "j_kg_m2_s": 2.2366712322923706e-08,
+    "surface_pa": 611.6570697405126,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2366712322923706e-08,
+      "base_R": 1.2180433763659482,
+      "sonic_R": 10.856632759567688,
+      "wind_k": 396.73190794492047,
+      "seconds": 88182998.00128616,
+      "exterior_max_m2": 4.3234004942381266e+20,
+      "energy": {
+       "heat": 0.007700916054589685,
+       "expansion": 0.06686233047598675,
+       "required": 0.07456324653057643
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 427.90282109644386
+     }
+    ]
+   },
+   "delivery": 1.0,
+   "water_spectrum": "cutoff",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 353.49086687051846,
+   "end": {
+    "T": 220.35921588046244,
+    "intact": 0.45269916213511796,
+    "OH": 0.29421449264896055,
+    "H": 0.8003871830808036,
+    "O": 0.2530863452159215,
+    "free_H_share": 0.4001935915404018,
+    "steam": 918182.8170303688,
+    "hydroxyl": 563350.7924735537,
+    "atomic_H": 90826.64240143221,
+    "atomic_O": 455880.3410302184
+   },
+   "source": {
+    "low": 0.12232576602959573,
+    "upper": 0.42497507184138245,
+    "OH": 0.25308634519406875,
+    "water_energy": 0.4396335030410143,
+    "OH_energy": 0.1435450124330873,
+    "low_energy": 0.0866705024611473
+   },
+   "energy": {
+    "warm": 0.003974900262422265,
+    "dissociation": 0.4681860034457648,
+    "mechanical": 0.06686233047604749,
+    "cost": 0.5390232341842345,
+    "absorbed": 0.6698490179352491,
+    "missing": -0.1308257837510146,
+    "base_missing": -0.005072489443551556,
+    "peak_missing": 0.013308014342376162,
+    "peak_R": 2.9397790493616345,
+    "initial_heat": 0.0866705024611473,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 14.802913084222723,
+   "wing": 5.959197577718777,
+   "required": 20.631284878190485,
+   "absorption": {
+    "solar": 12.490817682048977,
+    "from_base": 5.6914353858476865,
+    "from_ocean": 12.060929251625746,
+    "cold": 18.182253067896664,
+    "warm": 24.55174693367472
+   },
+   "weak": 0.002304318943048747,
+   "peak_saturation": 5.168484166827893e-05,
+   "retained_lines": 143912,
+   "reaction_errors": {
+    "water": 6.09978831767749e-12,
+    "OH": 8.138178623834022e-11,
+    "direct": 1.3697598610917794e-11,
+    "iterations": [
+     13,
+     145
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16412,
+     "total": 143912,
+     "skipped_extra": 0.003123190274466849,
+     "omitted_allowance": 0.002304318943048747,
+     "solar": 12.490817682048977,
+     "base": 5.6914353858476865,
+     "ocean": 12.060929251625746,
+     "screen": 7.752377903717367,
+     "cooler_faces": 7.5745875802396965,
+     "opaque": 5.804132474122954,
+     "innermost": 6.167374595067752,
+     "outside": 8.790473962989779e-05,
+     "required": 20.631284878190485,
+     "transmitted_extra": 0.32356456592927857,
+     "available": 20.245499904709394,
+     "gap": 0.38578497348109053,
+     "ring_error": 1.1102230246251565e-16,
+     "monotonic_error": 0.0
+    }
+   ]
+  },
+  "other": {
+   "world": {
+    "g": 1.48,
+    "k": 275.0,
+    "radius_m": 2686295.1451677657,
+    "gm": 10679948778288.82,
+    "earth_masses": 0.0267936200222466,
+    "limit_kg_s": 2028240.592935573,
+    "j_kg_m2_s": 2.2366712322923706e-08,
+    "surface_pa": 698.4358600895754,
+    "au": 1.0276103496231834,
+    "paths": [
+     {
+      "j_kg_m2_s": 2.2366712322923706e-08,
+      "base_R": 1.224334925452832,
+      "sonic_R": 10.921880653614478,
+      "wind_k": 394.3618104941666,
+      "seconds": 89990096.08284785,
+      "exterior_max_m2": 4.310467037134346e+20,
+      "energy": {
+       "heat": 0.007600206628621171,
+       "expansion": 0.06652387309935756,
+       "required": 0.07412407972797873
+      },
+      "base_pa": 1.0,
+      "base_k": 212.57335683415775,
+      "sonic_v": 426.6227493592515
+     }
+    ]
+   },
+   "delivery": 1.0,
+   "water_spectrum": "reported",
+   "chemistry_grid": [
+    288,
+    4,
+    60,
+    4,
+    48
+   ],
+   "emission_shells": 66,
+   "absorption_shells": 66,
+   "spacing": "focused",
+   "temperature_start_K": 353.4716219201569,
+   "end": {
+    "T": 219.87834868197075,
+    "intact": 0.4544221367390863,
+    "OH": 0.2976102826065351,
+    "H": 0.7935454439152921,
+    "O": 0.24796758065437852,
+    "free_H_share": 0.39677272195764607,
+    "steam": 921677.4240627345,
+    "hydroxyl": 569852.9227610506,
+    "atomic_H": 90050.2529117881,
+    "atomic_O": 446659.9931999997
+   },
+   "source": {
+    "low": 0.11568167297810987,
+    "upper": 0.4298961902893159,
+    "OH": 0.2479675806446204,
+    "water_energy": 0.44492445778264644,
+    "OH_energy": 0.1406403237537354,
+    "low_energy": 0.08186892046452851
+   },
+   "energy": {
+    "warm": 0.0039209406385883735,
+    "dissociation": 0.464428382827488,
+    "mechanical": 0.06652387309941608,
+    "cost": 0.5348731965654925,
+    "absorbed": 0.6674337020009107,
+    "missing": -0.1325605054354182,
+    "base_missing": -0.004384800637853514,
+    "peak_missing": 0.013952183114766703,
+    "peak_R": 2.9559637635657046,
+    "initial_heat": 0.08186892046452851,
+    "pressure_ratio_error": 2.220446049250313e-16
+   },
+   "core": 14.611634406756414,
+   "wing": 5.999780504203259,
+   "required": 20.478854405524256,
+   "absorption": {
+    "solar": 12.707929135534739,
+    "from_base": 5.775407829624925,
+    "from_ocean": 12.501484923693125,
+    "cold": 18.483336965159666,
+    "warm": 25.209414059227864
+   },
+   "weak": 0.002309515656851781,
+   "peak_saturation": 5.2604104198076755e-05,
+   "retained_lines": 144508,
+   "reaction_errors": {
+    "water": 6.515946528000416e-12,
+    "OH": 3.777274158603752e-11,
+    "direct": 1.4379664126096259e-11,
+    "iterations": [
+     13,
+     118
+    ]
+   },
+   "tests": [
+    {
+     "depth": 32,
+     "frequency_nodes": 57,
+     "resolution": 1,
+     "tolerance": 1e-06,
+     "filtered": 16528,
+     "total": 144508,
+     "skipped_extra": 0.0031421946364397465,
+     "omitted_allowance": 0.002309515656851781,
+     "solar": 12.707929135534739,
+     "base": 5.775407829624925,
+     "ocean": 12.501484923693125,
+     "screen": 7.853342697892953,
+     "cooler_faces": 7.668532882194928,
+     "opaque": 5.891872561533533,
+     "innermost": 6.249585264485873,
+     "outside": 0.00011314714957005252,
+     "required": 20.478854405524256,
+     "transmitted_extra": 0.30893711731323764,
+     "available": 20.563581349084544,
+     "gap": -0.08472694356028754,
+     "ring_error": 5.551115123125783e-17,
+     "monotonic_error": 0.0
+    }
+   ]
+  }
+ },
+ "comparisons": {
+  "0.0": {
+   "keys": [
+    "small",
+    "low",
+    "none"
+   ],
+   "bracket": [
+    "small",
+    "low"
+   ]
+  },
+  "0.5": {
+   "keys": [
+    "half",
+    "mid",
+    "high",
+    "modest"
+   ],
+   "bracket": [
+    "mid",
+    "high"
+   ]
+  },
+  "1.0": {
+   "keys": [
+    "light",
+    "tight",
+    "heavy"
+   ],
+   "bracket": [
+    "tight",
+    "heavy"
+   ]
+  }
+ },
+ "transit": [
+  {
+   "case": "dense",
+   "sha256": "63b7f8bcbee44c4b65cbe974edc5930e29cb251265db16c5d182828c168ea613",
+   "grid": [
+    60,
+    4,
+    48
+   ],
+   "low": 0.1256332085548521,
+   "absorbed": 0.08898145271066214,
+   "error": 2.220446049250313e-16,
+   "pressure_Pa": [
+    3.043765998687686,
+    48.66125645259608,
+    347.0195920926727
+   ],
+   "years": [
+    4.06254361874384,
+    71.78985866332498,
+    412.5680760278336
+   ],
+   "recycling_years": [
+    5.002259626543239,
+    107.47995936174895,
+    1265.0001657315922
+   ],
+   "supply_at_one_year": 0.030294691149305754,
+   "supply_at_ten_years": 0.15454233614421287,
+   "power_at_half": 0.5051551584327625,
+   "total_years": 762.529449441677
+  },
+  {
+   "case": "modest",
+   "sha256": "9f57f25c373d5ec4d18f5ba8cb9b72bc16ff21cf1ffae6a84deeb12e5f69ad70",
+   "grid": [
+    60,
+    4,
+    48
+   ],
+   "low": 0.12508795475634818,
+   "absorbed": 0.08857708380551609,
+   "error": 2.220446049250313e-16,
+   "pressure_Pa": [
+    3.1114305372222173,
+    49.13737482876755,
+    347.84352482991267
+   ],
+   "years": [
+    4.190456492380731,
+    72.42955073405518,
+    413.4313961292798
+   ],
+   "recycling_years": [
+    5.143446313835176,
+    108.45688504862336,
+    1270.4568442931018
+   ],
+   "supply_at_one_year": 0.029374820755871858,
+   "supply_at_ten_years": 0.1524241670692908,
+   "power_at_half": 0.5050744629938959,
+   "total_years": 762.529449441677
+  },
+  {
+   "case": "other",
+   "sha256": "6b33579182d28b75e470c192c5377a5b8c64ac31007417c747c8c42e35b707ea",
+   "grid": [
+    60,
+    4,
+    48
+   ],
+   "low": 0.11568167297810984,
+   "absorbed": 0.08186892046452848,
+   "error": 3.3306690738754696e-16,
+   "pressure_Pa": [
+    3.099435561262122,
+    68.83381876611243,
+    461.3325747876403
+   ],
+   "years": [
+    4.167985341482994,
+    98.17711793178644,
+    529.9176236037204
+   ],
+   "recycling_years": [
+    5.263078303486532,
+    143.83170644063017,
+    1647.58522909217
+   ],
+   "supply_at_one_year": 0.030200086649495594,
+   "supply_at_ten_years": 0.14662201969511432,
+   "power_at_half": 0.5064403318031835,
+   "total_years": 762.529449441677
+  },
+  {
+   "case": "dense",
+   "sha256": "63b7f8bcbee44c4b65cbe974edc5930e29cb251265db16c5d182828c168ea613",
+   "grid": [
+    120,
+    6,
+    96
+   ],
+   "low": 0.1256324540373682,
+   "absorbed": 0.088980921265188,
+   "error": 6.005716900903124e-06,
+   "pressure_Pa": [
+    3.043767899340413,
+    48.66210548972346,
+    346.99701421611707
+   ],
+   "years": [
+    4.062494696505527,
+    71.78531900138314,
+    412.4907190227603
+   ],
+   "recycling_years": [
+    5.001734885686881,
+    107.47174688096682,
+    1264.8736687463804
+   ],
+   "supply_at_one_year": 0.030301101838755583,
+   "supply_at_ten_years": 0.15455001091211504,
+   "power_at_half": 0.5051552836554434,
+   "total_years": 762.5211121593826
+  }
+ ]
+}

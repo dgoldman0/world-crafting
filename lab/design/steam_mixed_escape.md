@@ -19,8 +19,10 @@ the fragments formed below it reach the wind and the gas receives
 the full brightness of the ocean. With half the fragments delivered,
 even that warm source leaves a 6.21 W/m² deficit on the coarse grid.
 Saturated steam between ocean and wind absorbs some of that light.
-How much radiation reaches the gas and how many fragments survive
-remain unknown.
+In the [size comparison](steam_size.md), even a generous estimate
+of transmission through that steam leaves a shortfall of 1.89 W/m²
+on this world with full delivery. Fragment survival affects the
+radius at which a shortage first appears.
 
 ![At 1 Pa, 45.7% of the oxygen remains in water. The estimated 18.57 W/m² from the Sun and a cold lower atmosphere falls short of the required 22.57 W/m².](../validation/steam_mixed_escape.svg)
 

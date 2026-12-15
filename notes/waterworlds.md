@@ -12,7 +12,7 @@ images in its source and `comparison.py` sets the lab's results beside them.
 
 ## Limits on water retention and thermal balance
 
-The [synthesis of 14 December 2026](../lab/design/waterworld_limits.md)
+The [synthesis updated on 15 December 2026](../lab/design/waterworld_limits.md)
 compares the saved freezing and water lifetime contours at the same
 gravity. At 1.5 m/s² the printed equations give a liquid interval
 0.08171 AU wide around the Sun. Fitting the wind to the published
@@ -44,10 +44,14 @@ When [steam and fragments flow together](../lab/design/steam_mixed_escape.md),
 the gas can maintain pressure at a lower temperature. For a wind
 starting at 1 Pa with all the fragments from below, the estimated
 heat supply with a 213 K lower boundary falls short by about
-4 W/m². Full ocean brightness at 275 K could close the integrated
-deficit, though the intervening steam absorbs radiation and the
-fragments can recombine. The mixed calculation prescribes the loss
-rate, leaving the ocean lifetime uncertain.
+4 W/m². Including [transmission through the lower steam](../lab/design/steam_size.md)
+leaves a shortfall of 1.89 W/m². The estimated power first falls
+short near 2,500–2,700 km radius in the size comparison at 275 K.
+The larger value comes from the case with all the fragments from
+below reaching the wind. At 1.48 m/s² the median trip takes 72–98
+years at the mean upward speed, depending on the spectrum. Faster mixing
+could shorten the journey. The mixed calculation prescribes the
+loss rate, leaving the ocean lifetime uncertain.
 
 On the larger world at 2.3 m/s², atmospheric expansion increases absorption nearly
 as fast as emission from 440 to 600 K under clear steam. In the

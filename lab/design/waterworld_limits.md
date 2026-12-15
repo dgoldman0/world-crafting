@@ -1,6 +1,6 @@
 # How small and how close to a star can a waterworld keep a liquid ocean?
 
-14 December 2026 · [Study aims](waterworlds.md) · [Numerical record](../validation/waterworld_limits.json)
+15 December 2026 · [Study aims](waterworlds.md) · [Numerical record](../validation/waterworld_limits.json)
 
 **The minimum mass depends on how quickly water escapes from a
 world barely warm enough to thaw.** At a surface gravity of
@@ -9,6 +9,10 @@ world barely warm enough to thaw.** At a surface gravity of
 permit a liquid ocean lasting a billion years up to 319 K. Fitting
 the wind to two different features of their figures puts the limit
 at 276.6 K or 269.7 K. The second fit removes the entire liquid range.
+In the [physical comparison at 275 K](steam_size.md), the rapid
+loss of water requires more heat than the estimated supply above
+roughly 2,500–2,700 km radius for the winds tested. The uncertainty
+depends strongly on how many fragments of water reach the wind.
 
 **Closer to the star, retaining water can make the ocean hotter.**
 Escaping water removes heat. On the larger world tested under the
@@ -104,9 +108,23 @@ at the original sonic radius. Even then the wind needs about
 a 213 K lower boundary. Assigning that boundary the brightness of
 the 275 K ocean could close the integrated deficit. If only half
 the fragments arrive, even the warmer source falls short by about
-6 W/m² on the coarser grid. How much heat and dissociated gas
-actually reach the wind remains open, as does the effect of
-stronger irradiation early in the star’s life.
+6 W/m² on the coarser grid.
+
+In the [size comparison](steam_size.md), the intervening steam
+absorbs radiation at many of the same wavelengths as the wind.
+At 1.50 m/s² even a generous estimate leaves a 1.89 W/m² shortfall.
+At the paper’s 1.48 m/s², equivalent to 2,686 km radius, full
+delivery leaves just 0.14 W/m² to spare on the finer grid, less
+than the change with refinement. At the mean upward speed, the median
+trip from the site of dissociation takes 72 or 98 years under
+the two estimates of ultraviolet absorption.
+
+When half the fragments arrive, the heat budget changes from
+possible surplus to deficit between 2,617 and 2,645 km radius.
+If all the products from below return to water there, that change
+occurs between 2,519 and 2,547 km. These are adjacent tests at
+275 K and fixed sunlight. Neither the escape rate nor its evolution
+under a changing star has been determined.
 
 At **2.3 m/s²**, the ×4/3 calculation permits a much wider interval
 of 0.08154 AU around the Sun and 0.00762 AU around the red dwarf
@@ -222,12 +240,11 @@ changing stellar spectrum remains open.
 
 ## What to resolve first
 
-1. **Minimum mass.** At 1.5 m/s² and 275 K, determine how much
-   radiation passes through the saturated atmosphere into the wind
-   and how many fragments reach it before returning to water.
-   These quantities affect whether the wind can sustain a loss
-   of 2.10 million kg/s. The escape rate also depends on where the
-   gas heats and how the species separate.
+1. **Minimum mass.** Near 2,500–2,700 km radius, the remaining
+   uncertainty concerns vertical mixing, chemical recycling and
+   where the gas absorbs heat. A physical minimum requires a flow
+   whose temperature and composition evolve with its speed and
+   whose loss rate follows from those processes.
 2. **Inner orbits.** At 2.3 m/s², determine whether the sunlit
    cloud and overlapping ice can supply the required net cooling
    at the orbits above. Compare the two stars with their own

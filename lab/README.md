@@ -14,7 +14,7 @@ Every product records its producer, its inputs and the values it read, from whic
 changed parameter makes stale. A fit also records the states it was fitted on, against which the lab checks
 each run that uses it.
 
-**State on 14 December 2026.** Stages 1 and 2 passed. The lab closed
+**State on 15 December 2026.** Stages 1 and 2 passed. The lab closed
 [stage 9](design/waterworlds.md#the-completed-comparison) as a qualified
 reproduction and is testing physical limits on escape in stage 10.
 In the [near-freezing calculation](design/steam_freezing.md), direct
@@ -31,8 +31,12 @@ raises that share to 18–19%. When [steam and fragments flow
 together](design/steam_mixed_escape.md), the gas can exert the
 same pressure at a lower temperature. Even with full delivery of
 fragments from below, the deepest wind needs about 4 W/m² more
-heat with a 213 K lower boundary. Assigning that boundary the
-brightness of the 275 K ocean could close the integrated deficit.
+heat with a 213 K lower boundary. When the intervening steam
+[absorbs radiation from below](design/steam_size.md), the shortfall
+is 1.89 W/m² even with generous heating. At 275 K the estimated
+power first falls short near 2,500–2,700 km radius, depending on
+how many fragments reach the wind. These tests prescribe the water
+loss rate. The physical minimum size remains open.
 
 The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
@@ -197,6 +201,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
 | [design/steam_freezing.md](design/steam_freezing.md) | Ultraviolet heating, molecular collisions and water destruction along prescribed winds near freezing. |
+| [design/steam_size.md](design/steam_size.md) | Radius at which rapid water loss requires more heat than the atmosphere supplies in a prescribed wind. |
 | [design/steam_mixed_escape.md](design/steam_mixed_escape.md) | Joint mass and heat budgets for steam, hydroxyl, hydrogen and oxygen above a 275 K ocean. |
 | [design/steam_cold_hydrogen.md](design/steam_cold_hydrogen.md) | Hydrogen production in cold steam and conditional oxygen loss above a 275 K ocean. |
 | [design/steam_heat_balance.md](design/steam_heat_balance.md) | Infrared heating, cooling and inward energy transport at the billion-year loss rate over a 275 K ocean. |
