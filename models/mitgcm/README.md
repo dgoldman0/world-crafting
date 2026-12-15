@@ -39,6 +39,11 @@ its minimum. Calculating power transferred into the water requires the turbulent
 The [wave comparison](../../lab/design/wave_exchange.md) checks the boundary against eight saved
 states and separates it from the cubic wind scaling used in estimates of wave dissipation.
 
+The optional upstream diagnostic `GGL90flx` uses the first interior value after enforcing
+the lower bound on turbulent energy. To measure [energy transferred through the surface](../../lab/design/wave_energy.md#what-the-ocean-code-can-measure),
+retain the value immediately after the implicit solve and the subsequent adjustment separately.
+The exchange records from the coupled comparison omit both quantities.
+
 [The lab setup](../../lab/worldlab/seas.py) writes the ocean inputs, and running
 `PYTHONPATH=python:lab python lab/tools/lunar_seas.py` with the orientation record, the binary ExoPlaSim land mask,
 and a new output directory reproduces the map by routing runoff on the height grid, rotating wet pixels into the

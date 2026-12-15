@@ -329,6 +329,12 @@ is shallow. A change at depth under identical gas transfer would
 identify transport as the cause. The same comparison under both
 tidal histories would test whether the tide modulates that exchange.
 
+The [energy comparison across gravities](wave_energy.md)
+calculates the work of mixing to 13.1 m once, the cost of
+submerging gas and the frequency range required to compare
+wave losses. It also identifies the measurements needed to
+separate turbulent energy transfer from numerical adjustments.
+
 ## Records and checks
 
 The [numerical record](../validation/wave_exchange.json) identifies

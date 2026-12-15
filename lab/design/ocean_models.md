@@ -64,6 +64,16 @@ At the reference gas transfer rate, [uniformly mixing the upper
 gave respectively 0.550 or 1.257 g/m² of oxygen below 100 m
 after 896 days in the water moon calculation.
 
+For comparisons across gravities, [check the spectral range
+against breaking power](wave_energy.md#which-waves-to-include).
+In a similarity calculation at twice Earth gravity, retaining
+the 0.03–3 Hz band included 99.4% of the wave variance but only
+75.5% of the breaking loss. Measure the signed energy flux
+before applying the ocean's interior minimum, and account for
+the adjustment separately. The [energy budget](wave_energy.md#measuring-each-transfer-once)
+distinguishes gas pushed below the surface, spray lifted above
+it and the power that stirs the water.
+
 ### Oxygen as a measure of exchange with deeper water
 
 A density threshold locates a change in stratification. Near the

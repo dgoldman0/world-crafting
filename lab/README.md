@@ -239,6 +239,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
 | [design/steam_freezing.md](design/steam_freezing.md) | Ultraviolet heating, molecular collisions and water destruction along prescribed winds near freezing. |
+| [design/wave_energy.md](design/wave_energy.md) | Energy and momentum budgets for waves, spray, entrained gas and turbulent mixing from low to high gravity. |
 | [design/wave_exchange.md](design/wave_exchange.md) | Wave energy, spray, rain and turbulent mixing on the Open Moon and oxygen uptake on a water moon. |
 | [design/waterworld_tides.md](design/waterworld_tides.md) | Tidal currents through 551 km of ocean, dissipation by depth and oxygen exchange over 128 orbits. |
 | [design/waterworld_moons.md](design/waterworld_moons.md) | Tidal heating, stellar forcing, companion orbits and illumination for water moons of gas and ice giants. |

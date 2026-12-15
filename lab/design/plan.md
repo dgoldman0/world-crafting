@@ -236,6 +236,19 @@ to a four-day orbit, a companion or an ice giant.
 
 The stage 12 comparisons in nitrogen–oxygen air remain separate.
 
+## Wave energy across gravities
+
+The [surface energy comparison](wave_energy.md) applies to the
+Open Moon, water moons and higher-gravity worlds. Compare
+geometrically similar waves first, then vary gravity at fixed
+physical fetch and duration. Check breaking power across spectral
+ranges and measure the transfer to currents, turbulence, spray
+and bubbles separately. The signed ocean boundary flux and
+energy added by numerical limits are needed before comparing
+the cost of mixing with the available power. The study uses
+archived spectra and analytical balances. Coupled tests await
+separate runs.
+
 ## Order and cost
 
 - **Stages 1, 2, 4 and 6** cost seconds to minutes of one core.
