@@ -54,6 +54,14 @@ between stable and uniform water persisted from 12 hours to 29.5 days.
 Heating deep water and exchanging it through the upper layers place
 separate constraints on oxygen at the ice.
 
+For [moons of gas and ice giants](design/waterworld_moons.md)
+with the reference radius of 2,714 km, a seven-day period,
+initial eccentricity of 0.01 and tidal response k₂/Q of 0.01,
+initial tidal heating differs by less than 1% across the four hosts.
+With free decay the power drops by half in 7.79 million years
+around the Jupiter analogue and 1.12 million years around the
+Neptune analogue. The ocean's share remains open.
+
 The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
 The [molecular study](design/steam_molecules.md) tests how far steam remains collisional and how much
@@ -217,6 +225,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
 | [design/steam_freezing.md](design/steam_freezing.md) | Ultraviolet heating, molecular collisions and water destruction along prescribed winds near freezing. |
+| [design/waterworld_moons.md](design/waterworld_moons.md) | Tidal heating, stellar forcing, companion orbits and illumination for water moons of gas and ice giants. |
 | [design/waterworld_rotation.md](design/waterworld_rotation.md) | Day length, response to wind under rotation, heat through ice and the flow required to renew deep water. |
 | [design/waterworld_oxygen_depth.md](design/waterworld_oxygen_depth.md) | Dissolved oxygen at depth across 15 sizes, surface heating and wind tests, and heat required for imposed circulation. |
 | [design/waterworld_ventilation.md](design/waterworld_ventilation.md) | Oxygen uptake, heat exchange and transport to depth. Checks on the existing ocean diagnostics and proposed comparison. |

@@ -107,6 +107,15 @@ mean orbital angular speed n and eccentricity e. Neither
 dissipation nor eccentricity follows from the imposed daylight
 period. The main oxygen comparison uses radioactive power alone.
 
+For a [moon orbiting a giant](waterworld_moons.md), the spin
+can follow the orbit around the giant while the star moves
+across the sky. The tidal field changes throughout the ocean
+and solid interior. On a seven-day orbit around a Jupiter
+analogue, the reference moon initially generates 30.28 mW/m²
+at eccentricity 0.01 and k₂/Q of 0.01. The proposed ocean comparison uses the
+time-dependent gravity of the giant and star, keeping heat
+transferred through the ice separate from work done on water.
+
 ## 2. Sunlight and spin
 
 A solar day measures how often sunlight returns. The rotation

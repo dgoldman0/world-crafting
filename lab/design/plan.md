@@ -220,6 +220,16 @@ Three questions guide the [next tests](waterworld_rotation.md#how-to-distinguish
    upper few kilometres into contact with air, and how much
    oxygen reaches the ice?
 
+For [water moons of giant planets](waterworld_moons.md), the
+first proposed test uses the saved seven-day orbit around a
+Jupiter analogue at one astronomical unit. Compare the time-varying
+tide with its mean at matched spin and illumination. Check the
+mechanical energy balance before adding eclipses as a separate
+variable. A four-day orbit tests stronger tides. A companion
+and the ice giants extend the comparison once the ocean response
+is known. Use a short benchmark to estimate the cost of the
+full-depth circulation calculation.
+
 The stage 12 comparisons in nitrogen–oxygen air remain separate.
 
 ## Order and cost

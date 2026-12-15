@@ -69,6 +69,13 @@ stress. Assess the two effects independently before pairing the
 orbital and rotation periods, and measure the fraction of deep
 flow that exchanges water with the surface.
 
+On [moons of giant planets](waterworld_moons.md), compare the
+changing tide with its time mean at the same spin, wind and
+illumination. Measure work on the ocean separately from heat
+crossing the ice. Track recently exposed water over whole cycles
+because a large oscillating current can return the same water
+to depth.
+
 ## Where the heat goes
 
 For a region, express rates per unit water area over the same interval, positive for

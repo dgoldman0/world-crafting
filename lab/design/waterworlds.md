@@ -113,6 +113,17 @@ under the reference mixing and supply assumptions. Whether such
 a current develops depends on surface forcing and heat transfer
 through the ice.
 
+For a [water moon of a giant](waterworld_moons.md), tides can
+drive currents directly and heat the rock, ice and liquid.
+At a seven-day period, initial eccentricity 0.01 and tidal
+response k₂/Q of 0.01, the moon of radius 2,714 km generates about
+30 mW/m² around all four giant analogues. How long the power
+lasts depends on the giant and any source of eccentricity.
+In the coplanar Jupiter case, eclipses reduce incident radiation
+by more than 6 W/m² even after light from the giant is included.
+Separate tests of stirring and illumination are needed to determine
+how much oxygen reaches the deep water.
+
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact
 water at the billion-year rate would remove only 0.37 W/m² at
