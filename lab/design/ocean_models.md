@@ -74,7 +74,11 @@ changing tide with its time mean at the same spin, wind and
 illumination. Measure work on the ocean separately from heat
 crossing the ice. Track recently exposed water over whole cycles
 because a large oscillating current can return the same water
-to depth.
+to depth. In a [seven-day example](waterworld_tides.md), water
+at 100 m moved about 10–13 m from its resting height and only
+about 1 cm relative to the overlying water column. Measure
+transport across surfaces that follow a fixed share of column
+mass to distinguish those movements.
 
 ## Where the heat goes
 

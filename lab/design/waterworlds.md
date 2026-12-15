@@ -121,8 +121,12 @@ response k₂/Q of 0.01, the moon of radius 2,714 km generates about
 lasts depends on the giant and any source of eccentricity.
 In the coplanar Jupiter case, eclipses reduce incident radiation
 by more than 6 W/m² even after light from the giant is included.
-Separate tests of stirring and illumination are needed to determine
-how much oxygen reaches the deep water.
+The [three-dimensional tidal comparison](waterworld_tides.md)
+isolated the mechanical effect over 128 orbits. The upper
+100 m moved nearly together, so at fixed background mixing
+the oscillation changed oxygen uptake by less than 0.001%.
+Wind, changing surface buoyancy and mixing by breaking waves
+remain open.
 
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact

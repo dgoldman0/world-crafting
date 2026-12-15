@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="712" viewBox="0 0 1160 712" role="img" aria-labelledby="title desc">
+<title id="title">Water movement under a seven-day tide</title>
+<desc id="desc">After initial adjustment the surface rises and falls by about 10 to 13 metres. At 100 metres a typical displacement relative to the moving water layers is about one centimetre. Little oxygen reaches below 100 metres in 896 days.</desc>
+<rect width="1160" height="712" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36.00" y="44.00" text-anchor="start" font-size="28" fill="#132c3d" font-weight="700">Vertical motion and exchange between ocean layers</text>
+<text x="36.00" y="77.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">Seven-day orbit around a Jupiter analogue    ·    Ocean depth 551 km    ·    No wind    ·    Fixed thermal structure</text>
+<line x1="36.00" y1="98.00" x2="1124.00" y2="98.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="133.00" text-anchor="start" font-size="21" fill="#132c3d" font-weight="700">Vertical movement with depth</text>
+<text x="36.00" y="162.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">Root mean square over the final 64 orbits and the whole moon. Each panel has its own scale.</text>
+<rect x="884.00" y="116.00" width="14.00" height="14.00" fill="#006a72"/>
+<text x="905.00" y="129.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">0° start</text>
+<rect x="1009.00" y="116.00" width="14.00" height="14.00" fill="#ad4711"/>
+<text x="1030.00" y="129.00" text-anchor="start" font-size="15" fill="#ad4711" font-weight="700">90° start</text>
+<text x="36.00" y="204.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="700">Depth</text>
+<text x="173.00" y="204.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="700">From resting height (metres)</text>
+<text x="704.00" y="204.00" text-anchor="start" font-size="16" fill="#132c3d" font-weight="700">Relative to moving layers (centimetres)</text>
+<line x1="173.00" y1="220.00" x2="173.00" y2="446.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="173.00" y="469.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0</text>
+<line x1="295.50" y1="220.00" x2="295.50" y2="446.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="295.50" y="469.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">5</text>
+<line x1="418.00" y1="220.00" x2="418.00" y2="446.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="418.00" y="469.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">10</text>
+<line x1="540.50" y1="220.00" x2="540.50" y2="446.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="540.50" y="469.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">15</text>
+<line x1="704.00" y1="220.00" x2="704.00" y2="446.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="704.00" y="469.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0</text>
+<line x1="804.00" y1="220.00" x2="804.00" y2="446.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="804.00" y="469.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">5</text>
+<line x1="904.00" y1="220.00" x2="904.00" y2="446.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="904.00" y="469.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">10</text>
+<line x1="1004.00" y1="220.00" x2="1004.00" y2="446.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="1004.00" y="469.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">15</text>
+<text x="36.00" y="250.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">Surface</text>
+<rect x="173.00" y="228.00" width="237.00" height="14.00" fill="#006a72"/>
+<text x="418.00" y="241.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">9.67</text>
+<rect x="173.00" y="247.00" width="314.23" height="14.00" fill="#ad4711"/>
+<text x="495.23" y="260.00" text-anchor="start" font-size="15" fill="#ad4711" font-weight="700">12.83</text>
+<text x="715.00" y="250.00" text-anchor="start" font-size="15" fill="#405e70" font-weight="400">The surface is the upper boundary.</text>
+<text x="36.00" y="307.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">40 m</text>
+<rect x="173.00" y="285.00" width="236.99" height="14.00" fill="#006a72"/>
+<text x="417.99" y="298.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">9.67</text>
+<rect x="704.00" y="285.00" width="7.83" height="14.00" fill="#006a72"/>
+<text x="719.83" y="298.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">0.39</text>
+<rect x="173.00" y="304.00" width="314.20" height="14.00" fill="#ad4711"/>
+<text x="495.20" y="317.00" text-anchor="start" font-size="15" fill="#ad4711" font-weight="700">12.82</text>
+<rect x="704.00" y="304.00" width="10.38" height="14.00" fill="#ad4711"/>
+<text x="722.38" y="317.00" text-anchor="start" font-size="15" fill="#ad4711" font-weight="700">0.52</text>
+<text x="36.00" y="364.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">100 m</text>
+<rect x="173.00" y="342.00" width="236.96" height="14.00" fill="#006a72"/>
+<text x="417.96" y="355.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">9.67</text>
+<rect x="704.00" y="342.00" width="19.54" height="14.00" fill="#006a72"/>
+<text x="731.54" y="355.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">0.98</text>
+<rect x="173.00" y="361.00" width="314.17" height="14.00" fill="#ad4711"/>
+<text x="495.17" y="374.00" text-anchor="start" font-size="15" fill="#ad4711" font-weight="700">12.82</text>
+<rect x="704.00" y="361.00" width="25.92" height="14.00" fill="#ad4711"/>
+<text x="737.92" y="374.00" text-anchor="start" font-size="15" fill="#ad4711" font-weight="700">1.30</text>
+<text x="36.00" y="421.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="700">1 km</text>
+<rect x="173.00" y="399.00" width="236.61" height="14.00" fill="#006a72"/>
+<text x="417.61" y="412.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">9.66</text>
+<rect x="704.00" y="399.00" width="193.75" height="14.00" fill="#006a72"/>
+<text x="905.75" y="412.00" text-anchor="start" font-size="15" fill="#006a72" font-weight="700">9.69</text>
+<rect x="173.00" y="418.00" width="313.70" height="14.00" fill="#ad4711"/>
+<text x="494.70" y="431.00" text-anchor="start" font-size="15" fill="#ad4711" font-weight="700">12.80</text>
+<rect x="704.00" y="418.00" width="256.98" height="14.00" fill="#ad4711"/>
+<text x="968.98" y="431.00" text-anchor="start" font-size="15" fill="#ad4711" font-weight="700">12.85</text>
+<line x1="36.00" y1="489.00" x2="1124.00" y2="489.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="525.00" text-anchor="start" font-size="21" fill="#132c3d" font-weight="700">Oxygen per square metre after 896 days</text>
+<text x="36.00" y="554.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">The steady and changing tides gave the same inventories to the precision shown, at both starting angles.</text>
+<rect x="36.00" y="576.00" width="1088.00" height="82.00" fill="#eff6f7"/>
+<text x="56.00" y="605.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="700">Whole ocean</text>
+<text x="56.00" y="638.00" text-anchor="start" font-size="24" fill="#132c3d" font-weight="700">127.5 g/m²</text>
+<text x="419.00" y="605.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="700">Below 40 m</text>
+<text x="419.00" y="638.00" text-anchor="start" font-size="24" fill="#132c3d" font-weight="700">23.2 g/m²</text>
+<text x="782.00" y="605.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="700">Below 100 m</text>
+<text x="782.00" y="638.00" text-anchor="start" font-size="24" fill="#132c3d" font-weight="700">0.42 g/m²</text>
+<text x="36.00" y="689.00" text-anchor="start" font-size="15" fill="#405e70" font-weight="400">The depth levels move with the column. Oxygen below 100 m also counts towards the amount below 40 m.</text>
+</g></svg>

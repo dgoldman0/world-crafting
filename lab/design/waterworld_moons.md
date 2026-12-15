@@ -14,13 +14,11 @@ an initial eccentricity of 0.01 and a fixed tidal response.
 The heat generated in the moon can exceed the estimated radioactive
 power even when very little of it reaches the ocean.
 
-The first proposed ocean experiment compares the changing tide
-with a steady tide on the **same seven-day moon around the Jupiter
-analogue**. It tests whether the tide can move water across a stable
-surface layer. The stellar and planetary illumination, rotation
-and initial temperature profile stay matched within each comparison.
-A four-day orbit and a second moon give separate tests of stronger
-forcing and the energy available to sustain it.
+The [first ocean study](waterworld_tides.md) compared the
+changing and steady tides on the same seven-day moon around
+the Jupiter analogue. Most of the upper water rose and fell
+together. The four-day orbit and a second moon remain separate
+tests of stronger forcing and the energy available to sustain it.
 
 ![Decay of heating on seven-day orbits and the power available to pairs of moons.](../validation/waterworld_moons.svg)
 
@@ -242,6 +240,12 @@ moon's own clouds and reflectivity.
 
 ## First circulation experiments
 
+The [896-day experiment](waterworld_tides.md) completed the
+linear ocean response and the transport of dissolved oxygen
+at prescribed surface pressure. The sequence below also
+describes further work on the solid interior, surface forcing,
+nonlinear currents and tracer exchange.
+
 1. **Test the tidal response.** Start with the seven-day Jupiter
    analogue at one astronomical unit and initial e = 0.01.
    Start the moon at 0° or 90° from the outward line from the
@@ -339,4 +343,5 @@ a failed first export with an incorrect initial velocity at
 angular momentum. The final illumination calculation used the
 seed star's luminosity of 0.024 solar luminosities, superseding
 the preliminary value of 0.0227. The recalculation reproduced
-all 1,320 orbital estimates exactly. No ocean or climate simulation ran.
+all 1,320 orbital estimates exactly. The orbital calculation preceded the
+separate ocean study.

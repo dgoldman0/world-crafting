@@ -221,14 +221,15 @@ Three questions guide the [next tests](waterworld_rotation.md#how-to-distinguish
    oxygen reaches the ice?
 
 For [water moons of giant planets](waterworld_moons.md), the
-first proposed test uses the saved seven-day orbit around a
-Jupiter analogue at one astronomical unit. Compare the time-varying
-tide with its mean at matched spin and illumination. Check the
-mechanical energy balance before adding eclipses as a separate
-variable. A four-day orbit tests stronger tides. A companion
-and the ice giants extend the comparison once the ocean response
-is known. Use a short benchmark to estimate the cost of the
-full-depth circulation calculation.
+[first full-depth tidal experiment](waterworld_tides.md)
+compared the changing tide with its mean over 128 seven-day
+orbits around a Jupiter analogue at one astronomical unit.
+The mechanical response alone produced little oxygen exchange
+between layers at fixed background mixing. Next compare wind
+and surface buoyancy forcing in the same pair, with eclipses
+as a separate variable. Vary where tidal energy dissipates
+before applying the results to a four-day orbit, a companion
+or an ice giant.
 
 The stage 12 comparisons in nitrogen–oxygen air remain separate.
 

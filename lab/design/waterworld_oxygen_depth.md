@@ -26,6 +26,13 @@ The 29.5 days below refer to sunlight in the 59-day tests.
 The long oxygen experiments prescribe currents independently of
 planetary rotation.
 
+In the separate [tidal experiment](waterworld_tides.md), the
+currents followed from the changing gravity of a giant and its
+star. Holding the oxygen pressure at 8,000 Pa over 896 days
+left about 0.42 g/m² below 100 m with or without the changing
+tide. The short experiment tests oscillatory transport. The
+million-year cases below prescribe a sustained return flow.
+
 ![Oxygen concentrations at five depths and the share of the supply dissolved in each of four circulation cases.](../validation/waterworld_oxygen_depth.svg)
 
 ## Where the oxygen goes
