@@ -82,6 +82,13 @@ breakers begin to trap gas changes the estimated volume from 145 to
 653 L/m² per day. How much oxygen dissolves depends on how long
 bubbles remain submerged and how the surrounding water moves.
 
+In the [wave and oxygen experiments](design/wave_mixing.md), a steady
+5 m/s wind mixed a fresh tracer through a median depth of 4.5 m
+per day in the water moon’s ocean. Wave stirring increased oxygen
+uptake over 59 days, yet by day 896 the water below 100 m contained
+32 g/m² with waves and 55 g/m² in the control. The difference
+depended on how the density profile affected mixing by currents.
+
 The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
 The [molecular study](design/steam_molecules.md) tests how far steam remains collisional and how much
@@ -245,6 +252,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
 | [design/steam_freezing.md](design/steam_freezing.md) | Ultraviolet heating, molecular collisions and water destruction along prescribed winds near freezing. |
+| [design/wave_mixing.md](design/wave_mixing.md) | How long waves stir surface water, how much oxygen dissolves in rising bubbles and how mixing changes its distribution. |
 | [design/breaking_waves.md](design/breaking_waves.md) | How breaking crests trap air, how bursting bubbles produce spray and how much work could mix the water moon's surface layer. |
 | [design/wave_energy.md](design/wave_energy.md) | Energy and momentum budgets for waves, spray, entrained gas and turbulent mixing from low to high gravity. |
 | [design/wave_exchange.md](design/wave_exchange.md) | Wave energy, spray, rain and turbulent mixing on the Open Moon and oxygen uptake on a water moon. |

@@ -78,9 +78,20 @@ For the [archived Near-side Sea waves](breaking_waves.md#how-deep-the-bubbles-an
 the mean horizontal drift due to waves falls to a tenth of its
 surface value at 4.92 m. On the separate water moon, mixing
 13.1 m once would cost 0.52% of a day's assumed wave energy at
-1.50 m/s². Compare the [duration of mixing](breaking_waves.md#work-needed-to-mix-the-surface-layer)
-with the return of stratification. Track bubble residence and
-oxygen dissolution separately from transport by the water.
+1.50 m/s². In the [wave and mixing experiments](wave_mixing.md)
+a new tracer mixed that deep on 27 of 59 days at 10 m/s and
+on zero days at 5 m/s. Measure mixing with fresh releases,
+since earlier releases retain the effects of previous storms.
+Use the simulated decay of the wave spectrum after the wind
+subsides when estimating the duration of stirring.
+
+At 5 m/s the added stirring increased oxygen uptake over 59 days.
+Over 896 days the resulting density profile restricted mixing
+by shear enough to reduce oxygen below 100 m. Compare the
+transport due to shear, overturning and waves separately while
+accounting for the power available to each. For the Open Moon,
+allow initially unstable water to overturn before attributing
+changes in the depth of mixing to wave breaking.
 
 ### Oxygen as a measure of exchange with deeper water
 

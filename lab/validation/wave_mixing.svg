@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="530" viewBox="0 0 1200 530" role="img" aria-labelledby="head detail">
+<title id="head">Wave stirring near the surface and oxygen stored below 100 m</title>
+<desc id="detail">Under steady winds the daily mixing depth is greater at 10 than at 5 metres per second. Oxygen below 100 metres initially increases with waves under stronger winds. By day 896 both columns have less oxygen at depth than the corresponding controls.</desc>
+<rect width="1200" height="530" fill="#fcfdfd"/><g font-family="DejaVu Sans, sans-serif" fill="#152f42">
+<text x="38" y="43" font-size="28" text-anchor="start" fill="#152f42" font-weight="700">Wave mixing in a fresh ocean at 1.50 m/s²</text>
+<line x1="828.00" y1="33.00" x2="876.00" y2="33.00" stroke="#00675b" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="888" y="40" font-size="21" text-anchor="start" fill="#00675b" font-weight="700">5 m/s</text>
+<line x1="995.00" y1="33.00" x2="1043.00" y2="33.00" stroke="#ae4319" stroke-width="4" stroke-dasharray="none"/>
+<text x="1055" y="40" font-size="21" text-anchor="start" fill="#ae4319" font-weight="700">10 m/s</text>
+<line x1="38.00" y1="66.00" x2="1162.00" y2="66.00" stroke="#aab9c0" stroke-width="1" stroke-dasharray="none"/>
+<text x="38" y="104" font-size="23" text-anchor="start" fill="#152f42" font-weight="700">Daily mixing depth (m)</text>
+<text x="38" y="133" font-size="18" text-anchor="start" fill="#415c70" font-weight="400">Tracer added to the top metre each day</text>
+<line x1="85.00" y1="418.00" x2="85.00" y2="424.00" stroke="#415c70" stroke-width="1" stroke-dasharray="none"/>
+<text x="85.0" y="446" font-size="16" text-anchor="middle" fill="#415c70" font-weight="400">1</text>
+<line x1="191.45" y1="418.00" x2="191.45" y2="424.00" stroke="#415c70" stroke-width="1" stroke-dasharray="none"/>
+<text x="191.44827586206895" y="446" font-size="16" text-anchor="middle" fill="#415c70" font-weight="400">15</text>
+<line x1="305.50" y1="418.00" x2="305.50" y2="424.00" stroke="#415c70" stroke-width="1" stroke-dasharray="none"/>
+<text x="305.5" y="446" font-size="16" text-anchor="middle" fill="#415c70" font-weight="400">30</text>
+<line x1="419.55" y1="418.00" x2="419.55" y2="424.00" stroke="#415c70" stroke-width="1" stroke-dasharray="none"/>
+<text x="419.55172413793105" y="446" font-size="16" text-anchor="middle" fill="#415c70" font-weight="400">45</text>
+<line x1="526.00" y1="418.00" x2="526.00" y2="424.00" stroke="#415c70" stroke-width="1" stroke-dasharray="none"/>
+<text x="526.0" y="446" font-size="16" text-anchor="middle" fill="#415c70" font-weight="400">59</text>
+<line x1="85.00" y1="418.00" x2="526.00" y2="418.00" stroke="#415c70" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="73" y="424.0" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">0</text>
+<line x1="85.00" y1="353.50" x2="526.00" y2="353.50" stroke="#cfdbdf" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="359.5" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">6</text>
+<line x1="85.00" y1="289.00" x2="526.00" y2="289.00" stroke="#cfdbdf" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="295.0" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">12</text>
+<line x1="85.00" y1="224.50" x2="526.00" y2="224.50" stroke="#cfdbdf" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="230.5" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">18</text>
+<line x1="85.00" y1="160.00" x2="526.00" y2="160.00" stroke="#cfdbdf" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="166.0" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">24</text>
+<text x="305.5" y="475" font-size="17" text-anchor="middle" fill="#415c70" font-weight="400">Elapsed days</text>
+<line x1="85.00" y1="277.18" x2="526.00" y2="277.18" stroke="#6b7886" stroke-width="1.6" stroke-dasharray="3 5"/>
+<text x="536" y="283.175" font-size="16" text-anchor="start" fill="#415c70" font-weight="400">13.1</text>
+<polyline fill="none" stroke="#00675b" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6" points="85.00,373.45 92.60,370.84 100.21,370.14 107.81,369.72 115.41,369.41 123.02,369.19 130.62,369.08 138.22,369.29 145.83,369.89 153.43,370.80 161.03,371.65 168.64,372.03 176.24,371.58 183.84,370.82 191.45,370.18 199.05,370.06 206.66,369.94 214.26,369.86 221.86,369.88 229.47,369.93 237.07,369.96 244.67,369.98 252.28,370.04 259.88,370.13 267.48,370.20 275.09,370.25 282.69,370.29 290.29,370.33 297.90,370.37 305.50,370.35 313.10,370.02 320.71,369.70 328.31,369.44 335.91,369.17 343.52,368.91 351.12,368.67 358.72,368.54 366.33,368.66 373.93,369.05 381.53,369.64 389.14,370.13 396.74,370.29 404.34,370.12 411.95,369.83 419.55,369.75 427.16,369.77 434.76,369.75 442.36,369.85 449.97,369.92 457.57,369.96 465.17,370.00 472.78,370.11 480.38,370.19 487.98,370.25 495.59,370.30 503.19,370.37 510.79,370.41 518.40,370.44 526.00,370.46"/><circle cx="526.00" cy="370.46" r="5.3" fill="#00675b"/>
+<polyline fill="none" stroke="#ae4319" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" points="85.00,309.96 92.60,296.95 100.21,287.72 107.81,279.11 115.41,270.70 123.02,262.58 130.62,254.86 138.22,247.27 145.83,240.08 153.43,233.64 161.03,228.55 168.64,225.51 176.24,225.80 183.84,232.70 191.45,255.00 199.05,273.90 206.66,279.85 214.26,281.71 221.86,282.17 229.47,282.14 237.07,281.94 244.67,281.71 252.28,281.46 259.88,281.22 267.48,281.01 275.09,280.80 282.69,280.61 290.29,280.43 297.90,280.25 305.50,279.10 313.10,271.57 320.71,260.28 328.31,249.36 335.91,240.09 343.52,231.32 351.12,222.32 358.72,213.27 366.33,204.38 373.93,196.10 381.53,189.33 389.14,184.51 396.74,182.57 404.34,184.82 411.95,196.57 419.55,261.12 427.16,281.43 434.76,286.41 442.36,287.88 449.97,288.25 457.57,288.03 465.17,287.42 472.78,286.66 480.38,285.92 487.98,285.23 495.59,284.59 503.19,284.04 510.79,283.54 518.40,283.08 526.00,282.67"/><circle cx="526.00" cy="282.67" r="5.3" fill="#ae4319"/>
+<text x="625" y="104" font-size="23" text-anchor="start" fill="#152f42" font-weight="700">Change in deep oxygen (g/m²)</text>
+<text x="625" y="133" font-size="18" text-anchor="start" fill="#415c70" font-weight="400">Below 100 m, relative to the same wind alone</text>
+<line x1="687.00" y1="418.00" x2="687.00" y2="424.00" stroke="#415c70" stroke-width="1" stroke-dasharray="none"/>
+<text x="687.0" y="446" font-size="16" text-anchor="middle" fill="#415c70" font-weight="400">0</text>
+<line x1="788.50" y1="418.00" x2="788.50" y2="424.00" stroke="#415c70" stroke-width="1" stroke-dasharray="none"/>
+<text x="788.5" y="446" font-size="16" text-anchor="middle" fill="#415c70" font-weight="400">224</text>
+<line x1="890.00" y1="418.00" x2="890.00" y2="424.00" stroke="#415c70" stroke-width="1" stroke-dasharray="none"/>
+<text x="890.0" y="446" font-size="16" text-anchor="middle" fill="#415c70" font-weight="400">448</text>
+<line x1="991.50" y1="418.00" x2="991.50" y2="424.00" stroke="#415c70" stroke-width="1" stroke-dasharray="none"/>
+<text x="991.5" y="446" font-size="16" text-anchor="middle" fill="#415c70" font-weight="400">672</text>
+<line x1="1093.00" y1="418.00" x2="1093.00" y2="424.00" stroke="#415c70" stroke-width="1" stroke-dasharray="none"/>
+<text x="1093.0" y="446" font-size="16" text-anchor="middle" fill="#415c70" font-weight="400">896</text>
+<line x1="687.00" y1="418.00" x2="1093.00" y2="418.00" stroke="#cfdbdf" stroke-width="1" stroke-dasharray="none"/>
+<text x="675" y="424.0" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">−25</text>
+<line x1="687.00" y1="375.00" x2="1093.00" y2="375.00" stroke="#cfdbdf" stroke-width="1" stroke-dasharray="none"/>
+<text x="675" y="381.0" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">−20</text>
+<line x1="687.00" y1="332.00" x2="1093.00" y2="332.00" stroke="#cfdbdf" stroke-width="1" stroke-dasharray="none"/>
+<text x="675" y="338.0" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">−15</text>
+<line x1="687.00" y1="289.00" x2="1093.00" y2="289.00" stroke="#cfdbdf" stroke-width="1" stroke-dasharray="none"/>
+<text x="675" y="295.0" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">−10</text>
+<line x1="687.00" y1="246.00" x2="1093.00" y2="246.00" stroke="#cfdbdf" stroke-width="1" stroke-dasharray="none"/>
+<text x="675" y="252.0" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">−5</text>
+<line x1="687.00" y1="203.00" x2="1093.00" y2="203.00" stroke="#415c70" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="675" y="209.0" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">0</text>
+<line x1="687.00" y1="160.00" x2="1093.00" y2="160.00" stroke="#cfdbdf" stroke-width="1" stroke-dasharray="none"/>
+<text x="675" y="166.0" font-size="16" text-anchor="end" fill="#415c70" font-weight="400">5</text>
+<text x="890.0" y="475" font-size="17" text-anchor="middle" fill="#415c70" font-weight="400">Elapsed days</text>
+<text x="1104" y="408.2148625961773" font-size="17" text-anchor="start" fill="#00675b" font-weight="700">−23.2</text>
+<polyline fill="none" stroke="#00675b" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6" points="687.00,203.00 690.17,203.00 693.34,203.00 696.52,203.00 699.69,203.00 702.86,203.00 706.03,203.00 709.20,203.00 712.38,203.00 713.73,203.00 715.55,203.00 718.72,203.00 721.89,203.00 725.06,203.00 728.23,203.00 731.41,203.00 734.58,203.00 737.75,203.00 740.92,203.00 744.09,203.01 747.27,203.01 750.44,203.03 753.61,203.05 756.78,203.07 759.95,203.11 763.12,203.16 766.30,203.22 769.47,203.30 772.64,203.40 775.81,203.52 778.98,203.66 782.16,203.83 785.33,204.03 788.50,204.26 791.67,204.51 794.84,204.80 798.02,205.13 801.19,205.49 804.36,205.89 807.53,206.33 810.70,206.81 813.88,207.33 817.05,207.90 820.22,208.51 823.39,209.16 826.56,209.86 829.73,210.60 832.91,211.39 836.08,212.23 839.25,213.11 842.42,214.04 845.59,215.01 848.77,216.04 851.94,217.11 855.11,218.23 858.28,219.39 861.45,220.61 864.62,221.87 867.80,223.17 870.97,224.52 874.14,225.92 877.31,227.37 880.48,228.86 883.66,230.39 886.83,231.97 890.00,233.59 893.17,235.26 896.34,236.96 899.52,238.72 902.69,240.51 905.86,242.34 909.03,244.22 912.20,246.13 915.38,248.09 918.55,250.08 921.72,252.11 924.89,254.18 928.06,256.29 931.23,258.43 934.41,260.61 937.58,262.83 940.75,265.08 943.92,267.36 947.09,269.67 950.27,272.02 953.44,274.41 956.61,276.82 959.78,279.26 962.95,281.74 966.12,284.24 969.30,286.77 972.47,289.33 975.64,291.92 978.81,294.54 981.98,297.18 985.16,299.85 988.33,302.54 991.50,305.26 994.67,308.00 997.84,310.77 1001.02,313.56 1004.19,316.37 1007.36,319.20 1010.53,322.06 1013.70,324.93 1016.88,327.83 1020.05,330.75 1023.22,333.68 1026.39,336.64 1029.56,339.61 1032.73,342.60 1035.91,345.61 1039.08,348.63 1042.25,351.68 1045.42,354.73 1048.59,357.81 1051.77,360.89 1054.94,364.00 1058.11,367.11 1061.28,370.24 1064.45,373.39 1067.62,376.54 1070.80,379.72 1073.97,382.90 1077.14,386.09 1080.31,389.29 1083.48,392.51 1086.66,395.74 1089.83,398.97 1093.00,402.21"/><circle cx="1093.00" cy="402.21" r="5.3" fill="#00675b"/>
+<text x="1104" y="256.73668661874575" font-size="17" text-anchor="start" fill="#ae4319" font-weight="700">−5.6</text>
+<polyline fill="none" stroke="#ae4319" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" points="687.00,203.00 690.17,203.00 693.34,203.00 696.52,202.93 699.69,202.62 702.86,201.96 706.03,200.90 709.20,199.47 712.38,197.78 713.73,197.00 715.55,195.92 718.72,193.87 721.89,191.68 725.06,189.56 728.23,187.60 731.41,185.64 734.58,183.64 737.75,181.83 740.92,180.33 744.09,178.92 747.27,177.46 750.44,176.16 753.61,175.24 756.78,174.44 759.95,173.56 763.12,172.75 766.30,172.34 769.47,172.08 772.64,171.71 775.81,171.31 778.98,171.29 782.16,171.46 785.33,171.52 788.50,171.45 791.67,171.71 794.84,172.21 798.02,172.61 801.19,172.82 804.36,173.26 807.53,174.01 810.70,174.67 813.88,175.12 817.05,175.68 820.22,176.59 823.39,177.46 826.56,178.10 829.73,178.74 832.91,179.75 836.08,180.78 839.25,181.58 842.42,182.28 845.59,183.34 848.77,184.48 851.94,185.41 855.11,186.16 858.28,187.22 861.45,188.44 864.62,189.47 867.80,190.28 870.97,191.31 874.14,192.58 877.31,193.69 880.48,194.54 883.66,195.53 886.83,196.81 890.00,197.98 893.17,198.88 896.34,199.81 899.52,201.08 902.69,202.29 905.86,203.23 909.03,204.10 912.20,205.33 915.38,206.57 918.55,207.54 921.72,208.36 924.89,209.53 928.06,210.78 931.23,211.78 934.41,212.55 937.58,213.64 940.75,214.89 943.92,215.91 947.09,216.66 950.27,217.64 953.44,218.88 956.61,219.90 959.78,220.64 962.95,221.50 966.12,222.71 969.30,223.75 972.47,224.47 975.64,225.22 978.81,226.38 981.98,227.42 985.16,228.14 988.33,228.77 991.50,229.87 994.67,230.91 997.84,231.63 1001.02,232.17 1004.19,233.17 1007.36,234.21 1010.53,234.93 1013.70,235.39 1016.88,236.27 1020.05,237.31 1023.22,238.03 1026.39,238.44 1029.56,239.17 1032.73,240.21 1035.91,240.92 1039.08,241.30 1042.25,241.87 1045.42,242.88 1048.59,243.60 1051.77,243.95 1054.94,244.36 1058.11,245.35 1061.28,246.07 1064.45,246.41 1067.62,246.67 1070.80,247.59 1073.97,248.33 1077.14,248.65 1080.31,248.79 1083.48,249.61 1086.66,250.37 1089.83,250.69 1093.00,250.74"/><circle cx="1093.00" cy="250.74" r="5.3" fill="#ae4319"/>
+<line x1="600.00" y1="86.00" x2="600.00" y2="476.00" stroke="#ccd8dd" stroke-width="1" stroke-dasharray="none"/>
+<text x="38" y="511" font-size="17" text-anchor="start" fill="#415c70" font-weight="400">The tracer varies by at most 5% from its surface concentration within the reported depth. Gas pressure stays fixed.</text>
+</g></svg>

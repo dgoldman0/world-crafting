@@ -227,9 +227,10 @@ orbits around a Jupiter analogue at one astronomical unit.
 The mechanical response alone produced little oxygen exchange
 between layers at fixed background mixing. The [surface exchange
 comparison](wave_exchange.md) separates gas transfer from the
-depth of mixing. Next measure the turbulent energy flux and the
-transport of heat and oxygen below the breaking layer under
-matched wind and buoyancy forcing. Compare the two tidal
+depth of mixing. The [upper-ocean wave experiments](wave_mixing.md)
+measure heat and oxygen transport under paired wind and buoyancy
+forcing. Check how shear and breaking share the available power
+before applying these results to circulation. Compare the two tidal
 histories with that forcing, keeping eclipses as a separate variable.
 Vary where tidal energy dissipates before applying the results
 to a four-day orbit, a companion or an ice giant.
@@ -246,17 +247,20 @@ ranges and measure the transfer to currents, turbulence, spray
 and bubbles separately. The signed ocean boundary flux and
 energy added by numerical limits are needed before comparing
 the cost of mixing with the available power. The study uses
-archived spectra and analytical balances. Coupled tests await
-separate runs.
+archived spectra and analytical balances.
 
-The [calculation of entrained air and spray](breaking_waves.md)
-identifies two measurements that change the estimates substantially.
-Determine the minimum breaking speed for entrainment and which
-bubble sizes produce liquid jets. Test them alongside the duration
-of stirring and the time bubbles spend underwater. The [proposed
-comparison](breaking_waves.md#proposed-experiment) uses Earth
-observations and upper-ocean columns before committing to
-three-dimensional runs.
+The [breaking estimates](breaking_waves.md) and [wave experiments](wave_mixing.md)
+compare Earth measurements, waves grown over 100 km and ocean
+columns under sustained and fading waves. Under steady winds
+of 5 and 10 m/s, daily stirring extended through 4.5 and 12.9 m
+in the median case on the water moon. Oxygen below 100 m after
+896 days depended on how strongly stratification limited shear
+mixing. Resolve this dependence by measuring work and vertical
+transport in the ocean turbulence scheme with the same surface
+forcing. Check gas production against coincident measurements
+of breaking area, bubble residence and spray. Determine the
+minimum crest speed for trapping gas and the range of bubble
+sizes that produce jets before prescribing a flux in a global model.
 
 ## Order and cost
 
