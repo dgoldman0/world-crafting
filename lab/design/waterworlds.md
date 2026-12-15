@@ -128,8 +128,11 @@ the oscillation changed oxygen uptake by less than 0.001%.
 In the [surface exchange estimates](wave_exchange.md), a
 continuously mixed layer 13.1 m thick would double the oxygen
 below 100 m relative to the analytical diffusion case at fixed
-gas transfer over those 896 days. The depth actually mixed by
-wind, breaking waves and changing buoyancy remains open.
+gas transfer over those 896 days. In the [wave experiments](wave_mixing.md)
+at 5 m/s, waves increased oxygen uptake over 59 days. As the
+surface mixed, the water beneath it became more resistant to
+stirring by currents. By day 896 the layer from 100 to 400 m
+contained 32 g/m² of oxygen with waves and 55 g/m² in the control.
 
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact
@@ -138,6 +141,13 @@ the same temperature, 480 K. Cloud reflection could close the
 difference, depending on how much ice overlies the liquid cloud
 in sunlight. The orbital range under realistic escape, the survival
 of nitrogen and oxygen and any need for shielding remain open.
+
+The [proposed comparison with nitrogen](waterworld_nitrogen.md)
+would test how much water condenses out of rising air at four
+ocean temperatures from 275 to 310 K. Comparing steam with
+0.1 to 100 kPa of nitrogen on the same world isolates the effect
+of a gas that remains in the air as the water condenses. An
+oxygen comparison at the same dry pressure would follow.
 
 ## The reference study
 

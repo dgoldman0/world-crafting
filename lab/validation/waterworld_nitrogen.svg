@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 518" width="1040" height="518" role="img" aria-labelledby="title desc">
+<title id="title">Water vapour above a saturated ocean</title>
+<desc id="desc">Water molecules per hundred molecules of gas. Cells indicate coverage in two infrared tables. The dark line marks adjacent nitrogen pressures where the surface energy ratio crosses one. It moves from 3 to 5 kilopascals at 275 kelvin to 20 to 40 kilopascals at 310 kelvin.</desc>
+<rect width="1040" height="518" fill="#fcfbf8"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#172e3c">
+<text x="32" y="42" text-anchor="start" font-size="29" font-weight="700" fill="#172e3c">Water vapour above a saturated ocean</text>
+<text x="32" y="76" text-anchor="start" font-size="19" font-weight="400" fill="#172e3c">Each number gives the percentage of gas molecules that are water at the surface.</text>
+<text x="32" y="127" text-anchor="start" font-size="18" font-weight="700" fill="#172e3c">Ocean</text>
+<text x="567" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#172e3c">Nitrogen partial pressure at the surface (kPa)</text>
+<text x="173" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#172e3c">0.1</text>
+<text x="271" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#172e3c">1</text>
+<text x="369" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#172e3c">3</text>
+<text x="467" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#172e3c">5</text>
+<text x="565" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#172e3c">8</text>
+<text x="663" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#172e3c">16</text>
+<text x="761" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#172e3c">20</text>
+<text x="859" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#172e3c">40</text>
+<text x="957" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#172e3c">100</text>
+<text x="32" y="187" text-anchor="start" font-size="19" font-weight="700" fill="#172e3c">275 K</text>
+<rect x="126" y="157" width="94" height="50" fill="#f9d59a" rx="5"/>
+<text x="173" y="187" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">87.5</text>
+<rect x="224" y="157" width="94" height="50" fill="#c9dff7" rx="5"/>
+<text x="271" y="187" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">41.1</text>
+<rect x="322" y="157" width="94" height="50" fill="#c9dff7" rx="5"/>
+<text x="369" y="187" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">18.9</text>
+<rect x="420" y="157" width="94" height="50" fill="#c9dff7" rx="5"/>
+<text x="467" y="187" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">12.3</text>
+<rect x="351" y="198" width="134" height="5" fill="#19374d" rx="2"/>
+<rect x="518" y="157" width="94" height="50" fill="#c9dff7" rx="5"/>
+<text x="565" y="187" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">8.0</text>
+<rect x="616" y="157" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="663" y="187" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">4.2</text>
+<rect x="714" y="157" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="761" y="187" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">3.4</text>
+<rect x="812" y="157" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="859" y="187" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">1.7</text>
+<rect x="910" y="157" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="957" y="187" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">0.7</text>
+<text x="32" y="243" text-anchor="start" font-size="19" font-weight="700" fill="#172e3c">288 K</text>
+<rect x="126" y="213" width="94" height="50" fill="#f9d59a" rx="5"/>
+<text x="173" y="243" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">94.4</text>
+<rect x="224" y="213" width="94" height="50" fill="#f9d59a" rx="5"/>
+<text x="271" y="243" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">62.8</text>
+<rect x="322" y="213" width="94" height="50" fill="#c9dff7" rx="5"/>
+<text x="369" y="243" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">36.0</text>
+<rect x="420" y="213" width="94" height="50" fill="#c9dff7" rx="5"/>
+<text x="467" y="243" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">25.3</text>
+<rect x="518" y="213" width="94" height="50" fill="#c9dff7" rx="5"/>
+<text x="565" y="243" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">17.4</text>
+<rect x="616" y="213" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="663" y="243" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">9.5</text>
+<rect x="547" y="254" width="134" height="5" fill="#19374d" rx="2"/>
+<rect x="714" y="213" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="761" y="243" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">7.8</text>
+<rect x="812" y="213" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="859" y="243" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">4.1</text>
+<rect x="910" y="213" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="957" y="243" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">1.7</text>
+<text x="32" y="299" text-anchor="start" font-size="19" font-weight="700" fill="#172e3c">300 K</text>
+<rect x="126" y="269" width="94" height="50" fill="#f9d59a" rx="5"/>
+<text x="173" y="299" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">97.3</text>
+<rect x="224" y="269" width="94" height="50" fill="#f9d59a" rx="5"/>
+<text x="271" y="299" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">78.0</text>
+<rect x="322" y="269" width="94" height="50" fill="#f9d59a" rx="5"/>
+<text x="369" y="299" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">54.1</text>
+<rect x="420" y="269" width="94" height="50" fill="#c9dff7" rx="5"/>
+<text x="467" y="299" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">41.4</text>
+<rect x="518" y="269" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="565" y="299" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">30.7</text>
+<rect x="616" y="269" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="663" y="299" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">18.1</text>
+<rect x="714" y="269" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="761" y="299" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">15.0</text>
+<rect x="645" y="310" width="134" height="5" fill="#19374d" rx="2"/>
+<rect x="812" y="269" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="859" y="299" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">8.1</text>
+<rect x="910" y="269" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="957" y="299" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">3.4</text>
+<text x="32" y="355" text-anchor="start" font-size="19" font-weight="700" fill="#172e3c">310 K</text>
+<rect x="126" y="325" width="94" height="50" fill="#f9d59a" rx="5"/>
+<text x="173" y="355" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">98.4</text>
+<rect x="224" y="325" width="94" height="50" fill="#f9d59a" rx="5"/>
+<text x="271" y="355" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">86.2</text>
+<rect x="322" y="325" width="94" height="50" fill="#f9d59a" rx="5"/>
+<text x="369" y="355" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">67.5</text>
+<rect x="420" y="325" width="94" height="50" fill="#f9d59a" rx="5"/>
+<text x="467" y="355" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">55.5</text>
+<rect x="518" y="325" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="565" y="355" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">43.8</text>
+<rect x="616" y="325" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="663" y="355" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">28.0</text>
+<rect x="714" y="325" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="761" y="355" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">23.8</text>
+<rect x="812" y="325" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="859" y="355" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">13.5</text>
+<rect x="743" y="366" width="134" height="5" fill="#19374d" rx="2"/>
+<rect x="910" y="325" width="94" height="50" fill="#d5ece4" rx="5"/>
+<text x="957" y="355" text-anchor="middle" font-size="20" font-weight="400" fill="#172e3c">5.9</text>
+<rect x="33" y="394" width="28" height="21" fill="#d5ece4" rx="3"/>
+<text x="71" y="411" text-anchor="start" font-size="17" font-weight="400" fill="#172e3c">Both tables</text>
+<rect x="266" y="394" width="28" height="21" fill="#c9dff7" rx="3"/>
+<text x="304" y="411" text-anchor="start" font-size="17" font-weight="400" fill="#172e3c">Full table only</text>
+<rect x="541" y="394" width="28" height="21" fill="#f9d59a" rx="3"/>
+<text x="579" y="411" text-anchor="start" font-size="17" font-weight="400" fill="#172e3c">Above the 50% limit in both tables</text>
+<rect x="33" y="441" width="55" height="5" fill="#19374d" rx="2"/>
+<text x="101" y="449" text-anchor="start" font-size="17" font-weight="400" fill="#172e3c">These pressures bracket equal latent and sensible heat per unit volume (M = 1).</text>
+<text x="32" y="492" text-anchor="start" font-size="17" font-weight="400" fill="#43596c">Each layer needs a separate check. The pure steam control uses a separate calculation.</text>
+</g>
+</svg>

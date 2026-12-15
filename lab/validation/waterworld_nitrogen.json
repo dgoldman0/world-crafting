@@ -1,0 +1,1151 @@
+{
+  "title": "Pressure controls for nitrogen over a water ocean",
+  "date": "2026-12-15",
+  "archive": "nitrogen_design_20261215_3LkwYoSG",
+  "status": "Proposed design and point tests only. Zero climate, column, radiation or escape integrations. Each layer still requires a separate check.",
+  "inputs": {
+    "parent": "b9df45aeb0f17f2749d9e088e3d834ae95e3fb6e",
+    "lab_sha256": {
+      "lab/validation/steam_size.json": "abee74338bc41de5c8aa1ab9b73709910d371336b1bb99d7f1a6ebe4b3b9ed93",
+      "lab/validation/steam_oxygen.json": "cd9f31bb4176717ad152975c83dae2fe46771cc3d738973100e5d905cd542893",
+      "lab/validation/waterworld_oxygen_depth.json": "99fffa592936ac2163a2d1a8ab820d0f7274cfb95658960eec3100bc8c035ef6",
+      "lab/validation/wave_mixing.json": "162eb1aeabfba0257dcde1d82e98d763bba3f97485a5e79e87ad8bddb5c45575",
+      "lab/validation/gas_tables.json": "50722f6bf8e0b638e348dc6f2ea06c64c568bdb43ae0211d574993cf437ffd44",
+      "lab/worldlab/derive.py": "d3d58674662a762f4844ece023aeb3417f0c2610708032646ac6fc60a2883a72",
+      "lab/worldlab/curved_air.py": "dc84a5bcaf75709ef7ad8de3a79ac8763bd425632c6e2be16d9dfee271ee8b07",
+      "lab/worldlab/exoplasim.py": "02269c4d49cbfd03b4d41273f3cf404f6556ad63a976ba097ea57f616990abda",
+      "python/atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+      "python/atmosphere/radiative_convective/spectroscopy.py": "42df50591383ce4eb4769511de0654c8255fc08c2bf6abbaaf1ec00b14d98efc",
+      "python/atmosphere/radiative_convective/ck.py": "97abc1ae6ba32a06873e5a8855231d2f7ff1fc960ced50053640854d3bea1199",
+      "python/atmosphere/radiative_convective/climate.py": "a74bf6fada62a9dc26e2e9edecc2c469d4f46fc3ff0eb1529fb43c5cfc46545f",
+      "python/atmosphere/radiative_convective/gas_tables.py": "5a9d62e2351baf0cfc3f32399985c5791ed069c97f3b5ce7f658be5132517b13",
+      "python/atmosphere/radiative_convective/optics.py": "e4167418b3c759ff2603044ba0abec2848e185a639fae5a41543ec170dbdeabb",
+      "python/atmosphere/radiative_convective/shortwave.py": "c72e84955bdb6ab7c097f6db5dad8b6d1bc8bf63411c61dcffd2e6a5520cd102",
+      "python/atmosphere/radiative_convective/longwave.py": "87a40a93f2e82dab85908b9a44607dd05f604250f8c91ae66f7d0e60505ad468",
+      "python/atmosphere/waterworlds/steam.py": "b3fdfa418aa525923946da63e340778b26041cd5a63ce28f1b453284afdecc44",
+      "python/atmosphere/waterworlds/body.py": "c6ded8aaaf425be9f572d2c7d4b50da754029ffeb2a955ea7af28130a225619c",
+      "python/atmosphere/waterworlds/escape.py": "bdc1d0ac906466201eab9fe558cbf1bdb9f20418017769bf5c6d535008cd96d9",
+      "python/atmosphere/waterworlds/steam_optics.py": "cfc7fc89dae611afdf0ba4857f621e75e9e5755a6c967a7ff5a75d6a738e2ce1",
+      "python/atmosphere/radiative_convective/validation.json": "e3b1f6e0c7df0b51ff26ca2d56b35860ca217d9c4764392afd9e5515f5d4f2e1",
+      "python/atmosphere/middle_atmosphere/equilibrium.py": "265bc854a481936e739d9fc4b6a2a6e34986f35740ee89bd8793f7c8f3590f4f",
+      "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6",
+      "python/shared/constants.py": "0368e82a587d94ac1828a36f1a4c7f97d72f3803c531174c14f3fa1d2875d2c5",
+      "lab/worlds/waterworld-seed/scenarios/gaean-1bar.toml": "6d483dc88aaf8ee7b35bcbbf6ac6c4f3e650a8830c55caf873b265db9eb55251"
+    },
+    "matched_archives": {
+      "lab/validation/steam_size.json": {
+        "directory": "steam_size_20261215_Nz8y0HbC",
+        "matched": true
+      },
+      "lab/validation/steam_oxygen.json": {
+        "directory": "steam_oxygen_20261215_mmExaM22",
+        "matched": true
+      },
+      "lab/validation/waterworld_oxygen_depth.json": {
+        "directory": "ocean_oxygen_20261215_966VRoLm",
+        "matched": true
+      },
+      "lab/validation/wave_mixing.json": {
+        "directory": "wave_column_20261215_d1YyBA2f",
+        "matched": true
+      }
+    },
+    "gas_tables": {
+      "routine": {
+        "key": "22cc13ace4f9ea27116b18b650b7df091a94f7d40df18891392e0da5610b354a",
+        "tables_sha256": "4f3dcffa16463ae5485c9510c294b043686aeb8a2d3d030023fac66f74333b90",
+        "content_sha256": "62c2f4fc3c4a670894e14e4edcc59a79305f5a04b48ca45edb9754d488696bd6",
+        "nodes": 1683,
+        "sources_checked": 34,
+        "modules_checked": 8
+      },
+      "every": {
+        "key": "76f4369a5ae903dda43ace1c8d226ed9f3288549807c92091dffc33c283076d7",
+        "tables_sha256": "4f88d3c267c02fc63c9ca77c78a06b60f6377f0dd1efb39a41809d7f35456f48",
+        "content_sha256": "19d0b1652d074af828aa71770bd0c374d8b1bd5445f762a51ff1126de82728fe",
+        "nodes": 2268,
+        "sources_checked": 34,
+        "modules_checked": 8
+      }
+    },
+    "table_limits": {
+      "pairs_data": [
+        {
+          "band_cm1": [
+            0.0,
+            650.0
+          ],
+          "pair": "N2-N2",
+          "temperature_k": [
+            70.0,
+            400.0
+          ]
+        },
+        {
+          "band_cm1": [
+            1850.004,
+            3000.094
+          ],
+          "pair": "N2-N2",
+          "temperature_k": [
+            228.2,
+            362.5
+          ]
+        },
+        {
+          "band_cm1": [
+            1300.045,
+            1849.786
+          ],
+          "pair": "O2-N2",
+          "temperature_k": [
+            193.0,
+            356.0
+          ]
+        },
+        {
+          "band_cm1": [
+            1850.004,
+            3000.094
+          ],
+          "pair": "O2-N2",
+          "temperature_k": [
+            228.2,
+            362.5
+          ]
+        },
+        {
+          "band_cm1": [
+            1150.0,
+            1950.0
+          ],
+          "pair": "O2-O2",
+          "temperature_k": [
+            193.4,
+            353.4
+          ]
+        },
+        {
+          "band_cm1": [
+            1930.0,
+            2830.0
+          ],
+          "pair": "N2-H2O",
+          "temperature_k": [
+            250.0,
+            350.0
+          ]
+        }
+      ],
+      "pressure_pa": [
+        0.1,
+        316227.7660168379
+      ],
+      "temperature_k": [
+        100.0,
+        375.0
+      ],
+      "water_fraction": [
+        0.0,
+        0.5
+      ]
+    }
+  },
+  "previous_radiation": {
+    "p_dry_pa": 100000,
+    "method": "PyRADS (Koll & Cronin 2018; MIT licence; commit of 2024-01-17) run with its own saturated H2O-N2 profiles (60 levels, 0.01 cm-1, T_strat 200 K, dry surface pressure 1e5 Pa, Voigt lines, MT_CKD 3.2, main H2O isotopologue, diffusivity 5/3). This model was run on the same profiles with constant gravity, water lines and continuum only, and the same diffusivity.",
+    "scope": "Arithmetic on saved outgoing longwave fluxes. Excludes uncomputed entries.",
+    "this_with_pyrads_data": {
+      "values": [
+        {
+          "gravity": "earth_gravity_9_8",
+          "temperature_K": 280.0,
+          "flux_W_m2": 264.38,
+          "reference_W_m2": 264.91,
+          "error_pct": -0.2000679476048539
+        },
+        {
+          "gravity": "earth_gravity_9_8",
+          "temperature_K": 340.0,
+          "flux_W_m2": 294.15,
+          "reference_W_m2": 294.02,
+          "error_pct": 0.04421467927351319
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 250,
+          "flux_W_m2": 180.2,
+          "reference_W_m2": 180.63,
+          "error_pct": -0.23805569396003756
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 280,
+          "flux_W_m2": 225.26,
+          "reference_W_m2": 226.16,
+          "error_pct": -0.3979483551468044
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 300,
+          "flux_W_m2": 234.26,
+          "reference_W_m2": 235.19,
+          "error_pct": -0.39542497555168366
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 320,
+          "flux_W_m2": 240.57,
+          "reference_W_m2": 240.94,
+          "error_pct": -0.15356520295509712
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 340,
+          "flux_W_m2": 239.99,
+          "reference_W_m2": 239.84,
+          "error_pct": 0.06254169446298086
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 360,
+          "flux_W_m2": 236.81,
+          "reference_W_m2": 236.63,
+          "error_pct": 0.07606812323035506
+        }
+      ],
+      "max_abs_percent": 0.3979483551468044
+    },
+    "this_default": {
+      "values": [
+        {
+          "gravity": "earth_gravity_9_8",
+          "temperature_K": 250.0,
+          "flux_W_m2": 194.83,
+          "reference_W_m2": 195.35,
+          "error_pct": -0.26618889173277704
+        },
+        {
+          "gravity": "earth_gravity_9_8",
+          "temperature_K": 280.0,
+          "flux_W_m2": 264.0,
+          "reference_W_m2": 264.91,
+          "error_pct": -0.34351289117059425
+        },
+        {
+          "gravity": "earth_gravity_9_8",
+          "temperature_K": 300.0,
+          "flux_W_m2": 290.93,
+          "reference_W_m2": 290.07,
+          "error_pct": 0.29648015996139865
+        },
+        {
+          "gravity": "earth_gravity_9_8",
+          "temperature_K": 320.0,
+          "flux_W_m2": 298.81,
+          "reference_W_m2": 295.91,
+          "error_pct": 0.9800277111283728
+        },
+        {
+          "gravity": "earth_gravity_9_8",
+          "temperature_K": 340.0,
+          "flux_W_m2": 299.28,
+          "reference_W_m2": 294.02,
+          "error_pct": 1.7889939459900583
+        },
+        {
+          "gravity": "earth_gravity_9_8",
+          "temperature_K": 360.0,
+          "flux_W_m2": 296.63,
+          "reference_W_m2": 290.21,
+          "error_pct": 2.212191171910005
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 250,
+          "flux_W_m2": 179.63,
+          "reference_W_m2": 180.63,
+          "error_pct": -0.5536178929303026
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 280,
+          "flux_W_m2": 224.71,
+          "reference_W_m2": 226.16,
+          "error_pct": -0.6411390166253916
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 300,
+          "flux_W_m2": 235.11,
+          "reference_W_m2": 235.19,
+          "error_pct": -0.034015051660352125
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 320,
+          "flux_W_m2": 242.92,
+          "reference_W_m2": 240.94,
+          "error_pct": 0.8217813563542675
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 340,
+          "flux_W_m2": 244.45,
+          "reference_W_m2": 239.84,
+          "error_pct": 1.9221147431621066
+        },
+        {
+          "gravity": "lunar_gravity",
+          "temperature_K": 360,
+          "flux_W_m2": 242.35,
+          "reference_W_m2": 236.63,
+          "error_pct": 2.417275915986994
+        }
+      ],
+      "max_abs_percent": 2.417275915986994
+    }
+  },
+  "reference": {
+    "g_m_s2": 1.5,
+    "temperature_K": 275.0,
+    "radius_m": 2713935.3024537438,
+    "earth_masses": 0.027717398377597686,
+    "water_mass_fraction": 0.4,
+    "orbit_au": 1.0276103496231834,
+    "steam_pa": 698.4358600895754,
+    "steam_temperature_at_1Pa_K": 212.57335683415775
+  },
+  "sources": [
+    "https://people.seas.harvard.edu/~rwordsworth/papers/wordsworth2013water.pdf#page=9",
+    "https://users.physics.ox.ac.uk/~pierrehumbert/papers/NondilConvAdj2016.pdf#page=1"
+  ],
+  "convention": "p_n2_pa is the dry gas partial pressure at the surface. Vapour is saturated. Surface input states are tested as points with the gas table guard. The steam control uses the earlier dedicated model. No table evaluation for zero N2. Counts of failures give priority to out-of-range abundance over absent nodes.",
+  "constants": {
+    "M_water_kg_mol": 0.01801528,
+    "M_N2_kg_mol": 0.0280134,
+    "Cp_N2_J_mol_K": 29.12,
+    "G_SI": 6.6743e-11
+  },
+  "methods": {
+    "version": "Ideal gas surface ratio of latent to sensible heat, computed both from densities and from partial pressures using the local latent heat. M is undefined when the dry gas pressure is zero.",
+    "M1": "Surface N2 pressure where the saturation number M equals one. The bracket uses adjacent nonzero tests. No transition or lifetime is inferred.",
+    "inventory": "Surface gravity times total atmospheric nitrogen mass divided by surface area. This labels inventory and differs from the partial pressure at the surface of a mixture."
+  },
+  "temperatures_K": [
+    275,
+    288,
+    300,
+    310
+  ],
+  "nitrogen_pressures_pa": [
+    0,
+    100,
+    1000,
+    3000,
+    5000,
+    8000,
+    16000,
+    20000,
+    40000,
+    100000
+  ],
+  "markers": [
+    {
+      "T_K": 275,
+      "es_pa": 698.4358600895754,
+      "M1_pa": 3924.5192533696636,
+      "bracket_pa": [
+        3000,
+        5000
+      ],
+      "at_8000": 0.49056490667120795
+    },
+    {
+      "T_K": 288,
+      "es_pa": 1689.267374477491,
+      "M1_pa": 8957.719989803214,
+      "bracket_pa": [
+        8000,
+        16000
+      ],
+      "at_8000": 1.1197149987254018
+    },
+    {
+      "T_K": 300,
+      "es_pa": 3536.7175865049285,
+      "M1_pa": 17809.275947852333,
+      "bracket_pa": [
+        16000,
+        20000
+      ],
+      "at_8000": 2.226159493481542
+    },
+    {
+      "T_K": 310,
+      "es_pa": 6231.203639768233,
+      "M1_pa": 30092.191689852618,
+      "bracket_pa": [
+        20000,
+        40000
+      ],
+      "at_8000": 3.7615239612315774
+    }
+  ],
+  "surfaces": [
+    {
+      "T_K": 275,
+      "p_n2_pa": 0,
+      "es_pa": 698.4358600895754,
+      "latent_J_kg": 2497715.5785624185,
+      "total_pa": 698.4358600895754,
+      "x_water": 1.0,
+      "M": null,
+      "scale_pa": 3924.5192533696636
+    },
+    {
+      "T_K": 275,
+      "p_n2_pa": 100,
+      "es_pa": 698.4358600895754,
+      "latent_J_kg": 2497715.5785624185,
+      "total_pa": 798.4358600895754,
+      "x_water": 0.8747551243643026,
+      "M": 39.24519253369664,
+      "scale_pa": 3924.5192533696636,
+      "routine": "above water range",
+      "every": "above water range"
+    },
+    {
+      "T_K": 275,
+      "p_n2_pa": 1000,
+      "es_pa": 698.4358600895754,
+      "latent_J_kg": 2497715.5785624185,
+      "total_pa": 1698.4358600895753,
+      "x_water": 0.4112229825698216,
+      "M": 3.9245192533696636,
+      "scale_pa": 3924.5192533696636,
+      "routine": "missing node",
+      "every": "inside"
+    },
+    {
+      "T_K": 275,
+      "p_n2_pa": 3000,
+      "es_pa": 698.4358600895754,
+      "latent_J_kg": 2497715.5785624185,
+      "total_pa": 3698.4358600895753,
+      "x_water": 0.18884628164746906,
+      "M": 1.3081730844565544,
+      "scale_pa": 3924.5192533696636,
+      "routine": "missing node",
+      "every": "inside"
+    },
+    {
+      "T_K": 275,
+      "p_n2_pa": 5000,
+      "es_pa": 698.4358600895754,
+      "latent_J_kg": 2497715.5785624185,
+      "total_pa": 5698.435860089576,
+      "x_water": 0.12256624049789629,
+      "M": 0.7849038506739328,
+      "scale_pa": 3924.5192533696636,
+      "routine": "missing node",
+      "every": "inside"
+    },
+    {
+      "T_K": 275,
+      "p_n2_pa": 8000,
+      "es_pa": 698.4358600895754,
+      "latent_J_kg": 2497715.5785624185,
+      "total_pa": 8698.435860089576,
+      "x_water": 0.08029441974667649,
+      "M": 0.49056490667120795,
+      "scale_pa": 3924.5192533696636,
+      "routine": "missing node",
+      "every": "inside"
+    },
+    {
+      "T_K": 275,
+      "p_n2_pa": 16000,
+      "es_pa": 698.4358600895754,
+      "latent_J_kg": 2497715.5785624185,
+      "total_pa": 16698.435860089576,
+      "x_water": 0.041826424099929364,
+      "M": 0.24528245333560397,
+      "scale_pa": 3924.5192533696636,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 275,
+      "p_n2_pa": 20000,
+      "es_pa": 698.4358600895754,
+      "latent_J_kg": 2497715.5785624185,
+      "total_pa": 20698.435860089576,
+      "x_water": 0.03374341253661052,
+      "M": 0.1962259626684832,
+      "scale_pa": 3924.5192533696636,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 275,
+      "p_n2_pa": 40000,
+      "es_pa": 698.4358600895754,
+      "latent_J_kg": 2497715.5785624185,
+      "total_pa": 40698.43586008957,
+      "x_water": 0.01716124576606857,
+      "M": 0.0981129813342416,
+      "scale_pa": 3924.5192533696636,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 275,
+      "p_n2_pa": 100000,
+      "es_pa": 698.4358600895754,
+      "latent_J_kg": 2497715.5785624185,
+      "total_pa": 100698.43586008958,
+      "x_water": 0.006935915678571038,
+      "M": 0.039245192533696634,
+      "scale_pa": 3924.5192533696636,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 288,
+      "p_n2_pa": 0,
+      "es_pa": 1689.267374477491,
+      "latent_J_kg": 2468550.011197063,
+      "total_pa": 1689.267374477491,
+      "x_water": 1.0,
+      "M": null,
+      "scale_pa": 8957.719989803214
+    },
+    {
+      "T_K": 288,
+      "p_n2_pa": 100,
+      "es_pa": 1689.267374477491,
+      "latent_J_kg": 2468550.011197063,
+      "total_pa": 1789.267374477491,
+      "x_water": 0.9441112035985106,
+      "M": 89.57719989803213,
+      "scale_pa": 8957.719989803214,
+      "routine": "above water range",
+      "every": "above water range"
+    },
+    {
+      "T_K": 288,
+      "p_n2_pa": 1000,
+      "es_pa": 1689.267374477491,
+      "latent_J_kg": 2468550.011197063,
+      "total_pa": 2689.267374477491,
+      "x_water": 0.6281515146130481,
+      "M": 8.957719989803214,
+      "scale_pa": 8957.719989803214,
+      "routine": "above water range",
+      "every": "above water range"
+    },
+    {
+      "T_K": 288,
+      "p_n2_pa": 3000,
+      "es_pa": 1689.267374477491,
+      "latent_J_kg": 2468550.011197063,
+      "total_pa": 4689.267374477491,
+      "x_water": 0.36024121458114133,
+      "M": 2.985906663267738,
+      "scale_pa": 8957.719989803214,
+      "routine": "missing node",
+      "every": "inside"
+    },
+    {
+      "T_K": 288,
+      "p_n2_pa": 5000,
+      "es_pa": 1689.267374477491,
+      "latent_J_kg": 2468550.011197063,
+      "total_pa": 6689.267374477491,
+      "x_water": 0.25253398913650726,
+      "M": 1.791543997960643,
+      "scale_pa": 8957.719989803214,
+      "routine": "missing node",
+      "every": "inside"
+    },
+    {
+      "T_K": 288,
+      "p_n2_pa": 8000,
+      "es_pa": 1689.267374477491,
+      "latent_J_kg": 2468550.011197063,
+      "total_pa": 9689.267374477491,
+      "x_water": 0.174344179925016,
+      "M": 1.1197149987254018,
+      "scale_pa": 8957.719989803214,
+      "routine": "missing node",
+      "every": "inside"
+    },
+    {
+      "T_K": 288,
+      "p_n2_pa": 16000,
+      "es_pa": 1689.267374477491,
+      "latent_J_kg": 2468550.011197063,
+      "total_pa": 17689.26737447749,
+      "x_water": 0.09549674040852633,
+      "M": 0.5598574993627009,
+      "scale_pa": 8957.719989803214,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 288,
+      "p_n2_pa": 20000,
+      "es_pa": 1689.267374477491,
+      "latent_J_kg": 2468550.011197063,
+      "total_pa": 21689.26737447749,
+      "x_water": 0.07788494398226241,
+      "M": 0.4478859994901607,
+      "scale_pa": 8957.719989803214,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 288,
+      "p_n2_pa": 40000,
+      "es_pa": 1689.267374477491,
+      "latent_J_kg": 2468550.011197063,
+      "total_pa": 41689.267374477495,
+      "x_water": 0.04052043801354192,
+      "M": 0.22394299974508036,
+      "scale_pa": 8957.719989803214,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 288,
+      "p_n2_pa": 100000,
+      "es_pa": 1689.267374477491,
+      "latent_J_kg": 2468550.011197063,
+      "total_pa": 101689.2673744775,
+      "x_water": 0.016612051773926658,
+      "M": 0.08957719989803214,
+      "scale_pa": 8957.719989803214,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 300,
+      "p_n2_pa": 0,
+      "es_pa": 3536.7175865049285,
+      "latent_J_kg": 2441841.610454387,
+      "total_pa": 3536.7175865049285,
+      "x_water": 1.0,
+      "M": null,
+      "scale_pa": 17809.275947852333
+    },
+    {
+      "T_K": 300,
+      "p_n2_pa": 100,
+      "es_pa": 3536.7175865049285,
+      "latent_J_kg": 2441841.610454387,
+      "total_pa": 3636.7175865049285,
+      "x_water": 0.9725026764874242,
+      "M": 178.09275947852333,
+      "scale_pa": 17809.275947852333,
+      "routine": "above water range",
+      "every": "above water range"
+    },
+    {
+      "T_K": 300,
+      "p_n2_pa": 1000,
+      "es_pa": 3536.7175865049285,
+      "latent_J_kg": 2441841.610454387,
+      "total_pa": 4536.7175865049285,
+      "x_water": 0.7795763168122624,
+      "M": 17.809275947852335,
+      "scale_pa": 17809.275947852333,
+      "routine": "above water range",
+      "every": "above water range"
+    },
+    {
+      "T_K": 300,
+      "p_n2_pa": 3000,
+      "es_pa": 3536.7175865049285,
+      "latent_J_kg": 2441841.610454387,
+      "total_pa": 6536.7175865049285,
+      "x_water": 0.5410540595797639,
+      "M": 5.936425315950777,
+      "scale_pa": 17809.275947852333,
+      "routine": "above water range",
+      "every": "above water range"
+    },
+    {
+      "T_K": 300,
+      "p_n2_pa": 5000,
+      "es_pa": 3536.7175865049285,
+      "latent_J_kg": 2441841.610454387,
+      "total_pa": 8536.717586504928,
+      "x_water": 0.41429478610090914,
+      "M": 3.5618551895704664,
+      "scale_pa": 17809.275947852333,
+      "routine": "missing node",
+      "every": "inside"
+    },
+    {
+      "T_K": 300,
+      "p_n2_pa": 8000,
+      "es_pa": 3536.7175865049285,
+      "latent_J_kg": 2441841.610454387,
+      "total_pa": 11536.717586504928,
+      "x_water": 0.3065618586903785,
+      "M": 2.226159493481542,
+      "scale_pa": 17809.275947852333,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 300,
+      "p_n2_pa": 16000,
+      "es_pa": 3536.7175865049285,
+      "latent_J_kg": 2441841.610454387,
+      "total_pa": 19536.71758650493,
+      "x_water": 0.18102926301949163,
+      "M": 1.113079746740771,
+      "scale_pa": 17809.275947852333,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 300,
+      "p_n2_pa": 20000,
+      "es_pa": 3536.7175865049285,
+      "latent_J_kg": 2441841.610454387,
+      "total_pa": 23536.71758650493,
+      "x_water": 0.150263840890573,
+      "M": 0.8904637973926166,
+      "scale_pa": 17809.275947852333,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 300,
+      "p_n2_pa": 40000,
+      "es_pa": 3536.7175865049285,
+      "latent_J_kg": 2441841.610454387,
+      "total_pa": 43536.71758650493,
+      "x_water": 0.08123528328651962,
+      "M": 0.4452318986963083,
+      "scale_pa": 17809.275947852333,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 300,
+      "p_n2_pa": 100000,
+      "es_pa": 3536.7175865049285,
+      "latent_J_kg": 2441841.610454387,
+      "total_pa": 103536.71758650494,
+      "x_water": 0.034159066164619334,
+      "M": 0.17809275947852332,
+      "scale_pa": 17809.275947852333,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 310,
+      "p_n2_pa": 0,
+      "es_pa": 6231.203639768233,
+      "latent_J_kg": 2419880.517955079,
+      "total_pa": 6231.203639768233,
+      "x_water": 1.0,
+      "M": null,
+      "scale_pa": 30092.191689852618
+    },
+    {
+      "T_K": 310,
+      "p_n2_pa": 100,
+      "es_pa": 6231.203639768233,
+      "latent_J_kg": 2419880.517955079,
+      "total_pa": 6331.203639768233,
+      "x_water": 0.9842052150444397,
+      "M": 300.9219168985262,
+      "scale_pa": 30092.191689852618,
+      "routine": "above water range",
+      "every": "above water range"
+    },
+    {
+      "T_K": 310,
+      "p_n2_pa": 1000,
+      "es_pa": 6231.203639768233,
+      "latent_J_kg": 2419880.517955079,
+      "total_pa": 7231.203639768233,
+      "x_water": 0.861710435797926,
+      "M": 30.09219168985262,
+      "scale_pa": 30092.191689852618,
+      "routine": "above water range",
+      "every": "above water range"
+    },
+    {
+      "T_K": 310,
+      "p_n2_pa": 3000,
+      "es_pa": 6231.203639768233,
+      "latent_J_kg": 2419880.517955079,
+      "total_pa": 9231.203639768233,
+      "x_water": 0.6750152940970847,
+      "M": 10.030730563284205,
+      "scale_pa": 30092.191689852618,
+      "routine": "above water range",
+      "every": "above water range"
+    },
+    {
+      "T_K": 310,
+      "p_n2_pa": 5000,
+      "es_pa": 6231.203639768233,
+      "latent_J_kg": 2419880.517955079,
+      "total_pa": 11231.203639768233,
+      "x_water": 0.5548117405426032,
+      "M": 6.018438337970523,
+      "scale_pa": 30092.191689852618,
+      "routine": "above water range",
+      "every": "above water range"
+    },
+    {
+      "T_K": 310,
+      "p_n2_pa": 8000,
+      "es_pa": 6231.203639768233,
+      "latent_J_kg": 2419880.517955079,
+      "total_pa": 14231.203639768233,
+      "x_water": 0.43785499789740295,
+      "M": 3.7615239612315774,
+      "scale_pa": 30092.191689852618,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 310,
+      "p_n2_pa": 16000,
+      "es_pa": 6231.203639768233,
+      "latent_J_kg": 2419880.517955079,
+      "total_pa": 22231.20363976823,
+      "x_water": 0.2802908803651801,
+      "M": 1.8807619806157887,
+      "scale_pa": 30092.191689852618,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 310,
+      "p_n2_pa": 20000,
+      "es_pa": 6231.203639768233,
+      "latent_J_kg": 2419880.517955079,
+      "total_pa": 26231.20363976823,
+      "x_water": 0.2375492838735512,
+      "M": 1.5046095844926308,
+      "scale_pa": 30092.191689852618,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 310,
+      "p_n2_pa": 40000,
+      "es_pa": 6231.203639768233,
+      "latent_J_kg": 2419880.517955079,
+      "total_pa": 46231.20363976823,
+      "x_water": 0.13478350441233444,
+      "M": 0.7523047922463154,
+      "scale_pa": 30092.191689852618,
+      "routine": "inside",
+      "every": "inside"
+    },
+    {
+      "T_K": 310,
+      "p_n2_pa": 100000,
+      "es_pa": 6231.203639768233,
+      "latent_J_kg": 2419880.517955079,
+      "total_pa": 106231.20363976824,
+      "x_water": 0.058656999321012565,
+      "M": 0.30092191689852615,
+      "scale_pa": 30092.191689852618,
+      "routine": "inside",
+      "every": "inside"
+    }
+  ],
+  "explicit_air": [
+    {
+      "p_n2_pa": 100,
+      "explicit": {
+        "N2": 1.0,
+        "O2": 0.0,
+        "Ar": 0.0,
+        "CO2": 0.0
+      },
+      "default": "Oxygen and CO2 exceed the dry pressure"
+    },
+    {
+      "p_n2_pa": 1000,
+      "explicit": {
+        "N2": 1.0,
+        "O2": 0.0,
+        "Ar": 0.0,
+        "CO2": 0.0
+      },
+      "default": "Oxygen and CO2 exceed the dry pressure"
+    },
+    {
+      "p_n2_pa": 3000,
+      "explicit": {
+        "N2": 1.0,
+        "O2": 0.0,
+        "Ar": 0.0,
+        "CO2": 0.0
+      },
+      "default": "Oxygen and CO2 exceed the dry pressure"
+    },
+    {
+      "p_n2_pa": 5000,
+      "explicit": {
+        "N2": 1.0,
+        "O2": 0.0,
+        "Ar": 0.0,
+        "CO2": 0.0
+      },
+      "default": "Oxygen and CO2 exceed the dry pressure"
+    },
+    {
+      "p_n2_pa": 8000,
+      "explicit": {
+        "N2": 1.0,
+        "O2": 0.0,
+        "Ar": 0.0,
+        "CO2": 0.0
+      },
+      "default": "Oxygen and CO2 exceed the dry pressure"
+    },
+    {
+      "p_n2_pa": 16000,
+      "explicit": {
+        "N2": 1.0,
+        "O2": 0.0,
+        "Ar": 0.0,
+        "CO2": 0.0
+      },
+      "default": "Oxygen and CO2 exceed the dry pressure"
+    },
+    {
+      "p_n2_pa": 20000,
+      "explicit": {
+        "N2": 1.0,
+        "O2": 0.0,
+        "Ar": 0.0,
+        "CO2": 0.0
+      },
+      "default": "Oxygen and CO2 exceed the dry pressure"
+    },
+    {
+      "p_n2_pa": 40000,
+      "explicit": {
+        "N2": 1.0,
+        "O2": 0.0,
+        "Ar": 0.0,
+        "CO2": 0.0
+      },
+      "default": {
+        "N2": 0.4638007340842931,
+        "O2": 0.530675,
+        "Ar": 0.005524265915706872,
+        "CO2": 0.0
+      }
+    },
+    {
+      "p_n2_pa": 100000,
+      "explicit": {
+        "N2": 1.0,
+        "O2": 0.0,
+        "Ar": 0.0,
+        "CO2": 0.0
+      },
+      "default": {
+        "N2": 0.7784578964688015,
+        "O2": 0.21227,
+        "Ar": 0.009272103531198561,
+        "CO2": 0.0
+      }
+    }
+  ],
+  "imposed_rh": {
+    "p_over_ps": [
+      1.0,
+      0.1,
+      0.02,
+      0.01
+    ],
+    "default": [
+      0.77,
+      0.06285714285714286,
+      0.0,
+      0.0
+    ]
+  },
+  "table_tests": {
+    "routine": {
+      "inside": 18,
+      "above water range": 10,
+      "missing node": 8
+    },
+    "every": {
+      "inside": 26,
+      "above water range": 10,
+      "missing node": 0
+    }
+  },
+  "water_edge": {
+    "0.0": "inside",
+    "0.5": "inside",
+    "0.5000000000000001": "above water range"
+  },
+  "saturation_over_ice_pa": {
+    "180.0": 0.005392784313709817,
+    "200.0": 0.1626040176091975,
+    "220.0": 2.6540723844811596
+  },
+  "fixed_inventory": [
+    {
+      "radius_km": 2298.9656428405688,
+      "gravity_m_s2": 1.2066818945252342,
+      "earth_masses": 0.016000000000000014,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 2.8495421887750294e+17,
+      "equivalent_weight_pa": 5177.177580711139,
+      "fixed_weight_8000Pa_kg_m2": 6629.75058820086
+    },
+    {
+      "radius_km": 2433.3459906672447,
+      "gravity_m_s2": 1.3000000000000003,
+      "earth_masses": 0.01931137980837347,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 3.43928696796365e+17,
+      "equivalent_weight_pa": 6008.88888888889,
+      "fixed_weight_8000Pa_kg_m2": 6153.846153846152
+    },
+    {
+      "radius_km": 2518.5347652090395,
+      "gravity_m_s2": 1.36,
+      "earth_masses": 0.02164198206980139,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 3.8543588097882336e+17,
+      "equivalent_weight_pa": 6576.355555555554,
+      "fixed_weight_8000Pa_kg_m2": 5882.35294117647
+    },
+    {
+      "radius_km": 2546.7313614138257,
+      "gravity_m_s2": 1.3799999999999997,
+      "earth_masses": 0.02245471687168619,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 3.999103941429262e+17,
+      "equivalent_weight_pa": 6771.199999999995,
+      "fixed_weight_8000Pa_kg_m2": 5797.101449275364
+    },
+    {
+      "radius_km": 2574.8311185896614,
+      "gravity_m_s2": 1.4,
+      "earth_masses": 0.023285617454528274,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 4.147084333022154e+17,
+      "equivalent_weight_pa": 6968.888888888886,
+      "fixed_weight_8000Pa_kg_m2": 5714.285714285715
+    },
+    {
+      "radius_km": 2616.802904882908,
+      "gravity_m_s2": 1.4299999999999995,
+      "earth_masses": 0.02456633038156151,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 4.375174677852827e+17,
+      "equivalent_weight_pa": 7270.755555555548,
+      "fixed_weight_8000Pa_kg_m2": 5594.405594405596
+    },
+    {
+      "radius_km": 2644.66792448484,
+      "gravity_m_s2": 1.4499999999999997,
+      "earth_masses": 0.02544324632170661,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 4.5313502383186246e+17,
+      "equivalent_weight_pa": 7475.555555555549,
+      "fixed_weight_8000Pa_kg_m2": 5517.241379310346
+    },
+    {
+      "radius_km": 2672.4418566202976,
+      "gravity_m_s2": 1.47,
+      "earth_masses": 0.026338806359079488,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 4.69084624513581e+17,
+      "equivalent_weight_pa": 7683.199999999999,
+      "fixed_weight_8000Pa_kg_m2": 5442.1768707483
+    },
+    {
+      "radius_km": 2686.295145167766,
+      "gravity_m_s2": 1.4799999999999998,
+      "earth_masses": 0.0267936200222466,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 4.771846915212435e+17,
+      "equivalent_weight_pa": 7788.088888888884,
+      "fixed_weight_8000Pa_kg_m2": 5405.405405405406
+    },
+    {
+      "radius_km": 2700.126232369732,
+      "gravity_m_s2": 1.4900000000000002,
+      "earth_masses": 0.027253145130330957,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 4.853686676605421e+17,
+      "equivalent_weight_pa": 7893.688888888888,
+      "fixed_weight_8000Pa_kg_m2": 5369.1275167785225
+    },
+    {
+      "radius_km": 2713.9353024537436,
+      "gravity_m_s2": 1.5000000000000002,
+      "earth_masses": 0.027717398377597686,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 4.936368502503068e+17,
+      "equivalent_weight_pa": 8000.0,
+      "fixed_weight_8000Pa_kg_m2": 5333.333333333332
+    },
+    {
+      "radius_km": 2850.8537016130163,
+      "gravity_m_s2": 1.6000000000000003,
+      "earth_masses": 0.032623613927968864,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 5.810147764878491e+17,
+      "equivalent_weight_pa": 9102.222222222223,
+      "fixed_weight_8000Pa_kg_m2": 4999.999999999999
+    },
+    {
+      "radius_km": 3243.225809759741,
+      "gravity_m_s2": 1.8947564976675133,
+      "earth_masses": 0.05000000000000001,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 8.904819339921961e+17,
+      "equivalent_weight_pa": 12764.807770500482,
+      "fixed_weight_8000Pa_kg_m2": 4222.178422318739
+    },
+    {
+      "radius_km": 3759.8525988150677,
+      "gravity_m_s2": 2.2999999999999994,
+      "earth_masses": 0.08157023221612936,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 1.4527363628002278e+18,
+      "equivalent_weight_pa": 18808.888888888876,
+      "fixed_weight_8000Pa_kg_m2": 3478.2608695652184
+    },
+    {
+      "radius_km": 3998.418481566536,
+      "gravity_m_s2": 2.4932239112839123,
+      "earth_masses": 0.10000000000000007,
+      "nitrogen_mass_fraction_of_body": 2.9821058628059515e-06,
+      "atmospheric_n2_kg": 1.7809638679843932e+18,
+      "equivalent_weight_pa": 22101.92167750346,
+      "fixed_weight_8000Pa_kg_m2": 3208.696966122194
+    }
+  ],
+  "tools": {
+    "python": "3.13.7",
+    "numpy": "2.3.3"
+  },
+  "script_sha256": "aff58b9a9637f25c817b5cdd72701ee22fd941b36a0bce86ea397c0d2e138019",
+  "figure_sha256": "a2bf64acb720cbbd33d8ce56e4cc1cd57a713fc0a2660a9bf2d6b0ca3122c2e4",
+  "drawing_sha256": "b351252649821c8ce21969a9fc8429ab1bbd135bf322ed835089816b43666b9c"
+}

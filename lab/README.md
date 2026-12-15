@@ -38,6 +38,12 @@ power first falls short near 2,500–2,700 km radius, depending on
 how many fragments reach the wind. These tests prescribe the water
 loss rate. The physical minimum size remains open.
 
+In the [proposed nitrogen comparison](design/waterworld_nitrogen.md),
+8 kPa of nitrogen over a saturated ocean corresponds to 8.0% water
+vapour by number at the surface at 275 K and 43.8% at 310 K.
+The vertical profiles would measure how much water remains
+after condensation as the air rises.
+
 Of the [free oxygen left after escape](design/steam_oxygen.md),
 30.5–36.9% dissolves if the entire liquid ocean exchanges oxygen with
 the atmosphere at a surface temperature of 275 K. Mixing only
@@ -262,6 +268,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/waterworld_oxygen_depth.md](design/waterworld_oxygen_depth.md) | Dissolved oxygen at depth across 15 sizes, surface heating and wind tests, and heat required for imposed circulation. |
 | [design/waterworld_ventilation.md](design/waterworld_ventilation.md) | Oxygen uptake, heat exchange and transport to depth. Checks on the existing ocean diagnostics and proposed comparison. |
 | [design/steam_oxygen.md](design/steam_oxygen.md) | Free oxygen in the atmosphere and liquid ocean across fifteen sizes and five mixing depths at 275 K. |
+| [design/waterworld_nitrogen.md](design/waterworld_nitrogen.md) | Proposed pressure range, composition checks and limits of the radiation tables for nitrogen over an ocean. |
 | [design/steam_size.md](design/steam_size.md) | Radius at which rapid water loss requires more heat than the atmosphere supplies in a prescribed wind. |
 | [design/steam_mixed_escape.md](design/steam_mixed_escape.md) | Joint mass and heat budgets for steam, hydroxyl, hydrogen and oxygen above a 275 K ocean. |
 | [design/steam_cold_hydrogen.md](design/steam_cold_hydrogen.md) | Hydrogen production in cold steam and conditional oxygen loss above a 275 K ocean. |

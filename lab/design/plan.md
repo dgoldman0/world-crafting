@@ -195,6 +195,15 @@ studies (Terluna's `research/decisions.md` at `03da9585`, line 846). [gap_series
 Earth, an all-ocean twin of the Moon and the Moon that separate the gap's causes, Earth first; `PLAN.md` step 4
 revises this section with the ports.
 
+## Nitrogen over an ocean
+
+The [proposed first profiles](waterworld_nitrogen.md) for stage 11
+compare steam with nitrogen and water vapour on a world of radius
+2,714 km. Measure the water fraction at the cold trap and at the
+1 Pa level used in the steam escape study. Compare heat balance
+under matched radiation and surface conditions before adding
+oxygen. The survey mixture remains open.
+
 ## Ocean comparisons
 
 The [guide to ocean models](ocean_models.md) uses the Open Moon to compare the daily temperature
