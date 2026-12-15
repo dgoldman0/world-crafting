@@ -225,11 +225,14 @@ For [water moons of giant planets](waterworld_moons.md), the
 compared the changing tide with its mean over 128 seven-day
 orbits around a Jupiter analogue at one astronomical unit.
 The mechanical response alone produced little oxygen exchange
-between layers at fixed background mixing. Next compare wind
-and surface buoyancy forcing in the same pair, with eclipses
-as a separate variable. Vary where tidal energy dissipates
-before applying the results to a four-day orbit, a companion
-or an ice giant.
+between layers at fixed background mixing. The [surface exchange
+comparison](wave_exchange.md) separates gas transfer from the
+depth of mixing. Next measure the turbulent energy flux and the
+transport of heat and oxygen below the breaking layer under
+matched wind and buoyancy forcing. Compare the two tidal
+histories with that forcing, keeping eclipses as a separate variable.
+Vary where tidal energy dissipates before applying the results
+to a four-day orbit, a companion or an ice giant.
 
 The stage 12 comparisons in nitrogen–oxygen air remain separate.
 

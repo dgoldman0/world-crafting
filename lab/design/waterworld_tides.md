@@ -141,7 +141,10 @@ water crosses the stable layer and whether the additional
 mixing changes oxygen below 40 and 100 m. A separate test of
 the concentration of tidal dissipation near the surface would
 distinguish the small effect of the resolved currents from
-mixing by breaking waves.
+mixing by breaking waves. A [subsequent analytical
+comparison](wave_exchange.md) varies the depth of a uniformly
+mixed surface layer and the transfer velocity independently,
+using the same gas pressure and duration.
 
 ## Calculation and checks
 

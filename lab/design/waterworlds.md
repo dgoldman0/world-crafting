@@ -125,8 +125,11 @@ The [three-dimensional tidal comparison](waterworld_tides.md)
 isolated the mechanical effect over 128 orbits. The upper
 100 m moved nearly together, so at fixed background mixing
 the oscillation changed oxygen uptake by less than 0.001%.
-Wind, changing surface buoyancy and mixing by breaking waves
-remain open.
+In the [surface exchange estimates](wave_exchange.md), a
+continuously mixed layer 13.1 m thick would double the oxygen
+below 100 m relative to the analytical diffusion case at fixed
+gas transfer over those 896 days. The depth actually mixed by
+wind, breaking waves and changing buoyancy remains open.
 
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact

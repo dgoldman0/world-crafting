@@ -69,6 +69,13 @@ relative to the column was about 1 cm. At fixed temperature
 and background mixing in the absence of wind, the changing tide
 made little difference to oxygen uptake.
 
+In a [separate calculation of surface exchange](design/wave_exchange.md)
+with the same oxygen pressure, keeping the top 5 m uniformly
+mixed raised oxygen below 100 m from 0.427 to 0.550 g/m².
+With 20 m mixed uniformly the inventory rose to 1.257 g/m².
+The calculation prescribes those depths. How deeply waves
+and currents actually stir the surface water remains open.
+
 The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
 The [molecular study](design/steam_molecules.md) tests how far steam remains collisional and how much
@@ -232,6 +239,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
 | [design/steam_freezing.md](design/steam_freezing.md) | Ultraviolet heating, molecular collisions and water destruction along prescribed winds near freezing. |
+| [design/wave_exchange.md](design/wave_exchange.md) | Wave energy, spray, rain and turbulent mixing on the Open Moon and oxygen uptake on a water moon. |
 | [design/waterworld_tides.md](design/waterworld_tides.md) | Tidal currents through 551 km of ocean, dissipation by depth and oxygen exchange over 128 orbits. |
 | [design/waterworld_moons.md](design/waterworld_moons.md) | Tidal heating, stellar forcing, companion orbits and illumination for water moons of gas and ice giants. |
 | [design/waterworld_rotation.md](design/waterworld_rotation.md) | Day length, response to wind under rotation, heat through ice and the flow required to renew deep water. |

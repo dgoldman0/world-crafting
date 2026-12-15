@@ -32,6 +32,13 @@ faces would weaken coastal turbulence; the [wind patch](wind.patch) therefore su
 to the default turbulence calculation while leaving face stresses unchanged in the momentum equations and omitting
 the alternate mean vertical-shear option.
 
+With this option off, the GGL90 turbulence scheme sets the surface kinetic energy per unit mass to
+`max(GGL90TKEsurfMin, GGL90m2 × |stress| / rhoConst)`. With the lab settings the values are
+0.0001 J/kg, 3.75 and 1,000 kg/m³, respectively. Below 0.0267 Pa the surface boundary stays at
+its minimum. Calculating power transferred into the water requires the turbulent energy flux.
+The [wave comparison](../../lab/design/wave_exchange.md) checks the boundary against eight saved
+states and separates it from the cubic wind scaling used in estimates of wave dissipation.
+
 [The lab setup](../../lab/worldlab/seas.py) writes the ocean inputs, and running
 `PYTHONPATH=python:lab python lab/tools/lunar_seas.py` with the orientation record, the binary ExoPlaSim land mask,
 and a new output directory reproduces the map by routing runoff on the height grid, rotating wet pixels into the

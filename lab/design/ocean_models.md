@@ -46,6 +46,24 @@ from 16.92 to 18.40 K on land. Evaporation over water fell from 2.189 to 1.756 m
 24 hours. Of the additional 22.94 W/m² per unit water area supplied to liquid water
 with currents, 12.55 W/m² came from reduced evaporative heat loss over water and ice.
 
+### Breaking waves, spray and bubbles
+
+At a given wind stress, distinguish the kinetic energy per
+kilogram prescribed at the surface from the power transferred
+through it. The [Open Moon ocean boundary](wave_exchange.md#what-the-full-sun-ocean-already-includes)
+remained at its minimum over 71–82% of the water area across eight
+year-end snapshots. To compare a wave-dependent boundary with it, record
+the energy flux at every exchange and its dissipation by depth.
+Deduct any breaking contribution already included in the wind
+scheme before assigning wave power to mixing.
+
+Track the water and heat returned by spray, the oxygen retained
+from bubbles and the transport below the directly stirred layer.
+At the reference gas transfer rate, [uniformly mixing the upper
+5 m or 20 m](wave_exchange.md#oxygen-beneath-the-water-moons-surface)
+gave respectively 0.550 or 1.257 g/m² of oxygen below 100 m
+after 896 days in the water moon calculation.
+
 ### Oxygen as a measure of exchange with deeper water
 
 A density threshold locates a change in stratification. Near the
