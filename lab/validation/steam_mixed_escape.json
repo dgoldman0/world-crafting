@@ -1,0 +1,4707 @@
+{
+ "date": "2026-12-14",
+ "title": "Steam and fragments sharing a prescribed escape flow above a 275 K ocean",
+ "status": "Steady budgets at the billion-year loss rate. Pressure and velocity are prescribed. No lifetime or minimum mass inferred.",
+ "archive": "steam_mixed_escape_20261214_Dqc4qIMo",
+ "parent": "05de165cd95515c24b1fd4f5fd9abcdad148d09f",
+ "prior_sha256": {
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/core.py": "f6871e1b9f3b22337cc3ebafa1bec98046c9eaabe85cee89803dd393daa9391f",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/extended.py": "35e8804f50c058e9aa54c53832b677491a47b2e327b6004c833b21de2a8824f9",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/inputs.json": "441260dd0ffa988b66159a57d8eb4c757b7fb457ea86e596cc48938ca75be1df",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/extended.json": "5a9081aa0b3d259bd9ea88613cf26e8d8d92dcc14401854b97bef4b0d43a9625",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/drag.json": "990eeb0ed7240dbd7cea3a7542b2f7eff14b0101231e8905299fd3c3b3353068",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/source.json": "1b8a0b25da5ba723ec5e731727f5f2ee34ba5f912503214c1e3b76d135e50e0f",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/light.json": "92f83c1d18ca46fd9ff05c6f3e29f3e239c672d3531c128a7c8f89b5ac892e43",
+  "agents/steam_heat_balance_20261214_sWiWKf32/profiles.py": "69102262eca901191dd99aba6eb7adfde75e5702d597cb18ecb60e88d2f31589",
+  "agents/steam_heat_balance_20261214_sWiWKf32/infra.py": "700360a2384f3e6eaea22ef86d1218352a29dd6770a35cd90ab0c50c796e4869",
+  "agents/steam_heat_balance_20261214_sWiWKf32/together.py": "afbc12b357d0cab4f05a2b386a401e0756aadf28e45495aef9a812b2b23f413e",
+  "agents/steam_heat_balance_20261214_sWiWKf32/inputs.json": "8bf75ffc0d6f817c4f0f7e06e8ef41fdd953053f739111fb1efac60da43bac12",
+  "agents/steam_heat_balance_20261214_sWiWKf32/quality.json": "65182054e61d20834e0ce13994bcf5d009c23cd32596a296257f7c4d5b2ec2d0",
+  "agents/steam_hydrogen_20261213_kMajXY7c/chem.py": "c6db20a7b99713667d736bc8073cd3cd66c6c38150d05416a056233b21303261",
+  "agents/steam_hydrogen_20261213_kMajXY7c/absorbers.py": "54f961f58127a9161f7a55c38146a0fb2993cc25a7ab155dccaf179267c7e1af",
+  "agents/steam_hydrogen_20261213_kMajXY7c/photons.json": "ffed8779e6ed05b1b398a6b73a6a280d45573a539054343a5a44a5f2d5af8893",
+  "agents/steam_hydrogen_20261213_kMajXY7c/drag.json": "58daa4384fff216ef71b65d8a458c289ef7031eee01966c86e9cb00aeffd649e",
+  "agents/steam_hydrogen_20261213_kMajXY7c/context.json": "bd198546d6733f46a0aa0b1c44dd62d604ebc6996d57622c7967a8981ea2746b",
+  "agents/steam_hydrogen_20261213_kMajXY7c/solar.csv": "f19365593172ee2907ebff87cb8716969bed9bc8541f4e2ea837885c8ba7a114",
+  "agents/steam_hydrogen_20261213_kMajXY7c/OH_0.1nm.txt": "ed5307281ba13325423107536fbf6cbfc8189c864a0ea311137c3a3effd5b90d",
+  "agents/steam_hydrogen_20261213_kMajXY7c/oh_solar.csv": "287d07ff3e84730cabacdeeacfa8a0427707c909ea19ccbf9699646d9366528e",
+  "agents/steam_hydrogen_20261213_kMajXY7c/secondary.json": "278ee15275c5672e031455138cf46f9f3a5d22fccbd362684fe2ba775c938746",
+  "agents/steam_hydrogen_20261213_kMajXY7c/secondary.py": "9abe02ba99a1fe56ab440d26cc60dd94f1ccfb850d325e4ca8e26fa3b0559b56",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/inputs.json": "500e3d232fd01e7267a6a7f68083db079b171c6187dfbb6155cd7485f5b1a4f4",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/trial.json": "0bc5b5a0ab63dbbdb4c7b245be772e30daf30dfd72e5e6efb2aa0a43ed40b1ba",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/trial.py": "778783f31d98f75508febf33c9cb36b86264fd1fef0e9293ae7359b048258ec8",
+  "agents/steam_hydrogen_20261213_kMajXY7c/repo/H2O_prescriptions.txt": "d4dedbfc2e759ca97a0c91cae5d4d7aed40a2f1b3c7870f2d9c1efed7e0cb859",
+  "agents/steam_density_20261213_0GnmWWED/balance.json": "364f7910b41271312b44afc4fb5b2cbb028aad282f4dfb099a10762268a520ed",
+  "agents/steam_density_20261213_0GnmWWED/profiles3.json": "6a5759ccc72fd1152c47a5fe93774c2a8c650f5dc6f44ff717807becb31f7aa3",
+  "agents/steam_heating_20261213_z544r7Yp/balance.json": "200dbf0c13e76f778ea49c86f8853da7467295d78137c8311a4c83eff48be42b",
+  "agents/steam_heating_20261213_z544r7Yp/base.py": "acb84ebe202070dd9ca32bfd376c9f2c6a0fc357064f909bf87cfb08cc032af8",
+  "agents/steam_heating_20261213_z544r7Yp/oxygen.csv": "6ed9adf9c09b35ce0d82fac49536640bc4b998326b67c2f636a56ad448587e12",
+  "agents/steam_heating_20261213_z544r7Yp/primary.json": "66ba0d8f89a852493cb9bcec71ffcc9a54257fedb33a24ef0c85f1cfe88ae523",
+  "agents/steam_heating_20261213_z544r7Yp/setup.json": "43e5910f3bbac05c08d8b4c2ae6243ca6b23d25c8f32596aec640024b6ed978a",
+  "agents/steam_heating_20261213_z544r7Yp/transfer.py": "49034ddc9ea652b8dc979251ca5ca7c935b5e90b3316f7eaba6804a12de6a8b2",
+  "agents/steam_molecules_20261213_RiSZWzdE/analysis.json": "96337fe905b8af637346c8ac25795d30c3f9121090f9e4fb918d3a17f1b82bc9",
+  "agents/steam_molecules_20261213_RiSZWzdE/manifest.json": "34d440293fb9d82953ab5ae611d6327c15690fa0b4fccf1eebfc61c9f9862743",
+  "agents/steam_molecules_20261213_RiSZWzdE/sun.csv": "b8d4c80c65ba6433190e3df511e836a125b91ada373b825ee45b6db83f53676b",
+  "agents/steam_wind_20261213_ORt84bNq/input.json": "ec830c4a291c9a7a2aef3d92617334b64dd06d729394c9827279cb752b2fe0ae",
+  "agents/steam_wind_20261213_ORt84bNq/wind.json": "7cb8a7127f0c279740cad94c97d5be4769383908e7c7969de70dd43a2b8e6ed0",
+  "agents/steam_density_20261213_0GnmWWED/geometry.py": "fb357b72a9ecb603d1aa9fc84e7956455c8c874a4745d910a55c02c612698133",
+  "agents/steam_density_20261213_0GnmWWED/contours.json": "d126a781376c66f2bb9f4e931d6faa64b2120f168025d66c923be5d4eb8dbd24",
+  "agents/steam_molecules_20261213_RiSZWzdE/light.json": "956386ca512243b6efc0ec9bcf4ac461ce2a6f6c154ef649b8cf73e75f109a2e",
+  "agents/steam_heating_20261213_z544r7Yp/spectrum.py": "d5ae32173c41cfc8abfb9c957ad5869a21e6d5e4dc47923adcea84036dc48264",
+  "agents/steam_heating_20261213_z544r7Yp/thermal_ir.py": "6b0cdae4e4f509060b01f03d0918766436dafa05614f1731e24bba9e5846b9ab",
+  "agents/steam_heating_20261213_z544r7Yp/wings.py": "c69446e736544ea9cdc106191c2b58f976f148e9a559a1d69a8fea953ba33730",
+  "agents/steam_heating_20261213_z544r7Yp/wings.json": "c447b7e01a34f4ef0685d5005bda9b2b327fd38b31003cb79b077b98c3065949",
+  "agents/steam_heating_20261213_z544r7Yp/infrared.json": "26cc07f542a060a50a64a7522982972a535dccdcd83c4e03e1e9089cd4b0039b",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/products.json": "1af1f335305d74b18ffb8e9201773aa18d01921b9774b8b0fb086db99bb6aa85"
+ },
+ "lab_sha256": {
+  "lab/validation/steam_cold_hydrogen.json": "e9e3c6f95610bd09ceecf0e878d0b3e3700dd4109f483b139975c90e8119233c",
+  "lab/validation/steam_heat_balance.json": "c6ef5bc57708dfb19929e5f29cd774b80c3064f5ec281184fb27c8d2bde931ec",
+  "lab/validation/steam_hydrogen.json": "a1911fbb7dd42fff4390bcc47f1e178dec91c0f186f0b817b8ce64582c7e056c",
+  "lab/validation/steam_freezing.json": "f7685474abc5849452abb19960fd52f20f72280f1c8da3d7caea33d59b20b248",
+  "python/atmosphere/waterworlds/body.py": "c6ded8aaaf425be9f572d2c7d4b50da754029ffeb2a955ea7af28130a225619c",
+  "python/atmosphere/waterworlds/steam.py": "b3fdfa418aa525923946da63e340778b26041cd5a63ce28f1b453284afdecc44",
+  "python/atmosphere/waterworlds/escape.py": "bdc1d0ac906466201eab9fe558cbf1bdb9f20418017769bf5c6d535008cd96d9",
+  "python/atmosphere/waterworlds/balance.py": "07850bef1857435830437d6aba393c5a9239fadd9669ca67f04d036da35f94c6",
+  "python/atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+  "python/shared/constants.py": "0368e82a587d94ac1828a36f1a4c7f97d72f3803c531174c14f3fa1d2875d2c5",
+  "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6",
+  "lab/validation/steam_cooling.json": "d863fb4b2b5efcd3638be74a475d4fef2a029f3d4f59d9ffff9865dfcaead43a",
+  "lab/validation/steam_heating.json": "7d89c905dcc7239c416d924d7d4695a43a99bdf5cf19427f597ec52a6ee1ad2b"
+ },
+ "checkout": "ad5d5371d8f7d4b3db4fa2bdfe6e0e28462f9164",
+ "folders": {
+  "density": "steam_density_20261213_0GnmWWED",
+  "wind": "steam_wind_20261213_ORt84bNq",
+  "molecules": "steam_molecules_20261213_RiSZWzdE",
+  "heating": "steam_heating_20261213_z544r7Yp",
+  "hydrogen": "steam_hydrogen_20261213_kMajXY7c",
+  "freezing": "steam_freezing_20261214_QmoozQyu/v2",
+  "cold": "steam_cold_hydrogen_20261214_m1ALX8B4",
+  "infra": "steam_heat_balance_20261214_sWiWKf32"
+ },
+ "world": {
+  "g": 1.5,
+  "k": 275.0,
+  "earth_masses": 0.027717398377597686,
+  "radius_m": 2713935.3024537438,
+  "gm": 11048167238857.041,
+  "limit_kg_s": 2098169.357978992,
+  "j_kg_m2_s": 2.266896519215241e-08,
+  "reference": {
+   "au": 1.0276103496231834,
+   "emitted_w_m2": 261.03285068953784,
+   "sw_factor": 1.0132383052114846,
+   "escape_w_m2": 0.14887162289143277,
+   "real_density_au": 1.0276122164205421,
+   "delta_flux_fraction": -3.633268723768346e-06
+  }
+ },
+ "radiation": {
+  "HITRAN": "3242a9e09b6a35c4487347a463cc2fbec138bbffdba0903ab68c30e49b202d84",
+  "HITEMP": "fe9083bfba0e94a7ea5059fbb46b90c60848f8eb8a8672b3746d120280b36419",
+  "TIPS": {
+   "1": "3d6812b28d411597564006e8c51dd3e3b0bf4f5a47c8c055d1ed25cbff9375a2",
+   "2": "08efeff76e4b1d8adab23f1c6a38331aeb3462d6cac806383dbd42979a7383d5",
+   "3": "99c9f4d901ca95a5510fd5f21e3b4e294d14aeabe51dcb6c4bd9f4991234c9ad",
+   "4": "1de5c3a00b51323f6d101dc70c92543be5e205a2a08991b051c7e8e4225d7a04",
+   "5": "14c3947f11224894a1155027555e79a3e491e24e95d3641da25351cee1d0ba7d",
+   "6": "6b395529aa081598de1ec582b1f4bfd259aab5d2027e82912ea14c3deae90444",
+   "129": "e1a8849f275ee060581749b76abbd84c0b6709fb7e84d9f67f83fc733fc06fb7"
+  },
+  "HITEMP_lines": 6617956,
+  "bending_collision_m3_s": 5.49e-17,
+  "rate_reference": "https://arxiv.org/abs/2404.02604"
+ },
+ "spectra": {
+  "water": {
+   "article": "https://arxiv.org/abs/2004.04185",
+   "blobs": {
+    "H2O_prescriptions.txt": "0ac036c3c715520be4b02ff741fcabb1a2a85e92",
+    "LICENSE": "b9d3ea7409e98a7316c3a984a1b8c03069da385d",
+    "README.md": "7db6c659615eb869175e0ec59614eaaa7d073e3b"
+   },
+   "licence": "MIT, copyright 2020 sukritranjan. Credit to Ranjan, Schwieterman, Harman et al. 2020. Original download and licence in the external archive.",
+   "sha256": {
+    "H2O_prescriptions.txt": "d4dedbfc2e759ca97a0c91cae5d4d7aed40a2f1b3c7870f2d9c1efed7e0cb859",
+    "LICENSE": "31397dbcf11aa4f9334e075c83695675c2ffb3e1795a96869da9b97a5b05e537",
+    "README.md": "b08c24094c84dd85d1fd3592667d76a525337311f6a52f3ca06f530c0c4bd70b"
+   },
+   "url": "https://github.com/sukritranjan/ranjanschwietermanharman2020/tree/8b3b2d706fff4279a5a467e413b68eb311167c7f"
+  },
+  "sun": {
+   "bytes": 1183716,
+   "credit": "Whole Heliosphere Interval 2008 reference solar spectral irradiance, 0.1-2400 nm, version 2 (Woods et al. 2009, Geophys. Res. Lett. 36, L01101), from TIMED SEE, SORCE and a rocket prototype of SDO EVE, as served by LASP LISIRD. Near solar minimum; cite the data paper for any use.",
+   "name": "whi2008_ref_solar_irradiance_ver2.dat",
+   "sha256": "270869df7761805c451c0be7927cb9d06f88745fa6beab55b1bf929f6f2110ed",
+   "url": "https://lasp.colorado.edu/lisird/resources/whi_ref_spectra/data/ref_solar_irradiance_whi-2008_ver2.dat"
+  },
+  "sun_file": "f19365593172ee2907ebff87cb8716969bed9bc8541f4e2ea837885c8ba7a114",
+  "references": {
+   "chemistry": "https://atct.anl.gov/Thermochemical%20Data/version%201.228/index.php",
+   "fractionation": "https://arxiv.org/abs/1411.7412",
+   "limits": "https://arxiv.org/abs/2402.06933",
+   "water_atmospheres": "https://arxiv.org/abs/1912.07027"
+  },
+  "mass_unit": "Atomic masses from ATcT v1.228 using H 1.007940 and O 15.99940 in the 18.01528 molecular mass, normalized to the lab molecule."
+ },
+ "pressure_cut_Pa": 0.01,
+ "archive_sha256": {
+  "pin.py": "2da5d3bd60fa8204c4a4e4ae518c8b5acf644dabc13364110c6e8d696583a309",
+  "inputs.json": "90bde7558cf4459a5c6caa7d742a1acc396081b4178c55e3521b7c65a6d96203",
+  "core.py": "fb7eecc48977d716a46d6cec37109a27ccf3f11bf1222eaff34d448230f406ae",
+  "run.sh": "5117cd274db49562ddfe18cfffb1d97201fec50cac1c2885989fe6236057ecef",
+  "reduce.py": "4eba14cc5d6eb51ce35ad5543921027cfffd8d681a94f5b05aade1ac67840794",
+  "draw.py": "fec0b621d7fe660ce948a54cb994e112efddac8947fccf59285f53dfaf06a7ab",
+  "mix.py": "79f3df7bb816467d113cd52d25cde05b3a00330a970e90d509abaecab7bd737a",
+  "mix.start": "546a7ee127738daf4ae96369caca11e8c09adc5c53e22229fb936ed28df369e7",
+  "mix.end": "7e2345a5bf9dc1f8dbcd87558ec9f7cf01c616f80ce53d1fd14de02f0d0bce12",
+  "mix.status": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "mix.sent": "8c12923c3afa51dccebf7bd37c748db62078b57777cc082700ed017fa7bfb18e",
+  "mix.resource": "f6e45c7c6006c96b69df828797e14068edccd93987de70ca3e1735e6486fd0a5",
+  "mix.log": "6975f277528125339e7c46dc0dc850a3c00d00bcedb0966a9285f236cc354d3c",
+  "supply.py": "3cb5dba7369abf25dbf17db377c2f0ebfeae798c5337120a0e5f7e666e2b2d2d",
+  "supply.start": "11a0126396d18f3b668d791f9be5ded7236140c8d71583dcbd5710f1e11a2cdb",
+  "supply.end": "28c5ec36dbdca9c40dca7715aae0ab452dbc205befe7aa421dfbe24e554c1bd4",
+  "supply.status": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "supply.sent": "bfd902d452541b6b120234a69d4844e4b822000204f69edc2b76b1c9a8696d83",
+  "supply.resource": "87eb890cde47a38f3714087df8b69431ea33defdebba0400308285540b74d64b",
+  "supply.log": "8383c1216ceed03badd6861cc774e1a194478efd6f093f33222da8414895987d",
+  "joint.py": "29a8a19ba8798f264d8c6939dfbffc30e21d587e621c7e0233736a1b9665919f",
+  "joint.start": "52adf803ff483e98df03f364f5dace786b274adff6e503df631da9f59190c44a",
+  "joint.end": "8e5802e1b1f2a30604deb2a8f183b0c2138a13295ca796f8a40611e18075e834",
+  "joint.status": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "joint.sent": "6ae7577d5ad8a86f12f9c3f040a4e91faaf0f52bd2ceafb66c2ce19a171b34ad",
+  "joint.resource": "8bc0204958bc4367e6d2dc345311187aa81e7cb0cf6384b513c95aaf9f3e011b",
+  "joint.log": "e46ec06a65e7f65a7432254e1d00cbe41fe9acb6359a53c283240a3e914fe03d",
+  "mixture.py": "7d38a5673f9a2421e2dd740889be45f90932abc7368570f03cdc59845d86d3a5",
+  "mixture.start": "5291c5e0a0945d215d61e7d4d832cb8172e3aedb104f25a6fb9f79a6c1f46961",
+  "mixture.end": "97beb963344e20d6239e188592751cc5c6ba2dd30e3e78c4d8b3e924b2b0d6f2",
+  "mixture.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "mixture.sent": "6c707324deac5d8b4e2ea7178c315e008660b4010ecef8170a68e579c1c71301",
+  "mixture.resource": "ea4fc6a985a1378777397aabe916e3b38c16b35c0f6a9c47106009f782fef1d9",
+  "mixture.log": "5e5fec8ed6e120f3225db550a423f171c2a70a468b26cdbfc7483e56263be793",
+  "mixture.json": "2c7cde41d2d962db57699f29e997453d3942c3f5d5fe079879f4dd9e592f0a72",
+  "mixture.out": "c6a7be751784263e854258df7f085394c465cc9b7666f3e70ef7f4c72f414e5d",
+  "refine.py": "2b37513a51599c8a90d96f537a5d5627b3084a01029347c64b07c54889be5467",
+  "refine.start": "307829540d760928b854d980b0efa18d13ee9878106b7250a736aed17ad4dcb1",
+  "refine.end": "94c3ba9c004f8f132d8e5f88fbb550ecc0c95ecd1e7dc310ad83b1d401f17d15",
+  "refine.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "refine.sent": "ef3b8e107a5137af5f55012f679cda7c44f1295013c12cd6a81b334a193571d2",
+  "refine.resource": "fa995177037370951d9af4d120585fa430bc26759fb31f97b86946e737641af7",
+  "refine.log": "d904fc4ec71f550974397a39e8c853ed058100eca67c5fb5501cbdf7b117781a",
+  "refine.json": "646067e047865a1061088690eb510122c4fd76c8e885274f3b689f0d534ff16e",
+  "refine.out": "b7fab15be1521a66b8aaf14221889ea00ba3550b1bb637f4d853b95443f8d9e9",
+  "thermal.py": "fe30c96cbb1e5aa849a364c3e5c7d1f9fb159ea1a443b24fd597560cd941fb51",
+  "thermal.start": "b2212486aff8cc21dbd121a709d09424ae5ded5cfd2a1f62dd2c28c32b3a7fee",
+  "thermal.end": "3af0d5b18657dc5761844b45ba3fe5d10567038519349c5296a9408bf4e6f895",
+  "thermal.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "thermal.sent": "0983252f51a8abdef3ad6297b29a38b81f6657c99bfce6896ff78fc60383b145",
+  "thermal.resource": "95bd19c34afb9453f71afc39f3a2f7286300cb6aaf740a3213e542215de7ef58",
+  "thermal.log": "b7a53c206c5fc30e30af7b627c4715eb3628f64409b18b74dff2166e75598e1e",
+  "thermal.json": "aed68bf2da5413de93606d10dc86f15814fc92085ba75ee51565c7c8b3797c53",
+  "thermal.out": "28996a7e94a75827ae3f80b446b70106e84089f904e54b64dd6c83f7d1a17e66",
+  "series.py": "531810520af119b6b6f145a2ff776198c2da8d59b6462dedece53fa981ade347",
+  "series.start": "534a94ca5a2573c648943264e89e557e83914887a9bc1153995ac8e0ea97c81d",
+  "series.end": "d45f9ce5202ef89daa4b3ae8a62b31e67578945268e4a2f76ab1b0a7bddc4930",
+  "series.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "series.sent": "ff4ca8193cc256910024d8929e2cb5f8490f98372b444e2734520ddf83d42712",
+  "series.resource": "56c5ae26e2b86e7842ae55d5e0d57e0175a504b98a13363b385ba5d8eb2a6dac",
+  "series.log": "e513b3c3600c757a8a74932d29ab91d8a244264bb8f1f8ba3e0adf5d62a13c09",
+  "series.json": "4d7f034b723e46f44686d2377857e487182307395f003a22da02b16aafbd86e5",
+  "series.out": "2401a3464ceba7bd9cedb9d86cf07a431534cb6b6bd6d0483bbd4ec0b1c558b8",
+  "sieve.py": "2940ef8a471f9da6bf99b458cca22ee6839e9e5efccf9d0f427df18842f78339",
+  "sieve.start": "b17850ce59446961e39514e1d5fa78ec5e4a2c80e94a92014ee7091fdb32b180",
+  "sieve.end": "7d8ab419a4bdb26757da514aa1b2373578f9634941c6938a3a6e35775624fc44",
+  "sieve.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "sieve.sent": "e4d70037eb922885f83d6b0a61685e108f628d046688c90b47e0fd6c6d9a17cf",
+  "sieve.resource": "1ecf2f25a23228284c120dea4e39ae71076329923abc0d5ad32e4c7f01e2c079",
+  "sieve.log": "ffaaf00637fe71b626569b8fdfedb4661c3a8e456090aa05c3fa433e3b369c0a",
+  "sieve.json": "97e6ee19bdbce70a8ed147dca2d5e368b894b57c49abca48e492aceb1c833ff7",
+  "sieve.out": "6a2f7148192bf7b4b3f86f537ca452ca2da7ee4989e0717563893d09c602418c",
+  "input_power.py": "127c3870626f2db3c62e409c78f492863085115ea84b0c14c7b125203f20dad5",
+  "input_power.start": "b277851b54f8158966004fd3630350917862fe1eba431c6aed77ce6cfbf2aeae",
+  "input_power.end": "6c9b610a454cf657a6a2989229286042bb078de0754da86d5339385efe8bedf8",
+  "input_power.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "input_power.sent": "5475e7a26a2f2300ce3c4714ceda57e84c5c1a85cdc8d1ada6b0f49cce57a843",
+  "input_power.resource": "b9ae1819415de6010e2ccc7523a82e5383e043d71c68d888f7ceb40e56008b30",
+  "input_power.log": "587a7386dd23edf1afec1d9d8e3491456875fd77ba26d63fb1db945256d54403",
+  "input_power.json": "0b8441fd7af11a7df7575e507c8a31940562f1f7f60d5daf690d9c7f98da33c8",
+  "input_power.out": "c68717a1f3ca10333faf84dea5188392561da3f0183e0afecf7cf08fc6ee785c",
+  "wingtest.py": "89384982e9c7649ea82bd99d305e065ecacf1c83dfc602d62ed632e99866e5a7",
+  "wingtest.start": "78221c08d6b31475850e7a40035a0921993aaa87eb32418eb897d77311db6a38",
+  "wingtest.end": "98da82fb2fd665d911c2bc428be19aafa43896f19517ab0e1707933ae92f1fd1",
+  "wingtest.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "wingtest.sent": "246c2a63d5e92b7603b3e1f5a08ff1d4f7098dcf7f398fccc79bdc2991c1f822",
+  "wingtest.resource": "6ed9ecd550bdec660143a7f30946f800c886d2b9d7dab7d070b0152b0772b150",
+  "wingtest.log": "a81f9ddd0f00fb1336e633e26d953d515f5a3763c96679b23bbdb398ec2314cd",
+  "wingtest.json": "da48150f6664cd0e51a916c4dff607eac64d5f48124410da4c6b5f794c1f9c0f",
+  "wingtest.out": "c3bd5c9db3decafa185b79e6b6a2151b7ee7c487680acdb55d1d8a7637bff51d",
+  "depth.py": "4c5f571d54070f4fa51935d9e412ea0a971ac05724296545b035126b7e5a3ff0",
+  "depth.start": "d12af5e0002cc56fd918505d8f2565071b8475b83f54de74c46b91531598dcbf",
+  "depth.end": "7209da9c87914e1685d58bfda6a15a837e733074d862c7b8f71d13d2ae5f26ab",
+  "depth.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "depth.sent": "cbdfd5c16a397ad6463ace1bdad2980cec6c47e3669a0042497a06935a2dfa28",
+  "depth.resource": "9fcf829a6dc62cd2aa27dc74a6584079770d3ba1a22997a761ad482a1e7adedf",
+  "depth.log": "f01625a165107cfa1de70671a22d91a299e702b12011b616379ce5ae1d246c37",
+  "depth.json": "91a40ea5d3aa7b5ebcbfb5e41cd0ab9af63c00b741128d4f99faea6fb2d12895",
+  "depth.out": "2f208aa95de69b35fb4dc145a4181cbcda86047c868f7811d8bf467397c69146",
+  "pressure.py": "12442fa3805049946bc12806d486b389781d9be101cd2af6d2744cff34c72567",
+  "pressure.start": "b54a296f4e63a432c8fafdd06d52288857bbf7dc2595efe36be1d1111b859426",
+  "pressure.end": "bfeec7a33855f242a2767a0d77ed1e7815e568aff352378ea6598e266eee28c2",
+  "pressure.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "pressure.sent": "803ac62b9e9e641a89e46c532a84400f3de0194d844492e1ab37a6eefb7485d7",
+  "pressure.resource": "5f41850c383b2f2bd2b61e47b5cf0ad4b35824538af3c1269a78e06b0b81cdba",
+  "pressure.log": "5ad7c656b944c922090b54af352b1a509240571bc96feb6805a84ca79af9fc15",
+  "pressure.json": "cd56cf8e9598d6c5d74399976d1573d39f70141cd8a12d9f7086f26c245c5dfb",
+  "pressure.out": "6d0accca08de96201d366c4c4761364771317d9f5bef505a3b3df8495ea37059"
+ },
+ "prior_paths": "The earlier freezing study uses v2/ on GEEKOM only. Omit that subdirectory locally.",
+ "execution": {
+  "machine": "geekom",
+  "workers": 1,
+  "versions": {
+   "python": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ]",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1"
+  },
+  "jobs": {
+   "mix": {
+    "status": 1,
+    "wall_s": 0.33,
+    "user_s": 0.28,
+    "sys_s": 0.04,
+    "peak_KiB": 91948
+   },
+   "supply": {
+    "status": 1,
+    "wall_s": 0.65,
+    "user_s": 0.61,
+    "sys_s": 0.04,
+    "peak_KiB": 115704
+   },
+   "joint": {
+    "status": 1,
+    "wall_s": 2.96,
+    "user_s": 2.92,
+    "sys_s": 0.04,
+    "peak_KiB": 122720
+   },
+   "mixture": {
+    "status": 0,
+    "wall_s": 4.22,
+    "user_s": 4.17,
+    "sys_s": 0.05,
+    "peak_KiB": 127200
+   },
+   "refine": {
+    "status": 0,
+    "wall_s": 5.36,
+    "user_s": 5.29,
+    "sys_s": 0.06,
+    "peak_KiB": 178148
+   },
+   "thermal": {
+    "status": 0,
+    "wall_s": 14.46,
+    "user_s": 13.52,
+    "sys_s": 0.93,
+    "peak_KiB": 1159972
+   },
+   "series": {
+    "status": 0,
+    "wall_s": 21.01,
+    "user_s": 20.17,
+    "sys_s": 0.82,
+    "peak_KiB": 881316
+   },
+   "sieve": {
+    "status": 0,
+    "wall_s": 1.46,
+    "user_s": 1.24,
+    "sys_s": 0.22,
+    "peak_KiB": 635600
+   },
+   "input_power": {
+    "status": 0,
+    "wall_s": 4.61,
+    "user_s": 4.23,
+    "sys_s": 0.36,
+    "peak_KiB": 591376
+   },
+   "wingtest": {
+    "status": 0,
+    "wall_s": 15.33,
+    "user_s": 14.67,
+    "sys_s": 0.65,
+    "peak_KiB": 883400
+   },
+   "depth": {
+    "status": 0,
+    "wall_s": 23.52,
+    "user_s": 22.4,
+    "sys_s": 1.11,
+    "peak_KiB": 1327684
+   },
+   "pressure": {
+    "status": 0,
+    "wall_s": 17.38,
+    "user_s": 16.4,
+    "sys_s": 0.97,
+    "peak_KiB": 746740
+   }
+  },
+  "wall_s": 111.29,
+  "stopped": "mix rejected zero OH cross sections, supply used a scalar enthalpy helper for arrays, joint stopped at its iteration limit. Mixture corrected all three and retained the physical inputs."
+ },
+ "definitions": {
+  "powers": "W/m² of ocean. Positive gap indicates missing heat. Cold uses the saturated base temperature. Warm uses 275 K brightness. The joint budget subtracts absorbed UV exactly once.",
+  "mixture": "Delivery is the share of products formed below the wind admitted at its base with their absorbed energy. Cutoff ends at 216.328 nm and reported at 230.413 nm. Secondary enables OH dissociation. Grid gives wind shells, limb order, cold layers per decade, spectral order and disk order.",
+  "supply": "Low and upper count water losses below and within the wind per supplied H2O. OH counts secondary reactions. Low energy is before multiplying by delivery. Water energy refers to the wind alone.",
+  "end": "W or intact, OH, H and O are particle counts per original H2O. Steam, hydroxyl, atomic_H and atomic_O are kg/s. Free_H_share is H divided by two. Temperatures T in K. Radius in ocean radii.",
+  "budget": "Warm is the change in sensible enthalpy, dissociation the formation energy and mechanical the change in potential and kinetic energy. Missing is their sum minus reaction-band absorption before thermal losses. Peak is the largest such cumulative shortfall.",
+  "energy": "Net cost in lines adds the net infrared loss in the two groups. Required uses gross emitted infrared power to compare against whole spectrum absorption. These are alternative accounts. Warm fraction interpolates in lower boundary power from saturated gas to ocean brightness.",
+  "transfers": "Scenario is [spectrum, delivery, secondary]. Bend and rot are the bending and rotational groups. Out sums emission through both boundaries. The diagnostic pure control uses the old Leiden profile. In wings, paired values give bending then rotation.",
+  "heating": "Input powers use isolated water lines and count all absorption as heat. Moving permits the full flow speed everywhere. Ray_split limits pressure and speed along the path. Steam_split uses the water partial pressure. Weak lines gives the optically thin allowance for omitted transitions, separate from the tabulated balances.",
+  "units": "Pressures in Pa, temperatures in K, reference water flux in molecules per m² of ocean per second, OH thin rate per second, band limits in nm."
+ },
+ "chemistry": {
+  "OH": {
+   "thin_rate": 3.949333846373406e-06,
+   "lo_nm": 230.5,
+   "hi_nm": 264.9,
+   "incident": 2.1393560638978095
+  },
+  "energies_eV": [
+   5.10143862458743,
+   5.034319614293476,
+   9.51238887613536
+  ],
+  "target": 7.57777282788179e+17,
+  "cases": [
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.01,
+    "start_K": 499.5598782417501,
+    "supply": {
+     "low": 0.150449940122856,
+     "upper": 0.3016975359304829,
+     "OH": 0.05165390181398234,
+     "water_energy": 0.3236741340240218,
+     "OH_energy": 0.029692954143220415,
+     "low_energy": 0.10931764491629375
+    },
+    "end": {
+     "T": 369.1279768941098,
+     "intact": 0.6983024640704794,
+     "OH": 0.2500436341134901,
+     "H": 0.35335143774555117,
+     "O": 0.05165390181603052,
+     "free_H_share": 0.17667571887277558,
+     "steam": 1465156.832713906,
+     "hydroxyl": 495281.05941681814,
+     "atomic_H": 41480.22151641189,
+     "atomic_O": 96251.24433185632
+    },
+    "budget": {
+     "warm": 0.010677807414043712,
+     "dissociation": 0.21452226085782491,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.2836268275908608,
+     "absorbed": 0.353367088167242,
+     "missing": -0.06974026057638122,
+     "base_missing": 0.013523783007604357,
+     "peak_missing": 0.03592080383378489,
+     "peak_R": 2.920682783779804,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 9.64362812695685e-13,
+     "OH": 2.885194212991389e-12,
+     "direct": 1.2440500019028633e-11,
+     "iterations": [
+      11,
+      5
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": false,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.01,
+    "start_K": 499.5598782417501,
+    "supply": {
+     "low": 0.150449940122856,
+     "upper": 0.3016975359304829,
+     "OH": 0.0,
+     "water_energy": 0.3236741340240218,
+     "OH_energy": 0.0,
+     "low_energy": 0.10931764491629375
+    },
+    "end": {
+     "T": 383.77569631413854,
+     "intact": 0.6983024640704794,
+     "OH": 0.3016975359295208,
+     "H": 0.3016975359295205,
+     "O": -1.6653345369377348e-16,
+     "free_H_share": 0.15084876796476024,
+     "steam": 1465156.832713906,
+     "hydroxyl": 597595.998587972,
+     "atomic_H": 35416.52667711469,
+     "atomic_O": -3.103163861269573e-10
+    },
+    "budget": {
+     "warm": 0.011094943492636773,
+     "dissociation": 0.18686002578528596,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.2563817285969149,
+     "absorbed": 0.3236741340240217,
+     "missing": -0.0672924054271068,
+     "base_missing": 0.013523783007604357,
+     "peak_missing": 0.03697893465940135,
+     "peak_R": 2.920682783779804,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 9.64362812695685e-13,
+     "OH": 1.5543122344752192e-15,
+     "direct": 9.426348590579892e-13,
+     "iterations": [
+      11,
+      0
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.01,
+    "start_K": 433.9634961103903,
+    "supply": {
+     "low": 0.15115645145110004,
+     "upper": 0.2796900263331569,
+     "OH": 0.1936347620547297,
+     "water_energy": 0.3008678527322751,
+     "OH_energy": 0.11130604728638119,
+     "low_energy": 0.10987687539940903
+    },
+    "end": {
+     "T": 307.5196351866132,
+     "intact": 0.5691535222161948,
+     "OH": 0.23721171573198013,
+     "H": 0.6244812398356303,
+     "O": 0.19363476205182512,
+     "free_H_share": 0.31224061991781515,
+     "steam": 1194180.4802998353,
+     "hydroxyl": 469863.8711213553,
+     "atomic_H": 73308.37629102479,
+     "atomic_O": 360816.63026677683
+    },
+    "budget": {
+     "warm": 0.009217828680132427,
+     "dissociation": 0.3705472913184794,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.438191879317604,
+     "absorbed": 0.5220507754180652,
+     "missing": -0.08385889610046121,
+     "base_missing": -0.004146354222564486,
+     "peak_missing": 0.011360156936615406,
+     "peak_R": 2.865033364304767,
+     "initial_heat": 0.10987687539940903,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 4.5464933901007143e-13,
+     "OH": 6.1652748878371355e-12,
+     "direct": 9.768713615798674e-12,
+     "iterations": [
+      12,
+      9
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": false,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.01,
+    "start_K": 433.9634961103903,
+    "supply": {
+     "low": 0.15115645145110004,
+     "upper": 0.2796900263331569,
+     "OH": 0.0,
+     "water_energy": 0.3008678527322751,
+     "OH_energy": 0.0,
+     "low_energy": 0.10987687539940903
+    },
+    "end": {
+     "T": 349.13590381513416,
+     "intact": 0.5691535222161948,
+     "OH": 0.43084647778380525,
+     "H": 0.43084647778380525,
+     "O": 0.0,
+     "free_H_share": 0.21542323889190262,
+     "steam": 1194180.4802998353,
+     "hydroxyl": 853411.4484430902,
+     "atomic_H": 50577.42923606679,
+     "atomic_O": 0.0
+    },
+    "budget": {
+     "warm": 0.01042414936904075,
+     "dissociation": 0.26684998835054763,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.3357008970385805,
+     "absorbed": 0.41074472813168406,
+     "missing": -0.07504383109310353,
+     "base_missing": -0.004146354222564486,
+     "peak_missing": 0.019054591663090592,
+     "peak_R": 2.865033364304767,
+     "initial_heat": 0.10987687539940903,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 4.5464933901007143e-13,
+     "OH": 1.199040866595169e-14,
+     "direct": 1.4867551634267784e-12,
+     "iterations": [
+      12,
+      0
+     ]
+    }
+   },
+   {
+    "key": "reported",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.01,
+    "start_K": 499.5598782417501,
+    "supply": {
+     "low": 0.1398962657564579,
+     "upper": 0.30167788591924805,
+     "OH": 0.05163533572387957,
+     "water_energy": 0.3236610902151563,
+     "OH_energy": 0.029682281589949264,
+     "low_energy": 0.10168887599607863
+    },
+    "end": {
+     "T": 369.13840066886945,
+     "intact": 0.6983221140817139,
+     "OH": 0.25004255019244037,
+     "H": 0.3533132216441319,
+     "O": 0.05163533572584578,
+     "free_H_share": 0.17665661082206596,
+     "steam": 1465198.061765362,
+     "hydroxyl": 495278.91240928584,
+     "atomic_H": 41475.73529622702,
+     "atomic_O": 96216.6485081173
+    },
+    "budget": {
+     "warm": 0.010678054124804385,
+     "dissociation": 0.21450014767935038,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.2836049611231469,
+     "absorbed": 0.35334337180510555,
+     "missing": -0.06973841068195863,
+     "base_missing": 0.013523783007604357,
+     "peak_missing": 0.035923997238704514,
+     "peak_R": 2.920682783779804,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 9.638922689528262e-13,
+     "OH": 2.847472962714398e-12,
+     "direct": 1.2451518982548038e-11,
+     "iterations": [
+      11,
+      5
+     ]
+    }
+   },
+   {
+    "key": "reported",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.01,
+    "start_K": 437.99949504607804,
+    "supply": {
+     "low": 0.140548982115141,
+     "upper": 0.28131792454723625,
+     "OH": 0.18445027551883875,
+     "water_energy": 0.30256835904144175,
+     "OH_energy": 0.1060267096824666,
+     "low_energy": 0.1022055465923494
+    },
+    "end": {
+     "T": 310.9970333294022,
+     "intact": 0.5781330933380313,
+     "OH": 0.23741663115125192,
+     "H": 0.6063171821726855,
+     "O": 0.18445027551071677,
+     "free_H_share": 0.30315859108634274,
+     "steam": 1213021.141275466,
+     "hydroxyl": 470269.76318218536,
+     "atomic_H": 71176.08233375954,
+     "atomic_O": 343702.3711875815
+    },
+    "budget": {
+     "warm": 0.009298570632809608,
+     "dissociation": 0.3600671132846513,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.42779244323645305,
+     "absorbed": 0.5108006153162575,
+     "missing": -0.08300817207980449,
+     "base_missing": -0.00296084703624451,
+     "peak_missing": 0.012960860157582327,
+     "peak_R": 2.865033364304767,
+     "initial_heat": 0.1022055465923494,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 4.1078772328173585e-13,
+     "OH": 1.3992256545037815e-11,
+     "direct": 1.0959178009528614e-11,
+     "iterations": [
+      12,
+      9
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.5,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.01,
+    "start_K": 464.53631245844,
+    "supply": {
+     "low": 0.15078935637111696,
+     "upper": 0.2910897352945764,
+     "OH": 0.12467484352963479,
+     "water_energy": 0.31270755936308897,
+     "OH_energy": 0.071667196733331,
+     "low_energy": 0.10958618831702115
+    },
+    "end": {
+     "T": 335.01443650398784,
+     "intact": 0.6335155865222621,
+     "OH": 0.24180956989520982,
+     "H": 0.49115925706026586,
+     "O": 0.12467484358252803,
+     "free_H_share": 0.24557962853013293,
+     "steam": 1329222.9914430995,
+     "hydroxyl": 478971.20188417257,
+     "atomic_H": 57657.59695979227,
+     "atomic_O": 232317.567691928
+    },
+    "budget": {
+     "warm": 0.009862888734267557,
+     "dissociation": 0.29375373343349853,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.36204338148675824,
+     "absorbed": 0.4391678502549307,
+     "missing": -0.07712446876817247,
+     "base_missing": 0.004659577102481993,
+     "peak_missing": 0.0233822660080876,
+     "peak_R": 2.892724256143275,
+     "initial_heat": 0.05479309415851057,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 2.398863768217352e-12,
+     "OH": 1.3411670019458817e-10,
+     "direct": 7.151640391001024e-12,
+     "iterations": [
+      11,
+      8
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.1,
+    "start_K": 443.10654460199174,
+    "supply": {
+     "low": 0.13884542276897507,
+     "upper": 0.37897753042384175,
+     "OH": 0.08849731094171295,
+     "water_energy": 0.402416306623752,
+     "OH_energy": 0.05087208188435022,
+     "low_energy": 0.10029526681910017
+    },
+    "end": {
+     "T": 301.9517146785684,
+     "intact": 0.6210224695775715,
+     "OH": 0.2904802194660477,
+     "H": 0.4674748413788094,
+     "O": 0.08849731095638086,
+     "free_H_share": 0.2337374206894047,
+     "steam": 1303010.3162841012,
+     "hydroxyl": 575376.979089475,
+     "atomic_H": 54877.26354662799,
+     "atomic_O": 164904.79905878802
+    },
+    "budget": {
+     "warm": 0.007481117810592443,
+     "dissociation": 0.28211732806512424,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.35348695820882303,
+     "absorbed": 0.45328838850810244,
+     "missing": -0.0998014302992794,
+     "base_missing": 0.010473400539314883,
+     "peak_missing": 0.03481447222332494,
+     "peak_R": 2.9757814821843804,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 1.4155114797312351e-12,
+     "OH": 1.5732943973219976e-11,
+     "direct": 1.3340453741683689e-11,
+     "iterations": [
+      12,
+      7
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": false,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.1,
+    "start_K": 443.10654460199174,
+    "supply": {
+     "low": 0.13884542276897507,
+     "upper": 0.37897753042384175,
+     "OH": 0.0,
+     "water_energy": 0.402416306623752,
+     "OH_energy": 0.0,
+     "low_energy": 0.10029526681910017
+    },
+    "end": {
+     "T": 321.329778641319,
+     "intact": 0.6210224695775715,
+     "OH": 0.3789775304224285,
+     "H": 0.3789775304224286,
+     "O": 5.551115123125783e-17,
+     "free_H_share": 0.1894887652112143,
+     "steam": 1303010.3162841012,
+     "hydroxyl": 750670.5516749774,
+     "atomic_H": 44488.490019913566,
+     "atomic_O": 1.0343879537565245e-10
+    },
+    "budget": {
+     "warm": 0.008036557641878866,
+     "dissociation": 0.23472432709335167,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.3066493970683368,
+     "absorbed": 0.40241630662375194,
+     "missing": -0.09576690955541511,
+     "base_missing": 0.010473400539314883,
+     "peak_missing": 0.03683548246231846,
+     "peak_R": 3.0074656232060604,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 1.4155114797312351e-12,
+     "OH": 4.440892098500626e-16,
+     "direct": 1.1573519920204944e-12,
+     "iterations": [
+      12,
+      0
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.1,
+    "start_K": 388.8396572252734,
+    "supply": {
+     "low": 0.13956109251808865,
+     "upper": 0.35252532581870366,
+     "OH": 0.22537010454169298,
+     "water_energy": 0.37491866182249234,
+     "OH_energy": 0.1295488496569498,
+     "low_energy": 0.10084692208573834
+    },
+    "end": {
+     "T": 258.0016080170614,
+     "intact": 0.5079135816638952,
+     "OH": 0.2667163137939123,
+     "H": 0.7174565228782972,
+     "O": 0.22537010454219247,
+     "free_H_share": 0.3587282614391486,
+     "steam": 1065688.7135485455,
+     "hydroxyl": 528305.9451921096,
+     "atomic_H": 84222.82271514853,
+     "atomic_O": 419951.8765231888
+    },
+    "budget": {
+     "warm": 0.006438165920574992,
+     "dissociation": 0.4254722316814703,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.49579890993515163,
+     "absorbed": 0.60531443356518,
+     "missing": -0.10951552363002837,
+     "base_missing": -0.005057726149847952,
+     "peak_missing": 0.012879171013971291,
+     "peak_R": 2.9134110763141114,
+     "initial_heat": 0.10084692208573834,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 6.901606022791107e-13,
+     "OH": 2.8472940151458292e-12,
+     "direct": 1.3063161663495748e-11,
+     "iterations": [
+      13,
+      26
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": false,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.1,
+    "start_K": 388.8396572252734,
+    "supply": {
+     "low": 0.13956109251808865,
+     "upper": 0.35252532581870366,
+     "OH": 0.0,
+     "water_energy": 0.37491866182249234,
+     "OH_energy": 0.0,
+     "low_energy": 0.10084692208573834
+    },
+    "end": {
+     "T": 296.97109976788096,
+     "intact": 0.5079135816638952,
+     "OH": 0.49208641833610445,
+     "H": 0.4920864183361051,
+     "O": 3.3306690738754696e-16,
+     "free_H_share": 0.24604320916805256,
+     "steam": 1065688.7135485455,
+     "hydroxyl": 974714.2072311785,
+     "atomic_H": 57766.437199267806,
+     "atomic_O": 6.206327722539146e-10
+    },
+    "budget": {
+     "warm": 0.007582248089069102,
+     "dissociation": 0.30477968782732884,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.37625044824950427,
+     "absorbed": 0.47576558390823076,
+     "missing": -0.0995151356587265,
+     "base_missing": -0.005057726149847952,
+     "peak_missing": 0.021222197460378844,
+     "peak_R": 2.944431138757776,
+     "initial_heat": 0.10084692208573834,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 6.901606022791107e-13,
+     "OH": 6.5503158452884236e-15,
+     "direct": 6.380451722520775e-13,
+     "iterations": [
+      13,
+      0
+     ]
+    }
+   },
+   {
+    "key": "reported",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.1,
+    "start_K": 443.10654460199174,
+    "supply": {
+     "low": 0.12838685679484146,
+     "upper": 0.3788592963950391,
+     "OH": 0.0883605869683674,
+     "water_energy": 0.402340206505018,
+     "OH_energy": 0.05079348810792352,
+     "low_energy": 0.09273430979159275
+    },
+    "end": {
+     "T": 302.00418466395723,
+     "intact": 0.6211407036063715,
+     "OH": 0.29049870941034145,
+     "H": 0.4672198833769155,
+     "O": 0.08836058698328703,
+     "free_H_share": 0.23360994168845775,
+     "steam": 1303258.3913004,
+     "hydroxyl": 575413.6035739608,
+     "atomic_H": 54847.33381303636,
+     "atomic_O": 164650.02929159507
+    },
+    "budget": {
+     "warm": 0.007482363577376457,
+     "dissociation": 0.2819708785412761,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.3533417544517589,
+     "absorbed": 0.45313369461294173,
+     "missing": -0.09979194016118281,
+     "base_missing": 0.010473400539314883,
+     "peak_missing": 0.034835808097019264,
+     "peak_R": 2.9757814821843804,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 1.4126083115739707e-12,
+     "OH": 1.5557230633941876e-11,
+     "direct": 1.3460663139674978e-11,
+     "iterations": [
+      12,
+      7
+     ]
+    }
+   },
+   {
+    "key": "reported",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.1,
+    "start_K": 392.4630886758667,
+    "supply": {
+     "low": 0.1290400483189166,
+     "upper": 0.35453424824927937,
+     "OH": 0.21493781833070758,
+     "water_energy": 0.3770563196471904,
+     "OH_energy": 0.1235517869195456,
+     "low_energy": 0.09323809203474542
+    },
+    "end": {
+     "T": 260.8792370187988,
+     "intact": 0.5164257034374331,
+     "OH": 0.2686364782263089,
+     "H": 0.6985121148988249,
+     "O": 0.21493781833625802,
+     "free_H_share": 0.34925605744941246,
+     "steam": 1083548.5866251683,
+     "hydroxyl": 532109.3656539166,
+     "atomic_H": 81998.92278000334,
+     "atomic_O": 400512.4829199039
+    },
+    "budget": {
+     "warm": 0.0065063672179043654,
+     "dissociation": 0.4146133394049164,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.4850082189559271,
+     "absorbed": 0.5938461986014812,
+     "missing": -0.10883797964555414,
+     "base_missing": -0.0038922507124091316,
+     "peak_missing": 0.01453072753070439,
+     "peak_R": 2.944431138757776,
+     "initial_heat": 0.09323809203474542,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 5.631211425979887e-12,
+     "OH": 1.0325841418891424e-11,
+     "direct": 1.315370035115393e-11,
+     "iterations": [
+      12,
+      24
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.5,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 0.1,
+    "start_K": 414.27467556289605,
+    "supply": {
+     "low": 0.13919204209101316,
+     "upper": 0.3661856317161441,
+     "OH": 0.15667062840240004,
+     "water_energy": 0.3891476942863461,
+     "OH_energy": 0.09005916729149963,
+     "low_energy": 0.10056232965575292
+    },
+    "end": {
+     "T": 278.2542057045762,
+     "intact": 0.5642183472414746,
+     "OH": 0.2791110244096089,
+     "H": 0.592452281107442,
+     "O": 0.15667062834891654,
+     "free_H_share": 0.296226140553721,
+     "steam": 1183825.6473916129,
+     "hydroxyl": 552857.1217364433,
+     "atomic_H": 69548.46997378499,
+     "atomic_O": 291938.1188771513
+    },
+    "budget": {
+     "warm": 0.006918428600782128,
+     "dissociation": 0.35380853418546515,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.4246154751193536,
+     "absorbed": 0.529488026405722,
+     "missing": -0.10487255128636841,
+     "base_missing": 0.0026925086033845955,
+     "peak_missing": 0.023784223527882953,
+     "peak_R": 2.944431138757776,
+     "initial_heat": 0.05028116482787646,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 3.128026592087718e-12,
+     "OH": 1.223345648957222e-10,
+     "direct": 1.285474504619799e-11,
+     "iterations": [
+      12,
+      17
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 1.0,
+    "start_K": 406.9386844217399,
+    "supply": {
+     "low": 0.12190926376095584,
+     "upper": 0.4492180045859768,
+     "OH": 0.13186634974803202,
+     "water_energy": 0.47073935356727986,
+     "OH_energy": 0.0758022272147606,
+     "low_energy": 0.08748284700389097
+    },
+    "end": {
+     "T": 257.3794897830582,
+     "intact": 0.5507819954154655,
+     "OH": 0.31735165483787076,
+     "H": 0.5810843543311983,
+     "O": 0.13186634974666378,
+     "free_H_share": 0.29054217716559916,
+     "steam": 1155633.9057072555,
+     "hydroxyl": 628603.3410650269,
+     "atomic_H": 68213.97951898599,
+     "atomic_O": 245718.131687724
+    },
+    "budget": {
+     "warm": 0.0051077420236608434,
+     "dissociation": 0.34884705613238587,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.42333804028684635,
+     "absorbed": 0.5465415807820405,
+     "missing": -0.12320354049519416,
+     "base_missing": 0.008245233871537028,
+     "peak_missing": 0.03345048544943974,
+     "peak_R": 3.028127567763238,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 1.4445249467073817e-12,
+     "OH": 1.3885836382641903e-12,
+     "direct": 1.1235762320538356e-11,
+     "iterations": [
+      13,
+      11
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": false,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 1.0,
+    "start_K": 406.9386844217399,
+    "supply": {
+     "low": 0.12190926376095584,
+     "upper": 0.4492180045859768,
+     "OH": 0.0,
+     "water_energy": 0.47073935356727986,
+     "OH_energy": 0.0,
+     "low_energy": 0.08748284700389097
+    },
+    "end": {
+     "T": 280.79880537945843,
+     "intact": 0.5507819954154655,
+     "OH": 0.4492180045845343,
+     "H": 0.44921800458453476,
+     "O": 2.220446049250313e-16,
+     "free_H_share": 0.22460900229226738,
+     "steam": 1155633.9057072555,
+     "hydroxyl": 889801.374102384,
+     "atomic_H": 52734.07816935262,
+     "atomic_O": 4.137551815026098e-10
+    },
+    "budget": {
+     "warm": 0.005789389574710836,
+     "dissociation": 0.2782286161577742,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.3534012478632847,
+     "absorbed": 0.47073935356728,
+     "missing": -0.11733810570399528,
+     "base_missing": 0.008245233871537028,
+     "peak_missing": 0.03671147748383079,
+     "peak_R": 3.0627989699847658,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 1.4445249467073817e-12,
+     "OH": 6.439293542825908e-15,
+     "direct": 2.9601321394068236e-12,
+     "iterations": [
+      13,
+      0
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 1.0,
+    "start_K": 362.3940066735564,
+    "supply": {
+     "low": 0.12291781025040294,
+     "upper": 0.42054405895868063,
+     "OH": 0.2512828378095066,
+     "water_energy": 0.44100791627297165,
+     "OH_energy": 0.14444837830657714,
+     "low_energy": 0.08824078407336078
+    },
+    "end": {
+     "T": 226.73903582960074,
+     "intact": 0.4565381307962618,
+     "OH": 0.2921790314238802,
+     "H": 0.7947447069835962,
+     "O": 0.251282837779858,
+     "free_H_share": 0.3973723534917981,
+     "steam": 957894.3167857218,
+     "hydroxyl": 578741.9493244034,
+     "atomic_H": 93295.7474434119,
+     "atomic_O": 468237.34442545514
+    },
+    "budget": {
+     "warm": 0.004374339925898392,
+     "dissociation": 0.47116929648574063,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.5449268785424387,
+     "absorbed": 0.6736970786529096,
+     "missing": -0.1287702001104709,
+     "base_missing": -0.004765545615509653,
+     "peak_missing": 0.015151511999967893,
+     "peak_R": 2.9599577787177056,
+     "initial_heat": 0.08824078407336078,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 5.34778232981481e-12,
+     "OH": 4.416007842603445e-11,
+     "direct": 1.3709644530734977e-11,
+     "iterations": [
+      13,
+      107
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": false,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 1.0,
+    "start_K": 362.3940066735564,
+    "supply": {
+     "low": 0.12291781025040294,
+     "upper": 0.42054405895868063,
+     "OH": 0.0,
+     "water_energy": 0.44100791627297165,
+     "OH_energy": 0.0,
+     "low_energy": 0.08824078407336078
+    },
+    "end": {
+     "T": 263.6532152437798,
+     "intact": 0.4565381307962618,
+     "OH": 0.5434618692037381,
+     "H": 0.5434618692037383,
+     "O": 1.1102230246251565e-16,
+     "free_H_share": 0.27173093460186915,
+     "steam": 957894.3167857218,
+     "hydroxyl": 1076477.5967449828,
+     "atomic_H": 63797.444448287526,
+     "atomic_O": 2.068775907513049e-10
+    },
+    "budget": {
+     "warm": 0.005475205964671776,
+     "dissociation": 0.33659969604940226,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.4114581441448737,
+     "absorbed": 0.5292487003463323,
+     "missing": -0.11779055620145862,
+     "base_missing": -0.004765545615509653,
+     "peak_missing": 0.023817209162839442,
+     "peak_R": 2.9938486516773564,
+     "initial_heat": 0.08824078407336078,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 5.34778232981481e-12,
+     "OH": 8.992806499463768e-15,
+     "direct": 4.3264281046617725e-12,
+     "iterations": [
+      13,
+      0
+     ]
+    }
+   },
+   {
+    "key": "reported",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 1.0,
+    "start_K": 406.9386844217399,
+    "supply": {
+     "low": 0.11209227469880487,
+     "upper": 0.44849468001828263,
+     "OH": 0.1309713695672057,
+     "water_energy": 0.4702891701187422,
+     "OH_energy": 0.07528776983384237,
+     "low_energy": 0.08037924831435424
+    },
+    "end": {
+     "T": 257.6431981738455,
+     "intact": 0.5515053199831442,
+     "OH": 0.3175233104500667,
+     "H": 0.5794660495836448,
+     "O": 0.13097136956678906,
+     "free_H_share": 0.2897330247918224,
+     "steam": 1157151.5631510324,
+     "hydroxyl": 628943.3528144349,
+     "atomic_H": 68024.00536793155,
+     "atomic_O": 244050.4366455935
+    },
+    "budget": {
+     "warm": 0.005114041310144934,
+     "dissociation": 0.3479197671937453,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.4224170506346899,
+     "absorbed": 0.5455769399525848,
+     "missing": -0.12315988931789495,
+     "base_missing": 0.008245233871537028,
+     "peak_missing": 0.03358621224939161,
+     "peak_R": 3.028127567763238,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 1.429115506490497e-12,
+     "OH": 4.1706639227270803e-13,
+     "direct": 1.2066125876231126e-11,
+     "iterations": [
+      13,
+      11
+     ]
+    }
+   },
+   {
+    "key": "reported",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 1.0,
+    "start_K": 365.6324403840736,
+    "supply": {
+     "low": 0.11297204371219537,
+     "upper": 0.42235338074137124,
+     "OH": 0.24082930502981265,
+     "water_energy": 0.44315987413964664,
+     "OH_energy": 0.13843735011122907,
+     "low_energy": 0.08104204128039738
+    },
+    "end": {
+     "T": 229.1121813141286,
+     "intact": 0.4646745755512434,
+     "OH": 0.2944961194211316,
+     "H": 0.7761547294763818,
+     "O": 0.24082930502762506,
+     "free_H_share": 0.3880773647381909,
+     "steam": 974965.9558535131,
+     "hydroxyl": 583331.5874574014,
+     "atomic_H": 91113.45439854916,
+     "atomic_O": 448758.36026952876
+    },
+    "budget": {
+     "warm": 0.004431246262890833,
+     "dissociation": 0.46053170615265937,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.5343461945463498,
+     "absorbed": 0.6626392655312733,
+     "missing": -0.12829307098492349,
+     "base_missing": -0.003662704183752058,
+     "peak_missing": 0.01679155854291825,
+     "peak_R": 2.9599577787177056,
+     "initial_heat": 0.08104204128039738,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 4.8128272200909095e-12,
+     "OH": 3.125762604479221e-11,
+     "direct": 1.3433365531057007e-11,
+     "iterations": [
+      13,
+      92
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.5,
+    "secondary": true,
+    "grid": [
+     192,
+     3,
+     40,
+     2,
+     24
+    ],
+    "start_pa": 1.0,
+    "start_K": 383.4705539295712,
+    "supply": {
+     "low": 0.12239860532539781,
+     "upper": 0.43531349166415745,
+     "OH": 0.19128917411481824,
+     "water_energy": 0.45634861706911434,
+     "OH_energy": 0.10995908371068482,
+     "low_energy": 0.08785042517395203
+    },
+    "end": {
+     "T": 241.1057055766947,
+     "intact": 0.5034872056759947,
+     "OH": 0.30522362042667217,
+     "H": 0.6878019682213384,
+     "O": 0.19128917389733313,
+     "free_H_share": 0.3439009841106692,
+     "steam": 1056401.4270838385,
+     "hydroxyl": 604580.3910182535,
+     "atomic_H": 80741.64968246096,
+     "atomic_O": 356445.8901944393
+    },
+    "budget": {
+     "warm": 0.004718527536724368,
+     "dissociation": 0.40996238663645485,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.48406415630397887,
+     "absorbed": 0.6102329133667754,
+     "missing": -0.12616875706279657,
+     "base_missing": 0.0017449875779843096,
+     "peak_missing": 0.024287870474307888,
+     "peak_R": 2.9938486516773564,
+     "initial_heat": 0.043925212586976015,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 2.853794240850749e-12,
+     "OH": 2.3358772425000063e-10,
+     "direct": 1.5965423427743985e-11,
+     "iterations": [
+      13,
+      29
+     ]
+    }
+   }
+  ],
+  "refinement": [
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     96,
+     2,
+     20,
+     2,
+     24
+    ],
+    "start_pa": 0.01,
+    "start_K": 499.5598782417501,
+    "supply": {
+     "low": 0.15046433882254637,
+     "upper": 0.30174716461917617,
+     "OH": 0.05168193299602536,
+     "water_energy": 0.3237267141481035,
+     "OH_energy": 0.029709067674184672,
+     "low_energy": 0.10932834841174702
+    },
+    "end": {
+     "T": 369.10679630093364,
+     "intact": 0.6982528353817891,
+     "OH": 0.2500652316197589,
+     "H": 0.35342909761666297,
+     "O": 0.05168193299845203,
+     "free_H_share": 0.17671454880833148,
+     "steam": 1465052.7033200192,
+     "hydroxyl": 495323.8392933125,
+     "atomic_H": 41489.338073789455,
+     "atomic_O": 96303.47729187108
+    },
+    "budget": {
+     "warm": 0.010677330651386317,
+     "dissociation": 0.21456801053825603,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.2836721005086345,
+     "absorbed": 0.3534357818222882,
+     "missing": -0.06976368131365368,
+     "base_missing": 0.013523783007604357,
+     "peak_missing": 0.035913256769678985,
+     "peak_R": 2.892724256143275,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 9.660681542927874e-13,
+     "OH": 2.970010142770013e-12,
+     "direct": 1.2315225228487492e-11,
+     "iterations": [
+      11,
+      5
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     96,
+     2,
+     20,
+     2,
+     24
+    ],
+    "start_pa": 0.01,
+    "start_K": 433.9580380210548,
+    "supply": {
+     "low": 0.15117093007391758,
+     "upper": 0.27973297730943664,
+     "OH": 0.19366973077481225,
+     "water_energy": 0.3009132868449473,
+     "OH_energy": 0.11132614965092927,
+     "low_energy": 0.10988764754990576
+    },
+    "end": {
+     "T": 307.5021448767564,
+     "intact": 0.5690960926170991,
+     "OH": 0.23723417661453503,
+     "H": 0.6245736381512667,
+     "O": 0.19366973076836583,
+     "free_H_share": 0.3122868190756333,
+     "steam": 1194059.983274772,
+     "hydroxyl": 469908.36115505145,
+     "atomic_H": 73319.22300676137,
+     "atomic_O": 360881.7905424075
+    },
+    "budget": {
+     "warm": 0.009217448799820832,
+     "dissociation": 0.3706015878477974,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.4382457959666104,
+     "absorbed": 0.5221270840457823,
+     "missing": -0.08388128807917195,
+     "base_missing": -0.004148272264338171,
+     "peak_missing": 0.011349020295373907,
+     "peak_R": 2.8376075462938686,
+     "initial_heat": 0.10988764754990576,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 4.545086095680828e-13,
+     "OH": 1.007153941409017e-11,
+     "direct": 1.0850903509052046e-11,
+     "iterations": [
+      12,
+      9
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     96,
+     2,
+     20,
+     2,
+     24
+    ],
+    "start_pa": 0.1,
+    "start_K": 443.10654460199174,
+    "supply": {
+     "low": 0.13886243263321607,
+     "upper": 0.37905482376645916,
+     "OH": 0.08855255347764335,
+     "water_energy": 0.40249506770350507,
+     "OH_energy": 0.050903837497387444,
+     "low_energy": 0.10030788975570853
+    },
+    "end": {
+     "T": 301.9244461892048,
+     "intact": 0.6209451762349599,
+     "OH": 0.2905022702714881,
+     "H": 0.467607377258592,
+     "O": 0.08855255349355196,
+     "free_H_share": 0.233803688629296,
+     "steam": 1302848.141761058,
+     "hydroxyl": 575420.6568512315,
+     "atomic_H": 54892.822044669854,
+     "atomic_O": 165007.73732203295
+    },
+    "budget": {
+     "warm": 0.007480504872802644,
+     "dissociation": 0.28219478469217685,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.35356380189808584,
+     "absorbed": 0.45339890520089254,
+     "missing": -0.0998351033028067,
+     "base_missing": 0.010473400539314883,
+     "peak_missing": 0.03480467763224927,
+     "peak_R": 2.9757814821843804,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 1.420295738657762e-12,
+     "OH": 1.690274558773658e-11,
+     "direct": 1.341035615887165e-11,
+     "iterations": [
+      12,
+      7
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     96,
+     2,
+     20,
+     2,
+     24
+    ],
+    "start_pa": 0.1,
+    "start_K": 388.83388699054177,
+    "supply": {
+     "low": 0.13957800342841564,
+     "upper": 0.3525926246641175,
+     "OH": 0.22543291317156997,
+     "water_energy": 0.3749867463661712,
+     "OH_energy": 0.1295848870063097,
+     "low_energy": 0.10085947768592964
+    },
+    "end": {
+     "T": 257.97952435302176,
+     "intact": 0.5078293719081575,
+     "OH": 0.2667377149210835,
+     "H": 0.7176035412626016,
+     "O": 0.22543291317075903,
+     "free_H_share": 0.3588017706313008,
+     "steam": 1065512.0272194135,
+     "hydroxyl": 528348.3360851057,
+     "atomic_H": 84240.08132653793,
+     "atomic_O": 420068.9133479352
+    },
+    "budget": {
+     "warm": 0.006437677543806744,
+     "dissociation": 0.4255580239448331,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.4958842138217462,
+     "absorbed": 0.6054311110584106,
+     "missing": -0.10954689723666444,
+     "base_missing": -0.005059923778724412,
+     "peak_missing": 0.01286714969765701,
+     "peak_R": 2.9134110763141114,
+     "initial_heat": 0.10085947768592964,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 6.915416590064227e-13,
+     "OH": 3.4462920798367103e-12,
+     "direct": 1.2183781761265777e-11,
+     "iterations": [
+      13,
+      24
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     96,
+     2,
+     20,
+     2,
+     24
+    ],
+    "start_pa": 1.0,
+    "start_K": 406.9386844217399,
+    "supply": {
+     "low": 0.12193454462451168,
+     "upper": 0.449327788898794,
+     "OH": 0.1319596835829649,
+     "water_energy": 0.4708460588588788,
+     "OH_energy": 0.0758558787000024,
+     "low_energy": 0.08750152080435845
+    },
+    "end": {
+     "T": 257.346429099176,
+     "intact": 0.5506722111026561,
+     "OH": 0.317368105315658,
+     "H": 0.5812874724790298,
+     "O": 0.13195968358168592,
+     "free_H_share": 0.2906437362395149,
+     "steam": 1155403.559626132,
+     "hydroxyl": 628635.9258180652,
+     "atomic_H": 68237.82372864822,
+     "atomic_O": 245892.04880614692
+    },
+    "budget": {
+     "warm": 0.005106988799222738,
+     "dissociation": 0.34896503548390556,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.42345526641392794,
+     "absorbed": 0.5467019375588813,
+     "missing": -0.12324667114495336,
+     "base_missing": 0.008245233871537028,
+     "peak_missing": 0.0334352602035088,
+     "peak_R": 3.028127567763238,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 1.451038074418154e-12,
+     "OH": 1.3155991053503957e-12,
+     "direct": 1.359373724696411e-11,
+     "iterations": [
+      13,
+      11
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     96,
+     2,
+     20,
+     2,
+     24
+    ],
+    "start_pa": 1.0,
+    "start_K": 362.3858722558511,
+    "supply": {
+     "low": 0.12294301620686168,
+     "upper": 0.42063884359911263,
+     "OH": 0.25138450458875633,
+     "water_energy": 0.44109883232027036,
+     "OH_energy": 0.14450634629104073,
+     "low_energy": 0.0882594234257679
+    },
+    "end": {
+     "T": 226.71103621394116,
+     "intact": 0.4564181401994003,
+     "OH": 0.29219735529186464,
+     "H": 0.7949663643093348,
+     "O": 0.25138450450873506,
+     "free_H_share": 0.3974831821546674,
+     "steam": 957642.5561921414,
+     "hydroxyl": 578778.2448485033,
+     "atomic_H": 93321.76798271135,
+     "atomic_O": 468426.7889556364
+    },
+    "budget": {
+     "warm": 0.004373708173346241,
+     "dissociation": 0.4712980597410387,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.5450550100451846,
+     "absorbed": 0.6738646020370791,
+     "missing": -0.12880959199189446,
+     "base_missing": -0.004768734182373335,
+     "peak_missing": 0.015133623278352548,
+     "peak_R": 2.9599577787177056,
+     "initial_heat": 0.0882594234257679,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 5.375806787569215e-12,
+     "OH": 3.800363582856514e-10,
+     "direct": 1.532063365061731e-11,
+     "iterations": [
+      13,
+      58
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     288,
+     4,
+     60,
+     4,
+     48
+    ],
+    "start_pa": 0.01,
+    "start_K": 499.5598782417501,
+    "supply": {
+     "low": 0.15044585211897069,
+     "upper": 0.30169129517186793,
+     "OH": 0.05164962502872253,
+     "water_energy": 0.3236675723118973,
+     "OH_energy": 0.029690495663444828,
+     "low_energy": 0.10931467162778669
+    },
+    "end": {
+     "T": 369.1308455871792,
+     "intact": 0.6983087048290938,
+     "OH": 0.25004167014020623,
+     "H": 0.3533409202016062,
+     "O": 0.051649625030699975,
+     "free_H_share": 0.1766704601008031,
+     "steam": 1465169.9268824013,
+     "hydroxyl": 495277.1692207243,
+     "atomic_H": 41478.98685311058,
+     "atomic_O": 96243.27502275608
+    },
+    "budget": {
+     "warm": 0.010677873202977927,
+     "dissociation": 0.21451610521974263,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.2836207377417127,
+     "absorbed": 0.3533580679753423,
+     "missing": -0.0697373302336296,
+     "base_missing": 0.013523783007604357,
+     "peak_missing": 0.0359224959196726,
+     "peak_R": 2.9113333780940316,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 9.648050045517331e-13,
+     "OH": 2.8761866748949066e-12,
+     "direct": 1.2337138255436031e-11,
+     "iterations": [
+      11,
+      5
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     288,
+     4,
+     60,
+     4,
+     48
+    ],
+    "start_pa": 0.01,
+    "start_K": 433.96504611744786,
+    "supply": {
+     "low": 0.1511523398281937,
+     "upper": 0.27968495675618493,
+     "OH": 0.19362836572804437,
+     "water_energy": 0.3008625313547678,
+     "OH_energy": 0.11130237026206324,
+     "low_energy": 0.10987388239231559
+    },
+    "end": {
+     "T": 307.52258409174027,
+     "intact": 0.5691627034160729,
+     "OH": 0.23720893085824896,
+     "H": 0.6244656623096052,
+     "O": 0.19362836572567815,
+     "free_H_share": 0.3122328311548026,
+     "steam": 1194199.7440120892,
+     "hydroxyl": 469858.3549032887,
+     "atomic_H": 73306.54763218496,
+     "atomic_O": 360804.71143142943
+    },
+    "budget": {
+     "warm": 0.009217893835558776,
+     "dissociation": 0.3705381794039026,
+     "mechanical": 0.058426759318992154,
+     "cost": 0.4381828325584535,
+     "absorbed": 0.5220387840091466,
+     "missing": -0.08385595145069308,
+     "base_missing": -0.004145875594591356,
+     "peak_missing": 0.011361878195081998,
+     "peak_R": 2.855862098128606,
+     "initial_heat": 0.10987388239231559,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 4.559087482536306e-13,
+     "OH": 5.900298831332598e-12,
+     "direct": 1.1084383411130716e-11,
+     "iterations": [
+      12,
+      9
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     288,
+     4,
+     60,
+     4,
+     48
+    ],
+    "start_pa": 0.1,
+    "start_K": 443.10654460199174,
+    "supply": {
+     "low": 0.138840814064577,
+     "upper": 0.3789672008158325,
+     "OH": 0.08848868265033338,
+     "water_energy": 0.4024059399333839,
+     "OH_energy": 0.0508671219974962,
+     "low_energy": 0.10029190955602144
+    },
+    "end": {
+     "T": 301.9556155594041,
+     "intact": 0.6210327991855797,
+     "OH": 0.290478518150433,
+     "H": 0.4674558834784075,
+     "O": 0.08848868266398724,
+     "free_H_share": 0.23372794173920375,
+     "steam": 1303031.9895511041,
+     "hydroxyl": 575373.6091600504,
+     "atomic_H": 54875.03806280606,
+     "atomic_O": 164888.72120503162
+    },
+    "budget": {
+     "warm": 0.007481207076710565,
+     "dissociation": 0.2821063095842591,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.353476028994076,
+     "absorbed": 0.45327306193088046,
+     "missing": -0.09979703293680448,
+     "base_missing": 0.010473400539314883,
+     "peak_missing": 0.03481605858710461,
+     "peak_R": 2.9757814821843804,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 1.4156425597738886e-12,
+     "OH": 1.4963760455342576e-11,
+     "direct": 1.3794743125572495e-11,
+     "iterations": [
+      12,
+      7
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     288,
+     4,
+     60,
+     4,
+     48
+    ],
+    "start_pa": 0.1,
+    "start_K": 388.8412262950787,
+    "supply": {
+     "low": 0.139556494109328,
+     "upper": 0.3525167523529521,
+     "OH": 0.22535876716579778,
+     "water_energy": 0.37491015533798544,
+     "OH_energy": 0.12954234781312102,
+     "low_energy": 0.1008435710491201
+    },
+    "end": {
+     "T": 258.00528992467207,
+     "intact": 0.5079267535384071,
+     "OH": 0.2667144792952389,
+     "H": 0.7174320136279468,
+     "O": 0.225358767166354,
+     "free_H_share": 0.3587160068139734,
+     "steam": 1065716.3503720334,
+     "hydroxyl": 528302.3114565429,
+     "atomic_H": 84219.94555370207,
+     "atomic_O": 419930.75059671386
+    },
+    "budget": {
+     "warm": 0.006438249013877261,
+     "dissociation": 0.4254580020118344,
+     "mechanical": 0.06388851233310631,
+     "cost": 0.495784763358818,
+     "absorbed": 0.6052960742002267,
+     "missing": -0.1095113108414087,
+     "base_missing": -0.005057191648416073,
+     "peak_missing": 0.012882005037611055,
+     "peak_R": 2.934054592645089,
+     "initial_heat": 0.1008435710491201,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 6.922854216967478e-13,
+     "OH": 4.2982137488968564e-11,
+     "direct": 1.2358974954551627e-11,
+     "iterations": [
+      13,
+      26
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 0.0,
+    "secondary": true,
+    "grid": [
+     288,
+     4,
+     60,
+     4,
+     48
+    ],
+    "start_pa": 1.0,
+    "start_K": 406.9386844217399,
+    "supply": {
+     "low": 0.12190304892290886,
+     "upper": 0.4492026084162404,
+     "OH": 0.13185150259994147,
+     "water_energy": 0.47072470622912654,
+     "OH_energy": 0.07579369258580884,
+     "low_energy": 0.08747831351916016
+    },
+    "end": {
+     "T": 257.3844130868706,
+     "intact": 0.550797391585201,
+     "OH": 0.317351105816307,
+     "H": 0.581054111013291,
+     "O": 0.131851502598492,
+     "free_H_share": 0.2905270555066455,
+     "steam": 1155666.2094788249,
+     "hydroxyl": 628602.2535749066,
+     "atomic_H": 68210.42923054173,
+     "atomic_O": 245690.46569471917
+    },
+    "budget": {
+     "warm": 0.005107856017647562,
+     "dissociation": 0.3488295692287355,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.4233206673771827,
+     "absorbed": 0.5465183988149357,
+     "missing": -0.12319773143775298,
+     "base_missing": 0.008245233871537028,
+     "peak_missing": 0.03345442191553731,
+     "peak_R": 3.00523162276892,
+     "initial_heat": 0.0,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 1.4451373040944016e-12,
+     "OH": 1.4675964978873302e-12,
+     "direct": 1.1321665827068728e-11,
+     "iterations": [
+      13,
+      11
+     ]
+    }
+   },
+   {
+    "key": "cutoff",
+    "delivery": 1.0,
+    "secondary": true,
+    "grid": [
+     288,
+     4,
+     60,
+     4,
+     48
+    ],
+    "start_pa": 1.0,
+    "start_K": 362.3960122340991,
+    "supply": {
+     "low": 0.12291159583419271,
+     "upper": 0.4205313643084116,
+     "OH": 0.2512669525746287,
+     "water_energy": 0.4409960923505517,
+     "OH_energy": 0.14443939332531575,
+     "low_energy": 0.08823624671714528
+    },
+    "end": {
+     "T": 226.74343166825201,
+     "intact": 0.4565570398627367,
+     "OH": 0.29217600771956753,
+     "H": 0.7947099125549589,
+     "O": 0.2512669524176957,
+     "free_H_share": 0.39735495627747947,
+     "steam": 957933.9912095874,
+     "hydroxyl": 578735.9600358513,
+     "atomic_H": 93291.66289626356,
+     "atomic_O": 468207.7438372899
+    },
+    "budget": {
+     "warm": 0.004374438981441247,
+     "dissociation": 0.47114907783175347,
+     "mechanical": 0.06938324213079965,
+     "cost": 0.5449067589439943,
+     "absorbed": 0.6736717323930128,
+     "missing": -0.1287649734490185,
+     "base_missing": -0.004764817580293831,
+     "peak_missing": 0.01515519251224251,
+     "peak_R": 2.9825087960747574,
+     "initial_heat": 0.08823624671714528,
+     "pressure_ratio_error": 2.220446049250313e-16
+    },
+    "checks": {
+     "water": 5.345070523340989e-12,
+     "OH": 1.7413512575252185e-10,
+     "direct": 1.3486156635877933e-11,
+     "iterations": [
+      13,
+      136
+     ]
+    }
+   }
+  ],
+  "deep_profile": [
+   {
+    "radius": 1.217946291722297,
+    "W": 0.8770884041658072,
+    "OH": 0.12291159583419271,
+    "T": 362.3960122340991,
+    "need": 0.08347142913685145,
+    "absorbed": 0.08823624671714528,
+    "gap": -0.004764817580293831
+   },
+   {
+    "radius": 1.2272254537975362,
+    "W": 0.8758861807195113,
+    "OH": 0.10946730498869937,
+    "T": 357.3523527511517,
+    "need": 0.09249690715125462,
+    "absorbed": 0.0975587680861355,
+    "gap": -0.005061860934880882
+   },
+   {
+    "radius": 1.2365753109842132,
+    "W": 0.8747029683469548,
+    "OH": 0.07176397330678026,
+    "T": 345.2055456286987,
+    "need": 0.11429276645184204,
+    "absorbed": 0.12080000944158165,
+    "gap": -0.006507242989739606
+   },
+   {
+    "radius": 1.245996401886864,
+    "W": 0.8735414297812745,
+    "OH": 0.0026206697579544873,
+    "T": 325.47375279767175,
+    "need": 0.15268968848070621,
+    "absorbed": 0.16208454151731722,
+    "gap": -0.009394853036611
+   },
+   {
+    "radius": 1.2554892692134874,
+    "W": 0.8724023438771621,
+    "OH": 0.00012527416485515146,
+    "T": 324.23583710436316,
+    "need": 0.15587038475243176,
+    "absorbed": 0.1650308201640428,
+    "gap": -0.009160435411611045
+   },
+   {
+    "radius": 1.2746925246757874,
+    "W": 0.8701927945048623,
+    "OH": 0.00013052515491322983,
+    "T": 323.0995560946258,
+    "need": 0.15950073494540032,
+    "absorbed": 0.1679640982825874,
+    "gap": -0.008463363337187085
+   },
+   {
+    "radius": 1.2941895022983605,
+    "W": 0.8680762273058139,
+    "OH": 0.00014489082868888274,
+    "T": 322.02091445596517,
+    "need": 0.1630034786813613,
+    "absorbed": 0.17077306658119287,
+    "gap": -0.007769587899831565
+   },
+   {
+    "radius": 1.313984694689638,
+    "W": 0.8660544166043094,
+    "OH": 0.00016194782525918593,
+    "T": 320.99811090069596,
+    "need": 0.1663802073527244,
+    "absorbed": 0.17345838062722727,
+    "gap": -0.007078173274502858
+   },
+   {
+    "radius": 1.3340826631744567,
+    "W": 0.8641283441090246,
+    "OH": 0.0001812202930768368,
+    "T": 320.03052556030104,
+    "need": 0.16963027289177793,
+    "absorbed": 0.17601838597724428,
+    "gap": -0.006388113085466357
+   },
+   {
+    "radius": 1.3752055236284428,
+    "W": 0.8605541429037925,
+    "OH": 0.00022713673743283473,
+    "T": 318.2528800725043,
+    "need": 0.1757615129064033,
+    "absorbed": 0.18077249666812573,
+    "gap": -0.005010983761722432
+   },
+   {
+    "radius": 1.461293132775067,
+    "W": 0.8542579774501649,
+    "OH": 0.0003722761680963158,
+    "T": 315.18470686584436,
+    "need": 0.18683873871194154,
+    "absorbed": 0.18914407524805701,
+    "gap": -0.0023053365361154765
+   },
+   {
+    "radius": 1.5527698101891219,
+    "W": 0.8484509244455526,
+    "OH": 0.0006501709473410046,
+    "T": 312.441410804955,
+    "need": 0.19705473462741704,
+    "absorbed": 0.19682880929752217,
+    "gap": 0.00022592532989487712
+   },
+   {
+    "radius": 1.649972910538477,
+    "W": 0.8427187761131331,
+    "OH": 0.0011149251464235188,
+    "T": 309.8248520867692,
+    "need": 0.2068681407907906,
+    "absorbed": 0.20434721442586024,
+    "gap": 0.0025209263649303704
+   },
+   {
+    "radius": 1.7532609068302454,
+    "W": 0.8370610435692946,
+    "OH": 0.0017913866441557872,
+    "T": 307.33541680566105,
+    "need": 0.21627914867156256,
+    "absorbed": 0.21167752335667406,
+    "gap": 0.004601625314888502
+   },
+   {
+    "radius": 1.863014712414899,
+    "W": 0.8315904759968749,
+    "OH": 0.0026889746968810566,
+    "T": 305.0217460523248,
+    "need": 0.2251657517090275,
+    "absorbed": 0.21865409881159098,
+    "gap": 0.006511652897436521
+   },
+   {
+    "radius": 1.9796390857475619,
+    "W": 0.8263539268294653,
+    "OH": 0.003825486721080637,
+    "T": 302.90196002098486,
+    "need": 0.23347616068910224,
+    "absorbed": 0.22519865684873977,
+    "gap": 0.008277503840362466
+   },
+   {
+    "radius": 2.1035641230871205,
+    "W": 0.8213069178853869,
+    "OH": 0.0052335097309163525,
+    "T": 300.9561701986427,
+    "need": 0.24125463207716288,
+    "absorbed": 0.2313539259691374,
+    "gap": 0.009900706108025487
+   },
+   {
+    "radius": 2.235246844637992,
+    "W": 0.8163581617990504,
+    "OH": 0.006951207886201889,
+    "T": 299.1464909058326,
+    "need": 0.2485955860440698,
+    "absorbed": 0.23723112681972255,
+    "gap": 0.011364459224347256
+   },
+   {
+    "radius": 2.3751728799841167,
+    "W": 0.8114101410623419,
+    "OH": 0.009012563766630245,
+    "T": 297.433455553789,
+    "need": 0.2556020677145836,
+    "absorbed": 0.2429573605935292,
+    "gap": 0.012644707121054394
+   },
+   {
+    "radius": 2.5238582590307663,
+    "W": 0.8063602927617365,
+    "OH": 0.011459125641117734,
+    "T": 295.77895290830554,
+    "need": 0.26237832668096317,
+    "absorbed": 0.24866238202045166,
+    "gap": 0.013715944660511514
+   },
+   {
+    "radius": 2.681851315058967,
+    "W": 0.8010596941831672,
+    "OH": 0.014380588684268903,
+    "T": 294.13709987095837,
+    "need": 0.2690560988087971,
+    "absorbed": 0.25451697356664993,
+    "gap": 0.014539125242147177
+   },
+   {
+    "radius": 2.8497347069108265,
+    "W": 0.7952804889003102,
+    "OH": 0.017943918805753287,
+    "T": 292.44708330577936,
+    "need": 0.27581610096094816,
+    "absorbed": 0.2607724874695561,
+    "gap": 0.01504361349139205
+   },
+   {
+    "radius": 3.028127567763238,
+    "W": 0.7887525429587484,
+    "OH": 0.022358655755797756,
+    "T": 290.64220142978786,
+    "need": 0.282864654280543,
+    "absorbed": 0.2677313786944257,
+    "gap": 0.015133275586117323
+   },
+   {
+    "radius": 3.2176877884144104,
+    "W": 0.7812538211094281,
+    "OH": 0.02779345841419586,
+    "T": 288.67064066268574,
+    "need": 0.29037444693429343,
+    "absorbed": 0.2756614022565309,
+    "gap": 0.014713044677762521
+   },
+   {
+    "radius": 3.419114443503767,
+    "W": 0.7726621815661148,
+    "OH": 0.03432954969425795,
+    "T": 286.5067099466916,
+    "need": 0.2984499091710557,
+    "absorbed": 0.2847478008171888,
+    "gap": 0.013702108353866871
+   },
+   {
+    "radius": 3.6331503696126966,
+    "W": 0.7629330668934827,
+    "OH": 0.041982561257129604,
+    "T": 284.1450362217623,
+    "need": 0.307141210984673,
+    "absorbed": 0.29511565774810755,
+    "gap": 0.012025553236565456
+   },
+   {
+    "radius": 3.860584904753966,
+    "W": 0.7520570605204292,
+    "OH": 0.0507410470025149,
+    "T": 281.5902430144478,
+    "need": 0.3164724776218959,
+    "absorbed": 0.3068640630109626,
+    "gap": 0.009608414610933314
+   },
+   {
+    "radius": 4.1022567993526176,
+    "W": 0.7400423135417203,
+    "OH": 0.060580359911195675,
+    "T": 278.85213525007384,
+    "need": 0.3264545487349016,
+    "absorbed": 0.3200695031800486,
+    "gap": 0.006385045554852975
+   },
+   {
+    "radius": 4.3590573094538,
+    "W": 0.7269182923493805,
+    "OH": 0.07145683966304517,
+    "T": 275.9455278387385,
+    "need": 0.3370837208229289,
+    "absorbed": 0.3347692680449792,
+    "gap": 0.002314452777949727
+   },
+   {
+    "radius": 4.631933483564773,
+    "W": 0.7127417136580194,
+    "OH": 0.0833010374536929,
+    "T": 272.8905881193773,
+    "need": 0.3483384757035726,
+    "absorbed": 0.35094906004054827,
+    "gap": -0.002610584336975641
+   },
+   {
+    "radius": 4.921891655252585,
+    "W": 0.6975954076213774,
+    "OH": 0.09601852244929183,
+    "T": 269.71182589323394,
+    "need": 0.36018028867978197,
+    "absorbed": 0.36854434894498234,
+    "gap": -0.008364060265200368
+   },
+   {
+    "radius": 5.2300011543778195,
+    "W": 0.6815810416352905,
+    "OH": 0.10949693448936075,
+    "T": 266.43604090614247,
+    "need": 0.37255816859794155,
+    "absorbed": 0.3874520497722279,
+    "gap": -0.01489388117428636
+   },
+   {
+    "radius": 5.5573982506507775,
+    "W": 0.6648097821520733,
+    "OH": 0.123615086980848,
+    "T": 263.0901220794798,
+    "need": 0.38541449020973967,
+    "absorbed": 0.4075457158199408,
+    "gap": -0.022131225610201144
+   },
+   {
+    "radius": 5.905290344053551,
+    "W": 0.647393981208947,
+    "OH": 0.1382510376245419,
+    "T": 259.6993061299933,
+    "need": 0.3986902187365915,
+    "absorbed": 0.4286893640739782,
+    "gap": -0.02999914533738668
+   },
+   {
+    "radius": 6.274960417581825,
+    "W": 0.6294411802951573,
+    "OH": 0.15328786225255672,
+    "T": 256.28608952675535,
+    "need": 0.41232871492172307,
+    "absorbed": 0.45074784669557244,
+    "gap": -0.03841913177384937
+   },
+   {
+    "radius": 6.667771768727394,
+    "W": 0.6110504859885918,
+    "OH": 0.16861709452149212,
+    "T": 252.869727765079,
+    "need": 0.42627807483700636,
+    "absorbed": 0.4735935797669226,
+    "gap": -0.04731550492991626
+   },
+   {
+    "radius": 7.08517303715059,
+    "W": 0.5923108151098816,
+    "OH": 0.18414033697137672,
+    "T": 249.4661577507633,
+    "need": 0.44049230817770973,
+    "absorbed": 0.49711031407419326,
+    "gap": -0.056618005896483525
+   },
+   {
+    "radius": 7.528703547084183,
+    "W": 0.5733003810623771,
+    "OH": 0.199769666398368,
+    "T": 246.0881756355492,
+    "need": 0.4549317441326701,
+    "absorbed": 0.5211948574526014,
+    "gap": -0.06626311331993129
+   },
+   {
+    "radius": 7.999998984170663,
+    "W": 0.554086851511122,
+    "OH": 0.21542739421223323,
+    "T": 242.74573536788947,
+    "need": 0.4695630045944208,
+    "absorbed": 0.5457575947093837,
+    "gap": -0.07619459011496288
+   },
+   {
+    "radius": 8.500797427668441,
+    "W": 0.5347276890319504,
+    "OH": 0.23104565946358838,
+    "T": 239.44626822819967,
+    "need": 0.48435886544291284,
+    "absorbed": 0.5707225370901513,
+    "gap": -0.08636367164723846
+   },
+   {
+    "radius": 9.032945760273213,
+    "W": 0.5152701688294486,
+    "OH": 0.24656634769659977,
+    "T": 236.1949407794333,
+    "need": 0.49929831754054116,
+    "absorbed": 0.5960276449652055,
+    "gap": -0.09672932742466439
+   },
+   {
+    "radius": 9.598406479192747,
+    "W": 0.4957502171305781,
+    "OH": 0.2619421721203925,
+    "T": 232.99473919872725,
+    "need": 0.5143673611093987,
+    "absorbed": 0.6216266254687401,
+    "gap": -0.10725926435934141
+   },
+   {
+    "radius": 10.199264933593815,
+    "W": 0.47618742459043223,
+    "OH": 0.27714151523649433,
+    "T": 229.8460580166968,
+    "need": 0.5295621938422801,
+    "absorbed": 0.6474957963114989,
+    "gap": -0.1179336024692188
+   },
+   {
+    "radius": 10.837737015111802,
+    "W": 0.4565570398627367,
+    "OH": 0.29217600771956753,
+    "T": 226.74343166825201,
+    "need": 0.5449067589439943,
+    "absorbed": 0.6736717323930128,
+    "gap": -0.1287649734490185
+   }
+  ]
+ },
+ "transfer": {
+  "control": {
+   "start_pa": 1.0,
+   "scenario": [
+    "cutoff",
+    1.0,
+    true
+   ],
+   "n": 32,
+   "mode": "ordinary",
+   "warm": false,
+   "pure": true,
+   "rate": 1.0,
+   "angle": 2,
+   "threshold": 1e+17,
+   "radiated": 71.06792848519325,
+   "net": 69.72729224301708,
+   "bend": {
+    "net": 50.35028539108244,
+    "out": 50.82460600395718,
+    "space": 35.69923674114244,
+    "base": 15.125369262814534,
+    "ground": 0.15277927269564628,
+    "solar": 0.3215413401790954,
+    "start": 406.9386844217399,
+    "last": 406.9386844217399,
+    "thermal_ratio_first": 0.999999183503812,
+    "thermal_ratio_last": 0.007799783244622662,
+    "controls": {
+     "groups": 3210,
+     "lines": 4560,
+     "bins": 193246,
+     "settings": "ordinary",
+     "jac": 1.2123469646108874e-12,
+     "closure": 1.577748408942311e-11,
+     "iterations": 3,
+     "boundary": 9.592326932761353e-14
+    }
+   },
+   "rot": {
+    "net": 19.377006851934638,
+    "out": 20.243322481236078,
+    "space": 14.137517860004728,
+    "base": 6.105804621231352,
+    "ground": 0.8623608154010372,
+    "solar": 0.003954813900402774,
+    "controls": {
+     "groups": 2050,
+     "lines": 2659,
+     "bins": 116978,
+     "settings": "ordinary",
+     "boundary": 1.4233406120389702e-15,
+     "edge": 2.1035641230871205
+    }
+   }
+  },
+  "ordinary": {
+   "start_pa": 1.0,
+   "scenario": [
+    "cutoff",
+    1.0,
+    true
+   ],
+   "n": 32,
+   "mode": "ordinary",
+   "warm": false,
+   "pure": false,
+   "rate": 1.0,
+   "angle": 2,
+   "threshold": 1e+17,
+   "radiated": 15.250696282400055,
+   "net": 14.30674133319551,
+   "bend": {
+    "net": 7.9856717616582955,
+    "out": 8.314827056786964,
+    "space": 4.891232044496023,
+    "base": 3.423595012290676,
+    "ground": 0.10337392698222558,
+    "solar": 0.22578136814644267,
+    "start": 333.9562743601115,
+    "last": 228.495045196486,
+    "thermal_ratio_first": 0.9999989438222703,
+    "thermal_ratio_last": 0.2682268859139026,
+    "controls": {
+     "groups": 32875,
+     "lines": 4560,
+     "bins": 227834,
+     "settings": "ordinary",
+     "jac": 1.0307398609517829e-12,
+     "closure": 2.994552759705197e-11,
+     "iterations": 3,
+     "boundary": 1.0791367799356522e-13
+    }
+   },
+   "rot": {
+    "net": 6.321069571537214,
+    "out": 6.935869225613091,
+    "space": 4.515621893213811,
+    "base": 2.4202473323992804,
+    "ground": 0.6125462479255885,
+    "solar": 0.0022534061502890515,
+    "controls": {
+     "groups": 20392,
+     "lines": 2675,
+     "bins": 138088,
+     "settings": "ordinary",
+     "boundary": 3.469446951953614e-17,
+     "edge": 2.1035641230871205
+    }
+   }
+  },
+  "cases": [
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 15.29109699888055,
+    "net": 14.342058230542083,
+    "bend": {
+     "net": 7.990665035490915,
+     "out": 8.321424553136199,
+     "space": 4.894722733258092,
+     "base": 3.42670181987807,
+     "ground": 0.10302326794212924,
+     "solar": 0.22773624970315431,
+     "start": 333.9562743601115,
+     "last": 228.495045196486,
+     "thermal_ratio_first": 0.9999989440162705,
+     "thermal_ratio_last": 0.26925851821366187,
+     "controls": {
+      "groups": 5989,
+      "lines": 4560,
+      "bins": 227834,
+      "settings": "quick",
+      "closure": 2.3500698492935027e-11,
+      "iterations": 3,
+      "boundary": 2.5757174171303632e-14
+     }
+    },
+    "rot": {
+     "net": 6.351393195051168,
+     "out": 6.969672445744351,
+     "space": 4.538761213123326,
+     "base": 2.4309112326210243,
+     "ground": 0.6160226774251912,
+     "solar": 0.00225657326799031,
+     "controls": {
+      "groups": 4178,
+      "lines": 2675,
+      "bins": 138088,
+      "settings": "quick",
+      "boundary": 9.141992718397773e-16,
+      "edge": 2.1035641230871205
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     0.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 53.977068596083264,
+    "net": 52.68762564544095,
+    "bend": {
+     "net": 36.411886788087095,
+     "out": 36.85120884515471,
+     "space": 22.813326143236093,
+     "base": 14.03788270191842,
+     "ground": 0.1476220525631149,
+     "solar": 0.2917000045044986,
+     "start": 403.32505459401557,
+     "last": 260.0177172902075,
+     "thermal_ratio_first": 0.9999991074003417,
+     "thermal_ratio_last": 0.11392066125518784,
+     "controls": {
+      "groups": 5636,
+      "lines": 4560,
+      "bins": 234804,
+      "settings": "quick",
+      "closure": 1.4577313800645828e-11,
+      "iterations": 3,
+      "boundary": 1.652011860642233e-13
+     }
+    },
+    "rot": {
+     "net": 16.275738857353858,
+     "out": 17.125859750928555,
+     "space": 11.330414964571084,
+     "base": 5.795444786357471,
+     "ground": 0.8464742202806196,
+     "solar": 0.0036466732940786967,
+     "controls": {
+      "groups": 3901,
+      "lines": 2660,
+      "bins": 142005,
+      "settings": "quick",
+      "boundary": 9.454242944073599e-16,
+      "edge": 2.1035641230871205
+     }
+    }
+   },
+   {
+    "start_pa": 0.1,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 20.74108874838207,
+    "net": 20.029574910177963,
+    "bend": {
+     "net": 12.949244027261368,
+     "out": 13.19579422383527,
+     "space": 7.104737294333793,
+     "base": 6.091056929501442,
+     "ground": 0.042369334014660254,
+     "solar": 0.20418086255924095,
+     "start": 372.0850610235544,
+     "last": 259.8079886803908,
+     "thermal_ratio_first": 0.9999121308150414,
+     "thermal_ratio_last": 0.0943446004814885,
+     "controls": {
+      "groups": 5231,
+      "lines": 4560,
+      "bins": 227037,
+      "settings": "quick",
+      "closure": 2.4938880462330164e-13,
+      "iterations": 3,
+      "boundary": 4.263256414560601e-14
+     }
+    },
+    "rot": {
+     "net": 7.080330882916593,
+     "out": 7.545294524546797,
+     "space": 4.604569590140848,
+     "base": 2.940724934405949,
+     "ground": 0.4632978505750287,
+     "solar": 0.0016657910551734448,
+     "controls": {
+      "groups": 3605,
+      "lines": 2666,
+      "bins": 137435,
+      "settings": "quick",
+      "boundary": 1.5029210514994062e-15,
+      "edge": 1.9072884078924799
+     }
+    }
+   },
+   {
+    "start_pa": 0.1,
+    "scenario": [
+     "cutoff",
+     0.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 73.72901429751755,
+    "net": 72.76871347787095,
+    "bend": {
+     "net": 54.99558900098359,
+     "out": 55.32327466433317,
+     "space": 34.56434019782926,
+     "base": 20.758934466503668,
+     "ground": 0.06108539667357604,
+     "solar": 0.2666002666760008,
+     "start": 441.1481483640967,
+     "last": 304.87119886963626,
+     "thermal_ratio_first": 0.9999376137458813,
+     "thermal_ratio_last": 0.04887049526175424,
+     "controls": {
+      "groups": 4482,
+      "lines": 4560,
+      "bins": 225957,
+      "settings": "quick",
+      "closure": 1.030946392590266e-12,
+      "iterations": 3,
+      "boundary": 1.9184653865522705e-13
+     }
+    },
+    "rot": {
+     "net": 17.773124476887357,
+     "out": 18.405739633184375,
+     "space": 11.906747236327993,
+     "base": 6.498992396856382,
+     "ground": 0.6298671404615919,
+     "solar": 0.0027480158354235024,
+     "controls": {
+      "groups": 3094,
+      "lines": 2652,
+      "bins": 136463,
+      "settings": "quick",
+      "boundary": 2.1076890233118206e-15,
+      "edge": 1.9072884078924799
+     }
+    }
+   },
+   {
+    "start_pa": 0.01,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 30.834371841483414,
+    "net": 30.291570874905833,
+    "bend": {
+     "net": 22.221640217213988,
+     "out": 22.41258966851739,
+     "space": 11.688392297717833,
+     "base": 10.724197370799512,
+     "ground": 0.016307501871722252,
+     "solar": 0.1746419494316811,
+     "start": 422.0617101688275,
+     "last": 309.3509972336013,
+     "thermal_ratio_first": 0.9940225451117956,
+     "thermal_ratio_last": 0.03457614791368612,
+     "controls": {
+      "groups": 3950,
+      "lines": 4560,
+      "bins": 218148,
+      "settings": "quick",
+      "closure": 7.814426502981448e-14,
+      "iterations": 3,
+      "boundary": 6.217248937900877e-14
+     }
+    },
+    "rot": {
+     "net": 8.069930657691845,
+     "out": 8.421782172966022,
+     "space": 4.940073977151483,
+     "base": 3.48170819581454,
+     "ground": 0.3506833797333999,
+     "solar": 0.0011681355407784557,
+     "controls": {
+      "groups": 2741,
+      "lines": 2655,
+      "bins": 131730,
+      "settings": "quick",
+      "boundary": 4.631711680858075e-16,
+      "edge": 1.7542224287295491
+     }
+    }
+   },
+   {
+    "start_pa": 0.01,
+    "scenario": [
+     "cutoff",
+     0.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 99.9487436516655,
+    "net": 99.22372325517406,
+    "bend": {
+     "net": 80.56793556422247,
+     "out": 80.81985574894881,
+     "space": 48.218199995203875,
+     "base": 32.60165575374475,
+     "ground": 0.023494952135934,
+     "solar": 0.2284252325904106,
+     "start": 498.42066164991024,
+     "last": 372.2408318397394,
+     "thermal_ratio_first": 0.9954488751041922,
+     "thermal_ratio_last": 0.023999336933772004,
+     "controls": {
+      "groups": 3236,
+      "lines": 4560,
+      "bins": 216915,
+      "settings": "quick",
+      "closure": 6.076330292599227e-11,
+      "iterations": 3,
+      "boundary": 1.6342482922482304e-13
+     }
+    },
+    "rot": {
+     "net": 18.65578769095159,
+     "out": 19.128887902716684,
+     "space": 11.772162136165923,
+     "base": 7.35672576655076,
+     "ground": 0.47122982757843124,
+     "solar": 0.001870384186659564,
+     "controls": {
+      "groups": 2276,
+      "lines": 2643,
+      "bins": 130850,
+      "settings": "quick",
+      "boundary": 5.149960319306146e-16,
+      "edge": 1.7542224287295491
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     0.5,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 26.923994386672412,
+    "net": 25.838178375099567,
+    "bend": {
+     "net": 16.120192205939556,
+     "out": 16.496637700773302,
+     "space": 10.240801882022247,
+     "base": 6.255835818750986,
+     "ground": 0.12024521244043385,
+     "solar": 0.25620028239331205,
+     "start": 360.29589018464173,
+     "last": 243.25672500549095,
+     "thermal_ratio_first": 0.9999991007873429,
+     "thermal_ratio_last": 0.16735449114609294,
+     "controls": {
+      "groups": 5648,
+      "lines": 4560,
+      "bins": 227443,
+      "settings": "quick",
+      "closure": 6.4367584498190725e-12,
+      "iterations": 3,
+      "boundary": 1.9539925233402755e-14
+     }
+    },
+    "rot": {
+     "net": 9.717986169160008,
+     "out": 10.42735668589911,
+     "space": 6.9313771859412014,
+     "base": 3.495979499957908,
+     "ground": 0.7065676613090192,
+     "solar": 0.002802855430082908,
+     "controls": {
+      "groups": 3895,
+      "lines": 2669,
+      "bins": 137684,
+      "settings": "quick",
+      "boundary": 9.449906135383657e-16,
+      "edge": 2.1035641230871205
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": true,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 15.291117958205351,
+    "net": 12.770983692307912,
+    "bend": {
+     "net": 7.207136442929492,
+     "out": 8.321445512822386,
+     "space": 4.894743121134233,
+     "base": 3.4267023916881127,
+     "ground": 0.886572820298408,
+     "solar": 0.22773624959448568,
+     "start": 333.9562743601115,
+     "last": 228.495045196486,
+     "thermal_ratio_first": 0.9999991116911504,
+     "thermal_ratio_last": 0.26925952763950506,
+     "controls": {
+      "groups": 5989,
+      "lines": 4560,
+      "bins": 227834,
+      "settings": "quick",
+      "closure": 3.528790355544831e-11,
+      "iterations": 3,
+      "boundary": 0.0
+     }
+    },
+    "rot": {
+     "net": 5.56384724937842,
+     "out": 6.969672445382966,
+     "space": 4.538761212820573,
+     "base": 2.4309112325623934,
+     "ground": 1.4035686227367568,
+     "solar": 0.0022565732677893202,
+     "controls": {
+      "groups": 4178,
+      "lines": 2675,
+      "bins": 138088,
+      "settings": "quick",
+      "boundary": 4.5536491244391186e-17,
+      "edge": 2.1035641230871205
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 0.1,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 14.764766749348354,
+    "net": 13.815725292490086,
+    "bend": {
+     "net": 7.46432545906298,
+     "out": 7.795087653909307,
+     "space": 4.368503569113758,
+     "base": 3.426584084795517,
+     "ground": 0.10302330578193253,
+     "solar": 0.2277388890643941,
+     "start": 333.9562743601115,
+     "last": 228.495045196486,
+     "thermal_ratio_first": 0.9999894396817506,
+     "thermal_ratio_last": 0.2522623678808429,
+     "controls": {
+      "groups": 5989,
+      "lines": 4560,
+      "bins": 227834,
+      "settings": "quick",
+      "closure": 2.2006436153742223e-12,
+      "iterations": 3,
+      "boundary": 2.5757174171303632e-14
+     }
+    },
+    "rot": {
+     "net": 6.351399833427107,
+     "out": 6.969679095439048,
+     "space": 4.538767834770567,
+     "base": 2.43091126066848,
+     "ground": 0.6160226845626422,
+     "solar": 0.0022565774492990963,
+     "controls": {
+      "groups": 4178,
+      "lines": 2675,
+      "bins": 138088,
+      "settings": "quick",
+      "boundary": 4.605690828718423e-16,
+      "edge": 2.1035641230871205
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+18,
+    "radiated": 14.561889332296653,
+    "net": 13.613465097125534,
+    "bend": {
+     "net": 7.990665035490915,
+     "out": 8.321424553136199,
+     "space": 4.894722733258092,
+     "base": 3.42670181987807,
+     "ground": 0.10302326794212924,
+     "solar": 0.22773624970315431,
+     "start": 333.9562743601115,
+     "last": 228.495045196486,
+     "thermal_ratio_first": 0.9999989440162705,
+     "thermal_ratio_last": 0.26925851821366187,
+     "controls": {
+      "groups": 5989,
+      "lines": 4560,
+      "bins": 227834,
+      "settings": "quick",
+      "closure": 2.3500698492935027e-11,
+      "iterations": 3,
+      "boundary": 2.5757174171303632e-14
+     }
+    },
+    "rot": {
+     "net": 5.622800061634619,
+     "out": 6.240464779160455,
+     "space": 3.810619732322977,
+     "base": 2.429845046837478,
+     "ground": 0.6157454905353311,
+     "solar": 0.0019192269905056623,
+     "controls": {
+      "groups": 4178,
+      "lines": 2675,
+      "bins": 138088,
+      "settings": "quick",
+      "boundary": 7.103692634125025e-16,
+      "edge": 1.7137911607624858
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     false
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 29.65913230235012,
+    "net": 28.57187177882098,
+    "bend": {
+     "net": 18.22434537511477,
+     "out": 18.602496956393434,
+     "space": 12.271321868764336,
+     "base": 6.331175087629022,
+     "ground": 0.11984075954082485,
+     "solar": 0.25831082173784026,
+     "start": 360.9889812032886,
+     "last": 265.57380208149135,
+     "thermal_ratio_first": 0.9999990278044707,
+     "thermal_ratio_last": 0.08382860847713564,
+     "controls": {
+      "groups": 4620,
+      "lines": 4560,
+      "bins": 219099,
+      "settings": "quick",
+      "closure": 1.078668342250039e-11,
+      "iterations": 3,
+      "boundary": 1.4210854715202004e-14
+     }
+    },
+    "rot": {
+     "net": 10.347526403706212,
+     "out": 11.056635345956686,
+     "space": 7.541239315883336,
+     "base": 3.5153960300733487,
+     "ground": 0.7062557702880705,
+     "solar": 0.002853171962401033,
+     "controls": {
+      "groups": 3242,
+      "lines": 2669,
+      "bins": 132656,
+      "settings": "quick",
+      "boundary": 1.7234477733829578e-15,
+      "edge": 2.1035641230871205
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "reported",
+     1.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 16.29344828048408,
+    "net": 15.33193146410664,
+    "bend": {
+     "net": 8.65900444109618,
+     "out": 8.995272259410193,
+     "space": 5.453993933403329,
+     "base": 3.5412783260068217,
+     "ground": 0.10440031544871786,
+     "solar": 0.23186750286529545,
+     "start": 335.01607271199737,
+     "last": 230.93120266212352,
+     "thermal_ratio_first": 0.9999990156338288,
+     "thermal_ratio_last": 0.24673853652080122,
+     "controls": {
+      "groups": 5903,
+      "lines": 4560,
+      "bins": 227776,
+      "settings": "quick",
+      "closure": 2.1233207799943875e-11,
+      "iterations": 3,
+      "boundary": 2.6645352591003757e-15
+     }
+    },
+    "rot": {
+     "net": 6.672927023010461,
+     "out": 7.298176021073887,
+     "space": 4.811859893272061,
+     "base": 2.4863161278018264,
+     "ground": 0.6229301098124758,
+     "solar": 0.0023188882509512206,
+     "controls": {
+      "groups": 4115,
+      "lines": 2675,
+      "bins": 138072,
+      "settings": "quick",
+      "boundary": 3.859759734048396e-16,
+      "edge": 2.1035641230871205
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 48,
+    "mode": "test",
+    "warm": false,
+    "pure": false,
+    "rate": 1.0,
+    "angle": 2,
+    "threshold": 1e+17,
+    "radiated": 15.495799631702162,
+    "net": 14.546152202127157,
+    "bend": {
+     "net": 8.16407731675932,
+     "out": 8.494174846310939,
+     "space": 4.840197265255039,
+     "base": 3.6539775810557615,
+     "ground": 0.10379181187340336,
+     "solar": 0.2263057176782155,
+     "start": 337.4756922707908,
+     "last": 227.90438499569888,
+     "thermal_ratio_first": 0.9999989137866337,
+     "thermal_ratio_last": 0.2723170945865729,
+     "controls": {
+      "groups": 13003,
+      "lines": 4560,
+      "bins": 227835,
+      "settings": "test",
+      "closure": 2.1769676325515588e-11,
+      "iterations": 3,
+      "boundary": 4.6629367034256575e-14
+     }
+    },
+    "rot": {
+     "net": 6.382074885367836,
+     "out": 7.001624785391223,
+     "space": 4.504149016099487,
+     "base": 2.4974757692917358,
+     "ground": 0.6173073498899059,
+     "solar": 0.0022425501334795263,
+     "controls": {
+      "groups": 8735,
+      "lines": 2671,
+      "bins": 137875,
+      "settings": "test",
+      "boundary": 1.209969624493823e-15,
+      "edge": 2.1035641230871205
+     }
+    }
+   }
+  ],
+  "wings": [
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "margin": 7.0,
+    "cap": 4096.0,
+    "lines": 7235,
+    "nonzero": 5479,
+    "pmax": 0.4103342458303335,
+    "core": 15.29109699888055,
+    "core_net": 14.342058230542083,
+    "wings": {
+     "out": 5.772429086326014,
+     "input": 0.9434481468549484,
+     "escaped": [
+      0.5707755135515012,
+      5.2016535727745135
+     ],
+     "absorbed": [
+      0.008715578487118653,
+      0.9347325683678299
+     ],
+     "net": 4.828980939471066,
+     "quadrature": 6.614949943028925e-16
+    },
+    "combined_out": 21.06352608520656
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "margin": 10.0,
+    "cap": 4096.0,
+    "lines": 7235,
+    "nonzero": 5118,
+    "pmax": 0.4103342458303335,
+    "core": 15.29109699888055,
+    "core_net": 14.342058230542083,
+    "wings": {
+     "out": 5.014408872261467,
+     "input": 0.854831778425253,
+     "escaped": [
+      0.34095356759897905,
+      4.673455304662487
+     ],
+     "absorbed": [
+      0.005173331997216677,
+      0.8496584464280363
+     ],
+     "net": 4.159577093836212,
+     "quadrature": 4.228757176862315e-15
+    },
+    "combined_out": 20.305505871142017
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": true,
+    "margin": 7.0,
+    "cap": 4096.0,
+    "lines": 7235,
+    "nonzero": 5479,
+    "pmax": 0.4103342458303335,
+    "core": 15.291117958205351,
+    "core_net": 12.770983692307912,
+    "wings": {
+     "out": 5.7724291763350175,
+     "input": 1.5949864832495126,
+     "escaped": [
+      0.5707756039405163,
+      5.201653572394503
+     ],
+     "absorbed": [
+      0.057712780122328125,
+      1.5372737031271844
+     ],
+     "net": 4.177442693085506,
+     "quadrature": 6.614949943287905e-16
+    },
+    "combined_out": 21.063547134540368
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     0.5,
+     true
+    ],
+    "n": 32,
+    "mode": "quick",
+    "warm": false,
+    "margin": 7.0,
+    "cap": 4096.0,
+    "lines": 7229,
+    "nonzero": 5437,
+    "pmax": 0.47396406312122996,
+    "core": 26.923994386672412,
+    "core_net": 25.838178375099567,
+    "wings": {
+     "out": 7.841984328331308,
+     "input": 1.0607996440209395,
+     "escaped": [
+      1.0500044296049864,
+      6.791979898726321
+     ],
+     "absorbed": [
+      0.009626810684877885,
+      1.0511728333360615
+     ],
+     "net": 6.781184684310368,
+     "quadrature": 2.6784873893570977e-16
+    },
+    "combined_out": 34.76597871500372
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 48,
+    "mode": "test",
+    "warm": false,
+    "margin": 7.0,
+    "cap": 4096.0,
+    "lines": 7231,
+    "nonzero": 5474,
+    "pmax": 0.49461199657933674,
+    "core": 15.495799631702162,
+    "core_net": 14.546152202127157,
+    "wings": {
+     "out": 6.002809585189889,
+     "input": 0.9849393426399868,
+     "escaped": [
+      0.6149183125594655,
+      5.387891272630423
+     ],
+     "absorbed": [
+      0.009207503822146499,
+      0.9757318388178404
+     ],
+     "net": 5.0178702425499,
+     "quadrature": 1.5597674978218829e-12
+    },
+    "combined_out": 21.49860921689205
+   },
+   {
+    "start_pa": 1.0,
+    "scenario": [
+     "cutoff",
+     1.0,
+     true
+    ],
+    "n": 96,
+    "mode": "quick",
+    "warm": false,
+    "margin": 7.0,
+    "cap": 4096.0,
+    "lines": 7230,
+    "nonzero": 5456,
+    "pmax": 0.6151287601677898,
+    "core": 16.444702998532087,
+    "core_net": 15.482773542949891,
+    "wings": {
+     "out": 6.24945461796045,
+     "input": 1.0150889612199943,
+     "escaped": [
+      0.6641019534954002,
+      5.58535266446505
+     ],
+     "absorbed": [
+      0.009419126257305257,
+      1.005669834962689
+     ],
+     "net": 5.234365656740456,
+     "quadrature": 2.354508575359185e-13
+    },
+    "combined_out": 22.694157616492536
+   }
+  ]
+ },
+ "heating": {
+  "broad": [
+   {
+    "start_pa": 1.0,
+    "delivery": 1.0,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 48,
+    "k": 2,
+    "tol": 1e-06,
+    "count": 101813,
+    "dropped": 0.02145808499953822,
+    "all_lines": 6617956,
+    "grid": [
+     0.02,
+     0.08
+    ],
+    "Tmin": 227.90438499569888,
+    "Tmax": 365.0,
+    "maxa": 0.53659086505202,
+    "strength_error": 4.1735503941708885e-12,
+    "upper_error": 1.725285500283942e-23,
+    "inputs": {
+     "narrow": {
+      "solar": 10.697810821884275,
+      "from_base": 1.4207209974954975,
+      "from_ocean": 4.359701681669573,
+      "cold": 12.118531819379772,
+      "warm": 15.057512503553848
+     },
+     "broad": {
+      "solar": 12.151679102893862,
+      "from_base": 1.7067493902343596,
+      "from_ocean": 5.212701845462102,
+      "cold": 13.858428493128221,
+      "warm": 17.364380948355965
+     },
+     "pressure": {
+      "solar": 12.334583992885324,
+      "from_base": 5.734256372059042,
+      "from_ocean": 12.444848960183236,
+      "cold": 18.068840364944364,
+      "warm": 24.77943295306856
+     },
+     "moving": {
+      "solar": 16.606105889898817,
+      "from_base": 6.331266354918149,
+      "from_ocean": 14.31053706815395,
+      "cold": 22.937372244816967,
+      "warm": 30.91664295805277
+     },
+     "local": {
+      "solar": 11.662115380531239,
+      "from_base": 1.6390319543481433,
+      "from_ocean": 5.008924746500342,
+      "cold": 13.301147334879381,
+      "warm": 16.67104012703158
+     },
+     "thin": {
+      "solar": 1427.7563259693677,
+      "from_base": 37324.81593540759,
+      "from_ocean": 63464.0515281437,
+      "cold": 38752.57226137696,
+      "warm": 64891.80785411307
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "delivery": 0.5,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 48,
+    "k": 2,
+    "tol": 1e-06,
+    "count": 113028,
+    "dropped": 0.024200021740045798,
+    "all_lines": 6617956,
+    "grid": [
+     0.02,
+     0.08
+    ],
+    "Tmin": 242.53316008558104,
+    "Tmax": 385.0,
+    "maxa": 0.49771984361536165,
+    "strength_error": 0.0,
+    "upper_error": 0.0,
+    "inputs": {
+     "narrow": {
+      "solar": 12.061690547405682,
+      "from_base": 1.6879141340582766,
+      "from_ocean": 5.177682068220964,
+      "cold": 13.749604681463959,
+      "warm": 17.239372615626646
+     },
+     "broad": {
+      "solar": 13.66045299168606,
+      "from_base": 2.019932513867166,
+      "from_ocean": 6.166048309078266,
+      "cold": 15.680385505553227,
+      "warm": 19.826501300764328
+     },
+     "pressure": {
+      "solar": 13.846803981205769,
+      "from_base": 6.360892962221363,
+      "from_ocean": 14.00452354327362,
+      "cold": 20.20769694342713,
+      "warm": 27.851327524479387
+     },
+     "moving": {
+      "solar": 18.543523979291866,
+      "from_base": 7.051151517008395,
+      "from_ocean": 16.15686976006417,
+      "cold": 25.594675496300262,
+      "warm": 34.70039373935603
+     },
+     "thin": {
+      "solar": 1530.7719577154144,
+      "from_base": 41457.94574281461,
+      "from_ocean": 71048.95786319394,
+      "cold": 42988.717700530025,
+      "warm": 72579.72982090936
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "delivery": 0.0,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 48,
+    "k": 2,
+    "tol": 1e-06,
+    "count": 128354,
+    "dropped": 0.028096846882016368,
+    "all_lines": 6617956,
+    "grid": [
+     0.02,
+     0.08
+    ],
+    "Tmin": 259.1300911981827,
+    "Tmax": 410.0,
+    "maxa": 0.45803740855133124,
+    "strength_error": 0.0,
+    "upper_error": 0.0,
+    "inputs": {
+     "narrow": {
+      "solar": 13.866778760560333,
+      "from_base": 2.129450321173188,
+      "from_ocean": 6.531063557361247,
+      "cold": 15.99622908173352,
+      "warm": 20.39784231792158
+     },
+     "broad": {
+      "solar": 15.680706919916812,
+      "from_base": 2.544252279263972,
+      "from_ocean": 7.762900594378425,
+      "cold": 18.224959199180784,
+      "warm": 23.443607514295238
+     },
+     "pressure": {
+      "solar": 15.86941786076995,
+      "from_base": 7.312384414466558,
+      "from_ocean": 16.439175332709134,
+      "cold": 23.181802275236507,
+      "warm": 32.30859319347908
+     },
+     "moving": {
+      "solar": 21.119102904750466,
+      "from_base": 8.165674420416913,
+      "from_ocean": 19.092589582224097,
+      "cold": 29.28477732516738,
+      "warm": 40.21169248697456
+     },
+     "thin": {
+      "solar": 1633.9762349859395,
+      "from_base": 46292.11856368858,
+      "from_ocean": 80247.30126221999,
+      "cold": 47926.094798674516,
+      "warm": 81881.27749720593
+     }
+    }
+   },
+   {
+    "start_pa": 0.1,
+    "delivery": 1.0,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 48,
+    "k": 2,
+    "tol": 1e-06,
+    "count": 74937,
+    "dropped": 0.020005765363039364,
+    "all_lines": 6617956,
+    "grid": [
+     0.02,
+     0.08
+    ],
+    "Tmin": 259.20257636685824,
+    "Tmax": 390.0,
+    "maxa": 0.0469532685603634,
+    "strength_error": 0.0,
+    "upper_error": 0.0,
+    "inputs": {
+     "narrow": {
+      "solar": 6.042864368208492,
+      "from_base": 0.9007992480726769,
+      "from_ocean": 3.478137330466205,
+      "cold": 6.943663616281169,
+      "warm": 9.521001698674697
+     },
+     "broad": {
+      "solar": 6.6783755645861875,
+      "from_base": 1.0509033275481967,
+      "from_ocean": 4.031274437745226,
+      "cold": 7.729278892134384,
+      "warm": 10.709650002331413
+     },
+     "pressure": {
+      "solar": 6.6823305523151095,
+      "from_base": 1.3370179766931571,
+      "from_ocean": 4.591775598525272,
+      "cold": 8.019348529008267,
+      "warm": 11.274106150840382
+     },
+     "moving": {
+      "solar": 8.962832830829731,
+      "from_base": 1.7144609960510468,
+      "from_ocean": 6.058874579900258,
+      "cold": 10.677293826880778,
+      "warm": 15.021707410729988
+     },
+     "thin": {
+      "solar": 202.3066806938393,
+      "from_base": 4281.074159500254,
+      "from_ocean": 8661.609947512323,
+      "cold": 4483.380840194093,
+      "warm": 8863.916628206161
+     }
+    }
+   },
+   {
+    "start_pa": 0.1,
+    "delivery": 0.0,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 48,
+    "k": 2,
+    "tol": 1e-06,
+    "count": 98102,
+    "dropped": 0.02700224525002495,
+    "all_lines": 6617956,
+    "grid": [
+     0.02,
+     0.08
+    ],
+    "Tmin": 303.89259269256456,
+    "Tmax": 445.0,
+    "maxa": 0.03882711337687614,
+    "strength_error": 0.0,
+    "upper_error": 0.0,
+    "inputs": {
+     "narrow": {
+      "solar": 7.930673158572006,
+      "from_base": 1.356362397867153,
+      "from_ocean": 5.255181138169946,
+      "cold": 9.28703555643916,
+      "warm": 13.185854296741951
+     },
+     "broad": {
+      "solar": 8.69394802823604,
+      "from_base": 1.5643765126354552,
+      "from_ocean": 6.025558274731659,
+      "cold": 10.258324540871495,
+      "warm": 14.719506302967698
+     },
+     "pressure": {
+      "solar": 8.697893332552695,
+      "from_base": 1.88322784982974,
+      "from_ocean": 6.662473868234411,
+      "cold": 10.581121182382436,
+      "warm": 15.360367200787106
+     },
+     "moving": {
+      "solar": 11.505048711928445,
+      "from_base": 2.415612027020408,
+      "from_ocean": 8.725674602455706,
+      "cold": 13.920660738948854,
+      "warm": 20.23072331438415
+     },
+     "thin": {
+      "solar": 236.19914955748897,
+      "from_base": 5349.525680356504,
+      "from_ocean": 11136.481322746995,
+      "cold": 5585.724829913994,
+      "warm": 11372.680472304484
+     }
+    }
+   },
+   {
+    "start_pa": 0.01,
+    "delivery": 1.0,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 48,
+    "k": 2,
+    "tol": 1e-06,
+    "count": 56322,
+    "dropped": 0.01851636375660859,
+    "all_lines": 6617956,
+    "grid": [
+     0.02,
+     0.08
+    ],
+    "Tmin": 308.73973130756406,
+    "Tmax": 435.0,
+    "maxa": 0.0038789126796593414,
+    "strength_error": 0.0,
+    "upper_error": 0.0,
+    "inputs": {
+     "narrow": {
+      "solar": 3.310019530119904,
+      "from_base": 0.5932974829736188,
+      "from_ocean": 2.7494156852437652,
+      "cold": 3.903317013093523,
+      "warm": 6.059435215363669
+     },
+     "broad": {
+      "solar": 3.5560218160225534,
+      "from_base": 0.671958094694528,
+      "from_ocean": 3.0968607004428503,
+      "cold": 4.227979910717082,
+      "warm": 6.652882516465404
+     },
+     "pressure": {
+      "solar": 3.5560902519400632,
+      "from_base": 0.6803303518939426,
+      "from_ocean": 3.1149888692761634,
+      "cold": 4.236420603834006,
+      "warm": 6.671079121216227
+     },
+     "moving": {
+      "solar": 4.704253113236325,
+      "from_base": 0.9283187755193644,
+      "from_ocean": 4.265930857482992,
+      "cold": 5.632571888755689,
+      "warm": 8.970183970719317
+     },
+     "thin": {
+      "solar": 30.767220536597332,
+      "from_base": 500.1783057777555,
+      "from_ocean": 1212.8356177882963,
+      "cold": 530.9455263143528,
+      "warm": 1243.6028383248936
+     }
+    }
+   },
+   {
+    "start_pa": 0.01,
+    "delivery": 0.0,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 48,
+    "k": 2,
+    "tol": 1e-06,
+    "count": 77153,
+    "dropped": 0.025387621804903407,
+    "all_lines": 6617956,
+    "grid": [
+     0.02,
+     0.08
+    ],
+    "Tmin": 371.2020574336895,
+    "Tmax": 500.0,
+    "maxa": 0.0031336876366016707,
+    "strength_error": 0.0,
+    "upper_error": 0.0,
+    "inputs": {
+     "narrow": {
+      "solar": 4.328281466881561,
+      "from_base": 0.8964151283268543,
+      "from_ocean": 4.213732630067949,
+      "cold": 5.224696595208415,
+      "warm": 8.54201409694951
+     },
+     "broad": {
+      "solar": 4.599054744252387,
+      "from_base": 0.9970698672607872,
+      "from_ocean": 4.667458869692485,
+      "cold": 5.596124611513174,
+      "warm": 9.266513613944872
+     },
+     "pressure": {
+      "solar": 4.599122878291633,
+      "from_base": 1.0051647454683799,
+      "from_ocean": 4.685554850368794,
+      "cold": 5.604287623760013,
+      "warm": 9.284677728660427
+     },
+     "moving": {
+      "solar": 5.990630975328382,
+      "from_base": 1.3516822912882294,
+      "from_ocean": 6.3175807942204125,
+      "cold": 7.342313266616611,
+      "warm": 12.308211769548794
+     },
+     "thin": {
+      "solar": 36.47556675574987,
+      "from_base": 623.5165258112866,
+      "from_ocean": 1571.2559532694136,
+      "cold": 659.9920925670365,
+      "warm": 1607.7315200251635
+     }
+    }
+   }
+  ],
+  "refined": [
+   {
+    "start_pa": 1.0,
+    "delivery": 1.0,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 48,
+    "k": 2,
+    "tol": 2e-07,
+    "count": 135811,
+    "dropped": 0.0046723839261123695,
+    "all_lines": 6617956,
+    "grid": [
+     0.01,
+     0.04
+    ],
+    "Tmin": 227.90438499569888,
+    "Tmax": 365.0,
+    "maxa": 0.6688334545930512,
+    "strength_error": 0.0,
+    "upper_error": 0.0,
+    "inputs": {
+     "narrow": {
+      "solar": 10.678490817612683,
+      "from_base": 1.41921550557541,
+      "from_ocean": 4.354680642847448,
+      "cold": 12.097706323188094,
+      "warm": 15.033171460460132
+     },
+     "broad": {
+      "solar": 12.129147636451544,
+      "from_base": 1.7048851331887087,
+      "from_ocean": 5.206506939184966,
+      "cold": 13.834032769640253,
+      "warm": 17.33565457563651
+     },
+     "pressure": {
+      "solar": 12.308490150749549,
+      "from_base": 5.6722759834017715,
+      "from_ocean": 12.328398640077515,
+      "cold": 17.98076613415132,
+      "warm": 24.636888790827065
+     },
+     "moving": {
+      "solar": 16.59782258449822,
+      "from_base": 6.270146542946107,
+      "from_ocean": 14.1970560290432,
+      "cold": 22.86796912744433,
+      "warm": 30.79487861354142
+     },
+     "thin": {
+      "solar": 1427.7595696000208,
+      "from_base": 37324.8159563465,
+      "from_ocean": 63464.05160443434,
+      "cold": 38752.57552594652,
+      "warm": 64891.81117403436
+     },
+     "ray_static": {
+      "solar": 12.265448936815522,
+      "from_base": 5.6722759834017715,
+      "from_ocean": 12.328398640077515,
+      "cold": 17.937724920217292,
+      "warm": 24.593847576893037
+     },
+     "ray_motion": {
+      "solar": 16.55510974463283,
+      "from_base": 6.270146542946107,
+      "from_ocean": 14.1970560290432,
+      "cold": 22.825256287578938,
+      "warm": 30.75216577367603
+     },
+     "ray_split": {
+      "solar": 12.81732335467589,
+      "from_base": 5.726270065299592,
+      "from_ocean": 12.47544036391715,
+      "cold": 18.543593419975483,
+      "warm": 25.29276371859304
+     },
+     "steam_split": {
+      "solar": 12.79089988763002,
+      "from_base": 5.223831556331306,
+      "from_ocean": 11.550384681328687,
+      "cold": 18.014731443961328,
+      "warm": 24.341284568958706
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "delivery": 0.5,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 48,
+    "k": 2,
+    "tol": 2e-07,
+    "count": 151207,
+    "dropped": 0.00537998440478237,
+    "all_lines": 6617956,
+    "grid": [
+     0.01,
+     0.04
+    ],
+    "Tmin": 242.53316008558104,
+    "Tmax": 385.0,
+    "maxa": 0.6223154616805617,
+    "strength_error": 0.0,
+    "upper_error": 0.0,
+    "inputs": {
+     "narrow": {
+      "solar": 12.03993330829912,
+      "from_base": 1.686100127167465,
+      "from_ocean": 5.171627409164636,
+      "cold": 13.726033435466585,
+      "warm": 17.211560717463755
+     },
+     "broad": {
+      "solar": 13.635147230658752,
+      "from_base": 2.017737756194724,
+      "from_ocean": 6.158746323003578,
+      "cold": 15.652884986853476,
+      "warm": 19.79389355366233
+     },
+     "pressure": {
+      "solar": 13.817626709331979,
+      "from_base": 6.3005582660677,
+      "from_ocean": 13.888807271142834,
+      "cold": 20.11818497539968,
+      "warm": 27.706433980474813
+     },
+     "moving": {
+      "solar": 18.53429925232717,
+      "from_base": 6.991833557599942,
+      "from_ocean": 16.044689269927137,
+      "cold": 25.526132809927113,
+      "warm": 34.578988522254306
+     },
+     "thin": {
+      "solar": 1530.775732520892,
+      "from_base": 41457.945774312444,
+      "from_ocean": 71048.9579823329,
+      "cold": 42988.72150683334,
+      "warm": 72579.73371485379
+     },
+     "ray_static": {
+      "solar": 13.773813507743794,
+      "from_base": 6.3005582660677,
+      "from_ocean": 13.888807271142834,
+      "cold": 20.074371773811492,
+      "warm": 27.662620778886627
+     },
+     "ray_motion": {
+      "solar": 18.49081830080492,
+      "from_base": 6.991833557599942,
+      "from_ocean": 16.044689269927137,
+      "cold": 25.482651858404864,
+      "warm": 34.53550757073206
+     },
+     "ray_split": {
+      "solar": 14.37398283672506,
+      "from_base": 6.363137226233704,
+      "from_ocean": 14.058839723576883,
+      "cold": 20.737120062958766,
+      "warm": 28.432822560301943
+     },
+     "steam_split": {
+      "solar": 14.35961538256526,
+      "from_base": 6.084262779675899,
+      "from_ocean": 13.541548514390323,
+      "cold": 20.44387816224116,
+      "warm": 27.90116389695558
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "delivery": 0.0,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 48,
+    "k": 2,
+    "tol": 2e-07,
+    "count": 172459,
+    "dropped": 0.006420350713932882,
+    "all_lines": 6617956,
+    "grid": [
+     0.01,
+     0.04
+    ],
+    "Tmin": 259.1300911981827,
+    "Tmax": 410.0,
+    "maxa": 1.020957725940481,
+    "strength_error": 0.0,
+    "upper_error": 0.0,
+    "inputs": {
+     "narrow": {
+      "solar": 13.842506931964131,
+      "from_base": 2.127187776723589,
+      "from_ocean": 6.523469784936253,
+      "cold": 15.96969470868772,
+      "warm": 20.365976716900384
+     },
+     "broad": {
+      "solar": 15.652230114748408,
+      "from_base": 2.5415061314410754,
+      "from_ocean": 7.7537320436055,
+      "cold": 18.193736246189484,
+      "warm": 23.40596215835391
+     },
+     "pressure": {
+      "solar": 15.836962350396524,
+      "from_base": 7.245090876925745,
+      "from_ocean": 16.308556611161023,
+      "cold": 23.08205322732227,
+      "warm": 32.14551896155755
+     },
+     "moving": {
+      "solar": 21.109629247553183,
+      "from_base": 8.099623159662848,
+      "from_ocean": 18.966387637039965,
+      "cold": 29.20925240721603,
+      "warm": 40.076016884593145
+     },
+     "thin": {
+      "solar": 1633.9814083631943,
+      "from_base": 46292.1186417864,
+      "from_ocean": 80247.30155947807,
+      "cold": 47926.100050149595,
+      "warm": 81881.28296784127
+     },
+     "ray_static": {
+      "solar": 15.792690073588256,
+      "from_base": 7.245090876925745,
+      "from_ocean": 16.308556611161023,
+      "cold": 23.037780950514,
+      "warm": 32.10124668474928
+     },
+     "ray_motion": {
+      "solar": 21.065692234128385,
+      "from_base": 8.099623159662848,
+      "from_ocean": 18.966387637039965,
+      "cold": 29.165315393791232,
+      "warm": 40.03207987116835
+     },
+     "ray_split": {
+      "solar": 16.4439095411306,
+      "from_base": 7.31840364857864,
+      "from_ocean": 16.50747927782886,
+      "cold": 23.76231318970924,
+      "warm": 32.95138881895946
+     },
+     "steam_split": {
+      "solar": 16.443537471786627,
+      "from_base": 7.31840364857864,
+      "from_ocean": 16.50747927782886,
+      "cold": 23.761941120365265,
+      "warm": 32.95101674961549
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "delivery": 1.0,
+    "secondary": true,
+    "key": "cutoff",
+    "n": 96,
+    "k": 3,
+    "tol": 1e-07,
+    "count": 150963,
+    "dropped": 0.0024718488524381995,
+    "all_lines": 6617956,
+    "grid": [
+     0.01,
+     0.04
+    ],
+    "Tmin": 227.3238813375386,
+    "Tmax": 365.0,
+    "maxa": 3.241939277694226,
+    "strength_error": 4.4997339188057595e-12,
+    "upper_error": 2.0025202524599176e-23,
+    "inputs": {
+     "narrow": {
+      "solar": 10.653190391994814,
+      "from_base": 1.43432900978266,
+      "from_ocean": 4.399549679040307,
+      "cold": 12.087519401777474,
+      "warm": 15.052740071035121
+     },
+     "broad": {
+      "solar": 12.108342755993252,
+      "from_base": 1.7245271423543427,
+      "from_ocean": 5.264604356469341,
+      "cold": 13.832869898347596,
+      "warm": 17.372947112462594
+     },
+     "pressure": {
+      "solar": 12.28726995108143,
+      "from_base": 5.723043241088833,
+      "from_ocean": 12.445536462399222,
+      "cold": 18.010313192170265,
+      "warm": 24.732806413480652
+     },
+     "moving": {
+      "solar": 16.568945478110688,
+      "from_base": 6.327777091322989,
+      "from_ocean": 14.334486816658876,
+      "cold": 22.896722569433678,
+      "warm": 30.903432294769566
+     },
+     "local": {
+      "solar": 11.649386619340989,
+      "from_base": 1.6634604810352005,
+      "from_ocean": 5.0802025643775846,
+      "cold": 13.312847100376189,
+      "warm": 16.729589183718574
+     },
+     "thin": {
+      "solar": 1419.8605255432158,
+      "from_base": 37770.29270374104,
+      "from_ocean": 64237.89952743242,
+      "cold": 39190.15322928426,
+      "warm": 65657.76005297563
+     },
+     "ray_static": {
+      "solar": 12.239556588605002,
+      "from_base": 5.723043241088833,
+      "from_ocean": 12.445536462399222,
+      "cold": 17.962599829693836,
+      "warm": 24.685093051004223
+     },
+     "ray_motion": {
+      "solar": 16.521567058076663,
+      "from_base": 6.327777091322989,
+      "from_ocean": 14.334486816658876,
+      "cold": 22.849344149399652,
+      "warm": 30.856053874735537
+     },
+     "ray_split": {
+      "solar": 12.790535709491506,
+      "from_base": 5.777041958312246,
+      "from_ocean": 12.592571316194954,
+      "cold": 18.567577667803754,
+      "warm": 25.38310702568646
+     },
+     "steam_split": {
+      "solar": 12.764401205780963,
+      "from_base": 5.2711655255200265,
+      "from_ocean": 11.660176863275167,
+      "cold": 18.03556673130099,
+      "warm": 24.424578069056132
+     }
+    }
+   },
+   {
+    "start_pa": 1.0,
+    "delivery": 1.0,
+    "secondary": true,
+    "key": "reported",
+    "n": 48,
+    "k": 2,
+    "tol": 2e-07,
+    "count": 139421,
+    "dropped": 0.004828154905966583,
+    "all_lines": 6617956,
+    "grid": [
+     0.01,
+     0.04
+    ],
+    "Tmin": 230.31934765220709,
+    "Tmax": 370.0,
+    "maxa": 0.6592069959314882,
+    "strength_error": 0.0,
+    "upper_error": 0.0,
+    "inputs": {
+     "narrow": {
+      "solar": 10.859769748872319,
+      "from_base": 1.4412794204698045,
+      "from_ocean": 4.423162935717137,
+      "cold": 12.301049169342123,
+      "warm": 15.282932684589456
+     },
+     "broad": {
+      "solar": 12.343976305701931,
+      "from_base": 1.7335013549701879,
+      "from_ocean": 5.294587100076952,
+      "cold": 14.07747766067212,
+      "warm": 17.638563405778882
+     },
+     "pressure": {
+      "solar": 12.523609874604531,
+      "from_base": 5.7321839871986295,
+      "from_ocean": 12.477075136118286,
+      "cold": 18.255793861803163,
+      "warm": 25.00068501072282
+     },
+     "moving": {
+      "solar": 16.865690752569627,
+      "from_base": 6.336373722684777,
+      "from_ocean": 14.365635958722216,
+      "cold": 23.202064475254403,
+      "warm": 31.231326711291842
+     },
+     "thin": {
+      "solar": 1444.9495192714378,
+      "from_base": 37885.47247540081,
+      "from_ocean": 64457.42899903123,
+      "cold": 39330.42199467225,
+      "warm": 65902.37851830266
+     },
+     "ray_static": {
+      "solar": 12.480465132246227,
+      "from_base": 5.7321839871986295,
+      "from_ocean": 12.477075136118286,
+      "cold": 18.212649119444855,
+      "warm": 24.95754026836451
+     },
+     "ray_motion": {
+      "solar": 16.822875133623867,
+      "from_base": 6.336373722684777,
+      "from_ocean": 14.365635958722216,
+      "cold": 23.159248856308643,
+      "warm": 31.188511092346083
+     },
+     "ray_split": {
+      "solar": 13.040305615917546,
+      "from_base": 5.787543130756019,
+      "from_ocean": 12.627766395363508,
+      "cold": 18.827848746673567,
+      "warm": 25.668072011281055
+     },
+     "steam_split": {
+      "solar": 13.015536526598622,
+      "from_base": 5.315803346296646,
+      "from_ocean": 11.755812674234855,
+      "cold": 18.331339872895267,
+      "warm": 24.771349200833477
+     }
+    }
+   }
+  ],
+  "controls": [
+   {
+    "tests": 56,
+    "max_relative": 2.75965271523404e-07,
+    "doppler_relative": 1.6227996131323863e-06,
+    "zstep": 0.02,
+    "astep": 0.08,
+    "nodes": 32
+   },
+   {
+    "tests": 56,
+    "max_relative": 1.466884562706383e-07,
+    "doppler_relative": 4.5065345788408706e-07,
+    "zstep": 0.01,
+    "astep": 0.04,
+    "nodes": 36
+   }
+  ]
+ },
+ "comparison": [
+  {
+   "base_pa": 1.0,
+   "delivery": 1.0,
+   "net_in_lines": 14.342058230542083,
+   "net_cost_in_lines": 14.213288030431611,
+   "emission": 15.29109699888055,
+   "required": 15.162326798770078,
+   "allowance": "moving",
+   "cold": 22.937372244816967,
+   "warm": 30.91664295805277,
+   "weak_lines": 0.02145808499953822,
+   "cold_gap": -7.775045446046889,
+   "warm_gap": -15.754316159282691,
+   "warm_fraction": -0.9744055221926297
+  },
+  {
+   "base_pa": 1.0,
+   "delivery": 0.0,
+   "net_in_lines": 52.68762564544095,
+   "net_cost_in_lines": 52.564422104945756,
+   "emission": 53.977068596083264,
+   "required": 53.85386505558807,
+   "allowance": "moving",
+   "cold": 29.28477732516738,
+   "warm": 40.21169248697456,
+   "weak_lines": 0.028096846882016368,
+   "cold_gap": 24.569087730420687,
+   "warm_gap": 13.642172568613503,
+   "warm_fraction": 2.2484925861140526
+  },
+  {
+   "base_pa": 0.1,
+   "delivery": 1.0,
+   "net_in_lines": 20.029574910177963,
+   "net_cost_in_lines": 19.920059386547933,
+   "emission": 20.74108874838207,
+   "required": 20.63157322475204,
+   "allowance": "moving",
+   "cold": 10.677293826880778,
+   "warm": 15.021707410729988,
+   "weak_lines": 0.020005765363039364,
+   "cold_gap": 9.954279397871261,
+   "warm_gap": 5.609865814022051,
+   "warm_fraction": 2.2912826336049785
+  },
+  {
+   "base_pa": 0.1,
+   "delivery": 0.0,
+   "net_in_lines": 72.76871347787095,
+   "net_cost_in_lines": 72.66891204757167,
+   "emission": 73.72901429751755,
+   "required": 73.62921286721827,
+   "allowance": "moving",
+   "cold": 13.920660738948854,
+   "warm": 20.23072331438415,
+   "weak_lines": 0.02700224525002495,
+   "cold_gap": 59.70855212826942,
+   "warm_gap": 53.39848955283412,
+   "warm_fraction": 9.462434233332537
+  },
+  {
+   "base_pa": 0.01,
+   "delivery": 1.0,
+   "net_in_lines": 30.291570874905833,
+   "net_cost_in_lines": 30.20771197880537,
+   "emission": 30.834371841483414,
+   "required": 30.75051294538295,
+   "allowance": "moving",
+   "cold": 5.632571888755689,
+   "warm": 8.970183970719317,
+   "weak_lines": 0.01851636375660859,
+   "cold_gap": 25.117941056627263,
+   "warm_gap": 21.780328974663632,
+   "warm_fraction": 7.525722115030679
+  },
+  {
+   "base_pa": 0.01,
+   "delivery": 0.0,
+   "net_in_lines": 99.22372325517406,
+   "net_cost_in_lines": 99.15398299459768,
+   "emission": 99.9487436516655,
+   "required": 99.87900339108911,
+   "allowance": "moving",
+   "cold": 7.342313266616611,
+   "warm": 12.308211769548794,
+   "weak_lines": 0.025387621804903407,
+   "cold_gap": 92.5366901244725,
+   "warm_gap": 87.57079162154032,
+   "warm_fraction": 18.634430419758466
+  },
+  {
+   "base_pa": 1.0,
+   "delivery": 0.5,
+   "net_in_lines": 25.838178375099567,
+   "net_cost_in_lines": 25.71200961803677,
+   "emission": 26.923994386672412,
+   "required": 26.797825629609616,
+   "allowance": "moving",
+   "cold": 25.594675496300262,
+   "warm": 34.70039373935603,
+   "weak_lines": 0.024200021740045798,
+   "cold_gap": 1.2031501333093537,
+   "warm_gap": -7.902568109746415,
+   "warm_fraction": 0.13213127193199767
+  }
+ ],
+ "deep": [
+  {
+   "n": 32,
+   "base_pa": 1.0,
+   "delivery": 1.0,
+   "net_in_lines": 19.17103917001315,
+   "net_cost_in_lines": 19.04226896990268,
+   "emission": 21.06352608520656,
+   "required": 20.93475588509609,
+   "allowance": "ray_split",
+   "cold": 18.543593419975483,
+   "warm": 25.29276371859304,
+   "weak_lines": 0.0046723839261123695,
+   "cold_gap": 2.3911624651206083,
+   "warm_gap": -4.3580078334969485,
+   "warm_fraction": 0.3542898399837968
+  },
+  {
+   "n": 32,
+   "base_pa": 1.0,
+   "delivery": 0.5,
+   "net_in_lines": 32.619363059409935,
+   "net_cost_in_lines": 32.493194302347135,
+   "emission": 34.76597871500372,
+   "required": 34.63980995794092,
+   "allowance": "ray_split",
+   "cold": 20.737120062958766,
+   "warm": 28.432822560301943,
+   "weak_lines": 0.00537998440478237,
+   "cold_gap": 13.902689894982153,
+   "warm_gap": 6.206987397638976,
+   "warm_fraction": 1.8065524102291952
+  },
+  {
+   "n": 48,
+   "base_pa": 1.0,
+   "delivery": 1.0,
+   "net_in_lines": 19.564022444677057,
+   "net_cost_in_lines": 19.435252244566588,
+   "emission": 21.49860921689205,
+   "required": 21.36983901678158,
+   "allowance": "ray_split",
+   "cold": 18.543593419975483,
+   "warm": 25.29276371859304,
+   "weak_lines": 0.0046723839261123695,
+   "cold_gap": 2.826245596806096,
+   "warm_gap": -3.9229247018114606,
+   "warm_fraction": 0.418754524150176
+  },
+  {
+   "n": 96,
+   "base_pa": 1.0,
+   "delivery": 1.0,
+   "net_in_lines": 20.717139199690347,
+   "net_cost_in_lines": 20.588374226241328,
+   "emission": 22.694157616492536,
+   "required": 22.565392643043516,
+   "allowance": "ray_split",
+   "cold": 18.567577667803754,
+   "warm": 25.38310702568646,
+   "weak_lines": 0.0024718488524381995,
+   "cold_gap": 3.9978149752397627,
+   "warm_gap": -2.8177143826429436,
+   "warm_fraction": 0.5865743899431626
+  }
+ ],
+ "checks": {
+  "mass_kg_s": 4.656612873077393e-10,
+  "pressure_K": 1.1368683772161603e-13,
+  "water": 5.631211425979887e-12,
+  "OH": 3.800363582856514e-10,
+  "direct": 1.5965423427743985e-11,
+  "earlier_steam": 4.263700503770451e-12,
+  "refinement_fraction": 1.8909066474892544e-05,
+  "refinement_K": 0.004923303812404356,
+  "radiation_closure": 1.4210854715202004e-14,
+  "wing_integral": 1.5597674978218829e-12
+ }
+}

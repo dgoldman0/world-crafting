@@ -65,6 +65,17 @@ about 93% of the associated oxygen escapes too. A layer enriched
 in hydrogen could leave much more oxygen behind. The actual rate
 depends on how the gas separates and how much intact steam escapes.
 
+In a [mixed wind](steam_mixed_escape.md) at the same prescribed
+loss rate, dissociation increases the particle count and lowers
+the temperature needed to maintain pressure. With a base at 1 Pa
+and all the fragments formed below reaching the wind, 45.7% of the
+oxygen remains in water at the original sonic radius. The wind
+needs 22.57 W/m² after crediting ultraviolet absorption. Estimated
+absorption from the Sun and lower gas rises from 18.57 to 25.38 W/m²
+when the lower boundary radiates at 275 K in place of 213 K.
+The actual spectrum from below and survival of the fragments remain
+uncertain.
+
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact
 water at the billion-year rate would remove only 0.37 W/m² at

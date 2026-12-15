@@ -38,8 +38,16 @@ if both atoms escape per event. Where hydrogen separates from
 oxygen strongly affects the remaining mixture. In a neutral flow
 at 400 K, raising the hydrogen number fraction from two thirds to
 90% at the same hydrogen flux reduces the share of the associated
-oxygen lost from about 93% to 20%. Loss of intact steam and hydrogen
-from the same water supply requires a joint mass and energy balance.
+oxygen lost from about 93% to 20%.
+
+When [steam and fragments flow together](../lab/design/steam_mixed_escape.md),
+the gas can maintain pressure at a lower temperature. For a wind
+starting at 1 Pa with all the fragments from below, the estimated
+heat supply with a 213 K lower boundary falls short by about
+4 W/m². Full ocean brightness at 275 K could close the integrated
+deficit, though the intervening steam absorbs radiation and the
+fragments can recombine. The mixed calculation prescribes the loss
+rate, leaving the ocean lifetime uncertain.
 
 On the larger world at 2.3 m/s², atmospheric expansion increases absorption nearly
 as fast as emission from 440 to 600 K under clear steam. In the

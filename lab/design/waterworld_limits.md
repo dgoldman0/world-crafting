@@ -95,11 +95,18 @@ drag about 93% of the associated oxygen along. Raising the hydrogen
 abundance to 90% by number at the same hydrogen flux reduces that
 share to about 20%.
 
-The hot winds lack heat and the cold column absorbs too few
-dissociating photons for these particular routes to rapid water
-loss. Escape of an evolving mixture of steam and fragments remains
-open, as does the effect of stronger irradiation early in the
-star’s life.
+If [steam and its fragments flow together](steam_mixed_escape.md),
+the extra particles supply pressure at lower temperature and the
+remaining steam radiates less. With a base at 1 Pa and full delivery
+of fragments produced below, 45.7% of the oxygen remains in water
+at the original sonic radius. Even then the wind needs about
+4 W/m² more heat than the estimated absorption from the Sun and
+a 213 K lower boundary. Assigning that boundary the brightness of
+the 275 K ocean could close the integrated deficit. If only half
+the fragments arrive, even the warmer source falls short by about
+6 W/m² on the coarser grid. How much heat and dissociated gas
+actually reach the wind remains open, as does the effect of
+stronger irradiation early in the star’s life.
 
 At **2.3 m/s²**, the ×4/3 calculation permits a much wider interval
 of 0.08154 AU around the Sun and 0.00762 AU around the red dwarf
@@ -215,12 +222,12 @@ changing stellar spectrum remains open.
 
 ## What to resolve first
 
-1. **Minimum mass.** At 1.5 m/s² and 275 K, test whether a mixture
-   of intact water and its fragments can escape at a combined rate
-   that consumes 2.10 million kg/s of water. Follow the same nuclei
-   through dissociation, heating and expansion so a molecule that
-   splits in the wind contributes once. Compare the required energy
-   and photon supply with the present Sun before varying its age.
+1. **Minimum mass.** At 1.5 m/s² and 275 K, determine how much
+   radiation passes through the saturated atmosphere into the wind
+   and how many fragments reach it before returning to water.
+   These quantities affect whether the wind can sustain a loss
+   of 2.10 million kg/s. The escape rate also depends on where the
+   gas heats and how the species separate.
 2. **Inner orbits.** At 2.3 m/s², determine whether the sunlit
    cloud and overlapping ice can supply the required net cooling
    at the orbits above. Compare the two stars with their own

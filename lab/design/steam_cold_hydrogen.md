@@ -27,6 +27,12 @@ could therefore retain water longer than the faster fits to the
 published figures suggest. The two calculations test different
 atmospheres. The actual escape rate depends on how much water flows
 out intact and where the gas heats, dissociates and separates.
+In the [combined calculation](steam_mixed_escape.md), 39.7% of the
+hydrogen travels as free atoms at the outer radius of the wind
+starting at 1 Pa when all the fragments from below reach the wind.
+Steam and hydroxyl account for the rest. Sustaining that flow still
+requires more heat than the cold lower boundary and Sun supply
+under the reference assumptions.
 
 ![Crediting both atoms per event gives 18.14% and 19.20% of the required hydrogen. In a neutral gas the fraction of oxygen lost with it depends strongly on the hydrogen abundance.](../validation/steam_cold_hydrogen.svg)
 
