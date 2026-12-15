@@ -30,8 +30,16 @@ three winds gives a net loss of 50–86 W/m² in the water bending band.
 Radiation in that band transfers heat outwards between the inner
 and outer wind. With the reference line strengths, even absorption
 across the retained water spectrum leaves too little heat to sustain
-the flow. A cooler atmosphere could still lose water through the
-escape of hydrogen.
+the flow.
+
+In the [cold saturated atmosphere](../lab/design/steam_cold_hydrogen.md),
+primary reactions could supply 18–19% of the required hydrogen
+if both atoms escape per event. Where hydrogen separates from
+oxygen strongly affects the remaining mixture. In a neutral flow
+at 400 K, raising the hydrogen number fraction from two thirds to
+90% at the same hydrogen flux reduces the share of the associated
+oxygen lost from about 93% to 20%. Loss of intact steam and hydrogen
+from the same water supply requires a joint mass and energy balance.
 
 On the larger world at 2.3 m/s², atmospheric expansion increases absorption nearly
 as fast as emission from 440 to 600 K under clear steam. In the

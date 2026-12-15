@@ -84,8 +84,22 @@ when several assumptions change together. The calculation keeps the
 steam intact, triples the line strengths, omits the stimulated emission
 correction for incoming radiation, slows collisional relaxation and
 restricts rotational emission to the densest gas.
-A cooler atmosphere could still lose water if sunlight splits
-the molecules and the hydrogen escapes.
+
+In a [cooler saturated column](steam_cold_hydrogen.md) sunlight
+initially releases 21,000–23,000 kg/s of neutral hydrogen atoms.
+Crediting both atoms in each affected molecule gives 42,600–45,100
+kg/s, at a further energy cost. Consuming the inventory in a billion
+years requires 235,000 kg/s. If both atoms escaped in a neutral flow
+at 400 K with the atomic proportions of water, the hydrogen would
+drag about 93% of the associated oxygen along. Raising the hydrogen
+abundance to 90% by number at the same hydrogen flux reduces that
+share to about 20%.
+
+The hot winds lack heat and the cold column absorbs too few
+dissociating photons for these particular routes to rapid water
+loss. Escape of an evolving mixture of steam and fragments remains
+open, as does the effect of stronger irradiation early in the
+star’s life.
 
 At **2.3 m/s²**, the ×4/3 calculation permits a much wider interval
 of 0.08154 AU around the Sun and 0.00762 AU around the red dwarf
@@ -201,11 +215,12 @@ changing stellar spectrum remains open.
 
 ## What to resolve first
 
-1. **Minimum mass.** At 1.5 m/s² and 275 K, test whether sunlight
-   and transport through a cooler molecular layer can supply the
-   hydrogen in 2.10 million kg/s of water to the escaping gas.
-   Determine how much oxygen escapes with it or accumulates below
-   before estimating the minimum mass.
+1. **Minimum mass.** At 1.5 m/s² and 275 K, test whether a mixture
+   of intact water and its fragments can escape at a combined rate
+   that consumes 2.10 million kg/s of water. Follow the same nuclei
+   through dissociation, heating and expansion so a molecule that
+   splits in the wind contributes once. Compare the required energy
+   and photon supply with the present Sun before varying its age.
 2. **Inner orbits.** At 2.3 m/s², determine whether the sunlit
    cloud and overlapping ice can supply the required net cooling
    at the orbits above. Compare the two stars with their own

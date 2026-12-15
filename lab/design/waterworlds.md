@@ -54,8 +54,16 @@ larger loss. In the band near 6.3 µm alone the wind cools by
 50–86 W/m², and radiation transfers heat outwards from the lower
 wind. Under the reference assumptions, even a generous allowance
 for absorption across the water spectrum falls short. This weighs
-against loss at the prescribed rate as hot molecular steam. Loss
-of hydrogen from a cooler atmosphere remains possible.
+against loss at the prescribed rate as hot molecular steam.
+
+In the [cold saturated atmosphere](steam_cold_hydrogen.md), direct
+ultraviolet reactions could supply 18–19% of the hydrogen required
+to consume the same inventory in a billion years if each molecule
+affected eventually loses both atoms. If all that hydrogen escapes
+in a neutral 400 K flow with two hydrogen atoms per oxygen atom,
+about 93% of the associated oxygen escapes too. A layer enriched
+in hydrogen could leave much more oxygen behind. The actual rate
+depends on how the gas separates and how much intact steam escapes.
 
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact

@@ -135,10 +135,11 @@ disagree about whether a thawed ocean lasts a billion years.
 The rapid steam flow tested here is difficult to sustain even before
 charging it for evaporation and lifting through the saturated atmosphere.
 A cooler molecular layer could still feed a more dilute upper atmosphere
-in which sunlight releases hydrogen. The next test is whether enough
-hydrogen can escape from that cooler column, and how much oxygen
-escapes with it or accumulates below. The present heat budget gives
-neither an ocean lifetime nor a revised minimum mass.
+in which sunlight releases hydrogen. In the [cold saturated
+column](steam_cold_hydrogen.md), direct reactions could supply
+18–19% of the required hydrogen if both atoms eventually escape
+per molecule. Estimating the lifetime requires accounting for
+both intact water and escaping fragments.
 
 ## Methods and checks
 

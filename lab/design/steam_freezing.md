@@ -109,8 +109,10 @@ The [infrared and conduction test](steam_heat_balance.md) on the
 275 K ocean at 1.5 m/s² finds a net transfer of radiation outwards
 from the lower gas in the bending band. Molecular conduction also
 falls short of supplying the missing heat. These winds would cool
-under the reference assumptions. The loss of hydrogen from a
-cooler molecular layer remains open.
+under the reference assumptions. With the [calculated absorption
+in a colder column](steam_cold_hydrogen.md), two published choices
+of water opacity give 18–19% of the required hydrogen supply
+even if each primary reaction eventually releases both atoms.
 
 ## How the comparison works
 

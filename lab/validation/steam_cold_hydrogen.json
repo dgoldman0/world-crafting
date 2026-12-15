@@ -1,0 +1,1978 @@
+{
+ "date": "2026-12-14",
+ "title": "Hydrogen production and conditional oxygen loss above a 275 K ocean",
+ "status": "Stationary photon budgets and neutral binary drag for assumed escaping fluxes. Escape, mixing, oxygen chemistry and lifetime remain unresolved.",
+ "parent": "1d16d5c9586a7da61f0b2907d53d839a4b53573c",
+ "archive": "steam_cold_hydrogen_20261214_m1ALX8B4",
+ "checkout": "ad5d5371d8f7d4b3db4fa2bdfe6e0e28462f9164",
+ "lab_sha256": {
+  "lab/validation/steam_hydrogen.json": "a1911fbb7dd42fff4390bcc47f1e178dec91c0f186f0b817b8ce64582c7e056c",
+  "lab/validation/steam_freezing.json": "f7685474abc5849452abb19960fd52f20f72280f1c8da3d7caea33d59b20b248",
+  "lab/validation/steam_heat_balance.json": "c6ef5bc57708dfb19929e5f29cd774b80c3064f5ec281184fb27c8d2bde931ec",
+  "python/atmosphere/waterworlds/body.py": "c6ded8aaaf425be9f572d2c7d4b50da754029ffeb2a955ea7af28130a225619c",
+  "python/atmosphere/waterworlds/steam.py": "b3fdfa418aa525923946da63e340778b26041cd5a63ce28f1b453284afdecc44",
+  "python/atmosphere/waterworlds/escape.py": "bdc1d0ac906466201eab9fe558cbf1bdb9f20418017769bf5c6d535008cd96d9",
+  "python/atmosphere/waterworlds/balance.py": "07850bef1857435830437d6aba393c5a9239fadd9669ca67f04d036da35f94c6",
+  "python/atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+  "python/shared/constants.py": "0368e82a587d94ac1828a36f1a4c7f97d72f3803c531174c14f3fa1d2875d2c5",
+  "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6"
+ },
+ "prior_sha256": {
+  "agents/steam_hydrogen_20261213_kMajXY7c/chem.py": "c6db20a7b99713667d736bc8073cd3cd66c6c38150d05416a056233b21303261",
+  "agents/steam_hydrogen_20261213_kMajXY7c/absorbers.py": "54f961f58127a9161f7a55c38146a0fb2993cc25a7ab155dccaf179267c7e1af",
+  "agents/steam_hydrogen_20261213_kMajXY7c/photons.json": "ffed8779e6ed05b1b398a6b73a6a280d45573a539054343a5a44a5f2d5af8893",
+  "agents/steam_hydrogen_20261213_kMajXY7c/drag.json": "58daa4384fff216ef71b65d8a458c289ef7031eee01966c86e9cb00aeffd649e",
+  "agents/steam_hydrogen_20261213_kMajXY7c/context.json": "bd198546d6733f46a0aa0b1c44dd62d604ebc6996d57622c7967a8981ea2746b",
+  "agents/steam_hydrogen_20261213_kMajXY7c/solar.csv": "f19365593172ee2907ebff87cb8716969bed9bc8541f4e2ea837885c8ba7a114",
+  "agents/steam_hydrogen_20261213_kMajXY7c/OH_0.1nm.txt": "ed5307281ba13325423107536fbf6cbfc8189c864a0ea311137c3a3effd5b90d",
+  "agents/steam_hydrogen_20261213_kMajXY7c/oh_solar.csv": "287d07ff3e84730cabacdeeacfa8a0427707c909ea19ccbf9699646d9366528e",
+  "agents/steam_hydrogen_20261213_kMajXY7c/secondary.json": "278ee15275c5672e031455138cf46f9f3a5d22fccbd362684fe2ba775c938746",
+  "agents/steam_hydrogen_20261213_kMajXY7c/secondary.py": "9abe02ba99a1fe56ab440d26cc60dd94f1ccfb850d325e4ca8e26fa3b0559b56",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/inputs.json": "500e3d232fd01e7267a6a7f68083db079b171c6187dfbb6155cd7485f5b1a4f4",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/trial.json": "0bc5b5a0ab63dbbdb4c7b245be772e30daf30dfd72e5e6efb2aa0a43ed40b1ba",
+  "agents/steam_freezing_20261214_QmoozQyu/v2/trial.py": "778783f31d98f75508febf33c9cb36b86264fd1fef0e9293ae7359b048258ec8",
+  "agents/steam_hydrogen_20261213_kMajXY7c/repo/H2O_prescriptions.txt": "d4dedbfc2e759ca97a0c91cae5d4d7aed40a2f1b3c7870f2d9c1efed7e0cb859",
+  "agents/steam_density_20261213_0GnmWWED/balance.json": "364f7910b41271312b44afc4fb5b2cbb028aad282f4dfb099a10762268a520ed",
+  "agents/steam_density_20261213_0GnmWWED/profiles3.json": "6a5759ccc72fd1152c47a5fe93774c2a8c650f5dc6f44ff717807becb31f7aa3",
+  "agents/steam_heating_20261213_z544r7Yp/balance.json": "200dbf0c13e76f778ea49c86f8853da7467295d78137c8311a4c83eff48be42b",
+  "agents/steam_heating_20261213_z544r7Yp/base.py": "acb84ebe202070dd9ca32bfd376c9f2c6a0fc357064f909bf87cfb08cc032af8",
+  "agents/steam_heating_20261213_z544r7Yp/oxygen.csv": "6ed9adf9c09b35ce0d82fac49536640bc4b998326b67c2f636a56ad448587e12",
+  "agents/steam_heating_20261213_z544r7Yp/primary.json": "66ba0d8f89a852493cb9bcec71ffcc9a54257fedb33a24ef0c85f1cfe88ae523",
+  "agents/steam_heating_20261213_z544r7Yp/setup.json": "43e5910f3bbac05c08d8b4c2ae6243ca6b23d25c8f32596aec640024b6ed978a",
+  "agents/steam_heating_20261213_z544r7Yp/transfer.py": "49034ddc9ea652b8dc979251ca5ca7c935b5e90b3316f7eaba6804a12de6a8b2",
+  "agents/steam_molecules_20261213_RiSZWzdE/analysis.json": "96337fe905b8af637346c8ac25795d30c3f9121090f9e4fb918d3a17f1b82bc9",
+  "agents/steam_molecules_20261213_RiSZWzdE/manifest.json": "34d440293fb9d82953ab5ae611d6327c15690fa0b4fccf1eebfc61c9f9862743",
+  "agents/steam_molecules_20261213_RiSZWzdE/sun.csv": "b8d4c80c65ba6433190e3df511e836a125b91ada373b825ee45b6db83f53676b",
+  "agents/steam_wind_20261213_ORt84bNq/input.json": "ec830c4a291c9a7a2aef3d92617334b64dd06d729394c9827279cb752b2fe0ae",
+  "agents/steam_wind_20261213_ORt84bNq/wind.json": "7cb8a7127f0c279740cad94c97d5be4769383908e7c7969de70dd43a2b8e6ed0",
+  "agents/steam_density_20261213_0GnmWWED/geometry.py": "fb357b72a9ecb603d1aa9fc84e7956455c8c874a4745d910a55c02c612698133",
+  "agents/steam_density_20261213_0GnmWWED/contours.json": "d126a781376c66f2bb9f4e931d6faa64b2120f168025d66c923be5d4eb8dbd24",
+  "agents/steam_molecules_20261213_RiSZWzdE/light.json": "956386ca512243b6efc0ec9bcf4ac461ce2a6f6c154ef649b8cf73e75f109a2e"
+ },
+ "world": {
+  "g": 1.5,
+  "k": 275.0,
+  "earth_masses": 0.027717398377597686,
+  "radius_m": 2713935.3024537438,
+  "gm": 11048167238857.041,
+  "limit_kg_s": 2098169.357978992,
+  "j_kg_m2_s": 2.266896519215241e-08,
+  "reference": {
+   "au": 1.0276103496231834,
+   "emitted_w_m2": 261.03285068953784,
+   "sw_factor": 1.0132383052114846,
+   "escape_w_m2": 0.14887162289143277,
+   "real_density_au": 1.0276122164205421,
+   "delta_flux_fraction": -3.633268723768346e-06
+  }
+ },
+ "folders": {
+  "density": "steam_density_20261213_0GnmWWED",
+  "wind": "steam_wind_20261213_ORt84bNq",
+  "molecules": "steam_molecules_20261213_RiSZWzdE",
+  "heating": "steam_heating_20261213_z544r7Yp",
+  "hydrogen": "steam_hydrogen_20261213_kMajXY7c",
+  "freezing": "steam_freezing_20261214_QmoozQyu/v2"
+ },
+ "spectra": {
+  "water": {
+   "article": "https://arxiv.org/abs/2004.04185",
+   "blobs": {
+    "H2O_prescriptions.txt": "0ac036c3c715520be4b02ff741fcabb1a2a85e92",
+    "LICENSE": "b9d3ea7409e98a7316c3a984a1b8c03069da385d",
+    "README.md": "7db6c659615eb869175e0ec59614eaaa7d073e3b"
+   },
+   "licence": "MIT, copyright 2020 sukritranjan. Credit to Ranjan, Schwieterman, Harman et al. 2020. Original download and licence in the external archive.",
+   "sha256": {
+    "H2O_prescriptions.txt": "d4dedbfc2e759ca97a0c91cae5d4d7aed40a2f1b3c7870f2d9c1efed7e0cb859",
+    "LICENSE": "31397dbcf11aa4f9334e075c83695675c2ffb3e1795a96869da9b97a5b05e537",
+    "README.md": "b08c24094c84dd85d1fd3592667d76a525337311f6a52f3ca06f530c0c4bd70b"
+   },
+   "url": "https://github.com/sukritranjan/ranjanschwietermanharman2020/tree/8b3b2d706fff4279a5a467e413b68eb311167c7f"
+  },
+  "sun": {
+   "bytes": 1183716,
+   "credit": "Whole Heliosphere Interval 2008 reference solar spectral irradiance, 0.1-2400 nm, version 2 (Woods et al. 2009, Geophys. Res. Lett. 36, L01101), from TIMED SEE, SORCE and a rocket prototype of SDO EVE, as served by LASP LISIRD. Near solar minimum; cite the data paper for any use.",
+   "name": "whi2008_ref_solar_irradiance_ver2.dat",
+   "sha256": "270869df7761805c451c0be7927cb9d06f88745fa6beab55b1bf929f6f2110ed",
+   "url": "https://lasp.colorado.edu/lisird/resources/whi_ref_spectra/data/ref_solar_irradiance_whi-2008_ver2.dat"
+  },
+  "sun_file": "f19365593172ee2907ebff87cb8716969bed9bc8541f4e2ea837885c8ba7a114",
+  "references": {
+   "chemistry": "https://atct.anl.gov/Thermochemical%20Data/version%201.228/index.php",
+   "fractionation": "https://arxiv.org/abs/1411.7412",
+   "limits": "https://arxiv.org/abs/2402.06933",
+   "water_atmospheres": "https://arxiv.org/abs/1912.07027"
+  },
+  "mass_unit": "Atomic masses from ATcT v1.228 using H 1.007940 and O 15.99940 in the 18.01528 molecular mass, normalized to the lab molecule."
+ },
+ "prior_paths": "Relative to the research drive. For the three earlier freezing inputs only, omit v2/ in the local archive.",
+ "archive_sha256": {
+  "pin.py": "d057fa20ec37e987faf2b9a635d44babb3cadf077cf9aaa869c8b999ca97f8d6",
+  "core.py": "f6871e1b9f3b22337cc3ebafa1bec98046c9eaabe85cee89803dd393daa9391f",
+  "inputs.json": "441260dd0ffa988b66159a57d8eb4c757b7fb457ea86e596cc48938ca75be1df",
+  "run.sh": "5117cd274db49562ddfe18cfffb1d97201fec50cac1c2885989fe6236057ecef",
+  "reduce.py": "7bab819ef9f07e8b2023dc0cd7694ab5459fe121c01b95ccf73de07cf95c730d",
+  "draw.py": "836a472ac52d2d010dcb54daf570181d166a95aa157a24a64aec4dc32ce8b7b2",
+  "light.py": "b5ddbfe9b0d4b4e2c442cc67f5405768813e6f7c521d2149ea7a90089cab372e",
+  "light.sent": "11e6676902fb42f05c558428e4cb9a8dd483ed98952ee95f5ec82f11cce70a2a",
+  "light.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "light.start": "5746af837d808510db9599626a9de4eddbc26f04f0b6bf0c3dfa9a6fcf85f89c",
+  "light.end": "89a2099296313b3c65a5e89b8fe253c6b4f20fc43e642642eba4f9c6591e4d8e",
+  "light.resource": "5dde563c3059be218ecada97c080d45c16b163a27fbeca0e7ab30d2bf7134848",
+  "light.out": "970e3ce724ec022a17e57fbf053278ca0402672b8cb935ac03779bcc94aee581",
+  "light.log": "8c9900613ce2e6f041fb6940e25b74b4f98004a881d79fe6ab9c3608131d10db",
+  "light.json": "92f83c1d18ca46fd9ff05c6f3e29f3e239c672d3531c128a7c8f89b5ac892e43",
+  "source.py": "b4eae976e4c07535486ea215bf24069f2c657d012d5dd0cc0f173f170b8e8269",
+  "source.sent": "6e3d816ed3d940506171ffa0025e5bf178cd0be6147838a150853ddfd3f80093",
+  "source.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "source.start": "6f8c5ef112b1aa2d973101a79656ac895dd68066bbd80bcf388f32e2c4ce9cdd",
+  "source.end": "bd6d8f98a0481c8755a4f2320407b5337b63cb89cfcb22177bfcbaed2eda362d",
+  "source.resource": "10631f3da04625d37b6aa796dd6edb6fa1c7570a58b0b22eb7a786b7a1d2631c",
+  "source.out": "1bf0e654678b4b51fdeef8e0b8eb126471c35057865ed7f40b9737e312781a7c",
+  "source.log": "4b0701da5db220d0b0fe1c183dc8d737fa585b0fc834512d531bb22d29185301",
+  "source.json": "1b8a0b25da5ba723ec5e731727f5f2ee34ba5f912503214c1e3b76d135e50e0f",
+  "drag.py": "80c37a91eb53fe793bf645d84b402ae22643c52720a337613c3112805b351ef9",
+  "drag.sent": "77eb909d1772de6c4be4180a843061ab10d1c2aaec1bdd25b26f56fd49c3ec0a",
+  "drag.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "drag.start": "60ac4985c4ee8edff42724cd84df236a5b6a43a76cd64ada2715b32831dedd85",
+  "drag.end": "0cc494dd4e064adfc0a7d65e8e95b34d0003e3127a14dee8c6f2b2b2a5b3c0a3",
+  "drag.resource": "d7f467c480e81da2cf3ff1288dfea03cb8269ed2ed5d79ea5e2c77cb224f1336",
+  "drag.out": "9b709984b2971f41989cf2f20c8dc776c2bf4fa5ea97ee733bff66a1060073cc",
+  "drag.log": "8b1882b56a0976304670747cc6a8be9a1c952de3266703925d1f2ed5ec0d558b",
+  "drag.json": "990eeb0ed7240dbd7cea3a7542b2f7eff14b0101231e8905299fd3c3b3353068",
+  "extended.py": "35e8804f50c058e9aa54c53832b677491a47b2e327b6004c833b21de2a8824f9",
+  "extended.sent": "7b28700facb30199df42abd78755f22780baf43139ece709096649d653914de2",
+  "extended.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "extended.start": "bddf45cbc6dedb1d003b633e522b2d343abd06fdcd9bac0a6fced172b7e29cc6",
+  "extended.end": "496a030c2ba05904e6d786b906a2acd69d0a8a28e87e6a062770f0795c95f82d",
+  "extended.resource": "9baa3e0bb2733d5033030d5d4024a3e031e31a7db76a240bac5fe8631e849585",
+  "extended.out": "834ed126f881334717e96b1944702ea5a201e3da1f6fdc694370223eb8efc487",
+  "extended.log": "d5a42ab3d674f423a1d7d5428f8619607317e10e97149e696e0bdb607cea72ec",
+  "extended.json": "5a9081aa0b3d259bd9ea88613cf26e8d8d92dcc14401854b97bef4b0d43a9625"
+ },
+ "execution": {
+  "machine": "geekom",
+  "workers": 1,
+  "jobs": {
+   "light": {
+    "wall_s": 4.44,
+    "cpu_user_s": 4.36,
+    "cpu_system_s": 0.07,
+    "max_rss_KiB": 203060
+   },
+   "source": {
+    "wall_s": 1.23,
+    "cpu_user_s": 0.94,
+    "cpu_system_s": 0.29,
+    "max_rss_KiB": 143840
+   },
+   "drag": {
+    "wall_s": 0.33,
+    "cpu_user_s": 0.29,
+    "cpu_system_s": 0.03,
+    "max_rss_KiB": 90876
+   },
+   "extended": {
+    "wall_s": 2.74,
+    "cpu_user_s": 2.58,
+    "cpu_system_s": 0.16,
+    "max_rss_KiB": 187892
+   }
+  },
+  "wall_s": 8.74,
+  "versions": {
+   "python": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ]",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1"
+  }
+ },
+ "definitions": {
+  "target": "One initial water inventory per billion Julian years. Express all fluxes per unit ocean area. The H target is twice the water target in particles.",
+  "spectra": "Leiden extends to 206.64 nm. Cutoff and reported use Ranjan et al. from 192.1 nm, ending at 216.328 and 230.413 nm. Continued extrapolates the latter to the H + OH threshold. Each absorbed photon from 192.1 nm in these replacements counts as one neutral dissociation.",
+  "geometry": "Projected opaque disk required to intercept one photon per target molecule. Share at base uses the 0.01 Pa radius.",
+  "cold": "At lists the radius in ocean radii and overlying radial number column in molecules per m². Above keys are log10 of pressure in Pa. Gross ratio and frac count primary events divided by the water target. Power is in W/m² of ocean. Percentiles accumulate from outside in. Short is below 192.1 nm, long above 206.6 nm, hard above the energy for two H and one O.",
+  "products": "All denotes the whole column, upper above 0.01 Pa and middle above 1 Pa. Bands follow edges_nm. Counts are per target water molecule. First_H_share divides primary neutral H atoms by the H target, pairing the molecular and energetic atomic choices on the oxygen branch. Complete credits two hydrogen atoms to each primary event, including ionisation.",
+  "extended": "Lower is below the base and upper is from the base to sound speed in the imposed profile. Both sums the two with depletion in the wind. Intact keeps the full steam density throughout. Fractions refer to the same water target. n counts wind shells, k rays per limb interval, q cold layers per pressure decade, ng nodes per spectral interval and order points on the ocean disk.",
+  "drag": "The prescribed H rate is share times the H target. H_base is the atomic H number fraction. Oxygen fraction is the fraction of the oxygen accompanying the lost hydrogen in the original water which escapes. Efficiency for drag is the fraction of this H supply needed to begin entraining O at 400 K. Weight is the pressure equivalent of the retained oxygen at constant surface gravity.",
+  "energy": "Cold power counts absorbed radiation. Mechanical lift uses GM/R for all escaping mass. Split assumes two H atoms and one O atom at zero temperature per water vapour molecule. Energy terms are separate diagnostics.",
+  "units": "R in ocean radii. Gravitational parameter GM in m³/s². Particle masses m, mh and mo in kg for water, H and O. kb in J/K. Temperatures in K and pressures in Pa unless indicated. Counts and fractions use ratios, with 1 equal to 100%."
+ },
+ "reference": {
+  "g": 1.5000000000000002,
+  "radius_m": 2713935.3024537438,
+  "area": 92556909421932.55,
+  "m": 2.991507624607566e-26,
+  "mh": 1.6737237473672072e-27,
+  "mo": 2.6567628751341245e-26,
+  "kb": 1.380649e-23,
+  "GM": 11048167238857.041,
+  "seconds_per_Gyr": 3.15576e+16,
+  "original_water_kg": 6.621318933135789e+22,
+  "potential_J_kg": 4070902.953680616,
+  "surface_pa": 698.4358600895754,
+  "mass_fraction": 0.4,
+  "orbit_au": 1.0276103496231834,
+  "target_molecules_m2_s": 7.57777282788179e+17,
+  "H_atoms_m2_s": 1.515554565576358e+18
+ },
+ "cold": {
+  "n": 40,
+  "angle": 3,
+  "top": -10.0,
+  "cap": "ice",
+  "disk": 24,
+  "ng": 2,
+  "state": "long_mean",
+  "refined": true,
+  "r_top_R": 2.4189401771085057,
+  "top_k": 117.87195806274086,
+  "geometry_error": 1.3266268628076006e-07,
+  "at": {
+   "-8": {
+    "radius_R": 2.092555207192924,
+    "radial_m2": 1.0265137131048608e+18
+   },
+   "-7": {
+    "radius_R": 1.951036944337302,
+    "radial_m2": 9.018312032646193e+18
+   },
+   "-6": {
+    "radius_R": 1.8213264304470604,
+    "radial_m2": 7.860936926230272e+19
+   },
+   "-5": {
+    "radius_R": 1.7018549166910066,
+    "radial_m2": 6.858588781533144e+20
+   },
+   "-4": {
+    "radius_R": 1.5913010457680983,
+    "radial_m2": 5.992855083050166e+21
+   },
+   "-3": {
+    "radius_R": 1.488540377797457,
+    "radial_m2": 5.241924846625609e+22
+   },
+   "-2": {
+    "radius_R": 1.392605728514665,
+    "radial_m2": 4.587498629703327e+23
+   },
+   "-1": {
+    "radius_R": 1.3026553013192563,
+    "radial_m2": 4.0146241136675343e+24
+   },
+   "0": {
+    "radius_R": 1.217946291722297,
+    "radial_m2": 3.5110346504807422e+25
+   },
+   "1": {
+    "radius_R": 1.137812016702572,
+    "radial_m2": 3.0665904842536543e+26
+   },
+   "2": {
+    "radius_R": 1.061640674424855,
+    "radial_m2": 2.6728409835701063e+27
+   }
+  },
+  "results": {
+   "leiden": {
+    "gross_ratio": 0.10586946258754555,
+    "gross_w_m2": 0.08793890811638165,
+    "pressure_pa": {
+     "10": 8.99909732101533e-06,
+     "50": 0.015159083967292831,
+     "90": 0.35050675678535925
+    },
+    "integral_err": 2.0317081350640365e-14,
+    "short": 0.0449484946947308,
+    "long": 0.00017518003865939986,
+    "ion": 0.0006043613743338986,
+    "hard": 0.006456023401294822,
+    "above": {
+     "-2": {
+      "frac": 0.04849067775243411,
+      "power": 0.04468488014429854,
+      "short": 0.03971307183625621,
+      "long": 1.7023008722219713e-07,
+      "ion": 0.0006043613743334866,
+      "hard": 0.006456023302767829
+     },
+     "-1": {
+      "frac": 0.07959904738001837,
+      "power": 0.06839746548939969,
+      "short": 0.04471266942478032,
+      "long": 1.216313431264546e-06,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "0": {
+      "frac": 0.10179427844876372,
+      "power": 0.08495723784912261,
+      "short": 0.04494849439303695,
+      "long": 8.214502135522315e-06,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "1": {
+      "frac": 0.10544324958522132,
+      "power": 0.087628266746477,
+      "short": 0.0449484946947308,
+      "long": 4.603164750569583e-05,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "2": {
+      "frac": 0.1058313817577785,
+      "power": 0.08791116601674201,
+      "short": 0.0449484946947308,
+      "long": 0.0001387296668244435,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     }
+    }
+   },
+   "cutoff": {
+    "gross_ratio": 0.19199422703911825,
+    "gross_w_m2": 0.14874653753091122,
+    "pressure_pa": {
+     "10": 4.4606597722523806e-05,
+     "50": 8.765193214257708,
+     "90": 258.1178714582352
+    },
+    "integral_err": 1.8594459305631972e-11,
+    "short": 0.0449484946947308,
+    "long": 0.09579904776230425,
+    "ion": 0.0006043613743338986,
+    "hard": 0.006456023401294822,
+    "above": {
+     "-2": {
+      "frac": 0.04131585698570565,
+      "power": 0.039247675823485456,
+      "short": 0.03971307183625621,
+      "long": 3.895459584574984e-05,
+      "ion": 0.0006043613743334866,
+      "hard": 0.006456023302767829
+     },
+     "-1": {
+      "frac": 0.053016409080557436,
+      "power": 0.048348962673486366,
+      "short": 0.04471266942478032,
+      "long": 0.00028161969261683844,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "0": {
+      "frac": 0.0699761143720993,
+      "power": 0.06118135318417515,
+      "short": 0.04494849439303695,
+      "long": 0.001961008770328098,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "1": {
+      "frac": 0.09810731799105082,
+      "power": 0.08184969560123907,
+      "short": 0.0449484946947308,
+      "long": 0.012231348775367969,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "2": {
+      "frac": 0.14845072480201113,
+      "power": 0.11794778411961854,
+      "short": 0.0449484946947308,
+      "long": 0.052642243954784944,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     }
+    }
+   },
+   "reported": {
+    "gross_ratio": 0.18142503312146335,
+    "gross_w_m2": 0.1411067034412861,
+    "pressure_pa": {
+     "10": 3.625587612072855e-05,
+     "50": 7.97202647418081,
+     "90": 358.8735401485633
+    },
+    "integral_err": 3.4368063950296346e-12,
+    "short": 0.0449484946947308,
+    "long": 0.08523753243962157,
+    "ion": 0.0006043613743338986,
+    "hard": 0.006456023401294822,
+    "above": {
+     "-2": {
+      "frac": 0.04130071169043064,
+      "power": 0.039236874261403334,
+      "short": 0.03971307183625621,
+      "long": 2.396921009327642e-05,
+      "ion": 0.0006043613743334866,
+      "hard": 0.006456023302767829
+     },
+     "-1": {
+      "frac": 0.05290751599904744,
+      "power": 0.048271304127634695,
+      "short": 0.04471266942478032,
+      "long": 0.00017384793919246672,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "0": {
+      "frac": 0.06922715133214721,
+      "power": 0.060647296585572025,
+      "short": 0.04494849439303695,
+      "long": 0.0012192140031829315,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "1": {
+      "frac": 0.09361826982479109,
+      "power": 0.0786504792865187,
+      "short": 0.0449484946947308,
+      "long": 0.007774183738105408,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "2": {
+      "frac": 0.13239514319593307,
+      "power": 0.10652236333728654,
+      "short": 0.0449484946947308,
+      "long": 0.03661264683928568,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     }
+    }
+   },
+   "continued": {
+    "gross_ratio": 0.1814713931821992,
+    "gross_w_m2": 0.14113670948124057,
+    "pressure_pa": {
+     "10": 3.628830348699439e-05,
+     "50": 7.985996052598627,
+     "90": 359.0641061420183
+    },
+    "integral_err": 3.5014213750628187e-12,
+    "short": 0.0449484946947308,
+    "long": 0.08528389250035716,
+    "ion": 0.0006043613743338986,
+    "hard": 0.006456023401294822,
+    "above": {
+     "-2": {
+      "frac": 0.04130071515353711,
+      "power": 0.03923687650286499,
+      "short": 0.03971307183625621,
+      "long": 2.3972673199615983e-05,
+      "ion": 0.0006043613743334866,
+      "hard": 0.006456023302767829
+     },
+     "-1": {
+      "frac": 0.05290754174934046,
+      "power": 0.048271320794258235,
+      "short": 0.04471266942478032,
+      "long": 0.00017387368948539213,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "0": {
+      "frac": 0.06922734090544315,
+      "power": 0.06064741928500899,
+      "short": 0.04494849439303695,
+      "long": 0.001219403576478831,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "1": {
+      "frac": 0.09361964244805786,
+      "power": 0.07865136770315731,
+      "short": 0.0449484946947308,
+      "long": 0.007775556361372079,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     },
+     "2": {
+      "frac": 0.13240477484743066,
+      "power": 0.10652859732416041,
+      "short": 0.0449484946947308,
+      "long": 0.036622278490783214,
+      "ion": 0.0006043613743338986,
+      "hard": 0.006456023401294822
+     }
+    }
+   }
+  }
+ },
+ "geometry": [
+  {
+   "nm": 206.64,
+   "photons_m2_s": 1.4298433448746408e+17,
+   "required_radius_R": 4.604225197435859,
+   "share_at_base": 0.09148359868842554
+  },
+  {
+   "nm": 216.328,
+   "photons_m2_s": 3.940815224700924e+17,
+   "required_radius_R": 2.7733695967913534,
+   "share_at_base": 0.25213948074387466
+  },
+  {
+   "nm": 230.413,
+   "photons_m2_s": 1.0317090354279855e+18,
+   "required_radius_R": 1.7140448021323706,
+   "share_at_base": 0.6601034700664459
+  },
+  {
+   "nm": 243.03771456865715,
+   "photons_m2_s": 1.654539877124502e+18,
+   "required_radius_R": 1.3535121761220361,
+   "share_at_base": 1.0586003192267566
+  }
+ ],
+ "product_bands_nm": [
+  6.2,
+  192.1,
+  216.328,
+  230.413,
+  243.03771456865715
+ ],
+ "products": {
+  "leiden": {
+   "all": {
+    "total": 0.10586946258754341,
+    "bands": [
+     0.04494849469473085,
+     0.060920967892812455,
+     0.0,
+     0.0
+    ],
+    "power": 0.08793890811638007,
+    "hydroxyl": 0.10341249849270676,
+    "oxygen": 0.0018526027205027905,
+    "ions": 0.000604361374333887,
+    "energetic_O": 0.0016297135102201496,
+    "hard": 0.00645602340129448,
+    "first_H_per_target": [
+     0.10341249849270676,
+     0.10667192551314703
+    ],
+    "first_H_share": [
+     0.05170624924635338,
+     0.05333596275657351
+    ],
+    "first_H_kg_s": [
+     12139.67989605865,
+     12522.306766595962
+    ],
+    "complete_H_kg_s": 24856.209941996043,
+    "water_equiv_kg_s": 222132.06234688696
+   },
+   "upper": {
+    "total": 0.048490677752239544,
+    "bands": [
+     0.039713071836148785,
+     0.008777605916090801,
+     0.0,
+     0.0
+    ],
+    "power": 0.04468488014414399,
+    "hydroxyl": 0.046033713706666576,
+    "oxygen": 0.0018526026712394862,
+    "ions": 0.0006043613743334749,
+    "energetic_O": 0.0016297134609568461,
+    "hard": 0.006456023302767462,
+    "first_H_per_target": [
+     0.046033713706666576,
+     0.04929314062858027
+    ],
+    "first_H_share": [
+     0.023016856853333288,
+     0.024646570314290135
+    ],
+    "first_H_kg_s": [
+     5403.93624533839,
+     5786.563104309587
+    ],
+    "complete_H_kg_s": 11384.722628989308,
+    "water_equiv_kg_s": 101741.65420738266
+   },
+   "middle": {
+    "total": 0.10179427844861172,
+    "bands": [
+     0.044948494393035617,
+     0.05684578405557592,
+     0.0,
+     0.0
+    ],
+    "power": 0.08495723784898779,
+    "hydroxyl": 0.09933731435377505,
+    "oxygen": 0.0018526027205027907,
+    "ions": 0.000604361374333887,
+    "energetic_O": 0.0016297135102201496,
+    "hard": 0.006456023401294481,
+    "first_H_per_target": [
+     0.09933731435377505,
+     0.10259674137421536
+    ],
+    "first_H_share": [
+     0.04966865717688752,
+     0.05129837068710768
+    ],
+    "first_H_kg_s": [
+     11661.290613474826,
+     12043.917484012147
+    ],
+    "complete_H_kg_s": 23899.431376828405,
+    "water_equiv_kg_s": 213581.63585845844
+   }
+  },
+  "cutoff": {
+   "all": {
+    "total": 0.19199422704268826,
+    "bands": [
+     0.04494849469473085,
+     0.14704573234795737,
+     0.0,
+     0.0
+    ],
+    "power": 0.14874653753341702,
+    "hydroxyl": 0.18953726294785156,
+    "oxygen": 0.0018526027205027905,
+    "ions": 0.000604361374333887,
+    "energetic_O": 0.0016297135102201496,
+    "hard": 0.00645602340129448,
+    "first_H_per_target": [
+     0.18953726294785156,
+     0.19279668996829186
+    ],
+    "first_H_share": [
+     0.09476863147392578,
+     0.09639834498414593
+    ],
+    "first_H_kg_s": [
+     22249.938199919707,
+     22632.565070457025
+    ],
+    "complete_H_kg_s": 45076.72654971818,
+    "water_equiv_kg_s": 402836.4040898301
+   },
+   "upper": {
+    "total": 0.04131585698571557,
+    "bands": [
+     0.039713071836148785,
+     0.0016027851495669515,
+     0.0,
+     0.0
+    ],
+    "power": 0.03924767582349222,
+    "hydroxyl": 0.03885889294014261,
+    "oxygen": 0.0018526026712394862,
+    "ions": 0.0006043613743334749,
+    "energetic_O": 0.0016297134609568461,
+    "hard": 0.006456023302767462,
+    "first_H_per_target": [
+     0.03885889294014261,
+     0.042118319862056296
+    ],
+    "first_H_share": [
+     0.019429446470071304,
+     0.021059159931028148
+    ],
+    "first_H_kg_s": [
+     4561.678020397254,
+     4944.30487936845
+    ],
+    "complete_H_kg_s": 9700.206179107035,
+    "water_equiv_kg_s": 86687.6651260707
+   },
+   "middle": {
+    "total": 0.06997611437238016,
+    "bands": [
+     0.044948494393035617,
+     0.025027619979344613,
+     0.0,
+     0.0
+    ],
+    "power": 0.061181353184379894,
+    "hydroxyl": 0.06751915027754347,
+    "oxygen": 0.0018526027205027907,
+    "ions": 0.000604361374333887,
+    "energetic_O": 0.0016297135102201496,
+    "hard": 0.006456023401294481,
+    "first_H_per_target": [
+     0.06751915027754347,
+     0.07077857729798377
+    ],
+    "first_H_share": [
+     0.03375957513877174,
+     0.035389288648991886
+    ],
+    "first_H_kg_s": [
+     7926.129657152269,
+     8308.756527689586
+    ],
+    "complete_H_kg_s": 16429.109464183286,
+    "water_equiv_kg_s": 146821.73896656142
+   }
+  },
+  "reported": {
+   "all": {
+    "total": 0.18142503312208683,
+    "bands": [
+     0.04494849469473085,
+     0.12501903892311517,
+     0.011457499504240881,
+     0.0
+    ],
+    "power": 0.14110670344173626,
+    "hydroxyl": 0.17896806902725015,
+    "oxygen": 0.0018526027205027905,
+    "ions": 0.000604361374333887,
+    "energetic_O": 0.0016297135102201496,
+    "hard": 0.00645602340129448,
+    "first_H_per_target": [
+     0.17896806902725015,
+     0.18222749604769042
+    ],
+    "first_H_share": [
+     0.08948403451362508,
+     0.09111374802384521
+    ],
+    "first_H_kg_s": [
+     21009.211664678718,
+     21391.83853521603
+    ],
+    "complete_H_kg_s": 42595.27347923618,
+    "water_equiv_kg_s": 380660.4452670864
+   },
+   "upper": {
+    "total": 0.041300711690437454,
+    "bands": [
+     0.039713071836148785,
+     0.00158668591095934,
+     9.539433292807264e-07,
+     0.0
+    ],
+    "power": 0.039236874261408095,
+    "hydroxyl": 0.03884374764486449,
+    "oxygen": 0.0018526026712394862,
+    "ions": 0.0006043613743334749,
+    "energetic_O": 0.0016297134609568461,
+    "hard": 0.006456023302767462,
+    "first_H_per_target": [
+     0.03884374764486449,
+     0.04210317456677819
+    ],
+    "first_H_share": [
+     0.019421873822432247,
+     0.021051587283389094
+    ],
+    "first_H_kg_s": [
+     4559.900101487186,
+     4942.526960458382
+    ],
+    "complete_H_kg_s": 9696.6503412869,
+    "water_equiv_kg_s": 86655.88773160063
+   },
+   "middle": {
+    "total": 0.06922715133233483,
+    "bands": [
+     0.044948494393035617,
+     0.024226880179886785,
+     5.1776759412217044e-05,
+     0.0
+    ],
+    "power": 0.06064729658571047,
+    "hydroxyl": 0.06677018723749815,
+    "oxygen": 0.0018526027205027907,
+    "ions": 0.000604361374333887,
+    "energetic_O": 0.0016297135102201496,
+    "hard": 0.006456023401294481,
+    "first_H_per_target": [
+     0.06677018723749815,
+     0.07002961425793845
+    ],
+    "first_H_share": [
+     0.03338509361874908,
+     0.035014807128969226
+    ],
+    "first_H_kg_s": [
+     7838.208257972744,
+     8220.835128510062
+    ],
+    "complete_H_kg_s": 16253.266665824232,
+    "water_equiv_kg_s": 145250.2876656795
+   }
+  },
+  "continued": {
+   "all": {
+    "total": 0.18147139318283462,
+    "bands": [
+     0.04494849469473085,
+     0.12501903892311517,
+     0.011457499504240881,
+     4.6360060747929754e-05
+    ],
+    "power": 0.14113670948169857,
+    "hydroxyl": 0.17901442908799794,
+    "oxygen": 0.0018526027205027905,
+    "ions": 0.000604361374333887,
+    "energetic_O": 0.0016297135102201496,
+    "hard": 0.00645602340129448,
+    "first_H_per_target": [
+     0.17901442908799794,
+     0.1822738561084382
+    ],
+    "first_H_share": [
+     0.08950721454399897,
+     0.0911369280542191
+    ],
+    "first_H_kg_s": [
+     21014.653911076814,
+     21397.28078161413
+    ],
+    "complete_H_kg_s": 42606.15797203238,
+    "water_equiv_kg_s": 380757.71652598144
+   },
+   "upper": {
+    "total": 0.04130071515354383,
+    "bands": [
+     0.039713071836148785,
+     0.00158668591095934,
+     9.539433292807264e-07,
+     3.4631063641765714e-09
+    ],
+    "power": 0.039236876502869736,
+    "hydroxyl": 0.038843751107970864,
+    "oxygen": 0.0018526026712394862,
+    "ions": 0.0006043613743334749,
+    "energetic_O": 0.0016297134609568461,
+    "hard": 0.006456023302767462,
+    "first_H_per_target": [
+     0.038843751107970864,
+     0.04210317802988456
+    ],
+    "first_H_share": [
+     0.019421875553985432,
+     0.02105158901494228
+    ],
+    "first_H_kg_s": [
+     4559.900508024146,
+     4942.527366995342
+    ],
+    "complete_H_kg_s": 9696.651154360821,
+    "water_equiv_kg_s": 86655.8949977843
+   },
+   "middle": {
+    "total": 0.06922734090563078,
+    "bands": [
+     0.044948494393035617,
+     0.024226880179886785,
+     5.1776759412217044e-05,
+     1.8957329597779626e-07
+    ],
+    "power": 0.06064741928514748,
+    "hydroxyl": 0.06677037681079408,
+    "oxygen": 0.0018526027205027907,
+    "ions": 0.000604361374333887,
+    "energetic_O": 0.0016297135102201496,
+    "hard": 0.006456023401294481,
+    "first_H_per_target": [
+     0.06677037681079408,
+     0.07002980383123437
+    ],
+    "first_H_share": [
+     0.03338518840539704,
+     0.03501490191561719
+    ],
+    "first_H_kg_s": [
+     7838.230512140885,
+     8220.857382678203
+    ],
+    "complete_H_kg_s": 16253.311174160523,
+    "water_equiv_kg_s": 145250.68542256017
+   }
+  }
+ },
+ "OH_exposed_s": 127363.9604706064,
+ "reaction_thresholds_eV": [
+  5.10143862458743,
+  5.034319614293476,
+  9.51238887613536
+ ],
+ "extended": [
+  {
+   "base_pa": 0.01,
+   "base_R": 1.392605728514665,
+   "sonic_R": 8.828359992721701,
+   "wind_K": 499.5598782417501,
+   "n": 192,
+   "k": 3,
+   "q": 40,
+   "ng": 2,
+   "order": 24,
+   "tests": {
+    "cutoff": {
+     "upper": 0.3016975359304829,
+     "lower": 0.150449940122856,
+     "both": 0.4521474760533389,
+     "survival": 0.6983024640704794,
+     "intact": 0.4774714647782438,
+     "intact_upper": 0.32704873307996307,
+     "intact_lower": 0.15042273169828074,
+     "iterations": 11,
+     "closure": 9.622302954426232e-13,
+     "check": 1.2634338020234281e-13
+    },
+    "reported": {
+     "upper": 0.30167788591924805,
+     "lower": 0.1398962657564579,
+     "both": 0.4415741516757059,
+     "survival": 0.6983221140817137,
+     "intact": 0.4668948905730441,
+     "intact_upper": 0.327025763864614,
+     "intact_lower": 0.1398691267084301,
+     "iterations": 11,
+     "closure": 9.617862062327731e-13,
+     "check": 2.8208546609675977e-12
+    }
+   }
+  },
+  {
+   "base_pa": 0.1,
+   "base_R": 1.3026553013192563,
+   "sonic_R": 9.953124134060841,
+   "wind_K": 443.10654460199174,
+   "n": 192,
+   "k": 3,
+   "q": 40,
+   "ng": 2,
+   "order": 24,
+   "tests": {
+    "cutoff": {
+     "upper": 0.3789775304238417,
+     "lower": 0.13884542276897507,
+     "both": 0.5178229531928168,
+     "survival": 0.6210224695775716,
+     "intact": 0.5605298780705771,
+     "intact_upper": 0.4217156384207098,
+     "intact_lower": 0.13881423964986725,
+     "iterations": 12,
+     "closure": 1.413258399196593e-12,
+     "check": 8.110179194886769e-14
+    },
+    "reported": {
+     "upper": 0.3788592963950391,
+     "lower": 0.12838685679484146,
+     "both": 0.5072461531898806,
+     "survival": 0.6211407036063714,
+     "intact": 0.5499270478630051,
+     "intact_upper": 0.42157080913018585,
+     "intact_lower": 0.12835623873281923,
+     "iterations": 12,
+     "closure": 1.4105383527862614e-12,
+     "check": 3.026079387069558e-12
+    }
+   }
+  },
+  {
+   "base_pa": 1.0,
+   "base_R": 1.217946291722297,
+   "sonic_R": 10.837737015111802,
+   "wind_K": 406.9386844217399,
+   "n": 192,
+   "k": 3,
+   "q": 40,
+   "ng": 2,
+   "order": 24,
+   "tests": {
+    "cutoff": {
+     "upper": 0.4492180045921733,
+     "lower": 0.12190926376095582,
+     "both": 0.5711272683531291,
+     "survival": 0.5507819954197292,
+     "intact": 0.6347225187812189,
+     "intact_upper": 0.512883919711504,
+     "intact_lower": 0.12183859906971478,
+     "iterations": 12,
+     "closure": 1.1902479002401378e-11,
+     "check": 1.6202594821379535e-12
+    },
+    "reported": {
+     "upper": 0.4484946800244138,
+     "lower": 0.11209227469880485,
+     "both": 0.5605869547232186,
+     "survival": 0.5515053199873661,
+     "intact": 0.6239776850780631,
+     "intact_upper": 0.5119497291203855,
+     "intact_lower": 0.11202795595767752,
+     "iterations": 12,
+     "closure": 1.177985486933153e-11,
+     "check": 4.73632244535338e-12
+    }
+   }
+  }
+ ],
+ "oxygen": {
+  "target": {
+   "base": {
+    "T_K": 400.0,
+    "b_scale": 1.0,
+    "H_base": 0.6666666666666666,
+    "share": 1.0,
+    "H_flux_m2_s": 1.515554565576358e+18,
+    "O_flux_m2_s": 7.481010571034222e+17,
+    "threshold_m2_s": 1.935245136951383e+16,
+    "threshold_share": 0.0127692211214805,
+    "crossover_mh": 1165.7825138750038,
+    "check": 8.445753317454607e-17,
+    "oxygen_fraction": 0.9872307788785197,
+    "water_equiv_kg_s": 2098169.357978992,
+    "H_kg_s": 234781.67674122695,
+    "O_kg_s": 1839593.6719009979,
+    "excess_O_kg_s": 23794.0093367674,
+    "weight_bar_Myr": 0.12168975288862227,
+    "years_to_vapour_equiv": 57394.79648124732,
+    "lift_w_m2": 0.09123663253851948,
+    "split_w_m2": 1.1548925282953486
+   },
+   "efficiency_for_drag": 0.0127692211214805,
+   "thermal": [
+    {
+     "T_K": 200.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 1.0,
+     "threshold_share": 0.01518524861070763,
+     "oxygen_fraction": 0.9848147513892924
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 1.0,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.9872307788785197
+    },
+    {
+     "T_K": 800.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 1.0,
+     "threshold_share": 0.010737592266634968,
+     "oxygen_fraction": 0.9892624077333653
+    },
+    {
+     "T_K": 1500.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 1.0,
+     "threshold_share": 0.009176067311027615,
+     "oxygen_fraction": 0.9908239326889725
+    }
+   ],
+   "enriched": [
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.9,
+     "share": 1.0,
+     "threshold_share": 0.017238448513998677,
+     "oxygen_fraction": 0.218391455885778
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.99,
+     "share": 1.0,
+     "threshold_share": 0.01896229336539854,
+     "oxygen_fraction": 0.019818943568375803
+    }
+   ],
+   "diffusion": [
+    {
+     "T_K": 400.0,
+     "b_scale": 0.5,
+     "H_base": 0.6666666666666666,
+     "share": 1.0,
+     "threshold_share": 0.00638461056074025,
+     "oxygen_fraction": 0.9936153894392599
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 2.0,
+     "H_base": 0.6666666666666666,
+     "share": 1.0,
+     "threshold_share": 0.025538442242961,
+     "oxygen_fraction": 0.9744615577570391
+    }
+   ],
+   "less": [
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.05,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.7446155775703902
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.1,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.8723077887851953
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.25,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.9489231155140782
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.5,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.9744615577570391
+    }
+   ]
+  },
+  "cutoff_all": {
+   "base": {
+    "T_K": 400.0,
+    "b_scale": 1.0,
+    "H_base": 0.6666666666666666,
+    "share": 0.19199422704268826,
+    "H_flux_m2_s": 2.9097772735885005e+17,
+    "O_flux_m2_s": 1.3581263799466814e+17,
+    "threshold_m2_s": 1.935245136951383e+16,
+    "threshold_share": 0.0127692211214805,
+    "crossover_mh": 224.63151842427072,
+    "check": 1.0997405296432124e-16,
+    "oxygen_fraction": 0.9334916402531138,
+    "water_equiv_kg_s": 402836.40408983006,
+    "H_kg_s": 45076.72654971817,
+    "O_kg_s": 333965.6682033442,
+    "excess_O_kg_s": 23794.00933676776,
+    "weight_bar_Myr": 0.12168975288862409,
+    "years_to_vapour_equiv": 57394.79648124646,
+    "lift_w_m2": 0.01667130864683746,
+    "split_w_m2": 0.22173269828744144
+   },
+   "efficiency_for_drag": 0.06650835974688642,
+   "thermal": [
+    {
+     "T_K": 200.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.19199422704268826,
+     "threshold_share": 0.01518524861070763,
+     "oxygen_fraction": 0.9209077853818424
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.19199422704268826,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.9334916402531138
+    },
+    {
+     "T_K": 800.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.19199422704268826,
+     "threshold_share": 0.010737592266634968,
+     "oxygen_fraction": 0.944073358704439
+    },
+    {
+     "T_K": 1500.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.19199422704268826,
+     "threshold_share": 0.009176067311027615,
+     "oxygen_fraction": 0.9522065457260476
+    }
+   ],
+   "enriched": [
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.9,
+     "share": 0.19199422704268826,
+     "threshold_share": 0.017238448513998677,
+     "oxygen_fraction": 0.20226971429815624
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.99,
+     "share": 0.19199422704268826,
+     "threshold_share": 0.01896229336539854,
+     "oxygen_fraction": 0.018206769409613625
+    }
+   ],
+   "diffusion": [
+    {
+     "T_K": 400.0,
+     "b_scale": 0.5,
+     "H_base": 0.6666666666666666,
+     "share": 0.19199422704268826,
+     "threshold_share": 0.00638461056074025,
+     "oxygen_fraction": 0.966745820126557
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 2.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.19199422704268826,
+     "threshold_share": 0.025538442242961,
+     "oxygen_fraction": 0.8669832805062274
+    }
+   ],
+   "less": [
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.009599711352134414,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.0
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.019199422704268828,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.3349164025311359
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.047998556760672065,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.7339665610124545
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.09599711352134413,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.8669832805062274
+    }
+   ]
+  },
+  "cutoff_upper": {
+   "base": {
+    "T_K": 400.0,
+    "b_scale": 1.0,
+    "H_base": 0.6666666666666666,
+    "share": 0.04131585698571557,
+    "H_flux_m2_s": 6.261643568540109e+16,
+    "O_flux_m2_s": 2.163199215794363e+16,
+    "threshold_m2_s": 1.935245136951383e+16,
+    "threshold_share": 0.0127692211214805,
+    "crossover_mh": 49.123987762721924,
+    "check": 1.2776198313480795e-16,
+    "oxygen_fraction": 0.690936554313873,
+    "water_equiv_kg_s": 86687.6651260707,
+    "H_kg_s": 9700.206179107037,
+    "O_kg_s": 53193.44961019583,
+    "excess_O_kg_s": 23794.00933676784,
+    "weight_bar_Myr": 0.12168975288862452,
+    "years_to_vapour_equiv": 57394.79648124626,
+    "lift_w_m2": 0.002766232912480702,
+    "split_w_m2": 0.04771537453292209
+   },
+   "efficiency_for_drag": 0.30906344568612715,
+   "thermal": [
+    {
+     "T_K": 200.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.04131585698571557,
+     "threshold_share": 0.01518524861070763,
+     "oxygen_fraction": 0.6324595514028007
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.04131585698571557,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.690936554313873
+    },
+    {
+     "T_K": 800.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.04131585698571557,
+     "threshold_share": 0.010737592266634968,
+     "oxygen_fraction": 0.7401096564365748
+    },
+    {
+     "T_K": 1500.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.04131585698571557,
+     "threshold_share": 0.009176067311027615,
+     "oxygen_fraction": 0.7779044662149907
+    }
+   ],
+   "enriched": [
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.9,
+     "share": 0.04131585698571557,
+     "threshold_share": 0.017238448513998677,
+     "oxygen_fraction": 0.12950318851638404
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.99,
+     "share": 0.04131585698571557,
+     "threshold_share": 0.01896229336539854,
+     "oxygen_fraction": 0.010930116831436399
+    }
+   ],
+   "diffusion": [
+    {
+     "T_K": 400.0,
+     "b_scale": 0.5,
+     "H_base": 0.6666666666666666,
+     "share": 0.04131585698571557,
+     "threshold_share": 0.00638461056074025,
+     "oxygen_fraction": 0.8454682771569366
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 2.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.04131585698571557,
+     "threshold_share": 0.025538442242961,
+     "oxygen_fraction": 0.3818731086277458
+    }
+   ],
+   "less": [
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.0020657928492857787,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.0
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.0041315856985715575,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.0
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.010328964246428892,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.0
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.020657928492857785,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.3818731086277458
+    }
+   ]
+  },
+  "reported_all": {
+   "base": {
+    "T_K": 400.0,
+    "b_scale": 1.0,
+    "H_base": 0.6666666666666666,
+    "share": 0.18142503312208683,
+    "H_flux_m2_s": 2.7495953725802064e+17,
+    "O_flux_m2_s": 1.2780354294425344e+17,
+    "threshold_m2_s": 1.935245136951383e+16,
+    "threshold_share": 0.0127692211214805,
+    "crossover_mh": 212.32070615980015,
+    "check": 5.819038015395582e-17,
+    "oxygen_fraction": 0.9296170936185657,
+    "water_equiv_kg_s": 380660.4452670863,
+    "H_kg_s": 42595.27347923618,
+    "O_kg_s": 314271.1624510824,
+    "excess_O_kg_s": 23794.00933676776,
+    "weight_bar_Myr": 0.12168975288862409,
+    "years_to_vapour_equiv": 57394.79648124646,
+    "lift_w_m2": 0.015695950061119433,
+    "split_w_m2": 0.2095264151984342
+   },
+   "efficiency_for_drag": 0.07038290638143456,
+   "thermal": [
+    {
+     "T_K": 200.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.18142503312208683,
+     "threshold_share": 0.01518524861070763,
+     "oxygen_fraction": 0.9163001469566279
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.18142503312208683,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.9296170936185657
+    },
+    {
+     "T_K": 800.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.18142503312208683,
+     "threshold_share": 0.010737592266634968,
+     "oxygen_fraction": 0.940815266328714
+    },
+    {
+     "T_K": 1500.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.18142503312208683,
+     "threshold_share": 0.009176067311027615,
+     "oxygen_fraction": 0.9494222646504757
+    }
+   ],
+   "enriched": [
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.9,
+     "share": 0.18142503312208683,
+     "threshold_share": 0.017238448513998677,
+     "oxygen_fraction": 0.2011073503077918
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.99,
+     "share": 0.18142503312208683,
+     "threshold_share": 0.01896229336539854,
+     "oxygen_fraction": 0.01809053301057718
+    }
+   ],
+   "diffusion": [
+    {
+     "T_K": 400.0,
+     "b_scale": 0.5,
+     "H_base": 0.6666666666666666,
+     "share": 0.18142503312208683,
+     "threshold_share": 0.00638461056074025,
+     "oxygen_fraction": 0.964808546809283
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 2.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.18142503312208683,
+     "threshold_share": 0.025538442242961,
+     "oxygen_fraction": 0.8592341872371311
+    }
+   ],
+   "less": [
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.009071251656104342,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.0
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.018142503312208683,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.29617093618565454
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.04535625828052171,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.7184683744742619
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.09071251656104341,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.8592341872371311
+    }
+   ]
+  },
+  "reported_upper": {
+   "base": {
+    "T_K": 400.0,
+    "b_scale": 1.0,
+    "H_base": 0.6666666666666666,
+    "share": 0.041300711690437454,
+    "H_flux_m2_s": 6.259348216399534e+16,
+    "O_flux_m2_s": 2.162051539724076e+16,
+    "threshold_m2_s": 1.935245136951383e+16,
+    "threshold_share": 0.0127692211214805,
+    "crossover_mh": 49.10634678761451,
+    "check": 6.390441722861772e-17,
+    "oxygen_fraction": 0.6908232183215135,
+    "water_equiv_kg_s": 86655.88773160061,
+    "H_kg_s": 9696.650341286899,
+    "O_kg_s": 53165.228053545885,
+    "excess_O_kg_s": 23794.00933676784,
+    "weight_bar_Myr": 0.12168975288862452,
+    "years_to_vapour_equiv": 57394.79648124626,
+    "lift_w_m2": 0.0027648352568133243,
+    "split_w_m2": 0.04769788334456658
+   },
+   "efficiency_for_drag": 0.3091767816784866,
+   "thermal": [
+    {
+     "T_K": 200.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.041300711690437454,
+     "threshold_share": 0.01518524861070763,
+     "oxygen_fraction": 0.632324771434301
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.041300711690437454,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.6908232183215135
+    },
+    {
+     "T_K": 800.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.041300711690437454,
+     "threshold_share": 0.010737592266634968,
+     "oxygen_fraction": 0.7400143526068805
+    },
+    {
+     "T_K": 1500.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.041300711690437454,
+     "threshold_share": 0.009176067311027615,
+     "oxygen_fraction": 0.7778230220388143
+    }
+   ],
+   "enriched": [
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.9,
+     "share": 0.041300711690437454,
+     "threshold_share": 0.017238448513998677,
+     "oxygen_fraction": 0.1294691877186762
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.99,
+     "share": 0.041300711690437454,
+     "threshold_share": 0.01896229336539854,
+     "oxygen_fraction": 0.010926716751665616
+    }
+   ],
+   "diffusion": [
+    {
+     "T_K": 400.0,
+     "b_scale": 0.5,
+     "H_base": 0.6666666666666666,
+     "share": 0.041300711690437454,
+     "threshold_share": 0.00638461056074025,
+     "oxygen_fraction": 0.8454116091607569
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 2.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.041300711690437454,
+     "threshold_share": 0.025538442242961,
+     "oxygen_fraction": 0.3816464366430269
+    }
+   ],
+   "less": [
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.002065035584521873,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.0
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.004130071169043746,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.0
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.010325177922609364,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.0
+    },
+    {
+     "T_K": 400.0,
+     "b_scale": 1.0,
+     "H_base": 0.6666666666666666,
+     "share": 0.020650355845218727,
+     "threshold_share": 0.0127692211214805,
+     "oxygen_fraction": 0.3816464366430269
+    }
+   ]
+  }
+ },
+ "controls": {
+  "cold": {
+   "coarse": {
+    "n": 20,
+    "angle": 2,
+    "top": -10.0,
+    "cap": "ice",
+    "disk": 24,
+    "ng": 2,
+    "state": "long_mean",
+    "refined": true,
+    "r_top_R": 2.4189401771229724,
+    "top_k": 117.87195806274086,
+    "geometry_error": 2.642683635523113e-05,
+    "fractions": {
+     "leiden": {
+      "all": 0.10587596283688956,
+      "above_001Pa": 0.048494153773414615
+     },
+     "cutoff": {
+      "all": 0.19200703638303557,
+      "above_001Pa": 0.041318671530084575
+     },
+     "reported": {
+      "all": 0.18143947799172874,
+      "above_001Pa": 0.041303524849773385
+     },
+     "continued": {
+      "all": 0.1814858496806469,
+      "above_001Pa": 0.041303528313249314
+     }
+    }
+   },
+   "fine": {
+    "n": 60,
+    "angle": 4,
+    "top": -10.0,
+    "cap": "ice",
+    "disk": 48,
+    "ng": 2,
+    "state": "long_mean",
+    "refined": true,
+    "r_top_R": 2.4189401771077317,
+    "top_k": 117.87195806274086,
+    "geometry_error": 3.679083704355435e-10,
+    "fractions": {
+     "leiden": {
+      "all": 0.10586849498043331,
+      "above_001Pa": 0.04849013765044231
+     },
+     "cutoff": {
+      "all": 0.19199231527525706,
+      "above_001Pa": 0.04131543066031971
+     },
+     "reported": {
+      "all": 0.18142288950026333,
+      "above_001Pa": 0.04130028562143415
+     },
+     "continued": {
+      "all": 0.1814692477793677,
+      "above_001Pa": 0.04130028908447513
+     }
+    }
+   },
+   "spectrum": {
+    "n": 40,
+    "angle": 3,
+    "top": -10.0,
+    "cap": "ice",
+    "disk": 24,
+    "ng": 4,
+    "state": "long_mean",
+    "refined": true,
+    "r_top_R": 2.4189401771085057,
+    "top_k": 117.87195806274086,
+    "geometry_error": 1.3266268628076006e-07,
+    "fractions": {
+     "leiden": {
+      "all": 0.10586476471547848,
+      "above_001Pa": 0.04849067608620708
+     },
+     "cutoff": {
+      "all": 0.19199245451357375,
+      "above_001Pa": 0.04131585543627291
+     },
+     "reported": {
+      "all": 0.1814250315903288,
+      "above_001Pa": 0.04130071014827821
+     },
+     "continued": {
+      "all": 0.18147139165109605,
+      "above_001Pa": 0.04130071361138462
+     }
+    }
+   },
+   "short": {
+    "n": 40,
+    "angle": 3,
+    "top": -8.0,
+    "cap": "ice",
+    "disk": 24,
+    "ng": 2,
+    "state": "long_mean",
+    "refined": true,
+    "r_top_R": 2.092555207192924,
+    "top_k": 129.49308176754462,
+    "geometry_error": 1.3266268650280466e-07,
+    "fractions": {
+     "leiden": {
+      "all": 0.1058285475363615,
+      "above_001Pa": 0.048449748539383664
+     },
+     "cutoff": {
+      "all": 0.19195336370696955,
+      "above_001Pa": 0.041274986271972444
+     },
+     "reported": {
+      "all": 0.1813841698706178,
+      "above_001Pa": 0.041259841066391814
+     },
+     "continued": {
+      "all": 0.18143052993133407,
+      "above_001Pa": 0.04125984452947906
+     }
+    }
+   },
+   "truncated": {
+    "n": 40,
+    "angle": 3,
+    "top": -6.0,
+    "cap": "ice",
+    "disk": 24,
+    "ng": 2,
+    "state": "long_mean",
+    "refined": true,
+    "r_top_R": 1.8213264304470604,
+    "top_k": 143.60161579146478,
+    "geometry_error": 1.326626881681392e-07,
+    "fractions": {
+     "leiden": {
+      "all": 0.10481288475537101,
+      "above_001Pa": 0.04743296392081932
+     },
+     "cutoff": {
+      "all": 0.19094024296118428,
+      "above_001Pa": 0.04026128306020212
+     },
+     "reported": {
+      "all": 0.1803710534246225,
+      "above_001Pa": 0.040246142809791156
+     },
+     "continued": {
+      "all": 0.18041741348426457,
+      "above_001Pa": 0.04024614627180387
+     }
+    }
+   },
+   "isothermal": {
+    "n": 40,
+    "angle": 3,
+    "top": -10.0,
+    "cap": "cold",
+    "disk": 24,
+    "ng": 2,
+    "state": "long_mean",
+    "refined": true,
+    "r_top_R": 2.9830870561859855,
+    "top_k": 183.32697606187654,
+    "geometry_error": 1.3266297893554935e-07,
+    "fractions": {
+     "leiden": {
+      "all": 0.10826346318631243,
+      "above_001Pa": 0.05089005200606797
+     },
+     "cutoff": {
+      "all": 0.1943261445269792,
+      "above_001Pa": 0.04365123678606909
+     },
+     "reported": {
+      "all": 0.18375687189479922,
+      "above_001Pa": 0.04363600673079813
+     },
+     "continued": {
+      "all": 0.18380323197345838,
+      "above_001Pa": 0.043636010211828634
+     }
+    }
+   },
+   "warm": {
+    "n": 40,
+    "angle": 3,
+    "top": -8.0,
+    "cap": "250",
+    "disk": 24,
+    "ng": 2,
+    "state": "long_mean",
+    "refined": true,
+    "r_top_R": 3.0627085967236143,
+    "top_k": 250.0,
+    "geometry_error": 1.3266576870396563e-07,
+    "fractions": {
+     "leiden": {
+      "all": 0.11999094790400792,
+      "above_001Pa": 0.06265540696440602
+     },
+     "cutoff": {
+      "all": 0.20534615258014302,
+      "above_001Pa": 0.054702234881872355
+     },
+     "reported": {
+      "all": 0.1947759399603511,
+      "above_001Pa": 0.05468599231117473
+     },
+     "continued": {
+      "all": 0.19482230025293062,
+      "above_001Pa": 0.05468599600613173
+     }
+    }
+   },
+   "grid": {
+    "n": 40,
+    "angle": 3,
+    "top": -10.0,
+    "cap": "ice",
+    "disk": 24,
+    "ng": 2,
+    "state": "long_mean",
+    "refined": false,
+    "r_top_R": 2.4189758050348047,
+    "top_k": 117.87195806274086,
+    "geometry_error": 1.3264946663316124e-07,
+    "fractions": {
+     "leiden": {
+      "all": 0.10587150417613644,
+      "above_001Pa": 0.04849191536979249
+     },
+     "cutoff": {
+      "all": 0.1919970975638387,
+      "above_001Pa": 0.04131685459499303
+     },
+     "reported": {
+      "all": 0.18142796273447084,
+      "above_001Pa": 0.041301708736100874
+     },
+     "continued": {
+      "all": 0.18147432389369877,
+      "above_001Pa": 0.0413017121993407
+     }
+    }
+   },
+   "quiet": {
+    "n": 40,
+    "angle": 3,
+    "top": -10.0,
+    "cap": "ice",
+    "disk": 24,
+    "ng": 2,
+    "state": "quiet",
+    "refined": true,
+    "r_top_R": 2.4189401771085057,
+    "top_k": 117.87195806274086,
+    "geometry_error": 1.3266268628076006e-07,
+    "fractions": {
+     "cutoff": {
+      "all": 0.19006891992046435,
+      "above_001Pa": 0.03939054988495764
+     },
+     "reported": {
+      "all": 0.17949972600280997,
+      "above_001Pa": 0.039375404589682625
+     }
+    }
+   },
+   "maximum": {
+    "n": 40,
+    "angle": 3,
+    "top": -10.0,
+    "cap": "ice",
+    "disk": 24,
+    "ng": 2,
+    "state": "solar_maximum",
+    "refined": true,
+    "r_top_R": 2.4189401771085057,
+    "top_k": 117.87195806274086,
+    "geometry_error": 1.3266268628076006e-07,
+    "fractions": {
+     "cutoff": {
+      "all": 0.19423297719078914,
+      "above_001Pa": 0.04355460711647884
+     },
+     "reported": {
+      "all": 0.18366378327313465,
+      "above_001Pa": 0.043539461821203794
+     }
+    }
+   }
+  },
+  "errors": {
+   "replay_relative": 0.0,
+   "cold_spectral_relative": 1.878497357665765e-11,
+   "cold_main_share_change": 0.0,
+   "cold_coarse_share_change": 1.445649844769581e-05,
+   "cold_fine_share_change": 2.1454028314993323e-06,
+   "cold_spectrum_share_change": 4.697872067069286e-06,
+   "cold_short_share_change": 4.091505118404559e-05,
+   "cold_truncated_share_change": 0.0010565778321745406,
+   "cold_isothermal_share_change": 0.0023940005987668767,
+   "cold_warm_share_change": 0.014121485316462373,
+   "cold_grid_share_change": 2.930711499565808e-06,
+   "cold_quiet_share_change": 0.0019253071186539072,
+   "cold_maximum_share_change": 0.002238750151671298,
+   "cold_product_count_difference": 4.697872069192588e-06,
+   "cold_H_difference": 2.3552766431830796e-06,
+   "oxygen_flux_check": 1.8184493798111193e-16,
+   "extended_closure": 1.1960432644286811e-11,
+   "extended_integral": 4.791167462769863e-12,
+   "extended_coarse_change": 0.00016912448337336183,
+   "extended_main_change": 0.0,
+   "extended_fine_change": 2.6089115769623028e-05
+  },
+  "earlier_drag_threshold_share": 0.012769221121480493
+ }
+}
