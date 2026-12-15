@@ -74,6 +74,14 @@ the adjustment separately. The [energy budget](wave_energy.md#measuring-each-tra
 distinguishes gas pushed below the surface, spray lifted above
 it and the power that stirs the water.
 
+For the [archived Near-side Sea waves](breaking_waves.md#how-deep-the-bubbles-and-waves-act),
+the mean horizontal drift due to waves falls to a tenth of its
+surface value at 4.92 m. On the separate water moon, mixing
+13.1 m once would cost 0.52% of a day's assumed wave energy at
+1.50 m/s². Compare the [duration of mixing](breaking_waves.md#work-needed-to-mix-the-surface-layer)
+with the return of stratification. Track bubble residence and
+oxygen dissolution separately from transport by the water.
+
 ### Oxygen as a measure of exchange with deeper water
 
 A density threshold locates a change in stratification. Near the

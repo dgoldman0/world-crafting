@@ -76,6 +76,12 @@ With 20 m mixed uniformly the inventory rose to 1.257 g/m².
 The calculation prescribes those depths. How deeply waves
 and currents actually stir the surface water remains open.
 
+A [comparison of wave breaking across gravities](design/breaking_waves.md)
+uses the earlier Near-side Sea spectra. Changing the speed at which
+breakers begin to trap gas changes the estimated volume from 145 to
+653 L/m² per day. How much oxygen dissolves depends on how long
+bubbles remain submerged and how the surrounding water moves.
+
 The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
 The [molecular study](design/steam_molecules.md) tests how far steam remains collisional and how much
@@ -239,6 +245,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
 | [design/steam_freezing.md](design/steam_freezing.md) | Ultraviolet heating, molecular collisions and water destruction along prescribed winds near freezing. |
+| [design/breaking_waves.md](design/breaking_waves.md) | How breaking crests trap air, how bursting bubbles produce spray and how much work could mix the water moon's surface layer. |
 | [design/wave_energy.md](design/wave_energy.md) | Energy and momentum budgets for waves, spray, entrained gas and turbulent mixing from low to high gravity. |
 | [design/wave_exchange.md](design/wave_exchange.md) | Wave energy, spray, rain and turbulent mixing on the Open Moon and oxygen uptake on a water moon. |
 | [design/waterworld_tides.md](design/waterworld_tides.md) | Tidal currents through 551 km of ocean, dissipation by depth and oxygen exchange over 128 orbits. |

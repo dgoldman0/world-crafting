@@ -249,6 +249,15 @@ the cost of mixing with the available power. The study uses
 archived spectra and analytical balances. Coupled tests await
 separate runs.
 
+The [calculation of entrained air and spray](breaking_waves.md)
+identifies two measurements that change the estimates substantially.
+Determine the minimum breaking speed for entrainment and which
+bubble sizes produce liquid jets. Test them alongside the duration
+of stirring and the time bubbles spend underwater. The [proposed
+comparison](breaking_waves.md#proposed-experiment) uses Earth
+observations and upper-ocean columns before committing to
+three-dimensional runs.
+
 ## Order and cost
 
 - **Stages 1, 2, 4 and 6** cost seconds to minutes of one core.
