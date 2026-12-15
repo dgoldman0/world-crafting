@@ -99,6 +99,17 @@ drag about 93% of the associated oxygen along. Raising the hydrogen
 abundance to 90% by number at the same hydrogen flux reduces that
 share to about 20%.
 
+Of the [oxygen that becomes free O₂](steam_oxygen.md), about a
+third dissolves if circulation reaches the base of the liquid
+ocean at 551 km depth on the 1.5 m/s² world. Restricting exchange
+to the top 10 km reduces the dissolved share to 0.98%. With two
+hydrogen atoms per oxygen atom in the flow and all 23,800 kg/s of
+retained oxygen forming O₂, complete mixing would extend the time for
+the weight of atmospheric oxygen to equal the original 698 Pa
+vapour pressure from 57,400 to 86,000 years. The actual supply
+depends on how escape and chemistry respond to the growing oxygen
+abundance.
+
 If [steam and its fragments flow together](steam_mixed_escape.md),
 the extra particles supply pressure at lower temperature and the
 remaining steam radiates less. With a base at 1 Pa and full delivery

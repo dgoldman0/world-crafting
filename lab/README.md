@@ -38,6 +38,12 @@ power first falls short near 2,500–2,700 km radius, depending on
 how many fragments reach the wind. These tests prescribe the water
 loss rate. The physical minimum size remains open.
 
+Of the [free oxygen left after escape](design/steam_oxygen.md),
+30.5–36.9% dissolves if the entire liquid ocean exchanges oxygen with
+the atmosphere at a surface temperature of 275 K. Mixing only
+the top 10 km reduces this to 0.79–1.62%. How much oxygen becomes
+available depends on the escaping mixture and subsequent chemistry.
+
 The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
 The [molecular study](design/steam_molecules.md) tests how far steam remains collisional and how much
@@ -201,6 +207,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
 | [design/steam_freezing.md](design/steam_freezing.md) | Ultraviolet heating, molecular collisions and water destruction along prescribed winds near freezing. |
+| [design/steam_oxygen.md](design/steam_oxygen.md) | Free oxygen in the atmosphere and liquid ocean across fifteen sizes and five mixing depths at 275 K. |
 | [design/steam_size.md](design/steam_size.md) | Radius at which rapid water loss requires more heat than the atmosphere supplies in a prescribed wind. |
 | [design/steam_mixed_escape.md](design/steam_mixed_escape.md) | Joint mass and heat budgets for steam, hydroxyl, hydrogen and oxygen above a 275 K ocean. |
 | [design/steam_cold_hydrogen.md](design/steam_cold_hydrogen.md) | Hydrogen production in cold steam and conditional oxygen loss above a 275 K ocean. |

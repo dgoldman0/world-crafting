@@ -169,7 +169,11 @@ million years**. In about 57,400 years that weight would equal
 the initial vapour pressure of 698 Pa, long before the ocean
 lost much water. Reactions with hydrogen, uptake by the ocean
 and changes in the escaping mixture could alter that amount.
-The pressure comparison measures how quickly oxygen could matter.
+The [calculation of dissolved oxygen](steam_oxygen.md) extends
+that comparison to 86,000 years if all the oxygen left behind
+forms O₂ and the entire liquid ocean exchanges gas with the
+atmosphere throughout. The pressure comparison measures how quickly
+oxygen could matter.
 
 ## Methods and checks
 

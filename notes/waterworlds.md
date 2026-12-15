@@ -53,6 +53,13 @@ years at the mean upward speed, depending on the spectrum. Faster mixing
 could shorten the journey. The mixed calculation prescribes the
 loss rate, leaving the ocean lifetime uncertain.
 
+In a [comparison of atmospheric and dissolved oxygen](../lab/design/steam_oxygen.md)
+at a surface temperature of 275 K, 30.5–36.9% of the free O₂ dissolves
+if circulation reaches the first layer of high-pressure ice. With
+only the upper 10 km exchanging oxygen with the air, 0.79–1.62%
+dissolves. Those fractions concern the oxygen that survives escape
+and chemical reactions. Its abundance remains uncertain.
+
 On the larger world at 2.3 m/s², atmospheric expansion increases absorption nearly
 as fast as emission from 440 to 600 K under clear steam. In the
 [comparison of energy costs](../lab/validation/waterworld_limits.json)

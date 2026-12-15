@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="742" viewBox="0 0 1160 742" role="img" aria-labelledby="title desc">
+<title id="title">Free oxygen in the atmosphere and ocean at 275 K</title>
+<desc id="desc">Oxygen in the exposed liquid ocean and in the air for a fixed oxygen supply on each world. A separate comparison changes the depth of mixing on a single world.</desc>
+<rect width="1160" height="742" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36.00" y="45.00" text-anchor="start" font-size="30" fill="#132c3d" font-weight="700">Where free oxygen goes on a water world</text>
+<text x="36.00" y="78.00" text-anchor="start" font-size="18" fill="#405e70" font-weight="400">The surface is at 275 K. Circulation mixes dissolved oxygen down to the first layer of high-pressure ice.</text>
+<text x="118.00" y="126.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">Radius</text>
+<text x="229.00" y="126.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">Mass</text>
+<text x="118.00" y="149.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">km</text>
+<text x="229.00" y="149.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">Earth = 1</text>
+<rect x="267.00" y="128.00" width="17.00" height="17.00" fill="#006a72"/>
+<text x="293.00" y="143.00" text-anchor="start" font-size="16" fill="#006a72" font-weight="700">Dissolved in water</text>
+<rect x="526.00" y="128.00" width="17.00" height="17.00" fill="#4f5098"/>
+<text x="552.00" y="143.00" text-anchor="start" font-size="16" fill="#4f5098" font-weight="700">In the air</text>
+<text x="920.00" y="126.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">Liquid depth</text>
+<text x="920.00" y="149.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">km</text>
+<text x="1115.00" y="126.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">O₂ pressure</text>
+<text x="1115.00" y="149.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">bar</text>
+<line x1="35.00" y1="161.00" x2="1125.00" y2="161.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="118.00" y="193.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">2,299</text>
+<text x="229.00" y="193.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">0.0160</text>
+<rect x="267.00" y="175.00" width="480.00" height="24.00" fill="#4f5098"/>
+<rect x="267.00" y="175.00" width="146.58" height="24.00" fill="#006a72"/>
+<text x="340.29" y="193.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">30.5%</text>
+<text x="580.29" y="193.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">69.5%</text>
+<text x="920.00" y="193.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">667</text>
+<text x="1115.00" y="193.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.0547</text>
+<text x="118.00" y="230.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">2,519</text>
+<text x="229.00" y="230.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">0.0216</text>
+<rect x="267.00" y="212.00" width="480.00" height="24.00" fill="#4f5098"/>
+<rect x="267.00" y="212.00" width="154.34" height="24.00" fill="#006a72"/>
+<text x="344.17" y="230.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">32.2%</text>
+<text x="584.17" y="230.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">67.8%</text>
+<text x="920.00" y="230.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">601</text>
+<text x="1115.00" y="230.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.0679</text>
+<text x="118.00" y="267.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">2,686</text>
+<text x="229.00" y="267.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">0.0268</text>
+<rect x="267.00" y="249.00" width="480.00" height="24.00" fill="#4f5098"/>
+<rect x="267.00" y="249.00" width="159.01" height="24.00" fill="#006a72"/>
+<text x="346.50" y="267.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">33.1%</text>
+<text x="586.50" y="267.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">66.9%</text>
+<text x="920.00" y="267.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">558</text>
+<text x="1115.00" y="267.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.0792</text>
+<rect x="35.00" y="281.00" width="1090.00" height="34.00" fill="#eff6f7"/>
+<text x="118.00" y="304.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">2,714</text>
+<text x="229.00" y="304.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">0.0277</text>
+<rect x="267.00" y="286.00" width="480.00" height="24.00" fill="#4f5098"/>
+<rect x="267.00" y="286.00" width="159.69" height="24.00" fill="#006a72"/>
+<text x="346.84" y="304.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">33.3%</text>
+<text x="586.84" y="304.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">66.7%</text>
+<text x="920.00" y="304.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">551</text>
+<text x="1115.00" y="304.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.0812</text>
+<text x="118.00" y="341.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">3,243</text>
+<text x="229.00" y="341.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">0.0500</text>
+<rect x="267.00" y="323.00" width="480.00" height="24.00" fill="#4f5098"/>
+<rect x="267.00" y="323.00" width="169.45" height="24.00" fill="#006a72"/>
+<text x="351.72" y="341.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">35.3%</text>
+<text x="591.72" y="341.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">64.7%</text>
+<text x="920.00" y="341.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">444</text>
+<text x="1115.00" y="341.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.1256</text>
+<text x="118.00" y="378.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">3,998</text>
+<text x="229.00" y="378.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">0.1000</text>
+<rect x="267.00" y="360.00" width="480.00" height="24.00" fill="#4f5098"/>
+<rect x="267.00" y="360.00" width="177.00" height="24.00" fill="#006a72"/>
+<text x="355.50" y="378.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">36.9%</text>
+<text x="595.50" y="378.00" text-anchor="middle" font-size="16" fill="white" font-weight="700">63.1%</text>
+<text x="920.00" y="378.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">341</text>
+<text x="1115.00" y="378.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.2122</text>
+<line x1="35.00" y1="401.00" x2="1125.00" y2="401.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="436.00" text-anchor="start" font-size="23" fill="#132c3d" font-weight="700">How much of the ocean exchanges oxygen with the air?</text>
+<text x="36.00" y="466.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">At 2,714 km radius, the dissolved share depends on how deep oxygen from the surface can travel.</text>
+<text x="165.00" y="498.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">Mixing depth</text>
+<text x="206.00" y="498.00" text-anchor="start" font-size="16" fill="#006a72" font-weight="700">Share dissolved (scale from 0 to 35%)</text>
+<text x="1115.00" y="498.00" text-anchor="end" font-size="16" fill="#405e70" font-weight="700">O₂ pressure</text>
+<text x="165.00" y="528.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">100 m</text>
+<rect x="206.00" y="513.00" width="555.00" height="15.00" fill="#eff6f7"/>
+<rect x="206.00" y="513.00" width="0.16" height="15.00" fill="#006a72"/>
+<text x="892.00" y="528.00" text-anchor="end" font-size="17" fill="#006a72" font-weight="700">0.010%</text>
+<text x="1115.00" y="528.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.1217 bar</text>
+<text x="165.00" y="558.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">1 km</text>
+<rect x="206.00" y="543.00" width="555.00" height="15.00" fill="#eff6f7"/>
+<rect x="206.00" y="543.00" width="1.57" height="15.00" fill="#006a72"/>
+<text x="892.00" y="558.00" text-anchor="end" font-size="17" fill="#006a72" font-weight="700">0.099%</text>
+<text x="1115.00" y="558.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.1216 bar</text>
+<text x="165.00" y="588.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">10 km</text>
+<rect x="206.00" y="573.00" width="555.00" height="15.00" fill="#eff6f7"/>
+<rect x="206.00" y="573.00" width="15.52" height="15.00" fill="#006a72"/>
+<text x="892.00" y="588.00" text-anchor="end" font-size="17" fill="#006a72" font-weight="700">0.98%</text>
+<text x="1115.00" y="588.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.1205 bar</text>
+<text x="165.00" y="618.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">100 km</text>
+<rect x="206.00" y="603.00" width="555.00" height="15.00" fill="#eff6f7"/>
+<rect x="206.00" y="603.00" width="142.15" height="15.00" fill="#006a72"/>
+<text x="892.00" y="618.00" text-anchor="end" font-size="17" fill="#006a72" font-weight="700">8.96%</text>
+<text x="1115.00" y="618.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.1108 bar</text>
+<text x="165.00" y="648.00" text-anchor="end" font-size="17" fill="#132c3d" font-weight="700">551 km</text>
+<rect x="206.00" y="633.00" width="555.00" height="15.00" fill="#eff6f7"/>
+<rect x="206.00" y="633.00" width="527.54" height="15.00" fill="#006a72"/>
+<text x="892.00" y="648.00" text-anchor="end" font-size="17" fill="#006a72" font-weight="700">33.27%</text>
+<text x="1115.00" y="648.00" text-anchor="end" font-size="17" fill="#4f5098" font-weight="700">0.0812 bar</text>
+<line x1="35.00" y1="667.00" x2="1125.00" y2="667.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="695.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">For each size, the pressure assumes that the oxygen left after escape forms O₂ and survives chemical reactions.</text>
+<text x="36.00" y="720.00" text-anchor="start" font-size="16" fill="#405e70" font-weight="400">The amount equals a million years of supply at a fixed rate for comparison. The rate can change as O₂ builds up.</text>
+</g></svg>

@@ -83,6 +83,14 @@ If all the products formed below return to water there, a shortfall
 appears even at 2,547 km radius. The minimum size thus depends on
 how rapidly the products mix upwards and how soon they recombine.
 
+For the [free oxygen left after escape](steam_oxygen.md), the
+dissolved share at a surface temperature of 275 K rises from 30.5%
+at 2,299 km radius to 36.9% at 3,998 km if the entire liquid
+ocean exchanges oxygen with the air. With mixing restricted to
+the upper 10 km, the share ranges from 0.79% to 1.62%.
+The abundance of free oxygen depends on the composition of the
+escaping gas and the reactions that consume oxygen.
+
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact
 water at the billion-year rate would remove only 0.37 W/m² at
