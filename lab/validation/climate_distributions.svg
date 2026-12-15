@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="608" viewBox="0 0 1220 608" role="img" aria-labelledby="head desc">
+<title id="head">Merging two simulated lunar climates</title>
+<desc id="desc">The same distribution can give two maps with different precipitation errors. The possible fraction of warm and wet surface increases as endpoint cells may be paired farther apart.</desc>
+<rect width="100%" height="100%" fill="#fbfcfd"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32.00" y="44.00" font-size="29" font-weight="700" fill="#163649" text-anchor="start">Combining two Open Moon climates</text>
+<text x="33.00" y="76.00" font-size="19" font-weight="400" fill="#415e6e" text-anchor="start">Year 2 at 97% of filtered sunlight, estimated from simulations at 93.8% and 100%.</text>
+<line x1="33.000" y1="98.000" x2="1187.000" y2="98.000" stroke="#d7e2e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="32.00" y="135.00" font-size="21" font-weight="700" fill="#163649" text-anchor="start">Distribution and map errors</text>
+<text x="33.00" y="166.00" font-size="17" font-weight="400" fill="#415e6e" text-anchor="start">Shorter bars indicate closer agreement.</text>
+<text x="36.00" y="219.00" font-size="16" font-weight="700" fill="#415e6e" text-anchor="start">Method</text>
+<text x="277.00" y="198.00" font-size="16" font-weight="700" fill="#415e6e" text-anchor="start">Joint discrepancy</text>
+<text x="277.00" y="219.00" font-size="16" font-weight="400" fill="#415e6e" text-anchor="start">× 1,000</text>
+<text x="472.00" y="198.00" font-size="16" font-weight="700" fill="#415e6e" text-anchor="start">Mean rain error</text>
+<text x="472.00" y="219.00" font-size="16" font-weight="400" fill="#415e6e" text-anchor="start">mm per day</text>
+<text x="35.00" y="267.00" font-size="17" font-weight="400" fill="#163649" text-anchor="start">Pool alternatives</text>
+<rect x="277" y="254" width="108.5391" height="14" rx="2" fill="#26579d"/>
+<text x="394.00" y="267.00" font-size="16" font-weight="700" fill="#26579d" text-anchor="start">2.467</text>
+<rect x="472" y="254" width="52.4781" height="14" rx="2" fill="#046a64"/>
+<text x="589.00" y="267.00" font-size="16" font-weight="700" fill="#046a64" text-anchor="start">0.525</text>
+<text x="35.00" y="322.00" font-size="17" font-weight="400" fill="#163649" text-anchor="start">Average in place</text>
+<rect x="277" y="309" width="33.5896" height="14" rx="2" fill="#26579d"/>
+<text x="394.00" y="322.00" font-size="16" font-weight="700" fill="#26579d" text-anchor="start">0.763</text>
+<rect x="472" y="309" width="52.4781" height="14" rx="2" fill="#046a64"/>
+<text x="589.00" y="322.00" font-size="16" font-weight="700" fill="#046a64" text-anchor="start">0.525</text>
+<text x="35.00" y="377.00" font-size="17" font-weight="400" fill="#163649" text-anchor="start">Match each variable</text>
+<rect x="277" y="364" width="25.7330" height="14" rx="2" fill="#26579d"/>
+<text x="394.00" y="377.00" font-size="16" font-weight="700" fill="#26579d" text-anchor="start">0.585</text>
+<rect x="472" y="364" width="54.9307" height="14" rx="2" fill="#046a64"/>
+<text x="589.00" y="377.00" font-size="16" font-weight="700" fill="#046a64" text-anchor="start">0.549</text>
+<line x1="33.000" y1="401.000" x2="644.000" y2="401.000" stroke="#d7e2e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="35.00" y="436.00" font-size="17" font-weight="700" fill="#163649" text-anchor="start">Place by distance</text>
+<rect x="277" y="423" width="26.2367" height="14" rx="2" fill="#26579d"/>
+<text x="394.00" y="436.00" font-size="16" font-weight="700" fill="#26579d" text-anchor="start">0.596</text>
+<rect x="472" y="423" width="104.5788" height="14" rx="2" fill="#046a64"/>
+<text x="589.00" y="436.00" font-size="16" font-weight="700" fill="#046a64" text-anchor="start">1.046</text>
+<text x="35.00" y="491.00" font-size="17" font-weight="700" fill="#163649" text-anchor="start">Place by local climate</text>
+<rect x="277" y="478" width="26.2367" height="14" rx="2" fill="#26579d"/>
+<text x="394.00" y="491.00" font-size="16" font-weight="700" fill="#26579d" text-anchor="start">0.596</text>
+<rect x="472" y="478" width="55.9716" height="14" rx="2" fill="#046a64"/>
+<text x="589.00" y="491.00" font-size="16" font-weight="700" fill="#046a64" text-anchor="start">0.560</text>
+<text x="34.00" y="538.00" font-size="17" font-weight="400" fill="#163649" text-anchor="start">The last two rows use identical climate vectors.</text>
+<text x="34.00" y="562.00" font-size="17" font-weight="400" fill="#163649" text-anchor="start">Only their positions differ.</text>
+<line x1="662.000" y1="120.000" x2="662.000" y2="570.000" stroke="#d7e2e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="694.00" y="135.00" font-size="21" font-weight="700" fill="#163649" text-anchor="start">Possible warm and wet area</text>
+<text x="695.00" y="166.00" font-size="17" font-weight="400" fill="#415e6e" text-anchor="start">At least 300 K and 5 mm of rain per day on average.</text>
+<text x="696.00" y="207.00" font-size="16" font-weight="700" fill="#415e6e" text-anchor="start">Pair limit</text>
+<text x="814.00" y="207.00" font-size="16" font-weight="700" fill="#415e6e" text-anchor="start">Share of surface (%)</text>
+<line x1="814.000" y1="231.000" x2="814.000" y2="480.000" stroke="#d7e2e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="814.00" y="504.00" font-size="15" font-weight="400" fill="#415e6e" text-anchor="middle">0</text>
+<line x1="884.000" y1="231.000" x2="884.000" y2="480.000" stroke="#d7e2e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="884.00" y="504.00" font-size="15" font-weight="400" fill="#415e6e" text-anchor="middle">1</text>
+<line x1="954.000" y1="231.000" x2="954.000" y2="480.000" stroke="#d7e2e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="954.00" y="504.00" font-size="15" font-weight="400" fill="#415e6e" text-anchor="middle">2</text>
+<line x1="1024.000" y1="231.000" x2="1024.000" y2="480.000" stroke="#d7e2e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="1024.00" y="504.00" font-size="15" font-weight="400" fill="#415e6e" text-anchor="middle">3</text>
+<line x1="1094.000" y1="231.000" x2="1094.000" y2="480.000" stroke="#d7e2e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="1094.00" y="504.00" font-size="15" font-weight="400" fill="#415e6e" text-anchor="middle">4</text>
+<line x1="1164.000" y1="231.000" x2="1164.000" y2="480.000" stroke="#d7e2e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="1164.00" y="504.00" font-size="15" font-weight="400" fill="#415e6e" text-anchor="middle">5</text>
+<line x1="901.419" y1="228.000" x2="901.419" y2="484.000" stroke="#ab431d" stroke-width="2.8" stroke-dasharray="6 4"/>
+<text x="696.00" y="253.00" font-size="16" font-weight="400" fill="#163649" text-anchor="start">Same cell</text>
+<line x1="875.364" y1="248.000" x2="875.364" y2="248.000" stroke="#046a64" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="875.364" cy="248.000" r="4.5" fill="#046a64"/>
+<circle cx="875.364" cy="248.000" r="4.5" fill="#046a64"/>
+<text x="696.00" y="307.00" font-size="16" font-weight="400" fill="#163649" text-anchor="start">5°</text>
+<line x1="875.364" y1="302.000" x2="879.640" y2="302.000" stroke="#046a64" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="875.364" cy="302.000" r="4.5" fill="#046a64"/>
+<circle cx="879.640" cy="302.000" r="4.5" fill="#046a64"/>
+<text x="696.00" y="361.00" font-size="16" font-weight="400" fill="#163649" text-anchor="start">15°</text>
+<line x1="824.559" y1="356.000" x2="926.616" y2="356.000" stroke="#046a64" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="824.559" cy="356.000" r="4.5" fill="#046a64"/>
+<circle cx="926.616" cy="356.000" r="4.5" fill="#046a64"/>
+<text x="696.00" y="415.00" font-size="16" font-weight="400" fill="#163649" text-anchor="start">45°</text>
+<line x1="814.000" y1="410.000" x2="1026.386" y2="410.000" stroke="#046a64" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="814.000" cy="410.000" r="4.5" fill="#046a64"/>
+<circle cx="1026.386" cy="410.000" r="4.5" fill="#046a64"/>
+<text x="696.00" y="469.00" font-size="16" font-weight="400" fill="#163649" text-anchor="start">Any</text>
+<line x1="814.000" y1="464.000" x2="1161.021" y2="464.000" stroke="#046a64" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="814.000" cy="464.000" r="4.5" fill="#046a64"/>
+<circle cx="1161.021" cy="464.000" r="4.5" fill="#046a64"/>
+<line x1="696.000" y1="536.000" x2="720.000" y2="536.000" stroke="#ab431d" stroke-width="2.8" stroke-dasharray="6 4"/>
+<text x="728.00" y="542.00" font-size="16" font-weight="400" fill="#ab431d" text-anchor="start">Simulation at 97% sunlight</text>
+<text x="1165.00" y="542.00" font-size="16" font-weight="700" fill="#ab431d" text-anchor="end">1.25%</text>
+<text x="696.00" y="572.00" font-size="16" font-weight="400" fill="#415e6e" text-anchor="start">Pairs share latitude and land or water class.</text>
+</g></svg>
