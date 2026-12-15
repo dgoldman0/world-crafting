@@ -204,6 +204,14 @@ Open Moon's regional climate and equilibrium belongs to Terluna. The lab retains
 for evaluating ocean models on other worlds and resumes the [atmospheric comparison](gap_series.md#51-ocean-models-and-the-atmospheric-comparison)
 on Earth.
 
+For [waterworld oceans](waterworld_ventilation.md), the proposed
+first comparison varies gas exchange at the surface and water
+exchange between layers independently. The next comparison would
+test how heating and wind change vertical transport, reserving
+horizontal circulation for cases sensitive to the rate of renewal.
+The first test uses prescribed forcing and leaves the stage 12
+climate comparisons in nitrogen–oxygen air unchanged.
+
 ## Order and cost
 
 - **Stages 1, 2, 4 and 6** cost seconds to minutes of one core.

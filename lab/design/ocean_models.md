@@ -46,6 +46,17 @@ from 16.92 to 18.40 K on land. Evaporation over water fell from 2.189 to 1.756 m
 24 hours. Of the additional 22.94 W/m² per unit water area supplied to liquid water
 with currents, 12.55 W/m² came from reduced evaporative heat loss over water and ice.
 
+### Oxygen as a measure of exchange with deeper water
+
+A density threshold locates a change in stratification. Near the
+temperature of maximum density in fresh water, even a 1 K change
+can leave the density contrast below that threshold. For a
+[waterworld at 275 K](waterworld_ventilation.md), track dissolved
+oxygen as a separate tracer. Measure the flux across the surface,
+the amount crossing each layer boundary and the concentration by
+depth, so that a shallow oxygenated layer can be distinguished
+from renewal throughout the ocean.
+
 ## Where the heat goes
 
 For a region, express rates per unit water area over the same interval, positive for

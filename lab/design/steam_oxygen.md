@@ -15,6 +15,11 @@ that becomes free O₂ could vary widely. Oxygen can return to water, react with
 material or escape later. Dissolution alone is reversible, so an
 ocean can also release oxygen as the pressure above it falls.
 
+A [comparison of surface exchange and transport to depth](waterworld_ventilation.md)
+relates each inventory to the net uptake it would require. The
+proposed tests track O₂ concentration in each layer separately
+from the total dissolved mass.
+
 ![Oxygen in the air and water at six sizes, followed by the effect of limiting the depth of mixing on a world of radius 2,714 km.](../validation/steam_oxygen.svg)
 
 ## How much oxygen is available?

@@ -1,0 +1,685 @@
+{
+  "parent": "6a900263f5ce29255a0c5457819aced4226a2d0a",
+  "source_sha256": {
+    "lab/validation/steam_oxygen.json": "cd9f31bb4176717ad152975c83dae2fe46771cc3d738973100e5d905cd542893",
+    "lab/worldlab/seas.py": "ba584beb26e797eb19f3eb3ddbbb8dc94edcbbbe2a896e2c526540f7d97d9df5",
+    "lab/worldlab/sea_results.py": "3be20132307e6fa4d06ac3dc85570c357d372cd1e14fda655eb1da0719b70715",
+    "lab/tests/test_seas.py": "4dc2bbf8bd537e770a811611f2f1815be3420142120e54dba9a170d91caf78df",
+    "models/mitgcm/sea_exchange.F": "a70115506f0918a4438a93a8c135f60a1e7eaad1e3133333efb159ac0d70e0c6",
+    "models/mitgcm/wind.patch": "fe4e59e1bd79e9b63cf89208c8e1918efd7eb4e8d3e9313cf3267af783e1df5d",
+    "models/mitgcm/build.sh": "6024126db527315735a8fa2c7f6648e8598a0754b4a33182321626e6cc01c4e3",
+    "models/mitgcm/README.md": "152064af07157104d9515449c972d25c703fcea3e308850085e88c44bcdf8a7b",
+    "models/exoplasim/patches/studies/sea-exchange.patch": "c4b27fe5627b099a49270231866510ae14e41d105d6c8bdb16c979ccd3294be5",
+    "lab/design/steam_transport.md": "4d786efa7a62e6f17096453443b5a73f75f6831558162d6edb9e11a1ccab7877",
+    "lab/registry/earth_assumptions.toml": "390744b8990ec70a8598dd2b8f1d3d717bebbf41e2ad4db14c6154661e6804c5"
+  },
+  "archive": "waterworld_ventilation_20261215_Hwoef1Rw",
+  "calculation_sha256": "4f44f13f4851bc8c8b1d7492ceec49b0ec67ffbcc0b1c0600a5a7f85c5f809cc",
+  "evidence": "Arithmetic on saved equilibrium endpoints and two constructed tests of the analysis diagnostic. No new simulated ocean profile.",
+  "methods": {
+    "input": "Fresh water, 275 K, adiabatic liquid to ice VI. The residual oxygen supply is constant for one million Julian years for normalization. One shell area per world. No losses or initial free O2.",
+    "snapshot": "Dissolved inventory divided by 4 pi R squared. Mean net flux is this column inventory divided by the imposed duration. Each row is an alternative depth of mixing.",
+    "rate_bound": "For constant transfer velocity k and a uniform free surface, integrate rho k beta g times cumulative surface delivery per area. The upper estimate uses zero dissolved concentration at the surface and every supplied molecule still airborne. k must be at least 2 times column dissolved kg per square metre divided by rho beta load_Pa duration_s. Day is 86400 s.",
+    "diagnostic": "Two fresh layers, 4 and 5 m thick. Diagnostic temperature input in degrees Celsius. Keys are density contrasts in kg per cubic metre. The 5 and 0 mg/kg oxygen values in the example are assigned separately."
+  },
+  "software": {
+    "python": "3.13.7",
+    "numpy": "2.3.3"
+  },
+  "reference": {
+    "temperature_K": 275.0,
+    "mass_solubility_per_Pa": 6.588685102125603e-10,
+    "surface_density_kg_m3": 999.8874061198524,
+    "duration_s": 31557600000000.0,
+    "vapour_pressure_Pa": 698.451167,
+    "water_mg_kg_at_equal_oxygen_pressure": 0.4601874798575142,
+    "whole_to_upper100m_inventory_ratio": 3366.9341491388627
+  },
+  "diagnostic": {
+    "layer_count": 15,
+    "mesh_depth_m": 4223,
+    "exchange_s": 1800,
+    "sample_hours": 71.5,
+    "tests": [
+      {
+        "temperature_K": [
+          275.0,
+          276.0
+        ],
+        "density_increment_kg_m3": 0.026816550741273204,
+        "depth_by_threshold_m": {
+          "0.03": 9.0,
+          "0.1": 9.0
+        }
+      },
+      {
+        "temperature_K": [
+          275.0,
+          277.15
+        ],
+        "density_increment_kg_m3": 0.03718344305923438,
+        "depth_by_threshold_m": {
+          "0.03": 4.0,
+          "0.1": 9.0
+        }
+      }
+    ]
+  },
+  "bodies_by_gravity_m_s2": {
+    "1.2066818945252347": {
+      "radius_km": 2298.9656428405688,
+      "earth_masses": 0.016000000000000014,
+      "liquid_depth_km": 666.5719522709758,
+      "pressure_if_all_in_air_Pa": 7875.118255715683,
+      "100m": {
+        "mixed_mg_kg": 5.188254995319131,
+        "inventory_kg": 34454146775019.09,
+        "inventory_kg_m2": 0.5187602293106505,
+        "mean_net_mg_m2_year": 0.5187602293106505,
+        "necessary_k_mm_day": 0.0005475193984885749
+      },
+      "1km": {
+        "mixed_mg_kg": 5.184546496420529,
+        "inventory_kg": 344254160261963.25,
+        "inventory_kg_m2": 5.183276436499203,
+        "mean_net_mg_m2_year": 5.183276436499203,
+        "necessary_k_mm_day": 0.0054706283102758735
+      },
+      "10km": {
+        "mixed_mg_kg": 5.147800039603776,
+        "inventory_kg": 3413974046581026.5,
+        "inventory_kg_m2": 51.40263582289802,
+        "mean_net_mg_m2_year": 51.40263582289802,
+        "necessary_k_mm_day": 0.05425230897881129
+      },
+      "100km": {
+        "mixed_mg_kg": 4.812304172413074,
+        "inventory_kg": 3.144057645967782e+16,
+        "inventory_kg_m2": 473.38628816973414,
+        "mean_net_mg_m2_year": 473.38628816973414,
+        "necessary_k_mm_day": 0.4996300045896961
+      },
+      "whole": {
+        "mixed_mg_kg": 3.6042211102984383,
+        "inventory_kg": 1.323612344320086e+17,
+        "inventory_kg_m2": 1992.9021831292034,
+        "mean_net_mg_m2_year": 1992.9021831292034,
+        "necessary_k_mm_day": 2.1033852305976444
+      }
+    },
+    "1.3": {
+      "radius_km": 2433.3459906672447,
+      "earth_masses": 0.01931137980837347,
+      "liquid_depth_km": 625.5457338979503,
+      "pressure_if_all_in_air_Pa": 9140.252550300953,
+      "100m": {
+        "mixed_mg_kg": 6.02170886635793,
+        "inventory_kg": 44800696786361.234,
+        "inventory_kg_m2": 0.6020979877104202,
+        "mean_net_mg_m2_year": 0.6020979877104202,
+        "necessary_k_mm_day": 0.0005475186301180237
+      },
+      "1km": {
+        "mixed_mg_kg": 6.017071802157787,
+        "inventory_kg": 447627720759340.44,
+        "inventory_kg_m2": 6.015882993914728,
+        "mean_net_mg_m2_year": 6.015882993914728,
+        "necessary_k_mm_day": 0.005470551443468149
+      },
+      "10km": {
+        "mixed_mg_kg": 5.971130940291901,
+        "inventory_kg": 4438562472884498.0,
+        "inventory_kg_m2": 59.65196358428786,
+        "mean_net_mg_m2_year": 59.65196358428786,
+        "necessary_k_mm_day": 0.05424459482038274
+      },
+      "100km": {
+        "mixed_mg_kg": 5.55234682298927,
+        "inventory_kg": 4.081881350649012e+16,
+        "inventory_kg_m2": 548.583554184064,
+        "mean_net_mg_m2_year": 548.583554184064,
+        "necessary_k_mm_day": 0.49885520666545363
+      },
+      "whole": {
+        "mixed_mg_kg": 4.120428921231215,
+        "inventory_kg": 1.6521114495641178e+17,
+        "inventory_kg_m2": 2220.3515806895425,
+        "mean_net_mg_m2_year": 2220.3515806895425,
+        "necessary_k_mm_day": 2.0190797522216797
+      }
+    },
+    "1.36": {
+      "radius_km": 2518.5347652090395,
+      "earth_masses": 0.02164198206980139,
+      "liquid_depth_km": 601.3380425827246,
+      "pressure_if_all_in_air_Pa": 10003.438530790987,
+      "100m": {
+        "mixed_mg_kg": 6.590360174978264,
+        "inventory_kg": 52524701526573.164,
+        "inventory_kg_m2": 0.6589581427284729,
+        "mean_net_mg_m2_year": 0.6589581427284729,
+        "necessary_k_mm_day": 0.0005475180515185916
+      },
+      "1km": {
+        "mixed_mg_kg": 6.585051028324012,
+        "inventory_kg": 524797384950393.9,
+        "inventory_kg_m2": 6.583940508842584,
+        "mean_net_mg_m2_year": 6.583940508842583,
+        "necessary_k_mm_day": 0.005470493563961018
+      },
+      "10km": {
+        "mixed_mg_kg": 6.532457219585902,
+        "inventory_kg": 5203255299525348.0,
+        "inventory_kg_m2": 65.2783804317794,
+        "mean_net_mg_m2_year": 65.2783804317794,
+        "necessary_k_mm_day": 0.05423878899547117
+      },
+      "100km": {
+        "mixed_mg_kg": 6.053589905680848,
+        "inventory_kg": 4.780067557623952e+16,
+        "inventory_kg_m2": 599.6920207713956,
+        "mean_net_mg_m2_year": 599.6920207713956,
+        "necessary_k_mm_day": 0.49827475439406843
+      },
+      "whole": {
+        "mixed_mg_kg": 4.47165534481531,
+        "inventory_kg": 1.8852093227935085e+17,
+        "inventory_kg_m2": 2365.123452198818,
+        "mean_net_mg_m2_year": 2365.123452198818,
+        "necessary_k_mm_day": 1.9651442180940035
+      }
+    },
+    "1.38": {
+      "radius_km": 2546.7313614138257,
+      "earth_masses": 0.02245471687168619,
+      "liquid_depth_km": 593.6269246728439,
+      "pressure_if_all_in_air_Pa": 10299.820684492981,
+      "100m": {
+        "mixed_mg_kg": 6.7856106083010435,
+        "inventory_kg": 55298602819400.24,
+        "inventory_kg_m2": 0.6784815177127345,
+        "mean_net_mg_m2_year": 0.6784815177127345,
+        "necessary_k_mm_day": 0.0005475178456514799
+      },
+      "1km": {
+        "mixed_mg_kg": 6.7800637961591566,
+        "inventory_kg": 552510780128704.5,
+        "inventory_kg_m2": 6.778984161293428,
+        "mean_net_mg_m2_year": 6.778984161293428,
+        "necessary_k_mm_day": 0.005470472970596614
+      },
+      "10km": {
+        "mixed_mg_kg": 6.725117686698221,
+        "inventory_kg": 5477839783691001.0,
+        "inventory_kg_m2": 67.20989067958837,
+        "mean_net_mg_m2_year": 67.20989067958837,
+        "necessary_k_mm_day": 0.05423672361100342
+      },
+      "100km": {
+        "mixed_mg_kg": 6.2250415786158575,
+        "inventory_kg": 5.030429580197878e+16,
+        "inventory_kg_m2": 617.2042913030524,
+        "mean_net_mg_m2_year": 617.2042913030524,
+        "necessary_k_mm_day": 0.4980686357386873
+      },
+      "whole": {
+        "mixed_mg_kg": 4.592106095444615,
+        "inventory_kg": 1.9667943637362387e+17,
+        "inventory_kg_m2": 2413.1416652510065,
+        "mean_net_mg_m2_year": 2413.1416652510065,
+        "necessary_k_mm_day": 1.9473457880830012
+      }
+    },
+    "1.4": {
+      "radius_km": 2574.8311185896614,
+      "earth_masses": 0.023285617454528274,
+      "liquid_depth_km": 586.0883957750095,
+      "pressure_if_all_in_air_Pa": 10600.529584964497,
+      "100m": {
+        "mixed_mg_kg": 6.983711021405577,
+        "inventory_kg": 58175900526681.86,
+        "inventory_kg_m2": 0.698289886554811,
+        "mean_net_mg_m2_year": 0.698289886554811,
+        "necessary_k_mm_day": 0.0005475176337125903
+      },
+      "1km": {
+        "mixed_mg_kg": 6.977919556169473,
+        "inventory_kg": 581257001437749.1,
+        "inventory_kg_m2": 6.976873274303669,
+        "mean_net_mg_m2_year": 6.976873274303669,
+        "necessary_k_mm_day": 0.005470451769974927
+      },
+      "10km": {
+        "mixed_mg_kg": 6.920552171878495,
+        "inventory_kg": 5762639140148421.0,
+        "inventory_kg_m2": 69.16940855234351,
+        "mean_net_mg_m2_year": 69.16940855234351,
+        "necessary_k_mm_day": 0.05423459744308622
+      },
+      "100km": {
+        "mixed_mg_kg": 6.398663910693725,
+        "inventory_kg": 5.289922290331664e+16,
+        "inventory_kg_m2": 634.9535121171505,
+        "mean_net_mg_m2_year": 634.9535121171505,
+        "necessary_k_mm_day": 0.4978566225369393
+      },
+      "whole": {
+        "mixed_mg_kg": 4.714247622249175,
+        "inventory_kg": 2.050345272921642e+17,
+        "inventory_kg_m2": 2461.045475987077,
+        "mean_net_mg_m2_year": 2461.045475987077,
+        "necessary_k_mm_day": 1.9296653458917783
+      }
+    },
+    "1.43": {
+      "radius_km": 2616.802904882908,
+      "earth_masses": 0.02456633038156151,
+      "liquid_depth_km": 575.0953721389701,
+      "pressure_if_all_in_air_Pa": 11059.705585864194,
+      "100m": {
+        "mixed_mg_kg": 7.28620532850901,
+        "inventory_kg": 62690738428003.695,
+        "inventory_kg_m2": 0.728536801814762,
+        "mean_net_mg_m2_year": 0.728536801814762,
+        "necessary_k_mm_day": 0.0005475173049339129
+      },
+      "1km": {
+        "mixed_mg_kg": 7.280033560587776,
+        "inventory_kg": 626363032040930.0,
+        "inventory_kg_m2": 7.279042033651599,
+        "mean_net_mg_m2_year": 7.279042033651599,
+        "necessary_k_mm_day": 0.0054704188818438335
+      },
+      "10km": {
+        "mixed_mg_kg": 7.218902775587225,
+        "inventory_kg": 6209484470076951.0,
+        "inventory_kg_m2": 72.16118473295116,
+        "mean_net_mg_m2_year": 72.16118473295116,
+        "necessary_k_mm_day": 0.05423129934878614
+      },
+      "100km": {
+        "mixed_mg_kg": 6.663148271978466,
+        "inventory_kg": 5.696696915402378e+16,
+        "inventory_kg_m2": 662.0201732703418,
+        "mean_net_mg_m2_year": 662.0201732703418,
+        "necessary_k_mm_day": 0.4975280592249624
+      },
+      "whole": {
+        "mixed_mg_kg": 4.900633599297001,
+        "inventory_kg": 2.1793878480815264e+17,
+        "inventory_kg_m2": 2532.6934928015203,
+        "mean_net_mg_m2_year": 2532.6934928015203,
+        "necessary_k_mm_day": 1.9033952875793474
+      }
+    },
+    "1.45": {
+      "radius_km": 2644.66792448484,
+      "earth_masses": 0.02544324632170661,
+      "liquid_depth_km": 567.9705757319357,
+      "pressure_if_all_in_air_Pa": 11371.231353259147,
+      "100m": {
+        "mixed_mg_kg": 7.4914306417800045,
+        "inventory_kg": 65836601600214.69,
+        "inventory_kg_m2": 0.7490576523275524,
+        "mean_net_mg_m2_year": 0.7490576523275524,
+        "necessary_k_mm_day": 0.0005475170788240094
+      },
+      "1km": {
+        "mixed_mg_kg": 7.484996309191065,
+        "inventory_kg": 657791899742611.2,
+        "inventory_kg_m2": 7.484044500554451,
+        "mean_net_mg_m2_year": 7.484044500554451,
+        "necessary_k_mm_day": 0.005470396263892147
+      },
+      "10km": {
+        "mixed_mg_kg": 7.4212674906573755,
+        "inventory_kg": 6520810519610641.0,
+        "inventory_kg_m2": 74.19069180928722,
+        "mean_net_mg_m2_year": 74.19069180928722,
+        "necessary_k_mm_day": 0.054229031275673356
+      },
+      "100km": {
+        "mixed_mg_kg": 6.842159063160025,
+        "inventory_kg": 5.979848883628177e+16,
+        "inventory_kg_m2": 680.3588668266635,
+        "mean_net_mg_m2_year": 680.3588668266635,
+        "necessary_k_mm_day": 0.49730230798584185
+      },
+      "whole": {
+        "mixed_mg_kg": 5.027008783955994,
+        "inventory_kg": 2.2679138356891936e+17,
+        "inventory_kg_m2": 2580.3248833502703,
+        "mean_net_mg_m2_year": 2580.3248833502703,
+        "necessary_k_mm_day": 1.8860656962236835
+      }
+    },
+    "1.47": {
+      "radius_km": 2672.4418566202976,
+      "earth_masses": 0.026338806359079488,
+      "liquid_depth_km": 561.0041035022006,
+      "pressure_if_all_in_air_Pa": 11687.083867423318,
+      "100m": {
+        "mixed_mg_kg": 7.699505895402504,
+        "inventory_kg": 69093965846719.73,
+        "inventory_kg_m2": 0.7698634943179629,
+        "mean_net_mg_m2_year": 0.7698634943179629,
+        "necessary_k_mm_day": 0.0005475168474181344
+      },
+      "1km": {
+        "mixed_mg_kg": 7.692801656503077,
+        "inventory_kg": 690334507595005.9,
+        "inventory_kg_m2": 7.691892189896537,
+        "mean_net_mg_m2_year": 7.691892189896537,
+        "necessary_k_mm_day": 0.0054703731162409775
+      },
+      "10km": {
+        "mixed_mg_kg": 7.626402372528695,
+        "inventory_kg": 6843147342392130.0,
+        "inventory_kg_m2": 76.24818261024456,
+        "mean_net_mg_m2_year": 76.24818261024456,
+        "necessary_k_mm_day": 0.0542267101534772
+      },
+      "100km": {
+        "mixed_mg_kg": 7.023310053092959,
+        "inventory_kg": 6.272799942940221e+16,
+        "inventory_kg_m2": 698.9321895261778,
+        "mean_net_mg_m2_year": 698.9321895261778,
+        "necessary_k_mm_day": 0.4970714312248928
+      },
+      "whole": {
+        "mixed_mg_kg": 5.155079749541567,
+        "inventory_kg": 2.358453992267057e+17,
+        "inventory_kg_m2": 2627.8526777618267,
+        "mean_net_mg_m2_year": 2627.8526777618267,
+        "necessary_k_mm_day": 1.8688944523627704
+      }
+    },
+    "1.48": {
+      "radius_km": 2686.295145167766,
+      "earth_masses": 0.0267936200222466,
+      "liquid_depth_km": 557.5789606949528,
+      "pressure_if_all_in_air_Pa": 11846.632654543995,
+      "100m": {
+        "mixed_mg_kg": 7.80461224632514,
+        "inventory_kg": 70765195854021.11,
+        "inventory_kg_m2": 0.7803732869044893,
+        "mean_net_mg_m2_year": 0.7803732869044893,
+        "necessary_k_mm_day": 0.0005475167297910644
+      },
+      "1km": {
+        "mixed_mg_kg": 7.797770269546434,
+        "inventory_kg": 707030801542913.1,
+        "inventory_kg_m2": 7.796882971693304,
+        "mean_net_mg_m2_year": 7.796882971693304,
+        "necessary_k_mm_day": 0.005470361349962038
+      },
+      "10km": {
+        "mixed_mg_kg": 7.730008282393933,
+        "inventory_kg": 7008516935266653.0,
+        "inventory_kg_m2": 77.28741977033664,
+        "mean_net_mg_m2_year": 77.28741977033664,
+        "necessary_k_mm_day": 0.05422553031575401
+      },
+      "100km": {
+        "mixed_mg_kg": 7.114685425795563,
+        "inventory_kg": 6.423010401611048e+16,
+        "inventory_kg_m2": 708.3066298956791,
+        "mean_net_mg_m2_year": 708.3066298956791,
+        "necessary_k_mm_day": 0.49695413233343605
+      },
+      "whole": {
+        "mixed_mg_kg": 5.219751512081845,
+        "inventory_kg": 2.404483686121032e+17,
+        "inventory_kg_m2": 2651.578667735531,
+        "mean_net_mg_m2_year": 2651.578667735531,
+        "necessary_k_mm_day": 1.8603708062600441
+      }
+    },
+    "1.49": {
+      "radius_km": 2700.126232369732,
+      "earth_masses": 0.027253145130330957,
+      "liquid_depth_km": 554.1918685260092,
+      "pressure_if_all_in_air_Pa": 12007.263128357023,
+      "100m": {
+        "mixed_mg_kg": 7.9104310781110705,
+        "inventory_kg": 72465185221177.47,
+        "inventory_kg_m2": 0.7909543271050209,
+        "mean_net_mg_m2_year": 0.7909543271050209,
+        "necessary_k_mm_day": 0.0005475166109129797
+      },
+      "1km": {
+        "mixed_mg_kg": 7.903449490113253,
+        "inventory_kg": 724014356528228.2,
+        "inventory_kg_m2": 7.902585033547982,
+        "mean_net_mg_m2_year": 7.902585033547982,
+        "necessary_k_mm_day": 0.005470349458553915
+      },
+      "10km": {
+        "mixed_mg_kg": 7.834306321660032,
+        "inventory_kg": 7176725991951139.0,
+        "inventory_kg_m2": 78.33365029641735,
+        "mean_net_mg_m2_year": 78.33365029641735,
+        "necessary_k_mm_day": 0.05422433794339969
+      },
+      "100km": {
+        "mixed_mg_kg": 7.2065926163267315,
+        "inventory_kg": 6.575743064766785e+16,
+        "inventory_kg_m2": 717.7394793283617,
+        "mean_net_mg_m2_year": 717.7394793283617,
+        "necessary_k_mm_day": 0.49683562473024195
+      },
+      "whole": {
+        "mixed_mg_kg": 5.284847640961344,
+        "inventory_kg": 2.451022081616646e+17,
+        "inventory_kg_m2": 2675.279881459663,
+        "mean_net_mg_m2_year": 2675.279881459663,
+        "necessary_k_mm_day": 1.8518897030396875
+      }
+    },
+    "1.5": {
+      "radius_km": 2713.9353024537436,
+      "earth_masses": 0.027717398377597686,
+      "liquid_depth_km": 550.8423214030631,
+      "pressure_if_all_in_air_Pa": 12168.975288862226,
+      "100m": {
+        "mixed_mg_kg": 8.016962389351978,
+        "inventory_kg": 74194230841245.56,
+        "inventory_kg_m2": 0.8016066148343571,
+        "mean_net_mg_m2_year": 0.8016066148343571,
+        "necessary_k_mm_day": 0.0005475164908069347
+      },
+      "1km": {
+        "mixed_mg_kg": 8.009839304152637,
+        "inventory_kg": 741288136409101.0,
+        "inventory_kg_m2": 8.00899836693816,
+        "mean_net_mg_m2_year": 8.00899836693816,
+        "necessary_k_mm_day": 0.0054703374443218315
+      },
+      "10km": {
+        "mixed_mg_kg": 7.939296352940783,
+        "inventory_kg": 7347803644402235.0,
+        "inventory_kg_m2": 79.3868733333168,
+        "mean_net_mg_m2_year": 79.3868733333168,
+        "necessary_k_mm_day": 0.05422313326665088
+      },
+      "100km": {
+        "mixed_mg_kg": 7.299030551864062,
+        "inventory_kg": 6.731022187875854e+16,
+        "inventory_kg_m2": 727.2306551628282,
+        "mean_net_mg_m2_year": 727.2306551628282,
+        "necessary_k_mm_day": 0.49671593142261816
+      },
+      "whole": {
+        "mixed_mg_kg": 5.350368263471182,
+        "inventory_kg": 2.498070894884815e+17,
+        "inventory_kg_m2": 2698.9566856614,
+        "mean_net_mg_m2_year": 2698.9566856614,
+        "necessary_k_mm_day": 1.8434519701145422
+      }
+    },
+    "1.6": {
+      "radius_km": 2850.8537016130163,
+      "earth_masses": 0.032623613927968864,
+      "liquid_depth_km": 519.3031784987038,
+      "pressure_if_all_in_air_Pa": 13845.589661994449,
+      "100m": {
+        "mixed_mg_kg": 9.12146156198931,
+        "inventory_kg": 93148842599886.94,
+        "inventory_kg_m2": 0.9120480874558944,
+        "mean_net_mg_m2_year": 0.9120480874558944,
+        "necessary_k_mm_day": 0.0005475152268924638
+      },
+      "1km": {
+        "mixed_mg_kg": 9.112816994535583,
+        "inventory_kg": 930647769759862.2,
+        "inventory_kg_m2": 9.11224975870614,
+        "mean_net_mg_m2_year": 9.11224975870614,
+        "necessary_k_mm_day": 0.005470211014920919
+      },
+      "10km": {
+        "mixed_mg_kg": 9.027226018051161,
+        "inventory_kg": 9222832585713318.0,
+        "inventory_kg_m2": 90.30350336028698,
+        "mean_net_mg_m2_year": 90.30350336028698,
+        "necessary_k_mm_day": 0.054210456456752217
+      },
+      "100km": {
+        "mixed_mg_kg": 8.25236638992118,
+        "inventory_kg": 8.429241943689517e+16,
+        "inventory_kg_m2": 825.3322079875592,
+        "mean_net_mg_m2_year": 825.3322079875592,
+        "necessary_k_mm_day": 0.49545847125063913
+      },
+      "whole": {
+        "mixed_mg_kg": 6.028945959978233,
+        "inventory_kg": 2.997007940803279e+17,
+        "inventory_kg_m2": 2934.4598217295256,
+        "mean_net_mg_m2_year": 2934.4598217295256,
+        "necessary_k_mm_day": 1.7615972854926432
+      }
+    },
+    "1.8947564976675129": {
+      "radius_km": 3243.225809759741,
+      "earth_masses": 0.05000000000000001,
+      "liquid_depth_km": 443.57289161653927,
+      "pressure_if_all_in_air_Pa": 19416.82879078712,
+      "100m": {
+        "mixed_mg_kg": 12.791540321541701,
+        "inventory_kg": 169061782378939.2,
+        "inventory_kg_m2": 1.2790313936430375,
+        "mean_net_mg_m2_year": 1.2790313936430373,
+        "necessary_k_mm_day": 0.0005475109689166849
+      },
+      "1km": {
+        "mixed_mg_kg": 12.777185217915138,
+        "inventory_kg": 1688973679308617.5,
+        "inventory_kg_m2": 12.777875215052875,
+        "mean_net_mg_m2_year": 12.777875215052875,
+        "necessary_k_mm_day": 0.005469785084604891
+      },
+      "10km": {
+        "mixed_mg_kg": 12.635164625469445,
+        "inventory_kg": 1.6726049947273788e+16,
+        "inventory_kg_m2": 126.54038466395401,
+        "mean_net_mg_m2_year": 126.54038466395401,
+        "necessary_k_mm_day": 0.05416774674866763
+      },
+      "100km": {
+        "mixed_mg_kg": 11.360490508035271,
+        "inventory_kg": 1.5168797054332115e+17,
+        "inventory_kg_m2": 1147.5903875663698,
+        "mean_net_mg_m2_year": 1147.5903875663698,
+        "necessary_k_mm_day": 0.49124542848499725
+      },
+      "whole": {
+        "mixed_mg_kg": 8.276910271987209,
+        "inventory_kg": 4.7817605504822246e+17,
+        "inventory_kg_m2": 3617.625328971144,
+        "mean_net_mg_m2_year": 3617.625328971144,
+        "necessary_k_mm_day": 1.5485855616107882
+      }
+    },
+    "2.3": {
+      "radius_km": 3759.8525988150677,
+      "earth_masses": 0.08157023221612936,
+      "liquid_depth_km": 368.867127313804,
+      "pressure_if_all_in_air_Pa": 28610.61301248058,
+      "100m": {
+        "mixed_mg_kg": 18.847776017090617,
+        "inventory_kg": 334792893663648.2,
+        "inventory_kg_m2": 1.8846240488419541,
+        "mean_net_mg_m2_year": 1.8846240488419541,
+        "necessary_k_mm_day": 0.0005475042399428307
+      },
+      "1km": {
+        "mixed_mg_kg": 18.822103359811486,
+        "inventory_kg": 3344302528656034.5,
+        "inventory_kg_m2": 18.825826627133317,
+        "mean_net_mg_m2_year": 18.825826627133317,
+        "necessary_k_mm_day": 0.005469111945757888
+      },
+      "10km": {
+        "mixed_mg_kg": 18.56842814284403,
+        "inventory_kg": 3.308169984292142e+16,
+        "inventory_kg_m2": 186.2242845667378,
+        "mean_net_mg_m2_year": 186.2242845667378,
+        "necessary_k_mm_day": 0.05410022515804132
+      },
+      "100km": {
+        "mixed_mg_kg": 16.322527084097658,
+        "inventory_kg": 2.963602846052543e+17,
+        "inventory_kg_m2": 1668.278299986369,
+        "mean_net_mg_m2_year": 1668.278299986369,
+        "necessary_k_mm_day": 0.48465339451038275
+      },
+      "whole": {
+        "mixed_mg_kg": 11.973218375818885,
+        "inventory_kg": 8.062134844827643e+17,
+        "inventory_kg_m2": 4538.355951137277,
+        "mean_net_mg_m2_year": 4538.355951137277,
+        "necessary_k_mm_day": 1.3184428624606879
+      }
+    },
+    "2.4932239112839127": {
+      "radius_km": 3998.418481566536,
+      "earth_masses": 0.10000000000000007,
+      "liquid_depth_km": 341.340907605192,
+      "pressure_if_all_in_air_Pa": 33619.71734123869,
+      "100m": {
+        "mixed_mg_kg": 22.14733519373436,
+        "inventory_kg": 444913154523751.4,
+        "inventory_kg_m2": 2.21456733674852,
+        "mean_net_mg_m2_year": 2.21456733674852,
+        "necessary_k_mm_day": 0.0005475007942655629
+      },
+      "1km": {
+        "mixed_mg_kg": 22.11463569838501,
+        "inventory_kg": 4444060188345248.0,
+        "inventory_kg_m2": 22.120430550516506,
+        "mean_net_mg_m2_year": 22.120430550516506,
+        "necessary_k_mm_day": 0.005468767237254388
+      },
+      "10km": {
+        "mixed_mg_kg": 21.79173242201666,
+        "inventory_kg": 4.393511857023509e+16,
+        "inventory_kg_m2": 218.68824855485772,
+        "mean_net_mg_m2_year": 218.68824855485772,
+        "necessary_k_mm_day": 0.054065635211672
+      },
+      "100km": {
+        "mixed_mg_kg": 18.952893036629625,
+        "inventory_kg": 3.9112506710838906e+17,
+        "inventory_kg_m2": 1946.8356675787413,
+        "mean_net_mg_m2_year": 1946.8356675787413,
+        "necessary_k_mm_day": 0.4813103022953726
+      },
+      "whole": {
+        "mixed_mg_kg": 13.982968130194212,
+        "inventory_kg": 9.989466935751329e+17,
+        "inventory_kg_m2": 4972.284357634841,
+        "mean_net_mg_m2_year": 4972.284357634841,
+        "necessary_k_mm_day": 1.229282844529035
+      }
+    }
+  }
+}
