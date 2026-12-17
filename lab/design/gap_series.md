@@ -6059,6 +6059,15 @@ the original executable from measurement after a negative gas absorption
 calculation interrupted CM1. A separate trial limited absorption to zero
 where it became negative. The large solar difference preceded that change.
 
+The [17 December replay of falling rain and snow](falling_water.md) traced
+water through the same six columns. Snow crossed atmospheric layers and
+sublimated in all 767 intervals with a dry surface. Across the full sample
+73.2% of newly formed precipitation reached the sea. Excluding direct snow
+sublimation, evaporation accounted for 22.68% of evaporation plus surface
+precipitation in ExoPlaSim and 37.42% in CM1. The latter includes water
+evaporated from melting snow and graupel. Evaporation at the sea surface
+is a separate term in the water budget.
+
 ## 54. High ice and radiation at the Near-side Sea
 
 In the [radiation calculations on saved columns](open_moon_high_ice.md),

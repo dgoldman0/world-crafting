@@ -2223,6 +2223,57 @@ zero, so the ground's term at 0 is tested in the model by the run test on Earth'
 the default is one model year beside a year stored from a build of 23 patches, and the builds of 26 and of 27
 patches stand side by side in the run test's two days.
 
+## Falling rain and snow (optional study after patch 27)
+
+The [falling-water patch](patches/studies/falling-water.patch) records the
+water crossing each layer in the precipitation routine `mkrain`. Apply
+it at the package root with `patch -p1 -F0` after the lab series and
+rebuild the model. The standard series stays unchanged. In the
+`rainmod_nl` group of `rainmod_namelist`, `NFALLSTEPS` defaults to zero,
+which disables accumulation and output. A positive integer gives the
+number of precipitation calls per output mean. Use 1 for individual
+steps or match the usual weather interval for a comparison. The last
+block includes any remaining calls at shutdown.
+
+Use a separate output folder for each restart. Each process creates a
+new file `fall_<rank>.bin` on its first call and refuses to overwrite
+an existing file. The [Python reader](../../python/climate/gcm/falling_water.py)
+expects the lab's little-endian, double-precision build and equal latitude
+bands per process. Its independent count of calls detects missing whole
+intervals. For example, one replay year used 17,160 calls and a period
+of 143. With the repository's `python/` on the import path, read all
+intervals so that the trailing-record check runs.
+
+```python
+from climate.gcm.falling_water import intervals
+
+for block in intervals("157", expected_steps=17160):
+    print(block.first_step, block.steps, block.residuals())
+```
+
+Array order is level from the top, latitude from the north, longitude.
+Rates are means in mm of water per 24 hours. Combine intervals in
+proportion to their durations, especially across a partial final block.
+
+| Field | Meaning |
+|---|---|
+| `sigma`, `height_m` | Pressure divided by local surface pressure at the model level and approximate height above the surface in metres, integrated hydrostatically with virtual temperature. |
+| `rain_formed`, `snow_formed` | New precipitation in the layer, assigned to snow at or below freezing and rain above freezing. Suspended cloud water is outside this budget. |
+| `melted`, `frozen` | Transfers after that initial assignment, including a possible second conversion at the surface. These fluxes exclude the initial freezing of a cold source. |
+| `evaporated`, `sublimated` | Rain and snow returned to vapour within the layer. |
+| `rain_out`, `snow_out`, `surface` | Fluxes across the layer's lower boundary after conversions and losses, and the sum of the two at the ground. |
+| `vanished`, `vanished_step_fraction` | Water formed on calls with positive formation and exactly zero surface flux, averaged over all calls, and the fraction of all calls meeting that condition. Both arrays have one value per horizontal cell. |
+
+The reader checks each phase layer by layer and the combined column,
+with a default tolerance of 10⁻⁹ mm per 24 hours. A
+[native column test](check_fall.f90) exercises the inactive default,
+two phase changes in the last layer, complete evaporation and sublimation,
+and a short final block. The [four-year replay](../../lab/design/falling_water.md)
+also compares the independent surface diagnostics and successor restarts.
+These tests check water accounting. The model takes precipitation
+through a column within one call, so the output describes neither particle
+trajectories nor the time of descent.
+
 ## Mixed cloud phase in individual columns (optional study after patch 27)
 
 Applied after the lab series at the `exoplasim/` package root with `patch -p1 -F0` while remaining outside the

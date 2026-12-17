@@ -59,8 +59,10 @@ if [ -e "$UP/exoplasim-3.4.2.tar.gz" ]; then
       && echo "97117e177db4bdb03640eb59a3a08693408ff62992e376f4ba80dfd5acbe54e2  plasim/src/radmod.f90" | sha256sum -c --quiet - \
       && patch -p1 -F0 --quiet < "$HERE/exoplasim/patches/studies/sea-exchange.patch" \
       && echo "04fe7b78550510246570d080e15dbf936062c5cc717d2614d41c8b72126b322f  plasim/src/oceanmod.f90" | sha256sum -c --quiet - \
-      && echo "8fa96d9e52c80c4d9735b0c09004070ae0050a3b57dfef2c99b7c6d96841f168  plasim/src/icemod.f90" | sha256sum -c --quiet - ) \
-      && echo "ok  patches 01-10 give the deployed copy, and the series of $(wc -l < "$TMP/exo.series") and the optional cloud and sea trials give their expected sources" \
+      && echo "8fa96d9e52c80c4d9735b0c09004070ae0050a3b57dfef2c99b7c6d96841f168  plasim/src/icemod.f90" | sha256sum -c --quiet - \
+      && patch -p1 -F0 --quiet < "$HERE/exoplasim/patches/studies/falling-water.patch" \
+      && echo "f8e71fb205c1159d451234a1bdb9bea569a102d9c597cf6aeb8d6fe837ca2c46  plasim/src/rainmod.f90" | sha256sum -c --quiet - ) \
+      && echo "ok  patches 01-10 give the deployed copy, and the series of $(wc -l < "$TMP/exo.series") and the optional cloud, sea and falling-water studies give their expected sources" \
       || fail "ExoPlaSim series"
 fi
 

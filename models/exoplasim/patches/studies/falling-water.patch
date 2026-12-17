@@ -1,0 +1,116 @@
+--- a/plasim/src/rainmod.f90
++++ b/plasim/src/rainmod.f90
+@@ -29,4 +29,7 @@
+       real :: rdrop_rhoexp = 0.  ! the exponent that the surface pressure over rdpref takes in the breakup's lengths
+       real :: rdrop_step = 1000. ! the longest midpoint step through a layer (m)
++!     Optional falling-water budget. Zero disables file creation and accumulation.
++      integer :: nfallsteps=0, fall_count=0, fall_unit
++      real(8), allocatable :: fall_total(:,:,:), fall_dry(:,:)
+       integer :: nbeta    = 3 ! exp. to compute beta
+ !
+@@ -129,4 +132,5 @@
+       namelist/rainmod_nl/tau_bm,rh_bm,eps_bm,cin_bm   ! Lab: the simplified Betts-Miller scheme
+       namelist/rainmod_nl/dsigdeep_bm,nsub_bm   ! Lab: its cloud-depth test and its mixing within layers
++      namelist/rainmod_nl/nfallsteps
+       namelist/rainmod_nl/nshcap_bm   ! Lab: its shallow cap
+ !
+@@ -169,4 +173,6 @@
+       call mpbci(nshallow)
+       call mpbci(nstorain)
++      call mpbci(nfallsteps)
++      if(nfallsteps < 0) call mpabort('nfallsteps must be nonnegative')
+       call mpbci(nevapprec)
+       call mpbci(nrdrop_join)   ! Lab: rain from its drops
+@@ -322,4 +328,9 @@
+       endif
+ !
++      if(allocated(fall_total)) then
++       if(fall_count > 0) call fall_write
++       close(fall_unit)
++       deallocate(fall_total,fall_dry)
++      endif
+       return
+       end subroutine rainstop
+@@ -2600,4 +2611,5 @@
+        endif
+ !
++       if(nfallsteps > 0) call fall_layer(jlev,zprc+zprl,zprsc+zprsl,zdqdtl(:,jlev),zdqdts(:,jlev))
+       enddo
+ !
+@@ -2646,5 +2658,75 @@
+       return
+       end subroutine mkrain
++
++!     Accumulate fluxes only after the scheme has updated the water crossing each layer.
++!     kg m-2 s-1 of liquid equivalent. Fields 1:2 are new precipitation by air phase,
++!     3:4 melting and freezing, 5:6 evaporation and sublimation, 7:8 outgoing rain and snow.
++!     Field 9 is the virtual temperature scale height in metres for height reconstruction.
++      subroutine fall_layer(k,rain,snow,evap_rate,sub)
++      use rainmod
++      implicit none
++      integer, intent(in) :: k
++      real, intent(in) :: rain(NHOR),snow(NHOR),evap_rate(NHOR),sub(NHOR)
++      real(8), save :: rin(NHOR),sincoming(NHOR),formed(NHOR)
++      real(8) :: mass(NHOR),source(NHOR),melt(NHOR),freeze(NHOR)
++      logical :: warm(NHOR)
++      character(len=48) :: filename
++
++      if(.not.allocated(fall_total)) then
++       allocate(fall_total(NHOR,NLEV,9),fall_dry(NHOR,2))
++       fall_total=0
++       fall_dry=0
++       write(filename,'("fall_",i0,".bin")') mypid
++       open(newunit=fall_unit,file=filename,status='new',action='write',access='stream',form='unformatted')
++       write(fall_unit) 'WCFALL01',int([NLON,NLAT,NLEV,NPRO,mypid,nfallsteps,nstep],4), &
++                         real(deltsec,8),real(sigma,8)
++      endif
++      if(k==1) then
++       rin=0
++       sincoming=0
++       formed=0
++      endif
++      mass=real(dp,8)/ga
++      source=(real(dprcl(:,k),8)+dprll(:,k))*mass
++      formed=formed+source
++      warm=dt(:,k)>TMELT
++      melt=merge(sincoming,0.0_8,warm)
++      freeze=merge(0.0_8,rin,warm)
++!     The last layer has a second phase decision at the surface, before either loss.
++      if(k==NLEV) then
++       where(warm.and.dt(:,NLEP)<=TMELT) freeze=rin+sincoming+source
++       where((.not.warm).and.dt(:,NLEP)>TMELT) melt=rin+sincoming+source
++      endif
++      rin=rain*mass
++      sincoming=snow*mass
++      fall_total(:,k,1)=fall_total(:,k,1)+merge(source,0.0_8,warm)
++      fall_total(:,k,2)=fall_total(:,k,2)+merge(0.0_8,source,warm)
++      fall_total(:,k,3)=fall_total(:,k,3)+melt
++      fall_total(:,k,4)=fall_total(:,k,4)+freeze
++      fall_total(:,k,5)=fall_total(:,k,5)+evap_rate*mass*dsigma(k)
++      fall_total(:,k,6)=fall_total(:,k,6)+sub*mass*dsigma(k)
++      fall_total(:,k,7)=fall_total(:,k,7)+rin
++      fall_total(:,k,8)=fall_total(:,k,8)+sincoming
++      fall_total(:,k,9)=fall_total(:,k,9)+real(gascon,8)/ga*dt(:,k)*(1.0_8+(1.0_8/rdbrv-1.0_8)*dq(:,k))
++      if(k==NLEV) then
++!      Mass formed and fraction of steps with precipitation aloft and exactly zero arrival.
++       where(formed>0 .and. rin+sincoming==0)
++        fall_dry(:,1)=fall_dry(:,1)+formed
++        fall_dry(:,2)=fall_dry(:,2)+1
++       endwhere
++       fall_count=fall_count+1
++       if(fall_count==nfallsteps) call fall_write
++      endif
++      end subroutine fall_layer
++
++      subroutine fall_write
++      use rainmod
++      implicit none
++      write(fall_unit) int(fall_count,4),fall_total/fall_count,fall_dry/fall_count
++      fall_count=0
++      fall_total=0
++      fall_dry=0
++      end subroutine fall_write
+-
++
+ !     ===================
+ !     SUBROUTINE RDROPINI
