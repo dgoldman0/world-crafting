@@ -25,8 +25,15 @@ infrared loss by a smaller amount, both in clear air and with reconstructed
 clouds. Whether warming changes the supply of vapour abruptly remains
 a question for the [climate experiments](#test-amplification-in-a-changing-climate).
 The [test of a fixed absorption table](open_moon_trace_gases.md) uses
-weather from Terluna as a separate comparison. Experiments varying
-gravity and pressure remain proposals.
+weather from Terluna as a separate comparison.
+
+In [two five-year lab continuations](open_moon_deep_trial.md), the
+calculation of gas absorption followed the local weather. Where water
+below 243 m began 1°C warmer on average, the global surface averaged
+0.08°C warmer than in the control. Both oceans kept gaining heat.
+Since the two runs used the same methane inventory, the warming
+attributable to methane and its amplification by water vapour remain
+open. Experiments varying gravity and pressure remain proposals.
 
 ## A comparison from Terluna
 

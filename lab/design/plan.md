@@ -208,8 +208,17 @@ In a [separate comparison on Terluna weather](open_moon_trace_gases.md),
 the year 29 absorption table overestimated heat retention by methane
 and nitrous oxide together by 2.84 W/m² across 320 profiles from
 years 110–129 with clouds reconstructed. The mean global gain of
-3.75 W/m² would fall to 0.91 W/m² at unchanged weather. The
-[remaining comparisons](methane_water_vapour.md) include the Earth
+3.75 W/m² would fall to 0.91 W/m² at unchanged weather.
+
+In [two lab continuations](open_moon_deep_trial.md) from year 129,
+gas absorption varied with local weather. Over five years the Moon
+gained 2.39 W/m² with the original ocean and 2.70 W/m² when the
+water below 243 m began 1°C warmer on average. In the warmer trial the
+deep layers gained less heat, while the upper layers gained more.
+The seas as a whole continued to take up about 6 W/m² of water area
+in both runs. The equilibrium temperature remains open.
+
+The [remaining comparisons](methane_water_vapour.md) include the Earth
 control, separate changes in gravity and pressure, and the causes of
 the table error. Paired climate runs would measure how much extra
 vapour methane warming produces and how strongly the vapour amplifies

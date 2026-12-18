@@ -83,6 +83,13 @@ require heat storage in the sea as a whole and in deep water separately
 to fall within 1 W/m² of zero. Changing the instantaneous infrared
 calculation leaves the measured storage history unchanged.
 
+In the [five-year lab continuations](open_moon_deep_trial.md) from
+the end of year 129, the absorption calculation followed the changing
+weather in both runs. With the original ocean, global heat gain averaged
+2.39 W/m². With the deep water initially 1°C warmer on average it was
+2.70 W/m². The two values describe years 130–134, while the estimate
+of 0.91 W/m² applies to the fixed weather of years 110–129.
+
 ## Comparing the same weather
 
 The source is [Terluna’s full-sunlight experiment](https://github.com/dgoldman0/Terluna/tree/cf18ea4ff54f235f7dad8a00ba8dde48d75944d1/research/studies/water_lock).
