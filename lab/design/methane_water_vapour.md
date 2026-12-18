@@ -1,6 +1,6 @@
 # Methane forcing and water vapour feedback
 
-18 December 2026 · Proposed investigation for the [World-crafting lab](../README.md)
+18 December 2026 · First results and proposed experiments for the [World-crafting lab](../README.md)
 
 **Test whether water vapour amplifies methane warming and how the effect
 varies with gravity and atmospheric mass.** After an increase in methane,
@@ -10,6 +10,22 @@ vapour may reduce the effect of a further increase in methane.
 Both effects can occur in the same column. A radiation table calculated for
 the original humidity could then overestimate methane's contribution as the
 climate warms.
+
+## First results from the lab
+
+In [64 Open Moon night profiles](open_moon_vapour.md), two effects
+occurred together. With temperatures and cloud properties fixed, 15% more
+water vapour reduced emission to space by 1.50 W/m² in the cooler sample
+and 2.78 W/m² in the warmer one. The same increase in humidity reduced
+the additional effect of methane by 0.18 and 0.26 W/m² respectively.
+The warmer profiles gained more than twice as much water per square metre.
+
+In 16 of those profiles, each successive equal addition of water reduced
+infrared loss by a smaller amount, both in clear air and with reconstructed
+clouds. Whether warming changes the supply of vapour abruptly remains
+a question for the [climate experiments](#test-amplification-in-a-changing-climate).
+The tests of a fixed absorption table and the comparisons across worlds
+remain proposals.
 
 ## A comparison from Terluna
 

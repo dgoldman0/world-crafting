@@ -197,12 +197,18 @@ revises this section with the ports.
 
 ## Methane forcing and water vapour feedback
 
-The [proposed comparison](methane_water_vapour.md) uses the lab's
-radiation tools to vary methane and humidity independently on the
-Earth control and on lower-gravity worlds. Test how overlapping
-absorption changes the methane effect as air moistens, then measure
-the error from using a fixed background profile. Paired climate runs
-would test how strongly water vapour amplifies surface warming.
+On [64 Open Moon night profiles](open_moon_vapour.md), a 15% rise in
+water vapour at fixed temperatures and cloud properties reduced emission
+to space by 1.50 W/m² in the cooler sample and 2.78 W/m² in the warmer
+sample. Overlapping absorption weakened methane's own contribution by
+0.18 and 0.26 W/m² respectively. In 16 profiles tested at intermediate
+humidities, each equal addition of water had a smaller effect.
+
+The [remaining comparisons](methane_water_vapour.md) include the Earth
+control, separate changes in gravity and pressure, and the error from
+using a fixed background profile. Paired climate runs would measure how
+much extra vapour methane warming produces and how strongly the vapour
+amplifies that warming.
 
 ## Nitrogen over an ocean
 
