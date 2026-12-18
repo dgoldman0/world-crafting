@@ -204,11 +204,16 @@ sample. Overlapping absorption weakened methane's own contribution by
 0.18 and 0.26 W/m² respectively. In 16 profiles tested at intermediate
 humidities, each equal addition of water had a smaller effect.
 
-The [remaining comparisons](methane_water_vapour.md) include the Earth
-control, separate changes in gravity and pressure, and the error from
-using a fixed background profile. Paired climate runs would measure how
-much extra vapour methane warming produces and how strongly the vapour
-amplifies that warming.
+In a [separate comparison on Terluna weather](open_moon_trace_gases.md),
+the year 29 absorption table overestimated heat retention by methane
+and nitrous oxide together by 2.84 W/m² across 320 profiles from
+years 110–129 with clouds reconstructed. The mean global gain of
+3.75 W/m² would fall to 0.91 W/m² at unchanged weather. The
+[remaining comparisons](methane_water_vapour.md) include the Earth
+control, separate changes in gravity and pressure, and the causes of
+the table error. Paired climate runs would measure how much extra
+vapour methane warming produces and how strongly the vapour amplifies
+that warming.
 
 ## Nitrogen over an ocean
 

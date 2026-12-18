@@ -24,8 +24,9 @@ In 16 of those profiles, each successive equal addition of water reduced
 infrared loss by a smaller amount, both in clear air and with reconstructed
 clouds. Whether warming changes the supply of vapour abruptly remains
 a question for the [climate experiments](#test-amplification-in-a-changing-climate).
-The tests of a fixed absorption table and the comparisons across worlds
-remain proposals.
+The [test of a fixed absorption table](open_moon_trace_gases.md) uses
+weather from Terluna as a separate comparison. Experiments varying
+gravity and pressure remain proposals.
 
 ## A comparison from Terluna
 
@@ -48,8 +49,13 @@ vapour column grew from 67.3 to 174.5 kg/m². The surface warmed from
 mean profile for year 129, the original table gave 14.76 W/m² of additional heat retention
 from the gas pair. Recomputing absorption for that atmosphere gave 10.49 W/m².
 The **4.27 W/m²** discrepancy measures the error for the gas pair on one
-profile. How much arose from humidity, how much from the changed temperature
-structure and how much persists under clouds remain open questions.
+profile. In [320 profiles from years 110–129](open_moon_trace_gases.md),
+the corresponding differences from detailed radiation calculations
+averaged 3.49 W/m² with clouds removed and 2.92 W/m² with the
+clouds reconstructed. Recalculating absorption while retaining the
+original treatment of cloud transmission and layer emission gave an
+excess of 2.84 W/m² with clouds. Separating the contributions of
+temperature, pressure and humidity to that excess requires further tests.
 
 ## Separate the three effects
 
