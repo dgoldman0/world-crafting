@@ -2,20 +2,20 @@
 
 18 December 2026 · [Numerical record](../validation/open_moon_deep_trial.json) · [Methane and water vapour](methane_water_vapour.md)
 
-**Warming the deep seas by an average of 1°C shifted heat uptake toward the
+**Warming the deep seas by an average of 1 K shifted heat uptake toward the
 surface. The seas as a whole kept gaining heat at nearly the same rate
 as in the control.** Both lab runs updated methane and nitrous oxide
 absorption as the weather changed. Only one started with warmer water
 below 243 m. Over five years its deep layers took up 1.05 W/m² less
 heat than in the control, while the water above them took up 1.28 W/m²
-more. By the fifth year the global surface was 0.22°C warmer in that
+more. By the fifth year the global surface was 0.22 K warmer in that
 run, with both climates still gaining energy.
 
 ## Where the extra heat went
 
 The one-time addition supplied as much heat as the deep water would
 gain in 18.6 model years at the [preceding 20-year rate](open_moon_trace_gases.md#what-the-energy-difference-means).
-After five years the deep water in the warmer trial was still 0.95°C
+After five years the deep water in the warmer trial was still 0.95 K
 warmer than in the control. The difference in heat content below 243 m
 amounted to 95.1% of the initial addition. Across all depths the
 difference grew from 3.297 to
@@ -24,15 +24,19 @@ gained slightly more heat overall.
 
 | Quantity in years 130–134 | Original ocean | Warmer deep water |
 |---|---:|---:|
-| Global surface temperature | 22.40°C | 22.48°C |
+| Global surface temperature | 295.55 K | 295.63 K |
 | Global radiation gain | 2.39 W/m² | 2.70 W/m² |
 | Storage from the surface to 243 m | 0.87 W/m² | 2.15 W/m² |
 | Storage below 243 m | 5.17 W/m² | 4.12 W/m² |
 | Storage in all seas | 6.03 W/m² | 6.26 W/m² |
-| Deep temperature at the end of year 134 | 16.36°C | 17.31°C |
+| Deep temperature at the end of year 134 | 289.51 K | 290.46 K |
 
-The first five rows give five-year means. Heat storage uses water
-area, which covers 38.40% of the Moon. Spread across the entire
+The first five rows give five-year means. To express the ocean model’s
+native temperatures in kelvin, the table adds 273.15 to their values
+in the numerical record.
+
+Heat storage uses water area, which covers 38.40% of the Moon.
+Spread across the entire
 surface, the seas gained 2.32 W/m² in the control and 2.40 W/m² in
 the warmer trial. The differences of 0.08 and 0.30 W/m² from the
 global gains include heat storage outside the seas and any model
@@ -40,11 +44,12 @@ energy imbalance. Totals use unrounded rates.
 
 ![Annual surface temperature and radiation gain over the Moon alongside heat storage in all seas and below 243 m.](../validation/open_moon_deep_trial.svg)
 
-The annual mean surface temperatures differed by less than 0.03°C in
-each of the first three years. The gap then grew to 0.14°C and 0.22°C.
-In year 134 the control averaged 22.41°C and the warmer trial 22.62°C.
-The mean difference across all five years was 0.08°C. With only one
-pair of runs, the contribution of weather variability remains uncertain.
+The annual mean surface temperatures differed by less than 0.03 K in
+each of the first three years. The gap then grew to 0.14 K and 0.22 K,
+calculated before rounding. In year 134 the control averaged 295.56 K
+and the warmer trial 295.77 K. Across all five years the mean difference
+was 0.08 K. With only one pair of runs, the contribution of weather
+variability remains uncertain.
 
 The reduction in deep heat uptake was greatest in the first year,
 when the warmer trial gained 3.25 W/m² below 243 m compared with
@@ -52,10 +57,10 @@ when the warmer trial gained 3.25 W/m² below 243 m compared with
 rates averaged 4.34 and 4.98 W/m². By year 134 the difference had
 narrowed to 0.33 W/m².
 
-In the Near-side Sea the initial mean increment below 243 m was 0.391°C.
-The temperature difference from the control narrowed to 0.305°C by
+In the Near-side Sea the initial mean increment below 243 m was 0.391 K.
+The temperature difference from the control narrowed to 0.305 K by
 year 134. In South Pole–Aitken the corresponding difference fell from
-1.186 to 1.148°C. Despite the larger initial addition there, deep
+1.186 to 1.148 K. Despite the larger initial addition there, deep
 water in that basin still gained 10.38 W/m² of its own surface area
 compared with 12.21 W/m² in the control.
 
@@ -121,21 +126,22 @@ years 130–149, the control would need to **lose** at least 0.68 W/m²
 from the ocean as a whole and 0.39 W/m² from the deep layers on average
 over the next 15 years. The warmer trial would need corresponding
 losses of 0.75 and 0.04 W/m². These limits follow from the measured
-storage in the first five years. Future rates remain uncertain.
+storage in the first five years. The [20-year assessment](open_moon_control_window.md)
+found that the control continued to gain heat over years 135–149,
+averaging 5.22 W/m² in all seas and 4.47 W/m² below 243 m. The warmer
+trial ended after year 134.
 
 Because the deep seas kept warming from both initial temperatures,
 these trials leave the upper limit of the search for equilibrium open.
-The control preserves the ocean’s history and is the better starting
-point for measuring further adjustment. Both runs began in an already
-warm climate with the same methane inventory. The final temperature
-and the existence of a threshold for entering a tropical state remain
-unresolved.
+Both runs began in an already warm climate with the same methane
+inventory. The final temperature and the existence of a threshold for
+entering a tropical state remain unresolved.
 
 ## Initial conditions
 
 The two lab continuations use the state at the end of coupled year 129
 in [Terluna’s water lock study](https://github.com/dgoldman0/Terluna/tree/cf18ea4ff54f235f7dad8a00ba8dde48d75944d1/research/studies/water_lock).
-The annual mean surface temperature that year was 22.47°C and the seas
+The annual mean surface temperature that year was 295.62 K and the seas
 gained 9.26 W/m² of water area. In both continuations the atmosphere
 exchanges heat, water and momentum with the ocean every 1,800 seconds,
 for 17,160 steps per year. Incident sunlight normal to the beam remains
@@ -157,18 +163,18 @@ South Pole–Aitken retains its salt inventory and the other seas use
 the original numerical fresh water treatment. Only the temperatures of
 2,018 wet cells in the six layers below 243 m differ. The control starts
 from the original ocean. In the warmer trial the mean potential
-temperature below 243 m increases from 16.122°C to 17.122°C, weighted
+temperature below 243 m increases from 289.272 K to 290.272 K, weighted
 by water volume. The extra heat per unit area of the Moon is
 1.266 GJ/m². Each layer then evolves freely.
 
-Adding 1°C uniformly would make the deeper water less dense than the
+Adding 1 K uniformly would make the deeper water less dense than the
 water above it at 220 interfaces. To preserve the stratification,
 the increment at each wet point is proportional to
 `tanh(max(T₁₉₈ − T, 0) / 3 K)`, where T₁₉₈ is the temperature at the
 centre of the layer immediately above 243 m in the same column.
 The common scale factor sets the volume mean. Local increments range
-from 0.001 to 1.309°C, averaging 0.391°C in the deep Near-side Sea
-and 1.186°C in deep South Pole–Aitken. At each affected interface the
+from 0.001 to 1.309 K, averaging 0.391 K in the deep Near-side Sea
+and 1.186 K in deep South Pole–Aitken. At each affected interface the
 density difference retains at least 56% of its original value, with
 both layers evaluated at the same pressure using the ocean model’s
 JMD95Z equation of state. This test checks static stability. The

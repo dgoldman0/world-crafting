@@ -29,11 +29,20 @@ weather from Terluna as a separate comparison.
 
 In [two five-year lab continuations](open_moon_deep_trial.md), the
 calculation of gas absorption followed the local weather. Where water
-below 243 m began 1°C warmer on average, the global surface averaged
-0.08°C warmer than in the control. Both oceans kept gaining heat.
-Since the two runs used the same methane inventory, the warming
-attributable to methane and its amplification by water vapour remain
-open. Experiments varying gravity and pressure remain proposals.
+below 243 m began 1 K warmer on average, the global surface averaged
+0.08 K warmer than in the control. Both oceans kept gaining heat.
+
+In the [full 20 years of the control](open_moon_control_window.md), the
+surface averaged 295.73 K and the Moon gained 2.13 W/m² globally.
+Below 243 m the seas warmed by 0.87 K, compared with the 1 K added
+at the start of the shorter trial. In the Near-side Sea the deep water
+warmed by 0.92 K, more than twice the original 0.39 K addition
+there. In South Pole–Aitken the deep water warmed by 1.01 K,
+compared with the imposed 1.19 K. The two trials used the same
+methane budget, so separating methane warming from its amplification
+by water vapour still requires experiments that vary the gases
+independently.
+Experiments varying gravity and pressure remain proposals.
 
 ## A comparison from Terluna
 

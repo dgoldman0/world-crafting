@@ -231,10 +231,12 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 ## Reading order
 
 Primary climate reports use kelvin (K) for temperatures, ranges and differences.
-The atmosphere records absolute temperature in kelvin. The ocean's native temperature fields
-and the earlier [sea](validation/open_moon_seas.json) and [deep water](validation/open_moon_deep_water.json)
-summaries use Celsius for absolute values. Add 273.15 to those values when reporting them
-in kelvin. Temperature differences and ranges keep their numerical values.
+The atmosphere records absolute temperature in kelvin. The ocean model and the earlier
+[sea](validation/open_moon_seas.json), [deep water](validation/open_moon_deep_water.json)
+and [paired trial](validation/open_moon_deep_trial.json) records use Celsius for absolute
+ocean temperatures. Add 273.15 to those values when reporting them in kelvin. Temperature
+differences and ranges keep their numerical values. The [20-year control record](validation/open_moon_control_window.json)
+uses kelvin for air and water.
 
 | Document | Holds |
 |---|---|
@@ -245,7 +247,8 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/plan.md](design/plan.md) | The stages that build the lab, each with its acceptance check and its state |
 | [design/methane_water_vapour.md](design/methane_water_vapour.md) | First Open Moon results and proposed tests of methane forcing, water vapour feedback and errors from fixed absorption tables across gravities and pressures. |
 | [design/open_moon_trace_gases.md](design/open_moon_trace_gases.md) | [Gas heating in 320 profiles](validation/open_moon_trace_gases.json) from Terluna’s warmer climate. With clouds reconstructed, the original absorption table overestimated heat retention by 2.84 W/m² on average. |
-| [design/open_moon_deep_trial.md](design/open_moon_deep_trial.md) | [Five years with local gas absorption](validation/open_moon_deep_trial.json) from two deep ocean temperatures. Warming the water below 243 m by 1°C on average reduced heat uptake there while the upper layers gained more heat. |
+| [design/open_moon_deep_trial.md](design/open_moon_deep_trial.md) | [Five years with local gas absorption](validation/open_moon_deep_trial.json) from two deep ocean temperatures. Warming the water below 243 m by 1 K on average reduced heat uptake there while the upper layers gained more heat. |
+| [design/open_moon_control_window.md](design/open_moon_control_window.md) | [Twenty years with the original ocean](validation/open_moon_control_window.json) and local gas absorption. The surface averaged 295.73 K. Water below 243 m warmed by 0.87 K as the seas continued to store heat. |
 | [design/open_moon_vapour.md](design/open_moon_vapour.md) | [Infrared fluxes](validation/open_moon_vapour.json) for 64 nighttime profiles at fixed temperatures. With reconstructed clouds, a 15% rise in vapour cut emission to space by 1.50 W/m² in the cooler sample and 2.78 W/m² in the warmer sample. |
 | [design/steam_boundary.md](design/steam_boundary.md) | Radiation from steam over a low-gravity ocean on 13 December 2026. The effect of atmospheric expansion, the pressure at the top of the column and the comparison of two water line lists on PyRADS profiles. |
 | [design/steam_density.md](design/steam_density.md) | Steam density and atmospheric thickness on 13 December 2026. The four comparisons with published curves, the ocean temperature at fixed sunlight and the effect of the wind on hotter worlds. |

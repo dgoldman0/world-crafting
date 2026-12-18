@@ -213,10 +213,16 @@ years 110–129 with clouds reconstructed. The mean global gain of
 In [two lab continuations](open_moon_deep_trial.md) from year 129,
 gas absorption varied with local weather. Over five years the Moon
 gained 2.39 W/m² with the original ocean and 2.70 W/m² when the
-water below 243 m began 1°C warmer on average. In the warmer trial the
+water below 243 m began 1 K warmer on average. In the warmer trial the
 deep layers gained less heat, while the upper layers gained more.
 The seas as a whole continued to take up about 6 W/m² of water area
-in both runs. The equilibrium temperature remains open.
+in both runs.
+
+With the original ocean, the [20-year control](open_moon_control_window.md)
+averaged 295.73 K at the surface and gained 2.13 W/m² globally.
+The seas gained 5.43 W/m² of water area, including 4.65 W/m² below
+243 m. Both storage rates exceeded the 1 W/m² limit, leaving the
+equilibrium temperature unresolved.
 
 The [remaining comparisons](methane_water_vapour.md) include the Earth
 control, separate changes in gravity and pressure, and the causes of

@@ -76,7 +76,7 @@ over the century.
 
 In the original run the seas gained 8.10 W/m² of water area in the
 final 20 years. Water below 243 m absorbed 5.74 W/m² of water area,
-or 71% of the total. Its mean temperature rose from 15.05°C to 16.12°C.
+or 71% of the total. Its mean temperature rose from 288.20 K to 289.27 K.
 The ocean figures use water area, while the global heat gain uses the
 whole lunar surface. The [settlement criteria](https://github.com/dgoldman0/Terluna/blob/cf18ea4ff54f235f7dad8a00ba8dde48d75944d1/research/studies/water_lock/methods.md#acceptance)
 require heat storage in the sea as a whole and in deep water separately
@@ -86,9 +86,15 @@ calculation leaves the measured storage history unchanged.
 In the [five-year lab continuations](open_moon_deep_trial.md) from
 the end of year 129, the absorption calculation followed the changing
 weather in both runs. With the original ocean, global heat gain averaged
-2.39 W/m². With the deep water initially 1°C warmer on average it was
+2.39 W/m². With the deep water initially 1 K warmer on average it was
 2.70 W/m². The two values describe years 130–134, while the estimate
 of 0.91 W/m² applies to the fixed weather of years 110–129.
+
+Over [years 130–149 with the original ocean](open_moon_control_window.md),
+the mean global gain was 2.13 W/m² as the atmosphere and ocean evolved.
+Applying the original table and the local calculation to the same
+19,200 sampled columns from this control gave a mean excess of
+3.30 W/m² for the table.
 
 ## Comparing the same weather
 
