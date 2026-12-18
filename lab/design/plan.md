@@ -195,6 +195,15 @@ studies (Terluna's `research/decisions.md` at `03da9585`, line 846). [gap_series
 Earth, an all-ocean twin of the Moon and the Moon that separate the gap's causes, Earth first; `PLAN.md` step 4
 revises this section with the ports.
 
+## Methane forcing and water vapour feedback
+
+The [proposed comparison](methane_water_vapour.md) uses the lab's
+radiation tools to vary methane and humidity independently on the
+Earth control and on lower-gravity worlds. Test how overlapping
+absorption changes the methane effect as air moistens, then measure
+the error from using a fixed background profile. Paired climate runs
+would test how strongly water vapour amplifies surface warming.
+
 ## Nitrogen over an ocean
 
 The [proposed first profiles](waterworld_nitrogen.md) for stage 11

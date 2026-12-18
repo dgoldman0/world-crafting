@@ -243,6 +243,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/architecture.md](design/architecture.md) | The lab: principles, concepts, components, the stage graph, adapters, calibration envelopes, the registry of Earth assumptions, storage, jobs, decisions |
 | [design/world_spec.md](design/world_spec.md) | The draft specification schema, with the Open Moon worked through value by value |
 | [design/plan.md](design/plan.md) | The stages that build the lab, each with its acceptance check and its state |
+| [design/methane_water_vapour.md](design/methane_water_vapour.md) | Proposed tests of methane forcing, water vapour feedback and errors from fixed absorption tables across gravities and pressures. |
 | [design/steam_boundary.md](design/steam_boundary.md) | Radiation from steam over a low-gravity ocean on 13 December 2026. The effect of atmospheric expansion, the pressure at the top of the column and the comparison of two water line lists on PyRADS profiles. |
 | [design/steam_density.md](design/steam_density.md) | Steam density and atmospheric thickness on 13 December 2026. The four comparisons with published curves, the ocean temperature at fixed sunlight and the effect of the wind on hotter worlds. |
 | [design/steam_escape.md](design/steam_escape.md) | Heating a steam wind on 13 December 2026. The energy required to lift water, the variation in solar heating and the proposed tests of molecular escape. |
