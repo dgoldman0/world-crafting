@@ -107,13 +107,20 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
 - The lab's target stage finds a lock, the knob value that holds a target, within one steered run, as
   `lab/design/target_stage.md` sets out (the author's decisions of 6 December 2026). Every knob that follows a
   target declares its bounds in its scenario with their basis, and the lab supplies no default and no general cap:
-  the Open Moon's sunlight scale runs from 0.80, the array's deepest dimming, to 1.00, the Sun's light through the
+  the Open Moon's direct sunlight scale runs from 0.80, the array's deepest dimming, to 1.00, the Sun's light through the
   shield, while a study that seeks a star or an orbit for a world states its own range. A calibration that holds
   only near the state it was fitted on is fitted with the world held at the target, and the lock follows. The thin
   sea and its test wait for the waterworld work. The stage is built within stage 5 of the lab's plan, and its
   validation runs go in an accepted order, each at the author's word: the known answer on the Open Moon, the Earth
   control from a cold start, the Open Moon from a cold start, then one round of hold, fit and lock, the last two
   after the decision on the correction's form where it changes the Open Moon's table.
+- **Energy from the orbital array (19 December 2026).** At full filtered sunlight the Open Moon can still
+  receive energy from reflections, the array's own infrared emission and, where thrusters use propellant,
+  their exhaust. When the lab generalises the array, it must flag any scenario limit exceeded by these
+  contributions individually or together, even at a direct sunlight scale below 1.00. Report the contributions,
+  the limit and the excess on the same physical basis. The same checks apply if graphics or neural processors
+  accelerate the analysis. The [array programme](#the-orbital-shield-array-beside-the-blocks)
+  assigns this work to the design and climate calculations.
 - The gas tables of the lab's reference radiation become a standing product of its toolkit (the author's decision
   of 6 December 2026): the correlated-k tables of water vapour, CO₂ and ozone in nitrogen–oxygen air, which span
   0.1 Pa to 3.2 bar, 100 to 375 K and water vapour up to half the air (`notes/reference_radiation.md`), built from
@@ -1013,8 +1020,8 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
     the low-reading reference, which holds the baseline configuration 15.6 K warmer at one sunlight. A statement
     of the Open Moon's climate from those runs waits on a sunlight search, while paired differences keep the
     standing section 22 gave them.
-  - **The sunlight's bound.** A scale of 1.00 is the Sun's 1,361 W/m² through the Open Moon's shield, 1,236 W/m²,
-    and the array removes light, so 1.00 bounds every state of the design. An earlier wording of this entry
+  - **The sunlight's bound.** A scale of 1.00 gives 1,236 W/m² of the Sun's 1,361 W/m² through the Open Moon's
+    shield. This bound applies to the direct beam varied in this search. An earlier wording of this entry
     proposed a search up to a scale of 1.03, beyond that bound, and is withdrawn. By the method of the run's rules
     the scale for 300.3 K is 1.01 to 1.02 with the twin runs' feedback, 0.98 with this run's 0.80 W/m² per kelvin
     and 0.98 by the first year's loss, each an estimate. Under the table in force the baseline configuration
@@ -2064,9 +2071,10 @@ atmosphere would otherwise escape too quickly.
 
 ### The orbital shield array, beside the blocks
 
-The array is the Open Moon's shield and the starting point of the waterworlds' protection (stage 13). It reaches the
-climate through the scenario's filter, the sunlight's scale and the infrared glow, of which the lab holds only the
-filter's tables today. Its line moves beside the five blocks on a branch of `lab` in a worktree of its own, in the
+The array is the Open Moon's shield and the starting point of the waterworlds' protection (stage 13). The lab
+already reads a filter, a direct sunlight scale and prescribed infrared fluxes by day and night. Deriving the
+energy received from an array design and checking it against the scenario's limits remain future work.
+The array work proceeds beside the five blocks on a branch of `lab` in a worktree of its own, in the
 four steps of `lab/design/array.md` (`lab` 0a772e8), whose contents, acceptance and costs are proposals. In Terluna
 no tile design closes within the annulus allowance of 13.765 g/m², and the coupled design search is Terluna's own
 stated next step, so the search of step 4 is where the line arrives.
@@ -2074,8 +2082,8 @@ stated next step, so the search of step 4 is where the line arrives.
 | Step | What | Rough cost |
 |---|---|---|
 | 1 | The core's port: the flexible structure, the coupled fleet, the optics, the ephemeris and gravity and the annulus film, about 1,850 lines of code with their tests, after a rights review of the outside inputs that the film and the ephemeris read | Two or three subagent ports of the size of ExoPlaSim's; tests of minutes on the laptop |
-| 2 | Generalisation: the environment as a versioned input (bodies, star, array, protected target), the gates recomputed from each film's coefficients, the supports' inertia distributed or given a stated sensitivity | Of step 1's order, estimated once step 1 has shown the interfaces |
-| 3 | The climate's coupling: an array design yields the scenario's filter, sunlight scale and glow, and a changed array marks the climate's runs stale | Small: one stage's adapter and its tests |
+| 2 | Generalise the environment as a versioned input (bodies, star, array, protected target), recompute the gates from each film's coefficients and distribute the supports' inertia or report its sensitivity. Check each design against the declared energy limits. | Of step 1's order, estimated once step 1 has shown the interfaces |
+| 3 | Derive the filter, direct sunlight, reflected light, thermal emission and any exhaust contribution. Check the scenario limits and mark affected climate runs stale when the design changes. | Climate adapter and tests, with the cost of any exhaust calculation still to estimate |
 | 4 | The search: the tile's engineering and the algebraic screen first, then the handoff's loop and record contract on the CPU, and the NPU as a backend measured on the device | About a week of agent work before the device; compute bounded by measured costs |
 
 **State on 29 November 2026.** Reviewed and decided, and step 1 done the same day (`lab` 1b5184f, merged in f5372c5):
