@@ -163,8 +163,21 @@ Stage 1 body light review (`v3_stage1_body.md`, 15 blocking findings folded), St
 (`v3_stage3_conclusion.md`, 11 blocking findings folded, author-approved closing paragraph preserved), Stage 4
 Abstract light review (`v3_stage4_abstract.md`, 9 blocking findings folded and tightened to 532 words so Title,
 Abstract and `Note on terms.` fit on Page 1), and the closing whole-paper review (`v3_closing_review.md`, 9 blocking
-findings and 4 minor polish clusters folded). The author's reading comes next ahead of full G7 page-by-page review,
-tagging `paper-v3`, pushing, and Zenodo upload.
+findings and 4 minor polish clusters folded).
+
+On 14 December 2026, after the author read the 45-page Version~3 draft (`0f524d5`) and judged the manuscript and
+abstract overly long from additive edits, Antigravity carried out an Option~A tightening and structure pass in
+synthesis order: Stage~1 body tightening, unnumbered `\subsection` headings across long sections, and float
+containment (`placeins` plus converting Tables~3 and~5 to `xltabular` so all eight tables stay inside their own
+sections ahead of References; `v3_optionA_stage1_body.md`, 11 blocking findings folded), Stage~2 Introduction
+tightening (`v3_optionA_stage2_introduction.md`, 7 blocking findings folded), Stage~3 Conclusion tightening
+(`v3_optionA_stage3_conclusion.md`, 6 blocking findings folded, author-approved closing paragraph preserved
+verbatim), Stage~4 Abstract tightening (`v3_optionA_stage4_abstract.md`, 4 blocking findings folded, author-approved
+opening three sentences preserved verbatim), and a closing whole-paper review (`v3_optionA_closing_review.md`,
+6 blocking findings folded). Before posting Version~3 publicly, two independent pre-posting challenger audits
+(`v3_preposting_audit.md`, 14–15 December 2026) verified physics math, pinned Fortran sources, licences, upstream
+credit, and concurrence-vs-validation boundaries; all nine must-fix items and minor precision refinements were folded
+ahead of the reproducible double PDF build and `paper-v3` release tag.
 
 ## Reviewers
 
@@ -177,7 +190,7 @@ tagging `paper-v3`, pushing, and Zenodo upload.
 | Codex, drafting assistant | Wrote a fresh conclusion on 18 October 2026, revised it after rounds 11 and 12, and replaced its lunar framing after the author's review | `conclusion_rewrite_2026-10-18.md`, `conclusion_ensemble_rewrite_2026-10-18.md` |
 | Fresh Codex reviewer agents | Separate prose and evidence readings in rounds 11–13; bounded verification of round 13's dispositions; whole-manuscript terminology and framing review in round 14 | `editorial_round11_conclusion_*.md`, `editorial_round12_conclusion_*.md`, `editorial_round13_conclusion_*.md`, `editorial_round14_whole_*.md` |
 | Claude subagents, record keepers | Reconstructed the dispositions of rounds 2–5 from the revision commits | `editorial_round<n>_dispositions.md`, n = 2–5 |
-| Fresh Antigravity reviewer agents | Version 3 synthesis light readings by stage (body, Introduction, Conclusion, Abstract) and closing whole-paper editorial review | `v3_stage1_body.md`, `v3_stage2_introduction.md`, `v3_stage3_conclusion.md`, `v3_stage4_abstract.md`, `v3_closing_review.md` |
+| Fresh Antigravity reviewer agents | Version 3 synthesis light readings by stage (body, Introduction, Conclusion, Abstract) and closing whole-paper editorial reviews (initial renewal and Option~A tightening pass) | `v3_stage1_body.md`–`v3_closing_review.md`, `v3_optionA_stage1_body.md`–`v3_optionA_closing_review.md` |
 | The author | Readings of the drafts, decisive on framing and prose; resolution of exceptions; the competing-interests declaration | First draft read 2026-10-17 (framing and prose rejected; the author counts this stream-of-thought reading as its cadence review); second draft read during round 1 (still Moon-centred); third draft read 2026-10-17 (the rest stands for now; conclusions rejected); conclusion of 94d337a read 2026-10-18 (rejected as a summary); conclusion of 04a6c27 read 2026-10-18 (still a summary; a witticism, an overstatement and a slight to ExoPlaSim's developers); Codex conclusion read 2026-10-18 (lunar framing rejected; model ensemble restated as the purpose); ensemble Conclusion read 2026-10-18 (accepted; terracompatible to be defined early and used throughout, with one prospective sentence); abstract read 2026-10-18 (opening accepted, the rest a walk through the sections; the rewrite approved); the paper read 2026-10-19 (the review history and other accounts of its own making out of place in a standalone paper), then read whole after round 20 (good overall; verbs that give a subject an act it cannot perform remain); the final reading before release, 2026-10-19 (the AI-use statement to open "The author", as the competing-interests statement does; otherwise final) |
 
 The Claude and Codex agent readings are AI-assisted editorial reviews. Review by a person other than the
@@ -198,6 +211,8 @@ author, or by a journal, remains pending; the records identify the reviewer and 
 | `final_skim_2026-10-19.md`, `editorial_round19.md`, `final_reader_review_2026-10-19.md`, `editorial_round20.md` | Codex's final skim and final reader review of 19 October, the removal of the paper's account of its own making, and the three inferences narrowed after the second review |
 | `final_reader_review_2026-10-19.md` | The subsequent whole-paper reading, three unresolved inference claims, and checks of the revised declarations |
 | `v3_stage1_body.md`, `v3_stage2_introduction.md`, `v3_stage3_conclusion.md`, `v3_stage4_abstract.md`, `v3_closing_review.md` | Version 3 synthesis-order light reviews and closing whole-paper review with full dispositions (13 December 2026) |
+| `v3_optionA_stage1_body.md`, `v3_optionA_stage2_introduction.md`, `v3_optionA_stage3_conclusion.md`, `v3_optionA_stage4_abstract.md`, `v3_optionA_closing_review.md` | Version 3 Option~A tightening synthesis-order light reviews and closing whole-paper review with full dispositions (14 December 2026) |
+| `v3_preposting_audit.md` | Dual independent pre-posting factual, source-code, upstream-credit, and concurrence-vs-validation audit with dispositions ahead of `paper-v3` release (14–15 December 2026) |
 | `g7_visual_review.md` | The exact-build page review: renderers, the PDF hash and page-by-page observations |
 | `release_register.md` | PASS / BLOCKED / DEFERRED by gate, with the exact PDF and source hashes |
 

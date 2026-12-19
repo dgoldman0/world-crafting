@@ -1,124 +1,108 @@
 \section{Verification}
 
-Six kinds of verification test the ensemble across three steps of distance from the source code
-(Table~\ref{tab:verification}). First, identity, conservation and reproduction checks inspect software mechanics
-alone: opt-in patches reproduce the released model bit for bit at neutral settings, patch series rebuild every
-source byte for byte from checksum-pinned archives, restarted and multithreaded runs repeat identically, and
-coupled interfaces conserve heat, water, salt and particle counts to machine precision. Second, arithmetic and
-similarity checks test implementations against closed formulas, direct solvers or dimensionless gravity scaling,
-checking whether every gravity-dependent term rescales cleanly while leaving Earth's empirical coefficients
-untested physically. Third, radiative comparisons, Earth controls and storm benchmarks test the ensemble against
-external standards---line-by-line and independent correlated-$k$ radiation codes, observed terrestrial climate
-diagnostics and published Earth thunderstorms.
+Four groups of verification checks test the ensemble at three distances from source code (Table~\ref{tab:verification}).
+Identity, conservation and reproduction checks verify software mechanics alone: bit-exact defaults, clean rebuilds
+from pinned archives, reproducible restarts and multithreading, and machine-precision flux conservation. Similarity
+and arithmetic checks test implementations against closed formulas, direct solvers and dimensionless gravity scaling
+while leaving Earth empirical coefficients physically untested. Radiative intercomparisons, Earth controls and storm
+benchmarks evaluate the ensemble against independent radiation codes, observed terrestrial climate and published
+Earth thunderstorms.
 
-\textbf{Identity, conservation and reproduction.} On the compute machine, the repository's automated suite passes
-1,575 tests (with nine environment-optional skips) alongside clean patch verification across all twelve pinned
-upstream archives and source files.\claim{V17} Five one-year ExoPlaSim runs establish restart bit-identity at neutral settings for
-Rayleigh/continuum, cloud-water, convective-day, top-infrared and ice-optics patches, closing the chain directly to
-released ExoPlaSim~3.4.2 for patches 01--03 while arithmetic establishes identity for water scaling on this
-spectrum; a run killed mid-year and resumed reproduces its restart and all 39 output variables identically
-(differing only in 12 header bytes).\claim{V01} ExoPlaSim repeats bit for bit at any fixed MPI rank count, whereas
-changing rank count diverges locally by 4--6~K after roughly nine Earth days while leaving global-mean temperature
-within 0.02~K and rainfall within 1.6\%, so every paired GCM experiment shares one machine and one rank
-count.\claim{V17} In CM1, lab patch~13 eliminates the OpenMP race in RRTMG's radiation loops: a lunar box writes
-identical bytes across 4, 8 and 16 unbound threads, eliminating the multithread divergence of released
-CM1.\claim{V02}\claim{H48}\claim{V17} In the coupled ocean, inactive-exchange
-ExoPlaSim builds match slab weather and restarts byte for byte; standalone MITgcm driven by 40~W\,m$^{-2}$ net
-heating (70~W\,m$^{-2}$ shortwave) conserves heat within \SI{1e-6}{W\,m^{-2}}; uniform wind stress produces
-identical surface turbulent kinetic energy across all 667 wet cells in both open-basin and isolated-column modes;
-splitting 286 coupled steps into two 143-step segments reproduces fluid, turbulence and salinity pickups byte for
-byte at practical salinity 35; and across seven coupled model years, annual basin heat residuals remain at or below
-0.00122~W\,m$^{-2}$, interval volume residuals stay under \SI{9e-20}{m\,s^{-1}} and South Pole--Aitken salt
-inventory varies by less than five parts in a trillion.\claim{V17} In PlaSim's isolated thin-ice harness
-(\code{check\_ice.f90}), the thin-ice repair reduces the pulse residual across six melt, freeze, snow and
-shortwave-penetration cases to \SI{2.9e-13}{W\,m^{-2}}.\claim{H50} In CM1's optional joint-transport and
-cloud-mixing trials for stock NSSL, eighteen ten-day sensitivity boxes spanning 280,916 steps conserved eleven
-transported fields within \SI{5.73e-8}{} relative error, maintained strictly positive particle counts across
-439,711,103 sampled cell-species combinations at or above \SI{1e-8}{kg\,kg^{-1}} and kept cutoff vaporisation
-heating at or below \SI{3.41e-6}{W\,m^{-2}}, while days 410--470 of the separate 430-day joint-mixing run cut
-settling vaporisation heating from 11.7~W\,m$^{-2}$ to \SI{7.08e-7}{W\,m^{-2}}.\claim{H51}
+\subsection{Identity, conservation and reproduction}
 
-\textbf{Similarity and arithmetic.} Because terrestrial wind-wave laboratories fix gravity---wind-tunnel experiments
-for ancient Mars varied air density and wind alone \autocite{banfield2015winds}, while centrifuge studies raised
-gravity up to twentyfold inside wave containers \autocite{cazaubiel2019wave}---wave responses to low gravity rely on
-numerical similarity tests. Scaling gravity to one sixth while stretching lengths, depths and durations sixfold and
-lowering frequencies sixfold leaves stock SWAN 5.44\% off in significant wave height and 3.91\% off in mean period,
-whereas patched SWAN agrees within 0.303\% and 0.326\% against a 1\% target.\claim{V04} Unmodified SWASH matches
-linear dispersion within 1.76\% in amplitude and 0.289\% in phase across lunar, fourfold-lunar and Earth gravities,
-preserves linear waveforms to 0.0009\% under quadrupled gravity and halved time, and preserves 98th-percentile
-breaking run-up within 1.20\%.\claim{V05} On those Cartesian strips, lunar wave mechanics therefore act as a
-gravity-scaled Earth sea under Earth's drag and breaking coefficients. Because a radiation-free lunar-versus-Earth gravity pair warms isothermally to sea temperature and fails to
-convect,\claim{V06} CM1 similarity pairs keep RRTMG active over a fixed sea temperature on gravity-scaled grids,
-sustaining steady moist convection at both gravities and measuring the non-similarity caused by particle fall
-speeds and sixfold deeper absorber columns.\claim{G32} A separate dry-ridge suite (\code{ridge-similarity}) defines
-2-D lunar ridges ($Nh/U = 0.5, 1, 2$) paired with gravity-scaled Earth twins; a two-segment sizing pair at
-$Nh/U = 2$ verified startup, restart and stability through 10 of 50 crossing times, while the full similarity runs
-remain unexecuted.\claim{V19} Arithmetic checks verify each implementation directly: rebuilt \code{solang} insolation
-correlates with GCM output at 1.0000, tilted-ring solar angles agree within \SI{8e-7}{} and Coriolis within
-\SI{3e-12}{s^{-1}}, the electrification Poisson solver matches a direct solve to 1 part in $10^5$, and the lab's
-curved-air builder reproduces the reference table's flux entries to 0.0~W\,m$^{-2}$ (and the upper-air column
-reference fluxes to \SI{3.57e-10}{W\,m^{-2}}).\claim{V11}\claim{R28}
+On the lab's compute machine, the automated suite passes 1,575 tests (with nine environment-optional skips) alongside
+clean patch builds across all twelve checksum-pinned upstream sources.\claim{V17} Five one-year ExoPlaSim runs
+confirm bit-identical neutral restarts for Rayleigh/continuum, cloud-water, convective-day, top-infrared and
+ice-optics patches (closing the chain directly to released ExoPlaSim~3.4.2 for patches 01--03), and kill-and-resume
+reproduces all 39 output variables identically aside from 12 header bytes.\claim{V01} ExoPlaSim repeats bit for bit
+at any fixed MPI rank count, whereas changing rank count diverges locally by 4--6~K after roughly nine Earth days
+while holding global-mean temperature within 0.02~K and rain within 1.6\%, so paired GCM comparisons share one
+machine and rank count.\claim{V17} In CM1, lab patch~13 removes the OpenMP races in RRTMG and \code{calcksquick}, so a patched lunar box writes identical
+bytes across 4, 8 and 16 unbound threads.\claim{V02}\claim{H48}\claim{V17}
 
-\textbf{Radiation, independent codes and Earth controls.} Clear-sky shortwave partitioning agrees within 0.6
-percentage points rms across eleven lunar columns outside the fit and within 0.7 points on a 303~K column
-containing 338~kg\,m$^{-2}$ of vapour (where pre-calibration error was 9.7 points), while gas-band and
-longwave-by-height calibrations are known from fit residuals (0.97~W\,m$^{-2}$ rms in solar layers; mean layer
-errors removed in infrared, leaving 1--5~W\,m$^{-2}$ column scatter).\claim{V07}\claim{R10}\claim{R11} Alongside
-PyRADS water-only longwave \autocite{koll2018earth} and Monte Carlo Rayleigh checks to optical depth
-1.5,\claim{V16}
-the lab evaluated its line-by-line reference against SOCRATES \autocite{edwards1996studies}, the radiation code of
-ROCKE-3D~2.0 \autocite{tsigaridis2025rocke3d}, across Earth and three 288~K lunar columns sharing identical
-$g(r)$-weighted layer masses.\claim{V18} Outgoing longwave agreed within 0.73~W\,m$^{-2}$ ($-0.45$ to $+0.73$~W\,m$^{-2}$ across default 9-band and 12-band
-files on Earth and three lunar columns), and unfiltered solar partitioning agreed within 1.4--1.8 percentage points (0.17--0.22~W\,m$^{-2}$
-layer rms), whereas SOCRATES delivered 4.9--8.1~W\,m$^{-2}$ more downward longwave at the lunar surface.\claim{V18}
-Component swaps isolated that discrepancy strictly inside the 780--1,250~cm$^{-1}$ infrared window and traced it to
-spectroscopic vintages: GISS's spectral files encode HITRAN~2012, MT\_CKD~3.0 and zero N$_2$/O$_2$
-collision-induced absorption, whereas the lab's reference uses HITRAN~2020, MT\_CKD~4.3 (incorporating the more
-transparent infrared window measured by \citeauthor{mlawer2024transparent}~\citeyear{mlawer2024transparent},
-accounting for 2.4~W\,m$^{-2}$ at the lunar surface) and N$_2$--N$_2$/O$_2$ collision-induced absorption (lowering
-lunar outgoing longwave by 2.6~W\,m$^{-2}$, six times its Earth impact); replacing MT\_CKD~4.3 with 4.1.1 and
-removing collision-induced absorption still leaves a 2.0~W\,m$^{-2}$ downward-longwave self-continuum gap against
-SOCRATES's 350-band MT\_CKD~3.0 file at the lunar surface.\claim{V18} In CM1, RRTMG matches
-line-by-line solar shares within 2.5 points at 0\textdegree~E and agrees within 0.013~K\,day$^{-1}$
-(0.2--1.3~W\,m$^{-2}$) in every layer against correlated-$k$ longwave on 990 cloud-free columns once tendencies are
-read at constant volume as CM1 stores them under \code{eqtset = 2}.\claim{V08}
+Coupled ocean, thin-ice and two-moment transport budgets likewise close to numerical limits
+(Table~\ref{tab:verification}). Inactive-exchange ExoPlaSim builds match slab runs byte for byte; standalone MITgcm
+conserves 40~W\,m$^{-2}$ forcing within \SI{1e-6}{W\,m^{-2}}, reproduces uniform-stress surface turbulent kinetic energy (TKE) across all
+667 wet cells and matches split 143-step saline pickups byte for byte against an unsplit 286-step run; and over the seven saline-South-Pole--Aitken coupled years, annual basin
+heat residuals stay at or below 0.00122~W\,m$^{-2}$, volume residuals under \SI{9e-20}{m\,s^{-1}} and South
+Pole--Aitken salt drift below five parts in a trillion.\claim{V17} In PlaSim's thin-ice harness
+(\code{check\_ice.f90}), the thin-ice fix lowers residuals across six pulse tests to
+\SI{2.9e-13}{W\,m^{-2}}.\claim{H50} In CM1's optional joint-transport NSSL study patches, eighteen ten-day boxes
+(280,916 steps) conserved eleven fields within \SI{5.73e-8}{} relative error with strictly positive counts across
+439,711,103 sampled cell-species combinations ($\ge\SI{1e-8}{kg\,kg^{-1}}$) and cutoff heating $\le\SI{3.41e-6}{W\,m^{-2}}$, while in a 430-day continuation (days 410--840) joint mixing cut settling
+vaporisation over days 410--470 from 11.7 to \SI{7.08e-7}{W\,m^{-2}}.\claim{H51}
 
-An Earth control serves as the ensemble's sole full-climate observational benchmark.\claim{W08} Over prescribed
-observed sea surface temperatures, PlaSim emits 253.1--255.0~W\,m$^{-2}$ clear-sky outgoing longwave against CERES's
-268.1~W\,m$^{-2}$---a 13--15~W\,m$^{-2}$ deficit split between the longwave scheme (2.2--3.3~W\,m$^{-2}$) and model
-state (8.6--11.2~W\,m$^{-2}$)---driving 7.0~W\,m$^{-2}$ excess ocean uptake under Kuo convection and shifting
-ten-level Betts--Miller surface temperature by 15.3~K across reference humidities from 0.70 to
-0.83.\claim{H52}\claim{V18} Enabling Earth's land-albedo map in both solar bands moves regional land absorption by
-3.7--7.4~W\,m$^{-2}$ of opposing signs while leaving global-mean land temperature within 0.02~K.\claim{V18}
-Comparing horizontal kinetic-energy and humidity spectra on both T21 and T42 grids confirms that only stated
-diffusion times (\code{NDAMPTIME = 1}) eliminate energy pile-up at the truncation tail.\claim{V18}
+\subsection{Similarity and arithmetic}
 
-\textbf{Storm and conductivity benchmarks on Earth.} In the Weisman--Klemp supercell
-\autocite{weisman1982dependence}, grafted WRF-ELEC stays within 6\% of CM1's native NSSL updrafts, 3.4~dBZ in
-reflectivity every half hour and 9\% in condensate, while hail differs up to twofold between scheme
-versions.\claim{V09} Beside published runs of the same electrification scheme
-\autocite{macgorman2001lightning,kuhlman2006numerically,sun2023aerosol,salinas2021modeling}, first lightning occurs
-at 28.5~min (published 27--40~min) with median flash charge in range and 1.1\% ground strikes under the ground rule
-(against 0.33\% in \citeauthor{salinas2021modeling}~\citeyear{salinas2021modeling}), while high crystal counts
-($2\times 10^8$~kg$^{-1}$) in 50~m\,s$^{-1}$ updrafts strengthen charging severalfold.\claim{V10} Run for Earth at
-a 3~GV geomagnetic cutoff, the ion-chain conductivity model reproduces observed fair-weather positive conductivity
+Because terrestrial wind-wave laboratories fix gravity---Mars wind tunnels varied air density and wind alone
+\autocite{banfield2015winds}, while centrifuge basins raised gravity up to twentyfold
+\autocite{cazaubiel2019wave}---low-gravity wave mechanics rely on numerical similarity checks. Under sixfold
+gravity, length, depth and time scaling, stock SWAN errs by 5.44\% in significant wave height and 3.91\% in mean
+period, whereas patched SWAN agrees within 0.303\% and 0.326\% against a 1\% target.\claim{V04} Unmodified SWASH
+matches linear dispersion within 1.76\% in amplitude and 0.289\% in phase across lunar, fourfold-lunar and Earth
+gravities, preserves linear waveforms to 0.0009\% under quadrupled gravity and preserves 98th-percentile breaking
+run-up within 1.20\%.\claim{V05} Because a radiation-free lunar-versus-Earth CM1 pair warmed isothermally and failed
+to convect,\claim{V06} CM1 gravity pairs run with RRTMG active over a fixed sea temperature, isolating non-similarity
+from particle fall speeds and deeper absorber paths.\claim{G32} A dry-ridge suite (\code{ridge-similarity},
+$Nh/U = 0.5, 1, 2$) verified startup and restart across 10 of 50 crossing times in a two-segment sizing pair at
+$Nh/U = 2$, while full similarity runs await execution.\claim{V19} Direct arithmetic checks verify \code{solang}
+(correlation 1.0000), tilted-ring solar angles (\SI{8e-7}{}), Coriolis (\SI{3e-12}{s^{-1}}), the electrification
+Poisson solver ($10^{-5}$) and the curved-air builder (0.0~W\,m$^{-2}$ against reference tables;
+\SI{3.57e-10}{W\,m^{-2}} on upper-air fluxes).\claim{V11}\claim{R28}
+
+\subsection{Radiation, independent codes and Earth controls}
+
+PlaSim's clear-sky solar split matches line-by-line values within 0.6 percentage points rms across eleven out-of-fit
+columns and 0.7 points at 303~K (338~kg\,m$^{-2}$ vapour, down from 9.7 points pre-calibration), while gas-band and
+longwave-by-height residuals stay at 0.97~W\,m$^{-2}$ rms in solar layers and 1--5~W\,m$^{-2}$ column scatter in
+infrared.\claim{V07}\claim{R10}\claim{R11} Beyond PyRADS water-only longwave \autocite{koll2018earth} and Monte
+Carlo Rayleigh checks to optical depth 1.5,\claim{V16} the lab benchmarked its line-by-line reference against
+SOCRATES \autocite{edwards1996studies} (used in ROCKE-3D~2.0, \citeauthor{tsigaridis2025rocke3d}~\citeyear{tsigaridis2025rocke3d}) across Earth and three 288~K lunar columns, with both codes reading identical $g(r)$-weighted layer masses.\claim{V18}
+Outgoing longwave agreed within 0.73~W\,m$^{-2}$ ($-0.45$ to $+0.73$~W\,m$^{-2}$) and unfiltered solar shares within
+1.4--1.8 points (0.17--0.22~W\,m$^{-2}$ layer rms), whereas SOCRATES delivered 4.9--8.1~W\,m$^{-2}$ more downward
+longwave at the lunar surface.\claim{V18} Component swaps confined that difference to the 780--1,250~cm$^{-1}$
+window and traced it to spectroscopic vintages: GISS's files use HITRAN~2012, MT\_CKD~3.0 and zero N$_2$/O$_2$
+collision-induced absorption (CIA), whereas the lab uses HITRAN~2020, MT\_CKD~4.3 (whose more transparent window,
+\citeauthor{mlawer2024transparent}~\citeyear{mlawer2024transparent}, accounts for 2.4~W\,m$^{-2}$ at the lunar
+surface) and N$_2$--N$_2$/O$_2$ CIA (lowering lunar outgoing longwave 2.6~W\,m$^{-2}$, six times its Earth effect);
+replacing MT\_CKD~4.3 with 4.1.1 and omitting CIA in the lab reference still leaves a 2.0~W\,m$^{-2}$
+downward-longwave self-continuum gap against SOCRATES's 350-band MT\_CKD~3.0 file at the lunar surface.\claim{V18} In CM1, RRTMG matches line-by-line solar shares within 2.5 points at 0\textdegree~E and
+agrees within 0.013~K\,day$^{-1}$ (0.2--1.3~W\,m$^{-2}$) per layer across 990 cloud-free columns once tendencies are
+read at constant volume (\code{eqtset = 2}).\claim{V08}
+
+An Earth control supplies the sole full-climate observational benchmark.\claim{W08} Over observed sea temperatures,
+PlaSim emits 253.1--255.0~W\,m$^{-2}$ clear-sky outgoing longwave against CERES's 268.1~W\,m$^{-2}$---a
+13--15~W\,m$^{-2}$ deficit split on the uncorrected run between 2.2--3.3~W\,m$^{-2}$ radiation bias and
+10.0--11.2~W\,m$^{-2}$ model state (8.6--10.1~W\,m$^{-2}$ after longwave correction)---yielding 7.0~W\,m$^{-2}$
+excess ocean
+uptake under Kuo convection and a 15.3~K ten-level Betts--Miller swing across reference humidities from 0.70 to
+0.83.\claim{H52}\claim{V18} Enabling Earth's land-albedo map shifts regional absorption by 3.7--7.4~W\,m$^{-2}$
+while keeping global land temperature within 0.02~K, and T21/T42 kinetic-energy and humidity spectra confirm that
+stated diffusion times (\code{NDAMPTIME = 1}) alone clear spectral-tail pile-up.\claim{V18}
+
+\subsection{Storm and conductivity benchmarks on Earth}
+
+In the Weisman--Klemp supercell \autocite{weisman1982dependence}, grafted WRF-ELEC matches CM1's native NSSL within
+6\% in updrafts, 3.4~dBZ in reflectivity and 9\% in condensate while differing up to twofold in hail.\claim{V09}
+Beside published runs \autocite{macgorman2001lightning,kuhlman2006numerically,sun2023aerosol,salinas2021modeling},
+first lightning occurs at 28.5~min (published 27--40~min) with median flash charge in range and 1.1\% ground strikes
+under the ground rule (0.33\% in \citeauthor{salinas2021modeling}~\citeyear{salinas2021modeling}), while high crystal
+counts ($2\times 10^8$~kg$^{-1}$) in 50~m\,s$^{-1}$ updrafts strengthen charging severalfold.\claim{V10} At Earth's
+3~GV cutoff, the ion-chain conductivity column reproduces observed fair-weather positive conductivity
 \autocite{nicoll2012measurements} within 2--8\% from 5 to 30~km.\claim{V11}
 
-\textbf{Adaptation defects and check shortfalls.} Four defects introduced during early adaptation remain in
-archived sensitivity or storm runs reported below: initial curved-air channels absorbed near-infrared sunlight too
-high (19.0 vs 10.7~W\,m$^{-2}$ at 66--85~km) in two ten-level tests;\claim{H30} runs predating \code{NTWLZERO}
-counted night twilight twice ($+$2.70~W\,m$^{-2}$ global mean in the last affected run);\claim{H40} early ten-level
-rings and storm boxes nudged air toward the GCM from 8--16~km across a 55--80~km convecting column (supplying 89
-of 107~W\,m$^{-2}$ of cooling in a sea box);\claim{H39} and two charging-law comparison windows ran with unscaled
-NSSL rain ventilation (1.3--1.5$\times$ excess evaporation).\claim{H29} Current lab runs remove all four. Among
-remaining verification shortfalls, SWAN's early growth shifts up to 33\% under halved time steps (endpoints under
-0.3\%) and seas below 1~m miss their 5\% step criterion, while SWASH irregular-wave controls miss their 5\% bound
-at 5.22\% in height and 6.28\% in period.\claim{V12} Recompiling CM1 at higher optimisation shifts 2~m air
-temperature by 0.28--0.32\,\textdegree C rms within a day (inside last-bit realisation spread), and one of 282
-curved-air scattering channels stops at the 100-order cap with an omitted tail near \SI{3e-4}{}.\claim{V13} Finally,
-diagnosing CM1's joint-transport NSSL tests at 30~s time steps uncovered two single-precision accumulation limits:
-total microphysical heating excess rises from $+$0.343 to $+$1.068~W\,m$^{-2}$ as the step ceiling falls from 120
-to 30~s, of which offline accounting attributes $+$0.235 to $+$0.991~W\,m$^{-2}$ to single-precision
-potential-temperature, vapour and pressure-update rounding, and single-precision rain-gauge truncation drops
-0.0019~mm\,day$^{-1}$ once cumulative rain exceeds 75~cm, so microphysical budgets integrate step precipitation
-rates directly.\claim{H51}
+\subsection{Adaptation defects and check shortfalls}
+
+Four early adaptation defects remain in archived ten-level runs reported below: initial curved-air channels
+over-absorbed near-infrared sunlight (19.0 vs 10.7~W\,m$^{-2}$ at 66--85~km) in two tests,\claim{H30} runs predating
+\code{NTWLZERO} double-counted night twilight ($+$2.70~W\,m$^{-2}$ global mean),\claim{H40} early rings and boxes
+nudged air from 8--16~km across a 55--80~km convecting column (supplying 89 of 107~W\,m$^{-2}$ of cooling in a sea
+box),\claim{H39} and two charging-law windows ran unscaled NSSL rain ventilation (1.3--1.5$\times$ excess
+evaporation).\claim{H29} Current lab runs remove all four. Remaining shortfalls are bounded: SWAN early growth shifts
+up to 33\% under halved steps (endpoints under 0.3\%) and seas below 1~m miss their 5\% step check; SWASH irregular
+controls read 5.22\% in height and 6.28\% in period against a 5\% bound;\claim{V12} CM1 optimisation shifts 2~m air
+temperature by 0.28--0.32\,\textdegree C rms within a day (inside last-bit spread), and one of 282 scattering
+channels caps at 100 orders (tail near \SI{3e-4}{});\claim{V13} and in CM1's joint-transport NSSL runs as the step ceiling falls from 120 to 30~s, single-precision
+potential-temperature, vapour and pressure rounding accounts for $+$0.235 to $+$0.991~W\,m$^{-2}$ of the $+$0.343
+to $+$1.068~W\,m$^{-2}$ microphysical heating excess while single-precision rain gauges truncate
+0.0019~mm\,day$^{-1}$ past 75~cm cumulative rain, so budgets integrate step rain rates directly.\claim{H51}

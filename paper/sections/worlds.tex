@@ -1,62 +1,53 @@
 \section{Worlds beyond Earth's range and the test world}
 
-Four ratios between a world and Earth determine where many of the models' Earth values err
-(Table~\ref{tab:regime}). Two govern radiative paths: the mass of air over each square metre sets the absorber
-paths, which PlaSim's broadband fits cover near Earth's, together with the surface pressures, which RRTMG's tables
-cover to 1,053.63~hPa; the ratio of scale height to planetary radius measures how far sunlit and radiating layers
-depart from a flat column. Two set the scales of height and time: surface gravity determines the altitude of each
-pressure level and, with drag and air density, every hydrometeor's fall speed, while the solar day governs every
-formula expressed per day. Along these four ratios, natural and constructed worlds depart from Earth's values in
-different directions (Figure~\ref{fig:regimes}). Titan departs along all four, combining ten times Earth's column
-mass with weaker gravity than the Moon's and a 15.9-day solar day, whereas Venus departs along column mass and day
-length with a hundred times Earth's air and a 117-day solar day; present Mars departs mainly through a column a
-sixtieth of Earth's, and illustrative slow-rotating planets at Earth's gravity, radius and atmospheric state depart
-along day length alone. Among these worlds the Open Moon alone departs along all four ratios in breathable
-nitrogen--oxygen air, testing every Earth assumption that depends on them.\claim{W02}\claim{W08}
+Four ratios between a world and Earth determine where Earth-calibrated parameterizations depart from the physics
+(Table~\ref{tab:regime}). Two govern radiative transfer: column mass ($p_s/g_s$) sets absorber paths beyond PlaSim's broadband fits, alongside
+surface pressures past RRTMG's 1,053.63~hPa table ceiling, while scale height over planetary radius ($H/R$) measures
+departure from flat layers. Two set dynamical and temporal scales: surface gravity sets pressure-level altitudes and
+alters hydrometeor fall speeds, and the solar day rescales every rate written per day. Natural
+and constructed worlds depart from Earth along different axes (Figure~\ref{fig:regimes}): Titan moves along all four
+with ten times Earth's column mass, weaker gravity than the Moon's and a 15.9-day solar day; Venus combines a
+hundredfold column with a 117-day solar day; present Mars holds a sixtieth of Earth's column; and slow-rotating
+terrestrial planets move along day length alone. Among these worlds, the Open Moon alone shifts all four ratios in
+breathable nitrogen--oxygen air, isolating Earth assumptions tied to every axis.\claim{W02}\claim{W08}
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_regimes.pdf}
-\caption{Natural and constructed worlds against the ratios on which the models' Earth values depend. Left: the
-air's mass per unit area, relative to Earth's, against scale height over radius; PlaSim's horizon air mass of
-35 holds on the vertical line through Earth, and its broadband radiation fits were made near the horizontal
-one. Right: surface gravity against solar day; PlaSim's per-day formulas hold on the vertical line, and
-released CM1 holds only where the two lines cross. Filled grey points are natural worlds; open points are
-constructed or illustrative ones (Mars held at 1~bar; planets with Earth's gravity, radius and atmospheric
-state and solar days of 16, 64 and 243 days); blue points are the Open Moon at 1.2 and 1.0~atm. Scale heights are computed from each world's surface temperature and mean molar mass.}
+\caption{Natural and constructed worlds against the ratios on which the models' Earth values depend. Left: column
+mass relative to Earth's against scale height over radius; PlaSim's horizon air mass of 35 holds on the vertical
+line through Earth, and its broadband fits hold near the horizontal one. Right: surface gravity against solar day;
+PlaSim's per-day formulas hold on the vertical line, and released CM1 holds only where both lines cross. Filled grey
+points show natural worlds; open points show constructed or illustrative ones (Mars held at 1~bar; Earth-like
+planets with 16-, 64- and 243-day solar days); blue points show the Open Moon at 1.2 and 1.0~atm.}
 \label{fig:regimes}
 \end{figure}
 
-The models adopt the Open Moon scenario as fixed boundary conditions, drawn from the Terluna project as the test
-world's origin. Passing the TSIS-1 solar spectrum \autocite{coddington2021tsis} through an orbital titania shield
-delivers 1,236.12~W\,m$^{-2}$ at the top of the atmosphere under full light, while dimming by the shield array
-spans scales from 0.80 to 1.00 and blocks the ultraviolet wavelengths that generate ozone, leaving the air
-ozone-free.\claim{S07}\claim{G31} Under the lab's corrected dynamics, damping and cloud physics, full-light runs
-fix incident sunlight at that unattenuated shield ceiling of 1,236.12~W\,m$^{-2}$, whereas archived dimmed-shield
-runs lowered the scale to 0.938 (1,159~W\,m$^{-2}$) to balance the earlier configuration near a 301~K warm-edge
-target; each sensitivity test reported below retains the insolation of its starting state.\claim{S07}\claim{G31} Beneath the
-shield, air pressure is 1,216~hPa at sea level, combining Earth's partial pressure of oxygen (212~hPa,
-17.5\% of the air) with Earth's argon-to-nitrogen ratio, 400~ppm of carbon dioxide and nitrogen for the balance;
-topography above sea level lowers the global-mean surface pressure to 1.16~atm, spanning 1.03--1.21~atm across GCM
-cells.\claim{S05} At the surface, mapped seas cover 28.00\% of the fine grid and rain-fed lakes add 10.33\%,
-placing water in 667 of the GCM's 2,048 cells (38.40\% of surface area) at a mean basin depth of
-1,027~m.\claim{S06}\claim{R29} Redistributing that water, 0.02\% of the Moon's mass, loads the figure asymmetrically
-enough to reorient the body beneath its spin axis: as the basins fill and the crust responds elastically, the pole
-shifts 8.05\textdegree\ toward 167\textdegree~W and the sub-Earth point moves to 8.0\textdegree~N,
-6.1\textdegree~E, tilting the equator to 1.61\textdegree.\claim{S17} The lab runs on this reoriented Moon using two
-ocean representations---a 50~m slab with sea ice alongside a basin-resolved hydrostatic ocean initialised at
-practical salinity 35 in the South Pole--Aitken basin (155 cells, 17.65\% of water area) and fresh water in the
-remaining basins---paired with uniform 0.20 bare-land reflectance and mapped soil-and-crust alternatives.\claim{R29}\claim{G33}
-Sunlight follows the Earth--Moon barycentre's orbit, an idealisation that omits the Moon's monthly excursion about
-that point, a $\pm$0.51\% flux swing locked to the lunar day.\claim{H47}
+\subsection{Boundary conditions of the Open Moon}
 
-\begin{table}[t]
-\caption{The quantities in which the Open Moon differs from Earth, and the model parts that depend on each.
-Lunar values are scenario inputs or calculations from them at the 1.2~atm sea level; the column is surface pressure
-over surface gravity, as hydrostatic codes compute mass per unit area; scale heights follow from surface temperature
-and dry-air molar mass; horizon air masses give Chapman's grazing factor $\sqrt{\pi R/2H}$ for an isothermal
-atmosphere, which PlaSim fixes at 35 for Earth; the smallest wave is the circumference divided by the T21 truncation
-wavenumber; the grid for deep convection is a nominal scale from dry-dynamics similarity.}
+The ensemble adopts the Open Moon scenario from the Terluna project as fixed boundary conditions. Passing the TSIS-1
+solar spectrum \autocite{coddington2021tsis} through an orbital titania shield delivers 1,236.12~W\,m$^{-2}$ at full
+light while blocking ultraviolet radiation and leaving the air ozone-free; shield dimming spans scales of 0.80 to
+1.00.\claim{S07}\claim{G31} Current full-light lab runs fix top-of-atmosphere flux at 1,236.12~W\,m$^{-2}$, whereas
+archived dimmed-shield runs applied a 0.938 scale (1,159~W\,m$^{-2}$) near an earlier 301~K warm-edge target; each
+sensitivity test below retains its starting state's insolation.\claim{S07}\claim{G31} Sea-level air pressure is
+1,216~hPa---combining Earth's oxygen partial pressure (212~hPa, 17.5\%), Earth's argon-to-nitrogen ratio, 400~ppm
+carbon dioxide and balance nitrogen---while topography lowers global-mean surface pressure to 1.16~atm (1.03--1.21~atm
+across GCM cells).\claim{S05} Mapped seas (28.00\% of the fine grid) and rain-fed lakes (10.33\%) place water in
+667 of 2,048 GCM cells (38.40\% of surface area) at a 1,027~m mean depth.\claim{S06}\claim{R29} Because that water
+load (0.02\% of lunar mass) is asymmetric, elastic true polar wander reorients the Moon beneath its spin axis,
+shifting the pole 8.05\textdegree\ toward 167\textdegree~W, moving the sub-Earth point to 8.0\textdegree~N,
+6.1\textdegree~E and shifting the Cassini-state obliquity from 1.54\textdegree\ to 1.61\textdegree.\claim{S17} On this reoriented geography, the lab runs
+either a 50~m slab sea or basin-resolved oceans initialised at practical salinity 35 in South Pole--Aitken (155
+cells, 17.65\% of wet area) and fresh water elsewhere, paired with uniform 0.20 land or mapped biological crusts,
+while tracking sunlight on the Earth--Moon barycentre's orbit (omitting the Moon's monthly $\pm$0.51\% flux
+swing).\claim{R29}\claim{G33}\claim{H47}
+
+\begin{table}[tbp]
+\caption{Quantities in which the Open Moon differs from Earth and the model parts tied to each. Lunar values are
+scenario inputs or calculations at 1.2~atm sea level; column mass is $p_s/g_s$; horizon air mass gives Chapman's
+isothermal grazing factor $\sqrt{\pi R/2H}$ (fixed at 35 in PlaSim); smallest wave is circumference over T21
+truncation; deep-convection grid follows dry-dynamics similarity.}
 \label{tab:regime}
 \small
 \begin{tabularx}{\textwidth}{@{}lrrL@{}}
@@ -64,54 +55,47 @@ wavenumber; the grid for deep convection is a nominal scale from dry-dynamics si
 Quantity & Earth & Moon & Model parts that depend on it \\
 \midrule
 Surface gravity (m\,s$^{-2}$) & 9.81 & 1.62 & Dynamics; fall speeds; sea roughness; wave dispersion; pressure-level heights \\
-Surface pressure at sea level (hPa) & 1,013 & 1,216 & RRTMG's tables, whose highest pressure is 1,053.63~hPa \\
+Surface pressure at sea level (hPa) & 1,013 & 1,216 & RRTMG's tables, capped at 1,053.63~hPa \\
 Column, $p_s/g_s$ (t\,m$^{-2}$) & 10.3 & 74.9 & Broadband absorber paths fitted near Earth's column \\
-Scale height at the surface (km) & 8.4 & 50--53 & Every height-based formula \\
+Scale height at the surface (km) & 8.4 & 50--53 & Height-based cloud, boundary-layer and CAPE formulas \\
 Scale height over radius & 0.0013 & 0.029--0.031 & Flat, sunlit-only columns; thin-shell dynamics \\
 Horizon air mass of well-mixed air & 34.5 & 7.1 & Earth's slant factor, fixed in PlaSim \\
 Smallest wave at T21 (km) & 1,906 & 520 & PlaSim's horizontal diffusion, timed in Earth days \\
-Solar day (Earth days) & 1 & 29.53 & Formulas written per day; soil thermal wave; mixed-layer depth; model calendar \\
-Sidereal rotation (Earth days) & 0.997 & 27.32 & ExoPlaSim's Sun clock, dynamics step and damping conversion; Coriolis parameter \\
+Solar day (Earth days) & 1 & 29.53 & Per-day formulas; soil thermal wave; mixed-layer depth; calendar \\
+Sidereal rotation (Earth days) & 0.997 & 27.32 & ExoPlaSim's Sun clock, dynamics step and damping conversion; Coriolis \\
 Tilt of the equator (\textdegree) & 23.44 & 1.61 & ExoPlaSim's orbit default \\
 Fall speed of rain, relative & 1 & 0.34 & Evaporation of falling rain and warm-rain accretion \\
-Grid for deep convection (km) & 1 & 6 & Cost; the physical meaning of horizontal resolution \\
+Grid for deep convection (km) & 1 & 6 & Cost; physical meaning of horizontal resolution \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-In this air, absorber paths lengthen sharply relative to Earth, and atmospheric layers curve over a small radius.
-With 7.25 times Earth's mass per square metre, the lunar column contains 64--99~kg\,m$^{-2}$ of water vapour in the
-cooler full-light climates---rising to 296--348~kg\,m$^{-2}$ in warmer dimmed states---compared with about
-25~kg\,m$^{-2}$ on Earth \autocite{trenberth2005trends}.\claim{S08}\claim{G31} Curvature alters radiative transfer
-because the atmosphere is deep relative to the body: over a radius of 1,737~km, the 295~K reference column has a
-52~km scale height, roughly four times Titan's height-to-radius ratio of 0.008. Air mass centres near 48.6~km above
-sea level, where a spherical shell spans 5.7\% more area than the ground beneath, while straight rays through those
-shells produce horizon air masses of 7.1 for well-mixed air and 13.5 for water vapour against PlaSim's Earth value
-of 35.\claim{S09}\claim{W02} Because the column rises so high, sunlight illuminates air far beyond the geometric
-terminator: one Earth day after sunset, nearly half the mass above a site still clears the Moon's geometric shadow
-before refraction extends illumination further past the terminator.\claim{S04} Gravity weakens across that same depth, dropping 9\% by the 86~km
-tropopause, so integrating $g = GM/r^2$ places 5.5\% more air inside a straight unit column than $p_s/g_s$
-(74.9~t\,m$^{-2}$) and 11.5\% more over each square metre of ground once shell widening is included; at a given surface
-pressure, spherical lunar air therefore contains roughly a tenth more mass than thin-shell codes
-integrate.\claim{S10}
+\subsection{Radiative depth, weak gravity and slow rotation}
 
-Surface gravity rescales vertical structure and particle motion even more strongly. A sixth of Earth's gravity
-lifts every pressure level sixfold in metres, misplacing any parameterization written in geometric altitude by that
-factor. Hydrometeor fall speeds slow unevenly according to each particle's drag law---cloud droplets sixfold,
-raindrops nearly threefold and graupel 2.3-fold, following the planetary drop scaling traced by
-\textcite{loftus2021physics}. Over water, the same low gravity amplifies Charnock roughness sixfold at fixed
-friction velocity \autocite{charnock1955wind} and slows deep-water waves of a given wavelength to 0.41 of their
-Earth phase speed.\claim{S11} Dry convective dynamics stretch sixfold in both space and time at matched wind speeds,
-making a 6~km cloud-resolving column correspond dynamically to roughly 1~km on Earth; because radiative absorption depends on absolute column mass and microphysics depends on gravity-specific fall
-speeds, dry similarity alone justifies that 6~km grid while the departure of moist lunar convection from stretched
-Earth convection is measured directly through explicit gravity-pair runs.\claim{S12}\claim{G32}
+Longer absorber paths and shell curvature separate lunar radiative transfer from Earth's. Holding 7.25 times Earth's
+mass per square metre, the column retains 64--99~kg\,m$^{-2}$ of water vapour in cooler full-light climates (and
+296--348~kg\,m$^{-2}$ in warmer dimmed states) against roughly 25~kg\,m$^{-2}$ on Earth
+\autocite{trenberth2005trends}.\claim{S08}\claim{G31} Over a 1,737~km radius, the 295~K column's 52~km scale height
+yields four times Titan's height-to-radius ratio (0.008): air mass centres near 48.6~km, where a spherical shell spans
+5.7\% more area than the ground beneath, while straight rays reduce horizon air mass from PlaSim's Earth value of 35
+to 7.1 for well-mixed air and 13.5 for water vapour.\claim{S09}\claim{W02} Because the column rises so high, nearly half its air mass still clears the Moon's geometric shadow one Earth day
+past sunset before refraction extends twilight further.\claim{S04} Gravity
+weakens 9\% by the 86~km tropopause, so integrating $g = GM/r^2$ places 5.5\% more air in a straight unit column than
+$p_s/g_s$ (74.9~t\,m$^{-2}$) and 11.5\% more over each square metre of ground once shell widening is
+included.\claim{S10}
 
-Time scales separate just as sharply under slow rotation. A 29.53-day solar day extends the diurnal soil thermal
-wave to about 0.6~m, $\sqrt{29.53}\approx 5.4$ times Earth's depth, and magnifies any rate erroneously converted by
-the model day by nearly thirtyfold. Almost equally slow sidereal rotation (27.32~days) lowers the Coriolis
-parameter at 80\textdegree\ latitude to \SI{5.2e-6}{s^{-1}}, yielding a 14-day inertial period.\claim{S13}
-Obliquity is small, 1.61\textdegree\ on the reoriented Moon against 1.54\textdegree\ today, so the polar Sun
-remains near the horizon all year whenever the configuration applies the specified orbit.\claim{H24} Because the lunar spin
-axis precesses with its orbital node every 18.6~years in a Cassini state \autocite{peale1969generalized}, the subtle
-axial seasons track the 346.6-day eclipse year while solar distance tracks the 365-day year, alternating the warmer
-summer between poles.\claim{H41}
+A sixth of Earth's gravity rescales vertical structure, microphysics and seas unevenly. Lifting every pressure level
+sixfold in metres misplaces height-based parameterizations by that factor, while hydrometeor fall speeds slow by
+drag regime---cloud droplets sixfold, raindrops nearly threefold and graupel 2.3-fold \autocite{mitchell1996use,loftus2021physics}.
+Over water, Charnock roughness increases sixfold at fixed friction velocity \autocite{charnock1955wind} and
+deep-water phase speeds drop to 0.41 of Earth values at matched wavelength.\claim{S11} Dry convective dynamics stretch sixfold in space and
+time at matched winds, mapping a 6~km lunar column onto roughly 1~km on Earth; because radiation and fall speeds
+break exact similarity, moist departures are measured directly through gravity-pair runs.\claim{S12}\claim{G32}
+
+Slow rotation separates temporal scales with equal sharpness. A 29.53-day solar day extends the diurnal soil thermal
+wave to roughly 0.6~m ($\sqrt{29.53}\approx 5.4$ times Earth's depth) and magnifies rates erroneously converted by
+model day nearly thirtyfold, while 27.32-day sidereal rotation lowers the Coriolis parameter at 80\textdegree\
+latitude to \SI{5.2e-6}{s^{-1}} (a 14-day inertial period).\claim{S13} With small obliquity (1.61\textdegree\ reoriented, 1.54\textdegree\ today), the polar Sun stays near the horizon
+year-round whenever the configured orbit applies, while 18.6-year Cassini-state nodal precession
+\autocite{peale1969generalized} aligns subtle axial seasons with the 346.6-day eclipse year against the 365-day
+orbital-distance year.\claim{H24}\claim{H41}

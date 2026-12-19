@@ -1573,7 +1573,7 @@
   },
   {
    "id": "H48",
-   "text": "Four CM1 r22.0 defects identified or located in the lab's builds: A6 located in RRTMG's OpenMP loops (module_ra_rrtmg_lw.F, module_ra_rrtmg_sw.F, calcksquick) sharing per-column module variables across threads, removed by lab patch 13 so 4, 8 and 16 unbound threads write identical bytes; A11 MM5 surface layer (sfcmodel = 2) copying unset z0t and z0q over land (NaN or 9.5e22 m in output alone); A12 large-scale nudging resetting its window counter to 1 after each restart (35 steps, 47 min of model time, at segment 30), fixed by lab patch 12; A13 restart omitting radiation diagnostics until the next radiation call",
+   "text": "Four CM1 r22.0 defects identified or located in the lab's builds: A6 located in OpenMP loops of RRTMG (module_ra_rrtmg_lw.F, module_ra_rrtmg_sw.F sharing per-column module variables) and CM1's adaptive diffusion-stability routine calcksquick in src/misclibs.F (sharing scratch scalar tem4), removed by lab patch 13 so 4, 8 and 16 unbound threads write identical bytes; A11 MM5 surface layer (sfcmodel = 2) copying unset z0t and z0q over land (NaN or 9.5e22 m in output alone); A12 large-scale nudging resetting its window counter to 1 after each restart (35 steps, 47 min of model time, at segment 30), fixed by lab patch 12; A13 restart omitting radiation diagnostics until the next radiation call",
    "source": [
     "repo:notes/defect_log.md#A6",
     "repo:notes/defect_log.md#A11",

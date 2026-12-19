@@ -1,40 +1,39 @@
 \section{Availability and declarations}
 
-\textbf{Code and data.} The standalone lab, patch series, standing radiative products, validation records and
-manuscript sources are archived in the public \code{world-crafting} repository,
-\url{https://github.com/dgoldman0/world-crafting}, where Version~1 (\code{paper-v1}) and Version~2
-(\code{paper-v2}) remain tagged and this release corresponds to \code{paper-v3}. The repository contains the
-twenty-seven ExoPlaSim patches, fifteen CM1 lab patches, core and electrified CM1 series, optional study patches,
-MITgcm ocean coupling patches and exchange routine, SWAN patches, in-house reference radiation and curved-air tools,
-the world-specification and assumption-registry lab software, 1,575 automated checks, component notes, the defect
-log, machine-readable numerical validation records under \code{lab/validation/}, figure scripts and the claim
-register linking every cited number to its source. Raw multi-gigabyte model outputs from the lab's compute machine
-and local research drive are available from the author on reasonable request. Earlier scenario design files and
-archived ten-level storm, ring and wave runs belong to the originating Terluna repository
-\autocite{goldman2026terluna} (commit \code{186b294} and subsequent documented checkpoints). All ensemble builds and
-offline benchmarks draw from twelve checksum-pinned upstream archives and source files kept outside Git:
-ExoPlaSim~3.4.2, CM1~r22.0, WRF-ELEC (commit
-\code{e43041b}), MITgcm~checkpoint69s (commit \code{fef697a5}), SWAN~41.51, SWASH~12.01 (run unmodified), and
-ROCKE-3D~2.0 with SOCRATES~17.10 spectral archives for offline radiation benchmarking. Each patch set inherits its
-upstream licence: GNU GPL version~3 for ExoPlaSim and version~3 or later for SWAN, MIT-style licences for CM1 and
-MITgcm, the WRF public-domain notice for WRF-ELEC, BSD 3-clause for SOCRATES and Creative Commons Attribution~4.0
-for the ROCKE-3D~2.0 archive.
+\subsection{Code and data}
 
-\textbf{Author and AI assistance.} The author designed the project, directed every scientific and software decision
-and takes sole responsibility for the content. Code, numerical studies, verification checks and manuscript text
-were developed with AI assistance: Claude (Anthropic, including Opus~5.5 across early Terluna commits\claim{Z01}
-and subsequent lab and manuscript rounds) wrote and tested much of the codebase and drafted earlier manuscript
-versions; OpenAI's Codex executed lab studies (including full-light cloud columns, NSSL transport probes and
-coupled MITgcm basin runs), revised and reviewed manuscript drafts and audited research branches; Google DeepMind's
-Antigravity coordinated lab integration, cold-cloud diagnostics and Version~3 manuscript preparation; and
-conversations with ChatGPT (OpenAI) informed early scenario planning and editorial standards. Complete records of model assistance, code reviews and manuscript editorial
-rounds are preserved in the \code{world-crafting} repository.
+The standalone lab, patch series, standing radiative products, validation records and manuscript sources are archived
+in the public \code{world-crafting} repository, \url{https://github.com/dgoldman0/world-crafting}, where Version~1
+(\code{paper-v1}) and Version~2 (\code{paper-v2}) remain tagged and this release corresponds to \code{paper-v3}. The
+repository holds all ordered model patches and optional study patches across the five ensemble models, the
+in-house radiation and curved-air tools, the world-specification and assumption-registry software, 1,575 automated
+checks, component notes, the defect log, machine-readable validation records under \code{lab/validation/}, figure
+scripts and the claim register. Raw multi-gigabyte model outputs from the lab's compute machine and local research
+drive are available from the author on reasonable request. Earlier scenario design files and archived ten-level
+storm, ring and wave runs belong to the originating Terluna repository \autocite{goldman2026terluna} (commit
+\code{186b294} and documented later checkpoints). Builds and offline benchmarks draw from twelve checksum-pinned
+upstream archives and source files kept outside Git: ExoPlaSim~3.4.2, CM1~r22.0, WRF-ELEC (commit \code{e43041b}),
+MITgcm~checkpoint69s (commit \code{fef697a5}), SWAN~41.51, SWASH~12.01 (unmodified), and ROCKE-3D~2.0 with
+SOCRATES~17.10 spectral files. Each patch set inherits its upstream licence: GNU GPL v3 (ExoPlaSim), GPL v3+ (SWAN),
+MIT-style (CM1, MITgcm), WRF public-domain notice (WRF-ELEC), BSD 3-clause (SOCRATES) and CC~BY~4.0 (ROCKE-3D~2.0
+archive).
 
-\textbf{Competing interests.} The author declares zero competing interests. This work is an unfunded personal
-research project generating zero income, and every component whose upstream licences and source terms allow
-redistribution is released publicly.
+\subsection{Author and AI assistance}
 
-\textbf{Acknowledgements.} This ensemble builds upon open community models, documentation and spectroscopic data
-made freely available by their developers: ExoPlaSim and the Planet Simulator, CM1, WRF-ELEC, MITgcm, SWAN, SWASH,
-ROCKE-3D and SOCRATES, the ECMWF IFS physical-processes documentation, the HITRAN spectroscopic database, the
-MT\_CKD water-vapour continuum and the TSIS-1 hybrid solar reference spectrum.
+The author designed the project, directed every scientific and software decision and takes sole responsibility for
+the content. Code, numerical studies, checks and manuscript prose were developed with AI assistance: Claude
+(Anthropic, including Opus~5.5 across early Terluna commits\claim{Z01} and subsequent lab and manuscript work)
+wrote and tested much of the codebase and drafted earlier manuscript versions; OpenAI's Codex ran lab studies
+(full-light cloud columns, NSSL transport probes and coupled MITgcm basins), revised and reviewed drafts and audited
+code and runs; Google DeepMind's Antigravity coordinated lab integration, cold-cloud diagnostics and Version~3
+manuscript preparation; and conversations with ChatGPT (OpenAI) informed early scenario planning and editorial
+standards. Detailed records of assistance, code reviews and manuscript review rounds stay in the
+\code{world-crafting} repository.
+
+\subsection{Competing interests and acknowledgements}
+
+The author declares zero competing interests: this work is an unfunded personal research project generating zero
+income, and every component whose upstream licences and source terms allow redistribution is released publicly. This
+ensemble builds upon open community models, documentation and spectroscopic data shared by the developers of
+ExoPlaSim, PlaSim, CM1, WRF-ELEC, MITgcm, SWAN, SWASH, ROCKE-3D, SOCRATES, the ECMWF IFS documentation, HITRAN,
+MT\_CKD and the TSIS-1 solar spectrum.
