@@ -16,11 +16,14 @@ shield, lunar gravity and the 29.53-day solar day. The machinery came from Terlu
 
 ## Current studies and manuscript
 
-The [version 3 manuscript](paper/main.tex) describes the ensemble and its Open Moon tests.
-The [review record](paper/review/v3_closing_review.md) distinguishes completed revisions from
-the remaining release checks. The lab's [low-gravity waterworld study](lab/design/waterworlds.md)
-extends the comparison to steam atmospheres. Its [first results](lab/design/waterworld_limits.md)
-separate the loss of water near freezing from the difficulty of cooling an ocean close to its star.
+The [version 3 manuscript](paper/main.tex), tagged `paper-v3`, describes the ensemble and its Open Moon
+tests. The [audit](paper/review/v3_preposting_audit.md) records the corrections made before tagging.
+
+In the lab’s [Open Moon warming study](lab/design/open_moon_control_window.md), the surface cooled
+by 0.18 K between model years 143 and 149 while the seas below 243 m warmed by 0.23 K.
+The eventual surface temperature remains open. The [waterworld studies](lab/design/waterworlds.md)
+extend the comparison to [water loss near freezing](lab/design/steam_size.md) and
+[oxygen transport in deep oceans](lab/design/waterworld_oxygen_depth.md).
 
 ## Changes since the first version of the paper
 
@@ -33,7 +36,7 @@ comparison at two sites, Terluna attributed the rain over the sea at night to Pl
 scheme and much of the colder upper air to mixing in CM1’s updrafts. The studies below describe the evidence at the time of that comparison.
 
 The [inventory](notes/defect_log.md) grew from four confirmed defects in the released codes
-on the lunar runs’ path in version 1 to six in version 2 and fourteen in the version 3 draft.
+on the lunar runs’ path in version 1 to six in version 2 and fourteen in version 3.
 The historical 301 K climate and the later [300.3 K design target](PLAN.md#decisions)
 refer to different configurations.
 

@@ -5,24 +5,34 @@ branch `lab`) and the paper (`paper/`, on `paper/conclusion-development`). It is
 in each integration round ([integration/](integration/)). Each line keeps its detailed plan with it: the lab's stages
 in [lab/design/plan.md](lab/design/plan.md), the paper's drafts and readings in `paper/review/`.
 
-## Current work after the fourth integration
+## Current work after the fifth integration
 
-The lab uses the Open Moon to test which processes its models resolve. The
-[ocean comparisons](lab/design/ocean_models.md) distinguish questions that require basin circulation
-from those a column can answer. Over the Near-side Sea, the [comparison of high ice](lab/design/open_moon_ice_residence.md)
-linked part of the difference in radiation to the amount of suspended ice near 85 km. Reconstructing
-its growth and transport from the previous lunar day improved the estimate in the same storm.
-Predicting how much ice persists in another climate remains an open problem.
+**The Open Moon’s warming trend remains unresolved.** In the [lab control](lab/design/open_moon_control_window.md)
+the global surface averaged 295.73 K over model years 130–149. From the peak in year 143 to year 149,
+the annual mean fell from 295.92 K to 295.74 K while the seas below 243 m warmed by 0.23 K.
+The Moon gained energy in every year, averaging 2.13 W/m² over the whole surface across the 20 years.
+The seas stored 97.8% of that gain. All five measures of a settled climate exceeded their limits.
 
-With the [waterworld reproduction](lab/design/waterworlds.md#the-completed-comparison) closed, the
-[comparison of heat balance and water loss](lab/design/waterworld_limits.md) sets the next test.
-On a world with surface gravity 1.5 m/s², two fits to the published figures put the billion-year lifetime
-on opposite sides of freezing. Testing the supply of heat and escaping molecules there precedes any
-revision of the minimum mass.
+The control updated methane and nitrous oxide absorption as humidity and temperature changed.
+In a [separate test of warm nights](lab/design/open_moon_vapour.md), adding 15% more water vapour
+at fixed temperatures and cloud properties reduced infrared loss to space by 2.78 W/m² on average.
+How clouds respond as the climate changes remains part of the [warming question](#open-items).
+The [array programme](lab/design/array.md) distinguishes full direct sunlight through the shield
+from the total energy an orbital array can deliver.
 
-The [fourth integration](integration/waterworlds-and-v3.md) joins these studies with the version 3
-ensemble manuscript. Its [closing review](paper/review/v3_closing_review.md) records the revisions
-and the release checks still due. A separate waterworld paper remains conditional.
+The lab also traced [falling snow](lab/design/falling_water.md) that returned to vapour above six sea
+cells with dry intervals. In a separate [map comparison](lab/design/climate_distributions.md), assigning
+the same climate states to different locations changed the local rainfall errors. Both source climates
+came from the Open Moon. Combining physical data from different worlds for model tests remains open.
+
+The [waterworld calculations](lab/design/steam_size.md) tested how much heat a wind needs to remove
+water near freezing. Other studies followed [oxygen into the deep ocean](lab/design/waterworld_oxygen_depth.md)
+and examined how [tides](lab/design/waterworld_tides.md) and [breaking waves](lab/design/wave_mixing.md)
+redistribute water. The [nitrogen study](lab/design/waterworld_nitrogen.md) proposes tests of how much
+water survives condensation on its way to the upper atmosphere. A separate waterworld paper remains conditional.
+
+The ensemble manuscript is tagged `paper-v3` at `4929e2d`. Its [audit](paper/review/v3_preposting_audit.md)
+records the corrections made before tagging. The lab studies above extend beyond that manuscript.
 
 ## The Open Moon findings behind the programme
 
@@ -2038,6 +2048,13 @@ Together the block is of the order of fifty machine hours, an estimate from Terl
 
 ### 4. The gap
 
+The lab uses the Open Moon to test which processes its models resolve. The
+[ocean comparisons](lab/design/ocean_models.md) distinguish questions that require basin circulation
+from those a column can answer. Over the Near-side Sea, the [comparison of high ice](lab/design/open_moon_ice_residence.md)
+linked part of the difference in radiation to the amount of suspended ice near 85 km. Reconstructing
+its growth and transport from the previous lunar day improved the estimate in the same storm.
+Predicting how much ice persists in another climate remains an open problem.
+
 The work of closing the gap is this project's. It opens with four runs that size the entries of the pass of
 9 November (B36–B39), the mixed layer and the warm rain first, and goes on to the series of
 `lab/design/gap_series.md`, which sets Earth and an all-ocean twin of the Moon beside the Moon. A change to either
@@ -2063,11 +2080,14 @@ solar day and the Open Moon's air at 1.2 atm.
 ### 5. The waterworlds
 
 The one-dimensional work on low-gravity waterworlds builds on stage 1. On 14 December 2026 the lab
-closed the reproduction in stage 9 with the qualifications recorded above. The next question is how rapidly
-water can escape from an ocean just warm enough to stay liquid. The upper atmosphere calculations in
-stage 10 inform the survey in stage 11. The three-dimensional cases in stage 12 follow block 3 and the
-survey, using the settings supported by the Open Moon comparison. Stage 13 examines protection where the
-atmosphere would otherwise escape too quickly.
+closed the [reproduction](lab/design/waterworlds.md#the-completed-comparison) in stage 9 with the
+qualifications recorded above. At a surface gravity of 1.5 m/s², [two fits](lab/design/waterworld_limits.md)
+to the published figures put the billion-year lifetime on opposite sides of freezing.
+In [tests across world sizes](lab/design/steam_size.md), the heat needed for escape depended on
+how much of the dissociated water reformed below the wind. The minimum mass remains open.
+The upper atmosphere calculations in stage 10 inform the survey in stage 11. The three-dimensional
+cases in stage 12 follow block 3 and the survey, using the settings supported by the Open Moon comparison.
+Stage 13 examines protection where the atmosphere would otherwise escape too quickly.
 
 ### The orbital shield array, beside the blocks
 
@@ -2143,8 +2163,8 @@ are restored by hash. The port logged two faults, C27 and C28, unfixed. Each lat
 
 **Historical plan.** The following schedule, including its proposed defect counts,
 release conditions and earlier README heading, predates the tag `paper-v2` at
-`b272157`. The [review record](paper/review/README.md) describes the version 3
-draft awaiting the author’s reading before the full visual review.
+`b272157`. The [review record](paper/review/README.md) covers the later revisions through
+the [audit of version 3](paper/review/v3_preposting_audit.md) before the tag at `4929e2d`.
 
 Version 2 states the current understanding in every section; earlier readings, corrections and dates stay in the
 repository's records. Since it describes the ensemble in this repository, it follows the ports. Terluna enters as
@@ -2190,6 +2210,15 @@ the root README's "Where current understanding differs from the paper" then list
 
 ## Open items
 
+- **Open Moon warming.** The [control through year 149](lab/design/open_moon_control_window.md)
+  leaves the eventual surface temperature, the contribution of methane alone and the possibility of a
+  threshold for tropical conditions unresolved. The surface trend reversed as the deep ocean continued
+  to warm. Distinguishing a temporary reversal from an approach to balance requires tracking both the
+  global radiation budget and ocean heat storage. In the [five-year trial](lab/design/open_moon_deep_trial.md)
+  a 1 K warmer deep ocean shifted heat uptake toward the surface while the seas kept gaining heat.
+  Neither run bounds the final warming from above. If methane emissions and the soil uptake coefficient
+  stay at their upper endpoints, another 20 model years would require a wider gas calibration before
+  year 167. The saved climate ends at year 149.
 - Identity at the default is a property of the code under a compiler (30 November 2026). The models' builds call
   glibc's vector math functions under gfortran 13.3.0 and 15.2.0 alike, and their byte-for-byte comparisons pass
   under both. Under 15.2.0 two stand-alone harness tests differed for reasons outside their patches, the
