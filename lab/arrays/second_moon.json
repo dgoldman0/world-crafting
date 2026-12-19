@@ -1,0 +1,254 @@
+{
+  "schema": "worldlab.orbital-array/1",
+  "id": "illustrative-moon-two-tile-test-night-excess",
+  "environment": {
+    "schema": "worldlab.array-environment/1",
+    "frame": "illustrative nonrotating axes",
+    "epoch_tdb": "2026-10-04",
+    "origin": "harbour",
+    "bodies": {
+      "harbour": {
+        "gm_m3_s2": 600000000000,
+        "radius_m": 600000,
+        "state": {
+          "fixed_m": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "companion": {
+        "gm_m3_s2": 80000000000,
+        "radius_m": 280000,
+        "state": {
+          "samples_s_m": [
+            [
+              0,
+              10000000,
+              20000000,
+              0
+            ],
+            [
+              4,
+              9996000,
+              20002000,
+              0
+            ]
+          ]
+        }
+      },
+      "planet": {
+        "gm_m3_s2": 70000000000000000,
+        "radius_m": 58000000,
+        "state": {
+          "fixed_m": [
+            0,
+            -600000000,
+            0
+          ]
+        }
+      },
+      "star": {
+        "gm_m3_s2": 80000000000000000000,
+        "radius_m": 450000000,
+        "state": {
+          "fixed_m": [
+            160000000000,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "star": {
+      "body": "star",
+      "spectrum": "illustrative-grey-1",
+      "reference_distance_m": 80000000000,
+      "irradiance_w_m2": 2400
+    },
+    "perturbers": [
+      "planet",
+      "companion",
+      "star"
+    ],
+    "occluders": [
+      "harbour",
+      "planet",
+      "companion"
+    ]
+  },
+  "target": {
+    "radius_m": 1200000,
+    "receivers_m": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        18000,
+        0
+      ]
+    ],
+    "max_transmission": 0.95,
+    "min_clearance_m": 150
+  },
+  "array": {
+    "supports": {
+      "loaded_10000_0.05_0.01": {
+        "side_m": 10000,
+        "tension_N_m": 5.035378738919914,
+        "edge_retreat_m": 500,
+        "compression": {
+          "density_kg_m3": 1666,
+          "youngs_modulus_Pa": 274000000000,
+          "admissible_stress_Pa": 445000000
+        },
+        "cable": {
+          "density_kg_m3": 1440,
+          "youngs_modulus_Pa": 112400000000,
+          "admissible_stress_Pa": 750000000
+        },
+        "boom_depth_m": 100,
+        "bay_m": 50,
+        "chord_radius_m": 2,
+        "hub_side_m": 1000,
+        "allowable_anchor_retreat_m": 5,
+        "allowable_lateral_deflection_m": 5,
+        "membrane_normal_pressure_Pa": 0.0000034174353262307895,
+        "structural_acceleration_m_s2": 0.00016055287531742215,
+        "tip_transverse_force_N": 0,
+        "tip_moment_N_m": 0
+      }
+    },
+    "tiles": {
+      "window": {
+        "support": "loaded_10000_0.05_0.01",
+        "hub_equipment_kg": 5000,
+        "mesh_divisions": 8,
+        "retained_modes": 6,
+        "film": {
+          "spectrum": "illustrative-grey-1",
+          "source": "synthetic grey film for testing",
+          "reflectance": 0.04,
+          "absorptance": 0.06,
+          "transmittance": 0.9,
+          "mass_kg_m2": 0.025
+        },
+        "dimmer": {
+          "share": 0.05,
+          "form": "absorbed"
+        },
+        "substrate_kg_m2": 0.001,
+        "trim_hardware_kg_m2": 0.0005
+      },
+      "annulus": {
+        "support": "loaded_10000_0.05_0.01",
+        "hub_equipment_kg": 5000,
+        "mesh_divisions": 8,
+        "retained_modes": 6,
+        "film": {
+          "spectrum": "illustrative-grey-1",
+          "source": "synthetic grey film for testing",
+          "reflectance": 0.07,
+          "absorptance": 0.03,
+          "transmittance": 0.9,
+          "mass_kg_m2": 0.01
+        },
+        "substrate_kg_m2": 0.001,
+        "trim_hardware_kg_m2": 0.0005
+      }
+    },
+    "groups": [
+      {
+        "id": "inner",
+        "tile": "window",
+        "ring": {
+          "radius_m": 3000000,
+          "node_deg": 0,
+          "inclination_deg": 0,
+          "phase_deg": 0,
+          "spacing_deg": 0,
+          "shingle_deg": 1.5,
+          "roll_deg": 0
+        }
+      },
+      {
+        "id": "outer",
+        "tile": "annulus",
+        "ring": {
+          "radius_m": 3030000,
+          "node_deg": 0,
+          "inclination_deg": 0,
+          "phase_deg": 0.35,
+          "spacing_deg": 0,
+          "shingle_deg": 1.5,
+          "roll_deg": 0
+        }
+      }
+    ],
+    "loading": {
+      "window": "window",
+      "annulus": "annulus",
+      "radius_m": 3000000,
+      "roll_deg": 80,
+      "service_half_angle_deg": 15,
+      "ramp_deg": 30,
+      "steering_roll_deg": 35.26
+    }
+  },
+  "numerics": {
+    "duration_s": 2,
+    "output_step_s": 1,
+    "max_step_s": 1,
+    "source_rings": 1,
+    "rtol": 2e-8,
+    "atol": 1e-9
+  },
+  "energy": {
+    "beam_scale": 0.99,
+    "beam_bounds": [
+      0.8,
+      1
+    ],
+    "uses_propellant": true,
+    "budgets": [
+      {
+        "boundary": "sample absorbing layer",
+        "area": "global mean",
+        "interval": "illustrative cycle",
+        "basis": "deposited",
+        "full_beam_w_m2": 100,
+        "returns_w_m2": {
+          "redirected_starlight": 0.1,
+          "returned_sunlight": 0.2,
+          "returned_infrared": 0.1,
+          "glow": 0.5,
+          "exhaust": 0.1
+        },
+        "limits_w_m2": {
+          "total": 100
+        }
+      },
+      {
+        "boundary": "sample absorbing layer",
+        "area": "night side",
+        "interval": "illustrative cycle",
+        "basis": "deposited",
+        "full_beam_w_m2": 0,
+        "returns_w_m2": {
+          "redirected_starlight": 0,
+          "returned_sunlight": 0,
+          "returned_infrared": 0,
+          "glow": 0.6,
+          "exhaust": 0.2
+        },
+        "limits_w_m2": {
+          "total": 0.6
+        }
+      }
+    ]
+  }
+}

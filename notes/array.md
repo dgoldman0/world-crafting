@@ -8,7 +8,12 @@ in `python/protection/spectra/` (`annulus_film.py`, `short_wave.py` and their pr
 its own: the reader of each film's coefficients (`protection/spectra/film_optics.py`), the restorer of the shield
 tools' outside inputs (`protection/fetch_inputs.py`, `protection/inputs.json`), and Terluna's fixed-case benchmark
 stated as a lab case (`lab/worldlab/array_benchmark.py`, its full run in `lab/validation/flexible_benchmark.json`).
-`lab/design/array.md` holds the review of Terluna's array and the line of work; this is step 1 of its section 5.
+The [programme](../lab/design/array.md) describes this port as step 1.
+The [step 2 builder](../lab/design/array_builder.md) shares the structural product with the
+benchmark and adds a configurable environment, a comparison of the inertia tensors, a
+prescribed roll calculation and checks on supplied energy budgets. The
+[numerical record](../lab/validation/array_general.json) separates these estimates from
+the propagated trajectories.
 
 ## What the core computes
 
@@ -106,8 +111,8 @@ stated as a lab case (`lab/worldlab/array_benchmark.py`, its full run in `lab/va
 - **The supports' lumped inertia.** Booms and hub members carry their mass at their two ends, which preserves the mass
   and its centre and overstates the second moment: the nodal inertia departs from the distributed-frame reference by
   24.83%, 24.19% and 23.97% (relative Frobenius norm) on the 8-, 12- and 16-division meshes, and refining the mesh
-  leaves it there. Attitude, torque and control figures from the core carry that error until the support's mass is
-  distributed along its members or a sensitivity is stated (step 2 of the line of work).
+  leaves it there. The step 2 report compares the rigid response to unit torques under both mass distributions.
+  The propagated flight still uses the endpoint mass approximation.
 - **The structural model's physics.** Normal displacement alone, linear about a prescribed uniform prestress: in-plane
   strain, wrinkling, changing prestress, thermal distortion, damping, joint slip and the members' own modes lie
   outside it, and the hub's twist restraint is an uncalibrated effective stiffness. The polygonal boundary overstates
@@ -123,7 +128,8 @@ stated as a lab case (`lab/worldlab/array_benchmark.py`, its full run in `lab/va
 - **The environment written in.** `lunar_environment` takes parallel solar rays at the Moon's centre, the Earth and
   the Sun as point masses and the Earth and the Moon as opaque spheres; `model.py` projects on the ecliptic with
   Earth's obliquity and imports the Moon's constants. The benchmark itself uses lunar point gravity and a fixed Sun.
-  Another world takes step 2's generalisation.
+  The [general environment](../lab/worldlab/array_environment.py) now supplies these
+  quantities to the fleet from the case file.
 - **The ephemeris** needs jplephem, in the lab's environment since 2026-11-29 (2.24), and its kernel, which
   `fetch_inputs.py` restores by hash.
 - **The film tools' spectral computations** need Terluna's `protection/model.py` and the escape model, outside this
@@ -138,10 +144,10 @@ stated as a lab case (`lab/worldlab/array_benchmark.py`, its full run in `lab/va
 
 1. Cut the retained modes at the edge of a cluster of squared frequencies, or refuse a count inside one (C27), so
    that a truncated product is the same on every machine.
-2. Distribute the supports' mass along their members (three points a boom, as Terluna's record proposes) or carry a
-   stated sensitivity, before the core's attitude and control figures are used quantitatively.
-3. Recompute the gates set under the single-reflectance convention, the annulus allowance and the steering reach,
-   from each film's coefficients on one spectral basis (step 2).
+2. Step 2 reports the inertia sensitivity. Distributing support mass along the members in the flexible equations
+   would extend that check to the propagated motion.
+3. Step 2 compares annulus loading and steering on a common spectral basis under prescribed roll histories.
+   The corresponding steering of a complete fleet under mutual shadow remains open.
 4. Test retained counts between 81 and 169 and finer meshes for the slopes, and budget the complete bases by their
    measured cost: 2.1 s and 7.9 s of integration for 60 s of flight on the 12- and 16-division complete bases.
 5. Done on 2026-11-29: jplephem 2.24 joined the lab's environment, and the ephemeris tests run in the suite.

@@ -1,6 +1,11 @@
 # The orbital shield array: Terluna's work, a handoff checked, and the lab's line of work
 
-A study of 29 November 2026 by reading; no model ran. World-crafting is to hold the orbital shield array system
+**19 December 2026.** The [step 2 builder and analyser](array_builder.md) accepts multiple
+environments and checks supplied fluxes against scenario limits. The [numerical checks](../validation/array_general.json)
+cover the lunar benchmark and two illustrative flights. Deriving the fluxes for climate runs
+and searching across designs remain steps 3 and 4.
+
+The original review of 29 November 2026 used the records available that day. World-crafting is to hold the orbital shield array system
 (the decision of that day, `PLAN.md` on main), and this study reviews a handoff that proposes an NPU-assisted search
 of the array's designs beside Terluna's work on the array. The handoff, written by Codex for Terluna's development
 agent, is kept on the lab's research drive (`agents/array_review/npu_assisted_array_analysis_handoff.md`, sha256
@@ -18,8 +23,7 @@ interpretation; [prop] proposal; [run] the lab's tests and benchmark runs of ste
   the device. Terluna's recorded timings put a small ranking model's inference at a vanishing share of a campaign
   [calc], an estimate from another machine's archived timings. The NPU's usefulness stays an open question (the
   author's reservation of 29 November 2026), so the plan measures it on the device.
-- The array's reusable code is small beside its study, and world-crafting holds only the shield's spectral side
-  today [read].
+- At the start of the review the lab used the shield’s spectral tables. The core and builder followed in steps 1 and 2.
 - The lab takes the array as a line of work in four steps: the core's port, its generalisation to any world, its
   coupling to the climate, and the search [prop; decided 29 November 2026].
 
@@ -173,7 +177,7 @@ ephemeris fetched through the manifest `ephemeris.json`. Each is reviewed for re
 with its source, hash and credit before it enters the lab, as the file practice requires. The focused suite's 119
 tests span seven files, five on the core with 74 test functions and two on the screen and the benchmark with 24.
 
-## 4. What the lab holds today
+## 4. The core after step 1
 
 The lab reads the filter and direct beam from `sunlight.filter` and `sunlight.scale`. The input writer also
 accepts prescribed day and night infrared fluxes through `forcing.top_infrared_w_m2`
@@ -194,9 +198,9 @@ tools' seven outside inputs, two of them committed under CC0 and five restored b
 `lab/worldlab/array_benchmark.py` states Terluna's 24 fixed cases from their record's declared inputs, and in
 Terluna's library versions its rebuilt structural products and its runs return the record's numbers to the bit; in
 the lab's environment they agree within the rules fixed before the runs, each difference with its cause
-(`lab/validation/flexible_benchmark.json`) [run]. The array's orbits, ring layout, keeping and attitude studies, the
-tile's momentum, spin and service, and the algebraic screen stay in Terluna for steps 2 and 4, and `notes/array.md`
-gives the core's checks, limits and room for improvement.
+(`lab/validation/flexible_benchmark.json`) [run]. The original ring layout, station keeping, attitude,
+spin, service and search studies remain in Terluna. The [core notes](../../notes/array.md) describe the
+limits of the solver used by the lab.
 
 ## 5. The line of work
 
@@ -213,6 +217,16 @@ below are proposals [prop].
 | 2. Generalisation | Version the environment, including each body's GM, radius and state provider, the star's extent, flux and spectrum, the array and the protected target. Recompute the annulus allowance and steering reach from each film's coefficients. Distribute the supports' inertia or report the sensitivity. Record faults in the defect log. | Recover step 1 results where the inputs agree, run a second environment and check the [energy limits](#energy-limits-for-the-array) in both. | Of step 1's order, to be estimated once step 1 has shown the interfaces |
 | 3. The climate's coupling | Derive the filter, direct sunlight, reflected radiation, thermal emission and any exhaust contribution for the climate calculation. | Reproduce the energy checks on the actual climate inputs. A changed array design changes exactly the keys of the runs that read it. | Climate adapter and tests, plus any exhaust calculation still to estimate |
 | 4. The search | Start with the tile engineering and algebraic screen. Implement the search and its records on the CPU (packages A to D). Measure the NPU on the device (package F) against the three gains and four cases of section 2. | Reproduce results with the same seed, compare search quality on equal budgets, check exported models within declared tolerances and recover the same decisions on energy limits. | About a week of agent work before the device, with compute bounded by measured costs |
+
+### Step 2 implementation
+
+In the [builder](array_builder.md), each case specifies the source, gravity, positions,
+opaque bodies, receivers, film properties and initial member states. The comparison of
+loading and steering uses the film coefficients under prescribed roll histories. An
+inertia comparison gives the sensitivity of angular acceleration to the support mass
+distribution. The flight itself uses the original flexible core. The energy calculation
+checks the supplied fluxes before propagation. The climate adapter will need to repeat
+the checks on the fluxes supplied to the climate model.
 
 ### Energy limits for the array
 

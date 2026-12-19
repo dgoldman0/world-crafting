@@ -20,9 +20,12 @@ waterworlds in steam and in Gaean air, follows in stages 9 to 13 ([waterworlds.m
 place the Moon at 1.0 atm held after the Open Moon, and the Moon at 1.0 atm, Mars at 1 bar and a slowly rotating
 Earth-like planet wait as possible later additions.
 
-When the array is generalised, the [array energy checks](array.md#energy-limits-for-the-array) apply
-to both the design search and the climate inputs. In stage 5 the search for a target climate will
-check the direct sunlight bounds alongside the limits on energy delivered by the array.
+The [orbital array builder](array_builder.md) sizes flexible tiles, compares sail loading and
+steering, checks supplied energy budgets and samples receiver coverage in two example systems.
+The [array energy checks](array.md#energy-limits-for-the-array) apply to both the future design
+search and the climate inputs. Deriving the delivered fluxes from each design remains step 3
+of the array programme. In stage 5 the search for a target climate will check the direct
+sunlight bounds alongside the limits on energy delivered by the array.
 
 | Stage | Product | Acceptance check | State |
 |---|---|---|---|

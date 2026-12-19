@@ -1,0 +1,373 @@
+{
+  "schema": "worldlab.validation/0",
+  "date": "2026-12-19",
+  "check": "Stage 2 orbital array builder",
+  "archive": "agents/array_general_20261219_m9R7h0jD",
+  "parent": "a31d3158d7e677c459dc6acfd364a9fc0d1d8200",
+  "evidence": "Numerical comparison and short illustrative flights with prescribed energy terms. Physical design, operating cycle and climate response remain open.",
+  "benchmark": {
+    "source_revision": "0800daaf67103a2d0286d6404579732cf716be60",
+    "source_hashes": {
+      "research/studies/solar_shield_array/results/flexible_benchmark.json": "c9569810e206440cd1fcb5c487cadce6d7bbc3ad243a527147d1fbcdac44cb70",
+      "research/studies/solar_shield_array/results/flexible_models.json": "dbeda4127c5d9b4986001a253a8f9856b53bc43a219a9c2839633605c4e030f7",
+      "research/studies/solar_shield_array/results/support_comparison.json": "a6259f31014833e30a44860453d7d88a6fb9b4d52f81fade14425cfc55b2681d",
+      "research/studies/solar_shield_array/results/tile_design.json": "2f7681a958381494e9e0d1917154cd842589476120a60155366fc211db0d2d76"
+    },
+    "reference_rules": "a0e635de2713c7949636766511e1ade07d4226b98b90c32349e0625c8829b530",
+    "scenario_file_sha256": "f75e13081f0fbe0d1ec33e35599c09bdb660778081eeef4f760f287a5075c8cc",
+    "procedure": "Ten products built from the lunar annulus tile and flown with the fixed benchmark harness. Two split mode pairs compared on recorded products.",
+    "products": {
+      "mesh8_modes6": "67b579b1d9a4f8981b34343b5b2318f0f4f84ca807c97465714f81eda5ee454c",
+      "mesh12_modes6": "e24af298d18474a38577735059a6532c73112932c929d26899150f7c969dda4a",
+      "mesh16_modes6": "d8d02833e522ee393c8aac81d697a9b930ea9d67bfbbf3eb4bee36d062cfe779",
+      "mesh12_modes12": "0e98fd265c17d6ba83197ef1dc979e1952f5e99838061839d449cc8525ec2faf",
+      "mesh12_modes20": "ed25988afb224b601dc435599e4e4732119f5dabbd06619fe33a009c67b74b14",
+      "mesh12_modes40": "2a1ff8800aa6f57b92c7dde1605c931341df39db1a1c114208fe971f017296e4",
+      "mesh12_modes80": "9cc26a6c1bd8570c660d298086b7658952d5f1d0f121e18cce76f67b8db390ad",
+      "mesh12_modes170": "b6663568b21fb01a6a249fa1a04d444796ab39ce657bab4321ce052bb7bf7eb5",
+      "mesh8_modes82": "c7882e0aea3451c28a3d719974694a8b3c948d876d0d6c65da56776342133932",
+      "mesh16_modes290": "76aad9053dea48ef23c140b4fedd619b9e085d4379978ef1e2d4a18e716edd99"
+    },
+    "cases": {
+      "reference": {
+        "lab_product": "reproduced"
+      },
+      "mesh12": {
+        "lab_product": "within_integrator_tolerance"
+      },
+      "mesh16": {
+        "lab_product": "within_integrator_tolerance"
+      },
+      "modes12": {
+        "lab_product": "within_integrator_tolerance"
+      },
+      "modes20": {
+        "lab_product": "differs",
+        "recorded_product": "reproduced"
+      },
+      "modes40": {
+        "lab_product": "differs",
+        "recorded_product": "reproduced"
+      },
+      "modes80": {
+        "lab_product": "reproduced"
+      },
+      "modes170": {
+        "lab_product": "within_integrator_tolerance"
+      },
+      "full_mesh8": {
+        "lab_product": "within_integrator_tolerance"
+      },
+      "full_mesh16": {
+        "lab_product": "within_integrator_tolerance"
+      },
+      "full_mesh16_step": {
+        "lab_product": "reproduced"
+      },
+      "step5": {
+        "lab_product": "reproduced"
+      },
+      "step2_5": {
+        "lab_product": "reproduced"
+      },
+      "source7": {
+        "lab_product": "within_integrator_tolerance"
+      },
+      "source19": {
+        "lab_product": "reproduced"
+      },
+      "cost1": {
+        "lab_product": "reproduced"
+      },
+      "cost3": {
+        "lab_product": "reproduced"
+      },
+      "solver_rk45": {
+        "lab_product": "reproduced"
+      },
+      "solver_radau": {
+        "lab_product": "within_integrator_tolerance"
+      },
+      "tolerance_scalar": {
+        "lab_product": "reproduced"
+      },
+      "tolerance_dimensioned": {
+        "lab_product": "reproduced"
+      },
+      "unforced_energy": {
+        "lab_product": "reproduced"
+      },
+      "bounded_photon_trim": {
+        "lab_product": "within_integrator_tolerance"
+      },
+      "lowest_mode_period": {
+        "lab_product": "reproduced"
+      }
+    },
+    "elapsed_s": 68.71347943879664,
+    "versions": {
+      "python": "3.13.7",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    },
+    "log_sha256": "0b7569d1c9a3871b69195e2e9679466ed979bad434a2f8dd5919e7f0e9009476",
+    "comparison_sha256": "ede4a354e3e007961266a74b9c3f073ad1c19a4f4af0ded95f2dd8efd081bf0d"
+  },
+  "code_sha256": {
+    "lab/worldlab/array.py": "eddc27ca4fbb873f1e4cd5d565b7adad027f613e678d206759b2cb11b076a13f",
+    "lab/worldlab/array_energy.py": "ccc7b8e5fc3cef278a324aaf88f249552560865d97b1763cccb7a82e21d988c6",
+    "lab/worldlab/array_environment.py": "65fb01f13876e7f202c861d285bd898c64e4652398705c3c4ba9bd32f8034e5a",
+    "lab/worldlab/array_loading.py": "ef85704bba044f4cb5b637f7ad5ca54018862d52054fd9208494e8aa6d9504d9",
+    "lab/worldlab/array_structure.py": "729ae399e442a880c66779d2a9a00450d50fee87947256bcc1a503a926d59d88",
+    "lab/worldlab/array_hardware.py": "dc3d2270760ebf475c75af403c8477bd52e7ec5bbc4813d901ff5caa283fa748",
+    "python/engineering/array_flexible.py": "2314d050b4b2a302d97a445c696e5ed0b8b1e54348ab0c229e7f8a6a6abadcc9",
+    "python/engineering/array_support.py": "f597fce290a1934cc9f8c07598c44a68d8db04e3172afbe8d2d653917357d2f6",
+    "python/engineering/array_tile.py": "2cbc0a36ffe0c84f01d2d51224017b3b82477c337e5d9fb2b23d9a0738f882f7",
+    "python/protection/dynamics/ephemeris.py": "f02178bff24fb942b307b6f2d69ad758ea8ccff18d465297cb6847e0173608ad",
+    "python/protection/dynamics/flexible_environment.py": "ce79f33171ab39d1aecb461d2594ad1c3eb29425f3efdc55c96d1a6e2c33db7b",
+    "python/protection/dynamics/flexible_fleet.py": "516bb895e63c89aecf2b72e9a3c4f648aeef22a11022f44665cd05e6d2594fe8",
+    "python/protection/dynamics/flexible_optics.py": "3eeec9a3ed09300322142f019b92130274a0be09d04788405fa0487a656438f3",
+    "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6",
+    "python/shared/constants.py": "0368e82a587d94ac1828a36f1a4c7f97d72f3803c531174c14f3fa1d2875d2c5",
+    "python/protection/spectra/film_optics.py": "50bd6a7f3c732a9d4230bbbd43e1cc390f81ed5c80cb48d51b5d8c379301da2d"
+  },
+  "examples": {
+    "open_moon": {
+      "input_sha256": "f75e13081f0fbe0d1ec33e35599c09bdb660778081eeef4f760f287a5075c8cc",
+      "report_sha256": "dbc18386b6291ea96bb67f33d2a3afb1b6a4b357981f6922a1e6389a7d094d77",
+      "key": "a201066157e06b1a4f70d96698c750d3ed120d770291b9435b67404774791c6e",
+      "energy": {
+        "status": "pass",
+        "array_present": true,
+        "uses_propellant": false,
+        "beam_scale": 0.99,
+        "beam_check": {
+          "bounds": [
+            0.8,
+            1
+          ],
+          "violation": 0.0,
+          "status": "pass"
+        },
+        "budgets": [
+          {
+            "boundary": "sample absorbing layer",
+            "area": "global mean",
+            "interval": "illustrative cycle",
+            "basis": "deposited",
+            "status": "pass",
+            "terms_w_m2": {
+              "beam": 99.0,
+              "redirected_starlight": 0.1,
+              "returned_sunlight": 0.2,
+              "returned_infrared": 0.1,
+              "glow": 0.6,
+              "exhaust": 0.0
+            },
+            "reflection_w_m2": 0.4,
+            "total_w_m2": 100.0,
+            "minimum_total_w_m2": 100.0,
+            "missing": [],
+            "full_beam_w_m2": 100.0,
+            "above_full_beam_w_m2": 0.0,
+            "minimum_above_full_beam_w_m2": 0.0,
+            "checks_w_m2": {
+              "total": {
+                "status": "pass",
+                "limit": 100.0,
+                "value": 100.0,
+                "minimum": 100.0,
+                "missing": [],
+                "minimum_excess": 0.0,
+                "excess": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "flight": {
+        "completed": true,
+        "reason": "completed",
+        "end_s": 2.0,
+        "worst_transmission": 1.0,
+        "time_s": 2.0,
+        "receiver": 2,
+        "sampled_transmission_excess": 0.050000000000000044,
+        "transmission_status": "exceeded",
+        "minimum_clearance_lower_bound_m": 12235.465183732445,
+        "clearance": "resolved_at_samples",
+        "scope": "Sampled broadband rays and mesh envelope bounds. Gaps between samples, ultraviolet protection, continuous clearance and hardware feasibility remain unverified."
+      },
+      "loading": {
+        "tiles": {
+          "window": {
+            "loading_kg_m2": 0.04804981430481742,
+            "drive_coefficient": 0.04303874724517032,
+            "eccentricity_rate_s": 8.212932133805939e-09,
+            "normal_acceleration_m_s2": 2.167881138875209e-05,
+            "peak_side_acceleration_m_s2": 6.712333129713049e-06,
+            "steering_turn_deg_per_day": 0.006166194545014228,
+            "refinement_delta": {
+              "drive_coefficient": 1.6641647698767414e-08,
+              "steering_turn_deg_per_day": 8.761168873716585e-12
+            }
+          },
+          "annulus": {
+            "loading_kg_m2": 0.03133981430481743,
+            "drive_coefficient": 0.026685481767855557,
+            "eccentricity_rate_s": 7.80744538807597e-09,
+            "normal_acceleration_m_s2": 2.0087344119403108e-05,
+            "peak_side_acceleration_m_s2": 6.045233407534101e-06,
+            "steering_turn_deg_per_day": 0.00555337235809512,
+            "refinement_delta": {
+              "drive_coefficient": 1.1217806853563994e-08,
+              "steering_turn_deg_per_day": 7.890446108993476e-12
+            }
+          }
+        },
+        "matched_annulus_kg_m2": 0.029792513157406986,
+        "annulus_difference_kg_m2": 0.0015473011474104424,
+        "assumptions": "Circular unshadowed comparison at the initial irradiance, stellar direction in the orbit plane. Prescribed symmetric roll for drive and one-sided roll for steering. Plane turn is a magnitude. Flight uses the separate initial states."
+      },
+      "inertia_relative_error": {
+        "window": 0.17793389815953972,
+        "annulus": 0.24825489778726195
+      }
+    },
+    "second_moon": {
+      "input_sha256": "6c11a4dd74badc83f371dca2a916810dfd067cdc66a5dc49b9f7f86637b89235",
+      "report_sha256": "de9fd8e17646b6980c171a8998c38c4f73a1a8439944e0a23ae4f1db3bea6de4",
+      "key": "045a7632392d4cbeba3b38eca55c4e0b27d8784c9e0312be7e38b49d56377cf5",
+      "energy": {
+        "status": "exceeded",
+        "array_present": true,
+        "uses_propellant": true,
+        "beam_scale": 0.99,
+        "beam_check": {
+          "bounds": [
+            0.8,
+            1
+          ],
+          "violation": 0.0,
+          "status": "pass"
+        },
+        "budgets": [
+          {
+            "boundary": "sample absorbing layer",
+            "area": "global mean",
+            "interval": "illustrative cycle",
+            "basis": "deposited",
+            "status": "pass",
+            "terms_w_m2": {
+              "beam": 99.0,
+              "redirected_starlight": 0.1,
+              "returned_sunlight": 0.2,
+              "returned_infrared": 0.1,
+              "glow": 0.5,
+              "exhaust": 0.1
+            },
+            "reflection_w_m2": 0.4,
+            "total_w_m2": 100.0,
+            "minimum_total_w_m2": 100.0,
+            "missing": [],
+            "full_beam_w_m2": 100.0,
+            "above_full_beam_w_m2": 0.0,
+            "minimum_above_full_beam_w_m2": 0.0,
+            "checks_w_m2": {
+              "total": {
+                "status": "pass",
+                "limit": 100.0,
+                "value": 100.0,
+                "minimum": 100.0,
+                "missing": [],
+                "minimum_excess": 0.0,
+                "excess": 0.0
+              }
+            }
+          },
+          {
+            "boundary": "sample absorbing layer",
+            "area": "night side",
+            "interval": "illustrative cycle",
+            "basis": "deposited",
+            "status": "exceeded",
+            "terms_w_m2": {
+              "beam": 0.0,
+              "redirected_starlight": 0.0,
+              "returned_sunlight": 0.0,
+              "returned_infrared": 0.0,
+              "glow": 0.6,
+              "exhaust": 0.2
+            },
+            "reflection_w_m2": 0.0,
+            "total_w_m2": 0.8,
+            "minimum_total_w_m2": 0.8,
+            "missing": [],
+            "full_beam_w_m2": 0.0,
+            "above_full_beam_w_m2": 0.8,
+            "minimum_above_full_beam_w_m2": 0.8,
+            "checks_w_m2": {
+              "total": {
+                "status": "exceeded",
+                "limit": 0.6,
+                "value": 0.8,
+                "minimum": 0.8,
+                "missing": [],
+                "minimum_excess": 0.2,
+                "excess": 0.2
+              }
+            }
+          }
+        ]
+      },
+      "flight": {
+        "completed": true,
+        "reason": "completed",
+        "end_s": 2.0,
+        "worst_transmission": 0.9857142857142858,
+        "time_s": 2.0,
+        "receiver": 1,
+        "sampled_transmission_excess": 0.03571428571428581,
+        "transmission_status": "exceeded",
+        "minimum_clearance_lower_bound_m": 30691.62309481632,
+        "clearance": "resolved_at_samples",
+        "scope": "Sampled broadband rays and mesh envelope bounds. Gaps between samples, ultraviolet protection, continuous clearance and hardware feasibility remain unverified."
+      },
+      "loading": {
+        "tiles": {
+          "window": {
+            "loading_kg_m2": 0.046128626208028246,
+            "drive_coefficient": 0.049553409391982675,
+            "eccentricity_rate_s": 4.80749198896771e-09,
+            "normal_acceleration_m_s2": 8.026602483243024e-06,
+            "peak_side_acceleration_m_s2": 1.3359743724334352e-06,
+            "steering_turn_deg_per_day": 0.001358732445345648,
+            "refinement_delta": {
+              "drive_coefficient": 3.895641231127511e-08,
+              "steering_turn_deg_per_day": 1.930539061945069e-12
+            }
+          },
+          "annulus": {
+            "loading_kg_m2": 0.031128626208028247,
+            "drive_coefficient": 0.031186758158873958,
+            "eccentricity_rate_s": 4.483589336904435e-09,
+            "normal_acceleration_m_s2": 1.0929983701444764e-05,
+            "peak_side_acceleration_m_s2": 3.4645492726173723e-06,
+            "steering_turn_deg_per_day": 0.0035235672198034116,
+            "refinement_delta": {
+              "drive_coefficient": 1.1125075069506885e-08,
+              "steering_turn_deg_per_day": 5.006419757924707e-12
+            }
+          }
+        },
+        "matched_annulus_kg_m2": 0.02903134874880326,
+        "annulus_difference_kg_m2": 0.002097277459224986,
+        "assumptions": "Circular unshadowed comparison at the initial irradiance, stellar direction in the orbit plane. Prescribed symmetric roll for drive and one-sided roll for steering. Plane turn is a magnitude. Flight uses the separate initial states."
+      },
+      "inertia_relative_error": {
+        "window": 0.1835858889099693,
+        "annulus": 0.24958408849314695
+      }
+    }
+  }
+}
