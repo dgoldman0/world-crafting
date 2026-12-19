@@ -163,12 +163,17 @@ bound.
 
 ## 5. Bounds, verdicts and locks that depend on the start
 
-Each knob that follows a target has bounds, declared in its scenario with their basis; the stage holds no bound of its
-own and supplies none by default (the author's decision of 6 December 2026). The Open Moon's sunlight scale runs from
-0.80, the array's deepest dimming, to 1.00, the Sun's 1,361 W/m² through the shield, 1,236 W/m², since the array only
-removes light [read: `PLAN.md` on main, "The sunlight's bound"]. The upper bound of 1 belongs to that scenario. A
-study that seeks a star or an orbit for a world states the range of light it considers, which may pass 1 times the
-light of the star the scenario names.
+For each knob that follows a target, the scenario declares the bounds and their basis (6 December 2026).
+The lab supplies no default bounds. The Open Moon's direct sunlight scale runs from 0.80 at the deepest
+dimming to 1.00 at full filtered sunlight, 1,236.12 W/m² perpendicular to the beam. A study seeking a star or an orbit can specify a range that
+extends above its reference star's flux.
+
+For an array, the [energy limits](array.md#energy-limits-for-the-array) apply alongside the direct
+beam bounds (19 December 2026). Check each proposed setting with the corresponding reflections,
+thermal emission and any exhaust that reaches the world. Report any excess separately from the
+temperature verdict. A search at the direct beam limit can establish that a target is out of reach
+for the specified array configuration. Other configurations can deliver different amounts of
+energy at the same scale.
 
 | Verdict | When | What the stage states |
 |---|---|---|

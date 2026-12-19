@@ -12,22 +12,61 @@ images in its source and `comparison.py` sets the lab's results beside them.
 
 ## Limits on water retention and thermal balance
 
-The [synthesis of 14 December 2026](../lab/design/waterworld_limits.md)
+The [synthesis updated on 15 December 2026](../lab/design/waterworld_limits.md)
 compares the saved freezing and water lifetime contours at the same
 gravity. At 1.5 m/s² the printed equations give a liquid interval
 0.08171 AU wide around the Sun. Fitting the wind to the published
 minimum mass narrows the interval to 0.00949 AU, while the fit to
-Figure 3 puts the lifetime limit below freezing. The updated
-radiation and wind tests concern a different world at 2.3 m/s².
+Figure 3 puts the lifetime limit below freezing. At the rate
+needed to consume the water in a billion years, the
+[near-freezing test](../lab/design/steam_freezing.md) finds frequent
+collisions in an intact steam flow. At 275 K the excess ultraviolet
+energy after the primary reactions exceeds the demand integrated to
+sound speed, before cooling. Halfway through the expansion work it
+supplies only 20–38% of the energy required up to that radius.
 
-On that world, atmospheric expansion increases absorption nearly
+The [radiative balance](../lab/design/steam_heat_balance.md) of those
+three winds gives a net loss of 50–86 W/m² in the water bending band.
+Radiation in that band transfers heat outwards between the inner
+and outer wind. With the reference line strengths, even absorption
+across the retained water spectrum leaves too little heat to sustain
+the flow.
+
+In the [cold saturated atmosphere](../lab/design/steam_cold_hydrogen.md),
+primary reactions could supply 18–19% of the required hydrogen
+if both atoms escape per event. Where hydrogen separates from
+oxygen strongly affects the remaining mixture. In a neutral flow
+at 400 K, raising the hydrogen number fraction from two thirds to
+90% at the same hydrogen flux reduces the share of the associated
+oxygen lost from about 93% to 20%.
+
+When [steam and fragments flow together](../lab/design/steam_mixed_escape.md),
+the gas can maintain pressure at a lower temperature. For a wind
+starting at 1 Pa with all the fragments from below, the estimated
+heat supply with a 213 K lower boundary falls short by about
+4 W/m². Including [transmission through the lower steam](../lab/design/steam_size.md)
+leaves a shortfall of 1.89 W/m². The estimated power first falls
+short near 2,500–2,700 km radius in the size comparison at 275 K.
+The larger value comes from the case with all the fragments from
+below reaching the wind. At 1.48 m/s² the median trip takes 72–98
+years at the mean upward speed, depending on the spectrum. Faster mixing
+could shorten the journey. The mixed calculation prescribes the
+loss rate, leaving the ocean lifetime uncertain.
+
+In a [comparison of atmospheric and dissolved oxygen](../lab/design/steam_oxygen.md)
+at a surface temperature of 275 K, 30.5–36.9% of the free O₂ dissolves
+if circulation reaches the first layer of high-pressure ice. With
+only the upper 10 km exchanging oxygen with the air, 0.79–1.62%
+dissolves. Those fractions concern the oxygen that survives escape
+and chemical reactions. Its abundance remains uncertain.
+
+On the larger world at 2.3 m/s², atmospheric expansion increases absorption nearly
 as fast as emission from 440 to 600 K under clear steam. In the
 [comparison of energy costs](../lab/validation/waterworld_limits.json)
 the smallest sampled heat surplus at one astronomical unit exceeds
 the cooling by intact water loss over a billion years by a factor
-of 10.6. Testing the escape rate near freezing on smaller worlds
-and the net cloud cooling on hotter ones would distinguish the two
-limits.
+of 10.6. The cooling from sunlit clouds on hotter worlds requires
+a separate test.
 
 ## What the tools compute
 

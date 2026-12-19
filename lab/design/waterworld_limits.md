@@ -1,6 +1,6 @@
 # How small and how close to a star can a waterworld keep a liquid ocean?
 
-14 December 2026 · [Study aims](waterworlds.md) · [Numerical record](../validation/waterworld_limits.json)
+15 December 2026 · [Study aims](waterworlds.md) · [Numerical record](../validation/waterworld_limits.json)
 
 **The minimum mass depends on how quickly water escapes from a
 world barely warm enough to thaw.** At a surface gravity of
@@ -9,6 +9,10 @@ world barely warm enough to thaw.** At a surface gravity of
 permit a liquid ocean lasting a billion years up to 319 K. Fitting
 the wind to two different features of their figures puts the limit
 at 276.6 K or 269.7 K. The second fit removes the entire liquid range.
+In the [physical comparison at 275 K](steam_size.md), the rapid
+loss of water requires more heat than the estimated supply above
+roughly 2,500–2,700 km radius for the winds tested. The uncertainty
+depends strongly on how many fragments of water reach the wind.
 
 **Closer to the star, retaining water can make the ocean hotter.**
 Escaping water removes heat. On the larger world tested under the
@@ -65,6 +69,80 @@ also differ at 2.3 m/s², where the billion-year marks in Figures 3
 and 5 correspond to about 445 and 427 K. The lab’s fits measure
 how much the conclusions change across these readings. The physical
 escape rate and the minimum mass remain open.
+
+The [near-freezing calculation](steam_freezing.md) tests the rate
+that would consume the initial water in a billion years. For a
+275 K ocean at 1.5 m/s², the proposed wind absorbs enough ultraviolet
+energy in total before radiative losses. By the time the gas has
+done half its expansion work, the energy left after splitting and
+ionisation supplies only 20–38% of the cost up to that point.
+The shortfall persists for both choices of reaction products and
+at the neighbouring gravities.
+
+In the [infrared test](steam_heat_balance.md) at 1.5 m/s² and 275 K,
+the isothermal winds need a further 29–93 W/m² even with the
+brightness of a 275 K ocean from below. Molecular conduction vanishes
+at uniform temperature and supplies little heat even in a separate test
+with a large temperature gradient. The deepest wind approaches balance
+when several assumptions change together. The calculation keeps the
+steam intact, triples the line strengths, omits the stimulated emission
+correction for incoming radiation, slows collisional relaxation and
+restricts rotational emission to the densest gas.
+
+In a [cooler saturated column](steam_cold_hydrogen.md) sunlight
+initially releases 21,000–23,000 kg/s of neutral hydrogen atoms.
+Crediting both atoms in each affected molecule gives 42,600–45,100
+kg/s, at a further energy cost. Consuming the inventory in a billion
+years requires 235,000 kg/s. If both atoms escaped in a neutral flow
+at 400 K with the atomic proportions of water, the hydrogen would
+drag about 93% of the associated oxygen along. Raising the hydrogen
+abundance to 90% by number at the same hydrogen flux reduces that
+share to about 20%.
+
+Of the [oxygen that becomes free O₂](steam_oxygen.md), about a
+third dissolves if circulation reaches the base of the liquid
+ocean at 551 km depth on the 1.5 m/s² world. Restricting exchange
+to the top 10 km reduces the dissolved share to 0.98%. With two
+hydrogen atoms per oxygen atom in the flow and all 23,800 kg/s of
+retained oxygen forming O₂, complete mixing would extend the time for
+the weight of atmospheric oxygen to equal the original 698 Pa
+vapour pressure from 57,400 to 86,000 years. The actual supply
+depends on how escape and chemistry respond to the growing oxygen
+abundance.
+
+At 275 K and an oxygen partial pressure equal to the original
+vapour pressure, equilibrium at the surface gives just 0.46 mg of
+O₂ per kilogram of water. With [vertical mixing alone](waterworld_oxygen_depth.md)
+on the 2,714 km world, oxygen pressure reached that value after
+about 57,700 years of the prescribed supply. At 10 km depth the
+water then contained only 0.10 mg/kg.
+
+If [steam and its fragments flow together](steam_mixed_escape.md),
+the extra particles supply pressure at lower temperature and the
+remaining steam radiates less. With a base at 1 Pa and full delivery
+of fragments produced below, 45.7% of the oxygen remains in water
+at the original sonic radius. Even then the wind needs about
+4 W/m² more heat than the estimated absorption from the Sun and
+a 213 K lower boundary. Assigning that boundary the brightness of
+the 275 K ocean could close the integrated deficit. If only half
+the fragments arrive, even the warmer source falls short by about
+6 W/m² on the coarser grid.
+
+In the [size comparison](steam_size.md), the intervening steam
+absorbs radiation at many of the same wavelengths as the wind.
+At 1.50 m/s² even a generous estimate leaves a 1.89 W/m² shortfall.
+At the paper’s 1.48 m/s², equivalent to 2,686 km radius, full
+delivery leaves just 0.14 W/m² to spare on the finer grid, less
+than the change with refinement. At the mean upward speed, the median
+trip from the site of dissociation takes 72 or 98 years under
+the two estimates of ultraviolet absorption.
+
+When half the fragments arrive, the heat budget changes from
+possible surplus to deficit between 2,617 and 2,645 km radius.
+If all the products from below return to water there, that change
+occurs between 2,519 and 2,547 km. These are adjacent tests at
+275 K and fixed sunlight. Neither the escape rate nor its evolution
+under a changing star has been determined.
 
 At **2.3 m/s²**, the ×4/3 calculation permits a much wider interval
 of 0.08154 AU around the Sun and 0.00762 AU around the red dwarf
@@ -180,13 +258,11 @@ changing stellar spectrum remains open.
 
 ## What to resolve first
 
-1. **Minimum mass.** Test whether near-freezing steam can escape
-   at the rate needed to consume the water in a billion years.
-   Start at 1.5 m/s² and 273–280 K, with 1.4 and 1.6 m/s² on
-   either side. Compare the available heat, molecular collisions
-   and supply of escaping material at the same temperatures and
-   orbits. An energy shortfall can exclude a proposed flow.
-   Sufficient energy alone leaves the actual rate open.
+1. **Minimum mass.** Near 2,500–2,700 km radius, the remaining
+   uncertainty concerns vertical mixing, chemical recycling and
+   where the gas absorbs heat. A physical minimum requires a flow
+   whose temperature and composition evolve with its speed and
+   whose loss rate follows from those processes.
 2. **Inner orbits.** At 2.3 m/s², determine whether the sunlit
    cloud and overlapping ice can supply the required net cooling
    at the orbits above. Compare the two stars with their own

@@ -46,6 +46,87 @@ from 16.92 to 18.40 K on land. Evaporation over water fell from 2.189 to 1.756 m
 24 hours. Of the additional 22.94 W/m² per unit water area supplied to liquid water
 with currents, 12.55 W/m² came from reduced evaporative heat loss over water and ice.
 
+### Breaking waves, spray and bubbles
+
+At a given wind stress, distinguish the kinetic energy per
+kilogram prescribed at the surface from the power transferred
+through it. The [Open Moon ocean boundary](wave_exchange.md#what-the-full-sun-ocean-already-includes)
+remained at its minimum over 71–82% of the water area across eight
+year-end snapshots. To compare a wave-dependent boundary with it, record
+the energy flux at every exchange and its dissipation by depth.
+Deduct any breaking contribution already included in the wind
+scheme before assigning wave power to mixing.
+
+Track the water and heat returned by spray, the oxygen retained
+from bubbles and the transport below the directly stirred layer.
+At the reference gas transfer rate, [uniformly mixing the upper
+5 m or 20 m](wave_exchange.md#oxygen-beneath-the-water-moons-surface)
+gave respectively 0.550 or 1.257 g/m² of oxygen below 100 m
+after 896 days in the water moon calculation.
+
+For comparisons across gravities, [check the spectral range
+against breaking power](wave_energy.md#which-waves-to-include).
+In a similarity calculation at twice Earth gravity, retaining
+the 0.03–3 Hz band included 99.4% of the wave variance but only
+75.5% of the breaking loss. Measure the signed energy flux
+before applying the ocean's interior minimum, and account for
+the adjustment separately. The [energy budget](wave_energy.md#measuring-each-transfer-once)
+distinguishes gas pushed below the surface, spray lifted above
+it and the power that stirs the water.
+
+For the [archived Near-side Sea waves](breaking_waves.md#how-deep-the-bubbles-and-waves-act),
+the mean horizontal drift due to waves falls to a tenth of its
+surface value at 4.92 m. On the separate water moon, mixing
+13.1 m once would cost 0.52% of a day's assumed wave energy at
+1.50 m/s². In the [wave and mixing experiments](wave_mixing.md)
+a new tracer mixed that deep on 27 of 59 days at 10 m/s and
+on zero days at 5 m/s. Measure mixing with fresh releases,
+since earlier releases retain the effects of previous storms.
+Use the simulated decay of the wave spectrum after the wind
+subsides when estimating the duration of stirring.
+
+At 5 m/s the added stirring increased oxygen uptake over 59 days.
+Over 896 days the resulting density profile restricted mixing
+by shear enough to reduce oxygen below 100 m. Compare the
+transport due to shear, overturning and waves separately while
+accounting for the power available to each. For the Open Moon,
+allow initially unstable water to overturn before attributing
+changes in the depth of mixing to wave breaking.
+
+### Oxygen as a measure of exchange with deeper water
+
+A density threshold locates a change in stratification. Near the
+temperature of maximum density in fresh water, even a 1 K change
+can leave the density contrast below that threshold. For a
+[waterworld at 275 K](waterworld_ventilation.md), track dissolved
+oxygen as a separate tracer. Measure the flux across the surface,
+the amount crossing each layer boundary and the concentration by
+depth, so that a shallow oxygenated layer can be distinguished
+from renewal throughout the ocean.
+
+In the [upper-ocean tests](waterworld_oxygen_depth.md), water
+beneath a stable surface layer took up far less O₂ below 40 m
+than an initially uniform column under the same wind and heating,
+even at nearly equal rates of gas transfer per unit concentration
+difference. The longer experiments isolate the contribution of
+prescribed currents to oxygen transport through the full depth.
+At fixed wind the contrast persists [across illumination periods](waterworld_rotation.md).
+Changing spin affects the response to wind even at constant
+stress. Assess the two effects independently before pairing the
+orbital and rotation periods, and measure the fraction of deep
+flow that exchanges water with the surface.
+
+On [moons of giant planets](waterworld_moons.md), compare the
+changing tide with its time mean at the same spin, wind and
+illumination. Measure work on the ocean separately from heat
+crossing the ice. Track recently exposed water over whole cycles
+because a large oscillating current can return the same water
+to depth. In a [seven-day example](waterworld_tides.md), water
+at 100 m moved about 10–13 m from its resting height and only
+about 1 cm relative to the overlying water column. Measure
+transport across surfaces that follow a fixed share of column
+mass to distinguish those movements.
+
 ## Where the heat goes
 
 For a region, express rates per unit water area over the same interval, positive for

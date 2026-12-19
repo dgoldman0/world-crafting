@@ -1,0 +1,2885 @@
+{
+ "title": "Bubbles, spray and the depth of wave mixing",
+ "date": "2026-12-15",
+ "archive": "breakers_20261215_evnfjY48",
+ "scope": "Archived spectra and analytical sensitivities. The older near-side waves, dry gas equivalent at 275 K on the water moon, idealized returned gas and one-day work calculations are separate comparisons. Zero new simulation time.",
+ "units": "SI unless specified. Seconds, metres, kelvin, kilograms, acceleration in m/s². Days of 86400 s. L of entrained gas per square metre per day. Fractions between zero and one. Distances downward from the surface.",
+ "notes": {
+  "breakers": "Air and power percentiles in listed order. Coverage from visible threshold. The fractional band case interpolates in log frequency. D2 changes the modulation coefficient to 2. Chi sets buoyancy work per dissipated energy. Dispersion in deep water.",
+  "drift": "Horizontal wave drift. Turbulent Langmuir number is sqrt(water friction speed / surface drift). Values at fifth, fiftieth and ninety-fifth percentiles. The range check additionally gives maxima for slope and wind ratio.",
+  "spray": "Returned bubble counts, drop counts, area and mass per litre of gas bursting at the surface. Fixed liquid properties. The conditional section assumes the entire 2 m/s source returns in this spectrum. Complete evaporation uses latent heat 2.5 MJ/kg.",
+  "oxygen_work": "Changes in the oxygen inventory of fixed-depth spheres. Fixed-radius initial transient compared with independent shrinking-radius steady diffusion. Bubble radius in metres. Independent work inversion for the stable water moon density gradient.",
+  "controls": "All newly created spherical gas area costs 0.072 J per square metre, charged separately from buoyancy work as an illustrative partition. Equivalent displacement assumes constant volume."
+ },
+ "references": {
+  "crest_length_power_and_air": {
+   "doi": "10.1029/2019GL083408",
+   "sections": "2.1 equations 11-29,2.2",
+   "source": "https://airsea.ucsd.edu/wp-content/uploads/sites/10/2020/09/Romero-2019.pdf",
+   "sha256": "a8d984a64c868cc1b90215059d0a04e59a21b11f06bb7fd365acc48783aa59ad"
+  },
+  "air_cutoff": "10.1002/2017GL072883",
+  "drop_spectrum": {
+   "doi": "10.1029/2022AV000750",
+   "sections": "2.1,2.2 equations 1-4, bubble slopes",
+   "source": "https://repository.library.noaa.gov/view/noaa/52970/noaa_52970_DS1.pdf",
+   "sha256": "ca5adda3214fbf9e64f36bb8283442d5f950b6eb95f9eeb6478c4eae8990d9b3"
+  },
+  "jet_limits": "10.1029/2021GL092919",
+  "tank_bubble_tail": "10.1029/2022GL099436 figure 3, equation 2. Out of range for all samples.",
+  "wave_drift": "arXiv:1601.08092",
+  "cross_sections": "10.1017/jfm.2023.379 Table 2",
+  "crossings": "10.1017/jfm.2023.378 Table 1",
+  "D_O2": "10.1021/jp952903y, interpolation in abstract",
+  "initial_diffusion": "10.1063/1.1747520, transient flux",
+  "drop_flight_proposal": "10.1175/JPO-D-13-0245.1",
+  "breakup_proposal": "10.1017/jfm.2022.604 equation 1.2"
+ },
+ "scripts_sha256": {
+  "inputs.py": "78784d28f1d7b5589ce084fcc7d745182d880bbb23b06d8a29addc963e916ba8",
+  "breaking.py": "8d205277b82f4144bdcdbf26b2cd101ffab6b4428e8686579dd6344274f984b6",
+  "drift.py": "3bb8e564385aa32a3cf7f9b3d5eceb5bbc88a98fdb27241c67d7a4584bdc2e46",
+  "spray.py": "3963b9bb93113eb88f43d44d18e500e72c3a926e1f9322b407dc47dd18559c2f",
+  "oxygen_work.py": "aa47ed9930752c1ac63563dafb85811bba3b9d0451f585e75e654ea1a74ea00a",
+  "controls.py": "6fd5277c799ed716ed1eb0ea67b56ab12c6eccacace18135b77a8760a14089a6",
+  "draw.py": "f6f038d3affdec8954bed04af0aa57d7d136ef09a593ac240d348caeae4ecbbc",
+  "record.py": "17874bf4c5e8119705b64cb37d757b0946f4bc9d5c45f7a8ae4ce96120172572"
+ },
+ "figure_sha256": "c63ca9bf0ba0e9be3ffbb0a1294ef0ab6089121b098e7617d535d4b17d8a0176",
+ "versions": {
+  "python": "3.13.7",
+  "numpy": "2.3.3",
+  "scipy": "1.16.2"
+ },
+ "inputs": {
+  "lab": "5325070655223ffa65f118a3503d68901a63f396",
+  "lab_files": {
+   "lab/validation/wave_energy.json": "c500ab076f98b3564f657d4f24d62877eccaa6e86cfaaa83d3b10f9ea4fff27e",
+   "lab/validation/wave_exchange.json": "676287f2c9bc2b083204e340810562669959b236fa97beef22ada29f71fb7d27",
+   "lab/validation/waterworld_tides.json": "71df26c7ac379daeb274cbc093cdec433c755277a9cb828361f35edcc5d7160c",
+   "lab/validation/waterworld_oxygen_depth.json": "99fffa592936ac2163a2d1a8ab820d0f7274cfb95658960eec3100bc8c035ef6",
+   "lab/design/wave_energy.md": "348a2bf8ad5e58cf7a40ec5ff5f21079fca876d33ea532866abf9f818e65d39e",
+   "lab/design/wave_exchange.md": "165b5e89e3a4225eac8d8d21997c0cd481dc914a4b022e0b54dc68249933fd2b",
+   "models/swan/README.md": "abb218a0608362f5d2d58cbb72b4d6defcaacb02f06d7123690d862dbc15109d"
+  },
+  "terluna": "33ed3d497156b6ec3f8ad2886738538a9ff78950",
+  "terluna_files": {
+   "research/decisions.md": "66d61b228e62aac385041636eb9b7973f1cb08d2b0b56b00ea99014ecbef5f15",
+   "climate/ocean/README.md": "8849abb7546d151ceb3d159ddef3ac1b2d088306303d9fa223562dcd61ada5fe",
+   "climate/waves/README.md": "87fe5f3621fee9cfa5e402b2e5a5132aa93b81052ce6b6b2c1f5708eb51a4ab2",
+   "climate/waves/results/nearside.json": "974bc0e29c7ef563b5a72b0ffc0003fbd8d3a5d732269cc817277eac48dffe2b"
+  },
+  "old_lab_archive": "wave_exchange_20261215_GJGkb1Q8",
+  "old_files": {
+   "spectra.npz": "b5f9c5e74ec0b952324cabc0b11d3aedff6454ee61f88b6969db64c69fad028e",
+   "diagnosis.npz": "d7cd39e8682d4c7911d82547e9eb3d97ed6dc3da181e1093ce03b0035993e3e9"
+  },
+  "wave_run": "wave-runs/nearside/dt300",
+  "progress": "e4bdbe9e76e1bede2d53ab49f839f0c026410cc72173a1544a8ff1b2031cd1a1",
+  "spectral_hashes": {
+   "s0672_0720/refs2d.spc": "d6e38e931ed346608aa41707cfe0eaf705e82991c22e8065041af5f44023c573",
+   "s0720_0768/refs2d.spc": "9bed6a422b85ab463807ab60f5147a91386a18177973f26ba7873f46d4ef13f4",
+   "s0768_0816/refs2d.spc": "36967d804b62c280e78c677be160cd7cbe70e17b291eb5f9b493a428e01921d5",
+   "s0816_0864/refs2d.spc": "dca4c0ab62dd8175329e93ef9db971daf20ebd8e89bf2ddb89cebc51bbb65223",
+   "s0864_0912/refs2d.spc": "6dd4fbaac4fc83b9254c9116926de83e96a5e313f87f88b0f3a4237cbcf6f9f2",
+   "s0912_0960/refs2d.spc": "0696bb67f08bf9295503772e026b3461a4aa4a6d4b34cd022b5133e9c318d88c",
+   "s0960_1008/refs2d.spc": "ebb0351bb981782761f8ef6fc0f9287ae7537cbc76238d6ef28693ccc2016093",
+   "s1008_1056/refs2d.spc": "47e6a8eec26b4fad4ee14f084687937c56ef8323809dae8d42e6216227f96125",
+   "s1056_1104/refs2d.spc": "cb90f37bc59e271a3a2f1cd1250a57db91bd9e14108a2bf33f10cd50eafd1085",
+   "s1104_1152/refs2d.spc": "c04580efef49d75ed4630e71715e855f6cd02cd6632dcaf8fd13393f882b98dc",
+   "s1152_1200/refs2d.spc": "43698de4ab5d7ce3831a70c7d84472cef72bac37e1a566c4a9d0807450a4660c",
+   "s1200_1248/refs2d.spc": "1a166cbcd76df12c0b3f5aa60fadf985a016929c6c716be881da8f76599afdab",
+   "s1248_1296/refs2d.spc": "ab0ef9647e68733ea9f802fcd681f39539f4bbef3ea247854995fcb4c9cdd0f6",
+   "s1296_1344/refs2d.spc": "8c121f43272c0afda7b46f3ae8e88c3dc5e9cfff680dd1718899722310d13771",
+   "s1344_1392/refs2d.spc": "f23ca7bd738cc3163f4bc99bab5bb21c09dfde002fdca1b74ce9ae349f86aea2",
+   "s1392_1419/refs2d.spc": "641fd3d404e30506dc04dc8c4f844b9787c307cde4380acd5616fc8885a2397b"
+  },
+  "cells_lon_lat": [
+   [
+    -56.875,
+    20.875
+   ],
+   [
+    -14.875,
+    34.875
+   ],
+   [
+    0.125,
+    57.875
+   ],
+   [
+    18.125,
+    26.875
+   ],
+   [
+    27.125,
+    6.875
+   ],
+   [
+    54.125,
+    -8.125
+   ],
+   [
+    -16.875,
+    -20.125
+   ],
+   [
+    -38.875,
+    -24.125
+   ]
+  ],
+  "band_precision_used": 0.6270157843838132,
+  "samples": 1888,
+  "site_hours": [
+   711.0,
+   1416.0
+  ],
+  "directions": 36,
+  "frequencies": 49,
+  "lost_variance_fraction": 5.899040467228574e-05,
+  "lost_old_power_fraction": 0.013770780670234746
+ },
+ "breakers": {
+  "reference": {
+   "speed_cut_m_s": 2.0,
+   "partial_bin": false,
+   "power_mW_m2": 8.217631366781237,
+   "active_power_mW_m2": 1.9802109029835655,
+   "archived_power_mW_m2": 14.327864611523074,
+   "archived_power_above_cut_mW_m2": 4.507257366629393,
+   "air_L_m2_day": 144.61351374236392,
+   "covered_fraction": 0.0005524314016144729,
+   "air_pct": [
+    0.0,
+    24.684677863601713,
+    702.968899674548,
+    1372.4359483802946,
+    2662.3713234801326
+   ],
+   "power_pct_mW_m2": [
+    4.965778136928402e-06,
+    4.573000736499314,
+    29.16228067996321,
+    48.814246479388046,
+    115.79661046337496
+   ],
+   "max_coverage": 0.005896925005551262,
+   "share_from_highest_tenth": 0.5870167875840012,
+   "top_octave_power_share": 0.2221302595347945,
+   "top_octave_air_share": 0.0,
+   "no_entry_samples": 196,
+   "mean_speed_m_s": 2.636513702729116,
+   "mean_height_m": 2.3980684778389585
+  },
+  "thresholds": {
+   "1.0": {
+    "speed_cut_m_s": 1.0,
+    "partial_bin": false,
+    "power_mW_m2": 8.217631366781237,
+    "active_power_mW_m2": 6.8316788476732455,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 11.611831127126667,
+    "air_L_m2_day": 1119.9335415317862,
+    "covered_fraction": 0.005169356405395068,
+    "air_pct": [
+     0.0005306679036221821,
+     722.5207735200702,
+     3590.267196787255,
+     5912.024751362046,
+     9443.217702150938
+    ],
+    "power_pct_mW_m2": [
+     4.965778136928402e-06,
+     4.573000736499314,
+     29.16228067996321,
+     48.814246479388046,
+     115.79661046337496
+    ],
+    "max_coverage": 0.028079237012049157,
+    "share_from_highest_tenth": 0.3614549812227317,
+    "top_octave_power_share": 0.2221302595347945,
+    "top_octave_air_share": 0.1406006536592155,
+    "no_entry_samples": 71,
+    "mean_speed_m_s": 1.5360516765625654,
+    "mean_height_m": 1.9303001329879685
+   },
+   "1.5": {
+    "speed_cut_m_s": 1.5,
+    "partial_bin": false,
+    "power_mW_m2": 8.217631366781237,
+    "active_power_mW_m2": 3.9007188369239785,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 7.129774081250436,
+    "air_L_m2_day": 393.6555636324694,
+    "covered_fraction": 0.0015218762295827692,
+    "air_pct": [
+     0.0,
+     139.9934260428071,
+     1621.7579083625794,
+     2747.3387646885712,
+     4670.379456317321
+    ],
+    "power_pct_mW_m2": [
+     4.965778136928402e-06,
+     4.573000736499314,
+     29.16228067996321,
+     48.814246479388046,
+     115.79661046337496
+    ],
+    "max_coverage": 0.01170474163593812,
+    "share_from_highest_tenth": 0.46892968360072707,
+    "top_octave_power_share": 0.2221302595347945,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 118,
+    "mean_speed_m_s": 2.1013759135427383,
+    "mean_height_m": 2.203488639260536
+   },
+   "2.0": {
+    "speed_cut_m_s": 2.0,
+    "partial_bin": false,
+    "power_mW_m2": 8.217631366781237,
+    "active_power_mW_m2": 1.9802109029835655,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 4.507257366629393,
+    "air_L_m2_day": 144.61351374236392,
+    "covered_fraction": 0.0005524314016144729,
+    "air_pct": [
+     0.0,
+     24.684677863601713,
+     702.968899674548,
+     1372.4359483802946,
+     2662.3713234801326
+    ],
+    "power_pct_mW_m2": [
+     4.965778136928402e-06,
+     4.573000736499314,
+     29.16228067996321,
+     48.814246479388046,
+     115.79661046337496
+    ],
+    "max_coverage": 0.005896925005551262,
+    "share_from_highest_tenth": 0.5870167875840012,
+    "top_octave_power_share": 0.2221302595347945,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 196,
+    "mean_speed_m_s": 2.636513702729116,
+    "mean_height_m": 2.3980684778389585
+   },
+   "2.5": {
+    "speed_cut_m_s": 2.5,
+    "partial_bin": false,
+    "power_mW_m2": 8.217631366781237,
+    "active_power_mW_m2": 1.0299461908769951,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 3.045061395687084,
+    "air_L_m2_day": 60.2422087876209,
+    "covered_fraction": 0.00024128930334982288,
+    "air_pct": [
+     0.0,
+     3.229203950350744,
+     310.25273180831914,
+     713.0213415648967,
+     1640.289839485728
+    ],
+    "power_pct_mW_m2": [
+     4.965778136928402e-06,
+     4.573000736499314,
+     29.16228067996321,
+     48.814246479388046,
+     115.79661046337496
+    ],
+    "max_coverage": 0.003575146903340745,
+    "share_from_highest_tenth": 0.6674651239865947,
+    "top_octave_power_share": 0.2221302595347945,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 342,
+    "mean_speed_m_s": 3.1272808197678557,
+    "mean_height_m": 2.5216154518450096
+   },
+   "3.0": {
+    "speed_cut_m_s": 3.0,
+    "partial_bin": false,
+    "power_mW_m2": 8.217631366781237,
+    "active_power_mW_m2": 0.5038462957212094,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 1.8940063189308909,
+    "air_L_m2_day": 23.299574429619444,
+    "covered_fraction": 9.697282859318715e-05,
+    "air_pct": [
+     0.0,
+     0.12786749503634487,
+     131.40405391412403,
+     299.6421447940374,
+     786.8821181320225
+    ],
+    "power_pct_mW_m2": [
+     4.965778136928402e-06,
+     4.573000736499314,
+     29.16228067996321,
+     48.814246479388046,
+     115.79661046337496
+    ],
+    "max_coverage": 0.001808882309955437,
+    "share_from_highest_tenth": 0.7652562299730864,
+    "top_octave_power_share": 0.2221302595347945,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 602,
+    "mean_speed_m_s": 3.7121279107140213,
+    "mean_height_m": 2.574770573636022
+   },
+   "1.2758833356884367": {
+    "speed_cut_m_s": 1.2758833356884367,
+    "partial_bin": false,
+    "power_mW_m2": 8.217631366781237,
+    "active_power_mW_m2": 5.253343826384763,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 9.017475667148759,
+    "air_L_m2_day": 652.9710973864096,
+    "covered_fraction": 0.0026535905312621054,
+    "air_pct": [
+     1.5430459403222244e-05,
+     320.8981962042584,
+     2465.8901724632356,
+     3941.1866678142856,
+     5774.041171433838
+    ],
+    "power_pct_mW_m2": [
+     4.965778136928402e-06,
+     4.573000736499314,
+     29.16228067996321,
+     48.814246479388046,
+     115.79661046337496
+    ],
+    "max_coverage": 0.016588033980299594,
+    "share_from_highest_tenth": 0.41894797647782145,
+    "top_octave_power_share": 0.2221302595347945,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 88,
+    "mean_speed_m_s": 1.8315135375301963,
+    "mean_height_m": 2.0939491037119318
+   }
+  },
+  "tests": {
+   "directional_only": {
+    "speed_cut_m_s": 2.0,
+    "partial_bin": false,
+    "power_mW_m2": 8.183015218657605,
+    "active_power_mW_m2": 1.979724730960979,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 4.507257366629393,
+    "air_L_m2_day": 144.58161246452931,
+    "covered_fraction": 0.0005523525674881307,
+    "air_pct": [
+     0.0,
+     24.67450543508523,
+     702.7344313497392,
+     1371.846340488467,
+     2662.3991320555415
+    ],
+    "power_pct_mW_m2": [
+     4.936915308702425e-06,
+     4.547051558379337,
+     29.20219057293427,
+     48.82488312392901,
+     117.16291762249934
+    ],
+    "max_coverage": 0.0058958665885139126,
+    "share_from_highest_tenth": 0.587010998198878,
+    "top_octave_power_share": 0.2199679472609173,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 196,
+    "mean_speed_m_s": 2.6365554803001605,
+    "mean_height_m": 2.3980083886263968
+   },
+   "fill_weak_isotropic": {
+    "speed_cut_m_s": 2.0,
+    "partial_bin": false,
+    "power_mW_m2": 8.219679783634671,
+    "active_power_mW_m2": 1.9802109029835655,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 4.507257366629393,
+    "air_L_m2_day": 144.61351374236392,
+    "covered_fraction": 0.0005524314016144729,
+    "air_pct": [
+     0.0,
+     24.684677863601713,
+     702.968899674548,
+     1372.4359483802946,
+     2662.3713234801326
+    ],
+    "power_pct_mW_m2": [
+     4.965778136928402e-06,
+     4.573000736499314,
+     29.16228067996321,
+     48.814246479388046,
+     116.23497746938449
+    ],
+    "max_coverage": 0.005896925005551262,
+    "share_from_highest_tenth": 0.5870167875840012,
+    "top_octave_power_share": 0.2223241115494822,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 196,
+    "mean_speed_m_s": 2.636513702729116,
+    "mean_height_m": 2.3980684778389585
+   },
+   "fill_weak_aligned": {
+    "speed_cut_m_s": 2.0,
+    "partial_bin": false,
+    "power_mW_m2": 8.218662807829867,
+    "active_power_mW_m2": 1.9801965034614089,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 4.507257366629393,
+    "air_L_m2_day": 144.61228965846496,
+    "covered_fraction": 0.000552426405237179,
+    "air_pct": [
+     0.0,
+     24.6838502097892,
+     702.9636773688661,
+     1372.437943911591,
+     2662.3434812468076
+    ],
+    "power_pct_mW_m2": [
+     4.965634472332496e-06,
+     4.573001154948884,
+     29.162369137350833,
+     48.81406681590508,
+     115.98453080565294
+    ],
+    "max_coverage": 0.005896949304250264,
+    "share_from_highest_tenth": 0.587018354462735,
+    "top_octave_power_share": 0.22223360849934923,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 196,
+    "mean_speed_m_s": 2.636514876717396,
+    "mean_height_m": 2.3980671722352227
+   },
+   "left": {
+    "speed_cut_m_s": 2.0,
+    "partial_bin": false,
+    "power_mW_m2": 7.704134848311371,
+    "active_power_mW_m2": 1.7675313774388686,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 4.507257366629393,
+    "air_L_m2_day": 130.99184270001732,
+    "covered_fraction": 0.0004990043430438414,
+    "air_pct": [
+     0.0,
+     21.57194045768076,
+     638.6464972250844,
+     1266.2589816950713,
+     2417.3755920393005
+    ],
+    "power_pct_mW_m2": [
+     4.678049207689369e-06,
+     4.324598716955849,
+     27.05332552671665,
+     45.13938079508978,
+     110.00861450540397
+    ],
+    "max_coverage": 0.0053803311184831,
+    "share_from_highest_tenth": 0.5899403148252397,
+    "top_octave_power_share": 0.22787874124399962,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 196,
+    "mean_speed_m_s": 2.612248249119722,
+    "mean_height_m": 2.4078303118038282
+   },
+   "right": {
+    "speed_cut_m_s": 2.0,
+    "partial_bin": false,
+    "power_mW_m2": 8.713799753189035,
+    "active_power_mW_m2": 2.181157182008239,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 4.507257366629393,
+    "air_L_m2_day": 157.6174275188519,
+    "covered_fraction": 0.0006034085956042322,
+    "air_pct": [
+     0.0,
+     27.867562825411753,
+     754.8899104194536,
+     1481.0113580961229,
+     2894.2984439536895
+    ],
+    "power_pct_mW_m2": [
+     5.2463103991971785e-06,
+     4.804085061418085,
+     31.450406404227753,
+     52.18796679068696,
+     121.46322960368312
+    ],
+    "max_coverage": 0.006388618320556625,
+    "share_from_highest_tenth": 0.584760271599621,
+    "top_octave_power_share": 0.2173727565953406,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 196,
+    "mean_speed_m_s": 2.654312975903849,
+    "mean_height_m": 2.3906296955215063
+   },
+   "D2": {
+    "speed_cut_m_s": 2.0,
+    "partial_bin": false,
+    "power_mW_m2": 8.675552204393378,
+    "active_power_mW_m2": 1.982476403560383,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 4.507257366629393,
+    "air_L_m2_day": 144.77954852639624,
+    "covered_fraction": 0.0005528375777479995,
+    "air_pct": [
+     0.0,
+     24.684677863601713,
+     702.968899674548,
+     1372.8313459859337,
+     2712.613101705405
+    ],
+    "power_pct_mW_m2": [
+     4.965778136928402e-06,
+     4.731890704301284,
+     30.93845025738888,
+     52.67770433082923,
+     134.1140046007856
+    ],
+    "max_coverage": 0.006018147308958921,
+    "share_from_highest_tenth": 0.5874904012896688,
+    "top_octave_power_share": 0.23898977909510294,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 196,
+    "mean_speed_m_s": 2.636051283594405,
+    "mean_height_m": 2.3992539115498146
+   },
+   "partial_edge": {
+    "speed_cut_m_s": 2.0,
+    "partial_bin": true,
+    "power_mW_m2": 8.217631366781237,
+    "active_power_mW_m2": 2.254773242609618,
+    "archived_power_mW_m2": 14.327864611523074,
+    "archived_power_above_cut_mW_m2": 4.891366704920976,
+    "air_L_m2_day": 174.72845544772758,
+    "covered_fraction": 0.0006657327531293031,
+    "air_pct": [
+     0.0,
+     36.976198049825925,
+     820.1808559536478,
+     1559.8477131511697,
+     2941.0630029903773
+    ],
+    "power_pct_mW_m2": [
+     4.965778136928402e-06,
+     4.573000736499314,
+     29.16228067996321,
+     48.814246479388046,
+     115.79661046337496
+    ],
+    "max_coverage": 0.006631956715326805,
+    "share_from_highest_tenth": 0.5611505926709368,
+    "top_octave_power_share": 0.2221302595347945,
+    "top_octave_air_share": 0.0,
+    "no_entry_samples": 154,
+    "mean_speed_m_s": 2.52563836095258,
+    "mean_height_m": 2.3580159925584234
+   }
+  },
+  "depth": {
+   "z_m": [
+    5,
+    13.093841370066762,
+    20.0
+   ],
+   "Hs_m": [
+    1.5008471778562387,
+    1.4072215557098389,
+    4.320619583129883
+   ],
+   "typical_amplitude_m": [
+    0.5306296084934193,
+    1.527569703079267
+   ],
+   "peak_normalized_count_tail_at_mean_Hs": [
+    0.000347705899273215,
+    8.256523766558057e-11,
+    1.838412099579274e-16
+   ],
+   "largest_peak_normalized_count_tail": [
+    0.16290989251284352,
+    0.0008143936224103077,
+    8.858995106643002e-06
+   ],
+   "air_weighted_peak_normalized_count_tail": [
+    0.021256432972811302,
+    2.498471575778165e-05,
+    1.519925500053263e-07
+   ],
+   "speed_air_weighted_p05_50_95": [
+    2.1939137625114005,
+    2.414828090626303,
+    3.9013916712750465
+   ],
+   "h_work_equivalent_p05_50_95": [
+    0.40526079510678986,
+    0.6463867989674362,
+    1.2190836438604038
+   ],
+   "active_power_per_injected_volume_equiv_m": 0.7106371255923636,
+   "min_kd_contributing": 21.256048496845487,
+   "speed_range_m_s": [
+    0.5202589408908763,
+    52.025894089087636
+   ]
+  },
+  "similarity": [
+   {
+    "g": 1.5,
+    "cutoff_at_fixed_Bond_m_s": 1.2507561342632694,
+    "fixed_speed_L_m2_day": 144.61351374236415,
+    "fixed_Bond_L_m2_day": 652.9710973864101
+   },
+   {
+    "g": 1.6242188765608128,
+    "cutoff_at_fixed_Bond_m_s": 1.2758833356884367,
+    "fixed_speed_L_m2_day": 144.61351374236392,
+    "fixed_Bond_L_m2_day": 652.9710973864096
+   },
+   {
+    "g": 3.7,
+    "cutoff_at_fixed_Bond_m_s": 1.56747368221359,
+    "fixed_speed_L_m2_day": 144.61351374236386,
+    "fixed_Bond_L_m2_day": 393.6555636324696
+   },
+   {
+    "g": 9.80665,
+    "cutoff_at_fixed_Bond_m_s": 2.0,
+    "fixed_speed_L_m2_day": 144.61351374236386,
+    "fixed_Bond_L_m2_day": 144.61351374236386
+   },
+   {
+    "g": 19.6133,
+    "cutoff_at_fixed_Bond_m_s": 2.378414230005442,
+    "fixed_speed_L_m2_day": 144.61351374236386,
+    "fixed_Bond_L_m2_day": 95.44970059986746
+   }
+  ],
+  "constants": {
+   "g": 1.6242188765608128,
+   "rho": 1025.0,
+   "ell": 3.5e-05,
+   "Bbr": 0.005,
+   "Bt": 0.0011,
+   "A": 3.8,
+   "chi": 0.2,
+   "D": 0.9,
+   "gamma": 0.56
+  },
+  "stride_hours": 3,
+  "percentiles": [
+   5,
+   50,
+   95,
+   99,
+   100
+  ]
+ },
+ "drift": {
+  "center": {
+   "z": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    13.093841370066762,
+    20.0,
+    40.0,
+    100.0
+   ],
+   "mean_speed_mm_s": [
+    33.300610915124,
+    18.947705072538724,
+    13.555624839507972,
+    8.42014966368796,
+    3.263653636794832,
+    1.0877238029460752,
+    0.6215091570148897,
+    0.2106614753710486,
+    0.017644411199737395,
+    9.596929273656085e-05
+   ],
+   "median_mm_s": [
+    34.610264109695706,
+    17.73766998403566,
+    12.063978410282596,
+    6.990172031012417,
+    2.3760671711535535,
+    0.6731401424909761,
+    0.3397727477165521,
+    0.0893172472466173,
+    0.003589193177036466,
+    3.767315745361916e-06
+   ],
+   "relative_speed": [
+    1.0000000000000002,
+    0.568989713757273,
+    0.4070683530118504,
+    0.25285270847279917,
+    0.09800581872546348,
+    0.03266377922370393,
+    0.018663596250500666,
+    0.006326054375037709,
+    0.000529852477622983,
+    2.8819078719356137e-06
+   ],
+   "shallow_fraction": 7.538391418839335e-12,
+   "turbulent_langmuir_number": [
+    0.3383212910022096,
+    0.3677077484882911,
+    0.4515803878313716
+   ],
+   "ten_percent_depth_m": 4.922864557055255,
+   "similarity_at_g": [
+    {
+     "g": 1.5,
+     "depth_m": 5.330539693547553,
+     "at_13_m_fraction": 0.022222119715927243
+    },
+    {
+     "g": 1.6242188765608128,
+     "depth_m": 4.922864557055255,
+     "at_13_m_fraction": 0.01866359625050069
+    },
+    {
+     "g": 3.7,
+     "depth_m": 2.161029605492251,
+     "at_13_m_fraction": 0.0017151078487920054
+    },
+    {
+     "g": 9.80665,
+     "depth_m": 0.8153456624149256,
+     "at_13_m_fraction": 1.4225882955067827e-05
+    },
+    {
+     "g": 19.6133,
+     "depth_m": 0.4076728312074628,
+     "at_13_m_fraction": 6.847565882452081e-08
+    }
+   ]
+  },
+  "other": {
+   "raw": {
+    "z": [
+     0.0,
+     0.5,
+     1.0,
+     2.0,
+     5.0,
+     10.0,
+     13.093841370066762,
+     20.0,
+     40.0,
+     100.0
+    ],
+    "mean_speed_mm_s": [
+     33.21693521097627,
+     18.941066617760946,
+     13.553968346150715,
+     8.419759986499336,
+     3.2635875851742697,
+     1.0877069041030891,
+     0.6214995696356529,
+     0.21065774448508973,
+     0.01764376820550549,
+     9.594676081469371e-05
+    ],
+    "median_mm_s": [
+     34.503779538050374,
+     17.736002917346873,
+     12.062560087474486,
+     6.988932991274224,
+     2.375875517635478,
+     0.6731199713182185,
+     0.3397766188702056,
+     0.0893071960135135,
+     0.0035883561596189197,
+     3.7662443889287573e-06
+    ],
+    "relative_speed": [
+     0.9999999999999993,
+     0.5702231857772962,
+     0.4080439167570134,
+     0.2534779302491787,
+     0.09825071351242066,
+     0.03274555274875764,
+     0.0187103224812349,
+     0.006341877814647977,
+     0.0005311678543923955,
+     2.888489266252018e-06
+    ],
+    "shallow_fraction": 7.538391418839335e-12
+   },
+   "unidirectional": {
+    "z": [
+     0.0,
+     0.5,
+     1.0,
+     2.0,
+     5.0,
+     10.0,
+     13.093841370066762,
+     20.0,
+     40.0,
+     100.0
+    ],
+    "mean_speed_mm_s": [
+     43.57452883402335,
+     24.485714384417705,
+     17.394817074266747,
+     10.695578390874264,
+     4.06962847014807,
+     1.331541124147984,
+     0.7542764480851144,
+     0.25168978374075435,
+     0.020430639363679066,
+     0.00010609887627027104
+    ],
+    "median_mm_s": [
+     45.08572167071498,
+     22.89751878589558,
+     15.664575650728006,
+     8.993183049149398,
+     3.126245303408194,
+     0.8583546779677016,
+     0.44314972499978555,
+     0.11492008838041935,
+     0.004837165429524312,
+     4.490123677350371e-06
+    ],
+    "relative_speed": [
+     0.9999999999999992,
+     0.561927232252688,
+     0.3991969056171347,
+     0.24545482595151003,
+     0.09339466378740204,
+     0.03055778593085566,
+     0.01731003107246839,
+     0.005776075851547309,
+     0.00046886655829372133,
+     2.4348829260875013e-06
+    ],
+    "shallow_fraction": 7.538391418839335e-12
+   },
+   "omit_last_octave": {
+    "z": [
+     0.0,
+     0.5,
+     1.0,
+     2.0,
+     5.0,
+     10.0,
+     13.093841370066762,
+     20.0,
+     40.0,
+     100.0
+    ],
+    "mean_speed_mm_s": [
+     27.160572131530177,
+     18.32625794135596,
+     13.461470086319062,
+     8.417137682631838,
+     3.2636534453218506,
+     1.0877238029460454,
+     0.6215091570148897,
+     0.2106614753710486,
+     0.017644411199737395,
+     9.596929273656085e-05
+    ],
+    "median_mm_s": [
+     26.440341725331315,
+     16.957194800442082,
+     11.952266045042903,
+     6.986757691365547,
+     2.376067004696206,
+     0.6731401424909401,
+     0.3397727477165521,
+     0.0893172472466173,
+     0.003589193177036466,
+     3.767315745361916e-06
+    ],
+    "relative_speed": [
+     1.0000000000000002,
+     0.6747375516468361,
+     0.49562542427786,
+     0.3099028121304024,
+     0.12016143951301893,
+     0.04004789728576182,
+     0.022882771173048745,
+     0.0077561501411266606,
+     0.0006496332667180581,
+     3.5334046820446757e-06
+    ],
+    "shallow_fraction": 7.538391418839335e-12
+   }
+  },
+  "range_check": {
+   "air_over_active_area_mm_s": 3.0298196577433636,
+   "a0kp_pct": [
+    0.027107058088323668,
+    0.05078707180284208,
+    0.08161692972102022,
+    0.14496652477441643
+   ],
+   "wind_cp_pct": [
+    0.30737833017792904,
+    0.8349785323049725,
+    1.4013975921957136,
+    1.824328103855399
+   ],
+   "n_inside_both": 0,
+   "n_slope": 0,
+   "n_speed": 0,
+   "power_for_all_5m_constant_volume_mW_m2": 13.932644606295563,
+   "air_L_m2_day_half_chi": 72.30675687118196,
+   "edge": [
+    {
+     "g": 1.5,
+     "threshold": 1.2507561342632694,
+     "L_m2_day": 707.0638495255106
+    },
+    {
+     "g": 1.6242188765608128,
+     "threshold": 1.2758833356884367,
+     "L_m2_day": 675.6617643904351
+    },
+    {
+     "g": 3.7,
+     "threshold": 1.56747368221359,
+     "L_m2_day": 394.19632102229986
+    },
+    {
+     "g": 9.80665,
+     "threshold": 2.0,
+     "L_m2_day": 174.72845544772758
+    },
+    {
+     "g": 19.6133,
+     "threshold": 2.378414230005442,
+     "L_m2_day": 83.42174369800246
+    }
+   ]
+  }
+ },
+ "spray": {
+  "fixed": [
+   {
+    "g": 1.5,
+    "cap_mm": 6.928203230275509,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 268442.16528092587,
+    "gas_area_m2": 1.15884353470067,
+    "number_below_Hinze": 0.9352834604021528,
+    "volume_below_Hinze": 0.06817557019669236,
+    "jet_max_radius_m": 0.006928203230275509,
+    "modes": {
+     "jet": {
+      "drops": 1658860.3033371305,
+      "area_m2": 0.07515115315685998,
+      "liquid_g": 11.962561146389524,
+      "liquid_initial_radius_below_40um_g": 0.028329668370958547,
+      "liquid_initial_radius_below_10um_g": 0.0009602889885468348
+     },
+     "film": {
+      "drops": 32118.680997644176,
+      "area_m2": 0.00024411479581146181,
+      "liquid_g": 0.005291088555693331,
+      "liquid_initial_radius_below_40um_g": 0.0005458304249894217,
+      "liquid_initial_radius_below_10um_g": 2.032031588328286e-05
+     },
+     "flap": {
+      "drops": 79441639.32721433,
+      "area_m2": 0.0005887491400366849,
+      "liquid_g": 0.00017636134980425746,
+      "liquid_initial_radius_below_40um_g": 0.00017636134980425746,
+      "liquid_initial_radius_below_10um_g": 0.00017636134980425746
+     }
+    },
+    "total": {
+     "drops": 81132618.31154911,
+     "area_m2": 0.07598401709270813,
+     "liquid_g": 11.96802859629502,
+     "liquid_initial_radius_below_40um_g": 0.029051860145752225,
+     "liquid_initial_radius_below_10um_g": 0.001156970654234375
+    }
+   },
+   {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 268442.16528092587,
+    "gas_area_m2": 1.15884353470067,
+    "number_below_Hinze": 0.9352834604021528,
+    "volume_below_Hinze": 0.06817557019669236,
+    "jet_max_radius_m": 0.00665800276921259,
+    "modes": {
+     "jet": {
+      "drops": 1658826.1541943848,
+      "area_m2": 0.07418515262316923,
+      "liquid_g": 11.415745955420856,
+      "liquid_initial_radius_below_40um_g": 0.028329668370958547,
+      "liquid_initial_radius_below_10um_g": 0.0009602889885468348
+     },
+     "film": {
+      "drops": 35409.935792326425,
+      "area_m2": 0.00026868012793105733,
+      "liquid_g": 0.005962343479797362,
+      "liquid_initial_radius_below_40um_g": 0.0005818868345709694,
+      "liquid_initial_radius_below_10um_g": 2.1991573661616172e-05
+     },
+     "flap": {
+      "drops": 86020406.78679821,
+      "area_m2": 0.0006546382015714286,
+      "liquid_g": 0.00019871623757810287,
+      "liquid_initial_radius_below_40um_g": 0.00019871623757810287,
+      "liquid_initial_radius_below_10um_g": 0.00019871623757810287
+     }
+    },
+    "total": {
+     "drops": 87714642.87678492,
+     "area_m2": 0.07510847095267172,
+     "liquid_g": 11.421907015138231,
+     "liquid_initial_radius_below_40um_g": 0.02911027144310762,
+     "liquid_initial_radius_below_10um_g": 0.0011809967997865537
+    }
+   },
+   {
+    "g": 3.7,
+    "cap_mm": 4.411287732562847,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 268442.16528092587,
+    "gas_area_m2": 1.15884353470067,
+    "number_below_Hinze": 0.9352834604021528,
+    "volume_below_Hinze": 0.06817557019669236,
+    "jet_max_radius_m": 0.004411287732562846,
+    "modes": {
+     "jet": {
+      "drops": 1658148.4656254756,
+      "area_m2": 0.06380375768226561,
+      "liquid_g": 6.948300280906126,
+      "liquid_initial_radius_below_40um_g": 0.028329668370958083,
+      "liquid_initial_radius_below_10um_g": 0.0009602889885468348
+     },
+     "film": {
+      "drops": 94451.00925609998,
+      "area_m2": 0.0007208014427498025,
+      "liquid_g": 0.020509624739599597,
+      "liquid_initial_radius_below_40um_g": 0.001124277663890295,
+      "liquid_initial_radius_below_10um_g": 4.642718183424988e-05
+     },
+     "flap": {
+      "drops": 195956043.67379537,
+      "area_m2": 0.0019622043724341234,
+      "liquid_g": 0.0006832334359335337,
+      "liquid_initial_radius_below_40um_g": 0.0006832334359335337,
+      "liquid_initial_radius_below_10um_g": 0.0006832334359335337
+     }
+    },
+    "total": {
+     "drops": 197708643.14867696,
+     "area_m2": 0.06648676349744953,
+     "liquid_g": 6.969493139081659,
+     "liquid_initial_radius_below_40um_g": 0.03013717947078191,
+     "liquid_initial_radius_below_10um_g": 0.0016899496063146184
+    }
+   },
+   {
+    "g": 9.80665,
+    "cap_mm": 2.709604534510725,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 268442.16528092587,
+    "gas_area_m2": 1.15884353470067,
+    "number_below_Hinze": 0.9352834604021528,
+    "volume_below_Hinze": 0.06817557019669236,
+    "jet_max_radius_m": 0.002709604534510725,
+    "modes": {
+     "jet": {
+      "drops": 1655435.2083951107,
+      "area_m2": 0.05055580865286888,
+      "liquid_g": 3.6874262888098785,
+      "liquid_initial_radius_below_40um_g": 0.028329668370011503,
+      "liquid_initial_radius_below_10um_g": 0.0009602889885468348
+     },
+     "film": {
+      "drops": 234219.2274438849,
+      "area_m2": 0.0022993193945790354,
+      "liquid_g": 0.08850449268521655,
+      "liquid_initial_radius_below_40um_g": 0.002439585384218383,
+      "liquid_initial_radius_below_10um_g": 0.00010036618515231046
+     },
+     "flap": {
+      "drops": 519370901.5388175,
+      "area_m2": 0.007197298381743833,
+      "liquid_g": 0.0029481361687456182,
+      "liquid_initial_radius_below_40um_g": 0.0029481361687456182,
+      "liquid_initial_radius_below_10um_g": 0.0029481361687456182
+     }
+    },
+    "total": {
+     "drops": 521260555.9746565,
+     "area_m2": 0.060052426429191744,
+     "liquid_g": 3.7788789176638407,
+     "liquid_initial_radius_below_40um_g": 0.0337173899229755,
+     "liquid_initial_radius_below_10um_g": 0.004008791342444764
+    }
+   },
+   {
+    "g": 19.6133,
+    "cap_mm": 1.9159797406863524,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 268442.16528092587,
+    "gas_area_m2": 1.15884353470067,
+    "number_below_Hinze": 0.9352834604021528,
+    "volume_below_Hinze": 0.06817557019669236,
+    "jet_max_radius_m": 0.0019159797406863523,
+    "modes": {
+     "jet": {
+      "drops": 1649765.8428211254,
+      "area_m2": 0.04045833094345578,
+      "liquid_g": 2.21980687983988,
+      "liquid_initial_radius_below_40um_g": 0.028329668192233908,
+      "liquid_initial_radius_below_10um_g": 0.000960288988546833
+     },
+     "film": {
+      "drops": 403081.74472528615,
+      "area_m2": 0.00523861055412158,
+      "liquid_g": 0.2503295610456207,
+      "liquid_initial_radius_below_40um_g": 0.004226132045159145,
+      "liquid_initial_radius_below_10um_g": 0.0001677756882495442
+     },
+     "flap": {
+      "drops": 1038741803.0776352,
+      "area_m2": 0.018136055467066734,
+      "liquid_g": 0.008338588307125423,
+      "liquid_initial_radius_below_40um_g": 0.008338588307125423,
+      "liquid_initial_radius_below_10um_g": 0.008338588307125423
+     }
+    },
+    "total": {
+     "drops": 1040794650.6651816,
+     "area_m2": 0.06383299696464409,
+     "liquid_g": 2.478475029192626,
+     "liquid_initial_radius_below_40um_g": 0.040894388544518476,
+     "liquid_initial_radius_below_10um_g": 0.0094666529839218
+    }
+   }
+  ],
+  "lunar_tests": {
+   "nominal": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 268442.16528092587,
+    "gas_area_m2": 1.15884353470067,
+    "number_below_Hinze": 0.9352834604021528,
+    "volume_below_Hinze": 0.06817557019669236,
+    "jet_max_radius_m": 0.00665800276921259,
+    "modes": {
+     "jet": {
+      "drops": 1658826.1541943848,
+      "area_m2": 0.07418515262316923,
+      "liquid_g": 11.415745955420856,
+      "liquid_initial_radius_below_40um_g": 0.028329668370958547,
+      "liquid_initial_radius_below_10um_g": 0.0009602889885468348
+     },
+     "film": {
+      "drops": 35409.935792326425,
+      "area_m2": 0.00026868012793105733,
+      "liquid_g": 0.005962343479797362,
+      "liquid_initial_radius_below_40um_g": 0.0005818868345709694,
+      "liquid_initial_radius_below_10um_g": 2.1991573661616172e-05
+     },
+     "flap": {
+      "drops": 86020406.78679821,
+      "area_m2": 0.0006546382015714286,
+      "liquid_g": 0.00019871623757810287,
+      "liquid_initial_radius_below_40um_g": 0.00019871623757810287,
+      "liquid_initial_radius_below_10um_g": 0.00019871623757810287
+     }
+    },
+    "total": {
+     "drops": 87714642.87678492,
+     "area_m2": 0.07510847095267172,
+     "liquid_g": 11.421907015138231,
+     "liquid_initial_radius_below_40um_g": 0.02911027144310762,
+     "liquid_initial_radius_below_10um_g": 0.0011809967997865537
+    }
+   },
+   "jet_R_le_3mm": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 268442.16528092587,
+    "gas_area_m2": 1.15884353470067,
+    "number_below_Hinze": 0.9352834604021528,
+    "volume_below_Hinze": 0.06817557019669236,
+    "jet_max_radius_m": 0.003,
+    "modes": {
+     "jet": {
+      "drops": 1656322.1042083125,
+      "area_m2": 0.053412895521938265,
+      "liquid_g": 4.2341373267029025,
+      "liquid_initial_radius_below_40um_g": 0.028329668370761923,
+      "liquid_initial_radius_below_10um_g": 0.0009602889885468348
+     },
+     "film": {
+      "drops": 35409.935792326425,
+      "area_m2": 0.00026868012793105733,
+      "liquid_g": 0.005962343479797362,
+      "liquid_initial_radius_below_40um_g": 0.0005818868345709694,
+      "liquid_initial_radius_below_10um_g": 2.1991573661616172e-05
+     },
+     "flap": {
+      "drops": 86020406.78679821,
+      "area_m2": 0.0006546382015714286,
+      "liquid_g": 0.00019871623757810287,
+      "liquid_initial_radius_below_40um_g": 0.00019871623757810287,
+      "liquid_initial_radius_below_10um_g": 0.00019871623757810287
+     }
+    },
+    "total": {
+     "drops": 87712138.82679884,
+     "area_m2": 0.05433621385144075,
+     "liquid_g": 4.240298386420278,
+     "liquid_initial_radius_below_40um_g": 0.029110271442910996,
+     "liquid_initial_radius_below_10um_g": 0.0011809967997865537
+    }
+   },
+   "jet_La_le_250k": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 268442.16528092587,
+    "gas_area_m2": 1.15884353470067,
+    "number_below_Hinze": 0.9352834604021528,
+    "volume_below_Hinze": 0.06817557019669236,
+    "jet_max_radius_m": 0.003472222222222222,
+    "modes": {
+     "jet": {
+      "drops": 1657239.99399807,
+      "area_m2": 0.0574313639290899,
+      "liquid_g": 5.132468663702163,
+      "liquid_initial_radius_below_40um_g": 0.028329668370938383,
+      "liquid_initial_radius_below_10um_g": 0.0009602889885468348
+     },
+     "film": {
+      "drops": 35409.935792326425,
+      "area_m2": 0.00026868012793105733,
+      "liquid_g": 0.005962343479797362,
+      "liquid_initial_radius_below_40um_g": 0.0005818868345709694,
+      "liquid_initial_radius_below_10um_g": 2.1991573661616172e-05
+     },
+     "flap": {
+      "drops": 86020406.78679821,
+      "area_m2": 0.0006546382015714286,
+      "liquid_g": 0.00019871623757810287,
+      "liquid_initial_radius_below_40um_g": 0.00019871623757810287,
+      "liquid_initial_radius_below_10um_g": 0.00019871623757810287
+     }
+    },
+    "total": {
+     "drops": 87713056.7165886,
+     "area_m2": 0.05835468225859239,
+     "liquid_g": 5.138629723419538,
+     "liquid_initial_radius_below_40um_g": 0.029110271443087456,
+     "liquid_initial_radius_below_10um_g": 0.0011809967997865537
+    }
+   },
+   "smallest30um": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     3e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 406156.3129693741,
+    "gas_area_m2": 1.162027440167168,
+    "number_below_Hinze": 0.9572288132382044,
+    "volume_below_Hinze": 0.0682217253585619,
+    "jet_max_radius_m": 0.00665800276921259,
+    "modes": {
+     "jet": {
+      "drops": 3047358.670501935,
+      "area_m2": 0.07430777227182503,
+      "liquid_g": 11.415320626007244,
+      "liquid_initial_radius_below_40um_g": 0.02846838087896887,
+      "liquid_initial_radius_below_10um_g": 0.001100335958171952
+     },
+     "film": {
+      "drops": 35408.18186608668,
+      "area_m2": 0.00026866681965709586,
+      "liquid_g": 0.00596204815278121,
+      "liquid_initial_radius_below_40um_g": 0.0005818580125309152,
+      "liquid_initial_radius_below_10um_g": 2.1990484374182136e-05
+     },
+     "flap": {
+      "drops": 86016146.02085097,
+      "area_m2": 0.0006546057760079928,
+      "liquid_g": 0.00019870639475812717,
+      "liquid_initial_radius_below_40um_g": 0.00019870639475812717,
+      "liquid_initial_radius_below_10um_g": 0.00019870639475812717
+     }
+    },
+    "total": {
+     "drops": 89098912.873219,
+     "area_m2": 0.07523104486749012,
+     "liquid_g": 11.421481380554782,
+     "liquid_initial_radius_below_40um_g": 0.029248945286257915,
+     "liquid_initial_radius_below_10um_g": 0.0013210328373042613
+    }
+   },
+   "smallest120um": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     0.00012,
+     0.001,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 171097.27454664937,
+    "gas_area_m2": 1.1499975247223968,
+    "number_below_Hinze": 0.8984348674825514,
+    "volume_below_Hinze": 0.06791439105517684,
+    "jet_max_radius_m": 0.00665800276921259,
+    "modes": {
+     "jet": {
+      "drops": 879700.4108490347,
+      "area_m2": 0.07380485451398854,
+      "liquid_g": 11.417887289126364,
+      "liquid_initial_radius_below_40um_g": 0.027279246725788256,
+      "liquid_initial_radius_below_10um_g": 0.0002591156053866283
+     },
+     "film": {
+      "drops": 35419.860769967665,
+      "area_m2": 0.0002687554357282248,
+      "liquid_g": 0.0059640146527154235,
+      "liquid_initial_radius_below_40um_g": 0.0005820499304279265,
+      "liquid_initial_radius_below_10um_g": 2.1997737634297945e-05
+     },
+     "flap": {
+      "drops": 85350810.21091329,
+      "area_m2": 0.0006532785207685307,
+      "liquid_g": 0.00019852693818423297,
+      "liquid_initial_radius_below_40um_g": 0.00019852693818423297,
+      "liquid_initial_radius_below_10um_g": 0.00019852693818423297
+     }
+    },
+    "total": {
+     "drops": 86265930.4825323,
+     "area_m2": 0.0747268884704853,
+     "liquid_g": 11.424049830717264,
+     "liquid_initial_radius_below_40um_g": 0.028059823594400415,
+     "liquid_initial_radius_below_10um_g": 0.0004796402812051592
+    }
+   },
+   "largest3mm": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.003
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 775438.0233938491,
+    "gas_area_m2": 2.3420229080526083,
+    "number_below_Hinze": 0.9397068794908978,
+    "volume_below_Hinze": 0.1978674196967866,
+    "jet_max_radius_m": 0.00665800276921259,
+    "modes": {
+     "jet": {
+      "drops": 4807179.169912558,
+      "area_m2": 0.15502139233993126,
+      "liquid_g": 12.288827582364691,
+      "liquid_initial_radius_below_40um_g": 0.08222180416263376,
+      "liquid_initial_radius_below_10um_g": 0.0027870673289391557
+     },
+     "film": {
+      "drops": 70416.24684003243,
+      "area_m2": 5.4930423613886113e-05,
+      "liquid_g": 0.0001988504439716519,
+      "liquid_initial_radius_below_40um_g": 0.00019884639494631805,
+      "liquid_initial_radius_below_10um_g": 6.142804115480674e-05
+     },
+     "flap": {
+      "drops": 249658871.69063228,
+      "area_m2": 0.001899970493919945,
+      "liquid_g": 0.0005767383986374122,
+      "liquid_initial_radius_below_40um_g": 0.0005767383986374122,
+      "liquid_initial_radius_below_10um_g": 0.0005767383986374122
+     }
+    },
+    "total": {
+     "drops": 254536467.10738486,
+     "area_m2": 0.1569762932574651,
+     "liquid_g": 12.2896031712073,
+     "liquid_initial_radius_below_40um_g": 0.0829973889562175,
+     "liquid_initial_radius_below_10um_g": 0.0034252337687313747
+    }
+   },
+   "largest5mm": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.005
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 478348.6681079025,
+    "gas_area_m2": 1.73704828944258,
+    "number_below_Hinze": 0.9364250839483705,
+    "volume_below_Hinze": 0.12163327462681048,
+    "jet_max_radius_m": 0.00665800276921259,
+    "modes": {
+     "jet": {
+      "drops": 2958848.0997920986,
+      "area_m2": 0.11960491934061428,
+      "liquid_g": 14.458045937404075,
+      "liquid_initial_radius_below_40um_g": 0.050543476543133334,
+      "liquid_initial_radius_below_10um_g": 0.001713269048253389
+     },
+     "film": {
+      "drops": 55236.480038571135,
+      "area_m2": 0.00011041284134363557,
+      "liquid_g": 0.0008316151106514761,
+      "liquid_initial_radius_below_40um_g": 0.0006889311151492315,
+      "liquid_initial_radius_below_10um_g": 3.923261847204732e-05
+     },
+     "flap": {
+      "drops": 153470572.1128857,
+      "area_m2": 0.0011679519206544467,
+      "liquid_g": 0.0003545332533106789,
+      "liquid_initial_radius_below_40um_g": 0.0003545332533106789,
+      "liquid_initial_radius_below_10um_g": 0.0003545332533106789
+     }
+    },
+    "total": {
+     "drops": 156484656.6927164,
+     "area_m2": 0.12088328410261236,
+     "liquid_g": 14.459232085768036,
+     "liquid_initial_radius_below_40um_g": 0.05158694091159324,
+     "liquid_initial_radius_below_10um_g": 0.0021070349200361153
+    }
+   },
+   "hinze0.5mm": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     6e-05,
+     0.0005,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 806486.0877356667,
+    "gas_area_m2": 1.527870844300332,
+    "number_below_Hinze": 0.8980939120141347,
+    "volume_below_Hinze": 0.040000071409745264,
+    "jet_max_radius_m": 0.00665800276921259,
+    "modes": {
+     "jet": {
+      "drops": 5224060.611812959,
+      "area_m2": 0.09419547279902783,
+      "liquid_g": 11.17000224930397,
+      "liquid_initial_radius_below_40um_g": 0.09369781141018751,
+      "liquid_initial_radius_below_10um_g": 0.0032003507179383423
+     },
+     "film": {
+      "drops": 33115.58787438296,
+      "area_m2": 0.0002512712939888903,
+      "liquid_g": 0.005576019979264458,
+      "liquid_initial_radius_below_40um_g": 0.0005441841158988296,
+      "liquid_initial_radius_below_10um_g": 2.0566653787749483e-05
+     },
+     "flap": {
+      "drops": 168378248.22510776,
+      "area_m2": 0.0011006032498938074,
+      "liquid_g": 0.00031247342043297735,
+      "liquid_initial_radius_below_40um_g": 0.00031247342043297735,
+      "liquid_initial_radius_below_10um_g": 0.00031247342043297735
+     }
+    },
+    "total": {
+     "drops": 173635424.4247951,
+     "area_m2": 0.09554734734291052,
+     "liquid_g": 11.175890742703666,
+     "liquid_initial_radius_below_40um_g": 0.09455446894651932,
+     "liquid_initial_radius_below_10um_g": 0.003533390792159069
+    }
+   },
+   "hinze2mm": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     6e-05,
+     0.002,
+     0.01
+    ],
+    "Sc": 1000.0,
+    "returned_bubbles": 90502.36152955831,
+    "gas_area_m2": 0.8713387189603612,
+    "number_below_Hinze": 0.9580006966666472,
+    "volume_below_Hinze": 0.12171089376463216,
+    "jet_max_radius_m": 0.00665800276921259,
+    "modes": {
+     "jet": {
+      "drops": 539061.444178898,
+      "area_m2": 0.056478249366782945,
+      "liquid_g": 11.570762836992458,
+      "liquid_initial_radius_below_40um_g": 0.0089341996629708,
+      "liquid_initial_radius_below_10um_g": 0.00030283927696869684
+     },
+     "film": {
+      "drops": 34438.61786935951,
+      "area_m2": 0.0003002705712000653,
+      "liquid_g": 0.006697336871191701,
+      "liquid_initial_radius_below_40um_g": 0.000650646739185621,
+      "liquid_initial_radius_below_10um_g": 2.163101183606515e-05
+     },
+     "flap": {
+      "drops": 28209378.430635262,
+      "area_m2": 0.00021782113657205178,
+      "liquid_g": 6.659223806892761e-05,
+      "liquid_initial_radius_below_40um_g": 6.659223806892761e-05,
+      "liquid_initial_radius_below_10um_g": 6.659223806892761e-05
+     }
+    },
+    "total": {
+     "drops": 28782878.49268352,
+     "area_m2": 0.05699634107455506,
+     "liquid_g": 11.577526766101718,
+     "liquid_initial_radius_below_40um_g": 0.009651438640225348,
+     "liquid_initial_radius_below_10um_g": 0.0003910625268736896
+    }
+   },
+   "Sc500": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 500,
+    "returned_bubbles": 268442.16528092587,
+    "gas_area_m2": 1.15884353470067,
+    "number_below_Hinze": 0.9352834604021528,
+    "volume_below_Hinze": 0.06817557019669236,
+    "jet_max_radius_m": 0.00665800276921259,
+    "modes": {
+     "jet": {
+      "drops": 1658826.1541943848,
+      "area_m2": 0.07418515262316923,
+      "liquid_g": 11.415745955420856,
+      "liquid_initial_radius_below_40um_g": 0.028329668370958547,
+      "liquid_initial_radius_below_10um_g": 0.0009602889885468348
+     },
+     "film": {
+      "drops": 26147.159502073293,
+      "area_m2": 0.000305969876072862,
+      "liquid_g": 0.008432027012656221,
+      "liquid_initial_radius_below_40um_g": 0.0005030093976683161,
+      "liquid_initial_radius_below_10um_g": 1.7078558185637202e-05
+     },
+     "flap": {
+      "drops": 121651225.91874065,
+      "area_m2": 0.0018515964462196917,
+      "liquid_g": 0.0007948649503124108,
+      "liquid_initial_radius_below_40um_g": 0.0007948649503124108,
+      "liquid_initial_radius_below_10um_g": 0.0007948649503124108
+     }
+    },
+    "total": {
+     "drops": 123336199.2324371,
+     "area_m2": 0.07634271894546178,
+     "liquid_g": 11.424972847383826,
+     "liquid_initial_radius_below_40um_g": 0.029627542718939276,
+     "liquid_initial_radius_below_10um_g": 0.0017722324970448828
+    }
+   },
+   "Sc2000": {
+    "g": 1.6242188765608128,
+    "cap_mm": 6.65800276921259,
+    "radii_m": [
+     6e-05,
+     0.001,
+     0.01
+    ],
+    "Sc": 2000,
+    "returned_bubbles": 268442.16528092587,
+    "gas_area_m2": 1.15884353470067,
+    "number_below_Hinze": 0.9352834604021528,
+    "volume_below_Hinze": 0.06817557019669236,
+    "jet_max_radius_m": 0.00665800276921259,
+    "modes": {
+     "jet": {
+      "drops": 1658826.1541943848,
+      "area_m2": 0.07418515262316923,
+      "liquid_g": 11.415745955420856,
+      "liquid_initial_radius_below_40um_g": 0.028329668370958547,
+      "liquid_initial_radius_below_10um_g": 0.0009602889885468348
+     },
+     "film": {
+      "drops": 47954.1019634373,
+      "area_m2": 0.0002359350275641469,
+      "liquid_g": 0.004216013506328111,
+      "liquid_initial_radius_below_40um_g": 0.0006706874185718386,
+      "liquid_initial_radius_below_10um_g": 2.6988468367205703e-05
+     },
+     "flap": {
+      "drops": 60825612.95937032,
+      "area_m2": 0.00023144955577746146,
+      "liquid_g": 4.967905939452568e-05,
+      "liquid_initial_radius_below_40um_g": 4.967905939452568e-05,
+      "liquid_initial_radius_below_10um_g": 4.967905939452568e-05
+     }
+    },
+    "total": {
+     "drops": 62532393.215528145,
+     "area_m2": 0.07465253720651084,
+     "liquid_g": 11.420011647986579,
+     "liquid_initial_radius_below_40um_g": 0.029050034848924912,
+     "liquid_initial_radius_below_10um_g": 0.0010369565163085661
+    }
+   }
+  },
+  "conditional": {
+   "nominal": {
+    "water_g_m2_day": 1651.7621070976954,
+    "new_surface_mW_m2": 0.00905141658023511,
+    "all_evaporated_W_m2": 47.794042450743504,
+    "below_40um_all_evaporated_W_m2": 0.12180956711174157,
+    "below_10um_all_evaporated_W_m2": 0.004941785212257541
+   },
+   "jet_R_le_3mm": {
+    "water_g_m2_day": 613.2044489763124,
+    "new_surface_mW_m2": 0.006548125673761127,
+    "all_evaporated_W_m2": 17.743184287509038,
+    "below_40um_all_evaporated_W_m2": 0.12180956711091878,
+    "below_10um_all_evaporated_W_m2": 0.004941785212257541
+   },
+   "jet_La_le_250k": {
+    "water_g_m2_day": 743.1153001246511,
+    "new_surface_mW_m2": 0.007032396370611858,
+    "all_evaporated_W_m2": 21.502178823051246,
+    "below_40um_all_evaporated_W_m2": 0.12180956711165716,
+    "below_10um_all_evaporated_W_m2": 0.004941785212257541
+   },
+   "smallest30um": {
+    "water_g_m2_day": 1651.7005545850127,
+    "new_surface_mW_m2": 0.009066188117330983,
+    "all_evaporated_W_m2": 47.792261417390414,
+    "below_40um_all_evaporated_W_m2": 0.12238983654814553,
+    "below_10um_all_evaporated_W_m2": 0.005527754640382344
+   },
+   "smallest120um": {
+    "water_g_m2_day": 1652.0719871878812,
+    "new_surface_mW_m2": 0.00900543159395885,
+    "all_evaporated_W_m2": 47.80300888853823,
+    "below_40um_all_evaporated_W_m2": 0.11741405338475497,
+    "below_10um_all_evaporated_W_m2": 0.002007015810111504
+   },
+   "largest3mm": {
+    "water_g_m2_day": 1777.242697087586,
+    "new_surface_mW_m2": 0.01891741111851148,
+    "all_evaporated_W_m2": 51.42484655924728,
+    "below_40um_all_evaporated_W_m2": 0.3472958347338045,
+    "below_10um_all_evaporated_W_m2": 0.014332612577698021
+   },
+   "largest5mm": {
+    "water_g_m2_day": 2091.000357939245,
+    "new_surface_mW_m2": 0.014567797055662678,
+    "all_evaporated_W_m2": 60.50348257926056,
+    "below_40um_all_evaporated_W_m2": 0.21586136540640058,
+    "below_10um_all_evaporated_W_m2": 0.008816716532531348
+   },
+   "hinze0.5mm": {
+    "water_g_m2_day": 1616.1848295031343,
+    "new_surface_mW_m2": 0.011514531356683675,
+    "all_evaporated_W_m2": 46.764607335160136,
+    "below_40um_all_evaporated_W_m2": 0.3956554975231306,
+    "below_10um_all_evaporated_W_m2": 0.014785186859925858
+   },
+   "hinze2mm": {
+    "water_g_m2_day": 1674.266826092237,
+    "new_surface_mW_m2": 0.006868700961041358,
+    "all_evaporated_W_m2": 48.445220662391115,
+    "below_40um_all_evaporated_W_m2": 0.04038566129721674,
+    "below_10um_all_evaporated_W_m2": 0.0016363693895883062
+   },
+   "Sc500": {
+    "water_g_m2_day": 1652.2054678712755,
+    "new_surface_mW_m2": 0.009200157362790803,
+    "all_evaporated_W_m2": 47.80687117683089,
+    "below_40um_all_evaporated_W_m2": 0.12397404676324651,
+    "below_10um_all_evaporated_W_m2": 0.007415762979342132
+   },
+   "Sc2000": {
+    "water_g_m2_day": 1651.488011394063,
+    "new_surface_mW_m2": 0.008996471429346741,
+    "all_evaporated_W_m2": 47.78611144080043,
+    "below_40um_all_evaporated_W_m2": 0.12155751197457042,
+    "below_10um_all_evaporated_W_m2": 0.004339060342055053
+   }
+  },
+  "properties": {
+   "sigma": 0.072,
+   "rho": 1000.0,
+   "mu": 0.001,
+   "ell": 1.3888888888888889e-08,
+   "shape": 11,
+   "gas_L": 1.0
+  },
+  "earth_control": {
+   "air_pocket_mm2": [
+    2222,
+    3457,
+    4134
+   ],
+   "observed_drops": [
+    657,
+    839,
+    1122
+   ],
+   "interpolated_moderate": 957.3530334728034,
+   "relative_departure": 0.1410644022321852,
+   "gap_volume_L_per_m": [
+    2.222,
+    3.457,
+    4.134
+   ],
+   "drops_per_geometric_L": [
+    295.67956795679567,
+    242.6959791726931,
+    271.40783744557325
+   ],
+   "diameter_threshold_um": 100.0,
+   "plane_above_max_mm": 10.0,
+   "source": "10.1017/jfm.2023.379 Table 2 and 10.1017/jfm.2023.378 Table 1. Count per event per metre of crest. Geometry excludes ventilation and re-entrainment."
+  }
+ },
+ "oxygen_work": {
+  "diffusivity_m2_s": 1.0300619357872339e-09,
+  "alpha": 0.047075386531413174,
+  "T_K": 275.0,
+  "P0_Pa": 8000.0,
+  "tension_N_m": 0.075,
+  "water_kg_m3": 999.8874061198488,
+  "g": 1.5,
+  "radii_m": [
+   6e-05,
+   0.001,
+   0.01
+  ],
+  "target_L_m2_day": 1.271523736376295,
+  "scope": "Isolated spheres held at fixed depth with prescribed concentration at infinity. Initial fixed-radius transient and separate quasi-steady diffusion with shrinkage. Surface-equivalent volumes use flat water and 8000 Pa dry oxygen pressure. Independent of the older lunar sea archive.",
+  "oxygen": [
+   {
+    "initial_transient": [
+     {
+      "t_s": 1.0,
+      "steady": 5.7455006063153544e-05,
+      "with_startup": 0.0020515774588224143,
+      "share_from_below_1mm": 0.3070583651601602,
+      "max_single_fraction": 0.1256502137080374,
+      "surface_L_m2_day_to_equal_reference": 619.778566443276
+     },
+     {
+      "t_s": 10.0,
+      "steady": 0.0005745500606315354,
+      "with_startup": 0.00688051894463232,
+      "share_from_below_1mm": 0.3289278571697116,
+      "max_single_fraction": 0.67364503982026,
+      "surface_L_m2_day_to_equal_reference": 184.8005574300824
+     }
+    ],
+    "h_m": 1.0,
+    "pbulk_Pa": 0.0,
+    "initial_bubble_Pa_before_curvature": 9499.831109179773,
+    "single": [
+     {
+      "radius_m": 6e-05,
+      "O2_pressure_Pa": 11999.831109179773,
+      "full_s": 33.296463170586314,
+      "check_s": 33.296463170586314,
+      "half_s": 13.504737307301022
+     },
+     {
+      "radius_m": 0.0001,
+      "O2_pressure_Pa": 10999.831109179773,
+      "full_s": 95.67336441097478,
+      "check_s": 95.67336441097478,
+      "half_s": 37.74284017287526
+     },
+     {
+      "radius_m": 0.001,
+      "O2_pressure_Pa": 9649.831109179773,
+      "full_s": 10209.879326246783,
+      "check_s": 10209.879326246783,
+      "half_s": 3811.0167909347506
+     }
+    ],
+    "groups": [
+     {
+      "time_s": 1.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 5.742676697798028e-05,
+      "share_from_below_1mm": 0.6899283069602401,
+      "surface_L_m2_day_to_equal_reference": 22141.65629180985
+     },
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 0.0005716657905564358,
+      "share_from_below_1mm": 0.6885453951455537,
+      "surface_L_m2_day_to_equal_reference": 2224.243180860353
+     },
+     {
+      "time_s": 60.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 0.003315061054847827,
+      "share_from_below_1mm": 0.6779102636464248,
+      "surface_L_m2_day_to_equal_reference": 383.55967366479246
+     }
+    ],
+    "changed_break": [
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.0005,
+      "net_dissolved": 0.0012529543197879849,
+      "share_from_below_1mm": 0.8673609351220679,
+      "surface_L_m2_day_to_equal_reference": 1014.8205056601363
+     },
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.002,
+      "net_dissolved": 0.00026289483357374536,
+      "share_from_below_1mm": 0.47288623118494355,
+      "surface_L_m2_day_to_equal_reference": 4836.6250454275905
+     }
+    ],
+    "refinement_relative": 6.966238697003746e-11
+   },
+   {
+    "initial_transient": [
+     {
+      "t_s": 1.0,
+      "steady": 1.1232837425378e-05,
+      "with_startup": 0.0003517239756860887,
+      "share_from_below_1mm": 0.3380257052623418,
+      "max_single_fraction": 0.04188222559899408,
+      "surface_L_m2_day_to_equal_reference": 3615.118172982104
+     },
+     {
+      "t_s": 10.0,
+      "steady": 0.00011232837425378001,
+      "with_startup": 0.0011890558942609284,
+      "share_from_below_1mm": 0.36381484530426583,
+      "max_single_fraction": 0.22454202582538665,
+      "surface_L_m2_day_to_equal_reference": 1069.355732151368
+     }
+    ],
+    "h_m": 1.0,
+    "pbulk_Pa": 8000.0,
+    "initial_bubble_Pa_before_curvature": 9499.831109179773,
+    "single": [
+     {
+      "radius_m": 6e-05,
+      "O2_pressure_Pa": 11999.831109179773,
+      "full_s": 83.18352451054062,
+      "check_s": 83.18352451054069,
+      "half_s": 38.62617673285517
+     },
+     {
+      "radius_m": 0.0001,
+      "O2_pressure_Pa": 10999.831109179773,
+      "full_s": 294.4650157040368,
+      "check_s": 294.46501570403683,
+      "half_s": 132.7911271188563
+     },
+     {
+      "radius_m": 0.001,
+      "O2_pressure_Pa": 9649.831109179773,
+      "full_s": 56425.33587326825,
+      "check_s": 56425.335873268246,
+      "half_s": 22099.103887792055
+     }
+    ],
+    "groups": [
+     {
+      "time_s": 1.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 1.123162744027305e-05,
+      "share_from_below_1mm": 0.7372416405202644,
+      "surface_L_m2_day_to_equal_reference": 113209.21595182322
+     },
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 0.00011220624009780792,
+      "share_from_below_1mm": 0.736987798367928,
+      "surface_L_m2_day_to_equal_reference": 11332.023381836281
+     },
+     {
+      "time_s": 60.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 0.0006692847038271907,
+      "share_from_below_1mm": 0.7354558776275302,
+      "surface_L_m2_day_to_equal_reference": 1899.8248863380609
+     }
+    ],
+    "changed_break": [
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.0005,
+      "net_dissolved": 0.0002637309232710147,
+      "share_from_below_1mm": 0.8955516508354371,
+      "surface_L_m2_day_to_equal_reference": 4821.291794704158
+     },
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.002,
+      "net_dissolved": 4.891104966375259e-05,
+      "share_from_below_1mm": 0.5339913999130037,
+      "surface_L_m2_day_to_equal_reference": 25996.6560750097
+     }
+    ],
+    "refinement_relative": 6.80744349779161e-12
+   },
+   {
+    "initial_transient": [
+     {
+      "t_s": 1.0,
+      "steady": 5.65941275087877e-05,
+      "with_startup": 0.0020435849594935477,
+      "share_from_below_1mm": 0.30460278742856295,
+      "max_single_fraction": 0.1256502137080374,
+      "surface_L_m2_day_to_equal_reference": 622.2025321087756
+     },
+     {
+      "t_s": 10.0,
+      "steady": 0.000565941275087877,
+      "with_startup": 0.006849357994032666,
+      "share_from_below_1mm": 0.326137521901958,
+      "max_single_fraction": 0.67364503982026,
+      "surface_L_m2_day_to_equal_reference": 185.6413020729941
+     }
+    ],
+    "h_m": 5.0,
+    "pbulk_Pa": 0.0,
+    "initial_bubble_Pa_before_curvature": 15499.155545898866,
+    "single": [
+     {
+      "radius_m": 6e-05,
+      "O2_pressure_Pa": 17999.155545898866,
+      "full_s": 34.39993324094891,
+      "check_s": 34.39993324094891,
+      "half_s": 13.584566749057501
+     },
+     {
+      "radius_m": 0.0001,
+      "O2_pressure_Pa": 16999.155545898866,
+      "full_s": 98.02312662831197,
+      "check_s": 98.02312662831196,
+      "half_s": 37.891842206429445
+     },
+     {
+      "radius_m": 0.001,
+      "O2_pressure_Pa": 15649.155545898866,
+      "full_s": 10247.748825396679,
+      "check_s": 10247.748825396679,
+      "half_s": 3812.7712749006605
+     }
+    ],
+    "groups": [
+     {
+      "time_s": 1.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 5.6566283367137914e-05,
+      "share_from_below_1mm": 0.6856106244644811,
+      "surface_L_m2_day_to_equal_reference": 22478.47411369764
+     },
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 0.0005630998084792917,
+      "share_from_below_1mm": 0.6842084412886921,
+      "surface_L_m2_day_to_equal_reference": 2258.078793900098
+     },
+     {
+      "time_s": 60.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 0.0032687578416561005,
+      "share_from_below_1mm": 0.6737622983355603,
+      "surface_L_m2_day_to_equal_reference": 388.99294410016125
+     }
+    ],
+    "changed_break": [
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.0005,
+      "net_dissolved": 0.0012271118910713332,
+      "share_from_below_1mm": 0.8646387750989993,
+      "surface_L_m2_day_to_equal_reference": 1036.192172554198
+     },
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.002,
+      "net_dissolved": 0.0002600147908209474,
+      "share_from_below_1mm": 0.46772167146763516,
+      "surface_L_m2_day_to_equal_reference": 4890.197716682578
+     }
+    ],
+    "refinement_relative": 7.086720099636068e-11
+   },
+   {
+    "initial_transient": [
+     {
+      "t_s": 1.0,
+      "steady": 2.8196735109533408e-05,
+      "with_startup": 0.0009992504376725372,
+      "share_from_below_1mm": 0.30873310115912744,
+      "max_single_fraction": 0.06980305426208572,
+      "surface_L_m2_day_to_equal_reference": 1272.4775376010234
+     },
+     {
+      "t_s": 10.0,
+      "steady": 0.0002819673510953341,
+      "with_startup": 0.003352708781534112,
+      "share_from_below_1mm": 0.3308288686569087,
+      "max_single_fraction": 0.37423319770247754,
+      "surface_L_m2_day_to_equal_reference": 379.2526638100906
+     }
+    ],
+    "h_m": 5.0,
+    "pbulk_Pa": 8000.0,
+    "initial_bubble_Pa_before_curvature": 15499.155545898866,
+    "single": [
+     {
+      "radius_m": 6e-05,
+      "O2_pressure_Pa": 17999.155545898866,
+      "full_s": 58.08144220484133,
+      "check_s": 58.08144220484134,
+      "half_s": 24.13798357816216
+     },
+     {
+      "radius_m": 0.0001,
+      "O2_pressure_Pa": 16999.155545898866,
+      "full_s": 176.05535010099933,
+      "check_s": 176.05535010099933,
+      "half_s": 70.92823119069067
+     },
+     {
+      "radius_m": 0.001,
+      "O2_pressure_Pa": 15649.155545898866,
+      "full_s": 20779.100127850088,
+      "check_s": 20779.100127850088,
+      "half_s": 7791.427556778951
+     }
+    ],
+    "groups": [
+     {
+      "time_s": 1.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 2.8189611029416958e-05,
+      "share_from_below_1mm": 0.6928899944051486,
+      "surface_L_m2_day_to_equal_reference": 45106.11143408153
+     },
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 0.0002812464121163359,
+      "share_from_below_1mm": 0.692194155471203,
+      "surface_L_m2_day_to_equal_reference": 4521.030959322379
+     },
+     {
+      "time_s": 60.0,
+      "break_radius_m": 0.001,
+      "net_dissolved": 0.0016632681092349358,
+      "share_from_below_1mm": 0.6877904756803758,
+      "surface_L_m2_day_to_equal_reference": 764.4731052777571
+     }
+    ],
+    "changed_break": [
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.0005,
+      "net_dissolved": 0.0006203010952068949,
+      "share_from_below_1mm": 0.8696371494053929,
+      "surface_L_m2_day_to_equal_reference": 2049.8492525669194
+     },
+     {
+      "time_s": 10.0,
+      "break_radius_m": 0.002,
+      "net_dissolved": 0.0001287609038147644,
+      "share_from_below_1mm": 0.4772463781178315,
+      "surface_L_m2_day_to_equal_reference": 9875.07619708472
+     }
+    ],
+    "refinement_relative": 1.0588885324125386e-10
+   }
+  ],
+  "mixing": {
+   "column": "waterworld_tides_20261215_KkuFgH7o",
+   "sha256": "a100e238d42498120b24e137212516f8f314eb43add56937113fd9da152d268e",
+   "wind_proxy_W_m2": 0.0006614924463789899,
+   "old_limit_fraction": 0.0015,
+   "target_m": 13.093841370066762,
+   "duration_s": 86400,
+   "rows": [
+    {
+     "profile": "1",
+     "g": 1.5,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 7.24726685924272,
+     "fraction_at_target": 0.005122746128953241,
+     "duration_h_at_target": 122.9459070948778
+    },
+    {
+     "profile": "1",
+     "g": 1.5,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 8.37511791515883,
+     "fraction_at_target": 0.005122746128953241,
+     "duration_h_at_target": 81.96393806325187
+    },
+    {
+     "profile": "1",
+     "g": 1.5,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 16.88534080665085,
+     "fraction_at_target": 0.005122746128953241,
+     "duration_h_at_target": 12.29459070948778
+    },
+    {
+     "profile": "1",
+     "g": 1.5,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 42.66136855233605,
+     "fraction_at_target": 0.005122746128953241,
+     "duration_h_at_target": 1.2294590709487778
+    },
+    {
+     "profile": "1",
+     "g": 1.6242188765608128,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 7.0446951488091925,
+     "fraction_at_target": 0.005546973974983124,
+     "duration_h_at_target": 133.12737539959497
+    },
+    {
+     "profile": "1",
+     "g": 1.6242188765608128,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 8.140824698383883,
+     "fraction_at_target": 0.005546973974983124,
+     "duration_h_at_target": 88.75158359972998
+    },
+    {
+     "profile": "1",
+     "g": 1.6242188765608128,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 16.38353747265167,
+     "fraction_at_target": 0.005546973974983124,
+     "duration_h_at_target": 13.312737539959498
+    },
+    {
+     "profile": "1",
+     "g": 1.6242188765608128,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 41.182018302021035,
+     "fraction_at_target": 0.005546973974983124,
+     "duration_h_at_target": 1.3312737539959496
+    },
+    {
+     "profile": "1",
+     "g": 3.7,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 5.279647496602192,
+     "fraction_at_target": 0.012636107118084664,
+     "duration_h_at_target": 303.26657083403194
+    },
+    {
+     "profile": "1",
+     "g": 3.7,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 6.075654844134177,
+     "fraction_at_target": 0.012636107118084664,
+     "duration_h_at_target": 202.17771388935466
+    },
+    {
+     "profile": "1",
+     "g": 3.7,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 11.987532050627708,
+     "fraction_at_target": 0.012636107118084664,
+     "duration_h_at_target": 30.326657083403195
+    },
+    {
+     "profile": "1",
+     "g": 3.7,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 29.099439357481636,
+     "fraction_at_target": 0.012636107118084664,
+     "duration_h_at_target": 3.032665708340319
+    },
+    {
+     "profile": "1",
+     "g": 9.80665,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 3.8128712193116434,
+     "fraction_at_target": 0.03349131888366621,
+     "duration_h_at_target": 803.7916532079889
+    },
+    {
+     "profile": "1",
+     "g": 9.80665,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 4.364647989767727,
+     "fraction_at_target": 0.03349131888366621,
+     "duration_h_at_target": 535.8611021386594
+    },
+    {
+     "profile": "1",
+     "g": 9.80665,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 8.43361472719538,
+     "fraction_at_target": 0.03349131888366621,
+     "duration_h_at_target": 80.3791653207989
+    },
+    {
+     "profile": "1",
+     "g": 9.80665,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 19.814479299636307,
+     "fraction_at_target": 0.03349131888366621,
+     "duration_h_at_target": 8.037916532079889
+    },
+    {
+     "profile": "1",
+     "g": 19.6133,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 3.026277892277189,
+     "fraction_at_target": 0.06698263776733242,
+     "duration_h_at_target": 1607.5833064159779
+    },
+    {
+     "profile": "1",
+     "g": 19.6133,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 3.4642234052140886,
+     "fraction_at_target": 0.06698263776733242,
+     "duration_h_at_target": 1071.7222042773187
+    },
+    {
+     "profile": "1",
+     "g": 19.6133,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 6.587922841302818,
+     "fraction_at_target": 0.06698263776733242,
+     "duration_h_at_target": 160.7583306415978
+    },
+    {
+     "profile": "1",
+     "g": 19.6133,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 15.250066947323768,
+     "fraction_at_target": 0.06698263776733242,
+     "duration_h_at_target": 16.075833064159777
+    },
+    {
+     "profile": "2",
+     "g": 1.5,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 7.254307376128811,
+     "fraction_at_target": 0.005137422833920039,
+     "duration_h_at_target": 123.29814801408094
+    },
+    {
+     "profile": "2",
+     "g": 1.5,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 8.37260128540981,
+     "fraction_at_target": 0.005137422833920039,
+     "duration_h_at_target": 82.19876534272063
+    },
+    {
+     "profile": "2",
+     "g": 1.5,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 16.7807645758716,
+     "fraction_at_target": 0.005137422833920039,
+     "duration_h_at_target": 12.329814801408094
+    },
+    {
+     "profile": "2",
+     "g": 1.5,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 42.70659842789149,
+     "fraction_at_target": 0.005137422833920039,
+     "duration_h_at_target": 1.2329814801408092
+    },
+    {
+     "profile": "2",
+     "g": 1.6242188765608128,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 7.054165931341949,
+     "fraction_at_target": 0.005562866095818316,
+     "duration_h_at_target": 133.50878629963958
+    },
+    {
+     "profile": "2",
+     "g": 1.6242188765608128,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 8.138768785849615,
+     "fraction_at_target": 0.005562866095818316,
+     "duration_h_at_target": 89.00585753309306
+    },
+    {
+     "profile": "2",
+     "g": 1.6242188765608128,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 16.28333132987819,
+     "fraction_at_target": 0.005562866095818316,
+     "duration_h_at_target": 13.350878629963958
+    },
+    {
+     "profile": "2",
+     "g": 1.6242188765608128,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 41.22000139673586,
+     "fraction_at_target": 0.005562866095818316,
+     "duration_h_at_target": 1.3350878629963956
+    },
+    {
+     "profile": "2",
+     "g": 3.7,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 5.286718237604797,
+     "fraction_at_target": 0.012672309657002763,
+     "duration_h_at_target": 304.1354317680663
+    },
+    {
+     "profile": "2",
+     "g": 3.7,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 6.090599916821554,
+     "fraction_at_target": 0.012672309657002763,
+     "duration_h_at_target": 202.75695451204425
+    },
+    {
+     "profile": "2",
+     "g": 3.7,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 11.99465120891038,
+     "fraction_at_target": 0.012672309657002763,
+     "duration_h_at_target": 30.413543176806634
+    },
+    {
+     "profile": "2",
+     "g": 3.7,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 29.05892587738135,
+     "fraction_at_target": 0.012672309657002763,
+     "duration_h_at_target": 3.0413543176806628
+    },
+    {
+     "profile": "2",
+     "g": 9.80665,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 3.778203639046061,
+     "fraction_at_target": 0.03358727175617463,
+     "duration_h_at_target": 806.0945221481911
+    },
+    {
+     "profile": "2",
+     "g": 9.80665,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 4.345454282580902,
+     "fraction_at_target": 0.03358727175617463,
+     "duration_h_at_target": 537.3963480987942
+    },
+    {
+     "profile": "2",
+     "g": 9.80665,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 8.431096727517563,
+     "fraction_at_target": 0.03358727175617463,
+     "duration_h_at_target": 80.60945221481911
+    },
+    {
+     "profile": "2",
+     "g": 9.80665,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 19.739165282065994,
+     "fraction_at_target": 0.03358727175617463,
+     "duration_h_at_target": 8.06094522148191
+    },
+    {
+     "profile": "2",
+     "g": 19.6133,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 2.9763372117303377,
+     "fraction_at_target": 0.06717454351234926,
+     "duration_h_at_target": 1612.1890442963822
+    },
+    {
+     "profile": "2",
+     "g": 19.6133,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 3.421252254184928,
+     "fraction_at_target": 0.06717454351234926,
+     "duration_h_at_target": 1074.7926961975884
+    },
+    {
+     "profile": "2",
+     "g": 19.6133,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 6.601442254127431,
+     "fraction_at_target": 0.06717454351234926,
+     "duration_h_at_target": 161.21890442963823
+    },
+    {
+     "profile": "2",
+     "g": 19.6133,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 15.173422047033464,
+     "fraction_at_target": 0.06717454351234926,
+     "duration_h_at_target": 16.12189044296382
+    },
+    {
+     "profile": "3",
+     "g": 1.5,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 7.25450425269684,
+     "fraction_at_target": 0.0051500843470388665,
+     "duration_h_at_target": 123.6020243289328
+    },
+    {
+     "profile": "3",
+     "g": 1.5,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 8.375185910298395,
+     "fraction_at_target": 0.0051500843470388665,
+     "duration_h_at_target": 82.40134955262187
+    },
+    {
+     "profile": "3",
+     "g": 1.5,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 16.770861113913195,
+     "fraction_at_target": 0.0051500843470388665,
+     "duration_h_at_target": 12.36020243289328
+    },
+    {
+     "profile": "3",
+     "g": 1.5,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 42.71353887992465,
+     "fraction_at_target": 0.0051500843470388665,
+     "duration_h_at_target": 1.236020243289328
+    },
+    {
+     "profile": "3",
+     "g": 1.6242188765608128,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 7.05373063530449,
+     "fraction_at_target": 0.005576576141560596,
+     "duration_h_at_target": 133.8378273974543
+    },
+    {
+     "profile": "3",
+     "g": 1.6242188765608128,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 8.142043177220891,
+     "fraction_at_target": 0.005576576141560596,
+     "duration_h_at_target": 89.22521826496954
+    },
+    {
+     "profile": "3",
+     "g": 1.6242188765608128,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 16.27614609301686,
+     "fraction_at_target": 0.005576576141560596,
+     "duration_h_at_target": 13.383782739745431
+    },
+    {
+     "profile": "3",
+     "g": 1.6242188765608128,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 41.2277158911886,
+     "fraction_at_target": 0.005576576141560596,
+     "duration_h_at_target": 1.338378273974543
+    },
+    {
+     "profile": "3",
+     "g": 3.7,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 5.28873091710757,
+     "fraction_at_target": 0.012703541389362536,
+     "duration_h_at_target": 304.88499334470083
+    },
+    {
+     "profile": "3",
+     "g": 3.7,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 6.092565718752758,
+     "fraction_at_target": 0.012703541389362536,
+     "duration_h_at_target": 203.25666222980058
+    },
+    {
+     "profile": "3",
+     "g": 3.7,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 11.99180726955173,
+     "fraction_at_target": 0.012703541389362536,
+     "duration_h_at_target": 30.488499334470088
+    },
+    {
+     "profile": "3",
+     "g": 3.7,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 29.052970469122943,
+     "fraction_at_target": 0.012703541389362536,
+     "duration_h_at_target": 3.0488499334470083
+    },
+    {
+     "profile": "3",
+     "g": 9.80665,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 3.7768638745713443,
+     "fraction_at_target": 0.03367004977459246,
+     "duration_h_at_target": 808.0811945902191
+    },
+    {
+     "profile": "3",
+     "g": 9.80665,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 4.343789541568138,
+     "fraction_at_target": 0.03367004977459246,
+     "duration_h_at_target": 538.7207963934794
+    },
+    {
+     "profile": "3",
+     "g": 9.80665,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 8.433479506173025,
+     "fraction_at_target": 0.03367004977459246,
+     "duration_h_at_target": 80.80811945902191
+    },
+    {
+     "profile": "3",
+     "g": 9.80665,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 19.726425516095734,
+     "fraction_at_target": 0.03367004977459246,
+     "duration_h_at_target": 8.080811945902191
+    },
+    {
+     "profile": "3",
+     "g": 19.6133,
+     "conversion": 0.001,
+     "J_m2": 0.057152947367144734,
+     "depth_m": 2.9809854137762968,
+     "fraction_at_target": 0.06734009954918492,
+     "duration_h_at_target": 1616.1623891804381
+    },
+    {
+     "profile": "3",
+     "g": 19.6133,
+     "conversion": 0.0015,
+     "J_m2": 0.0857294210507171,
+     "depth_m": 3.4222613072463965,
+     "fraction_at_target": 0.06734009954918492,
+     "duration_h_at_target": 1077.4415927869588
+    },
+    {
+     "profile": "3",
+     "g": 19.6133,
+     "conversion": 0.01,
+     "J_m2": 0.5715294736714474,
+     "depth_m": 6.6017315381342705,
+     "fraction_at_target": 0.06734009954918492,
+     "duration_h_at_target": 161.61623891804382
+    },
+    {
+     "profile": "3",
+     "g": 19.6133,
+     "conversion": 0.1,
+     "J_m2": 5.7152947367144735,
+     "depth_m": 15.163278311027918,
+     "fraction_at_target": 0.06734009954918492,
+     "duration_h_at_target": 16.161623891804382
+    }
+   ]
+  }
+ },
+ "controls": {
+  "rotation_relative_to_peak": {
+   "P": 3.851426954986869e-16,
+   "V": 3.162850817105078e-16,
+   "W": 4.3036607984914075e-16
+  },
+  "calm_output_zero": true,
+  "work": [
+   {
+    "g": 1.5,
+    "cutoff_m_s": 2.0,
+    "winds_below_4_m_s": 1273,
+    "fraction_gas_below_4": 0.07857852642413811,
+    "air_L_m2_day": 144.61351374236392,
+    "active_W_m2": 0.0019802109029835656,
+    "buoyancy_W_m2": 0.00039604218059671314,
+    "equivalent_depth_m": 0.15389736450293787,
+    "bubble_surface_W_m2": 0.00013965369619223743,
+    "new_gas_area_m2_m2_s": 0.001939634669336631,
+    "bubbles_per_m2_day": 38820364.7578831,
+    "nominal_gas_and_buoyancy_share": 0.27052465774318407,
+    "illustrative_remaining_W_m2": 0.001444515026194615
+   },
+   {
+    "g": 1.5,
+    "cutoff_m_s": 1.2507561342632694,
+    "winds_below_4_m_s": 1273,
+    "fraction_gas_below_4": 0.20010778915609684,
+    "air_L_m2_day": 652.9710973864096,
+    "active_W_m2": 0.005253343826384763,
+    "buoyancy_W_m2": 0.0010506687652769527,
+    "equivalent_depth_m": 0.09042124472491919,
+    "bubble_surface_W_m2": 0.0006305761121272018,
+    "new_gas_area_m2_m2_s": 0.008758001557322249,
+    "bubbles_per_m2_day": 175284975.24827012,
+    "nominal_gas_and_buoyancy_share": 0.32003328412660753,
+    "illustrative_remaining_W_m2": 0.003572098948980609
+   },
+   {
+    "g": 1.6242188765608128,
+    "cutoff_m_s": 2.0,
+    "winds_below_4_m_s": 1273,
+    "fraction_gas_below_4": 0.07857852642413811,
+    "air_L_m2_day": 144.61351374236392,
+    "active_W_m2": 0.0019802109029835656,
+    "buoyancy_W_m2": 0.00039604218059671314,
+    "equivalent_depth_m": 0.14212742511847273,
+    "bubble_surface_W_m2": 0.00013965369619223743,
+    "new_gas_area_m2_m2_s": 0.001939634669336631,
+    "bubbles_per_m2_day": 38820364.7578831,
+    "nominal_gas_and_buoyancy_share": 0.27052465774318407,
+    "illustrative_remaining_W_m2": 0.001444515026194615
+   },
+   {
+    "g": 1.6242188765608128,
+    "cutoff_m_s": 1.2758833356884367,
+    "winds_below_4_m_s": 1273,
+    "fraction_gas_below_4": 0.20010778915609684,
+    "air_L_m2_day": 652.9710973864096,
+    "active_W_m2": 0.005253343826384763,
+    "buoyancy_W_m2": 0.0010506687652769527,
+    "equivalent_depth_m": 0.08350590492740192,
+    "bubble_surface_W_m2": 0.0006305761121272018,
+    "new_gas_area_m2_m2_s": 0.008758001557322249,
+    "bubbles_per_m2_day": 175284975.24827012,
+    "nominal_gas_and_buoyancy_share": 0.32003328412660753,
+    "illustrative_remaining_W_m2": 0.003572098948980609
+   },
+   {
+    "g": 3.7,
+    "cutoff_m_s": 2.0,
+    "winds_below_4_m_s": 1273,
+    "fraction_gas_below_4": 0.07857852642413811,
+    "air_L_m2_day": 144.61351374236392,
+    "active_W_m2": 0.0019802109029835656,
+    "buoyancy_W_m2": 0.00039604218059671314,
+    "equivalent_depth_m": 0.06239082344713697,
+    "bubble_surface_W_m2": 0.00013965369619223743,
+    "new_gas_area_m2_m2_s": 0.001939634669336631,
+    "bubbles_per_m2_day": 38820364.7578831,
+    "nominal_gas_and_buoyancy_share": 0.27052465774318407,
+    "illustrative_remaining_W_m2": 0.001444515026194615
+   },
+   {
+    "g": 3.7,
+    "cutoff_m_s": 1.56747368221359,
+    "winds_below_4_m_s": 1273,
+    "fraction_gas_below_4": 0.1486820740377053,
+    "air_L_m2_day": 393.6555636324694,
+    "active_W_m2": 0.0039007188369239785,
+    "buoyancy_W_m2": 0.0007801437673847958,
+    "equivalent_depth_m": 0.0451488198208595,
+    "bubble_surface_W_m2": 0.00038015433734536275,
+    "new_gas_area_m2_m2_s": 0.005279921352018928,
+    "bubbles_per_m2_day": 105673751.87638338,
+    "nominal_gas_and_buoyancy_share": 0.2974575080230966,
+    "illustrative_remaining_W_m2": 0.00274042073219382
+   },
+   {
+    "g": 9.80665,
+    "cutoff_m_s": 2.0,
+    "winds_below_4_m_s": 1273,
+    "fraction_gas_below_4": 0.07857852642413811,
+    "air_L_m2_day": 144.61351374236392,
+    "active_W_m2": 0.0019802109029835656,
+    "buoyancy_W_m2": 0.00039604218059671314,
+    "equivalent_depth_m": 0.02353974565773295,
+    "bubble_surface_W_m2": 0.00013965369619223743,
+    "new_gas_area_m2_m2_s": 0.001939634669336631,
+    "bubbles_per_m2_day": 38820364.7578831,
+    "nominal_gas_and_buoyancy_share": 0.27052465774318407,
+    "illustrative_remaining_W_m2": 0.001444515026194615
+   },
+   {
+    "g": 9.80665,
+    "cutoff_m_s": 2.0,
+    "winds_below_4_m_s": 1273,
+    "fraction_gas_below_4": 0.07857852642413811,
+    "air_L_m2_day": 144.61351374236392,
+    "active_W_m2": 0.0019802109029835656,
+    "buoyancy_W_m2": 0.00039604218059671314,
+    "equivalent_depth_m": 0.02353974565773295,
+    "bubble_surface_W_m2": 0.00013965369619223743,
+    "new_gas_area_m2_m2_s": 0.001939634669336631,
+    "bubbles_per_m2_day": 38820364.7578831,
+    "nominal_gas_and_buoyancy_share": 0.27052465774318407,
+    "illustrative_remaining_W_m2": 0.001444515026194615
+   },
+   {
+    "g": 19.6133,
+    "cutoff_m_s": 2.0,
+    "winds_below_4_m_s": 1273,
+    "fraction_gas_below_4": 0.07857852642413811,
+    "air_L_m2_day": 144.61351374236392,
+    "active_W_m2": 0.0019802109029835656,
+    "buoyancy_W_m2": 0.00039604218059671314,
+    "equivalent_depth_m": 0.011769872828866474,
+    "bubble_surface_W_m2": 0.00013965369619223743,
+    "new_gas_area_m2_m2_s": 0.001939634669336631,
+    "bubbles_per_m2_day": 38820364.7578831,
+    "nominal_gas_and_buoyancy_share": 0.27052465774318407,
+    "illustrative_remaining_W_m2": 0.001444515026194615
+   },
+   {
+    "g": 19.6133,
+    "cutoff_m_s": 2.378414230005442,
+    "winds_below_4_m_s": 1273,
+    "fraction_gas_below_4": 0.06033745440380461,
+    "air_L_m2_day": 95.44970059986755,
+    "active_W_m2": 0.0014598571189200105,
+    "buoyancy_W_m2": 0.0002919714237840021,
+    "equivalent_depth_m": 0.013146343721386278,
+    "bubble_surface_W_m2": 9.217605702439265e-05,
+    "new_gas_area_m2_m2_s": 0.0012802230142276757,
+    "bubbles_per_m2_day": 25622724.304444537,
+    "nominal_gas_and_buoyancy_share": 0.26314046479602315,
+    "illustrative_remaining_W_m2": 0.0010757096381116158
+   }
+  ],
+  "old_profile_max_relative": {
+   "1": 0.015193794069430222,
+   "2": 0.0015592837269441384
+  },
+  "max_early_relative": 4.440892098500626e-16
+ }
+}

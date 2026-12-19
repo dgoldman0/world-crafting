@@ -20,6 +20,10 @@ waterworlds in steam and in Gaean air, follows in stages 9 to 13 ([waterworlds.m
 place the Moon at 1.0 atm held after the Open Moon, and the Moon at 1.0 atm, Mars at 1 bar and a slowly rotating
 Earth-like planet wait as possible later additions.
 
+When the array is generalised, the [array energy checks](array.md#energy-limits-for-the-array) apply
+to both the design search and the climate inputs. In stage 5 the search for a target climate will
+check the direct sunlight bounds alongside the limits on energy delivered by the array.
+
 | Stage | Product | Acceptance check | State |
 |---|---|---|---|
 | 0. Design | `lab/design/`; seed specifications in `lab/worlds/`, `lab/configs/` and `lab/studies/`; the registry seed | The author has answered the design's open questions and closed it for coding (architecture.md, "Decisions") | Passed on 2026-10-18. The thresholds, the target stage's tolerances and the season window stay proposed values in the data, which later work may change without code; the time-step guard's share became the author's choice in stage 1 |
@@ -32,7 +36,7 @@ Earth-like planet wait as possible later additions.
 | 7. Jobs | The runner, a local service with its job queue in the store, and the job wrappers it starts within the machine budget | In tests, the runner holds a job back while the load exceeds its ceiling or free disk falls below its minimum; a restart mid-queue finds every job where it stood; and a client stops, resumes, cancels and reorders jobs | Thin path since 18 November 2026: the wrapper of one CM1 run (`lab/worldlab/jobs.py`) checks the build's key, the build and the case by hash and the registry anew, holds the run back in place while the load from other work with its threads or the free disk leaves the machine's budget (`lab/local.toml`'s `[budget]`), locks it by a `flock` that CM1 holds with it, runs CM1 in segments from its restarts, each segment's nudging windows written from its start, records each segment with its restart set's sizes and hashes, its outputs' sizes and the values CM1 echoed, written through to the disk, and resumes an interrupted run from its last segment that verifies, truncating the statistics and the wave's record to their recorded lengths. In the suite, on a stand-in for CM1 that counts its outputs and statistics as CM1 does across a restart, a run stopped by SIGKILL, SIGTERM or Ctrl-C resumes to the bytes of a run without the interruption, a restart emptied after its segment was recorded sends the run back to the segment before, and two wrappers started together never hold one run; in test runs of the imposed sea box a second day stopped mid-segment resumed and completed with every output, restart and statistic once. The runner's service, its queue and its client wait |
 | 8. The first runs: the Earth control and the Open Moon's fixpoint and cases | The Earth control's study, `studies/earth-control.toml`, and its two runs, the first the lab makes itself. Its calibrations are the released model's own values for the shortwave multipliers and the water continuum (`model-default`, world_spec.md rule 5), and the ledger and gas-band fits of Earth's own column from stage 5's tools; the Open Moon's first design run, at identity calibrations, and the fixpoint stage on it, in the `open-moon` study, the target stage finding the sunlight scale in each pass (architecture.md, "Calibrations, envelopes and loops"), on the level set and convection scheme chosen under "The GCM's convection, boundary layer and levels" below; the study's CM1 cases, forced from the settled design run; the raindrop sensitivity, the 45° N ring with Morrison's own limits and with the capillary scaling | The pipeline's Earth run passes the Earth control's test against the released run. The fixpoint starts from the lab's first design run, and its passes fit stage 5's calibrations on the lab's own runs, the longwave correction with ice optics on. Each pass is recorded, and the stage stops within its tolerances or at its pass limit, recording which. Each run passes its registry and envelope checks before it starts, and its post-run envelope check is recorded with it. The target stage meets the reference temperature within its stated tolerance or records where it stopped. The raindrop sensitivity records the rain reaching the ground and the share of falling water that evaporates under each, beside Terluna's pair from one box (33 and 63 mm a lunar day, 86% and 48% evaporated; `notes/cm1.md`, "Fall speeds") | To start |
 | 9. The steam column and the reproduction | A one-dimensional model of a waterworld under steam alone, in `python/`, built on the radiative–convective column: hot water's lines, the radiating surfaces under gravity falling with height, the energy balance, the isothermal wind and the water's lifetime, mapped over gravity and surface temperature and then over gravity and distance from each star; the size from the paper's relation and the stars as blackbodies; the water lines in the manifest after their rights review (waterworlds.md, "The reference study") | Over the paper's ranges, the lab's maps give its transition at g ≈ 1.48 m/s² and 0.0268 Earth masses for both stars, its habitable zones about 0.08 and 0.008 AU wide at their widest, and the curves of its Figures 3 to 5, digitised, within the tolerances the author sets when the stage is built; each difference is listed with its cause, the lab's choices for the inputs the paper leaves unstated among them. The author set the tolerances on 2026-10-19 from published practice: the instellation that holds a surface temperature within 3%, the largest spread Yang et al. (2016) found between two line-by-line codes on moist columns of Earth-like air at 250 to 360 K, and distances and each of Figure 2's radiating-surface factors, which enter the balance as a ratio, within 1.5%, half of it; each difference is reported beside the uncertainty of reading the figure and the lab's numerical error, in the form of ASME V&V 20's validation comparison. Every number that depends on the escape is compared by the equations as printed and with the sound speed's square at 4/3 kT/m; the check passes on the second, held to the spread among the paper's own figures, which need factors from 1.27 to 1.42, each of the paper's curves bound by the escape lying between the lab's at the two ends, the curves that carry the radiation within that bracket widened by the radiation's tolerance and any value within its reading uncertainty of it, by the author's decision of 2026-10-20, and records the printed equations' departure as a finding. AD Leonis is a 3,400 K Planck curve at the 0.0242 of the Sun's flux that Figure 4 implies, so the paper's 273 K contour fixes the star's flux; stage 11's survey takes its measured 3,414 K and 0.0227 (Kossakowski et al. 2022). On the radiative–convective tool's own checked columns, 250 to 360 K, the column with hot water's lines gives that tool's outgoing longwave within a stated tolerance, 3% by the author's approval of 2026-10-20 | [Closed as a qualified reproduction on 14 December 2026](waterworlds.md#the-completed-comparison). Work began on 19 October 2026 with the bodies of the size relation and their isothermal wind, the steam column with its absorption and radiating surfaces, and the energy balance, the columns' table over gravity and surface temperature and the contours over gravity and distance (`python/atmosphere/waterworlds/`); and the paper's Figures 2 to 5, read from the images in its source, with the comparison of the lab's results beside them. With the layers' masses at the surface's gravity, as the authors appear to have taken them for their optical depths, the lab's instellation at 2.3 m/s² runs 0.3 to 1.6% above the paper's from 260 to 450 K; by the paper's escape equations as printed the transition falls at 1.29 m/s², where the paper finds 1.48, and with the square of the sound speed at 4/3 kT/m the lab's 10⁹-year contour around the Sun comes within 0.0052 AU of the paper's from 1.6 to 2.4 m/s² and its widest habitable zones within 0.002 AU. The author set the check's tolerances, its treatment of the escape and AD Leonis's values on 2026-10-19 and downloaded HITEMP2010's water lines that day; the lab's data manifest records their 34 zips after the rights review, and `hitemp.py` keeps 6,617,956 of their 114,241,164 lines by the paper's cut at 1,000 K. On 2026-10-20 the author approved the continuum held at 296 K, the lab's reading of the paper's model, and 3% for the check on the radiative–convective tool's columns; the steam optics take HITEMP's lines with that hold, `column_check.py` makes the check, and `comparison.acceptance` applies the acceptance check. After the results on HITEMP's lines the author decided that the escape row passes on its bracket widened by the radiation's tolerance for the curves that carry the radiation, a value outside it by less than its reading uncertainty agreeing. On HITEMP's lines the check passes the instellation (worst 1.62%), the distances (0.86%) and the escape (one value outside, by 0.15% against a reading uncertainty of 2.6%), and fails on Figure 2's emitting factor, 2.09% above the paper's at 598 K. HITEMP's lines with the held continuum move the outgoing longwave at 2.3 m/s² by 0.04% and the factors by up to 0.12%, and the paper's 5,000-point spectral grid moves Figure 2's emitting factor by under 0.0004. The check on the column tool's columns passes, HITEMP within 0.23% of HITRAN, on columns rebuilt to the validation's description, 1.1 to 4.0% from the recorded values. On 13 December 2026 the [paired pressure and profile checks](steam_boundary.md) put the peak excess emitting area at 2.0910% for a top at 0.01 Pa and 2.0905% at 1 Pa. The largest change in outgoing infrared flux from switching water line lists on PyRADS profiles was 0.246%. The ideal gas baseline remains outside tolerance for emission. The [saturated vapour density experiment](steam_density.md) reduced the largest area error to 0.95% and met all four criteria with the existing escape allowances. At 2.3 m/s² the ocean at one astronomical unit was still about 9 K cooler than the published curve. Stage 10 examines which escape rates are physically possible. |
-| 10. Escape and the upper air for any world | Terluna's thermal column (`atmosphere/thermal_column.py`), its exobase and escape model (`atmosphere/middle_atmosphere/escape.py`), its tracing of the heat that filtered light leaves along slant paths (`atmosphere/middle_atmosphere/limb_heat.py`, with `fetch_limb_inputs.py` and `limb_inputs.json`) and its loss response (`atmosphere/loss_response/`), with any missing dependencies, brought into `python/` byte for byte under their Terluna paths and generalised for any body and star, as stage 2 generalised the geography tools; a star's X-ray and extreme-ultraviolet spectrum and its history, by pin; for steam, stage 9's wind heated by that light and cooling as it rises | On the Open Moon the generalised tools give Terluna's recorded exobase temperatures and losses within stated tolerances, each difference with its cause; on a steam world at the paper's settings, the escape equals stage 9's isothermal wind | The [escape review](steam_escape.md) of 13 December 2026 identified the lunar comparison cases and calculated the energy needed to lift steam. The [first wind test](steam_wind.md) measured the heating required at prescribed loss rates above three saturated columns. The [molecular study](steam_molecules.md) compares collision lengths and ultraviolet losses along the prescribed winds. In the fitted flows, [ultraviolet heating](steam_heating.md) after the primary reactions falls well below [infrared cooling](steam_cooling.md) by molecular water. The [hydrogen study](steam_hydrogen.md) compares the supply of dissociating photons and the onset of oxygen drag with the rate needed to consume the ocean in a billion years. The [reflection calculation](steam_reflection.md) gives 5.6% planetary reflection at 310 K and 18.8% at 440 K for clear steam under the solar reference spectrum with free scattering in the short ultraviolet band. Tracing [rays through spherical steam layers](steam_shell.md) with local gravity gives positive net heating at 17 tested temperatures from 275 to 600 K under the solar spectrum at one astronomical unit with zero escape cooling. The smallest mean surplus is 3.90 W/m² at 480 K. In the [cloud comparison](steam_clouds.md), a 275.2 K liquid layer with 10 µm effective radius and 50 g/m² gives balances near 298, 320 and 333 K for 50%, 45% and 40% cover respectively. Cold ice above the droplets can offset their cooling. With [growth and settling](steam_growth.md) in two fixed layers, enough ice persists through the afternoon to reduce daily cooling from 115.9 to 47.6 W/m² in one 24-hour cycle at 310 K. Particle production and the duration of daylight can change the sign of net heating. With [vertical water transport](steam_transport.md), high ice persists under a range of precipitation sizes. At 310 K with complete coverage and a precipitation radius of 0.5 mm the planet loses 13.4 W/m² with collection switched off and gains 7.0 W/m² when precipitation collects 10% of the particles in its geometric path. For this rain size, [collision estimates](steam_capture.md) favour gross collection above 10%. The net removal depends on how much water returns to the cloud as small fragments. The [waterworld synthesis](waterworld_limits.md) identifies escape near freezing at 1.5 m/s² as the first test for the minimum mass. Predicting the sunlit coverage and overlap of the layers and calculating escape with variable temperature and composition remain open. They require stage 1 and, for steam, stage 9. |
+| 10. Escape and the upper air for any world | Terluna's thermal column (`atmosphere/thermal_column.py`), its exobase and escape model (`atmosphere/middle_atmosphere/escape.py`), its tracing of the heat that filtered light leaves along slant paths (`atmosphere/middle_atmosphere/limb_heat.py`, with `fetch_limb_inputs.py` and `limb_inputs.json`) and its loss response (`atmosphere/loss_response/`), with any missing dependencies, brought into `python/` byte for byte under their Terluna paths and generalised for any body and star, as stage 2 generalised the geography tools; a star's X-ray and extreme-ultraviolet spectrum and its history, by pin; for steam, stage 9's wind heated by that light and cooling as it rises | On the Open Moon the generalised tools give Terluna's recorded exobase temperatures and losses within stated tolerances, each difference with its cause; on a steam world at the paper's settings, the escape equals stage 9's isothermal wind | The [escape review](steam_escape.md) of 13 December 2026 identified the lunar comparison cases and calculated the energy needed to lift steam. The [first wind test](steam_wind.md) measured the heating required at prescribed loss rates above three saturated columns. The [molecular study](steam_molecules.md) compares collision lengths and ultraviolet losses along the prescribed winds. In the fitted flows, [ultraviolet heating](steam_heating.md) after the primary reactions falls well below [infrared cooling](steam_cooling.md) by molecular water. The [hydrogen study](steam_hydrogen.md) compares the supply of dissociating photons and the onset of oxygen drag with the rate needed to consume the ocean in a billion years. The [reflection calculation](steam_reflection.md) gives 5.6% planetary reflection at 310 K and 18.8% at 440 K for clear steam under the solar reference spectrum with free scattering in the short ultraviolet band. Tracing [rays through spherical steam layers](steam_shell.md) with local gravity gives positive net heating at 17 tested temperatures from 275 to 600 K under the solar spectrum at one astronomical unit with zero escape cooling. The smallest mean surplus is 3.90 W/m² at 480 K. In the [cloud comparison](steam_clouds.md), a 275.2 K liquid layer with 10 µm effective radius and 50 g/m² gives balances near 298, 320 and 333 K for 50%, 45% and 40% cover respectively. Cold ice above the droplets can offset their cooling. With [growth and settling](steam_growth.md) in two fixed layers, enough ice persists through the afternoon to reduce daily cooling from 115.9 to 47.6 W/m² in one 24-hour cycle at 310 K. Particle production and the duration of daylight can change the sign of net heating. With [vertical water transport](steam_transport.md), high ice persists under a range of precipitation sizes. At 310 K with complete coverage and a precipitation radius of 0.5 mm the planet loses 13.4 W/m² with collection switched off and gains 7.0 W/m² when precipitation collects 10% of the particles in its geometric path. For this rain size, [collision estimates](steam_capture.md) favour gross collection above 10%. The net removal depends on how much water returns to the cloud as small fragments. The [waterworld synthesis](waterworld_limits.md) identifies escape near freezing as the first test for the minimum mass. In [prescribed steam winds](steam_freezing.md) over a 275 K ocean at 1.5 m/s², ultraviolet heating supplies 20–38% of the energy required up to the radius where half the expansion work is complete. In the [infrared comparison](steam_heat_balance.md), net cooling in the water bending band alone is 50–86 W/m² for these winds. In the [cold saturated column](steam_cold_hydrogen.md), two published water spectra give 18–19% of the hydrogen needed to consume the water in a billion years if both atoms escape per primary reaction. A [mixed wind](steam_mixed_escape.md) starting at 1 Pa with full delivery of fragments from below lacks about 4 W/m² with a 213 K lower boundary. In the [size comparison](steam_size.md), transmission through saturated steam leaves a shortfall of 1.89 W/m² on this world. At 275 K the radius where heat first falls short in the tested flows depends on fragment delivery and ranges from about 2,500 to 2,700 km. At 275 K [oxygen dissolution](steam_oxygen.md) accounts for 30.5–36.9% of the free oxygen if circulation mixes the entire liquid ocean, falling to 0.79–1.62% if mixing reaches only 10 km. Predicting the sunlit coverage and overlap of the layers and calculating escape with variable temperature and composition remain open. They require stage 1 and, for steam, stage 9. |
 | 11. The waterworld survey | Maps in one dimension for each star: the steam worlds under the lab's physics, each change from the paper's simplifications measured alone; Gaean air over the same bodies, with its cold trap, its water's loss and the losses of its nitrogen and oxygen; the four diagnostics mapped apart; and the anchors chosen from the maps (waterworlds.md, "The work, in order") | Each map records the inputs and evidence state of its points, and each boundary its diagnostic and horizon; at the paper's settings the steam maps give stage 9's; the anchors are recorded with the reasons for their choice | To start, after stages 9 and 10 |
 | 12. The anchors in three dimensions | Each anchor's world and scenario files and its study; ExoPlaSim's runs in Gaean air, all ocean, locked to AD Leonis or turning around the Sun, each with its fixpoint, on the level set and convection scheme chosen under "The GCM's convection, boundary layer and levels" below; CM1 cases over the open ocean at one or two anchors, under a star fixed in the sky where the world is locked, through a planned CM1 patch with an identity default; SWAN's adapter, for the patched build in `models/swan/`, and its runs over the global ocean at one or two anchors, forced by their winds | Each run passes its registry and envelope checks before it starts, and its post-run check is recorded with it; each anchor's global means and profiles are compared with the survey's column at the same point, each difference with its cause. Before the anchors' wave runs, SWAN's adapter writes the inputs of a lunar sea of Terluna's and its run gives Terluna's recorded sea states within stated tolerances, each difference with its cause | To start, after stages 8 and 11 |
 | 13. Protection where it is needed | For each anchor whose Gaean air lasts less than the horizon, the least attenuation of the star's ultraviolet and the least shelter from its wind that keep the air, from stage 10's tools; then the shield's design for a planet alone with its star, near the star–planet L1 point | The protected air lasts the horizon in stage 10's tools, and the shield's design is checked for its station against the star's gravity and light, its size and its optics | Follows stages 11 and 12, where their findings call for it |
@@ -195,6 +199,50 @@ studies (Terluna's `research/decisions.md` at `03da9585`, line 846). [gap_series
 Earth, an all-ocean twin of the Moon and the Moon that separate the gap's causes, Earth first; `PLAN.md` step 4
 revises this section with the ports.
 
+## Methane forcing and water vapour feedback
+
+On [64 Open Moon night profiles](open_moon_vapour.md), a 15% rise in
+water vapour at fixed temperatures and cloud properties reduced emission
+to space by 1.50 W/m² in the cooler sample and 2.78 W/m² in the warmer
+sample. Overlapping absorption weakened methane's own contribution by
+0.18 and 0.26 W/m² respectively. In 16 profiles tested at intermediate
+humidities, each equal addition of water had a smaller effect.
+
+In a [separate comparison on Terluna weather](open_moon_trace_gases.md),
+the year 29 absorption table overestimated heat retention by methane
+and nitrous oxide together by 2.84 W/m² across 320 profiles from
+years 110–129 with clouds reconstructed. The mean global gain of
+3.75 W/m² would fall to 0.91 W/m² at unchanged weather.
+
+In [two lab continuations](open_moon_deep_trial.md) from year 129,
+gas absorption varied with local weather. Over five years the Moon
+gained 2.39 W/m² with the original ocean and 2.70 W/m² when the
+water below 243 m began 1 K warmer on average. In the warmer trial the
+deep layers gained less heat, while the upper layers gained more.
+The seas as a whole continued to take up about 6 W/m² of water area
+in both runs.
+
+With the original ocean, the [20-year control](open_moon_control_window.md)
+averaged 295.73 K at the surface and gained 2.13 W/m² globally.
+The seas gained 5.43 W/m² of water area, including 4.65 W/m² below
+243 m. Both storage rates exceeded the 1 W/m² limit, leaving the
+equilibrium temperature unresolved.
+
+The [remaining comparisons](methane_water_vapour.md) include the Earth
+control, separate changes in gravity and pressure, and the causes of
+the table error. Paired climate runs would measure how much extra
+vapour methane warming produces and how strongly the vapour amplifies
+that warming.
+
+## Nitrogen over an ocean
+
+The [proposed first profiles](waterworld_nitrogen.md) for stage 11
+compare steam with nitrogen and water vapour on a world of radius
+2,714 km. Measure the water fraction at the cold trap and at the
+1 Pa level used in the steam escape study. Compare heat balance
+under matched radiation and surface conditions before adding
+oxygen. The survey mixture remains open.
+
 ## Ocean comparisons
 
 The [guide to ocean models](ocean_models.md) uses the Open Moon to compare the daily temperature
@@ -203,6 +251,64 @@ completed on 13 December 2026 measured the first response to circulation. Furthe
 Open Moon's regional climate and equilibrium belongs to Terluna. The lab retains the paired tests
 for evaluating ocean models on other worlds and resumes the [atmospheric comparison](gap_series.md#51-ocean-models-and-the-atmospheric-comparison)
 on Earth.
+
+The 15 December [waterworld ocean comparisons](waterworld_rotation.md)
+vary the solar day from 12 hours to 29.5 days and include steady
+light, with flow speed independent of the period. They also estimate
+how the surface current responds to spin at fixed wind stress and
+how much water must circulate to transport oxygen to the ice.
+Three questions guide the [next tests](waterworld_rotation.md#how-to-distinguish-the-circulation-patterns).
+
+1. How much heat crosses the high-pressure ice under different
+   cooling histories and tidal forcing?
+2. How do spin and daylight separately affect clouds, winds and
+   surface heat exchange, and how do they act together on the
+   rotating and synchronously locked worlds?
+3. How much water do the resulting currents bring through the
+   upper few kilometres into contact with air, and how much
+   oxygen reaches the ice?
+
+For [water moons of giant planets](waterworld_moons.md), the
+[first full-depth tidal experiment](waterworld_tides.md)
+compared the changing tide with its mean over 128 seven-day
+orbits around a Jupiter analogue at one astronomical unit.
+The mechanical response alone produced little oxygen exchange
+between layers at fixed background mixing. The [surface exchange
+comparison](wave_exchange.md) separates gas transfer from the
+depth of mixing. The [upper-ocean wave experiments](wave_mixing.md)
+measure heat and oxygen transport under paired wind and buoyancy
+forcing. Check how shear and breaking share the available power
+before applying these results to circulation. Compare the two tidal
+histories with that forcing, keeping eclipses as a separate variable.
+Vary where tidal energy dissipates before applying the results
+to a four-day orbit, a companion or an ice giant.
+
+The stage 12 comparisons in nitrogen–oxygen air remain separate.
+
+## Wave energy across gravities
+
+The [surface energy comparison](wave_energy.md) applies to the
+Open Moon, water moons and higher-gravity worlds. Compare
+geometrically similar waves first, then vary gravity at fixed
+physical fetch and duration. Check breaking power across spectral
+ranges and measure the transfer to currents, turbulence, spray
+and bubbles separately. The signed ocean boundary flux and
+energy added by numerical limits are needed before comparing
+the cost of mixing with the available power. The study uses
+archived spectra and analytical balances.
+
+The [breaking estimates](breaking_waves.md) and [wave experiments](wave_mixing.md)
+compare Earth measurements, waves grown over 100 km and ocean
+columns under sustained and fading waves. Under steady winds
+of 5 and 10 m/s, daily stirring extended through 4.5 and 12.9 m
+in the median case on the water moon. Oxygen below 100 m after
+896 days depended on how strongly stratification limited shear
+mixing. Resolve this dependence by measuring work and vertical
+transport in the ocean turbulence scheme with the same surface
+forcing. Check gas production against coincident measurements
+of breaking area, bubble residence and spray. Determine the
+minimum crest speed for trapping gas and the range of bubble
+sizes that produce jets before prescribing a flux in a global model.
 
 ## Order and cost
 

@@ -1,0 +1,722 @@
+{
+ "title": "Energy transfer from waves to the ocean across gravities",
+ "date": "2026-12-15",
+ "archive": "wave_energy_20261215_X9BBAgNR",
+ "scope": "Saved output, analytical changes of scale, and illustrative accounting checks. No simulations. Proposed measurements only.",
+ "conventions": "Acceleration in m/s². Water area. The four provisional reservoirs for current, turbulence, bubbles and drops receive wave energy. Fractions from zero to one. All rates stated per area.",
+ "inputs": {
+  "lab_parent": "a50398f7b24b1e4fad802cd4deaaef8cc1e35c6c",
+  "tracked_files_sha256": {
+   "lab/validation/wave_exchange.json": "676287f2c9bc2b083204e340810562669959b236fa97beef22ada29f71fb7d27",
+   "lab/validation/waterworld_tides.json": "71df26c7ac379daeb274cbc093cdec433c755277a9cb828361f35edcc5d7160c",
+   "models/swan/patches/01-agrow-knee.patch": "ff8fb8f23ed47b2786e0b8c7824438bb604d2c9be62c835a273f857ee6c5d99d",
+   "lab/worldlab/seas.py": "ba584beb26e797eb19f3eb3ddbbb8dc94edcbbbe2a896e2c526540f7d97d9df5",
+   "models/mitgcm/sea_exchange.F": "a70115506f0918a4438a93a8c135f60a1e7eaad1e3133333efb159ac0d70e0c6",
+   "models/mitgcm/wind.patch": "fe4e59e1bd79e9b63cf89208c8e1918efd7eb4e8d3e9313cf3267af783e1df5d",
+   "models/mitgcm/build.sh": "6024126db527315735a8fa2c7f6648e8598a0754b4a33182321626e6cc01c4e3",
+   "models/pins.sha256": "e5b0f741c579adea83522a1ea94176ae31feeaa7ab865c26f8e25432d0ada9d6"
+  },
+  "archives_sha256": {
+   "wave_exchange_20261215_GJGkb1Q8": {
+    "wave_exchange.json": "676287f2c9bc2b083204e340810562669959b236fa97beef22ada29f71fb7d27",
+    "spectra.npz": "b5f9c5e74ec0b952324cabc0b11d3aedff6454ee61f88b6969db64c69fad028e",
+    "diagnosis.npz": "d7cd39e8682d4c7911d82547e9eb3d97ed6dc3da181e1093ce03b0035993e3e9",
+    "ocean_inputs.tar.gz": "ea30c5b16ed49f30cc15175937e4119c1b1c8dd6f3f347174666b2646fdd432c",
+    "whitecap.py": "1aa3a27d072383883568a7412b461822829fc4c8157a30f84ff9fc466c8d565e",
+    "ocean.py": "16055dc8dfcfbf70d8a2dfe0caccc9239a3088389aa8d8112cd6d74bf3dd3920"
+   },
+   "waterworld_tides_20261215_KkuFgH7o": {
+    "column.json": "a100e238d42498120b24e137212516f8f314eb43add56937113fd9da152d268e",
+    "profiles.py": "4ba827169ed6d0d8048d8a79f82eb0311eba21268fa298d69d1d845be1fc8f8e",
+    "power.py": "5ba980f020b5591166b9af81692b769db86367ceda054f5eae9802388ad48143",
+    "tide.py": "8e056dbfd725e028468b1422bed4690afadfccb8746885ad5084756ec4e6333b"
+   }
+  },
+  "upstream_sha256": {
+   "upstream/MITgcm-fef697a5-seas.tar.gz": "521201589e3ef5da364314909f537e93cd1ecc505e7a9baa57c8599c2de0620a"
+  },
+  "ocean_package_sha256": {
+   "ggl90_calc.F": "6095107ad863274ac25ba018d0043672b70b95449d2e7a98e19aff4e792905dc",
+   "ggl90_diagnostics_init.F": "232357ca496771da3435d0c3d2de3dda60a84f9877feba978a57fd05082f8ead",
+   "ggl90_readparms.F": "7e20a171c96324cded12c41c67a2d5d0b0da4decdc32ac596591fcbc76d1bf44"
+  }
+ },
+ "figure_sha256": "62fd7df335d7ade8b6db190e666197a67eb3160d6889fdf268791ca84c7c0b89",
+ "scripts_sha256": {
+  "sources.py": "d2459fcbaa8dd4e0e067ad18b13ec775fd142e602c83384caba5f231039b7485",
+  "boundary.py": "8d2557a89c1b7e917b2aab1f60eb0fe204e9039d96ce54e657f69db7b7d42d1b",
+  "spectra.py": "87cc68df375a031baf337c2e46bce6af42273e7e46b054b26394a6485f866088",
+  "costs.py": "4c8324d599bbf8181d5a4f16ce9f808cca6335c719c99ac91e58eb48d0ba5be4",
+  "balances.py": "8acc2faa5f21cbfcabdb64869aa155f33ff4977cb1e82f2512bdf11c7b9d4936",
+  "draw.py": "8882c26b3faa694df8cc0a36ad5d1acfac0983b8bc79c4334241e93586fbff56",
+  "record.py": "108d812f201704d3587f372ea9fd966839101ae69c4f6895d8955c848fea0fa1"
+ },
+ "versions": {
+  "python": "3.13.7",
+  "numpy": "2.3.3"
+ },
+ "spectra": {
+  "scope": "Algebraic similarity of the stored 1888 by 49 frequency bins at constant speed and water density 1025 kg/m3. Depth, time and length vary inversely with g. No change in model coefficients. Fractions refer to summed original bin contributions with the full moments. No cropped spectrum was rerun.",
+  "samples": 1888,
+  "lunar_Hz": [
+   0.00496872696556,
+   0.496872696556
+  ],
+  "earth_Hz": [
+   0.03,
+   3.0
+  ],
+  "tension_N_m": 0.072,
+  "variance_quantiles_10_50_90_Hz": [
+   0.04968726965559999,
+   0.06625903899142097,
+   0.11782708476741006
+  ],
+  "power_quantiles_10_50_90_Hz": [
+   0.08027465837225659,
+   0.17294650872764794,
+   0.3075472155084932
+  ],
+  "rows": [
+   {
+    "g": 1.5,
+    "ratio": 0.9235208515592191,
+    "hz": [
+     0.004588722958399226,
+     0.4588722958399226
+    ],
+    "all_mW_m2": 14.327864611501845,
+    "retained_lunar_band": {
+     "bins": 48,
+     "variance": 1.0000000000000002,
+     "loss": 1.0
+    },
+    "retained_earth_band": {
+     "bins": 29,
+     "variance": 0.999458536746425,
+     "loss": 0.999994013141961
+    },
+    "peak_surface_tension_to_gravity_at_last_bin": 0.0014382079335006764,
+    "energy_ratio": 1.0828125843738818,
+    "max_error_power": 1.486917199223018e-12,
+    "max_error_variance": 6.771190291910324e-15
+   },
+   {
+    "g": 1.6242188765608128,
+    "ratio": 1.0,
+    "hz": [
+     0.00496872696556,
+     0.496872696556
+    ],
+    "all_mW_m2": 14.327864611501841,
+    "retained_lunar_band": {
+     "bins": 49,
+     "variance": 1.0000000000000002,
+     "loss": 0.9999999999999999
+    },
+    "retained_earth_band": {
+     "bins": 30,
+     "variance": 0.999912296167443,
+     "loss": 0.9999993830800561
+    },
+    "peak_surface_tension_to_gravity_at_last_bin": 0.0015573096493408773,
+    "energy_ratio": 1.0000000000000062,
+    "max_error_power": 1.4858872884449887e-12,
+    "max_error_variance": 6.435527441238672e-15
+   },
+   {
+    "g": 3.7,
+    "ratio": 2.2780181005127407,
+    "hz": [
+     0.011318849964051424,
+     1.1318849964051425
+    ],
+    "all_mW_m2": 14.327864611501834,
+    "retained_lunar_band": {
+     "bins": 40,
+     "variance": 0.9910958553294821,
+     "loss": 0.6938257805196827
+    },
+    "retained_earth_band": {
+     "bins": 38,
+     "variance": 0.9999999999999999,
+     "loss": 1.0
+    },
+    "peak_surface_tension_to_gravity_at_last_bin": 0.003547579569301667,
+    "energy_ratio": 0.43897807474616835,
+    "max_error_power": 1.488059284244462e-12,
+    "max_error_variance": 6.718133585100875e-15
+   },
+   {
+    "g": 9.80665,
+    "ratio": 6.037763839295477,
+    "hz": [
+     0.029999999999990506,
+     2.999999999999051
+    ],
+    "all_mW_m2": 14.327864611501834,
+    "retained_lunar_band": {
+     "bins": 30,
+     "variance": 0.7327685043152848,
+     "loss": 0.1321904115012122
+    },
+    "retained_earth_band": {
+     "bins": 49,
+     "variance": 1.0,
+     "loss": 1.0000000000000002
+    },
+    "peak_surface_tension_to_gravity_at_last_bin": 0.009402667887376268,
+    "energy_ratio": 0.1656242321853868,
+    "max_error_power": 1.4884975668739636e-12,
+    "max_error_variance": 6.628293013161244e-15
+   },
+   {
+    "g": 19.6133,
+    "ratio": 12.075527678590953,
+    "hz": [
+     0.05999999999998101,
+     5.999999999998102
+    ],
+    "all_mW_m2": 14.327864611501834,
+    "retained_lunar_band": {
+     "bins": 23,
+     "variance": 0.04137025280806043,
+     "loss": 0.0016353106712275946
+    },
+    "retained_earth_band": {
+     "bins": 41,
+     "variance": 0.994277614112128,
+     "loss": 0.7548046400015823
+    },
+    "peak_surface_tension_to_gravity_at_last_bin": 0.018805335774752536,
+    "energy_ratio": 0.0828121160926934,
+    "max_error_power": 1.4879256803127335e-12,
+    "max_error_variance": 6.628293013161244e-15
+   }
+  ],
+  "physical_strip_energy_over_period_ratios": [
+   0.7274446456131455,
+   0.6936508004744918,
+   0.6223924241687817
+  ]
+ },
+ "costs": {
+  "surface": {
+   "oxygen_Pa": 8000.0,
+   "water_kg_m3": 999.8874061198488,
+   "gas_volume_m3_m2_s": 1.4716709911762674e-08,
+   "equivalent_g_m2": 127.54940108134635,
+   "days": 896.0,
+   "equivalent_L_m2_day": 1.271523736376295,
+   "tension_N_m": 0.072,
+   "droplet_radius_m": 5e-05,
+   "interfacial_energy_J_kg": 4.320486460334709,
+   "latent_J_kg": 2500000.0,
+   "target_evaporation_kg_m2_s": 4e-07,
+   "evaporation_latent_W_m2": 1.0,
+   "lift_m": 1.0,
+   "mixing_depth_m": 13.093841370066762
+  },
+  "scope": "Isothermal oxygen and saturated vapour at 275 K. All gas reaches depth before dissolution. Spray counts new area and gravitational work. Stable fresh column gradients in geometric metres fixed at all g. Mixing work uses the finest archived profile. All temperatures in K.",
+  "archived_100m_shell_work_W_m2": 4.787237840225237e-07,
+  "profile_at_1p5_by_refinement": {
+   "1": [
+    {
+     "h_m": 1.0,
+     "one_time_J_m2": 0.00015770766581795216,
+     "independent_J_m2": 0.00015770766581795214,
+     "ongoing_at_original_gradient_uW_m2": 0.018924919898154258
+    },
+    {
+     "h_m": 5.0,
+     "one_time_J_m2": 0.01971345822724402,
+     "independent_J_m2": 0.019713458227244015,
+     "ongoing_at_original_gradient_uW_m2": 0.0946245994907713
+    },
+    {
+     "h_m": 13.093841370066762,
+     "one_time_J_m2": 0.29278003988330903,
+     "independent_J_m2": 0.2927800398833091,
+     "ongoing_at_original_gradient_uW_m2": 0.20249585938443676
+    },
+    {
+     "h_m": 20.0,
+     "one_time_J_m2": 0.896285163589283,
+     "independent_J_m2": 0.8962851635892832,
+     "ongoing_at_original_gradient_uW_m2": 0.2763200423697754
+    },
+    {
+     "h_m": 40.0,
+     "one_time_J_m2": 4.937246812820462,
+     "independent_J_m2": 4.93724681282046,
+     "ongoing_at_original_gradient_uW_m2": 0.3904773079375446
+    },
+    {
+     "h_m": 100.0,
+     "one_time_J_m2": 31.450817491606387,
+     "independent_J_m2": 31.4508174916064,
+     "ongoing_at_original_gradient_uW_m2": 0.4787008264685256
+    }
+   ],
+   "2": [
+    {
+     "h_m": 1.0,
+     "one_time_J_m2": 0.0001670646616787508,
+     "independent_J_m2": 0.00016706466167875077,
+     "ongoing_at_original_gradient_uW_m2": 0.020047759401450094
+    },
+    {
+     "h_m": 5.0,
+     "one_time_J_m2": 0.019713597676584982,
+     "independent_J_m2": 0.019713597676584985,
+     "ongoing_at_original_gradient_uW_m2": 0.09462526884760793
+    },
+    {
+     "h_m": 13.093841370066762,
+     "one_time_J_m2": 0.2936188568297995,
+     "independent_J_m2": 0.29361885682979944,
+     "ongoing_at_original_gradient_uW_m2": 0.20619975652612207
+    },
+    {
+     "h_m": 20.0,
+     "one_time_J_m2": 0.9046368555265972,
+     "independent_J_m2": 0.9046368555265969,
+     "ongoing_at_original_gradient_uW_m2": 0.27632493787052687
+    },
+    {
+     "h_m": 40.0,
+     "one_time_J_m2": 4.929841556587,
+     "independent_J_m2": 4.929841556587,
+     "ongoing_at_original_gradient_uW_m2": 0.3904869154297331
+    },
+    {
+     "h_m": 100.0,
+     "one_time_J_m2": 31.312352068555604,
+     "independent_J_m2": 31.312352068555583,
+     "ongoing_at_original_gradient_uW_m2": 0.4787299115923816
+    }
+   ],
+   "3": [
+    {
+     "h_m": 1.0,
+     "one_time_J_m2": 0.00017036483197614417,
+     "independent_J_m2": 0.00017036483197614414,
+     "ongoing_at_original_gradient_uW_m2": 0.020443779837137303
+    },
+    {
+     "h_m": 5.0,
+     "one_time_J_m2": 0.01970366372729713,
+     "independent_J_m2": 0.01970366372729712,
+     "ongoing_at_original_gradient_uW_m2": 0.09462539242235837
+    },
+    {
+     "h_m": 13.093841370066762,
+     "one_time_J_m2": 0.29434249962266823,
+     "independent_J_m2": 0.294342499622668,
+     "ongoing_at_original_gradient_uW_m2": 0.2075728234689175
+    },
+    {
+     "h_m": 20.0,
+     "one_time_J_m2": 0.9060130091032508,
+     "independent_J_m2": 0.9060130091032501,
+     "ongoing_at_original_gradient_uW_m2": 0.2763258455007645
+    },
+    {
+     "h_m": 40.0,
+     "one_time_J_m2": 4.9281390660231255,
+     "independent_J_m2": 4.928139066023125,
+     "ongoing_at_original_gradient_uW_m2": 0.3904886971827182
+    },
+    {
+     "h_m": 100.0,
+     "one_time_J_m2": 31.28497819987596,
+     "independent_J_m2": 31.28497819987595,
+     "ongoing_at_original_gradient_uW_m2": 0.4787353183650112
+    }
+   ]
+  },
+  "rows": [
+   {
+    "g": 1.5,
+    "matched_pressure_depth_m": 5.0,
+    "at_matched_pressure_uW_m2": 77.86246238159188,
+    "hydrostatic_5m_Pa": 7499.155545898866,
+    "bubble_at_5m_uW_m2": 77.86246238159188,
+    "bubble_at_1m_uW_m2": 20.230469949884192,
+    "bubble_5m_10pct_retained_uW_m2": 778.6246238159189,
+    "bubble_5m_100pct_decimal_uW_m2": 77.86246238159188,
+    "drop_1m_full_evap_uW_m2": 2.3281945841338834,
+    "drop_1m_10pct_evap_uW_m2": 23.281945841338835,
+    "minimum_ballistic_speed_m_s": 1.7320508075688772,
+    "capillary_length_mm": 6.928593299857491,
+    "mix_once_J_m2": 0.29434249962266823,
+    "mix_once_at_one_uW_hours": 81.76180545074118,
+    "same_density_slope_max_depth_ratio_linear": 1.0
+   },
+   {
+    "g": 1.6242188765608128,
+    "matched_pressure_depth_m": 4.617604257796096,
+    "at_matched_pressure_uW_m2": 77.86246238159188,
+    "hydrostatic_5m_Pa": 8120.17999727643,
+    "bubble_at_5m_uW_m2": 82.48779027518582,
+    "bubble_at_1m_uW_m2": 21.75979498132628,
+    "bubble_5m_10pct_retained_uW_m2": 824.8779027518581,
+    "bubble_5m_100pct_decimal_uW_m2": 82.48779027518583,
+    "drop_1m_full_evap_uW_m2": 2.3778821347582086,
+    "drop_1m_10pct_evap_uW_m2": 23.778821347582088,
+    "minimum_ballistic_speed_m_s": 1.8023422963248756,
+    "capillary_length_mm": 6.658377626050748,
+    "mix_once_J_m2": 0.31871776270748775,
+    "mix_once_at_one_uW_hours": 88.53271186319104,
+    "same_density_slope_max_depth_ratio_linear": 0.9738279500657282
+   },
+   {
+    "g": 3.7,
+    "matched_pressure_depth_m": 2.0270270270270268,
+    "at_matched_pressure_uW_m2": 77.86246238159188,
+    "hydrostatic_5m_Pa": 18497.917013217204,
+    "bubble_at_5m_uW_m2": 141.0007487990131,
+    "bubble_at_1m_uW_m2": 44.75194814526848,
+    "bubble_5m_10pct_retained_uW_m2": 1410.0074879901313,
+    "bubble_5m_100pct_decimal_uW_m2": 141.0007487990131,
+    "drop_1m_full_evap_uW_m2": 3.2081945841338837,
+    "drop_1m_10pct_evap_uW_m2": 32.081945841338836,
+    "minimum_ballistic_speed_m_s": 2.7202941017470885,
+    "capillary_length_mm": 4.411536095537293,
+    "mix_once_J_m2": 0.7260448324025818,
+    "mix_once_at_one_uW_hours": 201.67912011182827,
+    "same_density_slope_max_depth_ratio_linear": 0.7401104080486967
+   },
+   {
+    "g": 9.80665,
+    "matched_pressure_depth_m": 0.7647871597334462,
+    "at_matched_pressure_uW_m2": 77.8624623815919,
+    "hydrostatic_5m_Pa": 49027.72915612608,
+    "bubble_at_5m_uW_m2": 231.24025849020902,
+    "bubble_at_1m_uW_m2": 94.19500002681542,
+    "bubble_5m_10pct_retained_uW_m2": 2312.40258490209,
+    "bubble_5m_100pct_decimal_uW_m2": 231.24025849020902,
+    "drop_1m_full_evap_uW_m2": 5.650854584133882,
+    "drop_1m_10pct_evap_uW_m2": 56.50854584133883,
+    "minimum_ballistic_speed_m_s": 4.428690551393267,
+    "capillary_length_mm": 2.709757089837551,
+    "mix_once_J_m2": 1.9243425826164262,
+    "mix_once_at_one_uW_hours": 534.5396062823406,
+    "same_density_slope_max_depth_ratio_linear": 0.5347985172497326
+   },
+   {
+    "g": 19.6133,
+    "matched_pressure_depth_m": 0.3823935798667231,
+    "at_matched_pressure_uW_m2": 77.8624623815919,
+    "hydrostatic_5m_Pa": 98055.45831225216,
+    "bubble_at_5m_uW_m2": 304.28512030181764,
+    "bubble_at_1m_uW_m2": 145.84565890812738,
+    "bubble_5m_10pct_retained_uW_m2": 3042.851203018177,
+    "bubble_5m_100pct_decimal_uW_m2": 304.28512030181764,
+    "drop_1m_full_evap_uW_m2": 9.573514584133882,
+    "drop_1m_10pct_evap_uW_m2": 95.73514584133882,
+    "minimum_ballistic_speed_m_s": 6.2631142413339385,
+    "capillary_length_mm": 1.916087613592457,
+    "mix_once_J_m2": 3.8486851652328524,
+    "mix_once_at_one_uW_hours": 1069.0792125646813,
+    "same_density_slope_max_depth_ratio_linear": 0.42446986443662943
+   }
+  ]
+ },
+ "boundary": {
+  "scope": "Water area including ice. First two kinetic energy levels at year-end, in J/kg. Fractions weighted by Gaussian cell area. Equal to the interior minimum does not identify a clipping increment.",
+  "rows": [
+   {
+    "case": "reference_walls",
+    "year": 61,
+    "hash": "7b8d7fe6311e4546e050ac821e912fc47a9f0abcc38acbb6bf3b3115939922d0",
+    "at_surface_min": 0.8014764170877828,
+    "at_interior_min": 0.2210023247034479,
+    "second_greater": 0.0,
+    "second_greater_conditional_surface_min": 0.0,
+    "equal": 0.0,
+    "wet_cells": 667,
+    "higher_cells": 0
+   },
+   {
+    "case": "reference_walls",
+    "year": 62,
+    "hash": "b2f8f1c32c5dec273b32bc41eb9fd2ae68d73c73eb0bc20f04ac8e6688ec0fc5",
+    "at_surface_min": 0.7105225935427456,
+    "at_interior_min": 0.20860889220280063,
+    "second_greater": 0.0,
+    "second_greater_conditional_surface_min": 0.0,
+    "equal": 0.0,
+    "wet_cells": 667,
+    "higher_cells": 0
+   },
+   {
+    "case": "reference_basin",
+    "year": 61,
+    "hash": "01b40d9a7cd74b85b185e1e68eaab2e798b736a847bffa24ff31a89696e9182f",
+    "at_surface_min": 0.8223447579525911,
+    "at_interior_min": 0.057251104982206494,
+    "second_greater": 0.038164564956073135,
+    "second_greater_conditional_surface_min": 0.012855681469036888,
+    "equal": 0.0,
+    "wet_cells": 667,
+    "higher_cells": 27
+   },
+   {
+    "case": "reference_basin",
+    "year": 62,
+    "hash": "fc4faa075cc62b295f63b67dc55249c1e2c73ed79b6676a3fe7449699447e81a",
+    "at_surface_min": 0.7136989282461286,
+    "at_interior_min": 0.03791278390664412,
+    "second_greater": 0.07790698952085805,
+    "second_greater_conditional_surface_min": 0.02731249353390347,
+    "equal": 0.0,
+    "wet_cells": 667,
+    "higher_cells": 48
+   },
+   {
+    "case": "ascent_walls",
+    "year": 61,
+    "hash": "9db0043040dc7bcea8da72457284806f0b1d896c630bd42fc543c9d62b109cb8",
+    "at_surface_min": 0.779255789967295,
+    "at_interior_min": 0.2320319834800415,
+    "second_greater": 0.0,
+    "second_greater_conditional_surface_min": 0.0,
+    "equal": 0.0,
+    "wet_cells": 667,
+    "higher_cells": 0
+   },
+   {
+    "case": "ascent_walls",
+    "year": 62,
+    "hash": "38277b154239fa59f08f89ba60ae7d24b47f5c6172b0f179e09609568b0eca62",
+    "at_surface_min": 0.743456196670258,
+    "at_interior_min": 0.239529570714553,
+    "second_greater": 0.0,
+    "second_greater_conditional_surface_min": 0.0,
+    "equal": 0.0,
+    "wet_cells": 667,
+    "higher_cells": 0
+   },
+   {
+    "case": "ascent_basin",
+    "year": 61,
+    "hash": "0595fa9d56c1ba8e2a94241303eb8f9c5630cd25e7d7fc35fe09c06f1b106143",
+    "at_surface_min": 0.8037846503682244,
+    "at_interior_min": 0.06114586361304465,
+    "second_greater": 0.057796975707647656,
+    "second_greater_conditional_surface_min": 0.02750172883048945,
+    "equal": 0.0,
+    "wet_cells": 667,
+    "higher_cells": 35
+   },
+   {
+    "case": "ascent_basin",
+    "year": 62,
+    "hash": "a8feaf1137344d54376cb57a6a448675c6983468eb873388acc0bf5b6c8c198f",
+    "at_surface_min": 0.7234559247368232,
+    "at_interior_min": 0.03616016046213916,
+    "second_greater": 0.08097119545314525,
+    "second_greater_conditional_surface_min": 0.02082405413386338,
+    "equal": 0.0,
+    "wet_cells": 667,
+    "higher_cells": 48
+   }
+  ]
+ },
+ "balances": {
+  "scope": "Illustrative checks. Mechanical transfers and storage rates in microwatts per square metre. Each edge lists label, source, destination, value. A trailing dot denotes an external reservoir. Residual is inputs less outputs less storage rate.",
+  "transfers": [
+   [
+    "wind",
+    "air.",
+    "wave",
+    1000
+   ],
+   [
+    "swell",
+    "sea.",
+    "wave",
+    200
+   ],
+   [
+    "bed",
+    "wave",
+    "bed.",
+    100
+   ],
+   [
+    "direct",
+    "air.",
+    "current",
+    120
+   ],
+   [
+    "break_current",
+    "wave",
+    "current",
+    50
+   ],
+   [
+    "break_turb",
+    "wave",
+    "turb",
+    450
+   ],
+   [
+    "break_gas",
+    "wave",
+    "gas",
+    100
+   ],
+   [
+    "break_drop",
+    "wave",
+    "drop",
+    50
+   ],
+   [
+    "break_heat",
+    "wave",
+    "heat.",
+    150
+   ],
+   [
+    "shear",
+    "current",
+    "turb",
+    60
+   ],
+   [
+    "ascent",
+    "gas",
+    "turb",
+    60
+   ],
+   [
+    "gas_loss",
+    "gas",
+    "heat.",
+    40
+   ],
+   [
+    "drop_return",
+    "drop",
+    "turb",
+    30
+   ],
+   [
+    "drop_loss",
+    "drop",
+    "heat.",
+    20
+   ],
+   [
+    "dissipation",
+    "turb",
+    "heat.",
+    400
+   ],
+   [
+    "buoyancy",
+    "turb",
+    "potential.",
+    80
+   ],
+   [
+    "export",
+    "turb",
+    "deep.",
+    70
+   ]
+  ],
+  "storage_rate": {
+   "wave": 300,
+   "current": 110,
+   "turb": 50,
+   "gas": 0,
+   "drop": 0
+  },
+  "residual": {
+   "wave": 0,
+   "current": 0,
+   "turb": 0,
+   "gas": 0,
+   "drop": 0
+  },
+  "double_count_wind_residual": {
+   "wave": 0,
+   "current": 0,
+   "turb": 450,
+   "gas": 0,
+   "drop": 0
+  },
+  "omitted_return_residual": {
+   "wave": 0,
+   "current": 0,
+   "turb": -60,
+   "gas": 60,
+   "drop": 0
+  },
+  "boundary": {
+   "parameters": "J/kg at two levels, water density 1000 kg/m³, 0.001 m²/s diffusivity, 4 m separation, 4.5 m wet dual cell, 1800 s exchange.",
+   "cases": [
+    {
+     "surface": 0.0001,
+     "before": 3e-05,
+     "after": 3e-05,
+     "implicit_W_m2": 1.7500000000000002e-05,
+     "post_W_m2": 1.7500000000000002e-05,
+     "minimum_source_W_m2": 0.0
+    },
+    {
+     "surface": 0.0001,
+     "before": 0.00014,
+     "after": 0.00014,
+     "implicit_W_m2": -9.999999999999996e-06,
+     "post_W_m2": -9.999999999999996e-06,
+     "minimum_source_W_m2": 0.0
+    },
+    {
+     "surface": 0.0001,
+     "before": -1e-06,
+     "after": 1e-07,
+     "implicit_W_m2": 2.525e-05,
+     "post_W_m2": 2.4975e-05,
+     "minimum_source_W_m2": 2.7500000000000004e-06
+    },
+    {
+     "surface": 0.0001,
+     "before": 0.0001,
+     "after": 0.0001,
+     "implicit_W_m2": 0.0,
+     "post_W_m2": 0.0,
+     "minimum_source_W_m2": 0.0
+    }
+   ]
+  },
+  "mass_heat": {
+   "units": "water and oxygen micrograms per m² per second. Heat mW/m² at 2.5 MJ/kg. Separate thermal example uses the same 2 micrograms of evaporation.",
+   "water": {
+    "launch": 10,
+    "return_liquid": -5,
+    "evaporated": -2,
+    "net_export": -2,
+    "storage_gain": -1
+   },
+   "oxygen": {
+    "entrained": 10,
+    "returned": -6,
+    "net_dissolved": -2,
+    "net_export": -1,
+    "storage_gain": -1
+   },
+   "heat": {
+    "from_air": 3.5,
+    "from_water": 1.8,
+    "latent": -5,
+    "sensible_storage_plus_export": -0.3
+   }
+  }
+ }
+}

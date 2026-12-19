@@ -1,0 +1,3648 @@
+{
+  "title": "Deep water warming in paired Open Moon continuations with local gas absorption",
+  "date": "2026-12-18",
+  "years": [
+    130,
+    134
+  ],
+  "time_seconds": {
+    "control": [
+      1797629651,
+      1797632167
+    ],
+    "warmer": [
+      1797629663,
+      1797632170
+    ],
+    "confirm": [
+      1797629929,
+      1797632265
+    ],
+    "tables": [
+      1797629109,
+      1797629630
+    ],
+    "calibrate": [
+      1797629631,
+      1797629633
+    ]
+  },
+  "units": {
+    "seconds_per_year": 30888000,
+    "elapsed": "Unix seconds at start and end of each process",
+    "air": "Annual or period means. Global fluxes in W/m2, incoming positive. Surface temperature ts in K, vapour prw in kg/m2, precipitation and evaporation in mm/day, cloud and ice fractions.",
+    "sea": "Heat storage in W/m2 per water area of the named region. Positive for warming. Temperatures are volume-weighted potential temperatures in C, measured at interval boundaries.",
+    "regions": "whole includes all seas, near is basin 125, south is basin 143, other contains the remaining seas.",
+    "depths": [
+      "0-63 m",
+      "63-243 m",
+      "below 243 m"
+    ],
+    "remaining_limit": "Maximum means for years 135 to 149 to keep the first twenty-year averages at or below +1 W/m2 in order of global net, all seas and below 243 m. Negative values require net cooling. Lower limits and trends are separate conditions.",
+    "cloud": "Sampled clear fluxes use the last step of each output interval, while all-sky fluxes are interval means. Cloud solar and thermal are all-sky minus sampled clear, positive for heat gain.",
+    "diagnostic": "Outgoing infrared and net without the gas increment use the same weather on each radiation step. They describe instantaneous fluxes only. Time averages of the trace pair in W/m2 follow the order in probes.",
+    "calibration": "Errors against recalculated paths in W/m2. Rows for clear then reconstructed cloudy skies. Columns for the top and surface. Old denotes the year 29 background.",
+    "gases": "Local trace gas correction relative to zero methane and zero nitrous oxide at fixed weather. Concentration in ppm of dry air. Emissions and uptake in million tonnes per simulated year.",
+    "matched": "Area-weighted means over rotating instantaneous columns, fixed year 29 background and local absorption at identical temperature, methane and cloud transmission. Excess is fixed minus local. Same pair of fluxes as probes.",
+    "probes": "Flux pairs ordered as reductions of outgoing infrared and increases in downward infrared at the surface in W/m2. Two sampled columns then the one with most limited path scores per branch year. Difference is approximation minus spectral result."
+  },
+  "earlier": {
+    "years": [
+      110,
+      129
+    ],
+    "means": {
+      "K": 294.65188039559837,
+      "net": 3.746198456315277,
+      "absorbed": 211.0663652433469,
+      "outgoing": 207.32016678703152,
+      "vapour": 160.4230318340163,
+      "cover": 0.5827271238740932,
+      "rain": 1.8622187983310006,
+      "clear_absorbed": 243.76924892261778,
+      "clear_outgoing": 222.34875108968268,
+      "cloud_solar": -32.70288367927094,
+      "cloud_thermal": 15.02858430265113,
+      "gas_increment": 12.595743487475172,
+      "deep": 5.743660028376682,
+      "ocean": 8.095097089371233
+    },
+    "gas_W_m2": [
+      12.595743487,
+      2.572049624
+    ],
+    "net_W_m2": 3.746198456,
+    "net_at_fixed_weather_W_m2": {
+      "mean": 0.907827368,
+      "design_se": 0.043902519,
+      "approx95": [
+        0.821778432,
+        0.993876305
+      ]
+    },
+    "ocean": {
+      "years": [
+        110,
+        129
+      ],
+      "depth_groups_m": [
+        "0-63",
+        "63-243",
+        "below 243"
+      ],
+      "units": "Mean temperatures at interval boundaries in C. Heat uptake and volume per square metre of water surface.",
+      "temperature_start": [
+        23.538570807,
+        21.400745326,
+        15.045387149
+      ],
+      "temperature_end": [
+        25.215379754,
+        22.778562864,
+        16.121631659
+      ],
+      "warming_K": [
+        1.676808947,
+        1.377817538,
+        1.07624451
+      ],
+      "storage_W_m2": [
+        0.7140147,
+        1.637422361,
+        5.743660028
+      ],
+      "volume_end_m": [
+        62.952816395,
+        175.680356746,
+        788.655470621
+      ],
+      "deep_share": 0.709523303,
+      "volume_mean_end_C": 17.817327522,
+      "deep_cost_GJ_m2_per_K": 3.296579867,
+      "deep_years_per_K_at_recorded_rate": 18.581684745,
+      "integration_seconds_20y": 4728.506069397,
+      "integration_seconds_100y": 24347.0594453,
+      "annual_hashes": {
+        "00170": {
+          "ocean": "4b6ca82b2c81a6e99e32294ad7d7ec07670801fbd6742347a9f60633d85bb18c",
+          "salt": "9b728941c1d559beab76be8df32afd6f422cd547e7556421b722a653749875c9"
+        },
+        "00171": {
+          "ocean": "7b24e1d3906998a447d458ee98c133a1f7c7abb63b8f7adad6be9eea1b2b2f5a",
+          "salt": "8c2d5a53bcb8eb4d781c90e77d071e74f011c4ac3650461726ccdfb04151cd9b"
+        },
+        "00172": {
+          "ocean": "5b3d2f9b2ca5c33f89314d441bb1ac95a410270486f4a97624a3d0652280fab5",
+          "salt": "5a9696259da4d2e527e8dde2c465e20f559f13af6e3216499a234d51a20cc5b8"
+        },
+        "00173": {
+          "ocean": "902e9db16dd8651fce914f6d51851d1ceb0912be1ecbdeacb9d15d35fb51d352",
+          "salt": "274b65fe5ac3d0dc49e4083f7f31635d42231a5a3587c69e42e28970ea6103d8"
+        },
+        "00174": {
+          "ocean": "92b0c4dd44218e71ddb9d9e5d1592ebf8ec2973db76b13100261b46902730bf6",
+          "salt": "b0363211a6dbaaf2c47a18c407c3e792375c2ddd6ae1389056845870cc9276f7"
+        },
+        "00175": {
+          "ocean": "8adce3c851968ef97931773a046d13c1b7e89756b60cd804fbd94fec0b8f904a",
+          "salt": "6e298baa75668192228006147b4956182a385dccedeb4492db047c919f933896"
+        },
+        "00176": {
+          "ocean": "c95be35ee425b834ac615f567633baab1bc812d202b24eec287ee369461f2838",
+          "salt": "d5975873827d6c295b94e872060547b4dfc7a14b342c8392bc8aed16686d17c2"
+        },
+        "00177": {
+          "ocean": "ce3236005ccea52b9f079f9bcd390556aa477326dc31798beb947c5169f79779",
+          "salt": "a378d806db0ced389471a72a2b05fd2c09a0a0c50f30c177b19a363494f7ae10"
+        },
+        "00178": {
+          "ocean": "c1d90c1c42f909cea3cea1c52b2e04b8e49774c71a42ab48da801fd45e8bf703",
+          "salt": "3162b5388101d592c3d9ee0fa7b1167a051c0bd1a64c01b644921207e24adf2d"
+        },
+        "00179": {
+          "ocean": "0ef6576941b3f57135688a7e1b0eb8db58ac45010304410613483abfeeac963f",
+          "salt": "f9315dff2d42a663326b97c0be5bed9f1825233681d2c97c3cea127a80020c27"
+        },
+        "00180": {
+          "ocean": "9173316a5d21a461d93463a036f0d54e44695dc37fffa0182d71634510f989fa",
+          "salt": "a82ec2bb6c90b892ad920adf114b798612e5312df7b53f97ef448b0d4ad0d53a"
+        },
+        "00181": {
+          "ocean": "8bf5ff3a1c2a1486f9cc5d1060c92dfb02926954d9909fe9d3c44793db3a4572",
+          "salt": "644a372e436448bc4531b6620749c0485adf1592df08139fee79f034c9ec3f5a"
+        },
+        "00182": {
+          "ocean": "93bc2d99f9c3e114d0968f704e532178c00b6e33adefe045d0f3d25298d84fbb",
+          "salt": "2b5552a6b678f78fe18c325f0b7d70e5f80ff0e839786abdc0d0fffad74f7d83"
+        },
+        "00183": {
+          "ocean": "fd9acb6e04fa24635b136aae61b3989af9de57a8e93c56d9af07eff1e2caece4",
+          "salt": "944daf6ac78dc64f048234bbd9010490d4f7ad8fc8178b8556a2e8874153115f"
+        },
+        "00184": {
+          "ocean": "5bc28e1a606afb9c5f4964a2e93655efe727a7eb4042906f55ef92f812fe50ed",
+          "salt": "d4621a0e5fed8a1ef632fd2b8abccc743295211cc597e8439086cb59685804b6"
+        },
+        "00185": {
+          "ocean": "e63c76686d34c855a55b7973ed038fa7e438f755530b56437d7a5a5f681bcfda",
+          "salt": "cf2bc3d3c324b8c93667a990e6305fd0d96746a68e46de91ec74b7cccf066064"
+        },
+        "00186": {
+          "ocean": "c84a4aa531ab581cc7a42f8034a79fd8588fe3ac25814ba8b086cd5f9cccd4f1",
+          "salt": "152bc8e09fe5b3189b3d0a8b392d3fa8985de946089e8aeb0f10fa6e035ab4e9"
+        },
+        "00187": {
+          "ocean": "f16478f3bdebffd9862d00df3b1146e54ef6f473cab9320c4b6cd1f7ff4359d8",
+          "salt": "ef2ae624295afec35df706bcbb8dd6b899fddafaa4322db8614fe02e4c5c7826"
+        },
+        "00188": {
+          "ocean": "7905739b7353e27d37ed2cb8b4a3257c65b8de07f80f353fb68f16ef0af02fe1",
+          "salt": "09ca535e8a111ceb3cf7377624f683b64c11fb1c8e1ba81e3f88b481edf4764f"
+        },
+        "00189": {
+          "ocean": "03eb6d5ed57df5ffbeeef9916a2b6bb960dac3adc93367fce3fe422a773b0757",
+          "salt": "aa20f10d5dc921f284e2bd38df24b21adc2f41e30b5a7b1812d6d66122ccbe37"
+        }
+      },
+      "final_restart": {
+        "pickup.0002213640.data": "79aece3c656279908d58c1002f6bb1b4394ae94dfb40e3ca0a546eb3c0759213",
+        "pickup.0002213640.meta": "5bfc3e328f01f4830990d85deba8f24b684c92cb8e40e4c70d34b3c10709b5f1",
+        "pickup_ggl90.0002213640.data": "ada994f73ad35be85eda7ade92aa14b65ccd1567c86549e6b14be56aad758a07",
+        "pickup_ggl90.0002213640.meta": "0babc982bb11dc8dd1364070738e89081f782568cfdc995540d1a3720ced2e00",
+        "MOST_REST.00189": "64bc3c2a63470a6c07bbfd1967242a7ddb3b0ebfabedc3ef7e0feb7bc957e1a5"
+      }
+    },
+    "imposed_equivalent_years": 18.58168474578798
+  },
+  "parent": {
+    "year": 129,
+    "air": {
+      "ts": 295.62449004821974,
+      "top_sw": 210.51107253338114,
+      "top_lw": -205.6714491029524,
+      "prw": 174.52428353393307,
+      "rain": 1.898305853130307,
+      "clt": 0.5773129897050251,
+      "evap": 1.9028932023579255,
+      "sfc_sw": 107.94415430100162,
+      "sfc_lw": -22.909252173660033,
+      "latent": -55.078186587632175,
+      "sensible": -26.308599857497562,
+      "sic": 0.0,
+      "net": 4.83962343042873
+    },
+    "sea": {
+      "whole": {
+        "storage_W_m2": [
+          1.139385005583839,
+          2.355666718112696,
+          5.765939184238073
+        ],
+        "end_C": [
+          25.215379754194824,
+          22.778562863747535,
+          16.121631659312502
+        ],
+        "start_C": [
+          25.08142087127218,
+          22.679381111423723,
+          16.067632955825722
+        ],
+        "mean_end_C": 17.817327521973706,
+        "sea_share": 1.0,
+        "volume_end_m": [
+          62.95281639480551,
+          175.68035674569126,
+          788.6554706205303
+        ],
+        "deep_share": 1.0
+      },
+      "near": {
+        "storage_W_m2": [
+          0.08136975544562501,
+          2.820414193294446,
+          4.327070208550774
+        ],
+        "end_C": [
+          27.092118562250693,
+          26.20546621047976,
+          24.914835132517698
+        ],
+        "start_C": [
+          27.08202628226179,
+          26.08344135055089,
+          24.837341653744403
+        ],
+        "mean_end_C": 25.46918751649928,
+        "sea_share": 0.4070359659616447,
+        "volume_end_m": [
+          62.97198423806818,
+          171.15035638777044,
+          411.6759586544722
+        ],
+        "deep_share": 0.2124716403251018
+      },
+      "south": {
+        "storage_W_m2": [
+          2.4191597077055196,
+          2.38141963426684,
+          14.033188015119133
+        ],
+        "end_C": [
+          24.97182165797626,
+          22.38551775227094,
+          16.070638471220704
+        ],
+        "start_C": [
+          24.68800369460112,
+          22.287694171231305,
+          16.012331930468584
+        ],
+        "mean_end_C": 16.91041304586824,
+        "sea_share": 0.17648376134084182,
+        "volume_end_m": [
+          62.99985786746131,
+          179.99959390703228,
+          1778.3155927911969
+        ],
+        "deep_share": 0.3979479460402658
+      },
+      "other": {
+        "storage_W_m2": [
+          1.6311029083705755,
+          1.8905452665189704,
+          3.668928104825526
+        ],
+        "end_C": [
+          23.482861163553146,
+          19.731422458696773,
+          11.378031451181222
+        ],
+        "start_C": [
+          23.291283706973903,
+          19.653061615381404,
+          11.341280824444167
+        ],
+        "mean_end_C": 13.67731140052525,
+        "sea_share": 0.41648027269751353,
+        "volume_end_m": [
+          62.91414935896531,
+          178.2773533432271,
+          737.717353260358
+        ],
+        "deep_share": 0.38958041363463236
+      },
+      "water_residual_m_s": 5.7919186490963e-20,
+      "salt_rel_max": 4.8185011536361344e-11,
+      "residual_W_m2": -8.921349514379635e-06,
+      "speed_m_s": 0.12377365473363697,
+      "max_speed_m_s": 0.6463340841631826,
+      "salinity_mean_end": 35.000000001557794
+    },
+    "gas": {
+      "start_ppm": 22.596965076420208,
+      "end_ppm": 22.597321863140746,
+      "emitted_Mt": 48.969438836143496,
+      "removed_Mt": 48.34324096442434,
+      "clipped": true
+    },
+    "original": {
+      "runs/warm/year.00189.json": "d0df563ea4e20789884b272c769c8ff9ddc1a4631c4491f242dbd5a5e36548e0",
+      "runs/warm/ocean.00189.json": "03eb6d5ed57df5ffbeeef9916a2b6bb960dac3adc93367fce3fe422a773b0757",
+      "runs/warm/salt.00189.json": "aa20f10d5dc921f284e2bd38df24b21adc2f41e30b5a7b1812d6d66122ccbe37",
+      "runs/warm/methane.00189.json": "56c375dadd1074b37b128e0546d46497e15f64ff613819cccbef0abfaa05b5fc",
+      "runs/warm/input.json": "7ee0696f8265d6bad7c44203cc6071be10faf5cb56df49e1c0d47a0ddffd7366",
+      "runs/warm/sea.json": "2122a89b59da1825e23db28efc3be0c5058ed76812f38833b9ce9998918fd79c",
+      "rates.json": "9bf87fbd64df10032e0def8da4e5a85cc60490b263eacf77924b5b2e8d0468df",
+      "build.json": "b4368cee5586027353a3715e8a6eb0623910f46caaf42548c9efed58a7c887ba",
+      "start.189.json": "22b692b5179b938f6e4b39246be527e56c37ed9dcf16b05aa85cbdf7a37f56ab",
+      "water/warm.00189.json": "43db44720a961b74f008a86a391033a44141dff848361bbc61dfbdf1c744742d",
+      "water.inc": "467753b6b239aa6220ede73d48bafd669253e4e39b1c99bbf67c410fb85f33c5",
+      "methane_forcing.py": "48c181ea28ebd8b4fc3bd8408a5fb1ac11cd1f9a226af77db0f0153e3ff17cfb",
+      "vertical.py": "036497da270ede0babf70f62fb1897d8dc7ae4e9a6cabbd20b36b5576e7b7e58",
+      "runs/warm/data.00189": "f44fcee2228c59a990a4e1d4d6bf0bd017fb2d6e9a0d134be9b2dc0596ae4df0"
+    },
+    "gas_top_W_m2": 12.681069176232299,
+    "source_revision": "cf18ea4ff54f235f7dad8a00ba8dde48d75944d1",
+    "model": "e304c6256c083fbe33834b3952abc92477e5461fa63a89736a88b7f896f5574f"
+  },
+  "calibration": {
+    "fit_sha256": "f56ac613d3651166603e5b79def4b6455e5739411ea2daf1ce40116462140658",
+    "methane_range_ppm": [
+      22.59,
+      22.61
+    ],
+    "training_count": 160,
+    "development_count": 80,
+    "max_interface_error_W_m2": 0.0732400801548252,
+    "independent": {
+      "size": 80,
+      "versus_reference": {
+        "mean": [
+          [
+            0.002519680507479622,
+            0.002740888972733765
+          ],
+          [
+            0.0012329467475794287,
+            0.002033737894641161
+          ]
+        ],
+        "rms": [
+          [
+            0.02089257242412016,
+            0.009225318118694167
+          ],
+          [
+            0.018920464891912663,
+            0.008540961732766543
+          ]
+        ],
+        "maximum": [
+          [
+            0.09224191168525664,
+            0.03609642409654157
+          ],
+          [
+            0.08995810088697809,
+            0.03609642409654157
+          ]
+        ]
+      },
+      "old_vs_reference": {
+        "mean": [
+          [
+            3.4602807870058485,
+            1.8455939104992736
+          ],
+          [
+            2.768984996231075,
+            1.6377442635478348
+          ]
+        ],
+        "rms": [
+          [
+            3.6604839126480653,
+            1.8792588273311692
+          ],
+          [
+            2.956354204431432,
+            1.7049242173621038
+          ]
+        ],
+        "maximum": [
+          [
+            6.518827228999999,
+            2.577776962
+          ],
+          [
+            5.401484708,
+            2.535119402
+          ]
+        ]
+      },
+      "feature_fraction": 0.004583333333333333,
+      "score_fraction": 0.0038541666666666668
+    },
+    "native_max": 3.2862601528904634e-14,
+    "checks": {
+      "ordinary": {
+        "mean": [
+          -0.012840955728468172,
+          0.0014467550400375229
+        ],
+        "rms": [
+          0.030162585842129743,
+          0.00570872764354276
+        ],
+        "max_abs": [
+          0.06840695827991894,
+          0.01495317533760765
+        ]
+      },
+      "limited": {
+        "mean": [
+          -0.025230988431773693,
+          -0.003197268296903105
+        ],
+        "rms": [
+          0.0550723028822193,
+          0.022756804512066006
+        ],
+        "max_abs": [
+          0.1607822335700213,
+          0.06636889945777802
+        ]
+      }
+    }
+  },
+  "constant_rates": {
+    "assumption": "Upper endpoints for methane source and uptake coefficient continue at warm temperatures. Calculated inventory only.",
+    "year149_start_ppm": 22.60401883091816,
+    "last_fitted_start_year": 166,
+    "last_ppm": 22.60988079076959,
+    "next_ppm": 22.61022184370974
+  },
+  "intervention": {
+    "source": "79aece3c656279908d58c1002f6bb1b4394ae94dfb40e3ca0a546eb3c0759213",
+    "modified": "b19c87213f18f680cbf8dec3fb8876875cad2965e05eff1862244d39cd0fd524",
+    "state": "7a5e9d396ae3b3f685697e7464db6e45212fe617563359309ec17f6b299205f5",
+    "depth_m": 243,
+    "changed_values": 2018,
+    "mean_increment_K": 1.0000000000000002,
+    "initial_deep_C": 16.121631659312502,
+    "perturbed_deep_C": 17.121631659312506,
+    "min_K": 0.000906094697195462,
+    "max_K": 1.3088619878082428,
+    "heat_J_m2_of_water": 3296579867.1938176,
+    "heat_J_m2_of_globe": 1265890117.2350252,
+    "wet_area_fraction": 0.3840010460030511,
+    "deep_volume_m_per_water": 788.6554706205303,
+    "all_ocean_K": 0.7677058199856742,
+    "layers_K": [
+      0.6140134682784644,
+      0.8857388737148804,
+      1.0483144867474712,
+      1.1832544239958136,
+      1.2566754333303827,
+      1.283735938345987
+    ],
+    "salt_K": 1.1861634184987728,
+    "fresh_K": 0.8769485968328322,
+    "gap_at_interface_kg_m3": {
+      "original_min": 0.0004263380467364186,
+      "new_min": 0.00030437287989570905,
+      "min_ratio": 0.5637208347851176,
+      "original_inversions": 0,
+      "new_inversions": 0,
+      "uniform_inversions": 220
+    }
+  },
+  "trials": {
+    "control": {
+      "annual": [
+        {
+          "year": 130,
+          "branch": "control",
+          "matched": {
+            "fixed": [
+              12.685117708703745,
+              2.6113996910179753
+            ],
+            "local": [
+              9.374661916111364,
+              0.8530475097248995
+            ],
+            "excess": [
+              3.3104557925923883,
+              1.7583521812930762
+            ]
+          },
+          "seconds": 467.4835136148613,
+          "air": {
+            "ts": 295.56420883375483,
+            "top_sw": 210.638504006696,
+            "top_lw": -208.45144415707614,
+            "prw": 175.59538873100396,
+            "rain": 1.907106917602305,
+            "clt": 0.5814257393398578,
+            "evap": 1.9019604957634848,
+            "sfc_sw": 108.04841724449952,
+            "sfc_lw": -24.323990263316546,
+            "latent": -55.05118989416829,
+            "sensible": -26.188956750734626,
+            "sic": 0.0,
+            "net": 2.1870598496198568,
+            "sample_clear_absorbed": 243.91535932306488,
+            "sample_clear_outgoing": 225.96304185441969,
+            "cloud_solar": -33.27685531636888,
+            "cloud_thermal": 17.511597697343547
+          },
+          "sea": {
+            "whole": {
+              "storage_W_m2": [
+                -0.35545956528897626,
+                1.3720110047770786,
+                5.462255590277962
+              ],
+              "end_C": [
+                25.17315700442675,
+                22.836012376654704,
+                16.172878007698042
+              ],
+              "start_C": [
+                25.215379754194824,
+                22.778562863747535,
+                16.121631659312502
+              ],
+              "mean_end_C": 17.863930756947923,
+              "sea_share": 1.0,
+              "volume_end_m": [
+                62.95406303662815,
+                175.68235745803526,
+                788.6522232663635
+              ],
+              "deep_share": 1.0
+            },
+            "near": {
+              "storage_W_m2": [
+                -1.3062415595678813,
+                1.0055010018454706,
+                4.202096605073229
+              ],
+              "end_C": [
+                26.937560595803852,
+                26.248159366374228,
+                24.990727663781165
+              ],
+              "start_C": [
+                27.092118562250693,
+                26.20546621047976,
+                24.914835132517698
+              ],
+              "mean_end_C": 25.51382833992165,
+              "sea_share": 0.4070359659616447,
+              "volume_end_m": [
+                62.97496833148761,
+                171.15504907285393,
+                411.6682818759692
+              ],
+              "deep_share": 0.21246855309068455
+            },
+            "south": {
+              "storage_W_m2": [
+                1.381769171541706,
+                2.107865438791007,
+                12.063300854783554
+              ],
+              "end_C": [
+                25.133810048099246,
+                22.47197613367451,
+                16.120772744340854
+              ],
+              "start_C": [
+                24.97182165797626,
+                22.38551775227094,
+                16.070638471220704
+              ],
+              "mean_end_C": 16.96727108372863,
+              "sea_share": 0.17648376134084182,
+              "volume_end_m": [
+                63.00006879357332,
+                180.00019655306662,
+                1778.3147792190507
+              ],
+              "deep_share": 0.39794940257029815
+            },
+            "other": {
+              "storage_W_m2": [
+                -0.16238966271191957,
+                1.4183911001382514,
+                3.8966417785365803
+              ],
+              "end_C": [
+                23.46379263510036,
+                19.790217988669625,
+                11.41706206007415
+              ],
+              "start_C": [
+                23.482861163553146,
+                19.731422458696773,
+                11.378031451181222
+              ],
+              "mean_end_C": 13.716207076273369,
+              "sea_share": 0.41648027269751353,
+              "volume_end_m": [
+                62.9141368336218,
+                178.2773155587225,
+                737.7174035702062
+              ],
+              "deep_share": 0.38958204433901744
+            },
+            "water_residual_m_s": 6.737882397611942e-20,
+            "salt_rel_max": 4.891864691103365e-11,
+            "residual_W_m2": -1.6703017873733136e-05,
+            "speed_m_s": 0.11831154574589661,
+            "max_speed_m_s": 0.6513202578375066,
+            "salinity_mean_end": 35.00000000157647
+          },
+          "gas": {
+            "start_ppm": 22.597321863140746,
+            "end_ppm": 22.597678215227646,
+            "emitted_Mt": 48.969438836143496,
+            "removed_Mt": 48.344003791746545,
+            "clipped": true
+          },
+          "trace": {
+            "top_W_m2": 9.380480142163007,
+            "surface_W_m2": 0.8558471124452258,
+            "path_count": 4217241600,
+            "feature_limited": 0.006297584658180361,
+            "score_limited": 0.005311454529899354
+          },
+          "moisture_range_kg_kg": [
+            0.0,
+            0.012412391682221866
+          ],
+          "native_max_error": 3.019806626980426e-14,
+          "start": "d002c94ee1b83b8efa188031e2373cb81d63fcfe9cf635db8c1b0ff357c3d8df",
+          "receipt": "b657b3c5be27240bc0d80ef3fe86b25762429b9cb041a73049660e9340379a94",
+          "reduced": {
+            "layers.npz": "389d656b5aaeb78b6365035768442e6ae81d540ab6ff5af8c2ab58e2c3c09ad5",
+            "weather.npz": "7dc7e956bee893233a47fe55d141f91e3d6e64fe4a707af453b89ee0e5604dc4",
+            "sample.npy": "65b593095476dfb278c832be0cd385dcdb56c38f13f3294102b8038c521ecdcc"
+          },
+          "initial_restart": {
+            "pickup.0002213640.data": "79aece3c656279908d58c1002f6bb1b4394ae94dfb40e3ca0a546eb3c0759213",
+            "pickup.0002213640.meta": "5bfc3e328f01f4830990d85deba8f24b684c92cb8e40e4c70d34b3c10709b5f1",
+            "pickup_ggl90.0002213640.data": "ada994f73ad35be85eda7ade92aa14b65ccd1567c86549e6b14be56aad758a07",
+            "pickup_ggl90.0002213640.meta": "0babc982bb11dc8dd1364070738e89081f782568cfdc995540d1a3720ced2e00",
+            "plasim_restart": "64bc3c2a63470a6c07bbfd1967242a7ddb3b0ebfabedc3ef7e0feb7bc957e1a5"
+          },
+          "final_restart": {
+            "plasim_status": "79a64cf73422c45de6befb4900fa2feecedc818fbf069e8bc2c5044c1409ce1c",
+            "pickup.0002230800.data": "a1b945396ed4c3d467116f61cdb7620555db10c96719a4295b6c1228e3bbeb95",
+            "pickup.0002230800.meta": "6f34020f358b47734a784ed2e3666506cfdd315262677b0ccf337f58ae7d9120",
+            "pickup_ggl90.0002230800.data": "1b00c817ef145ac5ec83bcacf8c24590330ca14ac0ffac78bcad2cd6e0cacf3b",
+            "pickup_ggl90.0002230800.meta": "f264f17ef249abdee67dc0759bf84edb01c936475b94274f09e6faf1d0ca48b7"
+          },
+          "audit": "fac6543dbf7eb126c28bd4202f9bd195f14f5624101c60fc8c3715b9f6f93545",
+          "probes": [
+            {
+              "index": 806,
+              "timestamp": 7048616,
+              "native": [
+                3.9429933766274674,
+                0.5150627193174491
+              ],
+              "spectral": [
+                3.9413310234058114,
+                0.5147774143152792
+              ],
+              "delta": [
+                0.0016623532216559767,
+                0.00028530500216983334
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 652,
+              "timestamp": 7043754,
+              "native": [
+                2.20669629601811,
+                0.683026340896302
+              ],
+              "spectral": [
+                2.2125419309124243,
+                0.6819705009812415
+              ],
+              "delta": [
+                -0.005845634894314333,
+                0.0010558399150605302
+              ],
+              "limited_inputs": 7,
+              "limited_scores": 1
+            },
+            {
+              "index": 476,
+              "timestamp": 7052906,
+              "native": [
+                10.186313860857648,
+                0.4506294955221166
+              ],
+              "spectral": [
+                10.211908794251254,
+                0.4597234461873728
+              ],
+              "delta": [
+                -0.025594933393605857,
+                -0.0090939506652562
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 37
+            }
+          ],
+          "precip": {
+            "liquid": 1.7053025658242404e-13,
+            "solid": 7.105427357601002e-14,
+            "column": 1.7053025658242404e-13
+          },
+          "ground_maximum_mm_day": 4.96536893024313e-06
+        },
+        {
+          "year": 131,
+          "branch": "control",
+          "matched": {
+            "fixed": [
+              12.540725974619292,
+              2.6102877008569525
+            ],
+            "local": [
+              9.312657472991756,
+              0.8557862096525859
+            ],
+            "excess": [
+              3.2280685016275372,
+              1.754501491204364
+            ]
+          },
+          "seconds": 475.2276815699879,
+          "air": {
+            "ts": 295.54639037020985,
+            "top_sw": 211.10156260256147,
+            "top_lw": -208.37966465268815,
+            "prw": 175.2118344710281,
+            "rain": 1.918836361383877,
+            "clt": 0.5805941857295979,
+            "evap": 1.9098958312939418,
+            "sfc_sw": 108.66264043329835,
+            "sfc_lw": -24.424458108437527,
+            "latent": -55.280873774158664,
+            "sensible": -26.4230972901333,
+            "sic": 0.0,
+            "net": 2.7218979498733233,
+            "sample_clear_absorbed": 243.86514657486143,
+            "sample_clear_outgoing": 225.96468548568993,
+            "cloud_solar": -32.763583972299955,
+            "cloud_thermal": 17.585020833001778
+          },
+          "sea": {
+            "whole": {
+              "storage_W_m2": [
+                -0.11856054867184973,
+                1.2333263391262632,
+                5.431476851208804
+              ],
+              "end_C": [
+                25.159689990912753,
+                22.8881223160093,
+                16.223709450220056
+              ],
+              "start_C": [
+                25.17315700442675,
+                22.836012376654704,
+                16.172878007698042
+              ],
+              "mean_end_C": 17.911019068519174,
+              "sea_share": 1.0,
+              "volume_end_m": [
+                62.95293834722493,
+                175.6805589502667,
+                788.6551464635353
+              ],
+              "deep_share": 1.0
+            },
+            "near": {
+              "storage_W_m2": [
+                -0.9510947644008891,
+                0.7484242061697622,
+                3.7401373591073916
+              ],
+              "end_C": [
+                26.82710987016009,
+                26.281124037106984,
+                25.05744049205931
+              ],
+              "start_C": [
+                26.937560595803852,
+                26.248159366374228,
+                24.990727663781165
+              ],
+              "mean_end_C": 25.55430540197488,
+              "sea_share": 0.4070359659616447,
+              "volume_end_m": [
+                62.97226737773316,
+                171.15080234198118,
+                411.6752295605965
+              ],
+              "deep_share": 0.21247135136070142
+            },
+            "south": {
+              "storage_W_m2": [
+                0.8597009848764081,
+                2.0390233011269947,
+                13.233249361118434
+              ],
+              "end_C": [
+                25.23469783089439,
+                22.555728708102908,
+                16.175756731698552
+              ],
+              "start_C": [
+                25.133810048099246,
+                22.47197613367451,
+                16.120772744340854
+              ],
+              "mean_end_C": 17.026245955092833,
+              "sea_share": 0.17648376134084182,
+              "volume_end_m": [
+                62.999942005746796,
+                179.9998343021337,
+                1778.3152682578097
+              ],
+              "deep_share": 0.3979480369833578
+            },
+            "other": {
+              "storage_W_m2": [
+                0.2805558190809647,
+                1.3658180352458291,
+                3.7784570112081894
+              ],
+              "end_C": [
+                23.49674747071808,
+                19.846831823793213,
+                11.454909293774735
+              ],
+              "start_C": [
+                23.46379263510036,
+                19.790217988669625,
+                11.41706206007415
+              ],
+              "mean_end_C": 13.757157410595099,
+              "sea_share": 0.41648027269751353,
+              "volume_end_m": [
+                62.91412980306014,
+                178.2773011422932,
+                737.717425017197
+              ],
+              "deep_share": 0.3895806116559409
+            },
+            "water_residual_m_s": 5.638063055161437e-20,
+            "salt_rel_max": 5.1592063954331024e-11,
+            "residual_W_m2": 3.603714624217542e-05,
+            "speed_m_s": 0.12083831317999802,
+            "max_speed_m_s": 0.6679971766258814,
+            "salinity_mean_end": 35.00000000150486
+          },
+          "gas": {
+            "start_ppm": 22.597678215227646,
+            "end_ppm": 22.598034133210373,
+            "emitted_Mt": 48.969438836143496,
+            "removed_Mt": 48.344765689800944,
+            "clipped": true
+          },
+          "trace": {
+            "top_W_m2": 9.386136962609413,
+            "surface_W_m2": 0.8579693733236482,
+            "path_count": 4217241600,
+            "feature_limited": 0.006081336672767337,
+            "score_limited": 0.005126149282033071
+          },
+          "moisture_range_kg_kg": [
+            0.0,
+            0.011974530400442229
+          ],
+          "native_max_error": 3.042011087472929e-14,
+          "start": "0f1ca3c38fcd9f2591bb9755bf5a5120f2c27c4f813b1cb9874041751ca683c6",
+          "receipt": "2d38a8c2e0bd7d1ddee06a120579f11e61dbdb614d2b8bf7395c375968fcedb3",
+          "reduced": {
+            "layers.npz": "ad56198c395d035acf9c2430f0c530e32b938c8ec92541e07aa2c9e51829a6cb",
+            "weather.npz": "f6a4170ba6aa79194d244b5a2da99b35929a96afe5dcca2c55a9377e152e0795",
+            "sample.npy": "8cc3f3a60c287cb3968ef85f56a4dcc8b8ac4f419cd4eb82eb13a280a7e467e5"
+          },
+          "initial_restart": {
+            "pickup.0002230800.data": "a1b945396ed4c3d467116f61cdb7620555db10c96719a4295b6c1228e3bbeb95",
+            "pickup.0002230800.meta": "6f34020f358b47734a784ed2e3666506cfdd315262677b0ccf337f58ae7d9120",
+            "pickup_ggl90.0002230800.data": "1b00c817ef145ac5ec83bcacf8c24590330ca14ac0ffac78bcad2cd6e0cacf3b",
+            "pickup_ggl90.0002230800.meta": "f264f17ef249abdee67dc0759bf84edb01c936475b94274f09e6faf1d0ca48b7",
+            "plasim_restart": "79a64cf73422c45de6befb4900fa2feecedc818fbf069e8bc2c5044c1409ce1c"
+          },
+          "final_restart": {
+            "plasim_status": "b08aa84d830899f06cfc79ca3929f66cd9996340b47b79b5084c940b9942550f",
+            "pickup.0002247960.data": "c3e7a10ed3450f6fa643ccb9b187136f898965451e2bc98e4894c2f9b5c0b7b3",
+            "pickup.0002247960.meta": "46915ca869ad35e142696095fcd776cf8899498b7f26efebda565f9feb3ba88b",
+            "pickup_ggl90.0002247960.data": "d74c4b56f81dd565fa3046511f3b49c1093cdb9ab04fc4be6fd7b80ca0d38e7e",
+            "pickup_ggl90.0002247960.meta": "4277b783182429ed25572d204360592463e029ac69a19b66c76a19fa23211a5e"
+          },
+          "audit": "b8788a85d00ee07bec73826d046c9956e545aabdd4979f81a6efb97b7d01271c",
+          "probes": [
+            {
+              "index": 944,
+              "timestamp": 7068350,
+              "native": [
+                10.012665751091642,
+                1.0293189712583641
+              ],
+              "spectral": [
+                10.000636129300483,
+                1.028195366196267
+              ],
+              "delta": [
+                0.012029621791159073,
+                0.0011236050620970772
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 2
+            },
+            {
+              "index": 563,
+              "timestamp": 7065347,
+              "native": [
+                11.467992366244475,
+                1.22674945141693
+              ],
+              "spectral": [
+                11.481596025879304,
+                1.2203447375521874
+              ],
+              "delta": [
+                -0.013603659634828347,
+                0.006404713864742506
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 346,
+              "timestamp": 7068636,
+              "native": [
+                9.126459061047012,
+                0.5337760808903796
+              ],
+              "spectral": [
+                9.142986221730752,
+                0.5380229947334068
+              ],
+              "delta": [
+                -0.01652716068374005,
+                -0.004246913843027111
+              ],
+              "limited_inputs": 8,
+              "limited_scores": 41
+            }
+          ],
+          "precip": {
+            "liquid": 1.7053025658242404e-13,
+            "solid": 9.947598300641403e-14,
+            "column": 1.7053025658242404e-13
+          },
+          "ground_maximum_mm_day": 5.039217015223585e-06
+        },
+        {
+          "year": 132,
+          "branch": "control",
+          "matched": {
+            "fixed": [
+              12.467324059685037,
+              2.6164527327236904
+            ],
+            "local": [
+              9.253049541439953,
+              0.8604445866830153
+            ],
+            "excess": [
+              3.214274518245078,
+              1.7560081460406753
+            ]
+          },
+          "seconds": 474.6884561260231,
+          "air": {
+            "ts": 295.5462517986846,
+            "top_sw": 210.90056381374671,
+            "top_lw": -208.6661546458098,
+            "prw": 174.7286245266966,
+            "rain": 1.8945947640598513,
+            "clt": 0.5803204263794075,
+            "evap": 1.8958393868868741,
+            "sfc_sw": 108.41847585074736,
+            "sfc_lw": -24.566431992627454,
+            "latent": -54.874017821620555,
+            "sensible": -26.74499798283948,
+            "sic": 0.0,
+            "net": 2.234409167936917,
+            "sample_clear_absorbed": 243.82559493668273,
+            "sample_clear_outgoing": 226.00801874244095,
+            "cloud_solar": -32.92503112293602,
+            "cloud_thermal": 17.341864096631156
+          },
+          "sea": {
+            "whole": {
+              "storage_W_m2": [
+                -0.17556278568243233,
+                0.8477344828750701,
+                5.102169805484105
+              ],
+              "end_C": [
+                25.138980778678672,
+                22.92374253453301,
+                16.271526447883943
+              ],
+              "start_C": [
+                25.159689990912753,
+                22.8881223160093,
+                16.223709450220056
+              ],
+              "mean_end_C": 17.952554955085052,
+              "sea_share": 1.0,
+              "volume_end_m": [
+                62.95319250137386,
+                175.68084388420442,
+                788.6546073754487
+              ],
+              "deep_share": 1.0
+            },
+            "near": {
+              "storage_W_m2": [
+                -0.3342682504523001,
+                0.3483697941478068,
+                3.282072744021321
+              ],
+              "end_C": [
+                26.787635916459028,
+                26.296074435899275,
+                25.116424634154086
+              ],
+              "start_C": [
+                26.82710987016009,
+                26.281124037106984,
+                25.05744049205931
+              ],
+              "mean_end_C": 25.592021501854358,
+              "sea_share": 0.4070359659616447,
+              "volume_end_m": [
+                62.97285339162344,
+                171.151391657228,
+                411.6740542314594
+              ],
+              "deep_share": 0.21247088999212133
+            },
+            "south": {
+              "storage_W_m2": [
+                -0.20989855734015517,
+                1.1875000891624137,
+                12.575065124190045
+              ],
+              "end_C": [
+                25.210042555140152,
+                22.604446860589913,
+                16.22801331342998
+              ],
+              "start_C": [
+                25.23469783089439,
+                22.555728708102908,
+                16.175756731698552
+              ],
+              "mean_end_C": 17.07579145957751,
+              "sea_share": 0.17648376134084182,
+              "volume_end_m": [
+                63.00003090194081,
+                180.00008829125943,
+                1778.3149253724903
+              ],
+              "deep_share": 0.3979482322720856
+            },
+            "other": {
+              "storage_W_m2": [
+                -0.00590639876873852,
+                1.1917994618554082,
+                3.7143496702074112
+              ],
+              "end_C": [
+                23.49605380132448,
+                19.89623104291181,
+                11.492114723644487
+              ],
+              "start_C": [
+                23.49674747071808,
+                19.846831823793213,
+                11.454909293774735
+              ],
+              "mean_end_C": 13.794147794841152,
+              "sea_share": 0.41648027269751353,
+              "volume_end_m": [
+                62.914129651034585,
+                178.27730171010103,
+                737.7174246014147
+              ],
+              "deep_share": 0.3895808777357931
+            },
+            "water_residual_m_s": 6.84111453805856e-20,
+            "salt_rel_max": 4.985478696539758e-11,
+            "residual_W_m2": -2.9079988275413268e-05,
+            "speed_m_s": 0.11735738685136124,
+            "max_speed_m_s": 0.6082685117090675,
+            "salinity_mean_end": 35.00000000152062
+          },
+          "gas": {
+            "start_ppm": 22.598034133210373,
+            "end_ppm": 22.59838961761775,
+            "emitted_Mt": 48.969438836143496,
+            "removed_Mt": 48.34552665971955,
+            "clipped": true
+          },
+          "trace": {
+            "top_W_m2": 9.415698048917344,
+            "surface_W_m2": 0.8601611793500628,
+            "path_count": 4217241600,
+            "feature_limited": 0.006268406106968119,
+            "score_limited": 0.004655110582234606
+          },
+          "moisture_range_kg_kg": [
+            0.0,
+            0.011781477429819545
+          ],
+          "native_max_error": 3.297362383136715e-14,
+          "start": "3bdbcb3a932877cce85952f2fcbeb0f397563144d96f5b6abd01241f008f7fe8",
+          "receipt": "81dadb2b5e0d0ec92119be6426910e4a9732ae42dde3bd870fc420ba5894a20d",
+          "reduced": {
+            "layers.npz": "d7e6669b80afa4fb366cb85b7d836d45e571c8821f5cdb3576851c568c6ccee8",
+            "weather.npz": "13c5e7418411139971c5d046a83732dd798fae769c560f19dec1cb9975148f4c",
+            "sample.npy": "290e27128debc24281e935f4356f8fa9c0160ad594aa40ad83fbf4ff8638abbd"
+          },
+          "initial_restart": {
+            "pickup.0002247960.data": "c3e7a10ed3450f6fa643ccb9b187136f898965451e2bc98e4894c2f9b5c0b7b3",
+            "pickup.0002247960.meta": "46915ca869ad35e142696095fcd776cf8899498b7f26efebda565f9feb3ba88b",
+            "pickup_ggl90.0002247960.data": "d74c4b56f81dd565fa3046511f3b49c1093cdb9ab04fc4be6fd7b80ca0d38e7e",
+            "pickup_ggl90.0002247960.meta": "4277b783182429ed25572d204360592463e029ac69a19b66c76a19fa23211a5e",
+            "plasim_restart": "b08aa84d830899f06cfc79ca3929f66cd9996340b47b79b5084c940b9942550f"
+          },
+          "final_restart": {
+            "plasim_status": "2e529c3473686f849588dc42f1e1cd7ec0017febab161d189ea7c15233c16547",
+            "pickup.0002265120.data": "96bca4c0ceb122cb15faccae52163f97aba2b433deb72ab956f32f0aac7893c7",
+            "pickup.0002265120.meta": "987791d6e8ac48aff77f776d535ded548d73d4319720037b6555708c9fe51f5d",
+            "pickup_ggl90.0002265120.data": "1a780f923a41244837e6971403ce2cb89e0afcf8f82052ab1a2314e46cc54015",
+            "pickup_ggl90.0002265120.meta": "6e700cc78bc19b17fe82bfdb1a05617deb6680c94b5cce6feca7d22542c3493a"
+          },
+          "audit": "1759bb056a23173a3c7259266f85264721066b4d61ddcbdf41580d55bae04d5d",
+          "probes": [
+            {
+              "index": 823,
+              "timestamp": 7085367,
+              "native": [
+                9.267938499936626,
+                0.7644148125558391
+              ],
+              "spectral": [
+                9.259482761202475,
+                0.7636910752032737
+              ],
+              "delta": [
+                0.008455738734150842,
+                0.0007237373525653679
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 2
+            },
+            {
+              "index": 226,
+              "timestamp": 7085796,
+              "native": [
+                11.16685055332392,
+                0.6587662785153616
+              ],
+              "spectral": [
+                11.19723606222642,
+                0.6737194538529693
+              ],
+              "delta": [
+                -0.03038550890249958,
+                -0.01495317533760765
+              ],
+              "limited_inputs": 1,
+              "limited_scores": 0
+            },
+            {
+              "index": 562,
+              "timestamp": 7082364,
+              "native": [
+                2.8213069321050788,
+                0.6978895704255674
+              ],
+              "spectral": [
+                2.8233931478150973,
+                0.6868291798808576
+              ],
+              "delta": [
+                -0.0020862157100185463,
+                0.011060390544709864
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 24
+            }
+          ],
+          "precip": {
+            "liquid": 1.7053025658242404e-13,
+            "solid": 7.105427357601002e-14,
+            "column": 1.1368683772161603e-13
+          },
+          "ground_maximum_mm_day": 4.90951410370144e-06
+        },
+        {
+          "year": 133,
+          "branch": "control",
+          "matched": {
+            "fixed": [
+              12.573724451558295,
+              2.618630774554222
+            ],
+            "local": [
+              9.327717152356527,
+              0.8582792178572708
+            ],
+            "excess": [
+              3.24600729920177,
+              1.760351556696951
+            ]
+          },
+          "seconds": 478.02902273111977,
+          "air": {
+            "ts": 295.5430055113816,
+            "top_sw": 210.7417692117724,
+            "top_lw": -208.14724287859764,
+            "prw": 175.48484334146647,
+            "rain": 1.8954818313777042,
+            "clt": 0.5818546308909095,
+            "evap": 1.9001269852637168,
+            "sfc_sw": 108.28703999138145,
+            "sfc_lw": -24.448519819644243,
+            "latent": -54.99811995849844,
+            "sensible": -26.62493074587661,
+            "sic": 0.0,
+            "net": 2.5945263331747697,
+            "sample_clear_absorbed": 243.81331207850826,
+            "sample_clear_outgoing": 225.7117575271541,
+            "cloud_solar": -33.071542866735854,
+            "cloud_thermal": 17.564514648556468
+          },
+          "sea": {
+            "whole": {
+              "storage_W_m2": [
+                0.10209673945066938,
+                0.5764318841275062,
+                5.052552030833537
+              ],
+              "end_C": [
+                25.15066242007338,
+                22.94781849810326,
+                16.318910028651345
+              ],
+              "start_C": [
+                25.138980778678672,
+                22.92374253453301,
+                16.271526447883943
+              ],
+              "mean_end_C": 17.993779658516807,
+              "sea_share": 1.0,
+              "volume_end_m": [
+                62.9539497199967,
+                175.68214434076654,
+                788.6525497002638
+              ],
+              "deep_share": 1.0
+            },
+            "near": {
+              "storage_W_m2": [
+                0.3389134979159993,
+                0.4712515015882049,
+                3.4522823669641305
+              ],
+              "end_C": [
+                26.82661826396582,
+                26.315934261372643,
+                25.17869898245089
+              ],
+              "start_C": [
+                26.787635916459028,
+                26.296074435899275,
+                25.116424634154086
+              ],
+              "mean_end_C": 25.640794071679885,
+              "sea_share": 0.4070359659616447,
+              "volume_end_m": [
+                62.97470091184311,
+                171.15455566428804,
+                411.6690427041797
+              ],
+              "deep_share": 0.21246885782247957
+            },
+            "south": {
+              "storage_W_m2": [
+                0.23990452215973312,
+                -0.1839647451871581,
+                11.985309155414967
+              ],
+              "end_C": [
+                25.23818948458252,
+                22.5969015808281,
+                16.277815464984286
+              ],
+              "start_C": [
+                25.210042555140152,
+                22.604446860589913,
+                16.22801331342998
+              ],
+              "mean_end_C": 17.119811560427262,
+              "sea_share": 0.17648376134084182,
+              "volume_end_m": [
+                63.00001151578628,
+                180.0000329022465,
+                1778.3150001476579
+              ],
+              "deep_share": 0.3979492872928366
+            },
+            "other": {
+              "storage_W_m2": [
+                -0.18774597768578313,
+                1.0014456662040716,
+                3.6787732881558535
+              ],
+              "end_C": [
+                23.473994678243834,
+                19.937734282896592,
+                11.528964953330902
+              ],
+              "start_C": [
+                23.49605380132448,
+                19.89623104291181,
+                11.492114723644487
+              ],
+              "mean_end_C": 13.828060054022336,
+              "sea_share": 0.41648027269751353,
+              "volume_end_m": [
+                62.9141503789961,
+                178.27735541529407,
+                737.7173501682603
+              ],
+              "deep_share": 0.3895818548846839
+            },
+            "water_residual_m_s": 6.967962684993567e-20,
+            "salt_rel_max": 5.420153215140999e-11,
+            "residual_W_m2": 2.192861737596909e-05,
+            "speed_m_s": 0.11773139709988871,
+            "max_speed_m_s": 0.5939111027831431,
+            "salinity_mean_end": 35.00000000161789
+          },
+          "gas": {
+            "start_ppm": 22.59838961761775,
+            "end_ppm": 22.598744668977957,
+            "emitted_Mt": 48.969438836143496,
+            "removed_Mt": 48.34628670263303,
+            "clipped": true
+          },
+          "trace": {
+            "top_W_m2": 9.353356096874096,
+            "surface_W_m2": 0.8587659366600676,
+            "path_count": 4217241600,
+            "feature_limited": 0.005796763220774452,
+            "score_limited": 0.004603474934895833
+          },
+          "moisture_range_kg_kg": [
+            0.0,
+            0.0118793661889972
+          ],
+          "native_max_error": 3.11972669919669e-14,
+          "start": "ecd82330781b00c9620f807b1c5d99c89490db8777954d31344a2b848a64f176",
+          "receipt": "6d025fcc5c851e9fdaa6aaeedae45f4c8b761a480cca87c1acfe59b77edb367b",
+          "reduced": {
+            "layers.npz": "a43584b9ea2a1db9a16141ac23e81f99ac92f1db60732b858f7d9b82d40dfe8c",
+            "weather.npz": "5d033682b000aa4552a817b8a9136e339acfff37c717ef75eaa332f0b0a798b4",
+            "sample.npy": "45b0007e834f23a2817e39df02dc92eeb01d21a7762bcad5666cfdb7ef6a8701"
+          },
+          "initial_restart": {
+            "pickup.0002265120.data": "96bca4c0ceb122cb15faccae52163f97aba2b433deb72ab956f32f0aac7893c7",
+            "pickup.0002265120.meta": "987791d6e8ac48aff77f776d535ded548d73d4319720037b6555708c9fe51f5d",
+            "pickup_ggl90.0002265120.data": "1a780f923a41244837e6971403ce2cb89e0afcf8f82052ab1a2314e46cc54015",
+            "pickup_ggl90.0002265120.meta": "6e700cc78bc19b17fe82bfdb1a05617deb6680c94b5cce6feca7d22542c3493a",
+            "plasim_restart": "2e529c3473686f849588dc42f1e1cd7ec0017febab161d189ea7c15233c16547"
+          },
+          "final_restart": {
+            "plasim_status": "ca46cef97a56aaba6a1fc6a9ca4a422d6542c9942674179d5d3bd9d6f92727da",
+            "pickup.0002282280.data": "cd92cc2c9707b9f5d734ea6f212b14ed60f8fc067e8da2e91635180a2464b818",
+            "pickup.0002282280.meta": "4ccc7b71161c391cd9b50a0685ee05c0e3b84395ea84124e9db80e7b6efdab7f",
+            "pickup_ggl90.0002282280.data": "e6d4d55c812e5637904e4b3a00e2793e584dc72ca689a6cc2e8fbed700626089",
+            "pickup_ggl90.0002282280.meta": "877e236c5f96019c11690f8afaea719b5e57e5b7ca34cb0c7ef3bacbe70b3eba"
+          },
+          "audit": "45ee864667e609a76c7343a5130d6737a055f0eb5b23324279d27635f80749a7",
+          "probes": [
+            {
+              "index": 77,
+              "timestamp": 7098809,
+              "native": [
+                11.364487418274143,
+                0.9134883327395982
+              ],
+              "spectral": [
+                11.3569754089138,
+                0.9044549935044701
+              ],
+              "delta": [
+                0.00751200936034202,
+                0.009033339235128057
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 1
+            },
+            {
+              "index": 288,
+              "timestamp": 7094662,
+              "native": [
+                10.96031491894553,
+                0.21642658093546624
+              ],
+              "spectral": [
+                11.028721877225449,
+                0.21746936866450323
+              ],
+              "delta": [
+                -0.06840695827991894,
+                -0.001042787729036987
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 591,
+              "timestamp": 7103671,
+              "native": [
+                9.000157024062945,
+                0.5403763016783896
+              ],
+              "spectral": [
+                9.056901837373767,
+                0.5366054473288502
+              ],
+              "delta": [
+                -0.056744813310821485,
+                0.0037708543495393876
+              ],
+              "limited_inputs": 5,
+              "limited_scores": 39
+            }
+          ],
+          "precip": {
+            "liquid": 1.7053025658242404e-13,
+            "solid": 7.105427357601002e-14,
+            "column": 1.7053025658242404e-13
+          },
+          "ground_maximum_mm_day": 4.698478903719661e-06
+        },
+        {
+          "year": 134,
+          "branch": "control",
+          "matched": {
+            "fixed": [
+              12.790126644144046,
+              2.58858118486699
+            ],
+            "local": [
+              9.521465310542258,
+              0.84737957265859
+            ],
+            "excess": [
+              3.268661333601793,
+              1.741201612208401
+            ]
+          },
+          "seconds": 475.87121015181765,
+          "air": {
+            "ts": 295.5567972336106,
+            "top_sw": 210.60335113882442,
+            "top_lw": -208.3765063217342,
+            "prw": 175.32172888465993,
+            "rain": 1.8979879178804477,
+            "clt": 0.5818124932915396,
+            "evap": 1.900572741976815,
+            "sfc_sw": 108.07518152878228,
+            "sfc_lw": -24.47885026629292,
+            "latent": -55.011022130361496,
+            "sensible": -26.434156169618703,
+            "sic": 0.0,
+            "net": 2.2268448170902104,
+            "sample_clear_absorbed": 243.80252664311055,
+            "sample_clear_outgoing": 225.8426197097629,
+            "cloud_solar": -33.19917550428613,
+            "cloud_thermal": 17.466113388028674
+          },
+          "sea": {
+            "whole": {
+              "storage_W_m2": [
+                0.21341635113811408,
+                0.6346097623728904,
+                4.784723580202748
+              ],
+              "end_C": [
+                25.176488638820683,
+                22.97495572906308,
+                16.363630902081546
+              ],
+              "start_C": [
+                25.15066242007338,
+                22.94781849810326,
+                16.318910028651345
+              ],
+              "mean_end_C": 18.034297049499592,
+              "sea_share": 1.0,
+              "volume_end_m": [
+                62.95201029283271,
+                175.67874521396885,
+                788.6578882542254
+              ],
+              "deep_share": 1.0
+            },
+            "near": {
+              "storage_W_m2": [
+                0.7063369158599255,
+                0.3568735317845941,
+                3.213184685062188
+              ],
+              "end_C": [
+                26.911557476029003,
+                26.33264877545898,
+                25.23555997341226
+              ],
+              "start_C": [
+                26.82661826396582,
+                26.315934261372643,
+                25.17869898245089
+              ],
+              "mean_end_C": 25.689726237236275,
+              "sea_share": 0.4070359659616447,
+              "volume_end_m": [
+                62.969886496194775,
+                171.14606211463473,
+                411.68235066948137
+              ],
+              "deep_share": 0.212474287989492
+            },
+            "south": {
+              "storage_W_m2": [
+                -0.16247869013388444,
+                0.2880317906951354,
+                11.210221272746256
+              ],
+              "end_C": [
+                25.21909327433955,
+                22.608691470399858,
+                16.324400969135944
+              ],
+              "start_C": [
+                25.23818948458252,
+                22.5969015808281,
+                16.277815464984286
+              ],
+              "mean_end_C": 17.161252604784455,
+              "sea_share": 0.17648376134084182,
+              "volume_end_m": [
+                63.00010784994862,
+                180.00030814271037,
+                1778.3146285730315
+              ],
+              "deep_share": 0.39794651035918194
+            },
+            "other": {
+              "storage_W_m2": [
+                -0.10904076449191631,
+                1.052910532806148,
+                3.5978170651943704
+              ],
+              "end_C": [
+                23.461184606439605,
+                19.981374149194238,
+                11.565003589117085
+              ],
+              "start_C": [
+                23.473994678243834,
+                19.937734282896592,
+                11.528964953330902
+              ],
+              "mean_end_C": 13.862343813060493,
+              "sea_share": 0.41648027269751353,
+              "volume_end_m": [
+                62.91415809063302,
+                178.27737817247657,
+                737.717319699441
+              ],
+              "deep_share": 0.38957920165132615
+            },
+            "water_residual_m_s": 6.187310981896647e-20,
+            "salt_rel_max": 5.078515386003346e-11,
+            "residual_W_m2": -4.339025065252614e-06,
+            "speed_m_s": 0.11766337257817754,
+            "max_speed_m_s": 0.6064017328557207,
+            "salinity_mean_end": 35.00000000157984
+          },
+          "gas": {
+            "start_ppm": 22.598744668977957,
+            "end_ppm": 22.59909928781852,
+            "emitted_Mt": 48.969438836143496,
+            "removed_Mt": 48.34704581967063,
+            "clipped": true
+          },
+          "trace": {
+            "top_W_m2": 9.380752809874398,
+            "surface_W_m2": 0.8594729803563164,
+            "path_count": 4217241600,
+            "feature_limited": 0.005760760777850622,
+            "score_limited": 0.004841236982960616
+          },
+          "moisture_range_kg_kg": [
+            0.0,
+            0.012566192493714844
+          ],
+          "native_max_error": 3.708144902248023e-14,
+          "start": "46ec41f245dcb3c40cc0349eecb261893fa10c7752a56e313035fb7aea333045",
+          "receipt": "a2f0a51f1acfe61d5b7d102a92f5bcd061904691282194692688f8735bd0bda6",
+          "reduced": {
+            "layers.npz": "11fcde15e4c7c0c2d797ba38407233ee60cbaae0e95aba97d1c0d7e8ff3b0729",
+            "weather.npz": "6763336c3cc5c953f5426e0b389f17835f3dbce6782c15a5f32f415cd3f68f2a",
+            "sample.npy": "da57f3f8d68ace84a00d7fca3d1b762547a1c67707d14088dbc7db1d59344532"
+          },
+          "initial_restart": {
+            "pickup.0002282280.data": "cd92cc2c9707b9f5d734ea6f212b14ed60f8fc067e8da2e91635180a2464b818",
+            "pickup.0002282280.meta": "4ccc7b71161c391cd9b50a0685ee05c0e3b84395ea84124e9db80e7b6efdab7f",
+            "pickup_ggl90.0002282280.data": "e6d4d55c812e5637904e4b3a00e2793e584dc72ca689a6cc2e8fbed700626089",
+            "pickup_ggl90.0002282280.meta": "877e236c5f96019c11690f8afaea719b5e57e5b7ca34cb0c7ef3bacbe70b3eba",
+            "plasim_restart": "ca46cef97a56aaba6a1fc6a9ca4a422d6542c9942674179d5d3bd9d6f92727da"
+          },
+          "final_restart": {
+            "plasim_status": "93ce20e585e34f3cf0d2a187399a637585c26bb9c4c23acd56c16d2cb728b6f4",
+            "pickup.0002299440.data": "49d696a66b65854868a7a02ce6bb4727b658dcab5eed245f97a4be13691af27a",
+            "pickup.0002299440.meta": "fdf539b19639f4e27d45dec06082653f50620c0047ff930e3d6ca8860fb36dbe",
+            "pickup_ggl90.0002299440.data": "33a892f0b4e8dcb97b4bfc02ea1a3c48264bf3d633da4bc6c4fc989eedb14632",
+            "pickup_ggl90.0002299440.meta": "7b347ce2e75664289450aa98c318c02b1d12160b5648160c7b88a8011b89d570"
+          },
+          "audit": "09c3387f14f7396667595edd1cb60cb3deebd85e5fdeac4418b44324f1d9cafc",
+          "probes": [
+            {
+              "index": 397,
+              "timestamp": 7110249,
+              "native": [
+                11.469183073213784,
+                0.8195021226293686
+              ],
+              "spectral": [
+                11.474452772506812,
+                0.8139899221558696
+              ],
+              "delta": [
+                -0.00526969929302723,
+                0.005512200473498985
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 588,
+              "timestamp": 7120402,
+              "native": [
+                6.245891953090201,
+                0.8545474876369573
+              ],
+              "spectral": [
+                6.231438560110689,
+                0.8496745541470285
+              ],
+              "delta": [
+                0.014453392979511648,
+                0.004872933489928788
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 568,
+              "timestamp": 7117542,
+              "native": [
+                9.769573540555122,
+                0.2947764079384815
+              ],
+              "spectral": [
+                9.762196165351268,
+                0.29429968697202846
+              ],
+              "delta": [
+                0.007377375203853731,
+                0.00047672096645301476
+              ],
+              "limited_inputs": 28,
+              "limited_scores": 34
+            }
+          ],
+          "precip": {
+            "liquid": 1.4210854715202004e-13,
+            "solid": 5.684341886080802e-14,
+            "column": 1.1368683772161603e-13
+          },
+          "ground_maximum_mm_day": 4.9034335063424805e-06
+        }
+      ],
+      "whole": {
+        "years": [
+          130,
+          134
+        ],
+        "air": {
+          "ts": 295.5513307495283,
+          "top_sw": 210.7971501547202,
+          "top_lw": -208.40420253118117,
+          "prw": 175.268483990971,
+          "rain": 1.9028015584608373,
+          "clt": 0.5812014951262624,
+          "evap": 1.9016790882369665,
+          "sfc_sw": 108.29835100974178,
+          "sfc_lw": -24.448450090063737,
+          "latent": -55.043044715761496,
+          "sensible": -26.48322778784054,
+          "sic": 0.0,
+          "net": 2.3929476235390155,
+          "sample_clear_absorbed": 243.84438791124558,
+          "sample_clear_outgoing": 225.89802466389352,
+          "cloud_solar": -33.04723775652537,
+          "cloud_thermal": 17.493822132712324,
+          "outgoing_without_increment_W_m2": 217.78748734326882,
+          "net_without_increment_W_m2": -6.9903371885486365
+        },
+        "sea": {
+          "whole": {
+            "total": 6.032644304446298,
+            "upper": 0.8660087328448668,
+            "deep": 5.166635571601431,
+            "levels": [
+              -0.06681396181089497,
+              0.9328226946557617,
+              5.166635571601431
+            ],
+            "initial_C": [
+              25.215379754194824,
+              22.778562863747535,
+              16.121631659312502
+            ],
+            "final_C": [
+              25.176488638820683,
+              22.97495572906308,
+              16.363630902081546
+            ],
+            "share": 1.0,
+            "deep_share": 1.0
+          },
+          "near": {
+            "total": 3.85476792702379,
+            "upper": 0.27681317497813845,
+            "deep": 3.5779547520456516,
+            "levels": [
+              -0.3092708321290291,
+              0.5860840071071676,
+              3.5779547520456516
+            ],
+            "initial_C": [
+              27.092118562250693,
+              26.20546621047976,
+              24.914835132517698
+            ],
+            "final_C": [
+              26.911557476029003,
+              26.33264877545898,
+              25.23555997341226
+            ],
+            "share": 0.4070359659616447,
+            "deep_share": 0.212474287989492
+          },
+          "south": {
+            "total": 13.72291981478909,
+            "upper": 1.50949066113844,
+            "deep": 12.213429153650651,
+            "levels": [
+              0.42179948622076147,
+              1.0876911749176785,
+              12.213429153650651
+            ],
+            "initial_C": [
+              24.97182165797626,
+              22.38551775227094,
+              16.070638471220704
+            ],
+            "final_C": [
+              25.21909327433955,
+              22.608691470399858,
+              16.324400969135944
+            ],
+            "share": 0.17648376134084182,
+            "deep_share": 0.39794651035918194
+          },
+          "other": {
+            "total": 4.902375324994944,
+            "upper": 1.1691675623344633,
+            "deep": 3.7332077626604807,
+            "levels": [
+              -0.03690539691547856,
+              1.2060729592499417,
+              3.7332077626604807
+            ],
+            "initial_C": [
+              23.482861163553146,
+              19.731422458696773,
+              11.378031451181222
+            ],
+            "final_C": [
+              23.461184606439605,
+              19.981374149194238,
+              11.565003589117085
+            ],
+            "share": 0.41648027269751353,
+            "deep_share": 0.38957920165132615
+          }
+        },
+        "trace_top_surface_W_m2": [
+          9.383284812087652,
+          0.8584433164270642
+        ],
+        "matched": {
+          "fixed": [
+            12.611403767742082,
+            2.609070416803966
+          ],
+          "local": [
+            9.35791027868837,
+            0.8549874193152723
+          ],
+          "excess": [
+            3.253493489053713,
+            1.7540829974886936
+          ]
+        },
+        "sea_gain_per_globe_W_m2": 2.3165417230717273,
+        "total_seconds": 2371.2998841938097
+      },
+      "final_three": {
+        "years": [
+          132,
+          134
+        ],
+        "air": {
+          "ts": 295.5486848478923,
+          "top_sw": 210.7485613881145,
+          "top_lw": -208.39663461538055,
+          "prw": 175.17839891760767,
+          "rain": 1.8960215044393343,
+          "clt": 0.5813291835206188,
+          "evap": 1.898846371375802,
+          "sfc_sw": 108.26023245697036,
+          "sfc_lw": -24.497934026188204,
+          "latent": -54.96105330349351,
+          "sensible": -26.601361632778264,
+          "sic": 0.0,
+          "net": 2.351926772733966,
+          "sample_clear_absorbed": 243.81381121943386,
+          "sample_clear_outgoing": 225.8541319931193,
+          "cloud_solar": -33.065249831319335,
+          "cloud_thermal": 17.457497377738765,
+          "outgoing_without_increment_W_m2": 217.7799036006025,
+          "net_without_increment_W_m2": -7.03134221248798
+        },
+        "sea": {
+          "whole": {
+            "total": 5.712723950267403,
+            "upper": 0.7329088114272726,
+            "deep": 4.97981513884013,
+            "levels": [
+              0.04665010163545038,
+              0.6862587097918222,
+              4.97981513884013
+            ],
+            "initial_C": [
+              25.159689990912753,
+              22.8881223160093,
+              16.223709450220056
+            ],
+            "final_C": [
+              25.176488638820683,
+              22.97495572906308,
+              16.363630902081546
+            ],
+            "share": 1.0,
+            "deep_share": 1.0
+          },
+          "near": {
+            "total": 3.945005595630623,
+            "upper": 0.6291589969480769,
+            "deep": 3.3158465986825463,
+            "levels": [
+              0.23699405444120825,
+              0.39216494250686856,
+              3.3158465986825463
+            ],
+            "initial_C": [
+              26.82710987016009,
+              26.281124037106984,
+              25.05744049205931
+            ],
+            "final_C": [
+              26.911557476029003,
+              26.33264877545898,
+              25.23555997341226
+            ],
+            "share": 0.4070359659616447,
+            "deep_share": 0.212474287989492
+          },
+          "south": {
+            "total": 12.30989665390245,
+            "upper": 0.38636480311869487,
+            "deep": 11.923531850783755,
+            "levels": [
+              -0.04415757510476883,
+              0.4305223782234637,
+              11.923531850783755
+            ],
+            "initial_C": [
+              25.23469783089439,
+              22.555728708102908,
+              16.175756731698552
+            ],
+            "final_C": [
+              25.21909327433955,
+              22.608691470399858,
+              16.324400969135944
+            ],
+            "share": 0.17648376134084182,
+            "deep_share": 0.39794651035918194
+          },
+          "other": {
+            "total": 4.644800847825608,
+            "upper": 0.9811541733063968,
+            "deep": 3.6636466745192116,
+            "levels": [
+              -0.10089771364881266,
+              1.0820518869552094,
+              3.6636466745192116
+            ],
+            "initial_C": [
+              23.49674747071808,
+              19.846831823793213,
+              11.454909293774735
+            ],
+            "final_C": [
+              23.461184606439605,
+              19.981374149194238,
+              11.565003589117085
+            ],
+            "share": 0.41648027269751353,
+            "deep_share": 0.38957920165132615
+          }
+        },
+        "trace_top_surface_W_m2": [
+          9.383268985221946,
+          0.8594666987888155
+        ],
+        "matched": {
+          "fixed": [
+            12.61039171846246,
+            2.6078882307149676
+          ],
+          "local": [
+            9.367410668112912,
+            0.8553677923996253
+          ],
+          "excess": [
+            3.242981050349547,
+            1.7525204383153425
+          ]
+        },
+        "sea_gain_per_globe_W_m2": 2.193691972429365,
+        "total_seconds": 1428.5886890089605
+      },
+      "remaining_limit_W_m2": [
+        0.5356841254869948,
+        -0.6775481014820992,
+        -0.38887852386714383
+      ]
+    },
+    "warmer": {
+      "annual": [
+        {
+          "year": 130,
+          "branch": "warmer",
+          "matched": {
+            "fixed": [
+              12.626243386471335,
+              2.6062683428150026
+            ],
+            "local": [
+              9.35659387351109,
+              0.8495817128534219
+            ],
+            "excess": [
+              3.2696495129602607,
+              1.7566866299615793
+            ]
+          },
+          "seconds": 471.06114962301217,
+          "air": {
+            "ts": 295.5804810733001,
+            "top_sw": 210.7347280262399,
+            "top_lw": -208.42864375584435,
+            "prw": 175.7664102413578,
+            "rain": 1.9056326318378658,
+            "clt": 0.58084464120148,
+            "evap": 1.9025323031630683,
+            "sfc_sw": 108.17325318928391,
+            "sfc_lw": -24.323694779278945,
+            "latent": -55.06774055348351,
+            "sensible": -26.238501577573395,
+            "sic": 0.0,
+            "net": 2.3060842703955586,
+            "sample_clear_absorbed": 243.91522945737347,
+            "sample_clear_outgoing": 225.94176696198534,
+            "cloud_solar": -33.180501431133564,
+            "cloud_thermal": 17.51312320614099
+          },
+          "sea": {
+            "whole": {
+              "storage_W_m2": [
+                -0.36913311292409595,
+                3.7342835025521026,
+                3.254288239548943
+              ],
+              "end_C": [
+                25.171388980418612,
+                22.935285523711077,
+                17.152217505672116
+              ],
+              "start_C": [
+                25.215379754194824,
+                22.778562863747535,
+                17.121631659312502
+              ],
+              "mean_end_C": 18.63264816555508,
+              "sea_share": 1.0,
+              "volume_end_m": [
+                62.95447080015867,
+                175.68302934633962,
+                788.6511436145288
+              ],
+              "deep_share": 1.0
+            },
+            "near": {
+              "storage_W_m2": [
+                -1.0694391729241424,
+                2.6442420583560025,
+                2.1781351379109326
+              ],
+              "end_C": [
+                26.964915825685946,
+                26.31865465649214,
+                25.34553195350511
+              ],
+              "start_C": [
+                27.092118562250693,
+                26.20546621047976,
+                25.305797903033916
+              ],
+              "mean_end_C": 25.761356465105536,
+              "sea_share": 0.4070359659616447,
+              "volume_end_m": [
+                62.97597520534965,
+                171.1567136363871,
+                411.6656104385741
+              ],
+              "deep_share": 0.21246746518376347
+            },
+            "south": {
+              "storage_W_m2": [
+                0.4367121335897527,
+                7.0633284413097455,
+                8.377446328474068
+              ],
+              "end_C": [
+                25.02296490656825,
+                22.675413909894885,
+                17.291620452958824
+              ],
+              "start_C": [
+                24.97182165797626,
+                22.38551775227094,
+                17.25680188971948
+              ],
+              "mean_end_C": 18.01202220884619,
+              "sea_share": 0.17648376134084182,
+              "volume_end_m": [
+                63.000059898938396,
+                180.00017113982398,
+                1778.314813526928
+              ],
+              "deep_share": 0.3979499550345777
+            },
+            "other": {
+              "storage_W_m2": [
+                -0.026184928338057637,
+                3.3889218858867127,
+                2.1350967128761833
+              ],
+              "end_C": [
+                23.479790780705873,
+                19.871895463302995,
+                12.541415478035924
+              ],
+              "start_C": [
+                23.482861163553146,
+                19.731422458696773,
+                12.520029835114187
+              ],
+              "mean_end_C": 14.57943637066056,
+              "sea_share": 0.41648027269751353,
+              "volume_end_m": [
+                62.91413563167799,
+                178.27731276412055,
+                737.7174075667518
+              ],
+              "deep_share": 0.38958257978165867
+            },
+            "water_residual_m_s": 7.061144580997665e-20,
+            "salt_rel_max": 5.141664871644025e-11,
+            "residual_W_m2": 2.1439219835180565e-06,
+            "speed_m_s": 0.1170314090575655,
+            "max_speed_m_s": 0.6403612413520456,
+            "salinity_mean_end": 35.000000001646484
+          },
+          "gas": {
+            "start_ppm": 22.597321863140746,
+            "end_ppm": 22.597678215227646,
+            "emitted_Mt": 48.969438836143496,
+            "removed_Mt": 48.344003791746545,
+            "clipped": true
+          },
+          "trace": {
+            "top_W_m2": 9.378124122468401,
+            "surface_W_m2": 0.854298763458009,
+            "path_count": 4217241600,
+            "feature_limited": 0.006363618105256289,
+            "score_limited": 0.0053462068665926085
+          },
+          "moisture_range_kg_kg": [
+            0.0,
+            0.013115566189046222
+          ],
+          "native_max_error": 3.1530333899354446e-14,
+          "start": "e247ff23a579aaec172ea7dc99fcd47aa3387ac883def9a6a53f6e6df5932ef9",
+          "receipt": "0ee0c4b5231d5cdf6f30beac6b6948d764f4650b222c6669d18c39017a0eb45e",
+          "reduced": {
+            "layers.npz": "106fe81a6756f109d11b4da2555ac8614eac54c5924f48320433113490eb586f",
+            "weather.npz": "4a1c939c0e2f74f3aa593e8bcf85979ba8452ee9315027d1e6d17eaa2f49e314",
+            "sample.npy": "1076d497bd6fd443e250c51f98ba9db3563f1dee7e5ade31ef17ae7cb962f98f"
+          },
+          "initial_restart": {
+            "pickup.0002213640.data": "b19c87213f18f680cbf8dec3fb8876875cad2965e05eff1862244d39cd0fd524",
+            "pickup.0002213640.meta": "5bfc3e328f01f4830990d85deba8f24b684c92cb8e40e4c70d34b3c10709b5f1",
+            "pickup_ggl90.0002213640.data": "ada994f73ad35be85eda7ade92aa14b65ccd1567c86549e6b14be56aad758a07",
+            "pickup_ggl90.0002213640.meta": "0babc982bb11dc8dd1364070738e89081f782568cfdc995540d1a3720ced2e00",
+            "plasim_restart": "64bc3c2a63470a6c07bbfd1967242a7ddb3b0ebfabedc3ef7e0feb7bc957e1a5"
+          },
+          "final_restart": {
+            "plasim_status": "91e426e85039a3727adc9a644d3f2e627e4874039366b8377ec77b9c42d80f71",
+            "pickup.0002230800.data": "0cf00bc347d809bcc4f21e517041cb5fe8c75152e59d00ddcba756661788c359",
+            "pickup.0002230800.meta": "6f34020f358b47734a784ed2e3666506cfdd315262677b0ccf337f58ae7d9120",
+            "pickup_ggl90.0002230800.data": "f9a2d1f9c3ce1623f4e067d6d57cf183ba78f728867d9dd675f7ca254d92d08e",
+            "pickup_ggl90.0002230800.meta": "f264f17ef249abdee67dc0759bf84edb01c936475b94274f09e6faf1d0ca48b7"
+          },
+          "audit": "bf809e508eb7d7fe0f8f85fa8c6c6d49ffe03c86f78f1a7eb087c58c720b1ff0",
+          "probes": [
+            {
+              "index": 806,
+              "timestamp": 7048616,
+              "native": [
+                10.741512193449886,
+                0.5497343271114667
+              ],
+              "spectral": [
+                10.745678529774631,
+                0.5496850511644071
+              ],
+              "delta": [
+                -0.004166336324745501,
+                4.927594705961269e-05
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 652,
+              "timestamp": 7043754,
+              "native": [
+                2.261664619758161,
+                0.7079816692194294
+              ],
+              "spectral": [
+                2.2639537470773146,
+                0.7020133926435004
+              ],
+              "delta": [
+                -0.00228912731915365,
+                0.005968276575929021
+              ],
+              "limited_inputs": 7,
+              "limited_scores": 1
+            },
+            {
+              "index": 373,
+              "timestamp": 7038177,
+              "native": [
+                11.373571510451086,
+                1.8139357479907117
+              ],
+              "spectral": [
+                11.378347212981653,
+                1.7953936389026934
+              ],
+              "delta": [
+                -0.004775702530567472,
+                0.018542109088018233
+              ],
+              "limited_inputs": 15,
+              "limited_scores": 44
+            }
+          ],
+          "precip": {
+            "liquid": 2.2737367544323206e-13,
+            "solid": 8.526512829121202e-14,
+            "column": 1.7053025658242404e-13
+          },
+          "ground_maximum_mm_day": 4.823393240371843e-06
+        },
+        {
+          "year": 131,
+          "branch": "warmer",
+          "matched": {
+            "fixed": [
+              12.637513746814335,
+              2.6124742830843344
+            ],
+            "local": [
+              9.368486189350696,
+              0.8549990604201736
+            ],
+            "excess": [
+              3.269027557463648,
+              1.7574752226641588
+            ]
+          },
+          "seconds": 470.79253676813096,
+          "air": {
+            "ts": 295.5383323502248,
+            "top_sw": 210.84370930517696,
+            "top_lw": -208.406315976921,
+            "prw": 175.23783528241825,
+            "rain": 1.9167365231562512,
+            "clt": 0.5807100492888345,
+            "evap": 1.9132579835250016,
+            "sfc_sw": 108.27324271162007,
+            "sfc_lw": -24.437227604233293,
+            "latent": -55.37818941800805,
+            "sensible": -26.13798511228729,
+            "sic": 0.0,
+            "net": 2.4373933282559506,
+            "sample_clear_absorbed": 243.86729477334492,
+            "sample_clear_outgoing": 225.86346907862892,
+            "cloud_solar": -33.023585468167965,
+            "cloud_thermal": 17.457153101707917
+          },
+          "sea": {
+            "whole": {
+              "storage_W_m2": [
+                0.08124589678417543,
+                1.6401262024306693,
+                4.290019486372713
+              ],
+              "end_C": [
+                25.181290737059904,
+                23.004455134524008,
+                17.19236349272967
+              ],
+              "start_C": [
+                25.171388980418612,
+                22.935285523711077,
+                17.152217505672116
+              ],
+              "mean_end_C": 18.675889196395794,
+              "sea_share": 1.0,
+              "volume_end_m": [
+                62.953557604987395,
+                175.6816271242705,
+                788.6534590317691
+              ],
+              "deep_share": 1.0
+            },
+            "near": {
+              "storage_W_m2": [
+                -0.7357347674056696,
+                0.7954073546065545,
+                2.6499694965671035
+              ],
+              "end_C": [
+                26.87952179850329,
+                26.353503584836492,
+                25.39276058435832
+              ],
+              "start_C": [
+                26.964915825685946,
+                26.31865465649214,
+                25.34553195350511
+              ],
+              "mean_end_C": 25.792361236864682,
+              "sea_share": 0.4070359659616447,
+              "volume_end_m": [
+                62.973783181093964,
+                171.15341288611697,
+                411.67110321309985
+              ],
+              "deep_share": 0.21246967630188265
+            },
+            "south": {
+              "storage_W_m2": [
+                1.6481177931980013,
+                2.7310362501377985,
+                11.248327189006938
+              ],
+              "end_C": [
+                25.21632487440097,
+                22.787572580189295,
+                17.33835646935338
+              ],
+              "start_C": [
+                25.02296490656825,
+                22.675413909894885,
+                17.291620452958824
+              ],
+              "mean_end_C": 18.069152769283736,
+              "sea_share": 0.17648376134084182,
+              "volume_end_m": [
+                62.99994225712432,
+                179.9998350203552,
+                1778.315267288211
+              ],
+              "deep_share": 0.39794888823054725
+            },
+            "other": {
+              "storage_W_m2": [
+                0.21573742417234448,
+                2.003416023353628,
+                2.944291919321794
+              ],
+              "end_C": [
+                23.505130035922324,
+                19.95493553143653,
+                12.57090750322323
+              ],
+              "start_C": [
+                23.479790780705873,
+                19.871895463302995,
+                12.541415478035924
+              ],
+              "mean_end_C": 14.618413588432956,
+              "sea_share": 0.41648027269751353,
+              "volume_end_m": [
+                62.914135150043876,
+                178.27731425670873,
+                737.7174065557978
+              ],
+              "deep_share": 0.3895814354675701
+            },
+            "water_residual_m_s": 6.440097377092852e-20,
+            "salt_rel_max": 5.320965890120988e-11,
+            "residual_W_m2": 1.6038824761132238e-05,
+            "speed_m_s": 0.1167249901120378,
+            "max_speed_m_s": 0.6329560826785359,
+            "salinity_mean_end": 35.00000000143221
+          },
+          "gas": {
+            "start_ppm": 22.597678215227646,
+            "end_ppm": 22.598034133210373,
+            "emitted_Mt": 48.969438836143496,
+            "removed_Mt": 48.344765689800944,
+            "clipped": true
+          },
+          "trace": {
+            "top_W_m2": 9.383302779626792,
+            "surface_W_m2": 0.858001661936753,
+            "path_count": 4217241600,
+            "feature_limited": 0.006909941797026758,
+            "score_limited": 0.005063769407946654
+          },
+          "moisture_range_kg_kg": [
+            0.0,
+            0.01264599471936547
+          ],
+          "native_max_error": 2.7755575615628914e-14,
+          "start": "dfcc0c16711f3235621a867cc156a003c93a65a1775d230ecca21fae41a9b9e1",
+          "receipt": "73ceccdb6ca56e88f019dec9168e9549f8b645a6ed9fde313582ccc17c4bd646",
+          "reduced": {
+            "layers.npz": "fb0131247e0f7fd56735dfcde28547884211dfa8f09cda3e62603974eafa5e05",
+            "weather.npz": "9bd2b601ef4b13dbefccbf284ad2a144008a9d2881ba97f18d6c7b4b47edceaa",
+            "sample.npy": "8c950ecbb6bf963e78dd54d4c04404a91915df6c446cffce1e7109ae61d4c329"
+          },
+          "initial_restart": {
+            "pickup.0002230800.data": "0cf00bc347d809bcc4f21e517041cb5fe8c75152e59d00ddcba756661788c359",
+            "pickup.0002230800.meta": "6f34020f358b47734a784ed2e3666506cfdd315262677b0ccf337f58ae7d9120",
+            "pickup_ggl90.0002230800.data": "f9a2d1f9c3ce1623f4e067d6d57cf183ba78f728867d9dd675f7ca254d92d08e",
+            "pickup_ggl90.0002230800.meta": "f264f17ef249abdee67dc0759bf84edb01c936475b94274f09e6faf1d0ca48b7",
+            "plasim_restart": "91e426e85039a3727adc9a644d3f2e627e4874039366b8377ec77b9c42d80f71"
+          },
+          "final_restart": {
+            "plasim_status": "7021e4eb0ce8ef67eab2d858831db02ece7365712a71604918db4b809684dc47",
+            "pickup.0002247960.data": "1e6e9880a9c0d448fd8148c5943265bf38e6dbf3bd30287f9ded16a3b6318876",
+            "pickup.0002247960.meta": "46915ca869ad35e142696095fcd776cf8899498b7f26efebda565f9feb3ba88b",
+            "pickup_ggl90.0002247960.data": "f7d0280ee62f4df3f3f06068a033dec569ec3040a90b014f4bdf4b1ce8fb5fc4",
+            "pickup_ggl90.0002247960.meta": "4277b783182429ed25572d204360592463e029ac69a19b66c76a19fa23211a5e"
+          },
+          "audit": "6597ee65281231195e4142ddd18b741fa72bdc8c7b58846880ff89c5a448b509",
+          "probes": [
+            {
+              "index": 944,
+              "timestamp": 7068350,
+              "native": [
+                11.065341508170944,
+                0.8243156599802413
+              ],
+              "spectral": [
+                11.125777828839079,
+                0.8293876633327322
+              ],
+              "delta": [
+                -0.06043632066813487,
+                -0.005072003352490917
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 563,
+              "timestamp": 7065347,
+              "native": [
+                11.738607941636653,
+                1.3483261913157054
+              ],
+              "spectral": [
+                11.801871515464562,
+                1.3426459751935178
+              ],
+              "delta": [
+                -0.06326357382790881,
+                0.005680216122187609
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 247,
+              "timestamp": 7054479,
+              "native": [
+                1.9801131330481718,
+                0.5709233175955692
+              ],
+              "spectral": [
+                1.984879467728573,
+                0.5570470351655685
+              ],
+              "delta": [
+                -0.0047663346804012185,
+                0.01387628243000072
+              ],
+              "limited_inputs": 10,
+              "limited_scores": 35
+            }
+          ],
+          "precip": {
+            "liquid": 1.7053025658242404e-13,
+            "solid": 5.684341886080802e-14,
+            "column": 1.4210854715202004e-13
+          },
+          "ground_maximum_mm_day": 5.131221229248695e-06
+        },
+        {
+          "year": 132,
+          "branch": "warmer",
+          "matched": {
+            "fixed": [
+              12.43942835725369,
+              2.635813495722676
+            ],
+            "local": [
+              9.19596600099769,
+              0.859344302141831
+            ],
+            "excess": [
+              3.243462356255998,
+              1.7764691935808492
+            ]
+          },
+          "seconds": 475.2155803479254,
+          "air": {
+            "ts": 295.57476649562955,
+            "top_sw": 210.92100911867448,
+            "top_lw": -208.0442030736317,
+            "prw": 176.1596218424788,
+            "rain": 1.9099623687648732,
+            "clt": 0.5820166169329808,
+            "evap": 1.9116991830331136,
+            "sfc_sw": 108.3732763888313,
+            "sfc_lw": -24.337759478937976,
+            "latent": -55.3330707887809,
+            "sensible": -26.365375935169546,
+            "sic": 0.0,
+            "net": 2.8768060450427697,
+            "sample_clear_absorbed": 243.84422027532014,
+            "sample_clear_outgoing": 225.72953834078223,
+            "cloud_solar": -32.923211156645664,
+            "cloud_thermal": 17.68533526715052
+          },
+          "sea": {
+            "whole": {
+              "storage_W_m2": [
+                0.26925240832171177,
+                1.230647042013493,
+                4.508156599506008
+              ],
+              "end_C": [
+                25.21305344912093,
+                23.056342297758825,
+                17.234574456441777
+              ],
+              "start_C": [
+                25.181290737059904,
+                23.004455134524008,
+                17.19236349272967
+              ],
+              "mean_end_C": 18.719106234122428,
+              "sea_share": 1.0,
+              "volume_end_m": [
+                62.953163279970745,
+                175.6806821637836,
+                788.6547983172727
+              ],
+              "deep_share": 1.0
+            },
+            "near": {
+              "storage_W_m2": [
+                -0.27951426461982903,
+                0.5263716923791822,
+                2.835868679497138
+              ],
+              "end_C": [
+                26.84714148060146,
+                26.376593200298906,
+                25.443457726322215
+              ],
+              "start_C": [
+                26.87952179850329,
+                26.353503584836492,
+                25.39276058435832
+              ],
+              "mean_end_C": 25.827634980184516,
+              "sea_share": 0.4070359659616447,
+              "volume_end_m": [
+                62.9728016172316,
+                171.15105258434494,
+                411.67444507873427
+              ],
+              "deep_share": 0.21247104027247088
+            },
+            "south": {
+              "storage_W_m2": [
+                1.3549576229765667,
+                1.5294908883162468,
+                11.493758263590118
+              ],
+              "end_C": [
+                25.375234568721652,
+                22.85034622434135,
+                17.38611841084544
+              ],
+              "start_C": [
+                25.21632487440097,
+                22.787572580189295,
+                17.33835646935338
+              ],
+              "mean_end_C": 18.121716262973045,
+              "sea_share": 0.17648376134084182,
+              "volume_end_m": [
+                62.99998647866256,
+                179.9999613676073,
+                1778.3150967194208
+              ],
+              "deep_share": 0.39794817426824075
+            },
+            "other": {
+              "storage_W_m2": [
+                0.34550675912917256,
+                1.7923166492608926,
+                3.1823700875944567
+              ],
+              "end_C": [
+                23.545713284087913,
+                20.029227601944672,
+                12.602783887828952
+              ],
+              "start_C": [
+                23.505130035922324,
+                19.95493553143653,
+                12.57090750322323
+              ],
+              "mean_end_C": 14.65857404831033,
+              "sea_share": 0.41648027269751353,
+              "volume_end_m": [
+                62.91412891300132,
+                178.2772985752615,
+                737.7174284742874
+              ],
+              "deep_share": 0.38958078545928826
+            },
+            "water_residual_m_s": 7.64554768376638e-20,
+            "salt_rel_max": 5.049560769521122e-11,
+            "residual_W_m2": -2.3546950616057847e-05,
+            "speed_m_s": 0.11763609501224333,
+            "max_speed_m_s": 0.6256752836370351,
+            "salinity_mean_end": 35.00000000132051
+          },
+          "gas": {
+            "start_ppm": 22.598034133210373,
+            "end_ppm": 22.59838961761775,
+            "emitted_Mt": 48.969438836143496,
+            "removed_Mt": 48.34552665971955,
+            "clipped": true
+          },
+          "trace": {
+            "top_W_m2": 9.341583961370842,
+            "surface_W_m2": 0.8544484494428827,
+            "path_count": 4217241600,
+            "feature_limited": 0.006652231401682085,
+            "score_limited": 0.005434006436814054
+          },
+          "moisture_range_kg_kg": [
+            0.0,
+            0.011785842895969685
+          ],
+          "native_max_error": 2.886579864025407e-14,
+          "start": "63fd5861849e05dcc70731b199296ba055483463b7b40fe267283c28dad8b5f7",
+          "receipt": "79085861b50533cd94a4302d2ad93ef58664b8e052c1236b474132e404ef6440",
+          "reduced": {
+            "layers.npz": "daf4d53d0db7f11c375c8fbd7069ace73278a5e7a4ca30492c9c3fa4e3f746de",
+            "weather.npz": "10c693e9bd710ed4f2d42ea4a68ca8557563c06a25388021f7cede8b53f4465c",
+            "sample.npy": "fe7f20c257e4e39be4da36a601eb1a117775d0853c485ea76ba9d609a83e3826"
+          },
+          "initial_restart": {
+            "pickup.0002247960.data": "1e6e9880a9c0d448fd8148c5943265bf38e6dbf3bd30287f9ded16a3b6318876",
+            "pickup.0002247960.meta": "46915ca869ad35e142696095fcd776cf8899498b7f26efebda565f9feb3ba88b",
+            "pickup_ggl90.0002247960.data": "f7d0280ee62f4df3f3f06068a033dec569ec3040a90b014f4bdf4b1ce8fb5fc4",
+            "pickup_ggl90.0002247960.meta": "4277b783182429ed25572d204360592463e029ac69a19b66c76a19fa23211a5e",
+            "plasim_restart": "7021e4eb0ce8ef67eab2d858831db02ece7365712a71604918db4b809684dc47"
+          },
+          "final_restart": {
+            "plasim_status": "c3b03aba257e720d888e3f8fff72f44451cc9adbf216b3fb1df0bed1400854f4",
+            "pickup.0002265120.data": "9afc1aa5cc97f9f474a825dd839befdaf96f603dc80910ddb61f56b006a3c542",
+            "pickup.0002265120.meta": "987791d6e8ac48aff77f776d535ded548d73d4319720037b6555708c9fe51f5d",
+            "pickup_ggl90.0002265120.data": "188d0387ca55722806edafc5f0147654bb978fd0bba3e6ac9fbd2f9b87e4697b",
+            "pickup_ggl90.0002265120.meta": "6e700cc78bc19b17fe82bfdb1a05617deb6680c94b5cce6feca7d22542c3493a"
+          },
+          "audit": "6d156d6f4f7c223a67c1f76afebcc0f157b89ba861a2af1129270f1fc7e31fbe",
+          "probes": [
+            {
+              "index": 823,
+              "timestamp": 7085367,
+              "native": [
+                11.872263461336283,
+                0.7940166919102137
+              ],
+              "spectral": [
+                11.870576146426297,
+                0.7886173865041568
+              ],
+              "delta": [
+                0.0016873149099865259,
+                0.005399305406056931
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 226,
+              "timestamp": 7085796,
+              "native": [
+                10.704004627460083,
+                0.7912516286423671
+              ],
+              "spectral": [
+                10.767272904833552,
+                0.7969171664881531
+              ],
+              "delta": [
+                -0.06326827737346896,
+                -0.005665537845786051
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 515,
+              "timestamp": 7075643,
+              "native": [
+                1.913894599786975,
+                0.3321339353727195
+              ],
+              "spectral": [
+                1.9170149258504399,
+                0.332213894900606
+              ],
+              "delta": [
+                -0.0031203260634649066,
+                -7.995952788647509e-05
+              ],
+              "limited_inputs": 17,
+              "limited_scores": 33
+            }
+          ],
+          "precip": {
+            "liquid": 1.4210854715202004e-13,
+            "solid": 8.526512829121202e-14,
+            "column": 1.4210854715202004e-13
+          },
+          "ground_maximum_mm_day": 4.77550298683127e-06
+        },
+        {
+          "year": 133,
+          "branch": "warmer",
+          "matched": {
+            "fixed": [
+              12.638431887568325,
+              2.611964066892588
+            ],
+            "local": [
+              9.293022630234566,
+              0.8416130733449914
+            ],
+            "excess": [
+              3.345409257333772,
+              1.7703509935475954
+            ]
+          },
+          "seconds": 474.7531600149814,
+          "air": {
+            "ts": 295.6792984938929,
+            "top_sw": 210.72661658192473,
+            "top_lw": -207.79585839111388,
+            "prw": 177.74674423141363,
+            "rain": 1.9060185627687176,
+            "clt": 0.5840306025278759,
+            "evap": 1.9080389482304603,
+            "sfc_sw": 108.087814322519,
+            "sfc_lw": -24.06505243434659,
+            "latent": -55.227127338140114,
+            "sensible": -26.36732527917546,
+            "sic": 0.0,
+            "net": 2.930758190810849,
+            "sample_clear_absorbed": 243.8454712711342,
+            "sample_clear_outgoing": 225.68387615478926,
+            "cloud_solar": -33.118854689209456,
+            "cloud_thermal": 17.88801776367538
+          },
+          "sea": {
+            "whole": {
+              "storage_W_m2": [
+                0.5026383469275352,
+                1.6319873611939482,
+                4.0746260960892275
+              ],
+              "end_C": [
+                25.2718415401306,
+                23.124851185138514,
+                17.27278669363416
+              ],
+              "start_C": [
+                25.21305344912093,
+                23.056342297758825,
+                17.234574456441777
+              ],
+              "mean_end_C": 18.763770509430554,
+              "sea_share": 1.0,
+              "volume_end_m": [
+                62.9536910034857,
+                175.68171307157928,
+                788.653239685962
+              ],
+              "deep_share": 1.0
+            },
+            "near": {
+              "storage_W_m2": [
+                0.8910814083021019,
+                1.1902170589778773,
+                2.5262285957079484
+              ],
+              "end_C": [
+                26.951165662335576,
+                26.427605774891283,
+                25.48903142834843
+              ],
+              "start_C": [
+                26.84714148060146,
+                26.376593200298906,
+                25.443457726322215
+              ],
+              "mean_end_C": 25.880356085240354,
+              "sea_share": 0.4070359659616447,
+              "volume_end_m": [
+                62.974060503686665,
+                171.15348268716392,
+                411.67075608946027
+              ],
+              "deep_share": 0.21246955623964417
+            },
+            "south": {
+              "storage_W_m2": [
+                -0.08741105842850648,
+                2.372838642576837,
+                9.837911241252257
+              ],
+              "end_C": [
+                25.36496323597811,
+                22.947740683948815,
+                17.42699985671748
+              ],
+              "start_C": [
+                25.375234568721652,
+                22.85034622434135,
+                17.38611841084544
+              ],
+              "mean_end_C": 18.166036466028935,
+              "sea_share": 0.17648376134084182,
+              "volume_end_m": [
+                63.0000326883883,
+                180.00009339539514,
+                1778.3149184819072
+              ],
+              "deep_share": 0.39794892085549605
+            },
+            "other": {
+              "storage_W_m2": [
+                0.37303759075261667,
+                1.7498037001173745,
+                3.1457159094622997
+              ],
+              "end_C": [
+                23.58952134723789,
+                20.101750784287557,
+                12.634294546733546
+              ],
+              "start_C": [
+                23.545713284087913,
+                20.029227601944672,
+                12.602783887828952
+              ],
+              "mean_end_C": 14.698344722105418,
+              "sea_share": 0.41648027269751353,
+              "volume_end_m": [
+                62.91414609553059,
+                178.27734291778623,
+                737.7173669492337
+              ],
+              "deep_share": 0.3895815229048598
+            },
+            "water_residual_m_s": 6.554000147441404e-20,
+            "salt_rel_max": 5.1534776446260366e-11,
+            "residual_W_m2": 1.1560657960370257e-05,
+            "speed_m_s": 0.11729285803116933,
+            "max_speed_m_s": 0.577372312261544,
+            "salinity_mean_end": 35.00000000147132
+          },
+          "gas": {
+            "start_ppm": 22.59838961761775,
+            "end_ppm": 22.598744668977957,
+            "emitted_Mt": 48.969438836143496,
+            "removed_Mt": 48.34628670263303,
+            "clipped": true
+          },
+          "trace": {
+            "top_W_m2": 9.292257596084134,
+            "surface_W_m2": 0.8480222079909668,
+            "path_count": 4217241600,
+            "feature_limited": 0.0074657176387523064,
+            "score_limited": 0.006806423184291837
+          },
+          "moisture_range_kg_kg": [
+            0.0,
+            0.011852608346106863
+          ],
+          "native_max_error": 3.086420008457935e-14,
+          "start": "b636f1b3e0d24caef6a4a0b588dab878e6495f383ea3106d97d5d475547ad37f",
+          "receipt": "169aec1b934df3838aa3556e0614f28090b047c3ae0f2d6aef84f6794edaef50",
+          "reduced": {
+            "layers.npz": "c9ed8e9aaf7e3fb30d45031b39b5e19dd2f57e98011ea57c5e9c13ad30971b82",
+            "weather.npz": "fc8b34539577044b900ae17c00cf99f95b19b4ab9e0c2aced127402af6381c13",
+            "sample.npy": "6edeb94c3b53c135562c711b9b4b9cff5d79366c7f6271ba15f1cf228176944c"
+          },
+          "initial_restart": {
+            "pickup.0002265120.data": "9afc1aa5cc97f9f474a825dd839befdaf96f603dc80910ddb61f56b006a3c542",
+            "pickup.0002265120.meta": "987791d6e8ac48aff77f776d535ded548d73d4319720037b6555708c9fe51f5d",
+            "pickup_ggl90.0002265120.data": "188d0387ca55722806edafc5f0147654bb978fd0bba3e6ac9fbd2f9b87e4697b",
+            "pickup_ggl90.0002265120.meta": "6e700cc78bc19b17fe82bfdb1a05617deb6680c94b5cce6feca7d22542c3493a",
+            "plasim_restart": "c3b03aba257e720d888e3f8fff72f44451cc9adbf216b3fb1df0bed1400854f4"
+          },
+          "final_restart": {
+            "plasim_status": "e3f31a8ea7c94b954d6f47e28cdbb7dfb5ea61bbf0938e80a01cde6e668825f9",
+            "pickup.0002282280.data": "e6d5935b3c60a21e434a00f4daa7fbfc3dc6909764af205d31870c12cd6be8ef",
+            "pickup.0002282280.meta": "4ccc7b71161c391cd9b50a0685ee05c0e3b84395ea84124e9db80e7b6efdab7f",
+            "pickup_ggl90.0002282280.data": "d931c084d0a7a8c3cf505c5e9df8dd8517f153c511bfbbf1eb54c75075802660",
+            "pickup_ggl90.0002282280.meta": "877e236c5f96019c11690f8afaea719b5e57e5b7ca34cb0c7ef3bacbe70b3eba"
+          },
+          "audit": "eb1695ddb9872be548f0949a61d7e493566be9c553e297fa95d3310799cd44ac",
+          "probes": [
+            {
+              "index": 77,
+              "timestamp": 7098809,
+              "native": [
+                4.231456208107577,
+                0.9165375909043703
+              ],
+              "spectral": [
+                4.234837650858403,
+                0.912126912220976
+              ],
+              "delta": [
+                -0.0033814427508263023,
+                0.004410678683394287
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 288,
+              "timestamp": 7094662,
+              "native": [
+                10.697769700918572,
+                0.6118755194643483
+              ],
+              "spectral": [
+                10.69810099259816,
+                0.6162255071930944
+              ],
+              "delta": [
+                -0.00033129167958811934,
+                -0.004349987728746174
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 394,
+              "timestamp": 7092660,
+              "native": [
+                11.55769161112721,
+                1.7365061648169784
+              ],
+              "spectral": [
+                11.71847384469723,
+                1.8028750642747564
+              ],
+              "delta": [
+                -0.1607822335700213,
+                -0.06636889945777802
+              ],
+              "limited_inputs": 15,
+              "limited_scores": 51
+            }
+          ],
+          "precip": {
+            "liquid": 1.7053025658242404e-13,
+            "solid": 5.684341886080802e-14,
+            "column": 1.1368683772161603e-13
+          },
+          "ground_maximum_mm_day": 4.9907874171140065e-06
+        },
+        {
+          "year": 134,
+          "branch": "warmer",
+          "matched": {
+            "fixed": [
+              12.65633138839751,
+              2.6558204419896785
+            ],
+            "local": [
+              9.302912817929997,
+              0.8499812586650959
+            ],
+            "excess": [
+              3.353418570467492,
+              1.8058391833245768
+            ]
+          },
+          "seconds": 480.8758992170915,
+          "air": {
+            "ts": 295.7720751909884,
+            "top_sw": 210.69490689328177,
+            "top_lw": -207.74613911994865,
+            "prw": 178.57777156721693,
+            "rain": 1.898150899267675,
+            "clt": 0.5850184225787137,
+            "evap": 1.9051957674445288,
+            "sfc_sw": 108.06890214075828,
+            "sfc_lw": -23.8836929162725,
+            "latent": -55.14483304485256,
+            "sensible": -26.530285315677816,
+            "sic": 0.0,
+            "net": 2.948767773333117,
+            "sample_clear_absorbed": 243.83967771584415,
+            "sample_clear_outgoing": 225.7928375343117,
+            "cloud_solar": -33.14477082256238,
+            "cloud_thermal": 18.04669841436305
+          },
+          "sea": {
+            "whole": {
+              "storage_W_m2": [
+                0.7487712922118799,
+                1.260642873337553,
+                4.4499402242365775
+              ],
+              "end_C": [
+                25.36031372430654,
+                23.17820481708088,
+                17.31439503873469
+              ],
+              "start_C": [
+                25.2718415401306,
+                23.124851185138514,
+                17.27278669363416
+              ],
+              "mean_end_C": 18.810233818034416,
+              "sea_share": 1.0,
+              "volume_end_m": [
+                62.95224682633072,
+                175.67922063866803,
+                788.6571762960283
+              ],
+              "deep_share": 1.0
+            },
+            "near": {
+              "storage_W_m2": [
+                1.2342055956067899,
+                1.1756970012239192,
+                2.9311869516819606
+              ],
+              "end_C": [
+                27.097515825224004,
+                26.479313540632027,
+                25.54104600751202
+              ],
+              "start_C": [
+                26.951165662335576,
+                26.427605774891283,
+                25.48903142834843
+              ],
+              "mean_end_C": 25.941470895712502,
+              "sea_share": 0.4070359659616447,
+              "volume_end_m": [
+                62.97051278944458,
+                171.14735782531275,
+                411.68042866555345
+              ],
+              "deep_share": 0.21247348782950698
+            },
+            "south": {
+              "storage_W_m2": [
+                0.2540775597221196,
+                0.6116068846831848,
+                10.954924439109712
+              ],
+              "end_C": [
+                25.394762223472373,
+                22.972846413177777,
+                17.472521353284513
+              ],
+              "start_C": [
+                25.36496323597811,
+                22.947740683948815,
+                17.42699985671748
+              ],
+              "mean_end_C": 18.209249956430103,
+              "sea_share": 0.17648376134084182,
+              "volume_end_m": [
+                63.00003907770173,
+                180.00011165057637,
+                1778.3148938374122
+              ],
+              "deep_share": 0.3979469289645603
+            },
+            "other": {
+              "storage_W_m2": [
+                0.4839716913630047,
+                1.6186918552681502,
+                3.177762618031556
+              ],
+              "end_C": [
+                23.646366551285606,
+                20.168845162836664,
+                12.666124996311895
+              ],
+              "start_C": [
+                23.58952134723789,
+                20.101750784287557,
+                12.634294546733546
+              ],
+              "mean_end_C": 14.738204990962444,
+              "sea_share": 0.41648027269751353,
+              "volume_end_m": [
+                62.91414307624819,
+                178.27733663755035,
+                737.717376248752
+              ],
+              "deep_share": 0.3895795832059326
+            },
+            "water_residual_m_s": 8.150706883852513e-20,
+            "salt_rel_max": 5.1690429714312813e-11,
+            "residual_W_m2": -8.544314764786486e-06,
+            "speed_m_s": 0.11797971668804473,
+            "max_speed_m_s": 0.6396490869842352,
+            "salinity_mean_end": 35.000000001599005
+          },
+          "gas": {
+            "start_ppm": 22.598744668977957,
+            "end_ppm": 22.59909928781852,
+            "emitted_Mt": 48.969438836143496,
+            "removed_Mt": 48.34704581967063,
+            "clipped": true
+          },
+          "trace": {
+            "top_W_m2": 9.281548220227952,
+            "surface_W_m2": 0.8420478073149863,
+            "path_count": 4217241600,
+            "feature_limited": 0.007865299441227176,
+            "score_limited": 0.007511004349383256
+          },
+          "moisture_range_kg_kg": [
+            0.0,
+            0.01251628524434951
+          ],
+          "native_max_error": 2.9976021664879227e-14,
+          "start": "74aaa9d430a398091247204e0f488d5c476ccd43b149cf7dc4c0886eb71d3885",
+          "receipt": "270b9e43bdf0d76f122971ce1f7e16ea4ffb9834c7fec738ef98a59833148ace",
+          "reduced": {
+            "layers.npz": "1a1d4c944a74397ba4d62ea3a2a6ecbdde8b3aeb977ebcfefae5871f0df07041",
+            "weather.npz": "624ef1de256451634cfc3db874717709591eb835dca00e5fab75b2ff0b155178",
+            "sample.npy": "8fb79cd0a297b30776ecf11069edee4db5703a2511ac63790c3f1d6e7e3eb50b"
+          },
+          "initial_restart": {
+            "pickup.0002282280.data": "e6d5935b3c60a21e434a00f4daa7fbfc3dc6909764af205d31870c12cd6be8ef",
+            "pickup.0002282280.meta": "4ccc7b71161c391cd9b50a0685ee05c0e3b84395ea84124e9db80e7b6efdab7f",
+            "pickup_ggl90.0002282280.data": "d931c084d0a7a8c3cf505c5e9df8dd8517f153c511bfbbf1eb54c75075802660",
+            "pickup_ggl90.0002282280.meta": "877e236c5f96019c11690f8afaea719b5e57e5b7ca34cb0c7ef3bacbe70b3eba",
+            "plasim_restart": "e3f31a8ea7c94b954d6f47e28cdbb7dfb5ea61bbf0938e80a01cde6e668825f9"
+          },
+          "final_restart": {
+            "plasim_status": "f16e4a284c38e663208441555e8a540b57a678f222e6e92223907885cb93abc2",
+            "pickup.0002299440.data": "a71c8cba61926a11603be39a68bdbb12f3fbca758f9a0008418c820b63bde821",
+            "pickup.0002299440.meta": "fdf539b19639f4e27d45dec06082653f50620c0047ff930e3d6ca8860fb36dbe",
+            "pickup_ggl90.0002299440.data": "c567a2fb0d45395d960082d0129fee4890f00394786a55c6d059d474b95f4d38",
+            "pickup_ggl90.0002299440.meta": "7b347ce2e75664289450aa98c318c02b1d12160b5648160c7b88a8011b89d570"
+          },
+          "audit": "e4e5daee1dd919d9e9c0304987ce62e53525a799888c65d497e5195a72b34187",
+          "probes": [
+            {
+              "index": 397,
+              "timestamp": 7110249,
+              "native": [
+                9.435530701223756,
+                0.7572418037806126
+              ],
+              "spectral": [
+                9.425044861007526,
+                0.7503690775729522
+              ],
+              "delta": [
+                0.010485840216230002,
+                0.006872726207660329
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 588,
+              "timestamp": 7120402,
+              "native": [
+                9.588573814163096,
+                0.9663555921189468
+              ],
+              "spectral": [
+                9.581031368997081,
+                0.9637291526620075
+              ],
+              "delta": [
+                0.007542445166015099,
+                0.0026264394569393
+              ],
+              "limited_inputs": 0,
+              "limited_scores": 0
+            },
+            {
+              "index": 484,
+              "timestamp": 7105530,
+              "native": [
+                2.1938939538218882,
+                0.38285958291189814
+              ],
+              "spectral": [
+                2.179183493400838,
+                0.3827688997657026
+              ],
+              "delta": [
+                0.014710460421050175,
+                9.068314619553597e-05
+              ],
+              "limited_inputs": 14,
+              "limited_scores": 35
+            }
+          ],
+          "precip": {
+            "liquid": 1.7053025658242404e-13,
+            "solid": 5.684341886080802e-14,
+            "column": 1.4210854715202004e-13
+          },
+          "ground_maximum_mm_day": 4.892107341447627e-06
+        }
+      ],
+      "whole": {
+        "years": [
+          130,
+          134
+        ],
+        "air": {
+          "ts": 295.62899072080717,
+          "top_sw": 210.78419398505957,
+          "top_lw": -208.0842320634919,
+          "prw": 176.6976766329771,
+          "rain": 1.9073001971590766,
+          "clt": 0.5825240665059769,
+          "evap": 1.9081448370792344,
+          "sfc_sw": 108.1952977506025,
+          "sfc_lw": -24.20948544261386,
+          "latent": -55.230192228653024,
+          "sensible": -26.3278946439767,
+          "sic": 0.0,
+          "net": 2.699961921567649,
+          "sample_clear_absorbed": 243.86237869860338,
+          "sample_clear_outgoing": 225.80229761409947,
+          "cloud_solar": -33.078184713543806,
+          "cloud_thermal": 17.71806555060757,
+          "outgoing_without_increment_W_m2": 217.41959539944753,
+          "net_without_increment_W_m2": -6.635401414387976
+        },
+        "sea": {
+          "whole": {
+            "total": 6.261498491720488,
+            "upper": 2.1460923625697945,
+            "deep": 4.115406129150694,
+            "levels": [
+              0.24655496626424128,
+              1.899537396305553,
+              4.115406129150694
+            ],
+            "initial_C": [
+              25.215379754194824,
+              22.778562863747535,
+              17.121631659312502
+            ],
+            "final_C": [
+              25.36031372430654,
+              23.17820481708088,
+              17.31439503873469
+            ],
+            "share": 1.0,
+            "deep_share": 1.0
+          },
+          "near": {
+            "total": 3.8987845651735737,
+            "upper": 1.2745067929005571,
+            "deep": 2.6242777722730164,
+            "levels": [
+              0.008119759791850135,
+              1.266387033108707,
+              2.6242777722730164
+            ],
+            "initial_C": [
+              27.092118562250693,
+              26.20546621047976,
+              25.305797903033916
+            ],
+            "final_C": [
+              27.097515825224004,
+              26.479313540632027,
+              25.54104600751202
+            ],
+            "share": 0.4070359659616447,
+            "deep_share": 0.21247348782950698
+          },
+          "south": {
+            "total": 13.965424523902968,
+            "upper": 3.5829510316163495,
+            "deep": 10.382473492286618,
+            "levels": [
+              0.7212908102115868,
+              2.8616602214047626,
+              10.382473492286618
+            ],
+            "initial_C": [
+              24.97182165797626,
+              22.38551775227094,
+              17.25680188971948
+            ],
+            "final_C": [
+              25.394762223472373,
+              22.972846413177777,
+              17.472521353284513
+            ],
+            "share": 0.17648376134084182,
+            "deep_share": 0.3979469289645603
+          },
+          "other": {
+            "total": 5.306091179650426,
+            "upper": 2.3890437301931677,
+            "deep": 2.9170474494572582,
+            "levels": [
+              0.27841370741581617,
+              2.1106300227773516,
+              2.9170474494572582
+            ],
+            "initial_C": [
+              23.482861163553146,
+              19.731422458696773,
+              12.520029835114187
+            ],
+            "final_C": [
+              23.646366551285606,
+              20.168845162836664,
+              12.666124996311895
+            ],
+            "share": 0.41648027269751353,
+            "deep_share": 0.3895795832059326
+          }
+        },
+        "trace_top_surface_W_m2": [
+          9.335363335955625,
+          0.8513637780287195
+        ],
+        "matched": {
+          "fixed": [
+            12.59958975330104,
+            2.624468126100856
+          ],
+          "local": [
+            9.303396302404806,
+            0.8511038814851026
+          ],
+          "excess": [
+            3.2961934508962343,
+            1.773364244615752
+          ]
+        },
+        "sea_gain_per_globe_W_m2": 2.4044219703671943,
+        "total_seconds": 2372.6983259711415
+      },
+      "final_three": {
+        "years": [
+          132,
+          134
+        ],
+        "air": {
+          "ts": 295.6753800601703,
+          "top_sw": 210.7808441979603,
+          "top_lw": -207.86206686156473,
+          "prw": 177.49471254703644,
+          "rain": 1.9047106102670888,
+          "clt": 0.5836885473465235,
+          "evap": 1.9083112995693676,
+          "sfc_sw": 108.17666428403619,
+          "sfc_lw": -24.095501609852352,
+          "latent": -55.23501039059119,
+          "sensible": -26.42099551000761,
+          "sic": 0.0,
+          "net": 2.9187773363955785,
+          "sample_clear_absorbed": 243.84312308743282,
+          "sample_clear_outgoing": 225.73541734329442,
+          "cloud_solar": -33.0622788894725,
+          "cloud_thermal": 17.87335048172965,
+          "outgoing_without_increment_W_m2": 217.16719678745903,
+          "net_without_increment_W_m2": -6.386352589498733
+        },
+        "sea": {
+          "whole": {
+            "total": 6.225554081279311,
+            "upper": 1.8813131080020402,
+            "deep": 4.34424097327727,
+            "levels": [
+              0.5068873491537089,
+              1.3744257588483313,
+              4.34424097327727
+            ],
+            "initial_C": [
+              25.181290737059904,
+              23.004455134524008,
+              17.19236349272967
+            ],
+            "final_C": [
+              25.36031372430654,
+              23.17820481708088,
+              17.31439503873469
+            ],
+            "share": 1.0,
+            "deep_share": 1.0
+          },
+          "near": {
+            "total": 4.343780906252363,
+            "upper": 1.579352830623347,
+            "deep": 2.764428075629016,
+            "levels": [
+              0.615257579763021,
+              0.9640952508603262,
+              2.764428075629016
+            ],
+            "initial_C": [
+              26.87952179850329,
+              26.353503584836492,
+              25.39276058435832
+            ],
+            "final_C": [
+              27.097515825224004,
+              26.479313540632027,
+              25.54104600751202
+            ],
+            "share": 0.4070359659616447,
+            "deep_share": 0.21247348782950698
+          },
+          "south": {
+            "total": 12.774051494599512,
+            "upper": 2.0118535132821496,
+            "deep": 10.762197981317362,
+            "levels": [
+              0.5072080414233934,
+              1.5046454718587563,
+              10.762197981317362
+            ],
+            "initial_C": [
+              25.21632487440097,
+              22.787572580189295,
+              17.33835646935338
+            ],
+            "final_C": [
+              25.394762223472373,
+              22.972846413177777,
+              17.472521353284513
+            ],
+            "share": 0.17648376134084182,
+            "deep_share": 0.3979469289645603
+          },
+          "other": {
+            "total": 5.289725620326507,
+            "upper": 2.12110941529707,
+            "deep": 3.1686162050294375,
+            "levels": [
+              0.4008386804149313,
+              1.720270734882139,
+              3.1686162050294375
+            ],
+            "initial_C": [
+              23.505130035922324,
+              19.95493553143653,
+              12.57090750322323
+            ],
+            "final_C": [
+              23.646366551285606,
+              20.168845162836664,
+              12.666124996311895
+            ],
+            "share": 0.41648027269751353,
+            "deep_share": 0.3895795832059326
+          }
+        },
+        "trace_top_surface_W_m2": [
+          9.305129925894311,
+          0.8481728215829453
+        ],
+        "matched": {
+          "fixed": [
+            12.578063877739842,
+            2.6345326682016474
+          ],
+          "local": [
+            9.26396714972075,
+            0.8503128780506394
+          ],
+          "excess": [
+            3.3140967280190874,
+            1.784219790151007
+          ]
+        },
+        "sea_gain_per_globe_W_m2": 2.3906192791598193,
+        "total_seconds": 1430.8446395799983
+      },
+      "remaining_limit_W_m2": [
+        0.43334602614411705,
+        -0.7538328305734959,
+        -0.03846870971689782
+      ]
+    }
+  },
+  "heat_difference": {
+    "initial_J_m2": 3296579867.1938176,
+    "final_J_m2": 3331924107.876444,
+    "final_fraction": 1.010721487755949,
+    "deep_fraction": 0.9507514206745755,
+    "changes_J_m2": {
+      "upper": 197696115.7747178,
+      "deep": -162351875.09209192,
+      "total": 35344240.68262591
+    }
+  },
+  "provenance": {
+    "input_record": "36013adcb23d4664c42574a5efa835df7fc36c85",
+    "archive": "agents/open_moon_deep_20261218_g4KFG4J0",
+    "source": "terluna_lock_20261218_fp5vEqTC",
+    "manifest": {
+      "air/plasim.x": "b873e6f7874c359db82276a82a29c50f56be16e88d311fce33e8b215d80597de",
+      "ancestor.json": "8f9f3550742af5c2236f9d5a76d71d27faa4aea539dc63983c29995956b0e089",
+      "authorize.py": "be300e6ca2067914b53de0d7aad799b13c5885118c08dd9be4eaced8e2fcd0b9",
+      "build.json": "923911b6e9144042fee26e8428d0fff2957a6b0d7672fabe1e6b71fdeaf1219a",
+      "build.py": "1b6f344ba227e23edd48d80276f7249b0b5beb28ba516d75de0d50f7fc6f68ea",
+      "calibrate.py": "9895b29b95c57defe1e797109b78eb5a230740d6cd517916eecf444082e1aca1",
+      "calibration.json": "ddc769ed91a76adf9dcb045d62f4c5c060dfac0de58259da70b3ba6dbcaf60b6",
+      "check_sea.py": "6d48d7f68abcdb9010a0b6b370239692c58481fc74f094b28d4ab2a70b299fd7",
+      "checked_sea.json": "1c11594a91502c0ebcee2c0d8ca92ff6946ea172d01b1a9e7a5b845a210693e8",
+      "cloud.dat": "8ced4f36e53397e10d411c0ba26fa984a5a4c8c217cf5d1e80bd768d3563fd26",
+      "deep.py": "538383ac9c27404d090ce7ad73fc75371c68987416426e94c44def733df4a2c1",
+      "fit.npz": "0286bd04e35dc686ad885a85894b5065b81fdee9ad146a8c81389e2289381ca5",
+      "import_trial.py": "56e20540b22a5731a12023782696f71e8a4010de0c4d7fe477726c959241c3de",
+      "intervention.json": "3a126863192ecd924b5c26a70ae0238523f1cfe06f7c7744bcad80cb7526d8f9",
+      "local_paths.py": "cf7dd60ab874af74763e82f7ca4b563d552e6f19bfd5f870aac5459ca35c9155",
+      "mitgcmuv": "06dcd9b55c6cc2f44362c1e069b9c17c193c87d2ecce9af2732a9812fe9e83f2",
+      "paired.py": "1a88e74db2425b39884499485e34827d7ee9ecad4dc5b68107aceab90c4b2848",
+      "paired_initial.json": "4a76bf7589482fed701d5f392acd878572541de8e39897ab1b68780241c53a03",
+      "parent_check.json": "c7af18a344a09550756ed997ab7bb13fb2798a1384fc487990c72368542d6924",
+      "perturbed.data": "b19c87213f18f680cbf8dec3fb8876875cad2965e05eff1862244d39cd0fd524",
+      "perturbed_state.npy": "7a5e9d396ae3b3f685697e7464db6e45212fe617563359309ec17f6b299205f5",
+      "probe.f90": "aaaac33344a5365655a61be5bfc71988b8bd5b14a4421131bd32764633e1098d",
+      "reduce_year.py": "43ea3031fd29caf0ade9eb7fbcb70b3d0be2e9059779f5f13876910ba96621d3",
+      "runner.sh": "45d2ba3994b623a532669b5659ed809c911a7ffe1bac5d5d5de157f8b4b964e8",
+      "sample.py": "18d77c8395c13cf9df6cae91a4babd3f2ceb459bd38f89279e2a8de99fa1b289",
+      "selected.npz": "816b07e25a284439dacecffe5b17bec7e33aee396f7c43d067ef83adc49219e2",
+      "setup_columns.py": "f1053ff19b9afa46b3aa160c61791da4cb511a74be68b1d905066bf216451d50",
+      "spectra.py": "8aedad6463de4deab2289c8c505e3e10518e84b63d1391e48a71a83c5de6545b",
+      "src/lab/worldlab/sea_results.py": "3be20132307e6fa4d06ac3dc85570c357d372cd1e14fda655eb1da0719b70715",
+      "src/lab/worldlab/seas.py": "ba584beb26e797eb19f3eb3ddbbb8dc94edcbbbe2a896e2c526540f7d97d9df5",
+      "src/python/climate/gcm/falling_water.py": "e798623399837e8bbaffe96d35e5ba08dc6ab813a17fa0235c307d4755dcafce",
+      "src/python/climate/gcm/longwave_state.py": "1b48b2f390d62f36df671835e8921f3a8a648726d751545f9448873fb85ecbba",
+      "src/python/climate/gcm/plasim_column.py": "3ceb39caa1986a1fe62ece7fc93fc3ab1485f137895843942f8578c4471c07ee",
+      "src/python/climate/gcm/plasim_longwave.py": "c01bb9a60af20c8ae78d55d8cdc31213c4a31f07795678df35df740c93c43b3b",
+      "src/python/climate/gcm/year_files.py": "65f3235a1e54d67c9e1ea46d019460c1019eb705db5a187545619e4d8f1183db",
+      "staging.json": "acfbc02926112519a64229d9bcc17f0d87ff8beb1b3384716b3fe1d39c0f0913",
+      "trace_fit.bin": "f56ac613d3651166603e5b79def4b6455e5739411ea2daf1ce40116462140658",
+      "trace_paths.f90": "bc3dbafc2e712590071710ca656b4adab8355d93852f48103e5bb712d90543cb",
+      "trial.inc": "68eac9737c545e923a80a37957388a505a5927d7f23d0f8e03c9db25bf1676b2"
+    },
+    "sha256": {
+      "launch.json": "720c88ab5f11c354f2ed262f69c388859d5f83cbf6b9726e60f599d627d97d86",
+      "calibration.json": "ddc769ed91a76adf9dcb045d62f4c5c060dfac0de58259da70b3ba6dbcaf60b6",
+      "inputs/open_moon_trace_gases.json": "2f84dc22a0ab8830b56e33803ca60d602b95f903c9c21e0e4ed6f3b9042234f6",
+      "confirm.py": "3532e9a6bf4715321ede062a1cd88f8c255d831faa10f635e656a1322b6f204a",
+      "reduce_pair.py": "6ee0576c82d71472bd1fcf5a31ec25a57ec1683caf1b18ae1a694ae7b00d58c1",
+      "chart.py": "f97cccd7f6448949d9a4e5958b43fc406892b031c2ce257ae2bc1b6e1b8fb1ca",
+      "paths.npz": "a3865cf1610c2b2c10e727211ac57dc2ef3d9b2e12cbd9428137ac813b0da54b",
+      "spectra.json": "22dc1b58bafa860ba2712d4fff46f10d45c63a7db5bd9b2482f6fd4e8ced5bf6",
+      "energy_history.json": "eef6268a5c2dee5f8ab5df62e7eab0ba6312dabaa80814d3f236ad93bef1ff84"
+    },
+    "code_tree": "b2ad7e1de95896d3b2a441763dfdfcad49de4c0f"
+  }
+}

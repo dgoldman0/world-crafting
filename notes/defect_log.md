@@ -1264,7 +1264,8 @@ difference in clear-air absorbed sunlight between CM1 and the GCM (`climate/crm/
   the new state (sha256 ffd1eb06…5b40) would send 10.4 W/m² more to space there, so at the sunlight scale of 0.938
   the loop of fit and run moves toward colder states; the scale that holds 301 K under the table in force is
   estimated between 0.98 and 1.03, and the scale for the 300.3 K of Terluna's design climate between 0.98 and
-  1.02, where 1.00 is the Sun's light through the shield and bounds the design, since the array removes light. One
+  1.02, where 1.00 bounds the direct beam through the shield in this search. The
+  [energy from the array](../lab/design/array.md#energy-limits-for-the-array) also depends on the design. One
   realization at T21 on fifteen levels in the twin runs' baseline configuration, against a reference calculation;
   the sunlight search, held at or below 1.00, and the correction's form stay open with the author.
 - **The sunlight scale that holds 300.3 K under that table** (L; `lab/design/gap_series.md`, section 24;

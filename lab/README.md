@@ -14,9 +14,87 @@ Every product records its producer, its inputs and the values it read, from whic
 changed parameter makes stale. A fit also records the states it was fitted on, against which the lab checks
 each run that uses it.
 
-**State on 14 December 2026.** Stages 1 and 2 passed. The lab closed
+**State on 15 December 2026.** Stages 1 and 2 passed. The lab closed
 [stage 9](design/waterworlds.md#the-completed-comparison) as a qualified
 reproduction and is testing physical limits on escape in stage 10.
+In the [near-freezing calculation](design/steam_freezing.md), direct
+ultraviolet heating supplies 20–38% of the energy needed by the time
+the proposed steam wind has done half its expansion work over a 275 K
+ocean at 1.5 m/s². The [infrared heat budget](design/steam_heat_balance.md)
+then gives 50–86 W/m² of net cooling from molecular bending alone.
+The proposed winds would lose heat too rapidly to maintain their
+temperatures under the reference assumptions. In colder, saturated
+steam the [initial reactions](design/steam_cold_hydrogen.md)
+release 9–10% of the hydrogen needed to consume the water in a
+billion years. Crediting both atoms in each affected molecule
+raises that share to 18–19%. When [steam and fragments flow
+together](design/steam_mixed_escape.md), the gas can exert the
+same pressure at a lower temperature. Even with full delivery of
+fragments from below, the deepest wind needs about 4 W/m² more
+heat with a 213 K lower boundary. When the intervening steam
+[absorbs radiation from below](design/steam_size.md), the shortfall
+is 1.89 W/m² even with generous heating. At 275 K the estimated
+power first falls short near 2,500–2,700 km radius, depending on
+how many fragments reach the wind. These tests prescribe the water
+loss rate. The physical minimum size remains open.
+
+In the [proposed nitrogen comparison](design/waterworld_nitrogen.md),
+8 kPa of nitrogen over a saturated ocean corresponds to 8.0% water
+vapour by number at the surface at 275 K and 43.8% at 310 K.
+The vertical profiles would measure how much water remains
+after condensation as the air rises.
+
+Of the [free oxygen left after escape](design/steam_oxygen.md),
+30.5–36.9% dissolves if the entire liquid ocean exchanges oxygen with
+the atmosphere at a surface temperature of 275 K. Mixing only
+the top 10 km reduces this to 0.79–1.62%. How much oxygen becomes
+available depends on the escaping mixture and subsequent chemistry.
+In [transport tests](design/waterworld_oxygen_depth.md) on a world
+of radius 2,714 km, vertical mixing alone dissolved 3.4% of a
+prescribed million-year supply. A current connecting the surface
+with the ice 551 km below dissolved 21.1% at one ocean mass per
+million years. The circulation rate remains an input.
+The [day length and circulation study](design/waterworld_rotation.md)
+separates illumination from spin. At a fixed wind, the contrast
+between stable and uniform water persisted from 12 hours to 29.5 days.
+Heating deep water and exchanging it through the upper layers place
+separate constraints on oxygen at the ice.
+
+For [moons of gas and ice giants](design/waterworld_moons.md)
+with the reference radius of 2,714 km, a seven-day period,
+initial eccentricity of 0.01 and tidal response k₂/Q of 0.01,
+initial tidal heating differs by less than 1% across the four hosts.
+With free decay the power drops by half in 7.79 million years
+around the Jupiter analogue and 1.12 million years around the
+Neptune analogue. The ocean's share remains open.
+
+In [three-dimensional ocean calculations](design/waterworld_tides.md)
+over 896 days, the seven-day tide raised and lowered the upper
+100 m almost as a whole. At 100 m depth the typical movement
+relative to the column was about 1 cm. At fixed temperature
+and background mixing in the absence of wind, the changing tide
+made little difference to oxygen uptake.
+
+In a [separate calculation of surface exchange](design/wave_exchange.md)
+with the same oxygen pressure, keeping the top 5 m uniformly
+mixed raised oxygen below 100 m from 0.427 to 0.550 g/m².
+With 20 m mixed uniformly the inventory rose to 1.257 g/m².
+The calculation prescribes those depths. How deeply waves
+and currents actually stir the surface water remains open.
+
+A [comparison of wave breaking across gravities](design/breaking_waves.md)
+uses the earlier Near-side Sea spectra. Changing the speed at which
+breakers begin to trap gas changes the estimated volume from 145 to
+653 L/m² per day. How much oxygen dissolves depends on how long
+bubbles remain submerged and how the surrounding water moves.
+
+In the [wave and oxygen experiments](design/wave_mixing.md), a steady
+5 m/s wind mixed a fresh tracer through a median depth of 4.5 m
+per day in the water moon’s ocean. Wave stirring increased oxygen
+uptake over 59 days, yet by day 896 the water below 100 m contained
+32 g/m² with waves and 55 g/m² in the control. The difference
+depended on how the density profile affected mixing by currents.
+
 The [stage 10 escape review](design/steam_escape.md) and [wind calculation](design/steam_wind.md)
 of 13 December 2026 compare the power needed to lift steam with the sunlight available to heat the wind.
 The [molecular study](design/steam_molecules.md) tests how far steam remains collisional and how much
@@ -153,10 +231,12 @@ the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models
 ## Reading order
 
 Primary climate reports use kelvin (K) for temperatures, ranges and differences.
-The atmosphere records absolute temperature in kelvin. The ocean's native temperature fields
-and the earlier [sea](validation/open_moon_seas.json) and [deep water](validation/open_moon_deep_water.json)
-summaries use Celsius for absolute values. Add 273.15 to those values when reporting them
-in kelvin. Temperature differences and ranges keep their numerical values.
+The atmosphere records absolute temperature in kelvin. The ocean model and the earlier
+[sea](validation/open_moon_seas.json), [deep water](validation/open_moon_deep_water.json)
+and [paired trial](validation/open_moon_deep_trial.json) records use Celsius for absolute
+ocean temperatures. Add 273.15 to those values when reporting them in kelvin. Temperature
+differences and ranges keep their numerical values. The [20-year control record](validation/open_moon_control_window.json)
+uses kelvin for air and water.
 
 | Document | Holds |
 |---|---|
@@ -165,6 +245,11 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/architecture.md](design/architecture.md) | The lab: principles, concepts, components, the stage graph, adapters, calibration envelopes, the registry of Earth assumptions, storage, jobs, decisions |
 | [design/world_spec.md](design/world_spec.md) | The draft specification schema, with the Open Moon worked through value by value |
 | [design/plan.md](design/plan.md) | The stages that build the lab, each with its acceptance check and its state |
+| [design/methane_water_vapour.md](design/methane_water_vapour.md) | First Open Moon results and proposed tests of methane forcing, water vapour feedback and errors from fixed absorption tables across gravities and pressures. |
+| [design/open_moon_trace_gases.md](design/open_moon_trace_gases.md) | [Gas heating in 320 profiles](validation/open_moon_trace_gases.json) from Terluna’s warmer climate. With clouds reconstructed, the original absorption table overestimated heat retention by 2.84 W/m² on average. |
+| [design/open_moon_deep_trial.md](design/open_moon_deep_trial.md) | [Five years with local gas absorption](validation/open_moon_deep_trial.json) from two deep ocean temperatures. Warming the water below 243 m by 1 K on average reduced heat uptake there while the upper layers gained more heat. |
+| [design/open_moon_control_window.md](design/open_moon_control_window.md) | [Twenty years with the original ocean](validation/open_moon_control_window.json) and local gas absorption. The surface averaged 295.73 K. Water below 243 m warmed by 0.87 K as the seas continued to store heat. |
+| [design/open_moon_vapour.md](design/open_moon_vapour.md) | [Infrared fluxes](validation/open_moon_vapour.json) for 64 nighttime profiles at fixed temperatures. With reconstructed clouds, a 15% rise in vapour cut emission to space by 1.50 W/m² in the cooler sample and 2.78 W/m² in the warmer sample. |
 | [design/steam_boundary.md](design/steam_boundary.md) | Radiation from steam over a low-gravity ocean on 13 December 2026. The effect of atmospheric expansion, the pressure at the top of the column and the comparison of two water line lists on PyRADS profiles. |
 | [design/steam_density.md](design/steam_density.md) | Steam density and atmospheric thickness on 13 December 2026. The four comparisons with published curves, the ocean temperature at fixed sunlight and the effect of the wind on hotter worlds. |
 | [design/steam_escape.md](design/steam_escape.md) | Heating a steam wind on 13 December 2026. The energy required to lift water, the variation in solar heating and the proposed tests of molecular escape. |
@@ -179,6 +264,22 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/steam_growth.md](design/steam_growth.md) | Ice replenishment, droplet growth and settling through a day in steam, with a separate steady estimate for falling rain and ice. |
 | [design/steam_transport.md](design/steam_transport.md) | Water and heat exchange between the ocean, steam, clouds and precipitation at 310 K. |
 | [design/steam_capture.md](design/steam_capture.md) | Collection of cloud particles by precipitation, including contact, merger and the possible return of fragments. |
+| [design/steam_freezing.md](design/steam_freezing.md) | Ultraviolet heating, molecular collisions and water destruction along prescribed winds near freezing. |
+| [design/wave_mixing.md](design/wave_mixing.md) | How long waves stir surface water, how much oxygen dissolves in rising bubbles and how mixing changes its distribution. |
+| [design/breaking_waves.md](design/breaking_waves.md) | How breaking crests trap air, how bursting bubbles produce spray and how much work could mix the water moon's surface layer. |
+| [design/wave_energy.md](design/wave_energy.md) | Energy and momentum budgets for waves, spray, entrained gas and turbulent mixing from low to high gravity. |
+| [design/wave_exchange.md](design/wave_exchange.md) | Wave energy, spray, rain and turbulent mixing on the Open Moon and oxygen uptake on a water moon. |
+| [design/waterworld_tides.md](design/waterworld_tides.md) | Tidal currents through 551 km of ocean, dissipation by depth and oxygen exchange over 128 orbits. |
+| [design/waterworld_moons.md](design/waterworld_moons.md) | Tidal heating, stellar forcing, companion orbits and illumination for water moons of gas and ice giants. |
+| [design/waterworld_rotation.md](design/waterworld_rotation.md) | Day length, response to wind under rotation, heat through ice and the flow required to renew deep water. |
+| [design/waterworld_oxygen_depth.md](design/waterworld_oxygen_depth.md) | Dissolved oxygen at depth across 15 sizes, surface heating and wind tests, and heat required for imposed circulation. |
+| [design/waterworld_ventilation.md](design/waterworld_ventilation.md) | Oxygen uptake, heat exchange and transport to depth. Checks on the existing ocean diagnostics and proposed comparison. |
+| [design/steam_oxygen.md](design/steam_oxygen.md) | Free oxygen in the atmosphere and liquid ocean across fifteen sizes and five mixing depths at 275 K. |
+| [design/waterworld_nitrogen.md](design/waterworld_nitrogen.md) | Proposed pressure range, composition checks and limits of the radiation tables for nitrogen over an ocean. |
+| [design/steam_size.md](design/steam_size.md) | Radius at which rapid water loss requires more heat than the atmosphere supplies in a prescribed wind. |
+| [design/steam_mixed_escape.md](design/steam_mixed_escape.md) | Joint mass and heat budgets for steam, hydroxyl, hydrogen and oxygen above a 275 K ocean. |
+| [design/steam_cold_hydrogen.md](design/steam_cold_hydrogen.md) | Hydrogen production in cold steam and conditional oxygen loss above a 275 K ocean. |
+| [design/steam_heat_balance.md](design/steam_heat_balance.md) | Infrared heating, cooling and inward energy transport at the billion-year loss rate over a 275 K ocean. |
 | [design/waterworld_limits.md](design/waterworld_limits.md) | Minimum mass, orbital range, cooling by escape and the prospects for a liquid ocean after thaw. |
 | [design/waterworlds.md](design/waterworlds.md) | The flagship study: low-gravity waterworlds after Arnscheidt, Wordsworth and Ding (2019), in steam, in Gaean air and with protection where needed |
 | [design/terluna_fixes.md](design/terluna_fixes.md) | Terluna's fixes of October and November weighed for the lab: each one's general form, the worlds where it holds and where it is untested, one component or several, and its cost |
@@ -202,6 +303,7 @@ in kelvin. Temperature differences and ranges keep their numerical values.
 | [design/open_moon_ice_residence.md](design/open_moon_ice_residence.md) | Vapour conservation and high ice over the Near-side Sea on 13 December 2026. Two ways to limit negative vapour, the time to replace suspended ice and the effect of growth, transport and cover on radiation at fixed weather. |
 | [design/open_moon_high_ice.md](design/open_moon_high_ice.md) | High ice over the Near-side Sea on 13 December 2026. The effect of ice above 59 km on sunlight and infrared escape, the afternoon supply of vapour and a numerical water source on unequal layers, calculated from saved columns. |
 | [design/open_moon_matched.md](design/open_moon_matched.md) | [Rain and radiation over the Near-side Sea](validation/open_moon_matched.svg) with CM1 driven by the full-light global climate. The [numerical record](validation/open_moon_matched.json) includes the high ice layers, surface heat exchange and the trial limit on negative gas absorption. |
+| [design/falling_water.md](design/falling_water.md) | [Rain and snow by layer](validation/falling_water.svg) in the global model, including snow above a dry surface. The [numerical record](validation/falling_water.json) compares losses during descent against the same storm. |
 | [design/land_albedo.md](design/land_albedo.md) | A map of the land's albedo for the Open Moon, a reading study of 6 December 2026 with decisions in section 8 and a comparison on the later climate in section 9: what the true-colour ground of Terluna's globe holds and lacks for the GCM, the two band fields PlaSim's shortwave reads under a star file, class albedos from a published table, the effect of the land's mean on the absorbed sunlight and the surface from the lab's held state (0.16 to 0.24 K for each 0.01, with the sign open), and a bracket of three runs, a smallest map and a fuller one with their cost |
 | [design/curved_air.md](design/curved_air.md) | The curved-air table as a product of the lab, a design note of 10 December 2026: how a study gets its table at case set-up, what the lab's description of a world supplies to it, what stays written into the reference tools, and what a world other than the Open Moon would need, with costs |
 | [design/cold_cloud.md](design/cold_cloud.md) | The cold cloud's factors, a reading study of 6 December 2026 with its decisions open: what `ZICEWF` and `ZICERF` multiply and under which conditions, how Terluna made the six numbers from slabs of rising air at the Moon's gravity and at Earth's, why the design configuration cooled under them at the shield's full light, what in their form is tied to three layers and one mean column, and what a bracket by namelist, a remake and a changed form each take |

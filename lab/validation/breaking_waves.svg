@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="476" viewBox="0 0 1140 476" role="img" aria-labelledby="title desc">
+<title id="title">Air entrainment and one day of mixing work</title>
+<desc id="desc">Independent comparisons. The amount of gas trapped by lunar waves falls sharply with the chosen minimum breaking speed. Raising gravity reduces the depth that the same work could homogenize once in a water moon profile.</desc>
+<rect width="1140" height="476" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<path d="M564.00 16.00 L564.00 453.00" stroke="#dae4e8" stroke-width="1" />
+<text x="22.00" y="36.00" fill="#1a3144" font-size="23" font-weight="700" text-anchor="start">Air trapped by breaking waves</text>
+<text x="22.00" y="65.00" fill="#405769" font-size="17" font-weight="400" text-anchor="start">Near-side Sea spectra at 95% sunlight</text>
+<text x="22.00" y="102.00" fill="#405769" font-size="16" font-weight="400" text-anchor="start">Litres per m² per 24 hours</text>
+<path d="M71.00 378.00 L530.00 378.00" stroke="#dae4e8" stroke-width="1" />
+<text x="60.00" y="383.00" fill="#405769" font-size="15" font-weight="400" text-anchor="end">0</text>
+<path d="M71.00 314.50 L530.00 314.50" stroke="#dae4e8" stroke-width="1" />
+<text x="60.00" y="319.50" fill="#405769" font-size="15" font-weight="400" text-anchor="end">300</text>
+<path d="M71.00 251.00 L530.00 251.00" stroke="#dae4e8" stroke-width="1" />
+<text x="60.00" y="256.00" fill="#405769" font-size="15" font-weight="400" text-anchor="end">600</text>
+<path d="M71.00 187.50 L530.00 187.50" stroke="#dae4e8" stroke-width="1" />
+<text x="60.00" y="192.50" fill="#405769" font-size="15" font-weight="400" text-anchor="end">900</text>
+<path d="M71.00 124.00 L530.00 124.00" stroke="#dae4e8" stroke-width="1" />
+<text x="60.00" y="129.00" fill="#405769" font-size="15" font-weight="400" text-anchor="end">1,200</text>
+<rect x="84.00" width="28.00" y="140.95" height="237.05" fill="#006f70"/>
+<text x="98.00" y="132.95" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">1,120</text>
+<text x="98.00" y="402.00" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">1.0</text>
+<rect x="140.56" width="28.00" y="239.79" height="138.21" fill="#ac490f"/>
+<text x="154.56" y="231.79" fill="#ac490f" font-size="15" font-weight="700" text-anchor="middle">653</text>
+<text x="154.56" y="402.00" fill="#ac490f" font-size="15" font-weight="700" text-anchor="middle">1.28</text>
+<rect x="186.50" width="28.00" y="294.68" height="83.32" fill="#006f70"/>
+<text x="200.50" y="286.68" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">394</text>
+<text x="200.50" y="402.00" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">1.5</text>
+<rect x="289.00" width="28.00" y="347.39" height="30.61" fill="#006f70"/>
+<text x="303.00" y="339.39" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">145</text>
+<text x="303.00" y="402.00" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">2.0</text>
+<rect x="391.50" width="28.00" y="365.25" height="12.75" fill="#006f70"/>
+<text x="405.50" y="357.25" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">60</text>
+<text x="405.50" y="402.00" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">2.5</text>
+<rect x="494.00" width="28.00" y="373.07" height="4.93" fill="#006f70"/>
+<text x="508.00" y="365.07" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">23</text>
+<text x="508.00" y="402.00" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">3.0</text>
+<text x="298.00" y="433.00" fill="#1a3144" font-size="16" font-weight="400" text-anchor="middle">Minimum phase speed for entrainment (m/s)</text>
+<text x="298.00" y="460.00" fill="#405769" font-size="15" font-weight="400" text-anchor="middle">The orange bar uses a constant Bond number.</text>
+<text x="592.00" y="36.00" fill="#1a3144" font-size="23" font-weight="700" text-anchor="start">Depth that could mix once</text>
+<text x="592.00" y="65.00" fill="#405769" font-size="17" font-weight="400" text-anchor="start">Water moon density profile at fixed wave power</text>
+<text x="592.00" y="102.00" fill="#405769" font-size="16" font-weight="400" text-anchor="start">Depth (m)</text>
+<path d="M640.00 378.00 L1112.00 378.00" stroke="#dae4e8" stroke-width="1" />
+<text x="632.00" y="383.00" fill="#405769" font-size="15" font-weight="400" text-anchor="end">0</text>
+<path d="M640.00 321.56 L1112.00 321.56" stroke="#dae4e8" stroke-width="1" />
+<text x="632.00" y="326.56" fill="#405769" font-size="15" font-weight="400" text-anchor="end">10</text>
+<path d="M640.00 265.11 L1112.00 265.11" stroke="#dae4e8" stroke-width="1" />
+<text x="632.00" y="270.11" fill="#405769" font-size="15" font-weight="400" text-anchor="end">20</text>
+<path d="M640.00 208.67 L1112.00 208.67" stroke="#dae4e8" stroke-width="1" />
+<text x="632.00" y="213.67" fill="#405769" font-size="15" font-weight="400" text-anchor="end">30</text>
+<path d="M640.00 152.22 L1112.00 152.22" stroke="#dae4e8" stroke-width="1" />
+<text x="632.00" y="157.22" fill="#405769" font-size="15" font-weight="400" text-anchor="end">40</text>
+<rect x="784.00" width="13.00" y="89.00" height="13.00" fill="#006f70"/>
+<text x="802.00" y="101.00" fill="#006f70" font-size="15" font-weight="700" text-anchor="start">1.50</text>
+<rect x="662.00" width="32.00" y="337.05" height="40.95" fill="#006f70"/>
+<text x="678.00" y="330.05" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">7.3</text>
+<text x="719.00" y="402.00" fill="#1a3144" font-size="16" font-weight="700" text-anchor="middle">0.1%</text>
+<rect x="819.00" width="32.00" y="283.34" height="94.66" fill="#006f70"/>
+<text x="835.00" y="276.34" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">16.8</text>
+<text x="876.00" y="402.00" fill="#1a3144" font-size="16" font-weight="700" text-anchor="middle">1%</text>
+<rect x="976.00" width="32.00" y="136.91" height="241.09" fill="#006f70"/>
+<text x="992.00" y="129.91" fill="#006f70" font-size="15" font-weight="700" text-anchor="middle">42.7</text>
+<text x="1033.00" y="402.00" fill="#1a3144" font-size="16" font-weight="700" text-anchor="middle">10%</text>
+<rect x="875.00" width="13.00" y="89.00" height="13.00" fill="#315690"/>
+<text x="893.00" y="101.00" fill="#315690" font-size="15" font-weight="700" text-anchor="start">9.81</text>
+<rect x="703.00" width="32.00" y="356.68" height="21.32" fill="#315690"/>
+<text x="719.00" y="349.68" fill="#315690" font-size="15" font-weight="700" text-anchor="middle">3.8</text>
+<rect x="860.00" width="32.00" y="330.40" height="47.60" fill="#315690"/>
+<text x="876.00" y="323.40" fill="#315690" font-size="15" font-weight="700" text-anchor="middle">8.4</text>
+<rect x="1017.00" width="32.00" y="266.66" height="111.34" fill="#315690"/>
+<text x="1033.00" y="259.66" fill="#315690" font-size="15" font-weight="700" text-anchor="middle">19.7</text>
+<rect x="966.00" width="13.00" y="89.00" height="13.00" fill="#ac490f"/>
+<text x="984.00" y="101.00" fill="#ac490f" font-size="15" font-weight="700" text-anchor="start">19.61</text>
+<rect x="744.00" width="32.00" y="361.17" height="16.83" fill="#ac490f"/>
+<text x="760.00" y="354.17" fill="#ac490f" font-size="15" font-weight="700" text-anchor="middle">3.0</text>
+<rect x="901.00" width="32.00" y="340.74" height="37.26" fill="#ac490f"/>
+<text x="917.00" y="333.74" fill="#ac490f" font-size="15" font-weight="700" text-anchor="middle">6.6</text>
+<rect x="1058.00" width="32.00" y="292.41" height="85.59" fill="#ac490f"/>
+<text x="1074.00" y="285.41" fill="#ac490f" font-size="15" font-weight="700" text-anchor="middle">15.2</text>
+<text x="776.00" y="101.00" fill="#405769" font-size="15" font-weight="400" text-anchor="end">Gravity</text>
+<text x="1109.00" y="101.00" fill="#405769" font-size="15" font-weight="400" text-anchor="end">m/s²</text>
+<text x="873.00" y="433.00" fill="#1a3144" font-size="16" font-weight="400" text-anchor="middle">Fraction of one day’s energy used for mixing</text>
+<text x="873.00" y="460.00" fill="#405769" font-size="15" font-weight="400" text-anchor="middle">Assumed wave power of 661 µW/m² for 24 hours</text>
+</g>
+</svg>

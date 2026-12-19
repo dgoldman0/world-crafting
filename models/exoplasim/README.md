@@ -2223,6 +2223,150 @@ zero, so the ground's term at 0 is tested in the model by the run test on Earth'
 the default is one model year beside a year stored from a build of 23 patches, and the builds of 26 and of 27
 patches stand side by side in the run test's two days.
 
+## Local methane and nitrous oxide absorption in the warm Open Moon trial
+
+The [15-layer trial module](trace_paths.f90) recalculates the incremental
+infrared flux from the two gases on each column and radiation step. The
+[earlier calculation](../../lab/design/open_moon_trace_gases.md) used the
+same year 29 background absorption in every column. As the air became
+moister, that approximation overestimated the contribution from the gas
+pair. The [lab calibration](../../lab/worldlab/trace_paths.py) varies the
+overlap of absorption bands with local air temperature, pressure and
+humidity while preserving the cloud transmissions, source levels, black
+surface and signs of the earlier increment.
+
+### Build and controls
+
+This experiment uses the archived, coupled ExoPlaSim build with the
+[original path routine and atmospheric recorder](https://github.com/dgoldman0/Terluna/blob/cf18ea4ff54f235f7dad8a00ba8dde48d75944d1/research/studies/water_lock/water.inc)
+from Terluna. The standard 27-patch series stays unchanged. In a private
+copy, compile the module before `radmod.f90` and link its object with the
+model. Include [the trial adapter](trace_trial.inc) after `water.inc`
+in `radmod.f90` and replace the call to `trace_flux(ztaucc0)` in `lwr` with
+`trial_flux(ztaucc0)`. The adapter expects the clear diagnostic before
+the normal call on every step, as in this experiment with `NDIAGCF = 1`.
+The [compiled test](check_trace.f90) uses a small model state and a
+substitute for the parent routine to verify the two branches.
+
+With `trial_namelist` absent or `use_local = .false.` the adapter calls
+the original routine, which reads `trace_table.dat` when present. To
+activate the local treatment, omit the old table, supply `trace_fit.bin`
+from the calibration and set the concentration at the beginning of each
+year in `trial_namelist`. For the first year of the pair use
+
+```fortran
+&trace_trial
+  use_local = .true.
+  methane = 22.597321863140746
+/
+```
+
+Use little-endian 64-bit reals, the archived sigma grid and the original
+lunar gravity of 1.62421067065339 m/s². Each input specific humidity
+must be below 1 kg/kg. Python checks this upper bound, while the native
+module relies on its caller. Both treat a negative numerical excursion
+as zero when computing vapour mass.
+
+The binary input begins with
+`WCPATH01`, the 15 layer thicknesses in sigma and their 15 centres, then
+one record for each path from level i through j in increasing i and j
+order. Each record contains eight means, eight inverse scales, three
+vectors of 15 coefficients, three lower and three upper score bounds,
+then five values for each integer source temperature from 140 to 330 K.
+The five values are the mean emission difference, its three fitted
+variations and the mean derivative per part per million of methane.
+The adapter records the pressure, temperatures, humidities, cloud
+transmissions and both flux increments of one column per process every
+143 steps, with cumulative counts of paths on which a limit applied.
+
+### Calibration and range
+
+At 22.598 parts per million of methane and 0.10 parts per million of
+nitrous oxide in dry air, integrate the loss in infrared transmission
+along each of 120 paths for black sources at 5 K intervals from 50
+through 400 K. Compute the methane derivative at the same temperatures.
+The fit uses three singular vectors of the variation across profiles,
+scaled by the mean curve between 140 and 325 K. A cubic spline supplies
+the integer temperature knots, between which the model interpolates
+linearly. It adjusts the mean curve to first order in methane within
+22.59–22.61 parts per million.
+
+The predictors are the logarithm of the vapour path, surface pressure,
+mass-weighted mean air temperature, vapour-weighted means of sigma,
+specific humidity and temperature relative to 270 K, the end-to-end
+temperature difference and a measure of dryness. Adding 0.25 kg/m²
+to the vapour path in the logarithm and the three denominators keeps
+dry paths finite. The final predictor is the vapour path divided by
+that same augmented mass. Each path uses its own regression of the
+three scores on the eight standardised predictors and all six second-order
+terms in the first three. The ridge penalty is 0.1 on each
+coefficient except the intercept. Inputs are limited to four standard
+deviations and scores to their observed ranges extended at each end
+by 20% of the span. The calibration checks positive, increasing emission
+over the full bounded range.
+
+In the [tests](../../lab/tests/test_trace_paths.py), a linear source
+with a different coefficient for every path permits an independent
+sum at every interface. The compiled adapter also runs on synthetic
+profiles with clear, opaque and partially transmitting clouds. On 80
+reserved profiles from years 110–129, the root mean square error in
+the change to outgoing infrared with the original cloud treatment was
+0.019 W/m² against the recalculated paths. This checks the local
+approximation in warm weather. The cold initial climate, a wider
+methane range and the accuracy of the underlying cloud and spectral
+physics require separate tests.
+
+## Falling rain and snow (optional study after patch 27)
+
+The [falling-water patch](patches/studies/falling-water.patch) records the
+water crossing each layer in the precipitation routine `mkrain`. Apply
+it at the package root with `patch -p1 -F0` after the lab series and
+rebuild the model. The standard series stays unchanged. In the
+`rainmod_nl` group of `rainmod_namelist`, `NFALLSTEPS` defaults to zero,
+which disables accumulation and output. A positive integer gives the
+number of precipitation calls per output mean. Use 1 for individual
+steps or match the usual weather interval for a comparison. The last
+block includes any remaining calls at shutdown.
+
+Use a separate output folder for each restart. Each process creates a
+new file `fall_<rank>.bin` on its first call and refuses to overwrite
+an existing file. The [Python reader](../../python/climate/gcm/falling_water.py)
+expects the lab's little-endian, double-precision build and equal latitude
+bands per process. Its independent count of calls detects missing whole
+intervals. For example, one replay year used 17,160 calls and a period
+of 143. With the repository's `python/` on the import path, read all
+intervals so that the trailing-record check runs.
+
+```python
+from climate.gcm.falling_water import intervals
+
+for block in intervals("157", expected_steps=17160):
+    print(block.first_step, block.steps, block.residuals())
+```
+
+Array order is level from the top, latitude from the north, longitude.
+Rates are means in mm of water per 24 hours. Combine intervals in
+proportion to their durations, especially across a partial final block.
+
+| Field | Meaning |
+|---|---|
+| `sigma`, `height_m` | Pressure divided by local surface pressure at the model level and approximate height above the surface in metres, integrated hydrostatically with virtual temperature. |
+| `rain_formed`, `snow_formed` | New precipitation in the layer, assigned to snow at or below freezing and rain above freezing. Suspended cloud water is outside this budget. |
+| `melted`, `frozen` | Transfers after that initial assignment, including a possible second conversion at the surface. These fluxes exclude the initial freezing of a cold source. |
+| `evaporated`, `sublimated` | Rain and snow returned to vapour within the layer. |
+| `rain_out`, `snow_out`, `surface` | Fluxes across the layer's lower boundary after conversions and losses, and the sum of the two at the ground. |
+| `vanished`, `vanished_step_fraction` | Water formed on calls with positive formation and exactly zero surface flux, averaged over all calls, and the fraction of all calls meeting that condition. Both arrays have one value per horizontal cell. |
+
+The reader checks each phase layer by layer and the combined column,
+with a default tolerance of 10⁻⁹ mm per 24 hours. A
+[native column test](check_fall.f90) exercises the inactive default,
+two phase changes in the last layer, complete evaporation and sublimation,
+and a short final block. The [four-year replay](../../lab/design/falling_water.md)
+also compares the independent surface diagnostics and successor restarts.
+These tests check water accounting. The model takes precipitation
+through a column within one call, so the output describes neither particle
+trajectories nor the time of descent.
+
 ## Mixed cloud phase in individual columns (optional study after patch 27)
 
 Applied after the lab series at the `exoplasim/` package root with `patch -p1 -F0` while remaining outside the

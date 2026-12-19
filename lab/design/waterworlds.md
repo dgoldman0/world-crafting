@@ -39,9 +39,100 @@ of 14 December 2026 separates the lower mass limit from the
 inner orbital limit. At 1.5 m/s², two fits to the published figures
 put the billion-year limit at 277 K and 270 K, on opposite sides
 of freezing. The minimum mass therefore depends on how rapidly
-water escapes near 273 K. A first test would compare the physically
-available loss with the 2.10 million kg/s that would consume this
-world’s water in a billion years.
+water escapes near 273 K.
+
+The [first physical test near freezing](steam_freezing.md) prescribes
+the 2.10 million kg/s that would consume this world’s water in a
+billion years. Over a 275 K ocean the ultraviolet heat available up
+to sound speed exceeds the cost of warming and expansion before
+radiative losses. By the radius where half the expansion work is
+complete, however, the gas has received only 20–38% of the energy
+needed there.
+
+The [infrared calculation](steam_heat_balance.md) gives a much
+larger loss. In the band near 6.3 µm alone the wind cools by
+50–86 W/m², and radiation transfers heat outwards from the lower
+wind. Under the reference assumptions, even a generous allowance
+for absorption across the water spectrum falls short. This weighs
+against loss at the prescribed rate as hot molecular steam.
+
+In the [cold saturated atmosphere](steam_cold_hydrogen.md), direct
+ultraviolet reactions could supply 18–19% of the hydrogen required
+to consume the same inventory in a billion years if each molecule
+affected eventually loses both atoms. If all that hydrogen escapes
+in a neutral 400 K flow with two hydrogen atoms per oxygen atom,
+about 93% of the associated oxygen escapes too. A layer enriched
+in hydrogen could leave much more oxygen behind. The actual rate
+depends on how the gas separates and how much intact steam escapes.
+
+In a [mixed wind](steam_mixed_escape.md) at the same prescribed
+loss rate, dissociation increases the particle count and lowers
+the temperature needed to maintain pressure. With a base at 1 Pa
+and all the fragments formed below reaching the wind, 45.7% of the
+oxygen remains in water at the original sonic radius. The wind
+needs 22.57 W/m² after crediting ultraviolet absorption. Estimated
+absorption from the Sun and lower gas rises from 18.57 to 25.38 W/m²
+when the lower boundary radiates at 275 K in place of 213 K.
+When [saturated steam absorbs radiation from below](steam_size.md),
+the generous heating estimate falls to 20.68 W/m². At the published
+gravity of 1.48 m/s², equivalent to a radius of 2,686 km, the
+same calculation approaches balance if every fragment from below
+reaches the wind. Along the mean upward flow the median trip
+takes 72–98 years.
+If all the products formed below return to water there, a shortfall
+appears even at 2,547 km radius. The minimum size thus depends on
+how rapidly the products mix upwards and how soon they recombine.
+
+For the [free oxygen left after escape](steam_oxygen.md), the
+dissolved share at a surface temperature of 275 K rises from 30.5%
+at 2,299 km radius to 36.9% at 3,998 km if the entire liquid
+ocean exchanges oxygen with the air. With mixing restricted to
+the upper 10 km, the share ranges from 0.79% to 1.62%.
+The abundance of free oxygen depends on the composition of the
+escaping gas and the reactions that consume oxygen.
+
+On the 2,714 km world the upper 100 m in isolation could contain
+8.02 mg of O₂ per kilogram under a million years of the assumed supply.
+At that supply, mixing all the liquid gives 5.35 mg/kg
+and more than 3,300 times the dissolved mass. In [tests with finite
+exchange](waterworld_oxygen_depth.md), the concentration just above
+the ice after a million years rose from below 0.001 mg/kg with
+vertical mixing alone to 3.49 mg/kg when a current exchanged one
+ocean mass through the surface layer over that time. At that
+turnover rate, matching final oxygen pressure across all 15 sizes
+at 8,000 Pa narrowed the range at the ice to 2.88–2.94 mg/kg.
+
+In the [day-length comparison](waterworld_rotation.md), the wind
+and the imposed current speed stay the same when the illumination
+period changes. The influence of initial stratification on oxygen
+transport persists over 12-hour to 29.5-day cycles. A separate
+rotating water layer responds strongly to spin under the same
+stress. For a full-depth current, moving about 0.9 ocean masses
+in a million years gives bottom water half the surface concentration
+under the reference mixing and supply assumptions. Whether such
+a current develops depends on surface forcing and heat transfer
+through the ice.
+
+For a [water moon of a giant](waterworld_moons.md), tides can
+drive currents directly and heat the rock, ice and liquid.
+At a seven-day period, initial eccentricity 0.01 and tidal
+response k₂/Q of 0.01, the moon of radius 2,714 km generates about
+30 mW/m² around all four giant analogues. How long the power
+lasts depends on the giant and any source of eccentricity.
+In the coplanar Jupiter case, eclipses reduce incident radiation
+by more than 6 W/m² even after light from the giant is included.
+The [three-dimensional tidal comparison](waterworld_tides.md)
+isolated the mechanical effect over 128 orbits. The upper
+100 m moved nearly together, so at fixed background mixing
+the oscillation changed oxygen uptake by less than 0.001%.
+In the [surface exchange estimates](wave_exchange.md), a
+continuously mixed layer 13.1 m thick would double the oxygen
+below 100 m relative to the analytical diffusion case at fixed
+gas transfer over those 896 days. In the [wave experiments](wave_mixing.md)
+at 5 m/s, waves increased oxygen uptake over 59 days. As the
+surface mixed, the water beneath it became more resistant to
+stirring by currents. By day 896 the layer from 100 to 400 m
+contained 32 g/m² of oxygen with waves and 55 g/m² in the control.
 
 At 2.3 m/s² and one astronomical unit, the smallest sampled heat
 gain under clear steam is 3.90 W/m². Evaporating and lifting intact
@@ -50,6 +141,13 @@ the same temperature, 480 K. Cloud reflection could close the
 difference, depending on how much ice overlies the liquid cloud
 in sunlight. The orbital range under realistic escape, the survival
 of nitrogen and oxygen and any need for shielding remain open.
+
+The [proposed comparison with nitrogen](waterworld_nitrogen.md)
+would test how much water condenses out of rising air at four
+ocean temperatures from 275 to 310 K. Comparing steam with
+0.1 to 100 kPa of nitrogen on the same world isolates the effect
+of a gas that remains in the air as the water condenses. An
+oxygen comparison at the same dry pressure would follow.
 
 ## The reference study
 

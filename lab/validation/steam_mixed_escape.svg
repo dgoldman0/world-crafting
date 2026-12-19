@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="690" viewBox="0 0 1160 690" role="img" aria-labelledby="title desc">
+<title id="title">A mixed wind above a 275 K ocean</title>
+<desc id="desc">Oxygen by chemical form at the reference sonic radius. The mixed flow needs more heat than the cold lower atmosphere and sunlight supply under the tested assumptions. A clear view of the warm ocean changes that comparison.</desc>
+<rect width="1160" height="690" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="40.00" y="47.00" text-anchor="start" font-size="32" fill="#132c3d" font-weight="700">A mixed wind above a 275 K ocean</text>
+<text x="40.00" y="82.00" text-anchor="start" font-size="18" fill="#405e70" font-weight="400">At 1 Pa, the wind receives all the fragments produced below it. Each species moves at the same speed.</text>
+<text x="40.00" y="133.00" text-anchor="start" font-size="22" fill="#132c3d" font-weight="700">Oxygen in the outflow</text>
+<text x="40.00" y="160.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">Shares of the supplied oxygen at the original steam wind’s sonic radius</text>
+<rect x="40.00" y="181.00" width="493.08" height="58.00" fill="#006a72"/>
+<text x="286.54" y="217.00" text-anchor="middle" font-size="19" fill="white" font-weight="700">Water vapour   45.7%</text>
+<rect x="533.08" y="181.00" width="315.55" height="58.00" fill="#4f5098"/>
+<text x="690.86" y="217.00" text-anchor="middle" font-size="19" fill="white" font-weight="700">Hydroxyl   29.2%</text>
+<rect x="848.63" y="181.00" width="271.37" height="58.00" fill="#405e70"/>
+<text x="984.32" y="217.00" text-anchor="middle" font-size="19" fill="white" font-weight="700">Atomic oxygen   25.1%</text>
+<text x="40.00" y="270.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">At that radius, 39.7% of the hydrogen travels as free atoms. The rest remains bound in water and hydroxyl.</text>
+<line x1="40.00" y1="295.00" x2="1120.00" y2="295.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="334.00" text-anchor="start" font-size="22" fill="#132c3d" font-weight="700">Heat needed to sustain this flow</text>
+<text x="40.00" y="364.00" text-anchor="start" font-size="17" fill="#405e70" font-weight="400">Power per square metre of ocean after accounting for ultraviolet absorption and the energy of the reactions</text>
+<line x1="295.00" y1="390.00" x2="295.00" y2="565.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="295.00" y="587.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">0</text>
+<line x1="425.00" y1="390.00" x2="425.00" y2="565.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="425.00" y="587.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">5</text>
+<line x1="555.00" y1="390.00" x2="555.00" y2="565.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="555.00" y="587.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">10</text>
+<line x1="685.00" y1="390.00" x2="685.00" y2="565.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="685.00" y="587.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">15</text>
+<line x1="815.00" y1="390.00" x2="815.00" y2="565.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="815.00" y="587.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">20</text>
+<line x1="945.00" y1="390.00" x2="945.00" y2="565.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="945.00" y="587.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">25</text>
+<line x1="1075.00" y1="390.00" x2="1075.00" y2="565.00" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="1075.00" y="587.00" text-anchor="middle" font-size="15" fill="#405e70" font-weight="400">30</text>
+<text x="40.00" y="423.00" text-anchor="start" font-size="19" fill="#132c3d" font-weight="700">Required power</text>
+<rect x="295.00" y="398.00" width="586.70" height="36.00" fill="#132c3d"/>
+<text x="311.00" y="423.00" text-anchor="start" font-size="18" fill="white" font-weight="700">22.57 W/m²</text>
+<text x="40.00" y="481.00" text-anchor="start" font-size="19" fill="#132c3d" font-weight="400">Sun + 213 K below</text>
+<rect x="295.00" y="456.00" width="482.76" height="36.00" fill="#ad4711"/>
+<text x="311.00" y="481.00" text-anchor="start" font-size="18" fill="white" font-weight="700">18.57 W/m²</text>
+<text x="40.00" y="539.00" text-anchor="start" font-size="19" fill="#132c3d" font-weight="400">Sun + 275 K below</text>
+<rect x="295.00" y="514.00" width="659.96" height="36.00" fill="#006a72"/>
+<text x="311.00" y="539.00" text-anchor="start" font-size="18" fill="white" font-weight="700">25.38 W/m²</text>
+<line x1="881.70" y1="435.00" x2="881.70" y2="563.00" stroke="#132c3d" stroke-width="2" stroke-dasharray="4 5"/>
+<rect x="40.00" y="611.00" width="1080.00" height="63.00" fill="#eff6f7"/>
+<text x="55.00" y="637.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">Both estimates credit all absorbed radiation as heat. The warmer case assumes the wind sees the</text>
+<text x="55.00" y="660.00" text-anchor="start" font-size="17" fill="#132c3d" font-weight="400">full brightness of the ocean. The calculation prescribes the loss rate and omits several sources of cooling.</text>
+</g></svg>

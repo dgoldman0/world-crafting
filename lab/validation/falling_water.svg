@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="710" viewBox="0 0 1120 710" role="img" aria-labelledby="title desc">
+<title id="title">Precipitation crossing successive atmospheric layers</title>
+<desc id="desc">At six sea cells the global model produced a mean of 3.612 millimetres of rain per day at the surface. In 767 intervals with zero at the surface, snow crossed upper layers and sublimated before reaching the boundary near 11 kilometres. The right panel magnifies flux by a factor of 100.</desc>
+<rect width="1120" height="710" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="28" y="42" font-size="28" fill="#142d40" font-weight="700" text-anchor="start">Falling water at each layer boundary</text>
+<text x="28" y="75" font-size="19" fill="#415a6b" font-weight="400" text-anchor="start">Mean downward flux in millimetres of water per 24 hours</text>
+<rect x="835.0000" y="28" width="25.00000" height="17" fill="#27659e"/>
+<text x="870" y="44" font-size="19" fill="#27659e" font-weight="700" text-anchor="start">Snow</text>
+<rect x="970.0000" y="28" width="25.00000" height="17" fill="#ae491e"/>
+<text x="1005" y="44" font-size="19" fill="#ae491e" font-weight="700" text-anchor="start">Rain</text>
+<path d="M28 93 L1092 93" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="115" y="127" font-size="17" fill="#415a6b" font-weight="700" text-anchor="end">Height</text>
+<text x="115" y="153" font-size="17" fill="#415a6b" font-weight="400" text-anchor="end">km</text>
+<text x="115" y="212" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">97.1</text>
+<text x="115" y="241" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">75.3</text>
+<text x="115" y="270" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">59.1</text>
+<text x="115" y="299" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">45.1</text>
+<text x="115" y="328" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">32.9</text>
+<text x="115" y="357" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">22.2</text>
+<text x="115" y="386" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">15.0</text>
+<text x="115" y="415" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">11.2</text>
+<text x="115" y="444" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">8.8</text>
+<text x="115" y="473" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">6.9</text>
+<text x="115" y="502" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">5.0</text>
+<text x="115" y="531" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">3.1</text>
+<text x="115" y="560" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">1.7</text>
+<text x="115" y="589" font-size="17" fill="#142d40" font-weight="400" text-anchor="end">0.6</text>
+<text x="115" y="618" font-size="17" fill="#142d40" font-weight="700" text-anchor="end">Surface</text>
+<text x="143" y="127" font-size="21" fill="#142d40" font-weight="700" text-anchor="start">All 2,832 cell intervals</text>
+<text x="143" y="153" font-size="17" fill="#415a6b" font-weight="400" text-anchor="start">Six sea cells over four model years</text>
+<rect x="143.0000" y="193" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="143.0000" y="251" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="143.0000" y="309" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="143.0000" y="367" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="143.0000" y="425" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="143.0000" y="483" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="143.0000" y="541" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="143.0000" y="599" width="405.00000" height="26" fill="#f1f5f8"/>
+<path d="M143.0 193 L143.0 625" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="143.0" y="183" font-size="16" fill="#415a6b" font-weight="400" text-anchor="middle">0</text>
+<path d="M244.25 193 L244.25 625" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="244.25" y="183" font-size="16" fill="#415a6b" font-weight="400" text-anchor="middle">1</text>
+<path d="M345.5 193 L345.5 625" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="345.5" y="183" font-size="16" fill="#415a6b" font-weight="400" text-anchor="middle">2</text>
+<path d="M446.75 193 L446.75 625" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="446.75" y="183" font-size="16" fill="#415a6b" font-weight="400" text-anchor="middle">3</text>
+<path d="M548.0 193 L548.0 625" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="548.0" y="183" font-size="16" fill="#415a6b" font-weight="400" text-anchor="middle">4</text>
+<rect x="143.0000" y="197" width="0.00003" height="18" fill="#27659e"/>
+<rect x="143.0000" y="226" width="5.98679" height="18" fill="#27659e"/>
+<rect x="143.0000" y="255" width="17.42059" height="18" fill="#27659e"/>
+<rect x="143.0000" y="284" width="56.79157" height="18" fill="#27659e"/>
+<rect x="143.0000" y="313" width="118.66929" height="18" fill="#27659e"/>
+<rect x="143.0000" y="342" width="182.60343" height="18" fill="#27659e"/>
+<rect x="143.0000" y="371" width="235.41451" height="18" fill="#27659e"/>
+<rect x="143.0000" y="400" width="228.85201" height="18" fill="#27659e"/>
+<rect x="371.8520" y="400" width="23.83238" height="18" fill="#ae491e"/>
+<rect x="143.0000" y="429" width="15.83693" height="18" fill="#27659e"/>
+<rect x="158.8369" y="429" width="256.80055" height="18" fill="#ae491e"/>
+<rect x="143.0000" y="458" width="291.29110" height="18" fill="#ae491e"/>
+<rect x="143.0000" y="487" width="332.79875" height="18" fill="#ae491e"/>
+<rect x="143.0000" y="516" width="402.12247" height="18" fill="#ae491e"/>
+<rect x="143.0000" y="545" width="393.47690" height="18" fill="#ae491e"/>
+<rect x="143.0000" y="574" width="376.87412" height="18" fill="#ae491e"/>
+<rect x="143.0000" y="603" width="365.68821" height="18" fill="#ae491e"/>
+<text x="498.68821157013883" y="617.5" font-size="15" fill="#ffffff" font-weight="700" text-anchor="end">3.612</text>
+<text x="661" y="127" font-size="21" fill="#142d40" font-weight="700" text-anchor="start">767 intervals dry at the surface</text>
+<text x="661" y="153" font-size="17" fill="#415a6b" font-weight="400" text-anchor="start">Flux scale enlarged 100 times</text>
+<rect x="661.0000" y="193" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="661.0000" y="251" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="661.0000" y="309" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="661.0000" y="367" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="661.0000" y="425" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="661.0000" y="483" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="661.0000" y="541" width="405.00000" height="26" fill="#f1f5f8"/>
+<rect x="661.0000" y="599" width="405.00000" height="26" fill="#f1f5f8"/>
+<path d="M661.0 193 L661.0 625" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="661.0" y="183" font-size="16" fill="#415a6b" font-weight="400" text-anchor="middle">0</text>
+<path d="M762.25 193 L762.25 625" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="762.25" y="183" font-size="16" fill="#415a6b" font-weight="400" text-anchor="middle">0.01</text>
+<path d="M863.5 193 L863.5 625" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="863.5" y="183" font-size="16" fill="#415a6b" font-weight="400" text-anchor="middle">0.02</text>
+<path d="M964.75 193 L964.75 625" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="964.75" y="183" font-size="16" fill="#415a6b" font-weight="400" text-anchor="middle">0.03</text>
+<path d="M1066.0 193 L1066.0 625" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="1066.0" y="183" font-size="16" fill="#415a6b" font-weight="400" text-anchor="middle">0.04</text>
+<rect x="661.0000" y="197" width="0.00220" height="18" fill="#27659e"/>
+<rect x="661.0000" y="226" width="51.88508" height="18" fill="#27659e"/>
+<rect x="661.0000" y="255" width="361.37531" height="18" fill="#27659e"/>
+<rect x="661.0000" y="284" width="306.18273" height="18" fill="#27659e"/>
+<rect x="661.0000" y="313" width="106.43325" height="18" fill="#27659e"/>
+<rect x="661.0000" y="342" width="19.94628" height="18" fill="#27659e"/>
+<rect x="661.0000" y="371" width="1.88247" height="18" fill="#27659e"/>
+<text x="686" y="386" font-size="16" fill="#27659e" font-weight="700" text-anchor="start">Snow at 15 km in 13 intervals</text>
+<rect x="673.0000" y="420" width="381.00000" height="102" fill="#e6eff7"/>
+<text x="689" y="447" font-size="18" fill="#142d40" font-weight="700" text-anchor="start">All the snow had sublimated</text>
+<text x="689" y="474" font-size="18" fill="#142d40" font-weight="700" text-anchor="start">by the boundary near 11 km.</text>
+<text x="689" y="503" font-size="16" fill="#415a6b" font-weight="400" text-anchor="start">No rain formed in these intervals.</text>
+<path d="M28 643 L1092 643" stroke="#d3e0e7" stroke-width="1" fill="none"/>
+<text x="28" y="670" font-size="17" fill="#415a6b" font-weight="400" text-anchor="start">Each row represents one model boundary. Heights are estimates averaged across the full sample.</text>
+<text x="28" y="695" font-size="17" fill="#415a6b" font-weight="400" text-anchor="start">Each interval covers 71.5 hours in one grid cell. Very small fluxes fall below the plotted resolution.</text>
+</g></svg>

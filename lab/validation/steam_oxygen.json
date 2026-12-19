@@ -1,0 +1,3813 @@
+{
+ "archive": "steam_oxygen_20261215_mmExaM22",
+ "parent": "24d2f9d00c89e72cc24423150e3f468a3cb09b8f",
+ "checkout": "ad5d5371d8f7d4b3db4fa2bdfe6e0e28462f9164",
+ "lab_sha256": {
+  "lab/validation/steam_size.json": "abee74338bc41de5c8aa1ab9b73709910d371336b1bb99d7f1a6ebe4b3b9ed93",
+  "lab/validation/steam_cold_hydrogen.json": "e9e3c6f95610bd09ceecf0e878d0b3e3700dd4109f483b139975c90e8119233c",
+  "lab/validation/steam_hydrogen.json": "a1911fbb7dd42fff4390bcc47f1e178dec91c0f186f0b817b8ce64582c7e056c",
+  "lab/validation/waterworld_limits.json": "fba0e6bbbb0f3d4a2eac98662b523dbdabce6665616218086268d35d9c344261",
+  "python/atmosphere/waterworlds/body.py": "c6ded8aaaf425be9f572d2c7d4b50da754029ffeb2a955ea7af28130a225619c",
+  "python/atmosphere/waterworlds/steam.py": "b3fdfa418aa525923946da63e340778b26041cd5a63ce28f1b453284afdecc44",
+  "python/atmosphere/waterworlds/escape.py": "bdc1d0ac906466201eab9fe558cbf1bdb9f20418017769bf5c6d535008cd96d9",
+  "python/atmosphere/waterworlds/balance.py": "07850bef1857435830437d6aba393c5a9239fadd9669ca67f04d036da35f94c6",
+  "python/atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+  "python/shared/constants.py": "0368e82a587d94ac1828a36f1a4c7f97d72f3803c531174c14f3fa1d2875d2c5",
+  "python/shared/constants.json": "e59b5febb6cf6c1a50bd036691abb8550583c287eeeb6f71d799fcfcf18e1bd6"
+ },
+ "prior_sha256": {
+  "agents/steam_size_20261215_Nz8y0HbC/inputs.json": "ae91b4ba30c9bff326d9464e960f62c51b07ebb9d7e77db3f1d42364617540e2",
+  "agents/steam_size_20261215_Nz8y0HbC/reduce.py": "9a1537c7a52ca6619a5338f71714f70f35f7485548e3134a0d940bff4cd507c4",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/drag.py": "80c37a91eb53fe793bf645d84b402ae22643c52720a337613c3112805b351ef9",
+  "agents/steam_cold_hydrogen_20261214_m1ALX8B4/drag.json": "990eeb0ed7240dbd7cea3a7542b2f7eff14b0101231e8905299fd3c3b3353068",
+  "agents/steam_hydrogen_20261213_kMajXY7c/chem.py": "c6db20a7b99713667d736bc8073cd3cd66c6c38150d05416a056233b21303261",
+  "agents/steam_hydrogen_20261213_kMajXY7c/drag.json": "58daa4384fff216ef71b65d8a458c289ef7031eee01966c86e9cb00aeffd649e"
+ },
+ "references": {
+  "Henry.pdf": {
+   "url": "https://iapws.org/public/documents/yW0H3/HenGuide.pdf",
+   "sha256": "1e258e8d68e02ec7fb207f99c8e344ee41c13b28302165b262853096eead42b5",
+   "credit": "IAPWS G7-04, equations 3 and 4, tables 1, 2 and 6"
+  },
+  "Melt.pdf": {
+   "url": "https://iapws.org/public/documents/MdUFK/MeltSub2011.pdf",
+   "sha256": "706b17a9c646979aa77c589db145a6a707e7b19527aefbdb70dc230898cfc839",
+   "credit": "IAPWS R14-08(2011), equation 4, tables 1 to 3"
+  },
+  "Water.pdf": {
+   "url": "https://iapws.org/public/documents/k3PSK/IAPWS95-2018.pdf",
+   "sha256": "512879217b94f4d0741c88cab743d41098268914d538d73e680a736cb1c3aad7",
+   "credit": "IAPWS R6-95(2018), sections 2 to 4 and tables 1, 2, 7 and 8"
+  },
+  "O2sol.m": {
+   "url": "https://raw.githubusercontent.com/TEOS-10/GSW-Matlab/master/Toolbox/gsw_O2sol_SP_pt.m",
+   "sha256": "b87e85b05216c3507b611d303950f217fe2f08e6b3c5c59d446cefd9ef31dfb0",
+   "credit": "Hamme, Barker and McDougall, GSW 3.06.12. Garcia and Gordon fit to Benson and Krause data."
+  }
+ },
+ "broad_fit_whole_fractions": {
+  "1.2066818945252347": {
+   "cold": 0.24641886616322417,
+   "adiabat": 0.30386314482812354
+  },
+  "1.3": {
+   "cold": 0.2523844702978801,
+   "adiabat": 0.31426451474331696
+  },
+  "1.36": {
+   "cold": 0.25566878944164173,
+   "adiabat": 0.3199996906118424
+  },
+  "1.38": {
+   "cold": 0.2566816937747734,
+   "adiabat": 0.3217687360037312
+  },
+  "1.4": {
+   "cold": 0.2576571034772068,
+   "adiabat": 0.3234722085018718
+  },
+  "1.43": {
+   "cold": 0.2590539789131925,
+   "adiabat": 0.3259113581988703
+  },
+  "1.45": {
+   "cold": 0.2599435924687561,
+   "adiabat": 0.3274643908083791
+  },
+  "1.47": {
+   "cold": 0.2608017773857486,
+   "adiabat": 0.32896219806870575
+  },
+  "1.48": {
+   "cold": 0.26121955747521536,
+   "adiabat": 0.32969120848840505
+  },
+  "1.49": {
+   "cold": 0.2616300370614541,
+   "adiabat": 0.3304073737714632
+  },
+  "1.5": {
+   "cold": 0.2620333901851652,
+   "adiabat": 0.33111099567847935
+  },
+  "1.6": {
+   "cold": 0.26570976974067834,
+   "adiabat": 0.3375179747158741
+  },
+  "1.8947564976675129": {
+   "cold": 0.2737079641056627,
+   "adiabat": 0.3513999888654732
+  },
+  "2.3": {
+   "cold": 0.2805529223157954,
+   "adiabat": 0.3631940091248427
+  },
+  "2.4932239112839127": {
+   "cold": 0.2828272449030188,
+   "adiabat": 0.36709177850235303
+  }
+ },
+ "family_basis": {
+  "parent_file": "lab/design/waterworlds.md",
+  "parent_sha256": "00428675e6e0dd96009054730a3701b1f9d922ef607af7f5e9e0a19f2ed631e7",
+  "additional_earth_masses": [
+   0.016,
+   0.05,
+   0.1
+  ],
+  "original_gravities_m_s2": [
+   1.3,
+   1.36,
+   1.38,
+   1.4,
+   1.43,
+   1.45,
+   1.47,
+   1.48,
+   1.49,
+   1.5,
+   1.6,
+   2.3
+  ]
+ },
+ "status": "Conditional calculation at 275 K. The amount supplied is a normalization, with actual abundance and evolution unresolved.",
+ "definitions": {
+  "source": "Residual atomic oxygen from the 400 K neutral two-to-one H to O drag approximation, converted to O2 with zero chemical sinks. Hydrogen flux for losing 40 percent of body mass as water in one billion years, above threshold. Multiply the residual rate by one million Julian years for a common comparison.",
+  "partition": "Linear Henry law using the Garcia and Gordon oxygen fit at 275 K for fresh water. effective_kg_kg_Pa is the slope used in the budget. solubility_kg_kg_Pa and henry_Pa refer to the IAPWS broad-temperature control only. Uniform dissolved mass per kg in the exchanging layer. Thin hydrostatic O2 column, unless marked spherical or mixed_air. Ice excluded.",
+  "cold": "Uniform 275 K.",
+  "adiabat": "Liquid entropy equal to that at the surface. Spherical hydrostatic integration stops at ice VI or total water inventory.",
+  "all_water": "Artificial control counting the whole water inventory as liquid, including ice.",
+  "special": "Two prior estimates of hydrogen production from whole-column photolysis at 1.5 m/s2. The hydrogen-rich sensitivity fixes 90 percent H by atomic number at the flow base.",
+  "salt_ratio": "Fraction dissolved with solubility scaled by the ratio for practical salinity 35 to fresh water.",
+  "melt_range": "Sensitivity to moving the base pressure by minus or plus three percent, with an upper bound on added mass.",
+  "spherical": "Isothermal O2 alone, integral through 16 log pressure intervals. air_factor_change compares 14 to 16.",
+  "mixed_air": "Thin isothermal gas of uniform composition at the surface ratio of saturated water vapour to O2, at this supply.",
+  "check_over": "Relative change in mass of isentropic liquid with one extra bar at its surface."
+ },
+ "units": {
+  "g": "m/s2",
+  "earth_masses": "Earth masses",
+  "liquid_share": "fraction of water mass",
+  "dissolved_fraction": "fraction of residual O2 by mass",
+  "mg_kg": "mg O2 per kg of exchanging water",
+  "surface_O2_Pa": "O2 partial pressure in Pa",
+  "threshold": "H atoms per square metre per second",
+  "H_flux": "H atoms per square metre per second",
+  "load_Pa": "weight of retained oxygen per unit surface area in Pa",
+  "O_loss_fraction": "fraction of water oxygen escaping",
+  "source_200K": "load in Pa at 200 K atomic temperature",
+  "source_1500K": "load in Pa at 1500 K atomic temperature",
+  "years_to_initial_vapour": "Julian years at imposed supply, scaling each listed pressure linearly at fixed air factor",
+  "accessible": "kg of water exchanging with atmosphere",
+  "solubility": "kg O2 per kg water per Pa, keyed by temperature in K",
+  "profile": [
+   "Pa",
+   "kg/m3",
+   "K"
+  ],
+  "entropy": "J/kg/K",
+  "density": "kg/m3",
+  "control_liquid_300_K": [
+   "kg/m3",
+   "Pa",
+   "J/kg/K"
+  ],
+  "control_logH": [
+   "K",
+   "natural logarithm of Henry constant in GPa"
+  ]
+ },
+ "execution": {
+  "host": "geekom",
+  "threads": 1,
+  "nice": 10,
+  "jobs": {
+   "standards": {
+    "exit_code": 1,
+    "elapsed_s": 0.3039226531982422,
+    "wall_s": 0.27,
+    "cpu_s": 0.26,
+    "peak_KiB": 80364
+   },
+   "bracket": {
+    "exit_code": 0,
+    "elapsed_s": 0.30411338806152344,
+    "wall_s": 0.27,
+    "cpu_s": 0.26,
+    "peak_KiB": 79452
+   },
+   "water": {
+    "exit_code": 0,
+    "elapsed_s": 0.32378649711608887,
+    "wall_s": 0.29,
+    "cpu_s": 0.28,
+    "peak_KiB": 79856
+   },
+   "oxygen": {
+    "exit_code": 0,
+    "elapsed_s": 0.9451115131378174,
+    "wall_s": 0.91,
+    "cpu_s": 0.9,
+    "peak_KiB": 82012
+   },
+   "family": {
+    "exit_code": 0,
+    "elapsed_s": 0.5378546714782715,
+    "wall_s": 0.51,
+    "cpu_s": 0.5,
+    "peak_KiB": 80940
+   },
+   "fresh": {
+    "exit_code": 0,
+    "elapsed_s": 1.0709056854248047,
+    "wall_s": 1.04,
+    "cpu_s": 1.04,
+    "peak_KiB": 82284
+   }
+  },
+  "versions": {
+   "python": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ]",
+   "scipy": "1.18.1",
+   "numpy": "2.5.3"
+  },
+  "initial_exit": "Initial bracket excluded the ice VI crossing. A density scan and a wider bracket resolved the root within 1000 MPa.",
+  "wall_s": 3.29,
+  "cpu_s": 3.24,
+  "elapsed_s": 3.4857
+ },
+ "checks": {
+  "cases": 150,
+  "max_mass_residual_rel": 4.440892098500626e-16,
+  "inverse_rel": 8.425482533880313e-13,
+  "max_over_rel": 7.769338981433727e-05,
+  "max_air_cutoff_change": 4.836508435079878e-06,
+  "coarse_fine": {
+   "depth_km": 6.45732356474582e-10,
+   "liquid_kg": 4.939784137292236e-10,
+   "fraction": 1.0837125641316447e-10
+  }
+ },
+ "archive_sha256": {
+  "anchors.py": "5631cdbb8437c15f0298c891186b44c01e34f1148f24cf24a95f48c0ee5c2a78",
+  "bounds.py": "74cf127362dcccf74ef111b241b694b7b95ae8f436ce0e5e5714f7d37782a798",
+  "bracket.end": "7c03b2f52cb81e35d2f5427bbca4e01c592da9be09423027b6f8a170a4b3f649",
+  "bracket.json": "dc25f6d36dfe6ec6b371e8875ff5c2dd46ce549621460e4e2ad8a9c465fd4b92",
+  "bracket.log": "b6dcff9ef615de07aed7d73a45d5749121b01785157ba5946016f6cc37de7a50",
+  "bracket.out": "b1027ab217203929f2b72d55b8fa4e133cd03b960d328cbe1ed6855e1c71f79e",
+  "bracket.resource": "da38195e77acdb3ef19e0dd11b23cc6702ace53426715b23ea0a5f195617f3a1",
+  "bracket.sent": "0cdf2385ea059504f4ea392865d8c9f09f8bf2feb4ffbeab05c5ce80763d25bc",
+  "bracket.start": "f449fa74b2957e08e618c66bdd5d1d0fe909c07df98635b7ee2601d31878e502",
+  "bracket.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "draw.py": "be55a8708d48341c6fbe41a8113d92de65365b417620d6c238a6ccdafe05c94d",
+  "family.end": "77caabc01c820e5781a4db8332cded11911e620febd05a5dd90ffa442246cf22",
+  "family.json": "4e2640064ce484e1c8e397d79552ee902f99bfda694be3c592b2a2b1afd2ed55",
+  "family.log": "0991154d77f9b8111a8c2a108162e15bf11804247c1a124ae00089c58b3ea8fa",
+  "family.out": "6541d72588ed9107d8eb63ca19f8fc63fb1ddcda31d6c6ff2f8696dd773166af",
+  "family.resource": "b50ccd40676ad7244fc8d864adf2aa43fbdff5b46b0bdf5d9491de7ed9835770",
+  "family.sent": "bbfc69729b962c20c54d8b5583e5f65e178340da364ed6922f2f18a1d9f01f39",
+  "family.start": "711662bda112e3ee22846bce07dc243703103056ca061a0913b6229c8f25a77d",
+  "family.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "fresh.end": "fafd5b8a28da8d748e9ac7bbc3797283c60d5a163893c2125f79ab6db7fd9d7f",
+  "fresh.json": "55c09401e05dceb85b5cd9a33ba7411b5aed807a6a974adfdc58ac0f76e9c42e",
+  "fresh.log": "0b1b46312c079674d33c80b0ec13e8c4fb8cc2d9043660b21e7f954d3c8f8b39",
+  "fresh.out": "e80b248e6858bbf1edf61e7facaf1c6fad96ad18d57dbcffccf49d533e252283",
+  "fresh.resource": "9d6aaaa964ceef4d1f86e524c1514656ab8837347cf36f154c0b896241b4a388",
+  "fresh.sent": "a531553247c889a16d2c408ac620c7e60bf97be9f38c2dc0182b624408a6216b",
+  "fresh.start": "6553c9f6bc56c53ec73e3f6cfbfe6f420847dd5111a70446d19dbafe13c30fcd",
+  "fresh.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "inputs.json": "452ded678a008d110add4a8352db5dc5624fc1bf2962e35043148d044ca04610",
+  "liquid.py": "5b3c572fa00001d8f6c2787c0129145631c54e810b80e0d3a5f8a6fe3c8b53c9",
+  "oxygen.end": "4fddd7434c6941e6b6d6bc889affedacb9c7e83618626088581ea552c43c7aa6",
+  "oxygen.json": "ce2713752026c98d60c776348be8191869896097fce36f42cb86582509b77014",
+  "oxygen.log": "792af73268907a2cd34a51b1ba348a78c055536601ac91738f9b918d3ad34682",
+  "oxygen.out": "ad4dcb630d129d3720f101b11082594651a051661855078e737fa8b31bc28b46",
+  "oxygen.resource": "e59f4c4d5036802d71b23a5e1d93a22468be0d1e173a15a3140f3a8a5767c0c4",
+  "oxygen.sent": "eea72ebc394577a2f6c2f4863e6fe6a4c70631f8b866ab3e891d878b3179419f",
+  "oxygen.start": "eb6415ed1821e3a7eee43aeda2c7f354759519d14f7b02c5ded1786088e7e09d",
+  "oxygen.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "partition.py": "7eef87525f0a04d5569c56bfd88264e2f539688d876e541ad5e4e2b893743d67",
+  "pin.py": "8a41d433f10aa55e8df8c0ec5f3bfe0db77073e088fd7841ecbd411b8ff9cac9",
+  "properties.py": "7a1cc71e5334a0439c1a1c601c00d0ff0e23f86de5966e54b6f64f0a223eb4aa",
+  "reduce.py": "a50b2e86b43611394075b8460183bfd37f287bdc8a34876035297a2f64ffd015",
+  "references/Henry.pdf": "1e258e8d68e02ec7fb207f99c8e344ee41c13b28302165b262853096eead42b5",
+  "references/Henry.txt": "4867de466a68662d0dab3d2aa0990a3b42f7dbf1ef961c3753eb6f95ac306e65",
+  "references/Melt.pdf": "706b17a9c646979aa77c589db145a6a707e7b19527aefbdb70dc230898cfc839",
+  "references/Melt.txt": "4febd68885599404f9a2bbaa53926618764308efbb85015a93667c4f33cdce06",
+  "references/O2sol.m": "b87e85b05216c3507b611d303950f217fe2f08e6b3c5c59d446cefd9ef31dfb0",
+  "references/Water.pdf": "512879217b94f4d0741c88cab743d41098268914d538d73e680a736cb1c3aad7",
+  "references/Water.txt": "7b6e9a4f9d38f59a6281e9fa7bc571d04143a9770be632592aacd5cdebdb3703",
+  "run.sh": "86a80b1c2e900eee35549dc561d551f818b095f966b842456b599ee5c1d6cd10",
+  "standards.end": "839186b0daacbfe842a30190149c511ddd7bc5bbebc4113495e5819fbda9e8fd",
+  "standards.log": "d6716e31577565df3a357a7db21e41f2596196d5d6ca6a10424e08e45479247d",
+  "standards.resource": "6f902b5b9857d776d81d515b29322eee665db0ee62b3de34d7e65ead7c9245ba",
+  "standards.sent": "6b60973a75594fce730738fc0f0ca4076befb28dd832ceacac6547954cae2e18",
+  "standards.start": "94ea7e496d3b0773b801f7d04e70f200a55ea676b8134d3e0f6cff4612d2fef4",
+  "standards.status": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "surface.py": "0e29eab0b10e454449d26978fa6d711cefa0ff48ebc6599e83a18615fa37abce",
+  "urls.json": "cdee7f8304587f6b27f1936a8c261decdccbc87813724e90ad6a180eaf5c3508",
+  "water.end": "bef3c28e36b482d777bcbe16c1d5601d8bd6887ae3edbd529c6520a50515c00f",
+  "water.json": "423d85bf2312c793fa447c045bb4529814b41bd37cd93af4f189f46112213655",
+  "water.log": "9e77ae48c5bf7bdeaacd6ebebafbdf08b0ca9d5ef358cdc0978347842d346ff5",
+  "water.out": "28a7bb6ca25856762a39d44a15037c126a18e1bb0bb0d963a3ce510b51390066",
+  "water.resource": "1e7645fcedc87002663b4d05a46dd335a81b6b33f23bd121e03d4d6072858a9a",
+  "water.sent": "c41e9240fa2e7e00d3c19d25990ae962d8af08f645d087a6e3a0075204846e2e",
+  "water.start": "8112769e234a322be72a8a0c2500f0e58f5337f8b5818920266f79cdc8034ae9",
+  "water.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+ },
+ "properties": {
+  "control_liquid_300_K": [
+   [
+    996.556,
+    99241.83517697612,
+    393.062642880787
+   ],
+   [
+    1005.308,
+    20002251.52813002,
+    387.4054009992326
+   ],
+   [
+    1188.202,
+    700004703.5497857,
+    132.60961642076893
+   ]
+  ],
+  "control_275_K_kg_m3": 999.8874061198524,
+  "control_logH": [
+   [
+    300,
+    1.5024291063482487
+   ],
+   [
+    400,
+    1.8831550862545832
+   ],
+   [
+    500,
+    1.1630168218629646
+   ],
+   [
+    600,
+    -0.027625819106838513
+   ]
+  ],
+  "control_melt_MPa": 1356.7565178693883,
+  "GSW_fresh_umol_kg": 433.98908085251816,
+  "GSW_salt_umol_kg": 331.84515961356084,
+  "IAPWS_air_umol_kg": 430.9194523861338,
+  "ratio": 0.9929269453960582,
+  "O2_kg_mol": 0.0319988,
+  "water_kg_mol": 0.01801528,
+  "henry_Pa": 2715042470.8557134,
+  "solubility_kg_kg_Pa": 6.542082972630092e-10,
+  "temperature_K": 275.0,
+  "saturation_Pa": 698.4358600895746,
+  "saturation_EOS_Pa": 698.451167,
+  "effective_kg_kg_Pa": 6.588685102125603e-10,
+  "dry_fraction": 0.20946,
+  "reference_air_O2_Pa": 21077.240124745636
+ },
+ "solubility": {
+  "275.0": 6.588685102125603e-10,
+  "290.0": 4.661548787243831e-10,
+  "300.0": 3.9137143819613526e-10,
+  "310.0": 3.407671035504758e-10
+ },
+ "profiles": {
+  "cold": {
+   "summary": {
+    "mode": "cold",
+    "knots": 193,
+    "start_K": 275.0,
+    "top_Pa": 698.451167,
+    "start_density": 999.8874061198488,
+    "end_density": 1192.1001587326373,
+    "end_K": 275.0,
+    "min_K": 275.0,
+    "start_entropy": 28.309466959523448,
+    "end_entropy": -169.37805026596112,
+    "ice_MPa": 651.9490267842875,
+    "phase_scale": 1.0
+   },
+   "profile": [
+    [
+     698.451167,
+     999.8874061198488,
+     275.0
+    ],
+    [
+     24604543.506598588,
+     1011.9007031581481,
+     275.0
+    ],
+    [
+     50654114.34092871,
+     1023.9140001964474,
+     275.0
+    ],
+    [
+     78300898.80602875,
+     1035.9272972347467,
+     275.0
+    ],
+    [
+     107713408.34990242,
+     1047.940594273046,
+     275.0
+    ],
+    [
+     139066835.35760853,
+     1059.9538913113452,
+     275.0
+    ],
+    [
+     172533154.8214843,
+     1071.9671883496444,
+     275.0
+    ],
+    [
+     208273658.67707503,
+     1083.9804853879439,
+     275.0
+    ],
+    [
+     246434583.9926805,
+     1095.9937824262431,
+     275.0
+    ],
+    [
+     287145665.7525572,
+     1108.0070794645424,
+     275.0
+    ],
+    [
+     330521046.95942247,
+     1120.0203765028416,
+     275.0
+    ],
+    [
+     376661856.2518663,
+     1132.0336735411408,
+     275.0
+    ],
+    [
+     425659790.0170364,
+     1144.04697057944,
+     275.0
+    ],
+    [
+     477601132.5130001,
+     1156.0602676177396,
+     275.0
+    ],
+    [
+     532570768.8942257,
+     1168.0735646560388,
+     275.0
+    ],
+    [
+     590655868.4479796,
+     1180.086861694338,
+     275.0
+    ],
+    [
+     651949026.7842876,
+     1192.1001587326373,
+     275.0
+    ]
+   ]
+  },
+  "adiabat": {
+   "summary": {
+    "mode": "adiabat",
+    "knots": 193,
+    "start_K": 275.0,
+    "top_Pa": 698.451167,
+    "start_density": 999.8874061198488,
+    "end_density": 1236.912952042311,
+    "end_K": 299.98695589069956,
+    "min_K": 274.98802402470835,
+    "start_entropy": 28.309466959523448,
+    "end_entropy": 28.309466959525086,
+    "ice_MPa": 995.9008358179343,
+    "phase_scale": 1.0
+   },
+   "profile": [
+    [
+     698.451167,
+     999.8874061198488,
+     275.0000000000014
+    ],
+    [
+     30547472.89797302,
+     1014.7015027400028,
+     275.0305046408474
+    ],
+    [
+     63430629.94382882,
+     1029.5155993601566,
+     275.2672429531141
+    ],
+    [
+     99091117.79190496,
+     1044.3296959803106,
+     275.72012111444417
+    ],
+    [
+     138009210.47159535,
+     1059.1437926004644,
+     276.3950502889579
+    ],
+    [
+     180663827.70686278,
+     1073.9578892206182,
+     277.2937288964414
+    ],
+    [
+     227499122.7585669,
+     1088.7719858407722,
+     278.4137966585625
+    ],
+    [
+     278906262.9545354,
+     1103.586082460926,
+     279.749482545194
+    ],
+    [
+     335221363.837449,
+     1118.4001790810798,
+     281.2925808680614
+    ],
+    [
+     396735989.6929078,
+     1133.2142757012339,
+     283.0335122501028
+    ],
+    [
+     463714736.6715544,
+     1148.0283723213877,
+     284.96226589734664
+    ],
+    [
+     536414534.61312056,
+     1162.8424689415415,
+     287.0691018387576
+    ],
+    [
+     615101589.2187873,
+     1177.6565655616955,
+     289.34497463043556
+    ],
+    [
+     700063573.5786147,
+     1192.4706621818493,
+     291.78170336610265
+    ],
+    [
+     791616236.4228735,
+     1207.2847588020031,
+     294.37194963367347
+    ],
+    [
+     890104752.7318947,
+     1222.0988554221572,
+     297.1090766642814
+    ],
+    [
+     995900835.8179344,
+     1236.912952042311,
+     299.98695589069956
+    ]
+   ]
+  }
+ },
+ "salt_factor": 0.7646394212538524,
+ "special": {
+  "cutoff_all": {
+   "ordinary": {
+    "threshold": 1.935245136951383e+16,
+    "H_flux": 2.9097772735885005e+17,
+    "O_loss_fraction": 0.9334916402531138,
+    "O_left_kg_s": 23794.00933676776,
+    "O_kg": 7.508818290459822e+17,
+    "load_Pa": 12168.97528886241,
+    "threshold_share": 0.06650835974688642
+   },
+   "hydrogen_rich": {
+    "threshold": 2.6125809348843676e+16,
+    "H_flux": 2.9097772735885005e+17,
+    "O_loss_fraction": 0.20226971429815624,
+    "O_left_kg_s": 285395.729776673,
+    "O_kg": 9.006404282000337e+18,
+    "load_Pa": 145959.99917645514,
+    "threshold_share": 0.08978628565829667
+   },
+   "retention_multiple": 11.99443631955143
+  },
+  "reported_all": {
+   "ordinary": {
+    "threshold": 1.935245136951383e+16,
+    "H_flux": 2.7495953725802064e+17,
+    "O_loss_fraction": 0.9296170936185657,
+    "O_left_kg_s": 23794.00933676776,
+    "O_kg": 7.508818290459822e+17,
+    "load_Pa": 12168.97528886241,
+    "threshold_share": 0.07038290638143455
+   },
+   "hydrogen_rich": {
+    "threshold": 2.6125809348843676e+16,
+    "H_flux": 2.7495953725802064e+17,
+    "O_loss_fraction": 0.2011073503077918,
+    "O_left_kg_s": 270077.78085824713,
+    "O_kg": 8.523006577212219e+18,
+    "load_Pa": 138125.93728187814,
+    "threshold_share": 0.09501692361493666
+   },
+   "retention_multiple": 11.350662977210346
+  }
+ },
+ "check_over": {
+  "1.2066818945252347": -4.0018257459029094e-05,
+  "1.3": -4.6335728864588255e-05,
+  "1.36": -4.982406430675823e-05,
+  "1.38": -5.0899264353088114e-05,
+  "1.4": -5.193391414981541e-05,
+  "1.43": -5.3413875381158604e-05,
+  "1.45": -5.435503139694653e-05,
+  "1.47": -5.526171758585274e-05,
+  "1.48": -5.570262999965436e-05,
+  "1.49": -5.6135522525258e-05,
+  "1.5": -5.656054468794469e-05,
+  "1.6": -6.041661774847107e-05,
+  "1.8947564976675129": -6.865365254926648e-05,
+  "2.3": -7.547973070320957e-05,
+  "2.4932239112839127": -7.769338981433727e-05
+ },
+ "bodies": {
+  "1.2066818945252347": {
+   "g": 1.2066818945252342,
+   "radius_km": 2298.9656428405688,
+   "earth_masses": 0.016000000000000014,
+   "mass_kg": 9.555469590518866e+22,
+   "water_kg": 3.822187836207547e+22,
+   "source": {
+    "threshold": 1.556816845484827e+16,
+    "H_flux": 1.2191948362973652e+18,
+    "O_loss_fraction": 0.9872307788785197,
+    "O_left_kg_s": 13735.205021838541,
+    "O_kg": 4.33450105997172e+17,
+    "load_Pa": 7875.118255715683,
+    "threshold_share": 0.012769221121480495
+   },
+   "spherical_air_factor": 1.1188198435677463,
+   "air_factor_change": 4.836508435079878e-06,
+   "source_200K": 9365.146661184916,
+   "source_1500K": 5659.124742948362,
+   "all_water": {
+    "dissolved_fraction": 0.31391232410571257,
+    "dissolved_kg": 1.3606533015743971e+17,
+    "air_kg": 2.973847758397322e+17,
+    "surface_O2_Pa": 5403.021581456647,
+    "mg_kg": 3.5598807800206527,
+    "years_to_initial_vapour": 129267.64210726644,
+    "mass_residual_rel": 0.0
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 463.7834122385374,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 2.751122439643395e+22,
+     "liquid_share": 0.719776881078957,
+     "bottom_K": 275.0,
+     "inverse_rel": 2.2215562722749382e-13,
+     "accessible": {
+      "100m": 6.640796756287742e+18,
+      "1km": 6.640005554996449e+19,
+      "10km": 6.631909387118282e+20,
+      "100km": 6.533871947247127e+21,
+      "whole": 2.751122439643395e+22
+     },
+     "melt_shift_kg": [
+      2.689196808142022e+22,
+      2.823976293996985e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 7.948814977085355e-05,
+       "dissolved_kg": 34454146943695.547,
+       "air_kg": 4.334156518502283e+17,
+       "surface_O2_Pa": 7874.492277136309,
+       "mg_kg": 5.188254995317112,
+       "years_to_initial_vapour": 88695.98642156171,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0007942186899683189,
+       "dissolved_kg": 344254175351702.94,
+       "air_kg": 4.331058518218203e+17,
+       "surface_O2_Pa": 7868.863689611283,
+       "mg_kg": 5.184546496239897,
+       "years_to_initial_vapour": 88759.43054035504,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.007876279855546706,
+       "dissolved_kg": 3413974338250110.0,
+       "air_kg": 4.3003613165892186e+17,
+       "surface_O2_Pa": 7813.091620438141,
+       "mg_kg": 5.147800036112316,
+       "years_to_initial_vapour": 89393.02058900057,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.07254077112827187,
+       "dissolved_kg": 3.1442804934666036e+16,
+       "air_kg": 4.02007301062506e+17,
+       "surface_O2_Pa": 7303.851104719736,
+       "mg_kg": 4.812277496181055,
+       "years_to_initial_vapour": 95625.6980154273,
+       "mass_residual_rel": 1.4765251897393136e-16
+      },
+      "whole": {
+       "dissolved_fraction": 0.2477393467359315,
+       "dissolved_kg": 1.0738264610235966e+17,
+       "air_kg": 3.2606745989481235e+17,
+       "surface_O2_Pa": 5924.141603576471,
+       "mg_kg": 3.9032303526366774,
+       "years_to_initial_vapour": 117896.55055981797,
+       "mass_residual_rel": 1.4765251897393136e-16
+      }
+     },
+     "salt_ratio": 0.20116055568423089,
+     "spherical": {
+      "dissolved_fraction": 0.22741242941103554,
+      "dissolved_kg": 9.857194163328774e+16,
+      "air_kg": 3.3487816436388416e+17,
+      "surface_O2_Pa": 5438.068082420253,
+      "mg_kg": 3.5829718158987065,
+      "years_to_initial_vapour": 128434.5560783657,
+      "mass_residual_rel": 1.4765251897393136e-16
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.23875635135712017,
+      "dissolved_kg": 1.034889658032418e+17,
+      "air_kg": 3.299611401939302e+17,
+      "surface_O2_Pa": 5709.333026136104,
+      "mg_kg": 3.7616997452376637,
+      "years_to_initial_vapour": 122332.30342183312,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.24352090120249464,
+      0.25264239378730663
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 666.5719522709758,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 3.6723949608365944e+22,
+     "liquid_share": 0.9608096509669237,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 5.007105841059456e-13,
+     "accessible": {
+      "100m": 6.640796723773945e+18,
+      "1km": 6.640005263712849e+19,
+      "10km": 6.631908816030465e+20,
+      "100km": 6.533372649200665e+21,
+      "whole": 3.6723949608365944e+22
+     },
+     "melt_shift_kg": [
+      3.603520451644664e+22,
+      3.7420636816951264e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 7.948814938170503e-05,
+       "dissolved_kg": 34454146775019.09,
+       "air_kg": 4.33415651850397e+17,
+       "surface_O2_Pa": 7874.492277139374,
+       "mg_kg": 5.188254995319131,
+       "years_to_initial_vapour": 88695.98642152718,
+       "mass_residual_rel": 1.4765251897393136e-16
+      },
+      "1km": {
+       "dissolved_fraction": 0.0007942186551552241,
+       "dissolved_kg": 344254160261963.25,
+       "air_kg": 4.3310585183691e+17,
+       "surface_O2_Pa": 7868.863689885439,
+       "mg_kg": 5.184546496420529,
+       "years_to_initial_vapour": 88759.43053726261,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.007876279182645536,
+       "dissolved_kg": 3413974046581026.5,
+       "air_kg": 4.30036131950591e+17,
+       "surface_O2_Pa": 7813.091625737317,
+       "mg_kg": 5.147800039603776,
+       "years_to_initial_vapour": 89393.02052837037,
+       "mass_residual_rel": 1.4765251897393136e-16
+      },
+      "100km": {
+       "dissolved_fraction": 0.07253562987912375,
+       "dissolved_kg": 3.144057645967782e+16,
+       "air_kg": 4.020095295374942e+17,
+       "surface_O2_Pa": 7303.89159266476,
+       "mg_kg": 4.812304172413074,
+       "years_to_initial_vapour": 95625.1679297935,
+       "mass_residual_rel": 1.4765251897393136e-16
+      },
+      "whole": {
+       "dissolved_fraction": 0.30536671372476765,
+       "dissolved_kg": 1.323612344320086e+17,
+       "air_kg": 3.010888715651634e+17,
+       "surface_O2_Pa": 5470.319273773861,
+       "mg_kg": 3.6042211102984383,
+       "years_to_initial_vapour": 127677.34845716564,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.25157655813184876,
+     "spherical": {
+      "dissolved_fraction": 0.28208452385331656,
+      "dissolved_kg": 1.2226956676438184e+17,
+      "air_kg": 3.1118053923279014e+17,
+      "surface_O2_Pa": 5053.24365202075,
+      "mg_kg": 3.3294231167479893,
+      "years_to_initial_vapour": 138215.35397571337,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.2943528798825371,
+      "dissolved_kg": 1.2758728698565856e+17,
+      "air_kg": 3.058628190115134e+17,
+      "surface_O2_Pa": 5273.01817696997,
+      "mg_kg": 3.474225630583955,
+      "years_to_initial_vapour": 132454.66574342744,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.3013656009267699,
+      0.3093676081643023
+     ]
+    }
+   }
+  },
+  "1.3": {
+   "g": 1.3000000000000003,
+   "radius_km": 2433.3459906672447,
+   "earth_masses": 0.01931137980837347,
+   "mass_kg": 1.1533081406867035e+23,
+   "water_kg": 4.613232562746814e+22,
+   "source": {
+    "threshold": 1.677212452024532e+16,
+    "H_flux": 1.3134806234995105e+18,
+    "O_loss_fraction": 0.9872307788785197,
+    "O_left_kg_s": 16577.860057662616,
+    "O_kg": 5.2315747655569376e+17,
+    "load_Pa": 9140.252550300953,
+    "threshold_share": 0.012769221121480495
+   },
+   "spherical_air_factor": 1.102209384397815,
+   "air_factor_change": 3.6173219248869515e-06,
+   "source_200K": 10869.65336573973,
+   "source_1500K": 6568.260651408398,
+   "all_water": {
+    "dissolved_fraction": 0.34685056968215705,
+    "dissolved_kg": 1.8145746877682208e+17,
+    "air_kg": 3.417000077788716e+17,
+    "surface_O2_Pa": 5969.950746190278,
+    "mg_kg": 3.9334125541847507,
+    "years_to_initial_vapour": 116991.89654709987,
+    "mass_residual_rel": 1.2233410181071312e-16
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 432.8688195147321,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 2.9535376201339768e+22,
+     "liquid_share": 0.6402316770207178,
+     "bottom_K": 275.0,
+     "inverse_rel": 8.58202398035246e-14,
+     "accessible": {
+      "100m": 7.439864333652428e+18,
+      "1km": 7.439295332151822e+19,
+      "10km": 7.433370405314665e+20,
+      "100km": 7.352333961391983e+21,
+      "whole": 2.9535376201339768e+22
+     },
+     "melt_shift_kg": [
+      2.884282897220601e+22,
+      3.0387645467098945e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 8.563520360521006e-05,
+       "dissolved_kg": 44800697022434.74,
+       "air_kg": 5.2311267585867136e+17,
+       "surface_O2_Pa": 9139.469822912806,
+       "mg_kg": 6.021708866355213,
+       "years_to_initial_vapour": 76419.73480109141,
+       "mass_residual_rel": 1.2233410181071312e-16
+      },
+      "1km": {
+       "dissolved_fraction": 0.0008556271519605599,
+       "dissolved_kg": 447627741692221.6,
+       "air_kg": 5.2270984881400154e+17,
+       "surface_O2_Pa": 9132.43190204314,
+       "mg_kg": 6.0170718019168214,
+       "years_to_initial_vapour": 76478.6277720087,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.008484181146017719,
+       "dissolved_kg": 4438562798992024.0,
+       "air_kg": 5.1871891375670176e+17,
+       "surface_O2_Pa": 9062.70499194385,
+       "mg_kg": 5.971130936537977,
+       "years_to_initial_vapour": 77067.04132049296,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.0780308148926862,
+       "dissolved_kg": 4.082240421284216e+16,
+       "air_kg": 4.823350723428516e+17,
+       "surface_O2_Pa": 8427.031195476016,
+       "mg_kg": 5.552305489278054,
+       "years_to_initial_vapour": 82880.41706366582,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.2537261552954353,
+       "dissolved_kg": 1.32738735140538e+17,
+       "air_kg": 3.9041874141515565e+17,
+       "surface_O2_Pa": 6821.131412283794,
+       "mg_kg": 4.494228691575521,
+       "years_to_initial_vapour": 102392.96355320181,
+       "mass_residual_rel": 2.4466820362142624e-16
+      }
+     },
+     "salt_ratio": 0.20633048597687584,
+     "spherical": {
+      "dissolved_fraction": 0.23574446558580173,
+      "dissolved_kg": 1.2333147972783862e+17,
+      "air_kg": 3.998259968278551e+17,
+      "surface_O2_Pa": 6337.714681432757,
+      "mg_kg": 4.175720630307872,
+      "years_to_initial_vapour": 110203.10872241417,
+      "mass_residual_rel": 1.2233410181071312e-16
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.24572954425714044,
+      "dissolved_kg": 1.2855524828874624e+17,
+      "air_kg": 3.946022282669475e+17,
+      "surface_O2_Pa": 6606.15186206117,
+      "mg_kg": 4.3525854355941735,
+      "years_to_initial_vapour": 105725.06879544506,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.2492597117347952,
+      0.2591502801784947
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 625.5457338979503,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.009561822681447e+22,
+     "liquid_share": 0.8691436575428294,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 2.657873920952625e-13,
+     "accessible": {
+      "100m": 7.439864294445331e+18,
+      "1km": 7.439294983962403e+19,
+      "10km": 7.43336985450116e+20,
+      "100km": 7.351632527255224e+21,
+      "whole": 4.009561822681447e+22
+     },
+     "melt_shift_kg": [
+      3.9287315461603334e+22,
+      4.096387195938701e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 8.563520315396255e-05,
+       "dissolved_kg": 44800696786361.234,
+       "air_kg": 5.231126758589074e+17,
+       "surface_O2_Pa": 9139.46982291693,
+       "mg_kg": 6.02170886635793,
+       "years_to_initial_vapour": 76419.73480105694,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0008556271119479782,
+       "dissolved_kg": 447627720759340.44,
+       "air_kg": 5.2270984883493446e+17,
+       "surface_O2_Pa": 9132.431902408865,
+       "mg_kg": 6.017071802157787,
+       "years_to_initial_vapour": 76478.62776894595,
+       "mass_residual_rel": 1.2233410181071312e-16
+      },
+      "10km": {
+       "dissolved_fraction": 0.008484180522672856,
+       "dissolved_kg": 4438562472884498.0,
+       "air_kg": 5.187189140828093e+17,
+       "surface_O2_Pa": 9062.70499764138,
+       "mg_kg": 5.971130940291901,
+       "years_to_initial_vapour": 77067.04127204255,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.07802395136399176,
+       "dissolved_kg": 4.081881350649012e+16,
+       "air_kg": 4.8233866304920365e+17,
+       "surface_O2_Pa": 8427.09392986167,
+       "mg_kg": 5.55234682298927,
+       "years_to_initial_vapour": 82879.80007136805,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.31579620355253374,
+       "dissolved_kg": 1.6521114495641178e+17,
+       "air_kg": 3.57946331599282e+17,
+       "surface_O2_Pa": 6253.795495404548,
+       "mg_kg": 4.120428921231215,
+       "years_to_initial_vapour": 111681.915502802,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.26085881247593773,
+     "spherical": {
+      "dissolved_fraction": 0.2951553829008478,
+      "dissolved_kg": 1.5441274531023712e+17,
+      "air_kg": 3.6874473124545664e+17,
+      "surface_O2_Pa": 5845.0398809897815,
+      "mg_kg": 3.851112718520738,
+      "years_to_initial_vapour": 119492.06067201436,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.3058937174896792,
+      "dissolved_kg": 1.6003058533614086e+17,
+      "air_kg": 3.631268912195529e+17,
+      "surface_O2_Pa": 6057.693952585069,
+      "mg_kg": 3.9912237898633602,
+      "years_to_initial_vapour": 115297.31702466134,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.3114124795575287,
+      0.32044330703702184
+     ]
+    }
+   }
+  },
+  "1.36": {
+   "g": 1.36,
+   "radius_km": 2518.5347652090395,
+   "earth_masses": 0.02164198206980139,
+   "mass_kg": 1.2924956346658846e+23,
+   "water_kg": 5.169982538663539e+22,
+   "source": {
+    "threshold": 1.7546222575025868e+16,
+    "H_flux": 1.3741028061225644e+18,
+    "O_loss_fraction": 0.9872307788785196,
+    "O_left_kg_s": 18578.56630047982,
+    "O_kg": 5.862949638840219e+17,
+    "load_Pa": 10003.438530790987,
+    "threshold_share": 0.012769221121480497
+   },
+   "spherical_air_factor": 1.093431051311231,
+   "air_factor_change": 3.114430770612131e-06,
+   "source_200K": 11896.160275308994,
+   "source_1500K": 7188.553195766265,
+   "all_water": {
+    "dissolved_fraction": 0.3675664547122621,
+    "dissolved_kg": 2.155023612905037e+17,
+    "air_kg": 3.707926025935182e+17,
+    "surface_O2_Pa": 6326.510095096104,
+    "mg_kg": 4.168338281200693,
+    "years_to_initial_vapour": 110398.28429752389,
+    "mass_residual_rel": 0.0
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 414.98253694651214,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 3.0772465488874445e+22,
+     "liquid_share": 0.5952141087275171,
+     "bottom_K": 275.0,
+     "inverse_rel": 4.829470157119431e-14,
+     "accessible": {
+      "100m": 7.969928869046825e+18,
+      "1km": 7.969526860596945e+19,
+      "10km": 7.965234931960408e+20,
+      "100km": 7.897112165844197e+21,
+      "whole": 3.0772465488874445e+22
+     },
+     "melt_shift_kg": [
+      3.0035300230220787e+22,
+      3.1702227716753326e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 8.958750296606678e-05,
+       "dissolved_kg": 52524701815949.83,
+       "air_kg": 5.86242439182206e+17,
+       "surface_O2_Pa": 10002.54234771194,
+       "mg_kg": 6.590360174975011,
+       "years_to_initial_vapour": 69825.83385406414,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0008951081670339112,
+       "dissolved_kg": 524797410463440.0,
+       "air_kg": 5.857701664735584e+17,
+       "surface_O2_Pa": 9994.484371263654,
+       "mg_kg": 6.585051028037201,
+       "years_to_initial_vapour": 69882.13039761527,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.008874808690447959,
+       "dissolved_kg": 5203255640643790.0,
+       "air_kg": 5.81091708243378e+17,
+       "surface_O2_Pa": 9914.659927583562,
+       "mg_kg": 6.532457215751152,
+       "years_to_initial_vapour": 70444.76211901703,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08153823109447587,
+       "dissolved_kg": 4.780545425470277e+16,
+       "air_kg": 5.384895096293192e+17,
+       "surface_O2_Pa": 9187.775848127969,
+       "mg_kg": 6.053536185223018,
+       "years_to_initial_vapour": 76017.9472850203,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.2570219315958052,
+       "dissolved_kg": 1.5069066410236413e+17,
+       "air_kg": 4.356042997816577e+17,
+       "surface_O2_Pa": 7432.335437007184,
+       "mg_kg": 4.896931776780941,
+       "years_to_initial_vapour": 93972.59663657179,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.2091831839286273,
+     "spherical": {
+      "dissolved_fraction": 0.24033831352312773,
+      "dissolved_kg": 1.4090914284698891e+17,
+      "air_kg": 4.4538582103703296e+17,
+      "surface_O2_Pa": 6949.8931603922265,
+      "mg_kg": 4.579065752724089,
+      "years_to_initial_vapour": 100495.91324223428,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.24958505316775195,
+      "dissolved_kg": 1.4633045973297878e+17,
+      "air_kg": 4.399645041510431e+17,
+      "surface_O2_Pa": 7217.282290614767,
+      "mg_kg": 4.755240030600846,
+      "years_to_initial_vapour": 96772.6953118917,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.2524190375007115,
+      0.262747204809982
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 601.3380425827246,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.2159092716734685e+22,
+     "liquid_share": 0.8154590929746733,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 4.374278717023117e-14,
+     "accessible": {
+      "100m": 7.96992882513381e+18,
+      "1km": 7.969526472810981e+19,
+      "10km": 7.965234405094484e+20,
+      "100km": 7.896252689892671e+21,
+      "whole": 4.2159092716734685e+22
+     },
+     "melt_shift_kg": [
+      4.1276857240068356e+22,
+      4.313909676168039e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 8.958750247249839e-05,
+       "dissolved_kg": 52524701526573.164,
+       "air_kg": 5.862424391824954e+17,
+       "surface_O2_Pa": 10002.542347716877,
+       "mg_kg": 6.590360174978264,
+       "years_to_initial_vapour": 69825.83385402967,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0008951081235181934,
+       "dissolved_kg": 524797384950393.9,
+       "air_kg": 5.857701664990715e+17,
+       "surface_O2_Pa": 9994.484371698962,
+       "mg_kg": 6.585051028324012,
+       "years_to_initial_vapour": 69882.13039457158,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.008874808108627438,
+       "dissolved_kg": 5203255299525348.0,
+       "air_kg": 5.810917085844965e+17,
+       "surface_O2_Pa": 9914.659933403767,
+       "mg_kg": 6.532457219585902,
+       "years_to_initial_vapour": 70444.76207766382,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08153008045570595,
+       "dissolved_kg": 4.780067557623952e+16,
+       "air_kg": 5.384942883077824e+17,
+       "surface_O2_Pa": 9187.85738254189,
+       "mg_kg": 6.053589905680848,
+       "years_to_initial_vapour": 76017.27269044168,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.32154622483955564,
+       "dissolved_kg": 1.8852093227935085e+17,
+       "air_kg": 3.9777403160467104e+17,
+       "surface_O2_Pa": 6786.870635800595,
+       "mg_kg": 4.47165534481531,
+       "years_to_initial_vapour": 102909.85309272593,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.26599741923964676,
+     "spherical": {
+      "dissolved_fraction": 0.30237883862781506,
+      "dissolved_kg": 1.7728319027258726e+17,
+      "air_kg": 4.0901177361143456e+17,
+      "surface_O2_Pa": 6382.304944785495,
+      "mg_kg": 4.205099750693075,
+      "years_to_initial_vapour": 109433.16969838842,
+      "mass_residual_rel": 2.183201423939237e-16
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.31228776749221726,
+      "dissolved_kg": 1.8309274536327133e+17,
+      "air_kg": 4.032022185207505e+17,
+      "surface_O2_Pa": 6591.4525358530145,
+      "mg_kg": 4.342900512434278,
+      "years_to_initial_vapour": 105960.84190708482,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.31695012884893353,
+      0.32657968045849983
+     ]
+    }
+   }
+  },
+  "1.38": {
+   "g": 1.3799999999999997,
+   "radius_km": 2546.7313614138257,
+   "earth_masses": 0.02245471687168619,
+   "mass_kg": 1.3410335264444258e+23,
+   "water_kg": 5.364134105777703e+22,
+   "source": {
+    "threshold": 1.7804255259952714e+16,
+    "H_flux": 1.3943102003302487e+18,
+    "O_loss_fraction": 0.9872307788785197,
+    "O_left_kg_s": 19276.258746246633,
+    "O_kg": 6.083124630105527e+17,
+    "load_Pa": 10299.820684492981,
+    "threshold_share": 0.012769221121480497
+   },
+   "spherical_air_factor": 1.0907739506685457,
+   "air_factor_change": 2.9779207095792515e-06,
+   "source_200K": 12248.62004125127,
+   "source_1500K": 7401.53584884157,
+   "all_water": {
+    "dissolved_fraction": 0.3743796289048426,
+    "dissolved_kg": 2.277397941600815e+17,
+    "air_kg": 3.805726688504712e+17,
+    "surface_O2_Pa": 6443.777638846076,
+    "mg_kg": 4.245602173047524,
+    "years_to_initial_vapour": 108389.19330162476,
+    "mass_residual_rel": 0.0
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 409.3316416156839,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 3.1174612958289133e+22,
+     "liquid_share": 0.5811676655270603,
+     "bottom_K": 275.0,
+     "inverse_rel": 6.59472476627343e-14,
+     "accessible": {
+      "100m": 8.149392342209854e+18,
+      "1km": 8.149050273898942e+19,
+      "10km": 8.145344641676187e+20,
+      "100km": 8.081874883067341e+21,
+      "whole": 3.1174612958289133e+22
+     },
+     "melt_shift_kg": [
+      3.0422980710156732e+22,
+      3.2129805984386936e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.090493207192285e-05,
+       "dissolved_kg": 55298603128478.38,
+       "air_kg": 6.082571644074243e+17,
+       "surface_O2_Pa": 10298.884379993304,
+       "mg_kg": 6.7856106082975955,
+       "years_to_initial_vapour": 67816.6522042292,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009082681038496502,
+       "dissolved_kg": 552510807326705.2,
+       "air_kg": 6.07759952203226e+17,
+       "surface_O2_Pa": 10290.465685889883,
+       "mg_kg": 6.780063795855741,
+       "years_to_initial_vapour": 67872.13343000194,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009004977641190926,
+       "dissolved_kg": 5477840128267809.0,
+       "air_kg": 6.028346228822849e+17,
+       "surface_O2_Pa": 10207.071029520845,
+       "mg_kg": 6.725117682854182,
+       "years_to_initial_vapour": 68426.66795102744,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.0827034425377977,
+       "dissolved_kg": 5.030953482961943e+16,
+       "air_kg": 5.5800292818093325e+17,
+       "surface_O2_Pa": 9447.990056363395,
+       "mg_kg": 6.224983132939233,
+       "years_to_initial_vapour": 73924.27975928756,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.25803833832948236,
+       "dissolved_kg": 1.5696793714035773e+17,
+       "air_kg": 4.51344525870195e+17,
+       "surface_O2_Pa": 7642.07206997478,
+       "mg_kg": 5.0351206396813,
+       "years_to_initial_vapour": 91393.5191521793,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.21006389735516237,
+     "spherical": {
+      "dissolved_fraction": 0.2417558879788537,
+      "dissolved_kg": 1.4706311966371978e+17,
+      "air_kg": 4.61249343346833e+17,
+      "surface_O2_Pa": 7159.850475072061,
+      "mg_kg": 4.717400015855421,
+      "years_to_initial_vapour": 97548.9449844335,
+      "mass_residual_rel": 2.1041817780047607e-16
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.2507763013374022,
+      "dissolved_kg": 1.525503495312317e+17,
+      "air_kg": 4.55762113479321e+17,
+      "surface_O2_Pa": 7426.999339203136,
+      "mg_kg": 4.89341598997044,
+      "years_to_initial_vapour": 94040.11340123693,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.25339339522584514,
+      0.2638585074794305
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 593.6269246728439,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.2829898152555865e+22,
+     "liquid_share": 0.7984494292643397,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 1.509903313490213e-13,
+     "accessible": {
+      "100m": 8.14939229665666e+18,
+      "1km": 8.149049872387583e+19,
+      "10km": 8.145344124647451e+20,
+      "100km": 8.080957398707685e+21,
+      "whole": 4.2829898152555865e+22
+     },
+     "melt_shift_kg": [
+      4.192355129611586e+22,
+      4.38472061820028e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.090493156383177e-05,
+       "dissolved_kg": 55298602819400.24,
+       "air_kg": 6.082571644077334e+17,
+       "surface_O2_Pa": 10298.884379998537,
+       "mg_kg": 6.7856106083010435,
+       "years_to_initial_vapour": 67816.65220419475,
+       "mass_residual_rel": 2.1041817780047607e-16
+      },
+      "1km": {
+       "dissolved_fraction": 0.000908268059139074,
+       "dissolved_kg": 552510780128704.5,
+       "air_kg": 6.07759952230424e+17,
+       "surface_O2_Pa": 10290.465686350395,
+       "mg_kg": 6.7800637961591566,
+       "years_to_initial_vapour": 67872.13342696457,
+       "mass_residual_rel": 2.1041817780047607e-16
+      },
+      "10km": {
+       "dissolved_fraction": 0.009004977074743865,
+       "dissolved_kg": 5477839783691001.0,
+       "air_kg": 6.028346232268617e+17,
+       "surface_O2_Pa": 10207.071035355148,
+       "mg_kg": 6.725117686698221,
+       "years_to_initial_vapour": 68426.66791191515,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08269483014209777,
+       "dissolved_kg": 5.030429580197878e+16,
+       "air_kg": 5.5800816720857395e+17,
+       "surface_O2_Pa": 9448.078762494768,
+       "mg_kg": 6.2250415786158575,
+       "years_to_initial_vapour": 73923.58569893551,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.3233197547856454,
+       "dissolved_kg": 1.9667943637362387e+17,
+       "air_kg": 4.116330266369288e+17,
+       "surface_O2_Pa": 6969.685186446591,
+       "mg_kg": 4.592106095444615,
+       "years_to_initial_vapour": 100210.5319545521,
+       "mass_residual_rel": 2.1041817780047607e-16
+      }
+     },
+     "salt_ratio": 0.2675854028917854,
+     "spherical": {
+      "dissolved_fraction": 0.30460915590517806,
+      "dissolved_kg": 1.852975458842443e+17,
+      "air_kg": 4.230149171263084e+17,
+      "surface_O2_Pa": 6566.3476794848075,
+      "mg_kg": 4.3263597131198575,
+      "years_to_initial_vapour": 106365.9577868063,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.3142643437838273,
+      "dissolved_kg": 1.9117091700353504e+17,
+      "air_kg": 4.1714154600701766e+17,
+      "surface_O2_Pa": 6774.4810178723565,
+      "mg_kg": 4.463492215708828,
+      "years_to_initial_vapour": 103098.06142300337,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.3186580500675581,
+      0.3284767735298116
+     ]
+    }
+   }
+  },
+  "1.4": {
+   "g": 1.4,
+   "radius_km": 2574.8311185896614,
+   "earth_masses": 0.023285617454528274,
+   "mass_kg": 1.3906563092700003e+23,
+   "water_kg": 5.5626252370800015e+22,
+   "source": {
+    "threshold": 1.8062287944879572e+16,
+    "H_flux": 1.4145175945379338e+18,
+    "O_loss_fraction": 0.9872307788785196,
+    "O_left_kg_s": 19989.545612378093,
+    "O_kg": 6.30822084617183e+17,
+    "load_Pa": 10600.529584964497,
+    "threshold_share": 0.012769221121480498
+   },
+   "spherical_air_factor": 1.0882371137861,
+   "air_factor_change": 2.8537610130552338e-06,
+   "source_200K": 12606.225205236653,
+   "source_1500K": 7617.627737728047,
+   "all_water": {
+    "dissolved_fraction": 0.3811438614770986,
+    "dissolved_kg": 2.4043396523602618e+17,
+    "air_kg": 3.903881193811568e+17,
+    "surface_O2_Pa": 6560.202805248903,
+    "mg_kg": 4.322311048986604,
+    "years_to_initial_vapour": 106465.58968127433,
+    "mass_residual_rel": 0.0
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 403.8271220562736,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 3.157190897279329e+22,
+     "liquid_share": 0.5675721017899524,
+     "bottom_K": 275.0,
+     "inverse_rel": 9.325873406851315e-14,
+     "accessible": {
+      "100m": 8.330227393173358e+18,
+      "1km": 8.329947425621697e+19,
+      "10km": 8.326849285213144e+20,
+      "100km": 8.268207765167516e+21,
+      "whole": 3.157190897279329e+22
+     },
+     "melt_shift_kg": [
+      3.080600400438113e+22,
+      3.255232514697361e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.222235916453892e-05,
+       "dissolved_kg": 58175900856489.016,
+       "air_kg": 6.307639087163265e+17,
+       "surface_O2_Pa": 10599.55197911778,
+       "mg_kg": 6.983711021401926,
+       "years_to_initial_vapour": 65892.96051998857,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009214278392886561,
+       "dissolved_kg": 581257030404376.8,
+       "air_kg": 6.302408275867786e+17,
+       "surface_O2_Pa": 10590.76196189371,
+       "mg_kg": 6.977919555848761,
+       "years_to_initial_vapour": 65947.64971610115,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009135126413439727,
+       "dissolved_kg": 5762639487367539.0,
+       "air_kg": 6.250594451298154e+17,
+       "surface_O2_Pa": 10503.692407156439,
+       "mg_kg": 6.920552168034145,
+       "years_to_initial_vapour": 66494.31771380815,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08386668593318075,
+       "dissolved_kg": 5.290495765030366e+16,
+       "air_kg": 5.779171269668794e+17,
+       "surface_O2_Pa": 9711.49829953689,
+       "mg_kg": 6.3986004165476835,
+       "years_to_initial_vapour": 71918.44538786366,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.25901710694655117,
+       "dissolved_kg": 1.6339371135553523e+17,
+       "air_kg": 4.6742837326164774e+17,
+       "surface_O2_Pa": 7854.811079765669,
+       "mg_kg": 5.175287674126318,
+       "years_to_initial_vapour": 88918.22514850489,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.21091242157546758,
+     "spherical": {
+      "dissolved_fraction": 0.2431213032548298,
+      "dissolved_kg": 1.5336628733405805e+17,
+      "air_kg": 4.774557972831249e+17,
+      "surface_O2_Pa": 7372.7636334351155,
+      "mg_kg": 4.857681791310737,
+      "years_to_initial_vapour": 94731.89360394016,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.251924380049762,
+      "dissolved_kg": 1.5891946258888234e+17,
+      "air_kg": 4.7190262202830074e+17,
+      "surface_O2_Pa": 7639.720924248845,
+      "mg_kg": 5.033571543799561,
+      "years_to_initial_vapour": 91421.64576623542,
+      "mass_residual_rel": 2.0290982690892527e-16
+     },
+     "melt_range": [
+      0.25433169069946826,
+      0.26492955090706954
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 586.0883957750095,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.34925238811155e+22,
+     "liquid_share": 0.7818704663258261,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 1.7918999617450027e-13,
+     "accessible": {
+      "100m": 8.330227345943802e+18,
+      "1km": 8.329947010120448e+19,
+      "10km": 8.3268487788659e+20,
+      "100km": 8.267229478158582e+21,
+      "whole": 4.34925238811155e+22
+     },
+     "melt_shift_kg": [
+      4.2562333317173755e+22,
+      4.454711678572939e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.222235864171774e-05,
+       "dissolved_kg": 58175900526681.86,
+       "air_kg": 6.307639087166563e+17,
+       "surface_O2_Pa": 10599.55197912332,
+       "mg_kg": 6.983711021405577,
+       "years_to_initial_vapour": 65892.96051995413,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009214277933698015,
+       "dissolved_kg": 581257001437749.1,
+       "air_kg": 6.302408276157453e+17,
+       "surface_O2_Pa": 10590.761962380473,
+       "mg_kg": 6.977919556169473,
+       "years_to_initial_vapour": 65947.64971307012,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009135125863016515,
+       "dissolved_kg": 5762639140148421.0,
+       "air_kg": 6.250594454770345e+17,
+       "surface_O2_Pa": 10503.692412991217,
+       "mg_kg": 6.920552171878495,
+       "years_to_initial_vapour": 66494.3176768707,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08385759502287995,
+       "dissolved_kg": 5.289922290331664e+16,
+       "air_kg": 5.779228617138664e+17,
+       "surface_O2_Pa": 9711.594668000487,
+       "mg_kg": 6.398663910693725,
+       "years_to_initial_vapour": 71917.73173883656,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.32502750346254966,
+       "dissolved_kg": 2.050345272921642e+17,
+       "air_kg": 4.2578755732501875e+17,
+       "surface_O2_Pa": 7155.06591858259,
+       "mg_kg": 4.714247622249175,
+       "years_to_initial_vapour": 97614.17547190591,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.2691158439416297,
+     "spherical": {
+      "dissolved_fraction": 0.3067577409665185,
+      "dissolved_kg": 1.9350955762895702e+17,
+      "air_kg": 4.37312526988226e+17,
+      "surface_O2_Pa": 6752.880400177644,
+      "mg_kg": 4.449260248908643,
+      "years_to_initial_vapour": 103427.84392734116,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.3161695397087689,
+      "dissolved_kg": 1.994467281315408e+17,
+      "air_kg": 4.313753564856422e+17,
+      "surface_O2_Pa": 6960.069144809508,
+      "mg_kg": 4.585770388417049,
+      "years_to_initial_vapour": 100348.98297101476,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.32030259890319146,
+      0.330305475615471
+     ]
+    }
+   }
+  },
+  "1.43": {
+   "g": 1.4299999999999995,
+   "radius_km": 2616.802904882908,
+   "earth_masses": 0.02456633038156151,
+   "mass_kg": 1.4671426431978157e+23,
+   "water_kg": 5.8685705727912635e+22,
+   "source": {
+    "threshold": 1.844933697226984e+16,
+    "H_flux": 1.4448286858494605e+18,
+    "O_loss_fraction": 0.9872307788785197,
+    "O_left_kg_s": 21088.97402656056,
+    "O_kg": 6.655174067405875e+17,
+    "load_Pa": 11059.705585864194,
+    "threshold_share": 0.012769221121480497
+   },
+   "spherical_air_factor": 1.0846411046611641,
+   "air_factor_change": 2.6874842897761653e-06,
+   "source_200K": 13152.280572545034,
+   "source_1500K": 7947.595388204126,
+   "all_water": {
+    "dissolved_fraction": 0.3911950797025553,
+    "dissolved_kg": 2.6034713497332205e+17,
+    "air_kg": 4.0517027176726554e+17,
+    "surface_O2_Pa": 6733.203177715255,
+    "mg_kg": 4.436295546659727,
+    "years_to_initial_vapour": 103730.10314038546,
+    "mass_residual_rel": 0.0
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 395.83345078918165,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 3.2159071557751216e+22,
+     "liquid_share": 0.5479881541657158,
+     "bottom_K": 275.0,
+     "inverse_rel": 1.9251267247000214e-13,
+     "accessible": {
+      "100m": 8.604031311834687e+18,
+      "1km": 8.603848576254348e+19,
+      "10km": 8.60170169334689e+20,
+      "100km": 8.550632383491732e+21,
+      "whole": 3.2159071557751216e+22
+     },
+     "melt_shift_kg": [
+      3.1372110778684546e+22,
+      3.3176926261697107e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.41984960212323e-05,
+       "dissolved_kg": 62690738790914.086,
+       "air_kg": 6.654547160017966e+17,
+       "surface_O2_Pa": 11058.663778231568,
+       "mg_kg": 7.286205328505037,
+       "years_to_initial_vapour": 63157.346501881264,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009411670641211038,
+       "dissolved_kg": 626363063823529.2,
+       "air_kg": 6.64891043676764e+17,
+       "surface_O2_Pa": 11049.296555227902,
+       "mg_kg": 7.280033560239782,
+       "years_to_initial_vapour": 63210.88918181984,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009330311659325368,
+       "dissolved_kg": 6209484819595688.0,
+       "air_kg": 6.593079219209919e+17,
+       "surface_O2_Pa": 10956.515085887699,
+       "mg_kg": 7.21890277176027,
+       "years_to_initial_vapour": 63746.168796790116,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08560785588722471,
+       "dissolved_kg": 5.697351824668772e+16,
+       "air_kg": 6.085438884938998e+17,
+       "surface_O2_Pa": 10112.907903914398,
+       "mg_kg": 6.663076564568906,
+       "years_to_initial_vapour": 69063.80110702198,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.26041876901066996,
+       "dissolved_kg": 1.7331322381855715e+17,
+       "air_kg": 4.922041829220304e+17,
+       "surface_O2_Pa": 8179.55067157301,
+       "mg_kg": 5.389248365187456,
+       "years_to_initial_vapour": 85388.0473553272,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.21212829020786123,
+     "spherical": {
+      "dissolved_fraction": 0.2450771888363249,
+      "dissolved_kg": 1.631031351656242e+17,
+      "air_kg": 5.024142715749633e+17,
+      "surface_O2_Pa": 7697.683589201101,
+      "mg_kg": 5.0717613185046035,
+      "years_to_initial_vapour": 90733.25137310057,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.25357006048408315,
+      "dissolved_kg": 1.6875528908042096e+17,
+      "air_kg": 4.967621176601666e+17,
+      "surface_O2_Pa": 7964.438071813522,
+      "mg_kg": 5.247517447055971,
+      "years_to_initial_vapour": 87694.3048325491,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.25567542936269577,
+      0.2664648712191532
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 575.0953721389701,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.447155258442828e+22,
+     "liquid_share": 0.7577919023520631,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 5.173639294753229e-13,
+     "accessible": {
+      "100m": 8.604031262022124e+18,
+      "1km": 8.603848139270922e+19,
+      "10km": 8.601701204615321e+20,
+      "100km": 8.549557480747576e+21,
+      "whole": 4.447155258442828e+22
+     },
+     "melt_shift_kg": [
+      4.350609686876693e+22,
+      4.558198473022465e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.41984954759267e-05,
+       "dissolved_kg": 62690738428003.695,
+       "air_kg": 6.654547160021595e+17,
+       "surface_O2_Pa": 11058.663778237598,
+       "mg_kg": 7.28620532850901,
+       "years_to_initial_vapour": 63157.34650184683,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009411670163648786,
+       "dissolved_kg": 626363032040930.0,
+       "air_kg": 6.648910437085466e+17,
+       "surface_O2_Pa": 11049.296555756071,
+       "mg_kg": 7.280033560587776,
+       "years_to_initial_vapour": 63210.88917879829,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009330311134141905,
+       "dissolved_kg": 6209484470076951.0,
+       "air_kg": 6.593079222705105e+17,
+       "surface_O2_Pa": 10956.515091696072,
+       "mg_kg": 7.218902775587225,
+       "years_to_initial_vapour": 63746.16876299638,
+       "mass_residual_rel": 1.9233155842893408e-16
+      },
+      "100km": {
+       "dissolved_fraction": 0.08559801528411258,
+       "dissolved_kg": 5.696696915402378e+16,
+       "air_kg": 6.085504375865637e+17,
+       "surface_O2_Pa": 10113.016738087605,
+       "mg_kg": 6.663148271978466,
+       "years_to_initial_vapour": 69063.05785682407,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.32747270409578205,
+       "dissolved_kg": 2.1793878480815264e+17,
+       "air_kg": 4.4757862193243494e+17,
+       "surface_O2_Pa": 7437.953891158021,
+       "mg_kg": 4.900633599297001,
+       "years_to_initial_vapour": 93901.61196345283,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.27130949149291067,
+     "spherical": {
+      "dissolved_fraction": 0.30983578147677326,
+      "dissolved_kg": 2.062011058038655e+17,
+      "air_kg": 4.59316300936722e+17,
+      "surface_O2_Pa": 7037.362893553104,
+      "mg_kg": 4.6366968055004865,
+      "years_to_initial_vapour": 99246.81598122622,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.3189007108475389,
+      "dissolved_kg": 2.12233974090984e+17,
+      "air_kg": 4.5328343264960346e+17,
+      "surface_O2_Pa": 7243.256471378259,
+      "mg_kg": 4.77235360038448,
+      "years_to_initial_vapour": 96425.67025611272,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.3226572900720785,
+      0.33292724301002
+     ]
+    }
+   }
+  },
+  "1.45": {
+   "g": 1.4499999999999997,
+   "radius_km": 2644.66792448484,
+   "earth_masses": 0.02544324632170661,
+   "mass_kg": 1.5195135406946765e+23,
+   "water_kg": 6.078054162778706e+22,
+   "source": {
+    "threshold": 1.8707369657196692e+16,
+    "H_flux": 1.465036080057145e+18,
+    "O_loss_fraction": 0.9872307788785196,
+    "O_left_kg_s": 21841.76279061141,
+    "O_kg": 6.892736134409987e+17,
+    "load_Pa": 11371.231353259147,
+    "threshold_share": 0.012769221121480498
+   },
+   "spherical_air_factor": 1.0823733923065948,
+   "air_factor_change": 2.588159783378785e-06,
+   "source_200K": 13522.74923163781,
+   "source_1500K": 8171.46036661905,
+   "all_water": {
+    "dissolved_fraction": 0.397830410989737,
+    "dissolved_kg": 2.742140049196136e+17,
+    "air_kg": 4.15059608521385e+17,
+    "surface_O2_Pa": 6847.409710532677,
+    "mg_kg": 4.511542634793684,
+    "years_to_initial_vapour": 102000.01016665345,
+    "mass_residual_rel": 0.0
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 390.6725158594071,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 3.2544859673093353e+22,
+     "liquid_share": 0.5354486617179931,
+     "bottom_K": 275.0,
+     "inverse_rel": 1.723066134218243e-13,
+     "accessible": {
+      "100m": 8.788254892123468e+18,
+      "1km": 8.788139718116834e+19,
+      "10km": 8.786653871502387e+20,
+      "100km": 8.740853453449768e+21,
+      "whole": 3.2544859673093353e+22
+     },
+     "melt_shift_kg": [
+      3.1744090035172757e+22,
+      3.3587405897365365e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.551591806615043e-05,
+       "dissolved_kg": 65836601986589.87,
+       "air_kg": 6.892077768390121e+17,
+       "surface_O2_Pa": 11370.145219656899,
+       "mg_kg": 7.491430641775804,
+       "years_to_initial_vapour": 61427.171473773866,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009543262946502516,
+       "dissolved_kg": 657791933515338.1,
+       "air_kg": 6.886158215074833e+17,
+       "surface_O2_Pa": 11360.37948817618,
+       "mg_kg": 7.484996308823968,
+       "years_to_initial_vapour": 61479.976158939295,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.00946040983192312,
+       "dissolved_kg": 6520810869482400.0,
+       "air_kg": 6.827528025715163e+17,
+       "surface_O2_Pa": 11263.654844363702,
+       "mg_kg": 7.4212674868544,
+       "years_to_initial_vapour": 62007.924580454426,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08676616937849273,
+       "dissolved_kg": 5.980563109194741e+16,
+       "air_kg": 6.294679823490511e+17,
+       "surface_O2_Pa": 10384.593167620236,
+       "mg_kg": 6.8420814295134775,
+       "years_to_initial_vapour": 67256.93041758613,
+       "mass_residual_rel": 1.8570274199384642e-16
+      },
+      "whole": {
+       "dissolved_fraction": 0.2613114164638881,
+       "dissolved_kg": 1.8011506425944982e+17,
+       "air_kg": 5.0915854918154886e+17,
+       "surface_O2_Pa": 8399.798781400425,
+       "mg_kg": 5.5343629091865765,
+       "years_to_initial_vapour": 83149.11800460183,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.21290306077981214,
+     "spherical": {
+      "dissolved_fraction": 0.2463230796390317,
+      "dissolved_kg": 1.6978399917671027e+17,
+      "air_kg": 5.194896142642884e+17,
+      "surface_O2_Pa": 7918.001946419636,
+      "mg_kg": 5.216922146297658,
+      "years_to_initial_vapour": 88208.59919154143,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.25461902982819645,
+      "dissolved_kg": 1.755021787405224e+17,
+      "air_kg": 5.137714347004763e+17,
+      "surface_O2_Pa": 8184.673465148075,
+      "mg_kg": 5.392623612558386,
+      "years_to_initial_vapour": 85334.60290916306,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.25653121369964965,
+      0.26744356111031586
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 567.9705757319357,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.511457873173763e+22,
+     "liquid_share": 0.742253647688993,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 3.930189507173054e-14,
+     "accessible": {
+      "100m": 8.788254840542922e+18,
+      "1km": 8.788139266480166e+19,
+      "10km": 8.786653395554979e+20,
+      "100km": 8.7397104165924e+21,
+      "whole": 4.511457873173763e+22
+     },
+     "melt_shift_kg": [
+      4.412594441906747e+22,
+      4.626214692050308e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.551591750559629e-05,
+       "dissolved_kg": 65836601600214.69,
+       "air_kg": 6.892077768393984e+17,
+       "surface_O2_Pa": 11370.145219663273,
+       "mg_kg": 7.4914306417800045,
+       "years_to_initial_vapour": 61427.171473739436,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009543262456526892,
+       "dissolved_kg": 657791899742611.2,
+       "air_kg": 6.886158215412561e+17,
+       "surface_O2_Pa": 11360.379488733344,
+       "mg_kg": 7.484996309191065,
+       "years_to_initial_vapour": 61479.97615592404,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009460409324328237,
+       "dissolved_kg": 6520810519610641.0,
+       "air_kg": 6.82752802921388e+17,
+       "surface_O2_Pa": 11263.654850135681,
+       "mg_kg": 7.4212674906573755,
+       "years_to_initial_vapour": 62007.92454867891,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08675580737489014,
+       "dissolved_kg": 5.979848883628177e+16,
+       "air_kg": 6.294751246047169e+17,
+       "surface_O2_Pa": 10384.710996360485,
+       "mg_kg": 6.842159063160025,
+       "years_to_initial_vapour": 67256.16729578265,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.32902954522911315,
+       "dissolved_kg": 2.2679138356891936e+17,
+       "air_kg": 4.624822298720793e+17,
+       "surface_O2_Pa": 7629.760272401257,
+       "mg_kg": 5.027008783955994,
+       "years_to_initial_vapour": 91540.9967225302,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.272707596635859,
+     "spherical": {
+      "dissolved_fraction": 0.3117965166762514,
+      "dissolved_kg": 2.1491311170775638e+17,
+      "air_kg": 4.7436050173324224e+17,
+      "surface_O2_Pa": 7230.149117317219,
+      "mg_kg": 4.7637175775414535,
+      "years_to_initial_vapour": 96600.4779094698,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.3206416010202441,
+      "dissolved_kg": 2.2100979495473066e+17,
+      "air_kg": 4.68263818486268e+17,
+      "surface_O2_Pa": 7435.254932622776,
+      "mg_kg": 4.898855340507759,
+      "years_to_initial_vapour": 93935.69775598834,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.3241565071283404,
+      0.3345985836311225
+     ]
+    }
+   }
+  },
+  "1.47": {
+   "g": 1.47,
+   "radius_km": 2672.4418566202976,
+   "earth_masses": 0.026338806359079488,
+   "mass_kg": 1.5729978950921797e+23,
+   "water_kg": 6.2919915803687195e+22,
+   "source": {
+    "threshold": 1.8965402342123548e+16,
+    "H_flux": 1.4852434742648307e+18,
+    "O_loss_fraction": 0.9872307788785197,
+    "O_left_kg_s": 22610.55658577887,
+    "O_kg": 7.135349005113754e+17,
+    "load_Pa": 11687.083867423318,
+    "threshold_share": 0.012769221121480495
+   },
+   "spherical_air_factor": 1.0802021733499039,
+   "air_factor_change": 2.4968572003292167e-06,
+   "source_200K": 13898.36328877338,
+   "source_1500K": 8398.43458084529,
+   "all_water": {
+    "dissolved_fraction": 0.4044118501246804,
+    "dissolved_kg": 2.885619692443351e+17,
+    "air_kg": 4.249729312670403e+17,
+    "surface_O2_Pa": 6960.68865803635,
+    "mg_kg": 4.586178566173875,
+    "years_to_initial_vapour": 100340.05173945065,
+    "mass_residual_rel": 0.0
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 385.64060529797007,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 3.292627829695196e+22,
+     "liquid_share": 0.5233045511326389,
+     "bottom_K": 275.0,
+     "inverse_rel": 1.1723955140041653e-13,
+     "accessible": {
+      "100m": 8.973818215922125e+18,
+      "1km": 8.973772811402671e+19,
+      "10km": 8.972969639894522e+20,
+      "100km": 8.932615385070905e+21,
+      "whole": 3.292627829695196e+22
+     },
+     "melt_shift_kg": [
+      3.211187688715999e+22,
+      3.3993300187545667e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.683333808648294e-05,
+       "dissolved_kg": 69093966257722.97,
+       "air_kg": 7.134658065451176e+17,
+       "surface_O2_Pa": 11685.952168079939,
+       "mg_kg": 7.699505895398068,
+       "years_to_initial_vapour": 59767.13322491128,
+       "mass_residual_rel": 1.7938856236501553e-16
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009674853226617713,
+       "dissolved_kg": 690334543451682.9,
+       "air_kg": 7.128445659679237e+17,
+       "surface_O2_Pa": 11675.77678531687,
+       "mg_kg": 7.692801656116122,
+       "years_to_initial_vapour": 59819.21999124786,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009590487706691887,
+       "dissolved_kg": 6843147691649964.0,
+       "air_kg": 7.066917528197253e+17,
+       "surface_O2_Pa": 11574.999033265718,
+       "mg_kg": 7.626402368759609,
+       "years_to_initial_vapour": 60340.03614879966,
+       "mass_residual_rel": 1.7938856236501553e-16
+      },
+      "100km": {
+       "dissolved_fraction": 0.08792250748469109,
+       "dissolved_kg": 6.2735777630799704e+16,
+       "air_kg": 6.507991228805756e+17,
+       "surface_O2_Pa": 10659.52614861558,
+       "mg_kg": 7.023226113110177,
+       "years_to_initial_vapour": 65522.22400432733,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.2621725173944859,
+       "dissolved_kg": 1.8706924111589133e+17,
+       "air_kg": 5.26465659395484e+17,
+       "surface_O2_Pa": 8623.051668900463,
+       "mg_kg": 5.681457206574381,
+       "years_to_initial_vapour": 80996.3672847426,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.21365077942849478,
+     "spherical": {
+      "dissolved_fraction": 0.247525126998693,
+      "dissolved_kg": 1.7661781686707795e+17,
+      "air_kg": 5.369170836442974e+17,
+      "surface_O2_Pa": 8141.287960588392,
+      "mg_kg": 5.364038269804327,
+      "years_to_initial_vapour": 85789.35709812392,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.2556315790196541,
+      "dissolved_kg": 1.824020533033547e+17,
+      "air_kg": 5.3113284720802074e+17,
+      "surface_O2_Pa": 8407.915276536347,
+      "mg_kg": 5.53971061224493,
+      "years_to_initial_vapour": 83068.85085279978,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.2573567748615046,
+      0.2683883379533549
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 561.0041035022006,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.5750097124623345e+22,
+     "liquid_share": 0.7271163119061632,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 9.270362255620057e-14,
+     "accessible": {
+      "100m": 8.973818162536484e+18,
+      "1km": 8.973772344844411e+19,
+      "10km": 8.972969177501109e+20,
+      "100km": 8.931401142083676e+21,
+      "whole": 4.5750097124623345e+22
+     },
+     "melt_shift_kg": [
+      4.473854699470612e+22,
+      4.6934706677346785e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.683333751047291e-05,
+       "dissolved_kg": 69093965846719.73,
+       "air_kg": 7.134658065455286e+17,
+       "surface_O2_Pa": 11685.952168086671,
+       "mg_kg": 7.699505895402504,
+       "years_to_initial_vapour": 59767.13322487685,
+       "mass_residual_rel": 1.7938856236501553e-16
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009674852724096014,
+       "dissolved_kg": 690334507595005.9,
+       "air_kg": 7.128445660037804e+17,
+       "surface_O2_Pa": 11675.77678590417,
+       "mg_kg": 7.692801656503077,
+       "years_to_initial_vapour": 59819.2199882389,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009590487217216411,
+       "dissolved_kg": 6843147342392130.0,
+       "air_kg": 7.066917531689832e+17,
+       "surface_O2_Pa": 11574.99903898626,
+       "mg_kg": 7.626402372528695,
+       "years_to_initial_vapour": 60340.03611897869,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08791160654432793,
+       "dissolved_kg": 6.272799942940221e+16,
+       "air_kg": 6.508069010819732e+17,
+       "surface_O2_Pa": 10659.653548819839,
+       "mg_kg": 7.023310053092959,
+       "years_to_initial_vapour": 65521.44090713909,
+       "mass_residual_rel": 1.7938856236501553e-16
+      },
+      "whole": {
+       "dissolved_fraction": 0.3305309930287647,
+       "dissolved_kg": 2.358453992267057e+17,
+       "air_kg": 4.776895012846697e+17,
+       "surface_O2_Pa": 7824.140431113435,
+       "mg_kg": 5.155079749541567,
+       "years_to_initial_vapour": 89266.78479749397,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.27405700878841704,
+     "spherical": {
+      "dissolved_fraction": 0.3136881748405685,
+      "dissolved_kg": 2.238274606264599e+17,
+      "air_kg": 4.897074398849153e+17,
+      "surface_O2_Pa": 7425.446881825938,
+      "mg_kg": 4.892393124691157,
+      "years_to_initial_vapour": 94059.7746108753,
+      "mass_residual_rel": 1.7938856236501553e-16
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.322321982784696,
+      "dissolved_kg": 2.2998798391890726e+17,
+      "air_kg": 4.8354691659246803e+17,
+      "surface_O2_Pa": 7629.821440444825,
+      "mg_kg": 5.027049085653733,
+      "years_to_initial_vapour": 91540.26284117799,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.3256023927306593,
+      0.3362119931677288
+     ]
+    }
+   }
+  },
+  "1.48": {
+   "g": 1.4799999999999998,
+   "radius_km": 2686.295145167766,
+   "earth_masses": 0.0267936200222466,
+   "mass_kg": 1.600160133390591e+23,
+   "water_kg": 6.4006405335623645e+22,
+   "source": {
+    "threshold": 1.9094418684586972e+16,
+    "H_flux": 1.4953471713686728e+18,
+    "O_loss_fraction": 0.9872307788785196,
+    "O_left_kg_s": 23000.99151767481,
+    "O_kg": 7.258560899181746e+17,
+    "load_Pa": 11846.632654543995,
+    "threshold_share": 0.012769221121480497
+   },
+   "spherical_air_factor": 1.0791509663399064,
+   "air_factor_change": 2.453937670621187e-06,
+   "source_200K": 14088.099841607267,
+   "source_1500K": 8513.087651387574,
+   "all_water": {
+    "dissolved_fraction": 0.4076819887117569,
+    "dissolved_kg": 2.959184542563813e+17,
+    "air_kg": 4.299376356617934e+17,
+    "surface_O2_Pa": 7016.97389440186,
+    "mg_kg": 4.623263136004981,
+    "years_to_initial_vapour": 99535.19431599803,
+    "mass_residual_rel": 1.7634349532622833e-16
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 383.171616180032,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 3.3115388504242018e+22,
+     "liquid_share": 0.5173761646291233,
+     "bottom_K": 275.0,
+     "inverse_rel": 8.37108160567368e-14,
+     "accessible": {
+      "100m": 9.067099561691696e+18,
+      "1km": 9.06708987407058e+19,
+      "10km": 9.066636193903323e+20,
+      "100km": 9.029071674613167e+21,
+      "whole": 3.3115388504242018e+22
+     },
+     "melt_shift_kg": [
+      3.2294236153956985e+22,
+      3.4194566964600335e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.74920473364966e-05,
+       "dissolved_kg": 70765196277787.02,
+       "air_kg": 7.257853247218968e+17,
+       "surface_O2_Pa": 11845.47770207246,
+       "mg_kg": 7.804612246320584,
+       "years_to_initial_vapour": 58962.236699612185,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009740647606290976,
+       "dissolved_kg": 707030838477319.5,
+       "air_kg": 7.251490590796973e+17,
+       "surface_O2_Pa": 11835.093267143086,
+       "mg_kg": 7.797770269149267,
+       "years_to_initial_vapour": 59013.97178073717,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009655519022543689,
+       "dissolved_kg": 7008517283834117.0,
+       "air_kg": 7.188475726343405e+17,
+       "surface_O2_Pa": 11732.247267594958,
+       "mg_kg": 7.730008278645672,
+       "years_to_initial_vapour": 59531.2938910424,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08849993523287837,
+       "dissolved_kg": 6.423821694614878e+16,
+       "air_kg": 6.616178729720257e+17,
+       "surface_O2_Pa": 10798.206431889148,
+       "mg_kg": 7.114598184746489,
+       "years_to_initial_vapour": 64680.72864646866,
+       "mass_residual_rel": 1.7634349532622833e-16
+      },
+      "whole": {
+       "dissolved_fraction": 0.2625917132494894,
+       "dissolved_kg": 1.9060379422418893e+17,
+       "air_kg": 5.352522956939858e+17,
+       "surface_O2_Pa": 8735.805089549942,
+       "mg_kg": 5.755746884859072,
+       "years_to_initial_vapour": 79950.94360851373,
+       "mass_residual_rel": 1.7634349532622833e-16
+      }
+     },
+     "salt_ratio": 0.21401489612891944,
+     "spherical": {
+      "dissolved_fraction": 0.2481103604251979,
+      "dissolved_kg": 1.800924160864232e+17,
+      "air_kg": 5.457636738317515e+17,
+      "surface_O2_Pa": 8254.044739459154,
+      "mg_kg": 5.438330160715273,
+      "years_to_initial_vapour": 84617.40663345854,
+      "mass_residual_rel": 1.7634349532622833e-16
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.2561247263927099,
+      "dissolved_kg": 1.859096924307747e+17,
+      "air_kg": 5.3994639748739994e+17,
+      "surface_O2_Pa": 8520.663735702909,
+      "mg_kg": 5.613997021564764,
+      "years_to_initial_vapour": 81969.65421402789,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.25775867723263396,
+      0.26884850646886016
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 557.5789606949528,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.606509870355932e+22,
+     "liquid_share": 0.7196951377289915,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 7.016609515630989e-13,
+     "accessible": {
+      "100m": 9.067099507389546e+18,
+      "1km": 9.067089399955333e+19,
+      "10km": 9.066635738579263e+20,
+      "100km": 9.027820651526316e+21,
+      "whole": 4.606509870355932e+22
+     },
+     "melt_shift_kg": [
+      4.504218841046752e+22,
+      4.7268187946617645e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.749204675268127e-05,
+       "dissolved_kg": 70765195854021.11,
+       "air_kg": 7.257853247223205e+17,
+       "surface_O2_Pa": 11845.477702079375,
+       "mg_kg": 7.80461224632514,
+       "years_to_initial_vapour": 58962.23669957776,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009740647097451735,
+       "dissolved_kg": 707030801542913.1,
+       "air_kg": 7.251490591166317e+17,
+       "surface_O2_Pa": 11835.093267745888,
+       "mg_kg": 7.797770269546434,
+       "years_to_initial_vapour": 59013.971777731385,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009655518542328026,
+       "dissolved_kg": 7008516935266653.0,
+       "air_kg": 7.188475729829079e+17,
+       "surface_O2_Pa": 11732.247273283896,
+       "mg_kg": 7.730008282393933,
+       "years_to_initial_vapour": 59531.293862175815,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08848875818256359,
+       "dissolved_kg": 6.423010401611048e+16,
+       "air_kg": 6.616259859020641e+17,
+       "surface_O2_Pa": 10798.33884229839,
+       "mg_kg": 7.114685425795563,
+       "years_to_initial_vapour": 64679.935524315784,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.3312617638011535,
+       "dissolved_kg": 2.404483686121032e+17,
+       "air_kg": 4.854077213060714e+17,
+       "surface_O2_Pa": 7922.29622629541,
+       "mg_kg": 5.219751512081845,
+       "years_to_initial_vapour": 88160.78572918677,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.2747141564085988,
+     "spherical": {
+      "dissolved_fraction": 0.3146091020762493,
+      "dissolved_kg": 2.2836093268573418e+17,
+      "air_kg": 4.974951572324404e+17,
+      "surface_O2_Pa": 7524.039217616996,
+      "mg_kg": 4.957352510092187,
+      "years_to_initial_vapour": 92827.2487541316,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.32314034621157905,
+      "dissolved_kg": 2.3455338819594198e+17,
+      "air_kg": 4.9130270172223264e+17,
+      "surface_O2_Pa": 7728.068328744648,
+      "mg_kg": 5.091780866580857,
+      "years_to_initial_vapour": 90376.51200517127,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.32630612722045166,
+      0.3369978030602152
+     ]
+    }
+   }
+  },
+  "1.49": {
+   "g": 1.4900000000000002,
+   "radius_km": 2700.126232369732,
+   "earth_masses": 0.027253145130330957,
+   "mass_kg": 1.6276037471179657e+23,
+   "water_kg": 6.510414988471863e+22,
+   "source": {
+    "threshold": 1.92234350270504e+16,
+    "H_flux": 1.5054508684725156e+18,
+    "O_loss_fraction": 0.9872307788785196,
+    "O_left_kg_s": 23395.470990938706,
+    "O_kg": 7.383049153436474e+17,
+    "load_Pa": 12007.263128357023,
+    "threshold_share": 0.012769221121480495
+   },
+   "spherical_air_factor": 1.078121797869818,
+   "air_factor_change": 2.4127071203139394e-06,
+   "source_200K": 14279.122743951903,
+   "source_1500K": 8628.518030882691,
+   "all_water": {
+    "dissolved_fraction": 0.4109382210720432,
+    "dissolved_kg": 3.033977085200639e+17,
+    "air_kg": 4.349072068235834e+17,
+    "surface_O2_Pa": 7073.019778446051,
+    "mg_kg": 4.660190004128722,
+    "years_to_initial_vapour": 98746.48763431305,
+    "mass_residual_rel": 1.7337010405845913e-16
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 380.73320496325425,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 3.3303453055647497e+22,
+     "liquid_share": 0.5115411707950823,
+     "bottom_K": 275.0,
+     "inverse_rel": 2.5135449277513544e-13,
+     "accessible": {
+      "100m": 9.160712601184682e+18,
+      "1km": 9.160739187466627e+19,
+      "10km": 9.160640455407723e+20,
+      "100km": 9.125910201070908e+21,
+      "whole": 3.3303453055647497e+22
+     },
+     "melt_shift_kg": [
+      3.2475592296801377e+22,
+      3.43947338046935e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.815075607925877e-05,
+       "dissolved_kg": 72465185658012.14,
+       "air_kg": 7.382324501579894e+17,
+       "surface_O2_Pa": 12006.084606402532,
+       "mg_kg": 7.91043107810639,
+       "years_to_initial_vapour": 58173.49144092463,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009806441478560426,
+       "dissolved_kg": 724014394565098.9,
+       "air_kg": 7.375809009490822e+17,
+       "surface_O2_Pa": 11995.488276038432,
+       "mg_kg": 7.903449489705675,
+       "years_to_initial_vapour": 58224.87955615229,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009720545252326353,
+       "dissolved_kg": 7176726339612902.0,
+       "air_kg": 7.311281890040344e+17,
+       "surface_O2_Pa": 11890.545983761238,
+       "mg_kg": 7.834306317934709,
+       "years_to_initial_vapour": 58738.754388858106,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.08907686851314217,
+       "dissolved_kg": 6.576588986667263e+16,
+       "air_kg": 6.725390254769747e+17,
+       "surface_O2_Pa": 10937.693729469664,
+       "mg_kg": 7.20650197269694,
+       "years_to_initial_vapour": 63855.86188135473,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.2630035814359132,
+       "dissolved_kg": 1.9417683692711792e+17,
+       "air_kg": 5.441280784165295e+17,
+       "surface_O2_Pa": 8849.30992235574,
+       "mg_kg": 5.830531644951754,
+       "years_to_initial_vapour": 78925.4604277264,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.21437272255436174,
+     "spherical": {
+      "dissolved_fraction": 0.24868539892050373,
+      "dissolved_kg": 1.8360565239720368e+17,
+      "air_kg": 5.546992629464437e+17,
+      "surface_O2_Pa": 8367.544488166823,
+      "mg_kg": 5.513111571055794,
+      "years_to_initial_vapour": 83469.63210978867,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.2566093929681194,
+      "dissolved_kg": 1.8945597615171213e+17,
+      "air_kg": 5.488489391919353e+17,
+      "surface_O2_Pa": 8634.163972081873,
+      "mg_kg": 5.688778753216545,
+      "years_to_initial_vapour": 80892.12370160344,
+      "mass_residual_rel": 1.7337010405845913e-16
+     },
+     "melt_range": [
+      0.2581535594032921,
+      0.26930078211365216
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 554.1918685260092,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.637829220694036e+22,
+     "liquid_share": 0.7123707519269269,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 8.326672684688674e-14,
+     "accessible": {
+      "100m": 9.16071254595665e+18,
+      "1km": 9.160738705724978e+19,
+      "10km": 9.160640007283304e+20,
+      "100km": 9.124621599768606e+21,
+      "whole": 4.637829220694036e+22
+     },
+     "melt_shift_kg": [
+      4.5344086439261175e+22,
+      4.759983109674131e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.815075548758634e-05,
+       "dissolved_kg": 72465185221177.47,
+       "air_kg": 7.382324501584262e+17,
+       "surface_O2_Pa": 12006.084606409637,
+       "mg_kg": 7.9104310781110705,
+       "years_to_initial_vapour": 58173.4914408902,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009806440963368536,
+       "dissolved_kg": 724014356528228.2,
+       "air_kg": 7.375809009871191e+17,
+       "surface_O2_Pa": 11995.488276657035,
+       "mg_kg": 7.903449490113253,
+       "years_to_initial_vapour": 58224.87955314965,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.00972054478143451,
+       "dissolved_kg": 7176725991951139.0,
+       "air_kg": 7.311281893516963e+17,
+       "surface_O2_Pa": 11890.545989415361,
+       "mg_kg": 7.834306321660032,
+       "years_to_initial_vapour": 58738.754360927,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.0890654108906491,
+       "dissolved_kg": 6.575743064766785e+16,
+       "air_kg": 6.725474846959795e+17,
+       "surface_O2_Pa": 10937.831304157764,
+       "mg_kg": 7.2065926163267315,
+       "years_to_initial_vapour": 63855.058710228994,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.33197965104645233,
+       "dissolved_kg": 2.451022081616646e+17,
+       "air_kg": 4.9320270718198285e+17,
+       "surface_O2_Pa": 8021.096104982125,
+       "mg_kg": 5.284847640961344,
+       "years_to_initial_vapour": 87074.86494966151,
+       "mass_residual_rel": 1.7337010405845913e-16
+      }
+     },
+     "salt_ratio": 0.2753599572464976,
+     "spherical": {
+      "dissolved_fraction": 0.31551394059186494,
+      "dissolved_kg": 2.329454931984174e+17,
+      "air_kg": 5.053594221452299e+17,
+      "surface_O2_Pa": 7623.261341385201,
+      "mg_kg": 5.022726842959472,
+      "years_to_initial_vapour": 91619.0366317238,
+      "mass_residual_rel": 1.7337010405845913e-16
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.3239445998849127,
+      "dissolved_kg": 2.3916989039406218e+17,
+      "air_kg": 4.9913502494958515e+17,
+      "surface_O2_Pa": 7826.957948104131,
+      "mg_kg": 5.156936122763726,
+      "years_to_initial_vapour": 89234.6508976392,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.3269974600758742,
+      0.33777010737134505
+     ]
+    }
+   }
+  },
+  "1.5": {
+   "g": 1.5000000000000002,
+   "radius_km": 2713.9353024537436,
+   "earth_masses": 0.027717398377597686,
+   "mass_kg": 1.6553297332839462e+23,
+   "water_kg": 6.621318933135785e+22,
+   "source": {
+    "threshold": 1.935245136951383e+16,
+    "H_flux": 1.515554565576358e+18,
+    "O_loss_fraction": 0.9872307788785197,
+    "O_left_kg_s": 23794.0093367674,
+    "O_kg": 7.50881829045971e+17,
+    "load_Pa": 12168.975288862226,
+    "threshold_share": 0.0127692211214805
+   },
+   "spherical_air_factor": 1.0771140273034667,
+   "air_factor_change": 2.373074836636846e-06,
+   "source_200K": 14471.431995807434,
+   "source_1500K": 8744.725719330792,
+   "all_water": {
+    "dissolved_fraction": 0.4141804156444233,
+    "dissolved_kg": 3.11000548054105e+17,
+    "air_kg": 4.39881280991866e+17,
+    "surface_O2_Pa": 7128.824045754555,
+    "mg_kg": 4.6969576785937805,
+    "years_to_initial_vapour": 97973.50244680476,
+    "mass_residual_rel": 0.0
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 378.3248362292578,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 3.3490486880482345e+22,
+     "liquid_share": 0.5057978209278255,
+     "bottom_K": 275.0,
+     "inverse_rel": 2.1527224447481785e-13,
+     "accessible": {
+      "100m": 9.254656276053987e+18,
+      "1km": 9.25471969490963e+19,
+      "10km": 9.254981383291348e+20,
+      "100km": 9.223129992931936e+21,
+      "whole": 3.3490486880482345e+22
+     },
+     "melt_shift_kg": [
+      3.2655959680678132e+22,
+      3.4593815594928894e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.880946431441504e-05,
+       "dissolved_kg": 74194231291460.56,
+       "air_kg": 7.508076348146794e+17,
+       "surface_O2_Pa": 12167.77287893268,
+       "mg_kg": 8.01696238934717,
+       "years_to_initial_vapour": 57400.468190760585,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0009872234843066644,
+       "dissolved_kg": 741288175573324.5,
+       "air_kg": 7.501405408703976e+17,
+       "surface_O2_Pa": 12156.961790677115,
+       "mg_kg": 8.00983930373445,
+       "years_to_initial_vapour": 57451.51396504252,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009785566392253557,
+       "dissolved_kg": 7347803990866134.0,
+       "air_kg": 7.435340250551049e+17,
+       "surface_O2_Pa": 12049.894973247374,
+       "mg_kg": 7.939296349241316,
+       "years_to_initial_vapour": 57961.98735675373,
+       "mass_residual_rel": 1.704662372275405e-16
+      },
+      "100km": {
+       "dissolved_fraction": 0.08965330713970679,
+       "dissolved_kg": 6.731903924508325e+16,
+       "air_kg": 6.835627898008877e+17,
+       "surface_O2_Pa": 11077.98640971436,
+       "mg_kg": 7.29893640192349,
+       "years_to_initial_vapour": 63047.18513439514,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.26340829671000066,
+       "dissolved_kg": 1.9778850361948912e+17,
+       "air_kg": 5.530933254264819e+17,
+       "surface_O2_Pa": 8963.566235316941,
+       "mg_kg": 5.905811531654881,
+       "years_to_initial_vapour": 77919.41753469719,
+       "mass_residual_rel": 1.704662372275405e-16
+      }
+     },
+     "salt_ratio": 0.2147244066536651,
+     "spherical": {
+      "dissolved_fraction": 0.2492504822994304,
+      "dissolved_kg": 1.8715765803958666e+17,
+      "air_kg": 5.6372417100638426e+17,
+      "surface_O2_Pa": 8481.787533577006,
+      "mg_kg": 5.588382716187348,
+      "years_to_initial_vapour": 82345.36143762902,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.25708577451041154,
+      "dissolved_kg": 1.930410365860779e+17,
+      "air_kg": 5.578407924598931e+17,
+      "surface_O2_Pa": 8748.416039905016,
+      "mg_kg": 5.764055842931884,
+      "years_to_initial_vapour": 79835.69333051034,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.25854158880375766,
+      0.26974534828647867
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 550.8423214030631,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.668970007055421e+22,
+     "liquid_share": 0.7051419897159745,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 8.425482533880313e-13,
+     "accessible": {
+      "100m": 9.254656219890635e+18,
+      "1km": 9.254719205475022e+19,
+      "10km": 9.25498094258762e+20,
+      "100km": 9.221803005272876e+21,
+      "whole": 4.668970007055421e+22
+     },
+     "melt_shift_kg": [
+      4.564426313328578e+22,
+      4.792965665152862e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 9.880946371483335e-05,
+       "dissolved_kg": 74194230841245.56,
+       "air_kg": 7.508076348151297e+17,
+       "surface_O2_Pa": 12167.772878939977,
+       "mg_kg": 8.016962389351978,
+       "years_to_initial_vapour": 57400.468190726155,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.000987223432149025,
+       "dissolved_kg": 741288136409101.0,
+       "air_kg": 7.501405409095619e+17,
+       "surface_O2_Pa": 12156.96179131182,
+       "mg_kg": 8.009839304152637,
+       "years_to_initial_vapour": 57451.51396204302,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.009785565930844203,
+       "dissolved_kg": 7347803644402235.0,
+       "air_kg": 7.435340254015686e+17,
+       "surface_O2_Pa": 12049.894978862252,
+       "mg_kg": 7.939296352940783,
+       "years_to_initial_vapour": 57961.987329745236,
+       "mass_residual_rel": 1.704662372275405e-16
+      },
+      "100km": {
+       "dissolved_fraction": 0.08964156445799094,
+       "dissolved_kg": 6.731022187875854e+16,
+       "air_kg": 6.835716071672124e+17,
+       "surface_O2_Pa": 11078.129306117986,
+       "mg_kg": 7.299030551864062,
+       "years_to_initial_vapour": 63046.37189095254,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.33268495763956973,
+       "dissolved_kg": 2.498070894884815e+17,
+       "air_kg": 5.0107473955748954e+17,
+       "surface_O2_Pa": 8120.540260370128,
+       "mg_kg": 5.350368263471182,
+       "years_to_initial_vapour": 86008.54594589997,
+       "mass_residual_rel": 1.704662372275405e-16
+      }
+     },
+     "salt_ratio": 0.27599467129806865,
+     "spherical": {
+      "dissolved_fraction": 0.31640306162486015,
+      "dissolved_kg": 2.375813096286201e+17,
+      "air_kg": 5.133005194173509e+17,
+      "surface_O2_Pa": 7723.1138391675995,
+      "mg_kg": 5.088516509414363,
+      "years_to_initial_vapour": 90434.48984883178,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.324735064109488,
+      "dissolved_kg": 2.43837658893893e+17,
+      "air_kg": 5.07044170152078e+17,
+      "surface_O2_Pa": 7926.490517530157,
+      "mg_kg": 5.222514998499081,
+      "years_to_initial_vapour": 88114.1355742393,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.327676683486527,
+      0.33852921358104837
+     ]
+    }
+   }
+  },
+  "1.6": {
+   "g": 1.6000000000000003,
+   "radius_km": 2850.8537016130163,
+   "earth_masses": 0.032623613927968864,
+   "mass_kg": 1.948337192634587e+23,
+   "water_kg": 7.793348770538348e+22,
+   "source": {
+    "threshold": 2.0642614794148084e+16,
+    "H_flux": 1.6165915366147817e+18,
+    "O_loss_fraction": 0.9872307788785196,
+    "O_left_kg_s": 28005.751615872614,
+    "O_kg": 8.837943071930616e+17,
+    "load_Pa": 13845.589661994449,
+    "threshold_share": 0.012769221121480498
+   },
+   "spherical_air_factor": 1.0680880711151295,
+   "air_factor_change": 2.048499673890092e-06,
+   "source_200K": 16465.273737451887,
+   "source_1500K": 9949.554596216323,
+   "all_water": {
+    "dissolved_fraction": 0.44580544861700205,
+    "dissolved_kg": 3.940003176033553e+17,
+    "air_kg": 4.8979398958970624e+17,
+    "surface_O2_Pa": 7673.150351362088,
+    "mg_kg": 5.055597140638922,
+    "years_to_initial_vapour": 91023.35131040313,
+    "mass_residual_rel": 0.0
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 355.7833733041292,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 3.530721551910661e+22,
+     "liquid_share": 0.4530429287674194,
+     "bottom_K": 275.0,
+     "inverse_rel": 7.616129948928574e-14,
+     "accessible": {
+      "100m": 1.0212052374417134e+19,
+      "1km": 1.0212515210881386e+20,
+      "10km": 1.0216685491852324e+21,
+      "100km": 1.021609066119648e+22,
+      "whole": 3.530721551910661e+22
+     },
+     "melt_shift_kg": [
+      3.440821348934517e+22,
+      3.6528044502522534e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 0.00010539651867417611,
+       "dissolved_kg": 93148843202204.06,
+       "air_kg": 8.837011583498593e+17,
+       "surface_O2_Pa": 13844.130385045084,
+       "mg_kg": 9.121461561983093,
+       "years_to_initial_vapour": 50449.96259527066,
+       "mass_residual_rel": 1.44830079757505e-16
+      },
+      "1km": {
+       "dissolved_fraction": 0.001053014048718842,
+       "dissolved_kg": 930647821652029.8,
+       "air_kg": 8.828636593714097e+17,
+       "surface_O2_Pa": 13831.010061567575,
+       "mg_kg": 9.112816993999958,
+       "years_to_initial_vapour": 50497.82025900829,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.010435497072783085,
+       "dissolved_kg": 9222832905655548.0,
+       "air_kg": 8.745714742874061e+17,
+       "surface_O2_Pa": 13701.104051605751,
+       "mg_kg": 9.027226014748754,
+       "years_to_initial_vapour": 50976.61162625204,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.0953904534135528,
+       "dissolved_kg": 8.430553968746293e+16,
+       "air_kg": 7.994887675055987e+17,
+       "surface_O2_Pa": 12524.8525863588,
+       "mg_kg": 8.252230964206154,
+       "years_to_initial_vapour": 55763.99844021018,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.26709698464402437,
+       "dissolved_kg": 2.3605879449682134e+17,
+       "air_kg": 6.477355126962404e+17,
+       "surface_O2_Pa": 10147.474412657257,
+       "mg_kg": 6.685851348687562,
+       "years_to_initial_vapour": 68828.54114107389,
+       "mass_residual_rel": 1.44830079757505e-16
+      }
+     },
+     "salt_ratio": 0.21793304893153623,
+     "spherical": {
+      "dissolved_fraction": 0.25440183626188584,
+      "dissolved_kg": 2.2483889462771606e+17,
+      "air_kg": 6.589554125653455e+17,
+      "surface_O2_Pa": 9665.163863384943,
+      "mg_kg": 6.368072115628711,
+      "years_to_initial_vapour": 72263.21974069125,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.261433224742744,
+      "dissolved_kg": 2.310531957387614e+17,
+      "air_kg": 6.527411114543002e+17,
+      "surface_O2_Pa": 9932.298420482452,
+      "mg_kg": 6.544078663289839,
+      "years_to_initial_vapour": 70319.66122254799,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.2620784563310206,
+      0.2738037689345709
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 519.3031784987038,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 4.971031355560698e+22,
+     "liquid_share": 0.6378556256012792,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 5.737632591262809e-13,
+     "accessible": {
+      "100m": 1.021205230837721e+19,
+      "1km": 1.0212514640839562e+20,
+      "10km": 1.0216685133695572e+21,
+      "100km": 1.0214333132353841e+22,
+      "whole": 4.971031355560698e+22
+     },
+     "melt_shift_kg": [
+      4.855600565754833e+22,
+      5.1132332700951e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 0.00010539651799266333,
+       "dissolved_kg": 93148842599886.94,
+       "air_kg": 8.837011583504617e+17,
+       "surface_O2_Pa": 13844.130385054521,
+       "mg_kg": 9.12146156198931,
+       "years_to_initial_vapour": 50449.96259523628,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0010530139900036329,
+       "dissolved_kg": 930647769759862.2,
+       "air_kg": 8.828636594233018e+17,
+       "surface_O2_Pa": 13831.010062380521,
+       "mg_kg": 9.112816994535583,
+       "years_to_initial_vapour": 50497.82025604018,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.01043549671077325,
+       "dissolved_kg": 9222832585713318.0,
+       "air_kg": 8.745714746073484e+17,
+       "surface_O2_Pa": 13701.10405661799,
+       "mg_kg": 9.027226018051161,
+       "years_to_initial_vapour": 50976.611607603394,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.095375608046864,
+       "dissolved_kg": 8.429241943689517e+16,
+       "air_kg": 7.995018877561664e+17,
+       "surface_O2_Pa": 12525.058129214354,
+       "mg_kg": 8.25236638992118,
+       "years_to_initial_vapour": 55763.08332338132,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.339106952422199,
+       "dissolved_kg": 2.997007940803279e+17,
+       "air_kg": 5.840935131127338e+17,
+       "surface_O2_Pa": 9150.453947227208,
+       "mg_kg": 6.028945959978233,
+       "years_to_initial_vapour": 76328.00122459675,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.2817844385869547,
+     "spherical": {
+      "dissolved_fraction": 0.32450459208233984,
+      "dissolved_kg": 2.867953111403786e+17,
+      "air_kg": 5.96998996052683e+17,
+      "surface_O2_Pa": 8756.42420275786,
+      "mg_kg": 5.769332169260277,
+      "years_to_initial_vapour": 79762.67982421412,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.331945916521072,
+      "dissolved_kg": 2.9337191131730675e+17,
+      "air_kg": 5.904223958757549e+17,
+      "surface_O2_Pa": 8957.22072461218,
+      "mg_kg": 5.901630674470297,
+      "years_to_initial_vapour": 77974.61752510455,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.3338615798471748,
+      0.34545637500386617
+     ]
+    }
+   }
+  },
+  "1.8947564976675129": {
+   "g": 1.8947564976675133,
+   "radius_km": 3243.225809759741,
+   "earth_masses": 0.05000000000000001,
+   "mass_kg": 2.9860842470371434e+23,
+   "water_kg": 1.1944336988148574e+23,
+   "source": {
+    "threshold": 2.444545531878726e+16,
+    "H_flux": 1.9144045737969795e+18,
+    "O_loss_fraction": 0.9872307788785197,
+    "O_left_kg_s": 42922.51569324538,
+    "O_kg": 1.3545315812411604e+18,
+    "load_Pa": 19416.82879078712,
+    "threshold_share": 0.012769221121480498
+   },
+   "spherical_air_factor": 1.0494212635212579,
+   "air_factor_change": 1.521535271109542e-06,
+   "source_200K": 23090.63094879383,
+   "source_1500K": 13953.092851625772,
+   "all_water": {
+    "dissolved_fraction": 0.5300986269289356,
+    "dissolved_kg": 7.180353313478191e+17,
+    "air_kg": 6.364962498933412e+17,
+    "surface_O2_Pa": 9123.99450947664,
+    "mg_kg": 6.011512669646454,
+    "years_to_initial_vapour": 76549.35120403064,
+    "mass_residual_rel": 1.8899522428663243e-16
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 302.4599520389502,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 4.018564453678701e+22,
+     "liquid_share": 0.33644098099928077,
+     "bottom_K": 275.0,
+     "inverse_rel": 7.505107646466058e-14,
+     "accessible": {
+      "100m": 1.3216686921213139e+19,
+      "1km": 1.3218668734078273e+20,
+      "10km": 1.323769856360587e+21,
+      "100km": 1.3355838508478555e+22,
+      "whole": 4.018564453678701e+22
+     },
+     "melt_shift_kg": [
+      3.91161322970342e+22,
+      4.172283442852557e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 0.00012481199110530734,
+       "dissolved_kg": 169061783669729.6,
+       "air_kg": 1.3543625194574907e+18,
+       "surface_O2_Pa": 19414.40533772479,
+       "mg_kg": 12.791540321529512,
+       "years_to_initial_vapour": 35975.13536674853,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0012469061709239064,
+       "dissolved_kg": 1688973787360920.0,
+       "air_kg": 1.3528426074537994e+18,
+       "surface_O2_Pa": 19392.617827148115,
+       "mg_kg": 12.777185216894617,
+       "years_to_initial_vapour": 36015.55325407487,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.012348217119172151,
+       "dissolved_kg": 1.6726050059941422e+16,
+       "air_kg": 1.337805531181219e+18,
+       "surface_O2_Pa": 19177.06557311269,
+       "mg_kg": 12.635164624405336,
+       "years_to_initial_vapour": 36420.371898233505,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.11201237144925823,
+       "dissolved_kg": 1.51724294617736e+17,
+       "air_kg": 1.2028072866234245e+18,
+       "surface_O2_Pa": 17241.903751906822,
+       "mg_kg": 11.360147438247202,
+       "years_to_initial_vapour": 40508.047727173565,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.27512129057564977,
+       "dissolved_kg": 3.726604767565436e+17,
+       "air_kg": 9.818711044846166e+17,
+       "surface_O2_Pa": 14074.845794979332,
+       "mg_kg": 9.27347268040955,
+       "years_to_initial_vapour": 49622.98488120666,
+       "mass_residual_rel": 1.8899522428663243e-16
+      }
+     },
+     "salt_ratio": 0.22493364673643462,
+     "spherical": {
+      "dissolved_fraction": 0.26560610544300933,
+      "dissolved_kg": 3.597718579930258e+17,
+      "air_kg": 9.947597232481345e+17,
+      "surface_O2_Pa": 13588.061354660747,
+      "mg_kg": 8.952745741422191,
+      "years_to_initial_vapour": 51400.69961856692,
+      "mass_residual_rel": 1.8899522428663243e-16
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.2709159102535996,
+      "dissolved_kg": 3.669641562991966e+17,
+      "air_kg": 9.875674249419639e+17,
+      "surface_O2_Pa": 13859.704031801899,
+      "mg_kg": 9.131722547420333,
+      "years_to_initial_vapour": 50393.27380202151,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.26977446475666317,
+      0.2826704655920283
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 443.57289161653927,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 5.777228933682966e+22,
+     "liquid_share": 0.4836793318386157,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 2.637889906509372e-13,
+     "accessible": {
+      "100m": 1.3216686820290849e+19,
+      "1km": 1.321866788735656e+20,
+      "10km": 1.323769847332112e+21,
+      "100km": 1.3352237778468482e+22,
+      "whole": 5.777228933682966e+22
+     },
+     "melt_shift_kg": [
+      5.632951347740133e+22,
+      5.970116822811451e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 0.00012481199015236506,
+       "dissolved_kg": 169061782378939.2,
+       "air_kg": 1.3543625194587814e+18,
+       "surface_O2_Pa": 19414.405337743294,
+       "mg_kg": 12.791540321541701,
+       "years_to_initial_vapour": 35975.13536671425,
+       "mass_residual_rel": 0.0
+      },
+      "1km": {
+       "dissolved_fraction": 0.0012469060911529334,
+       "dissolved_kg": 1688973679308617.5,
+       "air_kg": 1.352842607561852e+18,
+       "surface_O2_Pa": 19392.617828697013,
+       "mg_kg": 12.777185217915138,
+       "years_to_initial_vapour": 36015.55325119829,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.012348217035993854,
+       "dissolved_kg": 1.6726049947273788e+16,
+       "air_kg": 1.3378055312938865e+18,
+       "surface_O2_Pa": 19177.065574727745,
+       "mg_kg": 12.635164625469445,
+       "years_to_initial_vapour": 36420.37189516625,
+       "mass_residual_rel": 1.8899522428663243e-16
+      },
+      "100km": {
+       "dissolved_fraction": 0.1119855547438245,
+       "dissolved_kg": 1.5168797054332115e+17,
+       "air_kg": 1.2028436106978394e+18,
+       "surface_O2_Pa": 17242.42444728496,
+       "mg_kg": 11.360490508035271,
+       "years_to_initial_vapour": 40506.82444483915,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.35301949520443704,
+       "dissolved_kg": 4.7817605504822246e+17,
+       "air_kg": 8.763555261929381e+17,
+       "surface_O2_Pa": 12562.309692592471,
+       "mg_kg": 8.276910271987209,
+       "years_to_initial_vapour": 55597.726626769625,
+       "mass_residual_rel": 1.8899522428663243e-16
+      }
+     },
+     "salt_ratio": 0.29439279956576175,
+     "spherical": {
+      "dissolved_fraction": 0.3420815756995119,
+      "dissolved_kg": 4.633602976457277e+17,
+      "air_kg": 8.91171283595433e+17,
+      "surface_O2_Pa": 12173.080389168465,
+      "mg_kg": 8.020459340709161,
+      "years_to_initial_vapour": 57375.44136412988,
+      "mass_residual_rel": 1.8899522428663243e-16
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.34764125455887207,
+      "dissolved_kg": 4.7089105824228986e+17,
+      "air_kg": 8.836405229988707e+17,
+      "surface_O2_Pa": 12370.923308812875,
+      "mg_kg": 8.150811810431376,
+      "years_to_initial_vapour": 56457.86031120398,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.34726489777354225,
+      0.3605562848749752
+     ]
+    }
+   }
+  },
+  "2.3": {
+   "g": 2.2999999999999994,
+   "radius_km": 3759.8525988150677,
+   "earth_masses": 0.08157023221612936,
+   "mass_kg": 4.8715117089549105e+23,
+   "water_kg": 1.9486046835819645e+23,
+   "source": {
+    "threshold": 2.9673758766587856e+16,
+    "H_flux": 2.3238503338837484e+18,
+    "O_loss_fraction": 0.9872307788785197,
+    "O_left_kg_s": 70023.99144796979,
+    "O_kg": 2.2097891125184515e+18,
+    "load_Pa": 28610.61301248058,
+    "threshold_share": 0.012769221121480493
+   },
+   "spherical_air_factor": 1.0344889666330648,
+   "air_factor_change": 1.2066542596222973e-06,
+   "source_200K": 34023.944559031464,
+   "source_1500K": 20559.821802337447,
+   "all_water": {
+    "dissolved_fraction": 0.6243792181153626,
+    "dissolved_kg": 1.3797463982741115e+18,
+    "air_kg": 8.300427142443401e+17,
+    "surface_O2_Pa": 10746.74082994674,
+    "mg_kg": 7.080689120267502,
+    "years_to_initial_vapour": 64990.48140654155,
+    "mass_residual_rel": 1.1584815879024856e-16
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 250.63583128194233,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 4.603875411229123e+22,
+     "liquid_share": 0.2362652337859615,
+     "bottom_K": 275.0,
+     "inverse_rel": 4.707345624410664e-14,
+     "accessible": {
+      "100m": 1.7762992113812652e+19,
+      "1km": 1.776795458804983e+20,
+      "10km": 1.781610154756072e+21,
+      "100km": 1.8164443188211038e+22,
+      "whole": 4.603875411229123e+22
+     },
+     "melt_shift_kg": [
+      4.47696209163654e+22,
+      4.794933231448265e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 0.00015150445572268342,
+       "dissolved_kg": 334792896754019.6,
+       "air_kg": 2.2094543196216978e+18,
+       "surface_O2_Pa": 28606.278377128234,
+       "mg_kg": 18.847776017064255,
+       "years_to_initial_vapour": 24415.47449415858,
+       "mass_residual_rel": 1.1584815879024856e-16
+      },
+      "1km": {
+       "dissolved_fraction": 0.001513403590489724,
+       "dissolved_kg": 3344302777110525.0,
+       "air_kg": 2.206444809741341e+18,
+       "surface_O2_Pa": 28567.313608021377,
+       "mg_kg": 18.822103357692043,
+       "years_to_initial_vapour": 24448.776306829976,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.014970523632928064,
+       "dissolved_kg": 3.3081700132744612e+16,
+       "air_kg": 2.1767074123857068e+18,
+       "surface_O2_Pa": 28182.297154224678,
+       "mg_kg": 18.568428140371694,
+       "years_to_initial_vapour": 24782.786735497724,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.13416314829907525,
+       "dissolved_kg": 2.964722644124949e+17,
+       "air_kg": 1.9133168481059566e+18,
+       "surface_O2_Pa": 24772.123095959694,
+       "mg_kg": 16.32157183903712,
+       "years_to_initial_vapour": 28194.428769146907,
+       "mass_residual_rel": 0.0
+      },
+      "whole": {
+       "dissolved_fraction": 0.28198787074093484,
+       "dissolved_kg": 6.231337266255781e+17,
+       "air_kg": 1.5866553858928735e+18,
+       "surface_O2_Pa": 20542.7671684983,
+       "mg_kg": 13.53498239995197,
+       "years_to_initial_vapour": 33999.112892668345,
+       "mass_residual_rel": 1.1584815879024856e-16
+      }
+     },
+     "salt_ratio": 0.23094670449745072,
+     "spherical": {
+      "dissolved_fraction": 0.2751736100479024,
+      "dissolved_kg": 6.080756475362527e+17,
+      "air_kg": 1.6017134649821988e+18,
+      "surface_O2_Pa": 20046.349466295003,
+      "mg_kg": 13.207908408058142,
+      "years_to_initial_vapour": 34841.04980130632,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.27903671667107344,
+      "dissolved_kg": 6.16612298492634e+17,
+      "air_kg": 1.5931768140258176e+18,
+      "surface_O2_Pa": 20327.776109570004,
+      "mg_kg": 13.393331561246864,
+      "years_to_initial_vapour": 34358.695035054116,
+      "mass_residual_rel": 1.1584815879024856e-16
+     },
+     "melt_range": [
+      0.27636270907101235,
+      0.2902930827373853
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 368.867127313804,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 6.733473483712561e+22,
+     "liquid_share": 0.34555359229327903,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 6.576961197879427e-13,
+     "accessible": {
+      "100m": 1.7762991949823027e+19,
+      "1km": 1.7767953266034606e+20,
+      "10km": 1.781610138910469e+21,
+      "100km": 1.8156519703005148e+22,
+      "whole": 6.733473483712561e+22
+     },
+     "melt_shift_kg": [
+      6.555641390436212e+22,
+      6.9879397438638185e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 0.00015150445432419185,
+       "dissolved_kg": 334792893663648.2,
+       "air_kg": 2.209454319624788e+18,
+       "surface_O2_Pa": 28606.278377168244,
+       "mg_kg": 18.847776017090617,
+       "years_to_initial_vapour": 24415.474494124435,
+       "mass_residual_rel": 1.1584815879024856e-16
+      },
+      "1km": {
+       "dissolved_fraction": 0.0015134034780561489,
+       "dissolved_kg": 3344302528656034.5,
+       "air_kg": 2.2064448099897953e+18,
+       "surface_O2_Pa": 28567.31361123817,
+       "mg_kg": 18.822103359811486,
+       "years_to_initial_vapour": 24448.776304076946,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.014970523501773834,
+       "dissolved_kg": 3.308169984292142e+16,
+       "air_kg": 2.17670741267553e+18,
+       "surface_O2_Pa": 28182.297157977082,
+       "mg_kg": 18.56842814284403,
+       "years_to_initial_vapour": 24782.786732197954,
+       "mass_residual_rel": 0.0
+      },
+      "100km": {
+       "dissolved_fraction": 0.13411247386747172,
+       "dissolved_kg": 2.963602846052543e+17,
+       "air_kg": 1.913428827913197e+18,
+       "surface_O2_Pa": 24773.57292251193,
+       "mg_kg": 16.322527084097658,
+       "years_to_initial_vapour": 28192.778743469044,
+       "mass_residual_rel": 1.1584815879024856e-16
+      },
+      "whole": {
+       "dissolved_fraction": 0.3648372959734331,
+       "dissolved_kg": 8.062134844827643e+17,
+       "air_kg": 1.403575628035687e+18,
+       "surface_O2_Pa": 18172.394324864843,
+       "mg_kg": 11.973218375818885,
+       "years_to_initial_vapour": 38433.89305799522,
+       "mass_residual_rel": 1.1584815879024856e-16
+      }
+     },
+     "salt_ratio": 0.30517373379799717,
+     "spherical": {
+      "dissolved_fraction": 0.35701645589472153,
+      "dissolved_kg": 7.889310772260795e+17,
+      "air_kg": 1.420858035292372e+18,
+      "surface_O2_Pa": 17782.841525766136,
+      "mg_kg": 11.716554303427586,
+      "years_to_initial_vapour": 39275.82996663318,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.36102850407102405,
+      "dissolved_kg": 7.977968576049723e+17,
+      "air_kg": 1.411992254913479e+18,
+      "surface_O2_Pa": 17982.679980646673,
+      "mg_kg": 11.848221568477905,
+      "years_to_initial_vapour": 38839.36436845039,
+      "mass_residual_rel": 1.1584815879024856e-16
+     },
+     "melt_range": [
+      0.3586576997402057,
+      0.3734755957885523
+     ]
+    }
+   }
+  },
+  "2.4932239112839127": {
+   "g": 2.4932239112839123,
+   "radius_km": 3998.418481566536,
+   "earth_masses": 0.10000000000000007,
+   "mass_kg": 5.97216849407429e+23,
+   "water_kg": 2.388867397629716e+23,
+   "source": {
+    "threshold": 3.2166662997620644e+16,
+    "H_flux": 2.5190779211669847e+18,
+    "O_loss_fraction": 0.9872307788785196,
+    "O_left_kg_s": 85845.03138649126,
+    "O_kg": 2.709063162482337e+18,
+    "load_Pa": 33619.71734123869,
+    "threshold_share": 0.012769221121480497
+   },
+   "spherical_air_factor": 1.0297449446577251,
+   "air_factor_change": 1.1221206794864713e-06,
+   "source_200K": 39980.80706658137,
+   "source_1500K": 24159.405367487216,
+   "all_water": {
+    "dissolved_fraction": 0.6613940621139183,
+    "dissolved_kg": 1.7917582895573704e+18,
+    "air_kg": 9.173048729249665e+17,
+    "surface_O2_Pa": 11383.835921795095,
+    "mg_kg": 7.5004510142973615,
+    "years_to_initial_vapour": 61353.296453647374,
+    "mass_residual_rel": 0.0
+   },
+   "liquid": {
+    "cold": {
+     "bottom": "ice_VI",
+     "depth_km": 231.67904587603834,
+     "base_MPa": 651.9490267842875,
+     "liquid_kg": 4.857429269580842e+22,
+     "liquid_share": 0.20333607777478502,
+     "bottom_K": 275.0,
+     "inverse_rel": 3.597122599785507e-14,
+     "accessible": {
+      "100m": 2.0088789693022167e+19,
+      "1km": 2.0095562955786102e+20,
+      "10km": 2.0161370957013464e+21,
+      "100km": 2.0647582727307744e+22,
+      "whole": 4.857429269580842e+22
+     },
+     "melt_shift_kg": [
+      4.722021322262001e+22,
+      5.064309051450792e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 0.0001642313716153412,
+       "dissolved_kg": 444913158967068.2,
+       "air_kg": 2.70861824932337e+18,
+       "surface_O2_Pa": 33614.195928946414,
+       "mg_kg": 22.147335193698034,
+       "years_to_initial_vapour": 20778.00288800381,
+       "mass_residual_rel": 1.8899522428663132e-16
+      },
+      "1km": {
+       "dissolved_fraction": 0.0016404418325056704,
+       "dissolved_kg": 4444060538636130.5,
+       "air_kg": 2.7046191019437005e+18,
+       "surface_O2_Pa": 33564.5661505151,
+       "mg_kg": 22.11463569552081,
+       "years_to_initial_vapour": 20808.725992689644,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.01621782788198432,
+       "dissolved_kg": 4.3935120090562664e+16,
+       "air_kg": 2.6651280423917737e+18,
+       "surface_O2_Pa": 33074.47855195751,
+       "mg_kg": 21.791732409585524,
+       "years_to_initial_vapour": 21117.063387481212,
+       "mass_residual_rel": 1.8899522428663132e-16
+      },
+      "100km": {
+       "dissolved_fraction": 0.14444167465767827,
+       "dissolved_kg": 3.913016199423747e+17,
+       "air_kg": 2.3177615425399624e+18,
+       "surface_O2_Pa": 28763.629066952384,
+       "mg_kg": 18.951449431649614,
+       "years_to_initial_vapour": 24281.910271608733,
+       "mass_residual_rel": 1.8899522428663132e-16
+      },
+      "whole": {
+       "dissolved_fraction": 0.2842692295818113,
+       "dissolved_kg": 7.70103298087319e+17,
+       "air_kg": 1.9389598643950177e+18,
+       "surface_O2_Pa": 24062.666193886504,
+       "mg_kg": 15.854133026908137,
+       "years_to_initial_vapour": 29025.705400302777,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.23294909805574418,
+     "spherical": {
+      "dissolved_fraction": 0.2783434718230006,
+      "dissolved_kg": 7.540500460331313e+17,
+      "air_kg": 1.9550131164492055e+18,
+      "surface_O2_Pa": 23561.065893685674,
+      "mg_kg": 15.523644384392647,
+      "years_to_initial_vapour": 29643.644444657923,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.2817303471735232,
+      "dissolved_kg": 7.632253052811515e+17,
+      "air_kg": 1.9458378572011855e+18,
+      "surface_O2_Pa": 23847.756265062904,
+      "mg_kg": 15.712535642274247,
+      "years_to_initial_vapour": 29287.277692987285,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.27855217351976297,
+      0.29283102050866033
+     ]
+    },
+    "adiabat": {
+     "bottom": "ice_VI",
+     "depth_km": 341.340907605192,
+     "base_MPa": 995.9008358179343,
+     "liquid_kg": 7.144024675405295e+22,
+     "liquid_share": 0.2990548861143881,
+     "bottom_K": 299.98695589069956,
+     "inverse_rel": 7.698286452750835e-13,
+     "accessible": {
+      "100m": 2.008878949236387e+19,
+      "1km": 2.0095561369205778e+20,
+      "10km": 2.0161370247849813e+21,
+      "100km": 2.0636694691014964e+22,
+      "whole": 7.144024675405295e+22
+     },
+     "melt_shift_kg": [
+      6.952036448551035e+22,
+      7.4248232379674035e+22
+     ],
+     "partition": {
+      "100m": {
+       "dissolved_fraction": 0.00016423136997517393,
+       "dissolved_kg": 444913154523751.4,
+       "air_kg": 2.7086182493278126e+18,
+       "surface_O2_Pa": 33614.19592900155,
+       "mg_kg": 22.14733519373436,
+       "years_to_initial_vapour": 20778.00288796973,
+       "mass_residual_rel": 1.8899522428663132e-16
+      },
+      "1km": {
+       "dissolved_fraction": 0.0016404417032023421,
+       "dissolved_kg": 4444060188345248.0,
+       "air_kg": 2.7046191022939914e+18,
+       "surface_O2_Pa": 33564.56615486224,
+       "mg_kg": 22.11463569838501,
+       "years_to_initial_vapour": 20808.72598999459,
+       "mass_residual_rel": 0.0
+      },
+      "10km": {
+       "dissolved_fraction": 0.01621782732078383,
+       "dissolved_kg": 4.393511857023509e+16,
+       "air_kg": 2.6651280439121014e+18,
+       "surface_O2_Pa": 33074.47857082491,
+       "mg_kg": 21.79173242201666,
+       "years_to_initial_vapour": 21117.063375434944,
+       "mass_residual_rel": 1.8899522428663132e-16
+      },
+      "100km": {
+       "dissolved_fraction": 0.14437650348100334,
+       "dissolved_kg": 3.9112506710838906e+17,
+       "air_kg": 2.3179380953739474e+18,
+       "surface_O2_Pa": 28765.820103490987,
+       "mg_kg": 18.952893036629625,
+       "years_to_initial_vapour": 24280.060765756272,
+       "mass_residual_rel": 1.8899522428663132e-16
+      },
+      "whole": {
+       "dissolved_fraction": 0.3687424890676192,
+       "dissolved_kg": 9.989466935751329e+17,
+       "air_kg": 1.7101164689072038e+18,
+       "surface_O2_Pa": 21222.69908708053,
+       "mg_kg": 13.982968130194212,
+       "years_to_initial_vapour": 32909.85077928907,
+       "mass_residual_rel": 0.0
+      }
+     },
+     "salt_ratio": 0.3087507306866835,
+     "spherical": {
+      "dissolved_fraction": 0.3619463243783831,
+      "dissolved_kg": 9.805354541693601e+17,
+      "air_kg": 1.7285277083129766e+18,
+      "surface_O2_Pa": 20831.55089444724,
+      "mg_kg": 13.72525290324158,
+      "years_to_initial_vapour": 33527.78982364421,
+      "mass_residual_rel": 0.0
+     },
+     "mixed_air": {
+      "dissolved_fraction": 0.3654562861395448,
+      "dissolved_kg": 9.900441622782449e+17,
+      "air_kg": 1.719019000204092e+18,
+      "surface_O2_Pa": 21033.564127184934,
+      "mg_kg": 13.858353060938688,
+      "years_to_initial_vapour": 33205.77795880431,
+      "mass_residual_rel": 0.0
+     },
+     "melt_range": [
+      0.3624243885552264,
+      0.3777609490116968
+     ]
+    }
+   }
+  }
+ }
+}

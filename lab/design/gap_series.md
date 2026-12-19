@@ -2270,9 +2270,10 @@ the design temperature takes more sunlight. By the rules' method the scale for 3
 runs' feedback and 0.98 with this run's 0.80 W/m² per kelvin, and the first year's loss puts it near 0.99, each an
 estimate. For 300.3 K, where Terluna's design climate has stood since 17 November 2026 and which the lab's design
 temperature follows from 6 December 2026 (`PLAN.md`), the same method gives 1.01 to 1.02, 0.98 and 0.98 [calc]. A
-scale of 1.00 is the Sun's 1,361 W/m² through the Open Moon's shield, 1,236 W/m², and the array removes light, so 1.00
-bounds every state of the design. The estimates therefore place the design temperature at that bound: the baseline
-configuration reaches it with about 2% of dimming at most, or falls short of it with the array removing nothing, where
+scale of 1.00 gives 1,236 W/m² through the Open Moon's shield from 1,361 W/m² of incident sunlight.
+This search varied the direct beam alone. The [array's other contributions](array.md#energy-limits-for-the-array)
+require a separate comparison. Under these estimates the baseline configuration reaches 300.3 K with
+at most about 2% dimming or falls short even at full filtered sunlight, whereas
 Terluna's design climate holds 300.3 K at scales of 0.930 to 0.936 under a table fitted with Terluna's lay-out. An
 earlier wording of this paragraph proposed a search up to a scale of 1.03, beyond the bound, and is withdrawn.
 Proposed, at the author's word: two runs side by side at scales of 0.97 and 1.00 under the table in force (1 to 1.9
@@ -6058,6 +6059,15 @@ record](../validation/open_moon_matched.json) distinguishes adjustment under
 the original executable from measurement after a negative gas absorption
 calculation interrupted CM1. A separate trial limited absorption to zero
 where it became negative. The large solar difference preceded that change.
+
+The [17 December replay of falling rain and snow](falling_water.md) traced
+water through the same six columns. Snow crossed atmospheric layers and
+sublimated in all 767 intervals with a dry surface. Across the full sample
+73.2% of newly formed precipitation reached the sea. Excluding direct snow
+sublimation, evaporation accounted for 22.68% of evaporation plus surface
+precipitation in ExoPlaSim and 37.42% in CM1. The latter includes water
+evaporated from melting snow and graupel. Evaporation at the sea surface
+is a separate term in the water budget.
 
 ## 54. High ice and radiation at the Near-side Sea
 

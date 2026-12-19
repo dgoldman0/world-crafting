@@ -161,7 +161,7 @@ ultimately reaching the ground remains unknown.
 | Low wind | After midnight at 500 m, CM1 reached 84.2% of the wind target on day three and 85.3% on day four. The 85% minimum applies to each measurement day. The remaining wind checks passed. |
 | Evaporation and vapour | CM1 evaporation was 12.69% lower overall and 31.61% lower in the afternoon, exceeding the respective 10% and 20% tolerances. Column vapour was 7.14% higher, exceeding 5%. |
 | Low air | Mean temperature and humidity near 300 m were within 0.5 K and 0.5 g/kg. The afternoon temperature difference was −1.78 K there. At 2 m the morning and post-midnight differences exceeded 1 K. |
-| Evaporation of falling rain | CM1 gave 37.4%. The global diagnostic combines rain evaporation and snow sublimation, leaving the rain-only test open. |
+| Evaporation during descent | The [17 December replay](falling_water.md) separated rain evaporation from snow sublimation. Evaporation divided by evaporation plus surface precipitation was 22.68% in ExoPlaSim and 37.42% in CM1, whose total includes evaporation from melting snow and graupel. |
 
 Mean rain differed by 0.54% between measurement days. Moving 0.22% of the
 rain between quarters would reproduce the other day's timing. None of the November rules
