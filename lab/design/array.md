@@ -5,7 +5,7 @@ A study of 29 November 2026 by reading; no model ran. World-crafting is to hold 
 of the array's designs beside Terluna's work on the array. The handoff, written by Codex for Terluna's development
 agent, is kept on the lab's research drive (`agents/array_review/npu_assisted_array_analysis_handoff.md`, sha256
 `2552eff1…7a1b2e`). Terluna is read at `0800daaf`, its main head that day and the commit the handoff cites. Section 5
-follows the day's decisions.
+follows the day's decisions and the [energy limits added on 19 December 2026](#energy-limits-for-the-array).
 
 Tags: [read] a named source; [calc] arithmetic here; [lit] a vendor's page, fetched on 29 November 2026; [int]
 interpretation; [prop] proposal; [run] the lab's tests and benchmark runs of step 1, made later that day.
@@ -142,12 +142,14 @@ computing and industry in orbit.
 No tile design closes and no operating cycle or fleet is accepted; the coupled design search is Terluna's own stated
 next step (`flexible_coupling.md`).
 
-**Its side toward the climate.** The array sets the scenario's filter and the sunlight's scale, and it lights the
-Moon in the infrared: 14.1 W/m² as built, 9.4 of its own glow and 4.7 of the Moon's infrared and sunlight imaged
-back, falling to 6.0 W/m² with both halves of each ring rolled, an added dimming of 2.0% of the design sunlight
-answering the rest at the GCM's infrared efficacy of 0.71 (the README's account of `glow.md`). The lab's
-`design/regeneration.md` puts that efficacy at about 0.59 on the corrected radiation, so the dimming is recomputed
-with the efficacy the GCM returns.
+**Energy reaching the Moon.** Terluna's optical estimates in `results/glow.json` distinguish the films'
+thermal emission from the Moon's own infrared and reflected sunlight that the films return. Together they
+average 14.12 W/m² over the Moon in the original layout. With both halves of the orbit rolled by up to 80°
+outside the service arc and the layout adjusted to the changed force, the estimate falls to 5.95 W/m².
+Of this, 5.34 W/m² is infrared and 0.61 W/m² is returned sunlight [read]. The earlier climate study
+estimated that 2.0% extra dimming would offset the total at an infrared efficacy of 0.71. The estimate
+of about 0.59 under revised radiation ([regeneration.md](regeneration.md)) illustrates why a new climate
+calculation must assess the temperature response to each form of heating.
 
 **The code.**
 
@@ -173,10 +175,12 @@ tests span seven files, five on the core with 74 test functions and two on the s
 
 ## 4. What the lab holds today
 
-The lab takes the shield as two fields of a scenario, `sunlight.filter` and `sunlight.scale`
-(`lab/design/world_spec.md`), with the shield's transmission tables in `python/protection/`
-(`spectra/shield_transmission.json`, `transmission/results/uv_transmission.json`), and its stage 13 plans a shield
-for the waterworlds that need one, the Open Moon's as its starting point (`lab/design/waterworlds.md`).
+The lab reads the filter and direct beam from `sunlight.filter` and `sunlight.scale`. The input writer also
+accepts prescribed day and night infrared fluxes through `forcing.top_infrared_w_m2`
+([world specification](world_spec.md), [input writer](../worldlab/exoplasim.py)).
+The shield's transmission tables are in `python/protection/`
+(`spectra/shield_transmission.json`, `transmission/results/uv_transmission.json`). Stage 13 takes the
+Open Moon's shield as the starting point for [waterworlds](waterworlds.md) that need one.
 `lab/design/regeneration.md` lists Terluna's glow among the tools a study copies.
 
 Since step 1, `python/` holds the array's core from Terluna at `0800daaf` under its package paths [read;
@@ -206,9 +210,47 @@ below are proposals [prop].
 | Step | What | Acceptance, proposed | Cost |
 |---|---|---|---|
 | 1. The core's port | The flexible structure, the coupled fleet, the optics, the ephemeris and gravity and the annulus film enter `python/` at Terluna's package paths with their provenance, as the climate tools did, with the modules they import, their tests and the records of their outside inputs. The lab's cases supply each film's own reflectance and absorptance to the optics. **Done on 29 November 2026, for review** [run]: 2,957 lines of Terluna's code and 1,692 of its tests, `film_optics.py` and the benchmark's 832 lines of the lab's own | Terluna's tests of the ported modules pass here, and Terluna's benchmark, stated as a lab case on its own coefficients, returns the recorded structural product and 24 fixed cases within stated tolerances, each difference with its cause. **Met** [run]: the 95 tests of the five core files pass, and 178 with the support's, the tile's and the dynamics' own, five of which take jplephem, which joined the lab's environment later that day, and pass in both environments; the support and the ten products rebuild Terluna's to the bit in Terluna's library versions, and all 24 cases pass the rules, to the bit in those versions; two faults are logged (C27, C28) | One agent's session; on one thread the port's 178 tests take about 7 s, the film reader's and the benchmark's tests about 3 s, and the benchmark's 24 cases 82–87 s |
-| 2. Generalisation | The environment as a versioned input: massive bodies with their GM, radius and state provider, the star with its extent, flux and spectrum, the array, and the protected target. The gates computed under Terluna's convention, the annulus allowance and the steering reach, are recomputed from each film's coefficients; the supports' inertia is distributed or carries a stated sensitivity; each fault found is logged in the defect log | The Moon's case returns step 1's results where the generalisation changes nothing, and a second environment runs | Of step 1's order, to be estimated once step 1 has shown the interfaces |
-| 3. The climate's coupling | An array design yields the scenario's filter, sunlight scale and infrared glow, so that a changed array marks the climate's runs stale through the lab's keys | A changed array design changes exactly the keys of the runs that read it | Small: one stage's adapter and its tests |
-| 4. The search | The tile's engineering and the algebraic screen, which the cheap checks call, enter first. The handoff's loop and record contract follow, on the CPU (its packages A to D), and the NPU joins as a backend measured on the device (its package F), by the three gains and the four cases of section 2 | Same-seed reproducibility; a search-quality comparison on equal budgets; exported-model parity within declared budgets | About a week of agent work before the device; compute bounded by measured costs |
+| 2. Generalisation | Version the environment, including each body's GM, radius and state provider, the star's extent, flux and spectrum, the array and the protected target. Recompute the annulus allowance and steering reach from each film's coefficients. Distribute the supports' inertia or report the sensitivity. Record faults in the defect log. | Recover step 1 results where the inputs agree, run a second environment and check the [energy limits](#energy-limits-for-the-array) in both. | Of step 1's order, to be estimated once step 1 has shown the interfaces |
+| 3. The climate's coupling | Derive the filter, direct sunlight, reflected radiation, thermal emission and any exhaust contribution for the climate calculation. | Reproduce the energy checks on the actual climate inputs. A changed array design changes exactly the keys of the runs that read it. | Climate adapter and tests, plus any exhaust calculation still to estimate |
+| 4. The search | Start with the tile engineering and algebraic screen. Implement the search and its records on the CPU (packages A to D). Measure the NPU on the device (package F) against the three gains and four cases of section 2. | Reproduce results with the same seed, compare search quality on equal budgets, check exported models within declared tolerances and recover the same decisions on energy limits. | About a week of agent work before the device, with compute bounded by measured costs |
+
+### Energy limits for the array
+
+**Requirement of 19 December 2026.** When evaluating an array, the lab must flag any scenario limit
+exceeded by reflected radiation, thermal glow or exhaust from a design that uses propellant.
+Check their combined effect with transmitted sunlight as well as any limits on individual
+contributions ([project decision](../../PLAN.md#decisions)).
+The Open Moon's scale of 1.00 limits the direct beam. In the [20-year control](open_moon_control_window.md)
+the beam supplied 1,236.12 W/m² perpendicular to the rays and the prescribed infrared from space was
+zero by day and night. A physical array can deliver more energy at that same beam setting.
+
+**Proposed check [prop].** Evaluate each candidate before accepting it in a search and repeat the
+check on the inputs supplied to the climate model. Compare like quantities at the boundary, over the
+area and during the interval named by the scenario. For a global mean, integrate the incident
+flux over the illuminated area and divide by the whole surface area before adding global mean returns.
+Preserve day and night values for separate limits. For a limit on absorbed power, use the absorbed
+share of each flux. Evaluate any temperature target with the climate model.
+
+| Contribution | Quantity to count once |
+|---|---|
+| Direct starlight | Beam transmitted through the filter after dimming |
+| Reflection | Starlight redirected to the world and the world's own reflected light and outgoing infrared returned by the array, recorded separately |
+| Glow | The part of the array's own infrared emission that reaches the world |
+| Propulsion | For a design using propellant, the energy that plume radiation or arriving exhaust delivers to the atmosphere or surface. Exclude escaping exhaust and any emission already in the glow. Track deposited material separately from heat. |
+
+Report the limit, each contribution, the total and any excess in the limit's units. Retain the original
+beam setting. Show how far the total exceeds the full filtered beam on the same basis even if the
+scenario sets no combined limit. Label that comparison as a reference and report breaches of declared
+limits separately. If an applicable contribution is unknown, report the comparison as unresolved
+unless the known contributions already exceed the limit. In that case report the minimum excess. A design using no propellant contributes zero exhaust heat.
+
+**Proposed acceptance cases [prop].** In a synthetic case with an inclusive 100 W/m² limit on mean
+deposited power, 99 W/m² from the beam, 0.4 W/m² from reflections and 0.6 W/m² from glow meet the
+limit exactly. Depositing another 0.2 W/m² from exhaust must flag an excess of 0.2 W/m². Repeat with
+reflection and glow each causing the excess alone, with the array absent, with a missing exhaust estimate
+and with a night limit exceeded while the global mean passes. If a graphics processing unit (GPU) or
+neural processing unit (NPU) accelerates the analysis, check the same cases against the CPU calculation.
+Resolve any disagreement at the limit with the reference calculation before accepting the candidate.
 
 ## 6. The machine for heavy runs
 
@@ -239,6 +281,10 @@ timings, the GCM's twin runs and reruns, and the array's coupled evaluations. Th
   core modules' import lines and the film's and ephemeris's input lists; `research/decisions.md`'s rows on the array
   from 12 October 2026. `glow.md`, `integrated_comparison.md`, `relative_orbits.md` and the remaining records enter
   through the README's account.
+- The 19 December check used Terluna's `glow.md` and `results/glow.json` at `0800daaf` for the
+  original and rolled layouts. For the lab control, the `planet_namelist` and `radmod_namelist` files in
+  the [control archive](open_moon_control_window.md#checks-and-records) matched the input hashes for
+  each of years 130–149.
 - The lab's own records: `lab/design/world_spec.md`, `waterworlds.md` (stage 13) and `regeneration.md` (the glow's
   efficacy); `python/protection/` and `python/shared/` by their listings.
 - The vendor's pages, fetched on 29 November 2026: ryzenai.docs.amd.com/en/latest/linux.html, modelrun.html and

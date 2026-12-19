@@ -20,6 +20,10 @@ waterworlds in steam and in Gaean air, follows in stages 9 to 13 ([waterworlds.m
 place the Moon at 1.0 atm held after the Open Moon, and the Moon at 1.0 atm, Mars at 1 bar and a slowly rotating
 Earth-like planet wait as possible later additions.
 
+When the array is generalised, the [array energy checks](array.md#energy-limits-for-the-array) apply
+to both the design search and the climate inputs. In stage 5 the search for a target climate will
+check the direct sunlight bounds alongside the limits on energy delivered by the array.
+
 | Stage | Product | Acceptance check | State |
 |---|---|---|---|
 | 0. Design | `lab/design/`; seed specifications in `lab/worlds/`, `lab/configs/` and `lab/studies/`; the registry seed | The author has answered the design's open questions and closed it for coding (architecture.md, "Decisions") | Passed on 2026-10-18. The thresholds, the target stage's tolerances and the season window stay proposed values in the data, which later work may change without code; the time-step guard's share became the author's choice in stage 1 |
