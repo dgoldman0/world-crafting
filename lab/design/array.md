@@ -2,8 +2,10 @@
 
 **19 December 2026.** The [step 2 builder and analyser](array_builder.md) accepts multiple
 environments and checks supplied fluxes against scenario limits. The [numerical checks](../validation/array_general.json)
-cover the lunar benchmark and two illustrative flights. Deriving the fluxes for climate runs
-and searching across designs remain steps 3 and 4.
+cover the lunar benchmark and two illustrative flights. Since 21 December a case that describes its whole
+fleet [derives its beam and glow](array_builder.md#the-fleets-beam-and-glow) from the films and orbits. Deriving
+the returned light and infrared, handing the fluxes to climate runs and searching across designs remain
+steps 3 and 4.
 
 The original review of 29 November 2026 used the records available that day. World-crafting is to hold the orbital shield array system
 (the decision of that day, `PLAN.md` on main), and this study reviews a handoff that proposes an NPU-assisted search

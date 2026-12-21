@@ -13,7 +13,9 @@ The [step 2 builder](../lab/design/array_builder.md) shares the structural produ
 benchmark and adds a configurable environment, a comparison of the inertia tensors, a
 prescribed roll calculation and checks on supplied energy budgets. The
 [numerical record](../lab/validation/array_general.json) separates these estimates from
-the propagated trajectories.
+the propagated trajectories. Since 21 December 2026 a case can describe its whole fleet, and
+[orbit averages of its rings](../lab/worldlab/array_rings.py) then give the beam and the tiles' heat on the world
+([record](../lab/validation/array_fleet.json)).
 
 ## What the core computes
 

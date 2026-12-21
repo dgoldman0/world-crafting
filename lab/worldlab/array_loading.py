@@ -8,6 +8,26 @@ from shared.constants import SPEED_OF_LIGHT
 from .array_energy import fields, number
 
 
+def _fade(distance, ramp):
+    return .5 - .5*np.cos(np.pi*np.clip(distance/ramp, 0., 1.))
+
+
+def _roll(u, roll, service, ramp):
+    """The roll at each angle from the sunward crossing, all in radians: none within the service arc or at the
+    nodes, opposite signs on the day and night arcs, cosine ramps between."""
+    a = np.abs(u)
+    return roll*(_fade(a-np.pi/2, ramp) - _fade(a-service, ramp)*_fade(np.pi/2-a, ramp))
+
+
+def roll_law(u, roll_deg, service_half_angle_deg, ramp_deg):
+    """The checked roll law, its settings in degrees (`_roll`)."""
+    roll, service, ramp = (math.radians(number(v, k)) for k, v in
+                           dict(roll_deg=roll_deg, service_half_angle_deg=service_half_angle_deg, ramp_deg=ramp_deg).items())
+    if roll > math.pi/2 or ramp <= 0 or service+2*ramp > math.pi/2:
+        raise ValueError('roll angle or service ramp outside the orbit\'s geometry')
+    return _roll(u, roll, service, ramp)
+
+
 def _orbit(film, roll, service, ramp, samples, *, steering):
     """Mean eccentricity drive and plane rotation, in units of pressure/(loading*speed).
 
@@ -16,15 +36,10 @@ def _orbit(film, roll, service, ramp, samples, *, steering):
     on the day and night arcs. The steering test rolls on the outgoing half.
     """
     u = ((np.arange(samples) + .5) / samples * 2 - 1) * np.pi
-    a = np.abs(u)
     c, s = np.cos(u), np.sin(u)
-
-    def fade(distance):
-        return .5 - .5*np.cos(np.pi*np.clip(distance/ramp, 0., 1.))
-
-    chi = roll*(fade(a-np.pi/2) - fade(a-service)*fade(np.pi/2-a))
+    chi = _roll(u, roll, service, ramp)
     if steering:
-        chi *= (u > 0)*fade(np.pi-a)
+        chi *= (u > 0)*_fade(np.pi-np.abs(u), ramp)
     nx = c*np.cos(chi)
     absorbed = film.absorptance*np.abs(nx)
     reflected = 2*film.reflectance*np.abs(nx)*nx

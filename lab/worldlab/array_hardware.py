@@ -46,6 +46,7 @@ def _film(spec, spectrum):
 @dataclass
 class Tile:
     film: films.FilmOptics
+    undimmed: films.FilmOptics
     product: dict
     body: Body
     summary: dict
@@ -62,7 +63,8 @@ def build_tile(spec, supports, spectrum):
     if name not in supports:
         raise ValueError(f'unknown support {name}')
     support = supports[name]
-    film, mass = _film(spec['film'], spectrum)
+    undimmed, mass = _film(spec['film'], spectrum)
+    film = undimmed
     if 'dimmer' in spec:
         dimmer = spec['dimmer']
         fields(dimmer, ('share', 'form'))
@@ -108,7 +110,7 @@ def build_tile(spec, supports, spectrum):
                    geometry_area_error=meta['area_relative_error'], inertia=sensitivity,
                    structural_sha256=product['model_sha256'], input_hashes=hashes,
                    retained_modes=body.k, unresolved=meta['unresolved'])
-    return Tile(film, product, body, summary)
+    return Tile(film, undimmed, product, body, summary)
 
 
 def build_types(array, spectrum):

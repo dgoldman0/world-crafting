@@ -23,8 +23,9 @@ Earth-like planet wait as possible later additions.
 The [orbital array builder](array_builder.md) sizes flexible tiles, compares sail loading and
 steering, checks supplied energy budgets and samples receiver coverage in two example systems.
 The [array energy checks](array.md#energy-limits-for-the-array) apply to both the future design
-search and the climate inputs. Deriving the delivered fluxes from each design remains step 3
-of the array programme. In stage 5 the search for a target climate will check the direct
+search and the climate inputs. The beam and the tiles' glow follow from the films and orbits
+where a case describes its fleet. Deriving the light and infrared the films return remains step 3 of the array
+programme. In stage 5 the search for a target climate will check the direct
 sunlight bounds alongside the limits on energy delivered by the array.
 
 | Stage | Product | Acceptance check | State |

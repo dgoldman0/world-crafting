@@ -1,0 +1,265 @@
+{
+ "schema": "worldlab.validation/0",
+ "date": "2026-12-21",
+ "check": "Beam and glow of a whole array from its films and orbits",
+ "evidence": "A calculation compared with another calculation. The light shares are fitted to the heat each half of the orbit absorbs in Terluna, so the comparison tests where the heat lands. No measurement enters.",
+ "source": {
+  "revision": "784a164e",
+  "files": {
+   "research/studies/solar_shield_array/results/glow.json": "ad1f44be15dd5afe64576b8b062b26dfef085a9a9947080d15a185625903bec1",
+   "research/studies/solar_shield_array/results/ring_layout.json": "456338e771bbc4aa384b70a0cffda0ed8f62ec5737eea53e264e7f4e9acab4d6",
+   "research/studies/solar_shield_array/results/ring_layout_rolled.json": "b26d63ed1f4fb1462188a7224b01fc8dd2456fb08be1d39e711c540dd6cafd4e"
+  },
+  "reduction": "1,859 rings in four groups by height: the window rings and three equal bands of annulus rings, each with its mean radius, eccentricity and absolute tilt, half its rings leaning to either side of the star; 15,153 tiles of 100 km2 a ring"
+ },
+ "grid": {
+  "steps": 360,
+  "zenith": 16,
+  "azimuth": 48
+ },
+ "fine_grid": {
+  "steps": 720,
+  "zenith": 24,
+  "azimuth": 96
+ },
+ "cases": {
+  "as_built": {
+   "roll_deg": 0.0,
+   "light_share": {
+    "sunward": 0.852,
+    "far": 0.818
+   },
+   "inward_share": 0.571,
+   "groups": [
+    {
+     "rings": 483,
+     "sunward_radius_km": 19653,
+     "eccentricity": 0.1086,
+     "star_elevation_deg": [
+      3.27,
+      -3.27
+     ]
+    },
+    {
+     "rings": 458,
+     "sunward_radius_km": 19933,
+     "eccentricity": 0.1156,
+     "star_elevation_deg": [
+      9.54,
+      -9.54
+     ]
+    },
+    {
+     "rings": 458,
+     "sunward_radius_km": 20528,
+     "eccentricity": 0.127,
+     "star_elevation_deg": [
+      15.33,
+      -15.33
+     ]
+    },
+    {
+     "rings": 460,
+     "sunward_radius_km": 21078,
+     "eccentricity": 0.1456,
+     "star_elevation_deg": [
+      21.02,
+      -21.02
+     ]
+    }
+   ],
+   "lab": {
+    "absorbed_PW": 67.739,
+    "glow_w_m2": {
+     "global": 9.4297,
+     "day": 9.6997,
+     "night": 9.1597
+    }
+   },
+   "terluna": {
+    "absorbed_PW": 67.6604,
+    "glow_w_m2": {
+     "global": 9.37305,
+     "day": 9.70711,
+     "night": 9.03898
+    }
+   },
+   "unshaded": {
+    "absorbed_PW": 80.788,
+    "glow_w_m2": {
+     "global": 11.2894,
+     "day": 11.4275,
+     "night": 11.1513
+    }
+   },
+   "fine_grid": {
+    "absorbed_PW": 67.658,
+    "glow_w_m2": {
+     "global": 9.4149,
+     "day": 9.7004,
+     "night": 9.1295
+    }
+   }
+  },
+  "rolled": {
+   "roll_deg": 80.0,
+   "light_share": {
+    "sunward": 0.898,
+    "far": 0.434
+   },
+   "inward_share": 0.571,
+   "groups": [
+    {
+     "rings": 483,
+     "sunward_radius_km": 19275,
+     "eccentricity": 0.0544,
+     "star_elevation_deg": [
+      3.33,
+      -3.33
+     ]
+    },
+    {
+     "rings": 458,
+     "sunward_radius_km": 19554,
+     "eccentricity": 0.0585,
+     "star_elevation_deg": [
+      9.73,
+      -9.73
+     ]
+    },
+    {
+     "rings": 458,
+     "sunward_radius_km": 20108,
+     "eccentricity": 0.0659,
+     "star_elevation_deg": [
+      15.66,
+      -15.66
+     ]
+    },
+    {
+     "rings": 460,
+     "sunward_radius_km": 20623,
+     "eccentricity": 0.0806,
+     "star_elevation_deg": [
+      21.51,
+      -21.51
+     ]
+    }
+   ],
+   "lab": {
+    "absorbed_PW": 38.363,
+    "glow_w_m2": {
+     "global": 3.6404,
+     "day": 6.5435,
+     "night": 0.7373
+    }
+   },
+   "terluna": {
+    "absorbed_PW": 38.3714,
+    "glow_w_m2": {
+     "global": 3.59739,
+     "day": 6.71649,
+     "night": 0.478301
+    }
+   },
+   "unshaded": {
+    "absorbed_PW": 48.862,
+    "glow_w_m2": {
+     "global": 4.3065,
+     "day": 7.4094,
+     "night": 1.2036
+    }
+   },
+   "fine_grid": {
+    "absorbed_PW": 38.37,
+    "glow_w_m2": {
+     "global": 3.6405,
+     "day": 6.5435,
+     "night": 0.7375
+    }
+   }
+  }
+ },
+ "open_moon_fleet": {
+  "input_sha256": "702baddc81e8b93931c91b4a6253d38cd05e6ee9cdeb774ac0f20b640a452eaf",
+  "full_beam_normal_w_m2": 1236.1290371562063,
+  "beam_scale": 0.95,
+  "glow_w_m2": {
+   "global": 3.145170138354469,
+   "day": 5.653285565816769,
+   "night": 0.6370547108921696
+  },
+  "total": {
+   "film_area_m2": 2440600224840129.5,
+   "mass_kg": 87083930712733.11,
+   "absorbed_w": 3.314433952979581e+16,
+   "day_w": 107221141461026.69,
+   "night_w": 12082484155408.871
+  },
+  "budgets": [
+   {
+    "area": "global",
+    "basis": "deposited",
+    "terms_w_m2": {
+     "beam": 211.3780653537113,
+     "redirected_starlight": null,
+     "returned_sunlight": 0.439,
+     "returned_infrared": 1.747,
+     "glow": 3.145170138354469,
+     "exhaust": 0.0
+    },
+    "minimum_total_w_m2": 216.70923549206574,
+    "full_beam_w_m2": 222.50322668811714,
+    "missing": [
+     "redirected_starlight"
+    ]
+   },
+   {
+    "area": "day",
+    "basis": "deposited",
+    "terms_w_m2": {
+     "beam": 422.7561307074226,
+     "redirected_starlight": null,
+     "returned_sunlight": 0.865,
+     "returned_infrared": 3.455,
+     "glow": 5.653285565816769,
+     "exhaust": 0.0
+    },
+    "minimum_total_w_m2": 432.72941627323934,
+    "full_beam_w_m2": 445.0064533762343,
+    "missing": [
+     "redirected_starlight"
+    ]
+   },
+   {
+    "area": "night",
+    "basis": "deposited",
+    "terms_w_m2": {
+     "beam": 0.0,
+     "redirected_starlight": null,
+     "returned_sunlight": 0.013,
+     "returned_infrared": 0.038,
+     "glow": 0.6370547108921696,
+     "exhaust": 0.0
+    },
+    "minimum_total_w_m2": 0.6880547108921696,
+    "full_beam_w_m2": 0.0,
+    "missing": [
+     "redirected_starlight"
+    ]
+   }
+  ]
+ },
+ "code_sha256": {
+  "lab/worldlab/array.py": "f09957c6ea6f67ae29fa5fd38d5ca971ec53035eeb0d4ec9a9c8b9efd5533a1e",
+  "lab/worldlab/array_energy.py": "ccc7b8e5fc3cef278a324aaf88f249552560865d97b1763cccb7a82e21d988c6",
+  "lab/worldlab/array_hardware.py": "88690f079b07768f042fed825785e7e4ac2f7ddd1e95adeda4dfa87b1e6f871a",
+  "lab/worldlab/array_loading.py": "e0d356f55610e7bb9e79c66894d85103bd5fa1db41f5fc6d103879b43f45ab10",
+  "lab/worldlab/array_rings.py": "48fca95db98d8e7051c5a723ac39f4cbc2e0343ba1ecdeeac87573f7f95d4520"
+ },
+ "versions": {
+  "python": "3.13.7",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1"
+ }
+}

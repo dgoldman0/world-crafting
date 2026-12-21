@@ -24,13 +24,14 @@ from .array_energy import check_energy, fields, number
 from .array_environment import Environment, label, vector
 from .array_hardware import build_types, members
 from .array_loading import loading_screen
+from .array_rings import fleet_heat, tie_budget
 from .array_structure import _plain, digest
 
 
 def _producers():
     root = Path(__file__).resolve().parents[2]
     names = ['lab/worldlab/array' + suffix + '.py' for suffix in
-             ('', '_energy', '_environment', '_loading', '_structure', '_hardware')]
+             ('', '_energy', '_environment', '_loading', '_rings', '_structure', '_hardware')]
     names += ['python/engineering/array_' + name + '.py' for name in ('flexible', 'support', 'tile')]
     names += ['python/protection/dynamics/' + name + '.py' for name in
               ('ephemeris', 'flexible_environment', 'flexible_fleet', 'flexible_optics')]
@@ -121,7 +122,7 @@ class BuiltArray:
 @contextmanager
 def build(spec, *, max_members=32):
     """Keep any pinned ephemeris open while the caller examines or flies the array."""
-    fields(spec, ('schema', 'id', 'environment', 'target', 'array', 'numerics', 'energy'))
+    fields(spec, ('schema', 'id', 'environment', 'target', 'array', 'numerics', 'energy'), ('fleet',))
     spec = deepcopy(spec)
     if spec['schema'] != 'worldlab.orbital-array/1':
         raise ValueError('unsupported array schema')
@@ -131,7 +132,7 @@ def build(spec, *, max_members=32):
     for key in ('duration_s', 'output_step_s', 'max_step_s', 'rtol', 'atol'):
         number(settings[key], key, positive=True)
     receivers = _receivers(spec['target'])
-    energy = check_energy(spec['energy'])
+    declared = check_energy(spec['energy']) if 'fleet' not in spec else None
     array, world = spec['array'], spec['environment']
     if not isinstance(world, dict) or not isinstance(world.get('bodies'), dict):
         raise ValueError('environment needs a bodies mapping')
@@ -146,6 +147,9 @@ def build(spec, *, max_members=32):
         initial_flux = env.at(0.)['irradiance_w_m2']
         env.at(env.duration)
         types = build_types(array, env.spectrum)
+        fleet_report = (fleet_heat(spec['fleet'], types, initial_flux, env.radii[env.origin])
+                        if 'fleet' in spec else None)
+        energy = declared or check_energy(tie_budget(spec['energy'], fleet_report))
         ids, bodies, states, requests = zip(*members(array['groups'], types, env, max_members))
         fleet = Fleet(bodies, controller=lambda t, i, state: requests[i], **env.fleet_options())
         y0 = fleet.initial_state(states)
@@ -157,7 +161,10 @@ def build(spec, *, max_members=32):
                       key=canonical_hash(inputs), members=list(ids),
                       tiles={k: v.summary for k, v in types.items()},
                       fleet_mass_kg=sum(b.mass_kg for b in bodies), energy=energy,
-                      energy_source='Declared scenario fluxes reduced to each comparison basis',
+                      energy_source=('Beam and glow agree with the fleet of tiles, other returns as declared'
+                                     if fleet_report else
+                                     'Declared scenario fluxes, unchecked against the tiles'),
+                      fleet=fleet_report,
                       flight=None)
         if 'loading' in array:
             if array['loading']['radius_m'] <= env.radii[env.origin]:
@@ -192,9 +199,13 @@ def main(argv=None):
                 output.write(text + '\n')
         else:
             print(text)
-        if result['flight'] and not result['flight']['completed']:
+        flight = result['flight']
+        if flight and not flight['completed']:
             return 3
-        return 1 if result['energy']['status'] in ('exceeded', 'unresolved') else 0
+        verdicts = [result['energy']['status']]
+        if flight:
+            verdicts += [flight['transmission_status'], flight['clearance']]
+        return 1 if {'exceeded', 'unresolved'} & set(verdicts) else 0
     except (ValueError, TypeError, KeyError, OSError, ArithmeticError) as e:
         p.error(str(e))
 

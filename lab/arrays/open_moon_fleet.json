@@ -1,0 +1,359 @@
+{
+  "schema": "worldlab.orbital-array/1",
+  "id": "open-moon-rolled-fleet-beam-and-glow",
+  "environment": {
+    "schema": "worldlab.array-environment/1",
+    "frame": "illustrative nonrotating axes",
+    "epoch_tdb": "2026-10-04",
+    "origin": "moon",
+    "bodies": {
+      "moon": {
+        "gm_m3_s2": 4902800118000,
+        "radius_m": 1737400,
+        "state": {
+          "fixed_m": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "earth": {
+        "gm_m3_s2": 398600441800000,
+        "radius_m": 6371000,
+        "state": {
+          "fixed_m": [
+            0,
+            384400000,
+            0
+          ]
+        }
+      },
+      "sun": {
+        "gm_m3_s2": 132712440041279420000,
+        "radius_m": 695700000,
+        "state": {
+          "fixed_m": [
+            149597870700,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "star": {
+      "body": "sun",
+      "spectrum": "annulus_film.json",
+      "reference_distance_m": 149597870700,
+      "irradiance_w_m2": 1361
+    },
+    "perturbers": [
+      "earth",
+      "sun"
+    ],
+    "occluders": [
+      "moon",
+      "earth"
+    ]
+  },
+  "target": {
+    "radius_m": 6949600,
+    "receivers_m": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1800,
+        0
+      ],
+      [
+        0,
+        0,
+        12000
+      ]
+    ],
+    "max_transmission": 0.95,
+    "min_clearance_m": 150
+  },
+  "array": {
+    "supports": {
+      "loaded_10000_0.05_0.01": {
+        "side_m": 10000,
+        "tension_N_m": 5.035378738919914,
+        "edge_retreat_m": 500,
+        "compression": {
+          "density_kg_m3": 1666,
+          "youngs_modulus_Pa": 274000000000,
+          "admissible_stress_Pa": 445000000
+        },
+        "cable": {
+          "density_kg_m3": 1440,
+          "youngs_modulus_Pa": 112400000000,
+          "admissible_stress_Pa": 750000000
+        },
+        "boom_depth_m": 100,
+        "bay_m": 50,
+        "chord_radius_m": 2,
+        "hub_side_m": 1000,
+        "allowable_anchor_retreat_m": 5,
+        "allowable_lateral_deflection_m": 5,
+        "membrane_normal_pressure_Pa": 3.4174353262307895e-06,
+        "structural_acceleration_m_s2": 0.00016055287531742215,
+        "tip_transverse_force_N": 0,
+        "tip_moment_N_m": 0
+      }
+    },
+    "tiles": {
+      "window": {
+        "support": "loaded_10000_0.05_0.01",
+        "hub_equipment_kg": 5000,
+        "mesh_divisions": 8,
+        "retained_modes": 6,
+        "film": {
+          "catalogue": "window"
+        },
+        "dimmer": {
+          "share": 0.05,
+          "form": "reflected"
+        },
+        "substrate_kg_m2": 0.001,
+        "trim_hardware_kg_m2": 0.0005
+      },
+      "annulus": {
+        "support": "loaded_10000_0.05_0.01",
+        "hub_equipment_kg": 5000,
+        "mesh_divisions": 8,
+        "retained_modes": 6,
+        "film": {
+          "catalogue": "annulus",
+          "titania_um": 0.1,
+          "silica_um": 4,
+          "coated": true
+        },
+        "substrate_kg_m2": 0.001,
+        "trim_hardware_kg_m2": 0.0005
+      }
+    },
+    "groups": [
+      {
+        "id": "centre",
+        "tile": "window",
+        "ring": {
+          "radius_m": 20000000,
+          "node_deg": 0,
+          "inclination_deg": 0,
+          "phase_deg": 0,
+          "spacing_deg": 0,
+          "shingle_deg": 1.5,
+          "roll_deg": 0
+        }
+      }
+    ]
+  },
+  "numerics": {
+    "duration_s": 2,
+    "output_step_s": 1,
+    "max_step_s": 1,
+    "source_rings": 1,
+    "rtol": 2e-08,
+    "atol": 1e-09
+  },
+  "energy": {
+    "beam_scale": "from-array",
+    "beam_bounds": [
+      0.8,
+      1
+    ],
+    "uses_propellant": false,
+    "budgets": [
+      {
+        "boundary": "air and surface together",
+        "area": "global",
+        "interval": "one orbit",
+        "basis": "deposited",
+        "full_beam_w_m2": "from-array",
+        "returns_w_m2": {
+          "glow": "from-array",
+          "returned_infrared": 1.747,
+          "returned_sunlight": 0.439,
+          "redirected_starlight": null
+        },
+        "limits_w_m2": {}
+      },
+      {
+        "boundary": "air and surface together",
+        "area": "day",
+        "interval": "one orbit",
+        "basis": "deposited",
+        "full_beam_w_m2": "from-array",
+        "returns_w_m2": {
+          "glow": "from-array",
+          "returned_infrared": 3.455,
+          "returned_sunlight": 0.865,
+          "redirected_starlight": null
+        },
+        "limits_w_m2": {}
+      },
+      {
+        "boundary": "air and surface together",
+        "area": "night",
+        "interval": "one orbit",
+        "basis": "deposited",
+        "full_beam_w_m2": "from-array",
+        "returns_w_m2": {
+          "glow": "from-array",
+          "returned_infrared": 0.038,
+          "returned_sunlight": 0.013,
+          "redirected_starlight": null
+        },
+        "limits_w_m2": {}
+      }
+    ]
+  },
+  "fleet": {
+    "filter": "window",
+    "world_absorbs": {
+      "starlight": 0.72,
+      "infrared": 1.0
+    },
+    "agreement": {
+      "beam": 0.001,
+      "global": 0.05,
+      "day": 0.1,
+      "night": 0.6
+    },
+    "rings": [
+      {
+        "tile": "window",
+        "count": 3667026,
+        "sunward_radius_m": 19275000,
+        "eccentricity": 0.0544,
+        "star_elevation_deg": 3.33,
+        "roll_deg": 80,
+        "service_half_angle_deg": 25,
+        "ramp_deg": 30,
+        "light_share": {
+          "sunward": 0.898,
+          "far": 0.434
+        },
+        "inward_share": 0.571,
+        "source": "Terluna 784a164e: ring_layout_rolled.json (sha256 b26d63ed), flown matched rings averaged over the group; light shares from glow.json (ad1f44be): absorbed power by half over the unshaded sum"
+      },
+      {
+        "tile": "window",
+        "count": 3651873,
+        "sunward_radius_m": 19275000,
+        "eccentricity": 0.0544,
+        "star_elevation_deg": -3.33,
+        "roll_deg": 80,
+        "service_half_angle_deg": 25,
+        "ramp_deg": 30,
+        "light_share": {
+          "sunward": 0.898,
+          "far": 0.434
+        },
+        "inward_share": 0.571,
+        "source": "Terluna 784a164e: ring_layout_rolled.json (sha256 b26d63ed), flown matched rings averaged over the group; light shares from glow.json (ad1f44be): absorbed power by half over the unshaded sum"
+      },
+      {
+        "tile": "annulus",
+        "count": 3470037,
+        "sunward_radius_m": 19554000,
+        "eccentricity": 0.0585,
+        "star_elevation_deg": 9.73,
+        "roll_deg": 80,
+        "service_half_angle_deg": 25,
+        "ramp_deg": 30,
+        "light_share": {
+          "sunward": 0.898,
+          "far": 0.434
+        },
+        "inward_share": 0.571,
+        "source": "Terluna 784a164e: ring_layout_rolled.json (sha256 b26d63ed), flown matched rings averaged over the group; light shares from glow.json (ad1f44be): absorbed power by half over the unshaded sum"
+      },
+      {
+        "tile": "annulus",
+        "count": 3470037,
+        "sunward_radius_m": 19554000,
+        "eccentricity": 0.0585,
+        "star_elevation_deg": -9.73,
+        "roll_deg": 80,
+        "service_half_angle_deg": 25,
+        "ramp_deg": 30,
+        "light_share": {
+          "sunward": 0.898,
+          "far": 0.434
+        },
+        "inward_share": 0.571,
+        "source": "Terluna 784a164e: ring_layout_rolled.json (sha256 b26d63ed), flown matched rings averaged over the group; light shares from glow.json (ad1f44be): absorbed power by half over the unshaded sum"
+      },
+      {
+        "tile": "annulus",
+        "count": 3470037,
+        "sunward_radius_m": 20108000,
+        "eccentricity": 0.0659,
+        "star_elevation_deg": 15.66,
+        "roll_deg": 80,
+        "service_half_angle_deg": 25,
+        "ramp_deg": 30,
+        "light_share": {
+          "sunward": 0.898,
+          "far": 0.434
+        },
+        "inward_share": 0.571,
+        "source": "Terluna 784a164e: ring_layout_rolled.json (sha256 b26d63ed), flown matched rings averaged over the group; light shares from glow.json (ad1f44be): absorbed power by half over the unshaded sum"
+      },
+      {
+        "tile": "annulus",
+        "count": 3470037,
+        "sunward_radius_m": 20108000,
+        "eccentricity": 0.0659,
+        "star_elevation_deg": -15.66,
+        "roll_deg": 80,
+        "service_half_angle_deg": 25,
+        "ramp_deg": 30,
+        "light_share": {
+          "sunward": 0.898,
+          "far": 0.434
+        },
+        "inward_share": 0.571,
+        "source": "Terluna 784a164e: ring_layout_rolled.json (sha256 b26d63ed), flown matched rings averaged over the group; light shares from glow.json (ad1f44be): absorbed power by half over the unshaded sum"
+      },
+      {
+        "tile": "annulus",
+        "count": 3485190,
+        "sunward_radius_m": 20623000,
+        "eccentricity": 0.0806,
+        "star_elevation_deg": 21.51,
+        "roll_deg": 80,
+        "service_half_angle_deg": 25,
+        "ramp_deg": 30,
+        "light_share": {
+          "sunward": 0.898,
+          "far": 0.434
+        },
+        "inward_share": 0.571,
+        "source": "Terluna 784a164e: ring_layout_rolled.json (sha256 b26d63ed), flown matched rings averaged over the group; light shares from glow.json (ad1f44be): absorbed power by half over the unshaded sum"
+      },
+      {
+        "tile": "annulus",
+        "count": 3485190,
+        "sunward_radius_m": 20623000,
+        "eccentricity": 0.0806,
+        "star_elevation_deg": -21.51,
+        "roll_deg": 80,
+        "service_half_angle_deg": 25,
+        "ramp_deg": 30,
+        "light_share": {
+          "sunward": 0.898,
+          "far": 0.434
+        },
+        "inward_share": 0.571,
+        "source": "Terluna 784a164e: ring_layout_rolled.json (sha256 b26d63ed), flown matched rings averaged over the group; light shares from glow.json (ad1f44be): absorbed power by half over the unshaded sum"
+      }
+    ]
+  }
+}

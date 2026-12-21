@@ -1,13 +1,14 @@
 # Building and analysing an orbital array
 
-19 December 2026 · [Array programme](array.md) · [Limits of the flexible model](../../notes/array.md)
+19 December 2026, extended 21 December 2026 · [Array programme](array.md) · [Limits of the flexible model](../../notes/array.md)
 
 The [builder](../worldlab/array.py) turns a versioned scenario into individual flexible tiles in a
 shared gravitational and optical environment. A calculation can stop after sizing the hardware
 and checking the energy budgets, or it can propagate the tiles and sample the light at specified
 receivers. The examples exercise these calculations on small parts of hypothetical arrays.
-Their heat budgets are test inputs. The physical heat delivered by a fleet still needs the climate
-calculation in step 3.
+Their heat budgets are test inputs. A scenario that describes its [whole fleet](#the-fleets-beam-and-glow)
+takes the beam and the tiles' heat from its films and orbits. The sunlight and infrared that the films
+return still need the calculation in step 3.
 
 ## Running a case
 
@@ -18,24 +19,27 @@ export OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python
 python -m worldlab.array lab/arrays/open_moon.json --build-only --out sizing.json
 python -m worldlab.array lab/arrays/open_moon.json --out lunar-flight.json
 python -m worldlab.array lab/arrays/second_moon.json --out second-flight.json
+python -m worldlab.array lab/arrays/open_moon_fleet.json --build-only --out fleet.json
 ```
 
 The first two commands use the [three-tile lunar case](../arrays/open_moon.json).
 The [second environment](../arrays/second_moon.json) includes a nearby planet, a moving companion
 and a star illuminating different films. Its night budget deliberately exceeds the limit.
+The [fleet case](../arrays/open_moon_fleet.json) describes all 28 million tiles of the Open Moon's
+array in four groups of rings, each split between the two sides its orbits lean to.
 Omitting `--out` writes the report to standard output. The command protects existing output files.
 The default limit of 32 members bounds the size of a local example. Set `--max-members` explicitly
 for a larger calculation. Ray tracing and pairwise clearance checks become expensive as the fleet grows.
 
 | Exit | Interpretation |
 |---|---|
-| 0 | Calculation completed with the declared energy limits met or with reference comparisons alone |
-| 1 | An energy limit was exceeded or its check remains unresolved |
+| 0 | Calculation completed with every declared limit met or with reference comparisons alone |
+| 1 | An energy limit, the transmission limit at a receiver or the clearance was exceeded or remains unresolved |
 | 2 | Invalid case, unavailable input or output error |
 | 3 | The numerical flight stopped early. Inspect the reason, last time and available samples |
 
-Inspect `energy`, `loading` and `flight` separately. A successful calculation can find a gap in
-coverage. Each report records its scenario, the identities of the code, structural models and
+Inspect `energy`, `fleet`, `loading` and `flight` separately. The two flight examples leave a
+receiver uncovered and so return 1. Each report records its scenario, the identities of the code, structural models and
 inputs, and the numerical library versions. The Python interface exposes the same calculations
 through `with build(scenario) as case`, where `case.report` contains the sizing results,
 `case.types` exposes the structural products and `case.analyse()` returns the flight report.
@@ -54,6 +58,7 @@ The frame and epoch apply to the entire environment.
 | `target` | Supply the protected radius in metres and positions of receiver probes in the origin-centred frame. The probes sample a volume, so the reference body itself is omitted from their eclipse check. Set a maximum broadband transmission fraction and a minimum clearance in metres. |
 | `numerics` | Supply the duration, output spacing bound and maximum integration step in seconds, solver tolerances and number of source rings. Zero, one and two rings give one, seven and nineteen source directions respectively. |
 | `array` | Name the support designs and tile types, assign members to groups and optionally compare window and annulus loading. |
+| `fleet` | Optional. Name the tile whose film filters the world's light, the share of starlight and infrared the world absorbs, the ring populations and how closely declared terms have to agree with the derived ones. |
 | `energy` | Specify the beam setting, optional bounds, use of propellant and comparable flux estimates for the candidate at that setting. |
 
 In an illustrative nonrotating frame, each `state` supplies either `fixed_m` or
@@ -90,6 +95,59 @@ Finite trim uses `trim_fraction` and `trim_max_reflectivity`. Each of the three 
 a rotor inertia, torque limit and momentum capacity. The flight records residual forces and
 torques, wheel utilisation and the stopping time at a known validity limit. The separate
 loading comparison prescribes its own roll histories.
+
+### The fleet's beam and glow
+
+The optional `fleet` section describes the whole array as groups of rings
+([`array_rings.py`](../worldlab/array_rings.py)). Each group names a tile type and its `count`, the
+radius where the ring crosses the star's side, the eccentricity, the star's elevation above the orbit
+plane and the roll law of the loading comparison. The near point lies on the far side from the star.
+`light_share` gives the share of sunlight left by the tiles ahead, on the sunward and the far half
+of the orbit, and `inward_share` the part of the absorbed heat that leaves from the face toward the
+world. With both light shares at 1 the glow is an upper estimate for that `inward_share`.
+
+From these the builder derives two terms of the energy budget.
+
+* **Beam.** The star's irradiance times the transmittance of the filter's film before dimming gives
+  the full beam. The dimmer's share gives the beam setting. Over the whole surface the beam averages a
+  quarter of its value perpendicular to the rays, and over the day side a half.
+* **Glow.** At each step in time round the orbit the tiles absorb their film's share of the light
+  crossing them and emit it at once from both faces. Integrating over the part of the world each face
+  sees gives the heat on the day side and the night side. Tiles in the world's shadow absorb none.
+
+At least one group carries the filter tile. Beside a fleet, each budget's `area` is `global`, `day` or `night`. Write `from-array` for the beam
+setting, the full beam or the glow to take the derived value. A number is compared with the derived
+one, and the case is refused when they differ by more than the fleet's `agreement`, which states one
+share for the beam and one for the glow of each area. The remaining returns stay as declared.
+Without a fleet the report states that the budget is unchecked against the tiles.
+
+The model was compared with Terluna's fleet (`results/glow.json` at `784a164e`), each layout reduced to
+four groups of rings with half of each group leaning to either side of the star
+([record](../validation/array_fleet.json)). The light shares are fitted to the heat each half of the orbit
+absorbs there, so the comparison tests where the heat lands.
+
+| Glow on the Moon, W/m² | As built: lab | Terluna | Rolled 80°: lab | Terluna |
+|---|---:|---:|---:|---:|
+| Whole surface | 9.43 | 9.37 | 3.64 | 3.60 |
+| Day side | 9.70 | 9.71 | 6.54 | 6.72 |
+| Night side | 9.16 | 9.04 | 0.74 | 0.48 |
+
+The whole surface and the day side agree within 3%. The rolled fleet's night side comes out 54% too
+high, about 0.26 W/m². Two simplifications raise it. One `inward_share` serves every tile, while rolled
+tiles send a smaller part of their heat inward toward the world; placing Terluna's own absorbed heat with
+the fixed share accounts for about 0.10 W/m². One light share serves each half of the orbit, while light
+reaching the tiles near the nodes crosses the films ahead at grazing angles, where they pass much less.
+The film tables hold values at normal incidence alone.
+
+The lean of the orbits matters once the tiles roll. One direction of roll turns the tiles toward the
+sunlight on rings leaning one way and away from it on the others, so a fleet that leans both ways needs a
+group for each.
+
+For the Open Moon's rolled fleet on the tile built here, whose membrane covers 86.6 km² of its 100 km²
+square, the films absorb 33 PW and the glow averages 3.1 W/m² (5.7 by day and 0.6 by night). With the
+5% dimmer, 72% of sunlight absorbed and Terluna's estimates of the light and infrared returned by the
+films, the known terms sum to 216.7 W/m² over the whole surface, against 222.5 W/m² for the full
+filtered beam alone. Starlight redirected by the films is unknown, so the total stays unresolved.
 
 ### What the estimates measure
 
