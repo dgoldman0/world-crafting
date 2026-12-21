@@ -1857,6 +1857,11 @@ ExoPlaSim's output and five open entries to the defect log on the lab's branch (
   the device at the end of the line (29 November 2026). The estimate that a small ranking model's inference takes a
   vanishing share of a campaign rests on Terluna's archived timings from another machine, and the NPU's usefulness
   stays an open question until the device is measured (the author's reservation of the same day).
+- A commit runs the tests of the code it changes and of the code that uses it. The full `make check` runs before a
+  commit to the model patches, the build code, the shared constants or the world description, and once before a
+  branch joins main (21 December 2026; `AGENTS.md`, "Software work"). The full suite takes 12 to 14 minutes on the
+  compute machine, and a typical change leaves most of the tested code alone. A fault carried between distant parts
+  can then surface as late as the check before main.
 
 ## Each fix: general or the Moon's
 
