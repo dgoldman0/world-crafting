@@ -221,8 +221,12 @@ Code, patches and tools follow a conventional software workflow, in small tested
   `paper/conclusion-development` and the lab's on `lab`; a separate line of work takes a separate branch, in a
   directory of its own ("Branches and integration", below). Each change is a commit or a short series of them,
   committed once it passes.
-- **Tests with the code.** A change adds or updates the tests that pin its behaviour, and `make check`
-  passes before it is committed; a bug fix starts from a failing test.
+- **Tests with the code.** A change adds or updates the tests that pin its behaviour, and a bug fix starts from a
+  failing test. Before each commit, the tests of the changed code and of the code that uses it pass, and the commit
+  message says which ran. The full `make check` passes before a commit that touches the model patches, the build
+  code, the shared constants (`python/shared/`) or the world description (`lab/worldlab/spec.py`,
+  `lab/worldlab/derive.py`, `lab/configs/`, `lab/worlds/`), on which many parts depend, and once before a branch
+  joins main.
 - **Review of the change.** A change of more than a few lines gets one code review of its diff, by the
   author or a fresh reviewer agent. Its fixes land in the same change, and the change's commit message
   records the review.
@@ -254,4 +258,4 @@ integration branch between rounds.
 ## Checks
 
 `make check` runs the Python tests and the patch checks (each patch series applies cleanly to its
-pinned upstream source). The paper builds with `make paper`.
+pinned upstream source). "Software work" above says when it runs in full. The paper builds with `make paper`.

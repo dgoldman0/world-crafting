@@ -8,7 +8,8 @@ compares the result with Terluna's product. A world's first GCM run takes each c
 default, the released model's own value, with the twilight table and the longwave correction off; the
 fixpoint of stage 8 then fits stage 5's calibrations on the lab's own runs and runs again until they settle.
 The stages are built under AGENTS.md's software workflow: small changes committed on `lab`, each with its
-tests, `make check` and one code review, and the design documents changed with the code they describe.
+tests and one code review, the full `make check` where that workflow asks for it, and the design documents changed
+with the code they describe.
 
 The Open Moon is the lab's test case, at the author's direction of 2026-10-19. Its stages compare the lab's
 products with Terluna's within stated tolerances, so that each link of the chain, from the specifications to the
