@@ -1,7 +1,8 @@
 """The job wrapper (worldlab.jobs) on a stand-in for CM1 (cm1_standin.py), which writes CM1's kinds of file under CM1's
 names and counts them as CM1 does across a restart: a run in segments, its record and its resumption; a run stopped
 mid-segment by SIGKILL, SIGTERM or Ctrl-C's SIGINT and resumed to the same bytes as a run without the interruption; a
-restart left empty after its segment was recorded, from which the run falls back to the segment before; the lock
+restart left empty after its segment was recorded, from which the run falls back to the segment before; a run with
+no restart left to resume from, refused with its files kept; a wrapper that dies as it prunes; the lock
 against a second wrapper, races included; the registry's refusal before a run; the budget's hold in place; the kept
 restarts, a STOP file and the wall-clock budget; a CM1 that stops abnormally; the windows of each segment; and the
 reader of a box's run (worldlab.cm1_read)."""
@@ -237,6 +238,54 @@ def test_a_restart_left_empty_after_its_segment_was_recorded_sends_the_run_back_
     assert start['dropped'] == [dict(segment=2, reason='its restart file cm1rst_t000004_s.dat differs from its record')]
     assert start['from_s'] == SEGMENT and resumed['state'] == 'complete'
     assert [s['end_s'] for s in resumed['segments']] == [SEGMENT, 2 * SEGMENT, LENGTH]
+    assert _outputs(run) == _outputs(jobs.folder(whole_store, reference['key']))
+
+
+def test_a_run_with_no_restart_left_to_resume_from_is_refused_at_every_call_and_keeps_its_files(tmp_path, build):
+    """Once earlier restarts are pruned, a run whose recorded restarts all fail has nothing to resume from. Every call
+    refuses it and leaves its outputs, statistics and recorded segments in place, a call on a record that an earlier
+    wrapper's refusal had already emptied of its segments included."""
+    store = tmp_path / 'store'
+    case = make_case(store / 'cases' / 'cm1-probe', lsw=1, keep_restarts=2)
+    record = _run(case, store, build, segments=2)
+    run = jobs.folder(store, record['key'])
+    assert record['pruned'] == [1, 2] and sorted(jobs.restart_sets(run)) == [3, 4]
+    os.truncate(run / 'cm1rst_t000004_s.dat', 0)
+    before = _outputs(run)
+    for _ in range(3):
+        with pytest.raises(jobs.JobError, match='no recorded segment.s restart verifies .*starts again only from an empty'):
+            _run(case, store, build)
+        after = stages.read_json(run / jobs.RECORD)
+        assert _outputs(run) == before
+        assert after['segments'] == record['segments'] and after['pruned'] == [1, 2] and after['state'] == 'paused'
+    stages.write_json(run / jobs.RECORD, dict(after, segments=[]))
+    with pytest.raises(jobs.JobError, match='starts again only from an empty folder'):
+        _run(case, store, build)
+    assert _outputs(run) == before
+
+
+def test_a_wrapper_that_dies_as_it_prunes_leaves_a_record_from_which_the_run_resumes(tmp_path, build):
+    """The wrapper is killed once the first segment's restart set has gone, the second segment just finished. The
+    record already names that segment and the sets pruned, so the run resumes from it to the bytes of a run without
+    the interruption, where a record written after the pruning would send the run back to its start."""
+    whole_store, cut_store = tmp_path / 'whole', tmp_path / 'cut'
+    reference = _run(make_case(whole_store / 'cases' / 'cm1-probe', lsw=1, keep_restarts=2), whole_store, build)
+    cut = make_case(cut_store / 'cases' / 'cm1-probe', lsw=1, keep_restarts=2)
+    dies = ('import os\n_unlink = Path.unlink\n'
+            'def _dies(self, **kw):\n    _unlink(self, **kw)\n'
+            '    if not any(self.parent.glob("cm1rst_t000002_*")) and self.name.startswith("cm1rst_t000002"):\n'
+            '        os._exit(9)\n'
+            'Path.unlink = _dies\n')
+    process = _in_process(cut, cut_store, build, before=dies)
+    _, err = process.communicate(timeout=120)
+    assert process.returncode == 9, err
+    run = jobs.folder(cut_store, cm1.checked(cut)['header']['key'])
+    assert sorted(jobs.restart_sets(run)) == [3, 4]
+    record = stages.read_json(run / jobs.RECORD)
+    assert [s['end_s'] for s in record['segments']] == [SEGMENT, 2 * SEGMENT] and record['pruned'] == [1, 2]
+    resumed = _run(cut, cut_store, build)
+    assert resumed['starts'][-1]['from_s'] == 2 * SEGMENT and not resumed['starts'][-1]['dropped']
+    assert resumed['state'] == 'complete' and resumed['pruned'] == [1, 2, 3, 4]
     assert _outputs(run) == _outputs(jobs.folder(whole_store, reference['key']))
 
 

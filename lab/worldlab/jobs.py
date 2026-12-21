@@ -37,8 +37,11 @@ Resuming. A run interrupted mid-segment, its wrapper stopped by a signal or Ctrl
 machine down, resumes from its last recorded segment whose restart set and outputs verify against the record, falling
 back past any that fail, as a restart left empty by a power loss would: the files CM1 wrote past that time (outputs,
 domain diagnostics and restart sets) are removed, and the statistics and the wave's record truncated to the lengths
-recorded with that segment, so that the resumed run writes them as a run without the interruption would. A run whose
-CM1 stops abnormally keeps its folder and record, the failed segment's log named in it.
+recorded with that segment, so that the resumed run writes them as a run without the interruption would. Where every
+recorded segment fails and earlier restart sets were pruned, nothing is left to resume from: each call refuses the run
+and leaves its files and its recorded segments as they are. The record is written through to the disk with the sets to
+prune named in it before they are removed, so that a wrapper that dies as it prunes leaves a run that resumes. A run
+whose CM1 stops abnormally keeps its folder and record, the failed segment's log named in it.
 """
 from __future__ import annotations
 
@@ -338,17 +341,21 @@ def cut_back(run: Path, done_s: float, *, output_s: float, diagnostics_s: float,
     return changed
 
 
-def prune(run: Path, keep: int, done_s: float, restart_s: float) -> list[int]:
-    """Restart sets beyond the newest `keep` removed (0 keeps every one), the set at done_s always kept."""
+def surplus(run: Path, keep: int, done_s: float, restart_s: float) -> list[int]:
+    """The restart sets beyond the newest `keep` (none where it is 0), the set at done_s always kept."""
     if keep <= 0:
         return []
     numbers = sorted(n for n in restart_sets(run) if complete_restart(run, n))
     newest = set(numbers[-keep:]) | {int(round(done_s / restart_s))}
-    removed = [n for n in numbers if n not in newest]
-    for n in removed:
-        for p in restart_sets(run)[n]:
+    return [n for n in numbers if n not in newest]
+
+
+def prune(run: Path, numbers: list[int]) -> None:
+    """The restart sets of these numbers removed, once the run's record names them."""
+    found = restart_sets(run)
+    for n in numbers:
+        for p in found[n]:
             p.unlink()
-    return removed
 
 
 def _prepare(case_folder: Path, run: Path, build: Path) -> dict:
@@ -461,16 +468,17 @@ def run_case(case_folder: Path, *, store: Path, threads: int = 4, segments: int 
         if (run / STOP).exists():                          # no wrapper holds the run, so a STOP file is stale
             (run / STOP).unlink()
             start_entry['cleared_stop'] = True
-        dropped = []
-        while record['segments']:
-            failed = verify(run, record['segments'][-1], u['restart_s'])
+        standing, dropped = list(record['segments']), []   # the record keeps its segments until the run may resume
+        while standing:
+            failed = verify(run, standing[-1], u['restart_s'])
             if failed is None:
                 break
-            dropped.append(dict(segment=record['segments'][-1]['segment'], reason=failed))
-            record['segments'].pop()
-        if dropped and not record['segments'] and record.get('pruned'):
-            raise JobError(f'{run}: no recorded segment\'s restart verifies ({dropped}), and earlier restarts were '
-                           'pruned; the run starts again only from an empty folder')
+            dropped.append(dict(segment=standing.pop()['segment'], reason=failed))
+        if not standing and record.get('pruned'):
+            raise JobError(f'{run}: no recorded segment\'s restart verifies ({dropped or "its record names none"}), and '
+                           'earlier restarts were pruned; its files stay as they are, and the run starts again only from '
+                           'an empty folder')
+        record['segments'] = standing
         last = record['segments'][-1] if record['segments'] else None
         done = float(last['end_s']) if last else 0.0
         kept = (last or {}).get('kept') or {}
@@ -568,8 +576,11 @@ def run_case(case_folder: Path, *, store: Path, threads: int = 4, segments: int 
                 log=log.name, finished=stages.now(), threads=threads,
                 executable=stages.sha256_file(run / cm1_builds.EXECUTABLE), windows=windows, kept=kept,
                 read=read_values(text) if not record['segments'] else None))
-            record['pruned'] = record.get('pruned', []) + prune(run, keep_restarts, end, u['restart_s'])
+            removed = surplus(run, keep_restarts, end, u['restart_s'])
+            record['pruned'] = sorted({*record.get('pruned', []), *removed})
             stages.write_json(path, record)
+            _fsync([path], run)                            # the record names the segment and the sets before they go
+            prune(run, removed)
             ran += 1
     except BaseException:
         if record is not None and record.get('state') in ('running', 'held back'):

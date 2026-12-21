@@ -778,8 +778,11 @@ statistics and wave's record are then written through to the disk, and the recor
 hashes, the outputs' sizes, the byte lengths of the statistics and the wave's record, and the values CM1 echoed as it
 read them. A run interrupted mid-segment resumes from its last recorded segment whose files verify against the record,
 falling back past any that fail; the outputs, domain means and restart sets past that time are removed, and the
-statistics and the wave's record truncated in place to the recorded lengths. A STOP file left from before a start,
-when no wrapper held the run, is cleared, and a new record over a folder that already holds CM1's files is refused.
+statistics and the wave's record truncated in place to the recorded lengths. Where every recorded segment fails and
+earlier restart sets were pruned, each call refuses the run and leaves its files and recorded segments as they are; the
+record names the sets to prune, written through to the disk, before they are removed. A STOP file left from before a
+start, when no wrapper held the run, is cleared, and a new record over a folder that already holds CM1's files is
+refused.
 `python -m worldlab run`, `status`, `stop` and `read` reach a run by the case's key as the caller's worktree computes
 it, leaving the store's shared index of names aside; the runner, its queue and its socket wait for stage 7.
 
