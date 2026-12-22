@@ -7,11 +7,14 @@ fleet [derives its beam and glow](array_builder.md#the-fleets-beam-and-glow) fro
 the returned light and infrared, handing the fluxes to climate runs and searching across designs remain
 steps 3 and 4.
 
-**22 December 2026.** The Open Moon array [closes in the lab's design check](array_tiles.md#the-open-moon-design), with
-14 km tiles whose frames taper toward the corners. The check now lets tiles steer themselves through six years by their
-patches, their roll and their shingle, which holds flawed tiles within about 30 m of their paths. Three findings made the
-difference. The patches can make neighbouring rings swing alike, rings laid in runs of one side need far less room than
-rings of alternating sides, and charts flown at the shape that the rings are held at predict the steering they need. The
+**22 December 2026.** The Open Moon array [closes in the lab's design check](array_tiles.md#the-open-moon-design) with
+four kinds of tile, 11 and 13 km wide near the middle of the stack and 20 km beyond. It comes to 139 Gt in 11.8 million
+tiles, where the best design with [tiles of one size](array_tiles.md#one-size-or-several) that closes takes 169 Gt. All
+rings are held at one shape, which light sets by the weight of the tiles. Small window tiles are light, so every orbit
+can be longer and every tile lighter, while large annulus tiles keep the stack shallow. The check lets tiles steer
+themselves through six years by their patches, their roll and their shingle, which holds flawed tiles within about 35 m
+of their paths, and every gap between rings gets the room that its own two rings were seen to ask for. It also sizes the
+tubes of the frames against crumpling, which a first design of the same day with 14 km tiles would have failed. The
 checks leave several things open, among them assumed materials, the sheet's own bending and how a tile knows its place
 ([list](array_tiles.md#what-stays-open)).
 

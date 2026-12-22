@@ -102,6 +102,19 @@ def test_a_field_gives_a_ring_back_where_it_is_watched(year):
         assert np.abs(seen.height[ring]-(radius*np.cos(round_it)*math.sin(tilt))[:, None]).max() < 5.
 
 
+def test_two_tiles_tell_how_a_ring_swings(year):
+    """A circle that widens and narrows by 57 km every week, with a pass of either tile every 1.35 days. Curves of the third
+    order miss it by hundreds of metres."""
+    radius = lambda t: 1.9e7*(1+.003*np.cos(2*np.pi/(7.4*DAY)*t))
+    k = 2*np.arange((len(year.sky.times)-1)//2)
+    t, star = year.sky.times[k], year.sky.star[k]
+    angle = np.arctan2(star[:, 1], star[:, 0])[:, None]-np.pi*np.arange(2)-2*np.pi/(2.7*DAY)*t[:, None]
+    q = radius(t)[:, None, None]*np.stack([np.cos(angle), np.sin(angle), 0*angle], 1)
+    seen = Field(year, Course(q, q), np.zeros(2, int), np.radians([0., 90.]), flow=False)
+    inside = (seen.days > 10) & (seen.days < 355)
+    assert np.abs(seen.radius[0]-radius(seen.days*DAY))[:, inside].max() < 60.
+
+
 def test_a_field_knows_how_a_ring_stretches(year):
     """On a circle whose tiles crowd together and draw apart as they go: the one launched at p stands at p+n t+s sin(p+w t),
     and next to it tiles keep 1+s cos(p+w t) of their even distance."""
@@ -263,21 +276,35 @@ def test_rings_that_lie_together_are_made_to_swing_alike(year, by):
     rings.steeper = steadying(year.sky, rings, node[tile], .045)
     apart = settle(year, rings, node[tile], .045, ahead=np.tile(2*np.pi*np.arange(tiles)/tiles, 5), by=by)
     near = np.array([9., 9., 16., 9., 16.])
-    together = keeping.gather(year, apart, tile, near[tile], by=by)
+    together, halfway = (keeping.gather(year, apart, tile, near[tile], share=share, by=by) for share in (1., .5))
     places, fly = 2*np.pi*np.arange(8)/8, by.carry if by else keeping.carry
     radius = []
-    for x in (apart, together):
+    for x in (apart, together, halfway):
         q, v, *_ = fly(year.sky, x.rings, *x.state(year.sky), keep=1)
         seen = Field(year, Course(q, v), tile, places)
         radius.append(seen.radius[..., (seen.days > 10) & (seen.days < 355)])
     toward = lambda x: np.einsum('p,pt->t', np.cos(places)/4, x)          # what a far point toward the star does, and along
     along = lambda x: (x[2]-x[6])/2
     for a, b in ((0, 3), (2, 4)):                                         # a ring and its mirror ring
-        before, after = ([np.abs(f(x[a]-x[b])).max() for f in (toward, along)] for x in radius)
+        before, after, half = ([np.abs(f(x[a]-x[b])).max() for f in (toward, along)] for x in radius)
         assert max(before) > 600. and max(after) < .12*max(before)
+        assert max(half) == pytest.approx(.5*max(before), rel=.12)         # who gives up half of a swing keeps half of it
     close = [np.ptp(x[1]-x[0], axis=-1).max() for x in radius]            # neighbours of one side
     assert close[1] < .8*close[0]
-    assert np.abs(apart.rings.patches).max() < np.abs(together.rings.patches).max() < .7
+    most = [np.abs(x.rings.patches).max() for x in (apart, halfway, together)]
+    assert most[0] < most[1] < most[2] < .7
+
+
+def test_rings_brought_together_keep_the_shapes_they_are_held_at(year, by):
+    """Two rings of other shapes, which the swing that they are brought to leaves alone."""
+    lean, shape, node = np.array([12., 18., -12., -18.]), np.array([.045, .052]*2), np.array([1.875e7, 1.91e7]*2)
+    rings = Rings(GM, BODY, PUSH, .055, lean, shingle_deg=1.2)
+    rings.radius = keeping.NO_SHADOW
+    rings.steeper = steadying(year.sky, rings, node, shape)
+    apart = settle(year, rings, node, shape, by=by)
+    together = keeping.gather(year, apart, np.arange(4), np.full(4, 15.), by=by)
+    q, v, *_ = (by.carry if by else keeping.carry)(year.sky, together.rings, *together.state(year.sky), keep=keeping.EVERY)
+    assert year.middle(year.mean_orbits(GM, together.rings.side, q, v)[1]) == pytest.approx(shape, abs=2e-4)
 
 
 def test_a_flawed_tile_keeps_to_its_path_by_steering(year, by, settled):

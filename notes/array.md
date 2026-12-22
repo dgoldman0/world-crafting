@@ -16,8 +16,8 @@ prescribed roll calculation and checks on supplied energy budgets. The
 the propagated trajectories. Since 21 December 2026 a case can describe its whole fleet, and
 [orbit averages of its rings](../lab/worldlab/array_rings.py) then give the beam and the tiles' heat on the world
 ([record](../lab/validation/array_fleet.json)). Since the same day a [design command](../lab/design/array_tiles.md)
-sizes a tile from its parts, orders the rings of a whole stack and flies a sample of its tiles through six years as they
-steer themselves by light ([record](../lab/validation/array_design.json)).
+sizes tiles of one kind or several from their parts, orders the rings of the whole stack, flies them through six years
+and lets a sample of their tiles steer themselves by light ([record](../lab/validation/array_design.json)).
 
 ## What the core computes
 
@@ -117,6 +117,14 @@ steer themselves by light ([record](../lab/validation/array_design.json)).
   24.83%, 24.19% and 23.97% (relative Frobenius norm) on the 8-, 12- and 16-division meshes, and refining the mesh
   leaves it there. The step 2 report compares the rigid response to unit torques under both mass distributions.
   The propagated flight still uses the endpoint mass approximation.
+- **The supports' tubes.** As ported, `scalloped_support` sizes chords and posts for strength and for bending as
+  columns, and lists the crumpling of their thin walls as unresolved. By the lower bound that NASA SP-8007 draws from
+  tests, the benchmark's tubes, 2 m in radius with walls of 0.1 and 0.4 mm, hold between 2% and 58% of the load that
+  sized them if the walls are as stiff round the tube as along it, and between 1.5% and 37% with the proportions
+  measured on a telescope's truss tubes. Since 22 December 2026 `tube_wall_modulus_Pa` sizes the walls against that
+  bound. The design command uses it, and the benchmark, which reproduces Terluna's support, runs without it. The tests
+  behind the bound reach walls of 1/1500 of the radius. The posts of three of the Open Moon's four tiles have thinner
+  walls, down to 1/3200, and take the bound beyond them.
 - **The structural model's physics.** Normal displacement alone, linear about a prescribed uniform prestress: in-plane
   strain, wrinkling, changing prestress, thermal distortion, damping, joint slip and the members' own modes lie
   outside it, and the hub's twist restraint is an uncalibrated effective stiffness. The polygonal boundary overstates
@@ -144,12 +152,15 @@ steer themselves by light ([record](../lab/validation/array_design.json)).
   comparison of the core across machines or library versions therefore takes physical tolerances, as the benchmark's
   rules 3 and 4 do, and bit-for-bit agreement holds within one library build.
 
-- **The design command's estimates.** Three tiles stand for each ring of a sample of about eighty rings out of some
-  fifteen hundred, and the rest of the stack is laid by what those show. The pull and the shadows of neighbours enter
-  only through a mean count of films ahead, which takes films of one kind ahead of each other and light at normal
-  incidence. The steady torque about a ring's pole adds gravity's part to the part from overlapped edges, whose signs may
-  differ. A steering tile knows its place and speed exactly, and acts on them at once. Its two flaws, a wrong weight and an
-  uneven push, are assumed.
+- **The design command's estimates.** Two tiles stand for each ring of the wide flights that set the gaps and the
+  rows, on the paths they are planned to keep and without the Moon's shadow. Three stand for each ring of a sample of
+  about 90 rings, which steers itself with the pairs that the wide flights left the least room. Steering and the
+  shadow take up to about 15 m of a gap that both fly, and every gap has 20 m for that. Without `--all-rings` some 540
+  of the Open Moon's 1,388 rings fly, and the gaps between the others are read from those that fly beside them. The
+  pull and the shadows of neighbours enter only through a mean count of films ahead, which takes films of one kind
+  ahead of each other and light at normal incidence. The steady torque about a ring's pole adds gravity's part to the
+  part from overlapped edges, whose signs may differ. A steering tile knows its place and speed exactly, and acts on
+  them at once. Its two flaws, a wrong weight and an uneven push, are assumed.
 - **Yearly trends.** Each start date gives one year, whose trend the fit separates from the wobble of the Moon's orbit
   plane and from the Sun's uneven motion. A ring and its mirror on the stack's other side turn at rates up to 0.015° a day
   apart in one year's fit, and their mean is used. Six years, spread over the 18.6 years of the wobble, stand for the

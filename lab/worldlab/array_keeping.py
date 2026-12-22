@@ -9,8 +9,8 @@ sides swing apart.
 `settle` finds how each ring is launched and how its patches follow the seasons, so that the mean orbits of all rings
 drift slowly together and none drifts from the others. It takes the light's effect from array_dynamics.light_per_turn,
 sets the patches by the day against it, and corrects from what the flights show. `gather` lets the patches follow the
-months too, so that rings lying next to each other swing alike. That covers the part of the swing that moves an orbit's
-far point. The rest would take far more light to stop, and the stack leaves it room.
+months too, so that rings lying next to each other swing alike, as far as the stack asks for it. That covers the part of the
+swing that moves an orbit's far point. The rest would take far more light to stop, and the stack leaves it room.
 
 The paths are planned as though the world cast no shadow, whose sudden kicks would set every tile of a ring on a path of
 its own. `Field` then follows each ring as a whole, from several tiles spread round it, and gives its radius and its
@@ -28,7 +28,7 @@ import math
 
 import numpy as np
 from numpy.polynomial import legendre
-from scipy.interpolate import CubicSpline
+from scipy.interpolate import CubicSpline, make_interp_spline
 
 from .array_dynamics import DAY, carry, light_per_turn, _cross, _dot, _unit
 
@@ -329,12 +329,17 @@ class Field:
     """Rings followed as wholes, from the courses of several tiles spread round each: the radius, the height above the plane
     that leans count from, and the `flow`, by ring, place and day, where a ring crosses stated directions. Tiles stand as
     far apart there as their mean lag, their period over their number, times the flow: the speed they pass at, times what
-    their lag there is of the mean one. Directions are counted along the motion from the star's even place, in radians, and
-    turn with it. `ring` numbers the ring of every tile."""
+    their lag there is of the mean one. It is None where it is not asked for. Directions are counted along the motion from
+    the star's even place, in radians, and turn with it. `ring` numbers the ring of every tile.
 
-    def __init__(self, year, course, ring, places, every=2):
-        self.places, sky, q = np.asarray(places, float), year.sky, course.q[::every]
-        k = 2*every*np.arange(len(q))
+    A ring that takes some days to turn swings within weeks, so few tiles pass a place just often enough. Curves of the
+    fifth order through the passes of two tiles stand 5 to 10 m off the ring that twelve tiles show, and up to 100 m at
+    times where it leans the most. Rings launched alike are off by the same, so what one closes on another comes out within
+    10 m. One tile a ring misses its swing by kilometres."""
+
+    def __init__(self, year, course, ring, places, flow=True):
+        self.places, sky, q = np.asarray(places, float), year.sky, course.q
+        k = 2*np.arange(len(q))
         t = sky.times[k]/DAY
         pole, star = sky.pole[k], sky.star[k]
         sun = star-np.sum(star*pole, 1)[:, None]*pole
@@ -345,31 +350,36 @@ class Field:
         x, y, z = (np.einsum('tin,ti->tn', q, a) for a in (first, second, pole))
         self._angle = np.unwrap(np.arctan2(y, x), axis=0)
         self._seen = np.stack([np.broadcast_to(t[:, None], x.shape), np.linalg.norm(q, axis=1), z,
-                               np.linalg.norm(course.v[::every], axis=1)])
+                               np.linalg.norm(course.v, axis=1)])
         rings = [np.flatnonzero(ring == j) for j in range(int(ring.max())+1)]
         self.days = np.arange(4., t[-1]-4., .5)
-        self.radius, self.height, self.flow = (np.empty((len(rings), len(self.places), len(self.days))) for _ in range(3))
+        shape = len(rings), len(self.places), len(self.days)
+        self.radius, self.height, self.flow = np.empty(shape), np.empty(shape), np.empty(shape) if flow else None
         for j, tiles in enumerate(rings):
-            for p, place in enumerate(self.places):
-                passes = [self._passing(i, place) for i in tiles]
-                found, who = np.concatenate(passes, 1), np.repeat(np.arange(len(tiles)), [x.shape[1] for x in passes])
+            passes = [self._passes(i) for i in tiles]
+            for p in range(len(self.places)):
+                found = np.concatenate([x[p] for x in passes], 1)
+                who = np.repeat(np.arange(len(tiles)), [x[p].shape[1] for x in passes])
                 order = np.argsort(found[0])
                 found, who = found[:, order], who[order]
-                found[3] *= self._lag(found[0], who)
-                self.radius[j, p], self.height[j, p], self.flow[j, p] = CubicSpline(found[0], found[1:], axis=1)(self.days)
+                if flow:
+                    self.flow[j, p] = CubicSpline(found[0], found[3]*self._lag(found[0], who))(self.days)
+                self.radius[j, p], self.height[j, p] = make_interp_spline(found[0], found[1:3], k=5, axis=1)(self.days)
 
-    def _passing(self, i, place):
-        """When tile i passes a direction, and its radius, height and speed there, by the curve through the six states about
-        it."""
+    def _passes(self, i):
+        """When tile i passes each of the directions, and its radius, height and speed there, by the curve through the six
+        states about it."""
         angle, turn = self._angle[:, i], 2*np.pi
-        low, high = angle[3], angle[-4]
-        goal = place+turn*np.arange(math.ceil((low-place)/turn), math.floor((high-place)/turn)+1)
+        turns = np.arange(math.floor((angle[3]-self.places.max())/turn), math.ceil((angle[-4]-self.places.min())/turn)+1)
+        goal = (self.places[:, None]+turn*turns).ravel()
         at = np.clip(np.searchsorted(angle, goal), 3, len(angle)-3)[:, None]+np.arange(-3, 3)
         x, terms = angle[at], []
         for a in range(6):
             others = [b for b in range(6) if b != a]
             terms.append(np.prod([(goal-x[:, b])/(x[:, a]-x[:, b]) for b in others], 0))
-        return np.einsum('ga,rga->rg', np.stack(terms, 1), self._seen[:, at, i])
+        found = np.einsum('ga,rga->rg', np.stack(terms, 1), self._seen[:, at, i]).reshape(4, len(self.places), -1)
+        inside = ((goal >= angle[3]) & (goal <= angle[-4])).reshape(len(self.places), -1)
+        return [found[:, p, inside[p]] for p in range(len(self.places))]
 
     @staticmethod
     def _lag(time, who):
@@ -383,20 +393,22 @@ class Field:
         return CubicSpline(place, slope*place+off)(place, 1)/slope
 
 
-def gather(year, settled, ring, near_deg, *, by=None, rounds=4, tell=None):
+def gather(year, settled, ring, near_deg, *, share=1., by=None, rounds=4, tell=None):
     """The same tiles with patches that also make rings lying next to each other swing alike. The outside body swings the
     shape of every orbit by its lean, and those of the two sides apart. Each ring gives up its own swing for the one that
     rings of both sides have on the average at the lean `near_deg`, one number a tile: that of the rings about its place in
-    the stack. Patches can shift where the far point lies. What a ring swings beside that they leave as it is. After the
-    shift, each round takes out what is slow and left, so that the tiles of a ring stay on one curve."""
+    the stack. Where a stack has room to spare, rings may keep a part of their own swing, which spares their patches:
+    `share` is the part they give up, one number or one a tile. Patches can shift where the far point lies. What a ring
+    swings beside that they leave as it is. After the shift, each round takes out what is slow and left, so that the tiles
+    of a ring stay on one curve."""
     sky, rings = year.sky, settled.rings
     flight, places = by.carry if by else carry, 2*np.pi*np.arange(8)/8
     q, v, *_ = flight(sky, rings, *settled.state(sky), keep=1)
-    seen, one = Field(year, Course(q, v), ring, places), np.unique(ring, return_index=True)[1]
+    seen, one = Field(year, Course(q, v), ring, places, flow=False), np.unique(ring, return_index=True)[1]
     # A far point along the motion parts the radii at the two crossings of the rings, and one toward the star those round
-    # the orbit as the cosine.
+    # the orbit as the cosine. What a ring swings is counted from the shape it is held at.
     own = np.einsum('p,jpt->jt', np.cos(places)*2/len(places), seen.radius)+.5j*(seen.radius[:, 2]-seen.radius[:, 6])
-    own = own/settled.node_m[one][:, None]
+    own = own/settled.node_m[one][:, None]-settled.shape[one][:, None]
     lean, side = np.abs(rings.lean[one]), rings.side[one]
     x, near = lean/lean.max(), np.radians(np.asarray(near_deg)[one])/lean.max()
     many = min(SWINGS, len(np.unique(x.round(6))))
@@ -404,7 +416,7 @@ def gather(year, settled, ring, near_deg, *, by=None, rounds=4, tell=None):
     apart = np.stack([side*x**j for j in range(1, many)], 1)
     common = np.linalg.lstsq(np.concatenate([alike, apart], 1), own, rcond=None)[0][:many]
     shift = CubicSpline(seen.days, own-np.stack([near**j for j in range(many)], 1)@common, axis=1)
-    shift = shift(np.clip(year.days, seen.days[0], seen.days[-1])).T[:, ring]
+    shift = shift(np.clip(year.days, seen.days[0], seen.days[-1])).T[:, ring]*share
     off = np.stack([0*shift.real, shift.real, shift.imag])                  # what each ring gives up
 
     def orbits(q, v):

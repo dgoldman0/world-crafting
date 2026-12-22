@@ -360,3 +360,6 @@ test and `lab/validation/flexible_benchmark.json`, are the lab's own. In Terluna
 research-drive environment `optics`, the lab rebuilt the support and Terluna's ten structural products to the bit and
 its statement of the 24 fixed cases returned every number of Terluna's record to the bit; in the lab's environment
 they agree within the benchmark's rules, the differences given causes in that record.
+On 2026-12-22 the lab changed `engineering/array_support.py` and its test, as their entries in `python/provenance.json`
+say: booms that taper toward the corners, and walls thick enough that chords and posts do not crumple. Where both are
+left out the module returns Terluna's numbers to the bit.

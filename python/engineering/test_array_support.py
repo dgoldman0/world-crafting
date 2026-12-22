@@ -1,5 +1,5 @@
 """Force closure, geometric integration and finite-stiffness support checks."""
-from math import cos, pi, sin, sqrt
+from math import cos, exp, pi, sin, sqrt
 from itertools import product
 
 import numpy as np
@@ -7,7 +7,7 @@ import pytest
 
 from engineering.array_tile import Material
 from engineering.array_support import (
-    SupportInfeasible, cellular_support, scalloped_geometry, scalloped_support,
+    SupportInfeasible, cellular_support, crumpling_stress, scalloped_geometry, scalloped_support, wall_modulus,
     normal_acceleration_coefficients, square_normal_acceleration_envelope,
     box_normal_acceleration_envelope, taper_factors,
 )
@@ -257,6 +257,51 @@ def test_tapered_booms_leave_the_corners_shallow_and_cost_chords():
     for wrong in (0., 1.2):
         with pytest.raises(ValueError):
             support(boom_taper=wrong)
+
+
+@pytest.mark.parametrize('along, round_it, shear, poisson', [
+    (70e9, 70e9, 70e9/2.6, .3), (152.9e9, 60.4e9, 43.1e9, .554), (274e9, 43.8e9, 4.5e9, .05), (150e9, 20e9, 12e9, .4)])
+def test_a_wound_tube_crumples_by_the_equation_for_orthotropic_cylinders(along, round_it, shear, poisson):
+    """NASA SP-8007's determinants for a wall of evenly mixed layers, over whole waves round a tube and any along it."""
+    ratio = 900.
+    t, back = 1/ratio, poisson*round_it/along
+    held = 1-poisson*back
+    ex, ey, exy, g = along*t/held, round_it*t/held, back*along*t/held, shear*t
+    dx, dy, dxy = ex*t*t/12, ey*t*t/12, 2*exy*t*t/12+4*g*t*t/12
+    a = np.geomspace(.05, 6*sqrt(ratio), 8000)                            # waves along the tube, over its radius
+    least = np.inf
+    for n in (0, *range(4, int(5*sqrt(ratio)))):
+        a11, a22, a12 = ex*a**2+g*n**2, ey*n**2+g*a**2, (exy+g)*a*n
+        a33 = dx*a**4+dxy*a**2*n**2+dy*n**4+ey
+        a23, a13 = ey*n, exy*a
+        whole = a11*(a22*a33-a23**2)-a12*(a12*a33-a23*a13)+a13*(a12*a23-a22*a13)
+        least = min(least, (whole/(a11*a22-a12**2)/a**2).min()/t)
+    assert .605*wall_modulus(along, round_it, shear, poisson)/ratio == pytest.approx(least, rel=.004)
+
+
+def test_tubes_get_walls_that_do_not_crumple():
+    """The lower bound of NASA SP-8007 at three ratios by hand, and every tube of a frame held against it."""
+    for ratio, power in ((100., .625), (400., 1.25), (1500., 2.42061)):
+        assert crumpling_stress(ratio, 70e9) == pytest.approx(.605*(1-.901*(1-exp(-power)))*70e9/ratio, rel=1e-5)
+    plain, wall = support(), 60e9
+    assert plain == support(tube_wall_modulus_Pa=None)
+    assert 'tube shell/local buckling and composite orthotropy' in plain['unresolved']
+    held = support(tube_wall_modulus_Pa=wall)
+
+    def margin(result, part, tube, force):
+        member = result[part]
+        ratio = 2*pi*member['chord_radius_m']**2/member[f'{tube}_area_m2']
+        return crumpling_stress(ratio, wall)*member[f'{tube}_area_m2']/member[force]
+
+    for part in ('radial_boom', 'hub_member'):
+        assert margin(held, part, 'chord', 'maximum_chord_compression_N') >= 2.-1e-9
+        assert margin(held, part, 'post', 'maximum_post_compression_N') >= 2.-1e-9
+        assert margin(plain, part, 'chord', 'maximum_chord_compression_N') < 1.
+    assert held['mass_kg'] > plain['mass_kg']
+    narrow = support(tube_wall_modulus_Pa=wall, chord_radius_m=1.)         # of two that hold, the narrower is the lighter
+    assert narrow['mass_kg'] < held['mass_kg']
+    with pytest.raises(ValueError):
+        support(tube_wall_modulus_Pa=0.)
 
 
 def test_cantilever_sensitivity_has_finite_mass_and_checks_tip_displacement():

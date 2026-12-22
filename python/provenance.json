@@ -840,9 +840,11 @@
   },
   {
    "path": "engineering/array_support.py",
-   "sha256": "f597fce290a1934cc9f8c07598c44a68d8db04e3172afbe8d2d653917357d2f6",
-   "bytes": 29720,
-   "terluna_commit": "0800daaf"
+   "sha256": "7cb5d7af78bb6744c9575a40eec5edbd8de04e9aaedbf84690297f6945d111d4",
+   "bytes": 35607,
+   "terluna_commit": "0800daaf",
+   "terluna_sha256": "f597fce290a1934cc9f8c07598c44a68d8db04e3172afbe8d2d653917357d2f6",
+   "modified": "changed for the lab's design command on 2026-12-22: boom_taper, with the buckling and the bending of a boom whose depth falls evenly (taper_factors); tube_wall_modulus_Pa, wall_modulus and crumpling_stress, which thicken the walls of chords and posts until they do not crumple by the lower bound of NASA SP-8007. Left out, both give Terluna's numbers to the bit"
   },
   {
    "path": "engineering/array_tile.py",
@@ -864,9 +866,11 @@
   },
   {
    "path": "engineering/test_array_support.py",
-   "sha256": "fbe84d754eec629ea943cc95993d68360c29df2daa0525726fcaca865ae14b5e",
-   "bytes": 15207,
-   "terluna_commit": "0800daaf"
+   "sha256": "3910e635a3f044d10ef68ab0164dc5f20a3ea11a6f5e7aca8ce8448f503ce70e",
+   "bytes": 20419,
+   "terluna_commit": "0800daaf",
+   "terluna_sha256": "fbe84d754eec629ea943cc95993d68360c29df2daa0525726fcaca865ae14b5e",
+   "modified": "tests added on 2026-12-22 of tapered booms and of tubes that do not crumple; Terluna's own kept"
   },
   {
    "path": "engineering/test_array_tile.py",
@@ -1017,5 +1021,5 @@
    "terluna_commit": "33652197"
   }
  ],
- "checked": "2026-10-17: every other file byte-identical to Terluna 186b294; 2026-10-18: the geography package brought from 186b294 byte for byte (82b4b59), then generalised, its modified files holding both hashes; 2026-11-08: climate/crm/cm1_output.py brought from Terluna bdda5a07 byte for byte, and its test with one check adapted; 2026-11-11: climate/gcm/surface_gust.py and surface_similarity.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-11: atmosphere/rain/drops.py, sources.json and the licence and Gunn-Kinzer fall speeds of its vendored rainprops brought from Terluna 39c5ee04 byte for byte, and breakup.py, fall_law.py and three tests brought from it and changed as their entries record; 2026-11-11: climate/gcm/rain_drops.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-11: climate/gcm/levels.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-16: climate/gcm/year_files.py and climate/crm/gcm_site.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-29: the orbital shield array's core brought from Terluna 0800daaf, 23 files byte for byte (engineering/array_flexible.py, array_support.py, array_tile.py, flexible_sources.json and their three tests; protection/dynamics/__init__.py, flexible_fleet.py, flexible_optics.py, flexible_environment.py, model.py, optical.py and five tests; protection/spectra/annulus_film.py, short_wave.py, annulus_film.json and stack_short_wave.json; protection/results/results.json), protection/dynamics/ephemeris.py and ephemeris.json changed as their entries record, and the two CC0 optical-constant files of protection/sources from Terluna's input copy, byte for byte; 2026-11-30: climate/gcm/pbl_scheme.py and its two tests brought from Terluna 0800daaf and changed as their entries record, the copy returning every number of Terluna's module to the bit on Terluna's 24 test columns at both mixing lengths that day; 2026-12-05: climate/gcm/plasim_longwave.py and its test, from 186b294, changed as their entries record; 2026-12-06: the same two files changed again as their entries record, for the exponent of the longwave correction's rows; 2026-12-10: the curved-air ledger's chain brought from Terluna 33652197 (domain/climate): climate/gcm/twilight.py, illumination/surface_light/model.py and illumination/sky/solved_optics.py changed as their entries record, and illumination/sky/solved_checks.py, illumination/sky/solved_sky.py, atmosphere/middle_atmosphere/run.py and climate/tests/test_twilight.py byte for byte"
+ "checked": "2026-10-17: every other file byte-identical to Terluna 186b294; 2026-10-18: the geography package brought from 186b294 byte for byte (82b4b59), then generalised, its modified files holding both hashes; 2026-11-08: climate/crm/cm1_output.py brought from Terluna bdda5a07 byte for byte, and its test with one check adapted; 2026-11-11: climate/gcm/surface_gust.py and surface_similarity.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-11: atmosphere/rain/drops.py, sources.json and the licence and Gunn-Kinzer fall speeds of its vendored rainprops brought from Terluna 39c5ee04 byte for byte, and breakup.py, fall_law.py and three tests brought from it and changed as their entries record; 2026-11-11: climate/gcm/rain_drops.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-11: climate/gcm/levels.py and its test brought from Terluna 39c5ee04 and changed as their entries record; 2026-11-16: climate/gcm/year_files.py and climate/crm/gcm_site.py and their two tests brought from Terluna 39c5ee04 (domain/climate) and changed as their entries record; 2026-11-29: the orbital shield array's core brought from Terluna 0800daaf, 23 files byte for byte (engineering/array_flexible.py, array_support.py, array_tile.py, flexible_sources.json and their three tests; protection/dynamics/__init__.py, flexible_fleet.py, flexible_optics.py, flexible_environment.py, model.py, optical.py and five tests; protection/spectra/annulus_film.py, short_wave.py, annulus_film.json and stack_short_wave.json; protection/results/results.json), protection/dynamics/ephemeris.py and ephemeris.json changed as their entries record, and the two CC0 optical-constant files of protection/sources from Terluna's input copy, byte for byte; 2026-11-30: climate/gcm/pbl_scheme.py and its two tests brought from Terluna 0800daaf and changed as their entries record, the copy returning every number of Terluna's module to the bit on Terluna's 24 test columns at both mixing lengths that day; 2026-12-05: climate/gcm/plasim_longwave.py and its test, from 186b294, changed as their entries record; 2026-12-06: the same two files changed again as their entries record, for the exponent of the longwave correction's rows; 2026-12-10: the curved-air ledger's chain brought from Terluna 33652197 (domain/climate): climate/gcm/twilight.py, illumination/surface_light/model.py and illumination/sky/solved_optics.py changed as their entries record, and illumination/sky/solved_checks.py, illumination/sky/solved_sky.py, atmosphere/middle_atmosphere/run.py and climate/tests/test_twilight.py byte for byte; 2026-12-22: engineering/array_support.py and its test changed as their entries record"
 }

@@ -11,12 +11,15 @@ from __future__ import annotations
 
 from dataclasses import asdict
 from functools import lru_cache
-from math import atan, ceil, cos, isfinite, log, pi, sin, sqrt, tan
+from math import atan, ceil, cos, exp, isfinite, log, pi, sin, sqrt, tan
 
 import numpy as np
 from numpy.polynomial.legendre import leggauss
 
 from engineering.array_tile import Material
+
+
+CLASSICAL = .605               # the stress at which a thin tube crumples, over E t/r, for a Poisson ratio of .3
 
 
 class SupportInfeasible(ValueError):
@@ -182,11 +185,50 @@ def _add_inertia(target, value):
             target[i][j] += value[i][j]
 
 
-def _tube_area(force, length, radius, material, buckling_factor):
+def wall_modulus(along_Pa, round_Pa, shear_Pa, poisson):
+    """The modulus of an even tube that would crumple as a wound one does, from the stiffness of the wound wall along the
+    tube, round it and in shear, and its contraction round the tube as it is stretched along. It is the least over all
+    waves of the equation for orthotropic cylinders under end load in NASA SP-8007, for a long tube whose layers are mixed
+    evenly through the wall. With x the square of the waves' number round the tube over that along it, bending gives
+    Q11 + 2 (Q12 + 2 G) x + Q22 x^2, stretching 1/(1/E2 + (1/G - 2 nu/E1) x + x^2/E1), and the stress is t/r times the
+    root of a third of their product."""
+    _positive(along_Pa=along_Pa, round_Pa=round_Pa, shear_Pa=shear_Pa, poisson=poisson)
+    held = 1-poisson**2*round_Pa/along_Pa
+    if held <= 0:
+        raise ValueError("no wall contracts by so much as it is stretched")
+    x = np.concatenate([[0.], np.geomspace(1e-4, 1e4, 8001)])
+    bent = (along_Pa+2*(poisson*round_Pa+2*shear_Pa*held)*x+round_Pa*x*x)/held
+    stretched = 1/round_Pa+(1/shear_Pa-2*poisson/along_Pa)*x+x*x/along_Pa
+    return float(sqrt(np.min(bent/stretched)/3)/CLASSICAL)
+
+
+def crumpling_stress(radius_over_wall, modulus_Pa):
+    """The compression at which the wall of a long thin tube crumples: the classical .605 E t/r, less what tests of real
+    tubes fall short of it by the lower bound of NASA SP-8007, 1-.901 (1-exp(-sqrt(r/t)/16)). Its tests reach r/t of
+    1,500, and beyond that the bound is carried on. For a wound tube E is its wall_modulus."""
+    shortfall = 1-.901*(1-exp(-sqrt(radius_over_wall)/16))
+    return CLASSICAL*shortfall*modulus_Pa/radius_over_wall
+
+
+def _tube_area(force, length, radius, material, buckling_factor, wall=None):
     limit = min(material.admissible_stress_Pa,
                 pi**2*material.youngs_modulus_Pa*radius**2/
                 (2*length**2*buckling_factor))
-    return force/limit
+    area = force/limit
+    if wall is None or force == 0:
+        return area
+    # A thicker wall carries more at a higher stress, so the least that does not crumple is found by halving.
+    around = 2*pi*radius
+    carries = lambda thick: around*thick*crumpling_stress(radius/thick, wall) >= force*buckling_factor
+    if carries(area/around):
+        return area
+    low, high = area/around, radius
+    if not carries(high):
+        raise SupportInfeasible("No wall of this tube carries its load without crumpling")
+    while high > low*(1+1e-12):
+        middle = sqrt(low*high)
+        low, high = (low, middle) if carries(middle) else (middle, high)
+    return around*high
 
 
 @lru_cache(maxsize=256)
@@ -221,7 +263,7 @@ def _truss_screen(length_m, axial_force_N, depth_m, bay_m, chord_radius_m,
                   allowable_lateral_deflection_m, tip_force_N, tip_moment_N_m,
                   line_load_N_m, structural_acceleration_m_s2,
                   joint_mass_fraction, buckling_factor, imperfection_fraction,
-                  minimum_wall_thickness_m, taper=1.):
+                  minimum_wall_thickness_m, taper=1., wall=None):
     """Square-section truss, conservatively sized with constant member sections.
 
     Four chords give I=A_chord*d^2. The same root-fixed, tip-free lateral
@@ -242,6 +284,8 @@ def _truss_screen(length_m, axial_force_N, depth_m, bay_m, chord_radius_m,
     angle and, with it, GA and the lengths of braces and posts per metre of boom.
     Every member keeps the section its root asks for. The slant of the chords,
     which would carry part of the shear, is left out.
+
+    With the modulus of their wall, chords and posts also get walls that do not crumple.
     """
     buckles, by_force, by_moment, by_load = taper_factors(taper)
     bays = ceil(length_m/bay_m)
@@ -261,7 +305,7 @@ def _truss_screen(length_m, axial_force_N, depth_m, bay_m, chord_radius_m,
         max_chord_force = axial_force_N/4+amplification*max(root_moment, tip_moment_N_m/taper)/(2*depth_m)
         chord_area = max(
             minimum_area,
-            _tube_area(max_chord_force, bay, chord_radius_m, material, buckling_factor),
+            _tube_area(max_chord_force, bay, chord_radius_m, material, buckling_factor, wall),
             2*buckles*buckling_factor*axial_force_N*length_m**2/(pi**2*modulus*depth_m**2),
             axial_force_N*length_m/(4*modulus*allowable_shortening_m),
             amplification*(tip_force_N*length_m**3/by_force+tip_moment_N_m*length_m**2/by_moment+
@@ -277,7 +321,7 @@ def _truss_screen(length_m, axial_force_N, depth_m, bay_m, chord_radius_m,
         post_force = shear
         post_area = max(minimum_area,
                         _tube_area(post_force, depth_m, chord_radius_m,
-                                   material, buckling_factor))
+                                   material, buckling_factor, wall))
         components = dict(chords=4*length_m*chord_area*rho,
                           x_braces=8*bays*diagonal*brace_area*rhor,
                           posts=4*(bays+1)*depth_m*post_area*rho)
@@ -307,6 +351,7 @@ def _truss_screen(length_m, axial_force_N, depth_m, bay_m, chord_radius_m,
                 post_thin_wall_ratio=post_area/(2*pi*chord_radius_m**2),
                 chord_wall_thickness_m=chord_area/(2*pi*chord_radius_m),
                 axial_force_N=axial_force_N, maximum_chord_compression_N=max_chord_force,
+                **({} if wall is None else dict(maximum_post_compression_N=post_force)),
                 axial_shortening_m=axial_force_N*length_m/(4*modulus*chord_area),
                 ideal_global_buckling_force_N=pcrit, global_buckling_utilization=axial_force_N/pcrit,
                 euler_effective_length_m=2*length_m,
@@ -361,7 +406,8 @@ def scalloped_support(side_m: float, tension_N_m: float, edge_retreat_m: float,
                       structural_acceleration_m_s2: float = 0.,
                       joint_mass_fraction: float = .2, buckling_factor: float = 2.,
                       imperfection_fraction: float = .01,
-                      minimum_wall_thickness_m: float = 1e-4, boom_taper: float = 1.) -> dict:
+                      minimum_wall_thickness_m: float = 1e-4, boom_taper: float = 1.,
+                      tube_wall_modulus_Pa: float | None = None) -> dict:
     """Circular edge cables + four radial trusses + four finite hub trusses.
 
     At each outer corner the edge cables require radial compression
@@ -386,6 +432,11 @@ def scalloped_support(side_m: float, tension_N_m: float, edge_retreat_m: float,
     boom_taper is the share of the booms' depth that is left at their tips. The
     hub keeps the full depth. The inertia counts the booms at full depth. Tapered
     booms add their taper and the depth at the corners to the answer.
+
+    tube_wall_modulus_Pa is what the tubes' walls crumple by (wall_modulus). Where
+    it is given, the walls of chords and posts are thick enough not to crumple with
+    the buckling factor to spare (crumpling_stress). Without it that failure is left
+    unresolved, as in the answer's own list.
     """
     _positive(tension_N_m=tension_N_m, boom_depth_m=boom_depth_m, bay_m=bay_m,
               chord_radius_m=chord_radius_m, hub_side_m=hub_side_m,
@@ -399,6 +450,8 @@ def scalloped_support(side_m: float, tension_N_m: float, edge_retreat_m: float,
     _nonnegative(membrane_normal_pressure_Pa=membrane_normal_pressure_Pa)
     if not isfinite(buckling_factor) or buckling_factor <= 1:
         raise ValueError("buckling_factor must exceed one")
+    if tube_wall_modulus_Pa is not None:
+        _positive(tube_wall_modulus_Pa=tube_wall_modulus_Pa)
     geometry = scalloped_geometry(side_m, edge_retreat_m)
     length = (side_m-hub_side_m)/sqrt(2)
     if hub_side_m >= side_m or boom_depth_m >= min(length, hub_side_m):
@@ -419,7 +472,7 @@ def scalloped_support(side_m: float, tension_N_m: float, edge_retreat_m: float,
                   structural_acceleration_m_s2=structural_acceleration_m_s2,
                   joint_mass_fraction=joint_mass_fraction, buckling_factor=buckling_factor,
                   imperfection_fraction=imperfection_fraction,
-                  minimum_wall_thickness_m=minimum_wall_thickness_m)
+                  minimum_wall_thickness_m=minimum_wall_thickness_m, wall=tube_wall_modulus_Pa)
     boom = _truss_screen(length, boom_force,
                          allowable_shortening_m=allowable_anchor_retreat_m/2,
                          tip_force_N=combined_tip_force, tip_moment_N_m=tip_moment_N_m,
@@ -501,7 +554,8 @@ def scalloped_support(side_m: float, tension_N_m: float, edge_retreat_m: float,
                 thin_wall_screen_passes=thin_wall <= .1,
                 evidence="analytic planar cable equilibrium; conditional truss member sizing; unvalidated assembled structure",
                 unresolved=["compatible uniformly prestressed cut pattern and edge attachments",
-                            "tube shell/local buckling and composite orthotropy",
+                            "tube shell/local buckling and composite orthotropy" if tube_wall_modulus_Pa is None
+                            else "crumpling of tubes with walls thinner than 1/1500 of their radius",
                             "assembled hub restraint, joint moment transfer and global eigenmodes",
                             "out-of-plane cable response, flexible modes and dynamic amplification",
                             "whole-body load equilibrium and equipment attachment reactions",

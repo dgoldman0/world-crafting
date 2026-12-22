@@ -16,9 +16,9 @@
   "numpy": {
    "rings": 48,
    "ring_years_per_s": {
-    "48": 8.7861,
-    "600": 65.006,
-    "10000": 150.66
+    "48": 9.0541,
+    "600": 66.496,
+    "10000": 154.5
    }
   },
   "versions": [
@@ -28,49 +28,49 @@
     "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
     "from_numpy": {
      "node_m": {
-      "median": 9.4995e-08,
-      "largest": 2.5705e-07
+      "median": 8.9407e-08,
+      "largest": 2.9057e-07
      },
      "lean_deg": {
-      "median": 4.4409e-14,
-      "largest": 1.7408e-13
+      "median": 4.9294e-14,
+      "largest": 2.5224e-13
      },
      "leaning_deg_per_year": {
-      "median": 8.0056e-14,
-      "largest": 3.172e-13
+      "median": 1.2101e-13,
+      "largest": 3.6521e-13
      },
      "turning_deg_per_day": {
-      "median": 7.6605e-15,
-      "largest": 2.2773e-14
+      "median": 7.5009e-15,
+      "largest": 2.3898e-14
      },
      "spiral_m_per_day": {
-      "median": 4.3184e-10,
-      "largest": 1.7589e-09
+      "median": 4.4113e-10,
+      "largest": 2.7225e-09
      },
      "eccentricity": {
-      "median": 7.8063e-16,
-      "largest": 4.5727e-15
+      "median": 7.841e-16,
+      "largest": 3.2058e-15
      },
      "sideways": {
-      "median": 8.7777e-16,
-      "largest": 3.9565e-15
+      "median": 8.6237e-16,
+      "largest": 2.3076e-15
      },
      "loose": {
-      "median": 1.9039e-15,
-      "largest": 1.1168e-14
+      "median": 2.8397e-15,
+      "largest": 9.8498e-15
      },
      "loose_sideways": {
-      "median": 3.4979e-15,
-      "largest": 1.0204e-14
+      "median": 1.6681e-15,
+      "largest": 6.474e-15
      },
      "swing": {
-      "median": 2.2031e-15,
-      "largest": 1.1099e-14
+      "median": 2.6481e-15,
+      "largest": 9.8532e-15
      }
     },
     "place_off_at_the_end_m": {
-     "median": 0.00012176,
-     "largest": 0.00033793
+     "median": 0.00012505,
+     "largest": 0.00039255
     },
     "from_double": {
      "600": {
@@ -159,8 +159,8 @@
      }
     },
     "ring_years_per_s": {
-     "600": 3700.9,
-     "10000": 3893.2
+     "600": 3372.0,
+     "10000": 4028.9
     }
    },
    {
@@ -169,139 +169,139 @@
     "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
     "from_numpy": {
      "node_m": {
-      "median": 7.0461,
-      "largest": 21.948
+      "median": 5.8026,
+      "largest": 18.254
      },
      "lean_deg": {
-      "median": 3.7344e-06,
-      "largest": 2.1399e-05
+      "median": 6.4022e-06,
+      "largest": 3.6943e-05
      },
      "leaning_deg_per_year": {
-      "median": 8.5992e-06,
-      "largest": 2.9503e-05
+      "median": 8.1872e-06,
+      "largest": 3.7705e-05
      },
      "turning_deg_per_day": {
-      "median": 4.7656e-07,
-      "largest": 1.3352e-06
+      "median": 4.9478e-07,
+      "largest": 1.6276e-06
      },
      "spiral_m_per_day": {
-      "median": 0.029722,
-      "largest": 0.14368
+      "median": 0.019478,
+      "largest": 0.11456
      },
      "eccentricity": {
-      "median": 9.2952e-08,
-      "largest": 6.0002e-07
+      "median": 8.6289e-08,
+      "largest": 3.2958e-07
      },
      "sideways": {
-      "median": 5.7248e-08,
-      "largest": 2.2163e-07
+      "median": 8.131e-08,
+      "largest": 2.9411e-07
      },
      "loose": {
-      "median": 2.0124e-07,
-      "largest": 7.3547e-07
+      "median": 2.3273e-07,
+      "largest": 1.1089e-06
      },
      "loose_sideways": {
-      "median": 1.766e-07,
-      "largest": 8.2409e-07
+      "median": 1.7236e-07,
+      "largest": 8.392e-07
      },
      "swing": {
-      "median": 2.3732e-07,
-      "largest": 7.3043e-07
+      "median": 2.8103e-07,
+      "largest": 1.1013e-06
      }
     },
     "place_off_at_the_end_m": {
-     "median": 5550.6,
-     "largest": 18166.0
+     "median": 7967.8,
+     "largest": 23141.0
     },
     "from_double": {
      "600": {
       "node_m": {
-       "median": 6.1185,
-       "largest": 27.688
+       "median": 6.3093,
+       "largest": 31.592
       },
       "lean_deg": {
-       "median": 4.6735e-06,
-       "largest": 2.7877e-05
+       "median": 5.1857e-06,
+       "largest": 2.8766e-05
       },
       "leaning_deg_per_year": {
-       "median": 9.3075e-06,
-       "largest": 4.5836e-05
+       "median": 8.5633e-06,
+       "largest": 4.4714e-05
       },
       "turning_deg_per_day": {
-       "median": 3.9626e-07,
-       "largest": 2.3812e-06
+       "median": 3.8654e-07,
+       "largest": 1.8995e-06
       },
       "spiral_m_per_day": {
-       "median": 0.020308,
-       "largest": 0.17085
+       "median": 0.019036,
+       "largest": 0.17088
       },
       "eccentricity": {
-       "median": 6.7546e-08,
-       "largest": 4.6029e-07
+       "median": 7.5261e-08,
+       "largest": 5.0121e-07
       },
       "sideways": {
-       "median": 6.2997e-08,
-       "largest": 4.0509e-07
+       "median": 6.6459e-08,
+       "largest": 4.0125e-07
       },
       "loose": {
-       "median": 2.3403e-07,
-       "largest": 1.121e-06
+       "median": 2.2567e-07,
+       "largest": 1.2367e-06
       },
       "loose_sideways": {
-       "median": 2.2617e-07,
-       "largest": 1.0151e-06
+       "median": 2.3638e-07,
+       "largest": 1.1068e-06
       },
       "swing": {
-       "median": 2.2975e-07,
-       "largest": 1.105e-06
+       "median": 2.2711e-07,
+       "largest": 1.2219e-06
       }
      },
      "10000": {
       "node_m": {
-       "median": 5.8049,
-       "largest": 39.425
+       "median": 5.8459,
+       "largest": 38.009
       },
       "lean_deg": {
-       "median": 5.0824e-06,
-       "largest": 3.7748e-05
+       "median": 5.0808e-06,
+       "largest": 4.0931e-05
       },
       "leaning_deg_per_year": {
-       "median": 9.0256e-06,
-       "largest": 6.4336e-05
+       "median": 9.214e-06,
+       "largest": 6.119e-05
       },
       "turning_deg_per_day": {
-       "median": 3.9378e-07,
-       "largest": 2.4844e-06
+       "median": 3.9376e-07,
+       "largest": 2.3863e-06
       },
       "spiral_m_per_day": {
-       "median": 0.019934,
-       "largest": 0.24113
+       "median": 0.020661,
+       "largest": 0.2279
       },
       "eccentricity": {
-       "median": 7.1939e-08,
-       "largest": 0.00030407
+       "median": 7.2344e-08,
+       "largest": 4.8871e-05
       },
       "sideways": {
-       "median": 6.5787e-08,
-       "largest": 0.00030201
+       "median": 6.6015e-08,
+       "largest": 0.00016347
       },
       "loose": {
-       "median": 2.2391e-07,
-       "largest": 0.00065023
+       "median": 2.2219e-07,
+       "largest": 0.0003232
       },
       "loose_sideways": {
-       "median": 2.2636e-07,
-       "largest": 0.0023715
+       "median": 2.22e-07,
+       "largest": 0.0020813
       },
       "swing": {
-       "median": 2.2558e-07,
-       "largest": 6.3851e-05
+       "median": 2.2171e-07,
+       "largest": 3.3155e-05
       }
      }
     },
     "ring_years_per_s": {
-     "600": 4229.7,
-     "10000": 4367.5
+     "600": 4375.4,
+     "10000": 4535.5
     }
    },
    {
@@ -310,139 +310,139 @@
     "compiler": "AMD flang version 24.0.0git (https://github.com/ROCm/llvm-project.git bdc35841c97ff51400273b91d7bc05c96e19c2d9)",
     "from_numpy": {
      "node_m": {
-      "median": 8.9407e-08,
-      "largest": 2.2352e-07
+      "median": 8.7544e-08,
+      "largest": 2.9057e-07
      },
      "lean_deg": {
-      "median": 4.7073e-14,
-      "largest": 1.7764e-13
+      "median": 4.0856e-14,
+      "largest": 2.4158e-13
      },
      "leaning_deg_per_year": {
-      "median": 7.6245e-14,
-      "largest": 3.5404e-13
+      "median": 1.1884e-13,
+      "largest": 3.4722e-13
      },
      "turning_deg_per_day": {
-      "median": 8.2295e-15,
-      "largest": 2.1511e-14
+      "median": 6.7307e-15,
+      "largest": 2.3065e-14
      },
      "spiral_m_per_day": {
-      "median": 4.5781e-10,
-      "largest": 1.6628e-09
+      "median": 4.6541e-10,
+      "largest": 2.673e-09
      },
      "eccentricity": {
-      "median": 9.5757e-16,
-      "largest": 4.5658e-15
+      "median": 7.2858e-16,
+      "largest": 3.7748e-15
      },
      "sideways": {
-      "median": 9.7578e-16,
-      "largest": 3.8407e-15
+      "median": 8.8731e-16,
+      "largest": 2.3384e-15
      },
      "loose": {
-      "median": 2.0687e-15,
-      "largest": 1.0759e-14
+      "median": 3.028e-15,
+      "largest": 9.6451e-15
      },
      "loose_sideways": {
-      "median": 2.9266e-15,
-      "largest": 1.0152e-14
+      "median": 1.774e-15,
+      "largest": 8.5591e-15
      },
      "swing": {
-      "median": 2.2413e-15,
-      "largest": 1.0693e-14
+      "median": 2.4338e-15,
+      "largest": 9.6416e-15
      }
     },
     "place_off_at_the_end_m": {
-     "median": 0.00012786,
-     "largest": 0.00032581
+     "median": 0.00011321,
+     "largest": 0.00038827
     },
     "from_double": {
      "600": {
       "node_m": {
        "median": 1.1176e-08,
-       "largest": 7.4506e-08
+       "largest": 6.7055e-08
       },
       "lean_deg": {
        "median": 1.2434e-14,
        "largest": 6.0396e-14
       },
       "leaning_deg_per_year": {
-       "median": 2.2982e-14,
-       "largest": 1.165e-13
+       "median": 2.0151e-14,
+       "largest": 9.201e-14
       },
       "turning_deg_per_day": {
-       "median": 9.3935e-16,
-       "largest": 5.6413e-15
+       "median": 8.7083e-16,
+       "largest": 4.0801e-15
       },
       "spiral_m_per_day": {
-       "median": 5.2311e-11,
-       "largest": 3.6189e-10
+       "median": 5.0452e-11,
+       "largest": 4.8536e-10
       },
       "eccentricity": {
-       "median": 1.8041e-16,
-       "largest": 1.3878e-15
+       "median": 1.9429e-16,
+       "largest": 1.1519e-15
       },
       "sideways": {
-       "median": 1.8041e-16,
-       "largest": 1.1449e-15
+       "median": 1.6084e-16,
+       "largest": 8.2052e-16
       },
       "loose": {
-       "median": 5.9935e-16,
-       "largest": 2.8502e-15
+       "median": 5.8807e-16,
+       "largest": 2.9178e-15
       },
       "loose_sideways": {
-       "median": 5.5494e-16,
-       "largest": 2.7383e-15
+       "median": 5.9295e-16,
+       "largest": 3.1091e-15
       },
       "swing": {
-       "median": 5.781e-16,
-       "largest": 2.8692e-15
+       "median": 5.8287e-16,
+       "largest": 2.897e-15
       }
      },
      "10000": {
       "node_m": {
        "median": 1.1176e-08,
-       "largest": 7.8231e-08
+       "largest": 9.6858e-08
       },
       "lean_deg": {
        "median": 1.0658e-14,
-       "largest": 9.5923e-14
+       "largest": 8.3489e-14
       },
       "leaning_deg_per_year": {
-       "median": 2.0817e-14,
-       "largest": 1.2385e-13
+       "median": 2.1219e-14,
+       "largest": 1.6898e-13
       },
       "turning_deg_per_day": {
-       "median": 9.4369e-16,
-       "largest": 7.9398e-15
+       "median": 9.2981e-16,
+       "largest": 5.9674e-15
       },
       "spiral_m_per_day": {
-       "median": 5.0711e-11,
-       "largest": 6.3425e-10
+       "median": 5.1628e-11,
+       "largest": 6.5114e-10
       },
       "eccentricity": {
-       "median": 1.8562e-16,
-       "largest": 1.6237e-15
+       "median": 1.8735e-16,
+       "largest": 1.3461e-15
       },
       "sideways": {
-       "median": 1.6783e-16,
-       "largest": 1.5513e-15
+       "median": 1.648e-16,
+       "largest": 1.7126e-15
       },
       "loose": {
-       "median": 5.5858e-16,
-       "largest": 3.8233e-15
+       "median": 5.7029e-16,
+       "largest": 3.7609e-15
       },
       "loose_sideways": {
-       "median": 5.7072e-16,
-       "largest": 3.6186e-15
+       "median": 5.8287e-16,
+       "largest": 4.0305e-15
       },
       "swing": {
-       "median": 5.5988e-16,
-       "largest": 4.1633e-15
+       "median": 5.6552e-16,
+       "largest": 3.6846e-15
       }
      }
     },
     "ring_years_per_s": {
-     "600": 1177.0,
-     "10000": 5788.7
+     "600": 1008.5,
+     "10000": 5773.9
     }
    },
    {
@@ -451,139 +451,139 @@
     "compiler": "AMD flang version 24.0.0git (https://github.com/ROCm/llvm-project.git bdc35841c97ff51400273b91d7bc05c96e19c2d9)",
     "from_numpy": {
      "node_m": {
-      "median": 7.4695,
-      "largest": 24.338
+      "median": 5.8763,
+      "largest": 24.712
      },
      "lean_deg": {
-      "median": 4.6448e-06,
-      "largest": 2.7886e-05
+      "median": 4.3209e-06,
+      "largest": 2.2094e-05
      },
      "leaning_deg_per_year": {
-      "median": 9.2341e-06,
-      "largest": 2.5345e-05
+      "median": 8.9124e-06,
+      "largest": 3.3875e-05
      },
      "turning_deg_per_day": {
-      "median": 4.2679e-07,
-      "largest": 1.1782e-06
+      "median": 4.3471e-07,
+      "largest": 1.5248e-06
      },
      "spiral_m_per_day": {
-      "median": 0.026261,
-      "largest": 0.11396
+      "median": 0.018761,
+      "largest": 0.13671
      },
      "eccentricity": {
-      "median": 6.9809e-08,
-      "largest": 2.5027e-07
+      "median": 5.1272e-08,
+      "largest": 2.5356e-07
      },
      "sideways": {
-      "median": 6.0428e-08,
-      "largest": 1.7485e-07
+      "median": 6.3841e-08,
+      "largest": 3.0612e-07
      },
      "loose": {
-      "median": 1.7302e-07,
-      "largest": 1.0318e-06
+      "median": 2.3828e-07,
+      "largest": 8.2037e-07
      },
      "loose_sideways": {
-      "median": 2.4448e-07,
-      "largest": 7.5012e-07
+      "median": 2.3545e-07,
+      "largest": 7.4809e-07
      },
      "swing": {
-      "median": 1.9574e-07,
-      "largest": 1.0206e-06
+      "median": 2.3582e-07,
+      "largest": 8.3939e-07
      }
     },
     "place_off_at_the_end_m": {
-     "median": 6463.5,
-     "largest": 16415.0
+     "median": 5691.0,
+     "largest": 25401.0
     },
     "from_double": {
      "600": {
       "node_m": {
-       "median": 5.954,
-       "largest": 26.789
+       "median": 6.1629,
+       "largest": 29.603
       },
       "lean_deg": {
-       "median": 5.2988e-06,
-       "largest": 3.1436e-05
+       "median": 5.1978e-06,
+       "largest": 2.5816e-05
       },
       "leaning_deg_per_year": {
-       "median": 8.8602e-06,
-       "largest": 4.8832e-05
+       "median": 9.1968e-06,
+       "largest": 5.8914e-05
       },
       "turning_deg_per_day": {
-       "median": 4.1561e-07,
-       "largest": 2.101e-06
+       "median": 3.9652e-07,
+       "largest": 1.7774e-06
       },
       "spiral_m_per_day": {
-       "median": 0.020633,
-       "largest": 0.19095
+       "median": 0.020577,
+       "largest": 0.18311
       },
       "eccentricity": {
-       "median": 7.1149e-08,
-       "largest": 4.5086e-07
+       "median": 7.4624e-08,
+       "largest": 3.5475e-07
       },
       "sideways": {
-       "median": 6.4521e-08,
-       "largest": 5.461e-07
+       "median": 6.5286e-08,
+       "largest": 4.5964e-07
       },
       "loose": {
-       "median": 2.1982e-07,
-       "largest": 1.5073e-06
+       "median": 2.2905e-07,
+       "largest": 1.0756e-06
       },
       "loose_sideways": {
-       "median": 2.1865e-07,
-       "largest": 1.2719e-06
+       "median": 2.2062e-07,
+       "largest": 1.3157e-06
       },
       "swing": {
-       "median": 2.1854e-07,
-       "largest": 1.5066e-06
+       "median": 2.2679e-07,
+       "largest": 1.0686e-06
       }
      },
      "10000": {
       "node_m": {
-       "median": 5.7644,
-       "largest": 32.889
+       "median": 5.7735,
+       "largest": 38.812
       },
       "lean_deg": {
-       "median": 4.9618e-06,
-       "largest": 3.7731e-05
+       "median": 4.9333e-06,
+       "largest": 3.8791e-05
       },
       "leaning_deg_per_year": {
-       "median": 9.2101e-06,
-       "largest": 6.4349e-05
+       "median": 9.2219e-06,
+       "largest": 6.6751e-05
       },
       "turning_deg_per_day": {
-       "median": 3.8473e-07,
-       "largest": 2.5116e-06
+       "median": 3.9861e-07,
+       "largest": 2.5282e-06
       },
       "spiral_m_per_day": {
-       "median": 0.019692,
-       "largest": 0.22179
+       "median": 0.020067,
+       "largest": 0.21852
       },
       "eccentricity": {
-       "median": 7.3804e-08,
-       "largest": 4.5221e-05
+       "median": 7.3075e-08,
+       "largest": 5.8776e-07
       },
       "sideways": {
-       "median": 6.5012e-08,
-       "largest": 0.00010498
+       "median": 6.607e-08,
+       "largest": 7.8413e-07
       },
       "loose": {
-       "median": 2.2364e-07,
-       "largest": 0.00052862
+       "median": 2.2342e-07,
+       "largest": 1.3035e-06
       },
       "loose_sideways": {
-       "median": 2.2765e-07,
-       "largest": 0.0026084
+       "median": 2.2842e-07,
+       "largest": 1.646e-06
       },
       "swing": {
-       "median": 2.2413e-07,
-       "largest": 1.976e-05
+       "median": 2.2174e-07,
+       "largest": 1.3426e-06
       }
      }
     },
     "ring_years_per_s": {
-     "600": 7040.4,
-     "10000": 95067.0
+     "600": 7024.4,
+     "10000": 91040.0
     }
    }
   ]
@@ -653,7 +653,7 @@
  "code_sha256": {
   "lab/worldlab/array_flights.F90": "96f298131aaf425ce2007399c0748cf9999be0bbfd57f53515ccba6f3e0c4146",
   "lab/worldlab/array_flights.py": "7bfa6afcc1789314cb988bcbe4201ff5588feab8d6910f2bf11c7170a277e885",
-  "lab/worldlab/array_dynamics.py": "39c58f521ff5b470d8e480b28f8458657d2f260d148f8810c79cb4be10d8ed04",
+  "lab/worldlab/array_dynamics.py": "b23cd12dce649a7806d64a2d0f1a39bbb0d7441976f7720ae7f894e6bd4b6e23",
   "lab/tools/compare_flights.py": "3fc91cc54c8ddb2f4c3f12662b39e4c0bf1666fbd83d5201bc08af2dc4f8d954"
  }
 }

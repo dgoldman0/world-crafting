@@ -2,7 +2,6 @@
 their own arithmetic: points counted on overlapping sheets, squares slid past each other, and frames differentiated."""
 import copy
 import importlib.util
-import json
 import math
 from pathlib import Path
 
@@ -13,13 +12,26 @@ from protection.spectra import film_optics
 from worldlab.array_film import film, film_push, films_ahead, table
 from worldlab.array_hardware import build_types
 from worldlab.array_roll import Roll, around, shake, turning
-from worldlab.array_tile import Setting, TileFails, brightness, size
+from worldlab.array_tile import Setting, TileFails, brightness, materials, size, tube_wall
 
 ROOT = Path(__file__).resolve().parents[2]
-DESIGN = json.loads((ROOT/'lab/arrays/open_moon_design.json').read_text())
 GM, RADIUS = 4.9028e12, 1.9e7
 RATE = math.sqrt(GM/RADIUS**3)
-ANNULUS = dict(titania_um=.1, silica_um=4., coated=True)
+WINDOW, ANNULUS = dict(titania_um=1., silica_um=10., coated=True), dict(titania_um=.1, silica_um=4., coated=True)
+
+
+def ten_km(film, share, gain, ballast_kg):
+    """A tile of 10 km with one of the Open Moon's films."""
+    support = dict(booms='carbon composite tube', cables='Kevlar 49', depth_m=184, bay_m=74, chord_radius_m=.4, hub_m=500,
+                   edge_retreat_m=250, sag_m=40, give_m=5, taper=.06)
+    return dict(side_m=10000, film=film, carrier=dict(material='carrier film', kg_m2=.001), support=support,
+                patches=dict(share=share, gain=gain, kg_m2=.002, switch_J_m2=5, switches_per_orbit=20),
+                store=dict(rim='rim composite', radius_m=36.8, rim_speed_m_s=1000, mount_share=.5, reserve=1.5),
+                power=dict(housekeeping_W=1e4, round_trip=.8, cells_W_kg=200, converters_W_kg=2000, battery_J_kg=576000),
+                avionics_kg=5000, growth=.2, ballast_kg=ballast_kg)
+
+
+TILES = dict(window=ten_km(WINDOW, .25, .4, 8e5), annulus=ten_km(ANNULUS, .5, .35, 6e6))
 
 
 def test_band_totals_match_the_film_product():
@@ -170,9 +182,9 @@ def setting(rolls=(Roll(night_deg=20.), Roll(day_deg=20., night_back=.05))):
 def test_a_sized_tile_adds_up_and_is_the_tile_the_builder_flies():
     supports, tiles, sized = {}, {}, {}
     for name in ('window', 'annulus'):
-        t = sized[name] = size(name, DESIGN['tiles'][name], setting())
+        t = sized[name] = size(name, TILES[name], setting())
         assert t.total_kg == pytest.approx(sum(t.mass_kg.values())) and t.effort['capacity_N_m_s'] == pytest.approx(
-            DESIGN['tiles'][name]['store']['reserve']*t.effort['store_N_m_s'])
+            TILES[name]['store']['reserve']*t.effort['store_N_m_s'])
         for whole, part in zip((supports, tiles), t.case(mesh_divisions=8)):
             whole.update(part)
     built = build_types(dict(supports=supports, tiles=tiles, groups=[]), 'annulus_film.json')
@@ -185,7 +197,7 @@ def test_a_sized_tile_adds_up_and_is_the_tile_the_builder_flies():
 
 
 def test_a_tiles_budget_adds_up_by_hand():
-    spec, place = DESIGN['tiles']['annulus'], setting()
+    spec, place = TILES['annulus'], setting()
     t, light = size('annulus', spec, place), 1361/299792458.
     grown, store, power, patch = 1+spec['growth'], spec['store'], spec['power'], spec['patches']
     spin, held = store['rim_speed_m_s']/store['radius_m'], store['reserve']*t.effort['store_N_m_s']
@@ -226,19 +238,42 @@ def test_light_that_turns_a_tile_has_passed_the_films_ahead():
     assert midnight/noon == pytest.approx(passed[1]/passed[0], rel=1e-3) and midnight < .95*noon
 
 
+def test_the_tubes_of_a_frame_do_not_crumple():
+    """Chords and posts carry twice their load under the lower bound of tests, by what their wound walls crumple by."""
+    row = materials()['carbon composite tube']
+    held = 1-row['wall']['poisson']**2*row['wall']['round_Pa']/row['youngs_modulus_Pa']
+    # This layup crumples in rings or in stripes, where the equation needs its stiffness along and round alone.
+    own = math.sqrt(row['youngs_modulus_Pa']*row['wall']['round_Pa']/held/3)/.605
+    assert own == pytest.approx(tube_wall('carbon composite tube'), rel=1e-3) and own < .7*row['youngs_modulus_Pa']
+    for name, spec in TILES.items():
+        t = size(name, spec, setting())
+        for part in ('radial_boom', 'hub_member'):
+            member = t.support[part]
+            radius = member['chord_radius_m']
+            for tube in ('chord', 'post'):
+                area, load = member[f'{tube}_area_m2'], member[f'maximum_{tube}_compression_N']
+                ratio = 2*math.pi*radius**2/area                          # of the radius to the wall
+                holds = .605*(1-.901*(1-math.exp(-math.sqrt(ratio)/16)))*own/ratio
+                assert holds*area >= (2-1e-3)*load
+    bare = copy.deepcopy(TILES['window'])
+    bare['support']['booms'] = 'carbon composite M55J'                     # stated along its fibres alone
+    with pytest.raises(ValueError, match='no tube'):
+        size('bare', bare, setting())
+
+
 def test_rolls_and_shallow_frames_cost_mass():
-    spec = DESIGN['tiles']['annulus']
+    spec = TILES['annulus']
     still, rolling = (size('a', spec, setting(r)) for r in ((Roll(),), (Roll(day_deg=40.), Roll(night_deg=35.))))
     assert rolling.loads['shake_m_s2'] > 3*still.loads['shake_m_s2']
     assert rolling.loading_kg_m2 > still.loading_kg_m2
     shallow = copy.deepcopy(spec)
-    shallow['support'].update(depth_m=100, bay_m=150, chord_radius_m=1.2)
+    shallow['support'].update(depth_m=80, bay_m=60)
     assert size('a', shallow, setting()).loading_kg_m2 > size('a', spec, setting()).loading_kg_m2
 
 
 def test_tapered_booms_and_ballast_at_the_hub_leave_a_tile_easy_to_turn():
     setting = Setting(GM, RADIUS, 1361., 9100., 8900., 1.5, (Roll(night_deg=20.),))
-    spec = dict(copy.deepcopy(DESIGN['tiles']['annulus']), ballast_kg=0.)
+    spec = dict(copy.deepcopy(TILES['annulus']), ballast_kg=0.)
     del spec['support']['taper']
     plain = size('plain', spec, setting)
     spec['support']['taper'] = .25
@@ -253,8 +288,8 @@ def test_tapered_booms_and_ballast_at_the_hub_leave_a_tile_easy_to_turn():
 
 
 def test_patches_at_rest_dim_the_window_and_the_report_names_what_is_assumed():
-    t = size('window', DESIGN['tiles']['window'], setting())
-    plain = film(DESIGN['tiles']['window']['film'])
+    t = size('window', TILES['window'], setting())
+    plain = film(TILES['window']['film'])
     assert t.film.transmittance == pytest.approx(.95*plain.transmittance)
     assert t.film.patch_share() == pytest.approx(.05*plain.transmittance)
     assert t.film.patch_share(2.) < t.film.patch_share(1.) < t.film.patch_share()
@@ -262,17 +297,17 @@ def test_patches_at_rest_dim_the_window_and_the_report_names_what_is_assumed():
 
 
 def test_definitions_are_refused_where_they_make_no_tile():
-    spec = copy.deepcopy(DESIGN['tiles']['annulus'])
+    spec = copy.deepcopy(TILES['annulus'])
     spec['support']['booms'] = 'Kevlar 49'
     with pytest.raises(ValueError, match='push'):
         size('a', spec, setting())
-    spec = copy.deepcopy(DESIGN['tiles']['annulus'])
+    spec = copy.deepcopy(TILES['annulus'])
     spec['colour'] = 'green'
     with pytest.raises(ValueError, match='colour'):
         size('a', spec, setting())
     with pytest.raises(ValueError):
         film(dict(titania_um=.3, silica_um=4., coated=True))
-    heavy = copy.deepcopy(DESIGN['tiles']['annulus'])
+    heavy = copy.deepcopy(TILES['annulus'])
     heavy['support'].update(depth_m=8, bay_m=8, chord_radius_m=.15, hub_m=500)
     with pytest.raises(TileFails):
         size('a', heavy, setting())

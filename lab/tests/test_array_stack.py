@@ -340,22 +340,31 @@ def test_a_longer_orbit_turns_faster_as_the_chart_takes_it():
     assert rate[1]/rate[0]-1 == pytest.approx(SHAPE_TURNS*.05**2, rel=.02)
 
 
-def test_rows_keep_their_spacing_as_the_star_sees_them():
+@pytest.mark.parametrize('sizes', [(8900., 8900.), (8900., 12400.)])
+def test_rows_keep_their_spacing_as_the_star_sees_them(sizes):
     far, tilt = (lambda lean: 1.9e7+5e4*lean), 5.6
     inner, shade = (lambda r: 1.75e6+.0046*r), (lambda r: 6.9e6+.0046*r)
-    leans, kinds = rows(8900., far, [inner, shade], tilt, lap_m=700.)
-    radius, across = np.array([far(x) for x in leans]), np.radians(leans+tilt)
-    height, slant = radius*np.sin(across), 8900.*np.cos(across)              # with the star on the other side
+    leans, kinds = rows(sizes, far, [inner, shade], tilt, lap_m=700.)
+    radius, across, own = np.array([far(x) for x in leans]), np.radians(leans+tilt), np.array(sizes)[kinds]
+    height, slant = radius*np.sin(across), np.cos(across)                    # with the star on the other side
     inside, joint = height[1:] < shade(radius[1:]), np.diff(kinds) != 0
-    step = np.diff(height)/((slant[1:]+slant[:-1])/2)
-    assert inside.sum() > 500 and step[inside & ~joint] == pytest.approx(1., abs=1e-3) and (step[~inside] > .999).all()
-    assert joint.sum() == 1 and step[joint] == pytest.approx(1-700/8900, abs=2e-3)
-    edge = radius*np.sin(np.radians(leans-tilt))+4450*np.cos(np.radians(leans-tilt))
+    apart = (own[1:]+own[:-1])/2                                             # half of a row of either
+    step = np.diff(height)/(apart*(slant[1:]+slant[:-1])/2)
+    assert inside.sum() > 400 and step[inside & ~joint] == pytest.approx(1., abs=1e-3) and (step[~inside] > .999).all()
+    assert joint.sum() == 1 and step[joint] == pytest.approx(1-700/apart[joint], abs=2e-3)
+    edge = radius*np.sin(np.radians(leans-tilt))+own/2*np.cos(np.radians(leans-tilt))
     last = int(np.flatnonzero(joint)[0])                                     # each kind fills its own shade and stops there
     assert edge[last] >= inner(radius[last]) and edge[last-1] < inner(radius[last-1])
     assert edge[-1] >= shade(radius[-1]) and edge[-2] < shade(radius[-2])
-    more, longer = rows(8900., far, [inner, shade], tilt, lap_m=700., spare=[2, 0])
+    more, longer = rows(sizes, far, [inner, shade], tilt, lap_m=700., spare=[2, 0])
     assert (longer == 0).sum() == (kinds == 0).sum()+2 and abs(len(more)-len(leans)) < 2
+    # A kind that hands over at a lean stops at the first ring there, and the next one fills the shade that both serve.
+    handed, three = rows([7000., *sizes], far, [inner, inner, shade], tilt, 700., None, [5., None, None])
+    first = handed[three == 0]
+    assert first[-2] < 5. <= first[-1] and set(three) == {0, 1, 2}
+    end = int(np.flatnonzero(three == 1)[-1])
+    reached = [far(x)*math.sin(math.radians(x-tilt))+sizes[0]/2*math.cos(math.radians(x-tilt)) for x in handed[[end-1, end]]]
+    assert reached[1] >= inner(far(handed[end])) and reached[0] < inner(far(handed[end-1]))
 
 
 def test_rows_stay_closed_where_a_ring_lies_far_out_beyond_a_run_of_the_other_side():
@@ -364,7 +373,7 @@ def test_rows_stay_closed_where_a_ring_lies_far_out_beyond_a_run_of_the_other_si
     radius[300:] += 90e3                                                     # eighty rings of the other side
     edge = np.full(count, 6.9e6)
     closer = np.where(np.arange(count-1) == 299, 1500., 0.)
-    lean = np.radians(follow(row, radius, edge, tilt, closer, .4*row))
+    lean = np.radians(follow(row-closer, radius, edge, tilt, .4*row))
     assert lean[0] == pytest.approx(.4*row/radius[0]) and lean[300] < lean[299] and (np.delete(np.diff(lean), 299) > 0).all()
     for star in np.radians([tilt, 0., -tilt]):
         height, slant = radius*np.sin(lean+star), row*np.cos(lean+star)
@@ -386,9 +395,13 @@ def test_a_stack_gives_every_ring_its_room_with_the_least_steering():
         radii = stack.node_m[stack.order[:, 0], stack.order[:, 1]]
         assert (np.diff(radii) >= _steps(stack.order, needs)-.1).all()
         assert np.abs(stack.share).max() <= stack.steering_share+.01
-        share, weight, off = (x[0, 0] for x in chart[0].steering(np.array([stack.node_m[1, 200]]), leans[200]))
-        assert stack.share[1, 200] == pytest.approx(share, abs=.02)
-        assert stack.weight[1, 200] == pytest.approx(weight, abs=2e-3)
+        # Every ring gets the very roll that stops its drift by the chart, where one roll gives way to the other as well.
+        for node_m, share, weight in zip(stack.node_m, stack.share, stack.weight):
+            drift, rests = chart[0].at(node_m, leans, paired=True)
+            assert max(abs(np.interp(x, ROLLS, d)) for x, d in zip(share, drift.T)) < 1e-12
+            assert weight == pytest.approx([np.interp(x, ROLLS, w) for x, w in zip(share, rests.T)])
+        alone = [x[0, 0] for x in chart[0].steering(np.array([stack.node_m[1, 200]]), leans[200])]
+        assert alone == pytest.approx([x[1, 200] for x in (stack.share, stack.weight, stack.off_shape)], abs=1e-12)
     assert found['alternate'].changes == 2*n-1 and 10 < found['blocks'].changes < n
     assert found['blocks'].steering_share < found['alternate'].steering_share and found['blocks'].lean_deg.shape == (2, n)
     kept = lay(chart, leans, np.zeros(n, int), needs, found['blocks'].order)                 # the same order, spaced anew

@@ -10,10 +10,10 @@ add mass. The round repeats until the mass settles.
 The patches rest half switched, so that they can add light's push or take it away. Facing edges switched apart turn the
 tile, all edges switched together shape its ring, and at rest they dim the light the film passes by half their gain.
 
-The support is python/engineering/array_support.py's square of film on curved cable edges, four booms and a hub. The
-booms may taper toward the corners, which is where tiles pass each other closest. Ballast at the hub sets how far light
-stretches a tile's ring, and barely makes the tile harder to turn. Each part names a material from
-lab/arrays/materials.json, and the report lists the parts that rest on assumed values.
+The support is python/engineering/array_support.py's square of film on curved cable edges, four booms and a hub, built of
+tubes whose walls are thick enough not to crumple. The booms may taper toward the corners, which is where tiles pass each
+other closest. Ballast at the hub sets how far light stretches a tile's ring, and barely makes the tile harder to turn.
+Each part names a material from lab/arrays/materials.json, and the report lists the parts that rest on assumed values.
 Left open: wrinkles and creases, joints, unfolding, heat bending, vibration under the switching patches, ageing, and
 the strength of the mounts.
 """
@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-from engineering.array_support import SupportInfeasible, scalloped_support
+from engineering.array_support import SupportInfeasible, scalloped_support, wall_modulus
 from engineering.array_tile import Material, membrane_coefficient
 from shared.constants import SPEED_OF_LIGHT
 from .array_energy import fields, number
@@ -56,6 +56,15 @@ def _material(name, role):
     if row is None or row['role'] != role:
         raise ValueError(f'{name!r} is no {role} material of the table')
     return Material(*(float(row[k]) for k in ('density_kg_m3', 'youngs_modulus_Pa', 'admissible_stress_Pa')))
+
+
+@lru_cache(maxsize=None)
+def tube_wall(name):
+    """What the wall of a tube of this material crumples by, Pa."""
+    row = materials()[name]
+    if 'wall' not in row:
+        raise ValueError(f'{name!r} states no wall, so no tube can be made of it')
+    return wall_modulus(row['youngs_modulus_Pa'], *(row['wall'][k] for k in ('round_Pa', 'shear_Pa', 'poisson')))
 
 
 @dataclass(frozen=True)
@@ -171,7 +180,7 @@ def size(name, spec, setting):
                  bay_m=s['bay_m'], chord_radius_m=s['chord_radius_m'], hub_side_m=s['hub_m'],
                  allowable_anchor_retreat_m=s['give_m'], allowable_lateral_deflection_m=s['give_m'],
                  membrane_normal_pressure_Pa=load, structural_acceleration_m_s2=STEP_FACTOR*shaken,
-                 boom_taper=s.get('taper', 1.))
+                 boom_taper=s.get('taper', 1.), tube_wall_modulus_Pa=tube_wall(s['booms']))
     dimensions = {k: v for k, v in built.items() if k not in ('side_m', 'tension_N_m', 'edge_retreat_m')}
     try:
         support = scalloped_support(side, tension, s['edge_retreat_m'], push, pull, **dimensions)
@@ -226,11 +235,11 @@ def size(name, spec, setting):
     effort = dict(worst, capacity_N_m_s=capacity, grip_N_m=grip, pitch_torque_N_m=lean+missing,
                   pitch_share=(lean+missing)/(grip*light), rim_stress_share=rim.density_kg_m3*store['rim_speed_m_s']**2
                   / rim.admissible_stress_Pa, peak_W=peak, steady_W=steady)
+    walls = [support[m][f'{part}_thin_wall_ratio'] for m in ('radial_boom', 'hub_member') for part in ('chord', 'post')]
     loads = dict(support=built, tension_N_m=tension, load_Pa=load, shake_m_s2=shaken,
                  carrier_stress_share=stress/carrier.admissible_stress_Pa,
                  sheet_period_s=math.sqrt(2)*side*math.sqrt(sheet/tension),
-                 wall_over_radius=max(support[m][f'{part}_thin_wall_ratio'] for m in ('radial_boom', 'hub_member')
-                                      for part in ('chord', 'post')))
+                 wall_over_radius=max(walls), thinnest_wall_over_radius=min(walls))
     named = dict(booms=s['booms'], cables=s['cables'], carrier=spec['carrier']['material'], rims=store['rim'])
     assumed = sorted(f'{part} ({m})' for part, m in named.items() if materials()[m]['evidence'] == 'assumed')
     half_depth = max(support['half_depth_m'], store['radius_m'])

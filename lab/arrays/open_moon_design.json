@@ -1,6 +1,6 @@
 {
- "schema": "worldlab.array-design/2",
- "id": "open-moon-14km-tiles",
+ "schema": "worldlab.array-design/3",
+ "id": "open-moon-mixed-tiles",
  "world": {
   "gm_m3_s2": 4902800118000,
   "radius_m": 1737400,
@@ -23,9 +23,9 @@
   }
  },
  "tiles": {
-  "window": {
+  "inner window": {
    "job": "climate filter over the Moon's disc; its patches at rest are the 5% dimmer",
-   "side_m": 14000,
+   "side_m": 11000,
    "film": {
     "titania_um": 1,
     "silica_um": 10,
@@ -43,20 +43,20 @@
     "switches_per_orbit": 20
    },
    "support": {
-    "booms": "carbon composite M55J",
+    "booms": "carbon composite tube",
     "cables": "Kevlar 49",
-    "depth_m": 252,
-    "bay_m": 378,
-    "chord_radius_m": 3.02,
-    "hub_m": 700,
-    "edge_retreat_m": 350,
-    "sag_m": 56,
-    "give_m": 7,
+    "depth_m": 278,
+    "bay_m": 111,
+    "chord_radius_m": 0.5,
+    "hub_m": 550,
+    "edge_retreat_m": 275,
+    "sag_m": 44,
+    "give_m": 5.5,
     "taper": 0.06
    },
    "store": {
     "rim": "rim composite",
-    "radius_m": 51.5,
+    "radius_m": 40.5,
     "rim_speed_m_s": 1000,
     "mount_share": 0.5,
     "reserve": 1.5
@@ -70,11 +70,60 @@
    },
    "avionics_kg": 5000,
    "growth": 0.2,
-   "ballast_kg": 1730000
+   "ballast_kg": 700000
   },
-  "annulus": {
+  "outer window": {
+   "job": "climate filter over the Moon's disc; its patches at rest are the 5% dimmer",
+   "side_m": 13000,
+   "film": {
+    "titania_um": 1,
+    "silica_um": 10,
+    "coated": true
+   },
+   "carrier": {
+    "material": "carrier film",
+    "kg_m2": 0.001
+   },
+   "patches": {
+    "share": 0.25,
+    "gain": 0.4,
+    "kg_m2": 0.002,
+    "switch_J_m2": 5,
+    "switches_per_orbit": 20
+   },
+   "support": {
+    "booms": "carbon composite tube",
+    "cables": "Kevlar 49",
+    "depth_m": 328,
+    "bay_m": 131,
+    "chord_radius_m": 0.65,
+    "hub_m": 650,
+    "edge_retreat_m": 325,
+    "sag_m": 52,
+    "give_m": 6.5,
+    "taper": 0.06
+   },
+   "store": {
+    "rim": "rim composite",
+    "radius_m": 47.8,
+    "rim_speed_m_s": 1000,
+    "mount_share": 0.5,
+    "reserve": 1.5
+   },
+   "power": {
+    "housekeeping_W": 10000,
+    "round_trip": 0.8,
+    "cells_W_kg": 200,
+    "converters_W_kg": 2000,
+    "battery_J_kg": 576000
+   },
+   "avionics_kg": 5000,
+   "growth": 0.2,
+   "ballast_kg": 1030000
+  },
+  "inner annulus": {
    "job": "ultraviolet filter beyond the disc, clear to visible light",
-   "side_m": 14000,
+   "side_m": 20000,
    "film": {
     "titania_um": 0.1,
     "silica_um": 4,
@@ -85,27 +134,27 @@
     "kg_m2": 0.001
    },
    "patches": {
-    "share": 0.5,
+    "share": 0.2,
     "gain": 0.35,
     "kg_m2": 0.002,
     "switch_J_m2": 5,
     "switches_per_orbit": 20
    },
    "support": {
-    "booms": "carbon composite M55J",
+    "booms": "carbon composite tube",
     "cables": "Kevlar 49",
-    "depth_m": 121,
-    "bay_m": 182,
-    "chord_radius_m": 1.45,
-    "hub_m": 700,
-    "edge_retreat_m": 350,
-    "sag_m": 56,
-    "give_m": 7,
+    "depth_m": 319,
+    "bay_m": 223,
+    "chord_radius_m": 0.65,
+    "hub_m": 1000,
+    "edge_retreat_m": 500,
+    "sag_m": 80,
+    "give_m": 10,
     "taper": 0.06
    },
    "store": {
     "rim": "rim composite",
-    "radius_m": 51.5,
+    "radius_m": 73.6,
     "rim_speed_m_s": 1000,
     "mount_share": 0.5,
     "reserve": 1.5
@@ -119,30 +168,99 @@
    },
    "avionics_kg": 5000,
    "growth": 0.2,
-   "ballast_kg": 11800000
+   "ballast_kg": 8090000
+  },
+  "outer annulus": {
+   "job": "ultraviolet filter beyond the disc, clear to visible light",
+   "side_m": 20000,
+   "film": {
+    "titania_um": 0.1,
+    "silica_um": 4,
+    "coated": true
+   },
+   "carrier": {
+    "material": "carrier film",
+    "kg_m2": 0.001
+   },
+   "patches": {
+    "share": 0.33,
+    "gain": 0.35,
+    "kg_m2": 0.002,
+    "switch_J_m2": 5,
+    "switches_per_orbit": 20
+   },
+   "support": {
+    "booms": "carbon composite tube",
+    "cables": "Kevlar 49",
+    "depth_m": 253,
+    "bay_m": 177,
+    "chord_radius_m": 0.5,
+    "hub_m": 1000,
+    "edge_retreat_m": 500,
+    "sag_m": 80,
+    "give_m": 10,
+    "taper": 0.06
+   },
+   "store": {
+    "rim": "rim composite",
+    "radius_m": 73.6,
+    "rim_speed_m_s": 1000,
+    "mount_share": 0.5,
+    "reserve": 1.5
+   },
+   "power": {
+    "housekeeping_W": 10000,
+    "round_trip": 0.8,
+    "cells_W_kg": 200,
+    "converters_W_kg": 2000,
+    "battery_J_kg": 576000
+   },
+   "avionics_kg": 5000,
+   "growth": 0.2,
+   "ballast_kg": 14070000
   }
  },
  "stack": {
   "kinds": [
    {
-    "tile": "window",
-    "shades_to_m": 1737400,
-    "inmost_m": 17400000
+    "tile": "inner window",
+    "to_deg": 6,
+    "inmost_m": 17400000,
+    "overlap_along_m": 480,
+    "overlap_across_m": 800,
+    "steeper_deg": 1.02
    },
    {
-    "tile": "annulus",
+    "tile": "outer window",
+    "shades_to_m": 1737400,
+    "inmost_m": 17400000,
+    "overlap_along_m": 540,
+    "overlap_across_m": 800,
+    "steeper_deg": 0.86
+   },
+   {
+    "tile": "inner annulus",
+    "to_deg": 21,
+    "inmost_m": 17400000,
+    "overlap_along_m": 780,
+    "overlap_across_m": 1050,
+    "steeper_deg": 0.56
+   },
+   {
+    "tile": "outer annulus",
     "shades_to_m": 6949600,
-    "inmost_m": 17400000
+    "inmost_m": 17400000,
+    "overlap_along_m": 780,
+    "overlap_across_m": 1250,
+    "steeper_deg": 0.56
    }
   ],
   "order": "blocks",
-  "shape": 0.046,
+  "shape": 0.05,
+  "together": 0.5,
   "swing_deg": 0.5,
-  "overlap_along_m": 560,
-  "overlap_across_m": 980,
   "joint_overlap_m": 1200,
-  "steeper_deg": 1.1,
-  "keeping_error_m": 40,
+  "keeping_error_m": 45,
   "crossing_error_m": 30,
   "gate_m": 150,
   "service_deg": 25,
@@ -154,7 +272,7 @@
     "day_deg": 35
    }
   },
-  "steering_limit": 0.6,
+  "steering_limit": 0.45,
   "flaws": {
    "heavier": 0.01,
    "uneven": 0.003
