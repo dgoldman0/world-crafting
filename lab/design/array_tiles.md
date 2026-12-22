@@ -1,7 +1,7 @@
 # Designing an array from its tiles' parts
 
 21 December 2026, extended 22 December 2026 · [Array programme](array.md) · [Building and flying a few tiles](array_builder.md) ·
-[Record](../validation/array_design.json) · [Compiled flights](../validation/array_flights.json) ·
+[Tile science](tiles/README.md) · [Record](../validation/array_design.json) · [Compiled flights](../validation/array_flights.json) ·
 [Limits of the core](../../notes/array.md)
 
 A tile is defined by its parts, and the lab works out the rest: its weight, its depth, the light it catches behind other
@@ -356,7 +356,8 @@ for 14% more tiles.
 
 - **Assumed parts.** The carrier film, the rims, the switched patches and the power supply have no measured hardware
   behind them, and the figures for booms and cables describe new material at room temperature. The two flaws of the
-  steered tiles are assumed as well.
+  steered tiles are assumed as well. Component-level studies examining these targets appear in
+  [tiles/README.md](tiles/README.md), beginning with [cryogenic switchable optical patches](tiles/cryogenic_patches.md).
 - **Knowing where a tile is.** The steering takes each tile's place and speed as known. Holding a tile within 30 m needs
   them to a few metres, by a means that is still to be designed.
 - **The sheet and frame.** Wrinkles, joints, unfolding, heat bending and vibration under the switched patches lie outside

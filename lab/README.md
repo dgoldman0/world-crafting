@@ -191,6 +191,10 @@ the rings, which takes many times as long.
 OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python python -m worldlab.array_design lab/arrays/open_moon_design.json --flights cpu --workers 6 --threads 4
 ```
 
+Component-level hardware studies examining the tile sizing's assumed parts appear in
+[design/tiles/README.md](design/tiles/README.md), starting with
+[cryogenic switchable optical patches](design/tiles/cryogenic_patches.md).
+
 ## A compute machine
 
 The heavy runs can go to a second machine that holds no version control. It keeps a copy of the lab's code at one

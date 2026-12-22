@@ -18,6 +18,8 @@ the propagated trajectories. Since 21 December 2026 a case can describe its whol
 ([record](../lab/validation/array_fleet.json)). Since the same day a [design command](../lab/design/array_tiles.md)
 sizes tiles of one kind or several from their parts, orders the rings of the whole stack, flies them through six years
 and lets a sample of their tiles steer themselves by light ([record](../lab/validation/array_design.json)).
+Component-level studies examining the tile sizing's assumed hardware appear in
+[lab/design/tiles/README.md](../lab/design/tiles/README.md).
 
 ## What the core computes
 

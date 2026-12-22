@@ -16,7 +16,8 @@ themselves through six years by their patches, their roll and their shingle, whi
 of their paths, and every gap between rings gets the room that its own two rings were seen to ask for. It also sizes the
 tubes of the frames against crumpling, which a first design of the same day with 14 km tiles would have failed. The
 checks leave several things open, among them assumed materials, the sheet's own bending and how a tile knows its place
-([list](array_tiles.md#what-stays-open)).
+([list](array_tiles.md#what-stays-open)), addressed component by component in
+[tile science and hardware design](tiles/README.md).
 
 **21 December 2026.** A [tile is now defined by its parts](array_tiles.md), and a design command sizes it, flies a year
 of its rings and orders them into a stack. The rings' [flights are compiled](array_tiles.md#compiled-flights) for the
