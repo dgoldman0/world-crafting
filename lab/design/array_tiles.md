@@ -113,8 +113,11 @@ afterwards misjudged the rolls by a quarter and more near the edge of the stack.
 
 **The slow spiral.** A shingled tile leans along its motion, so light pushes it back a little by day and on by night. The
 films ahead weaken the night's push, and a ring left alone sinks by about 50 km a year and falls out of step with the
-Sun. Tiles whose shingle gets a little steeper by night balance that push by themselves, by about 0.5 to 1° here, and
-the patches stay free for the rest.
+Sun. Tiles whose shingle gets a little steeper by night balance that push by themselves, by about 0.4 to 0.8° here, and
+the patches stay free for the rest. The same push along the motion sets the far point of an orbit aside of the line to the
+Sun, by 0.0013 of the orbit's size, where the light that the films absorb feeds the orbit. Before this was counted, orbits
+grew by 45 m a day, and the patches spent up to a fifth of their strength on taking that back. Rings left to themselves
+now keep their size within about 10 m a day through four years, from each of the six start dates.
 
 ## Keeping the rings on their paths
 
@@ -122,7 +125,9 @@ Light alone keeps the rings in place ([array_keeping.py](../worldlab/array_keepi
 to a year of steered tiles.
 
 **Through the seasons.** The Sun stands up to 5.1° to one side of the stack and then to the other, which lights its two
-sides unequally. Patches that follow the seasons bring all rings onto one slow motion that they share.
+sides unequally. Patches that follow the seasons bring all rings onto one slow motion that they share. Part of it is a
+widening and narrowing of the orbits in about 400 days, which the Moon's eccentric path round Earth gives them and which
+they are left to. It reaches 4.5 km near the middle of the stack and 0.3 km at a lean of 24°.
 
 **Through the months.** Earth swings each orbit once and twice a month, neighbours a little differently and the two sides
 apart, since the stack as a whole tilts by up to 0.6° against Earth's path. The patches also give rings that lie next to

@@ -136,9 +136,9 @@ def test_launches_come_to_rest_wherever_they_start():
     assert settling(air, rings, 1.9e7)[0] == pytest.approx(flown['eccentricity'].mean(), rel=.25)
 
 
-@pytest.mark.parametrize('height', [0., 4.])
+@pytest.mark.parametrize('height, sideways', [(0., 0.), (4., 0.), (0., .02)])
 @pytest.mark.parametrize('patches', [(0., 0., 0., 0.), (.6, 0., 0., 0.), (0., -.5, 0., .8)])
-def test_what_light_does_in_a_turn_matches_a_flight_through_one(height, patches):
+def test_what_light_does_in_a_turn_matches_a_flight_through_one(height, sideways, patches):
     """Six rings, each alone with a weak star that stands still, through one whole turn of its own."""
     lean, node, shape = [2., -4., 12., -16., 9., 24.], np.linspace(1.76e7, 2e7, 6), np.array([.03, .05, .04, .06, .05, .02])
     roll = dict(night_deg=[0., 35., 20., 0., 0., 10.], day_deg=[0., 0., 0., 40., 15., 0.],
@@ -152,17 +152,19 @@ def test_what_light_does_in_a_turn_matches_a_flight_through_one(height, patches)
         sky = Sky(t, np.tile(star, (len(t), 1)), [], np.tile([0., 0., 1.], (len(t), 1)), **faint)
         rings = Rings(GM, BODY, PUSH, .05, lean[i], shingle_deg=1.5, steeper_deg=.7, patches=np.array(patches)[None, None],
                       **{k: x[i] for k, x in roll.items()})
-        q, v = rings.start(sky, node[i]/(1-shape[i]), shape[i])
+        q, v = rings.start(sky, node[i]/(1-shape[i]), shape[i], sideways)
         *_, q1, v1 = carry(sky, rings, q, v, keep=steps)
         (h, a, b), (h1, a1, b1) = whole(q, v), whole(q1, v1)
         far = lambda h, q, v: q/np.linalg.norm(q)-np.cross(v, h)/GM
         moved, tipped = far(h1, a1, b1)-far(h, a, b), h1/np.linalg.norm(h1)-h/np.linalg.norm(h)
         top, side = a/np.linalg.norm(a), math.copysign(1., lean[i])
         flown = np.array([h1@h1/(h@h)-1, moved@top, moved@ahead, side*(tipped@top), -side*(tipped@ahead)])
-        film, quarters = light_per_turn(sky, rings, node[i], shape[i], height)
+        film, quarters = light_per_turn(sky, rings, node[i], shape[i], height, sideways=sideways)
         found = (film+quarters@np.array(patches))[:, 0]*turn
         assert found == pytest.approx(flown, abs=8e-3*np.abs(flown[2]))
         assert found[2] < 0                                               # the far point is driven against the motion
+        alone, none = light_per_turn(sky, rings, node[i], shape[i], height, sideways=sideways, patches=False)
+        assert none is None and (alone == film).all()
 
 
 def test_the_light_of_a_turn_does_not_hang_on_where_the_steps_fall():
@@ -201,13 +203,18 @@ def test_the_star_runs_ahead_of_its_even_place_as_kepler_says():
 
 
 def test_a_steeper_night_keeps_an_orbit_its_size(by):
-    air = Sky.circles(365., 2700., star=STAR, bodies=[PLANET], **LIGHT)
-    rings = Rings(GM, BODY, np.array([PUSH, PUSH, 0*PUSH]), .04, np.full(3, 13.), shingle_deg=1.5)    # the last flies unlit
-    rings.steeper = np.where(np.arange(3) == 1, steadying(air, rings.take(slice(0, 1)), 1.92e7, .045), 0.)
-    found = at_rest(air, rings, np.full(3, 1.92e7), np.array([.045, .045, 0.]), 3, by)
+    """A ring that barely leans faces a star that is alone all year, and its growth shows without the swings of a month."""
+    air, shape = Sky.circles(365., 2700., star=STAR, **LIGHT), .051
+    rings = Rings(GM, BODY, np.array([PUSH, PUSH, 0*PUSH]), .05, np.full(3, .5), shingle_deg=1.5)     # the last flies unlit
+    rings.steeper = np.where(np.arange(3) == 1, steadying(air, rings.take(slice(0, 1)), 1.92e7, shape), 0.)
+    found = at_rest(air, rings, np.full(3, 1.92e7), np.array([shape, shape, 0.]), 3, by)
+    assert found['eccentricity'][:2] == pytest.approx(shape, abs=2e-4) and 0 < math.degrees(rings.steeper[1]) < 2.
     spiral = found['spiral_m_per_day']-found['spiral_m_per_day'][2]
-    assert spiral[0] < -100 and abs(spiral[1]) < .15*abs(spiral[0])
-    assert 0 < math.degrees(rings.steeper[1]) < 2.
+    assert spiral[0] < -100 and abs(spiral[1]) < .01*abs(spiral[0])
+    # The shingle drives the far point aside, too, by what the turning of the orbit's axis against the star leaves of it.
+    lit, aside = rings.take(slice(0, 2)), found['sideways'][:2]
+    _, toward, along, *_ = light_per_turn(air, lit, 1.92e7, shape, sideways=aside, patches=False)[0]
+    assert aside == pytest.approx(-shape*toward/along, abs=2e-4) and aside[1] > .0015
 
 
 @pytest.mark.skipif(not DEFAULT_KERNEL.exists(), reason='the ephemeris is kept outside Git')

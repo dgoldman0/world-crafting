@@ -253,10 +253,12 @@ def settle(year, rings, node_m, shape, *, ahead=0., by=None, rounds=(5, 7), tell
     """Launches and patches that keep each tile's mean orbit at its radius, shape and lean through a year without shadows.
 
     Each round flies the year. The first rounds take out what a tile's own launch and steady settings cause: the circling
-    of its shape about its rest, the growth of its orbit, and the miss of its lean and of its highest point. What is slow
-    and left is the outside body's doing, nearly the same for every ring. In the last rounds the patches bring all tiles
-    onto the mean of their slow motions, so that the stack drifts as one. Two flights with a nudge at the launch show how a
-    shape answers. The rolls stay as they are: one year cannot tell the drift of a plane from its yearly wobble."""
+    of its shape about its rest, the growth of its orbit beside that of the others, and the miss of its lean and of its
+    highest point. What is slow and left is the outside body's doing, nearly the same for rings that lean alike. Where its
+    own path is no circle, the orbits also widen and narrow in about 400 days, by some kilometres where they lean little and
+    by less where they lean more, and a single year sees a part of that as growth. In the last rounds the patches bring all
+    tiles onto the mean of their slow motions, so that the stack drifts as one. Two flights with a nudge at the launch show
+    how a shape answers. The rolls stay as they are: one year cannot tell the drift of a plane from its yearly wobble."""
     sky, gm, n = year.sky, rings.gm, len(rings.lean)
     full = lambda x: np.broadcast_to(np.asarray(x, float), n).copy()
     node_m, shape, lean, side = full(node_m), full(shape), np.abs(rings.lean), rings.side
@@ -266,14 +268,14 @@ def settle(year, rings, node_m, shape, *, ahead=0., by=None, rounds=(5, 7), tell
     x = (lean-lean.mean())/max(np.ptp(lean)/2, .01)
     powers = np.stack([x**j for j in range(min(ALONG+1, len(np.unique(lean.round(3)))))], 1)
     smooth = np.linalg.pinv(powers).T@powers.T
-    launch = dict(scale=full(1.), toward=shape.copy(), sideways=.02*shape, tilt=full(0.),
-                  aside=-side*np.sin(lean)*year.star_ahead[0], ahead=full(ahead))
+    launch, nudge = dict(scale=full(1.), toward=shape.copy(), sideways=.02*shape, tilt=full(0.),
+                         aside=-side*np.sin(lean)*year.star_ahead[0], ahead=full(ahead)), 2e-3
     light = Light(sky, rings, node_m, shape, np.abs(year.height_deg).max()+2.)
-    rest = light_per_turn(sky, rings, node_m, shape)[0][SHAPE]
-    rest[0] = 0.                                       # an orbit that keeps its size
+    rest, tipped = (light_per_turn(sky, rings, node_m, shape, sideways=x, patches=False)[0][SHAPE] for x in (0., nudge))
+    fed = (tipped[0]-rest[0])/nudge                    # what light adds to an orbit whose far point rests aside of the star
     own, extra = np.zeros((3, n)), np.zeros((3, len(year.marks), n))                      # wanted beside the light at rest
     height = np.repeat(year.height_deg[:, None], n, 1)
-    days, nudge = np.linspace(0., year.last, 120), 2e-3
+    days = np.linspace(0., year.last, 120)
     curve, circling, grown, slowly = year.basis(days), None, None, None
 
     def flown(launch):
@@ -281,6 +283,7 @@ def settle(year, rings, node_m, shape, *, ahead=0., by=None, rounds=(5, 7), tell
         return year.mean_orbits(gm, side, q, v)
 
     for turn in range(sum(rounds)+1):
+        rest[0] = fed*shape*rest[1]/(rest[2]+own[2])   # so that light leaves the orbit its size where its shape rests
         wanted = (rest+own)[:, None]+extra
         rings.patches = light.levels(wanted, height)
         found = flown(launch)
@@ -308,6 +311,7 @@ def settle(year, rings, node_m, shape, *, ahead=0., by=None, rounds=(5, 7), tell
         if turn < rounds[0]:                           # what the tile's own launch and steady settings do
             size, x, y = np.einsum('ds,csj->cdj', curve, slow)
             mean, growth = size.mean(0), np.polynomial.polynomial.polyfit(days, size, 1)[1]
+            growth = growth-growth@smooth              # what all share, none has to give up
             # The resting shape and the circling about it, by least squares.
             z, waves = x+1j*y, np.exp(1j*circling*days[:, None])
             loose = (np.mean(waves.conj()*z, 0)-waves.mean(0).conj()*z.mean(0))/(1-np.abs(waves.mean(0))**2)

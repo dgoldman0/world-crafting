@@ -198,7 +198,33 @@ def test_rings_settle_onto_one_slow_motion(year, by, settled):
     size, toward, _, x, y, _ = year.mean_orbits(GM, out.rings.side, q, v)
     assert size.mean(0) == pytest.approx(out.node_m, rel=1e-3) and toward.mean(0) == pytest.approx(out.shape, abs=2e-3)
     assert year.middle(x) == pytest.approx(np.sin(np.abs(out.rings.lean)), abs=1e-4)
-    assert np.abs(year.middle(y)).max() < 1e-4
+    assert np.abs(year.middle(y)).max() < 1e-4 and np.abs(year.drift(size)).max() < 12.
+
+
+def test_light_leaves_the_orbits_their_size_and_the_rest_is_shared(year, by):
+    """A planet whose path is no circle widens and narrows all orbits, by less where they lean more. Rings leave that to it,
+    and hold their patches for what light does amiss: here the shingle of one of them is too steep by night."""
+    air, e, sizes, patches = year.sky, .055, [], []
+    mean = 2*np.pi*air.times/PLANET['period_s']
+    eccentric = mean
+    for _ in range(20):
+        eccentric = mean+e*np.sin(eccentric)
+    path = PLANET['distance_m']*np.stack([np.cos(eccentric)-e, math.sqrt(1-e*e)*np.sin(eccentric), 0*mean], 1)
+    year = Year(Sky(air.times, air.star, [(PLANET['gm'], path), air.bodies[1]], air.pole, *LIGHT.values()))
+    lean, node = np.array([6., 12., 18., -6., -12., -18.]), np.array([1.86e7, 1.875e7, 1.91e7]*2)
+    rings = Rings(GM, BODY, PUSH, .055, lean, shingle_deg=1.2)
+    rings.radius, even = keeping.NO_SHADOW, steadying(year.sky, rings, node, .045)
+    for more in (0., .3):
+        rings.steeper = even+np.radians(more)*(np.arange(6) == 1)
+        out = settle(year, rings, node, .045, by=by)
+        q, v, *_ = (by.carry if by else keeping.carry)(year.sky, out.rings, *out.state(year.sky), keep=keeping.EVERY)
+        sizes.append(year.slowly(year.mean_orbits(GM, out.rings.side, q, v)[0]))
+        patches.append(out.rings.patches)
+    for size in sizes:
+        assert np.ptp(size, 0).min() > 1e4 and np.abs(size-node-(size-node).mean(1)[:, None])[year.inside].max() < 2500.
+    moved = np.abs(patches[1]-patches[0]).max((0, 2))
+    assert moved[1] > .1 and moved[[0, 2, 3, 4, 5]].max() < .1*moved[1]
+    assert np.abs(patches[0][:, [1, 4]]).max() < .15                       # these weigh nearly what rests them at the shape
 
 
 def test_a_change_of_the_shape_is_taken_back_with_what_becomes_of_it(year):
@@ -261,7 +287,7 @@ def test_a_flawed_tile_keeps_to_its_path_by_steering(year, by, settled):
     real = out.with_shadow(year, BODY)
     plan = steer(year, real, Course(q, v), keeping.LIGHT_HAND, by=by)
     assert plan.in_radius_m[[1, 2, 4, 5]].max() < 20. < plan.in_radius_m[[0, 3]].min()      # the shadow kicks the inner ones
-    assert plan.in_radius_m.max() < 1500. and plan.patches.max() < .7
+    assert plan.in_radius_m.max() < 1500. and plan.patches.max() < .9
     assert plan.course.trims.shape == ((len(q)-1)//plan.course.piece, 6, 3)
     held = steer(year, real, plan.course, keeping.FIRM_HAND, by=by, heavier=.01, uneven=.003, seed=2)
     loose = steer(year, real, plan.course, Hand((1e9, 1e9, 1e9), (1e-9,)*3), by=by, heavier=.01, uneven=.003, seed=2)

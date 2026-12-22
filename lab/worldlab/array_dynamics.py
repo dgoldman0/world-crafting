@@ -15,7 +15,9 @@ that its flight starts near it.
 
 The shingle turns a little of the push along the motion, back by day and on by night. By night the films ahead have
 weakened it, so a ring left alone spirals inward. A tile that leans further along its motion by night than by day stops
-this by itself, and `steadying` finds by how much.
+this by itself, and `steadying` finds by how much. The same push along the motion drives the far point toward the star
+or from it. The orbit's axis turns against the star at a steady rate, which leaves a small rest aside of the line to the
+star, and there the light that a film absorbs feeds the orbit a little. `steadying` counts that too.
 
 Left out: the pull of one ring's tiles on another and their shadows beyond the count of array_film, outside bodies'
 shadows, the origin's uneven gravity, and the heat a film radiates.
@@ -371,22 +373,24 @@ class Launch:
         self.tilt = self.tilt+rings.side*(np.abs(rings.lean)-np.radians(flown['lean_deg']))
 
 
-def light_per_turn(sky, rings, node_m, shape, height_deg=0., points=360):
+def light_per_turn(sky, rings, node_m, shape, height_deg=0., *, sideways=0., points=360, patches=True):
     """What light does to the orbits of rings in a second, as means over one turn, by the law of light the flights use.
-    The far point lies toward the star by the eccentricity `shape`, and the star stands `height_deg` above the plane that
-    leans count from, one number for all or one a ring. Returns the film's work with its patches at rest, an array
-    (effect, ring), and that of the patches fully switched on by the quarter where they act, (effect, ring, quarter).
-    The effects are the growth of the radius at the nodes, as a share of it, the drive of the far point toward the star
-    and along the motion there, and the turning of the orbit's pole, radians: away from the stack's middle, and forward
-    with the star."""
+    The far point lies toward the star by the eccentricity `shape` and along the motion there by `sideways`, and the star
+    stands `height_deg` above the plane that leans count from, one number for all or one a ring. Returns the film's work
+    with its patches at rest, an array (effect, ring), and that of the `patches` fully switched on by the quarter where
+    they act, (effect, ring, quarter), or None where they are left out. The effects are the growth of the radius at the
+    nodes, as a share of it, the drive of the far point toward the star and along the motion there, and the turning of the
+    orbit's pole, radians: away from the stack's middle, and forward with the star."""
     n, u = len(rings.lean), 2*np.pi*(np.arange(points)+.5)/points-np.pi
-    node, e, height = (np.broadcast_to(np.asarray(x, float), n)[:, None] for x in (node_m, shape, np.radians(height_deg)))
+    node, e, f, height = (np.broadcast_to(np.asarray(x, float), n)[:, None] for x in (node_m, shape, sideways,
+                                                                                      np.radians(height_deg)))
     lean, c, sn = rings.lean[:, None], np.cos(u), np.sin(u)
     top = np.stack([np.cos(lean), 0*lean, np.sin(lean)])                 # the sunward crossing, the star along x
     ahead = np.array([0., -1., 0.])[:, None, None]                       # and the motion there
     out, on = c*top+sn*ahead, c*ahead-sn*top
-    r, pace = node/(1-e*c), np.sqrt(rings.gm/node)
-    q, v = r*out, pace*((1-e*c)*on-e*sn*out)
+    near = 1-e*c-f*sn
+    r, pace = node/near, np.sqrt(rings.gm/node)
+    q, v = r*out, pace*(near*on+(f*c-e*sn)*out)
     time = r**2/np.sum(r**2, 1, keepdims=True)
     far = float(np.mean(np.sum(sky.star**2, 1)**-1.)**-.5)
     still = SimpleNamespace(star=far*np.concatenate([np.cos(height), 0*height, np.sin(height)], 1), pressure=sky.pressure,
@@ -394,24 +398,26 @@ def light_per_turn(sky, rings, node_m, shape, height_deg=0., points=360):
     ring = np.repeat(np.arange(n), points)
     many, flat = rings.take(ring), lambda x: np.broadcast_to(x, (3, n, points)).reshape(3, -1)
     film, *lit = (many.light(still, ring, flat(q), flat(v), np.tile(on, (len(ring), 1))).reshape(3, n, points)
-                  for on in np.eye(5, 4, -1))
+                  for on in np.eye(5 if patches else 1, 4, -1))
     pole, size = _cross(top, ahead+0*top), np.sqrt(rings.gm*node)
 
-    def effects(f):
-        spin = _cross(q, f)/size
-        drive = -(2*_dot(f, v)*q-_dot(f, q)*v-_dot(q, v)*f)/rings.gm
+    def effects(push):
+        spin = _cross(q, push)/size
+        drive = -(2*_dot(push, v)*q-_dot(push, q)*v-_dot(q, v)*push)/rings.gm
         return time*np.stack([2*_dot(spin, pole), _dot(drive, top), _dot(drive, ahead),
                               rings.side[:, None]*_dot(spin, top), -rings.side[:, None]*_dot(spin, ahead)])
 
-    return effects(film).sum(-1), np.stack([effects(x-film).sum(-1) for x in lit], -1)
+    return effects(film).sum(-1), np.stack([effects(x-film).sum(-1) for x in lit], -1) if lit else None
 
 
 def steadying(sky, rings, node_m, shape):
     """How much steeper the shingle has to get by the middle of the night, radians, so that light leaves an orbit its size
-    while the patches rest."""
+    while the patches rest. The orbit's shape rests where the turning of its axis undoes what light drives it to, and the
+    drive along the motion, which holds the far point toward the star, gives the rate of that turning."""
     trial, rate = rings.take(slice(None)), []
     for trial.steeper in (0*rings.shingle, rings.shingle):
-        rate.append(light_per_turn(sky, trial, node_m, shape)[0][0])
+        _, toward, along, *_ = light_per_turn(sky, trial, node_m, shape, patches=False)[0]
+        rate.append(light_per_turn(sky, trial, node_m, shape, sideways=-shape*toward/along, patches=False)[0][0])
     return rings.shingle*rate[0]/(rate[0]-rate[1])
 
 
