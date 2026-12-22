@@ -260,6 +260,9 @@ mkdir -p rocm-dev-10.2 && dpkg-deb --fsys-tarfile amdrocm-llvm-dev10.2_*.deb |
     tar -x -C rocm-dev-10.2 --wildcards '*/lib/llvm/lib/amdgcn-amd-amdhsa/*'
 ```
 
+The main copy's `local.toml` needs that line as well, since `check_there.sh` copies the file into each new code folder.
+Where the line is missing, the tests on the graphics processor skip.
+
 Anything else that draws or computes on the device shares its speed. A launch lasts a fraction of a second, so other
 work gets its turn.
 

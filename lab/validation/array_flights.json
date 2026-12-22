@@ -614,6 +614,34 @@
    }
   ]
  },
+ "leaner_versions": {
+  "date": "2026-12-22",
+  "note": "Years of rings flown each second by the committed code and by three versions of it, each the best of three flights of 365 days with 2,700 s steps, one device at a time. One version puts the four stages of a step in one loop, the next copies each ring's settings into registers first, and the last does both. In single precision with 600 to 10,240 rings the changes lie between -8% and +4%. In double precision on the graphics processor a second run of the committed code came out 19% faster, so those three changes lie within the scatter.",
+  "gpu_single_20480_rings": {
+   "committed": 119200.0,
+   "stages_in_a_loop": 112800.0,
+   "settings_copied": 114300.0,
+   "both": 126700.0
+  },
+  "gpu_double_5120_rings": {
+   "committed": 5412.0,
+   "stages_in_a_loop": 5490.0,
+   "settings_copied": 5792.0,
+   "both": 5445.0
+  },
+  "cpu_double_2048_rings_16_threads": {
+   "committed": 4889.0,
+   "stages_in_a_loop": 5121.0,
+   "settings_copied": 4905.0,
+   "both": 5132.0
+  },
+  "vector_registers": "241 to 255 of 256 in every version, and none spilled to memory, by the compiler's record in the library"
+ },
+ "same_machine_code": {
+  "date": "2026-12-22",
+  "note": "This later array_flights.F90 declares the readings `read_one` fills as intent(inout). GNU Fortran 15.2.0 and AMD flang 24.0.0 make the same machine code from it as from the version below, in both precisions, so the figures above hold for it.",
+  "lab/worldlab/array_flights.F90": "4b4f1d7d5a1103a948dcb7154937ee3fdb71a1f114ce8b963919362d0ab84b5f"
+ },
  "gpu_library": {
   "package": "amdrocm-llvm-dev10.2 10.2.0-2",
   "sha256": "aeed97951e452f5f30f69f057014699fc0b733e55565281c2dbf9e0438b1fae7",

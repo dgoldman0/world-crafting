@@ -27,9 +27,9 @@ holds, 1 when one fails and 2 when the definition itself makes no array. `--out`
 [example](../arrays/open_moon_design.json) reads the pinned DE440s ephemeris. A design for another world may put its
 star and planets on stated circles instead (`world.sky.circles`).
 
-`--flights cpu` compiles the flights with gfortran at the first use, and `--flights gpu` takes them to an AMD graphics
-processor ([below](#compiled-flights)). By default NumPy flies the rings, which needs no compiler and takes about 90
-seconds on six cores.
+`--flights cpu` compiles the flights with gfortran at the first use and flies them in double precision, and
+`--flights gpu` takes them to an AMD graphics processor in single precision ([below](#compiled-flights)). By default
+NumPy flies the rings, which needs no compiler and takes about 90 seconds on six cores.
 
 ## Describing a tile
 
@@ -125,11 +125,13 @@ ring in some thousands, two rates of circling fit a flight equally well, and sin
 moves the ring's eccentricities by a few thousandths at most.
 
 Checked with either kind of compiled flight, every line of the Open Moon design agrees with NumPy's within 0.004%. The
-report names what flew its rings. Where a line of a design sits near its limit, the double-precision flights decide.
+report names what flew its rings. Where a line of a design sits near its limit, the double-precision flights of
+`--flights cpu` decide.
 
 A single design takes four to five seconds either way, since its flights are small batches that leave most of the
 graphics processor idle. The graphics processor gains with thousands of rings in one flight, as a search over many
-designs would fly them.
+designs would fly them. Leaner versions of the code, with the four stages of a step in one loop or with each ring's
+settings copied into registers first, gained at most 7% on either device, so the plainer code stays.
 
 ## Covering the shade and clearing the crossings
 

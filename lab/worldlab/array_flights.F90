@@ -221,7 +221,7 @@ contains
     integer, intent(in) :: rings, kept, rates, j
     real(rk), intent(in) :: toward(3, kept), along(3, kept), sun(3, kept), weight(kept), wave(2, rates, kept)
     real(rk), intent(in) :: mean_wave(2, rates), path(rings, 6, kept)
-    real(rk), intent(out) :: found(readings)
+    real(rk), intent(inout) :: found(readings)
     type(vec) :: q, v, h, e, across
     real(rk) :: circling(2, most_rates), node, lean, leans, leaning, turning, spiral, angle, last, whole, size2
     real(rk) :: speed2, r, wide

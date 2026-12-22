@@ -463,7 +463,8 @@ def main(argv=None):
     p.add_argument('--workers', type=int, help='start dates flown side by side')
     p.add_argument('--years', type=int, default=1, help='fly the sample rings this long at the end')
     p.add_argument('--flights', choices=('numpy', 'cpu', 'gpu'), default='numpy',
-                   help='what flies the rings: NumPy, or compiled code on the processor or the graphics processor')
+                   help='what flies the rings: NumPy, or compiled code on the processor in double precision or on the '
+                        'graphics processor in single')
     p.add_argument('--threads', type=int, default=1, help='threads of each worker, for --flights cpu')
     args = p.parse_args(argv)
     if args.out and args.out.exists():
