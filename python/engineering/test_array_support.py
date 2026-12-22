@@ -9,7 +9,7 @@ from engineering.array_tile import Material
 from engineering.array_support import (
     SupportInfeasible, cellular_support, scalloped_geometry, scalloped_support,
     normal_acceleration_coefficients, square_normal_acceleration_envelope,
-    box_normal_acceleration_envelope,
+    box_normal_acceleration_envelope, taper_factors,
 )
 
 
@@ -214,6 +214,49 @@ def test_cable_inward_retreat_reduces_prestress_support_demand_but_loses_area():
     assert deep['mass_kg'] < shallow['mass_kg']
     assert deep['geometry']['retained_area_m2'] < shallow['geometry']['retained_area_m2']
     assert deep['geometry']['guaranteed_centred_square_side_m'] < shallow['geometry']['guaranteed_centred_square_side_m']
+
+
+def beam_factors(taper, elements=60):
+    """The buckling load and the tip deflections of taper_factors by cubic beam elements."""
+    n, h = elements, 1/elements
+    stiff, press = np.zeros((2*n+2, 2*n+2)), np.zeros((2*n+2, 2*n+2))
+    for i in range(n):
+        depth = 1-(1-taper)*(i+.5)*h
+        inertia = depth**2+((1-taper)*h)**2/12
+        at = slice(2*i, 2*i+4)
+        stiff[at, at] += inertia/h**3*np.array([[12, 6*h, -12, 6*h], [6*h, 4*h*h, -6*h, 2*h*h],
+                                                [-12, -6*h, 12, -6*h], [6*h, 2*h*h, -6*h, 4*h*h]])
+        press[at, at] += np.array([[36, 3*h, -36, 3*h], [3*h, 4*h*h, -3*h, -h*h],
+                                   [-36, -3*h, 36, -3*h], [3*h, -h*h, -3*h, 4*h*h]])/(30*h)
+    stiff, press = stiff[2:, 2:], press[2:, 2:]                            # clamped at the root
+    even = np.tile([h, 0.], n)
+    even[-2:] = h/2, -h*h/12
+    loads = np.stack([np.eye(2*n)[-2], np.eye(2*n)[-1], even], 1)
+    softest = np.linalg.eigvals(np.linalg.solve(stiff, press)).real.max()
+    return 1/softest, *np.linalg.solve(stiff, loads)[-2]
+
+
+@pytest.mark.parametrize('taper', [1., .7, sqrt(.1), .2])
+def test_a_taper_softens_a_boom_as_beam_elements_say(taper):
+    buckles, *bends = taper_factors(taper)
+    assert (pi**2/buckles, *(1/x for x in bends)) == pytest.approx(beam_factors(taper), rel=4e-4)
+    if taper == sqrt(.1):                                                  # Timoshenko's column whose I falls to a tenth
+        assert pi**2/buckles == pytest.approx(1.350, abs=1e-3)
+
+
+def test_tapered_booms_leave_the_corners_shallow_and_cost_chords():
+    even, slim = support(), support(boom_taper=.3)
+    assert support(boom_taper=1.) == even and set(slim)-set(even) == {'boom_taper', 'tip_half_depth_m'}
+    radius = slim['maximum_member_outer_radius_m']
+    assert slim['half_depth_m'] == pytest.approx(50+radius) and slim['tip_half_depth_m'] == pytest.approx(15+radius)
+    assert slim['hub_member']['depth_m'] == even['hub_member']['depth_m'] == slim['radial_boom']['depth_m']
+    # In a deep boom the walls set the chords. In a shallow one buckling does, and there the taper costs.
+    even, slim = (support(boom_depth_m=30., bay_m=45., chord_radius_m=.6, boom_taper=t)['radial_boom'] for t in (1., .3))
+    assert 1.5 < slim['chord_area_m2']/even['chord_area_m2'] < 3.
+    assert slim['global_buckling_utilization'] <= .5+1e-9 and slim['lateral_displacement_m'] <= 5.+1e-9
+    for wrong in (0., 1.2):
+        with pytest.raises(ValueError):
+            support(boom_taper=wrong)
 
 
 def test_cantilever_sensitivity_has_finite_mass_and_checks_tip_displacement():

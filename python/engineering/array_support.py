@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import asdict
 from functools import lru_cache
-from math import atan, ceil, cos, isfinite, pi, sin, sqrt
+from math import atan, ceil, cos, isfinite, log, pi, sin, sqrt, tan
 
 import numpy as np
 from numpy.polynomial.legendre import leggauss
@@ -189,12 +189,39 @@ def _tube_area(force, length, radius, material, buckling_factor):
     return force/limit
 
 
+@lru_cache(maxsize=256)
+def taper_factors(taper):
+    """What a depth that falls evenly from the root of a cantilever truss to `taper` of itself at the tip does to its
+    stiffness, for chords of one section, so that I goes as the square of the depth. Returns the divisors of four laws
+    of the root-fixed, tip-free member: its Euler load pi^2 E I_root/(4 L^2), and its tip's deflection F L^3/3 under a
+    tip force, M L^2/2 under a tip moment and q L^4/8 under an even load, over E I_root. An even member has 4, 3, 2
+    and 8, to the bit.
+
+    With s the depth over the root's and b = 1-taper, the bending moment of the buckled member obeys M'' + k M/s^2 = 0,
+    whose solutions go as s^(1/2) cos(g log s) and sin, g^2 = k/b^2 - 1/4. A free tip and a clamped root leave
+    tan(g l) = -2 g with l = -log(taper), for the least root between pi/2 and pi of g l."""
+    if not 0 < taper <= 1:
+        raise ValueError("a taper leaves more than none and at most all of the root's depth")
+    if taper == 1:
+        return 4., 3., 2., 8.
+    b, l = 1-taper, -log(taper)
+    low, high = pi/2+1e-12, pi-1e-12                  # of g l
+    for _ in range(200):
+        middle = (low+high)/2
+        low, high = (middle, high) if tan(middle) < -2*middle/l else (low, middle)
+    euler = b**2*((low/l)**2+1/4)
+    x, w = leggauss(40)
+    x, w = (x+1)/2, w/2
+    soft = w/(1-b*x)**2
+    return pi**2/euler, 1/float(soft@(1-x)**2), 1/float(soft@(1-x)), 2/float(soft@(1-x)**3)
+
+
 def _truss_screen(length_m, axial_force_N, depth_m, bay_m, chord_radius_m,
                   material, brace_material, allowable_shortening_m,
                   allowable_lateral_deflection_m, tip_force_N, tip_moment_N_m,
                   line_load_N_m, structural_acceleration_m_s2,
                   joint_mass_fraction, buckling_factor, imperfection_fraction,
-                  minimum_wall_thickness_m):
+                  minimum_wall_thickness_m, taper=1.):
     """Square-section truss, conservatively sized with constant member sections.
 
     Four chords give I=A_chord*d^2. The same root-fixed, tip-free lateral
@@ -209,7 +236,14 @@ def _truss_screen(length_m, axial_force_N, depth_m, bay_m, chord_radius_m,
     amplification bounded by factor/(factor-1). Half the displacement allowance
     goes to bending and half to shear. This does not demonstrate actual hub
     rotational restraint or validate the Engesser-type truss approximation.
+
+    With a taper the depth falls evenly from depth_m at the root to that share of
+    it at the tip, and the bays shorten with it, so that the braces keep their
+    angle and, with it, GA and the lengths of braces and posts per metre of boom.
+    Every member keeps the section its root asks for. The slant of the chords,
+    which would carry part of the shear, is left out.
     """
+    buckles, by_force, by_moment, by_load = taper_factors(taper)
     bays = ceil(length_m/bay_m)
     bay = length_m/bays
     diagonal = sqrt(bay**2+depth_m**2)
@@ -223,14 +257,15 @@ def _truss_screen(length_m, axial_force_N, depth_m, bay_m, chord_radius_m,
         distributed = line_load_N_m+structural_acceleration_m_s2*mass/length_m
         root_force = tip_force_N+distributed*length_m
         root_moment = tip_moment_N_m+tip_force_N*length_m+distributed*length_m**2/2
-        max_chord_force = axial_force_N/4+amplification*root_moment/(2*depth_m)
+        # M/d is largest at the root for tip forces and even loads, and at the tip for a tip moment.
+        max_chord_force = axial_force_N/4+amplification*max(root_moment, tip_moment_N_m/taper)/(2*depth_m)
         chord_area = max(
             minimum_area,
             _tube_area(max_chord_force, bay, chord_radius_m, material, buckling_factor),
-            8*buckling_factor*axial_force_N*length_m**2/(pi**2*modulus*depth_m**2),
+            2*buckles*buckling_factor*axial_force_N*length_m**2/(pi**2*modulus*depth_m**2),
             axial_force_N*length_m/(4*modulus*allowable_shortening_m),
-            amplification*(tip_force_N*length_m**3/3+tip_moment_N_m*length_m**2/2+
-                           distributed*length_m**4/8)/
+            amplification*(tip_force_N*length_m**3/by_force+tip_moment_N_m*length_m**2/by_moment+
+                           distributed*length_m**4/by_load)/
             (modulus*depth_m**2*(allowable_lateral_deflection_m/2)))
         shear = amplification*root_force+imperfection_fraction*axial_force_N
         brace_force = shear*diagonal/(2*depth_m)
@@ -259,10 +294,10 @@ def _truss_screen(length_m, axial_force_N, depth_m, bay_m, chord_radius_m,
         raise SupportInfeasible("Self-load sizing did not converge in 300 iterations")
     inertia = chord_area*depth_m**2
     ga = 2*er*brace_area*bay*depth_m**2/diagonal**3
-    pe = pi**2*modulus*inertia/(4*length_m**2)
+    pe = pi**2*modulus*inertia/(buckles*length_m**2)
     pcrit = 1/(1/pe+1/ga)
-    bending = amplification*(tip_force_N*length_m**3/3+tip_moment_N_m*length_m**2/2+
-                             distributed*length_m**4/8)/(modulus*inertia)
+    bending = amplification*(tip_force_N*length_m**3/by_force+tip_moment_N_m*length_m**2/by_moment+
+                             distributed*length_m**4/by_load)/(modulus*inertia)
     shear_displacement = amplification*(tip_force_N*length_m+distributed*length_m**2/2)/ga
     return dict(mass_kg=mass, components_kg=components, length_m=length_m,
                 depth_m=depth_m, bays=bays, bay_m=bay, diagonal_length_m=diagonal,
@@ -326,7 +361,7 @@ def scalloped_support(side_m: float, tension_N_m: float, edge_retreat_m: float,
                       structural_acceleration_m_s2: float = 0.,
                       joint_mass_fraction: float = .2, buckling_factor: float = 2.,
                       imperfection_fraction: float = .01,
-                      minimum_wall_thickness_m: float = 1e-4) -> dict:
+                      minimum_wall_thickness_m: float = 1e-4, boom_taper: float = 1.) -> dict:
     """Circular edge cables + four radial trusses + four finite hub trusses.
 
     At each outer corner the edge cables require radial compression
@@ -347,6 +382,10 @@ def scalloped_support(side_m: float, tension_N_m: float, edge_retreat_m: float,
     member-loading case; it does not solve cable normal displacement or the
     actual distributed edge reactions. Do not also include that same membrane
     load in tip_transverse_force_N.
+
+    boom_taper is the share of the booms' depth that is left at their tips. The
+    hub keeps the full depth. The inertia counts the booms at full depth. Tapered
+    booms add their taper and the depth at the corners to the answer.
     """
     _positive(tension_N_m=tension_N_m, boom_depth_m=boom_depth_m, bay_m=bay_m,
               chord_radius_m=chord_radius_m, hub_side_m=hub_side_m,
@@ -384,7 +423,7 @@ def scalloped_support(side_m: float, tension_N_m: float, edge_retreat_m: float,
     boom = _truss_screen(length, boom_force,
                          allowable_shortening_m=allowable_anchor_retreat_m/2,
                          tip_force_N=combined_tip_force, tip_moment_N_m=tip_moment_N_m,
-                         line_load_N_m=distributed_transverse_load_N_m, **common)
+                         line_load_N_m=distributed_transverse_load_N_m, taper=boom_taper, **common)
     hub = _truss_screen(hub_side_m, boom_force/sqrt(2),
                        allowable_shortening_m=allowable_anchor_retreat_m/sqrt(2),
                        tip_force_N=boom["root_transverse_force_N"],
@@ -455,6 +494,8 @@ def scalloped_support(side_m: float, tension_N_m: float, edge_retreat_m: float,
                                    hub_side_m+boom_depth_m+2*member_radius,
                                    side_m+cable_diameter),
                 half_depth_m=max(boom_depth_m/2+member_radius, cable_diameter/2),
+                **({} if boom_taper == 1 else dict(
+                    boom_taper=boom_taper, tip_half_depth_m=max(boom_taper*boom_depth_m/2+member_radius, cable_diameter/2))),
                 material_envelope_rule="encloses straight tube/brace material and planar edge cables; chord depth is centre-line separation; joint protrusions and deformations remain unresolved",
                 tip_station_positions_m=[[sx*side_m/2, sy*side_m/2, 0.] for sx, sy in corners],
                 thin_wall_screen_passes=thin_wall <= .1,
