@@ -15,7 +15,9 @@ prescribed roll calculation and checks on supplied energy budgets. The
 [numerical record](../lab/validation/array_general.json) separates these estimates from
 the propagated trajectories. Since 21 December 2026 a case can describe its whole fleet, and
 [orbit averages of its rings](../lab/worldlab/array_rings.py) then give the beam and the tiles' heat on the world
-([record](../lab/validation/array_fleet.json)).
+([record](../lab/validation/array_fleet.json)). Since the same day a [design command](../lab/design/array_tiles.md)
+sizes a tile from its parts, flies a year of single tiles, one for each ring, and orders the rings of a whole stack
+([record](../lab/validation/array_design.json)).
 
 ## What the core computes
 
@@ -142,17 +144,32 @@ the propagated trajectories. Since 21 December 2026 a case can describe its whol
   comparison of the core across machines or library versions therefore takes physical tolerances, as the benchmark's
   rules 3 and 4 do, and bit-for-bit agreement holds within one library build.
 
+- **The design command's estimates.** One tile stands for each ring, so the pull and the shadows of its neighbours
+  enter only through a mean count of films ahead, and keeping position among them is a stated error. The count takes
+  films of one kind ahead of each other and light at normal incidence. The steady torque about a ring's pole adds
+  gravity's part to the part from overlapped edges, whose signs may differ. A held eccentricity changes a plane's
+  turning by the first term of its series, 6 e² of the rate at one node radius. Clearances and rows follow the mean
+  orbits. The swing that Earth's pull adds twice a month, and the parting of a ring from its mirror as the Sun climbs to
+  one side, are named as open.
+- **Yearly trends.** Each start date gives one year, whose trend the fit separates from the wobble of the Moon's orbit
+  plane. A ring and its mirror on the stack's other side turn at rates up to 0.015° a day apart in one year's fit, and
+  their mean is used. With their settings left alone the sampled pairs need more steering each year: the design flown on
+  21 December 2026 asks 1.03 of the full rolls in one year and 1.65 over four.
+
 ## Room for improvement, in order of value
 
 1. Cut the retained modes at the edge of a cluster of squared frequencies, or refuse a count inside one (C27), so
    that a truncated product is the same on every machine.
 2. Step 2 reports the inertia sensitivity. Distributing support mass along the members in the flexible equations
    would extend that check to the propagated motion.
-3. Step 2 compares annulus loading and steering on a common spectral basis under prescribed roll histories.
-   The corresponding steering of a complete fleet under mutual shadow remains open.
+3. Fly neighbouring rings together, with every tile of a patch and a controller that switches the patches, to find
+   the error each tile keeps. The [design command](../lab/design/array_tiles.md) steers a complete stack under a mean
+   count of the films ahead.
 4. Test retained counts between 81 and 169 and finer meshes for the slopes, and budget the complete bases by their
    measured cost: 2.1 s and 7.9 s of integration for 60 s of flight on the 12- and 16-division complete bases.
 5. Done on 2026-11-29: jplephem 2.24 joined the lab's environment, and the ephemeris tests run in the suite.
-6. Port the thin-film recursion and the stored stack's layers of Terluna's `protection/model.py` with the films'
-   spectral tools, so that the film products can be regenerated and `stack_short_wave.json`'s producer settled.
+6. Port the stored stack's layers of Terluna's `protection/model.py` with the films' spectral tools, so that the film
+   products can be regenerated and `stack_short_wave.json`'s producer settled. The recursion itself now stands in
+   [film_bands.py](../lab/tools/film_bands.py), which reproduces twelve films of `annulus_film.json` within 4 × 10⁻⁵
+   above 210 nm.
 7. Take angle-dependent coefficients (glow's oblique tables) and diffuse reflection into the optics.

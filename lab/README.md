@@ -181,6 +181,14 @@ and orbits of the whole array.
 OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python python -m worldlab.array lab/arrays/open_moon.json --build-only
 ```
 
+To design a tile from its [parts](design/array_tiles.md) and check the whole stack it belongs to, run the
+design command on the [compute machine](#a-compute-machine). It takes about 90 seconds on six cores and lists what
+holds, what fails and what stays open.
+
+```sh
+OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python python -m worldlab.array_design lab/arrays/open_moon_design.json --workers 6 --years 4
+```
+
 ## A compute machine
 
 The heavy runs can go to a second machine that holds no version control. It keeps a copy of the lab's code at one
@@ -298,6 +306,7 @@ uses kelvin for air and water.
 | [design/gap_series.md](design/gap_series.md) | The proposed comparison of ExoPlaSim and CM1 on Earth, the Moon and its all-ocean twin. The lab took responsibility for investigating their disagreement on 9 November 2026. Sections 41–50 cover clouds, transport and the coupled seas at full light. Section 51 distinguishes the completed ocean comparisons from the proposed atmospheric test on Earth. Sections 52 and 53 compare the earlier storms with a new simulation driven by the full-light climate. |
 | [design/array.md](design/array.md) | The four steps of the orbital shield programme and the [original flexible benchmark](validation/flexible_benchmark.json) |
 | [design/array_builder.md](design/array_builder.md) | Build an array from a scenario, compare film loading and steering, check energy limits and sample a short flight. The [example results](validation/array_general.json) cover two environments, and the [fleet record](validation/array_fleet.json) compares the heat of the Open Moon's whole array with Terluna's. |
+| [design/array_tiles.md](design/array_tiles.md) | Define a tile by its parts, size it, and check a whole array's mass, clearance, attitude and steering together. The [design record](validation/array_design.json) holds the Open Moon's design and the comparisons behind the method. |
 | [design/terrain.md](design/terrain.md) | The terrain study, proposed on 3 December 2026: how air that meets a ridge, a scarp or a rise in the land moves under low gravity; the similarity argument and what breaks it; a first reading of N h / U for lunar relief of 1 to 8 km from the forcing GCM run's winds and stability ([validation/terrain_regimes.json](validation/terrain_regimes.json)), and an hourly reading from one repeated year of the lab's own lunar run, whose 71-hour means hid an eighth to a fifth of the median wind ([validation/terrain_regimes_hourly.json](validation/terrain_regimes_hourly.json)); the study in three stages, a dry ridge beside its scaled Earth twin, the same ridge with moisture, and real lunar relief, each with its marks; the first stage's software; and its sizing, 29 minutes a case on one thread ([validation/terrain_ridge_sizing.json](validation/terrain_ridge_sizing.json)) |
 | [design/target_stage.md](design/target_stage.md) | The target stage, as accepted on 6 December 2026 and still unbuilt: a lock found within one run whose knob the stage corrects after each model year from that year's energy balance, with the store's yearly series and restart states as its history, bounds on the knob, a calibration fitted on a world held at the target, and its cost stated before the start; [design/architecture.md](design/architecture.md) keeps the accepted secant search until then |
 | [design/real_world_checks.md](design/real_world_checks.md) | Real-world checks beyond Earth, a reading study of 6 December 2026 with its decisions open: Titan and Mars weighed as checks against measured climate, by component, by the data and their terms of access, and by candidate checks with their cost; neither tests the ensemble's climate as the Earth control does, Titan's measured winds could test the GCM's dry dynamics and damping at 17 to 29 hours a run, and Mars stays the illustration its seed was written for |

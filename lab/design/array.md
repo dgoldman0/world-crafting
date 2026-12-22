@@ -7,6 +7,12 @@ fleet [derives its beam and glow](array_builder.md#the-fleets-beam-and-glow) fro
 the returned light and infrared, handing the fluxes to climate runs and searching across designs remain
 steps 3 and 4.
 
+**21 December 2026.** A [tile is now defined by its parts](array_tiles.md), and a design command sizes it, flies a year
+of its rings and orders them into a stack. The first Open Moon design has complete tiles of 55 to 57 g/m² that carry
+their loads and cover the shade. Its rings need up to 1.04 of a full roll's steering where 0.75 is allowed, and its outer
+tiles twice the switched reflectance they have, so the design has yet to close. The limits in section 3 below describe
+Terluna's design as it stood in November.
+
 The original review of 29 November 2026 used the records available that day. World-crafting is to hold the orbital shield array system
 (the decision of that day, `PLAN.md` on main), and this study reviews a handoff that proposes an NPU-assisted search
 of the array's designs beside Terluna's work on the array. The handoff, written by Codex for Terluna's development

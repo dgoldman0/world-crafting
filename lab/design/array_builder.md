@@ -8,7 +8,8 @@ and checking the energy budgets, or it can propagate the tiles and sample the li
 receivers. The examples exercise these calculations on small parts of hypothetical arrays.
 Their heat budgets are test inputs. A scenario that describes its [whole fleet](#the-fleets-beam-and-glow)
 takes the beam and the tiles' heat from its films and orbits. The sunlight and infrared that the films
-return still need the calculation in step 3.
+return still need the calculation in step 3. To choose a tile and check a whole stack before flying a few
+members here, start from [the tile's parts](array_tiles.md). That design hands its sized tiles to this builder.
 
 ## Running a case
 

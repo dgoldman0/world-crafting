@@ -1,0 +1,16 @@
+{
+ "schema": "worldlab.array-materials/1",
+ "reading_rule": "`evidence` says what stands behind a value: 'maker' is a maker's typical figure for new material at room temperature, with the allowed stress cut to the stated share; 'assumed' is a design target with no measured part behind it. None is qualified for years in orbit near 175 K under ultraviolet light. A pull material is a fibre or cable and carries no compression.",
+ "source": "Terluna research/studies/solar_shield_array/support_materials.json at 784a164e (reviewed 14 October 2026), its rows for these materials; the assumed rows are the design values of python/engineering/array_tile.py",
+ "materials": {
+  "carbon composite M55J": {"role": "push", "density_kg_m3": 1666, "youngs_modulus_Pa": 274e9, "admissible_stress_Pa": 445e6, "allowed_share": 0.5, "evidence": "maker", "note": "Toray M55J in epoxy, flexural modulus as one number for the member"},
+  "carbon composite AS4": {"role": "push", "density_kg_m3": 1580, "youngs_modulus_Pa": 128e9, "admissible_stress_Pa": 765.5e6, "allowed_share": 0.5, "evidence": "maker", "note": "Hexcel AS4/8552, along the fibres"},
+  "beryllium S-200-FH": {"role": "push", "density_kg_m3": 1850, "youngs_modulus_Pa": 290e9, "admissible_stress_Pa": 148e6, "allowed_share": 0.5, "evidence": "maker", "note": "Materion, hot-pressed block"},
+  "aluminium 6061-T6": {"role": "push", "density_kg_m3": 2700, "youngs_modulus_Pa": 68.3e9, "admissible_stress_Pa": 138e6, "allowed_share": 0.5, "evidence": "maker", "note": "Kaiser"},
+  "Kevlar 49": {"role": "pull", "density_kg_m3": 1440, "youngs_modulus_Pa": 112.4e9, "admissible_stress_Pa": 750e6, "allowed_share": 0.25, "evidence": "maker", "note": "DuPont, conditioned yarn"},
+  "Spectra S-1000": {"role": "pull", "density_kg_m3": 970, "youngs_modulus_Pa": 135e9, "admissible_stress_Pa": 867.5e6, "allowed_share": 0.25, "evidence": "maker", "note": "Honeywell 100-denier fibre; creeps under steady load"},
+  "S-2 glass": {"role": "pull", "density_kg_m3": 2460, "youngs_modulus_Pa": 86.9e9, "admissible_stress_Pa": 1222.5e6, "allowed_share": 0.25, "evidence": "maker", "note": "AGY fibre"},
+  "carrier film": {"role": "sheet", "density_kg_m3": 1400, "youngs_modulus_Pa": 3e9, "admissible_stress_Pa": 100e6, "evidence": "assumed", "note": "a polymer sheet that carries the film's tension"},
+  "rim composite": {"role": "rim", "density_kg_m3": 1600, "youngs_modulus_Pa": 230e9, "admissible_stress_Pa": 2e9, "evidence": "assumed", "note": "wound carbon hoop"}
+ }
+}
