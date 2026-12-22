@@ -182,11 +182,12 @@ OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python python -m worldlab.array lab/arrays
 ```
 
 To design a tile from its [parts](design/array_tiles.md) and check the whole stack it belongs to, run the
-design command on the [compute machine](#a-compute-machine). It takes about 90 seconds on six cores and lists what
-holds, what fails and what stays open.
+design command on the [compute machine](#a-compute-machine). It takes about five seconds on 12 threads and lists what
+holds, what fails and what stays open. `--flights gpu` flies the rings on an AMD graphics processor, and without the
+option NumPy flies them.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python python -m worldlab.array_design lab/arrays/open_moon_design.json --workers 6 --years 4
+OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python python -m worldlab.array_design lab/arrays/open_moon_design.json --flights cpu --workers 6 --threads 2 --years 4
 ```
 
 ## A compute machine
@@ -247,6 +248,20 @@ and a second run on 8 threads kept the state and differed in one clear-sky diagn
 (`notes/defect_log.md`, A6). The cause was found the same day in CM1's longwave driver, whose threaded loop shares
 three variables that each column sets for itself, and patch 13 of the lab's CM1 series removes it: with the patch
 the box's first day wrote the same bytes on 4, 8 and 16 unbound threads (`models/cm1/README.md`, patch 13).
+
+**The graphics processor.** [Array flights](design/array_tiles.md#compiled-flights) can run on the machine's Radeon
+8060S. ROCm 10.2 came with AMD's Fortran compiler, amdflang, and without the compiler's library for the graphics
+processor, `libompdevice.a`. AMD's package holds it. Unpacked beside the lab's other tools, it leaves the system as it
+was, and `gpu-library` in `lab/local.toml` names the folder of the `.a` files:
+
+```sh
+apt-get download amdrocm-llvm-dev10.2
+mkdir -p rocm-dev-10.2 && dpkg-deb --fsys-tarfile amdrocm-llvm-dev10.2_*.deb |
+    tar -x -C rocm-dev-10.2 --wildcards '*/lib/llvm/lib/amdgcn-amd-amdhsa/*'
+```
+
+Anything else that draws or computes on the device shares its speed. A launch lasts a fraction of a second, so other
+work gets its turn.
 
 ## Reading order
 

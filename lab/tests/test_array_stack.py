@@ -16,6 +16,7 @@ from protection.dynamics.ephemeris import DEFAULT_KERNEL
 from worldlab import array_design
 from worldlab.array_dynamics import DAY, Launch, Rings, Sky, at_rest, fly, level_patches, measure, pushes, settling
 from worldlab.array_film import GRID, film, film_push
+from worldlab.array_flights import CannotFly, Flights
 from worldlab.array_rings import ring_heat
 from worldlab.array_roll import Roll, around
 from worldlab.array_stack import SHAPE_TURNS, Bands, Chart, Stack, Steer, charts, lay, nesting, order, place, rows
@@ -312,7 +313,7 @@ def small():
 @pytest.fixture(scope='module')
 def flown():
     """What a year of the small design's rings gives, which serves every variant of it below."""
-    return array_design._fly((array_design.read(small()), 0.))
+    return array_design._fly((array_design.read(small()), 0., None))
 
 
 @pytest.fixture(scope='module')
@@ -439,6 +440,7 @@ def test_a_design_is_judged_line_by_line(monkeypatch, tmp_path, capsys, flown):
     spec = small()
     monkeypatch.setattr(array_design, '_fly', lambda job: flown)
     report = array_design.evaluate(spec, workers=1, fly_samples=False)
+    assert report['flown_by'] == 'numpy'
     lines = {c['what']: c for c in report['checks']}
     assert report['closes'] and len(lines) == 7
     assert lines['steering that holds every ring']['needs'] < spec['stack']['steering_limit']
@@ -453,18 +455,64 @@ def test_a_design_is_judged_line_by_line(monkeypatch, tmp_path, capsys, flown):
         worse['stack'].update(change)
         found = array_design.evaluate(worse, workers=1, fly_samples=False)
         assert not found['closes'] and not {c['what']: c for c in found['checks']}[failing]['holds']
-    monkeypatch.setattr(array_design, 'evaluate', lambda spec, workers=None, years=1: report)
+    by_compiled_code = lambda spec, workers=None, years=1, by=None: dict(report, closes=by == Flights('cpu', threads=3))
+    monkeypatch.setattr(array_design, 'evaluate', by_compiled_code)
+    compiled = ['--flights', 'cpu', '--threads', '3']
     path, kept = tmp_path/'design.json', tmp_path/'report.json'
     path.write_text(json.dumps(spec))
-    assert array_design.main([str(path), '--out', str(kept)]) == 0
+    assert array_design.main([str(path), *compiled, '--out', str(kept)]) == 0
     said = capsys.readouterr().out
     assert 'every check holds' in said and 'taken from assumed values: ' in said and 'power supply' in said
     assert json.loads(kept.read_text())['id'] == 'small'
     monkeypatch.setattr(array_design, 'evaluate', lambda *a, **k: pytest.fail('flown before the file was looked for'))
     with pytest.raises(SystemExit):
         array_design.main([str(path), '--out', str(kept)])
-    monkeypatch.setattr(array_design, 'evaluate', lambda spec, workers=None, years=1: dict(report, closes=False))
+    monkeypatch.setattr(array_design, 'evaluate', by_compiled_code)
     assert array_design.main([str(path)]) == 1
+
+
+def test_a_design_flies_its_rings_as_it_is_told(monkeypatch, tmp_path):
+    spec, asked, pools = small(), [], []
+    spec['world']['sky'].update(days=20., starts=[0., 1.])
+
+    class Spy:
+        def measure(self, sky, rings, q, v):
+            asked.append(len(rings.lean))
+            return measure(sky, rings.gm, *fly(sky, rings, q, v))
+
+    class Pool:                                                           # runs the work here, and tells how it was set up
+        def __init__(self, workers, context):
+            pools.append((workers, context.get_start_method()))
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *error):
+            return False
+
+        map = staticmethod(map)
+
+    monkeypatch.setattr(array_design, 'ProcessPoolExecutor', Pool)
+    monkeypatch.setattr(array_design, 'asdict', lambda by: 'spy')
+    real = array_design.sample_flight
+    monkeypatch.setattr(array_design, 'sample_flight', lambda *job: real(*job, count=2, rounds=2))
+    report = array_design.evaluate(spec, workers=2, by=Spy())
+    assert report['flown_by'] == 'spy' and pools == [(2, 'forkserver')]
+    assert len([n for n in asked if n > 100]) == 4 and len([n for n in asked if n <= 4]) == 4      # charts, then samples
+    path, told = tmp_path/'design.json', []
+    path.write_text(json.dumps(spec))
+    monkeypatch.setattr(array_design, 'evaluate', lambda spec, by=None, **k: told.append(by) or dict(report, closes=True))
+    for flights in ('numpy', 'cpu', 'gpu'):
+        assert array_design.main([str(path), '--flights', flights]) == 0
+    assert told == [None, Flights('cpu'), Flights('gpu', 4)]
+
+    def lacking(*a, **k):
+        raise CannotFly('no compiler here')
+
+    monkeypatch.setattr(array_design, 'evaluate', lacking)
+    with pytest.raises(SystemExit) as stop:
+        array_design.main([str(path), '--flights', 'cpu'])
+    assert stop.value.code == 2                                           # 1 is for a design that fails
 
 
 def test_the_hardest_year_counts(monkeypatch, flown):
@@ -503,9 +551,9 @@ def test_a_tile_that_cannot_carry_its_loads_fails_the_design(tmp_path, capsys):
     assert not json.loads((tmp_path/'report.json').read_text())['closes']
 
 
-@pytest.mark.parametrize('change, complaint', [(dict(overlap_across_m=9500), 'half of a tile'),
-                                               (dict(heat_inward_share=5.), 'stops at 1'),
-                                               (dict(kinds=[dict(tile='annulus', shades_to_m=0, inmost_m=1.74e7)]), 'further out')])
+@pytest.mark.parametrize('change, complaint', [
+    (dict(overlap_across_m=9500), 'half of a tile'), (dict(heat_inward_share=5.), 'stops at 1'),
+    (dict(kinds=[dict(tile='annulus', shades_to_m=0, inmost_m=1.74e7)]), 'further out')])
 def test_a_design_that_makes_no_stack_is_refused(change, complaint):
     spec = small()
     spec['stack'].update(change)

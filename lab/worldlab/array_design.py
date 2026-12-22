@@ -1,6 +1,6 @@
 """Check a whole array from its tiles' parts: what closes, what fails and what stays open.
 
-    PYTHONPATH=lab:python python -m worldlab.array_design lab/arrays/open_moon_design.json
+    PYTHONPATH=lab:python python -m worldlab.array_design lab/arrays/open_moon_design.json --flights cpu
 
 A design names its world, its kinds of tile (array_tile) and the stack they form. The command sizes each tile for the
 rolls the stack allows it, flies a year of its rings from each stated start date (array_dynamics), orders the rings
@@ -12,17 +12,19 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 import json
 import math
+from multiprocessing import get_context
 import os
 from pathlib import Path
 
 import numpy as np
 
-from .array_dynamics import DAY, Launch, Rings, Sky, fly, level_patches, measure, pushes
+from .array_dynamics import DAY, Launch, Rings, Sky, flown as fly_and_measure, level_patches, pushes
 from .array_energy import fields, number
 from .array_film import GRID, film_push
+from .array_flights import CannotFly, Flights
 from .array_rings import landing
 from .array_roll import Roll, closest, free_roll
 from .array_stack import Steer, bands, charts, fly_kinds, lay, order, reach, rows, widest_gap
@@ -152,24 +154,17 @@ def sky(world, start):
 
 
 def _fly(job):
-    case, start = job
+    case, start, by = job
     air = sky(case.world, start)
     kinds = [(p, t.loading_kg_m2) for p, t in zip(case.pushes, case.tiles)]
     flown = fly_kinds(air, case.world['gm_m3_s2'], case.world['radius_m'], kinds, case.steer, case.plan['flown_nodes_m'],
-                      service_deg=case.plan['service_deg'], shingle_deg=case.plan['shingle_deg'])
+                      service_deg=case.plan['service_deg'], shingle_deg=case.plan['shingle_deg'], by=by)
     rise = np.sum(air.star*air.pole, 1)/np.linalg.norm(air.star, axis=1)
     return flown, math.degrees(air.tide_strength()[1])*DAY, math.degrees(math.asin(np.abs(rise).max()))
 
 
 def _sample(job):
     return sample_flight(*job)
-
-
-def _side_by_side(work, jobs, workers):
-    if workers < 2 or len(jobs) < 2:
-        return [work(j) for j in jobs]
-    with ProcessPoolExecutor(min(workers, len(jobs))) as pool:
-        return list(pool.map(work, jobs))
 
 
 def lift(case, stack):
@@ -250,7 +245,7 @@ def patch_levels(case, stack, held, pick):
     return level
 
 
-def sample_flight(case, start, stack, held, years=1, count=10, rounds=6):
+def sample_flight(case, start, stack, held, years=1, by=None, count=10, rounds=6):
     """Fly rings spread over the ordered stack for a year, each with its mirror ring on the other side and the roll and
     the patches its place asks for, and correct both from what the pair did, together with the launches. Where a flight's
     mean orbit missed the wanted one, the chart gives the drift that miss explains, and only the rest is steered. The
@@ -265,19 +260,20 @@ def sample_flight(case, start, stack, held, years=1, count=10, rounds=6):
                                       for k, x, y, z in zip(kinds, n, l, e)]).T
     pair = lambda x: np.tile((x[one]+x[len(pick):])/2, 2)
     slow, still, fast = drift(node, lean, shape)
-    push, loading = np.array([case.pushes[k] for k in kinds]), np.array([case.tiles[k].loading_kg_m2 for k in kinds])
-    light = [pushes(p, e, lean_deg=l, body_over_node=case.world['radius_m']/n, service_deg=case.plan['service_deg'],
-                    **case.steer.at(x)) for p, e, l, n, x in zip(push, shape, lean, node, share)]
+    loading = np.array([case.tiles[k].loading_kg_m2 for k in kinds])
+    light = [pushes(case.pushes[k], e, lean_deg=l, body_over_node=case.world['radius_m']/n,
+                    service_deg=case.plan['service_deg'], **case.steer.at(x))
+             for k, e, l, n, x in zip(kinds, shape, lean, node, share)]
     # An orbit widens at 2/n of the mean push along the motion.
     speed = 2*math.sin(math.radians(case.plan['shingle_deg']))*DAY/np.sqrt(case.world['gm_m3_s2']/node**3)
     air = sky(case.world, start)
     speed = speed*air.pressure/float(np.mean(np.sum(air.star**2, 1)))/loading
 
     def flight(air):
-        rings = Rings(case.world['gm_m3_s2'], case.world['radius_m'], push, loading, side*lean, day_patches=level[:, 0],
-                      night_patches=level[:, 1], service_deg=case.plan['service_deg'],
+        rings = Rings(case.world['gm_m3_s2'], case.world['radius_m'], case.pushes, loading, side*lean, kind=kinds,
+                      day_patches=level[:, 0], night_patches=level[:, 1], service_deg=case.plan['service_deg'],
                       shingle_deg=case.plan['shingle_deg'], **case.steer.at(share))
-        flown = measure(air, rings.gm, *fly(air, rings, *launch.state(air, rings)))
+        flown = fly_and_measure(air, rings, *launch.state(air, rings), by)
         left = flown['turning_deg_per_day']*np.sin(np.radians(flown['lean_deg']))
         own = left-(drift(flown['node_m'], flown['lean_deg'], flown['eccentricity'])[1]-still)
         return rings, flown, own, share-pair(own)/np.where(share < 0, still-slow, fast-still)
@@ -353,24 +349,37 @@ def _tile_checks(case):
     return out
 
 
-def evaluate(spec, *, workers=None, fly_samples=True, years=1):
-    """The whole check. Returns the report as a dictionary. Without `fly_samples` it stops at the chart's answer. With
-    `years` above 1 the sample is flown that long at the end."""
+def evaluate(spec, *, workers=None, **settings):
+    """The whole check, its start dates flown side by side by so many `workers`. Returns the report as a dictionary.
+    Without `fly_samples` it stops at the chart's answer. With `years` above 1 the sample is flown that long at the end.
+    The rings are flown `by` compiled code where it is given (array_flights.Flights). With two workers or more, a script
+    that calls this keeps its own work behind `if __name__ == '__main__'`, since each worker reads the script again."""
     try:
         case = read(spec)
     except TileFails as error:
         failed = check('every tile carries its loads', 1., 0., 'share', str(error))
         return dict(schema=REPORT, id=spec['id'], tiles={}, checks=[failed], open=list(OPEN), closes=False)
+    starts = len(case.world['sky']['starts'])
+    workers = min(workers or max(1, min(4, (os.cpu_count() or 2)//3)), starts)
+    if workers < 2:
+        return _evaluate(spec['id'], case, map, **settings)
+    # A server started afresh forks the workers. A process that has flown rings by compiled code, on threads or on the
+    # graphics processor, cannot safely fork ones that do the same.
+    with ProcessPoolExecutor(workers, get_context('forkserver')) as pool:
+        return _evaluate(spec['id'], case, pool.map, **settings)
+
+
+def _evaluate(name, case, side_by_side, *, fly_samples=True, years=1, by=None):
     plan, starts, limit = case.plan, case.world['sky']['starts'], case.plan['steering_limit']
-    workers = workers or max(1, min(len(starts), 4, (os.cpu_count() or 2)//3))
-    flights, rates, rises = zip(*_side_by_side(_fly, [(case, s) for s in starts], workers))
+    flights, rates, rises = zip(*side_by_side(_fly, [(case, s, by) for s in starts]))
     inmost = [row['inmost_m'] for row in plan['kinds']]
     case.star_deg_per_day, case.star_rise_deg, case.charts = float(np.mean(rates)), max(rises), charts(flights, inmost)
     depth = 2*max(t.half_depth_m for t in case.tiles)
-    report = dict(schema=REPORT, id=spec['id'], tiles={t.name: dict(
+    report = dict(schema=REPORT, id=name, tiles={t.name: dict(
         loading_g_m2=1e3*t.loading_kg_m2, parts_g_m2={k: 1e3*v/t.film_area_m2 for k, v in t.mass_kg.items()},
         half_depth_m=t.half_depth_m, effort=t.effort, loads={k: v for k, v in t.loads.items() if k != 'support'},
-        assumed=t.assumed) for t in case.tiles}, chart_miss_deg_per_day=[c.miss for c in case.charts], open=list(OPEN))
+        assumed=t.assumed) for t in case.tiles}, flown_by=asdict(by) if by else 'numpy',
+        chart_miss_deg_per_day=[c.miss for c in case.charts], open=list(OPEN))
     crossing = check('gap between crossing rings', case.apart_m, plan['node_gap_m'], 'm',
                      'room for the gate, two frames, two keeping errors and the rise of the shingle; rings get more on '
                      'top for their roll near the middle and for their climb toward the edge')
@@ -390,7 +399,7 @@ def evaluate(spec, *, workers=None, fly_samples=True, years=1):
     yearly = [np.abs(bands(charts([f], inmost), lean, kinds, held, case.star_deg_per_day).at(stack.node_m)[0]).max()
               for f in flights]
     checks.append(check('the same rings in their hardest year', max(yearly), limit, 'share'))
-    samples = _side_by_side(_sample, [(case, s, stack, held, years) for s in starts], workers) if fly_samples else []
+    samples = list(side_by_side(_sample, [(case, s, stack, held, years, by) for s in starts])) if fly_samples else []
     switched = np.abs(patch_levels(case, stack, held, np.arange(len(lean)))).max(1)
     for pick, flown in samples:                        # a flight shows better than the chart what a ring needs
         switched[pick] = np.maximum(switched[pick], np.maximum(np.abs(flown['patches_day']), np.abs(flown['patches_night'])))
@@ -453,15 +462,19 @@ def main(argv=None):
     p.add_argument('--out', type=Path, help='new file for the full report')
     p.add_argument('--workers', type=int, help='start dates flown side by side')
     p.add_argument('--years', type=int, default=1, help='fly the sample rings this long at the end')
+    p.add_argument('--flights', choices=('numpy', 'cpu', 'gpu'), default='numpy',
+                   help='what flies the rings: NumPy, or compiled code on the processor or the graphics processor')
+    p.add_argument('--threads', type=int, default=1, help='threads of each worker, for --flights cpu')
     args = p.parse_args(argv)
     if args.out and args.out.exists():
         p.error(f'{args.out} is there already')
     try:
-        report = evaluate(json.loads(args.design.read_text()), workers=args.workers, years=args.years)
+        by = {'numpy': lambda: None, 'cpu': lambda: Flights('cpu', threads=args.threads), 'gpu': lambda: Flights('gpu', 4)}
+        report = evaluate(json.loads(args.design.read_text()), workers=args.workers, years=args.years, by=by[args.flights]())
         if args.out:
             with args.out.open('x') as out:
                 out.write(json.dumps(report, indent=1)+'\n')
-    except (ValueError, KeyError, TypeError, OSError) as error:
+    except (ValueError, KeyError, TypeError, OSError, CannotFly) as error:
         p.error(str(error))
     print(table(report))
     return 0 if report['closes'] else 1

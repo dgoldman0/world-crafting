@@ -741,6 +741,13 @@ the lab's own code.
   own files, read by the model's own start-up, and the Python beside it writes the folder, runs the program and reads
   its output, so that a stop or a trapped fault in the model ends the model's own process. The build lands in the
   store's `builds/` under a key of its inputs, read-only and written whole, as the GCM's builds are.
+- **One source for the processor and the graphics processor.** The flights of an array's rings
+  (`lab/worldlab/array_flights.F90`, since 21 December 2026) are the first kernel to run on both. gfortran compiles
+  the file for the processor's threads, and AMD's amdflang compiles it for the graphics processor through OpenMP's
+  target directives, each in double or single precision. `lab/worldlab/array_flights.py` builds a version at its first
+  use into the checkout's `build/`, under a name made from the source, the compiler, its flags and the machine. The
+  NumPy flights stay as the reference that the tests hold every version against
+  ([array_tiles.md](array_tiles.md), "Compiled flights").
 
 ## Jobs and the machine
 

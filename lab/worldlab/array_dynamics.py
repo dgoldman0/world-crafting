@@ -27,6 +27,7 @@ from .array_film import GRID
 from .array_roll import around, free_roll
 
 DAY = 86400.
+RATES = np.radians([x for x in np.arange(-3., 3.01, .05) if abs(x) >= .4])     # turns a day of a circling, none slow
 
 
 def _dot(a, b):
@@ -129,22 +130,25 @@ class Sky:
 
 
 class Rings:
-    """Settings of the rings of one flight, one entry a ring: the tile's push (array_film.film_push), its loading, its
-    roll, and how far its patches are switched from rest on the sunward and the far half: -1 is all off, 1 all on."""
+    """Settings of the rings of one flight, one entry a ring: the tile's loading, its roll, and how far its patches are
+    switched from rest on the sunward and the far half: -1 is all off, 1 all on. `push` is the film's push round an orbit
+    (array_film.film_push), or several of them: one for each ring, or any number with `kind` naming each ring's."""
 
-    def __init__(self, gm, radius_m, push, loading_kg_m2, lean_deg, *, night_deg=0., day_deg=0., night_back=0.,
+    def __init__(self, gm, radius_m, push, loading_kg_m2, lean_deg, *, kind=None, night_deg=0., day_deg=0., night_back=0.,
                  service_deg=25., shingle_deg=0., day_patches=0., night_patches=0.):
         lean = np.atleast_1d(np.asarray(lean_deg, float))
         full = lambda x: np.broadcast_to(np.asarray(x, float), lean.shape)
         self.gm, self.radius = gm, radius_m
         self.lean, self.side = np.radians(lean), np.where(lean < 0, -1., 1.)
-        self.push = np.asarray(push, float)
-        if self.push.ndim == 2:
-            self.push = np.broadcast_to(self.push, (len(lean), *self.push.shape))
+        self.push = np.asarray(push, float).reshape(-1, 3, GRID)
+        if kind is None:
+            kind = np.arange(len(self.push)) if len(self.push) > 1 else 0
+        self.kind = np.broadcast_to(np.asarray(kind, int), lean.shape)
+        if self.kind.min() < 0 or self.kind.max() >= len(self.push):
+            raise ValueError('a ring names a film the flight lacks')
         self.loading, self.patches = full(loading_kg_m2), (full(day_patches), full(night_patches))
         self.night, self.day, self.back = np.radians(full(night_deg)), np.radians(full(day_deg)), full(night_back)
         self.service, self.shingle = math.radians(service_deg), math.radians(shingle_deg)
-        self._row = np.arange(len(lean))
 
     def light(self, sky, k, q, v):
         """The push of light on each tile, m/s2."""
@@ -163,7 +167,7 @@ class Rings:
         x = (cos_u+1)*(GRID-1)/2
         i = np.minimum(x.astype(int), GRID-2)
         f = x-i
-        reflected, absorbed, patches = (self.push[self._row, s, i]*(1-f)+self.push[self._row, s, i+1]*f for s in (0, 1, 2))
+        reflected, absorbed, patches = (self.push[self.kind, s, i]*(1-f)+self.push[self.kind, s, i+1]*f for s in (0, 1, 2))
         reflected = reflected+patches*np.where(cos_u > 0, *self.patches)
         clear = 1.
         if (up < 0).any():                             # the origin's shadow, its edge blurred by the star's disc
@@ -208,6 +212,18 @@ def fly(sky, rings, q, v, keep=None):
     return np.array(steps), np.array(places), np.array(speeds)
 
 
+def fits(sky, steps):
+    """What `measure` takes from the sky at the kept steps: the star's direction in the plane that leans are measured from,
+    the direction across it, the weights that sum a quantity to its trend a day beside the shared wobble, and the circling
+    of a ring's eccentricity at each of RATES."""
+    pole, sun = sky.pole[steps], sky.star[steps]
+    toward = sun-np.sum(sun*pole, 1)[:, None]*pole
+    toward = toward/np.linalg.norm(toward, axis=1)[:, None]
+    days = sky.times[steps]/DAY
+    terms = np.stack([1+0*days, days, *sky.waves(steps)], 1)
+    return toward, np.cross(pole, toward), np.linalg.pinv(terms, rtol=None)[1], np.exp(1j*np.outer(days, RATES))
+
+
 def measure(sky, gm, steps, q, v):
     """For each ring, from its whole flight: the mean of its radius at the nodes and of its lean, how fast the lean grows
     and the plane turns against the star, how fast the orbit widens (`spiral_m_per_day`), and its eccentricity, counted
@@ -215,37 +231,33 @@ def measure(sky, gm, steps, q, v):
     swings an orbit about its mean twice a month, so a ring is known by its means, and the radius at launch can lie 1 to
     2% off them. A ring launched off its resting eccentricity circles it for the whole flight. The fit parts the resting
     value from that circling: `loose` and `loose_sideways` are its value at the launch, and `swing` its size."""
-    pole, sun = sky.pole[steps], sky.star[steps]
-    s = sun-np.sum(sun*pole, 1)[:, None]*pole
-    s = s/np.linalg.norm(s, axis=1)[:, None]
-    h = np.cross(q, v, axis=1)
+    toward, along, weight, wave = fits(sky, steps)
+    sun, h = sky.star[steps], np.cross(q, v, axis=1)
     size = np.linalg.norm(h, axis=1)
     h = h/size[:, None]
-    along, toward = np.einsum('tim,ti->tm', h, np.cross(pole, s)), np.einsum('tim,ti->tm', h, s)
-    angle = np.unwrap(np.arctan2(along, toward), axis=0)
-    days = sky.times[steps]/DAY
-    terms = np.stack([1+0*days, days, *sky.waves(steps)], 1)
-    trend = lambda x: np.linalg.lstsq(terms, x, rcond=None)[0][1]
+    on, off = np.einsum('tim,ti->tm', h, toward), np.einsum('tim,ti->tm', h, along)
+    angle = np.unwrap(np.arctan2(off, on), axis=0)
     r = np.linalg.norm(q, axis=1)
     e = ((np.sum(v*v, 1)-gm/r)[:, None]*q-np.sum(q*v, 1)[:, None]*v)/gm
     across = sun[:, :, None]-np.einsum('tim,ti->tm', h, sun)[:, None]*h
     across = across/np.linalg.norm(across, axis=1)[:, None]
     path = -np.sum(e*across, 1)-1j*np.sum(e*np.cross(h, across, axis=1), 1)
-    best = np.full(path.shape[1], np.inf)
-    rest, loose = np.zeros_like(best, dtype=complex), np.zeros_like(best, dtype=complex)
-    for rate in np.radians(np.arange(-3., 3.01, .05)):              # turns a day of the circling, none of them slow
-        if abs(rate) < math.radians(.4):
-            continue
-        basis = np.stack([1+0j*days, np.exp(1j*rate*days)], 1)
-        fit = np.linalg.pinv(basis)@path
-        miss = np.sum(np.abs(path-basis@fit)**2, 0)
-        better = miss < best
-        best, rest, loose = np.where(better, miss, best), np.where(better, fit[0], rest), np.where(better, fit[1], loose)
-    lean = np.degrees(np.arcsin(np.clip(np.hypot(along, toward), 0., 1.)))
-    return dict(node_m=np.mean(size**2, 0)/gm, lean_deg=lean.mean(0), leaning_deg_per_year=365.25*trend(lean),
-                turning_deg_per_day=np.degrees(trend(angle)), spiral_m_per_day=trend(1/(2/r-np.sum(v*v, 1)/gm)),
+    # Least squares of a rest and a circling about it, for every rate at once. The rate that explains most is kept.
+    mean, slant = path.mean(0), wave.mean(0)
+    found, free = wave.conj().T@path/len(steps)-np.outer(slant.conj(), mean), 1-np.abs(slant)**2
+    best = np.argmax(np.abs(found)**2/free[:, None], 0)
+    loose = found[best, np.arange(path.shape[1])]/free[best]
+    rest = mean-loose*slant[best]
+    lean = np.degrees(np.arcsin(np.clip(np.hypot(on, off), 0., 1.)))
+    return dict(node_m=np.mean(size**2, 0)/gm, lean_deg=lean.mean(0), leaning_deg_per_year=365.25*(weight@lean),
+                turning_deg_per_day=np.degrees(weight@angle), spiral_m_per_day=weight@(1/(2/r-np.sum(v*v, 1)/gm)),
                 eccentricity=rest.real, sideways=rest.imag, loose=loose.real, loose_sideways=loose.imag,
                 swing=np.abs(loose))
+
+
+def flown(sky, rings, q, v, by=None):
+    """The measurements of a flight, flown by this module or `by` compiled code (array_flights.Flights)."""
+    return by.measure(sky, rings, q, v) if by else measure(sky, rings.gm, *fly(sky, rings, q, v))
 
 
 class Launch:
@@ -267,12 +279,12 @@ class Launch:
         self.tilt = self.tilt+rings.side*(np.abs(rings.lean)-np.radians(flown['lean_deg']))
 
 
-def at_rest(sky, rings, node_m, guess, passes=2):
+def at_rest(sky, rings, node_m, guess, passes=2, by=None):
     """Fly rings on the wanted mean orbits, once from the guess and again with each launch corrected. Returns the last
     flight's measurements."""
     launch = Launch(node_m, guess)
     for _ in range(passes):
-        found = measure(sky, rings.gm, *fly(sky, rings, *launch.state(sky, rings)))
+        found = flown(sky, rings, *launch.state(sky, rings), by)
         launch.correct(rings, found)
     return found
 

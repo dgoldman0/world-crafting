@@ -10,8 +10,10 @@ steps 3 and 4.
 **21 December 2026.** A [tile is now defined by its parts](array_tiles.md), and a design command sizes it, flies a year
 of its rings and orders them into a stack. The first Open Moon design has complete tiles of 55 to 57 g/m² that carry
 their loads and cover the shade. Its rings need up to 1.04 of a full roll's steering where 0.75 is allowed, and its outer
-tiles twice the switched reflectance they have, so the design has yet to close. The limits in section 3 below describe
-Terluna's design as it stood in November.
+tiles twice the switched reflectance they have, so the design has yet to close. The rings'
+[flights are compiled](array_tiles.md#compiled-flights) for the processor and for the machine's graphics processor,
+which carries tens of thousands of rings at once and so opens step 4's search to whole stacks. The limits in section 3
+below describe Terluna's design as it stood in November.
 
 The original review of 29 November 2026 used the records available that day. World-crafting is to hold the orbital shield array system
 (the decision of that day, `PLAN.md` on main), and this study reviews a handoff that proposes an NPU-assisted search

@@ -1,7 +1,8 @@
 # Designing an array from its tiles' parts
 
 21 December 2026 · [Array programme](array.md) · [Building and flying a few tiles](array_builder.md) ·
-[Record](../validation/array_design.json) · [Limits of the core](../../notes/array.md)
+[Record](../validation/array_design.json) · [Compiled flights](../validation/array_flights.json) ·
+[Limits of the core](../../notes/array.md)
 
 A tile is now defined by its parts, and the lab works out the rest: its weight, its depth, the light it catches behind
 other tiles, the effort of turning it and the room it needs among its neighbours. The design command joins the tiles
@@ -16,15 +17,19 @@ which the command lists.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python
-python -m worldlab.array_design lab/arrays/open_moon_design.json --workers 6 --years 4 --out design.json
+python -m worldlab.array_design lab/arrays/open_moon_design.json --flights cpu --workers 6 --threads 2 --years 4 --out design.json
 ```
 
-This takes about 90 seconds on six cores of the lab's compute machine, and design runs belong there
+This takes about five seconds on 12 threads of the lab's compute machine, and design runs belong there
 ([lab/README.md](../README.md), "A compute machine"). The command prints a table and exits with 0 when every check
 holds, 1 when one fails and 2 when the definition itself makes no array. `--out` keeps the full report in a new file.
 `--years` flies the sample rings that long at the end, with their settings left alone. The
 [example](../arrays/open_moon_design.json) reads the pinned DE440s ephemeris. A design for another world may put its
 star and planets on stated circles instead (`world.sky.circles`).
+
+`--flights cpu` compiles the flights with gfortran at the first use, and `--flights gpu` takes them to an AMD graphics
+processor ([below](#compiled-flights)). By default NumPy flies the rings, which needs no compiler and takes about 90
+seconds on six cores.
 
 ## Describing a tile
 
@@ -96,6 +101,35 @@ Every ring crosses all the others on one line, where each needs a radius of its 
 nobody else, and finds the least steering that holds them all with the stated gap. Neighbours also have to keep nearly
 the same shape and roll nearly alike, so tiles that meet in the stack have to be matched. The change in a held ring's
 shape is carried back into its turning.
+
+## Compiled flights
+
+Flying the rings takes nearly all of a design's computing. One Fortran file,
+[array_flights.F90](../worldlab/array_flights.F90), holds the pull, the light, the steps and the measurements, and
+[array_flights.py](../worldlab/array_flights.py) compiles it for the processor's threads or for an AMD graphics
+processor, in double or single precision. The NumPy code stays the reference. In single precision each ring's place and
+speed carry along what rounding takes from them, and the pull of outside bodies is written so that it never subtracts
+two nearly equal numbers.
+
+Over one year, with rings drawn across the design's settings ([record](../validation/array_flights.json)):
+
+| Flown by | Turning of a plane, °/day | Change of the radius, m/day | Years of rings each second, 600 at once | 10,000 at once |
+|---|---|---|---:|---:|
+| NumPy, one core | the reference | the reference | 86 | 200 |
+| The processor, double precision, 16 threads | within 10⁻¹³ | within 10⁻⁸ | 4,300 | 4,800 |
+| The graphics processor, double | within 10⁻¹³ | within 10⁻⁸ | 1,500 | 7,200 |
+| The graphics processor, single | typically 4 × 10⁻⁷, at most 2 × 10⁻⁵ | typically 0.02, at most 0.3 | 10,000 | 120,000 |
+
+The double-precision figures compare 48 rings with NumPy, and the single-precision ones 10,000 rings with double. For one
+ring in some thousands, two rates of circling fit a flight equally well, and single precision picks the other one. That
+moves the ring's eccentricities by a few thousandths at most.
+
+Checked with either kind of compiled flight, every line of the Open Moon design agrees with NumPy's within 0.004%. The
+report names what flew its rings. Where a line of a design sits near its limit, the double-precision flights decide.
+
+A single design takes four to five seconds either way, since its flights are small batches that leave most of the
+graphics processor idle. The graphics processor gains with thousands of rings in one flight, as a search over many
+designs would fly them.
 
 ## Covering the shade and clearing the crossings
 

@@ -18,6 +18,7 @@ the full fast roll and 0 for tiles kept unrolled.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cached_property
 import math
 
 import numpy as np
@@ -38,24 +39,25 @@ class Steer:
     fast: dict
     service_deg: float = 25.
 
-    def _turn(self, roll, part):
-        """The steering of a roll whose settings are cut to `part`, against the full roll. Light pushes a tile
-        sideways as sin(x) cos(x)^2 of its roll x, and that push steers as the cube of cos u, so the first part of a roll
-        does the most."""
-        u = around(720)
-        settings = [np.radians(roll.get(k, 0.)) if k != 'night_back' else roll.get(k, 0.)
-                    for k in ('night_deg', 'day_deg', 'night_back')]
-        def side(x):
-            chi = free_roll(u, *(v*x for v in settings), math.radians(self.service_deg))
-            return float(np.sum(np.sin(chi)*np.cos(chi)**2*np.abs(np.cos(u))**3*np.where(np.cos(u) > 0, 1., -1.)))
-        whole = side(1.)
-        return np.array([side(x)/whole for x in part]) if whole else np.asarray(part, float)
+    PARTS = np.linspace(0., 1., 101)
+
+    @cached_property
+    def _turns(self):
+        """For the slow and the fast roll, the steering with the roll's settings cut to each of PARTS, against the full
+        roll. Light pushes a tile sideways as sin(x) cos(x)^2 of its roll x, and that push steers as the cube of cos u, so
+        the first part of a roll does the most."""
+        u, part, out = around(720), self.PARTS[:, None], []
+        for roll in (self.slow, self.fast):
+            night, day = (math.radians(roll.get(k, 0.)) for k in ('night_deg', 'day_deg'))
+            chi = free_roll(u, night*part, day*part, roll.get('night_back', 0.)*part, math.radians(self.service_deg))
+            side = np.sum(np.sin(chi)*np.cos(chi)**2*np.abs(np.cos(u))**3*np.where(np.cos(u) > 0, 1., -1.), 1)
+            out.append(side/side[-1] if side[-1] else self.PARTS)
+        return out
 
     def at(self, share):
         """The settings that give a share of the steering: from the slow roll at -1, through none, to the fast at +1."""
-        share, part = np.asarray(share, float), np.linspace(0., 1., 101)
-        slow, fast = (np.interp(np.clip(sign*share, 0., 1.), self._turn(roll, part), part)
-                      for sign, roll in ((-1., self.slow), (1., self.fast)))
+        share = np.asarray(share, float)
+        slow, fast = (np.interp(np.clip(sign*share, 0., 1.), turn, self.PARTS) for sign, turn in zip((-1., 1.), self._turns))
         return {k: slow*self.slow.get(k, 0.)+fast*self.fast.get(k, 0.) for k in sorted({*self.slow, *self.fast})}
 
 
@@ -111,7 +113,8 @@ class Chart:
         return share, e_still+part*np.where(share < 0, e_slow-e_still, e_fast-e_still)
 
 
-def fly_kinds(sky, gm, body_radius_m, kinds, steer, nodes_m, *, service_deg, shingle_deg, leans_deg=LEANS_DEG, passes=2):
+def fly_kinds(sky, gm, body_radius_m, kinds, steer, nodes_m, *, service_deg, shingle_deg, leans_deg=LEANS_DEG, passes=2,
+              by=None):
     """Rings of each kind of tile, given as (push, loading), at every node radius and lean with each of ROLLS, all in one
     flight, on both sides of the stack, their patches set so that the orbits keep their size. Returns node radius, lean,
     turning and eccentricity, each by kind, roll and ring."""
@@ -121,7 +124,7 @@ def fly_kinds(sky, gm, body_radius_m, kinds, steer, nodes_m, *, service_deg, shi
     rolls = steer.at(turn)
     pull, rate = sky.tide_strength()
     pressure = sky.pressure/float(np.mean(np.sum(sky.star**2, 1)))
-    push, loading = np.array([k[0] for k in kinds])[kind], np.array([k[1] for k in kinds])[kind]
+    push, loading = np.array([k[0] for k in kinds]), np.array([k[1] for k in kinds])[kind]
     guess, level = np.empty(len(r)), np.empty((len(r), 2))
     for k, (light, weight) in enumerate(kinds):
         own = kind == k
@@ -129,9 +132,9 @@ def fly_kinds(sky, gm, body_radius_m, kinds, steer, nodes_m, *, service_deg, shi
                     body_over_node=body_radius_m/r[own])
         guess[own] = settling(light, weight, r[own], gm, pressure, rate, pull, **ring)
         level[own] = level_patches(light, 0., guess[own], **ring)
-    rings = Rings(gm, body_radius_m, push, loading, side*lean, service_deg=service_deg, shingle_deg=shingle_deg,
+    rings = Rings(gm, body_radius_m, push, loading, side*lean, kind=kind, service_deg=service_deg, shingle_deg=shingle_deg,
                   day_patches=level[:, 0], night_patches=level[:, 1], **rolls)
-    flown = at_rest(sky, rings, r, guess, passes)
+    flown = at_rest(sky, rings, r, guess, passes, by)
     return np.array([flown[k] for k in ('node_m', 'lean_deg', 'turning_deg_per_day', 'eccentricity')]).reshape(
         4, len(kinds), len(ROLLS), -1)
 
