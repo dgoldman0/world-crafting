@@ -3,14 +3,19 @@
 A retrograde ring's plane turns with the star at one radius, and a ring that leans further needs a larger one. The
 rolls that clearance leaves a tile move that radius a little either way, so each ring has a band of radii it can hold.
 All the rings of a stack cross on one line, at the nodes, where each needs a radius of its own. `fly_kinds` flies each
-kind of tile over radii and leans, unrolled and with its two extreme rolls, `slow` and `fast`, and `charts` fits the
-result. `order` then places the rings from the middle outward, the two sides taking turns, a stated gap apart at the
-nodes, and finds the least share of the steering that holds them all.
+kind of tile over radii and leans, unrolled and with its two rolls `slow` and `fast` in part and in full, and `charts`
+fits the result. `rows` spaces the leans of one side so that the star finds no gap.
 
-Neighbours on one side also have to share their shape closely, or their near sides meet. `nesting` finds the
-eccentricity each ring is held at, by a little more or less light, and that changes how fast its plane turns: an orbit
-with its long axis across the line of nodes turns faster by 6 e^2 of the rate itself, at one node radius. `lay` goes round
-the two until they agree.
+Every ring of a stack is held at one shape. The outside body swings an orbit in measure of its eccentricity, so rings of
+one shape swing nearly alike, and none has to give its neighbour room for a difference. Light stretches a light tile's
+ring further than a heavy one's, so each ring's tiles carry the ballast with which it rests at that shape by itself, and
+the charts are flown with it. An orbit with its long axis across the line of nodes turns faster by 6 e^2 of the rate
+itself, at one node radius, which takes out what is left of a chart's flight off that shape.
+
+`Needs` says how much room neighbours take at the nodes. Rings of one side drift together and need little. Rings of the
+two sides swing apart by kilometres, so each change from one side to the other costs far more than a step to the next ring.
+`blocks` finds the order that uses the least of the steering, ring after ring of one side and then of the other in runs
+whose lengths come out of the search. `alternate` lets the sides take turns.
 
 Radii here are at the nodes, a(1-e^2), unless named otherwise. A share of steering is -1 at the full slow roll, +1 at
 the full fast roll and 0 for tiles kept unrolled.
@@ -24,12 +29,12 @@ import math
 import numpy as np
 from numpy.polynomial.polynomial import polygrid2d
 
-from .array_dynamics import Rings, at_rest, level_patches, settling
+from .array_dynamics import DAY, Launch, Rings, flown, settling, steadying
 from .array_roll import around, free_roll
 
 LEANS_DEG = (3., 6.5, 10., 14., 18., 22., 26.)
 SHAPE_TURNS = 6.               # (1 + 4 e^2)/(1 - e^2)^2, the tide's turning of a plane at one node radius, to first order
-ROLLS = (-1., 0., 1.)          # the shares of steering that are flown
+ROLLS = (-1., -.5, 0., .5, 1.)                         # the shares of steering that are flown
 
 
 @dataclass(frozen=True)
@@ -62,28 +67,30 @@ class Steer:
 
 
 class Chart:
-    """One kind of tile: the drift of its rings' planes and their eccentricity by node radius and lean, unrolled and with
-    either extreme roll. Smooth surfaces are fitted through the flown rings at their mean radii and leans. A ring that
-    turns fast leaves the star behind within its flight, so the slow turners count most: they lie where a stack is laid.
-    Rings of both sides enter alike, which averages away what one year's wobble adds to one side and takes from the other.
-    The pole of an unrolled ring without lean stays put, and its fit holds that."""
+    """One kind of tile on rings held at one shape: by node radius and lean, the drift of their planes and the weight at
+    which they rest at that shape by themselves, for each of ROLLS. Smooth surfaces are fitted through the flown rings at
+    their mean radii and leans. A ring that turns fast leaves the star behind within its flight, so the slow turners count
+    most: they lie where a stack is laid. Rings of both sides enter alike, which averages away what one year's wobble adds
+    to one side and takes from the other. The pole of an unrolled ring without lean stays put, and its fit holds that.
+    Weights count against the one that the kind was named with, and `limits` are the least and the most a tile can have."""
 
     ORDERS = (3, 4)                                    # of the fit in the radius and in the lean
     SCALE_DEG_PER_DAY = .04
 
-    def __init__(self, node_m, lean_deg, turning, eccentricity, inmost_m=0.):
+    def __init__(self, node_m, lean_deg, turning, weight, inmost_m=0., limits=(1., 1.)):
+        self.limits = limits
         self.low, self.high = max(float(np.min(node_m)), inmost_m), float(np.max(node_m))
         self.middle, self.widest = (self.low+self.high)/2, float(np.max(lean_deg))
         self.fits, self.miss = [], 0.
-        for roll, node, lean, turn, e in zip(ROLLS, node_m, lean_deg, turning, eccentricity):
-            weight = 1/(1+(turn/self.SCALE_DEG_PER_DAY)**2)
+        for roll, node, lean, turn, rests in zip(ROLLS, node_m, lean_deg, turning, weight):
+            count = 1/(1+(turn/self.SCALE_DEG_PER_DAY)**2)
             drift = turn*np.sin(np.radians(lean))
             near, pair = np.abs(turn) < self.SCALE_DEG_PER_DAY, []
-            for value, first in ((drift, int(roll == 0)), (e, 0)):
+            for value, first in ((drift, int(roll == 0)), (rests, 0)):
                 x, y = self._scaled(node, lean)
                 powers = [(i, j) for i in range(self.ORDERS[0]) for j in range(first, self.ORDERS[1]+1)]
                 terms = np.stack([x**i*y**j for i, j in powers], -1)
-                found = np.linalg.lstsq(terms*weight[:, None], value*weight, rcond=None)[0]
+                found = np.linalg.lstsq(terms*count[:, None], value*count, rcond=None)[0]
                 surface = np.zeros((self.ORDERS[0], self.ORDERS[1]+1))
                 surface[tuple(np.transpose(powers))] = found
                 pair.append(surface)
@@ -94,95 +101,118 @@ class Chart:
     def _scaled(self, node, lean):
         return (np.asarray(node, float)-self.middle)/1e6, np.asarray(lean, float)/10
 
-    def at(self, node_m, lean_deg, held=None, star_deg_per_day=0.):
-        """For rings of these leans at these node radii, one row a lean, with the slow, the still and the fast tile: the
-        drift of the pole against the star, deg/day, and the eccentricity. With `held`, an eccentricity for each lean, the
-        rings are kept at it whatever their roll."""
+    def at(self, node_m, lean_deg, missed=0.):
+        """For rings of these leans at these node radii, one row a lean, with each of ROLLS: the drift of the pole against
+        the star, deg/day, and the weight that rests them. `missed` is the drift that later flights found beside the
+        chart's, one number or one a lean."""
         lean = np.minimum(np.abs(np.atleast_1d(np.asarray(lean_deg, float))), self.widest)
-        drift, e = (np.array([polygrid2d(*self._scaled(node_m, lean), pair[k]).T for pair in self.fits]) for k in (0, 1))
-        if held is not None:
-            held = np.broadcast_to(np.asarray(held, float), lean.shape)[:, None]
-            drift = drift+SHAPE_TURNS*star_deg_per_day*np.sin(np.radians(lean))[:, None]*(held**2-e**2)
-        return drift, e
+        drift, weight = (np.array([polygrid2d(*self._scaled(node_m, lean), pair[k]).T for pair in self.fits])
+                         for k in (0, 1))
+        return drift+np.broadcast_to(np.asarray(missed, float), lean.shape)[:, None], weight
 
-    def steering(self, node_m, lean_deg, held=None, star_deg_per_day=0.):
-        """As `at`: the share of steering that stops each drift, and the ring's own eccentricity then."""
-        (slow, still, fast), (e_slow, e_still, e_fast) = self.at(node_m, lean_deg, held, star_deg_per_day)
-        share = np.where(still > 0, -still/np.maximum(still-slow, 1e-9), -still/np.maximum(fast-still, 1e-9))
-        part = np.clip(np.abs(share), 0., 1.)
-        return share, e_still+part*np.where(share < 0, e_slow-e_still, e_fast-e_still)
+    def steering(self, node_m, lean_deg, missed=0.):
+        """As `at`: the share of steering that stops each drift, the weight of the tiles, and by how much the shape their
+        ring rests at by itself is off the held one, as a share, where that weight is out of their reach."""
+        drift, weight = self.at(node_m, lean_deg, missed)
+        # Between two rolls, and beyond the last ones, the drift changes evenly with the share.
+        k = np.clip(np.sum(drift < 0, 0)-1, 0, len(ROLLS)-2)
+        of = lambda x, i: np.take_along_axis(x, i[None], 0)[0]
+        part = -of(drift, k)/np.maximum(of(drift, k+1)-of(drift, k), 1e-9)
+        share = np.array(ROLLS)[k]+np.diff(ROLLS)[k]*part
+        rests = of(weight, k)+(of(weight, k+1)-of(weight, k))*np.clip(part, 0., 1.)
+        weight = np.clip(rests, *self.limits)
+        return share, weight, rests/weight-1
 
 
-def fly_kinds(sky, gm, body_radius_m, kinds, steer, nodes_m, *, service_deg, shingle_deg, leans_deg=LEANS_DEG, passes=2,
-              by=None):
+def fly_kinds(sky, gm, body_radius_m, kinds, steer, nodes_m, shape, *, service_deg, shingle_deg, leans_deg=LEANS_DEG,
+              passes=3, by=None):
     """Rings of each kind of tile, given as (push, loading), at every node radius and lean with each of ROLLS, all in one
-    flight, on both sides of the stack, their patches set so that the orbits keep their size. Returns node radius, lean,
-    turning and eccentricity, each by kind, roll and ring."""
+    flight, on both sides of the stack. `shingle_deg` is one number or one a kind. Every flight shows by how much the
+    tiles are too light or too heavy for their ring to rest at `shape`, and the next one flies them so. Their patches
+    rest, and by night they lean as far along their motion as keeps their orbits the same size. Returns node radius, lean,
+    turning at that shape and weight, each by kind, roll and ring."""
     grid = (np.arange(len(kinds)), np.array(ROLLS), np.array([1., -1.]), np.asarray(nodes_m, float),
             np.asarray(leans_deg, float))
     kind, turn, side, r, lean = (x.ravel() for x in np.meshgrid(*grid, indexing='ij'))
-    rolls = steer.at(turn)
-    pull, rate = sky.tide_strength()
-    pressure = sky.pressure/float(np.mean(np.sum(sky.star**2, 1)))
-    push, loading = np.array([k[0] for k in kinds]), np.array([k[1] for k in kinds])[kind]
-    guess, level = np.empty(len(r)), np.empty((len(r), 2))
-    for k, (light, weight) in enumerate(kinds):
-        own = kind == k
-        ring = dict({name: x[own] for name, x in rolls.items()}, service_deg=service_deg, lean_deg=lean[own],
-                    body_over_node=body_radius_m/r[own])
-        guess[own] = settling(light, weight, r[own], gm, pressure, rate, pull, **ring)
-        level[own] = level_patches(light, 0., guess[own], **ring)
-    rings = Rings(gm, body_radius_m, push, loading, side*lean, kind=kind, service_deg=service_deg, shingle_deg=shingle_deg,
-                  day_patches=level[:, 0], night_patches=level[:, 1], **rolls)
-    flown = at_rest(sky, rings, r, guess, passes, by)
-    return np.array([flown[k] for k in ('node_m', 'lean_deg', 'turning_deg_per_day', 'eccentricity')]).reshape(
-        4, len(kinds), len(ROLLS), -1)
+    named = np.array([k[1] for k in kinds])[kind]
+    rings = Rings(gm, body_radius_m, np.array([k[0] for k in kinds]), named, side*lean, kind=kind, service_deg=service_deg,
+                  shingle_deg=np.broadcast_to(shingle_deg, len(kinds))[kind], **steer.at(turn))
+    weight, launch = settling(sky, rings, r)/shape, Launch(r, shape)
+    for _ in range(passes):
+        rings.loading = named*weight
+        rings.steeper = steadying(sky, rings, r, shape)
+        found = flown(sky, rings, *launch.state(sky, rings), by)
+        launch.correct(rings, found)
+        weight = weight*found['eccentricity']/shape
+    star = math.degrees(sky.tide_strength()[1])*DAY
+    turning = found['turning_deg_per_day']+SHAPE_TURNS*star*(shape**2-found['eccentricity']**2)
+    return np.array([found['node_m'], found['lean_deg'], turning, weight]).reshape(4, len(kinds), len(ROLLS), -1)
 
 
-def charts(flights, inmost_m):
+def charts(flights, inmost_m, limits=None):
     """A chart of each kind from the flights of one or more start dates together. No ring is laid inside the radius
-    `inmost_m` its kind of tile was sized for."""
-    together = np.concatenate(flights, -1)
-    return [Chart(*together[:, k], inmost_m=inmost) for k, inmost in enumerate(inmost_m)]
+    `inmost_m` its kind of tile was sized for. `limits` as in Chart, one pair a kind."""
+    together, limits = np.concatenate(flights, -1), limits or [(1., 1.)]*len(inmost_m)
+    return [Chart(*together[:, k], inmost, limit) for k, (inmost, limit) in enumerate(zip(inmost_m, limits))]
 
 
 @dataclass
 class Stack:
-    """One side of a stack, from the middle outward. The other side's rings lie a gap further out, ring by ring."""
-    lean_deg: np.ndarray
-    kind: np.ndarray               # which chart each ring flies
-    node_m: np.ndarray             # radius at the nodes
+    """Both sides of a stack. The rings of either count from the middle outward, a side to a row, and fly the same kinds of
+    tile."""
+    lean_deg: np.ndarray           # (side, ring)
+    kind: np.ndarray               # which chart each ring flies, one for both sides
+    node_m: np.ndarray             # radius at the nodes, (side, ring)
     share: np.ndarray              # steering used
-    eccentricity: np.ndarray       # the ring's own, before it is held
+    weight: np.ndarray             # of its tiles, against the one that the chart's kind was named with
+    off_shape: np.ndarray          # by how much its own shape is off the held one, as a share
+    order: np.ndarray              # side and ring from the innermost to the outermost, (place, 2)
     steering_share: float          # the least that holds every ring
+
+    @property
+    def changes(self):
+        """How often a ring of one side follows one of the other."""
+        return int(np.sum(np.diff(self.order[:, 0]) != 0))
+
+
+@dataclass
+class Needs:
+    """The room rings take at the nodes, m. A ring needs `along` to the next one out on its side. To a ring of the other
+    side it needs its own part of `across` and the other's, and beside that what a run of rings between their leans swings:
+    the difference of their `swing`, a sum from the middle outward."""
+    along: np.ndarray
+    across: np.ndarray
+    swing: np.ndarray
 
 
 @dataclass
 class Bands:
-    """For each ring, one row, along even steps of its node radius: the share of steering that holds it there and the
-    eccentricity it has by itself."""
+    """For each ring, one row, along even steps of its node radius: the share of steering that holds it there, the weight
+    of its tiles and how far off the held shape it would rest."""
     node: np.ndarray
     share: np.ndarray
-    eccentricity: np.ndarray
+    weight: np.ndarray
+    off_shape: np.ndarray
 
     def at(self, node_m):
-        """The share and the eccentricity of each ring at its own radius."""
+        """The share, the weight and the miss of the shape of each ring at its own radius."""
         step = (self.node[:, 1]-self.node[:, 0])
         x = np.clip((node_m-self.node[:, 0])/step, 0, self.node.shape[1]-1.000001)
         i, row = x.astype(int), np.arange(len(x))
-        return tuple(v[row, i]*(1-(x-i))+v[row, i+1]*(x-i) for v in (self.share, self.eccentricity))
+        return tuple(v[row, i]*(1-(x-i))+v[row, i+1]*(x-i) for v in (self.share, self.weight, self.off_shape))
 
 
-def bands(charts, leans, kinds, held=None, star=0., samples=600):
-    """The bands of rings with these leans and kinds of tile, kept at the eccentricities `held` where they are given."""
+def bands(charts, leans, kinds, missed=0., samples=500):
+    """The bands of rings with these leans and kinds of tile. `missed` as in Chart.at, one number or one a ring."""
     leans, kinds = np.asarray(leans, float), np.asarray(kinds)
-    node, share, e = (np.empty((len(leans), samples)) for _ in range(3))
+    missed = np.broadcast_to(np.asarray(missed, float), leans.shape)
+    node, share, weight, off = (np.empty((len(leans), samples)) for _ in range(4))
     for k, chart in enumerate(charts):
         own = kinds == k
         if own.any():
             node[own] = np.linspace(chart.low, chart.high, samples)
-            share[own], e[own] = chart.steering(node[own][0], leans[own], None if held is None else held[own], star)
-    return Bands(node, share, e)
+            share[own], weight[own], off[own] = chart.steering(node[own][0], leans[own], missed[own])
+    return Bands(node, share, weight, off)
 
 
 def reach(lean_rad, radius_m, row_m, tilt_rad):
@@ -192,128 +222,163 @@ def reach(lean_rad, radius_m, row_m, tilt_rad):
     return radius_m*np.sin(seen)+row_m/2*np.cos(seen)
 
 
-def rows(row_m, sunward_m, shade_m, tilt_deg):
+def rows(row_m, sunward_m, shades_m, tilt_deg, lap_m=0., spare=None):
     """The leans of one side's rings, up to the one that still reaches the edge of the shade when the star stands
-    `tilt_deg` to their own side. Seen from the star, neighbours lie a row apart, less the slant of a tile's width. A ring
-    also crosses further out than the one inside it, and to a star on the other side that step opens the row, so rings
-    follow each other the closer the higher they stand. `sunward_m` gives the radius of the crossing from a lean in
-    degrees, and `shade_m` the shade's radius from that."""
-    leans, lean, tilt = [], .5*row_m/sunward_m(0.), math.radians(tilt_deg)
+    `tilt_deg` to their own side, and the kind of tile each flies. Seen from the star, neighbours lie a row apart, less the
+    slant of a tile's width. A ring also crosses further out than the one inside it, and to a star on the other side that
+    step opens the row, so rings follow each other the closer the higher they stand. `sunward_m` gives the radius of the
+    crossing from a lean in degrees, and each of `shades_m` the radius of a kind's shade from that. The rings of a kind
+    follow those of the last from where these have filled their own shade and gone on for so many `spare` rows, one number
+    a kind, `lap_m` closer than a row, since tiles of two kinds roll and stray differently."""
+    leans, kinds, lean, tilt, spare = [], [], .5*row_m/sunward_m(0.), math.radians(tilt_deg), spare or [0]*len(shades_m)
+    kind = beyond = 0
     while True:
         leans.append(math.degrees(lean))
+        kinds.append(kind)
         radius = sunward_m(leans[-1])
-        shade = shade_m(radius)
-        if reach(lean, radius, row_m, tilt) >= shade:
-            return np.array(leans)
+        closer = 0.
+        if reach(lean, radius, row_m, tilt) >= shades_m[kind](radius):
+            if beyond == spare[kind]:
+                if kind == len(shades_m)-1:
+                    return np.array(leans), np.array(kinds)
+                kind, closer, beyond = kind+1, lap_m, 0
+            else:
+                beyond += 1
         if lean > 1.4:
             raise ValueError('the rings lean over before they shade what they have to')
         step = (sunward_m(leans[-1]+.1)-sunward_m(max(leans[-1]-.1, 0.)))/math.radians(min(.2, leans[-1]+.1))
-        seen = min(lean+tilt, math.asin(min(shade/radius, 1.)))       # beyond the shade's edge nothing needs covering
-        lean += row_m/(radius+max(step, 0.)*math.tan(seen))
+        seen = min(lean+tilt, math.asin(min(shades_m[-1](radius)/radius, 1.)))       # beyond the edge nothing needs covering
+        lean += (row_m-closer)/(radius+max(step, 0.)*math.tan(seen))
 
 
-def place(band, limit, gap_m):
-    """Rings from the middle outward, each at least two gaps beyond the one before, with the gap between for the other
-    side's ring. Packing from the inside and from the outside bounds every ring; the middle of the two keeps all the
-    gaps and leaves room on both sides. None where the bands are too narrow for that. A gap may be given for each ring."""
-    size, row = np.abs(band.share), np.arange(len(band.share))
-    gap, open_to = np.broadcast_to(np.asarray(gap_m, float), len(row)), size <= limit
-    if not open_to.any(1).all():
+def follow(row_m, sunward_m, edge_m, tilt_deg, closer_m, first_m):
+    """The leans of one side's rings that cross toward the star at these radii, ring after ring from the middle, degrees.
+    The first one lies `first_m` off the line to the star. Each is seen a row beyond the last, less `closer_m`, by a star
+    that stands `tilt_deg` to the other side, or as far to it as that ring still has something to cover: the shade ends at
+    `edge_m`, one number a ring. A ring that lies far out for its place, beyond a run of the other side, needs a smaller
+    lean for that."""
+    lean, tilt = np.empty(len(sunward_m)), math.radians(tilt_deg)
+    lean[0] = first_m/sunward_m[0]
+    for k in range(len(lean)-1):
+        turned = min(tilt, math.asin(min(edge_m[k]/sunward_m[k], 1.))-lean[k])
+        seen = lean[k]+turned
+        lean[k+1] = math.asin((sunward_m[k]*math.sin(seen)+(row_m-closer_m[k])*math.cos(seen))/sunward_m[k+1])-turned
+    return np.degrees(lean)
+
+
+def _span(band, limit):
+    """The radii each ring can hold with so much of its steering, or None where a ring finds none. A plane turns faster
+    further out, so the share falls with the radius."""
+    slower = np.maximum.accumulate(-band.share, 1)
+    if (slower[:, 0] > limit).any() or (slower[:, -1] < -limit).any():
         return None
+    return tuple(np.array([np.interp(x, *row) for row in zip(slower, band.node)]) for x in (-limit, limit))
 
-    def edge(at, beyond):                              # where the share passes the limit, between two samples
-        inside, outside = size[row, at], size[row, beyond]
-        part = np.where(outside > inside, (limit-inside)/np.where(outside > inside, outside-inside, 1.), 0.)
-        return band.node[row, at]+part*(band.node[row, beyond]-band.node[row, at])
 
-    first, last = open_to.argmax(1), size.shape[1]-1-open_to[:, ::-1].argmax(1)
-    inner, outer = edge(first, np.maximum(first-1, 0)), edge(last, np.minimum(last+1, size.shape[1]-1))-gap
-    steps = 2*np.concatenate(([0.], np.cumsum(gap[:-1])))
-    inner = np.maximum.accumulate(inner-steps)+steps
-    outer = np.minimum.accumulate((outer-steps)[::-1])[::-1]+steps
+def _least_radii(low, high, needs):
+    """The least radius at which the last ring can lie when so many rings of one side and so many of the other are placed,
+    each inside its band, (side, ring): two tables over both numbers, for a last ring of either side. None where they do
+    not all fit."""
+    n = low.shape[1]
+    last = [np.full((n+1, n+1), np.inf) for _ in range(2)]
+    last[0][1, 0], last[1][0, 1] = low[:, 0]
+    for placed in range(2, 2*n+1):
+        i = np.arange(max(0, placed-n), min(n, placed)+1)
+        found = []
+        for side, own in enumerate((i, placed-i)):
+            m = own >= 1
+            k, others = own[m]-1, placed-own[m]
+            before = lambda table: table[k, others] if side == 0 else table[others, k]
+            step = np.where(k > 0, needs.along[np.maximum(k-1, 0)], 0.)
+            o = np.maximum(others-1, 0)
+            change = np.where(others > 0, needs.across[k]+needs.across[o]+np.abs(needs.swing[k]-needs.swing[o]), 0.)
+            at = np.maximum(np.minimum(before(last[side])+step, before(last[1-side])+change), low[side, k])
+            row = np.full(len(i), np.inf)
+            row[m] = np.where(at <= high[side, k], at, np.inf)
+            found.append(row)
+        if not np.isfinite(found).any():
+            return None
+        last[0][i, placed-i], last[1][i, placed-i] = found
+    return last if min(last[0][n, n], last[1][n, n]) < np.inf else None
+
+
+def _traced(last, needs):
+    """The order that led to the least radii: side and ring, from the innermost outward."""
+    n = len(last[0])-1
+    placed, side, out = [n, n], int(last[1][n, n] < last[0][n, n]), []
+    while True:
+        k, others = placed[side]-1, placed[1-side]
+        out.append((side, k))
+        if sum(placed) == 1:
+            return np.array(out[::-1])
+        placed[side] -= 1
+        at = tuple(placed)
+        same = last[side][at]+(needs.along[k-1] if k > 0 else np.inf)
+        o = others-1
+        change = last[1-side][at]+(needs.across[k]+needs.across[o]+abs(needs.swing[k]-needs.swing[o]) if others else np.inf)
+        side = side if same <= change else 1-side
+
+
+def _steps(order, needs):
+    """The room each ring of an order needs beyond the one before it."""
+    (s, k), (t, m) = order[:-1].T, order[1:].T
+    return np.where(s == t, needs.along[np.maximum(m-1, 0)],
+                    needs.across[k]+needs.across[m]+np.abs(needs.swing[k]-needs.swing[m]))
+
+
+def _settled(order, low, high, needs):
+    """Radii for an order. Packing from the inside and from the outside bounds every ring; the middle of the two keeps all
+    the room and leaves some on both sides. None where the bands are too narrow for that."""
+    at, steps = tuple(order.T), np.concatenate(([0.], np.cumsum(_steps(order, needs))))
+    inner = np.maximum.accumulate(low[at]-steps)+steps
+    outer = np.minimum.accumulate((high[at]-steps)[::-1])[::-1]+steps
     return (inner+outer)/2 if (inner <= outer).all() else None
 
 
-def order(charts, leans_deg, kinds, gap_m, *, limit=1., held=None, star=0.):
-    """The stack that uses the least share of its steering, or None where even `limit` of it cannot hold every ring.
-    `held` gives the eccentricities the rings are kept at and `star` the star's motion, deg/day."""
-    band = bands(charts, leans_deg, kinds, held, star)
-    best = place(band, limit, gap_m)
+def blocks(needs, low, high):
+    """Rings in runs of one side and then the other, by dynamic programming over how many of each are placed."""
+    last = _least_radii(low, high, needs)
+    return None if last is None else _traced(last, needs)
+
+
+def alternate(needs, low, high):
+    """The sides taking turns, each ring of one followed by its mirror ring of the other."""
+    n = low.shape[1]
+    order = np.stack([np.tile([0, 1], n), np.repeat(np.arange(n), 2)], 1)
+    return None if _settled(order, low, high, needs) is None else order
+
+
+ORDERS = dict(blocks=blocks, alternate=alternate)
+
+
+def lay(charts, leans_deg, kinds, needs, order, *, missed=0., limit=1., within=1e-3):
+    """The stack that uses the least share of the steering, `within` so much, or None where even `limit` of it cannot hold
+    every ring. The leans come by side and ring, or once for both sides, and so does `missed`, as in bands. `order` is one
+    of ORDERS, or a sequence of sides and rings to keep, as Stack.order."""
+    n, alike = len(kinds), np.ndim(leans_deg) == 1 and np.ndim(missed) < 2
+    leans, missed = (np.broadcast_to(np.asarray(x, float), (2, n)) for x in (leans_deg, missed))
+    sides = [bands(charts, leans[s], kinds, missed[s]) for s in range(1 if alike else 2)]*(2 if alike else 1)
+
+    def trial(share):
+        spans = [_span(band, share) for band in sides]
+        if None in spans:
+            return None
+        span = tuple(np.stack(x) for x in zip(*spans))
+        found = ORDERS[order](needs, *span) if isinstance(order, str) else order
+        return None if found is None or _settled(found, *span, needs) is None else (found, span)
+
+    best, low, high = trial(limit), 0., limit
     if best is None:
         return None
-    low, high = 0., limit
-    while high-low > 1e-3:
+    while high-low > within:
         middle = (low+high)/2
-        trial = place(band, middle, gap_m)
-        if trial is None:
+        found = trial(middle)
+        if found is None:
             low = middle
         else:
-            high, best = middle, trial
-    share, e = band.at(best)
-    share[0] = 0.                                      # the middle pair has a neighbour outside on both sides: no roll
-    return Stack(np.asarray(leans_deg, float), np.asarray(kinds), best, share, e, high)
-
-
-def widest_gap(charts, leans_deg, kinds, *, limit=1., most_m=4000., held=None, star=0.):
-    """The largest gap at the nodes that `limit` of the steering holds, in metres; 0 where none does."""
-    band = bands(charts, leans_deg, kinds, held, star)
-    low, high = 0., most_m
-    while high-low > 1.:
-        middle = (low+high)/2
-        low, high = (middle, high) if place(band, limit, middle) is not None else (low, middle)
-    return low
-
-
-def nesting(stack, far_need_m, sunward_need_m):
-    """The eccentricities the rings are held at so that each passes the next one out on its side by the stated needs,
-    on the far side and at the sunward crossing. Returns them with the largest share by which light has to move one
-    from its own value, or None where two neighbours cannot be parted.
-
-    An eccentricity that grows outward brings the far sides together, and one that shrinks the sunward sides. Going
-    outward from the middle, and again inward from the edge, each ring keeps its own value or the nearest one the ring
-    before allows. The mean of the two passes shares a change between the rings on both sides of it."""
-    node, own = stack.node_m, stack.eccentricity
-    far_need, sun_need = (np.broadcast_to(np.asarray(x, float), len(node)) for x in (far_need_m, sunward_need_m))
-
-    def outward(k, inner):
-        return (1-node[k]/(node[k-1]/(1-inner)+sun_need[k]), node[k]/(node[k-1]/(1+inner)+far_need[k])-1)
-
-    def inward(k, outer):                              # for the ring k-1, inside ring k
-        return (node[k-1]/(node[k]/(1+outer)-far_need[k])-1, 1-node[k-1]/(node[k]/(1-outer)-sun_need[k]))
-
-    out, back = own.copy(), own.copy()
-    for k in range(1, len(node)):
-        least, most = outward(k, out[k-1])
-        if least > most:
-            return None
-        out[k] = min(max(own[k], least), most)
-    for k in range(len(node)-1, 0, -1):
-        least, most = inward(k, back[k])
-        back[k-1] = min(max(own[k-1], least), most)
-    held = (out+back)/2
-    for k in range(1, len(node)):                      # the bounds curve a little: settle the mean onto them
-        least, most = outward(k, held[k-1])
-        held[k] = min(max(held[k], least), most)
-    return held, float(np.max(np.abs(held-own)/own))
-
-
-def lay(charts, leans_deg, kinds, gap_m, needs, extra, *, star, limit=1., rounds=12):
-    """Order and nesting together: the stack, the eccentricities it is held at and the share of push that holds them.
-    `needs` gives, from a stack, the far and the sunward distance neighbours on one side need, and `extra`, from a stack
-    and the eccentricities it is held at, the room each ring needs beyond the gap where it crosses its mirror ring."""
-    stack, held = order(charts, leans_deg, kinds, gap_m, limit=limit), None
-    for _ in range(rounds):
-        if stack is None:
-            return None
-        found = nesting(stack, *needs(stack))
-        if found is None:
-            return None
-        settled = held is not None and np.max(np.abs(found[0]-held)) < 2e-5
-        if settled:
-            break
-        held = found[0] if held is None else (held+found[0])/2
-        stack = order(charts, leans_deg, kinds, gap_m+extra(stack, held), limit=limit, held=held, star=star)
-    if stack is None:
-        return None
-    found = nesting(stack, *needs(stack))
-    return None if found is None else (stack, *found)
+            high, best = middle, found
+    placed, span = best
+    node = np.empty((2, n))
+    node[placed[:, 0], placed[:, 1]] = _settled(placed, *span, needs)
+    share, weight, off = (np.stack(x) for x in zip(*(band.at(row) for band, row in zip(sides, node))))
+    return Stack(leans.copy(), np.asarray(kinds), node, share, weight, off, placed, high)

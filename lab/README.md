@@ -182,12 +182,12 @@ OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python python -m worldlab.array lab/arrays
 ```
 
 To design a tile from its [parts](design/array_tiles.md) and check the whole stack it belongs to, run the
-design command on the [compute machine](#a-compute-machine). It takes about five seconds on 12 threads and lists what
-holds, what fails and what stays open. `--flights gpu` flies the rings on an AMD graphics processor, and without the
-option NumPy flies them.
+design command on the [compute machine](#a-compute-machine). It lays the stack, flies a sample of its tiles through six
+years as they steer themselves by light, and lists what holds, what fails and what stays open. That takes about three
+minutes on 30 threads. Without `--flights cpu` NumPy flies the rings, which takes many times as long.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python python -m worldlab.array_design lab/arrays/open_moon_design.json --flights cpu --workers 6 --threads 2 --years 4
+OPENBLAS_NUM_THREADS=1 PYTHONPATH=lab:python python -m worldlab.array_design lab/arrays/open_moon_design.json --flights cpu --workers 6 --threads 5
 ```
 
 ## A compute machine

@@ -74,14 +74,6 @@ class Roll:
         return lean_sign*np.where(np.cos(u) > 0, 1., -1.)*self.free(u)
 
 
-def closest(u, free, radial_m, height_m, side_m, shingle_rad):
-    """The least distance between a tile's plane and those of the next ring out or in on its side of the stack, for any
-    slip along the track. `radial_m` and `height_m` part the two rings at the sunward crossing. The planes are parallel;
-    the shingle lets a slip of up to a side bring them closer."""
-    lift = np.abs(np.cos(u))*height_m*np.sin(free)
-    return (radial_m*np.cos(free)+lift)*math.cos(shingle_rad) - side_m*math.sin(shingle_rad)
-
-
 def frames(u, chi):
     """Radial, along, pole, and the tile's normal, in axes fixed in space with the sunward crossing along x."""
     c, s, o = np.cos(u), np.sin(u), 0*u

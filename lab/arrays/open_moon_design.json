@@ -1,6 +1,6 @@
 {
- "schema": "worldlab.array-design/1",
- "id": "open-moon-gentle-night-roll",
+ "schema": "worldlab.array-design/2",
+ "id": "open-moon-14km-tiles",
  "world": {
   "gm_m3_s2": 4902800118000,
   "radius_m": 1737400,
@@ -25,10 +25,10 @@
  "tiles": {
   "window": {
    "job": "climate filter over the Moon's disc; its patches at rest are the 5% dimmer",
-   "side_m": 10000,
+   "side_m": 14000,
    "film": {
-    "titania_um": 1.0,
-    "silica_um": 10.0,
+    "titania_um": 1,
+    "silica_um": 10,
     "coated": true
    },
    "carrier": {
@@ -45,17 +45,18 @@
    "support": {
     "booms": "carbon composite M55J",
     "cables": "Kevlar 49",
-    "depth_m": 70,
-    "bay_m": 105,
-    "chord_radius_m": 1.4,
-    "hub_m": 500,
-    "edge_retreat_m": 250,
-    "sag_m": 20,
-    "give_m": 5
+    "depth_m": 252,
+    "bay_m": 378,
+    "chord_radius_m": 3.02,
+    "hub_m": 700,
+    "edge_retreat_m": 350,
+    "sag_m": 56,
+    "give_m": 7,
+    "taper": 0.06
    },
    "store": {
     "rim": "rim composite",
-    "radius_m": 30,
+    "radius_m": 51.5,
     "rim_speed_m_s": 1000,
     "mount_share": 0.5,
     "reserve": 1.5
@@ -68,14 +69,15 @@
     "battery_J_kg": 576000
    },
    "avionics_kg": 5000,
-   "growth": 0.2
+   "growth": 0.2,
+   "ballast_kg": 1730000
   },
   "annulus": {
    "job": "ultraviolet filter beyond the disc, clear to visible light",
-   "side_m": 10000,
+   "side_m": 14000,
    "film": {
     "titania_um": 0.1,
-    "silica_um": 4.0,
+    "silica_um": 4,
     "coated": true
    },
    "carrier": {
@@ -83,8 +85,8 @@
     "kg_m2": 0.001
    },
    "patches": {
-    "share": 0.3,
-    "gain": 0.3,
+    "share": 0.5,
+    "gain": 0.35,
     "kg_m2": 0.002,
     "switch_J_m2": 5,
     "switches_per_orbit": 20
@@ -92,17 +94,18 @@
    "support": {
     "booms": "carbon composite M55J",
     "cables": "Kevlar 49",
-    "depth_m": 46,
-    "bay_m": 69,
-    "chord_radius_m": 0.92,
-    "hub_m": 500,
-    "edge_retreat_m": 250,
-    "sag_m": 20,
-    "give_m": 5
+    "depth_m": 121,
+    "bay_m": 182,
+    "chord_radius_m": 1.45,
+    "hub_m": 700,
+    "edge_retreat_m": 350,
+    "sag_m": 56,
+    "give_m": 7,
+    "taper": 0.06
    },
    "store": {
     "rim": "rim composite",
-    "radius_m": 23,
+    "radius_m": 51.5,
     "rim_speed_m_s": 1000,
     "mount_share": 0.5,
     "reserve": 1.5
@@ -115,7 +118,8 @@
     "battery_J_kg": 576000
    },
    "avionics_kg": 5000,
-   "growth": 0.2
+   "growth": 0.2,
+   "ballast_kg": 11800000
   }
  },
  "stack": {
@@ -128,28 +132,33 @@
    {
     "tile": "annulus",
     "shades_to_m": 6949600,
-    "inmost_m": 18200000
+    "inmost_m": 17400000
    }
   ],
+  "order": "blocks",
+  "shape": 0.046,
   "swing_deg": 0.5,
-  "overlap_along_m": 400,
-  "overlap_across_m": 604,
-  "shingle_deg": 1.5,
-  "node_gap_m": 880,
-  "keeping_error_m": 195,
-  "ring_error_m": 7,
+  "overlap_along_m": 560,
+  "overlap_across_m": 980,
+  "joint_overlap_m": 1200,
+  "steeper_deg": 1.1,
+  "keeping_error_m": 40,
+  "crossing_error_m": 30,
   "gate_m": 150,
   "service_deg": 25,
   "rolls": {
    "slow": {
-    "night_deg": 35
+    "night_deg": 30
    },
    "fast": {
-    "day_deg": 40,
-    "night_back": 0.08
+    "day_deg": 35
    }
   },
-  "steering_limit": 0.75,
+  "steering_limit": 0.6,
+  "flaws": {
+   "heavier": 0.01,
+   "uneven": 0.003
+  },
   "flown_nodes_m": [
    17000000,
    17600000,

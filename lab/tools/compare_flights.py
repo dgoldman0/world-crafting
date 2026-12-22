@@ -37,7 +37,7 @@ def scene(case, count, seed=1):
     limit, nodes = case.plan['steering_limit'], case.plan['flown_nodes_m']
     return Rings(case.world['gm_m3_s2'], case.world['radius_m'], case.pushes,
                  np.array([t.loading_kg_m2 for t in case.tiles])[kind], lean, kind=kind,
-                 service_deg=case.plan['service_deg'], shingle_deg=case.plan['shingle_deg'],
+                 service_deg=case.plan['service_deg'], shingle_deg=np.degrees(case.shingle[kind]),
                  day_patches=draw.uniform(-.8, 0, count), night_patches=draw.uniform(0, .8, count),
                  **case.steer.at(draw.uniform(-limit, limit, count))), draw.uniform(nodes[0], nodes[-1], count)
 

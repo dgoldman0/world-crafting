@@ -1,6 +1,6 @@
 """Rings flown and measured by compiled code, on the processor's threads or on the graphics processor.
 
-`Flights` gives the answers of array_dynamics.fly and array_dynamics.measure, which stay the reference. One Fortran
+`Flights` gives the answers of array_dynamics.carry, fly and measure, which stay the reference. One Fortran
 file, array_flights.F90, serves both devices in both precisions. The processor's version takes gfortran, and the
 graphics processor's AMD's Fortran compiler, amdflang. Where the installed ROCm lacks the compiler's library for the
 graphics processor (libompdevice.a), the root `gpu-library` names the folder that holds it (lab/local.example.toml).
@@ -105,7 +105,7 @@ def library(device, real_bytes, folder=LAB.parent/'build'):
     call = loaded.fly_rings
     real = np.ctypeslib.ndpointer(REALS[real_bytes], flags='C')
     whole = np.ctypeslib.ndpointer(np.int32, flags='C')
-    call.argtypes = [real, *[ctypes.c_int]*11, real, real, real, whole, *[real]*10]
+    call.argtypes = [real, *[ctypes.c_int]*13, real, real, real, whole, whole, *[real]*11]
     call.restype = ctypes.c_int
     return call
 
@@ -121,10 +121,16 @@ class Flights:
         if self.device not in ('cpu', 'gpu') or self.real_bytes not in REALS or self.threads < 1:
             raise ValueError("rings fly on the 'cpu' or the 'gpu', in reals of 8 or 4 bytes, with at least one thread")
 
+    def carry(self, sky, rings, q, v, start=0, steps=None, keep=None):
+        """As array_dynamics.carry."""
+        _, path, _, state = self._run(sky, rings, q, v, keep, start=start, steps=steps)
+        place, speed = (state[:, i]+state[:, i+1] for i in (0, 2))
+        return path[:, :3]*LENGTH, path[:, 3:]*(LENGTH/TIME), place.T*LENGTH, speed.T*(LENGTH/TIME)
+
     def fly(self, sky, rings, q, v, keep=None):
         """As array_dynamics.fly."""
-        steps, path, _ = self._run(sky, rings, q, v, keep, read=False)
-        return steps, path[:, :3]*LENGTH, path[:, 3:]*(LENGTH/TIME)
+        kept, path, _, _ = self._run(sky, rings, q, v, keep)
+        return kept, path[:, :3]*LENGTH, path[:, 3:]*(LENGTH/TIME)
 
     def measure(self, sky, rings, q, v, keep=None):
         """As array_dynamics.measure of the same flight, without its path."""
@@ -133,13 +139,16 @@ class Flights:
                     turning_deg_per_day=np.degrees(turning), spiral_m_per_day=spiral*LENGTH, eccentricity=e,
                     sideways=sideways, loose=loose, loose_sideways=astray, swing=np.hypot(loose, astray))
 
-    def _run(self, sky, rings, q, v, keep, read):
+    def _run(self, sky, rings, q, v, keep, read=False, start=0, steps=None):
         real, count = REALS[self.real_bytes], len(rings.lean)
         if np.shape(q) != (3, count) or np.shape(v) != (3, count):
             raise ValueError('a flight starts from three coordinates and three speeds for every ring')
         flat = lambda x: np.ascontiguousarray(x, real)
         pull = TIME**2/LENGTH**3
-        steps = (len(sky.times)-1)//2
+        whole, start = (len(sky.times)-1)//2, np.broadcast_to(np.asarray(start, np.int32), count)
+        steps = whole-int(start.max()) if steps is None else steps
+        if start.min() < 0 or start.max()+steps > whole:
+            raise ValueError('a flight stays within its sky')
         keep = keep or max(1, round(DAY/sky.step))
         kept = 2*np.arange(0, steps, keep)
         world = flat([rings.gm*pull, rings.radius/LENGTH, sky.star_radius/LENGTH, sky.pressure*pull, sky.step/TIME,
@@ -148,7 +157,7 @@ class Flights:
         pulls = flat([gm*pull for gm, _ in sky.bodies])
         push = flat(rings.push.transpose(0, 2, 1))
         ring = np.stack([rings.loading, rings.side, rings.night, rings.day, rings.back, np.full(count, rings.service),
-                         np.full(count, np.sin(rings.shingle)), np.full(count, np.cos(rings.shingle)), *rings.patches], 1)
+                         rings.shingle, rings.steeper, rings.more_roll, rings.more_patches], 1)
         none = np.zeros((len(kept), 3))
         toward, along, weight, wave = fits(sky, kept) if read else (none, none, none[:, 0], none[:, :1]+0j)
         parts = lambda z: np.stack([z.real, z.imag], -1)
@@ -156,17 +165,18 @@ class Flights:
         q, v = np.asarray(q, float).T/LENGTH, np.asarray(v, float).T*(TIME/LENGTH)
         state = np.stack([q, 0*q, v, 0*v], 1)                         # each with what rounding takes from it on the way
         call = library(self.device, self.real_bytes)
-        paths, found = [], np.empty((count, READINGS), real)
+        paths, found, last = [], np.empty((count, READINGS), real), np.empty_like(state)
         for first in range(0, count, BATCH):
             part = slice(first, first+BATCH)
             size = len(ring[part])
             path, own = np.empty((len(kept), 6, size), real), np.full((size, READINGS), np.nan, real)
-            kind = np.ascontiguousarray(rings.kind[part]+1, np.int32)
-            if call(world, size, len(push), GRID, len(pulls), steps, keep, len(kept), wave.shape[1] if read else 0,
-                    int(not read), CHUNK, self.threads, air, pulls, push, kind, flat(ring[part]), *sums,
-                    flat(state[part]), path, own):
+            there = np.array(state[part], real, order='C')
+            whole_numbers = [np.ascontiguousarray(x[part], np.int32) for x in (rings.kind+1, start)]
+            if call(world, size, len(push), GRID, len(pulls), whole, steps, keep, len(kept), len(rings.patches),
+                    wave.shape[1] if read else 0, int(not read), CHUNK, self.threads, air, pulls, push, *whole_numbers,
+                    flat(ring[part]), flat(rings.patches[:, part].transpose(1, 0, 2)), *sums, there, path, own):
                 raise ValueError(f'the compiled code has no room for {wave.shape[1]} rates of circling')
-            found[part] = own
+            found[part], last[part] = own, there
             if not read:
                 paths.append(path)
-        return kept, None if read else np.concatenate(paths, 2).astype(float), found.T.astype(float)
+        return kept, None if read else np.concatenate(paths, 2).astype(float), found.T.astype(float), last

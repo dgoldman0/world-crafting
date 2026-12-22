@@ -1,6 +1,6 @@
 ! Rings of an array flown side by side, one tile standing for each, and what each flight amounts to.
 !
-! The pull, the light and the steps are those of array_dynamics.fly, and the readings those of array_dynamics.measure.
+! The pull, the light and the steps are those of array_dynamics.carry, and the readings those of array_dynamics.measure.
 ! array_flights.py compiles this file and calls it. REAL_BYTES, 8 or 4, sets the working precision. With ON_GPU the
 ! rings go to the graphics processor, and otherwise to the processor's threads.
 !
@@ -20,6 +20,7 @@ module array_flights
   integer, parameter :: rk = c_double
 #endif
   integer, parameter :: settings = 10          ! numbers a ring brings, in the order `pull` takes them apart
+  integer, parameter :: quarters = 4           ! of an orbit, each with a level for the patches
   integer, parameter :: readings = 9           ! numbers a flight comes down to, in the order `read_one` writes them
   integer, parameter :: most_rates = 128       ! rates of circling that `read_one` can try
   real(rk), parameter :: pi = 3.14159265358979323846_c_double, one = 1, two = 2, half = 0.5_rk
@@ -108,18 +109,20 @@ contains
   end subroutine add
 
   ! The acceleration of a tile at q moving at v: the origin's pull, the outside bodies' and the push of light. `sky` is
-  ! the star's place and then the bodies', at this moment.
-  pure function pull(w, bodies, sky, gm_body, grid, push, ring, q, v) result(a)
+  ! the star's place and then the bodies', at this moment, and `level` how far the patches are switched by quarter: the
+  ! sunward half on the way toward the star and away from it, and the far half likewise.
+  pure function pull(w, bodies, sky, gm_body, grid, push, ring, level, q, v) result(a)
     !$omp declare target
     type(world), intent(in) :: w
     integer, intent(in) :: bodies, grid
     real(rk), intent(in) :: sky(3, 0:bodies), gm_body(bodies), push(3, grid), ring(settings)
+    real(rk), intent(in) :: level(quarters)
     type(vec), intent(in) :: q, v
     type(vec) :: a, p, d, star, pole, motion, outward, normal
-    real(rk) :: r2, d2, far, c, f, up, tilt, cos_u, free, rise, chi, mu, x, reflected, absorbed, blur, clear, load
-    real(rk) :: loading, side, night, day, back, service, sin_shingle, cos_shingle, day_patches, night_patches
+    real(rk) :: r2, d2, far, c, f, up, tilt, cos_u, free, rise, chi, mu, x, reflected, absorbed, clear, load
+    real(rk) :: loading, side, night, day, back, service, shingle, steeper, reach, nearing, ahead, along, inside
     real(rk), parameter :: edge_on = merge(1e-12_c_double, 1e-6_c_double, rk == c_double)
-    integer :: b, i
+    integer :: b, i, quarter
 
     r2 = dot(q, q)
     a = (-w%gm/(r2*sqrt(r2)))*q
@@ -133,7 +136,7 @@ contains
     end do
 
     loading = ring(1); side = ring(2); night = ring(3); day = ring(4); back = ring(5); service = ring(6)
-    sin_shingle = ring(7); cos_shingle = ring(8); day_patches = ring(9); night_patches = ring(10)
+    shingle = ring(7); steeper = ring(8)
     d = at(sky(1, 0))-q
     d2 = dot(d, d)
     far = sqrt(d2)
@@ -151,56 +154,79 @@ contains
       rise = within((acos(cos_u)-service)/(half*pi-service), 0._rk, one)
       free = day*sin(pi*rise)**2
       chi = side*free
+      quarter = 1
     else
       free = night*c*c-asin(back*c*c/(c*c*c+w%fade**3))
       chi = -side*free
+      shingle = shingle+steeper*c*c
+      quarter = 3
     end if
-    normal = sin_shingle*motion+cos_shingle*(cos(chi)*outward-sin(chi)*pole)
+    chi = chi+ring(9)                            ! what a steering tile adds
+    normal = sin(shingle)*motion+cos(shingle)*(cos(chi)*outward-sin(chi)*pole)
     mu = dot(normal, star)
+
+    ! Patches switch where a tile crosses toward and away from the star, and the origin's shadow takes its light within
+    ! minutes. Both are averaged over the way it goes in a step, half to either side, or the light of a turn would hang on
+    ! where the steps fall.
+    reach = half*w%step*sqrt(dot(v, v))
+    nearing = dot(motion, star)
+    ahead = within(half+half*nearing*sqrt(r2)/reach, 0._rk, one)
 
     x = (cos_u+one)*half*(grid-1)                ! the film's shares, tabled in even steps of cos u
     i = min(int(x), grid-2)
     x = x-i
     reflected = push(1, i+1)*(one-x)+push(1, i+2)*x &
-              +(push(3, i+1)*(one-x)+push(3, i+2)*x)*merge(day_patches, night_patches, cos_u > 0)
+              +(push(3, i+1)*(one-x)+push(3, i+2)*x)*(level(quarter)*ahead+level(quarter+1)*(one-ahead)+ring(10))
     absorbed = push(2, i+1)*(one-x)+push(2, i+2)*x
 
     clear = one
-    if (up < 0) then                             ! the origin's shadow, its edge blurred by the star's disc
-      blur = max(-up*w%star_radius/far, 1e-7_rk)
-      clear = within((sqrt(max(r2-up*up, 0._rk))-w%radius)/(two*blur)+half, 0._rk, one)
+    if (up < 0) then
+      reach = max(reach, -up*w%star_radius/far)  ! the star's disc blurs the edge too
+      along = (dot(q, motion)-up*nearing)/sqrt(max(one-nearing*nearing, edge_on))
+      inside = sqrt(max(w%radius*abs(w%radius)-max(r2-up*up-along*along, 0._rk), 0._rk))
+      clear = one-max(min(along+reach, inside)-max(along-reach, -inside), 0._rk)/(two*reach)
     end if
     load = -w%pressure/d2/loading*abs(mu)*clear
     a = a+load*(absorbed*star+(two*reflected*mu)*normal)
   end function pull
 
-  ! One ring from step `first` up to `last`, by fourth-order Runge-Kutta steps. `state` holds its place, what rounding took
-  ! from that, its speed and what rounding took from that. `path` keeps every `keep`th place and speed.
-  pure subroutine fly_one(w, bodies, sky, gm_body, grid, push, ring, first, last, keep, state, j, rings, path)
+  ! One ring from the `first` of its steps up to the `last`, by fourth-order Runge-Kutta steps, its own steps counted from
+  ! the sky's step `start` of `whole`. The patches' levels stand at even marks from the sky's start to its end, and each
+  ! step takes them at its middle. `state` holds the ring's place, what rounding took from that, its speed and what
+  ! rounding took from that. `path` keeps every `keep`th place and speed.
+  pure subroutine fly_one(w, bodies, whole, sky, gm_body, grid, push, ring, marks, levels, start, first, last, keep, &
+      state, j, rings, path)
     !$omp declare target
     type(world), intent(in) :: w
-    integer, intent(in) :: bodies, grid, first, last, keep, j, rings
-    real(rk), intent(in) :: sky(3, 0:bodies, 0:*), gm_body(bodies), push(3, grid), ring(settings)
+    integer, intent(in) :: bodies, whole, grid, marks, start, first, last, keep, j, rings
+    real(rk), intent(in) :: sky(3, 0:bodies, 0:*), gm_body(bodies), push(3, grid), ring(settings), levels(quarters, marks)
     real(rk), intent(inout) :: state(3, 4), path(rings, 6, *)
     type(vec) :: q, v, q_rest, v_rest, a1, a2, a3, a4, v2, v3, v4, dq, dv
-    real(rk) :: h, h2, h6
-    integer :: s, k
+    real(rk) :: h, h2, h6, level(quarters), x
+    integer :: s, i, k, m
 
     q = at(state(1, 1)); q_rest = at(state(1, 2)); v = at(state(1, 3)); v_rest = at(state(1, 4))
     h = w%step; h2 = h/2; h6 = h/6
-    do s = first, last-1
-      if (mod(s, keep) == 0) then
-        k = s/keep+1
+    do i = first, last-1
+      if (mod(i, keep) == 0) then
+        k = i/keep+1
         path(j, 1, k) = q%x; path(j, 2, k) = q%y; path(j, 3, k) = q%z
         path(j, 4, k) = v%x; path(j, 5, k) = v%y; path(j, 6, k) = v%z
       end if
-      a1 = pull(w, bodies, sky(1, 0, 2*s), gm_body, grid, push, ring, q, v)
+      s = start+i
+      x = (s+half)/whole*(marks-1)
+      k = min(int(x), max(marks-2, 0))
+      x = x-k
+      do m = 1, quarters
+        level(m) = levels(m, k+1)*(one-x)+levels(m, min(k+2, marks))*x
+      end do
+      a1 = pull(w, bodies, sky(1, 0, 2*s), gm_body, grid, push, ring, level, q, v)
       v2 = v+h2*a1
-      a2 = pull(w, bodies, sky(1, 0, 2*s+1), gm_body, grid, push, ring, q+h2*v, v2)
+      a2 = pull(w, bodies, sky(1, 0, 2*s+1), gm_body, grid, push, ring, level, q+h2*v, v2)
       v3 = v+h2*a2
-      a3 = pull(w, bodies, sky(1, 0, 2*s+1), gm_body, grid, push, ring, q+h2*v2, v3)
+      a3 = pull(w, bodies, sky(1, 0, 2*s+1), gm_body, grid, push, ring, level, q+h2*v2, v3)
       v4 = v+h*a3
-      a4 = pull(w, bodies, sky(1, 0, 2*s+2), gm_body, grid, push, ring, q+h*v3, v4)
+      a4 = pull(w, bodies, sky(1, 0, 2*s+2), gm_body, grid, push, ring, level, q+h*v3, v4)
       dq = h6*(v+two*(v2+v3)+v4)
       dv = h6*(a1+two*(a2+a3)+a4)
       call add(q%x, q_rest%x, dq%x); call add(q%y, q_rest%y, dq%y); call add(q%z, q_rest%z, dq%z)
@@ -301,16 +327,19 @@ contains
 #endif
   end function flies_on_gpu
 
-  ! Flies `rings` rings through `steps` steps, from the places and speeds in `state`, and reads the flights into `found`
-  ! where `rates` is above 0. The graphics processor takes `chunk` steps at a launch, so that other work on it gets its
-  ! turn, and returns the kept states in `path` where `whole_path` is set. The processor writes them either way. The
-  ! answer is 0, or 1 where more rates are asked for than `read_one` has room for.
-  integer(c_int) function fly_rings(w, rings, kinds, grid, bodies, steps, keep, kept, rates, whole_path, chunk, &
-      threads, sky, gm_body, push, kind, ring, toward, along, sun, weight, wave, mean_wave, state, path, found) bind(c)
+  ! Flies `rings` rings through `steps` steps, each from its own step `start` of a sky of `whole`, and from the places and
+  ! speeds in `state`, where it leaves the last ones. It reads the flights into `found` where `rates` is above 0, which
+  ! takes flights that start with the sky. The graphics processor takes `chunk` steps at a launch, so that other work on it
+  ! gets its turn, and returns the kept states in `path` where `whole_path` is set. The processor writes them either way.
+  ! The answer is 0, or 1 where more rates are asked for than `read_one` has room for.
+  integer(c_int) function fly_rings(w, rings, kinds, grid, bodies, whole, steps, keep, kept, marks, rates, whole_path, &
+      chunk, threads, sky, gm_body, push, kind, start, ring, levels, toward, along, sun, weight, wave, mean_wave, state, &
+      path, found) bind(c)
     type(world), intent(in) :: w
-    integer(c_int), value :: rings, kinds, grid, bodies, steps, keep, kept, rates, whole_path, chunk, threads
-    real(rk), intent(in) :: sky(3, 0:bodies, 0:2*steps), gm_body(bodies), push(3, grid, kinds), ring(settings, rings)
-    integer(c_int), intent(in) :: kind(rings)
+    integer(c_int), value :: rings, kinds, grid, bodies, whole, steps, keep, kept, marks, rates, whole_path, chunk, threads
+    real(rk), intent(in) :: sky(3, 0:bodies, 0:2*whole), gm_body(bodies), push(3, grid, kinds), ring(settings, rings)
+    integer(c_int), intent(in) :: kind(rings), start(rings)
+    real(rk), intent(in) :: levels(quarters, marks, rings)
     real(rk), intent(in) :: toward(3, kept), along(3, kept), sun(3, kept), weight(kept), wave(2, max(rates, 1), kept)
     real(rk), intent(in) :: mean_wave(2, max(rates, 1))
     real(rk), intent(inout) :: state(3, 4, rings), path(rings, 6, kept), found(readings, rings)
@@ -319,14 +348,14 @@ contains
     fly_rings = merge(1, 0, rates > most_rates)
     if (rates > most_rates) return
 #ifdef ON_GPU
-    !$omp target data map(to: w, sky, gm_body, push, kind, ring, toward, along, sun, weight, wave, mean_wave) &
-    !$omp& map(to: state) map(tofrom: found) map(alloc: path)
+    !$omp target data map(to: w, sky, gm_body, push, kind, start, ring, levels, toward, along, sun, weight, wave) &
+    !$omp& map(to: mean_wave) map(tofrom: state, found) map(alloc: path)
     do first = 0, steps-1, chunk
       last = min(first+chunk, steps)
       !$omp target teams distribute parallel do
       do j = 1, rings
-        call fly_one(w, bodies, sky, gm_body, grid, push(1, 1, kind(j)), ring(1, j), first, last, keep, state(1, 1, j), &
-                     j, rings, path)
+        call fly_one(w, bodies, whole, sky, gm_body, grid, push(1, 1, kind(j)), ring(1, j), marks, levels(1, 1, j), &
+                     start(j), first, last, keep, state(1, 1, j), j, rings, path)
       end do
     end do
     if (rates > 0) then
@@ -344,8 +373,8 @@ contains
     last = steps
     !$omp parallel do num_threads(threads) schedule(dynamic)
     do j = 1, rings
-      call fly_one(w, bodies, sky, gm_body, grid, push(1, 1, kind(j)), ring(1, j), first, last, keep, state(1, 1, j), &
-                   j, rings, path)
+      call fly_one(w, bodies, whole, sky, gm_body, grid, push(1, 1, kind(j)), ring(1, j), marks, levels(1, 1, j), &
+                   start(j), first, last, keep, state(1, 1, j), j, rings, path)
       if (rates > 0) then
         call read_one(w%gm, rings, kept, rates, toward, along, sun, weight, wave, mean_wave, path, j, found(1, j))
       end if

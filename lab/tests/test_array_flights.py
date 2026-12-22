@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from worldlab import array_dynamics, array_flights
-from worldlab.array_dynamics import DAY, Launch, Rings, Sky, fly, measure
+from worldlab.array_dynamics import DAY, Launch, Rings, Sky, carry, fly, measure
 from worldlab.array_film import film, film_push
 from worldlab.array_flights import CannotFly, Flights, Missing, library
 from worldlab.array_stack import Steer, fly_kinds
@@ -30,12 +30,15 @@ def ready(device, real_bytes):
 
 
 def scene(days, step=2700.):
-    """Rings of both films and sides, still and rolled either way, their patches switched, some crossing the shadow."""
+    """Rings of both films and sides, still and rolled either way, some crossing the shadow, their patches switched by the
+    quarter and changing on the way, their nights steeper and their trims set."""
     sky = Sky.circles(days, step, star=STAR, bodies=[PLANET], **LIGHT)
+    patches = np.random.default_rng(3).uniform(-.8, .8, (7, 6, 4))
     rings = Rings(GM, BODY, FILMS, [.055, .057, .05, .04, .055, .06], [2., -4., 12., -16., 9., 24.], kind=[1, 1, 0, 0, 1, 0],
                   night_deg=[0., 35., 20., 0., 0., 10.], day_deg=[0., 0., 0., 40., 15., 0.],
-                  night_back=[0., 0., 0., .08, .03, 0.], shingle_deg=1.5, day_patches=[0., -.5, -.3, .2, 0., -.6],
-                  night_patches=[0., .6, .3, 0., -.2, .5])
+                  night_back=[0., 0., 0., .08, .03, 0.], shingle_deg=np.linspace(1.2, 1.7, 6),
+                  steeper_deg=np.linspace(0., 1.5, 6), patches=patches)
+    rings.more_roll, rings.more_patches = np.linspace(-.01, .01, 6), np.linspace(-.2, .2, 6)
     return sky, rings, Launch(np.linspace(1.76e7, 2e7, 6), .045).state(sky, rings)
 
 
@@ -50,6 +53,22 @@ def test_double_precision_agrees_with_numpy_to_rounding(device):
     assert own.keys() == there.keys()
     for name, value in own.items():
         assert there[name] == pytest.approx(value, rel=1e-8, abs=1e-10), name
+
+
+@pytest.mark.parametrize('device', ['cpu', 'gpu'])
+def test_part_flights_start_where_they_are_told(device):
+    compiled, (sky, rings, (q, v)) = ready(device, 8), scene(30.)
+    start = np.array([0, 100, 37, 500, 700, 3])
+    own, there = (one(sky, rings, q, v, start=start, steps=200, keep=30) for one in (carry, compiled.carry))
+    for a, b, most in zip(own, there, (1e-3, 1e-7, 1e-3, 1e-7)):
+        assert a.shape == b.shape and np.abs(a-b).max() < most
+    whole = compiled.carry(sky, rings, q, v)[2:]
+    for first in range(0, 960, 240):                                   # four flights, each on from the last
+        *_, q, v = compiled.carry(sky, rings, q, v, start=first, steps=240)
+    assert np.abs(q-whole[0]).max() < 1e-3 and np.abs(v-whole[1]).max() < 1e-7
+    for one in (carry, compiled.carry):
+        with pytest.raises(ValueError, match='within its sky'):
+            one(sky, rings, q, v, start=start, steps=300)
 
 
 @pytest.mark.parametrize('device', ['cpu', 'gpu'])
@@ -108,7 +127,8 @@ def test_the_flights_of_a_chart_can_be_compiled():
     ask = dict(service_deg=25., shingle_deg=1.5, leans_deg=(6., 14.))
     ready('cpu', 8)
     kinds, steer = [(FILMS[0], .055), (FILMS[1], .057)], Steer(dict(night_deg=35.), dict(day_deg=40., night_back=.08))
-    own, there = (fly_kinds(sky, GM, BODY, kinds, steer, (1.8e7, 1.95e7), by=by, **ask) for by in (None, Flights('cpu')))
+    own, there = (fly_kinds(sky, GM, BODY, kinds, steer, (1.8e7, 1.95e7), .045, by=by, **ask)
+                  for by in (None, Flights('cpu')))
     assert there == pytest.approx(own, rel=1e-8)
 
 
@@ -142,6 +162,8 @@ def test_what_cannot_fly_says_so(tmp_path, monkeypatch):
     with pytest.raises(ValueError):
         Rings(GM, BODY, FILMS, .05, [5., 6., 7.])                      # two films for three rings, and no word on whose
     assert Rings(GM, BODY, FILMS, .05, [5., 6.]).kind.tolist() == [0, 1]
+    with pytest.raises(ValueError, match='quarter'):
+        Rings(GM, BODY, FILMS, .05, [5., 6.], patches=np.zeros((3, 2, 2)))
     monkeypatch.setattr(array_flights.shutil, 'which', lambda name: None)
     for device, needs in (('cpu', 'gfortran'), ('gpu', 'amdflang')):
         with pytest.raises(Missing, match=needs):

@@ -12,7 +12,7 @@ import pytest
 from protection.spectra import film_optics
 from worldlab.array_film import film, film_push, films_ahead, table
 from worldlab.array_hardware import build_types
-from worldlab.array_roll import Roll, around, closest, shake, turning
+from worldlab.array_roll import Roll, around, shake, turning
 from worldlab.array_tile import Setting, TileFails, brightness, size
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -90,14 +90,10 @@ def slid(u, free, radial, height, side, shingle):
 
 
 @pytest.mark.parametrize('roll', [Roll(night_deg=35.), Roll(day_deg=40.), Roll(night_back=.08), Roll()])
-def test_the_free_side_keeps_clear_and_the_formula_gives_the_nearest_slip(roll):
+def test_the_free_side_keeps_clear(roll):
     side, shingle, radial, height = 1e4, math.radians(1.5), 1700., 8900.
     for u in np.radians([0., 30., 57., 85., 100., 130., 180.]):
-        free = float(roll.free(u))
-        measured = slid(u, free, radial, height, side, shingle)
-        formula = float(closest(u, free, radial, height, side, shingle))
-        assert formula <= measured+1 and measured-formula < 60
-        assert measured > 600
+        assert slid(u, float(roll.free(u)), radial, height, side, shingle) > 600
 
 
 def test_a_large_roll_to_the_crowded_side_meets_the_next_ring():
@@ -216,7 +212,7 @@ def test_a_tiles_budget_adds_up_by_hand():
     lit = min(float(np.mean(brightness(t.film, r, place, side/9100, side/8896))) for r in place.rolls)
     assert t.effort['pitch_share'] == pytest.approx((plate+lost)/(t.effort['grip_N_m']*lit))
     # Sunlight square on, doubled for its onset, bends the sheet and sets its tension.
-    shaken = max(shake(r, 1e4, RATE) for r in place.rolls)
+    shaken = max(shake(r, spec['side_m'], RATE) for r in place.rolls)
     sheet = t.film.kg_m2+grown*(.001+patch['share']*patch['kg_m2'])
     assert t.loads['load_Pa'] == pytest.approx(2*(light*(2*bright+warm)+sheet*shaken))
 
@@ -236,8 +232,24 @@ def test_rolls_and_shallow_frames_cost_mass():
     assert rolling.loads['shake_m_s2'] > 3*still.loads['shake_m_s2']
     assert rolling.loading_kg_m2 > still.loading_kg_m2
     shallow = copy.deepcopy(spec)
-    shallow['support'].update(depth_m=35, bay_m=52.5, chord_radius_m=.7)
+    shallow['support'].update(depth_m=100, bay_m=150, chord_radius_m=1.2)
     assert size('a', shallow, setting()).loading_kg_m2 > size('a', spec, setting()).loading_kg_m2
+
+
+def test_tapered_booms_and_ballast_at_the_hub_leave_a_tile_easy_to_turn():
+    setting = Setting(GM, RADIUS, 1361., 9100., 8900., 1.5, (Roll(night_deg=20.),))
+    spec = dict(copy.deepcopy(DESIGN['tiles']['annulus']), ballast_kg=0.)
+    del spec['support']['taper']
+    plain = size('plain', spec, setting)
+    spec['support']['taper'] = .25
+    slim = size('slim', spec, setting)
+    assert plain.tip_half_depth_m == pytest.approx(plain.half_depth_m, abs=2.)
+    assert slim.tip_half_depth_m < .4*slim.half_depth_m
+    heavy = size('heavy', dict(spec, ballast_kg=.03*slim.film_area_m2), setting)
+    assert heavy.mass_kg['ballast'] == pytest.approx(.03*slim.film_area_m2)
+    assert heavy.loading_kg_m2-slim.loading_kg_m2 == pytest.approx(.03, rel=.02)
+    assert heavy.effort['trim_share'] < 1.05*slim.effort['trim_share']
+    assert heavy.inertia_kg_m2[1]/slim.inertia_kg_m2[1] < 1.02
 
 
 def test_patches_at_rest_dim_the_window_and_the_report_names_what_is_assumed():

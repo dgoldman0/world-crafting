@@ -1,8 +1,8 @@
 {
  "schema": "worldlab.validation/0",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "check": "Compiled flights of an array's rings against the NumPy flights they stand for",
- "evidence": "Calculations compared with other calculations. Each speed is the faster of two flights, and that of NumPy comes from flights over a tenth of the year. The whole design was timed once each way.",
+ "evidence": "Calculations compared with other calculations. Each speed is the faster of two flights, and that of NumPy comes from flights over a tenth of the year.",
  "command": "python lab/tools/compare_flights.py --threads 16 --compared 48 --timed 600 10000",
  "result": {
   "machine": "geekom",
@@ -16,9 +16,9 @@
   "numpy": {
    "rings": 48,
    "ring_years_per_s": {
-    "48": 11.29,
-    "600": 86.12,
-    "10000": 202.0
+    "48": 8.7861,
+    "600": 65.006,
+    "10000": 150.66
    }
   },
   "versions": [
@@ -28,49 +28,49 @@
     "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
     "from_numpy": {
      "node_m": {
-      "median": 9.872e-08,
-      "largest": 3.129e-07
+      "median": 9.4995e-08,
+      "largest": 2.5705e-07
      },
      "lean_deg": {
-      "median": 5.151e-14,
-      "largest": 1.634e-13
+      "median": 4.4409e-14,
+      "largest": 1.7408e-13
      },
      "leaning_deg_per_year": {
-      "median": 1.012e-13,
-      "largest": 3.68e-13
+      "median": 8.0056e-14,
+      "largest": 3.172e-13
      },
      "turning_deg_per_day": {
-      "median": 6.738e-15,
-      "largest": 6.523e-14
+      "median": 7.6605e-15,
+      "largest": 2.2773e-14
      },
      "spiral_m_per_day": {
-      "median": 5.832e-10,
-      "largest": 2.065e-09
+      "median": 4.3184e-10,
+      "largest": 1.7589e-09
      },
      "eccentricity": {
-      "median": 1.18e-15,
-      "largest": 2.089e-14
+      "median": 7.8063e-16,
+      "largest": 4.5727e-15
      },
      "sideways": {
-      "median": 8.622e-16,
-      "largest": 1.559e-14
+      "median": 8.7777e-16,
+      "largest": 3.9565e-15
      },
      "loose": {
-      "median": 3.362e-15,
-      "largest": 3.963e-14
+      "median": 1.9039e-15,
+      "largest": 1.1168e-14
      },
      "loose_sideways": {
-      "median": 4.376e-15,
-      "largest": 4.654e-14
+      "median": 3.4979e-15,
+      "largest": 1.0204e-14
      },
      "swing": {
-      "median": 3.334e-15,
-      "largest": 3.976e-14
+      "median": 2.2031e-15,
+      "largest": 1.1099e-14
      }
     },
     "place_off_at_the_end_m": {
-     "median": 0.0001225,
-     "largest": 0.0004263
+     "median": 0.00012176,
+     "largest": 0.00033793
     },
     "from_double": {
      "600": {
@@ -159,8 +159,8 @@
      }
     },
     "ring_years_per_s": {
-     "600": 4258.0,
-     "10000": 4811.0
+     "600": 3700.9,
+     "10000": 3893.2
     }
    },
    {
@@ -169,139 +169,139 @@
     "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
     "from_numpy": {
      "node_m": {
-      "median": 5.948,
-      "largest": 16.36
+      "median": 7.0461,
+      "largest": 21.948
      },
      "lean_deg": {
-      "median": 5.504e-06,
-      "largest": 2.336e-05
+      "median": 3.7344e-06,
+      "largest": 2.1399e-05
      },
      "leaning_deg_per_year": {
-      "median": 9.361e-06,
-      "largest": 5.579e-05
+      "median": 8.5992e-06,
+      "largest": 2.9503e-05
      },
      "turning_deg_per_day": {
-      "median": 3.641e-07,
-      "largest": 3.252e-06
+      "median": 4.7656e-07,
+      "largest": 1.3352e-06
      },
      "spiral_m_per_day": {
-      "median": 0.02853,
-      "largest": 0.1057
+      "median": 0.029722,
+      "largest": 0.14368
      },
      "eccentricity": {
-      "median": 8.411e-08,
-      "largest": 7.05e-07
+      "median": 9.2952e-08,
+      "largest": 6.0002e-07
      },
      "sideways": {
-      "median": 8.649e-08,
-      "largest": 5.297e-07
+      "median": 5.7248e-08,
+      "largest": 2.2163e-07
      },
      "loose": {
-      "median": 2.738e-07,
-      "largest": 1.42e-06
+      "median": 2.0124e-07,
+      "largest": 7.3547e-07
      },
      "loose_sideways": {
-      "median": 3.275e-07,
-      "largest": 2.89e-06
+      "median": 1.766e-07,
+      "largest": 8.2409e-07
      },
      "swing": {
-      "median": 2.749e-07,
-      "largest": 1.8e-06
+      "median": 2.3732e-07,
+      "largest": 7.3043e-07
      }
     },
     "place_off_at_the_end_m": {
-     "median": 5541.0,
-     "largest": 23730.0
+     "median": 5550.6,
+     "largest": 18166.0
     },
     "from_double": {
      "600": {
       "node_m": {
-       "median": 6.293,
-       "largest": 28.6
+       "median": 6.1185,
+       "largest": 27.688
       },
       "lean_deg": {
-       "median": 5.447e-06,
-       "largest": 2.794e-05
+       "median": 4.6735e-06,
+       "largest": 2.7877e-05
       },
       "leaning_deg_per_year": {
-       "median": 1.033e-05,
-       "largest": 9.555e-05
+       "median": 9.3075e-06,
+       "largest": 4.5836e-05
       },
       "turning_deg_per_day": {
-       "median": 4.174e-07,
-       "largest": 3.687e-06
+       "median": 3.9626e-07,
+       "largest": 2.3812e-06
       },
       "spiral_m_per_day": {
-       "median": 0.01996,
-       "largest": 0.2146
+       "median": 0.020308,
+       "largest": 0.17085
       },
       "eccentricity": {
-       "median": 8.726e-08,
-       "largest": 2.449e-06
+       "median": 6.7546e-08,
+       "largest": 4.6029e-07
       },
       "sideways": {
-       "median": 7.851e-08,
-       "largest": 9.658e-07
+       "median": 6.2997e-08,
+       "largest": 4.0509e-07
       },
       "loose": {
-       "median": 2.634e-07,
-       "largest": 3.068e-06
+       "median": 2.3403e-07,
+       "largest": 1.121e-06
       },
       "loose_sideways": {
-       "median": 2.478e-07,
-       "largest": 4.604e-06
+       "median": 2.2617e-07,
+       "largest": 1.0151e-06
       },
       "swing": {
-       "median": 2.548e-07,
-       "largest": 3.072e-06
+       "median": 2.2975e-07,
+       "largest": 1.105e-06
       }
      },
      "10000": {
       "node_m": {
-       "median": 5.847,
-       "largest": 34.79
+       "median": 5.8049,
+       "largest": 39.425
       },
       "lean_deg": {
-       "median": 5.133e-06,
-       "largest": 8.968e-05
+       "median": 5.0824e-06,
+       "largest": 3.7748e-05
       },
       "leaning_deg_per_year": {
-       "median": 9.675e-06,
-       "largest": 0.0003833
+       "median": 9.0256e-06,
+       "largest": 6.4336e-05
       },
       "turning_deg_per_day": {
-       "median": 3.982e-07,
-       "largest": 1.511e-05
+       "median": 3.9378e-07,
+       "largest": 2.4844e-06
       },
       "spiral_m_per_day": {
-       "median": 0.02006,
-       "largest": 0.386
+       "median": 0.019934,
+       "largest": 0.24113
       },
       "eccentricity": {
-       "median": 9.085e-08,
-       "largest": 0.0008153
+       "median": 7.1939e-08,
+       "largest": 0.00030407
       },
       "sideways": {
-       "median": 7.556e-08,
-       "largest": 0.0004061
+       "median": 6.5787e-08,
+       "largest": 0.00030201
       },
       "loose": {
-       "median": 2.538e-07,
-       "largest": 0.0007135
+       "median": 2.2391e-07,
+       "largest": 0.00065023
       },
       "loose_sideways": {
-       "median": 2.531e-07,
-       "largest": 0.004517
+       "median": 2.2636e-07,
+       "largest": 0.0023715
       },
       "swing": {
-       "median": 2.535e-07,
-       "largest": 0.0001368
+       "median": 2.2558e-07,
+       "largest": 6.3851e-05
       }
      }
     },
     "ring_years_per_s": {
-     "600": 4086.0,
-     "10000": 4202.0
+     "600": 4229.7,
+     "10000": 4367.5
     }
    },
    {
@@ -310,139 +310,139 @@
     "compiler": "AMD flang version 24.0.0git (https://github.com/ROCm/llvm-project.git bdc35841c97ff51400273b91d7bc05c96e19c2d9)",
     "from_numpy": {
      "node_m": {
-      "median": 1.099e-07,
-      "largest": 3.017e-07
+      "median": 8.9407e-08,
+      "largest": 2.2352e-07
      },
      "lean_deg": {
-      "median": 5.596e-14,
-      "largest": 1.634e-13
+      "median": 4.7073e-14,
+      "largest": 1.7764e-13
      },
      "leaning_deg_per_year": {
-      "median": 8.68e-14,
-      "largest": 3.946e-13
+      "median": 7.6245e-14,
+      "largest": 3.5404e-13
      },
      "turning_deg_per_day": {
-      "median": 7.092e-15,
-      "largest": 5.455e-14
+      "median": 8.2295e-15,
+      "largest": 2.1511e-14
      },
      "spiral_m_per_day": {
-      "median": 5.629e-10,
-      "largest": 1.892e-09
+      "median": 4.5781e-10,
+      "largest": 1.6628e-09
      },
      "eccentricity": {
-      "median": 1.298e-15,
-      "largest": 2.112e-14
+      "median": 9.5757e-16,
+      "largest": 4.5658e-15
      },
      "sideways": {
-      "median": 9.389e-16,
-      "largest": 1.302e-14
+      "median": 9.7578e-16,
+      "largest": 3.8407e-15
      },
      "loose": {
-      "median": 3.659e-15,
-      "largest": 4.131e-14
+      "median": 2.0687e-15,
+      "largest": 1.0759e-14
      },
      "loose_sideways": {
-      "median": 4.429e-15,
-      "largest": 4.687e-14
+      "median": 2.9266e-15,
+      "largest": 1.0152e-14
      },
      "swing": {
-      "median": 3.584e-15,
-      "largest": 4.147e-14
+      "median": 2.2413e-15,
+      "largest": 1.0693e-14
      }
     },
     "place_off_at_the_end_m": {
-     "median": 0.0001366,
-     "largest": 0.0004412
+     "median": 0.00012786,
+     "largest": 0.00032581
     },
     "from_double": {
      "600": {
       "node_m": {
-       "median": 1.118e-08,
-       "largest": 8.568e-08
+       "median": 1.1176e-08,
+       "largest": 7.4506e-08
       },
       "lean_deg": {
-       "median": 1.066e-14,
-       "largest": 7.283e-14
+       "median": 1.2434e-14,
+       "largest": 6.0396e-14
       },
       "leaning_deg_per_year": {
-       "median": 2.188e-14,
-       "largest": 1.219e-13
+       "median": 2.2982e-14,
+       "largest": 1.165e-13
       },
       "turning_deg_per_day": {
-       "median": 9.055e-16,
-       "largest": 1.4e-14
+       "median": 9.3935e-16,
+       "largest": 5.6413e-15
       },
       "spiral_m_per_day": {
-       "median": 4.991e-11,
-       "largest": 5.666e-10
+       "median": 5.2311e-11,
+       "largest": 3.6189e-10
       },
       "eccentricity": {
-       "median": 2.325e-16,
-       "largest": 1.005e-14
+       "median": 1.8041e-16,
+       "largest": 1.3878e-15
       },
       "sideways": {
-       "median": 2.025e-16,
-       "largest": 4.016e-15
+       "median": 1.8041e-16,
+       "largest": 1.1449e-15
       },
       "loose": {
-       "median": 6.453e-16,
-       "largest": 9.076e-15
+       "median": 5.9935e-16,
+       "largest": 2.8502e-15
       },
       "loose_sideways": {
-       "median": 6.313e-16,
-       "largest": 1.613e-14
+       "median": 5.5494e-16,
+       "largest": 2.7383e-15
       },
       "swing": {
-       "median": 6.453e-16,
-       "largest": 9.659e-15
+       "median": 5.781e-16,
+       "largest": 2.8692e-15
       }
      },
      "10000": {
       "node_m": {
-       "median": 1.118e-08,
-       "largest": 8.941e-08
+       "median": 1.1176e-08,
+       "largest": 7.8231e-08
       },
       "lean_deg": {
-       "median": 1.066e-14,
-       "largest": 2.114e-13
+       "median": 1.0658e-14,
+       "largest": 9.5923e-14
       },
       "leaning_deg_per_year": {
-       "median": 2.175e-14,
-       "largest": 8.015e-13
+       "median": 2.0817e-14,
+       "largest": 1.2385e-13
       },
       "turning_deg_per_day": {
-       "median": 9.714e-16,
-       "largest": 2.512e-14
+       "median": 9.4369e-16,
+       "largest": 7.9398e-15
       },
       "spiral_m_per_day": {
-       "median": 5.246e-11,
-       "largest": 7.533e-10
+       "median": 5.0711e-11,
+       "largest": 6.3425e-10
       },
       "eccentricity": {
-       "median": 2.429e-16,
-       "largest": 1.086e-14
+       "median": 1.8562e-16,
+       "largest": 1.6237e-15
       },
       "sideways": {
-       "median": 1.962e-16,
-       "largest": 8.792e-15
+       "median": 1.6783e-16,
+       "largest": 1.5513e-15
       },
       "loose": {
-       "median": 6.523e-16,
-       "largest": 1.894e-14
+       "median": 5.5858e-16,
+       "largest": 3.8233e-15
       },
       "loose_sideways": {
-       "median": 6.544e-16,
-       "largest": 1.469e-14
+       "median": 5.7072e-16,
+       "largest": 3.6186e-15
       },
       "swing": {
-       "median": 6.592e-16,
-       "largest": 1.896e-14
+       "median": 5.5988e-16,
+       "largest": 4.1633e-15
       }
      }
     },
     "ring_years_per_s": {
-     "600": 1499.0,
-     "10000": 7241.0
+     "600": 1177.0,
+     "10000": 5788.7
     }
    },
    {
@@ -451,196 +451,199 @@
     "compiler": "AMD flang version 24.0.0git (https://github.com/ROCm/llvm-project.git bdc35841c97ff51400273b91d7bc05c96e19c2d9)",
     "from_numpy": {
      "node_m": {
-      "median": 5.598,
-      "largest": 18.23
+      "median": 7.4695,
+      "largest": 24.338
      },
      "lean_deg": {
-      "median": 5.079e-06,
-      "largest": 2.138e-05
+      "median": 4.6448e-06,
+      "largest": 2.7886e-05
      },
      "leaning_deg_per_year": {
-      "median": 1.259e-05,
-      "largest": 4.895e-05
+      "median": 9.2341e-06,
+      "largest": 2.5345e-05
      },
      "turning_deg_per_day": {
-      "median": 3.007e-07,
-      "largest": 2.762e-06
+      "median": 4.2679e-07,
+      "largest": 1.1782e-06
      },
      "spiral_m_per_day": {
-      "median": 0.02246,
-      "largest": 0.09307
+      "median": 0.026261,
+      "largest": 0.11396
      },
      "eccentricity": {
-      "median": 1.155e-07,
-      "largest": 9.602e-07
+      "median": 6.9809e-08,
+      "largest": 2.5027e-07
      },
      "sideways": {
-      "median": 8.145e-08,
-      "largest": 6.675e-07
+      "median": 6.0428e-08,
+      "largest": 1.7485e-07
      },
      "loose": {
-      "median": 2.954e-07,
-      "largest": 2.359e-06
+      "median": 1.7302e-07,
+      "largest": 1.0318e-06
      },
      "loose_sideways": {
-      "median": 3.103e-07,
-      "largest": 5.954e-06
+      "median": 2.4448e-07,
+      "largest": 7.5012e-07
      },
      "swing": {
-      "median": 3.238e-07,
-      "largest": 2.384e-06
+      "median": 1.9574e-07,
+      "largest": 1.0206e-06
      }
     },
     "place_off_at_the_end_m": {
-     "median": 6118.0,
-     "largest": 14550.0
+     "median": 6463.5,
+     "largest": 16415.0
     },
     "from_double": {
      "600": {
       "node_m": {
-       "median": 5.722,
-       "largest": 30.62
+       "median": 5.954,
+       "largest": 26.789
       },
       "lean_deg": {
-       "median": 5.223e-06,
-       "largest": 3.038e-05
+       "median": 5.2988e-06,
+       "largest": 3.1436e-05
       },
       "leaning_deg_per_year": {
-       "median": 1.023e-05,
-       "largest": 5.917e-05
+       "median": 8.8602e-06,
+       "largest": 4.8832e-05
       },
       "turning_deg_per_day": {
-       "median": 4.13e-07,
-       "largest": 4.197e-06
+       "median": 4.1561e-07,
+       "largest": 2.101e-06
       },
       "spiral_m_per_day": {
-       "median": 0.01981,
-       "largest": 0.2724
+       "median": 0.020633,
+       "largest": 0.19095
       },
       "eccentricity": {
-       "median": 9.064e-08,
-       "largest": 1.742e-06
+       "median": 7.1149e-08,
+       "largest": 4.5086e-07
       },
       "sideways": {
-       "median": 7.591e-08,
-       "largest": 1.007e-06
+       "median": 6.4521e-08,
+       "largest": 5.461e-07
       },
       "loose": {
-       "median": 2.509e-07,
-       "largest": 3.079e-06
+       "median": 2.1982e-07,
+       "largest": 1.5073e-06
       },
       "loose_sideways": {
-       "median": 2.408e-07,
-       "largest": 2.049e-06
+       "median": 2.1865e-07,
+       "largest": 1.2719e-06
       },
       "swing": {
-       "median": 2.485e-07,
-       "largest": 3.131e-06
+       "median": 2.1854e-07,
+       "largest": 1.5066e-06
       }
      },
      "10000": {
       "node_m": {
-       "median": 5.799,
-       "largest": 38.23
+       "median": 5.7644,
+       "largest": 32.889
       },
       "lean_deg": {
-       "median": 5.068e-06,
-       "largest": 0.0001003
+       "median": 4.9618e-06,
+       "largest": 3.7731e-05
       },
       "leaning_deg_per_year": {
-       "median": 9.772e-06,
-       "largest": 0.0003778
+       "median": 9.2101e-06,
+       "largest": 6.4349e-05
       },
       "turning_deg_per_day": {
-       "median": 4.007e-07,
-       "largest": 1.749e-05
+       "median": 3.8473e-07,
+       "largest": 2.5116e-06
       },
       "spiral_m_per_day": {
-       "median": 0.02026,
-       "largest": 0.2694
+       "median": 0.019692,
+       "largest": 0.22179
       },
       "eccentricity": {
-       "median": 9.337e-08,
-       "largest": 4.167e-05
+       "median": 7.3804e-08,
+       "largest": 4.5221e-05
       },
       "sideways": {
-       "median": 7.646e-08,
-       "largest": 0.000107
+       "median": 6.5012e-08,
+       "largest": 0.00010498
       },
       "loose": {
-       "median": 2.534e-07,
-       "largest": 0.0002885
+       "median": 2.2364e-07,
+       "largest": 0.00052862
       },
       "loose_sideways": {
-       "median": 2.576e-07,
-       "largest": 0.004263
+       "median": 2.2765e-07,
+       "largest": 0.0026084
       },
       "swing": {
-       "median": 2.511e-07,
-       "largest": 2.448e-05
+       "median": 2.2413e-07,
+       "largest": 1.976e-05
       }
      }
     },
     "ring_years_per_s": {
-     "600": 10100.0,
-     "10000": 117000.0
+     "600": 7040.4,
+     "10000": 95067.0
     }
    }
   ]
  },
- "whole_design": {
-  "command": "python -m worldlab.array_design lab/arrays/open_moon_design.json --years 4 --flights ... --workers 6",
-  "against": "array_design.json, flown by NumPy",
-  "runs": [
-   {
-    "flown_by": {
-     "device": "cpu",
-     "real_bytes": 8,
-     "threads": 2
+ "earlier_code": {
+  "note": "Made with the flights and the design command of commits 1ae21e9 and de95e9a, before the switching of the patches and the edge of the shadow were averaged over a step, and before tiles steered themselves.",
+  "whole_design": {
+   "command": "python -m worldlab.array_design lab/arrays/open_moon_design.json --years 4 --flights ... --workers 6",
+   "against": "array_design.json, flown by NumPy",
+   "runs": [
+    {
+     "flown_by": {
+      "device": "cpu",
+      "real_bytes": 8,
+      "threads": 2
+     },
+     "workers": 6,
+     "seconds": 5.08,
+     "largest_relative_change_of_a_line": 2.649e-05
     },
-    "workers": 6,
-    "seconds": 5.08,
-    "largest_relative_change_of_a_line": 2.649e-05
+    {
+     "flown_by": {
+      "device": "gpu",
+      "real_bytes": 4,
+      "threads": 1
+     },
+     "workers": 6,
+     "seconds": 3.84,
+     "largest_relative_change_of_a_line": 3.449e-05
+    }
+   ]
+  },
+  "leaner_versions": {
+   "date": "2026-12-22",
+   "note": "Years of rings flown each second by the committed code and by three versions of it, each the best of three flights of 365 days with 2,700 s steps, one device at a time. One version puts the four stages of a step in one loop, the next copies each ring's settings into registers first, and the last does both. In single precision with 600 to 10,240 rings the changes lie between -8% and +4%. In double precision on the graphics processor a second run of the committed code came out 19% faster, so those three changes lie within the scatter.",
+   "gpu_single_20480_rings": {
+    "committed": 119200.0,
+    "stages_in_a_loop": 112800.0,
+    "settings_copied": 114300.0,
+    "both": 126700.0
    },
-   {
-    "flown_by": {
-     "device": "gpu",
-     "real_bytes": 4,
-     "threads": 1
-    },
-    "workers": 6,
-    "seconds": 3.84,
-    "largest_relative_change_of_a_line": 3.449e-05
-   }
-  ]
- },
- "leaner_versions": {
-  "date": "2026-12-22",
-  "note": "Years of rings flown each second by the committed code and by three versions of it, each the best of three flights of 365 days with 2,700 s steps, one device at a time. One version puts the four stages of a step in one loop, the next copies each ring's settings into registers first, and the last does both. In single precision with 600 to 10,240 rings the changes lie between -8% and +4%. In double precision on the graphics processor a second run of the committed code came out 19% faster, so those three changes lie within the scatter.",
-  "gpu_single_20480_rings": {
-   "committed": 119200.0,
-   "stages_in_a_loop": 112800.0,
-   "settings_copied": 114300.0,
-   "both": 126700.0
+   "gpu_double_5120_rings": {
+    "committed": 5412.0,
+    "stages_in_a_loop": 5490.0,
+    "settings_copied": 5792.0,
+    "both": 5445.0
+   },
+   "cpu_double_2048_rings_16_threads": {
+    "committed": 4889.0,
+    "stages_in_a_loop": 5121.0,
+    "settings_copied": 4905.0,
+    "both": 5132.0
+   },
+   "vector_registers": "241 to 255 of 256 in every version, and none spilled to memory, by the compiler's record in the library"
   },
-  "gpu_double_5120_rings": {
-   "committed": 5412.0,
-   "stages_in_a_loop": 5490.0,
-   "settings_copied": 5792.0,
-   "both": 5445.0
-  },
-  "cpu_double_2048_rings_16_threads": {
-   "committed": 4889.0,
-   "stages_in_a_loop": 5121.0,
-   "settings_copied": 4905.0,
-   "both": 5132.0
-  },
-  "vector_registers": "241 to 255 of 256 in every version, and none spilled to memory, by the compiler's record in the library"
- },
- "same_machine_code": {
-  "date": "2026-12-22",
-  "note": "This later array_flights.F90 declares the readings `read_one` fills as intent(inout). GNU Fortran 15.2.0 and AMD flang 24.0.0 make the same machine code from it as from the version below, in both precisions, so the figures above hold for it.",
-  "lab/worldlab/array_flights.F90": "4b4f1d7d5a1103a948dcb7154937ee3fdb71a1f114ce8b963919362d0ab84b5f"
+  "same_machine_code": {
+   "date": "2026-12-22",
+   "note": "This later array_flights.F90 declares the readings `read_one` fills as intent(inout). GNU Fortran 15.2.0 and AMD flang 24.0.0 make the same machine code from it as from the version below, in both precisions, so the figures above hold for it.",
+   "lab/worldlab/array_flights.F90": "4b4f1d7d5a1103a948dcb7154937ee3fdb71a1f114ce8b963919362d0ab84b5f"
+  }
  },
  "gpu_library": {
   "package": "amdrocm-llvm-dev10.2 10.2.0-2",
@@ -648,9 +651,9 @@
   "source": "repo.radeon.com/rocmradeon/apt/26.17"
  },
  "code_sha256": {
-  "lab/worldlab/array_flights.F90": "78525e9d0f7e95b888bdeb0155d10979880b274ef07f1f07b9a7cb7c37a0e634",
-  "lab/worldlab/array_flights.py": "8c1503d695a7b532e7a800368e8aa084c94a3c7298b3b719da6e855a769835be",
-  "lab/worldlab/array_dynamics.py": "7a9b89e839354f777c61486011d95ff78095c1c7d1bb9c9c395f1abca1fe6497",
-  "lab/tools/compare_flights.py": "1ffcd3ac03969cac43e83b943a10b5c9286d382a21e07862736da07bb4e4436e"
+  "lab/worldlab/array_flights.F90": "96f298131aaf425ce2007399c0748cf9999be0bbfd57f53515ccba6f3e0c4146",
+  "lab/worldlab/array_flights.py": "7bfa6afcc1789314cb988bcbe4201ff5588feab8d6910f2bf11c7170a277e885",
+  "lab/worldlab/array_dynamics.py": "39c58f521ff5b470d8e480b28f8458657d2f260d148f8810c79cb4be10d8ed04",
+  "lab/tools/compare_flights.py": "3fc91cc54c8ddb2f4c3f12662b39e4c0bf1666fbd83d5201bc08af2dc4f8d954"
  }
 }

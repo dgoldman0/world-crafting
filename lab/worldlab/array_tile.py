@@ -10,8 +10,10 @@ add mass. The round repeats until the mass settles.
 The patches rest half switched, so that they can add light's push or take it away. Facing edges switched apart turn the
 tile, all edges switched together shape its ring, and at rest they dim the light the film passes by half their gain.
 
-The support is python/engineering/array_support.py's square of film on curved cable edges, four booms and a hub. Each
-part names a material from lab/arrays/materials.json, and the report lists the parts that rest on assumed values.
+The support is python/engineering/array_support.py's square of film on curved cable edges, four booms and a hub. The
+booms may taper toward the corners, which is where tiles pass each other closest. Ballast at the hub sets how far light
+stretches a tile's ring, and barely makes the tile harder to turn. Each part names a material from
+lab/arrays/materials.json, and the report lists the parts that rest on assumed values.
 Left open: wrinkles and creases, joints, unfolding, heat bending, vibration under the switching patches, ageing, and
 the strength of the mounts.
 """
@@ -81,6 +83,7 @@ class Tile:
     film_area_m2: float
     clear_m: float                                     # side of the square that film fills without a gap
     half_depth_m: float                                # from the sheet to the furthest hardware on either side
+    tip_half_depth_m: float                            # the same at the tile's corners, where its booms end
     inertia_kg_m2: tuple                               # about an axis in the sheet, about its normal
     loads: dict
     effort: dict
@@ -118,20 +121,21 @@ class Tile:
 
 
 def _read(spec):
-    fields(spec, ('side_m', 'film', 'carrier', 'patches', 'support', 'store', 'power', 'avionics_kg', 'growth'), ('job',))
+    fields(spec, ('side_m', 'film', 'carrier', 'patches', 'support', 'store', 'power', 'avionics_kg', 'growth'),
+           ('job', 'ballast_kg'))
     fields(spec['film'], ('titania_um', 'silica_um', 'coated'))
     fields(spec['carrier'], ('material', 'kg_m2'))
     fields(spec['patches'], ('share', 'gain', 'kg_m2', 'switch_J_m2', 'switches_per_orbit'))
     fields(spec['support'], ('booms', 'cables', 'depth_m', 'bay_m', 'chord_radius_m', 'hub_m', 'edge_retreat_m',
-                             'sag_m', 'give_m'))
+                             'sag_m', 'give_m'), ('taper',))
     fields(spec['store'], ('rim', 'radius_m', 'rim_speed_m_s', 'mount_share', 'reserve'))
     fields(spec['power'], ('housekeeping_W', 'round_trip', 'cells_W_kg', 'converters_W_kg', 'battery_J_kg'))
     for part in ('carrier', 'patches', 'support', 'store', 'power'):
         for k, v in spec[part].items():
             if not isinstance(v, str):
                 number(v, f'{part} {k}', positive=k != 'housekeeping_W')
-    for k in ('side_m', 'avionics_kg', 'growth'):
-        number(spec[k], k, positive=k == 'side_m')
+    for k in ('side_m', 'avionics_kg', 'growth', 'ballast_kg'):
+        number(spec.get(k, 0.), k, positive=k == 'side_m')
     if (max(spec['patches']['share'], spec['patches']['gain'], spec['power']['round_trip']) > 1
             or spec['store']['reserve'] < 1):
         raise ValueError('shares stop at 1 and a reserve starts there')
@@ -166,7 +170,8 @@ def size(name, spec, setting):
     built = dict(side_m=side, tension_N_m=tension, edge_retreat_m=s['edge_retreat_m'], boom_depth_m=s['depth_m'],
                  bay_m=s['bay_m'], chord_radius_m=s['chord_radius_m'], hub_side_m=s['hub_m'],
                  allowable_anchor_retreat_m=s['give_m'], allowable_lateral_deflection_m=s['give_m'],
-                 membrane_normal_pressure_Pa=load, structural_acceleration_m_s2=STEP_FACTOR*shaken)
+                 membrane_normal_pressure_Pa=load, structural_acceleration_m_s2=STEP_FACTOR*shaken,
+                 boom_taper=s.get('taper', 1.))
     dimensions = {k: v for k, v in built.items() if k not in ('side_m', 'tension_N_m', 'edge_retreat_m')}
     try:
         support = scalloped_support(side, tension, s['edge_retreat_m'], push, pull, **dimensions)
@@ -182,11 +187,12 @@ def size(name, spec, setting):
     spread = support['geometry']['membrane_area_inertia_per_mass_m2']
     parts = {'film': own.kg_m2*area, 'carrier': growth*spec['carrier']['kg_m2']*area,
              'switched patches': growth*patch['share']*patch['kg_m2']*area, 'booms and hub': growth*support['mass_kg'],
-             'avionics': growth*spec['avionics_kg'], 'spinning rims': 0., 'power': 0.}
+             'avionics': growth*spec['avionics_kg'], 'ballast': float(spec.get('ballast_kg', 0.)), 'spinning rims': 0.,
+             'power': 0.}
     in_sheet, about_normal = (sheet*area*spread[k][k]+growth*float(support['inertia_kg_m2'][k][k]) for k in (0, 2))
     hub_gyration = (s['hub_m']/2)**2
     for _ in range(ROUNDS):
-        hub = parts['spinning rims']+parts['power']+parts['avionics']
+        hub = sum(parts[k] for k in ('spinning rims', 'power', 'avionics', 'ballast'))
         inertia = in_sheet+hub*hub_gyration/2, about_normal+hub*hub_gyration
         turns = [turning(r, *inertia, rate, trim=grip*brightness(own, r, setting, along, across)) for r in setting.rolls]
         worst = {k: max((t[k] or 0. for t in turns), default=0.) for k in ('drift_N_m_s', 'store_N_m_s', 'torque_N_m',
@@ -228,5 +234,5 @@ def size(name, spec, setting):
     named = dict(booms=s['booms'], cables=s['cables'], carrier=spec['carrier']['material'], rims=store['rim'])
     assumed = sorted(f'{part} ({m})' for part, m in named.items() if materials()[m]['evidence'] == 'assumed')
     half_depth = max(support['half_depth_m'], store['radius_m'])
-    return Tile(name, spec, own, parts, area, clear, half_depth, inertia, loads, effort, support,
-                assumed+['switched patches', 'power supply'])
+    return Tile(name, spec, own, parts, area, clear, half_depth, support.get('tip_half_depth_m', support['half_depth_m']),
+                inertia, loads, effort, support, assumed+['switched patches', 'power supply'])
